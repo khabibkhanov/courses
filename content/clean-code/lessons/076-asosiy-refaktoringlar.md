@@ -10,14 +10,14 @@ sources:
   - id: refactoring-catalog
     note: "Refaktoringlarning 2-nashrdagi nomlari va eski nomlari (aliases): Extract Method -> Extract Function, Introduce Explaining Variable -> Extract Variable, Rename Method -> Change Function Declaration"
 quiz:
-  - q: "Fowler bo'yicha kod blokini Extract Function bilan chiqarish uchun asosiy mezon nima?"
+  - q: "Modul darajasidagi `let currentTariff` ko'p joyda to'g'ridan-to'g'ri o'zgartiriladi. Encapsulate Variable qilib, `getTariff()` getter obyektni o'zini qaytaradigan qilindi. Nima hali himoyalanmagan?"
     options:
-      - "Blok 10 qatordan uzun bo'lsa"
-      - "Blok kamida ikki joyda qayta ishlatilsa"
-      - "Blok nima qilishini tushunish uchun uni o'qish va tahlil qilish kerak bo'lsa: niyat va implementatsiyani ajratish"
-      - "Blokda sikl bo'lsa"
+      - "Hech narsa: getter barcha kirishlarni to'liq himoya qiladi"
+      - "Faqat o'zgaruvchi nomi"
+      - "Obyektning ichki tarkibi: chaqiruvchi `getTariff().rate = 0` deb uni baribir o'zgartira oladi. To'liq himoya uchun nusxa qaytarish yoki obyektni o'zgarmas qilish kerak"
+      - "Modulning import yo'llari"
     answer: 2
-    explain: "Fowler 2-nashrda uzunlik yoki qayta ishlatish emas, \"niyat va implementatsiyani ajratish\" mezonini tavsiya qiladi. Agar blok nima qilishini tushunish uchun vaqt sarflash kerak bo'lsa, uni shu \"nima\" nomi bilan funksiyaga chiqaring, hatto u bitta qator bo'lsa ham."
+    explain: "Fowler eslatadi: getter faqat murojaatning o'zini himoya qiladi. O'zgaruvchi obyektga ishora qilsa, obyekt ichidagi maydonlar hali ham ochiq. Nusxa qaytarish yoki obyektni o'zgarmas (`Object.freeze`, readonly tiplar) qilish kerak."
   - q: "Change Function Declaration'ning \"migration mechanics\" usuli qachon kerak?"
     options:
       - "Funksiya juda ko'p joydan chaqirilsa yoki published API bo'lsa: yangi funksiya yaratib, eskisini unga delegatsiya qilasiz va chaqiruvchilarni bosqichma-bosqich o'tkazasiz"
