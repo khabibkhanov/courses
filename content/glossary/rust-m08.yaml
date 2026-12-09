@@ -1,0 +1,245 @@
+- term: repr(C)
+  aliases: []
+  uz: "Struct maydonlarini e'lon qilingan tartibda, C qoidalari bo'yicha joylashtirishni talab qiladigan atribut. FFI chegarasidagi tiplar uchun kerak, chunki oddiy repr(Rust) tartibi kafolatlanmagan."
+  course: rust
+  lesson: 67
+- term: repr(transparent)
+  aliases: []
+  uz: "Bitta nol bo'lmagan maydonli (va ixtiyoriy ZST maydonli) struct yoki enum'ning xotirada va ABI'da o'sha maydon bilan aynan bir xil bo'lishini kafolatlaydigan atribut."
+  course: rust
+  lesson: 67
+- term: offset_of!
+  aliases: []
+  uz: "Struct maydonining struct boshidan bayt siljishini compile vaqtida beradigan makros. Layout'ni const assert bilan tekshirish uchun ishlatiladi."
+  course: rust
+  lesson: 67
+- term: soundness
+  aliases: []
+  uz: "Safe API hech qanday safe kod bilan chaqirilganda ham undefined behavior keltirib chiqara olmasligi xossasi. Unsafe kod ustiga qurilgan abstraksiya shu xossani saqlashi kerak."
+  course: rust
+  lesson: 68
+- term: unsafe trait
+  aliases: []
+  uz: "Implementatsiyasi trait shartnomasini buzsa, unsafe kodda UB keltirib chiqarishi mumkin bo'lgan trait (masalan Send va Sync). Uni implement qilish ham `unsafe impl` talab qiladi."
+  course: rust
+  lesson: 68
+- term: unsafe_op_in_unsafe_fn
+  aliases: []
+  uz: "Unsafe funksiya ichidagi unsafe amallar ham alohida `unsafe` blokda bo'lishini talab qiladigan lint. Rust 2024 edition'da default holatda ogohlantirish beradi."
+  course: rust
+  lesson: 68
+- term: static_mut_refs
+  aliases: []
+  uz: "`static mut` ga reference (`&` yoki `&mut`) olishni taqiqlaydigan lint. 2024 edition'da u xato (deny); o'rniga raw pointer yoki Atomic/Mutex ishlatiladi."
+  course: rust
+  lesson: 68
+- term: raw pointer
+  aliases: []
+  uz: "`*const T` va `*mut T` tiplari: borrow checker kuzatmaydigan, null yoki dangling bo'lishi mumkin pointer. Uni yaratish safe, dereference qilish esa unsafe."
+  course: rust
+  lesson: 69
+- term: NonNull
+  aliases: []
+  uz: "Hech qachon null bo'lmaydigan `*mut T` o'rami. Niche optimization tufayli `Option<NonNull<T>>` oddiy pointer bilan bir xil o'lchamda bo'ladi."
+  course: rust
+  lesson: 69
+- term: MaybeUninit
+  aliases: []
+  uz: "Initsializatsiya qilinmagan bo'lishi mumkin bo'lgan qiymat uchun o'ram. Kompilyator uning ichidagi qiymatni haqiqiy T deb hisoblamaydi, shuning uchun UB'siz bufer ajratish va to'ldirish mumkin."
+  course: rust
+  lesson: 69
+- term: strict provenance
+  aliases: []
+  uz: "Pointer va integer o'rtasidagi aylanmalarni taqiqlab, manzilni o'zgartirish uchun `map_addr` va `with_addr` kabi metodlarni talab qiladigan model. Miri'da `-Zmiri-strict-provenance` bilan tekshiriladi."
+  course: rust
+  lesson: 69
+- term: Box::into_raw
+  aliases: [Box::from_raw]
+  uz: "Box'ni raw pointer'ga aylantiradigan (egalikni qo'lda boshqaruvga beradigan) funksiya. `Box::from_raw` esa uni qaytarib Box qiladi va xotira bo'shatilishini ta'minlaydi."
+  course: rust
+  lesson: 69
+- term: Miri
+  aliases: []
+  uz: "Rust'ning MIR interpretatori: dasturni abstrakt mashinada bajarib, UB, leak, tekislanmagan o'qish va aliasing buzilishlarini topadi. `cargo +nightly miri test` bilan ishlatiladi."
+  course: rust
+  lesson: 70
+- term: Stacked Borrows
+  aliases: []
+  uz: "Miri'ning default aliasing modeli: har xotira joyi uchun ruxsat etilgan pointer'lar stack'ini yuritadi. Rasmiy Rust aliasing qoidasi hali belgilanmagan."
+  course: rust
+  lesson: 70
+- term: Tree Borrows
+  aliases: []
+  uz: "Stacked Borrows'ga muqobil, daraxtga asoslangan aliasing modeli. Miri'da `-Zmiri-tree-borrows` bilan yoqiladi va ba'zi kodni Stacked Borrows'dan yumshoqroq qabul qiladi."
+  course: rust
+  lesson: 70
+- term: panic safety
+  aliases: [exception safety]
+  uz: "Panic kod o'rtasida chiqsa ham tip invariantlari va xotira xavfsizligi buzilmasligi xossasi. Unsafe kodda invariantni har qadamda saqlash orqali ta'minlanadi."
+  course: rust
+  lesson: 70
+- term: double drop
+  aliases: []
+  uz: "Bir qiymatning ikki marta drop qilinishi (masalan, unsafe `read` dan keyin egasi ham uni drop qilsa). Undefined behavior, Miri uni use-after-free sifatida ko'rsatadi."
+  course: rust
+  lesson: 70
+- term: FFI
+  aliases: []
+  uz: "Foreign function interface: boshqa tildagi (odatda C) funksiyalarni chaqirish yoki o'z funksiyalarimizni u tilga ochish mexanizmi. Rust'da C ABI orqali ishlaydi."
+  course: rust
+  lesson: 71
+- term: C ABI
+  aliases: []
+  uz: "C tilining funksiya chaqiruv qoidalari: argumentlar qanday uzatilishi, tiplar qanday joylashishi va nomlar qanday ko'rinishi. `extern \"C\"` shuni tanlaydi."
+  course: rust
+  lesson: 71
+- term: CString
+  aliases: []
+  uz: "C uchun NUL bilan tugaydigan, ichida NUL bo'lmagan egalik qiluvchi matn. `CString::new` ichida NUL bo'lsa NulError qaytaradi; `as_ptr` pointer faqat CString tirik turguncha yaroqli."
+  course: rust
+  lesson: 71
+- term: CStr
+  aliases: []
+  uz: "C uslubidagi NUL bilan tugaydigan matnga borrow qilingan ko'rinish (`str` kabi). C'dan kelgan `*const c_char` ni `unsafe` `CStr::from_ptr` bilan borrow qilinadi (pointer NUL bilan tugagan yaroqli satrga ishora qilishi shart), `c\"...\"` literali esa to'g'ridan-to'g'ri `&'static CStr` beradi."
+  course: rust
+  lesson: 71
+- term: trampoline
+  aliases: []
+  uz: "C callback imzosiga mos keladigan `extern \"C\" fn` bo'lib, `*mut c_void` user data orqali Rust closure yoki holatni chaqiradigan o'tkazuvchi funksiya."
+  course: rust
+  lesson: 71
+- term: opaque handle
+  aliases: []
+  uz: "Ichki tuzilishi chegaradan tashqariga ko'rsatilmaydigan pointer, odatda `Box::into_raw` natijasi. C tomoni uni faqat Rust bergan funksiyalarga qaytarib uzatadi."
+  course: rust
+  lesson: 71
+- term: no_mangle
+  aliases: []
+  uz: "Funksiya nomini compile paytida o'zgartirmaslikni (name mangling'siz) talab qiladigan atribut, shunda C uni nomi bilan topadi. 2024 edition'da `#[unsafe(no_mangle)]` shaklida yoziladi."
+  course: rust
+  lesson: 71
+- term: staticlib
+  aliases: []
+  uz: "Rust kutubxonasini C bilan ulash mumkin bo'lgan statik arxiv (.a) sifatida yig'adigan crate turi. `Cargo.toml` da `crate-type = [\"staticlib\"]` bilan tanlanadi."
+  course: rust
+  lesson: 71
+- term: bindgen
+  aliases: []
+  uz: "C header fayllaridan Rust FFI e'lonlarini avtomatik generatsiya qiladigan vosita. Katta C kutubxonalari uchun qo'lda yozishdan xavfsizroq."
+  course: rust
+  lesson: 71
+- term: macro_rules!
+  aliases: []
+  uz: "Declarative makros e'lon qilish konstruksiyasi: kirish tokenlarini qoidalar (matcher => transcriber) bo'yicha solishtirib, mos kod hosil qiladi."
+  course: rust
+  lesson: 72
+- term: fragment specifier
+  aliases: []
+  uz: "Makros matcher'ida `$nom:tur` ko'rinishidagi tur belgisi (`expr`, `ident`, `ty`, `tt` va boshqalar): qaysi sintaksis qismi kutilayotganini bildiradi."
+  course: rust
+  lesson: 72
+- term: tt-muncher
+  aliases: []
+  uz: "Makros kirishni token tree'larini bittalab \"yeb\", qolganini o'ziga rekursiv uzatadigan qolip. Murakkab sintaksisni parse qilish uchun ishlatiladi, lekin recursion limit bilan cheklangan."
+  course: rust
+  lesson: 72
+- term: hygiene
+  aliases: []
+  uz: "Makros ichidagi lokal o'zgaruvchi va label'lar nomi chaqiruvchi koddagi nomlar bilan to'qnashmasligini kafolatlaydigan qoida. `macro_rules!` da lokal nomlar ta'rif joyidan izlanadi."
+  course: rust
+  lesson: 72
+- term: $crate
+  aliases: []
+  uz: "Makros e'lon qilingan crate'ni bildiruvchi metavariable. Eksport qilingan makros ichida shu crate'ning itemlariga `$crate::...` bilan murojaat qilinadi."
+  course: rust
+  lesson: 72
+- term: internal rules
+  aliases: []
+  uz: "Makrosda `@nom` kabi belgi bilan boshlanadigan, foydalanuvchi chaqirmaydigan ichki qoidalar. Rekursiv makroslarda holatni (accumulator) uzatish uchun ishlatiladi."
+  course: rust
+  lesson: 72
+- term: expr_2021
+  aliases: []
+  uz: "2021 edition'dagi `expr` xulqini saqlaydigan fragment specifier: 2024 dan farqli, `const { }` bloki va `_` ni yuqori darajada ifoda deb qabul qilmaydi."
+  course: rust
+  lesson: 72
+- term: procedural makros
+  aliases: []
+  uz: "Rust funksiyasi sifatida yoziladigan, kompilyatsiya vaqtida token oqimini qabul qilib yangi token oqimini qaytaradigan makros. Uch turi bor: derive, attribute va function-like."
+  course: rust
+  lesson: 73
+- term: derive makros
+  aliases: []
+  uz: "`#[derive(Nom)]` bilan chaqiriladigan procedural makros: struct yoki enum ta'rifini oladi va uning ketidan qo'shiladigan itemlarni (odatda `impl`) qaytaradi."
+  course: rust
+  lesson: 73
+- term: attribute makros
+  aliases: []
+  uz: "`#[nom]` ko'rinishidagi procedural makros: atribut argumentlarini va u qo'llangan itemni oladi, itemni qaytarilgan kod bilan almashtiradi."
+  course: rust
+  lesson: 73
+- term: function-like makros
+  aliases: []
+  uz: "`nom!(...)` ko'rinishida chaqiriladigan procedural makros: qavs ichidagi tokenlarni oladi va chaqiruvni qaytarilgan kod bilan almashtiradi."
+  course: rust
+  lesson: 73
+- term: TokenStream
+  aliases: []
+  uz: "Procedural makros kirishi va chiqishi bo'lgan token'lar ketma-ketligi (identifikatorlar, belgilar, literallar, qavs guruhlari). Har token Span bilan keladi."
+  course: rust
+  lesson: 73
+- term: helper atribut
+  aliases: []
+  uz: "Derive makrosi `attributes(nom)` bilan e'lon qiladigan inert atribut (masalan `#[describe(skip)]`). U o'zi hech narsa qilmaydi, faqat derive makrosi uni o'qiydi."
+  course: rust
+  lesson: 73
+- term: proc-macro crate
+  aliases: []
+  uz: "`proc-macro = true` bo'lgan alohida crate: procedural makroslar faqat shunday crate ildizida e'lon qilinadi va faqat boshqa crate'dan ishlatiladi."
+  course: rust
+  lesson: 73
+- term: unhygienic
+  aliases: []
+  uz: "Procedural makroslarning xossasi: chiqarilgan kod chaqiruv joyiga to'g'ridan-to'g'ri yozilgandek ishlaydi, shuning uchun nom to'qnashuvlaridan himoya yo'q va absolyut yo'llar (`::std::...`) ishlatiladi."
+  course: rust
+  lesson: 73
+- term: cfg
+  aliases: []
+  uz: "Shartli kompilyatsiya atributi (`#[cfg(predicate)]`) va makrosi (`cfg!`). Predikat false bo'lsa, atribut bog'langan kodni manbadan butunlay olib tashlaydi."
+  course: rust
+  lesson: 74
+- term: cfg_attr
+  aliases: []
+  uz: "Shart bajarilganda boshqa atributlarga kengayadigan atribut: masalan `#[cfg_attr(debug_assertions, derive(Debug))]` faqat debug build'da Debug ni derive qiladi."
+  course: rust
+  lesson: 74
+- term: cfg_select!
+  aliases: []
+  uz: "Bir nechta cfg predikatidan birinchi to'g'ri kelganining qiymatini tanlaydigan makros (`pred => qiymat, _ => fallback`). Hech biri mos kelmasa kompilyatsiya xatosi beradi."
+  course: rust
+  lesson: 74
+- term: build.rs
+  aliases: [build script]
+  uz: "Paket ildizidagi, paket kompilyatsiyasidan oldin ishga tushadigan Rust dasturi. U kod generatsiya qiladi, C kutubxonasini yig'adi va `cargo::` qatorlari bilan Cargo'ga ma'lumot beradi."
+  course: rust
+  lesson: 74
+- term: OUT_DIR
+  aliases: []
+  uz: "Cargo build script'ga beradigan papka: script natijalari (generatsiya qilingan fayllar) shu yerga yoziladi va `include!(concat!(env!(\"OUT_DIR\"), \"/fayl.rs\"))` bilan ulanadi."
+  course: rust
+  lesson: 74
+- term: rerun-if-changed
+  aliases: []
+  uz: "`cargo::rerun-if-changed=PATH` yo'riqnomasi: build script faqat ko'rsatilgan fayl o'zgarganda qayta ishga tushadi. Yo'riqnoma bo'lmasa, paketdagi har o'zgarish qayta ishga tushiradi."
+  course: rust
+  lesson: 74
+- term: check-cfg
+  aliases: [unexpected_cfgs]
+  uz: "Kompilyator tekshiradigan kutilgan cfg nomlari va qiymatlari ro'yxati. Maxsus cfg e'lon qilinmasa, `unexpected_cfgs` lint'i ogohlantiradi (matn xatolarini ushlaydi)."
+  course: rust
+  lesson: 74
+- term: feature unification
+  aliases: []
+  uz: "Cargo bitta dependency'ni ishlatadigan hamma paketlar so'ragan feature'larning birlashmasini yoqishi. Shu sababli feature'lar additive bo'lishi kerak."
+  course: rust
+  lesson: 74

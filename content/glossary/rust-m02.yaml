@@ -1,0 +1,86 @@
+- term: stack
+  uz: "Funksiya chaqiruvlari uchun ajratiladigan tez xotira: lokal o'zgaruvchilar tartib bilan qo'yiladi va funksiya tugaganda o'chadi. Tip o'lchami kompilyatsiya vaqtida ma'lum bo'lishi kerak."
+  course: rust
+  lesson: 9
+- term: ownership
+  aliases: [egalik]
+  uz: "Rust'da har bir qiymatning bitta egasi bo'ladi; ega scope'dan chiqqanda qiymat avtomatik drop qilinadi. Bu qoida garbage collector'siz xotira xavfsizligini beradi."
+  course: rust
+  lesson: 10
+- term: move
+  aliases: [ko'chirish]
+  uz: "Qiymatga egalikni boshqa o'zgaruvchi yoki funksiyaga o'tkazish. Ko'chirilgandan keyin eski o'zgaruvchidan foydalanib bo'lmaydi (E0382)."
+  course: rust
+  lesson: 10
+- term: partial move
+  uz: "Struct yoki tuple'ning faqat bir maydonini ko'chirish: ko'chirilgan maydon yaroqsiz bo'ladi, qolganlari ishlatilishi mumkin, lekin butun qiymatni birdan ishlatib bo'lmaydi."
+  course: rust
+  lesson: 10
+- term: Copy
+  uz: "Qiymat o'tkazilganda ko'chirilmasdan bit-bit nusxalanishini bildiruvchi trait (butun va suzuvchi sonlar, bool, char). Drop yoki heap'ga egalik qiluvchi tiplar Copy bo'la olmaydi."
+  course: rust
+  lesson: 11
+- term: Clone
+  uz: "`.clone()` metodi orqali qiymatning aniq (ochiq) nusxasini yaratuvchi trait. String va Vec uchun heap ma'lumot ham nusxalanadi, shuning uchun u qimmat bo'lishi mumkin."
+  course: rust
+  lesson: 11
+- term: borrow checker
+  uz: "Compiler'ning reference qoidalarini tekshiradigan qismi: bir vaqtda bitta &mut yoki ko'p &, va reference egasidan uzoq yashamasligi kerak."
+  course: rust
+  lesson: 12
+- term: reborrow
+  uz: "Mavjud reference orqali qisqa muddatga yangi reference olish (`&mut *r`). Compiler uni funksiyaga uzatishda avtomatik qiladi, shuning uchun `&mut` argument uzatilgandan keyin ham ishlatiladi."
+  course: rust
+  lesson: 12
+- term: NLL
+  uz: "Non-lexical lifetimes: reference'ning yashash muddati scope oxirigacha emas, uning oxirgi ishlatilgan joyigacha hisoblanadi. Shu sababli ko'p eski borrow xatolari yo'qolgan."
+  course: rust
+  lesson: 13
+- term: two-phase borrow
+  uz: "`v.push(v.len())` kabi chaqiruvlarga ruxsat beruvchi qoida: `&mut` qarz avval 'zaxiralanadi', argumentlar hisoblanadi (o'qish mumkin), keyin faollashadi."
+  course: rust
+  lesson: 13
+- term: string slice
+  aliases: ["&str"]
+  uz: "Matnning bir qismiga (yoki butun matnga) reference: `&str`. U baytlarga egalik qilmaydi, UTF-8 bo'lishi kafolatlanadi."
+  course: rust
+  lesson: 14
+- term: char chegarasi
+  uz: "UTF-8 matnda belgi chegarasi: kesim faqat belgi boshlanadigan bayt indeksida bo'linishi mumkin. Belgi o'rtasidan kesilsa dastur panic qiladi."
+  course: rust
+  lesson: 14
+- term: lifetime
+  aliases: [lifetime'lar]
+  uz: "Reference yaroqli bo'lgan kod oralig'i. Compiler uni tekshiradi; `'a` kabi nomlar reference'lar o'rtasidagi bog'liqlikni imzoda ifodalaydi."
+  course: rust
+  lesson: 16
+- term: lifetime elision
+  uz: "Oddiy hollarda lifetime'larni yozmaslikka imkon beruvchi uch qoida: har bir kirish reference'i o'z lifetime'ini oladi, bitta bo'lsa u chiqishga beriladi, `&self` bo'lsa chiqish `self` ga bog'lanadi."
+  course: rust
+  lesson: 17
+- term: outlives bound
+  aliases: [outlives]
+  uz: "`'b: 'a` shaklidagi cheklov: 'b kamida 'a kabi uzoq yashaydi. Shunda 'b reference'ini 'a kutilgan joyda ishlatish xavfsiz."
+  course: rust
+  lesson: 18
+- term: variance
+  uz: "Lifetime yoki tip parametri o'zgarganda tipning subtyping munosabati qanday o'tishini belgilaydi: covariant, contravariant yoki invariant. `&T` covariant, `&mut T` esa T bo'yicha invariant."
+  course: rust
+  lesson: 18
+- term: split_at_mut
+  uz: "Bitta `&mut [T]` ni ikkita kesishmaydigan `&mut [T]` ga bo'luvchi metod: ikki elementni bir vaqtda o'zgartirishning xavfsiz usuli."
+  course: rust
+  lesson: 19
+- term: mem::take
+  uz: "`std::mem::take(&mut x)`: x'dagi qiymatni olib, o'rniga Default qiymat qo'yadi. `&mut` orqali maydondan egalik bilan qiymat chiqarishning xavfsiz usuli (E0507 o'rniga)."
+  course: rust
+  lesson: 19
+- term: "two-phase borrow"
+  aliases: ["ikki bosqichli qarz"]
+  uz: "`&mut` qarz avval \"zaxiralanadi\" (shu paytda o'qish mumkin), argumentlar hisoblangach faollashadi. Shu sababli `v.push(v.len())` kompilyatsiya bo'ladi."
+  course: rust
+  lesson: 19
+- term: IntoIterator
+  uz: "`for` sikli va `.into_iter()` ishlatadigan trait: Vec, massiv, iterator va boshqalarni bitta imzo bilan qabul qilish uchun parametr sifatida yoziladi."
+  course: rust
+  lesson: 20

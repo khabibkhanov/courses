@@ -1,0 +1,151 @@
+slug: rust
+title: Rust
+subtitle: Rust tili, ownership modeli, concurrency va backend servislar - 90 darslik to'liq kurs
+description: >-
+  Rust'ni noldan production'gacha o'rgatuvchi chuqur kurs: ownership, borrowing va lifetime'lar,
+  trait va generics, xatolar bilan ishlash, iterator va smart pointer'lar, thread'lar va atomic'lar,
+  async Rust va tokio, unsafe, FFI va makroslar, axum, sqlx va PostgreSQL bilan backend, profiling
+  va deploy. Asosiy manbalar: The Rust Programming Language, The Rust Reference, Rustonomicon,
+  standart kutubxona hujjatlari, Tokio va release notes (Rust 1.100 gacha, edition 2024).
+audience: "Boshqa tilda (masalan, Node.js/TypeScript, Go yoki Python) tajribasi bor dasturchilar uchun. Rust'ni bilish shart emas: til noldan, lekin dasturlash asoslarini qayta tushuntirmasdan o'rgatiladi. Asosiy e'tibor Rust'ga xos g'oyalarga: ownership, borrow checker, tiplar tizimi va xavfsiz concurrency. Misollar real servislar atrofida: telemetriya, buyurtmalar, to'lovlar."
+order: 6
+color: "#ce422b"
+format: clean-code
+passScore: 1
+library:
+  - { title: "The Rust Programming Language", by: "Steve Klabnik, Carol Nichols, Chris Krycho", href: "https://doc.rust-lang.org/book/" }
+  - { title: "The Rust Reference", by: "Rust team", href: "https://doc.rust-lang.org/reference/" }
+  - { title: "The Rustonomicon", by: "Rust team", href: "https://doc.rust-lang.org/nomicon/" }
+  - { title: "Rust Atomics and Locks", by: "Mara Bos", href: "https://marabos.nl/atomics/" }
+  - { title: "Tokio Tutorial", by: "Tokio team", href: "https://tokio.rs/tokio/tutorial" }
+modules:
+  - n: 1
+    title: Asoslar va toolchain
+    goal: "Toolchain, tiplar, ifodalar, boshqaruv oqimi va pattern matching: Rust kodini o'qish va yozish uchun poydevor"
+    lessons:
+      - { n: 1, slug: rust-nima-uchun, title: "Rust nima uchun: xavfsizlik, tezlik, edition'lar va release sikli", sources: [rust-book, edition-guide, rust-forge-release] }
+      - { n: 2, slug: rustup-cargo, title: "Toolchain: rustup, cargo, Cargo.toml va crate tuzilishi", sources: [rust-book, cargo-book, rustup-book] }
+      - { n: 3, slug: ozgaruvchilar-tiplar, title: "O'zgaruvchilar, mutability, shadowing va skalyar tiplar", sources: [rust-book, rust-ref, rust-std] }
+      - { n: 4, slug: butun-son-overflow, title: "Butun sonlar, overflow va konversiyalar: as, From va TryFrom", sources: [rust-book, rust-ref, rust-std] }
+      - { n: 5, slug: ifoda-va-funksiya, title: "Ifoda va statement, funksiyalar va blok qiymati", sources: [rust-book, rust-ref, rust-by-example] }
+      - { n: 6, slug: boshqaruv-oqimi, title: "Boshqaruv oqimi: if, loop, while, for va label'lar", sources: [rust-book, rust-ref, rust-by-example] }
+      - { n: 7, slug: tuple-array-slice, title: "Tuple, array, slice va &str: birinchi tanishuv", sources: [rust-book, rust-ref, rust-std] }
+      - { n: 8, slug: match-pattern, title: "match, pattern'lar, if let va let-else", sources: [rust-book, rust-ref, rust-by-example] }
+  - n: 2
+    title: "Ownership, borrowing va lifetime'lar"
+    goal: "Rust'ning markaziy g'oyasi: kim egalik qiladi, kim qarz oladi va reference qancha yashaydi"
+    lessons:
+      - { n: 9, slug: stack-heap, title: "Stack, heap va Rust xotirani qanday boshqaradi", sources: [rust-book, rust-ref, rust-std] }
+      - { n: 10, slug: ownership-qoidalari, title: "Ownership qoidalari, move va Drop", sources: [rust-book, rust-ref, rust-std] }
+      - { n: 11, slug: copy-clone, title: "Copy va Clone: qachon nusxa olinadi", sources: [rust-book, rust-std, api-guidelines] }
+      - { n: 12, slug: references-borrowing, title: "Reference va borrowing: & va &mut qoidalari", sources: [rust-book, rust-ref, rust-nomicon] }
+      - { n: 13, slug: borrow-checker-nll, title: "Borrow checker ichida: NLL va two-phase borrow", sources: [rfc-nll, rustc-dev-guide, rust-book] }
+      - { n: 14, slug: string-va-str, title: "String va &str: UTF-8, egalik va slice'lar", sources: [rust-book, rust-std, rust-ref] }
+      - { n: 15, slug: slice-va-vec, title: "Slice va Vec: egalik va qarz olish amaliyotda", sources: [rust-book, rust-std, api-guidelines] }
+      - { n: 16, slug: lifetime-asoslari, title: "Lifetime'lar: annotatsiya nima uchun kerak", sources: [rust-book, rust-ref, rust-nomicon] }
+      - { n: 17, slug: lifetime-elision, title: "Lifetime elision qoidalari va struct'dagi reference'lar", sources: [rust-ref, rust-book, rust-nomicon] }
+      - { n: 18, slug: lifetime-chuqur, title: "'static, lifetime bound'lar va variance", sources: [rust-nomicon, rust-ref, rust-std] }
+      - { n: 19, slug: borrow-checker-patternlar, title: "Borrow checker bilan ishlash: index, split_at_mut, mem::take", sources: [rust-std, rust-book, rust-nomicon] }
+      - { n: 20, slug: ownership-api-dizayn, title: "Ownership bilan API dizayni: nimani qabul qilish va nimani qaytarish", sources: [api-guidelines, rust-book, rust-std] }
+  - n: 3
+    title: "Tiplar tizimi: struct, enum, trait, generics"
+    goal: "Ma'lumotni tiplar bilan modellashtirish, trait'lar orqali umumiy xatti-harakat, static va dynamic dispatch"
+    lessons:
+      - { n: 21, slug: struct-metodlar, title: "Struct, impl bloklari va metodlar: self, &self, &mut self", sources: [rust-book, rust-ref, api-guidelines] }
+      - { n: 22, slug: enum-option, title: "Enum va Option: null'siz dunyo", sources: [rust-book, rust-std, rust-ref] }
+      - { n: 23, slug: enum-modellash, title: "Enum bilan holatni modellashtirish: noto'g'ri holat ifodalanmasin", sources: [rust-book, api-guidelines, rust-by-example] }
+      - { n: 24, slug: trait-asoslari, title: "Trait'lar: umumiy xatti-harakatni ta'riflash", sources: [rust-book, rust-ref, rust-std] }
+      - { n: 25, slug: generics, title: "Generics, trait bound va where", sources: [rust-book, rust-ref, rust-by-example] }
+      - { n: 26, slug: std-traitlar, title: "Standart trait'lar: Debug, Display, PartialEq, Eq, Hash, Ord, Default", sources: [rust-std, api-guidelines, rust-book] }
+      - { n: 27, slug: konversiya-traitlari, title: "Konversiya trait'lari: From/Into, TryFrom, AsRef va Borrow", sources: [rust-std, api-guidelines, rust-book] }
+      - { n: 28, slug: associated-types, title: "Associated type, associated const va generic trait'lar farqi", sources: [rust-book, rust-ref, rust-std] }
+      - { n: 29, slug: trait-object, title: "Trait object: dyn Trait, vtable va dyn compatibility", sources: [rust-book, rust-ref, rust-std] }
+      - { n: 30, slug: dispatch-va-orphan, title: "Static va dynamic dispatch, monomorphization narxi, newtype va orphan rule", sources: [rust-book, rust-ref, perf-book] }
+  - n: 4
+    title: "Xatolar, modullar va API dizayni"
+    goal: "Result asosidagi xato boshqaruvi, modul va crate tuzilishi, Cargo, semver, hujjat va testlar"
+    lessons:
+      - { n: 31, slug: panic-va-result, title: "panic! va Result: tiklanadigan va tiklanmaydigan xatolar", sources: [rust-book, rust-std, api-guidelines] }
+      - { n: 32, slug: savol-operatori, title: "? operatori, From orqali xato konversiyasi va Option bilan ishlash", sources: [rust-book, rust-ref, rust-std] }
+      - { n: 33, slug: xato-tiplari, title: "O'z xato tiplaringiz: enum, Error trait va source zanjiri", sources: [rust-std, api-guidelines, rust-book] }
+      - { n: 34, slug: thiserror-anyhow, title: "thiserror va anyhow: kutubxona va ilova uchun xatolar", sources: [thiserror, anyhow, rust-std] }
+      - { n: 35, slug: modul-tizimi, title: "Modul tizimi: mod, use, pub, visibility va fayl tuzilishi", sources: [rust-book, rust-ref, edition-guide] }
+      - { n: 36, slug: cargo-chuqur, title: "Cargo chuqur: workspace, features, profile va Cargo.lock", sources: [cargo-book, rust-book, edition-guide] }
+      - { n: 37, slug: semver-api, title: "Crate nashr qilish, semver va API guidelines", sources: [cargo-book, api-guidelines, rust-book] }
+      - { n: 38, slug: hujjat-va-test, title: "Hujjat va testlar: doc comment, doctest, unit va integration test", sources: [rust-book, rustdoc-book, cargo-book] }
+  - n: 5
+    title: "Kolleksiyalar, iterator'lar, closure'lar va smart pointer'lar"
+    goal: "Standart kolleksiyalar ichi, iterator va closure mexanikasi, Box, Rc, RefCell va Cow"
+    lessons:
+      - { n: 39, slug: vec-ichi, title: "Vec ichki tuzilishi: capacity, o'sish va reallocation", sources: [rust-std, rust-nomicon, perf-book] }
+      - { n: 40, slug: hashmap-btreemap, title: "HashMap, BTreeMap, HashSet va Entry API", sources: [rust-std, rust-book, perf-book] }
+      - { n: 41, slug: closurelar, title: "Closure'lar: capture rejimlari va Fn, FnMut, FnOnce", sources: [rust-book, rust-ref, rust-std] }
+      - { n: 42, slug: iterator-trait, title: "Iterator trait'i: next, lazy baholash, iter, iter_mut va into_iter", sources: [rust-book, rust-std, rust-ref] }
+      - { n: 43, slug: iterator-adapterlar, title: "Iterator adapter'lari: map, filter, fold, collect va zero-cost abstraction", sources: [rust-std, rust-book, perf-book] }
+      - { n: 44, slug: oz-iterator, title: "O'z iterator'ingiz va impl Trait qaytarish", sources: [rust-std, rust-ref, edition-guide] }
+      - { n: 45, slug: box, title: "Box<T>: heap, rekursiv tiplar va trait object'lar", sources: [rust-book, rust-std, rust-ref] }
+      - { n: 46, slug: rc-refcell, title: "Rc va RefCell: umumiy egalik va interior mutability", sources: [rust-book, rust-std, rust-nomicon] }
+      - { n: 47, slug: weak-va-sikllar, title: "Weak, reference sikllari va daraxt/graf tuzilmalari", sources: [rust-book, rust-std, rust-nomicon] }
+      - { n: 48, slug: deref-drop-cow, title: "Deref, Drop tartibi va Cow", sources: [rust-std, rust-ref, api-guidelines] }
+  - n: 6
+    title: Concurrency
+    goal: "Thread'lar, Send/Sync, lock'lar, channel'lar, atomic'lar va memory ordering"
+    lessons:
+      - { n: 49, slug: threadlar, title: "Thread'lar: spawn, join, move closure va scoped thread'lar", sources: [rust-book, rust-std, atomics-book] }
+      - { n: 50, slug: send-sync, title: "Send va Sync: compiler data race'ni qanday taqiqlaydi", sources: [rust-nomicon, rust-std, atomics-book] }
+      - { n: 51, slug: arc-mutex-rwlock, title: "Arc, Mutex va RwLock: umumiy holat", sources: [rust-std, atomics-book, rust-book] }
+      - { n: 52, slug: channellar, title: "Channel'lar: mpsc, sync_channel va backpressure", sources: [rust-std, rust-book, atomics-book] }
+      - { n: 53, slug: atomic-ordering, title: "Atomic'lar va memory ordering: Relaxed, Acquire/Release, SeqCst", sources: [atomics-book, rust-std, rust-nomicon] }
+      - { n: 54, slug: condvar-oncelock, title: "Condvar, Barrier, OnceLock va LazyLock", sources: [rust-std, atomics-book, rust-releases] }
+      - { n: 55, slug: deadlock-poison, title: "Deadlock, lock poisoning va lock dizayni", sources: [rust-std, atomics-book, rust-nomicon] }
+      - { n: 56, slug: rayon, title: "Data parallelism: rayon va ishni bo'lish", sources: [rayon, rust-std, perf-book] }
+  - n: 7
+    title: Async Rust
+    goal: "Future va poll modeli, tokio runtime, task'lar, cancellation, Pin, stream'lar va async tuzoqlari"
+    lessons:
+      - { n: 57, slug: async-nima-uchun, title: "Async nima uchun: thread'lar va Node.js event loop bilan taqqoslash", sources: [async-book, tokio-tutorial, rust-std] }
+      - { n: 58, slug: future-poll, title: "Future trait'i, poll, Waker va state machine", sources: [rust-std, async-book, rust-ref] }
+      - { n: 59, slug: tokio-runtime, title: "Tokio runtime: executor, worker thread'lar va #[tokio::main]", sources: [tokio-docs, tokio-tutorial, async-book] }
+      - { n: 60, slug: task-spawn, title: "Task'lar: spawn, JoinHandle, JoinSet va 'static talabi", sources: [tokio-docs, tokio-tutorial, rust-std] }
+      - { n: 61, slug: async-io, title: "Async I/O: TcpListener, AsyncRead/AsyncWrite va echo server", sources: [tokio-tutorial, tokio-docs, async-book] }
+      - { n: 62, slug: select-cancellation, title: "select!, timeout va cancellation safety", sources: [tokio-docs, tokio-tutorial, async-book] }
+      - { n: 63, slug: async-sync, title: "Async sinxronizatsiya: Mutex, mpsc, oneshot, broadcast va watch", sources: [tokio-docs, tokio-tutorial, rust-std] }
+      - { n: 64, slug: pin-unpin, title: "Pin va Unpin: self-referential future'lar", sources: [rust-std, async-book, rust-ref] }
+      - { n: 65, slug: async-trait-stream, title: "Trait'lardagi async fn va Stream'lar", sources: [rust-blog-async-fn-trait, tokio-docs, rust-ref] }
+      - { n: 66, slug: async-tuzoqlar, title: "Async tuzoqlari: blocking kod, spawn_blocking, backpressure va graceful shutdown", sources: [tokio-docs, tokio-tutorial, async-book] }
+  - n: 8
+    title: "Unsafe, FFI va makroslar"
+    goal: "Xotira joylashuvi, unsafe va soundness, Miri, C bilan ishlash, declarative va procedural makroslar"
+    lessons:
+      - { n: 67, slug: xotira-layout, title: "Xotira joylashuvi: size, align, repr(C) va niche optimizatsiyasi", sources: [rust-ref, rust-nomicon, rust-std] }
+      - { n: 68, slug: unsafe-asoslari, title: "unsafe: beshta superkuch va soundness", sources: [rust-book, rust-nomicon, rust-ref] }
+      - { n: 69, slug: raw-pointer, title: "Raw pointer'lar, MaybeUninit va undefined behavior", sources: [rust-nomicon, rust-std, rust-ref] }
+      - { n: 70, slug: safe-abstraction-miri, title: "Xavfsiz abstraksiya qurish va Miri bilan tekshirish", sources: [miri, rust-nomicon, rust-std] }
+      - { n: 71, slug: ffi, title: "FFI: C kodini chaqirish va Rust'ni C'ga ochish", sources: [rust-nomicon, rust-ref, edition-guide] }
+      - { n: 72, slug: macro-rules, title: "Declarative makroslar: macro_rules!", sources: [rust-ref, tlborm, rust-book] }
+      - { n: 73, slug: proc-macro, title: "Procedural makroslar: derive, attribute va function-like", sources: [rust-ref, syn, rust-book] }
+      - { n: 74, slug: build-rs-cfg, title: "build.rs, cfg va shartli kompilyatsiya", sources: [cargo-book, rust-ref, rustc-book] }
+  - n: 9
+    title: "Backend: axum, sqlx, PostgreSQL"
+    goal: "Production HTTP servis: serde, axum va tower, sqlx bilan PostgreSQL, tracing, konfiguratsiya, test va xavfsizlik"
+    lessons:
+      - { n: 75, slug: serde, title: "serde: serializatsiya va deserializatsiya", sources: [serde, serde-json, rust-std] }
+      - { n: 76, slug: axum-asoslari, title: "axum: router, handler va extractor'lar", sources: [axum, tokio-docs, tower] }
+      - { n: 77, slug: axum-state-xato, title: "axum: state, IntoResponse va xatolarni javobga aylantirish", sources: [axum, thiserror, rust-std] }
+      - { n: 78, slug: tower-middleware, title: "tower: Service, Layer va middleware", sources: [tower, tower-http, axum] }
+      - { n: 79, slug: sqlx-postgres, title: "sqlx va PostgreSQL: pool, query va compile-time tekshiruv", sources: [sqlx, sqlx-docs, pg-docs] }
+      - { n: 80, slug: tranzaksiya-migratsiya, title: "Tranzaksiyalar, migratsiyalar va repository qatlami", sources: [sqlx-docs, sqlx, pg-docs] }
+      - { n: 81, slug: tracing, title: "tracing: structured logging va span'lar", sources: [tracing, tracing-subscriber, tokio-docs] }
+      - { n: 82, slug: config-redis-http, title: "Konfiguratsiya, Redis va tashqi HTTP so'rovlar", sources: [redis-rs, reqwest, rust-std] }
+      - { n: 83, slug: backend-testlash, title: "Backend'ni testlash: handler testlari, test baza va fake'lar", sources: [axum, sqlx-docs, rust-book] }
+      - { n: 84, slug: auth-xavfsizlik, title: "Autentifikatsiya, parol hash va kirish validatsiyasi", sources: [argon2, owasp-password, axum] }
+  - n: 10
+    title: "Performance, production va yakuniy loyiha"
+    goal: "O'lchash, profiling, optimizatsiya, sifat vositalari, deploy va hamma narsani birlashtiruvchi loyiha"
+    lessons:
+      - { n: 85, slug: benchmark, title: "Benchmark: criterion va to'g'ri o'lchash", sources: [criterion, perf-book, rust-std] }
+      - { n: 86, slug: profiling, title: "Profiling: flamegraph, perf va allocation'lar", sources: [flamegraph, perf-book, cargo-book] }
+      - { n: 87, slug: optimizatsiya, title: "Optimizatsiya: allocation'ni kamaytirish, release profile va LTO", sources: [perf-book, cargo-book, rust-std] }
+      - { n: 88, slug: clippy-ci, title: "Sifat: clippy, rustfmt, cargo-deny va CI", sources: [clippy, cargo-deny, rustfmt] }
+      - { n: 89, slug: deploy-docker, title: "Deploy: static binary, Docker multi-stage va cross-compile", sources: [cargo-book, rustc-book, docker-multistage] }
+      - { n: 90, slug: capstone, title: "Yakuniy loyiha: telemetriya qabul qilish servisi", sources: [axum, sqlx, tokio-docs] }

@@ -1,0 +1,120 @@
+- term: capacity
+  aliases: []
+  uz: "Vec ajratib qo'ygan joyning elementlar soni (len'dan farqli). len capacity'ga yetgach, keyingi push heap'da yangi, kattaroq joy so'raydi."
+  course: rust
+  lesson: 39
+- term: reallocation
+  aliases: []
+  uz: "Vec to'lganda elementlarni yangi, kattaroq heap bloklariga ko'chirish. Eski manzillar yaroqsiz bo'ladi, shuning uchun Rust push paytida element reference'ini yashatmaydi."
+  course: rust
+  lesson: 39
+- term: Entry API
+  aliases: [entry API]
+  uz: "HashMap::entry orqali kalit bor-yo'qligini bir marta qidirib, keyin joyiga qarab qiymat qo'shish yoki o'zgartirish usuli (or_insert, or_default, and_modify)."
+  course: rust
+  lesson: 40
+- term: SipHash
+  aliases: []
+  uz: "HashMap'ning standart hash funksiyasi (RandomState orqali). Hash flooding hujumiga chidamliligi uchun tanlangan; hujjat uni kelajakda almashtirilishi mumkinligini aytadi."
+  course: rust
+  lesson: 40
+- term: hash flooding
+  aliases: [HashDoS]
+  uz: "Hujumchi bir xil hash beradigan ko'p kalit yuborib, HashMap'ni sekinlashtiradigan hujum. Tasodifiy seed bunga qarshi himoya qiladi."
+  course: rust
+  lesson: 40
+- term: capture
+  aliases: [capture qilish]
+  uz: "Closure o'z tanasida ishlatilgan tashqi o'zgaruvchilarni olishi: reference (& yoki &mut) yoki qiymat sifatida (move)."
+  course: rust
+  lesson: 41
+- term: FnOnce
+  aliases: []
+  uz: "Faqat bir marta chaqirilishi mumkin bo'lgan closure trait'i: tanasi captured qiymatni iste'mol qiladi (move qiladi). Har closure kamida FnOnce'dir."
+  course: rust
+  lesson: 41
+- term: FnMut
+  aliases: []
+  uz: "Captured holatni o'zgartiradigan, shuning uchun &mut self bilan chaqiriladigan closure trait'i. Ko'p marta chaqirish mumkin."
+  course: rust
+  lesson: 41
+- term: Fn
+  aliases: []
+  uz: "Captured qiymatlarni faqat o'qiydigan, &self bilan chaqiriladigan closure trait'i. Bir vaqtda ko'p joydan chaqirish mumkin."
+  course: rust
+  lesson: 41
+- term: iterator
+  aliases: [iterator'lar, Iterator]
+  uz: "next() metodi orqali elementlarni birin-ketin beradigan, tugaganda None qaytaradigan qiymat (Iterator trait'i)."
+  course: rust
+  lesson: 42
+- term: lazy evaluation
+  aliases: [lazy]
+  uz: "Iterator adapter'lari (map, filter) chaqirilganda hech narsa hisoblamasligi: ish consumer (collect, sum, for) next() ni chaqirgandagina bajariladi."
+  course: rust
+  lesson: 42
+- term: adapter
+  aliases: [adapter'lar, iterator adapter]
+  uz: "Iterator'ni boshqa iterator'ga aylantiradigan metod (map, filter, zip, take). Lazy bo'ladi va yangi struct qaytaradi."
+  course: rust
+  lesson: 43
+- term: consuming
+  aliases: []
+  uz: "Iterator'ni oxirigacha yurgizib, yakuniy natija beradigan metod (collect, sum, count, fold). Lazy zanjirni haqiqatan ishga tushiradi."
+  course: rust
+  lesson: 42
+- term: smart pointer
+  aliases: [smart pointer'lar]
+  uz: "Pointer kabi ishlaydigan (Deref), lekin qo'shimcha ma'no va egalik qoidasi bor tip: Box, Rc, RefCell, Vec va String ham shunday."
+  course: rust
+  lesson: 45
+- term: Box
+  aliases: [Box<T>]
+  uz: "Qiymatni heap'ga qo'yadigan va yagona egalikni saqlaydigan smart pointer. Rekursiv tiplar va trait object'lar uchun kerak."
+  course: rust
+  lesson: 45
+- term: Rc
+  aliases: [Rc<T>]
+  uz: "Bir qiymatga bir nechta egalik beradigan, bitta thread uchun reference-counted pointer. Clone faqat sanagichni oshiradi, ichidagini nusxalamaydi."
+  course: rust
+  lesson: 46
+- term: strong count
+  aliases: [strong_count]
+  uz: "Rc qiymatiga hozir nechta Rc egalik qilayotganini ko'rsatuvchi sanagich. 0 ga tushganda qiymat drop qilinadi."
+  course: rust
+  lesson: 46
+- term: interior mutability
+  aliases: []
+  uz: "Immutable reference orqali ham ichidagini o'zgartira olish naqshi (Cell, RefCell). Borrow qoidalari compile vaqtida emas, ish vaqtida tekshiriladi."
+  course: rust
+  lesson: 46
+- term: RefCell
+  aliases: [RefCell<T>]
+  uz: "Borrow qoidalarini ish vaqtida tekshiradigan interior mutability tipi. Qoida buzilsa (masalan, ikki &mut) panic qiladi."
+  course: rust
+  lesson: 46
+- term: Weak
+  aliases: [Weak<T>]
+  uz: "Rc qiymatiga egalik qilmaydigan reference. upgrade() qiymat tirik bo'lsa Some(Rc), bo'lmasa None beradi; sikllarni uzish uchun ishlatiladi."
+  course: rust
+  lesson: 47
+- term: Deref
+  aliases: [Deref trait]
+  uz: "Tip qiymatini unga ishora qilgan reference kabi ishlatishga imkon beradigan trait (*x). Smart pointer'larning asosi."
+  course: rust
+  lesson: 48
+- term: deref coercion
+  aliases: []
+  uz: "Compiler &Box<T>, &String kabi referencelarni Deref zanjiri orqali avtomatik &T, &str ga aylantirishi."
+  course: rust
+  lesson: 48
+- term: Drop
+  aliases: [Drop trait]
+  uz: "Qiymat scope'dan chiqqanda avtomatik chaqiriladigan drop() metodli trait. Resurslarni bo'shatish (RAII) shunga tayanadi."
+  course: rust
+  lesson: 48
+- term: Cow
+  aliases: [Cow<T>]
+  uz: "Clone-on-write: ma'lumotni qarz (Borrowed) yoki egalik qilingan (Owned) holda saqlaydigan enum. Faqat o'zgartirish kerak bo'lganda nusxa oladi."
+  course: rust
+  lesson: 48

@@ -1,0 +1,85 @@
+- term: unwinding
+  aliases: ["stack unwinding"]
+  uz: "Panic paytida stack'dan ketma-ket ko'tarilib, har bir freymdagi qiymatlarning drop'ini chaqirish jarayoni. `panic = \"abort\"` sozlamasida o'rniga dastur darhol to'xtatiladi."
+  course: rust
+  lesson: 31
+- term: tiklanadigan xato
+  aliases: ["recoverable error"]
+  uz: "Chaqiruvchi hal qilishi mumkin bo'lgan xato (fayl topilmadi, noto'g'ri kiritish). Rust'da u `Result<T, E>` qiymati sifatida qaytariladi, panic bilan emas."
+  course: rust
+  lesson: 31
+- term: "? operatori"
+  aliases: ["? operator", "question mark operator", "savol operatori"]
+  uz: "`Result` yoki `Option` ichidan muvaffaqiyatli qiymatni chiqaradi, xato yoki `None` bo'lsa funksiyadan darhol qaytadi. Xatoni qaytarishdan oldin `From::from` orqali kerakli tipga o'tkazadi."
+  course: rust
+  lesson: 32
+- term: error source
+  aliases: ["source()", "source zanjiri", "error chain"]
+  uz: "`Error::source` orqali xatoning sababi bo'lgan quyi xatoga havola. Zanjirni aylanib chiqib, to'liq sababni foydalanuvchiga ko'rsatish mumkin."
+  course: rust
+  lesson: 33
+- term: thiserror
+  aliases: []
+  uz: "Kutubxonalar uchun derive makrosi: `#[error(\"...\")]` va `#[from]` atributlaridan `Display`, `Error` va `From` implementatsiyalarini avtomatik yozadi."
+  course: rust
+  lesson: 34
+- term: anyhow
+  aliases: []
+  uz: "Ilovalar uchun qulay xato turi: har qanday xatoni `anyhow::Error`ga o'raydi, `.context()` bilan izoh qo'shadi. Chaqiruvchi xato turiga qarab tarmoqlanishi kerak bo'lmagan joyda ishlatiladi."
+  course: rust
+  lesson: 34
+- term: module
+  aliases: ["modul"]
+  uz: "Kod va uning ko'rinishini (visibility) guruhlaydigan nomlar maydoni. `mod` bilan e'lon qilinadi, elementlar sukut bo'yicha o'z modulidan tashqarida private bo'ladi."
+  course: rust
+  lesson: 35
+- term: visibility
+  aliases: ["ko'rinish", "pub(crate)"]
+  uz: "Element qayerdan murojaat qilinishi mumkinligini belgilaydi: private (modul va uning bolalari), `pub(crate)`, `pub(super)`, `pub(in path)` yoki to'liq `pub`."
+  course: rust
+  lesson: 35
+- term: re-export
+  aliases: ["pub use", "qayta eksport"]
+  uz: "`pub use` bilan elementni boshqa yo'ldan ham ochish. Ichki fayl tuzilishini yashirib, tashqariga qulay va barqaror yo'l beradi."
+  course: rust
+  lesson: 35
+- term: workspace
+  aliases: ["Cargo workspace"]
+  uz: "Bir nechta crate'ni bitta `Cargo.lock` va umumiy `target/` bilan boshqaradigan Cargo tuzilmasi. Umumiy versiya va bog'liqliklar `[workspace.dependencies]`da turadi."
+  course: rust
+  lesson: 36
+- term: Cargo feature
+  aliases: ["feature", "cargo features"]
+  uz: "Crate'ning ixtiyoriy qismini yoqadigan nom (`cfg(feature = \"...\")`). Feature'lar qo'shiluvchan: bir nechta bog'liq crate so'ragan feature'lar birlashtiriladi."
+  course: rust
+  lesson: 36
+- term: profile
+  aliases: ["release profile", "build profile"]
+  uz: "Cargo'ning kompilyatsiya sozlamalari to'plami (`dev`, `release` yoki o'zingiz yaratgan): optimizatsiya darajasi, overflow-checks, debug-assertions, lto va boshqalar."
+  course: rust
+  lesson: 36
+- term: semver
+  aliases: ["semantic versioning", "semantik versiyalash"]
+  uz: "`MAJOR.MINOR.PATCH` versiya qoidasi: buzuvchi o'zgarish MAJOR'ni, yangi imkoniyat MINOR'ni, xato tuzatish PATCH'ni oshiradi. `0.x` versiyalarda MINOR buzuvchi hisoblanadi."
+  course: rust
+  lesson: 37
+- term: "#[non_exhaustive]"
+  aliases: ["non_exhaustive"]
+  uz: "Enum yoki struct'ni keyinchalik kengaytirish mumkinligini bildiradi: tashqi crate'lar `match`da `_` shoxini yozishga majbur bo'ladi, shuning uchun variant qo'shish buzuvchi o'zgarish bo'lmaydi."
+  course: rust
+  lesson: 37
+- term: sealed trait
+  aliases: []
+  uz: "Tashqi crate'lar implement qila olmaydigan trait: u private modulda turgan supertrait talab qiladi. Kutubxona muallifiga trait'ga keyin metod qo'shish erkinligini beradi."
+  course: rust
+  lesson: 37
+- term: doctest
+  aliases: ["doc test", "doc-test"]
+  uz: "Hujjat izohidagi Rust kod bloki, `cargo test` uni kompilyatsiya qilib ishga tushiradi. Hujjat misollari eskirib qolmasligini kafolatlaydi."
+  course: rust
+  lesson: 38
+- term: integration test
+  aliases: ["integration testlar", "integration testlari"]
+  uz: "`tests/` papkasidagi fayl: alohida crate sifatida kompilyatsiya qilinadi va kutubxonaning faqat public API'sini ko'radi."
+  course: rust
+  lesson: 38

@@ -1,0 +1,240 @@
+- term: "associated function"
+  aliases: ["assotsiyalangan funksiya"]
+  uz: "`impl` blokidagi `self` qabul qilmaydigan funksiya. U `Tip::nom()` ko'rinishida chaqiriladi, konstruktorlar (`new`) odatda shunday yoziladi."
+  course: rust
+  lesson: 21
+- term: "receiver"
+  aliases: ["self parametri"]
+  uz: "Metodning birinchi parametri (`self`, `&self` yoki `&mut self`). U metod qiymatni olishini, o'qishini yoki o'zgartirishini belgilaydi."
+  course: rust
+  lesson: 21
+- term: "field init shorthand"
+  aliases: []
+  uz: "Maydon nomi va o'zgaruvchi nomi bir xil bo'lganda `Tip { x: x }` o'rniga `Tip { x }` deb yozish imkoniyati."
+  course: rust
+  lesson: 21
+- term: "tuple struct"
+  aliases: []
+  uz: "Maydonlari nomsiz, tartib raqami bilan (`.0`, `.1`) olinadigan struct. Masalan `struct Metr(f64);`."
+  course: rust
+  lesson: 21
+- term: "unit-like struct"
+  aliases: []
+  uz: "Hech qanday maydoni yo'q struct (`struct Belgi;`). U xotirada joy egallamaydi va odatda trait'ni amalga oshirish uchun ishlatiladi."
+  course: rust
+  lesson: 21
+- term: "struct update"
+  aliases: ["struct update sintaksisi"]
+  uz: "`..boshqa` yozuvi: struct'ning ko'rsatilmagan maydonlari boshqa qiymatdan olinadi. Ko'chiriladigan maydonlar bo'lsa, manba qisman ko'chiriladi."
+  course: rust
+  lesson: 21
+- term: "builder"
+  aliases: ["builder pattern"]
+  uz: "Murakkab qiymatni bosqichma-bosqich sozlab, oxirida `build()` bilan yaratadigan naqsh. Ko'p ixtiyoriy maydonli tiplar uchun qulay."
+  course: rust
+  lesson: 21
+- term: "variant"
+  aliases: []
+  uz: "Enum'ning mumkin bo'lgan shakllaridan biri. Har bir variant o'zining ma'lumotini olib yurishi mumkin."
+  course: rust
+  lesson: 22
+- term: "niche"
+  aliases: ["niche optimization"]
+  uz: "Tipning hech qachon qabul qilmaydigan bit qiymati (masalan, `&T` uchun nol manzil). Kompilyator undan `Option` kabi enum'da diskriminantni saqlash uchun foydalanadi."
+  course: rust
+  lesson: 22
+- term: "sentinel"
+  aliases: ["sentinel qiymat"]
+  uz: "\"Qiymat yo'q\" ma'nosini beruvchi maxsus qiymat (`-1`, `null`). Rust'da uning o'rniga tip darajasida `Option` ishlatiladi."
+  course: rust
+  lesson: 22
+- term: "wildcard"
+  aliases: ["wildcard pattern"]
+  uz: "`_` pattern'i: istalgan qiymatga mos keladi va uni bog'lamaydi. `match`da qolgan barcha holatlarni qamrab oladi."
+  course: rust
+  lesson: 22
+- term: "typestate"
+  aliases: ["typestate pattern"]
+  uz: "Obyektning holatini tip orqali ifodalash naqshi. Noto'g'ri holatdagi chaqiruv kompilyatsiya xatosiga aylanadi."
+  course: rust
+  lesson: 23
+- term: "guard"
+  aliases: ["match guard"]
+  uz: "`match` qo'lidagi qo'shimcha `if` sharti. Pattern mos kelsa ham shart yolg'on bo'lsa, qo'l o'tkazib yuboriladi."
+  course: rust
+  lesson: 23
+- term: "holat mashinasi"
+  aliases: ["state machine"]
+  uz: "Cheklangan holatlar va ular orasidagi o'tishlar to'plami. Rust'da odatda enum va `match` bilan modellanadi."
+  course: rust
+  lesson: 23
+- term: "trait"
+  aliases: []
+  uz: "Tiplar bajara oladigan xatti-harakat to'plamini tavsiflovchi interfeys. Tip `impl Trait for Tip` bilan uni amalga oshiradi."
+  course: rust
+  lesson: 24
+- term: "supertrait"
+  aliases: []
+  uz: "Boshqa trait'ning talabi sifatida e'lon qilingan trait (`trait B: A`). B'ni amalga oshiruvchi tip A'ni ham amalga oshirgan bo'lishi shart."
+  course: rust
+  lesson: 24
+- term: "default metod"
+  aliases: ["default method", "standart metod"]
+  uz: "Trait ichida tanasi bilan yozilgan metod. Amalga oshiruvchi tip uni o'zgartirmasa, shu tana ishlaydi."
+  course: rust
+  lesson: 24
+- term: "fully qualified sintaksis"
+  aliases: ["fully qualified syntax"]
+  uz: "`<Tip as Trait>::metod(...)` yozuvi. Bir nechta trait'da bir xil nomli metod bo'lganda qaysi biri kerakligini aniq ko'rsatadi."
+  course: rust
+  lesson: 24
+- term: "extension trait"
+  aliases: []
+  uz: "Begona tipga (masalan, `str`) yangi metod qo'shish uchun yozilgan trait. Metod faqat trait scope'da bo'lganda ko'rinadi."
+  course: rust
+  lesson: 24
+- term: "generics"
+  aliases: ["generic"]
+  uz: "Tip yoki funksiyani boshqa tip parametri bilan yozish imkoniyati (`Vec<T>`, `fn f<T>()`). Bitta kod ko'p tiplar uchun ishlaydi."
+  course: rust
+  lesson: 25
+- term: "trait bound"
+  aliases: ["bound"]
+  uz: "Generic parametrga qo'yilgan talab (`T: Display`). U `T` qanday metodlarga ega bo'lishi kerakligini belgilaydi."
+  course: rust
+  lesson: 25
+- term: "monomorphization"
+  aliases: []
+  uz: "Kompilyatsiya vaqtida generic kodning har bir ishlatilgan tip uchun alohida nusxasini yaratish. Tezlik beradi, lekin binary hajmini oshirishi mumkin."
+  course: rust
+  lesson: 25
+- term: "const generics"
+  aliases: []
+  uz: "Tip emas, qiymat (masalan, massiv uzunligi) bo'yicha parametrlash: `[T; N]`, `struct Matritsa<const N: usize>`. Rust 1.51'dan beri mavjud."
+  course: rust
+  lesson: 25
+- term: "turbofish"
+  aliases: []
+  uz: "`::<>` yozuvi (`\"5\".parse::<i32>()`). Kompilyator o'zi aniqlay olmagan generic tipni qo'lda ko'rsatadi."
+  course: rust
+  lesson: 25
+- term: "derive"
+  aliases: []
+  uz: "`#[derive(...)]` atributi: kompilyator trait amalga oshirilishini avtomatik yozib beradi (`Debug`, `Clone`, `PartialEq` va boshqalar)."
+  course: rust
+  lesson: 26
+- term: "Formatter::pad"
+  aliases: ["f.pad"]
+  uz: "`Display` ichida matnni `{:>10}` kabi kenglik, to'ldirish va tekislash sozlamalariga rioya qilib yozadi. `write!` bu sozlamalarni e'tiborsiz qoldiradi."
+  course: rust
+  lesson: 26
+- term: "refleksivlik"
+  aliases: ["reflexivity"]
+  uz: "Tenglik xossasi: har bir `a` uchun `a == a` bo'lishi. `f64` NaN tufayli buni buzadi, shuning uchun `Eq` amalga oshirmaydi."
+  course: rust
+  lesson: 26
+- term: "NaN"
+  aliases: ["Not a Number"]
+  uz: "Suzuvchi nuqtali sonlarda \"son emas\" qiymati (masalan, `0.0 / 0.0`). U o'zi bilan ham teng emas."
+  course: rust
+  lesson: 26
+- term: "fallible"
+  aliases: ["fallible konversiya"]
+  uz: "Muvaffaqiyatsiz bo'lishi mumkin bo'lgan o'tkazish. Rust'da u `TryFrom` va `Result` bilan ifodalanadi."
+  course: rust
+  lesson: 27
+- term: "infallible"
+  aliases: ["infallible konversiya"]
+  uz: "Hech qachon xato bermaydigan o'tkazish. Shunday holat uchun `From` ishlatiladi."
+  course: rust
+  lesson: 27
+- term: "lossless"
+  aliases: ["lossless konversiya"]
+  uz: "Ma'lumot yo'qolmaydigan o'tkazish (`u8` dan `u32` ga). `From` faqat shunday o'tkazishlar uchun amalga oshiriladi."
+  course: rust
+  lesson: 27
+- term: "AsRef"
+  aliases: []
+  uz: "Qiymatdan arzon havola (`&T`) olishni tavsiflovchi trait. `String` va `&str` ni birdek qabul qiluvchi funksiyalar uchun qulay."
+  course: rust
+  lesson: 27
+- term: "FromStr"
+  aliases: []
+  uz: "Satrdan qiymat yasovchi trait. `str::parse` shu trait orqali ishlaydi."
+  course: rust
+  lesson: 27
+- term: "associated type"
+  aliases: ["assotsiyalangan tip"]
+  uz: "Trait ichidagi tip o'rni (`type Item;`). Amalga oshiruvchi tip uni aniq tip bilan to'ldiradi."
+  course: rust
+  lesson: 28
+- term: "associated const"
+  aliases: ["assotsiyalangan konstanta"]
+  uz: "Trait yoki `impl` ichida e'lon qilingan konstanta (`const NOM: u32;`). Har bir tip o'z qiymatini beradi."
+  course: rust
+  lesson: 28
+- term: "GAT"
+  aliases: ["generic associated type"]
+  uz: "Generic parametrli assotsiyalangan tip (`type Item<'a>;`). Rust 1.65'da barqaror bo'lgan."
+  course: rust
+  lesson: 28
+- term: "operator overloading"
+  aliases: ["operator yuklash"]
+  uz: "`+`, `-`, `==` kabi operatorlarning o'z tipingiz uchun ishlashini `std::ops` va `PartialEq` trait'lari orqali belgilash."
+  course: rust
+  lesson: 28
+- term: "trait object"
+  aliases: []
+  uz: "`dyn Trait` tipidagi qiymatga havola yoki quti (`&dyn T`, `Box<dyn T>`). Konkret tip faqat ish vaqtida ma'lum bo'ladi."
+  course: rust
+  lesson: 29
+- term: "vtable"
+  aliases: ["virtual table"]
+  uz: "Trait object uchun metodlar manzillari jadvali. Fat pointer ichida qiymat manzili bilan birga saqlanadi."
+  course: rust
+  lesson: 29
+- term: "dyn compatibility"
+  aliases: ["object safety"]
+  uz: "Trait'dan `dyn Trait` yasash mumkinligi shartlari. Avval \"object safety\" deb atalgan, Reference'da endi \"dyn compatibility\"."
+  course: rust
+  lesson: 29
+- term: "dynamic dispatch"
+  aliases: ["dinamik dispatch"]
+  uz: "Qaysi metod chaqirilishini ish vaqtida vtable orqali tanlash. Moslashuvchan, lekin inlining'ga to'sqinlik qiladi."
+  course: rust
+  lesson: 29
+- term: "trait upcasting"
+  aliases: []
+  uz: "`&dyn Sub` ni `&dyn Super` ga o'tkazish. Rust 1.86.0'dan barqaror."
+  course: rust
+  lesson: 29
+- term: "unsized coercion"
+  aliases: []
+  uz: "Kattaligi ma'lum tipdan `dyn Trait` kabi kattaligi noma'lum tipga avtomatik o'tish (`Box<Doira>` dan `Box<dyn Shakl>` ga)."
+  course: rust
+  lesson: 29
+- term: "static dispatch"
+  aliases: ["statik dispatch"]
+  uz: "Chaqiriladigan metod kompilyatsiya vaqtida aniq bo'lishi. Generics shu usulda ishlaydi va inlining'ga imkon beradi."
+  course: rust
+  lesson: 30
+- term: "orphan rule"
+  aliases: ["orphan qoidasi"]
+  uz: "Trait'ni tipga faqat trait yoki tip o'zingizning crate'ingizda bo'lsa amalga oshirish mumkin degan qoida."
+  course: rust
+  lesson: 30
+- term: "newtype"
+  aliases: ["newtype pattern"]
+  uz: "Mavjud tipni bitta maydonli tuple struct bilan o'rash (`struct Metr(f64);`). Yangi tip yaratadi va orphan qoidasini aylanib o'tishga imkon beradi."
+  course: rust
+  lesson: 30
+- term: "blanket impl"
+  aliases: ["blanket implementation"]
+  uz: "Trait'ni shartga mos barcha tiplar uchun birdan amalga oshirish: `impl<T: Display> Trait for T`."
+  course: rust
+  lesson: 30
+- term: "coherence"
+  aliases: []
+  uz: "Har bir tip va trait juftligi uchun ko'pi bilan bitta amalga oshirish bo'lishi kerak degan kafolat. Orphan qoidasi unga xizmat qiladi."
+  course: rust
+  lesson: 30
