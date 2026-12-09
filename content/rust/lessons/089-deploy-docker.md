@@ -368,7 +368,7 @@ Rust servisi bitta bajariladigan fayl beradi. Production uchun `cargo build --re
 | default release | 1 daq 45 s | 8 138 568 bayt |
 | `lto = "fat"`, `codegen-units = 1`, `panic = "abort"`, `strip = "symbols"` | 1 daq 54 s | 4 121 832 bayt |
 
-Hajm deyarli ikki baravar (-49%) kamaydi, build vaqti esa atigi 9 soniyaga oshdi (87-dagi kichik dasturda 0.7 s dan 4 s gacha edi: katta dependency daraxtida nisbiy farq kichik chiqdi). `panic = "abort"` bu servisda ma'qul: task ichidagi panic jarayonni to'xtatadi va orkestrator qayta ishga tushiradi, ya'ni "yarim ishlaydigan" holat qolmaydi. Lekin 87-darsdagi ogohlantirish kuchda: qaror jamoada ochiq qabul qilinishi kerak. `strip = "symbols"` debug qilishni qiyinlashtiradi (86-dars): ko'p jamoalar simvolli binary'ni alohida saqlaydi.
+Hajm deyarli ikki baravar (-49%) kamaydi (hajm takroriy build'da bayt-baytiga bir xil chiqdi), build vaqti esa atigi 9 soniyaga oshdi (bir marta o'lchov; ikkinchi ishga tushirishda 1 daq 32 s va 1 daq 41 s chiqdi: mutlaq vaqt ±10% tebranadi, farq ham xuddi shu 9 soniya) (87-dagi kichik dasturda 0.7 s dan 4 s gacha edi: katta dependency daraxtida nisbiy farq kichik chiqdi). `panic = "abort"` bu servisda ma'qul: task ichidagi panic jarayonni to'xtatadi va orkestrator qayta ishga tushiradi, ya'ni "yarim ishlaydigan" holat qolmaydi. Lekin 87-darsdagi ogohlantirish kuchda: qaror jamoada ochiq qabul qilinishi kerak. `strip = "symbols"` debug qilishni qiyinlashtiradi (86-dars): ko'p jamoalar simvolli binary'ni alohida saqlaydi.
 
 ### Linking: glibc va musl
 

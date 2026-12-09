@@ -301,7 +301,7 @@ fn main() {
 }
 ```
 
-`cargo clippy` (Rust 1.100.1) to'rtta ogohlantirish beradi (chiqish qisqartirilgan, xato kodlari va asosiy qatorlar o'zgartirilmagan):
+Loyihaning `Cargo.toml`ida `[lints.clippy]` jadvali bor: `all = { level = "warn", priority = -1 }` va `unwrap_used = "warn"` (jadval haqida pastda). Shu sharoitda `cargo clippy` (Rust 1.100.1) to'rtta ogohlantirish beradi (chiqish qisqartirilgan, xato kodlari va asosiy qatorlar o'zgartirilmagan). Jadvalsiz, default'da `cargo clippy` uchtasini ko'rsatadi: `unwrap_used` restriction guruhida, shuning uchun default'da o'chiq, va `note` qatorlari `#[warn(clippy::ptr_arg)]` on by default ko'rinishida chiqadi.
 
 ```text
 warning: writing `&Vec` instead of `&[_]` involves a new object where a slice will do
@@ -372,7 +372,7 @@ CI'da ogohlantirish xato bo'lishi kerak, aks holda ular yig'ilib qoladi va hech 
 CARGO_BUILD_WARNINGS=deny cargo clippy
 ```
 
-yoki `.cargo/config.toml`da `[build] warnings = "deny"`. Hujjat sababini aytadi: `-D warnings` build keshini bekor qiladi, yangi usul yo'q. Bizning tekshiruv (yuqoridagi to'rt ogohlantirishli loyiha):
+yoki `.cargo/config.toml`da `[build] warnings = "deny"`. Hujjat sababini aytadi: `-D warnings` build keshini bekor qiladi, yangi usul yo'q. Bizning tekshiruv (yuqoridagi to'rt ogohlantirishli, `[lints.clippy]` jadvalli loyiha):
 
 ```text
 error: `m10clippy` (bin "m10clippy") generated 4 warnings (run `cargo clippy --fix --bin "m10clippy" -p m10clippy -- ` to apply 1 suggestion)

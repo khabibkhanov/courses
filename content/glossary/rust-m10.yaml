@@ -1,0 +1,110 @@
+- term: criterion
+  aliases: []
+  uz: 'Rust uchun statistik benchmark kutubxonasi: ko''p sample yig''ib, ishonch oralig''i, outlier tahlili va oldingi natija bilan taqqoslashni beradi. `harness = false` bilan alohida bench fayllarida ishlaydi.'
+  course: rust
+  lesson: 85
+- term: black_box
+  aliases: ['std::hint::black_box']
+  uz: 'Qiymatni optimizerdan yashiradigan funksiya: kompilyator kirish yoki natijani oldindan hisoblab, benchmark''dagi ishni butunlay yo''q qilib yuborishining oldini oladi.'
+  course: rust
+  lesson: 85
+- term: warm-up
+  aliases: [warm_up_time]
+  uz: 'Benchmark o''lchashdan oldingi isitish bosqichi: kesh, branch predictor va chastotalar barqarorlashishi uchun kod ko''p marta bajariladi, bu vaqt natijaga kirmaydi.'
+  course: rust
+  lesson: 85
+- term: outlier
+  aliases: [outlier'lar]
+  uz: Boshqa sample'lardan keskin farq qiladigan o'lchov (masalan, boshqa jarayon CPU'ni olgani uchun). Ko'p outlier muhit shovqinidan darak beradi va natijaga ishonchni kamaytiradi.
+  course: rust
+  lesson: 85
+- term: baseline
+  aliases: []
+  uz: 'Taqqoslash uchun saqlab qo''yilgan oldingi o''lchov natijasi. `--save-baseline` bilan saqlanib, `--baseline` bilan yangi natija unga solishtiriladi: o''zgarish haqiqiy yoki shovqin ekanini ko''rsatadi.'
+  course: rust
+  lesson: 85
+- term: flamegraph
+  aliases: []
+  uz: 'Profiler namunalarini ko''rsatuvchi diagramma: har bir to''rtburchak funksiya, kengligi uning namunalardagi ulushi. Keng to''rtburchaklar vaqt sarflanadigan joylarni ko''rsatadi.'
+  course: rust
+  lesson: 86
+- term: frame pointer
+  aliases: []
+  uz: Har bir funksiya chaqiruvida stack kadrining boshini ko'rsatadigan registr. Profiler call stack'ni tez yig'ishi uchun foydalanadi; ularsiz stack'ni qayta tiklash qiyinlashadi.
+  course: rust
+  lesson: 86
+- term: callgrind
+  aliases: []
+  uz: 'Valgrind''ning vositasi: dasturni emulyatsiya qilib, vaqt o''rniga bajarilgan instruction''larni sanaydi. Natijasi shovqinga bog''liq emas va takrorlanadi, lekin real vaqtni bermaydi.'
+  course: rust
+  lesson: 86
+- term: DHAT
+  aliases: []
+  uz: 'Heap profiler: qaysi kod joyidan qancha allocation qilingani, ular qancha yashagani va nechta bayt yozilgani yoki o''qilganini ko''rsatadi. Keraksiz allocation''larni topishga yordam beradi.'
+  course: rust
+  lesson: 86
+- term: hisoblovchi allocator
+  aliases: []
+  uz: '`#[global_allocator]` sifatida o''rnatilgan, har bir alloc chaqiruvini va baytni sanaydigan o''rama allocator. Test yoki kichik dasturda allocation soni haqiqatan kamayganini isbotlash uchun ishlatiladi.'
+  course: rust
+  lesson: 86
+- term: LTO
+  aliases: []
+  uz: 'Link-time optimization: kompilyator butun dasturni (barcha crate''larni) bir yo''la optimallashtiradi, shuning uchun crate chegarasidan o''tib inline qila oladi. Build sekinlashadi, binary kichrayishi mumkin.'
+  course: rust
+  lesson: 87
+- term: codegen-units
+  aliases: []
+  uz: Kompilyator crate'ni parallel kompilyatsiya qilish uchun bo'ladigan bo'laklar. Kam bo'lak (masalan 1) yaxshiroq optimizatsiya, lekin sekinroq build beradi.
+  course: rust
+  lesson: 87
+- term: FxHashMap
+  aliases: []
+  uz: 'Tez, lekin kriptografik bo''lmagan hash funksiyasi bilan HashMap. Qisqa kalitlarda tez, ammo hujumchi kalitlarni tanlay olsa, HashDoS xavfi bor: faqat ishonchli kirish uchun.'
+  course: rust
+  lesson: 87
+- term: rustfmt
+  aliases: [cargo fmt]
+  uz: Rust kodini yagona uslubga keltiradigan rasmiy formatlovchi. Formatni munozaradan chiqarib, CI'da `--check` bilan tekshiriladi.
+  course: rust
+  lesson: 88
+- term: clippy
+  aliases: [cargo clippy]
+  uz: 'Rust uchun lint to''plami: tipik xato va noqulay naqshlarni topadi. Lintlar guruhlarga (correctness, style, perf, pedantic va h.k.) bo''lingan va `-D warnings` bilan xatoga aylantirilishi mumkin.'
+  course: rust
+  lesson: 88
+- term: cargo-deny
+  aliases: []
+  uz: 'Dependency''larni tekshiradigan vosita: zaifliklar (advisories), litsenziyalar, taqiqlangan yoki takrorlangan crate''lar (bans) va ruxsat etilgan manbalarni (sources) `deny.toml` qoidalari bo''yicha nazorat qiladi.'
+  course: rust
+  lesson: 88
+- term: MSRV
+  aliases: []
+  uz: 'Minimum Supported Rust Version: loyiha kompilyatsiya bo''ladigan eng eski Rust versiyasi. Cargo.toml''da `rust-version` bilan e''lon qilinadi va CI''da alohida tekshiriladi.'
+  course: rust
+  lesson: 88
+- term: multi-stage build
+  aliases: [multi-stage]
+  uz: 'Dockerfile''da bir nechta FROM bosqichi: birinchisida Rust bilan build qilinadi, oxirgisiga faqat tayyor binary ko''chiriladi. Natijada image kichik bo''ladi va unda kompilyator yo''q.'
+  course: rust
+  lesson: 89
+- term: musl
+  aliases: []
+  uz: glibc'ga muqobil engil C kutubxonasi. `x86_64-unknown-linux-musl` targetida Rust binary'si statik bog'lanadi va `scratch` kabi minimal image'da ishlay oladi, lekin DNS va allocator xatti-harakati glibc'dan farq qiladi.
+  course: rust
+  lesson: 89
+- term: crt-static
+  aliases: [target-feature=+crt-static]
+  uz: C runtime'ni statik bog'lashni yoqadigan target feature (`-C target-feature=+crt-static`). Natijada binary tashqi libc.so'ga bog'liq bo'lmaydi.
+  course: rust
+  lesson: 89
+- term: UNNEST
+  aliases: []
+  uz: 'PostgreSQL funksiyasi: massivlarni qatorlarga ochadi. Bir nechta massivni parametr qilib, bitta INSERT bilan yuzlab qatorni xavfsiz va tez yozish uchun ishlatiladi.'
+  course: rust
+  lesson: 90
+- term: dead-letter
+  aliases: [spool]
+  uz: Qayta urinishlardan keyin ham yozilmagan xabarlar tashlab yuborilmasdan saqlanadigan alohida joy (jadval, fayl yoki navbat). Keyinroq qayta ishlash yoki tekshirish uchun.
+  course: rust
+  lesson: 90

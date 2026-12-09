@@ -975,6 +975,7 @@ Fake va haqiqiy bazani bir xil kontrakt bo'yicha sinash (ikkinchi rezerv `409`) 
 - **Umumiy test bazasi va qo'lda tozalash.** `TRUNCATE` ni har test oxirida chaqirish unutiladi va testlar bir-biriga bog'lanadi. `#[sqlx::test]` yoki test boshida o'z unikal ma'lumotini yaratish yaxshiroq.
 - **`sleep` bilan kutish.** "100 ms kutamiz, keyin tekshiramiz" CI'da flaky. Kutilayotgan hodisani aniq kuting (kanal, `JoinHandle`, so'rov javobi).
 - **Coverage foizini maqsad qilish.** Getter va oddiy konstruktorni sinash o'rniga xatoga moyil joylarni (biznes qoida, xato yo'llari, poyga) sinang. Foiz sifatni bildirmaydi.
+- **Testni natijaga emas, amalga bog'lash.** Test nomi va tekshiruvi "nima kafolatlanadi"ni aytsin: `rejects_negative_fuel` o'qiladi, `test_3` o'qilmaydi. Test yiqilganda CI chiqishidagi nomning o'zi nima buzilganini ko'rsatsa, xatoni topish uchun kod ochish shart emas. Bir testda bir nechta mustaqil xulq aralashib ketsa, birinchi `assert` yiqilgach qolganlari tekshirilmay qoladi va asl sabab yashirinadi.
 - **Framework ichini sinash.** `Json` extractor noto'g'ri tanani `422` bilan rad etishi axum'ning ishi. Sizning xato formatingiz (`AppJson`, 77-dars) esa sinashga arziydi.
 
 ## Boshqa tillar bilan: Node.js va Go

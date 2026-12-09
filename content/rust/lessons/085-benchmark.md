@@ -363,6 +363,13 @@ Kompilyator "natijasi ishlatilmaydigan toza hisob"ni o'chirishga haqli. Benchmar
 
 Buni criterion bilan o'zim o'lchadim (sharoit pastda). Bitta funksiya, uch xil yozilish:
 
+```rust
+fn checksum(data: &[u8]) -> u64 {
+    data.iter().fold(0u64, |h, &b| h.wrapping_mul(31).wrapping_add(b as u64))
+}
+// data = vec![7u8; 4096]
+```
+
 | Benchmark | Vaqt |
 |---|---|
 | natija ishlatilmaydi, `checksum(&data);` | 355.27 ps |
