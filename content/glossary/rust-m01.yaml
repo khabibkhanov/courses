@@ -1,0 +1,74 @@
+- term: edition
+  uz: "Rust'ning bir necha yilda bir chiqadigan til \"nashri\" (2015, 2018, 2021, 2024). Har bir crate o'z edition'ini tanlaydi, turli edition'dagi crate'lar bir-biri bilan bemalol ishlaydi."
+  course: rust
+  lesson: 1
+- term: zero-cost abstraction
+  uz: "Yuqori darajadagi yozuv (iterator, generic va h.k.) qo'lda yozilgan past darajadagi kod bilan bir xil mashina kodiga aylanishi: qulaylik uchun ish vaqtida to'lov yo'q."
+  course: rust
+  lesson: 1
+- term: rustup
+  uz: "Rust toolchain'larini o'rnatadigan va almashtiradigan boshqaruvchi. rustc, cargo kabi buyruqlar aslida rustup proksilari orqali tanlangan toolchain'ga yo'naltiriladi."
+  course: rust
+  lesson: 2
+- term: toolchain
+  uz: "Bir-biriga mos kompilyator, cargo va standart kutubxona to'plami, masalan stable, beta yoki aniq versiya. Loyiha uchun rust-toolchain.toml bilan belgilanadi."
+  course: rust
+  lesson: 2
+- term: Cargo.lock
+  uz: "Cargo har bir bog'liqlikning aniq versiyasini yozib qo'yadigan fayl. Binary loyihada u repozitoriyga qo'shiladi, shunda hamma bir xil versiyalar bilan build qiladi."
+  course: rust
+  lesson: 2
+- term: rust-version
+  uz: "Cargo.toml dagi maydon: loyihani build qilish uchun kerak bo'lgan eng past kompilyator versiyasi. Edition'dan farqli, u tilning qaysi nashrida yozilganini emas, kompilyator talabini bildiradi."
+  course: rust
+  lesson: 2
+- term: Unicode scalar value
+  uz: "Surrogate diapazonidan tashqari har qanday Unicode code point. Rust'ning char tipi aynan shunday qiymatni saqlaydi va 4 bayt joy oladi."
+  course: rust
+  lesson: 3
+- term: checked_add
+  uz: "Qo'shishda overflow bo'lsa None, aks holda Some(natija) qaytaradigan metod. Overflow'ni yashirmasdan, ochiq tekshirish usuli."
+  course: rust
+  lesson: 4
+- term: wrapping_add
+  uz: "Qo'shishda overflow bo'lsa, natijani tipning chegarasidan qayta boshlab (modul bo'yicha) qaytaradigan metod. Xavfsiz, lekin natija kutilgandan boshqacha bo'lishi mumkin."
+  course: rust
+  lesson: 4
+- term: tail expression
+  uz: "Blok yoki funksiya tanasining oxirgi ifodasi, uning oxirida nuqtali vergul yo'q. Aynan shu ifoda blokning qiymatini beradi."
+  course: rust
+  lesson: 5
+- term: never type
+  uz: "`!` tipi: hech qachon qiymat qaytarmaydigan ifodalar (panic!, return, break) tipi. U istalgan tipga o'tadi, shuning uchun match yoki if shoxlarida ishlatish mumkin."
+  course: rust
+  lesson: 5
+- term: labeled block
+  uz: "'nom: { ... } ko'rinishidagi blok: ichidan break 'nom qiymat bilan erta chiqish mumkin. Ichma-ich sikllarda ham xuddi shu yorliqlar tashqi sikldan chiqish uchun ishlatiladi."
+  course: rust
+  lesson: 6
+- term: let chains
+  uz: "if va while shartida `let` pattern'larini && bilan zanjirlash imkoniyati (2024 edition, Rust 1.88 dan)."
+  course: rust
+  lesson: 6
+- term: bounds check
+  uz: "Massiv yoki slice indeksi chegaradan chiqmasligini ish vaqtida tekshirish. Chiqsa dastur panic qiladi, boshqa xotiraga o'qimaydi."
+  course: rust
+  lesson: 7
+- term: fat pointer
+  uz: "Manzildan tashqari qo'shimcha ma'lumot (masalan, uzunlik) ham saqlaydigan ko'rsatkich. &[T] va &str aynan shunday: manzil va uzunlik, jami ikki so'z."
+  course: rust
+  lesson: 7
+- term: exhaustiveness
+  aliases: [exhaustive]
+  uz: "match barcha mumkin bo'lgan qiymatlarni qoplashi shart degan qoida. Birorta holat tushib qolsa, kompilyator xato beradi (E0004)."
+  course: rust
+  lesson: 8
+- term: refutable pattern
+  aliases: [irrefutable pattern]
+  uz: "Refutable pattern ba'zi qiymatlarga mos kelmasligi mumkin (Some(x)), irrefutable esa har doim mos keladi (x). let oddiy holatda faqat irrefutable pattern qabul qiladi."
+  course: rust
+  lesson: 8
+- term: let-else
+  uz: "`let PATTERN = ifoda else { ... };` shakli: pattern mos kelmasa else bloki ishlaydi va u return, break yoki panic kabi davom etmaydigan bo'lishi shart."
+  course: rust
+  lesson: 8

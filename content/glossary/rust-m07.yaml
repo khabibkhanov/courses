@@ -1,0 +1,85 @@
+- term: async/await
+  aliases: []
+  uz: "Rust'da asinxron kod yozish sintaksisi: async fn chaqirilganda funksiya tanasi bajarilmaydi, balki Future qaytadi; .await esa shu future tugaguncha joriy vazifani to'xtatib, thread'ni boshqa ishga bo'shatadi."
+  course: rust
+  lesson: 57
+- term: Future
+  aliases: []
+  uz: "Hali tugamagan hisob-kitobni ifodalovchi qiymat: poll qilinganda Ready(natija) yoki Pending qaytaradi. Future dangasa: poll qilinmaguncha hech narsa qilmaydi."
+  course: rust
+  lesson: 58
+- term: poll
+  aliases: []
+  uz: "Future::poll metodi: executor future'dan 'tayyormisan?' deb so'raydi va Poll::Ready yoki Poll::Pending oladi. Pending qaytarilsa, future o'zini Waker orqali keyin uyg'otish uchun ro'yxatdan o'tkazadi."
+  course: rust
+  lesson: 58
+- term: Waker
+  aliases: []
+  uz: "Kutayotgan future'ni qayta poll qilish kerakligini executor'ga bildiradigan tutqich. Reactor (masalan, tarmoq hodisasi) tayyor bo'lganda wake() chaqiradi."
+  course: rust
+  lesson: 58
+- term: executor
+  aliases: [ijrochi]
+  uz: "Future'larni poll qiladigan runtime qismi: tayyor vazifalar navbatidan olib ishlatadi va Pending bo'lganlarni Waker uyg'otmaguncha chetga qo'yadi."
+  course: rust
+  lesson: 58
+- term: reactor
+  aliases: []
+  uz: "Runtime'ning operatsion tizim hodisalarini (epoll, kqueue, IOCP) kuzatadigan qismi: socket yoki taymer tayyor bo'lganda tegishli Waker'ni chaqiradi."
+  course: rust
+  lesson: 58
+- term: tokio
+  aliases: []
+  uz: "Rust'ning eng keng tarqalgan async runtime'i: executor, reactor, taymer, tarmoq va sinxronizatsiya vositalarini beradi. Rust'ning o'zida runtime yo'q, uni crate sifatida tanlaysiz."
+  course: rust
+  lesson: 59
+- term: multi_thread
+  aliases: [current_thread]
+  uz: "Tokio runtime'ining ikki turi: multi_thread bir nechta worker thread'da vazifalarni parallel ishlatadi, current_thread esa hamma narsani bitta thread'da ketma-ket yuritadi."
+  course: rust
+  lesson: 59
+- term: JoinSet
+  aliases: []
+  uz: "Tokio'ning bir nechta spawn qilingan vazifalarni bir to'plamda saqlaydigan tuzilmasi: join_next() bilan tugagan vazifalarni birin-ketin oladi, drop bo'lganda hammasini bekor qiladi."
+  course: rust
+  lesson: 60
+- term: spawn_blocking
+  aliases: []
+  uz: "Sinxron (blocking) closure'ni tokio'ning alohida blocking thread pool'ida bajaradigan funksiya. Async vazifa uni .await qiladi, runtime thread'i band bo'lmaydi. Boshlangan ishni bekor qilib bo'lmaydi."
+  course: rust
+  lesson: 66
+- term: AsyncRead
+  aliases: [AsyncWrite]
+  uz: "Tokio'ning o'qish va yozish trait'lari (std::io::Read va Write'ning async varianti). Odatda AsyncReadExt va AsyncWriteExt dagi read, write_all kabi metodlar orqali ishlatiladi."
+  course: rust
+  lesson: 61
+- term: select!
+  aliases: []
+  uz: "Tokio makrosi: bir nechta future'ni bir vaqtda kutadi, birinchi tugaganining tarmog'ini bajaradi va qolganlarini drop qiladi (bekor qiladi)."
+  course: rust
+  lesson: 62
+- term: cancellation safety
+  aliases: [cancel safe]
+  uz: "Future select! tarmog'ida yutqazib drop bo'lganda ma'lumot yo'qotmasligi. Masalan, mpsc recv() cancel safe, lekin yarim o'qilgan buferli read_exact emas."
+  course: rust
+  lesson: 62
+- term: Semaphore
+  aliases: []
+  uz: "Cheklangan miqdordagi ruxsatnomalar (permit) bilan parallellikni cheklaydigan sinxronizatsiya vositasi. Permit tugasa, acquire().await kutadi; permit drop bo'lganda qaytariladi."
+  course: rust
+  lesson: 66
+- term: Pin
+  aliases: [Unpin]
+  uz: "Pin<P> ko'rsatkichi qiymatni drop bo'lgunga qadar xotirada joyidan siljitmaslikni kafolatlaydi. Unpin marker trait'i 'bu tipni ko'chirish xavfsiz' degan ma'noni beradi; async fn future'lari Unpin emas."
+  course: rust
+  lesson: 64
+- term: Stream
+  aliases: [StreamExt]
+  uz: "Async iterator: next().await bilan vaqt o'tishi bilan bir nechta qiymat beradigan trait (futures va tokio-stream crate'larida; std'da hali barqaror emas). StreamExt unga map, filter, buffer_unordered kabi adapter'lar qo'shadi."
+  course: rust
+  lesson: 65
+- term: buffer_unordered
+  aliases: []
+  uz: "Stream adapter'i: future'lar oqimini bir vaqtda ko'pi bilan n tasini bajaradi va natijalarni tugash tartibida qaytaradi. Chegaralangan parallellik uchun qulay."
+  course: rust
+  lesson: 65

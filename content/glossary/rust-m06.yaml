@@ -1,0 +1,90 @@
+- term: JoinHandle
+  aliases: []
+  uz: "thread::spawn qaytaradigan tutqich. join() chaqirilsa thread tugashini kutadi va uning natijasini (yoki panic xatosini) Result sifatida beradi."
+  course: rust
+  lesson: 49
+- term: Send
+  aliases: []
+  uz: "Qiymat egaligini boshqa thread'ga ko'chirish xavfsiz ekanini bildiruvchi auto trait. Rc va xom pointer'lar Send emas."
+  course: rust
+  lesson: 50
+- term: Sync
+  aliases: []
+  uz: "&T ni bir nechta thread'dan bir vaqtda ulashish xavfsiz ekanini bildiruvchi auto trait. T: Sync faqat va faqat &T: Send bo'lsa. Cell va RefCell Sync emas."
+  course: rust
+  lesson: 50
+- term: Arc
+  aliases: []
+  uz: "Atomik reference counter: qiymatga bir nechta thread egalik qilishiga imkon beradigan Rc'ning thread-xavfsiz varianti. Hisoblagich atomik o'zgaradi."
+  course: rust
+  lesson: 51
+- term: RwLock
+  aliases: []
+  uz: "Bir vaqtda ko'p o'quvchi yoki bitta yozuvchiga ruxsat beradigan qulf. O'qish ko'p, yozish kam bo'lganda Mutex'dan foydali bo'lishi mumkin."
+  course: rust
+  lesson: 51
+- term: lock poisoning
+  aliases: ["poisoning"]
+  uz: "Qulf ushlab turilganda thread panic qilsa, Mutex 'zaharlangan' deb belgilanadi va keyingi lock() Err qaytaradi. into_inner() bilan ichidagi qiymatni baribir olish mumkin."
+  course: rust
+  lesson: 55
+- term: channel
+  aliases: ["mpsc"]
+  uz: "Thread'lar orasida xabar yuborish kanali. std::sync::mpsc ko'p yuboruvchi, bitta qabul qiluvchi (multi-producer, single-consumer) modelini beradi."
+  course: rust
+  lesson: 52
+- term: backpressure
+  aliases: []
+  uz: "Qabul qiluvchi ulgurmasa, yuboruvchini sekinlashtirish. sync_channel(n) to'lganda send() kutadi, shu bilan xotira cheksiz o'smaydi."
+  course: rust
+  lesson: 52
+- term: atomic
+  aliases: ["atomik tur"]
+  uz: "Qulfsiz, bo'linmas (boshqa thread oraliq holatni ko'rmaydigan) o'qish-yozish amallarini beruvchi tur: AtomicUsize, AtomicBool va boshqalar."
+  course: rust
+  lesson: 53
+- term: memory ordering
+  aliases: ["Ordering"]
+  uz: "Atomik amal atrofida xotira amallari tartibi qanchalik kafolatlanishini tanlash: Relaxed, Acquire, Release, AcqRel, SeqCst."
+  course: rust
+  lesson: 53
+- term: compare_exchange
+  aliases: []
+  uz: "Atomik qiymat kutilgan qiymatga teng bo'lsa va faqat shunda yangisiga almashtiradigan amal. Qulfsiz algoritmlarning asosiy qurilish bloki."
+  course: rust
+  lesson: 53
+- term: Condvar
+  aliases: ["condition variable"]
+  uz: "Shart o'zgarguncha thread'ni uxlatib turadigan sinxronizatsiya vositasi. Doim Mutex bilan va shartni tekshiruvchi sikl (yoki wait_while) bilan ishlatiladi."
+  course: rust
+  lesson: 54
+- term: spurious wakeup
+  aliases: []
+  uz: "Hech kim notify qilmagan bo'lsa ham Condvar::wait'ning qaytishi. Shu sababli shartni har doim qayta tekshirish kerak."
+  course: rust
+  lesson: 54
+- term: Barrier
+  aliases: []
+  uz: "Belgilangan sondagi thread hammasi wait() ga yetib kelguncha ularni to'xtatib turadigan to'siq; keyin hammasi birga davom etadi."
+  course: rust
+  lesson: 54
+- term: OnceLock
+  aliases: ["LazyLock"]
+  uz: "Qiymatni bir marta, thread-xavfsiz o'rnatadigan konteyner (1.70). LazyLock (1.80) esa qiymatni birinchi foydalanishda hisoblaydi."
+  course: rust
+  lesson: 54
+- term: lock tartibi
+  aliases: []
+  uz: "Bir nechta qulfni doim bir xil tartibda olish qoidasi. Deadlock'ning eng oddiy oldini olish usuli."
+  course: rust
+  lesson: 55
+- term: work stealing
+  aliases: []
+  uz: "Bo'sh qolgan worker thread boshqa worker'ning navbatidan ish olishi. rayon yukni shu yo'l bilan muvozanatlaydi."
+  course: rust
+  lesson: 56
+- term: par_iter
+  aliases: ["parallel iterator"]
+  uz: "rayon'ning iter() ning parallel analogi: elementlar bir nechta thread'da qayta ishlanadi, map, filter, reduce kabi adapterlar saqlanadi."
+  course: rust
+  lesson: 56

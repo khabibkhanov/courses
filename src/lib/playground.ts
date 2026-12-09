@@ -11,6 +11,8 @@ export const RUN_LANGS = {
   html: "html",
   go: "go",
   golang: "go",
+  rust: "rust",
+  rs: "rust",
 } as const;
 
 export type RunLang = (typeof RUN_LANGS)[keyof typeof RUN_LANGS];

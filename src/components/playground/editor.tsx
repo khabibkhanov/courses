@@ -12,6 +12,7 @@ import { javascript } from "@codemirror/lang-javascript";
 import { cpp } from "@codemirror/lang-cpp";
 import { html } from "@codemirror/lang-html";
 import { go } from "@codemirror/lang-go";
+import { rust } from "@codemirror/lang-rust";
 import type { RunLang } from "./runners";
 
 // Ranglar CSS o'zgaruvchilaridan: yorug' va qorong'i mavzuga o'zi moslashadi (globals.css, --cm-*).
@@ -42,6 +43,7 @@ const language = {
   c: () => cpp(),
   html: () => html(),
   go: () => go(),
+  rust: () => rust(),
 };
 
 type Props = { lang: RunLang; value: string; onChange: (v: string) => void; onRun: () => void };

@@ -1,0 +1,295 @@
+# Kursda ishlatiladigan manbalar ro'yxati (2026-12-09 da URL'lari tekshirilgan).
+# Darslar `sources` maydonida shu kalitlarga (id) murojaat qiladi.
+# Bob/bo'lim aniqligi dars faylida `note` orqali beriladi.
+# "joriy versiya" hujjatlar doimiy yangilanadi: yil - tekshirilgan yil.
+
+
+# --- Rasmiy hujjatlar ---
+rust-book:
+  title: "The Rust Programming Language"
+  author: Steve Klabnik, Carol Nichols, Chris Krycho
+  year: 2026
+  kind: book
+  url: https://doc.rust-lang.org/book/
+rust-ref:
+  title: "The Rust Reference"
+  author: Rust team
+  year: 2026
+  kind: spec
+  url: https://doc.rust-lang.org/reference/
+rust-nomicon:
+  title: "The Rustonomicon"
+  author: Rust team
+  year: 2026
+  kind: docs
+  url: https://doc.rust-lang.org/nomicon/
+rust-std:
+  title: "The Rust Standard Library (std) hujjatlari"
+  author: Rust team
+  year: 2026
+  kind: docs
+  url: https://doc.rust-lang.org/std/
+cargo-book:
+  title: "The Cargo Book"
+  author: Rust team
+  year: 2026
+  kind: docs
+  url: https://doc.rust-lang.org/cargo/
+edition-guide:
+  title: "The Rust Edition Guide"
+  author: Rust team
+  year: 2026
+  kind: docs
+  url: https://doc.rust-lang.org/edition-guide/
+rust-by-example:
+  title: "Rust By Example"
+  author: Rust team
+  year: 2026
+  kind: docs
+  url: https://doc.rust-lang.org/rust-by-example/
+rustc-book:
+  title: "The rustc book"
+  author: Rust team
+  year: 2026
+  kind: docs
+  url: https://doc.rust-lang.org/rustc/
+rustdoc-book:
+  title: "The rustdoc book"
+  author: Rust team
+  year: 2026
+  kind: docs
+  url: https://doc.rust-lang.org/rustdoc/
+rustup-book:
+  title: "The rustup book"
+  author: Rust team
+  year: 2026
+  kind: docs
+  url: https://rust-lang.github.io/rustup/
+rust-forge-release:
+  title: "Rust Forge: Release Process"
+  author: Rust team
+  year: 2026
+  kind: docs
+  url: https://forge.rust-lang.org/release/process.html
+rust-releases:
+  title: "Rust Release Notes (RELEASES.md)"
+  author: Rust team
+  year: 2026
+  kind: docs
+  url: https://doc.rust-lang.org/releases.html
+rfc-nll:
+  title: "RFC 2094: Non-lexical lifetimes"
+  author: Niko Matsakis
+  year: 2017
+  kind: spec
+  url: https://rust-lang.github.io/rfcs/2094-nll.html
+rustc-dev-guide:
+  title: "Rust Compiler Development Guide"
+  author: Rust team
+  year: 2026
+  kind: docs
+  url: https://rustc-dev-guide.rust-lang.org/
+api-guidelines:
+  title: "Rust API Guidelines"
+  author: Rust library team
+  year: 2026
+  kind: docs
+  url: https://rust-lang.github.io/api-guidelines/
+rust-blog-async-fn-trait:
+  title: "Announcing async fn and return-position impl Trait in traits"
+  author: Tyler Mandry
+  year: 2023
+  kind: article
+  url: https://blog.rust-lang.org/2023/12/21/async-fn-rpit-in-traits/
+async-book:
+  title: "Asynchronous Programming in Rust"
+  author: Rust Async Working Group
+  year: 2026
+  kind: book
+  url: https://rust-lang.github.io/async-book/
+clippy:
+  title: "Clippy Documentation"
+  author: Rust team
+  year: 2026
+  kind: docs
+  url: https://doc.rust-lang.org/clippy/
+rustfmt:
+  title: "rustfmt"
+  author: Rust team
+  year: 2026
+  kind: docs
+  url: https://github.com/rust-lang/rustfmt
+miri:
+  title: "Miri: an interpreter for Rust's mid-level IR"
+  author: Rust team
+  year: 2026
+  kind: docs
+  url: https://github.com/rust-lang/miri
+
+# --- Kitoblar ---
+atomics-book:
+  title: "Rust Atomics and Locks"
+  author: Mara Bos
+  year: 2023
+  kind: book
+  url: https://marabos.nl/atomics/
+perf-book:
+  title: "The Rust Performance Book"
+  author: Nicholas Nethercote
+  year: 2026
+  kind: book
+  url: https://nnethercote.github.io/perf-book/
+tlborm:
+  title: "The Little Book of Rust Macros"
+  author: Lukas Wirth va boshqalar
+  year: 2026
+  kind: book
+  url: https://lukaswirth.dev/tlborm/
+
+# --- Ekotizim (crate hujjatlari) ---
+tokio-tutorial:
+  title: "Tokio Tutorial"
+  author: Tokio team
+  year: 2026
+  kind: docs
+  url: https://tokio.rs/tokio/tutorial
+tokio-docs:
+  title: "tokio crate hujjatlari"
+  author: Tokio team
+  year: 2026
+  kind: docs
+  url: https://docs.rs/tokio/latest/tokio/
+thiserror:
+  title: "thiserror crate hujjatlari"
+  author: David Tolnay
+  year: 2026
+  kind: docs
+  url: https://docs.rs/thiserror/latest/thiserror/
+anyhow:
+  title: "anyhow crate hujjatlari"
+  author: David Tolnay
+  year: 2026
+  kind: docs
+  url: https://docs.rs/anyhow/latest/anyhow/
+rayon:
+  title: "rayon crate hujjatlari"
+  author: rayon team
+  year: 2026
+  kind: docs
+  url: https://docs.rs/rayon/latest/rayon/
+syn:
+  title: "syn crate hujjatlari"
+  author: David Tolnay
+  year: 2026
+  kind: docs
+  url: https://docs.rs/syn/latest/syn/
+serde:
+  title: "Serde"
+  author: Serde team
+  year: 2026
+  kind: docs
+  url: https://serde.rs/
+serde-json:
+  title: "serde_json crate hujjatlari"
+  author: Serde team
+  year: 2026
+  kind: docs
+  url: https://docs.rs/serde_json/latest/serde_json/
+axum:
+  title: "axum crate hujjatlari"
+  author: Tokio team
+  year: 2026
+  kind: docs
+  url: https://docs.rs/axum/latest/axum/
+tower:
+  title: "tower crate hujjatlari"
+  author: Tower team
+  year: 2026
+  kind: docs
+  url: https://docs.rs/tower/latest/tower/
+tower-http:
+  title: "tower-http crate hujjatlari"
+  author: Tower team
+  year: 2026
+  kind: docs
+  url: https://docs.rs/tower-http/latest/tower_http/
+sqlx:
+  title: "SQLx repozitoriyasi (README)"
+  author: SQLx team
+  year: 2026
+  kind: docs
+  url: https://github.com/transact-rs/sqlx
+sqlx-docs:
+  title: "sqlx crate hujjatlari"
+  author: SQLx team
+  year: 2026
+  kind: docs
+  url: https://docs.rs/sqlx/latest/sqlx/
+tracing:
+  title: "tracing crate hujjatlari"
+  author: Tokio team
+  year: 2026
+  kind: docs
+  url: https://docs.rs/tracing/latest/tracing/
+tracing-subscriber:
+  title: "tracing-subscriber crate hujjatlari"
+  author: Tokio team
+  year: 2026
+  kind: docs
+  url: https://docs.rs/tracing-subscriber/latest/tracing_subscriber/
+redis-rs:
+  title: "redis crate hujjatlari"
+  author: redis-rs team
+  year: 2026
+  kind: docs
+  url: https://docs.rs/redis/latest/redis/
+reqwest:
+  title: "reqwest crate hujjatlari"
+  author: Sean McArthur
+  year: 2026
+  kind: docs
+  url: https://docs.rs/reqwest/latest/reqwest/
+argon2:
+  title: "argon2 crate hujjatlari (RustCrypto)"
+  author: RustCrypto
+  year: 2026
+  kind: docs
+  url: https://docs.rs/argon2/latest/argon2/
+criterion:
+  title: "Criterion.rs Documentation"
+  author: Brook Heisler va boshqalar
+  year: 2026
+  kind: docs
+  url: https://bheisler.github.io/criterion.rs/book/
+flamegraph:
+  title: "flamegraph (cargo-flamegraph)"
+  author: flamegraph-rs
+  year: 2026
+  kind: docs
+  url: https://github.com/flamegraph-rs/flamegraph
+cargo-deny:
+  title: "cargo-deny"
+  author: Embark Studios
+  year: 2026
+  kind: docs
+  url: https://embarkstudios.github.io/cargo-deny/
+
+# --- Boshqa ---
+pg-docs:
+  title: "PostgreSQL Documentation (joriy versiya)"
+  author: PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/
+owasp-password:
+  title: "Password Storage Cheat Sheet"
+  author: OWASP
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+docker-multistage:
+  title: "Multi-stage builds"
+  author: Docker
+  year: 2026
+  kind: docs
+  url: https://docs.docker.com/build/building/multi-stage/

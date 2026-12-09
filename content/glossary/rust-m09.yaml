@@ -1,0 +1,100 @@
+- term: serde
+  aliases: []
+  uz: "Rust'da ma'lumotlarni serializatsiya va deserializatsiya qiluvchi kutubxona. Serialize va Deserialize trait'lari derive bilan hosil qilinadi, format (JSON va boshqalar) alohida crate'larda."
+  course: rust
+  lesson: 75
+- term: Visitor
+  aliases: []
+  uz: "serde'ning deserializatsiya mexanizmi: Deserializer ma'lumotni ketma-ket ko'rsatadi, Visitor esa qaysi tip kelganini (son, satr, ro'yxat) qabul qilib, qiymat yasaydi."
+  course: rust
+  lesson: 75
+- term: untagged enum
+  aliases: []
+  uz: "serde'da tegsiz enum: variant nomi ma'lumotda yozilmaydi, deserializatsiyada variantlar ketma-ket sinab ko'riladi va birinchi mos kelgani olinadi."
+  course: rust
+  lesson: 75
+- term: extractor
+  aliases: []
+  uz: "axum'da handler argumenti, so'rovdan qiymat ajratib oladi (Path, Query, Json, State). Muvaffaqiyatsiz bo'lsa, handler ishga tushmasdan rejection javobi qaytadi."
+  course: rust
+  lesson: 76
+- term: FromRequestParts
+  aliases: []
+  uz: "axum trait'i: so'rov tanasini iste'mol qilmaydigan extractor'lar uchun (header, yo'l, holat). Tanani o'qiydigan extractor'lar FromRequest'ni amalga oshiradi va argumentlar ichida oxirgi bo'lishi kerak."
+  course: rust
+  lesson: 76
+- term: IntoResponse
+  aliases: []
+  uz: "axum trait'i: qiymatni HTTP javobiga aylantiradi. Handler qaytargan tip IntoResponse bo'lishi kerak; o'z xato tipingizga uni amalga oshirib, xatoni javobga aylantirasiz."
+  course: rust
+  lesson: 77
+- term: FromRef
+  aliases: []
+  uz: "axum trait'i: umumiy holat (AppState) ichidan uning bir qismini State extractor orqali ajratib olish imkonini beradi."
+  course: rust
+  lesson: 77
+- term: Layer
+  aliases: []
+  uz: "tower trait'i: xizmatni o'rab, yangi xizmat (middleware) yasaydigan qayta ishlatiladigan fabrika. ServiceBuilder layer'larni ketma-ket yig'adi."
+  course: rust
+  lesson: 78
+- term: connection pool
+  aliases: []
+  uz: "Tayyor ulanishlar to'plami: har so'rovda yangi ulanish ochish o'rniga bo'sh ulanish olinadi va ishdan keyin qaytariladi. sqlx'da PgPool, soni max_connections bilan cheklanadi."
+  course: rust
+  lesson: 79
+- term: SqlSafeStr
+  aliases: []
+  uz: "sqlx 0.9 trait'i: so'rov matni sifatida faqat 'xavfsiz' satrlarni (literal) qabul qiladi. Dinamik yig'ilgan satrni AssertSqlSafe bilan ongli ravishda belgilash kerak."
+  course: rust
+  lesson: 79
+- term: idempotentlik
+  aliases: []
+  uz: "Amalni bir necha marta bajarish bir marta bajarishdek natija berishi. Masalan, ON CONFLICT DO NOTHING bilan takror yozuv qo'shish holatni o'zgartirmaydi."
+  course: rust
+  lesson: 80
+- term: repository
+  aliases: []
+  uz: "SQL va ma'lumotlar bazasi tafsilotlarini bir joyga yig'ib, domen amallarini (assign_order) metodlar sifatida beradigan qatlam. HTTP qatlami sqlx xatolarini bilmaydi."
+  course: rust
+  lesson: 80
+- term: span
+  aliases: []
+  uz: "tracing'da vaqt oralig'i va kontekst: span ichida chiqqan har event span maydonlari (order_id kabi) bilan yoziladi. Async kodda unga enter() emas, instrument() bilan kiriladi."
+  course: rust
+  lesson: 81
+- term: EnvFilter
+  aliases: []
+  uz: "tracing-subscriber filtri: info,db=debug kabi direktivalar yoki RUST_LOG orqali daraja va target bo'yicha event va span'larni o'tkazadi yoki o'chiradi."
+  course: rust
+  lesson: 81
+- term: cache-aside
+  aliases: []
+  uz: "Keshlash usuli: avval keshdan o'qiladi, topilmasa asl manbadan olinib TTL bilan keshga yoziladi. Kesh yiqilsa, asl manbadan davom etiladi."
+  course: rust
+  lesson: 82
+- term: ConnectionManager
+  aliases: []
+  uz: "redis-rs'da bitta ulanishni ko'p task orasida ulashadigan, uzilganda fonda qayta ulanishni boshlaydigan tuzilma. Clone qilish arzon."
+  course: rust
+  lesson: 82
+- term: oneshot
+  aliases: []
+  uz: "tower::ServiceExt metodi: xizmatni bir marta chaqiradi. axum testlarida Router'ni tarmoqsiz, so'rov obyekti bilan chaqirish uchun ishlatiladi."
+  course: rust
+  lesson: 83
+- term: fake
+  aliases: []
+  uz: "Test uchun haqiqiy bog'liqlikni almashtiruvchi ishlaydigan sodda amalga oshirish (masalan, xotiradagi repository). Holatni saqlaydi va xato kiritishga imkon beradi."
+  course: rust
+  lesson: 83
+- term: Argon2id
+  aliases: []
+  uz: "Parollarni hash qilish uchun zamonaviy sekin va xotira talab qiladigan algoritm. OWASP minimal parametrlari: m=19456 (19 MiB), t=2, p=1."
+  course: rust
+  lesson: 84
+- term: user enumeration
+  aliases: []
+  uz: "Hujum: login yoki ro'yxatdan o'tish javobidagi farq (matn yoki vaqt) orqali qaysi email yoki foydalanuvchi mavjudligini aniqlash. Himoya: bir xil xato va bir xil ish."
+  course: rust
+  lesson: 84

@@ -25,11 +25,13 @@ export const LANG_LABEL: Record<RunLang, string> = {
   c: "C",
   html: "HTML",
   go: "Go",
+  rust: "Rust",
 };
 /** Til haqida qisqa eslatma (sarlavhada). */
 export const LANG_NOTE: Partial<Record<RunLang, string>> = {
   c: "32-bit muhit: pointer va long 4 bayt (odatiy 64-bit kompyuterda 8 bayt)",
   go: "Kod rasmiy Go Playground'ga (go.dev, Google) yuboriladi va u yerda ishlaydi",
+  rust: "Kod rasmiy Rust Playground'ga (play.rust-lang.org) yuboriladi va u yerda ishlaydi (stable, edition 2024, debug)",
 };
 /** Birinchi yuklashdagi yozuv. */
 export const LOADING_LABEL: Record<RunLang, string> = {
@@ -40,9 +42,10 @@ export const LOADING_LABEL: Record<RunLang, string> = {
   c: "C kompilyatori (clang, ~23 MB)",
   html: "Sahifa",
   go: "Go Playground",
+  rust: "Rust Playground",
 };
 // C: vaqt kompilyatsiyani ham o'z ichiga oladi. HTML iframe'da ishlaydi, chegarasi playground.tsx da.
-const LIMIT_MS: Record<Exclude<RunLang, "html">, number> = { python: 15000, sql: 5000, js: 5000, ts: 5000, c: 10000, go: 20000 };
+const LIMIT_MS: Record<Exclude<RunLang, "html">, number> = { python: 15000, sql: 5000, js: 5000, ts: 5000, c: 10000, go: 20000, rust: 30000 };
 
 // console.log formati (worker va HTML ko'prigi uchun bitta): primitivlar String() bilan (NaN, undefined, 10n),
 // obyektlar JSON ko'rinishida (BigInt ichida bo'lsa ham).
@@ -218,33 +221,78 @@ async function transpile(code: string, ts: boolean): Promise<string> {
 
 export type RunHandle = { done: Promise<void>; stop: () => void };
 
-/** Go: Web Worker emas, server route orqali rasmiy Go Playground (bufersiz stdin, testlar va argumentlar yo'q). */
-function runGo(code: string, onOutput: (o: Output) => void, onLoading: (loading: boolean) => void): RunHandle {
+type RemoteLang = "go" | "rust";
+type RustResponse = { success?: boolean; stdout?: string; stderr?: string; exitDetail?: string; error?: string };
+type RemoteResponse = { go: PlaygroundResponse; rust: RustResponse };
+type Emit<L extends RemoteLang> = (data: RemoteResponse[L], onOutput: (o: Output) => void) => void;
+
+// Playground stderr'i ikki qismdan iborat: Cargo chiqishi (`Running` qatorigacha) va dasturning o'z stderr'i (undan keyin).
+// Cargo'ning holat qatorlari (Compiling/Finished/Running) tashlanadi, compiler ogohlantirishlari qoladi.
+const CARGO_STATUS = /^\s+(Compiling|Finished|Running|Blocking|Updating|Downloaded|Downloading)\s/;
+const CARGO_RUNNING = /^\s+Running `/;
+function splitCargo(stderr: string): { compiler: string; program: string } {
+  const lines = stderr.split("\n");
+  const run = lines.findIndex((l) => CARGO_RUNNING.test(l));
+  const head = run === -1 ? lines : lines.slice(0, run);
+  return {
+    compiler: head.filter((l) => !CARGO_STATUS.test(l)).join("\n").trim(),
+    program: run === -1 ? "" : lines.slice(run + 1).join("\n").trimEnd(),
+  };
+}
+
+/** Server javobini chiqish bo'laklariga aylantiradi (har til o'z Playground formatida qaytaradi). */
+const REMOTE: { [L in RemoteLang]: { url: string; name: string; emit: Emit<L> } } = {
+  go: {
+    url: "/api/go-run",
+    name: "Go Playground",
+    emit: (data, onOutput) => {
+      if (data.Errors) return onOutput({ kind: "err", text: data.Errors });
+      for (const e of data.Events ?? []) onOutput({ kind: e.Kind === "stderr" ? "err" : "out", text: e.Message });
+      if (data.VetErrors) onOutput({ kind: "info", text: `go vet:\n${data.VetErrors}` });
+    },
+  },
+  rust: {
+    url: "/api/rust-run",
+    name: "Rust Playground",
+    emit: (data, onOutput) => {
+      const { compiler, program } = splitCargo(data.stderr ?? "");
+      const ran = Boolean(data.success || program || data.stdout);
+      // Dastur ishga tushgan bo'lsa compiler chiqishi faqat ogohlantirish, aks holda kompilyatsiya xatosi.
+      if (compiler) onOutput({ kind: ran ? "info" : "err", text: compiler });
+      if (data.stdout) onOutput({ kind: "out", text: data.stdout });
+      if (program) onOutput({ kind: "err", text: program });
+      // Masalan, process::exit(1) yoki Playground vaqt/xotira chegarasi: stderr bo'sh bo'lishi mumkin.
+      if (!data.success && !program && (ran || !compiler)) onOutput({ kind: "err", text: data.exitDetail || "Dastur xato bilan tugadi." });
+    },
+  },
+};
+
+/** Go va Rust: Web Worker emas, server route orqali rasmiy Playground (stdin, testlar va argumentlar yo'q). */
+function runRemote<L extends RemoteLang>(lang: L, code: string, onOutput: (o: Output) => void, onLoading: (loading: boolean) => void): RunHandle {
+  const { url, name, emit } = REMOTE[lang] as { url: string; name: string; emit: Emit<L> };
   const ctrl = new AbortController();
   let reason = "";
   const abort = (why: string) => {
     reason = why;
     ctrl.abort();
   };
-  const timer = setTimeout(() => abort(`To'xtatildi: ${LIMIT_MS.go / 1000} soniyadan ko'p kutildi.`), LIMIT_MS.go);
+  const timer = setTimeout(() => abort(`To'xtatildi: ${LIMIT_MS[lang] / 1000} soniyadan ko'p kutildi.`), LIMIT_MS[lang]);
   const done = (async () => {
     onLoading(true);
     try {
-      const res = await fetch("/api/go-run", {
+      const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ code }),
         signal: ctrl.signal,
       });
       onLoading(false);
-      const data: PlaygroundResponse = await res.json().catch(() => ({}));
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) return onOutput({ kind: "err", text: data.error ?? `Xato: ${res.status}` });
-      if (data.Errors) return onOutput({ kind: "err", text: data.Errors });
-      for (const e of data.Events ?? []) onOutput({ kind: e.Kind === "stderr" ? "err" : "out", text: e.Message });
-      if (data.VetErrors) onOutput({ kind: "info", text: `go vet:\n${data.VetErrors}` });
+      emit(data as RemoteResponse[L], onOutput);
     } catch {
       onLoading(false);
-      onOutput({ kind: "err", text: reason || "Go Playground bilan aloqa bo'lmadi. Internet aloqasini tekshiring." });
+      onOutput({ kind: "err", text: reason || `${name} bilan aloqa bo'lmadi. Internet aloqasini tekshiring.` });
     } finally {
       clearTimeout(timer);
     }
@@ -293,7 +341,7 @@ export function run(
   extra: { tests?: string; stdin?: string; argv?: string[]; files?: { name: string; text: string }[] } = {},
 ): RunHandle {
   const { tests, stdin, argv, files } = extra;
-  if (lang === "go") return runGo(code, onOutput, onLoading);
+  if (lang === "go" || lang === "rust") return runRemote(lang, code, onOutput, onLoading);
   const kind = lang === "ts" ? "js" : lang;
   let stop = () => {};
   const done = (async () => {

@@ -11,6 +11,7 @@ O'zbek tilidagi chuqur dasturlash kurslari - bitta Next.js ilova, bitta Vercel l
 | `/system-design` | System Design, 100 dars | `lessons-md` | `docs/system-design/lesson-spec.md`, `case-study.md`, `verification-pass.md` |
 | `/go` | Go (advanced), 100 dars | `clean-code` | `content/go/AUTHORING.md` |
 | `/appsec` | Application Security, 100 dars | `clean-code` | `content/appsec/AUTHORING.md` |
+| `/rust` | Rust, 90 dars | `clean-code` | `content/rust/AUTHORING.md` |
 
 ## Tuzilma
 
