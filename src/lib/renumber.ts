@@ -7,6 +7,7 @@
  *   `numbering` ustunida qaysi raqamlashda yozilganini saqlaydi).
  * Kontent (fayllar, darslar orasidagi havolalar, lug'at): scripts/renumber-content.py.
  */
+import appsec from "../../content/appsec/renumber.json";
 import cs50 from "../../content/cs50/renumber.json";
 
 export type RenumberStep = {
@@ -19,7 +20,7 @@ export type RenumberStep = {
   resetExercises?: number[];
 };
 
-export const RENUMBER: Record<string, RenumberStep[]> = { cs50 };
+export const RENUMBER: Record<string, RenumberStep[]> = { appsec, cs50 };
 
 /** Raqam kalitli obyektni qadam bo'yicha ko'chiradi; xaritada yo'q kalitlar o'zgarmaydi. */
 export function renumberKeys<T>(data: Record<string, T>, step: RenumberStep, onChanged?: (v: T) => T): Record<string, T> {

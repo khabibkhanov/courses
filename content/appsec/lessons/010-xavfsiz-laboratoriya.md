@@ -177,7 +177,7 @@ Zaif ilova bilan ishlashning barcha qoidalari bir tamoyilga qaytadi: ilova atayl
 
 Izolyatsiya qatlamlari kuchi bo'yicha farq qiladi. Eng zaif: oddiy foydalanuvchi sifatida mahalliy jarayon. Undan kuchliroq: konteyner (kernel namespaces va cgroups ustida), keyin virtual mashina (alohida kernel). Docker hujjati konteyner xavfsizligi kernel imkoniyatlariga, daemon'ning attack surface'iga va kernel "hardening" xususiyatlariga bog'liq ekanini yozadi, va standart capability va mount'lar kernel zaifliklari bilan birga to'liq bo'lmagan izolyatsiyaga olib kelishi mumkinligini ogohlantiradi. Ya'ni zaif ilovaning shubhali kodi uchun VM ishonchliroq tanlov, konteyner esa qulay va yetarli bo'lishi mumkin, agar sozlamalar tejamli bo'lsa (`privileged` yo'q, host katalogi ulanmagan, docker socket ulanmagan).
 
-Node.js tomonda `--permission` bayrog'i ishlash vaqtida fayl tizimi, tarmoq, child process va native addon'larga kirishni cheklaydi. Node.js hujjati buni "seat belt" yondashuvi deb ataydi: u ishonchli kodni tasodifan ruxsatsiz resurslarni o'zgartirishdan saqlaydi, lekin zararli kod uni chetlab o'tishi mumkin. Shuning uchun uni laboratoriya skriptlari uchun qo'shimcha xatolardan himoya qatlami deb qarang, izolyatsiya o'rnini bosuvchi chegara deb emas. Node.js xavfsizlik amaliyotlari sahifasi yana bir mavzuni eslatadi: bog'liqliklar ishonchli deb hisoblanadi va zararli paketlar tarmoq, fayl tizimi va muhit o'zgaruvchilariga kirish oladi. Laboratoriyaga qo'shiladigan har bir paket ham shu xavfni olib keladi (81-dars).
+Node.js tomonda `--permission` bayrog'i ishlash vaqtida fayl tizimi, tarmoq, child process va native addon'larga kirishni cheklaydi. Node.js hujjati buni "seat belt" yondashuvi deb ataydi: u ishonchli kodni tasodifan ruxsatsiz resurslarni o'zgartirishdan saqlaydi, lekin zararli kod uni chetlab o'tishi mumkin. Shuning uchun uni laboratoriya skriptlari uchun qo'shimcha xatolardan himoya qatlami deb qarang, izolyatsiya o'rnini bosuvchi chegara deb emas. Node.js xavfsizlik amaliyotlari sahifasi yana bir mavzuni eslatadi: bog'liqliklar ishonchli deb hisoblanadi va zararli paketlar tarmoq, fayl tizimi va muhit o'zgaruvchilariga kirish oladi. Laboratoriyaga qo'shiladigan har bir paket ham shu xavfni olib keladi (83-dars).
 
 ### Versiyalarni qotirish va tashqi aloqa
 
@@ -338,7 +338,7 @@ export function lanExposedPorts(path: string): string[] {
 }
 ```
 
-Bu tekshiruv faqat matnni qidiradi va YAML'ni to'liq tahlil qilmaydi; real loyihada YAML parser ishlating. 85 va 86-darslarda CI/CD va Docker konfiguratsiyasini chuqurroq ko'ramiz.
+Bu tekshiruv faqat matnni qidiradi va YAML'ni to'liq tahlil qilmaydi; real loyihada YAML parser ishlating. 87 va 88-darslarda CI/CD va Docker konfiguratsiyasini chuqurroq ko'ramiz.
 
 ## Xulosa
 

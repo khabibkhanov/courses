@@ -111,8 +111,8 @@ task:
   solutionNotes: |
     - `__Host-` prefiksi uchun uchta shart bajariladi: `Secure`, `Path=/` va `Domain` yo'q. Shu bilan subdomen cookie'ni `Domain` bilan ustidan yoza olmaydi.
     - Qiymat qat'iy alifbo bilan cheklanadi: `;`, bo'shliq va CR/LF o'tmaydi, shuning uchun hujumchi qo'shimcha atribut yoki header qo'sha olmaydi.
-    - `HttpOnly` XSS'dan tokenni o'g'irlashni qiyinlashtiradi, lekin XSS'ning o'zini to'xtatmaydi. `SameSite=Lax` CSRF'ning bir qismini yopadi; GET orqali yon ta'sir va same-site hujumlar qoladi (36-dars).
-    - `Max-Age` qiymati modelimizning tanlovi; real muddat va bekor qilish 46-darsda ko'riladi.
+    - `HttpOnly` XSS'dan tokenni o'g'irlashni qiyinlashtiradi, lekin XSS'ning o'zini to'xtatmaydi. `SameSite=Lax` CSRF'ning bir qismini yopadi; GET orqali yon ta'sir va same-site hujumlar qoladi (38-dars).
+    - `Max-Age` qiymati modelimizning tanlovi; real muddat va bekor qilish 58-darsda ko'riladi.
     - Cookie'ning o'zi autentifikatsiya emas: server tomonda sessiyani tekshirish shart.
   checklist:
     - "Nom `__Host-` prefiksi bilan, `Domain` yo'q"
@@ -128,7 +128,7 @@ HTTP holatsiz (stateless) protokol, shuning uchun login qilgan foydalanuvchini k
 
 Production'da uchraydigan xatolar: sessiya cookie'si `HttpOnly`siz berilgani uchun kichik XSS sessiya o'g'irlashga aylanadi; `Secure`siz berilgani uchun foydalanuvchi ochiq Wi-Fi'da HTTP sahifaga kirganda cookie ochiq ketadi; `SameSite` e'tiborsiz qoldirilgani uchun boshqa saytdagi forma foydalanuvchi nomidan amal bajaradi (CSRF); `Domain=fleet.example` qo'yilgani uchun bitta xavfsiz bo'lmagan subdomen butun platformaning sessiyasiga ta'sir qiladi. Bu xatolarning hammasi bir qatorlik konfiguratsiya, lekin oqibati butun hisobni egallash.
 
-Bu dars cookie atributlarini mexanizm darajasida ko'radi: har atribut aynan qaysi hujumni yopadi va qaysilarini yopmaydi. Oxirida subdomen orqali cookie tossing hujumini o'quv modelida ko'rib, `__Host-` prefiksi bilan tuzatamiz. Sessiya identifikatorining muddati, bekor qilinishi va rotatsiyasi alohida mavzu (46-dars), brauzer storage bilan solishtirish esa 19-darsda.
+Bu dars cookie atributlarini mexanizm darajasida ko'radi: har atribut aynan qaysi hujumni yopadi va qaysilarini yopmaydi. Oxirida subdomen orqali cookie tossing hujumini o'quv modelida ko'rib, `__Host-` prefiksi bilan tuzatamiz. Sessiya identifikatorining muddati, bekor qilinishi va rotatsiyasi alohida mavzu (58-dars), brauzer storage bilan solishtirish esa 19-darsda.
 
 ## Asosiy g'oya
 
@@ -180,7 +180,7 @@ Nima uchun bu muhim: prefiksli cookie'ni subdomen yoki HTTP sahifa o'rnata olmay
 
 ### Cookie tossing
 
-Faraz qiling, `blog.fleet.example` da kichik XSS yoki tashlab ketilgan subdomen bor. Hujumchi u yerdan `Set-Cookie: sid=attacker; Domain=fleet.example` yoza oladi. Brauzer buni qabul qiladi, chunki subdomen o'z ota-domeni uchun cookie yoza oladi. Endi `app.fleet.example` ga ketadigan so'rovda ikki `sid` cookie bo'ladi. Server qaysi birini o'qishi framework'ga bog'liq. Hujumchi session fixation (46-dars) yoki CSRF token almashtirish uchun foydalanishi mumkin: foydalanuvchi hujumchi bergan sessiyaga kirib qoladi. Bunday hujumni SameSite to'xtatmaydi, chunki so'rov same-site. `__Host-` prefiksi esa to'xtatadi: u uchun Domain atributi taqiqlangan, ya'ni subdomen ota-domen ostida bunday cookie yoza olmaydi.
+Faraz qiling, `blog.fleet.example` da kichik XSS yoki tashlab ketilgan subdomen bor. Hujumchi u yerdan `Set-Cookie: sid=attacker; Domain=fleet.example` yoza oladi. Brauzer buni qabul qiladi, chunki subdomen o'z ota-domeni uchun cookie yoza oladi. Endi `app.fleet.example` ga ketadigan so'rovda ikki `sid` cookie bo'ladi. Server qaysi birini o'qishi framework'ga bog'liq. Hujumchi session fixation (58-dars) yoki CSRF token almashtirish uchun foydalanishi mumkin: foydalanuvchi hujumchi bergan sessiyaga kirib qoladi. Bunday hujumni SameSite to'xtatmaydi, chunki so'rov same-site. `__Host-` prefiksi esa to'xtatadi: u uchun Domain atributi taqiqlangan, ya'ni subdomen ota-domen ostida bunday cookie yoza olmaydi.
 
 ### Strict yoki Lax
 
@@ -188,7 +188,7 @@ OWASP Session Management Cheat Sheet session cookie uchun `SameSite=Strict` ni a
 
 ### Cookie'ni o'chirish va yangilash
 
-Brauzer cookie'ni faqat `Path` va `Domain` o'rnatilgandagi qiymatlar bilan mos kelganda o'chiradi (`Max-Age=0` yoki o'tmishdagi `Expires` bilan). Logout kodida bu atributlarni tashlab ketsangiz, cookie brauzerda qoladi va foydalanuvchi chiqib ketgan deb o'ylaydi. NestJS hujjatiga ko'ra `clearCookie()` ham shu qoidaga bo'ysunadi: o'rnatishda ishlatilgan `path` va `domain` ni bering. Server tomonda esa logout sessiyani bekor qilishi shart (46-dars), aks holda o'g'irlangan cookie amal qilaveradi.
+Brauzer cookie'ni faqat `Path` va `Domain` o'rnatilgandagi qiymatlar bilan mos kelganda o'chiradi (`Max-Age=0` yoki o'tmishdagi `Expires` bilan). Logout kodida bu atributlarni tashlab ketsangiz, cookie brauzerda qoladi va foydalanuvchi chiqib ketgan deb o'ylaydi. NestJS hujjatiga ko'ra `clearCookie()` ham shu qoidaga bo'ysunadi: o'rnatishda ishlatilgan `path` va `domain` ni bering. Server tomonda esa logout sessiyani bekor qilishi shart (58-dars), aks holda o'g'irlangan cookie amal qilaveradi.
 
 ### Cookie va DNS
 
@@ -198,7 +198,7 @@ OWASP yana bir narsani eslatadi: cookie DNS spoofing yoki hijacking hujumlariga 
 
 Atributlar to'g'ri bo'lsa ham:
 
-- HttpOnly bo'lsa ham, XSS foydalanuvchi nomidan so'rov yuboradi. XSS himoyasi alohida (31-35-darslar).
+- HttpOnly bo'lsa ham, XSS foydalanuvchi nomidan so'rov yuboradi. XSS himoyasi alohida (33-37-darslar).
 - SameSite=Lax bo'lsa ham, GET orqali yon ta'sirli endpoint (`GET /vehicles/1/delete`) cross-site havola bilan ishga tushishi mumkin. Yon ta'sir faqat POST/PUT/DELETE'da bo'lsin.
 - Cookie qiymatini server tomonda tekshirish shart. Cookie'ning o'zi autentifikatsiya emas, u faqat tashuvchi.
 - Brauzerlar cookie hajmi va sonini cheklaydi; katta ma'lumotni cookie'da tashimang (aniq chegaralarni bu darsda keltirmaymiz).
@@ -385,7 +385,7 @@ Yopilmagani: XSS'ning o'zi (hujumchi sahifadan so'rov yubora oladi), `SameSite` 
 
 - `__Host-` prefiksi bir nechta subdomen o'rtasida bitta sessiyani ulashadigan arxitekturaga to'g'ri kelmaydi (`app.` va `admin.` bitta cookie'ni ishlatsa). Ularni alohida host-only cookie'larga ajrating yoki markaziy auth domenidan token almashinuvini ishlating (48-49 darslar). Domain'li cookie bilan davom etsangiz, barcha subdomenlar ishonchli doiraga kiradi va hisobga olinishi kerak.
 - `SameSite=Strict` foydalanuvchi tajribasini yomonlashtirishi mumkin: tashqi havola (email, messenger) orqali ochilgan sahifa foydalanuvchini tizimga kirmagandek ko'rsatadi. Ko'p ilova uchun `Lax` yaxshi kelishuv; `Strict` ni sezgir amallar (moliyaviy sozlamalar) uchun alohida cookie'da ishlating.
-- `SameSite=None` kerak bo'lgan holatlar mavjud (uchinchi tomon iframe, widget, cross-site SSO). Bunda CSRF himoyasi faqat cookie'ga tayanolmaydi: token yoki Fetch Metadata kerak (17, 36-darslar).
+- `SameSite=None` kerak bo'lgan holatlar mavjud (uchinchi tomon iframe, widget, cross-site SSO). Bunda CSRF himoyasi faqat cookie'ga tayanolmaydi: token yoki Fetch Metadata kerak (17, 38-darslar).
 - Mobil ilova yoki server-server integratsiyasida cookie o'rniga `Authorization` header ishlatiladi; cookie atributlari u yerda ma'noga ega emas.
 - `HttpOnly` ni o'chirish kerak bo'lgan holat kam: frontend o'qishi kerak bo'lgan qiymat (til tanlovi, tema) uchun alohida, sezgir bo'lmagan cookie ishlating, sessiyani emas.
 

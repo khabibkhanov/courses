@@ -290,7 +290,7 @@ Zaif variantda hujumchi bitta so'rov bilan zararli javobni cache'ga joyladi, qur
 
 Asosiy qoida 11-darsdagi bilan bir: noaniq xabarni rad eting, "tuzatib" yubormang. Aniq choralar:
 
-- Frontend va backend o'rtasida bir xil, yangilangan HTTP kutubxonasi/proxy ishlating; ularni muntazam yangilang (supply chain va patch ishlari, 81-dars).
+- Frontend va backend o'rtasida bir xil, yangilangan HTTP kutubxonasi/proxy ishlating; ularni muntazam yangilang (supply chain va patch ishlari, 83-dars).
 - Noaniq xabarlarni (CL va TE birga, takrorlangan farqli CL, buzilgan header nomi, noto'g'ri TE qiymati) ikkala tomonda ham 400 bilan rad eting va ulanishni yoping.
 - Imkon bo'lsa, proxy va backend o'rtasida HTTP/2 yoki ulanishni qayta ishlatmaslik (har so'rov uchun alohida ulanish) variantidan foydalaning; WSTG ro'yxati HTTP/2 downgrade va H2C vektorlarini ham sanaydi.
 - WAF qoidasi parser farqini yo'qotmaydi, u faqat ma'lum payload shakllarini ushlaydi. Himoya darajasi sifatida qo'shing, birlamchi chora sifatida emas.

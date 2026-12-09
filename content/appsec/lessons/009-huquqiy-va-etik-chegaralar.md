@@ -8,7 +8,7 @@ sources:
   - id: lex-cyber
     note: "lex.uz O'RQ-764 (15.04.2022, kuchga kirishi 17.07.2022), 40 modda, hammasi o'qilgan; sahifada o'zgartirish kiritgan qonunlar ko'rsatilmagan. 3-modda ta'riflar (zaiflik ta'rifi yo'q), 11-12 vakolatli organ (Davlat xavfsizlik xizmati), 15 zaxira nusxalar, 16 kiberxavfsizlik subyektlarining majburiyatlari, 18-21 ekspertiza, sertifikatlash, attestatsiya, baholash, 22-24 hodisalar va ma'lumotni oshkor qilish, 26-31 muhim axborot infratuzilmasi, 37 javobgarlik (bir jumla)"
   - id: lex-criminal-code
-    note: "lex.uz Jinoyat kodeksi, joriy tahrir (sahifadagi oxirgi o'zgartirish 04.11.2026, 03/26/1186/1095-son): XX1 bob 'Axborot texnologiyalari sohasidagi jinoyatlar', 278-1 (axborotlashtirish qoidalarini buzish), 278-2 (kompyuter axborotidan ruxsatsiz foydalanish), 278-3 (maxsus vositalarni tayyorlash va tarqatish), 278-4 (modifikatsiyalashtirish), 278-5 (kompyuter sabotaji), 278-6 (zarar keltiruvchi dasturlar), 278-7 (telekommunikatsiya tarmog'idan ruxsatsiz foydalanish), 278-8 (kripto-aktivlar aylanmasi qonunchiligini buzish), 278-9 (mayning faoliyatini qonunga xilof ravishda amalga oshirish) to'liq o'qilgan; bobda izoh va halol tadqiqotchi uchun istisno yo'q; umumiy qismdan 14, 35, 36, 38, 41-moddalar o'qilgan; 141-2 (shaxsga doir ma'lumotlar to'g'risidagi qonunchilikni buzish) 94-darsda"
+    note: "lex.uz Jinoyat kodeksi, joriy tahrir (sahifadagi oxirgi o'zgartirish 04.11.2026, 03/26/1186/1095-son): XX1 bob 'Axborot texnologiyalari sohasidagi jinoyatlar', 278-1 (axborotlashtirish qoidalarini buzish), 278-2 (kompyuter axborotidan ruxsatsiz foydalanish), 278-3 (maxsus vositalarni tayyorlash va tarqatish), 278-4 (modifikatsiyalashtirish), 278-5 (kompyuter sabotaji), 278-6 (zarar keltiruvchi dasturlar), 278-7 (telekommunikatsiya tarmog'idan ruxsatsiz foydalanish), 278-8 (kripto-aktivlar aylanmasi qonunchiligini buzish), 278-9 (mayning faoliyatini qonunga xilof ravishda amalga oshirish) to'liq o'qilgan; bobda izoh va halol tadqiqotchi uchun istisno yo'q; umumiy qismdan 14, 35, 36, 38, 41-moddalar o'qilgan; 141-2 (shaxsga doir ma'lumotlar to'g'risidagi qonunchilikni buzish) 96-darsda"
   - id: lex-dxx-118
     note: "lex.uz Davlat xavfsizlik xizmati raisining 118-son buyrug'i (24.10.2024, ro'yxat 3570, kuchga kirishi 13.11.2024, 01.01.2029 gacha amal qiladi): MAI obyektlarini toifalash va yagona reyestr tartibi, vaqtinchalik nizom; 3, 6, 9, 14, 15, 28, 33, 35-bandlar o'qilgan"
   - id: lex-pq-167
@@ -20,9 +20,9 @@ sources:
   - id: lex-dxx-113
     note: "lex.uz Davlat xavfsizlik xizmati 113-son (15.10.2024, ro'yxat 3573; 05.06.2025 dagi 53-son bilan o'zgargan): kiberxavfsizlik muvofiqligi ekspertizasi nizomi, 2 va 6-9-bandlar"
   - id: lex-admin-code
-    note: "lex.uz Ma'muriy javobgarlik to'g'risidagi kodeks, joriy tahrir (oxirgi o'zgartirish 04.11.2026): 155-1 (kompyuter tizimidan foydalanish qoidalarini buzish), 155-2 (telekommunikatsiya tarmog'idan ruxsatsiz foydalanish) o'qilgan; 46-2 94-darsda"
+    note: "lex.uz Ma'muriy javobgarlik to'g'risidagi kodeks, joriy tahrir (oxirgi o'zgartirish 04.11.2026): 155-1 (kompyuter tizimidan foydalanish qoidalarini buzish), 155-2 (telekommunikatsiya tarmog'idan ruxsatsiz foydalanish) o'qilgan; 46-2 96-darsda"
   - id: lex-pdp
-    note: "lex.uz O'RQ-547 (02.07.2019) joriy tahrir, to'liq o'qilgan: tahrirlar 15.01.2021, 21.04.2021 (O'RQ-683), 29.11.2023 (O'RQ-880), 27.03.2026 (O'RQ-1125), 14.07.2026 (O'RQ-1158), 12.09.2026 (O'RQ-1174). Bu darsda faqat 4-modda (shaxsga doir ma'lumot ta'rifi) va 94-darsga havola"
+    note: "lex.uz O'RQ-547 (02.07.2019) joriy tahrir, to'liq o'qilgan: tahrirlar 15.01.2021, 21.04.2021 (O'RQ-683), 29.11.2023 (O'RQ-880), 27.03.2026 (O'RQ-1125), 14.07.2026 (O'RQ-1158), 12.09.2026 (O'RQ-1174). Bu darsda faqat 4-modda (shaxsga doir ma'lumot ta'rifi) va 96-darsga havola"
   - id: wstg
     note: "WSTG Bug Bounty Programs bo'limi: bug bounty va pentest farqi; dastur doirasi, rules of engagement, safe harbor (dastur shartlarida aniq berilishi) va oshkor qilish muddati"
   - id: cs-vuln-disclosure
@@ -164,7 +164,7 @@ Hammasi oltita qoidaga tushadi. Har birida: qoida, nega (qonun yoki manba), amal
 
 **5. O'z tizimingizda himoya choralarini ko'ring.** Nega: 278-1 tizim egasi va dasturchiga qaratilgan: belgilangan himoya choralarisiz tizim yaratish va ishlatish, ko'p miqdorda zarar bo'lsa, jinoyat. Amalda: himoya choralari talabi loyiha talablariga kirsin, hujjatlashtirilsin.
 
-**6. Tashkilot sifatida xabar yo'lini bering va hodisani qonundagi jarayonga ulang.** Nega: 16-modda subyektlarni hodisa haqida vakolatli organni xabardor qilishga va raqamli izlarni saqlashga majbur qiladi. Amalda: `security.txt`, mas'ul odam, tashqi hisobotni hodisa jarayoniga ulash (93-dars).
+**6. Tashkilot sifatida xabar yo'lini bering va hodisani qonundagi jarayonga ulang.** Nega: 16-modda subyektlarni hodisa haqida vakolatli organni xabardor qilishga va raqamli izlarni saqlashga majbur qiladi. Amalda: `security.txt`, mas'ul odam, tashqi hisobotni hodisa jarayoniga ulash (95-dars).
 
 ### Vaziyatlar jadvali
 
@@ -208,7 +208,7 @@ O'RQ-764 15.04.2022 da imzolangan, 8 bob va 40 moddadan iborat, 17.07.2022 da ku
 | PQ-167 (31.05.2023), PF-38 (10.03.2026) | PQ-167: MAI subyekti kiberxavfsizlik mas'ulini tayinlash va bo'shatishni xabar qiladi, attestatsiya 3 yilda bir marta (1-ilova 5-band); MAI himoya vositalari muvofiqlik sertifikatiga ega bo'lishi shart, rahbar javobgar (2-ilova 7 va 4-bandlar). PF-38: milliy hodisalar monitoringi va javob tizimi (SOC) bo'yicha Vazirlar Mahkamasi qarori loyihasi 2027-yil mart, MAI subyektlari va organlar o'rtasida hodisaga javob hamkorligi reglamenti loyihasi 2026-yil dekabr uchun rejalangan | MAI subyektlari | Jazo yo'q |
 | O'RQ-764, 37 | Qonunchilikni buzganlikda aybdor shaxslar belgilangan tartibda javobgarlikka tortiladi | Hamma | Turlari qonunda yo'q; yuqoridagi kodekslarda |
 
-Shaxsga doir ma'lumotlar bo'yicha javobgarlik 94-darsda (Jinoyat kodeksi 141-2, Ma'muriy kodeks 46-2).
+Shaxsga doir ma'lumotlar bo'yicha javobgarlik 96-darsda (Jinoyat kodeksi 141-2, Ma'muriy kodeks 46-2).
 
 ## Chuqurroq: pentest shartnomasi, bug bounty va responsible disclosure
 
@@ -260,7 +260,7 @@ Ro'yxat yetarli emas: ism ("Test Haydovchi") yashirilmadi, regex'lar faqat ma'lu
 
 ### Tashkilot sifatida
 
-Cheat sheet: xabar yo'lini bering, javob muddatini oqilona belgilang, tadqiqotchi bilan ochiq muloqot qiling, yuridik tahdid qilmang, advisory chiqaring, e'tirof bering. Kiberxavfsizlik subyekti sifatida 16-modda bo'yicha hodisani xabar qilishingiz kerak bo'lgani uchun tashqi hisobotni hodisa jarayoniga ulang (93-dars).
+Cheat sheet: xabar yo'lini bering, javob muddatini oqilona belgilang, tadqiqotchi bilan ochiq muloqot qiling, yuridik tahdid qilmang, advisory chiqaring, e'tirof bering. Kiberxavfsizlik subyekti sifatida 16-modda bo'yicha hodisani xabar qilishingiz kerak bo'lgani uchun tashqi hisobotni hodisa jarayoniga ulang (95-dars).
 
 ## Misol: sinash vositasining doirasi
 

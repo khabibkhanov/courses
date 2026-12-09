@@ -35,7 +35,7 @@ quiz:
       - "Spoofing"
       - "Repudiation: harakat izi yo'qligi inkor qilishga imkon beradi"
     answer: 3
-    explain: "Repudiation - harakatni keyin inkor qila olish. Nazorat: audit log (79-dars), imzo va o'zgarmas yozuv. Xizmatni to'xtatish DoS, huquqni oshirish EoP bo'lardi."
+    explain: "Repudiation - harakatni keyin inkor qila olish. Nazorat: audit log (81-dars), imzo va o'zgarmas yozuv. Xizmatni to'xtatish DoS, huquqni oshirish EoP bo'lardi."
   - q: "`x-tenant-id` header'idan tenant aniqlanadigan endpoint'ni tahlil qilish uchun eng to'g'ri xulosa?"
     options:
       - "Header brauzer tomonidan qo'yiladi, shuning uchun ishonchli"
@@ -107,7 +107,7 @@ task:
     console.log(createReport({ headers: { "x-tenant-id": "beta" }, body: {} }));
   solutionNotes: |
     - Tenant identifikatori faqat server tasdiqlagan manbadan (session) olinadi. Mijoz yuborgan qiymat bu yerda "da'vo": u faqat session bilan mos kelishi tekshiriladi.
-    - Mos kelmaydigan da'vo 403 beradi, jimgina e'tiborsiz qoldirilmaydi: bunday so'rov hujum yoki xato belgisi va uni kuzatish foydali (79-dars).
+    - Mos kelmaydigan da'vo 403 beradi, jimgina e'tiborsiz qoldirilmaydi: bunday so'rov hujum yoki xato belgisi va uni kuzatish foydali (81-dars).
     - Session bo'lmasa 401: ishonchsiz manbadan tenant olish yo'li butunlay yopiladi.
     - Bu faqat shu funksiyadagi spoofing'ni yopadi. Sessiya o'zi qanday tasdiqlanishi (41-46 darslar) va ma'lumot qatlamidagi izolyatsiya (55-56 darslar) alohida nazoratlar.
   checklist:
@@ -224,7 +224,7 @@ Natijada ikki oqim chegaradan o'tadi (brauzer va webhook): ularda eng ko'p e'tib
 
 Tahdidlar topilgach, jamoa ularni odatda tartiblaydi. Cheat sheet nazariy jihatdan tartib ehtimollik va ta'sir ko'paytmasiga asoslanishini aytadi, lekin ikkalasini hisoblash qiyin va ular tuzatish mehnatini hisobga olmaydi. Shu sababli ba'zilar tuzatish narxini ham bitta tartiblashga qo'shishni taklif qiladi. Bu 1-darsdagi risk register cheklovlari bilan bir xil gap: ball tartib beradi, qarorni almashtirmaydi.
 
-STRIDE har savolga javob bermaydi. Cheat sheet texnik dizayn uchun STRIDE bilan boshlashni, doira boshqa ko'rinishni talab qilsa boshqa usulni tanlashni tavsiya qiladi. Hujumchining aniq maqsadi va ko'p bosqichli hujum uchun attack tree (maqsaddan boshlab unga olib boradigan yo'llar bo'laklarga ajratiladi); to'g'ri ishlaydigan oqim yoki biznes qoidasini suiste'mol qilish uchun misuse va abuse case (amallar noto'g'ri tartibda, takror, bir vaqtda yoki kutilmagan natija uchun bajariladi); maxfiylik zararlari uchun LINDDUN; biznes ta'siri bilan bog'liq ilova tahdidlari uchun PASTA; tashkilot darajasidagi risk uchun OCTAVE. Sahifaning ogohlantirishi: usulni modelni "to'liq ko'rsatish" uchun qo'shmang, har usul nima uchun doiraga mos ekanini va u nimani qamramasligini yozing. Avtopark platformasida bu shunday ko'rinadi: ingest va API chegaralari uchun STRIDE, "mijoz eksportni takror va parallel chaqirsa nima bo'ladi" savoli uchun abuse case (59 va 60-darslar), haydovchi joylashuvi bilan bog'liq maxfiylik uchun LINDDUN kabi privacy usuli.
+STRIDE har savolga javob bermaydi. Cheat sheet texnik dizayn uchun STRIDE bilan boshlashni, doira boshqa ko'rinishni talab qilsa boshqa usulni tanlashni tavsiya qiladi. Hujumchining aniq maqsadi va ko'p bosqichli hujum uchun attack tree (maqsaddan boshlab unga olib boradigan yo'llar bo'laklarga ajratiladi); to'g'ri ishlaydigan oqim yoki biznes qoidasini suiste'mol qilish uchun misuse va abuse case (amallar noto'g'ri tartibda, takror, bir vaqtda yoki kutilmagan natija uchun bajariladi); maxfiylik zararlari uchun LINDDUN; biznes ta'siri bilan bog'liq ilova tahdidlari uchun PASTA; tashkilot darajasidagi risk uchun OCTAVE. Sahifaning ogohlantirishi: usulni modelni "to'liq ko'rsatish" uchun qo'shmang, har usul nima uchun doiraga mos ekanini va u nimani qamramasligini yozing. Avtopark platformasida bu shunday ko'rinadi: ingest va API chegaralari uchun STRIDE, "mijoz eksportni takror va parallel chaqirsa nima bo'ladi" savoli uchun abuse case (71 va 72-darslar), haydovchi joylashuvi bilan bog'liq maxfiylik uchun LINDDUN kabi privacy usuli.
 
 Oxirgi bosqich, review, ko'pincha unutiladi. Cheat sheet modelni faqat dasturchilar yoki xavfsizlik jamoasi emas, barcha manfaatdor tomonlar ko'rib chiqishini yozadi va tekshiruv savollarini beradi: DFD tizimni to'g'ri aks ettiradimi, hamma tahdid topildimi, har tahdid uchun javob kelishilganmi, kamaytirish tanlangan joyda risk qabul qilinadigan darajaga tushadimi, model hujjatlashtirilgan va "bilish kerak" bo'lganlar uchun ochiqmi, kelishilgan nazoratlarni sinab, muvaffaqiyat yoki muvaffaqiyatsizligini o'lchash mumkinmi. Oxirgi savol eng amaliysi: "begona tenant ma'lumotini olib bo'lmaydi" tahdid javobi test sifatida yozilmasa, u xohish bo'lib qoladi.
 
@@ -311,12 +311,12 @@ sessiyasiz: {
 }
 ```
 
-Endi invariant: tenant identifikatori faqat tasdiqlangan session'dan keladi, mijoz yuborgan qiymat esa faqat session bilan mos kelishi tekshiriladigan da'vo. Bu spoofing hujumini ko'rsatilgan shaklda yopadi. Qoldiq risk: session o'zi qanday tasdiqlanadi (41 va 46-darslar), va hali ham bitta komponentdagi xato izolyatsiyani buzishi mumkin, shuning uchun ma'lumot qatlamida ham himoya kerak (55 va 56-darslar).
+Endi invariant: tenant identifikatori faqat tasdiqlangan session'dan keladi, mijoz yuborgan qiymat esa faqat session bilan mos kelishi tekshiriladigan da'vo. Bu spoofing hujumini ko'rsatilgan shaklda yopadi. Qoldiq risk: session o'zi qanday tasdiqlanadi (53 va 58-darslar), va hali ham bitta komponentdagi xato izolyatsiyani buzishi mumkin, shuning uchun ma'lumot qatlamida ham himoya kerak (67 va 68-darslar).
 
 ## Qachon qo'llamaslik kerak
 
 - Threat modeling har o'zgarishga to'liq seans emas. Kichik o'zgarish (matn maydoni qo'shish) uchun uzun STRIDE tahlili ortiqcha; mezon: yangi trust boundary, yangi turdagi ma'lumot yoki yangi ishonch munosabati paydo bo'ladimi. Shunday bo'lsa, tahlil qiling.
-- STRIDE hamma tahdidni topmaydi. U texnik tahdidlarga yaxshi mos, lekin biznes logikasi (59-dars) va ijtimoiy muhandislik kabi sohalarda kamroq yordam beradi. Ularga boshqa usullar yoki qo'shimcha savollar kerak.
+- STRIDE hamma tahdidni topmaydi. U texnik tahdidlarga yaxshi mos, lekin biznes logikasi (71-dars) va ijtimoiy muhandislik kabi sohalarda kamroq yordam beradi. Ularga boshqa usullar yoki qo'shimcha savollar kerak.
 - Diagramma haqiqatdan uzoqlashsa zararli. Eskirgan DFD yolg'on xotirjamlik beradi. Diagrammani kod bilan birga saqlang (repo ichida, kod review'da yangilanadigan) yoki uni o'zgarishlarda qayta ko'rib chiqing.
 - Mexanik skript (yuqoridagi kabi) odamlar muhokamasini almashtirmaydi. Skript ro'yxat chiqaradi, lekin tahdidning mohiyatini, ehtimolini va ta'sirini jamoa bilan baholash kerak.
 - Mukammal qamrov maqsad emas. Eng muhim oqimlar va ma'lumotlarni qamrab olgan to'liq bo'lmagan model, hech qachon tugamaydigan "mukammal" modeldan foydali.
@@ -340,7 +340,7 @@ export const TenantId = createParamDecorator((_data: unknown, ctx: ExecutionCont
 });
 ```
 
-Real kodda bu xatolar `UnauthorizedException` va `ForbiddenException` bilan almashtiriladi. Muhimi, controller metodlari tenant'ni parametr sifatida shu dekoratordan oladi va `@Body()` yoki `@Headers()` dan emas. Shu naqsh 55-darsda multi-tenancy bilan davom etadi.
+Real kodda bu xatolar `UnauthorizedException` va `ForbiddenException` bilan almashtiriladi. Muhimi, controller metodlari tenant'ni parametr sifatida shu dekoratordan oladi va `@Body()` yoki `@Headers()` dan emas. Shu naqsh 67-darsda multi-tenancy bilan davom etadi.
 
 ## Xulosa
 

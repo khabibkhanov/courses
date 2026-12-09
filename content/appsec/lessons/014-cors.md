@@ -55,7 +55,7 @@ quiz:
       - "Cookie yuborilishi uchun"
       - "Oraliq cache bir origin uchun saqlangan javobni boshqa origin'ga bermasligi uchun"
     answer: 3
-    explain: "Javob Origin'ga bog'liq bo'lsa, CDN yoki brauzer cache'i bir origin uchun saqlangan javobni boshqasiga berishi mumkin (noto'g'ri ACAO bilan). Vary: Origin cache kalitiga Origin'ni qo'shadi (20-dars). Brauzer uni talab qilmaydi, lekin cache xatosi real."
+    explain: "Javob Origin'ga bog'liq bo'lsa, CDN yoki brauzer cache'i bir origin uchun saqlangan javobni boshqasiga berishi mumkin (noto'g'ri ACAO bilan). Vary: Origin cache kalitiga Origin'ni qo'shadi (21-dars). Brauzer uni talab qilmaydi, lekin cache xatosi real."
   - q: "Ruxsat ro'yxatiga `null` origin'ni qo'shish nega xavfli?"
     options:
       - "Sandbox iframe va ba'zi boshqa begona kontekstlar `Origin: null` yuboradi, ya'ni hujumchi shu qiymatni ishlab chiqara oladi"
@@ -109,7 +109,7 @@ task:
     - Begona origin uchun ACAO umuman qaytmaydi, `*` ham emas: credentials'li API'da wildcard kerak emas.
     - `Vary: Origin` har javobda bor, ruxsat berilmaganda ham: cache ruxsatsiz javobni ruxsat etilgan origin'ga bermasligi uchun.
     - `"null"` ro'yxatda yo'q, shuning uchun opaque origin'lar ruxsat olmaydi.
-    - CORS server himoyasi emas: simple so'rovlar baribir serverga yetadi, CSRF himoyasi alohida (36-dars).
+    - CORS server himoyasi emas: simple so'rovlar baribir serverga yetadi, CSRF himoyasi alohida (38-dars).
   checklist:
     - "Faqat ro'yxatdagi origin ACAO va Allow-Credentials oladi"
     - "Begona va `null` origin ruxsat header'ini olmaydi"
@@ -171,7 +171,7 @@ Bu "ro'yxat: hamma" degani. Har qanday hujumchi sahifasi `fetch(api, {credential
 
 ### Vary: Origin va cache
 
-Agar javobdagi ACAO so'rovdagi Origin'ga bog'liq bo'lsa, oraliq cache bir origin uchun saqlangan javobni boshqasiga berishi mumkin. Natija ikki xil: ruxsat etilgan origin noto'g'ri javob oladi (xizmat buziladi) yoki ruxsatsiz origin ruxsatli javobni oladi. Yechim: javobga `Vary: Origin` qo'shish. Cache zaharlanishining umumiy mexanizmi 20-darsda.
+Agar javobdagi ACAO so'rovdagi Origin'ga bog'liq bo'lsa, oraliq cache bir origin uchun saqlangan javobni boshqasiga berishi mumkin. Natija ikki xil: ruxsat etilgan origin noto'g'ri javob oladi (xizmat buziladi) yoki ruxsatsiz origin ruxsatli javobni oladi. Yechim: javobga `Vary: Origin` qo'shish. Cache zaharlanishining umumiy mexanizmi 21-darsda.
 
 ### Preflight keshi
 
@@ -333,7 +333,7 @@ null                         o'qiydi: false Vary: Origin
 
 Tuzatish nima uchun yetarli. Invariant: javobni o'qish ruxsati faqat aniq ro'yxatdagi origin'larga beriladi, ro'yxat konfiguratsiyada, tenglik aniq. Hujumchi origin'i ACAO olmaydi, shuning uchun brauzer javobni skriptga bermaydi. `Vary: Origin` cache aralashuvining oldini oladi.
 
-Yopilmagani. Birinchidan, serverga hujum so'rovi baribir yetib boradi: bu misolda `server()` chaqirildi va, agar u yon ta'sirli bo'lsa, bajariladi. CORS CSRF'ni to'xtatmaydi (36-dars). Ikkinchidan, ro'yxatdagi origin'ning o'zida XSS bo'lsa, hujumchi o'sha origin'dan o'qiydi: ro'yxatni qisqa tuting. Uchinchidan, CORS faqat brauzerni cheklaydi; `curl` bilan cookie yoki token ega bo'lgan har kim API'ga murojaat qila oladi, ya'ni avtorizatsiya server tomonda alohida tekshiriladi.
+Yopilmagani. Birinchidan, serverga hujum so'rovi baribir yetib boradi: bu misolda `server()` chaqirildi va, agar u yon ta'sirli bo'lsa, bajariladi. CORS CSRF'ni to'xtatmaydi (38-dars). Ikkinchidan, ro'yxatdagi origin'ning o'zida XSS bo'lsa, hujumchi o'sha origin'dan o'qiydi: ro'yxatni qisqa tuting. Uchinchidan, CORS faqat brauzerni cheklaydi; `curl` bilan cookie yoki token ega bo'lgan har kim API'ga murojaat qila oladi, ya'ni avtorizatsiya server tomonda alohida tekshiriladi.
 
 ### 4. Mashq: preflight javobini yig'ish
 

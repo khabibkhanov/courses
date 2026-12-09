@@ -128,7 +128,7 @@ task:
 
 ## Muammo
 
-12-14-darslarda ko'rdik: SOP javobni o'qishni to'sadi, lekin so'rov yuborilishini emas, va CORS faqat ruxsat bermaydi. Shu sababli hujumchi sahifasidan sizning API'ngizga yuborilgan yon ta'sirli so'rov (forma `POST`, `<img>` orqali `GET`) serverga yetib boradi. Server bu so'rovni "foydalanuvchi o'zi yubordi" yoki "boshqa sayt yubordi" deb ajrata olmaydi: `Cookie` ikkala holatda bir xil. CSRF token bu muammoni hal qiladi (36-dars), lekin har endpoint va har mijozga token qo'shish kodni murakkablashtiradi.
+12-14-darslarda ko'rdik: SOP javobni o'qishni to'sadi, lekin so'rov yuborilishini emas, va CORS faqat ruxsat bermaydi. Shu sababli hujumchi sahifasidan sizning API'ngizga yuborilgan yon ta'sirli so'rov (forma `POST`, `<img>` orqali `GET`) serverga yetib boradi. Server bu so'rovni "foydalanuvchi o'zi yubordi" yoki "boshqa sayt yubordi" deb ajrata olmaydi: `Cookie` ikkala holatda bir xil. CSRF token bu muammoni hal qiladi (38-dars), lekin har endpoint va har mijozga token qo'shish kodni murakkablashtiradi.
 
 Brauzer esa buni aniq biladi: so'rovni qaysi sahifa, qaysi sayt, qaysi maqsadda yuborganini. Fetch Metadata (`Sec-Fetch-*` header'lari) shu ma'lumotni serverga beradi. Server bu header'larga qarab, hujum qiladigan cross-site so'rovlarni ilova mantiqiga yetkazmasdan rad etishi mumkin. Bu dars shu mexanizmni, uning chegarasini va yaqin mavzuni, ya'ni cross-origin izolyatsiyani (COOP, COEP, CORP) beradi. Ikkinchi mavzu boshqa muammoga qaratilgan: hatto SOP bo'lsa ham, brauzer jarayoniga tushgan cross-origin ma'lumotni apparat darajasidagi yon kanal hujumlari (Spectre) o'qiy olishi mumkin.
 
@@ -215,7 +215,7 @@ MDN Fetch metadata qo'llanmasi CSRF bilan birga yana bir hujum sinfini nomlaydi:
 - U brauzerning kafolati, serverning emas. `curl` yoki boshqa skript header'ni istagancha yozadi. Lekin hujum modelida qurbon brauzer orqali ishlaydi: hujumchi sahifasi o'z skripti bilan `Sec-Fetch-Site` ni soxtalashtira olmaydi. Ya'ni policy "brauzerni qurolga aylantirish" hujumlariga (CSRF, cross-site leak) qarshi, boshqa mijozlarga qarshi emas.
 - U same-site hujumlarni (ishdan chiqqan subdomen) alohida qoida bilan ushlaydi: `same-site` ni qanday baholash sizning tanlovingiz. Subdomenlarga ishonmasangiz, `same-site` ni ham cross-site kabi qabul qiling.
 - Policy navigatsiyani ruxsat etadi, shuning uchun `GET` orqali yon ta'sirli endpoint (masalan, `GET /logout` yoki `GET /vehicles/1/delete`) baribir ochiq qoladi. Yon ta'sir faqat `POST`/`PUT`/`DELETE`da bo'lsin.
-- Hamma endpoint cross-site so'rov qabul qilmasligi kerak emas: ommaviy API'lar va webhook'lar (75-dars) cross-site so'rov oladi, ularni policy'dan istisno qilish kerak yoki alohida yo'lga ajratish kerak.
+- Hamma endpoint cross-site so'rov qabul qilmasligi kerak emas: ommaviy API'lar va webhook'lar (77-dars) cross-site so'rov oladi, ularni policy'dan istisno qilish kerak yoki alohida yo'lga ajratish kerak.
 
 ### Cross-origin izolyatsiya: CORP, COEP, COOP
 
@@ -383,7 +383,7 @@ o'zimiz: o'chirildi: v1
 qoldi: v2
 ```
 
-Tuzatish nima uchun yetarli. Invariant: yon ta'sirli so'rov faqat same-origin yoki foydalanuvchi bevosita boshlagan bo'lishi mumkin; cross-site POST ilova mantiqiga yetmaydi. Hujumchi sahifasi brauzer yozgan `Sec-Fetch-Site` ni o'zgartira olmaydi, shuning uchun ko'rsatilgan hujum yopildi. Xuddi shu natijani CSRF token ham beradi (36-dars); Fetch Metadata uni almashtirmaydi, balki ikkinchi qatlam sifatida ishlatiladi.
+Tuzatish nima uchun yetarli. Invariant: yon ta'sirli so'rov faqat same-origin yoki foydalanuvchi bevosita boshlagan bo'lishi mumkin; cross-site POST ilova mantiqiga yetmaydi. Hujumchi sahifasi brauzer yozgan `Sec-Fetch-Site` ni o'zgartira olmaydi, shuning uchun ko'rsatilgan hujum yopildi. Xuddi shu natijani CSRF token ham beradi (38-dars); Fetch Metadata uni almashtirmaydi, balki ikkinchi qatlam sifatida ishlatiladi.
 
 Yopilmagani. `curl` bilan soxta header yuborish (lekin unda qurbon cookie'si yo'q); `Sec-Fetch-*` ni yubormaydigan brauzerlar (zaxira tekshiruv Origin bo'yicha, Origin ham bo'lmasa so'rov o'tadi, shuning uchun autentifikatsiya baribir kerak); GET orqali yon ta'sir; hamda same-site hujum, agar siz same-site ni ruxsat etgan bo'lsangiz.
 
