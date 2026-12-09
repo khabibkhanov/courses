@@ -1,4 +1,4 @@
-# System Design 51-100 atamalari.
+# System Design 55-106 atamalari, hamda yangi 8 va 41-darslar atamalari.
 - term: modular monolit
   uz: "Bitta deploy birligi bo'lgan, lekin ichida modullar chegarasi qat'iy majburlangan monolit: har modul faqat ochiq interfeys beradi, o'z jadvallariga ega va boshqa modul bilan faqat interfeys yoki ichki event orqali gaplashadi."
   course: system-design

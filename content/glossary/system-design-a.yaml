@@ -1,4 +1,4 @@
-# System Design 1-50 va CS50 1-dars atamalari.
+# System Design 1-54 va CS50 1-dars atamalari.
 - term: trade-off
   uz: "Bir xususiyatni yaxshilash evaziga boshqasidan voz kechish. System design'da yagona to'g'ri javob yo'q, faqat ongli tanlangan va ochiq yozilgan trade-off'lar bor."
   course: system-design
@@ -362,7 +362,7 @@
 - term: Paxos
   uz: "Leslie Lamport'ning consensus algoritmi: proposer raqamlangan taklif bilan acceptor'lar ko'pchiligidan rozilik oladi. To'g'ri, lekin to'liq tizim sifatida amalga oshirish qiyin."
   course: system-design
-  lesson: 37
+  lesson: 38
 - term: Raft
   uz: "Tushunarlilik uchun loyihalangan consensus algoritmi: masala leader election, log replication va safety'ga bo'lingan, barcha yozuvlar kuchli lider orqali o'tadi."
   course: system-design
