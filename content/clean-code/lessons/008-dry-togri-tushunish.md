@@ -197,7 +197,7 @@ Uchala manbadan bitta savol chiqadi: **bu ikki kod parchasi birga o'zgaradimi?**
 - Agar ular turli sabablarga ko'ra va turli vaqtda o'zgarishi mumkin bo'lsa (tasodifiy o'xshashlik), alohida qoldiring.
 - Agar bilmasangiz, kuting (AHA). Takrorni keyin yo'qotish noto'g'ri abstraksiyani keyin buzishdan arzon.
 
-Bu test SRP'ning (53-dars) "bitta aktor" g'oyasi bilan ham bog'liq: turli aktorlar (turli bo'limlar, turli ekranlar) uchun xizmat qiladigan kodni birlashtirish ularni bir-biriga bog'laydi.
+Bu test SRP'ning (52-dars) "bitta aktor" g'oyasi bilan ham bog'liq: turli aktorlar (turli bo'limlar, turli ekranlar) uchun xizmat qiladigan kodni birlashtirish ularni bir-biriga bog'laydi.
 
 ## Misol: buyurtma va qaytarish validatsiyasi
 
@@ -266,7 +266,7 @@ Natijada bir qism takror qoldi (`errors` massivi, `quantity < 1` tekshiruvi). Bu
 ## Qachon qo'llamaslik kerak
 
 - **Tasodifiy o'xshashlik.** Ikki kod bugun bir xil ko'rinadi, lekin turli sabablarga ko'ra o'zgaradi. Ularni birlashtirish ikki mustaqil narsani bog'laydi.
-- **Testlarda.** Test kodi o'qiluvchanlik uchun takrorga ko'proq ruxsat beradi. Har bir test o'zida tushunarli bo'lishi kerak, ko'p darajali yordamchi funksiyalar va umumiy `beforeEach` holatlari testni o'qishni qiyinlashtiradi (62-dars).
+- **Testlarda.** Test kodi o'qiluvchanlik uchun takrorga ko'proq ruxsat beradi. Har bir test o'zida tushunarli bo'lishi kerak, ko'p darajali yordamchi funksiyalar va umumiy `beforeEach` holatlari testni o'qishni qiyinlashtiradi (61-dars).
 - **Servislar va jamoalar chegarasida.** Ikki mikroservis yoki ikki jamoa o'rtasida kod ulashish (umumiy kutubxona) ularni deploy va versiyalash bo'yicha bog'laydi. Ba'zan kichik takror mustaqillik uchun arzon narx.
 - **Noaniq domen.** Talablar hali aniq bo'lmaganda abstraksiya - bashorat. AHA: kuting.
 - **Abstraksiya parametrlar to'plamiga aylanganda.** Bu DRY'ni qo'llamaslik emas, balki uni qaytarish vaqti: Metz retsepti bo'yicha inline qiling.
@@ -275,7 +275,7 @@ Shu bilan birga, teskari xatoga ham tushmang: **bilim takrori** (biznes qoidasi,
 
 ## Stack'da: TypeScript, NestJS, React, Next.js
 
-- **Tiplar va validatsiya.** Bir xil ma'lumot shakli TypeScript tipi, NestJS DTO va frontend formasi validatsiyasida alohida yozilsa, bu bilim takrori. Zod sxemasidan `z.infer` bilan tip olish yoki umumiy sxemani backend va frontend o'rtasida ulashish bu bilimni bitta joyga yig'adi (45-dars).
+- **Tiplar va validatsiya.** Bir xil ma'lumot shakli TypeScript tipi, NestJS DTO va frontend formasi validatsiyasida alohida yozilsa, bu bilim takrori. Zod sxemasidan `z.infer` bilan tip olish yoki umumiy sxemani backend va frontend o'rtasida ulashish bu bilimni bitta joyga yig'adi (42-dars).
 - **Prisma sxemasi.** `schema.prisma` - ma'lumot modelining ishonchli manbai. Undan generatsiya qilingan tiplar o'rniga qo'lda yozilgan parallel tiplar - DRY buzilishi.
 - **React komponentlari.** "Umumiy" `Button` ga har bir yangi ekran uchun boolean prop qo'shish Metz tasvirlagan evolyutsiyaning React versiyasi. Kompozitsiya (`children`, `variant` union) yoki alohida komponentlar ko'pincha yaxshiroq.
 - **Next.js'da.** Bir xil ma'lumot olish mantiqini server komponenti va route handler'da takrorlash - bilim takrori, uni bitta data funksiyasiga chiqaring. Lekin ikki sahifaning layout'i bugun o'xshash bo'lgani uchun ularni bitta "universal" layout'ga birlashtirish ko'pincha erta.

@@ -51,7 +51,7 @@ quiz:
       - "NotFoundException faqat controller'da ishlaydi va service'da kompilyatsiya bo'lmaydi"
       - "Kafka consumer exception'larni qo'llab-quvvatlamaydi"
     answer: 1
-    explain: "HttpException service'da ishlaydi, lekin u biznes qoidasini transport protokoliga bog'laydi. Domen xatosi (VehicleNotFoundError) va exception filter yoki controller'dagi tarjima bu bog'liqlikni bitta joyga yig'adi (48-dars)."
+    explain: "HttpException service'da ishlaydi, lekin u biznes qoidasini transport protokoliga bog'laydi. Domen xatosi (VehicleNotFoundError) va exception filter yoki controller'dagi tarjima bu bog'liqlikni bitta joyga yig'adi (46-dars)."
   - q: "`@Res() res: Response` bilan `res.status(201).json(dto)` yozilgan handler'ning kamchiligi nima?"
     options:
       - "Kod Express'ga bog'lanadi, interceptor'lar va @HttpCode() ishlamaydi, testda response obyektini mock qilish kerak"
@@ -220,7 +220,7 @@ task:
     - DTO klass: validatsiya deklarativ va API shartnomasini hujjatlaydi. `whitelist` va `forbidNonWhitelisted` bilan klient `companyId` yoki `id` kabi kutilmagan maydonni yubora olmaydi. Starter'dagi `data: { ...body }` mass assignment edi.
     - Controller bitta qator: HTTP'dan domen chaqiruviga tarjima. `@Res()` olib tashlandi, Nest standart rejimda 201 va serializatsiyani o'zi qiladi.
     - Service HTTP haqida bilmaydi: u domen xatolarini otadi va uni queue consumer yoki import skriptidan ham chaqirish mumkin.
-    - Xato tarjimasi bitta filter'da. Kerak bo'lsa uni global qilish yoki RFC 9457 formatiga o'tkazish bir joyda o'zgaradi (48 va 89-darslar).
+    - Xato tarjimasi bitta filter'da. Kerak bo'lsa uni global qilish yoki RFC 9457 formatiga o'tkazish bir joyda o'zgaradi (46 va 89-darslar).
     - Javob uchun alohida DTO: DB yozuvining ichki maydonlari API'ga oqib chiqmaydi.
     - Ochiq qolgan masala: takroriy chekni `count` bilan tekshirish race condition'ga ochiq. Haqiqiy himoya - `receiptNo` ustida unique indeks va Prisma `P2002` xatosini `DuplicateReceiptError` ga tarjima qilish (87 va 95-darslar).
   checklist:
@@ -266,7 +266,7 @@ Nest hujjati DTO uchun klassni tavsiya qiladi va sababini aniq aytadi: TypeScrip
 - **`forbidNonWhitelisted: true`** - olib tashlash o'rniga so'rovni rad etadi. Bu API klientlariga xatoni ko'rsatadi va jim yo'qolishdan yaxshiroq.
 - **`transform: true`** - oddiy obyektni DTO klass instance'iga aylantiradi va path/query parametrlarini e'lon qilingan tipga (masalan, `:id` ni `number` ga) o'giradi.
 
-Bularni `main.ts` da `app.useGlobalPipes(new ValidationPipe({...}))` bilan global ro'yxatdan o'tkazing. Har bir controller'da qayta sozlash izchillikni buzadi (18-dars).
+Bularni `main.ts` da `app.useGlobalPipes(new ValidationPipe({...}))` bilan global ro'yxatdan o'tkazing. Har bir controller'da qayta sozlash izchillikni buzadi (12-dars).
 
 Mapped types (`PartialType`, `PickType`, `OmitType`, `IntersectionType`) DTO'larni takrorlanmasdan hosil qilish imkonini beradi. `UpdateVehicleDto = PartialType(CreateVehicleDto)` - xususiyatlar va dekoratorlar bir joyda. Swagger ishlatilsa, ularni `@nestjs/swagger` dan import qiling.
 
@@ -280,17 +280,17 @@ Hujjat `@Res()` haqida ehtiyot bo'lishni so'raydi: u kodni platformaga bog'laydi
 
 ### Service va DI
 
-Provider'lar hujjatida asosiy mexanizm: `@Injectable()` klass constructor orqali bog'liqliklarni oladi va Nest IoC konteyneri ularni hal qiladi. Bu 57-darsdagi Dependency Inversion'ning tayyor infratuzilmasi. Lekin DI'ning o'zi dizaynni yaxshilamaydi: service'ga 9 ta bog'liqlik kiritilgan bo'lsa, bu SRP buzilganining belgisi (53-dars), DI uni faqat qulayroq qiladi.
+Provider'lar hujjatida asosiy mexanizm: `@Injectable()` klass constructor orqali bog'liqliklarni oladi va Nest IoC konteyneri ularni hal qiladi. Bu 56-darsdagi Dependency Inversion'ning tayyor infratuzilmasi. Lekin DI'ning o'zi dizaynni yaxshilamaydi: service'ga 9 ta bog'liqlik kiritilgan bo'lsa, bu SRP buzilganining belgisi (52-dars), DI uni faqat qulayroq qiladi.
 
-Interfeys va custom provider'lar (`{ provide: FUEL_PRICE_SOURCE, useClass: ... }`) faqat haqiqiy almashtirish ehtiyoji bo'lganda kerak: tashqi API, test uchun soxta implementatsiya. Har bir service uchun `IVehicleService` interfeysi va token - bu 75-darsdagi speculative generality.
+Interfeys va custom provider'lar (`{ provide: FUEL_PRICE_SOURCE, useClass: ... }`) faqat haqiqiy almashtirish ehtiyoji bo'lganda kerak: tashqi API, test uchun soxta implementatsiya. Har bir service uchun `IVehicleService` interfeysi va token - bu 74-darsdagi speculative generality.
 
 ### Xatolar: domen xatosi va HTTP tarjimasi
 
-Service'da `NotFoundException` otish texnik jihatdan ishlaydi va kichik loyihada maqbul. Lekin service boshqa transportdan chaqirila boshlaganda, HTTP tushunchasi domen ichiga kirib qolgani ko'rinadi. Toza yo'l: service `VehicleNotFoundError` kabi domen xatosini otadi, exception filter (48-dars) uni HTTP javobiga tarjima qiladi. Tarjima jadvali bitta joyda, va javob formatini RFC 9457 ga o'tkazish (89-dars) bitta o'zgarish.
+Service'da `NotFoundException` otish texnik jihatdan ishlaydi va kichik loyihada maqbul. Lekin service boshqa transportdan chaqirila boshlaganda, HTTP tushunchasi domen ichiga kirib qolgani ko'rinadi. Toza yo'l: service `VehicleNotFoundError` kabi domen xatosini otadi, exception filter (46-dars) uni HTTP javobiga tarjima qiladi. Tarjima jadvali bitta joyda, va javob formatini RFC 9457 ga o'tkazish (89-dars) bitta o'zgarish.
 
 ### Modullar: chegara sifatida
 
-Modules hujjatiga ko'ra modul o'z provider'larini standart holatda inkapsulyatsiya qiladi: boshqa modul faqat eksport qilinganini ko'radi. `exports` - modulning ommaviy API'si. Bu Parnas'ning information hiding g'oyasining (43-dars) freymvork darajasidagi qo'llab-quvvatlovi, va 83-darsdagi modulli monolitning asosi.
+Modules hujjatiga ko'ra modul o'z provider'larini standart holatda inkapsulyatsiya qiladi: boshqa modul faqat eksport qilinganini ko'radi. `exports` - modulning ommaviy API'si. Bu Parnas'ning information hiding g'oyasining (40-dars) freymvork darajasidagi qo'llab-quvvatlovi, va 83-darsdagi modulli monolitning asosi.
 
 Hujjat `@Global()` haqida ochiq ogohlantiradi: hammasini global qilish yaxshi dizayn qarori emas. Aniq `imports` modul API'sini nazoratli ochadi va keraksiz coupling'dan saqlaydi. Global modul odatda config yoki DB ulanishi kabi infratuzilma uchun, bir marta, root yoki core modulda.
 
@@ -377,7 +377,7 @@ export class VehicleDriverController {
 }
 ```
 
-Nima yutdik: controller faqat HTTP (marshrut, `ParseUUIDPipe`, 204 status). Service domen tilida (`assignDriver`), `now` parametri bilan vaqtga bog'liq qoida testda boshqariladi (67-dars), ikkala so'rov parallel. Xatolar ma'lumot tashiydi va ularni filter HTTP'ga tarjima qiladi. Cron job endi xuddi shu service'ni chaqiradi.
+Nima yutdik: controller faqat HTTP (marshrut, `ParseUUIDPipe`, 204 status). Service domen tilida (`assignDriver`), `now` parametri bilan vaqtga bog'liq qoida testda boshqariladi (66-dars), ikkala so'rov parallel. Xatolar ma'lumot tashiydi va ularni filter HTTP'ga tarjima qiladi. Cron job endi xuddi shu service'ni chaqiradi.
 
 ### Brauzerda sinab ko'ring
 
@@ -435,7 +435,7 @@ console.log(outbox);
 
 ## Qachon qo'llamaslik kerak
 
-- **Oddiy CRUD.** Agar endpoint shunchaki yozuvni o'qib qaytarsa va hech qanday biznes qoidasi bo'lmasa, controller, service, repository, mapper, domen entity va uchta DTO - bu sayoz qatlamlar zanjiri (52-dars). Bir qatorli "o'tkazgich" service'lar ham murakkablik. Qoida bo'lmasa, qatlam ham kam bo'lishi mumkin.
+- **Oddiy CRUD.** Agar endpoint shunchaki yozuvni o'qib qaytarsa va hech qanday biznes qoidasi bo'lmasa, controller, service, repository, mapper, domen entity va uchta DTO - bu sayoz qatlamlar zanjiri (50-dars). Bir qatorli "o'tkazgich" service'lar ham murakkablik. Qoida bo'lmasa, qatlam ham kam bo'lishi mumkin.
 - **Domenni freymvorkdan to'liq ajratish.** Domen klasslarini dekoratorsiz saqlash, alohida mapper'lar yozish - katta, uzoq yashaydigan domen uchun foydali. Kichik servis uchun esa bu ikki baravar kod va kam foyda (90-dars). Ko'pchilik Nest loyihalari uchun "service HTTP haqida bilmaydi" darajasi yetarli.
 - **HttpException service'da.** Agar service faqat HTTP'dan chaqirilsa va bunday bo'lib qolishi aniq bo'lsa, domen xatolari va filter qo'shimcha marosim. Ikkinchi transport paydo bo'lganda refaktoring qiling.
 - **class-validator yagona yo'l emas.** Zod yoki boshqa schema kutubxonasi bilan custom pipe ham to'g'ri, ayniqsa schema frontend bilan ulashilsa. Muhimi - bitta loyihada bitta yondashuv.
@@ -443,9 +443,9 @@ console.log(outbox);
 ## Stack'da: amaliy sozlamalar
 
 - **main.ts:** `app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }))`.
-- **Papka tuzilishi:** feature bo'yicha (`refuels/`, `vehicles/`), har birida `*.module.ts`, `*.controller.ts`, `*.service.ts`, `dto/`, `*.errors.ts` (38-dars).
+- **Papka tuzilishi:** feature bo'yicha (`refuels/`, `vehicles/`), har birida `*.module.ts`, `*.controller.ts`, `*.service.ts`, `dto/`, `*.errors.ts` (51-dars).
 - **Modul API'si:** har bir modul faqat boshqa modullar haqiqatan ishlatadigan service'ni eksport qiladi. `SharedModule` ichidagi 20 ta service - modullar orasida chegara yo'qligining belgisi.
-- **Testlar:** service'ni `Test.createTestingModule` bilan, provider'larni almashtirib, HTTP'siz test qiling. Controller va pipe'lar uchun bir nechta e2e test (68-dars).
+- **Testlar:** service'ni `Test.createTestingModule` bilan, provider'larni almashtirib, HTTP'siz test qiling. Controller va pipe'lar uchun bir nechta e2e test (67-dars).
 
 ## Xulosa
 

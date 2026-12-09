@@ -59,7 +59,7 @@ quiz:
       - "Klasslarni kichik qilish o'z-o'zidan yaxshi degan qarashga: ko'p sayoz klasslar har biri oddiy bo'lsa ham, umumiy interfeys yuzasini va tizim murakkabligini oshiradi"
       - "OOP'ni butunlay rad etishga"
     answer: 2
-    explain: "Ousterhout klasslar sonini ko'paytirish chuqurlikni kamaytirishini va o'quvchi bitta g'oyani tushunish uchun ko'p joyni ochishga majbur bo'lishini ta'kidlaydi (52-dars)."
+    explain: "Ousterhout klasslar sonini ko'paytirish chuqurlikni kamaytirishini va o'quvchi bitta g'oyani tushunish uchun ko'p joyni ochishga majbur bo'lishini ta'kidlaydi (50-dars)."
 task:
   title: "Ortiqcha qatlamlarni olib tashlash"
   prompt: |
@@ -192,7 +192,7 @@ Muhim nozik nuqta: Fowler YAGNI kodni o'zgartirishga qulayroq qiladigan harakatg
 
 **Fowler, Microservice Premium.** Mikroservislar haqidagi maqolaning g'oyasi umumiyroq: murakkablik qo'shadigan arxitektura faqat tizimning o'z murakkabligi uni talab qilganda o'zini oqlaydi. Oddiy tizimda u qo'shimcha "premium", ya'ni narx va xatar.
 
-**Ousterhout, A Philosophy of Software Design.** Ousterhout'ning tanqidi kod darajasida. U har bir qatlam o'zidan yuqori va pastdagi qatlamdan **farqli abstraksiya** berishi kerak deydi. Agar qo'shni qatlamlar bir xil abstraksiyani bersa, bu muammo belgisi. Uning eng aniq belgisi - **pass-through metod**: hech narsa qilmasdan, argumentlarni xuddi shu imzo bilan keyingi qatlamga uzatadigan metod. Bunday metodlar funksionallik qo'shmaydi, lekin interfeysni kattalashtiradi va o'quvchini yana bitta faylga yuboradi. Ousterhout yana "classitis" deb ataydigan holatni tanqid qiladi: klasslar kichik bo'lsa yaxshi degan qarash ko'p sayoz klasslarga va yuqori umumiy murakkablikka olib keladi (52, 59-darslar).
+**Ousterhout, A Philosophy of Software Design.** Ousterhout'ning tanqidi kod darajasida. U har bir qatlam o'zidan yuqori va pastdagi qatlamdan **farqli abstraksiya** berishi kerak deydi. Agar qo'shni qatlamlar bir xil abstraksiyani bersa, bu muammo belgisi. Uning eng aniq belgisi - **pass-through metod**: hech narsa qilmasdan, argumentlarni xuddi shu imzo bilan keyingi qatlamga uzatadigan metod. Bunday metodlar funksionallik qo'shmaydi, lekin interfeysni kattalashtiradi va o'quvchini yana bitta faylga yuboradi. Ousterhout yana "classitis" deb ataydigan holatni tanqid qiladi: klasslar kichik bo'lsa yaxshi degan qarash ko'p sayoz klasslarga va yuqori umumiy murakkablikka olib keladi (50, 58-darslar).
 
 Uchalasini birlashtirsak: **arxitektura chegarasi - bu investitsiya. U himoya qiladigan narsa (murakkab policy, real o'zgarish o'qi, real ikkinchi implementatsiya) mavjud bo'lganda foyda beradi, aks holda faqat carry narxi qoladi.**
 
@@ -203,8 +203,8 @@ Uchalasini birlashtirsak: **arxitektura chegarasi - bu investitsiya. U himoya qi
 - **Faqat bitta implementatsiyali interfeyslar,** va ikkinchisi na testda, na rejada bor. `IUserService` va `UserServiceImpl` juftligi buning klassik ko'rinishi.
 - **Pass-through zanjirlar.** Controller -> Facade -> Service -> Manager -> Repository, oraliq qatlamlar faqat uzatadi.
 - **Bir xil shakldagi ko'p DTO'lar.** `CreateUserRequest`, `CreateUserCommand`, `CreateUserInput`, `UserCreationDto` - bitta maydonlar to'plami to'rt marta, orasida mapper'lar.
-- **"Shotgun surgery" yangi maydon uchun.** Bitta ustun qo'shish 6-10 faylni o'zgartirishni talab qiladi (73-dars).
-- **Mock'larga to'la testlar.** Testlar xatti-harakatni emas, "A B'ni chaqirdi" degan faktni tekshiradi va har bir refaktoringda sinadi (66-dars).
+- **"Shotgun surgery" yangi maydon uchun.** Bitta ustun qo'shish 6-10 faylni o'zgartirishni talab qiladi (72-dars).
+- **Mock'larga to'la testlar.** Testlar xatti-harakatni emas, "A B'ni chaqirdi" degan faktni tekshiradi va har bir refaktoringda sinadi (65-dars).
 - **Jamoa hajmiga mos kelmaydigan deploy tuzilmasi.** Uch dasturchi va o'nta servis.
 - **Arxitektura atamalari domen atamalaridan ko'p.** Papka strukturasida `interactors`, `presenters`, `gateways` ko'rinadi, `trips`, `fuel`, `billing` esa yo'q. Martin'ning o'zi "Screaming Architecture" g'oyasida arxitektura framework'ni emas, domenni "baqirishi" kerak deydi.
 
@@ -224,7 +224,7 @@ Bu bahsda ikkala tomonda ham haqiqat bor, va javob kontekstga bog'liq. Amaliy mu
 - **Yo'nalish qatlamlardan muhimroq.** Domen kodi framework'ni import qilmasligi (81-dars) deyarli bepul va har doim foydali. To'rtta alohida qatlam esa qimmat va ko'pincha keraksiz.
 - **Arzon chegaralar, keyin qimmatlari.** Papka va modul chegarasi, `index.ts` orqali public API, dependency-cruiser qoidasi - bular arzon va keyin qimmatroq chegaraga o'tishni osonlashtiradi. Port va adapterlar keyingi bosqich, alohida deploy esa oxirgisi.
 - **Chegarani og'riqqa javoban qo'shing.** Ikkinchi adapter real paydo bo'lganda, use case ikkinchi kirish yo'lidan chaqirilganda, testlar sekinlashganda. Bu Martin'ning o'zi komponent tuzilmasi haqida aytgan fikriga ham mos: u tizim bilan birga rivojlanadi va oldindan loyihalanmaydi (85-dars).
-- **Chegarani olib tashlash ham refaktoring.** Inline Class, Inline Function, Remove Middle Man (75-dars) - ular ham to'liq huquqli refaktoringlar.
+- **Chegarani olib tashlash ham refaktoring.** Inline Class, Inline Function, Remove Middle Man (74-dars) - ular ham to'liq huquqli refaktoringlar.
 
 ## Misol: bitta qoida, besh qatlam
 
@@ -309,7 +309,7 @@ Bu darsning mavzusi o'zi "qo'llamaslik" haqida, shuning uchun bu yerda teskari s
 - **NestJS'ning o'zi allaqachon qatlam beradi.** Controller, provider va modul - bu ko'pchilik CRUD xizmatlar uchun yetarli tuzilma. Har bir servis uchun `IXService` interfeysi va `XServiceImpl` klassini yaratish NestJS'da odatda keraksiz: DI konteyner klassning o'zini token sifatida ishlatadi, testda esa `overrideProvider` bilan almashtiriladi.
 - **Use case klassini faqat qoida bo'lganda.** Agar servis metodi "DTO'ni ol, Prisma'ga yoz, qaytar" bo'lsa, unga alohida use case, port va mapper kerak emas. Qoida paydo bo'lganda ajrating.
 - **Next.js'da backend qatlamlari.** Server Component'dan to'g'ridan-to'g'ri so'rov qiladigan kichik ilovada "service layer" va "repository layer" ko'pincha faqat uzatadi. Ma'lumot olishni `lib/data/` dagi bir nechta funksiyaga yig'ish va ularni server-only qilish (93-dars) ko'p hollarda yetarli chegara.
-- **ADR bilan qaror qiling.** Qatlam qo'shish yoki olib tashlash qarorini qisqa ADR'da (39-dars) yozing: qanday og'riq, qanday variantlar, nima uchun shu. Bir yildan keyin "nega bu yerda port bor?" degan savolga javob bo'ladi va kerak bo'lmay qolganda uni olib tashlash oson.
+- **ADR bilan qaror qiling.** Qatlam qo'shish yoki olib tashlash qarorini qisqa ADR'da (36-dars) yozing: qanday og'riq, qanday variantlar, nima uchun shu. Bir yildan keyin "nega bu yerda port bor?" degan savolga javob bo'ladi va kerak bo'lmay qolganda uni olib tashlash oson.
 - **Arzon himoya, qimmat emas.** dependency-cruiser'ning "domen papkasi framework import qilmasin" qoidasi bitta qator va qatlamlar sonini oshirmaydi, lekin eng muhim yo'nalishni saqlaydi.
 
 ## Xulosa

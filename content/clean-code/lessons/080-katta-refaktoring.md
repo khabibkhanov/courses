@@ -188,7 +188,7 @@ task:
 
 ## Muammo
 
-71-darsda refaktoringni kichik, xavfsiz qadamlar deb ta'rifladik. 72-79-darslarda bu qadamlar funksiya, klass va modul darajasida qanday ko'rinishini ko'rdik. Lekin ba'zi o'zgarishlar bu darajadan ancha katta:
+70-darsda refaktoringni kichik, xavfsiz qadamlar deb ta'rifladik. 71-79-darslarda bu qadamlar funksiya, klass va modul darajasida qanday ko'rinishini ko'rdik. Lekin ba'zi o'zgarishlar bu darajadan ancha katta:
 
 - ORM'ni almashtirish (TypeORM'dan Prisma'ga), yoki Prisma'dan Kysely'ga.
 - Monolitdan to'lov modulini alohida servisga ajratish.
@@ -245,7 +245,7 @@ Maqolada variantlar ham bor: ba'zan mijozlarni guruh-guruh o'tkazib bo'lmaydi va
 
 Maqolada keltirilgan amaliy misol: Jez Humble Thoughtworks'dagi jamoasi Go (continuous delivery vositasi) ustida ishlaganda ORM'ni (iBATIS'dan Hibernate'ga) va web UI framework'ini shu usul bilan almashtirgan.
 
-Branch by Abstraction 71-darsdagi long-term refactoring'ning asosiy texnikasi: Fowler "Workflows of Refactoring" maqolasida ham uni aynan shu kontekstda tilga oladi.
+Branch by Abstraction 70-darsdagi long-term refactoring'ning asosiy texnikasi: Fowler "Workflows of Refactoring" maqolasida ham uni aynan shu kontekstda tilga oladi.
 
 ### Parallel Change
 
@@ -353,7 +353,7 @@ export class TripsDataModule {}
 
 Staging'da flag yoqiladi, natijalar solishtiriladi. Keyin production'da. Muammo bo'lsa - flag o'chiriladi, deploy kerak emas.
 
-**5-qadam: tozalash.** Bir necha hafta barqaror ishlagandan keyin `TypeOrmTripsRepository`, flag va TypeORM dependency'si o'chiriladi. Abstraksiya qolishi mumkin: u endi Prisma tafsilotlarini servislardan yashiradi va testlarda fake bilan almashtirish nuqtasi. Lekin agar u faqat `prisma.trip.findMany` ni uzatuvchi qatlamga aylansa, uni olib tashlash ham oqilona (Middle Man, 75-dars).
+**5-qadam: tozalash.** Bir necha hafta barqaror ishlagandan keyin `TypeOrmTripsRepository`, flag va TypeORM dependency'si o'chiriladi. Abstraksiya qolishi mumkin: u endi Prisma tafsilotlarini servislardan yashiradi va testlarda fake bilan almashtirish nuqtasi. Lekin agar u faqat `prisma.trip.findMany` ni uzatuvchi qatlamga aylansa, uni olib tashlash ham oqilona (Middle Man, 74-dars).
 
 Butun jarayon davomida `main` branch release qilinadigan holatda qoldi. Hech qanday uzoq yashaydigan branch, hech qanday "merge kuni" bo'lmadi.
 

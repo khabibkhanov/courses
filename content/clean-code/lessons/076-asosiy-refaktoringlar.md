@@ -170,7 +170,7 @@ task:
 
 ## Muammo
 
-72-75-darslarda 24 ta smell'ni ko'rdik va har biri uchun tavsiya qilingan refaktoringlar ro'yxatini sanadik. Lekin ro'yxat bilish bilan refaktoringni xavfsiz bajarish orasida katta farq bor. "Extract Function qildim" degan PR'da ko'pincha bir nechta muammo bor: chiqarilgan funksiya tashqi o'zgaruvchini o'zgartiradi, ikki funksiya o'rtasida tartib o'zgargan, yoki nom niyatni emas, implementatsiyani aytadi.
+71-74-darslarda 24 ta smell'ni ko'rdik va har biri uchun tavsiya qilingan refaktoringlar ro'yxatini sanadik. Oldingi darsda (75-dars) ulardan eng ko'p ishlatiladigan juftlikni, Extract va Inline Function'ni, qadamma-qadam bajarib ko'rdik. Lekin qolgan refaktoringlar uchun ham ro'yxat bilish bilan ularni xavfsiz bajarish orasida katta farq bor. "Extract Function qildim" degan PR'da ko'pincha bir nechta muammo bor: chiqarilgan funksiya tashqi o'zgaruvchini o'zgartiradi, ikki funksiya o'rtasida tartib o'zgargan, yoki nom niyatni emas, implementatsiyani aytadi.
 
 Fowler katalogida 60 dan ortiq refaktoring bor. Ularning hammasini bir xil chuqurlikda bilish shart emas. Kitobning 6-bobi aynan shu savolga javob beradi: qaysi refaktoringlarni birinchi o'rganish kerak. Fowler bu bobni o'zi eng foydali deb hisoblaydigan to'plam bilan boshlaydi.
 
@@ -198,16 +198,7 @@ Fowler bobning kirishida muhim fikr aytadi: u eng ko'p ishlatadigan refaktoringl
 
 ### Extract Function va Inline Function
 
-**Qachon:** Fowler 2-nashrda aniq mezon beradi: niyat va implementatsiyani ajratish. Agar kod bo'lagi nima qilishini tushunish uchun uni o'qib, tahlil qilish kerak bo'lsa, uni "nima" ni aytuvchi nom bilan funksiyaga chiqaring. Uzunlik yoki qayta ishlatish emas, aynan shu. Fowler o'z tajribasida bitta qatorli funksiyalar ham, agar nom niyatni aytsa, o'zini oqlashini qayd etadi.
-
-**Mexanikaning asosiy nuqtalari:**
-
-- Yangi funksiyani "nima qilishi" bo'yicha nomlang, "qanday qilishi" bo'yicha emas. Yaxshi nom topa olmasangiz, chiqarmang.
-- Chiqariladigan kod ishlatadigan lokal o'zgaruvchilarni tekshiring. Faqat o'qiladiganlar parametr bo'ladi.
-- Agar chiqariladigan kod lokal o'zgaruvchini o'zgartirsa va u keyin ishlatilsa, funksiya uni qaytarishi kerak. Bir nechta shunday o'zgaruvchi bo'lsa, avval boshqa refaktoringlar (Split Variable, Replace Temp with Query) bilan holatni soddalashtiring.
-- Kompilyatsiya, test.
-
-**Inline Function** - teskarisi. Funksiya tanasi nomidek aniq bo'lsa, yoki noto'g'ri bo'lingan funksiyalar guruhini qayta tashkil qilish kerak bo'lsa, ularni avval bitta joyga yig'ib, keyin qayta chiqarish. Agar funksiya polimorfik bo'lsa (subklasslarda override qilingan), uni inline qilib bo'lmaydi.
+Ikkalasining mezoni va qadamlari oldingi darsda (75-dars) batafsil berilgan: chiqarish mezoni uzunlik emas, niyat va implementatsiyani ajratish; lokal o'zgaruvchini o'zgartiradigan bo'lak qiymat qaytaradi; polimorfik funksiyani inline qilib bo'lmaydi. Bu darsda ular boshqa refaktoringlar bilan birga ishlatiladi: quyidagi misolda Extract Function'ning lokal holat bilan bog'liq xavfli joyi ko'rsatiladi.
 
 ### Extract Variable va Inline Variable
 
@@ -228,7 +219,7 @@ Ikkinchi mexanika 80-darsdagi parallel change'ning kichik ko'rinishi.
 
 ### Encapsulate Variable
 
-O'zgaruvchiga (ayniqsa modul yoki global darajadagi) to'g'ridan-to'g'ri kirish o'rniga uni funksiyalar bilan o'rash. Bu Global Data va Mutable Data smell'lariga (73-dars) birinchi davo: barcha kirishlar bitta joydan o'tadi va endi ularni kuzatish, validatsiya qo'shish yoki ma'lumot shaklini o'zgartirish mumkin. Fowler qo'shimcha eslatadi: agar o'zgaruvchi obyektga murojaat qilsa, getter faqat murojaatni himoya qiladi, obyektning ichki tarkibini emas. To'liq himoya uchun nusxa qaytarish yoki obyektni o'zgarmas qilish kerak.
+O'zgaruvchiga (ayniqsa modul yoki global darajadagi) to'g'ridan-to'g'ri kirish o'rniga uni funksiyalar bilan o'rash. Bu Global Data va Mutable Data smell'lariga (72-dars) birinchi davo: barcha kirishlar bitta joydan o'tadi va endi ularni kuzatish, validatsiya qo'shish yoki ma'lumot shaklini o'zgartirish mumkin. Fowler qo'shimcha eslatadi: agar o'zgaruvchi obyektga murojaat qilsa, getter faqat murojaatni himoya qiladi, obyektning ichki tarkibini emas. To'liq himoya uchun nusxa qaytarish yoki obyektni o'zgarmas qilish kerak.
 
 ### Rename Variable
 
@@ -252,7 +243,7 @@ Kod ikki xil ishni ketma-ket qilayotgan bo'lsa, uni ikki alohida modul (bosqich)
 
 ### Ko'chirish refaktoringlari
 
-8-bobdan bir nechtasi ham asosiy to'plamga yaqin, chunki ular 73-74-darslardagi smell'larning davosi:
+8-bobdan bir nechtasi ham asosiy to'plamga yaqin, chunki ular 72-73-darslardagi smell'larning davosi:
 
 - **Move Function** va **Move Field** - Feature Envy va Shotgun Surgery uchun.
 - **Slide Statements** - bog'liq kodni yonma-yon qo'yish. Ko'pincha Extract Function'dan oldingi tayyorgarlik qadami.
@@ -347,14 +338,14 @@ console.log("Promokodsiz:", invoiceTotal(lines));
 console.log("SPRING bilan:", invoiceTotal(lines, "SPRING"));
 ```
 
-Har bir qadamdan keyin testlar ishga tushirildi. Diqqat: `(subtotal - discount) * 0.12` va `taxable * VAT_RATE` matematik jihatdan bir xil, lekin suzuvchi nuqta arifmetikasida qo'shish tartibi o'zgarsa, oxirgi xonada farq bo'lishi mumkin. Shu sababli pul hisobida yaxlitlash va tartib bo'yicha test bo'lishi shart. Pulni butun tiyinlarda saqlash (44-dars) bu muammoni butunlay yo'qotadi.
+Har bir qadamdan keyin testlar ishga tushirildi. Diqqat: `(subtotal - discount) * 0.12` va `taxable * VAT_RATE` matematik jihatdan bir xil, lekin suzuvchi nuqta arifmetikasida qo'shish tartibi o'zgarsa, oxirgi xonada farq bo'lishi mumkin. Shu sababli pul hisobida yaxlitlash va tartib bo'yicha test bo'lishi shart. Pulni butun tiyinlarda saqlash (41-dars) bu muammoni butunlay yo'qotadi.
 
 ## Qachon qo'llamaslik kerak
 
 - **IDE avtomatik refaktoringini ko'r-ko'rona ishonish.** TypeScript language service statik bog'lanishlarni yaxshi ko'radi, lekin dinamik kirishni (`obj[key]`, string bo'yicha DI token, Prisma `select` ichidagi maydon nomlari, JSON serializatsiya) ko'rmaydi. Rename Field API javobidagi maydon nomini o'zgartirsa, bu xatti-harakat o'zgarishi.
 - **Nom topilmasa chiqarmang.** `processData2`, `handleStuff`, `helper` kabi nomli funksiyaga chiqarish kodni yomonlashtiradi: o'quvchi endi sakrashi ham kerak, nimani topishini ham bilmaydi.
 - **Teskari refaktoringni unutmang.** Har bir Extract'ning Inline jufti bor. Agar chiqarilgan funksiyalar keyingi o'zgarishlarda doim birga o'zgarsa, ular noto'g'ri chegara bo'yicha bo'lingan. Ularni birlashtirish ham refaktoring.
-- **Combine Functions into Class'ni har joyda.** Bitta-ikkita funksiya uchun klass yaratish Lazy Element (75-dars). Funksional uslubdagi kod bazasida Transform yoki shunchaki modul (bitta faylda bir guruh funksiya) ko'pincha tabiiyroq.
+- **Combine Functions into Class'ni har joyda.** Bitta-ikkita funksiya uchun klass yaratish Lazy Element (74-dars). Funksional uslubdagi kod bazasida Transform yoki shunchaki modul (bitta faylda bir guruh funksiya) ko'pincha tabiiyroq.
 - **Split Phase bitta bosqichli muammoda.** Agar parsing ikki qatordan iborat bo'lsa, oraliq tip va ikki modul ortiqcha murakkablik.
 
 ## Stack'da: TypeScript, NestJS, React

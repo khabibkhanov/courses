@@ -33,7 +33,7 @@ quiz:
       - "TypeScript ularni taqiqlaydi"
       - "Ular klass nima uchun javobgar ekanini aytmaydi va har qanday mantiqni o'ziga tortadigan \"magnit\" nomga aylanadi"
     answer: 3
-    explain: "`FleetManager` nima qiladi? Hamma narsa. Bunday nom klassga aniq chegara bermaydi va u tez orada God object'ga aylanadi (59-dars). Aniq ot (`TripPlanner`, `FuelReportBuilder`) javobgarlikni cheklaydi."
+    explain: "`FleetManager` nima qiladi? Hamma narsa. Bunday nom klassga aniq chegara bermaydi va u tez orada God object'ga aylanadi (58-dars). Aniq ot (`TripPlanner`, `FuelReportBuilder`) javobgarlikni cheklaydi."
   - q: "Klassda `add`, `delete` va `start`, `finish` metodlari bor. McConnell nuqtai nazaridan nima yaxshilanishi mumkin?"
     options:
       - "Qarama-qarshi amallar uchun an'anaviy juftliklarni ishlating: `add`/`remove`, `start`/`stop` yoki `begin`/`end`. Juftlik buzilsa, o'quvchi ular haqiqatan qarama-qarshi ekaniga shubha qiladi"
@@ -200,7 +200,7 @@ Bu yerda nozik bir holat bor: ba'zan domenda inkor tushuncha asosiy bo'ladi. `is
 
 ### Boolean parametrlar
 
-Boolean nomi yaxshi bo'lsa ham, chaqiruv joyida u yo'qoladi: `sendReport(trip, true, false)`. Bu yerda `true` va `false` nimani bildiradi? Bu nomlash muammosidan ko'ra dizayn muammosi (flag argumentlar, 23-dars). Qisqa yechim: obyekt parametr (`sendReport(trip, { includeMap: true, isUrgent: false })`) yoki ikki alohida funksiya.
+Boolean nomi yaxshi bo'lsa ham, chaqiruv joyida u yo'qoladi: `sendReport(trip, true, false)`. Bu yerda `true` va `false` nimani bildiradi? Bu nomlash muammosidan ko'ra dizayn muammosi (flag argumentlar, 22-dars). Qisqa yechim: obyekt parametr (`sendReport(trip, { includeMap: true, isUrgent: false })`) yoki ikki alohida funksiya.
 
 ## Misol: dispetcher servisi
 

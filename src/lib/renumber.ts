@@ -8,6 +8,7 @@
  * Kontent (fayllar, darslar orasidagi havolalar, lug'at): scripts/renumber-content.py.
  */
 import appsec from "../../content/appsec/renumber.json";
+import cleanCode from "../../content/clean-code/renumber.json";
 import cs50 from "../../content/cs50/renumber.json";
 import go from "../../content/go/renumber.json";
 import systemDesign from "../../content/system-design/renumber.json";
@@ -22,7 +23,7 @@ export type RenumberStep = {
   resetExercises?: number[];
 };
 
-export const RENUMBER: Record<string, RenumberStep[]> = { appsec, cs50, go, "system-design": systemDesign };
+export const RENUMBER: Record<string, RenumberStep[]> = { appsec, "clean-code": cleanCode, cs50, go, "system-design": systemDesign };
 
 /** Raqam kalitli obyektni qadam bo'yicha ko'chiradi; xaritada yo'q kalitlar o'zgarmaydi. */
 export function renumberKeys<T>(data: Record<string, T>, step: RenumberStep, onChanged?: (v: T) => T): Record<string, T> {

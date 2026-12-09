@@ -221,7 +221,7 @@ Next.js hujjatiga ko'ra, App Router'da layout va sahifalar standart holatda Serv
 - **Client Component** kerak, agar state va event handler'lar (`onClick`, `onChange`), lifecycle mantiq (`useEffect`), brauzer API'lari (`localStorage`, `window`, geolokatsiya) yoki custom hook'lar kerak bo'lsa.
 - **Server Component** kerak, agar ma'lumotni bazadan yoki API'dan manbaga yaqin joyda yuklash, API kalitlari va sirlarni client'ga ochmasdan ishlatish, brauzerga yuboriladigan JavaScript'ni kamaytirish kerak bo'lsa.
 
-Toza kod uchun bundan chiqadigan qoida: **client chegarasini imkon qadar tor va daraxtning barglariga yaqin qo'ying, server bilan client o'rtasidagi har bir o'tishni ataylab va minimal qiling.** Bu Parnas'ning information hiding g'oyasining (43-dars) muhitlar darajasidagi ko'rinishi: client faqat o'ziga kerak narsani bilsin.
+Toza kod uchun bundan chiqadigan qoida: **client chegarasini imkon qadar tor va daraxtning barglariga yaqin qo'ying, server bilan client o'rtasidagi har bir o'tishni ataylab va minimal qiling.** Bu Parnas'ning information hiding g'oyasining (40-dars) muhitlar darajasidagi ko'rinishi: client faqat o'ziga kerak narsani bilsin.
 
 ## Chuqurroq: chegaraning mexanikasi
 
@@ -259,7 +259,7 @@ Shuning uchun Server Action'ni HTTP controller kabi yozing: argumentlar - ishonc
 
 ### Ma'lumot yuklash va kesh
 
-Server komponentda `await` ketma-ket yozilsa, so'rovlar ketma-ket bajariladi. Mustaqil so'rovlarni `Promise.all` bilan parallel boshlang (29-dars). `fetch` ishlatilmaydigan DB so'rovlari uchun `React.cache` bir so'rov ichida natijani ulashadi. Next.js 16 da Cache Components modeli (`cacheComponents: true` va `"use cache"` direktivasi) keshlashni ochiq va lokal qiladi: kesh qaerda ekani kodda ko'rinadi, yashirin standart xatti-harakatda emas.
+Server komponentda `await` ketma-ket yozilsa, so'rovlar ketma-ket bajariladi. Mustaqil so'rovlarni `Promise.all` bilan parallel boshlang (27-dars). `fetch` ishlatilmaydigan DB so'rovlari uchun `React.cache` bir so'rov ichida natijani ulashadi. Next.js 16 da Cache Components modeli (`cacheComponents: true` va `"use cache"` direktivasi) keshlashni ochiq va lokal qiladi: kesh qaerda ekani kodda ko'rinadi, yashirin standart xatti-harakatda emas.
 
 ## Misol: hammasi client'dan aniq chegaraga
 
@@ -379,7 +379,7 @@ console.log("telefon brauzerga ketadimi:", payload.includes("driverPhone"));
 
 - **Papkalar.** `lib/dal/*` (faqat server, `server-only`), `app/**/actions.ts` (`"use server"`, yupqa), `app/**/*-client.tsx` yoki aniq nomli client komponentlar. Fayl nomi chegarani ko'rsatsa, o'quvchi importni ochmasdan biladi.
 - **Audit.** Data Security qo'llanmasi audit uchun savollar beradi: DAL izolyatsiya qilinganmi, ma'lumotlar bazasi paketlari va muhit o'zgaruvchilari DAL'dan tashqarida import qilinmaganmi, har bir `"use server"` faylda argumentlar tekshirilganmi va foydalanuvchi qayta avtorizatsiya qilinganmi. Bu code review checklist'iga to'g'ridan-to'g'ri qo'shiladi (96-dars).
-- **dependency-cruiser.** `app/**` dagi client fayllar `lib/db` ni import qilmasligini qoida sifatida yozish mumkin (97-dars).
+- **dependency-cruiser.** `app/**` dagi client fayllar `lib/db` ni import qilmasligini qoida sifatida yozish mumkin (35-dars).
 - **Middleware endi proxy.** Next.js 16 da `middleware` fayl konvensiyasi `proxy` deb qayta nomlandi va hujjat uni oxirgi chora sifatida ishlatishni tavsiya qiladi. Authorization'ni faqat proxy'ga ishonib qo'ymang, uni DAL'da ham tekshiring.
 
 ## Xulosa

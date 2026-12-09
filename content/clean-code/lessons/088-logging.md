@@ -43,7 +43,7 @@ quiz:
       - "Xato bir joyda, uni boshqaradigan (handle qiladigan) chegarada log qilinishi kerak; oraliq qatlamlar kontekst qo'shib (`cause`) qayta otadi"
       - "Pino emas, Winston ishlatish kerak edi"
     answer: 2
-    explain: "'Log and rethrow' anti-pattern'i bir hodisani bir necha marta, har xil kontekst bilan yozadi va incident paytida chalkashtiradi. Xato `cause` bilan o'raladi va bir marta, oxirgi chegarada log qilinadi (47, 48-darslar)."
+    explain: "'Log and rethrow' anti-pattern'i bir hodisani bir necha marta, har xil kontekst bilan yozadi va incident paytida chalkashtiradi. Xato `cause` bilan o'raladi va bir marta, oxirgi chegarada log qilinadi (45, 46-darslar)."
   - q: "Pino'da `redact` opsiyasining to'g'ri ishlatilishi qaysi?"
     options:
       - "Foydalanuvchi so'rovidagi `redactFields` parametri bo'yicha yo'llarni dinamik belgilash"
@@ -229,7 +229,7 @@ Foydali savol: "agar bu qator har kuni million marta chiqsa, kimdir uni o'qiydim
 
 ### Barqaror xabar, o'zgaruvchan maydonlar
 
-`logger.info(`Vehicle ${id} fuel ${fuel}%`)` har safar boshqa satr beradi. Log tizimida bu hodisalarni guruhlash, sanash va ular bo'yicha alert qo'yish qiyin. `logger.info({ vehicleId, fuelPercent }, "fuel level low")` esa bitta barqaror xabar va filtrlanadigan maydonlar beradi. Maydon nomlarini butun loyihada izchil saqlang: bir joyda `vehicleId`, boshqa joyda `vehicle_id`, uchinchisida `carId` bo'lsa, so'rovlar yarim natija beradi (18-dars, izchillik).
+`logger.info(`Vehicle ${id} fuel ${fuel}%`)` har safar boshqa satr beradi. Log tizimida bu hodisalarni guruhlash, sanash va ular bo'yicha alert qo'yish qiyin. `logger.info({ vehicleId, fuelPercent }, "fuel level low")` esa bitta barqaror xabar va filtrlanadigan maydonlar beradi. Maydon nomlarini butun loyihada izchil saqlang: bir joyda `vehicleId`, boshqa joyda `vehicle_id`, uchinchisida `carId` bo'lsa, so'rovlar yarim natija beradi (12-dars, izchillik).
 
 ### Kontekst: child logger va request id
 
@@ -241,7 +241,7 @@ So'rov boshida `requestId` (klient yuborgan `X-Request-Id` yoki yangi UUID) bila
 
 Pino'ning default serializer'lari ichida `err` bor: `Error` obyekti `err` kaliti ostida berilsa (yoki to'g'ridan-to'g'ri birinchi argument sifatida), u `type`, `message` va `stack` bilan strukturali chiqariladi. `logger.error(e)` yoki `logger.error({ err: e }, "...")` - to'g'ri. `logger.error("failed: " + e)` esa stack'ni yo'qotadi.
 
-Yana muhimroq qoida: **xatoni bir marta log qiling**. Har bir qatlam `catch` qilib, log yozib, qayta otsa, bitta hodisa beshta `error` qatoriga aylanadi. To'g'ri yondashuv: oraliq qatlamlar xatoni kontekst bilan o'raydi (`new Error("...", { cause })`, 47-dars) va qayta otadi, xatoni haqiqatan boshqaradigan chegara (exception filter, job runner) esa uni bir marta log qiladi (48-dars).
+Yana muhimroq qoida: **xatoni bir marta log qiling**. Har bir qatlam `catch` qilib, log yozib, qayta otsa, bitta hodisa beshta `error` qatoriga aylanadi. To'g'ri yondashuv: oraliq qatlamlar xatoni kontekst bilan o'raydi (`new Error("...", { cause })`, 45-dars) va qayta otadi, xatoni haqiqatan boshqaradigan chegara (exception filter, job runner) esa uni bir marta log qiladi (46-dars).
 
 ### Maxfiy ma'lumot va ishonchsiz kirish
 
@@ -314,7 +314,7 @@ Nima o'zgardi:
 - **Log o'rniga metrika yoki trace kerak bo'lganda.** "So'rovlar soni", "o'rtacha kechikish", "xatolar ulushi" - bular metrikalar. Ularni har bir so'rov uchun log qatoridan hisoblash qimmat va sekin. Taqsimlangan so'rovning yo'lini kuzatish uchun esa tracing (OpenTelemetry) kerak. Log hamma narsaning o'rnini bosmaydi.
 - **Har bir funksiyaga kirish va chiqish logi.** "entering calculateRefund", "exiting calculateRefund" - bu debugger'ning ishi. Bunday loglar kodni o'qishni qiyinlashtiradi va log hajmini oshiradi.
 - **Biznes audit uchun application log.** "Kim, qachon, qaysi buyurtmani bekor qildi" - bu yo'qolmasligi kerak bo'lgan ma'lumot. Application loglar sampling, saqlash muddati va daraja filtri bilan yo'qolishi mumkin. Audit uchun bazada alohida jadval ishonchliroq.
-- **Har bir domen klassiga logger inject qilish.** Sof domen funksiyasi (`calculateRefund`) log yozmasligi kerak: u natija qaytaradi, chaqiruvchi esa nimani log qilishni hal qiladi. Log - bu yon ta'sir (24-dars).
+- **Har bir domen klassiga logger inject qilish.** Sof domen funksiyasi (`calculateRefund`) log yozmasligi kerak: u natija qaytaradi, chaqiruvchi esa nimani log qilishni hal qiladi. Log - bu yon ta'sir (23-dars).
 
 ## Stack'da: NestJS va nestjs-pino
 
