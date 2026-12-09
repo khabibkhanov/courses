@@ -8,7 +8,7 @@ O'zbek tilidagi chuqur dasturlash kurslari - bitta Next.js ilova, bitta Vercel l
 |---|---|---|---|
 | `/cs50` | CS50 asosida computer science, 70 dars | `lessons-md` | `docs/cs50/lesson-spec.md` |
 | `/clean-code` | Clean Code, 100 dars | `clean-code` | `content/clean-code/AUTHORING.md` |
-| `/system-design` | System Design, 100 dars | `lessons-md` | `docs/system-design/lesson-spec.md`, `case-study.md`, `verification-pass.md` |
+| `/system-design` | System Design, 106 dars | `lessons-md` | `docs/system-design/lesson-spec.md`, `case-study.md`, `verification-pass.md` |
 | `/go` | Go (advanced), 103 dars | `clean-code` | `content/go/AUTHORING.md` |
 | `/appsec` | Application Security, 102 dars | `clean-code` | `content/appsec/AUTHORING.md` |
 
