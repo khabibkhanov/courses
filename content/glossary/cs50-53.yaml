@@ -1,14 +1,4 @@
 # CS50 atamalari, darslar: 63, 64.
-- term: BFS
-  aliases: [breadth-first search]
-  uz: "Kenglik bo'yicha qidiruv: frontier queue (FIFO), tugunlar boshlang'ichdan qatlam-qatlam ko'riladi. Har qadam narxi bir xil bo'lsa, eng qisqa yo'lni topadi."
-  course: cs50
-  lesson: 63
-- term: DFS
-  aliases: [depth-first search]
-  uz: "Chuqurlik bo'yicha qidiruv: frontier stack (LIFO), bitta yo'nalishda iloji boricha chuqur boriladi. Yechim topadi, lekin eng qisqasi bo'lishi kafolatlanmaydi."
-  course: cs50
-  lesson: 63
 - term: frontier
   aliases: []
   uz: "Qidiruvda hali kengaytirilmagan, keyin ko'riladigan tugunlar to'plami. Uning turi (stack, queue, priority queue) algoritmni belgilaydi."
