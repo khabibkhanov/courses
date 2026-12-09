@@ -381,7 +381,7 @@ FAIL
 FAIL	stats	0.014s
 ```
 
-Yuqoridagi chiqish qisqartirilgan: manzillar, goroutine raqamlari va "created at" qismlari har ishga tushirishda farq qiladi, shuning uchun faqat tuzilmani ko'rsatdik. Muhim jihat: oddiy test o'tdi, chunki shu ishga tushirishda natija tasodifan to'g'ri chiqdi. Detektor esa kirishlar o'rtasida happens-before munosabati yo'qligini topdi. Hisobot ikki tomonni ko'rsatadi: qaysi satr o'qidi/yozdi va ikkala goroutine qayerda yaratilgan. Tuzatish 43- va 46-darslardagi usullar: mutex, atomic yoki natijani kanal orqali yig'ish.
+Yuqoridagi chiqish qisqartirilgan: manzillar, goroutine raqamlari va "created at" qismlari har ishga tushirishda farq qiladi, shuning uchun faqat tuzilmani ko'rsatdik. Muhim jihat: oddiy test o'tdi, chunki shu ishga tushirishda natija tasodifan to'g'ri chiqdi. Detektor esa kirishlar o'rtasida happens-before munosabati yo'qligini topdi. Hisobot ikki tomonni ko'rsatadi: qaysi satr o'qidi/yozdi va ikkala goroutine qayerda yaratilgan. Tuzatish 46- va 48-darslardagi usullar: mutex, atomic yoki natijani kanal orqali yig'ish.
 
 Detektor topgan har race testni yiqitadi, shuning uchun CI'da `-race` o'tmasa, build ham yiqilishi kerak.
 
