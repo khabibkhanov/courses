@@ -4,7 +4,8 @@ import { fail, ipHash } from "@/lib/request";
 // So'rov shu route orqali o'tadi: rate limit va kod hajmi cheklovi bitta joyda.
 const PLAYGROUND = "https://play.rust-lang.org/execute";
 const CODE_MAX = 20_000;
-const TIMEOUT_MS = 30_000;
+// Klient 30 s kutadi: server undan oldin javob berishi kerak, aks holda o'quvchi aniq sababni ko'rmaydi.
+const TIMEOUT_MS = 25_000;
 // Oddiy xotiradagi limit: har bir serverless nusxada alohida, suiiste'molni jilovlash uchun yetarli.
 const WINDOW_MS = 60_000;
 const PER_WINDOW = 20;
@@ -38,9 +39,13 @@ export async function POST(request: Request) {
         backtrace: false,
         code,
       }),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      // O'quvchi "To'xtatish"ni bossa yoki sahifani yopsa, Playground so'rovi ham bekor qilinadi.
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(TIMEOUT_MS)]),
     });
-    if (!res.ok) return fail(502, `Rust Playground ${res.status} qaytardi.`);
+    if (!res.ok) {
+      const body = await res.json().catch(() => null);
+      return fail(502, typeof body?.error === "string" ? `Rust Playground: ${body.error}` : `Rust Playground ${res.status} qaytardi.`);
+    }
     return Response.json(await res.json());
   } catch {
     return fail(502, "Rust Playground bilan aloqa bo'lmadi.");

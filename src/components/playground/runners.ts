@@ -222,23 +222,30 @@ async function transpile(code: string, ts: boolean): Promise<string> {
 export type RunHandle = { done: Promise<void>; stop: () => void };
 
 type RemoteLang = "go" | "rust";
-type RustResponse = { success?: boolean; stdout?: string; stderr?: string; error?: string };
+type RustResponse = { success?: boolean; stdout?: string; stderr?: string; exitDetail?: string; error?: string };
+type RemoteResponse = { go: PlaygroundResponse; rust: RustResponse };
+type Emit<L extends RemoteLang> = (data: RemoteResponse[L], onOutput: (o: Output) => void) => void;
 
-// Cargo'ning o'z holat qatorlari (Compiling/Finished/Running) o'quvchiga kerak emas: faqat ogohlantirish, xato va eprintln qoladi.
-const CARGO_STATUS = /^\s*(Compiling|Finished|Running|Blocking|Updating|Downloaded|Downloading)\s/;
-const cleanCargo = (stderr: string) =>
-  stderr
-    .split("\n")
-    .filter((l) => !CARGO_STATUS.test(l))
-    .join("\n")
-    .trim();
+// Playground stderr'i ikki qismdan iborat: Cargo chiqishi (`Running` qatorigacha) va dasturning o'z stderr'i (undan keyin).
+// Cargo'ning holat qatorlari (Compiling/Finished/Running) tashlanadi, compiler ogohlantirishlari qoladi.
+const CARGO_STATUS = /^\s+(Compiling|Finished|Running|Blocking|Updating|Downloaded|Downloading)\s/;
+const CARGO_RUNNING = /^\s+Running `/;
+function splitCargo(stderr: string): { compiler: string; program: string } {
+  const lines = stderr.split("\n");
+  const run = lines.findIndex((l) => CARGO_RUNNING.test(l));
+  const head = run === -1 ? lines : lines.slice(0, run);
+  return {
+    compiler: head.filter((l) => !CARGO_STATUS.test(l)).join("\n").trim(),
+    program: run === -1 ? "" : lines.slice(run + 1).join("\n").trimEnd(),
+  };
+}
 
 /** Server javobini chiqish bo'laklariga aylantiradi (har til o'z Playground formatida qaytaradi). */
-const REMOTE: Record<RemoteLang, { url: string; name: string; emit: (data: never, onOutput: (o: Output) => void) => void }> = {
+const REMOTE: { [L in RemoteLang]: { url: string; name: string; emit: Emit<L> } } = {
   go: {
     url: "/api/go-run",
     name: "Go Playground",
-    emit: (data: PlaygroundResponse, onOutput) => {
+    emit: (data, onOutput) => {
       if (data.Errors) return onOutput({ kind: "err", text: data.Errors });
       for (const e of data.Events ?? []) onOutput({ kind: e.Kind === "stderr" ? "err" : "out", text: e.Message });
       if (data.VetErrors) onOutput({ kind: "info", text: `go vet:\n${data.VetErrors}` });
@@ -247,17 +254,22 @@ const REMOTE: Record<RemoteLang, { url: string; name: string; emit: (data: never
   rust: {
     url: "/api/rust-run",
     name: "Rust Playground",
-    emit: (data: RustResponse, onOutput) => {
+    emit: (data, onOutput) => {
+      const { compiler, program } = splitCargo(data.stderr ?? "");
+      const ran = Boolean(data.success || program || data.stdout);
+      // Dastur ishga tushgan bo'lsa compiler chiqishi faqat ogohlantirish, aks holda kompilyatsiya xatosi.
+      if (compiler) onOutput({ kind: ran ? "info" : "err", text: compiler });
       if (data.stdout) onOutput({ kind: "out", text: data.stdout });
-      const stderr = cleanCargo(data.stderr ?? "");
-      if (stderr) onOutput({ kind: data.success ? "info" : "err", text: stderr });
+      if (program) onOutput({ kind: "err", text: program });
+      // Masalan, process::exit(1) yoki Playground vaqt/xotira chegarasi: stderr bo'sh bo'lishi mumkin.
+      if (!data.success && !program && (ran || !compiler)) onOutput({ kind: "err", text: data.exitDetail || "Dastur xato bilan tugadi." });
     },
   },
 };
 
 /** Go va Rust: Web Worker emas, server route orqali rasmiy Playground (stdin, testlar va argumentlar yo'q). */
-function runRemote(lang: RemoteLang, code: string, onOutput: (o: Output) => void, onLoading: (loading: boolean) => void): RunHandle {
-  const { url, name, emit } = REMOTE[lang];
+function runRemote<L extends RemoteLang>(lang: L, code: string, onOutput: (o: Output) => void, onLoading: (loading: boolean) => void): RunHandle {
+  const { url, name, emit } = REMOTE[lang] as { url: string; name: string; emit: Emit<L> };
   const ctrl = new AbortController();
   let reason = "";
   const abort = (why: string) => {
@@ -277,7 +289,7 @@ function runRemote(lang: RemoteLang, code: string, onOutput: (o: Output) => void
       onLoading(false);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) return onOutput({ kind: "err", text: data.error ?? `Xato: ${res.status}` });
-      emit(data as never, onOutput);
+      emit(data as RemoteResponse[L], onOutput);
     } catch {
       onLoading(false);
       onOutput({ kind: "err", text: reason || `${name} bilan aloqa bo'lmadi. Internet aloqasini tekshiring.` });
