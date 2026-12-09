@@ -40,7 +40,9 @@ export async function POST(request: Request) {
     values (${course}, ${lesson}, ${deviceId}, ${stars}, ${tags}, ${comment || null}, ${hash}, ${currentNumbering(course)})
     on conflict (course, lesson, device_id) do update
       set stars = excluded.stars, tags = excluded.tags, comment = excluded.comment,
-          ip_hash = excluded.ip_hash, numbering = excluded.numbering, updated_at = now()`;
+          ip_hash = excluded.ip_hash, numbering = excluded.numbering, updated_at = now()
+      -- Shu raqamdagi qator boshqa raqamlashda yozilgan bo'lsa (boshqa dars), ustidan yozilmaydi.
+      where lesson_rating.numbering is not distinct from excluded.numbering`;
 
   after(() => syncRating(sql, course, lesson, deviceId));
 

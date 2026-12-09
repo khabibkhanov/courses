@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { RENUMBER, renumberKeys } from "./renumber";
+import { renumberKeys, stepsOf } from "./renumber";
 
 /**
  * Dars progressi brauzerda (localStorage), kalit `progress:<kurs>` (qayta raqamlangan kursda `progress:<kurs>@<qadam>`).
@@ -28,7 +28,7 @@ const EMPTY: CourseProgress = Object.freeze({}) as CourseProgress;
  */
 const keys = (course: string) => [
   `progress:${course}`,
-  ...(RENUMBER[course] ?? []).map((s) => `progress:${course}@${s.id}`),
+  ...stepsOf(course).map((s) => `progress:${course}@${s.id}`),
 ];
 const key = (course: string) => keys(course).at(-1)!;
 
@@ -43,7 +43,7 @@ const cache = new Map<string, CourseProgress>();
  * javobi olib tashlanadi: ular boshqa topshiriqqa tegishli.
  */
 function renumber(course: string, value: CourseProgress, from: number): CourseProgress {
-  return (RENUMBER[course] ?? [])
+  return stepsOf(course)
     .slice(from)
     .reduce((acc, step) => renumberKeys(acc, step, ({ exercises: _e, checklist: _c, answer: _a, ...rest }) => rest), value);
 }

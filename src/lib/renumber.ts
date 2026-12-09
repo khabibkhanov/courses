@@ -33,10 +33,17 @@ export function renumberKeys<T>(data: Record<string, T>, step: RenumberStep, onC
 }
 
 /** Kursning joriy raqamlash qadami (qadam bo'lmasa null): mijoz baho va izoh bilan yuboradi. */
-export const currentNumbering = (course: string): string | null => RENUMBER[course]?.at(-1)?.id ?? null;
+export const currentNumbering = (course: string): string | null => stepsOf(course).at(-1)?.id ?? null;
 
-/** `numbering` dan keyingi qadamlar; noma'lum yoki yo'q bo'lsa (eski sahifa) hammasi. */
+export const stepsOf = (course: string): RenumberStep[] => (Object.hasOwn(RENUMBER, course) ? RENUMBER[course] : []);
+
+/**
+ * `numbering` dan keyingi qadamlar: yo'q bo'lsa (deploy'dan oldin ochilgan sahifa) hammasi,
+ * bu server bilmaydigan qadam bo'lsa (yangiroq build'dan) hech biri.
+ */
 export function pendingSteps(course: string, numbering?: string | null): RenumberStep[] {
-  const steps = RENUMBER[course] ?? [];
-  return steps.slice(steps.findIndex((s) => s.id === numbering) + 1);
+  const steps = stepsOf(course);
+  if (numbering == null) return steps;
+  const i = steps.findIndex((s) => s.id === numbering);
+  return i === -1 ? [] : steps.slice(i + 1);
 }

@@ -7,12 +7,12 @@ import { RENUMBER, pendingSteps, type RenumberStep } from "./renumber";
 
 /**
  * Dars raqamlari o'zgargan kurslarda (src/lib/renumber.ts) baho va izohlarni yangi raqamlarga ko'chiradi.
- * Build'da emas, production'dagi yangi kodning birinchi so'rovida: build va promote orasida eski deploy
- * yozgan qatorlar ham ko'chadi, build yiqilsa baza eski kodga mosligicha qoladi.
- * Har qator `numbering` ustunida qaysi qadamda yozilganini saqlaydi va faqat oldingi qadamdagilar ko'chadi:
- * preview (umumiy baza) yoki yangi kod yangi raqam bilan yozgan qator ikkinchi marta siljimaydi.
- * Har qadam bir marta (lesson_renumber), parallel instance'lar advisory lock bilan navbatda turadi.
- * Faqat production'da: preview production bazasidagi eski qatorlarni eski kod ishlab turganda ko'chirmasin.
+ * Build'da emas, production'dagi yangi kodning har instance'i ishga tushganda: build va promote orasida yoki
+ * undan keyin eski deploy yozgan qatorlar ham ko'chadi, build yiqilsa baza eski kodga mosligicha qoladi.
+ * Har qator `numbering` ustunida qaysi qadamda yozilganini saqlaydi va faqat oldingi qadamdagilar ko'chadi,
+ * shuning uchun takroriy ishga tushirish xavfsiz va preview (umumiy baza) yozgan qator ikkinchi marta siljimaydi.
+ * lesson_renumber qadam qachon qo'llanganini qayd etadi. Faqat production'da: preview eski kod ishlab
+ * turgan production bazasidagi eski qatorlarni ko'chirmasin.
  */
 
 async function lessonText(course: string, n: number): Promise<string> {
@@ -41,15 +41,25 @@ export async function currentLesson(course: string, lesson: number, numbering?: 
 }
 
 async function apply(tx: postgres.TransactionSql, course: string, step: RenumberStep, prev: string | null) {
-  const pairs = Object.entries(step.map).filter(([o, n]) => Number(o) !== n);
+  // Ko'chirish paytida eski deploy yozishi kutib turadi: belgilangan, lekin ko'chmagan qator qolmaydi.
+  await tx`lock table lesson_rating, lesson_feedback in share row exclusive mode`;
+  const [{ pending }] = await tx<{ pending: boolean }[]>`select
+    exists (select 1 from lesson_rating where course = ${course} and numbering is not distinct from ${prev}) or
+    exists (select 1 from lesson_feedback where course = ${course} and numbering is not distinct from ${prev}) as pending`;
+  if (!pending) return;
+  const pairs = Object.entries(step.map).filter(([o, n]) => Number(o) !== n || o in step.split);
+  const splitMoved: { first: number; second: number; ids: number[] }[] = []; // bo'lingan darslardan ko'chgan izohlar
   for (const table of ["lesson_rating", "lesson_feedback"] as const) {
     // Ikki bosqich: (course, lesson, device_id) kaliti oraliq holatda to'qnashmasligi uchun avval manfiy raqam.
     // GitHub issue eski dars raqami bilan ochilgan: ko'chgan qator keyingi sinxronda yangi issue oladi.
-    for (const [o, n] of pairs)
-      await tx`update ${tx(table)} set lesson = ${-n}, github_issue = null
-        where course = ${course} and lesson = ${Number(o)} and numbering is not distinct from ${prev}`;
+    for (const [o, n] of pairs) {
+      const moved = await tx<{ id: number }[]>`update ${tx(table)} set lesson = ${-n}, github_issue = null
+        where course = ${course} and lesson = ${Number(o)} and numbering is not distinct from ${prev}
+        returning ${tx(table === "lesson_feedback" ? "id" : "device_id")} as id`;
+      if (table === "lesson_feedback" && o in step.split) splitMoved.push({ first: n, second: step.split[o], ids: moved.map((r) => r.id) });
+    }
     if (table === "lesson_rating") {
-      // Shu qurilma yangi raqam bilan ham baho bergan bo'lsa (preview), yangirog'i qoladi.
+      // Shu qurilma yangi raqam bilan ham baho bergan bo'lsa, yangirog'i qoladi.
       await tx`delete from lesson_rating x using lesson_rating r
         where x.course = ${course} and r.course = ${course} and r.lesson < 0 and x.lesson = -r.lesson
           and x.device_id = r.device_id and x.updated_at < r.updated_at`;
@@ -60,54 +70,57 @@ async function apply(tx: postgres.TransactionSql, course: string, step: Renumber
     await tx`update ${tx(table)} set lesson = -lesson where course = ${course} and lesson < 0`;
     await tx`update ${tx(table)} set numbering = ${step.id} where course = ${course} and numbering is not distinct from ${prev}`;
   }
-  // Bo'lingan darsdagi izohlar birinchi qismga tushdi; belgilangan matn faqat ikkinchisida bo'lsa, o'sha yerga.
-  for (const [old, second] of Object.entries(step.split)) {
-    const first = step.map[old];
-    const rows = await tx<{ id: number; quote: string }[]>`
-      select id, quote from lesson_feedback where course = ${course} and lesson = ${first}`;
-    const ids: number[] = [];
-    for (const r of rows) if ((await splitPart(course, first, second, r.quote)) === second) ids.push(r.id);
-    if (ids.length) await tx`update lesson_feedback set lesson = ${second}, github_issue = null where id in ${tx(ids)}`;
+  // Bo'lingan darsdan ko'chgan izohlar birinchi qismga tushdi; belgilangan matn faqat ikkinchisida bo'lsa, o'sha yerga.
+  for (const { first, second, ids } of splitMoved) {
+    if (!ids.length) continue;
+    const rows = await tx<{ id: number; quote: string }[]>`select id, quote from lesson_feedback where id in ${tx(ids)}`;
+    const toSecond: number[] = [];
+    for (const r of rows) if ((await splitPart(course, first, second, r.quote)) === second) toSecond.push(r.id);
+    if (toSecond.length) await tx`update lesson_feedback set lesson = ${second} where id in ${tx(toSecond)}`;
   }
 }
 
+/** Har instance'da bir marta: qolgan eski qatorlarni ko'chiradi va qadamni belgilaydi. */
 async function renumber(sql: postgres.Sql) {
   for (const [course, steps] of Object.entries(RENUMBER)) {
     for (const [i, step] of steps.entries()) {
       await sql.begin(async (tx) => {
         await tx`select pg_advisory_xact_lock(hashtext(${`lesson_renumber:${course}:${step.id}`}))`;
+        await apply(tx, course, step, i ? steps[i - 1].id : null);
         const marked = await tx`
           insert into lesson_renumber (course, step) values (${course}, ${step.id})
           on conflict do nothing returning step`;
-        if (!marked.length) return;
-        await apply(tx, course, step, i ? steps[i - 1].id : null);
-        console.log(`renumber: ${course} ${step.id} - baho va izohlar yangi dars raqamlariga ko'chirildi`);
+        if (marked.length) console.log(`renumber: ${course} ${step.id} - baho va izohlar yangi dars raqamlariga ko'chirildi`);
       });
     }
   }
 }
 
 const RETRY_MS = 60_000;
-let done: Promise<void> | null = null;
+let done: Promise<boolean> | null = null;
 let failedAt = 0;
 
 const isProduction = () =>
   process.env.VERCEL_ENV === "production" || (!process.env.VERCEL && process.env.NODE_ENV === "production");
 
 /**
- * db() bilan bir xil, lekin dars raqamli jadvallarga murojaatdan oldin qayta raqamlashni kutadi.
- * Ko'chirish yiqilsa ham so'rov xizmat qiladi (yangi qatorlar `numbering` bilan yoziladi va keyingi
- * urinishda buzilmaydi); xato log'ga yoziladi, qayta urinish daqiqada bir marta.
+ * db() bilan bir xil; production'da dars raqamli jadvallarga birinchi murojaatdan oldin ko'chirishni bajaradi.
+ * Ko'chirish yiqilsa ham so'rov xizmat qiladi: yangi qatorlar `numbering` bilan yoziladi va keyingi urinishda
+ * siljimaydi. Xato log'ga yoziladi, qayta urinish daqiqada bir marta.
  */
 export async function lessonDb(): Promise<postgres.Sql | null> {
   const sql = db();
   if (!sql || !isProduction()) return sql;
   if (!done && Date.now() - failedAt > RETRY_MS) {
-    done = renumber(sql).catch((e) => {
-      console.error("renumber: baza ko'chirilmadi", e);
-      failedAt = Date.now();
-      done = null;
-    });
+    done = renumber(sql).then(
+      () => true,
+      (e) => {
+        console.error("renumber: baza ko'chirilmadi", e);
+        failedAt = Date.now();
+        done = null;
+        return false;
+      },
+    );
   }
   await done;
   return sql;
