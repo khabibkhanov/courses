@@ -36,10 +36,6 @@
   uz: "Non-lexical lifetimes: reference'ning yashash muddati scope oxirigacha emas, uning oxirgi ishlatilgan joyigacha hisoblanadi. Shu sababli ko'p eski borrow xatolari yo'qolgan."
   course: rust
   lesson: 13
-- term: two-phase borrow
-  uz: "`v.push(v.len())` kabi chaqiruvlarga ruxsat beruvchi qoida: `&mut` qarz avval 'zaxiralanadi', argumentlar hisoblanadi (o'qish mumkin), keyin faollashadi."
-  course: rust
-  lesson: 13
 - term: string slice
   aliases: ["&str"]
   uz: "Matnning bir qismiga (yoki butun matnga) reference: `&str`. U baytlarga egalik qilmaydi, UTF-8 bo'lishi kafolatlanadi."
@@ -79,7 +75,7 @@
   aliases: ["ikki bosqichli qarz"]
   uz: "`&mut` qarz avval \"zaxiralanadi\" (shu paytda o'qish mumkin), argumentlar hisoblangach faollashadi. Shu sababli `v.push(v.len())` kompilyatsiya bo'ladi."
   course: rust
-  lesson: 19
+  lesson: 13
 - term: IntoIterator
   uz: "`for` sikli va `.into_iter()` ishlatadigan trait: Vec, massiv, iterator va boshqalarni bitta imzo bilan qabul qilish uchun parametr sifatida yoziladi."
   course: rust

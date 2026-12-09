@@ -189,7 +189,7 @@ CREATE INDEX readings_device_time ON readings (device_id, recorded_at DESC);
 
 ### Pool
 
-`PgPool` - ulanishlar to'plami. Uni bir marta yaratib, `Clone` qilib (ichida `Arc`) task'lar orasida ulashasiz; har so'rov `&PgPool` ni executor sifatida oladi va pool bo'sh ulanishni o'zi beradi. `PgPoolOptions` default'lari (sqlx 0.9.1 manbasidan): `max_connections` 10, `min_connections` 0, `acquire_timeout` 30 soniya, `idle_timeout` 10 daqiqa, `max_lifetime` 30 daqiqa; ulanish berishdan oldin tirikligi tekshiriladi (`test_before_acquire`). Manba kodidagi izoh ham production uchun limitni oshirishni maslahat beradi.
+`PgPool` - ulanishlar to'plami (connection pool). Uni bir marta yaratib, `Clone` qilib (ichida `Arc`) task'lar orasida ulashasiz; har so'rov `&PgPool` ni executor sifatida oladi va pool bo'sh ulanishni o'zi beradi. `PgPoolOptions` default'lari (sqlx 0.9.1 manbasidan): `max_connections` 10, `min_connections` 0, `acquire_timeout` 30 soniya, `idle_timeout` 10 daqiqa, `max_lifetime` 30 daqiqa; ulanish berishdan oldin tirikligi tekshiriladi (`test_before_acquire`). Manba kodidagi izoh ham production uchun limitni oshirishni maslahat beradi.
 
 Pool mexanizmini Playground'da ishlaydigan std modelida ko'ramiz: bo'sh ulanishlar ro'yxati, ochilgan ulanishlar soni va `Drop` da ulanishni qaytaradigan guard. Haqiqiy pool'dagi kutish (`acquire_timeout`) bu yerda darhol xato bilan almashtirilgan:
 
