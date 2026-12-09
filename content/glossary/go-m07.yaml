@@ -118,6 +118,11 @@
   uz: "encoding/json ning yangi tahriri: qattiqroq standartlar (yaroqsiz UTF-8 va takroriy nomni rad etadi) va Options bilan sozlash; Go 1.25 da tajribaviy, Go 1.27 da v1 uning ustiga qurilgan."
   course: go
   lesson: 70
+- term: unsafe.Pointer
+  aliases: ["uintptr"]
+  uz: "Istalgan tipdagi ko'rsatkichdan va unga aylantiriladigan maxsus tip. uintptr esa oddiy butun son: GC uni ko'rsatkich deb bilmaydi, shuning uchun Pointer'ga qaytarish faqat hujjatdagi naqshlarda, bitta ifodada to'g'ri."
+  course: go
+  lesson: 71
 - term: unsafe.String
   aliases: ["unsafe.Slice"]
   uz: "Baytlarni nusxalamasdan satr (yoki slice) hosil qiladi; foyda alloc yo'qolishida, xavf esa baytlar satr yashar ekan o'zgartirilmasligi shartida."
@@ -127,7 +132,12 @@
   aliases: []
   uz: "Go obyektini GC va ko'chishdan mahkamlaydi, shunda uning ko'rsatkichini cgo orqali C kodiga qoidaga zid bo'lmay uzatish mumkin."
   course: go
-  lesson: 71
+  lesson: 72
+- term: cgo
+  aliases: []
+  uz: "Go'dan C kodini chaqirish mexanizmi (import \"C\"). Har chaqiruv oddiy Go chaqiruvidan qimmat, build'ga C kompilyator kerak bo'ladi va Go pointer qoidalari runtime'da tekshiriladi."
+  course: go
+  lesson: 72
 - term: Amdahl qonuni
   aliases: []
   uz: "Funksiya umumiy vaqtning p ulushini olsa, uni qanchalik tezlashtirmang, umumiy tezlashish 1/(1-p) dan oshmaydi."

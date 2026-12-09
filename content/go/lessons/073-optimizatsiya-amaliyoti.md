@@ -158,7 +158,7 @@ task:
 
 ## Muammo
 
-Modul 7 bo'yicha bir nechta vositani ko'rdik: benchmark (63-dars), CPU va heap profillari (62-63), trace (64), alloc'larni kamaytirish (65), xotira joylashuvi (66), PGO (67), JSON (68), unsafe va cgo (69). Real loyihada ularning har biri alohida ishlatilmaydi, ular bitta tsiklga ulanadi. Tsiklsiz ikki xato odatiy: yo'nalishsiz "tezlashtirish" (nimani o'zgartirish kerakligini taxmin qilish) va natijani tekshirmay e'lon qilish ("tezlashdi" deb yozish, aslida shovqin).
+Modul 7 bo'yicha bir nechta vositani ko'rdik: benchmark (63-dars), CPU va heap profillari (64-65), trace (66), alloc'larni kamaytirish (67), xotira joylashuvi (68), PGO (69), JSON (70), unsafe va cgo (71-72). Real loyihada ularning har biri alohida ishlatilmaydi, ular bitta tsiklga ulanadi. Tsiklsiz ikki xato odatiy: yo'nalishsiz "tezlashtirish" (nimani o'zgartirish kerakligini taxmin qilish) va natijani tekshirmay e'lon qilish ("tezlashdi" deb yozish, aslida shovqin).
 
 Birinchi xato qimmatga tushadi, chunki issiq bo'lmagan kodni murakkablashtirasiz. Kod 1% vaqt olsa, uni cheksiz tezlashtirish ham umumiy natijani 1% dan ko'p yaxshilamaydi. Ikkinchi xato esa ishonchni yo'qotadi: jamoa "optimallashtirish" nomi bilan o'zgartirish kiritadi, hech narsa o'zgarmaydi va keyingi safar hech kim o'lchovga ishonmaydi.
 
@@ -170,7 +170,7 @@ Tsikl olti qadamdan iborat va ular tartibi bilan ishlaydi:
 
 1. Maqsadni raqam bilan belgilang ("hisobot 100 ms dan kam", "CPU xarajati ikki baravar kam"). Maqsadsiz to'xtash nuqtasi yo'q.
 2. Bazani o'lchang: benchmark, `-benchmem`, bir necha `-count`. Natijani saqlang.
-3. Issiq joyni toping: profil (62-63 darslar). Taxmin emas, profil.
+3. Issiq joyni toping: profil (64-65 darslar). Taxmin emas, profil.
 4. Bitta gipoteza qo'ying va faqat bitta narsani o'zgartiring.
 5. Qayta o'lchang, xuddi shu benchmark va xuddi shu sharoitda. Farq haqiqiymi yoki shovqinmi, hal qiling.
 6. Hal qiling: saqlash, qaytarish yoki to'xtash. Maqsadga yetgan bo'lsangiz to'xtang; yetmagan bo'lsa 3-qadamga qayting (profil endi boshqa joyni ko'rsatadi).
@@ -338,7 +338,7 @@ Bu hisoblashni topshiriqda `compare` funksiyasi qiladi: median, min..max va "ani
 
 Optimallashtirish tsikli har doim kerak emas. Servis o'z maqsadidan (SLO) ancha past ishlayotgan bo'lsa, o'lchov va tsikl vaqt oladi, foyda esa yo'q. "Tezlashtirish" o'zi maqsad bo'lmasin.
 
-Mikrobenchmark tsikli production'dagi muammoga javob bermaydi, agar muammo boshqa joyda bo'lsa: DB so'rovi, tarmoq, blokirovka (63 va 64 darslar). Latency muammosida avval trace yoki production profili ko'riladi, keyin mikrobenchmark.
+Mikrobenchmark tsikli production'dagi muammoga javob bermaydi, agar muammo boshqa joyda bo'lsa: DB so'rovi, tarmoq, blokirovka (65 va 66 darslar). Latency muammosida avval trace yoki production profili ko'riladi, keyin mikrobenchmark.
 
 Shovqinli muhitda (umumiy CI, ko'p tenantli VM) mutlaq raqamlarni solishtirmang. Bir mashinada, bir sessiyada, navbatma-navbat o'lchang. Katta farqlar (6.9 baravar) shovqindan ustun turadi, 4% esa yo'q.
 

@@ -186,7 +186,7 @@ task:
 
 Testlar ko'pincha ikki xil sabab bilan foyda bermaydi. Birinchisi: ular yozilgan, lekin o'tkazib yuboradigan joyni tekshiradi. Kod qismi o'tadi, chegara qiymatlar, xato yo'llari va vaqt bilan bog'liq holatlar esa tekshirilmaydi. Ikkinchisi: test yiqilganda xabar nima bo'lganini aytmaydi, dasturchi 20 daqiqani testning o'zini tushunishga sarflaydi. Tajribali Node.js dasturchisi buni Jest'da ko'rgan: `describe`/`it`, `beforeEach`, `jest.mock`. Go'da bularning hech biri yo'q. Faqat standart `testing` paketi, oddiy funksiyalar va `go test` buyrug'i bor.
 
-Bu soddalik kamchilik emas, lekin undan unumli foydalanish uchun paketning nimalarni berishini bilish kerak. Ko'p jamoalar `t.Run`, `t.Parallel` va `t.Cleanup` ning aniq semantikasini bilmaydi, shu sabab ular fixture'larni qo'lda yozadi, parallel testlarda umumiy holatdan race oladi va CI'da faqat ba'zan yiqiladigan (flaky) testlarga duch keladi. Bu dars `testing` paketining kundalik ishlatiladigan qismini aniq xatti-harakatlari bilan ko'rib chiqadi. Keyingi ikki dars (82 va 83) ustiga quriladi: fake'lar, `httptest` va fuzzing.
+Bu soddalik kamchilik emas, lekin undan unumli foydalanish uchun paketning nimalarni berishini bilish kerak. Ko'p jamoalar `t.Run`, `t.Parallel` va `t.Cleanup` ning aniq semantikasini bilmaydi, shu sabab ular fixture'larni qo'lda yozadi, parallel testlarda umumiy holatdan race oladi va CI'da faqat ba'zan yiqiladigan (flaky) testlarga duch keladi. Bu dars `testing` paketining kundalik ishlatiladigan qismini aniq xatti-harakatlari bilan ko'rib chiqadi. Keyingi ikki dars (85 va 86) ustiga quriladi: fake'lar, `httptest` va fuzzing.
 
 ## Asosiy g'oya
 
@@ -210,7 +210,7 @@ Jadvalga yangi holat qo'shish bitta qator, shuning uchun jamoa regressiya topgan
 
 ### Fatal va Error: kim kimni to'xtatadi
 
-`t.Fatalf` `runtime.Goexit` chaqiradi, ya'ni faqat test goroutine'ini to'xtatadi. Shu sababli uni testdan ochilgan boshqa goroutine ichida chaqirish noto'g'ri: Fatalf boshqa goroutine'ni to'xtatadi, testni emas. Bunday joyda `t.Errorf` ishlating va natijani kanal orqali asosiy testga qaytaring. Qoida: keyingi tekshiruv oldingisining muvaffaqiyatiga bog'liq bo'lsa (masalan, xato `nil` bo'lmasa, natijani tekshirish ma'nosiz) `Fatalf`; mustaqil tekshiruvlar uchun `Errorf`, shunda bir yurishda hamma muammo ko'rinadi.
+`t.Fatalf` `runtime.Goexit` chaqiradi, ya'ni faqat test goroutine'ini to'xtatadi. Shu sababli uni testdan ochilgan boshqa goroutine (41-dars) ichida chaqirish noto'g'ri: Fatalf boshqa goroutine'ni to'xtatadi, testni emas. Bunday joyda `t.Errorf` ishlating va natijani kanal (42-dars) orqali asosiy testga qaytaring. Qoida: keyingi tekshiruv oldingisining muvaffaqiyatiga bog'liq bo'lsa (masalan, xato `nil` bo'lmasa, natijani tekshirish ma'nosiz) `Fatalf`; mustaqil tekshiruvlar uchun `Errorf`, shunda bir yurishda hamma muammo ko'rinadi.
 
 ### Parallellik va sikl o'zgaruvchisi
 
@@ -226,7 +226,7 @@ Go'da `beforeEach` o'rniga oddiy yordamchi funksiya va `t.Cleanup` bor.
 - `t.Cleanup(f)` testdan keyin chaqiriladigan funksiyani ro'yxatga oladi. Tartib LIFO, va `defer`dan farqli ravishda test hamda uning barcha subtestlari (parallel bo'lganlar ham) tugagandan keyin ishlaydi. Yordamchi funksiya resursni ochib, yopishni o'zi ro'yxatga olishi mumkin: chaqiruvchi hech narsani esdan chiqarmaydi.
 - `t.TempDir()` testga tegishli vaqtinchalik katalog yaratadi va test tugagach o'chiradi. Har chaqiruv yangi katalog beradi.
 - `t.Setenv(k, v)` o'zgaruvchini o'rnatadi va test tugagach oldingi qiymatni tiklaydi.
-- `t.Context()` (Go 1.24 dan) test tugashidan sal oldin, Cleanup funksiyalari chaqirilishidan avval bekor qilinadigan context beradi. Testdan goroutine ishga tushirsangiz, uni shu context bilan to'xtatish mumkin; bu goroutine sizib ketishining oldini oladi.
+- `t.Context()` (Go 1.24 dan) test tugashidan sal oldin, Cleanup funksiyalari chaqirilishidan avval bekor qilinadigan context beradi (`context` paketi 43-darsda; hozircha uni "test tugaganda yopiladigan signal" deb tushuning). Testdan goroutine ishga tushirsangiz, uni shu signal bilan to'xtatish mumkin; bu goroutine sizib ketishining oldini oladi.
 
 ### TestMain va testning global holati
 
@@ -238,7 +238,7 @@ Paket darajasida bitta sozlash kerak bo'lsa (masalan, test ma'lumotlar bazasini 
 
 | Bayroq | Nima qiladi |
 |---|---|
-| `-race` | Data race detector'ni yoqadi (dastur sezilarli sekinlashadi, lekin CI uchun mos) |
+| `-race` | Data race detector'ni yoqadi (dastur sezilarli sekinlashadi, lekin CI uchun mos; data race 45-darsda) |
 | `-shuffle=on` | Testlar tartibini aralashtiradi, ishlatilgan seed'ni chiqaradi; bir-biriga yashirin bog'liq testlarni topadi |
 | `-count=1` | Test keshini chetlab o'tadi; `-count=N` testni N marta takrorlaydi (flaky testni qidirishda foydali) |
 | `-run`, `-skip` | Test nomi bo'yicha regex bilan tanlash yoki o'tkazib yuborish; `/` subtestlar ierarxiyasini ajratadi |

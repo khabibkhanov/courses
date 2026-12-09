@@ -168,7 +168,7 @@ task:
 
 Production'da logni odam ham, mashina ham o'qiydi. Odam o'qiganda `fmt.Sprintf` bilan yig'ilgan matn yetarli ko'rinadi. Lekin log agregatori (Loki, Elasticsearch, CloudWatch) uchun "login xatosi user=dispatcher request=req-2" matni oddiy satr: unda user bo'yicha filtr qilish uchun regex yozish kerak, format esa har dasturchida boshqacha. Ikkinchi muammo: ochiq matnga qo'shilgan qiymat hamma narsani chiqarib yuboradi, shu jumladan parol, token va shaxsiy ma'lumotni. Uchinchisi: har log qatoriga request id ni qo'lda qo'shishni bir joyda unutish kifoya, shu so'rovning izi uziladi.
 
-Node.js'da bu uchun `pino` yoki `winston` kabi tashqi kutubxona ishlatilgan. Go 1.21 dan standart kutubxonada `log/slog` bor: structured logging, daraja, guruhlar va almashtiriladigan backend (`Handler`). Bu dars slog'ning tuzilishini, uning aniq xatti-harakatlarini (sinab ko'rilgan chiqishlar bilan) va production uchun qaror qoidalarini beradi. Metrikalar va tracing keyingi ikki darsda (85, 86), `request_id` esa 89-darsda trace id bilan to'ldiriladi.
+Node.js'da bu uchun `pino` yoki `winston` kabi tashqi kutubxona ishlatilgan. Go 1.21 dan standart kutubxonada `log/slog` bor: structured logging, daraja, guruhlar va almashtiriladigan backend (`Handler`). Bu dars slog'ning tuzilishini, uning aniq xatti-harakatlarini (sinab ko'rilgan chiqishlar bilan) va production uchun qaror qoidalarini beradi. Metrikalar va tracing keyingi ikki darsda (88, 89), `request_id` esa 89-darsda trace id bilan to'ldiriladi.
 
 ## Asosiy g'oya
 

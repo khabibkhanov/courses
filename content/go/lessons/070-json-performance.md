@@ -191,7 +191,7 @@ Shakl qisman noma'lum bo'lsa, ikki vosita bor. Birinchisi `json.RawMessage`: tas
 
 Hajm katta bo'lsa, ikkinchi qoida: butun hujjatni xotiraga olmang. `json.NewDecoder(r)` oqimdan o'qiydi; massivni `Token`, `More` va `Decode` bilan element-element qayta ishlash mumkin. Bu tezlik haqida emas, cho'qqi xotira haqida, quyida o'lchovda ko'rinadi.
 
-Uchinchi qoida - o'lchash. Qaysi usul "tezroq" ekani hujjat shakliga, hajmiga va ish yuklamasiga bog'liq. 63-darsdagi tartib bu yerda ham amal qiladi: benchmark, `-benchmem`, bir necha `-count`, pprof (62-63 darslar) va faqat shundan keyin o'zgartirish.
+Uchinchi qoida - o'lchash. Qaysi usul "tezroq" ekani hujjat shakliga, hajmiga va ish yuklamasiga bog'liq. 63-darsdagi tartib bu yerda ham amal qiladi: benchmark, `-benchmem`, bir necha `-count`, pprof (64-65 darslar) va faqat shundan keyin o'zgartirish.
 
 ## Chuqurroq: tuzoqlar, oqim va v2
 
@@ -365,4 +365,4 @@ Payload turi maydoniga qarab dekodlash (diskriminant) TypeScript'da discriminate
 - `omitempty` struct'ga (`time.Time`) ta'sir qilmaydi; Go 1.24 dagi `omitzero` shu holatni yopadi. v1 noma'lum maydon, katta-kichik harf farqi, yaroqsiz UTF-8 va takroriy nomni jimgina o'tkazadi; `DisallowUnknownFields` faqat birinchisini xatoga aylantiradi.
 - Shu mashinada: bitta nuqta uchun struct 6 alloc, map 26 alloc; 10 ming elementda `Decoder` vaqtni emas, cho'qqi xotirani 2.4 MB dan 162 KB ga tushirdi. Raqamlar sizning hujjatingizda boshqacha bo'ladi, o'zingiz o'lchang.
 - v2 (Go 1.25 da tajribaviy, Go 1.27 da v1 uning ustiga qurilgan) qattiqroq standartlar va `Options` beradi, lekin ko'chish majburiy emas va tajribaviy bosqich API'si o'zgargan; kodni lokal tekshirmasdan ishonmang.
-- JSON'ni optimallashtirishdan oldin profil (62-63 darslar) uni haqiqatan issiq joy deb ko'rsatsin.
+- JSON'ni optimallashtirishdan oldin profil (64-65 darslar) uni haqiqatan issiq joy deb ko'rsatsin.

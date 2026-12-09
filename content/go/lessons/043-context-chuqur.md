@@ -188,7 +188,7 @@ task:
 
 ## Muammo
 
-Mijoz so'rovni uzib qo'ydi, lekin servis uch soniyalik database so'rovini oxirigacha bajaryapti va natijani hech kim kutmayapti. Boshqa holat: tashqi servis sekinlashdi, har so'rov o'z goroutine'ini ushlab turibdi va minglab goroutine to'planib, xotira tugaydi. Uchinchi: so'rov oqimida trace ID kerak, lekin u beshta qatlamdan o'tadi va har funksiya imzosiga qo'shib yurish noqulay. `context` paketi aynan shu uchta muammoni hal qiladi: bekor qilish, muddat (deadline) va so'rov doirasidagi qiymatlar.
+Mijoz so'rovni uzib qo'ydi, lekin servis uch soniyalik database so'rovini oxirigacha bajaryapti va natijani hech kim kutmayapti. Boshqa holat: tashqi servis sekinlashdi, har so'rov o'z goroutine'ini ushlab turibdi va minglab goroutine to'planib, xotira tugaydi (41-darsdagi leak). Uchinchi: so'rov oqimida trace ID kerak, lekin u beshta qatlamdan o'tadi va har funksiya imzosiga qo'shib yurish noqulay. `context` paketi aynan shu uchta muammoni hal qiladi: bekor qilish, muddat (deadline) va so'rov doirasidagi qiymatlar.
 
 Node.js'dan kelgan dasturchi uchun yaqin tushuncha `AbortController` va `AbortSignal` (masalan `fetch(url, { signal })`), qiymatlar uchun esa `AsyncLocalStorage`. Farq shundaki, Go'da context til konvensiyasi darajasida: har bir blokirovka qiluvchi yoki tarmoqqa chiqadigan funksiya uni birinchi parametr sifatida oladi, Node.js'da esa `signal`ni qo'llab-quvvatlash har kutubxona uchun alohida qaror.
 
@@ -198,7 +198,7 @@ Bu darsning maqsadi `context`ning aniq semantikasi: daraxt tuzilishi, `Err` va `
 
 `context.Context` to'rtta metodli interface: `Deadline()`, `Done()`, `Err()` va `Value(key)`. Go blogi (Go Concurrency Patterns: Context) uni shunday tasvirlaydi: kontekst muddatni, bekor qilish signalini va so'rov doirasidagi qiymatlarni API chegaralari bo'ylab uzatadi; uning metodlari bir vaqtda ko'p goroutine'dan chaqirilishi xavfsiz.
 
-Muhim dizayn qarori: `Context`da `Cancel` metodi yo'q. Blog sababini tushuntiradi: `Done` kanali faqat qabul qilish uchun bo'lgani kabi, signalni qabul qiluvchi funksiya odatda uni yuboruvchi emas. Ota operatsiya bola operatsiyalarni boshlasa, bolalar otani bekor qila olmasligi kerak. Bekor qilish huquqi kontekstni yaratgan joyda qoladi (`CancelFunc`).
+Muhim dizayn qarori: `Context`da `Cancel` metodi yo'q. Blog sababini tushuntiradi: `Done` kanali (42-dars) faqat qabul qilish uchun bo'lgani kabi, signalni qabul qiluvchi funksiya odatda uni yuboruvchi emas. Ota operatsiya bola operatsiyalarni boshlasa, bolalar otani bekor qila olmasligi kerak. Bekor qilish huquqi kontekstni yaratgan joyda qoladi (`CancelFunc`).
 
 Kontekstlar daraxt hosil qiladi. `Background` ildiz (hech qachon bekor qilinmaydi, qiymatsiz, muddatsiz). `WithCancel`, `WithTimeout`, `WithDeadline`, `WithValue` mavjud kontekstdan yangi bola yaratadi. Ota bekor qilinsa, barcha avlodlar ham bekor qilinadi. Bola o'zini bekor qilsa, ota o'zgarmaydi. Kontekstlar o'zgarmas (immutable) bo'lgani uchun bitta `ctx`ni bir nechta chaqiruvga berish xavfsiz (Code Review Comments).
 
@@ -506,7 +506,7 @@ WithoutCancel bilan: <nil>
 - `AbortSignal.timeout(ms)` va `AbortSignal.any([...])` `WithTimeout` va kontekst daraxti rolini o'xshash tarzda bajaradi, lekin Node.js'da signal'ni hurmat qilish har API'ning ixtiyoriy parametri; Go'da bu imzoda birinchi parametr sifatida ko'rinadi.
 - `AsyncLocalStorage` ko'rinmas "global" qiymat beradi, Go'da `ctx.Value` imzoda ko'rinadi (parametr sifatida), lekin tipsiz. Shuning uchun Go jamoalari uni kamdan-kam va yopiq yordamchi funksiyalar orqali ishlatadi.
 - NestJS request-scoped provider'lar o'rniga Go'da so'rov doirasidagi bog'lanishni parametr yoki receiver bilan, trace uchun esa `ctx`ni uzatish bilan hal qilasiz.
-- Servis arxitekturasida bitta qoida yetarli: HTTP handlerdan boshlab, gRPC, database va Redis chaqiruvlarigacha `ctx` birinchi parametr. Keyingi darslarda net/http (72-74), database/sql (78) va Redis (79) bu qoidani qo'llaydi.
+- Servis arxitekturasida bitta qoida yetarli: HTTP handlerdan boshlab, gRPC, database va Redis chaqiruvlarigacha `ctx` birinchi parametr. Keyingi darslarda net/http (75-77), database/sql (81) va Redis (83) bu qoidani qo'llaydi.
 
 ## Xulosa
 

@@ -107,6 +107,16 @@
   aliases: []
   uz: "database/sql xatosi: tranzaksiya allaqachon Commit yoki Rollback qilingan. Commit xatosidan keyin defer ichidagi Rollback shuni qaytaradi, shuning uchun uni asl xato bilan aralashtirmaslik kerak."
   course: go
+  lesson: 82
+- term: SQLSTATE
+  aliases: []
+  uz: "Postgres xatosining besh belgili kodi (masalan 23505 unique_violation, 40001 serialization_failure). Xatoni matn bo'yicha emas, shu kod bo'yicha taniting va 40001 da butun tranzaksiyani qayta urining."
+  course: go
+  lesson: 82
+- term: prepared statement
+  aliases: ["Stmt"]
+  uz: "Serverda oldindan tahlil qilingan so'rov: keyingi chaqiruvlarda faqat parametrlar yuboriladi. database/sql da *sql.Stmt ko'p goroutine uchun xavfsiz, yangi ulanishda o'zini qayta prepare qiladi va Close talab qiladi."
+  course: go
   lesson: 81
 - term: eviction
   aliases: ["eviction siyosati"]

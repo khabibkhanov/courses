@@ -143,3 +143,28 @@
   uz: "Kod o'zgarmasa ham ba'zan o'tadigan, ba'zan yiqiladigan test. Concurrent kodda sabablari: time.Sleep bilan kutish, sinxronlanmagan natija, umumiy holat, data race."
   course: go
   lesson: 52
+- term: wall clock
+  aliases: ["devor soati"]
+  uz: "Sana va vaqtni aytadigan soat. NTP sinxronizatsiyasi yoki qo'lda o'zgartirish bilan orqaga yoki oldinga sakrashi mumkin, shuning uchun vaqt o'lchash uchun emas, vaqt aytish uchun."
+  course: go
+  lesson: 44
+- term: monotonic clock
+  aliases: ["monotonic soat", "monotonic o'qish"]
+  uz: "Orqaga ketmaydigan soat, faqat o'tgan vaqtni o'lchash uchun. time.Now() qaytargan Time unda o'qishni ham saqlaydi; Sub va Since uni ishlatadi, Round(0), UTC va serializatsiya esa uni olib tashlaydi."
+  course: go
+  lesson: 44
+- term: Ticker
+  aliases: ["time.Ticker"]
+  uz: "Davriy tick'lar yuboradigan time paketi tipi. Sekin qabul qiluvchi uchun tick'lar to'planmaydi, tashlab yuboriladi; Stop kanalni yopmaydi."
+  course: go
+  lesson: 44
+- term: asynctimerchan
+  aliases: ["GODEBUG=asynctimerchan=1"]
+  uz: "Go 1.23 dagi GODEBUG sozlamasi: asynctimerchan=1 buferli (sig'im 1) eski timer kanallariga qaytaradi. Yangi buferlanmagan kanallar faqat go.mod da go 1.23.0 yoki yangi bo'lgan modulda yoqiladi."
+  course: go
+  lesson: 44
+- term: clock injection
+  aliases: ["soatni inyeksiya qilish", "soat inyeksiyasi"]
+  uz: "Kod time.Now() ni to'g'ridan-to'g'ri chaqirmasdan, soatni parametr (Clock interface yoki now func) sifatida oladi. Testda soxta soat beriladi va Sleep kerak bo'lmaydi."
+  course: go
+  lesson: 44

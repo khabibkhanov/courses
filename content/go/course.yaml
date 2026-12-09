@@ -82,7 +82,7 @@ modules:
       - { n: 41, slug: goroutine-hayoti, title: "Goroutine hayoti va leak: goroutineleak profili", sources: [go-spec, go127, 100go] }
       - { n: 42, slug: channel-semantikasi, title: "Channel: buferli/buferlanmagan, close, nil channel va select", sources: [go-spec, gopl, 100go] }
       - { n: 43, slug: context-chuqur, title: "context: bekor qilish, deadline, cause va value qoidalari", sources: [pkg-context, blog-context, 100go] }
-      - { n: 44, slug: time-paketi, title: "time paketi: Timer, Ticker, monotonic soat va time.After tuzoqlari", sources: [pkg-time, 100go] }
+      - { n: 44, slug: time-paketi, title: "time paketi: Timer, Ticker, monotonic soat va time.After tuzoqlari", sources: [pkg-time, go123, 100go] }
       - { n: 45, slug: xotira-modeli, title: "Go xotira modeli: happens-before va data race", sources: [go-mem, race-detector, 100go] }
       - { n: 46, slug: mutex-rwmutex, title: "Mutex, RWMutex va contention", sources: [pkg-sync, 100go, gopl] }
       - { n: 47, slug: sync-primitivlar, title: "WaitGroup (WaitGroup.Go), Once, Cond va Pool", sources: [pkg-sync, go125, 100go] }
@@ -117,8 +117,8 @@ modules:
       - { n: 68, slug: data-layout-cache, title: "Ma'lumot joylashuvi: cache, false sharing va SoA", sources: [100go, pkg-unsafe, gc-guide] }
       - { n: 69, slug: pgo, title: "Profile-guided optimization (PGO)", sources: [pgo-doc, blog-pgo, diagnostics] }
       - { n: 70, slug: json-performance, title: "JSON: encoding/json tuzoqlari va json/v2", sources: [pkg-json-v2, go127, 100go] }
-      - { n: 71, slug: unsafe, title: "unsafe: Pointer qoidalari, narx va xavf", sources: [pkg-unsafe, go126, 100go] }
-      - { n: 72, slug: cgo, title: "cgo: C bilan integratsiya narxi va xavfi", sources: [pkg-cgo, pkg-unsafe, 100go] }
+      - { n: 71, slug: unsafe, title: "unsafe: Pointer qoidalari, narx va xavf", sources: [pkg-unsafe, 100go] }
+      - { n: 72, slug: cgo, title: "cgo: C bilan integratsiya narxi va xavfi", sources: [pkg-cgo, pkg-unsafe, go126, 100go] }
       - { n: 73, slug: optimizatsiya-amaliyoti, title: "Optimizatsiya amaliyoti: o'lchash, gipoteza, takrorlash", sources: [diagnostics, blog-pprof, pgo-doc] }
   - n: 8
     title: Tarmoq va servislar
