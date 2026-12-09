@@ -216,11 +216,11 @@ Node.js'dan o'tgan dasturchi uchun closure tanish: `this` yo'q, lekin funksiya o
 
 ### Funksiya tipi va funksiya literal
 
-Funksiya tipi parametrlar va natijalar to'plami bilan aniqlanadi. Spetsifikatsiya: parametr nomlari hammasi bor yoki hammasi yo'q; bitta nomsiz natija qavssiz yozilishi mumkin; initsializatsiya qilinmagan funksiya o'zgaruvchisi `nil`. **Nil funksiyani chaqirish run-time panic beradi.** Funksiya tipi default parametr, overload yoki nomli argumentlarni qo'llamaydi: bu uchun Go'da functional options (37-dars) ishlatiladi.
+Funksiya tipi parametrlar va natijalar to'plami bilan aniqlanadi. Spetsifikatsiya: parametr nomlari hammasi bor yoki hammasi yo'q; bitta nomsiz natija qavssiz yozilishi mumkin; initsializatsiya qilinmagan funksiya o'zgaruvchisi `nil`. **Nil funksiyani chaqirish run-time panic beradi.** Funksiya tipi default parametr, overload yoki nomli argumentlarni qo'llamaydi: bu uchun Go'da functional options (36-dars) ishlatiladi.
 
 Function literal (anonim funksiya) **closure**: u o'rab turuvchi funksiya o'zgaruvchilariga murojaat qiladi, bu o'zgaruvchilar esa literal bilan o'rab turuvchi funksiya orasida **baham ko'riladi** va ular erishib bo'ladigan ekan yashaydi. Ya'ni closure qiymatni emas, o'zgaruvchining o'zini ushlaydi. Bundan chiqadigan amaliy xulosa: ikkita closure bir xil o'zgaruvchini ko'rsa, birining yozuvi ikkinchisiga ko'rinadi; o'zgaruvchi funksiya qaytgandan keyin ham yashaydi, shuning uchun u stack'da emas, heap'da turishi mumkin (20-dars).
 
-Funksiya tipiga metod qo'shish mumkin: `type HandlerFunc func(string) string` va `func (f HandlerFunc) Handle(...)` oddiy funksiyani interface'ga aylantiradi. `net/http` shu usulni ishlatadi (74-dars).
+Funksiya tipiga metod qo'shish mumkin: `type HandlerFunc func(string) string` va `func (f HandlerFunc) Handle(...)` oddiy funksiyani interface'ga aylantiradi. `net/http` shu usulni ishlatadi (77-dars).
 
 ### Chaqiruv: argumentlar va natijalar
 
@@ -482,7 +482,7 @@ Bu xato faqat `return` yopilgan `err` bilan bir blokda bo'lganda chiqadi. Topshi
 ## Stack'da: Node.js/TypeScript bilan solishtirish
 
 - JavaScript'da `this` metod chaqirilishiga bog'liq va `obj.method` ni ajratsangiz yo'qoladi (`bind` kerak). Go'da `o.Report` darhol receiver'ni bog'laydi: `bind` kerak emas, lekin bog'langan nusxa value receiver uchun qotib qoladi.
-- Express middleware'lari `(req, res, next)` funksiyalar zanjiri. Go'da xuddi shu `func(http.Handler) http.Handler` va `HandlerFunc`, ya'ni funksiya tipi + metod. Bu 74-darsning asosi.
+- Express middleware'lari `(req, res, next)` funksiyalar zanjiri. Go'da xuddi shu `func(http.Handler) http.Handler` va `HandlerFunc`, ya'ni funksiya tipi + metod. Bu 77-darsning asosi.
 - TypeScript'da `...args: number[]` `Array` bo'ladi va spread har doim yangi massiv yaratadi. Go'da `s...` yangi slice yaratmaydi: aliasing mumkin. Bu JS dasturchilar uchun kutilmagan farq.
 - TypeScript'da `try/finally` natijani o'zgartira olmaydi (return qiymati allaqachon hisoblangan); Go'da nomli natija va `defer` shuni qiladi. Panic/recover bilan `error` qaytarish uchun aynan shu ishlatiladi.
 - Default parametrlar va overload yo'q: o'rniga variadic, functional options va alohida nomli funksiyalar.

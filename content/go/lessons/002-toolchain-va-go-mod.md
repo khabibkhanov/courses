@@ -335,7 +335,7 @@ Node.js'da runtime versiyasi tashqarida: `nvm`, `.nvmrc`, Docker image tegi, `pa
 - Monorepo'da `go.work` ishlatilsa, uning `go` qatori `use` ro'yxatidagi har bir modulnikidan kichik bo'lmasligi kerak; `go work use` va `go work sync` buni tuzatadi.
 - Toolchain yangilashni `go get go@latest` bilan emas, `go get go@1.24 toolchain@go1.24.7` kabi aniq buyruq bilan alohida pull request qiling (1-dars: yangilashdan keyin test va benchmark).
 
-Bu mavzu 39-darsdagi modullar va MVS bilan bevosita bog'langan: `go` va `toolchain` qatorlari ham versiyalangan dependency sifatida boshqariladi.
+Bu mavzu 38-darsdagi modullar va MVS bilan bevosita bog'langan: `go` va `toolchain` qatorlari ham versiyalangan dependency sifatida boshqariladi.
 
 ## Xulosa
 

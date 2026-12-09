@@ -259,7 +259,7 @@ Expression switch'da case ifodalari konstanta bo'lishi shart emas, chapdan o'ngg
 
 ### Tsiklda defer
 
-`defer` funksiya tugaganda ishlaydi, tsikl iteratsiyasi oxirida emas. Tsikl ichida fayl ochib `defer f.Close()` yozsangiz, hamma fayl funksiya oxirigacha ochiq turadi (100 Go Mistakes #35). Yechim: tanani alohida funksiyaga ajratish (7-dars defer'ni batafsil ko'radi, 35-dars resurslarni).
+`defer` funksiya tugaganda ishlaydi, tsikl iteratsiyasi oxirida emas. Tsikl ichida fayl ochib `defer f.Close()` yozsangiz, hamma fayl funksiya oxirigacha ochiq turadi (100 Go Mistakes #35). Yechim: tanani alohida funksiyaga ajratish (7-dars defer'ni batafsil ko'radi, 34-dars resurslarni).
 
 ## Misol: closure, range nusxasi va break
 
@@ -498,7 +498,7 @@ duplicate case 1 (constant of type int) in expression switch
 - Label va `goto` oddiy `if`/`return`dan o'qilishi qiyin. Faqat ichma-ich tsikldan chiqish kerak bo'lganda va tanani funksiyaga ajratish yomonroq bo'lganda ishlating; ko'p hollarda `return` yoki yordamchi funksiya aniqroq.
 - `fallthrough`ni deyarli ishlatmang. Bir nechta qiymat bitta tanani bo'lishsa, `case 1, 2, 3:` yozing. `fallthrough` shartsiz o'tishni yashirin qiladi va o'qishni qiyinlashtiradi (bu muallifning tajribaviy bahosi).
 - Per-iteration semantikasiga tayanib go qatorini bilmaslik xavfli: eski moduldan olingan nusxa kodni yangi servisga ko'chirsangiz xatti-harakat o'zgaradi. Go 1.22 dan keyingi modulda `s := s` kabi nusxa olish keraksiz bo'lib qolgan, lekin zarar qilmaydi.
-- Range'da katta struct elementlarini qiymat bilan olish nusxa xarajatiga ega: struct yirik bo'lsa indeks yoki pointer slice ishlating, lekin avval o'lchang (61-dars). Kichik elementlarda nusxa arzon.
+- Range'da katta struct elementlarini qiymat bilan olish nusxa xarajatiga ega: struct yirik bo'lsa indeks yoki pointer slice ishlating, lekin avval o'lchang (63-dars). Kichik elementlarda nusxa arzon.
 - `for i := range n` ni tsiklda `n` o'zgarishini kutib yozmang: ifoda bir marta baholanadi. Dinamik shart kerak bo'lsa `for cond` shakli.
 - Bu darsda `goto` va `select` ichidagi `break`ni sinab ko'rmadik; ular haqidagi gaplar spetsifikatsiyaga tayanadi.
 

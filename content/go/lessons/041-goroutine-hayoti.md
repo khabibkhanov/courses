@@ -357,7 +357,7 @@ created by main.main in goroutine 1
 
 Stack'da `[chan send]` va aynan yuborish qatori turibdi: qaysi kanal va qaysi qator ekanini darrov bilamiz. Manzillar va fayl yo'li sizning mashinangizda boshqacha bo'ladi.
 
-Tuzatilgan variant ikkita ish qiladi. Birinchisi, kanal sig'imi `n`: yuboruvchilar hech qachon bloklanmaydi. Ikkinchisi, kontekst: birinchi javob kelgach funksiya `defer cancel()` bilan qolgan so'rovlarni to'xtatadi, ya'ni keraksiz ishni ham tugatadi. Kontekst (34-dars) bekor qilish signalini goroutine'ga yetkazishning standart yo'li.
+Tuzatilgan variant ikkita ish qiladi. Birinchisi, kanal sig'imi `n`: yuboruvchilar hech qachon bloklanmaydi. Ikkinchisi, kontekst: birinchi javob kelgach funksiya `defer cancel()` bilan qolgan so'rovlarni to'xtatadi, ya'ni keraksiz ishni ham tugatadi. Kontekst (43-dars) bekor qilish signalini goroutine'ga yetkazishning standart yo'li.
 
 ```go
 package main
@@ -426,7 +426,7 @@ Goroutine har doim javob emas va leak'ni topish vositalari ham cheklangan:
 
 - Oddiy ketma-ket ishni goroutine bilan o'rash xarajat va murakkablik qo'shadi, foyda bermaydi. Bitta qisqa funksiya uchun goroutine ishga tushirib, darhol kutish ma'nosiz.
 - Bufer sig'imini "kattaroq qilib qo'yaman" yo'li bilan leak'dan qutulishga urinmang. Sig'im 1000 qilingan kanal leak'ni 1001-chi yuborishgacha yashiradi. Sig'imni aniq hisoblanadigan holatda (yuboruvchilar soni ma'lum) ishlating.
-- `runtime.NumGoroutine()` ni qat'iy test sharti qilishda ehtiyot bo'ling. Boshqa kutubxonalar fon goroutine'lari ishga tushirishi mumkin, shuning uchun absolyut son emas, farq tekshiriladi va fon goroutine'lar tugashiga bir oz vaqt beriladi. Bu testlar vaqtga bog'liq bo'ladi: tizimli yechim 50-darsda.
+- `runtime.NumGoroutine()` ni qat'iy test sharti qilishda ehtiyot bo'ling. Boshqa kutubxonalar fon goroutine'lari ishga tushirishi mumkin, shuning uchun absolyut son emas, farq tekshiriladi va fon goroutine'lar tugashiga bir oz vaqt beriladi. Bu testlar vaqtga bog'liq bo'ladi: tizimli yechim 52-darsda.
 - `goroutineleak` profiliga "leak yo'q" kafolati sifatida tayanmang. Notes uning chegaralarini ochiq yozgan. Go 1.25 va undan eski toolchain'larda profil umuman yo'q (Go 1.24.7 da `pprof.Lookup("goroutineleak")` `nil` qaytaradi, shuning uchun natijani tekshirmasdan `WriteTo` chaqirish nil pointer panic beradi): u 1.26 da GOEXPERIMENT bilan, 1.27 da default mavjud.
 - Qotib qolgan goroutine har doim leak emas. Doimiy ishlashi kerak bo'lgan worker `for range jobs` da kutib turishi normal; muammo faqat uni to'xtatish yo'li yo'q bo'lganda.
 

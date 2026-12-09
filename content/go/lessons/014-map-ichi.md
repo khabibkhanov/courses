@@ -156,7 +156,7 @@ task:
         fmt.Println(strings.Join(f.Report(), " | "))
     }
   solutionNotes: |
-    - `Add` ichida `if f.km == nil { f.km = make(...) }`: "foydali zero value" idiomasi (37-dars). `Fleet{}` va `var f Fleet` to'g'ridan-to'g'ri ishlatiladi, konstruktor majburiy emas. Pointer receiver kerak: map maydonini o'zgartirish uchun struct'ning o'zi o'zgarishi kerak.
+    - `Add` ichida `if f.km == nil { f.km = make(...) }`: "foydali zero value" idiomasi (36-dars). `Fleet{}` va `var f Fleet` to'g'ridan-to'g'ri ishlatiladi, konstruktor majburiy emas. Pointer receiver kerak: map maydonini o'zgartirish uchun struct'ning o'zi o'zgarishi kerak.
     - `Report` kalitlarni `slices.Sorted(maps.Keys(f.km))` bilan yig'adi va saralaydi (Go 1.23 dan). Map iteratsiya tartibi spetsifikatsiyada kafolatlanmaydi, shuning uchun tartib kerak bo'lsa alohida struktura yoki saralangan kalitlar kerak.
     - Natija oldindan ma'lum uzunlikda (`make([]string, 0, len(f.km))`), shuning uchun `append` qayta ajratmaydi.
     - Kutilgan chiqish: avval `recover: <nil>` (birinchi `Add` endi panic bermaydi), keyin `T-1042: 32.5 | T-2007: 10.0 | T-3001: 10.0`.
@@ -192,7 +192,7 @@ Nil map bo'sh map kabi o'qiladi, lekin unga yozib bo'lmaydi. Spetsifikatsiya ani
 
 ### Iteratsiya: tartib va o'zgartirish
 
-Spetsifikatsiya: map ustida `range` tartibi aniqlanmagan va bir iteratsiyadan boshqasiga bir xil bo'lishi kafolatlanmagan. Go Blog'ning map maqolasi amaliy yechim beradi: barqaror tartib kerak bo'lsa, tartibni belgilovchi alohida struktura saqlang, masalan saralangan kalitlar slice'ini. Iteratsiya paytida o'zgartirish ham aniq belgilangan: hali yetib borilmagan yozuv o'chirilsa, u berilmaydi; yangi yozuv berilishi ham, o'tkazib yuborilishi ham mumkin, va tanlov har yozuv va har iteratsiya uchun farq qilishi mumkin; nil map uchun iteratsiyalar soni 0. Bu faqat bitta goroutine ichida amal qiladi. Go Blog yana yozadi: map concurrent foydalanish uchun xavfsiz emas, o'qish va yozish orasida sinxronizatsiya (masalan `sync.RWMutex`) kerak (44-dars).
+Spetsifikatsiya: map ustida `range` tartibi aniqlanmagan va bir iteratsiyadan boshqasiga bir xil bo'lishi kafolatlanmagan. Go Blog'ning map maqolasi amaliy yechim beradi: barqaror tartib kerak bo'lsa, tartibni belgilovchi alohida struktura saqlang, masalan saralangan kalitlar slice'ini. Iteratsiya paytida o'zgartirish ham aniq belgilangan: hali yetib borilmagan yozuv o'chirilsa, u berilmaydi; yangi yozuv berilishi ham, o'tkazib yuborilishi ham mumkin, va tanlov har yozuv va har iteratsiya uchun farq qilishi mumkin; nil map uchun iteratsiyalar soni 0. Bu faqat bitta goroutine ichida amal qiladi. Go Blog yana yozadi: map concurrent foydalanish uchun xavfsiz emas, o'qish va yozish orasida sinxronizatsiya (masalan `sync.RWMutex`) kerak (46-dars).
 
 ## Chuqurroq: Go 1.24 dan Swiss table
 
@@ -295,7 +295,7 @@ Muammo bo'limidagi `concurrent map writes` yagona diagnostika emas. Bitta gorout
 fatal error: concurrent map read and map write
 ```
 
-Go 1.6 release notes bu aniqlashni "lightweight, best-effort" deb ta'riflaydi: ya'ni runtime har doim ham ushlamaydi, ushlasa dasturni tugatadi va race detector'ni ishga tushirishni tavsiya qiladi. Bu ikki xulosa beradi. Birinchisi: dastur bir necha marta xatosiz ishlaganligi map xavfsizligini isbotlamaydi. Ikkinchisi: bu `fatal error`, `panic` emas, `recover` bilan tiklab bo'lmaydi. Himoya kodda: `sync.RWMutex` yoki goroutine egasi (44 va 47-darslar), tekshiruv esa `go test -race` (43-dars).
+Go 1.6 release notes bu aniqlashni "lightweight, best-effort" deb ta'riflaydi: ya'ni runtime har doim ham ushlamaydi, ushlasa dasturni tugatadi va race detector'ni ishga tushirishni tavsiya qiladi. Bu ikki xulosa beradi. Birinchisi: dastur bir necha marta xatosiz ishlaganligi map xavfsizligini isbotlamaydi. Ikkinchisi: bu `fatal error`, `panic` emas, `recover` bilan tiklab bo'lmaydi. Himoya kodda: `sync.RWMutex` yoki goroutine egasi (46 va 49-darslar), tekshiruv esa `go test -race` (45-dars).
 
 ## Misol: map semantikasi bir dasturda
 
@@ -418,7 +418,7 @@ saralangan kalitlar: [a b c d e f g h]
 - Kalitlar kichik, qat'iy to'plam bo'lsa (masalan, 5 ta holat), map o'rniga massiv yoki `switch`: tezroq va tartiblangan.
 - Tartib muhim bo'lsa, map yetarli emas. Slice + saralash yoki map + kalitlar slice'i. Map iteratsiya tartibiga tayanadigan kod spetsifikatsiya bo'yicha noto'g'ri, hatto "doim ishlasa ham".
 - `float` kalitlardan saqlaning: NaN kalit o'ziga teng emas, bunday yozuvni qidirib topib bo'lmaydi.
-- Bir nechta goroutine yozadigan map uchun mutex yoki `sync.Map` kerak (44-dars). Hatto "faqat o'qiyman" deb o'ylagan goroutine yozish bilan bir vaqtda o'qisa ham, bu xato.
+- Bir nechta goroutine yozadigan map uchun mutex yoki `sync.Map` kerak (46-dars). Hatto "faqat o'qiyman" deb o'ylagan goroutine yozish bilan bir vaqtda o'qisa ham, bu xato.
 - Katta, vaqt o'tishi bilan to'lib-bo'shaydigan map'ni abadiy ushlab turmang: o'lchovdagi kabi hajm qaytmaydi. Davriy ravishda yangi map'ga ko'chirish yoki pointer qiymatlar yordam beradi.
 - Swiss table tafsilotlariga (guruh hajmi, 1024 chegarasi) dastur mantiqini bog'lamang: ular implementatsiya, release'lar orasida o'zgarishi mumkin.
 
@@ -431,7 +431,7 @@ Amaliy qoidalar:
 - Struct maydonidagi map'ni `Add` metodida lazy yarating yoki konstruktorda `make`; zero value ishlashi qulay API beradi.
 - Hisobot, log va test uchun natijani saralang; tartibga bog'liq test yozmang.
 - Hajm oldindan ma'lum bo'lsa, `make(map[K]V, n)` bilan ajrating: 100 Go Mistakes #27 buni map o'sishidagi qayta ajratishni kamaytirish deb beradi (15-dars).
-- Concurrent yozuvni race detector bilan tekshiring (43-dars): runtime har doim ham ushlamaydi.
+- Concurrent yozuvni race detector bilan tekshiring (45-dars): runtime har doim ham ushlamaydi.
 
 ## Xulosa
 
