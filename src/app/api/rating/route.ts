@@ -1,8 +1,10 @@
+import { after } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { getCourse, publishedNumbers } from "@/lib/content";
 import { COMMENT_MAX, RATE_LIMIT_PER_HOUR, RATING_TAGS } from "@/lib/rating";
 import { fail, ipHash, overHourlyLimit } from "@/lib/request";
+import { syncRating } from "@/lib/feedback-issues";
 
 const body = z.object({
   course: z.string(),
@@ -35,6 +37,8 @@ export async function POST(request: Request) {
     on conflict (course, lesson, device_id) do update
       set stars = excluded.stars, tags = excluded.tags, comment = excluded.comment,
           ip_hash = excluded.ip_hash, updated_at = now()`;
+
+  after(() => syncRating(sql, course, lesson, deviceId));
 
   return Response.json({ ok: true });
 }
