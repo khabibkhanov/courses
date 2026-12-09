@@ -25,7 +25,7 @@ type Mode = "run" | "test";
 const now = () => performance.now();
 type TestOutput = Extract<Output, { kind: "test" }>;
 
-const NOTE_SHORT: Partial<Record<RunLang, string>> = { c: "32-bit", go: "go.dev'da ishlaydi" };
+const NOTE_SHORT: Partial<Record<RunLang, string>> = { c: "32-bit", go: "go.dev'da ishlaydi", rust: "play.rust-lang.org'da ishlaydi" };
 
 /** Darsdagi tahrirlanadigan va ishga tushiriladigan kod bloki; testlar bo'lsa - mashq. */
 export function Playground({ lang, code: initial, tests, stdin, args, files, course, n, index }: Props) {
