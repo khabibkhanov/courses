@@ -146,7 +146,7 @@ Backend dasturchi "login" deganda odatda bitta narsani tushunadi: email va parol
 
 Ikkinchi og'riq: terminlar aralashadi. "Login qilindi" degan gap uchta turli savolga javob beradi, ular alohida kodda hal qilinishi kerak. Kim bu? Qanchalik ishonchli isbotladi? Unga bu amalga ruxsat bormi? Birinchi ikkitasi authentication, uchinchisi authorization (63-dars). Jamoa ularni aralashtirsa, "foydalanuvchi kirgan, demak bu eksportni qila oladi" kabi xatolar paydo bo'ladi.
 
-Uchinchi og'riq: "MFA qo'ydik" deb yozish osonligi. Parol va maxfiy savol MFA emas. SMS kodi ikkinchi faktor bo'la oladi, lekin NIST PSTN orqali out-of-band yetkazishni cheklangan (restricted) authenticator deb ataydi: uni qabul qilgan tashkilot xavfni baholab, ongli ravishda qabul qilishi kerak. Passkey ham MFA, ammo mexanizmi butunlay boshqa. Bu modulning birinchi darsida biz authentication'ni qanday o'ylash kerakligini beramiz: faktor toifalari, ishonch darajalari va sessiya haqidagi asosiy qoidalar. Keyingi darslar (42-50) shu modelni bo'laklab chuqurlashtiradi.
+Uchinchi og'riq: "MFA qo'ydik" deb yozish osonligi. Parol va maxfiy savol MFA emas. SMS kodi ikkinchi faktor bo'la oladi, lekin NIST PSTN orqali out-of-band yetkazishni cheklangan (restricted) authenticator deb ataydi: uni qabul qilgan tashkilot xavfni baholab, ongli ravishda qabul qilishi kerak. Passkey ham MFA, ammo mexanizmi butunlay boshqa. Bu modulning birinchi darsida biz authentication'ni qanday o'ylash kerakligini beramiz: faktor toifalari, ishonch darajalari va sessiya haqidagi asosiy qoidalar. Keyingi darslar (54-62) shu modelni bo'laklab chuqurlashtiradi.
 
 ## Asosiy g'oya
 

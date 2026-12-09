@@ -155,7 +155,7 @@ task:
 
 ## Muammo
 
-Simmetrik kriptografiyada ikki tomon bitta kalitni bilishi kerak (62-63 darslar). Kalitni qanday yetkazish masalasi darhol paydo bo'ladi: ochiq kanal orqali yuborsangiz, hujumchi ushlaydi; yashirin kanal bo'lsa, shifrlashga hojat qolmasdi. Va ikkinchi muammo: HMAC bilan imzolangan xabarni tekshira oladigan har kim uni yarata ham oladi, shuning uchun "bu xabarni aynan shu tomon yozgan" deb ayta olmaysiz.
+Simmetrik kriptografiyada ikki tomon bitta kalitni bilishi kerak (45-dars). Kalitni qanday yetkazish masalasi darhol paydo bo'ladi: ochiq kanal orqali yuborsangiz, hujumchi ushlaydi; yashirin kanal bo'lsa, shifrlashga hojat qolmasdi. Va ikkinchi muammo: HMAC bilan imzolangan xabarni tekshira oladigan har kim uni yarata ham oladi, shuning uchun "bu xabarni aynan shu tomon yozgan" deb ayta olmaysiz.
 
 Avtopark platformasida bu har kuni uchraydi. Telematika qurilmasi serverga ulanadi va hech qachon uchrashmagan tomonlar umumiy kalit kelishishi kerak. Qurilmaga yangi firmware yoki konfiguratsiya yuboriladi va qurilma uning haqiqatan ishlab chiqaruvchidan kelganini tekshirishi kerak, lekin qurilmada ishlab chiqaruvchining imzo kalitini saqlash mumkin emas (qurilmani qo'lga kiritgan hujumchi uni olardi). Mijozning API serveri ichki servisga so'rovni "men yuboryapman" deb isbotlashi kerak, va bu isbot keyinroq auditda ham tekshirilishi mumkin bo'lishi kerak.
 

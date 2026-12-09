@@ -374,7 +374,7 @@ function safeRedirect(next: unknown, fallback = "/kabinet"): string {
 export class AuthController {
   @Post("login")
   async login(@Body() body: { login: string; parol: string }, @Query("next") next: unknown, @Res() reply: FastifyReply) {
-    // ... autentifikatsiya (41-50 darslar)
+    // ... autentifikatsiya (53-62-darslar)
     return reply.redirect(safeRedirect(next), 302);
   }
 }

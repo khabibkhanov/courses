@@ -213,6 +213,12 @@ cwe-top25:
   year: 2025
   kind: web
   url: https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html
+cwe-611:
+  title: "CWE-611: Improper Restriction of XML External Entity Reference"
+  author: "MITRE"
+  year: 2026
+  kind: web
+  url: https://cwe.mitre.org/data/definitions/611.html
 cwe-about:
   title: "About CWE (Common Weakness Enumeration)"
   author: "MITRE"
@@ -993,6 +999,12 @@ cs-deser:
   year: 2026
   kind: web
   url: https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html
+cs-xxe:
+  title: "XML External Entity Prevention Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html
 cs-proto:
   title: "Prototype Pollution Prevention Cheat Sheet"
   author: "OWASP Foundation"

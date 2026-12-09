@@ -383,7 +383,7 @@ Yopilmagani: XSS'ning o'zi (hujumchi sahifadan so'rov yubora oladi), `SameSite` 
 
 ## Qachon qo'llamaslik kerak
 
-- `__Host-` prefiksi bir nechta subdomen o'rtasida bitta sessiyani ulashadigan arxitekturaga to'g'ri kelmaydi (`app.` va `admin.` bitta cookie'ni ishlatsa). Ularni alohida host-only cookie'larga ajrating yoki markaziy auth domenidan token almashinuvini ishlating (48-49 darslar). Domain'li cookie bilan davom etsangiz, barcha subdomenlar ishonchli doiraga kiradi va hisobga olinishi kerak.
+- `__Host-` prefiksi bir nechta subdomen o'rtasida bitta sessiyani ulashadigan arxitekturaga to'g'ri kelmaydi (`app.` va `admin.` bitta cookie'ni ishlatsa). Ularni alohida host-only cookie'larga ajrating yoki markaziy auth domenidan token almashinuvini ishlating (60-61-darslar). Domain'li cookie bilan davom etsangiz, barcha subdomenlar ishonchli doiraga kiradi va hisobga olinishi kerak.
 - `SameSite=Strict` foydalanuvchi tajribasini yomonlashtirishi mumkin: tashqi havola (email, messenger) orqali ochilgan sahifa foydalanuvchini tizimga kirmagandek ko'rsatadi. Ko'p ilova uchun `Lax` yaxshi kelishuv; `Strict` ni sezgir amallar (moliyaviy sozlamalar) uchun alohida cookie'da ishlating.
 - `SameSite=None` kerak bo'lgan holatlar mavjud (uchinchi tomon iframe, widget, cross-site SSO). Bunda CSRF himoyasi faqat cookie'ga tayanolmaydi: token yoki Fetch Metadata kerak (17, 38-darslar).
 - Mobil ilova yoki server-server integratsiyasida cookie o'rniga `Authorization` header ishlatiladi; cookie atributlari u yerda ma'noga ega emas.

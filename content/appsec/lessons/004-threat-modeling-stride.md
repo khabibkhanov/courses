@@ -109,7 +109,7 @@ task:
     - Tenant identifikatori faqat server tasdiqlagan manbadan (session) olinadi. Mijoz yuborgan qiymat bu yerda "da'vo": u faqat session bilan mos kelishi tekshiriladi.
     - Mos kelmaydigan da'vo 403 beradi, jimgina e'tiborsiz qoldirilmaydi: bunday so'rov hujum yoki xato belgisi va uni kuzatish foydali (81-dars).
     - Session bo'lmasa 401: ishonchsiz manbadan tenant olish yo'li butunlay yopiladi.
-    - Bu faqat shu funksiyadagi spoofing'ni yopadi. Sessiya o'zi qanday tasdiqlanishi (41-46 darslar) va ma'lumot qatlamidagi izolyatsiya (55-56 darslar) alohida nazoratlar.
+    - Bu faqat shu funksiyadagi spoofing'ni yopadi. Sessiya o'zi qanday tasdiqlanishi (53-58-darslar) va ma'lumot qatlamidagi izolyatsiya (67-68-darslar) alohida nazoratlar.
   checklist:
     - "Tenant faqat session'dan olinadi"
     - "Body yoki header'dagi boshqa tenant 403 beradi"

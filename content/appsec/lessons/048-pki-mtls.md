@@ -45,7 +45,7 @@ quiz:
       - "Faqat TLS versiyasini oshirish"
       - "Sertifikatni brauzerga o'rnatish"
     answer: 0
-    explain: "mTLS 'bu qaysi servis' savoliga javob beradi, 'unga nima mumkin' savoliga emas. Ishonchli zanjirdan chiqqan har qanday servis sertifikati hamma endpoint'ga kira olmasligi kerak (51-58 darslar)."
+    explain: "mTLS 'bu qaysi servis' savoliga javob beradi, 'unga nima mumkin' savoliga emas. Ishonchli zanjirdan chiqqan har qanday servis sertifikati hamma endpoint'ga kira olmasligi kerak (63-70-darslar)."
   - q: "Servis sertifikati muddati tugagani uchun yangilandi, lekin yangi sertifikat eski kalit juftligi bilan chiqarildi. Qaysi xulosa to'g'ri?"
     options:
       - "Kalit endi yangi, eski kalit yo'qoldi"
@@ -398,7 +398,7 @@ Nimani yopmaydi. Birinchidan, bu model: real X.509 kengaytmalari (name constrain
 
 ## Qachon qo'llamaslik kerak
 
-mTLS hamma holatga mos emas. Brauzer mijozlari uchun mijoz sertifikatlarini tarqatish va boshqarish og'ir; oxirgi foydalanuvchi autentifikatsiyasi uchun parol, passkey va sessiya (41-50 darslar) odatda mos. mTLS asosan servislar, qurilmalar va B2B integratsiyalar orasida. Kichik jamoa uchun ichki CA ishlatish o'zi risk: CA kaliti bitta nuqta, rotatsiya, bekor qilish va monitoring kerak. Agar sizda yetuk platforma xizmati (service mesh, cloud CA, secrets manager) bo'lmasa, mTLS ni o'zingiz qo'lda yig'ish xatolarga olib keladi.
+mTLS hamma holatga mos emas. Brauzer mijozlari uchun mijoz sertifikatlarini tarqatish va boshqarish og'ir; oxirgi foydalanuvchi autentifikatsiyasi uchun parol, passkey va sessiya (53-62-darslar) odatda mos. mTLS asosan servislar, qurilmalar va B2B integratsiyalar orasida. Kichik jamoa uchun ichki CA ishlatish o'zi risk: CA kaliti bitta nuqta, rotatsiya, bekor qilish va monitoring kerak. Agar sizda yetuk platforma xizmati (service mesh, cloud CA, secrets manager) bo'lmasa, mTLS ni o'zingiz qo'lda yig'ish xatolarga olib keladi.
 
 Shuningdek, sertifikatni ishonch ro'yxatiga "tezroq ishlashi uchun" qo'shib qo'yish (hamma ichki servislarga o'z CA'ngizni ishontirish) ham risk: bu CA bo'yicha berilgan har qanday sertifikatga ishonchni anglatadi. Self-signed sertifikat muammosi tekshiruvni o'chirish bilan emas, o'sha sertifikat yoki CA'ni aniq ishonchli ro'yxatga qo'shish bilan hal qilinadi. Va mTLS autentifikatsiyadan boshqa narsani hal qilmasligini unutmang: ruxsatlar alohida.
 

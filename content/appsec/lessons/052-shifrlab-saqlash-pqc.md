@@ -174,7 +174,7 @@ Shifrlash saqlash qatlamida ham, tarmoqda ham ko'pincha "yoqib qo'yilgan" holda 
 
 Cryptographic Storage cheat sheet bu haqda ochiq aytadi: RSA va ECC asosidagi public-key kriptografiya (Curve25519 ham) post-quantum xavfsiz emas. Kelajakdagi kriptografik jihatdan ahamiyatli quantum kompyuter ularni buzishi mumkin, bu uzoq muddat maxfiy qolishi kerak bo'lgan ma'lumot uchun muhim. OWASP A04 ham shuni takrorlaydi: PQC'ga hozirdan tayyorlaning, shunda yuqori xavfli tizimlar ENISA yo'l xaritasiga havola qilingan holda 2030 oxiridan kech bo'lmay xavfsiz bo'ladi. ASVS 5.0.0 esa 11.1.4 (Level 3) bandida inventar va yangi standartlarga, shu jumladan post-quantum'ga o'tish rejasini talab qiladi.
 
-Bu dars 61-69 darslaridagi bilimlarni bitta oqimga bog'laydi: nimani qayerda shifrlash, formatni qanday o'zgartirishga tayyor qilish va post-quantum migratsiyasini qanday boshlash. Yangi algoritmlarning matematikasi dars doirasida emas: maqsad ularni xavfsiz qabul qilish uchun injenerlik tayyorgarligi.
+Bu dars 43-51-darslardagi bilimlarni bitta oqimga bog'laydi: nimani qayerda shifrlash, formatni qanday o'zgartirishga tayyor qilish va post-quantum migratsiyasini qanday boshlash. Yangi algoritmlarning matematikasi dars doirasida emas: maqsad ularni xavfsiz qabul qilish uchun injenerlik tayyorgarligi.
 
 ## Asosiy g'oya
 

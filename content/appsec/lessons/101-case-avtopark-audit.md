@@ -134,7 +134,7 @@ task:
 
 ## Muammo
 
-Kursning oldingi 98 darsida biz xavfsizlikni bo'laklarga ajratib o'rgandik: injection, authorization, kriptografiya, supply chain. Haqiqiy ish esa bo'laklarda emas, butun tizimda boshlanadi. Audit buyurtma qilgan menejer "xavfsizmi?" deb so'raydi. Javob "ha" yoki "yo'q" emas, balki qamrov, metodika, topilmalar va ularning ustuvorligi. Ko'p jamoalarda audit xususiy rasm: skaner ishga tushiriladi, 80 betlik PDF chiqadi, hech kim uni o'qimaydi, topilmalarning yarmi "false positive", yarmi esa qaysi biri birinchi tuzatilishi noma'lum.
+Kursning oldingi 100 darsida biz xavfsizlikni bo'laklarga ajratib o'rgandik: injection, kriptografiya, authentication va authorization, supply chain. Haqiqiy ish esa bo'laklarda emas, butun tizimda boshlanadi. Audit buyurtma qilgan menejer "xavfsizmi?" deb so'raydi. Javob "ha" yoki "yo'q" emas, balki qamrov, metodika, topilmalar va ularning ustuvorligi. Ko'p jamoalarda audit xususiy rasm: skaner ishga tushiriladi, 80 betlik PDF chiqadi, hech kim uni o'qimaydi, topilmalarning yarmi "false positive", yarmi esa qaysi biri birinchi tuzatilishi noma'lum.
 
 Bu dars to'liq auditning bitta ishlangan misolini beradi, kursda ishlatilgan neytral avtopark platformasi uchun. Hamma topilmalar o'quv modelida, real hodisa yoki real tizim emas; maqsad metodikani ko'rsatish: qamrovni belgilash, tekshirish, topilmalarni yozish, ustuvorlash, tuzatish va qayta tekshirish.
 

@@ -83,3 +83,18 @@
   uz: "Faqat oldindan ma'lum to'g'ri shakllarni qabul qilish; boshqa hamma narsa rad etiladi."
   course: appsec
   lesson: 32
+- term: XXE
+  aliases: ["XML External Entity"]
+  uz: "XML parser ishonchsiz hujjatdagi tashqi entity'ni hal qilib, server faylini o'qishi yoki ichki manzilga so'rov yuborishi."
+  course: appsec
+  lesson: 31
+- term: DTD
+  aliases: ["Document Type Definition"]
+  uz: "XML hujjatning DOCTYPE qismida e'lon qilinadigan tur ta'rifi; entity'lar ham shu yerda belgilanadi."
+  course: appsec
+  lesson: 31
+- term: billion laughs
+  aliases: []
+  uz: "Ichma-ich entity'lar orqali kichik XML hujjatning katta matnga kengayishi; tashqi resursiz xotira va CPU'ni tugatadi."
+  course: appsec
+  lesson: 31

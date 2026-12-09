@@ -122,9 +122,14 @@
   aliases: []
   uz: "Hujumchi zararli javobni umumiy cache'ga joylab, boshqa foydalanuvchilarga yetkazishi, odatda cache kalitiga kirmaydigan kiritma orqali."
   course: appsec
-  lesson: 20
+  lesson: 21
 - term: unkeyed
   aliases: []
   uz: "Javobga ta'sir qiladi, lekin cache kalitiga kirmaydigan kiritma (masalan, X-Forwarded-Host)."
   course: appsec
-  lesson: 20
+  lesson: 21
+- term: cache deception
+  aliases: ["web cache deception"]
+  uz: "Shaxsiy javob kesh uchun statik ko'rinadigan yo'l ostida saqlanib qoladi va hujumchi uni keyin cookie'siz o'qiydi."
+  course: appsec
+  lesson: 21

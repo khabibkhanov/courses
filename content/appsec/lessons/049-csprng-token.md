@@ -335,7 +335,7 @@ Nimani yopmaydi. Birinchidan, tokenni foydalanuvchiga yetkazish kanali (email) x
 
 CSPRNG har joyda kerak emas. Sahifadagi ro'yxatni aralashtirish, A/B test uchun tasodifiy tanlov, simulyatsiya yoki testlar uchun takrorlanadigan ketma-ketlik kerak bo'lsa, oddiy PRNG (va tasodifiy emas, ataylab deterministik seed) mos: Cryptographic Storage cheat sheet ham oddiy PRNG'ni xavfsizlikka aloqasi yo'q joyda ishlatishga ruxsat beradi. Ko'p hajmli xavfsizlikka aloqasiz tasodifiylik uchun CSPRNG keraksiz yuk bo'lishi mumkin. Teskarisi xavfli: testni takrorlanadigan qilish uchun ishlab chiqarish kodida seed'ni qat'iy qilib qo'ymang. Test uchun generatorni parametr qilib uzating (yuqoridagi mashq `nextByte` manbasini shunday qabul qiladi).
 
-Shuningdek, tasodifiy token har doim to'g'ri tanlov emas. Bir martalik havola o'rniga imzolangan va muddatli token (HMAC, 44-dars) bazani talab qilmaydi, lekin bekor qilish qiyin; bazadagi tasodifiy token esa bekor qilish va bir martalik ishlatishni osonlashtiradi, lekin holat saqlaydi. Tanlov arxitektura qarori (46-47 darslar).
+Shuningdek, tasodifiy token har doim to'g'ri tanlov emas. Bir martalik havola o'rniga imzolangan va muddatli token (HMAC, 44-dars) bazani talab qilmaydi, lekin bekor qilish qiyin; bazadagi tasodifiy token esa bekor qilish va bir martalik ishlatishni osonlashtiradi, lekin holat saqlaydi. Tanlov arxitektura qarori (58-59-darslar).
 
 ## Stack'da: Node.js, Next.js, PostgreSQL, Redis
 

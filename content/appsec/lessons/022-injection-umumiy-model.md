@@ -138,7 +138,7 @@ Injection zaifligi har safar bir xil shaklda yoziladi: dasturchi matn yig'adi, b
 
 Ikkinchi og'riq: injection'ga qarshi eng ommabop "tuzatishlar" belgilarni ushlashga asoslangan. Apostrofni olib tashlash, `--` ni qidirish, `<script>` so'zini bloklash. Bunday filtr bugungi payload'ni to'sadi, ertangi variantni o'tkazadi, zararsiz foydalanuvchini esa buzadi (`O'Brien` ismi ro'yxatdan o'tmaydi). Filtr yozish juda oson va tekshirish qiyin, shuning uchun u xavfsizlik hissini beradi, xavfsizlikni emas.
 
-OWASP Top 10:2025 da bu oila A05 Injection nomi ostida; kategoriyaga 37 ta CWE kiritilgan va u injection'ni interpreter'ga yuborilgan ishonchsiz kiritishning bir qismi buyruq sifatida bajarilishi deb ta'riflaydi. Bu modulning (22-32-darslar) vazifasi har bir interpreter uchun mexanizmni ko'rsatish va har joyda bir xil savolga javob berish: ma'lumot qayerda kodga aylanadi va qaysi chegarada ularni ajratish mumkin. Bu dars umumiy modelni beradi, keyingi darslar uni SQL (22-23), NoSQL va Redis (24), shell (25), fayl yo'llari (26), SSRF (27), template (28), deserialization (29) va regex/validatsiya (30) ga qo'llaydi. Shuni ham aytib o'tish kerak: path traversal va SSRF klassik "interpreter" emas, lekin ularda ham xuddi shu g'oya bor: kiritilgan qiymat tizimning boshqa qismi tushunadigan ko'rsatmaga aylanadi.
+OWASP Top 10:2025 da bu oila A05 Injection nomi ostida; kategoriyaga 37 ta CWE kiritilgan va u injection'ni interpreter'ga yuborilgan ishonchsiz kiritishning bir qismi buyruq sifatida bajarilishi deb ta'riflaydi. Bu modulning (22-32-darslar) vazifasi har bir interpreter uchun mexanizmni ko'rsatish va har joyda bir xil savolga javob berish: ma'lumot qayerda kodga aylanadi va qaysi chegarada ularni ajratish mumkin. Bu dars umumiy modelni beradi, keyingi darslar uni SQL (23-24), NoSQL va Redis (25), shell (26), fayl yo'llari (27), SSRF (28), template (29), deserialization (30), XXE (31) va regex/validatsiya (32) ga qo'llaydi. Shuni ham aytib o'tish kerak: path traversal va SSRF klassik "interpreter" emas, lekin ularda ham xuddi shu g'oya bor: kiritilgan qiymat tizimning boshqa qismi tushunadigan ko'rsatmaga aylanadi.
 
 ## Asosiy g'oya
 
@@ -173,15 +173,15 @@ OWASP A05 sahifasi shunday yozadi: ijobiy (allow-list) server tomonidagi validat
 
 | Interpreter | Boshqaruv belgilari | Dars |
 |---|---|---|
-| SQL | `'`, `--`, `;`, kalit so'zlar | 22-23 |
-| MongoDB operatorlari, Redis protokoli | `$ne`, CRLF | 24 |
-| OS shell | `;`, `\|`, `` ` ``, `$()` | 25 |
-| Fayl tizimi yo'li | `../` | 26 |
-| URL / HTTP so'rov | sxema, host | 27 |
-| Template engine | `{{ }}`, `${ }` | 28 |
-| Serializer / deserializer | tur va prototip maydonlari | 29 |
-| Regex dvigateli | backtracking | 30 |
-| HTML / JS / URL | `<`, `"`, `javascript:` | 31-34 |
+| SQL | `'`, `--`, `;`, kalit so'zlar | 23-24 |
+| MongoDB operatorlari, Redis protokoli | `$ne`, CRLF | 25 |
+| OS shell | `;`, `\|`, `` ` ``, `$()` | 26 |
+| Fayl tizimi yo'li | `../` | 27 |
+| URL / HTTP so'rov | sxema, host | 28 |
+| Template engine | `{{ }}`, `${ }` | 29 |
+| Serializer / deserializer | tur va prototip maydonlari | 30 |
+| Regex dvigateli | backtracking | 32 |
+| HTML / JS / URL | `<`, `"`, `javascript:` | 33-36 |
 
 Jadvaldagi har qator uchun savol bir xil: qiymat boshqaruv belgilarini olib kira oladimi va interpreter ularni qanday o'qiydi. Yangi texnologiya uchrasa, shu ikki savol bilan boshlang.
 

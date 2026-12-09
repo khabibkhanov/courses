@@ -1,22 +1,20 @@
 ---
 n: 20
-slug: smuggling-cache-proxy
-title: "Request smuggling, cache poisoning va proxy zanjiri"
-summary: "Frontend proxy va backend so'rov chegarasini turlicha topganda yuzaga keladigan request smuggling (CL.TE, TE.CL), unkeyed input orqali cache poisoning, Vary va Cache-Control: private, hamda qat'iy parser bilan himoya."
+slug: request-smuggling
+title: "Request smuggling va proxy zanjiri"
+summary: "Frontend proxy va backend so'rov chegarasini turlicha topganda yuzaga keladigan request smuggling (CL.TE, TE.CL, HTTP/2 downgrade), proxy zanjirida desinxronizatsiya va qat'iy parser bilan himoya."
 duration: 45
 sources:
   - id: rfc9112
     note: "HTTP/1.1: 5.1 (nom va ikki nuqta orasidagi bo'shliq: 400), 6.1 (CL va TE birga: server rad etishi mumkin, har holda ulanishni yopishi shart), 6.3 (chunked bilan tugamaydigan TE)"
   - id: rfc9110
-    note: "HTTP Semantics: header maydonlari va Vary semantikasi (kesh qoidalari RFC 9111 da, bu darsda MDN orqali)"
-  - id: mdn-http-caching
-    note: "MDN HTTP caching: private va shared kesh, Cache-Control: private, Vary va uning narxi (User-Agent), heuristik keshlash, no-store'ning kamchiliklari"
+    note: "HTTP Semantics: header maydonlari (Content-Length, Transfer-Encoding) va ularning ma'nosi; kesh qoidalari bu darsda yo'q (21-dars)"
+  - id: wstg
+    note: "WSTG-INJT-16 HTTP Request Smuggling: frontend va backend parser nomuvofiqligi, CL.TE va TE.CL variantlari, HTTP/2 downgrade vektorlari"
   - id: node-cli
     note: "Node.js --insecure-http-parser: yoqilsa parser CL va TE birga kelgan xabarni, noto'g'ri header qiymatlarini va chunked'dan keyingi qo'shimcha kodlashlarni qabul qiladi"
   - id: t10-a02
     note: "A02:2025 Security Misconfiguration: qatlamlararo noto'g'ri sozlama sinfi"
-  - id: wstg
-    note: "WSTG-INJT-16 HTTP Request Smuggling: frontend va backend parser nomuvofiqligi, CL.TE va TE.CL variantlari, HTTP/2 downgrade vektorlari"
 quiz:
   - q: "Frontend proxy so'rov chegarasini Content-Length bo'yicha, backend esa Transfer-Encoding: chunked bo'yicha aniqlaydi. So'rovda ikkala header ham bor. WSTG bu holatni qanday ataydi?"
     options:
@@ -42,22 +40,22 @@ quiz:
       - "Backend'da keep-alive'ni yoqish"
     answer: 0
     explain: "Asosiy tuzatish: noaniq xabarni rad etish va chegarani ikkala tomon bir xil talqin qilishiga erishish. WAF qoidasi bitta payload shaklini ushlaydi, parser farqini yo'q qilmaydi; keep-alive esa aksincha, ulanishni qayta ishlatib oqibatni og'irlashtiradi."
-  - q: "Cache kaliti metod + yo'l. Ilova havolani `X-Forwarded-Host` dan quradi, header cache kalitiga kirmaydi (unkeyed). Hujumchi bitta so'rov yuboradi. Natija?"
+  - q: "Mijoz proxy'ga HTTP/2 da so'rov yubordi va unda `transfer-encoding: chunked` header'i bor. Proxy backend'ga HTTP/1.1 bilan uzatadi. Nima to'g'ri?"
     options:
-      - "Cache hujumchi so'rovi uchun saqlaydi, boshqa foydalanuvchilarga ta'sir qilmaydi"
-      - "Cache so'rovni rad etadi"
-      - "Hujumchining qiymati bilan yaratilgan javob cache'ga tushadi va keyingi foydalanuvchilarga beriladi"
-      - "Brauzer javobni bloklaydi"
-    answer: 2
-    explain: "Unkeyed input javobni o'zgartiradi, lekin kalitni emas. Shuning uchun poisoned javob umumiy kalit ostida saqlanadi va barcha foydalanuvchilarga beriladi. Tuzatish: javob unkeyed ma'lumotga bog'liq bo'lmasin."
-  - q: "Foydalanuvchiga xos sahifani (profil) umumiy CDN keshlamasligi uchun MDN nima tavsiya qiladi?"
+      - "Proxy header'ni o'zgartirmay uzatadi, chunki backend HTTP/1.1 ni tushunadi"
+      - "Header'ni kichik harfga o'tkazib uzatadi"
+      - "HTTP/2 da bu header muammo emas, chunki ikkala protokol bir xil"
+      - "Proxy uni uzatmasligi (olib tashlashi yoki so'rovni rad etishi) kerak: HTTP/2 bu header'ni taqiqlaydi, uzatilsa backend uni haqiqiy chegara deb o'qiydi"
+    answer: 3
+    explain: "MDN: HTTP/2 Transfer-Encoding'ni taqiqlaydi. Downgrade paytida tashqaridan kelgan qiymatni o'tkazib yuborish backend'ga proxy ko'rmagan chegara belgisini beradi; xavf aynan tarjima mantig'i RFC kutganidan chetga chiqqanda paydo bo'ladi."
+  - q: "Smuggling'dan keyin backend ulanishda ketma-ket 3 so'rov ko'rdi, proxy esa 2 ta yubordi deb hisoblaydi. Proxy javoblarni navbat bo'yicha mijozlarga juftlaydi. Nima bo'ladi?"
     options:
-      - "Vary: Cookie"
-      - "Cache-Control: private"
-      - "Vary: User-Agent"
-      - "Cache-Control: public"
+      - "Hammasi to'g'ri: har kim o'z javobini oladi"
+      - "Ikkinchi mijoz birinchi navbatdagi emas, smuggled so'rovning javobini oladi: javoblar siljiydi (desinxronizatsiya)"
+      - "Proxy ortiqcha javobni darhol yopadi va hech kim zarar ko'rmaydi"
+      - "Faqat hujumchi o'z javobini ololmaydi"
     answer: 1
-    explain: "MDN: cookie bilan shaxsiy kontentni qayta ishlatmaslik uchun Vary'da cookie ko'rsatish o'rniga Cache-Control: private belgilang. `public` aksincha, umumiy keshlashga ruxsat beradi. Vary: User-Agent katta xilma-xillik tufayli kesh samaradorligini yo'qotadi."
+    explain: "Javoblar so'rovlar tartibida qaytadi. Proxy bilmagan ortiqcha so'rov navbatni bir pozitsiyaga siljitadi, shu sababli keyingi foydalanuvchi boshqa so'rovning javobini oladi. Ulanish qayta ishlatilgani uchun zarar hujumchidan boshqalarga o'tadi."
   - q: "`Transfer-Encoding : chunked` (ikki nuqtadan oldin bo'shliq) header'i keldi. RFC 9112 bo'yicha server nima qilishi kerak?"
     options:
       - "Bo'shliqni olib tashlab, header'ni qabul qilish"
@@ -136,11 +134,11 @@ task:
 
 ## Muammo
 
-Zamonaviy ilova oldida kamida bir-ikkita HTTP komponenti turadi: CDN, yuklama balanseri, reverse proxy, API gateway. Ularning har biri so'rovni baytlardan o'qiydi, qayerda bir so'rov tugab, keyingisi boshlanishini hal qiladi, va keyingi komponentga yuboradi. 11-darsda ko'rdik: ikki komponent bir xabarni turlicha o'qisa (parser differential), birinchisi tekshirgan narsa ikkinchisi bajargan narsadan farq qiladi. Bu darsda shu nomuvofiqlikning ikkita eng og'ir ko'rinishi: request smuggling va cache poisoning.
+Zamonaviy ilova oldida kamida bir-ikkita HTTP komponenti turadi: CDN, yuklama balanseri, reverse proxy, API gateway. Ularning har biri so'rovni baytlardan o'qiydi, qayerda bir so'rov tugab, keyingisi boshlanishini hal qiladi, va keyingi komponentga yuboradi. 11-darsda ko'rdik: ikki komponent bir xabarni turlicha o'qisa (parser differential), birinchisi tekshirgan narsa ikkinchisi bajargan narsadan farq qiladi. Bu darsda shu nomuvofiqlikning eng og'ir ko'rinishlaridan biri: request smuggling. Ikkinchisi, cache poisoning va cache deception, keyingi darsda (21-dars).
 
 Request smuggling'da frontend (proxy) va backend so'rov qayerda tugashini turlicha aniqlaydi. Natijada hujumchi bitta ko'ringan so'rov ichiga ikkinchisini "yashirib" yuboradi: proxy uni body deb ko'radi, backend esa alohida so'rov deb qabul qiladi. Proxy darajasidagi nazoratlar (ACL, autentifikatsiya, WAF, rate limit) smuggled so'rovga qo'llanmaydi. OWASP WSTG (WSTG-INJT-16) bu sinfni shunday ta'riflaydi: frontend va backend komponentlarning HTTP so'rovni o'qishdagi nomuvofiqliklaridan kelib chiqadigan zaifliklar; ular doimiy desinxronizatsiya, cache poisoning, credential hijacking va access control bypass'ga olib kelishi mumkin.
 
-Cache poisoning'da ildiz boshqacha, lekin g'oya o'xshash: cache va ilova "bu so'rov qaysi javobga mos" degan savolga turlicha javob beradi. Cache kalitga kirmaydigan (unkeyed) kiritma ilovaning javobini o'zgartirsa, hujumchi zararli javobni umumiy kalit ostida cache'ga joylab, boshqa foydalanuvchilarga yetkazadi. Ikkala holatda ham ilovaning o'z kodi "to'g'ri", muammo komponentlar orasidagi kelishuvda: OWASP Top 10:2025 da bu A02 Security Misconfiguration sinfi.
+Ilovaning o'z kodi bu yerda "to'g'ri" bo'lishi mumkin: muammo komponentlar orasidagi kelishuvda. Avtopark monitoring platformasida odatiy zanjir: CDN, yuklama balanseri, API gateway, NestJS servis. Bu to'rt bo'g'in o'rtasida uchta chegara bor, va har birida ikki parser bir xabarga bir xil ma'no berishi kerak. OWASP Top 10:2025 da bu A02 Security Misconfiguration sinfi: qatlamlararo noto'g'ri sozlama.
 
 Dars hujum usullarini real tizimlarga qarshi qo'llash uchun emas; mexanizmni o'quv modelida, ikkita oddiy parser bilan ko'rsatadi, va asosiy fokus himoyada.
 
@@ -228,63 +226,37 @@ backend /admin ni oldimi: true
 
 Frontend bitta so'rov ko'rdi va `/admin` ACL'idan o'tkazdi; backend ikkita so'rov oldi, ikkinchisi ACL'dan o'tmagan `/admin/export`.
 
-## Chuqurroq: cache poisoning va proxy zanjiri
+## Chuqurroq: proxy zanjiri va desinxronizatsiya
 
-### Cache kaliti
+### Zanjirda har bo'g'in o'z parseri
 
-Umumiy (shared) cache javobni "kalit" bo'yicha saqlaydi; odatda kalit metod va URL (host va yo'l) dan iborat. Javob so'rovdagi boshqa header'ga bog'liq bo'lsa, server `Vary` bilan bu header'ni kalitga qo'shishni buyuradi (MDN HTTP caching: `Vary: Accept-Language` misolida, til bo'yicha alohida nusxa saqlanadi). Muammo: javobga ta'sir qiladi, lekin kalitga kirmaydi, ya'ni **unkeyed** kiritma. Tipik misol: ilova havolani `X-Forwarded-Host` dan quradi (11-dars xatosi). Quyidagi blok shuni ko'rsatadi.
+Zanjirda n ta HTTP komponenti bo'lsa, n-1 ta chegara bor va har chegarada xabar qayta o'qiladi va ko'pincha qayta yoziladi. Har bir bo'g'in turli dasturda yozilgan bo'lishi mumkin (CDN, nginx yoki envoy, framework'ning o'z serveri), shuning uchun "bir xil RFC'ni o'qigan" degan taxmin yetarli emas. RFC 9112 6.1-bo'lim ko'rsatganidek, standartning o'zi noaniq holatda rad etishni ixtiyoriy qoldiradi, ulanishni yopishni esa majburiy qiladi; amalda bo'g'inlar bu tanlovni turlicha hal qiladi. Muhim xulosa: himoya faqat bir bo'g'inda emas, har chegarada kerak, va eng zaif bo'g'in zanjirning darajasini belgilaydi.
+
+### Ulanishni qayta ishlatish va javoblar navbati
+
+Proxy va backend o'rtasidagi TCP ulanish ko'pincha ko'p mijoz so'rovi uchun qayta ishlatiladi (connection pooling), chunki har so'rovga yangi ulanish ochish qimmat. HTTP/1.1 da javoblar so'rovlar yuborilgan tartibda qaytadi, proxy esa javoblarni shu tartib bo'yicha mijozlarga juftlaydi. Smuggled so'rov proxy hisobiga kirmagan: backend uchun u haqiqiy so'rov va unga javob tayyorlanadi, proxy esa bu javobni kutmagan. Natija: navbat bir pozitsiyaga siljiydi va keyingi foydalanuvchi boshqa so'rovning javobini oladi. WSTG buni doimiy desinxronizatsiya deb ataydi. Quyidagi o'quv modeli shuni ko'rsatadi: faqat navbat mantig'i, haqiqiy tarmoq yo'q.
 
 ```ts run
-type Req = { path: string; headers: Record<string, string> };
-const APP = "https://fleet.example";
-
-// ZAIF origin: havolani unkeyed header'dan quradi
-const originWeak = (r: Req) => {
-  const host = r.headers["x-forwarded-host"];
-  return `<script src="${host ? "https://" + host : APP}/app.js"></script>`;
-};
-// Tuzatilgan origin: bazaviy URL konfiguratsiyadan
-const originFixed = (_r: Req) => `<script src="${APP}/app.js"></script>`;
-
-// Umumiy (shared) cache: kalit faqat metod + yo'l
-class Cache {
-  store = new Map<string, string>();
-  constructor(private origin: (r: Req) => string) {}
-  handle(r: Req): string {
-    const key = `GET ${r.path}`;
-    const hit = this.store.get(key);
-    if (hit !== undefined) return `HIT  ${hit}`;
-    const body = this.origin(r);
-    this.store.set(key, body);
-    return `MISS ${body}`;
-  }
-}
-for (const [name, origin] of [["zaif", originWeak], ["tuzatilgan", originFixed]] as const) {
-  const cache = new Cache(origin);
-  console.log(`-- ${name}`);
-  console.log("hujumchi:", cache.handle({ path: "/", headers: { "x-forwarded-host": "evil.example" } }));
-  console.log("qurbon:  ", cache.handle({ path: "/", headers: {} }));
-}
+// Smuggling'dan keyin backend bir ulanishda 3 ta so'rov ko'rdi (proxy esa faqat 2 tasini yuborgan)
+const backendSaw = ["POST /api/note", "GET /admin/export", "GET /api/vehicles"];
+const backendReplies = backendSaw.map((r) => `javob: ${r}`);
+// Proxy navbati: birinchi hujumchi so'rovi, ikkinchi qurbon so'rovi
+const proxyQueue = ["hujumchi", "qurbon"];
+proxyQueue.forEach((who, i) => console.log(`${who} oldi -> ${backendReplies[i]}`));
+console.log("hech kimga juftlanmagan:", JSON.stringify(backendReplies.slice(proxyQueue.length)));
 ```
 
 ```text
--- zaif
-hujumchi: MISS <script src="https://evil.example/app.js"></script>
-qurbon:   HIT  <script src="https://evil.example/app.js"></script>
--- tuzatilgan
-hujumchi: MISS <script src="https://fleet.example/app.js"></script>
-qurbon:   HIT  <script src="https://fleet.example/app.js"></script>
+hujumchi oldi -> javob: POST /api/note
+qurbon oldi -> javob: GET /admin/export
+hech kimga juftlanmagan: ["javob: GET /api/vehicles"]
 ```
 
-Zaif variantda hujumchi bitta so'rov bilan zararli javobni cache'ga joyladi, qurbon esa `HIT` bilan uni oldi. Tuzatilgan variantda javob `X-Forwarded-Host` ga bog'liq emas, shuning uchun keshdagi javob hammaga bir xil va xavfsiz.
+Qurbon o'zi so'ramagan `/admin/export` javobini oldi, uning haqiqiy javobi esa navbatda qoldi va keyingi foydalanuvchiga tushadi. Bu model soddalashtirilgan: real desinxronizatsiya ulanishning vaqt va bufer holatiga bog'liq.
 
-### Himoya variantlari
+### Nimani kuzatish kerak
 
-1. **Javobni unkeyed kiritmaga bog'lamang.** Eng yaxshi yo'l: bazaviy URL kabi qiymatlar konfiguratsiyadan olinadi, so'rov header'idan emas.
-2. **Bog'liqlik zarur bo'lsa, uni kalitga qo'shing**: `Vary` yoki CDN'ning kalit sozlamasi bilan. MDN ogohlantiradi: `Vary: User-Agent` kabi juda xilma-xil qiymat kesh samaradorligini yo'q qiladi.
-3. **Shaxsiy kontentni umumiy cache'dan ajrating.** MDN: cookie bilan shaxsiy kontentni qayta ishlatishdan saqlanish uchun Vary'da cookie emas, `Cache-Control: private` ishlating. Autentifikatsiyalangan javoblarga `private` yoki `no-store` qo'ying.
-4. **Cache-Control ni aniq yozing.** MDN: `Cache-Control` bo'lmasa ham javob saqlanib qayta ishlatilishi mumkin (heuristik keshlash, masalan, `Last-Modified` asosida taxmin qilingan muddat), va deyarli hamma javobga `Cache-Control` ni aniq yozish kerak. `private` shaxsiy javobni faqat brauzer keshida saqlashga ruxsat beradi, shared keshda emas. Faqat cookie borligi javobni shaxsiy qilmaydi: ilova nima shaxsiy ekanini o'zi bildirishi kerak.
-5. **`no-store` ni ehtiyotkor ishlating.** U javob saqlanishini to'sadi, lekin shu URL uchun allaqachon saqlangan eski javobni o'chirmaydi. Uni hamma joyga qo'yish brauzerning back/forward cache kabi imkoniyatlarini ham yo'qotadi; MDN umumiy holda `no-cache` ni `private` bilan birga ishlatishni tavsiya qiladi.
+Smuggling urinishi odatda iz qoldiradi: backend log'ida proxy log'ida yo'q so'rovlar (proxy hech qachon `/admin/export` ni o'tkazmagan, lekin backend uni bajargan), noodatiy 400 va 501 javoblar ulushining oshishi, bir ulanishda kutilmagan 404'lar. Bu muallifning amaliy tavsiyasi, standartdan olingan qoida emas: proxy va backend log'larini umumiy request ID bilan bog'lang, shunda "faqat backend ko'rgan" so'rovni topish mumkin.
 
 ### Smuggling'dan himoya
 
@@ -292,7 +264,7 @@ Asosiy qoida 11-darsdagi bilan bir: noaniq xabarni rad eting, "tuzatib" yuborman
 
 - Frontend va backend o'rtasida bir xil, yangilangan HTTP kutubxonasi/proxy ishlating; ularni muntazam yangilang (supply chain va patch ishlari, 83-dars).
 - Noaniq xabarlarni (CL va TE birga, takrorlangan farqli CL, buzilgan header nomi, noto'g'ri TE qiymati) ikkala tomonda ham 400 bilan rad eting va ulanishni yoping.
-- Imkon bo'lsa, proxy va backend o'rtasida HTTP/2 yoki ulanishni qayta ishlatmaslik (har so'rov uchun alohida ulanish) variantidan foydalaning; WSTG ro'yxati HTTP/2 downgrade va H2C vektorlarini ham sanaydi.
+- Imkon bo'lsa, proxy va backend o'rtasida HTTP/2 yoki ulanishni qayta ishlatmaslik (har so'rov uchun alohida ulanish) variantidan foydalaning; WSTG ro'yxati HTTP/2 downgrade va H2C vektorlarini ham sanaydi. Har so'rovga alohida ulanish desinxronizatsiyani cheklaydi, lekin latency va resurs narxini oshiradi.
 - WAF qoidasi parser farqini yo'qotmaydi, u faqat ma'lum payload shakllarini ushlaydi. Himoya darajasi sifatida qo'shing, birlamchi chora sifatida emas.
 
 ## Misol: bir so'rov ichidagi ikkinchi so'rov
@@ -506,46 +478,42 @@ hujum: false 400: Content-Length va Transfer-Encoding birga: rad etildi
 
 Tuzatish nima uchun yetarli. Invariant: chegara haqida ikki talqin bo'lishi mumkin bo'lgan xabar hech bir komponentdan o'tmaydi. Ko'rsatilgan CL.TE hujumi ikkala tomonda rad etiladi, oddiy so'rov esa o'zgarishsiz o'tadi. Kerak bo'lsa ikkala komponent ulanishni ham yopadi, shuning uchun qolgan baytlar keyingi so'rov sifatida o'qilmaydi.
 
-Yopilmagani. Birinchidan, bu faqat CL va TE birga kelgan holat va modeldagi header tekshiruvlari; real parser va proxy'da HTTP/2 tarjimasi, boshqa kodlashlar va chunk kengaytmalari kabi nozik holatlar bor. Ikkinchidan, qat'iylik ikkala komponentda bo'lishi kerak; faqat backend yoki faqat frontend yetarli emas, chunki biri noaniq xabarni qabul qilib, ikkinchisiga "tuzatib" uzatishi mumkin. Uchinchidan, parser xatolari tizimdagi dasturiy ta'minot zaifliklari sifatida paydo bo'ladi: ularni yangilash orqali yopasiz.
-
 ## Qachon qo'llamaslik kerak
 
 - Hamma xabarni qat'iy rad etish eski mijoz yoki IoT qurilmalarini uzishi mumkin. Avtopark trekerlarining ba'zilari noodatiy HTTP yuboradi. Bunday qurilmalar uchun alohida endpoint va monitoring qo'ying; rad etilgan so'rovlar sonini kuzating.
 - Agar ilovangiz oldida hech qanday proxy bo'lmasa (bitta server ulanishni o'zi qabul qilsa), smuggling vektori yo'q. Lekin odatda CDN yoki balanser keyinroq qo'shiladi, va bu farazni qayta ko'rib chiqish kerak.
-- `Vary` ni ko'paytirish kesh samaradorligini tushiradi. Har header uchun Vary qo'shish o'rniga, javobni unkeyed kiritmaga bog'liq bo'lmaydigan qiling.
-- `Cache-Control: no-store` hamma narsaga qo'yish ishlaydigan, lekin ortiqcha yechim: statik fayllarni ham keshlamaslik yuklamani oshiradi. Shaxsiy va ommaviy yo'llarni ajrating.
-- Cache poisoning va smuggling tekshiruvlarini faqat o'z tizimingizda va ruxsat bilan qiling (9-dars). Real tizimlarga qarshi bu payload'larni ishlatish noqonuniy bo'lishi mumkin.
+- Qat'iy rad etish faqat o'zingiz boshqaradigan bo'g'inlarda to'liq ishlaydi. Zanjirda boshqa tashkilot CDN'i bo'lsa, uning parserini o'zgartira olmaysiz: unga ishonmasdan, o'z backend'ingizda noaniq xabarni rad eting va yangilanishlarni kuzating.
+- Har so'rovga alohida ulanish ochish (connection pooling'siz) smuggling oqibatini cheklaydi, lekin yuklama yuqori bo'lsa latency va resursni oshiradi. Uni o'lchamasdan yoqmang.
+- Smuggling tekshiruvlarini faqat o'z tizimingizda va ruxsat bilan qiling (9-dars). Real tizimlarga qarshi bu payload'larni ishlatish noqonuniy bo'lishi mumkin.
 
-## Stack'da: Node.js, Fastify va reverse proxy
+## Stack'da: Node.js va reverse proxy
 
-Node.js hujjatiga ko'ra `insecureHTTPParser` standart `false`, ya'ni qat'iy parser yoqilgan. `--insecure-http-parser` (yoki server/mijoz opsiyasi) uni bo'shatadi: parser `Transfer-Encoding` va `Content-Length` birga kelgan xabarni, noto'g'ri header qiymatlarini, `chunked` dan keyingi qo'shimcha kodlashlarni va `\r\n` o'rniga `\n` ajratgichni ham qabul qiladi. Hujjat o'zi "ishlatmaslik kerak" deydi; eski qurilmalar uchun kerak bo'lsa ham, uni faqat alohida, proxy orqasidagi izolyatsiyalangan servisda yoqing va Node.js ni yangilab turing. Ilova darajasida: `trustProxy` ni to'g'ri sozlang (11-dars), javobga `Cache-Control` va `Vary` ni aniq yozing, va bazaviy URL'ni konfiguratsiyadan oling. Quyidagi kod ishga tushirilmaydi (server kerak), sintaksis jihatidan to'g'ri TypeScript.
+Node.js hujjatiga ko'ra `insecureHTTPParser` standart `false`, ya'ni qat'iy parser yoqilgan. `--insecure-http-parser` (yoki server/mijoz opsiyasi) uni bo'shatadi: parser `Transfer-Encoding` va `Content-Length` birga kelgan xabarni, noto'g'ri header qiymatlarini, `chunked` dan keyingi qo'shimcha kodlashlarni va `\r\n` o'rniga `\n` ajratgichni ham qabul qiladi. Hujjat o'zi "ishlatmaslik kerak" deydi; eski qurilmalar uchun kerak bo'lsa ham, uni faqat alohida, proxy orqasidagi izolyatsiyalangan servisda yoqing va Node.js ni yangilab turing. Quyidagi kod ishga tushirilmaydi (server kerak), sintaksis jihatidan to'g'ri TypeScript: opsiya aniq `false` qilib yozilgan, shunda keyinchalik kimdir uni o'zgartirsa kod review'da ko'rinadi.
 
 ```ts
-import Fastify from "fastify";
+import { createServer } from "node:http";
 
-const app = Fastify({ trustProxy: "10.0.0.0/8" }); // proxy manzillari oralig'i (11-dars)
-
-// Shaxsiy javoblar umumiy cache'ga tushmasin
-app.addHook("onSend", async (req, reply) => {
-  if (req.headers.authorization || req.headers.cookie) {
-    reply.header("Cache-Control", "private, no-store");
-  }
+// Qat'iy parser (standart qiymat) aniq yozilgan: noaniq xabar parser darajasida rad etiladi
+const server = createServer({ insecureHTTPParser: false }, (req, res) => {
+  res.setHeader("Content-Type", "application/json");
+  res.end(JSON.stringify({ path: req.url }));
 });
 
-// Statik ommaviy fayl: aniq keshlash
-app.get("/assets/version.json", async (_req, reply) => {
-  reply.header("Cache-Control", "public, max-age=300");
-  return { version: "1.0.0" };
+// Parser rad etgan xabar 'clientError' hodisasi bilan keladi: 400 qaytarib, ulanishni yopamiz
+server.on("clientError", (_err, socket) => {
+  socket.end("HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n");
 });
+
+server.listen(3000);
 ```
 
-Proxy darajasida (nginx, envoy, CDN) sozlamalar mahsulotga bog'liq: HTTP/1.1 dan HTTP/2 ga tarjima qilinadigan joyni, CL/TE bilan ishlash qoidasini va cache kalitini mahsulot hujjatidan tekshiring; bu dars ularning aniq direktivalarini keltirmaydi.
+Ilova darajasida: `trustProxy` ni to'g'ri sozlang (11-dars) va proxy bilan backend orasidagi ulanishni imkon qadar HTTP/2 yoki yangilangan, bir xil kutubxona bilan qurasiz. Proxy darajasida (nginx, envoy, CDN) sozlamalar mahsulotga bog'liq: HTTP/1.1 dan HTTP/2 ga tarjima qilinadigan joyni va CL/TE bilan ishlash qoidasini mahsulot hujjatidan tekshiring; bu dars ularning aniq direktivalarini keltirmaydi. Keshlash tomoni (Cache-Control, Vary, cache kaliti) keyingi darsda.
 
 ## Xulosa
 
 - Request smuggling frontend va backend so'rov chegarasini turlicha topganda yuzaga keladi (CL.TE, TE.CL va HTTP/2 downgrade variantlari); smuggled so'rov proxy nazoratlarini aylanib o'tadi.
-- Cache poisoning'ning ildizi: javobni o'zgartiradigan, lekin cache kalitiga kirmaydigan (unkeyed) kiritma. Javobni unkeyed ma'lumotga bog'lamang.
-- Shaxsiy javoblar uchun `Cache-Control: private` (yoki `no-store`), `Vary` ni esa faqat kerakli header'larga qo'ying.
-- Smuggling'ga qarshi: noaniq xabarni ikkala komponentda rad etish, bir xil va yangilangan parser, imkon bo'lsa alohida ulanish yoki HTTP/2.
+- Zanjirda har chegarada qat'iylik kerak: bitta bo'g'indagi "yumshoq" parser butun zanjirni zaiflashtiradi.
+- Ulanish qayta ishlatilsa, javoblar navbati siljiydi (desinxronizatsiya) va zarar boshqa foydalanuvchilarga o'tadi.
+- Himoya: noaniq xabarni ikkala komponentda rad etish va ulanishni yopish, bir xil va yangilangan parser, imkon bo'lsa HTTP/2 yoki alohida ulanish.
 - WAF qoidasi parser farqini yo'q qilmaydi, faqat qo'shimcha qatlam.
 - Bu hujumlarni faqat o'z o'quv muhitingizda sinang; qat'iylik haqiqiy proxy va serverlarda yangilanish orqali ta'minlanadi.

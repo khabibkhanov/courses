@@ -116,7 +116,7 @@ task:
     - Asosiy signal `Sec-Fetch-Site`; `Mode` va `Dest` faqat cross-site navigatsiyaga istisno berishda ishlatiladi.
     - `Sec-Fetch-Site` yo'q bo'lsa `Origin` bo'yicha zaxira tekshiruv ishlaydi (OWASP CSRF Cheat Sheet Fetch Metadata uchun zaxira tekshiruvni majburiy deydi).
     - `same-site` ham rad etiladi (navigatsiyadan tashqari): subdomen ishonchli bo'lmasa kerak; ishonchli subdomenlarni ochiq ro'yxat bilan ruxsat qiling.
-    - Qoldiq risk: policy faqat brauzer so'rovlarini baholaydi. `curl` header'ni soxtalashtiradi, shuning uchun autentifikatsiya va avtorizatsiya alohida kerak (51-58 darslar).
+    - Qoldiq risk: policy faqat brauzer so'rovlarini baholaydi. `curl` header'ni soxtalashtiradi, shuning uchun autentifikatsiya va avtorizatsiya alohida kerak (63-70-darslar).
     - Cross-site GET navigatsiyada yon ta'sir bo'lmasligi shart; aks holda policy teshik qoldiradi.
   checklist:
     - "Cross-site POST va fetch rad etiladi"

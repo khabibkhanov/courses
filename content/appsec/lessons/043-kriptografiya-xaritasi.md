@@ -163,7 +163,7 @@ Kriptografiyadagi xatolarning ko'pi algoritmning sinishidan emas, uning noto'g'r
 
 OWASP Top 10:2025 da A04 Cryptographic Failures bu muammoni shunday ta'riflaydi: kriptografiya yo'qligi, yetarlicha kuchli bo'lmagani, kalitlar oshkor bo'lishi va shu kabi xatolar. Sahifaning fon qismi aytishicha, kategoriyadagi eng ko'p uchraydigan CWE'lar orasida zaif pseudo-random generator bilan bog'liqlari bor: CWE-331 (yetarli bo'lmagan entropiya), CWE-1241 (tasodifiy son generatorida bashorat qilinadigan algoritm) va CWE-338 (kriptografik jihatdan zaif PRNG); ular bilan birga CWE-327 (buzilgan yoki xavfli algoritm) ham sanaladi. Ya'ni eng keng tarqalgan xato "algoritm sinishi" emas, "tasodifiylik va tanlov" bilan bog'liq.
 
-Bu modul (43-52-darslar) amaliy kriptografiya: primitive'lar, ularning vazifalari, protokollar (TLS 1.3), kalit va secrets boshqaruvi, post-quantum o'tish. Birinchi dars xarita beradi va asosiy qoidani asoslaydi: kriptografik primitive'ni o'zingiz yaratmaysiz, tekshirilgan implementatsiyani to'g'ri tanlab, to'g'ri ulaysiz. Parol saqlash (54-dars) va sessiya tokenlari (58-dars) bu xaritaning alohida holatlari edi; endi umumiy rasmni ko'ramiz.
+Bu modul (43-52-darslar) amaliy kriptografiya: primitive'lar, ularning vazifalari, protokollar (TLS 1.3), kalit va secrets boshqaruvi, post-quantum o'tish. Birinchi dars xarita beradi va asosiy qoidani asoslaydi: kriptografik primitive'ni o'zingiz yaratmaysiz, tekshirilgan implementatsiyani to'g'ri tanlab, to'g'ri ulaysiz. Parol saqlash (54-dars) va sessiya tokenlari (58-dars) bu xaritaning alohida holatlari bo'lib, ularni keyingi modulda ko'ramiz; bu yerda avval umumiy rasmni beramiz.
 
 ## Asosiy g'oya
 
@@ -213,7 +213,7 @@ ASVS 11.2.3: barcha primitive'lar kamida 128 bit xavfsizlik darajasini berishi k
 
 ### Qayerda shifrlanadi
 
-Primitive tanlashdan oldin qaror: shifrlash qaysi qatlamda bo'ladi. Cryptographic Storage cheat sheet'i variantlarni sanaydi: ilova darajasi, ma'lumotlar bazasi darajasi (TDE), fayl tizimi (LUKS) va apparat darajasi. Qaysi biri mos kelishi tahdid modeliga bog'liq: disk shifrlash serverning jismoniy o'g'irlanishidan himoya qiladi, lekin masofadan kirgan hujumchini to'xtatmaydi. Ilova darajasida shifrlash esa SQL injection orqali bazani o'qigan hujumchiga ochiq matn bermaydi, agar kalit bazada emas, boshqa joyda turgan bo'lsa (50-dars). Cheat sheet yana bir ogohlantiradi: kriptografiya o'rniga emas, uning ustiga qo'shimcha qatlamlar bo'lishi kerak. Shifrlangan ma'lumot ham access control bilan (51-58 darslar) himoyalanadi, chunki ilova o'zi ma'lumotni ochib beradi.
+Primitive tanlashdan oldin qaror: shifrlash qaysi qatlamda bo'ladi. Cryptographic Storage cheat sheet'i variantlarni sanaydi: ilova darajasi, ma'lumotlar bazasi darajasi (TDE), fayl tizimi (LUKS) va apparat darajasi. Qaysi biri mos kelishi tahdid modeliga bog'liq: disk shifrlash serverning jismoniy o'g'irlanishidan himoya qiladi, lekin masofadan kirgan hujumchini to'xtatmaydi. Ilova darajasida shifrlash esa SQL injection orqali bazani o'qigan hujumchiga ochiq matn bermaydi, agar kalit bazada emas, boshqa joyda turgan bo'lsa (50-dars). Cheat sheet yana bir ogohlantiradi: kriptografiya o'rniga emas, uning ustiga qo'shimcha qatlamlar bo'lishi kerak. Shifrlangan ma'lumot ham access control bilan (63-70-darslar) himoyalanadi, chunki ilova o'zi ma'lumotni ochib beradi.
 
 ## Misol: o'zi yozilgan "shifrlash"
 

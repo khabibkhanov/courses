@@ -158,7 +158,7 @@ Bu dars kursning ishchi muhitini belgilaydi: qaysi laboratoriya turlaridan foyda
 
 Boshqa `run` tillari ham shu sandbox g'oyasiga tayanadi. Python bloklari brauzerda Pyodide ichida ishlaydi (mahalliy python o'rnatish shart emas), SQL bloklari brauzerdagi SQLite'da, HTML demolari esa sandbox qilingan iframe ichida bajariladi, shuning uchun XSS, CSP va DOM misollari asosiy sahifaga tegmaydi. Bu qulaylik bitta qoida bilan birga keladi: run blokidagi kodni o'zgartirib sinash mumkin, lekin boshqa joydan (forum, chat, noma'lum manba) nusxalangan kodni ishga tushirmang. Brauzer sandbox'i mustahkam to'siq, lekin siz unga nima kiritishni nazorat qilasiz; shu sababli noma'lum kod bu yerda ham noma'lum kod.
 
-Juice Shop ixtiyoriy qo'shimcha: kursning hamma topshirig'i `run` bloklari bilan bajariladi. Uni 91-92 darslarda (kod ko'rib chiqish va o'z ilovani sinash metodikasi) qo'shimcha mashq maydoni sifatida ishlatish mumkin. Loyihaning GitHub sahifasidagi Docker bo'limi uni `docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop` buyrug'i bilan ishga tushirishni ko'rsatadi: rasm `bkimminich/juice-shop`, port 3000, va u o'zi ham loopback'ga bog'langan. Stack'da bo'limidagi konfiguratsiya shu buyruqning Compose ko'rinishi.
+Juice Shop ixtiyoriy qo'shimcha: kursning hamma topshirig'i `run` bloklari bilan bajariladi. Uni 93-94-darslarda (kod ko'rib chiqish va o'z ilovani sinash metodikasi) qo'shimcha mashq maydoni sifatida ishlatish mumkin. Loyihaning GitHub sahifasidagi Docker bo'limi uni `docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop` buyrug'i bilan ishga tushirishni ko'rsatadi: rasm `bkimminich/juice-shop`, port 3000, va u o'zi ham loopback'ga bog'langan. Stack'da bo'limidagi konfiguratsiya shu buyruqning Compose ko'rinishi.
 
 ### Laboratoriya qoidalari
 
@@ -181,7 +181,7 @@ Node.js tomonda `--permission` bayrog'i ishlash vaqtida fayl tizimi, tarmoq, chi
 
 ### Versiyalarni qotirish va tashqi aloqa
 
-Laboratoriya natijasi takrorlanishi uchun uning komponentlari ham qotirilishi kerak. Zaif ilova rasmi uchun `latest` emas, aniq versiya yorlig'ini (yoki rasm digest'ini) yozing: aks holda ertaga boshqa kod ishga tushadi va dars qadamlari mos kelmaydi. Bu yana bir xavfsizlik sabab: rasmni qayerdan olayotganingizni bilish 81-82 darslardagi supply chain mavzusiga bevosita bog'liq. Laboratoriya konteyneridan tashqariga chiqish yo'lini imkon qadar yoping (masalan, firewall qoidasi bilan); shunda zaif ilova yoki unga yuborilgan hujum kodi hisobingizdagi boshqa tizimlarga yetib bormaydi. Bu tavsiya kursning amaliy xulosasi; aniq buyruq muhitga bog'liq (firewall yoki Docker tarmoq sozlamasi).
+Laboratoriya natijasi takrorlanishi uchun uning komponentlari ham qotirilishi kerak. Zaif ilova rasmi uchun `latest` emas, aniq versiya yorlig'ini (yoki rasm digest'ini) yozing: aks holda ertaga boshqa kod ishga tushadi va dars qadamlari mos kelmaydi. Bu yana bir xavfsizlik sabab: rasmni qayerdan olayotganingizni bilish 83-84-darslardagi supply chain mavzusiga bevosita bog'liq. Laboratoriya konteyneridan tashqariga chiqish yo'lini imkon qadar yoping (masalan, firewall qoidasi bilan); shunda zaif ilova yoki unga yuborilgan hujum kodi hisobingizdagi boshqa tizimlarga yetib bormaydi. Bu tavsiya kursning amaliy xulosasi; aniq buyruq muhitga bog'liq (firewall yoki Docker tarmoq sozlamasi).
 
 ### Laboratoriya daftari
 

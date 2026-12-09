@@ -46,7 +46,7 @@ modules:
       - { n: 17, slug: fetch-metadata-izolyatsiya, title: "Fetch Metadata va cross-origin izolyatsiya (COOP, COEP, CORP)", sources: [fetch-metadata, whatwg-html, whatwg-fetch] }
       - { n: 18, slug: https-amaliyotda, title: "HTTPS amaliyotda: TLS sozlamalari, sertifikat va mixed content", sources: [rfc8446, rfc6797, rfc5280, t10-a04] }
       - { n: 19, slug: brauzer-storage, title: "Brauzer storage: token qayerda saqlanadi", sources: [cs-session, mdn-cookies, t10-a07] }
-      - { n: 20, slug: request-smuggling, title: "Request smuggling va proxy zanjiri", sources: [rfc9112, rfc9110, t10-a02] }
+      - { n: 20, slug: request-smuggling, title: "Request smuggling va proxy zanjiri", sources: [rfc9112, rfc9110, wstg, node-cli, t10-a02] }
       - { n: 21, slug: cache-poisoning, title: "Web cache poisoning va cache deception", sources: [rfc9110, mdn-http-caching, wstg] }
   - n: 3
     title: "Injection"
@@ -61,7 +61,7 @@ modules:
       - { n: 28, slug: ssrf, title: "SSRF: ichki tarmoq va cloud metadata", sources: [cs-ssrf, cwe-top25, t10-a01] }
       - { n: 29, slug: template-injection, title: "Server-side template injection", sources: [t10-a05, cs-input, wstg] }
       - { n: 30, slug: deserialization-prototype-pollution, title: "Deserialization va prototype pollution", sources: [t10-a08, node-security, cs-input] }
-      - { n: 31, slug: xxe, title: "XXE: XML External Entity va XML parser xavflari", sources: [t10-a05, cs-xxe, cwe-611] }
+      - { n: 31, slug: xxe, title: "XXE: XML External Entity va XML parser xavflari", sources: [t10-a02, t10-a05, cs-xxe, cwe-611] }
       - { n: 32, slug: redos-validatsiya, title: "ReDoS va kirish validatsiyasi strategiyasi", sources: [cs-input, node-security, asvs] }
   - n: 4
     title: "Client-side hujumlar"

@@ -51,7 +51,7 @@ quiz:
       - "XSS skripti sahifaning o'zida ishlaydi (same-origin): tokenni sahifadan o'qib, so'rovga qo'shadi"
       - "Token faqat GET'da ishlaydi"
     answer: 2
-    explain: "XSS kodi ilova origin'ida ishlaydi va same-origin siyosati unga sahifa va token'ni o'qishga ruxsat beradi. Shu sababli XSS CSRF himoyalarining hammasini yengadi: avval XSS yopiladi (31-35 darslar)."
+    explain: "XSS kodi ilova origin'ida ishlaydi va same-origin siyosati unga sahifa va token'ni o'qishga ruxsat beradi. Shu sababli XSS CSRF himoyalarining hammasini yengadi: avval XSS yopiladi (33-37-darslar)."
   - q: "Ilovada `GET /api/vehicle/7/block` mashinani bloklaydi. Nima uchun bu dizayn xavfli?"
     options:
       - "GET xavfsiz metod hisoblanadi: uni cross-site havola, `<img>` va navigatsiya yuboradi, Lax cookie esa top-level GET navigatsiyada qo'shiladi, shuning uchun GET holat o'zgartirmasligi kerak"
@@ -184,7 +184,7 @@ Login CSRF: hujumchi qurbonni o'z akkauntiga kirgizadi (hujumchi hisobiga kirish
 
 ### XSS hammasini yengadi
 
-Tokenlar, Origin va Fetch Metadata hamma so'rovning same-origin ekanini tekshiradi. XSS kodi sahifa origin'ida ishlagani uchun same-origin so'rov yuboradi, tokenni sahifadan o'qiydi va hamma CSRF himoyasi o'tadi. OWASP cheat sheet bu haqda ochiq ogohlantiradi. Shu sababli 31-35 darslardagi XSS himoyasi CSRF himoyasining shartidir.
+Tokenlar, Origin va Fetch Metadata hamma so'rovning same-origin ekanini tekshiradi. XSS kodi sahifa origin'ida ishlagani uchun same-origin so'rov yuboradi, tokenni sahifadan o'qiydi va hamma CSRF himoyasi o'tadi. OWASP cheat sheet bu haqda ochiq ogohlantiradi. Shu sababli 33-37-darslardagi XSS himoyasi CSRF himoyasining shartidir.
 
 ## Misol: yoqilg'i limitini o'zgartirish
 
@@ -357,4 +357,4 @@ Next.js hujjatiga ko'ra Server Action'lar faqat POST bilan chaqiriladi va `Origi
 - Qatlamlar: `SameSite` cookie, CSRF token (sessiyaga bog'liq/imzolangan), Origin va Fetch Metadata tekshiruvi. Biri ham yolg'iz mukammal emas.
 - SameSite 'site' darajasida ishlaydi: sibling subdomen va GET orqali holat o'zgartirish uni aylanib o'tadi. Holat o'zgartiruvchi amal hech qachon GET bo'lmasin.
 - Tekshiruv fail closed bo'lsin: brauzer sarlavhalari ham, Origin ham, token ham bo'lmasa rad eting; `Origin` ni aniq tenglik bilan solishtiring.
-- XSS barcha CSRF himoyalarini yengadi: 31-35 darslardagi himoya CSRF'ning ham sharti.
+- XSS barcha CSRF himoyalarini yengadi: 33-37-darslardagi himoya CSRF'ning ham sharti.

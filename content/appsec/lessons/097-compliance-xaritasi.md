@@ -199,12 +199,12 @@ Quyidagi jadval kursning ishchi xaritasi: u standartlarning talab raqamlariga em
 
 | Texnik nazorat | Kurs darsi | Qaysi ramkalarda odatda uchraydi |
 |---|---|---|
-| Adminlar uchun MFA | 44-45 | Uchalasida ham kirishni boshqarish mavzusida |
-| Kirish va o'zgarishlar logi, saqlash muddati | 79, 93 | Uchalasida ham logging va monitoring mavzusida |
-| Zaifliklarni boshqarish, yangilash | 81-90 | Uchalasida ham, PCI DSS'da tashqi skanerlash ASV orqali |
-| Shifrlash (uzatishda va saqlashda) | 61-70 | Uchalasida ham kriptografiya mavzusida |
-| Hodisaga javob rejasi | 93 | Uchalasida ham |
-| Rolga asoslangan kirish va least privilege | 51-58 | Uchalasida ham |
+| Adminlar uchun MFA | 56-57 | Uchalasida ham kirishni boshqarish mavzusida |
+| Kirish va o'zgarishlar logi, saqlash muddati | 81, 95 | Uchalasida ham logging va monitoring mavzusida |
+| Zaifliklarni boshqarish, yangilash | 83-92 | Uchalasida ham, PCI DSS'da tashqi skanerlash ASV orqali |
+| Shifrlash (uzatishda va saqlashda) | 43-52 | Uchalasida ham kriptografiya mavzusida |
+| Hodisaga javob rejasi | 95 | Uchalasida ham |
+| Rolga asoslangan kirish va least privilege | 63-70 | Uchalasida ham |
 
 Yondashuv: nazoratni bir marta joriy qiling, dalilini avtomatik yig'ing, so'ng har ramka talabiga bog'lang. "Bog'lash" ishi aniq talab matni bilan bajarilishi kerak, jadvaldagi "odatda uchraydi" iborasi xaritalash emas.
 

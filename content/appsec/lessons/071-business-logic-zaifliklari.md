@@ -122,7 +122,7 @@ task:
     console.log(run("paid", "pay"));
     console.log(run("shipped", "pay"));
   solutionNotes: |
-    - O'tishlar jadvali aniq ruxsat ro'yxati: jadvalda bo'lmagan kombinatsiya rad etiladi (deny by default, 51-58 darslardagi tamoyil).
+    - O'tishlar jadvali aniq ruxsat ro'yxati: jadvalda bo'lmagan kombinatsiya rad etiladi (deny by default, 63-70-darslardagi tamoyil).
     - `TRANSITIONS` lug'atida kalit sifatida holat va amal birlashtiriladi; `paid + pay` jadvalda yo'q, shuning uchun takror to'lov rad etiladi.
     - Haqiqiy tizimda holat bazada saqlanadi va o'tish shartli yangilash bilan bajariladi (`UPDATE ... WHERE status = 'cart'`); aks holda ikki parallel so'rov ikkalasi ham `cart`ni ko'radi (72-dars).
     - `Object.hasOwn` bilan tekshirish `__proto__` kabi kalitlar uchun xavfsizroq, bu yerda kalitlar ichki hosil qilinadi va mijozdan kelmaydi.

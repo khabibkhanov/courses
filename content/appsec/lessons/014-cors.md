@@ -405,7 +405,7 @@ await app.register(cors, {
 });
 
 app.get("/vehicles", async (req) => {
-  // CORS ruxsat emas: avtorizatsiya alohida (51-58 darslar)
+  // CORS ruxsat emas: avtorizatsiya alohida (63-70-darslar)
   return { ok: true };
 });
 ```

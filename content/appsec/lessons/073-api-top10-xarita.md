@@ -162,16 +162,16 @@ OWASP API Security loyihasi o'z ro'yxatini 2019 va 2023 yillarda chiqargan. Quyi
 
 | Kod | Kategoriya (2023) | Qisqacha mohiyat | Kursda |
 |---|---|---|---|
-| API1 | Broken Object Level Authorization | Obyekt identifikatori oladigan har funksiyada egalik tekshiruvi | 52, 55, 56 |
-| API2 | Broken Authentication | Token va identifikatsiya mexanizmlaridagi nuqsonlar | 41-50 |
-| API3 | Broken Object Property Level Authorization | Obyektning qaysi xossasini ko'rish va o'zgartirish mumkin | 54 |
-| API4 | Unrestricted Resource Consumption | CPU, xotira, tarmoq va pullik integratsiyalar sarfini cheklamaslik | 72, 73, 74 |
-| API5 | Broken Function Level Authorization | Rolga mos funksiyani tekshirmaslik | 53, 58 |
-| API6 | Unrestricted Access to Sensitive Business Flows | Biznes oqimni avtomatlashtirib suiiste'mol qilish | 59, 73 |
-| API7 | Server Side Request Forgery | Server hujumchi bergan URL'ga so'rov yuboradi | 27 |
-| API8 | Security Misconfiguration | Noto'g'ri sozlama, standart qiymatlar | 14, 16, 89 |
+| API1 | Broken Object Level Authorization | Obyekt identifikatori oladigan har funksiyada egalik tekshiruvi | 64, 67, 68 |
+| API2 | Broken Authentication | Token va identifikatsiya mexanizmlaridagi nuqsonlar | 53-62 |
+| API3 | Broken Object Property Level Authorization | Obyektning qaysi xossasini ko'rish va o'zgartirish mumkin | 66 |
+| API4 | Unrestricted Resource Consumption | CPU, xotira, tarmoq va pullik integratsiyalar sarfini cheklamaslik | 74, 75, 76 |
+| API5 | Broken Function Level Authorization | Rolga mos funksiyani tekshirmaslik | 65, 70 |
+| API6 | Unrestricted Access to Sensitive Business Flows | Biznes oqimni avtomatlashtirib suiiste'mol qilish | 71, 75 |
+| API7 | Server Side Request Forgery | Server hujumchi bergan URL'ga so'rov yuboradi | 28 |
+| API8 | Security Misconfiguration | Noto'g'ri sozlama, standart qiymatlar | 14, 16, 91 |
 | API9 | Improper Inventory Management | Qaysi endpoint, versiya va xost borligini bilmaslik | shu dars |
-| API10 | Unsafe Consumption of APIs | Uchinchi tomon API javobiga ishonish | 72, 75 |
+| API10 | Unsafe Consumption of APIs | Uchinchi tomon API javobiga ishonish | 74, 77 |
 
 Ro'yxatda uchta o'zgarish ahamiyatli. Birinchisi, API3: OWASP uni 2019 yildagi Excessive Data Exposure va Mass Assignment kategoriyalarini birlashtirib, umumiy sabab, ya'ni obyekt xossalari darajasida avtorizatsiya yo'qligi yoki noto'g'riligi atrofida qurganini yozadi. Amalda bu "javobda ortiqcha maydon" va "so'rovda ortiqcha maydon" bir xil dizayn xatosining ikki yuzi ekanini bildiradi. Ikkinchisi, API4: nomi "Lack of Resources & Rate Limiting" dan "Unrestricted Resource Consumption" ga o'zgargan va sahifada sarf nafaqat CPU, xotira va tarmoq bilan, balki per-request to'lanadigan xizmatlar (email, SMS, telefon qo'ng'iroqlari, biometrik tekshiruv) bilan ham o'lchanishi aytilgan. Uchinchisi, yangi kategoriyalar: release notes'ga ko'ra API6 Unrestricted Access to Sensitive Business Flows (asosan rate limiting bilan yumshatiladigan yangi tahdidlar uchun) va API10 Unsafe Consumption of APIs qo'shilgan: hujumchilar nishonga to'g'ridan-to'g'ri emas, uning integratsiya qilingan xizmatlariga hujum qila boshlagan. API7 SSRF esa 2019 yilgi ro'yxatda alohida kategoriya sifatida yo'q edi.
 

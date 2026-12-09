@@ -124,7 +124,7 @@ task:
 
 ## Muammo
 
-Yuz dars davomida har xavf alohida o'rganildi: injection, authorization, kriptografiya, supply chain, hodisaga javob. Real loyihada esa ular alohida kelmaydi. Bitta kichik servis ichida bitta yo'l tekshirilmaydi, bitta so'rovda identifikator ulanadi, log parolni saqlaydi, CORS sozlamasi hammaga ochiq. Har biri o'z darsida tanish, lekin birgalikda ko'rilganda qiyinlik boshqacha: qaysi birini birinchi tuzatish, tuzatishni qanday tasdiqlash, hisobotni kimga va qanday yozish.
+Yuz bir dars davomida har xavf alohida o'rganildi: injection, kriptografiya, authorization, supply chain, hodisaga javob. Real loyihada esa ular alohida kelmaydi. Bitta kichik servis ichida bitta yo'l tekshirilmaydi, bitta so'rovda identifikator ulanadi, log parolni saqlaydi, CORS sozlamasi hammaga ochiq. Har biri o'z darsida tanish, lekin birgalikda ko'rilganda qiyinlik boshqacha: qaysi birini birinchi tuzatish, tuzatishni qanday tasdiqlash, hisobotni kimga va qanday yozish.
 
 Capstone shu uchun. Bu yangi mavzu emas, o'rganilganlarni bitta ishda qo'llash: kichik zaif servisni ko'ring, topilmalarni yozing, tuzating, tuzatishni tekshiruv bilan mustahkamlang va qolgan riskni halol ayting. Bu darsdagi barcha kod o'quv modeli; hech qaysi real tizimga tegishli emas va hujum faqat shu darsning o'z kodiga qaratilgan.
 
