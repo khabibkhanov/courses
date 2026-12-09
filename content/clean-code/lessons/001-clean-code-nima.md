@@ -226,7 +226,7 @@ Nima o'zgardi va nima uchun:
 - **Biznes qoidalari nomlangan.** QQS stavkasini o'zgartirish uchun qidirish shart emas, `VAT_RATE` bitta joyda.
 - **Hajm deyarli o'zgarmadi.** Toza kod uzunroq bo'lishi shart emas. Bu yerda qo'shilgan qatorlarning hammasi tip va konstantalar: ular hujjat vazifasini bajaradi.
 
-E'tibor bering: biz funksiyani `filterActive`, `filterByCategory`, `applyVat` kabi uchta eksport qilinadigan funksiyaga bo'lmadik. Bu holatda ular hech qayerda qayta ishlatilmaydi va o'quvchini fayl bo'ylab sakrashga majbur qiladi. Qachon bo'lish kerakligini 21-darsda batafsil muhokama qilamiz.
+E'tibor bering: biz funksiyani `filterActive`, `filterByCategory`, `applyVat` kabi uchta eksport qilinadigan funksiyaga bo'lmadik. Bu holatda ular hech qayerda qayta ishlatilmaydi va o'quvchini fayl bo'ylab sakrashga majbur qiladi. Qachon bo'lish kerakligini 20-darsda batafsil muhokama qilamiz.
 
 ## Qachon qo'llamaslik kerak
 
@@ -234,8 +234,8 @@ E'tibor bering: biz funksiyani `filterActive`, `filterByCategory`, `applyVat` ka
 
 - **Bir martalik kod.** Ma'lumotni bir marta ko'chirish uchun yozilgan skript, prototip yoki g'oyani tekshirish uchun eksperiment. Agar kod haqiqatan ham tashlab yuborilsa, uni sayqallash isrof. Xavf boshqa joyda: "vaqtinchalik" kod ko'pincha production'ga o'tib qoladi. Shuning uchun uni aniq belgilang va o'chirish rejasini qiling.
 - **Hali tushunilmagan muammo.** Domen hali noaniq bo'lsa, abstraksiyalarni oldindan qurish xato yo'nalishda "toza" kod beradi. Avval ishlaydigan oddiy yechim, keyin naqsh paydo bo'lganda refaktoring (Kent Beck g'oyasi: avval ishlasin, keyin to'g'ri bo'lsin, keyin tez bo'lsin).
-- **Performance-kritik ichki sikllar.** Ba'zi joylarda abstraksiya qatlamlari o'lchanadigan narxga ega. Bu kamdan-kam holat va faqat profiling bilan isbotlangandan keyin qaror qilinadi (99-dars).
-- **Qoida o'zi maqsadga aylanganda.** "Funksiya 5 qatordan oshmasin" degan qoidaga ko'r-ko'rona amal qilish ko'pincha kodni yomonlashtiradi. Bu tanqidni 10-darsda batafsil ko'ramiz.
+- **Performance-kritik ichki sikllar.** Ba'zi joylarda abstraksiya qatlamlari o'lchanadigan narxga ega. Bu kamdan-kam holat va faqat profiling bilan isbotlangandan keyin qaror qilinadi (98-dars).
+- **Qoida o'zi maqsadga aylanganda.** "Funksiya 5 qatordan oshmasin" degan qoidaga ko'r-ko'rona amal qilish ko'pincha kodni yomonlashtiradi. Bu tanqidni 99-darsda batafsil ko'ramiz.
 
 ## Stack'da: TypeScript, Node.js, React
 

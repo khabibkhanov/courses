@@ -167,7 +167,7 @@ task:
 
 ## Muammo
 
-Fowlerning refaktoringi (71-dars) aniq ta'rif va katalogga ega, lekin u bitta savolga to'liq javob bermaydi: **hozir, aynan shu vazifada, qancha tozalash kerak?** Amalda bu savol har kuni beriladi. Feature'ni ikki soatda qo'shish mumkin. Kodni avval tozalab, keyin qo'shish uch soat oladi. Tozalamasdan qo'shsangiz, keyingi o'zgarish yanada qimmatga tushadi. Qaysi biri to'g'ri?
+Fowlerning refaktoringi (70-dars) aniq ta'rif va katalogga ega, lekin u bitta savolga to'liq javob bermaydi: **hozir, aynan shu vazifada, qancha tozalash kerak?** Amalda bu savol har kuni beriladi. Feature'ni ikki soatda qo'shish mumkin. Kodni avval tozalab, keyin qo'shish uch soat oladi. Tozalamasdan qo'shsangiz, keyingi o'zgarish yanada qimmatga tushadi. Qaysi biri to'g'ri?
 
 Jamoalar bu savolga odatda ikki ekstremal javobdan birini beradi. Birinchisi: "hech qachon, biznes kutib turibdi". Ikkinchisi: "har doim, toza kod muhim". Birinchisi kod bazasini sekin-asta o'zgartirib bo'lmaydigan holatga keltiradi, ikkinchisi esa dasturchilarni cheksiz tozalashga va feature'larni kechiktirishga olib keladi.
 
@@ -183,7 +183,7 @@ Kitob uch qismdan iborat va har biri bitta savolga javob beradi.
 
 **III qism - Theory (nega).** Dasturiy dizaynning iqtisodiy asosi: struktura va xatti-harakat farqi, pulning vaqt qiymati va opsionlar, qaytariladigan o'zgarishlar, coupling va cohesion.
 
-Kitobning markaziy g'oyasi: dasturdagi har bir o'zgarish yo **struktura** o'zgarishi (elementlar qanday tashkil qilingan), yo **xatti-harakat** o'zgarishi (dastur nima qiladi). Ular turli xususiyatlarga ega, shuning uchun ularni turlicha boshqarish va aralashtirmaslik kerak. Bu Fowlerning "ikki shlyapa" g'oyasining (71-dars) davomi, lekin Beck uni iqtisodiy nazariya bilan asoslaydi va PR darajasidagi amaliyotga aylantiradi.
+Kitobning markaziy g'oyasi: dasturdagi har bir o'zgarish yo **struktura** o'zgarishi (elementlar qanday tashkil qilingan), yo **xatti-harakat** o'zgarishi (dastur nima qiladi). Ular turli xususiyatlarga ega, shuning uchun ularni turlicha boshqarish va aralashtirmaslik kerak. Bu Fowlerning "ikki shlyapa" g'oyasining (70-dars) davomi, lekin Beck uni iqtisodiy nazariya bilan asoslaydi va PR darajasidagi amaliyotga aylantiradi.
 
 ## Chuqurroq: uch qism
 
@@ -191,7 +191,7 @@ Kitobning markaziy g'oyasi: dasturdagi har bir o'zgarish yo **struktura** o'zgar
 
 Kitobning birinchi qismidagi tidying'lar (bob nomlari bo'yicha):
 
-1. **Guard Clauses** - ichma-ich shartlarni erta qaytishlarga aylantirish: funksiya boshida "bu holatlarda ish yo'q" deb aytiladi, keyin asosiy ish keladi (26-dars).
+1. **Guard Clauses** - ichma-ich shartlarni erta qaytishlarga aylantirish: funksiya boshida "bu holatlarda ish yo'q" deb aytiladi, keyin asosiy ish keladi (25-dars).
 2. **Dead Code** - ishlatilmaydigan kodni o'chirish. Agar keyin kerak bo'lsa, version control'da bor.
 3. **Normalize Symmetries** - bir xil ish turli joylarda turlicha yozilgan bo'lsa, bitta usulni tanlab, hamma joyda shunday yozish. O'quvchi farqni ko'rganda, u haqiqiy farq deb o'ylaydi.
 4. **New Interface, Old Implementation** - chaqirish noqulay bo'lsa, siz xohlagan interfeysni yaratib, uni eski implementatsiya orqali ishlatish. Keyin chaqiruvchilarni birma-bir o'tkazish.
@@ -203,11 +203,11 @@ Kitobning birinchi qismidagi tidying'lar (bob nomlari bo'yicha):
 10. **Explicit Parameters** - funksiya ichida yashirin olinadigan qiymatlarni (masalan, umumiy map yoki muhit o'zgaruvchisidan) aniq parametrga aylantirish.
 11. **Chunk Statements** - mantiqiy bloklar orasiga bo'sh qator qo'yish. Eng arzon tidying va ko'pincha keyingi qadamlarga (Extract Helper) yo'l ochadi.
 12. **Extract Helper** - maqsadi aniq bo'lgan kod blokini funksiyaga chiqarish (Fowlerning Extract Function).
-13. **One Pile** - kod juda ko'p mayda bo'laklarga bo'lingan va tushunish qiyin bo'lsa, avval hammasini bitta joyga yig'ish, keyin to'g'ri chegaralar bo'yicha qayta bo'lish. Bu Fowlerning Inline Function maslahatiga (73-dars, Shotgun Surgery) mos keladi.
+13. **One Pile** - kod juda ko'p mayda bo'laklarga bo'lingan va tushunish qiyin bo'lsa, avval hammasini bitta joyga yig'ish, keyin to'g'ri chegaralar bo'yicha qayta bo'lish. Bu Fowlerning Inline Function maslahatiga (72-dars, Shotgun Surgery) mos keladi.
 14. **Explaining Comments** - kodni o'qiganda tushunishingiz qiyin bo'lgan narsani, tushunganingizdan keyin komment sifatida qoldirish.
 15. **Delete Redundant Comments** - kodni so'zma-so'z takrorlaydigan kommentlarni o'chirish.
 
-Ko'pchiligi Fowler katalogidan yoki 1-5-modullardagi qoidalardan tanish. Beckning hissasi yangi texnikalar emas, ularning **o'lchami va o'rni**: har bir tidying shunchalik kichikki, uni qilish uchun ruxsat yoki rejalashtirish kerak emas.
+Ko'pchiligi Fowler katalogidan yoki 1-6-modullardagi qoidalardan tanish. Beckning hissasi yangi texnikalar emas, ularning **o'lchami va o'rni**: har bir tidying shunchalik kichikki, uni qilish uchun ruxsat yoki rejalashtirish kerak emas.
 
 ### Managing: tidying'ni boshqarish
 
@@ -249,7 +249,7 @@ Beck bu ziddiyatni formulaga aylantirmaydi. U ikkala kuchni ko'rish va har bir h
 
 **Coupling Versus Decoupling.** Decoupling ham bepul emas: u vaqt oladi va ba'zan coupling'ni bir joydan boshqasiga ko'chiradi. Shuning uchun maqsad nol coupling emas, o'zgarish narxining minimumi.
 
-**Cohesion.** Coupled elementlar bir xil qobiq (modul, fayl, klass) ichida bo'lishi kerak. Bu Cohesion Order tidying'ining nazariy asosi va Fowlerning "birga o'zgaradigan narsalarni birga saqlang" evristikasi (74-dars) bilan bir xil.
+**Cohesion.** Coupled elementlar bir xil qobiq (modul, fayl, klass) ichida bo'lishi kerak. Bu Cohesion Order tidying'ining nazariy asosi va Fowlerning "birga o'zgaradigan narsalarni birga saqlang" evristikasi (73-dars) bilan bir xil.
 
 ## Misol: tidying zanjiri va to'xtash nuqtasi
 
@@ -355,11 +355,11 @@ Feature diff'i endi uch qatordan iborat va reviewer faqat biznes qoidasiga (22:0
 
 ## Stack'da: git, NestJS, React
 
-- **Commit prefikslari.** Conventional Commits'da (39-dars) `refactor:` turi bor. Ba'zi jamoalar Beck uslubida `tidy:` ni ham qo'shadi. Muhimi - qoida: bu prefiksli commit'da test o'zgarmaydi. Buni CI'da tekshirish mumkin: `refactor:` commit'i `*.spec.ts` fayllarini o'zgartirsa, ogohlantirish.
+- **Commit prefikslari.** Conventional Commits'da (36-dars) `refactor:` turi bor. Ba'zi jamoalar Beck uslubida `tidy:` ni ham qo'shadi. Muhimi - qoida: bu prefiksli commit'da test o'zgarmaydi. Buni CI'da tekshirish mumkin: `refactor:` commit'i `*.spec.ts` fayllarini o'zgartirsa, ogohlantirish.
 - **Stacked PR'lar.** GitHub'da tidying PR'ini asosiy branch'ga, feature PR'ini esa tidying branch'iga nisbatan ochish reviewer'ga ikkalasini alohida ko'rish imkonini beradi. Graphite, `gh` va `git rebase --update-refs` kabi vositalar bu oqimni osonlashtiradi.
 - **NestJS'da Explicit Parameters.** Servis ichida `process.env.CANCEL_WINDOW_HOURS` ni to'g'ridan-to'g'ri o'qish yashirin parametr. Uni konstruktor orqali (ConfigService yoki typed config provider) berish - Explicit Parameters tidying'i va testlanuvchanlikni oshiradi.
 - **React'da Reading Order va Cohesion Order.** Komponent faylida: tiplar, keyin asosiy eksport qilinadigan komponent, keyin ichki yordamchi komponentlar. Hook'lar ichida bog'liq state va effektlarni yonma-yon qo'yish - Cohesion Order. Bu bir necha daqiqalik ish va keyingi o'zgarishni sezilarli osonlashtiradi.
-- **Prettier va tidying.** Formatlashni avtomatlashtirish (36-dars) tidying diff'larini toza saqlaydi: aks holda bir qatorli o'zgarish formatlash shovqiniga ko'milib ketadi.
+- **Prettier va tidying.** Formatlashni avtomatlashtirish (33-dars) tidying diff'larini toza saqlaydi: aks holda bir qatorli o'zgarish formatlash shovqiniga ko'milib ketadi.
 
 ## Xulosa
 

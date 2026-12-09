@@ -317,7 +317,7 @@ Toza implementatsiya uchun muhim tafsilotlar:
 
 ### Bekor qilish: AbortController
 
-Concurrency'ning yana bir tomoni - keraksiz ishni to'xtatish. MDN'ga ko'ra `AbortController`ning `signal` xususiyati asinxron operatsiya bilan bog'lanadigan `AbortSignal`ni qaytaradi, `abort()` esa operatsiyani tugashidan oldin bekor qiladi: fetch so'rovlari, javob tanasini o'qish va stream'lar. `AbortSignal.timeout(ms)` va `AbortSignal.any([...])` statik metodlari timeout va bir nechta bekor qilish manbasini birlashtirishni toza qiladi (29-dars).
+Concurrency'ning yana bir tomoni - keraksiz ishni to'xtatish. MDN'ga ko'ra `AbortController`ning `signal` xususiyati asinxron operatsiya bilan bog'lanadigan `AbortSignal`ni qaytaradi, `abort()` esa operatsiyani tugashidan oldin bekor qiladi: fetch so'rovlari, javob tanasini o'qish va stream'lar. `AbortSignal.timeout(ms)` va `AbortSignal.any([...])` statik metodlari timeout va bir nechta bekor qilish manbasini birlashtirishni toza qiladi (27-dars).
 
 ```ts
 export function createLatestOnly<T>(run: (signal: AbortSignal) => Promise<T>) {
@@ -398,7 +398,7 @@ Nima o'zgardi:
 
 - **Check va act birlashdi.** `updateMany` sharti bilan baza bitta atomik operatsiyada tekshiradi va yozadi. `count` qaysi so'rov g'olib ekanini aytadi.
 - **Yon ta'sir g'alabadan keyin.** Dispetcherga xabar faqat rezerv muvaffaqiyatli bo'lgandan keyin yuboriladi.
-- **Natija biznes tilida.** `not_available` - kutilgan holat, exception emas (28-dars). Controller uni 409'ga aylantiradi.
+- **Natija biznes tilida.** `not_available` - kutilgan holat, exception emas (44-dars). Controller uni 409'ga aylantiradi.
 
 ## Qachon qo'llamaslik kerak
 

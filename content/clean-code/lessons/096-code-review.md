@@ -194,14 +194,14 @@ Qo'llanmaning "What to look for" bo'limi tartibli ro'yxat beradi:
 - **Complexity.** Har darajada: qator, funksiya, klass. Qo'llanmaning mezoni: kodni o'quvchilar tez tushuna olmasa, u juda murakkab. Alohida e'tibor - **over-engineering**: keraksiz umumiylik va hozir kerak bo'lmagan funksionallik. Hozirgi muammoni hal qiling, taxminiy kelajakdagisini emas (9-dars, YAGNI).
 - **Tests.** Testlar odatda production kodi bilan bir xil o'zgarishda bo'lsin. Kod buzilganda ular haqiqatan yiqiladimi? Testlar ham saqlanadigan kod, ulardagi ortiqcha murakkablikni qabul qilmang.
 - **Naming.** Nom narsa nima ekanini yoki nima qilishini yetkazadimi, haddan tashqari uzun bo'lmasdan.
-- **Comments.** Izohlar aniq, kerakli va asosan *nima* emas, *nega* ni tushuntiradimi? Kod nima qilishini tushuntirish uchun izoh kerak bo'lsa, kodni soddalashtiring (31-33-darslar).
+- **Comments.** Izohlar aniq, kerakli va asosan *nima* emas, *nega* ni tushuntiradimi? Kod nima qilishini tushuntirish uchun izoh kerak bo'lsa, kodni soddalashtiring (28-30-darslar).
 - **Style va Consistency.** Style guide'ga amal qilish. Katta formatlash o'zgarishlari alohida o'zgarishda.
 - **Documentation.** O'zgarish build, test yoki ishlatish usulini o'zgartirsa, hujjat yangilanganmi.
 - **Every line.** Har bir qatorni tushunib ko'rib chiqing. Tushunmasangiz, so'rang: boshqalar ham tushunmaydi. Xavfsizlik yoki concurrency kabi sohada malakangiz yetmasa, malakali reviewer'ni qo'shing.
 - **Context.** Faqat diff'ga emas, butun faylga va tizimga qarang.
 - **Good things.** Yaxshi qarorlarni ham ayting.
 
-Ro'yxat tartibi tasodifiy emas: dizayn va to'g'rilik birinchi, uslub oxirida. Ko'p jamoalarda review aksincha ishlaydi: eng ko'p izoh nomlar va formatlash haqida, chunki ularni ko'rish oson. Linter va Prettier (36-37-darslar) uslubni avtomatlashtirsa, inson e'tibori muhimroq narsalarga qoladi.
+Ro'yxat tartibi tasodifiy emas: dizayn va to'g'rilik birinchi, uslub oxirida. Ko'p jamoalarda review aksincha ishlaydi: eng ko'p izoh nomlar va formatlash haqida, chunki ularni ko'rish oson. Linter va Prettier (33-34-darslar) uslubni avtomatlashtirsa, inson e'tibori muhimroq narsalarga qoladi.
 
 ### Qanday ko'rib chiqish kerak
 
@@ -282,7 +282,7 @@ Izoh faktga tayanadi (narx siyosati), muammoni aniq raqam bilan ko'rsatadi, test
 - **Favqulodda tuzatish.** Production yonayotganda to'liq review kutish zarar keltiradi. Qo'llanma ham favqulodda holatlarni alohida ko'radi. Lekin keyin review'ni o'tkazing va doimiy tuzatishni oddiy tartibda qiling.
 - **Juft dasturlash va mob programming.** Kod yozilayotgan paytda ikki kishi ko'rib chiqqan bo'lsa, rasmiy review ko'pincha takror. Ko'p jamoalar buni review deb hisoblaydi, bu oqilona.
 - **Har bir PR'ga ikki reviewer.** Kichik jamoada bu PR'larni ikki baravar sekinlashtiradi. Xavfli sohalar (to'lovlar, autentifikatsiya, migratsiyalar) uchun ikki reviewer, qolgani uchun bitta - yaxshiroq muvozanat.
-- **Review'ni dizayn muhokamasi o'rniga ishlatish.** Katta arxitektura qarori 2000 qatorli PR'da birinchi marta muhokama qilinsa, kech. Bunday qarorlar uchun oldindan qisqa dizayn hujjati yoki ADR (39-dars).
+- **Review'ni dizayn muhokamasi o'rniga ishlatish.** Katta arxitektura qarori 2000 qatorli PR'da birinchi marta muhokama qilinsa, kech. Bunday qarorlar uchun oldindan qisqa dizayn hujjati yoki ADR (36-dars).
 - **Faqat Google qo'llanmasiga ko'r-ko'rona amal qilish.** U Google'ning monorepo va katta jamoalar sharoitidan chiqqan. "Bir ish kuni" yoki "100 qator" sizning jamoangizda boshqacha bo'lishi mumkin. Tamoyillarni oling, raqamlarni moslang.
 
 ## Stack'da: TypeScript jamoasi uchun amaliyot
@@ -290,7 +290,7 @@ Izoh faktga tayanadi (narx siyosati), muammoni aniq raqam bilan ko'rsatadi, test
 - **Avtomatlashtiring.** `tsc --noEmit`, ESLint, Prettier va testlar CI'da. Inson reviewer formatlash haqida izoh yozmasin.
 - **PR shabloni.** Nima o'zgardi, nega, qanday test qilindi, migratsiya bormi, xavflar. Bu reviewer'ning birinchi qadamini (keng qarash) arzon qiladi.
 - **Stack'ga xos checklist.** NestJS: DTO va ValidationPipe, domen xatolari, modul eksportlari (94-dars). Next.js: `"use client"` chegarasi, Server Action'da authorization (93-dars). Prisma: sikl ichida so'rov, migratsiya expand-contract'mi (95-dars). React: keraksiz effekt va ortiqcha state (92-dars).
-- **AI tomonidan yozilgan kod.** U ham har bir qatorni tushunib review qilinadi, hech qanday imtiyozsiz (98-dars).
+- **AI tomonidan yozilgan kod.** U ham har bir qatorni tushunib review qilinadi, hech qanday imtiyozsiz (97-dars).
 
 ## Xulosa
 

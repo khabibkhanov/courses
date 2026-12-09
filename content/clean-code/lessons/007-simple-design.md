@@ -190,7 +190,7 @@ Muhim nozik nuqta: to'rtinchi qoida "eng kam qator" yoki "eng kam fayl" emas. Ag
 
 Kitobning "Emergence" bobi bu qoidalarni yaxshi dizayn paydo bo'lishiga yordam beradigan oddiy qoidalar sifatida taqdim etadi: ularga doimiy amal qilsangiz, yaxshi dizayn asta-sekin "paydo bo'ladi". Bu XP falsafasining markaziy g'oyasi: katta oldindan loyihalash (Big Design Up Front) o'rniga kichik qadamlar va doimiy refaktoring.
 
-Bu g'oya munozarali. John Ousterhout (5-darsda ko'rganimizdek) oldindan dizayn haqida o'ylashga ko'proq vazn beradi va TDD kabi kichik qadamli usullar ba'zan taktik dasturlashga olib kelishini aytadi (65-dars). Ikkala tomon ham dizayn muhimligiga qo'shiladi. Farq qachon va qancha o'ylashda: Beck va Martin kichik qadamlarda doimiy, Ousterhout esa modul interfeyslarini oldindan chuqurroq o'ylashni qo'llaydi.
+Bu g'oya munozarali. John Ousterhout (5-darsda ko'rganimizdek) oldindan dizayn haqida o'ylashga ko'proq vazn beradi va TDD kabi kichik qadamli usullar ba'zan taktik dasturlashga olib kelishini aytadi (64-dars). Ikkala tomon ham dizayn muhimligiga qo'shiladi. Farq qachon va qancha o'ylashda: Beck va Martin kichik qadamlarda doimiy, Ousterhout esa modul interfeyslarini oldindan chuqurroq o'ylashni qo'llaydi.
 
 Muvozanatli xulosa: to'rt qoida **mahalliy** dizayn uchun (funksiya, klass, kichik modul) juda yaxshi ishlaydi. **Global** tuzilma uchun (modullar chegarasi, ma'lumot modeli, API shartnomalari) faqat ular yetarli bo'lmasligi mumkin, chunki bunday qarorlarni keyinchalik refaktoring bilan o'zgartirish qimmat.
 
@@ -269,7 +269,7 @@ describe("calculatePaymentFee", () => {
 });
 ```
 
-Nima uchun bu tartibda: test birinchi, chunki u qolgan o'zgarishlarni xavfsiz qiladi. Keyin nomlar va tiplar (niyat), keyin takror (jadval), oxirida keraksiz interfeys. `throw new Error("unknown")` ham yo'qoldi, chunki union tip noma'lum provayderni kompilyatsiya vaqtida rad etadi. Bu yerda bitta element olib tashlanishi (runtime tekshiruv) yuqoriroq qoidaga (niyatni tip orqali ochish) xizmat qildi. Agar provayder nomi tashqi so'rovdan kelsa, chegara joyida uni parse qilish kerak bo'ladi (45-dars).
+Nima uchun bu tartibda: test birinchi, chunki u qolgan o'zgarishlarni xavfsiz qiladi. Keyin nomlar va tiplar (niyat), keyin takror (jadval), oxirida keraksiz interfeys. `throw new Error("unknown")` ham yo'qoldi, chunki union tip noma'lum provayderni kompilyatsiya vaqtida rad etadi. Bu yerda bitta element olib tashlanishi (runtime tekshiruv) yuqoriroq qoidaga (niyatni tip orqali ochish) xizmat qildi. Agar provayder nomi tashqi so'rovdan kelsa, chegara joyida uni parse qilish kerak bo'ladi (42-dars).
 
 ## Qachon qo'llamaslik kerak
 

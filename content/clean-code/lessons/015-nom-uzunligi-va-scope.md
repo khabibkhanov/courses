@@ -183,7 +183,7 @@ Nozik holat: tip ichida keraksiz ko'ringan kontekst, chaqiruvchi tomonda kerak b
 
 ### McConnell: hisoblangan qiymat qo'shimchalari
 
-McConnell yana bir amaliy maslahat beradi: `Total`, `Sum`, `Average`, `Max`, `Min`, `Count` kabi qo'shimchalarni nom oxiriga qo'ying (`revenueTotal`, `speedMax`). Sabab: nomning eng muhim qismi boshida turadi va bog'liq o'zgaruvchilar avtoto'ldirishda yonma-yon tushadi. U bu qoida ingliz tilida g'ayritabiiy ko'rinishini tan oladi va eng muhimi izchillik ekanini ta'kidlaydi. Ko'p TypeScript jamoalari tabiiy tartibni (`totalRevenue`, `maxSpeedKmh`) tanlaydi. Qaysi birini tanlamang, butun loyihada bir xil bo'lsin (18-dars).
+McConnell yana bir amaliy maslahat beradi: `Total`, `Sum`, `Average`, `Max`, `Min`, `Count` kabi qo'shimchalarni nom oxiriga qo'ying (`revenueTotal`, `speedMax`). Sabab: nomning eng muhim qismi boshida turadi va bog'liq o'zgaruvchilar avtoto'ldirishda yonma-yon tushadi. U bu qoida ingliz tilida g'ayritabiiy ko'rinishini tan oladi va eng muhimi izchillik ekanini ta'kidlaydi. Ko'p TypeScript jamoalari tabiiy tartibni (`totalRevenue`, `maxSpeedKmh`) tanlaydi. Qaysi birini tanlamang, butun loyihada bir xil bo'lsin (12-dars).
 
 ## Misol: trip tahlili
 
@@ -248,7 +248,7 @@ Nima o'zgardi:
 - **Qisqa nom an'anaviy bo'lganda keng scope'da ham.** `id`, `db`, `req`, `res`, `ctx`, `err`, `ref`. Bular keng ishlatiladi, lekin hammaga tanish. `httpRequest`, `databaseConnection` deb uzaytirish foyda bermaydi.
 - **Formulalar va algoritmlar.** Haversine formulasidagi `dLat`, `a`, `c`, matritsa amallaridagi `i`, `j`, `k`. Manbadagi belgilar bilan solishtirish uchun qisqa nomlar aniqroq.
 - **"Scope tor, demak nom qisqa" qoidasini haddan oshirish.** Tor scope'da ham ikki o'xshash qiymat bo'lsa (`a`, `b` - qaysi biri boshlang'ich, qaysi biri yakuniy?), qisqa nomlar adashtiradi. `start` va `end` yaxshiroq.
-- **Uzun nomni scope bilan oqlash.** Agar funksiya 150 qator bo'lgani uchun barcha o'zgaruvchilar uzun bo'lishi kerak bo'lsa, ehtimol funksiyaning o'zi muammo. Nomlarni uzaytirishdan oldin scope'ni toraytirish mumkinmi, o'ylab ko'ring (21-dars).
+- **Uzun nomni scope bilan oqlash.** Agar funksiya 150 qator bo'lgani uchun barcha o'zgaruvchilar uzun bo'lishi kerak bo'lsa, ehtimol funksiyaning o'zi muammo. Nomlarni uzaytirishdan oldin scope'ni toraytirish mumkinmi, o'ylab ko'ring (20-dars).
 - **Tashqi kontekst kafolatlanmagan joylar.** Log xabarlari, metrika nomlari, Redis kalitlari, env o'zgaruvchilari. Ular boshqa tizimlarda, kontekstsiz ko'rinadi. `count` emas, `fleet_api_telemetry_points_ingested_total`.
 
 ## Stack'da: React, NestJS, env
