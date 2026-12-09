@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "PostgreSQL da (lat, lon) composite B-tree indeksi bor. 'Nuqtadan 1 km radiusdagi mashinalar' so'rovida nima bo'ladi?",
+      "q": "Microservices tizimida 12 ta servis JWT ni HS256 bilan tekshiradi. Asosiy xavf nima?",
       "options": [
-        "Indeks ikkala o'lchov bo'yicha ham hududni aniq toraytiradi",
-        "Indeks faqat lat oralig'ini toraytiradi, shu kenglik tasmasidagi barcha nuqtalar lon bo'yicha qayta filtrlanadi",
-        "Indeks umuman ishlatilmaydi",
-        "Indeks faqat lon bo'yicha ishlaydi"
+        "HS256 imzosi juda katta, trafik oshadi",
+        "HS256 ni brauzerlar qo'llab-quvvatlamaydi",
+        "Secret ni biladigan har bir servis token soxtalashtira oladi - bittasi buzilsa, butun tizim buziladi",
+        "HS256 tokenlarida exp claimi bo'lmaydi"
       ],
-      "answer": 1,
-      "why": "B-tree bir o'lchovli tartib. Birinchi ustun oraliq bilan filtrlansa, ikkinchi ustun bo'yicha samarali toraytirish bo'lmaydi."
+      "answer": 2,
+      "why": "Simmetrik algoritmda tekshirish kaliti va imzolash kaliti bitta. Asimmetrik (ES256, RS256) da faqat auth server private key ga ega, servislar faqat public key ni biladi."
     },
     {
-      "q": "Geohash bilan radius so'rovida nega markaz hujayra bilan birga uning 8 qo'shnisi ham tekshiriladi?",
+      "q": "Kutubxona JWT headeridagi alg qiymatiga qarab tekshirish usulini tanlaydi. Token RS256 bilan imzolanishi kerak edi. Hujumchi nima qila oladi?",
       "options": [
-        "Geohash hujayralari ustma-ust tushgani uchun",
-        "Yaqin nuqtalar hujayra chegarasining narigi tomonida bo'lib, umumiy prefiksga ega bo'lmasligi mumkin",
-        "Redis buni talab qilgani uchun",
-        "Qo'shnilar natijani tartiblash uchun kerak"
+        "alg ni HS256 ga o'zgartirib, ochiq public key ni HMAC secret sifatida ishlatib o'zi imzolaydi",
+        "Hech narsa, RSA kalitini buzib bo'lmaydi",
+        "Faqat exp ni uzaytira oladi",
+        "Faqat payloadni o'qiy oladi, o'zgartira olmaydi"
       ],
-      "answer": 1,
-      "why": "Umumiy prefiks yaqinlikni bildiradi, lekin yaqinlik umumiy prefiksni kafolatlamaydi. Chegara holatlarini qo'shnilar yopadi."
+      "answer": 0,
+      "why": "Bu RFC 8725 da tasvirlangan algoritm almashtirish hujumi. Yechim - ruxsat etilgan algoritmni oldindan belgilash va bir kalitni faqat bitta algoritm bilan ishlatish."
     },
     {
-      "q": "Toshkentda (kenglik taxminan 41.3) 1 daraja uzunlik taxminan necha km?",
+      "q": "Access token umri 1 soat, denylist yo'q. Admin xodimni 10:00 da bloklaydi, xodimning tokeni 9:55 da chiqarilgan. Eng yomon holatda xodim API ga qachongacha kira oladi?",
       "options": [
-        "111 km",
-        "Taxminan 83 km",
-        "Taxminan 55 km",
-        "Taxminan 140 km"
+        "10:00 gacha",
+        "10:05 gacha",
+        "11:00 gacha",
+        "10:55 gacha"
       ],
-      "answer": 1,
-      "why": "111 km x cos(41.3) taxminan 111 x 0.75 = 83 km. Shu sabab darajada hisoblangan 'doira' aslida ellips."
+      "answer": 3,
+      "why": "Self-contained token exp gacha amal qiladi: 9:55 + 60 daqiqa = 10:55. Revocation kechikishi token umriga teng, shuning uchun access tokenlar qisqa umrli qilinadi."
     },
     {
-      "q": "H3 res 9 da qo'shni hujayra markazlari orasidagi masofa taxminan 350 m. 1 km radiusni qoplash uchun gridDisk k = 3 tanlansa, nechta hujayra olinadi?",
+      "q": "Authorization code oqimida PKCE qaysi hujumni to'sadi?",
       "options": [
-        "19",
-        "37",
-        "49",
-        "61"
+        "XSS orqali cookie o'g'irlashni",
+        "Ushlab qolingan authorization code ni boshqa tomon tokenga almashtirishini",
+        "Parolni brute-force qilishni",
+        "DDoS hujumini"
       ],
       "answer": 1,
-      "why": "gridDisk hujayralar soni 3k(k+1)+1. k = 3 da 3x3x4+1 = 37."
+      "why": "AS faqat code_challenge (verifier xeshi) ni biladi. Code ni ushlagan hujumchida asl code_verifier yo'q, shuning uchun token endpoint uni rad etadi."
     },
     {
-      "q": "Uber H3 da nega olti burchakni tanlagan?",
+      "q": "RFC 9700 ga ko'ra Resource Owner Password Credentials grant haqida qaysi biri to'g'ri?",
       "options": [
-        "Olti burchakni 7 ta kichik olti burchakka aniq bo'lish mumkin",
-        "Barcha qo'shnilar markazdan bir xil masofada, bu silliqlash va qo'shnilik tahlilini soddalashtiradi",
-        "Olti burchak kvadratdan kamroq xotira oladi",
-        "Faqat olti burchak sferani pentagonlarsiz qoplaydi"
+        "Faqat mobil ilovalar uchun tavsiya etiladi",
+        "Ishlatilmasligi shart (MUST NOT): parol klientga ochiladi va MFA bilan mos emas",
+        "PKCE bilan birga ishlatilsa xavfsiz",
+        "Faqat confidential klientlar uchun majburiy"
       ],
       "answer": 1,
-      "why": "Kvadratda qo'shnilar ikki xil masofada (tomon va burchak). Olti burchakda 6 qo'shni bir xil masofada. Ierarxiya esa aksincha taxminiy, H3 da 12 pentagon ham bor."
+      "why": "Password grant foydalanuvchi parolini klientga beradi va ko'p bosqichli autentifikatsiyani qo'llamaydi, shuning uchun BCP uni taqiqlaydi."
     },
     {
-      "q": "S2 da hujayra ID lari Hilbert curve bo'yicha berilgani amalda nima beradi?",
+      "q": "Frontend dasturchi foydalanuvchi ma'lumotini olish uchun ID token ni fleet API ga Bearer sifatida yuborishni taklif qiladi. Nima noto'g'ri?",
       "options": [
-        "Hujayralar olti burchakli bo'ladi",
-        "Ketma-ket ID lar deyarli doim fazoviy qo'shni, hujayra ichidagi barcha barg ID lar bitta uzluksiz oraliq bo'ladi va B-tree range scan bilan o'qiladi",
-        "Hujayralar maydoni hamma joyda aynan teng bo'ladi",
-        "Qutblar indekslanmaydi"
+        "Hech narsa, ID token ham JWT",
+        "ID token faqat bir marta ishlatiladi",
+        "ID token shifrlangan, API uni o'qiy olmaydi",
+        "ID token client uchun chiqarilgan (aud = client_id), API uchun emas; API faqat o'ziga mo'ljallangan access tokenni qabul qilishi kerak"
       ],
-      "answer": 1,
-      "why": "Hilbert curve Z-curve kabi uzoqqa sakramaydi. Shuning uchun S2 covering hujayralari oddiy son oraliqlariga aylanadi."
+      "answer": 3,
+      "why": "ID token login natijasini clientga bildiradi. API ga access token yuboriladi va API aud ni tekshirib, o'ziga tegishli bo'lmagan tokenni rad etadi."
     },
     {
-      "q": "Zavod va omborlarning poligon geozonalarini saqlash va 'nuqta qaysi poligon ichida' degan aniq javob uchun qaysi indeks eng mos?",
+      "q": "Ikki xil OIDC provayderdan kelgan foydalanuvchini bir akkauntga bog'lash uchun qaysi kalit to'g'ri?",
       "options": [
-        "Redis GEO",
-        "PostGIS GiST (R-tree) indeksi va ST_Contains/ST_Intersects",
-        "Faqat geohash satri bo'yicha B-tree",
-        "Hash indeks device_id bo'yicha"
+        "iss va sub juftligi",
+        "preferred_username",
+        "email",
+        "Telefon raqami"
       ],
-      "answer": 1,
-      "why": "R-tree shakllarni MBR bilan indekslaydi, so'ng aniq geometrik tekshiruv qiladi. Redis GEO faqat nuqtalarni saqlaydi."
+      "answer": 0,
+      "why": "sub faqat bitta issuer ichida unikal va barqaror. Email o'zgaradi va tasdiqlanmagan bo'lishi mumkin, email bo'yicha avtomatik birlashtirish account takeover ga olib keladi."
     },
     {
-      "q": "20 000 mashina har 10 s da joylashuv yangilaydi. 'Yaqin mashinalar' qidiruvi uchun oxirgi joylashuvni qayerda saqlash afzalroq?",
+      "q": "Bank darajasidagi SPA uchun RFC 10017 qaysi arxitekturani eng kuchli tavsiya qiladi?",
       "options": [
-        "PostGIS jadvalida har 10 s da UPDATE va GiST indeks",
-        "Xotiradagi strukturada: Redis GEO yoki hujayra -> mashinalar xaritasi",
-        "Faqat ClickHouse xom telemetriya jadvalida",
-        "Har bir so'rovda trekerdan joylashuvni so'rash"
+        "Tokenlarni localStorage da saqlaydigan public client",
+        "Implicit grant",
+        "BFF: tokenlar serverda, brauzerda faqat HttpOnly session cookie",
+        "Token-mediating backend, access token brauzerga beriladi"
       ],
-      "answer": 1,
-      "why": "2 000 yangilanish/s ni disk indeksida qilish bloat va WAL yuklamasi beradi. Xotiradagi O(1) yoki O(log N) yangilash arzonroq."
+      "answer": 2,
+      "why": "BFF da brauzer hech qachon tokenni ko'rmaydi, shuning uchun XSS tokenni o'g'irlay olmaydi. Hujjat uni biznes va shaxsiy ma'lumotli ilovalar uchun qat'iy tavsiya qiladi."
     },
     {
-      "q": "Hujayra asosidagi KNN qidiruvida birinchi halqalarda K ta nomzod topildi. Nega darhol to'xtash xato bo'lishi mumkin?",
+      "q": "Haydovchi ilovasining access tokeni o'g'irlandi. Token DPoP bilan bog'langan. Hujumchi uni boshqa qurilmadan ishlata oladimi?",
       "options": [
-        "Hujayralar dublikat beradi",
-        "Keyingi halqadagi nuqta joriy nomzodlarning eng uzoqrog'idan yaqinroq bo'lishi mumkin",
-        "K ta nuqta har doim noto'g'ri tartiblangan",
-        "Halqalar soni toq bo'lishi kerak"
+        "Ha, bearer token kimda bo'lsa o'sha ishlatadi",
+        "Faqat exp o'tgandan keyin yo'q",
+        "Faqat GET so'rovlar uchun ha",
+        "Yo'q: RS har so'rovda client private key bilan imzolangan proof va token ichidagi cnf.jkt mosligini talab qiladi"
       ],
-      "answer": 1,
-      "why": "Hujayra chegarasi doira emas. Topilgan eng uzoq nomzod masofasini qoplaydigan qo'shimcha halqa tekshirilishi kerak."
+      "answer": 3,
+      "why": "DPoP tokenni client kalitiga bog'laydi. Private key siz to'g'ri proof yaratib bo'lmaydi, shuning uchun o'g'irlangan token yaroqsiz."
     },
     {
-      "q": "PostGIS da ORDER BY geom <-> nuqta LIMIT 5 so'rovi indeksni ishlatishi uchun qaysi shart kerak?",
+      "q": "GPS trekerlar faqat IMEI ni yuborib autentifikatsiya qilinadi. Asosiy muammo nima?",
       "options": [
-        "<-> WHERE ichida bo'lishi kerak",
-        "<-> ORDER BY ichida va bir tomoni konstanta geometriya bo'lishi kerak",
-        "Jadvalda BRIN indeks bo'lishi kerak",
-        "Faqat geometry turi, geography emas"
+        "IMEI secret emas - korpusda yozilgan va ma'lum, uni bilgan har kim shu mashina nomidan soxta koordinata yubora oladi",
+        "IMEI juda uzun, trafik oshadi",
+        "IMEI ni ma'lumotlar bazasida saqlab bo'lmaydi",
+        "IMEI har kuni o'zgaradi"
       ],
-      "answer": 1,
-      "why": "PostGIS hujjatiga ko'ra <-> indeksni faqat ORDER BY da va bir tomoni konstanta bo'lganda ishlatadi. Geography ham qo'llab-quvvatlanadi."
+      "answer": 0,
+      "why": "Identifikator va credential ni ajratish kerak. IMEI - identifikator; isbot uchun qurilma secret yoki mTLS sertifikat kerak."
     }
   ]
 }

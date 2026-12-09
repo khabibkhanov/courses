@@ -2,104 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "1 million onlayn haydovchi har 4 soniyada joylashuv yuboradi. Yozish tezligi qancha?",
-      "options": ["25 000/s", "250 000/s", "4 000 000/s", "1 000 000/s"],
-      "answer": 1,
-      "why": "1 000 000 / 4 = 250 000 yangilanish/s."
-    },
-    {
-      "q": "1 million haydovchining faqat oxirgi joylashuvi (har biri ~100 B) saqlanadi. Bu geo-indeks haqida nima deydi?",
+      "q": "Nega recommendation tizimlari ko'p bosqichli voronka (candidate generation, ranking) bilan quriladi?",
       "options": [
-        "Hajm katta, diskda saqlash kerak",
-        "Hajm ~100 MB - xotiraga sig'adi; shardlash hajm uchun emas, yozish/o'qish chastotasi uchun",
-        "Bir necha TB, object storage kerak",
-        "Hajm muhim emas, faqat replica soni muhim"
+        "Bitta model yetarlicha aniq emas",
+        "Millionlab elementni og'ir model bilan baholash juda qimmat; arzon bosqich nomzodlarni yuzlargacha qisqartiradi, og'ir model faqat ularni baholaydi",
+        "Har bir bosqich boshqa dasturlash tilida yozilgani uchun",
+        "Faqat A/B test qilish oson bo'lishi uchun"
       ],
       "answer": 1,
-      "why": "1M x 100 B = 100 MB. Muammo - 250k yozish/s va 600k o'qish/s."
+      "why": "10 million element x 1 ms = 10 000 s. Voronka har bosqichda nomzodlarni kamaytirib, og'ir hisobni kichik to'plamga qoldiradi."
     },
     {
-      "q": "Ikki parallel matching bir xil idle haydovchini tanladi. Ikki marta tayinlashdan nima himoya qiladi?",
+      "q": "5 000 so'rov/s, so'rov boshiga 500 nomzod, ranking element boshiga 20 mikrosekund CPU. Taxminan nechta CPU yadro faqat ranking uchun kerak?",
       "options": [
-        "Geo-indeksdagi status maydoni",
-        "driver_id birlamchi kalitli jadvalda shartli atomik yozish (lease bilan)",
-        "Haydovchi ilovasi ikkinchi taklifni ko'rsatmaydi",
-        "Kafka tartibi"
+        "Taxminan 5",
+        "Taxminan 50",
+        "Taxminan 500",
+        "Taxminan 5 000"
       ],
       "answer": 1,
-      "why": "Geo-indeks eventual; invariant kuchli consistency li bazada atomik shartli yozish bilan ushlanadi."
+      "why": "5 000 x 500 = 2.5 M baholash/s, x 20 us = 50 CPU-soniya har soniyada, ya'ni taxminan 50 yadro (zaxirasiz)."
     },
     {
-      "q": "Haydovchi taklifga javob bermadi va ilovasi o'ldi. Lease pattern bo'lmasa nima bo'ladi?",
+      "q": "Model offline baholashda a'lo natija berdi, production'da esa yomon. Feature'lar train uchun Spark SQL da, serving uchun Node.js kodida alohida hisoblanadi. Eng ehtimolli sabab?",
       "options": [
-        "Taklif avtomatik qabul qilinadi",
-        "Haydovchi abadiy 'band' holatda qoladi va boshqa so'rovlarga tayinlanmaydi",
-        "Yo'lovchi to'lov qiladi",
-        "Hech narsa"
+        "Model juda kichik",
+        "Training-serving skew: ikki xil kod bir xil feature uchun turli qiymat beradi",
+        "GPU yo'q",
+        "Kafka kechikishi"
       ],
       "answer": 1,
-      "why": "Lease muddati tugashi bilan band qilish avtomatik bo'shaydi."
+      "why": "Feature ta'rifi bitta bo'lishi yoki serving paytidagi feature'lar log qilinib, train shulardan qilinishi kerak."
     },
     {
-      "q": "Haydovchining 'accept' xabari tarmoqda kechikib, taklif muddati tugagandan va u boshqa safarga taklif olgandan keyin keldi. Nima uni to'g'ri rad etadi?",
-      "options": ["Server vaqti", "offer_id va version (fencing token) tekshiruvi", "Geo-indeks", "WebSocket tartibi"],
-      "answer": 1,
-      "why": "Eski offer_id yoki version bilan kelgan javob joriy band qilishga mos kelmaydi va rad etiladi."
-    },
-    {
-      "q": "Nega matching to'g'ri chiziqli masofa bo'yicha emas, ETA bo'yicha saralanadi?",
+      "q": "Train ma'lumotida 'haydovchining 30 kunlik tormoz soni' feature'i misol vaqti uchun emas, bugungi kun uchun hisoblangan. Qanday muammo?",
       "options": [
-        "ETA hisoblash arzonroq",
-        "Yo'l tarmog'i, daryolar va tirbandlik tufayli yaqin mashina kechroq yetishi mumkin",
-        "Masofa maxfiy ma'lumot",
-        "Geo-indeks masofani qaytarmaydi"
+        "Hech qanday muammo yo'q",
+        "Point-in-time to'g'rilik buzilgan: kelajak ma'lumoti feature'ga sizib kiradi va offline metrikalar sun'iy yaxshi chiqadi",
+        "Feature store hajmi oshadi",
+        "Model sekinlashadi"
       ],
       "answer": 1,
-      "why": "Geo-qidiruv faqat coarse filter; yakuniy tanlov yo'l bo'yicha yetib kelish vaqtiga asoslanadi."
+      "why": "Har bir train misoli uchun feature o'sha paytda ma'lum bo'lgan qiymat bo'lishi kerak (point-in-time join)."
     },
     {
-      "q": "Uber 2015 da data-markaz nosozligida faol safarlarni qanday saqlagan?",
+      "q": "10 million element, 256 o'lchovli float32 embedding. Xom vektorlar taxminan qancha xotira oladi?",
       "options": [
-        "Har bir o'tishni ikkinchi data-markazga sinxron replikatsiya qilgan",
-        "Shifrlangan state digest ni davriy ravishda haydovchi telefoniga yuborib, failover dan keyin undan tiklagan",
-        "Safarlarni bekor qilgan",
-        "Safarlarni faqat telefon ichida hisoblagan"
+        "Taxminan 1 GB",
+        "Taxminan 10 GB",
+        "Taxminan 100 GB",
+        "Taxminan 1 TB"
       ],
       "answer": 1,
-      "why": "Telefon zaxira saqlash joyi bo'lgan; failover dan keyin noma'lum safar uchun digest so'ralgan."
+      "why": "10 000 000 x 256 x 4 bayt = 10.24 GB. HNSW graf bog'lanishlari ustiga qo'shiladi."
     },
     {
-      "q": "Geo-indeks shardi o'ldi va replica yo'q. Indeks qanchalik tez tiklanadi?",
+      "q": "HNSW ning aniq (exact) kNN ga nisbatan asosiy trade-off'i nima?",
       "options": [
-        "Faqat backup dan, soatlar ichida",
-        "Haydovchilar har 4 soniyada qayta yuborgani uchun bir necha soniyada o'z-o'zidan to'ladi",
-        "Hech qachon",
-        "Kafka dan to'liq qayta o'qish kerak"
+        "Aniqroq, lekin sekinroq",
+        "Ancha tez (maqolaga ko'ra logarifmik o'sish), lekin recall 100% emas va xotira hamda qurish vaqti ko'proq",
+        "Xotira kamroq, lekin faqat 2 o'lchovda ishlaydi",
+        "Faqat GPU da ishlaydi"
       ],
       "answer": 1,
-      "why": "Indeks yumshoq holat: haqiqat manbai - qurilmalar, indeks ularning qisqa muddatli nusxasi."
+      "why": "ANN aniqlikning ozgina qismini tezlikka almashtiradi. HNSW graf qo'shimcha xotira talab qiladi."
     },
     {
-      "q": "H3 olti burchaklarining kvadrat cell larga nisbatan asosiy afzalligi nima?",
+      "q": "Haydovchi xavf skori kirishlari 30 kunlik hodisalar va skor kuniga bir marta yangilansa yetarli. Qaysi serving usuli mos?",
       "options": [
-        "Kamroq xotira oladi",
-        "Markazdan barcha qo'shnilar markazigacha masofa bir xil - qo'shnilar bo'yicha agregatsiya va silliqlash soddaroq",
-        "Ular aniq yer yuzini qoplaydi, buzilishsiz",
-        "Ular faqat bitta rezolyutsiyaga ega"
+        "Online GPU model servis, har so'rovda",
+        "Kunlik batch job, natija jadvalga yoziladi va UI shu jadvaldan o'qiydi",
+        "Edge, trekerning ichida",
+        "Har GPS nuqtada streaming inference"
       ],
       "answer": 1,
-      "why": "Kvadratda ikki xil, uchburchakda uch xil qo'shni masofasi bor; olti burchakda bitta."
+      "why": "Natija sekin o'zgaradi. Batch eng arzon va sodda; online servis bu yerda keraksiz murakkablik."
     },
     {
-      "q": "Batch matching (1-2 s oyna) ning greedy ga nisbatan narxi nima?",
+      "q": "Yangi ranking modelini real foydalanuvchilarga ta'sir qilmasdan latency va xatolar bo'yicha tekshirish usuli qaysi?",
       "options": [
-        "Umumiy ETA yomonlashadi",
-        "Har bir so'rovga oyna davomiyligicha kechikish va murakkab optimallashtirish qo'shiladi",
-        "Ikki marta band qilish xavfi oshadi",
-        "Geo-indeks kerak bo'lmaydi"
+        "Darhol 100% trafikka chiqarish",
+        "Shadow deploy: model real trafikni qayta ishlaydi, natija faqat log qilinadi va eski model bilan solishtiriladi",
+        "Faqat offline baholash",
+        "Modelni ishlab chiquvchi noutbukida sinash"
       ],
       "answer": 1,
-      "why": "Batch global yaxshiroq natija beradi, lekin har so'rov oyna tugashini kutadi."
+      "why": "Shadow real yuklama va kirishlarda xavfsiz tekshiruv beradi. Keyin canary yoki A/B bilan biznes ta'siri o'lchanadi."
+    },
+    {
+      "q": "Yangi turdagi ДУТ datchiklari o'rnatilgach, yoqilg'i anomaliya modeli soxta ogohlantirishlarni ko'paytirdi, servis latency va xatolari normal. Bu nima va qanday aniqlanadi?",
+      "options": [
+        "Infratuzilma nosozligi; CPU monitoringi bilan",
+        "Data drift: kirish feature taqsimoti o'zgargan; feature va prediction taqsimotini datchik turi bo'yicha monitoring qilish kerak",
+        "Kafka lag; consumer lag metrikasi bilan",
+        "Concept drift emas, faqat tasodif"
+      ],
+      "answer": 1,
+      "why": "ML ga xos monitoring (feature va prediction drift) oddiy servis metrikalarida ko'rinmaydigan muammolarni ushlaydi."
+    },
+    {
+      "q": "Model servis 300 ms timeout bilan javob bermadi. Recommendation sahifasi uchun to'g'ri xatti-harakat qaysi?",
+      "options": [
+        "Foydalanuvchiga 500 xato ko'rsatish",
+        "Oddiy fallback (mashhur yoki qoidalar asosidagi ro'yxat) qaytarish va hodisani log qilish",
+        "Cheksiz kutish",
+        "Sahifani bo'sh qoldirib, qayta yuklashni so'rash"
+      ],
+      "answer": 1,
+      "why": "Graceful degradation: ML qismi ishlamay qolishi butun sahifa ishlamay qolishiga aylanmasligi kerak."
     }
   ]
 }

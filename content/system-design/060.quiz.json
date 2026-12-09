@@ -2,114 +2,89 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Mobil ilova 2 GB video yuklaydi. Eng to'g'ri arxitektura qaysi?",
-      "options": [
-        "Video NestJS API'ga multipart/form-data bilan yuboriladi, API xotiraga o'qib S3'ga yozadi",
-        "API faqat ruxsat beradi (server tanlagan kalit bilan multipart pre-signed URL'lar), baytlar klientdan to'g'ridan-to'g'ri object storage'ga ketadi",
-        "Video base64 qilib JSON ichida yuboriladi",
-        "Video PostgreSQL bytea ustuniga yoziladi"
-      ],
-      "answer": 1,
-      "why": "To'g'ridan-to'g'ri yuklash API server tarmog'i, xotirasi va timeout'larini fayl baytlaridan ozod qiladi; multipart esa uzilishlarga chidamli."
+      "q": "Limit: fixed window bilan daqiqasiga 100 so'rov. Eng yomon holatda klient 2 soniya ichida nechta so'rov o'tkaza oladi?",
+      "options": ["100", "Taxminan 103", "200", "Cheksiz"],
+      "answer": 2,
+      "why": "Oynaning oxirgi soniyasida 100 ta va keyingi oynaning birinchi soniyasida yana 100 ta - ikkala oynada limit buzilmagan, lekin 2 soniyada 200."
     },
     {
-      "q": "1 TiB faylni S3 multipart bilan 100 MiB bo'laklarda yuklash mumkinmi?",
-      "options": [
-        "Ha, muammo yo'q",
-        "Yo'q: ~10 486 bo'lak kerak, chegara esa 10 000; bo'lakni kamida ~105 MiB qilish kerak",
-        "Yo'q: maksimal obyekt 5 GB",
-        "Ha, lekin faqat Glacier class'ida"
-      ],
+      "q": "Sliding window counter: limit daqiqasiga 50, joriy oyna 15 soniya oldin boshlangan, joriy oynada 18, oldingi oynada 42 so'rov. Taxminiy son qancha?",
+      "options": ["60", "49.5", "28.5", "42"],
       "answer": 1,
-      "why": "1 TiB / 100 MiB = 10 485.76 bo'lak. Multipart 10 000 bo'lak bilan cheklangan, bo'lak hajmi 5 MiB - 5 GiB."
+      "why": "42 x (60 - 15)/60 + 18 = 42 x 0.75 + 18 = 49.5. Limitdan past, so'rov qabul qilinadi."
     },
     {
-      "q": "S3 Standard 11 ta to'qqiz chidamlilikka ega. Dasturchi xato bilan prefiks bo'yicha barcha obyektlarni o'chirdi. Nima himoya qiladi?",
-      "options": [
-        "11 ta to'qqiz chidamlilik obyektlarni avtomatik tiklaydi",
-        "Hech narsa; chidamlilik apparat nosozliklaridan himoya qiladi - inson xatosidan versioning, Object Lock va boshqa hisob/regionga replikatsiya himoya qiladi",
-        "Erasure coding o'chirilgan obyektni tiklaydi",
-        "3 ta Availability Zone'dagi nusxalar o'chmaydi"
-      ],
-      "answer": 1,
-      "why": "Chidamlilik - qurilma va zona yo'qolishiga qarshi. To'g'ri berilgan DELETE buyrug'i barcha nusxalarga tegishli."
+      "q": "Token bucket: sig'im B = 20, tezlik r = 100 token/daqiqa. Boshida chelak to'la. Bitta daqiqa ichida eng ko'pi bilan nechta so'rov o'tishi mumkin?",
+      "options": ["20", "100", "Taxminan 120", "200"],
+      "answer": 2,
+      "why": "Boshidagi to'la chelak (20) va daqiqa davomida to'ldirilgan tokenlar (100): jami taxminan 120. Uzoq muddatda o'rtacha r ga teng."
     },
     {
-      "q": "Erasure coding k = 6 ma'lumot va m = 3 parity bo'lagi bilan. Joy sarfi va chidamlilik qanday?",
-      "options": [
-        "3x joy, 2 ta bo'lak yo'qolishiga chidaydi",
-        "1.5x joy, istalgan 3 ta bo'lak yo'qolishiga chidaydi",
-        "1.5x joy, faqat 1 ta bo'lak yo'qolishiga chidaydi",
-        "9x joy, 6 ta bo'lak yo'qolishiga chidaydi"
-      ],
+      "q": "10 ta API instance, har biri xotirada o'z hisoblagichini yuritadi, limit 100/daqiqa. Load balancer so'rovlarni teng taqsimlasa, klient amalda nechta so'rov o'tkaza oladi?",
+      "options": ["100", "Taxminan 1 000", "10", "Taxminan 110"],
       "answer": 1,
-      "why": "9/6 = 1.5x saqlash; istalgan 6 ta bo'lak obyektni tiklash uchun yetarli, ya'ni 3 tasi yo'qolishi mumkin. 3 nusxali replikatsiya 3x joy oladi."
+      "why": "Har instance alohida 100 ga ruxsat beradi: 10 x 100 = 1 000. Distributed limiter uchun umumiy store yoki ulushlarni taqsimlash kerak."
     },
     {
-      "q": "Mobil klientlar ko'p multipart yuklashlarni yarmida tashlab ketadi. Hisobda storage narxi o'sib bormoqda, lekin LIST'da yangi obyektlar ko'rinmaydi. Sabab va yechim?",
+      "q": "Rate limiter Redis'da GET, keyin tekshirish, keyin SET bilan yozilgan. Yuqori yuklamada limit ba'zan oshib ketadi. Sababi va yechimi?",
       "options": [
-        "S3 xatosi; supportga yozish",
-        "Tugallanmagan multipart bo'laklari saqlanadi va pul turadi; AbortIncompleteMultipartUpload lifecycle qoidasi kerak",
-        "Versioning yoqilgan; uni o'chirish kerak",
-        "Glacier'ga ko'chirish kerak"
+        "Redis sekin; Redis'ni kattaroq serverga ko'chirish",
+        "Read-modify-write race: ikki instance bir xil qiymatni o'qiydi; yechim - Lua script bilan atomik o'qish-qaror-yozish",
+        "TTL juda qisqa; TTL'ni oshirish",
+        "Kalitlar soni ko'p; kalitlarni birlashtirish"
       ],
       "answer": 1,
-      "why": "Bo'laklar Complete yoki Abort bo'lguncha saqlanadi va obyekt sifatida ko'rinmaydi. Lifecycle qoidasi ularni N kundan keyin avtomatik tozalaydi."
+      "why": "Alohida buyruqlar orasida boshqa instance qiymatni o'zgartiradi. Lua script Redis'da atomik bajariladi va bitta round trip oladi."
     },
     {
-      "q": "Pre-signed PUT URL'ni yaratishda kalitni klient yuborgan fayl nomidan olish (masalan tenants/42/ + klient nomi). Asosiy xavf?",
+      "q": "Token bucket Lua script'ida vaqt nega ilova serveridan emas, Redis TIME buyrug'idan olinadi?",
       "options": [
-        "Fayl nomi juda uzun bo'lishi mumkin",
-        "Klient '../' yoki boshqa yo'l bilan boshqa tenant prefiksiga yozishi yoki mavjud obyektni bosib yozishi mumkin",
-        "S3 Unicode nomlarni qabul qilmaydi",
-        "Xavf yo'q"
+        "Redis vaqti aniqroq formatda",
+        "Turli ilova serverlarining soatlari farq qilishi mumkin va bu refill hisobini buzadi; bitta manba izchillik beradi",
+        "Lua'da Date funksiyasi yo'q",
+        "Bu faqat uslub masalasi"
       ],
       "answer": 1,
-      "why": "Kalitni server yaratishi kerak (masalan UUIDv7 bilan). Pre-signed PUT mavjud obyektni almashtiradi, klient nomi faqat metadata bo'lishi kerak."
+      "why": "Soat farqi bilan bir server chelakni ortiqcha to'ldiradi, boshqasi kam. Barcha qarorlar bitta vaqt manbasiga tayanishi kerak."
     },
     {
-      "q": "Brauzerdan yuklashda fayl hajmini 1 MiB dan 10 MiB gacha oralig'ida majburlash kerak. Qaysi mexanizm buni to'g'ridan-to'g'ri qo'llab-quvvatlaydi?",
+      "q": "Redis 2 daqiqa javob bermayapti. Login endpoint'i va umumiy GET /vehicles endpoint'i uchun eng asosli siyosat?",
       "options": [
-        "Oddiy pre-signed PUT URL'ning ExpiresIn parametri",
-        "POST policy'dagi content-length-range sharti",
-        "Content-Type header'i",
-        "Bucket nomi"
+        "Ikkalasi ham fail-closed",
+        "Ikkalasi ham fail-open",
+        "Login fail-closed (bruteforce xavfi), GET /vehicles fail-open va lokal zaxira limit bilan",
+        "Login fail-open, GET /vehicles fail-closed"
       ],
-      "answer": 1,
-      "why": "POST policy content-length-range bilan minimal va maksimal hajmni belgilaydi. Pre-signed PUT diapazonni emas, faqat aniq Content-Length'ni imzolashi mumkin."
+      "answer": 2,
+      "why": "Xavfsizlik-kritik endpoint himoyasiz qolmasligi kerak, umumiy API esa rate limiter sababli butunlay o'chmasligi kerak."
     },
     {
-      "q": "Fayl S3'ga yuklandi, lekin klient complete endpoint'ini chaqirmasdan ilovani yopdi. Bazada yozuv pending holatida. To'g'ri yondashuv?",
-      "options": [
-        "Faylni darhol foydalanuvchiga ko'rsatish",
-        "Holat mashinasi: faqat ready holat ko'rsatiladi; eskirgan pending yozuvlarni tozalovchi job va yuklash prefiksidagi hali tasdiq olmagan obyektlar uchun lifecycle o'chirish",
-        "Baza va S3'ni bitta tranzaksiyada yozish",
-        "Klient qaytib kelguncha kutish"
-      ],
-      "answer": 1,
-      "why": "Object storage va baza o'rtasida umumiy tranzaksiya yo'q. Baza holat manbai bo'lib, ikki tomonlama nomuvofiqliklar fon jarayonlari bilan tozalanadi."
+      "q": "Sliding window log 1 million faol klient uchun, limit 1 000/daqiqa. MEMORY USAGE o'lchovi 1 000 elementli sorted set uchun 118 000 bayt ko'rsatdi (skiplist encoding). Eng yomon holatda xotira taxminan qancha?",
+      "options": ["118 MB", "1.2 GB", "Taxminan 118 GB", "1.2 TB"],
+      "answer": 2,
+      "why": "1 000 000 x 118 000 B = 1.18 x 10^11 B ≈ 118 GB. Shuning uchun katta masshtabda sliding window counter yoki token bucket afzal."
     },
     {
-      "q": "S3 event notification orqali thumbnail yaratuvchi worker ba'zan bir xil obyekt uchun ikki marta ishga tushadi. Bu xatomi va nima qilish kerak?",
+      "q": "Korporativ mijozning 300 xodimi bitta ofisdan ishlaydi va tez-tez 429 oladi, garchi har biri kam so'rov yuborsa ham. Eng ehtimoliy sabab?",
       "options": [
-        "S3 xatosi, bunday bo'lmasligi kerak",
-        "Kutilgan holat: notification'lar at-least-once yetkaziladi; worker idempotent bo'lishi kerak (natija deterministik kalitga, holat tekshiruvi)",
-        "Worker'ni bitta instance'ga cheklash kerak",
-        "Notification'larni o'chirib, cron ishlatish shart"
+        "Token bucket noto'g'ri ishlaydi",
+        "Limit IP bo'yicha qo'yilgan va hamma NAT ortida bitta tashqi IP'dan chiqadi",
+        "Redis xotirasi to'lgan",
+        "Ularning brauzeri retry qilyapti"
       ],
       "answer": 1,
-      "why": "AWS notification'larni kamida bir marta yetkazishga mo'ljallagan va dublikatlar mumkin. Idempotent iste'molchi buni xavfsiz qiladi."
+      "why": "NAT yoki CGNAT ortida ko'p foydalanuvchi bitta IP'ga tushadi. Autentifikatsiyadan keyin foydalanuvchi yoki tenant bo'yicha cheklash kerak."
     },
     {
-      "q": "Har biri 20 KB bo'lgan 50 million mayda obyekt (thumbnail) Standard-IA class'iga ko'chirilmoqchi. Qaysi nuance narxni kutilganidan oshiradi?",
+      "q": "429 va 503 javoblarining farqi qaysi?",
       "options": [
-        "IA'da o'qish bepul",
-        "IA'da 128 KB dan kichik obyektlar 128 KB deb hisoblanadi va 30 kunlik minimal saqlash muddati bor",
-        "IA'da obyektlar siqiladi",
-        "IA faqat 5 GB dan katta obyektlar uchun"
+        "Farqi yo'q, ikkalasi ham 'keyinroq urinib ko'ring'",
+        "429 - klient o'z limitidan oshgan; 503 - server hozir umuman xizmat ko'rsata olmaydi (masalan load shedding)",
+        "429 faqat GET uchun, 503 POST uchun",
+        "503 klient xatosi, 429 server xatosi"
       ],
       "answer": 1,
-      "why": "20 KB obyekt 128 KB deb hisoblanadi - hisoblanadigan hajm 6 baravardan ko'p oshadi. Mayda obyektlar uchun arzon class'lar ko'pincha foydasiz."
+      "why": "RFC 6585 bo'yicha 429 foydalanuvchi ko'p so'rov yuborganini bildiradi. Ularni aralashtirish klientlarning retry xatti-harakatini noto'g'ri qiladi."
     }
   ]
 }

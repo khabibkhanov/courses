@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "SSTable ichidagi kalitlar saralangan bo'lgani uchun qaysi imkoniyat paydo bo'ladi?",
+      "q": "Append-only log'da crash'dan keyin qayta tiklash nega in-place yangilashga qaraganda soddaroq?",
       "options": [
-        "Har bir kalitni RAM'dagi hash map'da saqlash shart emas: har bir blokning birinchi kaliti (siyrak indeks) yetarli",
-        "Fayllarni hech qachon birlashtirish shart emas",
-        "Yozish random IO bilan bajariladi",
-        "Bloom filter keraksiz bo'ladi"
-      ],
-      "answer": 0,
-      "why": "Saralangan faylda kalit ikki indeks yozuvi orasidagi blokda ekani aniq; blokni o'qib ichida qidirish mumkin."
-    },
-    {
-      "q": "LSM'da yo'q kalitni qidirish nega eng qimmat holat?",
-      "options": [
-        "Chunki yo'q kalit WAL'ga yoziladi",
-        "Chunki memtable, L0 ning barcha fayllari va har bir darajadan bittadan fayl tekshirilishi kerak",
-        "Chunki compaction to'xtatiladi",
-        "Chunki faqat oxirgi darajani tekshirish kerak"
+        "Chunki log hech qachon diskka yozilmaydi",
+        "Chunki faqat oxirgi yozuv chala qolishi mumkin va uni CRC bilan aniqlab kesish yetarli; mavjud ma'lumot ustidan yozilmaydi",
+        "Chunki append-only log fsync talab qilmaydi",
+        "Chunki log har doim RAM'da saqlanadi"
       ],
       "answer": 1,
-      "why": "Mavjud kalit birinchi topilgan joyda to'xtaydi, yo'q kalit esa hamma joyni ko'radi. Bloom filter aynan shu holatni arzonlashtiradi."
+      "why": "In-place yangilashda yarim yozilgan sahifa eski va yangi ma'lumot aralashmasi bo'lib qolishi mumkin; append-only'da eski qism o'zgarmaydi."
     },
     {
-      "q": "Har bir kalitga 10 bit ajratilgan Bloom filter, optimal k bilan. Kutilgan false positive darajasi taxminan qancha?",
+      "q": "Bitcask uslubidagi engine'da 200 mln kalit bor, keydir'da bir kalitga 80 bayt ketadi (masala sharti). Qiymatlar o'rtacha 2 KB. Keydir uchun qancha RAM kerak?",
       "options": [
-        "10%",
-        "0.01%",
-        "1%",
-        "0%"
+        "Taxminan 400 GB",
+        "Taxminan 1.6 GB",
+        "Taxminan 16 GB",
+        "Taxminan 160 MB"
       ],
       "answer": 2,
-      "why": "(1 - e^(-7/10))^7 taxminan 0.82%; klassik qoida: 1% uchun taxminan 9.6 bit/kalit."
+      "why": "2 x 10^8 x 80 B = 16 GB. Keydir hajmi qiymatlar hajmiga emas, kalitlar soniga bog'liq."
     },
     {
-      "q": "1 mlrd kalit uchun 10 bit/kalit Bloom filterlar jami qancha RAM oladi?",
+      "q": "Qaysi yuklama Bitcask uslubidagi in-memory hash index uchun eng mos?",
       "options": [
-        "125 MB",
-        "12.5 GB",
-        "10 GB",
-        "1.25 GB"
-      ],
-      "answer": 3,
-      "why": "10^9 x 10 bit = 10^10 bit = 1.25 x 10^9 bayt."
-    },
-    {
-      "q": "Append-only telemetriya (update yo'q, 90 kunlik TTL) uchun Cassandra'da qaysi compaction strategiyasi eng mos?",
-      "options": [
-        "Leveled - chunki o'qish amplification'i past",
-        "Size-tiered - chunki u standart",
-        "Compaction'ni o'chirib qo'yish",
-        "Time-window - eski oynalar qayta yozilmaydi va TTL tugaganda butun SSTable tashlanadi"
-      ],
-      "answer": 3,
-      "why": "Takrorlanmaydigan append-only ma'lumotni leveled bilan qayta-qayta yozish foydasiz; TWCS TTL'li time-series uchun mo'ljallangan."
-    },
-    {
-      "q": "Leveled compaction'da write amplification nega yuqori?",
-      "options": [
-        "Chunki L darajadagi fayl L+1 dagi taxminan 10 ta qoplanuvchi fayl bilan birlashtirilib, har darajada ma'lumot ko'p marta qayta yoziladi",
-        "Chunki leveled compaction WAL'ni ikki marta yozadi",
-        "Chunki Bloom filterlar har compaction'da qayta quriladi",
-        "Chunki L0 fayllari hech qachon compaction qilinmaydi"
+        "Nisbatan kam kalit (masalan, 100 ming qurilma), har birining qiymati tez-tez yangilanadi va faqat kalit bo'yicha o'qiladi",
+        "Milliardlab kalit va vaqt oralig'i bo'yicha so'rovlar",
+        "Kalitning prefiksi bo'yicha qidirish",
+        "Analitik agregatsiyalar (SUM, GROUP BY)"
       ],
       "answer": 0,
-      "why": "Darajalar orasidagi 10x nisbat har bir o'tishda taxminan 10 baravar qayta yozishni anglatadi; RocksDB tuning qo'llanmasi misolida jami 1 + 2 + 10 + 10 + 10 = 33."
+      "why": "Barcha kalitlar RAM'ga sig'adi, yozish - append, o'qish - bitta disk o'qishi. Range va prefiks so'rovlari hash bilan ishlamaydi."
     },
     {
-      "q": "Cassandra'da gc_grace_seconds 10 kundan 1 soatga tushirildi, lekin repair haftada bir marta ishlaydi. Qanday xavf paydo bo'ladi?",
+      "q": "Append-only logda kalit o'chirilganda nima yoziladi va u nega kerak?",
       "options": [
-        "Disk tezroq to'ladi",
-        "O'chirish paytida ishlamagan replika qaytganda, boshqa replikalarda tombstone allaqachon tozalangan bo'lsa, o'chirilgan ma'lumot qayta tiriladi",
-        "Yozishlar bloklanadi",
-        "Bloom filterlar buziladi"
+        "Hech narsa, kalit faqat RAM'dan o'chiriladi",
+        "Eski yozuv joyida nol bilan to'ldiriladi",
+        "Tombstone yozuvi qo'shiladi; merge paytida kalitning eski qiymatlarini tashlash uchun belgi bo'ladi",
+        "Butun segment qayta yoziladi"
+      ],
+      "answer": 2,
+      "why": "Log o'zgarmas, shuning uchun o'chirish ham yozuv sifatida qo'shiladi. Tombstone bo'lmasa, crash'dan keyin keydir eski segmentdan kalitni qayta tiklaydi."
+    },
+    {
+      "q": "PostgreSQL'da `CREATE INDEX ON t USING hash (device_uuid)` yaratildi. Qaysi so'rov bu indeksdan foydalana OLMAYDI?",
+      "options": [
+        "WHERE device_uuid = '...'",
+        "JOIN devices d ON d.device_uuid = t.device_uuid (nested loop ichida tenglik)",
+        "WHERE device_uuid = $1 (prepared statement parametri bilan)",
+        "WHERE device_uuid BETWEEN 'a' AND 'f' ORDER BY device_uuid"
+      ],
+      "answer": 3,
+      "why": "PostgreSQL hash index faqat = operatorini qo'llaydi; u faqat 4 baytlik xeshni saqlaydi, tartib yo'q."
+    },
+    {
+      "q": "Ingest servisi 4 000 yozuv/s qabul qiladi, bitta fsync 1 ms davom etadi va bitta yozuvchi ketma-ket ishlaydi. Har yozuvdan keyin fsync qilinsa nima bo'ladi?",
+      "options": [
+        "Muammo yo'q, SSD sekundiga gigabaytlar yozadi",
+        "Throughput taxminan 1 000 yozuv/s bilan chegaralanadi; group commit kerak",
+        "Throughput 4 000 dan oshadi, chunki fsync parallel",
+        "fsync faqat o'qishga ta'sir qiladi"
       ],
       "answer": 1,
-      "why": "Grace period replikalar tombstone'ni olishi uchun vaqt; repair siklidan qisqa bo'lsa, zombi ma'lumot paydo bo'ladi."
+      "why": "1 ms fsync bilan ketma-ket 1 soniyada ~1 000 fsync. Muammo bayt hajmida emas, fsync sonida; group commit bir fsync bilan ko'p yozuvni qamraydi."
     },
     {
-      "q": "Bloom filter qaysi so'rovga yordam BERMAYDI?",
+      "q": "Redis'da `appendfsync everysec` ishlatiladi. Server elektr o'chishi bilan to'xtadi. Eng yomon holatda nima yo'qoladi?",
       "options": [
-        "GET vehicle:1042 aniq kalit bo'yicha",
-        "Prefix Bloom bilan: bu faylda vehicle_id=1042 ning birorta yozuvi bormi",
-        "Mavjud bo'lmagan kalitni qidirish",
-        "ts BETWEEN 10:00 AND 11:00 bo'yicha barcha mashinalar bo'ylab oraliq skan"
-      ],
-      "answer": 3,
-      "why": "Oraliq skanida qaysi aniq kalitlarni tekshirish kerakligi oldindan noma'lum; filter faqat aniq kalit yoki prefiks uchun javob beradi."
-    },
-    {
-      "q": "LSM'da ko'p sonli DELETE'dan keyin disk hajmi darhol kamaymadi, hatto biroz oshdi. Sababi?",
-      "options": [
-        "Bu bug",
-        "WAL o'chirilmaydi",
-        "O'chirish tombstone yozuvi qo'shadi; eski qiymat va tombstone faqat keyingi compaction'da olib tashlanadi",
-        "Memtable diskka qayta yoziladi"
-      ],
-      "answer": 2,
-      "why": "Append-only tuzilmada o'chirish ham yozuv; joy faqat compaction'da qaytadi."
-    },
-    {
-      "q": "Telemetriya: 1 MB/s ilova yozuvi, leveled compaction bilan WA taxminan 30. Disk kuniga qancha yozadi?",
-      "options": [
-        "Taxminan 2.6 TB",
-        "Taxminan 86 GB",
-        "Taxminan 30 MB",
-        "Taxminan 260 GB"
+        "Oxirgi 1 soniyagacha bo'lgan yozishlar",
+        "Hech narsa",
+        "Oxirgi AOF rewrite'dan keyingi barcha yozishlar",
+        "Butun ma'lumot"
       ],
       "answer": 0,
-      "why": "1 MB/s x 30 = 30 MB/s; 30 MB x 86 400 s taxminan 2.6 TB/kun - jonli ma'lumotdan ham ko'p, shuning uchun time-series uchun TWCS afzal."
+      "why": "everysec soniyada bir marta fsync qiladi; oxirgi fsync'dan keyin page cache'da qolgan yozishlar yo'qolishi mumkin."
+    },
+    {
+      "q": "Kafka offset indeksi (.index) nega siyrak (har ~4096 baytda bitta yozuv) bo'lishi mumkin?",
+      "options": [
+        "Chunki Kafka faqat oxirgi xabarni o'qiydi",
+        "Chunki offsetlar xesh qilinadi",
+        "Chunki indeks to'liq RAM'da saqlanadi",
+        "Chunki segmentdagi yozuvlar offset bo'yicha tartiblangan: eng yaqin pastki indeks yozuvidan qisqa skan bilan kerakli joy topiladi"
+      ],
+      "answer": 3,
+      "why": "Tartiblangan ma'lumotda har bir kalitni indekslash shart emas. Bu SSTable siyrak indeksining aynan o'zi (14-dars)."
+    },
+    {
+      "q": "Compaction/merge jarayoni haqidagi qaysi gap to'g'ri?",
+      "options": [
+        "Merge vaqtida barcha o'qish va yozishlar to'xtatiladi",
+        "Merge yangi faylga yozadi; eski immutable segmentlar merge tugaguncha o'qish uchun ishlayveradi, keyin o'chiriladi",
+        "Merge faqat aktiv segment ustida bajariladi",
+        "Merge write amplification'ni kamaytiradi"
+      ],
+      "answer": 1,
+      "why": "Immutable segmentlar tufayli compaction qulfsiz ishlaydi. Lekin u ma'lumotni qayta yozgani uchun write amplification'ni oshiradi."
+    },
+    {
+      "q": "PostgreSQL commit paytida nega o'zgargan barcha ma'lumot sahifalarini emas, faqat WAL'ni flush qiladi?",
+      "options": [
+        "Chunki ma'lumot sahifalari hech qachon diskka yozilmaydi",
+        "Chunki WAL siqilgan",
+        "Chunki WAL ketma-ket yoziladi va uni sinxronlash tarqoq sahifalarni flush qilishdan ancha arzon; crash'da sahifalar WAL'dan qayta tiklanadi",
+        "Chunki sahifalar har doim RAM'da qoladi va crash'da yo'qolmaydi"
+      ],
+      "answer": 2,
+      "why": "Write-ahead qoidasi: o'zgarish avval logga tushadi, sahifalar keyinroq (checkpoint) yoziladi, crash'dan keyin REDO bilan tiklanadi."
     }
   ]
 }

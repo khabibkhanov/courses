@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "API servis 8 instance dan 20 instance ga autoscale bo'ldi. Har bir instance da DB pool 10 ta, PostgreSQL max_connections = 100. Nima bo'ladi?",
+      "q": "Yangi modul uchun baza tanlashda birinchi qadam qaysi?",
       "options": [
-        "Throughput 2.5 baravar oshadi",
-        "200 ulanish kerak bo'ladi, limitdan oshadi, yangi instance lar bazaga ulana olmaydi yoki xato beradi",
-        "PostgreSQL avtomatik ravishda limitni oshiradi",
-        "Pool lar avtomatik ravishda 5 tagacha kichrayadi"
+        "Eng tez benchmark natijasiga ega bazani tanlash",
+        "Asosiy kirish yo'llari jadvalini tuzish: so'rov, kalit, turi, chastota, latency va yangilik talabi",
+        "Jamoaning eng ko'p yulduzli GitHub loyihasini tanlash",
+        "Darhol prototip yozish"
       ],
       "answer": 1,
-      "why": "20 x 10 = 200 > 100. Yechim - PgBouncer kabi pooler yoki instance soni x pool hajmini baza limitidan pastda ushlash."
+      "why": "Model va engine so'rov shaklidan kelib chiqadi; kirish yo'llari qarorning yarmini beradi."
     },
     {
-      "q": "USL da alpha = 0.05, beta = 0.0001. Taxminan nechta serverdan keyin server qo'shish throughput ni kamaytira boshlaydi?",
+      "q": "Video hodisalar moduli: kuniga 40 000 hodisa (har biri 2 KB metadata va 1.9 MB klip). Eng oqilona saqlash?",
       "options": [
-        "97",
-        "20",
-        "50",
-        "1000"
-      ],
-      "answer": 0,
-      "why": "N* = sqrt((1 - alpha) / beta) = sqrt(0.95 / 0.0001) = sqrt(9500), taxminan 97."
-    },
-    {
-      "q": "USL dagi beta (coherency) hadi nimani ifodalaydi?",
-      "options": [
-        "Ishning parallel qilib bo'lmaydigan ulushini",
-        "Tarmoq o'tkazuvchanligini",
-        "Disk IO tezligini",
-        "Tugunlar o'zaro kelishishi va ma'lumotni sinxronlash narxini, u N(N-1) bilan o'sadi"
+        "Klip va metadatani PostgreSQL bytea ustunida",
+        "Hammasini Cassandra'ga",
+        "Hammasini Redis'da",
+        "Metadata - mavjud PostgreSQL, klip - object storage, bazada faqat havola"
       ],
       "answer": 3,
-      "why": "Alpha - umumiy resurs uchun navbat (contention), beta - tugunlar orasidagi koordinatsiya narxi. Beta tufayli retrograde scaling paydo bo'ladi."
+      "why": "Metadata yiliga taxminan 29 GB - PostgreSQL uchun kichik; klip yiliga taxminan 27 TB - object storage vazifasi."
     },
     {
-      "q": "Servis session ni xotirada saqlaydi va LB da sticky session yoqilgan. Rolling deploy paytida nima bo'ladi?",
+      "q": "Notion PostgreSQL'ni shard qilishining blogda keltirilgan asosiy sababi?",
       "options": [
-        "Hech narsa, sticky session hamma narsani hal qiladi",
-        "LB session ni yangi instance ga ko'chiradi",
-        "Almashtirilgan instance dagi foydalanuvchilar session ni yo'qotadi va qayta login qilishi kerak bo'ladi",
-        "Deploy sticky session tufayli bloklanadi"
-      ],
-      "answer": 2,
-      "why": "Sticky session state ni instance ga bog'laydi. Instance o'chsa, state yo'qoladi. Shuning uchun session tashqi saqlashga (Redis) yoki token ga chiqariladi."
-    },
-    {
-      "q": "Let's Encrypt asosiy bazani nega sharding qilmay, bitta kuchli primary da ushlab turadi?",
-      "options": [
-        "MariaDB sharding ni qo'llab-quvvatlamaydi",
-        "Murakkablikni kamaytirish xavfsizlik, ishonchlilik va qo'llab-quvvatlash uchun muhim, apparat yangilanishi esa hozircha yetarli",
-        "Sharding qimmatroq apparat talab qiladi",
-        "Ularning yuklamasi juda kichik"
-      ],
-      "answer": 1,
-      "why": "Ular ongli ravishda bitta primary + o'qish replikalari modelini tanlagan va vertical yangilanish bilan latency ni sezilarli kamaytirgan."
-    },
-    {
-      "q": "Quyidagilardan qaysi biri yashirin state EMAS?",
-      "options": [
-        "So'rov ichida hisoblangan va javob qaytgach tashlab yuboriladigan oraliq natija",
-        "Har bir instance da ishlaydigan node-cron vazifasi",
-        "Foydalanuvchi yuklagan faylni /tmp ga saqlash",
-        "Xotiradagi rate limit hisoblagichi"
+        "VACUUM muntazam to'xtab qolgani va TXID wraparound xavfi",
+        "PostgreSQL JOIN'larni qo'llamagani",
+        "Litsenziya narxi",
+        "Full-text qidiruv yo'qligi"
       ],
       "answer": 0,
-      "why": "Bitta so'rov doirasidagi vaqtinchalik ma'lumot keyingi so'rovga ta'sir qilmaydi, shuning uchun state hisoblanmaydi. Qolganlari instance lar ko'payganda xato beradi."
+      "why": "20-darsdagi MVCC mexanikasining amaliy oqibati: vacuum yetib ololmasa, bloat va wraparound yozishni to'xtatish xavfini tug'diradi."
     },
     {
-      "q": "Kubernetes da pod SIGTERM olishi bilan darhol chiqib ketadi. Deploy paytida ba'zi so'rovlar connection refused oladi. Asosiy sabab nima?",
+      "q": "Figma CockroachDB, TiDB, Spanner va Vitess'ni ko'rib chiqib, nega PostgreSQL'ni o'zi shard qilishni tanladi?",
       "options": [
-        "SIGTERM noto'g'ri signal",
-        "terminationGracePeriodSeconds juda uzun",
-        "Readiness probe yo'qligi",
-        "Pod ni Service endpoint laridan olib tashlash parallel tarqaladi, ba'zi yo'naltiruvchilar hali eski pod ga trafik yuboradi"
+        "Ular PostgreSQL'dan sekinroq ekani isbotlangan",
+        "Ular SQL'ni qo'llamaydi",
+        "O'sish sur'ati va vaqt zaxirasini hisobga olib migratsiya juda xavfli deb topilgan, RDS PostgreSQL bo'yicha ichki tajriba ham muhim bo'lgan",
+        "Litsenziya taqiqlagan"
+      ],
+      "answer": 2,
+      "why": "Migratsiya xavfi va jamoa tajribasi baza tanlashda texnik xususiyatlar bilan teng og'irlikdagi omillar."
+    },
+    {
+      "q": "Ilova mashina holatini PostgreSQL'ga yozadi va keyin xuddi shu kod Elasticsearch'ga ham yozadi (dual write). Asosiy xavf?",
+      "options": [
+        "Elasticsearch sekinlashadi",
+        "PostgreSQL bloklanadi",
+        "Bitta yozish muvaffaqiyatsiz bo'lsa yoki parallel yozishlar turli tartibda yetib borsa, ikki tizim doimiy nomuvofiq qoladi",
+        "Xavf yo'q, ikkala yozish ham tez"
+      ],
+      "answer": 2,
+      "why": "Ikki tizim orasida atomik yozish yo'q; CDC yoki transactional outbox bilan bitta haqiqat manbaidan hosila qurish kerak."
+    },
+    {
+      "q": "Haydovchi reytingi (top-100, 'men nechanchiman') soniyasiga 300 so'rov. Asosiy ballar PostgreSQL'da. Qaysi yondashuv to'g'ri?",
+      "options": [
+        "Har so'rovda PostgreSQL'da butun jadvalni ORDER BY bilan saralash va ballarni faqat Redis'da saqlash",
+        "Ballar haqiqat manbai sifatida PostgreSQL'da, reyting esa hosila (masalan, Redis sorted set) sifatida va undan qayta qurish mumkin",
+        "Reytingni faqat Redis'da saqlash, PostgreSQL'dan voz kechish",
+        "Har bir reyting uchun alohida MongoDB kolleksiyasi"
+      ],
+      "answer": 1,
+      "why": "Haqiqat manbai bitta bo'lishi kerak; hosila tez o'qish uchun va buzilsa manbadan qayta quriladi."
+    },
+    {
+      "q": "PostgreSQL'da analitik hisobotlar OLTP p99 latency'sini oshirmoqda. Odatda birinchi navbatda nima qilinadi?",
+      "options": [
+        "Darhol ClickHouse klasteri va CDC",
+        "OLTP bazani MongoDB'ga ko'chirish",
+        "Hisobotlarni o'chirish",
+        "Hisobotlarni read replica'ga ko'chirish va/yoki oldindan agregat jadvallar, materialized view; hajm va ad-hoc talab o'sganda ustunli OLAP baza"
       ],
       "answer": 3,
-      "why": "Endpoint olib tashlash va SIGTERM bir-birini kutmaydi. preStop dagi qisqa sleep va yangi so'rov qabul qilishni to'xtatib, borini tugatish shu poygani yopadi."
+      "why": "Avval mavjud stek ichidagi arzon yechimlar; maxsus baza o'lchangan aniq to'siq bo'lganda."
     },
     {
-      "q": "Stack Overflow 2016: bir kunda 209.4 million HTTP so'rov. O'rtacha so'rov/s taxminan qancha?",
+      "q": "DynamoDB yoki Cassandra kabi query-first bazani tanlash qachon xavfli?",
       "options": [
-        "240",
-        "24 000",
-        "2 400",
-        "240 000"
-      ],
-      "answer": 2,
-      "why": "209 420 973 / 86 400, taxminan 2 424 so'rov/s. Cho'qqi bundan yuqori, lekin tartib - minglar."
-    },
-    {
-      "q": "Telemetriya gateway trekerlar bilan uzoq TCP ulanish ushlab turadi. Uni horizontal o'stirishda to'g'ri tamoyil qaysi?",
-      "options": [
-        "Ulanishni stateless qilish kerak, aks holda ko'paytirib bo'lmaydi",
-        "Ulanishdan boshqa hamma state ni tashqariga chiqarish: paket darhol navbatga, onlayn holat Redis ga, instance o'lsa faqat ulanish yo'qoladi",
-        "Faqat vertical o'stirish mumkin",
-        "Sticky session yoqish kifoya"
-      ],
-      "answer": 1,
-      "why": "TCP ulanish tabiatan bitta instance ga bog'liq. Maqsad - instance o'limida ma'lumot emas, faqat ulanish yo'qolishi va qurilma boshqa instance ga qayta ulanishi."
-    },
-    {
-      "q": "Qaysi holatda vertical scaling odatda to'g'ri birinchi qadam?",
-      "options": [
-        "Asosiy relational baza CPU 70% ga yetdi, sharding hali kerak emas",
-        "Stateless API ni 10 baravar yuklamaga tayyorlash",
-        "Bir necha region bo'yicha ishonchlilikni oshirish",
-        "Mijozlar sonining kunlik keskin tebranishiga moslashish"
+        "Kirish yo'llari hali noaniq va tez o'zgarib turganda - yangi so'rov qo'shish yangi jadval yoki indeks va ma'lumot ko'chirishni talab qiladi",
+        "Yozish hajmi katta bo'lganda",
+        "Ma'lumot kalit bo'yicha o'qilganda",
+        "Ko'p region kerak bo'lganda"
       ],
       "answer": 0,
-      "why": "Stateful baza uchun kuchliroq mashina (va o'qish replikasi) sharding dan ancha arzon. Elastiklik va ko'p regionli ishonchlilik esa horizontal yondashuv bilan olinadi."
+      "why": "Relational model kirish yo'llarini oldindan to'liq bilmasdan ham yangi so'rovlar qo'shishga imkon beradi; query-first modelda bu qimmat."
+    },
+    {
+      "q": "Qaror hujjatida (ADR) 'qayta ko'rib chiqish sharti' nima uchun kerak?",
+      "options": [
+        "Rasmiyatchilik uchun",
+        "Investorlar uchun",
+        "Qaror qaysi aniq raqamli sharoitda (masalan, yozish 30 ming/s dan oshsa) eskirishini oldindan belgilaydi, shunda u dogmaga aylanmaydi va har hafta qayta muhokama ham qilinmaydi",
+        "Faqat interview uchun"
+      ],
+      "answer": 2,
+      "why": "Trade-off ma'lum shartlarda to'g'ri; shart o'zgarsa, qaror qayta ko'rilishi kerakligi ko'rinadi."
+    },
+    {
+      "q": "Discord xabarlarni Cassandra'dan ScyllaDB'ga ko'chirdi; Meta MySQL'da InnoDB'ni RocksDB'ga (MyRocks) almashtirdi. Ikkalasidagi umumiy migratsiya strategiyasi?",
+      "options": [
+        "Relational modeldan NoSQL'ga o'tish",
+        "Ma'lumot modeli va API saqlanib, faqat storage engine almashtirilgan - migratsiya xavfi kamaygan",
+        "Barcha ma'lumotni object storage'ga ko'chirish",
+        "Sharding'dan voz kechish"
+      ],
+      "answer": 1,
+      "why": "Model va engine alohida qarorlar (12-dars); modelni saqlab engine'ni almashtirish ilova kodini deyarli o'zgartirmaydi."
     }
   ]
 }

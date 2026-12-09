@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "CQRS haqida qaysi gap to'g'ri?",
+      "q": "Topicda 12 partition bor. Bitta consumer group'da 20 ta consumer ishga tushirildi. Nechta consumer faol o'qiydi?",
       "options": [
-        "CQRS har doim event sourcing'ni talab qiladi",
-        "CQRS har doim alohida o'qish va yozish bazalarini talab qiladi",
-        "CQRS faqat NoSQL bazalarda ishlaydi",
-        "CQRS - o'qish va yozish uchun alohida modellar; bitta baza ichida ham amalga oshirilishi mumkin"
+        "20",
+        "1",
+        "10",
+        "12"
       ],
       "answer": 3,
-      "why": "Fowler va Microsoft qo'llanmasi alohida bazalar ixtiyoriy ekanini ta'kidlaydi. Event sourcing esa alohida pattern."
+      "why": "Guruh ichida har bir partition bir vaqtda faqat bitta consumer'ga biriktiriladi. 8 ta consumer bo'sh turadi."
     },
     {
-      "q": "Command handler bazaga yozadi, keyin Kafka'ga hodisa yuboradi. Ikkalasi orasida jarayon qulasa nima bo'ladi?",
+      "q": "Kalit device_id bo'lgan topicda partitionlar soni 24 dan 36 ga oshirildi. Nima bo'ladi?",
       "options": [
-        "Kafka hodisani avtomatik tiklaydi",
-        "Baza tranzaksiyasi orqaga qaytariladi",
-        "Write model o'zgargan, hodisa yo'q - read model abadiy sinxronlashmaydi (dual write muammosi)",
-        "Hech narsa, projection keyinroq bazani o'qiydi"
+        "Kafka mavjud yozuvlarni avtomatik yangi partitionlarga ko'chiradi",
+        "Hech narsa o'zgarmaydi, hash partitionlar sonidan mustaqil",
+        "Ko'p kalitlar yangi partitionga tushadi, eski yozuvlar eski joyda qoladi va o'tish paytida kalit bo'yicha tartib buzilishi mumkin",
+        "Topic qayta yaratilishi kerak"
       ],
       "answer": 2,
-      "why": "Baza va broker o'rtasida umumiy tranzaksiya yo'q. Transactional outbox yoki CDC kerak."
+      "why": "hash(key) mod N formulasi N o'zgarganda kalitlarni boshqa partitionlarga xaritalaydi, Kafka esa eski ma'lumotni ko'chirmaydi."
     },
     {
-      "q": "Dispetcher haydovchini biriktirish uchun 'haydovchi bo'shmi' tekshiruvini qayerdan qilishi kerak?",
+      "q": "Cho'qqida 24 000 yozuv/s, bitta consumer instansi 1 500 yozuv/s qayta ishlaydi, 2 baravar o'sish zaxirasi kerak. Minimal partitionlar soni?",
       "options": [
-        "Read model'dan, chunki u tezroq",
-        "Write model'dan (aggregate holatidan), chunki read model eskirgan bo'lishi mumkin",
-        "Elasticsearch'dan",
-        "UI cache'idan"
+        "16",
+        "32",
+        "24",
+        "48"
       ],
       "answer": 1,
-      "why": "Invariantlar write tomonida tekshiriladi. Eskirgan read model asosidagi qaror ikki marta biriktirishga olib keladi."
+      "why": "24 000 / 1 500 = 16 consumer, 2 baravar zaxira bilan 32 partition."
     },
     {
-      "q": "Event store'da 1.2 mlrd hodisa, projection 15 000 hodisa/s yozadi, 6 ta parallel worker, Elasticsearch ularning hammasini ko'taradi, yangi hodisalar hisobga olinmaydi. Qayta qurish taxminan qancha davom etadi?",
+      "q": "Consumer har bir poll() da 500 yozuv oladi, har biri 1 s qayta ishlanadi, max.poll.interval.ms default (5 daqiqa). Nima bo'ladi?",
       "options": [
-        "Taxminan 3.7 soat",
-        "Taxminan 1.5 soat",
-        "Taxminan 22 soat",
-        "Taxminan 13 daqiqa"
+        "500 s > 300 s, consumer guruhdan chiqariladi, rebalance bo'ladi, commit qilinmagan yozuvlar boshqa consumer'da qayta ishlanadi",
+        "Hammasi normal, heartbeat alohida thread'da",
+        "Kafka yozuvlarni avtomatik ravishda kichik batch'larga bo'ladi",
+        "Consumer'ning session.timeout.ms oshiriladi"
       ],
       "answer": 0,
-      "why": "1.2 mlrd / (15 000 x 6) = 13 333 s = taxminan 3.7 soat."
+      "why": "poll() lar orasidagi vaqt max.poll.interval.ms dan oshsa, consumer o'lgan deb hisoblanadi. max.poll.records ni kamaytirish kerak."
     },
     {
-      "q": "Projection read model'ni PostgreSQL'da yangilaydi. Qayta ishga tushganda dublikatni oldini olishning eng ishonchli usuli?",
+      "q": "Yangi consumer group yaratildi, auto.offset.reset default qiymatida. Topicda 7 kunlik tarix bor. Guruh nimani o'qiydi?",
       "options": [
-        "Kafka auto commit'ga ishonish",
-        "Hodisalarni ikki marta yubormaslikni producer'dan so'rash",
-        "Har safar read model'ni noldan qurish",
-        "Projection pozitsiyasini read model yangilanishi bilan bitta tranzaksiyada saqlash"
+        "7 kunlik tarixni boshidan",
+        "Xato beradi",
+        "Oxirgi 1 000 ta yozuvni",
+        "Faqat guruh yaratilgandan keyin yozilgan yozuvlarni"
       ],
       "answer": 3,
-      "why": "Pozitsiya va natija atomik saqlansa, qayta ishga tushganda aniq qayerdan davom etish ma'lum va dublikat yo'q."
+      "why": "auto.offset.reset default latest. Tarixni o'qish uchun earliest kerak."
     },
     {
-      "q": "Read model Redis'da, tranzaksiya yo'q. Hodisalar ba'zan tartibsiz kelishi mumkin. Eski hodisa yangisini ustidan yozmasligi uchun nima qilish kerak?",
+      "q": "Nega Kafka TLS yoqilganda CPU ni sezilarli ko'proq ishlatadi?",
       "options": [
-        "Hech narsa, Redis tez",
-        "Redis'ni PostgreSQL bilan almashtirish",
-        "Har bir yozuvda aggregate versiyasini saqlab, faqat kattaroq versiyani qabul qilish",
-        "TTL qo'yish"
+        "TLS da batch ishlamaydi",
+        "TLS page cache'ni o'chiradi",
+        "Shifrlash foydalanuvchi maydonida bo'lgani uchun sendfile (zero-copy) ishlatilmaydi",
+        "TLS da replikatsiya ikki baravar ko'payadi"
       ],
       "answer": 2,
-      "why": "Versiya bilan shartli yozish tartibsizlik va dublikatlardan himoya qiladi."
+      "why": "Kafka hujjatiga ko'ra TLS bilan sendfile ishlatilmaydi, ma'lumot foydalanuvchi maydoniga ko'chirilib shifrlanadi."
     },
     {
-      "q": "Foydalanuvchi o'zgarishni saqlagach, ro'yxatda eski holatni ko'radi va qayta bosadi. Qaysi yechim read-your-writes'ni ta'minlaydi?",
+      "q": "Consumer yozuvlarni boshqa thread'lar pool'iga beradi va darhol yana poll() chaqiradi, auto commit yoqilgan. Qulashda qanday xavf bor?",
       "options": [
-        "Read model'ni o'chirish",
-        "Command javobida versiya qaytarib, query read model shu versiyaga yetguncha kutishi yoki optimistic UI",
-        "Projection'ni sekinlashtirish",
-        "Command'larni sinxron qilish va hech narsa qaytarmaslik"
+        "Faqat dublikat",
+        "Qayta ishlanmagan yozuvlar commit qilingan bo'lishi va yo'qolishi mumkin",
+        "Hech qanday xavf yo'q",
+        "Rebalance bo'lmaydi"
       ],
       "answer": 1,
-      "why": "Versiya bilan kutish, optimistic UI yoki push yangilanish foydalanuvchiga o'z yozuvini ko'rsatadi."
+      "why": "Auto commit poll() ichida oldingi poll qaytargan offset'larni commit qiladi, ular hali pool'da qayta ishlanayotgan bo'lishi mumkin. Bu at-most-once'ga olib keladi."
     },
     {
-      "q": "Fowler CQRS'ni qanday qo'llashni tavsiya qiladi?",
+      "q": "Har bir yozuv mustaqil vazifa (2-30 s), tartib muhim emas, consumer'larni partitionlardan ko'p qo'yish va bitta sekin yozuv boshqalarni to'smasligi kerak. Kafka 4.2+ da eng mos mexanizm?",
       "options": [
-        "Faqat foydasi aniq bo'lgan alohida bounded context'larga, ko'p tizimlar uchun CRUD yetarli",
-        "Har bir yangi loyihada butun tizimga",
-        "Faqat microservice'larda",
-        "Faqat event sourcing bilan birga"
+        "Share group (KIP-932)",
+        "Klassik consumer group, ko'p partition",
+        "Log compaction",
+        "Bitta partition va single consumer"
       ],
       "answer": 0,
-      "why": "Fowler ko'p tizimlar uchun CQRS xavfli murakkablik qo'shishini va uni faqat ma'lum qismlarga qo'llashni aytadi."
+      "why": "Share group per-record acquisition lock, accept/release/reject va partitionlardan ko'p consumer imkonini beradi."
     },
     {
-      "q": "PostgreSQL'da REFRESH MATERIALIZED VIEW CONCURRENTLY nima talab qiladi?",
+      "q": "Kalit sifatida tenant_id tanlandi. Bitta mijozda 5 000 mashina, qolgan 300 mijozda o'rtacha 20 tadan. Asosiy muammo?",
       "options": [
-        "Hech narsa",
-        "Inkremental yangilash rejimi",
-        "Logical replication",
-        "View'da ustunlarga asoslangan, WHERE siz UNIQUE indeks va view allaqachon to'ldirilgan bo'lishi"
+        "Tartib buziladi",
+        "Retention ishlamaydi",
+        "Kafka tenant_id ni kalit sifatida qabul qilmaydi",
+        "Hot partition: katta mijozning hamma yozuvlari bitta partitionga tushib, bitta consumer'ni bo'g'adi"
       ],
       "answer": 3,
-      "why": "CONCURRENTLY o'qishlarni bloklamaydi, lekin UNIQUE indeks talab qiladi. PostgreSQL'da materialized view har doim to'liq qayta hisoblanadi."
+      "why": "Bir xil kalit doim bitta partitionga tushadi. Kalit tartib kerak bo'lgan eng kichik birlik (vehicle_id) bo'lishi kerak."
     },
     {
-      "q": "Qaysi holatda CQRS eng kam asoslangan?",
+      "q": "KRaft rejimida 2 ta controller bir vaqtda ishdan chiqsa ham klaster metadata'si ishlashi uchun nechta controller kerak?",
       "options": [
-        "Dispetcher paneli 6 ta servis ma'lumotini birlashtiradi va 400 so'rov/s",
-        "To'liq matnli qidiruv va tranzaksion yozish bir xil ma'lumotda",
-        "Tenant sozlamalari sahifasi: oddiy CRUD, kam o'qish va yozish",
-        "Event sourcing ishlatilayotgan ledger moduli"
+        "2",
+        "3",
+        "5",
+        "4"
       ],
       "answer": 2,
-      "why": "Oddiy CRUD domen uchun ikki model va asinxron projection'lar faqat murakkablik qo'shadi."
+      "why": "N ta nosozlikka chidash uchun 2N + 1 controller kerak: 2 x 2 + 1 = 5."
     }
   ]
 }

@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Servis bazaga commit qiladi, keyin Kafka'ga yuboradi va yuborish xato bersa 5 marta retry qiladi. Bu dual write muammosini hal qiladimi?",
+      "q": "RF=3, min.insync.replicas=2, acks=all. Ikki broker o'chdi, faqat lider qoldi. Nima bo'ladi?",
       "options": [
-        "Ha, 5 ta retry yetarli",
-        "Yo'q: commit va yuborish orasida jarayon qulasa, retry umuman bajarilmaydi va hodisa yo'qoladi",
-        "Ha, agar Kafka acks=all bo'lsa",
-        "Ha, agar idempotent producer yoqilgan bo'lsa"
+        "Yozish davom etadi, acks=all endi faqat liderni kutadi",
+        "Yozish NotEnoughReplicas bilan rad etiladi, mavjud commit qilingan ma'lumot saqlanadi",
+        "Klaster avtomatik ravishda RF ni 1 ga tushiradi",
+        "Unclean leader election boshlanadi"
       ],
       "answer": 1,
-      "why": "Ikki mustaqil tizimga yozish atomik emas. Retry faqat jarayon tirik bo'lganda ishlaydi."
+      "why": "ISR hajmi (1) min.insync.replicas (2) dan kichik, shuning uchun acks=all yozishlar rad etiladi. Bu availability'ni durability'ga almashtirish."
     },
     {
-      "q": "Transactional outbox'da hodisa qachon brokerga yetkaziladi?",
+      "q": "RF=3, min.insync.replicas=1, acks=all. Ikki follower sekinlashib ISR dan chiqdi. Lider yozuvni qabul qilib ack berdi va darhol diski bilan birga o'ldi. Natija?",
       "options": [
-        "Faqat biznes ma'lumoti bilan birga commit qilingandan keyin, relay orqali",
-        "Tranzaksiya boshlanishi bilan",
-        "Commit'dan oldin, sinxron",
-        "Faqat consumer so'raganda"
+        "Yozuv yo'qolishi mumkin: ISR faqat liderdan iborat edi, acks=all amalda acks=1 ga teng bo'lgan",
+        "Yozuv saqlangan, chunki acks=all edi",
+        "Producer avtomatik ravishda boshqa liderga qayta yozadi",
+        "Follower'lar yozuvni page cache'dan tiklaydi"
       ],
       "answer": 0,
-      "why": "Hodisa biznes ma'lumoti bilan bitta tranzaksiyada saqlanadi. Rollback'da u ham yo'qoladi, commit'dan keyin relay uni yetkazadi."
+      "why": "acks=all joriy ISR ni kutadi. min ISR=1 bo'lgani uchun bitta replika bilan ham yozish qabul qilingan."
     },
     {
-      "q": "Polling relay 'WHERE id > oxirgi_yuborilgan_id' bilan o'qiydi (bigserial). Qanday xavf bor?",
+      "q": "Kafka ISR modeli 2 ta broker nosozligida commit qilingan ma'lumotni yo'qotmaslik uchun nechta replika talab qiladi, Raft esa nechta?",
       "options": [
-        "Hech qanday xavf yo'q",
-        "Bigserial to'lib qoladi",
-        "Hodisalar ikki baravar sekin yuboriladi",
-        "Kichikroq ID olgan, lekin kechroq commit qilgan tranzaksiyaning hodisasi o'tkazib yuborilishi mumkin"
+        "Ikkalasi 5",
+        "ISR 5, Raft 3",
+        "Ikkalasi 3",
+        "ISR 3, Raft 5"
       ],
       "answer": 3,
-      "why": "Ketma-ketlik qiymati olinish tartibida beriladi, commit tartibida emas. published_at IS NULL bo'yicha o'qish yoki log tailing kerak."
+      "why": "ISR bilan f+1 replika f nosozlikka chidaydi, majority quorum esa 2f+1 talab qiladi. f=2 da 3 va 5."
     },
     {
-      "q": "Baza soatiga 6 GB WAL hosil qiladi, bo'sh disk 360 GB. Debezium to'xtadi va slot faol emas. Disk taxminan qancha vaqtda to'ladi?",
+      "q": "O'rtacha 5 000 yozuv/s, 400 bayt, retention 7 kun, RF=3, siqish 4 baravar. Klaster disk hajmi (to'ldirish zaxirasiz) taxminan qancha?",
       "options": [
-        "6 soat",
-        "36 soat",
-        "60 soat",
-        "Hech qachon, PostgreSQL eski WAL'ni o'chiradi"
+        "Taxminan 300 GB",
+        "Taxminan 3.6 TB",
+        "Taxminan 900 GB",
+        "Taxminan 1.2 TB"
       ],
       "answer": 2,
-      "why": "Replication slot o'qilmagan WAL'ni ushlab turadi: 360 / 6 = 60 soat. max_slot_wal_keep_size default -1 (cheksiz)."
+      "why": "5 000 x 400 B = 2 MB/s; x 86 400 = 172.8 GB/kun; x 7 = 1.21 TB; x 3 = 3.63 TB; / 4 = taxminan 907 GB."
     },
     {
-      "q": "max_slot_wal_keep_size qo'yilgan va slot uning chegarasidan oshdi. Natija?",
+      "q": "Consume-transform-produce servisida Kafka tranzaksiyasi ishlatiladi, lekin downstream consumer default sozlamada. Muammo nima?",
       "options": [
-        "Baza yozishni to'xtatadi",
-        "Slot invalid bo'ladi: baza diski qutqariladi, lekin CDC davom eta olmaydi va qayta snapshot kerak",
-        "Debezium avtomatik ravishda yetib oladi",
-        "WAL siqiladi"
+        "Hech qanday muammo yo'q",
+        "Default isolation.level=read_uncommitted, consumer bekor qilingan tranzaksiyalarning yozuvlarini ham ko'radi",
+        "Consumer hech narsa o'qiy olmaydi",
+        "Tranzaksiyalar faqat bitta partitionda ishlaydi"
       ],
       "answer": 1,
-      "why": "Bu ataylab tanlanadigan trade-off: asosiy bazani himoya qilish evaziga CDC holatini yo'qotish."
+      "why": "Effectively-once uchun downstream consumer read_committed bo'lishi kerak, aks holda abort qilingan ma'lumot ham ko'rinadi."
     },
     {
-      "q": "Morling tasvirlagan outbox hiylasi: yozuvni INSERT qilib, o'sha tranzaksiyada DELETE qilish. Nega hodisa baribir yetkaziladi?",
+      "q": "Kafka tranzaksiyasi bilan servis Kafka'dan o'qiydi va natijani PostgreSQL ga yozadi. Exactly-once ta'minlanganmi?",
       "options": [
-        "INSERT WAL'da qayd etilgan, Debezium uni o'qib hodisa chiqaradi, outbox DELETE'larini esa filtrlaydi",
-        "PostgreSQL DELETE'ni bajarmaydi",
-        "Kafka DELETE'ni bekor qiladi",
-        "Hodisa yetkazilmaydi"
+        "Yo'q, Kafka tranzaksiyasi faqat Kafka ichidagi o'qish-yozish va offset'ni atomik qiladi, PostgreSQL yozuvi idempotent bo'lishi yoki offset'ni bazada saqlash kerak",
+        "Ha, Kafka tranzaksiyasi tashqi bazani ham qamrab oladi",
+        "Ha, agar acks=all bo'lsa",
+        "Ha, agar enable.idempotence=true bo'lsa"
       ],
       "answer": 0,
-      "why": "Log tailing jadval holatini emas, log'dagi o'zgarishlarni o'qiydi. Jadval bo'sh qoladi va tozalash kerak emas."
+      "why": "Tashqi tizim uchun end-to-end kafolat ilova darajasida (idempotency yoki offset'ni natija bilan bitta DB tranzaksiyasida saqlash) kerak."
     },
     {
-      "q": "Boshqa jamoaning billing servisi trips jadvalining xom Debezium CDC oqimini to'g'ridan-to'g'ri iste'mol qiladi. Asosiy xavf?",
+      "q": "Compacted topicda consumer 3 kun to'xtab qoldi, delete.retention.ms default (1 kun). Qanday xavf bor?",
       "options": [
-        "CDC juda sekin",
-        "Billing tranzaksiya chegaralarini ko'radi",
-        "CDC dublikat bermaydi",
-        "Ichki jadval sxemasi kontraktga aylanadi: ustunni o'zgartirish billing'ni buzadi; outbox bilan barqaror domen hodisasi yaxshiroq"
+        "Hech qanday xavf yo'q, compaction hamma narsani saqlaydi",
+        "Offset'lar o'zgaradi va consumer xato beradi",
+        "Compaction to'xtaydi",
+        "Consumer ba'zi kalitlarning tombstone'ini ko'rmay qolishi va o'chirilgan kalitlarni o'z holatida saqlab qolishi mumkin"
       ],
       "answer": 3,
-      "why": "Xom CDC ichki tuzilmani oshkor qiladi. Boshqa jamoalar uchun outbox orqali versiyalangan integratsiya hodisalari kerak."
+      "why": "Tombstone'lar delete.retention.ms dan keyin o'chiriladi. Undan uzoq orqada qolgan consumer o'chirish markerini o'tkazib yuboradi."
     },
     {
-      "q": "PostgreSQL hujjatiga ko'ra qulashdan keyin logical replication slot nima qilishi mumkin?",
+      "q": "Uchta replikaning hammasi ISR dan chiqqan, faqat orqada qolgan bitta replika tirik, unclean.leader.election.enable=false. Nima bo'ladi?",
       "options": [
-        "Hech qachon takror yubormaydi",
-        "Barcha o'zgarishlarni boshidan yuboradi",
-        "Oxirgi checkpoint'dagi LSN ga qaytib, so'nggi o'zgarishlarni qayta yuborishi mumkin - consumer dublikatlarga tayyor bo'lishi kerak",
-        "O'chib ketadi"
+        "Orqada qolgan replika darhol lider bo'ladi",
+        "Kafka avtomatik ravishda yangi replika yaratadi",
+        "Partition ISR replikasi qaytguncha ishlamaydi, ma'lumot yo'qolmaydi",
+        "Producer'lar boshqa partitionga yozadi va tartib saqlanadi"
       ],
       "answer": 2,
-      "why": "Slot pozitsiyasi checkpoint'da saqlanadi, shuning uchun CDC at-least-once."
+      "why": "Default holatda Kafka consistency'ni tanlaydi va ISR replikasini kutadi. Unclean election yoqilsa, availability evaziga commit qilingan ma'lumot yo'qoladi."
     },
     {
-      "q": "Debezium UPDATE hodisasida before maydonida faqat primary key bor. Barcha eski qiymatlarni olish uchun nima kerak?",
+      "q": "Producer tarmoq xatosi tufayli bir xil batch'ni qayta yubordi (enable.idempotence=true, bitta sessiya). Broker nima qiladi?",
       "options": [
-        "wal_level = replica",
-        "ALTER TABLE ... REPLICA IDENTITY FULL",
-        "snapshot.mode = always",
-        "Primary key'ni olib tashlash"
+        "Ikkinchi nusxani ham yozadi",
+        "PID va partition bo'yicha sequence raqamini tekshirib, dublikatni tashlaydi",
+        "Producer'ni bloklaydi",
+        "Tranzaksiyani abort qiladi"
       ],
       "answer": 1,
-      "why": "Default REPLICA IDENTITY faqat kalitni yozadi. FULL WAL'ga eski qatorning barcha ustunlarini yozadi."
+      "why": "Idempotent producer'da har bir (PID, partition) uchun sequence raqami bor, broker takroriy sequence'ni dublikat sifatida rad etadi."
     },
     {
-      "q": "Outbox + Kafka + consumer'dagi inbox (processed_events) jadvali birgalikda nimani beradi?",
+      "q": "Har bir mashinaning oxirgi joylashuvini saqlaydigan topic uchun qaysi sozlama eng mos va nega?",
       "options": [
-        "2PC'siz effectively-once: producer atomik, broker at-least-once, consumer dublikatni filtrlaydi",
-        "Faqat at-most-once",
-        "Kafka ichidagi exactly-once tranzaksiya",
-        "Global tartib"
+        "cleanup.policy=compact, kalit vehicle_id - yangi servis boshidan o'qib har bir mashinaning oxirgi holatini oladi",
+        "cleanup.policy=delete, retention 1 soat",
+        "Tiered storage va retention 1 yil",
+        "acks=0 va RF=1"
       ],
       "answer": 0,
-      "why": "Har bir halqa o'z kafolatini beradi, birgalikda natija xuddi bir marta qayta ishlangandek bo'ladi."
+      "why": "Compaction har bir kalitning oxirgi qiymatini saqlaydi. 1 soatlik delete retention bilan uzoq turgan mashinaning joylashuvi yo'qoladi, tiered storage esa compacted topicni qo'llamaydi."
     }
   ]
 }

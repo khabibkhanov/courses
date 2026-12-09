@@ -2,114 +2,109 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Producer routing key 't7.fuel.critical' bilan topic exchange'ga yuboradi. Bindinglar: A = '*.fuel', B = '*.*.critical', C = 't7.#', D = 'fuel.#'. Qaysi navbatlar xabarni oladi?",
+      "q": "Klient lease'ni tekshirdi (amal qiladi), keyin 40 soniyalik GC pause bo'ldi, keyin storage'ga yozdi. Lease 30 s edi. Qaysi chora bu xatoni oldini oladi?",
       "options": [
-        "Faqat B",
-        "A, B va C",
-        "B va C",
-        "Hammasi"
+        "Yozishdan oldin lease'ni ikki marta tekshirish",
+        "Lease muddatini 60 s ga oshirish",
+        "Fencing token: storage kichikroq token bilan kelgan yozuvni rad etadi",
+        "Redlock ishlatish"
       ],
       "answer": 2,
-      "why": "'*' aynan bitta so'z, '#' nol yoki ko'p so'z. '*.fuel' faqat ikki so'zga mos, 'fuel.#' esa 'fuel' bilan boshlanishi kerak. B va C mos keladi."
+      "why": "Pause tekshiruv va yozuv orasida bo'lishi mumkin, shuning uchun klient tomonidagi har qanday tekshiruv yetarli emas. Tekshiruv storage tomonda bo'lishi kerak."
     },
     {
-      "q": "SQS consumer xabarni oldi, visibility timeout 60 s, ish esa 90 s davom etdi va keyin DeleteMessage chaqirildi. Nima bo'lishi mumkin?",
+      "q": "Kunlik hisobotni 3 replikadan faqat bittasi generatsiya qilishi kerak; ikki marta generatsiya bo'lsa, faqat ortiqcha CPU sarflanadi va natija unique kalit bilan saqlanadi. Qaysi vosita yetarli?",
       "options": [
-        "Hech narsa, DeleteMessage xabarni o'chiradi va dublikat bo'lmaydi",
-        "60 s dan keyin xabar yana ko'rinadi va boshqa consumer uni ham qayta ishlaydi - dublikat",
-        "SQS ishni avtomatik ravishda to'xtatadi",
-        "Xabar darhol DLQ ga ko'chiriladi"
+        "etcd va fencing token",
+        "Bitta Redis instance'da SET NX PX",
+        "Redlock 5 ta master bilan",
+        "2PC"
       ],
       "answer": 1,
-      "why": "Visibility timeout tugagach xabar yana ko'rinadi. Ish davomida ChangeMessageVisibility bilan heartbeat qilish kerak edi."
+      "why": "Bu samaradorlik lock'i: buzilsa faqat ortiqcha ish. Bitta Redis sodda va yetarli."
     },
     {
-      "q": "10 000 qurilma har 10 s da 300 baytlik xabar yuboradi, SQS standard, har xabarga send, receive, delete. Batch'siz oylik (30 kun) narx taxminan qancha ($0.40 / mln)?",
+      "q": "Redis lock'ni bo'shatish uchun nega oddiy DEL o'rniga \"qiymat meniki bo'lsa o'chir\" kerak?",
       "options": [
-        "Taxminan $3 110",
-        "Taxminan $1 040",
-        "Taxminan $310",
-        "Taxminan $31 100"
+        "DEL sekin",
+        "Sizning lease'ingiz tugab, boshqa klient lock olgan bo'lsa, DEL uning lock'ini o'chirib yuboradi",
+        "DEL replikaga tarqalmaydi",
+        "DEL TTL'ni o'chirmaydi"
       ],
-      "answer": 0,
-      "why": "1 000 xabar/s x 86 400 x 30 = 2 592 mln xabar, x 3 so'rov = 7 776 mln so'rov; 1 mln bepul so'rovni ayirib, x $0.40 / mln = taxminan $3 110."
+      "answer": 1,
+      "why": "Har bir egasi noyob tasodifiy qiymat qo'yadi va faqat o'z qiymatini o'chiradi (Lua skript yoki Redis 8.4+ da DELEX IFEQ)."
     },
     {
-      "q": "SQS FIFO navbatida barcha xabarlar bitta MessageGroupId bilan yuboriladi va 20 ta consumer bor. Natija qanday?",
+      "q": "Kleppmann Redlock'ni to'g'rilik lock'i sifatida tavsiya qilmasligining asosiy sababi qaysi?",
       "options": [
-        "20 ta consumer parallel ishlaydi, tartib saqlanadi",
-        "Xato qaytariladi, chunki kamida 20 ta guruh kerak",
-        "SQS xabarlarni avtomatik ravishda 20 ta guruhga bo'ladi",
-        "Guruhdan xabar in-flight bo'lganda keyingilari berilmaydi, amalda parallelizm deyarli bitta consumer darajasiga tushadi"
+        "U juda sekin",
+        "Uning xavfsizligi chegaralangan kechikish, pause va soat xatosiga tayanadi va u monoton fencing token bermaydi",
+        "U 5 dan kam instance bilan ishlamaydi",
+        "Redis'da TTL yo'q"
       ],
-      "answer": 3,
-      "why": "FIFO tartib va blokirovka guruh darajasida ishlaydi. Parallelizm faol guruhlar soni bilan cheklangan."
+      "answer": 1,
+      "why": "Soat sakrashi yoki process pause ikki klientga lock berishi mumkin, va tasodifiy qiymat fencing uchun yaroqsiz."
     },
     {
-      "q": "RabbitMQ consumer har bir xabarni 1 ms da qayta ishlaydi, broker bilan RTT 2 ms. Prefetch = 1 bo'lsa throughput taxminan qancha?",
+      "q": "Storage oxirgi qabul qilingan token sifatida 34 ni saqlaydi. Uchta yozuv keladi: token 35, keyin token 33, keyin token 35 (qayta). Qaysilari qabul qilinadi (shart: token >= max)?",
       "options": [
-        "Taxminan 1 000 xabar/s",
-        "Taxminan 500 xabar/s",
-        "Taxminan 333 xabar/s",
-        "Taxminan 3 000 xabar/s"
+        "Hammasi",
+        "Faqat birinchi 35",
+        "35 va qayta kelgan 35; 33 rad etiladi",
+        "Faqat 33"
       ],
       "answer": 2,
-      "why": "Prefetch = 1 da har bir xabar ish + RTT = 3 ms oladi, 1 000 / 3 = taxminan 333. Katta prefetch RTT ni yashirib, 1 000 xabar/s ga yaqinlashtiradi."
+      "why": "33 < 35 bo'lgani uchun rad etiladi. Bir xil token bilan takror ega o'zgarmagani uchun qabul qilinadi; takrorning o'zini idempotency bilan boshqarish kerak."
     },
     {
-      "q": "Muhim to'lov hodisalari uchun RabbitMQ 4.x da qaysi navbat turi va sozlama to'g'ri?",
+      "q": "etcd asosidagi lock uchun fencing token sifatida eng tabiiy tanlov qaysi?",
       "options": [
-        "Classic mirrored queue, auto-ack",
-        "Quorum queue, publisher confirms, manual ack, DLX",
-        "Classic queue, exclusive, prefetch 0",
-        "Stream, auto-ack, DLX"
+        "Lease ID",
+        "Kalitning create_revision yoki mod_revision qiymati",
+        "Klient hostname'i",
+        "Wall-clock vaqt belgisi"
       ],
       "answer": 1,
-      "why": "Mirrored queue'lar 4.0 da olib tashlangan, classic replikatsiya qilinmaydi, stream DLX ni qo'llamaydi. Quorum queue va to'liq confirm/ack zanjiri kerak."
+      "why": "Revision klaster bo'yicha monoton oshadi va Raft orqali tartiblangan."
     },
     {
-      "q": "SQS standard navbatida manba retention 4 kun, DLQ retention ham 4 kun. Xabar manbada 3 kun turib DLQ ga o'tdi. U DLQ da qancha saqlanadi?",
+      "q": "ZooKeeper lock retseptida nima uchun har bir kutuvchi faqat o'zidan oldingi tugunga watch qo'yadi?",
       "options": [
-        "Taxminan 1 kun",
-        "7 kun",
-        "4 kun",
-        "14 kun"
+        "ZooKeeper bittadan ortiq watch'ni qo'llamaydi",
+        "Lock bo'shaganda faqat bitta kutuvchi uyg'onishi uchun - herd effect'ning oldini olish",
+        "Xavfsizlik uchun",
+        "Ephemeral tugunlar faqat bitta watch'ga ruxsat beradi"
       ],
-      "answer": 0,
-      "why": "Standard navbatda enqueue vaqti DLQ ga o'tganda o'zgarmaydi, retention asl yuborilgan vaqtdan hisoblanadi: 4 - 3 = 1 kun. Shuning uchun DLQ retention uzunroq bo'lishi kerak."
+      "answer": 1,
+      "why": "Hamma lock tuguniga watch qo'ysa, har bo'shatishda barcha kutuvchilar bir vaqtda so'rov yuboradi."
     },
     {
-      "q": "SQS FIFO 5 daqiqalik deduplication nimani kafolatlaydi?",
-      "options": [
-        "Consumer xabarni aniq bir marta qayta ishlashini",
-        "Turli guruhlar orasida global tartibni",
-        "Visibility timeout tugasa ham xabar qayta berilmasligini",
-        "Producer retry qilsa, bir xil dedup ID li xabar navbatga ikki marta qo'shilmasligini"
-      ],
-      "answer": 3,
-      "why": "Dedup producer tomonidagi dublikatni filtrlaydi. Consumer timeout ichida o'chirmasa, xabar baribir qayta beriladi, shuning uchun consumer idempotent bo'lishi kerak."
+      "q": "Leader election: lease 15 s, retry 2 s. Lider to'satdan o'lsa, eng yomon holatda yangi lider taxminan qachon ishga tushadi?",
+      "options": ["~2 s", "~10 s", "~17 s", "~60 s"],
+      "answer": 2,
+      "why": "Lease to'liq tugashi (15 s) va keyingi urinish oralig'i (2 s): 15 + 2 = 17 s."
     },
     {
-      "q": "Quorum queue'da xabar har safar consumer'ni yiqitadi (poison message). RabbitMQ 4.0+ default holatda nima bo'ladi?",
+      "q": "Mashinaga haydovchi tayinlash ma'lumoti PostgreSQL'da. Bir vaqtda ikki dispetcher tayinlashidan himoyalanishning eng sodda to'g'ri usuli qaysi?",
       "options": [
-        "Xabar cheksiz qayta yetkaziladi",
-        "Navbat avtomatik o'chiriladi",
-        "Default delivery-limit 20 dan oshgach xabar tashlanadi yoki DLX sozlangan bo'lsa dead-letter qilinadi",
-        "Xabar classic queue ga ko'chiriladi"
+        "Redis'da lock olish, keyin PostgreSQL'ga yozish",
+        "Redlock",
+        "Versiya ustuni bilan shartli UPDATE yoki SELECT ... FOR UPDATE bitta tranzaksiyada",
+        "Kubernetes Lease"
       ],
       "answer": 2,
-      "why": "4.0 dan boshlab quorum queue'larda default delivery-limit 20. DLX sozlanmagan bo'lsa xabar jim yo'qoladi, shuning uchun DLX tavsiya etiladi."
+      "why": "Lock va ma'lumot bitta linearizable tizimda bo'lsa, alohida lock xizmati va fencing muammosi yo'qoladi."
     },
     {
-      "q": "Multi-tenant SaaS'da bitta katta mijoz 1 mln xabarlik to'lqin yuboradi va kichik mijozlarning xabarlari soatlab kechikadi (SQS standard). Eng kam o'zgarish talab qiladigan yechim qaysi?",
+      "q": "Redis master lock'ni yozdi va async replikaga yetkazishdan oldin qulab tushdi; replika master bo'ldi. Nima bo'ladi?",
       "options": [
-        "FIFO navbatga o'tish va bitta MessageGroupId ishlatish",
-        "Fair queue: xabarlarga MessageGroupId = tenant_id qo'shish",
-        "Visibility timeout'ni oshirish",
-        "Retention'ni 14 kunga oshirish"
+        "Lock yangi masterda saqlanadi",
+        "Yangi master lock haqida bilmaydi va uni boshqa klientga berishi mumkin - mutual exclusion buziladi",
+        "Barcha klientlar xato oladi",
+        "Lock avtomatik ravishda TTL'ga ko'ra tiklanadi"
       ],
       "answer": 1,
-      "why": "SQS fair queues standard navbatda tenant ID bo'yicha shovqinli qo'shni ta'sirini kamaytiradi va consumer tomonda o'zgarish talab qilmaydi."
+      "why": "Asinxron replikatsiya tufayli failover'da oxirgi yozuvlar yo'qolishi mumkin. Redis hujjati ham shuni qayd etadi."
     }
   ]
 }

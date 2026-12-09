@@ -2,99 +2,99 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "x = 0. Klient A x=1 yozishni boshladi (hali javob olmagan). Klient B o'qib 1 ni oldi va tugatdi. Shundan keyin klient C o'qishni boshlab 0 ni oldi. Bu tarix linearizable mi?",
+      "q": "Klient serverga \"balansdan 100 so'm yech\" so'rovini yubordi va timeout oldi. Qaysi xulosa to'g'ri?",
       "options": [
-        "Ha, chunki A ning yozuvi hali tugamagan",
-        "Yo'q: B 1 ni ko'rgandan keyin boshlangan C eski qiymatni ko'rmasligi kerak",
-        "Ha, chunki eventual consistency buni ruxsat etadi",
-        "Faqat A va C bitta replikadan o'qisa linearizable"
+        "Operatsiya bajarilmagan, xavfsiz qayta yuborish mumkin",
+        "Operatsiya bajarilgan bo'lishi ham, bajarilmagan bo'lishi ham mumkin - klient buni ajrata olmaydi",
+        "Server qulab tushgan, failover kerak",
+        "TCP paketni qayta yuborgani uchun operatsiya aniq bir marta bajarilgan"
       ],
       "answer": 1,
-      "why": "Yozuv B o'qishidan oldingi nuqtada bajarilgan deb tanlangan bo'lsa, undan keyin boshlangan har qanday o'qish 1 ni ko'rishi shart."
+      "why": "Javob yo'qolishi va so'rov yo'qolishi klient uchun bir xil ko'rinadi. Shuning uchun retry faqat idempotent operatsiya bilan xavfsiz."
     },
     {
-      "q": "Serializability va linearizability farqi qaysi javobda to'g'ri?",
-      "options": [
-        "Ular sinonim",
-        "Serializability tranzaksiyalar haqida va real vaqt tartibini talab qilmaydi; linearizability bitta obyekt haqida va real vaqtni hisobga oladi",
-        "Linearizability tranzaksiyalar uchun, serializability replikatsiya uchun",
-        "Serializability har doim linearizability'dan kuchliroq"
-      ],
-      "answer": 1,
-      "why": "Ikkalasini birlashtirgan kafolat strict serializability deyiladi (masalan Spanner'ning external consistency'si)."
-    },
-    {
-      "q": "Foydalanuvchi profilini saqladi, sahifa yangilandi va eski ma'lumot ko'rindi. O'qishlar async replikadan bo'ladi. Qaysi kafolat buzilgan?",
-      "options": ["Monotonic writes", "Read-your-writes", "Linearizability'ning faqat o'zi", "Writes-follow-reads"],
-      "answer": 1,
-      "why": "Klient o'z yozuvini keyingi o'qishda ko'rishi kerak. Yechim: yozuvdan keyin primary'dan o'qish yoki LSN tokeni bilan replika yetib kelganini tekshirish."
-    },
-    {
-      "q": "Leaderless baza n=3, w=2, r=2 sozlangan, LWW bilan. Bu linearizability kafolatlaydimi?",
-      "options": [
-        "Ha, chunki w + r > n",
-        "Yo'q: concurrent yozuvlar, LWW va sloppy quorum kabi holatlar linearizability'ni buzishi mumkin",
-        "Ha, agar r = n bo'lsa ham",
-        "Faqat bitta regionda bo'lsa ha"
-      ],
-      "answer": 1,
-      "why": "Quorum shartining o'zi recency kafolatini to'liq bermaydi; Dynamo uslubidagi tizimlar odatda linearizable emas."
-    },
-    {
-      "q": "Ikki region orasida RTT 80 ms, region ichida 2 ms. Har bir yozuv linearizable bo'lishi uchun ikkala regionda tasdiqlanishi kerak. Yozish latency'si taxminan qanday bo'ladi?",
-      "options": ["Taxminan 2 ms", "Kamida taxminan 80 ms", "Taxminan 40 ms", "Taxminan 160 ms bo'lishi shart"],
-      "answer": 1,
-      "why": "Linearizable yozuv tarmoq kechikishiga bog'liq (O(d)): kamida bitta regionlararo round-trip kerak."
-    },
-    {
-      "q": "Partition paytida ham har bir replika lokal javob berib, saqlab qola oladigan eng kuchli model qaysi?",
-      "options": ["Linearizability", "Sequential consistency", "Causal consistency", "Strict serializability"],
+      "q": "Downstream servis latency'si: p50 = 10 ms, p99 = 60 ms, p99.9 = 180 ms. Siz 0.1% gacha noto'g'ri timeout'ga rozisiz. AWS tavsiyasiga ko'ra timeout taxminan qancha bo'ladi?",
+      "options": ["10 ms", "60 ms", "180 ms atrofida (kichik zaxira bilan)", "30 soniya"],
       "answer": 2,
-      "why": "Causal consistency tarmoqni kutmasdan (O(1)) amalga oshiriladi; undan kuchliroq modellar partition'da to'liq mavjud bo'la olmaydi."
+      "why": "Qabul qilinadigan noto'g'ri timeout ulushi 0.1% bo'lsa, unga mos percentile p99.9 olinadi."
     },
     {
-      "q": "Rasm storage'ga yuklandi, keyin navbatga \"resize\" xabari ketdi. Worker xabarni olib, storage'dan eski versiyani o'qidi. Bu qanday muammo?",
+      "q": "5 qavatli chaqiruv stekida har bir qavat so'rovni 3 marta urinadi. Eng pastdagi baza to'liq ishlamay qolsa, unga keladigan yuklama necha baravar oshadi?",
+      "options": ["15 baravar", "125 baravar", "243 baravar", "3 baravar"],
+      "answer": 2,
+      "why": "Har qavat urinishlarni 3 ga ko'paytiradi: 3^5 = 243. Shuning uchun retry bitta qavatda qilinadi."
+    },
+    {
+      "q": "Raft safety'si qaysi model ostida ham saqlanadi, liveness esa qaysi taxminni talab qiladi?",
       "options": [
-        "Navbatning at-least-once semantikasi",
-        "Kanallararo bog'liqlik: storage linearizable bo'lmagani uchun navbat xabari replikatsiyadan oldin yetib keldi",
+        "Safety faqat synchronous modelda, liveness asynchronous'da",
+        "Safety asynchronous modelda ham saqlanadi, liveness esa partial synchrony (tarmoq oxir-oqibat barqarorlashishi) ni talab qiladi",
+        "Ikkalasi ham faqat synchronous modelda",
+        "Ikkalasi ham Byzantine modelda"
+      ],
+      "answer": 1,
+      "why": "Consensus algoritmlari xabar kechikishidan qat'i nazar noto'g'ri qaror qabul qilmaydi, lekin progress uchun vaqt chegaralari vaqtincha bajarilishi kerak."
+    },
+    {
+      "q": "Phi accrual detector'da φ = 3 nimani anglatadi?",
+      "options": [
+        "Tugun 3 soniyadan beri javob bermayapti",
+        "Tugunni hozir o'lik deb e'lon qilsak, xato bo'lish ehtimoli taxminan 0.1%",
+        "3 ta heartbeat yo'qolgan",
+        "Tugun 3 marta qayta ishga tushgan"
+      ],
+      "answer": 1,
+      "why": "φ = -log10(P), demak φ = 3 da P = 10^-3, ya'ni heartbeat hali kelishi ehtimoli 0.1%."
+    },
+    {
+      "q": "Load balancer health check'i 200 qaytaradi, lekin foydalanuvchilarning 30% so'rovlari shu instance'da timeout bo'lyapti. Bu qanday hodisa?",
+      "options": [
         "Network partition",
-        "Clock skew"
-      ],
-      "answer": 1,
-      "why": "Ikki kanal (storage va navbat) orasidagi tartib kafolatlanmagan. Yechim: linearizable storage yoki xabarga versiya qo'shib, eskisini o'qisa qayta urinish."
-    },
-    {
-      "q": "Sahifani yangilaganda izoh ko'rinadi, yana yangilasa yo'qoladi, keyin yana paydo bo'ladi. Qaysi kafolat yo'q va oddiy yechim nima?",
-      "options": [
-        "Monotonic reads; foydalanuvchini bitta replikaga yopishtirish (sticky routing)",
-        "Monotonic writes; yozuvlarni navbatga qo'yish",
-        "Linearizability; consensus qo'shish",
-        "Read-your-writes; cache'ni o'chirish"
-      ],
-      "answer": 0,
-      "why": "So'rovlar har xil lag'li replikalarga tushmoqda. Bitta replikaga yopishtirish monotonic reads beradi."
-    },
-    {
-      "q": "DynamoDB'da GSI orqali strongly consistent o'qish qilmoqchisiz. Nima bo'ladi?",
-      "options": [
-        "Ishlaydi, ikki barobar RCU sarflaydi",
-        "Qo'llab-quvvatlanmaydi: GSI o'qishlari faqat eventually consistent",
-        "Ishlaydi, lekin faqat global tables'da",
-        "Ishlaydi va narxi bir xil"
-      ],
-      "answer": 1,
-      "why": "DynamoDB hujjatiga ko'ra ConsistentRead GSI va Streams uchun qo'llab-quvvatlanmaydi."
-    },
-    {
-      "q": "Fleet tizimida \"bir mashinaga bir vaqtda faqat bitta faol haydovchi\" qoidasi uchun qaysi yondashuv to'g'ri?",
-      "options": [
-        "Async replikadan tekshirib, primary'ga yozish",
-        "Redis cache'da tekshirish",
-        "Linearizable compare-and-set: primary'da unique constraint yoki shartli UPDATE",
-        "Eventual consistency va kechasi tozalash skripti"
+        "Byzantine failure",
+        "Gray failure - detector va klient ko'rinishi farq qiladi",
+        "Crash-stop"
       ],
       "answer": 2,
-      "why": "Uniqueness - linearizable operatsiya. Tekshiruv va yozuv bitta atomik qadamda, bitta haqiqat manbasida bo'lishi kerak."
+      "why": "Gray failure differential observability: failure detector sog'lom deb ko'radi, klientlar esa nosozlikni his qiladi."
+    },
+    {
+      "q": "Tugun lease'ni tekshirdi (\"lease amal qiladi\"), keyin 20 soniyalik GC pause bo'ldi, keyin yozuv qildi. Asosiy muammo nima?",
+      "options": [
+        "GC pause faqat Java'da bo'ladi, boshqa tillarda muammo yo'q",
+        "Tekshiruv va yozuv orasida lease tugagan va boshqa tugun egalik qilgan bo'lishi mumkin - tugun o'zining eskirganini bilmaydi",
+        "Lease mexanizmi umuman ishlamaydi",
+        "Disk yozuvi sekin bo'lgan"
+      ],
+      "answer": 1,
+      "why": "Process pause tugunning o'zi haqidagi bilimini eskirtiradi. Yechim saqlash tomonida tekshiriladigan fencing token (42-dars)."
+    },
+    {
+      "q": "Data-markaz ichida network partition haqida qaysi gap real ma'lumotlarga mos?",
+      "options": [
+        "Zamonaviy data-markazlarda partition deyarli bo'lmaydi",
+        "Redundant tarmoq yo'llari barcha nosozliklarni bartaraf qiladi",
+        "Partition va link nosozliklari muntazam bo'ladi; Microsoft tadqiqotida redundancy median trafikni faqat 43% ga yaxshilagan",
+        "Partition faqat regionlararo aloqada bo'ladi"
+      ],
+      "answer": 2,
+      "why": "Gill va boshq. (SIGCOMM 2011) kuniga o'nlab link nosozligini va redundancy'ning cheklangan samarasini ko'rsatgan."
+    },
+    {
+      "q": "Byzantine nosozliklarga chidamli bo'lish uchun f ta nosoz tugunga nechta tugun kerak, crash nosozligi uchun-chi?",
+      "options": [
+        "Ikkalasiga ham f + 1",
+        "Byzantine uchun 3f + 1, crash uchun 2f + 1",
+        "Byzantine uchun 2f + 1, crash uchun 3f + 1",
+        "Ikkalasiga ham 2f"
+      ],
+      "answer": 1,
+      "why": "Yolg'on gapiradigan tugunlarni ustun qilish uchun ko'proq halol tugun kerak; crash'da esa oddiy majority yetarli."
+    },
+    {
+      "q": "500 RPS keladigan servisda downstream to'liq osilib qoldi. Timeout 2 s bo'lsa, Little qonuniga ko'ra bir vaqtda nechta so'rov ochiq turadi?",
+      "options": ["250", "500", "1 000", "2 000"],
+      "answer": 2,
+      "why": "L = λ × W = 500 × 2 = 1 000. Uzun timeout connection pool va thread'larni tez to'ldiradi."
     }
   ]
 }

@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Hujumchi SQL injection orqali ishlab turgan PostgreSQL dan haydovchilar jadvalini o'qidi. Disk shifrlash (encryption at rest) yoqilgan edi. Natija?",
+      "q": "Chaos eksperimentining to'g'ri birinchi qadami qaysi?",
       "options": [
-        "Ma'lumot shifrlangan holda chiqadi, xavf yo'q",
-        "PostgreSQL so'rovni rad etadi",
-        "Ma'lumot ochiq chiqadi - disk shifrlash faqat fizik disk o'g'irligidan himoya qiladi",
-        "Faqat indekslar ochiq chiqadi"
-      ],
-      "answer": 2,
-      "why": "Ishlab turgan baza o'z klientlariga ma'lumotni ochib beradi. Bunday tahdidga qarshi ilova yoki ustun darajasidagi shifrlash va to'g'ri avtorizatsiya kerak."
-    },
-    {
-      "q": "Envelope encryption da 2 GB video faylni shifrlash uchun KMS ga nima yuboriladi?",
-      "options": [
-        "Faqat DEK yaratish yoki ochish so'rovi - fayl lokal ravishda DEK bilan shifrlanadi",
-        "Faylning SHA-256 xeshi",
-        "Butun 2 GB fayl",
-        "Hech narsa, KMS ishlatilmaydi"
-      ],
-      "answer": 0,
-      "why": "Hajm KMS ga bormaydi. KMS faqat kichik DEK ni yaratadi yoki KEK bilan o'raydi/ochadi."
-    },
-    {
-      "q": "KEK almashtirildi. Envelope encryption da 50 TB ma'lumot uchun nima qilish kerak?",
-      "options": [
-        "50 TB ni to'liq qayta shifrlash",
-        "Barcha backuplarni o'chirish",
-        "Hech narsa, eski DEK lar o'z-o'zidan yangilanadi",
-        "Faqat shifrlangan DEK larni yangi KEK bilan qayta o'rash (re-wrap)"
-      ],
-      "answer": 3,
-      "why": "Ma'lumot DEK bilan shifrlangan, KEK faqat DEK larni himoyalaydi. Shuning uchun rotation arzon."
-    },
-    {
-      "q": "Bitta AES-GCM kaliti tasodifiy 96-bitli IV bilan soniyasiga 10 000 xabar shifrlaydi. NIST SP 800-38D dagi 2^32 chaqiruv chegarasiga taxminan qancha vaqtda yetadi?",
-      "options": [
-        "5 soat",
-        "5 kun",
-        "5 oy",
-        "50 yil"
+        "Tasodifiy serverni o'chirish",
+        "Tizimning normal xatti-harakatini ko'rsatadigan o'lchanadigan steady state ni aniqlash",
+        "Barcha alert'larni o'chirish",
+        "Production ga to'liq trafik bilan buzilish kiritish"
       ],
       "answer": 1,
-      "why": "2^32 ≈ 4.3 mlrd; 4.3 mlrd / 10 000 ≈ 429 000 s ≈ 5 kun. Shuning uchun yuqori throughputda kalit rotation yoki har obyektga yangi DEK majburiy."
+      "why": "Principles of Chaos Engineering: avval steady state, keyin gipoteza, keyin real buzilish va farqni qidirish."
     },
     {
-      "q": "Telemetriya servisi har bir GPS nuqtasini alohida KMS Decrypt bilan ochishni rejalashtirmoqda. Hisobot 1 million nuqtani o'qiydi, KMS kvotasi 10 000 so'rov/s. Asosiy muammo?",
+      "q": "Netflix Chaos Monkey nima uchun ish soatlarida ishlaydi?",
       "options": [
-        "Hech qanday muammo yo'q",
-        "Bitta hisobot uchun kamida 100 soniya faqat KMS kvotasiga sarflanadi - DEK granulyarligi juda mayda",
-        "KMS nuqtalarni saqlay olmaydi",
-        "AES-GCM bunday kichik ma'lumotni shifrlay olmaydi"
+        "Tunda trafik yo'q",
+        "Muhandislar kuzatib turgan paytda nosozlikdan o'rganish va avtomatik tiklanishni qurish uchun",
+        "AWS tunda instance o'chirishga ruxsat bermaydi",
+        "Bu tasodif"
       ],
       "answer": 1,
-      "why": "1 000 000 / 10 000 = 100 s. DEK obyekt yoki partition darajasida yaratiladi va ochilgan DEK qisqa muddat cache qilinadi."
+      "why": "Maqsad - zararni maksimal qilish emas, nazorat ostida o'rganish va zaifliklarni tuzatish."
     },
     {
-      "q": "Kubernetes Secret obyektlari haqida qaysi gap to'g'ri (encryption at rest sozlanmagan klaster)?",
+      "q": "SRE kitobiga ko'ra quyidagilardan qaysi biri incident e'lon qilish mezoni EMAS?",
       "options": [
-        "Ular etcd da AES bilan shifrlangan",
-        "Ular base64 da, ya'ni shifrlangan",
-        "Ularni faqat cluster-admin o'qiy oladi",
-        "Ular etcd da shifrlanmagan; namespace da Pod yarata oladigan har kim ularni o'qiy oladi"
+        "Muammoni tuzatish uchun ikkinchi jamoa kerak",
+        "Uzilish mijozlarga ko'rinadi",
+        "Bir soatlik jamlangan tahlildan keyin ham hal bo'lmagan",
+        "Bitta pod bir marta restart bo'ldi va o'zi tiklandi"
       ],
       "answer": 3,
-      "why": "Kubernetes hujjati buni ochiq ogohlantiradi. base64 - kodlash, shifrlash emas."
+      "why": "Qolgan uchtasi kitobdagi mezonlar. O'zi tiklangan, ta'sirsiz restart incident emas."
     },
     {
-      "q": "Oddiy TLS va mTLS ning asosiy farqi nima?",
+      "q": "Incident paytida Incident Commander ning asosiy vazifasi nima?",
       "options": [
-        "mTLS da klient ham sertifikat taqdim etadi va server klient identitetini kriptografik tekshiradi",
-        "mTLS tezroq",
-        "mTLS shifrlamaydi, faqat autentifikatsiya qiladi",
-        "mTLS faqat UDP da ishlaydi"
+        "O'zi eng chuqur debugging qilish",
+        "Umumiy holatni ushlab turish, rollarni tayinlash, jonli incident hujjatini yuritish",
+        "Faqat mijozlar bilan gaplashish",
+        "Postmortem yozish"
       ],
-      "answer": 0,
-      "why": "Oddiy TLS faqat serverni autentifikatsiya qiladi. mTLS ikki tomonni ham, va identitet IP ga emas, sertifikatga bog'lanadi."
+      "answer": 1,
+      "why": "IC katta rasmni ko'radi va muvofiqlashtiradi; tizimni o'zgartirish ops lead da, tashqi aloqa communications lead da."
     },
     {
-      "q": "Istio da mTLS ni mavjud klasterga joriy qilish. Qaysi ketma-ketlik eng xavfsiz?",
+      "q": "Deploy dan 15 daqiqa o'tib xatolar keskin oshdi, sabab hali noma'lum. Workbook tavsiyasiga ko'ra birinchi harakat qaysi?",
       "options": [
-        "Darhol STRICT - ochiq trafik yuboradigan servislar uziladi, lekin bu tez",
-        "DISABLE da qoldirish",
-        "PERMISSIVE bilan boshlash, barcha workloadlar sidecar va mTLS bilan ishlayotganini tasdiqlash, keyin STRICT",
-        "Faqat tashqi ingress da TLS"
+        "Asl sababni topguncha hech narsa qilmaslik",
+        "Umumiy yumshatish: deploy ni rollback qilish, keyin sabab tahlili",
+        "Barcha serverlarni restart qilish",
+        "Postmortem yozishni boshlash"
+      ],
+      "answer": 1,
+      "why": "Avval foydalanuvchi ta'sirini to'xtatish. Rollback sabab tushunilmasdan ham qo'llanadigan umumiy yumshatish."
+    },
+    {
+      "q": "Postmortem da qaysi formula blameless yondashuvga mos?",
+      "options": [
+        "Muhandis noto'g'ri serverda buyruq bajardi",
+        "Primary va replika host'lari bir xil ko'rinardi va xavfli buyruq tasdiq so'ramadi",
+        "Jamoa ehtiyotkor emas edi",
+        "Kimdir testni o'tkazib yubordi"
+      ],
+      "answer": 1,
+      "why": "Blameless postmortem shaxsni emas, qarorni shakllantirgan tizim va jarayonni tasvirlaydi va tuzatadi."
+    },
+    {
+      "q": "Qaysi action item eng sifatli?",
+      "options": [
+        "Monitoringni yaxshilash",
+        "Ehtiyotkorroq bo'lish",
+        "Ingest parser maksimal paket o'lchamini 64 KB bilan cheklaydi va undan kattasini rad etadi; integratsiya testi bilan, egasi: ingest jamoasi, muddat: 2 hafta",
+        "Ko'proq test yozish"
       ],
       "answer": 2,
-      "why": "Istio hujjati DISABLE va STRICT orasida oraliq PERMISSIVE bosqichini tavsiya qiladi: u ham mTLS, ham ochiq trafikni qabul qiladi."
+      "why": "Yaxshi action item aniq, tekshiriladigan, egali va muddatli. Qolganlari hech qachon yopilmaydi."
     },
     {
-      "q": "Workload sertifikatlari 24 soat yashaydi va avtomatik yangilanadi. Bu nima uchun revocation (CRL/OCSP) ehtiyojini keskin kamaytiradi?",
+      "q": "Google DiRT qoidalariga ko'ra har bir disaster test da nima bo'lishi shart?",
       "options": [
-        "Qisqa sertifikatlarni buzib bo'lmaydi",
-        "24 soatlik sertifikatlar imzosiz bo'ladi",
-        "CRL faqat uzun sertifikatlar uchun ishlaydi",
-        "Buzilgan kalitli sertifikat tez orada o'z-o'zidan yaroqsiz bo'ladi, oyna kichik"
+        "VP tasdig'i har doim",
+        "Qaytarish (rollback) rejasi",
+        "Faqat staging muhit",
+        "Mijozlarga oldindan xabar"
       ],
-      "answer": 3,
-      "why": "Bu qisqa umrli access token mantiqi bilan bir xil: revocation kechikishi umr bilan chegaralanadi."
+      "answer": 1,
+      "why": "Har bir testda revert rejasi majburiy; VP tasdig'i faqat production ga yuqori ta'sir xavfi bo'lgan testlar uchun."
     },
     {
-      "q": "SMS provayder API kaliti ommaviy Git repozitoriyga tushib qoldi. Birinchi navbatda nima qilish kerak?",
+      "q": "Gateway pod'lari OOM bilan crash loop da. Muhandis pod sonini ikki baravar oshirdi, lekin yordam bermadi. Nima uchun?",
       "options": [
-        "Kalitni bekor qilish va yangisiga almashtirish, keyin ishlatilganini loglardan tekshirish",
-        "Git tarixini tozalash (force push)",
-        "Repozitoriyni private qilish",
-        "Kalitni environment variable ga ko'chirish"
+        "Kubernetes yangi pod'larni ishga tushirmadi",
+        "Har bir yangi pod ham o'sha zaharli paketlarni olib crash bo'ladi; muammo capacity emas, shuning uchun rollback yoki muammoli trafikni bloklash kerak",
+        "Pod soni yetarlicha oshirilmadi",
+        "OOM faqat bitta pod da edi"
       ],
-      "answer": 0,
-      "why": "Ommaviy repodagi secret allaqachon klonlangan yoki skanerlangan deb hisoblanadi. Tarixni tozalash ikkinchi darajali."
+      "answer": 1,
+      "why": "SRE kitobi: o'lim spiralida resurs qo'shish yordam bermasligi mumkin. Bu holatda yumshatish - versiyani qaytarish yoki yomon trafikni to'xtatish."
+    },
+    {
+      "q": "Netflix Chaos Kong mashqlari 2015 yil sentyabrdagi us-east-1 DynamoDB muammosida qanday foyda berdi?",
+      "options": [
+        "Hech qanday foyda bermadi",
+        "Muntazam region evakuatsiyasi mashqlari tufayli tizim trafikni boshqa regionga o'tkazishga tayyor edi va Netflix faqat qisqa availability tebranishini ko'rdi",
+        "Netflix DynamoDB dan voz kechdi",
+        "Chaos Kong DynamoDB ni tuzatdi"
+      ],
+      "answer": 1,
+      "why": "Netflix TechBlog ga ko'ra Chaos Kong mashqlari tufayli tizim region ishdan chiqqanda trafikni o'tkazishga tayyor edi, shuning uchun jiddiy ta'sirdan qochildi."
     }
   ]
 }

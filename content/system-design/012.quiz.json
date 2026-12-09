@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Append-only log'da crash'dan keyin qayta tiklash nega in-place yangilashga qaraganda soddaroq?",
+      "q": "Mashina profili (datchiklar ro'yxati, kalibrovka jadvali) har doim ID bo'yicha bir butun o'qiladi va oyda bir marta o'zgaradi. Kompaniya bo'yicha filtr esa tez-tez kerak. PostgreSQL'da eng mos sxema qaysi?",
       "options": [
-        "Chunki log hech qachon diskka yozilmaydi",
-        "Chunki faqat oxirgi yozuv chala qolishi mumkin va uni CRC bilan aniqlab kesish yetarli; mavjud ma'lumot ustidan yozilmaydi",
-        "Chunki append-only log fsync talab qilmaydi",
-        "Chunki log har doim RAM'da saqlanadi"
+        "Butun profilni, company_id bilan birga, bitta jsonb ustunda saqlash",
+        "company_id va plate - oddiy ustun, datchiklar va kalibrovka - jsonb ustun",
+        "Har bir datchik maydoni uchun alohida jadval va 6 ta JOIN",
+        "Profilni Redis'da saqlash, PostgreSQL'da faqat ID"
       ],
       "answer": 1,
-      "why": "In-place yangilashda yarim yozilgan sahifa eski va yangi ma'lumot aralashmasi bo'lib qolishi mumkin; append-only'da eski qism o'zgarmaydi."
+      "why": "Filtr va JOIN qilinadigan maydonlar ustunda bo'lsa, planner statistikasi va constraint ishlaydi; bir butun o'qiladigan, turli shakldagi qism jsonb da qulay."
     },
     {
-      "q": "Bitcask uslubidagi engine'da 200 mln kalit bor, keydir'da bir kalitga 80 bayt ketadi (masala sharti). Qiymatlar o'rtacha 2 KB. Keydir uchun qancha RAM kerak?",
+      "q": "PostgreSQL'da 60 KB lik jsonb hujjatdagi bitta kalit (odometr) har 10 soniyada UPDATE qilinadi. Asosiy muammo nima?",
       "options": [
-        "Taxminan 400 GB",
-        "Taxminan 1.6 GB",
-        "Taxminan 16 GB",
-        "Taxminan 160 MB"
-      ],
-      "answer": 2,
-      "why": "2 x 10^8 x 80 B = 16 GB. Keydir hajmi qiymatlar hajmiga emas, kalitlar soniga bog'liq."
-    },
-    {
-      "q": "Qaysi yuklama Bitcask uslubidagi in-memory hash index uchun eng mos?",
-      "options": [
-        "Nisbatan kam kalit (masalan, 100 ming qurilma), har birining qiymati tez-tez yangilanadi va faqat kalit bo'yicha o'qiladi",
-        "Milliardlab kalit va vaqt oralig'i bo'yicha so'rovlar",
-        "Kalitning prefiksi bo'yicha qidirish",
-        "Analitik agregatsiyalar (SUM, GROUP BY)"
-      ],
-      "answer": 0,
-      "why": "Barcha kalitlar RAM'ga sig'adi, yozish - append, o'qish - bitta disk o'qishi. Range va prefiks so'rovlari hash bilan ishlamaydi."
-    },
-    {
-      "q": "Append-only logda kalit o'chirilganda nima yoziladi va u nega kerak?",
-      "options": [
-        "Hech narsa, kalit faqat RAM'dan o'chiriladi",
-        "Eski yozuv joyida nol bilan to'ldiriladi",
-        "Tombstone yozuvi qo'shiladi; merge paytida kalitning eski qiymatlarini tashlash uchun belgi bo'ladi",
-        "Butun segment qayta yoziladi"
-      ],
-      "answer": 2,
-      "why": "Log o'zgarmas, shuning uchun o'chirish ham yozuv sifatida qo'shiladi. Tombstone bo'lmasa, crash'dan keyin keydir eski segmentdan kalitni qayta tiklaydi."
-    },
-    {
-      "q": "PostgreSQL'da `CREATE INDEX ON t USING hash (device_uuid)` yaratildi. Qaysi so'rov bu indeksdan foydalana OLMAYDI?",
-      "options": [
-        "WHERE device_uuid = '...'",
-        "JOIN devices d ON d.device_uuid = t.device_uuid (nested loop ichida tenglik)",
-        "WHERE device_uuid = $1 (prepared statement parametri bilan)",
-        "WHERE device_uuid BETWEEN 'a' AND 'f' ORDER BY device_uuid"
+        "jsonb kalitlarini yangilab bo'lmaydi",
+        "GIN indeksi bunday yangilashni taqiqlaydi",
+        "jsonb 8 kB dan katta bo'la olmaydi",
+        "Har bir UPDATE butun qiymatning yangi versiyasini yozadi (TOAST, siqish, MVCC), ya'ni bitta raqam uchun o'nlab KB yoziladi"
       ],
       "answer": 3,
-      "why": "PostgreSQL hash index faqat = operatorini qo'llaydi; u faqat 4 baytlik xeshni saqlaydi, tartib yo'q."
+      "why": "MVCC yangi qator versiyasini yaratadi va TOAST qilingan katta qiymat qayta yoziladi. Tez o'zgaradigan maydonni oddiy ustunga chiqarish kerak."
     },
     {
-      "q": "Ingest servisi 4 000 yozuv/s qabul qiladi, bitta fsync 1 ms davom etadi va bitta yozuvchi ketma-ket ishlaydi. Har yozuvdan keyin fsync qilinsa nima bo'ladi?",
+      "q": "Schema-on-read haqidagi qaysi gap to'g'ri?",
       "options": [
-        "Muammo yo'q, SSD sekundiga gigabaytlar yozadi",
-        "Throughput taxminan 1 000 yozuv/s bilan chegaralanadi; group commit kerak",
-        "Throughput 4 000 dan oshadi, chunki fsync parallel",
-        "fsync faqat o'qishga ta'sir qiladi"
-      ],
-      "answer": 1,
-      "why": "1 ms fsync bilan ketma-ket 1 soniyada ~1 000 fsync. Muammo bayt hajmida emas, fsync sonida; group commit bir fsync bilan ko'p yozuvni qamraydi."
-    },
-    {
-      "q": "Redis'da `appendfsync everysec` ishlatiladi. Server elektr o'chishi bilan to'xtadi. Eng yomon holatda nima yo'qoladi?",
-      "options": [
-        "Oxirgi 1 soniyagacha bo'lgan yozishlar",
-        "Hech narsa",
-        "Oxirgi AOF rewrite'dan keyingi barcha yozishlar",
-        "Butun ma'lumot"
+        "Sxema bor, lekin u yozishda baza tomonidan emas, o'qiydigan kod tomonidan talqin qilinadi",
+        "Schema-on-read bazalarda sxema umuman yo'q",
+        "Schema-on-read faqat graf bazalarga xos",
+        "Schema-on-read migratsiyani butunlay keraksiz qiladi"
       ],
       "answer": 0,
-      "why": "everysec soniyada bir marta fsync qiladi; oxirgi fsync'dan keyin page cache'da qolgan yozishlar yo'qolishi mumkin."
+      "why": "Yashirin sxema kodga ko'chadi: eski va yangi shakldagi hujjatlarni ilova o'zi hisobga olishi kerak."
     },
     {
-      "q": "Kafka offset indeksi (.index) nega siyrak (har ~4096 baytda bitta yozuv) bo'lishi mumkin?",
+      "q": "Cassandra'da PRIMARY KEY ((vehicle_id), ts) bilan har 10 soniyada nuqta yozilsa, bitta mashina partitioni bir yilda nechta qatorga yetadi va bu hujjatdagi 100 000 qiymat yo'l-yo'rig'iga nisbatan qanday?",
       "options": [
-        "Chunki Kafka faqat oxirgi xabarni o'qiydi",
-        "Chunki offsetlar xesh qilinadi",
-        "Chunki indeks to'liq RAM'da saqlanadi",
-        "Chunki segmentdagi yozuvlar offset bo'yicha tartiblangan: eng yaqin pastki indeks yozuvidan qisqa skan bilan kerakli joy topiladi"
-      ],
-      "answer": 3,
-      "why": "Tartiblangan ma'lumotda har bir kalitni indekslash shart emas. Bu SSTable siyrak indeksining aynan o'zi (13-dars)."
-    },
-    {
-      "q": "Compaction/merge jarayoni haqidagi qaysi gap to'g'ri?",
-      "options": [
-        "Merge vaqtida barcha o'qish va yozishlar to'xtatiladi",
-        "Merge yangi faylga yozadi; eski immutable segmentlar merge tugaguncha o'qish uchun ishlayveradi, keyin o'chiriladi",
-        "Merge faqat aktiv segment ustida bajariladi",
-        "Merge write amplification'ni kamaytiradi"
-      ],
-      "answer": 1,
-      "why": "Immutable segmentlar tufayli compaction qulfsiz ishlaydi. Lekin u ma'lumotni qayta yozgani uchun write amplification'ni oshiradi."
-    },
-    {
-      "q": "PostgreSQL commit paytida nega o'zgargan barcha ma'lumot sahifalarini emas, faqat WAL'ni flush qiladi?",
-      "options": [
-        "Chunki ma'lumot sahifalari hech qachon diskka yozilmaydi",
-        "Chunki WAL siqilgan",
-        "Chunki WAL ketma-ket yoziladi va uni sinxronlash tarqoq sahifalarni flush qilishdan ancha arzon; crash'da sahifalar WAL'dan qayta tiklanadi",
-        "Chunki sahifalar har doim RAM'da qoladi va crash'da yo'qolmaydi"
+        "Taxminan 315 ming, chegaradan 3 baravar ko'p",
+        "Taxminan 31.5 ming, chegaradan past",
+        "Taxminan 3.15 mln, chegaradan 30 baravar ko'p - bucket kerak",
+        "Taxminan 8 640, muammo yo'q"
       ],
       "answer": 2,
-      "why": "Write-ahead qoidasi: o'zgarish avval logga tushadi, sahifalar keyinroq (checkpoint) yoziladi, crash'dan keyin REDO bilan tiklanadi."
+      "why": "86 400 / 10 = 8 640 nuqta/kun, x 365 = 3.15 mln. Shuning uchun (vehicle_id, day) kabi bucket qo'shiladi."
+    },
+    {
+      "q": "Discord xabarlar uchun nega (channel_id, bucket) partition kalitini ishlatgan?",
+      "options": [
+        "Cassandra bitta ustunli partition kalitni qo'llamaydi",
+        "Faol kanal partitioni cheksiz o'smasligi va eng katta kanallarda ham 100 MB dan oshmasligi uchun",
+        "Xabarlarni foydalanuvchi bo'yicha qidirish uchun",
+        "Xabarlarni tasodifiy tarqatib, hot partitionni yo'qotish uchun"
+      ],
+      "answer": 1,
+      "why": "10 kunlik statik bucket partition hajmini chegaralaydi va kanal tarixini vaqt bo'yicha ketma-ket o'qishni saqlab qoladi."
+    },
+    {
+      "q": "Document modelda kompaniya nomi 50 000 ta mashina hujjatiga nusxalangan. Nom o'zgardi. Bu qaysi muammoning namunasi?",
+      "options": [
+        "Impedance mismatch",
+        "Write skew",
+        "Many-to-one bog'lanishni denormalizatsiya qilish natijasidagi yangilash anomaliyasi",
+        "Hot partition"
+      ],
+      "answer": 2,
+      "why": "Normalizatsiyada fakt bir joyda saqlanadi. Denormalizatsiyada uni barcha nusxalarda sinxron yangilash mas'uliyati ilovaga o'tadi."
+    },
+    {
+      "q": "Dilerlar va subpudratchilar o'rtasidagi egalik zanjiri bo'yicha 3 qadamgacha so'rov kerak, graf 2 mln qirra. Eng oqilona birinchi qadam?",
+      "options": [
+        "Darhol Neo4j klasterini qo'shish",
+        "Barcha zanjirni har bir hujjatga denormalizatsiya qilish",
+        "Redis'da har bir tugun uchun kalit",
+        "PostgreSQL'da recursive CTE, edges(src) indeksi va CYCLE bandi bilan; yetmasligi o'lchansa, graf bazani ko'rib chiqish"
+      ],
+      "answer": 3,
+      "why": "Kichik graf va qisqa traversal uchun recursive CTE yetarli; yangi baza turi operatsion narx olib keladi va raqam bilan oqlanishi kerak."
+    },
+    {
+      "q": "DynamoDB'da bitta partition key ostida juda ko'p o'qish bo'lsa, AWS hujjatiga ko'ra qachon throttling boshlanadi?",
+      "options": [
+        "Bitta partition soniyasiga 3 000 dan ortiq o'qish yoki 1 000 dan ortiq yozish olganda",
+        "Soniyasiga 40 000 o'qishdan oshganda",
+        "Item 400 KB dan oshganda",
+        "Throttling faqat jadval darajasida bo'ladi"
+      ],
+      "answer": 0,
+      "why": "Partition darajasidagi chegara 3 000 RCU va 1 000 WCU. Adaptive capacity issiq partitionga ko'proq beradi, lekin bu chegaradan oshirmaydi."
+    },
+    {
+      "q": "Facebook TAO misolidan qaysi saboq chiqadi?",
+      "options": [
+        "Graf ma'lumot faqat graf bazada saqlanishi mumkin",
+        "Graf modeli API darajasida bo'lishi, uning ostida esa sharded relational baza (MySQL) va cache qatlami turishi mumkin",
+        "MySQL graf so'rovlarini o'zi bajaradi",
+        "Ijtimoiy tarmoqlarda yozishlar o'qishlardan ko'p"
+      ],
+      "answer": 1,
+      "why": "TAO objects va associations modelini MySQL ustidagi graf-aware cache sifatida beradi: model va storage alohida qarorlar."
+    },
+    {
+      "q": "Cassandra'da \"tezligi 120 km/soat dan oshgan barcha nuqtalar, butun park bo'yicha\" so'rovi kerak bo'lib qoldi. Query-first tamoyiliga ko'ra to'g'ri yondashuv?",
+      "options": [
+        "Mavjud jadvalga ALLOW FILTERING bilan so'rov yuborish",
+        "Secondary index qo'shib, muammo hal bo'ldi deb hisoblash",
+        "Shu so'rov uchun alohida, mos partition kalitli jadval (masalan, (company_id, day) bo'yicha qoidabuzarliklar) yaratib, yozishda unga ham yozish",
+        "Cassandra'da bunday so'rovni hech qachon bajarib bo'lmaydi"
+      ],
+      "answer": 2,
+      "why": "Wide-column modelda har bir asosiy so'rov uchun jadval denormalizatsiya qilinadi; partition kalitsiz so'rov butun klasterni skanerlaydi."
     }
   ]
 }
