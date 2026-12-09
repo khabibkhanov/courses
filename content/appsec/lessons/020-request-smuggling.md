@@ -47,7 +47,7 @@ quiz:
       - "HTTP/2 da bu header muammo emas, chunki ikkala protokol bir xil"
       - "Proxy uni uzatmasligi (olib tashlashi yoki so'rovni rad etishi) kerak: HTTP/2 bu header'ni taqiqlaydi, uzatilsa backend uni haqiqiy chegara deb o'qiydi"
     answer: 3
-    explain: "MDN: HTTP/2 Transfer-Encoding'ni taqiqlaydi. Downgrade paytida tashqaridan kelgan qiymatni o'tkazib yuborish backend'ga proxy ko'rmagan chegara belgisini beradi; xavf aynan tarjima mantig'i RFC kutganidan chetga chiqqanda paydo bo'ladi."
+    explain: "HTTP/2 (RFC 9113) Transfer-Encoding'ni taqiqlaydi. Downgrade paytida tashqaridan kelgan qiymatni o'tkazib yuborish backend'ga proxy ko'rmagan chegara belgisini beradi; xavf aynan tarjima mantig'i RFC kutganidan chetga chiqqanda paydo bo'ladi."
   - q: "Smuggling'dan keyin backend ulanishda ketma-ket 3 so'rov ko'rdi, proxy esa 2 ta yubordi deb hisoblaydi. Proxy javoblarni navbat bo'yicha mijozlarga juftlaydi. Nima bo'ladi?"
     options:
       - "Hammasi to'g'ri: har kim o'z javobini oladi"
@@ -122,6 +122,7 @@ task:
     - Qoida: noaniq xabar rad etiladi, "tuzatib" qabul qilinmaydi. Tuzatish ikki komponentda turlicha bo'lsa, parser nomuvofiqligi qaytadi.
     - Bir xil qiymatli takroriy `Content-Length` bu yerda ruxsat etilgan; ba'zi tizimlar uni ham rad etadi, qaror siyosatingizga bog'liq.
     - Bu faqat header tekshiruvi: body chegarasini hisoblash, HTTP/2 -> HTTP/1.1 tarjimasi va ulanishni yopish haqiqiy parserda bo'ladi. O'z parseringizni yozmang, sinalgan kutubxona va yangilangan proxy ishlating.
+    - Bu siyosat ataylab qat'iy: RFC bo'yicha `gzip, chunked` kabi qiymat qonuniy, lekin bu funksiya uni ham rad etadi. Haqiqiy tizimda ruxsat etilgan kodlashlar ro'yxatini o'zingiz belgilang.
     - Qoldiq risk: faqat bitta komponentda qat'iylik yetmaydi; proxy ham, backend ham bir xil qoidani qo'llashi kerak.
     - HTTP/2 downgrade, H2C upgrade kabi vektorlar bu funksiya doirasidan tashqarida (WSTG ro'yxatida).
   checklist:
@@ -146,11 +147,11 @@ Dars hujum usullarini real tizimlarga qarshi qo'llash uchun emas; mexanizmni o'q
 
 ### Xabar chegarasi
 
-HTTP/1.1 da bir TCP ulanishida ketma-ket ko'p so'rov o'tishi mumkin. Parser har so'rovning body uzunligini ikki usuldan biri bilan biladi: `Content-Length` (aniq bayt soni) yoki `Transfer-Encoding: chunked` (bo'laklar ketma-ketligi, `0` bo'lagi bilan tugaydi). RFC 9112 (6.1-bo'lim) ikkalasi birga kelganda xavfsizlik xavfini alohida ta'kidlaydi: server bunday so'rovni rad etishi (`MAY`) yoki faqat `Transfer-Encoding` bo'yicha qayta ishlashi mumkin, lekin har holda javob bergach ulanishni yopishi shart (`MUST`). Ya'ni standart rad etishni ixtiyoriy qoldiradi, ulanishni yopishni esa majburiy qiladi. Shu sababli "ulanishni yopish" qadami muhim: u bo'lmasa, o'qilmay qolgan baytlar keyingi so'rov sifatida talqin qilinadi. Amalda eski yoki nostandart komponentlar bu qoidani turlicha qo'llaydi. Frontend `Content-Length`ni, backend `Transfer-Encoding`ni tanlasa, hammasi birga chegarani turli joyda ko'radi.
+HTTP/1.1 da bir TCP ulanishida ketma-ket ko'p so'rov o'tishi mumkin. Parser har so'rovning body uzunligini ikki usuldan biri bilan biladi: `Content-Length` (aniq bayt soni) yoki `Transfer-Encoding: chunked` (bo'laklar ketma-ketligi, `0` bo'lagi bilan tugaydi). RFC 9112 (6.1-bo'lim) ikkalasi birga kelganda xavfsizlik xavfini alohida ta'kidlaydi: server bunday so'rovni rad etishi (`MAY`) yoki faqat `Transfer-Encoding` bo'yicha qayta ishlashi mumkin, lekin har holda javob bergach ulanishni yopishi shart (`MUST`). Ya'ni standart rad etishni ixtiyoriy qoldiradi, ulanishni yopishni esa majburiy qiladi. Shu sababli "ulanishni yopish" qadami muhim: u bo'lmasa, o'qilmay qolgan baytlar keyingi so'rov sifatida talqin qilinadi. Amalda eski yoki nostandart komponentlar bu qoidani turlicha qo'llaydi. Frontend `Content-Length`ni, backend `Transfer-Encoding`ni tanlasa, ikkalasi xabar chegarasini turli joyda ko'radi.
 
-WSTG ikki klassik variantni sanaydi: **CL.TE** (frontend Content-Length, backend Transfer-Encoding) va **TE.CL** (aksincha). Zamonaviy arxitekturalarda qo'shimcha vektorlar ham bor: HTTP/2 dan HTTP/1.1 ga tarjima (downgrade), H2C upgrade, header normalizatsiyasi farqlari va ulanishlarni protokol chegarasi orqali qayta ishlatish. Qo'shimcha holat: nom va ikki nuqta orasidagi bo'shliq (`Transfer-Encoding : chunked`) kabi buzilgan header'ni bir parser tan oladi, boshqasi e'tiborsiz qoldiradi; RFC 9112 (5.1-bo'lim) bunday xabarni 400 bilan rad etishni talab qiladi (11-dars). `Transfer-Encoding` qiymati tanilmasa, server 501 bilan javob berishi kerak (`SHOULD`), `chunked` bilan tugamaydigan so'rov body'si esa 400 oladi (6.3-bo'lim), chunki uzunlikni aniqlab bo'lmaydi.
+WSTG ikki klassik variantni sanaydi: **CL.TE** (frontend Content-Length, backend Transfer-Encoding) va **TE.CL** (aksincha). TE.CL'da frontend `chunked` bo'yicha o'qiydi va butun body'ni uzatadi, backend esa `Content-Length` bo'yicha body'ni kesadi: kesilgan joydan keyingi baytlar backend uchun keyingi so'rovning boshi bo'ladi. Uchinchi umumiy shakl **TE.TE**: ikkala tomon ham `Transfer-Encoding`ni qo'llaydi, lekin biri uni buzib yozilgan qiymatda (masalan, `xchunked` yoki qiymat oldida bo'shliq/belgi) tanimay, `Content-Length`ga qaytadi; natijada vaziyat CL.TE yoki TE.CL'ga aylanadi. TE.TE bayoni umumiy texnik bilim: u WSTG sahifasidan olinmagan va bu darsda alohida sinalmagan. Zamonaviy arxitekturalarda qo'shimcha vektorlar ham bor: HTTP/2 dan HTTP/1.1 ga tarjima (downgrade), H2C upgrade, header normalizatsiyasi farqlari va ulanishlarni protokol chegarasi orqali qayta ishlatish. Qo'shimcha holat: nom va ikki nuqta orasidagi bo'shliq (`Transfer-Encoding : chunked`) kabi buzilgan header'ni bir parser tan oladi, boshqasi e'tiborsiz qoldiradi; RFC 9112 (5.1-bo'lim) bunday xabarni 400 bilan rad etishni talab qiladi (11-dars). `Transfer-Encoding` qiymati tanilmasa, server 501 bilan javob berishi kerak (`SHOULD`), `chunked` bilan tugamaydigan so'rov body'si esa 400 oladi (6.3-bo'lim), chunki uzunlikni aniqlab bo'lmaydi.
 
-MDN yana ikki amaliy fakt beradi. `Transfer-Encoding` hop-by-hop header: ko'p tugunli ulanishning har bir qismi o'z qiymatini ishlatishi mumkin, shu sababli frontend va backend orasida u turlicha bo'lishi tabiiy. HTTP/2 esa bu header'ni butunlay taqiqlaydi, shuning uchun HTTP/2 dan HTTP/1.1 ga tarjima paytida proxy uni qayta yasamasligi yoki tashqaridan kelganini o'tkazib yubormasligi kerak. WSTG ham HTTP/2 downgrade o'zi zaiflik emasligini, xavf tarjima mantig'i RFC kutganidan chetga chiqqanda paydo bo'lishini yozadi.
+Yana ikki amaliy fakt (bu dars manbalari ro'yxatida yo'q: RFC 9113 8.2.2 va MDN `Transfer-Encoding` sahifasi). `Transfer-Encoding` hop-by-hop header: ko'p tugunli ulanishning har bir qismi o'z qiymatini ishlatishi mumkin, shu sababli frontend va backend orasida u turlicha bo'lishi tabiiy. HTTP/2 esa bu header'ni (connection-specific maydon sifatida) taqiqlaydi, shuning uchun HTTP/2 dan HTTP/1.1 ga tarjima paytida proxy uni qayta yasamasligi yoki tashqaridan kelganini o'tkazib yubormasligi kerak. WSTG ham HTTP/2 downgrade o'zi zaiflik emasligini, xavf tarjima mantig'i RFC kutganidan chetga chiqqanda paydo bo'lishini yozadi.
 
 ### Nega bu og'ir
 
@@ -262,7 +263,7 @@ Smuggling urinishi odatda iz qoldiradi: backend log'ida proxy log'ida yo'q so'ro
 
 Asosiy qoida 11-darsdagi bilan bir: noaniq xabarni rad eting, "tuzatib" yubormang. Aniq choralar:
 
-- Frontend va backend o'rtasida bir xil, yangilangan HTTP kutubxonasi/proxy ishlating; ularni muntazam yangilang (supply chain va patch ishlari, 83-dars).
+- Frontend va backend o'rtasida bir xil, yangilangan HTTP kutubxonasi/proxy ishlating; ularni muntazam yangilang (zaifliklarni boshqarish va yangilash jarayoni, 92-dars).
 - Noaniq xabarlarni (CL va TE birga, takrorlangan farqli CL, buzilgan header nomi, noto'g'ri TE qiymati) ikkala tomonda ham 400 bilan rad eting va ulanishni yoping.
 - Imkon bo'lsa, proxy va backend o'rtasida HTTP/2 yoki ulanishni qayta ishlatmaslik (har so'rov uchun alohida ulanish) variantidan foydalaning; WSTG ro'yxati HTTP/2 downgrade va H2C vektorlarini ham sanaydi. Har so'rovga alohida ulanish desinxronizatsiyani cheklaydi, lekin latency va resurs narxini oshiradi.
 - WAF qoidasi parser farqini yo'qotmaydi, u faqat ma'lum payload shakllarini ushlaydi. Himoya darajasi sifatida qo'shing, birlamchi chora sifatida emas.
@@ -478,6 +479,8 @@ hujum: false 400: Content-Length va Transfer-Encoding birga: rad etildi
 
 Tuzatish nima uchun yetarli. Invariant: chegara haqida ikki talqin bo'lishi mumkin bo'lgan xabar hech bir komponentdan o'tmaydi. Ko'rsatilgan CL.TE hujumi ikkala tomonda rad etiladi, oddiy so'rov esa o'zgarishsiz o'tadi. Kerak bo'lsa ikkala komponent ulanishni ham yopadi, shuning uchun qolgan baytlar keyingi so'rov sifatida o'qilmaydi.
 
+Yopilmagani. Birinchidan, bu faqat CL va TE birga kelgan holat va modeldagi header tekshiruvlari; real parser va proxy'da HTTP/2 tarjimasi, boshqa kodlashlar va chunk kengaytmalari kabi nozik holatlar bor. Ikkinchidan, qat'iylik ikkala komponentda bo'lishi kerak; faqat backend yoki faqat frontend yetarli emas, chunki biri noaniq xabarni qabul qilib, ikkinchisiga "tuzatib" uzatishi mumkin. Uchinchidan, parser xatolari tizimdagi dasturiy ta'minot zaifliklari sifatida paydo bo'ladi: ularni yangilash orqali yopasiz.
+
 ## Qachon qo'llamaslik kerak
 
 - Hamma xabarni qat'iy rad etish eski mijoz yoki IoT qurilmalarini uzishi mumkin. Avtopark trekerlarining ba'zilari noodatiy HTTP yuboradi. Bunday qurilmalar uchun alohida endpoint va monitoring qo'ying; rad etilgan so'rovlar sonini kuzating.
@@ -507,7 +510,7 @@ server.on("clientError", (_err, socket) => {
 server.listen(3000);
 ```
 
-Ilova darajasida: `trustProxy` ni to'g'ri sozlang (11-dars) va proxy bilan backend orasidagi ulanishni imkon qadar HTTP/2 yoki yangilangan, bir xil kutubxona bilan qurasiz. Proxy darajasida (nginx, envoy, CDN) sozlamalar mahsulotga bog'liq: HTTP/1.1 dan HTTP/2 ga tarjima qilinadigan joyni va CL/TE bilan ishlash qoidasini mahsulot hujjatidan tekshiring; bu dars ularning aniq direktivalarini keltirmaydi. Keshlash tomoni (Cache-Control, Vary, cache kaliti) keyingi darsda.
+Ilova darajasida: `trustProxy` ni to'g'ri sozlang (11-dars) va proxy bilan backend orasidagi ulanishni imkon qadar HTTP/2 yoki yangilangan, bir xil kutubxona bilan quring. Proxy darajasida (nginx, envoy, CDN) sozlamalar mahsulotga bog'liq: HTTP/1.1 dan HTTP/2 ga tarjima qilinadigan joyni va CL/TE bilan ishlash qoidasini mahsulot hujjatidan tekshiring; bu dars ularning aniq direktivalarini keltirmaydi. Keshlash tomoni (Cache-Control, Vary, cache kaliti) keyingi darsda.
 
 ## Xulosa
 

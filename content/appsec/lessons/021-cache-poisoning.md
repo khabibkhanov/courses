@@ -36,14 +36,14 @@ quiz:
       - "Qurbonning shaxsiy profili shu yo'l kaliti ostida keshga tushadi va hujumchi o'sha havolani cookie'siz so'rab oladi"
     answer: 3
     explain: "Bu cache deception: kesh qaroriga javobning o'zi emas, yo'l kengaytmasi ta'sir qiladi, origin esa ortiqcha yo'l qismini e'tiborsiz qoldiradi. Qoida cookie'ni hisobga olmasa, shaxsiy javob umumiy kalitga tushadi."
-  - q: "Kesh qoidasi: yo'l `/assets/` bilan boshlansa statik deb saqlanadi (xom yo'l bo'yicha). Origin esa `..` ni hisoblaydi. `/assets/../account/profile` so'rovi nimaga olib keladi?"
+  - q: "Kesh qoidasi: yo'l `/assets/` bilan boshlansa statik deb saqlanadi (xom yo'l bo'yicha). Origin esa `%2f` ni ochib, `..` ni hisoblaydi. Qurbon `/assets/..%2faccount/profile` havolasini ochdi. Nimaga olib keladi?"
     options:
       - "Kesh uni statik deb saqlaydi, origin esa shaxsiy sahifani beradi: shaxsiy javob umumiy kalit ostida qoladi"
       - "Kesh yo'lni normalizatsiya qilib, rad etadi"
       - "Origin 404 qaytaradi, shuning uchun xavf yo'q"
       - "Faqat HTTPS'da muammo bo'ladi"
     answer: 0
-    explain: "Kesh va origin yo'lni turlicha o'qiydi (parser differential). Qoida xom yo'lga, origin normalizatsiya qilingan yo'lga qaraydi, shuning uchun tekshirilgan narsa va bajarilgan narsa farq qiladi. Tuzatish: kesh ham origin bilan bir xil normalizatsiya qiladi yoki qarorni javob header'lariga asoslaydi."
+    explain: "Kesh va origin yo'lni turlicha o'qiydi (parser differential). Brauzer literal `..` ni yuborishdan oldin o'zi normalizatsiya qiladi, kodlangan `%2f` ni esa tegmaydi, shuning uchun qurbon orqali ishlaydigan variant kodlangan shaklda. Qoida xom yo'lga, origin normalizatsiya qilingan yo'lga qaraydi, shuning uchun tekshirilgan narsa va bajarilgan narsa farq qiladi. Tuzatish: kesh ham origin bilan bir xil normalizatsiya qiladi yoki qarorni javob header'lariga asoslaydi."
   - q: "Zararli javob allaqachon keshga tushgan. Ilovani tuzatib, endi javobga `Cache-Control: no-store` qo'shdingiz. Keshdagi zararli nusxa nima bo'ladi?"
     options:
       - "Darhol o'chadi"
@@ -138,7 +138,7 @@ Dars hujum usullarini real tizimlarga qarshi qo'llash uchun emas; mexanizm o'quv
 
 ### Cache kaliti, shared va private kesh
 
-MDN HTTP caching hujjati ikki turni ajratadi: private kesh (bitta foydalanuvchi brauzeri) va shared kesh (proksi yoki CDN, ko'p foydalanuvchiga xizmat qiladi). Javoblar bir-biridan asosan URL bo'yicha farqlanadi. Shuning uchun umumiy keshning kaliti odatda metod va URL (host va yo'l). Javob so'rovdagi boshqa header'ga bog'liq bo'lsa, server `Vary` bilan bu header'ni kalitga qo'shishni buyuradi: MDN misolida `Vary: Accept-Language` bo'lsa, til bo'yicha alohida nusxa saqlanadi, ya'ni kalit URL va shu header'ning kompozitsiyasi bo'ladi. `Vary` maydoni RFC 9110 ning 12.5.5-bo'limida (mundarijadan tekshirildi); kesh qoidalarining o'zi RFC 9111 da.
+MDN HTTP caching hujjati ikki turni ajratadi: private kesh (bitta foydalanuvchi brauzeri) va shared kesh (proksi yoki CDN, ko'p foydalanuvchiga xizmat qiladi). Javoblar bir-biridan asosan URL bo'yicha farqlanadi. Shuning uchun umumiy keshning kaliti odatda metod va to'liq URL (host, yo'l va query string); ba'zi CDN'lar query parametrlarini kalitdan chiqarishga imkon beradi, bu o'zi ham unkeyed kiritma manbai bo'ladi. Quyidagi o'quv modeli soddalik uchun faqat yo'lni kalit qiladi. Javob so'rovdagi boshqa header'ga bog'liq bo'lsa, server `Vary` bilan bu header'ni kalitga qo'shishni buyuradi: MDN misolida `Vary: Accept-Language` bo'lsa, til bo'yicha alohida nusxa saqlanadi, ya'ni kalit URL va shu header'ning kompozitsiyasi bo'ladi. `Vary` maydoni RFC 9110 ning 12.5.5-bo'limida; kesh qoidalarining o'zi RFC 9111 da.
 
 Muammo shu yerda: javobga ta'sir qiladi, lekin kalitga kirmaydi, ya'ni **unkeyed** kiritma. Tipik misol: ilova havolani `X-Forwarded-Host` dan quradi (11-dars xatosi). Quyidagi o'quv modeli shuni ko'rsatadi.
 
@@ -227,7 +227,7 @@ for (const p of ["/account/profile", "/assets/../account/profile", "/assets/..%2
 /account//profile | kesh kaliti: /account//profile | origin yo'li: /account/profile
 ```
 
-To'rt xom yo'l bitta resursga olib keladi, kesh esa ularni to'rt kalit sifatida ko'radi. Kesh qoidasi "yo'l `/assets/` bilan boshlansa statik" desa, ikkinchi va uchinchi yo'l qoidadan o'tadi, lekin origin shaxsiy sahifani beradi. Bundan tashqari, bir xil kontent ko'p kalit ostida saqlanishi keshni to'ldiradi va hit nisbatini tushiradi. Qoida: normalizatsiyani bitta joyda, kesh qaroridan oldin qiling, yoki qarorni yo'lga emas, javob header'lariga asoslang. Model foizli kodlash va `..` ni ko'rsatadi; real tizimlarda boshqa farqlar (katta-kichik harf, query parametr tartibi, nuqtali segmentlar) ham bo'lishi mumkin va ular mahsulot hujjatidan tekshiriladi.
+To'rt xom yo'l bitta resursga olib keladi, kesh esa ularni to'rt kalit sifatida ko'radi. Brauzerlar odatda literal `..` va `%2e%2e` segmentlarini so'rov yuborishdan oldin o'zi hisoblaydi (WHATWG URL), `%2f` ni esa ajratgich deb hisoblamaydi: shu sababli qurbonning brauzeri orqali ishlaydigan variant ko'pincha `..%2f` shaklida bo'ladi, literal `..` ni esa hujumchi o'z so'rovida to'g'ridan-to'g'ri yubora oladi. Kesh qoidasi "yo'l `/assets/` bilan boshlansa statik" desa, ikkinchi va uchinchi yo'l qoidadan o'tadi, lekin origin shaxsiy sahifani beradi. Bundan tashqari, bir xil kontent ko'p kalit ostida saqlanishi keshni to'ldiradi va hit nisbatini tushiradi. Qoida: normalizatsiyani bitta joyda, kesh qaroridan oldin qiling, yoki qarorni yo'lga emas, javob header'lariga asoslang. Model foizli kodlash va `..` ni ko'rsatadi; real tizimlarda boshqa farqlar (katta-kichik harf, query parametr tartibi, nuqtali segmentlar) ham bo'lishi mumkin va ular mahsulot hujjatidan tekshiriladi.
 
 ### Himoya: CDN va reverse proxy darajasi
 
