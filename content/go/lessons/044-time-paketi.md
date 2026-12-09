@@ -44,7 +44,7 @@ quiz:
       - "Eski semantika qoladi (asinxron, sig'im 1), chunki yangi xatti-harakat faqat `go 1.23.0`+ moduldagi asosiy dasturda yoqiladi"
     answer: 3
     explain: "Go 1.23 release notes: yangi timer xatti-harakatlari faqat asosiy dastur go.mod ichida go 1.23.0 yoki yangi satr bo'lgan modulda yoqiladi, eski dasturlarda eski xatti-harakat qoladi. asynctimerchan=1 yangi modulda ham eskisiga qaytaradi."
-  - q: "`f := time.AfterFunc(d, work); ...; if !f.Stop() Ellipsis`. `Stop` `false` qaytardi. Nima aniq?"
+  - q: "`f := time.AfterFunc(d, work); ...; if !f.Stop() { ... }`. `Stop` `false` qaytardi. Nima aniq?"
     options:
       - "`work` hech qachon ishga tushmaydi"
       - "`work` allaqachon alohida goroutine'da boshlangan, lekin tugagani kafolatlanmagan"

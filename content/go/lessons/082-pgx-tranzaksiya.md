@@ -579,6 +579,10 @@ n, err := pool.CopyFrom(ctx,
 	[]string{"vehicle_id", "ts", "lat", "lon"},
 	pgx.CopyFromRows(rows),
 )
+if err != nil {
+	return err
+}
+log.Printf("COPY: %d qator", n)
 
 b := &pgx.Batch{}
 b.Queue("update vehicles set odometer = $1 where id = $2", odo, id)

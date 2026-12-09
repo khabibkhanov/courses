@@ -266,7 +266,7 @@ Connection pool (ulanishlar havzasi) tayyor ulanishlarni saqlab, har so'rovda ya
 
 ### Havzani kuzatish: db.Stats
 
-`db.Stats()` havzaning holatini beradi: `OpenConnections`, `InUse`, `Idle`, `WaitCount` (ulanish kutgan chaqiruvlar soni) va `WaitDuration` (jami kutish vaqti). Bu to'rtta son havza muammosini ilovadagi muammodan ajratadi: `InUse` doim chegaraga teng va `WaitCount` o'sib borsa, havza bo'g'ilgan; bu holatda bazani emas, ilovadagi oqishni (yopilmagan `Rows`, tugallanmagan tranzaksiya) yoki chegarani tekshiring. Ularni metrikaga chiqarish ishlab chiqarishdagi eng arzon himoya. `PingContext` esa ulanish borligini tekshiradi; `sql.Open` xato bermagani bazaga ulanish mumkinligini anglatmaydi, shuning uchun ishga tushganda bir marta ping qilib, readiness tekshiruviga ulash foydali.
+`db.Stats()` havzaning holatini beradi: `OpenConnections`, `InUse`, `Idle`, `WaitCount` (ulanish kutgan chaqiruvlar soni) va `WaitDuration` (jami kutish vaqti). Bu ko'rsatkichlar havza muammosini ilovadagi muammodan ajratadi: `InUse` doim chegaraga teng va `WaitCount` o'sib borsa, havza bo'g'ilgan; bu holatda bazani emas, ilovadagi oqishni (yopilmagan `Rows`, tugallanmagan tranzaksiya) yoki chegarani tekshiring. Ularni metrikaga chiqarish ishlab chiqarishdagi eng arzon himoya. `PingContext` esa ulanish borligini tekshiradi; `sql.Open` xato bermagani bazaga ulanish mumkinligini anglatmaydi, shuning uchun ishga tushganda bir marta ping qilib, readiness tekshiruviga ulash foydali.
 
 `SetConnMaxLifetime` ning ma'nosi: balansirovshchik yoki failover ortida uzoq yashovchi ulanish eski serverga yopishib qolishi mumkin, umr chegarasi esa ulanishlarni vaqti-vaqti bilan yangilab turadi. Juda qisqa qiymat esa doimiy qayta ulanish xarajatini beradi; odatda daqiqalar o'lchovida qo'yiladi.
 
@@ -387,7 +387,7 @@ Natijadan:
 - Butun vaqt davomida faqat **2** haqiqiy ulanish ochildi.
 - `QueryRowContext(...).Scan` qator topmaganda `sql.ErrNoRows` qaytardi va `errors.Is` bilan ajratildi.
 
-Qoidalar: `QueryContext` dan keyin darhol `defer rows.Close()`; sikl tugagach `rows.Err()` tekshiriladi (Next false qaytishi qatorlar tugaganini ham, o'qish xatosini ham bildiradi); bir qator kerak bo'lsa `QueryRowContext` (u o'zi yopadi); natijani kerak emas bo'lsa `ExecContext`.
+Qoidalar: `QueryContext` dan keyin darhol `defer rows.Close()`; sikl tugagach `rows.Err()` tekshiriladi (Next false qaytishi qatorlar tugaganini ham, o'qish xatosini ham bildiradi); bir qator kerak bo'lsa `QueryRowContext` (u o'zi yopadi); natija kerak bo'lmasa `ExecContext`.
 
 
 ### Context: har chaqiruvda
@@ -414,7 +414,7 @@ Amaliy qoida: bir xil so'rovni tsiklda yuz marta yuborsangiz `Stmt` foydali. Ko'
 
 ### NULL, ErrNoRows va xatolarni ajratish
 
-- `Scan` NULL'ni `string` yoki `int` ga o'qiy olmaydi va xato qaytaradi. Variantlar: `sql.Null[T]` (`Valid` maydoni bilan; hujjatda `NullString` va boshqa eski tiplar ham bor), yoki `*string` ko'rsatkichi, yoki SQL'da `coalesce`. Ustun NULL bo'lishi mumkinligini sxemadan biling.
+- `Scan` NULL'ni `string` yoki `int` ga o'qiy olmaydi va xato qaytaradi. Variantlar: `sql.Null[T]` (Go 1.22 dan, `Valid` maydoni bilan; hujjatda `NullString` va boshqa eski tiplar ham bor), yoki `*string` ko'rsatkichi, yoki SQL'da `coalesce`. Ustun NULL bo'lishi mumkinligini sxemadan biling.
 - `QueryRowContext(...).Scan` qator topmasa `sql.ErrNoRows` qaytaradi. Bu normal holat; `errors.Is(err, sql.ErrNoRows)` bilan domen xatosiga o'tkazing. `Query` (ko'p qator) bo'sh natijada xato bermaydi: `Next` darrov false qaytaradi.
 - `sql.ErrConnDone`: allaqachon havzaga qaytarilgan ulanish ustida amal. `context.DeadlineExceeded` va `context.Canceled`: muddat tugadi yoki mijoz ketdi; bularni "baza xatosi" deb alohida hisoblang, chunki sabab ko'pincha havzadagi kutish yoki sekin so'rov.
 - Boshqa xatolar driverdan keladi (Postgres xatolari 82-darsda). Xatolarni bitta joyda domen xatolariga o'tkazing: `ErrNoRows` -> "topilmadi", timeout -> "vaqt tugadi", qolgani -> ichki xato. "Topilmadi" bilan ulanish xatosini aralashtirish eng qimmat xato.

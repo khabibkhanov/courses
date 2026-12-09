@@ -174,7 +174,7 @@ task:
 
 Avtopark monitoring platformasida har mashinadagi qurilma bir necha soniyada bir marta GPS nuqtasi va yoqilg'i datchigi ko'rsatkichini yuboradi. Yuzlab mashina bo'lsa, servisga bir vaqtda ko'p mijoz ulanadi, ularning har biri yig'ib kelgan nuqtalar to'plamini yuboradi (qurilma aloqa uzilganda yig'ib, tiklanganda hammasini yuboradi, shuning uchun pik yuk yaxshi bashorat qilinmaydi). Servis uchta narsani bir vaqtda uddalashi kerak: noto'g'ri ma'lumotni toza rad etish, bazani ortiqcha yuklamaslik va yuk oshganda yiqilib qolmasdan, boshqariladigan tarzda "hozir olmayman" deb aytish.
 
-Oddiy yondashuv - handler ichida har nuqtani `INSERT` qilish. U kichik yukda ishlaydi, lekin yuk oshganda baza ulanishlari to'ladi, handler'lar kutadi, mijozlar timeout bo'lib qayta yuboradi va yuk yanada oshadi. Bu darsda 91-94 darslardagi g'oyalar bitta ishlaydigan servisga birlashadi: qatlamlar (91), chegarada tekshirish (92), pipeline va degradatsiya (93), batch yozish (94). Kod to'liq, standart kutubxona bilan lokal ishlaydi; faqat Postgres adapteri ishga tushirilmagan.
+Oddiy yondashuv - handler ichida har nuqtani `INSERT` qilish. U kichik yukda ishlaydi, lekin yuk oshganda baza ulanishlari to'ladi, handler'lar kutadi, mijozlar timeout bo'lib qayta yuboradi va yuk yanada oshadi. Bu darsda 94-97-darslardagi g'oyalar bitta ishlaydigan servisga birlashadi: qatlamlar (94), chegarada tekshirish (95), pipeline va degradatsiya (96), batch yozish (97). Kod to'liq, standart kutubxona bilan lokal ishlaydi; faqat Postgres adapteri ishga tushirilmagan.
 
 ## Asosiy g'oya
 

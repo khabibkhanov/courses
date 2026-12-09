@@ -195,7 +195,7 @@ Bu o'zgarmaslik sharti amalda eng ko'p buziladigan joy. `bufio.Scanner.Bytes()` 
 
 ### Map va qayta ishlatiladigan bufer
 
-Map kalitlari "o'zgarmas" deb faraz qilinadi: map hash'ni kalit asosida hisoblab, bucket'ga joylaydi. Kalit baytlari keyin o'zgarsa, qidiruv hash'i boshqa bucket'ga ketadi va kalit "yo'qoladi". Standart kutubxona esa bir maxsus holatni bilib, nusxasiz bajaradi: `m[string(b)]` shaklidagi qidiruvda kompilyator vaqtinchalik satr yaratmaydi. Shu mashinada `_ = m[string(buf)]` 0 alloc berdi, `m[string(buf)]++` esa 1 alloc. Demak, ko'p holatda `unsafe` ham kerak emas: qidiruvni nusxasiz qiling, yozishda esa haqiqiy nusxa oling. Topshiriq shu naqshga qurilgan.
+Map kalitlari "o'zgarmas" deb faraz qilinadi: map hash'ni kalit asosida hisoblab, yozuvni shu hash bo'yicha joylaydi (Go 1.24 da Swiss map). Kalit baytlari keyin o'zgarsa, yangi qidiruv hash'i boshqa joyga ketadi va kalit "yo'qoladi". Standart kutubxona esa bir maxsus holatni bilib, nusxasiz bajaradi: `m[string(b)]` shaklidagi qidiruvda kompilyator vaqtinchalik satr yaratmaydi. Shu mashinada `_ = m[string(buf)]` 0 alloc berdi, `m[string(buf)]++` esa 1 alloc. Demak, ko'p holatda `unsafe` ham kerak emas: qidiruvni nusxasiz qiling, yozishda esa haqiqiy nusxa oling. Topshiriq shu naqshga qurilgan.
 
 ### unsafe.Pointer: olti naqsh va uintptr tuzog'i
 
@@ -205,7 +205,7 @@ Map kalitlari "o'zgarmas" deb faraz qilinadi: map hash'ni kalit asosida hisoblab
 - **Pointer'dan `uintptr` ga, orqaga qaytmasdan** (2-naqsh): manzilni chop etish yoki log qilish uchun. Bu qiymatni keyin `Pointer` ga qaytarish umuman yaroqsiz.
 - **Arifmetika bilan `uintptr` va orqaga** (3-naqsh): ikkala aylantirish **bitta ifodada** bo'lishi shart, orada faqat arifmetika. Natija asl ajratilgan obyekt ichida qolishi kerak. C'dan farqli o'laroq, obyektning oxiridan bir qadam keyingi manzilga o'tish ham yaroqsiz.
 - **Syscall argumenti** (4-naqsh): `syscall.Syscall(..., uintptr(unsafe.Pointer(p)), ...)`: aylantirish chaqiruv ifodasining o'zida bo'lishi shart, shunda kompilyator obyektni chaqiruv tugaguncha ushlab turadi.
-- **`reflect.Value.Pointer` / `UnsafeAddr` va `reflect.SliceHeader` / `StringHeader.Data`** (5 va 6-naqsh): natijani darhol, o'sha ifodada `Pointer` ga aylantirish; sarlavha struct'larini o'zlari e'lon qilib to'ldirish yaroqsiz.
+- **`reflect.Value.Pointer` / `UnsafeAddr` va `reflect.SliceHeader` / `StringHeader.Data`** (5 va 6-naqsh): natijani darhol, o'sha ifodada `Pointer` ga aylantirish; sarlavha struct'larini o'zlari e'lon qilib to'ldirish yaroqsiz (Go 1.20 dan bu tiplar eskirgan deb belgilangan, o'rniga `unsafe.String` va `unsafe.Slice`).
 
 Eng ko'p uchraydigan xato: `u := uintptr(unsafe.Pointer(p))` deb o'zgaruvchiga saqlash va keyin `unsafe.Pointer(u + off)` qilish. Hujjat bu holatni aynan shunday yaroqsiz deb ko'rsatadi: `uintptr` butun son, uning ichida ko'rsatkich semantikasi yo'q; obyekt ko'chsa yoki GC uni yig'sa, son yangilanmaydi. `go vet` bunday kodni tutadi (shu mashinada, Go 1.24.7: `possible misuse of unsafe.Pointer`), lekin hujjat ogohlantiradi: vet jim bo'lsa ham kod to'g'riligi kafolatlanmaydi.
 

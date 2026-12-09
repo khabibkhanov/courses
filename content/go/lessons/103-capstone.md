@@ -214,7 +214,7 @@ task:
 
 ## Muammo
 
-Kursning oxirgi darsi: oldingi 99 darsdagi qismlarni bitta servisga yig'amiz. Real loyihalarda dasturlar tilni bilmagani uchun emas, atrofdagi narsalar uchun yiqiladi: noto'g'ri sozlama jimgina qabul qilinadi, deploy paytida so'rovlar uzib tashlanadi, pprof tashqariga ochiq qoladi, panic butun jarayonni o'chiradi, access log'da qaysi marshrut ishlagani ko'rinmaydi, sinab bo'lmaydigan `main`. Bu hammasi algoritmik emas, "yopishtiruvchi" qatlam. 100 Go Mistakes shunday xatolarning ko'pini (context, standart HTTP client va server, xatolarni qayta ishlash) ro'yxatlaydi, va capstone shu mavzularni qamrab oladi.
+Kursning oxirgi darsi: oldingi 102 darsdagi qismlarni bitta servisga yig'amiz. Real loyihalarda dasturlar tilni bilmagani uchun emas, atrofdagi narsalar uchun yiqiladi: noto'g'ri sozlama jimgina qabul qilinadi, deploy paytida so'rovlar uzib tashlanadi, pprof tashqariga ochiq qoladi, panic butun jarayonni o'chiradi, access log'da qaysi marshrut ishlagani ko'rinmaydi, sinab bo'lmaydigan `main`. Bu hammasi algoritmik emas, "yopishtiruvchi" qatlam. 100 Go Mistakes shunday xatolarning ko'pini (context, standart HTTP client va server, xatolarni qayta ishlash) ro'yxatlaydi, va capstone shu mavzularni qamrab oladi.
 
 Servisning vazifasi kichik, ataylab: avtopark monitoring platformasidan yoqilg'i datchigi o'qishlarini qabul qiladi (`POST /v1/vehicles/{id}/readings`) va mashinaning oxirgi o'qishini qaytaradi (`GET /v1/vehicles/{id}/last`). Domen sodda bo'lgani uchun e'tibor tuzilmaga va hayot siklida qoladi. Saqlash xotirada (35 satrlik adapter): SQL adapter xuddi shu interface'ni bajaradi, uni qanday yozishni 97, 98 va 100-darslarda ko'rdingiz va 81-darsda `database/sql` bilan.
 
