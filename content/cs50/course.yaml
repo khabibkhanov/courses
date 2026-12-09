@@ -2,7 +2,7 @@
 # Dars sarlavhasi shu yerdagi title bilan aynan bir xil bo'lishi shart.
 slug: cs50
 title: CS50
-subtitle: Computer science asoslari, Harvard CS50x dasturi asosida - 69 dars
+subtitle: Computer science asoslari, Harvard CS50x dasturi asosida - 70 dars
 description: "CS50x ketma-ketligi: C, xotira, algoritmlar, ma'lumotlar tuzilmalari, Python, SQL, web, xavfsizlik va AI. Har darsda ichki mexanika, ishlaydigan kod, test va dasturlash topshirig'i."
 audience: "Dasturlashni noldan yoki tizimli ravishda boshlamoqchi bo'lganlar uchun. Oldindan tajriba shart emas; kod yozganlar uchun esa kompyuter ichida nima bo'layotganini to'liq ochib beradi."
 order: 1
@@ -122,13 +122,14 @@ modules:
   title: "Xavfsizlik, AI va yakuniy loyiha"
   goal: "Artificial Intelligence ma'ruzasi, xavfsizlik, dasturiy muhandislik, Week 10 va Final Project"
   lessons:
-  - {n: 60, title: "Kiberxavfsizlik: tahdid modeli, parol saqlash, 2FA, passkey"}
+  - {n: 60, title: "Kiberxavfsizlik: tahdid modeli, parollar, 2FA, passkey"}
   - {n: 61, title: "Kriptografiya: hash, simmetrik va asimmetrik shifrlash, HTTPS"}
-  - {n: 62, title: "AI asoslari: qidiruv, minimax, evristika"}
-  - {n: 63, title: "Machine learning: supervised learning va neural network"}
-  - {n: 64, title: "Large language model: transformer, token, AI yordamchi bilan ishlash"}
-  - {n: 65, title: "git: versiyalar nazorati va hamkorlik"}
-  - {n: 66, title: "Testlar va code review"}
-  - {n: 67, title: "Yakuniy loyiha: g'oya, talablar va loyihalash"}
-  - {n: 68, title: "Yakuniy loyiha: amalga oshirish va deploy"}
-  - {n: 69, title: "Yakuniy loyiha review va keyingi yo'l"}
+  - {n: 62, title: "Parolni saqlash: hash, salt, bcrypt, scrypt, Argon2id"}
+  - {n: 63, title: "AI asoslari: qidiruv, minimax, evristika"}
+  - {n: 64, title: "Machine learning: supervised learning va neural network"}
+  - {n: 65, title: "Large language model: transformer, token, AI yordamchi bilan ishlash"}
+  - {n: 66, title: "git: versiyalar nazorati va hamkorlik"}
+  - {n: 67, title: "Testlar va code review"}
+  - {n: 68, title: "Yakuniy loyiha: g'oya, talablar va loyihalash"}
+  - {n: 69, title: "Yakuniy loyiha: amalga oshirish va deploy"}
+  - {n: 70, title: "Yakuniy loyiha review va keyingi yo'l"}

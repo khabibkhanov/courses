@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "unittest natijasida `EF..` chiqdi: `E` - `test_empty_raises`, `F` - `test_even_length`. Bu ikki holat qanday farqlanadi?",
+      "q": "Eski commit'dagi bitta faylning bitta baytini o'zgartirib, tarixni \"jimgina\" qayta yozmoqchisiz. Nima uchun buni sezdirmasdan qilib bo'lmaydi?",
       "options": [
-        "F - kod javob qaytardi, lekin u kutilganidan farq qildi; E - test ichida kutilmagan exception chiqdi (masalan, ValueError o'rniga IndexError)",
-        "E - test sekin ishladi, F - test tez ishladi",
-        "E va F bir xil narsa, faqat ketma-ketlikni bildiradi",
-        "F - test kodining o'zida sintaksis xatosi bor, E - funksiya to'g'ri ishladi"
+        "Git har commit'ning nusxasini serverda saqlaydi va har push'da solishtiradi",
+        "Blob hash'i o'zgaradi, u tree hash'ini, tree esa commit hash'ini o'zgartiradi; keyingi commit'lar ota hash'ini saqlagani uchun ulardan keyingi hamma hash'lar ham o'zgaradi",
+        "Git faqat oxirgi commit'ni tahrirlashga ruxsat beradi, eski commit'lar fayl tizimida faqat o'qish uchun",
+        "Commit ichida fayllar orasidagi diff saqlanadi va diff buzilsa, git uni qo'llay olmaydi"
+      ],
+      "answer": 1,
+      "why": "Obyekt nomi mazmunidan hisoblangan hash. Commit ota commit hash'ini o'z ichiga oladi, shuning uchun bitta bayt o'zgarishi zanjir bo'ylab barcha keyingi hash'larni o'zgartiradi."
+    },
+    {
+      "q": "Faylni o'zgartirib `git add` qildingiz. Endi `git diff` (argumentsiz) hech narsa ko'rsatmayapti. Bu nimani bildiradi?",
+      "options": [
+        "O'zgarish yo'qolgan, faylni qayta tahrirlash kerak",
+        "O'zgarish allaqachon commit qilingan",
+        "`git diff` working tree'ni staging area bilan solishtiradi; o'zgarish endi stage'da va uni `git diff --staged` ko'rsatadi",
+        "`git add` faylni `.gitignore` ga qo'shgan"
+      ],
+      "answer": 2,
+      "why": "Argumentsiz diff working tree va staging area farqini ko'rsatadi. Stage qilingan, lekin commit qilinmagan o'zgarishni `--staged` (oxirgi commit bilan solishtirish) ko'rsatadi."
+    },
+    {
+      "q": "Siz `feature` branch'ini yaratganingizdan beri `main` da birorta ham yangi commit bo'lmagan. `main` da turib `git merge feature` qilsangiz nima bo'ladi?",
+      "options": [
+        "Fast-forward: `main` yorlig'i `feature` ning oxirgi commit'iga suriladi, yangi merge commit yaratilmaydi",
+        "Har doim ikki otali yangi merge commit yaratiladi",
+        "Merge conflict chiqadi, chunki ikkala branch bir xil faylni o'z ichiga oladi",
+        "Git `feature` dagi commit'larni nusxalab, ularga yangi hash beradi"
       ],
       "answer": 0,
-      "why": "FAIL assert metodi yiqilganini bildiradi (3 != 2.5). ERROR esa tekshiruvgacha yetib bormasdan kod exception bilan yiqilganini bildiradi."
+      "why": "Agar joriy branch ajralgandan beri o'zgarmagan bo'lsa, birlashtiradigan narsa yo'q: yorliq shunchaki oldinga suriladi va tarix to'g'ri chiziq bo'lib qoladi."
     },
     {
-      "q": "Foydalanuvchi kiritgan yoshni tekshirish uchun `assert age >= 0` yozildi. Nima uchun bu xavfli?",
+      "q": "Merge conflict'ni faylda qo'lda hal qildingiz. Commit qilishdan oldin eng muhim tekshiruv qaysi?",
       "options": [
-        "assert faqat butun sonlar bilan ishlaydi",
-        "assert har doim ValueError ko'taradi, uni ushlab bo'lmaydi",
-        "Python `-O` bilan ishga tushirilganda barcha assert'lar o'chadi va tekshiruv umuman bajarilmaydi",
-        "assert faqat test fayllarida ishlaydi, oddiy kodda sintaksis xatosi beradi"
-      ],
-      "answer": 2,
-      "why": "assert `if __debug__:` ichida bajariladi, `-O` esa `__debug__` ni False qiladi. Kiritish tekshiruvi uchun `if ...: raise ValueError(...)` kerak."
-    },
-    {
-      "q": "Unit test o'rtacha 2 ms, end-to-end test 5 soniya. 300 ta holatni faqat end-to-end bilan tekshirsangiz, har commit'dan keyin qancha kutasiz va bu unit testlarga nisbatan necha barobar?",
-      "options": [
-        "150 soniya, 75 barobar",
-        "1500 soniya (25 daqiqa), 2500 barobar",
-        "600 soniya (10 daqiqa), 1000 barobar",
-        "15 soniya, 2,5 barobar"
+        "`git merge --abort` ni ishga tushirish",
+        "Faylda `<<<<<<<`, `=======`, `>>>>>>>` belgilari qolmaganini tekshirib, testlarni ishga tushirish, keyin `git add` qilish",
+        "Ikkala variantni ham faylda qoldirish, keyin reviewer tanlaydi",
+        "`git push --force` bilan serverdagi versiyani almashtirish"
       ],
       "answer": 1,
-      "why": "300 · 5 = 1500 s; unit testlar bilan 300 · 0,002 = 0,6 s; 1500 / 0,6 = 2500. Shuning uchun piramidaning asosi tez unit testlardan iborat."
+      "why": "Qolib ketgan belgilar kodni buzadi, git esa birlashtirilgan mantiq to'g'riligini tekshirmaydi. Belgilarni olib tashlash va testlar - hal qilish to'g'riligining yagona tasdig'i; `git add` faylni hal qilingan deb belgilaydi."
     },
     {
-      "q": "`median` funksiyasi uchun bitta test bor: `median([3, 1, 2]) == 2`. Coverage vositasi 100% ko'rsatmoqda. Qaysi xulosa to'g'ri?",
+      "q": "`.env` fayli (ichida API kaliti) bir hafta oldin commit qilingan va push qilingan. Hozir uni `.gitignore` ga qo'shdingiz. Yana nima qilish kerak?",
       "options": [
-        "Funksiya to'g'ri, chunki har qator kamida bir marta bajarildi",
-        "Coverage 100% bo'lsa, chegaraviy holatlarni tekshirish shart emas",
-        "Test noto'g'ri, chunki coverage 100% dan oshishi kerak",
-        "Har qator bajarilgan, lekin juft uzunlik va bo'sh ro'yxat kabi holatlar tekshirilmagan; coverage xato yo'qligini kafolatlamaydi"
+        "Hech narsa: `.gitignore` faylni tarixdan ham olib tashlaydi",
+        "Faqat `.env` ni o'chirib yangi commit qilish yetarli",
+        "Repo'ni private qilish yetarli",
+        "`git rm --cached .env` bilan kuzatuvdan chiqarish va eng muhimi - kalitni darhol yangisiga almashtirish, chunki u tarixda qoladi"
       ],
       "answer": 3,
-      "why": "Coverage faqat qaysi qatorlar bajarilganini o'lchaydi, qaysi kirishlar to'g'ri ishlashini emas. Juft uzunlikdagi xato 100% qamrov bilan ham yashaydi."
+      "why": "gitignore allaqachon kuzatilayotgan fayllarga ta'sir qilmaydi, eski commit'larda esa kalit saqlanib qoladi. Sizib chiqqan sirga qarshi ishonchli himoya - uni almashtirish."
     },
     {
-      "q": "PR'da `db.execute(f\"SELECT * FROM users WHERE name = '{name}'\")` qatorini ko'rdingiz. Qaysi review izohi eng foydali?",
+      "q": "`git push` quyidagicha javob berdi: `! [rejected] main -> main (fetch first)`. Bu nimani bildiradi va to'g'ri keyingi qadam qaysi?",
       "options": [
-        "\"Bu noto'g'ri, qayta yozing.\"",
-        "\"nit: SELECT * o'rniga ustunlarni yozing.\"",
-        "\"[muhim] name f-string bilan SQL'ga qo'yilgan - SQL injection: name = x' OR '1'='1 hamma qatorni qaytaradi. Parametr ishlating: execute('... WHERE name = ?', (name,)), va shu holat uchun test qo'shing.\"",
-        "Izoh yozmaslik: testlar o'tgan bo'lsa, kod xavfsiz"
+        "Server buzilgan; `git push --force` bilan majburlab yuborish kerak",
+        "Lokal repo shikastlangan; uni qayta `clone` qilish kerak",
+        "Serverda siz lokal ko'rmagan commit bor; avval `fetch` yoki `pull` bilan olib, birlashtirib, keyin push qilish kerak",
+        "Branch nomi noto'g'ri; `git branch -m` bilan qayta nomlash kerak"
       ],
       "answer": 2,
-      "why": "Yaxshi izoh muammoning muhimligini belgilaydi, nima va nega noto'g'ri ekanini misol bilan ko'rsatadi va aniq yechim taklif qiladi. Funksional testlar injection'ni o'zi topmaydi."
+      "why": "Git birovning commit'larini tasodifan o'chirib yubormaslik uchun push'ni rad etadi. Avval serverdagi o'zgarishni olib birlashtirasiz; `--force` esa boshqalarning ishini yo'qotishi mumkin."
     },
     {
-      "q": "Foydalanuvchi yoshi 0 dan 120 gacha (ikkalasi ham kiradi) qabul qilinadi. Qaysi qiymatlar to'plami chegaraviy holatlarni eng yaxshi qamraydi?",
+      "q": "Loyihada 40 ta fayl, har biri 3 KB. 50 ta commit bor, har biri bitta faylni o'zgartirgan. Git'ning snapshot modelida blob'lar taxminan qancha joy oladi (tree va commit obyektlarini hisobga olmasdan)?",
       "options": [
-        "30, 40, 50, 60, 70",
-        "0 va 120 faqat",
-        "-1, 0, 1, 119, 120, 121",
-        "1 dan 120 gacha barcha butun sonlar"
-      ],
-      "answer": 2,
-      "why": "Chegara va uning ikki yoni (lo-1, lo, lo+1, hi-1, hi, hi+1) off-by-one xatolarini ushlaydi; ichkaridagi qiymatlar bir ekvivalentlik sinfiga kiradi, hammasini sinash shart emas."
-    },
-    {
-      "q": "Yangi test yozdingiz va hali kod yozmasdan ishga tushirdingiz. U darhol o'tib ketdi. TDD nuqtai nazaridan bu qanday ma'noga ega?",
-      "options": [
-        "Yaxshi belgi: kod allaqachon to'g'ri ekan, keyingi qadamga o'tish mumkin",
-        "Test tezlashtirildi, shuning uchun o'tdi",
-        "Funksiya 100% qamrov bergani uchun o'tdi",
-        "Shubhali: test hech narsani tekshirmayapti yoki talab allaqachon bajarilgan; testni yiqilganini ko'rmaguncha unga ishonib bo'lmaydi"
-      ],
-      "answer": 3,
-      "why": "TDD'da qizil bosqich testning ishlashini isbotlaydi. Yiqila olmaydigan test (masalan, assert'siz) regressiyadan himoya qilmaydi."
-    },
-    {
-      "q": "Jadvalda `name TEXT UNIQUE` cheklovi bor. Qaysi test uning ishlashini tekshira oladi?",
-      "options": [
-        "Bazasiz `validate_name` uchun unit test",
-        "Xotiradagi SQLite bilan integratsion test: bir xil nomni ikki marta qo'shib, `IntegrityError` kutish",
-        "`assert True`",
-        "Faqat nom uzunligi chegarasini tekshiradigan unit test"
-      ],
-      "answer": 1,
-      "why": "Cheklov bazada yashaydi, shuning uchun uni faqat bazani ishlatadigan (integratsion) test tekshira oladi; sof funksiya unit testi bu qismni ko'rmaydi."
-    },
-    {
-      "q": "`assert average([0.1, 0.2]) == 0.15` yiqiladi, chunki natija 0.15000000000000002 ga o'xshash. Testni qanday to'g'ri yozish kerak?",
-      "options": [
-        "Tolerantlik bilan solishtirish: `math.isclose` yoki `assertAlmostEqual`",
-        "Natijani `int` ga aylantirish",
-        "Tenglikni `!=` bilan almashtirish",
-        "Testni olib tashlash, floating-point xatosi ahamiyatsiz"
+        "Taxminan 267 KB: boshlang'ich 40 · 3 = 120 KB va keyingi 49 commit uchun 49 · 3 = 147 KB",
+        "Taxminan 6000 KB, chunki har commit butun loyihaning to'liq nusxasini saqlaydi",
+        "Taxminan 150 KB, chunki faqat commit soni · 3 KB saqlanadi",
+        "Taxminan 3 KB, chunki git faqat oxirgi holatni saqlaydi"
       ],
       "answer": 0,
-      "why": "Haqiqiy sonlar ikkilik ko'rinishda aniq saqlanmaydi (7-dars), shuning uchun `==` o'rniga tolerantlik bilan solishtiriladi."
+      "why": "O'zgarmagan fayl qayta saqlanmaydi: yangi surat eski blob'ga havola qiladi. Faqat o'zgargan fayllar uchun yangi blob yoziladi, shuning uchun 50 · 40 · 3 = 6000 KB emas, 267 KB."
     },
     {
-      "q": "PR'da bir reviewer 20 ta izoh yozdi: bo'shliqlar, qavs joylashuvi, import tartibi. SQL so'rovi esa f-string bilan yig'ilgan, bu haqda izoh yo'q. Nimani o'zgartirish kerak?",
+      "q": "`git reset --hard HEAD~3` ni xato bajardingiz va uchta commit branch'dan yo'qoldi. Ular hali serverga yuborilmagan edi. Nima qilish kerak?",
       "options": [
-        "Hech narsa: ko'p izoh - yaxshi review",
-        "Formatlashni formatter va linter'ga topshirib, birinchi navbatda xavfsizlik va to'g'rilikka (SQL injection) e'tibor qaratish, mayda izohlarni `nit:` bilan belgilash",
-        "Faqat SQL haqida yozib, formatlash haqidagi izohlarni majburiy qilib qo'yish",
-        "PR'ni darhol tasdiqlash, chunki testlar o'tgan"
+        "Hech narsa: commit'lar o'chib ketgan, faqat fayllarni qo'lda qayta yozish mumkin",
+        "`git revert` ni ishga tushirish: u o'chgan commit'larni qaytaradi",
+        "`git restore .` bilan fayllarni tiklash",
+        "`git reflog` da `reset` dan oldingi HEAD'ni topib, `git reset --hard HEAD@{1}` (yoki shu hash) bilan qaytish"
+      ],
+      "answer": 3,
+      "why": "Reflog har HEAD siljishini lokal yozadi, commit obyektlari esa hali o'chmagan. Ularga hash orqali qaytish mumkin; yagona qaytmaydigan narsa - hech qachon commit qilinmagan o'zgarish."
+    },
+    {
+      "q": "Noto'g'ri commit allaqachon `origin/main` ga push qilingan va hamkasblar undan keyin ham ish boshlagan. Uni qanday bekor qilish xavfsiz?",
+      "options": [
+        "`git reset --hard HEAD~1` va `git push --force`",
+        "`git commit --amend` va `git push --force`",
+        "`git revert <commit>`: teskari o'zgarishni yangi commit sifatida qo'shib, oddiy push qilish",
+        "Repo'ni o'chirib, qayta yaratish"
+      ],
+      "answer": 2,
+      "why": "revert tarixni qayta yozmaydi, yangi commit qo'shadi, shuning uchun boshqalarning nusxasi bilan mos qoladi. reset, amend va force push e'lon qilingan hash'larni o'zgartiradi."
+    },
+    {
+      "q": "PR'da 12 ta commit bor: `WIP`, `fix typo`, `try again` kabilar. `main` tarixida esa bitta tushunarli commit bo'lishini xohlaysiz. GitHub'dagi qaysi merge usuli mos?",
+      "options": [
+        "Merge commit: barcha 12 commit va yana bitta merge commit qoladi",
+        "Squash and merge: hamma commit'lar bitta yangi commit'ga birlashadi",
+        "Rebase and merge: 12 commit alohida, lekin yangi hash bilan qoladi",
+        "Hech qaysi, `main` ga faqat qo'lda `cherry-pick` qilish mumkin"
       ],
       "answer": 1,
-      "why": "Odamning diqqati cheklangan: mashina tekshiradigan narsani vositalarga berib, muhim xavfni birinchi qo'yish kerak. Mayda didga oid izohlar `nit:` bilan belgilanadi va to'xtatuvchi emas."
+      "why": "GitHub hujjatiga ko'ra squash and merge PR'ning barcha commit'larini bitta commit'ga birlashtiradi va `main` tarixini ixcham qiladi; boshqa usullar commit'larni saqlaydi."
     }
   ]
 }

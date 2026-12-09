@@ -2,89 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Korpusda \"choy\" so'zidan keyin 6 marta \"ichaman\", 3 marta \"ichasan\" va 1 marta \"sovuq\" kelgan. Bigram modelda P(ichasan | choy) nimaga teng?",
-      "options": ["0.1", "0.3", "0.5", "0.6"],
-      "answer": 1,
-      "why": "\"choy\" dan keyin jami 6 + 3 + 1 = 10 so'z; \"ichasan\" 3 marta: 3 / 10 = 0.3."
-    },
-    {
-      "q": "Bigram model \"men choy ichasan\" degan grammatik xato gap hosil qildi. Buning asosiy sababi nima?",
+      "q": "Do'kon xaridorlarni xarid tarixiga ko'ra guruhlarga ajratmoqchi, lekin qanday guruhlar borligini oldindan bilmaydi va hech qanday label yo'q. Bu qaysi turdagi vazifa?",
       "options": [
-        "Model faqat bitta oldingi so'zni ko'radi va \"men\" ni hisobga olmaydi",
-        "Seed noto'g'ri tanlangan",
-        "Korpusda \"men choy ichasan\" gapi bor edi",
-        "Softmax temperature juda past"
+        "Supervised classification",
+        "Supervised regression",
+        "Unsupervised learning (clustering)",
+        "Reinforcement learning"
       ],
-      "answer": 0,
-      "why": "Bigram uchun kontekst - faqat \"choy\"; \"choy\" dan keyin \"ichasan\" haqiqatan uchragan, shuning uchun u ehtimolli davom."
-    },
-    {
-      "q": "BPE da birinchi qadamda korpus: \"dars\" 4 marta, \"darslar\" 3 marta, \"kitoblar\" 3 marta. \"ar\" juftligi necha marta sanaladi?",
-      "options": ["10", "7", "13", "16"],
       "answer": 2,
-      "why": "\"dars\": 1 x 4 = 4; \"darslar\": 2 x 3 = 6 (\"dar\" va \"lar\"); \"kitoblar\": 1 x 3 = 3. Jami 13."
+      "why": "Label yo'q, maqsad ma'lumotdagi tuzilmani (guruhlarni) topish - bu unsupervised learning. Supervised uchun har misolda to'g'ri javob kerak."
     },
     {
-      "q": "Tadqiqotlarga ko'ra bir xil mazmundagi o'zbek matni ingliz tiliga mo'ljallangan tokenizerda ko'proq token oladi. Bu foydalanuvchi uchun nimani anglatadi?",
+      "q": "k-NN da k = 1 bilan train aniqligi 1,00, test aniqligi 0,60; k = 15 da train 0,77, test 0,90. Bu nimani ko'rsatadi?",
       "options": [
-        "Model o'zbek tilini umuman tushunmaydi",
-        "Faqat UTF-8 baytlari soni oshadi, tokenlar soni bir xil qoladi",
-        "Javob sifati albatta yaxshiroq bo'ladi",
-        "Token bo'yicha narx yuqoriroq, ishlash sekinroq va kontekst oynasiga kamroq mazmun sig'adi"
-      ],
-      "answer": 3,
-      "why": "Narx, tezlik va kontekst chegarasi tokenlarda o'lchanadi; ko'proq token - qimmatroq, sekinroq va oynaga kamroq matn."
-    },
-    {
-      "q": "a = [1, 0], b = [1, 1] vektorlari orasidagi kosinus o'xshashlik taxminan nechaga teng?",
-      "options": ["0.707", "1.0", "0.5", "1.414"],
-      "answer": 0,
-      "why": "a · b = 1, |a| = 1, |b| = √2 ≈ 1.414; 1 / 1.414 ≈ 0.707."
-    },
-    {
-      "q": "Matn hosil qiluvchi transformer'da 3-token attention hisoblaganda qaysi tokenlarga qaray oladi?",
-      "options": [
-        "Faqat o'ziga",
-        "1, 2 va 3-tokenlarga (causal mask)",
-        "Kontekstdagi barcha tokenlarga, keyingilariga ham",
-        "Faqat 2-tokenga (bigram kabi)"
+        "k = 1 eng yaxshi, chunki train aniqligi eng yuqori",
+        "k = 1 shovqinni yodlab overfitting qiladi; k = 15 yaxshiroq umumlashtiradi",
+        "k = 15 underfitting qiladi, chunki train aniqligi pasaygan",
+        "Test to'plami noto'g'ri tanlangan, chunki natijalar teskari"
       ],
       "answer": 1,
-      "why": "Causal mask token faqat o'zi va o'zidan oldingilarga qarashiga ruxsat beradi, chunki generatsiya paytida keyingi tokenlar hali yo'q."
+      "why": "k = 1 da har train nuqtasi o'zining eng yaqin qo'shnisi, shuning uchun train'da 100%. Yangi ma'lumotdagi pastroq natija overfitting belgisi; baho test ma'lumotida qilinadi."
     },
     {
-      "q": "Self-attention'ning hisob hajmi kontekst uzunligiga nisbatan O(n²). Kontekst 3000 tokendan 12 000 tokenga oshsa, attention ballari soni taxminan necha baravar oshadi?",
-      "options": ["4 baravar", "8 baravar", "16 baravar", "12 baravar"],
-      "answer": 2,
-      "why": "n 4 baravar oshdi, n² esa 4² = 16 baravar."
-    },
-    {
-      "q": "Logitlar [2, 1] va T = 0.5. Softmax'dan keyin birinchi tokenning ehtimoli taxminan qancha?",
-      "options": ["0.73", "0.67", "0.50", "0.88"],
-      "answer": 3,
-      "why": "Logitlar T ga bo'linadi: [4, 2]. e^4 / (e^4 + e^2) = 1 / (1 + e^-2) ≈ 0.88. Past T taqsimotni keskinlashtiradi."
-    },
-    {
-      "q": "Pretraining'dan keyin model savolga javob o'rniga savolni davom ettirmoqda. Qaysi bosqich buni asosan tuzatadi?",
+      "q": "x = [1, 2], y = [2, 4], model ŷ = w · x (b yo'q), w = 0. MSE = (1/n) · Σ (ŷ - y)². ∂MSE/∂w = (2/n) · Σ (ŷ - y) · x. Learning rate 0,1 bilan bir qadamdan keyin w nechaga teng?",
       "options": [
-        "Fine-tuning (namuna javoblarda) va RLHF",
-        "Tokenizer lug'atini kattalashtirish",
-        "Temperature'ni oshirish",
-        "Kontekst oynasini uzaytirish"
+        "0,5",
+        "-1,0",
+        "1,4",
+        "1,0"
+      ],
+      "answer": 3,
+      "why": "Xatolar -2 va -4; gradient = (2/2) · (-2 · 1 - 4 · 2) = -10. w = 0 - 0,1 · (-10) = 1,0."
+    },
+    {
+      "q": "Gradient descent bilan o'qitishda loss har qadamda kattalashib, parametrlar ishorasini almashtirib o'smoqda. Eng ehtimoliy sabab va yechim?",
+      "options": [
+        "Learning rate juda katta: minimum ustidan sakrab o'tilmoqda, uni kamaytirish kerak",
+        "Learning rate juda kichik: uni oshirish kerak",
+        "Ma'lumot juda ko'p: test qismini kattalashtirish kerak",
+        "Model underfitting qilmoqda: qatlam qo'shish kerak"
       ],
       "answer": 0,
-      "why": "Pretraining faqat keyingi tokenni bashorat qilishni o'rgatadi; ko'rsatmaga amal qilish va foydali javob berish fine-tuning va RLHF da o'rganiladi."
+      "why": "Darsdagi α = 0,2 holati: har qadam qarama-qarshi tomonga kattaroq sakraydi va loss portlaydi (divergence). Kichikroq α kerak."
     },
     {
-      "q": "AI yordamchi sizga mavjud bo'lmagan kutubxona funksiyasini ishonchli ohangda tavsiya qildi. Eng to'g'ri harakat qaysi?",
+      "q": "Nega bitta perceptron XOR ni o'rgana olmaydi?",
       "options": [
-        "Temperature'ni 0 qilib qayta so'rash - endi javob to'g'ri bo'ladi",
-        "Javobni qabul qilish, chunki model ishonchli gapirdi",
-        "Rasmiy hujjatda tekshirish va kodni test bilan sinash",
-        "Butun loyihani va .env faylini yuborib, kontekstni ko'paytirish"
+        "Perceptron faqat butun sonlar bilan ishlaydi",
+        "Learning rate juda kichik bo'lgani uchun, ko'proq epoxa kerak",
+        "XOR da 1 lar va 0 lar kvadratning qarama-qarshi burchaklarida; ularni bitta to'g'ri chiziq ajrata olmaydi",
+        "XOR uchun ikkitadan ko'p kirish kerak"
       ],
       "answer": 2,
-      "why": "Gallyutsinatsiya mexanizmning tabiiy natijasi; past temperature faqat tasodifiylikni kamaytiradi. Himoya - hujjat va testlar; maxfiy fayllar yuborilmaydi."
+      "why": "Perceptron qaror chegarasi - to'g'ri chiziq. XOR chiziqli ajralmaydi, shuning uchun hech qanday epoxa soni yordam bermaydi; yashirin qatlam kerak."
+    },
+    {
+      "q": "Neyron tarmoqning barcha qatlamlarida aktivatsiya funksiyasi o'rniga identik funksiya f(z) = z ishlatildi. Natija?",
+      "options": [
+        "Tarmoq tezroq o'rganadi, chunki hosila doim 1",
+        "Tarmoq har qanday chuqurlikda ham bitta chiziqli modelga teng bo'ladi va XOR ni o'rgana olmaydi",
+        "Tarmoq faqat regression qila oladi, lekin XOR ni o'rganadi",
+        "Backpropagation ishlamaydi, chunki hosila 0"
+      ],
+      "answer": 1,
+      "why": "Chiziqli funksiyalar kompozitsiyasi yana chiziqli. Nochiziqli aktivatsiya (ReLU, sigmoid) bo'lmasa, qatlamlar foyda bermaydi."
+    },
+    {
+      "q": "ReLU(-3), ReLU(2) va sigmoid(0) qiymatlari qaysi qatorda to'g'ri berilgan?",
+      "options": [
+        "-3, 2, 0",
+        "0, 1, 1",
+        "0, 2, 0,5",
+        "0, 2, 0"
+      ],
+      "answer": 2,
+      "why": "ReLU = max(0, z): manfiy 0 ga, musbat o'zgarmaydi. sigmoid(0) = 1 / (1 + e^0) = 1/2."
+    },
+    {
+      "q": "Backpropagation'ning asosiy g'oyasi qaysi?",
+      "options": [
+        "Og'irliklarni tasodifiy o'zgartirib, loss kamaygan variantni saqlash",
+        "Kirishdan chiqishga hisoblab, bashorat olish",
+        "Eng yaqin o'qitish misolining label'ini nusxalash",
+        "Chiqishdan kirishga qarab zanjir qoidasi bilan har bir og'irlik bo'yicha loss gradientini qatlamma-qatlam hisoblash"
+      ],
+      "answer": 3,
+      "why": "Forward pass bashorat beradi; backpropagation esa xatoni orqaga tarqatib, zanjir qoidasi bilan gradientlarni samarali hisoblaydi, keyin gradient descent og'irliklarni yangilaydi."
+    },
+    {
+      "q": "Kasallik testi: 50 ta kasaldan 45 tasini topdi, 950 ta sog'dan 95 tasini adashib kasal dedi. Precision va recall?",
+      "options": [
+        "Precision 0,90, recall 0,32",
+        "Precision 0,32, recall 0,90",
+        "Precision 0,90, recall 0,90",
+        "Precision 0,86, recall 0,90"
+      ],
+      "answer": 1,
+      "why": "TP = 45, FN = 5, FP = 95. Recall = 45 / 50 = 0,90; precision = 45 / (45 + 95) = 45 / 140 ≈ 0,32."
+    },
+    {
+      "q": "Firibgarlik tranzaksiyalari 0,5% ni tashkil qiladi. Model har doim \"firibgarlik emas\" deydi. Qaysi gap to'g'ri?",
+      "options": [
+        "Accuracy 0,5%, shuning uchun model yomonligi darhol ko'rinadi",
+        "Recall 1,0, chunki model hech qachon xato signal bermaydi",
+        "Precision 1,0, chunki FP = 0",
+        "Accuracy 99,5%, lekin recall 0: model bitta ham firibgarlikni topmaydi"
+      ],
+      "answer": 3,
+      "why": "Notekis sinflarda accuracy aldaydi: 99,5% to'g'ri, lekin TP = 0, shuning uchun recall = 0. Precision esa aniqlanmagan (0 / 0)."
     }
   ]
 }

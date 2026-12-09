@@ -1,131 +1,131 @@
-# CS50 atamalari, darslar: 65, 66, 67.
+# CS50 atamalari, darslar: 66, 67, 68.
 - term: versiya nazorati
   aliases: [version control]
   uz: "Fayllar to'plamidagi har bir o'zgarishni kim, qachon va nima uchun qilganini saqlaydigan tizim; oldingi holatga qaytish va parallel ishlashga imkon beradi. Eng keng tarqalgani - git."
   course: cs50
-  lesson: 65
+  lesson: 66
 - term: staging area
   aliases: []
   uz: "Git'da keyingi commit'ga kiradigan holatning qoralamasi: git add fayl holatini shu yerga yozadi, git commit esa shu yerdan surat oladi."
   course: cs50
-  lesson: 65
+  lesson: 66
 - term: merge conflict
   aliases: []
   uz: "Ikki branch bir xil qatorlarni turlicha o'zgartirganda git ularni avtomatik birlashtira olmasligi. Fayl <<<<<<< va >>>>>>> belgilari bilan belgilanadi va odam hal qiladi."
   course: cs50
-  lesson: 65
+  lesson: 66
 - term: pull request
   aliases: []
   uz: "Branch'ni asosiy branch'ga birlashtirish so'rovi: diff, review izohlari va avtomatik testlar natijasi bir joyda ko'rinadi, kod tasdiqlangandan keyin merge qilinadi."
   course: cs50
-  lesson: 65
+  lesson: 66
 - term: commit
   aliases: []
   uz: "Git'da butun loyihaning ma'lum paytdagi surati (snapshot): tree'ga, ota commit'ga, muallifga va xabarga ishora qiladi va mazmunidan hisoblangan hash bilan nomlanadi."
   course: cs50
-  lesson: 65
+  lesson: 66
 - term: branch
   aliases: []
   uz: "Git'da bitta commit hash'ini saqlaydigan 41 baytli yorliq; yangi commit qilinganda u oldinga suriladi. Branch yaratish hech narsani nusxalamaydi."
   course: cs50
-  lesson: 65
+  lesson: 66
 - term: working tree
   aliases: [ishchi papka]
   uz: "Git'da siz tahrirlayotgan oddiy fayllar papkasi; staging area va repository'dan farqli o'laroq, git uni faqat solishtiradi."
   course: cs50
-  lesson: 65
+  lesson: 66
 - term: fast-forward
   aliases: []
   uz: "Joriy branch ajralgandan beri o'zgarmagan bo'lsa, merge yangi commit yaratmay, branch yorlig'ini shunchaki oldinga suradigan birlashtirish turi."
   course: cs50
-  lesson: 65
+  lesson: 66
 - term: reflog
   aliases: []
   uz: "Git lokal repoda HEAD har siljishini yozib boradigan jurnal; reset yoki amend'dan keyin yo'qolgandek ko'ringan commit'larni topib qaytarishga imkon beradi."
   course: cs50
-  lesson: 65
+  lesson: 66
 - term: CI
   aliases: [continuous integration]
   uz: "Uzluksiz integratsiya: har push yoki pull request'da testlarni toza muhitda avtomatik ishga tushiradigan server; natija PR sahifasida ko'rinadi."
   course: cs50
-  lesson: 65
+  lesson: 66
 - term: unit test
   aliases: []
   uz: "Bitta kichik birlikni (odatda bitta funksiyani) boshqalardan ajratib tekshiradigan avtomatik test; millisekundlarda ishlaydi va xato joyini aniq ko'rsatadi."
   course: cs50
-  lesson: 66
+  lesson: 67
 - term: test piramidasi
   aliases: []
   uz: "Testlarni ko'lami bo'yicha taqsimlash g'oyasi: pastda ko'p tez unit testlar, o'rtada kamroq integratsion testlar, tepada oz va sekin end-to-end testlar."
   course: cs50
-  lesson: 66
+  lesson: 67
 - term: TDD
   aliases: [test-driven development]
   uz: "Kodni testdan boshlab yozish usuli: yiqiladigan test (qizil), uni o'tkazadigan minimal kod (yashil), keyin tartibga keltirish (refactor)."
   course: cs50
-  lesson: 66
+  lesson: 67
 - term: regressiya testi
   aliases: []
   uz: "Bir marta topilgan xato uchun yozilgan test; xato keyingi o'zgarishlarda jimgina qaytmasligini ta'minlaydi."
   course: cs50
-  lesson: 66
+  lesson: 67
 - term: code review
   aliases: []
   uz: "Kod asosiy branch'ga qo'shilishidan oldin uni boshqa dasturchi o'qib chiqishi: to'g'rilik, testlar, xavfsizlik va o'qilishi tekshiriladi, aniq va sababli izohlar yoziladi."
   course: cs50
-  lesson: 66
+  lesson: 67
 - term: chegaraviy holat
   aliases: [boundary case, edge case]
   uz: "Kirish oralig'ining chegarasidagi yoki g'ayrioddiy qiymat: bo'sh kirish, bitta element, oraliqning eng kichik va eng katta qiymati va ularning ikki yoni. Xatolar ko'pincha shu yerda yashaydi."
   course: cs50
-  lesson: 66
+  lesson: 67
 - term: integratsion test
   aliases: [integration test]
   uz: "Bir nechta qism birgalikda to'g'ri ishlashini tekshiradigan test, masalan, validatsiya funksiyasi va SQLite bazasi; unit testdan sekinroq, lekin ulanish xatolarini ushlaydi."
   course: cs50
-  lesson: 66
+  lesson: 67
 - term: coverage
   aliases: [kod qamrovi]
   uz: "Testlar ishlaganda kodning qancha qatori bajarilganini o'lchaydigan ko'rsatkich. 100% qamrov xatosizlikni kafolatlamaydi: bajarilgan qator to'g'ri tekshirilgan degani emas."
   course: cs50
-  lesson: 66
+  lesson: 67
 - term: MVP
   aliases: [minimum viable product]
   uz: "Asosiy muammoni boshidan oxirigacha yechadigan va foydalanuvchi haqiqatan ishlata oladigan eng kichik versiya; kam funksiya, lekin har biri to'liq ishlaydi."
   course: cs50
-  lesson: 67
+  lesson: 68
 - term: user story
   aliases: [foydalanuvchi hikoyasi]
   uz: "Talabni foydalanuvchi nuqtai nazaridan yozish shakli: [kim] sifatida men [nima qilishni] xohlayman, toki [nima uchun]."
   course: cs50
-  lesson: 67
+  lesson: 68
 - term: qabul mezonlari
   aliases: [acceptance criteria]
   uz: "User story bajarildi deyish uchun tekshiriladigan aniq shartlar ro'yxati; har biri bir yoki bir nechta testga aylanadi."
   course: cs50
-  lesson: 67
+  lesson: 68
 - term: funksional talab
   aliases: []
   uz: "Tizim nima qilishi kerakligi haqidagi talab: e'lon joylash, qidirish, yopish. Odatda user story'lardan chiqadi."
   course: cs50
-  lesson: 67
+  lesson: 68
 - term: nofunksional talab
   aliases: []
   uz: "Tizim qanday ishlashi kerakligi haqidagi talab: tezlik, xavfsizlik, qulaylik, ishonchlilik. Tekshirish mumkin bo'lishi uchun raqam bilan yoziladi."
   course: cs50
-  lesson: 67
+  lesson: 68
 - term: MoSCoW
   aliases: []
   uz: "Talablarni Must (shart), Should (muhim), Could (vaqt qolsa) va Won't (bu safar emas) guruhlariga bo'lib ustuvorlik berish usuli."
   course: cs50
-  lesson: 67
+  lesson: 68
 - term: scope creep
   aliases: []
   uz: "Loyiha davomida yangi istaklar rejaga sezdirmasdan qo'shilib, hajmning nazoratsiz o'sishi; MVP va ochiq Won't ro'yxati bilan oldi olinadi."
   course: cs50
-  lesson: 67
+  lesson: 68
 - term: wireframe
   aliases: []
   uz: "Sahifada qaysi element qayerda turishini ko'rsatadigan ranglar va bezaksiz oddiy chizma; HTML va CSS yozishdan oldin tuziladi."
   course: cs50
-  lesson: 67
+  lesson: 68

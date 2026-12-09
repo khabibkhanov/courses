@@ -1,4 +1,4 @@
-# CS50 atamalari, darslar: 58, 59.
+# CS50 atamalari, darslar: 58, 59, 60.
 - term: MVC
   aliases: [Model-View-Controller]
   uz: "Kodni uch qismga ajratish naqshi: model (ma'lumot va qoidalar), view (ko'rinish) va controller (so'rovni qabul qilib, ikkalasini bog'laydi). Flask'da view - Jinja shablon, controller - route funksiyasi."

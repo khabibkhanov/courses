@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Do'kon xaridorlarni xarid tarixiga ko'ra guruhlarga ajratmoqchi, lekin qanday guruhlar borligini oldindan bilmaydi va hech qanday label yo'q. Bu qaysi turdagi vazifa?",
+      "q": "Bir xil qidiruv kodida frontier'dan tugun olish `frontier.popleft()` dan `frontier.pop()` ga almashtirildi (deque). Nima o'zgaradi?",
       "options": [
-        "Supervised classification",
-        "Supervised regression",
-        "Unsupervised learning (clustering)",
-        "Reinforcement learning"
-      ],
-      "answer": 2,
-      "why": "Label yo'q, maqsad ma'lumotdagi tuzilmani (guruhlarni) topish - bu unsupervised learning. Supervised uchun har misolda to'g'ri javob kerak."
-    },
-    {
-      "q": "k-NN da k = 1 bilan train aniqligi 1,00, test aniqligi 0,60; k = 15 da train 0,77, test 0,90. Bu nimani ko'rsatadi?",
-      "options": [
-        "k = 1 eng yaxshi, chunki train aniqligi eng yuqori",
-        "k = 1 shovqinni yodlab overfitting qiladi; k = 15 yaxshiroq umumlashtiradi",
-        "k = 15 underfitting qiladi, chunki train aniqligi pasaygan",
-        "Test to'plami noto'g'ri tanlangan, chunki natijalar teskari"
+        "Hech narsa: ikkalasi ham eng qisqa yo'lni topadi",
+        "Algoritm BFS dan DFS ga aylanadi: yechim topiladi, lekin eng qisqa bo'lishi kafolatlanmaydi",
+        "Algoritm A* ga aylanadi, chunki oxirgi qo'shilgan tugun maqsadga yaqinroq",
+        "Algoritm cheksiz tsiklga tushadi, chunki stack ko'rilgan tugunlarni eslamaydi"
       ],
       "answer": 1,
-      "why": "k = 1 da har train nuqtasi o'zining eng yaqin qo'shnisi, shuning uchun train'da 100%. Yangi ma'lumotdagi pastroq natija overfitting belgisi; baho test ma'lumotida qilinadi."
+      "why": "popleft - queue (FIFO, BFS), pop - stack (LIFO, DFS). DFS chuqurga ketadi va optimal yo'lni kafolatlamaydi; ko'rilganlarni eslash esa frontier turidan mustaqil."
     },
     {
-      "q": "x = [1, 2], y = [2, 4], model ŷ = w · x (b yo'q), w = 0. MSE = (1/n) · Σ (ŷ - y)². ∂MSE/∂w = (2/n) · Σ (ŷ - y) · x. Learning rate 0,1 bilan bir qadamdan keyin w nechaga teng?",
+      "q": "Labirint jadvalida greedy best-first 24 ta tugun kengaytirib 22 qadamlik yo'l, A* esa 44 ta tugun kengaytirib 20 qadamlik yo'l topdi. Greedy'ning yo'li nega uzunroq?",
       "options": [
-        "0,5",
-        "-1,0",
-        "1,4",
-        "1,0"
+        "Manhattan masofasi greedy uchun admissible emas",
+        "Greedy priority queue o'rniga stack ishlatadi",
+        "Greedy faqat h(n) ga qaraydi va allaqachon yurilgan narx g(n) ni hisobga olmaydi",
+        "Greedy maqsadni frontier'ga qo'shilganda tekshiradi"
       ],
-      "answer": 3,
-      "why": "Xatolar -2 va -4; gradient = (2/2) · (-2 · 1 - 4 · 2) = -10. w = 0 - 0,1 · (-10) = 1,0."
+      "answer": 2,
+      "why": "Greedy \"maqsadga yaqin ko'ringan\" tugunni tanlaydi, aylanib o'tish narxi uning qarorida aks etmaydi. A* f = g + h bilan ikkalasini hisobga oladi."
     },
     {
-      "q": "Gradient descent bilan o'qitishda loss har qadamda kattalashib, parametrlar ishorasini almashtirib o'smoqda. Eng ehtimoliy sabab va yechim?",
+      "q": "Panjarada endi diagonal yurish ham bitta qadam (narx 1) deb ruxsat etildi. (0, 0) dan (4, 4) gacha devorsiz. Manhattan masofasi haqida qaysi gap to'g'ri?",
       "options": [
-        "Learning rate juda katta: minimum ustidan sakrab o'tilmoqda, uni kamaytirish kerak",
-        "Learning rate juda kichik: uni oshirish kerak",
-        "Ma'lumot juda ko'p: test qismini kattalashtirish kerak",
-        "Model underfitting qilmoqda: qatlam qo'shish kerak"
+        "U 8 deydi, haqiqiy eng kichik narx 4: evristika narxni oshirib baholaydi va admissible emas",
+        "U 4 deydi, demak admissible va consistent",
+        "U 8 deydi, haqiqiy narx ham 8: evristika aniq",
+        "Diagonal yurishda har qanday evristika admissible bo'ladi"
       ],
       "answer": 0,
-      "why": "Darsdagi α = 0,2 holati: har qadam qarama-qarshi tomonga kattaroq sakraydi va loss portlaydi (divergence). Kichikroq α kerak."
+      "why": "|4| + |4| = 8, lekin 4 ta diagonal qadam yetadi. h(n) > h*(n) - admissible shart buzilgan, A* optimallik kafolatini yo'qotadi."
     },
     {
-      "q": "Nega bitta perceptron XOR ni o'rgana olmaydi?",
+      "q": "Evristikaning admissible bo'lishi ta'rifi qaysi?",
       "options": [
-        "Perceptron faqat butun sonlar bilan ishlaydi",
-        "Learning rate juda kichik bo'lgani uchun, ko'proq epoxa kerak",
-        "XOR da 1 lar va 0 lar kvadratning qarama-qarshi burchaklarida; ularni bitta to'g'ri chiziq ajrata olmaydi",
-        "XOR uchun ikkitadan ko'p kirish kerak"
-      ],
-      "answer": 2,
-      "why": "Perceptron qaror chegarasi - to'g'ri chiziq. XOR chiziqli ajralmaydi, shuning uchun hech qanday epoxa soni yordam bermaydi; yashirin qatlam kerak."
-    },
-    {
-      "q": "Neyron tarmoqning barcha qatlamlarida aktivatsiya funksiyasi o'rniga identik funksiya f(z) = z ishlatildi. Natija?",
-      "options": [
-        "Tarmoq tezroq o'rganadi, chunki hosila doim 1",
-        "Tarmoq har qanday chuqurlikda ham bitta chiziqli modelga teng bo'ladi va XOR ni o'rgana olmaydi",
-        "Tarmoq faqat regression qila oladi, lekin XOR ni o'rganadi",
-        "Backpropagation ishlamaydi, chunki hosila 0"
-      ],
-      "answer": 1,
-      "why": "Chiziqli funksiyalar kompozitsiyasi yana chiziqli. Nochiziqli aktivatsiya (ReLU, sigmoid) bo'lmasa, qatlamlar foyda bermaydi."
-    },
-    {
-      "q": "ReLU(-3), ReLU(2) va sigmoid(0) qiymatlari qaysi qatorda to'g'ri berilgan?",
-      "options": [
-        "-3, 2, 0",
-        "0, 1, 1",
-        "0, 2, 0,5",
-        "0, 2, 0"
-      ],
-      "answer": 2,
-      "why": "ReLU = max(0, z): manfiy 0 ga, musbat o'zgarmaydi. sigmoid(0) = 1 / (1 + e^0) = 1/2."
-    },
-    {
-      "q": "Backpropagation'ning asosiy g'oyasi qaysi?",
-      "options": [
-        "Og'irliklarni tasodifiy o'zgartirib, loss kamaygan variantni saqlash",
-        "Kirishdan chiqishga hisoblab, bashorat olish",
-        "Eng yaqin o'qitish misolining label'ini nusxalash",
-        "Chiqishdan kirishga qarab zanjir qoidasi bilan har bir og'irlik bo'yicha loss gradientini qatlamma-qatlam hisoblash"
+        "h(n) har doim musbat va maqsadga yaqinlashganda kamayadi",
+        "h(n) har bir qo'shni uchun bir xil miqdorda o'zgaradi",
+        "h(n) haqiqiy qolgan narxga aynan teng",
+        "Har bir n uchun h(n) ≤ h*(n): maqsadgacha haqiqiy eng kichik narxdan hech qachon katta emas"
       ],
       "answer": 3,
-      "why": "Forward pass bashorat beradi; backpropagation esa xatoni orqaga tarqatib, zanjir qoidasi bilan gradientlarni samarali hisoblaydi, keyin gradient descent og'irliklarni yangilaydi."
+      "why": "Admissible evristika - qolgan narxning quyi chegarasi. Aniq tenglik shart emas (h = 0 ham admissible)."
     },
     {
-      "q": "Kasallik testi: 50 ta kasaldan 45 tasini topdi, 950 ta sog'dan 95 tasini adashib kasal dedi. Precision va recall?",
+      "q": "A* da h(n) = 0 deb olinsa (barcha qadamlar narxi 1), algoritm o'zini qanday tutadi?",
       "options": [
-        "Precision 0,90, recall 0,32",
-        "Precision 0,32, recall 0,90",
-        "Precision 0,90, recall 0,90",
-        "Precision 0,86, recall 0,90"
+        "Greedy best-first kabi, chunki faqat bitta had qoladi",
+        "Optimal yo'l topadi, lekin BFS/Dijkstra kabi ko'p tugun kengaytiradi",
+        "Optimal bo'lmagan yo'l qaytarishi mumkin, chunki evristika noto'g'ri",
+        "DFS kabi chuqurga ketadi"
       ],
       "answer": 1,
-      "why": "TP = 45, FN = 5, FP = 95. Recall = 45 / 50 = 0,90; precision = 45 / (45 + 95) = 45 / 140 ≈ 0,32."
+      "why": "h = 0 admissible, shuning uchun optimallik saqlanadi, lekin f = g bo'lib, A* Dijkstra'ga (bir xil narxda BFS ga) aylanadi va yo'nalishsiz qidiradi."
     },
     {
-      "q": "Firibgarlik tranzaksiyalari 0,5% ni tashkil qiladi. Model har doim \"firibgarlik emas\" deydi. Qaysi gap to'g'ri?",
+      "q": "Tic-tac-toe uchun 9! = 362 880, sanalgan tugallangan o'yinlar esa 255 168. Farqning asosiy sababi nima?",
       "options": [
-        "Accuracy 0,5%, shuning uchun model yomonligi darhol ko'rinadi",
-        "Recall 1,0, chunki model hech qachon xato signal bermaydi",
-        "Precision 1,0, chunki FP = 0",
-        "Accuracy 99,5%, lekin recall 0: model bitta ham firibgarlikni topmaydi"
+        "9! simmetrik o'yinlarni ikki marta sanaydi",
+        "255 168 faqat X yutgan o'yinlar",
+        "Ko'p o'yinlar kimdir uchtani terganda 9-yurishdan oldin tugaydi, 9! esa har doim 9 ta yurish deb sanaydi",
+        "9! ga qonuniy bo'lmagan yurishlar ham kiradi, masalan band katakka yurish"
+      ],
+      "answer": 2,
+      "why": "9! - erta tugashni hisobga olmagan ketma-ketliklar. Erta tugagan o'yinda qolgan yurishlarning barcha tartiblari bitta o'yinga birlashadi, shuning uchun haqiqiy son kam."
+    },
+    {
+      "q": "MAX tugunining birinchi bolasi qiymati 6 bo'ldi. Ikkinchi bola - MIN tuguni; uning birinchi bolasi 4 qaytardi. Alpha-beta MIN tugunining qolgan bolalari bilan nima qiladi va nima uchun?",
+      "options": [
+        "Kesadi: MIN tugun qiymati ko'pi bilan 4, MAX esa allaqachon 6 ga ega",
+        "Hammasini ko'radi: qolgan bolalarda 10 bo'lishi mumkin",
+        "Kesadi, lekin natija minimaxdan farq qilishi mumkin",
+        "Faqat oxirgi bolani ko'radi"
+      ],
+      "answer": 0,
+      "why": "MIN ≤ 4 < 6 = alpha, ya'ni alpha ≥ beta. MAX bu tarmoqni hech qachon tanlamaydi, natija minimax bilan bir xil qoladi."
+    },
+    {
+      "q": "Tarmoqlanish koeffitsienti b = 36, chuqurlik d = 6. Ideal yurish tartibida alpha-beta taxminan nechta barg ko'radi?",
+      "options": [
+        "36^6 ≈ 2,2 · 10^9 - minimax bilan bir xil",
+        "36^3 = 46 656",
+        "36 · 6 = 216",
+        "6^36"
+      ],
+      "answer": 1,
+      "why": "Ideal tartibda O(b^(d/2)): 36^3 = 46 656 tartibida (aniqrog'i, Knuth-Moore formulasi b^3 + b^3 - 1 ≈ 93 ming barg beradi). Tarmoqlanish amalda √36 = 6 ga tushadi."
+    },
+    {
+      "q": "Shannon soni 10^120 qanday olingan?",
+      "options": [
+        "Shaxmatdagi qonuniy pozitsiyalarni kompyuterda sanab",
+        "64 katakka 32 figurani joylashtirish usullari soni",
+        "Har yurishda 120 ta tanlov borligidan",
+        "Bir juft yurishga taxminan 10^3 variant va o'yin ~40 juft yurish: (10^3)^40"
       ],
       "answer": 3,
-      "why": "Notekis sinflarda accuracy aldaydi: 99,5% to'g'ri, lekin TP = 0, shuning uchun recall = 0. Precision esa aniqlanmagan (0 / 0)."
+      "why": "Shannon 1950 maqolasida o'yin daraxti hajmini qo'pol baholagan: (10^3)^40 = 10^120. Pozitsiyalar soni (~4,8 · 10^44) boshqa, ancha kichik kattalik."
+    },
+    {
+      "q": "Depth-limited minimax 4 yarim yurish chuqurlikda ishlaydi. 5-yarim yurishda farzin yo'qotiladigan yurishni u \"yaxshi\" deb tanladi. Bu qanday hodisa va nima yordam beradi?",
+      "options": [
+        "Alpha-beta xatosi; pruning'ni o'chirish kerak",
+        "Ufq effekti: xavf chuqurlik chegarasidan narida. Chuqurroq qidirish yoki aniqroq baholash funksiyasi yordam beradi",
+        "Evristika admissible emas; A* ga o'tish kerak",
+        "Minimax raqibni noto'g'ri modellashtirgan; utility'ni teskari qilish kerak"
+      ],
+      "answer": 1,
+      "why": "Baholash funksiyasi chegara tugunida faqat taxmin; chegaradan keyingi oqibatni ko'rmaydi (horizon effect). Chuqurlik yoki baholash sifati bu trade-off'ni hal qiladi."
     }
   ]
 }

@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Loyihada 8 ta talab bor, har biri o'rtacha 1,5 kun oladi. 7-kuni muddat to'satdan tugadi. Vertikal bo'laklar bilan va gorizontal (avval barcha jadval, keyin barcha route, keyin barcha shablon) qurishda nechta funksiya to'liq ishlaydi?",
+      "q": "Yakuniy loyiha uchun ikki g'oya bor: A - \"o'z oilangiz uchun oylik xarajatlar hisobi\", B - \"mahalliy ijtimoiy tarmoq: lenta, do'stlar, xabarlar, bildirishnomalar\". Muddat 7 hafta, haftasiga 8 soat. Qaysi tanlov va sabab eng to'g'ri?",
       "options": [
-        "Ikkalasida ham 4 ta: ish hajmi bir xil",
-        "Vertikalda 4 ta, gorizontalda hech biri yoki deyarli hech biri",
-        "Vertikalda 0 ta, gorizontalda 4 ta: qatlamlar tayyor",
-        "Vertikalda 8 ta, chunki bo'laklar tezroq yoziladi"
+        "B, chunki kattaroq loyiha har doim yuqori baholanadi",
+        "A, chunki foydalanuvchi va muammo ma'lum, MVP bir jumlada ifodalanadi va hajm muddatga sig'adi; B ning har bir qismi alohida loyiha",
+        "B, chunki ijtimoiy tarmoqda ko'proq texnologiya ishlatiladi",
+        "Farqi yo'q, hajm faqat README uzunligiga ta'sir qiladi"
       ],
       "answer": 1,
-      "why": "Vertikalda har 1,5 kunda bitta funksiya to'liq tugaydi: 7 kunda 4 ta. Gorizontalda barcha qatlamlar faqat 12-kuni birlashadi, shuning uchun 7-kuni birorta funksiya boshidan oxirigacha ishlamaydi."
+      "why": "Muvaffaqiyatli loyiha haqiqiy, o'zingiz biladigan muammoni muddat ichida boshidan oxirigacha yechadi. B ning hajmi 56 soatga sig'maydi va oxirida ishlaydigan oqimsiz qolish xavfi katta."
     },
     {
-      "q": "Kodda `DEBUG = bool(os.environ.get(\"APP_DEBUG\"))` yozilgan. Serverda administrator `APP_DEBUG=0` o'rnatdi. Nima bo'ladi?",
+      "q": "Quyidagilardan qaysi biri to'g'ri yozilgan nofunksional talab?",
       "options": [
-        "DEBUG False bo'ladi, chunki 0 - yolg'on",
-        "Python xato beradi: satrni bool ga aylantirib bo'lmaydi",
-        "DEBUG True bo'ladi: \"0\" bo'sh bo'lmagan satr, bool() uni rost deb hisoblaydi",
-        "DEBUG None bo'ladi"
+        "Ilova tez va qulay bo'lsin",
+        "Foydalanuvchi e'lonni yopa olsin",
+        "1000 e'lonli bazada kategoriya sahifasi 200 ms dan tez ochilsin",
+        "Ilovada e'lonlar jadvali bo'lsin"
       ],
       "answer": 2,
-      "why": "Muhit o'zgaruvchilari doim satr. bool(\"0\") va bool(\"false\") ham True. Satrni aniq qiymatlar to'plami bilan solishtirish kerak."
+      "why": "Nofunksional talab tizim qanday ishlashini aytadi va tekshiriladigan raqamga ega. \"Tez va qulay\" tekshirib bo'lmaydi, e'lonni yopish esa funksional talab."
     },
     {
-      "q": "Dasturchi SECRET_KEY'ni app.py ga yozib, ochiq repo'ga push qildi, keyingi commit'da uni o'chirdi. Endi to'g'ri chora qaysi?",
+      "q": "\"Sotuvchi sifatida men e'lonimni yopiq deb belgilashni xohlayman, toki menga ortiqcha qo'ng'iroq qilinmasin.\" Bu hikoyaning \"toki ...\" qismi nima uchun muhim?",
       "options": [
-        "Kalitni almashtirish (yangi tasodifiy kalit) va uni muhit o'zgaruvchisiga o'tkazish: eski kalit git tarixida qoldi",
-        "Hech narsa: kalit o'chirildi",
-        "Repo'ni private qilish yetarli",
-        "Kalitni base64 bilan kodlab qayta yozish"
+        "U sababni saqlaydi: imkoniyat kerakmi va qanday amalga oshirilishini (masalan, yopiq e'londa telefonni yashirish) shu sababdan kelib chiqib hal qilish mumkin",
+        "U faqat grammatik shablon talabi, mazmunga ta'sir qilmaydi",
+        "U ma'lumotlar bazasidagi jadval nomini belgilaydi",
+        "U hikoyani nofunksional talabga aylantiradi"
       ],
       "answer": 0,
-      "why": "Git tarixi eski commit'larni saqlaydi, kalitni allaqachon kimdir olgan bo'lishi mumkin. Kalitni bilgan odam istalgan session'ni soxtalashtiradi, shuning uchun uni almashtirish kerak."
+      "why": "Sabab qismi talabning maqsadini beradi. Maqsad ma'lum bo'lsa, qabul mezonlari to'g'ri yoziladi va keyin \"bu kerakmi\" degan savolga javob topiladi."
     },
     {
-      "q": "Nima uchun `.venv` papkasi git'ga qo'shilmaydi, `requirements.txt` esa qo'shiladi?",
+      "q": "Vazifalar baholari jami 38 soat. Zaxira koeffitsienti 1,5, haftasiga 8 soat ajratasiz. Loyiha taxminan necha haftada tugaydi?",
       "options": [
-        "`.venv` juda kichik, saqlashga arzimaydi",
-        "`.venv` maxfiy kalitlarni saqlaydi",
-        "git virtual muhitdagi fayllarni o'qiy olmaydi",
-        "Virtual muhit bir martalik va ko'chirilmaydi (interpretator yo'llari, OS'ga bog'liq fayllar); uni requirements.txt dan har kompyuterda qayta yaratish kerak"
+        "Taxminan 5 hafta (38 / 8)",
+        "Taxminan 3 hafta (38 / 8 / 1,5)",
+        "Taxminan 12 hafta (38 · 1,5 / 8 · 2)",
+        "Taxminan 8 hafta (38 · 1,5 = 57 soat, 57 / 8 ≈ 7,1, yuqoriga yaxlitlanadi)"
       ],
       "answer": 3,
-      "why": "Python hujjati virtual muhitni ko'chirilmaydigan narsa deb hisoblaydi. requirements.txt aniq versiyalar ro'yxati sifatida istalgan joyda bir xil muhitni qayta yaratishga imkon beradi."
+      "why": "Avval zaxira qo'shiladi: 38 · 1,5 = 57 soat. Keyin haftalik vaqtga bo'linadi: 57 / 8 ≈ 7,1, qisman hafta ham to'liq hafta sifatida rejalashtiriladi."
     },
     {
-      "q": "Logger darajasi WARNING ga o'rnatilgan. Quyidagi chaqiruvlardan qaysilari chiqadi: log.debug, log.info, log.warning, log.error, log.critical?",
+      "q": "Bitta foydalanuvchi o'z telefonida ishlatadigan, internetsiz ham ishlashi kerak bo'lgan taymer-ilova uchun qaysi texnologiya eng mos?",
       "options": [
-        "Faqat warning",
-        "warning, error va critical",
-        "Hammasi: daraja faqat formatni o'zgartiradi",
-        "Faqat error va critical"
+        "Flask + SQLite, chunki har qanday loyihaga server kerak",
+        "Faqat brauzer: HTML/CSS/JavaScript",
+        "C, chunki taymer tez ishlashi kerak",
+        "Flask + JSON API + fetch"
       ],
       "answer": 1,
-      "why": "WARNING = 30. Logger 30 va undan yuqori darajalarni o'tkazadi: WARNING (30), ERROR (40), CRITICAL (50). DEBUG (10) va INFO (20) tashlanadi."
+      "why": "Ma'lumot boshqa odamlar bilan bo'lishilmaydi va grafik interfeys kerak - server ortiqcha murakkablik va internetga bog'liqlik qo'shadi. Brauzerning o'zi yetarli."
     },
     {
-      "q": "Flask ilova productionda (DEBUG va TESTING o'chiq) route ichida ZeroDivisionError bo'ldi, `@app.errorhandler(500)` yozilgan. Foydalanuvchi va dasturchi nimani ko'radi?",
+      "q": "Mahalla e'lonlari sxemasida narx `INTEGER` (so'mda) va `NULL` ruxsat etilgan. Nima uchun narx `REAL` emas?",
       "options": [
-        "Foydalanuvchi traceback'ni ko'radi, log'da hech narsa yo'q",
-        "Ilova to'xtaydi va keyingi so'rovlarga javob bermaydi",
-        "Foydalanuvchi o'z 500 sahifangizni ko'radi, traceback esa app.logger orqali ERROR sifatida log'ga yoziladi",
-        "Exception test kabi yuqoriga uzatiladi va foydalanuvchi bo'sh sahifa oladi"
+        "SQLite REAL tipini qo'llab-quvvatlamaydi",
+        "INTEGER ustunga NULL yozib bo'lmaydi",
+        "Floating-point qiymatlar o'nli kasrlarni aniq saqlamaydi (0,1 + 0,2 muammosi); so'mda tiyin ishlatilmagani uchun butun son aniq va yetarli",
+        "REAL ustunda indeks yaratib bo'lmaydi"
       ],
       "answer": 2,
-      "why": "Productionda Flask tutilmagan exception'ni 500 javobga aylantiradi va 'Exception on ...' xabarini traceback bilan log'ga yozadi. Exception'ni yuqoriga uzatish faqat TESTING yoki DEBUG yoqilganda."
+      "why": "Pulni floating-point'da saqlash yaxlitlash xatolariga olib keladi. Eng kichik birlikdagi butun son aniq; NULL esa \"kelishiladi\" holatini bildiradi."
     },
     {
-      "q": "Sahifa o'rtacha 200 ms da tayyorlanadi, server 2 yadroli va Gunicorn `2 × yadro + 1` formula bo'yicha sinxron worker'lar bilan ishlaydi. Nazariy maksimal throughput qancha?",
+      "q": "SQLite prototipida `PRAGMA foreign_keys = ON` yozilmagan. Mavjud bo'lmagan `category_id = 99` bilan e'lon qo'shilsa nima bo'ladi?",
       "options": [
-        "25 so'rov/s",
-        "5 so'rov/s",
-        "100 so'rov/s",
-        "10 so'rov/s"
+        "Qator jimgina qo'shiladi: SQLite'da foreign key tekshiruvi sukut bo'yicha o'chiq, shuning uchun prototip sxemadagi xatoni ko'rsatmaydi",
+        "IntegrityError: FOREIGN KEY constraint failed",
+        "SQLite avtomatik 99-kategoriyani yaratadi",
+        "So'rov sintaksis xatosi bilan rad etiladi"
       ],
       "answer": 0,
-      "why": "Worker'lar soni 2 × 2 + 1 = 5. Bitta sinxron worker 1 / 0,2 = 5 so'rov/s bajaradi, 5 worker - 25 so'rov/s."
+      "why": "SQLite'da foreign key'lar har ulanishda alohida yoqiladi. Yoqilmasa, REFERENCES yozuvi tekshirilmaydi va noto'g'ri ma'lumot bazaga tushadi."
     },
     {
-      "q": "Ilova PaaS'da ishlaydi, baza - konteyner diskidagi SQLite fayli. Har deploydan keyin barcha yozuvlar yo'qoladi. Eng ehtimolli sabab va yechim?",
+      "q": "Loyiha davomida har hafta \"yana bitta kichik imkoniyat\" qo'shilmoqda va MVP 5-haftada ham tayyor emas. Bu hodisa nima deyiladi va unga qarshi eng yaxshi chora qaysi?",
       "options": [
-        "SQLite bir vaqtda faqat bitta yozuvchiga ruxsat beradi; yechim - WAL rejimi",
-        "Platformaning fayl tizimi vaqtinchalik: konteyner qayta yaratilganda fayl o'chadi; yechim - doimiy disk yoki boshqariladigan PostgreSQL",
-        "schema.sql da COMMIT yo'q; yechim - har so'rovdan keyin commit",
-        "SECRET_KEY o'zgargani uchun baza shifrlanib qoldi"
-      ],
-      "answer": 1,
-      "why": "Ko'p PaaS'larda konteyner diski ephemeral: qayta ishga tushganda o'zgarishlar yo'qoladi. Bitta yozuvchi cheklovi ma'lumot yo'qolishiga emas, navbatga olib keladi."
-    },
-    {
-      "q": "Yakuniy loyiha kuniga 10 000 so'rov oladi, ulardan 20% yozish, har yozish 2 ms. Bitta serverda SQLite bilan qolish to'g'rimi?",
-      "options": [
-        "Yo'q: SQLite kuniga 1000 dan ortiq yozishni ko'tarmaydi",
-        "Yo'q: istalgan web ilova uchun PostgreSQL majburiy",
-        "Faqat barcha so'rovlar o'qish bo'lsa",
-        "Ha: 2000 yozish/kun ≈ 0,02 yozish/s, bitta yozuvchi esa ~500 yozish/s ko'tara oladi; o'tish sharti - bir nechta server yoki ko'p parallel yozish"
+        "Refactoring; kodni qayta yozish",
+        "Regressiya; testlar sonini oshirish",
+        "Merge conflict; branch'larni ko'paytirish",
+        "Scope creep; MoSCoW bilan ustuvorlik, ochiq \"Won't\" ro'yxati va MVP tayyor bo'lmaguncha yangi imkoniyat qo'shmaslik"
       ],
       "answer": 3,
-      "why": "2 000 / 86 400 ≈ 0,02 yozish/s, nazariy maksimum 1 / 0,002 = 500 yozish/s. Zaxira juda katta. PostgreSQL bir nechta server, ko'p parallel yozish yoki vaqtinchalik disk holatida kerak bo'ladi."
+      "why": "Hajmning sezdirmasdan o'sishi - scope creep. \"Won't\" ro'yxati va MVP'ni birinchi tugatish qoidasi yangi istaklarni ongli qarorga aylantiradi."
     },
     {
-      "q": "Loyihangiz faqat HTML, CSS va JavaScript'dan iborat: brauzerda ishlaydigan o'yin, server kodi va baza yo'q. Qaysi deploy varianti eng mos?",
+      "q": "Qabul mezoni: \"sarlavha bo'shliqlarsiz 5-80 belgi\". Bu mezon uchun qaysi testlar to'plami eng ko'p xatoni ushlaydi?",
       "options": [
-        "Statik hosting: tayyor fayllar CDN orqali beriladi, server ishga tushirish kerak emas",
-        "VPS: Gunicorn va nginx o'rnatish kerak",
-        "PaaS'da Flask ilova sifatida, chunki HTML Flask'siz ishlamaydi",
-        "Faqat lokal: JavaScript loyihalarini deploy qilib bo'lmaydi"
+        "Faqat \"Bolalar velosipedi\" (oddiy holat)",
+        "4, 5, 80 va 81 belgili sarlavhalar hamda chetida bo'shliqlari bor \"  Velo  \"",
+        "Faqat bo'sh sarlavha",
+        "1000 ta tasodifiy uzunlikdagi sarlavha, natijani tekshirmasdan"
       ],
-      "answer": 0,
-      "why": "Server tomonda bajariladigan kod bo'lmasa, statik hosting eng sodda va arzon yo'l. Flask ilova esa aksincha statik hostingda ishlamaydi."
+      "answer": 1,
+      "why": "Xatolar chegaralarda: chegaraning ikkala tomoni (4/5 va 80/81) off-by-one'ni, bo'shliqli holat esa strip qilinmaganini ushlaydi. Natijasi tekshirilmagan test hech narsani tasdiqlamaydi."
+    },
+    {
+      "q": "Kutubxona hisobi loyihasida eng katta xavf \"o'quvchi o'zi kitob berishni belgilab qo'yishi\" deb topildi. Rejada bunga qanday javob berish to'g'ri?",
+      "options": [
+        "Kitob berish tugmasini o'quvchi sahifasida yashirish yetarli",
+        "Bu xavfni README'ning cheklovlar bo'limiga yozib, hech narsa qilmaslik",
+        "Rolni session'da saqlash, har holat o'zgartiruvchi route'da bitta umumiy funksiya bilan tekshirish va o'quvchi nomidan POST yuborib 403 kutadigan test yozish",
+        "Ma'lumotlar bazasini faqat o'qish rejimida ochish"
+      ],
+      "answer": 2,
+      "why": "Tugmani yashirish himoya emas: POST so'rovni qo'lda yuborish mumkin. Ruxsat serverda, har route'da tekshirilishi va test bilan tasdiqlanishi kerak."
     }
   ]
 }

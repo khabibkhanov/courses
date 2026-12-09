@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Yakuniy loyiha uchun ikki g'oya bor: A - \"o'z oilangiz uchun oylik xarajatlar hisobi\", B - \"mahalliy ijtimoiy tarmoq: lenta, do'stlar, xabarlar, bildirishnomalar\". Muddat 7 hafta, haftasiga 8 soat. Qaysi tanlov va sabab eng to'g'ri?",
+      "q": "unittest natijasida `EF..` chiqdi: `E` - `test_empty_raises`, `F` - `test_even_length`. Bu ikki holat qanday farqlanadi?",
       "options": [
-        "B, chunki kattaroq loyiha har doim yuqori baholanadi",
-        "A, chunki foydalanuvchi va muammo ma'lum, MVP bir jumlada ifodalanadi va hajm muddatga sig'adi; B ning har bir qismi alohida loyiha",
-        "B, chunki ijtimoiy tarmoqda ko'proq texnologiya ishlatiladi",
-        "Farqi yo'q, hajm faqat README uzunligiga ta'sir qiladi"
-      ],
-      "answer": 1,
-      "why": "Muvaffaqiyatli loyiha haqiqiy, o'zingiz biladigan muammoni muddat ichida boshidan oxirigacha yechadi. B ning hajmi 56 soatga sig'maydi va oxirida ishlaydigan oqimsiz qolish xavfi katta."
-    },
-    {
-      "q": "Quyidagilardan qaysi biri to'g'ri yozilgan nofunksional talab?",
-      "options": [
-        "Ilova tez va qulay bo'lsin",
-        "Foydalanuvchi e'lonni yopa olsin",
-        "1000 e'lonli bazada kategoriya sahifasi 200 ms dan tez ochilsin",
-        "Ilovada e'lonlar jadvali bo'lsin"
-      ],
-      "answer": 2,
-      "why": "Nofunksional talab tizim qanday ishlashini aytadi va tekshiriladigan raqamga ega. \"Tez va qulay\" tekshirib bo'lmaydi, e'lonni yopish esa funksional talab."
-    },
-    {
-      "q": "\"Sotuvchi sifatida men e'lonimni yopiq deb belgilashni xohlayman, toki menga ortiqcha qo'ng'iroq qilinmasin.\" Bu hikoyaning \"toki ...\" qismi nima uchun muhim?",
-      "options": [
-        "U sababni saqlaydi: imkoniyat kerakmi va qanday amalga oshirilishini (masalan, yopiq e'londa telefonni yashirish) shu sababdan kelib chiqib hal qilish mumkin",
-        "U faqat grammatik shablon talabi, mazmunga ta'sir qilmaydi",
-        "U ma'lumotlar bazasidagi jadval nomini belgilaydi",
-        "U hikoyani nofunksional talabga aylantiradi"
+        "F - kod javob qaytardi, lekin u kutilganidan farq qildi; E - test ichida kutilmagan exception chiqdi (masalan, ValueError o'rniga IndexError)",
+        "E - test sekin ishladi, F - test tez ishladi",
+        "E va F bir xil narsa, faqat ketma-ketlikni bildiradi",
+        "F - test kodining o'zida sintaksis xatosi bor, E - funksiya to'g'ri ishladi"
       ],
       "answer": 0,
-      "why": "Sabab qismi talabning maqsadini beradi. Maqsad ma'lum bo'lsa, qabul mezonlari to'g'ri yoziladi va keyin \"bu kerakmi\" degan savolga javob topiladi."
+      "why": "FAIL assert metodi yiqilganini bildiradi (3 != 2.5). ERROR esa tekshiruvgacha yetib bormasdan kod exception bilan yiqilganini bildiradi."
     },
     {
-      "q": "Vazifalar baholari jami 38 soat. Zaxira koeffitsienti 1,5, haftasiga 8 soat ajratasiz. Loyiha taxminan necha haftada tugaydi?",
+      "q": "Foydalanuvchi kiritgan yoshni tekshirish uchun `assert age >= 0` yozildi. Nima uchun bu xavfli?",
       "options": [
-        "Taxminan 5 hafta (38 / 8)",
-        "Taxminan 3 hafta (38 / 8 / 1,5)",
-        "Taxminan 12 hafta (38 · 1,5 / 8 · 2)",
-        "Taxminan 8 hafta (38 · 1,5 = 57 soat, 57 / 8 ≈ 7,1, yuqoriga yaxlitlanadi)"
-      ],
-      "answer": 3,
-      "why": "Avval zaxira qo'shiladi: 38 · 1,5 = 57 soat. Keyin haftalik vaqtga bo'linadi: 57 / 8 ≈ 7,1, qisman hafta ham to'liq hafta sifatida rejalashtiriladi."
-    },
-    {
-      "q": "Bitta foydalanuvchi o'z telefonida ishlatadigan, internetsiz ham ishlashi kerak bo'lgan taymer-ilova uchun qaysi texnologiya eng mos?",
-      "options": [
-        "Flask + SQLite, chunki har qanday loyihaga server kerak",
-        "Faqat brauzer: HTML/CSS/JavaScript",
-        "C, chunki taymer tez ishlashi kerak",
-        "Flask + JSON API + fetch"
-      ],
-      "answer": 1,
-      "why": "Ma'lumot boshqa odamlar bilan bo'lishilmaydi va grafik interfeys kerak - server ortiqcha murakkablik va internetga bog'liqlik qo'shadi. Brauzerning o'zi yetarli."
-    },
-    {
-      "q": "Mahalla e'lonlari sxemasida narx `INTEGER` (so'mda) va `NULL` ruxsat etilgan. Nima uchun narx `REAL` emas?",
-      "options": [
-        "SQLite REAL tipini qo'llab-quvvatlamaydi",
-        "INTEGER ustunga NULL yozib bo'lmaydi",
-        "Floating-point qiymatlar o'nli kasrlarni aniq saqlamaydi (0,1 + 0,2 muammosi); so'mda tiyin ishlatilmagani uchun butun son aniq va yetarli",
-        "REAL ustunda indeks yaratib bo'lmaydi"
+        "assert faqat butun sonlar bilan ishlaydi",
+        "assert har doim ValueError ko'taradi, uni ushlab bo'lmaydi",
+        "Python `-O` bilan ishga tushirilganda barcha assert'lar o'chadi va tekshiruv umuman bajarilmaydi",
+        "assert faqat test fayllarida ishlaydi, oddiy kodda sintaksis xatosi beradi"
       ],
       "answer": 2,
-      "why": "Pulni floating-point'da saqlash yaxlitlash xatolariga olib keladi. Eng kichik birlikdagi butun son aniq; NULL esa \"kelishiladi\" holatini bildiradi."
+      "why": "assert `if __debug__:` ichida bajariladi, `-O` esa `__debug__` ni False qiladi. Kiritish tekshiruvi uchun `if ...: raise ValueError(...)` kerak."
     },
     {
-      "q": "SQLite prototipida `PRAGMA foreign_keys = ON` yozilmagan. Mavjud bo'lmagan `category_id = 99` bilan e'lon qo'shilsa nima bo'ladi?",
+      "q": "Unit test o'rtacha 2 ms, end-to-end test 5 soniya. 300 ta holatni faqat end-to-end bilan tekshirsangiz, har commit'dan keyin qancha kutasiz va bu unit testlarga nisbatan necha barobar?",
       "options": [
-        "Qator jimgina qo'shiladi: SQLite'da foreign key tekshiruvi sukut bo'yicha o'chiq, shuning uchun prototip sxemadagi xatoni ko'rsatmaydi",
-        "IntegrityError: FOREIGN KEY constraint failed",
-        "SQLite avtomatik 99-kategoriyani yaratadi",
-        "So'rov sintaksis xatosi bilan rad etiladi"
+        "150 soniya, 75 barobar",
+        "1500 soniya (25 daqiqa), 2500 barobar",
+        "600 soniya (10 daqiqa), 1000 barobar",
+        "15 soniya, 2,5 barobar"
+      ],
+      "answer": 1,
+      "why": "300 · 5 = 1500 s; unit testlar bilan 300 · 0,002 = 0,6 s; 1500 / 0,6 = 2500. Shuning uchun piramidaning asosi tez unit testlardan iborat."
+    },
+    {
+      "q": "`median` funksiyasi uchun bitta test bor: `median([3, 1, 2]) == 2`. Coverage vositasi 100% ko'rsatmoqda. Qaysi xulosa to'g'ri?",
+      "options": [
+        "Funksiya to'g'ri, chunki har qator kamida bir marta bajarildi",
+        "Coverage 100% bo'lsa, chegaraviy holatlarni tekshirish shart emas",
+        "Test noto'g'ri, chunki coverage 100% dan oshishi kerak",
+        "Har qator bajarilgan, lekin juft uzunlik va bo'sh ro'yxat kabi holatlar tekshirilmagan; coverage xato yo'qligini kafolatlamaydi"
+      ],
+      "answer": 3,
+      "why": "Coverage faqat qaysi qatorlar bajarilganini o'lchaydi, qaysi kirishlar to'g'ri ishlashini emas. Juft uzunlikdagi xato 100% qamrov bilan ham yashaydi."
+    },
+    {
+      "q": "PR'da `db.execute(f\"SELECT * FROM users WHERE name = '{name}'\")` qatorini ko'rdingiz. Qaysi review izohi eng foydali?",
+      "options": [
+        "\"Bu noto'g'ri, qayta yozing.\"",
+        "\"nit: SELECT * o'rniga ustunlarni yozing.\"",
+        "\"[muhim] name f-string bilan SQL'ga qo'yilgan - SQL injection: name = x' OR '1'='1 hamma qatorni qaytaradi. Parametr ishlating: execute('... WHERE name = ?', (name,)), va shu holat uchun test qo'shing.\"",
+        "Izoh yozmaslik: testlar o'tgan bo'lsa, kod xavfsiz"
+      ],
+      "answer": 2,
+      "why": "Yaxshi izoh muammoning muhimligini belgilaydi, nima va nega noto'g'ri ekanini misol bilan ko'rsatadi va aniq yechim taklif qiladi. Funksional testlar injection'ni o'zi topmaydi."
+    },
+    {
+      "q": "Foydalanuvchi yoshi 0 dan 120 gacha (ikkalasi ham kiradi) qabul qilinadi. Qaysi qiymatlar to'plami chegaraviy holatlarni eng yaxshi qamraydi?",
+      "options": [
+        "30, 40, 50, 60, 70",
+        "0 va 120 faqat",
+        "-1, 0, 1, 119, 120, 121",
+        "1 dan 120 gacha barcha butun sonlar"
+      ],
+      "answer": 2,
+      "why": "Chegara va uning ikki yoni (lo-1, lo, lo+1, hi-1, hi, hi+1) off-by-one xatolarini ushlaydi; ichkaridagi qiymatlar bir ekvivalentlik sinfiga kiradi, hammasini sinash shart emas."
+    },
+    {
+      "q": "Yangi test yozdingiz va hali kod yozmasdan ishga tushirdingiz. U darhol o'tib ketdi. TDD nuqtai nazaridan bu qanday ma'noga ega?",
+      "options": [
+        "Yaxshi belgi: kod allaqachon to'g'ri ekan, keyingi qadamga o'tish mumkin",
+        "Test tezlashtirildi, shuning uchun o'tdi",
+        "Funksiya 100% qamrov bergani uchun o'tdi",
+        "Shubhali: test hech narsani tekshirmayapti yoki talab allaqachon bajarilgan; testni yiqilganini ko'rmaguncha unga ishonib bo'lmaydi"
+      ],
+      "answer": 3,
+      "why": "TDD'da qizil bosqich testning ishlashini isbotlaydi. Yiqila olmaydigan test (masalan, assert'siz) regressiyadan himoya qilmaydi."
+    },
+    {
+      "q": "Jadvalda `name TEXT UNIQUE` cheklovi bor. Qaysi test uning ishlashini tekshira oladi?",
+      "options": [
+        "Bazasiz `validate_name` uchun unit test",
+        "Xotiradagi SQLite bilan integratsion test: bir xil nomni ikki marta qo'shib, `IntegrityError` kutish",
+        "`assert True`",
+        "Faqat nom uzunligi chegarasini tekshiradigan unit test"
+      ],
+      "answer": 1,
+      "why": "Cheklov bazada yashaydi, shuning uchun uni faqat bazani ishlatadigan (integratsion) test tekshira oladi; sof funksiya unit testi bu qismni ko'rmaydi."
+    },
+    {
+      "q": "`assert average([0.1, 0.2]) == 0.15` yiqiladi, chunki natija 0.15000000000000002 ga o'xshash. Testni qanday to'g'ri yozish kerak?",
+      "options": [
+        "Tolerantlik bilan solishtirish: `math.isclose` yoki `assertAlmostEqual`",
+        "Natijani `int` ga aylantirish",
+        "Tenglikni `!=` bilan almashtirish",
+        "Testni olib tashlash, floating-point xatosi ahamiyatsiz"
       ],
       "answer": 0,
-      "why": "SQLite'da foreign key'lar har ulanishda alohida yoqiladi. Yoqilmasa, REFERENCES yozuvi tekshirilmaydi va noto'g'ri ma'lumot bazaga tushadi."
+      "why": "Haqiqiy sonlar ikkilik ko'rinishda aniq saqlanmaydi (7-dars), shuning uchun `==` o'rniga tolerantlik bilan solishtiriladi."
     },
     {
-      "q": "Loyiha davomida har hafta \"yana bitta kichik imkoniyat\" qo'shilmoqda va MVP 5-haftada ham tayyor emas. Bu hodisa nima deyiladi va unga qarshi eng yaxshi chora qaysi?",
+      "q": "PR'da bir reviewer 20 ta izoh yozdi: bo'shliqlar, qavs joylashuvi, import tartibi. SQL so'rovi esa f-string bilan yig'ilgan, bu haqda izoh yo'q. Nimani o'zgartirish kerak?",
       "options": [
-        "Refactoring; kodni qayta yozish",
-        "Regressiya; testlar sonini oshirish",
-        "Merge conflict; branch'larni ko'paytirish",
-        "Scope creep; MoSCoW bilan ustuvorlik, ochiq \"Won't\" ro'yxati va MVP tayyor bo'lmaguncha yangi imkoniyat qo'shmaslik"
-      ],
-      "answer": 3,
-      "why": "Hajmning sezdirmasdan o'sishi - scope creep. \"Won't\" ro'yxati va MVP'ni birinchi tugatish qoidasi yangi istaklarni ongli qarorga aylantiradi."
-    },
-    {
-      "q": "Qabul mezoni: \"sarlavha bo'shliqlarsiz 5-80 belgi\". Bu mezon uchun qaysi testlar to'plami eng ko'p xatoni ushlaydi?",
-      "options": [
-        "Faqat \"Bolalar velosipedi\" (oddiy holat)",
-        "4, 5, 80 va 81 belgili sarlavhalar hamda chetida bo'shliqlari bor \"  Velo  \"",
-        "Faqat bo'sh sarlavha",
-        "1000 ta tasodifiy uzunlikdagi sarlavha, natijani tekshirmasdan"
+        "Hech narsa: ko'p izoh - yaxshi review",
+        "Formatlashni formatter va linter'ga topshirib, birinchi navbatda xavfsizlik va to'g'rilikka (SQL injection) e'tibor qaratish, mayda izohlarni `nit:` bilan belgilash",
+        "Faqat SQL haqida yozib, formatlash haqidagi izohlarni majburiy qilib qo'yish",
+        "PR'ni darhol tasdiqlash, chunki testlar o'tgan"
       ],
       "answer": 1,
-      "why": "Xatolar chegaralarda: chegaraning ikkala tomoni (4/5 va 80/81) off-by-one'ni, bo'shliqli holat esa strip qilinmaganini ushlaydi. Natijasi tekshirilmagan test hech narsani tasdiqlamaydi."
-    },
-    {
-      "q": "Kutubxona hisobi loyihasida eng katta xavf \"o'quvchi o'zi kitob berishni belgilab qo'yishi\" deb topildi. Rejada bunga qanday javob berish to'g'ri?",
-      "options": [
-        "Kitob berish tugmasini o'quvchi sahifasida yashirish yetarli",
-        "Bu xavfni README'ning cheklovlar bo'limiga yozib, hech narsa qilmaslik",
-        "Rolni session'da saqlash, har holat o'zgartiruvchi route'da bitta umumiy funksiya bilan tekshirish va o'quvchi nomidan POST yuborib 403 kutadigan test yozish",
-        "Ma'lumotlar bazasini faqat o'qish rejimida ochish"
-      ],
-      "answer": 2,
-      "why": "Tugmani yashirish himoya emas: POST so'rovni qo'lda yuborish mumkin. Ruxsat serverda, har route'da tekshirilishi va test bilan tasdiqlanishi kerak."
+      "why": "Odamning diqqati cheklangan: mashina tekshiradigan narsani vositalarga berib, muhim xavfni birinchi qo'yish kerak. Mayda didga oid izohlar `nit:` bilan belgilanadi va to'xtatuvchi emas."
     }
   ]
 }
