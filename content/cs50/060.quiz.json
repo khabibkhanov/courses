@@ -13,15 +13,15 @@
       "why": "Butunlay bloklovchi lockout hujumchiga xizmatni to'xtatish quroli beradi (Availability). Eksponensial kechikish va IP bo'yicha chegaralar yaxshiroq."
     },
     {
-      "q": "Parol 94 ta bosiladigan ASCII belgidan tasodifiy tanlangan va 10 belgidan iborat. Uning entropiyasi taxminan qancha?",
+      "q": "Hujumchi bitta sizib chiqqan bazadagi 1 million email:parol juftligini boshqa saytning login sahifasida sinab ko'ryapti. Bu qaysi hujum va eng samarali himoya nima?",
       "options": [
-        "65,5 bit",
-        "94 bit",
-        "47 bit",
-        "6,55 bit"
+        "Credential stuffing; har saytga noyob parol (parol menejeri) va MFA",
+        "Password spraying; parolga murakkablik qoidasi qo'shish",
+        "Brute force; parolni 90 kunda almashtirish",
+        "Phishing; HTTPS sertifikatini yangilash"
       ],
       "answer": 0,
-      "why": "H = L · log2(N) = 10 · log2(94) = 10 · 6,55 = 65,5 bit."
+      "why": "Credential stuffing parollarni qayta ishlatishdan foydalanadi. Noyob parollar uni butunlay yopadi, MFA esa to'g'ri parol bilan ham kirishni to'xtatadi."
     },
     {
       "q": "Qaysi o'zgarish tasodifiy parolni ko'proq kuchaytiradi: 8 belgili kichik harfli parolga (26 belgi) alifboni 94 belgiga kengaytirish yoki uzunlikni 12 belgiga oshirish (alifbo 26 bo'lib qoladi)?",
@@ -46,26 +46,48 @@
       "why": "SP 800-63B-4 murakkablik qoidalari va davriy almashtirishni taqiqlaydi, paste'ga ruxsat berishni tavsiya qiladi; uzunlik (15, MFA bilan 8) va blocklist talab qilinadi."
     },
     {
-      "q": "Hujumchi bitta sizib chiqqan bazadagi 1 million email:parol juftligini boshqa saytning login sahifasida sinab ko'ryapti. Bu qaysi hujum va eng samarali himoya nima?",
+      "q": "Baza sizib chiqdi. Parollar SHA-256 bilan, har foydalanuvchiga alohida 16 baytli salt bilan saqlangan. Hujumchi uchun nima o'zgardi (salt'siz SHA-256 bilan solishtirganda)?",
       "options": [
-        "Credential stuffing; har saytga noyob parol (parol menejeri) va MFA",
-        "Password spraying; parolga murakkablik qoidasi qo'shish",
-        "Brute force; parolni 90 kunda almashtirish",
-        "Phishing; HTTPS sertifikatini yangilash"
+        "Hech narsa: salt hash ichida ochiq turibdi, demak foydasi yo'q",
+        "Parollarni endi umuman tiklab bo'lmaydi",
+        "Rainbow table yaroqsiz va har foydalanuvchini alohida buzish kerak, lekin bitta foydalanuvchiga lug'at hujumi hali ham arzon, chunki SHA-256 tez",
+        "Hujumchi faqat salt'ni bilsa, parolni darhol oladi"
       ],
-      "answer": 0,
-      "why": "Credential stuffing parollarni qayta ishlatishdan foydalanadi. Noyob parollar uni butunlay yopadi, MFA esa to'g'ri parol bilan ham kirishni to'xtatadi."
+      "answer": 2,
+      "why": "Salt oldindan hisoblangan jadvallarni va bir xil parollarni ko'rishni yopadi, lekin taxmin narxini oshirmaydi. Narxni sekin funksiya (Argon2id, scrypt, bcrypt) oshiradi."
     },
     {
-      "q": "TOTP'da server soat farqi uchun joriy, oldingi va keyingi qadam kodlarini qabul qiladi (6 raqam). Ketma-ket 100 xatodan keyin autentifikator o'chiriladi. Hujumchining tasodifiy taxminlar bilan topish ehtimoli qancha?",
+      "q": "OWASP Password Storage Cheat Sheet bo'yicha yangi tizim uchun birinchi tavsiya qaysi?",
       "options": [
-        "100 / 10^6 = 0,01%",
-        "100 · 3 / 10^6 = 0,03%",
-        "3 / 10^6 = 0,0003%",
-        "1 / 3 = 33%"
+        "bcrypt, cost 10",
+        "PBKDF2-HMAC-SHA256, 600 000 iteratsiya",
+        "SHA-512, salt bilan",
+        "Argon2id, kamida 19 MiB xotira, t=2, p=1"
+      ],
+      "answer": 3,
+      "why": "Argon2id - birinchi tanlov; scrypt - u yo'q bo'lsa; bcrypt - faqat eski tizimlar; PBKDF2 - FIPS-140 talab qilinganda. Oddiy SHA oilasi parol uchun yaroqsiz."
+    },
+    {
+      "q": "`generate_password_hash(\"x\")` natijasi `scrypt:32768:8:1$...$...` bilan boshlanadi. Bir yildan keyin sukutni `scrypt:131072:8:1` ga oshirdingiz. Eski foydalanuvchilar bilan nima bo'ladi?",
+      "options": [
+        "Eski hashlar endi tekshirilmaydi, hamma parolni qayta o'rnatishi kerak",
+        "Eski hashlar o'z parametrlari bilan tekshirilaveradi, chunki parametrlar hash satrining ichida; kirish paytida ularni yangi parametrlar bilan qayta hashlash mumkin",
+        "`check_password_hash` eski hashlarni avtomatik yangilaydi va bazaga yozadi",
+        "Eski hashlar yangi parametrlar bilan tekshiriladi va hamma kirish muvaffaqiyatsiz bo'ladi"
       ],
       "answer": 1,
-      "why": "Har urinishda 10^6 dan 3 ta kod to'g'ri; 100 urinishda ehtimol taxminan 100 · 3 / 10^6 = 0,0003, ya'ni 0,03%."
+      "why": "Format o'zini tavsiflaydi: `method$salt$hash`. Tekshiruv parametrlarni satrdan oladi. Qayta hashlashni ilova o'zi qiladi - to'g'ri parol aynan kirish paytida qo'lida bo'ladi."
+    },
+    {
+      "q": "TOTP tekshiruvini yozgan dasturchi kodni int ga aylantirib, str(code) ni foydalanuvchi kiritgani bilan == orqali solishtiradi. Qaysi ikki muammo bor?",
+      "options": [
+        "Boshidagi nollar yo'qoladi (07081804 -> 7081804) va == solishtirish vaqti mos kelgan belgilar soniga bog'liq bo'lishi mumkin",
+        "int juda kichik tip, 6 xonali son sig'maydi",
+        "== Python'da satrlarni solishtira olmaydi",
+        "Muammo yo'q, faqat sekinroq ishlaydi"
+      ],
+      "answer": 0,
+      "why": "Kod satr sifatida, zfill bilan kerakli uzunlikda saqlanishi va sirlar kabi hmac.compare_digest bilan solishtirilishi kerak (59-darsdagi timing attack)."
     },
     {
       "q": "TOTP kodi nima uchun real vaqtdagi phishing'dan (reverse proxy) himoya qilmaydi, passkey esa qiladi?",
@@ -88,28 +110,6 @@
       ],
       "answer": 0,
       "why": "Yopiq kalit qurilmadan chiqmaydi, biometrika faqat qurilmada kalitni ochadi. Serverda faqat ochiq kalit bor va u sir emas."
-    },
-    {
-      "q": "Foydalanuvchining parolini bilgan hujumchi telefoniga ketma-ket 30 ta 'Kirishni tasdiqlaysizmi?' bildirishnomasini yuboryapti. Bu qanday hujum va OWASP qanday himoyani tavsiya qiladi?",
-      "options": [
-        "SIM swap; operatorda PIN o'rnatish",
-        "MFA fatigue (push bombing); number matching va push sonini cheklash",
-        "Credential stuffing; parolni almashtirish",
-        "Replay hujumi; TOTP oynasini kengaytirish"
-      ],
-      "answer": 1,
-      "why": "MFA fatigue foydalanuvchini charchatib, ko'r-ko'rona tasdiqlashga undaydi. Number matching tasdiqni ekrandagi raqamga bog'laydi, cheklov esa so'rovlar oqimini to'xtatadi."
-    },
-    {
-      "q": "TOTP tekshiruvini yozgan dasturchi kodni int ga aylantirib, str(code) ni foydalanuvchi kiritgani bilan == orqali solishtiradi. Qaysi ikki muammo bor?",
-      "options": [
-        "Boshidagi nollar yo'qoladi (07081804 -> 7081804) va == solishtirish vaqti mos kelgan belgilar soniga bog'liq bo'lishi mumkin",
-        "int juda kichik tip, 6 xonali son sig'maydi",
-        "== Python'da satrlarni solishtira olmaydi",
-        "Muammo yo'q, faqat sekinroq ishlaydi"
-      ],
-      "answer": 0,
-      "why": "Kod satr sifatida, zfill bilan kerakli uzunlikda saqlanishi va sirlar kabi hmac.compare_digest bilan solishtirilishi kerak (59-darsdagi timing attack)."
     }
   ]
 }

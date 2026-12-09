@@ -14,13 +14,23 @@
     },
     {
       "q": "djb2 bo'yicha bitta harfli \"a\" satrining hash'i qancha? ('a' = 97, h0 = 5381, h = h · 33 + c)",
-      "options": ["5478", "177 670", "177 573", "5381"],
+      "options": [
+        "5478",
+        "177 670",
+        "177 573",
+        "5381"
+      ],
       "answer": 1,
       "why": "5381 · 33 = 177 573, plyus 97 = 177 670."
     },
     {
       "q": "Separate chaining jadvalida 2000 element va 500 bucket bor, hash bir tekis. Mavjud kalitni topish uchun o'rtacha taxminan nechta taqqoslash kerak?",
-      "options": ["1", "4", "3", "2000"],
+      "options": [
+        "1",
+        "4",
+        "3",
+        "2000"
+      ],
       "answer": 2,
       "why": "α = 2000 / 500 = 4. Mavjud kalit uchun ≈ 1 + α/2 = 3 taqqoslash, mavjud bo'lmagani uchun ≈ α = 4."
     },
@@ -48,7 +58,12 @@
     },
     {
       "q": "Linear probing, m = 7, hash(x) = x mod 7. Bo'sh jadvalga 5, 12, 19 qo'shildi. 19 qaysi katakka tushadi?",
-      "options": ["5", "6", "1", "0"],
+      "options": [
+        "5",
+        "6",
+        "1",
+        "0"
+      ],
       "answer": 3,
       "why": "5 -> 5-katak. 12 mod 7 = 5 band, 6-katakka. 19 mod 7 = 5 band, 6 band, (6 + 1) mod 7 = 0 - bo'sh."
     },
@@ -64,23 +79,6 @@
       "why": "Qidiruv birinchi bo'sh katakda to'xtaydi. Shuning uchun o'chirilgan katak tombstone bilan belgilanadi yoki klaster qayta joylanadi."
     },
     {
-      "q": "26 bolali trie'da 1 000 000 so'z bor. 7 harfli so'zni qidirish nechta tugun o'tishini talab qiladi (eng ko'pi bilan)?",
-      "options": ["log₂ 1 000 000 ≈ 20", "26 · 7 = 182", "1 000 000", "7"],
-      "answer": 3,
-      "why": "Trie'da har harf uchun bitta qadam: O(k), k = 7. So'zlar soni n qidiruv narxiga ta'sir qilmaydi."
-    },
-    {
-      "q": "Trie tuguni `bool is_word; struct trie *children[26];`. x86-64 da `sizeof` qancha va nega?",
-      "options": [
-        "105: 1 + 26 · 4",
-        "209: 1 + 26 · 8",
-        "216: 1 bayt bool, 7 bayt padding (pointer 8 ga tekislanadi), 26 · 8 = 208",
-        "108: 4 + 26 · 4"
-      ],
-      "answer": 2,
-      "why": "x86-64 da pointer 8 bayt va 8 ga tekislanadi, shuning uchun bool'dan keyin 7 bayt padding. wasm32 da esa 1 + 3 + 104 = 108."
-    },
-    {
       "q": "Kalitlarni alifbo tartibida chiqarish va berilgan oraliqdagi kalitlarni topish tez-tez kerak. Qaysi tuzilma eng kam mos keladi?",
       "options": [
         "Hash table: kalitlar bucket'lar bo'ylab tartibsiz sochilgan",
@@ -90,6 +88,28 @@
       ],
       "answer": 0,
       "why": "Hash table tartibni saqlamaydi: tartibda chiqarish uchun hamma kalitni saralash kerak. BST (in-order), saralangan massiv va trie (alifbo pre-order) tartibni tabiiy beradi."
+    },
+    {
+      "q": "Tashqaridan kelgan kalitlar saqlanadigan hash table'ga hujumchi ataylab bitta bucket'ga tushadigan 100 000 kalit yubordi (separate chaining, takror tekshiruvi bilan). Qo'shishlarning jami narxi taxminan qancha va nima himoya qiladi?",
+      "options": [
+        "O(n): har qo'shish O(1) bo'lib qoladi; himoya kerak emas",
+        "O(n log n); himoya - bucket'lar sonini ikki baravar oshirish",
+        "O(n log n); himoya - hash natijasini 2 ga bo'lish",
+        "O(n²) ≈ n²/2 taqqoslash; himoya - tuzlangan (keyed) hash, masalan SipHash, chunki hujumchi seed'ni bilmaydi"
+      ],
+      "answer": 3,
+      "why": "Hamma kalit bitta zanjirda: 1 + 2 + ... + n = n(n + 1)/2 ≈ 5 · 10⁹. Resize zanjirni bo'lmaydi (hamma kalit baribir bir indeksga tushadi). Tasodifiy seed bilan hashlash bucket'ni oldindan aytib bo'lmaydigan qiladi: Python 3.4 dan SipHash ishlatadi."
+    },
+    {
+      "q": "Kalitlar 0, 8, 16, 24, ... va `hash(x) = x`. Qaysi bucket soni eng yomon taqsimot beradi?",
+      "options": [
+        "m = 7",
+        "m = 11",
+        "m = 8: hamma kalit 0-bucket'ga tushadi",
+        "m = 13"
+      ],
+      "answer": 2,
+      "why": "x mod 8 = 0 hamma 8 ga karrali kalit uchun, quyi 3 bit nol. Tub m (7, 11, 13) da qadam 8 bucket'lar bo'ylab aylanib yuradi va taqsimot deyarli bir tekis."
     }
   ]
 }

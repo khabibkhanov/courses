@@ -1,4 +1,4 @@
-# CS50 atamalari, darslar: 46, 48.
+# CS50 atamalari, darslar: 46, 47, 48.
 - term: full table scan
   aliases: []
   uz: "So'rovni bajarish uchun jadvalning barcha qatorlarini (barcha sahifalarini) ko'rib chiqish. EXPLAIN QUERY PLAN da SCAN deb ko'rinadi, narxi O(n)."
@@ -34,41 +34,61 @@
   uz: "Composite indeks faqat chapdagi ustundan boshlab uzluksiz ishlatilgan ustunlar uchun ishlaydi degan qoida: (a, b) indeksi a va a+b bo'yicha qidiruvga yordam beradi, faqat b ga emas."
   course: cs50
   lesson: 46
+- term: expression index
+  aliases: [ifoda bo'yicha indeks]
+  uz: "Ustunning o'zi emas, ifoda (masalan lower(email)) qiymatlari bo'yicha saralangan indeks. So'rovdagi ifoda indeksdagi bilan bir xil yozilsa, ustunga funksiya qo'llangan so'rov ham indeksdan foydalanadi."
+  course: cs50
+  lesson: 46
 - term: tranzaksiya
   aliases: [transaction, tranzaksiyalar]
   uz: "Bir nechta buyruqni yo hammasi, yo hech biri bajariladigan bitta birlikka birlashtirish: BEGIN bilan boshlanadi, COMMIT bilan saqlanadi, ROLLBACK bilan bekor qilinadi."
   course: cs50
-  lesson: 46
+  lesson: 47
 - term: ACID
   aliases: []
   uz: "Tranzaksiya kafolatlari: atomicity (bo'linmaslik), consistency (yaxlitlik), isolation (ajratilganlik), durability (chidamlilik)."
   course: cs50
-  lesson: 46
+  lesson: 47
+- term: savepoint
+  aliases: [SAVEPOINT]
+  uz: "Tranzaksiya ichidagi nomlangan belgi. ROLLBACK TO belgidan keyingi o'zgarishlarni bekor qiladi, tranzaksiyaning o'zi esa ochiq qoladi."
+  course: cs50
+  lesson: 47
+- term: rollback journal
+  aliases: [jurnal fayl]
+  uz: "SQLite ning sukut jurnal rejimi: sahifa o'zgarishidan oldin uning asl nusxasi alohida faylga yoziladi; jurnalning o'chirilishi commit nuqtasi, yiqilganda esa jurnal asl holatni tiklaydi."
+  course: cs50
+  lesson: 47
+- term: WAL
+  aliases: [write-ahead log]
+  uz: "SQLite ning jurnal rejimi: o'zgarishlar baza fayliga emas, alohida faylning oxiriga qo'shiladi, checkpoint ularni keyin bazaga ko'chiradi. O'quvchi va yozuvchi bir-birini to'smaydi, yozuvchi esa bitta."
+  course: cs50
+  lesson: 47
 - term: race condition
   aliases: [poyga holati]
   uz: "Natija bir vaqtda bajarilayotgan amallarning qaysi tartibda kelishiga bog'liq bo'lgan xato. Ko'pincha o'qish va yozish orasiga boshqa yozuv kirib qolganda yuzaga keladi."
   course: cs50
-  lesson: 46
+  lesson: 47
 - term: read-modify-write
   aliases: []
   uz: "Qiymatni o'qib, dasturda o'zgartirib, qaytadan yozish naqshi. Parallel so'rovlarda lost update ga olib keladi; yechim - atomik UPDATE yoki tranzaksiya."
   course: cs50
-  lesson: 46
+  lesson: 47
 - term: SQL injection
   aliases: []
   uz: "Foydalanuvchi kiritgan matn SQL so'rovi ichiga matn sifatida qo'shilib, kod sifatida tahlil qilinadigan zaiflik. Parametrlangan so'rov bilan to'liq yopiladi."
   course: cs50
-  lesson: 46
+  lesson: 48
 - term: parametrlangan so'rov
   aliases: [parameterized query, parametrlangan so'rovlar]
   uz: "Qiymatlar o'rnida placeholder turadigan va qiymatlar SQL matnidan alohida uzatiladigan so'rov: avval tahlil qilinadi, keyin qiymatlar faqat ma'lumot sifatida bog'lanadi."
   course: cs50
-  lesson: 46
+  lesson: 48
 - term: placeholder
   aliases: [placeholder'lar]
   uz: "SQL matnida qiymat o'rnini egallovchi belgi: sqlite3 da ? yoki :nom. Faqat qiymat o'rnida ishlaydi, jadval yoki ustun nomi uchun emas."
   course: cs50
-  lesson: 46
+  lesson: 48
 - term: DB-API
   aliases: [PEP 249]
   uz: "Python baza kutubxonalari uchun umumiy interfeys standarti (PEP 249): connect, cursor, execute, fetchone, fetchall, commit, rollback."

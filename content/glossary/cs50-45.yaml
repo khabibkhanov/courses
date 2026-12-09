@@ -1,4 +1,4 @@
-# CS50 atamalari, darslar: 53, 55.
+# CS50 atamalari, darslar: 53, 54, 55.
 - term: hoisting
   aliases: []
   uz: "JavaScript engine funksiyani bajarishdan oldin undagi e'lonlarni oldindan ro'yxatga olishi. var e'loni funksiya boshiga ko'tarilib undefined oladi, function declaration esa butunligicha."
@@ -38,12 +38,42 @@
   aliases: [bubbling]
   uz: "Hodisa avval u sodir bo'lgan elementda (target), keyin uning ota elementlarida document gacha navbatma-navbat qayta ishlanishi."
   course: cs50
-  lesson: 53
+  lesson: 54
 - term: event delegation
   aliases: []
   uz: "Ko'p bola elementlarga alohida listener o'rniga ularning otasiga bitta listener qo'yib, event.target orqali qaysi bola bosilganini aniqlash. Keyin qo'shilgan elementlar ham ishlaydi."
   course: cs50
+  lesson: 54
+- term: destructuring
+  aliases: []
+  uz: "Massiv yoki obyektdan qiymatlarni bir yozuvda alohida o'zgaruvchilarga ajratish: const [x, y] = pair, const { plate, km } = car. Default qiymat va ...rest ham beriladi."
+  course: cs50
   lesson: 53
+- term: spread
+  aliases: [spread operator]
+  uz: "Ifoda ichidagi ... yozuvi: massiv yoki obyektni yoyib yangisiga qo'yadi ([...a, ...b], { ...a }). Faqat birinchi daraja nusxalanadi, ya'ni shallow copy beradi."
+  course: cs50
+  lesson: 53
+- term: BigInt
+  aliases: []
+  uz: "Ixtiyoriy uzunlikdagi aniq butun son primitivi (42n, 2n ** 64n). number bilan aralashtirib bo'lmaydi, 2⁵³ dan katta ID'lar uchun ishlatiladi."
+  course: cs50
+  lesson: 53
+- term: call by sharing
+  aliases: []
+  uz: "Argument qiymat bo'yicha uzatiladi, lekin obyekt qiymati - havola. Funksiya havola orqali obyektni o'zgartira oladi, parametrni qayta o'zlashtirish esa chaqiruvchiga ta'sir qilmaydi."
+  course: cs50
+  lesson: 53
+- term: preventDefault
+  aliases: []
+  uz: "Event metodi: brauzerning standart harakatini (havolaga o'tish, formani yuborish) bekor qiladi. Hodisa cancelable bo'lsagina ishlaydi."
+  course: cs50
+  lesson: 54
+- term: constraint validation
+  aliases: []
+  uz: "Brauzerning forma tekshiruvi: required, pattern, min, max atributlari. checkValidity() va setCustomValidity() bilan boshqariladi, xato bo'lsa submit eventi chiqmaydi."
+  course: cs50
+  lesson: 54
 - term: event loop
   aliases: []
   uz: "Bitta thread'li JavaScript'da navbatdan task olib bajaradigan, har task'dan keyin microtask navbatini bo'shatib, sahifani chizishga imkon beradigan mexanizm."

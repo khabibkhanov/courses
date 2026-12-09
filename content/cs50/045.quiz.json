@@ -1,0 +1,115 @@
+{
+  "passScore": 0.8,
+  "questions": [
+    {
+      "q": "`loans(reader_id, book_id, taken_on, book_title, returned_on)`, kaliti `(reader_id, book_id, taken_on)`. Qaysi normal forma buzilgan?",
+      "options": [
+        "1NF: book_title atomar emas",
+        "3NF: returned_on taken_on ga bog'liq",
+        "2NF: book_title kalitning faqat bir qismi (book_id) ga bog'liq",
+        "Hech biri: jadvalda primary key bor"
+      ],
+      "answer": 2,
+      "why": "2NF talabi: kalit bo'lmagan ustun butun kalitga bog'liq bo'lsin. Kitob nomini bilish uchun book_id yetarli, shuning uchun u books jadvaliga ko'chiriladi."
+    },
+    {
+      "q": "`books(id, title, author_id, author_city)` jadvalida muallif ko'chganda uning 3 ta kitobidan faqat bittasining `author_city` si yangilandi. Bu qaysi muammo va uni qanday tuzatish kerak?",
+      "options": [
+        "Insert anomaliyasi, author_city ga UNIQUE qo'yish kerak",
+        "3NF buzilishidan kelib chiqqan update anomaliyasi, author_city ni authors jadvaliga ko'chirish kerak",
+        "1NF buzilishi, author_city ni ikki ustunga bo'lish kerak",
+        "Foreign key o'chiqligi, PRAGMA foreign_keys = ON kifoya"
+      ],
+      "answer": 1,
+      "why": "author_city id ga emas, author_id ga bog'liq (tranzitiv bog'liqlik). U bir necha qatorda takrorlangani uchun qisman yangilanish qarama-qarshi ma'lumot qoldirdi."
+    },
+    {
+      "q": "Kitoblar sahifasi har ochilganda `COUNT(*)` bilan olishlar sonini hisoblaydi va o'lchovlar bu so'rov tor joy ekanini ko'rsatdi. `books.loan_count` ustunini qo'shishning asosiy narxi nima?",
+      "options": [
+        "Har olish va o'chirishda loan_count ni ham yangilash kerak, aks holda u loans dagi haqiqiy son bilan mos kelmay qoladi",
+        "SQLite bitta jadvalda 5 tadan ortiq ustunga ruxsat bermaydi",
+        "JOIN'lar endi ishlamaydi",
+        "Hech qanday narx yo'q, denormalizatsiya doim foydali"
+      ],
+      "answer": 0,
+      "why": "Denormalizatsiya o'qishni tezlashtiradi, lekin bir fakt ikki joyda saqlanadi. Izchillikni ilova yoki trigger ta'minlashi kerak."
+    },
+    {
+      "q": "7 qatorli namunada `taken_on -> reader_id` bajarilmoqda (bir sanada faqat bitta kitobxon olgan). Bundan nima kelib chiqadi?",
+      "options": [
+        "taken_on determinant, shuning uchun reader_id ni boshqa jadvalga ko'chirish kerak",
+        "Bu FD albatta biznes qoida, chunki ma'lumotda qarama-qarshi misol yo'q",
+        "Ma'lumot FD ni faqat rad eta oladi: bu tasodif bo'lishi mumkin, FD ni biznes qoida belgilaydi",
+        "taken_on ni primary key qilish kerak"
+      ],
+      "answer": 2,
+      "why": "Namunada qarama-qarshi misol yo'qligi FD ning har doim bajarilishini isbotlamaydi. Ikki kitobxon bir kunda kitob olishi mumkin, shuning uchun bu bog'liqlik biznes qoida emas."
+    },
+    {
+      "q": "Kitobxon Sardorning yagona olish yozuvi `loans_flat` dan o'chirilganda, shu yozuvdagi kitob va uning muallifi haqidagi ma'lumot ham yo'qoldi. Bu qaysi anomaliya?",
+      "options": [
+        "Update anomaliyasi",
+        "Insert anomaliyasi",
+        "Bu anomaliya emas, kutilgan natija",
+        "Delete anomaliyasi"
+      ],
+      "answer": 3,
+      "why": "Delete anomaliyasi: bir faktni o'chirish boshqa mustaqil faktlarni (kitob, muallif) ham yo'qotadi, chunki ular olish yozuvi bilan bir qatorda saqlangan."
+    },
+    {
+      "q": "`study(student, course, teacher)` jadvalida `teacher -> course` va `(student, course) -> teacher` bajariladi, kalitlar `(student, course)` va `(student, teacher)`. Jadval haqida qaysi gap to'g'ri?",
+      "options": [
+        "1NF emas, chunki teacher takrorlanadi",
+        "3NF, lekin BCNF emas: teacher determinant, lekin kalit emas",
+        "BCNF, chunki barcha ustunlar kalitga kiradi",
+        "2NF emas, chunki kalit composite"
+      ],
+      "answer": 1,
+      "why": "Barcha ustunlar kalitga kiradi, shuning uchun 3NF. BCNF har determinant kalit bo'lishini talab qiladi, teacher esa kalit emas. Ajratishdan keyin (student, course) -> teacher ni jadval cheklovi tekshira olmay qoladi."
+    },
+    {
+      "q": "`loans_flat` ni 3NF jadvallarga ko'chirgandan keyin ma'lumot yo'qolmaganini eng ishonchli qanday tekshirish mumkin?",
+      "options": [
+        "Yangi jadvallardagi qatorlar sonini yig'ib, asl jadvaldagi bilan solishtirish",
+        "PRAGMA foreign_keys = ON qilish",
+        "Asl jadvalni o'chirib, so'rovlar ishlashiga qarash",
+        "JOIN bilan qayta yig'ilgan natijani asl jadval bilan EXCEPT yordamida ikki yo'nalishda solishtirish"
+      ],
+      "answer": 3,
+      "why": "Qatorlar sonining tengligi ikki xatoning bir-birini bekor qilishini ushlamaydi. Ikki yo'nalishli EXCEPT to'plamlar tengligini tekshiradi: ikkalasi ham 0 qaytarsa, ajratish ma'lumotni yo'qotmagan."
+    },
+    {
+      "q": "Sahifa kuniga 100 000 marta ochiladi, har safar 20 kitob uchun `COUNT` o'rtacha 50 ta indeks yozuvini ko'radi. Kuniga 5 000 yangi olish, bitta `UPDATE` taxminan 100 ta o'qishga teng. `loan_count` nusxasining foydasi narxidan taxminan necha marta katta?",
+      "options": [
+        "200 marta",
+        "2 marta",
+        "20 marta",
+        "2 000 marta"
+      ],
+      "answer": 0,
+      "why": "Foyda: 100 000 × 20 × 50 = 100 000 000 yozuv. Narx: 5 000 × 100 = 500 000. Nisbat 100 000 000 / 500 000 = 200."
+    },
+    {
+      "q": "\"The key, the whole key, and nothing but the key\" ifodasida \"the whole key\" qaysi normal formaga mos keladi?",
+      "options": [
+        "1NF",
+        "2NF",
+        "3NF",
+        "BCNF"
+      ],
+      "answer": 1,
+      "why": "\"The key\" - 1NF (kalit bor), \"the whole key\" - 2NF (ustun butun kalitga, uning bir qismiga emas), \"nothing but the key\" - 3NF (tranzitiv bog'liqlik yo'q)."
+    },
+    {
+      "q": "Kitobxonning telefonlari bitta katakda `'90-111, 93-555'` ko'rinishida saqlangan. `WHERE phones LIKE '%93-555%'` nega ishonchsiz va qanday tuzatiladi?",
+      "options": [
+        "LIKE faqat raqamlarda ishlamaydi, telefonni INTEGER qilish kerak",
+        "Bu 3NF buzilishi: telefon boshqa ustunga bog'liq",
+        "Faqat LIKE o'rniga GLOB yozish kifoya",
+        "Bu 1NF buzilishi: '93-5551' ham mos keladi. Har telefon alohida qatorda, UNIQUE bilan, alohida jadvalga ko'chiriladi"
+      ],
+      "answer": 3,
+      "why": "Katakdagi ro'yxat atomar emas (1NF buzilishi). Qidiruv qism satrga tayanadi va '93-5551' ni ham topadi. Alohida jadvalda `=` aniq qidiradi va UNIQUE takrorni to'xtatadi."
+    }
+  ]
+}

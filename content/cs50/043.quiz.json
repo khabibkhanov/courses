@@ -1,0 +1,115 @@
+{
+  "passScore": 0.8,
+  "questions": [
+    {
+      "q": "12 ta bahoning yig'indisi 51.9, jadvalda 16 qator (4 tasining bahosi NULL). `AVG(rating)` nimaga teng?",
+      "options": [
+        "3.24375",
+        "4.325",
+        "NULL, chunki ustunda NULL bor",
+        "51.9"
+      ],
+      "answer": 1,
+      "why": "AVG NULL qiymatlarni maxrajga ham, suratga ham qo'shmaydi: 51.9 / 12 = 4.325. 3.24375 esa SUM / COUNT(*) natijasi."
+    },
+    {
+      "q": "Qaysi so'rov xato beradi yoki niyatga mos ishlamaydi?",
+      "options": [
+        "SELECT genre, COUNT(*) FROM books GROUP BY genre HAVING COUNT(*) > 3",
+        "SELECT genre, COUNT(*) AS n FROM books GROUP BY genre ORDER BY n DESC",
+        "SELECT genre, COUNT(*) FROM books WHERE COUNT(*) > 3 GROUP BY genre",
+        "SELECT genre, COUNT(*) FROM books WHERE price > 100 GROUP BY genre"
+      ],
+      "answer": 2,
+      "why": "WHERE guruhlashdan oldin, har bir qator uchun ishlaydi, u paytda aggregat hali hisoblanmagan. Guruh sharti HAVING da yoziladi."
+    },
+    {
+      "q": "`books` jadvalida 16 qator, `rating` 4 qatorda NULL. `SELECT COUNT(*), COUNT(rating) FROM books` natijasi qaysi?",
+      "options": [
+        "16 va 12",
+        "12 va 12",
+        "16 va 16",
+        "12 va 16"
+      ],
+      "answer": 0,
+      "why": "COUNT(*) qatorlarni sanaydi (16), COUNT(rating) esa NULL bo'lmagan qiymatlarni (12). Ayirma, 16 - 12 = 4, bahosizlar soni."
+    },
+    {
+      "q": "`SELECT COUNT(*), SUM(price) FROM books WHERE year > 2100` (shartga hech qaysi qator tushmaydi) natijasi qaysi?",
+      "options": [
+        "0 va 0",
+        "NULL va NULL",
+        "Xato: bo'sh to'plamda aggregat yo'q",
+        "0 va NULL"
+      ],
+      "answer": 3,
+      "why": "Bo'sh to'plamda COUNT 0 qaytaradi, SUM, AVG, MAX esa NULL. Ilovada COALESCE(SUM(price), 0) yoki None tekshiruvi kerak."
+    },
+    {
+      "q": "`pages` ustunida 16 ta qiymat bor, 410 va 300 ikki martadan uchraydi, qolganlari noyob. `COUNT(DISTINCT pages)` nimaga teng?",
+      "options": [
+        "14",
+        "16",
+        "15",
+        "12"
+      ],
+      "answer": 0,
+      "why": "Ikkita takrorlangan qiymat ortiqcha: 16 - 2 = 14 ta turli qiymat."
+    },
+    {
+      "q": "Ikki so'rov: (A) `WHERE price > 100 GROUP BY genre` va (B) `GROUP BY genre HAVING MAX(price) > 100`. Ikkalasida ham `SELECT genre, COUNT(*)`. Texnik janrda 5 kitob, ulardan 4 tasi 100 dan qimmat. Texnik qatorida qanday sonlar chiqadi?",
+      "options": [
+        "A: 5, B: 4",
+        "A: 4, B: 4",
+        "A: 5, B: 5",
+        "A: 4, B: 5"
+      ],
+      "answer": 3,
+      "why": "A da WHERE arzon kitobni guruhlashdan oldin tashlaydi, 4 qoladi. B da hamma 5 kitob sanaladi, HAVING faqat guruhni tanlaydi."
+    },
+    {
+      "q": "`SELECT genre, MAX(price), title FROM books GROUP BY genre` SQLite'da texnik janr uchun qaysi `title` ni qaytaradi?",
+      "options": [
+        "Jadvalda birinchi uchraganini: Algoritmlar sirlari",
+        "Eng qimmat kitobniki: Raqamli dunyo (bitta MAX bo'lgani uchun SQLite shunday kafolatlaydi)",
+        "Alifbo bo'yicha birinchisini: Algoritmlar sirlari",
+        "Xato qaytaradi, chunki title guruhlanmagan"
+      ],
+      "answer": 1,
+      "why": "title - bare column. SQLite hujjatida bitta MIN() yoki MAX() bo'lsa, bare column o'sha qatordan olinishi aytilgan. Boshqa bazalarda bu so'rov xato."
+    },
+    {
+      "q": "`SELECT genre, COUNT(*) OVER (PARTITION BY genre) FROM books` (16 qator, 5 janr) nechta qator qaytaradi?",
+      "options": [
+        "5",
+        "1",
+        "10",
+        "16"
+      ],
+      "answer": 3,
+      "why": "Window function qatorlarni yig'maydi: har kirish qatori uchun bitta natija qatori chiqadi, yonida janr bo'yicha hisoblangan son. GROUP BY esa 5 qator berardi."
+    },
+    {
+      "q": "Nega `SELECT price * 2 AS d FROM books ORDER BY d` ishlaydi, `SELECT price * 2 AS d FROM books WHERE d > 100` esa standart SQL'da (masalan, PostgreSQL'da) xato?",
+      "options": [
+        "Alias faqat bitta harfli bo'lsa WHERE da ishlamaydi",
+        "WHERE da faqat indekslangan ustunlar ishlatiladi",
+        "Mantiqiy tartibda WHERE SELECT dan oldin, ORDER BY esa keyin bajariladi, alias SELECT qadamida paydo bo'ladi",
+        "ORDER BY so'rovning birinchi qadami"
+      ],
+      "answer": 2,
+      "why": "FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT. WHERE ishlayotganda alias hali yo'q. SQLite bu yerda yumshoq, lekin bunday kod ko'chirilmaydi."
+    },
+    {
+      "q": "`SELECT rating, COUNT(*) FROM books GROUP BY rating` nechta guruh (qator) qaytaradi? 12 ta baho hammasi turlicha, 4 qatorda NULL.",
+      "options": [
+        "12",
+        "13",
+        "16",
+        "4"
+      ],
+      "answer": 1,
+      "why": "12 ta turli baho 12 guruh beradi, GROUP BY da barcha NULL'lar bitta guruhga tushadi: 12 + 1 = 13."
+    }
+  ]
+}

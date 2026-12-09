@@ -1,0 +1,115 @@
+{
+  "passScore": 0.8,
+  "questions": [
+    {
+      "q": "Ikki so'rov bir vaqtda ishlaydi: ikkalasi `SELECT likes` bilan 10 ni o'qiydi, keyin har biri `UPDATE posts SET likes = ?` bilan o'qigan qiymatiga 1 qo'shib yozadi. Natija va hodisa nomi?",
+      "options": [
+        "12, xato yo'q",
+        "Baza ikkinchi UPDATE ni avtomatik rad etadi",
+        "11 - lost update: ikkinchi yozuv birinchisini ustidan yozdi",
+        "10 - ikkala yozuv ham bekor qilinadi"
+      ],
+      "answer": 2,
+      "why": "Read-modify-write: ikkala so'rov eskirgan 10 asosida hisoblaydi va 11 yozadi. Autocommit rejimida baza buni xato deb bilmaydi."
+    },
+    {
+      "q": "Yuqoridagi \"like\" muammosini eng sodda va to'g'ri tuzatish qaysi?",
+      "options": [
+        "Python'da time.sleep() bilan so'rovlar orasiga kechikish qo'shish",
+        "likes ustuniga indeks qo'yish",
+        "SELECT dan keyin qiymatni Python'da ikki marta tekshirish",
+        "UPDATE posts SET likes = likes + 1 WHERE id = ? - o'qish va yozishni bitta atomik buyruqqa birlashtirish"
+      ],
+      "answer": 3,
+      "why": "Hisob baza ichida bitta buyruqda bajariladi; SQLite bir vaqtda bitta yozuvchiga ruxsat bergani uchun ikkinchi UPDATE birinchisining natijasini ko'radi."
+    },
+    {
+      "q": "O'tkazma tranzaksiyasi: `BEGIN; UPDATE ... balance - 50 ...; UPDATE ... balance + 50 WHERE name = 'yo''q';` ikkinchi UPDATE hech qaysi qatorga ta'sir qilmadi va dastur `ROLLBACK` qildi. Bu ACID ning qaysi xossasini namoyish qiladi?",
+      "options": [
+        "Atomicity",
+        "Durability",
+        "Isolation",
+        "Faqat Consistency, chunki CHECK cheklovi ishladi"
+      ],
+      "answer": 0,
+      "why": "Atomicity: tranzaksiyadagi o'zgarishlar yo hammasi, yo hech biri. ROLLBACK birinchi UPDATE ni ham bekor qildi, pul yo'qolmadi."
+    },
+    {
+      "q": "`BEGIN; UPDATE accounts SET balance = balance - 10 WHERE name = 'A'; SAVEPOINT s; UPDATE accounts SET balance = balance + 999 WHERE name = 'B'; ROLLBACK TO s; COMMIT;` bajarildi. Natija?",
+      "options": [
+        "Ikkala UPDATE bekor qilinadi",
+        "A dan yechish saqlanadi, B ga qo'shish bekor bo'ladi",
+        "Ikkala UPDATE saqlanadi",
+        "Xato: ROLLBACK TO tranzaksiyani tugatadi, keyingi COMMIT ishlamaydi"
+      ],
+      "answer": 1,
+      "why": "ROLLBACK TO faqat savepoint dan keyingi o'zgarishlarni bekor qiladi; tranzaksiya va savepoint ochiq qoladi. A dan yechish tranzaksiyaning o'zi bilan COMMIT bo'ladi."
+    },
+    {
+      "q": "Ochiq tranzaksiya ichida birinchi `UPDATE` bajarildi, ikkinchisi `CHECK` cheklovini buzdi va `IntegrityError` berdi. Dastur xatoni ushlab, `COMMIT` chaqirdi. Nima saqlanadi?",
+      "options": [
+        "Hech narsa: xato butun tranzaksiyani avtomatik bekor qiladi",
+        "Hech narsa: COMMIT xatodan keyin ishlamaydi",
+        "Ikkala UPDATE ham saqlanadi",
+        "Birinchi UPDATE saqlanadi: cheklov buzilganda faqat o'sha buyruq bekor bo'ladi, tranzaksiya ochiq qoladi"
+      ],
+      "answer": 3,
+      "why": "Cheklov xatosi faqat buzgan buyruqni bekor qiladi. Tranzaksiyani yakunlash yoki bekor qilish - dasturning qarori, shuning uchun xatoda aniq ROLLBACK chaqirish kerak."
+    },
+    {
+      "q": "Rollback journal rejimida (journal_mode=DELETE) SQLite commit nuqtasi qachon deb hisoblanadi?",
+      "options": [
+        "Jurnal fayl o'chirilganda: o'zgarishlar bazada, asl nusxa esa endi kerak emas",
+        "Birinchi sahifa jurnalga yozilganda",
+        "Baza fayliga birinchi sahifa yozilganda",
+        "COMMIT buyrug'i parserdan o'tganda"
+      ],
+      "answer": 0,
+      "why": "Avval asl sahifalar jurnalga yoziladi va diskka tushadi, so'ng baza o'zgaradi. Jurnalning o'chirilishi commit nuqtasi: undan oldin o'chish tranzaksiyani qaytaradi (hot journal), undan keyin saqlanadi."
+    },
+    {
+      "q": "WAL rejimi (`PRAGMA journal_mode=WAL`) haqida qaysi gap to'g'ri?",
+      "options": [
+        "Bir vaqtda ko'p yozuvchiga ruxsat beradi",
+        "O'quvchilar va yozuvchi bir-birini to'smaydi, lekin yozuvchi baribir bitta",
+        "Tarmoq fayl tizimida eng yaxshi ishlaydi",
+        "Faqat ulanish ochiq turgan paytda amal qiladi va yopilgach o'chadi"
+      ],
+      "answer": 1,
+      "why": "WAL da o'zgarishlar -wal faylga qo'shiladi, o'quvchi o'z paytidagi holatni ko'radi. Yozuvchi bitta, rejim bazada saqlanadi, tarmoq fayl tizimida esa ishlamaydi."
+    },
+    {
+      "q": "Ikki so'rov o'qib, keyin yozadigan tranzaksiya bajaradi (read-modify-write). Nega `BEGIN IMMEDIATE` oddiy `BEGIN` dan yaxshi?",
+      "options": [
+        "U avtomatik qayta urinadi",
+        "U tranzaksiyani tezroq COMMIT qiladi",
+        "U boshidanoq yozish blokini oladi: ikkinchi yozuvchi o'qishdan oldin kutadi va eskirgan qiymat asosida hisoblamaydi",
+        "U jurnalni o'chiradi"
+      ],
+      "answer": 2,
+      "why": "Oddiy BEGIN (DEFERRED) birinchi o'qishgacha blok olmaydi, shuning uchun ikkala so'rov eskirgan qiymatni o'qishi mumkin. IMMEDIATE yozuv blokini darhol oladi."
+    },
+    {
+      "q": "Ochiq tranzaksiya ichida yana `BEGIN` yozildi. SQLite nima qiladi?",
+      "options": [
+        "Xato beradi: cannot start a transaction within a transaction",
+        "Ichki tranzaksiya ochadi",
+        "Avvalgisini COMMIT qilib, yangisini boshlaydi",
+        "Avvalgisini ROLLBACK qilib, yangisini boshlaydi"
+      ],
+      "answer": 0,
+      "why": "Tranzaksiyalar ichma-ich bo'lmaydi. Qisman bekor qilish kerak bo'lsa, SAVEPOINT va ROLLBACK TO ishlatiladi."
+    },
+    {
+      "q": "Do'konda `stock = 1`. Kod: `UPDATE products SET stock = stock - 1 WHERE id = ? AND stock > 0`, keyin `cursor.rowcount`. Ikkinchi xaridor uchun `rowcount` nechta?",
+      "options": [
+        "1: UPDATE har doim bitta qatorga ta'sir qiladi",
+        "Xato: stock manfiy bo'ladi",
+        "0: shart endi bajarilmaydi, demak mahsulot tugagan",
+        "2"
+      ],
+      "answer": 2,
+      "why": "Birinchi UPDATE stock ni 0 qiladi, ikkinchisida stock > 0 yolg'on, hech qaysi qator o'zgarmaydi: rowcount = 0 - 'sotib bo'lmadi'."
+    }
+  ]
+}

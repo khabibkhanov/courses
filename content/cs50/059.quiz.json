@@ -2,50 +2,6 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Baza sizib chiqdi. Parollar SHA-256 bilan, har foydalanuvchiga alohida 16 baytli salt bilan saqlangan. Hujumchi uchun nima o'zgardi (salt'siz SHA-256 bilan solishtirganda)?",
-      "options": [
-        "Hech narsa: salt hash ichida ochiq turibdi, demak foydasi yo'q",
-        "Parollarni endi umuman tiklab bo'lmaydi",
-        "Rainbow table yaroqsiz va har foydalanuvchini alohida buzish kerak, lekin bitta foydalanuvchiga lug'at hujumi hali ham arzon, chunki SHA-256 tez",
-        "Hujumchi faqat salt'ni bilsa, parolni darhol oladi"
-      ],
-      "answer": 2,
-      "why": "Salt oldindan hisoblangan jadvallarni va bir xil parollarni ko'rishni yopadi, lekin taxmin narxini oshirmaydi. Narxni sekin funksiya (Argon2id, scrypt, bcrypt) oshiradi."
-    },
-    {
-      "q": "Bitta yadro sekundiga 2 million SHA-256 hisoblaydi. 10 million mashhur paroldan iborat ro'yxatni bitta salt'li hashga qarshi sinash qancha vaqt oladi? bcrypt (bitta hisob 0,3 s) bilan-chi?",
-      "options": [
-        "5 s va taxminan 35 kun",
-        "5 daqiqa va taxminan 3 kun",
-        "0,5 s va taxminan 1 soat",
-        "Ikkalasi ham bir xil, chunki salt bor"
-      ],
-      "answer": 0,
-      "why": "10^7 / (2 x 10^6) = 5 s. bcrypt bilan 10^7 x 0,3 s = 3 x 10^6 s, ya'ni 3 000 000 / 86 400 = taxminan 35 kun."
-    },
-    {
-      "q": "OWASP Password Storage Cheat Sheet bo'yicha yangi tizim uchun birinchi tavsiya qaysi?",
-      "options": [
-        "bcrypt, cost 10",
-        "PBKDF2-HMAC-SHA256, 600 000 iteratsiya",
-        "SHA-512, salt bilan",
-        "Argon2id, kamida 19 MiB xotira, t=2, p=1"
-      ],
-      "answer": 3,
-      "why": "Argon2id - birinchi tanlov; scrypt - u yo'q bo'lsa; bcrypt - faqat eski tizimlar; PBKDF2 - FIPS-140 talab qilinganda. Oddiy SHA oilasi parol uchun yaroqsiz."
-    },
-    {
-      "q": "`generate_password_hash(\"x\")` natijasi `scrypt:32768:8:1$...$...` bilan boshlanadi. Bir yildan keyin sukutni `scrypt:131072:8:1` ga oshirdingiz. Eski foydalanuvchilar bilan nima bo'ladi?",
-      "options": [
-        "Eski hashlar endi tekshirilmaydi, hamma parolni qayta o'rnatishi kerak",
-        "Eski hashlar o'z parametrlari bilan tekshirilaveradi, chunki parametrlar hash satrining ichida; kirish paytida ularni yangi parametrlar bilan qayta hashlash mumkin",
-        "`check_password_hash` eski hashlarni avtomatik yangilaydi va bazaga yozadi",
-        "Eski hashlar yangi parametrlar bilan tekshiriladi va hamma kirish muvaffaqiyatsiz bo'ladi"
-      ],
-      "answer": 1,
-      "why": "Format o'zini tavsiflaydi: `method$salt$hash`. Tekshiruv parametrlarni satrdan oladi. Qayta hashlashni ilova o'zi qiladi - to'g'ri parol aynan kirish paytida qo'lida bo'ladi."
-    },
-    {
       "q": "Shablonda `<p>{{ comment }}</p>` yozilgan va izoh `<script>steal()</script>`. Flask `render_template(\"post.html\", ...)` bilan sahifa qaytaradi. Brauzerda nima bo'ladi?",
       "options": [
         "Skript bajariladi, chunki u bazada saqlangan",
@@ -57,6 +13,17 @@
       "why": "Flask `.html` shablonlar uchun avtomatik escaping'ni yoqadi. Himoya saqlashda emas, chiqarishda ishlaydi; `{{ comment|safe }}` yozilganda esa skript bajarilardi."
     },
     {
+      "q": "Shablonda `<script>var name = {{ n|tojson }};</script>` yozilgan, `n` esa `</script><script>steal()</script>`. Nima uchun `tojson` bu holatda xavfsiz?",
+      "options": [
+        "`tojson` matnni shifrlaydi va brauzer uni o'qiy olmaydi",
+        "U qiymatni JSON satriga aylantiradi va `<`, `>` kabi belgilarni `\\u003c`, `\\u003e` ko'rinishida yozadi, shuning uchun `</script>` skriptni yopa olmaydi",
+        "U `<script>` ichidagi barcha matnni o'chirib tashlaydi",
+        "U faqat `|safe` filtri bilan birga ishlaydi"
+      ],
+      "answer": 1,
+      "why": "`tojson` qiymatni JavaScript uchun to'g'ri satrga aylantiradi: qo'shtirnoq `\\\"` bo'ladi, `<` va `>` esa `\\u003c`, `\\u003e`. HTML tahlilchisi `</script>` ni ko'rmaydi. Oddiy `{{ n }}` esa HTML uchun mo'ljallangan va `<script>` ichida noto'g'ri vosita."
+    },
+    {
       "q": "Qaysi Jinja kodi escaping bo'lsa ham XSS'ga ochiq qoladi?",
       "options": [
         "`<input value=\"{{ name }}\">`",
@@ -66,6 +33,17 @@
       ],
       "answer": 2,
       "why": "`x onfocus=steal() autofocus` da escape qilinadigan belgi yo'q, lekin qo'shtirnoq bo'lmagani uchun bo'shliq atributni yopadi va yangi hodisa atributlari paydo bo'ladi. Atributni doim qo'shtirnoqqa oling."
+    },
+    {
+      "q": "`<a href=\"{{ url }}\">` da foydalanuvchi `url = \"javascript:steal()\"` kiritdi. Jinja avtomatik escaping bu hujumni to'xtatadimi?",
+      "options": [
+        "Ha, `:` belgisi `&#58;` ga almashtiriladi",
+        "Ha, Jinja `javascript:` so'zini o'chiradi",
+        "Yo'q, lekin `SameSite=Lax` cookie hujumni to'xtatadi",
+        "Yo'q: qiymatda escape qilinadigan belgi yo'q. Manzilni allowlist bilan tekshirish (faqat `http://` va `https://`) va CSP kerak"
+      ],
+      "answer": 3,
+      "why": "Flask hujjati ham shuni aytadi: `javascript:` URI da maxsus HTML belgilari yo'q, shuning uchun escaping uni o'zgartirmaydi, bosilganda kod ishlaydi. Himoya - sxema allowlist'i va CSP. SameSite cookie'ga oid, XSS'ga emas."
     },
     {
       "q": "JavaScript'da `div.innerHTML = '<img src=x onerror=\"...\">'` va `div.textContent = '<img src=x onerror=\"...\">'` farqi nima?",
@@ -99,6 +77,28 @@
       ],
       "answer": 2,
       "why": "Token session'da saqlanadi va formaga yashirin maydon sifatida qo'yiladi. Soxta so'rovda cookie bor, token yo'q yoki noto'g'ri - server 403 qaytaradi. XSS bo'lsa esa hujumchi tokenni o'qiy oladi, shuning uchun ikkala himoya birga kerak."
+    },
+    {
+      "q": "Saytning barcha formalarida CSRF token bor, lekin izohlarda stored XSS ham bor. Hujumchi nima qila oladi?",
+      "options": [
+        "Hech narsa: token boshqa saytdan kelgan so'rovlarni to'xtatadi",
+        "Izohdagi skript sahifa ichida ishlaydi, tokenni sahifadan o'qib, foydalanuvchi nomidan to'g'ri tokenli so'rov yuboradi: CSRF himoyasi aylanib o'tiladi",
+        "Faqat cookie o'g'irlay oladi, so'rov yubora olmaydi",
+        "Faqat GET so'rovlar yubora oladi"
+      ],
+      "answer": 1,
+      "why": "XSS kodi sizning origin'ingizda ishlaydi, shuning uchun u sahifa va tokenni o'qiy oladi va same-origin so'rov yuboradi. Shu sababli XSS'ni yopmay CSRF tokeni yetarli emas, ikkala himoya kerak."
+    },
+    {
+      "q": "CSRF tokenini nima uchun `==` o'rniga `secrets.compare_digest` bilan solishtirish tavsiya etiladi?",
+      "options": [
+        "`==` Python'da satrlarni solishtira olmaydi",
+        "`compare_digest` tokenni har safar yangilaydi",
+        "`==` katta va kichik harflarni farqlamaydi",
+        "`==` birinchi farqli belgida to'xtaydi, shuning uchun javob vaqti mos kelgan belgilar soniga bog'liq va bu ma'lumot sizdirishi mumkin (timing attack); `compare_digest` vaqti faqat uzunlikka bog'liq"
+      ],
+      "answer": 3,
+      "why": "Oddiy solishtirish erta to'xtaydi va vaqt farqi tokenni belgima-belgi taxmin qilishga yordam berishi mumkin. `compare_digest` har doim bir xil ish qiladi. Sirlar, imzolar va tokenlar uchun doim shuni ishlating."
     },
     {
       "q": "OWASP Top 10:2025 da XSS (CWE-79) va SQL injection (CWE-89) qaysi toifada, CSRF (CWE-352) qaysisida?",

@@ -1,0 +1,100 @@
+{
+  "passScore": 0.8,
+  "questions": [
+    {
+      "q": "Yo'nalmagan grafda 9 ta vertex va 9 ta qirra bor. Adjacency list'da jami nechta ro'yxat tuguni bo'ladi?",
+      "options": ["9", "18", "81", "27"],
+      "answer": 1,
+      "why": "Yo'nalmagan qirra ikki marta saqlanadi (a ning ro'yxatida b, b ning ro'yxatida a), shuning uchun tugunlar soni 2E = 18."
+    },
+    {
+      "q": "V = 10^6 vertex'li siyrak grafni adjacency matrix'da har katak 1 bayt bilan saqlash taxminan qancha xotira oladi?",
+      "options": ["Taxminan 1 MB", "Taxminan 1 GB", "Taxminan 100 MB", "Taxminan 1 TB"],
+      "answer": 3,
+      "why": "Matritsa V^2 = 10^12 katak oladi, 1 bayt bilan bu 10^12 bayt = 1 TB. Qirralar kam bo'lsa ham xotira o'zgarmaydi."
+    },
+    {
+      "q": "Qaysi vaziyatda adjacency matrix adjacency list'dan ma'qulroq?",
+      "options": [
+        "Vertex'lar soni kam yoki graf zich va 'a va b qo'shnimi?' tekshiruvi tez-tez so'raladi",
+        "Graf siyrak va vertex'lar million bilan sanaladi",
+        "Faqat BFS va DFS ishlatiladi",
+        "Graf yo'nalmagan bo'lsa"
+      ],
+      "answer": 0,
+      "why": "Matritsa qirra mavjudligini O(1) da beradi va zich grafda xotira jihatidan ham qimmat emas. Siyrak katta grafda V^2 xotira o'zini oqlamaydi."
+    },
+    {
+      "q": "BFS vaznsiz grafda a dan b gacha eng qisqa yo'lni nega topadi?",
+      "options": [
+        "Chunki u har doim eng kam qo'shnisi bor vertex'ni tanlaydi",
+        "Chunki rekursiya eng qisqa yo'lni birinchi sinaydi",
+        "Chunki queue FIFO: masofa d dagi hamma vertex'lar masofa d + 1 dagilardan oldin ko'riladi",
+        "Chunki u vertex'larni raqami bo'yicha tartiblaydi"
+      ],
+      "answer": 2,
+      "why": "FIFO tartib vertex'larni masofa o'sishi bilan chiqaradi, shuning uchun vertex birinchi marta topilganda unga eng kam qadam bilan kelingan bo'ladi."
+    },
+    {
+      "q": "BFS ning vaqt murakkabligi qanday: matritsa bilan va ro'yxat bilan?",
+      "options": [
+        "Ikkalasida O(V + E)",
+        "Matritsa bilan O(V^2), ro'yxat bilan O(V + E)",
+        "Matritsa bilan O(V + E), ro'yxat bilan O(V^2)",
+        "Ikkalasida O(V^2)"
+      ],
+      "answer": 1,
+      "why": "Matritsada har vertex uchun butun qator (V katak) ko'riladi: V^2. Ro'yxatda har qirra bir necha marta emas, doimiy marta ko'riladi: V + E."
+    },
+    {
+      "q": "Yo'nalgan grafda DFS davomida v dan holati 'hozir DFS yo'lida' bo'lgan u vertex'iga qirra topildi. Bu nimani bildiradi?",
+      "options": [
+        "Graf bog'lanmagan",
+        "Grafda sikl bor",
+        "u ga boshqa tarmoqdan allaqachon kelingan, hech narsa yo'q",
+        "BFS ga o'tish kerak"
+      ],
+      "answer": 1,
+      "why": "u dan v ga yo'l bor (biz shu yo'l bilan keldik), v dan u ga qirra esa uni yopadi: bu sikl. Tugagan (holat 2) vertex'ga qirra esa sikl bermaydi."
+    },
+    {
+      "q": "Bog'liqliklar: A -> B, A -> C, B -> D, C -> D. Qaysi qator to'g'ri topological tartib?",
+      "options": ["B, A, C, D", "A, D, B, C", "D, B, C, A", "A, C, B, D"],
+      "answer": 3,
+      "why": "Har strelkada boshi oldin kelishi kerak: A oldin B va C dan, ikkalasi D dan oldin. 'A, C, B, D' hammasini qanoatlantiradi; boshqa variantlarda D yoki B A dan, D esa B/C dan oldin keladi."
+    },
+    {
+      "q": "Yo'llar xaritasida A dan B gacha bitta qirra (vazn 10) va A -> C -> D -> B (vaznlar 2, 2, 2) bor. BFS va Dijkstra qaysi yo'lni beradi?",
+      "options": [
+        "Ikkalasi ham to'g'ridan-to'g'ri qirrani (10)",
+        "Ikkalasi ham A -> C -> D -> B ni (6)",
+        "BFS A -> C -> D -> B ni, Dijkstra to'g'ridan-to'g'ri qirrani",
+        "BFS to'g'ridan-to'g'ri qirrani (1 qadam), Dijkstra A -> C -> D -> B ni (narx 6)"
+      ],
+      "answer": 3,
+      "why": "BFS qadamlar soniga qaraydi (1 < 3), Dijkstra yig'indi vaznga (6 < 10)."
+    },
+    {
+      "q": "Dijkstra algoritmi BFS dagi queue o'rniga nimani ishlatadi va nima uchun?",
+      "options": [
+        "Stack, chunki chuqurga ketish kerak",
+        "Priority queue (heap), chunki har safar hozircha eng kichik masofali vertex'ni tez olish kerak",
+        "Massiv, chunki vertex'lar tartiblangan",
+        "Hash table, chunki masofalar kalit"
+      ],
+      "answer": 1,
+      "why": "Algoritm yopilmagan vertex'lar ichidan eng kichik d ni tanlaydi. Binary heap buni O(log V) da beradi, jami O((V + E) log V)."
+    },
+    {
+      "q": "10 ta vertex'li, 3 ta bog'langan komponentdan iborat graf berilgan. Bitta dfs(0) chaqiruvi va komponentlarni sanash uchun odatiy sikl haqida qaysi gap to'g'ri?",
+      "options": [
+        "dfs(0) hamma vertex'ni ko'radi, sikl kerak emas",
+        "Komponentlarni sanash uchun matritsa shart",
+        "Sikl har ko'rilmagan vertex'dan yangi DFS boshlaydi; boshlanishlar soni 3 bo'ladi",
+        "DFS bog'lanmagan grafda ishlamaydi"
+      ],
+      "answer": 2,
+      "why": "dfs(0) faqat 0 ning komponentini ko'radi. Har ko'rilmagan vertex yangi komponentni bildiradi, shuning uchun boshlanishlar soni komponentlar soniga teng (3)."
+    }
+  ]
+}

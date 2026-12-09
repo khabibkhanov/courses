@@ -47,7 +47,12 @@
     },
     {
       "q": "1000 qatorli CSV `with conn: conn.executemany(sql, rows)` bilan yozilmoqda. 700-qator CHECK cheklovini buzadi. Jadvalda nechta yangi qator qoladi?",
-      "options": ["699", "999", "0", "700"],
+      "options": [
+        "699",
+        "999",
+        "0",
+        "700"
+      ],
       "answer": 2,
       "why": "IntegrityError executemany ni to'xtatadi, with conn esa butun tranzaksiyani rollback qiladi: oldingi 699 qator ham bekor bo'ladi."
     },
@@ -63,15 +68,15 @@
       "why": "N+1: 1 + 100 = 101 so'rov, har biri 1 ms. Indeks har bir so'rovni tezlashtiradi, lekin so'rovlar sonini kamaytirmaydi; JOIN ularni 1 taga tushiradi."
     },
     {
-      "q": "`conn.execute(\"PRAGMA foreign_keys = ON\")` yozilmagan. `students.class_id REFERENCES classes(id)` bo'lsa ham mavjud bo'lmagan class_id = 7 bilan INSERT bajarildi. Natija?",
+      "q": "Kod: `f\"SELECT id FROM users WHERE username = '{u}' AND password = '{p}'\"`. Hujumchi p = `' OR '1'='1` kiritdi. Nima bo'ladi?",
       "options": [
-        "IntegrityError: FOREIGN KEY constraint failed",
-        "OperationalError: no such row",
-        "SQLite avtomatik 7-sinfni yaratadi",
-        "Qator jim saqlanadi: SQLite foreign key'larni sukut bo'yicha tekshirmaydi"
+        "Sintaksis xatosi, so'rov bajarilmaydi",
+        "Shart `... AND password = '' OR '1'='1'` ga aylanadi va har bir qator uchun rost bo'ladi: barcha foydalanuvchilar qaytadi",
+        "Hech kim topilmaydi, chunki bunday parol yo'q",
+        "Faqat parolsiz foydalanuvchilar qaytadi"
       ],
-      "answer": 3,
-      "why": "SQLite da foreign key tekshiruvi orqaga moslik uchun sukut bo'yicha o'chiq va har bir ulanishda PRAGMA bilan yoqiladi."
+      "answer": 1,
+      "why": "Birinchi qo'shtirnoq satrni yopadi va OR SQL kodi sifatida tahlil qilinadi. AND OR dan oldin bajarilgani uchun '1'='1' butun shartni rost qiladi."
     },
     {
       "q": "Import kodi `except Exception: pass` bilan barcha xatolarni yutadi. Nima uchun bu yomon?",
@@ -96,15 +101,15 @@
       "why": "Bitta ? bitta qiymatni bog'laydi. To'g'ri yo'l - kerakli sondagi ? ni yasash (SQL ga faqat ? belgilari qo'shiladi) va qiymatlarni parametr sifatida berish."
     },
     {
-      "q": "CLI dasturi `main(argv)` funksiyasi va alohida `add_note`, `list_notes` funksiyalariga ajratilgan, terminalda `main(sys.argv[1:])` chaqiriladi. Bu tuzilmaning asosiy foydasi nima?",
+      "q": "Nega parametrlangan so'rov (`WHERE username = ?`) SQL injection ni to'liq yopadi?",
       "options": [
-        "argparse faqat shu tuzilma bilan ishlaydi",
-        "Dastur tezroq ishlaydi",
-        "sys.argv dagi parollar yashiriladi",
-        "main ga istalgan argumentlar ro'yxatini berish mumkin: dastur testda va buyruq qatori yo'q muhitda (brauzer) ham sinovdan o'tadi"
+        "sqlite3 moduli qiymatdagi barcha qo'shtirnoqlarni o'chirib tashlaydi",
+        "Placeholder faqat raqamli qiymatlarni qabul qiladi",
+        "SQL matni qiymatlardan oldin tahlil qilinadi; qiymat keyin bog'lanadi va hech qachon kod sifatida o'qilmaydi",
+        "Baza foydalanuvchi matnini shifrlab saqlaydi"
       ],
-      "answer": 3,
-      "why": "Argumentlar manbai (sys.argv) mantiqdan ajratilgan: testlar va brauzer main([...]) ni to'g'ridan-to'g'ri chaqiradi, funksiyalarni esa alohida tekshirish mumkin."
+      "answer": 2,
+      "why": "Prepared statement: avval so'rov tuzilmasi aniqlanadi, keyin qiymat faqat ma'lumot sifatida bog'lanadi. Tozalash kerak emas, chunki kod va ma'lumot aralashmaydi."
     }
   ]
 }
