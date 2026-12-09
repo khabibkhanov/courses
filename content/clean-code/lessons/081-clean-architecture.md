@@ -202,7 +202,7 @@ Shundan muhim amaliy xulosa chiqadi: yaxshi arxitektura detallar haqidagi qarorl
 
 ### Chegarani kesib o'tish
 
-Darhol savol tug'iladi: agar use case presenter'ga natija yuborishi kerak bo'lsa, lekin presenter tashqi doirada bo'lsa, qanday qilib use case uni bilmasdan chaqiradi? Post buni **Dependency Inversion** (57-dars) bilan hal qiladi. Use case o'z doirasida interfeys (output port) e'lon qiladi, tashqi doiradagi presenter uni implement qiladi. Runtime'da **control flow** tashqariga boradi (use case -> presenter), lekin **source code dependency** ichkariga qaraydi (presenter -> use case'dagi interfeys). Bu ikki yo'nalishni farqlash Clean Architecture'ni tushunishning kaliti.
+Darhol savol tug'iladi: agar use case presenter'ga natija yuborishi kerak bo'lsa, lekin presenter tashqi doirada bo'lsa, qanday qilib use case uni bilmasdan chaqiradi? Post buni **Dependency Inversion** (56-dars) bilan hal qiladi. Use case o'z doirasida interfeys (output port) e'lon qiladi, tashqi doiradagi presenter uni implement qiladi. Runtime'da **control flow** tashqariga boradi (use case -> presenter), lekin **source code dependency** ichkariga qaraydi (presenter -> use case'dagi interfeys). Bu ikki yo'nalishni farqlash Clean Architecture'ni tushunishning kaliti.
 
 Xuddi shu usul baza bilan ishlashga ham qo'llanadi: use case `FleetGateway` interfeysini o'zi uchun e'lon qiladi, Prisma adapteri esa uni implement qiladi. Interfeysga **egalik** muhim: u foydalanuvchi (use case) tomonida turadi, implementatsiya tomonida emas.
 
@@ -216,7 +216,7 @@ Kimdir barcha konkret klasslarni yaratib, ularni bir-biriga ulashi kerak. Kitobd
 
 ### Humble Object
 
-Test qilish qiyin bo'lgan narsalar (UI, baza drayveri) chegarada qoladi. Kitobdagi Humble Object pattern ularni ikkiga bo'ladi: test qilish qiyin, lekin deyarli mantiqsiz "kamtar" qism va mantiq to'plangan, oson test qilinadigan qism. Presenter ma'lumotni formatlaydi (test qilinadi), view esa uni shunchaki chiqaradi. Bu g'oya Gary Bernhardt'ning functional core, imperative shell yondashuviga yaqin (67-dars).
+Test qilish qiyin bo'lgan narsalar (UI, baza drayveri) chegarada qoladi. Kitobdagi Humble Object pattern ularni ikkiga bo'ladi: test qilish qiyin, lekin deyarli mantiqsiz "kamtar" qism va mantiq to'plangan, oson test qilinadigan qism. Presenter ma'lumotni formatlaydi (test qilinadi), view esa uni shunchaki chiqaradi. Bu g'oya Gary Bernhardt'ning functional core, imperative shell yondashuviga yaqin (66-dars).
 
 ## Misol: ORM'ga yopishgan use case va uni ajratish
 
@@ -359,10 +359,10 @@ Ortiqcha arxitekturaning narxi 90-darsda batafsil.
 
 ## Stack'da: NestJS va TypeScript
 
-- **Papka chegaralari.** `orders/domain` (yoki `core`) papkasidagi fayllar `@nestjs/*`, `@prisma/client`, `express` import qilmasligi kerak. Buni code review'ga qoldirmang: dependency-cruiser yoki ESLint `no-restricted-imports` qoidasi bilan avtomatlashtiring (85, 97-darslar).
+- **Papka chegaralari.** `orders/domain` (yoki `core`) papkasidagi fayllar `@nestjs/*`, `@prisma/client`, `express` import qilmasligi kerak. Buni code review'ga qoldirmang: dependency-cruiser yoki ESLint `no-restricted-imports` qoidasi bilan avtomatlashtiring (85, 35-darslar).
 - **Port'ni token bilan ulash.** TypeScript interfeyslari runtime'da yo'qoladi, shuning uchun NestJS'da port uchun token kerak: `{ provide: ORDER_STORE, useClass: PrismaOrderStore }` va konstruktorda `@Inject(ORDER_STORE)`. Yoki port'ni `abstract class` qilib, uni token sifatida ishlatish mumkin.
 - **Use case'ni provider qilib ro'yxatdan o'tkazish.** Domen klassi dekoratorsiz bo'lsa, `useFactory: (store: OrderStore) => new CancelOrder(store)` va `inject: [ORDER_STORE]` bilan ulanadi. Bu "Main" ishini modul konfiguratsiyasiga yig'adi.
-- **Xato tarjimasi bitta joyda.** Use case natijasini HTTP'ga aylantirish controller'da yoki exception filter'da (48-dars), domen ichida emas.
+- **Xato tarjimasi bitta joyda.** Use case natijasini HTTP'ga aylantirish controller'da yoki exception filter'da (46-dars), domen ichida emas.
 
 ## Xulosa
 

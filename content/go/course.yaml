@@ -1,6 +1,6 @@
 slug: go
 title: Go (advanced)
-subtitle: Go tili, runtime va production servislar - 100 darslik to'liq kurs
+subtitle: Go tili, runtime va production servislar - 103 darslik to'liq kurs
 description: >-
   Go'ni spetsifikatsiya darajasidan production'gacha o'rgatuvchi chuqur kurs: til semantikasi,
   slice/map/interface ichki tuzilishi, generics va iterator'lar, concurrency va xotira modeli,
@@ -62,100 +62,103 @@ modules:
       - { n: 29, slug: slices-maps-cmp, title: "slices, maps va cmp paketlari chuqur", sources: [pkg-slices, pkg-maps, pkg-cmp] }
       - { n: 30, slug: reflect-chuqur, title: "reflect: qonunlari, narxi va xavfsiz ishlatish", sources: [blog-laws-reflection, pkg-reflect, go126] }
   - n: 4
-    title: Xatolar, resurslar va API dizayni
-    goal: "Error'lar, context, resurslar, API va modul dizayni, hujjat va statik tahlil"
+    title: Xatolar, resurslar, API dizayni va testlar
+    goal: "Error'lar, resurslar, API va modul dizayni, hujjat va statik tahlil, testing paketi asoslari"
     lessons:
       - { n: 31, slug: error-qiymatlari, title: "Error qiymatlari: wrapping, Is/As/Join va errors.AsType", sources: [pkg-errors, blog-errors-go113, go126] }
       - { n: 32, slug: error-dizayni, title: "Error dizayni: sentinel, typed va opaque error'lar", sources: [blog-error-handling, 100go, code-review-comments] }
       - { n: 33, slug: panic-recover, title: "panic va recover: qachon va qayerda", sources: [blog-defer-panic, go-spec, 100go] }
-      - { n: 34, slug: context-chuqur, title: "context: bekor qilish, deadline, cause va value qoidalari", sources: [pkg-context, blog-context, 100go] }
-      - { n: 35, slug: resurslar-close, title: "Resurslarni boshqarish: Close, defer, leak va os.Root", sources: [blog-osroot, 100go, gopl] }
-      - { n: 36, slug: io-bufio, title: "io, bufio va oqimli ishlash", sources: [gopl, 100go] }
-      - { n: 37, slug: api-dizayn, title: "API dizayni: functional options, foydali zero value va buzilmaydigan API", sources: [code-review-comments, 100go, go1compat] }
-      - { n: 38, slug: modul-tuzilmasi, title: "Modul va paket tuzilmasi: internal, cmd, pkg", sources: [mod-layout, code-review-comments, go-mod-ref] }
-      - { n: 39, slug: modullar-mvs, title: "Modullar: semver, MVS, replace, workspace va GOPROXY", sources: [go-mod-ref, mod-deps, workspaces-tutorial] }
-      - { n: 40, slug: hujjat-lint-modernize, title: "Hujjat, gofmt, vet, linter va go fix modernizer'lari", sources: [doc-comment, go126, code-review-comments] }
+      - { n: 34, slug: resurslar-close, title: "Resurslarni boshqarish: Close, defer, leak va os.Root", sources: [blog-osroot, 100go, gopl] }
+      - { n: 35, slug: io-bufio, title: "io, bufio va oqimli ishlash", sources: [gopl, 100go] }
+      - { n: 36, slug: api-dizayn, title: "API dizayni: functional options, foydali zero value va buzilmaydigan API", sources: [code-review-comments, 100go, go1compat] }
+      - { n: 37, slug: modul-tuzilmasi, title: "Modul va paket tuzilmasi: internal, cmd, pkg", sources: [mod-layout, code-review-comments, go-mod-ref] }
+      - { n: 38, slug: modullar-mvs, title: "Modullar: semver, MVS, replace, workspace va GOPROXY", sources: [go-mod-ref, mod-deps, workspaces-tutorial] }
+      - { n: 39, slug: hujjat-lint-modernize, title: "Hujjat, gofmt, vet, linter va go fix modernizer'lari", sources: [doc-comment, go126, code-review-comments] }
+      - { n: 40, slug: test-asoslari, title: "Testlar: table-driven, subtest, fixture va testing paketi", sources: [pkg-testing, 100go, code-review-comments] }
   - n: 5
     title: Concurrency
-    goal: "Goroutine, channel, sync, atomic, xotira modeli, patternlar va concurrent kodni sinash"
+    goal: "Goroutine, channel, context, time paketi, sync, atomic, xotira modeli, patternlar va concurrent kodni sinash"
     lessons:
       - { n: 41, slug: goroutine-hayoti, title: "Goroutine hayoti va leak: goroutineleak profili", sources: [go-spec, go127, 100go] }
       - { n: 42, slug: channel-semantikasi, title: "Channel: buferli/buferlanmagan, close, nil channel va select", sources: [go-spec, gopl, 100go] }
-      - { n: 43, slug: xotira-modeli, title: "Go xotira modeli: happens-before va data race", sources: [go-mem, race-detector, 100go] }
-      - { n: 44, slug: mutex-rwmutex, title: "Mutex, RWMutex va contention", sources: [pkg-sync, 100go, gopl] }
-      - { n: 45, slug: sync-primitivlar, title: "WaitGroup (WaitGroup.Go), Once, Cond va Pool", sources: [pkg-sync, go125, 100go] }
-      - { n: 46, slug: atomic-operatsiyalar, title: "sync/atomic: typed atomic, CAS va lock-free chegaralari", sources: [pkg-atomic, go-mem, 100go] }
-      - { n: 47, slug: pipeline-fanout, title: "Pipeline, fan-out/fan-in va bekor qilish", sources: [blog-pipelines, blog-context, gopl] }
-      - { n: 48, slug: errgroup-singleflight, title: "errgroup, semaphore va singleflight", sources: [x-errgroup, x-semaphore, x-singleflight] }
-      - { n: 49, slug: worker-backpressure, title: "Worker pool, backpressure va rate limiting", sources: [100go, blog-pipelines, pkg-context] }
-      - { n: 50, slug: concurrency-test, title: "Concurrent kodni sinash: race detector va testing/synctest", sources: [race-detector, blog-synctest, pkg-synctest] }
+      - { n: 43, slug: context-chuqur, title: "context: bekor qilish, deadline, cause va value qoidalari", sources: [pkg-context, blog-context, 100go] }
+      - { n: 44, slug: time-paketi, title: "time paketi: Timer, Ticker, monotonic soat va time.After tuzoqlari", sources: [pkg-time, go123, 100go] }
+      - { n: 45, slug: xotira-modeli, title: "Go xotira modeli: happens-before va data race", sources: [go-mem, race-detector, 100go] }
+      - { n: 46, slug: mutex-rwmutex, title: "Mutex, RWMutex va contention", sources: [pkg-sync, 100go, gopl] }
+      - { n: 47, slug: sync-primitivlar, title: "WaitGroup (WaitGroup.Go), Once, Cond va Pool", sources: [pkg-sync, go125, 100go] }
+      - { n: 48, slug: atomic-operatsiyalar, title: "sync/atomic: typed atomic, CAS va lock-free chegaralari", sources: [pkg-atomic, go-mem, 100go] }
+      - { n: 49, slug: pipeline-fanout, title: "Pipeline, fan-out/fan-in va bekor qilish", sources: [blog-pipelines, blog-context, gopl] }
+      - { n: 50, slug: errgroup-singleflight, title: "errgroup, semaphore va singleflight", sources: [x-errgroup, x-semaphore, x-singleflight] }
+      - { n: 51, slug: worker-backpressure, title: "Worker pool, backpressure va rate limiting", sources: [100go, blog-pipelines, pkg-context] }
+      - { n: 52, slug: concurrency-test, title: "Concurrent kodni sinash: race detector va testing/synctest", sources: [race-detector, blog-synctest, pkg-synctest] }
   - n: 6
     title: Runtime ichi
     goal: "Scheduler, allocator, garbage collector, stack, finalizer/cleanup va runtime kuzatuvi"
     lessons:
-      - { n: 51, slug: runtime-arxitektura, title: "Runtime arxitekturasi: G, M va P", sources: [runtime-hacking, pkg-runtime, go-faq] }
-      - { n: 52, slug: scheduler, title: "Scheduler: work stealing, preemption va netpoller", sources: [runtime-hacking, pkg-runtime, diagnostics] }
-      - { n: 53, slug: gomaxprocs-container, title: "GOMAXPROCS va konteynerlar", sources: [go125, pkg-runtime, diagnostics] }
-      - { n: 54, slug: allocator, title: "Xotira allocator'i: size class va keshlar", sources: [runtime-hacking, gc-guide, pkg-runtime] }
-      - { n: 55, slug: gc-mexanika, title: "Garbage collector: tri-color, write barrier va pacing", sources: [gc-guide, runtime-hacking, pkg-runtime] }
-      - { n: 56, slug: gogc-gomemlimit, title: "GOGC va GOMEMLIMIT: sozlash qoidalari", sources: [gc-guide, pkg-runtime-metrics, diagnostics] }
-      - { n: 57, slug: green-tea-gc, title: "Green Tea GC", sources: [blog-greenteagc, go125, go126] }
-      - { n: 58, slug: stack-inlining, title: "Stack o'sishi, inlining va compiler optimizatsiyalari", sources: [runtime-hacking, diagnostics, go126] }
-      - { n: 59, slug: finalizer-cleanup-weak, title: "Finalizer, cleanup va weak pointer", sources: [blog-cleanups-weak, pkg-weak, gc-guide] }
-      - { n: 60, slug: runtime-metrics-godebug, title: "runtime/metrics, GODEBUG va crash tahlili", sources: [pkg-runtime-metrics, godebug-doc, diagnostics] }
+      - { n: 53, slug: runtime-arxitektura, title: "Runtime arxitekturasi: G, M va P", sources: [runtime-hacking, pkg-runtime, go-faq] }
+      - { n: 54, slug: scheduler, title: "Scheduler: work stealing, preemption va netpoller", sources: [runtime-hacking, pkg-runtime, diagnostics] }
+      - { n: 55, slug: gomaxprocs-container, title: "GOMAXPROCS va konteynerlar", sources: [go125, pkg-runtime, diagnostics] }
+      - { n: 56, slug: allocator, title: "Xotira allocator'i: size class va keshlar", sources: [runtime-hacking, gc-guide, pkg-runtime] }
+      - { n: 57, slug: gc-mexanika, title: "Garbage collector: tri-color, write barrier va pacing", sources: [gc-guide, runtime-hacking, pkg-runtime] }
+      - { n: 58, slug: gogc-gomemlimit, title: "GOGC va GOMEMLIMIT: sozlash qoidalari", sources: [gc-guide, pkg-runtime-metrics, diagnostics] }
+      - { n: 59, slug: green-tea-gc, title: "Green Tea GC", sources: [blog-greenteagc, go125, go126] }
+      - { n: 60, slug: stack-inlining, title: "Stack o'sishi, inlining va compiler optimizatsiyalari", sources: [runtime-hacking, diagnostics, go126] }
+      - { n: 61, slug: finalizer-cleanup-weak, title: "Finalizer, cleanup va weak pointer", sources: [blog-cleanups-weak, pkg-weak, gc-guide] }
+      - { n: 62, slug: runtime-metrics-godebug, title: "runtime/metrics, GODEBUG va crash tahlili", sources: [pkg-runtime-metrics, godebug-doc, diagnostics] }
   - n: 7
     title: Performance va diagnostika
     goal: "O'lchash: benchmark, pprof, trace, PGO; allocation, cache va JSON"
     lessons:
-      - { n: 61, slug: benchmark, title: "Benchmark: testing.B, B.Loop va benchstat", sources: [pkg-testing, go126, diagnostics] }
-      - { n: 62, slug: cpu-profiling, title: "CPU profiling: pprof", sources: [blog-pprof, diagnostics, pkg-http-pprof] }
-      - { n: 63, slug: heap-block-mutex-profil, title: "Heap, allocs, block va mutex profillari", sources: [diagnostics, pkg-runtime, blog-pprof] }
-      - { n: 64, slug: execution-trace, title: "Execution tracer va flight recorder", sources: [blog-traces-2024, blog-flight-recorder, pkg-runtime-trace] }
-      - { n: 65, slug: allocation-kamaytirish, title: "Allocation kamaytirish: preallocation, sync.Pool va escape", sources: [gc-guide, 100go, pkg-sync] }
-      - { n: 66, slug: data-layout-cache, title: "Ma'lumot joylashuvi: cache, false sharing va SoA", sources: [100go, pkg-unsafe, gc-guide] }
-      - { n: 67, slug: pgo, title: "Profile-guided optimization (PGO)", sources: [pgo-doc, blog-pgo, diagnostics] }
-      - { n: 68, slug: json-performance, title: "JSON: encoding/json tuzoqlari va json/v2", sources: [pkg-json-v2, go127, 100go] }
-      - { n: 69, slug: unsafe-cgo, title: "unsafe va cgo: narx va xavf", sources: [pkg-unsafe, go126, 100go] }
-      - { n: 70, slug: optimizatsiya-amaliyoti, title: "Optimizatsiya amaliyoti: o'lchash, gipoteza, takrorlash", sources: [diagnostics, blog-pprof, pgo-doc] }
+      - { n: 63, slug: benchmark, title: "Benchmark: testing.B, B.Loop va benchstat", sources: [pkg-testing, go126, diagnostics] }
+      - { n: 64, slug: cpu-profiling, title: "CPU profiling: pprof", sources: [blog-pprof, diagnostics, pkg-http-pprof] }
+      - { n: 65, slug: heap-block-mutex-profil, title: "Heap, allocs, block va mutex profillari", sources: [diagnostics, pkg-runtime, blog-pprof] }
+      - { n: 66, slug: execution-trace, title: "Execution tracer va flight recorder", sources: [blog-traces-2024, blog-flight-recorder, pkg-runtime-trace] }
+      - { n: 67, slug: allocation-kamaytirish, title: "Allocation kamaytirish: preallocation, sync.Pool va escape", sources: [gc-guide, 100go, pkg-sync] }
+      - { n: 68, slug: data-layout-cache, title: "Ma'lumot joylashuvi: cache, false sharing va SoA", sources: [100go, pkg-unsafe, gc-guide] }
+      - { n: 69, slug: pgo, title: "Profile-guided optimization (PGO)", sources: [pgo-doc, blog-pgo, diagnostics] }
+      - { n: 70, slug: json-performance, title: "JSON: encoding/json tuzoqlari va json/v2", sources: [pkg-json-v2, go127, 100go] }
+      - { n: 71, slug: unsafe, title: "unsafe: Pointer qoidalari, narx va xavf", sources: [pkg-unsafe, 100go] }
+      - { n: 72, slug: cgo, title: "cgo: C bilan integratsiya narxi va xavfi", sources: [pkg-cgo, pkg-unsafe, go126, 100go] }
+      - { n: 73, slug: optimizatsiya-amaliyoti, title: "Optimizatsiya amaliyoti: o'lchash, gipoteza, takrorlash", sources: [diagnostics, blog-pprof, pgo-doc] }
   - n: 8
     title: Tarmoq va servislar
     goal: "net/http, TLS, JSON API, gRPC, PostgreSQL, Redis va messaging"
     lessons:
-      - { n: 71, slug: net-tcp, title: "net: TCP, deadline va netpoller", sources: [100go, gopl, runtime-hacking] }
-      - { n: 72, slug: http-server, title: "net/http server: ServeMux, timeout'lar va graceful shutdown", sources: [pkg-net-http, 100go, pkg-os-signal] }
-      - { n: 73, slug: http-client, title: "net/http client: Transport, pooling, timeout va retry", sources: [pkg-net-http, 100go, go126] }
-      - { n: 74, slug: handler-middleware, title: "Handler, middleware va request hayot sikli", sources: [pkg-net-http, pkg-context, code-review-comments] }
-      - { n: 75, slug: tls-mtls, title: "TLS va mTLS: crypto/tls", sources: [pkg-tls, go126, go127] }
-      - { n: 76, slug: json-api, title: "JSON API: validatsiya, xatolar va versiyalash", sources: [pkg-json-v2, 100go, pkg-net-http] }
-      - { n: 77, slug: grpc-protobuf, title: "gRPC va protobuf", sources: [grpc-go, grpc-go-basics, go-faq] }
-      - { n: 78, slug: database-sql-pgx, title: "database/sql va pgx: pooling, tranzaksiya va context", sources: [pkg-database-sql, pgx, 100go] }
-      - { n: 79, slug: redis-cache, title: "Redis, cache va cache stampede", sources: [go-redis, x-singleflight, pkg-context] }
-      - { n: 80, slug: messaging-idempotency, title: "Messaging: at-least-once, idempotency va outbox", sources: [100go, pkg-context, x-errgroup] }
+      - { n: 74, slug: net-tcp, title: "net: TCP, deadline va netpoller", sources: [100go, gopl, runtime-hacking] }
+      - { n: 75, slug: http-server, title: "net/http server: ServeMux, timeout'lar va graceful shutdown", sources: [pkg-net-http, 100go, pkg-os-signal] }
+      - { n: 76, slug: http-client, title: "net/http client: Transport, pooling, timeout va retry", sources: [pkg-net-http, 100go, go126] }
+      - { n: 77, slug: handler-middleware, title: "Handler, middleware va request hayot sikli", sources: [pkg-net-http, pkg-context, code-review-comments] }
+      - { n: 78, slug: tls-mtls, title: "TLS va mTLS: crypto/tls", sources: [pkg-tls, go126, go127] }
+      - { n: 79, slug: json-api, title: "JSON API: validatsiya, xatolar va versiyalash", sources: [pkg-json-v2, 100go, pkg-net-http] }
+      - { n: 80, slug: grpc-protobuf, title: "gRPC va protobuf", sources: [grpc-go, grpc-go-basics, go-faq] }
+      - { n: 81, slug: database-sql, title: "database/sql: pool, context va so'rov hayoti", sources: [pkg-database-sql, 100go] }
+      - { n: 82, slug: pgx-tranzaksiya, title: "pgx: tranzaksiya, migratsiya va PostgreSQL imkoniyatlari", sources: [pgx, pkg-database-sql, 100go] }
+      - { n: 83, slug: redis-cache, title: "Redis, cache va cache stampede", sources: [go-redis, x-singleflight, pkg-context] }
+      - { n: 84, slug: messaging-idempotency, title: "Messaging: at-least-once, idempotency va outbox", sources: [100go, pkg-context, x-errgroup] }
   - n: 9
     title: Production muhandisligi
-    goal: "Test, fuzzing, logging, metrika, tracing, xavfsizlik, build va production'da debug"
+    goal: "Fake va integratsiya testlari, fuzzing, logging, metrika, tracing, xavfsizlik, build va production'da debug"
     lessons:
-      - { n: 81, slug: test-asoslari, title: "Testlar: table-driven, subtest, fixture va testing paketi", sources: [pkg-testing, 100go, code-review-comments] }
-      - { n: 82, slug: fake-httptest, title: "Fake'lar, httptest va integratsiya testlari", sources: [pkg-net-http, pkg-testing, 100go] }
-      - { n: 83, slug: fuzzing-property, title: "Fuzzing va property testlar", sources: [fuzzing, pkg-testing, 100go] }
-      - { n: 84, slug: slog-logging, title: "Structured logging: log/slog", sources: [pkg-slog, blog-slog, go126] }
-      - { n: 85, slug: prometheus-metrikalar, title: "Metrikalar: Prometheus", sources: [prometheus-client, pkg-runtime-metrics, diagnostics] }
-      - { n: 86, slug: opentelemetry-tracing, title: "Distributed tracing: OpenTelemetry", sources: [otel-go, otel-go-docs, pkg-context] }
-      - { n: 87, slug: xavfsizlik, title: "Xavfsizlik: govulncheck, supply chain va kirish tekshiruvi", sources: [vuln-mgmt, govulncheck-tutorial, blog-osroot] }
-      - { n: 88, slug: config-signal-lifecycle, title: "Konfiguratsiya, signal va ilova hayot sikli", sources: [pkg-os-signal, pkg-context, 100go] }
-      - { n: 89, slug: build-release, title: "Build va release: cross-compile, ldflags, embed va Docker", sources: [pkg-embed, toolchain-doc, go-mod-ref] }
-      - { n: 90, slug: production-debug, title: "Production'da debug: pprof endpoint, crash va flight recorder", sources: [pkg-http-pprof, blog-flight-recorder, diagnostics] }
+      - { n: 85, slug: fake-httptest, title: "Fake'lar, httptest va integratsiya testlari", sources: [pkg-net-http, pkg-testing, 100go] }
+      - { n: 86, slug: fuzzing-property, title: "Fuzzing va property testlar", sources: [fuzzing, pkg-testing, 100go] }
+      - { n: 87, slug: slog-logging, title: "Structured logging: log/slog", sources: [pkg-slog, blog-slog, go126] }
+      - { n: 88, slug: prometheus-metrikalar, title: "Metrikalar: Prometheus", sources: [prometheus-client, pkg-runtime-metrics, diagnostics] }
+      - { n: 89, slug: opentelemetry-tracing, title: "Distributed tracing: OpenTelemetry", sources: [otel-go, otel-go-docs, pkg-context] }
+      - { n: 90, slug: xavfsizlik, title: "Xavfsizlik: govulncheck, supply chain va kirish tekshiruvi", sources: [vuln-mgmt, govulncheck-tutorial, blog-osroot] }
+      - { n: 91, slug: config-signal-lifecycle, title: "Konfiguratsiya, signal va ilova hayot sikli", sources: [pkg-os-signal, pkg-context, 100go] }
+      - { n: 92, slug: build-release, title: "Build va release: cross-compile, ldflags, embed va Docker", sources: [pkg-embed, toolchain-doc, go-mod-ref] }
+      - { n: 93, slug: production-debug, title: "Production'da debug: pprof endpoint, crash va flight recorder", sources: [pkg-http-pprof, blog-flight-recorder, diagnostics] }
   - n: 10
     title: Arxitektura va amaliyot
     goal: "Servis arxitekturasi, case study'lar, Node.js bilan solishtirish va capstone"
     lessons:
-      - { n: 91, slug: servis-tuzilmasi, title: "Servis tuzilmasi: qatlamlar va dependency injection", sources: [mod-layout, code-review-comments, 100go] }
-      - { n: 92, slug: domen-va-chegaralar, title: "Domen modeli va chegaralarda xato/tip konvertatsiyasi", sources: [blog-error-handling, 100go, code-review-comments] }
-      - { n: 93, slug: concurrency-arxitektura, title: "Concurrency arxitekturasi: pipeline, supervisor va degradatsiya", sources: [blog-pipelines, x-errgroup, 100go] }
-      - { n: 94, slug: batching-ingestion, title: "Batching va ingestion pipeline'lari", sources: [100go, pkg-database-sql, blog-pipelines] }
-      - { n: 95, slug: case-telemetriya, title: "Case study: telemetriya qabul qilish servisi", sources: [100go, pkg-net-http, pgx] }
-      - { n: 96, slug: case-gateway, title: "Case study: API gateway va reverse proxy", sources: [pkg-net-http, go126, pkg-tls] }
-      - { n: 97, slug: case-job-queue, title: "Case study: Postgres asosidagi job queue", sources: [pgx, pkg-database-sql, 100go] }
-      - { n: 98, slug: case-cli-codegen, title: "Case study: CLI va kod generatsiyasi", sources: [go-mod-ref, 100go, gopl] }
-      - { n: 99, slug: go-vs-node, title: "Go va Node.js/TypeScript: qachon nimani tanlash", sources: [go-faq, gc-guide, diagnostics] }
-      - { n: 100, slug: capstone, title: "Capstone: production-darajadagi servis", sources: [100go, diagnostics, vuln-mgmt] }
+      - { n: 94, slug: servis-tuzilmasi, title: "Servis tuzilmasi: qatlamlar va dependency injection", sources: [mod-layout, code-review-comments, 100go] }
+      - { n: 95, slug: domen-va-chegaralar, title: "Domen modeli va chegaralarda xato/tip konvertatsiyasi", sources: [blog-error-handling, 100go, code-review-comments] }
+      - { n: 96, slug: concurrency-arxitektura, title: "Concurrency arxitekturasi: pipeline, supervisor va degradatsiya", sources: [blog-pipelines, x-errgroup, 100go] }
+      - { n: 97, slug: batching-ingestion, title: "Batching va ingestion pipeline'lari", sources: [100go, pkg-database-sql, blog-pipelines] }
+      - { n: 98, slug: case-telemetriya, title: "Case study: telemetriya qabul qilish servisi", sources: [100go, pkg-net-http, pgx] }
+      - { n: 99, slug: case-gateway, title: "Case study: API gateway va reverse proxy", sources: [pkg-net-http, go126, pkg-tls] }
+      - { n: 100, slug: case-job-queue, title: "Case study: Postgres asosidagi job queue", sources: [pgx, pkg-database-sql, 100go] }
+      - { n: 101, slug: case-cli-codegen, title: "Case study: CLI va kod generatsiyasi", sources: [go-mod-ref, 100go, gopl] }
+      - { n: 102, slug: go-vs-node, title: "Go va Node.js/TypeScript: qachon nimani tanlash", sources: [go-faq, gc-guide, diagnostics] }
+      - { n: 103, slug: capstone, title: "Capstone: production-darajadagi servis", sources: [100go, diagnostics, vuln-mgmt] }

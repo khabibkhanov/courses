@@ -424,11 +424,11 @@ log: strconv.Atoi: parsing "abc": invalid syntax
 - `1 << iota` bayrog'ini 8 yoki 64 bitdan oshiqcha qo'shmang, tipni oldindan to'g'ri tanlang. Constant overflow compile time'da chiqadi, lekin `Flags` ni `uint8` dan `uint16` ga o'zgartirish serializatsiya formatini ham o'zgartiradi.
 - Pul va aniq o'nlik hisobi uchun `float64` va untyped float constant'larga tayanmang: `0.1 + 0.2` kabi ifodalar constant'larda aniq, o'zgaruvchilarda esa IEEE 754 xatosini beradi (Go 1.24.7 da `fmt.Println(0.1+0.2, x+y)` `0.3 0.30000000000000004` chiqardi, x=0.1, y=0.2). Pulni eng kichik birlikda butun son sifatida saqlang.
 - `:=` ni ichki blokda tashqi o'zgaruvchiga qiymat berish uchun ishlatmang. Qiymat tashqarida kerak bo'lsa, o'zgaruvchini oldin `var` bilan e'lon qilib, ichkarida `=` ishlating. Bu qoida `if`, `for`, `switch` inicializatorlariga ham tegishli.
-- Cheklovga e'tibor: bu darsdagi shadowing misolini `go vet` standart rejimida ushlamaydi. Shadow tekshiruvi alohida analyzer sifatida mavjud, uni ishga tushirish yoki yo'qligini jamoa o'zi hal qiladi (40-dars linter'lar haqida).
+- Cheklovga e'tibor: bu darsdagi shadowing misolini `go vet` standart rejimida ushlamaydi. Shadow tekshiruvi alohida analyzer sifatida mavjud, uni ishga tushirish yoki yo'qligini jamoa o'zi hal qiladi (39-dars linter'lar haqida).
 
 ## Stack'da: Node.js/TypeScript bilan solishtirish
 
-- `number` o'rniga Go'da tanlov bor: id va hisoblagichlar uchun `int64`/`uint64`, vaqt o'lchamlari uchun `time.Duration`, narx uchun butun son (tiyin). JSON'da 2^53 dan katta id'lar TypeScript tomonida aniqlik yo'qotadi, Go tomonda `int64` yo'qotmaydi: chegarada string yoki BigInt tanlovini oldindan kelishing (76-dars).
+- `number` o'rniga Go'da tanlov bor: id va hisoblagichlar uchun `int64`/`uint64`, vaqt o'lchamlari uchun `time.Duration`, narx uchun butun son (tiyin). JSON'da 2^53 dan katta id'lar TypeScript tomonida aniqlik yo'qotadi, Go tomonda `int64` yo'qotmaydi: chegarada string yoki BigInt tanlovini oldindan kelishing (79-dars).
 - TypeScript `enum` yoki string union o'rniga Go'da `type Status uint8` va `iota`. Farq: Go enum'i oddiy integer, tashqaridan kelgan 99 raqami ham `Status` bo'la oladi. Shuning uchun chegarada (JSON, DB) qiymatni tekshiradigan funksiya yozing (`func (s Status) Valid() bool`).
 - `time.Sleep(5 * time.Second)` kabi yozuvlar untyped constant qoidasi tufayli kompilyatsiya bo'ladi, `time.Sleep(n * time.Second)` esa bo'lmaydi. Bu TypeScript'dagi yumshoq number arifmetikasidan ancha qat'iyroq.
 - Ichki blokdagi `err` ni yopish xatosi Node.js'dagi `let`/`const` shadowing'iga o'xshaydi, lekin Go'da asosiy xato yo'li (error qiymati) shu o'zgaruvchi orqali o'tadi, shuning uchun oqibati og'irroq.

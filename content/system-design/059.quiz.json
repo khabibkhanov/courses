@@ -2,104 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Posting list'lar: kamaz = {d1, d3, d7, d9}, toshkent = {d1, d2, d7}. AND so'rov 'kamaz toshkent' natijasi?",
-      "options": ["{d1, d2, d3, d7, d9}", "{d1, d7}", "{d1}", "{d2, d3, d9}"],
-      "answer": 1,
-      "why": "AND - saralangan posting list'lar kesishmasi. OR esa birlashma bo'lardi."
-    },
-    {
-      "q": "Indekslashda stemming yoqilgan ('quydi' -> 'quy'), so'rovda esa standart analyzer ishlatiladi. Foydalanuvchi 'quydi' deb qidirsa nima bo'ladi?",
+      "q": "Service mesh control plane (masalan istiod) butunlay o'chib qoldi. Ishlab turgan servislar orasidagi trafikka nima bo'ladi?",
       "options": [
-        "Hamma mos hujjatlar topiladi",
-        "So'rov 'quydi' termini qidiradi, indeksda esa 'quy' bor - mos hujjatlar topilmaydi",
-        "Elasticsearch avtomatik moslashtiradi",
-        "Xato qaytadi"
+        "Barcha servislararo trafik darhol to'xtaydi",
+        "Proxy'lar oxirgi olingan konfiguratsiya bilan trafikni o'tkazishda davom etadi; yangi o'zgarishlar tarqalmaydi va sertifikatlar vaqt o'tib muddati tugaydi",
+        "Trafik proxy'larni chetlab o'tadi va shifrlanmagan holda ketadi",
+        "Faqat gRPC trafik to'xtaydi"
       ],
       "answer": 1,
-      "why": "Indekslash va so'rov analyzer'lari mos bo'lishi shart, aks holda termlar bir-biriga to'g'ri kelmaydi."
+      "why": "Data plane va control plane ajratilgan. Data plane mustaqil ishlaydi, lekin yangi pod, qoida va sertifikat yangilanishlari to'xtaydi."
     },
     {
-      "q": "N = 10 000 hujjat. 'hyundai' 100 hujjatda, 'toshkent' 5 000 hujjatda. Lucene BM25 IDF'i bo'yicha qaysi to'g'ri?",
+      "q": "Ilova `http://billing/api` ga so'rov yuboradi va kodida proxy haqida hech narsa yo'q. Klassik sidecar rejimida so'rov qanday qilib proxy'ga tushadi?",
       "options": [
-        "Ikkalasining IDF'i teng",
-        "hyundai IDF ≈ 4.6, toshkent IDF ≈ 0.69: noyob so'z ancha ko'p ball beradi",
-        "toshkent IDF kattaroq, chunki ko'p uchraydi",
-        "IDF faqat so'z uzunligiga bog'liq"
+        "Ilova HTTP_PROXY o'zgaruvchisini o'qiydi",
+        "Pod tarmoq namespace'ida o'rnatilgan iptables qoidalari chiquvchi va kiruvchi TCP trafikni proxy portlariga yo'naltiradi",
+        "DNS billing nomini proxy IP'siga resolve qiladi",
+        "Kubernetes API so'rovni ushlab qoladi"
       ],
       "answer": 1,
-      "why": "IDF = ln(1 + (N - n + 0.5)/(n + 0.5)): ln(99.5) ≈ 4.6 va ln(2) ≈ 0.69. Kam uchraydigan so'z ko'proq ma'lumot beradi."
+      "why": "Init konteyner yoki CNI plagini iptables redirect qoidalarini o'rnatadi, proxy'ning o'z trafigi esa tsikl bo'lmasligi uchun istisno qilinadi."
     },
     {
-      "q": "BM25'da k1 = 1.2. Term hujjatda 1 marta va 5 marta uchragan (uzunlik o'rtacha). TF qismi nisbati taxminan qancha?",
-      "options": ["5 baravar", "Taxminan 1.8 baravar", "1 baravar", "25 baravar"],
-      "answer": 1,
-      "why": "tf=1: 2.2/2.2 = 1; tf=5: 5 x 2.2/6.2 ≈ 1.77. k1 to'yinishni beradi - ko'p takror chiziqli o'smaydi."
-    },
-    {
-      "q": "Hujjat Elasticsearch'ga muvaffaqiyatli indekslandi, lekin darhol qilingan qidiruvda topilmadi. Eng ehtimoliy sabab?",
+      "q": "Ichki trafik 6 000 so'rov/s, sidecar rejimi. Istio raqamlari bo'yicha har proxy 1 000 so'rov/s ga ~0.2 vCPU sarflaydi. Proksilash uchun taxminan qancha vCPU kerak?",
       "options": [
-        "Hujjat yo'qolgan",
-        "Hujjat hali refresh qilinmagan: u xotira buferida, yangi segment ochilmagan (default ~1 s)",
-        "Translog to'lgan",
-        "Replika sinxron emas, shuning uchun hujjat hech qachon ko'rinmaydi"
+        "~1.2 vCPU",
+        "~2.4 vCPU",
+        "~0.2 vCPU",
+        "~12 vCPU"
       ],
       "answer": 1,
-      "why": "Elasticsearch near real-time: refresh buferni qidiriladigan segmentga aylantiradi. Kerak bo'lsa refresh=wait_for ishlatiladi."
+      "why": "Har so'rov ikki proxy'dan o'tadi: 6 000 x 2 = 12 000 proxy-so'rov/s; 12 x 0.2 = 2.4 vCPU."
     },
     {
-      "q": "Har 10 soniyada yangilanadigan 'mashinaning oxirgi joylashuvi' hujjatlarini Elasticsearch'da saqlash nega qimmat?",
+      "q": "Zanjir A -> B -> C -> D. A, B va C qatlamlarining har biri chaqiruvni muvaffaqiyatsizlikda jami 3 ta urinishgacha qaytaradi (1 asl + 2 retry). D butunlay ishlamay qolsa, bitta foydalanuvchi so'rovi D ga nechta urinish hosil qiladi?",
       "options": [
-        "Elasticsearch geo ma'lumotni saqlay olmaydi",
-        "Segment'lar o'zgarmas: har yangilash eski versiyani o'chirilgan deb belgilab, yangi hujjatni indekslaydi, keyin merge joyni tozalaydi",
-        "Translog yangilashni taqiqlaydi",
-        "Replika'lar soni oshadi"
+        "3",
+        "9",
+        "27",
+        "81"
       ],
-      "answer": 1,
-      "why": "Yangilash = o'chirish + qo'shish. Tez-tez o'zgaradigan holat uchun Redis yoki maxsus geo tuzilma mosroq."
+      "answer": 2,
+      "why": "Har qatlam urinishlarni ko'paytiradi: 3 x 3 x 3 = 27. Agar ilova va sidecar ikkalasi ham retry qilsa, son yanada oshadi. Retry faqat bitta qatlamda va retry budget bilan bo'lishi kerak."
     },
     {
-      "q": "Indeks 5 primary shard bilan yaratilgan. Hajm o'sdi va 10 ta kerak. number_of_shards sozlamasini oddiygina o'zgartirish mumkinmi?",
+      "q": "Mesh qo'yildi, lekin Jaeger'da so'rov span'lari bir-biriga bog'lanmagan holda ko'rinadi. Eng ehtimoliy sabab?",
       "options": [
-        "Ha, darhol",
-        "Yo'q: routing hash(_routing) mod shard_soni ga bog'liq; Split API yoki yangi indeksga reindex va alias almashtirish kerak",
-        "Ha, lekin faqat replica'lar uchun",
-        "Faqat klasterni qayta ishga tushirib"
+        "Mesh tracing'ni qo'llab-quvvatlamaydi",
+        "Ilova kiruvchi so'rovdagi trace header'larini chiquvchi so'rovlarga uzatmayapti",
+        "mTLS trace header'larni o'chirib yuboradi",
+        "Sidecar'lar soni yetarli emas"
       ],
       "answer": 1,
-      "why": "Shard soni o'zgarsa, hujjatlarning shard'ga taqsimoti o'zgaradi. Bu 28-darsdagi hash mod N muammosining o'zi."
+      "why": "Proxy ilova ichidagi kiruvchi va chiquvchi so'rov bog'liqligini ko'rmaydi. Header propagation ilova (yoki OpenTelemetry kutubxonasi) vazifasi."
     },
     {
-      "q": "Foydalanuvchi qidiruv natijalarining 1 000-sahifasiga o'tmoqchi (from = 9 990, size = 10). Muammo va yechim?",
+      "q": "Kubernetes native sidecar (initContainers ichida restartPolicy: Always) qaysi muammoni hal qiladi?",
       "options": [
-        "Muammo yo'q",
-        "Har shard 10 000 natija qaytarib saralashi kerak; default from + size 10 000 bilan cheklangan; search_after + point in time ishlatish",
-        "Faqat size'ni oshirish kerak",
-        "Scroll API eng yaxshi yechim"
+        "Sidecar'ning CPU sarfini kamaytiradi",
+        "Sidecar asosiy konteynerdan oldin ishga tushadi va undan keyin to'xtaydi, Job tugashini to'smaydi",
+        "Sidecar'ni boshqa node'ga ko'chiradi",
+        "mTLS'ni avtomatik yoqadi"
       ],
       "answer": 1,
-      "why": "Scatter-gather'da chuqur offset har shardda katta ish. Elasticsearch chuqur pagination uchun search_after va PIT'ni tavsiya qiladi."
+      "why": "Avval ilova proxy tayyor bo'lmasdan ishga tushishi, o'chishda proxy ilovadan oldin o'lishi va Job'lar tugamasligi muammolari bor edi."
     },
     {
-      "q": "Ilova PostgreSQL'ga yozadi va keyin alohida chaqiruv bilan Elasticsearch'ga indekslaydi. ES chaqiruvi vaqti-vaqti bilan timeout bo'ladi. Natija va to'g'ri yechim?",
+      "q": "Istio ambient rejimida ztunnel nima qiladi?",
       "options": [
-        "ES o'zi tiklanadi",
-        "Qidiruv jimgina eskiradi (dual-write nomuvofiqligi); transactional outbox yoki CDC orqali idempotent, versiyalangan indekslash",
-        "ES'ni asosiy baza qilish",
-        "Har yozuvdan keyin to'liq reindex"
+        "Har pod ichida L7 routing qiladi",
+        "Har node'da bitta proxy sifatida L3/L4 vazifalarni (mTLS, autentifikatsiya, L4 avtorizatsiya, telemetriya) bajaradi, HTTP'ni parse qilmaydi",
+        "Control plane o'rnini bosadi",
+        "Faqat ingress trafikni boshqaradi"
       ],
       "answer": 1,
-      "why": "Ikki tizimga atomik yozish yo'q. Outbox/CDC va external versioning ishonchli va tartibni saqlaydigan sinxronlash beradi."
+      "why": "L7 imkoniyatlar kerak bo'lganda alohida waypoint proxy qo'shiladi. Shu tufayli ilova pod'larida sidecar kerak emas."
     },
     {
-      "q": "220 000 ta mashina va haydovchi yozuvi bo'yicha imlo xatolariga chidamli qidiruv kerak, tranzaksion izchillik muhim. Eng oqilona birinchi tanlov?",
+      "q": "Mesh proxy POST /charge route'ida 503 xatodan keyin avtomatik retry qilish uchun sozlangan. Xavf nima?",
       "options": [
-        "Darhol 3 node'li Elasticsearch klaster",
-        "PostgreSQL: normalizatsiyalangan ustunlar, pg_trgm GIN indeks, tenant filtri bilan",
-        "LIKE '%...%' indekssiz",
-        "Har tenant uchun alohida Elasticsearch indeks"
+        "Xavf yo'q, proxy idempotentlikni o'zi tekshiradi",
+        "Birinchi so'rov aslida bajarilgan bo'lishi mumkin, retry dublikat to'lov hosil qiladi; proxy biznes semantikani bilmaydi",
+        "503 xatoda retry hech qachon ishlamaydi",
+        "Faqat latency oshadi"
       ],
       "answer": 1,
-      "why": "Bu hajmda pg_trgm GIN indeks bilan trigram o'xshashligi yetarli, alohida klaster va sinxronlash pipeline'ining operatsion narxi yo'q."
+      "why": "Proxy faqat protokol darajasini ko'radi. Non-idempotent operatsiyalar uchun retry faqat idempotency key bilan va ilova darajasida xavfsiz."
+    },
+    {
+      "q": "3 ta Node.js servis, bitta jamoa, aloqaning asosiy qismi Kafka orqali, compliance talabi yo'q. Mesh bo'yicha eng asosli qaror?",
+      "options": [
+        "Darhol sidecar mesh joriy qilish",
+        "Mesh'siz: umumiy HTTP klient kutubxonasi (timeout, retry, trace) va OpenTelemetry yetarli",
+        "Har servisga ikkita sidecar qo'yish",
+        "Kafka'ni mesh bilan almashtirish"
+      ],
+      "answer": 1,
+      "why": "Mesh'ning operatsion narxi bu holatda foydasidan oshadi. Signal (mTLS talabi, ko'p til, ko'p gRPC, ko'p jamoa) paydo bo'lganda qayta ko'rish mumkin."
+    },
+    {
+      "q": "100 000 ta GPS treker uzoq yashovchi TCP ulanish bilan ingest pod'lariga ulangan. Ingest pod'lariga sidecar qo'yishning asosiy xavfi?",
+      "options": [
+        "Trekerlar mTLS'ni avtomatik qo'llab-quvvatlaydi, xavf yo'q",
+        "Har ulanish proxy orqali o'tib qo'shimcha xotira va CPU sarflaydi, proxy restart yoki yangilanishida barcha treker ulanishlari uziladi",
+        "Kafka ishlamay qoladi",
+        "DNS ishlamay qoladi"
+      ],
+      "answer": 1,
+      "why": "Mesh ichki servislararo trafik uchun. Uzoq yashovchi tashqi IoT ulanishlarini proxy orqali o'tkazish resurs va ishonchlilik xavfini oshiradi."
     }
   ]
 }

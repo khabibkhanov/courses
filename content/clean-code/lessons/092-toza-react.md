@@ -226,7 +226,7 @@ Toza React kodi uchta savolga aniq javob beradi:
 
 Hujjat besh qadamni taklif qiladi: UI'ni komponent ierarxiyasiga bo'lish, statik versiyani qurish, UI state'ining minimal, lekin to'liq ko'rinishini topish, state qayerda yashashini aniqlash va teskari ma'lumot oqimini qo'shish.
 
-Komponentlarga bo'lishda hujjat bitta foydali kuzatuvni beradi: agar JSON ma'lumot modeli yaxshi tuzilgan bo'lsa, u ko'pincha UI tuzilishiga tabiiy ravishda mos keladi. Bu bizning kursdagi Single Responsibility g'oyasining (53-dars) UI'dagi ko'rinishi: komponent bitta narsani ko'rsatadi, agar u o'sib ketsa, kichikroq komponentlarga bo'linadi.
+Komponentlarga bo'lishda hujjat bitta foydali kuzatuvni beradi: agar JSON ma'lumot modeli yaxshi tuzilgan bo'lsa, u ko'pincha UI tuzilishiga tabiiy ravishda mos keladi. Bu bizning kursdagi Single Responsibility g'oyasining (52-dars) UI'dagi ko'rinishi: komponent bitta narsani ko'rsatadi, agar u o'sib ketsa, kichikroq komponentlarga bo'linadi.
 
 State'ni aniqlash uchun hujjat uchta savol beradi. Qiymat vaqt bilan o'zgarmaydimi? Unda u state emas. Ota komponentdan props orqali keladimi? State emas. Mavjud state yoki props'dan hisoblab bo'ladimi? U aniq state emas. Bu uchta savoldan o'tgan narsa - haqiqiy state.
 
@@ -235,7 +235,7 @@ State qayerda yashashi kerak? Uni ishlatadigan barcha komponentlarning eng yaqin
 ### Choosing the State Structure: beshta tamoyil
 
 1. **Bog'liq state'ni guruhlang.** Ikki qiymat doim birga o'zgarsa (koordinata `x` va `y`), ular bitta state bo'lsin.
-2. **Qarama-qarshilikdan qoching.** `isSending` va `isSent` bir vaqtda `true` bo'lishi mumkin. Bitta `status: "typing" | "sending" | "sent"` bu imkonsiz holatni yo'q qiladi. Bu 45-darsdagi "noqonuniy holatlarni ifodalab bo'lmaydigan qilish" g'oyasining aynan o'zi.
+2. **Qarama-qarshilikdan qoching.** `isSending` va `isSent` bir vaqtda `true` bo'lishi mumkin. Bitta `status: "typing" | "sending" | "sent"` bu imkonsiz holatni yo'q qiladi. Bu 42-darsdagi "noqonuniy holatlarni ifodalab bo'lmaydigan qilish" g'oyasining aynan o'zi.
 3. **Ortiqcha state'dan qoching.** `fullName` ni `firstName` va `lastName` dan hisoblash mumkin bo'lsa, uni saqlamang. Bu yerda nozik holat bor: props'ni state'ga ko'chirish (`useState(color)`) faqat birinchi qiymatni oladi va keyingi o'zgarishlarni jimgina e'tiborsiz qoldiradi. Agar bu ataylab qilinsa, hujjat prop'ni `initialColor` yoki `defaultColor` deb nomlashni maslahat beradi: nom o'quvchiga niyatni aytadi.
 4. **Takrordan qoching.** Ro'yxatdagi tanlangan elementni butun obyekt sifatida saqlash uni ikki joyda saqlash demak. Ro'yxat elementi tahrirlansa, tanlangan nusxa eskiradi. `selectedId` saqlang va obyektni render paytida toping.
 5. **Chuqur ichma-ichlikdan qoching.** Ichma-ich daraxtni yangilash har bir ota darajani nusxalashni talab qiladi. Uni ma'lumotlar bazasi jadvali kabi "tekis" (normalized) qiling: id bo'yicha xarita va `childIds`.
@@ -380,14 +380,14 @@ for (const kind of ["all", "refuel", "drain"] as KindFilter[]) {
 - **Effekt to'g'ri bo'lgan joylar.** WebSocket'ga ulanish, xarita kutubxonasini (Leaflet, Mapbox) DOM elementiga biriktirish, `document.title` ni sinxronlash, komponent ko'rsatilganda analitika yuborish - bular tashqi tizim bilan sinxronlash va effekt aynan shu uchun mavjud. "Effektsiz" kodni dogma qilmang.
 - **Ataylab nusxalangan state.** Forma tahrirlash rejimida serverdan kelgan qiymatni boshlang'ich qiymat sifatida olib, keyingi server o'zgarishlarini e'tiborsiz qoldirish - bu to'g'ri. Faqat prop'ni `initialValue` deb nomlang.
 - **Normalizatsiya har doim kerak emas.** Ikki darajali, kam o'zgaradigan ma'lumot uchun id xaritalari va `childIds` ortiqcha murakkablik. Tekislash chuqur va tez-tez o'zgaradigan daraxtlar uchun.
-- **Komponentni haddan tashqari maydalash.** Har bir `<li>` uchun alohida fayl va props zanjiri 52-darsdagi "sayoz modul" muammosini UI'ga ko'chiradi. Komponent qayta ishlatilsa yoki o'zining mantig'i bo'lsa ajrating.
+- **Komponentni haddan tashqari maydalash.** Har bir `<li>` uchun alohida fayl va props zanjiri 50-darsdagi "sayoz modul" muammosini UI'ga ko'chiradi. Komponent qayta ishlatilsa yoki o'zining mantig'i bo'lsa ajrating.
 
 ## Stack'da: React 19, Next.js, testlar
 
 - **React 19 va React Compiler.** Compiler komponent va hook'larni avtomatik memoizatsiya qiladi, shuning uchun qo'lda yozilgan `useMemo`/`useCallback` soni kamayadi. Lekin compiler React qoidalariga (render paytida sof bo'lish, props va state'ni mutatsiya qilmaslik) amal qiladigan kodni kutadi. Toza komponent compiler uchun ham yaxshi komponent.
 - **Formalar.** React 19 dagi `useActionState` va `<form action={...}>` Server Function bilan birga yuborish holatini (`isPending`) qo'lda boshqarishni kamaytiradi. Bu "isSubmitting va isError" boolean'larining yana bir tabiiy o'rnini bosadi.
 - **Next.js.** Ma'lumot yuklash ko'pincha Server Component'ga o'tadi va client komponentda fetch effekti umuman qolmaydi (93-dars).
-- **Testlar.** Derived qiymatlar render paytida hisoblanganda Testing Library bilan foydalanuvchi ko'radigan natijani tekshirish oson: effekt va oraliq renderlarni kutish shart emas (69-dars).
+- **Testlar.** Derived qiymatlar render paytida hisoblanganda Testing Library bilan foydalanuvchi ko'radigan natijani tekshirish oson: effekt va oraliq renderlarni kutish shart emas (68-dars).
 
 ## Xulosa
 

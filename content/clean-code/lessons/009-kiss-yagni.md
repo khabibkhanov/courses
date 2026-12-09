@@ -155,7 +155,7 @@ task:
     - `Channel` xaritasi va `channel = "sms"` parametri: cost of carry. Har bir o'quvchi qaysi kanallar mavjudligini va `"no channel"` qachon otilishini tushunishi kerak edi. Endi bitta `SmsSender` bog'liqligi.
     - `MessageTemplate<TContext>` va `locale`: cost of carry va potentsial cost of repair. `throw new Error("unsupported locale")` - ishlatilmaydigan tarmoq. Rus tili kerak bo'lganda uning shakli bugun tasavvur qilganimizdan farq qilishi mumkin (masalan, lokal foydalanuvchi profilidan keladi), shuning uchun bugungi interfeys keyin baribir o'zgarardi.
     - `ReminderScheduler<T>` abstrakt klassi bitta voris bilan: Collapse Hierarchy. Mantiq sof funksiya `isInspectionDueSoon` ga aylandi, uni alohida testlash ham osonroq.
-    - `SmsSender` interfeysi qoldi. Bu spekulyativ emas: u bugungi testlarga xizmat qiladi (Beck'ning birinchi qoidasi, 7-dars) va tashqi tizim chegarasini belgilaydi (50-dars).
+    - `SmsSender` interfeysi qoldi. Bu spekulyativ emas: u bugungi testlarga xizmat qiladi (Beck'ning birinchi qoidasi, 7-dars) va tashqi tizim chegarasini belgilaydi (48-dars).
     - Ikkinchi kanal haqiqatan kerak bo'lganda, `SmsSender` ni `ReminderChannel` ga umumlashtirish bir necha daqiqalik refaktoring. YAGNI aynan shunga tayanadi: kod oddiy va testlangan bo'lgani uchun keyin o'zgartirish arzon.
   checklist:
     - "Har bir spekulyativ element uchun to'lanayotgan xarajat nomlandi"
@@ -227,7 +227,7 @@ Fowler unga qarshi refaktoringlarni ko'rsatadi, ular refactoring.com katalogida 
 - **Change Function Declaration** - ishlatilmaydigan parametrlarni o'chirish.
 - **Remove Dead Code** - hech qayerdan chaqirilmaydigan kodni o'chirish.
 
-Bu smell 75-darsda batafsil ko'riladi.
+Bu smell 74-darsda batafsil ko'riladi.
 
 ### Qaytariladigan va qaytarilmaydigan qarorlar
 

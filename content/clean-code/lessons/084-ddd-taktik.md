@@ -200,7 +200,7 @@ task:
     - `Order` - aggregate ildizi. `lines` private, tashqariga `readonly` ko'rinish beriladi. Ichki qatorni chetlab o'zgartirish imkoni yo'q.
     - Limit tekshiruvi o'zgarish qo'llanishidan oldin bajariladi: invariant buzilgan holat hech qachon obyektda bo'lmaydi (starter'da summa avval o'zgarib, keyin xato otilardi).
     - `total` saqlanadigan maydon emas, hisoblanadi. Bu ikki manba (lines va total) orasidagi nomuvofiqlikni yo'qotadi.
-    - Xatolar biznes tilidagi qiymat sifatida qaytadi (28-dars). Controller ularni HTTP'ga aylantiradi.
+    - Xatolar biznes tilidagi qiymat sifatida qaytadi (44-dars). Controller ularni HTTP'ga aylantiradi.
     - Repository aggregate bo'yicha: `OrderRepository`, `OrderLineRepository` yo'q. Aggregate butunligicha yuklanadi va saqlanadi.
     - `Order` entity: uning tengligi `id` bo'yicha. `OrderLine` bu yerda ichki qiymat, uning alohida identifikatori kerak emas.
   checklist:
@@ -240,7 +240,7 @@ Fowler'ning "ValueObject" maqolasi ikki asosiy xususiyatni ta'kidlaydi.
 
 **Immutability.** Value object o'zgarmas bo'lishi kerak: qiymatni o'zgartirish o'rniga yangi obyekt yaratiladi. Fowler buni aliasing xatosi bilan tushuntiradi: Java 8 dan oldingi kodda `partyDate` va `retirementDate` bitta mutable `Date`ga ishora qilgan, va bayram sanasini shanbaga ko'chirish nafaqaga chiqish sanasini ham ko'chirgan. JavaScript'ning `Date` klassi ham mutable, shuning uchun bu xato bizning stack'da ham real.
 
-Fowler yana bir muhim narsani aytadi: biror narsa value yoki reference obyekt ekanligi **kontekstga bog'liq**. Pochta manzili ko'p tizimlarda oddiy qiymat, lekin xaritalash tizimida havola qilinadigan entity bo'lishi mumkin. Primitive'larni domen tiplariga almashtirish (telefon raqami, mashina davlat raqami) validatsiya va aniqlik beradi (44-dars).
+Fowler yana bir muhim narsani aytadi: biror narsa value yoki reference obyekt ekanligi **kontekstga bog'liq**. Pochta manzili ko'p tizimlarda oddiy qiymat, lekin xaritalash tizimida havola qilinadigan entity bo'lishi mumkin. Primitive'larni domen tiplariga almashtirish (telefon raqami, mashina davlat raqami) validatsiya va aniqlik beradi (41-dars).
 
 ### Entity: identifikator va hayot sikli
 
@@ -365,8 +365,8 @@ Nima o'zgardi:
 
 - **Qoidasiz CRUD.** Agar domen "ma'lumotni saqla va ko'rsat"dan iborat bo'lsa, aggregate faqat getter va setter'lar qopi bo'lib qoladi. Evans DDD'ni murakkab domenlar uchun taklif qiladi, oddiy ma'lumot boshqaruvi uchun emas.
 - **O'qish modellari.** Hisobotlar, dashboard'lar va qidiruv uchun aggregate'larni yuklab, ularni yig'ish sekin va noqulay. O'qish tomonida to'g'ridan-to'g'ri SQL yoki maxsus so'rovlar ancha toza (bu CQRS g'oyasiga yaqin, lekin buni qilish uchun to'liq CQRS kerak emas).
-- **ORM bilan kurash.** Prisma generatsiya qiladigan tiplar oddiy obyektlar, ular klasslarni qaytarmaydi. Har bir aggregate uchun mapper yozish real xarajat. Agar invariantlar oddiy bo'lsa, sof funksiyalar va discriminated union tiplar (45-dars) klass-asosli aggregate'dan arzonroq bo'lishi mumkin.
-- **Hammasi value object.** Har bir `string`ni klassga o'rash (`FirstName`, `LastName`, `Comment`) foyda bermaydi, agar ularda qoida yoki xatti-harakat bo'lmasa. Branded tip (44-dars) ko'pincha yetarli va runtime narxi nol.
+- **ORM bilan kurash.** Prisma generatsiya qiladigan tiplar oddiy obyektlar, ular klasslarni qaytarmaydi. Har bir aggregate uchun mapper yozish real xarajat. Agar invariantlar oddiy bo'lsa, sof funksiyalar va discriminated union tiplar (42-dars) klass-asosli aggregate'dan arzonroq bo'lishi mumkin.
+- **Hammasi value object.** Har bir `string`ni klassga o'rash (`FirstName`, `LastName`, `Comment`) foyda bermaydi, agar ularda qoida yoki xatti-harakat bo'lmasa. Branded tip (41-dars) ko'pincha yetarli va runtime narxi nol.
 - **Juda katta aggregate.** "Kompaniya va uning barcha mashinalari va reyslari" bitta aggregate bo'lsa, har bir GPS nuqtasi butun kompaniyani yuklaydi va bir vaqtdagi yozuvlar doimo to'qnashadi.
 
 ## Stack'da: TypeScript va Prisma

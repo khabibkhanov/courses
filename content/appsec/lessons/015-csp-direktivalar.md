@@ -65,7 +65,7 @@ quiz:
       - "Inline event handler va nonce'siz `<script>` bloklanadi, lekin boshqa vektorlar (masalan, ma'lumot o'zgartirish, sahifani buzish) qolishi mumkin; CSP chuqur himoya qatlami, XSS tuzatishning o'rni emas"
       - "innerHTML CSP bilan ishlamaydi"
     answer: 2
-    explain: "CSP skript bajarilishini cheklaydi, lekin HTML kiritish, formani qayta yo'naltirish (form-action cheklanmasa), tarkibni o'zgartirish kabi zararlar qoladi. Birlamchi himoya output encoding va xavfsiz API (31-34-darslar), CSP esa ikkinchi qatlam."
+    explain: "CSP skript bajarilishini cheklaydi, lekin HTML kiritish, formani qayta yo'naltirish (form-action cheklanmasa), tarkibni o'zgartirish kabi zararlar qoladi. Birlamchi himoya output encoding va xavfsiz API (33-36-darslar), CSP esa ikkinchi qatlam."
 task:
   title: "Qat'iy CSP siyosatini yig'ish"
   prompt: |
@@ -116,8 +116,8 @@ task:
   solutionNotes: |
     - `'strict-dynamic'` bilan host ro'yxati keraksiz: CSP3 brauzerlari uni baribir e'tiborsiz qoldiradi.
     - `object-src 'none'` va `base-uri 'none'`: plagin orqali kod va `<base>` bilan nisbiy URL'larni boshqa hostga burish yo'llari yopiladi.
-    - `frame-ancestors 'none'` sahifani boshqa saytga joylashtirishni taqiqlaydi (37-dars).
-    - Nonce qiymatini validatsiya qilish header'ga `;` yoki qo'shtirnoq kirishini to'sadi. Nonce'ning o'zi har javobda CSPRNG bilan yaratiladi (67-dars).
+    - `frame-ancestors 'none'` sahifani boshqa saytga joylashtirishni taqiqlaydi (39-dars).
+    - Nonce qiymatini validatsiya qilish header'ga `;` yoki qo'shtirnoq kirishini to'sadi. Nonce'ning o'zi har javobda CSPRNG bilan yaratiladi (49-dars).
     - Bu siyosat XSS tuzatishning o'rnini bosmaydi va nonce'siz eski brauzerlar uchun alohida fallback talab qilishi mumkin.
   checklist:
     - "`script-src` nonce va strict-dynamic bilan, unsafe-inline yo'q"
@@ -129,11 +129,11 @@ task:
 
 ## Muammo
 
-Saytda XSS bo'lsa, hujumchi kiritgan skript sahifa kontekstida ishlaydi: cookie'ga (HttpOnly bo'lmasa), DOM'ga, foydalanuvchi nomidan so'rov yuborishga to'liq ega. Output encoding va xavfsiz API (31-34-darslar) asosiy himoya, lekin 100 ming qatorlik kodda bitta joy unutilishi mumkin. Content Security Policy (CSP) shu holat uchun chuqur himoya qatlami: brauzerga qaysi skriptlar bajarilishi mumkinligini oldindan aytib qo'yasiz, shunda kiritilgan skript ruxsat ro'yxatidan o'tmasa bajarilmaydi.
+Saytda XSS bo'lsa, hujumchi kiritgan skript sahifa kontekstida ishlaydi: cookie'ga (HttpOnly bo'lmasa), DOM'ga, foydalanuvchi nomidan so'rov yuborishga to'liq ega. Output encoding va xavfsiz API (33-36-darslar) asosiy himoya, lekin 100 ming qatorlik kodda bitta joy unutilishi mumkin. Content Security Policy (CSP) shu holat uchun chuqur himoya qatlami: brauzerga qaysi skriptlar bajarilishi mumkinligini oldindan aytib qo'yasiz, shunda kiritilgan skript ruxsat ro'yxatidan o'tmasa bajarilmaydi.
 
 Muammo shundaki, CSP'ning ko'p joriy qilingan versiyalari aslida himoya bermaydi. Eng keng tarqalgan xato: `script-src 'self' 'unsafe-inline' https://cdn.example.com`. Bunday siyosat tashqi tomondan "CSP bor" ko'rinadi, auditor tekshiruvdan o'tadi, lekin `'unsafe-inline'` har qanday inline skriptga ruxsat beradi, host ro'yxati esa ruxsat berilgan hostdagi har skriptga. Hujumchi uchun siyosat mavjud emasdek.
 
-Bu dars CSP mexanizmini va qat'iy siyosat shaklini beradi: nonce, hash va `'strict-dynamic'`. Next.js'da joriy qilish (35-dars) va uning clickjacking bilan aloqasi (`frame-ancestors`, 37-dars) alohida. Bu yerda siyosatning o'zi nima ekanini va nima uchun host ro'yxati o'rniga nonce afzal ekanini ko'ramiz.
+Bu dars CSP mexanizmini va qat'iy siyosat shaklini beradi: nonce, hash va `'strict-dynamic'`. Next.js'da joriy qilish (37-dars) va uning clickjacking bilan aloqasi (`frame-ancestors`, 39-dars) alohida. Bu yerda siyosatning o'zi nima ekanini va nima uchun host ro'yxati o'rniga nonce afzal ekanini ko'ramiz.
 
 ## Asosiy g'oya
 
@@ -165,7 +165,7 @@ Host ro'yxati "skript qayerdan kelishi mumkin" deb javob beradi. XSS hujumchisi 
 
 ### Nonce va hash
 
-**Nonce**: server har javobda tasodifiy qiymat yaratadi, header'ga `'nonce-<qiymat>'` qo'yadi va o'zi yozgan har `<script>` ga `nonce="<qiymat>"` atributini qo'shadi. Brauzer faqat nonce mos kelgan skriptni bajaradi. Hujumchi nonce'ni oldindan bilmaydi (u har javobda yangi), shuning uchun kiritgan `<script>` nonce'siz qoladi va bloklanadi. Shart: nonce CSPRNG bilan yaratilishi, har javobda yangi bo'lishi va taxmin qilinmasligi kerak (67-dars). Doimiy nonce yoki javobda ko'rinadigan taxmin qilinadigan nonce siyosatni yo'q qiladi. Cheat Sheet yana ogohlantiradi: barcha `<script>` teglariga nonce qo'shadigan middleware yozmang, chunki hujumchi kiritgan skript ham nonce oladi; nonce haqiqiy shablon mexanizmi orqali qo'shiladi.
+**Nonce**: server har javobda tasodifiy qiymat yaratadi, header'ga `'nonce-<qiymat>'` qo'yadi va o'zi yozgan har `<script>` ga `nonce="<qiymat>"` atributini qo'shadi. Brauzer faqat nonce mos kelgan skriptni bajaradi. Hujumchi nonce'ni oldindan bilmaydi (u har javobda yangi), shuning uchun kiritgan `<script>` nonce'siz qoladi va bloklanadi. Shart: nonce CSPRNG bilan yaratilishi, har javobda yangi bo'lishi va taxmin qilinmasligi kerak (49-dars). Doimiy nonce yoki javobda ko'rinadigan taxmin qilinadigan nonce siyosatni yo'q qiladi. Cheat Sheet yana ogohlantiradi: barcha `<script>` teglariga nonce qo'shadigan middleware yozmang, chunki hujumchi kiritgan skript ham nonce oladi; nonce haqiqiy shablon mexanizmi orqali qo'shiladi.
 
 **Hash**: header'ga skript matnining `'sha256-<base64>'` qiymati qo'yiladi; brauzer matn mos kelgan inline skriptni bajaradi. Statik, o'zgarmas inline skriptlar uchun qulay; matn o'zgarsa hash qayta hisoblanadi.
 
@@ -255,7 +255,7 @@ Qat'iy siyosatni birdan majburiy yoqish ilovani sindiradi: noma'lum inline skrip
 - `<meta http-equiv="Content-Security-Policy">` barcha imkoniyatni qo'llab-quvvatlamaydi: MDN bo'yicha `frame-ancestors`, `report-uri` va `sandbox` direktivalari meta orqali ishlamaydi, Report-Only esa meta orqali yuborilmaydi. Header ishlatish afzal.
 - CSP faqat siyosatga qarab skript bajarilishini cheklaydi. HTML kiritish, kontentni o'zgartirish, formani boshqa manzilga yuborish (`form-action` bo'lmasa) kabi zararlar qolishi mumkin.
 - Inline event handler (`onclick="..."`) va `javascript:` URL qat'iy siyosatda bloklanadi; ularni `addEventListener` ga ko'chirish kerak.
-- Nonce'li siyosat har javob dinamik bo'lishini talab qiladi: to'liq statik, keshlanadigan sahifalarda nonce har so'rovda o'zgarmaydi. Bunday sahifalarda hash yoki o'zgaruvchan qismni alohida yuklash kerak (35-dars).
+- Nonce'li siyosat har javob dinamik bo'lishini talab qiladi: to'liq statik, keshlanadigan sahifalarda nonce har so'rovda o'zgarmaydi. Bunday sahifalarda hash yoki o'zgaruvchan qismni alohida yuklash kerak (37-dars).
 
 ## Misol: unsafe-inline va host ro'yxati
 
@@ -414,19 +414,19 @@ cdn hostidagi tashqi: false
 
 Tuzatish nima uchun yetarli. Invariant: bajariladigan har skript yo nonce'ni tashiydi, yo nonce'li skript tomonidan yaratilgan. Hujumchi har javobda o'zgaradigan nonce'ni bilmaydi, shuning uchun kiritilgan inline skript va uning tashqi manzillari bloklanadi; host ro'yxati yo'qligi sabab CDN hostidagi JSONP yo'li ham yopiladi. Ko'rsatilgan to'rtta hujum (nonce'siz inline, taxmin qilingan nonce, hujumchi hosti, ruxsatli hostdagi skript) yopilgan.
 
-Yopilmagani. Birinchidan, nonce'li skriptning o'zida DOM XSS bo'lsa (masalan, `innerHTML` ga ishonchsiz ma'lumot), CSP buni to'xtatmaydi (34-dars: Trusted Types). Ikkinchidan, nonce sizib chiqsa (masalan, nonce'li sahifa keshlansa va nonce qayta ishlatilsa, yoki hujumchi javobdagi nonce'ni o'qiy olsa) siyosat yo'qoladi. Uchinchidan, `strict-dynamic` ishonchli skript yaratgan har skriptga ishonadi: ishonchli skript hujumchi ma'lumotidan skript yaratsa (`script.src = userInput`), siyosat chetlab o'tiladi. Model hash va `eval` ni ham qamramaydi.
+Yopilmagani. Birinchidan, nonce'li skriptning o'zida DOM XSS bo'lsa (masalan, `innerHTML` ga ishonchsiz ma'lumot), CSP buni to'xtatmaydi (36-dars: Trusted Types). Ikkinchidan, nonce sizib chiqsa (masalan, nonce'li sahifa keshlansa va nonce qayta ishlatilsa, yoki hujumchi javobdagi nonce'ni o'qiy olsa) siyosat yo'qoladi. Uchinchidan, `strict-dynamic` ishonchli skript yaratgan har skriptga ishonadi: ishonchli skript hujumchi ma'lumotidan skript yaratsa (`script.src = userInput`), siyosat chetlab o'tiladi. Model hash va `eval` ni ham qamramaydi.
 
 ## Qachon qo'llamaslik kerak
 
 - Ilova uchun to'liq nazorat yo'q joyda (uchinchi tomon CMS, ko'p marketing skripti) qat'iy CSP doim sinadi. Bunday holatda avval Report-Only bilan nima yuklanayotganini inventarizatsiya qiling; majburiy rejimni skriptlar ro'yxati barqaror bo'lgandan keyin yoqing.
-- Qat'iy CSP'ni "CSP bor, demak XSS tuzatish shart emas" deb ishlatish xato. U chuqur himoya qatlami. Output encoding va xavfsiz API birlamchi (31-34-darslar).
+- Qat'iy CSP'ni "CSP bor, demak XSS tuzatish shart emas" deb ishlatish xato. U chuqur himoya qatlami. Output encoding va xavfsiz API birlamchi (33-36-darslar).
 - Statik hosting va CDN keshlash nonce bilan to'qnashadi: bir xil keshlangan sahifa hammaga bir nonce beradi va nonce taxmin qilinadigan bo'lib qoladi. Bunday joylarda hash'li siyosat yoki nonce'ni edge'da qo'shish kerak.
 - `'unsafe-inline'` fallback eski brauzer uchun himoya yo'qligini anglatadi. Auditoriyangizda eski brauzerlar ulushi katta bo'lmasa, fallbackdan voz kechish mumkin; qaror auditoriyaga bog'liq.
 - Juda kichik, faqat server-render qilingan va hech qanday inline skriptsiz sayt uchun oddiy `script-src 'self'; object-src 'none'; base-uri 'none'` kifoya: murakkab nonce infratuzilmasi ortiqcha.
 
 ## Stack'da: Next.js va Fastify
 
-Next.js'da nonce'li CSP odatda middleware (yoki proxy) orqali har so'rovda yaratiladi va header'ga qo'yiladi; Next.js framework skriptlariga nonce'ni o'zi qo'shadi. Bu dinamik rendering talab qiladi, ya'ni to'liq statik sahifalar bunday nonce ishlata olmaydi. Next.js hujjatiga ko'ra proxy nonce'ni yaratib, uni `Content-Security-Policy` header'iga va `x-nonce` so'rov header'iga qo'yadi; render vaqtida Next.js header'dagi `'nonce-...'` ni topib, uni framework skriptlari, sahifa bundle'lari va `nonce` prop'li `<Script>` komponentlariga o'zi qo'shadi. Statik sahifalar build vaqtida yaratiladi va so'rov header'lari yo'q, shuning uchun ularda nonce bo'lmaydi. Development'da React `eval` ishlatgani uchun `'unsafe-eval'` kerak, production'da kerak emas. To'liq joriy qilish 35-darsda.
+Next.js'da nonce'li CSP odatda middleware (yoki proxy) orqali har so'rovda yaratiladi va header'ga qo'yiladi; Next.js framework skriptlariga nonce'ni o'zi qo'shadi. Bu dinamik rendering talab qiladi, ya'ni to'liq statik sahifalar bunday nonce ishlata olmaydi. Next.js hujjatiga ko'ra proxy nonce'ni yaratib, uni `Content-Security-Policy` header'iga va `x-nonce` so'rov header'iga qo'yadi; render vaqtida Next.js header'dagi `'nonce-...'` ni topib, uni framework skriptlari, sahifa bundle'lari va `nonce` prop'li `<Script>` komponentlariga o'zi qo'shadi. Statik sahifalar build vaqtida yaratiladi va so'rov header'lari yo'q, shuning uchun ularda nonce bo'lmaydi. Development'da React `eval` ishlatgani uchun `'unsafe-eval'` kerak, production'da kerak emas. To'liq joriy qilish 37-darsda.
 
 Fastify yoki NestJS'da (server-render shablon bilan) nonce uchun `@fastify/helmet` ishlatiladi: uning `enableCSPNonces: true` opsiyasi har javobga nonce yaratadi va uni `reply.cspNonce.script` hamda `reply.cspNonce.style` orqali beradi. NestJS'ning o'z `app.useSecurityHeaders()` metodi esa CSP direktiva qiymatlari uchun faqat satr, ro'yxat, boolean va `null` ni qabul qiladi, nonce hosil qiladigan funksiyalarni qabul qilmaydi; shuning uchun nonce kerak bo'lsa Helmet'dan to'g'ridan-to'g'ri foydalaniladi. Nest'ning `reportOnly: true` opsiyasi esa Report-Only bosqichi uchun qulay. Quyidagi kod ishga tushirilmaydi (kutubxona kerak), sintaksis jihatidan to'g'ri TypeScript.
 
@@ -447,7 +447,7 @@ app.get("/", async (req, reply) => {
 ```
 
 
-`enableCSPNonces` va `reply.cspNonce` @fastify/helmet README'sida bayon qilingan; plugin manba kodi va testlari esa nonce'ning policy'ga qanday qo'shilishini ko'rsatadi: plugin `script-src` (yoki `scriptSrc`) va `style-src` (yoki `styleSrc`) massivining oxiriga `'nonce-<qiymat>'` qo'shadi, massivni nusxalaydi (siz bergan obyekt o'zgarmaydi) va `directives` bermasangiz Helmet'ning standart direktivalaridan foydalanadi. U `'strict-dynamic'` qo'shmaydi: kerak bo'lsa uni o'zingiz `scriptSrc` ga yozasiz va javob header'ini integratsiya testi bilan tekshirasiz. Yuqoridagi parcha foydalanuvchi ma'lumotini HTML'ga qo'shmaydi; real shablon mexanizmi esa chiqishni escape qilishi shart (32-dars).
+`enableCSPNonces` va `reply.cspNonce` @fastify/helmet README'sida bayon qilingan; plugin manba kodi va testlari esa nonce'ning policy'ga qanday qo'shilishini ko'rsatadi: plugin `script-src` (yoki `scriptSrc`) va `style-src` (yoki `styleSrc`) massivining oxiriga `'nonce-<qiymat>'` qo'shadi, massivni nusxalaydi (siz bergan obyekt o'zgarmaydi) va `directives` bermasangiz Helmet'ning standart direktivalaridan foydalanadi. U `'strict-dynamic'` qo'shmaydi: kerak bo'lsa uni o'zingiz `scriptSrc` ga yozasiz va javob header'ini integratsiya testi bilan tekshirasiz. Yuqoridagi parcha foydalanuvchi ma'lumotini HTML'ga qo'shmaydi; real shablon mexanizmi esa chiqishni escape qilishi shart (34-dars).
 
 ## Xulosa
 

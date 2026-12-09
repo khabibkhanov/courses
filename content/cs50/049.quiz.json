@@ -2,109 +2,89 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "HTML sahifada kitobni o'chirish uchun `<form method=\"delete\" action=\"/books/7\">` yozildi. Tugma bosilganda nima bo'ladi?",
-      "options": [
-        "Brauzer DELETE so'rovini yuboradi va kitob o'chadi",
-        "Brauzer `delete` ni noto'g'ri qiymat deb hisoblaydi va GET /books/7 yuboradi - kitob ko'rsatiladi, o'chmaydi",
-        "Brauzer formani umuman yubormaydi va konsolga xato chiqaradi",
-        "Brauzer POST yuboradi, Flask uni avtomatik DELETE ga aylantiradi"
-      ],
+      "q": "`10.20.0.0/22` tarmog'ida nechta manzil bor va ulardan nechtasini qurilmalarga berish mumkin?",
+      "options": ["22 ta va 20 ta", "1024 ta va 1022 ta", "4096 ta va 4094 ta", "256 ta va 254 ta"],
       "answer": 1,
-      "why": "Forma `method` atributi faqat get, post va dialog ni qabul qiladi; boshqa qiymat sukutdagi GET ga tushadi. Shuning uchun HTML ilovada o'chirish `POST /books/7/delete` ko'rinishida quriladi."
+      "why": "Host qismi 32 - 22 = 10 bit: 2^10 = 1024 ta manzil. Tarmoq manzili va broadcast ayriladi: 1022 ta."
     },
     {
-      "q": "Flask hujjatlarida route funksiyasi \"view function\" deb ataladi. MVC nuqtai nazaridan u qaysi qism?",
+      "q": "`172.16.5.9` manzilining ikkinchi okteti (16) binary ko'rinishda qanday yoziladi?",
+      "options": ["00010000", "00001000", "00010110", "10000000"],
+      "answer": 0,
+      "why": "16 = 2^4, ya'ni 8 bitli yozuvda faqat o'ngdan beshinchi bit 1: 00010000."
+    },
+    {
+      "q": "Bitta TCP segmenti ichidagi foydali ma'lumot 1460 bayt. 14 600 bayt yuborilganda yo'lda 3-segment yo'qoldi. Nima bo'ladi?",
       "options": [
-        "View - chunki HTML qaytaradi",
-        "Model - chunki bazaga murojaat qiladi",
-        "Controller - so'rovni qabul qilib, modelni chaqiradi va qaysi view yoki redirect qaytarishni hal qiladi",
-        "MVC'ning hech bir qismiga to'g'ri kelmaydi"
+        "Qabul qiluvchi 3-segmentsiz faylni oladi, ilova xatoni o'zi topishi kerak",
+        "Butun ulanish uziladi va handshake qaytadan boshlanadi",
+        "Jo'natuvchi bu ma'lumot uchun tasdiq olmaydi va uni qayta yuboradi, ilova esa baytlarni to'g'ri tartibda oladi",
+        "Router yo'qolgan segmentni o'z xotirasidan tiklaydi"
       ],
       "answer": 2,
-      "why": "MVC'dagi view - Jinja shablon (yoki `jsonify`), model - SQL va qoidalar. Route funksiyasi ularni bog'laydi, ya'ni controller vazifasini bajaradi."
+      "why": "TCP tasdiq (ACK) va taymer bilan yo'qotishni payqaydi va qayta yuboradi; tartib raqamlari bo'yicha ilovaga baytlar to'g'ri tartibda beriladi."
     },
     {
-      "q": "Bitta so'rov ichida `get_db()` uch marta chaqirildi, keyin ikkinchi so'rov keldi va unda ham bir marta chaqirildi. Jami nechta ulanish ochiladi?",
-      "options": ["4", "1", "3", "2"],
+      "q": "3-way handshake da mijoz SYN bilan seq=700 yubordi, server SYN-ACK bilan seq=3000 javob berdi. Mijozning uchinchi segmentidagi ack qiymati qancha?",
+      "options": ["701", "3000", "700", "3001"],
       "answer": 3,
-      "why": "Birinchi so'rovda ulanish `g.db` da saqlanadi va qayta ishlatiladi (1 ta). `g` so'rov tugaganda tozalanadi va teardown ulanishni yopadi, shuning uchun ikkinchi so'rov yangisini ochadi (yana 1 ta)."
+      "why": "ACK - kutilayotgan keyingi raqam. Serverning SYN i 3000 raqamini egallaydi, shuning uchun mijoz 3001 ni kutadi."
     },
     {
-      "q": "Dasturchi testlarda `app.config[\"DATABASE\"] = \":memory:\"` qo'ydi. Birinchi so'rov jadval yaratib kitob qo'shdi, ikkinchi so'rov esa `no such table: books` berdi. Sababi?",
+      "q": "Onlayn video qo'ng'iroq ilovasi ovozni UDP orqali yuboradi. Buning eng to'g'ri sababi qaysi?",
       "options": [
-        "`get_db()` har so'rovda yangi ulanish ochadi, `:memory:` esa har ulanishga alohida bo'sh baza beradi",
-        "`commit()` chaqirilmagan",
-        "SQLite xotiradagi bazada jadval yaratishga ruxsat bermaydi",
-        "`teardown_appcontext` jadvallarni o'chiradi"
+        "Kechikib kelgan ovoz bo'lagi endi foydasiz, uni kutib qayta yuborishdan ko'ra tashlab ketish yaxshi",
+        "UDP paketlari hech qachon yo'qolmaydi",
+        "UDP ma'lumotni avtomatik shifrlaydi",
+        "TCP ovozli ma'lumotni uzata olmaydi"
       ],
       "answer": 0,
-      "why": "Har `:memory:` ulanishi mustaqil baza. Bir nechta ulanish bitta xotira bazasini ko'rishi uchun `file:nom?mode=memory&cache=shared` URI va `uri=True` kerak."
+      "why": "UDP handshake va qayta yuborishsiz ishlaydi. Real vaqt ovozida kechikish yo'qotishdan yomonroq, shuning uchun kafolatsiz, lekin tez protokol tanlanadi."
     },
     {
-      "q": "`create_book()` `INSERT` bajaradi, lekin `commit()` chaqirmaydi. Route 303 bilan kitob sahifasiga redirect qiladi. Keyingi `GET /books/1` nima qaytaradi va nega?",
-      "options": [
-        "200, chunki `INSERT` darhol diskka yoziladi",
-        "500, chunki tranzaksiya ochiq qolgan",
-        "404, chunki commit qilinmagan tranzaksiya ulanish teardown'da yopilganda bekor bo'ladi",
-        "303, chunki Flask redirect'ni takrorlaydi"
-      ],
-      "answer": 2,
-      "why": "Python `sqlite3` INSERT oldidan tranzaksiya ochadi. Commit'siz `close()` o'zgarishni saqlamaydi, shuning uchun keyingi so'rov kitobni topmaydi va controller 404 qaytaradi."
-    },
-    {
-      "q": "Nega muvaffaqiyatli `POST /books` dan keyin sahifa to'g'ridan-to'g'ri emas, 303 redirect bilan qaytariladi?",
-      "options": [
-        "303 javob 200 dan tezroq yuboriladi",
-        "Aks holda foydalanuvchi sahifani yangilasa brauzer POST ni qayta yuboradi va kitob ikki marta yaratiladi",
-        "Jinja shablonlari POST so'roviga javob bera olmaydi",
-        "HTTP standarti POST'ga 200 qaytarishni taqiqlaydi"
-      ],
+      "q": "Domen egasi serverni yangi IP ga ko'chirdi. DNS yozuvining TTL qiymati 7200 edi. Ko'chirishdan bir daqiqa oldin shu nomni so'ragan foydalanuvchi eng yomon holatda eski manzilni qancha vaqt ko'rishi mumkin?",
+      "options": ["1 daqiqa", "Taxminan 2 soat", "Darhol yangi manzilni ko'radi", "Doimo, kesh hech qachon tozalanmaydi"],
       "answer": 1,
-      "why": "Post/Redirect/Get: redirect'dan keyin brauzerning oxirgi so'rovi GET bo'ladi va uni yangilash xavfsiz. Validatsiya xatosida esa forma 400 bilan qaytariladi, redirect qilinmaydi."
+      "why": "Resolver javobni TTL = 7200 soniya (2 soat) davomida keshda saqlaydi, shuning uchun eski javob taxminan 2 soat qaytariladi."
     },
     {
-      "q": "Route `@app.get(\"/books/<int:book_id>\")`. `GET /books/abc` va `GET /books/99` (bunday kitob yo'q) uchun javoblar qanday farq qiladi?",
+      "q": "Rekursiv resolverning keshi bo'sh. U `docs.example.org` ni topish uchun qaysi tartibda so'raydi?",
       "options": [
-        "Ikkalasi 404, lekin `/books/abc` da route umuman mos kelmaydi (konverter rad etadi), `/books/99` da esa route ishlaydi va `abort(404)` chaqiradi",
-        "`/books/abc` 400, `/books/99` 404",
-        "`/books/abc` 500 (int() xatosi), `/books/99` 404",
-        "Ikkalasi ham 200 bo'sh sahifa bilan"
-      ],
-      "answer": 0,
-      "why": "`int` konverteri faqat raqamli segmentni qabul qiladi, shuning uchun `abc` hech qaysi route'ga mos kelmaydi. `99` esa funksiyaga yetadi, model `None` qaytaradi va controller 404 beradi."
-    },
-    {
-      "q": "Kitoblar ro'yxati sahifasi 50 ta kitobni oladi, keyin sikl ichida har kitob uchun muallif nomini alohida `SELECT` bilan so'raydi. Bitta sahifaga nechta SQL so'rov ketadi va qanday tuzatiladi?",
-      "options": [
-        "50; indeks qo'shish kerak",
-        "1; SQLite so'rovlarni avtomatik birlashtiradi",
-        "100; `LIMIT` qo'shish kerak",
-        "51; bitta `JOIN` bilan 1 ta so'rovga tushiriladi"
+        "Authoritative server, keyin TLD, keyin root",
+        "Faqat root server, u hamma nomlarni biladi",
+        "TLD server, keyin root, keyin authoritative",
+        "Root server, keyin .org TLD server, keyin example.org authoritative server"
       ],
       "answer": 3,
-      "why": "1 ta ro'yxat so'rovi + 50 ta muallif so'rovi = 51 (N+1 muammosi). `books` va `authors` ni `JOIN` qilib, hammasini bitta so'rovda olish mumkin."
+      "why": "DNS ierarxik: root faqat TLD serverlarini, TLD esa domenning authoritative serverlarini biladi; yakuniy javobni authoritative server beradi."
     },
     {
-      "q": "JSON API'da muvaffaqiyatli `DELETE /api/books/7` uchun eng mos javob qaysi?",
+      "q": "Uydagi ikki kompyuter (`192.168.1.10` va `192.168.1.11`) bir vaqtda bitta serverga ulanmoqda, uyda esa bitta public IP bor. Server javobi to'g'ri kompyuterga qanday yetib boradi?",
       "options": [
-        "303 va `Location: /api/books`",
-        "204 No Content, tanasiz",
-        "200 va HTML sahifa \"O'chirildi\"",
-        "201 Created"
+        "Server ikkala kompyuterning private manzilini ko'radi va to'g'ridan-to'g'ri javob beradi",
+        "Router NAT jadvalida har bir ulanish uchun tashqi port va ichki manzil:port mosligini saqlaydi va javobni shu bo'yicha qaytaradi",
+        "Javob ikkala kompyuterga yuboriladi, keraksizi tashlanadi",
+        "DNS qaysi kompyuterga yuborishni aytadi"
       ],
       "answer": 1,
-      "why": "API mijozi redirect'ga muhtoj emas. 204 \"bajarildi, qaytaradigan tana yo'q\" degani; 201 esa yangi resurs yaratilganda va `Location` bilan qaytariladi."
+      "why": "NAT chiquvchi paketda private manzil va portni public manzil va bo'sh portga almashtiradi va bu moslikni eslab, javobni ichkaridagi to'g'ri qurilmaga qaytaradi."
     },
     {
-      "q": "Tahrirlash route'ida `db.execute(\"UPDATE books SET title = ?, author = ?, year = ?\", (t, a, y))` yozildi. Natija qanday bo'ladi?",
+      "q": "Nima uchun port raqami 65 535 dan katta bo'la olmaydi?",
       "options": [
-        "Xato: `UPDATE` uchun `WHERE` majburiy",
-        "Faqat birinchi kitob yangilanadi",
-        "Jadvaldagi barcha kitoblar bir xil nom, muallif va yilga ega bo'ladi",
-        "Hech narsa o'zgarmaydi, chunki `id` berilmagan"
+        "IANA shuncha port ro'yxatga olgan",
+        "Operatsion tizim ko'proq dasturni ishga tushira olmaydi",
+        "TCP va UDP sarlavhalarida port uchun 16 bit ajratilgan: 2^16 - 1 = 65 535",
+        "IPv4 manzil 32 bit bo'lgani uchun portga yarmi qoladi"
       ],
       "answer": 2,
-      "why": "`WHERE` siz `UPDATE` barcha qatorlarga qo'llanadi. To'g'risi - `... WHERE id = ?` va `book_id` parametr sifatida; `cursor.rowcount == 1` tekshiruvi xatoni ko'rsatadi."
+      "why": "Port maydoni 16 bitli unsigned son: 0 dan 2^16 - 1 = 65 535 gacha."
+    },
+    {
+      "q": "`ping` natijasida `ttl=52` ko'rindi. Server javobni TTL = 64 bilan yuborgan deb faraz qilsak, javob paketi nechta routerdan o'tgan?",
+      "options": ["52", "64", "116", "12"],
+      "answer": 3,
+      "why": "Har bir router TTL ni 1 ga kamaytiradi: 64 - 52 = 12 ta router."
     }
   ]
 }

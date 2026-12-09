@@ -180,7 +180,7 @@ Konstanta nomi bir qidiruvda qoidaning barcha ishlatilgan joylarini topadi. Type
 
 String literal'lar ham magic bo'lishi mumkin: `status === "pd"`, `role === "adm"`, `event.type === "fuel_drop_v2"`. Ular uchun TypeScript'da konstantadan yaxshiroq yechim bor: **string literal union tip**. `type OrderStatus = "pending" | "paid" | "cancelled"` e'lon qilinsa, `"piad"` deb xato yozish kompilyatsiya xatosi bo'ladi, IDE esa barcha qiymatlarni avtoto'ldiradi. Bunday holatda har bir string uchun alohida `const PAID = "paid"` yaratish ko'pincha ortiqcha qatlam: string'ning o'zi allaqachon ma'noli va tip bilan himoyalangan.
 
-Bunda e'tibor beradigan nozik joy: union tip faqat kompilyatsiya vaqtida himoya qiladi. Agar qiymat tashqaridan (API, DB, query param) kelsa, u avval tekshirilishi kerak (45-dars, Zod bilan parse qilish).
+Bunda e'tibor beradigan nozik joy: union tip faqat kompilyatsiya vaqtida himoya qiladi. Agar qiymat tashqaridan (API, DB, query param) kelsa, u avval tekshirilishi kerak (42-dars, Zod bilan parse qilish).
 
 ### Talaffuz va qisqartmalar
 
@@ -237,7 +237,7 @@ Nima o'zgardi:
 
 - **`zn === 1` -> `SpeedZone` union tipi.** Raqamli kod string literal'ga aylandi va tip bilan cheklandi. Uchinchi zona (`"school"`) qo'shilsa, kompilyator `SPEED_LIMIT_KMH` jadvalini to'ldirishni talab qiladi.
 - **Chegaralar jadvalda.** `60` va `90` endi qidiriladi (`SPEED_LIMIT_KMH`) va ularning ma'nosi bitta joyda.
-- **`250` nomlandi va izohlandi.** Nom "nima"ni aytadi, komment esa "nega"ni (GPS shovqini). Bu kommentning to'g'ri ishlatilishi: nom bera olmaydigan sababni tushuntiradi (32-dars).
+- **`250` nomlandi va izohlandi.** Nom "nima"ni aytadi, komment esa "nega"ni (GPS shovqini). Bu kommentning to'g'ri ishlatilishi: nom bera olmaydigan sababni tushuntiradi (29-dars).
 - **Barcha nomlar talaffuz qilinadi.** `chkSpd` emas, `findSpeedingPoints`.
 
 ## Qachon qo'llamaslik kerak
@@ -254,7 +254,7 @@ Nima o'zgardi:
 - **Birlik nomda.** `timeout: 30` - soniyami, millisekundmi? Node.js API'larining ko'pchiligi millisekund kutadi, ba'zi kutubxonalar soniya. `_MS`, `_SECONDS`, `_UZS`, `_KM` suffikslari bu xatoni nomda ushlaydi.
 - **NestJS injection token'lari.** `@Inject("CONFIG")` dagi string magic literal. Uni eksport qilinadigan konstanta (`export const TELEMETRY_CONFIG = Symbol("TELEMETRY_CONFIG")`) yoki klass token qilish xato yozishni oldini oladi va qidirishni osonlashtiradi.
 - **React'da breakpoint va z-index.** `zIndex: 1300`, `@media (max-width: 768px)` - bu magic number'lar dizayn tizimining qarorlari. Ularni dizayn token'lari (`theme.zIndex.modal`, `breakpoints.tablet`) orqali ishlatish ularni qidiriladigan qiladi.
-- **`as const` obyektlar.** `const FuelEventType = { Refuel: "refuel", Drain: "drain" } as const;` ham qiymatlarni, ham tipni (`typeof FuelEventType[keyof typeof FuelEventType]`) bitta joyda beradi. Bu `enum`ga muqobil (19-dars).
+- **`as const` obyektlar.** `const FuelEventType = { Refuel: "refuel", Drain: "drain" } as const;` ham qiymatlarni, ham tipni (`typeof FuelEventType[keyof typeof FuelEventType]`) bitta joyda beradi. Bu `enum`ga muqobil (18-dars).
 
 ## Xulosa
 

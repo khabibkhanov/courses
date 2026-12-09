@@ -626,6 +626,12 @@ pkg-time:
   year: 2026
   kind: docs
   url: https://pkg.go.dev/time
+go123:
+  title: "Go 1.23 Release Notes"
+  author: Go team
+  year: 2024
+  kind: docs
+  url: https://go.dev/doc/go1.23
 go124:
   title: "Go 1.24 Release Notes"
   author: Go team

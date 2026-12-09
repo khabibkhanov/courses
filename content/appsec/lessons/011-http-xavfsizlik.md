@@ -129,7 +129,7 @@ Backend dasturchi HTTP'ni "so'rov keladi, JSON qaytadi" deb biladi. Xavfsizlik n
 
 Production'da bu ikki xil og'riqqa olib keladi. Birinchisi, ilova so'rovdagi qiymatga ishonib, undan xavfsizlik qarori chiqaradi. Eng ko'p uchraydigan ikki holat: parol tiklash havolasini `Host` header'idan yig'ish va mijoz IP'sini `X-Forwarded-For` dan olib, rate limit yoki audit logda ishlatish. Ikkalasida ham kod "ishlaydi", testlar o'tadi, chunki oddiy foydalanuvchi to'g'ri qiymat yuboradi. Hujumchi esa shu maydonni almashtiradi.
 
-Ikkinchisi, so'rov bir emas, bir necha komponentdan o'tadi: CDN, yuklama balanseri, reverse proxy, WAF, ilova serveri, framework. Har biri HTTP xabarini o'z parseri bilan o'qiydi. Ikki parser bir xabarga turli ma'no bersa, birinchisi tekshirgan narsa ikkinchisi bajargan narsadan farq qiladi. Bu parser differential deb ataladi va request smuggling (20-dars) hamda ko'p cache hujumlarining ildizi. OWASP Top 10:2025 da A02 Security Misconfiguration kategoriyasi aynan shunday qatlamlararo noto'g'ri sozlamalarni qamrab oladi.
+Ikkinchisi, so'rov bir emas, bir necha komponentdan o'tadi: CDN, yuklama balanseri, reverse proxy, WAF, ilova serveri, framework. Har biri HTTP xabarini o'z parseri bilan o'qiydi. Ikki parser bir xabarga turli ma'no bersa, birinchisi tekshirgan narsa ikkinchisi bajargan narsadan farq qiladi. Bu parser differential deb ataladi va request smuggling (20-dars) hamda ko'p cache hujumlarining (21-dars) ildizi. OWASP Top 10:2025 da A02 Security Misconfiguration kategoriyasi aynan shunday qatlamlararo noto'g'ri sozlamalarni qamrab oladi.
 
 Bu dars 2-modulning boshi: biz brauzer va HTTP xavfsizlik modelini quramiz. Avval so'rovning qaysi qismi kimning nazoratida ekanini aniqlaymiz, keyin parser farqlari qayerda tug'ilishini ko'ramiz.
 
@@ -137,7 +137,7 @@ Bu dars 2-modulning boshi: biz brauzer va HTTP xavfsizlik modelini quramiz. Avva
 
 ### So'rov hujumchi nazoratidagi matn
 
-HTTP/1.1 xabari (RFC 9112) matn qatorlaridan iborat: start-line, header maydonlari, bo'sh qator, body. Semantika (metod, status kod, header ma'nolari) RFC 9110 da, xabarni baytlardan ajratish qoidalari RFC 9112 da bayon etilgan. Xavfsizlik uchun asosiy qoida oddiy: so'rovdagi hamma narsa kirish ma'lumoti (untrusted input), uni tasdiqlanmaguncha biror qaror asosi qilmang. Bu 21-darsdan boshlanadigan injection modulining ham asosi.
+HTTP/1.1 xabari (RFC 9112) matn qatorlaridan iborat: start-line, header maydonlari, bo'sh qator, body. Semantika (metod, status kod, header ma'nolari) RFC 9110 da, xabarni baytlardan ajratish qoidalari RFC 9112 da bayon etilgan. Xavfsizlik uchun asosiy qoida oddiy: so'rovdagi hamma narsa kirish ma'lumoti (untrusted input), uni tasdiqlanmaguncha biror qaror asosi qilmang. Bu 22-darsdan boshlanadigan injection modulining ham asosi.
 
 Quyidagi jadval avtopark platformasidagi odatiy so'rov qismlarini va ularga ishonish darajasini ko'rsatadi (bu kursning ishchi tasnifi):
 
@@ -207,7 +207,7 @@ HTTP/1.1 da bir TCP ulanishida ketma-ket ko'p so'rov o'tishi mumkin, shuning uch
 
 ### Normalizatsiya tartibi
 
-Ikkinchi manba: tekshirish va ishlatish orasida qiymat o'zgaradi. Misol: WAF `/admin` yo'lini bloklaydi, lekin ilova `//admin`, `/%61dmin` yoki `/admin/.` ni normalizatsiya qilib `/admin` ga keltiradi. Qoida: tekshirishni normalizatsiyadan keyin, ishlatiladigan shaklda bajaring, va bitta joyda. Bu 26-dars (path traversal) va 38-dars (open redirect) uchun ham asos.
+Ikkinchi manba: tekshirish va ishlatish orasida qiymat o'zgaradi. Misol: WAF `/admin` yo'lini bloklaydi, lekin ilova `//admin`, `/%61dmin` yoki `/admin/.` ni normalizatsiya qilib `/admin` ga keltiradi. Qoida: tekshirishni normalizatsiyadan keyin, ishlatiladigan shaklda bajaring, va bitta joyda. Bu 27-dars (path traversal) va 40-dars (open redirect) uchun ham asos.
 
 ### Proxy zanjiridagi ishonch
 
@@ -311,7 +311,7 @@ console.log("3)", clientIp({ "x-forwarded-for": "1.2.3.4" }, "10.0.0.2", 0));
 
 Tuzatish nima uchun yetarli. Birinchi hujumda havola domeni endi hujumchi nazoratidan chiqdi: u ilova konfiguratsiyasida, shuning uchun `Host` qanday bo'lmasin, havola o'zgarmaydi. Invariant: xavfsizlik qaroriga ta'sir qiluvchi qiymat so'rovdan emas, ishonchli manbadan keladi. Ikkinchi hujumda mijoz yozgan `1.2.3.4` o'ngdan sanalganda tushib qoladi, chunki ishonchli proxy qo'shgan yozuv oxirida. Uchinchi holatda proxy yo'q: header butunlay e'tiborsiz.
 
-Nima yopilmadi. Agar ilova yuklama balanserni chetlab, to'g'ridan-to'g'ri internetga ochiq bo'lsa, `socketIp` proxy emas va hujumchi butun ro'yxatni o'zi yozadi: tarmoq darajasida ilovaga faqat proxy'dan kirishga ruxsat bering. Ko'p domenli (har tenant uchun `alfa.fleet.example`) tizimlarda bazaviy URL tenant konfiguratsiyasidan olinadi, `Host` esa ruxsat etilgan ro'yxat bilan solishtiriladi. Tiklash tokenining o'zi uchun esa CSPRNG va qisqa muddat kerak (67-dars), bu yerda ko'rsatilmagan.
+Nima yopilmadi. Agar ilova yuklama balanserni chetlab, to'g'ridan-to'g'ri internetga ochiq bo'lsa, `socketIp` proxy emas va hujumchi butun ro'yxatni o'zi yozadi: tarmoq darajasida ilovaga faqat proxy'dan kirishga ruxsat bering. Ko'p domenli (har tenant uchun `alfa.fleet.example`) tizimlarda bazaviy URL tenant konfiguratsiyasidan olinadi, `Host` esa ruxsat etilgan ro'yxat bilan solishtiriladi. Tiklash tokenining o'zi uchun esa CSPRNG va qisqa muddat kerak (49-dars), bu yerda ko'rsatilmagan.
 
 ## Qachon qo'llamaslik kerak
 
@@ -339,7 +339,7 @@ app.post("/auth/reset", async (req, reply) => {
   req.log.info({ ip: req.ip }, "reset requested");
 
   const { email } = req.body as { email: string };
-  const token = await createResetToken(email); // 67-dars: CSPRNG, qisqa muddat
+  const token = await createResetToken(email); // 49-dars: CSPRNG, qisqa muddat
   const link = `${APP_ORIGIN}/reset?token=${encodeURIComponent(token)}`;
   await sendMail(email, link);
 

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { db } from "@/lib/db";
+import { lessonDb } from "@/lib/renumber-db";
 import { FEEDBACK_STATUSES } from "@/lib/feedback";
 import { PASSWORD_MIN, changeCredentials, login, logout, requireAdmin } from "@/lib/auth";
 
@@ -39,7 +39,7 @@ export async function changeCredentialsAction(_: FormState, form: FormData): Pro
 /** Matnga izoh holatini o'zgartirish. */
 export async function setFeedbackStatus(formData: FormData) {
   await requireAdmin();
-  const sql = db();
+  const sql = await lessonDb();
   const id = Number(formData.get("id"));
   const status = String(formData.get("status"));
   if (!sql || !Number.isInteger(id) || !(status in FEEDBACK_STATUSES)) return;

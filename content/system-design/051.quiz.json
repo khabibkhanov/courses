@@ -2,99 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Modular monolitni oddiy monolitdan nima ajratadi?",
+      "q": "Normal holatda 1 000 hodisa/s keladi, projection quvvati 2 500/s. Ommaviy import 5 daqiqa davomida 4 000 hodisa/s beradi. Import tugagach (kelish yana 1 000/s) navbat taxminan necha soniyada tozalanadi?",
       "options": [
-        "Modular monolit bir nechta process sifatida deploy qilinadi",
-        "Bitta deploy birligi, lekin domenlar orasidagi chegaralar (public API, ma'lumot egaligi) qat'iy majburlangan",
-        "Har bir modul alohida bazaga ega bo'lishi shart",
-        "Modular monolit faqat NestJS da bo'ladi"
-      ],
-      "answer": 1,
-      "why": "Deploy birligi bir xil (1 ta). Farq - modullar faqat ochiq interfeys orqali gaplashadi va boshqa modul jadvaliga to'g'ridan-to'g'ri yozmaydi."
-    },
-    {
-      "q": "Foydalanuvchi so'rovi 6 ta servisdan parallel javob kutadi, har birining p99 qiymati 50 ms. So'rovlarning taxminan qancha qismi kamida bitta servisning sekin dumiga tushadi?",
-      "options": ["1%", "Taxminan 6%", "50%", "0.01%"],
-      "answer": 1,
-      "why": "1 - 0.99^6 ≈ 0.059. Har servis 1% sekin bo'lsa ham, ko'p servisga bog'liq so'rov tail latency'ni ko'proq his qiladi."
-    },
-    {
-      "q": "Ketma-ket bog'langan 5 ta servisning har biri 99.9% mavjud. Zanjirning umumiy mavjudligi taxminan qancha?",
-      "options": ["99.9%", "99.95%", "99.5%", "95%"],
-      "answer": 2,
-      "why": "0.999^5 ≈ 0.995. Har bir qo'shimcha sinxron bog'liqlik mavjudlikni kamaytiradi."
-    },
-    {
-      "q": "Qaysi holat distributed monolith belgisi?",
-      "options": [
-        "Servislar Kafka orqali event almashadi",
-        "Har bir servis o'z bazasiga ega va mustaqil deploy qilinadi",
-        "Uchta servis bitta PostgreSQL sxemasiga to'g'ridan-to'g'ri yozadi va har release'da birga deploy qilinadi",
-        "Bitta NestJS kod bazasidan api va worker rollari alohida ishga tushiriladi"
+        "~180 s",
+        "~225 s",
+        "~300 s",
+        "~450 s"
       ],
       "answer": 2,
-      "why": "Umumiy sxema va birga deploy - mustaqillik yo'q, lekin tarmoq narxi bor. Bu ikkala dunyoning yomon tomoni."
+      "why": "Import davomida to'planish (4 000 - 2 500) x 300 = 450 000 hodisa. Tozalanish tezligi 2 500 - 1 000 = 1 500/s, ya'ni 450 000 / 1 500 = 300 s."
     },
     {
-      "q": "5 kishilik jamoa yangi mahsulot boshlamoqda, domen hali aniq emas. Eng asosli boshlang'ich tanlov qaysi?",
+      "q": "Command handler bazaga yozadi, keyin Kafka'ga hodisa yuboradi. Ikkalasi orasida jarayon qulasa nima bo'ladi?",
       "options": [
-        "Har bir obyekt uchun alohida microservice",
-        "Majburlangan chegaralarga ega modular monolit",
-        "Serverless funksiyalar to'plami, har endpoint alohida",
-        "Chegarasiz klassik monolit, keyin hammasini qayta yozish"
-      ],
-      "answer": 1,
-      "why": "Chegaralar noaniq bo'lganda ularni monolit ichida ko'chirish arzon refaktor. Microservice premium kichik jamoada o'zini oqlamaydi, chegarasiz monolit esa keyin ajratishni qiyinlashtiradi."
-    },
-    {
-      "q": "Amazon Prime Video monitoring servisi misolining to'g'ri saboqi qaysi?",
-      "options": [
-        "Microservice'lar har doim monolitdan qimmat",
-        "AWS Step Functions'dan foydalanmaslik kerak",
-        "Juda katta hajmli ma'lumot oqimini komponentlar orasida tarmoq va S3 orqali uzatish qimmat, chegarani zich oqim o'rtasidan o'tkazmaslik kerak",
-        "Prime Video butun arxitekturasini monolitga o'tkazdi"
+        "Kafka hodisani avtomatik tiklaydi, chunki baza yozuvi mavjud",
+        "Baza tranzaksiyasi avtomatik orqaga qaytariladi",
+        "Write model o'zgargan, hodisa yo'q: read model abadiy sinxronlashmaydi (dual write)",
+        "Hech narsa bo'lmaydi, projection keyinroq bazani o'qib oladi"
       ],
       "answer": 2,
-      "why": "Kadrlarni S3 orqali uzatish va har soniyadagi ko'p state transition narxni oshirgan. Prime Video'ning qolgan qismi microservice'larda qolgan."
+      "why": "Baza va broker o'rtasida umumiy tranzaksiya yo'q. Transactional outbox yoki CDC kerak."
     },
     {
-      "q": "Qaysi biri servisni ajratish uchun eng kuchli signal?",
+      "q": "Dispetcher haydovchini biriktirish uchun 'haydovchi bo'shmi' tekshiruvini qayerdan qilishi kerak?",
       "options": [
-        "Kod bazasi 200 ming qatordan oshdi",
-        "Video transcoding GPU talab qiladi va CRUD API'dan butunlay boshqacha masshtablanadi",
-        "Yangi texnologiyani sinab ko'rish istagi",
-        "Kelajakda yuklama oshishi mumkin"
+        "Read model'dan, chunki u tezroq javob beradi",
+        "Write model'dan (aggregate holati), chunki read model eskirgan bo'lishi mumkin",
+        "Elasticsearch indeksidan, chunki u tez qidiradi",
+        "UI cache'idan, chunki u foydalanuvchiga eng yaqin"
       ],
       "answer": 1,
-      "why": "Keskin farqli resurs profili mustaqil masshtablashni talab qiladi. Kod hajmi esa modullashtirish signali, servis signali emas."
+      "why": "Invariantlar write tomonida tekshiriladi. Eskirgan read model asosidagi qaror ikki marta biriktirishga olib keladi."
     },
     {
-      "q": "Og'ir hisobot generatsiyasi API latency'ni buzmoqda. Microservice'siz eng arzon birinchi qadam qaysi?",
+      "q": "Event store'da 1.2 mlrd hodisa, projection 15 000 hodisa/s yozadi, 6 ta parallel worker, Elasticsearch ularning hammasini ko'taradi, yangi hodisalar hisobga olinmaydi. Qayta qurish taxminan qancha davom etadi?",
       "options": [
-        "Hisobotni darhol alohida servisga ajratib, alohida bazaga ko'chirish",
-        "Bir xil kod bazasidan alohida worker roli sifatida ishga tushirish va read replica'dan o'qish",
-        "API serverlarining CPU'sini ikki baravar oshirish va hech narsani o'zgartirmaslik",
-        "Hisobotlarni o'chirib qo'yish"
+        "Taxminan 3.7 soat",
+        "Taxminan 1.5 soat",
+        "Taxminan 22 soat",
+        "Taxminan 13 daqiqa"
       ],
-      "answer": 1,
-      "why": "Alohida process resurs izolyatsiyasini beradi, read replica esa asosiy bazani yuklamadan himoya qiladi. Bu mustaqil masshtablash ehtiyojining katta qismini premiumsiz yechadi."
+      "answer": 0,
+      "why": "1.2 mlrd / (15 000 x 6) = 13 333 s = taxminan 3.7 soat."
     },
     {
-      "q": "Strangler fig usulida eng ko'p unutiladigan, lekin muhim qadam qaysi?",
+      "q": "Projection read model'ni PostgreSQL'da yangilaydi. Qayta ishga tushganda dublikatni oldini olishning eng ishonchli usuli?",
       "options": [
-        "Proxy qatlam qo'yish",
-        "Yangi servisni yozish",
-        "Trafik to'liq ko'chgach, monolitdagi eski implementatsiyani o'chirish",
-        "Monitoring qo'shish"
+        "Kafka auto commit'ga ishonib, offset'ni avtomatik saqlash",
+        "Producer'dan hodisalarni ikki marta yubormaslikni so'rash",
+        "Har qayta ishga tushganda read model'ni noldan qurish",
+        "Pozitsiyani read model yangilanishi bilan bitta tranzaksiyada saqlash"
+      ],
+      "answer": 3,
+      "why": "Pozitsiya va natija atomik saqlansa, qayta ishga tushganda aniq qayerdan davom etish ma'lum va dublikat yo'q."
+    },
+    {
+      "q": "Read model Redis'da, tranzaksiya yo'q. Hodisalar ba'zan tartibsiz kelishi mumkin. Eski hodisa yangisini ustidan yozmasligi uchun nima qilish kerak?",
+      "options": [
+        "Hech narsa qilmaslik, Redis tez va tartib o'zi saqlanadi",
+        "Redis'ni PostgreSQL bilan almashtirib, tranzaksiya ishlatish",
+        "Har yozuvda aggregate versiyasini saqlab, faqat kattaroq versiyani qabul qilish",
+        "Kalitlarga TTL qo'yib, eskirganlarini o'chirish"
       ],
       "answer": 2,
-      "why": "Eski kod o'chirilmasa ikki implementatsiya yillab yashaydi va ikkalasi ham qo'llab-quvvatlanadi, ko'chirish tugamaydi."
+      "why": "Versiya bilan shartli yozish tartibsizlik va dublikatlardan himoya qiladi."
     },
     {
-      "q": "12 ta servis, har biri HA uchun 2 replika va har replikaga 0.25 vCPU rezerv. Trafik bo'lmasa ham faqat rezerv uchun qancha vCPU kerak?",
-      "options": ["3 vCPU", "6 vCPU", "12 vCPU", "24 vCPU"],
+      "q": "Foydalanuvchi o'zgarishni saqlagach, ro'yxatda eski holatni ko'radi va qayta bosadi. Qaysi yechim read-your-writes'ni ta'minlaydi?",
+      "options": [
+        "Read model'ni o'chirib, qaytadan qurish",
+        "Command javobida versiya qaytarib, query shu versiyaga yetguncha kutishi yoki optimistic UI",
+        "Projection'ni sekinlashtirib, command bilan tenglashtirish",
+        "Command'larni sinxron qilib, hech narsa qaytarmaslik"
+      ],
       "answer": 1,
-      "why": "12 x 2 x 0.25 = 6 vCPU. Bu microservice premiumning o'zgarmas infratuzilma qismi."
+      "why": "Versiya bilan kutish, optimistic UI yoki push yangilanish foydalanuvchiga o'z yozuvini ko'rsatadi."
+    },
+    {
+      "q": "Holat asosidagi CQRS ishlatiladi (event store yo'q), Kafka retention 7 kun. Read model'dagi bug 3 oy oldin kiritilgan, read model'ni tuzatib qayta qurish kerak. Nima qilinadi?",
+      "options": [
+        "Kafka topic'ni earliest offset'dan qayta o'qish: 3 oylik hodisalar u yerda bor",
+        "Retention'ni 90 kunga uzaytirib, o'tgan hodisalarni tiklash",
+        "Read replica nusxasini yangi read model sifatida ishlatish",
+        "Write bazasidan backfill: joriy holatdan yangi read model quriladi, tarix tiklanmaydi"
+      ],
+      "answer": 3,
+      "why": "7 kundan eski hodisalar Kafka'da yo'q, event store ham yo'q. Qayta qurish faqat write bazasidagi joriy holatdan mumkin. Tarixiy holatlar kerak bo'lsa event sourcing yoki audit jadvali oldindan bo'lishi kerak."
+    },
+    {
+      "q": "Kechasi reconciliation job write va read model'da tenant bo'yicha mashinalar sonini solishtirdi: bitta tenantda read model'da 3 ta kam, projection lag esa nol. Eng ehtimoliy sabab?",
+      "options": [
+        "Hodisalar yo'qolgan (dual write yoki outbox'siz yozish), shuning uchun lag nol bo'lsa ham read model to'lmaydi",
+        "Projection sekin ishlayapti va navbat to'planib bormoqda",
+        "Read model'ga yozuvlar versiya tekshiruvi tufayli ikki marta yozilgan",
+        "Write model'da invariant buzilgan va ortiqcha qatorlar o'chirilgan"
+      ],
+      "answer": 0,
+      "why": "Lag nol bo'lsa, projection hamma kelgan hodisani qayta ishlagan. Yo'qolgan qatorlar hodisa umuman brokerga yetmaganini ko'rsatadi: bu dual write belgisi, davo outbox yoki CDC."
+    },
+    {
+      "q": "Qaysi holatda CQRS eng kam asoslangan?",
+      "options": [
+        "Dispetcher paneli 6 ta servis ma'lumotini birlashtiradi va 400 so'rov/s",
+        "To'liq matnli qidiruv va tranzaksion yozish bir xil ma'lumotda",
+        "Tenant sozlamalari sahifasi: oddiy CRUD, kam o'qish va yozish",
+        "Event sourcing ishlatilayotgan ledger moduli"
+      ],
+      "answer": 2,
+      "why": "Oddiy CRUD domen uchun ikki model va asinxron projection'lar faqat murakkablik qo'shadi."
     }
   ]
 }

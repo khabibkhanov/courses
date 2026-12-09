@@ -277,7 +277,7 @@ pointer ni any ga solish, ajratishlar: 0
 kichik int (5), ajratishlar:          0
 ```
 
-Katta `int` ni `any` ga solish bitta allokatsiya, pointer nol. Kichik qiymat (5) ham nol berdi: gc kichik butun sonlar uchun optimizatsiya qiladi, bu implementatsiya tafsiloti va aniq chegara hujjatda kafolatlanmagan. Xulosa: issiq yo'lda `any` ga qiymat solish (masalan, `fmt.Println(x)`, `log` argumentlari, `context.WithValue`) alohida allokatsiya narxiga ega bo'lishi mumkin (65-dars).
+Katta `int` ni `any` ga solish bitta allokatsiya, pointer nol. Kichik qiymat (5) ham nol berdi: gc kichik butun sonlar uchun optimizatsiya qiladi, bu implementatsiya tafsiloti va aniq chegara hujjatda kafolatlanmagan. Xulosa: issiq yo'lda `any` ga qiymat solish (masalan, `fmt.Println(x)`, `log` argumentlari, `context.WithValue`) alohida allokatsiya narxiga ega bo'lishi mumkin (67-dars).
 
 ### Method set interface'ga nima solishni belgilaydi
 
@@ -453,7 +453,7 @@ Nozik joy: slice va `int` taqqoslash panic bermadi, ikki slice taqqoslash esa be
 - Xato tipiga slice yoki map maydon qo'shayotgan bo'lsangiz, uni `==` bilan taqqoslanadigan sentinel sifatida ishlatmang: qiymat receiver'li bunday tip `err == target` da panic beradi. Pointer receiver (`*RouteError`) bilan taqqoslash pointer manzili bo'yicha ishlaydi va panic bermaydi, ammo bu endi mazmun bo'yicha tenglik emas, identifikatsiya tengligi.
 - Generic funksiyada `comparable` constraint'iga ishonib, interface tipli argument yuborilishi mumkinligini unutmang (Go 1.20 dan): constraint panic'dan himoya qilmaydi.
 - `unsafe` orqali interface so'zlariga tayanmang. Biz uni faqat tuzilmani o'rganish uchun ishlatdik; layout release'lar orasida o'zgarishi mumkin va Go 1 kafolati doirasidan tashqarida (1-dars).
-- Boxing'dan qochish uchun hamma narsani pointer qilmang: pointer GC ishini ko'paytiradi va aliasing xavfini qaytaradi. Avval o'lchang (70-dars).
+- Boxing'dan qochish uchun hamma narsani pointer qilmang: pointer GC ishini ko'paytiradi va aliasing xavfini qaytaradi. Avval o'lchang (73-dars).
 
 ## Stack'da: Node.js/TypeScript bilan solishtirish
 

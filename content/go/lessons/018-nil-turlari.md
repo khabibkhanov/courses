@@ -465,7 +465,7 @@ reflect.ValueOf(gp).IsNil(): true
 merge: 5
 ```
 
-`omitempty` ham nil, ham bo'sh slice va map'ni tushirdi (`A`, `C` ikkala holatda yo'q). `omitzero` faqat nil'ni tushirdi, bo'sh qiymat `[]` va `{}` bo'lib chiqdi (`B`, `D`). Demak API shartnomasi "ro'yxat maydoni har doim bor, lekin bo'sh bo'lishi mumkin" bo'lsa, `omitzero` va javob qurishda nil'ni bo'shga aylantirish birga ishlaydi; "bo'sh bo'lsa maydon umuman yo'q" bo'lsa `omitempty`. Bu tanlovni 68-darsda API dizayni nuqtai nazaridan ko'ramiz.
+`omitempty` ham nil, ham bo'sh slice va map'ni tushirdi (`A`, `C` ikkala holatda yo'q). `omitzero` faqat nil'ni tushirdi, bo'sh qiymat `[]` va `{}` bo'lib chiqdi (`B`, `D`). Demak API shartnomasi "ro'yxat maydoni har doim bor, lekin bo'sh bo'lishi mumkin" bo'lsa, `omitzero` va javob qurishda nil'ni bo'shga aylantirish birga ishlaydi; "bo'sh bo'lsa maydon umuman yo'q" bo'lsa `omitempty`. Bu tanlovni 70-darsda API dizayni nuqtai nazaridan ko'ramiz.
 
 Dasturning qolgan qismi tekshirilgan nozik holatlarni qamrab oladi. `reflect.ValueOf(5).IsNil()` panic beradi, chunki `IsNil` faqat nil bo'la oladigan kindlar uchun; nil interface'ni `reflect.ValueOf` ga bersangiz `IsValid()` `false` qaytaradi (zero `Value`), typed nil pointer uchun esa `IsValid()` `true` va `IsNil()` `true`. Bu `reflect` bilan yozilgan umumiy kodda (serializer, validator) ikki bosqichli tekshiruv kerakligini bildiradi. Oxirgi qism `merge` funksiyasi: ikki manbadan o'qiyotganda manba yopilgach, kanal o'zgaruvchisini nil qilish `select` ning shu case'ni qayta tanlashini to'xtatadi va sikl ikkala manba tugaganda (`a != nil || b != nil` yolg'on) chiqadi. Natija `merge: 5`, ya'ni uchta va ikkita qiymat ham olindi, goroutine qolmadi va busy-loop bo'lmadi (42-dars).
 
@@ -556,10 +556,10 @@ JavaScript'da `null` va `undefined` ikki alohida qiymat, har qanday obyekt maydo
 Amaliy qoidalar:
 
 - Error qaytarishda faqat `return nil` yoki aniq xato; konkret tipli xato o'zgaruvchisini qaytarmang.
-- JSON chegarasida ro'yxat va map maydonlarini nil'dan bo'shga aylantiring yoki `omitempty`/`omitzero` siyosatini aniq tanlang (68-dars).
+- JSON chegarasida ro'yxat va map maydonlarini nil'dan bo'shga aylantiring yoki `omitempty`/`omitzero` siyosatini aniq tanlang (70-dars).
 - Pointer receiver nil-xavfsiz bo'lsa, buni metod hujjatida yozing.
 - Select'da tugagan kanal manbasini nil qilib "o'chiring".
-- Kodni `go vet` va linter bilan tekshiring: typed nil kabi xatolar ko'p hollarda kod ko'rib chiqishda topiladi (40-dars).
+- Kodni `go vet` va linter bilan tekshiring: typed nil kabi xatolar ko'p hollarda kod ko'rib chiqishda topiladi (39-dars).
 
 ## Xulosa
 

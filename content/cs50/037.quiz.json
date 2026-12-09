@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "`books` jadvalida 16 qator, `rating` ustuni 4 qatorda NULL. `WHERE rating >= 4.5` 5 qator qaytardi. `WHERE NOT (rating >= 4.5)` nechta qator qaytaradi?",
+      "q": "Nima uchun `[1, \"salom\", 3.5]` ro'yxatida `lst[2]` ga murojaat ro'yxat uzunligidan qat'i nazar O(1)?",
       "options": [
-        "11",
-        "16",
-        "7",
-        "0"
-      ],
-      "answer": 2,
-      "why": "NULL qatorlar uchun ikkala shart ham UNKNOWN va ikkala natijadan tushadi: NULL bo'lmagan 16 - 4 = 12 qatordan 12 - 5 = 7."
-    },
-    {
-      "q": "`WHERE genre = 'roman' OR genre = 'nazm' AND price < 50` qanday o'qiladi?",
-      "options": [
-        "(genre = 'roman' OR genre = 'nazm') AND price < 50",
-        "genre = 'roman' OR (genre = 'nazm' AND price < 50)",
-        "Shartlar chapdan o'ngga ketma-ket, ustunliksiz",
-        "SQLite bunday shartni sintaksis xatosi deb rad etadi"
-      ],
-      "answer": 1,
-      "why": "AND OR dan kuchliroq bog'lanadi, xuddi ko'paytirish qo'shishdan oldin bajarilgani kabi. Shuning uchun barcha romanlar narxidan qat'i nazar chiqadi."
-    },
-    {
-      "q": "12 ta bahoning yig'indisi 51.9, jadvalda 16 qator (4 tasining bahosi NULL). `AVG(rating)` nimaga teng?",
-      "options": [
-        "3.24375",
-        "4.325",
-        "NULL, chunki ustunda NULL bor",
-        "51.9"
-      ],
-      "answer": 1,
-      "why": "AVG NULL qiymatlarni maxrajga ham, suratga ham qo'shmaydi: 51.9 / 12 = 4.325. 3.24375 esa SUM / COUNT(*) natijasi."
-    },
-    {
-      "q": "Qaysi so'rov xato beradi yoki niyatga mos ishlamaydi?",
-      "options": [
-        "SELECT genre, COUNT(*) FROM books GROUP BY genre HAVING COUNT(*) > 3",
-        "SELECT genre, COUNT(*) AS n FROM books GROUP BY genre ORDER BY n DESC",
-        "SELECT genre, COUNT(*) FROM books WHERE COUNT(*) > 3 GROUP BY genre",
-        "SELECT genre, COUNT(*) FROM books WHERE price > 100 GROUP BY genre"
-      ],
-      "answer": 2,
-      "why": "WHERE guruhlashdan oldin, har bir qator uchun ishlaydi, u paytda aggregat hali hisoblanmagan. Guruh sharti HAVING da yoziladi."
-    },
-    {
-      "q": "Sahifada 20 ta mahsulot ko'rsatiladi. 7-sahifa uchun qaysi qism to'g'ri?",
-      "options": [
-        "LIMIT 20 OFFSET 140",
-        "LIMIT 7 OFFSET 20",
-        "LIMIT 20 OFFSET 120",
-        "LIMIT 140 OFFSET 20"
-      ],
-      "answer": 2,
-      "why": "OFFSET = (p - 1) * k = (7 - 1) * 20 = 120, LIMIT = k = 20. Natija 121-140-qatorlar."
-    },
-    {
-      "q": "`SELECT COUNT(*) FROM books WHERE id NOT IN (1, 2, NULL)` nechta qator sanaydi (jadvalda 16 qator, id hech qachon NULL emas)?",
-      "options": [
-        "14",
-        "16",
-        "13",
-        "0"
-      ],
-      "answer": 3,
-      "why": "x NOT IN (1, 2, NULL) bu x <> 1 AND x <> 2 AND x <> NULL. Oxirgi qism doim UNKNOWN, shuning uchun shart hech qachon TRUE bo'lmaydi."
-    },
-    {
-      "q": "Bir xil `SELECT title FROM books ORDER BY rating LIMIT 3` so'rovi SQLite va PostgreSQL'da turli natija berdi. Eng ehtimolli sabab?",
-      "options": [
-        "SQLite NULL'ni eng kichik, PostgreSQL eng katta deb saralaydi, shuning uchun bahosiz kitoblar birida boshida, birida oxirida",
-        "PostgreSQL LIMIT ni ORDER BY dan oldin bajaradi",
-        "SQLite REAL ustunlarni satr sifatida saralaydi",
-        "PostgreSQL'da ORDER BY sukut bo'yicha DESC"
+        "Ro'yxat ichida obyektlarning o'zi emas, bir xil o'lchamdagi pointerlar massivi turadi; manzil = boshi + i x pointer o'lchami",
+        "Python har elementni hash qilib, hash table'dan topadi",
+        "Ro'yxat linked list, lekin CPython oxirgi uchta elementni keshlaydi",
+        "Har xil tipli ro'yxatlarda indekslash aslida O(n)"
       ],
       "answer": 0,
-      "why": "SQLite hujjati bo'yicha NULL ASC da boshida, PostgreSQL'da esa oxirida. Natijani bir xil qilish uchun NULLS FIRST yoki NULLS LAST yoziladi."
+      "why": "CPython list - pointerlarning dinamik massivi. Har katak bitta pointer bo'lgani uchun 11-darsdagi indekslash formulasi ishlaydi."
     },
     {
-      "q": "Ikki so'rov: (A) `WHERE price > 100 GROUP BY genre` va (B) `GROUP BY genre HAVING MAX(price) > 100`. Ikkalasida ham `SELECT genre, COUNT(*)`. Texnik janrda 5 kitob, ulardan 4 tasi 100 dan qimmat. Texnik qatorida qanday sonlar chiqadi?",
+      "q": "CPython list sig'imini taxminan 1.125 koeffitsiyent bilan o'stiradi. Bu `append` narxiga qanday ta'sir qiladi?",
       "options": [
-        "A: 5, B: 4",
-        "A: 4, B: 4",
-        "A: 5, B: 5",
-        "A: 4, B: 5"
-      ],
-      "answer": 3,
-      "why": "A da WHERE arzon kitobni guruhlashdan oldin tashlaydi, 4 qoladi. B da hamma 5 kitob sanaladi, HAVING faqat guruhni tanlaydi."
-    },
-    {
-      "q": "`DELETE FROM books WHERE year < 2010` ni bajarishdan oldin eng to'g'ri qadam qaysi?",
-      "options": [
-        "Shartni olib tashlab, avval DELETE FROM books ni sinab ko'rish",
-        "Xuddi shu WHERE bilan SELECT COUNT(*) bajarib, sonni tekshirish, keyin DELETE va changes() bilan solishtirish",
-        "DELETE ... LIMIT 1 yozish: SQLite bu sintaksisni har doim qo'llaydi",
-        "Avval UPDATE bilan year ni NULL qilish"
+        "append O(n) ga aylanadi, chunki o'sish juda kichik",
+        "Har resize ikki barobar o'sishdagidan ko'proq ko'chirishga olib keladi, lekin geometrik o'sish bo'lgani uchun append baribir amortized O(1)",
+        "append O(log n) bo'ladi",
+        "Hech qanday ko'chirish bo'lmaydi, chunki Python linked list ishlatadi"
       ],
       "answer": 1,
-      "why": "Bir xil WHERE bilan SELECT qaysi qatorlarga tegilishini oldindan ko'rsatadi. DELETE ... LIMIT SQLite'da faqat maxsus kompilyatsiya opsiyasi bilan bor."
+      "why": "Koeffitsiyent r > 1 bo'lsa, n append'dagi ko'chirishlar taxminan n / (r - 1): r = 1.125 da taxminan 8n. Bu n ga proporsional, demak append boshiga o'zgarmas son."
     },
     {
-      "q": "Nega `SELECT price * 2 AS d FROM books ORDER BY d` ishlaydi, `SELECT price * 2 AS d FROM books WHERE d > 100` esa standart SQL'da (masalan, PostgreSQL'da) xato?",
+      "q": "100 000 ta mijoz ID si ro'yxatda turibdi. Har kecha 50 000 ta to'lovning ID si shu ro'yxatda bormi-yo'qmi tekshiriladi (`if pid in ids:`). Eng yaxshi tuzatish?",
       "options": [
-        "Alias faqat bitta harfli bo'lsa WHERE da ishlamaydi",
-        "WHERE da faqat indekslangan ustunlar ishlatiladi",
-        "Mantiqiy tartibda WHERE SELECT dan oldin, ORDER BY esa keyin bajariladi, alias SELECT qadamida paydo bo'ladi",
-        "ORDER BY so'rovning birinchi qadami"
+        "Ro'yxatni har tekshiruvdan oldin saralash",
+        "`ids` ni tuple'ga aylantirish",
+        "Siklni list comprehension bilan yozish",
+        "Sikldan oldin bir marta `ids = set(ids)`: jami O(n + m), har tekshiruv o'rtacha O(1)"
+      ],
+      "answer": 3,
+      "why": "`in` ro'yxatda O(n): 50 000 x 100 000 = 5 x 10⁹ solishtirishgacha. set'da hash bilan o'rtacha O(1); qurish narxi O(n) bir marta to'lanadi."
+    },
+    {
+      "q": "Navbatdagi vazifalar `tasks.pop(0)` bilan olinadi va n = 200 000 vazifada dastur juda sekin. Sabab va yechim?",
+      "options": [
+        "`pop(0)` keyingi barcha pointerlarni bir katak suradi, O(n), jami O(n²); `collections.deque` va `popleft` O(1)",
+        "`pop(0)` xotirani bo'shatmaydi; `del tasks[0]` tezroq",
+        "Ro'yxat juda katta, uni bir nechta kichik ro'yxatga bo'lish kerak",
+        "`pop(0)` ro'yxatni saralaydi; `sort` ni o'chirish kerak"
+      ],
+      "answer": 0,
+      "why": "Ro'yxat boshidan o'chirish 29-darsdagi oddiy massivli queue muammosi. deque ikki uchda O(1) amallar beradi."
+    },
+    {
+      "q": "Qaysi biri `dict` kaliti bo'la oladi?",
+      "options": [
+        "`[2026, 11]`",
+        "`{\"yil\": 2026}`",
+        "`(2026, 11)`",
+        "`(2026, [11])`"
       ],
       "answer": 2,
-      "why": "FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT. WHERE ishlayotganda alias hali yo'q. SQLite bu yerda yumshoq, lekin bunday kod ko'chirilmaydi."
+      "why": "Kalit hashable bo'lishi kerak. Elementlari hashable bo'lgan tuple hashable; list va dict o'zgaruvchan, ichida list bo'lgan tuple esa hash qilinmaydi."
+    },
+    {
+      "q": "Nima uchun Python o'zgaruvchan ro'yxatni dict kaliti qilishga umuman ruxsat bermaydi?",
+      "options": [
+        "Ro'yxatlar xotirada juda ko'p joy egallaydi",
+        "Kalit qo'shilgandan keyin ro'yxat o'zgarsa, uning hash qiymati ham o'zgaradi va kalit o'z katagida topilmay qoladi",
+        "Ro'yxatlarni `==` bilan solishtirib bo'lmaydi",
+        "Hash funksiya faqat satrlar uchun ishlaydi"
+      ],
+      "answer": 1,
+      "why": "Hash table kalitni hash bo'yicha joylaydi (33-dars). Mazmun o'zgarsa, yangi hash boshqa katakni ko'rsatadi va eski joydagi obyekt endi teng emas: kalit lug'at ichida yo'qoladi."
+    },
+    {
+      "q": "Quyidagi kod nima chiqaradi?\n\nd = {\"b\": 1, \"a\": 2}\nd[\"c\"] = 3\nd[\"b\"] = 10\nprint(list(d))",
+      "options": [
+        "['a', 'b', 'c']",
+        "Tartib har ishga tushirishda boshqacha",
+        "['c', 'b', 'a']",
+        "['b', 'a', 'c']"
+      ],
+      "answer": 3,
+      "why": "Python 3.7 dan dict qo'shilish tartibini saqlashi til kafolati. Mavjud kalitning qiymatini yangilash tartibni o'zgartirmaydi; dict kalitlarni saralamaydi."
+    },
+    {
+      "q": "a = [[1, 2], [3]]\nb = a.copy()\nb[0].append(9)\nb.append([4])\nprint(a)\n\nNatija qanday?",
+      "options": [
+        "[[1, 2], [3]]",
+        "[[1, 2, 9], [3]]",
+        "[[1, 2, 9], [3], [4]]",
+        "[[1, 2], [3], [4]]"
+      ],
+      "answer": 1,
+      "why": "`copy()` shallow copy: tashqi ro'yxat yangi (shuning uchun `[4]` a ga qo'shilmaydi), lekin ichki ro'yxatlar umumiy (shuning uchun 9 a da ham ko'rinadi). Mustaqil nusxa uchun `copy.deepcopy`."
+    },
+    {
+      "q": "`board = [[\".\"] * 3] * 3` dan keyin `board[1][1] = \"X\"` qilindi. Nima uchun uchala qatorning o'rtasida X paydo bo'ldi?",
+      "options": [
+        "`* 3` ichki ro'yxatning nusxalarini emas, unga pointerni uch marta takrorlaydi: uchala qator bitta obyekt",
+        "Python ikki o'lchovli ro'yxatlarni qo'llab-quvvatlamaydi",
+        "\".\" satri immutable bo'lgani uchun Python uni hamma joyda almashtiradi",
+        "Indekslash 1 dan boshlanadi"
+      ],
+      "answer": 0,
+      "why": "Bu mutable aliasing: tashqi ro'yxatning uchta katagi bitta ichki ro'yxatga qaraydi. To'g'risi `[[\".\"] * 3 for _ in range(3)]` - har qadamda yangi ro'yxat."
+    },
+    {
+      "q": "Log faylidan har bir IP manzil necha marta uchraganini sanab, eng faol 10 tasini topish kerak. Eng mos tanlov?",
+      "options": [
+        "Ro'yxat va har IP uchun `lst.count(ip)` - O(n²)",
+        "`deque(maxlen=10)` ga hamma IP larni qo'shish",
+        "`collections.Counter(ips).most_common(10)` - har element o'rtacha O(1) bilan sanash",
+        "IP larni `set` ga qo'shib, `len` ni olish"
+      ],
+      "answer": 2,
+      "why": "Counter - sanash uchun dict (hash table): bir o'tishda O(n) sanaydi va most_common eng ko'plarini qaytaradi. set faqat takrorlanmaslarni saqlaydi, sonini emas."
     }
   ]
 }

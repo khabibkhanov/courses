@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Pul miqdorini saqlash uchun qaysi tur to'g'ri?",
+      "q": "PostgreSQL da (lat, lon) composite B-tree indeksi bor. 'Nuqtadan 1 km radiusdagi mashinalar' so'rovida nima bo'ladi?",
       "options": [
-        "DOUBLE PRECISION, chunki u aniq",
-        "Minor units da BIGINT (masalan, 10.99 USD = 1099) yoki NUMERIC, valyuta kodi bilan",
-        "TEXT, formatlash oson bo'lishi uchun",
-        "REAL, xotira tejash uchun"
+        "Indeks ikkala o'lchov bo'yicha ham hududni aniq toraytiradi",
+        "Indeks faqat lat oralig'ini toraytiradi, shu kenglik tasmasidagi barcha nuqtalar lon bo'yicha qayta filtrlanadi",
+        "Indeks umuman ishlatilmaydi",
+        "Indeks faqat lon bo'yicha ishlaydi"
       ],
       "answer": 1,
-      "why": "Float ikkilik tizimda o'nlik kasrlarni aniq ifodalamaydi va xatolar yig'iladi. Butun son yoki aniq o'nlik tur kerak."
+      "why": "B-tree bir o'lchovli tartib. Birinchi ustun oraliq bilan filtrlansa, ikkinchi ustun bo'yicha samarali toraytirish bo'lmaydi."
     },
     {
-      "q": "Double-entry ledger da qaysi invariant doim bajarilishi kerak?",
+      "q": "Geohash bilan radius so'rovida nega markaz hujayra bilan birga uning 8 qo'shnisi ham tekshiriladi?",
       "options": [
-        "Har bir hisob balansi musbat",
-        "Har bir journal entry ichidagi postinglar yig'indisi (har bir valyuta bo'yicha) nolga teng",
-        "Har bir posting bir xil summada",
-        "Har kuni kamida bitta yozuv bo'lishi"
+        "Geohash hujayralari ustma-ust tushgani uchun",
+        "Yaqin nuqtalar hujayra chegarasining narigi tomonida bo'lib, umumiy prefiksga ega bo'lmasligi mumkin",
+        "Redis buni talab qilgani uchun",
+        "Qo'shnilar natijani tartiblash uchun kerak"
       ],
       "answer": 1,
-      "why": "Pul faqat hisoblar orasida ko'chadi. Shu sababli butun tizim bo'yicha balanslar yig'indisi ham doim nol."
+      "why": "Umumiy prefiks yaqinlikni bildiradi, lekin yaqinlik umumiy prefiksni kafolatlamaydi. Chegara holatlarini qo'shnilar yopadi."
     },
     {
-      "q": "Ledger da xato posting topildi (summa noto'g'ri yozilgan). To'g'ri tuzatish usuli qaysi?",
+      "q": "Toshkentda (kenglik taxminan 41.3) 1 daraja uzunlik taxminan necha km?",
       "options": [
-        "Postingni UPDATE qilish",
-        "Postingni DELETE qilib qayta yozish",
-        "Teskari (reversal) journal entry va to'g'ri yangi entry qo'shish",
-        "Faqat accounts.balance ni qo'lda o'zgartirish"
-      ],
-      "answer": 2,
-      "why": "Postinglar immutable; tuzatish ham yozuv sifatida qoladi va audit izi saqlanadi."
-    },
-    {
-      "q": "Server provayderga 'pul yech' so'rovini yubordi va timeout oldi. Eng xavfli xato qaysi?",
-      "options": [
-        "Mijozga 'tekshirilmoqda' deb ko'rsatish",
-        "Yangi idempotency kaliti bilan provayderga qayta yuborish",
-        "Provayderning status API sini order ID bo'yicha so'rash",
-        "Webhook kutish"
+        "111 km",
+        "Taxminan 83 km",
+        "Taxminan 55 km",
+        "Taxminan 140 km"
       ],
       "answer": 1,
-      "why": "Birinchi so'rov bajarilgan bo'lishi mumkin. Yangi kalit bilan qayta yuborish ikki marta yechishga olib keladi."
+      "why": "111 km x cos(41.3) taxminan 111 x 0.75 = 83 km. Shu sabab darajada hisoblangan 'doira' aslida ellips."
     },
     {
-      "q": "Stripe API da bir xil Idempotency-Key bilan, lekin boshqa summa bilan so'rov yuborildi. Nima bo'ladi?",
+      "q": "H3 res 9 da qo'shni hujayra markazlari orasidagi masofa taxminan 350 m. 1 km radiusni qoplash uchun gridDisk k = 3 tanlansa, nechta hujayra olinadi?",
       "options": [
-        "Yangi to'lov yaratiladi",
-        "Eski javob qaytariladi va yangi summa e'tiborsiz qoldiriladi",
-        "Xato qaytariladi, chunki parametrlar asl so'rovdan farq qiladi",
-        "Summa yangilanadi"
-      ],
-      "answer": 2,
-      "why": "Idempotency qatlami parametrlarni solishtiradi va noto'g'ri qayta ishlatishni xato bilan rad etadi."
-    },
-    {
-      "q": "Brandur Leach modelida recovery_point nima uchun kerak?",
-      "options": [
-        "Kalitni shifrlash uchun",
-        "Qayta so'rov kelganda yoki completer ishlaganda oxirgi tugallangan atomic phase dan davom etish uchun",
-        "Javobni cache qilish uchun",
-        "Rate limiting uchun"
+        "19",
+        "37",
+        "49",
+        "61"
       ],
       "answer": 1,
-      "why": "Tashqi o'zgarishlar orasidagi lokal ishlar tranzaksiya bilan commit qilinadi va checkpoint yoziladi. Qayta urinish allaqachon bajarilgan tashqi qadamlarni takrorlamaydi."
+      "why": "gridDisk hujayralar soni 3k(k+1)+1. k = 3 da 3x3x4+1 = 37."
     },
     {
-      "q": "Provayder webhook'i bir xil event ni 2 marta va tartibsiz yuboradi. Handler qanday bo'lishi kerak?",
+      "q": "Uber H3 da nega olti burchakni tanlagan?",
       "options": [
-        "Hodisalarni created vaqti bo'yicha tartiblab qayta ishlash",
-        "Imzoni tekshirish, event ID ni processed_events ga ON CONFLICT DO NOTHING bilan yozish, yangi bo'lsa navbatga qo'yish va tez 2xx qaytarish",
-        "Har bir event ni sinxron to'liq qayta ishlab, keyin javob berish",
-        "Ikkinchi nusxada 500 qaytarish"
+        "Olti burchakni 7 ta kichik olti burchakka aniq bo'lish mumkin",
+        "Barcha qo'shnilar markazdan bir xil masofada, bu silliqlash va qo'shnilik tahlilini soddalashtiradi",
+        "Olti burchak kvadratdan kamroq xotira oladi",
+        "Faqat olti burchak sferani pentagonlarsiz qoplaydi"
       ],
       "answer": 1,
-      "why": "Dublikatlar event ID bilan, tartibsizlik esa holat mashinasi va obyektni qayta o'qish bilan hal qilinadi."
+      "why": "Kvadratda qo'shnilar ikki xil masofada (tomon va burchak). Olti burchakda 6 qo'shni bir xil masofada. Ierarxiya esa aksincha taxminiy, H3 da 12 pentagon ham bor."
     },
     {
-      "q": "Hamma to'lovlar bitta revenue hisobiga tushadi va har bir yozuv uning balance qatorini UPDATE qiladi. Yuklama oshganda qanday muammo chiqadi?",
+      "q": "S2 da hujayra ID lari Hilbert curve bo'yicha berilgani amalda nima beradi?",
       "options": [
-        "Disk tez to'ladi",
-        "Hot account: bitta qator qulfi uchun raqobat, tranzaksiyalar navbatga tushadi",
-        "Balans manfiy bo'ladi",
-        "Indeks ishlamay qoladi"
+        "Hujayralar olti burchakli bo'ladi",
+        "Ketma-ket ID lar deyarli doim fazoviy qo'shni, hujayra ichidagi barcha barg ID lar bitta uzluksiz oraliq bo'ladi va B-tree range scan bilan o'qiladi",
+        "Hujayralar maydoni hamma joyda aynan teng bo'ladi",
+        "Qutblar indekslanmaydi"
       ],
       "answer": 1,
-      "why": "Yechim: hisobni sub-hisoblarga bo'lish yoki bunday hisob balansini postinglardan asinxron hisoblash."
+      "why": "Hilbert curve Z-curve kabi uzoqqa sakramaydi. Shuning uchun S2 covering hujayralari oddiy son oraliqlariga aylanadi."
     },
     {
-      "q": "Oylik hisob-faktura yaratuvchi job xato tufayli ikki marta ishga tushdi. Qaysi mexanizm ikki marta hisob-faktura chiqishini oldini oladi?",
+      "q": "Zavod va omborlarning poligon geozonalarini saqlash va 'nuqta qaysi poligon ichida' degan aniq javob uchun qaysi indeks eng mos?",
       "options": [
-        "Job ni faqat bitta serverda ishga tushirish",
-        "journal_entries.idempotency_key UNIQUE, kalit invoice:{tenant}:{yyyy-mm}",
-        "Hisob-fakturalarni oy oxirida qo'lda tekshirish",
-        "Redis TTL"
+        "Redis GEO",
+        "PostGIS GiST (R-tree) indeksi va ST_Contains/ST_Intersects",
+        "Faqat geohash satri bo'yicha B-tree",
+        "Hash indeks device_id bo'yicha"
       ],
       "answer": 1,
-      "why": "Deterministik idempotency kaliti va UNIQUE constraint job necha marta ishlamasin natija bitta bo'lishini kafolatlaydi."
+      "why": "R-tree shakllarni MBR bilan indekslaydi, so'ng aniq geometrik tekshiruv qiladi. Redis GEO faqat nuqtalarni saqlaydi."
     },
     {
-      "q": "Real vaqt mexanizmlari (idempotency, webhook) bo'lsa ham nega kunlik reconciliation kerak?",
+      "q": "20 000 mashina har 10 s da joylashuv yangilaydi. 'Yaqin mashinalar' qidiruvi uchun oxirgi joylashuvni qayerda saqlash afzalroq?",
       "options": [
-        "Kerak emas, ular yetarli",
-        "Webhook yo'qolishi, bug, qo'lda o'zgarish kabi farqlar faqat tashqi hisobot va bank ko'chirmasi bilan solishtirganda topiladi",
-        "Faqat soliq uchun",
-        "Faqat valyuta kurslari uchun"
+        "PostGIS jadvalida har 10 s da UPDATE va GiST indeks",
+        "Xotiradagi strukturada: Redis GEO yoki hujayra -> mashinalar xaritasi",
+        "Faqat ClickHouse xom telemetriya jadvalida",
+        "Har bir so'rovda trekerdan joylashuvni so'rash"
       ],
       "answer": 1,
-      "why": "Reconciliation oxirgi himoya chizig'i: ichki ledger va tashqi haqiqat (provayder, bank) muntazam solishtiriladi."
+      "why": "2 000 yangilanish/s ni disk indeksida qilish bloat va WAL yuklamasi beradi. Xotiradagi O(1) yoki O(log N) yangilash arzonroq."
+    },
+    {
+      "q": "Hujayra asosidagi KNN qidiruvida birinchi halqalarda K ta nomzod topildi. Nega darhol to'xtash xato bo'lishi mumkin?",
+      "options": [
+        "Hujayralar dublikat beradi",
+        "Keyingi halqadagi nuqta joriy nomzodlarning eng uzoqrog'idan yaqinroq bo'lishi mumkin",
+        "K ta nuqta har doim noto'g'ri tartiblangan",
+        "Halqalar soni toq bo'lishi kerak"
+      ],
+      "answer": 1,
+      "why": "Hujayra chegarasi doira emas. Topilgan eng uzoq nomzod masofasini qoplaydigan qo'shimcha halqa tekshirilishi kerak."
+    },
+    {
+      "q": "PostGIS da ORDER BY geom <-> nuqta LIMIT 5 so'rovi indeksni ishlatishi uchun qaysi shart kerak?",
+      "options": [
+        "<-> WHERE ichida bo'lishi kerak",
+        "<-> ORDER BY ichida va bir tomoni konstanta geometriya bo'lishi kerak",
+        "Jadvalda BRIN indeks bo'lishi kerak",
+        "Faqat geometry turi, geography emas"
+      ],
+      "answer": 1,
+      "why": "PostGIS hujjatiga ko'ra <-> indeksni faqat ORDER BY da va bir tomoni konstanta bo'lganda ishlatadi. Geography ham qo'llab-quvvatlanadi."
     }
   ]
 }

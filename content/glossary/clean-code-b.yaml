@@ -1,282 +1,298 @@
-# Clean Code 51-100 atamalari.
+# Clean Code 49-100 atamalari (7-11-modullar).
 - term: cohesion
   uz: "Modul ichidagi elementlar qanchalik bitta maqsadga xizmat qilishi. Amaliy qoida: birga o'zgaradigan narsalar birga yashashi kerak."
   course: clean-code
-  lesson: 51
+  lesson: 49
 - term: coupling
   uz: "Bir modulni tushunish yoki o'zgartirish uchun boshqa modul haqida qancha bilish kerakligi. Maqsad - modullar orasida kam va oddiy bog'lanish (loose coupling)."
   course: clean-code
-  lesson: 51
+  lesson: 49
 - term: chuqur modul
   uz: "Interfeysi kichik va oddiy, lekin orqasida ko'p funksionallik yashiringan modul (Ousterhout). Foydalanuvchi oz narsa biladi va ko'p narsa oladi."
   course: clean-code
-  lesson: 52
+  lesson: 50
 - term: classitis
   uz: "Ousterhout atamasi: \"klasslar kichik bo'lsin\" maslahatini ko'r-ko'rona qo'llash natijasida paydo bo'ladigan ko'plab sayoz klasslar. Har biri oddiy, lekin tizimni tushunish uchun hammasini birlashtirish kerak."
   course: clean-code
-  lesson: 52
+  lesson: 50
+- term: barrel
+  uz: "Papka ichidagi modullarni index.ts orqali qayta eksport qiluvchi fayl. Public API'ni bir joyda belgilaydi, lekin ortiqcha yuklash va aylanma bog'liqlik xavfi bor; faqat haqiqiy modul chegarasida ishlatiladi."
+  course: clean-code
+  lesson: 51
+- term: screaming architecture
+  uz: "Martin g'oyasi: kodning yuqori darajadagi tuzilishi framework'ni emas, tizim nima qilishini baqirib ko'rsatishi kerak. Feature bo'yicha papka tuzilishi bunga xizmat qiladi."
+  course: clean-code
+  lesson: 51
 - term: SRP
   aliases: [Single Responsibility]
   uz: "Single Responsibility Principle: modul faqat bitta aktor, ya'ni bitta o'zgarish sababi oldida javobgar bo'lishi kerak. Bu \"bitta ish qilsin\" degani emas, balki kodni kim o'zgartirishi bo'yicha guruhlash."
   course: clean-code
-  lesson: 53
+  lesson: 52
 - term: tasodifiy takrorlanish
   aliases: [accidental duplication]
   uz: "Bugun bir xil ko'rinadigan, lekin turli aktorlarning bilimi bo'lgan kod. Uni bitta funksiyaga birlashtirish bir aktor uchun o'zgarish kiritilganda boshqasining hisobini jim buzadi."
   course: clean-code
-  lesson: 53
+  lesson: 52
 - term: OCP
   aliases: [Open-Closed]
   uz: "Open-Closed Principle: modul kengaytirish uchun ochiq, o'zgartirish uchun yopiq bo'lsin. Yangi xatti-harakat mavjud kodni o'zgartirmasdan, abstraksiyaning yangi implementatsiyasi sifatida qo'shiladi."
   course: clean-code
-  lesson: 54
+  lesson: 53
 - term: LSP
   uz: "Liskov almashtirish tamoyili: subtip bazaviy tip o'rnida ishlatilganda chaqiruvchi farqni sezmasligi kerak. Bu signatura emas, xatti-harakat shartnomasi haqidagi talab."
   course: clean-code
-  lesson: 55
+  lesson: 54
 - term: precondition
   uz: "Metodni chaqirishdan oldin rost bo'lishi kerak bo'lgan shart. LSP bo'yicha subtipning precondition'i bazaviy tipnikidan kuchsizroq yoki teng bo'lishi kerak."
   course: clean-code
-  lesson: 55
+  lesson: 54
 - term: postcondition
   uz: "Metod bajarilgandan keyin kafolatlanadigan natija. LSP bo'yicha subtipning postcondition'i bazaviy tipnikidan kuchliroq yoki teng bo'lishi kerak."
   course: clean-code
-  lesson: 55
+  lesson: 54
 - term: ISP
   uz: "Interface Segregation Principle: mijozlar o'zlari ishlatmaydigan metodlarga bog'liq bo'lishga majbur qilinmasin. Semiz interfeys o'rniga har bir mijoz guruhi uchun kichik interfeys beriladi."
   course: clean-code
-  lesson: 56
+  lesson: 55
 - term: DIP
   aliases: [Dependency Inversion]
   uz: "Dependency Inversion Principle: yuqori darajali modullar past darajali modullarga emas, ikkalasi ham abstraksiyalarga bog'liq bo'lsin. Asosiy maqsad o'zgaruvchan konkret narsalarga bog'lanishdan qochish."
   course: clean-code
-  lesson: 57
+  lesson: 56
 - term: dependency injection
   uz: "Obyekt o'z bog'liqliklarini o'zi yaratmasdan, ularni tashqaridan, odatda konstruktor orqali oladigan texnika. DIP tamoyil, DI esa uni amalga oshirish usullaridan biri."
   course: clean-code
-  lesson: 57
+  lesson: 56
 - term: kompozitsiya
   uz: "Obyekt boshqa obyektni o'z ichida saqlab, unga faqat interfeys orqali murojaat qilishi (black-box reuse). GoF tamoyili: yangi funksionallikni meros emas, kompozitsiya orqali olishga harakat qiling."
   course: clean-code
-  lesson: 58
+  lesson: 57
 - term: fragile base class
   aliases: [mo'rt ota klass]
   uz: "Ota klass ommaviy interfeysni o'zgartirmasdan ichki implementatsiyasini o'zgartirganda vorislarning buzilishi. Merosning eng og'riqli muammosi."
   course: clean-code
-  lesson: 58
+  lesson: 57
 - term: god object
   aliases: [God service]
   uz: "Juda ko'p mas'uliyatni o'z ichiga olgan klass yoki servis: ko'p maydon, o'nlab bog'liqlik, bir nechta aktor tomonidan o'zgartiriladi. Odatda Extract Class bilan aktorlar bo'yicha bo'linadi."
   course: clean-code
-  lesson: 59
+  lesson: 58
 - term: strategy
   uz: "GoF patterni: algoritmlar oilasini aniqlash, har birini inkapsulyatsiya qilish va ularni almashtiriladigan qilish. TypeScript'da holatsiz strategiya oddiy funksiya bo'lishi mumkin."
   course: clean-code
-  lesson: 60
+  lesson: 59
 - term: decorator
   uz: "GoF patterni: obyektni xuddi shu interfeysli o'ram bilan o'rab, unga dinamik qo'shimcha mas'uliyat berish. TypeScript'ning @Decorator sintaksisi bilan adashtirmang."
   course: clean-code
-  lesson: 60
+  lesson: 59
 - term: test piramidasi
   aliases: [test pyramid]
   uz: "Mike Cohn modeli: pastda ko'p unit testlar, o'rtada service testlar, tepada kam UI testlar. Qoida: daraja qancha yuqori bo'lsa, testlar shuncha kam bo'lsin."
   course: clean-code
-  lesson: 61
+  lesson: 60
 - term: testing trophy
   uz: "Kent C. Dodds modeli: static, unit, integration va end-to-end qatlamlari, eng keng qismi integration. Testlar dasturdan qanday foydalanilishiga qanchalik o'xshasa, shuncha ko'p ishonch beradi."
   course: clean-code
-  lesson: 61
+  lesson: 60
 - term: unit test
   uz: "Kichik birlikni (funksiya, klass yoki modul) tez va izolyatsiyada tekshiradigan test. \"Birlik\" va izolyatsiya darajasi mualliflarga qarab farq qiladi (solitary va sociable)."
   course: clean-code
-  lesson: 61
-- term: integratsion test
-  aliases: [integration test]
-  uz: "Bir nechta qismning yoki kodning real tashqi tizim (masalan, ma'lumotlar bazasi) bilan birga to'g'ri ishlashini tekshiradigan test."
-  course: clean-code
-  lesson: 68
+  lesson: 60
 - term: e2e
   aliases: [end-to-end]
   uz: "End-to-end test: tizimni foydalanuvchi kabi boshidan oxirigacha, barcha qatlamlar bilan tekshiradi. Eng ko'p ishonch beradi, lekin sekin va beqaror, shuning uchun soni kam bo'ladi."
   course: clean-code
-  lesson: 61
+  lesson: 60
 - term: F.I.R.S.T.
   uz: "Toza testlarning besh xususiyati: Fast (tez), Independent (mustaqil), Repeatable (takrorlanuvchi), Self-validating (o'zi tekshiradi), Timely (o'z vaqtida)."
   course: clean-code
-  lesson: 62
+  lesson: 61
 - term: AAA
   aliases: [Arrange-Act-Assert]
   uz: "Testning ichki tuzilishi: avval holat tayyorlanadi (Arrange), keyin amal bajariladi (Act), so'ng natija tekshiriladi (Assert). BDD'dagi ekvivalenti Given-When-Then."
   course: clean-code
-  lesson: 62
+  lesson: 61
 - term: fixture
   uz: "Test ishlashi uchun oldindan tayyorlanadigan holat va ma'lumotlar, shu jumladan kerakli test double'lar."
   course: clean-code
-  lesson: 62
+  lesson: 61
 - term: test smell
   uz: "Testning sifati past ekanini ko'rsatadigan belgi (Meszaros katalogi): Obscure Test, Assertion Roulette, Erratic Test, Fragile Test, Slow Tests kabi."
   course: clean-code
-  lesson: 62
+  lesson: 61
 - term: Mystery Guest
   uz: "Test smell: testga muhim ma'lumot testdan tashqarida (JSON faylda yoki umumiy fixture'da) turadi, shuning uchun test nimani tekshirayotgani ko'rinmaydi."
   course: clean-code
-  lesson: 62
-- term: Assertion Roulette
-  uz: "Test smell: testda ko'p tasdiq bor va yiqilganda qaysi biri nima uchun yiqilgani tushunarsiz."
-  course: clean-code
-  lesson: 63
-- term: TDD
-  uz: "Test-driven development: avval yiqiladigan kichik test yoziladi, keyin uni o'tkazadigan kod, so'ng tuzilma tozalanadi. Ish qisqa red-green-refactor sikllari bilan oldinga siljiydi."
-  course: clean-code
-  lesson: 64
-- term: red-green-refactor
-  uz: "TDD ritmi: red - yiqiladigan kichik test, green - testni tez o'tkazish, refactor - takror va nuqsonlarni olib tashlash. \"Ishlaydimi\" va \"tozami\" savollari alohida bosqichlarda hal qilinadi."
-  course: clean-code
-  lesson: 64
-- term: Fake It
-  uz: "TDD'dagi green bar usuli: test kutgan konstantani qaytarib, testni darhol o'tkazish, keyin refactor bosqichida konstantani asta-sekin haqiqiy hisob bilan almashtirish."
-  course: clean-code
-  lesson: 64
-- term: Triangulate
-  uz: "TDD usuli: ikkinchi, boshqa qiymatli misol qo'shib umumlashtirishni majburiy qilish. Qanday umumlashtirishni bilmaganingizda ishlatiladi."
-  course: clean-code
-  lesson: 64
-- term: bundling
-  uz: "Ousterhout yondashuvi: avval dizayn birligini (metod yoki klass) yozib, o'sha sessiyada darhol unga unit testlar qo'shish. TDD'ga muqobil sifatida munozarada shunday nomlangan."
-  course: clean-code
-  lesson: 65
-- term: test double
-  uz: "Test paytida haqiqiy obyekt o'rnini bosuvchi har qanday obyekt uchun umumiy atama (Meszaros). Turlari: dummy, fake, stub, spy va mock."
-  course: clean-code
-  lesson: 66
-- term: stub
-  uz: "Test davomida chaqiruvlarga oldindan tayyorlangan javob qaytaradigan test double. Odatda state verification bilan birga ishlatiladi."
-  course: clean-code
-  lesson: 66
-- term: mock
-  uz: "Qanday chaqiruvlarni qabul qilishi kerakligi haqida oldindan kutishlar bilan dasturlangan test double. Mock har doim behavior verification ishlatadi; kundalik tilda barcha double'lar ham mock deyiladi."
-  course: clean-code
-  lesson: 66
-- term: state verification
-  uz: "SUT bilan harakat qilingandan keyin uning va hamkorlarining holatini tekshirish uslubi. Implementatsiyaga kamroq bog'lanadi va refaktoringga chidamli."
-  course: clean-code
-  lesson: 66
-- term: behavior verification
-  uz: "SUT hamkorlarini to'g'ri chaqirganini tekshirish uslubi. Faqat state verification yetarli bo'lmaganda, masalan command'lar uchun ishlatish tavsiya qilinadi."
-  course: clean-code
-  lesson: 66
-- term: mockist
-  uz: "London maktabi TDD uslubi: qiziqarli xatti-harakatga ega har qanday hamkor uchun mock ishlatiladi va ish tashqaridan ichkariga boriladi. Testlar implementatsiyaga ko'proq bog'lanadi."
-  course: clean-code
-  lesson: 66
-- term: classicist
-  uz: "Detroit maktabi TDD uslubi: imkoni bo'lsa real obyektlar ishlatiladi, test double faqat real narsa noqulay (sekin, tashqi, deterministik emas) bo'lganda olinadi."
-  course: clean-code
-  lesson: 66
+  lesson: 61
 - term: Fragile Test
   uz: "Ishga aloqasi bo'lmagan o'zgarishdan, masalan refaktoringdan yiqiladigan test. Ko'pincha implementatsiya detallariga bog'lanish natijasi."
   course: clean-code
+  lesson: 61
+- term: Assertion Roulette
+  uz: "Test smell: testda ko'p tasdiq bor va yiqilganda qaysi biri nima uchun yiqilgani tushunarsiz."
+  course: clean-code
   lesson: 62
+- term: TDD
+  uz: "Test-driven development: avval yiqiladigan kichik test yoziladi, keyin uni o'tkazadigan kod, so'ng tuzilma tozalanadi. Ish qisqa red-green-refactor sikllari bilan oldinga siljiydi."
+  course: clean-code
+  lesson: 63
+- term: red-green-refactor
+  uz: "TDD ritmi: red - yiqiladigan kichik test, green - testni tez o'tkazish, refactor - takror va nuqsonlarni olib tashlash. \"Ishlaydimi\" va \"tozami\" savollari alohida bosqichlarda hal qilinadi."
+  course: clean-code
+  lesson: 63
+- term: Fake It
+  uz: "TDD'dagi green bar usuli: test kutgan konstantani qaytarib, testni darhol o'tkazish, keyin refactor bosqichida konstantani asta-sekin haqiqiy hisob bilan almashtirish."
+  course: clean-code
+  lesson: 63
+- term: Triangulate
+  uz: "TDD usuli: ikkinchi, boshqa qiymatli misol qo'shib umumlashtirishni majburiy qilish. Qanday umumlashtirishni bilmaganingizda ishlatiladi."
+  course: clean-code
+  lesson: 63
+- term: bundling
+  uz: "Ousterhout yondashuvi: avval dizayn birligini (metod yoki klass) yozib, o'sha sessiyada darhol unga unit testlar qo'shish. TDD'ga muqobil sifatida munozarada shunday nomlangan."
+  course: clean-code
+  lesson: 64
+- term: test double
+  uz: "Test paytida haqiqiy obyekt o'rnini bosuvchi har qanday obyekt uchun umumiy atama (Meszaros). Turlari: dummy, fake, stub, spy va mock."
+  course: clean-code
+  lesson: 65
+- term: stub
+  uz: "Test davomida chaqiruvlarga oldindan tayyorlangan javob qaytaradigan test double. Odatda state verification bilan birga ishlatiladi."
+  course: clean-code
+  lesson: 65
+- term: mock
+  uz: "Qanday chaqiruvlarni qabul qilishi kerakligi haqida oldindan kutishlar bilan dasturlangan test double. Mock har doim behavior verification ishlatadi; kundalik tilda barcha double'lar ham mock deyiladi."
+  course: clean-code
+  lesson: 65
+- term: state verification
+  uz: "SUT bilan harakat qilingandan keyin uning va hamkorlarining holatini tekshirish uslubi. Implementatsiyaga kamroq bog'lanadi va refaktoringga chidamli."
+  course: clean-code
+  lesson: 65
+- term: behavior verification
+  uz: "SUT hamkorlarini to'g'ri chaqirganini tekshirish uslubi. Faqat state verification yetarli bo'lmaganda, masalan command'lar uchun ishlatish tavsiya qilinadi."
+  course: clean-code
+  lesson: 65
+- term: mockist
+  uz: "London maktabi TDD uslubi: qiziqarli xatti-harakatga ega har qanday hamkor uchun mock ishlatiladi va ish tashqaridan ichkariga boriladi. Testlar implementatsiyaga ko'proq bog'lanadi."
+  course: clean-code
+  lesson: 65
+- term: classicist
+  uz: "Detroit maktabi TDD uslubi: imkoni bo'lsa real obyektlar ishlatiladi, test double faqat real narsa noqulay (sekin, tashqi, deterministik emas) bo'lganda olinadi."
+  course: clean-code
+  lesson: 65
+- term: integratsion test
+  aliases: [integration test]
+  uz: "Bir nechta qismning yoki kodning real tashqi tizim (masalan, ma'lumotlar bazasi) bilan birga to'g'ri ishlashini tekshiradigan test."
+  course: clean-code
+  lesson: 67
 - term: Testcontainers
   uz: "Test kodidan Docker konteynerlarini boshqaradigan kutubxona. Integratsion testlar real ma'lumotlar bazasi (masalan, PostgreSQL) bilan ishlashi uchun ishlatiladi."
   course: clean-code
-  lesson: 68
+  lesson: 67
 - term: Testing Library
   uz: "Komponentlarni foydalanuvchi ko'rgani kabi, DOM node'lar, role va matn orqali test qilishga yo'naltirilgan kutubxona. Implementatsiya detallarini tekshirishdan qochishga undaydi."
   course: clean-code
-  lesson: 69
+  lesson: 68
 - term: implementatsiya detallari
   uz: "Kod foydalanuvchilari odatda ishlatmaydigan, ko'rmaydigan va bilmaydigan narsalar: state nomi, ichki handler, qaysi hook ishlatilgani, CSS klasslar. Testlar ularga bog'lanmasligi kerak."
   course: clean-code
-  lesson: 69
+  lesson: 68
 - term: coverage
   uz: "Testlar paytida kodning qancha qismi (qator, ifoda, tarmoq, funksiya) ishga tushganini ko'rsatadigan o'lchov. Past coverage ishonchli signal, yuqori coverage esa to'g'rilik kafolati emas."
   course: clean-code
-  lesson: 70
+  lesson: 69
 - term: mutation testing
   uz: "Kodga ataylab kichik xatolar (mutant) kiritib, testlar ularni topishini tekshirish usuli. U \"kodda xato bo'lsa, testlar buni ushlaydimi?\" degan savolga javob beradi."
   course: clean-code
-  lesson: 70
+  lesson: 69
 - term: mutant
   uz: "Mutation testing'da kodga kiritilgan kichik mexanik o'zgarish, masalan >= o'rniga >. Test yiqilsa mutant killed, hamma testlar o'tsa survived bo'ladi."
   course: clean-code
-  lesson: 70
+  lesson: 69
 - term: refaktoring
   aliases: [refactoring]
   uz: "Kuzatiladigan xatti-harakatni o'zgartirmasdan, kodning ichki tuzilishini kichik xavfsiz qadamlar bilan yaxshilash. Maqsad iqtisodiy: keyingi o'zgarishlarni arzonlashtirish."
   course: clean-code
-  lesson: 71
+  lesson: 70
 - term: ikki shlyapa
   uz: "Kent Beck metaforasi: dasturchi yo funksionallik qo'shadi, yo refaktoring qiladi, bir vaqtda faqat bittasini. Refaktoring paytida test qizarsa, xatti-harakat o'zgargan."
   course: clean-code
-  lesson: 71
+  lesson: 70
 - term: preparatory refactoring
   uz: "Yangi talabni qo'shishdan oldin kodni bu talab oson tushadigan shaklga keltirish. Avval o'zgarishni oson qiling, keyin oson o'zgarishni qiling."
   course: clean-code
-  lesson: 71
+  lesson: 70
 - term: Rule of Three
   uz: "Don Roberts qoidasi: birinchi marta shunchaki qiling, ikkinchi marta takrorlang, uchinchi marta refaktoring qiling. Noto'g'ri abstraksiyadan himoya qiladi."
   course: clean-code
-  lesson: 71
+  lesson: 70
 - term: code smell
   aliases: [smell]
   uz: "Odatda tizimdagi chuqurroq muammoga ishora qiluvchi sirtqi belgi (Fowler va Beck). Smell muammoning o'zi emas: u qayerga diqqat bilan qarash kerakligini aytadi."
   course: clean-code
-  lesson: 72
+  lesson: 71
 - term: Long Function
   uz: "Code smell: funksiya nima qilishi va qanday qilishi o'rtasidagi semantik masofa katta. Komment talab qiladigan har bir blok funksiyaga chiqarish nomzodi."
   course: clean-code
-  lesson: 72
+  lesson: 71
 - term: Long Parameter List
   uz: "Code smell: funksiya parametrlari ko'p, pozitsion argumentlar aralashadi va boolean'lar chaqiruv joyida hech narsa demaydi. Davo: Introduce Parameter Object, Preserve Whole Object."
   course: clean-code
-  lesson: 72
+  lesson: 71
 - term: Global Data
   uz: "Code smell: kod bazasining istalgan joyidan o'zgartirish mumkin bo'lgan ma'lumot (global o'zgaruvchi, static field, singleton). Asosiy himoya - Encapsulate Variable."
   course: clean-code
-  lesson: 73
+  lesson: 72
 - term: Divergent Change
   uz: "Code smell: bitta modul turli sabablarga ko'ra turli yo'llar bilan o'zgaradi. Modulning bir nechta aktori bor, SRP buzilishiga yaqin."
   course: clean-code
-  lesson: 73
+  lesson: 72
 - term: Shotgun Surgery
   uz: "Code smell: bitta o'zgarish uchun ko'p turli klasslarda mayda tuzatishlar kerak bo'ladi. Divergent Change'ning teskarisi."
   course: clean-code
-  lesson: 73
+  lesson: 72
 - term: Large Class
   uz: "Code smell: klass juda ko'p ish qilishga urinadi, unda ko'p maydon va takror paydo bo'ladi. Maydon guruhlari alohida klassga chiqarish nomzodi."
   course: clean-code
-  lesson: 73
+  lesson: 72
 - term: Extract Class
   uz: "Refaktoring: birga ishlatiladigan maydonlar va ularga tegishli metodlarni katta klassdan yangi klassga ajratish."
   course: clean-code
-  lesson: 73
+  lesson: 72
 - term: Feature Envy
   uz: "Code smell: funksiya o'z modulidan ko'ra boshqa modulning ma'lumotlari bilan ko'proq ishlaydi. Davo - Move Function bilan uni ma'lumot yoniga ko'chirish."
   course: clean-code
-  lesson: 74
+  lesson: 73
 - term: Data Clumps
   uz: "Code smell: bir xil maydonlar yoki parametrlar guruhi ko'p joyda birga yuradi. Birini o'chirsangiz qolganlari ma'nosini yo'qotsa, ular o'z obyektiga muhtoj."
   course: clean-code
-  lesson: 74
+  lesson: 73
 - term: Repeated Switches
   uz: "Code smell: bir xil shartli mantiq (switch yoki if/else zanjiri) bir necha joyda takrorlanadi va yangi holat qo'shilganda hammasini topish kerak bo'ladi."
   course: clean-code
-  lesson: 74
+  lesson: 73
 - term: Move Function
   uz: "Refaktoring: funksiyani u ko'proq ishlatadigan ma'lumot yoki kontekst joylashgan modulga ko'chirish. Feature Envy'ning asosiy davosi."
   course: clean-code
-  lesson: 74
+  lesson: 73
 - term: Message Chains
   uz: "Code smell: mijoz bir obyektdan boshqasini, undan yana boshqasini so'raydi. Bu mijozni navigatsiya tuzilmasiga bog'laydi."
   course: clean-code
-  lesson: 75
+  lesson: 74
 - term: Middle Man
   uz: "Code smell: klass interfeysining katta qismi boshqa klassga shunchaki uzatishdan iborat. Davo - Remove Middle Man yoki Inline Function."
   course: clean-code
-  lesson: 75
+  lesson: 74
 - term: Refused Bequest
   uz: "Code smell: subklass ota klassdan meros qilib olinganlarning faqat bir qismini ishlatadi. Ko'pincha zaif smell, lekin ba'zan ierarxiya noto'g'riligini bildiradi."
+  course: clean-code
+  lesson: 74
+- term: Extract Function
+  uz: "Fowler refaktoringi: kod bo'lagini alohida nomli funksiyaga chiqarish (ilgari Extract Method). Ko'pincha bo'lak ustidagi kommentning o'zi yangi funksiya nomiga aylanadi."
+  course: clean-code
+  lesson: 75
+- term: Inline Function
+  uz: "Extract Function'ning teskarisi: funksiya chaqiruvini uning tanasi bilan almashtirib, funksiyani o'chirish. Noto'g'ri bo'lingan kodni avval inline qilib, keyin qayta to'g'ri ajratishda ishlatiladi."
   course: clean-code
   lesson: 75
 - term: Change Function Declaration
@@ -414,4 +430,4 @@
 - term: premature optimization
   uz: "Knuth iborasi: muhim bo'lmagan qismlarning tezligi haqida erta qayg'urish debugging va texnik xizmatga zarar keltiradi. Lekin muhim 3% joyni o'lchab optimallashtirish kerak."
   course: clean-code
-  lesson: 99
+  lesson: 98

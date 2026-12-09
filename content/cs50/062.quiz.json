@@ -1,0 +1,115 @@
+{
+  "passScore": 0.8,
+  "questions": [
+    {
+      "q": "Baza sizib chiqdi. Parollar SHA-256 bilan, har foydalanuvchiga alohida 16 baytli salt bilan saqlangan. Hujumchi uchun nima o'zgardi (salt'siz SHA-256 bilan solishtirganda)?",
+      "options": [
+        "Hech narsa: salt hash ichida ochiq turibdi, demak foydasi yo'q",
+        "Parollarni endi umuman tiklab bo'lmaydi",
+        "Rainbow table yaroqsiz va har foydalanuvchini alohida buzish kerak, lekin bitta foydalanuvchiga lug'at hujumi hali ham arzon, chunki SHA-256 tez",
+        "Hujumchi faqat salt'ni bilsa, parolni darhol oladi"
+      ],
+      "answer": 2,
+      "why": "Salt oldindan hisoblangan jadvallarni va bir xil parollarni ko'rishni yopadi, lekin taxmin narxini oshirmaydi. Narxni sekin funksiya (Argon2id, scrypt, bcrypt) oshiradi."
+    },
+    {
+      "q": "OWASP Password Storage Cheat Sheet bo'yicha yangi tizim uchun birinchi tavsiya qaysi?",
+      "options": [
+        "bcrypt, cost 10",
+        "PBKDF2-HMAC-SHA256, 600 000 iteratsiya",
+        "SHA-512, salt bilan",
+        "Argon2id, kamida 19 MiB xotira, t=2, p=1"
+      ],
+      "answer": 3,
+      "why": "Argon2id - birinchi tanlov; scrypt - u yo'q bo'lsa; bcrypt - faqat eski tizimlar; PBKDF2 - FIPS-140 talab qilinganda. Oddiy SHA oilasi parol uchun yaroqsiz."
+    },
+    {
+      "q": "`generate_password_hash(\"x\")` natijasi `scrypt:32768:8:1$...$...` bilan boshlanadi. Bir yildan keyin sukutni `scrypt:131072:8:1` ga oshirdingiz. Eski foydalanuvchilar bilan nima bo'ladi?",
+      "options": [
+        "Eski hashlar endi tekshirilmaydi, hamma parolni qayta o'rnatishi kerak",
+        "Eski hashlar o'z parametrlari bilan tekshirilaveradi, chunki parametrlar hash satrining ichida; kirish paytida ularni yangi parametrlar bilan qayta hashlash mumkin",
+        "`check_password_hash` eski hashlarni avtomatik yangilaydi va bazaga yozadi",
+        "Eski hashlar yangi parametrlar bilan tekshiriladi va hamma kirish muvaffaqiyatsiz bo'ladi"
+      ],
+      "answer": 1,
+      "why": "Format o'zini tavsiflaydi: `method$salt$hash`. Tekshiruv parametrlarni satrdan oladi. Qayta hashlashni ilova o'zi qiladi - to'g'ri parol aynan kirish paytida qo'lida bo'ladi."
+    },
+    {
+      "q": "Salt'siz SHA-256 bilan saqlangan bazada `aziza` va `dilnoza` hashlari bir xil chiqdi. Hujumchi bundan nimani bilib oladi?",
+      "options": [
+        "Ularning parollari bir xil ekanini va bitta taxmin ikkalasini ochishini",
+        "Parolning uzunligini",
+        "Salt qiymatini",
+        "Hech narsani: hash bir tomonlama"
+      ],
+      "answer": 0,
+      "why": "SHA-256 deterministik: bir xil parol bir xil hash beradi. Shuning uchun salt kerak: har foydalanuvchiga tasodifiy salt bir xil parollarni ham har xil hashga aylantiradi."
+    },
+    {
+      "q": "Nima uchun `random` moduli salt yaratish uchun yaramaydi?",
+      "options": [
+        "U juda sekin ishlaydi",
+        "U 16 baytdan uzun qiymat bera olmaydi",
+        "U kriptografik emas: keyingi qiymatlarni oldindan aytish mumkin, `secrets` yoki `os.urandom` kerak",
+        "Salt faqat raqamlardan iborat bo'lishi kerak"
+      ],
+      "answer": 2,
+      "why": "`random` oddiy simulyatsiya uchun; uning chiqishini holatidan bashorat qilish mumkin. Salt va sirlar uchun `secrets` ishlatiladi."
+    },
+    {
+      "q": "Argon2id va scrypt'ni bcrypt'dan farqlovchi, GPU hujumini qimmatlashtiradigan xususiyat qaysi?",
+      "options": [
+        "Ular tezroq ishlaydi",
+        "Ular xotiraga qattiq (memory-hard): har hisob o'nlab MiB xotira talab qiladi, GPU'da esa minglab parallel hisobga shuncha xotira yo'q",
+        "Ular salt ishlatmaydi",
+        "Ular faqat 8 belgigacha parol qabul qiladi"
+      ],
+      "answer": 1,
+      "why": "Xotiraga qattiqlik parallel hujumni qimmatlashtiradi. bcrypt deyarli xotira talab qilmaydi, shuning uchun u GPU'ga nisbatan zaifroq."
+    },
+    {
+      "q": "Argon2id (m=19 MiB) ishlatadigan serverga bir vaqtda 200 ta login so'rovi keldi. Taxminiy qo'shimcha xotira va kutiladigan xavf qaysi?",
+      "options": [
+        "200 x 19 MiB = 3800 MiB (taxminan 3,7 GiB); xotira yetmasa mavjudlik buziladi, rate limiting kerak",
+        "19 MiB: xotira so'rovlar orasida bo'lishiladi",
+        "200 KiB: Argon2id xotirani deyarli ishlatmaydi",
+        "Xavf yo'q: Argon2id xotirani avtomatik bo'shatadi"
+      ],
+      "answer": 0,
+      "why": "Har hisob o'z xotirasini oladi: 200 x 19 = 3800 MiB. Shuning uchun parametr parallel kirishlar soni bilan tanlanadi va login endpoint'i rate limiting bilan himoyalanadi."
+    },
+    {
+      "q": "Eski bazada bcrypt hashlar bor, Argon2id'ga o'tmoqchisiz. Parollar ochiq holda yo'q. Qaysi yondashuv to'g'ri?",
+      "options": [
+        "Barcha hashlarni bir buyruq bilan Argon2id'ga aylantirish",
+        "Hamma foydalanuvchini zudlik bilan parolni qayta o'rnatishga majburlash, boshqa yo'li yo'q",
+        "Eski hash'ni o'z formati bo'yicha tekshirish; to'g'ri parol bilan kirganda yangi Argon2id hash yozish (rehash on login)",
+        "bcrypt hashni Argon2id'ga kalit sifatida berish va parolni o'chirish"
+      ],
+      "answer": 2,
+      "why": "Parol faqat kirish paytida ochiq holda qo'lda bo'ladi. Prefiks bilan algoritmni aniqlab, eski qoida bilan tekshirib, muvaffaqiyatda yangi hash yoziladi."
+    },
+    {
+      "q": "Pepper haqida qaysi gap to'g'ri?",
+      "options": [
+        "U har foydalanuvchi uchun alohida va hash yonida ochiq saqlanadi",
+        "U salt va sekin hash funksiyani almashtiradi",
+        "Barcha parollar uchun umumiy sir; bazadan alohida (vault) saqlanadi, faqat baza sizib chiqsa foyda beradi; almashtirilsa parollar qayta o'rnatiladi",
+        "U faqat bcrypt bilan ishlaydi"
+      ],
+      "answer": 2,
+      "why": "Pepper - qo'shimcha qatlam. Pepper ham bazaning yonida turgan bo'lsa, foydasi yo'q. Salt va sekin funksiya baribir kerak."
+    },
+    {
+      "q": "`bcrypt` kutubxonasi 72 baytdan uzun parolni qanday qabul qiladi?",
+      "options": [
+        "Parolni cheksiz uzunlikda tekshiradi",
+        "Eski versiyalar ortiqcha baytlarni jimgina kesadi, yangilari xato beradi; yechim: Argon2id yoki HMAC bilan pre-hash",
+        "Parolni avtomatik Argon2id'ga o'tkazadi",
+        "72 bayt faqat parol uchun emas, saltga tegishli"
+      ],
+      "answer": 1,
+      "why": "bcrypt kirishi 72 bayt bilan cheklangan. Kirill belgilari UTF-8 da 2 bayt, shuning uchun uzun parol chegaradan oshishi mumkin."
+    }
+  ]
+}

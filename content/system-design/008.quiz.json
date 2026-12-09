@@ -2,104 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "8 000 dispetcher sahifasi har 4 soniyada short polling qiladi. Server qancha so'rov/s oladi va o'rtacha yangilanish kechikishi qancha?",
+      "q": "TLS 1.3 ning TLS 1.2 ga nisbatan latency jihatidan asosiy yutug'i nima?",
       "options": [
-        "500 so'rov/s, 4 s",
-        "2 000 so'rov/s, ~2 s",
-        "32 000 so'rov/s, ~2 s",
-        "2 000 so'rov/s, ~4 s"
+        "Simmetrik shifrlash (AES) algoritmi TLS 1.2 ga nisbatan sezilarli tezroq ishlaydi",
+        "To'liq handshake 2 RTT dan 1 RTT ga qisqardi: klient birinchi xabarda key share yuboradi",
+        "Sertifikat endi kerak emas, server autentifikatsiyasi olib tashlangan",
+        "TCP handshake ni TLS ichiga qo'shib, uni butunlay olib tashlaydi"
       ],
       "answer": 1,
-      "why": "8 000 / 4 = 2 000 so'rov/s. Hodisa interval ichida tasodifiy vaqtda paydo bo'ladi, shuning uchun o'rtacha kechikish interval/2 = 2 s."
+      "why": "ClientHello bilan kalit almashish ma'lumoti birga yuboriladi, server javobidan keyin shifrlangan ma'lumot boshlanadi."
     },
     {
-      "q": "Dispetcher dashboard i serverdan joylashuv va alertlarni oladi, filtrlarni esa kamdan-kam o'zgartiradi. Qaysi tanlov eng oddiy va yetarli?",
+      "q": "Hujumchi bir yil davomida server trafigini shifrlangan holda yozib oldi. Keyin serverning sertifikat maxfiy kaliti o'g'irlandi. TLS 1.3 ECDHE bilan o'rnatilgan ulanishlar uchun nima deyish mumkin?",
       "options": [
-        "WebSocket, chunki u har doim eng tez",
-        "SSE (HTTP/2 ustida) server - klient oqim uchun, filtrlar oddiy HTTP so'rovlar bilan",
-        "MQTT brauzerda to'g'ridan-to'g'ri TCP orqali",
-        "Har 100 ms da short polling"
+        "Yozilgan trafik ochiladi, chunki sertifikat kaliti sessiya shifrlash kalitini beradi",
+        "Yozilgan trafik ochiladi, agar hujumchi ClientHello va ServerHello ni ham yozgan bo'lsa",
+        "Faqat handshake xabarlari ochiladi, ilova ma'lumoti himoyalangan holda qoladi",
+        "Ochilmaydi: kalitlar ephemeral ECDHE dan chiqqan va o'chirilgan, sertifikat kaliti faqat imzo uchun"
       ],
-      "answer": 1,
-      "why": "Oqim asosan bir tomonlama. SSE avtomatik qayta ulanish va Last-Event-ID ni tayyor beradi va oddiy HTTP infratuzilmasi bilan ishlaydi."
+      "answer": 3,
+      "why": "TLS 1.3 da sertifikat kaliti faqat CertificateVerify imzosi uchun. Sessiya kalitlari har ulanishda yangi ECDHE dan chiqadi (forward secrecy). Hujumchi faqat kelajakda serverni taqlid qila oladi."
     },
     {
-      "q": "HTTP/1.1 orqali ishlaydigan dashboard da foydalanuvchi 7-tabni ochganda SSE oqimi boshlanmayapti. Sababi?",
+      "q": "Klient serverga ilgari ulangan va ticket (PSK, psk_dhe_ke) bilan qayta ulanmoqda, 0-RTT ishlatilmaydi. TLS bosqichida nima o'zgaradi?",
       "options": [
-        "Server ulanishlar limitiga yetgan",
-        "Brauzer HTTP/1.1 da bitta domenga barcha tablar bo'yicha 6 ta ulanish bilan cheklangan",
-        "SSE faqat bitta tabda ishlaydi",
-        "EventSource 6 tadan ortiq hodisa turini qo'llab-quvvatlamaydi"
+        "Certificate yuborilmaydi, imzo va zanjir tekshiruvi tejaladi; TLS bosqichi baribir 1 RTT",
+        "TLS bosqichi 0 RTT ga tushadi va HTTP so'rov ClientHello bilan birga ketadi",
+        "Handshake ECDHE siz o'tadi, shuning uchun bu rejimda forward secrecy butunlay yo'qoladi",
+        "Server har safar yangi sertifikat yuboradi, klient esa uni zanjir bo'yicha tekshirmaydi"
       ],
-      "answer": 1,
-      "why": "MDN ga ko'ra cheklov brauzer va domen bo'yicha 6 ta. HTTP/2 da oqimlar bitta ulanishdagi stream lar."
+      "answer": 0,
+      "why": "PSK bilan serverni autentifikatsiya qilish uchun sertifikat kerak emas, lekin RTT kamayishi uchun 0-RTT kerak. psk_dhe_ke rejimida yangi ECDHE bor, forward secrecy saqlanadi."
     },
     {
-      "q": "MQTT da treker QoS 1 bilan publish qiladi, ingest worker esa QoS 1 bilan obuna. Worker xabarni bazaga yozdi, lekin PUBACK yuborishdan oldin quladi. Nima bo'ladi?",
+      "q": "CDN da TLS 1.3 0-RTT yoqilgan. Qaysi so'rovni early data da qabul qilish xavfli?",
       "options": [
-        "Xabar yo'qoladi",
-        "Broker xabarni qayta yetkazadi va bazada dublikat paydo bo'lishi mumkin; yozish idempotent bo'lishi kerak",
-        "QoS 1 dublikatlarni avtomatik yo'q qiladi",
-        "Treker xabarni qayta yuboradi va broker uni rad etadi"
-      ],
-      "answer": 1,
-      "why": "QoS 1 - at least once. Dublikatni ilova darajasida, masalan treker ID + ketma-ketlik raqami bo'yicha, aniqlash kerak."
-    },
-    {
-      "q": "MQTT klientining Keep Alive qiymati 60 s. Klient 60 s davomida hech narsa yubormasa nima qiladi va server qachon ulanishni yopadi?",
-      "options": [
-        "Klient hech narsa qilmaydi, server 60 s da yopadi",
-        "Klient PINGREQ yuboradi; server 90 s (1.5 x Keep Alive) davomida hech narsa olmasa yopadi",
-        "Server 120 s dan keyin yopadi",
-        "Klient ulanishni o'zi yopib, qayta ochadi"
-      ],
-      "answer": 1,
-      "why": "MQTT 5 spetsifikatsiyasi: klient interval ichida PINGREQ yuboradi, server 1.5 x Keep Alive davomida hech narsa olmasa ulanishni yopadi."
-    },
-    {
-      "q": "Dispetcher UI ochilganda har bir mashinaning oxirgi holatini keyingi xabarni kutmasdan darhol ko'rishi kerak. MQTT da buning uchun qaysi mexanizm mos?",
-      "options": ["Will message", "Retained message", "QoS 2", "Shared subscription"],
-      "answer": 1,
-      "why": "Broker har bir topic ning oxirgi retained xabarini saqlaydi va yangi obunachiga darhol yuboradi."
-    },
-    {
-      "q": "Treker elektr ta'minotini yo'qotib, DISCONNECT yubormasdan yo'qoldi. Dispetcher 'oflayn' holatini qanday biladi?",
-      "options": [
-        "Treker oflayn bo'lishdan oldin xabar yuboradi",
-        "Broker treker CONNECT da bergan will message ni keep alive muddati o'tgach publish qiladi",
-        "Retained message avtomatik o'chiriladi",
-        "Faqat short polling bilan"
-      ],
-      "answer": 1,
-      "why": "Will message aynan to'g'ri DISCONNECT siz yo'qolish holati uchun; keep alive uzilishni aniqlaydi."
-    },
-    {
-      "q": "Gateway ning yangi versiyasi deploy qilinganda 100 000 WebSocket klient bir vaqtda qayta ulanib, autentifikatsiya servisini yiqitdi. Eng to'g'ri chora qaysi?",
-      "options": [
-        "Autentifikatsiya servisini 10 baravar kattalashtirish",
-        "Graceful drain (ulanishlarni asta-sekin yopish) va klientda jitter li eksponensial backoff",
-        "WebSocket o'rniga short polling",
-        "Deploy ni tunda qilish"
-      ],
-      "answer": 1,
-      "why": "Muammo - sinxronlashgan qayta ulanish. Uni vaqt bo'yicha yoyish kerak: server tomonda drain, klient tomonda tasodifiy kechikish."
-    },
-    {
-      "q": "WebSocket klientdan serverga yuboriladigan frame lar nega masklanadi?",
-      "options": [
-        "Shifrlash uchun, TLS o'rniga",
-        "Siqish uchun",
-        "Zararli skript simdagi baytlarni nazorat qilib, oraliq proksilarni chalg'itishining oldini olish uchun",
-        "Server frame larni tartiblashi uchun"
+        "GET /vehicles/123/location (oxirgi joylashuvni o'qish)",
+        "GET /static/app.js (statik fayl)",
+        "POST /vehicles/123/immobilize (dvigatelni bloklash)",
+        "HEAD /health (holat tekshiruvi)"
       ],
       "answer": 2,
-      "why": "RFC 6455 (5.3 va 10.3 bo'limlar): mask kaliti har frame da yangi va oldindan aytib bo'lmaydigan, shuning uchun skript simdagi baytlarni tanlab, Upgrade ni tushunmaydigan proksida cache poisoning qila olmaydi. Bu shifrlash emas."
+      "why": "0-RTT ma'lumot ulanishlar orasida replay dan himoyalanmagan. O'zgartiruvchi so'rov ikki marta bajarilishi mumkin; 425 Too Early va idempotency key kerak."
     },
     {
-      "q": "Dispetcher 2 000 mashinani kuzatadi, har biri har 10 s da yangilanadi. Har bir yangilanishni alohida yuborish o'rniga 1 s lik batch qilinsa, dispetcherga soniyasiga nechta xabar ketadi?",
-      "options": ["200 dan 1 ga", "2 000 dan 200 ga", "200 dan 20 ga", "20 dan 1 ga"],
+      "q": "Masala sharti: 20 000 qurilma bir vaqtda to'liq TLS handshake qiladi, server sertifikati RSA-2048. Cloudflare o'lchovida RSA-2048 yadro soniyasiga 1 001.8 imzo qo'yadi (ECDSA P-256: 9 516.8). Faqat imzo uchun taxminan qancha yadro-soniya kerak?",
+      "options": [
+        "Taxminan 0.2 yadro-soniya",
+        "Taxminan 20 yadro-soniya",
+        "Taxminan 2 yadro-soniya",
+        "Taxminan 200 yadro-soniya"
+      ],
+      "answer": 1,
+      "why": "20 000 / 1 001.8 ≈ 20 yadro-soniya. ECDSA bilan 20 000 / 9 516.8 ≈ 2.1: taxminan 9.5 baravar arzon. O'lchov eski, shuning uchun bu tartib va nisbatni ko'rsatadi."
+    },
+    {
+      "q": "CDN 0-RTT ni yoqqan. Hujumchi early data li birinchi uchishni nusxalab boshqa edge serveriga yubordi; ikkala server ham bir xil ticket kalitiga ega. Eng ishonchli himoya qaysi?",
+      "options": [
+        "Ilova qatlamida idempotency key: takror so'rov qaysi serverga kelsa ham bir marta bajariladi",
+        "Faqat TLS 1.3 ning forward secrecy si",
+        "Sertifikat muddatini qisqartirish",
+        "ECDSA ga o'tish"
+      ],
       "answer": 0,
-      "why": "2 000 / 10 = 200 hodisa/s. 1 s lik batch bilan ular bitta xabarga birlashadi: soniyasiga 1 xabar, overhead va brauzer yuklamasi keskin kamayadi."
+      "why": "TLS anti-replay mexanizmlari serverlar orasida izchil saqlash bo'lmasa to'liq ishlamaydi. Idempotency key replay ni ilova qatlamida zararsizlantiradi."
+    },
+    {
+      "q": "Brauzer saytga muammosiz ulanadi, lekin Java va curl bilan yozilgan mijozlar sertifikat xatosi beryapti. Eng ehtimoliy sabab?",
+      "options": [
+        "TLS 1.3 Java da qo'llanmaydi",
+        "Server sertifikatning SAN ro'yxatida wildcard bor",
+        "Server faqat leaf sertifikatni yuboryapti, intermediate CA sertifikati zanjirda yo'q",
+        "Mijozlar OCSP stapling ni talab qilyapti"
+      ],
+      "answer": 2,
+      "why": "Ba'zi brauzerlar yetishmayotgan intermediate ni o'zi topib oladi, boshqa klientlar esa zanjirni to'liq kutadi. Server leaf va intermediate larni yuborishi kerak, root ni emas."
+    },
+    {
+      "q": "Masala sharti: foydalanuvchi-edge RTT 15 ms, edge-origin RTT 65 ms. HTTP/2 + TLS 1.3 yangi ulanish. Edge da TLS tugatiladi, lekin edge origin ga so'rov uchun HAR SAFAR yangi TCP + TLS ulanish ochadi. Birinchi javobgacha taxminan qancha?",
+      "options": [
+        "110 ms",
+        "175 ms",
+        "320 ms",
+        "240 ms"
+      ],
+      "answer": 3,
+      "why": "Klient-edge: TCP 15 + TLS 15 + so'rov 15 = 45, edge-origin: TCP 65 + TLS 65 + so'rov 65 = 195, jami 240 ms. Issiq (pool dagi) origin ulanishi bilan 110 ms bo'lardi: edge ning foydasi keep-alive dan keladi."
+    },
+    {
+      "q": "Siz Let's Encrypt sertifikati ishlatasiz va nginx da `ssl_stapling on` sozlangan, avval alert Must-Staple ga bog'langan edi. 2025 yil o'zgarishlaridan keyin nima to'g'ri?",
+      "options": [
+        "Stapling endi majburiy, chunki barcha CA lar CRL larni o'chirib, faqat OCSP ni qoldirgan",
+        "OCSP URL va responderlar yo'q, stapling va Must-Staple ma'nosiz; bekor qilish CRL orqali",
+        "Must-Staple faqat 2026 yildan boshlab Let's Encrypt da qo'llanmay qo'yiladi, hozir ishlaydi",
+        "OCSP o'rniga klientlar har bir handshake da CA ga alohida HTTP so'rov yuboradi"
+      ],
+      "answer": 1,
+      "why": "Let's Encrypt 7 may 2025 dan OCSP URL larni sertifikatlardan olib tashladi, 6 avgustda responderlarni o'chirdi va CRL ga o'tdi; Must-Staple so'rovlari rad etiladi."
+    },
+    {
+      "q": "Jamoa API da WAF, path bo'yicha routing va HTTP darajasidagi metrikalar xohlaydi. Load balancer esa TLS passthrough (L4) rejimida. Nima to'g'ri?",
+      "options": [
+        "Passthrough da ham LB HTTP so'rovni ko'radi, chunki TLS 1.3 da sertifikat ochiq uzatiladi",
+        "Faqat TLS 1.2 ga qaytish kerak, chunki TLS 1.3 L7 funksiyalarni bloklaydi",
+        "LB da TLS ni tugatish (L7) kerak: passthrough da LB shifrlangan baytlarni ko'radi, HTTP ni o'qiy olmaydi",
+        "Backend lar HTTP/3 ga o'tsa, L4 LB ham so'rovlarni ko'ra oladi va yo'naltiradi"
+      ],
+      "answer": 2,
+      "why": "Passthrough shifrlangan trafikni ochmasdan o'tkazadi. L7 funksiyalar uchun TLS LB da tugashi kerak, ichkarida esa re-encryption yoki ishonchli tarmoqda ochiq HTTP."
     }
   ]
 }

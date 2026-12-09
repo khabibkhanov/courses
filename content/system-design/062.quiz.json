@@ -2,94 +2,109 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Downstream latency si: p50 = 20 ms, p99 = 120 ms, p99.9 = 300 ms. Noto'g'ri timeout ulushini taxminan 0.1% da ushlab turish uchun qaysi timeout eng mos?",
-      "options": ["50 ms", "150 ms", "Taxminan 300-350 ms", "30 s"],
-      "answer": 2,
-      "why": "0.1% noto'g'ri timeout p99.9 ga mos keladi, ustiga kichik zaxira qo'shiladi. 30 s esa downstream o'lganda resurslarni behuda ushlab turadi."
-    },
-    {
-      "q": "Stack 4 qatlamdan iborat va har qatlam xato bo'lganda jami 3 marta urinadi. Eng pastdagi baza sekinlashganda u normal yuklamaning necha baravarini oladi?",
-      "options": ["12", "27", "81", "4"],
-      "answer": 2,
-      "why": "Har qatlam k urinish, n qatlam bo'lsa k^n: 3^4 = 81."
-    },
-    {
-      "q": "To'lov API siga so'rov yuborildi va read timeout bo'ldi. To'g'ri xatti-harakat qaysi?",
+      "q": "MapReduce'da worker mashina o'ldi. Uning qaysi task'lari qayta bajariladi?",
       "options": [
-        "Darhol shu so'rovni qayta yuborish",
-        "Retry faqat idempotency key bilan, server bir xil key ga birinchi natijani qaytarishi sharti bilan",
-        "Hech qachon retry qilmaslik va foydalanuvchiga to'lov o'tmadi deyish",
-        "Timeout ni 5 daqiqaga oshirish"
+        "Faqat bajarilayotgan task'lar",
+        "Bajarilayotgan va tugallangan map task'lari (chiqishi lokal diskda edi), lekin tugallangan reduce task'lari emas (chiqishi global fayl tizimida)",
+        "Hamma task'lar, shu jumladan boshqa mashinalardagilar",
+        "Hech biri, ish to'xtatiladi"
       ],
       "answer": 1,
-      "why": "Read timeout - noma'lum natija: server to'lovni bajargan bo'lishi mumkin. Idempotency key takrorlashni xavfsiz qiladi."
+      "why": "Map chiqishi o'lgan mashinaning lokal diskida yo'qoladi, reduce chiqishi esa replikatsiyalangan GFS'da saqlanib qoladi."
     },
     {
-      "q": "10 000 client bir vaqtda xato oldi va hammasi jitter siz exponential backoff (100, 200, 400 ms...) ishlatadi. Nima bo'ladi?",
+      "q": "MapReduce maqolasidagi sort sinovida backup tasks o'chirilganda ish vaqti 891 s dan 1 283 s ga oshgan. Bu nimani ko'rsatadi?",
       "options": [
-        "Yuklama vaqt bo'ylab tekis taqsimlanadi",
-        "Client'lar sinxron to'lqinlar bilan qaytadi va har to'lqin serverni yana bosadi",
-        "Backoff to'lqinlarni butunlay yo'qotadi",
-        "Faqat birinchi retry muammo"
+        "Backup tasks resursni ikki baravar ko'paytiradi",
+        "Bir nechta sekin task (straggler) butun ishni cho'zadi; ularning zaxira nusxasini ishga tushirish vaqtni sezilarli qisqartiradi",
+        "Disk tezligi muhim emas",
+        "Reduce task'lar soni kam bo'lgan"
       ],
       "answer": 1,
-      "why": "Backoff to'lqinlar orasidagi masofani oshiradi, lekin hamma bir xil vaqtda qaytadi. Jitter ularni vaqt bo'ylab yoyadi."
+      "why": "Ish eng sekin task'ni kutadi. Zaxira nusxalar resursni bir necha foizgagina oshiradi, lekin dumni kesadi (44% farq)."
     },
     {
-      "q": "Brooker ning 2015 yilgi simulyatsiyasiga ko'ra qaysi jitter varianti eng kam jami chaqiruv bergan va eng oddiy default hisoblanadi?",
-      "options": ["Equal Jitter", "Full Jitter", "Jitter siz exponential backoff", "Fixed delay"],
-      "answer": 1,
-      "why": "Full Jitter: sleep = random(0, min(cap, base*2^n)). Eng kam chaqiruv, holatsiz va oddiy. AWS SDK standard rejimi ham shuni ishlatadi."
-    },
-    {
-      "q": "1 000 QPS, o'rtacha latency 100 ms, jami 1 000 thread. So'rovlarning 5 foizi 100 s deadline gacha osilib qoladi. Nima bo'ladi?",
+      "q": "O'rtacha tezlikni hisoblash uchun combiner sifatida reduce funksiyasini (o'rtacha qiymat) to'g'ridan-to'g'ri ishlatish mumkinmi?",
       "options": [
-        "Faqat 5% so'rov xato oladi",
-        "Osilgan so'rovlar 5 000 thread talab qiladi, thread'lar tugaydi va xato darajasi 80 foiz atrofiga chiqadi",
-        "Thread'lar yetarli, hech narsa bo'lmaydi",
-        "Latency 2 baravar oshadi, xatolar yo'q"
+        "Ha, o'rtacha har doim assotsiativ",
+        "Yo'q: o'rtachalarning o'rtachasi umumiy o'rtacha emas; combiner (yig'indi, son) juftini chiqarishi kerak",
+        "Ha, lekin faqat Spark'da",
+        "Combiner faqat sort uchun ishlatiladi"
       ],
       "answer": 1,
-      "why": "Little qonuni: 50 QPS x 100 s = 5 000 band thread. Google SRE misolida faqat 19.6% so'rovga xizmat ko'rsatiladi."
+      "why": "Combiner uchun operatsiya assotsiativ va kommutativ bo'lishi kerak. Yig'indi va son shunday, ularni oxirida bo'lish orqali o'rtacha olinadi."
     },
     {
-      "q": "Foydalanuvchi so'rovi uchun 2 s deadline bor, gateway 300 ms sarfladi. Downstream chaqiruvga qanday deadline berish to'g'ri?",
+      "q": "Spark'da filter -> map -> reduceByKey -> map zanjiri. Nechta stage hosil bo'ladi va nega?",
       "options": [
-        "Yangi 2 s",
-        "Downstream ning o'z default timeout i",
-        "Qolgan taxminan 1.7 s dan tarmoq zaxirasini ayirib",
-        "Cheksiz, chunki downstream o'zi hal qiladi"
+        "4 ta, har operatorga bitta",
+        "2 ta: reduceByKey wide dependency (shuffle) - stage chegarasi; filter va map narrow, pipeline qilinadi",
+        "1 ta, Spark hammasini birlashtiradi",
+        "3 ta"
       ],
-      "answer": 2,
-      "why": "Deadline propagation: pastki hop faqat qolgan vaqtni oladi, tarmoq va keyingi qayta ishlash uchun biroz zaxira qoldiriladi."
+      "answer": 1,
+      "why": "Stage chegaralari shuffle'larda. Narrow amallar bitta stage ichida diskka yozmasdan ketma-ket bajariladi."
     },
     {
-      "q": "Google SRE tavsiya qilgan client bo'yicha retry budget (retry'lar so'rovlarning 10 foizidan kam) umumiy holatda yuklama o'sishini qanchaga cheklaydi?",
-      "options": ["Taxminan 1.1x", "2x", "3x", "10x"],
-      "answer": 0,
-      "why": "Kitobga ko'ra retry ulushi 10% bilan cheklanganda umumiy holatda o'sish 1.1x. Budget siz, faqat 3 urinish chegarasi bilan, eng yomon holat 3x dan biroz past."
-    },
-    {
-      "q": "Hedged request uchun qaysi shart noto'g'ri?",
+      "q": "Spark executor o'ldi va keshlangan RDD partition'i yo'qoldi. Spark uni qanday tiklaydi?",
       "options": [
-        "Faqat idempotent operatsiyalar uchun",
-        "Ikkinchi so'rov taxminan p95 kabi kech nuqtadan keyin yuboriladi",
-        "Birinchi javob kelganda qolgan so'rovlar cancel qilinadi",
-        "Server ortiqcha yuklanganda hedging ni kuchaytirish kerak"
+        "Replikadan o'qiydi, har RDD 3 nusxada saqlanadi",
+        "Lineage bo'yicha ota-ona partition'lardan qayta hisoblaydi",
+        "Butun ishni boshidan qayta ishga tushiradi",
+        "Tiklab bo'lmaydi, ma'lumot yo'qoladi"
       ],
-      "answer": 3,
-      "why": "Ortiqcha yuklamada hedging qo'shimcha so'rov yaratadi va retry storm ga aylanadi, shuning uchun uni cheklash yoki o'chirish kerak."
+      "answer": 1,
+      "why": "RDD qanday yaratilganini eslab qoladi. Coarse-grained transformatsiyalar tufayli faqat yo'qolgan partition'ni qayta hisoblash yetarli."
     },
     {
-      "q": "Qaysi xato odatda retry qilinmaydi?",
+      "q": "26 milliard GPS nuqta bo'yicha har qurilma-kun probegini hisoblash kerak. groupByKey va reduceByKey farqi nimada?",
       "options": [
-        "503 Service Unavailable",
-        "Connection refused",
-        "422 Unprocessable Entity (validatsiya xatosi)",
-        "429 Too Many Requests (Retry-After bilan)"
+        "Farqi yo'q",
+        "reduceByKey map tomonida oldindan yig'adi va shuffle hajmini tartiblar bilan kamaytiradi; groupByKey barcha qiymatlarni tarmoq orqali yuboradi",
+        "groupByKey tezroq, chunki sodda",
+        "reduceByKey faqat sonlar uchun ishlaydi"
       ],
-      "answer": 2,
-      "why": "Validatsiya xatosi doimiy: bir xil so'rov bir xil natija beradi. Qolganlari vaqtinchalik va backoff bilan retry qilinishi mumkin."
+      "answer": 1,
+      "why": "Spark hujjatlari agregatsiya uchun reduceByKey yoki aggregateByKey'ni tavsiya qiladi - bu MapReduce combiner'ining analogi."
+    },
+    {
+      "q": "Milliardlab nuqtadan iborat jadval 20 MB lik mashinalar ma'lumotnomasi bilan join qilinadi. Eng samarali strategiya?",
+      "options": [
+        "Sort-merge join, ikkala jadvalni shuffle qilib",
+        "Broadcast hash join: kichik jadval har worker'ga yuboriladi, katta jadval shuffle'siz joyida join qilinadi",
+        "Nested loop join",
+        "Ikkala jadvalni bitta mashinaga yig'ish"
+      ],
+      "answer": 1,
+      "why": "Kichik jadvalni tarqatish katta jadvalni shuffle qilishdan ancha arzon. Spark 10 MB dan kichik jadvallarni default holatda avtomatik broadcast qiladi; 20 MB uchun chegarani oshirish yoki hint kerak."
+    },
+    {
+      "q": "Spark ishida 199 ta task 2 daqiqada tugaydi, bittasi 3 soat ishlaydi. Partition kaliti tenant_id, bitta mijozda 20 000 mashina. Sabab va yechim?",
+      "options": [
+        "Sekin mashina; backup task yetarli",
+        "Data skew: bitta kalitga juda ko'p yozuv; yechim - kalitni o'zgartirish (device_id) yoki salting, AQE skew join",
+        "Xotira yetmaydi; executor xotirasini oshirish",
+        "Tarmoq sekin"
+      ],
+      "answer": 1,
+      "why": "Sekinlik ma'lumot taqsimotida, mashinada emas, shuning uchun backup task yordam bermaydi. Kalitni bo'laklash kerak."
+    },
+    {
+      "q": "Batch ishi hisoblangan kunlik agregatlarni PostgreSQL OLTP bazaga har task'dan qator-qator INSERT qiladi. Asosiy muammolar?",
+      "options": [
+        "Muammo yo'q",
+        "Minglab parallel yozuv online foydalanuvchilarga ta'sir qiladi, task qayta bajarilsa dublikat yoki qisman natija qoladi",
+        "PostgreSQL INSERT'ni qo'llab-quvvatlamaydi",
+        "Faqat disk joyi muammosi"
+      ],
+      "answer": 1,
+      "why": "To'g'ri yo'l - natijani alohida jadval yoki fayllarga yaratish (COPY, bulk) va atomik almashtirish; bu idempotentlik va rollback beradi."
+    },
+    {
+      "q": "Masala sharti: oylik hisobot uchun 400 GB siqilgan Parquet, har yadro 150 MB/s o'qiydi, klasterda 64 yadro, storage cheklov emas. Faqat skanerlash taxminan qancha vaqt oladi?",
+      "options": ["~4 soniya", "~45 soniya", "~45 daqiqa", "~7.5 soat"],
+      "answer": 1,
+      "why": "400 000 MB / 150 MB/s ≈ 2 670 yadro-soniya; 2 670 / 64 ≈ 42 soniya."
     }
   ]
 }

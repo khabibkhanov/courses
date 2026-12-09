@@ -291,7 +291,7 @@ Keyed qator esa o'zgarishsiz ishlaydi va `Alt` zero value (`0`) oladi: chiqish `
 
 Compatibility va'dasiga tayanish o'z chegarasiga ega:
 
-- Performance'ga tayanmang. Hujjat release'lar orasida dastur tezligi kafolatlanmasligini aytadi. Latency SLO'si bo'lgan servis har toolchain yangilanishidan keyin o'z benchmark'larini ishga tushirishi kerak (61-dars).
+- Performance'ga tayanmang. Hujjat release'lar orasida dastur tezligi kafolatlanmasligini aytadi. Latency SLO'si bo'lgan servis har toolchain yangilanishidan keyin o'z benchmark'larini ishga tushirishi kerak (63-dars).
 - `unsafe`, `syscall` va sub-repository'larga (`golang.org/x/...`) tayangan kod uchun Go 1 kafolati to'liq ishlamaydi. Bunday kodni izolyatsiya qiling va release'lardan keyin alohida tekshiring.
 - GODEBUG'ni abadiy yechim deb bilmang. Sozlamalar kamida ikki yil saqlanishi kafolatlangan, lekin bu "muddatsiz" degani emas. Eski xatti-harakatni yoqish vaqt ajratib beradi, kodni tuzatish o'rnini bosmaydi.
 - go.mod'dagi eski `go` versiyasini yangi toolchain bilan birga uzoq muddat ushlab turmang: yangi til va runtime xususiyatlari yoqilmaydi, va yangi hujjatlar sizning kodingizni tavsiflamay qoladi.
@@ -302,7 +302,7 @@ Compatibility va'dasiga tayanish o'z chegarasiga ega:
 Node.js'da ekosistema ikki qatlamdan iborat: runtime versiyasi va npm paketlari, har birining o'z semver'i va o'z deprecation siyosati. Go'da qatlam bitta: toolchain til, standart kutubxona va runtime'ni birga olib keladi, compatibility shartnomasi esa shu to'plam uchun yagona. Amaliy xulosalar:
 
 - CI va Docker image'larda Go versiyasini aniq belgilang (go.mod'dagi `go` va `toolchain` qatorlari, 2-dars) va qo'llab-quvvatlanayotgan versiyada qoling.
-- Toolchain yangilashni alohida pull request qiling: `go vet`, testlar, `-race` (43-dars) va benchmark'lar bilan. Release notes'ni o'qing.
+- Toolchain yangilashni alohida pull request qiling: `go vet`, testlar, `-race` (45-dars) va benchmark'lar bilan. Release notes'ni o'qing.
 - Boshqa paket tipi uchun keyed literal yozing, `import .` dan qoching: bu qoidalar linter (`go vet`) bilan tekshiriladi.
 - Ichki kutubxonangizni ham Go 1 uslubida versiyalang: struct'ga maydon qo'shish minor o'zgarish bo'lishi uchun iste'molchilarga keyed literal'ni talab qiling.
 

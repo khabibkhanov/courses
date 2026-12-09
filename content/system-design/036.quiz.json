@@ -2,94 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Raft serveri ovoz berdi, `votedFor` ni faqat xotirada saqladi, qulab qayta turdi va o'sha termning o'zida boshqa candidate'dan RequestVote oldi. Nima xavf bor?",
+      "q": "Gilbert va Lynch isbotida CAP'dagi \"C\" nimani anglatadi?",
       "options": [
-        "Hech qanday xavf yo'q",
-        "U ikkinchi candidate'ga ham ovoz berishi va bitta termda ikki lider paydo bo'lishi mumkin",
-        "Log yo'qoladi, lekin saylov to'g'ri",
-        "Faqat performance pasayadi"
+        "ACID'dagi consistency: tranzaksiya invariantlarni saqlashi",
+        "Linearizability (atomic consistency): bitta nusxa va real vaqt tartibi",
+        "Eventual consistency: replikalar oxir-oqibat yaqinlashadi",
+        "Serializability: tranzaksiyalarning ketma-ket bajarilishi"
       ],
       "answer": 1,
-      "why": "Election Safety har bir server bitta termda bitta ovoz berishiga tayanadi. Shuning uchun currentTerm va votedFor javobdan oldin diskka yoziladi."
+      "why": "CAP'dagi C har bir operatsiya bitta markaziy server bajargandek atomik ko'rinishini talab qiladi. Bu ACID'dagi C dan butunlay boshqa narsa."
     },
     {
-      "q": "5 server, oxirgi log yozuvlari (indeks, term): S1 (10,4), S2 (10,4), S3 (9,4), S4 (11,3), S5 (8,4). Qaysi server election restriction tufayli hech kimdan (o'zidan tashqari) ovoz ololmaydi?",
-      "options": ["S1", "S3", "S4", "S5"],
+      "q": "Jamoa \"bizning tizim CA - partition'ga chidamlilikni qurbon qildik\" deydi. Tizim uch serverda ishlaydi. Eng to'g'ri baho qaysi?",
+      "options": [
+        "To'g'ri: CA tizimlar keng tarqalgan va partition'siz tarmoqda ishlaydi",
+        "Partition tarmoq xossasi, uni tanlab bo'lmaydi; bu aslida partition'dagi xatti-harakat aniqlanmagan degani",
+        "Faqat bitta data-markazda joylashgan bo'lsa, bu da'vo to'g'ri bo'ladi",
+        "Agar sinxron replikatsiya ishlatilsa, bu da'vo to'g'ri bo'ladi"
+      ],
+      "answer": 1,
+      "why": "Bir nechta tugun bo'lsa partition bo'ladi. Haqiqiy tanlov faqat partition paytida C va A orasida."
+    },
+    {
+      "q": "PostgreSQL primary va bitta async replika. Partition'da replika tomonida yozish mumkin emas, replikadan o'qish esa eskirgan bo'lishi mumkin. CAP bo'yicha bu tizim qanday?",
+      "options": [
+        "CP: minority tomon yozuvni rad etadi va izchillikni saqlaydi",
+        "AP: ikkala tomon ham so'rovlarga javob berishda davom etadi",
+        "Na CP, na AP: minority'da yozish yo'q va replika o'qishi linearizable emas",
+        "CA: tizim partition holatiga umuman tushmaydi"
+      ],
       "answer": 2,
-      "why": "S4 eng uzun logga ega, lekin oxirgi termi 3 - boshqalarning oxirgi termi 4. Avval term solishtiriladi, keyin uzunlik."
+      "why": "Kleppmann ko'rsatganidek, ko'p real tizimlar bu ikki yorliqning hech biriga mos kelmaydi."
     },
     {
-      "q": "Nega Raft election timeout'ni intervaldan (masalan 150-300 ms) tasodifiy tanlaydi?",
+      "q": "Gilbert-Lynch ta'rifida availability nimani talab qiladi?",
       "options": [
-        "Tarmoq trafigini kamaytirish uchun",
-        "Bir nechta follower bir vaqtda candidate bo'lib, ovozlar cheksiz bo'linishining oldini olish uchun",
-        "Soatlarni sinxronlash uchun",
-        "Snapshot vaqtini tanlash uchun"
+        "99.99% so'rovlar 100 ms ichida javob oladi, shu SLA bajarilishi kerak",
+        "Ishlayotgan tugun qabul qilgan har bir so'rov javob bilan tugaydi, vaqt chegarasi yo'q",
+        "Faqat lider tugun javob beradi, qolganlari so'rovni rad etadi",
+        "Javob doim eng yangi yozuvni ko'rsatishi va eskirgan bo'lmasligi kerak"
       ],
       "answer": 1,
-      "why": "Odatda bitta server boshqalardan oldin uyg'onib, saylovda g'olib bo'ladi. Maqoladagi tajribada tasodifiylik yo'q bo'lganda saylov 10 soniyadan oshgan."
+      "why": "Ta'rif: non-failing node qabul qilgan har bir so'rov javob olishi shart; SLA foizlari yoki latency maqolada yo'q."
     },
     {
-      "q": "Lider term 4 da. Uning logidagi term 2 yozuvi endi majority serverlarda bor. Lider uni darhol commit deb hisoblay oladimi?",
+      "q": "Uch replika: lider Toshkentda, RTT Olmaota 25 ms, Frankfurt 80 ms. Majority (3 dan 2) quorum bilan yozish latency'si taxminan qancha?",
       "options": [
-        "Ha, majority'da bo'lgani yetarli",
-        "Yo'q: oldingi term yozuvi faqat joriy term yozuvi majority'ga yozilgandan keyin bilvosita commit bo'ladi",
-        "Ha, agar barcha serverlarda bo'lsa ham",
-        "Faqat snapshot olingandan keyin"
+        "~1 ms",
+        "~25 ms",
+        "~80 ms",
+        "~105 ms"
       ],
       "answer": 1,
-      "why": "Maqoladagi 8-rasm: bunday yozuvni keyinroq boshqa lider ustiga yozishi mumkin. Shuning uchun yangi lider no-op commit qiladi."
+      "why": "Lider + eng yaqin replika quorum hosil qiladi; uzoq replikani kutish shart emas."
     },
     {
-      "q": "Follower AppendEntries(prevLogIndex=7, prevLogTerm=3) oldi, lekin uning 7-indeksidagi yozuv termi 2. U nima qiladi?",
+      "q": "5 tugunli Raft guruhi 3|2 ga bo'linib qoldi. Qaysi gap to'g'ri?",
       "options": [
-        "Yangi yozuvlarni baribir qo'shadi",
-        "success=false qaytaradi; lider nextIndex'ni kamaytirib, moslik nuqtasini topadi va undan keyingi ziddiyatli yozuvlar o'chiriladi",
-        "O'zini lider deb e'lon qiladi",
-        "Liderdan snapshot so'raydi va logni saqlab qoladi"
+        "Ikkala tomon ham yozuvlarni qabul qiladi va keyin birlashtiradi",
+        "Minority (2) yozuvni rad etadi, majority (3) davom etadi, tiklanishda konflikt yo'q",
+        "Hech bir tomon ishlamaydi, chunki guruh to'liq a'zolikni talab qiladi",
+        "Majority tomoni ham to'xtaydi, chunki 5 tugundan 4 ovoz kerak"
       ],
       "answer": 1,
-      "why": "Log Matching tekshiruvi. Lider logi haqiqat; follower'ning commit qilinmagan ziddiyatli yozuvlari o'chiriladi."
+      "why": "3 tugun majority, ular lider saylab commit qiladi. 2 tugun ovoz yig'a olmaydi, shuning uchun minority yozuvi yo'q va konflikt ham yo'q."
     },
     {
-      "q": "etcd tugunlari orasida RTT 75 ms. Hujjat tavsiyasiga ko'ra election timeout kamida qancha bo'lishi kerak?",
-      "options": ["75 ms", "150 ms", "750 ms", "7 500 ms"],
+      "q": "Brewer 2017 yilda Spanner'ni \"amalda CA\" deyish mumkinligini nima bilan asoslaydi?",
+      "options": [
+        "TrueTime CAP teoremasini aylanib o'tadi va uni bekor qiladi",
+        "Spanner partition paytida ham linearizability va to'liq mavjudlikni beradi",
+        "Google xususiy tarmog'i tufayli partition kam, mavjudlik 5 ta to'qqiz atrofida, lekin u texnik CP",
+        "Spanner eventual consistency ishlatadi va shu sabab mavjud"
+      ],
       "answer": 2,
-      "why": "Election timeout kamida 10 × RTT. 75 × 10 = 750 ms; disk latency'si va zaxira bilan undan ham ko'proq."
+      "why": "CAP chegarasi saqlanadi: partition bo'lsa Spanner consistency'ni tanlaydi. Faqat partition ehtimoli infratuzilma tufayli juda past."
     },
     {
-      "q": "Partition'ning minority tomonida qolgan eski lider klientning o'qish so'roviga o'z lokal holatidan javob berdi. Qaysi mexanizm buni oldini olardi?",
+      "q": "Yilda 20 daqiqa partition, 1000 yozuv/s. Sinxron majority har yozuvga +25 ms qo'shadi. Bu PACELC haqida nimani ko'rsatadi?",
       "options": [
-        "PreVote",
-        "ReadIndex: javobdan oldin majority bilan heartbeat almashib, liderlikni tasdiqlash",
-        "Snapshot",
-        "Joint consensus"
+        "L va C trade-off'i yilning har soniyasida, A va C esa faqat 20 daqiqada ta'sir qiladi",
+        "Partition qarori muhimroq, chunki u ma'lumot yo'qotishga olib keladi",
+        "Latency ahamiyatsiz, chunki 25 ms foydalanuvchi sezmaydigan miqdor",
+        "Sinxron majority partition'ning o'zini yo'q qiladi va CAP tanlovini olib tashlaydi"
       ],
-      "answer": 1,
-      "why": "Majority bilan tasdiq olmasdan lider o'zining eskirganini bilmaydi. Lease alternativasi ham bor, lekin u soat taxminiga tayanadi."
+      "answer": 0,
+      "why": "Partition 525 600 daqiqaning bir necha foizdan kamini egallaydi, latency to'lovi esa doimiy. Shu uchun PACELC E qismi muhim."
     },
     {
-      "q": "Tarmoqdan uzilib qaytgan follower o'z termini 37 ga oshirib yuborgan, barqaror klasterda term 12. U qaytganda barqaror liderni ag'darib yubormasligi uchun nima ishlatiladi?",
-      "options": ["Leader lease", "PreVote", "InstallSnapshot", "Learner a'zo"],
-      "answer": 1,
-      "why": "PreVote'da candidate termni oshirmasdan ovoz so'raydi; majority lider bilan aloqada bo'lsa, rad etadi. etcd'da standart yoqilgan."
-    },
-    {
-      "q": "Data-markaz ichida RTT 0.5 ms, liderda va follower'larda fsync 2 ms. 3 serverli Raft'da bitta yozuvning klientga ko'rinadigan latency'si taxminan qancha (klient-lider tarmog'isiz)?",
-      "options": ["~0.5 ms", "~2.5-4.5 ms", "~20 ms", "~100 ms"],
-      "answer": 1,
-      "why": "Lider fsync (2 ms) va eng tez follower'ga round-trip + uning fsync'i (0.5 + 2 ms) - parallel bo'lsa taxminan 2.5 ms, ketma-ket bo'lsa 4.5 ms atrofida."
-    },
-    {
-      "q": "Lider buyruqni commit qildi va state machine'ga qo'lladi, lekin klientga javob yuborishdan oldin qulab tushdi. Klient qayta yuboradi. Raft maqolasi ikki marta bajarilmasligi uchun nimani tavsiya qiladi?",
+      "q": "Partition paytida fleet tizimida qaysi operatsiyani PA (lokal bajarib, keyin birlashtirish) qilish eng xavfsiz?",
       "options": [
-        "Klientga hech qachon qayta yubormaslikni aytish",
-        "Har bir buyruqqa klient seriya raqami; state machine har klient uchun oxirgi raqam va javobni saqlab, takrorga saqlangan javobni qaytaradi",
-        "Election timeout'ni oshirish",
-        "Logni har safar to'liq qayta yuborish"
+        "Dvigatelni masofadan bloklash komandasi",
+        "Bitta mashinaga haydovchi tayinlash",
+        "Trekerdan kelgan GPS nuqtalarini qabul qilish",
+        "Yoqilg'i kartasidan limitsiz pul yechish"
       ],
-      "answer": 1,
-      "why": "Bu idempotency: takroriy buyruq aniqlanadi va qayta bajarilmaydi."
+      "answer": 2,
+      "why": "GPS nuqtalari (device_id, vaqt, seq) bo'yicha idempotent va konfliktsiz birlashadi. Qolganlari uniqueness yoki xavfsizlik talab qiladi."
+    },
+    {
+      "q": "Cassandra'da RF=3, yozish va o'qish QUORUM. Bu haqida qaysi gap to'g'ri?",
+      "options": [
+        "Bu linearizability kafolatlaydi, chunki W + R > RF kesishuvni ta'minlaydi",
+        "Yozuv faqat 2 ta replikaga yuboriladi, uchinchisiga hech qachon yetmaydi",
+        "W + R > RF kesishadi, lekin LWW va concurrent yozuvlar tufayli linearizable emas",
+        "Partition'da ikkala tomon ham QUORUM yozuvini qabul qila oladi"
+      ],
+      "answer": 2,
+      "why": "Yozuv barcha replikalarga yuboriladi, level faqat nechta javob kutilishini belgilaydi. Kesishish recency'ga yordam beradi, lekin to'liq linearizability bermaydi."
     }
   ]
 }

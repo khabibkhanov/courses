@@ -51,7 +51,7 @@ quiz:
       - "Tashqi saytlarga havola bo'lmasa kerak emas"
       - "Analitika yoki Referer'ga tayanadigan CSRF tekshiruvi bo'lsa, bu tekshiruv ishlamay qolishi mumkin"
     answer: 3
-    explain: "no-referrer Referer header'ini umuman yubormaydi. Bu maxfiylikni oshiradi, lekin Referer'ga tayanadigan analitika yoki Origin/Referer asosidagi himoya (36-dars) buziladi. Sezgir qiymatni URL'dan olib tashlash esa alohida va undan yaxshiroq chora."
+    explain: "no-referrer Referer header'ini umuman yubormaydi. Bu maxfiylikni oshiradi, lekin Referer'ga tayanadigan analitika yoki Origin/Referer asosidagi himoya (38-dars) buziladi. Sezgir qiymatni URL'dan olib tashlash esa alohida va undan yaxshiroq chora."
   - q: "`Permissions-Policy: camera=(), geolocation=(self)` nimani anglatadi?"
     options:
       - "Sahifa va uning iframe'lari kameradan foydalana olmaydi; geolokatsiya faqat shu origin'ga ruxsat"
@@ -136,7 +136,7 @@ Server javob yuborganda brauzer shunchaki ko'rsatmaydi: u javob header'larini o'
 
 Uchta tipik og'riq. Birinchisi, foydalanuvchi manzilni `http://` bilan yoki sxemasiz yozadi, birinchi so'rov shifrlanmagan ketadi va ochiq tarmoqdagi hujumchi uni ushlab oladi (SSL stripping). Ikkinchisi, foydalanuvchi yuklagan fayl noto'g'ri tur bilan beriladi va brauzer uni boshqa tur deb talqin qiladi. Uchinchisi, URL manzilida sezgir qiymatlar (tiklash tokeni, mijoz identifikatori) `Referer` header'i orqali tashqi saytlarga sizib chiqadi. Bularning hammasi bir qatorlik header bilan kamaytiriladi, lekin har birining chegarasi bor va bu darsning asosiy mazmuni.
 
-OWASP Top 10:2025 da security header'larning yo'qligi A02 Security Misconfiguration kategoriyasiga kiradi. Bu darsda to'rtta header'ni (HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) va ortiqcha ma'lumot beruvchi header'larni ko'ramiz. CSP va `frame-ancestors` 15 va 37-darslarda, cross-origin izolyatsiya header'lari esa 17-darsda.
+OWASP Top 10:2025 da security header'larning yo'qligi A02 Security Misconfiguration kategoriyasiga kiradi. Bu darsda to'rtta header'ni (HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) va ortiqcha ma'lumot beruvchi header'larni ko'ramiz. CSP va `frame-ancestors` 15 va 39-darslarda, cross-origin izolyatsiya header'lari esa 17-darsda.
 
 ## Asosiy g'oya
 
@@ -208,13 +208,13 @@ console.log("4) muddat o'tgach:", navigate(store, "http://fleet.example/", t0 + 
 
 ### X-Content-Type-Options
 
-`X-Content-Type-Options: nosniff` brauzerga javobdagi `Content-Type` qiymatiga ishonishni va tarkibdan boshqa tur taxmin qilmaslikni buyuradi. Bu foydalanuvchi yuklagan kontent bo'lgan sahifalarda muhim: `text/plain` deb berilgan, lekin ichida HTML yoki skript bo'lgan fayl boshqa tur deb talqin qilinsa, XSS paydo bo'ladi. MDN nosniff ning ikki ta'sirini ajratadi. Birinchisi, so'rov maqsadi `script` yoki `style` bo'lsa, javob MIME turi kutilganga (JavaScript MIME turi yoki `text/css`) mos kelmasa brauzer javobni bloklaydi. Ikkinchisi, boshqa javob turlarida (HTML hujjatga navigatsiya ham) brauzer tarkibni tekshirib tur taxmin qilmaydi va e'lon qilingan `Content-Type` ni o'zgartirmasdan ishlatadi: `text/plain` bilan berilgan fayl ichida HTML belgilari bo'lsa ham HTML sifatida talqin qilinmaydi. Amaliy xulosa: `nosniff` yoqilgach, JavaScript fayllaringiz to'g'ri `Content-Type` bilan berilishi shart, aks holda skript yuklanmaydi; shuning uchun uni joriy qilishdan oldin statik fayllarning turlarini tekshiring. Shu bilan birga to'g'ri `Content-Type` berish asosiy chora, nosniff uni almashtirmaydi (fayl yuklash, 74-dars).
+`X-Content-Type-Options: nosniff` brauzerga javobdagi `Content-Type` qiymatiga ishonishni va tarkibdan boshqa tur taxmin qilmaslikni buyuradi. Bu foydalanuvchi yuklagan kontent bo'lgan sahifalarda muhim: `text/plain` deb berilgan, lekin ichida HTML yoki skript bo'lgan fayl boshqa tur deb talqin qilinsa, XSS paydo bo'ladi. MDN nosniff ning ikki ta'sirini ajratadi. Birinchisi, so'rov maqsadi `script` yoki `style` bo'lsa, javob MIME turi kutilganga (JavaScript MIME turi yoki `text/css`) mos kelmasa brauzer javobni bloklaydi. Ikkinchisi, boshqa javob turlarida (HTML hujjatga navigatsiya ham) brauzer tarkibni tekshirib tur taxmin qilmaydi va e'lon qilingan `Content-Type` ni o'zgartirmasdan ishlatadi: `text/plain` bilan berilgan fayl ichida HTML belgilari bo'lsa ham HTML sifatida talqin qilinmaydi. Amaliy xulosa: `nosniff` yoqilgach, JavaScript fayllaringiz to'g'ri `Content-Type` bilan berilishi shart, aks holda skript yuklanmaydi; shuning uchun uni joriy qilishdan oldin statik fayllarning turlarini tekshiring. Shu bilan birga to'g'ri `Content-Type` berish asosiy chora, nosniff uni almashtirmaydi (fayl yuklash, 76-dars).
 
 ### Referrer-Policy
 
 Brauzer sahifadan boshqa sahifaga o'tganda yoki resurs yuklaganda `Referer` header'ida manba URL'ni yuboradi. `Referrer-Policy` qancha ma'lumot yuborilishini belgilaydi. Asosiy qiymatlar: `no-referrer` (yubormaydi), `same-origin` (faqat shu origin ichida), `strict-origin` (faqat origin, HTTPS'dan HTTP'ga yubormaydi), `strict-origin-when-cross-origin` (shu origin ichida to'liq URL, cross-origin'ga faqat origin, HTTPS'dan HTTP'ga umuman yubormaydi). MDN bo'yicha qiymat berilmasa yoki noto'g'ri bo'lsa standart `strict-origin-when-cross-origin` (2020-yil noyabr spetsifikatsiya o'zgarishidan oldin `no-referrer-when-downgrade` edi). Uni aniq yozib qo'yish xatti-harakatni brauzer versiyasidan mustaqil qiladi. MDN yana bir imkoniyatni ko'rsatadi: header'ga vergul bilan bir nechta qiymat berish mumkin (`no-referrer, strict-origin-when-cross-origin`), brauzer eng oxirgi tushunadigan qiymatni oladi; shunday qilib yangi qiymatni eskisiga fallback bilan birga yozasiz.
 
-Referer sizib chiqishi URL'da nima borligiga bog'liq: tiklash tokeni, qidiruv so'zi, tenant identifikatori. Asosiy chora sezgir qiymatni URL'ga qo'ymaslik (50-dars); `Referrer-Policy` ikkinchi qatlam.
+Referer sizib chiqishi URL'da nima borligiga bog'liq: tiklash tokeni, qidiruv so'zi, tenant identifikatori. Asosiy chora sezgir qiymatni URL'ga qo'ymaslik (62-dars); `Referrer-Policy` ikkinchi qatlam.
 
 ### Permissions-Policy
 

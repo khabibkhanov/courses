@@ -2,94 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "`def add(x, items=[]): items.append(x); return items` berilgan. `add(1)`, keyin `add(2)` chaqirildi. Ikkinchi chaqiruv nima qaytaradi?",
-      "options": ["[2]", "[1, 2]", "TypeError", "[]"],
-      "answer": 1,
-      "why": "Standart qiymat def bajarilganda bir marta yaratiladi va __defaults__ da saqlanadi: ikkala chaqiruv bitta list'ga qo'shadi."
-    },
-    {
-      "q": "`def copy(src, dst, *, overwrite=False)` uchun qaysi chaqiruv xato beradi?",
-      "options": ["copy(\"a\", \"b\")", "copy(dst=\"b\", src=\"a\")", "copy(\"a\", \"b\", True)", "copy(\"a\", \"b\", overwrite=True)"],
-      "answer": 2,
-      "why": "* dan keyingi overwrite keyword-only: uni positional uzatib bo'lmaydi, uchinchi positional argument uchun joy yo'q va TypeError chiqadi."
-    },
-    {
-      "q": "Modul darajasida `total = 0`, funksiya ichida esa faqat `total += 5` yozilgan. Funksiya chaqirilganda nima bo'ladi?",
+      "q": "Hash funksiya `hash(s) = s[0] + (vaqt soniyalarda)` ko'rinishida yozildi. Asosiy muammo nima?",
       "options": [
-        "Global total 5 ga oshadi",
-        "Yangi lokal total 5 ga teng bo'ladi",
-        "NameError, chunki total topilmaydi",
-        "UnboundLocalError, chunki total butun funksiya bo'ylab lokal hisoblanadi"
+        "Juda sekin ishlaydi",
+        "Deterministik emas: qo'shilgan kalit keyinroq boshqa bucket'da qidiriladi va topilmaydi",
+        "Faqat 26 ta bucket ishlatadi",
+        "Muammo yo'q, tasodiflik taqsimotni yaxshilaydi"
+      ],
+      "answer": 1,
+      "why": "Bir xil kalit har doim bir xil indeks berishi shart. Vaqtga bog'liq hash qo'shish va qidirish paytida turli bucket'ni ko'rsatadi."
+    },
+    {
+      "q": "djb2 bo'yicha bitta harfli \"a\" satrining hash'i qancha? ('a' = 97, h0 = 5381, h = h · 33 + c)",
+      "options": [
+        "5478",
+        "177 670",
+        "177 573",
+        "5381"
+      ],
+      "answer": 1,
+      "why": "5381 · 33 = 177 573, plyus 97 = 177 670."
+    },
+    {
+      "q": "Separate chaining jadvalida 2000 element va 500 bucket bor, hash bir tekis. Mavjud kalitni topish uchun o'rtacha taxminan nechta taqqoslash kerak?",
+      "options": [
+        "1",
+        "4",
+        "3",
+        "2000"
+      ],
+      "answer": 2,
+      "why": "α = 2000 / 500 = 4. Mavjud kalit uchun ≈ 1 + α/2 = 3 taqqoslash, mavjud bo'lmagani uchun ≈ α = 4."
+    },
+    {
+      "q": "Jadval 8 dan 16 bucket'ga kattalashtirildi. Nega elementlarni eski bucket raqamlarida qoldirib bo'lmaydi?",
+      "options": [
+        "Eski bucket'lar xotiradan o'chirilgan",
+        "Indeks hash mod m bo'yicha hisoblanadi; m o'zgargach, kalit boshqa bucket'da qidiriladi, shuning uchun har element qayta hashlanadi",
+        "Yangi bucket'lar bo'sh qolsa, xotira isrof bo'ladi",
+        "Faqat open addressing'da qayta hashlash kerak"
+      ],
+      "answer": 1,
+      "why": "Masalan hash = 13: 13 mod 8 = 5, lekin 13 mod 16 = 13. Qayta joylanmasa, qidiruv 13-bucket'ga qaraydi va kalitni topmaydi."
+    },
+    {
+      "q": "Jadval load factor 0.75 dan oshganda ikki baravar kattalashadi. n ta qo'shishda qayta hashlashdagi jami ko'chirishlar qanday o'sadi?",
+      "options": [
+        "O(n log n): har resize n ta elementni ko'chiradi",
+        "O(n^2)",
+        "O(n): ko'chirishlar geometrik qator, yig'indisi 2n dan oshmaydi, ya'ni har qo'shishga amortized O(1)",
+        "O(1): resize hech narsa ko'chirmaydi"
+      ],
+      "answer": 2,
+      "why": "Har resize oldingisidan ikki baravar ko'p ko'chiradi; 4 + 7 + 13 + ... + 769 = 1542 < 2 · 1000. Umumiy narx chiziqli."
+    },
+    {
+      "q": "Linear probing, m = 7, hash(x) = x mod 7. Bo'sh jadvalga 5, 12, 19 qo'shildi. 19 qaysi katakka tushadi?",
+      "options": [
+        "5",
+        "6",
+        "1",
+        "0"
       ],
       "answer": 3,
-      "why": "Funksiyada nomga qiymat berilsa (+= ham), u kompilyatsiyada lokal deb belgilanadi; qiymat berilishidan oldin o'qishga urinish UnboundLocalError beradi."
+      "why": "5 -> 5-katak. 12 mod 7 = 5 band, 6-katakka. 19 mod 7 = 5 band, 6 band, (6 + 1) mod 7 = 0 - bo'sh."
     },
     {
-      "q": "`sorted(words, key=slow_len)` 1000 ta so'z ro'yxati uchun chaqirildi. `slow_len` necha marta chaqiriladi?",
-      "options": ["Taxminan 1000 · log2(1000) ≈ 10 000 marta", "Aniq 1000 marta", "Aniq 2000 marta, har taqqoslashda ikki marta", "Bir marta"],
-      "answer": 1,
-      "why": "Sorting HOWTO bo'yicha key funksiya har element uchun aniq bir marta chaqiriladi; taqqoslashlar keyin tayyor kalitlar ustida bajariladi."
-    },
-    {
-      "q": "`geometry.py` faylining oxirida shartsiz `main()` chaqiruvi bor. Boshqa fayl `import geometry` qilsa nima bo'ladi?",
+      "q": "Linear probing jadvalida klaster ichidagi kalitni o'chirish uchun katakni shunchaki bo'sh qilib qo'yish nimaga olib keladi?",
       "options": [
-        "main() import paytida bajariladi, chunki import modul faylini boshidan oxirigacha bajaradi",
-        "Hech narsa, import faqat funksiyalarni ko'chiradi",
-        "main() faqat ikkinchi import da bajariladi",
-        "ImportError, chunki modulda main bo'lmasligi kerak"
+        "Klasterdan keyingi kalitlarni qidirish shu bo'shliqda to'xtaydi va ular \"yo'q\" deb topiladi",
+        "Hech narsa, jadval to'g'ri ishlayveradi",
+        "Load factor oshadi",
+        "Hash funksiya o'zgaradi"
       ],
       "answer": 0,
-      "why": "Birinchi import modul kodini bajaradi. if __name__ == \"__main__\": sharti main() ni faqat fayl to'g'ridan-to'g'ri ishga tushirilganda chaqiradi."
+      "why": "Qidiruv birinchi bo'sh katakda to'xtaydi. Shuning uchun o'chirilgan katak tombstone bilan belgilanadi yoki klaster qayta joylanadi."
     },
     {
-      "q": "`try: r = a / b` dan keyin `except ZeroDivisionError`, `else` va `finally` bloklari bor, b = 4. Qaysi bloklar bajariladi?",
-      "options": ["Faqat finally", "except va finally", "else va finally", "Faqat else"],
-      "answer": 2,
-      "why": "else try xatosiz tugaganda, finally esa har doim bajariladi. except faqat exception bo'lganda ishlaydi."
-    },
-    {
-      "q": "Kodda `except LookupError:` bloki `except KeyError:` blokidan oldin yozilgan. Lug'atda kalit topilmasa qaysi blok ishlaydi?",
+      "q": "Kalitlarni alifbo tartibida chiqarish va berilgan oraliqdagi kalitlarni topish tez-tez kerak. Qaysi tuzilma eng kam mos keladi?",
       "options": [
-        "except KeyError, chunki u aniqroq",
-        "Ikkalasi ketma-ket",
-        "Hech biri, exception yuqoriga ketadi",
-        "except LookupError, chunki KeyError uning avlodi va birinchi mos blok tanlanadi"
+        "Hash table: kalitlar bucket'lar bo'ylab tartibsiz sochilgan",
+        "Muvozanatli BST",
+        "Saralangan massiv",
+        "Trie"
+      ],
+      "answer": 0,
+      "why": "Hash table tartibni saqlamaydi: tartibda chiqarish uchun hamma kalitni saralash kerak. BST (in-order), saralangan massiv va trie (alifbo pre-order) tartibni tabiiy beradi."
+    },
+    {
+      "q": "Tashqaridan kelgan kalitlar saqlanadigan hash table'ga hujumchi ataylab bitta bucket'ga tushadigan 100 000 kalit yubordi (separate chaining, takror tekshiruvi bilan). Qo'shishlarning jami narxi taxminan qancha va nima himoya qiladi?",
+      "options": [
+        "O(n): har qo'shish O(1) bo'lib qoladi; himoya kerak emas",
+        "O(n log n); himoya - bucket'lar sonini ikki baravar oshirish",
+        "O(n log n); himoya - hash natijasini 2 ga bo'lish",
+        "O(n²) ≈ n²/2 taqqoslash; himoya - tuzlangan (keyed) hash, masalan SipHash, chunki hujumchi seed'ni bilmaydi"
       ],
       "answer": 3,
-      "why": "except avlod klasslarni ham ushlaydi va bloklar tartib bilan tekshiriladi; shuning uchun aniq tip umumiydan oldin yozilishi kerak."
+      "why": "Hamma kalit bitta zanjirda: 1 + 2 + ... + n = n(n + 1)/2 ≈ 5 · 10⁹. Resize zanjirni bo'lmaydi (hamma kalit baribir bir indeksga tushadi). Tasodifiy seed bilan hashlash bucket'ni oldindan aytib bo'lmaydigan qiladi: Python 3.4 dan SipHash ishlatadi."
     },
     {
-      "q": "Dastur `main` ichida `try: ... except: pass` (yalang'och except) ishlatadi, ichkarida `sys.exit(2)` chaqirildi. Natija?",
+      "q": "Kalitlar 0, 8, 16, 24, ... va `hash(x) = x`. Qaysi bucket soni eng yomon taqsimot beradi?",
       "options": [
-        "Dastur exit status 2 bilan tugaydi",
-        "SystemExit ushlanib yutiladi va dastur davom etadi",
-        "Dastur exit status 1 bilan tugaydi",
-        "SyntaxError"
-      ],
-      "answer": 1,
-      "why": "sys.exit SystemExit exception'ini ko'taradi. Yalang'och except BaseException avlodlarini, jumladan SystemExit ni ham ushlaydi."
-    },
-    {
-      "q": "Traceback oxiri: `File \"app.py\", line 7, in report` / `File \"app.py\", line 2, in average` / `ZeroDivisionError: division by zero`. Xato qayerda paydo bo'lgan?",
-      "options": [
-        "app.py 2-qator, average funksiyasida",
-        "app.py 7-qator, report funksiyasida",
-        "Modul darajasida",
-        "Aniqlab bo'lmaydi"
-      ],
-      "answer": 0,
-      "why": "\"most recent call last\": eng pastki fayl qatori xato ko'tarilgan joy, yuqoridagilar unga olib kelgan chaqiruvlar."
-    },
-    {
-      "q": "Fayl bormi deb `os.path.exists(p)` tekshirib, keyin `open(p)` qilish (LBYL) o'rniga nega `try: open(p) except FileNotFoundError` (EAFP) afzal?",
-      "options": [
-        "try bloki har doim if dan tezroq",
-        "open fayl yo'q bo'lsa None qaytaradi",
-        "Tekshiruv va open orasida boshqa jarayon faylni o'chirishi mumkin; EAFP bitta urinish bilan bu poygani yo'q qiladi",
-        "os.path.exists faqat Linux da ishlaydi"
+        "m = 7",
+        "m = 11",
+        "m = 8: hamma kalit 0-bucket'ga tushadi",
+        "m = 13"
       ],
       "answer": 2,
-      "why": "LBYL da tekshiruv va amal orasida holat o'zgarishi mumkin (time-of-check to time-of-use). EAFP amalning o'zini sinaydi va xatoni ushlaydi."
+      "why": "x mod 8 = 0 hamma 8 ga karrali kalit uchun, quyi 3 bit nol. Tub m (7, 11, 13) da qadam 8 bucket'lar bo'ylab aylanib yuradi va taqsimot deyarli bir tekis."
     }
   ]
 }

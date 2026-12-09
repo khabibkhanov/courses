@@ -35,7 +35,7 @@ quiz:
       - "Testlarni production'da ishga tushirish"
       - "jest.useFakeTimers bilan hamma narsani hal qilish"
     answer: 1
-    explain: "Seam - kodni tahrirlamasdan xatti-harakatni o'zgartirish mumkin bo'lgan joy. NestJS'da eng tabiiy seam - constructor injection (57-dars). Fake timer'lar vaqtni hal qiladi, lekin HTTP bog'liqligini emas."
+    explain: "Seam - kodni tahrirlamasdan xatti-harakatni o'zgartirish mumkin bo'lgan joy. NestJS'da eng tabiiy seam - constructor injection (56-dars). Fake timer'lar vaqtni hal qiladi, lekin HTTP bog'liqligini emas."
   - q: "Refaktoring rejasidagi qaysi ketma-ketlik eng xavfsiz?"
     options:
       - "Arxitekturani o'zgartirish, keyin testlar, keyin nomlar"
@@ -128,9 +128,9 @@ task:
     }
   solution: |
     // ===== Bosqich 1: characterization testlar (79-dars) =====
-    // Minimal seam'lar: Clock va AlertNotifier constructor orqali (57-dars). Prisma uchun
-    // Testcontainers'dagi haqiqiy PostgreSQL (68-dars). Topilgan va QAYD ETILGAN xatolar:
-    //   B1. `if (prev)`: bak 0 bo'lsa, keyingi o'qish taqqoslanmaydi (46-dars).
+    // Minimal seam'lar: Clock va AlertNotifier constructor orqali (56-dars). Prisma uchun
+    // Testcontainers'dagi haqiqiy PostgreSQL (67-dars). Topilgan va QAYD ETILGAN xatolar:
+    //   B1. `if (prev)`: bak 0 bo'lsa, keyingi o'qish taqqoslanmaydi (43-dars).
     //   B2. `this.last` jarayon xotirasida: restart yoki 2 ta pod'da oldingi sath yo'qoladi.
     //   B3. Kalibrovkasiz mashinada sath foizda, kalibrovkalida litrda, lekin chegaralar (10, -8)
     //       ikkalasiga bir xil qo'llanadi.
@@ -147,7 +147,7 @@ task:
 
     // ===== Bosqich 2-4 natijasi: fayllar =====
 
-    // fuel/fuel.types.ts - domen tiplari (44, 45-darslar)
+    // fuel/fuel.types.ts - domen tiplari (41, 42-darslar)
     export type VehicleId = string & { readonly __brand: "VehicleId" };
     export type Liters = number & { readonly __brand: "Liters" };
 
@@ -163,7 +163,7 @@ task:
       tankCapacityLiters: number | null;
     };
 
-    // fuel/fuel-change.ts - sof funksiyalar, functional core (25, 67-darslar)
+    // fuel/fuel-change.ts - sof funksiyalar, functional core (24, 66-darslar)
     export const REFUEL_THRESHOLD_LITERS = 10;
     export const DRAIN_THRESHOLD_LITERS = 8;
     export const MAX_SPEED_FOR_DRAIN_KMH = 5;
@@ -239,7 +239,7 @@ task:
       }
     }
 
-    // fuel/fuel-events.service.ts - orkestratsiya, imperative shell (67-dars)
+    // fuel/fuel-events.service.ts - orkestratsiya, imperative shell (66-dars)
     import { Logger } from "@nestjs/common";
 
     export class UnknownTrackerError extends Error {
@@ -290,7 +290,7 @@ task:
       }
     }
 
-    // telegram/telegram-alert.notifier.ts - adapter (50, 82-darslar), FuelModule'da
+    // telegram/telegram-alert.notifier.ts - adapter (48, 82-darslar), FuelModule'da
     // { provide: AlertNotifier, useClass: TelegramAlertNotifier } bilan ulanadi.
 
     // ===== Bosqich 6: SMS kanal qo'shish narxi =====
@@ -299,12 +299,12 @@ task:
     // O'zgarish: fuel.module.ts dagi provider ro'yxati.
     // Tegilmaydi: fuel-change.ts, fuel-events.service.ts, fuel.repository.ts, testlar.
   solutionNotes: |
-    - **1-bosqich (79, 68-darslar).** Characterization testlar avval keladi. Xatolar (B1-B5) darhol tuzatilmaydi, testda "joriy xatti-harakat" sifatida qayd etiladi. Shunda keyingi refaktoring qadamlarida xatti-harakat o'zgarmagani isbotlanadi.
-    - **2-bosqich (11, 13, 26, 78-darslar).** `d`, `v`, `lvl`, `c` nomlari, `type: 1/2`, `10` va `-8` konstantalari, ichma-ich `if` lar guard clause'larga. Har biri alohida kichik commit, xatti-harakat o'zgarishsiz.
-    - **3-bosqich (22, 25, 67-darslar, Split Phase).** Aniqlash mantiqi `detectFuelChange` sof funksiyasiga chiqdi. Endi biznes qoidasini bazasiz, millisekundlarda test qilish mumkin. Servis faqat orkestratsiya qiladi.
-    - **4-bosqich (50, 57, 82, 94, 95-darslar).** Telegram `AlertNotifier` port orqasida, Prisma so'rovlari domen metodli repository'da, kirish DTO va ValidationPipe bilan, `any` yo'qoldi (91-dars). Ruscha hardcode matn adapterga ko'chdi, u yerda lokalizatsiya qilinadi.
-    - **5-bosqich, alohida commit'lar.** B1: `previous === undefined` (46-dars). B2: oldingi sath bazadan o'qiladi, xotiradagi `last` yo'qoldi. B3: chegaralar endi doim litrda, chunki `toLiters` avval qo'llanadi. B4: xabar yuborish xatosi o'qishni saqlashga to'sqinlik qilmaydi va strukturali log yoziladi (88-dars). B5: idempotentlik uchun `(vehicleId, at)` ustida unique indeks kerak, bu migratsiya expand-contract bilan (87, 95-darslar) va yechimda alohida qadam sifatida qoldirilgan. Har bir tuzatish o'z testini "joriy xatti-harakat" dan "kutilgan xatti-harakat" ga o'zgartiradi.
-    - **Ataylab qilinmagan narsalar (9, 90-darslar).** Strategy pattern, event bus, CQRS, alohida mikroservis. Ular hozirgi talablar uchun kerak emas. `lastLevel` har bir o'qishda bitta qo'shimcha so'rov: yuklama oshsa, Redis kesh qo'shiladi, lekin faqat o'lchovdan keyin (99-dars).
+    - **1-bosqich (79, 67-darslar).** Characterization testlar avval keladi. Xatolar (B1-B5) darhol tuzatilmaydi, testda "joriy xatti-harakat" sifatida qayd etiladi. Shunda keyingi refaktoring qadamlarida xatti-harakat o'zgarmagani isbotlanadi.
+    - **2-bosqich (10, 13, 25, 78-darslar).** `d`, `v`, `lvl`, `c` nomlari, `type: 1/2`, `10` va `-8` konstantalari, ichma-ich `if` lar guard clause'larga. Har biri alohida kichik commit, xatti-harakat o'zgarishsiz.
+    - **3-bosqich (21, 24, 66-darslar, Split Phase).** Aniqlash mantiqi `detectFuelChange` sof funksiyasiga chiqdi. Endi biznes qoidasini bazasiz, millisekundlarda test qilish mumkin. Servis faqat orkestratsiya qiladi.
+    - **4-bosqich (48, 56, 82, 94, 95-darslar).** Telegram `AlertNotifier` port orqasida, Prisma so'rovlari domen metodli repository'da, kirish DTO va ValidationPipe bilan, `any` yo'qoldi (91-dars). Ruscha hardcode matn adapterga ko'chdi, u yerda lokalizatsiya qilinadi.
+    - **5-bosqich, alohida commit'lar.** B1: `previous === undefined` (43-dars). B2: oldingi sath bazadan o'qiladi, xotiradagi `last` yo'qoldi. B3: chegaralar endi doim litrda, chunki `toLiters` avval qo'llanadi. B4: xabar yuborish xatosi o'qishni saqlashga to'sqinlik qilmaydi va strukturali log yoziladi (88-dars). B5: idempotentlik uchun `(vehicleId, at)` ustida unique indeks kerak, bu migratsiya expand-contract bilan (87, 95-darslar) va yechimda alohida qadam sifatida qoldirilgan. Har bir tuzatish o'z testini "joriy xatti-harakat" dan "kutilgan xatti-harakat" ga o'zgartiradi.
+    - **Ataylab qilinmagan narsalar (9, 90-darslar).** Strategy pattern, event bus, CQRS, alohida mikroservis. Ular hozirgi talablar uchun kerak emas. `lastLevel` har bir o'qishda bitta qo'shimcha so'rov: yuklama oshsa, Redis kesh qo'shiladi, lekin faqat o'lchovdan keyin (98-dars).
     - **Muvaffaqiyat o'lchovi (1-dars).** SMS kanal ikkita yangi fayl va bitta modul o'zgarishi bilan qo'shiladi, biznes qoidasiga tegilmaydi. Kompaniya bo'yicha chegaralar esa `detectFuelChange` ga parametr qo'shish va repository'da sozlamani o'qish bilan qo'shiladi.
   checklist:
     - "Refaktoringdan oldin kamida 6 ta characterization test yozildi va yashirin xatolar qayd etildi"
@@ -339,47 +339,47 @@ Bularni birlashtirsak, yakuniy loyihaning qoidasi chiqadi: **avval xatti-harakat
 
 Quyidagi reja topshiriqdagi `FuelEventsService` uchun yozilgan, lekin u istalgan legacy modulga qo'llanadi. Har bir bosqichda kursning qaysi darslari ishlatilishi ko'rsatilgan.
 
-### 0-bosqich: o'qish va xarita (2, 3, 72-75-darslar)
+### 0-bosqich: o'qish va xarita (2, 3, 71-74-darslar)
 
 Hech narsani o'zgartirmasdan kodni o'qing va yozib oling: u qanday kirishlarni oladi, qanday chiqishlar beradi (javob, DB yozuvlari, tashqi chaqiruvlar), qanday holatni saqlaydi. Code smell'larni nomlang: `any` (primitive obsession va tip yo'qligi), uzun funksiya, ichma-ich shartlar, global holat (`this.last`), magic number'lar, aralash tillar ("Слив топлива"), feature envy (servis Telegram API tafsilotlarini biladi).
 
 Bu bosqichning natijasi - kod emas, ro'yxat. Va eng muhim savol: yangi talablar (SMS, sozlanadigan chegaralar, litrli datchik) kodning qaysi joylariga tegadi? Tozalash shu joylarga qaratiladi, butun modulga emas (6-dars, Boy Scout qoidasi va 4-darsdagi texnik qarz iqtisodiyoti).
 
-### 1-bosqich: seam'lar va characterization testlar (79, 66, 68-darslar)
+### 1-bosqich: seam'lar va characterization testlar (79, 65, 67-darslar)
 
-Servisni testlash uchun uchta bog'liqlikni boshqarish kerak: vaqt (`new Date()`), Telegram (`axios`), ma'lumotlar bazasi (Prisma). NestJS'da eng tabiiy seam - constructor injection (57-dars). Birinchi o'zgarish minimal: `axios.post` ni `AlertNotifier` ga, `new Date()` ni `Clock` ga o'rash. Bu ham struktura o'zgarishi, lekin u shunchalik mexanikki, uni testsiz qilish xavfi past. Feathers testsiz qilinadigan bunday dastlabki o'zgarishlarni juda ehtiyotkor, mexanik va faqat test qo'yish maqsadida, minimal hajmda qilishni maslahat beradi.
+Servisni testlash uchun uchta bog'liqlikni boshqarish kerak: vaqt (`new Date()`), Telegram (`axios`), ma'lumotlar bazasi (Prisma). NestJS'da eng tabiiy seam - constructor injection (56-dars). Birinchi o'zgarish minimal: `axios.post` ni `AlertNotifier` ga, `new Date()` ni `Clock` ga o'rash. Bu ham struktura o'zgarishi, lekin u shunchalik mexanikki, uni testsiz qilish xavfi past. Feathers testsiz qilinadigan bunday dastlabki o'zgarishlarni juda ehtiyotkor, mexanik va faqat test qo'yish maqsadida, minimal hajmda qilishni maslahat beradi.
 
-Prisma uchun mock emas, Testcontainers'dagi haqiqiy PostgreSQL afzal: so'rovlar to'g'riligini faqat haqiqiy baza ko'rsatadi (68-dars).
+Prisma uchun mock emas, Testcontainers'dagi haqiqiy PostgreSQL afzal: so'rovlar to'g'riligini faqat haqiqiy baza ko'rsatadi (67-dars).
 
 Keyin testlar. Characterization testning hiylasi: siz kutilgan qiymatni o'ylab topmaysiz. Testni yozasiz, ishga tushirasiz, kod nima qaytarganini ko'rasiz va o'shani assert qilasiz. Bu jarayonda yashirin xatolar topiladi va bu yerda muhim intizom kerak: **xatoni darhol tuzatmang**. Uni testda "joriy xatti-harakat" sifatida qayd eting, nomida belgilang va ro'yxatga qo'shing. Sababi: refaktoring davomida bu test xatti-harakat o'zgarmaganini isbotlaydi. Xatoni tuzatish esa keyinroq, alohida va ongli qaror.
 
 Bizning servisda topiladigan xatolar: bo'sh bakdan keyin taqqoslash yo'q (`if (prev)` va 0), xotiradagi holat restart yoki ikkinchi pod'da yo'qoladi, kalibrovkasiz mashinada foiz, kalibrovkalida litr bilan bir xil chegara, Telegram xatosi o'qishni saqlashni to'xtatadi, takroriy hodisa ikki marta yoziladi.
 
-### 2-bosqich: kichik tidying'lar (11-13, 26, 78-darslar)
+### 2-bosqich: kichik tidying'lar (10-13, 25, 78-darslar)
 
 Endi testlar bor va kichik, mexanik o'zgarishlar boshlanadi. Har biri alohida commit:
 
-- Nomlar: `d` dan `reading`, `v` dan `vehicle`, `lvl` dan `levelLiters`, `diff` dan `delta` (11-dars).
-- Magic number'lar: `10`, `-8`, `5`, `type: 1/2` nomlangan konstantalarga va union tipga (13, 45-darslar).
-- Guard clause'lar: ichma-ich `if (prev) { if (diff > 10) ... else if ... { if (spd < 5)` tekis shartlarga (26-dars).
+- Nomlar: `d` dan `reading`, `v` dan `vehicle`, `lvl` dan `levelLiters`, `diff` dan `delta` (10-dars).
+- Magic number'lar: `10`, `-8`, `5`, `type: 1/2` nomlangan konstantalarga va union tipga (13, 42-darslar).
+- Guard clause'lar: ichma-ich `if (prev) { if (diff > 10) ... else if ... { if (spd < 5)` tekis shartlarga (25-dars).
 - Explaining variable: `const isStationary = speedKmh < MAX_SPEED_FOR_DRAIN_KMH` (Tidy First'dagi usul).
 
 Bu qadamlarning birortasi xatti-harakatni o'zgartirmaydi va har biridan keyin characterization testlar o'tadi. Ular arzon, lekin keyingi bosqichni ko'rinadigan qiladi: tekis va nomlangan kodda funksiya chegaralari o'z-o'zidan ko'rinib qoladi.
 
-### 3-bosqich: Split Phase va functional core (22, 25, 30, 67-darslar)
+### 3-bosqich: Split Phase va functional core (21, 24, 75, 66-darslar)
 
-`handle` metodi aslida to'rt bosqichdan iborat: kirishni tushunish (parse va litrga o'tkazish), o'zgarishni aniqlash, saqlash, xabar berish. Fowler'ning Split Phase usuli bilan ularni ajratamiz. Eng qimmatli natija - `detectFuelChange(previous, current, speedKmh)`: u sof funksiya, ma'lumotlar bazasiz, vaqtsiz, HTTP'siz. Biznes qoidasi endi bitta joyda va uni o'nlab chegaraviy holatlar bilan millisekundlarda test qilish mumkin. Bu Gary Bernhardt'ning functional core, imperative shell g'oyasi (67-dars): sof yadro va uni o'rab turgan yupqa orkestratsiya.
+`handle` metodi aslida to'rt bosqichdan iborat: kirishni tushunish (parse va litrga o'tkazish), o'zgarishni aniqlash, saqlash, xabar berish. Fowler'ning Split Phase usuli bilan ularni ajratamiz. Eng qimmatli natija - `detectFuelChange(previous, current, speedKmh)`: u sof funksiya, ma'lumotlar bazasiz, vaqtsiz, HTTP'siz. Biznes qoidasi endi bitta joyda va uni o'nlab chegaraviy holatlar bilan millisekundlarda test qilish mumkin. Bu Gary Bernhardt'ning functional core, imperative shell g'oyasi (66-dars): sof yadro va uni o'rab turgan yupqa orkestratsiya.
 
-Ajratishda 21-darsdagi ogohlantirishni eslang: har bir qatorni alohida funksiyaga chiqarmang. To'rtta ma'noli bosqich - to'rtta funksiya yoki qism, yigirmata emas.
+Ajratishda 20-darsdagi ogohlantirishni eslang: har bir qatorni alohida funksiyaga chiqarmang. To'rtta ma'noli bosqich - to'rtta funksiya yoki qism, yigirmata emas.
 
-### 4-bosqich: chegaralar (50, 57, 82, 83, 94, 95-darslar)
+### 4-bosqich: chegaralar (48, 56, 82, 83, 94, 95-darslar)
 
 - **Kirish chegarasi.** `body: any` o'rniga `FuelReadingDto` va global ValidationPipe (94-dars). Noto'g'ri IMEI yoki manfiy sath endi servisga yetib bormaydi.
 - **Tashqi xizmat.** `AlertNotifier` abstract klassi port, `TelegramAlertNotifier` adapter (82-dars). Telegram API tafsilotlari, bot tokeni va xabar matni (lokalizatsiya bilan) adapterda. NestJS'da abstract klass DI token bo'la oladi, shuning uchun alohida string token kerak emas.
 - **Ma'lumotlar bazasi.** Prisma so'rovlari `FuelRepository` ning domen metodlariga: `findProfileByImei`, `lastLevel`, `saveReading` (95-dars). O'qish va hodisani yozish bitta tranzaksiyada.
 - **Modul.** `FuelModule` faqat `FuelEventsService` ni eksport qiladi, repository va notifier ichki (83-dars). Kalibrovka JSON satri o'rniga sxemada `tankCapacityLiters` ustuni - bu migratsiya va u expand-contract bilan qilinadi.
 
-### 5-bosqich: xatti-harakat o'zgarishlari (28, 46, 87, 88-darslar)
+### 5-bosqich: xatti-harakat o'zgarishlari (44, 43, 87, 88-darslar)
 
 Endi, va faqat endi, 1-bosqichda qayd etilgan xatolar tuzatiladi. Har biri alohida commit va har birida characterization test nomi "joriy xatti-harakat" dan "kutilgan xatti-harakat" ga o'zgaradi. Tartib xavf bo'yicha: avval ma'lumot yo'qotadiganlari (Telegram xatosi o'qishni yo'qotishi, xotiradagi holat), keyin noto'g'ri natija beradiganlari (birliklar, bo'sh bak), keyin idempotentlik (unique indeks va migratsiya).
 
@@ -485,9 +485,9 @@ Kursning stack darslarini bitta ro'yxatga yig'amiz. Har qanday NestJS va Next.js
 - **NestJS (94).** Yupqa controller, domen tilidagi service, DTO klass va global ValidationPipe, domen xatolari filter'da tarjima qilinadi, `@Global` kamdan-kam.
 - **Ma'lumotlar bazasi (95).** Domen metodli so'rovlar, sikl ichida `await` yo'q, migratsiyalar muzlatilgan va expand-contract bilan.
 - **React va Next.js (92, 93).** Minimal state, keraksiz effekt yo'q, client chegarasi barglarda, DAL va `server-only`, Server Action'da authorization.
-- **Testlar (61-70).** Xatti-harakatni tekshiradigan testlar, sof yadro uchun unit, chegaralar uchun integratsion, implementatsiyani takrorlaydigan test yo'q.
-- **Jamoa (96-98).** Kichik PR'lar, struktura va xatti-harakat alohida, darajali review izohlari, metrikalar signal sifatida, AI kodi to'liq review bilan.
-- **Performance (99).** Ish hajmi doim to'g'ri, ish narxi faqat o'lchovdan keyin.
+- **Testlar (60-69).** Xatti-harakatni tekshiradigan testlar, sof yadro uchun unit, chegaralar uchun integratsion, implementatsiyani takrorlaydigan test yo'q.
+- **Jamoa (35, 96, 97).** Kichik PR'lar, struktura va xatti-harakat alohida, darajali review izohlari, metrikalar signal sifatida, AI kodi to'liq review bilan.
+- **Performance (98).** Ish hajmi doim to'g'ri, ish narxi faqat o'lchovdan keyin.
 
 ## Xulosa
 

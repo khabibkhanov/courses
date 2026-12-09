@@ -146,7 +146,7 @@ OWASP Secure Product Design Cheat Sheet ham shu yo'nalishda boshlanadi: xavfsiz 
 | Least common mechanism | Foydalanuvchilar o'rtasida umumiy mexanizm kam bo'lsin | Tenant'lar uchun umumiy kesh kaliti emas, tenant bo'yicha ajratilgan kalit |
 | Psychological acceptability | Xavfsizlik mexanizmi qulay bo'lsin, aks holda uni aylanib o'tadilar | Qiyin tiklash oqimi support'da "yo'l" paydo qiladi |
 
-Maqola sakkiz tamoyildan keyin fizik xavfsizlik tajribasidan olingan yana ikki tamoyilni nomlaydi: work factor (aylanib o'tish xarajatini potensial hujumchi resurslari bilan solishtirish) va compromise recording (buzilish bo'lganini ishonchli qayd etadigan mexanizm). Mualliflar ularni kompyuter tizimlariga "faqat nomukammal" qo'llanadi deydi: ko'p himoyani tizimli hujum sarfi bilan o'lchab bo'lmaydi, chunki hujumchi apparat nosozligini kutishi yoki implementatsiya xatosini topishi mumkin. Compromise recording haqida maqola "ba'zan taklif qilinadi" deydi: qayd to'liq oldini oluvchi mexanizmni almashtira oladi. Lekin kompyuter tizimlarida bu kam qo'llanishini yozadi, chunki aniqlanishni kafolatlash qiyin va aqlli hujumchi izlarni yo'q qila oladi. Bu g'oya bugungi audit logning (79-dars) ildizi, lekin maqola log'ni oldini olishning o'rnini bosadi demaydi.
+Maqola sakkiz tamoyildan keyin fizik xavfsizlik tajribasidan olingan yana ikki tamoyilni nomlaydi: work factor (aylanib o'tish xarajatini potensial hujumchi resurslari bilan solishtirish) va compromise recording (buzilish bo'lganini ishonchli qayd etadigan mexanizm). Mualliflar ularni kompyuter tizimlariga "faqat nomukammal" qo'llanadi deydi: ko'p himoyani tizimli hujum sarfi bilan o'lchab bo'lmaydi, chunki hujumchi apparat nosozligini kutishi yoki implementatsiya xatosini topishi mumkin. Compromise recording haqida maqola "ba'zan taklif qilinadi" deydi: qayd to'liq oldini oluvchi mexanizmni almashtira oladi. Lekin kompyuter tizimlarida bu kam qo'llanishini yozadi, chunki aniqlanishni kafolatlash qiyin va aqlli hujumchi izlarni yo'q qila oladi. Bu g'oya bugungi audit logning (81-dars) ildizi, lekin maqola log'ni oldini olishning o'rnini bosadi demaydi.
 
 Defense in depth bu ro'yxatda yo'q. Bu umumiy muhandislik tamoyili: bir nechta mustaqil nazorat qatlami, bittasi buzilsa boshqasi ushlab qoladi. Mustaqillik muhim: ikki qatlam bir xil kalitga, bir xil kod yo'liga yoki bir xil xato bilan buzilsa, ular bitta qatlamdan farq qilmaydi.
 
@@ -154,7 +154,7 @@ Defense in depth bu ro'yxatda yo'q. Bu umumiy muhandislik tamoyili: bir nechta m
 
 Least privilege huquqlar yig'indisini kamaytirib, xato yoki egallanishning zararini cheklaydi. Yagona egalik qiluvchi huquq: servis akkaunti, API token, baza roli, fayl tizimi, bulut IAM roli. Qoida: huquq vazifa uchun kerak bo'lgan minimum, muddati cheklangan, va ishlatilmasa olib tashlanadi.
 
-Fail-safe defaults esa xato holatidagi xatti-harakatni belgilaydi. Uchta holatni alohida ko'ring: noma'lum kirish (rol yoki action jadvalda yo'q), tekshiruv servisi ishlamay qolishi, kutilmagan istisno. Uchalasida ham javob "rad etish". Faqat shu tamoyilni kodda joriy qilish ko'p fail-open xatolarni yo'q qiladi; 78-darsda xatolarni boshqarishni chuqurroq ko'ramiz.
+Fail-safe defaults esa xato holatidagi xatti-harakatni belgilaydi. Uchta holatni alohida ko'ring: noma'lum kirish (rol yoki action jadvalda yo'q), tekshiruv servisi ishlamay qolishi, kutilmagan istisno. Uchalasida ham javob "rad etish". Faqat shu tamoyilni kodda joriy qilish ko'p fail-open xatolarni yo'q qiladi; 80-darsda xatolarni boshqarishni chuqurroq ko'ramiz.
 
 ## Chuqurroq: dizayn qarori sifatida tamoyillar
 
@@ -167,11 +167,11 @@ Sahifa Zero Trust'ni ham tamoyil sifatida sanaydi: foydalanuvchi, qurilma va tar
 
 ### Complete mediation va keshlar
 
-Complete mediation oddiy ko'ringani bilan keshlanadigan joylarda buziladi. Agar foydalanuvchining huquqi session boshida bir marta o'qilib, so'ng 8 soat keshlansa, uning huquqi olib tashlanganda ham u ishlashda davom etadi. Bu tekshirish "bor" bo'lib ko'rinsa ham, o'zgarishni hisobga olmaydi. Yechim: huquq o'zgarsa keshni bekor qilish yoki qisqa muddatli kesh. Bu savolni 46 va 60-darslarda (session bekor qilish, TOCTOU) davom ettiramiz.
+Complete mediation oddiy ko'ringani bilan keshlanadigan joylarda buziladi. Agar foydalanuvchining huquqi session boshida bir marta o'qilib, so'ng 8 soat keshlansa, uning huquqi olib tashlanganda ham u ishlashda davom etadi. Bu tekshirish "bor" bo'lib ko'rinsa ham, o'zgarishni hisobga olmaydi. Yechim: huquq o'zgarsa keshni bekor qilish yoki qisqa muddatli kesh. Bu savolni 58 va 72-darslarda (session bekor qilish, TOCTOU) davom ettiramiz.
 
 ### Defense in depth: qatlam mustaqilligi
 
-Avtopark platformasida bir tenant ma'lumotiga kirishni uchta qatlam himoya qilishi mumkin: servis qatlami (so'rovchi tenant bilan solishtirish), so'rov qatlami (`WHERE tenant_id = $1`) va ma'lumotlar bazasi qatlami (PostgreSQL row-level security, 56-dars). Har biri boshqa mexanizmda ishlaydi. Servis kodida tekshiruv unutilsa, baza qatlami ushlab qoladi. Qatlam qo'shish xarajat: murakkablik, ish tezligi va ba'zan yolg'on xotirjamlik. Shuning uchun qatlamlar nima uchun kerakligini yozib qo'yish va ularni alohida sinash kerak.
+Avtopark platformasida bir tenant ma'lumotiga kirishni uchta qatlam himoya qilishi mumkin: servis qatlami (so'rovchi tenant bilan solishtirish), so'rov qatlami (`WHERE tenant_id = $1`) va ma'lumotlar bazasi qatlami (PostgreSQL row-level security, 68-dars). Har biri boshqa mexanizmda ishlaydi. Servis kodida tekshiruv unutilsa, baza qatlami ushlab qoladi. Qatlam qo'shish xarajat: murakkablik, ish tezligi va ba'zan yolg'on xotirjamlik. Shuning uchun qatlamlar nima uchun kerakligini yozib qo'yish va ularni alohida sinash kerak.
 
 ```ts run
 type Row = { id: string; tenant: string };
@@ -321,7 +321,7 @@ export class PermissionGuard implements CanActivate {
 }
 ```
 
-Least privilege bazada: ilova uchun alohida PostgreSQL roli yarating, unga faqat kerakli jadvallarga `SELECT/INSERT/UPDATE` bering; migratsiyalar uchun alohida, kuchliroq rol ishlating. Prisma `DATABASE_URL` da ilova roli ishlatiladi, migratsiya esa CI'da boshqa rol bilan bajariladi. Hisobot servisi uchun faqat `SELECT` huquqli rol. 55 va 56-darslarda tenant izolyatsiyasi shu bazaga tayanadi.
+Least privilege bazada: ilova uchun alohida PostgreSQL roli yarating, unga faqat kerakli jadvallarga `SELECT/INSERT/UPDATE` bering; migratsiyalar uchun alohida, kuchliroq rol ishlating. Prisma `DATABASE_URL` da ilova roli ishlatiladi, migratsiya esa CI'da boshqa rol bilan bajariladi. Hisobot servisi uchun faqat `SELECT` huquqli rol. 67 va 68-darslarda tenant izolyatsiyasi shu bazaga tayanadi.
 
 ## Xulosa
 

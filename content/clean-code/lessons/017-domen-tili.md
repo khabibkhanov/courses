@@ -169,7 +169,7 @@ Bu tilning bir necha muhim xususiyati bor:
 - **U hamma joyda ishlatiladi.** Suhbatda, talablarda, diagrammalarda, kod nomlarida, test nomlarida, DB sxemasida. Agar dispetcher "reys" desa va bu `Trip` tushunchasi bo'lsa, kodda `Trip`, DB'da `trips`, API'da `/trips`, frontend'da `TripCard`. Tarjima qatlami yo'q.
 - **U modelni sinovdan o'tkazadi.** Fowler bayoniga ko'ra, Evans tilni domen ekspertlari bilan suhbatda ishlatishni modelni tekshirish usuli deb ko'radi. Agar model atamalari bilan tabiiy jumla tuzib bo'lmasa yoki ekspert "biz bunday demaymiz" desa, model noto'g'ri.
 - **U o'zgaradi.** Til va model jamoaning domen haqidagi tushunchasi chuqurlashgani sari birgalikda o'zgaradi. Domen ekspertlari noto'g'ri yoki noaniq atamalarga e'tiroz bildiradi, dasturchilar esa dizaynni buzadigan noaniqlik va ziddiyatlarni qidiradi.
-- **Til o'zgarsa, kod o'zgaradi.** Bu eng og'ir qism. Agar jamoa "reys" o'rniga "smena" tushunchasi aniqroq ekanini tushunsa, bu faqat lug'atdagi o'zgarish emas. Kod nomlari ham o'zgarishi kerak, aks holda til va kod qayta ajraladi (20-dars).
+- **Til o'zgarsa, kod o'zgaradi.** Bu eng og'ir qism. Agar jamoa "reys" o'rniga "smena" tushunchasi aniqroq ekanini tushunsa, bu faqat lug'atdagi o'zgarish emas. Kod nomlari ham o'zgarishi kerak, aks holda til va kod qayta ajraladi (19-dars).
 
 Robert Martin *Clean Code*ning 2-bobida shu g'oyaning kichik versiyasini beradi, lekin boshqa tomondan. U ikki xil nom manbasini farqlaydi:
 
@@ -308,7 +308,7 @@ Nima o'zgardi:
 - **Prisma va DB.** Prisma model nomi (`Shift`) va jadval nomi (`@@map("shifts")`) domen atamasi bilan bir xil bo'lsin. Agar DB eski va jadval `journeys` deb nomlangan bo'lsa, Prisma'da `model Trip { ... @@map("journeys") }` yangi tilni kodga olib kiradi, DB migratsiyasini esa keyinga qoldiradi.
 - **API marshrutlari.** `/api/shifts/:shiftId/close` - domen amali. `/api/jobs/:id/update?status=2` - texnik amal. Birinchisi frontend dasturchiga ham, loglarni o'qiyotgan ops'ga ham tushunarli.
 - **React komponentlari.** `ShiftTimeline`, `TripList`, `FuelDiscrepancyBadge`. Dizayner Figma'da qaysi nom ishlatsa, kodda ham shu nom bo'lishi ideal, chunki dizaynerlar ham shu umumiy tilning ishtirokchisi.
-- **Test nomlari.** `it("reyssiz smenani yopishga ruxsat bermaydi")` yoki inglizcha `it("rejects closing a shift without trips")`. Test nomlari domen qoidalarining tirik hujjati (63-dars).
+- **Test nomlari.** `it("reyssiz smenani yopishga ruxsat bermaydi")` yoki inglizcha `it("rejects closing a shift without trips")`. Test nomlari domen qoidalarining tirik hujjati (62-dars).
 
 ## Xulosa
 

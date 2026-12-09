@@ -188,7 +188,7 @@ Har bir tajribali dasturchi bunday vaziyatni biladi. 3 yillik NestJS servisida 1
 
 Odatiy reaksiya: kodni ehtiyotkorlik bilan o'qish, o'zgarishni kiritish, lokal muhitda qo'lda tekshirish va "ishlashi kerak" deb deploy qilish. Michael Feathers *Working Effectively with Legacy Code* kitobida buni **Edit and Pray** ("tahrirlab, ibodat qilish") deb ataydi. Muqobil yondashuv - **Cover and Modify**: avval o'zgartiriladigan joyni testlar bilan qoplash, keyin o'zgartirish. Testlar xavfsizlik to'ri vazifasini bajaradi: o'zgarish nimanidir buzsa, buni darhol bilasiz.
 
-Lekin bu yerda muammo bor. 71-darsda Fowler refaktoringni yashil testlarsiz qilmaslikni aytgan edi. Testlar yo'q bo'lsa nima qilish kerak?
+Lekin bu yerda muammo bor. 70-darsda Fowler refaktoringni yashil testlarsiz qilmaslikni aytgan edi. Testlar yo'q bo'lsa nima qilish kerak?
 
 ## Asosiy g'oya
 
@@ -240,7 +240,7 @@ Oddiy test "kod nima qilishi kerak" degan savolga javob beradi. **Characterizati
 
 Natijada test mavjud xatti-harakatni qayd qiladi, u to'g'ri yoki noto'g'ri ekanidan qat'i nazar. Bu muhim: legacy kodda "to'g'ri" xatti-harakat ko'pincha hech qayerda yozilmagan, va tizim foydalanuvchilari hozirgi xatti-harakatga (shu jumladan xatolarga) tayangan bo'lishi mumkin.
 
-Characterization test paytida xato topsangiz nima qilish kerak? Feathers yondashuvi ruhida: uni jimgina tuzatmang. Xatoni qayd qiling, muhokamaga olib chiqing, va tuzatishni alohida, ongli qaror sifatida qiling. Refaktoring va xato tuzatishni aralashtirsangiz, ikki shlyapa qoidasi (71-dars) buziladi.
+Characterization test paytida xato topsangiz nima qilish kerak? Feathers yondashuvi ruhida: uni jimgina tuzatmang. Xatoni qayd qiling, muhokamaga olib chiqing, va tuzatishni alohida, ongli qaror sifatida qiling. Refaktoring va xato tuzatishni aralashtirsangiz, ikki shlyapa qoidasi (70-dars) buziladi.
 
 Qancha characterization test kerak? Feathers maqsadli yondashuvni tavsiya qiladi: butun tizimni emas, aynan o'zgartirmoqchi bo'lgan joyni qoplash. O'zgarishingiz ta'sir qilishi mumkin bo'lgan xatti-harakatlarni o'ylab ko'ring va ularni test bilan qayd qiling.
 
@@ -425,9 +425,9 @@ console.log(count, sent);
 
 ## Qachon qo'llamaslik kerak
 
-- **Faqat test uchun interfeys.** Har bir klass uchun interfeys yaratish Speculative Generality'ga (75-dars) aylanishi mumkin. Feathers texnikalari tashqi tizimlar, vaqt, tasodif va global holat kabi haqiqiy seam'lar uchun. Ichki, sof hisob klasslari uchun interfeys kerak emas.
+- **Faqat test uchun interfeys.** Har bir klass uchun interfeys yaratish Speculative Generality'ga (74-dars) aylanishi mumkin. Feathers texnikalari tashqi tizimlar, vaqt, tasodif va global holat kabi haqiqiy seam'lar uchun. Ichki, sof hisob klasslari uchun interfeys kerak emas.
 - **Subclass and Override'ni doimiy yechim sifatida.** Bu texnika testni klassning ichki tuzilishiga bog'laydi. Keyingi refaktoringda test buziladi. U dastlabki qoplash uchun yaxshi, lekin keyin haqiqiy seam bilan almashtirilishi kerak.
-- **`jest.mock` bilan hamma narsani almashtirish.** Modul darajasida mock qilish tez, lekin testlar import yo'llariga bog'liq bo'lib qoladi va nima almashtirilgani ko'rinmaydi. Haddan tashqari mocking haqidagi muammolar 66-darsda.
+- **`jest.mock` bilan hamma narsani almashtirish.** Modul darajasida mock qilish tez, lekin testlar import yo'llariga bog'liq bo'lib qoladi va nima almashtirilgani ko'rinmaydi. Haddan tashqari mocking haqidagi muammolar 65-darsda.
 - **Snapshot testlarni ko'r-ko'rona yangilash.** Characterization snapshot faqat siz uni ongli ravishda o'zgartirganingizda yangilanishi kerak. `-u` refleksi uni foydasiz qiladi.
 - **Kichik, aniq kod.** Agar legacy funksiya 20 qator va siz uni to'liq tushunsangiz, characterization testlar o'rniga oddiy unit testlar yozing. Feathers usullari tushunish qiyin bo'lgan kod uchun.
 - **Kitobning yoshi.** Kitob 2004 yilda chiqqan va misollari asosan C++, Java va C#'da. Preprocessing va link seam'lar zamonaviy TypeScript'ga to'g'ridan-to'g'ri o'tmaydi. G'oyalar (seam, characterization, sprout/wrap) dolzarb, lekin mexanikani o'z stack'ingizga moslashtirish kerak.
@@ -436,9 +436,9 @@ console.log(count, sent);
 
 - **NestJS DI - tayyor object seam.** `Test.createTestingModule({ providers: [...] }).overrideProvider(SMS_SENDER).useValue(fake)` - enabling point. Shuning uchun NestJS'da eng birinchi dependency-breaking qadam deyarli har doim: `new X()` ni konstruktor injection'ga aylantirish.
 - **Vaqt seam'i.** `new Date()` va `Date.now()` legacy kodda eng ko'p uchraydigan yashirin dependency. `Clock` interfeysi yoki Jest/Vitest'ning fake timer'lari (`vi.useFakeTimers()`, `vi.setSystemTime(...)`) bilan boshqaring. Ikkinchisi tez, birinchisi ochiqroq.
-- **Ma'lumotlar bazasi.** Prisma va Kysely so'rovlarini repository interfeysi ortiga olish seam beradi. Lekin characterization uchun ba'zan haqiqiy DB bilan integratsion test (Testcontainers, 68-dars) aniqroq: SQL'ning o'z xatti-harakati (NULL, tartib, vaqt zonasi) ham qayd qilinadi.
+- **Ma'lumotlar bazasi.** Prisma va Kysely so'rovlarini repository interfeysi ortiga olish seam beradi. Lekin characterization uchun ba'zan haqiqiy DB bilan integratsion test (Testcontainers, 67-dars) aniqroq: SQL'ning o'z xatti-harakati (NULL, tartib, vaqt zonasi) ham qayd qilinadi.
 - **HTTP chegaralari.** Tashqi API'lar uchun `nock` yoki `msw` - link seam'ning Node.js analogi: kod o'zgarmaydi, tarmoq darajasida almashtiriladi. Legacy kodni tez qoplash uchun foydali.
-- **React legacy komponentlari.** Ichida `fetch` va `localStorage` ishlatadigan katta komponent uchun: avval Testing Library bilan foydalanuvchi ko'radigan xatti-harakatni qayd qiling (69-dars), `msw` bilan tarmoqni almashtiring, keyin ma'lumot olishni custom hook'ga chiqaring (Sprout).
+- **React legacy komponentlari.** Ichida `fetch` va `localStorage` ishlatadigan katta komponent uchun: avval Testing Library bilan foydalanuvchi ko'radigan xatti-harakatni qayd qiling (68-dars), `msw` bilan tarmoqni almashtiring, keyin ma'lumot olishni custom hook'ga chiqaring (Sprout).
 
 ## Xulosa
 

@@ -31,7 +31,7 @@ quiz:
       - "Hech narsani: rasm ko'rsatiladi, lekin sahifa skripti rasm baytlarini o'qiy olmaydi"
       - "Cookie yuborilishini har doim"
     answer: 2
-    explain: "SOP asosan cross-origin o'qishni cheklaydi. So'rov yuboriladi va resurs joylanadi (img, script, css), lekin skript javob mazmunini ko'ra olmaydi. Shuning uchun yon ta'sirli GET va POST'lar alohida himoya talab qiladi (CSRF, 36-dars). Cookie yuborilishi cookie atributlariga bog'liq (13-dars)."
+    explain: "SOP asosan cross-origin o'qishni cheklaydi. So'rov yuboriladi va resurs joylanadi (img, script, css), lekin skript javob mazmunini ko'ra olmaydi. Shuning uchun yon ta'sirli GET va POST'lar alohida himoya talab qiladi (CSRF, 38-dars). Cookie yuborilishi cookie atributlariga bog'liq (13-dars)."
   - q: "`isTrusted(origin) = origin.endsWith(\"fleet.example\")`. Quyidagilardan qaysi biri fleet.example bilan hech bog'liq bo'lmagan, hujumchi ro'yxatdan o'tkazishi mumkin bo'lgan domendan keladi, lekin tekshiruvdan o'tadi?"
     options:
       - "https://alfa.fleet.example"
@@ -125,7 +125,7 @@ task:
 
 Frontend `app.fleet.example` da, API `api.fleet.example` da turibdi. Sahifa API'ga so'rov yuborganda brauzer javobni skriptga beradimi? Hujumchining `evil.example` sahifasi xuddi shu API'dan foydalanuvchi cookie'si bilan javob o'qiy oladimi? Bu savollarga javobni brauzerning bitta qoidasi hal qiladi: same-origin policy (SOP). Uni bilmasdan CORS, cookie, CSP, postMessage va CSRF mavzulari bir-biriga bog'lanmagan qoidalar to'plami bo'lib tuyuladi. Bilsangiz, ularning hammasi SOP atrofidagi istisnolar yoki ko'priklar ekani ko'rinadi.
 
-Dasturchilar ko'p uchraydigan ikki xatoga yo'l qo'yadi. Birinchisi, SOP "boshqa domen so'rov yubora olmaydi" deb tushunish. Aslida u so'rov yuborilishini odatda to'xtatmaydi; u javobni o'qishni cheklaydi. Natijada "tashqi sahifa bizning POST endpoint'imizga so'rov yubora olmaydi" degan xato taxmin CSRF zaifligiga olib keladi. Ikkinchisi, origin va site tushunchalarini aralashtirish. `app.fleet.example` va `api.fleet.example` bir-biriga cross-origin, lekin same-site. Shu farq cookie `SameSite` atributi va CSRF himoyasi qanday ishlashini belgilaydi (13 va 36-darslar).
+Dasturchilar ko'p uchraydigan ikki xatoga yo'l qo'yadi. Birinchisi, SOP "boshqa domen so'rov yubora olmaydi" deb tushunish. Aslida u so'rov yuborilishini odatda to'xtatmaydi; u javobni o'qishni cheklaydi. Natijada "tashqi sahifa bizning POST endpoint'imizga so'rov yubora olmaydi" degan xato taxmin CSRF zaifligiga olib keladi. Ikkinchisi, origin va site tushunchalarini aralashtirish. `app.fleet.example` va `api.fleet.example` bir-biriga cross-origin, lekin same-site. Shu farq cookie `SameSite` atributi va CSRF himoyasi qanday ishlashini belgilaydi (13 va 38-darslar).
 
 Uchinchi xato amaliyroq: ilova Origin header'ini ruxsat ro'yxati bilan solishtirishda satr funksiyalaridan foydalanadi (`endsWith`, `includes`, `startsWith`). Bunday tekshiruv sodda ko'rinadi va ko'p kodda uchraydi, lekin hujumchi o'zi ro'yxatdan o'tkazgan domen bilan uni aylanib o'tadi. Dars oxirida shu xatoni ishlaydigan kodda ko'rib, tuzatamiz.
 
@@ -159,14 +159,14 @@ MDN SOP ostidagi o'zaro ta'sirni uch toifaga bo'ladi: cross-origin yozish (so'ro
 Natijalar:
 
 - Sahifa skripti `fetch("https://api.fleet.example/...")` chaqirsa, so'rov yuboriladi (cookie qoidalari doirasida), lekin javob mazmuni CORS ruxsat bermasa skriptga berilmaydi. Server esa so'rovni qabul qilib bo'lgan bo'ladi: yon ta'sir yuz beradi.
-- `<script src>` cross-origin ishlaydi: yuklangan skript sizning sahifangiz kontekstida bajariladi. Shu sababli uchinchi tomon skripti to'liq ishonchni anglatadi (40-dars).
+- `<script src>` cross-origin ishlaydi: yuklangan skript sizning sahifangiz kontekstida bajariladi. Shu sababli uchinchi tomon skripti to'liq ishonchni anglatadi (42-dars).
 - `<img>` yuklanadi va ko'rsatiladi. MDN ta'kidlaganidek, o'qish taqiqlangan bo'lsa ham embedding ma'lumot sizdiradi: rasm o'lchamini, skript xatti-harakatini yoki resurs mavjudligini ko'rish mumkin.
 
 ## Chuqurroq: SOP nimani qilmaydi
 
 ### SOP boshqa sohalarda: window, storage va document.domain
 
-SOP faqat `fetch` bilan cheklanmaydi. Cross-origin `iframe.contentWindow` yoki `window.opener` orqali olingan `Window` va `Location` obyektlari juda cheklangan: MDN ruxsat etilgan ro'yxatni beradi (`postMessage`, `focus`, `close`, `location` ni yozish va hokazo), qolgan hamma narsa taqiqlangan. Hujjatlar o'rtasida aloqa uchun `postMessage` ishlatiladi (39-dars). Web Storage va IndexedDB origin bo'yicha ajratilgan: har origin o'z xotirasiga ega, boshqa origin skripti uni o'qiy olmaydi. Shuning uchun `app.fleet.example` ning `localStorage` qiymatlarini `api.fleet.example` skripti ko'rmaydi (19-dars).
+SOP faqat `fetch` bilan cheklanmaydi. Cross-origin `iframe.contentWindow` yoki `window.opener` orqali olingan `Window` va `Location` obyektlari juda cheklangan: MDN ruxsat etilgan ro'yxatni beradi (`postMessage`, `focus`, `close`, `location` ni yozish va hokazo), qolgan hamma narsa taqiqlangan. Hujjatlar o'rtasida aloqa uchun `postMessage` ishlatiladi (41-dars). Web Storage va IndexedDB origin bo'yicha ajratilgan: har origin o'z xotirasiga ega, boshqa origin skripti uni o'qiy olmaydi. Shuning uchun `app.fleet.example` ning `localStorage` qiymatlarini `api.fleet.example` skripti ko'rmaydi (19-dars).
 
 Cookie esa boshqacha ta'rifdan foydalanadi. MDN yozishicha, sahifa o'z domeniga yoki istalgan ota-domenga cookie qo'ya oladi (agar ota-domen public suffix bo'lmasa), va cookie'ni o'qiganda uning qayerdan qo'yilganini bilmaysiz; hatto faqat https ishlatsangiz ham ko'rgan cookie xavfsiz bo'lmagan ulanishda qo'yilgan bo'lishi mumkin. Origin chegarasi (storage uchun) va site/domen chegarasi (cookie uchun) bir-biriga mos kelmasligi ko'p xatoning manbai.
 
@@ -178,7 +178,7 @@ SOP brauzer ichida ishlaydigan qoida. Hujumchi `curl` yoki o'z skripti bilan API
 
 ### Yon ta'sirli so'rovlar
 
-Oddiy HTML forma `POST` yuborishi cross-origin mumkin va brauzer buni to'xtatmaydi (formani yuborish "yozish" toifasida). Cookie ham, atributlariga qarab, yuboriladi. Natijada foydalanuvchi nomidan amal bajarilishi mumkin: bu CSRF. Himoya SOP'dan tashqarida: SameSite cookie, CSRF token, Fetch Metadata (13, 17, 36-darslar). MDN ham yozuvlarni to'sish uchun taxmin qilib bo'lmaydigan CSRF token tekshirishni, o'qishni to'sish uchun esa resursni embed qilib bo'lmaydigan qilishni tavsiya qiladi.
+Oddiy HTML forma `POST` yuborishi cross-origin mumkin va brauzer buni to'xtatmaydi (formani yuborish "yozish" toifasida). Cookie ham, atributlariga qarab, yuboriladi. Natijada foydalanuvchi nomidan amal bajarilishi mumkin: bu CSRF. Himoya SOP'dan tashqarida: SameSite cookie, CSRF token, Fetch Metadata (13, 17, 38-darslar). MDN ham yozuvlarni to'sish uchun taxmin qilib bo'lmaydigan CSRF token tekshirishni, o'qishni to'sish uchun esa resursni embed qilib bo'lmaydigan qilishni tavsiya qiladi.
 
 ### Subdomenlar va ishonch
 
@@ -334,7 +334,7 @@ Nima yopilmadi. Birinchidan, subdomenlarga ishonch: tashlab ketilgan subdomen yo
 - Bu qat'iy origin tekshiruvi har joyda kerak emas. Ommaviy, autentifikatsiyasiz va cookie ishlatmaydigan API (masalan, ommaviy ob-havo ma'lumoti) uchun origin cheklash ma'nosiz: ma'lumot baribir hamma uchun ochiq.
 - Subdomen o'rniga aniq ro'yxat yuritish operatsion yuk: har yangi frontend qo'shilganda ro'yxatni yangilash kerak. Subdomenlar soni kam va ular ustidan to'liq nazoratingiz bo'lsa, nuqta bilan tugash qoidasi qabul qilinadigan kelishuv. Qaror risk va qulaylik o'rtasidagi tanlov, uni jamoa bilan yozib qo'ying.
 - Origin header'i serverga ishonchli signal emas: brauzer bo'lmagan mijoz uni xohlagancha yozadi. Bu himoya brauzerdagi foydalanuvchini boshqa sayt orqali hujumdan saqlaydi, autentifikatsiya o'rnini bosmaydi.
-- SOP'ni o'chirish yoki yumshatish (`document.domain`, keng CORS) odatda vaqtinchalik qulaylik uchun qilinadi va uzoq muddatda xavfli. Buning o'rniga `postMessage` yoki aniq CORS ro'yxati ishlating (39-dars).
+- SOP'ni o'chirish yoki yumshatish (`document.domain`, keng CORS) odatda vaqtinchalik qulaylik uchun qilinadi va uzoq muddatda xavfli. Buning o'rniga `postMessage` yoki aniq CORS ro'yxati ishlating (41-dars).
 
 ## Stack'da: Next.js va NestJS
 

@@ -57,7 +57,7 @@ quiz:
       - "Portlar soni har doim oltita bo'lishi kerak"
       - "Port ochish umuman kerak emas"
     answer: 1
-    explain: "Cockburn aniq son tanlashni ko'p jihatdan mulohaza masalasi deydi va kichik sonni afzal ko'radi. Maydalangan portlar sayoz modullarga aylanadi (52-dars)."
+    explain: "Cockburn aniq son tanlashni ko'p jihatdan mulohaza masalasi deydi va kichik sonni afzal ko'radi. Maydalangan portlar sayoz modullarga aylanadi (50-dars)."
 task:
   title: "GPS telemetriya qabul qilishni port va adapterlarga ajratish"
   prompt: |
@@ -243,7 +243,7 @@ Cockburn tashqi aktorlarni ikki turga ajratadi:
 - **Primary (driving) aktor** ilovani harakatga keltiradi: foydalanuvchi brauzer orqali, boshqa servis HTTP so'rov bilan, queue consumer, cron, test. Ularning adapterlari diagrammaning chap yoki yuqori tomonida chiziladi.
 - **Secondary (driven) aktor** - ilova o'zi boshqaradigan tomon: baza, SMS provayderi, to'lov shlyuzi, fayl saqlash. Ularning adapterlari o'ng yoki pastki tomonda.
 
-Bu farq kod yo'nalishida ko'rinadi. Driving tomonda adapter ilovani chaqiradi: Express handler `ingestion.ingest(position)` deydi. Driven tomonda ilova portni chaqiradi, adapter esa uni implement qiladi: yadro `alerts.speedLimitExceeded(...)` deydi, Telegram adapteri bu interfeysni bajaradi. Ikkinchi holatda bog'liqlik inversiya qilingan (57-dars): interfeys ilovaga tegishli, implementatsiya tashqarida.
+Bu farq kod yo'nalishida ko'rinadi. Driving tomonda adapter ilovani chaqiradi: Express handler `ingestion.ingest(position)` deydi. Driven tomonda ilova portni chaqiradi, adapter esa uni implement qiladi: yadro `alerts.speedLimitExceeded(...)` deydi, Telegram adapteri bu interfeysni bajaradi. Ikkinchi holatda bog'liqlik inversiya qilingan (56-dars): interfeys ilovaga tegishli, implementatsiya tashqarida.
 
 ### Konfiguratsiyalanadigan bog'liqlik
 
@@ -356,9 +356,9 @@ Nima o'zgardi:
 
 ## Qachon qo'llamaslik kerak
 
-- **Faqat bitta adapter bo'ladigan va hech qachon almashmaydigan bog'liqlik.** Agar loyiha PostgreSQL'dan boshqa narsaga o'tish ehtimoli amalda nol bo'lsa va testlar Testcontainers bilan real bazada yuradigan bo'lsa (68-dars), har bir jadval uchun repository porti ko'pincha sayoz qatlam bo'lib qoladi. Port test uchun ham, almashtirish uchun ham kerak emas bo'lsa, u marosim.
+- **Faqat bitta adapter bo'ladigan va hech qachon almashmaydigan bog'liqlik.** Agar loyiha PostgreSQL'dan boshqa narsaga o'tish ehtimoli amalda nol bo'lsa va testlar Testcontainers bilan real bazada yuradigan bo'lsa (67-dars), har bir jadval uchun repository porti ko'pincha sayoz qatlam bo'lib qoladi. Port test uchun ham, almashtirish uchun ham kerak emas bo'lsa, u marosim.
 - **Port ortida "sizib chiqadigan" abstraksiya.** Agar port metodlari tranzaksiya, lock yoki SQL'ga xos imkoniyatlarni ochiq talab qilsa (`findWithLock`, `rawQuery`), demak chegara noto'g'ri joyda. Bunday holda adapterni yadroga yaqinroq qabul qilish halolroq.
-- **Har bir SDK chaqiruvini o'rash.** Yuzta metodli SDK'ni to'liq o'raydigan "universal" port yozish - adapter emas, SDK'ning nusxasi. Faqat ilova haqiqatan ishlatadigan suhbatni port qiling (50-dars, tashqi kodni o'rash).
+- **Har bir SDK chaqiruvini o'rash.** Yuzta metodli SDK'ni to'liq o'raydigan "universal" port yozish - adapter emas, SDK'ning nusxasi. Faqat ilova haqiqatan ishlatadigan suhbatni port qiling (48-dars, tashqi kodni o'rash).
 - **Mantiqsiz yadro.** Agar "ilova" faqat bir formatdan boshqasiga ko'chirish bo'lsa (ETL, proxy), ichki qism bo'sh qoladi va portlar faqat bilvosita chaqiruv qo'shadi.
 
 Hexagonal arxitektura ham bepul emas: har bir port interfeys, adapter, DI ulanish va ba'zan mapping kodi degani. Uning foydasi ikkita aniq holatda yaqqol: bir portga bir nechta real adapter ulanadi yoki yadro haqiqatan ham murakkab va tez test qilinishi kerak.

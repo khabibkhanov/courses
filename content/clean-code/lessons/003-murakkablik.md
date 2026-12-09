@@ -135,7 +135,7 @@ task:
     - Asl kodda `bus` qo'shish uchun 3 ta joyni o'zgartirish kerak edi (change amplification). Lekin asosiy xavf boshqa: `default` va ternary tufayli `bus` hech qanday xatosiz `car` qoidalarini oladi va `licenseCategory` uchun noto'g'ri `B` qaytaradi. Bu unknown unknowns.
     - `type: string` o'quvchini mumkin bo'lgan qiymatlar ro'yxatini butun kod bazasidan qidirishga majbur qilardi (cognitive load). Endi u `VEHICLE_TYPES`da.
     - `Record<VehicleType, VehicleTypeSpec>` - yangi tur qo'shilganda kalit yetishmasa, kompilyator xato beradi. Yashirin joy ko'rinadigan bo'ldi.
-    - Biz polimorfik klasslar ierarxiyasini qurmadik. Bu yerda farq faqat ma'lumotda, xatti-harakatda emas, shuning uchun jadval yetarli va oddiyroq. Xatti-harakat farq qilganda tanlov boshqacha bo'ladi (27-dars).
+    - Biz polimorfik klasslar ierarxiyasini qurmadik. Bu yerda farq faqat ma'lumotda, xatti-harakatda emas, shuning uchun jadval yetarli va oddiyroq. Xatti-harakat farq qilganda tanlov boshqacha bo'ladi (26-dars).
     - `bus` uchun qiymatlar misol sifatida berilgan. Haqiqiy loyihada ularni biznesdan tasdiqlash kerak: kod tuzilmasi biznes qoidasini o'ylab topishga huquq bermaydi.
   checklist:
     - "Muammolar Ousterhout belgilari bilan to'g'ri nomlandi"
@@ -189,13 +189,13 @@ Ousterhout va McConnell bu yerda bir-birini to'ldiradi. McConnell "nima" ni ayta
 
 ### Murakkablik qayerga ketadi
 
-Essential murakkablik yo'qolmaydi, u faqat ko'chadi. Masalan, valyuta konvertatsiyasidagi yaxlitlash qoidalari - essential. Ularni har bir chaqiruvchi o'zi bilishi kerak bo'lsa, murakkablik ko'p joyga tarqalgan. Ular bitta `Money` value object ichida bo'lsa (44-dars), murakkablik bir joyda yashiringan. Umumiy miqdor bir xil, lekin dasturchilar u bilan to'qnashadigan vaqt ulushi keskin kamaydi. Ousterhoutning formulasi aynan shuni ko'rsatadi.
+Essential murakkablik yo'qolmaydi, u faqat ko'chadi. Masalan, valyuta konvertatsiyasidagi yaxlitlash qoidalari - essential. Ularni har bir chaqiruvchi o'zi bilishi kerak bo'lsa, murakkablik ko'p joyga tarqalgan. Ular bitta `Money` value object ichida bo'lsa (41-dars), murakkablik bir joyda yashiringan. Umumiy miqdor bir xil, lekin dasturchilar u bilan to'qnashadigan vaqt ulushi keskin kamaydi. Ousterhoutning formulasi aynan shuni ko'rsatadi.
 
-Shundan Ousterhoutning yana bir g'oyasi kelib chiqadi (52-dars): murakkablikni modul ichiga "pastga tortish" yaxshiroq, chunki modulni bir kishi bir marta yozadi, uni esa ko'pchilik ko'p marta ishlatadi.
+Shundan Ousterhoutning yana bir g'oyasi kelib chiqadi (50-dars): murakkablikni modul ichiga "pastga tortish" yaxshiroq, chunki modulni bir kishi bir marta yozadi, uni esa ko'pchilik ko'p marta ishlatadi.
 
 ### Metrikalar haqida
 
-Cyclomatic complexity (McCabe) va cognitive complexity (SonarSource) kabi metrikalar bor (97-dars). Ular foydali signal, lekin Ousterhout ma'nosidagi murakkablikni to'liq o'lchamaydi. Cyclomatic complexity funksiya ichidagi tarmoqlanishni sanaydi, lekin modullar orasidagi yashirin bog'liqlikni yoki noaniq nomni ko'rmaydi. Metrika past, kod esa murakkab bo'lishi mumkin. Metrikani maqsadga aylantirish (masalan, "har bir funksiya cyclomatic 5 dan past") ba'zan murakkablikni yo'q qilmasdan, uni ko'p kichik funksiyalar orasiga tarqatadi.
+Cyclomatic complexity (McCabe) va cognitive complexity (SonarSource) kabi metrikalar bor (35-dars). Ular foydali signal, lekin Ousterhout ma'nosidagi murakkablikni to'liq o'lchamaydi. Cyclomatic complexity funksiya ichidagi tarmoqlanishni sanaydi, lekin modullar orasidagi yashirin bog'liqlikni yoki noaniq nomni ko'rmaydi. Metrika past, kod esa murakkab bo'lishi mumkin. Metrikani maqsadga aylantirish (masalan, "har bir funksiya cyclomatic 5 dan past") ba'zan murakkablikni yo'q qilmasdan, uni ko'p kichik funksiyalar orasiga tarqatadi.
 
 ## Misol: to'lov holati
 

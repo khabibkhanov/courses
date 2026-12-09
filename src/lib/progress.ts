@@ -1,9 +1,10 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { renumberKeys, stepsOf } from "./renumber";
 
 /**
- * Dars progressi brauzerda (localStorage), kalit `progress:<kurs>`.
+ * Dars progressi brauzerda (localStorage), kalit `progress:<kurs>` (qayta raqamlangan kursda `progress:<kurs>@<qadam>`).
  * Keyin akkaunt qo'shilganda faqat shu modul almashadi.
  */
 export type LessonProgress = {
@@ -19,12 +20,42 @@ export type LessonProgress = {
 export type CourseProgress = Record<string, LessonProgress>;
 
 const EMPTY: CourseProgress = Object.freeze({}) as CourseProgress;
-const key = (course: string) => `progress:${course}`;
+
+/**
+ * Kurs kalitlari, eskidan yangiga: `progress:<kurs>`, keyin har qayta raqamlash qadamidan keyingisi
+ * `progress:<kurs>@<qadam>` (src/lib/renumber.ts). Yangi raqamlar alohida kalitda: deploy'dan oldin
+ * ochilgan tabdagi eski kod eski kalitga yozadi va ko'chirilgan progressni buzmaydi.
+ */
+const keys = (course: string) => [
+  `progress:${course}`,
+  ...stepsOf(course).map((s) => `progress:${course}@${s.id}`),
+];
+const key = (course: string) => keys(course).at(-1)!;
 
 // Eski alohida saytlardagi kalitlar: birinchi o'qishda yangi kalitga ko'chiriladi.
 const LEGACY: Record<string, string> = { "system-design": "sd-uz-progress", cs50: "cs50-uz-progress" };
 
 const cache = new Map<string, CourseProgress>();
+
+/**
+ * Progressni `from`-qadamdan boshlab yangi dars raqamlariga ko'chiradi. Bo'lingan yoki playground
+ * tartibi o'zgargan darsda mashqlar (blok tartib raqami bo'yicha saqlanadi), topshiriq checklist'i va
+ * javobi olib tashlanadi: ular boshqa topshiriqqa tegishli.
+ */
+function renumber(course: string, value: CourseProgress, from: number): CourseProgress {
+  return stepsOf(course)
+    .slice(from)
+    .reduce((acc, step) => renumberKeys(acc, step, ({ exercises: _e, checklist: _c, answer: _a, ...rest }) => rest), value);
+}
+
+function write(course: string, value: CourseProgress): boolean {
+  try {
+    localStorage.setItem(key(course), JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
 const listeners = new Set<() => void>();
 
 function parse(raw: string | null): CourseProgress | null {
@@ -48,11 +79,30 @@ function read(course: string): CourseProgress {
   if (hit) return hit;
   let value = EMPTY;
   try {
-    const current = localStorage.getItem(key(course));
-    const legacy = LEGACY[course] ? localStorage.getItem(LEGACY[course]) : null;
-    value = parse(current) ?? parse(legacy) ?? EMPTY;
-    const migrated = value !== EMPTY && (current === null || current.trimStart().startsWith("["));
-    if (migrated) localStorage.setItem(key(course), JSON.stringify(value));
+    const ks = keys(course);
+    const current = localStorage.getItem(ks.at(-1)!);
+    const parsed = parse(current);
+    if (parsed) {
+      value = parsed;
+      // Clean Code eski formati (massiv) yangi formatda qayta yoziladi.
+      if (current!.trimStart().startsWith("[")) write(course, value);
+    } else {
+      // Eng yangi eski kalitdan (yoki eski saytdan) olib, qolgan qadamlarni qo'llaymiz.
+      let from = -1;
+      let source: CourseProgress | null = null;
+      for (let i = ks.length - 2; i >= 0 && !source; i--) {
+        source = parse(localStorage.getItem(ks[i]));
+        from = i;
+      }
+      if (!source && LEGACY[course]) {
+        source = parse(localStorage.getItem(LEGACY[course]));
+        from = 0;
+      }
+      if (source) {
+        value = renumber(course, source, from);
+        write(course, value);
+      }
+    }
   } catch {
     value = EMPTY;
   }
@@ -84,11 +134,8 @@ export function saveProgress(course: string, n: number, patch: Partial<LessonPro
   const prev = store[n] ?? { passed: false, score: 0 };
   const exercises = patch.exercises ? { ...prev.exercises, ...patch.exercises } : prev.exercises;
   const next = { ...store, [n]: { ...prev, ...patch, exercises, passed: prev.passed || Boolean(patch.passed) } };
-  try {
-    localStorage.setItem(key(course), JSON.stringify(next));
-  } catch {
-    // Saqlab bo'lmasa ham sessiya davomida ishlayveradi.
-  }
+  // Saqlab bo'lmasa ham sessiya davomida ishlayveradi.
+  write(course, next);
   cache.set(course, next);
   listeners.forEach((l) => l());
 }
@@ -99,23 +146,21 @@ export function saveProgress(course: string, n: number, patch: Partial<LessonPro
  * Qaytaradi: yangi qo'shilgan o'tilgan darslar soni.
  */
 export function importProgress(course: string, raw: string): number {
-  const incoming = parse(raw);
-  if (!incoming) return 0;
-  const store = { ...read(course) };
+  // Eski saytlar qayta raqamlashdan oldingi raqamlar bilan yuboradi.
+  const parsed = parse(raw);
+  if (!parsed) return 0;
+  const incoming = renumber(course, parsed, 0);
+  const merged = { ...read(course) };
   let added = 0;
   for (const [n, p] of Object.entries(incoming)) {
-    const prev = store[n];
+    const prev = merged[n];
     if (p.passed && !prev?.passed) added++;
-    store[n] = prev
+    merged[n] = prev
       ? { ...p, ...prev, passed: prev.passed || p.passed, score: Math.max(prev.score ?? 0, p.score ?? 0) }
       : p;
   }
-  try {
-    localStorage.setItem(key(course), JSON.stringify(store));
-  } catch {
-    return 0;
-  }
-  cache.set(course, store);
+  if (!write(course, merged)) return 0;
+  cache.set(course, merged);
   listeners.forEach((l) => l());
   return added;
 }

@@ -2,99 +2,104 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Circuit breaker Open holatda nima qiladi?",
+      "q": "Posting list'lar: kamaz = {d1, d3, d7, d9}, toshkent = {d1, d2, d7}. AND so'rov 'kamaz toshkent' natijasi?",
+      "options": ["{d1, d2, d3, d7, d9}", "{d1, d7}", "{d1}", "{d2, d3, d9}"],
+      "answer": 1,
+      "why": "AND - saralangan posting list'lar kesishmasi. OR esa birlashma bo'lardi."
+    },
+    {
+      "q": "Indekslashda stemming yoqilgan ('quydi' -> 'quy'), so'rovda esa standart analyzer ishlatiladi. Foydalanuvchi 'quydi' deb qidirsa nima bo'ladi?",
       "options": [
-        "Chaqiruvlarni sekinroq tezlikda o'tkazadi",
-        "Chaqiruvlarni downstream ga yubormasdan darhol xato yoki fallback qaytaradi",
-        "Faqat retry'larni bloklaydi",
-        "Barcha chaqiruvlarni navbatga qo'yadi"
+        "Hamma mos hujjatlar topiladi",
+        "So'rov 'quydi' termini qidiradi, indeksda esa 'quy' bor - mos hujjatlar topilmaydi",
+        "Elasticsearch avtomatik moslashtiradi",
+        "Xato qaytadi"
       ],
       "answer": 1,
-      "why": "Open holat client resurslarini timeout kutishdan ozod qiladi va qiynalayotgan downstream ga tiklanish uchun imkon beradi."
+      "why": "Indekslash va so'rov analyzer'lari mos bo'lishi shart, aks holda termlar bir-biriga to'g'ri kelmaydi."
     },
     {
-      "q": "Saqlash tizimining 10 ta shard idan bittasi ortiqcha yuklangan. Client'da butun saqlash tizimi uchun bitta circuit breaker bor. Nima xavf bor?",
+      "q": "N = 10 000 hujjat. 'hyundai' 100 hujjatda, 'toshkent' 5 000 hujjatda. Lucene BM25 IDF'i bo'yicha qaysi to'g'ri?",
       "options": [
-        "Hech qanday xavf yo'q, breaker faqat o'sha shard ni bloklaydi",
-        "Breaker ochilsa sog'lom 9 ta shard ga tegishli so'rovlar ham rad etiladi va qisman nosozlik to'liqqa aylanadi",
-        "Breaker hech qachon ochilmaydi",
-        "Shard avtomatik qayta taqsimlanadi"
+        "Ikkalasining IDF'i teng",
+        "hyundai IDF ≈ 4.6, toshkent IDF ≈ 0.69: noyob so'z ancha ko'p ball beradi",
+        "toshkent IDF kattaroq, chunki ko'p uchraydi",
+        "IDF faqat so'z uzunligiga bog'liq"
       ],
       "answer": 1,
-      "why": "Brooker tanqidi: bitta breaker tizimning ichki tuzilishini bilmaydi va qisman nosozlikni butun tizimga yoyadi."
+      "why": "IDF = ln(1 + (N - n + 0.5)/(n + 0.5)): ln(99.5) ≈ 4.6 va ln(2) ≈ 0.69. Kam uchraydigan so'z ko'proq ma'lumot beradi."
     },
     {
-      "q": "Report servisiga 50 so'rov/s keladi, p99 latency 200 ms. Little qonuni bo'yicha bulkhead uchun minimal parallel chaqiruvlar soni qancha?",
-      "options": ["2.5", "10", "50", "250"],
+      "q": "BM25'da k1 = 1.2. Term hujjatda 1 marta va 5 marta uchragan (uzunlik o'rtacha). TF qismi nisbati taxminan qancha?",
+      "options": ["5 baravar", "Taxminan 1.8 baravar", "1 baravar", "25 baravar"],
       "answer": 1,
-      "why": "L = lambda x W = 50 x 0.2 = 10. Odatda ustiga zaxira qo'shiladi, masalan 20."
+      "why": "tf=1: 2.2/2.2 = 1; tf=5: 5 x 2.2/6.2 ≈ 1.77. k1 to'yinishni beradi - ko'p takror chiziqli o'smaydi."
     },
     {
-      "q": "Servisning median latency si client timeout iga teng bo'lib qoldi. AWS load shedding maqolasiga ko'ra availability taxminan qancha?",
-      "options": ["99%", "90%", "50%", "0%"],
-      "answer": 2,
-      "why": "Median timeout ga teng bo'lsa, so'rovlarning taxminan yarmi timeout dan oshadi. Server ularni baribir qayta ishlab, behuda ish qiladi."
-    },
-    {
-      "q": "Ortiqcha yuklamada qaysi so'rov turi eng yuqori prioritetga ega bo'lishi kerak?",
+      "q": "Hujjat Elasticsearch'ga muvaffaqiyatli indekslandi, lekin darhol qilingan qidiruvda topilmadi. Eng ehtimoliy sabab?",
       "options": [
-        "Crawler trafigi",
-        "Load balancer health check",
-        "Kvotadan oshgan burst trafik",
-        "Batch eksport"
+        "Hujjat yo'qolgan",
+        "Hujjat hali refresh qilinmagan: u xotira buferida, yangi segment ochilmagan (default ~1 s)",
+        "Translog to'lgan",
+        "Replika sinxron emas, shuning uchun hujjat hech qachon ko'rinmaydi"
       ],
       "answer": 1,
-      "why": "Health check rad etilsa, load balancer serverni flotdan chiqaradi, qolganlarga yuklama ko'payadi va ular ham yiqiladi."
+      "why": "Elasticsearch near real-time: refresh buferni qidiriladigan segmentga aylantiradi. Kerak bo'lsa refresh=wait_for ishlatiladi."
     },
     {
-      "q": "Client 1 000 so'rov yubordi, backend 400 tasini qabul qildi, K = 2. Google adaptive throttling formulasi bo'yicha client lokal rad etish ehtimoli taxminan qancha?",
-      "options": ["0", "Taxminan 20%", "Taxminan 60%", "100%"],
-      "answer": 1,
-      "why": "max(0, (1000 - 2 x 400) / 1001) ≈ 0.2."
-    },
-    {
-      "q": "Nega ortiqcha yuklamada FIFO o'rniga LIFO yoki CoDel navbati tavsiya qilinadi?",
+      "q": "Har 10 soniyada yangilanadigan 'mashinaning oxirgi joylashuvi' hujjatlarini Elasticsearch'da saqlash nega qimmat?",
       "options": [
-        "LIFO tezroq ishlaydi",
-        "Eski so'rovlarning client'lari ehtimol allaqachon voz kechgan, yangi so'rovlarga xizmat ko'rsatish goodput ni oshiradi",
-        "FIFO ma'lumot yo'qotadi",
-        "LIFO adolatliroq"
+        "Elasticsearch geo ma'lumotni saqlay olmaydi",
+        "Segment'lar o'zgarmas: har yangilash eski versiyani o'chirilgan deb belgilab, yangi hujjatni indekslaydi, keyin merge joyni tozalaydi",
+        "Translog yangilashni taqiqlaydi",
+        "Replika'lar soni oshadi"
       ],
       "answer": 1,
-      "why": "Navbatda uzoq turgan so'rov deadline idan o'tgan bo'lishi mumkin. Yangilariga xizmat qilish foydali ish ulushini oshiradi."
+      "why": "Yangilash = o'chirish + qo'shish. Tez-tez o'zgaradigan holat uchun Redis yoki maxsus geo tuzilma mosroq."
     },
     {
-      "q": "Servis CPU 70% da load shedding boshlaydi, autoscaling ham CPU 70% da ishga tushadi. Nima muammo?",
+      "q": "Indeks 5 primary shard bilan yaratilgan. Hajm o'sdi va 10 ta kerak. number_of_shards sozlamasini oddiygina o'zgartirish mumkinmi?",
       "options": [
-        "Muammo yo'q, ular bir-birini to'ldiradi",
-        "Shedding CPU ni chegara ostida ushlab turadi va autoscaling hech qachon ishga tushmasligi mumkin",
-        "Autoscaling shedding ni o'chiradi",
-        "Shedding faqat xotiraga qaraydi"
+        "Ha, darhol",
+        "Yo'q: routing hash(_routing) mod shard_soni ga bog'liq; Split API yoki yangi indeksga reindex va alias almashtirish kerak",
+        "Ha, lekin faqat replica'lar uchun",
+        "Faqat klasterni qayta ishga tushirib"
       ],
       "answer": 1,
-      "why": "AWS maqolasi ogohlantiradi: shedding signal metrikani bosib turadi va reaktiv autoscaling bloklanadi. Shedding chegarasi yuqoriroq bo'lishi kerak."
+      "why": "Shard soni o'zgarsa, hujjatlarning shard'ga taqsimoti o'zgaradi. Bu 30-darsdagi hash mod N muammosining o'zi."
     },
     {
-      "q": "Netflix concurrency-limits dagi Vegas algoritmida limit L = 60, minRTT = 20 ms, sampleRTT = 30 ms. Navbatdagi so'rovlar taxmini qancha va limit qayerga siljiydi?",
+      "q": "Foydalanuvchi qidiruv natijalarining 1 000-sahifasiga o'tmoqchi (from = 9 990, size = 10). Muammo va yechim?",
       "options": [
-        "0, limit oshadi",
-        "20, limit kamayadi",
-        "40, limit oshadi",
-        "60, limit o'zgarmaydi"
+        "Muammo yo'q",
+        "Har shard 10 000 natija qaytarib saralashi kerak; default from + size 10 000 bilan cheklangan; search_after + point in time ishlatish",
+        "Faqat size'ni oshirish kerak",
+        "Scroll API eng yaxshi yechim"
       ],
       "answer": 1,
-      "why": "60 x (1 - 20/30) = 20. Bu beta (taxminan 4-6) dan katta, shuning uchun limit kamaytiriladi."
+      "why": "Scatter-gather'da chuqur offset har shardda katta ish. Elasticsearch chuqur pagination uchun search_after va PIT'ni tavsiya qiladi."
     },
     {
-      "q": "Bitta Node.js servisida auth, report va notification uchun bitta umumiy 100 connection li HTTP agent bor. Report servisi sekinlashdi. Eng to'g'ri yechim qaysi?",
+      "q": "Ilova PostgreSQL'ga yozadi va keyin alohida chaqiruv bilan Elasticsearch'ga indekslaydi. ES chaqiruvi vaqti-vaqti bilan timeout bo'ladi. Natija va to'g'ri yechim?",
       "options": [
-        "Umumiy pool ni 1 000 gacha oshirish",
-        "Har bir downstream uchun alohida cheklangan pool yoki semaphore (bulkhead)",
-        "Report timeout ini oshirish",
-        "Barcha chaqiruvlarga retry qo'shish"
+        "ES o'zi tiklanadi",
+        "Qidiruv jimgina eskiradi (dual-write nomuvofiqligi); transactional outbox yoki CDC orqali idempotent, versiyalangan indekslash",
+        "ES'ni asosiy baza qilish",
+        "Har yozuvdan keyin to'liq reindex"
       ],
       "answer": 1,
-      "why": "Bulkhead report muammosini uning o'z pool i bilan cheklaydi, auth va notification ishlashda davom etadi."
+      "why": "Ikki tizimga atomik yozish yo'q. Outbox/CDC va external versioning ishonchli va tartibni saqlaydigan sinxronlash beradi."
+    },
+    {
+      "q": "220 000 ta mashina va haydovchi yozuvi bo'yicha imlo xatolariga chidamli qidiruv kerak, tranzaksion izchillik muhim. Eng oqilona birinchi tanlov?",
+      "options": [
+        "Darhol 3 node'li Elasticsearch klaster",
+        "PostgreSQL: normalizatsiyalangan ustunlar, pg_trgm GIN indeks, tenant filtri bilan",
+        "LIKE '%...%' indekssiz",
+        "Har tenant uchun alohida Elasticsearch indeks"
+      ],
+      "answer": 1,
+      "why": "Bu hajmda pg_trgm GIN indeks bilan trigram o'xshashligi yetarli, alohida klaster va sinxronlash pipeline'ining operatsion narxi yo'q."
     }
   ]
 }

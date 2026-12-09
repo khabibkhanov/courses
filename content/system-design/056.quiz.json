@@ -2,89 +2,109 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Limit: fixed window bilan daqiqasiga 100 so'rov. Eng yomon holatda klient 2 soniya ichida nechta so'rov o'tkaza oladi?",
-      "options": ["100", "Taxminan 103", "200", "Cheksiz"],
-      "answer": 2,
-      "why": "Oynaning oxirgi soniyasida 100 ta va keyingi oynaning birinchi soniyasida yana 100 ta - ikkala oynada limit buzilmagan, lekin 2 soniyada 200."
-    },
-    {
-      "q": "Sliding window counter: limit daqiqasiga 50, joriy oyna 15 soniya oldin boshlangan, joriy oynada 18, oldingi oynada 42 so'rov. Taxminiy son qancha?",
-      "options": ["60", "49.5", "28.5", "42"],
-      "answer": 1,
-      "why": "42 x (60 - 15)/60 + 18 = 42 x 0.75 + 18 = 49.5. Limitdan past, so'rov qabul qilinadi."
-    },
-    {
-      "q": "Token bucket: sig'im B = 20, tezlik r = 100 token/daqiqa. Boshida chelak to'la. Bitta daqiqa ichida eng ko'pi bilan nechta so'rov o'tishi mumkin?",
-      "options": ["20", "100", "Taxminan 120", "200"],
-      "answer": 2,
-      "why": "Boshidagi to'la chelak (20) va daqiqa davomida to'ldirilgan tokenlar (100): jami taxminan 120. Uzoq muddatda o'rtacha r ga teng."
-    },
-    {
-      "q": "10 ta API instance, har biri xotirada o'z hisoblagichini yuritadi, limit 100/daqiqa. Load balancer so'rovlarni teng taqsimlasa, klient amalda nechta so'rov o'tkaza oladi?",
-      "options": ["100", "Taxminan 1 000", "10", "Taxminan 110"],
-      "answer": 1,
-      "why": "Har instance alohida 100 ga ruxsat beradi: 10 x 100 = 1 000. Distributed limiter uchun umumiy store yoki ulushlarni taqsimlash kerak."
-    },
-    {
-      "q": "Rate limiter Redis'da GET, keyin tekshirish, keyin SET bilan yozilgan. Yuqori yuklamada limit ba'zan oshib ketadi. Sababi va yechimi?",
+      "q": "Bounded context nima?",
       "options": [
-        "Redis sekin; Redis'ni kattaroq serverga ko'chirish",
-        "Read-modify-write race: ikki instance bir xil qiymatni o'qiydi; yechim - Lua script bilan atomik o'qish-qaror-yozish",
-        "TTL juda qisqa; TTL'ni oshirish",
-        "Kalitlar soni ko'p; kalitlarni birlashtirish"
+        "Bitta jadval va unga tegishli CRUD API",
+        "Bitta model va bitta ubiquitous language izchil va bir ma'noli bo'lgan chegara",
+        "Bitta Kubernetes namespace",
+        "Kompaniyaning butun biznes sohasi"
       ],
       "answer": 1,
-      "why": "Alohida buyruqlar orasida boshqa instance qiymatni o'zgartiradi. Lua script Redis'da atomik bajariladi va bitta round trip oladi."
+      "why": "Bounded context - model chegarasi. Uning tashqarisida bir xil so'z boshqa ma'noga ega bo'lishi mumkin va kontekstlar orasida tarjima kerak."
     },
     {
-      "q": "Token bucket Lua script'ida vaqt nega ilova serveridan emas, Redis TIME buyrug'idan olinadi?",
+      "q": "Fleet kompaniyasi uchun autentifikatsiya va SMS yuborish qaysi subdomain turiga kiradi va nima qilish oqilona?",
       "options": [
-        "Redis vaqti aniqroq formatda",
-        "Turli ilova serverlarining soatlari farq qilishi mumkin va bu refill hisobini buzadi; bitta manba izchillik beradi",
-        "Lua'da Date funksiyasi yo'q",
-        "Bu faqat uslub masalasi"
-      ],
-      "answer": 1,
-      "why": "Soat farqi bilan bir server chelakni ortiqcha to'ldiradi, boshqasi kam. Barcha qarorlar bitta vaqt manbasiga tayanishi kerak."
-    },
-    {
-      "q": "Redis 2 daqiqa javob bermayapti. Login endpoint'i va umumiy GET /vehicles endpoint'i uchun eng asosli siyosat?",
-      "options": [
-        "Ikkalasi ham fail-closed",
-        "Ikkalasi ham fail-open",
-        "Login fail-closed (bruteforce xavfi), GET /vehicles fail-open va lokal zaxira limit bilan",
-        "Login fail-open, GET /vehicles fail-closed"
+        "Core - eng kuchli jamoa bilan ichkarida qurish",
+        "Supporting - tezkor framework bilan ichkarida yozish",
+        "Generic - tayyor yechim yoki xizmatni sotib olish/qo'llash",
+        "Bular subdomain emas"
       ],
       "answer": 2,
-      "why": "Xavfsizlik-kritik endpoint himoyasiz qolmasligi kerak, umumiy API esa rate limiter sababli butunlay o'chmasligi kerak."
+      "why": "Generic subdomainlar hamma uchun bir xil va allaqachon yechilgan. Ularga resurs sarflash raqobat ustunligi bermaydi."
     },
     {
-      "q": "Sliding window log 1 million faol klient uchun, limit 1 000/daqiqa. MEMORY USAGE o'lchovi 1 000 elementli sorted set uchun 118 000 bayt ko'rsatdi (skiplist encoding). Eng yomon holatda xotira taxminan qancha?",
-      "options": ["118 MB", "1.2 GB", "Taxminan 118 GB", "1.2 TB"],
+      "q": "Turli treker ishlab chiqaruvchilarining protokollari telemetriya kontekstiga ulanmoqda. Qaysi context map patterni eng mos?",
+      "options": [
+        "Conformist - har protokol modelini to'g'ridan-to'g'ri qabul qilish",
+        "Shared Kernel - protokol kodini hamma kontekst bilan bo'lishish",
+        "Anticorruption Layer - tashqi protokolni ichki modelga tarjima qiluvchi qatlam",
+        "Separate Ways - integratsiya qilmaslik"
+      ],
       "answer": 2,
-      "why": "1 000 000 x 118 000 B = 1.18 x 10^11 B ≈ 118 GB. Shuning uchun katta masshtabda sliding window counter yoki token bucket afzal."
+      "why": "ACL tashqi tushunchalarni (masalan AVL ID) ichki modelga oqib kirishidan himoya qiladi. Yangi protokol qo'shilganda faqat ACL o'zgaradi."
     },
     {
-      "q": "Korporativ mijozning 300 xodimi bitta ofisdan ishlaydi va tez-tez 429 oladi, garchi har biri kam so'rov yuborsa ham. Eng ehtimoliy sabab?",
+      "q": "FuelTank aggregate ichida oxirgi 30 kunlik barcha o'lchovlar ro'yxati saqlanadi va har 10 soniyada yangi o'lchov qo'shiladi. Asosiy muammo nima?",
       "options": [
-        "Token bucket noto'g'ri ishlaydi",
-        "Limit IP bo'yicha qo'yilgan va hamma NAT ortida bitta tashqi IP'dan chiqadi",
-        "Redis xotirasi to'lgan",
-        "Ularning brauzeri retry qilyapti"
+        "Muammo yo'q, aggregate hamma bog'liq ma'lumotni saqlashi kerak",
+        "Aggregate juda katta: har yozuvda ko'p ma'lumot yuklanadi va concurrent yozuvlar optimistic lock to'qnashuviga uchraydi",
+        "Value object ishlatish taqiqlangan",
+        "Aggregate root bo'lmaydi"
       ],
       "answer": 1,
-      "why": "NAT yoki CGNAT ortida ko'p foydalanuvchi bitta IP'ga tushadi. Autentifikatsiyadan keyin foydalanuvchi yoki tenant bo'yicha cheklash kerak."
+      "why": "O'lchovlar tarixi invariant emas, so'rov uchun kerak. Uni alohida append-only yozuv sifatida saqlash kerak, aggregate esa kichik qolishi kerak."
     },
     {
-      "q": "429 va 503 javoblarining farqi qaysi?",
+      "q": "Vernon qoidalariga ko'ra aggregate'lar orasidagi munosabat qanday bo'lishi kerak?",
       "options": [
-        "Farqi yo'q, ikkalasi ham 'keyinroq urinib ko'ring'",
-        "429 - klient o'z limitidan oshgan; 503 - server hozir umuman xizmat ko'rsata olmaydi (masalan load shedding)",
-        "429 faqat GET uchun, 503 POST uchun",
-        "503 klient xatosi, 429 server xatosi"
+        "Obyekt havolasi orqali, bitta tranzaksiyada hammasi yangilanadi",
+        "Faqat ID orqali havola, chegaradan tashqarida eventual consistency",
+        "Har doim 2PC bilan",
+        "Aggregate'lar bir-biriga hech qachon murojaat qilmaydi"
       ],
       "answer": 1,
-      "why": "RFC 6585 bo'yicha 429 foydalanuvchi ko'p so'rov yuborganini bildiradi. Ularni aralashtirish klientlarning retry xatti-harakatini noto'g'ri qiladi."
+      "why": "ID orqali havola aggregate'larni alohida yuklash va saqlashga imkon beradi. Bitta tranzaksiya bitta aggregate instance'ini o'zgartiradi."
+    },
+    {
+      "q": "Sahifa 200 ta mashina uchun 4 ta kontekstdan alohida-alohida sinxron so'rov yuboradi. Sahifa daqiqada 1 000 marta ochiladi. Faqat shu sahifadan kontekstlarga taxminan qancha so'rov/s tushadi?",
+      "options": ["Taxminan 67", "Taxminan 800", "Taxminan 13 000", "Taxminan 200 000"],
+      "answer": 2,
+      "why": "200 x 4 = 800 so'rov bir sahifaga; 800 x 1 000 = 800 000 so'rov/daqiqa, ya'ni ~13 300 so'rov/s. Batch API yoki read model buni tartiblar bilan kamaytiradi."
+    },
+    {
+      "q": "Telemetriya konteksti 5 ta turli iste'molchiga nuqtalarni beradi. Har biri uchun alohida integratsiya qilish qimmat. Qaysi pattern juftligi mos?",
+      "options": [
+        "Conformist va Separate Ways",
+        "Open Host Service va Published Language (barqaror, versiyalangan event formati)",
+        "Shared Kernel va Partnership",
+        "Big Ball of Mud"
+      ],
+      "answer": 1,
+      "why": "OHS ko'p iste'molchi uchun bitta barqaror protokol beradi, Published Language esa hujjatlangan almashuv formati (masalan Protobuf sxema)."
+    },
+    {
+      "q": "Ichki domain event'larni (ichki model maydonlari bilan) to'g'ridan-to'g'ri Kafka'ga chiqarib, boshqa kontekstlarga berishning asosiy xavfi nima?",
+      "options": [
+        "Kafka ichki event'larni saqlay olmaydi",
+        "Ichki model boshqa kontekstlarga oqib kiradi va har ichki refaktor iste'molchilar uchun breaking change bo'ladi",
+        "Event'lar juda kichik bo'lib qoladi",
+        "Hech qanday xavf yo'q"
+      ],
+      "answer": 1,
+      "why": "Kontekstlar orasida alohida, barqaror va versiyalangan integration event kontrakti kerak, aks holda ichki model tashqi kontraktga aylanadi."
+    },
+    {
+      "q": "So'nggi 6 oyda yoqilg'i bo'yicha har bir o'zgarish fuel va telemetry modullarini birga o'zgartirishni talab qilgan. Bu nimani ko'rsatadi?",
+      "options": [
+        "Ikki modul alohida microservice bo'lishi kerak",
+        "Chegara noto'g'ri chizilgan bo'lishi mumkin: mas'uliyat noto'g'ri taqsimlangan yoki ular bitta kontekst",
+        "Ko'proq unit test kerak",
+        "Bu normal, chegarani o'zgartirish kerak emas"
+      ],
+      "answer": 1,
+      "why": "Doim birga o'zgaradigan modullar yuqori coupling belgisi. Bu chegarani qayta ko'rib chiqish signali."
+    },
+    {
+      "q": "Haydovchi skori reys tugagandan keyin hisoblanadi. Biznes 'skor 10 soniya kechikib yangilansa muammo yo'q' deydi. Bu chegara uchun nimani anglatadi?",
+      "options": [
+        "Skor va reys bitta aggregate ichida bo'lishi shart",
+        "Skor alohida kontekstda bo'lishi va reys event'i orqali eventual consistency bilan yangilanishi mumkin",
+        "2PC ishlatish kerak",
+        "Skorni har so'rovda qaytadan hisoblash kerak"
+      ],
+      "answer": 1,
+      "why": "Darhol izchillik talab qilinmasa, kontekstlar event orqali bog'lanishi mumkin. Bu ularni mustaqil va kichik qiladi."
     }
   ]
 }
