@@ -2,15 +2,15 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Qaysi biri yaxshi nomlangan event?",
+      "q": "Projection worker event store'dan `WHERE global_pos > last_pos` bilan o'qiydi. Tranzaksiya A bigserial'dan 100 ni oldi, B 101 ni oldi, B avval commit qildi va worker 101 gacha o'qib last_pos = 101 ni saqladi. Keyin A commit qildi. Nima bo'ladi?",
       "options": [
-        "SendWelcomeSms",
-        "UpdateFuelLevel",
-        "FuelCardBlocked",
-        "GetTripStatus"
+        "Worker 100 ni keyingi so'rovda o'qiydi, chunki 100 < 101 ham hisobga olinadi",
+        "100-hodisa worker uchun o'tkazib yuboriladi, chunki pozitsiya allaqachon 101 dan o'tgan",
+        "Baza A tranzaksiyasini rad etadi, chunki 101 allaqachon commit bo'lgan",
+        "Worker 101 ni qayta o'qiydi va 100 bilan birga qayta ishlaydi"
       ],
-      "answer": 2,
-      "why": "Event o'tgan zamondagi fakt. SendWelcomeSms va UpdateFuelLevel - buyruq, GetTripStatus - query."
+      "answer": 1,
+      "why": "bigserial qiymati INSERT paytida beriladi, commit tartibida emas. `global_pos > last_pos` o'qishi commit'i kech qolgan kichik pozitsiyani ko'rmaydi. Yechim: faqat stream ichidagi tartibga tayanish, tugamagan tranzaksiyalargacha o'qish yoki yozuvlarni ketma-ketlashtirish."
     },
     {
       "q": "VehicleUpdated hodisasida faqat vehicleId bor, 8 ta servis har hodisada vehicle-service'ga GET so'rov yuboradi. vehicle-service o'chsa nima bo'ladi va qaysi pattern buni yechadi?",
@@ -57,15 +57,15 @@
       "why": "Fowler tavsiyasi: tashqi tizimlarni replay paytida o'chiriladigan gateway'lar ortiga yashirish."
     },
     {
-      "q": "FuelPurchased hodisasini replay qilganda xarajat hisoboti boshqa natija berdi, chunki narx joriy narxlar jadvalidan olinadi. Eng yaxshi tuzatish?",
+      "q": "FuelCard aggregate'ida 5 yilda 9 125 hodisa to'plandi, bitta hodisani qo'llash 5 mikrosekund, command uchun kechikish byudjeti 100 ms. Qaysi qaror to'g'ri?",
       "options": [
-        "Narxlar jadvalini o'zgartirmaslik",
-        "Sotib olish paytidagi narxni hodisaning o'ziga yozish",
-        "Replay'ni taqiqlash",
-        "Hisobotni processing time'da hisoblash"
+        "Har 10 hodisada snapshot olish, aks holda command sekin bo'ladi",
+        "Event sourcing'dan voz kechib, CRUD'ga o'tish kerak",
+        "Snapshot'ni haqiqat manbasi qilib, eski hodisalarni arxivga o'tkazish",
+        "Hozircha snapshot shart emas: 9 125 x 5 µs = ~46 ms byudjetga sig'adi, o'lchab kuzatib borish yetarli"
       ],
-      "answer": 1,
-      "why": "Tashqi ma'lumot vaqt o'tishi bilan o'zgaradi. Hodisa qaror qabul qilingan paytdagi qiymatlarni o'zida saqlasa, replay deterministik bo'ladi."
+      "answer": 3,
+      "why": "Snapshot - optimizatsiya, avval o'lchang. 46 ms byudjet ichida. Snapshot haqiqat manbasi emas, cache, shuning uchun uni arxivlashning o'rniga hodisalarni saqlash kerak."
     },
     {
       "q": "Nima uchun Kafka odatda event sourcing uchun event store sifatida yetarli emas?",
@@ -101,15 +101,15 @@
       "why": "Event sourcing aggregate, biznes qoidalari va audit qiymati bor domenlar uchun. Telemetriya - time-series muammosi."
     },
     {
-      "q": "Bir yildan keyin PartUsed hodisasiga yangi maydon qo'shildi. Saqlangan eski hodisalarni o'zgartirmasdan yangi kodda o'qishning to'g'ri usuli?",
+      "q": "Haydovchi ma'lumotini o'chirishni talab qildi. PII hodisalarda uning DEK kaliti bilan shifrlangan edi va DEK o'chirildi. Shunga qaramay dispetcher ekranida uning ismi hali ko'rinadi. Eng ehtimoliy sabab?",
       "options": [
-        "Barcha eski hodisalarni bazada qayta yozish",
-        "Upcasting yoki tolerant deserialization: o'qishda eski versiyani joriy sxemaga aylantirish yoki default qiymat berish",
-        "Eski hodisalarni o'chirish",
-        "Yangi maydonni majburiy qilish va eski hodisalarni xato deb hisoblash"
+        "Ism projection'da (read model) yoki Kafka'dagi integratsiya hodisasida ochiq matn sifatida nusxalangan",
+        "DEK o'chirilsa ham shifrlangan matn avtomatik ochiladi",
+        "Event store append-only bo'lgani uchun shifrlash umuman ishlamaydi",
+        "Kalit uzunligi yetarli emas edi"
       ],
-      "answer": 1,
-      "why": "Hodisalar o'zgarmas, schema evolution o'qish tomonida hal qilinadi. Joyida migratsiya - oxirgi chora."
+      "answer": 0,
+      "why": "Crypto-shredding faqat event store'dagi shifrlangan maydonlarni o'qib bo'lmas qiladi. Hosila nusxalar (projection, qidiruv indeksi, integratsiya hodisalari) alohida tozalanishi yoki PII ni umuman o'z ichiga olmasligi kerak."
     }
   ]
 }

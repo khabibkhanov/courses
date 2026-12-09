@@ -449,3 +449,60 @@
   uz: "Tizim oldiga qo'yilgan, yuklamani shakllantiruvchi navbat: flash sale kabi keskin yuklamada so'rovlarni rad etish o'rniga foydalanuvchilarni kuttirib, tizimga nazorat qilinadigan tezlikda kiritadi."
   course: system-design
   lesson: 105
+- term: TrueTime
+  uz: "Google Spanner'ning vaqt API'si: TT.now() bitta qiymat emas, haqiqiy vaqt albatta ichida bo'lgan [earliest, latest] oraliq qaytaradi. GPS va atom soatlar xatoni (ε) bir necha millisekundga cheklaydi."
+  course: system-design
+  lesson: 41
+- term: commit wait
+  uz: "Spanner'da tranzaksiya commit vaqt belgisi s aniq o'tib ketguncha (TT.after(s)) natijani ko'rsatmaslik va lock'ni ushlab turish. Kutish kamida 2ε, u tartib to'g'riligini kafolatlaydi."
+  course: system-design
+  lesson: 41
+- term: external consistency
+  uz: "Tranzaksiyalar uchun linearizability: T1 real vaqtda T2 boshlanishidan oldin commit qilgan bo'lsa, T2 T1 ta'sirini ko'radi va T1 vaqt belgisi kichik bo'ladi. Spanner'da TrueTime va commit wait bilan ta'minlanadi."
+  course: system-design
+  lesson: 41
+- term: leaseholder
+  uz: "CockroachDB'da range'ning o'qishlarga xizmat qiluvchi replikasi. Yozuvlarda u Raft lideri bilan bir replikada bo'ladi."
+  course: system-design
+  lesson: 41
+- term: uncertainty interval
+  uz: "CockroachDB'da o'qish vaqt belgisidan max-offset gacha oyna: unda yozilgan qiymatning oldin yoki keyin bo'lganini soat farqi tufayli aniqlab bo'lmaydi, shuning uchun tranzaksiya vaqt belgisini suradi yoki qayta boshlanadi (read restart)."
+  course: system-design
+  lesson: 41
+- term: NewSQL
+  aliases: [distributed SQL]
+  uz: "SQL va ACID tranzaksiyalarni gorizontal masshtab va sinxron replication (kuchli izchillik) bilan birlashtirgan bazalar: Spanner, CockroachDB, YugabyteDB, TiDB."
+  course: system-design
+  lesson: 41
+- term: HyperLogLog
+  aliases: [HLL]
+  uz: "Noyob elementlar sonini bir necha kilobayt bilan taxminiy sanaydigan sketch: hash'dagi bosh nollar va registrlar maksimumiga tayanadi. Redis'da 12 KB gacha, standart xato 0.81%."
+  course: system-design
+  lesson: 65
+- term: Count-Min Sketch
+  aliases: [CMS]
+  uz: "Elementlar chastotasini d x w hisoblagichlar jadvalida baholaydigan sketch. Faqat ortiqcha baholaydi (hech qachon kam emas), xato chegarasi epsilon · N."
+  course: system-design
+  lesson: 65
+- term: heavy hitters
+  aliases: [top-K]
+  uz: "Oqimda eng ko'p uchraydigan elementlar. Aniq hisoblash o'rniga Space-Saving yoki Count-Min Sketch bilan heap yordamida kam xotirada topiladi."
+  course: system-design
+  lesson: 65
+- term: forward secrecy
+  uz: "Server maxfiy kaliti keyinchalik o'g'irlansa ham yozib olingan eski trafikni ochib bo'lmaslik xossasi. TLS 1.3 da har ulanishda yangi ephemeral kalit almashish (ECDHE) bilan ta'minlanadi."
+  course: system-design
+  lesson: 8
+- term: 0-RTT
+  aliases: [early data]
+  uz: "Oldingi sessiyadan olingan kalit bilan ilova ma'lumotini birinchi xabarning o'zida yuborish: bir RTT tejaladi. Replay xavfi bor, shuning uchun faqat xavfsiz so'rovlar uchun."
+  course: system-design
+  lesson: 8
+- term: OCSP stapling
+  uz: "Server sertifikat holati haqidagi CA imzolagan OCSP javobini handshake ichida klientga o'zi yuboradi, klient CA ga murojaat qilmaydi."
+  course: system-design
+  lesson: 8
+- term: TLS termination
+  uz: "Shifrlangan TLS ulanish tugaydigan va ochiq HTTP so'rov paydo bo'ladigan nuqta (edge, load balancer yoki servisning o'zi)."
+  course: system-design
+  lesson: 8

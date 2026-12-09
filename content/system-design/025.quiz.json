@@ -35,78 +35,78 @@
       "why": "Kalit doim bitta slot ga tushadi, tugun qo'shish uni bo'lmaydi. Hot key ni ilova tomonida cache lash yoki nusxalash kerak."
     },
     {
-      "q": "Admin panelda KEYS vehicle:* chaqirildi, Redis da 5 million kalit. Nima bo'ladi?",
+      "q": "Cache-aside da yozuvchi bazani yangilab, keyin cache dan kalitni DEL qiladi. Qaysi tartib eskirgan qiymat qolish oynasini toraytiradi va nega?",
       "options": [
-        "Faqat admin so'rovi sekin bo'ladi",
-        "Buyruq bajarilguncha butun Redis bloklanadi va barcha mijozlar kutadi",
-        "Redis buyruqni avtomatik ravishda fonda bajaradi",
-        "Buyruq I/O threads da parallel bajariladi"
+        "Avval DEL, keyin baza: cache bo'sh turgan payt o'quvchilar bazadan yangi qiymatni oladi",
+        "Avval baza, keyin DEL: eski qiymat faqat juda sekin o'quvchi tufayli qaytib kirishi mumkin",
+        "Tartib farq qilmaydi, chunki DEL buyrug'ining o'zi atomar bajariladi",
+        "Avval DEL, keyin baza, chunki baza commit i odatda DEL dan sekinroq tugaydi"
       ],
       "answer": 1,
-      "why": "Buyruqlar bitta asosiy thread da bajariladi. SCAN kursor bilan ishni bo'laklaydi va boshqa buyruqlarga navbat beradi."
+      "why": "DEL dan keyin baza yangilanguncha o'tgan vaqtda o'quvchi eski qiymatni cache ga yozishi oson. Avval baza yangilansa, bu faqat o'quvchi juda sekin bo'lganda sodir bo'ladi. TTL va lease baribir kerak."
     },
     {
-      "q": "Millionlab elementli set ni o'chirish kerak. Qaysi buyruq latency uchun yaxshiroq?",
+      "q": "20 ta API instance bor, har birida process ichida coalescing (singleflight) yoqilgan. Mashhur kalit muddati tugadi va soniyasiga 2 000 so'rov keladi (qayta hisoblash 0.5 s). Bazaga taxminan nechta qayta hisoblash boradi?",
       "options": [
-        "UNLINK",
-        "DEL",
-        "FLUSHALL",
-        "EXPIRE key 0"
+        "20 ta: har instance bitta so'rovni bajaradi, qolganlari kutadi",
+        "1 000 ta: coalescing instance lar orasida ham ishlaydi va kalit bitta",
+        "1 ta: instance lar bir-biridan xabardor bo'lib ishlaydi",
+        "2 000 ta: har bir so'rov o'zi alohida hisoblaydi va natija ulashilmaydi"
       ],
       "answer": 0,
-      "why": "UNLINK kalitni keyspace dan darhol olib tashlaydi, xotirani esa boshqa thread da bo'shatadi. DEL asosiy thread ni band qiladi."
+      "why": "Process ichidagi coalescing faqat o'sha process dagi parallel miss larni birlashtiradi, shuning uchun instance soniga teng so'rov bazaga boradi. 1 taga tushirish uchun taqsimlangan lock yoki lease kerak."
     },
     {
-      "q": "Redis 20 GB ma'lumot bilan 32 GB RAM li serverda ishlaydi, RDB yoqilgan, yozish juda ko'p. BGSAVE paytida OOM killer Redis ni o'ldirdi. Sabab?",
+      "q": "Ilova 20 000 o'qish/s beradi, hit ratio 95%, baza 2 000 so'rov/s gacha bardosh beradi. Cache butunlay sovib qolsa nima bo'ladi?",
       "options": [
-        "RDB fayl RAM ga yuklanadi",
-        "AOF va RDB bir vaqtda ishlaydi",
-        "Redis RDB uchun alohida 20 GB oldindan ajratadi",
-        "Fork dan keyin copy-on-write tufayli o'zgargan sahifalar nusxalanadi va xotira sarfi deyarli ikki baravarga yaqinlashishi mumkin"
-      ],
-      "answer": 3,
-      "why": "Ota process yozgan har bir sahifa bola process uchun saqlanib, nusxalanadi. THP bu effektni kuchaytiradi, shuning uchun maxmemory ga zaxira qoldiriladi."
-    },
-    {
-      "q": "Redis Cluster da MULTI ichida vehicle:42:last va vehicle:42:trip kalitlarini birga o'zgartirish kerak. Nima qilish kerak?",
-      "options": [
-        "Hech narsa, Redis Cluster ko'p slot li tranzaksiyani qo'llaydi",
-        "Ikkala kalitni alohida tranzaksiyada yozish",
-        "Kalitlarni vehicle:{42}:last va vehicle:{42}:trip kabi hash tag bilan nomlash, shunda ular bitta slot ga tushadi",
-        "Cluster ni o'chirib, bitta tugunga o'tish"
+        "Baza 1 000 so'rov/s oladi va hech narsa o'zgarmaydi, chunki cache o'zi qayta to'ladi",
+        "Baza 2 000 so'rov/s oladi, ya'ni aynan sig'imga yetadi va yuklama chidaydi",
+        "Baza 20 000 so'rov/s oladi, sig'imdan 10 baravar ko'p: load shedding va warm-up kerak",
+        "Baza yuklamasi hit ratio ga bog'liq emas, shuning uchun o'zgarmaydi va xavf yo'q"
       ],
       "answer": 2,
-      "why": "Ko'p kalitli buyruqlar, tranzaksiyalar va Lua faqat bitta slot dagi kalitlar bilan ishlaydi. Hash tag faqat {} ichini hash qiladi."
+      "why": "Normal holatda miss 5% = 1 000/s. Cache bo'sh bo'lsa hamma so'rov bazaga boradi: 20 000/s. Baza sekinlashsa timeout va retry yuklamani yanada oshiradi."
     },
     {
-      "q": "Redis Cluster da primary yozuvni tasdiqladi va darhol o'ldi, replika primary qilib ko'tarildi. Natija?",
+      "q": "Hujumchi bazada mavjud bo'lmagan 10^9 xil tasodifiy ID bilan so'rov yubormoqda, har ID bir marta uchraydi. Qaysi himoya ishlamaydi?",
       "options": [
-        "Yozuv albatta saqlanadi, chunki tasdiqlangan",
-        "Replication asinxron bo'lgani uchun replika bu yozuvni olmagan bo'lishi va yozuv yo'qolishi mumkin",
-        "Cluster yozuvni AOF dan avtomatik tiklaydi",
-        "Mijoz xato oladi va yozuv qayta yuboriladi"
-      ],
-      "answer": 1,
-      "why": "Redis hujjati ochiq aytadi: Cluster kuchli consistency bermaydi va tasdiqlangan yozuvlarni yo'qotishi mumkin. WAIT xavfni kamaytiradi, lekin kafolat emas."
-    },
-    {
-      "q": "Bir million cache kaliti bitta batch job tomonidan EXPIREAT bilan bir xil vaqt belgisiga qo'yildi. O'sha soniyada qanday xavf bor?",
-      "options": [
-        "Active expire sikli ko'p muddati tugagan kalitni topib uzoq tozalaydi va Redis bloklanadi, ustiga barcha kalitlar bir vaqtda miss beradi",
-        "Hech qanday, expire faqat lazy",
-        "Redis kalitlarni o'chirmaydi",
-        "Faqat xotira sarfi oshadi"
+        "Negative caching: har ID bir marta uchragani uchun 'yo'q' belgisi qayta ishlatilmaydi",
+        "Mavjud kalitlar Bloom filteri, u mavjud bo'lmagan ID larni bazagacha o'tkazmaydi",
+        "ID formati va imzosini (HMAC) tekshirish, noto'g'ri ID larni darhol rad etish",
+        "So'rovlar tezligini cheklash (rate limiting), hujumchi IP lari va kalit bo'yicha"
       ],
       "answer": 0,
-      "why": "Namunaning 25% dan ko'pi muddati tugagan bo'lsa, sikl takrorlanadi va asosiy thread band bo'ladi. Ustiga bu ommaviy stampede. TTL ga jitter qo'shish kerak."
+      "why": "Negative cache faqat takrorlanuvchi 'yo'q' kalitlarga yordam beradi. Tasodifiy ID larda har so'rov miss, shuning uchun Bloom filter, tekshirish va rate limiting kerak."
+    },
+    {
+      "q": "Negative caching joriy etilgandan keyin yangi yaratilgan ob'ekt 60 soniya davomida 'topilmadi' deb ko'rinmoqda. Eng to'g'ri tuzatish?",
+      "options": [
+        "'Yo'q' belgisiga bir kunlik TTL qo'yish, shunda bazaga so'rovlar kamayadi",
+        "Yaratish yo'lida kalitni DEL qilish va 'yo'q' belgisiga qisqa TTL qo'yish",
+        "'Yo'q' belgisini hech qachon o'chirmaslik va ob'ekt kalitidan alohida saqlash",
+        "Barcha 'yo'q' natijalarini cache lashni to'xtatib, hech narsa qilmaslik"
+      ],
+      "answer": 1,
+      "why": "'Yo'q' belgisi ham ma'lumotning nusxasi, shuning uchun uni yaratish paytida invalidatsiya qilish va TTL ni qisqa saqlash kerak. Uzun TTL muammoni kuchaytiradi."
+    },
+    {
+      "q": "Hot key 50 ta app instance tomonidan o'qiladi, jami 20 000 so'rov/s. Har instance da 1 soniyalik L1 cache qo'shildi. Redis ga taxminan qancha so'rov boradi?",
+      "options": [
+        "20 000 so'rov/s: L1 hot key ga yordam bermaydi",
+        "~50 so'rov/s: har instance sekundiga bir marta yangilaydi",
+        "400 so'rov/s",
+        "1 so'rov/s"
+      ],
+      "answer": 1,
+      "why": "Har instance TTL (1 s) ichida kalitni bir marta Redis dan oladi: 50 / 1 s = 50 so'rov/s. Narxi: instance lar o'rtasida 1 soniyagacha eskirish."
     },
     {
       "q": "Ko'p regionli tizimda yozish primary ga ketadi, o'qish esa lokal replikadan. Yozgandan keyin cache dan DEL qilinadi, lekin cache baribir eski qiymat bilan qayta to'lmoqda. Eng ishonchli yechim?",
       "options": [
-        "TTL ni oshirish",
-        "Cache ni butunlay o'chirish",
-        "DEL ni ikki marta yuborish",
-        "Invalidatsiyani lokal replika o'zgarishni qo'llagandan keyin, bazaning o'zgarish oqimidan (CDC) qilish"
+        "TTL ni oshirish, shunda cache kamroq yangilanadi",
+        "Cache ni butunlay o'chirib, hamma o'qishni bazaga yo'naltirish",
+        "DEL ni ikki marta yuborish, shunda eski qiymat albatta o'chadi",
+        "Invalidatsiyani replika o'zgarishni qo'llagandan keyin, bazaning o'zgarish oqimidan (CDC) qilish"
       ],
       "answer": 3,
       "why": "DEL replika yangilanmasdan oldin kelsa, keyingi miss eski qiymatni replikadan o'qiydi. Replikaning o'zi qo'llagan o'zgarishlar asosidagi invalidatsiya tartibni to'g'ri saqlaydi."

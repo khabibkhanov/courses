@@ -1,0 +1,115 @@
+{
+  "passScore": 0.8,
+  "questions": [
+    {
+      "q": "Klassik 2PC'da koordinator qarorni yozib, yuborishdan oldin qulasa ishtirokchilar bloklanadi. Distributed SQL'da (Spanner, CockroachDB) bu muammo nega yo'qoladi?",
+      "options": [
+        "Ular 2PC o'rniga 3PC ishlatadi va tarmoq kechikishi chegaralangan deb hisoblaydi",
+        "Ishtirokchilar kutish vaqti tugagach o'zlari abort qiladi va keyin koordinator bilan solishtiradi",
+        "Koordinator va ishtirokchilar consensus guruhlari: prepare va qaror kvorum bilan saqlanadi, yangi lider davom ettiradi",
+        "Barcha tranzaksiyalar faqat bitta range ichida bajariladi va 2PC umuman kerak bo'lmaydi"
+      ],
+      "answer": 2,
+      "why": "Qaror va prepared holat replikatsiyalangan logda turadi, lider o'lsa yangi lider uni o'qiydi. Blocking yagona tugunga bog'liqlikdan kelib chiqqan edi."
+    },
+    {
+      "q": "Spanner'da ε = 4 ms. Commit wait kamida qancha davom etadi va replikalar bitta regionning zonalarida (kvorum RTT 1 ms) bo'lsa nima bo'ladi?",
+      "options": [
+        "Kamida 8 ms; kvorum RTT'dan uzun bo'lgani uchun u yozuv latency'sini belgilaydi",
+        "Kamida 4 ms; u har doim Paxos replikatsiyasi ichida butunlay yo'qoladi va hech narsa qo'shmaydi",
+        "Kamida 8 ms; u har doim kvorum RTT'ga ketma-ket qo'shiladi va 9 ms ni beradi",
+        "Kamida 1 ms; u faqat read-only tranzaksiyalarda bo'ladi va yozuvga ta'sir qilmaydi"
+      ],
+      "answer": 0,
+      "why": "Kutish kamida 2ε = 8 ms. U Paxos bilan parallel o'tgani uchun kvorum RTT 11 ms bo'lsa yashirinadi, 1 ms bo'lsa 8 ms asosiy latency bo'ladi."
+    },
+    {
+      "q": "TT.now() nima qaytaradi va bu nimaga imkon beradi?",
+      "options": [
+        "Bitta aniq vaqt belgisi, shuning uchun hech qanday kutish yoki oracle kerak bo'lmaydi",
+        "Mantiqiy hisoblagich, hodisalarni sababiy tartiblash uchun va soatdan mustaqil",
+        "Eng yaqin time master'ning GPS vaqti, xato chegarasi haqida ma'lumotsiz",
+        "[earliest, latest] oraliq: haqiqiy vaqt shu oraliqda ekani kafolatlanadi, xatoni ochiq hisobga olish mumkin"
+      ],
+      "answer": 3,
+      "why": "TrueTime xatoni yashirmaydi, oraliq sifatida beradi. Commit wait shu oraliqdan foydalanib tartibni kafolatlaydi."
+    },
+    {
+      "q": "CockroachDB TrueTime'siz ishlaydi. Tranzaksiya o'qiyotganda uncertainty interval ichida yozilgan qiymatga duch kelsa nima qiladi?",
+      "options": [
+        "Qiymatni e'tiborsiz qoldiradi, chunki u albatta kelajakda yozilgan deb hisoblaydi",
+        "Vaqt belgisini shu qiymatdan keyinga suradi va o'qishlarni yangilaydi, kerak bo'lsa qayta boshlaydi (read restart)",
+        "Barcha tugunlar soatini vaqtincha to'xtatib, qayta sinxronlaydi va o'qishni davom ettiradi",
+        "Commit wait qiladi va kamida 2ε kutadi, keyin qiymatni ko'radi"
+      ],
+      "answer": 1,
+      "why": "Qiymat oldin yoki keyin bo'lganini bilib bo'lmaydi, xavfsiz yo'li - vaqt belgisini surish yoki restart. Noaniqlik narxi o'qishda to'lanadi."
+    },
+    {
+      "q": "3 replika uch regionda: lider A, B bilan RTT 20 ms, C bilan 90 ms, fsync 1 ms. Bitta range'ga yozuv latency'si qancha va B uzilsa nima bo'ladi?",
+      "options": [
+        "91 ms, chunki hamma replikani kutish kerak; B uzilsa ham o'zgarmaydi",
+        "21 ms; B uzilsa kvorum C bilan va 91 ms",
+        "20 ms fsync'siz; B uzilsa range yozuvga butunlay yopiladi",
+        "110 ms, ya'ni ikkala follower RTT yig'indisi; B uzilsa 90 ms"
+      ],
+      "answer": 1,
+      "why": "Kvorum - lider va eng tez follower: 20 + 1 = 21 ms. B uzilsa kvorum C bilan: 90 + 1 = 91 ms, 3 dan 2 ta tirik bo'lgani uchun range ishlaydi."
+    },
+    {
+      "q": "Qaysi birlamchi kalit CockroachDB'da hot range yaratadi?",
+      "options": [
+        "Auto-increment SERIAL",
+        "(tenant_id, device_id, ts), yetakchi ustun tekis taqsimlangan",
+        "UUIDv4, tasodifiy taqsimlanadi",
+        "Hash-sharded index bilan ts, yozuvlar tarqatiladi"
+      ],
+      "answer": 0,
+      "why": "Monoton o'suvchi kalit barcha yangi qatorlarni oxirgi range'ga yuboradi, shu range'ning bitta lideri hamma yozuvni oladi va tugun qo'shish yordam bermaydi."
+    },
+    {
+      "q": "Dashboard C regionda, leaseholder A regionda (RTT 70 ms). Dashboard 5-10 soniya eski ma'lumotni qabul qila oladi. Eng yaxshi yechim?",
+      "options": [
+        "Barcha replikalarni C ga ko'chirib, yozuvni sekinlashtirish",
+        "Leaseholder'ni o'chirib, ixtiyoriy replikadan izchil o'qish",
+        "max-offset ni 0 ga tushirish va soatni qo'lda sozlash",
+        "Follower read (AS OF SYSTEM TIME follower_read_timestamp()): lokal replikadan stale o'qish"
+      ],
+      "answer": 3,
+      "why": "Closed timestamp bilan yaqin replika o'tmishdagi belgigacha izchil o'qiydi: 70 ms o'rniga lokal latency, narxi - bir necha soniya eskirish."
+    },
+    {
+      "q": "Quyidagilardan qaysi biri Spanner va CockroachDB orasidagi to'g'ri farq?",
+      "options": [
+        "Spanner Raft, CockroachDB Paxos ishlatadi va bu ularning asosiy farqi",
+        "Spanner noaniqlikni yozuvda (commit wait), CockroachDB o'qishda (uncertainty interval, restart) to'laydi",
+        "CockroachDB'da commit wait bor, Spanner'da esa yo'q",
+        "Ikkalasi ham noaniqlikni GPS va atom soat bilan yo'qotadi"
+      ],
+      "answer": 1,
+      "why": "Spanner Paxos va TrueTime (apparat) ishlatadi, CockroachDB Raft va HLC. Noaniqlik narxi birida yozuvda, ikkinchisida o'qishda."
+    },
+    {
+      "q": "Qaysi holatda distributed SQL ORTIQCHA bo'lishi ehtimoli yuqori?",
+      "options": [
+        "Hajm bitta Postgres'ga sig'adi, bitta region va DR yetarli, yozuv latency'si muhim",
+        "Yozuv hajmi bitta eng katta tugundan bir necha baravar oshadi va o'sishda davom etadi",
+        "Mijozlar 3 qit'ada va region yo'qolganda ham RPO = 0 shart",
+        "Qo'lda sharding ilovada tobora qimmatlashmoqda va resharding og'riqli"
+      ],
+      "answer": 0,
+      "why": "Distributed SQL har yozuvda kvorum RTT va operatsion murakkablik to'laydi. Masshtab yoki geografik talab bo'lmasa bitta Postgres soddaroq va tezroq."
+    },
+    {
+      "q": "Ikki range'ga tegadigan tranzaksiya: liderlar bitta regionda, har guruh uchun kvorum yozuvi 11 ms, guruhlar orasida 0.5 ms. 2PC latency'si taxminan qancha?",
+      "options": [
+        "11 ms, chunki prepare va commit parallel bajariladi",
+        "5.5 ms, kvorumning yarmi yetarli bo'lgani uchun",
+        "22.5 ms: ishtirokchi prepare kvorumi, xabar, koordinator commit kvorumi",
+        "33 ms, uch ketma-ket kvorum yozuvi bilan"
+      ],
+      "answer": 2,
+      "why": "Ketma-ket: prepare yozuvi 11 + xabar 0.5 + commit yozuvi 11 = 22.5 ms. Commit wait (8 ms) commit yozuvi bilan parallel, shuning uchun qo'shilmaydi."
+    }
+  ]
+}

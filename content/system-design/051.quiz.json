@@ -2,15 +2,15 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "CQRS haqida qaysi gap to'g'ri?",
+      "q": "Normal holatda 1 000 hodisa/s keladi, projection quvvati 2 500/s. Ommaviy import 5 daqiqa davomida 4 000 hodisa/s beradi. Import tugagach (kelish yana 1 000/s) navbat taxminan necha soniyada tozalanadi?",
       "options": [
-        "CQRS har doim event sourcing'ni talab qiladi",
-        "CQRS har doim alohida o'qish va yozish bazalarini talab qiladi",
-        "CQRS faqat NoSQL bazalarda ishlaydi",
-        "CQRS - o'qish va yozish uchun alohida modellar; bitta baza ichida ham amalga oshirilishi mumkin"
+        "~180 s",
+        "~225 s",
+        "~300 s",
+        "~450 s"
       ],
-      "answer": 3,
-      "why": "Fowler va Microsoft qo'llanmasi alohida bazalar ixtiyoriy ekanini ta'kidlaydi. Event sourcing esa alohida pattern."
+      "answer": 2,
+      "why": "Import davomida to'planish (4 000 - 2 500) x 300 = 450 000 hodisa. Tozalanish tezligi 2 500 - 1 000 = 1 500/s, ya'ni 450 000 / 1 500 = 300 s."
     },
     {
       "q": "Command handler bazaga yozadi, keyin Kafka'ga hodisa yuboradi. Ikkalasi orasida jarayon qulasa nima bo'ladi?",
@@ -79,26 +79,26 @@
       "why": "Versiya bilan kutish, optimistic UI yoki push yangilanish foydalanuvchiga o'z yozuvini ko'rsatadi."
     },
     {
-      "q": "Fowler CQRS'ni qanday qo'llashni tavsiya qiladi?",
+      "q": "Holat asosidagi CQRS ishlatiladi (event store yo'q), Kafka retention 7 kun. Read model'dagi bug 3 oy oldin kiritilgan, read model'ni tuzatib qayta qurish kerak. Nima qilinadi?",
       "options": [
-        "Faqat foydasi aniq bo'lgan alohida bounded context'larga, ko'p tizimlar uchun CRUD yetarli",
-        "Har bir yangi loyihada butun tizimga",
-        "Faqat microservice'larda",
-        "Faqat event sourcing bilan birga"
-      ],
-      "answer": 0,
-      "why": "Fowler ko'p tizimlar uchun CQRS xavfli murakkablik qo'shishini va uni faqat ma'lum qismlarga qo'llashni aytadi."
-    },
-    {
-      "q": "PostgreSQL'da REFRESH MATERIALIZED VIEW CONCURRENTLY nima talab qiladi?",
-      "options": [
-        "Hech narsa",
-        "Inkremental yangilash rejimi",
-        "Logical replication",
-        "View'da ustunlarga asoslangan, WHERE siz UNIQUE indeks va view allaqachon to'ldirilgan bo'lishi"
+        "Kafka topic'ni earliest offset'dan qayta o'qiladi, 3 oylik hodisalar u yerda bor",
+        "Retention'ni 90 kunga uzaytirib, o'tgan hodisalarni tiklanadi",
+        "Read replica nusxasini yangi read model sifatida ishlatiladi",
+        "Write bazasidan backfill qilinadi: joriy holatdan yangi read model quriladi, o'tgan qiymatlar tarixi tiklanmaydi"
       ],
       "answer": 3,
-      "why": "CONCURRENTLY o'qishlarni bloklamaydi, lekin UNIQUE indeks talab qiladi. PostgreSQL'da materialized view har doim to'liq qayta hisoblanadi."
+      "why": "7 kundan eski hodisalar Kafka'da yo'q, event store ham yo'q. Qayta qurish faqat write bazasidagi joriy holatdan mumkin. Tarixiy holatlar kerak bo'lsa event sourcing yoki audit jadvali oldindan bo'lishi kerak."
+    },
+    {
+      "q": "Kechasi reconciliation job write va read model'da tenant bo'yicha mashinalar sonini solishtirdi: bitta tenantda read model'da 3 ta kam, projection lag esa nol. Eng ehtimoliy sabab?",
+      "options": [
+        "Hodisalar yo'qolgan (dual write yoki outbox'siz yozish), shuning uchun lag nol bo'lsa ham read model to'lmaydi",
+        "Projection sekin ishlayapti va navbat to'planyapti",
+        "Read model'ga yozuvlar versiya tekshiruvi tufayli ikki marta yozilgan",
+        "Write model'da invariant buzilgan"
+      ],
+      "answer": 0,
+      "why": "Lag nol bo'lsa, projection hamma kelgan hodisani qayta ishlagan. Yo'qolgan qatorlar hodisa umuman brokerga yetmaganini ko'rsatadi: bu dual write belgisi, davo outbox yoki CDC."
     },
     {
       "q": "Qaysi holatda CQRS eng kam asoslangan?",

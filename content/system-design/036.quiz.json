@@ -35,27 +35,37 @@
       "why": "Kleppmann ko'rsatganidek, ko'p real tizimlar bu ikki yorliqning hech biriga mos kelmaydi."
     },
     {
-      "q": "PACELC'ning \"ELC\" qismi qaysi savolga javob beradi?",
+      "q": "Gilbert-Lynch ta'rifida availability nimani talab qiladi?",
       "options": [
-        "Partition paytida qaysi tugun lider bo'ladi",
-        "Partition bo'lmaganda ham latency va consistency orasidagi tanlov",
-        "Ma'lumot qancha vaqt saqlanadi",
-        "Klient qaysi regionga yo'naltiriladi"
+        "99.99% so'rovlar 100 ms ichida javob oladi",
+        "Ishlayotgan tugun qabul qilgan har bir so'rov javob bilan tugaydi, vaqt chegarasi yo'q",
+        "Faqat lider tugun javob beradi",
+        "Javob eskirgan bo'lmasligi kerak"
       ],
       "answer": 1,
-      "why": "Replikatsiyali tizimda sinxron tasdiqlash latency'ni oshiradi, async esa eskirgan o'qishga yo'l ochadi. Bu har bir so'rovda, partition'siz ham bor."
+      "why": "Ta'rif: non-failing node qabul qilgan har bir so'rov javob olishi shart; SLA foizlari yoki latency maqolada yo'q."
     },
     {
       "q": "Uch replika: lider Toshkentda, RTT Olmaota 25 ms, Frankfurt 80 ms. Majority (3 dan 2) quorum bilan yozish latency'si taxminan qancha?",
-      "options": ["~1 ms", "~25 ms", "~80 ms", "~105 ms"],
+      "options": [
+        "~1 ms",
+        "~25 ms",
+        "~80 ms",
+        "~105 ms"
+      ],
       "answer": 1,
       "why": "Lider + eng yaqin replika quorum hosil qiladi; uzoq replikani kutish shart emas."
     },
     {
-      "q": "Abadi'ning 2012 yildagi tasnifiga ko'ra standart Cassandra va Dynamo qaysi sinfda?",
-      "options": ["PC/EC", "PA/EL", "PC/EL", "PA/EC"],
+      "q": "5 tugunli Raft guruhi 3|2 ga bo'linib qoldi. Qaysi gap to'g'ri?",
+      "options": [
+        "Ikkala tomon ham yozuvlarni qabul qiladi",
+        "Minority (2 tugun) yozuvni rad etadi, majority (3) davom etadi va tiklanishda konflikt bo'lmaydi",
+        "Hech bir tomon ishlamaydi",
+        "Majority tomoni ham ovoz yetishmasligi uchun to'xtaydi"
+      ],
       "answer": 1,
-      "why": "Partition'da mavjudlikni, normal ishda past latency'ni tanlaydi (async replikatsiya, lokal javob)."
+      "why": "3 tugun majority, ular lider saylab commit qiladi. 2 tugun ovoz yig'a olmaydi, shuning uchun minority yozuvi yo'q va konflikt ham yo'q."
     },
     {
       "q": "Brewer 2017 yilda Spanner'ni \"amalda CA\" deyish mumkinligini nima bilan asoslaydi?",
@@ -69,10 +79,15 @@
       "why": "CAP chegarasi saqlanadi: partition bo'lsa Spanner consistency'ni tanlaydi. Faqat partition ehtimoli infratuzilma tufayli juda past."
     },
     {
-      "q": "Brewer fikriga ko'ra tugun javob kutib cheksiz qayta urinishi CAP nuqtai nazaridan nimani anglatadi?",
-      "options": ["A ni tanlash", "C ni tanlash", "P ni rad etish", "Hech narsani"],
-      "answer": 1,
-      "why": "Javob bermay kutish - consistency uchun availability'dan voz kechish. Partition aslida timeout qarori."
+      "q": "Yilda 20 daqiqa partition, 1000 yozuv/s. Sinxron majority har yozuvga +25 ms qo'shadi. Bu PACELC haqida nimani ko'rsatadi?",
+      "options": [
+        "L va C trade-off'i yilning har soniyasida, A va C esa faqat 20 daqiqada ta'sir qiladi",
+        "Partition qarori muhimroq, chunki ma'lumot yo'qotadi",
+        "Latency ahamiyatsiz",
+        "Sinxron majority partition'ni yo'q qiladi"
+      ],
+      "answer": 0,
+      "why": "Partition 525 600 daqiqaning bir necha foizdan kamini egallaydi, latency to'lovi esa doimiy. Shu uchun PACELC E qismi muhim."
     },
     {
       "q": "Partition paytida fleet tizimida qaysi operatsiyani PA (lokal bajarib, keyin birlashtirish) qilish eng xavfsiz?",

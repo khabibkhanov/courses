@@ -530,3 +530,16 @@
   uz: "Ixtiyoriy dastur berilgan kirishda to'xtaydimi degan savolga har doim to'g'ri javob beradigan algoritm mavjud emas. Hamma muammo ham algoritm bilan yechilmasligining klassik isboti."
   course: cs50
   lesson: 1
+- term: negative caching
+  uz: "Mavjud bo'lmagan kalit uchun 'yo'q' natijasini ham qisqa TTL bilan cache'ga yozish. Takrorlanuvchi 'yo'q' so'rovlar bazaga o'tmaydi, lekin tasodifiy ID hujumidan himoya qilmaydi."
+  course: system-design
+  lesson: 25
+- term: hash slot
+  aliases: [hash slot lar]
+  uz: "Redis Cluster kalitlar maydonini 16 384 ta bo'lakka bo'ladi: kalitning slot'i CRC16(key) mod 16384. Har bir primary tugun slot'larning bir qismiga egalik qiladi."
+  course: system-design
+  lesson: 26
+- term: copy-on-write
+  uz: "Fork dan keyin ota va bola jarayon xotira sahifalarini ulashadi, biri sahifaga yozsa o'sha sahifa nusxalanadi. Redis RDB snapshot paytida shu sababli xotira ikki baravargacha oshishi mumkin."
+  course: system-design
+  lesson: 26

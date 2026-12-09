@@ -1,0 +1,115 @@
+{
+  "passScore": 0.8,
+  "questions": [
+    {
+      "q": "Bloom filter 1 mlrd URL uchun 1% false positive bilan sozlangan. Taxminan qancha xotira kerak?",
+      "options": [
+        "Taxminan 8 GB",
+        "Taxminan 1.2 GB",
+        "Taxminan 120 MB",
+        "Taxminan 12 GB"
+      ],
+      "answer": 1,
+      "why": "9.585 bit/element × 10⁹ / 8 ≈ 1.2 GB. 8 GB - 8 baytlik fingerprint'lar to'plamining hajmi."
+    },
+    {
+      "q": "10 bit/kalit va k = 7 bilan o'lchangan Bloom filter'ga rejalangandan 2 baravar ko'p element qo'shildi. Xato taxminan qancha bo'ladi?",
+      "options": [
+        "Taxminan 1.6%, chunki xato elementlar soniga chiziqli bog'liq",
+        "O'zgarmaydi, chunki k va m o'zgarmagan",
+        "Taxminan 13.8%",
+        "Filter false negative bera boshlaydi"
+      ],
+      "answer": 2,
+      "why": "k·n/m = 1.4, p = (1 - e^-1.4)^7 ≈ 0.7534^7 ≈ 13.8%. Bloom filter'da false negative bo'lmaydi, xato esa chiziqli emas, tez o'sadi."
+    },
+    {
+      "q": "Qaysi holatda cuckoo filter Bloom filter'dan afzal tanlov?",
+      "options": [
+        "Elementlarni o'chirish kerak va false positive past bo'lishi kerak",
+        "Elementlar ro'yxatini qaytarib olish kerak",
+        "Noyob elementlar sonini baholash kerak",
+        "Cheksiz masshtab va eng tez qo'shish kerak"
+      ],
+      "answer": 0,
+      "why": "Cuckoo filter fingerprint saqlagani uchun haqiqatan qo'shilgan elementni o'chira oladi. Ro'yxat qaytarish va sanash na uni, na Bloom'ni vazifasi."
+    },
+    {
+      "q": "HyperLogLog'da registr raqami hash'ning birinchi p biti. Registr qiymati nima?",
+      "options": [
+        "Shu registrga tushgan elementlar soni",
+        "Registrga tushgan hash qiymatlarining yig'indisi",
+        "Registrga oxirgi kelgan elementning hash'i",
+        "Qolgan bitlardagi bosh nollar soni + 1 ning maksimumi"
+      ],
+      "answer": 3,
+      "why": "M[j] = max(rank), rank - bosh nollar + 1. Bu hisoblagich emas, shuning uchun takroriy element qiymatni o'zgartirmaydi."
+    },
+    {
+      "q": "p = 14 bilan HLL (Redis'dagidek) uchun standart xato va xotira qanday?",
+      "options": [
+        "1.62% va 3 KB",
+        "0.81% va 12 KB",
+        "0.41% va 48 KB",
+        "3.25% va 768 B"
+      ],
+      "answer": 1,
+      "why": "m = 16384, 1.04/sqrt(16384) = 0.81%, xotira 16384 × 6 bit = 12288 bayt."
+    },
+    {
+      "q": "Ikki shard har biri o'z HLL'ini yuritadi, ularda 40% umumiy foydalanuvchi bor. Umumiy noyob sonni qanday olasiz?",
+      "options": [
+        "Ikki bahoni qo'shasiz",
+        "Kattaroq bahoni olasiz",
+        "Registrma-registr maksimum bilan merge qilib, keyin baholaysiz",
+        "Ikki baholarning o'rtachasini olasiz"
+      ],
+      "answer": 2,
+      "why": "Merge max bilan bajariladi va butun oqim bitta HLL'ga qo'shilganday natija beradi. Baholarni qo'shsangiz umumiy foydalanuvchilar ikki marta sanaladi."
+    },
+    {
+      "q": "epsilon = 0.001 va delta = 0.01 uchun Count-Min Sketch o'lchami (w, d) qancha?",
+      "options": [
+        "w = 2 719, d = 5",
+        "w = 1 000, d = 100",
+        "w = 5, d = 2 719",
+        "w = 100, d = 1 000"
+      ],
+      "answer": 0,
+      "why": "w = ceil(e/epsilon) = ceil(2718.3) = 2 719, d = ceil(ln(1/0.01)) = ceil(4.6) = 5."
+    },
+    {
+      "q": "Count-Min Sketch xatosi haqida qaysi gap to'g'ri?",
+      "options": [
+        "Baho haqiqiy sondan ham kichik, ham katta bo'lishi mumkin",
+        "Xato har elementning o'z soniga nisbatan foiz bilan chegaralangan",
+        "Conservative update baholarni kamaytirib yuboradi (undercount)",
+        "Baho faqat ortiqcha bo'lishi mumkin, xato chegarasi epsilon · N"
+      ],
+      "answer": 3,
+      "why": "Har katak to'qnashuvchi elementlar yig'indisini saqlaydi, shuning uchun minimum ham kam bo'lmaydi. Xato jami hodisalar N ga nisbatan mutlaq (epsilon · N)."
+    },
+    {
+      "q": "Rate limit: 10 mln mijoz, jami 60 mln so'rov/daqiqa, CMS w = 1 000 000 (xato chegarasi ≈ 163). Limit 100 so'rov/daqiqa bo'lsa nima bo'ladi?",
+      "options": [
+        "Sketch yaxshi ishlaydi, 163 xavfsizlik zaxirasi bo'ladi",
+        "Xato chegarasi limitdan katta: halol mijozlar noto'g'ri bloklanishi mumkin",
+        "Sketch kam baholab hujumchilarni o'tkazib yuboradi",
+        "Faqat d ni oshirish muammoni to'liq yo'qotadi"
+      ],
+      "answer": 1,
+      "why": "epsilon · N = 163 limit 100 dan katta, ortiqcha baho halol mijozni limitdan oshgan ko'rsatadi. d ni oshirish ehtimolni kamaytiradi, chegarani emas."
+    },
+    {
+      "q": "Space-Saving k = 1 000 hisoblagich bilan N = 1 mln hodisani qayta ishlaydi. Qaysi element albatta kuzatilayotganlar ichida bo'ladi?",
+      "options": [
+        "Chastotasi 100 dan katta har bir element",
+        "Faqat oqimdagi birinchi 1 000 ta element",
+        "Chastotasi N/k = 1 000 dan katta har bir element",
+        "Faqat oxirgi 1 000 ta noyob element"
+      ],
+      "answer": 2,
+      "why": "Kafolat: min ≤ N/k, chastotasi min dan katta element albatta kuzatiladi. N/k = 1 000 000 / 1 000 = 1 000."
+    }
+  ]
+}

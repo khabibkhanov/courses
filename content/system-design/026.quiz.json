@@ -1,0 +1,115 @@
+{
+  "passScore": 0.8,
+  "questions": [
+    {
+      "q": "Admin panelda KEYS vehicle:* chaqirildi, Redis da 5 million kalit. Nima bo'ladi?",
+      "options": [
+        "Faqat admin so'rovi sekin bo'ladi",
+        "Buyruq bajarilguncha butun Redis bloklanadi va barcha mijozlar kutadi",
+        "Redis buyruqni avtomatik ravishda fonda bajaradi",
+        "Buyruq I/O threads da parallel bajariladi"
+      ],
+      "answer": 1,
+      "why": "Buyruqlar bitta asosiy thread da bajariladi. SCAN kursor bilan ishni bo'laklaydi va boshqa buyruqlarga navbat beradi."
+    },
+    {
+      "q": "Millionlab elementli set ni o'chirish kerak. Qaysi buyruq latency uchun yaxshiroq?",
+      "options": [
+        "UNLINK",
+        "DEL",
+        "FLUSHALL",
+        "EXPIRE key 0"
+      ],
+      "answer": 0,
+      "why": "UNLINK kalitni keyspace dan darhol olib tashlaydi, xotirani esa boshqa thread da bo'shatadi. DEL asosiy thread ni band qiladi."
+    },
+    {
+      "q": "Redis 20 GB ma'lumot bilan 32 GB RAM li serverda ishlaydi, RDB yoqilgan, yozish juda ko'p. BGSAVE paytida OOM killer Redis ni o'ldirdi. Sabab?",
+      "options": [
+        "RDB fayl butunlay RAM ga yuklanadi, shuning uchun xotira ikki baravar kerak bo'ladi",
+        "AOF va RDB bir vaqtda ishlagani uchun har ikkalasi uchun alohida nusxa ajratiladi",
+        "Redis RDB uchun BGSAVE boshida butun ma'lumot hajmicha xotirani oldindan ajratadi",
+        "Fork dan keyin copy-on-write: ota yozgan sahifalar nusxalanadi, xotira deyarli ikki baravar bo'lishi mumkin"
+      ],
+      "answer": 3,
+      "why": "Ota process yozgan har bir sahifa bola process uchun saqlanib, nusxalanadi. THP bu effektni kuchaytiradi, shuning uchun maxmemory ga zaxira qoldiriladi."
+    },
+    {
+      "q": "Redis Cluster da MULTI ichida vehicle:42:last va vehicle:42:trip kalitlarini birga o'zgartirish kerak. Nima qilish kerak?",
+      "options": [
+        "Hech narsa qilmaslik: Redis Cluster ko'p slot li tranzaksiyani o'zi qo'llaydi",
+        "Ikkala kalitni alohida tranzaksiyalarda yozish va atomarlikdan voz kechmaslik",
+        "Kalitlarni vehicle:{42}:last va vehicle:{42}:trip deb nomlash: hash tag bitta slot beradi",
+        "Cluster ni o'chirib, ma'lumotni bitta tugunga ko'chirish yagona yo'l"
+      ],
+      "answer": 2,
+      "why": "Ko'p kalitli buyruqlar, tranzaksiyalar va Lua faqat bitta slot dagi kalitlar bilan ishlaydi. Hash tag faqat {} ichini hash qiladi."
+    },
+    {
+      "q": "Redis Cluster da primary yozuvni tasdiqladi va darhol o'ldi, replika primary qilib ko'tarildi. Natija?",
+      "options": [
+        "Yozuv albatta saqlanadi, chunki primary uni tasdiqlagan edi",
+        "Asinxron replication tufayli replika yozuvni olmagan bo'lishi mumkin va u yo'qoladi",
+        "Cluster yozuvni primary ning AOF idan avtomatik qayta tiklaydi",
+        "Mijoz xato oladi va yozuv avtomatik qayta yuboriladi"
+      ],
+      "answer": 1,
+      "why": "Redis hujjati ochiq aytadi: Cluster kuchli consistency bermaydi va tasdiqlangan yozuvlarni yo'qotishi mumkin. WAIT xavfni kamaytiradi, lekin kafolat emas."
+    },
+    {
+      "q": "Bir million cache kaliti bitta batch job tomonidan EXPIREAT bilan bir xil vaqt belgisiga qo'yildi. O'sha soniyada qanday xavf bor?",
+      "options": [
+        "Active expire sikli ko'p muddati tugagan kalitni tozalaydi va Redis bloklanadi, ustiga hammasi miss beradi",
+        "Hech qanday xavf yo'q, chunki expire faqat lazy ishlaydi va fonda tozalanmaydi",
+        "Redis muddati tugagan kalitlarni umuman o'chirmaydi, ular xotirada abadiy qoladi",
+        "Faqat xotira sarfi vaqtincha oshadi, latency ga ta'sir qilmaydi"
+      ],
+      "answer": 0,
+      "why": "Namunaning 25% dan ko'pi muddati tugagan bo'lsa, sikl takrorlanadi va asosiy thread band bo'ladi. Ustiga bu ommaviy stampede. TTL ga jitter qo'shish kerak."
+    },
+    {
+      "q": "Redis 'maxmemory' ga yetdi, maxmemory-policy ni o'zgartirmagan sof cache ilovasi yangi kalit yozmoqda. Standart sozlamada nima bo'ladi?",
+      "options": [
+        "Redis eng uzoq ishlatilmagan kalitlarni o'chiradi va yozuv o'tadi",
+        "Redis tasodifiy kalitlarni o'chiradi, chunki bu standart siyosat",
+        "Yozuvlar xato bilan rad etiladi (noeviction), o'qishlar ishlayveradi",
+        "Redis xotirani avtomatik oshirib, OS swap ga yozadi"
+      ],
+      "answer": 2,
+      "why": "Standart siyosat noeviction: yangi xotira talab qiladigan buyruqlar (SET, HSET, LPUSH) xato qaytaradi. Sof cache uchun allkeys-lru yoki allkeys-lfu tanlanadi."
+    },
+    {
+      "q": "3 ta Sentinel (quorum = 2) va 1 primary bor. Primary o'ldi, lekin Sentinel lardan faqat bittasi ozchilik tarafida qolgan tarmoq bo'linishida. Failover haqida nima to'g'ri?",
+      "options": [
+        "Bitta Sentinel o'zi ODOWN deb belgilab failover ni boshlaydi",
+        "Quorum 2 bo'lgani uchun ikkita Sentinel yetarli, lekin ularning ko'pchilik ovozi ham kerak",
+        "Failover faqat barcha 3 Sentinel rozi bo'lsa ishlaydi",
+        "Ozchilik tarafidagi Sentinel yangi primary ni o'zi tanlab oladi"
+      ],
+      "answer": 1,
+      "why": "Quorum faqat primary ni ODOWN deb belgilash uchun, failover ni amalga oshirish uchun esa barcha Sentinel larning ko'pchiligi (3 dan 2 ta) ovoz berishi kerak. Ozchilik tarafida failover qilinmaydi."
+    },
+    {
+      "q": "Redis Cluster da slot 8 ni A tugundan B ga ko'chirish davom etmoqda. Klient A ga mavjud kalitni so'raydi, keyin A da endi yo'q kalitni so'raydi. Javoblar qanday?",
+      "options": [
+        "Birinchisiga qiymat, ikkinchisiga ASK: klient ASKING va buyruqni B ga yuboradi",
+        "Ikkalasiga ham MOVED: klient xaritasini darhol yangilaydi",
+        "Birinchisiga MOVED, ikkinchisiga qiymat qaytariladi",
+        "Ikkalasiga ham xato qaytariladi, ko'chirish paytida slot yopiq bo'ladi"
+      ],
+      "answer": 0,
+      "why": "MIGRATING slot da kalit hali bor bo'lsa A o'zi javob beradi, yo'q bo'lsa ASK qaytaradi (bir martalik, ASKING bilan). MOVED esa doimiy ko'chish uchun."
+    },
+    {
+      "q": "Primary replikatsiya oqimiga 10 MB/s yozadi. Replika 30 soniya uzilib qaytdi, repl-backlog-size = 100 MB. Nima bo'ladi?",
+      "options": [
+        "Partial resync emas, har doim full resync bo'ladi",
+        "Replika qaytib, backlog dagi buyruqlarni 100 MB hajmda qabul qiladi va eski ma'lumot yo'qoladi",
+        "PSYNC replikaga faqat so'nggi 100 MB ni yuboradi va holat izchil bo'ladi",
+        "Backlog 10 MB/s × 30 s = 300 MB talab qiladi, 100 MB yetmaydi: full resync (RDB fork va katta trafik)"
+      ],
+      "answer": 3,
+      "why": "Uzilish davomida to'planadigan oqim 300 MB, backlog esa oxirgi 100 MB ni saqlaydi, shuning uchun replika offset i backlog da yo'q va full resync kerak. Backlog = yozuv tezligi × ruxsat etilgan uzilish."
+    }
+  ]
+}

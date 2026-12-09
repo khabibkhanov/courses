@@ -1,0 +1,115 @@
+{
+  "passScore": 0.8,
+  "questions": [
+    {
+      "q": "Paxos 1-fazasida proposer uchta acceptor'dan Promise oldi: A1 - bo'sh, A2 - accepted (n=3, X), A3 - accepted (n=4, Y). U qaysi qiymatni taklif qilishi shart?",
+      "options": [
+        "X",
+        "Y",
+        "X va Y dan tasodifiy birini",
+        "O'z qiymatini"
+      ],
+      "answer": 1,
+      "why": "Proposer javoblar ichidagi eng katta accepted_n ga ega qiymatni olishi shart - bu n=4 dagi Y."
+    },
+    {
+      "q": "3 acceptor, kvorum 2. P1 Accept(1, X) ni faqat A1 ga yetkazdi. Keyin P2 Prepare(2) ni A2 va A3 ga yubordi, ikkalasi bo'sh Promise berdi. P2 nima qiladi va X tanlanganmi?",
+      "options": [
+        "X ni taklif qiladi, chunki A1 qabul qilgan",
+        "Y ni taklif qiladi, lekin X allaqachon tanlangan",
+        "Prepare ni A1 ga ham yuborguncha kutadi",
+        "Y ni taklif qiladi, X tanlanmagan (faqat A1 qabul qilgan)"
+      ],
+      "answer": 3,
+      "why": "P2 majority'dan hech qanday accepted qiymat topmadi, shuning uchun o'z qiymatini tanlaydi. X bitta acceptor'da, ya'ni majority'da emas, tanlanmagan."
+    },
+    {
+      "q": "Paxos acceptor `promised_n` ni faqat xotirada saqlaydi va qulab qayta tursa nolga tushadi. Nima bo'ladi?",
+      "options": [
+        "Acceptor avvalgi va'dasini buzib, eski raqamli taklifni qabul qilishi va ikki xil qiymat tanlanishiga olib kelishi mumkin",
+        "Faqat performance pasayadi",
+        "Klaster avtomatik ravishda Byzantine rejimga o'tadi",
+        "Hech narsa, chunki boshqa acceptor'lar eslab qoladi"
+      ],
+      "answer": 0,
+      "why": "Crash-recovery modelida va'da va qabul qilingan qiymat diskda saqlanishi shart; aks holda kvorum kesishishi kafolati ishlamaydi."
+    },
+    {
+      "q": "Yuqoridagi stsenariyda P2 Prepare(2) ni A1 va A2 ga yubordi. A1 Promise(2, accepted 1:X) javobini berdi, A2 bo'sh. P2 nimani taklif qiladi?",
+      "options": [
+        "Y, chunki A2 bo'sh",
+        "Ikkalasini ham: Accept(2, X) va Accept(2, Y)",
+        "X, chunki Promise'dagi eng katta accepted_n qiymatiga majbur",
+        "Hech narsani, javoblar mos kelmadi"
+      ],
+      "answer": 2,
+      "why": "Kamida bitta Promise'da accepted qiymat bo'lsa, proposer o'z qiymatini emas, eng katta accepted_n dagi qiymatni olishi shart. X allaqachon tanlangan bo'lishi mumkin."
+    },
+    {
+      "q": "Ikki proposer navbatma-navbat kattaroq raqam bilan Prepare yuborib, bir-birining Accept'ini rad ettirmoqda. Bu nima va qanday yechiladi?",
+      "options": [
+        "Liveness muammosi (duelli proposer'lar); bitta lider saylash, timeout yoki tasodifiy kechikish bilan",
+        "Network partition; klasterni kattalashtirish kerak",
+        "Disk buzilishi; checksum qo'shish kerak",
+        "Safety buzilishi; Byzantine protokol kerak"
+      ],
+      "answer": 0,
+      "why": "Hech narsa tanlanmaydi, lekin noto'g'ri qiymat ham tanlanmaydi. Ajratilgan proposer (lider) progressni ta'minlaydi."
+    },
+    {
+      "q": "Multi-Paxos'da yangi lider 1-fazada 7-slotda accepted (4, Z) ni, 8-slotda hech narsa topdi. U nima qiladi?",
+      "options": [
+        "7-slotni o'zining yangi buyrug'i bilan almashtiradi",
+        "Ikkala slotni ham bo'sh qoldiradi",
+        "7-slotni Z bilan qayta accept qiladi, 8-slotni no-op bilan to'ldiradi",
+        "Barcha slotlarni boshidan qayta tanlaydi"
+      ],
+      "answer": 2,
+      "why": "Accepted qiymat tanlangan bo'lishi mumkin, shuning uchun uni saqlash shart; bo'shliq no-op bilan to'ldirilib, log ketma-ket qo'llanadi."
+    },
+    {
+      "q": "Multi-Paxos'da barqaror lider bo'lganda har bir yangi buyruq uchun nechta majority round-trip kerak?",
+      "options": [
+        "2 (Prepare va Accept)",
+        "0",
+        "N ta",
+        "1 (faqat Accept fazasi)"
+      ],
+      "answer": 3,
+      "why": "Lider 1-fazani barcha keyingi slotlar uchun bir marta bajaradi, shundan keyin faqat 2-faza qoladi."
+    },
+    {
+      "q": "Flexible Paxos'da 5 acceptor uchun yozish (2-faza) kvorumi 2 ta. Safety saqlanishi uchun saylov (1-faza) kvorumi kamida nechta bo'lishi kerak?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "why": "1-faza va 2-faza kvorumlari kesishishi kerak: Q1 + Q2 > N, ya'ni Q1 > 5 - 2 = 3, demak kamida 4."
+    },
+    {
+      "q": "'Paxos Made Live' maqolasida diskdagi holatini yo'qotgan replika uchun qanday yondashuv tasvirlangan?",
+      "options": [
+        "U darhol oddiy acceptor sifatida ovoz bera boshlaydi",
+        "U klasterdan butunlay chiqariladi",
+        "U to'liq tiklanguncha ovoz bermaydigan a'zo sifatida qatnashadi",
+        "U oxirgi snapshot bilan qaytib ovoz beradi"
+      ],
+      "answer": 2,
+      "why": "Disk yo'qolsa, replika avvalgi va'dalarini ham yo'qotadi; u ovoz bersa safety buziladi. Shuning uchun tiklanishgacha ovoz bermaydi."
+    },
+    {
+      "q": "Raft Paxos'ning qaysi muammosini hal qilish uchun yaratilgan?",
+      "options": [
+        "Multi-Paxos'ning to'liq spetsifikatsiya yo'qligi va tushunish qiyinligi",
+        "Paxos safety'ni kafolatlay olmasligi",
+        "Paxos'ning FLP tufayli mutlaqo ishlamasligi",
+        "Paxos faqat 2 tugun bilan ishlashi"
+      ],
+      "answer": 0,
+      "why": "Raft safety'da Paxos'ga ekvivalent, lekin masalani bo'laklarga ajratib, lider, log va a'zolikni to'liq tavsiflaydi."
+    }
+  ]
+}

@@ -2,15 +2,15 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Atomic commit oddiy consensus'dan nimasi bilan farq qiladi?",
+      "q": "2PC'da koordinator ikkala YES dan keyin `COMMIT` yozuvini diskka yozishdan oldin qulab tushdi. Tiklanganda log'da `BEGIN` bor, qaror yo'q. Presumed abort bilan nima bo'ladi?",
       "options": [
-        "Farqi yo'q",
-        "Atomic commit'da har bir ishtirokchi veto huquqiga ega: bitta \"yo'q\" ovozi natijani abort qiladi, majority yetmaydi",
-        "Atomic commit faqat bitta tugunda ishlaydi",
-        "Consensus'da hamma ishtirokchi rozi bo'lishi shart"
+        "Koordinator COMMIT qiladi",
+        "Ishtirokchilar abadiy kutadi",
+        "Ishtirokchilar o'zlari commit qiladi",
+        "Qaror yo'qligi abort deb talqin qilinadi; ishtirokchilar so'raganda abort oladi"
       ],
-      "answer": 1,
-      "why": "Consensus'da istalgan taklif qilingan qiymat tanlanishi mumkin; atomic commit'da validity talabi bo'yicha har qanday NO abort'ga olib keladi."
+      "answer": 3,
+      "why": "Presumed abort: log'da qaror yo'q bo'lsa, tranzaksiya abort bo'lgan deb hisoblanadi. Commit esa yozuvsiz bo'lmaydi."
     },
     {
       "q": "2PC'da ishtirokchi PREPARE'ga YES deyishdan oldin nima qilishi shart?",
@@ -35,25 +35,35 @@
       "why": "Ishtirokchi qarorni bilmaydi: o'zi abort qilsa, boshqalar commit qilgan bo'lishi mumkin. Bu 2PC'ning blocking muammosi."
     },
     {
-      "q": "Koordinator prepare javoblarini oldi, lekin qarorni diskka yozishdan oldin qulab tushdi. Presumed abort bilan tiklangach nima bo'ladi?",
+      "q": "N = 3 ishtirokchi, muvaffaqiyatli 2PC commit. Jami xabarlar va majburiy (fsync) yozuvlar soni nechta?",
       "options": [
-        "Tranzaksiya commit qilinadi, chunki hamma YES degan",
-        "Diskda qaror yo'q - tranzaksiya abort deb hisoblanadi va ishtirokchilarga ABORT yuboriladi",
-        "Administrator qo'lda hal qilishi shart",
-        "Tranzaksiya qayta boshlanadi"
+        "12 xabar, 7 ta majburiy yozuv",
+        "6 xabar, 4 ta yozuv",
+        "9 xabar, 5 ta yozuv",
+        "12 xabar, 3 ta yozuv"
       ],
-      "answer": 1,
-      "why": "Commit point - qarorning koordinator diskiga yozilishi. U bo'lmasa, commit hech qachon bo'lmagan va abort xavfsiz."
+      "answer": 0,
+      "why": "Xabarlar 4N = 12 (prepare, YES, commit, ACK); majburiy yozuvlar 2N + 1 = 7: ishtirokchilarda prepare va commit, koordinatorda qaror."
     },
     {
       "q": "Data-markaz ichida RTT 0.5 ms, har fsync 1 ms. 2PC'da klientga javob (prepare + qaror yozuvi) taxminan qancha vaqt oladi?",
-      "options": ["~1 ms", "~2.5 ms", "~10 ms", "~80 ms"],
+      "options": [
+        "~1 ms",
+        "~2.5 ms",
+        "~10 ms",
+        "~80 ms"
+      ],
       "answer": 1,
       "why": "Prepare round-trip 0.5 + ishtirokchi fsync 1 + koordinator qaror fsync 1 = 2.5 ms. Lock'lar esa 2-faza tugaguncha, 2.5 + 0.5 + 1 = 4 ms ushlanadi."
     },
     {
       "q": "3 ishtirokchi va koordinator, har biri 99.9% mavjud. 2PC tranzaksiyasining muvaffaqiyatli bajarilish ehtimoli taxminan qancha?",
-      "options": ["99.9%", "99.99%", "99.6%", "97%"],
+      "options": [
+        "99.9%",
+        "99.99%",
+        "99.6%",
+        "97%"
+      ],
       "answer": 2,
       "why": "Hamma ishlashi kerak: 0.999^4 ≈ 0.996. Mavjudlik eng zaif ishtirokchidan ham past."
     },
@@ -80,15 +90,15 @@
       "why": "Spanner maqolasi: Paxos ustida 2PC mavjudlik muammolarini yumshatadi. Narxi - har qadamda majority replikatsiyasi."
     },
     {
-      "q": "PostgreSQL'da `pg_prepared_xacts` da 3 kunlik prepared tranzaksiya topildi. Asosiy xavf nima?",
+      "q": "Koordinator A ga COMMIT yubordi va quladi. A commit qildi, B esa prepared holatida. B nima qilishi kerak?",
       "options": [
-        "Hech qanday xavf yo'q, u hech narsani band qilmaydi",
-        "U lock'larni ushlab turadi va VACUUM'ga xalaqit beradi; o'ta holatda transaction ID wraparound xavfi",
-        "U faqat disk joyini egallaydi",
-        "U replikatsiyani to'xtatadi"
+        "Timeout'dan keyin abort qiladi",
+        "Darhol commit qiladi, qaror keyin ma'lum bo'ladi",
+        "Koordinator tiklanguncha (yoki A dan natijani bilib) kutadi; abort qilsa atomicity buziladi",
+        "Tranzaksiyani yangi koordinator bilan qaytadan boshlaydi"
       ],
-      "answer": 1,
-      "why": "Hujjat ogohlantiradi: prepared tranzaksiyani uzoq qoldirish lock va VACUUM muammolariga, o'ta holatda baza o'chishiga olib kelishi mumkin."
+      "answer": 2,
+      "why": "B in-doubt: A commit qilgani uchun qaror COMMIT, lekin B buni koordinator yoki A orqali bilguncha lock'larni ushlab kutadi."
     },
     {
       "q": "Multi-tenant SaaS'da ko'p tranzaksiyalar bitta mijoz ma'lumotiga tegadi. Distributed tranzaksiyalarni kamaytirishning eng yaxshi usuli qaysi?",

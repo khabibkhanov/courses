@@ -25,7 +25,12 @@
     },
     {
       "q": "Foydalanuvchi profilini saqladi, sahifa yangilandi va eski ma'lumot ko'rindi. O'qishlar async replikadan bo'ladi. Qaysi kafolat buzilgan?",
-      "options": ["Monotonic writes", "Read-your-writes", "Linearizability'ning faqat o'zi", "Writes-follow-reads"],
+      "options": [
+        "Monotonic writes",
+        "Read-your-writes",
+        "Linearizability'ning faqat o'zi",
+        "Writes-follow-reads"
+      ],
       "answer": 1,
       "why": "Klient o'z yozuvini keyingi o'qishda ko'rishi kerak. Yechim: yozuvdan keyin primary'dan o'qish yoki LSN tokeni bilan replika yetib kelganini tekshirish."
     },
@@ -42,48 +47,58 @@
     },
     {
       "q": "Ikki region orasida RTT 80 ms, region ichida 2 ms. Har bir yozuv linearizable bo'lishi uchun ikkala regionda tasdiqlanishi kerak. Yozish latency'si taxminan qanday bo'ladi?",
-      "options": ["Taxminan 2 ms", "Kamida taxminan 80 ms", "Taxminan 40 ms", "Taxminan 160 ms bo'lishi shart"],
+      "options": [
+        "Taxminan 2 ms",
+        "Kamida taxminan 80 ms",
+        "Taxminan 40 ms",
+        "Taxminan 160 ms bo'lishi shart"
+      ],
       "answer": 1,
       "why": "Linearizable yozuv tarmoq kechikishiga bog'liq (O(d)): kamida bitta regionlararo round-trip kerak."
     },
     {
       "q": "Partition paytida ham har bir replika lokal javob berib, saqlab qola oladigan eng kuchli model qaysi?",
-      "options": ["Linearizability", "Sequential consistency", "Causal consistency", "Strict serializability"],
+      "options": [
+        "Linearizability",
+        "Sequential consistency",
+        "Causal consistency",
+        "Strict serializability"
+      ],
       "answer": 2,
       "why": "Causal consistency tarmoqni kutmasdan (O(1)) amalga oshiriladi; undan kuchliroq modellar partition'da to'liq mavjud bo'la olmaydi."
     },
     {
-      "q": "Rasm storage'ga yuklandi, keyin navbatga \"resize\" xabari ketdi. Worker xabarni olib, storage'dan eski versiyani o'qidi. Bu qanday muammo?",
+      "q": "Tarix: A: write(x=1) [0,3] muvaffaqiyatli. B: read x [5,6] -> 0 (B boshqa jarayon). Qaysi xulosa to'g'ri?",
       "options": [
-        "Navbatning at-least-once semantikasi",
-        "Kanallararo bog'liqlik: storage linearizable bo'lmagani uchun navbat xabari replikatsiyadan oldin yetib keldi",
-        "Network partition",
-        "Clock skew"
+        "Linearizable ham, sequentially consistent ham",
+        "Linearizable ham emas, sequentially consistent ham emas",
+        "Linearizable emas, lekin sequentially consistent: B ning o'qishini yozuvdan oldinga surish mumkin",
+        "Sequentially consistent emas, lekin linearizable"
       ],
-      "answer": 1,
-      "why": "Ikki kanal (storage va navbat) orasidagi tartib kafolatlanmagan. Yechim: linearizable storage yoki xabarga versiya qo'shib, eskisini o'qisa qayta urinish."
+      "answer": 2,
+      "why": "Yozuv o'qish boshlanishidan oldin tugagan, shuning uchun linearizable emas. Sequential esa faqat jarayon ichidagi tartibni talab qiladi, B va A boshqa jarayonlar."
     },
     {
-      "q": "Sahifani yangilaganda izoh ko'rinadi, yana yangilasa yo'qoladi, keyin yana paydo bo'ladi. Qaysi kafolat yo'q va oddiy yechim nima?",
+      "q": "Raft guruhi: lider Toshkentda, ikkita follower Almaota (RTT 25 ms) va Frankfurt (RTT 80 ms). Klient Toshkentda (RTT 0.5 ms). ReadIndex bilan linearizable o'qish taxminan qancha?",
       "options": [
-        "Monotonic reads; foydalanuvchini bitta replikaga yopishtirish (sticky routing)",
-        "Monotonic writes; yozuvlarni navbatga qo'yish",
-        "Linearizability; consensus qo'shish",
-        "Read-your-writes; cache'ni o'chirish"
+        "0.5 ms",
+        "80.5 ms",
+        "105 ms",
+        "25.5 ms"
       ],
-      "answer": 0,
-      "why": "So'rovlar har xil lag'li replikalarga tushmoqda. Bitta replikaga yopishtirish monotonic reads beradi."
+      "answer": 3,
+      "why": "Lider majority (o'zi + bitta follower) bilan heartbeat bilan liderligini tasdiqlaydi; eng yaqin follower 25 ms. Frankfurt kutilmaydi."
     },
     {
-      "q": "DynamoDB'da GSI orqali strongly consistent o'qish qilmoqchisiz. Nima bo'ladi?",
+      "q": "Cassandra'da RF=3, yozuv va o'qish QUORUM. Ikkala klient bitta qatorda `IF NOT EXISTS` bilan ro'yxatdan o'tmoqchi (username uniqueness). Nima to'g'ri?",
       "options": [
-        "Ishlaydi, ikki barobar RCU sarflaydi",
-        "Qo'llab-quvvatlanmaydi: GSI o'qishlari faqat eventually consistent",
-        "Ishlaydi, lekin faqat global tables'da",
-        "Ishlaydi va narxi bir xil"
+        "Oddiy QUORUM yetarli, w + r > n",
+        "LWT (Paxos, SERIAL) kerak, oddiy QUORUM linearizable emas",
+        "Faqat ALL yozish uniqueness beradi",
+        "Uniqueness mumkin emas, faqat CRDT"
       ],
       "answer": 1,
-      "why": "DynamoDB hujjatiga ko'ra ConsistentRead GSI va Streams uchun qo'llab-quvvatlanmaydi."
+      "why": "QUORUM LWW va qisman yozuvlar tufayli linearizable emas. Cassandra linearizable CAS ni lightweight transactions orqali beradi."
     },
     {
       "q": "Fleet tizimida \"bir mashinaga bir vaqtda faqat bitta faol haydovchi\" qoidasi uchun qaysi yondashuv to'g'ri?",
