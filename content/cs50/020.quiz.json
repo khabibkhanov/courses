@@ -57,59 +57,59 @@
       "why": "C standarti (6.2.6.1) struct'ga yozilganda padding baytlari unspecified qiymat olishini aytadi. Maydonma-maydon solishtirish kerak."
     },
     {
-      "q": "9 saylovchi: 4 tasi \"A, B, C\", 3 tasi \"C, B, A\", 2 tasi \"B, C, A\". Plurality g'olibi, IRV g'olibi va Condorcet g'olibi kim?",
+      "q": "`typedef int votes_t;` yozilgandan keyin `votes_t v;` e'lonida `v` ning tipi nima?",
       "options": [
-        "A, A, A",
-        "A, C, B",
-        "A, B, B",
-        "C, C, B"
-      ],
-      "answer": 1,
-      "why": "Plurality: A 4. IRV: B (2) chiqadi, ovozlari C ga o'tadi, C 5 bilan yutadi. B esa A ni 5-4, C ni 6-3 yutadi - Condorcet g'olibi."
-    },
-    {
-      "q": "IRV raundida qolgan nomzodlarda 4, 3, 1 va 1 ovoz bor, faol byulletenlar 9 ta. Darsdagi qoida bo'yicha nima bo'ladi?",
-      "options": [
-        "4 ovozli nomzod yutadi: u eng ko'p ovoz oldi",
-        "Durang e'lon qilinadi",
-        "Alifbo bo'yicha birinchi 1 ovozli nomzod chiqariladi",
-        "1 ovozli ikkala nomzod birga chiqariladi va keyingi raund boshlanadi"
+        "Yangi tip: `int` bilan mos emas, aralashtirib bo'lmaydi",
+        "Faqat struct ichida ishlatiladigan maxsus tip",
+        "Tip emas, o'zgaruvchi nomi: `votes_t` bitta global o'zgaruvchi",
+        "`int`: typedef faqat mavjud tipga ikkinchi nom beradi"
       ],
       "answer": 3,
-      "why": "4 ovoz 9 ning yarmidan (4.5) ko'p emas. Hamma teng emas, shuning uchun eng kam ovozlilarning hammasi birga chiqariladi."
+      "why": "typedef yangi tip yaratmaydi, synonym (alias) beradi; votes_t va int to'liq mos."
     },
     {
-      "q": "Ranked pairs da duellar kuchi bo'yicha saralangan: A yutadi B (7), B yutadi C (5), C yutadi A (3), A yutadi D (2). Qaysi duel tashlanadi va kim yutadi?",
+      "q": "`typedef struct { char a; char b; } pair;` va `typedef struct { char c; pair p; int n; } outer;` berilgan. `sizeof(outer)` nechaga teng?",
       "options": [
-        "C yutadi A tashlanadi, chunki A dan B orqali C ga yo'l bor; g'olib A",
-        "A yutadi D tashlanadi; g'olib C",
-        "Hech biri tashlanmaydi; g'olib aniqlanmaydi",
-        "A yutadi B tashlanadi, chunki u sikldagi eng kuchli; g'olib B"
+        "8: c 0, p 1-2, 3-bayt padding, n 4-7",
+        "6: 1 + 2 + 4 = 7 dan 6 ga yaxlitlanadi",
+        "7: padding kerak emas",
+        "12: ichki struct o'z o'lchamiga (2) tekislanadi"
       ],
       "answer": 0,
-      "why": "C dan A ga strelka qo'yishdan oldin reaches(A, C) tekshiriladi: A, B, C yo'li bor, sikl yopilardi. Qolgan grafda A ga hech narsa kirmaydi."
+      "why": "pair alignment 1 (o'lchami 2 bo'lsa ham), shuning uchun p 1-baytda. n 4 ga karrali bo'lishi kerak, 3-bayt padding; jami 8."
     },
     {
-      "q": "Lock bosqichida faqat \"teskari strelka allaqachon lock qilinganmi?\" (edge[l][w]) tekshirilsa, qaysi holat o'tkazib yuboriladi?",
+      "q": "`person p = {.name = \"Bekzod\", .born.year = 1985};` (born - `date` struct: day, month, year) dan keyin `p.born.day` nimaga teng?",
       "options": [
-        "Durang juftliklar",
-        "3 va undan ko'p nomzoddan iborat sikllar, masalan C, A, D, C",
-        "Condorcet g'olibi bor holatlar",
-        "Bir xil kuchli duellar"
+        "Aniqlanmagan qiymat",
+        "0: berilmagan maydonlar nolga tenglashadi",
+        "1: sanalar 1 dan boshlanadi",
+        "Kompilyatsiya xatosi: ichki maydonni zanjir bilan ko'rsatib bo'lmaydi"
       ],
       "answer": 1,
-      "why": "Bu tekshiruv faqat 2 tugunli siklni topadi. Uzunroq sikl uchun l dan w ga istalgan uzunlikdagi yo'lni rekursiv qidirish kerak."
+      "why": "Initsializatorda ko'rsatilmagan maydonlar, ichki struct'dagilar ham, nolga tenglashadi. `.born.year` kabi zanjir C99 dan ruxsat etilgan."
     },
     {
-      "q": "Arrow teoremasi nimani tasdiqlaydi?",
+      "q": "`candidate` (wasm32 da 8 bayt) massivi teskari tartibda berilgan, n = 1000. Insertion sort eng yomon holatda nechta bayt ko'chiradi (taxminan)?",
       "options": [
-        "Ranked pairs eng yaxshi saylov usuli ekanini",
-        "Ikki nomzodli saylovda ham adolatli usul yo'qligini",
-        "Kamida uch variant bo'lsa, tartiblangan byulletenlardan jamiyat tartibini tuzadigan hech bir qoida bir vaqtda hamma tabiiy shartlarni (Pareto, IIA, diktator yo'qligi va boshqalar) bajara olmasligini",
-        "Plurality har doim Condorcet g'olibini tanlashini"
+        "8 000 bayt: har elementni bir marta",
+        "1 000 000 bayt",
+        "500 bayt",
+        "4 MB: 1000 · 999 / 2 = 499 500 siljitish, har biri 8 bayt"
+      ],
+      "answer": 3,
+      "why": "499 500 · 8 = 3 996 000 bayt, taxminan 4 MB. x86-64 da struct 16 bayt, ya'ni ikki baravar ko'p."
+    },
+    {
+      "q": "`void sort(candidate field[], int n)` ichida `sizeof(field) / sizeof(field[0])` yozildi (wasm32, `sizeof(candidate)` = 8). Natija?",
+      "options": [
+        "n ga teng, ya'ni elementlar soni",
+        "8: bitta element o'lchami",
+        "0: `field` manzilga aylangan (4 bayt), 4 / 8 butun bo'linmada 0",
+        "Kompilyatsiya xatosi"
       ],
       "answer": 2,
-      "why": "Arrow (1951) ko'rsatdiki, 3 va undan ko'p variantda bu shartlar birga bajarilmaydi. Shuning uchun har bir usul qaysidir shartdan voz kechadi."
+      "why": "Parametr massiv manzilga aylanadi, sizeof 4 bayt beradi. Butun bo'lish 4 / 8 = 0. Uzunlikni alohida parametr bilan uzating."
     }
   ]
 }

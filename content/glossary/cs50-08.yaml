@@ -1,4 +1,4 @@
-# CS50 8-9-dars atamalari.
+# CS50 atamalari, darslar: 8, 9.
 - term: short-circuit evaluation
   aliases: [short-circuit]
   uz: "&& va || operatorlari natija aniq bo'lishi bilan to'xtashi: && da chap operand 0 bo'lsa, || da chap operand nol bo'lmasa, o'ng operand umuman hisoblanmaydi."

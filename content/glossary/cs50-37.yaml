@@ -1,76 +1,141 @@
-# CS50 37-38-darslar atamalari.
+# CS50 atamalari, darslar: 42, 43, 44, 45.
 - term: deklarativ
   aliases: [declarative]
   uz: "Natija qanday bo'lishi kerakligini aytib, uni topish qadamlarini tizimning o'ziga qoldiradigan til yoki uslub. SQL deklarativ, C va Python esa imperativ."
   course: cs50
-  lesson: 37
+  lesson: 42
 - term: aggregat funksiya
   aliases: [aggregate function, aggregat funksiyalar]
   uz: "Ko'p qatordan bitta qiymat hisoblaydigan SQL funksiyasi: COUNT, SUM, AVG, MIN, MAX. COUNT(*) dan boshqalari NULL qiymatlarni tashlab ketadi."
   course: cs50
-  lesson: 37
+  lesson: 43
 - term: uch qiymatli mantiq
   aliases: [three-valued logic]
   uz: "SQL shartlari TRUE, FALSE yoki UNKNOWN qaytaradigan mantiq. NULL bilan taqqoslash UNKNOWN beradi, WHERE esa faqat TRUE qatorlarni o'tkazadi."
   course: cs50
-  lesson: 37
+  lesson: 42
 - term: sahifalash
   aliases: [pagination]
   uz: "Natijani teng bo'laklarga bo'lib qaytarish: p-sahifa uchun LIMIT k OFFSET (p - 1) * k. Katta offsetda tashlab o'tilgan qatorlar ham o'qilgani uchun sekinlashadi."
   course: cs50
-  lesson: 37
+  lesson: 42
 - term: bare column
   aliases: []
   uz: "GROUP BY li so'rovda na guruhlash ustuni, na aggregat ichida bo'lgan ustun. SQLite unga guruhdagi biror qator qiymatini beradi, standart SQL va PostgreSQL esa odatda xato deydi (PostgreSQL guruhlash ustuni primary key bo'lgan holatda ruxsat beradi)."
   course: cs50
-  lesson: 37
+  lesson: 43
+- term: GROUP BY
+  aliases: []
+  uz: "Qatorlarni bir yoki bir nechta ustun yoki ifoda qiymati bo'yicha guruhlarga bo'ladi: har guruh uchun bitta natija qatori chiqadi va aggregatlar guruh ichida hisoblanadi. NULL'lar bitta guruh."
+  course: cs50
+  lesson: 43
+- term: HAVING
+  aliases: []
+  uz: "Guruhlarni aggregat hisoblangandan keyin filtrlaydi. WHERE qatorlarni guruhlashdan oldin tashlaydi va aggregat qabul qilmaydi."
+  course: cs50
+  lesson: 43
+- term: window function
+  aliases: [window funksiya, oyna funksiya]
+  uz: "OVER (PARTITION BY ...) bilan guruh bo'yicha hisoblaydigan funksiya, lekin GROUP BY dan farqli qatorlarni yig'maydi: har kirish qatori o'z joyida qoladi. SQLite'da 3.25.0 dan."
+  course: cs50
+  lesson: 43
+- term: COALESCE
+  aliases: []
+  uz: "Argumentlar ichidan birinchi NULL bo'lmaganini qaytaradi: COALESCE(rating, 0) NULL'ni 0 ga almashtiradi. Hisobni o'zgartirishini unutmang."
+  course: cs50
+  lesson: 42
 - term: primary key
   aliases: [asosiy kalit]
   uz: "Jadvaldagi har bir qatorni ajratib turadigan noyob, NULL bo'lmagan va barqaror ustun yoki ustunlar to'plami."
   course: cs50
-  lesson: 38
+  lesson: 44
 - term: surrogate key
   aliases: []
   uz: "Faqat identifikatsiya uchun qo'shilgan ma'nosiz kalit (odatda id = 1, 2, 3). Natural key esa ma'lumotning o'zidagi noyob qiymat: telefon, ISBN."
   course: cs50
-  lesson: 38
+  lesson: 44
 - term: foreign key
   aliases: [tashqi kalit]
   uz: "Boshqa jadvalning kalitiga ishora qiluvchi ustun. Uning qiymati NULL yoki ota jadvalda mavjud kalit bo'lishi kerak. SQLite'da PRAGMA foreign_keys = ON bilan yoqiladi."
   course: cs50
-  lesson: 38
+  lesson: 44
 - term: referential integrity
   aliases: [bog'lanish yaxlitligi]
   uz: "Bazada mavjud bo'lmagan qatorga ishora qiladigan yetim yozuvlar yo'qligi kafolati. Foreign key cheklovlari bilan ta'minlanadi."
   course: cs50
-  lesson: 38
+  lesson: 44
 - term: bog'lovchi jadval
   aliases: [junction table]
   uz: "Many-to-many bog'lanishni ifodalovchi jadval: har qatori ikki jadval qatorlari juftligi, ikkita foreign key bilan. Bog'lanishning o'z ustunlari ham shu yerda saqlanadi."
   course: cs50
-  lesson: 38
+  lesson: 44
 - term: INNER JOIN
   aliases: []
   uz: "Ikki jadvaldan faqat ON sharti TRUE bo'lgan juft qatorlarni qaytaradigan birlashtirish. Jufti yo'q qatorlar va NULL kalitlar natijaga tushmaydi."
   course: cs50
-  lesson: 38
+  lesson: 44
 - term: LEFT JOIN
   aliases: [LEFT OUTER JOIN]
   uz: "Chap jadvalning barcha qatorlarini saqlaydigan birlashtirish: jufti topilmagan qatorga o'ng jadval ustunlari NULL bilan to'ldiriladi."
   course: cs50
-  lesson: 38
+  lesson: 44
 - term: correlated subquery
   aliases: []
   uz: "Tashqi so'rov ustuniga murojaat qiladigan ichki so'rov. Mantiqan har bir tashqi qator uchun qaytadan hisoblanadi."
   course: cs50
-  lesson: 38
+  lesson: 44
 - term: normalizatsiya
   aliases: [normalization]
   uz: "Jadvallarni takrorlanish va update, insert, delete anomaliyalari yo'qoladigan qilib bo'lish. Asosiy bosqichlari 1NF, 2NF va 3NF."
   course: cs50
-  lesson: 38
+  lesson: 45
 - term: denormalizatsiya
   aliases: [denormalization]
   uz: "O'qishni tezlashtirish uchun ma'lumotni ataylab takrorlash. Nusxalarni izchil saqlash mas'uliyati ilovaga o'tadi."
   course: cs50
-  lesson: 38
+  lesson: 45
+- term: anomaliya
+  aliases: [anomaliyalar, update anomaliyasi, insert anomaliyasi, delete anomaliyasi]
+  uz: "Bir fakt bir necha qatorda takrorlanganda paydo bo'ladigan xato: update (qisman yangilash), insert (faktni boshqasisiz qo'shib bo'lmaydi), delete (bir faktni o'chirsa boshqasi ham yo'qoladi)."
+  course: cs50
+  lesson: 45
+- term: funksional bog'liqlik
+  aliases: [functional dependency, FD]
+  uz: "A -> B yozuvi: A ning qiymati B ning qiymatini bir ma'noda aniqlaydi. Uni biznes qoidadan olinadi, ma'lumot namunasi faqat rad eta oladi."
+  course: cs50
+  lesson: 45
+- term: determinant
+  aliases: [determinantlar]
+  uz: "Funksional bog'liqlikning chap tomoni: boshqa ustun(lar) qiymatini aniqlaydigan ustun yoki ustunlar to'plami."
+  course: cs50
+  lesson: 45
+- term: candidate key
+  aliases: [nomzod kalit]
+  uz: "Jadvalning barcha ustunlarini aniqlaydigan va ixchamlashtirib bo'lmaydigan ustunlar to'plami. Ulardan biri primary key sifatida tanlanadi."
+  course: cs50
+  lesson: 45
+- term: tranzitiv bog'liqlik
+  aliases: [tranzitiv]
+  uz: "Kalit bo'lmagan ustun boshqa kalit bo'lmagan ustun orqali bilvosita kalitga bog'liq (id -> author_id -> author_city). 3NF uni taqiqlaydi."
+  course: cs50
+  lesson: 45
+- term: 1NF
+  aliases: [birinchi normal forma]
+  uz: "Birinchi normal forma: har katakda bitta atomar qiymat, ro'yxat va takrorlanuvchi ustunlar yo'q."
+  course: cs50
+  lesson: 45
+- term: 2NF
+  aliases: [ikkinchi normal forma]
+  uz: "Ikkinchi normal forma: 1NF va kalit bo'lmagan har ustun butun kalitga bog'liq, composite kalitning bir qismiga emas."
+  course: cs50
+  lesson: 45
+- term: 3NF
+  aliases: [uchinchi normal forma]
+  uz: "Uchinchi normal forma: 2NF va kalit bo'lmagan ustunlar orasida tranzitiv bog'liqlik yo'q."
+  course: cs50
+  lesson: 45
+- term: BCNF
+  aliases: [Boyce-Codd normal forma]
+  uz: "Boyce-Codd normal forma: har bir nontrivial funksional bog'liqlikda determinant kalit bo'lishi shart. 3NF dan kuchliroq."
+  course: cs50
+  lesson: 45

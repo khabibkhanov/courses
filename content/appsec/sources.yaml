@@ -1,0 +1,1608 @@
+# AppSec kursida ishlatiladigan manbalar ro'yxati.
+# Barcha URL'lar 2026-11-11 da Kernel cloud brauzeri orqali ochilib tekshirilgan: HTTP 200, sahifa sarlavhasi yoki matni nomga mos.
+# Redirect bo'lgan manbalarda yakuniy manzil yozilgan. "joriy versiya" hujjatlari doimiy yangilanadi: yil - tekshirilgan yil.
+# Darslar `sources` maydonida shu kalitlarga (id) murojaat qiladi. Bob/bo'lim aniqligi dars faylida `note` orqali beriladi.
+
+
+# --- OWASP Top 10 2025, ASVS, API, WSTG, boshqa OWASP loyihalari ---
+t10-risks:
+  title: "What are Application Security Risks? - OWASP Top 10:2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://top10.owasp.org/2025/0x02_2025-What_are_Application_Security_Risks/
+t10-a01:
+  title: "A01:2025 Broken Access Control - OWASP Top 10:2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/
+t10-a02:
+  title: "A02:2025 Security Misconfiguration - OWASP Top 10:2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/
+t10-a03:
+  title: "A03:2025 Software Supply Chain Failures - OWASP Top 10:2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/
+t10-a04:
+  title: "A04:2025 Cryptographic Failures - OWASP Top 10:2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://top10.owasp.org/2025/A04_2025-Cryptographic_Failures/
+t10-a05:
+  title: "A05:2025 Injection - OWASP Top 10:2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://top10.owasp.org/2025/A05_2025-Injection/
+t10-a06:
+  title: "A06:2025 Insecure Design - OWASP Top 10:2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://top10.owasp.org/2025/A06_2025-Insecure_Design/
+t10-a07:
+  title: "A07:2025 Authentication Failures - OWASP Top 10:2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://top10.owasp.org/2025/A07_2025-Authentication_Failures/
+t10-a08:
+  title: "A08:2025 Software or Data Integrity Failures - OWASP Top 10:2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://top10.owasp.org/2025/A08_2025-Software_or_Data_Integrity_Failures/
+t10-a09:
+  title: "A09:2025 Security Logging and Alerting Failures - OWASP Top 10:2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/
+t10-a10:
+  title: "A10:2025 Mishandling of Exceptional Conditions - OWASP Top 10:2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/
+asvs:
+  title: "OWASP Application Security Verification Standard 5.0.0"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: spec
+  url: https://github.com/OWASP/ASVS/tree/v5.0.0
+api-top10:
+  title: "OWASP Top 10 API Security Risks - 2023"
+  author: "OWASP Foundation"
+  year: 2023
+  kind: web
+  url: https://api-security.owasp.org/editions/2023/en/0x11-t10/
+wstg:
+  title: "Web Security Testing Guide"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://owasp.org/projects/web-security-testing-guide
+samm:
+  title: "OWASP SAMM (Software Assurance Maturity Model)"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://owaspsamm.org/
+llm01:
+  title: "LLM01:2025 Prompt Injection - OWASP Top 10 for LLM Applications 2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+juice-shop:
+  title: "OWASP Juice Shop"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://owasp.org/projects/juice-shop
+
+# --- OWASP Cheat Sheet Series ---
+cs-sqli:
+  title: "SQL Injection Prevention Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+cs-xss:
+  title: "Cross Site Scripting Prevention Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+cs-csrf:
+  title: "Cross-Site Request Forgery Prevention Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+cs-password:
+  title: "Password Storage Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+cs-session:
+  title: "Session Management Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+cs-authn:
+  title: "Authentication Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+cs-authz:
+  title: "Authorization Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+cs-ssrf:
+  title: "Server Side Request Forgery Prevention Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
+cs-upload:
+  title: "File Upload Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+cs-logging:
+  title: "Logging Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+cs-secrets:
+  title: "Secrets Management Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+cs-input:
+  title: "Input Validation Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
+cs-threat-model:
+  title: "Threat Modeling Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+cs-csp:
+  title: "Content Security Policy Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
+cs-oauth2:
+  title: "OAuth2 Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html
+cs-nodejs:
+  title: "Node.js Security Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html
+
+# --- CWE, CVSS, EPSS, KEV ---
+cwe-top25:
+  title: "2025 CWE Top 25 Most Dangerous Software Weaknesses"
+  author: "MITRE"
+  year: 2025
+  kind: web
+  url: https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html
+cwe-about:
+  title: "About CWE (Common Weakness Enumeration)"
+  author: "MITRE"
+  year: 2026
+  kind: web
+  url: https://cwe.mitre.org/about/index.html
+cvss4:
+  title: "CVSS v4.0 Specification Document"
+  author: "FIRST"
+  year: 2023
+  kind: spec
+  url: https://www.first.org/cvss/v4.0/specification-document
+epss:
+  title: "Exploit Prediction Scoring System (EPSS)"
+  author: "FIRST"
+  year: 2026
+  kind: web
+  url: https://www.first.org/epss/
+kev:
+  title: "Known Exploited Vulnerabilities Catalog"
+  author: "CISA"
+  year: 2026
+  kind: web
+  url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+
+# --- NIST ---
+nist-63-4:
+  title: "NIST SP 800-63-4, Digital Identity Guidelines"
+  author: "NIST"
+  year: 2025
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+nist-ssdf:
+  title: "NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1"
+  author: "NIST"
+  year: 2022
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/218/final
+nist-61r3:
+  title: "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management"
+  author: "NIST"
+  year: 2025
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+nist-30:
+  title: "NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments"
+  author: "NIST"
+  year: 2012
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+fips199:
+  title: "FIPS 199, Standards for Security Categorization of Federal Information and Information Systems"
+  author: "NIST"
+  year: 2004
+  kind: spec
+  url: https://csrc.nist.gov/pubs/fips/199/final
+fips203:
+  title: "FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard"
+  author: "NIST"
+  year: 2024
+  kind: spec
+  url: https://csrc.nist.gov/pubs/fips/203/final
+fips204:
+  title: "FIPS 204, Module-Lattice-Based Digital Signature Standard"
+  author: "NIST"
+  year: 2024
+  kind: spec
+  url: https://csrc.nist.gov/pubs/fips/204/final
+
+# --- IETF RFC ---
+rfc9110:
+  title: "RFC 9110: HTTP Semantics"
+  author: "IETF"
+  year: 2022
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc9110
+rfc9112:
+  title: "RFC 9112: HTTP/1.1"
+  author: "IETF"
+  year: 2022
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc9112
+rfc6265:
+  title: "RFC 6265: HTTP State Management Mechanism"
+  author: "IETF"
+  year: 2011
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc6265
+rfc6265bis:
+  title: "Cookies: HTTP State Management Mechanism (draft-ietf-httpbis-rfc6265bis-22)"
+  author: "IETF"
+  year: 2025
+  kind: spec
+  url: https://datatracker.ietf.org/doc/draft-ietf-httpbis-rfc6265bis/
+rfc6797:
+  title: "RFC 6797: HTTP Strict Transport Security (HSTS)"
+  author: "IETF"
+  year: 2012
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc6797
+rfc8446:
+  title: "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3"
+  author: "IETF"
+  year: 2018
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc8446
+rfc6749:
+  title: "RFC 6749: The OAuth 2.0 Authorization Framework"
+  author: "IETF"
+  year: 2012
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc6749
+rfc7636:
+  title: "RFC 7636: Proof Key for Code Exchange by OAuth Public Clients"
+  author: "IETF"
+  year: 2015
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc7636
+rfc9700:
+  title: "RFC 9700: Best Current Practice for OAuth 2.0 Security"
+  author: "IETF"
+  year: 2025
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc9700
+rfc7519:
+  title: "RFC 7519: JSON Web Token (JWT)"
+  author: "IETF"
+  year: 2015
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc7519
+rfc8725:
+  title: "RFC 8725: JSON Web Token Best Current Practices"
+  author: "IETF"
+  year: 2020
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc8725
+rfc6238:
+  title: "RFC 6238: TOTP: Time-Based One-Time Password Algorithm"
+  author: "IETF"
+  year: 2011
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc6238
+rfc5280:
+  title: "RFC 5280: Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile"
+  author: "IETF"
+  year: 2008
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc5280
+rfc9106:
+  title: "RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications"
+  author: "IETF"
+  year: 2021
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc9106
+
+# --- W3C, WHATWG, OpenID ---
+webauthn:
+  title: "Web Authentication: An API for accessing Public Key Credentials Level 3"
+  author: "W3C"
+  year: 2026
+  kind: spec
+  url: https://www.w3.org/TR/webauthn-3/
+csp3:
+  title: "Content Security Policy Level 3"
+  author: "W3C"
+  year: 2026
+  kind: spec
+  url: https://www.w3.org/TR/CSP3/
+trusted-types:
+  title: "Trusted Types"
+  author: "W3C"
+  year: 2026
+  kind: spec
+  url: https://www.w3.org/TR/trusted-types/
+sri:
+  title: "Subresource Integrity"
+  author: "W3C"
+  year: 2026
+  kind: spec
+  url: https://www.w3.org/TR/sri-2/
+fetch-metadata:
+  title: "Fetch Metadata Request Headers"
+  author: "W3C"
+  year: 2026
+  kind: spec
+  url: https://www.w3.org/TR/fetch-metadata/
+whatwg-fetch:
+  title: "Fetch Standard"
+  author: "WHATWG"
+  year: 2026
+  kind: spec
+  url: https://fetch.spec.whatwg.org/
+whatwg-html:
+  title: "HTML Standard"
+  author: "WHATWG"
+  year: 2026
+  kind: spec
+  url: https://html.spec.whatwg.org/multipage/browsers.html#origin
+oidc-core:
+  title: "OpenID Connect Core 1.0 incorporating errata set 2"
+  author: "OpenID Foundation"
+  year: 2023
+  kind: spec
+  url: https://openid.net/specs/openid-connect-core-1_0.html
+
+# --- MDN ---
+mdn-sop:
+  title: "Same-origin policy - Security | MDN"
+  author: "Mozilla"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy
+mdn-cors:
+  title: "Cross-Origin Resource Sharing (CORS) - HTTP | MDN"
+  author: "Mozilla"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
+mdn-cookies:
+  title: "Using HTTP cookies - HTTP | MDN"
+  author: "Mozilla"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
+mdn-csp:
+  title: "Content Security Policy (CSP) - HTTP | MDN"
+  author: "Mozilla"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
+
+# --- Platforma va framework hujjatlari ---
+node-security:
+  title: "Security Best Practices | Node.js Learn"
+  author: "OpenJS Foundation"
+  year: 2026
+  kind: docs
+  url: https://nodejs.org/learn/getting-started/security-best-practices
+nextjs-csp:
+  title: "How to set a Content Security Policy (CSP) for your Next.js application"
+  author: "Vercel"
+  year: 2026
+  kind: docs
+  url: https://nextjs.org/docs/app/guides/content-security-policy
+nextjs-data-security:
+  title: "How to think about data security in Next.js"
+  author: "Vercel"
+  year: 2026
+  kind: docs
+  url: https://nextjs.org/docs/app/guides/data-security
+nestjs-guards:
+  title: "Guards | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/guards
+nestjs-helmet:
+  title: "Security headers (Helmet) | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/security/helmet
+nestjs-rate-limit:
+  title: "Rate Limiting | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/security/rate-limiting
+prisma-raw:
+  title: "Raw queries | Prisma ORM Documentation"
+  author: "Prisma"
+  year: 2026
+  kind: docs
+  url: https://www.prisma.io/docs/orm/v7/prisma-client/using-raw-sql/raw-queries
+kysely-raw:
+  title: "Raw SQL | Kysely"
+  author: "Kysely"
+  year: 2026
+  kind: docs
+  url: https://kysely.dev/docs/recipes/raw-sql
+pg-rls:
+  title: "PostgreSQL Documentation: 5.9. Row Security Policies"
+  author: "PostgreSQL Global Development Group"
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/ddl-rowsecurity.html
+pg-auth:
+  title: "PostgreSQL Documentation: Chapter 20. Client Authentication"
+  author: "PostgreSQL Global Development Group"
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/client-authentication.html
+redis-security:
+  title: "Redis security"
+  author: "Redis"
+  year: 2026
+  kind: docs
+  url: https://redis.io/docs/latest/operate/oss_and_stack/management/security/
+npm-provenance:
+  title: "Generating provenance statements | npm Docs"
+  author: "npm"
+  year: 2026
+  kind: docs
+  url: https://docs.npmjs.com/generating-provenance-statements/
+slsa:
+  title: "SLSA specification v1.1"
+  author: "OpenSSF"
+  year: 2026
+  kind: spec
+  url: https://slsa.dev/spec/v1.1/
+gh-actions-security:
+  title: "Secure use reference - GitHub Actions"
+  author: "GitHub"
+  year: 2026
+  kind: docs
+  url: https://docs.github.com/en/actions/reference/security/secure-use
+docker-security:
+  title: "Docker Engine security"
+  author: "Docker"
+  year: 2026
+  kind: docs
+  url: https://docs.docker.com/engine/security/
+k8s-pss:
+  title: "Pod Security Standards"
+  author: "Kubernetes"
+  year: 2026
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+ms-stride:
+  title: "Threats - Microsoft Threat Modeling Tool"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
+saltzer:
+  title: "Saltzer and Schroeder, The Protection of Information in Computer Systems"
+  author: "University of Virginia, CS551"
+  year: 1975
+  kind: paper
+  url: https://www.cs.virginia.edu/~evans/cs551/saltzer/
+
+# --- Qonunchilik va compliance ---
+lex-cyber:
+  title: "O'RQ-764-son 15.04.2022. Kiberxavfsizlik to'g'risida (O'zbekiston Respublikasining Qonuni)"
+  author: "O'zbekiston Respublikasi"
+  year: 2022
+  kind: spec
+  url: https://lex.uz/docs/-5960604
+lex-pdp:
+  title: "O'RQ-547-son 02.07.2019. Shaxsga doir ma'lumotlar to'g'risida (O'zbekiston Respublikasining Qonuni)"
+  author: "O'zbekiston Respublikasi"
+  year: 2019
+  kind: spec
+  url: https://lex.uz/uz/docs/-4396419
+pci-dss:
+  title: "PCI DSS (PCI Security Standards Council)"
+  author: "PCI Security Standards Council"
+  year: 2026
+  kind: web
+  url: https://www.pcisecuritystandards.org/standards/pci-dss/
+iso-27001:
+  title: "ISO/IEC 27001:2022 - Information security management systems"
+  author: "ISO/IEC"
+  year: 2022
+  kind: spec
+  url: https://www.iso.org/standard/82875.html
+aicpa-soc:
+  title: "System and Organization Controls: SOC Suite of Services"
+  author: "AICPA"
+  year: 2026
+  kind: web
+  url: https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services
+
+# --- Case study'lar uchun birlamchi manbalar ---
+log4j-apache:
+  title: "Security :: Apache Logging Services (CVE-2021-44228)"
+  author: "Apache Software Foundation"
+  year: 2026
+  kind: web
+  url: https://logging.apache.org/security.html
+cisa-log4shell:
+  title: "Mitigating Log4Shell and Other Log4j-Related Vulnerabilities (AA21-356A)"
+  author: "CISA"
+  year: 2021
+  kind: web
+  url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-356a
+occ-capital-one:
+  title: "OCC Assesses $80 Million Civil Money Penalty Against Capital One"
+  author: "OCC"
+  year: 2020
+  kind: web
+  url: https://www.occ.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html
+occ-capital-one-order:
+  title: "Consent Order for the Assessment of a Civil Money Penalty - Capital One (OCC, 2020)"
+  author: "OCC"
+  year: 2020
+  kind: web
+  url: https://www.occ.gov/static/enforcement-actions/ea2020-036.pdf
+xz-openwall:
+  title: "backdoor in upstream xz/liblzma leading to ssh server compromise (oss-security)"
+  author: "Andres Freund"
+  year: 2024
+  kind: article
+  url: https://www.openwall.com/lists/oss-security/2024/03/29/4
+cisa-npm-2025:
+  title: "Widespread Supply Chain Compromise Impacting npm Ecosystem"
+  author: "CISA"
+  year: 2025
+  kind: web
+  url: https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem
+cs-crypto-storage:
+  title: "Cryptographic Storage Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
+cs-key-mgmt:
+  title: "Key Management Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html
+cs-pqc:
+  title: "Post-Quantum Cryptography Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Post_Quantum_Cryptography_Cheat_Sheet.html
+opa-docs:
+  title: "Open Policy Agent (OPA) documentation: Introduction"
+  author: "Open Policy Agent project (CNCF)"
+  year: 2026
+  kind: docs
+  url: https://www.openpolicyagent.org/docs
+pg-set:
+  title: "PostgreSQL Documentation: SET"
+  author: "PostgreSQL Global Development Group"
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/sql-set.html
+cs-graphql:
+  title: "GraphQL Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html
+cs-websocket:
+  title: "WebSocket Security Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html
+cs-error-handling:
+  title: "Error Handling Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+cs-llm-injection:
+  title: "LLM Prompt Injection Prevention Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html
+llm-top10:
+  title: "OWASP Top 10 for LLM Applications 2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://genai.owasp.org/llm-top-10/
+cs-multi-tenant:
+  title: "Multi-Tenant Application Security Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html
+nestjs-webhooks:
+  title: "Webhooks | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: web
+  url: https://docs.nestjs.com/http/webhooks
+cs-forgot-password:
+  title: "Forgot Password Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
+cs-attack-surface:
+  title: "Attack Surface Analysis Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html
+cs-secure-design:
+  title: "Secure Product Design Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html
+
+# --- Modul 9 (supply chain va DevSecOps) uchun qo'shimcha manbalar; URL'lar lokal korpusdagi fayl yo'llariga mos (2026-11-11) ---
+cs-npm:
+  title: "NPM Security Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html
+cs-cicd:
+  title: "CI/CD Security Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html
+cs-docker:
+  title: "Docker Security Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html
+cs-k8s:
+  title: "Kubernetes Security Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html
+cs-sbom:
+  title: "Dependency Graph SBOM Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Dependency_Graph_SBOM_Cheat_Sheet.html
+cs-vulndeps:
+  title: "Vulnerable Dependency Management Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+cs-cloudarch:
+  title: "Secure Cloud Architecture Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.html
+cs-db:
+  title: "Database Security Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html
+npm-ci:
+  title: "npm-ci | npm Docs"
+  author: "npm"
+  year: 2026
+  kind: docs
+  url: https://docs.npmjs.com/cli/v11/commands/npm-ci
+npm-scripts:
+  title: "scripts | npm Docs"
+  author: "npm"
+  year: 2026
+  kind: docs
+  url: https://docs.npmjs.com/cli/v11/using-npm/scripts
+k8s-psa:
+  title: "Pod Security Admission"
+  author: "Kubernetes"
+  year: 2026
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+k8s-secrets-practices:
+  title: "Good practices for Kubernetes Secrets"
+  author: "Kubernetes"
+  year: 2026
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/security/secrets-good-practices/
+docker-build-practices:
+  title: "Building best practices | Docker Docs"
+  author: "Docker"
+  year: 2026
+  kind: docs
+  url: https://docs.docker.com/build/building/best-practices/
+docker-build-secrets:
+  title: "Build secrets | Docker Docs"
+  author: "Docker"
+  year: 2026
+  kind: docs
+  url: https://docs.docker.com/build/building/secrets/
+cs-clickjacking:
+  title: "Clickjacking Defense Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html
+cs-redirect:
+  title: "Unvalidated Redirects and Forwards Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html
+cs-html5:
+  title: "HTML5 Security Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html
+cs-thirdparty-js:
+  title: "Third Party JavaScript Management Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.html
+mdn-sri:
+  title: "Subresource Integrity - Security | MDN"
+  author: "Mozilla"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity
+cs-authz-patterns:
+  title: "Authorization Patterns Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Patterns_Cheat_Sheet.html
+cs-authz-data:
+  title: "Authorization Policy and Data Distribution Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Policy_And_Data_Distribution_Cheat_Sheet.html
+cs-authz-decisions:
+  title: "Authorization Decisions and Output Handling Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Decisions_And_Output_Handling_Cheat_Sheet.html
+cs-business-logic:
+  title: "Business Logic Security Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Business_Logic_Security_Cheat_Sheet.html
+nextjs-authentication:
+  title: "Guides: Authentication | Next.js"
+  author: "Vercel"
+  year: 2026
+  kind: docs
+  url: https://nextjs.org/docs/app/guides/authentication
+cs-nodedocker:
+  title: "NodeJS Docker Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/NodeJS_Docker_Cheat_Sheet.html
+cs-vuln-disclosure:
+  title: "Vulnerability Disclosure Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html
+pg-mvcc:
+  title: "PostgreSQL Documentation: Transaction Isolation"
+  author: "PostgreSQL Global Development Group"
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/transaction-iso.html
+nestjs-logger:
+  title: "Logger | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: web
+  url: https://docs.nestjs.com/application/logger
+k8s-rbac-practices:
+  title: "Role Based Access Control Good Practices"
+  author: "Kubernetes"
+  year: 2026
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+t10-program:
+  title: "Establishing a Modern Application Security Program - OWASP Top 10:2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://top10.owasp.org/2025/0x03_2025-Establishing_a_Modern_Application_Security_Program/
+cs-idor:
+  title: "Insecure Direct Object Reference Prevention Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html
+cs-mass-assignment:
+  title: "Mass Assignment Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html
+
+cs-credential-stuffing:
+  title: "Credential Stuffing Prevention Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html
+
+cs-mfa:
+  title: "Multifactor Authentication Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
+nestjs-cookies:
+  title: "Cookies | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/http/cookies
+prisma-undefined:
+  title: "Null and undefined | Prisma ORM Documentation"
+  author: "Prisma"
+  year: 2026
+  kind: docs
+  url: https://www.prisma.io/docs/orm/v7/prisma-client/special-fields-and-types/null-and-undefined
+nestjs-validation:
+  title: "Validation | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/application/validation
+nestjs-cors:
+  title: "CORS | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/security/cors
+prisma-ext-query:
+  title: "Query extensions | Prisma ORM Documentation"
+  author: "Prisma"
+  year: 2026
+  kind: docs
+  url: https://www.prisma.io/docs/orm/v7/prisma-client/client-extensions/query
+pg-libpq-ssl:
+  title: "PostgreSQL Documentation: 32.19. SSL Support (libpq)"
+  author: "PostgreSQL Global Development Group"
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/libpq-ssl.html
+redis-tls:
+  title: "TLS | Redis Docs"
+  author: "Redis"
+  year: 2026
+  kind: docs
+  url: https://redis.io/docs/latest/operate/oss_and_stack/management/security/encryption/
+cs-code-review:
+  title: "Secure Code Review Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html
+cs-privacy:
+  title: "User Privacy Protection Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/User_Privacy_Protection_Cheat_Sheet.html
+lex-pdp-1125:
+  title: "O'RQ-1125-son 26.03.2026. Shaxsga doir ma'lumotlar to'g'risida qonunga o'zgartirish va qo'shimchalar kiritish haqida (O'zbekiston Respublikasining Qonuni)"
+  author: "O'zbekiston Respublikasi"
+  year: 2026
+  kind: spec
+  url: https://lex.uz/uz/docs/-8099215
+cs-ssti:
+  title: "Server Side Template Injection Prevention Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Template_Injection_Prevention_Cheat_Sheet.html
+cs-deser:
+  title: "Deserialization Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html
+cs-proto:
+  title: "Prototype Pollution Prevention Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Prototype_Pollution_Prevention_Cheat_Sheet.html
+pg-create-policy:
+  title: "PostgreSQL Documentation: CREATE POLICY"
+  author: "PostgreSQL Global Development Group"
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/sql-createpolicy.html
+pg-create-view:
+  title: "PostgreSQL Documentation: CREATE VIEW"
+  author: "PostgreSQL Global Development Group"
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/sql-createview.html
+mdn-fetch-metadata:
+  title: "Fetch metadata request headers | MDN"
+  author: "MDN contributors"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Fetch_metadata
+mdn-corp:
+  title: "Cross-Origin Resource Policy (CORP) implementation | MDN"
+  author: "MDN contributors"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/CORP
+mdn-hsts:
+  title: "Strict-Transport-Security header | MDN"
+  author: "MDN contributors"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
+mdn-nosniff:
+  title: "X-Content-Type-Options header | MDN"
+  author: "MDN contributors"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options
+mdn-referrer-policy:
+  title: "Referrer-Policy header | MDN"
+  author: "MDN contributors"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
+mdn-permissions-policy:
+  title: "Permissions-Policy header | MDN"
+  author: "MDN contributors"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy
+nestjs-graphql-other:
+  title: "Other features (GraphQL) | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/graphql/other-features
+nestjs-graphql-complexity:
+  title: "Complexity (GraphQL) | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/graphql/complexity
+nestjs-graphql-quickstart:
+  title: "Quick start (GraphQL) | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/graphql/quick-start
+nestjs-file-upload:
+  title: "File upload | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/http/file-upload
+nestjs-raw-body:
+  title: "Raw body | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/faq/raw-body
+node-crypto:
+  title: "Crypto | Node.js API documentation"
+  author: "Node.js"
+  year: 2026
+  kind: docs
+  url: https://nodejs.org/api/crypto.html
+cs-micro-frontend:
+  title: "Micro-Frontend Security Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Micro_Frontend_Security_Cheat_Sheet.html
+cs-authz-regression:
+  title: "Authorization Regression Testing Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Regression_Testing_Cheat_Sheet.html
+cs-authz-testing:
+  title: "Authorization Testing Automation Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.html
+
+cs-jwt:
+  title: "JSON Web Token Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html
+mdn-window-postmessage:
+  title: "Window: postMessage() method - Web APIs | MDN"
+  author: "Mozilla"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage
+mdn-csp-sandbox:
+  title: "Content-Security-Policy: sandbox directive - HTTP | MDN"
+  author: "Mozilla"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/sandbox
+mdn-input-validation:
+  title: "Input validation - Security | MDN"
+  author: "Mozilla"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Input_validation
+pg-pgcrypto:
+  title: "PostgreSQL Documentation: F.26. pgcrypto - cryptographic functions"
+  author: "PostgreSQL Global Development Group"
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/pgcrypto.html
+pg-logging:
+  title: "PostgreSQL Documentation: 19.8. Error Reporting and Logging"
+  author: "PostgreSQL Global Development Group"
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/runtime-config-logging.html
+cs-tls:
+  title: "Transport Layer Security Cheat Sheet - OWASP Cheat Sheet Series"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html
+mdn-mixed-content:
+  title: "Mixed content | MDN"
+  author: "MDN contributors"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content
+node-tls:
+  title: "TLS (SSL) | Node.js API documentation"
+  author: "OpenJS Foundation"
+  year: 2026
+  kind: docs
+  url: https://nodejs.org/api/tls.html
+node-cli:
+  title: "Command-line API | Node.js API documentation"
+  author: "OpenJS Foundation"
+  year: 2026
+  kind: docs
+  url: https://nodejs.org/api/cli.html
+nestjs-gateways:
+  title: "Gateways | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/websockets/gateways
+nestjs-ws-guards:
+  title: "Guards (WebSockets) | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/websockets/guards
+nestjs-ws-filters:
+  title: "Exception filters (WebSockets) | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/websockets/exception-filters
+nestjs-authorization:
+  title: "Authorization | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/security/authorization
+nestjs-exception-filters:
+  title: "Exception filters | NestJS"
+  author: "NestJS"
+  year: 2026
+  kind: docs
+  url: https://docs.nestjs.com/exception-filters
+prisma-error-reference:
+  title: "Error message reference | Prisma ORM Documentation"
+  author: "Prisma"
+  year: 2026
+  kind: docs
+  url: https://www.prisma.io/docs/orm/v7/reference/error-reference
+pci-dss-v401:
+  title: "Just Published: PCI DSS v4.0.1"
+  author: "PCI Security Standards Council"
+  year: 2024
+  kind: web
+  url: https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1
+pci-future-dated:
+  title: "Now is the Time for Organizations to Adopt the Future-Dated Requirements of PCI DSS v4.x"
+  author: "PCI Security Standards Council"
+  year: 2025
+  kind: web
+  url: https://blog.pcisecuritystandards.org/now-is-the-time-for-organizations-to-adopt-the-future-dated-requirements-of-pci-dss-v4-x
+iso-27001-overview:
+  title: "ISO/IEC 27001 - Information security management systems (ISO overview page)"
+  author: "ISO"
+  year: 2026
+  kind: web
+  url: https://www.iso.org/isoiec-27001-information-security.html
+aicpa-soc2-ed:
+  title: "AICPA Proposes Update of SOC 2 Trust Services Criteria to Enhance the Relevance, Usability and Value of CPAs' Reports"
+  author: "AICPA"
+  year: 2026
+  kind: web
+  url: https://www.aicpa-cima.com/news/article/aicpa-proposes-update-of-soc-2-r-trust-services-criteria-to-enhance-the-relevance-usability-and-value-of-cpas-reports
+mdn-http-caching:
+  title: "HTTP caching | MDN"
+  author: "Mozilla"
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
+cs-logging-vocab:
+  title: "Logging Vocabulary Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html
+pg-grant:
+  title: "GRANT | PostgreSQL Documentation"
+  author: "PostgreSQL"
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/sql-grant.html
+pg-privileges:
+  title: "Privileges | PostgreSQL Documentation"
+  author: "PostgreSQL"
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/ddl-priv.html
+pg-explicit-locking:
+  title: "PostgreSQL Documentation: Explicit Locking"
+  author: "PostgreSQL Global Development Group"
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/explicit-locking.html
+pg-serialization-failure:
+  title: "PostgreSQL Documentation: Serialization Failure Handling"
+  author: "PostgreSQL Global Development Group"
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/mvcc-serialization-failure-handling.html
+kysely-src:
+  title: "Kysely: InsertResult and UpdateResult sources (v0.29.8)"
+  author: "Kysely contributors"
+  year: 2026
+  kind: docs
+  url: https://github.com/kysely-org/kysely/blob/master/src/query-builder/insert-result.ts
+class-validator:
+  title: "class-validator (typestack): README and decorator sources"
+  author: "typestack"
+  year: 2026
+  kind: web
+  url: https://github.com/typestack/class-validator
+rfc10017:
+  title: "OAuth 2.0 for Browser-Based Applications (RFC 10017, BCP 212)"
+  author: "A. Parecki, P. De Ryck, D. Waite"
+  year: 2026
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc10017.html
+rfc9846:
+  title: "RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3"
+  author: "E. Rescorla (IETF)"
+  year: 2026
+  kind: spec
+  url: https://www.rfc-editor.org/info/rfc9846
+lex-criminal-code:
+  title: "O'zbekiston Respublikasining Jinoyat kodeksi"
+  author: "O'zbekiston Respublikasi"
+  year: 1994
+  kind: spec
+  url: https://lex.uz/docs/-111453
+lex-admin-code:
+  title: "O'zbekiston Respublikasining Ma'muriy javobgarlik to'g'risidagi kodeksi"
+  author: "O'zbekiston Respublikasi"
+  year: 1994
+  kind: spec
+  url: https://lex.uz/docs/-97664
+nist-800-38d:
+  title: "NIST SP 800-38D, Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC"
+  author: "Morris Dworkin (NIST)"
+  year: 2007
+  kind: spec
+  url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf
+v8-regexp:
+  title: "An additional non-backtracking RegExp engine - V8 blog"
+  author: "V8 team"
+  year: 2021
+  kind: web
+  url: https://v8.dev/blog/non-backtracking-regexp
+re2:
+  title: "RE2: a regular expression library"
+  author: "Google"
+  year: 2026
+  kind: web
+  url: https://github.com/google/re2
+python-re:
+  title: "re - Regular expression operations - Python documentation"
+  author: "Python Software Foundation"
+  year: 2026
+  kind: web
+  url: https://docs.python.org/3/library/re.html
+rfc9525:
+  title: "RFC 9525: Service Identity in TLS"
+  author: "P. Saint-Andre, R. Salz (IETF)"
+  year: 2023
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9525.txt
+rfc9562:
+  title: "RFC 9562: Universally Unique IDentifiers (UUIDs)"
+  author: "K. Davis, B. Peabody, P. Leach (IETF)"
+  year: 2024
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9562.txt
+redis-getdel:
+  title: "GETDEL | Redis Docs"
+  author: "Redis"
+  year: 2026
+  kind: docs
+  url: https://redis.io/docs/latest/commands/getdel/
+whatwg-url:
+  title: "URL Standard"
+  author: "WHATWG"
+  year: 2026
+  kind: spec
+  url: https://url.spec.whatwg.org/
+rfc9794:
+  title: "RFC 9794: Terminology for Post-Quantum Traditional Hybrid Schemes"
+  author: "F. Driscoll, M. Parsons, B. Hale (IETF)"
+  year: 2025
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9794.txt
+rfc6585:
+  title: "RFC 6585: Additional HTTP Status Codes"
+  author: "M. Nottingham, R. Fielding (IETF)"
+  year: 2012
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6585.txt
+multer-readme:
+  title: "Multer: README (expressjs/multer)"
+  author: "Express.js project"
+  year: 2026
+  kind: docs
+  url: https://github.com/expressjs/multer
+mdn-iframe:
+  title: "<iframe>: The Inline Frame element - MDN"
+  author: "Mozilla"
+  year: 2026
+  kind: web
+  url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe
+rfc6455:
+  title: "RFC 6455: The WebSocket Protocol"
+  author: "I. Fette, A. Melnikov (IETF)"
+  year: 2011
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6455.txt
+rfc9457:
+  title: "RFC 9457: Problem Details for HTTP APIs"
+  author: "M. Nottingham, E. Wilde, S. Dalal (IETF)"
+  year: 2023
+  kind: spec
+  url: https://www.rfc-editor.org/info/rfc9457
+pnpm-install:
+  title: "pnpm install | pnpm docs"
+  author: "pnpm"
+  year: 2026
+  kind: docs
+  url: https://pnpm.io/cli/install
+yarn-install:
+  title: "yarn install | Yarn documentation"
+  author: "Yarn"
+  year: 2026
+  kind: docs
+  url: https://yarnpkg.com/cli/install
+npm-trusted-publishers:
+  title: "Trusted publishing for npm packages | npm Docs"
+  author: "npm (GitHub)"
+  year: 2026
+  kind: docs
+  url: https://docs.npmjs.com/trusted-publishers
+fastify-server:
+  title: "Fastify Reference: Server (factory options: bodyLimit, trustProxy)"
+  author: "Fastify"
+  year: 2026
+  kind: web
+  url: https://fastify.dev/docs/latest/Reference/Server/
+fastify-helmet:
+  title: "@fastify/helmet README (enableCSPNonces, reply.cspNonce)"
+  author: "Fastify"
+  year: 2026
+  kind: web
+  url: https://github.com/fastify/fastify-helmet
+fastify-cookie:
+  title: "@fastify/cookie README (maxAge in seconds)"
+  author: "Fastify"
+  year: 2026
+  kind: web
+  url: https://github.com/fastify/fastify-cookie
+fastify-cors:
+  title: "@fastify/cors README (origin, methods, maxAge options)"
+  author: "Fastify"
+  year: 2026
+  kind: web
+  url: https://github.com/fastify/fastify-cors
+zod-api:
+  title: "Zod: Defining schemas (z.strictObject, string validators)"
+  author: "Colin McDonnell"
+  year: 2026
+  kind: web
+  url: https://zod.dev/api
+express-res:
+  title: "Express 5.x API: res.cookie (maxAge in milliseconds)"
+  author: "Express"
+  year: 2026
+  kind: web
+  url: https://expressjs.com/en/5x/api/response
+rfc8996:
+  title: "RFC 8996: Deprecating TLS 1.0 and TLS 1.1"
+  author: "IETF"
+  year: 2021
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc8996
+slsa-v1-2:
+  title: "SLSA specification v1.2"
+  author: "OpenSSF (SLSA community)"
+  year: 2025
+  kind: spec
+  url: https://slsa.dev/spec/v1.2/
+mozilla-tls:
+  title: "Server Side TLS (Mozilla guidelines, configuration JSON v5.0; moved to TLSRef)"
+  author: "Mozilla"
+  year: 2026
+  kind: web
+  url: https://github.com/mozilla/server-side-tls
+rfc4226:
+  title: "RFC 4226: HOTP: An HMAC-Based One-Time Password Algorithm"
+  author: "IETF"
+  year: 2005
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4226
+k8s-pod-api:
+  title: "Pod v1 API reference (PodSecurityContext, SecurityContext) | Kubernetes"
+  author: "Kubernetes"
+  year: 2026
+  kind: docs
+  url: https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/
+kubelet-kuberuntime-container:
+  title: "kubernetes/kubernetes: pkg/kubelet/kuberuntime/kuberuntime_container.go"
+  author: "Kubernetes project"
+  year: 2026
+  kind: web
+  url: https://raw.githubusercontent.com/kubernetes/kubernetes/master/pkg/kubelet/kuberuntime/kuberuntime_container.go
+aws-imdsv2:
+  title: "Use IMDSv2 | Amazon EC2 User Guide"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html
+express-app:
+  title: "Express 4.x va 5.x API: app.set 'query parser' (extended default 4.x, simple default 5.x)"
+  author: "Express"
+  year: 2026
+  kind: web
+  url: https://expressjs.com/en/5x/api/application
+fastify-validation:
+  title: "Validation and Serialization | Fastify"
+  author: "Fastify"
+  year: 2026
+  kind: docs
+  url: https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/
+rfc2104:
+  title: "RFC 2104: HMAC: Keyed-Hashing for Message Authentication"
+  author: "H. Krawczyk, M. Bellare, R. Canetti"
+  year: 1997
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc2104
+bck-1996:
+  title: "Keying Hash Functions for Message Authentication"
+  author: "M. Bellare, R. Canetti, H. Krawczyk"
+  year: 1996
+  kind: paper
+  url: https://cseweb.ucsd.edu/~mihir/papers/kmd5.pdf
+pci-scoping-guidance:
+  title: "Information Supplement: Guidance for PCI DSS Scoping and Network Segmentation v1.1"
+  author: "PCI Security Standards Council"
+  year: 2017
+  kind: spec
+  url: https://listings.pcisecuritystandards.org/documents/Guidance-PCI-DSS-Scoping-and-Segmentation_v1_1.pdf
+class-transformer:
+  title: "typestack/class-transformer README (@Expose, @Exclude, strategy, excludeExtraneousValues)"
+  author: "TypeStack"
+  year: 2026
+  kind: docs
+  url: https://github.com/typestack/class-transformer
+kubelet-security-context:
+  title: "kubernetes/kubernetes: pkg/kubelet/kuberuntime/security_context_others.go (verifyRunAsNonRoot)"
+  author: "Kubernetes project"
+  year: 2026
+  kind: web
+  url: https://raw.githubusercontent.com/kubernetes/kubernetes/master/pkg/kubelet/kuberuntime/security_context_others.go
+rfc7919:
+  title: "RFC 7919: Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for Transport Layer Security (TLS)"
+  author: "D. Gillmor (IETF)"
+  year: 2016
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7919
+ecma262:
+  title: "ECMA-262 (ECMAScript Language Specification), spec.html source, RegExp sections"
+  author: "Ecma TC39"
+  year: 2026
+  kind: spec
+  url: https://github.com/tc39/ecma262
+docker-dockerfile-ref:
+  title: "Dockerfile reference | Docker Docs"
+  author: "Docker Inc."
+  year: 2026
+  kind: docs
+  url: https://docs.docker.com/reference/dockerfile/
+docker-run-ref:
+  title: "docker container run | Docker Docs"
+  author: "Docker Inc."
+  year: 2026
+  kind: docs
+  url: https://docs.docker.com/reference/cli/docker/container/run/
+docker-run-guide:
+  title: "Running containers (Runtime privilege and Linux capabilities) | Docker Docs"
+  author: "Docker Inc."
+  year: 2026
+  kind: docs
+  url: https://docs.docker.com/engine/containers/run/
+lex-dxx-113:
+  title: "113-son 15.10.2024 (ro'yxat raqami 3573). Kiberxavfsizlik talablariga muvofiqlik yuzasidan ekspertizadan o'tkazish tartibi to'g'risidagi nizomni tasdiqlash haqida (Davlat xavfsizlik xizmati raisining buyrug'i)"
+  author: "O'zbekiston Respublikasi Davlat xavfsizlik xizmati"
+  year: 2024
+  kind: docs
+  url: https://lex.uz/uz/docs/-7222910
+lex-dxx-118:
+  title: "118-son 24.10.2024 (ro'yxat raqami 3570). O'zbekiston Respublikasi muhim axborot infratuzilmasi obyektlarini toifalash va ularning yagona reyestrini shakllantirish tartibi to'g'risidagi vaqtinchalik nizomni tasdiqlash haqida (Davlat xavfsizlik xizmati raisining buyrug'i)"
+  author: "O'zbekiston Respublikasi Davlat xavfsizlik xizmati"
+  year: 2024
+  kind: docs
+  url: https://lex.uz/uz/docs/-7217270
+lex-dxx-91:
+  title: "91-son 04.09.2023 (ro'yxat raqami 3458). O'zbekiston Respublikasi kiberxavfsizlik va muhim axborot infratuzilmasi obyektlarining kiberxavfsizligini ta'minlash darajasini baholash tartibi to'g'risidagi nizomni tasdiqlash haqida (Davlat xavfsizlik xizmati raisining buyrug'i)"
+  author: "O'zbekiston Respublikasi Davlat xavfsizlik xizmati"
+  year: 2023
+  kind: docs
+  url: https://lex.uz/uz/docs/-6615573
+lex-mh-19:
+  title: "19-mh-son 14.11.2023 (ro'yxat raqami 3477). Shaxsga doir ma'lumotlar bazasining mulkdori va (yoki) operatorining shaxsga doir ma'lumotlarga ishlov berilishini hamda ularning himoya qilinishini ta'minlovchi tuzilmaviy bo'linmasi yoki vakolatli shaxsi faoliyatini tashkil etishning namunaviy tartibini tasdiqlash haqida (Adliya vazirining buyrug'i)"
+  author: "O'zbekiston Respublikasi Adliya vazirligi"
+  year: 2023
+  kind: docs
+  url: https://lex.uz/uz/docs/-6663969
+lex-mh-20:
+  title: "20-mh-son 15.11.2023 (ro'yxat raqami 3478). Shaxsga doir ma'lumotlarga ishlov berishning namunaviy tartibini tasdiqlash haqida (Adliya vazirining buyrug'i)"
+  author: "O'zbekiston Respublikasi Adliya vazirligi"
+  year: 2023
+  kind: docs
+  url: https://lex.uz/uz/docs/-6663967
+lex-pf-38:
+  title: "PF-38-son 10.03.2026. O'zbekiston Respublikasining Kiberxavfsizlik strategiyasini belgilash va kiberjinoyatchilikning oldini olish tizimini takomillashtirish to'g'risida (Prezidentning farmoni)"
+  author: "O'zbekiston Respublikasi Prezidenti"
+  year: 2026
+  kind: docs
+  url: https://lex.uz/uz/docs/-8079286
+lex-pq-167:
+  title: "PQ-167-son 31.05.2023. O'zbekiston Respublikasining muhim axborot infratuzilmasi obyektlari kiberxavfsizligini ta'minlash tizimini takomillashtirish bo'yicha qo'shimcha chora-tadbirlar to'g'risida (Prezidentning qarori)"
+  author: "O'zbekiston Respublikasi Prezidenti"
+  year: 2023
+  kind: docs
+  url: https://lex.uz/uz/docs/-6479190
+lex-vm-415:
+  title: "415-son 29.07.2026. Shaxsga doir ma'lumotlar bir xil himoya qilinishini ta'minlovchi chet davlatlar ro'yxatini tasdiqlash to'g'risida (Vazirlar Mahkamasining qarori)"
+  author: "O'zbekiston Respublikasi Vazirlar Mahkamasi"
+  year: 2026
+  kind: docs
+  url: https://lex.uz/uz/docs/-8369688
+lex-vm-570:
+  title: "570-son 05.10.2022. Shaxsga doir ma'lumotlarga ishlov berish sohasidagi ayrim normativ-huquqiy hujjatlarni tasdiqlash to'g'risida (Vazirlar Mahkamasining qarori)"
+  author: "O'zbekiston Respublikasi Vazirlar Mahkamasi"
+  year: 2022
+  kind: docs
+  url: https://lex.uz/uz/docs/-6225462
+lex-vm-71:
+  title: "71-son 08.02.2020. Shaxsga doir ma'lumotlar bazalarining davlat reyestrini yuritish bo'yicha davlat xizmatini ko'rsatishning ma'muriy reglamentini tasdiqlash to'g'risida (Vazirlar Mahkamasining qarori)"
+  author: "O'zbekiston Respublikasi Vazirlar Mahkamasi"
+  year: 2020
+  kind: docs
+  url: https://lex.uz/uz/docs/-4729730

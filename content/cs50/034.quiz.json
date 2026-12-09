@@ -2,99 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "`open(\"report.txt\", \"w\", encoding=\"utf-8\")` mavjud va 5 KB ma'lumotli faylga qo'llandi. Nima bo'ladi?",
+      "q": "26 bolali trie'da 1 000 000 so'z bor. 7 harfli so'zni qidirish nechta tugun o'tishini talab qiladi (eng ko'pi bilan)?",
       "options": [
-        "Yangi ma'lumot fayl oxiriga qo'shiladi",
-        "FileExistsError ko'tariladi",
-        "Fayl ochilishi bilan tozalanadi, keyin yoziladi",
-        "Fayl faqat o'qish uchun ochiladi"
-      ],
-      "answer": 2,
-      "why": "\"w\" faylni ochishda kesib tashlaydi. Qo'shish uchun \"a\", faqat yangi fayl uchun \"x\" (u holda FileExistsError) ishlatiladi."
-    },
-    {
-      "q": "UTF-8 faylda bitta qator bor: `Ўзбек` va `\\n`. Fayl hajmi necha bayt?",
-      "options": ["6", "11", "10", "12"],
-      "answer": 1,
-      "why": "5 ta kirill harfi UTF-8 da 2 baytdan: 5 · 2 = 10, va \\n 1 bayt. Jami 11 bayt, belgilar esa 6 ta."
-    },
-    {
-      "q": "UTF-8 da yozilgan kirill matnli fayl Python 3.14 da encoding berilmasdan ochildi. Qaysi gap to'g'ri?",
-      "options": [
-        "Python 3 har doim UTF-8 ishlatadi, muammo yo'q",
-        "Natija platformaga bog'liq: locale encoding UTF-8 bo'lmasa, mojibake yoki UnicodeDecodeError bo'lishi mumkin",
-        "Fayl avtomatik binary rejimda ochiladi",
-        "Python encoding'ni fayl ichidan aniqlaydi"
-      ],
-      "answer": 1,
-      "why": "3.14 gacha standart encoding locale.getencoding() dan olinadi. Faqat 3.15 da (PEP 686) UTF-8 mode sukut bo'yicha yoqildi."
-    },
-    {
-      "q": "CSV qatori: `Vali,\"Samarqand, markaz\",\"u \"\"zo'r\"\" dedi\"`. `csv.reader` nechta maydon qaytaradi va uchinchisi qanday?",
-      "options": [
-        "3 ta; uchinchisi: u \"zo'r\" dedi",
-        "4 ta; vergul maydonni bo'ladi",
-        "3 ta; uchinchisi: u \"\"zo'r\"\" dedi",
-        "5 ta; har qo'shtirnoq yangi maydon"
-      ],
-      "answer": 0,
-      "why": "Qo'shtirnoq ichidagi vergul ajratuvchi emas, ikkilangan qo'shtirnoq esa bitta qo'shtirnoq belgisi (RFC 4180)."
-    },
-    {
-      "q": "Nega `csv` moduli bilan ishlatiladigan fayl `newline=\"\"` bilan ochilishi kerak?",
-      "options": [
-        "Aks holda fayl binary rejimda ochiladi",
-        "Bu faqat Windows uchun shart, Linux da farqi yo'q",
-        "csv moduli bo'sh qatorlarni o'chirish uchun",
-        "Qo'shtirnoq ichidagi qator uzilishlari to'g'ri o'qilishi va yozishda ortiqcha \\r qo'shilmasligi uchun; csv qator oxirlarini o'zi boshqaradi"
+        "log₂ 1 000 000 ≈ 20",
+        "26 · 7 = 182",
+        "1 000 000",
+        "7"
       ],
       "answer": 3,
-      "why": "csv hujjati izohiga ko'ra newline='' bo'lmasa ichki qator uzilishlari noto'g'ri talqin qilinadi va \\r\\n platformalarda ortiqcha \\r yoziladi."
+      "why": "Trie'da har harf uchun bitta qadam: O(k), k = 7. So'zlar soni n qidiruv narxiga ta'sir qilmaydi."
     },
     {
-      "q": "Foydalanuvchi PIN kodi aynan 4 raqam bo'lishini tekshirish kerak. Qaysi chaqiruv to'g'ri?",
+      "q": "Trie tuguni `bool is_word; struct trie *children[26];`. x86-64 da `sizeof` qancha va nega?",
       "options": [
-        "re.match(r\"[0-9]{4}\", pin)",
-        "re.search(r\"[0-9]{4}\", pin)",
-        "re.fullmatch(r\"[0-9]{4}\", pin)",
-        "re.findall(r\"[0-9]\", pin)"
+        "105: 1 + 26 · 4",
+        "209: 1 + 26 · 8",
+        "216: 1 bayt bool, 7 bayt padding (pointer 8 ga tekislanadi), 26 · 8 = 208",
+        "108: 4 + 26 · 4"
       ],
       "answer": 2,
-      "why": "match faqat boshini, search istalgan qismini tekshiradi: \"12345\" yoki \"1234abc\" ham o'tib ketadi. fullmatch butun satrni talab qiladi."
+      "why": "x86-64 da pointer 8 bayt va 8 ga tekislanadi, shuning uchun bool'dan keyin 7 bayt padding. wasm32 da esa 1 + 3 + 104 = 108."
     },
     {
-      "q": "`re.findall(r\"\\[.*\\]\", \"[a] va [b]\")` natijasi qanday?",
-      "options": ["['[a]', '[b]']", "['[a] va [b]']", "['a', 'b']", "[]"],
-      "answer": 1,
-      "why": ".* greedy: iloji boricha ko'p oladi va oxirgi ] gacha boradi. Alohida qavslar uchun .*? yoki [^\\]]* kerak."
-    },
-    {
-      "q": "Naqshda `\\d{9}` ishlatilgan. Foydalanuvchi arab-hind raqamlarida 9 ta raqam kiritdi. Nima bo'ladi?",
+      "q": "Trie'da \"kod\" va \"kompyuter\" bor. `lookup(\"ko\")` nima qaytaradi va nima uchun?",
       "options": [
-        "Moslik bo'lmaydi, \\d faqat 0-9",
-        "re.error ko'tariladi",
-        "Faqat re.ASCII bo'lganda moslik bor",
-        "Moslik bo'ladi, chunki str naqshlarda \\d istalgan Unicode o'nlik raqamiga mos keladi"
-      ],
-      "answer": 3,
-      "why": "re hujjatiga ko'ra Unicode naqshlarda \\d Nd toifasidagi barcha raqamlarni qabul qiladi. Faqat lotin raqamlari uchun [0-9] yoki re.ASCII."
-    },
-    {
-      "q": "Email tekshiruvi uchun eng to'g'ri yondashuv qaysi?",
-      "options": [
-        "Qo'pol regex filtri (bo'shliq, @, domendagi nuqta) va manzilga tasdiqlash xati yuborish",
-        "RFC 5322 ni to'liq qamraydigan regex topish",
-        "Faqat @ belgisi borligini tekshirish va boshqa hech narsa qilmaslik",
-        "Domen ro'yxatini regex ichiga qattiq yozish"
+        "false: \"ko\" yo'li bor, lekin shu tugunda is_word false",
+        "true: yo'l mavjud",
+        "true: \"ko\" ikkala so'zning prefiksi",
+        "Xato: bunday so'z yo'q, NULL ga murojaat"
       ],
       "answer": 0,
-      "why": "Mukammal email regex yo'q: hatto HTML standarti RFC 5322 ni ataylab soddalashtiradi. Manzil ishlashini faqat tasdiqlash xati ko'rsatadi."
+      "why": "Qidiruv yo'lni oxirigacha bosib o'tadi, lekin so'z faqat is_word true bo'lgan tugunda tugaydi. Belgisiz har prefiks so'z deb topilardi."
     },
     {
-      "q": "`(x+x+)+y` naqshi 20 ta x (y siz) satrida taxminan 0.08 soniya ishladi. Har bir qo'shimcha x ish hajmini taxminan ikki baravar oshirsa, 25 ta x uchun taxminiy vaqt?",
-      "options": ["0.1 soniya", "0.4 soniya", "2.6 soniya", "80 soniya"],
+      "q": "Trie'da \"kod\" va \"kompyuter\" bor. \"kod\" o'chirilganda nechta tugun bo'shatiladi?",
+      "options": [
+        "3: k, o, d",
+        "1: faqat \"d\"; \"ko\" yo'li kompyuter uchun kerak",
+        "0: faqat is_word false qilinadi",
+        "8"
+      ],
+      "answer": 1,
+      "why": "\"k\" va \"o\" kompyuter yo'lida ham bor, bolasiz va so'z tugatmaydigan yagona tugun \"d\". Tugun foydasiz bo'lsa (is_word false va bola yo'q) pastdan yuqoriga uziladi."
+    },
+    {
+      "q": "Avtoto'ldirishda prefiks bo'yicha so'zlar alifbo tartibida chiqadi. Nima uchun saralash kerak emas?",
+      "options": [
+        "Trie so'zlarni qo'shilgan tartibda saqlaydi",
+        "Qism daraxtni pre-order aylanishda bolalar 'a' dan 'z' gacha ko'riladi, shuning uchun harflar tartibida chiqadi",
+        "Har tugunda so'zlar saralangan massivda turadi",
+        "Hash funksiya alifbo tartibini saqlaydi"
+      ],
+      "answer": 1,
+      "why": "children[0..25] tartibida chuqurlashish leksikografik tartibni beradi. Prefiks so'z (masalan \"ko\") undan uzunroq so'zlardan oldin chiqadi."
+    },
+    {
+      "q": "26 bolali trie'da 500 000 tugun bor (wasm32, tugun 108 bayt). Taxminan qancha xotira ketadi?",
+      "options": [
+        "≈ 54 MB: 500 000 · 108 bayt",
+        "≈ 0,5 MB",
+        "≈ 13 MB: 500 000 · 26",
+        "≈ 108 bayt: faqat ildiz"
+      ],
+      "answer": 0,
+      "why": "500 000 · 108 = 54 000 000 bayt ≈ 54 MB. x86-64 da tugun 216 bayt, ya'ni ≈ 108 MB."
+    },
+    {
+      "q": "Siqilgan trie (radix tree) oddiy trie'dan nimasi bilan farq qiladi?",
+      "options": [
+        "Faqat katta harflarni saqlaydi",
+        "Hash funksiyadan foydalanadi",
+        "Har tugunda 26 emas, 52 slot bor",
+        "Yagona bolali va so'z tugatmaydigan tugunlar otasi bilan birlashadi, qirra harflar ketma-ketligi (matn bo'lagi) bilan belgilanadi"
+      ],
+      "answer": 3,
+      "why": "Shu tufayli darsdagi 30 so'zlik to'plamda 127 tugun 42 taga tushdi; qidiruv hali ham O(k)."
+    },
+    {
+      "q": "Lug'at 30 ta emas, 1 000 000 ta so'zdan iborat. 7 harfli so'zni trie'da qidirish uchun tugun o'tishlari soni qanday o'zgaradi?",
+      "options": [
+        "Taxminan 20 000 marta oshadi",
+        "log₂ 1 000 000 ga teng bo'ladi",
+        "O'zgarmaydi: eng ko'pi bilan 7",
+        "Hash table'ga qaraganda 26 baravar ko'p"
+      ],
       "answer": 2,
-      "why": "5 ta qo'shimcha x: 0.08 · 2^5 = 0.08 · 32 ≈ 2.6 soniya. Bu catastrophic backtracking: O(2^n)."
+      "why": "Qidiruv har harf uchun bitta qadam, O(k). Lug'at hajmi qadamlar soniga ta'sir qilmaydi; u faqat xotirani oshiradi."
+    },
+    {
+      "q": "Qaysi vazifa uchun trie hash table'dan aniq afzal?",
+      "options": [
+        "Sessiya ID bo'yicha foydalanuvchini topish",
+        "Foydalanuvchi \"ko\" yozganda lug'atdan birinchi 5 ta mos so'zni alifbo tartibida ko'rsatish",
+        "Bir marta yuklanadigan raqamli ID'lar to'plamida \"bormi?\" tekshirish",
+        "Satrlarni baytlari bo'yicha ixtiyoriy kalit sifatida saqlash"
+      ],
+      "answer": 1,
+      "why": "Prefiks qidiruv va alifbo tartibi trie'da tabiiy; hash table'da hamma bucket'ni ko'rib saralash kerak bo'ladi."
+    },
+    {
+      "q": "Trie 'a'-'z' uchun yozilgan: `i = *p - 'a'` va `i < 0 || i >= 26` tekshiruvi bor. \"ro'yxat\" qo'shilganda `add` nima qiladi va nima qilish kerak?",
+      "options": [
+        "Apostrofni o'tkazib yuboradi",
+        "false qaytaradi: ' belgisi uchun slot yo'q; alifboni kengaytirish (27-bola) yoki baytlar bo'yicha trie kerak",
+        "Dastur massiv chegarasidan chiqib ishlayveradi",
+        "Apostrofni 'a' deb hisoblaydi"
+      ],
+      "answer": 1,
+      "why": "' ning kodi 39, 'a' = 97: 39 - 97 < 0, tekshiruv uni rad etadi. Alifbo kengaytirilsa har tugun kattalashadi; radix tree yoki baytli trie xotirani tejaydi."
     }
   ]
 }

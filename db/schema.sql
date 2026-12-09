@@ -66,3 +66,16 @@ create table if not exists admin_login_attempt (
   at       timestamptz not null default now()
 );
 create index if not exists admin_login_attempt_ip on admin_login_attempt (ip_hash, at);
+
+-- Qo'llangan dars raqamlash qadamlari (src/lib/renumber.ts, src/lib/renumber-db.ts): har qadam bir marta.
+create table if not exists lesson_renumber (
+  course      text        not null,
+  step        text        not null,
+  applied_at  timestamptz not null default now(),
+  primary key (course, step)
+);
+
+-- Qator qaysi raqamlash qadamida yozilgan (null: birinchi qadamdan oldin). renumber-db.ts faqat eski qatorlarni ko'chiradi,
+-- shuning uchun preview yoki yangi kod yangi raqam bilan yozgan qator ikkinchi marta siljimaydi.
+alter table lesson_rating add column if not exists numbering text;
+alter table lesson_feedback add column if not exists numbering text;

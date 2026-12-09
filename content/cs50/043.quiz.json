@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Sahifada `<!doctype html>` qatori unutilgan. Nima bo'ladi?",
+      "q": "12 ta bahoning yig'indisi 51.9, jadvalda 16 qator (4 tasining bahosi NULL). `AVG(rating)` nimaga teng?",
       "options": [
-        "Brauzer sahifani ko'rsatmaydi va xato chiqaradi",
-        "Brauzer quirks mode ga o'tadi: eski brauzerlarning xatti-harakati taqlid qilinadi va CSS ba'zi joylarda boshqacha ishlaydi",
-        "Faqat `<title>` ko'rinmay qoladi",
-        "Sahifa UTF-8 o'rniga ASCII da o'qiladi"
+        "3.24375",
+        "4.325",
+        "NULL, chunki ustunda NULL bor",
+        "51.9"
       ],
       "answer": 1,
-      "why": "Doctype brauzerga standart rejimni yoqishni aytadi. Usiz `document.compatMode` `BackCompat` bo'ladi, ya'ni quirks mode."
+      "why": "AVG NULL qiymatlarni maxrajga ham, suratga ham qo'shmaydi: 51.9 / 12 = 4.325. 3.24375 esa SUM / COUNT(*) natijasi."
     },
     {
-      "q": "Joriy sahifa `https://example.com/a/b/page.html`. Undagi `<a href=\"../c/d.html\">` qaysi manzilga olib boradi?",
+      "q": "Qaysi so'rov xato beradi yoki niyatga mos ishlamaydi?",
       "options": [
-        "https://example.com/a/b/c/d.html",
-        "https://example.com/c/d.html",
-        "https://example.com/a/c/d.html",
-        "https://example.com/a/b/../c/d.html"
+        "SELECT genre, COUNT(*) FROM books GROUP BY genre HAVING COUNT(*) > 3",
+        "SELECT genre, COUNT(*) AS n FROM books GROUP BY genre ORDER BY n DESC",
+        "SELECT genre, COUNT(*) FROM books WHERE COUNT(*) > 3 GROUP BY genre",
+        "SELECT genre, COUNT(*) FROM books WHERE price > 100 GROUP BY genre"
       ],
       "answer": 2,
-      "why": "Joriy papka `/a/b/`, `../` bir papka yuqoriga - `/a/`, keyin `c/d.html` qo'shiladi."
+      "why": "WHERE guruhlashdan oldin, har bir qator uchun ishlaydi, u paytda aggregat hali hisoblanmagan. Guruh sharti HAVING da yoziladi."
     },
     {
-      "q": "`<form action=\"/search\" method=\"get\">` ichida `name=\"q\"` maydoniga `Ali Vali` yozilib yuborildi. So'rov qanday ko'rinadi?",
+      "q": "`books` jadvalida 16 qator, `rating` 4 qatorda NULL. `SELECT COUNT(*), COUNT(rating) FROM books` natijasi qaysi?",
       "options": [
-        "GET /search, body: q=Ali Vali",
-        "POST /search?q=Ali+Vali",
-        "GET /search?q=Ali+Vali, tanasiz",
-        "GET /search?Ali Vali"
-      ],
-      "answer": 2,
-      "why": "GET da juftliklar URL dagi query string ga urlencoded ko'rinishda qo'shiladi, bo'shliq `+` ga aylanadi, tana bo'lmaydi."
-    },
-    {
-      "q": "Formada `<input value=\"5\">` bor, lekin unda `name` atributi yo'q. Forma yuborilganda nima bo'ladi?",
-      "options": [
-        "Maydon so'rovga umuman kirmaydi",
-        "Maydon `input=5` ko'rinishida yuboriladi",
-        "Maydon `=5` ko'rinishida yuboriladi",
-        "Brauzer formani yubormaydi"
+        "16 va 12",
+        "12 va 12",
+        "16 va 16",
+        "12 va 16"
       ],
       "answer": 0,
-      "why": "Faqat `name` li maydonlar forma ma'lumotlariga kiradi: `name` kalit vazifasini bajaradi."
+      "why": "COUNT(*) qatorlarni sanaydi (16), COUNT(rating) esa NULL bo'lmagan qiymatlarni (12). Ayirma, 16 - 12 = 4, bahosizlar soni."
     },
     {
-      "q": "Ro'yxatdan o'tish formasida `age` maydoni `type=\"number\" min=\"16\" required` bilan himoyalangan. Server kodi `age` ni tekshirmasdan bazaga yozadi. Bu nega xavfli?",
+      "q": "`SELECT COUNT(*), SUM(price) FROM books WHERE year > 2100` (shartga hech qaysi qator tushmaydi) natijasi qaysi?",
       "options": [
-        "Xavfli emas: brauzer 16 dan kichik qiymatni yubormaydi",
-        "Faqat eski brauzerlarda xavfli, zamonaviylari validatsiyani majburiy bajaradi",
-        "Xavfli, chunki `type=\"number\"` kasr sonlarni o'tkazib yuboradi, boshqa holatlar esa xavfsiz",
-        "So'rovni curl bilan yoki `novalidate` bilan yuborish mumkin, brauzer tekshiruvi butunlay chetlab o'tiladi"
+        "0 va 0",
+        "NULL va NULL",
+        "Xato: bo'sh to'plamda aggregat yo'q",
+        "0 va NULL"
       ],
       "answer": 3,
-      "why": "Brauzer validatsiyasi foydalanuvchi nazoratidagi qulaylik. Server har bir qiymatni qaytadan tekshirishi shart."
+      "why": "Bo'sh to'plamda COUNT 0 qaytaradi, SUM, AVG, MAX esa NULL. Ilovada COALESCE(SUM(price), 0) yoki None tekshiruvi kerak."
     },
     {
-      "q": "`<label for=\"mail\">Email</label><input name=\"mail\" type=\"email\">` - nima noto'g'ri?",
+      "q": "`pages` ustunida 16 ta qiymat bor, 410 va 300 ikki martadan uchraydi, qolganlari noyob. `COUNT(DISTINCT pages)` nimaga teng?",
       "options": [
-        "Hech narsa: `for` maydonning `name` iga bog'lanadi",
-        "`for` maydonning `id` siga ishora qiladi, `input` da esa `id=\"mail\"` yo'q, shuning uchun label bog'lanmagan",
-        "`label` maydondan keyin yozilishi kerak",
-        "`type=\"email\"` bilan `label` ishlatib bo'lmaydi"
-      ],
-      "answer": 1,
-      "why": "`label for` qiymati `id` bilan solishtiriladi. Bog'lanmagan label ekran o'quvchiga maydon nomini bermaydi va bosilganda maydonni tanlamaydi."
-    },
-    {
-      "q": "Forma ichida \"Parolni ko'rsatish\" tugmasi `<button>Ko'rsatish</button>` deb yozilgan. Unga bosilganda forma yuborilib ketyapti. Sabab?",
-      "options": [
-        "JavaScript xatosi",
-        "Brauzer har qanday tugmani submit deb hisoblaydi va buni o'zgartirib bo'lmaydi",
-        "Forma ichidagi `type` siz `button` sukut bo'yicha `type=\"submit\"`; `type=\"button\"` yozish kerak",
-        "Tugma `form` dan tashqarida bo'lishi kerak"
-      ],
-      "answer": 2,
-      "why": "Forma bilan bog'langan `button` ning sukut bo'yicha turi `submit`. Yordamchi tugmalar `type=\"button\"` bo'lishi kerak."
-    },
-    {
-      "q": "Maqola sahifasida sarlavhalar tartibi: h1, h2, h4, h2, h3. Accessibility nuqtai nazaridan qaysi joy muammoli?",
-      "options": [
-        "h2 dan keyin h4: bir daraja tashlab ketilgan, mundarija buziladi",
-        "Ikkinchi h2: bitta sahifada faqat bitta h2 bo'lishi kerak",
-        "h3 oxirida kelgani: h3 doim h2 dan oldin bo'lishi kerak",
-        "Muammo yo'q: sarlavha darajasi faqat shrift o'lchamini belgilaydi"
+        "14",
+        "16",
+        "15",
+        "12"
       ],
       "answer": 0,
-      "why": "Sarlavhalar mundarija bo'lib, pastga faqat bir pog'onadan tushiladi. Yuqoriga (h4 dan h2 ga) qaytish mumkin."
+      "why": "Ikkita takrorlangan qiymat ortiqcha: 16 - 2 = 14 ta turli qiymat."
     },
     {
-      "q": "Saytdagi logotip rasmi bosh sahifaga havola ichida yagona element: `<a href=\"/\"><img src=\"logo.png\" alt=\"?\"></a>`. `alt` ga nima yozish to'g'ri?",
+      "q": "Ikki so'rov: (A) `WHERE price > 100 GROUP BY genre` va (B) `GROUP BY genre HAVING MAX(price) > 100`. Ikkalasida ham `SELECT genre, COUNT(*)`. Texnik janrda 5 kitob, ulardan 4 tasi 100 dan qimmat. Texnik qatorida qanday sonlar chiqadi?",
       "options": [
-        "Bo'sh `alt=\"\"`, chunki logotip bezak",
-        "\"logo.png\"",
-        "\"Ko'k fondagi oq harfli logotip\"",
-        "\"Bosh sahifa\" - havola qayerga olib borishi"
+        "A: 5, B: 4",
+        "A: 4, B: 4",
+        "A: 5, B: 5",
+        "A: 4, B: 5"
       ],
       "answer": 3,
-      "why": "Havola ichidagi yagona rasmning `alt` i havolaning nomi bo'ladi. Bo'sh `alt` bilan havola nomsiz qoladi."
+      "why": "A da WHERE arzon kitobni guruhlashdan oldin tashlaydi, 4 qoladi. B da hamma 5 kitob sanaladi, HAVING faqat guruhni tanlaydi."
     },
     {
-      "q": "`<input pattern=\"[0-9]{4}\" value=\"12345\">` maydoni uchun `validity.patternMismatch` qanday?",
+      "q": "`SELECT genre, MAX(price), title FROM books GROUP BY genre` SQLite'da texnik janr uchun qaysi `title` ni qaytaradi?",
       "options": [
-        "false, chunki qiymat ichida 4 ta raqam bor",
-        "true, chunki pattern butun qiymatga mos kelishi kerak (`^` va `$` avtomatik qo'shiladi)",
-        "false, chunki pattern faqat `required` bilan birga ishlaydi",
-        "true, chunki `pattern` faqat harflar uchun"
+        "Jadvalda birinchi uchraganini: Algoritmlar sirlari",
+        "Eng qimmat kitobniki: Raqamli dunyo (bitta MAX bo'lgani uchun SQLite shunday kafolatlaydi)",
+        "Alifbo bo'yicha birinchisini: Algoritmlar sirlari",
+        "Xato qaytaradi, chunki title guruhlanmagan"
       ],
       "answer": 1,
-      "why": "`pattern` qiymatning bir qismini emas, butun qiymatni tekshiradi. 5 ta raqam `[0-9]{4}` ga butunlay mos kelmaydi."
+      "why": "title - bare column. SQLite hujjatida bitta MIN() yoki MAX() bo'lsa, bare column o'sha qatordan olinishi aytilgan. Boshqa bazalarda bu so'rov xato."
+    },
+    {
+      "q": "`SELECT genre, COUNT(*) OVER (PARTITION BY genre) FROM books` (16 qator, 5 janr) nechta qator qaytaradi?",
+      "options": [
+        "5",
+        "1",
+        "10",
+        "16"
+      ],
+      "answer": 3,
+      "why": "Window function qatorlarni yig'maydi: har kirish qatori uchun bitta natija qatori chiqadi, yonida janr bo'yicha hisoblangan son. GROUP BY esa 5 qator berardi."
+    },
+    {
+      "q": "Nega `SELECT price * 2 AS d FROM books ORDER BY d` ishlaydi, `SELECT price * 2 AS d FROM books WHERE d > 100` esa standart SQL'da (masalan, PostgreSQL'da) xato?",
+      "options": [
+        "Alias faqat bitta harfli bo'lsa WHERE da ishlamaydi",
+        "WHERE da faqat indekslangan ustunlar ishlatiladi",
+        "Mantiqiy tartibda WHERE SELECT dan oldin, ORDER BY esa keyin bajariladi, alias SELECT qadamida paydo bo'ladi",
+        "ORDER BY so'rovning birinchi qadami"
+      ],
+      "answer": 2,
+      "why": "FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT. WHERE ishlayotganda alias hali yo'q. SQLite bu yerda yumshoq, lekin bunday kod ko'chirilmaydi."
+    },
+    {
+      "q": "`SELECT rating, COUNT(*) FROM books GROUP BY rating` nechta guruh (qator) qaytaradi? 12 ta baho hammasi turlicha, 4 qatorda NULL.",
+      "options": [
+        "12",
+        "13",
+        "16",
+        "4"
+      ],
+      "answer": 1,
+      "why": "12 ta turli baho 12 guruh beradi, GROUP BY da barcha NULL'lar bitta guruhga tushadi: 12 + 1 = 13."
     }
   ]
 }
