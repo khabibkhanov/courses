@@ -1,8 +1,10 @@
+import { after } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { getCourse, publishedNumbers } from "@/lib/content";
 import { CONTEXT_LEN, FEEDBACK_COMMENT_MAX, FEEDBACK_KIND_KEYS, FEEDBACK_PER_HOUR, QUOTE_MAX } from "@/lib/feedback";
 import { fail, ipHash, overHourlyLimit } from "@/lib/request";
+import { syncFeedback } from "@/lib/feedback-issues";
 
 const body = z.object({
   course: z.string(),
@@ -32,12 +34,15 @@ export async function POST(request: Request) {
   if (await overHourlyLimit(sql, "lesson_feedback", hash, FEEDBACK_PER_HOUR))
     return fail(429, "Juda ko'p izoh. Birozdan keyin urinib ko'ring.");
 
-  await sql`
+  const [{ id }] = await sql<{ id: number }[]>`
     insert into lesson_feedback
       (course, lesson, kind, quote, prefix, suffix, section, comment, lesson_hash, device_id, ip_hash)
     values
       (${f.course}, ${f.lesson}, ${f.kind}, ${f.quote}, ${f.prefix}, ${f.suffix}, ${f.section || null},
-       ${f.comment || null}, ${f.lessonHash}, ${f.deviceId}, ${hash})`;
+       ${f.comment || null}, ${f.lessonHash}, ${f.deviceId}, ${hash})
+    returning id`;
+
+  after(() => syncFeedback(sql, id));
 
   return Response.json({ ok: true });
 }
