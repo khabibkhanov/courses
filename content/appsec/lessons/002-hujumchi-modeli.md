@@ -155,7 +155,7 @@ Avtopark platformasi uchun amaliy ro'yxat (kursning ishchi modeli, rasmiy tasnif
 | Zararli bog'liqlik yoki uchinchi tomon | Ilova jarayoni ichida | Maxfiy kalitlarni o'qish |
 | Ichki operator (xato yoki niyat) | Admin panel, baza | Noto'g'ri eksport, ruxsatsiz kirish |
 
-Modelda eng ko'p e'tibordan chetda qoladigan qator ikkinchisi va uchinchisi: ular "tizimga kirgan" va shuning uchun ularning so'rovlari oddiy foydalanuvchi so'rovidan farq qilmaydi. Autentifikatsiya kimligingizni tasdiqlaydi, nima qilishga haqli ekaningizni emas (51-dars).
+Modelda eng ko'p e'tibordan chetda qoladigan qator ikkinchisi va uchinchisi: ular "tizimga kirgan" va shuning uchun ularning so'rovlari oddiy foydalanuvchi so'rovidan farq qilmaydi. Autentifikatsiya kimligingizni tasdiqlaydi, nima qilishga haqli ekaningizni emas (63-dars).
 
 Modelga chegara ham kiradi. Hamma narsaga qodir hujumchini faraz qilsangiz, hech qaysi nazorat yetarli ko'rinmaydi. "Hujumchi serverga ildiz huquqi bilan kirgan" bo'lsa, ilova darajasidagi himoya ma'nosiz bo'ladi, va bu sizning ilova xavfsizligingiz masalasi emas, infratuzilma masalasi. Model qaysi hujumchilarni qamrab olishingizni va qaysilarini ongli ravishda qamramasligingizni yozib qo'yishi kerak.
 
@@ -208,7 +208,7 @@ Surface'ni kamaytirish riskni kamaytirishning eng arzon yo'li, chunki yo'q kod z
 - Ishlatilmaydigan endpoint, eski API versiyasi, debug va ichki yo'llarni production'dan olib tashlang. Ichki endpoint'larni ochiq listener'da emas, alohida portda yoki alohida servisda, tarmoq darajasida yopib bering.
 - Ruxsat ro'yxati (allowlist) bilan ishlang: ochiq yo'llar ro'yxati kodda aniq, qolgan hammasi yopiq. Bu fail-safe default tamoyili (3-dars).
 - Funksiyani kamaytiring: eksportda har maydonni emas, kerakli maydonni bering; xato javobida ichki tafsilot bermang.
-- Bog'liqliklarni kamaytiring (81-dars): har paket sizning kodingiz kabi surface.
+- Bog'liqliklarni kamaytiring (83-dars): har paket sizning kodingiz kabi surface.
 
 ### Surface'ni baholash va o'zgarishini kuzatish
 
@@ -298,7 +298,7 @@ Endi tekshiruv va marshrutlash bitta `resolve` ga tayanadi, shuning uchun ular b
 ## Qachon qo'llamaslik kerak
 
 - Hujumchi modelini juda batafsil qilish foyda bermaydi. Kichik jamoa uchun bir sahifa, to'rt-olti hujumchi turi va ularning qisqa tavsifi yetarli. Hujjat kodga ta'sir qilmasa, u ortiqcha.
-- Modelga ilova xavfsizligi hal qila olmaydigan hujumchini (masalan, serverga ildiz huquqi bilan kirgan) kiritib, uni "qamrab olgan" deb o'ylamang. Bunday hujumchini ongli ravishda doiradan chiqarib, infratuzilma darajasidagi nazoratlarga havola qiling (86 va 87-darslar).
+- Modelga ilova xavfsizligi hal qila olmaydigan hujumchini (masalan, serverga ildiz huquqi bilan kirgan) kiritib, uni "qamrab olgan" deb o'ylamang. Bunday hujumchini ongli ravishda doiradan chiqarib, infratuzilma darajasidagi nazoratlarga havola qiling (88 va 89-darslar).
 - Surface'ni kamaytirishni biznes talabiga qarshi qo'ymang. Ba'zi endpoint'lar mijozga kerak; maqsad ularni yo'q qilish emas, har birining kirish huquqi, kiritish va qaytarishini bilib turish.
 - Hujumchi qanchalik "mohir" ekani haqidagi taxminga tayanib qaror qilmang. Modelga motivatsiya va imkoniyat kiradi, mahorat emas: avtomatlashtirilgan vositalar mahoratni arzonlashtiradi. Bu kursning ishchi xulosasi, rasmiy da'vo emas.
 
@@ -326,7 +326,7 @@ export class AuthGuard implements CanActivate {
 }
 ```
 
-Next.js'da ham har route handler va server action alohida kirish nuqtasi: ularni inventarga qo'shish kerak, chunki ular ham ommaviy HTTP endpoint (58-dars). Fastify yoki Express'da ichki endpoint'larni (metrics, health) alohida portda tinglash mumkin: ochiq listener'da ular umuman yo'q bo'ladi.
+Next.js'da ham har route handler va server action alohida kirish nuqtasi: ularni inventarga qo'shish kerak, chunki ular ham ommaviy HTTP endpoint (70-dars). Fastify yoki Express'da ichki endpoint'larni (metrics, health) alohida portda tinglash mumkin: ochiq listener'da ular umuman yo'q bo'ladi.
 
 ## Xulosa
 

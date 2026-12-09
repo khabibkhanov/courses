@@ -158,7 +158,7 @@ Bu dars kursning ishchi muhitini belgilaydi: qaysi laboratoriya turlaridan foyda
 
 Boshqa `run` tillari ham shu sandbox g'oyasiga tayanadi. Python bloklari brauzerda Pyodide ichida ishlaydi (mahalliy python o'rnatish shart emas), SQL bloklari brauzerdagi SQLite'da, HTML demolari esa sandbox qilingan iframe ichida bajariladi, shuning uchun XSS, CSP va DOM misollari asosiy sahifaga tegmaydi. Bu qulaylik bitta qoida bilan birga keladi: run blokidagi kodni o'zgartirib sinash mumkin, lekin boshqa joydan (forum, chat, noma'lum manba) nusxalangan kodni ishga tushirmang. Brauzer sandbox'i mustahkam to'siq, lekin siz unga nima kiritishni nazorat qilasiz; shu sababli noma'lum kod bu yerda ham noma'lum kod.
 
-Juice Shop ixtiyoriy qo'shimcha: kursning hamma topshirig'i `run` bloklari bilan bajariladi. Uni 91-92 darslarda (kod ko'rib chiqish va o'z ilovani sinash metodikasi) qo'shimcha mashq maydoni sifatida ishlatish mumkin. Loyihaning GitHub sahifasidagi Docker bo'limi uni `docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop` buyrug'i bilan ishga tushirishni ko'rsatadi: rasm `bkimminich/juice-shop`, port 3000, va u o'zi ham loopback'ga bog'langan. Stack'da bo'limidagi konfiguratsiya shu buyruqning Compose ko'rinishi.
+Juice Shop ixtiyoriy qo'shimcha: kursning hamma topshirig'i `run` bloklari bilan bajariladi. Uni 93-94-darslarda (kod ko'rib chiqish va o'z ilovani sinash metodikasi) qo'shimcha mashq maydoni sifatida ishlatish mumkin. Loyihaning GitHub sahifasidagi Docker bo'limi uni `docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop` buyrug'i bilan ishga tushirishni ko'rsatadi: rasm `bkimminich/juice-shop`, port 3000, va u o'zi ham loopback'ga bog'langan. Stack'da bo'limidagi konfiguratsiya shu buyruqning Compose ko'rinishi.
 
 ### Laboratoriya qoidalari
 
@@ -177,11 +177,11 @@ Zaif ilova bilan ishlashning barcha qoidalari bir tamoyilga qaytadi: ilova atayl
 
 Izolyatsiya qatlamlari kuchi bo'yicha farq qiladi. Eng zaif: oddiy foydalanuvchi sifatida mahalliy jarayon. Undan kuchliroq: konteyner (kernel namespaces va cgroups ustida), keyin virtual mashina (alohida kernel). Docker hujjati konteyner xavfsizligi kernel imkoniyatlariga, daemon'ning attack surface'iga va kernel "hardening" xususiyatlariga bog'liq ekanini yozadi, va standart capability va mount'lar kernel zaifliklari bilan birga to'liq bo'lmagan izolyatsiyaga olib kelishi mumkinligini ogohlantiradi. Ya'ni zaif ilovaning shubhali kodi uchun VM ishonchliroq tanlov, konteyner esa qulay va yetarli bo'lishi mumkin, agar sozlamalar tejamli bo'lsa (`privileged` yo'q, host katalogi ulanmagan, docker socket ulanmagan).
 
-Node.js tomonda `--permission` bayrog'i ishlash vaqtida fayl tizimi, tarmoq, child process va native addon'larga kirishni cheklaydi. Node.js hujjati buni "seat belt" yondashuvi deb ataydi: u ishonchli kodni tasodifan ruxsatsiz resurslarni o'zgartirishdan saqlaydi, lekin zararli kod uni chetlab o'tishi mumkin. Shuning uchun uni laboratoriya skriptlari uchun qo'shimcha xatolardan himoya qatlami deb qarang, izolyatsiya o'rnini bosuvchi chegara deb emas. Node.js xavfsizlik amaliyotlari sahifasi yana bir mavzuni eslatadi: bog'liqliklar ishonchli deb hisoblanadi va zararli paketlar tarmoq, fayl tizimi va muhit o'zgaruvchilariga kirish oladi. Laboratoriyaga qo'shiladigan har bir paket ham shu xavfni olib keladi (81-dars).
+Node.js tomonda `--permission` bayrog'i ishlash vaqtida fayl tizimi, tarmoq, child process va native addon'larga kirishni cheklaydi. Node.js hujjati buni "seat belt" yondashuvi deb ataydi: u ishonchli kodni tasodifan ruxsatsiz resurslarni o'zgartirishdan saqlaydi, lekin zararli kod uni chetlab o'tishi mumkin. Shuning uchun uni laboratoriya skriptlari uchun qo'shimcha xatolardan himoya qatlami deb qarang, izolyatsiya o'rnini bosuvchi chegara deb emas. Node.js xavfsizlik amaliyotlari sahifasi yana bir mavzuni eslatadi: bog'liqliklar ishonchli deb hisoblanadi va zararli paketlar tarmoq, fayl tizimi va muhit o'zgaruvchilariga kirish oladi. Laboratoriyaga qo'shiladigan har bir paket ham shu xavfni olib keladi (83-dars).
 
 ### Versiyalarni qotirish va tashqi aloqa
 
-Laboratoriya natijasi takrorlanishi uchun uning komponentlari ham qotirilishi kerak. Zaif ilova rasmi uchun `latest` emas, aniq versiya yorlig'ini (yoki rasm digest'ini) yozing: aks holda ertaga boshqa kod ishga tushadi va dars qadamlari mos kelmaydi. Bu yana bir xavfsizlik sabab: rasmni qayerdan olayotganingizni bilish 81-82 darslardagi supply chain mavzusiga bevosita bog'liq. Laboratoriya konteyneridan tashqariga chiqish yo'lini imkon qadar yoping (masalan, firewall qoidasi bilan); shunda zaif ilova yoki unga yuborilgan hujum kodi hisobingizdagi boshqa tizimlarga yetib bormaydi. Bu tavsiya kursning amaliy xulosasi; aniq buyruq muhitga bog'liq (firewall yoki Docker tarmoq sozlamasi).
+Laboratoriya natijasi takrorlanishi uchun uning komponentlari ham qotirilishi kerak. Zaif ilova rasmi uchun `latest` emas, aniq versiya yorlig'ini (yoki rasm digest'ini) yozing: aks holda ertaga boshqa kod ishga tushadi va dars qadamlari mos kelmaydi. Bu yana bir xavfsizlik sabab: rasmni qayerdan olayotganingizni bilish 83-84-darslardagi supply chain mavzusiga bevosita bog'liq. Laboratoriya konteyneridan tashqariga chiqish yo'lini imkon qadar yoping (masalan, firewall qoidasi bilan); shunda zaif ilova yoki unga yuborilgan hujum kodi hisobingizdagi boshqa tizimlarga yetib bormaydi. Bu tavsiya kursning amaliy xulosasi; aniq buyruq muhitga bog'liq (firewall yoki Docker tarmoq sozlamasi).
 
 ### Laboratoriya daftari
 
@@ -338,7 +338,7 @@ export function lanExposedPorts(path: string): string[] {
 }
 ```
 
-Bu tekshiruv faqat matnni qidiradi va YAML'ni to'liq tahlil qilmaydi; real loyihada YAML parser ishlating. 85 va 86-darslarda CI/CD va Docker konfiguratsiyasini chuqurroq ko'ramiz.
+Bu tekshiruv faqat matnni qidiradi va YAML'ni to'liq tahlil qilmaydi; real loyihada YAML parser ishlating. 87 va 88-darslarda CI/CD va Docker konfiguratsiyasini chuqurroq ko'ramiz.
 
 ## Xulosa
 

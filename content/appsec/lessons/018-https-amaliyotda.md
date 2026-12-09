@@ -12,7 +12,7 @@ sources:
   - id: rfc8996
     note: "RFC 8996 (2021-yil mart, BCP 195): TLS 1.0 va TLS 1.1 ishlatilmasligi shart (MUST NOT)"
   - id: rfc8446
-    note: "TLS 1.3 spetsifikatsiyasi: protokol versiyasi, forward secrecy va handshake'ning umumiy maqsadi (batafsil 65-darsda)"
+    note: "TLS 1.3 spetsifikatsiyasi: protokol versiyasi, forward secrecy va handshake'ning umumiy maqsadi (batafsil 47-darsda)"
   - id: rfc6797
     note: "HSTS spetsifikatsiyasi: brauzer HTTPS'ni majburlaydi (batafsil 16-darsda)"
   - id: rfc5280
@@ -151,7 +151,7 @@ task:
 
 "Saytda HTTPS bor" jumlasi uch xil ma'noga ega bo'lishi mumkin: brauzer qulf belgisini ko'rsatadi; server TLS'ni to'g'ri sozlagan; ilova ichidagi barcha so'rovlar (mijoz kodi, mikroservislar, webhook'lar) sertifikatni haqiqatan tekshiradi. Birinchisi eng ko'rinadigani, ikkinchi va uchinchisi esa hujum ko'pincha o'tadigan joy. Production'dagi tipik muammolar: eski TLS versiyalari yoqib qo'yilgan, sertifikat muddati tugab sayt ishdan chiqadi (va jamoa panikaga tushib tekshiruvni o'chiradi), mijoz kodida `rejectUnauthorized: false` "vaqtincha" qolib ketadi, HTTPS sahifada `http://` resurslar yuklanadi, cookie'da `Secure` yo'q.
 
-OWASP Top 10:2025 da A04 Cryptographic Failures kategoriyasi shifrlashsiz uzatish va eskirgan yoki kuchsiz protokollar haqida savol beradi; uning tekshiruv ro'yxatida server sertifikati va ishonch zanjiri to'g'ri tekshirilayotgani ham bor (CWE-296 ham shu yerda). TLS 1.3 handshake va PKI mexanizmining ichki tuzilishi 65-66-darslarda; bu yerda dasturchi uchun amaliy tomon: qaysi versiya, qaysi sozlama, qanday xatolar, va sertifikat tekshiruvi aniq nimani tekshiradi.
+OWASP Top 10:2025 da A04 Cryptographic Failures kategoriyasi shifrlashsiz uzatish va eskirgan yoki kuchsiz protokollar haqida savol beradi; uning tekshiruv ro'yxatida server sertifikati va ishonch zanjiri to'g'ri tekshirilayotgani ham bor (CWE-296 ham shu yerda). TLS 1.3 handshake va PKI mexanizmining ichki tuzilishi 47-48-darslarda; bu yerda dasturchi uchun amaliy tomon: qaysi versiya, qaysi sozlama, qanday xatolar, va sertifikat tekshiruvi aniq nimani tekshiradi.
 
 HTTPS uchta narsani kafolatlaydi: maxfiylik (tinglovchi mazmunni ko'rmaydi), yaxlitlik (o'zgartirish sezilib qoladi) va server autentifikatsiyasi (siz aynan kerakli server bilan gaplashayotganingizni). Uchinchisi eng ko'p unutiladigani. Shifrlangan kanal noto'g'ri server bilan bo'lsa, foydasiz: hujumchi sizning nomingizdan "xavfsiz" kanal ochadi. Shu sababli sertifikat tekshiruvi TLS'ning ixtiyoriy emas, asosiy qismi.
 
@@ -393,7 +393,7 @@ Yopilmagani. Bu model sertifikat bekor qilinishini (revocation) ko'rmaydi; CA yo
 
 ## Qachon qo'llamaslik kerak
 
-- Hamma xavfsizlik sozlamasi bir xil darajada kerak emas. Faqat ichki, izolyatsiyalangan tarmoqdagi servislar orasida mTLS va ichki CA (66-dars) ko'proq mantiqli, ommaviy CA va wildcard emas.
+- Hamma xavfsizlik sozlamasi bir xil darajada kerak emas. Faqat ichki, izolyatsiyalangan tarmoqdagi servislar orasida mTLS va ichki CA (48-dars) ko'proq mantiqli, ommaviy CA va wildcard emas.
 - HSTS bilan birga `includeSubDomains` va preload'ni barcha subdomenlar HTTPS'da ekani aniq bo'lmaguncha yoqmang (16-dars).
 - TLS 1.3 ni yagona versiya qilish ayrim eski mijozlarni (eski Android, korporativ proxy'lar, IoT qurilmalari) uzib qo'yishi mumkin. Avtopark platformasida eski GPS trekerlar shu toifaga kirishi mumkin. Variant: ularni alohida endpoint'da TLS 1.2 bilan ushlash, asosiy endpoint'ni zaiflashtirmasdan (cheat sheet tavsiyasi).
 - Qisqa muddatli sertifikat va avtomatik yangilash ishonchli avtomatlashtirish va monitoringsiz xavf tug'diradi: yangilash jimgina to'xtasa, sayt muddat tugagach ishdan chiqadi. Muddat tugashi haqida ogohlantirish kerak.
