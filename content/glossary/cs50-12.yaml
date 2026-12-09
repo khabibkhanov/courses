@@ -1,4 +1,4 @@
-# CS50 12-13-darslar atamalari.
+# CS50 atamalari, darslar: 12, 13.
 - term: null-terminated byte string
   aliases: [NTBS]
   uz: "C dagi satr ko'rinishi: nolga teng bo'lmagan baytlar va ulardan keyin qiymati 0 bo'lgan bitta bayt. n belgili satr xotirada n + 1 bayt egallaydi."

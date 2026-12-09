@@ -79,7 +79,7 @@ Format (2-3 gap, o'zbek lotin, 60 so'zdan kam):
 - Matn hajmi: kamida 1100 so'z (kod bloklarisiz), maqsad 1500-2200. Chuqur mavzularda ko'proq.
 - Kamida bitta ` ```ts ` (yoki `js`, `tsx`) blok: validator shuni talab qiladi.
 - Boshqa darslarga havola: "(23-dars)" ko'rinishida, faqat `course.yaml`dagi raqam va mavzuga mos.
-- Boshqa kurslar bilan kesishish: CS50 50-51-darslar va Go 87-dars xavfsizlikka kirish darajasida, System Design 8-moduli infratuzilma darajasida. Ularni takrorlamang, kerak joyda havola bering.
+- Boshqa kurslar bilan kesishish: CS50 59-60-darslar va Go 87-dars xavfsizlikka kirish darajasida, System Design 8-moduli infratuzilma darajasida. Ularni takrorlamang, kerak joyda havola bering.
 
 ### "Misol" bo'limi: zaif kod, hujum, tuzatilgan kod
 

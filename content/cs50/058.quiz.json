@@ -2,114 +2,109 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Yakuniy loyiha uchun ikki g'oya bor: A - \"o'z oilangiz uchun oylik xarajatlar hisobi\", B - \"mahalliy ijtimoiy tarmoq: lenta, do'stlar, xabarlar, bildirishnomalar\". Muddat 7 hafta, haftasiga 8 soat. Qaysi tanlov va sabab eng to'g'ri?",
+      "q": "HTML sahifada kitobni o'chirish uchun `<form method=\"delete\" action=\"/books/7\">` yozildi. Tugma bosilganda nima bo'ladi?",
       "options": [
-        "B, chunki kattaroq loyiha har doim yuqori baholanadi",
-        "A, chunki foydalanuvchi va muammo ma'lum, MVP bir jumlada ifodalanadi va hajm muddatga sig'adi; B ning har bir qismi alohida loyiha",
-        "B, chunki ijtimoiy tarmoqda ko'proq texnologiya ishlatiladi",
-        "Farqi yo'q, hajm faqat README uzunligiga ta'sir qiladi"
+        "Brauzer DELETE so'rovini yuboradi va kitob o'chadi",
+        "Brauzer `delete` ni noto'g'ri qiymat deb hisoblaydi va GET /books/7 yuboradi - kitob ko'rsatiladi, o'chmaydi",
+        "Brauzer formani umuman yubormaydi va konsolga xato chiqaradi",
+        "Brauzer POST yuboradi, Flask uni avtomatik DELETE ga aylantiradi"
       ],
       "answer": 1,
-      "why": "Muvaffaqiyatli loyiha haqiqiy, o'zingiz biladigan muammoni muddat ichida boshidan oxirigacha yechadi. B ning hajmi 56 soatga sig'maydi va oxirida ishlaydigan oqimsiz qolish xavfi katta."
+      "why": "Forma `method` atributi faqat get, post va dialog ni qabul qiladi; boshqa qiymat sukutdagi GET ga tushadi. Shuning uchun HTML ilovada o'chirish `POST /books/7/delete` ko'rinishida quriladi."
     },
     {
-      "q": "Quyidagilardan qaysi biri to'g'ri yozilgan nofunksional talab?",
+      "q": "Flask hujjatlarida route funksiyasi \"view function\" deb ataladi. MVC nuqtai nazaridan u qaysi qism?",
       "options": [
-        "Ilova tez va qulay bo'lsin",
-        "Foydalanuvchi e'lonni yopa olsin",
-        "1000 e'lonli bazada kategoriya sahifasi 200 ms dan tez ochilsin",
-        "Ilovada e'lonlar jadvali bo'lsin"
+        "View - chunki HTML qaytaradi",
+        "Model - chunki bazaga murojaat qiladi",
+        "Controller - so'rovni qabul qilib, modelni chaqiradi va qaysi view yoki redirect qaytarishni hal qiladi",
+        "MVC'ning hech bir qismiga to'g'ri kelmaydi"
       ],
       "answer": 2,
-      "why": "Nofunksional talab tizim qanday ishlashini aytadi va tekshiriladigan raqamga ega. \"Tez va qulay\" tekshirib bo'lmaydi, e'lonni yopish esa funksional talab."
+      "why": "MVC'dagi view - Jinja shablon (yoki `jsonify`), model - SQL va qoidalar. Route funksiyasi ularni bog'laydi, ya'ni controller vazifasini bajaradi."
     },
     {
-      "q": "\"Sotuvchi sifatida men e'lonimni yopiq deb belgilashni xohlayman, toki menga ortiqcha qo'ng'iroq qilinmasin.\" Bu hikoyaning \"toki ...\" qismi nima uchun muhim?",
+      "q": "Bitta so'rov ichida `get_db()` uch marta chaqirildi, keyin ikkinchi so'rov keldi va unda ham bir marta chaqirildi. Jami nechta ulanish ochiladi?",
+      "options": ["4", "1", "3", "2"],
+      "answer": 3,
+      "why": "Birinchi so'rovda ulanish `g.db` da saqlanadi va qayta ishlatiladi (1 ta). `g` so'rov tugaganda tozalanadi va teardown ulanishni yopadi, shuning uchun ikkinchi so'rov yangisini ochadi (yana 1 ta)."
+    },
+    {
+      "q": "Dasturchi testlarda `app.config[\"DATABASE\"] = \":memory:\"` qo'ydi. Birinchi so'rov jadval yaratib kitob qo'shdi, ikkinchi so'rov esa `no such table: books` berdi. Sababi?",
       "options": [
-        "U sababni saqlaydi: imkoniyat kerakmi va qanday amalga oshirilishini (masalan, yopiq e'londa telefonni yashirish) shu sababdan kelib chiqib hal qilish mumkin",
-        "U faqat grammatik shablon talabi, mazmunga ta'sir qilmaydi",
-        "U ma'lumotlar bazasidagi jadval nomini belgilaydi",
-        "U hikoyani nofunksional talabga aylantiradi"
+        "`get_db()` har so'rovda yangi ulanish ochadi, `:memory:` esa har ulanishga alohida bo'sh baza beradi",
+        "`commit()` chaqirilmagan",
+        "SQLite xotiradagi bazada jadval yaratishga ruxsat bermaydi",
+        "`teardown_appcontext` jadvallarni o'chiradi"
       ],
       "answer": 0,
-      "why": "Sabab qismi talabning maqsadini beradi. Maqsad ma'lum bo'lsa, qabul mezonlari to'g'ri yoziladi va keyin \"bu kerakmi\" degan savolga javob topiladi."
+      "why": "Har `:memory:` ulanishi mustaqil baza. Bir nechta ulanish bitta xotira bazasini ko'rishi uchun `file:nom?mode=memory&cache=shared` URI va `uri=True` kerak."
     },
     {
-      "q": "Vazifalar baholari jami 38 soat. Zaxira koeffitsienti 1,5, haftasiga 8 soat ajratasiz. Loyiha taxminan necha haftada tugaydi?",
+      "q": "`create_book()` `INSERT` bajaradi, lekin `commit()` chaqirmaydi. Route 303 bilan kitob sahifasiga redirect qiladi. Keyingi `GET /books/1` nima qaytaradi va nega?",
       "options": [
-        "Taxminan 5 hafta (38 / 8)",
-        "Taxminan 3 hafta (38 / 8 / 1,5)",
-        "Taxminan 12 hafta (38 · 1,5 / 8 · 2)",
-        "Taxminan 8 hafta (38 · 1,5 = 57 soat, 57 / 8 ≈ 7,1, yuqoriga yaxlitlanadi)"
-      ],
-      "answer": 3,
-      "why": "Avval zaxira qo'shiladi: 38 · 1,5 = 57 soat. Keyin haftalik vaqtga bo'linadi: 57 / 8 ≈ 7,1, qisman hafta ham to'liq hafta sifatida rejalashtiriladi."
-    },
-    {
-      "q": "Bitta foydalanuvchi o'z telefonida ishlatadigan, internetsiz ham ishlashi kerak bo'lgan taymer-ilova uchun qaysi texnologiya eng mos?",
-      "options": [
-        "Flask + SQLite, chunki har qanday loyihaga server kerak",
-        "Faqat brauzer: HTML/CSS/JavaScript",
-        "C, chunki taymer tez ishlashi kerak",
-        "Flask + JSON API + fetch"
-      ],
-      "answer": 1,
-      "why": "Ma'lumot boshqa odamlar bilan bo'lishilmaydi va grafik interfeys kerak - server ortiqcha murakkablik va internetga bog'liqlik qo'shadi. Brauzerning o'zi yetarli."
-    },
-    {
-      "q": "Mahalla e'lonlari sxemasida narx `INTEGER` (so'mda) va `NULL` ruxsat etilgan. Nima uchun narx `REAL` emas?",
-      "options": [
-        "SQLite REAL tipini qo'llab-quvvatlamaydi",
-        "INTEGER ustunga NULL yozib bo'lmaydi",
-        "Floating-point qiymatlar o'nli kasrlarni aniq saqlamaydi (0,1 + 0,2 muammosi); so'mda tiyin ishlatilmagani uchun butun son aniq va yetarli",
-        "REAL ustunda indeks yaratib bo'lmaydi"
+        "200, chunki `INSERT` darhol diskka yoziladi",
+        "500, chunki tranzaksiya ochiq qolgan",
+        "404, chunki commit qilinmagan tranzaksiya ulanish teardown'da yopilganda bekor bo'ladi",
+        "303, chunki Flask redirect'ni takrorlaydi"
       ],
       "answer": 2,
-      "why": "Pulni floating-point'da saqlash yaxlitlash xatolariga olib keladi. Eng kichik birlikdagi butun son aniq; NULL esa \"kelishiladi\" holatini bildiradi."
+      "why": "Python `sqlite3` INSERT oldidan tranzaksiya ochadi. Commit'siz `close()` o'zgarishni saqlamaydi, shuning uchun keyingi so'rov kitobni topmaydi va controller 404 qaytaradi."
     },
     {
-      "q": "SQLite prototipida `PRAGMA foreign_keys = ON` yozilmagan. Mavjud bo'lmagan `category_id = 99` bilan e'lon qo'shilsa nima bo'ladi?",
+      "q": "Nega muvaffaqiyatli `POST /books` dan keyin sahifa to'g'ridan-to'g'ri emas, 303 redirect bilan qaytariladi?",
       "options": [
-        "Qator jimgina qo'shiladi: SQLite'da foreign key tekshiruvi sukut bo'yicha o'chiq, shuning uchun prototip sxemadagi xatoni ko'rsatmaydi",
-        "IntegrityError: FOREIGN KEY constraint failed",
-        "SQLite avtomatik 99-kategoriyani yaratadi",
-        "So'rov sintaksis xatosi bilan rad etiladi"
+        "303 javob 200 dan tezroq yuboriladi",
+        "Aks holda foydalanuvchi sahifani yangilasa brauzer POST ni qayta yuboradi va kitob ikki marta yaratiladi",
+        "Jinja shablonlari POST so'roviga javob bera olmaydi",
+        "HTTP standarti POST'ga 200 qaytarishni taqiqlaydi"
+      ],
+      "answer": 1,
+      "why": "Post/Redirect/Get: redirect'dan keyin brauzerning oxirgi so'rovi GET bo'ladi va uni yangilash xavfsiz. Validatsiya xatosida esa forma 400 bilan qaytariladi, redirect qilinmaydi."
+    },
+    {
+      "q": "Route `@app.get(\"/books/<int:book_id>\")`. `GET /books/abc` va `GET /books/99` (bunday kitob yo'q) uchun javoblar qanday farq qiladi?",
+      "options": [
+        "Ikkalasi 404, lekin `/books/abc` da route umuman mos kelmaydi (konverter rad etadi), `/books/99` da esa route ishlaydi va `abort(404)` chaqiradi",
+        "`/books/abc` 400, `/books/99` 404",
+        "`/books/abc` 500 (int() xatosi), `/books/99` 404",
+        "Ikkalasi ham 200 bo'sh sahifa bilan"
       ],
       "answer": 0,
-      "why": "SQLite'da foreign key'lar har ulanishda alohida yoqiladi. Yoqilmasa, REFERENCES yozuvi tekshirilmaydi va noto'g'ri ma'lumot bazaga tushadi."
+      "why": "`int` konverteri faqat raqamli segmentni qabul qiladi, shuning uchun `abc` hech qaysi route'ga mos kelmaydi. `99` esa funksiyaga yetadi, model `None` qaytaradi va controller 404 beradi."
     },
     {
-      "q": "Loyiha davomida har hafta \"yana bitta kichik imkoniyat\" qo'shilmoqda va MVP 5-haftada ham tayyor emas. Bu hodisa nima deyiladi va unga qarshi eng yaxshi chora qaysi?",
+      "q": "Kitoblar ro'yxati sahifasi 50 ta kitobni oladi, keyin sikl ichida har kitob uchun muallif nomini alohida `SELECT` bilan so'raydi. Bitta sahifaga nechta SQL so'rov ketadi va qanday tuzatiladi?",
       "options": [
-        "Refactoring; kodni qayta yozish",
-        "Regressiya; testlar sonini oshirish",
-        "Merge conflict; branch'larni ko'paytirish",
-        "Scope creep; MoSCoW bilan ustuvorlik, ochiq \"Won't\" ro'yxati va MVP tayyor bo'lmaguncha yangi imkoniyat qo'shmaslik"
+        "50; indeks qo'shish kerak",
+        "1; SQLite so'rovlarni avtomatik birlashtiradi",
+        "100; `LIMIT` qo'shish kerak",
+        "51; bitta `JOIN` bilan 1 ta so'rovga tushiriladi"
       ],
       "answer": 3,
-      "why": "Hajmning sezdirmasdan o'sishi - scope creep. \"Won't\" ro'yxati va MVP'ni birinchi tugatish qoidasi yangi istaklarni ongli qarorga aylantiradi."
+      "why": "1 ta ro'yxat so'rovi + 50 ta muallif so'rovi = 51 (N+1 muammosi). `books` va `authors` ni `JOIN` qilib, hammasini bitta so'rovda olish mumkin."
     },
     {
-      "q": "Qabul mezoni: \"sarlavha bo'shliqlarsiz 5-80 belgi\". Bu mezon uchun qaysi testlar to'plami eng ko'p xatoni ushlaydi?",
+      "q": "JSON API'da muvaffaqiyatli `DELETE /api/books/7` uchun eng mos javob qaysi?",
       "options": [
-        "Faqat \"Bolalar velosipedi\" (oddiy holat)",
-        "4, 5, 80 va 81 belgili sarlavhalar hamda chetida bo'shliqlari bor \"  Velo  \"",
-        "Faqat bo'sh sarlavha",
-        "1000 ta tasodifiy uzunlikdagi sarlavha, natijani tekshirmasdan"
+        "303 va `Location: /api/books`",
+        "204 No Content, tanasiz",
+        "200 va HTML sahifa \"O'chirildi\"",
+        "201 Created"
       ],
       "answer": 1,
-      "why": "Xatolar chegaralarda: chegaraning ikkala tomoni (4/5 va 80/81) off-by-one'ni, bo'shliqli holat esa strip qilinmaganini ushlaydi. Natijasi tekshirilmagan test hech narsani tasdiqlamaydi."
+      "why": "API mijozi redirect'ga muhtoj emas. 204 \"bajarildi, qaytaradigan tana yo'q\" degani; 201 esa yangi resurs yaratilganda va `Location` bilan qaytariladi."
     },
     {
-      "q": "Kutubxona hisobi loyihasida eng katta xavf \"o'quvchi o'zi kitob berishni belgilab qo'yishi\" deb topildi. Rejada bunga qanday javob berish to'g'ri?",
+      "q": "Tahrirlash route'ida `db.execute(\"UPDATE books SET title = ?, author = ?, year = ?\", (t, a, y))` yozildi. Natija qanday bo'ladi?",
       "options": [
-        "Kitob berish tugmasini o'quvchi sahifasida yashirish yetarli",
-        "Bu xavfni README'ning cheklovlar bo'limiga yozib, hech narsa qilmaslik",
-        "Rolni session'da saqlash, har holat o'zgartiruvchi route'da bitta umumiy funksiya bilan tekshirish va o'quvchi nomidan POST yuborib 403 kutadigan test yozish",
-        "Ma'lumotlar bazasini faqat o'qish rejimida ochish"
+        "Xato: `UPDATE` uchun `WHERE` majburiy",
+        "Faqat birinchi kitob yangilanadi",
+        "Jadvaldagi barcha kitoblar bir xil nom, muallif va yilga ega bo'ladi",
+        "Hech narsa o'zgarmaydi, chunki `id` berilmagan"
       ],
       "answer": 2,
-      "why": "Tugmani yashirish himoya emas: POST so'rovni qo'lda yuborish mumkin. Ruxsat serverda, har route'da tekshirilishi va test bilan tasdiqlanishi kerak."
+      "why": "`WHERE` siz `UPDATE` barcha qatorlarga qo'llanadi. To'g'risi - `... WHERE id = ?` va `book_id` parametr sifatida; `cursor.rowcount == 1` tekshiruvi xatoni ko'rsatadi."
     }
   ]
 }

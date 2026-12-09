@@ -2,114 +2,99 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Bir xil qidiruv kodida frontier'dan tugun olish `frontier.popleft()` dan `frontier.pop()` ga almashtirildi (deque). Nima o'zgaradi?",
+      "q": "Quyidagi kod nima chiqaradi?\n\nconst fs = [];\nfor (var i = 0; i < 3; i++) fs.push(() => i);\nconsole.log(fs.map((f) => f()).join(\" \"));",
+      "options": ["0 1 2", "undefined undefined undefined", "3 3 3", "ReferenceError"],
+      "answer": 2,
+      "why": "var funksiya scope'iga ega, shuning uchun butun sikl uchun bitta i bor. Funksiyalar uni sikl tugagandan keyin o'qiydi, u paytda i = 3. let bilan har iteratsiya o'z nusxasini olib, 0 1 2 chiqardi."
+    },
+    {
+      "q": "Serverdan JSON'da 64-bitli ID 9007199254740993 keldi va JavaScript uni oddiy son (number) sifatida o'qidi. Nima bo'ladi?",
       "options": [
-        "Hech narsa: ikkalasi ham eng qisqa yo'lni topadi",
-        "Algoritm BFS dan DFS ga aylanadi: yechim topiladi, lekin eng qisqa bo'lishi kafolatlanmaydi",
-        "Algoritm A* ga aylanadi, chunki oxirgi qo'shilgan tugun maqsadga yaqinroq",
-        "Algoritm cheksiz tsiklga tushadi, chunki stack ko'rilgan tugunlarni eslamaydi"
+        "Hech narsa: number 64-bitli butun sonlarni aniq saqlaydi",
+        "Qiymat jimgina 9007199254740992 ga yaxlitlanadi, chunki number - double va 2^53 dan keyin qo'shni qiymatlar orasidagi masofa 2",
+        "TypeError chiqadi, chunki son juda katta",
+        "Qiymat avtomatik BigInt ga aylanadi"
       ],
       "answer": 1,
-      "why": "popleft - queue (FIFO, BFS), pop - stack (LIFO, DFS). DFS chuqurga ketadi va optimal yo'lni kafolatlamaydi; ko'rilganlarni eslash esa frontier turidan mustaqil."
+      "why": "number - IEEE 754 double, 53 bit aniqlik. Number.MAX_SAFE_INTEGER = 2^53 - 1; undan kattalarida toq sonlar ifodalanmaydi va eng yaqin juft qiymatga yaxlitlanadi, xato chiqmaydi. Bunday ID'larni satr yoki BigInt sifatida saqlash kerak."
     },
     {
-      "q": "Labirint jadvalida greedy best-first 24 ta tugun kengaytirib 22 qadamlik yo'l, A* esa 44 ta tugun kengaytirib 20 qadamlik yo'l topdi. Greedy'ning yo'li nega uzunroq?",
+      "q": "Python'da `if items:` bilan ro'yxat bo'sh emasligini tekshirishga o'rgangan dasturchi JavaScript'da `if (items) { ... }` yozdi, items = []. Natija?",
       "options": [
-        "Manhattan masofasi greedy uchun admissible emas",
-        "Greedy priority queue o'rniga stack ishlatadi",
-        "Greedy faqat h(n) ga qaraydi va allaqachon yurilgan narx g(n) ni hisobga olmaydi",
-        "Greedy maqsadni frontier'ga qo'shilganda tekshiradi"
-      ],
-      "answer": 2,
-      "why": "Greedy \"maqsadga yaqin ko'ringan\" tugunni tanlaydi, aylanib o'tish narxi uning qarorida aks etmaydi. A* f = g + h bilan ikkalasini hisobga oladi."
-    },
-    {
-      "q": "Panjarada endi diagonal yurish ham bitta qadam (narx 1) deb ruxsat etildi. (0, 0) dan (4, 4) gacha devorsiz. Manhattan masofasi haqida qaysi gap to'g'ri?",
-      "options": [
-        "U 8 deydi, haqiqiy eng kichik narx 4: evristika narxni oshirib baholaydi va admissible emas",
-        "U 4 deydi, demak admissible va consistent",
-        "U 8 deydi, haqiqiy narx ham 8: evristika aniq",
-        "Diagonal yurishda har qanday evristika admissible bo'ladi"
-      ],
-      "answer": 0,
-      "why": "|4| + |4| = 8, lekin 4 ta diagonal qadam yetadi. h(n) > h*(n) - admissible shart buzilgan, A* optimallik kafolatini yo'qotadi."
-    },
-    {
-      "q": "Evristikaning admissible bo'lishi ta'rifi qaysi?",
-      "options": [
-        "h(n) har doim musbat va maqsadga yaqinlashganda kamayadi",
-        "h(n) har bir qo'shni uchun bir xil miqdorda o'zgaradi",
-        "h(n) haqiqiy qolgan narxga aynan teng",
-        "Har bir n uchun h(n) ≤ h*(n): maqsadgacha haqiqiy eng kichik narxdan hech qachon katta emas"
+        "Blok bajarilmaydi, chunki bo'sh massiv falsy",
+        "TypeError, chunki massivni boolean'ga aylantirib bo'lmaydi",
+        "Blok faqat strict mode'da bajariladi",
+        "Blok bajariladi, chunki har qanday obyekt, jumladan bo'sh massiv, truthy"
       ],
       "answer": 3,
-      "why": "Admissible evristika - qolgan narxning quyi chegarasi. Aniq tenglik shart emas (h = 0 ham admissible)."
+      "why": "JavaScript'da falsy qiymatlar ro'yxati qisqa: false, 0, -0, 0n, \"\", null, undefined, NaN. [] va {} obyekt bo'lgani uchun truthy. To'g'ri tekshiruv: items.length > 0."
     },
     {
-      "q": "A* da h(n) = 0 deb olinsa (barcha qadamlar narxi 1), algoritm o'zini qanday tutadi?",
-      "options": [
-        "Greedy best-first kabi, chunki faqat bitta had qoladi",
-        "Optimal yo'l topadi, lekin BFS/Dijkstra kabi ko'p tugun kengaytiradi",
-        "Optimal bo'lmagan yo'l qaytarishi mumkin, chunki evristika noto'g'ri",
-        "DFS kabi chuqurga ketadi"
-      ],
-      "answer": 1,
-      "why": "h = 0 admissible, shuning uchun optimallik saqlanadi, lekin f = g bo'lib, A* Dijkstra'ga (bir xil narxda BFS ga) aylanadi va yo'nalishsiz qidiradi."
+      "q": "Foydalanuvchi sozlamasida sukut bo'yicha ovoz balandligi 50, foydalanuvchi esa ataylab 0 ni tanlagan (volume = 0). Qaysi ifoda 0 ni saqlab qoladi?",
+      "options": ["volume ?? 50", "volume || 50", "volume == null ? 0 : 50", "Boolean(volume) ? volume : 50"],
+      "answer": 0,
+      "why": "|| chap qiymat har qanday falsy bo'lsa (0 ham) o'ngini oladi va 50 qaytaradi. ?? faqat null va undefined da o'ng qiymatni oladi, shuning uchun 0 saqlanadi."
     },
     {
-      "q": "Tic-tac-toe uchun 9! = 362 880, sanalgan tugallangan o'yinlar esa 255 168. Farqning asosiy sababi nima?",
+      "q": "`[10, 9, 1, 100].sort()` natijasi qanday va nima uchun?",
       "options": [
-        "9! simmetrik o'yinlarni ikki marta sanaydi",
-        "255 168 faqat X yutgan o'yinlar",
-        "Ko'p o'yinlar kimdir uchtani terganda 9-yurishdan oldin tugaydi, 9! esa har doim 9 ta yurish deb sanaydi",
-        "9! ga qonuniy bo'lmagan yurishlar ham kiradi, masalan band katakka yurish"
+        "[1, 9, 10, 100], chunki sort sonlarni o'sish tartibida saralaydi",
+        "[100, 10, 9, 1], chunki sukut bo'yicha kamayish tartibi",
+        "[1, 10, 100, 9], chunki argumentsiz sort elementlarni satr sifatida leksikografik solishtiradi",
+        "TypeError, chunki solishtirish funksiyasi majburiy"
       ],
       "answer": 2,
-      "why": "9! - erta tugashni hisobga olmagan ketma-ketliklar. Erta tugagan o'yinda qolgan yurishlarning barcha tartiblari bitta o'yinga birlashadi, shuning uchun haqiqiy son kam."
+      "why": "Solishtirish funksiyasi berilmasa, elementlar satrga aylantirilib solishtiriladi: \"100\" < \"9\", chunki birinchi belgilar \"1\" < \"9\". Sonlar uchun sort((a, b) => a - b)."
     },
     {
-      "q": "MAX tugunining birinchi bolasi qiymati 6 bo'ldi. Ikkinchi bola - MIN tuguni; uning birinchi bolasi 4 qaytardi. Alpha-beta MIN tugunining qolgan bolalari bilan nima qiladi va nima uchun?",
-      "options": [
-        "Kesadi: MIN tugun qiymati ko'pi bilan 4, MAX esa allaqachon 6 ga ega",
-        "Hammasini ko'radi: qolgan bolalarda 10 bo'lishi mumkin",
-        "Kesadi, lekin natija minimaxdan farq qilishi mumkin",
-        "Faqat oxirgi bolani ko'radi"
-      ],
-      "answer": 0,
-      "why": "MIN ≤ 4 < 6 = alpha, ya'ni alpha ≥ beta. MAX bu tarmoqni hech qachon tanlamaydi, natija minimax bilan bir xil qoladi."
-    },
-    {
-      "q": "Tarmoqlanish koeffitsienti b = 36, chuqurlik d = 6. Ideal yurish tartibida alpha-beta taxminan nechta barg ko'radi?",
-      "options": [
-        "36^6 ≈ 2,2 · 10^9 - minimax bilan bir xil",
-        "36^3 = 46 656",
-        "36 · 6 = 216",
-        "6^36"
-      ],
+      "q": "Quyidagi kod nima chiqaradi?\n\nfunction makeCounter() { let n = 0; return () => ++n; }\nconst a = makeCounter();\nconst b = makeCounter();\na(); a();\nconsole.log(a(), b());",
+      "options": ["3 4", "3 1", "1 1", "ReferenceError: n is not defined"],
       "answer": 1,
-      "why": "Ideal tartibda O(b^(d/2)): 36^3 = 46 656 tartibida (aniqrog'i, Knuth-Moore formulasi b^3 + b^3 - 1 ≈ 93 ming barg beradi). Tarmoqlanish amalda √36 = 6 ga tushadi."
+      "why": "Har makeCounter chaqiruvi yangi n yaratadi va qaytgan funksiya (closure) aynan o'sha n ni eslab qoladi. a uchinchi chaqiruvda 3, b esa o'z n i bilan birinchi marta 1 qaytaradi."
     },
     {
-      "q": "Shannon soni 10^120 qanday olingan?",
+      "q": "Izohlar sahifasida foydalanuvchi matni `comment.innerHTML = text` bilan chiqariladi. Hujumchi matn sifatida `<img src=x onerror=\"...\">` yuboradi. Nima sodir bo'ladi va qanday tuzatiladi?",
       "options": [
-        "Shaxmatdagi qonuniy pozitsiyalarni kompyuterda sanab",
-        "64 katakka 32 figurani joylashtirish usullari soni",
-        "Har yurishda 120 ta tanlov borligidan",
-        "Bir juft yurishga taxminan 10^3 variant va o'yin ~40 juft yurish: (10^3)^40"
+        "Brauzer innerHTML dagi barcha atributlarni bloklaydi, xavf yo'q",
+        "Faqat <script> teglari xavfli, img xavfsiz",
+        "Rasm sahifada ko'rinmaydi, boshqa hech narsa bo'lmaydi; tuzatish shart emas",
+        "Satr HTML sifatida tahlil qilinadi, rasm yuklanmay onerror dagi kod boshqa foydalanuvchilar sahifasida bajariladi (XSS); matnni textContent bilan qo'yish kerak"
       ],
       "answer": 3,
-      "why": "Shannon 1950 maqolasida o'yin daraxti hajmini qo'pol baholagan: (10^3)^40 = 10^120. Pozitsiyalar soni (~4,8 · 10^44) boshqa, ancha kichik kattalik."
+      "why": "innerHTML satrni HTML sifatida tahlil qiladi. innerHTML orqali qo'shilgan <script> bajarilmaydi, lekin onerror kabi atributlardagi kod bajariladi. textContent esa satrni oddiy matn sifatida qo'yadi."
     },
     {
-      "q": "Depth-limited minimax 4 yarim yurish chuqurlikda ishlaydi. 5-yarim yurishda farzin yo'qotiladigan yurishni u \"yaxshi\" deb tanladi. Bu qanday hodisa va nima yordam beradi?",
+      "q": "Sahifada <div id=\"outer\"><button id=\"btn\">Bos</button></div> bor, ikkalasiga ham click listener qo'shilgan. Tugma bosilganda outer ning listener'ida e.target va e.currentTarget nima bo'ladi?",
       "options": [
-        "Alpha-beta xatosi; pruning'ni o'chirish kerak",
-        "Ufq effekti: xavf chuqurlik chegarasidan narida. Chuqurroq qidirish yoki aniqroq baholash funksiyasi yordam beradi",
-        "Evristika admissible emas; A* ga o'tish kerak",
-        "Minimax raqibni noto'g'ri modellashtirgan; utility'ni teskari qilish kerak"
+        "e.target = btn, e.currentTarget = outer",
+        "e.target = outer, e.currentTarget = btn",
+        "Ikkalasi ham outer",
+        "outer listener'i umuman chaqirilmaydi, chunki hodisa btn da sodir bo'ldi"
+      ],
+      "answer": 0,
+      "why": "Hodisa btn da sodir bo'lgan (target) va bubbling bilan outer ga ko'tarilgan. currentTarget - hozir ishlayotgan listener o'rnatilgan element, ya'ni outer."
+    },
+    {
+      "q": "Ro'yxatga elementlar JavaScript orqali doim qo'shilib turadi va har birida \"o'chirish\" tugmasi bor. Eng ishonchli yondashuv qaysi?",
+      "options": [
+        "Sahifa yuklanganda document.querySelectorAll(\".delete\") ga listener qo'shish",
+        "Ro'yxatning o'ziga bitta click listener qo'yib, e.target.closest(\".delete\") bilan bosilgan tugmani aniqlash (event delegation)",
+        "Har bir tugmaga onclick atributini innerHTML bilan yozish",
+        "setInterval bilan har soniyada yangi tugmalarga listener qo'shish"
       ],
       "answer": 1,
-      "why": "Baholash funksiyasi chegara tugunida faqat taxmin; chegaradan keyingi oqibatni ko'rmaydi (horizon effect). Chuqurlik yoki baholash sifati bu trade-off'ni hal qiladi."
+      "why": "querySelectorAll faqat chaqiruv paytidagi elementlarni topadi, keyin qo'shilganlar listener'siz qoladi. Bubbling tufayli otadagi bitta listener barcha, jumladan kelajakdagi tugmalarni ham ushlaydi."
+    },
+    {
+      "q": "Forma uchun `button.addEventListener(\"click\", save)` yozildi, save ichida ma'lumot ro'yxatga qo'shiladi. Foydalanuvchi maydonda Enter bossa, sahifa qayta yuklanib, ro'yxat yo'qoladi. To'g'ri tuzatish qaysi?",
+      "options": [
+        "Formaga action=\"#\" qo'shish",
+        "keydown listener'ida Enter ni bloklash",
+        "form ga submit listener qo'yib, uning boshida e.preventDefault() chaqirish",
+        "save funksiyasini setTimeout ichiga o'rash"
+      ],
+      "answer": 2,
+      "why": "Enter formani tugma bosilmasdan yuboradi va standart harakat - sahifani qayta yuklash. submit eventi tugma va Enter ikkalasini ushlaydi, preventDefault esa standart yuborishni bekor qiladi."
     }
   ]
 }
