@@ -49,7 +49,7 @@ quiz:
       - "Shart emas: bitta joydagi aniq switch ko'pincha eng o'qiladigan yechim; polimorfizm bir xil shart bir necha joyda takrorlanganda yoki tarmoqlar murakkab bo'lganda foyda beradi"
       - "Yo'q, polimorfizm har doim sekinroq"
     answer: 2
-    explain: "Repeated Switches smell'i (74-dars) takror haqida. Fowler ham polimorfizmni har bir shart uchun emas, takrorlangan switch'lar yoki asosiy holat va uning variantlari bo'lganda tavsiya qiladi."
+    explain: "Repeated Switches smell'i (73-dars) takror haqida. Fowler ham polimorfizmni har bir shart uchun emas, takrorlangan switch'lar yoki asosiy holat va uning variantlari bo'lganda tavsiya qiladi."
   - q: "`function render(order: Order, isPreview: boolean)` ichida `isPreview` bo'yicha uch joyda tarmoq bor. Chaqiruvchilar doim literal `true`/`false` uzatadi. Qaysi refaktoring?"
     options:
       - "Introduce Special Case"
@@ -196,7 +196,7 @@ Fowler 10-bobni ("Simplifying Conditional Logic") shu fikr bilan boshlaydi: shar
 
 Bularga yaqin ikkita refaktoring boshqa boblarda: **Remove Flag Argument** (11-bob, API refaktoringlari) va **Replace Control Flag with Break** (ilgari Remove Control Flag deb atalgan).
 
-Bu darsda 26-dars (guard clause) va 27-dars (switch va polimorfizm) mavzularini Fowler katalogi nuqtai nazaridan yig'amiz: endi ular alohida usullar emas, bir-biridan keyin qo'llanadigan qadamlar zanjiri.
+Bu darsda 25-dars (guard clause) va 26-dars (switch va polimorfizm) mavzularini Fowler katalogi nuqtai nazaridan yig'amiz: endi ular alohida usullar emas, bir-biridan keyin qo'llanadigan qadamlar zanjiri.
 
 ## Chuqurroq: har bir refaktoringning nozik joyi
 
@@ -218,15 +218,15 @@ Mexanikada yon ta'sirlarni tekshirish kerak: agar shartlardan birida side effect
 
 Fowler shartli ifodalarni ikki uslubga bo'ladi. Birinchisi: ikkala tarmoq ham normal xatti-harakat - bunda `if/else` to'g'ri, chunki u ikkala yo'lning teng og'irligini ko'rsatadi. Ikkinchisi: bitta tarmoq normal, ikkinchisi g'ayrioddiy holat. G'ayrioddiy holat uchun shart va erta qaytish - bu guard clause. U o'quvchiga "bu funksiyaning asosiy ishi emas, agar shunday bo'lsa, chiqib ketamiz" deydi.
 
-Fowler bu yerda "bitta kirish, bitta chiqish" qoidasiga ochiq qarshi chiqadi: uning fikricha, bu qoida foydali emas va aniqlik muhimroq. Guard clause haqidagi batafsil muhokama va kognitiv murakkablik bilan bog'liqligi 26-darsda.
+Fowler bu yerda "bitta kirish, bitta chiqish" qoidasiga ochiq qarshi chiqadi: uning fikricha, bu qoida foydali emas va aniqlik muhimroq. Guard clause haqidagi batafsil muhokama va kognitiv murakkablik bilan bog'liqligi 25-darsda.
 
 ### Replace Conditional with Polymorphism
 
-Fowler polimorfizmni ikki holat uchun tavsiya qiladi. Birinchi: tur bo'yicha switch bir necha joyda takrorlanadi (Repeated Switches, 74-dars) - har bir tur uchun klass yaratib, switch'larni yo'qotish. Ikkinchi: asosiy holat va uning variantlari - umumiy mantiq superklassda, variantlar subklasslarda faqat farq qiladigan qismni override qiladi.
+Fowler polimorfizmni ikki holat uchun tavsiya qiladi. Birinchi: tur bo'yicha switch bir necha joyda takrorlanadi (Repeated Switches, 73-dars) - har bir tur uchun klass yaratib, switch'larni yo'qotish. Ikkinchi: asosiy holat va uning variantlari - umumiy mantiq superklassda, variantlar subklasslarda faqat farq qiladigan qismni override qiladi.
 
 Fowler bu refaktoringni ham har bir shart uchun tavsiya qilmaydi. Ko'p shartlar oddiy `if/else` va `switch` sifatida yaxshi qoladi. Polimorfizm murakkab, takrorlanuvchi tarmoqlanishda foyda beradi.
 
-TypeScript'da klass ierarxiyasidan tashqari ikki muqobil bor (27-dars): faqat ma'lumot farq qilsa - lookup jadval (`Record<Kind, Config>`), xatti-harakat farq qilsa - funksiyalar jadvali yoki discriminated union bilan `never` tekshiruvi. Bular ham Repeated Switches'ni bitta joyga yig'adi.
+TypeScript'da klass ierarxiyasidan tashqari ikki muqobil bor (26-dars): faqat ma'lumot farq qilsa - lookup jadval (`Record<Kind, Config>`), xatti-harakat farq qilsa - funksiyalar jadvali yoki discriminated union bilan `never` tekshiruvi. Bular ham Repeated Switches'ni bitta joyga yig'adi.
 
 ### Introduce Special Case
 
@@ -240,7 +240,7 @@ Fowler bu yerda bir nechta implementatsiya variantini ko'rsatadi: alohida klass,
 
 Ba'zi kod bo'laklari faqat ma'lum shart rost bo'lganda ishlaydi: kvadrat ildiz faqat musbat son uchun, chegirma foizi 0 va 1 orasida. Bu farazlar ko'pincha yashirin va faqat algoritmni tahlil qilib topiladi. Assertion bu farazni ochiq yozadi.
 
-Fowler muhim chegarani ko'rsatadi: assertion faqat **dasturchi xatosi** uchun. Agar shart yolg'on bo'lsa, demak kodda xato bor. Tashqi kirishni (foydalanuvchi ma'lumoti, API javobi) assertion bilan tekshirmaslik kerak: u uchun validatsiya va xato qaytarish (47-48-darslar). Yana bir nozik jihat: dastur xatti-harakati assertion'ga bog'liq bo'lmasligi kerak. U o'chirilsa ham kod bir xil ishlashi lozim, shuning uchun uni qo'shish refaktoring hisoblanadi. Fowler ham hamma joyga assertion qo'yishni emas, faqat rost bo'lishi shart bo'lgan narsalar uchun qo'yishni tavsiya qiladi.
+Fowler muhim chegarani ko'rsatadi: assertion faqat **dasturchi xatosi** uchun. Agar shart yolg'on bo'lsa, demak kodda xato bor. Tashqi kirishni (foydalanuvchi ma'lumoti, API javobi) assertion bilan tekshirmaslik kerak: u uchun validatsiya va xato qaytarish (45-46-darslar). Yana bir nozik jihat: dastur xatti-harakati assertion'ga bog'liq bo'lmasligi kerak. U o'chirilsa ham kod bir xil ishlashi lozim, shuning uchun uni qo'shish refaktoring hisoblanadi. Fowler ham hamma joyga assertion qo'yishni emas, faqat rost bo'lishi shart bo'lgan narsalar uchun qo'yishni tavsiya qiladi.
 
 ### Remove Flag Argument va Replace Control Flag with Break
 

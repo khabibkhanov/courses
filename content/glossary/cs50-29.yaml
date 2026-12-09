@@ -1,95 +1,198 @@
-# CS50 29-30-darslar atamalari.
+# CS50 atamalari, darslar: 31, 32, 33, 34, 35.
 - term: binary tree
   aliases: [ikkilik daraxt]
   uz: "Har tugunning eng ko'pi bilan ikkita, chap va o'ng deb nomlangan bolasi bor daraxt."
   course: cs50
-  lesson: 29
+  lesson: 31
 - term: binary search tree
   aliases: [BST]
   uz: "Har tugunda chap qism daraxtdagi barcha kalitlar kichik, o'ngdagilari katta bo'lgan binary tree. Qidirish, qo'shish va o'chirish daraxt balandligiga teng O(h) vaqt oladi."
   course: cs50
-  lesson: 29
+  lesson: 31
 - term: in-order
   aliases: [in-order traversal]
   uz: "Daraxtni chap qism daraxt, tugun, o'ng qism daraxt tartibida aylanish. BST da kalitlarni o'sish tartibida beradi."
   course: cs50
-  lesson: 29
+  lesson: 31
 - term: pre-order
   aliases: [pre-order traversal]
   uz: "Daraxtni tugun, chap, o'ng tartibida aylanish. Birinchi element ildiz; daraxt shaklini saqlash va nusxalash uchun qulay."
   course: cs50
-  lesson: 29
+  lesson: 31
 - term: post-order
   aliases: [post-order traversal]
   uz: "Daraxtni chap, o'ng, tugun tartibida aylanish. Tugun bolalaridan keyin qayta ishlanadi, shuning uchun daraxtni free qilish aynan shu tartibda bajariladi."
   course: cs50
-  lesson: 29
+  lesson: 31
 - term: in-order voris
   aliases: [in-order successor]
   uz: "Tugun kalitidan keyingi eng kichik kalit; ikki bolali tugunda o'ng qism daraxtning eng chap tuguni. BST dan ikki bolali tugunni o'chirishda ishlatiladi."
   course: cs50
-  lesson: 29
+  lesson: 31
 - term: degenerate daraxt
   aliases: [degenerate tree]
   uz: "Har tugunda bittadan bola bo'lgan, shakli linked list'ga aylangan daraxt. Balandligi n - 1, shuning uchun BST amallari O(n) bo'ladi; saralangan kirish shunday daraxt beradi."
   course: cs50
-  lesson: 29
+  lesson: 31
 - term: AVL daraxti
   aliases: [AVL tree]
   uz: "Har tugunda chap va o'ng qism daraxt balandliklari farqi 1 dan oshmaydigan o'z-o'zini balanslovchi BST (1962). Balandligi taxminan 1.44 · log₂ n dan oshmaydi."
   course: cs50
-  lesson: 29
+  lesson: 31
 - term: red-black tree
   uz: "Tugunlari qizil yoki qora rangli, rang qoidalari orqali muvozanat saqlanadigan o'z-o'zini balanslovchi BST. Balandligi 2 · log₂(n + 1) dan oshmaydi."
   course: cs50
-  lesson: 29
+  lesson: 31
 - term: LCG
   aliases: [linear congruential generator]
   uz: "Psevdotasodifiy sonlar generatori: x(k+1) = (a · x(k) + c) mod m. Bir xil boshlang'ich qiymatdan har doim bir xil ketma-ketlik beradi."
   course: cs50
-  lesson: 29
+  lesson: 31
 - term: hash funksiya
   aliases: [hash function]
   uz: "Kalitni butun songa aylantiradigan funksiya; son bucket'lar soniga qoldiq bilan keltirilib, massiv indeksiga aylanadi. Deterministik, tez va bir tekis bo'lishi kerak."
   course: cs50
-  lesson: 30
+  lesson: 33
 - term: hash table
   uz: "Kalitning hash'i bo'yicha massiv katagiga (bucket'ga) to'g'ridan-to'g'ri murojaat qiladigan lug'at tuzilmasi. Qidirish o'rtacha O(1), eng yomon holatda O(n)."
   course: cs50
-  lesson: 30
+  lesson: 33
 - term: collision
   aliases: [to'qnashuv]
   uz: "Ikki xil kalitning bir xil indeksga tushishi. Bucket'lar soni chekli bo'lgani uchun muqarrar va separate chaining yoki open addressing bilan hal qilinadi."
   course: cs50
-  lesson: 30
+  lesson: 33
 - term: separate chaining
   uz: "Collision'ni hal qilish usuli: har bucket - linked list boshi, bir xil indeksli kalitlar shu ro'yxatda saqlanadi."
   course: cs50
-  lesson: 30
+  lesson: 33
 - term: open addressing
   uz: "Collision'ni hal qilish usuli: hamma element massivning o'zida, band katak uchrasa ma'lum qoida bo'yicha boshqa bo'sh katak qidiriladi."
   course: cs50
-  lesson: 30
+  lesson: 33
 - term: linear probing
   uz: "Open addressing'ning eng sodda turi: band katakdan keyin navbatdagi katakka (i + 1, i + 2, ...) o'tish. Primary clustering'ga moyil."
   course: cs50
-  lesson: 30
+  lesson: 33
 - term: load factor
   aliases: [to'lish koeffitsiyenti]
   uz: "Hash table'dagi elementlar sonining bucket'lar soniga nisbati: α = n / m. Separate chaining'da o'rtacha zanjir uzunligi."
   course: cs50
-  lesson: 30
+  lesson: 33
 - term: rehashing
   aliases: [qayta hashlash]
   uz: "Bucket'lar soni o'zgarganda har bir elementning indeksini yangi m bo'yicha qayta hisoblab, yangi joyiga ko'chirish."
   course: cs50
-  lesson: 30
+  lesson: 33
 - term: trie
   aliases: [prefiks daraxt]
   uz: "Satr kalitlarni harfma-harf saqlaydigan daraxt: har tugun bitta prefiks, bolasi keyingi harf. Qidirish O(k), k - so'z uzunligi."
   course: cs50
-  lesson: 30
+  lesson: 34
 - term: FNV-1a
   uz: "Fowler-Noll-Vo hash funksiyasining varianti: har bayt uchun avval xor, keyin FNV prime'ga ko'paytirish. 32-bitli varianti 2166136261 dan boshlanadi."
   course: cs50
-  lesson: 30
+  lesson: 33
+- term: graph
+  aliases: [graf]
+  uz: "Vertex'lar va ularni bog'lovchi edge'lar to'plami. Yo'nalgan yoki yo'nalmagan, vaznli yoki vaznsiz bo'lishi mumkin; daraxt va linked list uning xususiy holi."
+  course: cs50
+  lesson: 35
+- term: vertex
+  aliases: [vertices]
+  uz: "Grafning tuguni (uchi): chorraha, odam, veb-sahifa yoki qidiruv holati. Graf algoritmlari vertex'lar bo'ylab yuradi."
+  course: cs50
+  lesson: 35
+- term: adjacency matrix
+  aliases: [qo'shnilik matritsasi]
+  uz: "V x V o'lchamli jadval: katak [a][b] a dan b ga qirra bor-yo'qligini (yoki vaznini) saqlaydi. Qirra tekshiruvi O(1), lekin xotira V^2."
+  course: cs50
+  lesson: 35
+- term: adjacency list
+  aliases: [qo'shnilar ro'yxati]
+  uz: "Har vertex uchun uning qo'shnilari ro'yxati (odatda linked list). Xotira V + E tartibida; siyrak graflar uchun standart tanlov."
+  course: cs50
+  lesson: 35
+- term: BFS
+  aliases: [breadth-first search]
+  uz: "Boshlang'ich vertex'dan queue yordamida qatlam-qatlam yuradigan qidiruv. Vaznsiz grafda qirralar soni bo'yicha eng qisqa yo'lni topadi; vaqti list bilan O(V + E)."
+  course: cs50
+  lesson: 35
+- term: DFS
+  aliases: [depth-first search]
+  uz: "Iloji boricha chuqurga borib, boshi berk joyda orqaga qaytadigan qidiruv; rekursiya yoki stack bilan yoziladi. Sikl, komponent va topological sort uchun ishlatiladi."
+  course: cs50
+  lesson: 35
+- term: topological sort
+  aliases: [topologik tartiblash]
+  uz: "Yo'nalgan asiklik grafning vertex'larini har strelkaning boshi oxiridan oldin keladigan qatorga tizish. Siklli grafda mavjud emas."
+  course: cs50
+  lesson: 35
+- term: DAG
+  aliases: []
+  uz: "Directed acyclic graph: sikli yo'q yo'nalgan graf. Bog'liqliklar va git tarixi shunday ifodalanadi; faqat DAG da topological tartib bor."
+  course: cs50
+  lesson: 35
+- term: Dijkstra algoritmi
+  aliases: [Dijkstra]
+  uz: "Manfiy bo'lmagan vaznli grafda eng qisqa yo'lni topadi: har safar priority queue dan eng kichik masofali vertex'ni oladi. Binary heap bilan O((V + E) log V)."
+  course: cs50
+  lesson: 35
+- term: tombstone
+  uz: "Open addressing jadvalida o'chirilgan katakning maxsus belgisi: qidiruv undan o'tib ketadi, qo'shish esa uni qayta ishlatadi. Katakni shunchaki bo'shatish klasterdagi keyingi kalitlarni yo'qotadi."
+  course: cs50
+  lesson: 33
+- term: hash flooding
+  aliases: [HashDoS]
+  uz: "Hujum: hujumchi hash funksiyani bilib, hammasi bitta bucket'ga tushadigan kalitlar yuboradi va jadvalni O(n) ga sekinlashtiradi. Tuzlangan (keyed) hash, masalan SipHash, himoya qiladi."
+  course: cs50
+  lesson: 33
+- term: primary clustering
+  uz: "Linear probing'da band kataklarning uzun bloklarga yopishishi: blok uzaygan sari unga tushgan har yangi kalit uni yana uzaytiradi."
+  course: cs50
+  lesson: 33
+- term: radix tree
+  aliases: [siqilgan trie, compressed trie]
+  uz: "Siqilgan trie: yagona bolali va so'z tugatmaydigan tugunlar otasi bilan birlashadi, qirra harflar ketma-ketligi bilan belgilanadi. Tugunlar va xotira ancha kam."
+  course: cs50
+  lesson: 34
+- term: autocomplete
+  aliases: [avtoto'ldirish]
+  uz: "Kiritilgan prefiks bo'yicha mos so'zlarni taklif qilish. Trie'da prefiks tuguniga tushib, qism daraxtni alifbo tartibida aylanish bilan amalga oshiriladi."
+  course: cs50
+  lesson: 34
+- term: priority queue
+  aliases: [ustuvorlik navbati]
+  uz: "Har elementning ustuvorligi bor ADT: doim eng kichik (yoki eng katta) ustuvorlikli element chiqadi. Stack va queue - uning xususiy hollari; odatda binary heap bilan quriladi."
+  course: cs50
+  lesson: 32
+- term: binary heap
+  aliases: [min-heap, max-heap]
+  uz: "To'liq binary tree, unda har ota o'z bolalaridan katta emas (min-heap) yoki kichik emas (max-heap). Massivda saqlanadi; ildizda eng kichik (katta) kalit, qo'shish va olish O(log n). Xotiradagi heap bilan bir xil emas."
+  course: cs50
+  lesson: 32
+- term: complete binary tree
+  aliases: [to'liq binary tree]
+  uz: "Oxirgi sathdan boshqa hamma sathi to'la, oxirgi sathi esa chapdan o'ngga teshiksiz to'ldirilgan binary tree. Shu tufayli massivda pointersiz saqlanadi va balandligi ⌊log₂ n⌋ bo'ladi."
+  course: cs50
+  lesson: 32
+- term: sift-up
+  aliases: [sift up]
+  uz: "Heap oxiriga qo'yilgan kalitni otasidan kichik ekan, u bilan almashtirib yuqoriga ko'tarish. Insert shunday bajariladi, eng ko'pi bilan ⌊log₂ n⌋ qadam."
+  course: cs50
+  lesson: 32
+- term: sift-down
+  aliases: [sift down]
+  uz: "Ildizdagi kalitni ikki bolaning kichigi bilan (min-heapda), u katta bo'lsa, almashtirib pastga tushirish. Extract-min va heapify shunga tayanadi."
+  course: cs50
+  lesson: 32
+- term: heapify
+  aliases: [build-heap]
+  uz: "Massivni heapga aylantirish: ichki tugunlarni oxirgisidan ildizgacha sift-down qilish. n ta insertdan farqli, O(n) vaqt oladi."
+  course: cs50
+  lesson: 32
+- term: heapsort
+  aliases: [heap sort]
+  uz: "Max-heap quradi, so'ng ildizni oxirgi element bilan almashtirib heapni kichraytirib boradi. Θ(n log n), O(1) qo'shimcha xotira, lekin stable emas."
+  course: cs50
+  lesson: 32

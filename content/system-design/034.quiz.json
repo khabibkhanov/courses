@@ -2,99 +2,94 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Gilbert va Lynch isbotida CAP'dagi \"C\" nimani anglatadi?",
+      "q": "Servisda HTTP so'rov davomiyligi `Date.now()` farqi bilan o'lchanadi va ba'zan manfiy qiymat chiqadi. Asosiy sabab va yechim qaysi?",
       "options": [
-        "ACID'dagi consistency - invariantlar saqlanishi",
-        "Linearizability (atomic consistency) - bitta nusxa va real vaqt tartibi",
-        "Eventual consistency",
-        "Serializability"
+        "CPU juda tez - nanosekundli taymer kerak",
+        "Wall-clock NTP yoki leap second tufayli orqaga sakragan - davomiylikni monotonic soat bilan o'lchash kerak",
+        "Node.js event loop bloklangan - worker thread kerak",
+        "Vaqt zonasi noto'g'ri - UTC ga o'tish kerak"
       ],
       "answer": 1,
-      "why": "CAP'dagi C har bir operatsiya bitta markaziy server bajargandek atomik ko'rinishini talab qiladi. Bu ACID'dagi C dan butunlay boshqa narsa."
+      "why": "Time-of-day soat sakrashi mumkin. Davomiylik uchun faqat oldinga yuradigan monotonic soat (performance.now, process.hrtime) ishlatiladi."
     },
     {
-      "q": "Jamoa \"bizning tizim CA - partition'ga chidamlilikni qurbon qildik\" deydi. Tizim uch serverda ishlaydi. Eng to'g'ri baho qaysi?",
-      "options": [
-        "To'g'ri, CA tizimlar keng tarqalgan",
-        "Partition tarmoq xossasi va tanlab bo'lmaydi; bu aslida partition'dagi xatti-harakat aniqlanmagan degani",
-        "Faqat bitta data-markazda bo'lsa to'g'ri",
-        "Agar sinxron replikatsiya bo'lsa to'g'ri"
-      ],
-      "answer": 1,
-      "why": "Bir nechta tugun bo'lsa partition bo'ladi. Haqiqiy tanlov faqat partition paytida C va A orasida."
+      "q": "Server kvars generatori 200 ppm drift qiladi va NTP'siz qoldi. Bir kunda soat taxminan qanchaga adashadi?",
+      "options": ["0.2 s", "1.7 s", "17 s", "200 s"],
+      "answer": 2,
+      "why": "200 µs/s × 86 400 s = 17.28 s."
     },
     {
-      "q": "PostgreSQL primary va bitta async replika. Partition'da replika tomonida yozish mumkin emas, replikadan o'qish esa eskirgan bo'lishi mumkin. CAP bo'yicha bu tizim qanday?",
+      "q": "NTP almashuvida t0 = 0, t1 = 50, t2 = 51, t3 = 21 (ms, har biri o'z soati bo'yicha). Klient offset'i qancha?",
+      "options": ["Klient 40 ms orqada", "Klient 40 ms oldinda", "Klient 10 ms orqada", "Offset 0"],
+      "answer": 0,
+      "why": "θ = ((t1 - t0) + (t2 - t3)) / 2 = (50 + 30) / 2 = 40 ms. Musbat θ server soati oldinda, ya'ni klient 40 ms orqada ekanini bildiradi."
+    },
+    {
+      "q": "Ikki hodisa uchun Lamport vaqtlari L(a) = 3 va L(b) = 7. Nima deyish mumkin?",
       "options": [
-        "CP",
-        "AP",
-        "Na CP, na AP: minority tomonda yozish mavjud emas va o'qish linearizable emas",
-        "CA"
+        "a albatta b dan oldin bo'lgan (a → b)",
+        "b a dan oldin bo'lgan",
+        "b → a emas; lekin a → b yoki a va b concurrent bo'lishi mumkin",
+        "a va b albatta concurrent"
       ],
       "answer": 2,
-      "why": "Kleppmann ko'rsatganidek, ko'p real tizimlar bu ikki yorliqning hech biriga mos kelmaydi."
+      "why": "Lamport clock faqat a → b dan L(a) < L(b) ni kafolatlaydi. Teskarisi to'g'ri emas, shuning uchun concurrency'ni aniqlab bo'lmaydi. Lekin L(b) > L(a) bo'lgani uchun b → a bo'lishi mumkin emas."
     },
     {
-      "q": "PACELC'ning \"ELC\" qismi qaysi savolga javob beradi?",
+      "q": "Vector clock qiymatlari V(a) = [2,1,0] va V(b) = [1,2,0]. Ular orasidagi munosabat qanday?",
+      "options": ["a → b", "b → a", "a va b concurrent", "a va b bir xil hodisa"],
+      "answer": 2,
+      "why": "Birinchi komponentda a katta, ikkinchisida b katta. Hech biri ikkinchisidan komponentlar bo'yicha kichik emas, demak concurrent."
+    },
+    {
+      "q": "A tugun soati B dan 30 ms oldinda. Klient A orqali x=1 yozdi, keyin uni o'qib, B orqali x=2 yozdi (10 ms keyin). Baza wall-clock LWW ishlatadi. Natija qanday?",
       "options": [
-        "Partition paytida qaysi tugun lider bo'ladi",
-        "Partition bo'lmaganda ham latency va consistency orasidagi tanlov",
-        "Ma'lumot qancha vaqt saqlanadi",
-        "Klient qaysi regionga yo'naltiriladi"
+        "x = 2, chunki u keyin yozilgan",
+        "x = 1 bo'lishi mumkin - sababiy jihatdan keyingi yozuv jimgina yo'qoladi",
+        "Baza konflikt xatosi qaytaradi",
+        "Ikkala qiymat ham siblings sifatida saqlanadi"
       ],
       "answer": 1,
-      "why": "Replikatsiyali tizimda sinxron tasdiqlash latency'ni oshiradi, async esa eskirgan o'qishga yo'l ochadi. Bu har bir so'rovda, partition'siz ham bor."
+      "why": "B dagi vaqt belgisi A nikidan kichik bo'lib chiqadi va LWW eski qiymatni tanlaydi. Wall-clock LWW soat farqi ichidagi tartibni kafolatlamaydi."
     },
     {
-      "q": "Uch replika: lider Toshkentda, RTT Olmaota 25 ms, Frankfurt 80 ms. Majority (3 dan 2) quorum bilan yozish latency'si taxminan qancha?",
-      "options": ["~1 ms", "~25 ms", "~80 ms", "~105 ms"],
+      "q": "HLC holati (101, 1) bo'lgan tugunga xabar (105, 3) keldi, lokal fizik soat pt = 99. Yangi holat qanday?",
+      "options": ["(101, 2)", "(105, 4)", "(105, 0)", "(99, 0)"],
       "answer": 1,
-      "why": "Lider + eng yaqin replika quorum hosil qiladi; uzoq replikani kutish shart emas."
+      "why": "l = max(101, 105, 99) = 105. l faqat xabardagi l_m ga teng, demak c = c_m + 1 = 4."
     },
     {
-      "q": "Abadi'ning 2012 yildagi tasnifiga ko'ra standart Cassandra va Dynamo qaysi sinfda?",
-      "options": ["PC/EC", "PA/EL", "PC/EL", "PA/EC"],
-      "answer": 1,
-      "why": "Partition'da mavjudlikni, normal ishda past latency'ni tanlaydi (async replikatsiya, lokal javob)."
-    },
-    {
-      "q": "Brewer 2017 yilda Spanner'ni \"amalda CA\" deyish mumkinligini nima bilan asoslaydi?",
+      "q": "Spanner'da TrueTime noaniqligi ε o'rtacha 4 ms dan 20 ms ga oshdi. Nima bo'ladi?",
       "options": [
-        "TrueTime CAP teoremasini aylanib o'tadi",
-        "Spanner partition paytida ham linearizability va to'liq mavjudlikni beradi",
-        "Google xususiy tarmog'i tufayli partition juda kam, mavjudlik 5 ta to'qqizdan yuqori, lekin texnik jihatdan u CP",
-        "Spanner eventual consistency ishlatadi"
+        "External consistency buziladi",
+        "Tranzaksiyalar tartibi tasodifiy bo'lib qoladi",
+        "To'g'rilik saqlanadi, lekin commit wait uzayib, yozish latency'si oshadi",
+        "Spanner avtomatik ravishda LWW ga o'tadi"
       ],
       "answer": 2,
-      "why": "CAP chegarasi saqlanadi: partition bo'lsa Spanner consistency'ni tanlaydi. Faqat partition ehtimoli infratuzilma tufayli juda past."
+      "why": "Commit wait kamida 2ε kutadi. ε katta bo'lsa kutish uzayadi, lekin vaqt belgilari tartibi kafolati saqlanadi."
     },
     {
-      "q": "Brewer fikriga ko'ra tugun javob kutib cheksiz qayta urinishi CAP nuqtai nazaridan nimani anglatadi?",
-      "options": ["A ni tanlash", "C ni tanlash", "P ni rad etish", "Hech narsani"],
+      "q": "CockroachDB'da max-offset 500 ms. Tugun soati klasterning ko'pchiligidan 450 ms farq qila boshladi. Nima bo'ladi?",
+      "options": [
+        "Hech narsa, chegara 500 ms",
+        "Tugun o'zini o'chiradi, chunki farq max-offset'ning 80% idan (400 ms) oshdi",
+        "Tugun avtomatik soatini to'g'rilaydi va ishlashda davom etadi",
+        "Klaster LWW rejimiga o'tadi"
+      ],
       "answer": 1,
-      "why": "Javob bermay kutish - consistency uchun availability'dan voz kechish. Partition aslida timeout qarori."
+      "why": "Consistency soat taxminiga tayangani uchun, taxmin buzilish xavfi bo'lganda tugun to'xtashni afzal ko'radi."
     },
     {
-      "q": "Partition paytida fleet tizimida qaysi operatsiyani PA (lokal bajarib, keyin birlashtirish) qilish eng xavfsiz?",
+      "q": "Oflayn ishlaydigan mobil ilova va veb-panel bir yozuvni tahrirlaydi. Concurrent o'zgarishlarni aniqlash uchun eng mos mexanizm qaysi?",
       "options": [
-        "Dvigatelni masofadan bloklash komandasi",
-        "Bitta mashinaga haydovchi tayinlash",
-        "Trekerdan kelgan GPS nuqtalarini qabul qilish",
-        "Yoqilg'i kartasidan limitsiz pul yechish"
+        "Wall-clock vaqt belgisi va LWW",
+        "Lamport clock",
+        "HLC",
+        "Version vector (replikalar yoki qurilmalar bo'yicha)"
       ],
-      "answer": 2,
-      "why": "GPS nuqtalari (device_id, vaqt, seq) bo'yicha idempotent va konfliktsiz birlashadi. Qolganlari uniqueness yoki xavfsizlik talab qiladi."
-    },
-    {
-      "q": "Cassandra'da RF=3, yozish va o'qish QUORUM. Bu haqida qaysi gap to'g'ri?",
-      "options": [
-        "Bu linearizability kafolatlaydi",
-        "Yozuv faqat 2 ta replikaga yuboriladi",
-        "W + R > RF bo'lgani uchun o'qish oxirgi tasdiqlangan yozuv bilan kesishadi, lekin LWW va concurrent yozuvlar tufayli bu linearizability emas",
-        "Partition'da ikkala tomon ham yozishni qabul qiladi"
-      ],
-      "answer": 2,
-      "why": "Yozuv barcha replikalarga yuboriladi, level faqat nechta javob kutilishini belgilaydi. Kesishish recency'ga yordam beradi, lekin to'liq linearizability bermaydi."
+      "answer": 3,
+      "why": "Faqat vector clock oilasi concurrency'ni aniqlaydi. Lamport va HLC umumiy tartib beradi, lekin concurrent yozuvlarni ajratmaydi."
     }
   ]
 }

@@ -51,7 +51,7 @@ quiz:
       - "Funksiyalar alfavit tartibida joylashtirilmagan"
       - "Jamoa clean code'ni bilmaydi"
     answer: 1
-    explain: "Bo'lish o'z-o'zidan yukni kamaytirmaydi. Agar yordamchilar bir-biriga chambarchas bog'liq bo'lsa, o'quvchi baribir hammasini bir vaqtda boshida ushlashi kerak, lekin endi ular turli joyda. Bu 21-darsdagi Martin va Ousterhout bahsining markaziy nuqtasi."
+    explain: "Bo'lish o'z-o'zidan yukni kamaytirmaydi. Agar yordamchilar bir-biriga chambarchas bog'liq bo'lsa, o'quvchi baribir hammasini bir vaqtda boshida ushlashi kerak, lekin endi ular turli joyda. Bu 20-darsdagi Martin va Ousterhout bahsining markaziy nuqtasi."
 task:
   title: "GPS trek tahlilchisining kognitiv yukini kamaytirish"
   prompt: |
@@ -188,18 +188,18 @@ Kod o'qishda boshida ushlab turiladigan narsalarga misollar:
 - **Qisqartmalar va ma'nosiz nomlar.** `d`, `tmp`, `data2`. O'quvchi har birining ma'nosini kontekstdan tiklaydi va eslab qoladi.
 - **Bog'liq holatlar.** `isLoading`, `hasError`, `data` uchta alohida o'zgaruvchi bo'lsa, o'quvchi qaysi kombinatsiyalar mumkin ekanini o'zi bilishi kerak.
 - **Yashirin birliklar.** `timeout = 30` - soniyami, millisekundmi? `distance` - metrmi, kilometrmi?
-- **Ichma-ichlik.** To'rtinchi darajadagi `if` ichida o'quvchi yuqoridagi uchta shartni ham eslab turadi. SonarSource'ning *Cognitive Complexity* metrikasi aynan shuni hisobga oladi: u ichma-ichlik uchun qo'shimcha "jarima" beradi (97-dars).
+- **Ichma-ichlik.** To'rtinchi darajadagi `if` ichida o'quvchi yuqoridagi uchta shartni ham eslab turadi. SonarSource'ning *Cognitive Complexity* metrikasi aynan shuni hisobga oladi: u ichma-ichlik uchun qo'shimcha "jarima" beradi (35-dars).
 - **Masofa.** O'zgaruvchi 60 qator yuqorida e'lon qilinib, pastda ishlatilsa, o'quvchi uni o'sha masofa davomida eslab turadi.
 
 ### Lokallik
 
 Kognitiv yukni kamaytirishning eng samarali usuli - **lokallik**: savolga javob savol tug'ilgan joyda bo'lsin. Tip shu joyda ko'rinsa, chaqiruvchi kodga borish shart emas. Konstanta nomi biznes qoidasini aytsa, hujjatni qidirish shart emas. Bog'liq kod bir joyda tursa, fayllar o'rtasida sakrash shart emas.
 
-Bu yerda nozik nuqta bor: lokallik va dekompozitsiya ba'zan bir-biriga zid. Kodni kichik funksiyalarga bo'lish ma'lumotni nom ortiga yashiradi va bu yaxshi, agar o'quvchiga ichini bilish kerak bo'lmasa. Lekin agar funksiyalar bir-biriga chambarchas bog'liq bo'lsa (biri ikkinchisi o'rnatgan holatga tayansa), o'quvchi baribir hammasini o'qishi kerak, faqat endi ular turli joyda. Ousterhout buni "entanglement" (chigallik) deb ataydi va bu Martin bilan bahsining asosiy mavzularidan biri bo'lgan (21-dars).
+Bu yerda nozik nuqta bor: lokallik va dekompozitsiya ba'zan bir-biriga zid. Kodni kichik funksiyalarga bo'lish ma'lumotni nom ortiga yashiradi va bu yaxshi, agar o'quvchiga ichini bilish kerak bo'lmasa. Lekin agar funksiyalar bir-biriga chambarchas bog'liq bo'lsa (biri ikkinchisi o'rnatgan holatga tayansa), o'quvchi baribir hammasini o'qishi kerak, faqat endi ular turli joyda. Ousterhout buni "entanglement" (chigallik) deb ataydi va bu Martin bilan bahsining asosiy mavzularidan biri bo'lgan (20-dars).
 
 ### Ko'rinmaslik: eng qimmat yuk
 
-Ousterhout murakkablikning ikki sababini ko'rsatadi: **dependencies** (bog'liqliklar) va **obscurity** (noaniqlik). Noaniqlik - muhim ma'lumot ko'rinmasligi. U "unknown unknowns" ni keltirib chiqaradi va o'qish narxining eng xavfli qismi shu: o'quvchi kodni diqqat bilan o'qib chiqadi, hammasini tushunganiga ishonadi, lekin muhim narsa koddan umuman ko'rinmaydi. Masalan, yangi `VehicleType` qo'shilganda hisobot modulidagi `switch`ni ham yangilash kerakligi. Bunday holatni TypeScript'da exhaustive `switch` (27-dars) yoki to'g'ri joylashtirilgan komment ko'rinadigan qiladi.
+Ousterhout murakkablikning ikki sababini ko'rsatadi: **dependencies** (bog'liqliklar) va **obscurity** (noaniqlik). Noaniqlik - muhim ma'lumot ko'rinmasligi. U "unknown unknowns" ni keltirib chiqaradi va o'qish narxining eng xavfli qismi shu: o'quvchi kodni diqqat bilan o'qib chiqadi, hammasini tushunganiga ishonadi, lekin muhim narsa koddan umuman ko'rinmaydi. Masalan, yangi `VehicleType` qo'shilganda hisobot modulidagi `switch`ni ham yangilash kerakligi. Bunday holatni TypeScript'da exhaustive `switch` (26-dars) yoki to'g'ri joylashtirilgan komment ko'rinadigan qiladi.
 
 ### O'quvchi kim?
 
@@ -270,7 +270,7 @@ console.log(findRefuelIndexes(readings, { minRiseLiters: 20, minReadingsBetweenE
 Nima o'zgardi va nima uchun:
 
 - **Birlik tipda.** `liters` maydon nomi "foiz yoki litr?" savolini yopadi.
-- **`f` bayrog'i olib tashlandi.** U chegarani yashirin ravishda yarmiga tushirardi. Endi chaqiruvchi kerakli chegarani o'zi beradi. Ikki xil rejim kerak bo'lsa, u ikki xil `RefuelThresholds` obyekti sifatida nom bilan ifodalanadi. Boolean argumentlar haqida 23-darsda batafsil.
+- **`f` bayrog'i olib tashlandi.** U chegarani yashirin ravishda yarmiga tushirardi. Endi chaqiruvchi kerakli chegarani o'zi beradi. Ikki xil rejim kerak bo'lsa, u ikki xil `RefuelThresholds` obyekti sifatida nom bilan ifodalanadi. Boolean argumentlar haqida 22-darsda batafsil.
 - **`10` nomlandi va hujjatlandi.** Komment nima uchun bu qiymat kerakligini aytadi: bu koddan o'qib bo'lmaydigan ma'lumot.
 - **`continue` bilan ichma-ichlik kamaydi.** O'quvchi ikki darajali shartni emas, ketma-ket ikkita oddiy shartni o'qiydi.
 - **`isSameEvent` tushuntiruvchi o'zgaruvchi.** Murakkab shart nom oldi, o'quvchi uni hisoblashi emas, o'qishi kifoya.
@@ -282,13 +282,13 @@ Kod uzunroq bo'ldi. Lekin o'quvchi endi hech narsani tiklashi yoki eslab qolishi
 - **Juda kichik scope.** `for (let i = 0; ...)` uch qatorli siklda `i` ni `readingIndex` deb atash yukni kamaytirmaydi, balki shovqin qo'shadi. Nom uzunligi scope'ga mos bo'lishi kerak (15-dars).
 - **Domen konvensiyalari.** Matematik yoki geometrik kodda `lat`, `lng`, `dx`, `dy` hammaga ma'lum. Ularni "to'liq" nomlarga almashtirish formulani o'qishni qiyinlashtiradi.
 - **Tushuntirishni haddan oshirish.** Har bir qatorga komment yoki har bir shartga alohida o'zgaruvchi qo'shish o'quvchiga ko'proq matn beradi, kamroq ma'lumot emas. Maqsad - o'quvchi ushlab turishi kerak bo'lgan narsalarni kamaytirish, matnni ko'paytirish emas.
-- **"O'qilishi oson" subyektiv bo'lib qolganda.** Jamoada bitta odamga tushunarli uslub boshqasiga noqulay bo'lishi mumkin. Bunday bahslarda shaxsiy did emas, jamoa kelishuvi va avtomatlashtirilgan vositalar (Prettier, ESLint) hal qiladi (36-37-darslar).
-- **Performance-kritik joylar.** Juda kam hollarda o'qiluvchanlikdan voz kechish oqlanadi, lekin faqat o'lchov bilan va izohlangan holda (99-dars).
+- **"O'qilishi oson" subyektiv bo'lib qolganda.** Jamoada bitta odamga tushunarli uslub boshqasiga noqulay bo'lishi mumkin. Bunday bahslarda shaxsiy did emas, jamoa kelishuvi va avtomatlashtirilgan vositalar (Prettier, ESLint) hal qiladi (33-34-darslar).
+- **Performance-kritik joylar.** Juda kam hollarda o'qiluvchanlikdan voz kechish oqlanadi, lekin faqat o'lchov bilan va izohlangan holda (98-dars).
 
 ## Stack'da: TypeScript, NestJS, React
 
 - **TypeScript tiplari - lokal hujjat.** `function update(id: string, patch: Partial<Vehicle>)` o'quvchiga bazaning sxemasini ochishga hojat qoldirmaydi. `any` va `as` esa aksincha, barcha savollarni o'quvchiga qaytaradi.
-- **Discriminated union bog'liq holatlarni yo'qotadi.** React'da `isLoading`, `error`, `data` uchta alohida `useState` o'rniga `{ status: "loading" } | { status: "error"; error: Error } | { status: "success"; data: Trip[] }` - o'quvchi qaysi kombinatsiyalar mumkinligini tip orqali biladi (45-dars).
+- **Discriminated union bog'liq holatlarni yo'qotadi.** React'da `isLoading`, `error`, `data` uchta alohida `useState` o'rniga `{ status: "loading" } | { status: "error"; error: Error } | { status: "success"; data: Trip[] }` - o'quvchi qaysi kombinatsiyalar mumkinligini tip orqali biladi (42-dars).
 - **NestJS'dagi yashirin bog'liqliklar.** Global interceptor yoki guard so'rov kontekstini o'zgartirsa, controller'ni o'qigan odam buni ko'rmaydi. Bu "unknown unknowns" ning klassik manbai. Bunday xatti-harakat dekorator orqali controller'da ko'rinadigan qilinsa, o'qish narxi pasayadi.
 - **React hook'lari ichidagi effektlar.** `useEffect` ichida boshqa state'ni sinxronlash zanjirlari o'quvchini render tartibini boshida simulyatsiya qilishga majbur qiladi. React hujjatlari bunday effektlarning ko'pini keraksiz deb hisoblaydi (92-dars).
 

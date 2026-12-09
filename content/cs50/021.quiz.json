@@ -2,74 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "`int n = 7; int *p = &n; *p = *p + 3;` dan keyin `n` nimaga teng?",
-      "options": ["7", "Kompilyatsiya xatosi", "10", "n ning manzili 3 ga oshadi"],
-      "answer": 2,
-      "why": "`*p` - p ko'rsatgan joydagi int, ya'ni n ning o'zi. Unga 7 + 3 = 10 yoziladi."
-    },
-    {
-      "q": "Brauzer muhitida (wasm32) `sizeof(double *)` nechaga teng?",
-      "options": ["4", "8", "16", "sizeof(double) bilan bir xil bo'lgani uchun 8"],
-      "answer": 0,
-      "why": "Pointer o'lchami ko'rsatilgan tipga emas, manzil kengligiga bog'liq. wasm32 da manzil 32 bit = 4 bayt; x86-64 da 8 bayt bo'lardi."
-    },
-    {
-      "q": "Little-endian kompyuterda `int n = 0x0A0B0C0D;` 1000-manzildan boshlanadi. 1000-manzildagi bayt qaysi?",
-      "options": ["0x0A", "0x0B", "0x00", "0x0D"],
-      "answer": 3,
-      "why": "Little-endian tartibda sonning eng kichik bayti (0x0D) eng kichik manzilda turadi; 1003-manzilda 0x0A bo'ladi."
-    },
-    {
-      "q": "Funksiya ichida `int *p;` e'lon qilinib, darhol `*p = 5;` yozildi. Nima bo'ladi?",
+      "q": "9 saylovchi: 4 tasi \"A, B, C\", 3 tasi \"C, B, A\", 2 tasi \"B, C, A\". Plurality g'olibi, IRV g'olibi va Condorcet g'olibi kim?",
       "options": [
-        "p avtomatik NULL bo'lgani uchun dastur doim aniq xato bilan to'xtaydi",
-        "Noma'lum manzilga yoziladi: segfault, boshqa o'zgaruvchining jim buzilishi yoki NULL murojaati - undefined behavior",
-        "Kompilyator p uchun avtomatik int ajratadi va 5 ni yozadi",
-        "Kompilyatsiya xatosi: p initsializatsiya qilinmagan"
+        "A, A, A",
+        "A, C, B",
+        "A, B, B",
+        "C, C, B"
       ],
       "answer": 1,
-      "why": "Lokal pointer tozalanmaydi, unda tasodifiy qiymat (wild pointer). clang faqat -Wuninitialized ogohlantirishini beradi, dastur esa kompilyatsiya bo'ladi."
+      "why": "Plurality: A 4. IRV: B (2) chiqadi, ovozlari C ga o'tadi, C 5 bilan yutadi. B esa A ni 5-4, C ni 6-3 yutadi - Condorcet g'olibi."
     },
     {
-      "q": "`int a[10]; int *p = a;` brauzer muhitida `sizeof(a)` va `sizeof(p)` qanday?",
-      "options": ["40 va 40", "4 va 4", "40 va 4", "10 va 4"],
-      "answer": 2,
-      "why": "sizeof operandi array decay istisnosi: sizeof(a) butun massiv, 10 x 4 = 40. sizeof(p) - pointer o'lchami, wasm32 da 4."
-    },
-    {
-      "q": "`int *p = NULL;` dan keyin quyidagilardan qaysi biri xavfsiz?",
-      "options": ["printf(\"%d\", *p);", "*p = 0;", "if (p != NULL) { printf(\"%d\", *p); }", "printf(\"%d\", p[0]);"],
-      "answer": 2,
-      "why": "NULL ni dereference qilish (*p, p[0]) undefined behavior. Tekshiruv dereference dan oldin turgan variantdagina murojaat bajarilmaydi."
-    },
-    {
-      "q": "`string s = \"HI!\";` dan keyin `printf(\"%s\", &s[1]);` nima chiqaradi?",
-      "options": ["I!", "HI!", "Manzil hex ko'rinishda", "I"],
-      "answer": 0,
-      "why": "&s[1] - ikkinchi harfning manzili. %s shu manzildan NUL gacha chiqaradi: I va !."
-    },
-    {
-      "q": "Nima uchun `int *` va `char *` alohida tiplar, agar ikkalasi ham shunchaki manzil bo'lsa?",
+      "q": "IRV raundida qolgan nomzodlarda 4, 3, 1 va 1 ovoz bor, faol byulletenlar 9 ta. Darsdagi qoida bo'yicha nima bo'ladi?",
       "options": [
-        "int * katta xotirani ko'rsata oladi, char * esa faqat birinchi 256 baytni",
-        "Tip *p da nechta bayt o'qilishini va ularni qanday talqin qilishni belgilaydi",
-        "char * uchun NULL bo'lmaydi",
-        "Farq faqat nomda, kompilyator ularni bir xil ishlatadi"
+        "4 ovozli nomzod yutadi: u eng ko'p ovoz oldi",
+        "Durang e'lon qilinadi",
+        "Alifbo bo'yicha birinchi 1 ovozli nomzod chiqariladi",
+        "1 ovozli ikkala nomzod birga chiqariladi va keyingi raund boshlanadi"
+      ],
+      "answer": 3,
+      "why": "4 ovoz 9 ning yarmidan (4.5) ko'p emas. Hamma teng emas, shuning uchun eng kam ovozlilarning hammasi birga chiqariladi."
+    },
+    {
+      "q": "Ranked pairs da duellar kuchi bo'yicha saralangan: A yutadi B (7), B yutadi C (5), C yutadi A (3), A yutadi D (2). Qaysi duel tashlanadi va kim yutadi?",
+      "options": [
+        "C yutadi A tashlanadi, chunki A dan B orqali C ga yo'l bor; g'olib A",
+        "A yutadi D tashlanadi; g'olib C",
+        "Hech biri tashlanmaydi; g'olib aniqlanmaydi",
+        "A yutadi B tashlanadi, chunki u sikldagi eng kuchli; g'olib B"
+      ],
+      "answer": 0,
+      "why": "C dan A ga strelka qo'yishdan oldin reaches(A, C) tekshiriladi: A, B, C yo'li bor, sikl yopilardi. Qolgan grafda A ga hech narsa kirmaydi."
+    },
+    {
+      "q": "Lock bosqichida faqat \"teskari strelka allaqachon lock qilinganmi?\" (edge[l][w]) tekshirilsa, qaysi holat o'tkazib yuboriladi?",
+      "options": [
+        "Durang juftliklar",
+        "3 va undan ko'p nomzoddan iborat sikllar, masalan C, A, D, C",
+        "Condorcet g'olibi bor holatlar",
+        "Bir xil kuchli duellar"
       ],
       "answer": 1,
-      "why": "Manzil faqat boshlanish joyini beradi. int * uchun *p 4 baytni butun son sifatida, char * uchun 1 baytni o'qiydi."
+      "why": "Bu tekshiruv faqat 2 tugunli siklni topadi. Uzunroq sikl uchun l dan w ga istalgan uzunlikdagi yo'lni rekursiv qidirish kerak."
     },
     {
-      "q": "`int a[3]; int b[3];` dan keyin qaysi qator kompilyatsiya bo'lmaydi?",
-      "options": ["int *p = a;", "a = b;", "int *p = &a[2];", "p = b; (p - int *)"],
-      "answer": 1,
-      "why": "Massiv nomi pointer o'zgaruvchi emas, uni boshqa joyga burib bo'lmaydi. Pointer esa istalgan int manzilini olishi mumkin."
+      "q": "Arrow teoremasi nimani tasdiqlaydi?",
+      "options": [
+        "Ranked pairs eng yaxshi saylov usuli ekanini",
+        "Ikki nomzodli saylovda ham adolatli usul yo'qligini",
+        "Kamida uch variant bo'lsa, tartiblangan byulletenlardan jamiyat tartibini tuzadigan hech bir qoida bir vaqtda hamma tabiiy shartlarni (Pareto, IIA, diktator yo'qligi va boshqalar) bajara olmasligini",
+        "Plurality har doim Condorcet g'olibini tanlashini"
+      ],
+      "answer": 2,
+      "why": "Arrow (1951) ko'rsatdiki, 3 va undan ko'p variantda bu shartlar birga bajarilmaydi. Shuning uchun har bir usul qaysidir shartdan voz kechadi."
     },
     {
-      "q": "64-bit Linux da 100 ta elementli `string words[100]` massivi `sizeof` bo'yicha necha bayt?",
-      "options": ["100", "400", "Harflar soniga bog'liq", "800"],
+      "q": "15 saylovchi, Charos (4 birinchi o'rin) saylovdan chiqib ketdi va uning tarafdorlari ikkinchi tanloviga, Anvarga, ovoz berdi. Plurality da kim yutadi (Anvar 5, Dilnoza 6 edi)?",
+      "options": [
+        "Dilnoza: 6 > 5",
+        "Charos: ro'yxatda qoladi",
+        "Anvar: 5 + 4 = 9 > 6",
+        "Durang"
+      ],
+      "answer": 2,
+      "why": "Bu spoiler effekti: Charos yutmasa ham, uning mavjudligi ovozlarni bo'lib, g'olibni Dilnozaga aylantirgan edi."
+    },
+    {
+      "q": "Juftlik afzalliklari matritsasi 4 nomzod va 15 byulleten uchun nechta `support[x][y]++` amalini bajaradi?",
+      "options": [
+        "90: har byulletenda 4 · 3 / 2 = 6 juftlik, 15 · 6",
+        "60: 15 · 4",
+        "240: 15 · 16",
+        "15: har byulletenga bitta"
+      ],
+      "answer": 0,
+      "why": "Har byulletenda i < j bo'lgan o'rinlar juftlari: n(n - 1) / 2 = 6. Jami 15 · 6 = 90."
+    },
+    {
+      "q": "IRV da 11 ta faol byulleten bor. G'olib bo'lish uchun kamida nechta ovoz kerak?",
+      "options": [
+        "5: yarmi",
+        "5.5",
+        "11: hammasi",
+        "6: yarmidan ko'p, ya'ni votes * 2 > 11"
+      ],
       "answer": 3,
-      "why": "Har element - char * pointer, x86-64 da 8 bayt: 100 x 8 = 800. So'zlarning o'zi boshqa joyda va sizeof ga kirmaydi."
+      "why": "11 / 2 = 5.5, yarmidan ko'p degani kamida 6. Shart butun sonlarda `votes * 2 > active` ko'rinishida yoziladi."
+    },
+    {
+      "q": "3 saylovchi: A > B > C, B > C > A, C > A > B. Condorcet g'olibi kim?",
+      "options": [
+        "A: birinchi saylovchi uni yuqori qo'ygan",
+        "Yo'q: A B dan, B C dan, C A dan 2:1 yutadi (sikl)",
+        "B: o'rtada turadi",
+        "C: oxirgi saylovchi uni yuqori qo'ygan"
+      ],
+      "answer": 1,
+      "why": "Har juftlikda 2 : 1 hisobi sikl hosil qiladi. Bu Condorcet paradoksi: har saylovchi izchil, lekin ko'pchilik emas."
+    },
+    {
+      "q": "20 saylovchi, har biri to'liq byulleten to'ldirgan. X nomzod Y ni 12 : 8 yutadi. Margin (farq) kuchi nechaga teng va u winning votes dan qanday farq qiladi?",
+      "options": [
+        "12: farq va winning votes bir xil",
+        "20: jami saylovchilar soni",
+        "4: 12 - 8, winning votes esa 12",
+        "8: yutqazgan tomonning ovozi"
+      ],
+      "answer": 2,
+      "why": "Farq = 12 - 8 = 4 = 2 · 12 - 20. To'liq byulletenlarda ikkala o'lchov bir xil tartib beradi, lekin qiymatlari har xil."
     }
   ]
 }

@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Foydalanuvchi autentifikatsiyadan va rol tekshiruvidan o'tdi, lekin URL dagi tenant parametrini o'zgartirib boshqa mijoz ma'lumotini ko'rdi. Qaysi qatlam yetishmayapti?",
+      "q": "Toshkentdan Frankfurtgacha katta-aylana bo'yicha 4 670 km. Optik tolada signal ~200 km/ms. Nazariy minimal RTT qancha?",
       "options": [
-        "Autentifikatsiya",
-        "TLS shifrlash",
-        "Tenant izolyatsiyasi: tenant ID tasdiqlangan tokendan olinishi va har bir resursda majburiy qo'llanishi",
-        "Rate limiting"
+        "~5 ms",
+        "~23 ms",
+        "~47 ms",
+        "~150 ms"
       ],
       "answer": 2,
-      "why": "AWS qo'llanmasi ta'kidlaganidek, authN va authZ dan o'tgan foydalanuvchi ham izolyatsiya bo'lmasa boshqa tenantga kira oladi. Tenant ID klientdan olinmaydi."
+      "why": "RTT ≈ 2 x 4 670 / 200 ≈ 47 ms. Real marshrutlarda odatda bundan ham ko'p."
     },
     {
-      "q": "Ilova PgBouncer transaction pooling orqali ulanadi va har so'rov boshida session darajasida SET app.tenant_id = 'acme' bajaradi. Qanday xavf bor?",
+      "q": "Asinxron replikatsiyali active-passive tizimda primary region to'satdan o'chdi va standby ko'tarildi. Qanday muammo kutiladi?",
       "options": [
-        "Keyingi tranzaksiya boshqa klientning server ulanishida bajarilib, eski tenant qiymatini ko'rishi mumkin - tenantlararo sizish",
-        "Hech qanday, SET har doim ishlaydi",
-        "PgBouncer so'rovni sekinlashtiradi",
-        "RLS o'chib qoladi"
+        "Replikatsiya qilinmagan oxirgi yozuvlar eski regionda qolgan; region qaytgach biznes mantiq bo'yicha reconciliation kerak",
+        "Hech qanday - barcha yozuvlar allaqachon standby da",
+        "Standby faqat o'qiy oladi, yozishni hech qachon qabul qilmaydi",
+        "DNS avtomatik barcha ma'lumotni ko'chiradi"
       ],
       "answer": 0,
-      "why": "Transaction pooling da server ulanishi tranzaksiyalar orasida almashadi va session SET qo'llab-quvvatlanmaydi. Tranzaksiya ichida SET LOCAL yoki set_config(..., true) ishlatiladi."
+      "why": "AWS qo'llanmasi ta'kidlaydi: asinxron replikatsiyada yuborilishi kutilayotgan yozuvlar ehtimoli yuqori va reconciliation baza emas, biznes mantiq vazifasi."
     },
     {
-      "q": "Jadvalga RLS policy qo'yildi, lekin testda ilova barcha tenantlarning qatorlarini ko'rmoqda. Eng ehtimolli sabab?",
+      "q": "DynamoDB global tables (MREC) da A regionda element status maydoni, B regionda driver_id maydoni bir vaqtda o'zgartirildi. Natija?",
       "options": [
-        "Policy da WITH CHECK yo'q",
-        "current_setting NULL qaytarmoqda",
-        "Indeks yo'q",
-        "Ilova jadval egasi rolida ulangan va FORCE ROW LEVEL SECURITY o'rnatilmagan"
+        "Ikkala o'zgarish ham saqlanadi (maydon darajasida birlashtiriladi)",
+        "Ikkala region ham yozuvni rad etadi",
+        "Tranzaksiya xato bilan qaytadi",
+        "Last writer wins element darajasida: keyingi yozuv butun elementni belgilaydi, birinchi o'zgarish jimgina yo'qolishi mumkin"
       ],
       "answer": 3,
-      "why": "Jadval egasi FORCE bo'lmasa RLS ni chetlab o'tadi. NULL qiymat esa aksincha hech qanday qatorni ko'rsatmaydi."
+      "why": "Konflikt element darajasida vaqt belgisi bo'yicha hal qilinadi va qayd etilmaydi. Shuning uchun hisoblagich va balans kabi ma'lumot uchun LWW xavfli."
     },
     {
-      "q": "200 tenant, har biriga silo oyiga 250 dollar. 150 tasi kichik va resursning 5 foizini ham ishlatmaydi. Silo uchun oylik narx va asosiy xulosa?",
+      "q": "B2B SaaS da konfliktlarsiz, lekin har foydalanuvchiga lokal yozish latency si beradigan multi-region yondashuv qaysi?",
       "options": [
-        "5 000 dollar - silo arzon",
-        "50 000 dollar - ko'p resurs bo'sh turadi, kichik tenantlar uchun pool ancha arzon",
-        "12 500 dollar - farqi yo'q",
-        "250 dollar - bitta silo yetarli"
+        "Barcha regionlarda multi-writer, last writer wins",
+        "Home region: har tenant bitta primary regionga ega (tenant = shard), boshqa regionlar nusxa saqlaydi",
+        "Faqat backup va restore",
+        "Barcha yozuvlarni sinxron 3 regionga yozish"
       ],
       "answer": 1,
-      "why": "200 x 250 = 50 000 dollar. Pool yuklamaga proporsional masshtablanadi, shuning uchun SaaS odatda pool bilan boshlab, silo ni yuqori tier ga beradi."
+      "why": "Har ma'lumot uchun yagona yozuvchi konfliktni dizayn bilan yo'qotadi, region uzilishi esa faqat o'sha shardlarga ta'sir qiladi."
     },
     {
-      "q": "8 ta worker, har mijozga 2 tasi. Oddiy sharding bilan shuffle sharding da bitta zaharli mijoz ta'sir qiladigan ulush qanday farq qiladi?",
+      "q": "Read-local, write-global modelida foydalanuvchi profilini yangiladi, sahifani yangiladi va eski ma'lumotni ko'rdi. Bu qaysi anomaliya va yechimi?",
       "options": [
-        "Ikkalasida ham 25%",
-        "Oddiyda 25% (4 shard), shuffle da taxminan 1/28 - har mijozga noyob juftlik",
-        "Oddiyda 12.5%, shuffle da 50%",
-        "Shuffle sharding faqat DNS uchun ishlaydi"
+        "Lost update - optimistik lock",
+        "Read-your-writes buzilishi - yozuvdan keyin qisqa muddat o'qishni primary ga yo'naltirish yoki versiya bo'yicha replika yetib kelishini kutish",
+        "Write skew - serializable izolyatsiya",
+        "Split-brain - fencing"
       ],
       "answer": 1,
-      "why": "C(8,2) = 28 noyob kombinatsiya. Boshqa mijozning ikkala workeri ham aynan o'sha juftlik bo'lish ehtimoli juda past."
+      "why": "O'qish asinxron replikadan, u hali yozuvni olmagan. Klient versiyasi yoki primary ga yopishish bilan hal qilinadi."
     },
     {
-      "q": "2 000 tenant, schema-per-tenant, har schemada 80 jadval, har jadval o'rtacha 4 ta relation (jadval, indekslar, TOAST). Bazada taxminan nechta relation bo'ladi?",
+      "q": "Regionlararo sinxron replikatsiya bilan RPO = 0 kerak. AWS qo'llanmasiga ko'ra odatda qanday konfiguratsiya va narx?",
       "options": [
-        "8 000",
-        "160 000",
-        "2 000",
-        "640 000"
+        "2 region, yozish latency o'zgarmaydi",
+        "Faqat DNS failover",
+        "1 region yetarli",
+        "3 region va 2/3 kvorum; yozish latency si bir tartibga oshadi va ilova timeout/retry ni bunga moslashi kerak"
       ],
       "answer": 3,
-      "why": "2 000 x 80 x 4 = 640 000. Catalog, backend keshlari, autovacuum va pg_dump shuncha obyekt bilan sezilarli og'irlashadi."
+      "why": "Bitta region buzilganda ham yozish davom etishi uchun kvorum kerak, va har commit regionlararo RTT ni to'laydi."
     },
     {
-      "q": "Hisobot servisi Redis kalitini report:2026-10 deb saqlaydi. Pool modelida nima bo'lishi mumkin?",
+      "q": "DNS failover qilindi (TTL 60 s), lekin 10 daqiqadan keyin ham ba'zi mobil klientlar eski o'lik regionga ulanmoqda. Sabab?",
       "options": [
-        "Birinchi hisoblagan tenantning hisoboti boshqa tenantga cache dan qaytariladi",
-        "Hech narsa, Redis tenantni o'zi ajratadi",
-        "Kalit juda qisqa, Redis rad etadi",
-        "Faqat TTL muammosi bo'ladi"
+        "Resolverlar va klient kutubxonalari (ulanish pool lari, DNS cache) eski IP ni TTL dan uzoqroq ushlab turadi",
+        "DNS TTL ishlamaydi",
+        "Anycast xatosi",
+        "Health check o'chirilgan"
       ],
       "answer": 0,
-      "why": "Izolyatsiya har bir resurs turida kerak: cache kaliti tenant prefiksi bilan (t:acme:report:2026-10)."
+      "why": "DNS asosidagi failover klient xatti-harakatiga bog'liq. Anycast yoki global LB, qisqa ulanish umri va qayta resolve yordam beradi."
     },
     {
-      "q": "5 000 mashinali tenant firmware xatosi tufayli 10 s o'rniga har 1 s da nuqta yuboradi. Qaysi chora boshqa tenantlarni eng to'g'ridan-to'g'ri himoya qiladi?",
+      "q": "Regionlararo aloqa uzildi va ikkala region ham o'zini primary deb e'lon qilib yozishni davom ettirdi. Bu nima va qanday oldi olinadi?",
       "options": [
-        "Barcha tenantlar uchun umumiy limitni oshirish",
-        "Bazaga ko'proq indeks qo'shish",
-        "Per-tenant ingest limiti va ortiqcha yuklamani alohida overflow navbatga yo'naltirish",
-        "Tenantni darhol o'chirish"
+        "Replication lag - kattaroq kanal bilan",
+        "Hot partition - sharding bilan",
+        "Split-brain - uchinchi joydagi kvorum/witness va eski primary ni fencing qilish bilan",
+        "Cache stampede - lock bilan"
       ],
       "answer": 2,
-      "why": "Noisy neighbor ni cheklash uchun resurs iste'moli tenant bo'yicha chegaralanadi va ortiqcha ish boshqalarning yo'liga tushmaydigan joyga ajratiladi."
+      "why": "Tarmoq uzilishi regionni o'lik kabi ko'rsatadi. Qaror kvorum bilan, eski primary esa epoch yoki fencing token bilan to'xtatiladi."
     },
     {
-      "q": "Tenantni pool dan silo ga ko'chirishni osonlashtiradigan oldindan qilingan qaror qaysi?",
+      "q": "2 000 kamera, har biri 1 Mbit/s. To'liq regionlararo replikatsiya oyiga (30 kun) taxminan qancha ma'lumot ko'chiradi?",
       "options": [
-        "SERIAL (avtoinkrement) ID lar",
-        "Tenant ma'lumotini cache da saqlash",
-        "Barcha ma'lumotni bitta JSON ustunda saqlash",
-        "Har bir jadvalda tenant_id va global unikal ID (masalan UUIDv7)"
+        "~6.5 TB",
+        "~65 TB",
+        "~6.5 PB",
+        "~650 TB"
       ],
       "answer": 3,
-      "why": "tenant_id tenantning barcha ma'lumotini ajratib olishni, global unikal ID esa boshqa bazaga qo'shishda to'qnashuv bo'lmasligini ta'minlaydi."
+      "why": "2 Gbit/s = 250 MB/s; 250 MB x 2.59 mln s ≈ 650 TB. Shuning uchun video ma'lumot sinfi bo'yicha tanlab replikatsiya qilinadi."
     },
     {
-      "q": "Cell-based arxitekturada cell router haqida qaysi tavsiya to'g'ri?",
+      "q": "Ma'lum mamlakat foydalanuvchilari ma'lumotini faqat o'sha mamlakat regionida saqlash kerak. Qaysi routing usuli to'g'ri?",
       "options": [
-        "Router iloji boricha sodda, biznes mantiqsiz bo'lishi va bitta cell yetib bo'lmasa ham boshqalarga yo'naltirishni davom ettirishi kerak",
-        "Router da biznes mantiqni markazlashtirish kerak",
-        "Har cell o'z routeriga ega bo'lishi shart emas, routerning o'zi baza bo'lishi kerak",
-        "Router faqat bitta instance bo'lishi kerak"
+        "Deterministik routing: geolocation yoki yaxshisi ilova darajasida tenantning home region iga yo'naltirish",
+        "Weighted DNS 50/50",
+        "Latency-based DNS - u eng tez regionni tanlaydi",
+        "Tasodifiy round-robin"
       ],
       "answer": 0,
-      "why": "Router barcha cell lar uchun umumiy komponent, shuning uchun uning murakkabligi butun tizimning blast radiusini oshiradi. AWS qo'llanmasi uni eng ingichka qatlam deb ataydi."
+      "why": "Latency routing deterministik emas va foydalanuvchini boshqa mamlakat regioniga yuborishi mumkin. Residency uchun ma'lumot joylashuvi aniq boshqarilishi kerak."
     }
   ]
 }

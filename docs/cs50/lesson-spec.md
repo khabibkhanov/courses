@@ -4,7 +4,7 @@
 
 ## Kurs
 
-- Dasturi: CS50x 2026 ketma-ketligi (C, Python, SQL, HTML/CSS/JS, Flask, AI, final project), 60 dars, 6 modul. Mavzular `content/cs50/course.yaml` da.
+- Dasturi: CS50x 2026 ketma-ketligi (C, Python, SQL, HTML/CSS/JS, Flask, AI, final project), 70 dars, 7 modul. Mavzular `content/cs50/course.yaml` da.
 - CS50 materiallari (ma'ruza, notes, problem set) tarjima qilinmaydi va ko'chirilmaydi. Mavzu o'z so'zimiz bilan, chuqurroq yoritiladi; CS50 sahifalari manba sifatida havola qilinadi.
 - CS50 problem set shartlari qayta yozilmaydi. Amaliy topshiriq o'zimizniki, lekin o'sha ko'nikmani mashq qildiradi.
 

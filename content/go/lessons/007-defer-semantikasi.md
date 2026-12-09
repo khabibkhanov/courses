@@ -402,7 +402,7 @@ BenchmarkLoopDefer100-2  ~2200 ns/op     (tsiklda 100 ta defer noop())
 BenchmarkLoopDirect100-2 ~70-85 ns/op    (tsiklda 100 ta noop() to'g'ridan-to'g'ri)
 ```
 
-Ya'ni funksiya boshida bitta `defer mu.Unlock()` bu o'lchovda to'g'ridan-to'g'ri chaqiruvdan farq qilmadi, tsiklda yig'ilgan `defer`lar esa har biri taxminan 20 ns qimmatga tushdi (2200 ns / 100). Bu raqamlarni boshqa protsessor yoki Go versiyasiga ko'chirmang: o'zingiz o'lchang (61-dars). Bu o'lchovlar defer ichki mexanizmi haqida xulosa qilmaydi, faqat shu mikrobenchmark natijasi. Versiya tarixi uchun: Go 1.14 release notes'ga ko'ra shu versiyada defer'ning ko'p ishlatilishlari deyarli nol qo'shimcha xarajat bilan bajariladigan bo'ldi, shuning uchun eski maqolalardagi "defer sekin" maslahati Go 1.14 dan oldingi davrga tegishli. "Ko'p" so'zi muhim: release notes istisnolarni sanamaydi, tsikldagi defer'ning yuqoridagi o'lchovi esa baribir qimmat chiqdi.
+Ya'ni funksiya boshida bitta `defer mu.Unlock()` bu o'lchovda to'g'ridan-to'g'ri chaqiruvdan farq qilmadi, tsiklda yig'ilgan `defer`lar esa har biri taxminan 20 ns qimmatga tushdi (2200 ns / 100). Bu raqamlarni boshqa protsessor yoki Go versiyasiga ko'chirmang: o'zingiz o'lchang (63-dars). Bu o'lchovlar defer ichki mexanizmi haqida xulosa qilmaydi, faqat shu mikrobenchmark natijasi. Versiya tarixi uchun: Go 1.14 release notes'ga ko'ra shu versiyada defer'ning ko'p ishlatilishlari deyarli nol qo'shimcha xarajat bilan bajariladigan bo'ldi, shuning uchun eski maqolalardagi "defer sekin" maslahati Go 1.14 dan oldingi davrga tegishli. "Ko'p" so'zi muhim: release notes istisnolarni sanamaydi, tsikldagi defer'ning yuqoridagi o'lchovi esa baribir qimmat chiqdi.
 
 ## Misol: baholash, recover va resurslar
 
@@ -645,8 +645,8 @@ careful: conn 2: close xatosi ochiq: 0
 ## Qachon qo'llamaslik kerak
 
 - Tsikl ichida resurs ochib `defer` yozmang. Tanani funksiyaga ajrating. Bu kichik tsikl uchun ham to'g'ri odat, chunki iteratsiyalar soni keyin o'sadi.
-- Juda issiq (hot) yo'lda, bir sekundda millionlab chaqiriladigan kichik funksiyada defer xarajatini o'lchang. Bizning mikrobenchmark'da bitta defer farq qilmadi, lekin o'z kodingizda o'lchamasdan "defer sekin" deb yozmang (61-dars).
-- `os.Exit` va `log.Fatal` oldidan deferred tozalash ishlamaydi: `os.Exit` bu darsda sinaldi va uning hujjati ham buni yozadi; `log.Fatal` hujjatga ko'ra `Print` va `os.Exit(1)` chaqiruviga teng. Tozalash kerak bo'lsa, `main` ichida natijani qaytaruvchi funksiyani chaqiring va faqat `main` oxirida chiqing (88-dars).
+- Juda issiq (hot) yo'lda, bir sekundda millionlab chaqiriladigan kichik funksiyada defer xarajatini o'lchang. Bizning mikrobenchmark'da bitta defer farq qilmadi, lekin o'z kodingizda o'lchamasdan "defer sekin" deb yozmang (63-dars).
+- `os.Exit` va `log.Fatal` oldidan deferred tozalash ishlamaydi: `os.Exit` bu darsda sinaldi va uning hujjati ham buni yozadi; `log.Fatal` hujjatga ko'ra `Print` va `os.Exit(1)` chaqiruviga teng. Tozalash kerak bo'lsa, `main` ichida natijani qaytaruvchi funksiyani chaqiring va faqat `main` oxirida chiqing (91-dars).
 - `recover`ni umumiy xato ushlagich sifatida ishlatmang. Panic dasturiy xato yoki tiklab bo'lmaydigan holat belgisi; ushlash faqat chegarada (server handler, goroutine ildizi) mantiqli (33-dars).
 - Deferred funksiya qiymat qaytarsa, u tashlanadi: `defer f.Close()` xatosi yo'qoladi. Kod ahamiyatli ma'lumotni yozayotgan bo'lsa, Close xatosini tekshiring (topshiriq).
 
@@ -655,7 +655,7 @@ careful: conn 2: close xatosi ochiq: 0
 - `try { ... } finally { cleanup() }` o'rnini Go'da `defer cleanup()` bosadi, lekin farqlar bor: `defer` ro'yxatdan o'tgan joyda yoziladi (resurs olingandan keyin darhol), `finally` esa blok oxirida. Shu sabab Go'da "ochdim - darhol defer" odati ishlaydi.
 - JavaScript'da `finally` ichidagi `return` asl natijani bosib ketadi. Go'da deferred funksiya natijani faqat **nomli** natija parametri orqali o'zgartira oladi.
 - Node.js'da `finally` ichida `await` qilish mumkin; Go'da ham deferred funksiya oddiy kod bajara oladi (jumladan bloklovchi chaqiruvlarni), lekin funksiyaning qaytishi shu kod tugaguncha kechikadi. Shuning uchun deferred funksiya ichida uzoq ish qilmang.
-- Express handler'larda xatolarni `next(err)` bilan uzatasiz. Go'da panic'dan himoya `defer`+`recover` middleware'ida bo'ladi (74-dars), oddiy xatolar esa qiymat sifatida qaytadi.
+- Express handler'larda xatolarni `next(err)` bilan uzatasiz. Go'da panic'dan himoya `defer`+`recover` middleware'ida bo'ladi (77-dars), oddiy xatolar esa qiymat sifatida qaytadi.
 
 ## Xulosa
 

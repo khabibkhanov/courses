@@ -63,11 +63,11 @@ quiz:
   - q: "Logout paytida `localStorage.clear()` chaqiriladi, lekin server tokenni bekor qilmaydi. Muammo nima?"
     options:
       - "Muammo yo'q: token brauzerdan o'chdi"
-      - "Brauzerdan o'chgan token o'g'irlangan nusxada hali amal qiladi; token serverda ham bekor qilinishi kerak (46-dars)"
+      - "Brauzerdan o'chgan token o'g'irlangan nusxada hali amal qiladi; token serverda ham bekor qilinishi kerak (58-dars)"
       - "localStorage.clear cookie'ni o'chiradi"
       - "Logout faqat UI uchun"
     answer: 1
-    explain: "Token allaqachon o'g'irlangan bo'lsa, mijozdagi tozalash nusxaga ta'sir qilmaydi. Server tomonda sessiyani bekor qilish yoki qisqa muddatli token zarur. Sessiyani bekor qilish 46-darsda."
+    explain: "Token allaqachon o'g'irlangan bo'lsa, mijozdagi tozalash nusxaga ta'sir qilmaydi. Server tomonda sessiyani bekor qilish yoki qisqa muddatli token zarur. Sessiyani bekor qilish 58-darsda."
 task:
   title: "Login javobini xavfsiz saqlash"
   prompt: |
@@ -120,8 +120,8 @@ task:
   solutionNotes: |
     - Token JS'ga umuman tushmaydi: server `Set-Cookie: __Host-sid=...; HttpOnly; Secure; SameSite=Lax; Path=/` beradi (13-dars). Shu sababli javob tanasida token bo'lmasligi ham kerak; bu mashqda uni ataylab qoldirdik, kod esa uni e'tiborsiz qoldiradi.
     - `user` obyektida sezgir ma'lumot yo'q (ism, tenant, tema); localStorage'ga maxfiy qiymat yozmang.
-    - Logout storage'ni tozalaydi, lekin sessiyani serverda bekor qilish alohida kerak (46-dars).
-    - Qoldiq risk: XSS bo'lsa, skript sahifa ochiq paytda cookie bilan so'rov yubora oladi; bu mashq XSS'ni tuzatmaydi (31-35-darslar).
+    - Logout storage'ni tozalaydi, lekin sessiyani serverda bekor qilish alohida kerak (58-dars).
+    - Qoldiq risk: XSS bo'lsa, skript sahifa ochiq paytda cookie bilan so'rov yubora oladi; bu mashq XSS'ni tuzatmaydi (33-37-darslar).
     - SPA va API turli origin'da bo'lsa, cookie yuborilishi uchun CORS credentials va SameSite masalalari paydo bo'ladi (13, 14-darslar); eng sodda yo'l: bir origin yoki BFF.
   checklist:
     - "Token storage'ga yozilmaydi"
@@ -137,7 +137,7 @@ Zamonaviy SPA yozayotgan dasturchi kamida bir marta shu savolga duch keladi: log
 
 Dasturchilar bu xavfni ko'pincha ikki yo'l bilan kamaytirishga urinadi: `sessionStorage` ga o'tish yoki tokenni "shifrlab" saqlash. Ikkalasi ham yordam bermaydi: skript uchun shifrni ochuvchi kalit ham sahifada. Ikkinchi yondashuv: tokenni faqat JavaScript o'zgaruvchisida (xotirada) tutish. U ancha yaxshi, lekin sahifa yangilanganda token yo'qoladi va XSS bo'lsa baribir o'qiladi.
 
-Bu dars xotira va saqlash joylarini tizimli taqqoslaydi: nima uchun XSS shu tanlovni hal qiluvchi omil qiladi, qaysi variant nimani himoya qiladi va nimani qilmaydi. XSS'ning o'zi 31-35-darslarda, sessiyaning hayot sikli 46-darsda, JWT 47-darsda, OAuth uchun BFF 48-darsda ko'riladi.
+Bu dars xotira va saqlash joylarini tizimli taqqoslaydi: nima uchun XSS shu tanlovni hal qiluvchi omil qiladi, qaysi variant nimani himoya qiladi va nimani qilmaydi. XSS'ning o'zi 33-37-darslarda, sessiyaning hayot sikli 58-darsda, JWT 59-darsda, OAuth uchun BFF 60-darsda ko'riladi.
 
 ## Asosiy g'oya
 
@@ -154,7 +154,7 @@ OWASP Session Management Cheat Sheet bu haqda aniq: autentifikatsiya token'larin
 | `localStorage` | Ha (same-origin) | Brauzer sessiyalaridan keyin ham qoladi | Yo'q | Diskda shifrlanishi standart talab emas; tablar o'rtasida ulashiladi |
 | `sessionStorage` | Ha (same-origin) | Tab/oyna sessiyasi bilan | Yo'q | Tab yopilganda yo'qoladi; tablararo ulashilmaydi |
 | JS o'zgaruvchisi (xotira) | Ha (XSS ham o'qiydi) | Sahifa yangilangunga qadar | Yo'q | Yangilashda yo'qoladi; yangi token olish oqimi kerak |
-| `HttpOnly` cookie | Yo'q | Cookie muddatiga qarab | Ha (brauzer qo'shadi) | CSRF himoyasi kerak (13, 36-darslar) |
+| `HttpOnly` cookie | Yo'q | Cookie muddatiga qarab | Ha (brauzer qo'shadi) | CSRF himoyasi kerak (13, 38-darslar) |
 | BFF (server tarafi) | Yo'q (brauzerda token yo'q) | Serverda | Brauzer BFF'ga cookie yuboradi | Qo'shimcha server qatlami |
 
 Jadvaldagi `localStorage` va `sessionStorage` xususiyatlari (same-origin kirish, davomiylik, diskda shifrlanmasligi) Session Management Cheat Sheet'dagi tavsiflar bilan mos. Muhim tafsilot: bu API'lar cookie'dan farqli ravishda so'rovlarga avtomatik qo'shilmaydi; shu sababli ularda CSRF muammosi yo'q, lekin XSS muammosi og'irlashadi.
@@ -165,11 +165,11 @@ Jadvaldagi `localStorage` va `sessionStorage` xususiyatlari (same-origin kirish,
 
 Cheat sheet afzal cookie shaklini `HttpOnly; Secure; SameSite=Strict` deb beradi, va sessiya cookie uchun `__Host-` prefiksli misol keltiradi: `Set-Cookie: __Host-SessionID=<value>; Secure; HttpOnly; SameSite=Strict; Path=/`. Prefiks cookie'ni faqat Secure, `Path=/` va `Domain`siz o'rnatishga majbur qiladi (13-dars). `Strict` boshqa saytdan kelgan havola bosilganda cookie'ni yubormaydi, shuning uchun foydalanuvchi sizning saytingizga tashqi havoladan kirganda dastlab tizimga kirmagandek ko'rinishi mumkin; bu holda `Lax` amaliy kelishuv, lekin CSRF himoyasini boshqa qatlamlar bilan to'ldirish kerak. Cheat sheet yana bir muhim ogohlantirish beradi: XSS CSRF bilan birga ishlatilsa ham, so'rovlar sessiya cookie'sini olib ketadi, chunki brauzer cookie'ni doim qo'shadi.
 
-Cookie ishlatilganda CSRF himoyasi talab qilinadi: `SameSite` (13-dars), Fetch Metadata (17-dars) va token (36-dars). Bu `Authorization` header'li yondashuvda yo'q muammo, shuning uchun almashtirish bepul emas, lekin XSS'dan keyingi zararni kamaytirish uchun sinalgan kelishuv.
+Cookie ishlatilganda CSRF himoyasi talab qilinadi: `SameSite` (13-dars), Fetch Metadata (17-dars) va token (38-dars). Bu `Authorization` header'li yondashuvda yo'q muammo, shuning uchun almashtirish bepul emas, lekin XSS'dan keyingi zararni kamaytirish uchun sinalgan kelishuv.
 
 ### BFF
 
-Backend-for-Frontend: brauzer faqat BFF bilan HttpOnly cookie sessiyasida gaplashadi; OAuth/OIDC token'larni (access, refresh) BFF serveri ushlaydi va API chaqiruvlarida o'zi qo'shadi. Brauzer kodi token'ni umuman ko'rmaydi. Cheat sheet BFF'ni HttpOnly cookie bilan birga tavsiya etilgan variant sifatida keltiradi va OAuth brauzer ilovalari bo'yicha ko'rsatmaga havola beradi (batafsil 48-darsda). Qiymati: refresh token kabi uzoq muddatli sirlar brauzerdan butunlay chiqadi.
+Backend-for-Frontend: brauzer faqat BFF bilan HttpOnly cookie sessiyasida gaplashadi; OAuth/OIDC token'larni (access, refresh) BFF serveri ushlaydi va API chaqiruvlarida o'zi qo'shadi. Brauzer kodi token'ni umuman ko'rmaydi. Cheat sheet BFF'ni HttpOnly cookie bilan birga tavsiya etilgan variant sifatida keltiradi va OAuth brauzer ilovalari bo'yicha ko'rsatmaga havola beradi (batafsil 60-darsda). Qiymati: refresh token kabi uzoq muddatli sirlar brauzerdan butunlay chiqadi.
 
 ## Chuqurroq: nimani himoya qiladi, nimani yo'q
 
@@ -237,7 +237,7 @@ Cheat sheet storage'ning xavfsizlikka bevosita tegmaydigan, lekin tanlovga ta'si
 
 ### Hayot sikli
 
-Token saqlanadigan joy qanday bo'lmasin, logout paytida mijozda tozalash yetarli emas: token o'g'irlangan bo'lsa, nusxa ishlashda davom etadi. Serverda sessiyani bekor qilish yoki access token'ni qisqa muddatli qilish kerak (46-47-darslar).
+Token saqlanadigan joy qanday bo'lmasin, logout paytida mijozda tozalash yetarli emas: token o'g'irlangan bo'lsa, nusxa ishlashda davom etadi. Serverda sessiyani bekor qilish yoki access token'ni qisqa muddatli qilish kerak (58-59-darslar).
 
 ## Misol: token localStorage'da
 
@@ -381,7 +381,7 @@ sahifa ochiq paytda skript: {"vehicles":42}
 
 Tuzatish nima uchun yetarli. Invariant: token JavaScript uchun ko'rinmaydi, shuning uchun uni sahifadan tashqariga chiqarib, keyinroq ishlatib bo'lmaydi. Ko'rsatilgan hujum (tokenni o'qish va keyinroq ishlatish) yopildi: ikkinchi qatorda `401`.
 
-Yopilmagani. Uchinchi qatorda ko'rinib turibdi: sahifa ochiq paytda XSS skripti o'sha cookie bilan so'rov yubora oladi, ya'ni harakatlar foydalanuvchi nomidan bajarilishi mumkin. Shuning uchun asosiy himoya XSS'ni oldini olish (31-35-darslar), CSP (15-dars) va xavfli amallar uchun qo'shimcha tasdiqlash (qayta autentifikatsiya, MFA). Cookie yondashuvi CSRF himoyasini ham talab qiladi.
+Yopilmagani. Uchinchi qatorda ko'rinib turibdi: sahifa ochiq paytda XSS skripti o'sha cookie bilan so'rov yubora oladi, ya'ni harakatlar foydalanuvchi nomidan bajarilishi mumkin. Shuning uchun asosiy himoya XSS'ni oldini olish (33-37-darslar), CSP (15-dars) va xavfli amallar uchun qo'shimcha tasdiqlash (qayta autentifikatsiya, MFA). Cookie yondashuvi CSRF himoyasini ham talab qiladi.
 
 ## Qachon qo'llamaslik kerak
 
@@ -393,7 +393,7 @@ Yopilmagani. Uchinchi qatorda ko'rinib turibdi: sahifa ochiq paytda XSS skripti 
 
 ## Stack'da: Next.js va NestJS
 
-Next.js'da sessiya cookie'sini server tomonda o'rnatish (Route Handler yoki Server Action) eng sodda yo'l: brauzer kodi tokenni umuman ko'rmaydi. Next.js ma'lumotlar xavfsizligi hujjati sessiya va ruxsat tekshiruvini serverda bajarishni tavsiya qiladi (58-dars). NestJS'da login endpoint'i cookie'ni `res.cookie` bilan beradi. Quyidagi kod ishga tushirilmaydi (framework kerak), sintaksis tekshirilgan.
+Next.js'da sessiya cookie'sini server tomonda o'rnatish (Route Handler yoki Server Action) eng sodda yo'l: brauzer kodi tokenni umuman ko'rmaydi. Next.js ma'lumotlar xavfsizligi hujjati sessiya va ruxsat tekshiruvini serverda bajarishni tavsiya qiladi (70-dars). NestJS'da login endpoint'i cookie'ni `res.cookie` bilan beradi. Quyidagi kod ishga tushirilmaydi (framework kerak), sintaksis tekshirilgan.
 
 ```ts
 import { Body, Controller, Post, Res } from "@nestjs/common";

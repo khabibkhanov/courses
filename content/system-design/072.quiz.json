@@ -2,114 +2,99 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "API GET /trips/:id faqat foydalanuvchi login qilganini tekshiradi. Hujumchi id ni o'zgartirib boshqa tashkilot reyslarini ko'radi. Bu qanday zaiflik?",
-      "options": [
-        "CSRF",
-        "SQL injection",
-        "IDOR - broken access control: obyektning foydalanuvchiga tegishliligi tekshirilmagan",
-        "Session fixation"
-      ],
+      "q": "Baza har kuni soat 02:00 da to'liq snapshot qilinadi, boshqa hech narsa yo'q. Soat 23:00 da baza diski yo'qoldi. Ma'lumot yo'qotish oynasi qancha?",
+      "options": ["0", "1 soat", "21 soat", "24 soat"],
       "answer": 2,
-      "why": "Autentifikatsiya o'tgan, lekin obyekt darajasidagi avtorizatsiya yo'q. OWASP A01 ga ko'ra ruxsat yozuv egaligini server tomonda tekshirishi kerak."
+      "why": "Oxirgi tiklash nuqtasi 02:00. 02:00 dan 23:00 gacha 21 soatlik ma'lumot yo'qoladi. Shu strategiyada eng yomon RPO 24 soat."
     },
     {
-      "q": "20 ta mijoz, har birida 15 filial va 6 ta rol. Har filial uchun alohida rol yaratilsa, rollar soni qancha bo'ladi va bu qaysi muammo?",
+      "q": "Noto'g'ri migratsiya `vehicles` jadvalidagi barcha qatorlarni o'chirdi. Sinxron replika bor. Nima yordam beradi?",
       "options": [
-        "1 800 - role explosion",
-        "120 - rol ierarxiyasi",
-        "41 - normal holat",
-        "90 - separation of duty"
-      ],
-      "answer": 0,
-      "why": "20 x 15 x 6 = 1 800. RBAC qaysi obyekt degan o'lchovni yaxshi ifodalamaydi, shuning uchun rol scope bilan bog'lanadi yoki ReBAC ishlatiladi."
-    },
-    {
-      "q": "Zanzibar da tuple_to_userset rewrite qoidasi nima qiladi?",
-      "options": [
-        "Shu obyektning boshqa munosabatidan userset hosil qiladi (owner -> editor)",
-        "Foydalanuvchini guruhdan o'chiradi",
-        "Tuple'larni diskka yozadi",
-        "Boshqa obyektga (masalan parent papka) bog'langan tuple orqali o'tib, o'sha obyektning munosabatini oladi"
-      ],
-      "answer": 3,
-      "why": "Masalan, hujjatning viewer lari ichiga parent papkaning viewer lari kiradi. Shu obyekt ichidagi hosil qilish (owner -> editor) esa computed_userset ga tegishli."
-    },
-    {
-      "q": "Alisa Bobni hujjat ACL idan olib tashladi, keyin hujjatga maxfiy matn qo'shdi. Eskirgan replica bo'yicha check Bobga ruxsat berdi. Bu nima deb ataladi va Zanzibar uni qanday yechadi?",
-      "options": [
-        "Split brain - quorum bilan",
-        "New enemy muammosi - kontent bilan saqlangan zookie dan eskirmagan snapshot ustida check qilish bilan",
-        "Lost update - optimistik lock bilan",
-        "Thundering herd - cache bilan"
+        "Sinxron replikaga failover",
+        "PITR: base backup + WAL ni migratsiyadan oldingi vaqtgacha tiklash",
+        "Replikani restart qilish",
+        "Hech narsa, ma'lumot yo'qoldi"
       ],
       "answer": 1,
-      "why": "Zookie kontent versiyasidagi vaqt belgisini saqlaydi va check kamida shu vaqtdagi ACL holatini ko'rishini kafolatlaydi, global linearizability narxisiz."
+      "why": "Replikatsiya o'chirishni darhol barcha nusxaga ko'chiradi. Ma'lumot buzilishidan faqat vaqt nuqtasiga qaytish imkonini beradigan backup himoya qiladi."
     },
     {
-      "q": "Dispetcherga 40 000 mashinadan 1.5 foizi ko'rinadi. Post-filter bilan 50 talik sahifani to'ldirish uchun o'rtacha taxminan nechta check kerak?",
+      "q": "Qaysi DR strategiyasi 'ma'lumot replikatsiyasi va baza doim ishlaydi, ilova serverlari esa o'chiq va falokatda yoqiladi' deb ta'riflanadi?",
+      "options": ["Backup and restore", "Pilot light", "Warm standby", "Multi-site active/active"],
+      "answer": 1,
+      "why": "Pilot light: asosiy ma'lumot qatlami doim ishlaydi, hisoblash qismi falokatda yoqilib kengaytiriladi."
+    },
+    {
+      "q": "AWS whitepaper iga ko'ra failover da nima uchun faqat data plane operatsiyalariga tayanish tavsiya qilinadi?",
       "options": [
-        "50",
-        "3 300",
-        "750",
-        "40 000"
+        "Ular arzonroq",
+        "Data plane odatda yuqoriroq availability maqsadiga ega; control plane (yangi instance, Auto Scaling, restore) falokat paytida mavjud bo'lmasligi mumkin",
+        "Control plane faqat bitta regionda ishlaydi",
+        "Data plane tezroq hisoblaydi"
       ],
       "answer": 1,
-      "why": "50 / 0.015 ≈ 3 333. Ruxsat berilgan ulush past bo'lsa post-filter juda qimmat, pre-filter yoki denormalizatsiya kerak."
+      "why": "Static stability: failover uchun kerakli capacity va mexanizm oldindan tayyor bo'lsa, falokatda yangi control plane harakati kerak bo'lmaydi."
     },
     {
-      "q": "Avtorizatsiya servisi 2 soniya javob bermayapti. Qaysi xatti-harakat to'g'ri?",
+      "q": "2 TB backup boshqa regionda, yuklab olish 500 MB/s, keyin 200 GB WAL ni 100 MB/s da replay. Texnik restore vaqti taxminan qancha?",
+      "options": ["10 daqiqa", "Taxminan 1 soat 40 daqiqa", "Taxminan 6 soat", "Taxminan 20 soat"],
+      "answer": 1,
+      "why": "2 000 000 MB / 500 = 4 000 s ≈ 67 daqiqa; 200 000 MB / 100 = 2 000 s ≈ 33 daqiqa. Jami taxminan 100 daqiqa, aniqlash va qaror vaqtisiz."
+    },
+    {
+      "q": "GitLab 2017 hodisasida kunlik pg_dump backup'lari nima uchun yordam bermadi?",
       "options": [
-        "Fail-open: ruxsat berish, foydalanuvchilar ishlashi davom etsin",
-        "So'rovni cheksiz kutish",
-        "Tasodifiy qaror qaytarish",
-        "Fail-closed: rad etish, va servisning SLO si unga bog'liq servislardan yuqori bo'lishi kerak"
+        "Ular shifrlangan edi",
+        "pg_dump versiyasi baza versiyasiga mos emas edi va jim muvaffaqiyatsiz bo'lgan, xato email'lari esa yetib bormagan",
+        "Backup'lar juda katta edi",
+        "S3 ishlamay qolgan"
       ],
-      "answer": 3,
-      "why": "Fail-open uzilishni xavfsizlik hodisasiga aylantiradi. Mavjudlik muammosi timeout, hedging, replika va qisqa cache bilan hal qilinadi."
+      "answer": 1,
+      "why": "pg_dump 9.2 PostgreSQL 9.6 ga qarshi ishlagan; xato xabarlari rad etilgan; bucket bo'sh bo'lgan. Sinalmagan backup - backup emas."
     },
     {
-      "q": "Video yozuvni faqat MFA bilan kirgan va soat 06:00-22:00 oralig'ida ko'rish mumkin. Bu qoidani qaysi model eng tabiiy ifodalaydi?",
+      "q": "Hujumchi production admin credential'larini oldi. Qaysi backup dizayni omon qolish ehtimoli eng yuqori?",
       "options": [
-        "ABAC (yoki ReBAC dagi condition/caveat)",
-        "Sof RBAC",
-        "ACL ro'yxati",
-        "Faqat UI da tugmani yashirish"
+        "Xuddi shu akkauntdagi bucket da kunlik snapshot'lar",
+        "Alohida akkauntdagi, compliance rejimidagi Object Lock bilan himoyalangan bucket, production credential'larida o'chirish huquqi yo'q",
+        "Production bazasining sinxron replikasi",
+        "Admin noutbukidagi nusxa"
       ],
-      "answer": 0,
-      "why": "Vaqt va MFA - kontekst atributlari. RBAC va oddiy ACL ularni ifodalay olmaydi."
+      "answer": 1,
+      "why": "Compliance rejimida muddat tugaguncha hech kim, hatto root ham, versiyani o'chira olmaydi; alohida akkaunt va credential izolyatsiyani kuchaytiradi."
     },
     {
-      "q": "Zanzibar cho'qqi yuklamasida Check ~4.2 mln/s, Write ~25 ming/s. Bundan qaysi dizayn xulosasi chiqadi?",
+      "q": "Asosiy region tarmoq bo'yicha ajraldi, lekin ishlayapti. Zaxira regionni primary qildingiz. Eng katta xavf nima va unga qarshi nima qilinadi?",
       "options": [
-        "Yozishni optimallashtirish asosiy vazifa",
-        "Cache kerak emas",
-        "Yuklama o'qishga juda og'ir - replikatsiya, cache, snapshot o'qish va hot spot himoyasi asosiy",
-        "Har bir check linearizable bo'lishi kerak"
+        "Xavf yo'q",
+        "Split-brain: ikki primary turli yozuvlarni qabul qiladi; eski primary ni fencing qilish (yozishni bloklash, credential bekor qilish)",
+        "DNS cache",
+        "Backup hajmi oshadi"
+      ],
+      "answer": 1,
+      "why": "Ikki tarix bir-biriga zid bo'ladi va keyin birlashtirish qiyin yoki imkonsiz. Fencing eski primary yozuvlarini to'xtatadi."
+    },
+    {
+      "q": "Bug 3 hafta davomida sezilmasdan ma'lumotni buzgan. Backup'lar 7 kun saqlanadi. Muammo nima?",
+      "options": [
+        "Muammo yo'q, oxirgi backup dan tiklash mumkin",
+        "Barcha mavjud backup'lar allaqachon buzilgan ma'lumotni o'z ichiga oladi; saqlash muddati buzilishni aniqlash vaqtidan uzun bo'lishi va validatorlar kerak",
+        "Backup chastotasi juda past",
+        "Faqat replika kerak"
+      ],
+      "answer": 1,
+      "why": "SRE kitobi tezlik omilini ajratadi: sekin buzilishga qarshi uzoq saqlash va erta aniqlash (validatorlar) kerak."
+    },
+    {
+      "q": "GPS trekerlar aloqa yo'qligida 48 soatlik nuqtalarni buferlaydi va serverga DNS nom orqali ulanadi. Data-markaz yo'qolib, 3 soatda zaxira sayt ishga tushdi. Telemetriya uchun amaldagi RPO taxminan qancha?",
+      "options": [
+        "3 soat",
+        "Server backup chastotasiga teng",
+        "Yangi qabul qilinadigan nuqtalar uchun deyarli 0, chunki trekerlar buferlangan nuqtalarni yangi saytga yuboradi (server tomonda qabul qilingan, lekin replikatsiya qilinmagan nuqtalar bundan mustasno)",
+        "48 soat"
       ],
       "answer": 2,
-      "why": "O'qish yozishdan yuz baravardan ko'p. Shuning uchun lokal replikadan snapshot o'qish va cache arxitekturaning markazida."
-    },
-    {
-      "q": "JWT ichiga foydalanuvchi ko'ra oladigan 300 ta mashina ID sini yozish taklif qilindi. Asosiy muammo?",
-      "options": [
-        "JWT da massiv saqlab bo'lmaydi",
-        "Faqat RBAC da ishlaydi",
-        "Imzo buziladi",
-        "Token kattalashadi va ruxsat o'zgarishi token umri tugaguncha kuchga kirmaydi"
-      ],
-      "answer": 3,
-      "why": "Tokenga faqat barqaror va qo'pol ma'lumot (tenant_id, asosiy rol) qo'yiladi. Nozik ruxsatlar so'rov vaqtida tekshiriladi."
-    },
-    {
-      "q": "PostgreSQL da jadvalga RLS yoqildi, lekin ilova jadval egasi rolida ulanadi va FORCE ROW LEVEL SECURITY yo'q. Nima bo'ladi?",
-      "options": [
-        "Jadval egasi RLS ni chetlab o'tadi - policylar ilovaga qo'llanmaydi",
-        "Default-deny: hech qanday qator ko'rinmaydi",
-        "PostgreSQL xato beradi",
-        "Faqat INSERT cheklanadi"
-      ],
-      "answer": 0,
-      "why": "PostgreSQL hujjatiga ko'ra jadval egasi, superuser va BYPASSRLS rollar RLS ni chetlab o'tadi. Ilova alohida, egasi bo'lmagan rol bilan ulanishi kerak."
+      "why": "Eng chetdagi bufer zaxira vazifasini bajaradi; ulanish nom orqali bo'lgani uchun trekerlar yangi saytga yetadi. Allaqachon ACK berilgan, lekin replikatsiya qilinmagan nuqtalar esa server RPO siga bog'liq."
     }
   ]
 }

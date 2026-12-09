@@ -2,114 +2,109 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Chaos eksperimentining to'g'ri birinchi qadami qaysi?",
-      "options": [
-        "Tasodifiy serverni o'chirish",
-        "Tizimning normal xatti-harakatini ko'rsatadigan o'lchanadigan steady state ni aniqlash",
-        "Barcha alert'larni o'chirish",
-        "Production ga to'liq trafik bilan buzilish kiritish"
-      ],
-      "answer": 1,
-      "why": "Principles of Chaos Engineering: avval steady state, keyin gipoteza, keyin real buzilish va farqni qidirish."
-    },
-    {
-      "q": "Netflix Chaos Monkey nima uchun ish soatlarida ishlaydi?",
-      "options": [
-        "Tunda trafik yo'q",
-        "Muhandislar kuzatib turgan paytda nosozlikdan o'rganish va avtomatik tiklanishni qurish uchun",
-        "AWS tunda instance o'chirishga ruxsat bermaydi",
-        "Bu tasodif"
-      ],
-      "answer": 1,
-      "why": "Maqsad - zararni maksimal qilish emas, nazorat ostida o'rganish va zaifliklarni tuzatish."
-    },
-    {
-      "q": "SRE kitobiga ko'ra quyidagilardan qaysi biri incident e'lon qilish mezoni EMAS?",
-      "options": [
-        "Muammoni tuzatish uchun ikkinchi jamoa kerak",
-        "Uzilish mijozlarga ko'rinadi",
-        "Bir soatlik jamlangan tahlildan keyin ham hal bo'lmagan",
-        "Bitta pod bir marta restart bo'ldi va o'zi tiklandi"
-      ],
-      "answer": 3,
-      "why": "Qolgan uchtasi kitobdagi mezonlar. O'zi tiklangan, ta'sirsiz restart incident emas."
-    },
-    {
-      "q": "Incident paytida Incident Commander ning asosiy vazifasi nima?",
-      "options": [
-        "O'zi eng chuqur debugging qilish",
-        "Umumiy holatni ushlab turish, rollarni tayinlash, jonli incident hujjatini yuritish",
-        "Faqat mijozlar bilan gaplashish",
-        "Postmortem yozish"
-      ],
-      "answer": 1,
-      "why": "IC katta rasmni ko'radi va muvofiqlashtiradi; tizimni o'zgartirish ops lead da, tashqi aloqa communications lead da."
-    },
-    {
-      "q": "Deploy dan 15 daqiqa o'tib xatolar keskin oshdi, sabab hali noma'lum. Workbook tavsiyasiga ko'ra birinchi harakat qaysi?",
-      "options": [
-        "Asl sababni topguncha hech narsa qilmaslik",
-        "Umumiy yumshatish: deploy ni rollback qilish, keyin sabab tahlili",
-        "Barcha serverlarni restart qilish",
-        "Postmortem yozishni boshlash"
-      ],
-      "answer": 1,
-      "why": "Avval foydalanuvchi ta'sirini to'xtatish. Rollback sabab tushunilmasdan ham qo'llanadigan umumiy yumshatish."
-    },
-    {
-      "q": "Postmortem da qaysi formula blameless yondashuvga mos?",
-      "options": [
-        "Muhandis noto'g'ri serverda buyruq bajardi",
-        "Primary va replika host'lari bir xil ko'rinardi va xavfli buyruq tasdiq so'ramadi",
-        "Jamoa ehtiyotkor emas edi",
-        "Kimdir testni o'tkazib yubordi"
-      ],
-      "answer": 1,
-      "why": "Blameless postmortem shaxsni emas, qarorni shakllantirgan tizim va jarayonni tasvirlaydi va tuzatadi."
-    },
-    {
-      "q": "Qaysi action item eng sifatli?",
-      "options": [
-        "Monitoringni yaxshilash",
-        "Ehtiyotkorroq bo'lish",
-        "Ingest parser maksimal paket o'lchamini 64 KB bilan cheklaydi va undan kattasini rad etadi; integratsiya testi bilan, egasi: ingest jamoasi, muddat: 2 hafta",
-        "Ko'proq test yozish"
-      ],
+      "q": "Cache hit rate 95%, frontend 20 000 so'rov/s yuboradi. Cache to'liq o'chsa bazaga tushadigan yuklama necha baravar oshadi?",
+      "options": ["1.05 baravar", "5 baravar", "20 baravar", "95 baravar"],
       "answer": 2,
-      "why": "Yaxshi action item aniq, tekshiriladigan, egali va muddatli. Qolganlari hech qachon yopilmaydi."
+      "why": "Normal holatda baza 5% = 1 000 so'rov/s oladi, cache siz 20 000. 20 000 / 1 000 = 20 baravar."
     },
     {
-      "q": "Google DiRT qoidalariga ko'ra har bir disaster test da nima bo'lishi shart?",
+      "q": "Servis 10 000 QPS da sog'lom, 11 000 QPS da yiqildi. Yuklama 9 000 QPS ga tushdi, lekin servis tiklanmadi. Bunga nima sabab?",
       "options": [
-        "VP tasdig'i har doim",
-        "Qaytarish (rollback) rejasi",
-        "Faqat staging muhit",
-        "Mijozlarga oldindan xabar"
+        "Monitoring xatosi",
+        "Gisterezis: crash bo'lgan serverlar qaytganda kam sonli sog'lom serverlar butun yuklamani olib yana yiqiladi",
+        "9 000 QPS hali ham capacity dan ko'p",
+        "Retry'lar faqat 11 000 QPS da ishlaydi"
       ],
       "answer": 1,
-      "why": "Har bir testda revert rejasi majburiy; VP tasdig'i faqat production ga yuqori ta'sir xavfi bo'lgan testlar uchun."
+      "why": "Yiqitgan yuklama va tiklash uchun kerakli yuklama bir xil emas. Barqarorlashish uchun yuklamani ancha pastga tushirish kerak bo'lishi mumkin."
     },
     {
-      "q": "Gateway pod'lari OOM bilan crash loop da. Muhandis pod sonini ikki baravar oshirdi, lekin yordam bermadi. Nima uchun?",
+      "q": "Metastable failure maqolasiga ko'ra uzilishning asosiy sababi sifatida nima tuzatilishi kerak?",
       "options": [
-        "Kubernetes yangi pod'larni ishga tushirmadi",
-        "Har bir yangi pod ham o'sha zaharli paketlarni olib crash bo'ladi; muammo capacity emas, shuning uchun rollback yoki muammoli trafikni bloklash kerak",
-        "Pod soni yetarlicha oshirilmadi",
-        "OOM faqat bitta pod da edi"
+        "Trigger (masalan, deploy)",
+        "Sustaining effect, ya'ni tizimni yomon holatda ushlab turuvchi teskari aloqa",
+        "Monitoring tizimi",
+        "Eng sekin server"
       ],
       "answer": 1,
-      "why": "SRE kitobi: o'lim spiralida resurs qo'shish yordam bermasligi mumkin. Bu holatda yumshatish - versiyani qaytarish yoki yomon trafikni to'xtatish."
+      "why": "Bir xil teskari aloqaga ko'p xil trigger olib kelishi mumkin. Teskari aloqani buzish kelajakdagi barcha trigger'lardan himoya qiladi."
     },
     {
-      "q": "Netflix Chaos Kong mashqlari 2015 yil sentyabrdagi us-east-1 DynamoDB muammosida qanday foyda berdi?",
+      "q": "Kubernetes liveness probe har safar PostgreSQL ga SELECT 1 yuboradi. Baza 2 daqiqaga o'chsa nima bo'ladi?",
       "options": [
-        "Hech qanday foyda bermadi",
-        "Muntazam region evakuatsiyasi mashqlari tufayli tizim trafikni boshqa regionga o'tkazishga tayyor edi va Netflix faqat qisqa availability tebranishini ko'rdi",
-        "Netflix DynamoDB dan voz kechdi",
-        "Chaos Kong DynamoDB ni tuzatdi"
+        "Hech narsa, probe faqat ma'lumot uchun",
+        "Barcha pod'lar restart bo'ladi, baza qaytganda ular cold start da bo'ladi va bu tiklanishni sekinlashtiradi",
+        "Faqat trafik to'xtaydi, restart yo'q",
+        "Kubernetes avtomatik yangi baza yaratadi"
       ],
       "answer": 1,
-      "why": "Netflix TechBlog ga ko'ra Chaos Kong mashqlari tufayli tizim region ishdan chiqqanda trafikni o'tkazishga tayyor edi, shuning uchun jiddiy ta'sirdan qochildi."
+      "why": "Liveness muvaffaqiyatsizligi restart ga olib keladi. Downstream tekshiruvi readiness da (yoki umuman yo'q) bo'lishi kerak."
+    },
+    {
+      "q": "Graceful degradation va AWS tanqid qilgan fallback ning asosiy farqi nima?",
+      "options": [
+        "Farq yo'q",
+        "Degradation kamroq ish qiladi va yuklamani kamaytiradi; xavfli fallback bir xil natijani boshqa, kamdan-kam ishlaydigan yo'l bilan oladi va yuklamani oshirishi mumkin",
+        "Fallback har doim tezroq",
+        "Degradation faqat frontend da ishlaydi"
+      ],
+      "answer": 1,
+      "why": "Masalan, tavsiyalar blokini yashirish - degradation; cache o'chganda bazaga to'g'ridan-to'g'ri borish - xavfli fallback."
+    },
+    {
+      "q": "Cascade paytida Google SRE tavsiyasiga ko'ra trafikni keskin tashlagandan keyin qanday qilish kerak?",
+      "options": [
+        "Barcha trafikni darhol qaytarish",
+        "Avval asl sababni tuzatib, keyin trafikni bosqichma-bosqich oshirish",
+        "Trafikni hech qachon qaytarmaslik",
+        "Faqat serverlarni restart qilish"
+      ],
+      "answer": 1,
+      "why": "Sababsiz va birdan qaytarilgan trafik cascade ni qaytaradi. Facebook 2021 da ham tiklash bosqichma-bosqich qilingan."
+    },
+    {
+      "q": "AWS 2021 yil 7 dekabr hodisasida tirbandlikni nima ushlab turgan?",
+      "options": [
+        "Disk nosozligi",
+        "Client'larning retry qilishi va to'g'ri backoff qilmasligi",
+        "DDoS hujumi",
+        "Noto'g'ri DNS yozuvi"
+      ],
+      "answer": 1,
+      "why": "Trigger - avtomatik capacity kengaytirish; sustaining effect - xato va kechikishga javoban retry. AWS backoff dagi yashirin muammoni tuzatishni e'lon qilgan."
+    },
+    {
+      "q": "Mahsulot sahifasidagi tavsiyalar servisi ishlamay qoldi. Qaysi yondashuv uni soft dependency ga aylantiradi?",
+      "options": [
+        "Tavsiyalar servisi tiklanguncha sahifani 503 bilan qaytarish",
+        "Qisqa timeout, xato bo'lsa blokni yashirish yoki cache dagi eski tavsiyalarni ko'rsatish",
+        "Tavsiyalar chaqiruviga 10 ta retry qo'shish",
+        "Timeout ni 60 s ga oshirish"
+      ],
+      "answer": 1,
+      "why": "Soft dependency usiz ham javob foydali bo'ladi. Timeout va degradation uni serial availability formulasidan chiqaradi."
+    },
+    {
+      "q": "Fleet tizimida Kafka consumer lag 8 daqiqaga yetdi. Alert servisi minglab 'mashina signal bermayapti' ogohlantirishlarini yuborishni boshladi. Bu nima?",
+      "options": [
+        "To'g'ri ishlayotgan monitoring",
+        "Tizim o'z ichki kechikishini tashqi nosozlik deb talqin qilishi, qo'shimcha yuklama yaratadigan teskari aloqa",
+        "Trekerlardagi haqiqiy nosozlik",
+        "Kafka bug i"
+      ],
+      "answer": 1,
+      "why": "Lag paytida bunday ogohlantirishlar o'chirilishi kerak: ular soxta va SMS provayder hamda dispetcherlarga keraksiz yuklama qo'shadi."
+    },
+    {
+      "q": "Load balancer barcha backend'larni bir vaqtda nosog'lom deb topdi. Fail-open xatti-harakat nima qiladi va nima uchun?",
+      "options": [
+        "Trafikni to'liq to'xtatadi, chunki xavfsizroq",
+        "Trafikni baribir barcha backend'larga yuboradi, chunki hammasi birdan o'lganidan ko'ra health check ning o'zi xato ishlayotgani ehtimolroq",
+        "Trafikni boshqa regionga yo'naltiradi",
+        "Backend'larni restart qiladi"
+      ],
+      "answer": 1,
+      "why": "Fail-open noto'g'ri health check tufayli to'liq uzilishning oldini oladi."
     }
   ]
 }

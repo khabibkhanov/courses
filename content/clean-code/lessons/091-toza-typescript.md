@@ -183,7 +183,7 @@ task:
     }
   solutionNotes: |
     - Starter'da yashirin xato bor edi: jadvalda `idel`, kodda `THRESHOLDS.idle`. `Record<string, number>` annotatsiyasi buni ushlamaydi va `undefined` bilan solishtirish doim `false` beradi. `satisfies` bilan aniq kalitlar saqlanadi va `THRESHOLDS.idle` kompilyatsiya xatosi bo'ladi.
-    - `JSON.parse` natijasi `unknown` sifatida parserga beriladi. Parser - tizimga kirish chegarasi: undan keyin kod faqat `TelemetryMessage` bilan ishlaydi (parse, don't validate g'oyasi, 45-dars).
+    - `JSON.parse` natijasi `unknown` sifatida parserga beriladi. Parser - tizimga kirish chegarasi: undan keyin kod faqat `TelemetryMessage` bilan ishlaydi (parse, don't validate g'oyasi, 42-dars).
     - `levels[levels.length - 2]` bo'sh massivda `undefined` qaytarardi va `undefined - undefined` `NaN` berardi. `noUncheckedIndexedAccess` va `.at()` bu holatni tipda ko'rsatadi, biz uni ochiq qayta ishlaymiz.
     - `never` bilan default: yangi xabar turi qo'shilsa, `alertsFor` kompilyatsiya bo'lmaydi.
     - Parse qilish va biznes qoidasi ikki funksiyaga ajratildi: `alertsFor` endi JSON'siz, toza obyektlar bilan test qilinadi.
@@ -227,7 +227,7 @@ Muhim nozik joy: ikkita foydali flag strict oilasiga **kirmaydi**:
 - **`noUncheckedIndexedAccess`** - index signature yoki massiv indeksi orqali olingan qiymatga `undefined` qo'shadi. `vehicles[0]` endi `Vehicle | undefined`. Bu bezovta qiluvchi tuyuladi, lekin aynan shu joylarda production xatolarining katta qismi yashaydi: bo'sh massiv, mavjud bo'lmagan kalit.
 - **`exactOptionalPropertyTypes`** - `driverId?: string` bilan `driverId: string | undefined` ni farqlaydi. Birinchisida xususiyat umuman bo'lmasligi mumkin, lekin `undefined` ni ochiq tayinlab bo'lmaydi. Bu PATCH so'rovlarida "maydonni o'zgartirma" va "maydonni tozala" farqini ifodalashda foydali.
 
-`useUnknownInCatchVariables` alohida e'tiborga loyiq: u `catch (err)` dagi `err` tipini `any` dan `unknown` ga o'zgartiradi. JavaScript'da istalgan qiymatni `throw` qilish mumkin, shuning uchun `err.message` ga ishonish har doim taxmin edi. Endi `err instanceof Error` tekshiruvi majburiy (47-darsda `cause` bilan ishlashni ko'rgan edik).
+`useUnknownInCatchVariables` alohida e'tiborga loyiq: u `catch (err)` dagi `err` tipini `any` dan `unknown` ga o'zgartiradi. JavaScript'da istalgan qiymatni `throw` qilish mumkin, shuning uchun `err.message` ga ishonish har doim taxmin edi. Endi `err instanceof Error` tekshiruvi majburiy (45-darsda `cause` bilan ishlashni ko'rgan edik).
 
 ### any va unknown
 
@@ -243,7 +243,7 @@ Ikkita "qo'lda" mexanizm bor: type predicate (`x is Vehicle`) va assertion funct
 
 TypeScript 5.5 dan boshlab kompilyator ba'zi oddiy funksiyalar uchun type predicate'ni o'zi chiqaradi. Masalan, `ids.filter((id) => id !== undefined)` natijasi endi `string[]` bo'ladi, `(string | undefined)[]` emas. Bu qo'lda yozilgan predicate'lar sonini kamaytiradi.
 
-Exhaustiveness: `default` tarmog'ida qiymatni `never` tipli o'zgaruvchiga tayinlash union'ga yangi variant qo'shilganda har bir qayta ishlanmagan `switch` ni kompilyatsiya xatosiga aylantiradi. 27-darsda discriminated union'ni switch zanjirlariga muqobil sifatida ko'rgan edik, bu o'sha g'oyaning xavfsizlik to'ri.
+Exhaustiveness: `default` tarmog'ida qiymatni `never` tipli o'zgaruvchiga tayinlash union'ga yangi variant qo'shilganda har bir qayta ishlanmagan `switch` ni kompilyatsiya xatosiga aylantiradi. 26-darsda discriminated union'ni switch zanjirlariga muqobil sifatida ko'rgan edik, bu o'sha g'oyaning xavfsizlik to'ri.
 
 ### satisfies
 
@@ -318,7 +318,7 @@ Nima o'zgardi:
 
 - **Chegara aniq.** `parseVehicleList` - yagona joy, u yerda `unknown` dan `Vehicle[]` ga o'tiladi. Undan keyingi barcha kod tiplarga ishonishi mumkin, chunki ular isbotlangan.
 - **Haqiqat tipda.** Haydovchi biriktirilmagan mashinalar real hayotda bor, shuning uchun `driver: Driver | null`. Endi `firstDriverName` buni hisobga olishga majbur.
-- **Natija tipi halol.** `string | undefined` "mashina yo'q yoki haydovchi yo'q" holatini chaqiruvchiga ochiq aytadi. Bo'sh satr qaytarish esa bu ma'lumotni yo'qotardi (46-dars).
+- **Natija tipi halol.** `string | undefined` "mashina yo'q yoki haydovchi yo'q" holatini chaqiruvchiga ochiq aytadi. Bo'sh satr qaytarish esa bu ma'lumotni yo'qotardi (43-dars).
 - **`try/catch` yo'qoldi.** U xatoni boshqarmasdi, faqat yashirardi.
 
 Va `satisfies` bilan konfiguratsiya:
@@ -353,7 +353,7 @@ Agar `Record<string, AlertRule>` annotatsiyasi ishlatilganda, `keyof typeof SPEE
 - **NestJS.** `ValidationPipe` va class-validator DTO'lari HTTP chegarasidagi parser vazifasini bajaradi (94-dars). DTO bo'lmagan joylarda (queue consumer, WebSocket) `unknown` va qo'lda yoki Zod bilan parse qilish kerak.
 - **Next.js.** App Router'da `params` va `searchParams` `Promise` sifatida keladi va `searchParams` qiymati `string | string[] | undefined`. Uni `as string` bilan "tuzatish" o'rniga kichik parser yozing. Server Action argumentlari ham foydalanuvchidan kelgan ma'lumot (93-dars).
 - **Prisma va Kysely.** Ular sxemadan tip generatsiya qiladi, shuning uchun ma'lumotlar bazasi natijasi uchun qo'lda interfeys yozish va `as` qilishga ehtiyoj yo'q. Qo'lda yozilgan `Vehicle` interfeysi sxemadan uzoqlashib ketishi mumkin.
-- **ESLint.** typescript-eslint'dagi `no-explicit-any`, `no-unsafe-assignment`, `no-unsafe-member-access` qoidalari `any` tarqalishini CI darajasida to'xtatadi (37-dars).
+- **ESLint.** typescript-eslint'dagi `no-explicit-any`, `no-unsafe-assignment`, `no-unsafe-member-access` qoidalari `any` tarqalishini CI darajasida to'xtatadi (34-dars).
 
 ## Xulosa
 

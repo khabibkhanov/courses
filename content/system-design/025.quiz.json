@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Javobda Cache-Control: no-cache bor. CDN nima qila oladi?",
+      "q": "Kalit soniyasiga 4 000 marta o'qiladi, qayta hisoblash 250 ms. TTL tugaganda himoya bo'lmasa, birinchi natija cache ga yozilguncha taxminan nechta so'rov bazaga boradi?",
       "options": [
-        "Javobni umuman saqlay olmaydi",
-        "Saqlay oladi, lekin har safar berishdan oldin origin bilan tekshirishi (revalidation) shart",
-        "Faqat brauzer saqlay oladi",
-        "1 soat saqlay oladi"
-      ],
-      "answer": 1,
-      "why": "RFC 9111: no-cache saqlashga ruxsat beradi, lekin tekshirmasdan qayta ishlatishni taqiqlaydi. Saqlashni taqiqlash - no-store."
-    },
-    {
-      "q": "Cache-Control: max-age=60, s-maxage=600. Brauzer va CDN javobni qancha vaqt fresh deb hisoblaydi?",
-      "options": [
-        "Brauzer 60, CDN (shared cache) 600 soniya",
-        "Ikkalasi ham 60 soniya",
-        "Ikkalasi ham 600 soniya",
-        "Brauzer 600, CDN 60 soniya"
+        "1 000",
+        "4",
+        "250",
+        "4 000"
       ],
       "answer": 0,
-      "why": "s-maxage faqat shared cache larga tegishli va ular uchun max-age dan ustun. Brauzer (private cache) max-age ni ishlatadi."
+      "why": "4 000 so'rov/s x 0.25 s = 1 000 ta miss. Baza sekinlashsa, oyna kengayadi va son yanada oshadi."
     },
     {
-      "q": "Cache-Control: max-age=600, stale-while-revalidate=30. So'rov 615-soniyada keldi. Nima bo'ladi?",
+      "q": "XFetch: delta = 1 s, beta = 1, muddatgacha 1 soniya qolgan. Bitta so'rovning qayta hisoblash ehtimoli taxminan qancha?",
       "options": [
-        "Foydalanuvchi origin javobini kutadi",
-        "Xato qaytadi",
-        "Javob yana 600 soniyaga avtomatik uzaytiriladi",
-        "Eski javob darhol beriladi va fonda yangilanadi"
+        "1%",
+        "13.5%",
+        "100%",
+        "37%"
       ],
       "answer": 3,
-      "why": "600-630 oralig'ida eskirgan javob berilib, asinxron validatsiya boshlanadi. 630 dan keyin so'rov kutadi."
+      "why": "Shart: -1 x ln(r) >= 1, ya'ni r <= e^(-1), taxminan 0.37. Muddat yaqinlashgan sari ehtimol oshadi."
     },
     {
-      "q": "Har deploy da 'purge everything' qilinadi va har safar origin CPU 100% ga chiqadi. Eng yaxshi yechim?",
+      "q": "Redis Cluster ga 3 ta yangi tugun qo'shildi, lekin bitta tugun hamon 100% CPU va tarmoqda. Eng ehtimolli sabab va yechim?",
       "options": [
-        "Origin serverlarni ko'paytirish",
-        "TTL ni 10 soniyaga tushirish",
-        "Statik fayllarga kontent hash li nom berish va max-age=31536000, immutable qo'yish, HTML ni qisqa TTL bilan berish",
-        "CDN ni o'chirish"
+        "Slot lar qayta taqsimlanmagan, shuning uchun rebalance qilish kifoya",
+        "Replikalar yetarli emas, shuning uchun yana replika qo'shish kerak",
+        "Hot key: kalit bitta slot da, shuning uchun lokal L1 cache yoki kalit nusxalari kerak",
+        "maxmemory juda kichik, shuning uchun uni oshirish kerak"
       ],
       "answer": 2,
-      "why": "Versiyali URL purge ni keraksiz qiladi: yangi fayllar yangi URL da, eskilari cache da qoladi va origin ga stampede bo'lmaydi."
+      "why": "Kalit doim bitta slot ga tushadi, tugun qo'shish uni bo'lmaydi. Hot key ni ilova tomonida cache lash yoki nusxalash kerak."
     },
     {
-      "q": "API javobi Vary: User-Agent bilan qaytadi va CDN da hit ratio 2%. Sabab?",
+      "q": "Cache-aside da yozuvchi bazani yangilab, keyin cache dan kalitni DEL qiladi. Qaysi tartib eskirgan qiymat qolish oynasini toraytiradi va nega?",
       "options": [
-        "CDN API ni cache lay olmaydi",
-        "Har xil User-Agent qiymati alohida cache nusxasini yaratadi va minglab variant hit ni yo'q qiladi",
-        "User-Agent sarlavhasi shifrlangan",
-        "Vary faqat brauzer uchun"
+        "Avval DEL, keyin baza: cache bo'sh turgan payt o'quvchilar bazadan yangi qiymatni oladi",
+        "Avval baza, keyin DEL: eski qiymat faqat juda sekin o'quvchi tufayli qaytib kirishi mumkin",
+        "Tartib farq qilmaydi, chunki DEL buyrug'ining o'zi atomar bajariladi",
+        "Avval DEL, keyin baza, chunki baza commit i odatda DEL dan sekinroq tugaydi"
       ],
       "answer": 1,
-      "why": "Vary cache key ga sarlavhani qo'shadi. Ko'p qiymatli sarlavhalar cache ni parchalab yuboradi."
+      "why": "DEL dan keyin baza yangilanguncha o'tgan vaqtda o'quvchi eski qiymatni cache ga yozishi oson. Avval baza yangilansa, bu faqat o'quvchi juda sekin bo'lganda sodir bo'ladi. TTL va lease baribir kerak."
     },
     {
-      "q": "Kuniga 800 GB statik trafik, CDN hit ratio 97%. Origin dan kuniga qancha trafik chiqadi?",
+      "q": "20 ta API instance bor, har birida process ichida coalescing (singleflight) yoqilgan. Mashhur kalit muddati tugadi va soniyasiga 2 000 so'rov keladi (qayta hisoblash 0.5 s). Bazaga taxminan nechta qayta hisoblash boradi?",
       "options": [
-        "24 GB",
-        "8 GB",
-        "97 GB",
-        "776 GB"
+        "20 ta: har instance bitta so'rovni bajaradi, qolganlari kutadi",
+        "1 000 ta: coalescing instance lar orasida ham ishlaydi va kalit bitta",
+        "1 ta: instance lar bir-biridan xabardor bo'lib ishlaydi",
+        "2 000 ta: har bir so'rov o'zi alohida hisoblaydi va natija ulashilmaydi"
       ],
       "answer": 0,
-      "why": "800 x 0.03 = 24 GB. Origin yuklamasi miss ratio ga proporsional."
+      "why": "Process ichidagi coalescing faqat o'sha process dagi parallel miss larni birlashtiradi, shuning uchun instance soniga teng so'rov bazaga boradi. 1 taga tushirish uchun taqsimlangan lock yoki lease kerak."
     },
     {
-      "q": "300 PoP li CDN da kam mashhur fayllar uchun origin juda ko'p takroriy so'rov olmoqda. Qaysi xususiyat yordam beradi?",
+      "q": "Ilova 20 000 o'qish/s beradi, hit ratio 95%, baza 2 000 so'rov/s gacha bardosh beradi. Cache butunlay sovib qolsa nima bo'ladi?",
       "options": [
-        "Anycast",
-        "Brotli siqish",
-        "HTTP/3",
-        "Tiered cache yoki origin shield: miss lar yuqori qatlamda birlashtiriladi va faqat u origin ga boradi"
+        "Baza 1 000 so'rov/s oladi va hech narsa o'zgarmaydi, chunki cache o'zi qayta to'ladi",
+        "Baza 2 000 so'rov/s oladi, ya'ni aynan sig'imga yetadi va yuklama chidaydi",
+        "Baza 20 000 so'rov/s oladi, sig'imdan 10 baravar ko'p: load shedding va warm-up kerak",
+        "Baza yuklamasi hit ratio ga bog'liq emas, shuning uchun o'zgarmaydi va xavf yo'q"
+      ],
+      "answer": 2,
+      "why": "Normal holatda miss 5% = 1 000/s. Cache bo'sh bo'lsa hamma so'rov bazaga boradi: 20 000/s. Baza sekinlashsa timeout va retry yuklamani yanada oshiradi."
+    },
+    {
+      "q": "Hujumchi bazada mavjud bo'lmagan 10^9 xil tasodifiy ID bilan so'rov yubormoqda, har ID bir marta uchraydi. Qaysi himoya ishlamaydi?",
+      "options": [
+        "Negative caching: har ID bir marta uchragani uchun 'yo'q' belgisi qayta ishlatilmaydi",
+        "Mavjud kalitlar Bloom filteri, u mavjud bo'lmagan ID larni bazagacha o'tkazmaydi",
+        "ID formati va imzosini (HMAC) tekshirish, noto'g'ri ID larni darhol rad etish",
+        "So'rovlar tezligini cheklash (rate limiting), hujumchi IP lari va kalit bo'yicha"
+      ],
+      "answer": 0,
+      "why": "Negative cache faqat takrorlanuvchi 'yo'q' kalitlarga yordam beradi. Tasodifiy ID larda har so'rov miss, shuning uchun Bloom filter, tekshirish va rate limiting kerak."
+    },
+    {
+      "q": "Negative caching joriy etilgandan keyin yangi yaratilgan ob'ekt 60 soniya davomida 'topilmadi' deb ko'rinmoqda. Eng to'g'ri tuzatish?",
+      "options": [
+        "'Yo'q' belgisiga bir kunlik TTL qo'yish, shunda bazaga so'rovlar kamayadi",
+        "Yaratish yo'lida kalitni DEL qilish va 'yo'q' belgisiga qisqa TTL qo'yish",
+        "'Yo'q' belgisini hech qachon o'chirmaslik va ob'ekt kalitidan alohida saqlash",
+        "Barcha 'yo'q' natijalarini cache lashni to'xtatib, hech narsa qilmaslik"
+      ],
+      "answer": 1,
+      "why": "'Yo'q' belgisi ham ma'lumotning nusxasi, shuning uchun uni yaratish paytida invalidatsiya qilish va TTL ni qisqa saqlash kerak. Uzun TTL muammoni kuchaytiradi."
+    },
+    {
+      "q": "Hot key 50 ta app instance tomonidan o'qiladi, jami 20 000 so'rov/s. Har instance da 1 soniyalik L1 cache qo'shildi. Redis ga taxminan qancha so'rov boradi?",
+      "options": [
+        "20 000 so'rov/s: L1 hot key ga yordam bermaydi",
+        "~50 so'rov/s: har instance sekundiga bir marta yangilaydi",
+        "400 so'rov/s",
+        "1 so'rov/s"
+      ],
+      "answer": 1,
+      "why": "Har instance TTL (1 s) ichida kalitni bir marta Redis dan oladi: 50 / 1 s = 50 so'rov/s. Narxi: instance lar o'rtasida 1 soniyagacha eskirish."
+    },
+    {
+      "q": "Ko'p regionli tizimda yozish primary ga ketadi, o'qish esa lokal replikadan. Yozgandan keyin cache dan DEL qilinadi, lekin cache baribir eski qiymat bilan qayta to'lmoqda. Eng ishonchli yechim?",
+      "options": [
+        "TTL ni oshirish, shunda cache kamroq yangilanadi va eski qiymat kamroq uchraydi",
+        "Cache ni butunlay o'chirib, hamma o'qishni to'g'ridan-to'g'ri bazaga yo'naltirish",
+        "DEL ni ketma-ket ikki marta yuborish, shunda eski qiymat albatta o'chadi",
+        "Invalidatsiyani replika o'zgarishni qo'llagandan keyin, bazaning o'zgarish oqimidan (CDC) qilish"
       ],
       "answer": 3,
-      "why": "Ierarxik cache da pastki PoP lar origin ga emas, umumiy yuqori tier ga boradi, shuning uchun origin bitta obyekt uchun kam so'rov ko'radi."
-    },
-    {
-      "q": "Video arxiv S3 da, CloudFront signed URL bilan beriladi, lekin bucket hamon public. Muammo nima?",
-      "options": [
-        "Muammo yo'q, signed URL yetarli",
-        "Signed URL S3 bilan ishlamaydi",
-        "Foydalanuvchi signed URL ni chetlab o'tib to'g'ridan-to'g'ri S3 dan yuklab olishi mumkin, bucket ni faqat CloudFront uchun (OAC) ochish kerak",
-        "CloudFront public bucket dan o'qiy olmaydi"
-      ],
-      "answer": 2,
-      "why": "Imzo faqat CDN da tekshiriladi. Origin ochiq bo'lsa, himoya chetlab o'tiladi."
-    },
-    {
-      "q": "Origin 2 soat ishlamadi. Qaysi sarlavha foydalanuvchilarga shu vaqt davomida eski sahifani ko'rsatishga imkon beradi?",
-      "options": [
-        "Cache-Control: no-store",
-        "Cache-Control: max-age=300, stale-if-error=86400",
-        "Cache-Control: private",
-        "Cache-Control: must-revalidate"
-      ],
-      "answer": 1,
-      "why": "stale-if-error origin 5xx qaytarganda belgilangan muddat davomida eskirgan javobni berishga ruxsat beradi."
-    },
-    {
-      "q": "/api/me javobi Cache-Control siz qaytadi, CDN qoidasi esa '/api/* ni 60 soniya cache la'. Eng jiddiy xavf?",
-      "options": [
-        "Bir foydalanuvchining shaxsiy ma'lumoti 60 soniya davomida boshqa foydalanuvchilarga beriladi",
-        "Javob sekinlashadi",
-        "CDN xarajati oshadi",
-        "API versiyalari aralashadi"
-      ],
-      "answer": 0,
-      "why": "Shared cache foydalanuvchiga xos javobni saqlasa, keyingi so'rovchilar uni oladi. Shaxsiy javoblar private yoki no-store bo'lishi va CDN da bypass qilinishi kerak."
+      "why": "DEL replika yangilanmasdan oldin kelsa, keyingi miss eski qiymatni replikadan o'qiydi. Replikaning o'zi qo'llagan o'zgarishlar asosidagi invalidatsiya tartibni to'g'ri saqlaydi."
     }
   ]
 }

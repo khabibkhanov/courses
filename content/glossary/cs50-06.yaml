@@ -1,4 +1,4 @@
-# CS50 6-7-darslar: C tiplari, integer overflow va floating-point.
+# CS50 atamalari, darslar: 6, 7.
 - term: two's complement
   uz: "Manfiy butun sonlarni ikkilikda ifodalash usuli: eng chap bitning og'irligi -2ᴺ⁻¹. N bitli oraliq -2ᴺ⁻¹ ... 2ᴺ⁻¹ - 1; sonni manfiyga aylantirish uchun bitlar teskari qilinib 1 qo'shiladi."
   course: cs50

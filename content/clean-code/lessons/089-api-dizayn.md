@@ -49,7 +49,7 @@ quiz:
       - "Izchillik: bitta tushuncha uchun bitta nom va bitta naqsh (resurs nomi ko'plikda, amal HTTP metodida, maydon nomlari bir xil uslubda)"
       - "Performance"
     answer: 2
-    explain: "Bu 18-darsdagi 'bir tushuncha - bir so'z' qoidasining API darajasidagi ko'rinishi. Klient har bir endpoint'ni alohida o'rganishga majbur bo'ladi."
+    explain: "Bu 12-darsdagi 'bir tushuncha - bir so'z' qoidasining API darajasidagi ko'rinishi. Klient har bir endpoint'ni alohida o'rganishga majbur bo'ladi."
   - q: "500 xato javobida `detail` maydoniga `err.stack` va SQL so'rovi qo'yilgan. RFC 9457'ning xavfsizlik bo'limiga ko'ra bu qanday baholanadi?"
     options:
       - "Yaxshi, debugging osonlashadi"
@@ -234,7 +234,7 @@ Fleet platformasining API'si uch yil davomida turli dasturchilar tomonidan kenga
 
 Klient kodi har bir endpoint uchun alohida xato parse qiluvchiga ega, va har bir backend o'zgarishi mobil relizni talab qiladi.
 
-API - bu boshqa jamoalar, mijozlar va integratsiya qiluvchilar uchun interfeys. Ousterhout'ning chuqur modul g'oyasi (52-dars) bu yerda ham ishlaydi: yaxshi API oddiy interfeys ortida murakkablikni yashiradi, yomon API esa ichki tuzilmani tashqariga oqizadi.
+API - bu boshqa jamoalar, mijozlar va integratsiya qiluvchilar uchun interfeys. Ousterhout'ning chuqur modul g'oyasi (50-dars) bu yerda ham ishlaydi: yaxshi API oddiy interfeys ortida murakkablikni yashiradi, yomon API esa ichki tuzilmani tashqariga oqizadi.
 
 ## Asosiy g'oya
 
@@ -282,7 +282,7 @@ NestJS'da kirish DTO'si class-validator dekoratorlari bilan klass sifatida yozil
 
 `app.useGlobalPipes(new ValidationPipe({...}))` bilan global o'rnatiladi.
 
-Muqobil: zod sxemalari va custom pipe. Bu holda sxema tip manbai bo'ladi (`z.infer`) va klass yozish shart emas. Ikkalasi ham to'g'ri, muhimi - butun loyihada bitta yondashuv (18-dars).
+Muqobil: zod sxemalari va custom pipe. Bu holda sxema tip manbai bo'ladi (`z.infer`) va klass yozish shart emas. Ikkalasi ham to'g'ri, muhimi - butun loyihada bitta yondashuv (12-dars).
 
 ### Request va response DTO'larini ajrating
 
@@ -441,7 +441,7 @@ check("noma'lum xatoning ichki xabari chiqmaydi", () =>
 
 ## Stack'da: NestJS va Next.js
 
-- **Global pipe va filter.** `main.ts`da `app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }))` va `app.useGlobalFilters(new ProblemDetailsFilter())`. Shunda har bir controller bir xil shartnomaga bo'ysunadi (48-dars).
+- **Global pipe va filter.** `main.ts`da `app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }))` va `app.useGlobalFilters(new ProblemDetailsFilter())`. Shunda har bir controller bir xil shartnomaga bo'ysunadi (46-dars).
 - **Validatsiya xatolarini problem'ga aylantirish.** `ValidationPipe` default'da `BadRequestException` otadi va uning javobida `message` xatolar massivi bo'ladi. Filter uni `errors` extension a'zosiga ko'chiradi.
 - **`@Res()`dan qoching.** Express javob obyektini qo'lda boshqarish interceptor va filter'larni chetlab o'tadi. Controller qiymat qaytarsin yoki xato otsin.
 - **OpenAPI.** `@nestjs/swagger` DTO'lardan sxema generatsiya qiladi. Response DTO alohida bo'lsa, hujjat haqiqiy shartnomani ko'rsatadi.

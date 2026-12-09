@@ -186,7 +186,7 @@ task:
     - `continue` kerak: yopiq kanaldan kelgan zero value natijaga yuborilmasligi shart. Shuni `ok` tekshiruvi ta'minlaydi.
     - `defer close(out)` natija kanalini faqat tsikl tugagach yopadi. Yopuvchi bitta goroutine bo'lgani uchun ikki marta close xavfi yo'q.
     - Boshlang'ich kod nodeterministik: qaysi kanal oldin yopilishiga qarab turli yig'indi chiqadi. Tuzatilgan kod har gal `soni: 8 yig'indi: 75` beradi. Xato kam uchraydi: Go 1.24.7, linux/amd64 da 200 ta ishga tushirishning 10 tasida boshlang'ich kod noto'g'ri natija berdi (qolgani 8 va 75), shuning uchun bir martalik muvaffaqiyatli ishga tushirish kodni to'g'ri deb isbotlamaydi.
-    - Cheklov: `out <- v` iste'molchi to'xtasa qotib qoladi. Haqiqiy kodda bu yuborishni `ctx.Done()` bilan `select`ga o'rang (47-dars).
+    - Cheklov: `out <- v` iste'molchi to'xtasa qotib qoladi. Haqiqiy kodda bu yuborishni `ctx.Done()` bilan `select`ga o'rang (49-dars).
   checklist:
     - "Natija har gal `soni: 8 yig'indi: 75`"
     - "Yopiq kanaldan kelgan zero value natijaga tushmaydi"
@@ -211,7 +211,7 @@ Node.js'dan kelganlar uchun eslatma: kanal Promise'ga o'xshamaydi. Promise bir m
 - Sig'im nol yoki berilmagan: kanal buferlanmagan. Aloqa faqat yuboruvchi ham, qabul qiluvchi ham tayyor bo'lganda amalga oshadi.
 - Sig'im musbat: kanal buferli. Yuborish bufer to'lmagan bo'lsa, qabul qilish bufer bo'sh bo'lmasa bloklanmaydi.
 
-Shuning uchun buferlanmagan kanal sinxronlashtiruvchi, buferli kanal esa (cheklangan) navbat. Bu farq xotira modelida ham aks etadi: buferlanmagan kanalda qabul qilish tegishli yuborish tugashidan oldin sodir bo'ladi, buferli kanalda esa umumiy qoida boshqacha. Bu darsning pastki qismida va 43-darsda ko'ramiz.
+Shuning uchun buferlanmagan kanal sinxronlashtiruvchi, buferli kanal esa (cheklangan) navbat. Bu farq xotira modelida ham aks etadi: buferlanmagan kanalda qabul qilish tegishli yuborish tugashidan oldin sodir bo'ladi, buferli kanalda esa umumiy qoida boshqacha. Bu darsning pastki qismida va 45-darsda ko'ramiz.
 
 Kanalning yo'nalishi turga kiradi: `chan<- T` faqat yuborish, `<-chan T` faqat qabul qilish. Ikki tomonli kanal ikkala turga implicit o'tadi, teskarisi yo'q. Funksiya imzosida yo'nalish yozish kompilyatordan yordam beradi: `<-chan` oluvchi funksiya kanalni yopa olmaydi (yopish yuboruvchi tomon ishi).
 
@@ -248,9 +248,9 @@ Bundan ikki amaliy xulosa chiqadi. Birinchisi, `select` manbada yozilgan tartibg
 - Yopish ixtiyoriy. Kanalni faqat qabul qiluvchilarga tugash haqida xabar berish kerak bo'lganda yoping (masalan, `range` tugashi uchun). Kanal GC tomonidan yopilmagan holda ham yig'iladi.
 - Yopuvchi yuboruvchi tomon. Qabul qiluvchi yopsa, yuboruvchi keyingi yuborishda panic oladi.
 - Yopish aynan bir marta. Ikkinchi `close` panic.
-- Bir nechta yuboruvchi bo'lsa, ularning hech biri yopmaydi. Alohida goroutine barchasining tugashini `sync.WaitGroup` bilan kutib, keyin yopadi. Bu darsdagi `merge` va 47-darsdagi `stage` shu usulda ishlaydi.
+- Bir nechta yuboruvchi bo'lsa, ularning hech biri yopmaydi. Alohida goroutine barchasining tugashini `sync.WaitGroup` bilan kutib, keyin yopadi. Bu darsdagi `merge` va 49-darsdagi `stage` shu usulda ishlaydi.
 
-`close` ayni vaqtda eng arzon broadcast: yopiq kanaldan qabul qilish barcha kutayotgan goroutine'larni bir vaqtda uyg'otadi. Shu sabab `done` yoki `quit` kanali pattern'i `close(done)` bilan ishlaydi. `context.Context` ichida ham `Done()` kanali aynan shunday ishlaydi (34-dars).
+`close` ayni vaqtda eng arzon broadcast: yopiq kanaldan qabul qilish barcha kutayotgan goroutine'larni bir vaqtda uyg'otadi. Shu sabab `done` yoki `quit` kanali pattern'i `close(done)` bilan ishlaydi. `context.Context` ichida ham `Done()` kanali aynan shunday ishlaydi (43-dars).
 
 ### Notification channel: `chan struct{}`
 
@@ -264,10 +264,10 @@ Faqat signal kerak bo'lganda, qiymat kerak bo'lmaganda `chan struct{}` ishlatila
 
 - 0: sinxron o'tkazish kerak (qabul qilish yuborishni kutadi), yoki tugash signali.
 - 1: yuboruvchi qabul qiluvchi tayyor bo'lmasa ham bitta qiymat qoldirib ketishi kerak (masalan, "natija kanali" va yuboruvchi leak bo'lmasligi uchun).
-- n: yuboruvchilar soni ma'lum va ularning hammasi bloklanmasligi kerak (41-darsdagi `firstResponse`), yoki ongli ravishda cheklangan navbat (49-dars).
+- n: yuboruvchilar soni ma'lum va ularning hammasi bloklanmasligi kerak (41-darsdagi `firstResponse`), yoki ongli ravishda cheklangan navbat (51-dars).
 - "Katta, har ehtimolga qarshi": odatda xato. Bufer sekin consumer'ni yashiradi va backpressure'ni olib tashlaydi.
 
-Xotira modelidagi qoida buferli kanalni semafor sifatida ishlatish imkonini beradi: kanalning `k`-qabul qilinishi sig'imi `C` bo'lgan kanalda `k+C`-yuborishning tugashidan oldin sodir bo'ladi. Shu sababli sig'imi `C` kanalga yuborish "slot olish", qabul qilish esa "slot qaytarish" bo'lib, bir vaqtda ko'pi bilan `C` ta faol foydalanishni ta'minlaydi. 48-darsda buni amalda ishlatamiz.
+Xotira modelidagi qoida buferli kanalni semafor sifatida ishlatish imkonini beradi: kanalning `k`-qabul qilinishi sig'imi `C` bo'lgan kanalda `k+C`-yuborishning tugashidan oldin sodir bo'ladi. Shu sababli sig'imi `C` kanalga yuborish "slot olish", qabul qilish esa "slot qaytarish" bo'lib, bir vaqtda ko'pi bilan `C` ta faol foydalanishni ta'minlaydi. 50-darsda buni amalda ishlatamiz.
 
 ### len va cap
 
@@ -442,8 +442,8 @@ Birinchi qatordagi `true` ikkala kanalda ham 1000 ta tayyor qiymat bo'lgan sharo
 
 Kanal har bir muammoning yechimi emas:
 
-- Umumiy holatni himoyalash (hisoblagich, kesh, map) uchun mutex (44-dars) ko'pincha sodda va tezroq. "Share memory by communicating" shiori hamma joyda kanal ishlatishni talab qilmaydi: 100 Go Mistakes kitobi kanal va mutex tanlovini alohida mavzu qiladi (#57).
-- Bir vaqtning o'zida ko'p goroutine'ga signal yuborish uchun kanal ishlatsangiz, `close` bir martalik. Qayta-qayta uyg'otish kerak bo'lsa `sync.Cond` yoki alohida kanallar ro'yxati kerak (45-dars).
+- Umumiy holatni himoyalash (hisoblagich, kesh, map) uchun mutex (46-dars) ko'pincha sodda va tezroq. "Share memory by communicating" shiori hamma joyda kanal ishlatishni talab qilmaydi: 100 Go Mistakes kitobi kanal va mutex tanlovini alohida mavzu qiladi (#57).
+- Bir vaqtning o'zida ko'p goroutine'ga signal yuborish uchun kanal ishlatsangiz, `close` bir martalik. Qayta-qayta uyg'otish kerak bo'lsa `sync.Cond` yoki alohida kanallar ro'yxati kerak (47-dars).
 - Ketma-ket "so'rov-javob" uchun kanallarga kanal yuborish (`chan chan T`) tezda o'qib bo'lmaydigan kodga aylanadi. Oddiy funksiya chaqiruvi yoki natija struct'li kanal aniqroq.
 - `len(ch)` bo'yicha qaror qabul qilmang: tekshirish bilan keyingi amal orasida holat o'zgaradi.
 - Bufer sig'imini "kutilgan yuk"ka qarab o'ylab topish o'rniga, uni yuboruvchilar soni yoki aniq navbat chegarasi bilan asoslang. Aks holda sekin consumer faqat xotirada yashirinadi.

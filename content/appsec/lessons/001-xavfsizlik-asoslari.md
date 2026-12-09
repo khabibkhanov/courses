@@ -119,7 +119,7 @@ task:
     - Begona mashina uchun xato emas, bo'sh natija qaytadi. Mashina mavjudligi haqida ma'lumot sizmaydi (maxfiylik); real API'da bu odatda 404 bilan bir xil javob.
     - `Number(limit)` ni butun va musbatligi tekshiriladi: `"Infinity"`, `"abc"`, `-3`, `2.5` hammasi `MAX_LIMIT` ga tushadi (fail-safe default).
     - `Math.min(n, MAX_LIMIT)` bitta so'rovning resurs sarfini yuqoridan cheklaydi (mavjudlik). Chegara qiymati biznes talabidan olinadi, bu yerda 500 modelimizning tanlovi.
-    - Bu hali hamma narsa emas: so'rovlar chastotasi (73-dars) va autentifikatsiyaning o'zi alohida nazoratlar.
+    - Bu hali hamma narsa emas: so'rovlar chastotasi (75-dars) va autentifikatsiyaning o'zi alohida nazoratlar.
   checklist:
     - "Begona tenant'ning mashinasi uchun bo'sh natija qaytadi"
     - "O'z mashinasi uchun `limit` ga mos yozuvlar qaytadi"
@@ -309,7 +309,7 @@ console.log("   o'z ma'lumoti:", getVehicle("alfa", "v1")?.plate, setFuel("alfa"
 
 Har nuqson o'z xususiyatiga mos nazorat bilan yopildi. Maxfiylik uchun egalik tekshiruvi har o'qishda bajariladi va begona mashina uchun javob "mavjud emas" bilan bir xil ("topilmadi"), shuning uchun hujumchi mashina borligini ham bilib ololmaydi. Yaxlitlik uchun qiymat turi va ruxsat etilgan diapazon tekshiriladi, va yozish ham egalik tekshiruvidan o'tadi. Mavjudlik uchun sahifa o'lchamiga qat'iy yuqori chegara qo'yilgan, noto'g'ri qiymat esa xatoga emas, xavfsiz standart qiymatga olib keladi (fail-safe default, 3-dars).
 
-Tuzatish "yetarli" deganda faqat shu uch hujum uchun. Bu kod hali autentifikatsiyani, so'rovlar chastotasini cheklashni (73-dars) va audit logni (79-dars) o'z ichiga olmaydi; `fuel` ning `0..100` oralig'i esa modelimizdagi taxmin, real datchik uchun u boshqacha bo'lishi mumkin. Egalik tekshiruvi umumiy holda IDOR deb ataladigan zaiflikka qarshi asosiy himoya (52-dars), kiritishni sxema bilan tekshirish esa 72-darsda chuqur ko'riladi.
+Tuzatish "yetarli" deganda faqat shu uch hujum uchun. Bu kod hali autentifikatsiyani, so'rovlar chastotasini cheklashni (75-dars) va audit logni (81-dars) o'z ichiga olmaydi; `fuel` ning `0..100` oralig'i esa modelimizdagi taxmin, real datchik uchun u boshqacha bo'lishi mumkin. Egalik tekshiruvi umumiy holda IDOR deb ataladigan zaiflikka qarshi asosiy himoya (64-dars), kiritishni sxema bilan tekshirish esa 74-darsda chuqur ko'riladi.
 
 ### Mashq: risk balli
 

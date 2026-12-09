@@ -269,14 +269,14 @@ Bu yerda biz `Rental` ni discriminated union'ga aylantirmadik (`returnedAt: Date
 
 - **Kod hech qachon o'zgarmasa.** Beck'ning "never" varianti. Uch yildan beri hech kim tegmagan modulni "o'tib ketayotib" tozalash risk qo'shadi va foyda bermaydi.
 - **Testlar yo'q va xatti-harakat noaniq.** Tidying xavfsiz bo'lishi uchun uning xatti-harakatni o'zgartirmaganiga ishonch kerak. Testsiz legacy kodda avval characterization test yozing (79-dars), yoki faqat IDE'ning avtomatik refaktoringlari bilan cheklaning (rename, extract).
-- **Boshqa jamoaning kodi yoki umumiy kutubxona.** "Lager joyi" sizning vazifangiz chegarasi. Boshqa jamoa egasi bo'lgan kodni ogohlantirishsiz o'zgartirish ishonchni buzadi (10-darsda Abramov hikoyasi aynan shu haqida).
+- **Boshqa jamoaning kodi yoki umumiy kutubxona.** "Lager joyi" sizning vazifangiz chegarasi. Boshqa jamoa egasi bo'lgan kodni ogohlantirishsiz o'zgartirish ishonchni buzadi (99-darsda Abramov hikoyasi aynan shu haqida).
 - **Hotfix paytida.** Production yiqilgan bo'lsa, minimal o'zgarish qiling. Tidying keyinroq.
-- **Tidying PR'lari shovqinga aylanganda.** 40 faylga tegadigan "kichik tozalashlar" kichik emas. Formatlash kabi mexanik o'zgarishlarni Prettier'ga topshiring va bir martalik alohida commit qiling (36-dars).
+- **Tidying PR'lari shovqinga aylanganda.** 40 faylga tegadigan "kichik tozalashlar" kichik emas. Formatlash kabi mexanik o'zgarishlarni Prettier'ga topshiring va bir martalik alohida commit qiling (33-dars).
 - **Ziddiyatli did masalalari.** `forEach` yoki `for...of`, `function` yoki arrow - bular tidying emas, did. Jamoa kelishuvi yoki linter qoidasi bo'lmasa, ularni o'zgartirmang.
 
 ## Stack'da: git, NestJS, React
 
-- **Commit intizomi.** Conventional Commits uslubida `refactor:` (struktura) va `fix:` yoki `feat:` (xatti-harakat) prefikslari bu ajratishni tarixda ko'rinadigan qiladi (39-dars). Stacked PR'lar (birinchisi tidying, ikkinchisi feature) review'ni yanada osonlashtiradi.
+- **Commit intizomi.** Conventional Commits uslubida `refactor:` (struktura) va `fix:` yoki `feat:` (xatti-harakat) prefikslari bu ajratishni tarixda ko'rinadigan qiladi (36-dars). Stacked PR'lar (birinchisi tidying, ikkinchisi feature) review'ni yanada osonlashtiradi.
 - **IDE refaktoringlari.** VS Code va WebStorm'dagi "Rename Symbol", "Extract Function", "Move to new file" TypeScript tip tizimi tufayli juda ishonchli. Ular bilan qilingan tidying deyarli xavfsiz.
 - **NestJS'da tipik tidying'lar.** Controller'dagi biznes mantiqni service'ga ko'chirish, `@Body() body: any` ni DTO'ga aylantirish, constructor'dagi ishlatilmaydigan injection'larni o'chirish.
 - **React'da tipik tidying'lar.** Ishlatilmaydigan prop'larni o'chirish, `useEffect` ichidagi hosila state'ni oddiy hisoblashga aylantirish (bu xatti-harakatni o'zgartirishi mumkin, ehtiyot bo'ling), uzun JSX'ni nomli kichik komponentlarga ajratish.

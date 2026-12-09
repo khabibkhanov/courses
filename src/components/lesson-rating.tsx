@@ -5,6 +5,7 @@ import { Star } from "lucide-react";
 import { COMMENT_MAX, RATING_TAGS } from "@/lib/rating";
 import { saveProgress, useProgress } from "@/lib/progress";
 import { deviceId, postJson } from "@/lib/device";
+import { currentNumbering } from "@/lib/renumber";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "saved" } | { kind: "error"; message: string };
 
@@ -29,7 +30,7 @@ export function LessonRating({ course, n }: { course: string; n: number }) {
 
   async function submit() {
     setStatus({ kind: "sending" });
-    const res = await postJson("/api/rating", { course, lesson: n, deviceId: deviceId(), stars: s, tags: t, comment: c.trim() || undefined });
+    const res = await postJson("/api/rating", { course, lesson: n, numbering: currentNumbering(course), deviceId: deviceId(), stars: s, tags: t, comment: c.trim() || undefined });
     if (!res.ok) {
       setStatus({ kind: "error", message: res.error });
       return;

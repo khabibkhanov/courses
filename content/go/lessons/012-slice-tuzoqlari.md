@@ -275,7 +275,7 @@ Birinchi sikl hech narsani o'zgartirmaydi, ikkinchisi (indeks bilan) o'zgartirad
 
 ### Struct ichidagi slice: nusxa chuqur emas
 
-Slice maydoni bor struct'ni qiymat bo'yicha nusxalash (`b := a`, value receiver, kanal orqali yuborish) faqat header'ni nusxalaydi. `a.Readings` va `b.Readings` bir massivni ko'radi. Natija: "struct'ni nusxaladim, endi mustaqil" taxmini noto'g'ri, va ikki goroutine'ga ikki "nusxa" berilsa, ular bir massivga yozadi, ya'ni data race (43-dars). Struct'ning chuqur nusxasi kerak bo'lsa, `Clone()` metodini yozing va unda slice maydonlarini `slices.Clone` bilan alohida nusxalang.
+Slice maydoni bor struct'ni qiymat bo'yicha nusxalash (`b := a`, value receiver, kanal orqali yuborish) faqat header'ni nusxalaydi. `a.Readings` va `b.Readings` bir massivni ko'radi. Natija: "struct'ni nusxaladim, endi mustaqil" taxmini noto'g'ri, va ikki goroutine'ga ikki "nusxa" berilsa, ular bir massivga yozadi, ya'ni data race (45-dars). Struct'ning chuqur nusxasi kerak bo'lsa, `Clone()` metodini yozing va unda slice maydonlarini `slices.Clone` bilan alohida nusxalang.
 
 ### Qaysi vositani qachon tanlash
 
@@ -405,7 +405,7 @@ Amaliy qoidalar:
 - Parser, o'qish va kadrlash kodida natijani tashqariga bermoqchi bo'lsangiz, `slices.Clone` yoki `bytes.Clone` qiling va hujjatda "natija bufer bilan bo'lishilmaydi" deb yozing.
 - Ichki holat qaytaradigan metodda (`Snapshot`, `Readings`) nusxa qaytaring.
 - Pointer elementli slice'lardan o'chirishda `slices.Delete` ishlating.
-- Memory profilida kichik ob'ektlar nima uchun katta massivlarni ushlab turganini ko'rsangiz, birinchi shubha - sub-slice (63-dars, heap profil).
+- Memory profilida kichik ob'ektlar nima uchun katta massivlarni ushlab turganini ko'rsangiz, birinchi shubha - sub-slice (65-dars, heap profil).
 
 ## Xulosa
 

@@ -2,109 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Cache hit rate 95%, frontend 20 000 so'rov/s yuboradi. Cache to'liq o'chsa bazaga tushadigan yuklama necha baravar oshadi?",
-      "options": ["1.05 baravar", "5 baravar", "20 baravar", "95 baravar"],
-      "answer": 2,
-      "why": "Normal holatda baza 5% = 1 000 so'rov/s oladi, cache siz 20 000. 20 000 / 1 000 = 20 baravar."
-    },
-    {
-      "q": "Servis 10 000 QPS da sog'lom, 11 000 QPS da yiqildi. Yuklama 9 000 QPS ga tushdi, lekin servis tiklanmadi. Bunga nima sabab?",
+      "q": "Mobil ilova 2 GB video yuklaydi. Eng to'g'ri arxitektura qaysi?",
       "options": [
-        "Monitoring xatosi",
-        "Gisterezis: crash bo'lgan serverlar qaytganda kam sonli sog'lom serverlar butun yuklamani olib yana yiqiladi",
-        "9 000 QPS hali ham capacity dan ko'p",
-        "Retry'lar faqat 11 000 QPS da ishlaydi"
+        "Video NestJS API'ga multipart/form-data bilan yuboriladi, API xotiraga o'qib S3'ga yozadi",
+        "API faqat ruxsat beradi (server tanlagan kalit bilan multipart pre-signed URL'lar), baytlar klientdan to'g'ridan-to'g'ri object storage'ga ketadi",
+        "Video base64 qilib JSON ichida yuboriladi",
+        "Video PostgreSQL bytea ustuniga yoziladi"
       ],
       "answer": 1,
-      "why": "Yiqitgan yuklama va tiklash uchun kerakli yuklama bir xil emas. Barqarorlashish uchun yuklamani ancha pastga tushirish kerak bo'lishi mumkin."
+      "why": "To'g'ridan-to'g'ri yuklash API server tarmog'i, xotirasi va timeout'larini fayl baytlaridan ozod qiladi; multipart esa uzilishlarga chidamli."
     },
     {
-      "q": "Metastable failure maqolasiga ko'ra uzilishning asosiy sababi sifatida nima tuzatilishi kerak?",
+      "q": "1 TiB faylni S3 multipart bilan 100 MiB bo'laklarda yuklash mumkinmi?",
       "options": [
-        "Trigger (masalan, deploy)",
-        "Sustaining effect, ya'ni tizimni yomon holatda ushlab turuvchi teskari aloqa",
-        "Monitoring tizimi",
-        "Eng sekin server"
+        "Ha, muammo yo'q",
+        "Yo'q: ~10 486 bo'lak kerak, chegara esa 10 000; bo'lakni kamida ~105 MiB qilish kerak",
+        "Yo'q: maksimal obyekt 5 GB",
+        "Ha, lekin faqat Glacier class'ida"
       ],
       "answer": 1,
-      "why": "Bir xil teskari aloqaga ko'p xil trigger olib kelishi mumkin. Teskari aloqani buzish kelajakdagi barcha trigger'lardan himoya qiladi."
+      "why": "1 TiB / 100 MiB = 10 485.76 bo'lak. Multipart 10 000 bo'lak bilan cheklangan, bo'lak hajmi 5 MiB - 5 GiB."
     },
     {
-      "q": "Kubernetes liveness probe har safar PostgreSQL ga SELECT 1 yuboradi. Baza 2 daqiqaga o'chsa nima bo'ladi?",
+      "q": "S3 Standard 11 ta to'qqiz chidamlilikka ega. Dasturchi xato bilan prefiks bo'yicha barcha obyektlarni o'chirdi. Nima himoya qiladi?",
       "options": [
-        "Hech narsa, probe faqat ma'lumot uchun",
-        "Barcha pod'lar restart bo'ladi, baza qaytganda ular cold start da bo'ladi va bu tiklanishni sekinlashtiradi",
-        "Faqat trafik to'xtaydi, restart yo'q",
-        "Kubernetes avtomatik yangi baza yaratadi"
+        "11 ta to'qqiz chidamlilik obyektlarni avtomatik tiklaydi",
+        "Hech narsa; chidamlilik apparat nosozliklaridan himoya qiladi - inson xatosidan versioning, Object Lock va boshqa hisob/regionga replikatsiya himoya qiladi",
+        "Erasure coding o'chirilgan obyektni tiklaydi",
+        "3 ta Availability Zone'dagi nusxalar o'chmaydi"
       ],
       "answer": 1,
-      "why": "Liveness muvaffaqiyatsizligi restart ga olib keladi. Downstream tekshiruvi readiness da (yoki umuman yo'q) bo'lishi kerak."
+      "why": "Chidamlilik - qurilma va zona yo'qolishiga qarshi. To'g'ri berilgan DELETE buyrug'i barcha nusxalarga tegishli."
     },
     {
-      "q": "Graceful degradation va AWS tanqid qilgan fallback ning asosiy farqi nima?",
+      "q": "Erasure coding k = 6 ma'lumot va m = 3 parity bo'lagi bilan. Joy sarfi va chidamlilik qanday?",
       "options": [
-        "Farq yo'q",
-        "Degradation kamroq ish qiladi va yuklamani kamaytiradi; xavfli fallback bir xil natijani boshqa, kamdan-kam ishlaydigan yo'l bilan oladi va yuklamani oshirishi mumkin",
-        "Fallback har doim tezroq",
-        "Degradation faqat frontend da ishlaydi"
+        "3x joy, 2 ta bo'lak yo'qolishiga chidaydi",
+        "1.5x joy, istalgan 3 ta bo'lak yo'qolishiga chidaydi",
+        "1.5x joy, faqat 1 ta bo'lak yo'qolishiga chidaydi",
+        "9x joy, 6 ta bo'lak yo'qolishiga chidaydi"
       ],
       "answer": 1,
-      "why": "Masalan, tavsiyalar blokini yashirish - degradation; cache o'chganda bazaga to'g'ridan-to'g'ri borish - xavfli fallback."
+      "why": "9/6 = 1.5x saqlash; istalgan 6 ta bo'lak obyektni tiklash uchun yetarli, ya'ni 3 tasi yo'qolishi mumkin. 3 nusxali replikatsiya 3x joy oladi."
     },
     {
-      "q": "Cascade paytida Google SRE tavsiyasiga ko'ra trafikni keskin tashlagandan keyin qanday qilish kerak?",
+      "q": "Mobil klientlar ko'p multipart yuklashlarni yarmida tashlab ketadi. Hisobda storage narxi o'sib bormoqda, lekin LIST'da yangi obyektlar ko'rinmaydi. Sabab va yechim?",
       "options": [
-        "Barcha trafikni darhol qaytarish",
-        "Avval asl sababni tuzatib, keyin trafikni bosqichma-bosqich oshirish",
-        "Trafikni hech qachon qaytarmaslik",
-        "Faqat serverlarni restart qilish"
+        "S3 xatosi; supportga yozish",
+        "Tugallanmagan multipart bo'laklari saqlanadi va pul turadi; AbortIncompleteMultipartUpload lifecycle qoidasi kerak",
+        "Versioning yoqilgan; uni o'chirish kerak",
+        "Glacier'ga ko'chirish kerak"
       ],
       "answer": 1,
-      "why": "Sababsiz va birdan qaytarilgan trafik cascade ni qaytaradi. Facebook 2021 da ham tiklash bosqichma-bosqich qilingan."
+      "why": "Bo'laklar Complete yoki Abort bo'lguncha saqlanadi va obyekt sifatida ko'rinmaydi. Lifecycle qoidasi ularni N kundan keyin avtomatik tozalaydi."
     },
     {
-      "q": "AWS 2021 yil 7 dekabr hodisasida tirbandlikni nima ushlab turgan?",
+      "q": "Pre-signed PUT URL'ni yaratishda kalitni klient yuborgan fayl nomidan olish (masalan tenants/42/ + klient nomi). Asosiy xavf?",
       "options": [
-        "Disk nosozligi",
-        "Client'larning retry qilishi va to'g'ri backoff qilmasligi",
-        "DDoS hujumi",
-        "Noto'g'ri DNS yozuvi"
+        "Fayl nomi juda uzun bo'lishi mumkin",
+        "Klient '../' yoki boshqa yo'l bilan boshqa tenant prefiksiga yozishi yoki mavjud obyektni bosib yozishi mumkin",
+        "S3 Unicode nomlarni qabul qilmaydi",
+        "Xavf yo'q"
       ],
       "answer": 1,
-      "why": "Trigger - avtomatik capacity kengaytirish; sustaining effect - xato va kechikishga javoban retry. AWS backoff dagi yashirin muammoni tuzatishni e'lon qilgan."
+      "why": "Kalitni server yaratishi kerak (masalan UUIDv7 bilan). Pre-signed PUT mavjud obyektni almashtiradi, klient nomi faqat metadata bo'lishi kerak."
     },
     {
-      "q": "Mahsulot sahifasidagi tavsiyalar servisi ishlamay qoldi. Qaysi yondashuv uni soft dependency ga aylantiradi?",
+      "q": "Brauzerdan yuklashda fayl hajmini 1 MiB dan 10 MiB gacha oralig'ida majburlash kerak. Qaysi mexanizm buni to'g'ridan-to'g'ri qo'llab-quvvatlaydi?",
       "options": [
-        "Tavsiyalar servisi tiklanguncha sahifani 503 bilan qaytarish",
-        "Qisqa timeout, xato bo'lsa blokni yashirish yoki cache dagi eski tavsiyalarni ko'rsatish",
-        "Tavsiyalar chaqiruviga 10 ta retry qo'shish",
-        "Timeout ni 60 s ga oshirish"
+        "Oddiy pre-signed PUT URL'ning ExpiresIn parametri",
+        "POST policy'dagi content-length-range sharti",
+        "Content-Type header'i",
+        "Bucket nomi"
       ],
       "answer": 1,
-      "why": "Soft dependency usiz ham javob foydali bo'ladi. Timeout va degradation uni serial availability formulasidan chiqaradi."
+      "why": "POST policy content-length-range bilan minimal va maksimal hajmni belgilaydi. Pre-signed PUT diapazonni emas, faqat aniq Content-Length'ni imzolashi mumkin."
     },
     {
-      "q": "Fleet tizimida Kafka consumer lag 8 daqiqaga yetdi. Alert servisi minglab 'mashina signal bermayapti' ogohlantirishlarini yuborishni boshladi. Bu nima?",
+      "q": "Fayl S3'ga yuklandi, lekin klient complete endpoint'ini chaqirmasdan ilovani yopdi. Bazada yozuv pending holatida. To'g'ri yondashuv?",
       "options": [
-        "To'g'ri ishlayotgan monitoring",
-        "Tizim o'z ichki kechikishini tashqi nosozlik deb talqin qilishi, qo'shimcha yuklama yaratadigan teskari aloqa",
-        "Trekerlardagi haqiqiy nosozlik",
-        "Kafka bug i"
+        "Faylni darhol foydalanuvchiga ko'rsatish",
+        "Holat mashinasi: faqat ready holat ko'rsatiladi; eskirgan pending yozuvlarni tozalovchi job va yuklash prefiksidagi hali tasdiq olmagan obyektlar uchun lifecycle o'chirish",
+        "Baza va S3'ni bitta tranzaksiyada yozish",
+        "Klient qaytib kelguncha kutish"
       ],
       "answer": 1,
-      "why": "Lag paytida bunday ogohlantirishlar o'chirilishi kerak: ular soxta va SMS provayder hamda dispetcherlarga keraksiz yuklama qo'shadi."
+      "why": "Object storage va baza o'rtasida umumiy tranzaksiya yo'q. Baza holat manbai bo'lib, ikki tomonlama nomuvofiqliklar fon jarayonlari bilan tozalanadi."
     },
     {
-      "q": "Load balancer barcha backend'larni bir vaqtda nosog'lom deb topdi. Fail-open xatti-harakat nima qiladi va nima uchun?",
+      "q": "S3 event notification orqali thumbnail yaratuvchi worker ba'zan bir xil obyekt uchun ikki marta ishga tushadi. Bu xatomi va nima qilish kerak?",
       "options": [
-        "Trafikni to'liq to'xtatadi, chunki xavfsizroq",
-        "Trafikni baribir barcha backend'larga yuboradi, chunki hammasi birdan o'lganidan ko'ra health check ning o'zi xato ishlayotgani ehtimolroq",
-        "Trafikni boshqa regionga yo'naltiradi",
-        "Backend'larni restart qiladi"
+        "S3 xatosi, bunday bo'lmasligi kerak",
+        "Kutilgan holat: notification'lar at-least-once yetkaziladi; worker idempotent bo'lishi kerak (natija deterministik kalitga, holat tekshiruvi)",
+        "Worker'ni bitta instance'ga cheklash kerak",
+        "Notification'larni o'chirib, cron ishlatish shart"
       ],
       "answer": 1,
-      "why": "Fail-open noto'g'ri health check tufayli to'liq uzilishning oldini oladi."
+      "why": "AWS notification'larni kamida bir marta yetkazishga mo'ljallagan va dublikatlar mumkin. Idempotent iste'molchi buni xavfsiz qiladi."
+    },
+    {
+      "q": "Har biri 20 KB bo'lgan 50 million mayda obyekt (thumbnail) Standard-IA class'iga ko'chirilmoqchi. Qaysi nuance narxni kutilganidan oshiradi?",
+      "options": [
+        "IA'da o'qish bepul",
+        "IA'da 128 KB dan kichik obyektlar 128 KB deb hisoblanadi va 30 kunlik minimal saqlash muddati bor",
+        "IA'da obyektlar siqiladi",
+        "IA faqat 5 GB dan katta obyektlar uchun"
+      ],
+      "answer": 1,
+      "why": "20 KB obyekt 128 KB deb hisoblanadi - hisoblanadigan hajm 6 baravardan ko'p oshadi. Mayda obyektlar uchun arzon class'lar ko'pincha foydasiz."
     }
   ]
 }

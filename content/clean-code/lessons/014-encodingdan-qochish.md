@@ -51,7 +51,7 @@ quiz:
       - "Hozircha mavjud konvensiyaga amal qilish va konvensiyani o'zgartirishni jamoa bilan alohida muhokama qilish"
       - "Linter'ni o'chirish"
     answer: 2
-    explain: "Bitta loyihada ikki konvensiya bo'lishi har ikkalasidan yomonroq (18-dars). Konvensiyani o'zgartirish jamoa qarori bo'lishi kerak va bosqichma-bosqich, alohida PR'larda amalga oshiriladi."
+    explain: "Bitta loyihada ikki konvensiya bo'lishi har ikkalasidan yomonroq (12-dars). Konvensiyani o'zgartirish jamoa qarori bo'lishi kerak va bosqichma-bosqich, alohida PR'larda amalga oshiriladi."
 task:
   title: "Telemetriya modulidagi kodlashlarni olib tashlash"
   prompt: |
@@ -121,7 +121,7 @@ task:
     - `EStatusEnum` -> `TrackerStatus` union tipi. Bu nomlash bilan birga dizayn qarori ham: raqamli enum (`0`, `1`) loglarda va JSON'da ma'nosiz ko'rinardi. Agar jamoa `enum` ni afzal ko'rsa, `enum TrackerStatus { Online = "online", Offline = "offline" }` ham to'g'ri, faqat prefiks va suffikssiz.
     - `TrackerRepositoryImpl` -> `InMemoryTrackerRepository`: `Impl` hech narsa demasdi, yangi nom bu implementatsiyani boshqalardan (`PostgresTrackerRepository`) nima ajratishini aytadi.
     - `m_arrTrackers` -> `#trackers`: til darajasidagi private maydon. `m_` va `_` konvensiyalari endi kerak emas.
-    - `getByImei` -> `findByImei`: `null` qaytarishi mumkin bo'lgan qidiruv uchun `find` (12- va 18-darslar). Bu jamoa konvensiyasiga bog'liq.
+    - `getByImei` -> `findByImei`: `null` qaytarishi mumkin bo'lgan qidiruv uchun `find` (11- va 12-darslar). Bu jamoa konvensiyasiga bog'liq.
   checklist:
     - "Nomlarda tipni takrorlovchi prefiks (str, n, b, arr, obj) qolmadi"
     - "Interfeys nomida I prefiksi, tip nomida Type suffiksi yo'q"
@@ -134,7 +134,7 @@ task:
 
 Ko'p dasturchilar TypeScript'ga Java, C#, C++ yoki eski PHP loyihalaridan keladi va o'zlari bilan nomlash odatlarini olib keladi: `IUserService`, `strName`, `m_speed`, `_count`, `EStatus`, `VehicleTypeEnum`. Bu odatlarning har biri o'z davrida aniq muammoni hal qilgan. Lekin TypeScript'da ularning ko'pchiligi hal qiladigan muammo qolmagan, qoladigan narsa esa - nomlardagi takror va eskiruvchi ma'lumot.
 
-Real misol: `const arrDrivers = await repo.findDrivers()`. Bir yildan keyin `findDrivers` massiv o'rniga paginatsiyalangan natija (`{ items, nextCursor }`) qaytaradigan bo'ldi. Kompilyator chaqiruvchi kodni tuzatishga majbur qiladi, lekin o'zgaruvchi nomi `arrDrivers` bo'lib qoldi. Endi nom yolg'on gapiradi (12-dars) va hech qanday vosita buni ushlamaydi.
+Real misol: `const arrDrivers = await repo.findDrivers()`. Bir yildan keyin `findDrivers` massiv o'rniga paginatsiyalangan natija (`{ items, nextCursor }`) qaytaradigan bo'ldi. Kompilyator chaqiruvchi kodni tuzatishga majbur qiladi, lekin o'zgaruvchi nomi `arrDrivers` bo'lib qoldi. Endi nom yolg'on gapiradi (11-dars) va hech qanday vosita buni ushlamaydi.
 
 ## Asosiy g'oya
 
@@ -161,7 +161,7 @@ Kodlash haqidagi bahsni bitta savolga keltirish mumkin: **bu ma'lumotni tip tizi
 
 ### Tip tizimi bermaydigan ma'lumot
 
-- **O'lchov birligi.** `distance: number` - kilometrmi, metrmi, milmi? `fuelLevel: number` - litrmi, foizmi? `price: number` - so'mmi, tiyinmi, dollarmi? Bu ma'lumot tipda yo'q (agar branded tip ishlatmasangiz, 44-dars), lekin uning xatosi juda qimmat. `distanceKm`, `fuelLevelLiters`, `priceTiyin` - bu yaxshi "kodlash".
+- **O'lchov birligi.** `distance: number` - kilometrmi, metrmi, milmi? `fuelLevel: number` - litrmi, foizmi? `price: number` - so'mmi, tiyinmi, dollarmi? Bu ma'lumot tipda yo'q (agar branded tip ishlatmasangiz, 41-dars), lekin uning xatosi juda qimmat. `distanceKm`, `fuelLevelLiters`, `priceTiyin` - bu yaxshi "kodlash".
 - **Holat yoki xavfsizlik.** Hungarian notation tarixida odatda ikki variant farqlanadi: tipni kodlovchi ("Systems Hungarian") va ma'noni kodlovchi ("Apps Hungarian"). Ikkinchisining g'oyasi kompilyator tekshirmaydigan ma'noni nomga qo'yish edi, masalan xavfsiz va xavfsiz bo'lmagan (escape qilinmagan) string'larni farqlash. Bugungi `rawHtml` va `sanitizedHtml`, `untrustedInput` kabi nomlar shu g'oyaning foydali qismi. Lekin bu ham ideal holatda tip bilan ifodalanadi.
 - **Kalit ma'nosi.** `vehiclesById`, `driversByLicenseNumber`. Bu tuzilmani emas, Map'ning kaliti nima ekanini aytadi. `Map<string, Vehicle>` dan buni bilib bo'lmaydi.
 
@@ -237,7 +237,7 @@ Nima o'zgardi:
 
 ## Qachon qo'llamaslik kerak
 
-- **Mavjud konvensiyaga qarshi chiqish.** Agar loyihada barcha interfeyslar `I` bilan boshlansa, yangi faylda prefikssiz yozish ikki konvensiyani aralashtiradi. Izchillik alohida qoidadan muhimroq (18-dars). O'zgartirishni jamoa bilan kelishing va mexanik refaktoring sifatida alohida qiling.
+- **Mavjud konvensiyaga qarshi chiqish.** Agar loyihada barcha interfeyslar `I` bilan boshlansa, yangi faylda prefikssiz yozish ikki konvensiyani aralashtiradi. Izchillik alohida qoidadan muhimroq (12-dars). O'zgartirishni jamoa bilan kelishing va mexanik refaktoring sifatida alohida qiling.
 - **Tashqi va generatsiya qilingan kod.** OpenAPI, GraphQL yoki gRPC generatorlari o'z konvensiyalarida nom beradi (`IUserDto`, `UserTypeEnum`). Generatsiya qilingan kodni qo'lda o'zgartirmang. Agar nomlar halaqit bersa, generator sozlamalarini o'zgartiring yoki chegarada qayta eksport qiling.
 - **Getter bilan to'qnashuv.** `get speedKmh()` va uning ortidagi maydon bir xil nomga ega bo'la olmaydi. Bu holatda `#speedKmh` yoki `private _speedKmh` oqilona. Bu kodlash emas, til cheklovi.
 - **Tip ma'lumot bermaydigan joylarda.** Birlik (`Ms`, `Km`, `Uzs`), xavfsizlik holati (`raw`, `sanitized`), kalit ma'nosi (`ById`) - bularni "kodlash" deb olib tashlamang.
@@ -245,10 +245,10 @@ Nima o'zgardi:
 
 ## Stack'da: TypeScript, NestJS, React
 
-- **typescript-eslint `naming-convention`.** Bu qoida interfeys `I` prefiksini taqiqlash, boolean'larga prefiks talab qilish kabi konvensiyalarni avtomatik tekshirishi mumkin. Uning hujjatlari ham ogohlantiradi: qoida juda qattiq bo'lishi mumkin, shuning uchun faqat jamoa haqiqatan kelishgan narsalarni tekshiring (37-dars).
+- **typescript-eslint `naming-convention`.** Bu qoida interfeys `I` prefiksini taqiqlash, boolean'larga prefiks talab qilish kabi konvensiyalarni avtomatik tekshirishi mumkin. Uning hujjatlari ham ogohlantiradi: qoida juda qattiq bo'lishi mumkin, shuning uchun faqat jamoa haqiqatan kelishgan narsalarni tekshiring (34-dars).
 - **React komponentlari va prop tiplari.** `IButtonProps` emas, `ButtonProps`. `TButton` yoki `ButtonType` emas. Komponent nomi `Button`, uning prop'lari `ButtonProps` - bu React jamiyatida keng tarqalgan konvensiya.
-- **Prisma va DB.** Prisma model nomi (`Vehicle`) tip sifatida generatsiya qilinadi. Uni `VehicleModel` yoki `TVehicle` deb qayta nomlash kerak emas. Agar domen tipi DB tipidan farq qilsa, bu farqni ma'noli nom bilan ifodalang (`VehicleRow` va `Vehicle`, 12-dars).
-- **Fayl nomlari.** `IVehicleRepository.ts`, `vehicle.interface.ts` kabi fayl nomlari ham kodlash. NestJS'ning `*.service.ts`, `*.module.ts`, `*.dto.ts` suffikslari esa freymvork konvensiyasi va fayl rolini aytadi, shuning uchun ular foydali (19-dars).
+- **Prisma va DB.** Prisma model nomi (`Vehicle`) tip sifatida generatsiya qilinadi. Uni `VehicleModel` yoki `TVehicle` deb qayta nomlash kerak emas. Agar domen tipi DB tipidan farq qilsa, bu farqni ma'noli nom bilan ifodalang (`VehicleRow` va `Vehicle`, 11-dars).
+- **Fayl nomlari.** `IVehicleRepository.ts`, `vehicle.interface.ts` kabi fayl nomlari ham kodlash. NestJS'ning `*.service.ts`, `*.module.ts`, `*.dto.ts` suffikslari esa freymvork konvensiyasi va fayl rolini aytadi, shuning uchun ular foydali (18-dars).
 
 ## Xulosa
 

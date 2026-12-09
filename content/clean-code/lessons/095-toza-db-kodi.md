@@ -161,7 +161,7 @@ task:
     - Yig'indini baza hisoblaydi (`_sum`): minglab qatorni Node'ga tortib, `reduce` qilish shart emas.
     - `select` bilan faqat `id` va `plate` yuklanadi. `findMany` hamma ustunlarni olib kelardi.
     - Repository metodi domen tilida (`totalsByCompany`) va so'rov niyatini ochiq aytadi. Generic `findAll` emas.
-    - Hisob-kitob (`buildFuelReport`) sof funksiya: uni bazasiz, oddiy massiv bilan test qilish mumkin (67-dars). 0.1 nomlangan konstantaga aylandi.
+    - Hisob-kitob (`buildFuelReport`) sof funksiya: uni bazasiz, oddiy massiv bilan test qilish mumkin (66-dars). 0.1 nomlangan konstantaga aylandi.
     - Juda katta kompaniyalarda `in` ro'yxati uzun bo'lishi mumkin. Unda `vehicle: { companyId }` relation filtri yoki Kysely/raw SQL bilan bitta `JOIN ... GROUP BY` so'rov yaxshiroq. Qaror o'lchov bilan qilinadi.
   checklist:
     - "Sikl ichida await qilingan DB so'rovi qolmadi"
@@ -195,7 +195,7 @@ Uchta qoida:
 
 ### Repository: qaysi turi foydali
 
-"Repository" so'zi ostida ikki xil narsa tushuniladi. Birinchisi - **generic CRUD repository**: `findAll`, `findById`, `create`, `update`, `delete`. Prisma va Kysely bilan bu deyarli har doim ortiqcha qatlam, chunki Prisma Client'ning o'zi aynan shunday API. Undan ham yomoni: generic interfeys domen so'rovlarini ifodalay olmaydi, servislar `findAll()` ni chaqirib, JavaScript'da filtrlay boshlaydi yoki repository'ni chetlab o'tib to'g'ridan-to'g'ri Prisma'ga murojaat qiladi. Bu 52-darsdagi sayoz modulning klassik namunasi.
+"Repository" so'zi ostida ikki xil narsa tushuniladi. Birinchisi - **generic CRUD repository**: `findAll`, `findById`, `create`, `update`, `delete`. Prisma va Kysely bilan bu deyarli har doim ortiqcha qatlam, chunki Prisma Client'ning o'zi aynan shunday API. Undan ham yomoni: generic interfeys domen so'rovlarini ifodalay olmaydi, servislar `findAll()` ni chaqirib, JavaScript'da filtrlay boshlaydi yoki repository'ni chetlab o'tib to'g'ridan-to'g'ri Prisma'ga murojaat qiladi. Bu 50-darsdagi sayoz modulning klassik namunasi.
 
 Ikkinchisi - **domen so'rovlari moduli**: metodlar biznes savollarini nomlaydi. `vehiclesNeedingInspection(companyId, today)`, `totalsByCompany(companyId, period)`. Bu chuqur modul: oddiy interfeys orqasida murakkab so'rov, indekslar haqidagi bilim, multi-tenant filtri yashiringan. U 82-darsdagi port/adapter g'oyasiga ham mos: servis "qanday yuklash" emas, "nima kerak" deydi.
 
@@ -356,11 +356,11 @@ check("natijada faqat id va plate (VehicleSummary)", () => {
 - **Generic repository "kelajakda ORM almashtirish uchun".** ORM almashinishi kam uchraydi va bo'lganda generic interfeys baribir yordam bermaydi, chunki so'rov semantikasi farq qiladi. Bu YAGNI (9-dars).
 - **Kichik ro'yxatdagi "N+1".** Har doim 3 ta element bo'ladigan sozlamalar ro'yxati uchun sikldagi so'rov o'lchanadigan muammo emas. Ammo bu "har doim" haqiqatan kafolatlanganini tekshiring.
 - **Har bir migratsiya uchun expand-contract.** Hali production'ga chiqmagan jadval yoki texnik xizmat oynasi bor ichki tizim uchun bitta migratsiya yetarli. Parallel change to'xtovsiz ishlash talab qilinganda kerak.
-- **Har doim join.** Join bitta so'rov beradi, lekin natija hajmi oshishi mumkin. Ba'zan ikki oddiy so'rov bitta murakkab join'dan tezroq va o'qilishi oson. O'lchang (99-dars).
+- **Har doim join.** Join bitta so'rov beradi, lekin natija hajmi oshishi mumkin. Ba'zan ikki oddiy so'rov bitta murakkab join'dan tezroq va o'qilishi oson. O'lchang (98-dars).
 
 ## Stack'da: amaliy maslahatlar
 
-- **So'rov loglari.** Development'da Prisma'ning query log'ini yoqing va bitta HTTP so'rov uchun so'rovlar sonini kuzating. Integratsion testda so'rovlar sonini assert qilish N+1 regressiyasini ushlaydi (68-dars).
+- **So'rov loglari.** Development'da Prisma'ning query log'ini yoqing va bitta HTTP so'rov uchun so'rovlar sonini kuzating. Integratsion testda so'rovlar sonini assert qilish N+1 regressiyasini ushlaydi (67-dars).
 - **Testcontainers.** Repository'ni mock bilan emas, haqiqiy PostgreSQL bilan test qiling: `where` noto'g'ri bo'lsa, faqat haqiqiy baza buni ko'rsatadi.
 - **Unique indeks va idempotentlik.** "Avval tekshir, keyin yoz" naqshi race condition'ga ochiq (87-dars). Biznes invariantini indeks yoki constraint bilan bazada himoya qiling va Prisma'ning unique buzilish xatosini (`P2002`) domen xatosiga tarjima qiling.
 - **Tranzaksiyalar.** Bir nechta yozuv birga muvaffaqiyatli bo'lishi kerak bo'lsa, `prisma.$transaction` yoki Kysely'da `db.transaction()`. Tranzaksiya chegarasi servis darajasida qaror qilinadi, repository ichida yashirin emas.

@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Buyurtma formasi POST bilan qabul qilinib, javobda darhol \"Rahmat\" sahifasi chiziladi. Foydalanuvchi F5 ni bosib, tasdiqlaydi. Nima bo'ladi?",
+      "q": "Dastur `conn = sqlite3.connect(\"app.db\")`, `conn.execute(\"INSERT INTO logs VALUES (?)\", (\"start\",))`, `conn.close()` ni bajardi (sukut bo'yicha sozlamalar). Bazani qayta ochsangiz, yozuv bormi?",
       "options": [
-        "Brauzer keshdagi sahifani ko'rsatadi, server hech narsa olmaydi",
-        "Brauzer GET /rahmat so'rovini yuboradi",
-        "Brauzer o'sha POST ni qayta yuboradi va buyurtma ikki marta yaratiladi",
-        "Flask takroriy POST ni avtomatik aniqlab rad etadi"
+        "Ha, execute har bir buyruqni darhol saqlaydi",
+        "Yo'q: modul INSERT oldidan tranzaksiya ochdi, commit chaqirilmadi, close esa commit qilmaydi",
+        "Ha, close() avtomatik commit qiladi",
+        "Yo'q, chunki INSERT uchun avval cursor() yaratish shart"
+      ],
+      "answer": 1,
+      "why": "Legacy rejimda sqlite3 INSERT/UPDATE/DELETE oldidan BEGIN qo'yadi, lekin yopmaydi. commit() siz close() o'zgarishlarni yo'qotadi."
+    },
+    {
+      "q": "`with conn:` bloki xatosiz tugadi. Shundan keyin qaysi gap to'g'ri?",
+      "options": [
+        "Tranzaksiya commit qilindi va ulanish yopildi",
+        "Tranzaksiya commit qilinmadi, faqat ulanish yopildi",
+        "Tranzaksiya commit qilindi, ulanish esa ochiq qoldi va undan foydalanish mumkin",
+        "Hech narsa bo'lmaydi: with conn faqat xato bo'lganda ishlaydi"
       ],
       "answer": 2,
-      "why": "Tarixdagi oxirgi so'rov POST bo'lgani uchun yangilash uni takrorlaydi. Post/Redirect/Get bilan tarixda GET qoladi va bu muammo yo'qoladi."
+      "why": "Connection context manager faqat commit yoki rollback qiladi; hujjatga ko'ra u ulanishni yopmaydi. Yopish uchun close() yoki contextlib.closing kerak."
     },
     {
-      "q": "PRG naqshida muvaffaqiyatli POST dan keyin qaysi status kod eng to'g'ri?",
+      "q": "`conn.execute(\"SELECT * FROM users WHERE id = ?\", (42))` ishlamaydi. Sababi nima?",
       "options": [
-        "303 See Other - brauzer Location ga GET bilan boradi",
-        "307 Temporary Redirect",
-        "308 Permanent Redirect",
-        "200 OK va Location header"
-      ],
-      "answer": 0,
-      "why": "303 aniq \"natijani GET bilan ol\" degani. 307 va 308 metodni saqlaydi, ya'ni brauzer yana POST yuboradi; 200 esa yo'naltirmaydi."
-    },
-    {
-      "q": "Validatsiya xatosida nima uchun forma yo'naltirilmasdan, shu POST javobida qayta chiziladi?",
-      "options": [
-        "Yo'naltirish xato statusini qaytara olmaydi",
-        "Yo'naltirishdan keyingi GET so'rov xatolar va kiritilgan qiymatlar haqida hech narsa bilmaydi, ular yo'qoladi",
-        "Brauzer 4xx javobdan keyin yo'naltirishga ruxsat bermaydi",
-        "Flask'da POST dan keyin redirect qilish taqiqlangan"
-      ],
-      "answer": 1,
-      "why": "HTTP stateless: yangi GET so'rovda oldingi POST ma'lumoti yo'q. Shuning uchun xatoda forma shu javobda xatolar va qiymatlar bilan chiziladi."
-    },
-    {
-      "q": "Javobda `Set-Cookie: theme=dark; Max-Age=0` keldi. Brauzer nima qiladi?",
-      "options": [
-        "Cookie'ni muddatsiz saqlaydi",
-        "Cookie'ni brauzer yopilguncha saqlaydi",
-        "Cookie'ni 0 baytli qiymat bilan saqlaydi va yuborishda davom etadi",
-        "theme cookie'sini darhol o'chiradi"
+        "SELECT da placeholder ishlatib bo'lmaydi",
+        "id ustuni matn bo'lishi kerak",
+        "? o'rniga :id yozish shart",
+        "(42) - tuple emas, oddiy son; bitta elementli tuple (42,) bo'lishi kerak"
       ],
       "answer": 3,
-      "why": "MDN ga ko'ra Max-Age 0 yoki manfiy bo'lsa cookie darhol eskiradi. delete_cookie aynan shu usulda ishlaydi."
+      "why": "Qavs tuple yaratmaydi, vergul yaratadi. Parametrlar ketma-ketlik bo'lishi kerak: (42,) yoki [42]."
     },
     {
-      "q": "Saytda XSS zaifligi bor va hujumchi skripti sahifada ishlaydi. Qaysi cookie atributi session cookie'ni `document.cookie` orqali o'g'irlashga to'sqinlik qiladi?",
+      "q": "Python 3.14 da `conn.execute(\"SELECT * FROM t WHERE a = :a\", (5,))` chaqirildi. Nima bo'ladi?",
       "options": [
-        "HttpOnly",
-        "Secure",
-        "SameSite=Strict",
-        "Path=/"
+        "ProgrammingError: named placeholder'larga lug'at kerak, tuple berildi",
+        "So'rov ishlaydi, 5 qiymati :a ga bog'lanadi",
+        "Faqat DeprecationWarning chiqadi",
+        "IntegrityError"
       ],
       "answer": 0,
-      "why": "HttpOnly cookie'ni JavaScript'dan yashiradi, lekin so'rovlarda yuborilishi davom etadi. Secure faqat HTTPS bilan yuborishni, SameSite boshqa saytdan kelgan so'rovlarni boshqaradi."
+      "why": "3.14 dan boshlab named uslubda ketma-ketlik berilsa ProgrammingError chiqadi. To'g'risi: {\"a\": 5}."
     },
     {
-      "q": "Flask session cookie'si `eyJ1c2VyX2lkIjo0Mn0.aum-AQ.RT2Z...` ko'rinishida. Foydalanuvchi buning ichini qanday ko'ra oladi?",
+      "q": "1000 qatorli CSV `with conn: conn.executemany(sql, rows)` bilan yozilmoqda. 700-qator CHECK cheklovini buzadi. Jadvalda nechta yangi qator qoladi?",
       "options": [
-        "Ko'ra olmaydi: ma'lumot SECRET_KEY bilan shifrlangan",
-        "Faqat SECRET_KEY ni bilsa ko'ra oladi",
-        "Birinchi qismni base64 dan dekodlab, kalitsiz ko'ra oladi, lekin o'zgartirsa imzo mos kelmaydi",
-        "Faqat server loglari orqali"
+        "699",
+        "999",
+        "0",
+        "700"
       ],
       "answer": 2,
-      "why": "Flask session faqat imzolangan, shifrlanmagan. Birinchi qism base64url bilan kodlangan JSON; imzo esa o'zgartirishni aniqlaydi."
+      "why": "IntegrityError executemany ni to'xtatadi, with conn esa butun tranzaksiyani rollback qiladi: oldingi 699 qator ham bekor bo'ladi."
     },
     {
-      "q": "Production'dagi SECRET_KEY ochiq repozitoriyga tushib qoldi. Eng to'g'ri birinchi qadam qaysi va uning yon ta'siri qanday?",
+      "q": "Sahifa 100 ta buyurtmani chiqaradi va har biri uchun sikl ichida `SELECT name FROM customers WHERE id = ?` bajaradi. Server bazaga bitta so'rovning borib-kelishi 1 ms. Faqat kutishga qancha vaqt ketadi va eng yaxshi tuzatish qaysi?",
       "options": [
-        "Repozitoriyni private qilish; foydalanuvchilarga ta'sir yo'q",
-        "Kalitni yangi tasodifiy kalitga almashtirish; barcha mavjud session'lar yaroqsiz bo'lib, hamma tizimdan chiqadi",
-        "SESSION_COOKIE_HTTPONLY ni yoqish; session'lar saqlanadi",
-        "Hech narsa: session shifrlangan bo'lgani uchun kalit muhim emas"
+        "1 ms; tuzatish kerak emas",
+        "101 ms; orders va customers ni JOIN bilan bitta so'rovda olish",
+        "100 ms; customers jadvaliga indeks qo'shish",
+        "2 ms; fetchall o'rniga fetchone ishlatish"
       ],
       "answer": 1,
-      "why": "Kalitni bilgan odam istalgan session'ni soxtalashtira oladi. Kalitni almashtirish eski imzolarni bekor qiladi, shuning uchun foydalanuvchilar qayta kirishi kerak bo'ladi."
+      "why": "N+1: 1 + 100 = 101 so'rov, har biri 1 ms. Indeks har bir so'rovni tezlashtiradi, lekin so'rovlar sonini kamaytirmaydi; JOIN ularni 1 taga tushiradi."
     },
     {
-      "q": "View `session[\"cart\"][\"olma\"] += 1` qiladi (cart avvaldan session'da bor). Uch marta ketma-ket chaqirilganda keyingi so'rov qaysi qiymatni ko'radi?",
+      "q": "Kod: `f\"SELECT id FROM users WHERE username = '{u}' AND password = '{p}'\"`. Hujumchi p = `' OR '1'='1` kiritdi. Nima bo'ladi?",
       "options": [
-        "Har safar 1 ga oshgan qiymatni",
-        "Flask xato beradi",
-        "Session butunlay tozalanadi",
-        "O'zgarish saqlanmaydi: keyingi so'rov oldingi saqlangan qiymatni ko'radi"
+        "Sintaksis xatosi, so'rov bajarilmaydi",
+        "Shart `... AND password = '' OR '1'='1'` ga aylanadi va har bir qator uchun rost bo'ladi: barcha foydalanuvchilar qaytadi",
+        "Hech kim topilmaydi, chunki bunday parol yo'q",
+        "Faqat parolsiz foydalanuvchilar qaytadi"
       ],
-      "answer": 3,
-      "why": "Flask faqat yuqori darajadagi yozuvni sezadi. Ichki dict joyida o'zgarsa, session.modified False qoladi va cookie yangilanmaydi. session[\"cart\"] = cart yoki session.modified = True kerak."
+      "answer": 1,
+      "why": "Birinchi qo'shtirnoq satrni yopadi va OR SQL kodi sifatida tahlil qilinadi. AND OR dan oldin bajarilgani uchun '1'='1' butun shartni rost qiladi."
     },
     {
-      "q": "Qaysi talab server-side session'ni (Flask-Session) tanlashga eng kuchli sabab?",
+      "q": "Import kodi `except Exception: pass` bilan barcha xatolarni yutadi. Nima uchun bu yomon?",
       "options": [
-        "Administrator istalgan foydalanuvchining session'ini darhol bekor qila olishi kerak",
-        "Ilova bitta serverda ishlaydi va session'da faqat user_id bor",
-        "Qo'shimcha infratuzilmasiz eng sodda yechim kerak",
-        "Session cookie'si HttpOnly bo'lishi kerak"
+        "OperationalError (masalan, jadval nomi xato) kabi dastur xatolari ham yashirinadi va import jim hech narsa yozmasligi mumkin",
+        "Exception sinfi sqlite3 xatolarini ushlamaydi",
+        "pass dan keyin Python tranzaksiyani avtomatik commit qiladi",
+        "Bu sintaksis xatosi"
       ],
       "answer": 0,
-      "why": "Server-side'da ma'lumot omborda, cookie'da faqat id: yozuvni o'chirish session'ni darhol bekor qiladi. Client-side imzolangan cookie esa muddati tugaguncha yaroqli qoladi."
+      "why": "IntegrityError - kutilgan ma'lumot xatosi, uni ushlash to'g'ri. OperationalError va ProgrammingError esa koddagi xato; ularni yutish muammoni yashiradi."
     },
     {
-      "q": "PERMANENT_SESSION_LIFETIME standart qiymati 31 kun. session.permanent = True bo'lganda cookie taxminan necha soniya yashaydi?",
+      "q": "`ids` ro'yxatidagi id'lar bo'yicha kitoblarni olish kerak. Qaysi kod xavfsiz va to'g'ri?",
       "options": [
-        "86 400",
-        "2 678 400",
-        "31 000",
-        "Brauzer yopilguncha"
+        "conn.execute(\"SELECT * FROM books WHERE id IN (?)\", (ids,))",
+        "conn.execute(f\"SELECT * FROM books WHERE id IN ({ids})\")",
+        "conn.execute(f\"SELECT * FROM books WHERE id IN ({', '.join('?' * len(ids))})\", ids)",
+        "conn.execute(\"SELECT * FROM books WHERE id IN :ids\", {\"ids\": ids})"
       ],
-      "answer": 1,
-      "why": "31 x 24 x 3600 = 2 678 400 soniya. session.permanent False bo'lsa, Expires qo'yilmaydi va cookie brauzer yopilganda o'chadi."
+      "answer": 2,
+      "why": "Bitta ? bitta qiymatni bog'laydi. To'g'ri yo'l - kerakli sondagi ? ni yasash (SQL ga faqat ? belgilari qo'shiladi) va qiymatlarni parametr sifatida berish."
+    },
+    {
+      "q": "Nega parametrlangan so'rov (`WHERE username = ?`) SQL injection ni to'liq yopadi?",
+      "options": [
+        "sqlite3 moduli qiymatdagi barcha qo'shtirnoqlarni o'chirib tashlaydi",
+        "Placeholder faqat raqamli qiymatlarni qabul qiladi",
+        "SQL matni qiymatlardan oldin tahlil qilinadi; qiymat keyin bog'lanadi va hech qachon kod sifatida o'qilmaydi",
+        "Baza foydalanuvchi matnini shifrlab saqlaydi"
+      ],
+      "answer": 2,
+      "why": "Prepared statement: avval so'rov tuzilmasi aniqlanadi, keyin qiymat faqat ma'lumot sifatida bog'lanadi. Tozalash kerak emas, chunki kod va ma'lumot aralashmaydi."
     }
   ]
 }

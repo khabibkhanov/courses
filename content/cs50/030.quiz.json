@@ -2,94 +2,109 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Hash funksiya `hash(s) = s[0] + (vaqt soniyalarda)` ko'rinishida yozildi. Asosiy muammo nima?",
+      "q": "Nega tugun `typedef struct node { int number; struct node *next; } node;` deb yoziladi, `typedef struct { int number; node *next; } node;` emas?",
       "options": [
-        "Juda sekin ishlaydi",
-        "Deterministik emas: qo'shilgan kalit keyinroq boshqa bucket'da qidiriladi va topilmaydi",
-        "Faqat 26 ta bucket ishlatadi",
-        "Muammo yo'q, tasodiflik taqsimotni yaxshilaydi"
+        "Ikkinchi variant ham ishlaydi, faqat uslubga zid",
+        "next maydoni e'lon qilinayotganda `node` typedef nomi hali mavjud emas, `struct node` teg nomi esa birinchi qatordan ma'lum",
+        "Teg nomi bo'lmasa, struct heap'da saqlanmaydi",
+        "Teg nomi sizeof(node) ni kichraytiradi"
       ],
       "answer": 1,
-      "why": "Bir xil kalit har doim bir xil indeks berishi shart. Vaqtga bog'liq hash qo'shish va qidirish paytida turli bucket'ni ko'rsatadi."
+      "why": "typedef nomi yopuvchi } dan keyin paydo bo'ladi. Struct o'z tipiga ko'rsatkichni faqat teg nomi orqali e'lon qila oladi."
     },
     {
-      "q": "djb2 bo'yicha bitta harfli \"a\" satrining hash'i qancha? ('a' = 97, h0 = 5381, h = h · 33 + c)",
-      "options": ["5478", "177 670", "177 573", "5381"],
-      "answer": 1,
-      "why": "5381 · 33 = 177 573, plyus 97 = 177 670."
-    },
-    {
-      "q": "Separate chaining jadvalida 2000 element va 500 bucket bor, hash bir tekis. Mavjud kalitni topish uchun o'rtacha taxminan nechta taqqoslash kerak?",
-      "options": ["1", "4", "3", "2000"],
-      "answer": 2,
-      "why": "α = 2000 / 500 = 4. Mavjud kalit uchun ≈ 1 + α/2 = 3 taqqoslash, mavjud bo'lmagani uchun ≈ α = 4."
-    },
-    {
-      "q": "Jadval 8 dan 16 bucket'ga kattalashtirildi. Nega elementlarni eski bucket raqamlarida qoldirib bo'lmaydi?",
+      "q": "Brauzer muhitida (wasm32) `struct node { int number; struct node *next; }` 8 bayt. x86-64 da sizeof(node) qancha va nega?",
       "options": [
-        "Eski bucket'lar xotiradan o'chirilgan",
-        "Indeks hash mod m bo'yicha hisoblanadi; m o'zgargach, kalit boshqa bucket'da qidiriladi, shuning uchun har element qayta hashlanadi",
-        "Yangi bucket'lar bo'sh qolsa, xotira isrof bo'ladi",
-        "Faqat open addressing'da qayta hashlash kerak"
-      ],
-      "answer": 1,
-      "why": "Masalan hash = 13: 13 mod 8 = 5, lekin 13 mod 16 = 13. Qayta joylanmasa, qidiruv 13-bucket'ga qaraydi va kalitni topmaydi."
-    },
-    {
-      "q": "Jadval load factor 0.75 dan oshganda ikki baravar kattalashadi. n ta qo'shishda qayta hashlashdagi jami ko'chirishlar qanday o'sadi?",
-      "options": [
-        "O(n log n): har resize n ta elementni ko'chiradi",
-        "O(n^2)",
-        "O(n): ko'chirishlar geometrik qator, yig'indisi 2n dan oshmaydi, ya'ni har qo'shishga amortized O(1)",
-        "O(1): resize hech narsa ko'chirmaydi"
+        "12: 4 + 8",
+        "8: o'lcham platformaga bog'liq emas",
+        "16: 4 bayt int, 4 bayt padding, 8 bayt ko'rsatkich (8 ga karrali manzilda)",
+        "24: malloc xizmat ma'lumoti sizeof ga kiradi"
       ],
       "answer": 2,
-      "why": "Har resize oldingisidan ikki baravar ko'p ko'chiradi; 4 + 7 + 13 + ... + 769 = 1542 < 2 · 1000. Umumiy narx chiziqli."
+      "why": "x86-64 da ko'rsatkich 8 bayt va 8 ga tekislanadi, shuning uchun int dan keyin 4 bayt padding. malloc xizmat ma'lumoti sizeof ga kirmaydi."
     },
     {
-      "q": "Linear probing, m = 7, hash(x) = x mod 7. Bo'sh jadvalga 5, 12, 19 qo'shildi. 19 qaysi katakka tushadi?",
-      "options": ["5", "6", "1", "0"],
-      "answer": 3,
-      "why": "5 -> 5-katak. 12 mod 7 = 5 band, 6-katakka. 19 mod 7 = 5 band, 6 band, (6 + 1) mod 7 = 0 - bo'sh."
-    },
-    {
-      "q": "Linear probing jadvalida klaster ichidagi kalitni o'chirish uchun katakni shunchaki bo'sh qilib qo'yish nimaga olib keladi?",
+      "q": "Boshiga qo'shishda quyidagi tartib yozildi: `list = n; n->next = list;`. Natija nima?",
       "options": [
-        "Klasterdan keyingi kalitlarni qidirish shu bo'shliqda to'xtaydi va ular \"yo'q\" deb topiladi",
-        "Hech narsa, jadval to'g'ri ishlayveradi",
-        "Load factor oshadi",
-        "Hash funksiya o'zgaradi"
+        "Yangi tugun o'ziga ko'rsatadi va eski ro'yxatning manzili yo'qoladi (leak, sikl)",
+        "To'g'ri ishlaydi, tartib muhim emas",
+        "Kompilyatsiya xatosi",
+        "Yangi tugun ro'yxat oxiriga tushadi"
       ],
       "answer": 0,
-      "why": "Qidiruv birinchi bo'sh katakda to'xtaydi. Shuning uchun o'chirilgan katak tombstone bilan belgilanadi yoki klaster qayta joylanadi."
+      "why": "list = n dan keyin list ham n ga ko'rsatadi, shuning uchun n->next = list tugunni o'ziga ulaydi. Eski boshning manzili hech qayerda qolmaydi."
     },
     {
-      "q": "26 bolali trie'da 1 000 000 so'z bor. 7 harfli so'zni qidirish nechta tugun o'tishini talab qiladi (eng ko'pi bilan)?",
-      "options": ["log₂ 1 000 000 ≈ 20", "26 · 7 = 182", "1 000 000", "7"],
-      "answer": 3,
-      "why": "Trie'da har harf uchun bitta qadam: O(k), k = 7. So'zlar soni n qidiruv narxiga ta'sir qilmaydi."
-    },
-    {
-      "q": "Trie tuguni `bool is_word; struct trie *children[26];`. x86-64 da `sizeof` qancha va nega?",
+      "q": "Quyidagi sikl nima uchun xato? `for (node *p = list; p != NULL; p = p->next) free(p);`",
       "options": [
-        "105: 1 + 26 · 4",
-        "209: 1 + 26 · 8",
-        "216: 1 bayt bool, 7 bayt padding (pointer 8 ga tekislanadi), 26 · 8 = 208",
-        "108: 4 + 26 · 4"
+        "free(NULL) chaqiriladi va dastur to'xtaydi",
+        "Sikl oxirgi tugunni bo'shatmaydi",
+        "Xato yo'q, bu ro'yxatni bo'shatishning standart usuli",
+        "p = p->next free(p) dan keyin bajariladi: bo'shatilgan tugundan o'qish (use-after-free)"
       ],
-      "answer": 2,
-      "why": "x86-64 da pointer 8 bayt va 8 ga tekislanadi, shuning uchun bool'dan keyin 7 bayt padding. wasm32 da esa 1 + 3 + 104 = 108."
+      "answer": 3,
+      "why": "for ning uchinchi qismi tanadan keyin ishlaydi. next free dan oldin tmp ga olinishi kerak."
     },
     {
-      "q": "Kalitlarni alifbo tartibida chiqarish va berilgan oraliqdagi kalitlarni topish tez-tez kerak. Qaysi tuzilma eng kam mos keladi?",
+      "q": "3 tugunli ro'yxatda (wasm32, tugun 8 bayt) faqat `free(list);` chaqirildi. Brauzer muhitining leak hisoboti nima deydi?",
       "options": [
-        "Hash table: kalitlar bucket'lar bo'ylab tartibsiz sochilgan",
-        "Muvozanatli BST",
-        "Saralangan massiv",
-        "Trie"
+        "Leak yo'q: free butun ro'yxatni bo'shatadi",
+        "16 bayt bo'shatilmagan, 2 ta blokda (3 ta malloc, 1 ta free)",
+        "24 bayt bo'shatilmagan, 3 ta blokda",
+        "8 bayt bo'shatilmagan, 1 ta blokda"
+      ],
+      "answer": 1,
+      "why": "free blok ichidagi ko'rsatkichlar haqida bilmaydi va faqat bitta tugunni bo'shatadi. Qolgan 2 x 8 = 16 bayt yo'qoladi."
+    },
+    {
+      "q": "Faqat head saqlanadigan ro'yxat oxiriga 1000 ta element ketma-ket qo'shildi (har safar oxirini boshidan qidirib). Oxirini qidirishda jami nechta qadam qilinadi?",
+      "options": ["999", "1000", "1 000 000", "498 501"],
+      "answer": 3,
+      "why": "k tugunli ro'yxatda oxirini topish k - 1 qadam: 0 + 0 + 1 + ... + 998 = 998 x 999 / 2 = 498 501, ya'ni O(n^2). Tail pointer bilan bu 0 qadam."
+    },
+    {
+      "q": "Pointer-to-pointer usulida o'chirish (`node **link`) prev/cur usulidan nimasi bilan qulay?",
+      "options": [
+        "Bosh tugunni o'chirish uchun alohida if kerak bo'lmaydi: link list o'zgaruvchisining ham, biror next maydonining ham manzili bo'la oladi",
+        "Qidirish O(log n) ga tushadi",
+        "free chaqirish shart bo'lmaydi",
+        "Ro'yxat avtomatik ravishda saralanadi"
       ],
       "answer": 0,
-      "why": "Hash table tartibni saqlamaydi: tartibda chiqarish uchun hamma kalitni saralash kerak. BST (in-order), saralangan massiv va trie (alifbo pre-order) tartibni tabiiy beradi."
+      "why": "O'chirish har doim qandaydir ko'rsatkichni o'zgartirish. link shu ko'rsatkichning manzilini saqlaydi, shuning uchun *link = victim->next bosh, o'rta va oxir uchun bir xil."
+    },
+    {
+      "q": "Saralangan linked list'da qidirishni binary search bilan tezlashtirish mumkinmi?",
+      "options": [
+        "Ha, O(log n) bo'ladi, xuddi massivdagidek",
+        "Ha, lekin faqat doubly linked list'da",
+        "Yo'q: o'rtadagi tugunga sakrab bo'lmaydi, unga yetishning o'zi O(n) qadam",
+        "Yo'q, chunki saralangan ro'yxatda qidirish O(1)"
+      ],
+      "answer": 2,
+      "why": "Binary search random access'ga tayanadi. Ro'yxatda i-tugunga faqat boshdan i qadam bilan yetiladi, doubly linked list ham buni o'zgartirmaydi."
+    },
+    {
+      "q": "Massiv va linked list bo'ylab yurish ikkalasi ham O(n). Nega amalda massiv ko'pincha bir necha marta tezroq?",
+      "options": [
+        "Kompilyator linked list sikllarini optimizatsiya qila olmaydi",
+        "Massiv elementlari yonma-yon: protsessor xotirani bloklar (cache line) bilan o'qiydi va qo'shni elementlar cache'da bo'ladi, tugunlar esa heap bo'ylab sochilgan",
+        "Linked list'da har qadamda malloc chaqiriladi",
+        "Massiv elementlari kichikroq tipda saqlanadi"
+      ],
+      "answer": 1,
+      "why": "Bu cache locality. Big O konstantalarni yashiradi, xotiraga murojaat narxi esa aynan shu konstantada."
+    },
+    {
+      "q": "Doubly linked list bir yo'nalishli ro'yxatga nisbatan qaysi amalni yaxshilaydi?",
+      "options": [
+        "i-elementga murojaatni O(1) qiladi",
+        "Tugunlar xotirasini kamaytiradi",
+        "Ro'yxatni free qilishni keraksiz qiladi",
+        "Ko'rsatkichi ma'lum tugunni oldingisini qidirmasdan O(1) da o'chirish va ikki yo'nalishda yurish"
+      ],
+      "answer": 3,
+      "why": "prev ko'rsatkichi oldingi tugunni beradi. Evaziga har tugun bitta ko'rsatkichga kattalashadi va har o'zgarishda ikki baravar ko'p ko'rsatkich yangilanadi."
     }
   ]
 }

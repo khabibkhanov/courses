@@ -132,7 +132,7 @@ task:
   solutionNotes: |
     - Eng yuqori foiz ustunlarda edi: har oy yangi ustun so'raladi va asl kodda sarlavha va qiymat ikki xil joyda, string konkatenatsiyasi bilan yozilgan. Endi ustun sarlavhasi va qiymati bitta `CsvColumn` elementida, yangi ustun - bitta qator.
     - Agregatsiya alohida private metodga chiqdi, chunki u ustunlardan mustaqil o'zgaradi. `Record` va `for...in` o'rniga `Map` ishlatildi.
-    - Ataylab qoldirilgan qarz: (1) vaqt zonasi - `getMonth()` server vaqt zonasiga bog'liq, bu haqiqiy xavf, lekin uni tuzatish biznes bilan kelishuv talab qiladi va alohida tiket bo'lishi kerak; (2) CSV escaping - davlat raqamlarida `;` yo'q, shuning uchun hozircha foizsiz; (3) pul uchun `number` - bu qarz, lekin `Money` tipiga o'tish (44-dars) butun modul uchun qaror.
+    - Ataylab qoldirilgan qarz: (1) vaqt zonasi - `getMonth()` server vaqt zonasiga bog'liq, bu haqiqiy xavf, lekin uni tuzatish biznes bilan kelishuv talab qiladi va alohida tiket bo'lishi kerak; (2) CSV escaping - davlat raqamlarida `;` yo'q, shuning uchun hozircha foizsiz; (3) pul uchun `number` - bu qarz, lekin `Money` tipiga o'tish (41-dars) butun modul uchun qaror.
     - Bu bo'lim "hammasini tozalash" emas, eng ko'p to'lanayotgan foizni qaytarish. Fowler'ning kvadrantidagi g'oya shu: qarzning narxi u bilan qanchalik tez-tez ishlashingizga bog'liq.
   checklist:
     - "Har bir qarz elementi uchun kvadrant va foiz to'lanadigan joy yozildi"
@@ -269,7 +269,7 @@ E'tibor bering: asl kodda `"VIP" || days > 30` ikkala holatda ham bir xil chegir
 
 ## Stack'da: NestJS, Next.js, jamoa jarayoni
 
-- **Qarzni ko'rinadigan qilish.** Koddagi `// TODO` emas, tiket tizimida egasi va sababi bilan yozuv. Kod ichida faqat qisqa ishora: `// TODO(FLEET-412): vaqt zonasini hisobga olish`. Komment turlari haqida 32-darsda.
+- **Qarzni ko'rinadigan qilish.** Koddagi `// TODO` emas, tiket tizimida egasi va sababi bilan yozuv. Kod ichida faqat qisqa ishora: `// TODO(FLEET-412): vaqt zonasini hisobga olish`. Komment turlari haqida 29-darsda.
 - **ESLint va TypeScript'dagi "vaqtinchalik" o'chirishlar.** `// eslint-disable-next-line` va `// @ts-expect-error` ham qarz. Ularni sababi bilan yozing va vaqti-vaqti bilan sanab turing.
 - **NestJS'da qarz yig'iladigan joylar.** Hammasini qiladigan `CommonModule`, ichida o'nlab metodli `UtilsService`, global interceptor'lardagi maxsus holatlar. Bular inadvertent qarzning tipik shakllari.
 - **Next.js'da.** Hamma joyda `"use client"`, server komponentlarida keraksiz `fetch` keshlash sozlamalari, `any` bilan yozilgan server action'lar. Ularni yangi feature yozganda atrofdagi kodni yaxshilash orqali qaytarish qulay (6-dars).

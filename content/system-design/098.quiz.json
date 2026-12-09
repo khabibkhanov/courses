@@ -2,94 +2,89 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "1 soatlik video 8 Mbit/s bitrate da. Fayl hajmi taxminan qancha?",
-      "options": ["360 MB", "3.6 GB", "28.8 GB", "8 GB"],
+      "q": "10 yilda 365 milliard havola saqlanadi. base62 alfavitida minimal qancha belgi kerak?",
+      "options": ["6 belgi (62^6 ≈ 56.8 milliard)", "7 belgi (62^7 ≈ 3.5 trillion)", "8 belgi (62^8 ≈ 218 trillion)", "11 belgi"],
       "answer": 1,
-      "why": "8 Mbit/s x 3 600 s = 28 800 Mbit = 3 600 MB ≈ 3.6 GB."
+      "why": "62^6 365 milliarddan kichik, 62^7 esa taxminan 10 baravar katta, shuning uchun 7 belgi yetadi."
     },
     {
-      "q": "Kuniga 500 million ko'rish soati, o'rtacha 2.5 Mbit/s. Kunlik egress taxminan qancha?",
-      "options": ["5.6 PB", "56 PB", "560 PB", "5.6 EB"],
-      "answer": 2,
-      "why": "1 soat x 2.5 Mbit/s ≈ 1.125 GB; 500M x 1.125 GB ≈ 562 PB."
-    },
-    {
-      "q": "Video platformada odatda qaysi xarajat eng katta?",
-      "options": ["Metadata bazasi", "Egress (CDN orqali tomoshabinlarga trafik)", "API serverlari", "DNS"],
+      "q": "Kuniga 100 million havola yaratiladi va o'qish/yozish nisbati 10:1. O'rtacha redirect/s taxminan qancha?",
+      "options": ["1 160", "11 600", "116 000", "1 000 000"],
       "answer": 1,
-      "why": "Ko'rishlar yuklashdan minglab marta ko'p; har ko'rish megabaytlab trafik."
+      "why": "100M / 86 400 ≈ 1 160 yaratish/s, x10 ≈ 11 600 redirect/s."
     },
     {
-      "q": "2 soatlik videoni 10 daqiqa ichida tayyorlash uchun transkodlashda asosiy usul qaysi?",
+      "q": "Shortener click statistikasini ko'rsatishi va phishing havolani darhol bloklay olishi kerak. Qaysi redirect kodi mos?",
       "options": [
-        "Kuchliroq bitta server",
-        "Videoni GOP chegaralari bo'yicha bo'laklarga bo'lib, parallel kodlash va birlashtirish",
-        "Faqat audio kodlash",
-        "Transkodni brauzerda bajarish"
+        "301, chunki server yuklamasi kamroq",
+        "302, chunki standart bo'yicha brauzerda cache lanmaydi va har bir click serverga keladi",
+        "200 va JavaScript redirect",
+        "304 Not Modified"
       ],
       "answer": 1,
-      "why": "Split-map-reduce shakli: bo'laklar mustaqil worker larda parallel kodlanadi."
+      "why": "301 brauzerda cache lanib, keyingi click lar serverga kelmasligi mumkin - analitika va bloklash yo'qoladi."
     },
     {
-      "q": "Nega AV1 kabi samarali, lekin qimmat kodek barcha videolar uchun darhol qo'llanmaydi?",
+      "q": "Counter asosidagi kodlarning asosiy xavfsizlik muammosi va uning yechimi qaysi?",
       "options": [
-        "AV1 pleyerlarda ishlamaydi",
-        "Kam ko'riladigan videolarda kodlash xarajati egress tejamini hech qachon qoplamaydi",
-        "AV1 sifati past",
-        "AV1 segmentlashni qo'llab-quvvatlamaydi"
+        "To'qnashuv; yechim - hash",
+        "Ketma-ket kodlar taxmin qilinadi va sanab chiqiladi; yechim - base62 dan oldin teskari aylanadigan aralashtirish",
+        "Kodlar juda uzun; yechim - base64",
+        "Counter juda sekin; yechim - UUID"
       ],
       "answer": 1,
-      "why": "Qimmat kodlash faqat ko'p ko'riladigan videolarda o'zini oqlaydi; shuning uchun mashhurlik chegarasidan keyin."
+      "why": "Biyektiv aralashtirish noyoblikni saqlaydi, lekin natijani tasodifiy ko'rsatadi."
     },
     {
-      "q": "Mobil foydalanuvchi 3 GB videoni yuklayotganda 70% da aloqa uzildi. Qaysi dizayn qayta boshlashdan qutqaradi?",
+      "q": "Counter diapazonlari (har instance 10 000 lik blok oladi) yondashuvida instance o'lsa nima bo'ladi?",
       "options": [
-        "Bitta katta POST so'rov",
-        "Resumable yuklash: server saqlangan offset ni HEAD bilan qaytaradi, mijoz PATCH bilan davom ettiradi",
-        "Videoni email orqali yuborish",
-        "Yuklashni WebSocket da"
+        "Kodlar takrorlanadi",
+        "Blokning ishlatilmagan qismi yo'qoladi, lekin noyoblik buzilmaydi",
+        "Butun tizim to'xtaydi",
+        "Barcha instance lar qayta sinxronlanishi kerak"
       ],
       "answer": 1,
-      "why": "tus yoki multipart upload uzilgan joydan davom etishga imkon beradi."
+      "why": "Blok faqat bitta instance ga berilgan; ishlatilmagan raqamlar shunchaki tashlanadi, 3.5 trillionlik maydonda bu ahamiyatsiz."
     },
     {
-      "q": "Viral video chiqdi va minglab edge serverlar bir vaqtda bir xil segmentni origin dan so'ramoqda. Qaysi komponent himoya qiladi?",
-      "options": ["Origin shield (regional kesh) va request coalescing", "Ko'proq metadata replica", "Rate limit tomoshabinlarga", "Segmentlarni kattalashtirish"],
+      "q": "Bitta viral havola sekundiga 50 000 marta ochilmoqda va bitta Redis shardi chegaraga yetdi. Eng to'g'ri birinchi chora?",
+      "options": [
+        "Redis ni kattaroq mashinaga ko'chirish",
+        "Redirect servis ichida qisqa TTL li lokal in-process cache qo'shish",
+        "Havolani o'chirish",
+        "Bazaga to'g'ridan-to'g'ri o'qishga o'tish"
+      ],
+      "answer": 1,
+      "why": "Lokal cache bitta kalitga Redis so'rovlarini instance soniga va TTL ga bog'liq kichik songa tushiradi."
+    },
+    {
+      "q": "Analitika bazasi (ClickHouse) sekinlashdi. To'g'ri dizaynda redirect latency siga nima bo'ladi?",
+      "options": [
+        "Redirect ham sekinlashadi",
+        "Ta'sir qilmaydi, chunki click hodisalari Kafka orqali asinxron yuboriladi",
+        "Redirect to'xtaydi",
+        "Redirect 301 ga o'tadi"
+      ],
+      "answer": 1,
+      "why": "Redirect va analitika yo'llari ajratilgan; analitika sekinlashishi faqat statistika kechikishiga olib keladi."
+    },
+    {
+      "q": "Botlar mavjud bo'lmagan tasodifiy kodlar bilan skanerlamoqda va har so'rov bazaga tushmoqda. Qaysi chora?",
+      "options": ["Negative cache - topilmadi natijasini qisqa muddat cache lash", "Cache TTL ni oshirish", "301 ga o'tish", "Kod uzunligini qisqartirish"],
       "answer": 0,
-      "why": "Shield edge miss larini yig'ib, origin ga bitta so'rov yuboradi."
+      "why": "Mavjud bo'lmagan kalitlar oddiy cache-aside da har doim miss beradi; negative cache bu yuklamani yutadi."
     },
     {
-      "q": "Segment davomiyligini 2 s dan 10 s ga oshirishning asosiy salbiy oqibati nima?",
-      "options": [
-        "CDN so'rovlari ko'payadi",
-        "Start va sifat almashinuvi sekinlashadi",
-        "Saqlash 5 baravar oshadi",
-        "Video sifati pasayadi"
-      ],
+      "q": "Kod partition key bo'lib, kodlar ketma-ket counter dan keladi. Qaysi partitioning sxemasi hot partition yaratadi?",
+      "options": ["Hash partitioning", "Range partitioning kod bo'yicha", "Consistent hashing", "Virtual node lar bilan hash"],
       "answer": 1,
-      "why": "Uzun segmentda pleyer sifatni kamroq tez moslaydi va birinchi segment kattaroq."
+      "why": "Range partitioning da ketma-ket yangi kalitlar hammasi oxirgi diapazonga, ya'ni bitta shardga tushadi."
     },
     {
-      "q": "Mashhur videoning ko'rishlar soni uchun har ko'rishda UPDATE views = views + 1 qilinmoqda va baza qiynalmoqda. Yechim?",
-      "options": [
-        "Kattaroq baza serveri",
-        "Hodisalarni Kafka ga yuborib, oynalar bo'yicha agregatsiya qilib, bitta views += N yozuvi",
-        "Ko'rishlarni hisoblamaslik",
-        "Har ko'rishga alohida qator"
-      ],
-      "answer": 1,
-      "why": "Stream agregatsiya hot row ga yozishni sekundiga bir necha marta kamaytiradi; hisoblagich eventual."
-    },
-    {
-      "q": "Avtopark platformasidagi dashkamera kliplari o'rtacha 0-1 marta ko'riladi. YouTube uslubidagi qaysi komponent bu yerda deyarli keraksiz?",
-      "options": [
-        "Resumable yuklash",
-        "Object storage",
-        "Ko'p sifatli ABR ladder va CDN keshlash",
-        "Imzolangan URL"
-      ],
+      "q": "Hash + 7 belgiga qisqartirish yondashuvida bazada 365 milliard kod bo'lsa, yangi tasodifiy kodning band bo'lish ehtimoli taxminan qancha?",
+      "options": ["0.0001%", "1%", "10%", "50%"],
       "answer": 2,
-      "why": "Kesh faqat takroriy ko'rishlarda foyda beradi; bitta sifat va to'g'ridan-to'g'ri object storage yetadi."
+      "why": "365 milliard / 3.52 trillion ≈ 0.10, ya'ni har 10 ta urinishdan biri to'qnashadi."
     }
   ]
 }

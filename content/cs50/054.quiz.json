@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Do'kon xaridorlarni xarid tarixiga ko'ra guruhlarga ajratmoqchi, lekin qanday guruhlar borligini oldindan bilmaydi va hech qanday label yo'q. Bu qaysi turdagi vazifa?",
+      "q": "Sahifada 2 ta <li class=\"car\"> bor. `const a = document.getElementsByClassName(\"car\"); const b = document.querySelectorAll(\".car\");` yozildi, keyin yana bitta li.car qo'shildi. a.length va b.length?",
       "options": [
-        "Supervised classification",
-        "Supervised regression",
-        "Unsupervised learning (clustering)",
-        "Reinforcement learning"
+        "Ikkalasi 3",
+        "Ikkalasi 2",
+        "a.length = 3, b.length = 2",
+        "a.length = 2, b.length = 3"
       ],
       "answer": 2,
-      "why": "Label yo'q, maqsad ma'lumotdagi tuzilmani (guruhlarni) topish - bu unsupervised learning. Supervised uchun har misolda to'g'ri javob kerak."
+      "why": "getElementsByClassName jonli HTMLCollection qaytaradi va DOM o'zgarganda yangilanadi. querySelectorAll chaqiruv paytidagi suratni (static NodeList) beradi."
     },
     {
-      "q": "k-NN da k = 1 bilan train aniqligi 1,00, test aniqligi 0,60; k = 15 da train 0,77, test 0,90. Bu nimani ko'rsatadi?",
+      "q": "Izohlar sahifasida foydalanuvchi matni `comment.innerHTML = text` bilan chiqariladi. Hujumchi matn sifatida `<img src=x onerror=\"...\">` yuboradi. Nima sodir bo'ladi va qanday tuzatiladi?",
       "options": [
-        "k = 1 eng yaxshi, chunki train aniqligi eng yuqori",
-        "k = 1 shovqinni yodlab overfitting qiladi; k = 15 yaxshiroq umumlashtiradi",
-        "k = 15 underfitting qiladi, chunki train aniqligi pasaygan",
-        "Test to'plami noto'g'ri tanlangan, chunki natijalar teskari"
-      ],
-      "answer": 1,
-      "why": "k = 1 da har train nuqtasi o'zining eng yaqin qo'shnisi, shuning uchun train'da 100%. Yangi ma'lumotdagi pastroq natija overfitting belgisi; baho test ma'lumotida qilinadi."
-    },
-    {
-      "q": "x = [1, 2], y = [2, 4], model ŷ = w · x (b yo'q), w = 0. MSE = (1/n) · Σ (ŷ - y)². ∂MSE/∂w = (2/n) · Σ (ŷ - y) · x. Learning rate 0,1 bilan bir qadamdan keyin w nechaga teng?",
-      "options": [
-        "0,5",
-        "-1,0",
-        "1,4",
-        "1,0"
+        "Brauzer innerHTML dagi barcha atributlarni bloklaydi, xavf yo'q",
+        "Faqat <script> teglari xavfli, img xavfsiz",
+        "Rasm sahifada ko'rinmaydi, boshqa hech narsa bo'lmaydi; tuzatish shart emas",
+        "Satr HTML sifatida tahlil qilinadi, rasm yuklanmay onerror dagi kod boshqa foydalanuvchilar sahifasida bajariladi (XSS); matnni textContent bilan qo'yish kerak"
       ],
       "answer": 3,
-      "why": "Xatolar -2 va -4; gradient = (2/2) · (-2 · 1 - 4 · 2) = -10. w = 0 - 0,1 · (-10) = 1,0."
+      "why": "innerHTML satrni HTML sifatida tahlil qiladi. innerHTML orqali qo'shilgan <script> bajarilmaydi, lekin onerror kabi atributlardagi kod bajariladi. textContent esa satrni oddiy matn sifatida qo'yadi."
     },
     {
-      "q": "Gradient descent bilan o'qitishda loss har qadamda kattalashib, parametrlar ishorasini almashtirib o'smoqda. Eng ehtimoliy sabab va yechim?",
+      "q": "<input id=\"n\" type=\"number\" value=\"5\"> uchun `document.querySelector(\"#n\").value + 1` ifodasi nimaga teng?",
       "options": [
-        "Learning rate juda katta: minimum ustidan sakrab o'tilmoqda, uni kamaytirish kerak",
-        "Learning rate juda kichik: uni oshirish kerak",
-        "Ma'lumot juda ko'p: test qismini kattalashtirish kerak",
-        "Model underfitting qilmoqda: qatlam qo'shish kerak"
+        "\"51\"",
+        "6",
+        "NaN",
+        "TypeError"
       ],
       "answer": 0,
-      "why": "Darsdagi α = 0,2 holati: har qadam qarama-qarshi tomonga kattaroq sakraydi va loss portlaydi (divergence). Kichikroq α kerak."
+      "why": "input.value type=\"number\" maydonda ham doim satr. \"5\" + 1 satr birlashtirish beradi: \"51\". Son kerak bo'lsa Number(input.value) yoki input.valueAsNumber."
     },
     {
-      "q": "Nega bitta perceptron XOR ni o'rgana olmaydi?",
+      "q": "Sahifada <div id=\"outer\"><button id=\"btn\">Bos</button></div> bor, ikkalasiga ham click listener qo'shilgan. Tugma bosilganda outer ning listener'ida e.target va e.currentTarget nima bo'ladi?",
       "options": [
-        "Perceptron faqat butun sonlar bilan ishlaydi",
-        "Learning rate juda kichik bo'lgani uchun, ko'proq epoxa kerak",
-        "XOR da 1 lar va 0 lar kvadratning qarama-qarshi burchaklarida; ularni bitta to'g'ri chiziq ajrata olmaydi",
-        "XOR uchun ikkitadan ko'p kirish kerak"
+        "e.target = btn, e.currentTarget = outer",
+        "e.target = outer, e.currentTarget = btn",
+        "Ikkalasi ham outer",
+        "outer listener'i umuman chaqirilmaydi, chunki hodisa btn da sodir bo'ldi"
       ],
-      "answer": 2,
-      "why": "Perceptron qaror chegarasi - to'g'ri chiziq. XOR chiziqli ajralmaydi, shuning uchun hech qanday epoxa soni yordam bermaydi; yashirin qatlam kerak."
+      "answer": 0,
+      "why": "Hodisa btn da sodir bo'lgan (target) va bubbling bilan outer ga ko'tarilgan. currentTarget - hozir ishlayotgan listener o'rnatilgan element, ya'ni outer."
     },
     {
-      "q": "Neyron tarmoqning barcha qatlamlarida aktivatsiya funksiyasi o'rniga identik funksiya f(z) = z ishlatildi. Natija?",
+      "q": "outer elementida ikkita click listener bor: biri {capture: true} bilan, ikkinchisi oddiy. Ichidagi btn da ham listener bor. btn bosilganda ishlash tartibi qanday?",
       "options": [
-        "Tarmoq tezroq o'rganadi, chunki hosila doim 1",
-        "Tarmoq har qanday chuqurlikda ham bitta chiziqli modelga teng bo'ladi va XOR ni o'rgana olmaydi",
-        "Tarmoq faqat regression qila oladi, lekin XOR ni o'rganadi",
-        "Backpropagation ishlamaydi, chunki hosila 0"
-      ],
-      "answer": 1,
-      "why": "Chiziqli funksiyalar kompozitsiyasi yana chiziqli. Nochiziqli aktivatsiya (ReLU, sigmoid) bo'lmasa, qatlamlar foyda bermaydi."
-    },
-    {
-      "q": "ReLU(-3), ReLU(2) va sigmoid(0) qiymatlari qaysi qatorda to'g'ri berilgan?",
-      "options": [
-        "-3, 2, 0",
-        "0, 1, 1",
-        "0, 2, 0,5",
-        "0, 2, 0"
-      ],
-      "answer": 2,
-      "why": "ReLU = max(0, z): manfiy 0 ga, musbat o'zgarmaydi. sigmoid(0) = 1 / (1 + e^0) = 1/2."
-    },
-    {
-      "q": "Backpropagation'ning asosiy g'oyasi qaysi?",
-      "options": [
-        "Og'irliklarni tasodifiy o'zgartirib, loss kamaygan variantni saqlash",
-        "Kirishdan chiqishga hisoblab, bashorat olish",
-        "Eng yaqin o'qitish misolining label'ini nusxalash",
-        "Chiqishdan kirishga qarab zanjir qoidasi bilan har bir og'irlik bo'yicha loss gradientini qatlamma-qatlam hisoblash"
-      ],
-      "answer": 3,
-      "why": "Forward pass bashorat beradi; backpropagation esa xatoni orqaga tarqatib, zanjir qoidasi bilan gradientlarni samarali hisoblaydi, keyin gradient descent og'irliklarni yangilaydi."
-    },
-    {
-      "q": "Kasallik testi: 50 ta kasaldan 45 tasini topdi, 950 ta sog'dan 95 tasini adashib kasal dedi. Precision va recall?",
-      "options": [
-        "Precision 0,90, recall 0,32",
-        "Precision 0,32, recall 0,90",
-        "Precision 0,90, recall 0,90",
-        "Precision 0,86, recall 0,90"
+        "outer (oddiy), btn, outer (capture)",
+        "outer (capture), btn, outer (oddiy)",
+        "btn, outer (capture), outer (oddiy)",
+        "btn, outer (oddiy), outer (capture)"
       ],
       "answer": 1,
-      "why": "TP = 45, FN = 5, FP = 95. Recall = 45 / 50 = 0,90; precision = 45 / (45 + 95) = 45 / 140 ≈ 0,32."
+      "why": "Hodisa avval document dan target gacha tushadi (capture listener'lar ishlaydi), keyin target da, so'ng yuqoriga ko'tariladi (oddiy listener'lar)."
     },
     {
-      "q": "Firibgarlik tranzaksiyalari 0,5% ni tashkil qiladi. Model har doim \"firibgarlik emas\" deydi. Qaysi gap to'g'ri?",
+      "q": "Ro'yxatga elementlar JavaScript orqali doim qo'shilib turadi va har birida \"o'chirish\" tugmasi bor. Eng ishonchli yondashuv qaysi?",
       "options": [
-        "Accuracy 0,5%, shuning uchun model yomonligi darhol ko'rinadi",
-        "Recall 1,0, chunki model hech qachon xato signal bermaydi",
-        "Precision 1,0, chunki FP = 0",
-        "Accuracy 99,5%, lekin recall 0: model bitta ham firibgarlikni topmaydi"
+        "Sahifa yuklanganda document.querySelectorAll(\".delete\") ga listener qo'shish",
+        "Ro'yxatning o'ziga bitta click listener qo'yib, e.target.closest(\".delete\") bilan bosilgan tugmani aniqlash (event delegation)",
+        "Har bir tugmaga onclick atributini innerHTML bilan yozish",
+        "setInterval bilan har soniyada yangi tugmalarga listener qo'shish"
+      ],
+      "answer": 1,
+      "why": "querySelectorAll faqat chaqiruv paytidagi elementlarni topadi, keyin qo'shilganlar listener'siz qoladi. Bubbling tufayli otadagi bitta listener barcha, jumladan kelajakdagi tugmalarni ham ushlaydi."
+    },
+    {
+      "q": "Jadvalda 500 qator, har birida 4 ta tugma. Alohida listener va event delegation uchun listener soni qancha?",
+      "options": [
+        "500 va 1",
+        "4 va 1",
+        "2000 va 1",
+        "2000 va 500"
+      ],
+      "answer": 2,
+      "why": "Alohida listener: 500 x 4 = 2000 ta (va har yangi qatorda yana 4 ta). Delegation: jadvalning o'ziga bitta listener, qatorlar soniga bog'liq emas."
+    },
+    {
+      "q": "Forma uchun `button.addEventListener(\"click\", save)` yozildi, save ichida ma'lumot ro'yxatga qo'shiladi. Foydalanuvchi maydonda Enter bossa, sahifa qayta yuklanib, ro'yxat yo'qoladi. To'g'ri tuzatish qaysi?",
+      "options": [
+        "Formaga action=\"#\" qo'shish",
+        "keydown listener'ida Enter ni bloklash",
+        "form ga submit listener qo'yib, uning boshida e.preventDefault() chaqirish",
+        "save funksiyasini setTimeout ichiga o'rash"
+      ],
+      "answer": 2,
+      "why": "Enter formani tugma bosilmasdan yuboradi va standart harakat - sahifani qayta yuklash. submit eventi tugma va Enter ikkalasini ushlaydi, preventDefault esa standart yuborishni bekor qiladi."
+    },
+    {
+      "q": "Formada required maydon bo'sh. Foydalanuvchi tugmani bosadi. form.addEventListener(\"submit\", ...) listener'i ishlaydimi?",
+      "options": [
+        "Ishlaydi, e.target.checkValidity() esa true qaytaradi",
+        "Ishlaydi, lekin faqat preventDefault bilan",
+        "Ishlaydi, chunki submit doim chiqadi",
+        "Ishlamaydi: brauzer tekshiruvi submit dan oldin to'xtatadi (form.submit() esa tekshiruvni chetlab o'tadi)"
       ],
       "answer": 3,
-      "why": "Notekis sinflarda accuracy aldaydi: 99,5% to'g'ri, lekin TP = 0, shuning uchun recall = 0. Precision esa aniqlanmagan (0 / 0)."
+      "why": "Tugma yoki requestSubmit() yuborishda brauzer constraint validation o'tkazadi; xato bo'lsa submit eventi chiqmaydi. form.submit() esa tekshiruvsiz va submit eventisiz yuboradi."
+    },
+    {
+      "q": "Formada <input type=\"checkbox\" name=\"full\"> belgilanmagan. Object.fromEntries(new FormData(form)) natijasida full qanday bo'ladi?",
+      "options": [
+        "full: false",
+        "full kaliti umuman bo'lmaydi",
+        "full: \"off\"",
+        "full: \"\""
+      ],
+      "answer": 1,
+      "why": "FormData ga faqat belgilangan checkbox kiradi (value atributi bo'lmasa, qiymati \"on\"). Belgilanmagan checkbox va disabled maydonlar yo'q."
     }
   ]
 }

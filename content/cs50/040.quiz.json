@@ -2,109 +2,99 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Dastur `conn = sqlite3.connect(\"app.db\")`, `conn.execute(\"INSERT INTO logs VALUES (?)\", (\"start\",))`, `conn.close()` ni bajardi (sukut bo'yicha sozlamalar). Bazani qayta ochsangiz, yozuv bormi?",
+      "q": "`a = [1, 2]; b = a; b += [3]` dan keyin `a` nimaga teng?",
+      "options": ["[1, 2]", "[1, 2, 3]", "[1, 2, [3]]", "TypeError chiqadi"],
+      "answer": 1,
+      "why": "`b = a` ikkinchi nom, nusxa emas. Ro'yxat uchun `+=` joyida kengaytiradi, shuning uchun bitta umumiy obyekt o'zgaradi va `a` ham [1, 2, 3]."
+    },
+    {
+      "q": "`x = 5; y = x; y += 1` dan keyin `x` nimaga teng va nima uchun?",
       "options": [
-        "Ha, execute har bir buyruqni darhol saqlaydi",
-        "Yo'q: modul INSERT oldidan tranzaksiya ochdi, commit chaqirilmadi, close esa commit qilmaydi",
-        "Ha, close() avtomatik commit qiladi",
-        "Yo'q, chunki INSERT uchun avval cursor() yaratish shart"
+        "6, chunki x va y bitta obyektga qaraydi",
+        "6, chunki int mutable",
+        "5, chunki int immutable: `y += 1` yangi 6 obyektini yaratib, faqat y nomini unga bog'laydi",
+        "5, chunki `y = x` doim nusxa oladi"
+      ],
+      "answer": 2,
+      "why": "int obyektini joyida o'zgartirib bo'lmaydi. `+=` yangi obyekt yaratadi va faqat chap tomondagi nomni qayta bog'laydi; x eski 5 ga qarayveradi."
+    },
+    {
+      "q": "CPython 3.14 da `int(\"300\") is int(\"300\")` nima qaytaradi va bundan qanday xulosa chiqadi?",
+      "options": [
+        "True, chunki qiymatlari teng",
+        "False, chunki 300 keshdan (-5..256) tashqarida; sonlarni doim `==` bilan solishtirish kerak",
+        "True, chunki barcha int lar immortal",
+        "SyntaxError, chunki `is` sonlarga qo'llanmaydi"
       ],
       "answer": 1,
-      "why": "Legacy rejimda sqlite3 INSERT/UPDATE/DELETE oldidan BEGIN qo'yadi, lekin yopmaydi. commit() siz close() o'zgarishlarni yo'qotadi."
+      "why": "3.14 da faqat -5..256 oraliqdagi sonlar oldindan yaratilgan. Bu implementatsiya tafsiloti (3.15 da chegara 1024), shuning uchun qiymat uchun `==` ishlatiladi."
     },
     {
-      "q": "`with conn:` bloki xatosiz tugadi. Shundan keyin qaysi gap to'g'ri?",
+      "q": "`grid = [[0] * 3] * 2; grid[1][2] = 9` dan keyin `grid` qanday bo'ladi?",
       "options": [
-        "Tranzaksiya commit qilindi va ulanish yopildi",
-        "Tranzaksiya commit qilinmadi, faqat ulanish yopildi",
-        "Tranzaksiya commit qilindi, ulanish esa ochiq qoldi va undan foydalanish mumkin",
-        "Hech narsa bo'lmaydi: with conn faqat xato bo'lganda ishlaydi"
-      ],
-      "answer": 2,
-      "why": "Connection context manager faqat commit yoki rollback qiladi; hujjatga ko'ra u ulanishni yopmaydi. Yopish uchun close() yoki contextlib.closing kerak."
-    },
-    {
-      "q": "`conn.execute(\"SELECT * FROM users WHERE id = ?\", (42))` ishlamaydi. Sababi nima?",
-      "options": [
-        "SELECT da placeholder ishlatib bo'lmaydi",
-        "id ustuni matn bo'lishi kerak",
-        "? o'rniga :id yozish shart",
-        "(42) - tuple emas, oddiy son; bitta elementli tuple (42,) bo'lishi kerak"
+        "[[0, 0, 0], [0, 0, 9]]",
+        "[[0, 0, 9], [0, 0, 0]]",
+        "IndexError",
+        "[[0, 0, 9], [0, 0, 9]]"
       ],
       "answer": 3,
-      "why": "Qavs tuple yaratmaydi, vergul yaratadi. Parametrlar ketma-ketlik bo'lishi kerak: (42,) yoki [42]."
+      "why": "Tashqi `* 2` bitta ichki ro'yxatga havolani ikki marta takrorlaydi. Ikkala qator bitta obyekt, shuning uchun o'zgarish ikkalasida ko'rinadi."
     },
     {
-      "q": "Python 3.14 da `conn.execute(\"SELECT * FROM t WHERE a = :a\", (5,))` chaqirildi. Nima bo'ladi?",
-      "options": [
-        "ProgrammingError: named placeholder'larga lug'at kerak, tuple berildi",
-        "So'rov ishlaydi, 5 qiymati :a ga bog'lanadi",
-        "Faqat DeprecationWarning chiqadi",
-        "IntegrityError"
-      ],
-      "answer": 0,
-      "why": "3.14 dan boshlab named uslubda ketma-ketlik berilsa ProgrammingError chiqadi. To'g'risi: {\"a\": 5}."
-    },
-    {
-      "q": "1000 qatorli CSV `with conn: conn.executemany(sql, rows)` bilan yozilmoqda. 700-qator CHECK cheklovini buzadi. Jadvalda nechta yangi qator qoladi?",
-      "options": ["699", "999", "0", "700"],
-      "answer": 2,
-      "why": "IntegrityError executemany ni to'xtatadi, with conn esa butun tranzaksiyani rollback qiladi: oldingi 699 qator ham bekor bo'ladi."
-    },
-    {
-      "q": "Sahifa 100 ta buyurtmani chiqaradi va har biri uchun sikl ichida `SELECT name FROM customers WHERE id = ?` bajaradi. Server bazaga bitta so'rovning borib-kelishi 1 ms. Faqat kutishga qancha vaqt ketadi va eng yaxshi tuzatish qaysi?",
-      "options": [
-        "1 ms; tuzatish kerak emas",
-        "101 ms; orders va customers ni JOIN bilan bitta so'rovda olish",
-        "100 ms; customers jadvaliga indeks qo'shish",
-        "2 ms; fetchall o'rniga fetchone ishlatish"
-      ],
+      "q": "`obj = object(); lst = [obj, obj, obj]` qatoridan keyin `sys.getrefcount(obj)` boshlang'ich qiymatiga nisbatan qanchaga o'zgaradi?",
+      "options": ["+1", "+3", "0, chunki ro'yxat nusxa saqlaydi", "+4"],
       "answer": 1,
-      "why": "N+1: 1 + 100 = 101 so'rov, har biri 1 ms. Indeks har bir so'rovni tezlashtiradi, lekin so'rovlar sonini kamaytirmaydi; JOIN ularni 1 taga tushiradi."
+      "why": "Ro'yxatning har bir katagi obyektga alohida pointer saqlaydi va har biri hisoblagichni 1 ga oshiradi: 3 ta havola. `getrefcount` ning o'z argument havolasi ikkala o'lchovda bor, farqda qisqaradi."
     },
     {
-      "q": "`conn.execute(\"PRAGMA foreign_keys = ON\")` yozilmagan. `students.class_id REFERENCES classes(id)` bo'lsa ham mavjud bo'lmagan class_id = 7 bilan INSERT bajarildi. Natija?",
+      "q": "Ikki obyekt bir-biriga havola qiladi (`a.other = b; b.other = a`). `del a, b` dan keyin, avtomatik GC o'chirilgan holda, ular bilan nima bo'ladi?",
       "options": [
-        "IntegrityError: FOREIGN KEY constraint failed",
-        "OperationalError: no such row",
-        "SQLite avtomatik 7-sinfni yaratadi",
-        "Qator jim saqlanadi: SQLite foreign key'larni sukut bo'yicha tekshirmaydi"
-      ],
-      "answer": 3,
-      "why": "SQLite da foreign key tekshiruvi orqaga moslik uchun sukut bo'yicha o'chiq va har bir ulanishda PRAGMA bilan yoqiladi."
-    },
-    {
-      "q": "Import kodi `except Exception: pass` bilan barcha xatolarni yutadi. Nima uchun bu yomon?",
-      "options": [
-        "OperationalError (masalan, jadval nomi xato) kabi dastur xatolari ham yashirinadi va import jim hech narsa yozmasligi mumkin",
-        "Exception sinfi sqlite3 xatolarini ushlamaydi",
-        "pass dan keyin Python tranzaksiyani avtomatik commit qiladi",
-        "Bu sintaksis xatosi"
+        "Ikkalasi tirik qoladi: har birining hisoblagichi kamida 1, ularni faqat cycle collector (`gc.collect()`) bo'shatadi",
+        "Ikkalasi darhol bo'shatiladi, chunki nomlar o'chirildi",
+        "Faqat `a` bo'shatiladi, `b` tirik qoladi",
+        "Interpreter RecursionError chiqaradi"
       ],
       "answer": 0,
-      "why": "IntegrityError - kutilgan ma'lumot xatosi, uni ushlash to'g'ri. OperationalError va ProgrammingError esa koddagi xato; ularni yutish muammoni yashiradi."
+      "why": "Reference counting tsiklni ko'rmaydi: har obyektni ikkinchisi ushlab turibdi. Tashqaridan yetib bo'lmaydigan tsiklni faqat gc modulidagi collector topadi."
     },
     {
-      "q": "`ids` ro'yxatidagi id'lar bo'yicha kitoblarni olish kerak. Qaysi kod xavfsiz va to'g'ri?",
+      "q": "Nega CPython'da `None` ning `sys.getrefcount` qiymati milliardlab chiqadi?",
       "options": [
-        "conn.execute(\"SELECT * FROM books WHERE id IN (?)\", (ids,))",
-        "conn.execute(f\"SELECT * FROM books WHERE id IN ({ids})\")",
-        "conn.execute(f\"SELECT * FROM books WHERE id IN ({', '.join('?' * len(ids))})\", ids)",
-        "conn.execute(\"SELECT * FROM books WHERE id IN :ids\", {\"ids\": ids})"
+        "Dastur ichida None ga haqiqatan shuncha havola bor",
+        "Bu xato, getrefcount None uchun ishlamaydi",
+        "None immortal obyekt (PEP 683, 3.12+): hisoblagichi maxsus katta qiymatda turadi va INCREF/DECREF uni o'zgartirmaydi",
+        "None har murojaatda qaytadan yaratiladi"
       ],
       "answer": 2,
-      "why": "Bitta ? bitta qiymatni bog'laydi. To'g'ri yo'l - kerakli sondagi ? ni yasash (SQL ga faqat ? belgilari qo'shiladi) va qiymatlarni parametr sifatida berish."
+      "why": "Immortal obyektlar hech qachon bo'shatilmaydi va hisoblagichi haqiqiy havolalar sonini bildirmaydi. Aniq son ham versiyaga bog'liq."
     },
     {
-      "q": "CLI dasturi `main(argv)` funksiyasi va alohida `add_note`, `list_notes` funksiyalariga ajratilgan, terminalda `main(sys.argv[1:])` chaqiriladi. Bu tuzilmaning asosiy foydasi nima?",
+      "q": "Oddiy CPython 3.14 (GIL bilan) da 4 ta thread 4 ta mustaqil tarmoq so'rovini bajaradi, har biri 0.5 s javob kutadi. Taxminan qancha vaqt ketadi?",
+      "options": ["2.0 s, chunki GIL hamma narsani ketma-ket qiladi", "0.5 s, chunki kutish paytida GIL bo'shatiladi va kutishlar ustma-ust tushadi", "0.125 s", "8.0 s, chunki GIL'ni uzatish qimmat"],
+      "answer": 1,
+      "why": "I/O-bound ishda thread kutish paytida Python bytecode bajarmaydi va GIL'ni qo'yib yuboradi. To'rtta 0.5 s lik kutish parallel o'tadi: max = 0.5 s."
+    },
+    {
+      "q": "CPU-bound hisob-kitobni 4 yadroda tezlashtirish kerak. Qaysi variant oddiy (GIL'li) CPython'da haqiqiy parallellik bermaydi?",
       "options": [
-        "argparse faqat shu tuzilma bilan ishlaydi",
-        "Dastur tezroq ishlaydi",
-        "sys.argv dagi parollar yashiriladi",
-        "main ga istalgan argumentlar ro'yxatini berish mumkin: dastur testda va buyruq qatori yo'q muhitda (brauzer) ham sinovdan o'tadi"
+        "`multiprocessing` bilan 4 ta jarayon",
+        "Hisobni GIL'ni bo'shatadigan C extension'ga topshirish",
+        "Free-threaded build (`python3.14t`) ga o'tish",
+        "`threading` bilan 4 ta thread"
       ],
       "answer": 3,
-      "why": "Argumentlar manbai (sys.argv) mantiqdan ajratilgan: testlar va brauzer main([...]) ni to'g'ridan-to'g'ri chaqiradi, funksiyalarni esa alohida tekshirish mumkin."
+      "why": "GIL bilan bir vaqtda faqat bitta thread bytecode bajaradi, shuning uchun CPU-bound thread'lar navbatma-navbat ishlaydi. Jarayonlar, C extension va free-threaded build bu cheklovni chetlab o'tadi."
+    },
+    {
+      "q": "Python 3.14 holatiga ko'ra free-threaded build haqida qaysi gap to'g'ri?",
+      "options": [
+        "U standart `python3` bo'ldi va GIL butunlay olib tashlandi",
+        "U hali ham faqat eksperimental, rasmiy qo'llab-quvvatlanmaydi",
+        "PEP 779 bo'yicha rasmiy qo'llab-quvvatlanadi, lekin ixtiyoriy; standart build hamon GIL bilan",
+        "U faqat 3.15 da paydo bo'ladi"
+      ],
+      "answer": 2,
+      "why": "3.13 da eksperimental edi (I bosqich), 3.14 da PEP 779 bilan rasmiy qo'llab-quvvatlanadigan, lekin ixtiyoriy (II bosqich). Standart qilish (III bosqich) haqida qaror hali yo'q."
     }
   ]
 }

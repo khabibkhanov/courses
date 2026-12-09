@@ -2,99 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "O'yinchoq protsessorda r0 = 4 bilan dastur ishga tushirildi: 3 ta LOAD, keyin sikl tanasi (ADD, SUB, JNZ) r0 nolga tushguncha, oxirida PRINT va HALT. Jami nechta buyruq bajariladi?",
-      "options": ["12", "17", "15", "20"],
+      "q": "WSGI ilova nima?",
+      "options": [
+        "HTTP so'rovlarni portda tinglaydigan server dasturi",
+        "environ dict'i va start_response funksiyasini qabul qilib, javob tanasini baytlar ketma-ketligi sifatida qaytaradigan callable",
+        "Flask shablonlarini HTML ga aylantiradigan modul",
+        "Brauzer va server orasidagi yangi tarmoq protokoli"
+      ],
       "answer": 1,
-      "why": "3 + 4 x 3 + 2 = 17. Sikl tanasi 4 marta aylanadi, har aylanishda 3 buyruq."
+      "why": "PEP 3333 ga ko'ra ilova - ikki argumentli callable. Server environ ni so'rovdan to'ldiradi, ilova start_response bilan status va headerlarni beradi va tanani qaytaradi."
     },
     {
-      "q": "C dagi `while` sikli mashina darajasida asosan nimaga aylanadi?",
+      "q": "Route `@app.route(\"/users/<int:user_id>\")`. `/users/-5` so'ralganda nima bo'ladi?",
       "options": [
-        "Protsessorning maxsus `while` buyrug'iga",
-        "Har aylanish uchun alohida funksiya chaqiruviga",
-        "Solishtirish va shartli sakrash buyruqlariga (masalan `cmp` va `jg`/`jmp`)",
-        "Faqat stack'ka push va pop buyruqlariga"
+        "View funksiya user_id = -5 bilan chaqiriladi",
+        "View funksiya user_id = \"-5\" satri bilan chaqiriladi",
+        "Converter mos kelmaydi, view chaqirilmaydi va boshqa route bo'lmasa 404 qaytadi",
+        "Flask 400 Bad Request qaytaradi"
       ],
       "answer": 2,
-      "why": "Protsessorda sikl tushunchasi yo'q: shart solishtirilib flag'lar o'rnatiladi va shartli sakrash program counter'ni orqaga yoki oldinga o'zgartiradi."
+      "why": "int converter standart holatda faqat musbat butun sonlarni qabul qiladi. Mos kelmagan yo'l uchun route tanlanmaydi, natijada 404."
     },
     {
-      "q": "Linux x86-64 da `long f(long a, long b, long c)` chaqirilganda `c` argumenti qayerda keladi?",
-      "options": ["`rdx` registrida", "`rcx` registrida", "Stack'da", "`rax` registrida"],
+      "q": "`@app.route(\"/projects/\")` e'lon qilingan. Foydalanuvchi `/projects` (slash'siz) ni ochadi. Natija?",
+      "options": [
+        "308 bilan /projects/ ga yo'naltiriladi",
+        "404 Not Found",
+        "Xuddi /projects/ kabi 200, yo'naltirishsiz",
+        "405 Method Not Allowed"
+      ],
       "answer": 0,
-      "why": "System V tartibi: rdi, rsi, rdx, rcx, r8, r9. Uchinchi argument rdx da; rax natija uchun."
+      "why": "Oxirida slash bilan e'lon qilingan route papkaga o'xshaydi: slash'siz so'rov kanonik manzilga yo'naltiriladi. Teskari holat (/about e'lon qilingan, /about/ so'ralgan) 404 beradi."
     },
     {
-      "q": "x86-64 ning `objdump` chiqishida uchta buyruq 4, 3 va 1 baytdan iborat, ARM64 da esa xuddi shu funksiya 3 ta buyruq. ARM64 kodi necha bayt va nega?",
+      "q": "Route faqat `methods=[\"GET\"]` bilan e'lon qilingan, forma esa `method=\"post\"` bilan yuboriladi. Brauzer qanday javob oladi?",
       "options": [
-        "8 bayt, chunki ikki ISA bir xil kodlashdan foydalanadi",
-        "12 bayt, chunki ARM64 da har buyruq qat'iy 4 bayt",
-        "6 bayt, chunki RISC buyruqlari qisqaroq",
-        "Aniqlab bo'lmaydi, chunki ARM64 buyruqlari 1-15 bayt"
-      ],
-      "answer": 1,
-      "why": "ARM64 (RISC) qat'iy 4 baytli buyruqlardan foydalanadi: 3 x 4 = 12 bayt. 1-15 baytli o'zgaruvchan uzunlik x86-64 ga xos."
-    },
-    {
-      "q": "`int area(void) { return square(12); }` (`square` - `static`, `x * x`) `-O2` da `movl $144, %eax` va `retq` ga aylandi. Bunga qaysi optimizatsiyalar birgalikda olib keldi?",
-      "options": [
-        "Loop unrolling va dead code elimination",
-        "Faqat register allocation",
-        "Inlining, keyin constant folding",
-        "Tail call va SIMD"
-      ],
-      "answer": 2,
-      "why": "Avval `square` tanasi `area` ichiga ko'chirildi (inlining), shundan keyin 12 * 12 kompilyatsiya vaqtida 144 ga hisoblandi (constant folding)."
-    },
-    {
-      "q": "Benchmark'da `long long s = sum_loop(n);` dan keyin `s` hech qayerda ishlatilmaydi va kod `-O2` bilan kompilyatsiya qilinadi. Eng ehtimolli natija qanday?",
-      "options": [
-        "O'lchangan vaqt -O0 dagidan biroz kam bo'ladi",
-        "Kompilyator xato beradi",
-        "Dastur UBSan xabari bilan to'xtaydi",
-        "Hisob dead code elimination bilan olib tashlanadi va deyarli nol vaqt o'lchanadi"
+        "200, lekin request.form bo'sh",
+        "400 Bad Request",
+        "404 Not Found",
+        "405 Method Not Allowed va Allow headerida ruxsat berilgan metodlar"
       ],
       "answer": 3,
-      "why": "Natijasi kuzatilmaydigan hisobni as-if qoidasi bo'yicha olib tashlash mumkin. Benchmark'da natija doim ishlatilishi kerak."
+      "why": "Yo'l mos keladi, metod esa ro'yxatda yo'q. Flask 405 qaytaradi va Allow headerida GET, HEAD, OPTIONS ni sanaydi."
     },
     {
-      "q": "`int bigger(int x) { return x + 1 > x; }` `-O2` da `movl $1, %eax` ga, `unsigned` versiyasi esa `x != UINT_MAX` tekshiruviga aylandi. Farqning sababi nima?",
+      "q": "`GET /search?page=abc` so'rovida `request.args.get(\"page\", 1, type=int)` nimani qaytaradi?",
       "options": [
-        "Protsessor signed qo'shishni boshqacha bajaradi va hech qachon aylanmaydi",
-        "Signed overflow UB, shuning uchun kompilyator u bo'lmaydi deb faraz qiladi; unsigned overflow esa modul 2^32 bo'yicha aniqlangan",
-        "Unsigned sonlar uchun optimizatsiya o'chirilgan",
-        "-O2 da int 64 bitga kengayadi"
+        "ValueError otiladi va 500 javob qaytadi",
+        "1 - aylantirib bo'lmagani uchun standart qiymat",
+        "\"abc\" satri",
+        "None"
       ],
       "answer": 1,
-      "why": "-O0 da ikkalasida bir xil `addl` ishlatiladi. Farq C qoidalarida: UB yo'q degan farazga faqat signed holatda huquq bor."
+      "why": "get ning type parametri qiymatni aylantirishga urinadi, ValueError bo'lsa standart qiymatni qaytaradi. Shuning uchun view'da qo'shimcha try/except kerak emas."
     },
     {
-      "q": "`-O0` dagi rekursiv `factorial` har chaqiruvda `pushq %rbp`, `movq %rsp, %rbp`, `subq $16, %rsp` qiladi. `subq` nima uchun kerak?",
+      "q": "View funksiya `return \"yaratildi\", 201, {\"Location\": \"/books/3\"}` qaytaradi. Javob qanday bo'ladi?",
       "options": [
-        "Lokal o'zgaruvchilar (n nusxasi, spill qilingan qiymat) uchun stack'da joy ajratish",
-        "n dan 16 ni ayirish",
-        "Qaytish manzilini o'chirish",
-        "Heap'dan 16 bayt so'rash"
+        "Status 200, tanada tuple'ning matn ko'rinishi",
+        "Status 302, /books/3 ga yo'naltirish",
+        "Status 201, tana \"yaratildi\", Location: /books/3 headeri bilan",
+        "TypeError, chunki view faqat satr qaytara oladi"
+      ],
+      "answer": 2,
+      "why": "Tuple (tana, status, headerlar) shaklida bo'lsa, Flask har elementni javobning mos qismiga qo'yadi. 201 yo'naltirish emas, Location bu yerda yangi resurs manzili."
+    },
+    {
+      "q": "Nima uchun `\"/books/\" + str(book_id)` o'rniga `url_for(\"book\", book_id=book_id)` yozish afzal?",
+      "options": [
+        "url_for route yo'li o'zgarsa ham to'g'ri URL beradi va maxsus belgilarni kodlaydi",
+        "url_for so'rovni tezroq bajaradi",
+        "url_for avtomatik 404 tekshiruvini qiladi",
+        "Qo'lda yozilgan URL Flask'da ishlamaydi"
       ],
       "answer": 0,
-      "why": "Stack pastga o'sadi, shuning uchun rsp dan ayirish frame ichida lokal kataklarga joy ochadi; oxirida `addq $16, %rsp` uni qaytaradi."
+      "why": "url_for endpoint nomi va argumentlardan url_map bo'yicha URL yasaydi. Yo'l bir joyda (route'da) o'zgartiriladi, hamma havolalar avtomatik yangilanadi."
     },
     {
-      "q": "Wasm stack mashinasida stack bo'sh, keyin `local.get 0` (qiymat 6), `local.get 1` (qiymat 7), `i32.mul`, `local.get 0`, `i32.add` bajarildi. Stack tepasida nima qoladi?",
-      "options": ["13", "42", "48", "49"],
-      "answer": 2,
-      "why": "6, 7 -> mul -> 42; keyin 6 qo'shiladi -> 42, 6 -> add -> 48."
-    },
-    {
-      "q": "Brauzerdagi `c run` blokida 20 million aylanishli sikl vaqtini o'lchadingiz va lokal `-O2` dan ancha sekin chiqdi. Eng to'g'ri izoh qaysi?",
+      "q": "Shablon `<p>{{ name }}</p>` render_template_string bilan chiziladi, name = \"<b>Ali</b>\". Javobda nima chiqadi?",
       "options": [
-        "WebAssembly har doim mashina kodidan 1000 baravar sekin",
-        "Brauzer muhiti ham -O2 ishlatadi, lekin clock() noto'g'ri",
-        "Brauzer muhiti -O0 va sanitizer'lar bilan kompilyatsiya qiladi, -O2 esa siklni butunlay formulaga almashtirishi mumkin",
-        "Brauzerda long long 32-bitli"
+        "<p><b>Ali</b></p> va Ali qalin ko'rinadi",
+        "<p>Ali</p> - teglar olib tashlanadi",
+        "Jinja xato beradi",
+        "<p>&lt;b&gt;Ali&lt;/b&gt;</p> va brauzer teglarni matn sifatida ko'rsatadi"
+      ],
+      "answer": 3,
+      "why": "render_template_string da autoescaping barcha satrlar uchun yoqilgan: < va > entity'ga almashtiriladi. Teglar o'chirilmaydi, balki xavfsiz matnga aylanadi."
+    },
+    {
+      "q": "Bola shablon `{% extends \"layout.html\" %}` bilan boshlanadi va `{% block main %}` dan tashqarida `<p>Izoh</p>` yozilgan. Bu paragraf natijada chiqadimi?",
+      "options": [
+        "Ha, sahifa boshida",
+        "Yo'q: bola shablonda faqat bloklar ichidagi matn ishlatiladi, tuzilmani ota shablon belgilaydi",
+        "Ha, sahifa oxirida",
+        "Jinja sintaksis xatosi beradi"
+      ],
+      "answer": 1,
+      "why": "extends bo'lgan shablonda ota shablon chiziladi va bola faqat bloklarni almashtiradi. Bloklardan tashqaridagi matn tashlab yuboriladi."
+    },
+    {
+      "q": "Jamoa a'zosi production serverni `flask run --debug` bilan ishga tushirmoqchi: \"Xatolarni brauzerda ko'rish qulay\". Asosiy e'tiroz qaysi?",
+      "options": [
+        "Debug rejimida sahifalar sekinroq chiziladi",
+        "Debug rejimida Jinja autoescaping o'chadi",
+        "Interaktiv debugger brauzerdan ixtiyoriy Python kodini bajarishga imkon beradi, bu serverni to'liq egallash xavfi",
+        "Debug rejimida 404 sahifalari ishlamaydi"
       ],
       "answer": 2,
-      "why": "Brauzerda optimizatsiya o'chirilgan va xotira/UB tekshiruvlari qo'shilgan; lokal -O2 esa sum_loop ni yopiq formulaga aylantiradi."
+      "why": "Flask hujjati ogohlantiradi: debugger PIN bilan himoyalangan bo'lsa ham, ixtiyoriy kod bajarish imkoniyati jiddiy xavf. Development server va debugger productionda ishlatilmaydi."
     }
   ]
 }

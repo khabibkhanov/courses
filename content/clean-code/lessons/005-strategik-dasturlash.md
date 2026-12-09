@@ -311,7 +311,7 @@ Bu yerda nozik nuqta: ikki interfeys qo'shish - bu bashorat. Agar hududga bog'li
 
 ## Stack'da: NestJS, React, jamoa
 
-- **NestJS'da strategik qadamlar arzon.** Provider'lar va DI interfeys ajratishni deyarli bepul qiladi. `SpeedPolicy` ni injection token bilan ro'yxatdan o'tkazish ikki qator, lekin bu testlarda va keyingi o'zgarishlarda o'zini qoplaydi (57-dars).
+- **NestJS'da strategik qadamlar arzon.** Provider'lar va DI interfeys ajratishni deyarli bepul qiladi. `SpeedPolicy` ni injection token bilan ro'yxatdan o'tkazish ikki qator, lekin bu testlarda va keyingi o'zgarishlarda o'zini qoplaydi (56-dars).
 - **React'da taktik naqshlar.** Har bir yangi talab uchun komponentga yangi boolean prop (`showBadge`, `isCompact`, `hideFooter`) qo'shish - klassik taktik yo'l. Strategik muqobil - kompozitsiya: `children` yoki slot prop'lar orqali o'zgaruvchan qismni chaqiruvchiga berish.
 - **Code review'da.** "Bu ishlaydimi?" savolidan tashqari "keyingi o'xshash o'zgarish qayerga tushadi?" deb so'rash taktik qarorlarni ko'rinadigan qiladi. Google'ning code review qo'llanmasi ham reviewer'dan kod sog'lig'ini vaqt o'tishi bilan yaxshilab borishni kutadi (96-dars).
 - **Sprint baholash.** Strategik investitsiyani alohida "refaktoring" vazifasi sifatida emas, har bir vazifa bahosining ichida hisoblang. Alohida vazifa birinchi bo'lib qisqartiriladi.

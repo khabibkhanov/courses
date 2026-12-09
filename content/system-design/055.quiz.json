@@ -2,114 +2,99 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Service mesh control plane (masalan istiod) butunlay o'chib qoldi. Ishlab turgan servislar orasidagi trafikka nima bo'ladi?",
+      "q": "Modular monolitni oddiy monolitdan nima ajratadi?",
       "options": [
-        "Barcha servislararo trafik darhol to'xtaydi",
-        "Proxy'lar oxirgi olingan konfiguratsiya bilan trafikni o'tkazishda davom etadi; yangi o'zgarishlar tarqalmaydi va sertifikatlar vaqt o'tib muddati tugaydi",
-        "Trafik proxy'larni chetlab o'tadi va shifrlanmagan holda ketadi",
-        "Faqat gRPC trafik to'xtaydi"
+        "Modular monolit bir nechta process sifatida deploy qilinadi",
+        "Bitta deploy birligi, lekin domenlar orasidagi chegaralar (public API, ma'lumot egaligi) qat'iy majburlangan",
+        "Har bir modul alohida bazaga ega bo'lishi shart",
+        "Modular monolit faqat NestJS da bo'ladi"
       ],
       "answer": 1,
-      "why": "Data plane va control plane ajratilgan. Data plane mustaqil ishlaydi, lekin yangi pod, qoida va sertifikat yangilanishlari to'xtaydi."
+      "why": "Deploy birligi bir xil (1 ta). Farq - modullar faqat ochiq interfeys orqali gaplashadi va boshqa modul jadvaliga to'g'ridan-to'g'ri yozmaydi."
     },
     {
-      "q": "Ilova `http://billing/api` ga so'rov yuboradi va kodida proxy haqida hech narsa yo'q. Klassik sidecar rejimida so'rov qanday qilib proxy'ga tushadi?",
-      "options": [
-        "Ilova HTTP_PROXY o'zgaruvchisini o'qiydi",
-        "Pod tarmoq namespace'ida o'rnatilgan iptables qoidalari chiquvchi va kiruvchi TCP trafikni proxy portlariga yo'naltiradi",
-        "DNS billing nomini proxy IP'siga resolve qiladi",
-        "Kubernetes API so'rovni ushlab qoladi"
-      ],
+      "q": "Foydalanuvchi so'rovi 6 ta servisdan parallel javob kutadi, har birining p99 qiymati 50 ms. So'rovlarning taxminan qancha qismi kamida bitta servisning sekin dumiga tushadi?",
+      "options": ["1%", "Taxminan 6%", "50%", "0.01%"],
       "answer": 1,
-      "why": "Init konteyner yoki CNI plagini iptables redirect qoidalarini o'rnatadi, proxy'ning o'z trafigi esa tsikl bo'lmasligi uchun istisno qilinadi."
+      "why": "1 - 0.99^6 ≈ 0.059. Har servis 1% sekin bo'lsa ham, ko'p servisga bog'liq so'rov tail latency'ni ko'proq his qiladi."
     },
     {
-      "q": "Ichki trafik 6 000 so'rov/s, sidecar rejimi. Istio raqamlari bo'yicha har proxy 1 000 so'rov/s ga ~0.2 vCPU sarflaydi. Proksilash uchun taxminan qancha vCPU kerak?",
-      "options": [
-        "~1.2 vCPU",
-        "~2.4 vCPU",
-        "~0.2 vCPU",
-        "~12 vCPU"
-      ],
-      "answer": 1,
-      "why": "Har so'rov ikki proxy'dan o'tadi: 6 000 x 2 = 12 000 proxy-so'rov/s; 12 x 0.2 = 2.4 vCPU."
+      "q": "Ketma-ket bog'langan 5 ta servisning har biri 99.9% mavjud. Zanjirning umumiy mavjudligi taxminan qancha?",
+      "options": ["99.9%", "99.95%", "99.5%", "95%"],
+      "answer": 2,
+      "why": "0.999^5 ≈ 0.995. Har bir qo'shimcha sinxron bog'liqlik mavjudlikni kamaytiradi."
     },
     {
-      "q": "Zanjir A -> B -> C -> D. A, B va C qatlamlarining har biri chaqiruvni muvaffaqiyatsizlikda jami 3 ta urinishgacha qaytaradi (1 asl + 2 retry). D butunlay ishlamay qolsa, bitta foydalanuvchi so'rovi D ga nechta urinish hosil qiladi?",
+      "q": "Qaysi holat distributed monolith belgisi?",
       "options": [
-        "3",
-        "9",
-        "27",
-        "81"
+        "Servislar Kafka orqali event almashadi",
+        "Har bir servis o'z bazasiga ega va mustaqil deploy qilinadi",
+        "Uchta servis bitta PostgreSQL sxemasiga to'g'ridan-to'g'ri yozadi va har release'da birga deploy qilinadi",
+        "Bitta NestJS kod bazasidan api va worker rollari alohida ishga tushiriladi"
       ],
       "answer": 2,
-      "why": "Har qatlam urinishlarni ko'paytiradi: 3 x 3 x 3 = 27. Agar ilova va sidecar ikkalasi ham retry qilsa, son yanada oshadi. Retry faqat bitta qatlamda va retry budget bilan bo'lishi kerak."
+      "why": "Umumiy sxema va birga deploy - mustaqillik yo'q, lekin tarmoq narxi bor. Bu ikkala dunyoning yomon tomoni."
     },
     {
-      "q": "Mesh qo'yildi, lekin Jaeger'da so'rov span'lari bir-biriga bog'lanmagan holda ko'rinadi. Eng ehtimoliy sabab?",
+      "q": "5 kishilik jamoa yangi mahsulot boshlamoqda, domen hali aniq emas. Eng asosli boshlang'ich tanlov qaysi?",
       "options": [
-        "Mesh tracing'ni qo'llab-quvvatlamaydi",
-        "Ilova kiruvchi so'rovdagi trace header'larini chiquvchi so'rovlarga uzatmayapti",
-        "mTLS trace header'larni o'chirib yuboradi",
-        "Sidecar'lar soni yetarli emas"
+        "Har bir obyekt uchun alohida microservice",
+        "Majburlangan chegaralarga ega modular monolit",
+        "Serverless funksiyalar to'plami, har endpoint alohida",
+        "Chegarasiz klassik monolit, keyin hammasini qayta yozish"
       ],
       "answer": 1,
-      "why": "Proxy ilova ichidagi kiruvchi va chiquvchi so'rov bog'liqligini ko'rmaydi. Header propagation ilova (yoki OpenTelemetry kutubxonasi) vazifasi."
+      "why": "Chegaralar noaniq bo'lganda ularni monolit ichida ko'chirish arzon refaktor. Microservice premium kichik jamoada o'zini oqlamaydi, chegarasiz monolit esa keyin ajratishni qiyinlashtiradi."
     },
     {
-      "q": "Kubernetes native sidecar (initContainers ichida restartPolicy: Always) qaysi muammoni hal qiladi?",
+      "q": "Amazon Prime Video monitoring servisi misolining to'g'ri saboqi qaysi?",
       "options": [
-        "Sidecar'ning CPU sarfini kamaytiradi",
-        "Sidecar asosiy konteynerdan oldin ishga tushadi va undan keyin to'xtaydi, Job tugashini to'smaydi",
-        "Sidecar'ni boshqa node'ga ko'chiradi",
-        "mTLS'ni avtomatik yoqadi"
+        "Microservice'lar har doim monolitdan qimmat",
+        "AWS Step Functions'dan foydalanmaslik kerak",
+        "Juda katta hajmli ma'lumot oqimini komponentlar orasida tarmoq va S3 orqali uzatish qimmat, chegarani zich oqim o'rtasidan o'tkazmaslik kerak",
+        "Prime Video butun arxitekturasini monolitga o'tkazdi"
       ],
-      "answer": 1,
-      "why": "Avval ilova proxy tayyor bo'lmasdan ishga tushishi, o'chishda proxy ilovadan oldin o'lishi va Job'lar tugamasligi muammolari bor edi."
+      "answer": 2,
+      "why": "Kadrlarni S3 orqali uzatish va har soniyadagi ko'p state transition narxni oshirgan. Prime Video'ning qolgan qismi microservice'larda qolgan."
     },
     {
-      "q": "Istio ambient rejimida ztunnel nima qiladi?",
+      "q": "Qaysi biri servisni ajratish uchun eng kuchli signal?",
       "options": [
-        "Har pod ichida L7 routing qiladi",
-        "Har node'da bitta proxy sifatida L3/L4 vazifalarni (mTLS, autentifikatsiya, L4 avtorizatsiya, telemetriya) bajaradi, HTTP'ni parse qilmaydi",
-        "Control plane o'rnini bosadi",
-        "Faqat ingress trafikni boshqaradi"
+        "Kod bazasi 200 ming qatordan oshdi",
+        "Video transcoding GPU talab qiladi va CRUD API'dan butunlay boshqacha masshtablanadi",
+        "Yangi texnologiyani sinab ko'rish istagi",
+        "Kelajakda yuklama oshishi mumkin"
       ],
       "answer": 1,
-      "why": "L7 imkoniyatlar kerak bo'lganda alohida waypoint proxy qo'shiladi. Shu tufayli ilova pod'larida sidecar kerak emas."
+      "why": "Keskin farqli resurs profili mustaqil masshtablashni talab qiladi. Kod hajmi esa modullashtirish signali, servis signali emas."
     },
     {
-      "q": "Mesh proxy POST /charge route'ida 503 xatodan keyin avtomatik retry qilish uchun sozlangan. Xavf nima?",
+      "q": "Og'ir hisobot generatsiyasi API latency'ni buzmoqda. Microservice'siz eng arzon birinchi qadam qaysi?",
       "options": [
-        "Xavf yo'q, proxy idempotentlikni o'zi tekshiradi",
-        "Birinchi so'rov aslida bajarilgan bo'lishi mumkin, retry dublikat to'lov hosil qiladi; proxy biznes semantikani bilmaydi",
-        "503 xatoda retry hech qachon ishlamaydi",
-        "Faqat latency oshadi"
+        "Hisobotni darhol alohida servisga ajratib, alohida bazaga ko'chirish",
+        "Bir xil kod bazasidan alohida worker roli sifatida ishga tushirish va read replica'dan o'qish",
+        "API serverlarining CPU'sini ikki baravar oshirish va hech narsani o'zgartirmaslik",
+        "Hisobotlarni o'chirib qo'yish"
       ],
       "answer": 1,
-      "why": "Proxy faqat protokol darajasini ko'radi. Non-idempotent operatsiyalar uchun retry faqat idempotency key bilan va ilova darajasida xavfsiz."
+      "why": "Alohida process resurs izolyatsiyasini beradi, read replica esa asosiy bazani yuklamadan himoya qiladi. Bu mustaqil masshtablash ehtiyojining katta qismini premiumsiz yechadi."
     },
     {
-      "q": "3 ta Node.js servis, bitta jamoa, aloqaning asosiy qismi Kafka orqali, compliance talabi yo'q. Mesh bo'yicha eng asosli qaror?",
+      "q": "Strangler fig usulida eng ko'p unutiladigan, lekin muhim qadam qaysi?",
       "options": [
-        "Darhol sidecar mesh joriy qilish",
-        "Mesh'siz: umumiy HTTP klient kutubxonasi (timeout, retry, trace) va OpenTelemetry yetarli",
-        "Har servisga ikkita sidecar qo'yish",
-        "Kafka'ni mesh bilan almashtirish"
+        "Proxy qatlam qo'yish",
+        "Yangi servisni yozish",
+        "Trafik to'liq ko'chgach, monolitdagi eski implementatsiyani o'chirish",
+        "Monitoring qo'shish"
       ],
-      "answer": 1,
-      "why": "Mesh'ning operatsion narxi bu holatda foydasidan oshadi. Signal (mTLS talabi, ko'p til, ko'p gRPC, ko'p jamoa) paydo bo'lganda qayta ko'rish mumkin."
+      "answer": 2,
+      "why": "Eski kod o'chirilmasa ikki implementatsiya yillab yashaydi va ikkalasi ham qo'llab-quvvatlanadi, ko'chirish tugamaydi."
     },
     {
-      "q": "100 000 ta GPS treker uzoq yashovchi TCP ulanish bilan ingest pod'lariga ulangan. Ingest pod'lariga sidecar qo'yishning asosiy xavfi?",
-      "options": [
-        "Trekerlar mTLS'ni avtomatik qo'llab-quvvatlaydi, xavf yo'q",
-        "Har ulanish proxy orqali o'tib qo'shimcha xotira va CPU sarflaydi, proxy restart yoki yangilanishida barcha treker ulanishlari uziladi",
-        "Kafka ishlamay qoladi",
-        "DNS ishlamay qoladi"
-      ],
+      "q": "12 ta servis, har biri HA uchun 2 replika va har replikaga 0.25 vCPU rezerv. Trafik bo'lmasa ham faqat rezerv uchun qancha vCPU kerak?",
+      "options": ["3 vCPU", "6 vCPU", "12 vCPU", "24 vCPU"],
       "answer": 1,
-      "why": "Mesh ichki servislararo trafik uchun. Uzoq yashovchi tashqi IoT ulanishlarini proxy orqali o'tkazish resurs va ishonchlilik xavfini oshiradi."
+      "why": "12 x 2 x 0.25 = 6 vCPU. Bu microservice premiumning o'zgarmas infratuzilma qismi."
     }
   ]
 }

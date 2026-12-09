@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { MessageSquarePlus, X } from "lucide-react";
 import { CONTEXT_LEN, FEEDBACK_COMMENT_MAX, FEEDBACK_KINDS, QUOTE_MAX, normalize, type FeedbackKind } from "@/lib/feedback";
 import { deviceId, postJson } from "@/lib/device";
+import { currentNumbering } from "@/lib/renumber";
 
 type Picked = { quote: string; prefix: string; suffix: string; section: string; x: number; y: number };
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
@@ -92,6 +93,7 @@ export function TextFeedback({ course, n, lessonHash, children }: Props) {
     const res = await postJson("/api/feedback", {
       course,
       lesson: n,
+      numbering: currentNumbering(course),
       deviceId: deviceId(),
       kind,
       quote: picked.quote,

@@ -2,99 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Klient serverga \"balansdan 100 so'm yech\" so'rovini yubordi va timeout oldi. Qaysi xulosa to'g'ri?",
+      "q": "Ring da 20 ta tugun, vnode lar bilan tekis taqsimlangan. 21-tugun qo'shildi. Kalitlarning taxminan qancha qismi ko'chadi?",
       "options": [
-        "Operatsiya bajarilmagan, xavfsiz qayta yuborish mumkin",
-        "Operatsiya bajarilgan bo'lishi ham, bajarilmagan bo'lishi ham mumkin - klient buni ajrata olmaydi",
-        "Server qulab tushgan, failover kerak",
-        "TCP paketni qayta yuborgani uchun operatsiya aniq bir marta bajarilgan"
+        "Taxminan 50%",
+        "Taxminan 5%",
+        "Taxminan 95%",
+        "0%"
       ],
       "answer": 1,
-      "why": "Javob yo'qolishi va so'rov yo'qolishi klient uchun bir xil ko'rinadi. Shuning uchun retry faqat idempotent operatsiya bilan xavfsiz."
+      "why": "O'rtacha K/N: yangi tugun o'z ulushini, ya'ni 1/21, taxminan 4.8% ni oladi. Faqat shu kalitlar ko'chadi."
     },
     {
-      "q": "Downstream servis latency'si: p50 = 10 ms, p99 = 60 ms, p99.9 = 180 ms. Siz 0.1% gacha noto'g'ri timeout'ga rozisiz. AWS tavsiyasiga ko'ra timeout taxminan qancha bo'ladi?",
-      "options": ["10 ms", "60 ms", "180 ms atrofida (kichik zaxira bilan)", "30 soniya"],
-      "answer": 2,
-      "why": "Qabul qilinadigan noto'g'ri timeout ulushi 0.1% bo'lsa, unga mos percentile p99.9 olinadi."
-    },
-    {
-      "q": "5 qavatli chaqiruv stekida har bir qavat so'rovni 3 marta urinadi. Eng pastdagi baza to'liq ishlamay qolsa, unga keladigan yuklama necha baravar oshadi?",
-      "options": ["15 baravar", "125 baravar", "243 baravar", "3 baravar"],
-      "answer": 2,
-      "why": "Har qavat urinishlarni 3 ga ko'paytiradi: 3^5 = 243. Shuning uchun retry bitta qavatda qilinadi."
-    },
-    {
-      "q": "Raft safety'si qaysi model ostida ham saqlanadi, liveness esa qaysi taxminni talab qiladi?",
+      "q": "Ring da har bir tugun bitta token oladi. Tugun B o'ldi. Uning yuklamasi qayerga ketadi?",
       "options": [
-        "Safety faqat synchronous modelda, liveness asynchronous'da",
-        "Safety asynchronous modelda ham saqlanadi, liveness esa partial synchrony (tarmoq oxir-oqibat barqarorlashishi) ni talab qiladi",
-        "Ikkalasi ham faqat synchronous modelda",
-        "Ikkalasi ham Byzantine modelda"
+        "To'liq soat strelkasi bo'yicha keyingi bitta tugunga, u taxminan ikki baravar yuklanadi",
+        "Barcha tugunlarga teng taqsimlanadi",
+        "Yo'qoladi",
+        "Eng kam yuklangan tugunga"
+      ],
+      "answer": 0,
+      "why": "Vnode siz o'lgan tugunning butun yoyi bitta qo'shniga o'tadi. Vnode lar bu yuklamani ko'p tugunlarga tarqatadi."
+    },
+    {
+      "q": "Tugun boshiga vnode sonini 1 dan 100 ga oshirish asosan nima beradi?",
+      "options": [
+        "Qidiruvni O(1) qiladi",
+        "Hot key muammosini hal qiladi",
+        "Replication factor ni oshiradi",
+        "Tugunlar orasidagi yuklama notekisligini keskin kamaytiradi (nisbiy chetlanish taxminan 1/sqrt(V) ga proporsional)"
+      ],
+      "answer": 3,
+      "why": "Ko'p kichik yoylar yig'indisi o'rtachaga yaqinlashadi. Lekin bitta issiq kalit baribir bitta tugunda qoladi."
+    },
+    {
+      "q": "Cassandra hujjatiga ko'ra tugun boshiga juda ko'p token ishlatishning kamchiligi qaysi?",
+      "options": [
+        "Yozish sekinlashadi",
+        "Ma'lumot siqilmaydi",
+        "Har bir token yangi qo'shni qo'shadi, ikki tugun bir vaqtda o'lganda ko'proq diapazon barcha replikalarini yo'qotishi mumkin va repair sekinlashadi",
+        "Token lar xotiraga sig'maydi"
+      ],
+      "answer": 2,
+      "why": "Ko'p token - ko'p qo'shni juftliklar. Bu mavjudlik ehtimolini pasaytiradi va butun klaster bo'yicha jarayonlarni sekinlashtiradi."
+    },
+    {
+      "q": "Rendezvous (HRW) hashing ning asosiy kamchiligi qaysi?",
+      "options": [
+        "Tugun o'lganda hamma kalit ko'chadi",
+        "Har bir qidiruv barcha N tugun uchun hash hisoblaydi, ya'ni O(N)",
+        "Ring va vnode talab qiladi",
+        "Faqat ketma-ket raqamlangan bucket lar bilan ishlaydi"
       ],
       "answer": 1,
-      "why": "Consensus algoritmlari xabar kechikishidan qat'i nazar noto'g'ri qaror qabul qilmaydi, lekin progress uchun vaqt chegaralari vaqtincha bajarilishi kerak."
+      "why": "HRW har bir tugun bilan score hisoblab eng kattasini oladi. O'nlab tugunda muammo emas, minglab tugunda sezilarli."
     },
     {
-      "q": "Phi accrual detector'da φ = 3 nimani anglatadi?",
+      "q": "Jump consistent hash qaysi holatda noqulay?",
       "options": [
-        "Tugun 3 soniyadan beri javob bermayapti",
-        "Tugunni hozir o'lik deb e'lon qilsak, xato bo'lish ehtimoli taxminan 0.1%",
-        "3 ta heartbeat yo'qolgan",
-        "Tugun 3 marta qayta ishga tushgan"
+        "Ixtiyoriy nomli tugunni o'rtadan olib tashlash kerak bo'lganda",
+        "Shard lar 0 dan N-1 gacha raqamlangan va faqat oxiridan qo'shiladi",
+        "Xotira cheklangan bo'lganda",
+        "Juda ko'p kalit bo'lganda"
       ],
-      "answer": 1,
-      "why": "φ = -log10(P), demak φ = 3 da P = 10^-3, ya'ni heartbeat hali kelishi ehtimoli 0.1%."
+      "answer": 0,
+      "why": "Algoritm bucket lar ketma-ket raqamlanishini talab qiladi. Shuning uchun odatda kalit -> shard raqami uchun ishlatiladi, shard -> tugun esa alohida xarita."
     },
     {
-      "q": "Load balancer health check'i 200 qaytaradi, lekin foydalanuvchilarning 30% so'rovlari shu instance'da timeout bo'lyapti. Bu qanday hodisa?",
+      "q": "Video cache da consistent hashing ishlatiladi, lekin mashhur bitta video bitta serverni to'ldiryapti. Qaysi yondashuv to'g'ridan-to'g'ri yordam beradi?",
       "options": [
-        "Network partition",
-        "Byzantine failure",
-        "Gray failure - detector va klient ko'rinishi farq qiladi",
-        "Crash-stop"
+        "Vnode sonini oshirish",
+        "mod N ga o'tish",
+        "Replication factor ni kamaytirish",
+        "Consistent hashing with bounded loads: server sig'imi o'rtacha x (1 + epsilon) dan oshsa, so'rov ring bo'yicha keyingi serverga"
       ],
-      "answer": 2,
-      "why": "Gray failure differential observability: failure detector sog'lom deb ko'radi, klientlar esa nosozlikni his qiladi."
+      "answer": 3,
+      "why": "Bounded loads yuklamani cheklaydi, kalit taqsimotini emas. Vimeo HAProxy da shu algoritm bilan cache o'tkazuvchanligini deyarli 8 baravar kamaytirgan."
     },
     {
-      "q": "Tugun lease'ni tekshirdi (\"lease amal qiladi\"), keyin 20 soniyalik GC pause bo'ldi, keyin yozuv qildi. Asosiy muammo nima?",
+      "q": "Cache klasteri: 50 000 o'qish/s, hit 99%, baza 2 000/s ko'taradi. Ring + vnode bilan 11-tugun qo'shilib, taxminan 9% kalit ko'chdi. Baza nimani ko'radi?",
       "options": [
-        "GC pause faqat Java'da bo'ladi, boshqa tillarda muammo yo'q",
-        "Tekshiruv va yozuv orasida lease tugagan va boshqa tugun egalik qilgan bo'lishi mumkin - tugun o'zining eskirganini bilmaydi",
-        "Lease mexanizmi umuman ishlamaydi",
-        "Disk yozuvi sekin bo'lgan"
-      ],
-      "answer": 1,
-      "why": "Process pause tugunning o'zi haqidagi bilimini eskirtiradi. Yechim saqlash tomonida tekshiriladigan fencing token (38-dars)."
-    },
-    {
-      "q": "Data-markaz ichida network partition haqida qaysi gap real ma'lumotlarga mos?",
-      "options": [
-        "Zamonaviy data-markazlarda partition deyarli bo'lmaydi",
-        "Redundant tarmoq yo'llari barcha nosozliklarni bartaraf qiladi",
-        "Partition va link nosozliklari muntazam bo'ladi; Microsoft tadqiqotida redundancy median trafikni faqat 43% ga yaxshilagan",
-        "Partition faqat regionlararo aloqada bo'ladi"
+        "Hech qanday o'zgarish",
+        "Taxminan 45 000/s",
+        "Taxminan 500/s dan taxminan 5 000/s gacha, sig'imdan oshadi, shuning uchun yangi tugunni bosqichma-bosqich qo'shish yoki isitish kerak",
+        "Taxminan 1 000/s"
       ],
       "answer": 2,
-      "why": "Gill va boshq. (SIGCOMM 2011) kuniga o'nlab link nosozligini va redundancy'ning cheklangan samarasini ko'rsatgan."
+      "why": "Hit ratio taxminan 90% ga tushadi: 50 000 x 0.1 = 5 000/s. Consistent hashing ko'chishni kamaytiradi, lekin nolga emas."
     },
     {
-      "q": "Byzantine nosozliklarga chidamli bo'lish uchun f ta nosoz tugunga nechta tugun kerak, crash nosozligi uchun-chi?",
+      "q": "Dynamo nega oxir-oqibat tasodifiy tokenlar o'rniga hash maydonini Q ta teng partition ga bo'lib, tugunlarga Q/S tadan berish strategiyasini tanlagan?",
       "options": [
-        "Ikkalasiga ham f + 1",
-        "Byzantine uchun 3f + 1, crash uchun 2f + 1",
-        "Byzantine uchun 2f + 1, crash uchun 3f + 1",
-        "Ikkalasiga ham 2f"
+        "U tezroq hash hisoblaydi",
+        "Eng yaxshi yuklama taqsimoti, ancha kichik a'zolik metama'lumoti, partition lar butunligicha ko'chadi va arxivlash oddiy",
+        "U consistent hashing ni talab qilmaydi",
+        "U replikatsiyani o'chiradi"
       ],
       "answer": 1,
-      "why": "Yolg'on gapiradigan tugunlarni ustun qilish uchun ko'proq halol tugun kerak; crash'da esa oddiy majority yetarli."
+      "why": "Tasodifiy tokenlar bilan bootstrapping yuqori mavsumda deyarli bir kun olgan. Fixed partition lar bu muammolarni hal qilgan."
     },
     {
-      "q": "500 RPS keladigan servisda downstream to'liq osilib qoldi. Timeout 2 s bo'lsa, Little qonuniga ko'ra bir vaqtda nechta so'rov ochiq turadi?",
-      "options": ["250", "500", "1 000", "2 000"],
-      "answer": 2,
-      "why": "L = λ × W = 500 × 2 = 1 000. Uzun timeout connection pool va thread'larni tez to'ldiradi."
+      "q": "Ikki API server ring ning turli versiyasini ko'rmoqda (biri yangi tugunni biladi, ikkinchisi yo'q). Qanday xavf?",
+      "options": [
+        "Bir kalit ikki turli tugunga yozilishi va o'qilishi mumkin, eskirgan yoki yo'qolgan ma'lumot paydo bo'ladi",
+        "Hech qanday, consistent hashing buni avtomatik hal qiladi",
+        "Faqat latency oshadi",
+        "Ring o'zini qayta quradi"
+      ],
+      "answer": 0,
+      "why": "Kalit -> tugun moslashuvi ring ga bog'liq. A'zolik ro'yxati barcha mijozlarga izchil tarqatilishi kerak."
     }
   ]
 }

@@ -2,104 +2,84 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Yakuniy loyiha uchun qaysi mavzu eng kam mos?",
+      "q": "Oyiga 1 milliard sahifa yuklanishi kerak. O'rtacha talab qilinadigan tezlik taxminan qancha?",
+      "options": ["38 sahifa/s", "385 sahifa/s", "3 850 sahifa/s", "11 600 sahifa/s"],
+      "answer": 1,
+      "why": "10^9 / (30 x 86 400) ≈ 10^9 / 2.6 x 10^6 ≈ 385 sahifa/s."
+    },
+    {
+      "q": "800 sahifa/s, bitta yuklash o'rtacha 1 soniya. Little qonuni bo'yicha nechta bir vaqtdagi ulanish kerak?",
+      "options": ["8", "80", "800", "8 000"],
+      "answer": 2,
+      "why": "L = λ x W = 800 x 1 = 800."
+    },
+    {
+      "q": "Politeness qoidasi: bitta host ga har 2 soniyada bitta so'rov. 800 sahifa/s uchun bir vaqtda kamida nechta turli host faol bo'lishi kerak?",
+      "options": ["8", "400", "1 600", "Hostlar soni ahamiyatsiz"],
+      "answer": 2,
+      "why": "Har host 0.5 sahifa/s beradi, 800 / 0.5 = 1 600 host."
+    },
+    {
+      "q": "URL frontier dagi back queue larning asosiy vazifasi nima?",
       "options": [
-        "Telemetriya ingest ini 10x ga qayta loyihalash",
-        "Foydalanuvchi profilini tahrirlash CRUD sahifasi",
-        "Multi-region kengayish va data residency",
-        "Ombor qoldig'i va qurilma tayinlash invariantlari bilan ichki ERP moduli"
+        "URL larni prioritet bo'yicha saralash",
+        "Har biri bitta host URL larini saqlab, heap orqali host ga murojaatlar orasidagi pauzani ta'minlash",
+        "Ko'rilgan URL larni dedup qilish",
+        "DNS natijalarini keshlash"
       ],
       "answer": 1,
-      "why": "Yakuniy loyihada kamida ikkita jiddiy chuqur tahlil mavzusi bo'lishi kerak; oddiy CRUD da ular yo'q."
+      "why": "Front queue lar prioritet, back queue lar politeness uchun."
     },
     {
-      "q": "Design doc da 'Ombor qoldig'i manfiy bo'lmasin' invarianti Redis keshidagi qiymatni tekshirish orqali ta'minlangan. Rubrika bo'yicha bu nima?",
+      "q": "robots.txt so'rovi 503 qaytardi. RFC 9309 ga ko'ra crawler nima qilishi kerak?",
       "options": [
-        "Yaxshi optimallashtirish",
-        "Qizil bayroq: kuchli invariant eventual komponentga tayanadi",
-        "Kichik kamchilik, 1 ball kamayadi",
-        "Muammo emas, agar TTL qisqa bo'lsa"
+        "Hamma narsaga ruxsat bor deb hisoblash",
+        "To'liq taqiq deb hisoblash",
+        "Faqat bosh sahifani yuklash",
+        "robots.txt ni e'tiborsiz qoldirish"
       ],
       "answer": 1,
-      "why": "Invariantlar baza darajasida atomik yozuv yoki tranzaksiya bilan ushlanishi kerak."
+      "why": "5xx yoki tarmoq xatosida fayl yetib bo'lmaydigan hisoblanadi va crawler complete disallow ni qabul qilishi kerak."
     },
     {
-      "q": "Hisob-kitob bo'limida faqat o'rtacha QPS bor. Bu qanday baholanadi?",
+      "q": "10 milliard URL uchun 1% false positive li Bloom filter taxminan qancha xotira oladi?",
+      "options": ["1.2 GB", "12 GB", "80 GB", "800 GB"],
+      "answer": 1,
+      "why": "1% FP uchun ~9.6 bit/element; 10^10 x 9.6 bit ≈ 12 GB."
+    },
+    {
+      "q": "Ikki sahifa faqat reklama bloki va sana bilan farq qiladi. Qaysi usul ularni takror deb topadi?",
+      "options": ["SHA-256 checksum", "URL normalizatsiya", "Simhash va kichik Hamming masofasi", "Bloom filter"],
+      "answer": 2,
+      "why": "Checksum bir bayt farqda ham boshqa; simhash o'xshash sahifalarga bir necha bitda farqlanadigan fingerprint beradi."
+    },
+    {
+      "q": "Taqsimlangan frontier ni qanday shardlash politeness ni eng oddiy qiladi?",
       "options": [
-        "Yetarli",
-        "Qizil bayroq: cho'qqi yuklama yo'q",
-        "Faqat narx yo'qligi muammo",
-        "Faqat interview da muhim"
+        "URL hash i bo'yicha",
+        "Host bo'yicha - har host faqat bitta frontier tugunida",
+        "Tasodifiy",
+        "Prioritet bo'yicha"
       ],
       "answer": 1,
-      "why": "Tizimlar cho'qqida va ekstremal stsenariylarda sinadi; o'rtacha dizaynni belgilamaydi."
+      "why": "Host bitta tugunda bo'lsa, pauza va bir vaqtdagi ulanish cheklovi lokal tekshiriladi, taqsimlangan lock kerak emas."
     },
     {
-      "q": "Rubrikada jami 40 balldan 29 ball, lekin bitta qizil bayroq bor. Natija?",
+      "q": "Server oxirgi so'rovga 1.5 soniyada javob berdi. '10x oxirgi yuklash vaqti' qoidasi bo'yicha keyingi so'rov qachon?",
+      "options": ["0.15 s dan keyin", "1.5 s dan keyin", "15 s dan keyin", "Darhol"],
+      "answer": 2,
+      "why": "Pauza = 10 x 1.5 s = 15 s; sekinlashgan server avtomatik kamroq yuklanadi."
+    },
+    {
+      "q": "Nega xom sahifalar har biri alohida obyekt emas, katta WARC fayllarda saqlanadi?",
       "options": [
-        "Review dan o'tadi",
-        "Balldan qat'i nazar qayta ishlashga qaytariladi",
-        "Faqat ADR qo'shish kerak",
-        "Kuchli senior darajasi"
+        "WARC siqilmaydi",
+        "Milliardlab kichik obyekt so'rov narxi va metadata yukini oshiradi; katta fayllar object storage uchun samarali",
+        "Object storage kichik fayllarni qabul qilmaydi",
+        "WARC shifrlangan"
       ],
       "answer": 1,
-      "why": "Qizil bayroqlar fundamental xatolarni bildiradi va ballni bekor qiladi."
-    },
-    {
-      "q": "Chuqur tahlilda rad etilgan alternativa ataylab zaif qilib ko'rsatilgan. Muammo nimada?",
-      "options": [
-        "Muammo yo'q, tanlov yaxshi ko'rinadi",
-        "Tanlov asoslanmagan bo'lib qoladi - alternativalar haqiqiy va ishlaydigan bo'lishi kerak",
-        "Doc juda uzun bo'ladi",
-        "ADR kerak bo'lmaydi"
-      ],
-      "answer": 1,
-      "why": "'Somon odam' alternativa reviewer ga trade-off tahlili qilinmaganini ko'rsatadi."
-    },
-    {
-      "q": "8-qadamda 'Kubernetes bilan avtomatik masshtablanadi' deb yozilgan. Rubrika bo'yicha qancha ball va nega?",
-      "options": [
-        "4 - zamonaviy yechim",
-        "0-1 - nima birinchi sinishi, tartib va trigger metrikalari yo'q",
-        "3 - yetarli",
-        "Baholanmaydi"
-      ],
-      "answer": 1,
-      "why": "Evolyutsiya - aniq komponent qachon va nima uchun sinishi; stateful qismlar Kubernetes bilan o'z-o'zidan masshtablanmaydi."
-    },
-    {
-      "q": "Yakuniy loyiha B variantida (mavjud tizimni qayta loyihalash) eng ko'p unutiladigan qism qaysi?",
-      "options": ["Diagramma", "Migratsiya rejasi - bosqichlar va har birining qaytarilishi", "API nomlari", "Manbalar"],
-      "answer": 1,
-      "why": "Migratsiyasiz dizayn yangi loyiha fantaziyasiga aylanadi; real tizim to'xtamasdan o'zgarishi kerak."
-    },
-    {
-      "q": "Haydovchi skoringi namunasida 'real-time ball' non-goal sifatida yozilgan. Bu qanday arxitektura qaroriga olib keldi?",
-      "options": [
-        "Barcha hisoblar stream da",
-        "Hodisalarni aniqlash stream da, ballni hisoblash kuniga bir marta batch da",
-        "Ball hisoblash umuman yo'q",
-        "Har nuqtada ball yangilanadi"
-      ],
-      "answer": 1,
-      "why": "Non-goal murakkab real-time agregatsiyani olib tashlab, oddiy va qayta hisoblanadigan batch ga imkon berdi."
-    },
-    {
-      "q": "Formula o'zgarganda o'tgan oy ballarini qayta hisoblash talabi qaysi patternni tabiiy qiladi?",
-      "options": ["Write-through cache", "Event sourcing: xom hodisalar o'zgarmas, ball - ulardan hosila", "2PC", "Consistent hashing"],
-      "answer": 1,
-      "why": "O'zgarmas hodisalar logi istalgan formula versiyasi bilan qayta hisoblashga imkon beradi."
-    },
-    {
-      "q": "Review da reviewer sizning dizayningizda SPOF topdi. Eng to'g'ri munosabat qaysi?",
-      "options": [
-        "Bu ehtimoli kam deb himoya qilish",
-        "Tasdiqlash, ta'sirni baholash, yechim va narxini taklif qilib, ochiq savollar yoki ADR ga qo'shish",
-        "Savolni keyinga qoldirish",
-        "Butun dizaynni qaytadan boshlash"
-      ],
-      "answer": 1,
-      "why": "Topilgan zaif joy - review ning eng qimmatli natijasi; uni tuzilmali qayta ishlash kerak."
+      "why": "Object storage katta ketma-ket obyektlar bilan arzon va tez ishlaydi; per-request narx va listing kichik obyektlarda qimmat."
     }
   ]
 }

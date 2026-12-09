@@ -39,6 +39,11 @@ create table if not exists lesson_feedback (
 create index if not exists lesson_feedback_status on lesson_feedback (status, course, lesson);
 create index if not exists lesson_feedback_ip_recent on lesson_feedback (ip_hash, created_at);
 
+-- GitHub Issues: fikr qaysi issue'ga tushgani (src/lib/feedback-issues.ts). Bir xil joyga
+-- tushgan izohlar bitta issue'ni bo'lishadi; baho esa qurilma bo'yicha bitta issue.
+alter table lesson_feedback add column if not exists github_issue integer;
+alter table lesson_rating add column if not exists github_issue integer;
+
 -- Admin: bitta foydalanuvchi. Birinchi kirishda "admin" + ADMIN_PASSWORD env bilan yaratiladi,
 -- keyin login va parol /admin/sozlamalar'da o'zgartiriladi.
 create table if not exists admin_user (
@@ -61,3 +66,16 @@ create table if not exists admin_login_attempt (
   at       timestamptz not null default now()
 );
 create index if not exists admin_login_attempt_ip on admin_login_attempt (ip_hash, at);
+
+-- Qo'llangan dars raqamlash qadamlari (src/lib/renumber.ts, src/lib/renumber-db.ts): har qadam bir marta.
+create table if not exists lesson_renumber (
+  course      text        not null,
+  step        text        not null,
+  applied_at  timestamptz not null default now(),
+  primary key (course, step)
+);
+
+-- Qator qaysi raqamlash qadamida yozilgan (null: birinchi qadamdan oldin). renumber-db.ts faqat eski qatorlarni ko'chiradi,
+-- shuning uchun preview yoki yangi kod yangi raqam bilan yozgan qator ikkinchi marta siljimaydi.
+alter table lesson_rating add column if not exists numbering text;
+alter table lesson_feedback add column if not exists numbering text;

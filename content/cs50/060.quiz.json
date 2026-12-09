@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Kodni yozib bo'lgan zahoti o'zingiz review qilsangiz, nega ko'p xatolarni ko'rmaysiz va bunga qarshi eng samarali usul qaysi?",
+      "q": "Sayt brute force'ga qarshi 'ketma-ket 5 xatodan keyin akkaunt butunlay bloklanadi' qoidasini qo'ydi. Foydalanuvchi nomlari ochiq. CIA nuqtai nazaridan asosiy yangi xavf qaysi?",
       "options": [
-        "Charchoq tufayli; yechim - qahva",
-        "Muallif niyatni o'qiydi, yozilgan matnni emas; yechim - vaqt o'tkazish, aniq ro'yxat va boshqa format (diff, ovoz chiqarib)",
-        "Muharrir xatolarni yashiradi; yechim - boshqa muharrir",
-        "Review faqat boshqa odam qilganda ma'noga ega, o'zi qilishi foydasiz"
-      ],
-      "answer": 1,
-      "why": "Miya kodni yozilgan niyat bilan to'ldiradi. Masofa, ro'yxat va boshqa format niyatni emas, haqiqiy matnni ko'rishga yordam beradi."
-    },
-    {
-      "q": "Review'da 3 muammo topildi: (A) bitta SQL so'rov f-string bilan yasalgan, tuzatish 10 daqiqa; (B) o'zgaruvchi nomlari noaniq, 2 soat; (C) butun loyihani blueprint'larga bo'lish, 1 kun. Muddat ertaga. Qaysi tartib to'g'ri?",
-      "options": [
-        "C, B, A: avval arxitektura",
-        "B, A, C: avval o'qiladigan kod",
-        "A birinchi (ta'siri yuqori - SQL injection, narxi past), keyin B; C ni README'dagi cheklovlarga yozish",
-        "Hech birini tuzatmaslik, chunki ilova ishlayapti"
+        "Maxfiylik buziladi: bloklash xabari parolni oshkor qiladi",
+        "Yaxlitlik buziladi: bloklangan akkaunt ma'lumotlari o'zgaradi",
+        "Mavjudlik buziladi: har kim istalgan foydalanuvchini 5 ta xato urinish bilan tizimdan chiqarib qo'ya oladi",
+        "Hech qanday yangi xavf yo'q, bu NIST tavsiya qilgan aniq qiymat"
       ],
       "answer": 2,
-      "why": "Ta'sir yuqori va narx past muammo birinchi. SQL injection xavfsizlik teshigi, 10 daqiqada yopiladi. Katta, kam ta'sirli refaktoring muddatdan keyinga va cheklovlar ro'yxatiga."
+      "why": "Butunlay bloklovchi lockout hujumchiga xizmatni to'xtatish quroli beradi (Availability). Eksponensial kechikish va IP bo'yicha chegaralar yaxshiroq."
     },
     {
-      "q": "3 daqiqalik videoga ssenariy yozyapsiz. Nutq tezligi daqiqasiga taxminan 140 so'z. Ssenariy 700 so'z chiqdi. Nima qilish kerak?",
+      "q": "Hujumchi bitta sizib chiqqan bazadagi 1 million email:parol juftligini boshqa saytning login sahifasida sinab ko'ryapti. Bu qaysi hujum va eng samarali himoya nima?",
       "options": [
-        "Tezroq gapirish: 700 / 3 ≈ 233 so'z/daqiqa normal",
-        "Videoni 3 daqiqadan uzunroq qilish",
-        "Demoni olib tashlab, faqat gapirish",
-        "Ssenariyni taxminan 420 so'zgacha qisqartirish (140 × 3), demoni emas, kirish va tafsilotlarni"
-      ],
-      "answer": 3,
-      "why": "140 × 3 = 420 so'z. Demo eng qimmatli qism, shuning uchun kirish, ortiqcha tafsilot va funksiyalar ro'yxati qisqartiriladi."
-    },
-    {
-      "q": "Python dict (32-dars) va SQL indekslar (39-dars) qaysi oldingi darslardagi g'oyalarga tayanadi?",
-      "options": [
-        "dict - hash table (30-dars), indeks - saralangan tuzilmada binary search g'oyasi (15-dars, B-tree)",
-        "Ikkalasi ham linked list (28-dars)",
-        "dict - binary search, indeks - hash table",
-        "Ikkalasi ham faqat Python'ga xos, oldingi darslar bilan bog'liq emas"
+        "Credential stuffing; har saytga noyob parol (parol menejeri) va MFA",
+        "Password spraying; parolga murakkablik qoidasi qo'shish",
+        "Brute force; parolni 90 kunda almashtirish",
+        "Phishing; HTTPS sertifikatini yangilash"
       ],
       "answer": 0,
-      "why": "dict ichida hash table, B-tree indeks esa tartiblangan kalitlar bo'yicha qidiruvni log vaqtga tushiradi - binary search g'oyasining diskka moslashgan ko'rinishi."
+      "why": "Credential stuffing parollarni qayta ishlatishdan foydalanadi. Noyob parollar uni butunlay yopadi, MFA esa to'g'ri parol bilan ham kirishni to'xtatadi."
     },
     {
-      "q": "Saralangan 1 000 000 elementli massivda yarim ochiq oraliq bilan yozilgan binary search (ko'pi bilan ⌈log₂ n⌉ qadam) eng ko'pi bilan nechta qadam qiladi?",
+      "q": "Qaysi o'zgarish tasodifiy parolni ko'proq kuchaytiradi: 8 belgili kichik harfli parolga (26 belgi) alifboni 94 belgiga kengaytirish yoki uzunlikni 12 belgiga oshirish (alifbo 26 bo'lib qoladi)?",
       "options": [
-        "10",
-        "1000",
-        "20",
-        "500 000"
+        "Alifboni kengaytirish: 8 · 6,55 = 52,4 bit",
+        "Ikkalasi bir xil, chunki ikkalasida 4 ta belgi turi qo'shiladi",
+        "Uzunlikni oshirish: 12 · 4,70 = 56,4 bit, alifbo esa 52,4 bit beradi",
+        "Hech biri, entropiya faqat maxsus belgilarga bog'liq"
       ],
       "answer": 2,
-      "why": "2^19 = 524 288 < 1 000 000 ≤ 2^20 = 1 048 576, demak ⌈log₂ 1 000 000⌉ = 20. Yarim ochiq yozuv har x uchun 19 yoki 20 qadam qiladi, eng ko'pi 20."
+      "why": "Uzunlik har belgida butun log2(N) bitni qo'shadi: 56,4 bit 52,4 bitdan 16 marta kuchliroq. Shuning uchun NIST uzunlikni talab qiladi, murakkablikni emas."
     },
     {
-      "q": "Talabalar ballari bo'yicha ikki so'rov kerak: ism bo'yicha aniq qidiruv va '80 dan 90 gacha ball olganlar soni'. Qaysi tuzilmalar juftligi mos?",
+      "q": "NIST SP 800-63B-4 (2025) bo'yicha qaysi talab TO'G'RI?",
       "options": [
-        "Ikkalasiga ham hash table: u har doim O(1)",
-        "Ism uchun hash table, oraliq uchun saralangan massiv va ikkita lower_bound: hash tartibni saqlamaydi",
-        "Ikkalasiga ham saralanmagan massiv va linear search",
-        "Ism uchun binary search, oraliq uchun hash table"
-      ],
-      "answer": 1,
-      "why": "Hash funksiya qo'shni kalitlarni turli bucket'larga sochadi, shuning uchun oraliq so'rovi butun jadvalni ko'rishni talab qiladi. Saralangan massivda oraliq ikkita O(log n) qidiruv bilan topiladi."
-    },
-    {
-      "q": "C'dagi buffer overflow (24-dars), SQL injection (39-dars) va XSS (50-dars) ning umumiy ildizi nima?",
-      "options": [
-        "Uchalasi ham faqat eski tillarda bo'ladi",
-        "Uchalasi ham sekin algoritm tufayli",
-        "Uchalasi ham parolni ochiq saqlashdan kelib chiqadi",
-        "Ishonchsiz kirish ma'lumot sifatida qolmay, kod yoki boshqaruv ma'lumotiga aylanadi; yechim - chegarani tekshirish, parametrlash, escaping"
+        "Parolda kamida bitta katta harf, raqam va maxsus belgi bo'lishi shart",
+        "Parol har 90 kunda almashtirilishi shart",
+        "Parolni maydonga paste qilishni bloklash kerak, chunki bu xavfli",
+        "Yagona faktor sifatida ishlatiladigan parol kamida 15 belgi, va u keng tarqalgan yoki buzilgan parollar blocklist'i bilan tekshiriladi"
       ],
       "answer": 3,
-      "why": "Har uchala holatda foydalanuvchi bergan ma'lumot dastur kodi yoki boshqaruv tuzilmasi (qaytish manzili, SQL, HTML/JS) sifatida talqin qilinadi."
+      "why": "SP 800-63B-4 murakkablik qoidalari va davriy almashtirishni taqiqlaydi, paste'ga ruxsat berishni tavsiya qiladi; uzunlik (15, MFA bilan 8) va blocklist talab qilinadi."
     },
     {
-      "q": "Kursni tugatgan o'quvchi konspektlarini har hafta qayta o'qiydi va 'hammasi tanish' deb o'ylaydi, lekin masala yechishda qiynaladi. Qaysi o'zgarish eng ko'p foyda beradi?",
+      "q": "TOTP tekshiruvini yozgan dasturchi kodni int ga aylantirib, str(code) ni foydalanuvchi kiritgani bilan == orqali solishtiradi. Qaysi ikki muammo bor?",
       "options": [
-        "Yopiq kitob bilan o'zini tekshirish (faol eslash) va mavzularni ortib boruvchi oraliqlarda takrorlash",
-        "Konspektlarni ikki marta ko'proq o'qish",
-        "Konspektlarni rangli marker bilan belgilash",
-        "Yangi kursni boshlash va eskisini qoldirish"
+        "Boshidagi nollar yo'qoladi (07081804 -> 7081804) va == solishtirish vaqti mos kelgan belgilar soniga bog'liq bo'lishi mumkin",
+        "int juda kichik tip, 6 xonali son sig'maydi",
+        "== Python'da satrlarni solishtira olmaydi",
+        "Muammo yo'q, faqat sekinroq ishlaydi"
       ],
       "answer": 0,
-      "why": "Qayta o'qish tanishlik tuyg'usini beradi, lekin eslashni mashq qildirmaydi. Practice testing va distributed practice o'rganish tadqiqotlarida eng yuqori baholangan usullar."
+      "why": "Kod satr sifatida, zfill bilan kerakli uzunlikda saqlanishi va sirlar kabi hmac.compare_digest bilan solishtirilishi kerak (59-darsdagi timing attack)."
     },
     {
-      "q": "Haftasiga 5 soat ajratasiz, bitta dars va mashqi o'rtacha 2 soat oladi. 100 darslik kurs taxminan qancha vaqt oladi?",
+      "q": "TOTP kodi nima uchun real vaqtdagi phishing'dan (reverse proxy) himoya qilmaydi, passkey esa qiladi?",
       "options": [
-        "10 hafta",
-        "20 hafta",
-        "40 hafta (100 / 2,5)",
-        "200 hafta"
+        "TOTP SHA-1 ishlatadi, SHA-1 esa buzilgan",
+        "TOTP kodi qaysi saytga kiritilayotganiga bog'lanmagan: foydalanuvchi uni soxta sahifaga yozadi va u asl saytga uzatiladi; passkey imzosi esa brauzer yozgan origin va RP ID'ga bog'langan",
+        "TOTP kodi 30 sekund yashaydi, passkey esa umrbod",
+        "Passkey biometrikani serverga yuboradi va server yuzni tekshiradi"
+      ],
+      "answer": 1,
+      "why": "Qayta ishlatiladigan qiymat (kod) kimga berilsa, u ishlatadi. Passkey'da imzoga origin va rpIdHash kiradi, soxta domen uchun esa kalit umuman yo'q."
+    },
+    {
+      "q": "Passkey ishlatadigan saytning foydalanuvchilar bazasi to'liq o'g'irlandi. Hujumchi nima oladi?",
+      "options": [
+        "Faqat ochiq kalitlar: ular bilan imzoni tekshirish mumkin, lekin kirish uchun imzo yaratib bo'lmaydi",
+        "Barmoq izlari shablonlari",
+        "Barcha yopiq kalitlar, ular bilan har qanday foydalanuvchi sifatida kira oladi",
+        "Sekin hash bilan saqlangan parollar, ularni offline buzish mumkin"
+      ],
+      "answer": 0,
+      "why": "Yopiq kalit qurilmadan chiqmaydi, biometrika faqat qurilmada kalitni ochadi. Serverda faqat ochiq kalit bor va u sir emas."
+    },
+    {
+      "q": "Hujumchi bitta keng tarqalgan parolni (masalan, `Qwerty123!`) 10 000 ta turli akkauntga bittadan sinaydi. Har akkauntga bir urinish bo'lgani uchun akkaunt bo'yicha lockout ishlamaydi. Bu qaysi hujum va qaysi himoya yordam beradi?",
+      "options": [
+        "Brute force; uzunroq parol",
+        "Password spraying; blocklist, IP va umumiy urinishlar sonini kuzatish, MFA",
+        "Credential stuffing; faqat CAPTCHA",
+        "Phishing; parol menejeri"
+      ],
+      "answer": 1,
+      "why": "Spraying'da bitta parol ko'p akkauntga sinaladi va har akkaunt chegarasidan pastda qoladi. Himoya: keng tarqalgan parollarni rad etish, umumiy va IP bo'yicha kuzatuv, MFA."
+    },
+    {
+      "q": "Parolni bilgan hujumchi foydalanuvchining telefoniga ketma-ket 30 ta push-tasdiq yubordi, charchagan foydalanuvchi bittasini bosdi. OWASP tavsiya qilgan eng aniq himoya qaysi?",
+      "options": [
+        "Push o'rniga SMS ishlatish",
+        "Parolni har oy almashtirish",
+        "Number matching (ekrandagi raqamni kiritish), push sonini cheklash va g'ayritabiiy faollikni kuzatish",
+        "Foydalanuvchiga qattiqroq ogohlantirish yuborish"
       ],
       "answer": 2,
-      "why": "Haftasiga 5 / 2 = 2,5 dars, 100 / 2,5 = 40 hafta, ya'ni taxminan 9-10 oy."
+      "why": "MFA fatigue'da muammo ko'r-ko'rona tasdiqlash. Number matching tasdiqlashni ongli amalga aylantiradi, limit va monitoring esa hujum hajmini kamaytiradi."
     },
     {
-      "q": "Operatsion tizim, kompilyator yoki ma'lumotlar bazasi dvigatelini yozishni xohlaysiz. Kursning qaysi qismlari eng muhim poydevor va keyingi qadam qaysi?",
+      "q": "Sayt passkey'ni joriy qildi, lekin akkauntni tiklash SMS kod bilan qoldi. Bu qanday ta'sir qiladi?",
       "options": [
-        "43-46 (HTML, CSS, JS); keyingi qadam - UI framework",
-        "53-55 (AI); keyingi qadam - LLM API'lari",
-        "36-38 (SQL); keyingi qadam - ma'lumot tahlili",
-        "1 va 3-modullar (C, xotira, pointer, kompilyatsiya, 56-darsdagi assembly); keyingi qadam - operatsion tizimlar va Go yoki Rust kabi tizim tili"
+        "Hech qanday ta'sir yo'q: passkey baribir himoya qiladi",
+        "Himoya eng zaif yo'l darajasiga tushadi: hujumchi SIM swap yoki SMS orqali tiklashdan o'tadi",
+        "Passkey ishlamay qoladi",
+        "Faqat foydalanuvchi qulayligi kamayadi"
       ],
-      "answer": 3,
-      "why": "Tizim dasturlash xotira, pointer, kompilyatsiya va mashina darajasidagi bilimga eng ko'p tayanadi."
+      "answer": 1,
+      "why": "Hujumchi eng zaif yo'lni tanlaydi. Tiklash yo'li passkey bilan teng kuchda bo'lishi kerak (qo'shimcha passkey, hardware key, zaxira kodlar)."
     }
   ]
 }

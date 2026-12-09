@@ -2,109 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Bounded context nima?",
+      "q": "Servis bazaga commit qiladi, keyin Kafka'ga yuboradi va yuborish xato bersa 5 marta retry qiladi. Bu dual write muammosini hal qiladimi?",
       "options": [
-        "Bitta jadval va unga tegishli CRUD API",
-        "Bitta model va bitta ubiquitous language izchil va bir ma'noli bo'lgan chegara",
-        "Bitta Kubernetes namespace",
-        "Kompaniyaning butun biznes sohasi"
+        "Ha, 5 ta retry yetarli",
+        "Yo'q: commit va yuborish orasida jarayon qulasa, retry umuman bajarilmaydi va hodisa yo'qoladi",
+        "Ha, agar Kafka acks=all bo'lsa",
+        "Ha, agar idempotent producer yoqilgan bo'lsa"
       ],
       "answer": 1,
-      "why": "Bounded context - model chegarasi. Uning tashqarisida bir xil so'z boshqa ma'noga ega bo'lishi mumkin va kontekstlar orasida tarjima kerak."
+      "why": "Ikki mustaqil tizimga yozish atomik emas. Retry faqat jarayon tirik bo'lganda ishlaydi."
     },
     {
-      "q": "Fleet kompaniyasi uchun autentifikatsiya va SMS yuborish qaysi subdomain turiga kiradi va nima qilish oqilona?",
+      "q": "Transactional outbox'da hodisa qachon brokerga yetkaziladi?",
       "options": [
-        "Core - eng kuchli jamoa bilan ichkarida qurish",
-        "Supporting - tezkor framework bilan ichkarida yozish",
-        "Generic - tayyor yechim yoki xizmatni sotib olish/qo'llash",
-        "Bular subdomain emas"
+        "Faqat biznes ma'lumoti bilan birga commit qilingandan keyin, relay orqali",
+        "Tranzaksiya boshlanishi bilan",
+        "Commit'dan oldin, sinxron",
+        "Faqat consumer so'raganda"
+      ],
+      "answer": 0,
+      "why": "Hodisa biznes ma'lumoti bilan bitta tranzaksiyada saqlanadi. Rollback'da u ham yo'qoladi, commit'dan keyin relay uni yetkazadi."
+    },
+    {
+      "q": "Polling relay 'WHERE id > oxirgi_yuborilgan_id' bilan o'qiydi (bigserial). Qanday xavf bor?",
+      "options": [
+        "Hech qanday xavf yo'q",
+        "Bigserial to'lib qoladi",
+        "Hodisalar ikki baravar sekin yuboriladi",
+        "Kichikroq ID olgan, lekin kechroq commit qilgan tranzaksiyaning hodisasi o'tkazib yuborilishi mumkin"
+      ],
+      "answer": 3,
+      "why": "Ketma-ketlik qiymati olinish tartibida beriladi, commit tartibida emas. published_at IS NULL bo'yicha o'qish yoki log tailing kerak."
+    },
+    {
+      "q": "Baza soatiga 6 GB WAL hosil qiladi, bo'sh disk 360 GB. Debezium to'xtadi va slot faol emas. Disk taxminan qancha vaqtda to'ladi?",
+      "options": [
+        "6 soat",
+        "36 soat",
+        "60 soat",
+        "Hech qachon, PostgreSQL eski WAL'ni o'chiradi"
       ],
       "answer": 2,
-      "why": "Generic subdomainlar hamma uchun bir xil va allaqachon yechilgan. Ularga resurs sarflash raqobat ustunligi bermaydi."
+      "why": "Replication slot o'qilmagan WAL'ni ushlab turadi: 360 / 6 = 60 soat. max_slot_wal_keep_size default -1 (cheksiz)."
     },
     {
-      "q": "Turli treker ishlab chiqaruvchilarining protokollari telemetriya kontekstiga ulanmoqda. Qaysi context map patterni eng mos?",
+      "q": "max_slot_wal_keep_size qo'yilgan va slot uning chegarasidan oshdi. Natija?",
       "options": [
-        "Conformist - har protokol modelini to'g'ridan-to'g'ri qabul qilish",
-        "Shared Kernel - protokol kodini hamma kontekst bilan bo'lishish",
-        "Anticorruption Layer - tashqi protokolni ichki modelga tarjima qiluvchi qatlam",
-        "Separate Ways - integratsiya qilmaslik"
+        "Baza yozishni to'xtatadi",
+        "Slot invalid bo'ladi: baza diski qutqariladi, lekin CDC davom eta olmaydi va qayta snapshot kerak",
+        "Debezium avtomatik ravishda yetib oladi",
+        "WAL siqiladi"
+      ],
+      "answer": 1,
+      "why": "Bu ataylab tanlanadigan trade-off: asosiy bazani himoya qilish evaziga CDC holatini yo'qotish."
+    },
+    {
+      "q": "Morling tasvirlagan outbox hiylasi: yozuvni INSERT qilib, o'sha tranzaksiyada DELETE qilish. Nega hodisa baribir yetkaziladi?",
+      "options": [
+        "INSERT WAL'da qayd etilgan, Debezium uni o'qib hodisa chiqaradi, outbox DELETE'larini esa filtrlaydi",
+        "PostgreSQL DELETE'ni bajarmaydi",
+        "Kafka DELETE'ni bekor qiladi",
+        "Hodisa yetkazilmaydi"
+      ],
+      "answer": 0,
+      "why": "Log tailing jadval holatini emas, log'dagi o'zgarishlarni o'qiydi. Jadval bo'sh qoladi va tozalash kerak emas."
+    },
+    {
+      "q": "Boshqa jamoaning billing servisi trips jadvalining xom Debezium CDC oqimini to'g'ridan-to'g'ri iste'mol qiladi. Asosiy xavf?",
+      "options": [
+        "CDC juda sekin",
+        "Billing tranzaksiya chegaralarini ko'radi",
+        "CDC dublikat bermaydi",
+        "Ichki jadval sxemasi kontraktga aylanadi: ustunni o'zgartirish billing'ni buzadi; outbox bilan barqaror domen hodisasi yaxshiroq"
+      ],
+      "answer": 3,
+      "why": "Xom CDC ichki tuzilmani oshkor qiladi. Boshqa jamoalar uchun outbox orqali versiyalangan integratsiya hodisalari kerak."
+    },
+    {
+      "q": "PostgreSQL hujjatiga ko'ra qulashdan keyin logical replication slot nima qilishi mumkin?",
+      "options": [
+        "Hech qachon takror yubormaydi",
+        "Barcha o'zgarishlarni boshidan yuboradi",
+        "Oxirgi checkpoint'dagi LSN ga qaytib, so'nggi o'zgarishlarni qayta yuborishi mumkin - consumer dublikatlarga tayyor bo'lishi kerak",
+        "O'chib ketadi"
       ],
       "answer": 2,
-      "why": "ACL tashqi tushunchalarni (masalan AVL ID) ichki modelga oqib kirishidan himoya qiladi. Yangi protokol qo'shilganda faqat ACL o'zgaradi."
+      "why": "Slot pozitsiyasi checkpoint'da saqlanadi, shuning uchun CDC at-least-once."
     },
     {
-      "q": "FuelTank aggregate ichida oxirgi 30 kunlik barcha o'lchovlar ro'yxati saqlanadi va har 10 soniyada yangi o'lchov qo'shiladi. Asosiy muammo nima?",
+      "q": "Debezium UPDATE hodisasida before maydonida faqat primary key bor. Barcha eski qiymatlarni olish uchun nima kerak?",
       "options": [
-        "Muammo yo'q, aggregate hamma bog'liq ma'lumotni saqlashi kerak",
-        "Aggregate juda katta: har yozuvda ko'p ma'lumot yuklanadi va concurrent yozuvlar optimistic lock to'qnashuviga uchraydi",
-        "Value object ishlatish taqiqlangan",
-        "Aggregate root bo'lmaydi"
+        "wal_level = replica",
+        "ALTER TABLE ... REPLICA IDENTITY FULL",
+        "snapshot.mode = always",
+        "Primary key'ni olib tashlash"
       ],
       "answer": 1,
-      "why": "O'lchovlar tarixi invariant emas, so'rov uchun kerak. Uni alohida append-only yozuv sifatida saqlash kerak, aggregate esa kichik qolishi kerak."
+      "why": "Default REPLICA IDENTITY faqat kalitni yozadi. FULL WAL'ga eski qatorning barcha ustunlarini yozadi."
     },
     {
-      "q": "Vernon qoidalariga ko'ra aggregate'lar orasidagi munosabat qanday bo'lishi kerak?",
+      "q": "Outbox + Kafka + consumer'dagi inbox (processed_events) jadvali birgalikda nimani beradi?",
       "options": [
-        "Obyekt havolasi orqali, bitta tranzaksiyada hammasi yangilanadi",
-        "Faqat ID orqali havola, chegaradan tashqarida eventual consistency",
-        "Har doim 2PC bilan",
-        "Aggregate'lar bir-biriga hech qachon murojaat qilmaydi"
+        "2PC'siz effectively-once: producer atomik, broker at-least-once, consumer dublikatni filtrlaydi",
+        "Faqat at-most-once",
+        "Kafka ichidagi exactly-once tranzaksiya",
+        "Global tartib"
       ],
-      "answer": 1,
-      "why": "ID orqali havola aggregate'larni alohida yuklash va saqlashga imkon beradi. Bitta tranzaksiya bitta aggregate instance'ini o'zgartiradi."
-    },
-    {
-      "q": "Sahifa 200 ta mashina uchun 4 ta kontekstdan alohida-alohida sinxron so'rov yuboradi. Sahifa daqiqada 1 000 marta ochiladi. Faqat shu sahifadan kontekstlarga taxminan qancha so'rov/s tushadi?",
-      "options": ["Taxminan 67", "Taxminan 800", "Taxminan 13 000", "Taxminan 200 000"],
-      "answer": 2,
-      "why": "200 x 4 = 800 so'rov bir sahifaga; 800 x 1 000 = 800 000 so'rov/daqiqa, ya'ni ~13 300 so'rov/s. Batch API yoki read model buni tartiblar bilan kamaytiradi."
-    },
-    {
-      "q": "Telemetriya konteksti 5 ta turli iste'molchiga nuqtalarni beradi. Har biri uchun alohida integratsiya qilish qimmat. Qaysi pattern juftligi mos?",
-      "options": [
-        "Conformist va Separate Ways",
-        "Open Host Service va Published Language (barqaror, versiyalangan event formati)",
-        "Shared Kernel va Partnership",
-        "Big Ball of Mud"
-      ],
-      "answer": 1,
-      "why": "OHS ko'p iste'molchi uchun bitta barqaror protokol beradi, Published Language esa hujjatlangan almashuv formati (masalan Protobuf sxema)."
-    },
-    {
-      "q": "Ichki domain event'larni (ichki model maydonlari bilan) to'g'ridan-to'g'ri Kafka'ga chiqarib, boshqa kontekstlarga berishning asosiy xavfi nima?",
-      "options": [
-        "Kafka ichki event'larni saqlay olmaydi",
-        "Ichki model boshqa kontekstlarga oqib kiradi va har ichki refaktor iste'molchilar uchun breaking change bo'ladi",
-        "Event'lar juda kichik bo'lib qoladi",
-        "Hech qanday xavf yo'q"
-      ],
-      "answer": 1,
-      "why": "Kontekstlar orasida alohida, barqaror va versiyalangan integration event kontrakti kerak, aks holda ichki model tashqi kontraktga aylanadi."
-    },
-    {
-      "q": "So'nggi 6 oyda yoqilg'i bo'yicha har bir o'zgarish fuel va telemetry modullarini birga o'zgartirishni talab qilgan. Bu nimani ko'rsatadi?",
-      "options": [
-        "Ikki modul alohida microservice bo'lishi kerak",
-        "Chegara noto'g'ri chizilgan bo'lishi mumkin: mas'uliyat noto'g'ri taqsimlangan yoki ular bitta kontekst",
-        "Ko'proq unit test kerak",
-        "Bu normal, chegarani o'zgartirish kerak emas"
-      ],
-      "answer": 1,
-      "why": "Doim birga o'zgaradigan modullar yuqori coupling belgisi. Bu chegarani qayta ko'rib chiqish signali."
-    },
-    {
-      "q": "Haydovchi skori reys tugagandan keyin hisoblanadi. Biznes 'skor 10 soniya kechikib yangilansa muammo yo'q' deydi. Bu chegara uchun nimani anglatadi?",
-      "options": [
-        "Skor va reys bitta aggregate ichida bo'lishi shart",
-        "Skor alohida kontekstda bo'lishi va reys event'i orqali eventual consistency bilan yangilanishi mumkin",
-        "2PC ishlatish kerak",
-        "Skorni har so'rovda qaytadan hisoblash kerak"
-      ],
-      "answer": 1,
-      "why": "Darhol izchillik talab qilinmasa, kontekstlar event orqali bog'lanishi mumkin. Bu ularni mustaqil va kichik qiladi."
+      "answer": 0,
+      "why": "Har bir halqa o'z kafolatini beradi, birgalikda natija xuddi bir marta qayta ishlangandek bo'ladi."
     }
   ]
 }

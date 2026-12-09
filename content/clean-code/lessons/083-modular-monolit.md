@@ -215,7 +215,7 @@ Bu juda muhim: Nest sizga **runtime'da tekshiriladigan** chegara beradi. Eksport
 
 ### Faqat bitta "eshik"
 
-Amaliy qoida: har bir domen modulidan iloji boricha kam narsa eksport qiling, ko'pincha bitta facade servis yoki bir nechta use case. Repository'lar, mapper'lar, ichki yordamchi servislar eksport qilinmaydi. Shunda modulning ichki tuzilishini o'zgartirish boshqa modullarga ta'sir qilmaydi. Bu Ousterhout'ning chuqur modul g'oyasi (52-dars) modul darajasida.
+Amaliy qoida: har bir domen modulidan iloji boricha kam narsa eksport qiling, ko'pincha bitta facade servis yoki bir nechta use case. Repository'lar, mapper'lar, ichki yordamchi servislar eksport qilinmaydi. Shunda modulning ichki tuzilishini o'zgartirish boshqa modullarga ta'sir qilmaydi. Bu Ousterhout'ning chuqur modul g'oyasi (50-dars) modul darajasida.
 
 ### Global modullar
 

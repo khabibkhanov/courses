@@ -20,7 +20,7 @@ Bu fayl AppSec kursidagi har bir darsni yozish uchun yagona standart. Format Cle
 - O'quvchi: 5 yillik tajribali backend/fullstack dasturchi (Node.js/TypeScript, PostgreSQL, Redis, NestJS, Next.js). Dasturlash asoslarini tushuntirmang, lekin har bir xavfsizlik mavzusini mexanizm darajasida bering: nima uchun ishlaydi, qayerda buziladi, nima uchun tuzatish yetarli.
 - Misollar stack'i: Node.js (NestJS, Fastify, Express), Next.js/React, PostgreSQL, Prisma, Kysely, Redis, TypeScript. Foo/bar yo'q.
 - O'quv misollari domeni: neytral "avtopark monitoring platformasi" (GPS telemetriya, yoqilg'i datchiklari, video, haydovchilar, bir nechta mijoz kompaniyasi - tenant). Tenant nomlari shartli (`alfa`, `beta`). Haqiqiy kompaniya nomi yo'q (validator `iquarix` matnini rad etadi).
-- Case study darslarida (96-99) real hodisalar nomi bilan yoziladi (Log4Shell, xz, npm hodisalari, Capital One), lekin faqat birlamchi manbalarga (CVE yozuvi, regulyator hujjati, loyiha post-mortem'i) tayanib.
+- Case study darslarida (98-101) real hodisalar nomi bilan yoziladi (Log4Shell, xz, npm hodisalari, Capital One), lekin faqat birlamchi manbalarga (CVE yozuvi, regulyator hujjati, loyiha post-mortem'i) tayanib.
 
 ## Xavfsizlik va axloq qoidalari
 
@@ -31,7 +31,7 @@ Bu fayl AppSec kursidagi har bir darsni yozish uchun yagona standart. Format Cle
 
 ### "Ta'lim maqsadida" ogohlantirishi (majburiy)
 
-Hujum texnikasini ko'rsatadigan har darsda (`### 2. Hujum` yoki `### Hujum` bo'limi bor, yoki boshqa joyda biror narsani qanday ekspluatatsiya qilishni ko'rsatadi: injection, XSS, CSRF, SSRF, path traversal, auth bypass, IDOR, race condition, kripto hujumlari, ReDoS, supply chain, prompt injection va h.k.) hujum qismining boshida **bitta** blockquote bo'ladi. Joyi: "Hujum" sarlavhasidan keyingi birinchi paragraf (sarlavha bo'lmasa, birinchi hujum namoyishidan oldin). Sof tushuncha, standart, jarayon va compliance darslari (hujum namoyishi yo'q) hamda 9 va 94-darslarning o'zi ogohlantirishsiz. Hujum o'rniga jarayon xatosi ko'rsatilsa (6, 7, 8, 90, 95-darslar) va hujum emas, sozlama xatosi ko'rsatilsa (10-dars) ham kerak emas.
+Hujum texnikasini ko'rsatadigan har darsda (`### 2. Hujum` yoki `### Hujum` bo'limi bor, yoki boshqa joyda biror narsani qanday ekspluatatsiya qilishni ko'rsatadi: injection, XSS, CSRF, SSRF, path traversal, auth bypass, IDOR, race condition, kripto hujumlari, ReDoS, supply chain, prompt injection va h.k.) hujum qismining boshida **bitta** blockquote bo'ladi. Joyi: "Hujum" sarlavhasidan keyingi birinchi paragraf (sarlavha bo'lmasa, birinchi hujum namoyishidan oldin). Sof tushuncha, standart, jarayon va compliance darslari (hujum namoyishi yo'q) hamda 9 va 96-darslarning o'zi ogohlantirishsiz. Hujum o'rniga jarayon xatosi ko'rsatilsa (6, 7, 8, 92, 97-darslar) va hujum emas, sozlama xatosi ko'rsatilsa (10-dars) ham kerak emas.
 
 Format (2-3 gap, o'zbek lotin, 60 so'zdan kam):
 
@@ -49,10 +49,10 @@ Format (2-3 gap, o'zbek lotin, 60 so'zdan kam):
 | Tizimni ishdan chiqarish yoki ishini buzish (DoS, ReDoS, resurs tugatish) | 278-5 (Kompyuter sabotaji) |
 | Zararli dastur yaratish, ishlatish, tarqatish | 278-6 (Zarar keltiruvchi dasturlar) |
 | Ruxsatsiz kirish uchun maxsus vosita tayyorlash yoki tarqatish | 278-3 (Maxsus vositalarni tayyorlash va tarqatish) |
-| Shaxsga doir ma'lumotdan noto'g'ri foydalanish | 94-darsga havola va shu darsda nomlangan moddalar (Jinoyat kodeksi 141-2, Ma'muriy kodeks 46-2, O'RQ-547) |
+| Shaxsga doir ma'lumotdan noto'g'ri foydalanish | 96-darsga havola va shu darsda nomlangan moddalar (Jinoyat kodeksi 141-2, Ma'muriy kodeks 46-2, O'RQ-547) |
 
 - "(kurs talqini)" har doim yoziladi: texnikani moddaga moslash kursning o'qishi, qonun matnining o'zi emas.
-- Huquqiy faktlar faqat 9 va 94-darslardan olinadi (modda raqami va sarlavhasi aynan o'sha yerdagidek). Yangi huquqiy da'vo, jazo yoki sanksiya yozilmaydi; ularni ogohlantirishga qo'shmang.
+- Huquqiy faktlar faqat 9 va 96-darslardan olinadi (modda raqami va sarlavhasi aynan o'sha yerdagidek). Yangi huquqiy da'vo, jazo yoki sanksiya yozilmaydi; ularni ogohlantirishga qo'shmang.
 - Havola "9-dars" ko'rinishida yoziladi (yuqoridagi "(23-dars)" qoidasidagi kabi).
 
 ## Aniqlik va manbalar
@@ -64,7 +64,7 @@ Format (2-3 gap, o'zbek lotin, 60 so'zdan kam):
 - O'qib bo'lmagan sahifa (Access Denied, JavaScript talab qiladigan SPA) haqida da'vo yozmang.
 - Tekshirib bo'lmagan narsa matnga kirmaydi yoki ochiq belgilanadi ("bu muallifning tajribaviy bahosi", "bu qism tekshirilmagan"). Raqamlar (ms, MB, foiz, hujum statistikasi) faqat o'zingiz o'lchagan yoki manbada aniq yozilgan bo'lsa beriladi.
 - Mualliflik huquqi: manbalardan uzun iqtibos yo'q. Bitta manbadan ko'pi bilan bitta, 15 so'zdan qisqa iqtibos. Qolgani o'z so'zlaringiz bilan.
-- Huquqiy darslar (9 va 94) faqat lex.uz'dagi amaldagi matnlarga tayanadi: O'RQ-764 (15.04.2022, Kiberxavfsizlik to'g'risida) va O'RQ-547 (02.07.2019, Shaxsga doir ma'lumotlar to'g'risida). Modda raqami va mazmunini lex.uz'da ochib tekshirmay yozmang.
+- Huquqiy darslar (9 va 96) faqat lex.uz'dagi amaldagi matnlarga tayanadi: O'RQ-764 (15.04.2022, Kiberxavfsizlik to'g'risida) va O'RQ-547 (02.07.2019, Shaxsga doir ma'lumotlar to'g'risida). Modda raqami va mazmunini lex.uz'da ochib tekshirmay yozmang.
 
 ## Tuzilma (majburiy `##` bo'limlar, shu tartibda)
 
@@ -79,7 +79,7 @@ Format (2-3 gap, o'zbek lotin, 60 so'zdan kam):
 - Matn hajmi: kamida 1100 so'z (kod bloklarisiz), maqsad 1500-2200. Chuqur mavzularda ko'proq.
 - Kamida bitta ` ```ts ` (yoki `js`, `tsx`) blok: validator shuni talab qiladi.
 - Boshqa darslarga havola: "(23-dars)" ko'rinishida, faqat `course.yaml`dagi raqam va mavzuga mos.
-- Boshqa kurslar bilan kesishish: CS50 50-51-darslar va Go 87-dars xavfsizlikka kirish darajasida, System Design 8-moduli infratuzilma darajasida. Ularni takrorlamang, kerak joyda havola bering.
+- Boshqa kurslar bilan kesishish: CS50 59, 60 va 62-darslar va Go 90-dars xavfsizlikka kirish darajasida, System Design 8 va 9-modullari infratuzilma va xavfsizlik darajasida. Ularni takrorlamang, kerak joyda havola bering.
 
 ### "Misol" bo'limi: zaif kod, hujum, tuzatilgan kod
 

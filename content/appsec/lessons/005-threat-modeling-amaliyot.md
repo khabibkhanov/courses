@@ -122,7 +122,7 @@ task:
   solutionNotes: |
     - `seq` faqat imzo tekshiruvidan keyin yangilanadi. Aks holda hujumchi noto'g'ri imzoli xabar bilan katta `seq` yuborib, haqiqiy qurilmani to'sib qo'yishi mumkin (DoS).
     - Imzo `seq` va `fuel` ni qamraydi, shuning uchun ularni almashtirish imzoni buzadi (`forged` rad etiladi).
-    - Taqqoslash `===` bilan oddiy satr solishtirish. Real kodda imzo `crypto.subtle.verify` bilan tekshiriladi yoki Node'da `crypto.timingSafeEqual` ishlatiladi (62-dars); bu o'quv soddalashtirishi.
+    - Taqqoslash `===` bilan oddiy satr solishtirish. Real kodda imzo `crypto.subtle.verify` bilan tekshiriladi yoki Node'da `crypto.timingSafeEqual` ishlatiladi (44-dars); bu o'quv soddalashtirishi.
     - Bu hali egallangan qurilmaning o'z kalitidan foydalanishini va `lastSeq` ni xotirada saqlash bilan qayta ishga tushganda yo'qolishini qoplamaydi: real tizimda u bazada saqlanadi.
   checklist:
     - "Replay (eski seq) rad etiladi"
@@ -182,7 +182,7 @@ const threats: Threat[] = [
   { id: "T2", boundary: "qurilma -> ingest", stride: "T", text: "Yoqilg'i qiymatini yo'lda o'zgartirish", likelihood: 3, impact: 4, decision: "kamaytirish: imzo qiymatni qamraydi" },
   { id: "T3", boundary: "qurilma -> ingest", stride: "R", text: "Eski xabarni qayta yuborish (replay)", likelihood: 3, impact: 3, decision: "kamaytirish: tartib raqami" },
   { id: "T4", boundary: "brauzer -> API", stride: "I", text: "Boshqa tenant mashinasini ko'rish", likelihood: 3, impact: 5, decision: "kamaytirish: tenant sessiondan, RLS" },
-  { id: "T5", boundary: "webhook -> API", stride: "S", text: "Soxta provayder webhook'i", likelihood: 3, impact: 3, decision: "kamaytirish: imzo tekshiruvi (75-dars)" },
+  { id: "T5", boundary: "webhook -> API", stride: "S", text: "Soxta provayder webhook'i", likelihood: 3, impact: 3, decision: "kamaytirish: imzo tekshiruvi (77-dars)" },
   { id: "T6", boundary: "brauzer -> API", stride: "D", text: "Og'ir eksport so'rovlari bilan bazani band qilish", likelihood: 4, impact: 3, decision: "kamaytirish: limit va navbat" },
   { id: "T7", boundary: "admin panel", stride: "E", text: "Oddiy foydalanuvchi admin funksiyani chaqiradi", likelihood: 2, impact: 5, decision: "kamaytirish: funksiya darajasida avtorizatsiya" },
   { id: "T8", boundary: "operator -> baza", stride: "R", text: "Operator o'chirgan yozuvni inkor qiladi", likelihood: 2, impact: 3, decision: "kamaytirish: audit log" },
@@ -214,7 +214,7 @@ Ro'yxatdan ikki xulosa chiqadi. Birinchisi, sakkiz tahdiddan uchtasi (T1, T2, T3
 
 ### Qaror va tekshirish
 
-Jadvalning oxirgi ustuni - qaror. "Qabul qilish" ham qaror, lekin kim, qachon va nima uchun qabul qilgani yozilishi kerak (masalan, "T8 hozircha qabul qilindi, audit log 79-darsdagi rejaga kiradi"). Nazorat qo'shilgach, uni tekshirish yo'li ham belgilanadi: test, kod ko'rib chiqish yoki ASVS talabiga moslik. "Ishimiz yetarlimi?" savoli ro'yxatning oxirida emas, har tuzatishdan keyin beriladi: tuzatish aynan shu tahdidni qoplaydimi va qanday yangi tahdid yaratdi.
+Jadvalning oxirgi ustuni - qaror. "Qabul qilish" ham qaror, lekin kim, qachon va nima uchun qabul qilgani yozilishi kerak (masalan, "T8 hozircha qabul qilindi, audit log 81-darsdagi rejaga kiradi"). Nazorat qo'shilgach, uni tekshirish yo'li ham belgilanadi: test, kod ko'rib chiqish yoki ASVS talabiga moslik. "Ishimiz yetarlimi?" savoli ro'yxatning oxirida emas, har tuzatishdan keyin beriladi: tuzatish aynan shu tahdidni qoplaydimi va qanday yangi tahdid yaratdi.
 
 ### Replay himoyasining dizayn savollari
 
@@ -322,14 +322,14 @@ qiymat o'zgartirilgan: rad: imzo noto'g'ri
 v2 yoqilg'i: 44
 ```
 
-Invariant: bazaga faqat shu qurilmaning kaliti bilan imzolangan, oldingisidan yangi xabar tushadi. Bu ko'rsatilgan uch hujumni (boshqa qurilma nomidan yuborish, qiymatni o'zgartirish, replay) yopadi. Yopilmagan qoldiq risk: egallangan qurilma o'z kaliti bilan yolg'on qiymat yuborishi mumkin (imzo manbani isbotlaydi, qiymatning haqiqiyligini emas), kalitlar qurilmadan chiqarib olinsa hujumchi ularni ishlatadi, `lastSeq` xotirada va qayta ishga tushganda yo'qoladi. Birinchi uchun qiymatni mantiqiy tekshirish va anomaliya monitoringi, ikkinchisi uchun kalit saqlashni qurilma apparatida ta'minlash va kalitni almashtirish (68-dars), uchinchisi uchun holatni bazada saqlash kerak. HMAC va kalit boshqaruvi 62 va 68-darslarda chuqurroq.
+Invariant: bazaga faqat shu qurilmaning kaliti bilan imzolangan, oldingisidan yangi xabar tushadi. Bu ko'rsatilgan uch hujumni (boshqa qurilma nomidan yuborish, qiymatni o'zgartirish, replay) yopadi. Yopilmagan qoldiq risk: egallangan qurilma o'z kaliti bilan yolg'on qiymat yuborishi mumkin (imzo manbani isbotlaydi, qiymatning haqiqiyligini emas), kalitlar qurilmadan chiqarib olinsa hujumchi ularni ishlatadi, `lastSeq` xotirada va qayta ishga tushganda yo'qoladi. Birinchi uchun qiymatni mantiqiy tekshirish va anomaliya monitoringi, ikkinchisi uchun kalit saqlashni qurilma apparatida ta'minlash va kalitni almashtirish (50-dars), uchinchisi uchun holatni bazada saqlash kerak. HMAC va kalit boshqaruvi 44 va 50-darslarda chuqurroq.
 
 ## Qachon qo'llamaslik kerak
 
 - Hamma tizimni bir seansda modellashga urinmang. Chegarani tor oling (masalan, bitta oqim: qurilmadan ingest) va uni oxiriga yetkazing; keyin keyingisiga o'ting.
 - Yuqoridagi ro'yxatdagi kabi ballar yolg'on aniqlik beradi (1-dars). Ularni tartiblash uchun ishlating, "kim to'g'ri" tortishuvi uchun emas.
 - Kichik jamoada rasmiy hujjat o'rniga bitta doska, DFD surati va backlog'dagi tikketlar yetishi mumkin. Muhimi, natija kodda nazoratga aylanishi.
-- Har qurilma uchun alohida kalit va HMAC hamma qurilma uchun amaliy emas: qurilma resursi cheklangan, kalit taqsimoti qiyin bo'lishi mumkin. Bu holda asimmetrik imzo, sertifikat (66-dars) yoki tarmoq darajasidagi nazorat (mTLS) tanlanadi, va har tanlovning o'z trade-off'i bor.
+- Har qurilma uchun alohida kalit va HMAC hamma qurilma uchun amaliy emas: qurilma resursi cheklangan, kalit taqsimoti qiyin bo'lishi mumkin. Bu holda asimmetrik imzo, sertifikat (48-dars) yoki tarmoq darajasidagi nazorat (mTLS) tanlanadi, va har tanlovning o'z trade-off'i bor.
 - Model qurilma ishlab chiqaruvchisining kodiga va apparatiga kirmaydi. Ular sizning nazoratingizdan tashqarida bo'lsa, buni modelda ochiq chegara sifatida yozing va shartnoma yoki kuzatuv bilan qoplang.
 
 ## Stack'da: Fastify va PostgreSQL
@@ -360,7 +360,7 @@ app.post("/ingest", async (req, reply) => {
 });
 ```
 
-`last_seq` ni bazada saqlash replay himoyasini qayta ishga tushishdan omon qoldiradi. `UPDATE devices SET last_seq = $1 WHERE id = $2 AND last_seq < $1` kabi shartli yangilash bir vaqtda kelgan ikki xabardan faqat bittasini o'tkazadi (60-darsdagi race condition mavzusiga yaqin). Qurilma kalitlari kodda emas, secrets manager yoki KMS'da turishi kerak (68 va 69-darslar).
+`last_seq` ni bazada saqlash replay himoyasini qayta ishga tushishdan omon qoldiradi. `UPDATE devices SET last_seq = $1 WHERE id = $2 AND last_seq < $1` kabi shartli yangilash bir vaqtda kelgan ikki xabardan faqat bittasini o'tkazadi (72-darsdagi race condition mavzusiga yaqin). Qurilma kalitlari kodda emas, secrets manager yoki KMS'da turishi kerak (50 va 51-darslar).
 
 ## Xulosa
 

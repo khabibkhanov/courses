@@ -224,7 +224,7 @@ The Twelve-Factor App'ning uchinchi tamoyili ikkita narsani aytadi.
 
 **Ikkinchisi - qayerda saqlash.** 12-factor config'ni environment o'zgaruvchilarida saqlashni taklif qiladi: ularni kodga tegmasdan deploy'lar orasida o'zgartirish oson, ular repo'ga tasodifan commit qilinishi ehtimoli kam va ular til hamda OS'dan mustaqil standart.
 
-Clean code nuqtai nazaridan bunga uchinchi qadamni qo'shamiz: **config'ni chegarada bir marta parse qiling**. Bu Alexis King'ning "Parse, don't validate" g'oyasining (45-dars) aniq qo'llanilishi: ilova start bo'lganda `process.env`ning satrlari tiplangan, tekshirilgan, o'zgarmas obyektga aylantiriladi. Agar aylantirish muvaffaqiyatsiz bo'lsa, ilova start bo'lmaydi. Shundan keyin ilovaning hech bir qismi `process.env`ni ko'rmaydi.
+Clean code nuqtai nazaridan bunga uchinchi qadamni qo'shamiz: **config'ni chegarada bir marta parse qiling**. Bu Alexis King'ning "Parse, don't validate" g'oyasining (42-dars) aniq qo'llanilishi: ilova start bo'lganda `process.env`ning satrlari tiplangan, tekshirilgan, o'zgarmas obyektga aylantiriladi. Agar aylantirish muvaffaqiyatsiz bo'lsa, ilova start bo'lmaydi. Shundan keyin ilovaning hech bir qismi `process.env`ni ko'rmaydi.
 
 ## Chuqurroq: dizayn qarorlari
 

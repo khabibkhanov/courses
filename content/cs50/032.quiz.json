@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Nima uchun `[1, \"salom\", 3.5]` ro'yxatida `lst[2]` ga murojaat ro'yxat uzunligidan qat'i nazar O(1)?",
+      "q": "Max-priority queue (eng katta ustuvorlik birinchi chiqadi) yordamida stack (LIFO) ni ifodalamoqchisiz. Yangi elementlarga qanday ustuvorlik berish kerak?",
       "options": [
-        "Ro'yxat ichida obyektlarning o'zi emas, bir xil o'lchamdagi pointerlar massivi turadi; manzil = boshi + i x pointer o'lchami",
-        "Python har elementni hash qilib, hash table'dan topadi",
-        "Ro'yxat linked list, lekin CPython oxirgi uchta elementni keshlaydi",
-        "Har xil tipli ro'yxatlarda indekslash aslida O(n)"
-      ],
-      "answer": 0,
-      "why": "CPython list - pointerlarning dinamik massivi. Har katak bitta pointer bo'lgani uchun 11-darsdagi indekslash formulasi ishlaydi."
-    },
-    {
-      "q": "CPython list sig'imini taxminan 1.125 koeffitsiyent bilan o'stiradi. Bu `append` narxiga qanday ta'sir qiladi?",
-      "options": [
-        "append O(n) ga aylanadi, chunki o'sish juda kichik",
-        "Har resize ikki barobar o'sishdagidan ko'proq ko'chirishga olib keladi, lekin geometrik o'sish bo'lgani uchun append baribir amortized O(1)",
-        "append O(log n) bo'ladi",
-        "Hech qanday ko'chirish bo'lmaydi, chunki Python linked list ishlatadi"
+        "Hamma elementga bir xil ustuvorlik",
+        "Har yangi elementga avvalgilaridan kattaroq ustuvorlik (masalan, o'sib boruvchi hisoblagich)",
+        "Har yangi elementga avvalgilaridan kichikroq ustuvorlik",
+        "Tasodifiy ustuvorlik, chunki heap o'zi tartiblaydi"
       ],
       "answer": 1,
-      "why": "Koeffitsiyent r > 1 bo'lsa, n append'dagi ko'chirishlar taxminan n / (r - 1): r = 1.125 da taxminan 8n. Bu n ga proporsional, demak append boshiga o'zgarmas son."
+      "why": "Eng katta ustuvorlik birinchi chiqsa, oxirgi kirgan eng katta ustuvorlikka ega bo'lishi kerak: bu LIFO. Kamayuvchi ustuvorlik esa queue (FIFO) beradi."
     },
     {
-      "q": "100 000 ta mijoz ID si ro'yxatda turibdi. Har kecha 50 000 ta to'lovning ID si shu ro'yxatda bormi-yo'qmi tekshiriladi (`if pid in ids:`). Eng yaxshi tuzatish?",
+      "q": "0-asosli massivda saqlangan binary heapda indeks 9 dagi tugunning otasi va bolalari qaysi indekslarda?",
       "options": [
-        "Ro'yxatni har tekshiruvdan oldin saralash",
-        "`ids` ni tuple'ga aylantirish",
-        "Siklni list comprehension bilan yozish",
-        "Sikldan oldin bir marta `ids = set(ids)`: jami O(n + m), har tekshiruv o'rtacha O(1)"
+        "Ota 5, bolalar 18 va 19",
+        "Ota 4, bolalar 18 va 19",
+        "Ota 3, bolalar 19 va 20",
+        "Ota 4, bolalar 19 va 20"
       ],
       "answer": 3,
-      "why": "`in` ro'yxatda O(n): 50 000 x 100 000 = 5 x 10⁹ solishtirishgacha. set'da hash bilan o'rtacha O(1); qurish narxi O(n) bir marta to'lanadi."
+      "why": "parent = (9 - 1) / 2 = 4, left = 2 · 9 + 1 = 19, right = 2 · 9 + 2 = 20. 1-asosli kitob formulasi (2i, 2i + 1) bu yerda noto'g'ri."
     },
     {
-      "q": "Navbatdagi vazifalar `tasks.pop(0)` bilan olinadi va n = 200 000 vazifada dastur juda sekin. Sabab va yechim?",
+      "q": "n = 1 000 000 elementli binary heapda `extract_min` eng yomon holatda nechta taqqoslash qiladi?",
       "options": [
-        "`pop(0)` keyingi barcha pointerlarni bir katak suradi, O(n), jami O(n²); `collections.deque` va `popleft` O(1)",
-        "`pop(0)` xotirani bo'shatmaydi; `del tasks[0]` tezroq",
-        "Ro'yxat juda katta, uni bir nechta kichik ro'yxatga bo'lish kerak",
-        "`pop(0)` ro'yxatni saralaydi; `sort` ni o'chirish kerak"
+        "Taxminan 38: balandlik ⌊log₂ n⌋ = 19, har sathda 2 taqqoslash",
+        "Taxminan 19: har sathda bitta taqqoslash yetadi",
+        "Taxminan 500 000: ildizdan keyin yarim massivni ko'rish kerak",
+        "1 000 000: eng kichigini qaytadan qidirish kerak"
       ],
       "answer": 0,
-      "why": "Ro'yxat boshidan o'chirish 27-darsdagi oddiy massivli queue muammosi. deque ikki uchda O(1) amallar beradi."
+      "why": "2¹⁹ = 524 288 <= 10⁶ < 2²⁰, demak balandlik 19. Sift-down har sathda ikkala bolani va otani solishtiradi: 2 · 19 = 38. Tartibsiz massivda esa million taqqoslash kerak bo'lardi."
     },
     {
-      "q": "Qaysi biri `dict` kaliti bo'la oladi?",
+      "q": "Qaysi massiv to'g'ri min-heap (0-asosli indekslar)?",
       "options": [
-        "`[2026, 11]`",
-        "`{\"yil\": 2026}`",
-        "`(2026, 11)`",
-        "`(2026, [11])`"
+        "[2, 5, 3, 4, 6, 9, 1]",
+        "[1, 3, 2, 4, 5, 6, 0]",
+        "[2, 5, 3, 9, 6, 4, 8]",
+        "[3, 2, 4, 5, 6, 7, 8]"
       ],
       "answer": 2,
-      "why": "Kalit hashable bo'lishi kerak. Elementlari hashable bo'lgan tuple hashable; list va dict o'zgaruvchan, ichida list bo'lgan tuple esa hash qilinmaydi."
+      "why": "[2, 5, 3, 9, 6, 4, 8] da har ota o'z bolalaridan kichik: 2 <= 5, 3; 5 <= 9, 6; 3 <= 4, 8. Boshqalarida ildizdan kichik kalit bor yoki ota o'z bolasidan katta (3 > 1, 4 > 0, 3 > 2)."
     },
     {
-      "q": "Nima uchun Python o'zgaruvchan ro'yxatni dict kaliti qilishga umuman ruxsat bermaydi?",
+      "q": "Min-heap [4, 9, 6, 12, 10, 8, 7] ga 5 qo'shildi. Sift-up dan keyin massiv qanday bo'ladi?",
       "options": [
-        "Ro'yxatlar xotirada juda ko'p joy egallaydi",
-        "Kalit qo'shilgandan keyin ro'yxat o'zgarsa, uning hash qiymati ham o'zgaradi va kalit o'z katagida topilmay qoladi",
-        "Ro'yxatlarni `==` bilan solishtirib bo'lmaydi",
-        "Hash funksiya faqat satrlar uchun ishlaydi"
+        "[4, 9, 6, 5, 10, 8, 7, 12]",
+        "[4, 5, 6, 9, 10, 8, 7, 12]",
+        "[5, 4, 6, 9, 10, 8, 7, 12]",
+        "[4, 9, 6, 12, 10, 8, 7, 5]"
       ],
       "answer": 1,
-      "why": "Hash table kalitni hash bo'yicha joylaydi (30-dars). Mazmun o'zgarsa, yangi hash boshqa katakni ko'rsatadi va eski joydagi obyekt endi teng emas: kalit lug'at ichida yo'qoladi."
+      "why": "5 indeks 7 ga tushadi. Ota indeks 3 (12): almashadi; ota indeks 1 (9): almashadi; ota indeks 0 (4): 4 < 5, to'xtaydi. Natija [4, 5, 6, 9, 10, 8, 7, 12]."
     },
     {
-      "q": "Quyidagi kod nima chiqaradi?\n\nd = {\"b\": 1, \"a\": 2}\nd[\"c\"] = 3\nd[\"b\"] = 10\nprint(list(d))",
+      "q": "Min-heap [3, 8, 5, 10, 9, 7, 6] dan `extract_min` bajarildi. Natijaviy massiv qanday?",
       "options": [
-        "['a', 'b', 'c']",
-        "Tartib har ishga tushirishda boshqacha",
-        "['c', 'b', 'a']",
-        "['b', 'a', 'c']"
+        "[5, 8, 6, 10, 9, 7]",
+        "[6, 8, 5, 10, 9, 7]",
+        "[5, 8, 7, 10, 9, 6]",
+        "[8, 5, 6, 10, 9, 7]"
+      ],
+      "answer": 0,
+      "why": "3 qaytariladi, oxirgi element 6 ildizga ko'chadi: [6, 8, 5, 10, 9, 7]. Bolalar 8 va 5; kichigi 5 < 6, almashadi. Indeks 2 ning bolasi 7 (indeks 5): 7 < 6 emas, to'xtaydi."
+    },
+    {
+      "q": "Sift-down da ota kalit nega chap bola bilan emas, ikki bolaning **kichigi** bilan almashtiriladi (min-heap)?",
+      "options": [
+        "Chap bola doim o'ngdan katta bo'ladi",
+        "Kichik bola bilan almashtirish massivni qisqartirishga imkon beradi",
+        "Bu faqat tezlik uchun, to'g'rilikka ta'sir qilmaydi",
+        "Katta bola ota bo'lib qolsa, u o'z akasidan katta bo'lib, heap xossasi buziladi"
       ],
       "answer": 3,
-      "why": "Python 3.7 dan dict qo'shilish tartibini saqlashi til kafolati. Mavjud kalitning qiymatini yangilash tartibni o'zgartirmaydi; dict kalitlarni saralamaydi."
+      "why": "Kichik bola yangi ota bo'lsa, u o'z akasidan ham, pastga tushgan kalitdan ham kichik: xossa saqlanadi. Katta bola bilan almashtirilsa, aka-uka orasida ota > bola holati paydo bo'ladi."
     },
     {
-      "q": "a = [[1, 2], [3]]\nb = a.copy()\nb[0].append(9)\nb.append([4])\nprint(a)\n\nNatija qanday?",
+      "q": "Nega n elementli massivdan heap qurish (Floyd heapify) O(n log n) emas, O(n)?",
       "options": [
-        "[[1, 2], [3]]",
-        "[[1, 2, 9], [3]]",
-        "[[1, 2, 9], [3], [4]]",
-        "[[1, 2], [3], [4]]"
-      ],
-      "answer": 1,
-      "why": "`copy()` shallow copy: tashqi ro'yxat yangi (shuning uchun `[4]` a ga qo'shilmaydi), lekin ichki ro'yxatlar umumiy (shuning uchun 9 a da ham ko'rinadi). Mustaqil nusxa uchun `copy.deepcopy`."
-    },
-    {
-      "q": "`board = [[\".\"] * 3] * 3` dan keyin `board[1][1] = \"X\"` qilindi. Nima uchun uchala qatorning o'rtasida X paydo bo'ldi?",
-      "options": [
-        "`* 3` ichki ro'yxatning nusxalarini emas, unga pointerni uch marta takrorlaydi: uchala qator bitta obyekt",
-        "Python ikki o'lchovli ro'yxatlarni qo'llab-quvvatlamaydi",
-        "\".\" satri immutable bo'lgani uchun Python uni hamma joyda almashtiradi",
-        "Indekslash 1 dan boshlanadi"
-      ],
-      "answer": 0,
-      "why": "Bu mutable aliasing: tashqi ro'yxatning uchta katagi bitta ichki ro'yxatga qaraydi. To'g'risi `[[\".\"] * 3 for _ in range(3)]` - har qadamda yangi ro'yxat."
-    },
-    {
-      "q": "Log faylidan har bir IP manzil necha marta uchraganini sanab, eng faol 10 tasini topish kerak. Eng mos tanlov?",
-      "options": [
-        "Ro'yxat va har IP uchun `lst.count(ip)` - O(n²)",
-        "`deque(maxlen=10)` ga hamma IP larni qo'shish",
-        "`collections.Counter(ips).most_common(10)` - har element o'rtacha O(1) bilan sanash",
-        "IP larni `set` ga qo'shib, `len` ni olish"
+        "Chunki har `sift_down` O(1) vaqt oladi",
+        "Chunki heapify faqat ildizni tuzatadi",
+        "Chunki tugunlarning ko'pi pastda: balandligi h bo'lgan tugunlar ~n / 2^(h+1) ta va yig'indi h / 2^h = 2 ga yaqinlashadi",
+        "Chunki massiv oldindan saralangan bo'ladi"
       ],
       "answer": 2,
-      "why": "Counter - sanash uchun dict (hash table): bir o'tishda O(n) sanaydi va most_common eng ko'plarini qaytaradi. set faqat takrorlanmaslarni saqlaydi, sonini emas."
+      "why": "Yarmi barglar (narxi 0), to'rtdan biri 1 sath tushadi va hokazo. Jami almashtirishlar n ni oshmaydi, taqqoslashlar 2n ni. n ta `insert` esa eng yomon holatda n log n."
+    },
+    {
+      "q": "Cheklangan xotirada eng yomon holatda ham O(n log n) kafolat kerak, stable bo'lish shart emas. Qaysi saralash mos?",
+      "options": [
+        "Merge sort: u in-place va stable",
+        "Heapsort: O(1) qo'shimcha xotira, eng yomon holat Θ(n log n)",
+        "Insertion sort: tasodifiy kirishda Θ(n) ishlaydi",
+        "Selection sort: u stable va tez"
+      ],
+      "answer": 1,
+      "why": "Heapsort in-place va eng yomon holatda ham n log n. Merge sort odatda O(n) qo'shimcha massiv talab qiladi, insertion va selection esa eng yomon holatda Θ(n²). Narxi: heapsort stable emas."
+    },
+    {
+      "q": "Oqimda 10⁹ ta son keladi, ularning eng katta 100 tasini topish kerak. Qaysi yondashuv eng mos?",
+      "options": [
+        "Hammasini massivga yig'ib, saralash",
+        "100 elementli max-heap, har yangi son uchun ildizni almashtirish",
+        "Saralangan massiv, har yangi sonni to'g'ri joyga qo'yish",
+        "100 elementli min-heap: yangi son ildizdan katta bo'lsagina ildizni almashtirib sift-down qilish"
+      ],
+      "answer": 3,
+      "why": "Min-heap ildizida hozirgi 100 ta eng kattaning eng kichigi turadi; undan kichik son kirmaydi. Xotira O(K), vaqt O(n log K), ko'p son uchun faqat bitta taqqoslash."
     }
   ]
 }
