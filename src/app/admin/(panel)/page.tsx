@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { db } from "@/lib/db";
+import { lessonDb } from "@/lib/renumber-db";
 import { requireAdmin } from "@/lib/auth";
 import { getCourse, listCourses, syllabus } from "@/lib/content";
 import { CopyButton } from "@/components/copy-button";
@@ -19,7 +19,7 @@ const fmt = (n: number) => n.toFixed(1).replace(".", ",");
 
 export default async function AdminPage() {
   await requireAdmin();
-  const sql = db();
+  const sql = await lessonDb();
   if (!sql) {
     return (
       <Shell>

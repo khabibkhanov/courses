@@ -197,7 +197,7 @@ Dars nomlari yakuniy emas: manbalar tekshirilganda aniqlashtiriladi (masalan, To
 99. Case study: avtopark platformasining to'liq xavfsizlik auditi
 100. Capstone: zaif servisni mustahkamlash
 
-Boshqa kurslar bilan kesishish: CS50 50-51-darslar va Go 87-dars xavfsizlikka kirish darajasida; System Design 8-moduli infratuzilma darajasida. AppSec ularni takrorlamaydi, kerak joyda havola beradi.
+Boshqa kurslar bilan kesishish: CS50 59, 60 va 62-darslar va Go 87-dars xavfsizlikka kirish darajasida; System Design 8-moduli infratuzilma darajasida. AppSec ularni takrorlamaydi, kerak joyda havola beradi.
 
 ## Kod o'zgarishlari (kontentdan tashqari)
 

@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { RENUMBER, renumberKeys } from "./renumber";
 
 /**
- * Dars progressi brauzerda (localStorage), kalit `progress:<kurs>`.
+ * Dars progressi brauzerda (localStorage), kalit `progress:<kurs>` (qayta raqamlangan kursda `progress:<kurs>@<qadam>`).
  * Keyin akkaunt qo'shilganda faqat shu modul almashadi.
  */
 export type LessonProgress = {
@@ -20,24 +20,40 @@ export type LessonProgress = {
 export type CourseProgress = Record<string, LessonProgress>;
 
 const EMPTY: CourseProgress = Object.freeze({}) as CourseProgress;
-const key = (course: string) => `progress:${course}`;
+
+/**
+ * Kurs kalitlari, eskidan yangiga: `progress:<kurs>`, keyin har qayta raqamlash qadamidan keyingisi
+ * `progress:<kurs>@<qadam>` (src/lib/renumber.ts). Yangi raqamlar alohida kalitda: deploy'dan oldin
+ * ochilgan tabdagi eski kod eski kalitga yozadi va ko'chirilgan progressni buzmaydi.
+ */
+const keys = (course: string) => [
+  `progress:${course}`,
+  ...(RENUMBER[course] ?? []).map((s) => `progress:${course}@${s.id}`),
+];
+const key = (course: string) => keys(course).at(-1)!;
 
 // Eski alohida saytlardagi kalitlar: birinchi o'qishda yangi kalitga ko'chiriladi.
 const LEGACY: Record<string, string> = { "system-design": "sd-uz-progress", cs50: "cs50-uz-progress" };
 
 const cache = new Map<string, CourseProgress>();
 
-// Qo'llangan qayta raqamlash qadamlari (src/lib/renumber.ts): kalit `progress-renumber:<kurs>`.
-const renumberKey = (course: string) => `progress-renumber:${course}`;
-
 /**
- * Progressni kurs qadamlari bo'yicha yangi dars raqamlariga ko'chiradi. Bo'lingan darsda progress
- * birinchi qismga o'tadi, mashqlar (blok tartibi o'zgargan) olib tashlanadi.
+ * Progressni `from`-qadamdan boshlab yangi dars raqamlariga ko'chiradi. Bo'lingan yoki playground
+ * tartibi o'zgargan darsda mashqlar (blok tartib raqami bo'yicha saqlanadi) olib tashlanadi.
  */
-function renumber(course: string, value: CourseProgress, applied: string[]): CourseProgress {
+function renumber(course: string, value: CourseProgress, from: number): CourseProgress {
   return (RENUMBER[course] ?? [])
-    .filter((s) => !applied.includes(s.id))
+    .slice(from)
     .reduce((acc, step) => renumberKeys(acc, step, ({ exercises: _, ...rest }) => rest), value);
+}
+
+function write(course: string, value: CourseProgress): boolean {
+  try {
+    localStorage.setItem(key(course), JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
 }
 const listeners = new Set<() => void>();
 
@@ -62,16 +78,30 @@ function read(course: string): CourseProgress {
   if (hit) return hit;
   let value = EMPTY;
   try {
-    const current = localStorage.getItem(key(course));
-    const legacy = LEGACY[course] ? localStorage.getItem(LEGACY[course]) : null;
-    value = parse(current) ?? parse(legacy) ?? EMPTY;
-    const steps = (RENUMBER[course] ?? []).map((s) => s.id);
-    const applied: string[] = JSON.parse(localStorage.getItem(renumberKey(course)) ?? "[]");
-    const pending = value !== EMPTY && steps.some((id) => !applied.includes(id));
-    if (pending) value = renumber(course, value, applied);
-    const migrated = value !== EMPTY && (pending || current === null || current.trimStart().startsWith("["));
-    if (migrated) localStorage.setItem(key(course), JSON.stringify(value));
-    if (steps.length && applied.length !== steps.length) localStorage.setItem(renumberKey(course), JSON.stringify(steps));
+    const ks = keys(course);
+    const current = localStorage.getItem(ks.at(-1)!);
+    const parsed = parse(current);
+    if (parsed) {
+      value = parsed;
+      // Clean Code eski formati (massiv) yangi formatda qayta yoziladi.
+      if (current!.trimStart().startsWith("[")) write(course, value);
+    } else {
+      // Eng yangi eski kalitdan (yoki eski saytdan) olib, qolgan qadamlarni qo'llaymiz.
+      let from = -1;
+      let source: CourseProgress | null = null;
+      for (let i = ks.length - 2; i >= 0 && !source; i--) {
+        source = parse(localStorage.getItem(ks[i]));
+        from = i;
+      }
+      if (!source && LEGACY[course]) {
+        source = parse(localStorage.getItem(LEGACY[course]));
+        from = 0;
+      }
+      if (source) {
+        value = renumber(course, source, from);
+        write(course, value);
+      }
+    }
   } catch {
     value = EMPTY;
   }
@@ -103,11 +133,8 @@ export function saveProgress(course: string, n: number, patch: Partial<LessonPro
   const prev = store[n] ?? { passed: false, score: 0 };
   const exercises = patch.exercises ? { ...prev.exercises, ...patch.exercises } : prev.exercises;
   const next = { ...store, [n]: { ...prev, ...patch, exercises, passed: prev.passed || Boolean(patch.passed) } };
-  try {
-    localStorage.setItem(key(course), JSON.stringify(next));
-  } catch {
-    // Saqlab bo'lmasa ham sessiya davomida ishlayveradi.
-  }
+  // Saqlab bo'lmasa ham sessiya davomida ishlayveradi.
+  write(course, next);
   cache.set(course, next);
   listeners.forEach((l) => l());
 }
@@ -121,22 +148,18 @@ export function importProgress(course: string, raw: string): number {
   // Eski saytlar qayta raqamlashdan oldingi raqamlar bilan yuboradi.
   const parsed = parse(raw);
   if (!parsed) return 0;
-  const incoming = renumber(course, parsed, []);
-  const store = { ...read(course) };
+  const incoming = renumber(course, parsed, 0);
+  const merged = { ...read(course) };
   let added = 0;
   for (const [n, p] of Object.entries(incoming)) {
-    const prev = store[n];
+    const prev = merged[n];
     if (p.passed && !prev?.passed) added++;
-    store[n] = prev
+    merged[n] = prev
       ? { ...p, ...prev, passed: prev.passed || p.passed, score: Math.max(prev.score ?? 0, p.score ?? 0) }
       : p;
   }
-  try {
-    localStorage.setItem(key(course), JSON.stringify(store));
-  } catch {
-    return 0;
-  }
-  cache.set(course, store);
+  if (!write(course, merged)) return 0;
+  cache.set(course, merged);
   listeners.forEach((l) => l());
   return added;
 }

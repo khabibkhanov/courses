@@ -1,6 +1,6 @@
 import { after } from "next/server";
 import { z } from "zod";
-import { db } from "@/lib/db";
+import { lessonDb } from "@/lib/renumber-db";
 import { getCourse, publishedNumbers } from "@/lib/content";
 import { CONTEXT_LEN, FEEDBACK_COMMENT_MAX, FEEDBACK_KIND_KEYS, FEEDBACK_PER_HOUR, QUOTE_MAX } from "@/lib/feedback";
 import { fail, ipHash, overHourlyLimit } from "@/lib/request";
@@ -20,7 +20,7 @@ const body = z.object({
 });
 
 export async function POST(request: Request) {
-  const sql = db();
+  const sql = await lessonDb();
   if (!sql) return fail(503, "Izoh qabul qilish hali yoqilmagan.");
 
   const parsed = body.safeParse(await request.json().catch(() => null));

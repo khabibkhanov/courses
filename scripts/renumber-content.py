@@ -19,6 +19,9 @@ step = next(s for s in json.loads((root / "renumber.json").read_text()) if s["id
 m = {int(k): v for k, v in step["map"].items()}
 split = {int(k) for k in step["split"]}
 
+# Boshqa kurs nomi yaqin turgan havola o'sha kursga tegishli: o'zgartirilmaydi, ko'rib chiqishga chiqadi.
+OTHER = re.compile(r"(System Design|Clean Code|Go|AppSec|Rust)\b[^.\n]{0,40}$")
+
 # "12-dars", "12-13-darslar", "12 va 14-darslarda", "3, 5-dars" - oxirgi raqamdan keyin "-dars".
 REF = re.compile(r"(?<![\d.])((?:\d+\s*(?:,\s*|\s+va\s+|-|\s-\s)\s*)*\d+)(-dars)")
 review: list[str] = []
@@ -26,6 +29,9 @@ review: list[str] = []
 def remap(text: str, where: str) -> str:
     def one(mt: re.Match) -> str:
         nums = mt.group(1)
+        if OTHER.search(text[max(0, mt.start() - 60):mt.start()]):
+            review.append(f"{where} (boshqa kurs?): ...{text[max(0, mt.start() - 80):mt.end() + 40]}...".replace("\n", " "))
+            return mt.group(0)
         if any(int(x) in split for x in re.findall(r"\d+", nums)):
             review.append(f"{where}: ...{text[max(0, mt.start() - 80):mt.end() + 40]}...".replace("\n", " "))
         new = re.sub(r"\d+", lambda x: str(m.get(int(x.group()), int(x.group()))), nums)
@@ -34,6 +40,9 @@ def remap(text: str, where: str) -> str:
 
 # 1) fayllar: avval vaqtinchalik nomga, keyin yangisiga (to'qnashuvsiz).
 moves = [(o, n) for o, n in m.items() if o != n]
+missing = [f"{o:03d}{ext}" for o, _ in moves for ext in (".md", ".quiz.json") if not (root / f"{o:03d}{ext}").exists()]
+if missing:
+    sys.exit(f"fayl yo'q, hech narsa ko'chirilmadi: {', '.join(missing)}")
 for o, _ in moves:
     for ext in (".md", ".quiz.json"):
         subprocess.run(["git", "mv", root / f"{o:03d}{ext}", root / f"tmp-{o:03d}{ext}"], check=True)
