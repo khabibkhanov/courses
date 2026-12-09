@@ -26,10 +26,10 @@
     {
       "q": "FLP teoremasi aynan nimani isbotlaydi?",
       "options": [
-        "Paxos va Raft noto'g'ri algoritmlar",
+        "Paxos va Raft noto'g'ri algoritmlar va ularni ishlatib bo'lmaydi",
         "Taqsimlangan tizimda consensus hech qachon erishilmaydi",
         "Xabarlar yo'qolsa, safety'ni saqlab bo'lmaydi",
-        "Asynchronous tizimda bitta crash bo'lishi mumkin bo'lsa, deterministik algoritm har bir ijroda yakunlanishni kafolatlay olmaydi"
+        "Asynchronous tizimda bitta crash bilan deterministik algoritm har ijroda yakunlanmasligi mumkin"
       ],
       "answer": 3,
       "why": "FLP termination kafolatini taqiqlaydi, safety'ni emas. Amalda partial synchrony, timeout va randomizatsiya bilan aylanib o'tiladi."
@@ -103,10 +103,10 @@
     {
       "q": "Nega 10 000 nuqta/s GPS telemetriyasini har bir nuqta uchun consensus orqali o'tkazish yomon g'oya?",
       "options": [
-        "FLP tufayli nuqtalar yo'qoladi",
-        "Har bir nuqta majority round-trip va fsync talab qiladi, nuqtalar esa idempotent va tartib device_time bilan beriladi - qaror kerak emas",
-        "Consensus faqat 3 tugunda ishlaydi",
-        "Consensus GPS koordinatalarini saqlay olmaydi"
+        "FLP tufayli har bir nuqta yo'qoladi",
+        "Har nuqta majority round-trip va fsync talab qiladi, ma'lumot esa idempotent va tartibli: qaror kerak emas",
+        "Consensus faqat 3 tugunli klasterda ishlay oladi",
+        "Consensus sonli qiymatlarni, masalan koordinatalarni, saqlay olmaydi"
       ],
       "answer": 1,
       "why": "Consensus qaror kerak bo'lgan kichik metadata uchun. Yuqori throughput, konfliktsiz ma'lumotga uning narxi oqlanmaydi."

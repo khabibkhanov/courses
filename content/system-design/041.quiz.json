@@ -6,7 +6,7 @@
       "options": [
         "Ular 2PC o'rniga 3PC ishlatadi va tarmoq kechikishi chegaralangan deb hisoblaydi",
         "Ishtirokchilar kutish vaqti tugagach o'zlari abort qiladi va keyin koordinator bilan solishtiradi",
-        "Koordinator va ishtirokchilar consensus guruhlari: prepare va qaror kvorum bilan saqlanadi, yangi lider davom ettiradi",
+        "Ikkalasi ham consensus guruhi: prepare va qaror kvorum bilan loglanadi, yangi lider davom ettiradi",
         "Barcha tranzaksiyalar faqat bitta range ichida bajariladi va 2PC umuman kerak bo'lmaydi"
       ],
       "answer": 2,
@@ -29,7 +29,7 @@
         "Bitta aniq vaqt belgisi, shuning uchun hech qanday kutish yoki oracle kerak bo'lmaydi",
         "Mantiqiy hisoblagich, hodisalarni sababiy tartiblash uchun va soatdan mustaqil",
         "Eng yaqin time master'ning GPS vaqti, xato chegarasi haqida ma'lumotsiz",
-        "[earliest, latest] oraliq: haqiqiy vaqt shu oraliqda ekani kafolatlanadi, xatoni ochiq hisobga olish mumkin"
+        "[earliest, latest] oraliq: haqiqiy vaqt shu oraliqda ekani kafolatlanadi"
       ],
       "answer": 3,
       "why": "TrueTime xatoni yashirmaydi, oraliq sifatida beradi. Commit wait shu oraliqdan foydalanib tartibni kafolatlaydi."
@@ -38,9 +38,9 @@
       "q": "CockroachDB TrueTime'siz ishlaydi. Tranzaksiya o'qiyotganda uncertainty interval ichida yozilgan qiymatga duch kelsa nima qiladi?",
       "options": [
         "Qiymatni e'tiborsiz qoldiradi, chunki u albatta kelajakda yozilgan deb hisoblaydi",
-        "Vaqt belgisini shu qiymatdan keyinga suradi va o'qishlarni yangilaydi, kerak bo'lsa qayta boshlaydi (read restart)",
+        "Vaqt belgisini qiymatdan keyinga suradi va o'qishni yangilaydi, kerak bo'lsa qayta boshlaydi (read restart)",
         "Barcha tugunlar soatini vaqtincha to'xtatib, qayta sinxronlaydi va o'qishni davom ettiradi",
-        "Commit wait qiladi va kamida 2ε kutadi, keyin qiymatni ko'radi"
+        "Commit wait qiladi va kamida 2ε kutadi, keyin qiymatni ko'radi, xuddi Spanner kabi"
       ],
       "answer": 1,
       "why": "Qiymat oldin yoki keyin bo'lganini bilib bo'lmaydi, xavfsiz yo'li - vaqt belgisini surish yoki restart. Noaniqlik narxi o'qishda to'lanadi."
@@ -70,9 +70,9 @@
     {
       "q": "Dashboard C regionda, leaseholder A regionda (RTT 70 ms). Dashboard 5-10 soniya eski ma'lumotni qabul qila oladi. Eng yaxshi yechim?",
       "options": [
-        "Barcha replikalarni C ga ko'chirib, yozuvni sekinlashtirish",
-        "Leaseholder'ni o'chirib, ixtiyoriy replikadan izchil o'qish",
-        "max-offset ni 0 ga tushirish va soatni qo'lda sozlash",
+        "Barcha replikalarni C regionga ko'chirib, yozuv kvorumini shu yerga yaqinlashtirish",
+        "Leaseholder'ni o'chirib, ixtiyoriy replikadan to'liq izchil o'qishni yoqish",
+        "max-offset ni 0 ga tushirib, tugunlar soatini qo'lda sozlab chiqish",
         "Follower read (AS OF SYSTEM TIME follower_read_timestamp()): lokal replikadan stale o'qish"
       ],
       "answer": 3,
@@ -81,10 +81,10 @@
     {
       "q": "Quyidagilardan qaysi biri Spanner va CockroachDB orasidagi to'g'ri farq?",
       "options": [
-        "Spanner Raft, CockroachDB Paxos ishlatadi va bu ularning asosiy farqi",
+        "Spanner Raft, CockroachDB Paxos ishlatadi va aynan shu ularning asosiy farqi",
         "Spanner noaniqlikni yozuvda (commit wait), CockroachDB o'qishda (uncertainty interval, restart) to'laydi",
-        "CockroachDB'da commit wait bor, Spanner'da esa yo'q",
-        "Ikkalasi ham noaniqlikni GPS va atom soat bilan yo'qotadi"
+        "CockroachDB'da commit wait bor, Spanner'da esa yo'q, chunki u soatga tayanmaydi",
+        "Ikkalasi ham noaniqlikni GPS va atom soatlar yordamida butunlay yo'qotadi"
       ],
       "answer": 1,
       "why": "Spanner Paxos va TrueTime (apparat) ishlatadi, CockroachDB Raft va HLC. Noaniqlik narxi birida yozuvda, ikkinchisida o'qishda."

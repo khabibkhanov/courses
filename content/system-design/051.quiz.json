@@ -15,10 +15,10 @@
     {
       "q": "Command handler bazaga yozadi, keyin Kafka'ga hodisa yuboradi. Ikkalasi orasida jarayon qulasa nima bo'ladi?",
       "options": [
-        "Kafka hodisani avtomatik tiklaydi",
-        "Baza tranzaksiyasi orqaga qaytariladi",
-        "Write model o'zgargan, hodisa yo'q - read model abadiy sinxronlashmaydi (dual write muammosi)",
-        "Hech narsa, projection keyinroq bazani o'qiydi"
+        "Kafka hodisani avtomatik tiklaydi, chunki baza yozuvi mavjud",
+        "Baza tranzaksiyasi avtomatik orqaga qaytariladi",
+        "Write model o'zgargan, hodisa yo'q: read model abadiy sinxronlashmaydi (dual write)",
+        "Hech narsa bo'lmaydi, projection keyinroq bazani o'qib oladi"
       ],
       "answer": 2,
       "why": "Baza va broker o'rtasida umumiy tranzaksiya yo'q. Transactional outbox yoki CDC kerak."
@@ -26,10 +26,10 @@
     {
       "q": "Dispetcher haydovchini biriktirish uchun 'haydovchi bo'shmi' tekshiruvini qayerdan qilishi kerak?",
       "options": [
-        "Read model'dan, chunki u tezroq",
-        "Write model'dan (aggregate holatidan), chunki read model eskirgan bo'lishi mumkin",
-        "Elasticsearch'dan",
-        "UI cache'idan"
+        "Read model'dan, chunki u tezroq javob beradi",
+        "Write model'dan (aggregate holati), chunki read model eskirgan bo'lishi mumkin",
+        "Elasticsearch indeksidan, chunki u tez qidiradi",
+        "UI cache'idan, chunki u foydalanuvchiga eng yaqin"
       ],
       "answer": 1,
       "why": "Invariantlar write tomonida tekshiriladi. Eskirgan read model asosidagi qaror ikki marta biriktirishga olib keladi."
@@ -48,10 +48,10 @@
     {
       "q": "Projection read model'ni PostgreSQL'da yangilaydi. Qayta ishga tushganda dublikatni oldini olishning eng ishonchli usuli?",
       "options": [
-        "Kafka auto commit'ga ishonish",
-        "Hodisalarni ikki marta yubormaslikni producer'dan so'rash",
-        "Har safar read model'ni noldan qurish",
-        "Projection pozitsiyasini read model yangilanishi bilan bitta tranzaksiyada saqlash"
+        "Kafka auto commit'ga ishonib, offset'ni avtomatik saqlash",
+        "Producer'dan hodisalarni ikki marta yubormaslikni so'rash",
+        "Har qayta ishga tushganda read model'ni noldan qurish",
+        "Pozitsiyani read model yangilanishi bilan bitta tranzaksiyada saqlash"
       ],
       "answer": 3,
       "why": "Pozitsiya va natija atomik saqlansa, qayta ishga tushganda aniq qayerdan davom etish ma'lum va dublikat yo'q."
@@ -59,10 +59,10 @@
     {
       "q": "Read model Redis'da, tranzaksiya yo'q. Hodisalar ba'zan tartibsiz kelishi mumkin. Eski hodisa yangisini ustidan yozmasligi uchun nima qilish kerak?",
       "options": [
-        "Hech narsa, Redis tez",
-        "Redis'ni PostgreSQL bilan almashtirish",
-        "Har bir yozuvda aggregate versiyasini saqlab, faqat kattaroq versiyani qabul qilish",
-        "TTL qo'yish"
+        "Hech narsa qilmaslik, Redis tez va tartib o'zi saqlanadi",
+        "Redis'ni PostgreSQL bilan almashtirib, tranzaksiya ishlatish",
+        "Har yozuvda aggregate versiyasini saqlab, faqat kattaroq versiyani qabul qilish",
+        "Kalitlarga TTL qo'yib, eskirganlarini o'chirish"
       ],
       "answer": 2,
       "why": "Versiya bilan shartli yozish tartibsizlik va dublikatlardan himoya qiladi."
@@ -70,10 +70,10 @@
     {
       "q": "Foydalanuvchi o'zgarishni saqlagach, ro'yxatda eski holatni ko'radi va qayta bosadi. Qaysi yechim read-your-writes'ni ta'minlaydi?",
       "options": [
-        "Read model'ni o'chirish",
-        "Command javobida versiya qaytarib, query read model shu versiyaga yetguncha kutishi yoki optimistic UI",
-        "Projection'ni sekinlashtirish",
-        "Command'larni sinxron qilish va hech narsa qaytarmaslik"
+        "Read model'ni o'chirib, qaytadan qurish",
+        "Command javobida versiya qaytarib, query shu versiyaga yetguncha kutishi yoki optimistic UI",
+        "Projection'ni sekinlashtirib, command bilan tenglashtirish",
+        "Command'larni sinxron qilib, hech narsa qaytarmaslik"
       ],
       "answer": 1,
       "why": "Versiya bilan kutish, optimistic UI yoki push yangilanish foydalanuvchiga o'z yozuvini ko'rsatadi."
@@ -81,10 +81,10 @@
     {
       "q": "Holat asosidagi CQRS ishlatiladi (event store yo'q), Kafka retention 7 kun. Read model'dagi bug 3 oy oldin kiritilgan, read model'ni tuzatib qayta qurish kerak. Nima qilinadi?",
       "options": [
-        "Kafka topic'ni earliest offset'dan qayta o'qiladi, 3 oylik hodisalar u yerda bor",
-        "Retention'ni 90 kunga uzaytirib, o'tgan hodisalarni tiklanadi",
-        "Read replica nusxasini yangi read model sifatida ishlatiladi",
-        "Write bazasidan backfill qilinadi: joriy holatdan yangi read model quriladi, o'tgan qiymatlar tarixi tiklanmaydi"
+        "Kafka topic'ni earliest offset'dan qayta o'qish: 3 oylik hodisalar u yerda bor",
+        "Retention'ni 90 kunga uzaytirib, o'tgan hodisalarni tiklash",
+        "Read replica nusxasini yangi read model sifatida ishlatish",
+        "Write bazasidan backfill: joriy holatdan yangi read model quriladi, tarix tiklanmaydi"
       ],
       "answer": 3,
       "why": "7 kundan eski hodisalar Kafka'da yo'q, event store ham yo'q. Qayta qurish faqat write bazasidagi joriy holatdan mumkin. Tarixiy holatlar kerak bo'lsa event sourcing yoki audit jadvali oldindan bo'lishi kerak."
@@ -93,9 +93,9 @@
       "q": "Kechasi reconciliation job write va read model'da tenant bo'yicha mashinalar sonini solishtirdi: bitta tenantda read model'da 3 ta kam, projection lag esa nol. Eng ehtimoliy sabab?",
       "options": [
         "Hodisalar yo'qolgan (dual write yoki outbox'siz yozish), shuning uchun lag nol bo'lsa ham read model to'lmaydi",
-        "Projection sekin ishlayapti va navbat to'planyapti",
+        "Projection sekin ishlayapti va navbat to'planib bormoqda",
         "Read model'ga yozuvlar versiya tekshiruvi tufayli ikki marta yozilgan",
-        "Write model'da invariant buzilgan"
+        "Write model'da invariant buzilgan va ortiqcha qatorlar o'chirilgan"
       ],
       "answer": 0,
       "why": "Lag nol bo'lsa, projection hamma kelgan hodisani qayta ishlagan. Yo'qolgan qatorlar hodisa umuman brokerga yetmaganini ko'rsatadi: bu dual write belgisi, davo outbox yoki CDC."

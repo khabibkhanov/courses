@@ -26,10 +26,10 @@
     {
       "q": "Paxos acceptor `promised_n` ni faqat xotirada saqlaydi va qulab qayta tursa nolga tushadi. Nima bo'ladi?",
       "options": [
-        "Acceptor avvalgi va'dasini buzib, eski raqamli taklifni qabul qilishi va ikki xil qiymat tanlanishiga olib kelishi mumkin",
-        "Faqat performance pasayadi",
-        "Klaster avtomatik ravishda Byzantine rejimga o'tadi",
-        "Hech narsa, chunki boshqa acceptor'lar eslab qoladi"
+        "Acceptor va'dasini buzib, eski taklifni qabul qilishi va ikki xil qiymat tanlanishiga olib kelishi mumkin",
+        "Faqat performance pasayadi, chunki acceptor holatni qayta tiklashi kerak bo'ladi",
+        "Klaster avtomatik ravishda Byzantine rejimga o'tadi va yolg'on ovozlarni filtrlaydi",
+        "Hech narsa o'zgarmaydi, chunki boshqa acceptor'lar va'dani eslab qoladi"
       ],
       "answer": 0,
       "why": "Crash-recovery modelida va'da va qabul qilingan qiymat diskda saqlanishi shart; aks holda kvorum kesishishi kafolati ishlamaydi."
@@ -48,10 +48,10 @@
     {
       "q": "Ikki proposer navbatma-navbat kattaroq raqam bilan Prepare yuborib, bir-birining Accept'ini rad ettirmoqda. Bu nima va qanday yechiladi?",
       "options": [
-        "Liveness muammosi (duelli proposer'lar); bitta lider saylash, timeout yoki tasodifiy kechikish bilan",
-        "Network partition; klasterni kattalashtirish kerak",
-        "Disk buzilishi; checksum qo'shish kerak",
-        "Safety buzilishi; Byzantine protokol kerak"
+        "Liveness muammosi (duelli proposer'lar): bitta lider, timeout yoki tasodifiy kechikish bilan yechiladi",
+        "Network partition: klasterni kattalashtirish va tugunlar sonini oshirish kerak",
+        "Disk buzilishi: checksum va holatni tiklash mexanizmi qo'shish kerak",
+        "Safety buzilishi: Byzantine chidamli protokolga o'tish kerak"
       ],
       "answer": 0,
       "why": "Hech narsa tanlanmaydi, lekin noto'g'ri qiymat ham tanlanmaydi. Ajratilgan proposer (lider) progressni ta'minlaydi."

@@ -59,7 +59,7 @@
     {
       "q": "Bir million cache kaliti bitta batch job tomonidan EXPIREAT bilan bir xil vaqt belgisiga qo'yildi. O'sha soniyada qanday xavf bor?",
       "options": [
-        "Active expire sikli ko'p muddati tugagan kalitni tozalaydi va Redis bloklanadi, ustiga hammasi miss beradi",
+        "Active expire sikli ko'p kalitni tozalab Redis ni bloklaydi, ustiga hammasi bir vaqtda miss beradi",
         "Hech qanday xavf yo'q, chunki expire faqat lazy ishlaydi va fonda tozalanmaydi",
         "Redis muddati tugagan kalitlarni umuman o'chirmaydi, ular xotirada abadiy qoladi",
         "Faqat xotira sarfi vaqtincha oshadi, latency ga ta'sir qilmaydi"

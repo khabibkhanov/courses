@@ -26,10 +26,10 @@
     {
       "q": "Redis Cluster ga 3 ta yangi tugun qo'shildi, lekin bitta tugun hamon 100% CPU va tarmoqda. Eng ehtimolli sabab va yechim?",
       "options": [
-        "Slot lar qayta taqsimlanmagan, rebalance kifoya",
-        "Replikalar yetarli emas, yana replika qo'shish kerak",
-        "Hot key: bitta kalit bitta slot da, shuning uchun lokal L1 cache yoki kalit nusxalari kerak",
-        "maxmemory juda kichik"
+        "Slot lar qayta taqsimlanmagan, shuning uchun rebalance qilish kifoya",
+        "Replikalar yetarli emas, shuning uchun yana replika qo'shish kerak",
+        "Hot key: kalit bitta slot da, shuning uchun lokal L1 cache yoki kalit nusxalari kerak",
+        "maxmemory juda kichik, shuning uchun uni oshirish kerak"
       ],
       "answer": 2,
       "why": "Kalit doim bitta slot ga tushadi, tugun qo'shish uni bo'lmaydi. Hot key ni ilova tomonida cache lash yoki nusxalash kerak."
@@ -103,9 +103,9 @@
     {
       "q": "Ko'p regionli tizimda yozish primary ga ketadi, o'qish esa lokal replikadan. Yozgandan keyin cache dan DEL qilinadi, lekin cache baribir eski qiymat bilan qayta to'lmoqda. Eng ishonchli yechim?",
       "options": [
-        "TTL ni oshirish, shunda cache kamroq yangilanadi",
-        "Cache ni butunlay o'chirib, hamma o'qishni bazaga yo'naltirish",
-        "DEL ni ikki marta yuborish, shunda eski qiymat albatta o'chadi",
+        "TTL ni oshirish, shunda cache kamroq yangilanadi va eski qiymat kamroq uchraydi",
+        "Cache ni butunlay o'chirib, hamma o'qishni to'g'ridan-to'g'ri bazaga yo'naltirish",
+        "DEL ni ketma-ket ikki marta yuborish, shunda eski qiymat albatta o'chadi",
         "Invalidatsiyani replika o'zgarishni qo'llagandan keyin, bazaning o'zgarish oqimidan (CDC) qilish"
       ],
       "answer": 3,

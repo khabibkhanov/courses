@@ -4,10 +4,10 @@
     {
       "q": "Gilbert va Lynch isbotida CAP'dagi \"C\" nimani anglatadi?",
       "options": [
-        "ACID'dagi consistency - invariantlar saqlanishi",
-        "Linearizability (atomic consistency) - bitta nusxa va real vaqt tartibi",
-        "Eventual consistency",
-        "Serializability"
+        "ACID'dagi consistency: tranzaksiya invariantlarni saqlashi",
+        "Linearizability (atomic consistency): bitta nusxa va real vaqt tartibi",
+        "Eventual consistency: replikalar oxir-oqibat yaqinlashadi",
+        "Serializability: tranzaksiyalarning ketma-ket bajarilishi"
       ],
       "answer": 1,
       "why": "CAP'dagi C har bir operatsiya bitta markaziy server bajargandek atomik ko'rinishini talab qiladi. Bu ACID'dagi C dan butunlay boshqa narsa."
@@ -15,10 +15,10 @@
     {
       "q": "Jamoa \"bizning tizim CA - partition'ga chidamlilikni qurbon qildik\" deydi. Tizim uch serverda ishlaydi. Eng to'g'ri baho qaysi?",
       "options": [
-        "To'g'ri, CA tizimlar keng tarqalgan",
-        "Partition tarmoq xossasi va tanlab bo'lmaydi; bu aslida partition'dagi xatti-harakat aniqlanmagan degani",
-        "Faqat bitta data-markazda bo'lsa to'g'ri",
-        "Agar sinxron replikatsiya bo'lsa to'g'ri"
+        "To'g'ri: CA tizimlar keng tarqalgan va partition'siz tarmoqda ishlaydi",
+        "Partition tarmoq xossasi, uni tanlab bo'lmaydi; bu aslida partition'dagi xatti-harakat aniqlanmagan degani",
+        "Faqat bitta data-markazda joylashgan bo'lsa, bu da'vo to'g'ri bo'ladi",
+        "Agar sinxron replikatsiya ishlatilsa, bu da'vo to'g'ri bo'ladi"
       ],
       "answer": 1,
       "why": "Bir nechta tugun bo'lsa partition bo'ladi. Haqiqiy tanlov faqat partition paytida C va A orasida."
@@ -26,10 +26,10 @@
     {
       "q": "PostgreSQL primary va bitta async replika. Partition'da replika tomonida yozish mumkin emas, replikadan o'qish esa eskirgan bo'lishi mumkin. CAP bo'yicha bu tizim qanday?",
       "options": [
-        "CP",
-        "AP",
-        "Na CP, na AP: minority tomonda yozish mavjud emas va o'qish linearizable emas",
-        "CA"
+        "CP: minority tomon yozuvni rad etadi va izchillikni saqlaydi",
+        "AP: ikkala tomon ham so'rovlarga javob berishda davom etadi",
+        "Na CP, na AP: minority'da yozish yo'q va replika o'qishi linearizable emas",
+        "CA: tizim partition holatiga umuman tushmaydi"
       ],
       "answer": 2,
       "why": "Kleppmann ko'rsatganidek, ko'p real tizimlar bu ikki yorliqning hech biriga mos kelmaydi."
@@ -37,10 +37,10 @@
     {
       "q": "Gilbert-Lynch ta'rifida availability nimani talab qiladi?",
       "options": [
-        "99.99% so'rovlar 100 ms ichida javob oladi",
+        "99.99% so'rovlar 100 ms ichida javob oladi, shu SLA bajarilishi kerak",
         "Ishlayotgan tugun qabul qilgan har bir so'rov javob bilan tugaydi, vaqt chegarasi yo'q",
-        "Faqat lider tugun javob beradi",
-        "Javob eskirgan bo'lmasligi kerak"
+        "Faqat lider tugun javob beradi, qolganlari so'rovni rad etadi",
+        "Javob doim eng yangi yozuvni ko'rsatishi va eskirgan bo'lmasligi kerak"
       ],
       "answer": 1,
       "why": "Ta'rif: non-failing node qabul qilgan har bir so'rov javob olishi shart; SLA foizlari yoki latency maqolada yo'q."
@@ -59,10 +59,10 @@
     {
       "q": "5 tugunli Raft guruhi 3|2 ga bo'linib qoldi. Qaysi gap to'g'ri?",
       "options": [
-        "Ikkala tomon ham yozuvlarni qabul qiladi",
-        "Minority (2 tugun) yozuvni rad etadi, majority (3) davom etadi va tiklanishda konflikt bo'lmaydi",
-        "Hech bir tomon ishlamaydi",
-        "Majority tomoni ham ovoz yetishmasligi uchun to'xtaydi"
+        "Ikkala tomon ham yozuvlarni qabul qiladi va keyin birlashtiradi",
+        "Minority (2) yozuvni rad etadi, majority (3) davom etadi, tiklanishda konflikt yo'q",
+        "Hech bir tomon ishlamaydi, chunki guruh to'liq a'zolikni talab qiladi",
+        "Majority tomoni ham to'xtaydi, chunki 5 tugundan 4 ovoz kerak"
       ],
       "answer": 1,
       "why": "3 tugun majority, ular lider saylab commit qiladi. 2 tugun ovoz yig'a olmaydi, shuning uchun minority yozuvi yo'q va konflikt ham yo'q."
@@ -70,10 +70,10 @@
     {
       "q": "Brewer 2017 yilda Spanner'ni \"amalda CA\" deyish mumkinligini nima bilan asoslaydi?",
       "options": [
-        "TrueTime CAP teoremasini aylanib o'tadi",
+        "TrueTime CAP teoremasini aylanib o'tadi va uni bekor qiladi",
         "Spanner partition paytida ham linearizability va to'liq mavjudlikni beradi",
-        "Google xususiy tarmog'i tufayli partition juda kam, mavjudlik 5 ta to'qqizdan yuqori, lekin texnik jihatdan u CP",
-        "Spanner eventual consistency ishlatadi"
+        "Google xususiy tarmog'i tufayli partition kam, mavjudlik 5 ta to'qqiz atrofida, lekin u texnik CP",
+        "Spanner eventual consistency ishlatadi va shu sabab mavjud"
       ],
       "answer": 2,
       "why": "CAP chegarasi saqlanadi: partition bo'lsa Spanner consistency'ni tanlaydi. Faqat partition ehtimoli infratuzilma tufayli juda past."
@@ -82,9 +82,9 @@
       "q": "Yilda 20 daqiqa partition, 1000 yozuv/s. Sinxron majority har yozuvga +25 ms qo'shadi. Bu PACELC haqida nimani ko'rsatadi?",
       "options": [
         "L va C trade-off'i yilning har soniyasida, A va C esa faqat 20 daqiqada ta'sir qiladi",
-        "Partition qarori muhimroq, chunki ma'lumot yo'qotadi",
-        "Latency ahamiyatsiz",
-        "Sinxron majority partition'ni yo'q qiladi"
+        "Partition qarori muhimroq, chunki u ma'lumot yo'qotishga olib keladi",
+        "Latency ahamiyatsiz, chunki 25 ms foydalanuvchi sezmaydigan miqdor",
+        "Sinxron majority partition'ning o'zini yo'q qiladi va CAP tanlovini olib tashlaydi"
       ],
       "answer": 0,
       "why": "Partition 525 600 daqiqaning bir necha foizdan kamini egallaydi, latency to'lovi esa doimiy. Shu uchun PACELC E qismi muhim."
@@ -103,10 +103,10 @@
     {
       "q": "Cassandra'da RF=3, yozish va o'qish QUORUM. Bu haqida qaysi gap to'g'ri?",
       "options": [
-        "Bu linearizability kafolatlaydi",
-        "Yozuv faqat 2 ta replikaga yuboriladi",
-        "W + R > RF bo'lgani uchun o'qish oxirgi tasdiqlangan yozuv bilan kesishadi, lekin LWW va concurrent yozuvlar tufayli bu linearizability emas",
-        "Partition'da ikkala tomon ham yozishni qabul qiladi"
+        "Bu linearizability kafolatlaydi, chunki W + R > RF kesishuvni ta'minlaydi",
+        "Yozuv faqat 2 ta replikaga yuboriladi, uchinchisiga hech qachon yetmaydi",
+        "W + R > RF kesishadi, lekin LWW va concurrent yozuvlar tufayli linearizable emas",
+        "Partition'da ikkala tomon ham QUORUM yozuvini qabul qila oladi"
       ],
       "answer": 2,
       "why": "Yozuv barcha replikalarga yuboriladi, level faqat nechta javob kutilishini belgilaydi. Kesishish recency'ga yordam beradi, lekin to'liq linearizability bermaydi."

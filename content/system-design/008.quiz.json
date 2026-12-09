@@ -4,10 +4,10 @@
     {
       "q": "TLS 1.3 ning TLS 1.2 ga nisbatan latency jihatidan asosiy yutug'i nima?",
       "options": [
-        "Simmetrik shifrlash tezroq",
-        "To'liq handshake 2 RTT dan 1 RTT ga qisqardi, chunki klient birinchi xabarda key share yuboradi",
-        "Sertifikat kerak emas",
-        "TCP handshake ni olib tashlaydi"
+        "Simmetrik shifrlash (AES) algoritmi TLS 1.2 ga nisbatan sezilarli tezroq ishlaydi",
+        "To'liq handshake 2 RTT dan 1 RTT ga qisqardi: klient birinchi xabarda key share yuboradi",
+        "Sertifikat endi kerak emas, server autentifikatsiyasi olib tashlangan",
+        "TCP handshake ni TLS ichiga qo'shib, uni butunlay olib tashlaydi"
       ],
       "answer": 1,
       "why": "ClientHello bilan kalit almashish ma'lumoti birga yuboriladi, server javobidan keyin shifrlangan ma'lumot boshlanadi."
@@ -26,7 +26,7 @@
     {
       "q": "Klient serverga ilgari ulangan va ticket (PSK, psk_dhe_ke) bilan qayta ulanmoqda, 0-RTT ishlatilmaydi. TLS bosqichida nima o'zgaradi?",
       "options": [
-        "Certificate va CertificateVerify yuborilmaydi (imzo va zanjir tekshiruvi tejaladi), TLS bosqichi baribir 1 RTT",
+        "Certificate yuborilmaydi, imzo va zanjir tekshiruvi tejaladi; TLS bosqichi baribir 1 RTT",
         "TLS bosqichi 0 RTT ga tushadi va HTTP so'rov ClientHello bilan birga ketadi",
         "Handshake ECDHE siz o'tadi, shuning uchun bu rejimda forward secrecy butunlay yo'qoladi",
         "Server har safar yangi sertifikat yuboradi, klient esa uni zanjir bo'yicha tekshirmaydi"
@@ -37,10 +37,10 @@
     {
       "q": "CDN da TLS 1.3 0-RTT yoqilgan. Qaysi so'rovni early data da qabul qilish xavfli?",
       "options": [
-        "GET /vehicles/123/location",
-        "GET /static/app.js",
+        "GET /vehicles/123/location (oxirgi joylashuvni o'qish)",
+        "GET /static/app.js (statik fayl)",
         "POST /vehicles/123/immobilize (dvigatelni bloklash)",
-        "HEAD /health"
+        "HEAD /health (holat tekshiruvi)"
       ],
       "answer": 2,
       "why": "0-RTT ma'lumot ulanishlar orasida replay dan himoyalanmagan. O'zgartiruvchi so'rov ikki marta bajarilishi mumkin; 425 Too Early va idempotency key kerak."
@@ -59,7 +59,7 @@
     {
       "q": "CDN 0-RTT ni yoqqan. Hujumchi early data li birinchi uchishni nusxalab boshqa edge serveriga yubordi; ikkala server ham bir xil ticket kalitiga ega. Eng ishonchli himoya qaysi?",
       "options": [
-        "Ilova darajasida idempotency key: takror so'rov bir marta bajariladi, qaysi serverga kelishidan qat'i nazar",
+        "Ilova qatlamida idempotency key: takror so'rov qaysi serverga kelsa ham bir marta bajariladi",
         "Faqat TLS 1.3 ning forward secrecy si",
         "Sertifikat muddatini qisqartirish",
         "ECDSA ga o'tish"

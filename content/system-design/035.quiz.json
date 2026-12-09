@@ -4,10 +4,10 @@
     {
       "q": "x = 0. Klient A x=1 yozishni boshladi (hali javob olmagan). Klient B o'qib 1 ni oldi va tugatdi. Shundan keyin klient C o'qishni boshlab 0 ni oldi. Bu tarix linearizable mi?",
       "options": [
-        "Ha, chunki A ning yozuvi hali tugamagan",
+        "Ha, chunki A ning yozuvi hali tugamagan va concurrent operatsiya istalgan natijani bera oladi",
         "Yo'q: B 1 ni ko'rgandan keyin boshlangan C eski qiymatni ko'rmasligi kerak",
-        "Ha, chunki eventual consistency buni ruxsat etadi",
-        "Faqat A va C bitta replikadan o'qisa linearizable"
+        "Ha, chunki eventual consistency bunday tartibni ruxsat etadi va shu yetarli",
+        "Faqat A va C bitta replikadan o'qisa linearizable bo'ladi"
       ],
       "answer": 1,
       "why": "Yozuv B o'qishidan oldingi nuqtada bajarilgan deb tanlangan bo'lsa, undan keyin boshlangan har qanday o'qish 1 ni ko'rishi shart."
@@ -15,10 +15,10 @@
     {
       "q": "Serializability va linearizability farqi qaysi javobda to'g'ri?",
       "options": [
-        "Ular sinonim",
-        "Serializability tranzaksiyalar haqida va real vaqt tartibini talab qilmaydi; linearizability bitta obyekt haqida va real vaqtni hisobga oladi",
-        "Linearizability tranzaksiyalar uchun, serializability replikatsiya uchun",
-        "Serializability har doim linearizability'dan kuchliroq"
+        "Ular sinonim: ikkalasi ham tranzaksiyalarning real vaqt tartibini talab qiladi",
+        "Serializability tranzaksiyalar haqida va real vaqtni talab qilmaydi; linearizability bitta obyekt haqida va real vaqtni hisobga oladi",
+        "Linearizability tranzaksiyalar uchun, serializability esa replikalar o'rtasidagi izchillik uchun",
+        "Serializability har doim linearizability'dan kuchliroq, chunki tranzaksiyalarni qamrab oladi"
       ],
       "answer": 1,
       "why": "Ikkalasini birlashtirgan kafolat strict serializability deyiladi (masalan Spanner'ning external consistency'si)."
@@ -37,10 +37,10 @@
     {
       "q": "Leaderless baza n=3, w=2, r=2 sozlangan, LWW bilan. Bu linearizability kafolatlaydimi?",
       "options": [
-        "Ha, chunki w + r > n",
-        "Yo'q: concurrent yozuvlar, LWW va sloppy quorum kabi holatlar linearizability'ni buzishi mumkin",
-        "Ha, agar r = n bo'lsa ham",
-        "Faqat bitta regionda bo'lsa ha"
+        "Ha, chunki w + r > n bo'lgani uchun o'qish doim eng yangi yozuvni ko'radi",
+        "Yo'q: concurrent yozuvlar, LWW va sloppy quorum linearizability'ni buzishi mumkin",
+        "Ha, lekin faqat r = n bo'lsa va barcha replikalar tirik bo'lsa",
+        "Faqat hamma replika bitta regionda bo'lsagina kafolat beriladi"
       ],
       "answer": 1,
       "why": "Quorum shartining o'zi recency kafolatini to'liq bermaydi; Dynamo uslubidagi tizimlar odatda linearizable emas."
@@ -70,10 +70,10 @@
     {
       "q": "Tarix: A: write(x=1) [0,3] muvaffaqiyatli. B: read x [5,6] -> 0 (B boshqa jarayon). Qaysi xulosa to'g'ri?",
       "options": [
-        "Linearizable ham, sequentially consistent ham",
-        "Linearizable ham emas, sequentially consistent ham emas",
-        "Linearizable emas, lekin sequentially consistent: B ning o'qishini yozuvdan oldinga surish mumkin",
-        "Sequentially consistent emas, lekin linearizable"
+        "Linearizable ham, sequentially consistent ham: yozuv va o'qish concurrent",
+        "Linearizable ham emas, sequentially consistent ham emas: o'qish eskirgan",
+        "Linearizable emas, lekin sequentially consistent: B o'qishini yozuvdan oldinga surish mumkin",
+        "Sequentially consistent emas, lekin linearizable: yozuv tugagan"
       ],
       "answer": 2,
       "why": "Yozuv o'qish boshlanishidan oldin tugagan, shuning uchun linearizable emas. Sequential esa faqat jarayon ichidagi tartibni talab qiladi, B va A boshqa jarayonlar."
