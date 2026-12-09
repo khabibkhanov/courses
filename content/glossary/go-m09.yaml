@@ -1,13 +1,3 @@
-- term: table-driven test
-  aliases: ["table-driven"]
-  uz: "Bir xil mantiqni turli kirishlar bilan tekshirish uchun nom, kirish va kutilgan natija qatorlari jadvali va har qator uchun t.Run chaqiruvi."
-  course: go
-  lesson: 40
-- term: subtest
-  aliases: []
-  uz: "t.Run bilan ishga tushiriladigan ichki test: mustaqil yiqiladi, nom bo'yicha -run bilan tanlanadi va o'z Cleanup hamda TempDir'iga ega."
-  course: go
-  lesson: 40
 - term: fake
   aliases: []
   uz: "Haqiqiy bog'liqlikning ishlaydigan soddalashtirilgan realizatsiyasi (masalan, xotiradagi Store); test chaqiruvlarni emas, natijaviy holatni tekshiradi."

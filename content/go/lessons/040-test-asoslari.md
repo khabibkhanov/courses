@@ -186,7 +186,7 @@ task:
 
 Testlar ko'pincha ikki xil sabab bilan foyda bermaydi. Birinchisi: ular yozilgan, lekin o'tkazib yuboradigan joyni tekshiradi. Kod qismi o'tadi, chegara qiymatlar, xato yo'llari va vaqt bilan bog'liq holatlar esa tekshirilmaydi. Ikkinchisi: test yiqilganda xabar nima bo'lganini aytmaydi, dasturchi 20 daqiqani testning o'zini tushunishga sarflaydi. Tajribali Node.js dasturchisi buni Jest'da ko'rgan: `describe`/`it`, `beforeEach`, `jest.mock`. Go'da bularning hech biri yo'q. Faqat standart `testing` paketi, oddiy funksiyalar va `go test` buyrug'i bor.
 
-Bu soddalik kamchilik emas, lekin undan unumli foydalanish uchun paketning nimalarni berishini bilish kerak. Ko'p jamoalar `t.Run`, `t.Parallel` va `t.Cleanup` ning aniq semantikasini bilmaydi, shu sabab ular fixture'larni qo'lda yozadi, parallel testlarda umumiy holatdan race oladi va CI'da faqat ba'zan yiqiladigan (flaky) testlarga duch keladi. Bu dars `testing` paketining kundalik ishlatiladigan qismini aniq xatti-harakatlari bilan ko'rib chiqadi. Keyingi ikki dars (85 va 86) ustiga quriladi: fake'lar, `httptest` va fuzzing.
+Bu soddalik kamchilik emas, lekin undan unumli foydalanish uchun paketning nimalarni berishini bilish kerak. Ko'p jamoalar `t.Run`, `t.Parallel` va `t.Cleanup` ning aniq semantikasini bilmaydi, shu sabab ular fixture'larni qo'lda yozadi, parallel testlarda umumiy holatdan race oladi va CI'da faqat ba'zan yiqiladigan (flaky) testlarga duch keladi. Bu dars `testing` paketining kundalik ishlatiladigan qismini aniq xatti-harakatlari bilan ko'rib chiqadi. 85 va 86-darslar shu dars ustiga quriladi: fake'lar, `httptest` va fuzzing.
 
 ## Asosiy g'oya
 

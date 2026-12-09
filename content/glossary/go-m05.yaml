@@ -168,3 +168,18 @@
   uz: "Kod time.Now() ni to'g'ridan-to'g'ri chaqirmasdan, soatni parametr (Clock interface yoki now func) sifatida oladi. Testda soxta soat beriladi va Sleep kerak bo'lmaydi."
   course: go
   lesson: 44
+- term: WithoutCancel
+  aliases: []
+  uz: "context.WithoutCancel ota context'ning qiymatlarini saqlaydi, lekin uning bekor qilinishi va deadline'ini meros qilmaydi; so'rov tugagandan keyin ham davom etishi kerak bo'lgan ish uchun."
+  course: go
+  lesson: 43
+- term: WithCancelCause
+  aliases: ["context.Cause"]
+  uz: "Bekor qilish sababini xato sifatida saqlaydigan context; ctx.Err() doim Canceled qaytaradi, sabab esa context.Cause(ctx) bilan olinadi."
+  course: go
+  lesson: 43
+- term: lostcancel
+  aliases: []
+  uz: "go vet tekshiruvi: WithCancel, WithTimeout yoki WithDeadline qaytargan cancel funksiyasi chaqirilmasa yoki ishlatilmasa ogohlantiradi, chunki context resurslari bo'shatilmay qoladi."
+  course: go
+  lesson: 43
