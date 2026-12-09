@@ -39,12 +39,13 @@ const cache = new Map<string, CourseProgress>();
 
 /**
  * Progressni `from`-qadamdan boshlab yangi dars raqamlariga ko'chiradi. Bo'lingan yoki playground
- * tartibi o'zgargan darsda mashqlar (blok tartib raqami bo'yicha saqlanadi) olib tashlanadi.
+ * tartibi o'zgargan darsda mashqlar (blok tartib raqami bo'yicha saqlanadi), topshiriq checklist'i va
+ * javobi olib tashlanadi: ular boshqa topshiriqqa tegishli.
  */
 function renumber(course: string, value: CourseProgress, from: number): CourseProgress {
   return (RENUMBER[course] ?? [])
     .slice(from)
-    .reduce((acc, step) => renumberKeys(acc, step, ({ exercises: _, ...rest }) => rest), value);
+    .reduce((acc, step) => renumberKeys(acc, step, ({ exercises: _e, checklist: _c, answer: _a, ...rest }) => rest), value);
 }
 
 function write(course: string, value: CourseProgress): boolean {

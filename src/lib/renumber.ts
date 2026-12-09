@@ -3,7 +3,8 @@
  * Dars raqami URL, progress (localStorage), baho va izohlar (baza) uchun kalit, shuning uchun
  * raqamlar o'zgarganda eski qiymatlar shu xarita bo'yicha ko'chiriladi:
  * - brauzerda: src/lib/progress.ts (birinchi o'qishda, yangi kalitga);
- * - bazada: src/lib/renumber-db.ts (production'da, yangi kod birinchi so'rovda, bir marta).
+ * - bazada: src/lib/renumber-db.ts (production'da, yangi kod birinchi so'rovda, bir marta; har qator
+ *   `numbering` ustunida qaysi raqamlashda yozilganini saqlaydi).
  * Kontent (fayllar, darslar orasidagi havolalar, lug'at): scripts/renumber-content.py.
  */
 import cs50 from "../../content/cs50/renumber.json";
@@ -29,4 +30,13 @@ export function renumberKeys<T>(data: Record<string, T>, step: RenumberStep, onC
     out[n === undefined ? k : String(n)] = n !== undefined && changed && onChanged ? onChanged(v) : v;
   }
   return out;
+}
+
+/** Kursning joriy raqamlash qadami (qadam bo'lmasa null): mijoz baho va izoh bilan yuboradi. */
+export const currentNumbering = (course: string): string | null => RENUMBER[course]?.at(-1)?.id ?? null;
+
+/** `numbering` dan keyingi qadamlar; noma'lum yoki yo'q bo'lsa (eski sahifa) hammasi. */
+export function pendingSteps(course: string, numbering?: string | null): RenumberStep[] {
+  const steps = RENUMBER[course] ?? [];
+  return steps.slice(steps.findIndex((s) => s.id === numbering) + 1);
 }
