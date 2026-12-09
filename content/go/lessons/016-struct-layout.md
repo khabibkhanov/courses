@@ -281,7 +281,7 @@ Hits offset: 8 | Total offset: 16
 5
 ```
 
-amd64 da hammasi 8. Xuddi shu kod `GOARCH=386` da: `Hits` align 4 (ofset 4, ya'ni 8 ga karrali emas), `Total` esa align 8 va ofset 16: tip o'zi moslashadi va kompilyator oldiga padding qo'yadi. Xulosa: 64-bitli hisoblagich uchun doimo `atomic.Int64`/`atomic.Uint64` tiplarini ishlating (46-dars).
+amd64 da hammasi 8. Xuddi shu kod `GOARCH=386` da: `Hits` align 4 (ofset 4, ya'ni 8 ga karrali emas), `Total` esa align 8 va ofset 16: tip o'zi moslashadi va kompilyator oldiga padding qo'yadi. Xulosa: 64-bitli hisoblagich uchun doimo `atomic.Int64`/`atomic.Uint64` tiplarini ishlating (48-dars).
 
 ### Nol o'lchamli maydon oxirida
 
@@ -430,7 +430,7 @@ Sizeof(""): 16 Sizeof(1000 baytli string): 16 Sizeof(slice 1000): 24
 new(Reading56): 64 bayt/obyekt, new(Reading40): 48 bayt/obyekt
 ```
 
-56 baytli struct uchun obyekt boshiga 64 bayt, 40 baytli uchun 48 bayt ajratildi. Ya'ni heap'dagi alohida obyektlar uchun hajm allocator qabul qiladigan sinflarga yaxlitlanadi; biz aniq jadvalni manbadan tekshirmadik va faqat shu ikki o'lchovga tayanamiz. Amaliy xulosa ikki yo'nalishli. Birinchidan, million pointer'li obyekt saqlasangiz, `Sizeof` ko'paytmasi haqiqiy sarfni kam ko'rsatadi; haqiqiy sarfni `runtime.MemStats` yoki heap profil bilan o'lchang (63-dars). Ikkinchidan, tartibni o'zgartirish foydasi slice ichidagi qiymatlarda aniq (`[]Reading`: 56 dan 40 gacha), pointer'larda esa yaxlitlash tufayli kichikroq yoki bir xil bo'lishi mumkin. Shu sababli 386 da bu ikki struct (44 va 36 bayt) ham bir xil, 48 bayt ajratilishini ko'rdik.
+56 baytli struct uchun obyekt boshiga 64 bayt, 40 baytli uchun 48 bayt ajratildi. Ya'ni heap'dagi alohida obyektlar uchun hajm allocator qabul qiladigan sinflarga yaxlitlanadi; biz aniq jadvalni manbadan tekshirmadik va faqat shu ikki o'lchovga tayanamiz. Amaliy xulosa ikki yo'nalishli. Birinchidan, million pointer'li obyekt saqlasangiz, `Sizeof` ko'paytmasi haqiqiy sarfni kam ko'rsatadi; haqiqiy sarfni `runtime.MemStats` yoki heap profil bilan o'lchang (65-dars). Ikkinchidan, tartibni o'zgartirish foydasi slice ichidagi qiymatlarda aniq (`[]Reading`: 56 dan 40 gacha), pointer'larda esa yaxlitlash tufayli kichikroq yoki bir xil bo'lishi mumkin. Shu sababli 386 da bu ikki struct (44 va 36 bayt) ham bir xil, 48 bayt ajratilishini ko'rdik.
 
 ### Tipik xatolar
 
@@ -454,7 +454,7 @@ const _ = 40 - unsafe.Sizeof(Reading{})
 
 - Har struct'ni tartiblash kerak emas. Hajm muhim bo'lgan joy: katta slice'lar, kesh, bir million ob'ekt. Bir necha nusxali konfiguratsiya struct'ida padding ahamiyatsiz, o'qilish muhimroq.
 - Mantiqiy guruhlash ham qiymat: `Lat` va `Lon` yonma-yon, `Time` yonida holat bayroqlari. Hajm tejalishi sezilarli bo'lmasa, o'qilishni tanlang; yuqoridagi yechimdagi kabi izoh bilan guruhlang.
-- Hajm cache'ga ham ta'sir qiladi, lekin faqat ixchamlik emas: bir vaqtda ishlatiladigan maydonlarni yonma-yon qo'yish va ikki goroutine yozadigan maydonlarni bir cache line'dan ajratish (false sharing) boshqa masala (66-dars).
+- Hajm cache'ga ham ta'sir qiladi, lekin faqat ixchamlik emas: bir vaqtda ishlatiladigan maydonlarni yonma-yon qo'yish va ikki goroutine yozadigan maydonlarni bir cache line'dan ajratish (false sharing) boshqa masala (68-dars).
 - Struct maydon tartibini tashqi formatga bog'lamang. Xotira joylashuvi tarmoq yoki fayl formati emas: `encoding/binary` yoki protobuf kabi aniq kodlashdan foydalaning. `unsafe` bilan struct'ni baytlarga o'girish Go 1 compatibility doirasidan tashqarida (1-dars) va platformaga bog'liq.
 - Maydon tartibini avtomatik tekshiruvchi tahlilchi (`fieldalignment`) haqida eshitgan bo'lishingiz mumkin: u Go 1.24.7 `go vet` tahlilchilari ro'yxatida yo'q (`go tool vet help` da topilmadi) va biz uni bu darsda sinab ko'rmadik. Qo'lda hisob va `unsafe.Sizeof` o'lchovi yetarli.
 
@@ -468,7 +468,7 @@ Amaliy qoidalar:
 - Muhim struct hajmiga `const _ = N - unsafe.Sizeof(T{})` qo'riqchisini qo'ying.
 - 64-bitli atomik hisoblagichlar uchun `atomic.Int64`; plain `int64` + `atomic.AddInt64` ni 32-bitli platformalarda ishlatmang.
 - Tashqi formatlar uchun struct joylashuviga emas, `encoding/binary`, protobuf yoki JSON'ga tayaning.
-- Hajm farqi muhim ekanini heap profil (63-dars) ko'rsatganda optimallashtiring, oldindan emas.
+- Hajm farqi muhim ekanini heap profil (65-dars) ko'rsatganda optimallashtiring, oldindan emas.
 
 ## Xulosa
 

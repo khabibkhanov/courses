@@ -491,14 +491,14 @@ Handler `getOrder` faqat xato qaytaradi; status tanlash va log `ServeHTTP` ichid
 - Har bir xato holati uchun alohida sentinel yoki tip yaratmang. Agar hech bir chaqiruvchi farq qilmasa, oddiy `fmt.Errorf` yetadi. Blogning o'zi eng oddiy shartnomani tavsiflaydi: amal muvaffaqiyatli bo'ladi yoki xato qaytaradi. Qo'shimcha tafsilot va'dasi doimiy majburiyat.
 - Sentinel o'zgaruvchilar ro'yxatini uzaytirib borish dizayn belgisi: o'nlab `ErrX` bo'lsa, xulq-atvor interface'i yoki bitta ma'lumotli tip yaxshiroq.
 - Opaque xato diagnostikani qiyinlashtirishi mumkin. `%v` ichki sababning faqat matnini saqlaydi, shuning uchun ichki matn log'ga to'liq tushishi kerak. Matnga tayanib qaror qilmang, lekin uni yo'qotmang.
-- Tip dizayni bilan ortiqcha ishlamang: tip maydonlari ham API. Maydon qo'shish mumkin (keyed literal), olib tashlash yoki ma'nosini o'zgartirish esa mumkin emas (37-dars).
+- Tip dizayni bilan ortiqcha ishlamang: tip maydonlari ham API. Maydon qo'shish mumkin (keyed literal), olib tashlash yoki ma'nosini o'zgartirish esa mumkin emas (36-dars).
 - `Temporary()` kabi eski xulq metodlariga tayanmang: `net.Error` hujjatida (`go doc net.Error`, Go 1.24.7) `Temporary()` deprecated deb belgilangan, sababi: temporary xatolar yaxshi aniqlanmagan, ko'pchiligi timeout, istisnolari esa kutilmagan. Blog misoli g'oyani ko'rsatadi, hozirgi API esa boshqacha. Shuning uchun o'z xulq interface'ingizni (`Retryable`) e'lon qiling.
 
 ## Stack'da: Node.js/TypeScript bilan solishtirish
 
 - Node.js'da xato sinflari ierarxiyasi (`class NotFoundError extends AppError`) va `instanceof` keng tarqalgan. Go'da ierarxiya yo'q: sentinel qiymat, tip va interface alohida vositalar, ularni kerakli joyda aralashtirasiz.
 - Express'dagi markaziy error middleware Go'dagi `appHandler` naqshiga o'xshaydi: handler xato qaytaradi/tashlaydi, javobga aylantirish bitta joyda. Farq: Go'da xato imzoda ko'rinadi, `throw` kabi yashirin emas.
-- NestJS'dagi `HttpException` filter'lari kabi, Go servisida ham domen xatosi HTTP statusidan alohida bo'lishi kerak: domen qatlami `ErrNotFound`ni qaytaradi, status esa handler chegarasida tanlanadi (92-darsda davom etadi).
+- NestJS'dagi `HttpException` filter'lari kabi, Go servisida ham domen xatosi HTTP statusidan alohida bo'lishi kerak: domen qatlami `ErrNotFound`ni qaytaradi, status esa handler chegarasida tanlanadi (95-darsda davom etadi).
 - TypeScript kodingizda `err.message.includes(...)` ni ko'rgan bo'lsangiz, bu yerda uning aniq ekvivalenti `strings.Contains(err.Error(), ...)`: ikkala tilda ham mo'rt naqsh.
 
 ## Xulosa

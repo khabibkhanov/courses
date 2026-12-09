@@ -254,7 +254,7 @@ Eng keng tarqalgan xato: `slices.Delete(s, 1, 2)` ni yozib, qaytgan slice'ni `s`
 ./main.go:10:15: result of slices.Delete call not used
 ```
 
-Shu sababli CI da `go vet` majburiy bo'lishi kerak (40-dars). Telemetriya ma'lumotida bu xato ayniqsa xavfli: oxiridagi `0` yoqilg'i darajasi sifatida o'qilib, jimgina noto'g'ri statistika beradi. Xuddi shu qoida `Insert`, `Compact`, `Replace` va boshqa slice qaytaruvchi funksiyalarga tegishli.
+Shu sababli CI da `go vet` majburiy bo'lishi kerak (39-dars). Telemetriya ma'lumotida bu xato ayniqsa xavfli: oxiridagi `0` yoqilg'i darajasi sifatida o'qilib, jimgina noto'g'ri statistika beradi. Xuddi shu qoida `Insert`, `Compact`, `Replace` va boshqa slice qaytaruvchi funksiyalarga tegishli.
 
 ### Nomlangan tip, nil va NaN
 

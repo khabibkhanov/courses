@@ -397,7 +397,7 @@ func main() {
 - TypeScript'dagi branded type (`type OrderId = string & { __brand: 'order' }`) Go'da defined type bilan tabiiy ravishda keladi va run-time xarajatsiz. Farq: Go'da bu tizimning asosiy qismi, TypeScript'da esa trik.
 - TypeScript tiplari strukturaviy: ikki obyekt tipi mos bo'lsa assign qilinadi. Go'da faqat nomsiz tip literal'lar strukturaviy; named type'lar nominal. Struct tipi identity uchun tag'lar ham muhim.
 - `number` -> `BigInt` tanlovi o'rniga Go'da `int64`, `uint64`, `float64` va aniq konversiya bor; JSON bilan ishlaganda `float64` dan `int64` ga o'tishda yuqoridagi yaxlitlash va diapazon qoidalari kerak.
-- DB qatori (`sql.Null...`), JSON DTO va domen modeli orasidagi konversiyalarni bitta paketda, chegarada (mapper funksiyalarida) yozing; ichkarida domen tiplari bilan ishlang (92-dars).
+- DB qatori (`sql.Null...`), JSON DTO va domen modeli orasidagi konversiyalarni bitta paketda, chegarada (mapper funksiyalarida) yozing; ichkarida domen tiplari bilan ishlang (95-dars).
 
 ## Xulosa
 

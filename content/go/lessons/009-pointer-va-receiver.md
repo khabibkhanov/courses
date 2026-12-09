@@ -278,7 +278,7 @@ func main() {
 ./main.go:13:9: Value passes lock by value: p2.Counter contains sync.Mutex
 ```
 
-Dastur o'zi `1` chiqaradi (Go 1.24.7), ya'ni xato ishlash vaqtida ko'rinmaydi: `Value` qulfni olmay o'qiydi va concurrent chaqiruvda data race bo'ladi. Shuning uchun Code Review Comments qoidasi (mutex bo'lsa pointer receiver) vet bilan mustahkamlanadi, vet'ni CI'ga qo'shing (40-dars), data race'ni esa 43-darsdagi xotira modeli bilan tushuning. Tekshiruv ichma-ich ham ishlaydi: `Outer` mutex'ni embedded `Inner` orqali saqlasa ham, `func (o Outer) N()` uchun vet `Outer contains Inner contains sync.Mutex` deb xabar berdi (Go 1.24.7).
+Dastur o'zi `1` chiqaradi (Go 1.24.7), ya'ni xato ishlash vaqtida ko'rinmaydi: `Value` qulfni olmay o'qiydi va concurrent chaqiruvda data race bo'ladi. Shuning uchun Code Review Comments qoidasi (mutex bo'lsa pointer receiver) vet bilan mustahkamlanadi, vet'ni CI'ga qo'shing (39-dars), data race'ni esa 45-darsdagi xotira modeli bilan tushuning. Tekshiruv ichma-ich ham ishlaydi: `Outer` mutex'ni embedded `Inner` orqali saqlasa ham, `func (o Outer) N()` uchun vet `Outer contains Inner contains sync.Mutex` deb xabar berdi (Go 1.24.7).
 
 ### nil pointer va metod chaqiruvi: panic qachon bo'ladi
 

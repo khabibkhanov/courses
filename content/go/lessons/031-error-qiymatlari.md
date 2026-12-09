@@ -423,13 +423,13 @@ if se, ok := errors.AsType[*SensorError](err); ok {
 - `errors.Join` ni sabab zanjiri o'rniga ishlatmang. U mustaqil xatolar uchun; bitta amal ichidagi kontekst qatlamlari uchun `%w` yoziladi.
 - Xato matnini tekshirmang. `strings.Contains(err.Error(), ...)` tarjima, kutubxona versiyasi va OS bo'yicha o'zgaradi. Istisno: faqat log yoki test xabarlari uchun.
 - Har qatlamda mexanik ravishda o'ramang. `failed to X: failed to Y: failed to Z` kabi takroriy prefikslar o'qishni qiyinlashtiradi; har qatlam faqat o'zi biladigan ma'lumotni (amal nomi, identifikator) qo'shsin.
-- Chuqur ichki tsiklda `errors.Is`ning narxi haqida taxmin qilmang: o'lchang (61-dars). Bu darsda ns/op o'lchanmagan va release notes'dagi "tezroq" iborasi aniq raqam bermaydi.
+- Chuqur ichki tsiklda `errors.Is`ning narxi haqida taxmin qilmang: o'lchang (63-dars). Bu darsda ns/op o'lchanmagan va release notes'dagi "tezroq" iborasi aniq raqam bermaydi.
 
 ## Stack'da: Node.js/TypeScript bilan solishtirish
 
 - `instanceof` va `e.cause` o'rniga `errors.As` va zanjir. TypeScript'da `catch (e: unknown)` ni toraytirish kerak bo'lgani kabi, Go'da ham xatoning tipini aniq so'rash kerak, faqat bu yerda tekshiruv standart kutubxona funksiyasi orqali.
 - JavaScript'da `AggregateError` va `Promise.allSettled` natijalarini qo'lda yig'asiz; Go'da `errors.Join` shunday vazifani bajaradi va natijasi `Is`/`As` bilan tekshiriladi.
-- Servis chegarasida (HTTP handler, gRPC interceptor) xatoni status kodiga aylantiradigan bitta joy bo'lsin: `errors.Is(err, ErrNotFound)` yoki `errors.As` bilan. Ichki qatlamlar `%w` bilan kontekst qo'shadi, chegara esa qaror qiladi. Bu 74 va 92-darslarda davom etadi.
+- Servis chegarasida (HTTP handler, gRPC interceptor) xatoni status kodiga aylantiradigan bitta joy bo'lsin: `errors.Is(err, ErrNotFound)` yoki `errors.As` bilan. Ichki qatlamlar `%w` bilan kontekst qo'shadi, chegara esa qaror qiladi. Bu 77 va 95-darslarda davom etadi.
 - Kodni tekshirish: `go vet` (errorsas) CI'da ishlasin; u `errors.As` ga noto'g'ri target berilishini ushlaydi.
 
 ## Xulosa

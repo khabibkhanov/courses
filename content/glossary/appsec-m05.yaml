@@ -1,155 +1,95 @@
-- term: step-up
-  aliases: ["step-up authentication"]
-  uz: "Sezgir amal oldidan foydalanuvchidan qo'shimcha yoki kuchliroq autentifikatsiya talab qilish: sessiya ochiq bo'lsa ham, xavfli harakat uchun faktor qayta so'raladi."
+- term: constant-time
+  aliases: [constant-time taqqoslash]
+  uz: "Ish vaqti kiritilgan qiymatlarga bog'liq bo'lmaydigan amal. MAC yoki tokenni taqqoslashda vaqt farqidan qiymatni bilib olishning oldini oladi."
   course: appsec
-  lesson: 53
-- term: AAL
-  aliases: ["Authentication Assurance Level"]
-  uz: "NIST SP 800-63 da autentifikatsiya ishonchlilik darajasi (AAL1, AAL2, AAL3): daraja oshgani sayin talab qilinadigan faktorlar va authenticator'lar kuchliroq bo'ladi."
-  course: appsec
-  lesson: 53
-- term: phishing-resistant
-  aliases: ["phishing resistance"]
-  uz: "Hujumchi soxta sahifa orqali foydalanuvchidan olib, keyin qayta ishlata olmaydigan authenticator turi. Passkey va WebAuthn authenticator'lari origin'ga bog'langani uchun shunday."
-  course: appsec
-  lesson: 53
-- term: salt
+  lesson: 44
+- term: ECB
   aliases: []
-  uz: "Parol hash'iga qo'shiladigan, har foydalanuvchi uchun tasodifiy qiymat: bir xil parollar turli hash beradi va oldindan hisoblangan jadvallar (rainbow table) ishlamaydi."
+  uz: "Block cipher rejimi, unda bir xil ochiq matn bloklari bir xil shifrmatn blokini beradi va tuzilma sezilib qoladi. Xavfsiz rejim hisoblanmaydi."
   course: appsec
-  lesson: 54
-- term: work factor
-  aliases: ["cost parameter"]
-  uz: "Parol hash funksiyasining ishlash narxini belgilovchi parametr (iteratsiya, xotira, parallelizm). Uni oshirish har bir taxminni hujumchi uchun qimmatlashtiradi."
-  course: appsec
-  lesson: 54
-- term: memory-hard
-  aliases: ["memory-hard function"]
-  uz: "Ko'p xotira talab qiladigan hash funksiyasi (masalan Argon2id, scrypt): GPU va maxsus uskunada parallel taxmin qilish arzonlashmaydi."
-  course: appsec
-  lesson: 54
-- term: pepper
+  lesson: 45
+- term: ECDH
   aliases: []
-  uz: "Parol hash'iga qo'shiladigan, bazadan alohida saqlanadigan umumiy sir. Baza sizsa ham hujumchida pepper bo'lmasa, hash'ni sinash qiyinlashadi."
+  uz: "Elliptik egri chiziqdagi Diffie-Hellman: ikki tomon ochiq kalitlarni almashib, umumiy maxfiy qiymatni hosil qiladi. Efemer kalitlar bilan forward secrecy beradi, lekin o'zi tomonlarni autentifikatsiya qilmaydi."
   course: appsec
-  lesson: 54
-- term: needsRehash
+  lesson: 46
+- term: ECDSA
   aliases: []
-  uz: "Saqlangan hash eski algoritm yoki past parametr bilan yaratilganini aniqlaydigan tekshiruv. Muvaffaqiyatli kirishda parol yangi parametrlar bilan qayta hash qilinadi."
+  uz: "Elliptik egri chiziqqa asoslangan raqamli imzo algoritmi. Maxfiy kalit bilan imzolanadi, ochiq kalit bilan tekshiriladi."
   course: appsec
-  lesson: 54
-- term: credential stuffing
+  lesson: 46
+- term: HKDF
   aliases: []
-  uz: "Boshqa sayt sizilishidan olingan email-parol juftliklarini ommaviy sinash hujumi. Odamlar parolni qayta ishlatgani uchun ba'zi juftliklar mos keladi."
+  uz: "HMAC asosidagi kalit chiqarish funksiyasi: umumiy maxfiy qiymatdan bir nechta mustaqil kalit hosil qiladi. TLS 1.3 kalit jadvalida ishlatiladi."
   course: appsec
-  lesson: 55
-- term: password spraying
+  lesson: 47
+- term: downgrade
   aliases: []
-  uz: "Bitta keng tarqalgan parolni ko'p akkauntda sinash hujumi: har akkauntga urinish soni kam, shuning uchun akkaunt bo'yicha qulflash ishlamaydi."
+  uz: "Hujumchi tomonlarni zaifroq protokol versiyasi yoki algoritmga o'tishga majburlaydigan hujum. Handshake transkriptini autentifikatsiya qilish bundan himoya qiladi."
   course: appsec
-  lesson: 55
-- term: throttling
+  lesson: 47
+- term: trust anchor
   aliases: []
-  uz: "Muvaffaqiyatsiz urinishlar ortgani sayin keyingi urinishni kechiktirish yoki cheklash. Akkauntni butunlay qulflashdan farqli o'laroq, egasini DoS qilish xavfi kam."
+  uz: "Ishonch zanjirining boshlanishi: tekshiruvchi oldindan ishonadigan ildiz sertifikat yoki ochiq kalit. Sertifikat zanjiri shu nuqtagacha tekshiriladi."
   course: appsec
-  lesson: 55
-- term: HOTP
+  lesson: 48
+- term: CSPRNG
   aliases: []
-  uz: "HMAC asosidagi bir martalik kod (RFC 4226): kod hisoblagich qiymatidan olinadi. TOTP shu sxemaning vaqtga bog'langan variantidir."
+  uz: "Kriptografik jihatdan xavfsiz pseudo-tasodifiy son generatori. Token, kalit va nonce yaratishda ishlatiladi; Math.random va vaqtga bog'liq generatorlar bunga yaramaydi."
   course: appsec
-  lesson: 56
-- term: TOTP
-  aliases: ["time-based one-time password"]
-  uz: "Umumiy sir va joriy vaqt oynasidan HMAC bilan hisoblanadigan qisqa muddatli kod (RFC 6238). Server va authenticator ilovasi kodni mustaqil hisoblaydi."
-  course: appsec
-  lesson: 56
-- term: replay
-  aliases: ["replay hujumi"]
-  uz: "Ilgari ushlangan yaroqli ma'lumotni (kod, token, imzo) qayta yuborib ruxsat olish. Bir martalik foydalanish yoki hisoblagich tekshiruvi bundan himoya qiladi."
-  course: appsec
-  lesson: 56
-- term: passkey
+  lesson: 49
+- term: modulo bias
   aliases: []
-  uz: "WebAuthn asosidagi parolsiz kirish usuli: qurilmada private key saqlanadi, serverda faqat public key turadi va imzo faqat to'g'ri origin uchun beriladi."
+  uz: "Tasodifiy baytni qoldiq (%) bilan kichik oraliqqa keltirganda ba'zi qiymatlar ko'proq chiqishi. Rejection sampling bilan bartaraf etiladi."
   course: appsec
-  lesson: 57
-- term: relying party
-  aliases: ["RP"]
-  uz: "WebAuthn va OpenID Connect da foydalanuvchini autentifikatsiya qilishni talab qiluvchi ilova yoki servis, ya'ni tekshiruvni amalga oshiruvchi tomon."
+  lesson: 49
+- term: DEK
+  aliases: [Data Encryption Key]
+  uz: "Ma'lumotni bevosita shifrlaydigan kalit. Odatda KEK bilan o'ralgan holda ma'lumot yonida saqlanadi."
   course: appsec
-  lesson: 57
-- term: rpId
-  aliases: ["RP ID"]
-  uz: "WebAuthn da credential bog'lanadigan domen identifikatori. Brauzer faqat sahifa origin'i rpId bilan mos kelsa imzo yaratadi."
+  lesson: 50
+- term: KEK
+  aliases: [Key Encryption Key]
+  uz: "DEK'larni o'raydigan (shifrlaydigan) kalit. KMS yoki HSM kabi ma'lumotdan alohida joyda saqlanadi."
   course: appsec
-  lesson: 57
-- term: signature counter
-  aliases: ["sign count"]
-  uz: "Authenticator har imzoda oshiradigan hisoblagich. Saqlangan qiymatdan oshmaydigan nolga teng bo'lmagan hisoblagich credential nusxalanganining signali bo'lishi mumkin; ko'p sinxronlanadigan passkey'larda hisoblagich doim 0 bo'ladi va tekshiruvga yaramaydi."
-  course: appsec
-  lesson: 57
-- term: session fixation
+  lesson: 50
+- term: cryptoperiod
   aliases: []
-  uz: "Hujumchi oldindan bilgan session ID'ni qurbonga o'rnatib, qurbon kirgach shu ID bilan sessiyaga ega bo'lish hujumi. Kirishda ID'ni almashtirish uni yopadi."
+  uz: "Kalit yangi ma'lumotni himoyalash uchun ishlatilishi mumkin bo'lgan belgilangan muddat. Muddat tugaganda yoki foydalanish limitiga yetganda kalit almashtiriladi."
   course: appsec
-  lesson: 58
-- term: idle timeout
-  aliases: ["inactivity timeout"]
-  uz: "Foydalanuvchi faol bo'lmaganda sessiyani tugatuvchi muddat. Har so'rovda yangilanadi, shuning uchun uzoq muddatli egallashni o'zi to'xtata olmaydi."
-  course: appsec
-  lesson: 58
-- term: absolute timeout
+  lesson: 50
+- term: re-wrap
   aliases: []
-  uz: "Sessiya faol bo'lishidan qat'i nazar, yaratilganidan boshlab maksimal yashash muddati. Shundan keyin qayta autentifikatsiya talab qilinadi."
+  uz: "DEK'ni eski KEK bilan ochib, yangi KEK bilan qayta o'rash. DEK o'zgarmaydi, shuning uchun uning cryptoperiod va foydalanish limiti tiklanmaydi."
   course: appsec
-  lesson: 58
-- term: JWT
-  aliases: ["JSON Web Token"]
-  uz: "Header, payload va imzodan iborat o'z-o'zini tavsiflovchi token (RFC 7519). Server imzo va claim'larni (iss, aud, exp) tekshirishi shart."
-  course: appsec
-  lesson: 59
-- term: PKCE
-  aliases: ["Proof Key for Code Exchange"]
-  uz: "Authorization code'ni ushlab olgan hujumchi uni almashtira olmasligi uchun code_verifier va code_challenge juftligidan foydalanadigan OAuth kengaytmasi (RFC 7636)."
-  course: appsec
-  lesson: 60
-- term: code_verifier
+  lesson: 50
+- term: dynamic secrets
   aliases: []
-  uz: "PKCE da klient yaratadigan tasodifiy sir. Token so'rovida yuboriladi; server uning hash'i avval kelgan code_challenge ga mosligini tekshiradi."
+  uz: "Ilova so'raganda yangi yaratiladigan qisqa muddatli credential. Lease tugagach yoki revoke qilinganda ishlamaydi, shuning uchun o'g'irlangan qiymat qisqa vaqt yaroqli."
   course: appsec
-  lesson: 60
-- term: redirect URI
-  aliases: ["redirect_uri"]
-  uz: "Authorization server code yoki token qaytaradigan manzil. U oldindan ro'yxatdan o'tgan qiymatga aniq (exact) mos kelishi kerak, aks holda code hujumchiga ketadi."
-  course: appsec
-  lesson: 60
-- term: ID token
+  lesson: 51
+- term: crypto agility
   aliases: []
-  uz: "OpenID Connect da foydalanuvchi autentifikatsiyasi haqidagi imzolangan JWT. Ilova uni imzo, iss, aud, exp va nonce bo'yicha tekshirgandan keyingina ishonadi."
+  uz: "Algoritm, kalit uzunligi va rejimlarni butun tizimni qayta yozmasdan almashtira olish xususiyati. Saqlanadigan yozuvlarda versiya va algoritm identifikatori bilan ta'minlanadi."
   course: appsec
-  lesson: 61
-- term: nonce
+  lesson: 52
+- term: ML-KEM
+  aliases: [FIPS 203]
+  uz: "Post-quantum kalit o'rnatish mexanizmi (NIST FIPS 203). Simmetrik shifrlash uchun umumiy maxfiy qiymat hosil qiladi; ma'lumotni o'zi shifrlamaydi va autentifikatsiya qilmaydi."
+  course: appsec
+  lesson: 52
+- term: ML-DSA
+  aliases: [FIPS 204]
+  uz: "Post-quantum raqamli imzo standarti (NIST FIPS 204). ECDSA va RSA imzolarining quantum-chidamli o'rnini bosish uchun mo'ljallangan."
+  course: appsec
+  lesson: 52
+- term: harvest now, decrypt later
   aliases: []
-  uz: "Autentifikatsiya so'rovida yuboriladigan va ID token ichida qaytishi kerak bo'lgan bir martalik qiymat. Token boshqa sessiyadan qayta ishlatilishini bloklaydi."
+  uz: "Hujumchi shifrlangan trafik yoki ma'lumotni hozir to'plab, kelajakda quantum kompyuter yordamida ochishi. Uzoq muddat maxfiy ma'lumot uchun migratsiyani ustuvor qiladi."
   course: appsec
-  lesson: 61
-- term: email_verified
+  lesson: 52
+- term: lazy migration
   aliases: []
-  uz: "ID token'dagi claim: provayder email manzilini tasdiqlagan yoki yo'qligini bildiradi. Akkauntlarni email bo'yicha bog'lashdan oldin tekshirilishi kerak."
+  uz: "Eski formatdagi yozuvni o'qilgan vaqtda yangi formatga ko'chirish. Fon job qolganlarini tugatadi."
   course: appsec
-  lesson: 61
-- term: reset token
-  aliases: ["parolni tiklash token'i"]
-  uz: "Parolni tiklash havolasidagi bir martalik, qisqa muddatli, tasodifiy sir. Bazada faqat hash'i saqlanadi, chunki token egasi akkauntni egallay oladi."
-  course: appsec
-  lesson: 62
-- term: recovery code
-  aliases: []
-  uz: "Asosiy faktor yo'qolganda ishlatiladigan, ro'yxatdan o'tishda beriladigan bir martalik zaxira kodlar. Hash qilib saqlanadi va ishlatilgach bekor qilinadi."
-  course: appsec
-  lesson: 62
-- term: Host header
-  aliases: ["Host header injection"]
-  uz: "So'rovdagi Host sarlavhasi mijoz nazoratida. Undan reset havolasini qurish hujumchiga token'ni o'z domeniga yo'naltirish imkonini beradi."
-  course: appsec
-  lesson: 62
+  lesson: 52

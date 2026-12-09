@@ -451,7 +451,7 @@ Birinchi qatorda `b` o'zgargan, `s` yo'q: konvertatsiya nusxa. `string(rune(65))
 - Rune "foydalanuvchi ko'radigan belgi" emas. Harf va birlashtiruvchi diakritik belgi, yoki ba'zi emoji ketma-ketliklari bir nechta rune. Teskari qilish yoki qisqartish rune chegarasida to'g'ri, lekin grafema chegarasida emas. Bunday matn uchun maxsus kutubxona kerak.
 - `strings.Clone` ni har satrga qo'llamang. Hujjatiga ko'ra u kam hollarda, profil kerak ekanini ko'rsatganda ishlatiladi. Qisqa yashaydigan bo'lak uchun nusxa foydasiz.
 - Bayt ma'lumotini (hash, shifrlangan matn, protokol kadri) `string` ga solmang: string UTF-8 bo'lishi shart emas, lekin ko'p kutubxona (JSON, SQL drayverlar) uni UTF-8 deb kutadi. Ikkilik uchun `[]byte`.
-- `unsafe.String`/`unsafe.StringData` bilan nusxasiz konvertatsiya qilishdan oldin o'ylang: hujjat `unsafe.String` ga berilgan baytlar satr yashaguncha o'zgarmasligi kerakligini aytadi. Bu ichki optimizatsiya, ommaviy API emas (69-dars).
+- `unsafe.String`/`unsafe.StringData` bilan nusxasiz konvertatsiya qilishdan oldin o'ylang: hujjat `unsafe.String` ga berilgan baytlar satr yashaguncha o'zgarmasligi kerakligini aytadi. Bu ichki optimizatsiya, ommaviy API emas (71-dars).
 
 ## Stack'da: Node.js/TypeScript bilan solishtirish
 

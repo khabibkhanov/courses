@@ -468,11 +468,11 @@ invalid operation: Bad{} == Bad{} (struct containing []string cannot be compared
 
 ## Qachon qo'llamaslik kerak
 
-- Hamma tipni "foydali zero value" qilishga urinmang. Ba'zi tiplar majburiy sozlamasiz (DB manzili, timeout) ma'noga ega emas. Bunday tip uchun konstruktor yozing va hujjatda zero value yaroqsizligini ayting (37-dars).
+- Hamma tipni "foydali zero value" qilishga urinmang. Ba'zi tiplar majburiy sozlamasiz (DB manzili, timeout) ma'noga ega emas. Bunday tip uchun konstruktor yozing va hujjatda zero value yaroqsizligini ayting (36-dars).
 - `omitempty` ni zero value ma'noli bo'lgan maydonlarga qo'ymang: 0 km, `false` bayroq, bo'sh string. "Yo'q" va "nol" farqi kerak bo'lsa, pointer maydon (`*float64`) yoki maxsus tip ishlating.
 - Zero value va "belgilanmagan"ni aralashtirmang. `Status` enum'ida `0` ni `Unknown` qilish (3-dars) buni aniq belgilaydi; aks holda yangi yozuv jimgina "birinchi holat"da bo'ladi.
 - Unkeyed literal'ni faqat o'z paketingizdagi kichik, barqaror struct'lar uchun ishlating (masalan `Point{1, 2}`). Boshqa paket tipi uchun keyed yozing (1-dars).
-- Struct tag'ga biznes qoidalarini ortiqcha yuklamang. Tag'lar string va kompilyator ularni tekshirmaydi: bir struct'ga `json`, `db`, `validate`, `xml` tag'lari to'planib ketsa, transport modeli va domen modeli aralashadi (92-dars). Chegaralar uchun alohida DTO struct'lari afzalroq: ular orasida konversiyada tag'lar e'tiborga olinmaydi (4-dars).
+- Struct tag'ga biznes qoidalarini ortiqcha yuklamang. Tag'lar string va kompilyator ularni tekshirmaydi: bir struct'ga `json`, `db`, `validate`, `xml` tag'lari to'planib ketsa, transport modeli va domen modeli aralashadi (95-dars). Chegaralar uchun alohida DTO struct'lari afzalroq: ular orasida konversiyada tag'lar e'tiborga olinmaydi (4-dars).
 - Katta struct'ni qiymat bilan uzatmang: har chaqiruv to'liq nusxa. Aniq chegara spetsifikatsiyada yo'q; Code Review Comments (Receiver Type bo'limi) receiver uchun "katta"ni "barcha elementlarni argument qilib uzatish" bilan solishtirishni tavsiya qiladi (9-dars).
 
 ## Stack'da: Node.js/TypeScript bilan solishtirish
