@@ -61,3 +61,11 @@ create table if not exists admin_login_attempt (
   at       timestamptz not null default now()
 );
 create index if not exists admin_login_attempt_ip on admin_login_attempt (ip_hash, at);
+
+-- Qo'llangan dars raqamlash qadamlari (src/lib/renumber.ts, scripts/migrate.ts): har qadam bir marta.
+create table if not exists lesson_renumber (
+  course      text        not null,
+  step        text        not null,
+  applied_at  timestamptz not null default now(),
+  primary key (course, step)
+);
