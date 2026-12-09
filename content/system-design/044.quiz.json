@@ -2,114 +2,99 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "RF=3, min.insync.replicas=2, acks=all. Ikki broker o'chdi, faqat lider qoldi. Nima bo'ladi?",
+      "q": "State-based CRDT'ning merge funksiyasi qaysi uchta xossaga ega bo'lishi shart?",
       "options": [
-        "Yozish davom etadi, acks=all endi faqat liderni kutadi",
-        "Yozish NotEnoughReplicas bilan rad etiladi, mavjud commit qilingan ma'lumot saqlanadi",
-        "Klaster avtomatik ravishda RF ni 1 ga tushiradi",
-        "Unclean leader election boshlanadi"
-      ],
-      "answer": 1,
-      "why": "ISR hajmi (1) min.insync.replicas (2) dan kichik, shuning uchun acks=all yozishlar rad etiladi. Bu availability'ni durability'ga almashtirish."
-    },
-    {
-      "q": "RF=3, min.insync.replicas=1, acks=all. Ikki follower sekinlashib ISR dan chiqdi. Lider yozuvni qabul qilib ack berdi va darhol diski bilan birga o'ldi. Natija?",
-      "options": [
-        "Yozuv yo'qolishi mumkin: ISR faqat liderdan iborat edi, acks=all amalda acks=1 ga teng bo'lgan",
-        "Yozuv saqlangan, chunki acks=all edi",
-        "Producer avtomatik ravishda boshqa liderga qayta yozadi",
-        "Follower'lar yozuvni page cache'dan tiklaydi"
+        "Kommutativ, assotsiativ, idempotent",
+        "Deterministik, tez, kichik",
+        "Linearizable, serializable, durable",
+        "Kommutativ, tranzitiv, monoton kamayuvchi"
       ],
       "answer": 0,
-      "why": "acks=all joriy ISR ni kutadi. min ISR=1 bo'lgani uchun bitta replika bilan ham yozish qabul qilingan."
+      "why": "Shunda holatlar tartibsiz, takroriy va guruhlab kelganda ham bir xil natijaga birlashadi (join-semilattice)."
     },
     {
-      "q": "Kafka ISR modeli 2 ta broker nosozligida commit qilingan ma'lumotni yo'qotmaslik uchun nechta replika talab qiladi, Raft esa nechta?",
-      "options": [
-        "Ikkalasi 5",
-        "ISR 5, Raft 3",
-        "Ikkalasi 3",
-        "ISR 3, Raft 5"
-      ],
-      "answer": 3,
-      "why": "ISR bilan f+1 replika f nosozlikka chidaydi, majority quorum esa 2f+1 talab qiladi. f=2 da 3 va 5."
+      "q": "G-Counter: R1 = [3,0,0], R2 = [1,4,0], R3 = [0,0,2]. Hammasi birlashtirilgach qiymat nechaga teng?",
+      "options": ["7", "9", "10", "6"],
+      "answer": 1,
+      "why": "Slot bo'yicha max: [3,4,2], yig'indi 9. Qiymatlarni oddiy qo'shish (3+5+2=10) noto'g'ri - R2 dagi 1 R1 ning slotidan kelgan eski nusxa."
     },
     {
-      "q": "O'rtacha 5 000 yozuv/s, 400 bayt, retention 7 kun, RF=3, siqish 4 baravar. Klaster disk hajmi (to'ldirish zaxirasiz) taxminan qancha?",
+      "q": "Nima uchun replikalardagi hisoblagich qiymatlarini oddiy qo'shib birlashtirish noto'g'ri?",
       "options": [
-        "Taxminan 300 GB",
-        "Taxminan 3.6 TB",
-        "Taxminan 900 GB",
-        "Taxminan 1.2 TB"
+        "Qo'shish sekin",
+        "Qo'shish idempotent emas: bir holat ikki marta kelsa, ikki marta sanaladi",
+        "Qo'shish kommutativ emas",
+        "Qo'shish manfiy sonlarni qo'llab-quvvatlamaydi"
       ],
+      "answer": 1,
+      "why": "Gossip tarmog'ida bir holat bir necha marta kelishi mumkin. Max idempotent, qo'shish esa yo'q."
+    },
+    {
+      "q": "2P-Set'da \"moy\" elementi o'chirildi. Keyinroq foydalanuvchi uni qayta qo'shdi. Natija?",
+      "options": [
+        "Element qaytadan paydo bo'ladi",
+        "Element o'chirilgan holda qoladi - 2P-Set'da tombstone'li elementni qayta qo'shib bo'lmaydi",
+        "Konflikt xatosi",
+        "Ikkita \"moy\" elementi paydo bo'ladi"
+      ],
+      "answer": 1,
+      "why": "2P-Set remove-wins va o'chirilganlar to'plami faqat o'sadi. Qayta qo'shish uchun OR-Set kerak."
+    },
+    {
+      "q": "OR-Set: boshlang'ich {shina:a1}. R1 shinani o'chiradi (a1 tombstone), R2 bir vaqtda shinani qayta qo'shadi (tag c1). Merge natijasi?",
+      "options": [
+        "Shina yo'q - o'chirish yutadi",
+        "Shina bor - R1 ning o'chirishi c1 tag'ini ko'rmagan, add-wins",
+        "Konflikt, foydalanuvchi tanlashi kerak",
+        "Natija qaysi replika birinchi sinxronlashga bog'liq"
+      ],
+      "answer": 1,
+      "why": "O'chirish faqat ko'rilgan tag'larni o'chiradi. Concurrent yangi qo'shish saqlanadi, va natija tartibga bog'liq emas."
+    },
+    {
+      "q": "Strong eventual consistency oddiy eventual consistency'dan nimasi bilan kuchliroq?",
+      "options": [
+        "U linearizability beradi",
+        "Bir xil yangilanishlar to'plamini olgan replikalar tartibdan qat'i nazar darhol bir xil holatda bo'ladi, qo'shimcha konflikt hal qilish raundisiz",
+        "Replikatsiya sinxron bo'ladi",
+        "Partition paytida yozish taqiqlanadi"
+      ],
+      "answer": 1,
+      "why": "Oddiy eventual consistency faqat \"oxir-oqibat\" deydi va qanday birlashishni aytmaydi. SEC convergence'ni matematik kafolatlaydi."
+    },
+    {
+      "q": "Ikki replikada PN-Counter bilan ombor qoldig'i 1 dona. Ikkala replika bir vaqtda 1 donani sotadi. Birlashtirilgach natija?",
+      "options": [
+        "0 - CRDT buni oldini oladi",
+        "-1: CRDT \"qiymat 0 dan past bo'lmasin\" invariantini ta'minlay olmaydi",
+        "Ikkinchi sotuv avtomatik bekor qilinadi",
+        "Konflikt xatosi"
+      ],
+      "answer": 1,
+      "why": "Global invariantlar koordinatsiya (consensus, linearizable tranzaksiya) yoki escrow talab qiladi."
+    },
+    {
+      "q": "Redis Active-Active'da ikki regionda bir vaqtda `INCRBY counter 7` va `INCRBY counter 3` bajarildi. Sinxronlashdan keyin qiymat?",
+      "options": ["3", "7", "10", "Kattaroq vaqt belgisiga ega qiymat"],
       "answer": 2,
-      "why": "5 000 x 400 B = 2 MB/s; x 86 400 = 172.8 GB/kun; x 7 = 1.21 TB; x 3 = 3.63 TB; / 4 = taxminan 907 GB."
+      "why": "Hisoblagich sifatida ishlatilgan string'lar semantik birlashtiriladi - barcha regionlardagi operatsiyalar yig'iladi. Oddiy SET esa LWW bo'lardi."
     },
     {
-      "q": "Consume-transform-produce servisida Kafka tranzaksiyasi ishlatiladi, lekin downstream consumer default sozlamada. Muammo nima?",
+      "q": "Figma'ning multiplayer yondashuvi haqida qaysi gap to'g'ri?",
       "options": [
-        "Hech qanday muammo yo'q",
-        "Default isolation.level=read_uncommitted, consumer bekor qilingan tranzaksiyalarning yozuvlarini ham ko'radi",
-        "Consumer hech narsa o'qiy olmaydi",
-        "Tranzaksiyalar faqat bitta partitionda ishlaydi"
+        "Figma to'liq peer-to-peer CRDT ishlatadi",
+        "Markaziy server avtoritet; konflikt obyekt xususiyati darajasida LWW, tartib uchun fractional indexing",
+        "Figma 2PC ishlatadi",
+        "Figma barcha konfliktlarni foydalanuvchiga ko'rsatadi"
       ],
       "answer": 1,
-      "why": "Effectively-once uchun downstream consumer read_committed bo'lishi kerak, aks holda abort qilingan ma'lumot ham ko'rinadi."
+      "why": "Markaziy server bo'lgani uchun to'liq CRDT shart emas; CRDT g'oyalaridan ilhomlangan soddaroq tizim."
     },
     {
-      "q": "Kafka tranzaksiyasi bilan servis Kafka'dan o'qiydi va natijani PostgreSQL ga yozadi. Exactly-once ta'minlanganmi?",
-      "options": [
-        "Yo'q, Kafka tranzaksiyasi faqat Kafka ichidagi o'qish-yozish va offset'ni atomik qiladi, PostgreSQL yozuvi idempotent bo'lishi yoki offset'ni bazada saqlash kerak",
-        "Ha, Kafka tranzaksiyasi tashqi bazani ham qamrab oladi",
-        "Ha, agar acks=all bo'lsa",
-        "Ha, agar enable.idempotence=true bo'lsa"
-      ],
-      "answer": 0,
-      "why": "Tashqi tizim uchun end-to-end kafolat ilova darajasida (idempotency yoki offset'ni natija bilan bitta DB tranzaksiyasida saqlash) kerak."
-    },
-    {
-      "q": "Compacted topicda consumer 3 kun to'xtab qoldi, delete.retention.ms default (1 kun). Qanday xavf bor?",
-      "options": [
-        "Hech qanday xavf yo'q, compaction hamma narsani saqlaydi",
-        "Offset'lar o'zgaradi va consumer xato beradi",
-        "Compaction to'xtaydi",
-        "Consumer ba'zi kalitlarning tombstone'ini ko'rmay qolishi va o'chirilgan kalitlarni o'z holatida saqlab qolishi mumkin"
-      ],
-      "answer": 3,
-      "why": "Tombstone'lar delete.retention.ms dan keyin o'chiriladi. Undan uzoq orqada qolgan consumer o'chirish markerini o'tkazib yuboradi."
-    },
-    {
-      "q": "Uchta replikaning hammasi ISR dan chiqqan, faqat orqada qolgan bitta replika tirik, unclean.leader.election.enable=false. Nima bo'ladi?",
-      "options": [
-        "Orqada qolgan replika darhol lider bo'ladi",
-        "Kafka avtomatik ravishda yangi replika yaratadi",
-        "Partition ISR replikasi qaytguncha ishlamaydi, ma'lumot yo'qolmaydi",
-        "Producer'lar boshqa partitionga yozadi va tartib saqlanadi"
-      ],
+      "q": "Har bir mashinada kuniga 20 ta ogohlantirish OR-Set'ga qo'shilib o'chiriladi, tag + tombstone ~32 bayt. 10 000 mashina, 1 yil. Tombstone'lar taxminan qancha joy egallaydi?",
+      "options": ["~23 MB", "~230 MB", "~2.3 GB", "~23 GB"],
       "answer": 2,
-      "why": "Default holatda Kafka consistency'ni tanlaydi va ISR replikasini kutadi. Unclean election yoqilsa, availability evaziga commit qilingan ma'lumot yo'qoladi."
-    },
-    {
-      "q": "Producer tarmoq xatosi tufayli bir xil batch'ni qayta yubordi (enable.idempotence=true, bitta sessiya). Broker nima qiladi?",
-      "options": [
-        "Ikkinchi nusxani ham yozadi",
-        "PID va partition bo'yicha sequence raqamini tekshirib, dublikatni tashlaydi",
-        "Producer'ni bloklaydi",
-        "Tranzaksiyani abort qiladi"
-      ],
-      "answer": 1,
-      "why": "Idempotent producer'da har bir (PID, partition) uchun sequence raqami bor, broker takroriy sequence'ni dublikat sifatida rad etadi."
-    },
-    {
-      "q": "Har bir mashinaning oxirgi joylashuvini saqlaydigan topic uchun qaysi sozlama eng mos va nega?",
-      "options": [
-        "cleanup.policy=compact, kalit vehicle_id - yangi servis boshidan o'qib har bir mashinaning oxirgi holatini oladi",
-        "cleanup.policy=delete, retention 1 soat",
-        "Tiered storage va retention 1 yil",
-        "acks=0 va RF=1"
-      ],
-      "answer": 0,
-      "why": "Compaction har bir kalitning oxirgi qiymatini saqlaydi. 1 soatlik delete retention bilan uzoq turgan mashinaning joylashuvi yo'qoladi, tiered storage esa compacted topicni qo'llamaydi."
+      "why": "10 000 × 20 × 365 × 32 B ≈ 2.3 GB. Shuning uchun \"hamma replika ko'rdi\" nuqtasidan keyin tombstone'larni tozalash kerak."
     }
   ]
 }

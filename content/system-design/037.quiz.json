@@ -2,104 +2,94 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Atomic commit oddiy consensus'dan nimasi bilan farq qiladi?",
-      "options": [
-        "Farqi yo'q",
-        "Atomic commit'da har bir ishtirokchi veto huquqiga ega: bitta \"yo'q\" ovozi natijani abort qiladi, majority yetmaydi",
-        "Atomic commit faqat bitta tugunda ishlaydi",
-        "Consensus'da hamma ishtirokchi rozi bo'lishi shart"
-      ],
-      "answer": 1,
-      "why": "Consensus'da istalgan taklif qilingan qiymat tanlanishi mumkin; atomic commit'da validity talabi bo'yicha har qanday NO abort'ga olib keladi."
+      "q": "Consensus xossalaridan qaysi biri liveness xossasi?",
+      "options": ["Agreement", "Validity", "Termination", "Integrity"],
+      "answer": 2,
+      "why": "Termination - \"oxir-oqibat qaror qilinadi\". Qolganlari \"yomon narsa bo'lmaydi\" turidagi safety xossalari."
     },
     {
-      "q": "2PC'da ishtirokchi PREPARE'ga YES deyishdan oldin nima qilishi shart?",
-      "options": [
-        "Tranzaksiyani commit qilishi",
-        "Barcha o'zgarishlar va prepared holatini diskka yozib, keyin qulasa ham commit qila olishini kafolatlashi",
-        "Lock'larni bo'shatishi",
-        "Boshqa ishtirokchilardan ruxsat olishi"
-      ],
+      "q": "5 tugunli etcd klasteri. Bir vaqtda nechta tugun qulasa ham yozish davom etadi?",
+      "options": ["1", "2", "3", "4"],
       "answer": 1,
-      "why": "YES - qaytarib olinmaydigan va'da. Ishtirokchi crash'dan keyin ham koordinator qaroriga bo'ysunishi uchun holat diskda bo'lishi kerak."
+      "why": "Kvorum floor(5/2) + 1 = 3. 2 tugun qulasa ham 3 ta qoladi."
     },
     {
-      "q": "Koordinator COMMIT qarorini diskka yozdi, lekin ishtirokchilarga yuborishdan oldin qulab, bir soat tiklanmadi. Prepared ishtirokchilar nima qiladi?",
+      "q": "Jamoa 3 tugunli klasterni 4 tugunga kengaytirmoqchi, \"ishonchlilik oshadi\" deb. To'g'rimi?",
       "options": [
-        "Timeout'dan keyin o'zlari abort qiladi",
-        "Timeout'dan keyin o'zlari commit qiladi",
-        "Koordinator tiklanguncha in-doubt holatda kutadi va lock'larni ushlab turadi",
-        "Yangi koordinator saylaydi va u abort qaror qiladi"
+        "Ha, endi 2 ta nosozlikka chidaydi",
+        "Yo'q: 4 tugunda kvorum 3, baribir faqat 1 nosozlikka chidaydi, lekin har yozuvda ko'proq tasdiq kerak",
+        "Ha, chunki kvorum 2 bo'lib qoladi",
+        "Faqat Byzantine nosozliklar uchun ha"
+      ],
+      "answer": 1,
+      "why": "f = floor((N - 1) / 2). N = 3 va N = 4 da ikkalasida ham f = 1."
+    },
+    {
+      "q": "FLP teoremasi aynan nimani isbotlaydi?",
+      "options": [
+        "Taqsimlangan tizimda consensus hech qachon erishilmaydi",
+        "Asynchronous tizimda bitta crash bo'lishi mumkin bo'lsa, deterministik algoritm har bir ijroda yakunlanishni kafolatlay olmaydi",
+        "Paxos va Raft noto'g'ri algoritmlar",
+        "Xabarlar yo'qolsa, safety'ni saqlab bo'lmaydi"
+      ],
+      "answer": 1,
+      "why": "FLP termination kafolatini taqiqlaydi, safety'ni emas. Amalda partial synchrony, timeout va randomizatsiya bilan aylanib o'tiladi."
+    },
+    {
+      "q": "Paxos 1-fazasida proposer uchta acceptor'dan Promise oldi: A1 - bo'sh, A2 - accepted (n=3, X), A3 - accepted (n=4, Y). U qaysi qiymatni taklif qilishi shart?",
+      "options": ["O'z qiymatini", "X", "Y", "X va Y dan tasodifiy birini"],
+      "answer": 2,
+      "why": "Proposer javoblar ichidagi eng katta accepted_n ga ega qiymatni olishi shart - bu n=4 dagi Y."
+    },
+    {
+      "q": "Paxos acceptor `promised_n` ni faqat xotirada saqlaydi va qulab qayta tursa nolga tushadi. Nima bo'ladi?",
+      "options": [
+        "Faqat performance pasayadi",
+        "Hech narsa, chunki boshqa acceptor'lar eslab qoladi",
+        "Acceptor avvalgi va'dasini buzib, eski raqamli taklifni qabul qilishi va ikki xil qiymat tanlanishiga olib kelishi mumkin",
+        "Klaster avtomatik ravishda Byzantine rejimga o'tadi"
       ],
       "answer": 2,
-      "why": "Ishtirokchi qarorni bilmaydi: o'zi abort qilsa, boshqalar commit qilgan bo'lishi mumkin. Bu 2PC'ning blocking muammosi."
+      "why": "Crash-recovery modelida va'da va qabul qilingan qiymat diskda saqlanishi shart; aks holda kvorum kesishishi kafolati ishlamaydi."
     },
     {
-      "q": "Koordinator prepare javoblarini oldi, lekin qarorni diskka yozishdan oldin qulab tushdi. Presumed abort bilan tiklangach nima bo'ladi?",
+      "q": "Ikki proposer navbatma-navbat kattaroq raqam bilan Prepare yuborib, bir-birining Accept'ini rad ettirmoqda. Bu nima va qanday yechiladi?",
       "options": [
-        "Tranzaksiya commit qilinadi, chunki hamma YES degan",
-        "Diskda qaror yo'q - tranzaksiya abort deb hisoblanadi va ishtirokchilarga ABORT yuboriladi",
-        "Administrator qo'lda hal qilishi shart",
-        "Tranzaksiya qayta boshlanadi"
+        "Safety buzilishi; Byzantine protokol kerak",
+        "Liveness muammosi (duelli proposer'lar); bitta lider saylash, timeout yoki tasodifiy kechikish bilan",
+        "Disk buzilishi; checksum qo'shish kerak",
+        "Network partition; klasterni kattalashtirish kerak"
       ],
       "answer": 1,
-      "why": "Commit point - qarorning koordinator diskiga yozilishi. U bo'lmasa, commit hech qachon bo'lmagan va abort xavfsiz."
+      "why": "Hech narsa tanlanmaydi, lekin noto'g'ri qiymat ham tanlanmaydi. Ajratilgan proposer (lider) progressni ta'minlaydi."
     },
     {
-      "q": "Data-markaz ichida RTT 0.5 ms, har fsync 1 ms. 2PC'da klientga javob (prepare + qaror yozuvi) taxminan qancha vaqt oladi?",
-      "options": ["~1 ms", "~2.5 ms", "~10 ms", "~80 ms"],
+      "q": "Multi-Paxos'da barqaror lider bo'lganda har bir yangi buyruq uchun nechta majority round-trip kerak?",
+      "options": ["0", "1 (faqat Accept fazasi)", "2 (Prepare va Accept)", "N ta"],
       "answer": 1,
-      "why": "Prepare round-trip 0.5 + ishtirokchi fsync 1 + koordinator qaror fsync 1 = 2.5 ms. Lock'lar esa 2-faza tugaguncha, 2.5 + 0.5 + 1 = 4 ms ushlanadi."
+      "why": "Lider 1-fazani barcha keyingi slotlar uchun bir marta bajaradi, shundan keyin faqat 2-faza qoladi."
     },
     {
-      "q": "3 ishtirokchi va koordinator, har biri 99.9% mavjud. 2PC tranzaksiyasining muvaffaqiyatli bajarilish ehtimoli taxminan qancha?",
-      "options": ["99.9%", "99.99%", "99.6%", "97%"],
-      "answer": 2,
-      "why": "Hamma ishlashi kerak: 0.999^4 ≈ 0.996. Mavjudlik eng zaif ishtirokchidan ham past."
-    },
-    {
-      "q": "Nega three-phase commit amaliyotda 2PC'ning blocking muammosini hal qilmaydi?",
+      "q": "etcd tugunlari ikki data-markazga 2 + 1 joylashtirilgan. 2 tugunli data-markaz butunlay o'chdi. Natija?",
       "options": [
-        "U juda sekin",
-        "U chegaralangan tarmoq kechikishi va javob vaqtini talab qiladi; real tarmoqda bu shart buzilganda atomicity kafolatlanmaydi",
-        "U faqat ikki ishtirokchi bilan ishlaydi",
-        "U diskka yozmaydi"
+        "Qolgan tugun lider bo'lib ishlashda davom etadi",
+        "Klaster yozishni to'xtatadi: 1 tugun 3 dan iborat klasterda kvorum hosil qila olmaydi",
+        "Klaster eventual consistency rejimiga o'tadi",
+        "Klaster avtomatik ravishda 1 tugunli bo'lib qayta sozlanadi"
       ],
       "answer": 1,
-      "why": "Chegarasiz kechikish va process pause'lar sharoitida 3PC xavfsiz emas."
+      "why": "Kvorum 2. Uchinchi mustaqil joy bo'lmasa, katta joyning qulashi butun klasterni to'xtatadi."
     },
     {
-      "q": "Spanner 2PC'ning blocking muammosini qanday yumshatadi?",
+      "q": "Nega 10 000 nuqta/s GPS telemetriyasini har bir nuqta uchun consensus orqali o'tkazish yomon g'oya?",
       "options": [
-        "2PC o'rniga eventual consistency ishlatadi",
-        "Koordinator va ishtirokchilar Paxos guruhlari: prepare va commit yozuvlari Paxos orqali replikatsiya qilinadi, bitta tugun qulashi qarorni yo'qotmaydi",
-        "3PC ishlatadi",
-        "Faqat bitta shard'li tranzaksiyalarga ruxsat beradi"
+        "Consensus GPS koordinatalarini saqlay olmaydi",
+        "Har bir nuqta majority round-trip va fsync talab qiladi, nuqtalar esa idempotent va tartib device_time bilan beriladi - qaror kerak emas",
+        "Consensus faqat 3 tugunda ishlaydi",
+        "FLP tufayli nuqtalar yo'qoladi"
       ],
       "answer": 1,
-      "why": "Spanner maqolasi: Paxos ustida 2PC mavjudlik muammolarini yumshatadi. Narxi - har qadamda majority replikatsiyasi."
-    },
-    {
-      "q": "PostgreSQL'da `pg_prepared_xacts` da 3 kunlik prepared tranzaksiya topildi. Asosiy xavf nima?",
-      "options": [
-        "Hech qanday xavf yo'q, u hech narsani band qilmaydi",
-        "U lock'larni ushlab turadi va VACUUM'ga xalaqit beradi; o'ta holatda transaction ID wraparound xavfi",
-        "U faqat disk joyini egallaydi",
-        "U replikatsiyani to'xtatadi"
-      ],
-      "answer": 1,
-      "why": "Hujjat ogohlantiradi: prepared tranzaksiyani uzoq qoldirish lock va VACUUM muammolariga, o'ta holatda baza o'chishiga olib kelishi mumkin."
-    },
-    {
-      "q": "Multi-tenant SaaS'da ko'p tranzaksiyalar bitta mijoz ma'lumotiga tegadi. Distributed tranzaksiyalarni kamaytirishning eng yaxshi usuli qaysi?",
-      "options": [
-        "Barcha joyda XA ishlatish",
-        "Shard kalitini tenant_id qilish, shunda deyarli barcha tranzaksiyalar bitta shard ichida lokal bo'ladi",
-        "Koordinatorlar sonini oshirish",
-        "Isolation darajasini pasaytirish"
-      ],
-      "answer": 1,
-      "why": "Eng arzon distributed tranzaksiya - kerak bo'lmagani. Tranzaksiya chegarasi shard chegarasiga mos kelsa, lokal ACID yetarli."
+      "why": "Consensus qaror kerak bo'lgan kichik metadata uchun. Yuqori throughput, konfliktsiz ma'lumotga uning narxi oqlanmaydi."
     }
   ]
 }

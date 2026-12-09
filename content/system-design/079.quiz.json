@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Oylik infratuzilma 10 000 dollar telemetriyaga, 60 000 faol mashina. Telemetriya unit cost i qancha?",
+      "q": "HPA: 10 pod, maqsad o'rtacha CPU 60%, hozirgi 90%. Standart sozlamalarda nechta replika tavsiya qilinadi?",
       "options": [
-        "~0.017 dollar/mashina/oy",
-        "~1.7 dollar/mashina/oy",
-        "~0.17 dollar/mashina/oy",
-        "~6 dollar/mashina/oy"
+        "10",
+        "12",
+        "15",
+        "20"
       ],
       "answer": 2,
-      "why": "10 000 / 60 000 ≈ 0.167. Unit cost biznes narx siyosati bilan solishtiriladi."
+      "why": "ceil(10 x 90 / 60) = 15. Nisbat 1.5, tolerance (0.1) dan ancha katta."
     },
     {
-      "q": "Video oqimi zonalararo 500 MB/s ni tashkil qiladi, narx har yo'nalishda 0.01 dollar/GB. Oyiga (~2.6 mln s) taxminan qancha?",
+      "q": "HPA maqsadi 60%, hozirgi o'rtacha 64%. Nima bo'ladi?",
       "options": [
-        "~26 000 dollar",
-        "~2 600 dollar",
-        "~260 dollar",
-        "~260 000 dollar"
+        "Hech narsa: nisbat 64/60 ≈ 1.07, standart 10% tolerance ichida",
+        "1 ta pod qo'shiladi",
+        "Pod soni ikki baravar oshadi",
+        "Scale-down boshlanadi"
       ],
       "answer": 0,
-      "why": "500 MB/s x 2.6 mln s ≈ 1 300 TB = 1.3 mln GB; x 0.02 (ikki tomon) ≈ 26 000 dollar. Tarmoq trafigi yashirin katta xarajat bo'lishi mumkin."
+      "why": "Tolerance tebranishni kamaytiradi: nisbat 1.0 ga 10% dan yaqin bo'lsa scaling qilinmaydi."
     },
     {
-      "q": "Video transcoding ishlari navbatdan olinadi va idempotent. Qaysi compute sotib olish modeli eng mos?",
+      "q": "Barcha node lar haqiqiy CPU bo'yicha 95% band, lekin barcha podlar joylashgan (Pending yo'q). Cluster Autoscaler nima qiladi?",
       "options": [
-        "3 yillik commitment",
-        "Bitta katta dedicated server",
-        "Faqat on-demand",
-        "Spot: 90 foizgacha arzon, 2 daqiqalik ogohlantirish bilan to'xtatilsa ish boshqa workerda qayta boshlanadi"
+        "Darhol yangi node qo'shadi",
+        "HPA ni o'chiradi",
+        "Eng band podlarni o'ldiradi",
+        "Hech narsa: u pending podlar va requests ga qaraydi, haqiqiy foydalanishga emas"
       ],
       "answer": 3,
-      "why": "To'xtatilishga chidamli, qayta boshlanadigan ishlar spot uchun ideal. Holat navbat va object storage da bo'lishi kerak."
+      "why": "CA ning vazifasi pending podlarga joy topish. Haqiqiy yuklama bo'yicha reaksiya HPA ning ishi."
     },
     {
-      "q": "Ingest, Kafka va baza 24/7 deyarli bir xil yuklamada ishlaydi va yaqin yillarda o'sishi aniq. Ularning bazaviy qismi uchun eng arzon model?",
+      "q": "M/M/1 modelida xizmat vaqti 10 ms. Bandlik 90% dan 95% ga oshsa, o'rtacha javob vaqti qanday o'zgaradi?",
       "options": [
-        "Spot",
-        "Commitment (Savings Plans yoki rezervatsiya) - 72 foizgacha tejash",
-        "Serverless",
-        "Faqat on-demand"
+        "Deyarli o'zgarmaydi (10 ms dan 10.5 ms)",
+        "100 ms dan 200 ms ga - ikki baravar",
+        "20 ms dan 25 ms ga",
+        "Kamayadi"
       ],
       "answer": 1,
-      "why": "Doimiy bazaviy yuklama commitment uchun ideal. O'zgaruvchan qism on-demand autoscaling bilan qoplanadi."
+      "why": "W = S / (1 - ρ): 10/0.1 = 100 ms, 10/0.05 = 200 ms. Yuqori bandlikda latency chiziqli emas, portlaydi."
     },
     {
-      "q": "Servislar private subnetda va S3 ga yuzlab TB ni NAT gateway orqali yuboradi. Qaysi o'zgarish NAT qayta ishlash to'lovini yo'qotadi?",
+      "q": "Yuklama 5 daqiqada 2 baravar o'sadi, maqsad bandlik 60%, autoscaling reaksiyasi (node qo'shish bilan) 5 daqiqa. Eng yomon holatda nima bo'ladi?",
       "options": [
-        "Instance hajmini oshirish",
-        "S3 uchun gateway VPC endpoint orqali trafik yuborish",
-        "Ko'proq NAT gateway qo'shish",
-        "S3 bucketni boshqa regionga ko'chirish"
+        "Bandlik 66% ga chiqadi - xavfsiz",
+        "Bandlik ~120% ga yetadi - autoscaler ulgurmay tizim to'yinadi",
+        "Autoscaler oldindan biladi",
+        "Bandlik 30% ga tushadi"
       ],
       "answer": 1,
-      "why": "NAT gateway har GB uchun qayta ishlash to'lovi oladi. Gateway VPC endpoint uchun data processing va soatlik to'lov yo'q."
+      "why": "60% x 2 = 120%. Yechim: pastroq maqsad bandlik, overprovisioning (reaksiyani ~1 daqiqaga tushirish) yoki jadval asosida oldindan kengaytirish."
     },
     {
-      "q": "Dev va staging muhitlari haftasiga 168 soat ishlaydi, lekin faqat ish kunlari 8 soat ishlatiladi. Ularni ishlatilmaganda o'chirish qancha tejaydi?",
+      "q": "Kafka topic 24 partitionli. Consumer HPA si 40 podgacha kengaydi. Natija?",
       "options": [
-        "~25%",
-        "~50%",
-        "~95%",
-        "~75%"
+        "Throughput 40/24 baravar oshadi",
+        "Consumer group buziladi",
+        "Kafka avtomatik partition qo'shadi",
+        "Faqat 24 ta consumer partition oladi, 16 tasi bo'sh turadi"
       ],
       "answer": 3,
-      "why": "40 / 168 ≈ 24% vaqt ishlaydi, ya'ni ~76% tejash. AWS Well-Architected aynan shu misolni keltiradi."
+      "why": "Consumer group da faol consumerlar soni partitionlar soni bilan cheklangan. Partition soni - capacity planning qarori."
     },
     {
-      "q": "S3 Standard 0.023, Glacier Deep Archive 0.00099 dollar/GB-oy. 500 TB, kamdan-kam o'qiladigan video arxivni Deep Archive ga o'tkazish nimani beradi va qanday narx bilan?",
+      "q": "API servis asosan PostgreSQL ni kutadi; to'yinganda CPU 20%, lekin p99 latency 3 s. HPA CPU 60% maqsad bilan. Muammo?",
       "options": [
-        "Saqlash ~23 baravar arzon, lekin tiklash soatlab va pullik, minimal 180 kunlik saqlash",
-        "Farq yo'q",
-        "Arxiv tezroq o'qiladi",
-        "Faqat kichik obyektlar uchun foydali"
+        "CPU bu servis uchun yomon signal - HPA hech narsa qilmaydi; in-flight so'rovlar yoki latency kabi metrika kerak (va bazaning o'zi bottleneck bo'lishi mumkin)",
+        "HPA juda tez scale qiladi",
+        "CPU limit juda past",
+        "Readiness probe xato"
       ],
       "answer": 0,
-      "why": "0.023 / 0.00099 ≈ 23. Trade-off - tiklash vaqti (RTO) va minimal muddat."
+      "why": "I/O-bog'liq servis CPU ishlatmasdan to'yinadi. Shuningdek, ko'proq pod bazaga ko'proq ulanish degani - downstream ni ham tekshirish kerak."
     },
     {
-      "q": "Darsdagi misolda video har birlikka telemetriyadan ~27 baravar qimmat va narxi saqlash muddatiga proporsional. Qaysi biznes xulosasi to'g'ri?",
+      "q": "API 10 dan 40 podga kengaydi, har pod 20 ulanishli DB pool ochadi, PostgreSQL max_connections = 500. Nima bo'ladi?",
       "options": [
-        "Video ni bepul berish kerak",
-        "Telemetriya narxini oshirish",
-        "Video tier larini (masalan 7, 14, 30 kun) alohida narxlash va hodisasiz videoni qisqa saqlash yoki edge da qoldirish",
-        "Hech narsa, umumiy narx muhim"
+        "Hech narsa, PostgreSQL o'zi kengayadi",
+        "Faqat latency biroz oshadi",
+        "Ulanishlar 200 dan 800 ga - limitdan oshadi, yangi podlar bazaga ulana olmaydi; PgBouncer va pool hajmini qayta ko'rish kerak",
+        "HPA buni avtomatik hisobga oladi"
       ],
       "answer": 2,
-      "why": "Unit cost arxitekturadan narx siyosatiga to'g'ridan-to'g'ri yo'l: eng qimmat haydovchi alohida narxlanadi va dizayn bilan kamaytiriladi."
+      "why": "Autoscaling butun zanjirni yuklaydi. 40 x 20 = 800 > 500."
     },
     {
-      "q": "Tizim 3 zonada, bitta zona yo'qolganda ham to'liq yuklamani ko'tarishi kerak. Normal holatda har zona taxminan qancha band bo'lishi mumkin va bu narxga qanday ta'sir qiladi?",
+      "q": "Google SRE kitobidagi N+2 talabi nimani anglatadi?",
       "options": [
-        "100% - zaxira kerak emas",
-        "90%",
-        "33%",
-        "~66% gacha - infratuzilmaning taxminan uchdan biri zaxira sifatida bo'sh turadi"
+        "Har servisda 2 ta pod",
+        "2 ta regionda ishlash",
+        "Yuklama 2 baravar o'sishiga tayyor bo'lish",
+        "Talabni qondirish uchun N birlik + 2 zaxira: bittasi rejali xizmatda, bittasi kutilmagan buzilishda bo'lsa ham talab qondiriladi"
       ],
       "answer": 3,
-      "why": "Qolgan 2 zona 100% ni ko'tarishi uchun har biri normalda 2/3 dan ko'p yuklanmasligi kerak. Ishonchlilik pul turadi."
+      "why": "N+2 bir vaqtda bitta rejali va bitta rejasiz yo'qotishga chidash imkonini beradi."
     },
     {
-      "q": "Absolyut bulut xarajati chorakda 30% oshdi, mashinalar soni 40% oshdi. Qaysi xulosa to'g'ri?",
+      "q": "Lokal data-markazda yangi server xarid qilib o'rnatish 10 hafta oladi. Capacity prognozi gorizonti qanday bo'lishi kerak?",
       "options": [
-        "Unit cost (dollar/mashina) kamaygan - bu sog'lom o'sish; trend shu metrika bo'yicha kuzatiladi",
-        "Xarajat nazoratdan chiqdi",
-        "Darhol commitment olish kerak",
-        "Ma'lumot yetarli emas, xarajatni kamaytirish kerak"
+        "Kamida lead time dan uzun (10 haftadan ko'p), odatda bir necha chorak",
+        "1 hafta - autoscaling qolganini qiladi",
+        "Prognoz kerak emas",
+        "Faqat cho'qqi kuni"
       ],
       "answer": 0,
-      "why": "1.3 / 1.4 ≈ 0.93, ya'ni unit cost ~7% kamaygan. Absolyut o'sish biznes o'sishi bilan normal, signal - unit cost o'sishi."
+      "why": "SRE kitobi prognoz yangi resurs olish vaqtidan uzoqroq muddatga qarashi kerakligini aytadi. Autoscaler faqat mavjud hovuzdan resurs oladi."
     }
   ]
 }

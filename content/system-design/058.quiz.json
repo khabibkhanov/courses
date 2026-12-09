@@ -2,109 +2,104 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "MapReduce'da worker mashina o'ldi. Uning qaysi task'lari qayta bajariladi?",
+      "q": "Quyidagilardan qaysi biri API gateway'ga TEGISHLI EMAS?",
       "options": [
-        "Faqat bajarilayotgan task'lar",
-        "Bajarilayotgan va tugallangan map task'lari (chiqishi lokal diskda edi), lekin tugallangan reduce task'lari emas (chiqishi global fayl tizimida)",
-        "Hamma task'lar, shu jumladan boshqa mashinalardagilar",
-        "Hech biri, ish to'xtatiladi"
+        "TLS termination va JWT imzosini tekshirish",
+        "Tenant bo'yicha rate limiting",
+        "Premium tenant mashinasi 3 kundan ko'p oflayn bo'lsa, maxsus ogohlantirish yaratish qoidasi",
+        "URL yo'li bo'yicha servisga routing"
       ],
-      "answer": 1,
-      "why": "Map chiqishi o'lgan mashinaning lokal diskida yo'qoladi, reduce chiqishi esa replikatsiyalangan GFS'da saqlanib qoladi."
+      "answer": 2,
+      "why": "Bu domen qoidasi va servisda yashashi kerak. Biznes logika bilan to'lgan gateway ESB'ga aylanib, hamma jamoaning to'sig'i bo'ladi."
     },
     {
-      "q": "MapReduce maqolasidagi sort sinovida backup tasks o'chirilganda ish vaqti 891 s dan 1 283 s ga oshgan. Bu nimani ko'rsatadi?",
-      "options": [
-        "Backup tasks resursni ikki baravar ko'paytiradi",
-        "Bir nechta sekin task (straggler) butun ishni cho'zadi; ularning zaxira nusxasini ishga tushirish vaqtni sezilarli qisqartiradi",
-        "Disk tezligi muhim emas",
-        "Reduce task'lar soni kam bo'lgan"
-      ],
-      "answer": 1,
-      "why": "Ish eng sekin task'ni kutadi. Zaxira nusxalar resursni bir necha foizgagina oshiradi, lekin dumni kesadi (44% farq)."
+      "q": "Mobil tarmoqda RTT 150 ms. Ekran 4 ta ketma-ket so'rov talab qiladi. Gateway aggregation bilan (data-markaz ichida chaqiruvlar ~5 ms) tarmoq kechikishi taxminan qancha bo'ladi?",
+      "options": ["600 ms dan ~155 ms ga", "600 ms dan 300 ms ga", "O'zgarmaydi", "150 ms dan 600 ms ga"],
+      "answer": 0,
+      "why": "4 x 150 = 600 ms o'rniga 1 ta klient RTT (150 ms) va arzon ichki chaqiruvlar. Kechikish qimmat tarmoqdan arzon tarmoqqa ko'chadi."
     },
     {
-      "q": "O'rtacha tezlikni hisoblash uchun combiner sifatida reduce funksiyasini (o'rtacha qiymat) to'g'ridan-to'g'ri ishlatish mumkinmi?",
-      "options": [
-        "Ha, o'rtacha har doim assotsiativ",
-        "Yo'q: o'rtachalarning o'rtachasi umumiy o'rtacha emas; combiner (yig'indi, son) juftini chiqarishi kerak",
-        "Ha, lekin faqat Spark'da",
-        "Combiner faqat sort uchun ishlatiladi"
-      ],
-      "answer": 1,
-      "why": "Combiner uchun operatsiya assotsiativ va kommutativ bo'lishi kerak. Yig'indi va son shunday, ularni oxirida bo'lish orqali o'rtacha olinadi."
+      "q": "Gateway mavjudligi 99.99%, orqadagi servis 99.9%. Foydalanuvchi ko'radigan mavjudlik taxminan qancha?",
+      "options": ["99.99%", "99.9%", "Taxminan 99.89%", "99.999%"],
+      "answer": 2,
+      "why": "0.9999 x 0.999 ≈ 0.9989. Gateway ketma-ket qo'shilgan komponent, shuning uchun u backend'dan ishonchliroq bo'lishi kerak."
     },
     {
-      "q": "Spark'da filter -> map -> reduceByKey -> map zanjiri. Nechta stage hosil bo'ladi va nega?",
+      "q": "BFF odatda kim tomonidan yuritiladi va nega?",
       "options": [
-        "4 ta, har operatorga bitta",
-        "2 ta: reduceByKey wide dependency (shuffle) - stage chegarasi; filter va map narrow, pipeline qilinadi",
-        "1 ta, Spark hammasini birlashtiradi",
-        "3 ta"
+        "Markaziy platforma jamoasi, standartlash uchun",
+        "O'sha klient UI'sini quradigan jamoa, shunda UI va API birga o'zgaradi va boshqa jamoani kutmaydi",
+        "Ma'lumotlar bazasi jamoasi",
+        "Xavfsizlik jamoasi"
       ],
       "answer": 1,
-      "why": "Stage chegaralari shuffle'larda. Narrow amallar bitta stage ichida diskka yozmasdan ketma-ket bajariladi."
+      "why": "BFF'ning asosiy foydasi - frontend jamoasining avtonomiyasi. Markaziy jamoa egaligi umumiy gateway muammosini qaytaradi."
     },
     {
-      "q": "Spark executor o'ldi va keshlangan RDD partition'i yo'qoldi. Spark uni qanday tiklaydi?",
+      "q": "BFF bir nechta servisdan ma'lumot yig'adi. Video servis vaqti-vaqti bilan javob bermaydi. Eng to'g'ri yondashuv?",
       "options": [
-        "Replikadan o'qiydi, har RDD 3 nusxada saqlanadi",
-        "Lineage bo'yicha ota-ona partition'lardan qayta hisoblaydi",
-        "Butun ishni boshidan qayta ishga tushiradi",
-        "Tiklab bo'lmaydi, ma'lumot yo'qoladi"
+        "Promise.all ishlatish va xato bo'lsa 500 qaytarish",
+        "Promise.allSettled va timeout bilan, video qismini 'unavailable' deb qisman javob qaytarish",
+        "Video servisni cheksiz kutish",
+        "Har safar 5 marta retry qilish"
       ],
       "answer": 1,
-      "why": "RDD qanday yaratilganini eslab qoladi. Coarse-grained transformatsiyalar tufayli faqat yo'qolgan partition'ni qayta hisoblash yetarli."
+      "why": "Graceful degradation: bitta ixtiyoriy qism xatosi butun ekranni yiqitmasligi kerak. Timeout byudjetni himoya qiladi."
     },
     {
-      "q": "26 milliard GPS nuqta bo'yicha har qurilma-kun probegini hisoblash kerak. groupByKey va reduceByKey farqi nimada?",
+      "q": "Gateway timeout'i 5 s, backend timeout'i 10 s. Backend so'rovni 7 soniyada muvaffaqiyatli tugatdi. Nima bo'ladi?",
       "options": [
-        "Farqi yo'q",
-        "reduceByKey map tomonida oldindan yig'adi va shuffle hajmini tartiblar bilan kamaytiradi; groupByKey barcha qiymatlarni tarmoq orqali yuboradi",
-        "groupByKey tezroq, chunki sodda",
-        "reduceByKey faqat sonlar uchun ishlaydi"
+        "Klient muvaffaqiyatli javob oladi",
+        "Klient xato oladi, ehtimol retry qiladi, backend esa ishni allaqachon bajargan - dublikat xavfi",
+        "Gateway backend'ni avtomatik bekor qiladi va hech narsa o'zgarmaydi",
+        "Backend ham 5 soniyada to'xtaydi"
       ],
       "answer": 1,
-      "why": "Spark hujjatlari agregatsiya uchun reduceByKey yoki aggregateByKey'ni tavsiya qiladi - bu MapReduce combiner'ining analogi."
+      "why": "Ichki timeout'lar tashqi timeout'dan qisqa bo'lishi kerak. Aks holda ish bajariladi, lekin natija yo'qoladi va retry dublikat hosil qiladi."
     },
     {
-      "q": "Milliardlab nuqtadan iborat jadval 20 MB lik mashinalar ma'lumotnomasi bilan join qilinadi. Eng samarali strategiya?",
+      "q": "Haydovchilar 200 MB video yuklashi kerak. AWS API Gateway (REST) ishlatilmoqda. Qanday dizayn to'g'ri?",
       "options": [
-        "Sort-merge join, ikkala jadvalni shuffle qilib",
-        "Broadcast hash join: kichik jadval har worker'ga yuboriladi, katta jadval shuffle'siz joyida join qilinadi",
-        "Nested loop join",
-        "Ikkala jadvalni bitta mashinaga yig'ish"
+        "Faylni API Gateway orqali bir so'rovda yuborish",
+        "Gateway timeout'ini oshirish",
+        "Gateway faqat pre-signed URL beradi, fayl to'g'ridan-to'g'ri object storage'ga yuklanadi",
+        "Faylni base64 qilib JSON ichida yuborish"
+      ],
+      "answer": 2,
+      "why": "API Gateway payload chegarasi 10 MB va o'zgartirilmaydi. Katta fayllar gateway'ni chetlab o'tishi kerak."
+    },
+    {
+      "q": "Service mesh va API gateway'ning asosiy farqi qaysi?",
+      "options": [
+        "Mesh tashqi (north-south), gateway ichki (east-west) trafik uchun",
+        "Gateway tashqi kirish (north-south), mesh servislararo ichki (east-west) trafik uchun",
+        "Ular bir xil narsa",
+        "Gateway faqat gRPC uchun"
       ],
       "answer": 1,
-      "why": "Kichik jadvalni tarqatish katta jadvalni shuffle qilishdan ancha arzon. Spark 10 MB dan kichik jadvallarni default holatda avtomatik broadcast qiladi; 20 MB uchun chegarani oshirish yoki hint kerak."
+      "why": "Gateway tashqi klientlar uchun yagona kirish nuqtasi, mesh esa servislar orasidagi aloqani (mTLS, retry, telemetriya) boshqaradi."
     },
     {
-      "q": "Spark ishida 199 ta task 2 daqiqada tugaydi, bittasi 3 soat ishlaydi. Partition kaliti tenant_id, bitta mijozda 20 000 mashina. Sabab va yechim?",
+      "q": "Netflix Zuul 1 dan Zuul 2 ga (blocking dan non-blocking ga) o'tishda asosiy foyda nima bo'lgan?",
       "options": [
-        "Sekin mashina; backup task yetarli",
-        "Data skew: bitta kalitga juda ko'p yozuv; yechim - kalitni o'zgartirish (device_id) yoki salting, AQE skew join",
-        "Xotira yetmaydi; executor xotirasini oshirish",
-        "Tarmoq sekin"
+        "Barcha klasterlarda CPU ikki baravar kamaygan",
+        "Ko'p sonli doimiy ulanishlarni arzon ushlab turish (connection scaling); CPU-intensive klasterlarda sezilarli samaradorlik o'sishi bo'lmagan",
+        "Kod soddalashgan va debug osonlashgan",
+        "Latency nolga tushgan"
       ],
       "answer": 1,
-      "why": "Sekinlik ma'lumot taqsimotida, mashinada emas, shuning uchun backup task yordam bermaydi. Kalitni bo'laklash kerak."
+      "why": "Non-blocking ulanishlar soni muammosini yechadi. Netflix CPU-bound klasterlarda deyarli farq ko'rmagan, debug esa qiyinlashgan."
     },
     {
-      "q": "Batch ishi hisoblangan kunlik agregatlarni PostgreSQL OLTP bazaga har task'dan qator-qator INSERT qiladi. Asosiy muammolar?",
+      "q": "GPS trekerlar TCP binary protokol bilan ulanadi. Ularni HTTP API gateway orqali o'tkazish kerakmi?",
       "options": [
-        "Muammo yo'q",
-        "Minglab parallel yozuv online foydalanuvchilarga ta'sir qiladi, task qayta bajarilsa dublikat yoki qisman natija qoladi",
-        "PostgreSQL INSERT'ni qo'llab-quvvatlamaydi",
-        "Faqat disk joyi muammosi"
+        "Ha, barcha trafik gateway orqali o'tishi shart",
+        "Yo'q: alohida L4 load balancer orqali ingest servisga; HTTP gateway bu protokol uchun emas va qo'shimcha hop hamda SPOF qo'shadi",
+        "Ha, lekin faqat BFF orqali",
+        "Trekerlarni to'g'ridan-to'g'ri bazaga ulash kerak"
       ],
       "answer": 1,
-      "why": "To'g'ri yo'l - natijani alohida jadval yoki fayllarga yaratish (COPY, bulk) va atomik almashtirish; bu idempotentlik va rollback beradi."
-    },
-    {
-      "q": "Masala sharti: oylik hisobot uchun 400 GB siqilgan Parquet, har yadro 150 MB/s o'qiydi, klasterda 64 yadro, storage cheklov emas. Faqat skanerlash taxminan qancha vaqt oladi?",
-      "options": ["~4 soniya", "~45 soniya", "~45 daqiqa", "~7.5 soat"],
-      "answer": 1,
-      "why": "400 000 MB / 150 MB/s ≈ 2 670 yadro-soniya; 2 670 / 64 ≈ 42 soniya."
+      "why": "Gateway HTTP klientlar uchun. Telemetriya ingest - boshqa protokol va eng yuqori ishonchlilik talabi, unga minimal yo'l kerak."
     }
   ]
 }

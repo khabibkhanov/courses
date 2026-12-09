@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "PostgreSQL'da UPDATE jismonan nima qiladi?",
+      "q": "PostgreSQL Read Committed'da ikki parallel tranzaksiya `UPDATE vehicles SET odometer = odometer + 50 WHERE id = 1` va `... + 30` ni bajaradi. Natija?",
       "options": [
-        "Qatorni joyida o'zgartiradi va eski qiymatni undo log'ga yozadi",
-        "Eski versiyada xmax ni o'rnatadi va xmin = joriy XID bilan yangi versiya yaratadi (DELETE + INSERT)",
-        "Qatorni o'chirib, keyin vacuum yangi qatorni yaratadi",
-        "Faqat WAL'ga yozadi, heap o'zgarmaydi"
-      ],
-      "answer": 1,
-      "why": "PostgreSQL MVCC versiyalarni heap'da saqlaydi; undo log yondashuvi InnoDB'ga xos."
-    },
-    {
-      "q": "Snapshot 100:105:100,103. Qator versiyasi xmin = 103 (commit qilingan), xmax = 0. Bu snapshot uchun ko'rinadimi?",
-      "options": [
-        "Ha, chunki 103 commit qilingan",
-        "Ha, chunki 103 < 105",
-        "Faqat Read Committed'da ko'rinadi",
-        "Yo'q, chunki 103 snapshot olingan paytda faol edi (xip_list'da)"
-      ],
-      "answer": 3,
-      "why": "xip_list'dagi tranzaksiyalar snapshot uchun tugamagan hisoblanadi, keyinroq commit bo'lgan bo'lsa ham."
-    },
-    {
-      "q": "Read Committed va Repeatable Read ning PostgreSQL'dagi asosiy mexanik farqi?",
-      "options": [
-        "Read Committed har bir buyruq uchun yangi snapshot oladi, Repeatable Read esa birinchi buyruqdagi snapshot'ni tranzaksiya oxirigacha ishlatadi",
-        "Repeatable Read qatorlarni o'qishda qulflaydi",
-        "Read Committed dirty read'ga ruxsat beradi",
-        "Repeatable Read 2PL ishlatadi"
-      ],
-      "answer": 0,
-      "why": "Qolgan farqlar (read skew yo'qligi, lost update'da 40001) shu snapshot qoidasidan kelib chiqadi."
-    },
-    {
-      "q": "Jadvaldagi o'lik versiyalar vacuum'dan keyin ham tozalanmayapti, n_dead_tup o'smoqda. Eng ehtimolli sabab?",
-      "options": [
-        "Jadvalda indeks ko'p",
-        "fillfactor 100",
-        "Biror uzoq tranzaksiya, idle in transaction sessiya, prepared transaction yoki replication slot xmin horizon'ni ushlab turibdi",
-        "WAL segmentlari 16 MB"
+        "Faqat bittasining qiymati qoladi (lost update)",
+        "Ikkinchisi doim 40001 xatosini oladi",
+        "Ikkinchi UPDATE birinchisi commit bo'lishini kutadi va eng yangi versiya ustida ishlaydi - jami +80",
+        "Deadlock bo'ladi"
       ],
       "answer": 2,
-      "why": "Vacuum faqat hech bir faol snapshot ko'ra olmaydigan versiyalarni o'chiradi; eng eski snapshot chegarani belgilaydi."
+      "why": "UPDATE qatorning eng yangi commit qilingan versiyasi ustida WHERE va ifodani qayta baholaydi, shuning uchun atomik inkrement Read Committed'da xavfsiz."
     },
     {
-      "q": "Baza soniyasiga 2 000 yozuvchi tranzaksiya bajaradi. autovacuum_freeze_max_age (200 mln) ga taxminan qancha vaqtda yetiladi?",
+      "q": "Kod: avval SELECT bilan odometrni o'qiydi, ilovada qo'shadi, keyin UPDATE SET odometer = $yangi. Read Committed'da parallel chaqiruvlarda nima bo'ladi?",
       "options": [
-        "Taxminan 28 kun",
-        "Taxminan 2.8 soat",
-        "Taxminan 1 yil",
-        "Taxminan 28 soat"
-      ],
-      "answer": 3,
-      "why": "200 000 000 / 2 000 = 100 000 s, taxminan 27.8 soat; partiyalab yozish XID iste'molini kamaytiradi."
-    },
-    {
-      "q": "PostgreSQL'da wraparound'gacha 3 mln dan kam tranzaksiya qolganda nima bo'ladi?",
-      "options": [
-        "Faqat ogohlantirish yoziladi",
-        "Ma'lumot darhol yo'qoladi",
-        "Baza yangi XID berishdan bosh tortadi - faqat read-only tranzaksiyalar ishlaydi",
-        "Autovacuum o'chiriladi"
-      ],
-      "answer": 2,
-      "why": "Bu yozishning to'liq to'xtashi; hujjatga ko'ra undan oldin 40 mln qolganda ogohlantirishlar boshlanadi."
-    },
-    {
-      "q": "Uber 2016 postidagi PostgreSQL write amplification argumenti nimaga asoslangan?",
-      "options": [
-        "Indekslar jismoniy manzilga (ctid) ishora qilgani uchun HOT bo'lmagan har bir update barcha indekslarga yangi yozuv qo'shadi",
-        "PostgreSQL WAL'ni siqmaydi",
-        "PostgreSQL B-tree o'rniga LSM ishlatadi",
-        "PostgreSQL har bir SELECT'da diskka yozadi"
+        "Lost update: ikkala tranzaksiya bir xil eski qiymatni o'qiydi va biri ikkinchisining natijasini yozib yuboradi",
+        "Hammasi to'g'ri ishlaydi",
+        "Write skew",
+        "Dirty read"
       ],
       "answer": 0,
-      "why": "InnoDB'da secondary indekslar primary key'ga ishora qiladi va faqat o'zgargan ustunlar indekslari yangilanadi."
+      "why": "Read-modify-write ilovada bajarilganda baza qiymat qayerdan kelganini bilmaydi; atomik UPDATE, FOR UPDATE yoki CAS kerak."
     },
     {
-      "q": "PostgreSQL SSI'dagi SIReadLock haqida qaysi gap to'g'ri?",
+      "q": "Shifoxona misoli: ikki shifokor bir vaqtda navbatdan chiqadi, har biri o'z qatorini yangilaydi. PostgreSQL Repeatable Read'da natija?",
       "options": [
-        "U yozuvchilarni bloklaydi, xuddi 2PL dagi shared lock kabi",
-        "U hech qanday bloklashga olib kelmaydi; faqat read-write bog'liqliklarni aniqlash uchun qayd etadi",
-        "U faqat seq scan'da olinadi",
-        "U deadlock'larning asosiy sababi"
+        "Ikkinchisi 40001 oladi, chunki bir xil qator yangilangan",
+        "Ikkalasi ham commit bo'ladi - write skew, navbatchi qolmaydi",
+        "Ikkinchisi birinchisini kutadi va to'g'ri hisoblaydi",
+        "Dirty write sababli ikkalasi ham bekor qilinadi"
       ],
       "answer": 1,
-      "why": "SSI optimistik: konflikt qayd etiladi va xavfli tuzilmada tranzaksiya 40001 bilan bekor qilinadi, kutish yo'q."
+      "why": "Turli qatorlarga yozilgani uchun yozish konflikti yo'q; snapshot isolation write skew'ni aniqlamaydi. Serializable yoki qulf kerak."
     },
     {
-      "q": "2PL va SSI ning eng muhim amaliy farqi qaysi?",
+      "q": "Bron tizimi: 'bu vaqt oralig'ida bron yo'qmi?' tekshirib, keyin INSERT qiladi. Nega SELECT ... FOR UPDATE bu yerda yordam bermaydi?",
       "options": [
-        "2PL write skew'ni oldini olmaydi",
-        "SSI faqat bitta thread'da ishlaydi",
-        "2PL qayta urinishni talab qiladi, SSI talab qilmaydi",
-        "2PL'da o'quvchi va yozuvchi bir-birini kutadi (pessimistik), SSI'da kutmaydi, lekin konfliktda tranzaksiya bekor qilinib, qayta urinish kerak (optimistik)"
+        "FOR UPDATE faqat Serializable'da ishlaydi",
+        "FOR UPDATE INSERT'ni bloklaydi",
+        "FOR UPDATE faqat indeksli ustunlarda ishlaydi",
+        "Tekshirilayotgan narsa qatorlarning yo'qligi; qulflanadigan qator mavjud emas (phantom)"
       ],
       "answer": 3,
-      "why": "2PL latency dumini va deadlock'larni oshiradi; SSI yuqori konfliktda ko'p abort beradi."
+      "why": "Phantom: yozish boshqa tranzaksiyaning qidiruv natijasini o'zgartiradi. Exclusion constraint, ota qatorni qulflash yoki Serializable kerak."
     },
     {
-      "q": "20 000 qatorli vehicles jadvali har 10 soniyada har bir qator uchun yangilanadi, last_seen_at indekslangan. Eng samarali birinchi o'zgarish?",
+      "q": "Mashinani bron qilishda ustma-ust tushishning eng ishonchli oldini olish usuli PostgreSQL'da qaysi?",
       "options": [
-        "Jadvalni har kuni VACUUM FULL qilish",
-        "last_seen_at indeksini olib tashlab (yoki tez o'zgaradigan holatni alohida ingichka jadvalga chiqarib) va fillfactor'ni pasaytirib, HOT update'larga imkon berish",
-        "Izolyatsiyani Serializable'ga oshirish",
-        "autovacuum'ni o'chirish"
+        "Ilovada tekshirish va retry",
+        "EXCLUDE USING gist (vehicle_id WITH =, tstzrange(starts_at, ends_at) WITH &&)",
+        "Repeatable Read izolyatsiyasi",
+        "UNIQUE (vehicle_id, starts_at)"
       ],
       "answer": 1,
-      "why": "Indekslangan ustun o'zgarsa HOT ishlamaydi; HOT bilan yangi versiya shu sahifaga tushadi va indekslarga yozuv qo'shilmaydi."
+      "why": "Exclusion constraint oraliqlar kesishishini izolyatsiya darajasidan qat'i nazar atomik tekshiradi; UNIQUE faqat aynan bir xil boshlanish vaqtini ushlaydi."
+    },
+    {
+      "q": "PostgreSQL Repeatable Read'da 'phantom read yo'q'. Bu nimani anglatadi?",
+      "options": [
+        "Phantom tufayli write skew ham bo'lmaydi",
+        "INSERT'lar bloklanadi",
+        "Tranzaksiya ichida bir xil so'rovni qayta bajarsangiz, boshqa tranzaksiya qo'shgan yangi qatorlarni ko'rmaysiz; lekin phantom asosidagi write skew baribir mumkin",
+        "Faqat bitta tranzaksiya yoza oladi"
+      ],
+      "answer": 2,
+      "why": "Snapshot izchil ko'rinish beradi, lekin boshqa tranzaksiyaning parallel INSERT'ini ko'rmasdan qaror qabul qilish xavfi qoladi."
+    },
+    {
+      "q": "Haydovchining kunlik qolgan limiti driver_daily_limits.remaining_l da. Ikki karta bir vaqtda 60 litr so'raydi, qoldiq 100. Read Committed'da qaysi SQL to'g'ri himoya qiladi?",
+      "options": [
+        "SELECT remaining_l; agar >= 60 bo'lsa UPDATE SET remaining_l = $hisoblangan",
+        "INSERT INTO fuel_transactions va keyin SUM bilan tekshirish",
+        "Har bir so'rovni alohida autocommit bilan yuborish",
+        "UPDATE ... SET remaining_l = remaining_l - 60 WHERE driver_id = $1 AND day = $2 AND remaining_l >= 60 va yangilangan qatorlar sonini tekshirish"
+      ],
+      "answer": 3,
+      "why": "Ikkinchi UPDATE birinchisini kutadi, yangi qiymat (40) ustida WHERE ni qayta baholaydi va 0 qator yangilaydi - limit buzilmaydi."
+    },
+    {
+      "q": "Tranzaksiya A 1-qatorni, keyin 2-qatorni qulflaydi; tranzaksiya B 2-qatorni, keyin 1-qatorni. PostgreSQL nima qiladi va qanday oldini olish mumkin?",
+      "options": [
+        "Taxminan deadlock_timeout (standart 1 s) dan keyin deadlock aniqlanadi, biri 40P01 bilan bekor qilinadi; qulflarni doim bir xil tartibda (masalan, ID o'sishi bo'yicha) olish kerak",
+        "Ikkalasi abadiy kutadi; timeout qo'yish kerak",
+        "PostgreSQL ikkala tranzaksiyani ham commit qiladi",
+        "Ikkinchi tranzaksiya avtomatik Serializable'ga o'tadi"
+      ],
+      "answer": 0,
+      "why": "Deadlock detektori siklni topib bittasini bekor qiladi; barqaror qulf tartibi siklning paydo bo'lishiga yo'l qo'ymaydi."
+    },
+    {
+      "q": "Serializable (SSI) yoqildi. Ilova tomonidan majburiy nima qilinishi kerak?",
+      "options": [
+        "Hech narsa, baza hammasini o'zi hal qiladi",
+        "40001 xatosini ushlab, butun tranzaksiyani boshidan qayta bajarish",
+        "Barcha SELECT'larga FOR UPDATE qo'shish",
+        "Read replikalarda ham Serializable kafolatiga tayanish"
+      ],
+      "answer": 1,
+      "why": "SSI xavfli bog'liqlikda tranzaksiyani bekor qiladi; qayta urinishsiz bu foydalanuvchiga xato bo'lib qaytadi. Hujjatlarga ko'ra himoya replikalarga tarqalmaydi."
+    },
+    {
+      "q": "Bir nechta worker jobs jadvalidan vazifa oladi. Bir-birini kutmasligi uchun qaysi so'rov mos?",
+      "options": [
+        "SELECT ... ORDER BY id LIMIT 10",
+        "SELECT ... ORDER BY id LIMIT 10 FOR UPDATE",
+        "SELECT ... ORDER BY id LIMIT 10 FOR UPDATE SKIP LOCKED",
+        "LOCK TABLE jobs"
+      ],
+      "answer": 2,
+      "why": "SKIP LOCKED boshqa worker qulflagan qatorlarni o'tkazib yuboradi; hujjatlarga ko'ra umumiy ish uchun emas, aynan navbat jadvallari uchun."
     }
   ]
 }

@@ -2,104 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Quyidagilardan qaysi biri API gateway'ga TEGISHLI EMAS?",
+      "q": "5 qatlamli chaqiruv zanjirida har bir qatlam 3 marta urinadi (jami urinishlar). Eng pastki baza qiynalganda uning yuklamasi necha baravar oshishi mumkin?",
       "options": [
-        "TLS termination va JWT imzosini tekshirish",
-        "Tenant bo'yicha rate limiting",
-        "Premium tenant mashinasi 3 kundan ko'p oflayn bo'lsa, maxsus ogohlantirish yaratish qoidasi",
-        "URL yo'li bo'yicha servisga routing"
+        "15",
+        "243",
+        "125",
+        "3"
       ],
-      "answer": 2,
-      "why": "Bu domen qoidasi va servisda yashashi kerak. Biznes logika bilan to'lgan gateway ESB'ga aylanib, hamma jamoaning to'sig'i bo'ladi."
+      "answer": 1,
+      "why": "3^5 = 243. Shuning uchun retry bitta qatlamda bo'lishi kerak."
     },
     {
-      "q": "Mobil tarmoqda RTT 150 ms. Ekran 4 ta ketma-ket so'rov talab qiladi. Gateway aggregation bilan (data-markaz ichida chaqiruvlar ~5 ms) tarmoq kechikishi taxminan qancha bo'ladi?",
-      "options": ["600 ms dan ~155 ms ga", "600 ms dan 300 ms ga", "O'zgarmaydi", "150 ms dan 600 ms ga"],
+      "q": "Kirish 2 000 xabar/s, consumer quvvati 2 500 xabar/s. Bog'liqlik 1 soat o'chiq bo'lib, backlog to'plandi. Tiklanish (backlog bo'shashi) qancha davom etadi?",
+      "options": [
+        "4 soat",
+        "2 soat",
+        "1 soat",
+        "48 daqiqa"
+      ],
       "answer": 0,
-      "why": "4 x 150 = 600 ms o'rniga 1 ta klient RTT (150 ms) va arzon ichki chaqiruvlar. Kechikish qimmat tarmoqdan arzon tarmoqqa ko'chadi."
+      "why": "Backlog = 2 000 x 3 600 = 7.2 mln. Bo'shash tezligi 500/s. 7.2 mln / 500 = 14 400 s = 4 soat."
     },
     {
-      "q": "Gateway mavjudligi 99.99%, orqadagi servis 99.9%. Foydalanuvchi ko'radigan mavjudlik taxminan qancha?",
-      "options": ["99.99%", "99.9%", "Taxminan 99.89%", "99.999%"],
-      "answer": 2,
-      "why": "0.9999 x 0.999 ≈ 0.9989. Gateway ketma-ket qo'shilgan komponent, shuning uchun u backend'dan ishonchliroq bo'lishi kerak."
-    },
-    {
-      "q": "BFF odatda kim tomonidan yuritiladi va nega?",
+      "q": "Time-series baza 20 daqiqa o'chiq. Consumer har bir xabarni 3 marta urinib DLQ ga yuboradi. Natija va to'g'ri yondashuv?",
       "options": [
-        "Markaziy platforma jamoasi, standartlash uchun",
-        "O'sha klient UI'sini quradigan jamoa, shunda UI va API birga o'zgaradi va boshqa jamoani kutmaydi",
-        "Ma'lumotlar bazasi jamoasi",
-        "Xavfsizlik jamoasi"
+        "Hammasi to'g'ri, DLQ shu uchun",
+        "Xabarlarni tashlab yuborish kerak",
+        "Urinishlar sonini 100 ga oshirish kerak",
+        "DLQ yuz minglab sog'lom xabar bilan to'ladi; bog'liqlik xatosida consumer'ni pauza qilish kerak"
       ],
-      "answer": 1,
-      "why": "BFF'ning asosiy foydasi - frontend jamoasining avtonomiyasi. Markaziy jamoa egaligi umumiy gateway muammosini qaytaradi."
+      "answer": 3,
+      "why": "Bog'liqlik uzilishi xabarning aybi emas. Pauza qilib, Kafka retention'ni bufer sifatida ishlatish to'g'ri."
     },
     {
-      "q": "BFF bir nechta servisdan ma'lumot yig'adi. Video servis vaqti-vaqti bilan javob bermaydi. Eng to'g'ri yondashuv?",
+      "q": "Kafka consumer xabar 17 da doimiy xato oladi va uni joyida cheksiz qayta uradi. Nima bo'ladi?",
       "options": [
-        "Promise.all ishlatish va xato bo'lsa 500 qaytarish",
-        "Promise.allSettled va timeout bilan, video qismini 'unavailable' deb qisman javob qaytarish",
-        "Video servisni cheksiz kutish",
-        "Har safar 5 marta retry qilish"
-      ],
-      "answer": 1,
-      "why": "Graceful degradation: bitta ixtiyoriy qism xatosi butun ekranni yiqitmasligi kerak. Timeout byudjetni himoya qiladi."
-    },
-    {
-      "q": "Gateway timeout'i 5 s, backend timeout'i 10 s. Backend so'rovni 7 soniyada muvaffaqiyatli tugatdi. Nima bo'ladi?",
-      "options": [
-        "Klient muvaffaqiyatli javob oladi",
-        "Klient xato oladi, ehtimol retry qiladi, backend esa ishni allaqachon bajargan - dublikat xavfi",
-        "Gateway backend'ni avtomatik bekor qiladi va hech narsa o'zgarmaydi",
-        "Backend ham 5 soniyada to'xtaydi"
-      ],
-      "answer": 1,
-      "why": "Ichki timeout'lar tashqi timeout'dan qisqa bo'lishi kerak. Aks holda ish bajariladi, lekin natija yo'qoladi va retry dublikat hosil qiladi."
-    },
-    {
-      "q": "Haydovchilar 200 MB video yuklashi kerak. AWS API Gateway (REST) ishlatilmoqda. Qanday dizayn to'g'ri?",
-      "options": [
-        "Faylni API Gateway orqali bir so'rovda yuborish",
-        "Gateway timeout'ini oshirish",
-        "Gateway faqat pre-signed URL beradi, fayl to'g'ridan-to'g'ri object storage'ga yuklanadi",
-        "Faylni base64 qilib JSON ichida yuborish"
+        "Faqat xabar 17 kechikadi",
+        "Kafka xabarni avtomatik DLQ ga ko'chiradi",
+        "Offset siljimaydi va partitiondagi keyingi barcha xabarlar to'xtab qoladi (head-of-line blocking)",
+        "Rebalance xabarni boshqa consumer'ga beradi va muammo hal bo'ladi"
       ],
       "answer": 2,
-      "why": "API Gateway payload chegarasi 10 MB va o'zgartirilmaydi. Katta fayllar gateway'ni chetlab o'tishi kerak."
+      "why": "Consumer group'da offset ketma-ket. Retry topiclar yoki DLQ bilan xabarni chetga olib, offset'ni commit qilish kerak."
     },
     {
-      "q": "Service mesh va API gateway'ning asosiy farqi qaysi?",
+      "q": "Exponential backoff base = 1 s, har urinishda 2 baravar, cap yo'q, 9 ta urinish (0 dan 8 gacha). Umumiy kutish taxminan qancha?",
       "options": [
-        "Mesh tashqi (north-south), gateway ichki (east-west) trafik uchun",
-        "Gateway tashqi kirish (north-south), mesh servislararo ichki (east-west) trafik uchun",
-        "Ular bir xil narsa",
-        "Gateway faqat gRPC uchun"
+        "Taxminan 4 daqiqa",
+        "Taxminan 8.5 daqiqa",
+        "Taxminan 17 daqiqa",
+        "Taxminan 1 daqiqa"
       ],
       "answer": 1,
-      "why": "Gateway tashqi klientlar uchun yagona kirish nuqtasi, mesh esa servislar orasidagi aloqani (mTLS, retry, telemetriya) boshqaradi."
+      "why": "1 + 2 + ... + 256 = 511 s = taxminan 8.5 daqiqa."
     },
     {
-      "q": "Netflix Zuul 1 dan Zuul 2 ga (blocking dan non-blocking ga) o'tishda asosiy foyda nima bo'lgan?",
+      "q": "1 000 ta consumer bir vaqtda xato olib, jitter'siz exponential backoff bilan qayta urinadi. Muammo nima?",
       "options": [
-        "Barcha klasterlarda CPU ikki baravar kamaygan",
-        "Ko'p sonli doimiy ulanishlarni arzon ushlab turish (connection scaling); CPU-intensive klasterlarda sezilarli samaradorlik o'sishi bo'lmagan",
-        "Kod soddalashgan va debug osonlashgan",
-        "Latency nolga tushgan"
+        "Ularning hammasi bir xil paytlarda qayta uradi (thundering herd) - jitter yuklamani vaqt bo'yicha yoyadi",
+        "Hech qanday muammo yo'q",
+        "Backoff juda sekin",
+        "Consumer'lar DLQ ga yozolmaydi"
       ],
-      "answer": 1,
-      "why": "Non-blocking ulanishlar soni muammosini yechadi. Netflix CPU-bound klasterlarda deyarli farq ko'rmagan, debug esa qiyinlashgan."
+      "answer": 0,
+      "why": "Bir vaqtda muvaffaqiyatsiz bo'lgan mijozlar bir xil kechikish bilan yana to'qnashadi. Full jitter amaliy tanlov."
     },
     {
-      "q": "GPS trekerlar TCP binary protokol bilan ulanadi. Ularni HTTP API gateway orqali o'tkazish kerakmi?",
+      "q": "Consumer'lar lag oshganda avtomatik 10 baravar ko'paydi, lekin lag kamaymadi va baza yiqildi. Ehtimoliy sabab?",
       "options": [
-        "Ha, barcha trafik gateway orqali o'tishi shart",
-        "Yo'q: alohida L4 load balancer orqali ingest servisga; HTTP gateway bu protokol uchun emas va qo'shimcha hop hamda SPOF qo'shadi",
-        "Ha, lekin faqat BFF orqali",
-        "Trekerlarni to'g'ridan-to'g'ri bazaga ulash kerak"
+        "Consumer'lar yetarli emas edi",
+        "Jitter yo'q edi",
+        "Kafka partitionlari ko'p edi",
+        "Cheklovchi bo'g'in consumer emas, baza edi; consumer'larni ko'paytirish bazaga yuklamani oshirdi - concurrency chegarasi kerak"
+      ],
+      "answer": 3,
+      "why": "Pastki tizim cheklovchi bo'lsa, masshtablash uni bosib qo'yadi. Backpressure va concurrency limit kerak."
+    },
+    {
+      "q": "SMS provayderi 400 'invalid phone number' qaytardi. To'g'ri harakat?",
+      "options": [
+        "Exponential backoff bilan 10 marta qayta urinish",
+        "Xabarni navbat boshiga qaytarish",
+        "Doimiy xato: retry qilmasdan DLQ yoki rad etish va mijoz sozlamasini belgilash",
+        "Consumer'ni qayta ishga tushirish"
+      ],
+      "answer": 2,
+      "why": "Doimiy xatoni retry qilish resurs isrofi. Faqat vaqtinchalik xatolar (timeout, 503, 429) retry qilinadi."
+    },
+    {
+      "q": "Kafka retry topic zinapoyasi ishlatilmoqda. 'Safar boshlandi' (17) retry topicga ketdi, 'safar tugadi' (18) esa muvaffaqiyatli qayta ishlandi. Bu nimani anglatadi?",
+      "options": [
+        "Hech narsa, tartib saqlanadi",
+        "Kalit bo'yicha tartib buziladi; consumer versiya bo'yicha tartibsizlikka chidamli bo'lishi yoki kalit bloklanishi kerak",
+        "Xabar 18 ham avtomatik retry topicga ketadi",
+        "Kafka xabar 17 ni qayta asosiy topicga qo'yadi"
       ],
       "answer": 1,
-      "why": "Gateway HTTP klientlar uchun. Telemetriya ingest - boshqa protokol va eng yuqori ishonchlilik talabi, unga minimal yo'l kerak."
+      "why": "Retry topiclar partitionni to'smaydi, lekin evaziga kalit ichidagi tartib kafolatini yo'qotadi."
+    },
+    {
+      "q": "DLQ'da 500 000 xabar bor. Bug tuzatildi. Eng to'g'ri redrive usuli?",
+      "options": [
+        "Cheklangan tezlikda, jonli trafikdan ajratilgan holda (masalan, birinchi retry topicga) qaytarish, consumer idempotent bo'lishi",
+        "Hammasini birdan asosiy topicga qaytarish",
+        "DLQ'ni o'chirish",
+        "Har birini qo'lda tekshirish"
+      ],
+      "answer": 0,
+      "why": "Cheksiz redrive yangi backlog yaratadi va jonli trafikni bosadi. Ba'zi xabarlar allaqachon qayta ishlangan bo'lishi mumkin, shuning uchun idempotency shart."
     }
   ]
 }

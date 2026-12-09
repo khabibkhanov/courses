@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Indeks (company_id, created_at). So'rov: WHERE company_id = 7 AND created_at > now() - interval '1 day' ORDER BY created_at. Nima bo'ladi?",
+      "q": "bigint kalitli B-tree indeksi, bargda 366 yozuv, ichki sahifada 400 ishora. 1 mlrd qator uchun daraxt balandligi qancha?",
       "options": [
-        "Indeks ishlatilmaydi",
-        "Indeksning tor diapazoni skanerlanadi va natija allaqachon created_at bo'yicha tartiblangan, alohida sort kerak emas",
-        "Indeks faqat company_id uchun ishlatiladi, keyin sort",
-        "Faqat bitmap scan mumkin"
+        "2 daraja",
+        "4 daraja (root, 2 ichki, barg)",
+        "10 daraja",
+        "30 daraja"
       ],
       "answer": 1,
-      "why": "Boshlang'ich ustunda tenglik, keyingisida oraliq - diapazon tor; tenglik ichida kalitlar created_at bo'yicha saralangan."
+      "why": "10^9 / 366 ≈ 2.73 mln barg; / 400 ≈ 6 830; / 400 ≈ 18; keyin root. Katta branching factor tufayli balandlik juda sekin o'sadi."
     },
     {
-      "q": "Indeks (created_at, company_id). Xuddi shu so'rov (company_id = 7, oxirgi 1 kun). Asosiy muammo nima?",
+      "q": "Nega 1 mlrd qatorli B-tree'da nuqtali qidiruv amalda 1-2 disk o'qishiga tushadi?",
       "options": [
-        "Hech qanday muammo yo'q",
-        "PostgreSQL bunday indeks yaratishga ruxsat bermaydi",
-        "Indeks faqat ORDER BY uchun ishlaydi",
-        "Oxirgi 1 kundagi barcha kompaniyalar yozuvlari skanerlanadi; company_id faqat indeks ichida filtr bo'ladi"
-      ],
-      "answer": 3,
-      "why": "Tenglik sharti bo'lmagan birinchi ustundagi oraliq diapazonni belgilaydi; undan keyingi ustunlar skan hajmini kamaytirmaydi."
-    },
-    {
-      "q": "Jadval 10 000 sahifa, 1 mln qator; qatorlar tarqoq (correlation taxminan 0). Standart xarajatlarda index scan qaysi taxminiy chegaragacha seq scan'dan arzon?",
-      "options": [
-        "Jadvalning 50% igacha",
-        "Jadvalning 10% igacha",
-        "Jadvalning taxminan 0.5% igacha (bir necha ming qator)",
-        "Har doim arzon"
+        "Chunki B-tree butunlay RAM'da saqlanadi",
+        "Chunki Bloom filter ishlatiladi",
+        "Chunki ichki sahifalar jami o'nlab MB va ular deyarli doim cache'da turadi; diskka faqat barg va heap sahifasi uchun boriladi",
+        "Chunki B-tree qidiruvi O(1)"
       ],
       "answer": 2,
-      "why": "Seq scan taxminan 10 000 + 10 000 + 2 500 = 22 500; har bir tarqoq qator taxminan 4 birlik random o'qish, 22 500 / 4 taxminan 5 600 qator."
+      "why": "Sahifalarning 99% dan ortig'i barg; ichki darajalar kichik va issiq bo'lgani uchun shared_buffers yoki OS page cache'da qoladi."
     },
     {
-      "q": "Index Only Scan'da EXPLAIN ANALYZE 'Heap Fetches: 480000' ko'rsatdi (480 ming qatordan). Eng ehtimolli sabab va yechim?",
+      "q": "PostgreSQL'da jadvalda 4 ta indeks bor. UPDATE faqat indekslanmagan `odometer` ustunini o'zgartiradi va sahifada bo'sh joy bor. Nima bo'ladi?",
       "options": [
-        "Visibility map'da sahifalar all-visible deb belgilanmagan; VACUUM kerak (va jadval tez-tez o'zgarsa, foyda cheklangan)",
-        "Indeks buzilgan, REINDEX kerak",
-        "work_mem kichik",
-        "INCLUDE ustunlari ko'p"
+        "HOT update: yangi versiya shu sahifaga yoziladi, indekslarga yangi yozuv qo'shilmaydi",
+        "4 ta indeksning hammasiga yangi yozuv qo'shiladi",
+        "Qator joyida, versiyasiz yangilanadi",
+        "UPDATE bloklanadi, chunki indeks bor"
       ],
       "answer": 0,
-      "why": "Indeks yozuvlarida ko'rinuvchanlik ma'lumoti yo'q; bit o'rnatilmagan sahifalar uchun heap'ga borish majburiy."
+      "why": "HOT shartlari: indekslangan ustun o'zgarmaydi va yangi versiya o'sha heap sahifasiga sig'adi."
     },
     {
-      "q": "Partial indeks: CREATE INDEX ON alerts (company_id) WHERE resolved_at IS NULL. Qaysi so'rov uni ishlata OLMAYDI?",
+      "q": "Write-ahead qoidasi aynan nimani talab qiladi?",
       "options": [
-        "WHERE company_id = $1 AND resolved_at IS NULL",
-        "WHERE company_id = 7 AND resolved_at IS NULL",
-        "WHERE company_id = 7 AND resolved_at IS NULL AND type = 'speed'",
-        "WHERE company_id = 7"
+        "Commit'da barcha o'zgargan sahifalar diskka yozilishi kerak",
+        "WAL ma'lumot fayllaridan keyin yoziladi",
+        "WAL faqat replication uchun kerak",
+        "Ma'lumot sahifasi diskka faqat uni o'zgartirgan WAL yozuvi (sahifaning pd_lsn'igacha) diskka flush qilingandan keyin yozilishi mumkin"
       ],
       "answer": 3,
-      "why": "Planner so'rov sharti indeks predikatini o'z ichiga olishini isbotlay olishi kerak; resolved_at sharti bo'lmasa, yopilgan ogohlantirishlar ham kerak bo'lishi mumkin."
+      "why": "Buffer manager pd_lsn ni tekshiradi; shu tufayli crash'dan keyin har bir diskdagi o'zgarishni WAL'dan qayta tiklash mumkin."
     },
     {
-      "q": "2 TB lik append-only telemetriya jadvali, ts bo'yicha oraliq so'rovlari. Qaysi indeks turi eng kichik va mos?",
+      "q": "full_page_writes nima uchun kerak?",
       "options": [
-        "GIN",
-        "Hash",
-        "BRIN (ts), chunki ts jismoniy joylashuv bilan kuchli korrelyatsiyada",
-        "GiST"
-      ],
-      "answer": 2,
-      "why": "BRIN har 128 sahifalik blok uchun faqat min/max saqlaydi - o'nlab MB; B-tree o'nlab GB bo'lardi. Shart - yuqori correlation."
-    },
-    {
-      "q": "WHERE city = 'Chirchiq' AND region = 'Toshkent viloyati' kabi bir-biriga bog'liq ustunlarda planner qatorlar sonini 100 baravar kam baholadi. To'g'ri birinchi qadam?",
-      "options": [
-        "random_page_cost ni 0.1 ga tushirish",
-        "CREATE STATISTICS (dependencies, mcv) ON city, region va ANALYZE",
-        "Indeksni o'chirish",
-        "enable_seqscan = off ni global yoqish"
+        "Replication tezligini oshirish uchun",
+        "Torn page'dan himoya: checkpoint'dan keyin sahifaning birinchi o'zgarishida butun sahifa tasviri WAL'ga yoziladi, crash'da yarim yozilgan sahifa shu tasvirdan tiklanadi",
+        "Indekslarni siqish uchun",
+        "WAL hajmini kamaytirish uchun"
       ],
       "answer": 1,
-      "why": "Planner ustunlarni mustaqil deb selectivity'larni ko'paytiradi; extended statistics ustunlar bog'liqligini hisobga oladi."
+      "why": "8 kB sahifa atomik yozilmasligi mumkin; delta yozuvni buzilgan sahifaga qo'llab bo'lmaydi. Narxi - WAL hajmi oshadi."
     },
     {
-      "q": "jsonb ustunida faqat bitta kalit bo'yicha tenglik qidiriladi: doc->>'vin' = '...'. Jadvalga yozish ko'p. Eng arzon yechim?",
+      "q": "checkpoint_timeout 5 daqiqadan 15 daqiqaga oshirildi (max_wal_size ham yetarli). Asosiy ta'sir qaysi?",
       "options": [
-        "Expression B-tree indeks ((doc->>'vin'))",
-        "GIN (doc) jsonb_ops",
-        "GIN (doc) jsonb_path_ops",
-        "BRIN (doc)"
+        "WAL hajmi oshadi, crash'dan tiklash tezlashadi",
+        "Hech narsa o'zgarmaydi",
+        "Full page image'lar kamroq yoziladi (WAL hajmi kamayadi), lekin crash'dan keyin qayta qo'llanadigan WAL ko'payib, tiklash uzoqroq bo'ladi",
+        "Tranzaksiyalar durability'ni yo'qotadi"
+      ],
+      "answer": 2,
+      "why": "FPI har checkpoint'dan keyingi birinchi o'zgarishda yoziladi; checkpoint kamroq bo'lsa, FPI ham kam. REDO esa oxirgi checkpoint'dan boshlanadi."
+    },
+    {
+      "q": "synchronous_commit = off va fsync = off ning farqi nima?",
+      "options": [
+        "synchronous_commit = off crash'da oxirgi bir necha tranzaksiyani yo'qotishi mumkin, lekin baza izchil qoladi; fsync = off esa bazani buzishi mumkin",
+        "Farqi yo'q",
+        "fsync = off xavfsizroq",
+        "synchronous_commit = off faqat replikalarga ta'sir qiladi"
       ],
       "answer": 0,
-      "why": "GIN butun hujjatning barcha kalit/qiymatlarini indekslaydi va insert'ni qimmatlashtiradi; bitta kalit uchun expression B-tree kichik va arzon."
+      "why": "Birinchisida WAL tartibi saqlanadi, faqat flush kechikadi; ikkinchisida diskka yozish tartibi kafolatlanmaydi."
     },
     {
-      "q": "Prisma orqali WHERE company_id = $1 so'rovi bir necha marta bajarilgach sekinlashdi, faqat eng katta mijoz uchun. Ehtimoliy sabab?",
+      "q": "Katta jadvalda primary key UUIDv4 dan vaqt bo'yicha tartiblangan ID'ga (UUIDv7) o'tkazildi. B-tree uchun asosiy foyda?",
       "options": [
-        "Connection pool to'lgan",
-        "Prepared statement generic plan'ga o'tgan; parametr qiymatini bilmagan plan notekis taqsimotda katta mijoz uchun yomon",
-        "Indeks o'chirib yuborilgan",
-        "WAL to'lgan"
+        "Kalit kichrayadi",
+        "Yangi yozuvlar o'ng chekka barg sahifalariga tushadi: kam split, issiq sahifalar cache'da, sahifalar to'liqroq",
+        "Indeks keraksiz bo'ladi",
+        "Range so'rovlar ishlamay qoladi"
       ],
       "answer": 1,
-      "why": "Dastlab custom plan'lar quriladi, keyin generic plan arzon ko'rinsa, unga o'tiladi; plan_cache_mode = force_custom_plan yechimlardan biri."
+      "why": "Tasodifiy kalitlar insert'larni barcha barglarga tarqatadi; monoton kalitlar lokallik beradi va B-tree write amplification'ini kamaytiradi."
     },
     {
-      "q": "Jadvalda (a), (b), (c), (d), (e) ustunlarining har biriga alohida indeks bor, so'rovlar esa doim a = ? AND b = ? AND c > ? shaklida. Qaysi o'zgarish to'g'ri?",
+      "q": "Yuklama: juda ko'p yozish, nuqtali o'qishlar kam, disk hajmi va SSD resursi muhim, murakkab tranzaksiyalar yo'q. Qaysi storage oilasi tabiiyroq?",
       "options": [
-        "Yana (a, b) indeksini qo'shish, qolganlarini ham saqlash",
-        "Hech narsa, bitmap AND yetarli",
-        "(a, b, c) composite indeksini yaratish va ishlatilmayotgan yakka indekslarni pg_stat_user_indexes bo'yicha tekshirib o'chirish",
-        "Barcha indekslarni Hash'ga almashtirish"
+        "B-tree, chunki o'qish bashorat qilinadigan",
+        "Hash index",
+        "Farqi yo'q",
+        "LSM, chunki yozish ketma-ket, siqish yaxshi va space amplification past"
+      ],
+      "answer": 3,
+      "why": "LSM yozish va disk hajmiga optimallashgan; MyRocks misolida (LinkBench) siqilgan InnoDB'dan 2 baravar kam joy."
+    },
+    {
+      "q": "PostgreSQL B-tree'da o'quvchi sahifaga kelib, qidirilayotgan kalit sahifaning high key'idan katta ekanini ko'rdi. Bu nimani anglatadi va nima qiladi?",
+      "options": [
+        "Indeks buzilgan, xato qaytaradi",
+        "Root'dan qaytadan boshlaydi va butun yo'lni qulflaydi",
+        "Sahifa ayni paytda bo'lingan; right-link bo'ylab o'ng qo'shni sahifaga o'tadi",
+        "Kalit yo'q deb qaytaradi"
       ],
       "answer": 2,
-      "why": "Bitta composite indeks so'rovni tor diapazon bilan bajaradi; har bir ortiqcha indeks yozishga soliq va HOT'ni kamaytiradi."
+      "why": "Lehman-Yao B-link tree'da high key va right-link concurrent split'lardan qulfsiz tiklanishga imkon beradi."
     }
   ]
 }

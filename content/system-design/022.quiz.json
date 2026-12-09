@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Kubernetes da gRPC klient 5 replikali servisga oddiy ClusterIP Service orqali ulanadi. Monitoring da bitta pod 100% CPU, qolganlari bo'sh. Asosiy sabab?",
+      "q": "API servis 8 instance dan 20 instance ga autoscale bo'ldi. Har bir instance da DB pool 10 ta, PostgreSQL max_connections = 100. Nima bo'ladi?",
       "options": [
-        "Service round robin algoritmi buzilgan",
-        "Pod larning readiness probe i noto'g'ri",
-        "gRPC bitta uzoq yashovchi HTTP/2 ulanishda barcha so'rovlarni multiplex qiladi, L4 balancing esa ulanish darajasida",
-        "gRPC faqat bitta server bilan ishlay oladi"
-      ],
-      "answer": 2,
-      "why": "L4 qaror faqat ulanish ochilganda qabul qilinadi. So'rov darajasida taqsimlash uchun klient tomonida balancing yoki L7 proksi kerak."
-    },
-    {
-      "q": "API ning /healthz endpointi har safar PostgreSQL ga SELECT 1 yuboradi. Baza 40 soniya sekinlashdi. Eng ehtimolli natija?",
-      "options": [
-        "Faqat sekin instance lar chiqariladi, qolganlari ishlaydi",
-        "Barcha instance lar bir vaqtda nosog'lom deb topiladi va LB ularni chiqaradi yoki fail-open ga o'tadi, servis to'liq ishlamay qolishi mumkin",
-        "Hech narsa bo'lmaydi, chunki health check timeout 5 soniya",
-        "LB avtomatik ravishda bazani qayta ishga tushiradi"
+        "Throughput 2.5 baravar oshadi",
+        "200 ulanish kerak bo'ladi, limitdan oshadi, yangi instance lar bazaga ulana olmaydi yoki xato beradi",
+        "PostgreSQL avtomatik ravishda limitni oshiradi",
+        "Pool lar avtomatik ravishda 5 tagacha kichrayadi"
       ],
       "answer": 1,
-      "why": "Dependency health check umumiy bog'liqlik buzilganda butun flotni bir vaqtda nosog'lom qiladi. LB uchun liveness va local tekshiruvlar tavsiya etiladi."
+      "why": "20 x 10 = 200 > 100. Yechim - PgBouncer kabi pooler yoki instance soni x pool hajmini baza limitidan pastda ushlash."
     },
     {
-      "q": "ALB health check: interval 30 s, unhealthy threshold 2. Server o'ldi. Uni aniqlash uchun eng yomon holatda taxminan qancha vaqt kerak?",
+      "q": "USL da alpha = 0.05, beta = 0.0001. Taxminan nechta serverdan keyin server qo'shish throughput ni kamaytira boshlaydi?",
       "options": [
-        "60 soniyadan ortiq",
-        "5 soniya",
-        "30 soniya",
-        "150 soniya"
+        "97",
+        "20",
+        "50",
+        "1000"
       ],
       "answer": 0,
-      "why": "Ketma-ket 2 ta muvaffaqiyatsiz tekshiruv kerak, ular 30 soniya interval bilan: taxminan 60 soniya plus timeout. 150 soniya - tiklangan serverni qayta qo'shish vaqti."
+      "why": "N* = sqrt((1 - alpha) / beta) = sqrt(0.95 / 0.0001) = sqrt(9500), taxminan 97."
     },
     {
-      "q": "20 ta L7 proksi least connections ishlatadi. Yangi backend qo'shilgach u bir necha soniyada yiqildi. Nima uchun?",
+      "q": "USL dagi beta (coherency) hadi nimani ifodalaydi?",
       "options": [
-        "Least connections yangi serverlarni e'tiborsiz qoldiradi",
-        "Health check yangi serverni o'chiradi",
-        "Proksilar yangi server IP sini bilmaydi",
-        "Har bir proksi yangi serverni eng bo'sh deb ko'radi va barcha proksilar bir vaqtda unga yuklama yuboradi, server esa hali isimagan"
+        "Ishning parallel qilib bo'lmaydigan ulushini",
+        "Tarmoq o'tkazuvchanligini",
+        "Disk IO tezligini",
+        "Tugunlar o'zaro kelishishi va ma'lumotni sinxronlash narxini, u N(N-1) bilan o'sadi"
       ],
       "answer": 3,
-      "why": "Bu herd effect. Slow start yoki power of two choices bu muammoni yumshatadi."
+      "why": "Alpha - umumiy resurs uchun navbat (contention), beta - tugunlar orasidagi koordinatsiya narxi. Beta tufayli retrograde scaling paydo bo'ladi."
     },
     {
-      "q": "Power of two choices algoritmining least connections ga nisbatan asosiy afzalligi nima ko'p LB li tizimda?",
+      "q": "Servis session ni xotirada saqlaydi va LB da sticky session yoqilgan. Rolling deploy paytida nima bo'ladi?",
       "options": [
-        "U har doim eng bo'sh serverni topadi",
-        "Holat talab qilmaydi",
-        "Deyarli shunchalik tekis taqsimlaydi, lekin barcha LB lar bir vaqtda bitta eng bo'sh serverga yopirilmaydi",
-        "U faqat ikkita server bilan ishlaydi"
+        "Hech narsa, sticky session hamma narsani hal qiladi",
+        "LB session ni yangi instance ga ko'chiradi",
+        "Almashtirilgan instance dagi foydalanuvchilar session ni yo'qotadi va qayta login qilishi kerak bo'ladi",
+        "Deploy sticky session tufayli bloklanadi"
       ],
       "answer": 2,
-      "why": "Tanlov tasodifiy juftlik ichida bo'lgani uchun herd effect kamayadi. Mitzenmacher natijasi: bitta tanlovdan ikkiga o'tish eksponensial yaxshilanish beradi."
+      "why": "Sticky session state ni instance ga bog'laydi. Instance o'chsa, state yo'qoladi. Shuning uchun session tashqi saqlashga (Redis) yoki token ga chiqariladi."
     },
     {
-      "q": "To'xtab turgan mashinadagi treker har 7 daqiqada bir marta paket yuboradi va NLB orqali TCP ulanishni ochiq ushlaydi (keepalive yo'q). NLB standart sozlamasida nima bo'ladi?",
+      "q": "Let's Encrypt asosiy bazani nega sharding qilmay, bitta kuchli primary da ushlab turadi?",
       "options": [
-        "Hech narsa, NLB ulanishlarni cheksiz ushlaydi",
-        "350 soniya jimlikdan keyin ulanish flow jadvalidan o'chadi, keyingi paket RST oladi",
-        "Ulanish 60 soniyada uziladi",
-        "NLB o'zi keepalive yuborib ulanishni saqlaydi"
+        "MariaDB sharding ni qo'llab-quvvatlamaydi",
+        "Murakkablikni kamaytirish xavfsizlik, ishonchlilik va qo'llab-quvvatlash uchun muhim, apparat yangilanishi esa hozircha yetarli",
+        "Sharding qimmatroq apparat talab qiladi",
+        "Ularning yuklamasi juda kichik"
       ],
       "answer": 1,
-      "why": "7 daqiqa = 420 soniya, bu standart 350 soniyalik idle timeout dan uzun. Keepalive interval zanjirdagi eng qisqa timeout dan kichik bo'lishi kerak."
+      "why": "Ular ongli ravishda bitta primary + o'qish replikalari modelini tanlagan va vertical yangilanish bilan latency ni sezilarli kamaytirgan."
     },
     {
-      "q": "Cache serverlar oldida LB qaysi algoritm bilan ishlashi kerak, server qo'shilganda hit rate keskin tushmasligi uchun?",
+      "q": "Quyidagilardan qaysi biri yashirin state EMAS?",
       "options": [
-        "Consistent hashing (masalan, NGINX hash $key consistent yoki Maglev)",
-        "Round robin",
-        "hash(key) mod N",
-        "Least connections"
+        "So'rov ichida hisoblangan va javob qaytgach tashlab yuboriladigan oraliq natija",
+        "Har bir instance da ishlaydigan node-cron vazifasi",
+        "Foydalanuvchi yuklagan faylni /tmp ga saqlash",
+        "Xotiradagi rate limit hisoblagichi"
       ],
       "answer": 0,
-      "why": "Consistent hashing da server qo'shilganda faqat kalitlarning kichik qismi ko'chadi. mod N da deyarli barcha kalit boshqa serverga ketadi."
+      "why": "Bitta so'rov doirasidagi vaqtinchalik ma'lumot keyingi so'rovga ta'sir qilmaydi, shuning uchun state hisoblanmaydi. Qolganlari instance lar ko'payganda xato beradi."
     },
     {
-      "q": "Maglev va Katran kabi L4 balancer lar nega bir-biri bilan ulanish holatini sinxronlamasa ham bitta ulanishni bir xil backend ga yuboradi?",
+      "q": "Kubernetes da pod SIGTERM olishi bilan darhol chiqib ketadi. Deploy paytida ba'zi so'rovlar connection refused oladi. Asosiy sabab nima?",
       "options": [
-        "Ular markaziy bazadan foydalanadi",
-        "Router har bir ulanishni doim bitta LB ga yuboradi va bu hech qachon o'zgarmaydi",
-        "Ular DSR ishlatgani uchun",
-        "Backend ni paket 5-tuple idan consistent hashing bilan hisoblaydi, natija qaysi LB hisoblashidan qat'i nazar bir xil"
+        "SIGTERM noto'g'ri signal",
+        "terminationGracePeriodSeconds juda uzun",
+        "Readiness probe yo'qligi",
+        "Pod ni Service endpoint laridan olib tashlash parallel tarqaladi, ba'zi yo'naltiruvchilar hali eski pod ga trafik yuboradi"
       ],
       "answer": 3,
-      "why": "Deterministik consistent hash har bir LB da bir xil natija beradi. Connection tracking cache esa faqat optimallashtirish."
+      "why": "Endpoint olib tashlash va SIGTERM bir-birini kutmaydi. preStop dagi qisqa sleep va yangi so'rov qabul qilishni to'xtatib, borini tugatish shu poygani yopadi."
     },
     {
-      "q": "Envoy outlier detection standart holatda max_ejection_percent 10%. Bu nimadan himoya qiladi?",
+      "q": "Stack Overflow 2016: bir kunda 209.4 million HTTP so'rov. O'rtacha so'rov/s taxminan qancha?",
       "options": [
-        "DDoS hujumidan",
-        "Sekin host lardan",
-        "Umumiy bog'liqlik buzilib hamma host 5xx qaytarganda butun klasterni chiqarib tashlashdan",
-        "Noto'g'ri TLS sertifikatdan"
+        "240",
+        "24 000",
+        "2 400",
+        "240 000"
       ],
       "answer": 2,
-      "why": "Agar muammo umumiy bo'lsa, barcha host xato beradi. Cheklov tufayli klasterning ko'p qismi trafikda qoladi."
+      "why": "209 420 973 / 86 400, taxminan 2 424 so'rov/s. Cho'qqi bundan yuqori, lekin tartib - minglar."
     },
     {
-      "q": "Qaysi holatda L7 o'rniga L4 load balancer to'g'ri tanlov?",
+      "q": "Telemetriya gateway trekerlar bilan uzoq TCP ulanish ushlab turadi. Uni horizontal o'stirishda to'g'ri tamoyil qaysi?",
       "options": [
-        "URL yo'li bo'yicha turli servislarga routing kerak",
-        "HTTP bo'lmagan xom TCP protokolli 100 ming IoT ulanishini gateway larga taqsimlash",
-        "Canary deploy da 5% trafikni yangi versiyaga yuborish kerak",
-        "Har bir gRPC so'rovni turli pod larga taqsimlash"
+        "Ulanishni stateless qilish kerak, aks holda ko'paytirib bo'lmaydi",
+        "Ulanishdan boshqa hamma state ni tashqariga chiqarish: paket darhol navbatga, onlayn holat Redis ga, instance o'lsa faqat ulanish yo'qoladi",
+        "Faqat vertical o'stirish mumkin",
+        "Sticky session yoqish kifoya"
       ],
       "answer": 1,
-      "why": "L4 protokolni tushunishi shart emas, juda arzon va tez. Qolgan uchta vazifa so'rov darajasidagi ma'lumotni talab qiladi, ya'ni L7."
+      "why": "TCP ulanish tabiatan bitta instance ga bog'liq. Maqsad - instance o'limida ma'lumot emas, faqat ulanish yo'qolishi va qurilma boshqa instance ga qayta ulanishi."
+    },
+    {
+      "q": "Qaysi holatda vertical scaling odatda to'g'ri birinchi qadam?",
+      "options": [
+        "Asosiy relational baza CPU 70% ga yetdi, sharding hali kerak emas",
+        "Stateless API ni 10 baravar yuklamaga tayyorlash",
+        "Bir necha region bo'yicha ishonchlilikni oshirish",
+        "Mijozlar sonining kunlik keskin tebranishiga moslashish"
+      ],
+      "answer": 0,
+      "why": "Stateful baza uchun kuchliroq mashina (va o'qish replikasi) sharding dan ancha arzon. Elastiklik va ko'p regionli ishonchlilik esa horizontal yondashuv bilan olinadi."
     }
   ]
 }

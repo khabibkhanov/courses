@@ -2,114 +2,114 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "Servisga 20 000 o'qish/s keladi. Hit ratio 95% dan 99% ga ko'tarildi. Bazaga o'qish yuklamasi qanday o'zgaradi?",
+      "q": "Kubernetes da gRPC klient 5 replikali servisga oddiy ClusterIP Service orqali ulanadi. Monitoring da bitta pod 100% CPU, qolganlari bo'sh. Asosiy sabab?",
       "options": [
-        "Taxminan 4% kamayadi",
-        "19 000/s dan 19 800/s ga oshadi",
-        "O'zgarmaydi, chunki baza o'z cache iga ega",
-        "1 000/s dan 200/s ga, ya'ni 5 baravar kamayadi"
-      ],
-      "answer": 3,
-      "why": "Baza yuklamasi miss ratio ga proporsional: 20 000 x 0.05 = 1 000, 20 000 x 0.01 = 200."
-    },
-    {
-      "q": "Redis cache sifatida ishga tushirildi, maxmemory 4 GB qo'yildi, siyosat o'zgartirilmadi. Xotira to'lganda nima bo'ladi?",
-      "options": [
-        "Eng eski kalitlar avtomatik chiqariladi",
-        "Tasodifiy kalitlar chiqariladi",
-        "Standart noeviction tufayli yozish buyruqlari xato qaytaradi",
-        "Redis avtomatik ravishda xotirani kengaytiradi"
+        "Service round robin algoritmi buzilgan",
+        "Pod larning readiness probe i noto'g'ri",
+        "gRPC bitta uzoq yashovchi HTTP/2 ulanishda barcha so'rovlarni multiplex qiladi, L4 balancing esa ulanish darajasida",
+        "gRPC faqat bitta server bilan ishlay oladi"
       ],
       "answer": 2,
-      "why": "redis.conf da standart maxmemory-policy noeviction. Cache uchun allkeys-lru yoki allkeys-lfu qo'yish kerak."
+      "why": "L4 qaror faqat ulanish ochilganda qabul qilinadi. So'rov darajasida taqsimlash uchun klient tomonida balancing yoki L7 proksi kerak."
     },
     {
-      "q": "Cache-aside: A so'rov miss oldi va bazadan eski v1 ni o'qidi. Shu payt B bazaga v2 yozib DEL qildi. Keyin A cache ga v1 ni SET qildi. Bu muammoni qaysi mexanizm to'g'ridan-to'g'ri hal qiladi?",
+      "q": "API ning /healthz endpointi har safar PostgreSQL ga SELECT 1 yuboradi. Baza 40 soniya sekinlashdi. Eng ehtimolli natija?",
       "options": [
-        "Cache hajmini oshirish",
-        "Miss da beriladigan lease token: oradagi DEL tokenni bekor qiladi va eski SET rad etiladi",
-        "LRU o'rniga LFU ishlatish",
-        "Write-back ga o'tish"
+        "Faqat sekin instance lar chiqariladi, qolganlari ishlaydi",
+        "Barcha instance lar bir vaqtda nosog'lom deb topiladi va LB ularni chiqaradi yoki fail-open ga o'tadi, servis to'liq ishlamay qolishi mumkin",
+        "Hech narsa bo'lmaydi, chunki health check timeout 5 soniya",
+        "LB avtomatik ravishda bazani qayta ishga tushiradi"
       ],
       "answer": 1,
-      "why": "Bu Facebook memcache maqolasidagi stale set muammosi. Lease bo'lmasa, TTL va versiya tekshiruvi eskirishni chegaralaydi."
+      "why": "Dependency health check umumiy bog'liqlik buzilganda butun flotni bir vaqtda nosog'lom qiladi. LB uchun liveness va local tekshiruvlar tavsiya etiladi."
     },
     {
-      "q": "Yozishda qaysi tartib to'g'ri?",
+      "q": "ALB health check: interval 30 s, unhealthy threshold 2. Server o'ldi. Uni aniqlash uchun eng yomon holatda taxminan qancha vaqt kerak?",
       "options": [
-        "Avval bazaga yozish va commit, keyin cache dan DEL",
-        "Avval cache dan DEL, keyin bazaga yozish",
-        "Tranzaksiya ichida DEL, keyin commit",
-        "Faqat cache ni SET qilish, baza keyin yangilanadi"
+        "60 soniyadan ortiq",
+        "5 soniya",
+        "30 soniya",
+        "150 soniya"
       ],
       "answer": 0,
-      "why": "Avval DEL qilinsa yoki commit dan oldin qilinsa, oradagi o'qish eski qiymatni bazadan olib cache ga qaytaradi."
+      "why": "Ketma-ket 2 ta muvaffaqiyatsiz tekshiruv kerak, ular 30 soniya interval bilan: taxminan 60 soniya plus timeout. 150 soniya - tiklangan serverni qayta qo'shish vaqti."
     },
     {
-      "q": "Write-back naqshining asosiy xavfi nima?",
+      "q": "20 ta L7 proksi least connections ishlatadi. Yangi backend qo'shilgach u bir necha soniyada yiqildi. Nima uchun?",
       "options": [
-        "O'qish latency si oshadi",
-        "Cache xotirasi tez to'ladi",
-        "U faqat Memcached da ishlaydi",
-        "Cache tuguni bazaga yozishdan oldin o'lsa, tasdiqlangan yozuvlar yo'qoladi"
+        "Least connections yangi serverlarni e'tiborsiz qoldiradi",
+        "Health check yangi serverni o'chiradi",
+        "Proksilar yangi server IP sini bilmaydi",
+        "Har bir proksi yangi serverni eng bo'sh deb ko'radi va barcha proksilar bir vaqtda unga yuklama yuboradi, server esa hali isimagan"
       ],
       "answer": 3,
-      "why": "Write-back durability ni cache ga bog'laydi. Bazalar buni WAL bilan hal qiladi, ilovada durable log kerak."
+      "why": "Bu herd effect. Slow start yoki power of two choices bu muammoni yumshatadi."
     },
     {
-      "q": "Hisobot jarayoni har kecha barcha 1 million kalitni bir martadan o'qiydi. Ertalab issiq kalitlarning hit ratio si tushib ketgan. Qaysi siyosat bunga chidamliroq?",
+      "q": "Power of two choices algoritmining least connections ga nisbatan asosiy afzalligi nima ko'p LB li tizimda?",
       "options": [
-        "LRU",
-        "FIFO",
-        "LFU yoki W-TinyLFU kabi chastota asosidagi admission",
-        "volatile-ttl"
+        "U har doim eng bo'sh serverni topadi",
+        "Holat talab qilmaydi",
+        "Deyarli shunchalik tekis taqsimlaydi, lekin barcha LB lar bir vaqtda bitta eng bo'sh serverga yopirilmaydi",
+        "U faqat ikkita server bilan ishlaydi"
       ],
       "answer": 2,
-      "why": "Skan LRU da bir marta o'qilgan kalitlarni yuqoriga chiqarib issiq kalitlarni siqib chiqaradi. Chastota asosidagi siyosatlar bir martalik murojaatni past baholaydi."
+      "why": "Tanlov tasodifiy juftlik ichida bo'lgani uchun herd effect kamayadi. Mitzenmacher natijasi: bitta tanlovdan ikkiga o'tish eksponensial yaxshilanish beradi."
     },
     {
-      "q": "20 instance li servis har birida lokal in-process cache ishlatadi. Har deploy dan keyin bazada cho'qqi kuzatiladi. Sabab?",
+      "q": "To'xtab turgan mashinadagi treker har 7 daqiqada bir marta paket yuboradi va NLB orqali TCP ulanishni ochiq ushlaydi (keepalive yo'q). NLB standart sozlamasida nima bo'ladi?",
       "options": [
-        "Lokal cache baza ulanishlarini band qiladi",
-        "Lokal cache lar deploy da bo'shaydi va barcha instance lar bir vaqtda sovuq cache bilan bazaga boradi",
-        "Deploy bazani qayta ishga tushiradi",
-        "Lokal cache TTL ni e'tiborsiz qoldiradi"
+        "Hech narsa, NLB ulanishlarni cheksiz ushlaydi",
+        "350 soniya jimlikdan keyin ulanish flow jadvalidan o'chadi, keyingi paket RST oladi",
+        "Ulanish 60 soniyada uziladi",
+        "NLB o'zi keepalive yuborib ulanishni saqlaydi"
       ],
       "answer": 1,
-      "why": "Cold start: lokal cache har bir yangi process da bo'sh. Taqsimlangan cache deploy dan keyin ham to'la qoladi, request coalescing ham yordam beradi."
+      "why": "7 daqiqa = 420 soniya, bu standart 350 soniyalik idle timeout dan uzun. Keepalive interval zanjirdagi eng qisqa timeout dan kichik bo'lishi kerak."
     },
     {
-      "q": "Kam o'qiladigan, lekin juda ko'p yoziladigan audit yozuvlari uchun qaysi naqsh mos?",
+      "q": "Cache serverlar oldida LB qaysi algoritm bilan ishlashi kerak, server qo'shilganda hit rate keskin tushmasligi uchun?",
       "options": [
-        "Write-around",
-        "Write-through",
-        "Refresh-ahead",
-        "Read-through bilan write-through"
+        "Consistent hashing (masalan, NGINX hash $key consistent yoki Maglev)",
+        "Round robin",
+        "hash(key) mod N",
+        "Least connections"
       ],
       "answer": 0,
-      "why": "Write-around cache ni hech qachon o'qilmaydigan yozuvlar bilan to'ldirmaydi. Write-through esa cache churn ga olib keladi."
+      "why": "Consistent hashing da server qo'shilganda faqat kalitlarning kichik qismi ko'chadi. mod N da deyarli barcha kalit boshqa serverga ketadi."
     },
     {
-      "q": "Cache 99% hit bilan ishlaydi, bazaga 150 so'rov/s tushadi, baza maksimal 1 000 so'rov/s ko'taradi, umumiy trafik 15 000 so'rov/s. Redis to'liq o'chsa?",
+      "q": "Maglev va Katran kabi L4 balancer lar nega bir-biri bilan ulanish holatini sinxronlamasa ham bitta ulanishni bir xil backend ga yuboradi?",
       "options": [
-        "Baza 150 so'rov/s da qoladi",
-        "Baza 1 000 so'rov/s gacha yuklanadi, muammo yo'q",
-        "Ilova avtomatik ravishda so'rovlarni navbatga qo'yadi",
-        "Bazaga 15 000 so'rov/s keladi, sig'imdan 15 baravar ko'p, load shedding yoki cheklov bo'lmasa baza yiqiladi"
+        "Ular markaziy bazadan foydalanadi",
+        "Router har bir ulanishni doim bitta LB ga yuboradi va bu hech qachon o'zgarmaydi",
+        "Ular DSR ishlatgani uchun",
+        "Backend ni paket 5-tuple idan consistent hashing bilan hisoblaydi, natija qaysi LB hisoblashidan qat'i nazar bir xil"
       ],
       "answer": 3,
-      "why": "Bu modal xatti-harakat: cache o'chsa, butun o'qish yuklamasi bazaga tushadi. Cache siz holatni load test qilish va himoya qo'yish kerak."
+      "why": "Deterministik consistent hash har bir LB da bir xil natija beradi. Connection tracking cache esa faqat optimallashtirish."
     },
     {
-      "q": "Facebook memcache yozishda cache ni yangilash (SET) o'rniga nega o'chirishni (DEL) tanlagan?",
+      "q": "Envoy outlier detection standart holatda max_ejection_percent 10%. Bu nimadan himoya qiladi?",
       "options": [
-        "DEL tezroq bajariladi",
-        "Memcached SET ni qo'llab-quvvatlamaydi",
-        "DEL idempotent, va parallel yozuvlar tartibi buzilganda SET eski qiymatni oxirgi qilib qo'yishi mumkin",
-        "DEL xotirani tejaydi"
+        "DDoS hujumidan",
+        "Sekin host lardan",
+        "Umumiy bog'liqlik buzilib hamma host 5xx qaytarganda butun klasterni chiqarib tashlashdan",
+        "Noto'g'ri TLS sertifikatdan"
       ],
       "answer": 2,
-      "why": "Qayta yuborilgan DEL natijani o'zgartirmaydi. Keyingi o'qish bazadan yangi qiymatni oladi."
+      "why": "Agar muammo umumiy bo'lsa, barcha host xato beradi. Cheklov tufayli klasterning ko'p qismi trafikda qoladi."
+    },
+    {
+      "q": "Qaysi holatda L7 o'rniga L4 load balancer to'g'ri tanlov?",
+      "options": [
+        "URL yo'li bo'yicha turli servislarga routing kerak",
+        "HTTP bo'lmagan xom TCP protokolli 100 ming IoT ulanishini gateway larga taqsimlash",
+        "Canary deploy da 5% trafikni yangi versiyaga yuborish kerak",
+        "Har bir gRPC so'rovni turli pod larga taqsimlash"
+      ],
+      "answer": 1,
+      "why": "L4 protokolni tushunishi shart emas, juda arzon va tez. Qolgan uchta vazifa so'rov darajasidagi ma'lumotni talab qiladi, ya'ni L7."
     }
   ]
 }

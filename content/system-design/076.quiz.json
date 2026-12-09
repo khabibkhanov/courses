@@ -2,114 +2,109 @@
   "passScore": 0.8,
   "questions": [
     {
-      "q": "HPA: 10 pod, maqsad o'rtacha CPU 60%, hozirgi 90%. Standart sozlamalarda nechta replika tavsiya qilinadi?",
+      "q": "RED va USE metodlarining asosiy farqi nima?",
       "options": [
-        "10",
-        "12",
-        "15",
-        "20"
-      ],
-      "answer": 2,
-      "why": "ceil(10 x 90 / 60) = 15. Nisbat 1.5, tolerance (0.1) dan ancha katta."
-    },
-    {
-      "q": "HPA maqsadi 60%, hozirgi o'rtacha 64%. Nima bo'ladi?",
-      "options": [
-        "Hech narsa: nisbat 64/60 ≈ 1.07, standart 10% tolerance ichida",
-        "1 ta pod qo'shiladi",
-        "Pod soni ikki baravar oshadi",
-        "Scale-down boshlanadi"
-      ],
-      "answer": 0,
-      "why": "Tolerance tebranishni kamaytiradi: nisbat 1.0 ga 10% dan yaqin bo'lsa scaling qilinmaydi."
-    },
-    {
-      "q": "Barcha node lar haqiqiy CPU bo'yicha 95% band, lekin barcha podlar joylashgan (Pending yo'q). Cluster Autoscaler nima qiladi?",
-      "options": [
-        "Darhol yangi node qo'shadi",
-        "HPA ni o'chiradi",
-        "Eng band podlarni o'ldiradi",
-        "Hech narsa: u pending podlar va requests ga qaraydi, haqiqiy foydalanishga emas"
-      ],
-      "answer": 3,
-      "why": "CA ning vazifasi pending podlarga joy topish. Haqiqiy yuklama bo'yicha reaksiya HPA ning ishi."
-    },
-    {
-      "q": "M/M/1 modelida xizmat vaqti 10 ms. Bandlik 90% dan 95% ga oshsa, o'rtacha javob vaqti qanday o'zgaradi?",
-      "options": [
-        "Deyarli o'zgarmaydi (10 ms dan 10.5 ms)",
-        "100 ms dan 200 ms ga - ikki baravar",
-        "20 ms dan 25 ms ga",
-        "Kamayadi"
+        "RED faqat frontend uchun, USE faqat backend uchun",
+        "RED servislar va foydalanuvchi tajribasi uchun (rate, errors, duration), USE har bir resurs uchun (utilization, saturation, errors)",
+        "Ular bir xil",
+        "USE faqat Kubernetes uchun"
       ],
       "answer": 1,
-      "why": "W = S / (1 - ρ): 10/0.1 = 100 ms, 10/0.05 = 200 ms. Yuqori bandlikda latency chiziqli emas, portlaydi."
+      "why": "Amaliy qoida: RED bilan alert qiling (foydalanuvchi nimani his qilyapti), USE bilan debug qiling (nima to'lib qolgan)."
     },
     {
-      "q": "Yuklama 5 daqiqada 2 baravar o'sadi, maqsad bandlik 60%, autoscaling reaksiyasi (node qo'shish bilan) 5 daqiqa. Eng yomon holatda nima bo'ladi?",
+      "q": "Qaysi alert eng to'g'ri page nomzodi?",
       "options": [
-        "Bandlik 66% ga chiqadi - xavfsiz",
-        "Bandlik ~120% ga yetadi - autoscaler ulgurmay tizim to'yinadi",
-        "Autoscaler oldindan biladi",
-        "Bandlik 30% ga tushadi"
+        "Node CPU 85% dan yuqori 5 daqiqa",
+        "Dispetcher API xato budget ini 1 soatlik va 5 daqiqalik oynalarda 14.4x tezlikda sarflamoqda",
+        "Bitta pod restart bo'ldi",
+        "Xotira 70% dan yuqori"
       ],
       "answer": 1,
-      "why": "60% x 2 = 120%. Yechim: pastroq maqsad bandlik, overprovisioning (reaksiyani ~1 daqiqaga tushirish) yoki jadval asosida oldindan kengaytirish."
+      "why": "Simptom asosidagi, SLO ga bog'liq alert foydalanuvchi ta'sirini bevosita ko'rsatadi. Qolganlari sabab metrikalari va ko'pincha shovqin."
     },
     {
-      "q": "Kafka topic 24 partitionli. Consumer HPA si 40 podgacha kengaydi. Natija?",
+      "q": "Servis soatiga 20 ta so'rov oladi, alert 'xato ulushi > 5% 5 daqiqa davomida'. Muammo nima?",
       "options": [
-        "Throughput 40/24 baravar oshadi",
-        "Consumer group buziladi",
-        "Kafka avtomatik partition qo'shadi",
-        "Faqat 24 ta consumer partition oladi, 16 tasi bo'sh turadi"
+        "Muammo yo'q",
+        "Kam trafikda bitta xato ham ulushni keskin oshiradi; mutlaq son sharti yoki uzunroq oyna kerak",
+        "5% juda kichik chegara",
+        "5 daqiqa juda uzun"
       ],
-      "answer": 3,
-      "why": "Consumer group da faol consumerlar soni partitionlar soni bilan cheklangan. Partition soni - capacity planning qarori."
+      "answer": 1,
+      "why": "Google misolidagi kabi ulush va mutlaq xato soni shartini birga qo'yish kam trafikdagi shovqinni yo'qotadi."
     },
     {
-      "q": "API servis asosan PostgreSQL ni kutadi; to'yinganda CPU 20%, lekin p99 latency 3 s. HPA CPU 60% maqsad bilan. Muammo?",
+      "q": "Ingest servisi to'satdan metrika yubormay qo'ydi. White-box SLO alert'lari jim. Bu holatni qaysi mexanizm ushlaydi?",
       "options": [
-        "CPU bu servis uchun yomon signal - HPA hech narsa qilmaydi; in-flight so'rovlar yoki latency kabi metrika kerak (va bazaning o'zi bottleneck bo'lishi mumkin)",
-        "HPA juda tez scale qiladi",
-        "CPU limit juda past",
-        "Readiness probe xato"
+        "Hech qaysi, bu normal",
+        "'Ma'lumot yo'q' alerti va black-box prober",
+        "Grafana dashboard",
+        "Log darajasini oshirish"
       ],
-      "answer": 0,
-      "why": "I/O-bog'liq servis CPU ishlatmasdan to'yinadi. Shuningdek, ko'proq pod bazaga ko'proq ulanish degani - downstream ni ham tekshirish kerak."
+      "answer": 1,
+      "why": "White-box metrikalar yo'qolganda alert'lar ishlamaydi; ma'lumot yo'qligining o'zi va tashqi tekshiruv signal bo'lishi kerak."
     },
     {
-      "q": "API 10 dan 40 podga kengaydi, har pod 20 ulanishli DB pool ochadi, PostgreSQL max_connections = 500. Nima bo'ladi?",
-      "options": [
-        "Hech narsa, PostgreSQL o'zi kengayadi",
-        "Faqat latency biroz oshadi",
-        "Ulanishlar 200 dan 800 ga - limitdan oshadi, yangi podlar bazaga ulana olmaydi; PgBouncer va pool hajmini qayta ko'rish kerak",
-        "HPA buni avtomatik hisobga oladi"
-      ],
-      "answer": 2,
-      "why": "Autoscaling butun zanjirni yuklaydi. 40 x 20 = 800 > 500."
+      "q": "Butun Kubernetes klaster yetib bo'lmaydigan bo'ldi va undagi 40 ta servis bo'yicha 40 ta alert keldi. Qaysi Alertmanager mexanizmi buni bitta xabarga keltiradi?",
+      "options": ["Silence", "Inhibition va grouping", "Retry", "Deduplication o'chirilishi"],
+      "answer": 1,
+      "why": "Inhibition klaster alerti faol bo'lganda servis alert'larini bostiradi, grouping o'xshash alert'larni bitta xabarga yig'adi."
     },
     {
-      "q": "Google SRE kitobidagi N+2 talabi nimani anglatadi?",
+      "q": "USE metodi bo'yicha PostgreSQL connection pool uchun saturation ni qaysi metrika ko'rsatadi?",
       "options": [
-        "Har servisda 2 ta pod",
-        "2 ta regionda ishlash",
-        "Yuklama 2 baravar o'sishiga tayyor bo'lish",
-        "Talabni qondirish uchun N birlik + 2 zaxira: bittasi rejali xizmatda, bittasi kutilmagan buzilishda bo'lsa ham talab qondiriladi"
+        "Band connection'lar soni",
+        "Connection olishni kutayotgan so'rovlar soni yoki kutish vaqti",
+        "Baza CPU",
+        "Jami so'rovlar soni"
       ],
-      "answer": 3,
-      "why": "N+2 bir vaqtda bitta rejali va bitta rejasiz yo'qotishga chidash imkonini beradi."
+      "answer": 1,
+      "why": "Saturation - resurs xizmat ko'rsata olmayotgan qo'shimcha ish, odatda navbat. Band connection'lar utilization."
     },
     {
-      "q": "Lokal data-markazda yangi server xarid qilib o'rnatish 10 hafta oladi. Capacity prognozi gorizonti qanday bo'lishi kerak?",
+      "q": "SRE kitobiga ko'ra 12 soatlik on-call smenada nechta incident barqaror maksimum hisoblanadi va nima uchun?",
       "options": [
-        "Kamida lead time dan uzun (10 haftadan ko'p), odatda bir necha chorak",
-        "1 hafta - autoscaling qolganini qiladi",
-        "Prognoz kerak emas",
-        "Faqat cho'qqi kuni"
+        "10, chunki alert'lar avtomatik",
+        "2, chunki bitta incident tahlil va postmortem bilan o'rtacha taxminan 6 soat oladi",
+        "1, chunki uyqu kerak",
+        "Cheksiz, agar runbook bo'lsa"
       ],
-      "answer": 0,
-      "why": "SRE kitobi prognoz yangi resurs olish vaqtidan uzoqroq muddatga qarashi kerakligini aytadi. Autoscaler faqat mavjud hovuzdan resurs oladi."
+      "answer": 1,
+      "why": "Kitobda smenada ko'pi bilan 2 incident va bitta incident o'rtacha 6 soat deb keltirilgan."
+    },
+    {
+      "q": "Har kecha bir xil alert keladi va on-call har safar bir xil skriptni ishga tushiradi. To'g'ri yechim qaysi?",
+      "options": [
+        "Alert ni saqlab qolish, chunki u ishlayapti",
+        "Javobni avtomatlashtirish yoki asl sababni tuzatish; robotik javob page bo'lmasligi kerak",
+        "Alert ni email ga o'tkazish va e'tiborsiz qoldirish",
+        "Yana bir on-call qo'shish"
+      ],
+      "answer": 1,
+      "why": "Page aql talab qilishi va yangi muammo haqida bo'lishi kerak. Takroriy robotik page - texnik qarz belgisi."
+    },
+    {
+      "q": "Bigtable jamoasi SLO ni o'rtacha latency ga asoslagan va alert'lar doim yonib turgan. Asosiy sabab nima edi?",
+      "options": [
+        "Monitoring tizimi buzilgan",
+        "Eng sekin 5% so'rovlar o'rtachani boshqargan va alert'lar shovqinga aylangan",
+        "Bigtable juda tez edi",
+        "Alert'lar faqat emailda edi"
+      ],
+      "answer": 1,
+      "why": "O'rtacha dumga sezgir; jamoa vaqtincha 75-percentile ga o'tib, email alert'larini o'chirib, asosiy muammolarni tuzatgan."
+    },
+    {
+      "q": "Kunlik faol trekerlar soni o'tgan haftaga nisbatan 30% tushdi. Bu bizning ingest muammomizmi yoki mobil operator muammosimi, eng tez qanday aniqlash mumkin?",
+      "options": [
+        "Barcha serverlarni restart qilish",
+        "Metrikani SIM operatori bo'yicha ajratish: faqat bitta operator tushgan bo'lsa, ehtimol operator muammosi",
+        "Faqat CPU ga qarash",
+        "Mijozlardan so'rash"
+      ],
+      "answer": 1,
+      "why": "To'g'ri past cardinality o'lchov (operator) bo'yicha ajratish simptomni sabab bilan tez bog'laydi."
     }
   ]
 }
