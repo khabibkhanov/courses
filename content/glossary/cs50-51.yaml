@@ -103,24 +103,29 @@
   aliases: []
   uz: "Parol hashlash uchun mo'ljallangan sekin funksiya: salt va work factor (cost) hash satrining ichida saqlanadi. Kirishi 72 bayt bilan cheklangan, shuning uchun yangi tizimlarda Argon2id afzal, bcrypt esa eski tizimlar uchun."
   course: cs50
-  lesson: 60
+  lesson: 62
 - term: scrypt
   aliases: []
   uz: "Xotiraga qattiq (memory-hard) parol hashlash funksiyasi: ish ham vaqt, ham xotira talab qiladi, shuning uchun GPU bilan ommaviy hujum qimmatlashadi. OWASP minimumi: N=2^17, r=8, p=1."
   course: cs50
-  lesson: 60
+  lesson: 62
 - term: Argon2id
   aliases: [Argon2]
   uz: "Parol hashlash uchun birinchi tanlov bo'lgan xotiraga qattiq funksiya (Password Hashing Competition g'olibi, RFC 9106). OWASP minimumi: kamida 19 MiB xotira, t=2, p=1."
   course: cs50
-  lesson: 60
+  lesson: 62
 - term: work factor
   aliases: [cost parametri]
   uz: "Parol hash funksiyasining sozlanadigan narxi (bcrypt'da cost, scrypt va Argon2id'da vaqt va xotira parametrlari). Kompyuterlar tezlashgani sari oshiriladi, eski hashlar o'z parametrlari bilan tekshirilaveradi."
   course: cs50
-  lesson: 60
+  lesson: 62
 - term: memory-hard
   aliases: [xotiraga qattiq]
   uz: "Har hisob ko'p megabayt xotira talab qiladigan funksiya xususiyati (scrypt, Argon2id). GPU'da minglab yadro bo'lsa ham har biriga shuncha xotira berib bo'lmaydi, shuning uchun parallel hujum qimmatlashadi."
   course: cs50
-  lesson: 60
+  lesson: 62
+- term: rehash on login
+  aliases: []
+  uz: "Eski algoritm yoki parametrli parol hashini foydalanuvchi to'g'ri parol bilan kirganda yangisiga almashtirish usuli: parol aynan shu paytda ochiq holda qo'lda bo'ladi."
+  course: cs50
+  lesson: 62

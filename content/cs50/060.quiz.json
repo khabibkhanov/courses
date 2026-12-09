@@ -46,39 +46,6 @@
       "why": "SP 800-63B-4 murakkablik qoidalari va davriy almashtirishni taqiqlaydi, paste'ga ruxsat berishni tavsiya qiladi; uzunlik (15, MFA bilan 8) va blocklist talab qilinadi."
     },
     {
-      "q": "Baza sizib chiqdi. Parollar SHA-256 bilan, har foydalanuvchiga alohida 16 baytli salt bilan saqlangan. Hujumchi uchun nima o'zgardi (salt'siz SHA-256 bilan solishtirganda)?",
-      "options": [
-        "Hech narsa: salt hash ichida ochiq turibdi, demak foydasi yo'q",
-        "Parollarni endi umuman tiklab bo'lmaydi",
-        "Rainbow table yaroqsiz va har foydalanuvchini alohida buzish kerak, lekin bitta foydalanuvchiga lug'at hujumi hali ham arzon, chunki SHA-256 tez",
-        "Hujumchi faqat salt'ni bilsa, parolni darhol oladi"
-      ],
-      "answer": 2,
-      "why": "Salt oldindan hisoblangan jadvallarni va bir xil parollarni ko'rishni yopadi, lekin taxmin narxini oshirmaydi. Narxni sekin funksiya (Argon2id, scrypt, bcrypt) oshiradi."
-    },
-    {
-      "q": "OWASP Password Storage Cheat Sheet bo'yicha yangi tizim uchun birinchi tavsiya qaysi?",
-      "options": [
-        "bcrypt, cost 10",
-        "PBKDF2-HMAC-SHA256, 600 000 iteratsiya",
-        "SHA-512, salt bilan",
-        "Argon2id, kamida 19 MiB xotira, t=2, p=1"
-      ],
-      "answer": 3,
-      "why": "Argon2id - birinchi tanlov; scrypt - u yo'q bo'lsa; bcrypt - faqat eski tizimlar; PBKDF2 - FIPS-140 talab qilinganda. Oddiy SHA oilasi parol uchun yaroqsiz."
-    },
-    {
-      "q": "`generate_password_hash(\"x\")` natijasi `scrypt:32768:8:1$...$...` bilan boshlanadi. Bir yildan keyin sukutni `scrypt:131072:8:1` ga oshirdingiz. Eski foydalanuvchilar bilan nima bo'ladi?",
-      "options": [
-        "Eski hashlar endi tekshirilmaydi, hamma parolni qayta o'rnatishi kerak",
-        "Eski hashlar o'z parametrlari bilan tekshirilaveradi, chunki parametrlar hash satrining ichida; kirish paytida ularni yangi parametrlar bilan qayta hashlash mumkin",
-        "`check_password_hash` eski hashlarni avtomatik yangilaydi va bazaga yozadi",
-        "Eski hashlar yangi parametrlar bilan tekshiriladi va hamma kirish muvaffaqiyatsiz bo'ladi"
-      ],
-      "answer": 1,
-      "why": "Format o'zini tavsiflaydi: `method$salt$hash`. Tekshiruv parametrlarni satrdan oladi. Qayta hashlashni ilova o'zi qiladi - to'g'ri parol aynan kirish paytida qo'lida bo'ladi."
-    },
-    {
       "q": "TOTP tekshiruvini yozgan dasturchi kodni int ga aylantirib, str(code) ni foydalanuvchi kiritgani bilan == orqali solishtiradi. Qaysi ikki muammo bor?",
       "options": [
         "Boshidagi nollar yo'qoladi (07081804 -> 7081804) va == solishtirish vaqti mos kelgan belgilar soniga bog'liq bo'lishi mumkin",
@@ -110,6 +77,39 @@
       ],
       "answer": 0,
       "why": "Yopiq kalit qurilmadan chiqmaydi, biometrika faqat qurilmada kalitni ochadi. Serverda faqat ochiq kalit bor va u sir emas."
+    },
+    {
+      "q": "Hujumchi bitta keng tarqalgan parolni (masalan, `Qwerty123!`) 10 000 ta turli akkauntga bittadan sinaydi. Har akkauntga bir urinish bo'lgani uchun akkaunt bo'yicha lockout ishlamaydi. Bu qaysi hujum va qaysi himoya yordam beradi?",
+      "options": [
+        "Brute force; uzunroq parol",
+        "Password spraying; blocklist, IP va umumiy urinishlar sonini kuzatish, MFA",
+        "Credential stuffing; faqat CAPTCHA",
+        "Phishing; parol menejeri"
+      ],
+      "answer": 1,
+      "why": "Spraying'da bitta parol ko'p akkauntga sinaladi va har akkaunt chegarasidan pastda qoladi. Himoya: keng tarqalgan parollarni rad etish, umumiy va IP bo'yicha kuzatuv, MFA."
+    },
+    {
+      "q": "Parolni bilgan hujumchi foydalanuvchining telefoniga ketma-ket 30 ta push-tasdiq yubordi, charchagan foydalanuvchi bittasini bosdi. OWASP tavsiya qilgan eng aniq himoya qaysi?",
+      "options": [
+        "Push o'rniga SMS ishlatish",
+        "Parolni har oy almashtirish",
+        "Number matching (ekrandagi raqamni kiritish), push sonini cheklash va g'ayritabiiy faollikni kuzatish",
+        "Foydalanuvchiga qattiqroq ogohlantirish yuborish"
+      ],
+      "answer": 2,
+      "why": "MFA fatigue'da muammo ko'r-ko'rona tasdiqlash. Number matching tasdiqlashni ongli amalga aylantiradi, limit va monitoring esa hujum hajmini kamaytiradi."
+    },
+    {
+      "q": "Sayt passkey'ni joriy qildi, lekin akkauntni tiklash SMS kod bilan qoldi. Bu qanday ta'sir qiladi?",
+      "options": [
+        "Hech qanday ta'sir yo'q: passkey baribir himoya qiladi",
+        "Himoya eng zaif yo'l darajasiga tushadi: hujumchi SIM swap yoki SMS orqali tiklashdan o'tadi",
+        "Passkey ishlamay qoladi",
+        "Faqat foydalanuvchi qulayligi kamayadi"
+      ],
+      "answer": 1,
+      "why": "Hujumchi eng zaif yo'lni tanlaydi. Tiklash yo'li passkey bilan teng kuchda bo'lishi kerak (qo'shimcha passkey, hardware key, zaxira kodlar)."
     }
   ]
 }

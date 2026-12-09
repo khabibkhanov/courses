@@ -23,22 +23,22 @@
   aliases: []
   uz: "Har bir parol uchun alohida yaratiladigan tasodifiy qiymat; parol bilan birga hashlanadi va hash yonida ochiq saqlanadi. Bir xil parollarni har xil hashga aylantiradi va rainbow table'ni yaroqsiz qiladi."
   course: cs50
-  lesson: 60
+  lesson: 62
 - term: rainbow table
   aliases: []
   uz: "Ko'p ehtimoliy parollarning hashlari oldindan hisoblangan ixcham jadval; salt'siz hashlarni bir qidiruv bilan tiklashga imkon beradi."
   course: cs50
-  lesson: 60
+  lesson: 62
 - term: pepper
   aliases: []
   uz: "Barcha parollar uchun umumiy, bazadan alohida saqlanadigan sir; faqat baza sizib chiqqanda hashlarni buzishni qo'shimcha qiyinlashtiradi. Salt va sekin hash o'rnini bosmaydi."
   course: cs50
-  lesson: 60
+  lesson: 62
 - term: key derivation function
   aliases: [KDF]
   uz: "Paroldan kalit yoki hash chiqaruvchi ataylab sekin funksiya (Argon2id, scrypt, bcrypt, PBKDF2): salt va sozlanadigan narxga ega."
   course: cs50
-  lesson: 60
+  lesson: 62
 - term: XSS
   aliases: [Cross-Site Scripting]
   uz: "Foydalanuvchi kiritgan matn sahifaga HTML yoki JavaScript sifatida tushib, boshqa foydalanuvchilarning brauzerida sayt nomidan bajarilishi. Asosiy himoya - chiqarishda escaping."
