@@ -50,7 +50,7 @@ modules:
       - { n: 21, slug: cache-poisoning, title: "Web cache poisoning va cache deception", sources: [rfc9110, mdn-http-caching, wstg] }
   - n: 3
     title: "Injection"
-    goal: "Ma'lumot va kod chegarasi: SQL, NoSQL, command, path, SSRF, template va deserialization injection hamda kirish validatsiyasi strategiyasi"
+    goal: "Ma'lumot va kod chegarasi: SQL, NoSQL, command, path, SSRF, template va deserialization injection, XXE hamda kirish validatsiyasi strategiyasi"
     lessons:
       - { n: 22, slug: injection-umumiy-model, title: "Injection'ning umumiy modeli: ma'lumot va kod chegarasi", sources: [t10-a05, cs-input, cs-sqli] }
       - { n: 23, slug: sql-injection, title: "SQL injection: turlari va parametrlangan so'rovlar", sources: [cs-sqli, t10-a05, pg-auth] }

@@ -362,7 +362,7 @@ haqiqiy klient: access-token-u1
 code'ni qayta ishlatish: null
 ```
 
-Nima uchun yetarli: code faqat kayd etilgan aniq URI'ga boradi, shuning uchun hujumchi domeniga yetmaydi. Code ushlansa ham, verifier'siz token olinmaydi, bir marta ishlatilgach o'chadi. Yopilgan hujumlar: redirect URI manipulyatsiyasi, code injection/interception, code replay. Yopilmagan: kayd etilgan URI'dagi sahifada open redirect yoki XSS bo'lsa code/token chiqib ketadi (31- va 40-darslar); foydalanuvchini hujumchi so'rovi bilan ruxsat berishga aldash (consent phishing) kod bilan emas, scope va klient ro'yxatdan o'tkazish siyosati bilan hal qilinadi; access token o'g'irlansa, u egasi sifatida ishlaydi (sender-constrained token bu darsdan tashqari). Verifier uchun real klient `crypto.getRandomValues` bilan kamida 32 bayt oladi.
+Nima uchun yetarli: code faqat kayd etilgan aniq URI'ga boradi, shuning uchun hujumchi domeniga yetmaydi. Code ushlansa ham, verifier'siz token olinmaydi, bir marta ishlatilgach o'chadi. Yopilgan hujumlar: redirect URI manipulyatsiyasi, code injection/interception, code replay. Yopilmagan: kayd etilgan URI'dagi sahifada open redirect yoki XSS bo'lsa code/token chiqib ketadi (33- va 40-darslar); foydalanuvchini hujumchi so'rovi bilan ruxsat berishga aldash (consent phishing) kod bilan emas, scope va klient ro'yxatdan o'tkazish siyosati bilan hal qilinadi; access token o'g'irlansa, u egasi sifatida ishlaydi (sender-constrained token bu darsdan tashqari). Verifier uchun real klient `crypto.getRandomValues` bilan kamida 32 bayt oladi.
 
 ## Qachon qo'llamaslik kerak
 

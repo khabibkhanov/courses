@@ -405,7 +405,7 @@ export async function verifyAndUpgrade(
 
 ## Qachon qo'llamaslik kerak
 
-Hamma narsa uchun parol hash'i kerak emas. API kalitlari va tasodifiy tokenlar uchun (yuqori entropiyali, 256 bit) oddiy SHA-256 yetarli, chunki taxmin qilish mumkin emas; sekin funksiya ularni faqat sekinlashtiradi (62- va 49-darslar). Aksincha, past entropiyali narsa (PIN, 6 xonali kod) hash qilinsa ham oflayn taxmin bilan tez ochiladi, ularni hash bilan emas, urinishlar sonini cheklash bilan himoya qiling (56-dars). Ikkinchi holat: juda yuqori ish omili. Har kirishda yuzlab millisekund CPU va o'nlab MiB xotira sarflash, hujumchi parolni noto'g'ri yuborib serverni band qilishi mumkinligini bildiradi. Bunday endpoint'ga rate limit va navbat kerak (75-dars). Uchinchi holat: passkey (57-dars) ishlatiladigan akkaunt uchun saqlangan parol umuman bo'lmasligi mumkin; shunda hash saqlashning o'zi yo'qoladi.
+Hamma narsa uchun parol hash'i kerak emas. API kalitlari va tasodifiy tokenlar uchun (yuqori entropiyali, 256 bit) oddiy SHA-256 yetarli, chunki taxmin qilish mumkin emas; sekin funksiya ularni faqat sekinlashtiradi (44- va 49-darslar). Aksincha, past entropiyali narsa (PIN, 6 xonali kod) hash qilinsa ham oflayn taxmin bilan tez ochiladi, ularni hash bilan emas, urinishlar sonini cheklash bilan himoya qiling (56-dars). Ikkinchi holat: juda yuqori ish omili. Har kirishda yuzlab millisekund CPU va o'nlab MiB xotira sarflash, hujumchi parolni noto'g'ri yuborib serverni band qilishi mumkinligini bildiradi. Bunday endpoint'ga rate limit va navbat kerak (75-dars). Uchinchi holat: passkey (57-dars) ishlatiladigan akkaunt uchun saqlangan parol umuman bo'lmasligi mumkin; shunda hash saqlashning o'zi yo'qoladi.
 
 ## Stack'da: Node.js, NestJS va PostgreSQL
 

@@ -23,8 +23,8 @@ split = {int(k) for k in step["split"]}
 NAMES = {"cs50": "CS50", "system-design": "System Design", "clean-code": "Clean Code", "go": "Go", "appsec": "AppSec", "rust": "Rust"}
 OTHER = re.compile(r"(" + "|".join(v for k, v in NAMES.items() if k != course) + r")\b[^.\n]{0,40}$")
 
-# "12-dars", "12-13-darslar", "12 va 14-darslarda", "3, 5-dars" - oxirgi raqamdan keyin "-dars".
-REF = re.compile(r"(?<![\d.])((?:\d+\s*(?:,\s*|\s+va\s+|-|\s-\s)\s*)*\d+)(-dars)")
+# "12-dars", "12-13-darslar", "12 va 14-darslarda", "12- va 14-darslar", "3, 5-dars" - oxirgi raqamdan keyin "-dars".
+REF = re.compile(r"(?<![\d.])((?:\d+-?\s*(?:,\s*|\s+va\s+|-|\s-\s)\s*)*\d+)(-dars)")
 review: list[str] = []
 
 def remap(text: str, where: str) -> str:
@@ -58,7 +58,16 @@ moves = [(o, n) for o, n in m.items() if o != n]
 missing = [str(o) for o, _ in moves if not files_of(o) or not all(f.exists() for f, _ in files_of(o))]
 if missing:
     sys.exit(f"fayl yo'q, hech narsa ko'chirilmadi: {', '.join(missing)}")
+if clean:
+    many = [str(o) for o, _ in moves if len(files_of(o)) != 1]
+    if many:
+        sys.exit(f"bir raqamda bir nechta fayl, hech narsa ko'chirilmadi: {', '.join(many)}")
 planned = [(f, rest, n) for o, n in moves for f, rest in files_of(o)]
+moving = {f for f, _, _ in planned}
+busy = [str(f.with_name(f"{n:03d}{rest}")) for f, rest, n in planned
+        if f.with_name(f"{n:03d}{rest}").exists() and f.with_name(f"{n:03d}{rest}") not in moving]
+if busy:
+    sys.exit(f"nishon fayl band, hech narsa ko'chirilmadi: {', '.join(busy)}")
 for f, rest, _ in planned:
     subprocess.run(["git", "mv", f, f.with_name("tmp-" + f.name)], check=True)
 for f, rest, n in planned:
@@ -67,7 +76,10 @@ for f, rest, n in planned:
     if clean:
         # frontmatter'dagi `n:` maydoni.
         t = target.read_text()
-        target.write_text(re.sub(r"\A(---\n(?:.*\n)*?)n:\s*\d+\n", lambda x: f"{x.group(1)}n: {n}\n", t, count=1))
+        fm = re.match(r"\A---\n.*?\n---\n", t, re.S)
+        if fm:
+            head = re.sub(r"(?m)^n:\s*\d+$", f"n: {n}", fm.group(0), count=1)
+            target.write_text(head + t[fm.end():])
 
 # 2) darslar va quiz'lar.
 for f in lesson_files():
@@ -90,6 +102,8 @@ for f in sorted(Path("content/glossary").glob("*.yaml")):
     if nt != t:
         f.write_text(nt)
 
+if clean:
+    print(f"course.yaml dagi darslar `n:` qiymatlari o'zgarmadi: {root / 'course.yaml'} ni xarita bo'yicha qo'lda yangilang.\n")
 print("Bo'lingan darsga havolalar (tekshiring):")
 print("\n".join(review))
 print("\nModul havolalari (tekshiring):")
