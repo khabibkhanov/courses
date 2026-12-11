@@ -1,6 +1,26 @@
+# Enth Academy - courses
+
+In-depth programming courses in Uzbek: 6 courses, 571 lessons, each with quizzes and hands-on assignments.
+One Next.js app, content in Markdown/YAML, validated before every build.
+
+**Live:** https://courses-enth.vercel.app
+
+| Course | Lessons |
+|---|---|
+| CS50-based computer science | 70 |
+| Clean Code | 100 |
+| System Design | 106 |
+| Go (advanced) | 103 |
+| Application Security | 102 |
+| Rust | 90 |
+
+Below: project documentation in Uzbek.
+
+---
+
 # Kurslar
 
-O'zbek tilidagi chuqur dasturlash kurslari - bitta Next.js ilova, bitta Vercel loyiha. Reja va qarorlar: claude.ai "Lessons" loyihasidagi `claude/02-platforma-reja.md`.
+O'zbek tilidagi chuqur dasturlash kurslari - bitta Next.js ilova, bitta Vercel loyiha. Sayt: https://courses-enth.vercel.app
 
 ## Kurslar
 
