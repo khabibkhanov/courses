@@ -63,10 +63,10 @@ quiz:
   - q: "Quyidagilardan qaysi biri migratsiya paytida lock queue ning to'xtash xavfini kamaytiradi?"
     options:
       - "Migratsiyani tranzaksiya ichida katta paket qilib birlashtirish: ko'p DDL bitta qulf olish urinishida"
-      - "Qisqa `lock_timeout` bilan qulfga urinish, xatoda biroz kutib qayta urinish, hamda oldin uzoq tranzaksiyalarni (`idle in transaction` ham) tekshirish"
-      - "`deadlock_timeout` ni 1 soatga oshirish"
       - "Migratsiyani eng gavjum soatda ishga tushirish: tez tugaydi"
-    answer: 1
+      - "`deadlock_timeout` ni 1 soatga oshirish"
+      - "Qisqa `lock_timeout` bilan qulfga urinish, xatoda biroz kutib qayta urinish, hamda oldin uzoq tranzaksiyalarni (`idle in transaction` ham) tekshirish"
+    answer: 3
     explain: "Xavf qulfni ushlab turish vaqtida emas, uni olish uchun kutishda. Qisqa lock_timeout kutishni cheklaydi, qayta urinish esa uzoq tranzaksiya tugagach muvaffaqiyatga olib keladi. Bitta tranzaksiyada ko'p DDL qulflarni oxirigacha ushlab turadi, deadlock_timeout esa navbat to'xtashiga aloqasiz."
 task:
   title: "Cheklovni bloklamasdan qo'shish"
@@ -189,7 +189,7 @@ Table rewrite ACCESS EXCLUSIVE ostida butun qayta yozish davomida ushlanadi, shu
 
 ### Xavfsiz retseptlar
 
-**Cheklov va NOT NULL.** `ADD CONSTRAINT ... NOT VALID` jadvalni skanlamaydi va darhol commit bo'lishi mumkin (qulf hamon ACCESS EXCLUSIVE, lekin bir zumda). Keyin alohida `VALIDATE CONSTRAINT` eski qatorlarni tekshiradi va faqat `SHARE UPDATE EXCLUSIVE` oladi: yangi yozuvlar allaqachon cheklovga bo'ysunadi, shuning uchun parallel yozuvlar to'xtamaydi. Bu tashqi kalit va CHECK uchun ishlaydi (19 da NOT NULL cheklovlari uchun ham). `SET NOT NULL` ni xavfsiz qilish: avval `CHECK (col IS NOT NULL) NOT VALID`, so'ng `VALIDATE`, so'ng `SET NOT NULL`: hujjatga ko'ra valid CHECK NULL yo'qligini isbotlasa, `SET NOT NULL` jadvalni skanlamaydi. Keyin ortiqcha CHECK ni o'chirish mumkin.
+**Cheklov va NOT NULL.** `ADD CONSTRAINT ... NOT VALID` jadvalni skanlamaydi va darhol commit bo'lishi mumkin (qulf hamon ACCESS EXCLUSIVE, lekin bir zumda). Keyin alohida `VALIDATE CONSTRAINT` eski qatorlarni tekshiradi va faqat `SHARE UPDATE EXCLUSIVE` oladi: yangi yozuvlar allaqachon cheklovga bo'ysunadi, shuning uchun parallel yozuvlar to'xtamaydi. Bu tashqi kalit va CHECK uchun ishlaydi (hujjatga ko'ra NOT NULL cheklovlari uchun ham). `SET NOT NULL` ni xavfsiz qilish: avval `CHECK (col IS NOT NULL) NOT VALID`, so'ng `VALIDATE`, so'ng `SET NOT NULL`: hujjatga ko'ra valid CHECK NULL yo'qligini isbotlasa, `SET NOT NULL` jadvalni skanlamaydi. Keyin ortiqcha CHECK ni o'chirish mumkin.
 
 **Indekslar.** `CREATE INDEX CONCURRENTLY` yozuvlarni to'smaydi, lekin ikki marta skan qiladi va mavjud tranzaksiyalarni kutadi, shuning uchun ko'proq ishlaydi va sekinroq. U tranzaksiya blokida ishlamaydi. Xato bo'lsa `INVALID` indeks qoladi: uni o'chirib qayta urinish kerak (yoki `REINDEX INDEX CONCURRENTLY`). Indeksni cheklovga aylantirish uchun hujjat shunday yo'lni beradi: `CREATE UNIQUE INDEX CONCURRENTLY`, keyin `ADD CONSTRAINT ... USING INDEX`.
 

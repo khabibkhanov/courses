@@ -203,7 +203,7 @@ Muhim opsiyalar: `use_remote_estimate` (default `false`: remote'dan statistikani
 
 ### Foreign table'lar partition sifatida
 
-Foreign table partitioned jadvalning partition'i bo'lishi mumkin: shunda har partition boshqa serverdagi jadval. Bu qo'lda sharding: parent jadval pruning bilan kerakli shard'ni tanlaydi (88-dars). Hujjat ogohlantiradi: foreign table tarkibi partition qoidasiga mosligi foydalanuvchi zimmasida, server buni tekshirmaydi (89-dars). Bundan tashqari, unique indeks parent'da foreign partition bilan ishlamaydi, ya'ni global unique'lik kafolati yo'q. SCRAM autentifikatsiyasi ishlatilganda hujjatga ko'ra hamma host'larda foydalanuvchi uchun bir xil SCRAM secret bo'lishi kerak. Bu yondashuv oddiy, lekin 2PC yo'qligi va rebalancing vositalarining yo'qligi uni katta tizim uchun cheklaydi.
+Foreign table partitioned jadvalning partition'i bo'lishi mumkin: shunda har partition boshqa serverdagi jadval. Bu qo'lda sharding: parent jadval pruning bilan kerakli shard'ni tanlaydi (88-dars). Hujjat ogohlantiradi: foreign table tarkibi partition qoidasiga mosligi foydalanuvchi zimmasida, server buni tekshirmaydi (89-dars). Bundan tashqari, unique indeks parent'da foreign partition bilan ishlamaydi, ya'ni global unique'lik kafolati yo'q. `use_scram_passthrough` opsiyasi ishlatilsa, hujjatga ko'ra hamma host'larda foydalanuvchi uchun bir xil SCRAM secret bo'lishi kerak. Bu yondashuv oddiy, lekin 2PC yo'qligi va rebalancing vositalarining yo'qligi uni katta tizim uchun cheklaydi.
 
 ### Cross-shard so'rovlar
 

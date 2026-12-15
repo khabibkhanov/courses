@@ -255,7 +255,7 @@ Subscription yaratilganda publisher'da `sub_orders` nomli logical slot ochiladi;
 
 ### Cheklovlar
 
-Hujjatdagi asosiy cheklovlar: DDL ko'chmaydi (sxemani ikkala tomonda bir xil saqlash kerak), large object'lar ko'chmaydi, faqat jadvallar ko'chadi (partitioned jadvallar ham, view'lar emas). Sequence'lar PostgreSQL 19'da `FOR ALL SEQUENCES` va `ALTER SUBSCRIPTION ... REFRESH SEQUENCES` bilan ko'chadi, avvalgi versiyalarda ko'chmasdi. `TRUNCATE` ko'chadi, lekin foreign key bog'langan jadvallar bilan ehtiyot kerak. Publisher'da `wal_level` kamida `replica`, logical slot ochilganda esa PostgreSQL 19 decoding'ni dinamik yoqadi (`effective_wal_level`, 83-dars).
+Hujjatdagi asosiy cheklovlar: DDL ko'chmaydi (sxemani ikkala tomonda bir xil saqlash kerak), large object'lar ko'chmaydi, faqat jadvallar ko'chadi (partitioned jadvallar ham, view'lar emas). Sequence'lar PostgreSQL 19'da `FOR ALL SEQUENCES` va `ALTER SUBSCRIPTION ... REFRESH SEQUENCES` bilan sinxronlanadi (har o'zgarish oqim bilan emas, joriy qiymat sinxronlanadi), avvalgi versiyalarda bu imkon yo'q edi. `TRUNCATE` ko'chadi, lekin foreign key bog'langan jadvallar bilan ehtiyot kerak. Publisher'da `wal_level` kamida `replica`, logical slot ochilganda esa PostgreSQL 19 decoding'ni dinamik yoqadi (`effective_wal_level`, 83-dars).
 
 ## Misol: publication'lar va replica identity
 

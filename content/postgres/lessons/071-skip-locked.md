@@ -378,7 +378,7 @@ select 'funksiya matnida skip locked bor' as test,
 
 ## Qachon qo'llamaslik kerak
 
-- Yuqori hajm va murakkab marshrutlash. Sekundiga o'n minglab xabar, fan-out, bir necha iste'molchi guruhi, qayta o'qish (replay) kerak bo'lsa, Kafka yoki RabbitMQ kabi maxsus broker mos. Postgres queue odatda sekundiga yuzlab-minglab job uchun yetarli, aniq chegara jadval hajmi va ishlov vaqtiga bog'liq (o'zingiz o'lchang).
+- Yuqori hajm va murakkab marshrutlash. Sekundiga o'n minglab xabar, fan-out, bir necha iste'molchi guruhi, qayta o'qish (replay) kerak bo'lsa, Kafka yoki RabbitMQ kabi maxsus broker mos. Postgres queue o'rtacha hajmlar uchun yetarli bo'lishi mumkin, aniq chegara jadval hajmi va ishlov vaqtiga bog'liq (o'zingiz o'lchang).
 - Tartib qat'iy bo'lishi kerak bo'lganda. `SKIP LOCKED` ishchilar orasida tartibni buzadi: job 2 band bo'lsa, ikkinchi ishchi 3 ni oladi. Tartib saqlanishi kerak bo'lsa (bir xil mijoz uchun ketma-ket), alohida partition kaliti yoki advisory lock bilan guruhlash kerak (68-dars).
 - Umumiy hisobotlarda. Hujjat aytadi: nomuvofiq ko'rinish umumiy ishlar uchun yaramaydi. `SKIP LOCKED` bilan jami yoki ro'yxat so'ramang.
 - Job'ni qulf ushlab turib bajarish. Claim'dan keyin tranzaksiyani ishlov tugaguncha ochiq tutmang: u `idle in transaction` bo'lib qoladi (28-dars), vakuumni to'xtatadi va ulanishni band qiladi. Claim tranzaksiyasi qisqa, holat ustuni uzoq ishni ifodalaydi.

@@ -19,7 +19,7 @@ quiz:
       - "Eng eski partition'ni DETACH qilib DROP TABLE qilish"
       - "Partition'ni qatorma-qator o'chirish"
     answer: 2
-    explain: "DETACH PARTITION va DROP TABLE partition'ni butun bo'lib olib tashlaydi: o'lik qator ham, VACUUM yuki ham yo'q. Katta DELETE esa millionlab o'lik qator va bloat qoldiradi (28-dars). TRUNCATE orders hamma partition'ni tozalaydi."
+    explain: "DETACH PARTITION va DROP TABLE partition'ni butun bo'lib olib tashlaydi: o'lik qator ham, VACUUM yuki ham yo'q. Katta DELETE esa millionlab o'lik qator va bloat qoldiradi (29-dars). TRUNCATE orders hamma partition'ni tozalaydi."
   - q: "Default partition bor jadvalga yangi oylik partition ATTACH qilinmoqda, lekin default'da shu oyga tegishli qatorlar bor. Nima bo'ladi?"
     options:
       - "ATTACH xato bilan tugaydi: default partition yangi partition qatorlarini saqlay olmaydi"
@@ -131,7 +131,7 @@ Asosiy fikr: partition'ga qilinadigan har bir DDL qulf oladi va qulf turi, hajmi
 
 Partition'lar bilan ishlashning to'rt asosiy ssenariysi bor:
 
-1. **Retention**: eski ma'lumotni o'chirish. Partition'ni `DETACH` va `DROP` qilish ommaviy `DELETE`dan ancha tez va VACUUM yukini keltirmaydi (28-dars: o'lik qatorlar va bloat).
+1. **Retention**: eski ma'lumotni o'chirish. Partition'ni `DETACH` va `DROP` qilish ommaviy `DELETE`dan ancha tez va VACUUM yukini keltirmaydi (29-dars: o'lik qatorlar va bloat).
 2. **Yangi partition qo'shish**: oldindan yaratish yoki alohida yuklab, keyin `ATTACH` qilish.
 3. **Indeks qo'shish**: parent'da indeks yaratish partition'larda indeks yaratadi; katta jadvalda bu `ON ONLY` va `ATTACH` bilan bosqichma-bosqich bajariladi.
 4. **So'rovni tezlashtirish**: pruning (88-dars) va partition-wise join, aggregate.

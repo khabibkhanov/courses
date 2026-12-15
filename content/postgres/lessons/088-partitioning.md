@@ -139,7 +139,7 @@ task:
 
 ## Muammo
 
-Jadval o'sdi: bir milliardlab qator, indeks xotiraga sig'masdi, VACUUM soatlab ishlaydi, eski ma'lumotni o'chirish uchun `DELETE` millionlab o'lik qator qoldiradi (28-dars). So'rovlarning ko'pi so'nggi haftaga tegishli, lekin planner butun jadvalni ko'rishga majbur. Bitta katta jadval o'rniga bir necha kichik jadvalga bo'lish kerak: har oyga bittadan.
+Jadval o'sdi: bir milliardlab qator, indeks xotiraga sig'masdi, VACUUM soatlab ishlaydi, eski ma'lumotni o'chirish uchun `DELETE` millionlab o'lik qator qoldiradi (29-dars). So'rovlarning ko'pi so'nggi haftaga tegishli, lekin planner butun jadvalni ko'rishga majbur. Bitta katta jadval o'rniga bir necha kichik jadvalga bo'lish kerak: har oyga bittadan.
 
 Qo'lda yechim bor: `orders_2026_01`, `orders_2026_02` jadvallarini yaratib, ilovada qaysi biriga yozishni hal qilish. Lekin bu ilovaga bog'lanish, so'rovlarda `UNION ALL` va xatolar manbai. PostgreSQL buni tizim darajasida beradi: declarative partitioning. Dasturchi bitta `orders` jadvalini ko'radi, server qatorni kerakli bo'lakka yo'naltiradi, so'rovda esa keraksiz bo'laklarni o'qimaydi.
 
@@ -420,7 +420,7 @@ select 'primary key partition kalitini o''z ichiga oladi' as test,
 - Boshqa ustun bo'yicha global unique cheklov kerak bo'lsa (masalan, faqat `id` unique), partitioning cheklov tufayli mos kelmaydi yoki uni ilova darajasida tekshirish kerak.
 - Kalit ustuni tez-tez o'zgarsa, har UPDATE qatorni ko'chiradi.
 - Partition'lar sonini juda ko'paytirmang (kunlik yoki soatlik partition va ko'p yillik tarix): rejalashtirish va xotira sarfi oshadi. Mijoz bo'yicha list partition qilishdan oldin mijozlar soni o'sishini o'ylang; hash tabiiyroq bo'lishi mumkin.
-- Partitioning o'zi indeks yoki so'rov muammosini hal qilmaydi: avval oddiy indeks va statistika to'g'riligini tekshiring (30-35 darslar).
+- Partitioning o'zi indeks yoki so'rov muammosini hal qilmaydi: avval oddiy indeks va statistika to'g'riligini tekshiring (36-49 va 53-darslar).
 
 ## Production'da
 

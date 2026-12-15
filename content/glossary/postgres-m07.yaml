@@ -40,7 +40,7 @@
   lesson: 67
 - term: deadlock_timeout
   aliases: []
-  uz: "Qulf kutayotgan jarayon deadlock tekshiruvini ishga tushirishdan oldin kutadigan vaqt (default 1 soniya). Tekshiruv qimmat bo'lgani uchun u har kutishda emas, shu taymer tugagandagina boshlanadi. Faqat superuser o'zgartiradi."
+  uz: "Qulf kutayotgan jarayon deadlock tekshiruvini ishga tushirishdan oldin kutadigan vaqt (default 1 soniya). Tekshiruv qimmat bo'lgani uchun u har kutishda emas, shu taymer tugagandagina boshlanadi. Uni superuser yoki tegishli SET privilegiyasi bor rol o'zgartira oladi."
   course: postgres
   lesson: 67
 - term: waits-for graph

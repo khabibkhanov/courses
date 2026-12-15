@@ -154,7 +154,7 @@ Lock manager README'si PostgreSQL'dagi jarayonlararo qulflarni to'rt turga bo'la
 | Rejimlar | yo'q | shared va eksklyuziv | sakkizta jadval rejimi (65-dars) | alohida protokol |
 | Kutish | CPU'da aylanadi (busy-loop) | semaphore'da uxlaydi | uxlaydi, navbatda | - |
 | Deadlock aniqlash | yo'q | yo'q | bor (67-dars) | alohida |
-| Xatoda bo'shash | yo'q | avtomatik | tranzaksiya oxirida | tranzaksiya oxirida |
+| Xatoda bo'shash | yo'q | avtomatik | tranzaksiya oxirida | alohida (commit'dan keyin ham qolishi mumkin) |
 | Timeout | bir daqiqa atrofida kutgandan keyin xato | yo'q | `lock_timeout`, `deadlock_timeout` | - |
 
 **Spinlock** atomik test-and-set instruksiyasiga asoslangan. Hujjatdagi qoida: ushlab turish vaqti bir necha o'nlab instruksiyadan oshmasligi kerak, boshqa funksiya yoki system call chaqirib bo'lmaydi. Kutuvchi qulf bo'shaguncha CPU'da aylanadi. Uzoq vaqt, bir daqiqa atrofida kutgandan keyin ham olinmasa, bu server xatosi deb hisoblanadi (`s_lock.c` da 1000 ta kechikishdan keyin xato beriladi). Spinlock'da kutish `Timeout: SpinDelay` wait event sifatida ko'rinadi. Foydalanuvchi spinlock'ni to'g'ridan-to'g'ri ko'rmaydi.
@@ -348,7 +348,7 @@ select 'DataFileRead ulushi 29,4%' as test,
 ## Production'da
 
 - Namunalarni doimiy yig'ing. Sodda variant: har sekund `SELECT wait_event_type, wait_event, count(*) FROM pg_stat_activity WHERE state = 'active' GROUP BY 1, 2` ni tashqi monitoringga yozish. `NULL` kutishlarni ham saqlang: ular CPU vaqtining ulushi.
-- `Lock` kutishlari uchun `pg_blocking_pids(pid)` bilan bloklovchini aniqlang va `pg_locks` ga `wait_start` bo'yicha qarang (70-dars). `log_lock_waits` (19 da default `on`) `deadlock_timeout` dan uzoq kutishlarni log'ga yozadi.
+- `Lock` kutishlari uchun `pg_blocking_pids(pid)` bilan bloklovchini aniqlang va `pg_locks.waitstart` bo'yicha qarang (70-dars). `log_lock_waits` (19 da default `on`) `deadlock_timeout` dan uzoq kutishlarni log'ga yozadi.
 - `LWLock: LockManager` o'sayotgan bo'lsa, so'rovlar nechta relation qulflashini tekshiring (partitioned jadvallar, ko'p indeks) va `pg_stat_lock.fastpath_exceeded` ning o'sishini kuzating. Eng ko'p yordam beradigan narsa odatda partition pruning va keraksiz indekslarni kamaytirish.
 - `LWLock: MultiXact*SLRU` yoki `Lock: tuple` ko'p bo'lsa, tashqi kalitlar va qator qulflari ustiga qarang (26 va 66-darslar).
 - `Timeout: SpinDelay` kamdan-kam ko'rinadi, lekin davomli bo'lsa, bu ichki spinlock'ga juda kuchli talash: bunday hodisani PostgreSQL versiyasi va ish yuki bilan birga hisobotga yozish kerak.
