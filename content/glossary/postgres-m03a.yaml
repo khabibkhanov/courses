@@ -1,0 +1,125 @@
+- term: ACID
+  aliases: []
+  uz: "Tranzaksiyadan kutiladigan to'rt xossa: atomicity (hammasi yoki hech narsa), consistency (cheklovlar saqlanadi), isolation (parallel tranzaksiyalar bir-biriga xalaqit bermaydi) va durability (commit bo'lgan natija yo'qolmaydi). PostgreSQL'da ular pg_xact, MVCC va WAL orqali ta'minlanadi."
+  course: postgres
+  lesson: 17
+- term: savepoint
+  aliases: ["savepoint'lar"]
+  uz: "Tranzaksiya ichidagi nomlangan nuqta: `ROLLBACK TO` butun tranzaksiyani emas, faqat shu nuqtadan keyingi o'zgarishlarni bekor qiladi. Ichkarida savepoint alohida pastki tranzaksiya bo'lib, yozishda o'z xid'ini oladi."
+  course: postgres
+  lesson: 17
+- term: autocommit
+  aliases: []
+  uz: "Aniq BEGIN yozilmaganda har bir buyruqning o'z tranzaksiyasida bajarilib, darhol commit qilinishi. PostgreSQL serverining o'zida boshqa rejim yo'q: `BEGIN` yozilmasa har buyruq alohida tranzaksiya."
+  course: postgres
+  lesson: 17
+- term: vxid
+  aliases: ["virtual xid"]
+  uz: "Virtual tranzaksiya identifikatori (backend raqami va mahalliy hisoblagich). Faqat o'qiydigan tranzaksiya haqiqiy xid olmaydi va vxid bilan yashaydi; haqiqiy xid birinchi yozishda beriladi."
+  course: postgres
+  lesson: 17
+- term: implicit transaction block
+  aliases: []
+  uz: "Bitta Query xabarida yuborilgan bir necha buyruq PostgreSQL'da yashirin tranzaksiya blokida bajariladi: biri xato bersa, hammasi bekor bo'ladi. Bunday blokda aniq `SAVEPOINT` ishlatib bo'lmaydi."
+  course: postgres
+  lesson: 17
+- term: xid
+  aliases: ["transaction ID", "tranzaksiya raqami"]
+  uz: "Yozuvchi tranzaksiyaga birinchi yozishda beriladigan 32 bitli ketma-ket raqam. U tuple sarlavhasidagi xmin va xmax maydonlariga yoziladi; xid'lar modul bo'yicha solishtiriladi, shuning uchun ularning yosh chegarasi bor."
+  course: postgres
+  lesson: 18
+- term: xid8
+  aliases: ["pg_current_xact_id"]
+  uz: "Epoch bilan 64 bitli tranzaksiya raqami: 32 bitli xid va uning aylanish soni. U hech qachon takrorlanmaydi va `pg_xact_status`, `pg_current_snapshot` kabi funksiyalarda ishlatiladi."
+  course: postgres
+  lesson: 18
+- term: pg_xact
+  aliases: ["commit log", "CLOG"]
+  uz: "Har xid uchun 2 bit natijani (ishlayapti, commit, abort, sub-commit) saqlaydigan jurnal: bir bayt 4 xid. Ko'rinish tekshiruvi tugagan tranzaksiya commit bo'lganini shu yerdan bilib oladi. Katalogi `pg_xact`, eski nomi `pg_clog`."
+  course: postgres
+  lesson: 18
+- term: hint bit
+  aliases: ["hint bit'lar", "hint bits"]
+  uz: "Tuple sarlavhasidagi t_infomask bit'lari (HEAP_XMIN_COMMITTED, HEAP_XMAX_INVALID va boshqalar): xmin/xmax tranzaksiyasi natijasining keshi. Birinchi o'quvchi pg_xact'dan natijani bilib bit'ni yozadi, shu sababli oddiy SELECT ham sahifani iflos qilishi mumkin."
+  course: postgres
+  lesson: 18
+- term: xip
+  aliases: ["xip_list", "xip ro'yxati"]
+  uz: "Snapshot olingan paytda hali ishlayotgan (tugamagan) tranzaksiyalar ro'yxati. xmin va xmax orasidagi xid shu ro'yxatda bo'lsa, snapshot uchun u hali tugamagan hisoblanadi."
+  course: postgres
+  lesson: 19
+- term: ProcArray
+  aliases: []
+  uz: "Shared memory'dagi barcha backend'larning joriy xid va xmin qiymatlari ro'yxati. GetSnapshotData snapshot'ni shu ro'yxatdan quradi, commit esa tranzaksiyani undan ProcArrayLock ostida chiqaradi."
+  course: postgres
+  lesson: 19
+- term: backend_xmin
+  aliases: ["backend_xid"]
+  uz: "pg_stat_activity ustuni: sessiya snapshot'ining xmin qiymati. VACUUM shu qiymatdan eski o'lik tuple'larni o'chira olmaydi, shuning uchun uzoq ochiq tranzaksiyaning backend_xmin'i bloat sababi bo'ladi."
+  course: postgres
+  lesson: 19
+- term: HeapTupleSatisfiesMVCC
+  aliases: []
+  uz: "Tuple oddiy MVCC snapshot uchun ko'rinadimi degan savolga javob beradigan funksiya (heapam_visibility.c). Avval xmin tomonini, keyin xmax tomonini tekshiradi; har tomonda avval snapshot, keyin pg_xact."
+  course: postgres
+  lesson: 20
+- term: command id
+  aliases: ["cmin", "cmax", "curcid"]
+  uz: "Tranzaksiya ichidagi buyruqning tartib raqami. Tuple'dagi cmin (yaratgan buyruq) va cmax (o'chirgan buyruq) snapshot'ning curcid qiymati bilan solishtirilib, buyruq o'z natijasini yoki keyingi buyruq natijasini ko'rishi hal qilinadi."
+  course: postgres
+  lesson: 20
+- term: combo CID
+  aliases: ["combo command id", "HEAP_COMBOCID"]
+  uz: "Bir tranzaksiya o'zi yaratgan tuple'ni o'zi o'chirsa, cmin va cmax bitta t_cid maydoniga sig'masligi uchun yoziladigan umumiy raqam. U backend ichidagi massivdagi (cmin, cmax) juftligiga ishora qiladi va tuple'da HEAP_COMBOCID bayrog'i turadi."
+  course: postgres
+  lesson: 20
+- term: lock-only xmax
+  aliases: ["HEAP_XMAX_LOCK_ONLY", "lock-only"]
+  uz: "FOR UPDATE yoki FOR SHARE tuple'ning xmax maydoniga bloklovchi xid'ni yozadi va HEAP_XMAX_LOCK_ONLY bayrog'ini qo'yadi. Bunday xmax o'chirish emas: o'qish tuple'ni ko'radi, yozuvchi esa bloklovchi tugashini kutadi."
+  course: postgres
+  lesson: 20
+- term: isolation level
+  aliases: ["izolyatsiya darajasi", "izolyatsiya darajalari"]
+  uz: "Parallel tranzaksiyalar bir-birining o'zgarishini qanchalik ko'rishini belgilaydigan daraja. PostgreSQL'da amalda uchta: Read Committed, Repeatable Read va Serializable (Read Uncommitted Read Committed kabi ishlaydi)."
+  course: postgres
+  lesson: 21
+- term: dirty read
+  aliases: []
+  uz: "Tranzaksiya boshqa, hali commit qilinmagan tranzaksiya yozganini o'qishi. PostgreSQL'da hech qaysi izolyatsiya darajasida mumkin emas, chunki tugamagan tranzaksiya tuple'lari snapshot'ga kirmaydi."
+  course: postgres
+  lesson: 21
+- term: nonrepeatable read
+  aliases: ["non-repeatable read"]
+  uz: "Tranzaksiya o'zi o'qigan qatorni qayta o'qiganda uni orada commit bo'lgan boshqa tranzaksiya o'zgartirganini ko'rishi. Read Committed'da bo'ladi, Repeatable Read'da bo'lmaydi."
+  course: postgres
+  lesson: 21
+- term: phantom read
+  aliases: ["phantom"]
+  uz: "Bir xil shart bilan qayta so'ralganda boshqa tranzaksiya qo'shgan yoki o'chirgan qatorlar tufayli to'plam o'zgarishi. PostgreSQL'ning Repeatable Read darajasida bo'lmaydi (standartdan kuchliroq)."
+  course: postgres
+  lesson: 21
+- term: lost update
+  aliases: []
+  uz: "Ikki tranzaksiya bir qiymatni o'qib, kodda o'zgartirib yozsa, biri ikkinchisining o'zgarishini bosib ketishi. `bal = bal + 10` shakli Read Committed'da xavfsiz, ilovada hisoblangan literal esa yo'q."
+  course: postgres
+  lesson: 21
+- term: read skew
+  aliases: []
+  uz: "O'zaro bog'liq ikki qiymatni ketma-ket ikki so'rovda o'qiganda orada commit bo'lgan o'zgarish tufayli nomuvofiq juftlik ko'rinishi. Read Committed'da mumkin, bitta snapshot'li Repeatable Read'da yo'q."
+  course: postgres
+  lesson: 21
+- term: serialization anomaly
+  aliases: []
+  uz: "Commit bo'lgan tranzaksiyalar guruhining natijasi ularni birma-bir bajarishning hech bir tartibiga mos kelmasligi. Faqat Serializable daraja uni to'liq taqiqlaydi."
+  course: postgres
+  lesson: 21
+- term: EvalPlanQual
+  aliases: ["EPQ"]
+  uz: "Read Committed'da UPDATE, DELETE yoki SELECT FOR UPDATE kutgan qator boshqa tranzaksiya tomonidan yangilangan bo'lsa, executor so'rovni yangi versiya bilan qayta ishga tushirib WHERE shartini qayta tekshirish mexanizmi."
+  course: postgres
+  lesson: 22
+- term: transactionid qulfi
+  aliases: ["transactionid lock", "transactionid"]
+  uz: "Har yozuvchi tranzaksiya o'z xid'i uchun lock jadvalida ushlab turadigan ExclusiveLock. Qatorni o'zgartirgan tranzaksiyani kutayotgan boshqa tranzaksiya shu xid uchun ShareLock so'raydi va tugagunicha kutadi."
+  course: postgres
+  lesson: 22
