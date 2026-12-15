@@ -1,11 +1,11 @@
 /**
- * KDP muqovalari: har jild uchun to'liq o'ram (orqa + qalinlik + old) PDF va Kindle uchun old muqova JPG.
+ * Bosma muqovalar (KDP yoki Lulu): har jild uchun to'liq o'ram (orqa + qalinlik + old) PDF va Kindle uchun old muqova JPG.
  *
  *   npx tsx book/src/cover.ts system-design                  # sahifa soni book/dist/*.pdf dan
  *   npx tsx book/src/cover.ts system-design --pages 592,636,721
  *
  * Natija: book/dist/covers/. *-preview.png fayllarda chegaralar (bleed, qalinlik, shtrix-kod joyi) chizilgan,
- * PDF'da ular yo'q. O'lchamlar KDP qoidalari bo'yicha: bleed 0.125", qalinlik = sahifa x qog'oz qalinligi.
+ * PDF'da ular yo'q. Bleed 0.125", qalinlik book.yaml dagi cover.printer formulasi bo'yicha (spineWidth).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -19,6 +19,10 @@ import { CACHE, DIST, ensureDir, fontFaceCss } from "./paths";
 const BLEED = 0.125;
 /** KDP: oq qog'oz 0.002252", krem 0.0025" bir varaq tomoniga (sahifaga). */
 const PAPER = { white: 0.002252, cream: 0.0025 } as const;
+/** Umurtqa eni, dyuym. Lulu (paperback, 60# white): sahifa / 444 + 0.06. */
+function spineWidth(cover: NonNullable<BookConfig["cover"]>, pages: number): number {
+  return cover.printer === "lulu" ? pages / 444 + 0.06 : pages * PAPER[cover.paper];
+}
 /** KDP: qalinlikka yozuv faqat 79 sahifadan ko'p kitobda; chetidan 0.0625" bo'sh joy. */
 const SPINE_TEXT_MIN_PAGES = 80;
 const PX = 96;
@@ -152,7 +156,7 @@ ${guides ? "" : ".g{display:none}"}`;
 /** To'liq o'ram: bleed + orqa + qalinlik + old + bleed. Chegaralar faqat preview uchun. */
 function wrapHtml(cfg: BookConfig, vol: Vol, all: Vol[], pages: number, guides: boolean) {
   const trim = cfg.print.trim;
-  const spineW = pages * PAPER[cfg.cover!.paper];
+  const spineW = spineWidth(cfg.cover!, pages);
   const W = BLEED * 2 + trim.width * 2 + spineW, Hh = trim.height + BLEED * 2;
   const g = [
     // trim chizig'i
@@ -160,7 +164,7 @@ function wrapHtml(cfg: BookConfig, vol: Vol, all: Vol[], pages: number, guides: 
     // qalinlik chegaralari
     `<div class="g line" style="left:${BLEED + trim.width}in;top:0;width:${spineW}in;height:${Hh}in;border-left-width:1px;border-right-width:1px"></div>`,
     // shtrix-kod joyi: orqa muqova o'ng pastida 2" x 1.2"
-    `<div class="g box" style="left:${BLEED + trim.width - 0.25 - 2}in;top:${BLEED + trim.height - 0.25 - 1.2}in;width:2in;height:1.2in">KDP shtrix-kodi</div>`,
+    `<div class="g box" style="left:${BLEED + trim.width - 0.25 - 2}in;top:${BLEED + trim.height - 0.25 - 1.2}in;width:2in;height:1.2in">Shtrix-kod joyi</div>`,
   ].join("");
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css(guides)}
   @page{size:${W}in ${Hh}in;margin:0}

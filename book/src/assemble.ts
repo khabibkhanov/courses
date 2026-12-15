@@ -37,9 +37,10 @@ const configSchema = z.object({
     fontSize: z.number(),
   }),
   volumes: z.array(z.object({ n: z.number().int(), title: z.string().optional(), isbn: z.string().optional(), modules: z.array(z.number().int()).min(1) })).min(1),
-  // Muqova (book/src/cover.ts): orqa muqova matni. Qog'oz turi KDP qalinlik formulasini belgilaydi.
+  // Muqova (book/src/cover.ts): orqa muqova matni. Bosmaxona va qog'oz turi qalinlik formulasini belgilaydi.
   cover: z
     .object({
+      printer: z.enum(["kdp", "lulu"]).default("kdp"),
       paper: z.enum(["white", "cream"]).default("white"),
       blurb: z.array(z.string()).min(1),
       audience: z.string(),

@@ -95,7 +95,8 @@ pre code [data-line] { display: block; white-space: pre-wrap; min-height: 1.4em;
 
 /* ---------- diagrammalar */
 figure.diagram { margin: 0.8em auto 1em; break-inside: avoid; text-align: center; }
-figure.diagram .svg { margin: 0 auto; }
+/* Eni pdf.ts da matn maydoniga hisoblanadi; ro'yxat yoki iqtibos ichida maydon torroq, shuning uchun max-width ham. */
+figure.diagram .svg { margin: 0 auto; max-width: 100%; }
 figure.diagram svg { width: 100% !important; height: auto !important; max-width: none !important; }
 
 /* ---------- boshqa */

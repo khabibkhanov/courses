@@ -76,6 +76,17 @@ export async function buildPdf(book: Book, vol: Volume, out: string): Promise<nu
     await page.goto(pathToFileURL(html).href, { timeout: 0 });
     await page.waitForFunction(() => (window as unknown as { __done?: boolean }).__done === true, null, { timeout: 0, polling: 2000 });
     const pages = await page.evaluate(() => document.querySelectorAll(".pagedjs_page").length);
+    // Diagramma sahifa matn maydonidan chiqmasligi kerak (bosmada qirqiladi).
+    const overflow = await page.evaluate(() =>
+      [...document.querySelectorAll(".pagedjs_page")].flatMap((p, i) => {
+        const area = p.querySelector(".pagedjs_page_content")!.getBoundingClientRect();
+        return [...p.querySelectorAll("figure.diagram svg")]
+          .map((svg) => svg.getBoundingClientRect())
+          .filter((r) => r.right > area.right + 1 || r.left < area.left - 1 || r.bottom > area.bottom + 1)
+          .map(() => i + 1);
+      }),
+    );
+    if (overflow.length) throw new Error(`${path.basename(out)}: diagramma matn maydonidan chiqib ketgan sahifalar: ${overflow.join(", ")}`);
     ensureDir(DIST);
     const { trim } = book.config.print;
     await page.pdf({ path: out, width: `${trim.width}in`, height: `${trim.height}in`, printBackground: true, preferCSSPageSize: true, outline: true, tagged: true });

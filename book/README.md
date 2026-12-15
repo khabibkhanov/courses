@@ -40,7 +40,8 @@ KDP qog'oz kitob **828 sahifadan** oshmasligi kerak: build har jild sahifa sonin
 1. **Ichki fayl (manuscript):** `book/dist/<kurs>-jild-N.pdf`. Paperback, trim size book.yaml dagi bilan bir xil (7 x 10 in),
    "No bleed", qog'oz: white, interior: black & white. Shriftlar PDF ichiga joylangan.
 2. **Muqova** alohida PDF: `book/dist/covers/<kurs>-jild-N-cover.pdf` (orqa + qalinlik + old, bleed 0.125").
-   O'lcham sahifa soni va qog'ozdan hisoblanadi (`book.yaml` -> `cover.paper`), shuning uchun ichki PDF o'zgarsa
+   O'lcham sahifa soni, bosmaxona va qog'ozdan hisoblanadi (`book.yaml` -> `cover.printer`: `kdp` yoki `lulu`,
+   `cover.paper`; Lulu 60# white: umurtqa = sahifa / 444 + 0.06"), shuning uchun ichki PDF o'zgarsa
    muqovani ham qayta chiqaring. `*-preview.png` da chegaralar va shtrix-kod joyi ko'rinadi. Muqova kodi: `book/src/cover.ts`.
 3. **ISBN:** KDP bepul beradi; uni `book.yaml` ga yozib, PDF'ni qayta yig'ing (copyright sahifasiga tushadi).
    Har jild alohida kitob, alohida ISBN.

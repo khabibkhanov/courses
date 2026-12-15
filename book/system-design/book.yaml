@@ -28,6 +28,7 @@ volumes:
 
 # Muqova: npx tsx book/src/cover.ts system-design (PDF'lar avval yig'ilgan bo'lishi kerak - qalinlik sahifa sonidan).
 cover:
+  printer: lulu
   paper: white
   blurb:
     - "Katta tizimlar qanday quriladi: talablar va hisob-kitobdan tortib replikatsiya, konsensus, navbatlar, keshlash va real case study'largacha."

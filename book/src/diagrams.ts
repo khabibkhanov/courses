@@ -14,7 +14,7 @@ export type Diagram = { hash: string; svg: string; png: string; width: number; h
 
 const DIR = path.join(CACHE, "diagrams");
 // Konfiguratsiya o'zgarsa keshni yangilash uchun versiya.
-const VERSION = "v3";
+const VERSION = "v4";
 
 const CONFIG = {
   startOnLoad: false,
@@ -81,8 +81,20 @@ export async function renderDiagrams(sources: string[]): Promise<Map<string, Dia
             const stage = document.getElementById("stage")!;
             stage.innerHTML = svg;
             const el = stage.querySelector("svg")!;
+            // Mermaid viewBox'i ba'zan chizilgan narsani to'liq qamramaydi (uzun yozuvlar, sequence izohlari):
+            // kitobda u o'ng chetidan qirqilib qoladi. viewBox haqiqiy chegaraga (getBBox) kengaytiriladi.
+            const vb = el.viewBox.baseVal;
+            const bb = el.getBBox();
+            const pad = 4;
+            const x0 = Math.min(vb.x, bb.x - pad), y0 = Math.min(vb.y, bb.y - pad);
+            const x1 = Math.max(vb.x + vb.width, bb.x + bb.width + pad), y1 = Math.max(vb.y + vb.height, bb.y + bb.height + pad);
+            const grew = x1 - x0 - vb.width > 1 || y1 - y0 - vb.height > 1;
+            el.setAttribute("viewBox", `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
+            el.setAttribute("width", String(x1 - x0));
+            el.setAttribute("height", String(y1 - y0));
+            el.style.maxWidth = "";
             const box = el.getBoundingClientRect();
-            return { svg: stage.innerHTML, width: Math.ceil(box.width), height: Math.ceil(box.height) };
+            return { svg: stage.innerHTML, width: Math.ceil(box.width), height: Math.ceil(box.height), grew };
           } catch (e) {
             return { error: String(e) };
           }
@@ -90,6 +102,7 @@ export async function renderDiagrams(sources: string[]): Promise<Map<string, Dia
         { id: `d${hash}`, src },
       );
       if ("error" in result) throw new Error(`mermaid diagramma chizilmadi (${hash}): ${result.error}\n${src}`);
+      if (result.grew) console.log(`diagramma ${hash}: viewBox kengaytirildi\n${src.split("\n").slice(0, 3).join(" | ")}`);
       if (result.svg.includes("<foreignObject")) throw new Error(`diagramma ${hash}: foreignObject qoldi (htmlLabels)`);
       const png = path.join(DIR, `${hash}.png`);
       await page.locator("#stage svg").screenshot({ path: png, omitBackground: false });
