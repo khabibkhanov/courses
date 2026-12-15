@@ -1546,6 +1546,12 @@ export const net = (() => {
           this.arpWait.delete(nextHop);
           this.arpTimer.delete(nextHop);
           if (this.sim.trace) this.sim.log(`${this.name}: ARP ${ip4Format(nextHop)} javob bermadi, ${queue.length} paket tashlandi`);
+          // Linux kabi: uzatilgan (boshqa hostdan kelgan) paket manbasiga ICMP host unreachable.
+          for (const q of queue) {
+            this.drop("arp failed", q);
+            const isErr = q.proto === "icmp" && !/^echo-/.test((q.data as { type?: string }).type ?? "");
+            if (!isErr && !this.ownsIp(q.src)) this.icmpError(q, "unreachable", { code: "host" });
+          }
           return;
         }
         if (this.sim.trace) this.sim.log(`${this.name}: ARP who-has ${ip4Format(nextHop)} tell ${ip4Format(iface.ip ?? 0)}`);
@@ -1623,15 +1629,16 @@ export const net = (() => {
       }
       if (pkt.proto === "tcp") this.tcp.input(pkt);
     }
-    private pendingPings: { id: number; seq: number; sentAt: number; cb?: (r: { rtt: number; from: string; type: string }) => void }[] = [];
+    private pendingPings: { dst: string; id: number; seq: number; sentAt: number; cb?: (r: { rtt: number; from: string; type: string }) => void }[] = [];
     /** Kutilayotgan ping'ga (id, seq) mos javob bo'lsa uni yopadi va true qaytaradi. */
     private matchPing(p: IpPacket): boolean {
-      const d = p.data as { type: string; id?: number; seq?: number; original?: { data?: { id?: number; seq?: number } } };
+      const d = p.data as { type: string; id?: number; seq?: number; original?: { dst?: string; proto?: string; data?: { type?: string; id?: number; seq?: number } } };
+      const o = d.original;
       // Bir xil (id, seq) bilan bir nechta ping kutilayotgan bo'lsa javob eng oxirgisiga beriladi.
       let i = this.pendingPings.length - 1;
       while (i >= 0) {
         const w = this.pendingPings[i];
-        if ((d.type === "echo-reply" && d.id === w.id && d.seq === w.seq) || (d.original?.data?.id === w.id && d.original?.data?.seq === w.seq)) break;
+        if (d.type === "echo-reply" ? p.src === w.dst && d.id === w.id && d.seq === w.seq : o?.proto === "icmp" && o.data?.type === "echo-request" && o.dst === w.dst && o.data.id === w.id && o.data.seq === w.seq) break;
         i--;
       }
       if (i < 0) return false;
@@ -1643,7 +1650,7 @@ export const net = (() => {
     ping(dst: string, opts: { id?: number; seq?: number; ttl?: number; size?: number; df?: boolean } = {}, cb?: (r: { rtt: number; from: string; type: string }) => void) {
       const sentAt = this.sim.now;
       const id = opts.id ?? 1, seq = opts.seq ?? 1;
-      this.pendingPings.push({ id, seq, sentAt, cb });
+      this.pendingPings.push({ dst, id, seq, sentAt, cb });
       this.sendIp({ dst, proto: "icmp", ttl: opts.ttl, df: opts.df, data: { type: "echo-request", id, seq, sentAt }, size: 8 + (opts.size ?? 56) });
     }
     udpBind(port: number, handler: (msg: { src: string; srcPort: number; dstPort: number; data: unknown; size: number }) => void) {
@@ -1974,7 +1981,7 @@ export const net = (() => {
       const seg: TcpSegment = s.flags.includes("A")
         ? { srcPort: s.dstPort, dstPort: s.srcPort, seq: s.ack, ack: 0, flags: "R", win: 0, len: 0 }
         : { srcPort: s.dstPort, dstPort: s.srcPort, seq: 0, ack: s.seq + s.len + (s.flags.includes("S") ? 1 : 0) + (s.flags.includes("F") ? 1 : 0), flags: "RA", win: 0, len: 0 };
-      this.host.sendIp({ dst: pkt.src, proto: "tcp", data: seg, size: 20 });
+      this.host.sendIp({ src: pkt.dst, dst: pkt.src, proto: "tcp", data: seg, size: 20 });
     }
   }
 
@@ -2341,7 +2348,16 @@ export const net = (() => {
       if (ack > this.sndUna) {
         const acked = ack - this.sndUna;
         this.sndUna = ack;
-        if (this.sndNxt < this.sndUna) this.sndNxt = this.sndUna;
+        if (this.sndNxt < this.sndUna) {
+          // RTO'dan keyin (go-back-N) qayta navbatga qo'yilgan, lekin endi tasdiqlangan baytlar qayta yuborilmaydi.
+          let skip = this.sndUna - this.sndNxt;
+          if (this.finQueued && !this.finSent && this.finSeq >= this.sndNxt && this.finSeq < ack) {
+            skip -= 1; // eski FIN ham tasdiqlangan: uni qayta yuborish shart emas
+            this.finSent = true;
+          }
+          this.sendBuf = Math.max(0, this.sendBuf - skip);
+          this.sndNxt = this.sndUna;
+        }
         this.sndWnd = win;
         this.stats.bytesAcked += acked;
         this.backoff = 0;
