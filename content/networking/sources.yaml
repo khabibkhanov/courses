@@ -1,0 +1,1120 @@
+# Kompyuter tarmoqlari kursida ishlatiladigan manbalar ro'yxati.
+# Darslar `sources` maydonida shu kalitlarga (id) murojaat qiladi. Bo'lim aniqligi dars faylida `note` orqali beriladi.
+
+# --- RFC'lar (IETF) ---
+rfc768:
+  title: "RFC 768: User Datagram Protocol"
+  author: J. Postel
+  year: 1980
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc768
+rfc791:
+  title: "RFC 791: Internet Protocol"
+  author: J. Postel
+  year: 1981
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc791
+rfc792:
+  title: "RFC 792: Internet Control Message Protocol"
+  author: J. Postel
+  year: 1981
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc792
+rfc813:
+  title: "RFC 813: Window and Acknowledgement Strategy in TCP"
+  author: D. Clark
+  year: 1982
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc813
+rfc826:
+  title: "RFC 826: An Ethernet Address Resolution Protocol"
+  author: D. Plummer
+  year: 1982
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc826
+rfc894:
+  title: "RFC 894: A Standard for the Transmission of IP Datagrams over Ethernet Networks"
+  author: C. Hornig
+  year: 1984
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc894
+rfc896:
+  title: "RFC 896: Congestion Control in IP/TCP Internetworks"
+  author: J. Nagle
+  year: 1984
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc896
+rfc950:
+  title: "RFC 950: Internet Standard Subnetting Procedure"
+  author: J. Mogul, J. Postel
+  year: 1985
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc950
+rfc1034:
+  title: "RFC 1034: Domain Names - Concepts and Facilities"
+  author: P. Mockapetris
+  year: 1987
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc1034
+rfc1035:
+  title: "RFC 1035: Domain Names - Implementation and Specification"
+  author: P. Mockapetris
+  year: 1987
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc1035
+rfc1058:
+  title: "RFC 1058: Routing Information Protocol"
+  author: C. Hedrick
+  year: 1988
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc1058
+rfc1071:
+  title: "RFC 1071: Computing the Internet Checksum"
+  author: R. Braden, D. Borman, C. Partridge
+  year: 1988
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc1071
+rfc1122:
+  title: "RFC 1122: Requirements for Internet Hosts - Communication Layers"
+  author: R. Braden (ed.)
+  year: 1989
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc1122
+rfc1191:
+  title: "RFC 1191: Path MTU Discovery"
+  author: J. Mogul, S. Deering
+  year: 1990
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc1191
+rfc1337:
+  title: "RFC 1337: TIME-WAIT Assassination Hazards in TCP"
+  author: R. Braden
+  year: 1992
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc1337
+rfc1812:
+  title: "RFC 1812: Requirements for IP Version 4 Routers"
+  author: F. Baker (ed.)
+  year: 1995
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc1812
+rfc1918:
+  title: "RFC 1918: Address Allocation for Private Internets"
+  author: Y. Rekhter, B. Moskowitz, D. Karrenberg, G. J. de Groot, E. Lear
+  year: 1996
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc1918
+rfc1930:
+  title: "RFC 1930: Guidelines for creation, selection, and registration of an Autonomous System (AS)"
+  author: J. Hawkinson, T. Bates
+  year: 1996
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc1930
+rfc2018:
+  title: "RFC 2018: TCP Selective Acknowledgment Options"
+  author: M. Mathis, J. Mahdavi, S. Floyd, A. Romanow
+  year: 1996
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc2018
+rfc2026:
+  title: "RFC 2026: The Internet Standards Process - Revision 3"
+  author: S. Bradner
+  year: 1996
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc2026
+rfc2119:
+  title: "RFC 2119: Key words for use in RFCs to Indicate Requirement Levels"
+  author: S. Bradner
+  year: 1997
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc2119
+rfc2131:
+  title: "RFC 2131: Dynamic Host Configuration Protocol"
+  author: R. Droms
+  year: 1997
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc2131
+rfc2132:
+  title: "RFC 2132: DHCP Options and BOOTP Vendor Extensions"
+  author: S. Alexander, R. Droms
+  year: 1997
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc2132
+rfc2308:
+  title: "RFC 2308: Negative Caching of DNS Queries (DNS NCACHE)"
+  author: M. Andrews
+  year: 1998
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc2308
+rfc2328:
+  title: "RFC 2328: OSPF Version 2"
+  author: J. Moy
+  year: 1998
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc2328
+rfc2453:
+  title: "RFC 2453: RIP Version 2"
+  author: G. Malkin
+  year: 1998
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc2453
+rfc2782:
+  title: "RFC 2782: A DNS RR for specifying the location of services (DNS SRV)"
+  author: A. Gulbrandsen, P. Vixie, L. Esibov
+  year: 2000
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc2782
+rfc2923:
+  title: "RFC 2923: TCP Problems with Path MTU Discovery"
+  author: K. Lahey
+  year: 2000
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc2923
+rfc2992:
+  title: "RFC 2992: Analysis of an Equal-Cost Multi-Path Algorithm"
+  author: C. Hopps
+  year: 2000
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc2992
+rfc3022:
+  title: "RFC 3022: Traditional IP Network Address Translator (Traditional NAT)"
+  author: P. Srisuresh, K. Egevang
+  year: 2001
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc3022
+rfc3168:
+  title: "RFC 3168: The Addition of Explicit Congestion Notification (ECN) to IP"
+  author: K. Ramakrishnan, S. Floyd, D. Black
+  year: 2001
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc3168
+rfc3596:
+  title: "RFC 3596: DNS Extensions to Support IP Version 6"
+  author: S. Thomson, C. Huitema, V. Ksinant, M. Souissi
+  year: 2003
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc3596
+rfc3927:
+  title: "RFC 3927: Dynamic Configuration of IPv4 Link-Local Addresses"
+  author: S. Cheshire, B. Aboba, E. Guttman
+  year: 2005
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc3927
+rfc4033:
+  title: "RFC 4033: DNS Security Introduction and Requirements"
+  author: R. Arends, R. Austein, M. Larson, D. Massey, S. Rose
+  year: 2005
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4033
+rfc4034:
+  title: "RFC 4034: Resource Records for the DNS Security Extensions"
+  author: R. Arends, R. Austein, M. Larson, D. Massey, S. Rose
+  year: 2005
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4034
+rfc4035:
+  title: "RFC 4035: Protocol Modifications for the DNS Security Extensions"
+  author: R. Arends, R. Austein, M. Larson, D. Massey, S. Rose
+  year: 2005
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4035
+rfc4271:
+  title: "RFC 4271: A Border Gateway Protocol 4 (BGP-4)"
+  author: Y. Rekhter, T. Li, S. Hares (eds.)
+  year: 2006
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4271
+rfc4291:
+  title: "RFC 4291: IP Version 6 Addressing Architecture"
+  author: R. Hinden, S. Deering
+  year: 2006
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4291
+rfc4301:
+  title: "RFC 4301: Security Architecture for the Internet Protocol"
+  author: S. Kent, K. Seo
+  year: 2005
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4301
+rfc4443:
+  title: "RFC 4443: Internet Control Message Protocol (ICMPv6) for the Internet Protocol Version 6 (IPv6) Specification"
+  author: A. Conta, S. Deering, M. Gupta (ed.)
+  year: 2006
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4443
+rfc4632:
+  title: "RFC 4632: Classless Inter-domain Routing (CIDR)"
+  author: V. Fuller, T. Li
+  year: 2006
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4632
+rfc4786:
+  title: "RFC 4786: Operation of Anycast Services"
+  author: J. Abley, K. Lindqvist
+  year: 2006
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4786
+rfc4787:
+  title: "RFC 4787: Network Address Translation (NAT) Behavioral Requirements for Unicast UDP"
+  author: F. Audet (ed.), C. Jennings
+  year: 2007
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4787
+rfc4861:
+  title: "RFC 4861: Neighbor Discovery for IP version 6 (IPv6)"
+  author: T. Narten, E. Nordmark, W. Simpson, H. Soliman
+  year: 2007
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4861
+rfc4862:
+  title: "RFC 4862: IPv6 Stateless Address Autoconfiguration"
+  author: S. Thomson, T. Narten, T. Jinmei
+  year: 2007
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4862
+rfc4987:
+  title: "RFC 4987: TCP SYN Flooding Attacks and Common Mitigations"
+  author: W. Eddy
+  year: 2007
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4987
+rfc5116:
+  title: "RFC 5116: An Interface and Algorithms for Authenticated Encryption"
+  author: D. McGrew
+  year: 2008
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5116
+rfc5227:
+  title: "RFC 5227: IPv4 Address Conflict Detection"
+  author: S. Cheshire
+  year: 2008
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5227
+rfc5280:
+  title: "RFC 5280: Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile"
+  author: D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk
+  year: 2008
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5280
+rfc5358:
+  title: "RFC 5358: Preventing Use of Recursive Nameservers in Reflector Attacks"
+  author: J. Damas, F. Neves
+  year: 2008
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5358
+rfc5382:
+  title: "RFC 5382: NAT Behavioral Requirements for TCP"
+  author: S. Guha (ed.), K. Biswas, B. Ford, S. Sivakumar, P. Srisuresh
+  year: 2008
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5382
+rfc5452:
+  title: "RFC 5452: Measures for Making DNS More Resilient against Forged Answers"
+  author: A. Hubert, R. van Mook
+  year: 2009
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5452
+rfc5681:
+  title: "RFC 5681: TCP Congestion Control"
+  author: M. Allman, V. Paxson, E. Blanton
+  year: 2009
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5681
+rfc5861:
+  title: "RFC 5861: HTTP Cache-Control Extensions for Stale Content"
+  author: M. Nottingham
+  year: 2010
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5861
+rfc5869:
+  title: "RFC 5869: HMAC-based Extract-and-Expand Key Derivation Function (HKDF)"
+  author: H. Krawczyk, P. Eronen
+  year: 2010
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5869
+rfc5952:
+  title: "RFC 5952: A Recommendation for IPv6 Address Text Representation"
+  author: S. Kawamura, M. Kawashima
+  year: 2010
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5952
+rfc6056:
+  title: "RFC 6056: Recommendations for Transport-Protocol Port Randomization"
+  author: M. Larsen, F. Gont
+  year: 2011
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6056
+rfc6066:
+  title: "RFC 6066: Transport Layer Security (TLS) Extensions: Extension Definitions"
+  author: D. Eastlake 3rd
+  year: 2011
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6066
+rfc6298:
+  title: "RFC 6298: Computing TCP's Retransmission Timer"
+  author: V. Paxson, M. Allman, J. Chu, M. Sargent
+  year: 2011
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6298
+rfc6335:
+  title: "RFC 6335: IANA Procedures for the Management of the Service Name and Transport Protocol Port Number Registry"
+  author: M. Cotton, L. Eggert, J. Touch, M. Westerlund, S. Cheshire
+  year: 2011
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6335
+rfc6455:
+  title: "RFC 6455: The WebSocket Protocol"
+  author: I. Fette, A. Melnikov
+  year: 2011
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6455
+rfc6480:
+  title: "RFC 6480: An Infrastructure to Support Secure Internet Routing"
+  author: M. Lepinski, S. Kent
+  year: 2012
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6480
+rfc6528:
+  title: "RFC 6528: Defending against Sequence Number Attacks"
+  author: F. Gont, S. Bellovin
+  year: 2012
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6528
+rfc6582:
+  title: "RFC 6582: The NewReno Modification to TCP's Fast Recovery Algorithm"
+  author: T. Henderson, S. Floyd, A. Gurtov, Y. Nishida
+  year: 2012
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6582
+rfc6598:
+  title: "RFC 6598: IANA-Reserved IPv4 Prefix for Shared Address Space"
+  author: J. Weil, V. Kuarsingh, C. Donley, C. Liljenstolpe, M. Azinger
+  year: 2012
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6598
+rfc6675:
+  title: "RFC 6675: A Conservative Loss Recovery Algorithm Based on Selective Acknowledgment (SACK) for TCP"
+  author: E. Blanton, M. Allman, L. Wang, I. Jarvinen, M. Kojo, Y. Nishida
+  year: 2012
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6675
+rfc6793:
+  title: "RFC 6793: BGP Support for Four-Octet Autonomous System (AS) Number Space"
+  author: Q. Vohra, E. Chen
+  year: 2012
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6793
+rfc6811:
+  title: "RFC 6811: BGP Prefix Origin Validation"
+  author: P. Mohapatra, J. Scudder, D. Ward, R. Bush, R. Austein
+  year: 2013
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6811
+rfc6890:
+  title: "RFC 6890: Special-Purpose IP Address Registries"
+  author: M. Cotton, L. Vegoda, R. Bonica (ed.), B. Haberman
+  year: 2013
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6890
+rfc6891:
+  title: "RFC 6891: Extension Mechanisms for DNS (EDNS(0))"
+  author: J. Damas, M. Graff, P. Vixie
+  year: 2013
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6891
+rfc7239:
+  title: "RFC 7239: Forwarded HTTP Extension"
+  author: A. Petersson, M. Nilsson
+  year: 2014
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7239
+rfc7301:
+  title: "RFC 7301: Transport Layer Security (TLS) Application-Layer Protocol Negotiation Extension"
+  author: S. Friedl, A. Popov, A. Langley, E. Stephan
+  year: 2014
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7301
+rfc7323:
+  title: "RFC 7323: TCP Extensions for High Performance"
+  author: D. Borman, B. Braden, V. Jacobson, R. Scheffenegger (ed.)
+  year: 2014
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7323
+rfc7348:
+  title: "RFC 7348: Virtual eXtensible Local Area Network (VXLAN)"
+  author: M. Mahalingam va boshqalar
+  year: 2014
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7348
+rfc7541:
+  title: "RFC 7541: HPACK: Header Compression for HTTP/2"
+  author: R. Peon, H. Ruellan
+  year: 2015
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7541
+rfc7748:
+  title: "RFC 7748: Elliptic Curves for Security"
+  author: A. Langley, M. Hamburg, S. Turner
+  year: 2016
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7748
+rfc7838:
+  title: "RFC 7838: HTTP Alternative Services"
+  author: M. Nottingham, P. McManus, J. Reschke
+  year: 2016
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7838
+rfc7858:
+  title: "RFC 7858: Specification for DNS over Transport Layer Security (TLS)"
+  author: Z. Hu, L. Zhu, J. Heidemann, A. Mankin, D. Wessels, P. Hoffman
+  year: 2016
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7858
+rfc8085:
+  title: "RFC 8085: UDP Usage Guidelines"
+  author: L. Eggert, G. Fairhurst, G. Shepherd
+  year: 2017
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8085
+rfc8174:
+  title: "RFC 8174: Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"
+  author: B. Leiba
+  year: 2017
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8174
+rfc8200:
+  title: "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification"
+  author: S. Deering, R. Hinden
+  year: 2017
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8200
+rfc8289:
+  title: "RFC 8289: Controlled Delay Active Queue Management"
+  author: K. Nichols, V. Jacobson, A. McGregor (ed.), J. Iyengar (ed.)
+  year: 2018
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8289
+rfc8290:
+  title: "RFC 8290: The Flow Queue CoDel Packet Scheduler and Active Queue Management Algorithm"
+  author: T. Hoeiland-Joergensen, P. McKenney, D. Taht, J. Gettys, E. Dumazet
+  year: 2018
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8290
+rfc8305:
+  title: "RFC 8305: Happy Eyeballs Version 2: Better Connectivity Using Concurrency"
+  author: D. Schinazi, T. Pauly
+  year: 2017
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8305
+rfc8415:
+  title: "RFC 8415: Dynamic Host Configuration Protocol for IPv6 (DHCPv6)"
+  author: T. Mrugalski va boshqalar
+  year: 2018
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8415
+rfc8441:
+  title: "RFC 8441: Bootstrapping WebSockets with HTTP/2"
+  author: P. McManus
+  year: 2018
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8441
+rfc8445:
+  title: "RFC 8445: Interactive Connectivity Establishment (ICE)"
+  author: A. Keranen, C. Holmberg, J. Rosenberg
+  year: 2018
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8445
+rfc8446:
+  title: "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3"
+  author: E. Rescorla
+  year: 2018
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8446
+rfc8470:
+  title: "RFC 8470: Using Early Data in HTTP"
+  author: M. Thomson, M. Nottingham, W. Tarreau
+  year: 2018
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8470
+rfc8484:
+  title: "RFC 8484: DNS Queries over HTTPS (DoH)"
+  author: P. Hoffman, P. McManus
+  year: 2018
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8484
+rfc8489:
+  title: "RFC 8489: Session Traversal Utilities for NAT (STUN)"
+  author: M. Petit-Huguenin, G. Salgueiro, J. Rosenberg, D. Wing, R. Mahy, P. Matthews
+  year: 2020
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8489
+rfc8555:
+  title: "RFC 8555: Automatic Certificate Management Environment (ACME)"
+  author: R. Barnes, J. Hoffman-Andrews, D. McCarney, J. Kasten
+  year: 2019
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8555
+rfc8656:
+  title: "RFC 8656: Traversal Using Relays around NAT (TURN)"
+  author: T. Reddy (ed.), A. Johnston (ed.), P. Matthews, J. Rosenberg
+  year: 2020
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8656
+rfc8659:
+  title: "RFC 8659: DNS Certification Authority Authorization (CAA) Resource Record"
+  author: P. Hallam-Baker, R. Stradling, J. Hoffman-Andrews
+  year: 2019
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8659
+rfc8701:
+  title: "RFC 8701: Applying Generate Random Extensions And Sustain Extensibility (GREASE) to TLS Extensibility"
+  author: D. Benjamin
+  year: 2020
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8701
+rfc8767:
+  title: "RFC 8767: Serving Stale Data to Improve DNS Resiliency"
+  author: D. Lawrence, W. Kumari, P. Sood
+  year: 2020
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8767
+rfc8899:
+  title: "RFC 8899: Packetization Layer Path MTU Discovery for Datagram Transports"
+  author: G. Fairhurst, T. Jones, M. Tuexen, I. Ruengeler, T. Voelker
+  year: 2020
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8899
+rfc9000:
+  title: "RFC 9000: QUIC: A UDP-Based Multiplexed and Secure Transport"
+  author: J. Iyengar (ed.), M. Thomson (ed.)
+  year: 2021
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9000
+rfc9001:
+  title: "RFC 9001: Using TLS to Secure QUIC"
+  author: M. Thomson (ed.), S. Turner (ed.)
+  year: 2021
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9001
+rfc9002:
+  title: "RFC 9002: QUIC Loss Detection and Congestion Control"
+  author: J. Iyengar (ed.), I. Swett (ed.)
+  year: 2021
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9002
+rfc9110:
+  title: "RFC 9110: HTTP Semantics"
+  author: R. Fielding (ed.), M. Nottingham (ed.), J. Reschke (ed.)
+  year: 2022
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9110
+rfc9111:
+  title: "RFC 9111: HTTP Caching"
+  author: R. Fielding (ed.), M. Nottingham (ed.), J. Reschke (ed.)
+  year: 2022
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9111
+rfc9112:
+  title: "RFC 9112: HTTP/1.1"
+  author: R. Fielding (ed.), M. Nottingham (ed.), J. Reschke (ed.)
+  year: 2022
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9112
+rfc9113:
+  title: "RFC 9113: HTTP/2"
+  author: M. Thomson (ed.), C. Benfield (ed.)
+  year: 2022
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9113
+rfc9114:
+  title: "RFC 9114: HTTP/3"
+  author: M. Bishop (ed.)
+  year: 2022
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9114
+rfc9156:
+  title: "RFC 9156: DNS Query Name Minimisation to Improve Privacy"
+  author: S. Bortzmeyer, R. Dolmans, P. Hoffman
+  year: 2021
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9156
+rfc9204:
+  title: "RFC 9204: QPACK: Field Compression for HTTP/3"
+  author: C. Krasic, M. Bishop, A. Frindell (ed.)
+  year: 2022
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9204
+rfc9213:
+  title: "RFC 9213: Targeted HTTP Cache Control"
+  author: S. Ludin, M. Nottingham, Y. Wu
+  year: 2022
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9213
+rfc9293:
+  title: "RFC 9293: Transmission Control Protocol (TCP)"
+  author: W. Eddy (ed.)
+  year: 2022
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9293
+rfc9438:
+  title: "RFC 9438: CUBIC for Fast and Long-Distance Networks"
+  author: L. Xu, S. Ha, I. Rhee, V. Goel, L. Eggert (ed.)
+  year: 2023
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9438
+rfc9460:
+  title: "RFC 9460: Service Binding and Parameter Specification via the DNS (SVCB and HTTPS Resource Records)"
+  author: B. Schwartz, M. Bishop, E. Nygren
+  year: 2023
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9460
+rfc9499:
+  title: "RFC 9499: DNS Terminology"
+  author: P. Hoffman, K. Fujiwara
+  year: 2024
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9499
+rfc9525:
+  title: "RFC 9525: Service Identity in TLS"
+  author: P. Saint-Andre, R. Salz
+  year: 2023
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9525
+ech-draft:
+  title: TLS Encrypted Client Hello (draft-ietf-tls-esni)
+  author: E. Rescorla, K. Oku, N. Sullivan, C. A. Wood
+  year: 2025
+  kind: spec
+  url: https://datatracker.ietf.org/doc/draft-ietf-tls-esni/
+bbr-draft:
+  title: BBR Congestion Control (draft-ietf-ccwg-bbr)
+  author: N. Cardwell, I. Swett, J. Beshay
+  year: 2025
+  kind: spec
+  url: https://datatracker.ietf.org/doc/draft-ietf-ccwg-bbr/
+
+# --- IEEE standartlari ---
+ieee-8023:
+  title: "IEEE 802.3: Standard for Ethernet"
+  author: IEEE
+  year: 2022
+  kind: spec
+  url: https://standards.ieee.org/ieee/802.3/10422/
+ieee-8021q:
+  title: "IEEE 802.1Q: Bridges and Bridged Networks"
+  author: IEEE
+  year: 2022
+  kind: spec
+  url: https://standards.ieee.org/ieee/802.1Q/10323/
+ieee-80211:
+  title: "IEEE 802.11: Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications"
+  author: IEEE
+  year: 2020
+  kind: spec
+  url: https://standards.ieee.org/ieee/802.11/7028/
+
+# --- Kitoblar ---
+kurose:
+  title: "Computer Networking: A Top-Down Approach, 8th edition"
+  author: James F. Kurose, Keith W. Ross
+  year: 2021
+  kind: book
+  url: https://gaia.cs.umass.edu/kurose_ross/index.php
+stevens:
+  title: "TCP/IP Illustrated, Volume 1: The Protocols, 2nd edition"
+  author: Kevin R. Fall, W. Richard Stevens
+  year: 2011
+  kind: book
+  url: https://www.informit.com/store/tcp-ip-illustrated-volume-1-the-protocols-9780321336316
+unp:
+  title: "UNIX Network Programming, Volume 1: The Sockets Networking API, 3rd edition"
+  author: W. Richard Stevens, Bill Fenner, Andrew M. Rudoff
+  year: 2003
+  kind: book
+  url: https://www.informit.com/store/unix-network-programming-volume-1-the-sockets-networking-9780131411555
+
+# --- Maqolalar ---
+jacobson88:
+  title: Congestion Avoidance and Control
+  author: Van Jacobson
+  year: 1988
+  kind: paper
+  url: https://dl.acm.org/doi/10.1145/52324.52356
+chiu-jain:
+  title: Analysis of the Increase and Decrease Algorithms for Congestion Avoidance in Computer Networks
+  author: Dah-Ming Chiu, Raj Jain
+  year: 1989
+  kind: paper
+  url: https://doi.org/10.1016/0169-7552(89)90019-6
+karn-partridge:
+  title: Improving Round-Trip Time Estimates in Reliable Transport Protocols
+  author: Phil Karn, Craig Partridge
+  year: 1987
+  kind: paper
+  url: https://dl.acm.org/doi/10.1145/55482.55484
+mathis97:
+  title: The Macroscopic Behavior of the TCP Congestion Avoidance Algorithm
+  author: Matthew Mathis, Jeffrey Semke, Jamshid Mahdavi, Teunis Ott
+  year: 1997
+  kind: paper
+  url: https://dl.acm.org/doi/10.1145/263932.264023
+appenzeller-buffers:
+  title: Sizing Router Buffers
+  author: Guido Appenzeller, Isaac Keslassy, Nick McKeown
+  year: 2004
+  kind: paper
+  url: https://dl.acm.org/doi/10.1145/1030194.1015499
+ha-cubic:
+  title: "CUBIC: A New TCP-Friendly High-Speed TCP Variant"
+  author: Sangtae Ha, Injong Rhee, Lisong Xu
+  year: 2008
+  kind: paper
+  url: https://dl.acm.org/doi/10.1145/1400097.1400105
+bbr-acm:
+  title: "BBR: Congestion-Based Congestion Control"
+  author: Neal Cardwell, Yuchung Cheng, C. Stephen Gunn, Soheil Hassas Yeganeh, Van Jacobson
+  year: 2016
+  kind: article
+  url: https://queue.acm.org/detail.cfm?id=3022184
+bufferbloat-acm:
+  title: "Bufferbloat: Dark Buffers in the Internet"
+  author: Jim Gettys, Kathleen Nichols
+  year: 2011
+  kind: article
+  url: https://queue.acm.org/detail.cfm?id=2071893
+dijkstra1959:
+  title: A note on two problems in connexion with graphs
+  author: Edsger W. Dijkstra
+  year: 1959
+  kind: paper
+  url: https://doi.org/10.1007/BF01386390
+perlman-stp:
+  title: An Algorithm for Distributed Computation of a Spanning Tree in an Extended LAN
+  author: Radia Perlman
+  year: 1985
+  kind: paper
+  url: https://dl.acm.org/doi/10.1145/318951.319004
+maglev:
+  title: "Maglev: A Fast and Reliable Software Network Load Balancer"
+  author: Daniel E. Eisenbud va boshqalar
+  year: 2016
+  kind: paper
+  url: https://www.usenix.org/conference/nsdi16/technical-sessions/presentation/eisenbud
+karger97:
+  title: Consistent Hashing and Random Trees
+  author: David Karger va boshqalar
+  year: 1997
+  kind: paper
+  url: https://dl.acm.org/doi/10.1145/258533.258660
+wireguard-paper:
+  title: "WireGuard: Next Generation Kernel Network Tunnel"
+  author: Jason A. Donenfeld
+  year: 2017
+  kind: paper
+  url: https://www.wireguard.com/papers/wireguard.pdf
+tls13-illustrated:
+  title: The Illustrated TLS 1.3 Connection
+  author: Michael Driscoll
+  year: 2024
+  kind: web
+  url: https://tls13.xargs.org/
+portswigger-smuggling:
+  title: HTTP request smuggling
+  author: PortSwigger Web Security Academy
+  year: 2025
+  kind: web
+  url: https://portswigger.net/web-security/request-smuggling
+cloudflare-rapid-reset:
+  title: "HTTP/2 Rapid Reset: deconstructing the record-breaking attack"
+  author: Lucas Pardue, Julien Desgats (Cloudflare)
+  year: 2023
+  kind: article
+  url: https://blog.cloudflare.com/technical-breakdown-http2-rapid-reset-ddos-attack/
+
+# --- Linux va asboblar hujjatlari ---
+ip-sysctl:
+  title: "Linux kernel documentation: IP Sysctl"
+  author: The Linux kernel development community
+  year: 2025
+  kind: docs
+  url: https://docs.kernel.org/networking/ip-sysctl.html
+linux-bridge:
+  title: "Linux kernel documentation: Ethernet Bridging"
+  author: The Linux kernel development community
+  year: 2025
+  kind: docs
+  url: https://docs.kernel.org/networking/bridge.html
+man-ip:
+  title: "Linux man-pages: ip(8) - show / manipulate routing, network devices, interfaces and tunnels"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/ip.8.html
+man-ip-link:
+  title: "Linux man-pages: ip-link(8)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/ip-link.8.html
+man-ip-route:
+  title: "Linux man-pages: ip-route(8)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/ip-route.8.html
+man-ip-rule:
+  title: "Linux man-pages: ip-rule(8)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/ip-rule.8.html
+man-ss:
+  title: "Linux man-pages: ss(8)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/ss.8.html
+man-ping:
+  title: "Linux man-pages: ping(8)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/ping.8.html
+man-traceroute:
+  title: "Linux man-pages: traceroute(8)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/traceroute.8.html
+man-arp7:
+  title: "Linux man-pages: arp(7)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/arp.7.html
+man-veth:
+  title: "Linux man-pages: veth(4)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man4/veth.4.html
+man-netns7:
+  title: "Linux man-pages: network_namespaces(7)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/network_namespaces.7.html
+man-socket7:
+  title: "Linux man-pages: socket(7)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/socket.7.html
+man-tcp7:
+  title: "Linux man-pages: tcp(7)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/tcp.7.html
+man-udp7:
+  title: "Linux man-pages: udp(7)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/udp.7.html
+man-listen2:
+  title: "Linux man-pages: listen(2)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/listen.2.html
+man-epoll7:
+  title: "Linux man-pages: epoll(7)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/epoll.7.html
+man-select2:
+  title: "Linux man-pages: select(2)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/select.2.html
+man-errno:
+  title: "Linux man-pages: errno(3)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man3/errno.3.html
+man-resolvconf:
+  title: "Linux man-pages: resolv.conf(5)"
+  author: Michael Kerrisk va boshqalar (man-pages project)
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/resolv.conf.5.html
+man-nft:
+  title: nft(8) manual page
+  author: The netfilter project
+  year: 2025
+  kind: docs
+  url: https://www.netfilter.org/projects/nftables/manpage.html
+nftables-wiki:
+  title: nftables wiki
+  author: The netfilter project
+  year: 2025
+  kind: docs
+  url: https://wiki.nftables.org/wiki-nftables/index.php/Main_Page
+tcpdump-man:
+  title: tcpdump(1) manual page
+  author: The Tcpdump Group
+  year: 2025
+  kind: docs
+  url: https://www.tcpdump.org/manpages/tcpdump.1.html
+pcap-filter:
+  title: "pcap-filter(7): packet filter syntax"
+  author: The Tcpdump Group
+  year: 2025
+  kind: docs
+  url: https://www.tcpdump.org/manpages/pcap-filter.7.html
+pcap-format:
+  title: "pcap-savefile(5): libpcap savefile format"
+  author: The Tcpdump Group
+  year: 2025
+  kind: docs
+  url: https://www.tcpdump.org/manpages/pcap-savefile.5.html
+wireshark-guide:
+  title: Wireshark User's Guide
+  author: The Wireshark Foundation
+  year: 2025
+  kind: docs
+  url: https://www.wireshark.org/docs/wsug_html_chunked/
+dig-man:
+  title: "BIND 9 Manual Pages: dig"
+  author: Internet Systems Consortium
+  year: 2025
+  kind: docs
+  url: https://bind9.readthedocs.io/en/latest/manpages.html
+curl-man:
+  title: curl man page
+  author: Daniel Stenberg va curl hissa qo'shuvchilari
+  year: 2025
+  kind: docs
+  url: https://curl.se/docs/manpage.html
+openssl-sclient:
+  title: openssl-s_client manual page
+  author: The OpenSSL Project
+  year: 2025
+  kind: docs
+  url: https://docs.openssl.org/master/man1/openssl-s_client/
+
+# --- Node.js va runtime ---
+node-net:
+  title: "Node.js Documentation: net"
+  author: OpenJS Foundation
+  year: 2025
+  kind: docs
+  url: https://nodejs.org/api/net.html
+node-http:
+  title: "Node.js Documentation: HTTP"
+  author: OpenJS Foundation
+  year: 2025
+  kind: docs
+  url: https://nodejs.org/api/http.html
+node-dns:
+  title: "Node.js Documentation: DNS"
+  author: OpenJS Foundation
+  year: 2025
+  kind: docs
+  url: https://nodejs.org/api/dns.html
+node-errors:
+  title: "Node.js Documentation: Errors"
+  author: OpenJS Foundation
+  year: 2025
+  kind: docs
+  url: https://nodejs.org/api/errors.html
+libuv-design:
+  title: "libuv documentation: Design overview"
+  author: libuv project
+  year: 2025
+  kind: docs
+  url: https://docs.libuv.org/en/v1.x/design.html
+
+# --- Infratuzilma ---
+k8s-dns:
+  title: "Kubernetes Documentation: DNS for Services and Pods"
+  author: The Kubernetes Authors
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/
+k8s-service:
+  title: "Kubernetes Documentation: Service"
+  author: The Kubernetes Authors
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/services-networking/service/
+k8s-network-model:
+  title: "Kubernetes Documentation: Services, Load Balancing, and Networking"
+  author: The Kubernetes Authors
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/services-networking/
+cni-spec:
+  title: Container Network Interface (CNI) Specification
+  author: CNI project
+  year: 2025
+  kind: spec
+  url: https://github.com/containernetworking/cni/blob/main/SPEC.md
+docker-net:
+  title: "Docker Docs: Networking overview"
+  author: Docker Inc.
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/engine/network/
+grpc-http2:
+  title: gRPC over HTTP2
+  author: gRPC Authors
+  year: 2025
+  kind: spec
+  url: https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md
+grpc-status:
+  title: "gRPC: Status Codes and their use in gRPC"
+  author: gRPC Authors
+  year: 2025
+  kind: docs
+  url: https://grpc.io/docs/guides/status-codes/
+whatwg-sse:
+  title: "HTML Living Standard: Server-sent events"
+  author: WHATWG
+  year: 2025
+  kind: spec
+  url: https://html.spec.whatwg.org/multipage/server-sent-events.html
+proxy-protocol:
+  title: The PROXY protocol, versions 1 and 2
+  author: Willy Tarreau (HAProxy Technologies)
+  year: 2020
+  kind: spec
+  url: https://www.haproxy.org/download/1.8/doc/proxy-protocol.txt
+nginx-proxy:
+  title: "nginx documentation: Module ngx_http_proxy_module"
+  author: nginx
+  year: 2025
+  kind: docs
+  url: https://nginx.org/en/docs/http/ngx_http_proxy_module.html
+haproxy-conf:
+  title: HAProxy Configuration Manual
+  author: HAProxy Technologies
+  year: 2025
+  kind: docs
+  url: https://docs.haproxy.org/3.0/configuration.html
+cabf-br:
+  title: CA/Browser Forum Baseline Requirements for TLS Server Certificates
+  author: CA/Browser Forum
+  year: 2025
+  kind: spec
+  url: https://cabforum.org/working-groups/server/baseline-requirements/documents/
+iana-root:
+  title: "IANA: Root Zone Database"
+  author: IANA
+  year: 2025
+  kind: web
+  url: https://www.iana.org/domains/root/db

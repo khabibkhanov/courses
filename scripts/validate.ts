@@ -55,9 +55,10 @@ const RULES: Record<Course["format"], (l: Lesson, raw: string, course: Course) =
     for (const s of ["Muammo", "Asosiy g'oya", "Chuqurroq", "Misol", "Qachon qo'llamaslik kerak", "Xulosa"])
       if (!hs.some((h) => h.startsWith(s))) e.push(`"## ${s}" bo'limi yo'q`);
     if (words(l.body) < 1100) e.push(`qisqa: ${words(l.body)} so'z`);
-    // pg/sql bloklari faqat PostgreSQL kursida asosiy kod hisoblanadi.
-    const code = course.slug === "postgres" ? /```(ts|tsx|js|typescript|go|rust|pg|sql)[ \t\n]/ : /```(ts|tsx|js|typescript|go|rust)[ \t\n]/;
-    if (!code.test(l.body)) e.push(course.slug === "postgres" ? "ts/go/rust/pg/sql kod bloki yo'q" : "ts/tsx/go/rust kod bloki yo'q");
+    // pg/sql bloklari PostgreSQL kursida, net (laboratoriya) bloklari tarmoqlar kursida asosiy kod hisoblanadi.
+    const extra = course.slug === "postgres" ? "|pg|sql" : course.slug === "networking" ? "|net" : "";
+    const code = new RegExp("```(ts|tsx|js|typescript|go|rust" + extra + ")[ \\t\\n]");
+    if (!code.test(l.body)) e.push(`ts/tsx/go/rust${extra.replaceAll("|", "/")} kod bloki yo'q`);
     return e;
   },
 };
