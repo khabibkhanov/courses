@@ -9,6 +9,8 @@ description: >-
 audience: "TypeScript yoki JavaScript'da ishlaydigan dasturchilar uchun: kamida bitta real loyiha yozgan bo'lsangiz, darslar eng ko'p foyda beradi. Misollar Node.js (NestJS), React va Next.js'da."
 order: 2
 color: "#0f8a55"
+category: arxitektura
+level: orta
 format: clean-code
 passScore: 1
 modules:

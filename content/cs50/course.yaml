@@ -7,6 +7,8 @@ description: "CS50x ketma-ketligi: C, xotira, algoritmlar, ma'lumotlar tuzilmala
 audience: "Dasturlashni noldan yoki tizimli ravishda boshlamoqchi bo'lganlar uchun. Oldindan tajriba shart emas; kod yozganlar uchun esa kompyuter ichida nima bo'layotganini to'liq ochib beradi."
 order: 1
 color: "#d4283a"
+category: asoslar
+level: boshlangich
 format: lessons-md
 passScore: 0.8
 library:

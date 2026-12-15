@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/page-header";
 import { getCourse } from "@/lib/content";
 import { glossary } from "@/lib/glossary";
 import { GlossaryList, type GlossaryItem } from "./glossary-list";
@@ -17,16 +18,18 @@ export default function GlossaryPage() {
     href: e.href,
     where: e.where,
     color: getCourse(e.course)?.color ?? "currentColor",
+    course: getCourse(e.course)?.title ?? e.course,
   }));
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-12 pb-24">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Atamalar lug&apos;ati</h1>
-      <p className="mt-3 max-w-[62ch] leading-relaxed text-muted">
+    <>
+      <PageHeader title="Atamalar lug'ati">
         Kurslarda uchraydigan {items.length} ta texnik atama: qisqa izoh va atama batafsil tushuntirilgan dars. Darslar
         matnida atama birinchi uchragan joyda nuqtali chiziq bilan belgilanadi.
-      </p>
-      <GlossaryList items={items} />
-    </div>
+      </PageHeader>
+      <div className="mx-auto max-w-3xl px-4 pb-24">
+        <GlossaryList items={items} />
+      </div>
+    </>
   );
 }

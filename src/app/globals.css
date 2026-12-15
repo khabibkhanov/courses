@@ -21,6 +21,11 @@
   --board-rule: #262d37;
   --plex-sans: "IBM Plex Sans", system-ui, sans-serif;
   --plex-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --plex-serif: "IBM Plex Serif", Georgia, serif;
+  /* O'qish sozlamalari (src/lib/reader-prefs.ts): <html data-read-*> bilan almashadi. */
+  --read-font: var(--plex-sans);
+  --read-size: 1.0625rem;
+  --read-width: 70ch;
   /* Kod muharriri (CodeMirror) ranglari */
   --cm-keyword: #7c3aed;
   --cm-string: #0f7b45;
@@ -82,15 +87,83 @@ body {
   outline-offset: 2px;
 }
 
+/* O'qish sozlamalari */
+[data-read-font="serif"] {
+  --read-font: var(--plex-serif);
+}
+[data-read-size="0"] {
+  --read-size: 15px;
+}
+[data-read-size="1"] {
+  --read-size: 16px;
+}
+[data-read-size="3"] {
+  --read-size: 19px;
+}
+[data-read-size="4"] {
+  --read-size: 21px;
+}
+[data-read-width="narrow"] {
+  --read-width: 60ch;
+}
+[data-read-width="wide"] {
+  --read-width: 88ch;
+}
+
+/* Dars sahifasi: chapda modul, o'rtada matn, keng ekranda o'ngda mundarija. Fokus rejimida faqat matn. */
+.lesson-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+.lesson-aside {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .lesson-grid {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  .lesson-aside-left {
+    display: block;
+  }
+}
+@media (min-width: 80rem) {
+  .lesson-grid {
+    grid-template-columns: 240px minmax(0, 1fr) 220px;
+  }
+  .lesson-aside-right {
+    display: block;
+  }
+}
+[data-read-focus] .lesson-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-read-focus] .lesson-aside {
+  display: none;
+}
+[data-read-focus] .lesson-grid > article {
+  justify-self: center;
+  width: min(100%, var(--read-width));
+}
+.lesson-head,
+.lesson-next {
+  max-width: max(70ch, var(--read-width));
+}
+
 /* Dars matni */
 .lesson {
-  font-size: 1.0625rem;
+  font-family: var(--read-font);
+  font-size: var(--read-size);
   line-height: 1.72;
-  max-width: 70ch;
+  max-width: var(--read-width);
   overflow-wrap: anywhere;
 }
+.lesson h2,
+.lesson h3,
+.lesson table {
+  font-family: var(--plex-sans);
+}
 .lesson h2 {
-  font-size: 1.5rem;
+  font-size: 1.5em;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
@@ -98,7 +171,7 @@ body {
   scroll-margin-top: 5rem;
 }
 .lesson h3 {
-  font-size: 1.15rem;
+  font-size: 1.15em;
   font-weight: 600;
   margin: 2rem 0 0.5rem;
   scroll-margin-top: 5rem;
@@ -255,4 +328,138 @@ figure[data-rehype-pretty-code-figure] span {
     animation: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Bosh sahifa: boshlangan kurs bo'lmasa "Siz to'xtagan joy" bloki ko'rinmaydi (continue-learning.tsx). */
+.continue:not(:has(li)) {
+  display: none;
+}
+
+/* Bosh sahifa qahramoni: "rentgen" linzasi (xray-hero.tsx). Ikkala mavzuda ham to'q plyonka.
+   .xr - xuddi shu to'q palitra boshqa bloklar uchun (sahifa sarlavhalari, vitrina, yakuniy chaqiriq). */
+.xray,
+.xr {
+  --xr-bg: #070b18;
+  --xr-src: #2f3c62;
+  --xr-glow: #7cf2ff;
+  --xr-ink: #eef2fb;
+  --xr-muted: #9aa6c4;
+  --lr: 150px;
+  --lx: 70%;
+  --ly: 50%;
+  background: var(--xr-bg);
+  color: var(--xr-ink);
+  /* Ichidagi umumiy komponentlar (text-muted, border-rule ...) to'q fonga moslashadi. */
+  --ink: var(--xr-ink);
+  --muted: var(--xr-muted);
+  --rule: rgb(255 255 255 / 0.12);
+  --paper: var(--xr-bg);
+  --sheet: rgb(255 255 255 / 0.04);
+  --soft: rgb(255 255 255 / 0.06);
+}
+@media (max-width: 40rem) {
+  .xray {
+    --lr: 96px;
+  }
+  .xray::after {
+    background: linear-gradient(0deg, var(--xr-bg) 0%, color-mix(in srgb, var(--xr-bg) 80%, transparent) 70%, transparent 100%) !important;
+  }
+}
+.xray-layer {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 1.25rem 1rem 0;
+  columns: 34rem;
+  column-gap: 3rem;
+  column-fill: auto;
+  font-family: var(--plex-mono);
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  tab-size: 4;
+}
+.xray-source {
+  color: var(--xr-src);
+}
+.xray-bytes {
+  color: var(--xr-glow);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--xr-glow) 55%, transparent);
+  background: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #0b1a33 0%, var(--xr-bg) 100%);
+  -webkit-mask-image: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 96%, transparent 100%);
+  mask-image: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 96%, transparent 100%);
+}
+/* Matn o'qilishi uchun chap tomon va pastki qismi qoraytiriladi. */
+.xray::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--xr-bg) 92%, transparent) 0%, color-mix(in srgb, var(--xr-bg) 70%, transparent) 38%, transparent 60%),
+    linear-gradient(0deg, var(--xr-bg) 0%, transparent 35%);
+}
+.xray-ring {
+  position: absolute;
+  z-index: 2;
+  left: var(--lx);
+  top: var(--ly);
+  width: calc(var(--lr) * 2);
+  height: calc(var(--lr) * 2);
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--xr-glow) 45%, transparent);
+  box-shadow:
+    0 0 50px color-mix(in srgb, var(--xr-glow) 18%, transparent),
+    inset 0 0 40px color-mix(in srgb, var(--xr-glow) 12%, transparent);
+  pointer-events: none;
+}
+
+/* Sahifa ochilganda linza bir marta "ochiladi". */
+@property --lr {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 150px;
+}
+@keyframes xray-open {
+  from {
+    --lr: 0px;
+  }
+}
+.xray {
+  animation: xray-open 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s backwards;
+}
+
+/* To'q bloklarda fon kodi: linzasiz, xira. */
+.xr-code {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 1.25rem 1rem 0;
+  columns: 30rem;
+  column-gap: 3rem;
+  column-fill: auto;
+  font-family: var(--plex-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  tab-size: 4;
+  color: var(--xr-src);
+  opacity: 0.45;
+  -webkit-mask-image: linear-gradient(90deg, transparent 50%, #000 85%);
+  mask-image: linear-gradient(90deg, transparent 50%, #000 85%);
+}
+
+/* Bosh sahifa vitrinasi: atama izohi kabi kichik namunalar. */
+.xr-term {
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--xr-glow);
 }

@@ -11,6 +11,9 @@ import { TaskBlock } from "@/components/task-block";
 import { ReadingProgress } from "@/components/reading-progress";
 import { LessonRating } from "@/components/lesson-rating";
 import { TextFeedback } from "@/components/text-feedback";
+import { LessonToc } from "@/components/lesson-toc";
+import { LessonDock } from "@/components/lesson-dock";
+import { READER_PREFS_SCRIPT } from "@/lib/reader-prefs";
 
 export const dynamicParams = false;
 
@@ -67,81 +70,98 @@ export default async function LessonPage({ params }: PageProps<"/[course]/dars/[
     ...(dbEnabled ? [{ id: "baho", text: "Darsga baho" }] : []),
   ];
 
+  const tocItems = [...toc, ...extraToc];
+  const href = (x: number) => `/${course.slug}/dars/${x}`;
+  const neighbour = (x: number | undefined, label: string) => {
+    if (x === undefined) return null;
+    const l = getLesson(course, x);
+    return l && { n: x, label, title: l.title, minutes: l.minutes, module: all.find((t) => t.n === x)!.module.title };
+  };
+  const neighbours = [neighbour(prev, "Oldingi"), neighbour(next, "Keyingi")];
+
   return (
     <div style={{ "--line": course.color } as React.CSSProperties}>
+      {/* O'qish sozlamalari matn chizilishidan oldin qo'yiladi (src/lib/reader-prefs.ts). */}
+      <script dangerouslySetInnerHTML={{ __html: READER_PREFS_SCRIPT }} />
       <ReadingProgress />
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 lg:grid-cols-[250px_minmax(0,1fr)]">
-        <aside className="hidden lg:block">
-          <div className="sticky top-20 max-h-[calc(100dvh-6rem)] space-y-8 overflow-y-auto pb-6 text-sm">
+      <div className="lesson-grid mx-auto max-w-7xl px-4 pt-10 pb-32">
+        <aside className="lesson-aside lesson-aside-left">
+          <div className="sticky top-20 max-h-[calc(100dvh-6rem)] space-y-8 overflow-y-auto pr-2 pb-6 text-sm">
             <div>
-              <p className="mb-2 font-semibold">
-                {mod.n}. {mod.title}
-              </p>
-              <ol className="space-y-1.5 border-l-2 border-line pl-3">
+              <p className="mb-1 font-mono text-xs uppercase tracking-wider text-muted">{mod.n}-modul</p>
+              <p className="mb-3 font-semibold leading-snug">{mod.title}</p>
+              <ol className="space-y-0.5 border-l border-rule">
                 {mod.lessons.map((t) => {
                   const open = published.includes(t.n);
                   const active = t.n === n;
+                  const cls = `-ml-px block border-l-2 py-1 pl-3 leading-snug ${
+                    active ? "border-line font-medium text-ink" : "border-transparent"
+                  }`;
                   return (
-                    <li key={t.n} className={active ? "font-semibold" : open ? "" : "text-muted"}>
+                    <li key={t.n} className={active || open ? "" : "text-muted"}>
                       {open && !active ? (
-                        <Link href={`/${course.slug}/dars/${t.n}`} className="hover:underline underline-offset-2">
-                          {t.n}. {t.title}
+                        <Link href={href(t.n)} className={`${cls} text-muted hover:text-ink`}>
+                          <span className="font-mono text-xs">{t.n}.</span> {t.title}
                         </Link>
                       ) : (
-                        <span aria-current={active ? "page" : undefined}>
-                          {t.n}. {t.title}
+                        <span aria-current={active ? "page" : undefined} className={cls}>
+                          <span className="font-mono text-xs">{t.n}.</span> {t.title}
                         </span>
                       )}
                     </li>
                   );
                 })}
               </ol>
+              <Link href={`/${course.slug}`} className="mt-4 inline-block text-xs text-muted hover:text-ink">
+                Barcha modullar &rarr;
+              </Link>
             </div>
-            <nav aria-label="Shu darsda">
-              <p className="mb-2 font-semibold">Shu darsda</p>
-              <ul className="space-y-1.5 text-muted">
-                {[...toc, ...extraToc].map((h) => (
-                  <li key={h.id}>
-                    <a href={`#${h.id}`} className="hover:text-ink">
-                      {h.text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <div className="xl:hidden">
+              <LessonToc items={tocItems} />
+            </div>
           </div>
         </aside>
 
         <article className="min-w-0">
-          <header className="mb-10 max-w-[70ch]">
-            <p className="mb-3 text-sm text-muted">
+          <header className="lesson-head mb-12">
+            <nav aria-label="Yo'l" className="mb-5 flex flex-wrap gap-x-2 font-mono text-xs uppercase tracking-wider text-muted">
               <Link href={`/${course.slug}`} className="font-semibold text-line hover:underline underline-offset-2">
                 {course.title}
               </Link>
-              <span>
-                {" "}
-                / {n}-dars, taxminan {lesson.minutes} daqiqa
-              </span>
-            </p>
-            <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{lesson.title}</h1>
-            {lesson.summary && <p className="mt-4 text-lg leading-relaxed text-muted">{lesson.summary}</p>}
+              <span aria-hidden>/</span>
+              <span>{mod.title}</span>
+            </nav>
+            <h1 className="text-3xl font-semibold leading-[1.15] tracking-tight text-balance sm:text-[2.6rem]">
+              {lesson.title}
+            </h1>
+            {lesson.summary && <p className="mt-5 text-lg leading-relaxed text-muted sm:text-xl">{lesson.summary}</p>}
+            <dl className="mt-8 grid grid-cols-2 overflow-hidden rounded-xl border border-rule bg-sheet sm:grid-cols-4">
+              {[
+                ["Kurs", course.title],
+                ["Modul", `${mod.n}. ${mod.title}`],
+                ["Dars", `${n} / ${all.length}`],
+                ["Vaqt", `~${lesson.minutes} daqiqa`],
+              ].map(([k, v], i) => (
+                <div
+                  key={k}
+                  className={`min-w-0 border-rule px-4 py-3 ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t sm:border-t-0" : ""} ${
+                    i === 2 ? "sm:border-l" : ""
+                  }`}
+                >
+                  <dt className="font-mono text-[0.7rem] uppercase tracking-wider text-muted">
+                    0{i + 1} {k}
+                  </dt>
+                  <dd className="mt-1 truncate text-sm font-medium" title={v}>
+                    {v}
+                  </dd>
+                </div>
+              ))}
+            </dl>
             {dbEnabled && (
               <p className="mt-4 text-sm text-muted">
                 Matnda xato yoki tushunarsiz joy ko&apos;rsangiz, uni belgilang va izoh qoldiring.
               </p>
             )}
-            <details className="mt-6 rounded-lg border border-rule bg-sheet px-4 py-3 text-sm lg:hidden">
-              <summary className="cursor-pointer font-medium">Shu darsda</summary>
-              <ul className="mt-3 space-y-1.5 text-muted">
-                {[...toc, ...extraToc].map((h) => (
-                  <li key={h.id}>
-                    <a href={`#${h.id}`} className="hover:text-ink">
-                      {h.text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
           </header>
 
           {dbEnabled ? (
@@ -172,29 +192,54 @@ export default async function LessonPage({ params }: PageProps<"/[course]/dars/[
           {task ? <TaskBlock course={course.slug} n={n} task={task} /> : <AnswerBox course={course.slug} n={n} title={lesson.title} />}
           {dbEnabled && <LessonRating course={course.slug} n={n} />}
 
-          <nav aria-label="Darslar" className="mt-16 grid gap-4 border-t border-rule pt-6 sm:grid-cols-2">
-            {prev ? (
-              <Link href={`/${course.slug}/dars/${prev}`} className="rounded-lg border border-rule p-4 hover:border-muted">
-                <span className="block text-sm text-muted">Oldingi: {prev}-dars</span>
-                <span className="font-medium">{all.find((l) => l.n === prev)?.title}</span>
-              </Link>
-            ) : (
-              <span />
-            )}
-            {next ? (
-              <Link
-                href={`/${course.slug}/dars/${next}`}
-                className="rounded-lg border border-line p-4 text-right hover:bg-line/5 sm:col-start-2"
-              >
-                <span className="block text-sm text-muted">Keyingi: {next}-dars</span>
-                <span className="font-medium">{all.find((l) => l.n === next)?.title}</span>
-              </Link>
-            ) : (
-              <p className="self-center text-sm text-muted sm:text-right">Keyingi dars hali yozilmagan.</p>
-            )}
+          <nav aria-label="Darslar" className="lesson-next mt-16 border-t border-rule pt-8">
+            <p className="mb-4 font-mono text-xs uppercase tracking-wider text-muted">Davom etish</p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {neighbours.map((x, i) =>
+                x ? (
+                  <Link
+                    key={x.label}
+                    href={href(x.n)}
+                    className={`group rounded-xl border bg-sheet p-4 transition-colors ${
+                      i ? "border-line/60 hover:border-line sm:col-start-2" : "border-rule hover:border-muted"
+                    }`}
+                  >
+                    <span className="flex justify-between font-mono text-xs uppercase tracking-wider text-muted">
+                      <span>
+                        {i ? "" : "\u2190 "}
+                        {x.label}: {x.n}-dars{i ? " \u2192" : ""}
+                      </span>
+                      <span>~{x.minutes} daq</span>
+                    </span>
+                    <span className="mt-2 block font-semibold leading-snug group-hover:text-line">{x.title}</span>
+                    <span className="mt-1 block text-xs text-muted">{x.module}</span>
+                  </Link>
+                ) : i ? (
+                  <p key="end" className="self-center text-sm text-muted sm:text-right">
+                    Keyingi dars hali yozilmagan.
+                  </p>
+                ) : (
+                  <span key="start" />
+                ),
+              )}
+            </div>
           </nav>
         </article>
+
+        <aside className="lesson-aside lesson-aside-right">
+          <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pb-6 text-sm">
+            <LessonToc items={tocItems} />
+          </div>
+        </aside>
       </div>
+
+      <LessonDock
+        prevHref={prev !== undefined ? href(prev) : undefined}
+        nextHref={next !== undefined ? href(next) : undefined}
+        toc={tocItems}
+        quizId={lesson.quiz ? "test" : undefined}
+        taskId={task ? "topshiriq" : "javob"}
+      />
     </div>
   );
 }
