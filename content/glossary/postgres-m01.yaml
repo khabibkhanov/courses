@@ -38,3 +38,188 @@
   uz: "PostgreSQL 19 da io_method = worker bo'lganda asinxron I/O ni bajaradigan alohida server jarayonlari. Ularning soni io_min_workers va io_max_workers oralig'ida avtomatik boshqariladi."
   course: postgres
   lesson: 1
+- term: parser
+  aliases: ["raw parser"]
+  uz: "So'rov matnini tokenlarga bo'lib, faqat SQL grammatikasi bo'yicha raw parse tree quruvchi bosqich. Katalogga qaramaydi, shuning uchun syntax error shu yerdan chiqadi."
+  course: postgres
+  lesson: 2
+- term: analyzer
+  aliases: []
+  uz: "Raw parse tree'ni katalog bilan solishtirib, jadval, ustun, funksiya va operatorlarni OID'larga, ifodalarni aniq turlarga bog'laydigan bosqich. Natijasi query tree; 'does not exist' xatolari shu yerdan chiqadi."
+  course: postgres
+  lesson: 2
+- term: query tree
+  aliases: []
+  uz: "Analyzer qurgan daraxt: so'rovning ma'noli ko'rinishi (nomlar OID'ga, ifodalar turga bog'langan). Rewriter ham, view va qoidalar ham shu ko'rinishda ishlaydi."
+  course: postgres
+  lesson: 2
+- term: rewriter
+  aliases: ["rewrite system"]
+  uz: "Qoidalarni (rule system) qo'llab query tree'ni boshqa query tree'ga aylantiradigan bosqich: view'ni asosiy jadvallarga ochadi, DO ALSO qoidalari bilan bitta buyruqdan bir nechta buyruq hosil qiladi."
+  course: postgres
+  lesson: 2
+- term: planner
+  aliases: ["optimizer"]
+  uz: "Query tree uchun mumkin bo'lgan path'larni (scan va join usullari) ko'rib chiqib, cost bahosi eng past bo'lganini plan tree'ga aylantiradigan bosqich."
+  course: postgres
+  lesson: 2
+- term: plan tree
+  aliases: ["reja daraxti"]
+  uz: "Planner chiqargan, executor bajaradigan tugunlar daraxti (Seq Scan, Sort, Limit va h.k.). Executor uchun faqat o'qiladi, o'zgaruvchan holat alohida state tree'da turadi."
+  course: postgres
+  lesson: 2
+- term: executor
+  aliases: []
+  uz: "Plan tree'ni demand-pull konveyer sifatida yuradigan bosqich: har tugun chaqirilganda keyingi qatorni qaytaradi. SELECT natijasi va INSERT, UPDATE, DELETE ning jadvalga yozishi shu yerda bajariladi."
+  course: postgres
+  lesson: 2
+- term: utility buyruq
+  aliases: ["utility statement"]
+  uz: "Planner'dan o'tmaydigan buyruq turi: CREATE TABLE, ALTER, VACUUM, BEGIN va shunga o'xshash. Ular rejasiz bevosita bajariladi, shuning uchun EXPLAIN ularni qabul qilmaydi (CREATE TABLE AS kabi istisnolardan tashqari)."
+  course: postgres
+  lesson: 2
+- term: shared_buffers
+  aliases: ["shared buffers"]
+  uz: "Umumiy xotiradagi jadval va indeks sahifalari keshi; hajmi shared_buffers parametri bilan beriladi (default 128MB) va faqat server ishga tushganda o'qiladi."
+  course: postgres
+  lesson: 3
+- term: work_mem
+  aliases: []
+  uz: "Bitta sort yoki hash operatsiyasi diskka to'kilishdan oldin ishlata oladigan xotira chegarasi (default 4MB). Zaxira emas va har operatsiyaga, har backend'ga alohida; hash uchun hash_mem_multiplier ga ko'paytiriladi."
+  course: postgres
+  lesson: 3
+- term: maintenance_work_mem
+  aliases: []
+  uz: "VACUUM, CREATE INDEX va ALTER TABLE ADD FOREIGN KEY kabi maintenance buyruqlari uchun xotira chegarasi (default 64MB). Autovacuum worker'lari uchun alohida autovacuum_work_mem berilishi mumkin."
+  course: postgres
+  lesson: 3
+- term: hash_mem_multiplier
+  aliases: []
+  uz: "Hash operatsiyalari (hash join, hash aggregate) uchun xotira chegarasini work_mem ga ko'paytiradigan koeffitsient (default 2.0)."
+  course: postgres
+  lesson: 3
+- term: memory context
+  aliases: ["memory context'lar"]
+  uz: "Backend ichida xotira ajratishning umri bilan bog'langan birligi (tranzaksiya, so'rov, qator): context bir zarbda tozalanadi, shuning uchun alohida free kerak emas. Daraxt ildizi TopMemoryContext."
+  course: postgres
+  lesson: 3
+- term: external merge
+  aliases: []
+  uz: "Sort ma'lumoti work_mem ga sig'masa ishlatiladigan usul: saralangan bo'laklar vaqtinchalik fayllarga yoziladi va keyin birlashtiriladi. EXPLAIN ANALYZE da 'Sort Method: external merge Disk: ...' ko'rinadi."
+  course: postgres
+  lesson: 3
+- term: OOM killer
+  aliases: []
+  uz: "Linux yadrosining xotira tugaganda jarayonni majburan to'xtatadigan mexanizmi. PostgreSQL jarayoni o'ldirilsa, qolgan hamma ulanishlar uziladi va server qayta ishga tushadi."
+  course: postgres
+  lesson: 3
+- term: system catalog
+  aliases: ["system catalog'lar", "katalog jadvallari"]
+  uz: "PostgreSQL o'zi haqidagi ma'lumotni (jadvallar, ustunlar, turlar, indekslar) saqlaydigan oddiy MVCC jadvallari to'plami, pg_catalog sxemasida. DDL shu jadvallarga qator qo'shadi va o'chiradi."
+  course: postgres
+  lesson: 4
+- term: OID
+  aliases: []
+  uz: "Object identifier: katalog qatorlarini aniqlaydigan 4 baytli ishorasiz son. Ob'ektlar bir-biriga nom bilan emas, OID bilan bog'lanadi; foydalanuvchi ob'ektlari 16384 dan boshlanadi."
+  course: postgres
+  lesson: 4
+- term: pg_class
+  aliases: []
+  uz: "Katalog jadvali: har relation (jadval, indeks, sequence, view, TOAST jadvali) uchun bitta qator. relkind turini, relfilenode fayl nomini, relpages va reltuples baholarini saqlaydi."
+  course: postgres
+  lesson: 4
+- term: pg_attribute
+  aliases: []
+  uz: "Katalog jadvali: har relation ustuni uchun bitta qator (attnum, tur, NOT NULL, default). Tizim ustunlari manfiy attnum bilan, o'chirilgan ustunlar attisdropped belgisi bilan shu yerda turadi."
+  course: postgres
+  lesson: 4
+- term: regclass
+  aliases: ["reg... alias turlari"]
+  uz: "OID uchun alias turi: matn nomni (search_path bo'yicha) relation OID'iga aylantiradi va teskarisini ham beradi. 'orders'::regclass qulay va join talab qilmaydi."
+  course: postgres
+  lesson: 4
+- term: relation
+  aliases: ["relation'lar"]
+  uz: "PostgreSQL hujjatidagi umumiy nom: ustunlari bor yoki jadvalga o'xshash har ob'ekt (jadval, indeks, sequence, view, TOAST jadvali). Hammasi pg_class da turadi."
+  course: postgres
+  lesson: 4
+- term: tizim ustuni
+  aliases: ["system column", "tizim ustunlari"]
+  uz: "Har jadvalda yashirin bo'lgan ustunlar (ctid, xmin, xmax, cmin, cmax, tableoid): pg_attribute da manfiy attnum bilan turadi va relnatts ga kirmaydi."
+  course: postgres
+  lesson: 4
+- term: PGDATA
+  aliases: ["data directory", "ma'lumotlar katalogi"]
+  uz: "Klaster barcha fayllari turadigan katalog: base, global, pg_wal, pg_xact, postgresql.conf va boshqalar. Yo'li serverga -D bilan yoki PGDATA o'zgaruvchisi bilan beriladi."
+  course: postgres
+  lesson: 5
+- term: relfilenode
+  aliases: ["filenode"]
+  uz: "Relation diskdagi fayli nomining raqami. Dastlab OID ga teng, lekin TRUNCATE, VACUUM FULL, REINDEX uni yangilaydi, OID esa o'zgarmaydi."
+  course: postgres
+  lesson: 5
+- term: relation fork
+  aliases: ["fork", "fork'lar"]
+  uz: "Bitta relation uchun alohida fayl qatlami: main (ma'lumot), _fsm, _vm va unlogged uchun _init. Har fork 1GB li segmentlarga bo'linadi."
+  course: postgres
+  lesson: 5
+- term: wire protocol
+  aliases: ["frontend/backend protocol", "frontend/backend protokoli"]
+  uz: "Klient va PostgreSQL serveri o'rtasidagi tarmoq protokoli: bir baytli tur, uzunlik va ma'lumotdan iborat xabarlar (Query, Parse, Bind, Execute, Sync, ReadyForQuery va boshqalar). Hozirgi versiya 3.2, libpq sukut bo'yicha 3.0 ishlatadi."
+  course: postgres
+  lesson: 6
+- term: extended query protocol
+  aliases: ["kengaytirilgan so'rov protokoli", "extended query"]
+  uz: "So'rov bajarilishini Parse, Bind, Execute va Sync qadamlariga bo'ladigan protokol rejimi; prepared statement va portal sessiya ichida yashaydi. Oddiy protokolda esa butun matn bitta Query xabarida yuboriladi."
+  course: postgres
+  lesson: 6
+- term: ReadyForQuery
+  aliases: []
+  uz: "Server har so'rov sikli oxirida yuboradigan xabar: backend yangi so'rovga tayyor. Oxirgi baytida tranzaksiya holati bor: I (bo'sh), T (tranzaksiya blokida), E (xatolik bo'lgan blokda)."
+  course: postgres
+  lesson: 6
+- term: connection pooling
+  aliases: ["pooler", "connection pool"]
+  uz: "Ilova va PostgreSQL o'rtasida ko'p klient ulanishini oz sondagi server ulanishiga yig'ish usuli. Rejimlari: session, transaction, statement; transaction rejimida sessiya holatiga tayanib bo'lmaydi."
+  course: postgres
+  lesson: 6
+- term: max_connections
+  aliases: []
+  uz: "Server bir vaqtda qabul qiladigan ulanishlarning umumiy soni (sukut bo'yicha 100), o'zgartirish uchun qayta ishga tushirish kerak. Zaxira slotlar (superuser_reserved_connections va reserved_connections) oddiy rollar uchun undan ayriladi."
+  course: postgres
+  lesson: 6
+- term: DISCARD ALL
+  aliases: []
+  uz: "Sessiyani boshlang'ich holatga qaytaradigan buyruq: RESET ALL, DEALLOCATE ALL, CLOSE ALL, UNLISTEN, advisory lock'larni bo'shatish va temp jadvallarni o'chirish. Pooler server ulanishini tozalash uchun ishlatadi."
+  course: postgres
+  lesson: 6
+- term: GUC
+  aliases: ["Grand Unified Configuration", "sozlama parametri"]
+  uz: "PostgreSQL ish vaqti sozlamasi (work_mem, max_connections va boshqalar): turi (bool, son, satr, enum), birligi, konteksti va qiymat manbasi bor. pg_settings va SHOW orqali o'qiladi."
+  course: postgres
+  lesson: 7
+- term: pg_settings
+  aliases: []
+  uz: "Sozlamalarning joriy sessiyadagi holatini ko'rsatadigan view: setting, unit, source, context, boot_val, reset_val, sourcefile, sourceline va pending_restart. UPDATE qilish SET ga teng."
+  course: postgres
+  lesson: 7
+- term: sozlama konteksti
+  aliases: ["parametr konteksti", "context"]
+  uz: "pg_settings.context: sozlamani qachon va kim o'zgartira olishini belgilaydi (internal, postmaster, sighup, superuser-backend, backend, superuser, user)."
+  course: postgres
+  lesson: 7
+- term: postgresql.auto.conf
+  aliases: []
+  uz: "ALTER SYSTEM yozadigan fayl: postgresql.conf bilan bir xil formatda, lekin undan keyin o'qiladi va ustun keladi. Qo'lda tahrirlash tavsiya etilmaydi."
+  course: postgres
+  lesson: 7
+- term: pg_file_settings
+  aliases: []
+  uz: "Konfiguratsiya fayllarining joriy tarkibini ko'rsatadigan view: har qator uchun fayl, qator raqami, applied va error. Reload'dan oldin o'zgarishni tekshirish uchun."
+  course: postgres
+  lesson: 7
+- term: pending_restart
+  aliases: []
+  uz: "pg_settings ustuni: qiymat konfiguratsiya faylida o'zgargan, lekin uni qo'llash uchun serverni qayta ishga tushirish kerak (postmaster kontekstidagi sozlamalar)."
+  course: postgres
+  lesson: 7

@@ -702,3 +702,9 @@ pglite:
   year: 2026
   kind: docs
   url: https://pglite.dev/docs/
+pg-repack-cmd:
+  title: "PostgreSQL 19 Documentation: REPACK"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/sql-repack.html
