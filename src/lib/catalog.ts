@@ -22,7 +22,8 @@ export type CatalogCourse = {
   color: string;
   category: Course["category"];
   level: Course["level"];
-  modules: number;
+  /** Modullar tartibda: nomi va dars raqamlari (kurs chizig'i uchun). */
+  modules: { title: string; lessons: number[] }[];
   total: number;
   published: number[];
   /** Kurs boshidan hamma ochiq darslar uchun nomi: "Davom ettirish" tugmasi uchun. */

@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useDeferredValue, useState } from "react";
-import { Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { nextLesson, passedCount, useProgress } from "@/lib/progress";
+import { onColor } from "@/lib/color";
 import { CATEGORY_LABELS, LEVEL_LABELS, type CatalogCourse } from "@/lib/catalog";
 
 type Category = CatalogCourse["category"] | "all";
 
-/** Kurslar katalogi: qidiruv, yo'nalish bo'yicha filtr va kartalar. Kurslar ko'payganda ham sig'adi. */
+/** Kurslar katalogi: qidiruv, yo'nalish filtri va har kurs uchun bitta keng qator. Kurslar ko'payganda ham sig'adi. */
 export function CourseCatalog({ courses }: { courses: CatalogCourse[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category>("all");
@@ -25,7 +26,7 @@ export function CourseCatalog({ courses }: { courses: CatalogCourse[] }) {
 
   return (
     <div>
-      <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div role="radiogroup" aria-label="Yo'nalish" className="flex flex-wrap gap-2">
           {(["all", ...categories] as Category[]).map((c) => {
             const on = category === c;
@@ -42,12 +43,12 @@ export function CourseCatalog({ courses }: { courses: CatalogCourse[] }) {
                 }`}
               >
                 {c === "all" ? "Hammasi" : CATEGORY_LABELS[c]}
-                <span className="ml-1.5 font-mono text-xs opacity-70">{count}</span>
+                <span className="ml-1.5 opacity-60">{count}</span>
               </button>
             );
           })}
         </div>
-        <label className="flex items-center gap-2 rounded-lg border border-rule bg-sheet px-3 py-2 text-sm md:w-72">
+        <label className="flex items-center gap-2 rounded-full border border-rule bg-sheet px-4 py-2 text-sm md:w-72">
           <Search size={16} className="text-muted" aria-hidden />
           <span className="sr-only">Kurs qidirish</span>
           <input
@@ -61,15 +62,13 @@ export function CourseCatalog({ courses }: { courses: CatalogCourse[] }) {
       </div>
 
       {shown.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-rule p-10 text-center text-muted">
-          Bu filtr bo&apos;yicha kurs topilmadi.
+        <p className="rounded-2xl border border-dashed border-rule p-10 text-center text-muted">
+          Bu filtr bo&apos;yicha kurs yo&apos;q. Boshqa yo&apos;nalishni tanlang yoki qidiruvni tozalang.
         </p>
       ) : (
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="border-t border-rule">
           {shown.map((c) => (
-            <li key={c.slug}>
-              <CourseCard course={c} />
-            </li>
+            <CourseTrack key={c.slug} course={c} />
           ))}
         </ul>
       )}
@@ -77,75 +76,72 @@ export function CourseCatalog({ courses }: { courses: CatalogCourse[] }) {
   );
 }
 
-function CourseCard({ course: c }: { course: CatalogCourse }) {
+/** Bitta kurs: katta nom, modullar chizig'i (uzunligi dars soniga mos, o'tilgani to'ldiriladi) va tugma. */
+function CourseTrack({ course: c }: { course: CatalogCourse }) {
   const progress = useProgress(c.slug);
   const done = passedCount(progress);
   const next = nextLesson(c.published, progress);
-  const pct = Math.round((done / c.total) * 100);
 
   return (
-    <article
+    <li
       style={{ "--line": c.color } as React.CSSProperties}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-rule bg-sheet transition-colors hover:border-line/70"
+      className="group relative grid gap-x-10 gap-y-5 border-b border-rule py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:py-10"
     >
-      <span aria-hidden className="h-1.5 bg-line" />
-      <div className="flex flex-1 flex-col p-5">
-        <p className="flex justify-between gap-2 font-mono text-[0.7rem] uppercase tracking-wider text-muted">
-          <span>{CATEGORY_LABELS[c.category]}</span>
-          <span>{LEVEL_LABELS[c.level]}</span>
-        </p>
-        <h3 className="mt-3 text-xl font-semibold tracking-tight">
-          <Link href={`/${c.slug}`} className="after:absolute after:inset-0 group-hover:text-line">
+      <span
+        aria-hidden
+        className="absolute top-8 bottom-8 -left-4 w-1 origin-top scale-y-50 rounded-full bg-line opacity-0 transition duration-300 group-hover:scale-y-100 group-hover:opacity-100 md:top-10 md:bottom-10"
+      />
+      <div>
+        <h3 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <Link href={`/${c.slug}`} className="transition-colors after:absolute after:inset-0 group-hover:text-line">
             {c.title}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{c.subtitle}</p>
+        <p className="mt-2 max-w-[48ch] leading-relaxed text-muted">{c.subtitle}</p>
+        <p className="mt-3 text-sm text-muted">
+          {CATEGORY_LABELS[c.category]}, {LEVEL_LABELS[c.level].toLowerCase()} daraja
+        </p>
+      </div>
 
-        <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-rule bg-rule text-sm">
-          <div className="bg-sheet px-3 py-2">
-            <dt className="font-mono text-[0.65rem] uppercase tracking-wider text-muted">Modul</dt>
-            <dd className="font-medium">{c.modules}</dd>
-          </div>
-          <div className="bg-sheet px-3 py-2">
-            <dt className="font-mono text-[0.65rem] uppercase tracking-wider text-muted">Dars</dt>
-            <dd className="font-medium">
-              {c.published.length === c.total ? c.total : `${c.published.length} / ${c.total}`}
-            </dd>
-          </div>
-        </dl>
-
-        <div className="mt-auto pt-5">
-          {done > 0 && (
-            <div className="mb-3">
-              <div className="flex justify-between text-xs text-muted">
-                <span>
-                  {done} / {c.total} o&apos;tildi
-                </span>
-                <span>{pct}%</span>
-              </div>
-              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-soft">
-                <div className="h-full rounded-full bg-line" style={{ width: `${pct}%` }} />
-              </div>
-            </div>
-          )}
+      <div className="flex flex-col justify-center gap-4">
+        <ol aria-label={`${c.modules.length} modul`} className="flex h-3 gap-1">
+          {c.modules.map((m) => {
+            const passed = m.lessons.filter((n) => progress[n]?.passed).length;
+            return (
+              <li
+                key={m.title}
+                title={`${m.title}: ${m.lessons.length} dars`}
+                style={{ flexGrow: m.lessons.length }}
+                className="relative basis-0 overflow-hidden rounded-full bg-line/20"
+              >
+                <span className="absolute inset-y-0 left-0 bg-line" style={{ width: `${(passed / m.lessons.length) * 100}%` }} />
+              </li>
+            );
+          })}
+        </ol>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm">
+          <span className="text-muted">
+            {c.modules.length} modul, {c.published.length === c.total ? c.total : `${c.published.length} / ${c.total}`} dars
+            {done > 0 && `, ${done} tasi o'tildi`}
+          </span>
           {c.published.length === 0 ? (
-            <p className="text-sm text-muted">Darslar tayyorlanmoqda.</p>
+            <span className="text-muted">Darslar tayyorlanmoqda</span>
           ) : next !== undefined ? (
             <Link
               href={`/${c.slug}/dars/${next}`}
-              className="relative z-10 flex items-center justify-between gap-3 rounded-lg bg-line px-3.5 py-2.5 text-sm text-white hover:brightness-110"
+              style={{ color: onColor(c.color) }}
+              className="relative z-10 inline-flex max-w-full items-center gap-2 rounded-full bg-line px-4 py-2 font-medium transition hover:brightness-110"
             >
               <span className="truncate">
-                <span className="opacity-85">{done === 0 ? "Boshlash" : "Davom ettirish"}: </span>
-                {next}. {c.titles[next]}
+                {done === 0 ? "Boshlash" : `Davom ettirish: ${next}-dars`}
               </span>
-              <span aria-hidden>&rarr;</span>
+              <ArrowRight size={16} aria-hidden className="shrink-0" />
             </Link>
           ) : (
-            <p className="text-sm text-done">Ochiq darslarning hammasi o&apos;tildi.</p>
+            <span className="text-done">Ochiq darslar o&apos;tildi</span>
           )}
         </div>
       </div>
-    </article>
+    </li>
   );
 }

@@ -330,8 +330,97 @@ figure[data-rehype-pretty-code-figure] span {
   }
 }
 
-/* Bosh sahifa: boshlangan kurs bo'lmasa "Davom ettirish" o'rniga zaxira blok (continue-learning.tsx). */
-.continue:not(:has(li)) .continue-list,
-.continue:has(li) .continue-empty {
+/* Bosh sahifa: boshlangan kurs bo'lmasa "Siz to'xtagan joy" bloki ko'rinmaydi (continue-learning.tsx). */
+.continue:not(:has(li)) {
   display: none;
+}
+
+/* Bosh sahifa qahramoni: "rentgen" linzasi (xray-hero.tsx). Ikkala mavzuda ham to'q plyonka. */
+.xray {
+  --xr-bg: #070b18;
+  --xr-src: #2f3c62;
+  --xr-glow: #7cf2ff;
+  --xr-ink: #eef2fb;
+  --xr-muted: #9aa6c4;
+  --lr: 150px;
+  --lx: 70%;
+  --ly: 50%;
+  background: var(--xr-bg);
+  color: var(--xr-ink);
+}
+@media (max-width: 40rem) {
+  .xray {
+    --lr: 96px;
+  }
+  .xray::after {
+    background: linear-gradient(0deg, var(--xr-bg) 0%, color-mix(in srgb, var(--xr-bg) 80%, transparent) 70%, transparent 100%) !important;
+  }
+}
+.xray-layer {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 1.25rem 1rem 0;
+  columns: 34rem;
+  column-gap: 3rem;
+  column-fill: auto;
+  font-family: var(--plex-mono);
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  tab-size: 4;
+}
+.xray-source {
+  color: var(--xr-src);
+}
+.xray-bytes {
+  color: var(--xr-glow);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--xr-glow) 55%, transparent);
+  background: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #0b1a33 0%, var(--xr-bg) 100%);
+  -webkit-mask-image: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 96%, transparent 100%);
+  mask-image: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 96%, transparent 100%);
+}
+/* Matn o'qilishi uchun chap tomon va pastki qismi qoraytiriladi. */
+.xray::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--xr-bg) 92%, transparent) 0%, color-mix(in srgb, var(--xr-bg) 70%, transparent) 38%, transparent 60%),
+    linear-gradient(0deg, var(--xr-bg) 0%, transparent 35%);
+}
+.xray-ring {
+  position: absolute;
+  z-index: 2;
+  left: var(--lx);
+  top: var(--ly);
+  width: calc(var(--lr) * 2);
+  height: calc(var(--lr) * 2);
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--xr-glow) 45%, transparent);
+  box-shadow:
+    0 0 50px color-mix(in srgb, var(--xr-glow) 18%, transparent),
+    inset 0 0 40px color-mix(in srgb, var(--xr-glow) 12%, transparent);
+  pointer-events: none;
+}
+
+/* Sahifa ochilganda linza bir marta "ochiladi". */
+@property --lr {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 150px;
+}
+@keyframes xray-open {
+  from {
+    --lr: 0px;
+  }
+}
+.xray {
+  animation: xray-open 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s backwards;
 }

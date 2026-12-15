@@ -5,6 +5,7 @@ import { faqItems } from "@/lib/faq";
 import { FaqList } from "@/components/faq-list";
 import { CourseCatalog } from "@/components/course-catalog";
 import { ContinueLearning } from "@/components/continue-learning";
+import { XrayHero } from "@/components/xray-hero";
 import type { CatalogCourse } from "@/lib/catalog";
 
 const PRINCIPLES = [
@@ -44,63 +45,48 @@ export default function HomePage() {
       color: c.color,
       category: c.category,
       level: c.level,
-      modules: c.modules.length,
+      modules: c.modules.map((m) => ({ title: m.title, lessons: m.lessons.map((l) => l.n) })),
       total: all.length,
       published: publishedNumbers(c),
       titles: Object.fromEntries(all.map((l) => [l.n, l.title])),
     };
   });
-  const stat = [
-    [stats.courses, "kurs"],
-    [stats.lessons, "dars"],
-    [stats.terms, "atama lug'atda"],
-    [RUNNABLE_LANGUAGES.length + 1, "til darsda ishlaydi"],
-  ] as const;
 
   return (
     <>
-      <div className="mx-auto max-w-6xl px-4">
-        <section className="grid gap-10 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+      <XrayHero>
+        <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div>
-            <h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl">
-              Dasturlashni o&apos;zbek tilida, ichidan o&apos;rganing.
+            <h1 className="max-w-[14ch] text-5xl font-semibold leading-[0.98] tracking-[-0.035em] text-balance sm:text-7xl lg:text-[5.5rem]">
+              Dasturlashni ichidan o&apos;rganing.
             </h1>
-            <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-muted">
-              Har dars manbalarga tayanadi va test hamda amaliy topshiriq bilan tugaydi. Kod darsning ichida ishlaydi.
-              Ro&apos;yxatdan o&apos;tish shart emas.
+            <p className="mt-7 max-w-[52ch] text-lg leading-relaxed text-[var(--xr-muted)]">
+              Kod xotirada, protsessorda va tarmoqda nima qilishini o&apos;zbek tilida, birlamchi manbalar asosida
+              tushuntiramiz. Har dars test va amaliy topshiriq bilan tugaydi. Ro&apos;yxatdan o&apos;tish shart emas.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a href="#kurslar" className="rounded-lg bg-ink px-5 py-3 font-medium text-paper hover:opacity-90">
-                Kurslarni ko&apos;rish
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <a
+                href="#kurslar"
+                className="rounded-full bg-[var(--xr-glow)] px-6 py-3 font-semibold text-[var(--xr-bg)] shadow-[0_0_40px_-8px_var(--xr-glow)] transition hover:brightness-110"
+              >
+                Kursni tanlash
               </a>
-              <Link href="/haqida" className="font-medium underline underline-offset-4 hover:no-underline">
+              <Link href="/haqida" className="font-medium text-[var(--xr-ink)] underline underline-offset-4 hover:no-underline">
                 Platforma haqida
               </Link>
             </div>
-          </div>
-          <ContinueLearning
-            courses={courses}
-            fallback={
-              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-rule">
-                {stat.map(([n, label]) => (
-                  <div key={label} className="bg-sheet p-4">
-                    <dt className="sr-only">{label}</dt>
-                    <dd className="text-3xl font-semibold tracking-tight">{n}</dd>
-                    <dd className="text-sm text-muted">{label}</dd>
-                  </div>
-                ))}
-              </dl>
-            }
-          />
-        </section>
-
-        <section id="kurslar" className="mb-24 scroll-mt-20">
-          <div className="mb-6 flex items-end justify-between gap-4">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Kurslar</h2>
-            <p className="text-sm text-muted">
-              {stats.courses} kurs, {stats.lessons} dars
+            <p className="mt-10 text-sm text-[var(--xr-muted)]">
+              {stats.courses} kurs, {stats.lessons} dars, lug&apos;atda {stats.terms} atama. Kod {RUNNABLE_LANGUAGES.length + 1} tilda
+              darsning ichida ishlaydi.
             </p>
           </div>
+          <ContinueLearning courses={courses} />
+        </div>
+      </XrayHero>
+
+      <div className="mx-auto max-w-6xl px-4 pt-20">
+        <section id="kurslar" className="mb-24 scroll-mt-20">
+          <h2 className="mb-8 text-3xl font-semibold tracking-tight sm:text-4xl">Kurslar</h2>
           <CourseCatalog courses={courses} />
         </section>
 
