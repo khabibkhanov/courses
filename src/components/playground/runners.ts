@@ -475,6 +475,11 @@ export function run(
   let cancel = () => {};
   const cancelSignal = new Promise<null>((resolve) => (cancel = () => resolve(null)));
   const done = (async () => {
+    // To'xtatish tugmasi kutubxona yuklanayotganda ham ishlaydi.
+    stop = () => {
+      cancelled = true;
+      cancel();
+    };
     let source = code;
     let lineOffset = 0;
     if (kind === "js") {
@@ -486,6 +491,10 @@ export function run(
           const prelude = await lab().catch((e: Error) => {
             throw new Error(`laboratoriya kutubxonasi yuklanmadi (${e.message})`);
           });
+          if (cancelled) {
+            onOutput({ kind: "err", text: "Foydalanuvchi to'xtatdi." });
+            return;
+          }
           source = `${prelude};\n${source}`;
           // `${prelude};\n` o'quvchi kodidan oldin qo'shadigan satrlar soni.
           lineOffset = prelude.split("\n").length;
@@ -498,10 +507,6 @@ export function run(
     }
     // Qayta ishlatiladigan worker bir vaqtda bitta ishni bajaradi: javoblarda ishga tushirish belgisi yo'q,
     // shuning uchun keyingi blok oldingisi tugashini kutadi (aks holda chiqishlar aralashib ketadi).
-    stop = () => {
-      cancelled = true;
-      cancel();
-    };
     let release = () => {};
     if (kind !== "js") {
       const mine = turn(kind);

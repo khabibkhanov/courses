@@ -278,7 +278,7 @@ export const os = (() => {
         // place_entity kabi: V task'ning o'zisiz olinadi, lag esa (W + w) / W ga kattalashtiriladi,
         // chunki task qo'shilgach V uning tomoniga siljiydi va lag shu siljishdan keyin saqlanishi kerak.
         const W = runnable(c.id).filter((x) => !x.rt && x !== t).reduce((s, x) => s + x.weight, 0);
-        const lag = how === "new" ? 0 : W > 0 ? (t.lag * (W + t.weight)) / W : t.lag;
+        const lag = how === "new" || W === 0 ? 0 : (t.lag * (W + t.weight)) / W;
         t.vruntime = avgV(c, t) - lag;
         t.deadline = t.vruntime + vsliceOf(t);
       }
@@ -1289,6 +1289,16 @@ export const os = (() => {
             minor++;
             continue;
           }
+          if (write && !r.shared && pg.kind === "file") {
+            // MAP_PRIVATE: o'qish uchun ulangan page cache sahifasiga yozish - shaxsiy anon nusxa (fayl o'zgarmaydi).
+            if (!this.getFrame(p)) break;
+            pg.mappers.delete(p);
+            r.map.set(i, { id: this.nextId++, kind: "anon", dirty: true, inRam: true, swapped: false, mappers: new Set([p]), lastUse: this.clock, cgroup: p.cgroup });
+            p.minflt++;
+            this.stats.pgfault++;
+            minor++;
+            continue;
+          }
           pg.lastUse = this.clock;
           if (write) pg.dirty = true;
           continue;
@@ -1858,6 +1868,13 @@ export const os = (() => {
       if (old === ino) return;
       const moved = this.inode(ino);
       const isDir = moved.type === "dir";
+      if (isDir) {
+        // Katalogni o'zining ichiga ko'chirib bo'lmaydi: dst ota-bobolari orasida ino bo'lsa EINVAL.
+        for (let d = dst.dir; ; d = this.inode(this.entries(d)[".."])) {
+          if (d.ino === ino) this.err("EINVAL", `${from} ni o'z ichiga ko'chirib bo'lmaydi`);
+          if (this.entries(d)[".."] === d.ino) break;
+        }
+      }
       if (old !== undefined) {
         const o = this.inode(old);
         if (isDir && o.type !== "dir") this.err("ENOTDIR", `${to} katalog emas`);
@@ -1959,7 +1976,9 @@ export const os = (() => {
     }
     /** Ochiq fd orqali yozish: butun kontentni saqlangan inode'ga yozadi. */
     writeIno(ino: number, text: string) {
-      return this.store(this.inode(ino), text);
+      const n = this.inode(ino);
+      if (n.type === "dir") this.err("EISDIR", `inode ${ino} katalog`);
+      return this.store(n, text);
     }
     /** lsof +L1: o'chirilgan, lekin hali ochiq fayllar (disk joyini ushlab turadi). */
     deletedOpen() {
@@ -2057,6 +2076,9 @@ export const os = (() => {
         }
       }
       this.mem = new Map([...this.disk].map(([k, v]) => [k, structuredClone(v)]));
+      // Katalog bloklari ro'yxati diskdagi holatdan qayta tiklanadi (yozilmagan rmdir katalogni qaytarishi mumkin).
+      this.dirBlocks = new Set<number>();
+      for (const [k, v] of this.mem) if (k.startsWith("inode:") && v && (v as Inode).type === "dir") for (const b of (v as Inode).blocks) this.dirBlocks.add(b);
       this.dirty = [];
       this.openFiles.clear();
       this.held.clear();
@@ -2269,6 +2291,10 @@ export const os = (() => {
         this.log(p, `--- ${sigName(sig)} e'tiborsiz: PID 1 da handler yo'q ---`);
         return;
       }
+      // SIGCONT kutilayotgan stop signallarini, stop signali esa kutilayotgan SIGCONT'ni bekor qiladi (prepare_signal).
+      const STOPS = [19, 20, 21, 22];
+      if (sig === 18) p.pending = p.pending.filter((s) => !STOPS.includes(s));
+      else if (STOPS.includes(sig)) p.pending = p.pending.filter((s) => s !== 18);
       if (sig === 18 && p.state === "T") p.state = p.block ? "S" : "R";
       if (h === "ign" && sig !== 9 && sig !== 19) return;
       if (!p.pending.includes(sig)) p.pending.push(sig);
@@ -2588,8 +2614,10 @@ export const os = (() => {
           } finally {
             fsys!.as(prevCred);
           }
+          const node = fsys!.resolve(path);
+          if (node.type === "dir" && flags !== "r") return this.err(p, "EISDIR");
           const fd = this.lowestFd(p);
-          const ino = fsys!.resolve(path).ino;
+          const ino = node.ino;
           fsys!.hold(ino);
           p.fds.set(fd, { kind: "file", path, ino, offset: 0, flags: flags.includes("r") || flags === "r" ? (flags.includes("w") || flags.includes("a") ? "rw" + (flags.includes("a") ? "a" : "") : "r") : "w" + (flags.includes("a") ? "a" : ""), refs: 1 });
           if (o2?.cloexec) p.cloexec.add(fd);
@@ -2710,7 +2738,8 @@ export const os = (() => {
               this.log(p, `<... ${p.blockOp} resumed> = ${this.fmtRes(p, v)}`);
             }
           }
-          if ((p.state === "R" && p.frames.length) || p.pending.length) {
+          // To'xtagan jarayon faqat SIGKILL bo'lsa qadam oladi (boshqa signallar SIGCONT'gacha kutadi).
+          if ((p.state === "R" && p.frames.length) || (p.pending.length && (p.state !== "T" || p.pending.includes(9)))) {
             const before = p.state + p.frames.length + p.pending.length;
             this.step(p);
             if (++this.steps >= max) return this.report("maxSteps");
@@ -2947,7 +2976,7 @@ export const os = (() => {
           return c;
         }, o);
         runs++;
-        const key = JSON.stringify({ m: res.final, r: res.returns, d: res.deadlock });
+        const key = JSON.stringify({ m: res.final, r: res.returns, d: res.deadlock, t: res.truncated });
         const prev = outcomes.get(key);
         if (prev) prev.count++;
         else outcomes.set(key, { ...res, count: 1, key });
@@ -2957,11 +2986,13 @@ export const os = (() => {
         runs, truncated, outcomes: list,
         /** pred(final, natija) true bo'lgan birinchi natija (masalan race topish uchun). */
         find(pred: (final: Record<string, number>, o: TOutcome) => boolean) {
-          return list.find((x) => pred(x.final, x));
+          return list.find((x) => !x.truncated && pred(x.final, x));
         },
         deadlocks: list.filter((x) => x.deadlock),
+        /** maxSteps'da to'xtatilgan yo'llar (masalan cheksiz spin): final - oraliq holat, yakuniy natija emas. */
+        cutoff: list.filter((x) => x.truncated),
         print() {
-          table(list.map((x) => ({ natija: x.deadlock ? "DEADLOCK" : JSON.stringify(x.final), qaytgan: JSON.stringify(x.returns), "nechta yo'l": x.count })));
+          table(list.map((x) => ({ natija: x.deadlock ? "DEADLOCK" : x.truncated ? `maxSteps: ${JSON.stringify(x.final)}` : JSON.stringify(x.final), qaytgan: JSON.stringify(x.returns), "nechta yo'l": x.count })));
           if (truncated) console.log(`(maxRuns=${maxRuns} ga yetdi, hamma yo'l ko'rilmadi)`);
         },
       };
