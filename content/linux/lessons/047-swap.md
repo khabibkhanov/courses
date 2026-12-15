@@ -132,7 +132,7 @@ sequenceDiagram
     participant K as "kernel (reclaim)"
     participant S as "swap (disk)"
     K->>S: "sovuq anon sahifani yozadi"
-    K->>K: "PTE: present=0, swap yozuvi; ramka bo'shaydi"
+    K->>K: "PTE: present=0, swap yozuvi, ramka bo'shaydi"
     P->>K: "sahifaga murojaat: page fault"
     K->>S: "sahifani o'qiydi (major fault)"
     S-->>K: "ma'lumot"
