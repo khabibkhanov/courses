@@ -1,9 +1,9 @@
 # Kitob sozlamalari. Matn content/system-design/ dan olinadi, bu yerda faqat kitobga xos narsalar.
 course: system-design
-title: "System Design"
-subtitle: "Talablardan distributed tizimlar va real case study'largacha"
+title: "Tizim dizayni: poydevordan production'gacha"
+subtitle: "Katta tizimlarni loyihalash"
 # TODO(Enth): muallif ismi va ISBN. KDP bepul ISBN beradi; uni olgach shu yerga yozing.
-author: "MUALLIF ISMI"
+author: "Hamidulloxon Habibxonov"
 isbn: ""
 edition: "1-nashr"
 year: 2026
@@ -19,8 +19,17 @@ print:
   fontSize: 10
 
 # Har jild qaysi modullardan iborat. Javoblar va indeks har jildda o'zining boblari uchun, lug'at to'liq.
+# KDP har jildga alohida bepul ISBN beradi: olgach o'sha jild qatoriga isbn: "..." qo'shing.
 # 2 jildda har biri 925-977 sahifa chiqdi (7x10, 10pt), shuning uchun 3 jild: ~620-730 sahifa.
 volumes:
-  - { n: 1, modules: [1, 2, 3] }
-  - { n: 2, modules: [4, 5, 6] }
-  - { n: 3, modules: [7, 8, 9, 10, 11] }
+  - { n: 1, title: "Poydevor", modules: [1, 2, 3] }
+  - { n: 2, title: "Ma'lumotlar va taqsimlangan tizimlar", modules: [4, 5, 6] }
+  - { n: 3, title: "Ishonchlilik va amaliyot", modules: [7, 8, 9, 10, 11] }
+
+# Muqova: npx tsx book/src/cover.ts system-design (PDF'lar avval yig'ilgan bo'lishi kerak - qalinlik sahifa sonidan).
+cover:
+  paper: white
+  blurb:
+    - "Katta tizimlar qanday quriladi: talablar va hisob-kitobdan tortib replikatsiya, konsensus, navbatlar, keshlash va real case study'largacha."
+    - "Har bob mexanikani ichidan ko'rsatadi: diagrammalar, ishlaydigan kod, raqamlar va trade-offlar. Bob oxirida savollar va mashqlar, javoblar kitob oxirida."
+  audience: "Backend dasturchilar, system design intervyusiga tayyorlanayotganlar va arxitektura qarorlarini asosli qilishni istaganlar uchun."

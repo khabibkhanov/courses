@@ -36,7 +36,15 @@ const configSchema = z.object({
     margin: z.object({ top: z.number(), bottom: z.number(), inside: z.number(), outside: z.number() }),
     fontSize: z.number(),
   }),
-  volumes: z.array(z.object({ n: z.number().int(), modules: z.array(z.number().int()).min(1) })).min(1),
+  volumes: z.array(z.object({ n: z.number().int(), title: z.string().optional(), isbn: z.string().optional(), modules: z.array(z.number().int()).min(1) })).min(1),
+  // Muqova (book/src/cover.ts): orqa muqova matni. Qog'oz turi KDP qalinlik formulasini belgilaydi.
+  cover: z
+    .object({
+      paper: z.enum(["white", "cream"]).default("white"),
+      blurb: z.array(z.string()).min(1),
+      audience: z.string(),
+    })
+    .optional(),
 });
 export type BookConfig = z.infer<typeof configSchema>;
 

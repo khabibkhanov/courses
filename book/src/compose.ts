@@ -14,11 +14,14 @@ export type Target = {
 const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV"];
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export type Volume = { n: number | null; parts: Part[] };
+export type Volume = { n: number | null; title?: string; isbn?: string; parts: Part[] };
 
 export function volumes(book: Book): Volume[] {
-  return book.config.volumes.map((v) => ({ n: v.n, parts: book.parts.filter((p) => v.modules.includes(p.n)) }));
+  return book.config.volumes.map((v) => ({ n: v.n, title: v.title, isbn: v.isbn, parts: book.parts.filter((p) => v.modules.includes(p.n)) }));
 }
+
+/** "2-jild. Nomi" yoki "2-jild" */
+const volName = (vol: Volume) => `${vol.n}-jild${vol.title ? `. ${vol.title}` : ""}`;
 
 const chapterRange = (parts: Part[]) => {
   const ns = parts.flatMap((p) => p.chapters.map((c) => c.n));
@@ -34,9 +37,9 @@ function preface(book: Book, vol: Volume, all: Volume[]): string {
       ? `<p>Kitob ${all.length} jilddan iborat. ${all
           .map((v) => {
             const [a, b] = chapterRange(v.parts);
-            return `${v.n}-jild: ${a}-${b} boblar (${v.parts.map((p) => ROMAN[p.n]).join(", ")} qismlar)`;
+            return `${esc(volName(v))}: ${a}-${b} boblar (${v.parts.map((p) => ROMAN[p.n]).join(", ")} qismlar)`;
           })
-          .join("; ")}. Matndagi "N-bob" havolalari ikkala jild uchun umumiy raqamlashda.</p>`
+          .join("; ")}. Matndagi "N-bob" havolalari barcha jildlar uchun umumiy raqamlashda.</p>`
       : "";
   return `
 <section class="front preface" id="kirish">
@@ -65,7 +68,7 @@ ${volNote}
 
 function titlePages(book: Book, vol: Volume, all: Volume[]): string {
   const { config } = book;
-  const volLine = vol.n !== null && all.length > 1 ? `<p class="volume">${vol.n}-jild</p>` : "";
+  const volLine = vol.n !== null && all.length > 1 ? `<p class="volume">${esc(volName(vol))}</p>` : "";
   return `
 <section class="front half-title"><p class="book-title">${esc(config.title)}</p>${volLine}</section>
 <section class="front title-page">
@@ -80,10 +83,10 @@ ${copyrightPage(book, vol, all)}`;
 function copyrightPage(book: Book, vol: Volume, all: Volume[]): string {
   const { config } = book;
   return `<section class="front copyright">
-  <p>${esc(config.title)}${vol.n !== null && all.length > 1 ? `. ${vol.n}-jild` : ""}</p>
+  <p>${esc(config.title)}${vol.n !== null && all.length > 1 ? `. ${esc(volName(vol))}` : ""}</p>
   <p>© ${config.year} ${esc(config.author)}. Barcha huquqlar himoyalangan.</p>
   <p>${esc(config.edition)}, ${config.year}.</p>
-  ${config.isbn ? `<p>ISBN ${esc(config.isbn)}</p>` : ""}
+  ${vol.isbn || config.isbn ? `<p>ISBN ${esc(vol.isbn || config.isbn)}</p>` : ""}
   <p>Kitobning onlayn talqini (interaktiv mashqlar bilan): ${esc(config.website)}</p>
   <p>Kitobdagi misollar va kodlar ta'lim maqsadida berilgan. Muallif ularning ishlab chiqarish (production) muhitida ishlatilishi natijasi uchun javobgar emas.</p>
 </section>`;

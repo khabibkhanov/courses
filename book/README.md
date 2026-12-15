@@ -24,6 +24,7 @@ npm run book -- system-design                      # PDF jildlar + EPUB
 npx tsx book/src/build.ts system-design --pdf      # faqat PDF
 npx tsx book/src/build.ts system-design --epub     # faqat EPUB
 npx tsx book/src/build.ts system-design --pdf --part 3   # tez ko'rish: bitta qism (~20 s)
+npx tsx book/src/cover.ts system-design            # muqovalar (PDF jildlar yig'ilgandan keyin)
 ```
 
 Natija `book/dist/` da (git'ga kirmaydi). Diagramma va kod natijalari `book/.cache/` da keshlanadi;
@@ -38,8 +39,9 @@ KDP qog'oz kitob **828 sahifadan** oshmasligi kerak: build har jild sahifa sonin
 
 1. **Ichki fayl (manuscript):** `book/dist/<kurs>-jild-N.pdf`. Paperback, trim size book.yaml dagi bilan bir xil (7 x 10 in),
    "No bleed", qog'oz: white, interior: black & white. Shriftlar PDF ichiga joylangan.
-2. **Muqova** alohida PDF: o'lchami sahifa soni va qog'ozga bog'liq (umurtqa qalinligi). KDP Cover Calculator yoki
-   Cover Creator'dan foydalaning; sahifa sonini build chiqargan raqamdan oling.
+2. **Muqova** alohida PDF: `book/dist/covers/<kurs>-jild-N-cover.pdf` (orqa + qalinlik + old, bleed 0.125").
+   O'lcham sahifa soni va qog'ozdan hisoblanadi (`book.yaml` -> `cover.paper`), shuning uchun ichki PDF o'zgarsa
+   muqovani ham qayta chiqaring. `*-preview.png` da chegaralar va shtrix-kod joyi ko'rinadi. Muqova kodi: `book/src/cover.ts`.
 3. **ISBN:** KDP bepul beradi; uni `book.yaml` ga yozib, PDF'ni qayta yig'ing (copyright sahifasiga tushadi).
    Har jild alohida kitob, alohida ISBN.
 4. **Kindle eBook:** `book/dist/<kurs>.epub` (butun kitob bitta faylda). Muqova rasmi `book/<kurs>/cover.jpg` bo'lsa,
