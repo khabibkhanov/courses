@@ -6,10 +6,13 @@
 import type { RunLang } from "@/lib/playground";
 import { splitSql } from "@/lib/sql-split";
 import { pgBundles } from "@/lib/pg-extensions";
-import { NET_PRELUDE } from "@/lib/netlab/prelude.generated";
 
-// `${NET_PRELUDE};\n` o'quvchi kodidan oldin qo'shadigan satrlar soni.
-const NET_PRELUDE_LINES = NET_PRELUDE.split("\n").length;
+// Laboratoriya tillari: o'quvchi kodidan oldin shu kutubxona turadi.
+// Kutubxona matni katta, shuning uchun faqat shu tildagi blok ishga tushganda yuklanadi (playground chunk'iga kirmaydi).
+const LAB_PRELUDE: Partial<Record<RunLang, () => Promise<string>>> = {
+  net: () => import("@/lib/netlab/prelude.generated").then((m) => m.NET_PRELUDE),
+  os: () => import("@/lib/oslab/prelude.generated").then((m) => m.OS_PRELUDE),
+};
 
 export type { RunLang };
 export type Output =
@@ -32,6 +35,7 @@ export const LANG_LABEL: Record<RunLang, string> = {
   js: "JavaScript",
   ts: "TypeScript",
   net: "TypeScript + net",
+  os: "TypeScript + os",
   c: "C",
   html: "HTML",
   go: "Go",
@@ -42,6 +46,7 @@ export const LANG_NOTE: Partial<Record<RunLang, string>> = {
   c: "32-bit muhit: pointer va long 4 bayt (odatiy 64-bit kompyuterda 8 bayt)",
   pg: "Brauzerdagi haqiqiy PostgreSQL 19 (PGlite): har ishga tushirishda yangi, bo'sh baza; bitta sessiya",
   net: "Brauzerdagi tarmoq laboratoriyasi: `net` kutubxonasi (paketlarni o'qish va deterministik tarmoq simulyatori)",
+  os: "Brauzerdagi OS laboratoriyasi: `os` kutubxonasi (kernel, scheduler, xotira va fayl tizimining deterministik modellari)",
   go: "Kod rasmiy Go Playground'ga (go.dev, Google) yuboriladi va u yerda ishlaydi",
   rust: "Kod rasmiy Rust Playground'ga (play.rust-lang.org) yuboriladi va u yerda ishlaydi (stable, edition 2024, debug)",
 };
@@ -53,13 +58,14 @@ export const LOADING_LABEL: Record<RunLang, string> = {
   js: "JavaScript",
   ts: "TypeScript",
   net: "Tarmoq laboratoriyasi",
+  os: "OS laboratoriyasi",
   c: "C kompilyatori (clang, ~23 MB)",
   html: "Sahifa",
   go: "Go Playground",
   rust: "Rust Playground",
 };
 // C: vaqt kompilyatsiyani ham o'z ichiga oladi. HTML iframe'da ishlaydi, chegarasi playground.tsx da.
-const LIMIT_MS: Record<Exclude<RunLang, "html">, number> = { python: 15000, sql: 5000, pg: 20000, js: 5000, ts: 5000, net: 5000, c: 10000, go: 20000, rust: 30000 };
+const LIMIT_MS: Record<Exclude<RunLang, "html">, number> = { python: 15000, sql: 5000, pg: 20000, js: 5000, ts: 5000, net: 5000, os: 5000, c: 10000, go: 20000, rust: 30000 };
 
 // console.log formati (worker va HTML ko'prigi uchun bitta): primitivlar String() bilan (NaN, undefined, 10n),
 // obyektlar JSON ko'rinishida (BigInt ichida bo'lsa ham).
@@ -84,10 +90,10 @@ const check = (name, fn) => pending.push((async () => {
 // Kutilayotgan setTimeout'lar: kod tugagach ham ular bajarilib bo'lguncha natija yopilmaydi (vaqt chegarasi baribir bor).
 const live = new Set();
 let idle = () => {};
-// net bloklarida o'quvchi kodidan oldin kutubxona turadi: stack'dagi satr raqamlari o'quvchi kodiga qaytariladi
+// net va os bloklarida o'quvchi kodidan oldin kutubxona turadi: stack'dagi satr raqamlari o'quvchi kodiga qaytariladi
 // (new Function sarlavhasi va async o'ram 3 satr qo'shadi).
 let lineOffset = 0;
-const fixLines = (t) => lineOffset ? t.replace(/<anonymous>:(\\d+):(\\d+)/g, (m, l, c) => { const n = +l - 3 - lineOffset; return n > 0 ? "satr " + n + ":" + c : "net kutubxonasi"; }) : t;
+const fixLines = (t) => lineOffset ? t.replace(/<anonymous>:(\\d+):(\\d+)/g, (m, l, c) => { const n = +l - 3 - lineOffset; return n > 0 ? "satr " + n + ":" + c : "laboratoriya kutubxonasi"; }) : t;
 const report = (err) => postMessage({ type: "out", out: { kind: "err", text: fixLines(String((err && err.stack) || err)) } });
 const nativeSet = setTimeout.bind(self), nativeClear = clearTimeout.bind(self);
 self.setTimeout = (fn, ms, ...args) => {
@@ -461,33 +467,46 @@ export function run(
 ): RunHandle {
   const { tests, stdin, argv, files } = extra;
   if (lang === "go" || lang === "rust") return runRemote(lang, code, onOutput, onLoading);
-  const kind = lang === "ts" || lang === "net" ? "js" : lang;
+  const lab = LAB_PRELUDE[lang];
+  const kind = lang === "ts" || lang === "net" || lang === "os" ? "js" : lang;
   let stop = () => {};
   // Navbatda turgan yoki runtime yuklanayotgan blok to'xtatilsa, kod umuman yuborilmaydi.
   let cancelled = false;
   let cancel = () => {};
   const cancelSignal = new Promise<null>((resolve) => (cancel = () => resolve(null)));
   const done = (async () => {
+    // To'xtatish tugmasi kutubxona yuklanayotganda ham ishlaydi.
+    stop = () => {
+      cancelled = true;
+      cancel();
+    };
     let source = code;
     let lineOffset = 0;
     if (kind === "js") {
       try {
         // JS/TS'da testlar kod bilan bitta scope'da: o'quvchining funksiyalari testlarga ko'rinadi.
         source = await transpile(tests ? `${code}\n;\n${tests}` : code, lang !== "js");
-        // `net` kutubxonasi o'quvchi kodidan oldin, o'sha scope'da (sintaksis xatosi satr raqamlari o'quvchi kodiga mos qoladi).
-        if (lang === "net") source = `${NET_PRELUDE};\n${source}`;
-        if (lang === "net") lineOffset = NET_PRELUDE_LINES;
+        // Laboratoriya kutubxonasi o'quvchi kodidan oldin, o'sha scope'da (sintaksis xatosi satr raqamlari o'quvchi kodiga mos qoladi).
+        if (lab) {
+          const prelude = await lab().catch((e: Error) => {
+            throw new Error(`laboratoriya kutubxonasi yuklanmadi (${e.message})`);
+          });
+          if (cancelled) {
+            onOutput({ kind: "err", text: "Foydalanuvchi to'xtatdi." });
+            return;
+          }
+          source = `${prelude};\n${source}`;
+          // `${prelude};\n` o'quvchi kodidan oldin qo'shadigan satrlar soni.
+          lineOffset = prelude.split("\n").length;
+        }
       } catch (err) {
-        onOutput({ kind: "err", text: `Sintaksis xatosi: ${(err as Error).message}` });
+        const msg = (err as Error).message;
+        onOutput({ kind: "err", text: msg.startsWith("laboratoriya") ? msg : `Sintaksis xatosi: ${msg}` });
         return;
       }
     }
     // Qayta ishlatiladigan worker bir vaqtda bitta ishni bajaradi: javoblarda ishga tushirish belgisi yo'q,
     // shuning uchun keyingi blok oldingisi tugashini kutadi (aks holda chiqishlar aralashib ketadi).
-    stop = () => {
-      cancelled = true;
-      cancel();
-    };
     let release = () => {};
     if (kind !== "js") {
       const mine = turn(kind);

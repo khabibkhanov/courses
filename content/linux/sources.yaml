@@ -1,0 +1,2074 @@
+# Linux va operatsion tizimlar kursida ishlatiladigan manbalar ro'yxati.
+# Darslar `sources` maydonida shu kalitlarga (id) murojaat qiladi. Bo'lim aniqligi dars faylida `note` orqali beriladi.
+# man sahifalari: man7.org (man-pages, util-linux, procps-ng, systemd); kernel hujjatlari: docs.kernel.org.
+
+man-intro2:
+  title: "Linux man-pages: intro(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/intro.2.html
+man-syscall:
+  title: "Linux man-pages: syscall(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/syscall.2.html
+man-syscalls:
+  title: "Linux man-pages: syscalls(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/syscalls.2.html
+man-vdso:
+  title: "Linux man-pages: vdso(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/vdso.7.html
+man-fork:
+  title: "Linux man-pages: fork(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/fork.2.html
+man-vfork:
+  title: "Linux man-pages: vfork(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/vfork.2.html
+man-clone:
+  title: "Linux man-pages: clone(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/clone.2.html
+man-execve:
+  title: "Linux man-pages: execve(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/execve.2.html
+man-wait:
+  title: "Linux man-pages: wait(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/wait.2.html
+man-exit:
+  title: "Linux man-pages: _exit(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/_exit.2.html
+man-kill:
+  title: "Linux man-pages: kill(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/kill.2.html
+man-sigaction:
+  title: "Linux man-pages: sigaction(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/sigaction.2.html
+man-signalfd:
+  title: "Linux man-pages: signalfd(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/signalfd.2.html
+man-sigprocmask:
+  title: "Linux man-pages: sigprocmask(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/sigprocmask.2.html
+man-pipe:
+  title: "Linux man-pages: pipe(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/pipe.2.html
+man-dup:
+  title: "Linux man-pages: dup(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/dup.2.html
+man-open:
+  title: "Linux man-pages: open(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/open.2.html
+man-mmap:
+  title: "Linux man-pages: mmap(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/mmap.2.html
+man-brk:
+  title: "Linux man-pages: brk(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/brk.2.html
+man-madvise:
+  title: "Linux man-pages: madvise(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/madvise.2.html
+man-mlock:
+  title: "Linux man-pages: mlock(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/mlock.2.html
+man-fsync:
+  title: "Linux man-pages: fsync(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/fsync.2.html
+man-rename:
+  title: "Linux man-pages: rename(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/rename.2.html
+man-flock:
+  title: "Linux man-pages: flock(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/flock.2.html
+man-fcntl:
+  title: "Linux man-pages: fcntl(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/fcntl.2.html
+man-epoll-wait:
+  title: "Linux man-pages: epoll_wait(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/epoll_wait.2.html
+man-epoll-ctl:
+  title: "Linux man-pages: epoll_ctl(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/epoll_ctl.2.html
+man-sendfile:
+  title: "Linux man-pages: sendfile(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/sendfile.2.html
+man-splice:
+  title: "Linux man-pages: splice(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/splice.2.html
+man-getrlimit:
+  title: "Linux man-pages: getrlimit(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/getrlimit.2.html
+man-sched-setattr:
+  title: "Linux man-pages: sched_setattr(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/sched_setattr.2.html
+man-sched-setaffinity:
+  title: "Linux man-pages: sched_setaffinity(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/sched_setaffinity.2.html
+man-futex:
+  title: "Linux man-pages: futex(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/futex.2.html
+man-unshare2:
+  title: "Linux man-pages: unshare(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/unshare.2.html
+man-setns:
+  title: "Linux man-pages: setns(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/setns.2.html
+man-pivot-root:
+  title: "Linux man-pages: pivot_root(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/pivot_root.2.html
+man-mount2:
+  title: "Linux man-pages: mount(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/mount.2.html
+man-seccomp:
+  title: "Linux man-pages: seccomp(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/seccomp.2.html
+man-prctl:
+  title: "Linux man-pages: prctl(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/prctl.2.html
+man-ptrace:
+  title: "Linux man-pages: ptrace(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/ptrace.2.html
+man-eventfd:
+  title: "Linux man-pages: eventfd(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/eventfd.2.html
+man-timerfd:
+  title: "Linux man-pages: timerfd_create(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/timerfd_create.2.html
+man-clock-gettime:
+  title: "Linux man-pages: clock_gettime(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/clock_gettime.2.html
+man-setsid:
+  title: "Linux man-pages: setsid(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/setsid.2.html
+man-setpgid:
+  title: "Linux man-pages: setpgid(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/setpgid.2.html
+man-memfd:
+  title: "Linux man-pages: memfd_create(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/memfd_create.2.html
+man-socketpair:
+  title: "Linux man-pages: socketpair(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/socketpair.2.html
+man-stat:
+  title: "Linux man-pages: stat(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/stat.2.html
+man-statx:
+  title: "Linux man-pages: statx(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/statx.2.html
+man-link:
+  title: "Linux man-pages: link(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/link.2.html
+man-symlink2:
+  title: "Linux man-pages: symlink(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/symlink.2.html
+man-unlink:
+  title: "Linux man-pages: unlink(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/unlink.2.html
+man-umask:
+  title: "Linux man-pages: umask(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/umask.2.html
+man-chmod:
+  title: "Linux man-pages: chmod(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/chmod.2.html
+man-capget:
+  title: "Linux man-pages: capget(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/capget.2.html
+man-fanotify-init:
+  title: "Linux man-pages: fanotify_init(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/fanotify_init.2.html
+man-perf-event-open:
+  title: "Linux man-pages: perf_event_open(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/perf_event_open.2.html
+man-bpf:
+  title: "Linux man-pages: bpf(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/bpf.2.html
+man-userfaultfd:
+  title: "Linux man-pages: userfaultfd(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/userfaultfd.2.html
+man-read:
+  title: "Linux man-pages: read(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/read.2.html
+man-write:
+  title: "Linux man-pages: write(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/write.2.html
+man-lseek:
+  title: "Linux man-pages: lseek(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/lseek.2.html
+man-select:
+  title: "Linux man-pages: select(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/select.2.html
+man-poll:
+  title: "Linux man-pages: poll(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/poll.2.html
+man-shmget:
+  title: "Linux man-pages: shmget(2)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/shmget.2.html
+man-malloc:
+  title: "Linux man-pages: malloc(3)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man3/malloc.3.html
+man-mallopt:
+  title: "Linux man-pages: mallopt(3)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man3/mallopt.3.html
+man-pthread-create:
+  title: "Linux man-pages: pthread_create(3)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man3/pthread_create.3.html
+man-sem-init:
+  title: "Linux man-pages: sem_init(3)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man3/sem_init.3.html
+man-shm-open:
+  title: "Linux man-pages: shm_open(3)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man3/shm_open.3.html
+man-system:
+  title: "Linux man-pages: system(3)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man3/system.3.html
+man-posix-spawn:
+  title: "Linux man-pages: posix_spawn(3)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man3/posix_spawn.3.html
+man-dlopen:
+  title: "Linux man-pages: dlopen(3)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man3/dlopen.3.html
+man-errno:
+  title: "Linux man-pages: errno(3)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man3/errno.3.html
+man-mkfifo:
+  title: "Linux man-pages: mkfifo(3)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man3/mkfifo.3.html
+man-cmsg:
+  title: "Linux man-pages: cmsg(3)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man3/cmsg.3.html
+man-pthread-mutexattr-setrobust:
+  title: "Linux man-pages: pthread_mutexattr_setrobust(3)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man3/pthread_mutexattr_setrobust.3.html
+man-proc:
+  title: "Linux man-pages: proc(5)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/proc.5.html
+man-proc-pid-status:
+  title: "Linux man-pages: proc_pid_status(5)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/proc_pid_status.5.html
+man-proc-pid-maps:
+  title: "Linux man-pages: proc_pid_maps(5)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html
+man-proc-pid-stat:
+  title: "Linux man-pages: proc_pid_stat(5)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html
+man-proc-meminfo:
+  title: "Linux man-pages: proc_meminfo(5)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/proc_meminfo.5.html
+man-proc-loadavg:
+  title: "Linux man-pages: proc_loadavg(5)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/proc_loadavg.5.html
+man-proc-sys-vm:
+  title: "Linux man-pages: proc_sys_vm(5)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/proc_sys_vm.5.html
+man-core:
+  title: "Linux man-pages: core(5)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/core.5.html
+man-elf:
+  title: "Linux man-pages: elf(5)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/elf.5.html
+man-tmpfs:
+  title: "Linux man-pages: tmpfs(5)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/tmpfs.5.html
+man-signal:
+  title: "Linux man-pages: signal(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/signal.7.html
+man-signal-safety:
+  title: "Linux man-pages: signal-safety(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/signal-safety.7.html
+man-pipe7:
+  title: "Linux man-pages: pipe(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/pipe.7.html
+man-fifo:
+  title: "Linux man-pages: fifo(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/fifo.7.html
+man-unix:
+  title: "Linux man-pages: unix(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/unix.7.html
+man-epoll:
+  title: "Linux man-pages: epoll(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/epoll.7.html
+man-inotify:
+  title: "Linux man-pages: inotify(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/inotify.7.html
+man-fanotify:
+  title: "Linux man-pages: fanotify(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/fanotify.7.html
+man-namespaces:
+  title: "Linux man-pages: namespaces(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/namespaces.7.html
+man-pid-namespaces:
+  title: "Linux man-pages: pid_namespaces(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/pid_namespaces.7.html
+man-mount-namespaces:
+  title: "Linux man-pages: mount_namespaces(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/mount_namespaces.7.html
+man-user-namespaces:
+  title: "Linux man-pages: user_namespaces(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/user_namespaces.7.html
+man-cgroups:
+  title: "Linux man-pages: cgroups(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/cgroups.7.html
+man-capabilities:
+  title: "Linux man-pages: capabilities(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/capabilities.7.html
+man-credentials:
+  title: "Linux man-pages: credentials(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/credentials.7.html
+man-path-resolution:
+  title: "Linux man-pages: path_resolution(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/path_resolution.7.html
+man-inode:
+  title: "Linux man-pages: inode(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/inode.7.html
+man-hier:
+  title: "Linux man-pages: hier(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/hier.7.html
+man-pthreads:
+  title: "Linux man-pages: pthreads(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/pthreads.7.html
+man-futex7:
+  title: "Linux man-pages: futex(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/futex.7.html
+man-sem-overview:
+  title: "Linux man-pages: sem_overview(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/sem_overview.7.html
+man-shm-overview:
+  title: "Linux man-pages: shm_overview(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/shm_overview.7.html
+man-sched:
+  title: "Linux man-pages: sched(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/sched.7.html
+man-environ:
+  title: "Linux man-pages: environ(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/environ.7.html
+man-man-pages:
+  title: "Linux man-pages: man-pages(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/man-pages.7.html
+man-boot:
+  title: "Linux man-pages: boot(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/boot.7.html
+man-symlink7:
+  title: "Linux man-pages: symlink(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/symlink.7.html
+man-xattr:
+  title: "Linux man-pages: xattr(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/xattr.7.html
+man-time:
+  title: "Linux man-pages: time(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/time.7.html
+man-pty:
+  title: "Linux man-pages: pty(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/pty.7.html
+man-credentials7:
+  title: "Linux man-pages: credentials(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/credentials.7.html
+man-ld-so:
+  title: "Linux man-pages: ld.so(8)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/ld.so.8.html
+man-ldconfig:
+  title: "Linux man-pages: ldconfig(8)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/ldconfig.8.html
+man-ldd:
+  title: "Linux man-pages: ldd(1)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/ldd.1.html
+man-man:
+  title: "Linux man-pages: man(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/man.7.html
+man-standards:
+  title: "Linux man-pages: standards(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/standards.7.html
+man-ps:
+  title: "Linux man-pages: ps(1)"
+  author: "procps-ng loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/ps.1.html
+man-top:
+  title: "Linux man-pages: top(1)"
+  author: "procps-ng loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/top.1.html
+man-free:
+  title: "Linux man-pages: free(1)"
+  author: "procps-ng loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/free.1.html
+man-vmstat:
+  title: "Linux man-pages: vmstat(8)"
+  author: "procps-ng loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/vmstat.8.html
+man-pmap:
+  title: "Linux man-pages: pmap(1)"
+  author: "procps-ng loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/pmap.1.html
+man-uptime:
+  title: "Linux man-pages: uptime(1)"
+  author: "procps-ng loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/uptime.1.html
+man-pgrep:
+  title: "Linux man-pages: pgrep(1)"
+  author: "procps-ng loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/pgrep.1.html
+man-sysctl:
+  title: "Linux man-pages: sysctl(8)"
+  author: "procps-ng loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/sysctl.8.html
+man-slabtop:
+  title: "Linux man-pages: slabtop(1)"
+  author: "procps-ng loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/slabtop.1.html
+man-kill1:
+  title: "Linux man-pages: kill(1)"
+  author: "procps-ng loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/kill.1.html
+man-nsenter:
+  title: "Linux man-pages: nsenter(1)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/nsenter.1.html
+man-unshare1:
+  title: "Linux man-pages: unshare(1)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/unshare.1.html
+man-lsblk:
+  title: "Linux man-pages: lsblk(8)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/lsblk.8.html
+man-findmnt:
+  title: "Linux man-pages: findmnt(8)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/findmnt.8.html
+man-taskset:
+  title: "Linux man-pages: taskset(1)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/taskset.1.html
+man-chrt:
+  title: "Linux man-pages: chrt(1)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/chrt.1.html
+man-ionice:
+  title: "Linux man-pages: ionice(1)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/ionice.1.html
+man-prlimit:
+  title: "Linux man-pages: prlimit(1)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/prlimit.1.html
+man-dmesg:
+  title: "Linux man-pages: dmesg(1)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/dmesg.1.html
+man-flock1:
+  title: "Linux man-pages: flock(1)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/flock.1.html
+man-setsid1:
+  title: "Linux man-pages: setsid(1)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/setsid.1.html
+man-lscpu:
+  title: "Linux man-pages: lscpu(1)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/lscpu.1.html
+man-lsipc:
+  title: "Linux man-pages: lsipc(1)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/lsipc.1.html
+man-blkid:
+  title: "Linux man-pages: blkid(8)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/blkid.8.html
+man-wipefs:
+  title: "Linux man-pages: wipefs(8)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/wipefs.8.html
+man-fstrim:
+  title: "Linux man-pages: fstrim(8)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/fstrim.8.html
+man-lslocks:
+  title: "Linux man-pages: lslocks(8)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/lslocks.8.html
+man-lsns:
+  title: "Linux man-pages: lsns(8)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/lsns.8.html
+man-zramctl:
+  title: "Linux man-pages: zramctl(8)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/zramctl.8.html
+man-mkswap:
+  title: "Linux man-pages: mkswap(8)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/mkswap.8.html
+man-switch-root:
+  title: "Linux man-pages: switch_root(8)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/switch_root.8.html
+man-pivot-root8:
+  title: "Linux man-pages: pivot_root(8)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/pivot_root.8.html
+man-systemctl:
+  title: "Linux man-pages: systemctl(1)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+man-journalctl:
+  title: "Linux man-pages: journalctl(1)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+man-systemd-run:
+  title: "Linux man-pages: systemd-run(1)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/systemd-run.1.html
+man-systemd-analyze:
+  title: "Linux man-pages: systemd-analyze(1)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/systemd-analyze.1.html
+man-systemd-cgls:
+  title: "Linux man-pages: systemd-cgls(1)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/systemd-cgls.1.html
+man-systemd-cgtop:
+  title: "Linux man-pages: systemd-cgtop(1)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/systemd-cgtop.1.html
+man-timedatectl:
+  title: "Linux man-pages: timedatectl(1)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/timedatectl.1.html
+man-systemd:
+  title: "Linux man-pages: systemd(1)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/systemd.1.html
+man-systemd-unit:
+  title: "Linux man-pages: systemd.unit(5)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/systemd.unit.5.html
+man-systemd-service:
+  title: "Linux man-pages: systemd.service(5)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/systemd.service.5.html
+man-systemd-exec:
+  title: "Linux man-pages: systemd.exec(5)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/systemd.exec.5.html
+man-systemd-timer:
+  title: "Linux man-pages: systemd.timer(5)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/systemd.timer.5.html
+man-systemd-resource-control:
+  title: "Linux man-pages: systemd.resource-control(5)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/systemd.resource-control.5.html
+man-journald-conf:
+  title: "Linux man-pages: journald.conf(5)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/journald.conf.5.html
+man-systemd-journald:
+  title: "Linux man-pages: systemd-journald(8)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/systemd-journald.8.html
+man-systemd-kill:
+  title: "Linux man-pages: systemd.kill(5)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/systemd.kill.5.html
+man-systemd-special:
+  title: "Linux man-pages: systemd.special(7)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/systemd.special.7.html
+man-bootup:
+  title: "Linux man-pages: bootup(7)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/bootup.7.html
+man-systemd-socket:
+  title: "Linux man-pages: systemd.socket(5)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/systemd.socket.5.html
+k-cfs:
+  title: "Linux kernel documentation: CFS Scheduler"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/scheduler/sched-design-CFS.html
+k-eevdf:
+  title: "Linux kernel documentation: EEVDF Scheduler"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/scheduler/sched-eevdf.html
+k-sched-nice:
+  title: "Linux kernel documentation: Scheduler Nice Design"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/scheduler/sched-nice-design.html
+k-sched-rt:
+  title: "Linux kernel documentation: Real-Time group scheduling"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/scheduler/sched-rt-group.html
+k-sched-deadline:
+  title: "Linux kernel documentation: Deadline Task Scheduling"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/scheduler/sched-deadline.html
+k-sched-bwc:
+  title: "Linux kernel documentation: CFS Bandwidth Control"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/scheduler/sched-bwc.html
+k-sched-domains:
+  title: "Linux kernel documentation: Scheduler Domains"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/scheduler/sched-domains.html
+k-cgroup-v2:
+  title: "Linux kernel documentation: Control Group v2"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/cgroup-v2.html
+k-thp:
+  title: "Linux kernel documentation: Transparent Hugepage Support"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/mm/transhuge.html
+k-hugetlb:
+  title: "Linux kernel documentation: HugeTLB Pages"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/mm/hugetlbpage.html
+k-mm-concepts:
+  title: "Linux kernel documentation: Concepts overview (memory management)"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/mm/concepts.html
+k-mglru:
+  title: "Linux kernel documentation: Multi-Gen LRU"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/mm/multigen_lru.html
+k-sysctl-vm:
+  title: "Linux kernel documentation: Documentation for /proc/sys/vm/"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/sysctl/vm.html
+k-ip-sysctl:
+  title: "Linux kernel documentation: IP Sysctl"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/networking/ip-sysctl.html
+man-sysctl-d:
+  title: "systemd man page: sysctl.d(5)"
+  author: "systemd project"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/sysctl.d.5.html
+k-sysctl-kernel:
+  title: "Linux kernel documentation: Documentation for /proc/sys/kernel/"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/sysctl/kernel.html
+k-sysctl-fs:
+  title: "Linux kernel documentation: Documentation for /proc/sys/fs/"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/sysctl/fs.html
+k-sysrq:
+  title: "Linux kernel documentation: Linux Magic System Request Key Hacks"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/sysrq.html
+k-kernel-params:
+  title: "Linux kernel documentation: The kernel's command-line parameters"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/kernel-parameters.html
+k-initrd:
+  title: "Linux kernel documentation: Using the initial RAM disk (initrd)"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/initrd.html
+k-devices:
+  title: "Linux kernel documentation: Linux allocated devices"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/devices.html
+k-bug-hunting:
+  title: "Linux kernel documentation: Bug hunting"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/bug-hunting.html
+k-tainted:
+  title: "Linux kernel documentation: Tainted kernels"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/tainted-kernels.html
+k-overcommit:
+  title: "Linux kernel documentation: Overcommit Accounting"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/mm/overcommit-accounting.html
+k-page-tables:
+  title: "Linux kernel documentation: Page Tables"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/mm/page_tables.html
+k-physical-memory:
+  title: "Linux kernel documentation: Physical Memory"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/mm/physical_memory.html
+k-process-addrs:
+  title: "Linux kernel documentation: Process Addresses"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/mm/process_addrs.html
+k-page-cache:
+  title: "Linux kernel documentation: Page Cache"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/mm/page_cache.html
+k-zswap:
+  title: "Linux kernel documentation: zswap"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/mm/zswap.html
+k-zram:
+  title: "Linux kernel documentation: zram: Compressed RAM-based block devices"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/blockdev/zram.html
+k-proc:
+  title: "Linux kernel documentation: The /proc Filesystem"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/filesystems/proc.html
+k-vfs:
+  title: "Linux kernel documentation: Overview of the Linux Virtual File System"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/filesystems/vfs.html
+k-path-lookup:
+  title: "Linux kernel documentation: Pathname lookup"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/filesystems/path-lookup.html
+k-ext4:
+  title: "Linux kernel documentation: ext4 Data Structures and Algorithms"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/filesystems/ext4/index.html
+k-ext4-overview:
+  title: "Linux kernel documentation: ext4 High Level Design"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/filesystems/ext4/overview.html
+k-ext4-journal:
+  title: "Linux kernel documentation: ext4 Journal (jbd2)"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/filesystems/ext4/journal.html
+k-overlayfs:
+  title: "Linux kernel documentation: Overlay Filesystem"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/filesystems/overlayfs.html
+k-tmpfs:
+  title: "Linux kernel documentation: Tmpfs"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/filesystems/tmpfs.html
+k-sysfs:
+  title: "Linux kernel documentation: sysfs"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/filesystems/sysfs.html
+k-sharedsubtree:
+  title: "Linux kernel documentation: Shared Subtrees"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/filesystems/sharedsubtree.html
+k-btrfs:
+  title: "Linux kernel documentation: BTRFS"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/filesystems/btrfs.html
+k-inotify:
+  title: "Linux kernel documentation: Inotify"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/filesystems/inotify.html
+k-initramfs:
+  title: "Linux kernel documentation: Ramfs, rootfs and initramfs"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/filesystems/ramfs-rootfs-initramfs.html
+k-blk-mq:
+  title: "Linux kernel documentation: Multi-Queue Block IO Queueing Mechanism (blk-mq)"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/block/blk-mq.html
+k-switching-sched:
+  title: "Linux kernel documentation: Switching Scheduler"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/block/switching-sched.html
+k-psi:
+  title: "Linux kernel documentation: PSI - Pressure Stall Information"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/accounting/psi.html
+k-delay-accounting:
+  title: "Linux kernel documentation: Delay accounting"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/accounting/delay-accounting.html
+k-seccomp:
+  title: "Linux kernel documentation: Seccomp BPF (SECure COMPuting with filters)"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/userspace-api/seccomp_filter.html
+k-landlock:
+  title: "Linux kernel documentation: Landlock: unprivileged access control"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/userspace-api/landlock.html
+k-no-new-privs:
+  title: "Linux kernel documentation: No New Privileges Flag"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/userspace-api/no_new_privs.html
+k-credentials:
+  title: "Linux kernel documentation: Credentials in Linux"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/security/credentials.html
+k-lsm:
+  title: "Linux kernel documentation: Linux Security Module Development"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/security/lsm.html
+k-self-protection:
+  title: "Linux kernel documentation: Kernel Self-Protection"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/security/self-protection.html
+k-apparmor:
+  title: "Linux kernel documentation: AppArmor"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/LSM/apparmor.html
+k-selinux:
+  title: "Linux kernel documentation: SELinux"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/LSM/SELinux.html
+k-x86-64-mm:
+  title: "Linux kernel documentation: Memory Management (x86_64)"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/arch/x86/x86_64/mm.html
+k-x86-entry:
+  title: "Linux kernel documentation: Kernel entries (x86_64)"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/arch/x86/entry_64.html
+k-x86-boot:
+  title: "Linux kernel documentation: The Linux/x86 Boot Protocol"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/arch/x86/boot.html
+k-5level:
+  title: "Linux kernel documentation: 5-level paging"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/arch/x86/x86_64/5level-paging.html
+k-pti:
+  title: "Linux kernel documentation: Page Table Isolation (PTI)"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/arch/x86/pti.html
+k-memory-allocation:
+  title: "Linux kernel documentation: Memory Allocation Guide"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/core-api/memory-allocation.html
+k-rcu:
+  title: "Linux kernel documentation: What is RCU?"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/RCU/whatisRCU.html
+k-mutex:
+  title: "Linux kernel documentation: Generic Mutex Subsystem"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/locking/mutex-design.html
+k-spinlocks:
+  title: "Linux kernel documentation: Locking lessons"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/locking/spinlocks.html
+k-locktypes:
+  title: "Linux kernel documentation: Lock types and their rules"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/locking/locktypes.html
+k-lockdep:
+  title: "Linux kernel documentation: Runtime locking correctness validator"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/locking/lockdep-design.html
+k-robust-futexes:
+  title: "Linux kernel documentation: Robust futexes"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/locking/robust-futexes.html
+k-rt-mutex:
+  title: "Linux kernel documentation: RT-mutex subsystem with PI support"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/locking/rt-mutex.html
+k-kernel-locking:
+  title: "Linux kernel documentation: Unreliable Guide To Locking"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/kernel-hacking/locking.html
+k-ftrace:
+  title: "Linux kernel documentation: ftrace - Function Tracer"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/trace/ftrace.html
+k-bpf:
+  title: "Linux kernel documentation: BPF Documentation"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/bpf/index.html
+k-classic-vs-extended:
+  title: "Linux kernel documentation: Classic BPF vs eBPF"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/bpf/classic_vs_extended.html
+k-filter:
+  title: "Linux kernel documentation: Linux Socket Filtering aka Berkeley Packet Filter (BPF)"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/networking/filter.html
+k-timekeeping:
+  title: "Linux kernel documentation: Clock sources, Clock events, sched_clock() and delay timers"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/timers/timekeeping.html
+k-no-hz:
+  title: "Linux kernel documentation: NO_HZ: Reducing Scheduling-Clock Ticks"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/timers/no_hz.html
+k-driver-model:
+  title: "Linux kernel documentation: The Linux Kernel Device Model"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/driver-api/driver-model/overview.html
+k-kvm:
+  title: "Linux kernel documentation: The Definitive KVM API Documentation"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/virt/kvm/api.html
+k-perf-security:
+  title: "Linux kernel documentation: Perf events and tool security"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/perf-security.html
+k-irq:
+  title: "Linux kernel documentation: What is an IRQ?"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/core-api/irq/concepts.html
+k-workqueue:
+  title: "Linux kernel documentation: Workqueue"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/core-api/workqueue.html
+k-hw-vuln:
+  title: "Linux kernel documentation: Hardware vulnerabilities"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/hw-vuln/index.html
+k-entry:
+  title: "Linux kernel documentation: Entry/exit handling for exceptions, interrupts, syscalls and KVM"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/core-api/entry.html
+k-howto:
+  title: "Linux kernel documentation: HOWTO do Linux kernel development"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/process/howto.html
+k-process:
+  title: "Linux kernel documentation: How the development process works"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/process/2.Process.html
+k-module-signing:
+  title: "Linux kernel documentation: Kernel module signing facility"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/module-signing.html
+k-sysfs-rules:
+  title: "Linux kernel documentation: Rules on how to access information in sysfs"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/sysfs-rules.html
+k-locking-fs:
+  title: "Linux kernel documentation: Locking (VFS)"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/filesystems/locking.html
+k-cpuidle:
+  title: "Linux kernel documentation: CPU Idle Time Management"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/pm/cpuidle.html
+k-userfaultfd:
+  title: "Linux kernel documentation: Userfaultfd"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/mm/userfaultfd.html
+k-memory-barriers:
+  title: "Linux kernel memory barriers (Documentation/memory-barriers.txt)"
+  author: "David Howells, Paul E. McKenney va boshqalar"
+  year: 2026
+  kind: docs
+  url: https://github.com/torvalds/linux/blob/master/Documentation/memory-barriers.txt
+k-source:
+  title: "Linux kernel source tree"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://github.com/torvalds/linux
+k-syscall-table:
+  title: "Linux kernel source: arch/x86/entry/syscalls/syscall_64.tbl"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://github.com/torvalds/linux/blob/master/arch/x86/entry/syscalls/syscall_64.tbl
+k-sched-core:
+  title: "Linux kernel source: kernel/sched/core.c"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://github.com/torvalds/linux/blob/master/kernel/sched/core.c
+k-sched-fair:
+  title: "Linux kernel source: kernel/sched/fair.c"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://github.com/torvalds/linux/blob/master/kernel/sched/fair.c
+k-oom-kill:
+  title: "Linux kernel source: mm/oom_kill.c"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://github.com/torvalds/linux/blob/master/mm/oom_kill.c
+k-perf-tool:
+  title: "perf: Linux profiling with performance counters (tools/perf/Documentation)"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://github.com/torvalds/linux/tree/master/tools/perf/Documentation
+ostep:
+  title: "Operating Systems: Three Easy Pieces"
+  author: "Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau"
+  year: 2023
+  kind: book
+  url: https://pages.cs.wisc.edu/~remzi/OSTEP/
+tlpi:
+  title: "The Linux Programming Interface"
+  author: "Michael Kerrisk"
+  year: 2010
+  kind: book
+  url: https://man7.org/tlpi/
+gregg-sysperf:
+  title: "Systems Performance: Enterprise and the Cloud, 2nd Edition"
+  author: "Brendan Gregg"
+  year: 2020
+  kind: book
+  url: https://www.brendangregg.com/systems-performance-2nd-edition-book.html
+gregg-bpf:
+  title: "BPF Performance Tools"
+  author: "Brendan Gregg"
+  year: 2019
+  kind: book
+  url: https://www.brendangregg.com/bpf-performance-tools-book.html
+love-lkd:
+  title: "Linux Kernel Development, 3rd Edition"
+  author: "Robert Love"
+  year: 2010
+  kind: book
+  url: https://www.informit.com/store/linux-kernel-development-9780672329463
+perfbook:
+  title: "Is Parallel Programming Hard, And, If So, What Can You Do About It?"
+  author: "Paul E. McKenney"
+  year: 2023
+  kind: book
+  url: https://mirrors.edge.kernel.org/pub/linux/kernel/people/paulmck/perfbook/perfbook.html
+drepper-memory:
+  title: "What Every Programmer Should Know About Memory"
+  author: "Ulrich Drepper"
+  year: 2007
+  kind: paper
+  url: https://www.akkadia.org/drepper/cpumemory.pdf
+drepper-dso:
+  title: "How To Write Shared Libraries"
+  author: "Ulrich Drepper"
+  year: 2011
+  kind: paper
+  url: https://www.akkadia.org/drepper/dsohowto.pdf
+intel-sdm:
+  title: "Intel 64 and IA-32 Architectures Software Developer's Manuals"
+  author: "Intel"
+  year: 2025
+  kind: spec
+  url: https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
+x86-64-abi:
+  title: "System V Application Binary Interface: AMD64 Architecture Processor Supplement"
+  author: "H. J. Lu, Michael Matz va boshqalar"
+  year: 2024
+  kind: spec
+  url: https://gitlab.com/x86-psABIs/x86-64-ABI
+elf-spec:
+  title: "Tool Interface Standard (TIS) Executable and Linking Format (ELF) Specification, Version 1.2"
+  author: "TIS Committee"
+  year: 1995
+  kind: spec
+  url: https://refspecs.linuxfoundation.org/elf/elf.pdf
+posix:
+  title: "The Open Group Base Specifications Issue 8 (IEEE Std 1003.1-2024)"
+  author: "The Open Group, IEEE"
+  year: 2024
+  kind: spec
+  url: https://pubs.opengroup.org/onlinepubs/9799919799/
+fhs:
+  title: "Filesystem Hierarchy Standard 3.0"
+  author: "LSB Workgroup, The Linux Foundation"
+  year: 2015
+  kind: spec
+  url: https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html
+bash-manual:
+  title: "GNU Bash Reference Manual"
+  author: "Chet Ramey, Brian Fox (Free Software Foundation)"
+  year: 2025
+  kind: docs
+  url: https://www.gnu.org/software/bash/manual/bash.html
+gnu-grep:
+  title: "GNU Grep manual"
+  author: "Free Software Foundation"
+  year: 2025
+  kind: docs
+  url: https://www.gnu.org/software/grep/manual/grep.html
+gnu-sed:
+  title: "GNU sed manual"
+  author: "Free Software Foundation"
+  year: 2025
+  kind: docs
+  url: https://www.gnu.org/software/sed/manual/sed.html
+gawk:
+  title: "GAWK: Effective AWK Programming"
+  author: "Arnold D. Robbins (Free Software Foundation)"
+  year: 2025
+  kind: docs
+  url: https://www.gnu.org/software/gawk/manual/gawk.html
+coreutils:
+  title: "GNU Coreutils manual"
+  author: "Free Software Foundation"
+  year: 2025
+  kind: docs
+  url: https://www.gnu.org/software/coreutils/manual/coreutils.html
+findutils:
+  title: "GNU Findutils manual (find, xargs)"
+  author: "Free Software Foundation"
+  year: 2025
+  kind: docs
+  url: https://www.gnu.org/software/findutils/manual/html_mono/find.html
+tmux-man:
+  title: "tmux(1) manual"
+  author: "OpenBSD"
+  year: 2025
+  kind: docs
+  url: https://man.openbsd.org/tmux.1
+debian-apt:
+  title: "apt(8) - command-line interface"
+  author: "Debian"
+  year: 2025
+  kind: docs
+  url: https://manpages.debian.org/bookworm/apt/apt.8.en.html
+debian-dpkg:
+  title: "dpkg(1) - package manager for Debian"
+  author: "Debian"
+  year: 2025
+  kind: docs
+  url: https://manpages.debian.org/bookworm/dpkg/dpkg.1.en.html
+debian-handbook:
+  title: "The Debian Administrator's Handbook: The Packaging System"
+  author: "Raphael Hertzog, Roland Mas"
+  year: 2023
+  kind: book
+  url: https://debian-handbook.info/browse/stable/packaging-system.html
+openssh-ssh:
+  title: "ssh(1) manual"
+  author: "OpenBSD (OpenSSH)"
+  year: 2025
+  kind: docs
+  url: https://man.openbsd.org/ssh
+openssh-sshd-config:
+  title: "sshd_config(5) manual"
+  author: "OpenBSD (OpenSSH)"
+  year: 2025
+  kind: docs
+  url: https://man.openbsd.org/sshd_config
+openssh-agent:
+  title: "ssh-agent(1) manual"
+  author: "OpenBSD (OpenSSH)"
+  year: 2025
+  kind: docs
+  url: https://man.openbsd.org/ssh-agent
+sudoers:
+  title: "sudoers(5) manual"
+  author: "Todd C. Miller (sudo project)"
+  year: 2025
+  kind: docs
+  url: https://www.sudo.ws/docs/man/sudoers.man/
+linux-pam:
+  title: "Linux-PAM (Pluggable Authentication Modules)"
+  author: "Linux-PAM project"
+  year: 2025
+  kind: docs
+  url: https://github.com/linux-pam/linux-pam
+glibc-malloc:
+  title: "Overview of Malloc (glibc wiki: MallocInternals)"
+  author: "GNU C Library project"
+  year: 2024
+  kind: docs
+  url: https://sourceware.org/glibc/wiki/MallocInternals
+node-process:
+  title: "Node.js documentation: Process (signal events)"
+  author: "OpenJS Foundation"
+  year: 2025
+  kind: docs
+  url: https://nodejs.org/api/process.html
+node-cli:
+  title: "Node.js documentation: Command-line API"
+  author: "OpenJS Foundation"
+  year: 2025
+  kind: docs
+  url: https://nodejs.org/api/cli.html
+node-child-process:
+  title: "Node.js documentation: Child process"
+  author: "OpenJS Foundation"
+  year: 2025
+  kind: docs
+  url: https://nodejs.org/api/child_process.html
+libuv-design:
+  title: "libuv documentation: Design overview"
+  author: "libuv project"
+  year: 2025
+  kind: docs
+  url: https://docs.libuv.org/en/v1.x/design.html
+libuv-threadpool:
+  title: "libuv documentation: Thread pool work scheduling"
+  author: "libuv project"
+  year: 2025
+  kind: docs
+  url: https://docs.libuv.org/en/v1.x/threadpool.html
+k8s-resources:
+  title: "Kubernetes: Resource Management for Pods and Containers"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+k8s-pod-lifecycle:
+  title: "Kubernetes: Pod Lifecycle"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+k8s-qos:
+  title: "Kubernetes: Pod Quality of Service Classes"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/
+oci-runtime:
+  title: "OCI Runtime Specification"
+  author: "Open Container Initiative"
+  year: 2024
+  kind: spec
+  url: https://github.com/opencontainers/runtime-spec/blob/main/spec.md
+oci-image:
+  title: "OCI Image Format Specification"
+  author: "Open Container Initiative"
+  year: 2024
+  kind: spec
+  url: https://github.com/opencontainers/image-spec/blob/main/spec.md
+runc:
+  title: "runc: CLI tool for spawning and running containers according to the OCI specification"
+  author: "Open Container Initiative"
+  year: 2025
+  kind: docs
+  url: https://github.com/opencontainers/runc
+tini:
+  title: "tini: A tiny but valid init for containers"
+  author: "Thomas Orozco"
+  year: 2023
+  kind: docs
+  url: https://github.com/krallin/tini
+firecracker:
+  title: "Firecracker design"
+  author: "Firecracker project (Amazon Web Services)"
+  year: 2025
+  kind: docs
+  url: https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md
+gvisor:
+  title: "gVisor documentation"
+  author: "The gVisor Authors"
+  year: 2025
+  kind: docs
+  url: https://gvisor.dev/docs/
+chrony:
+  title: "chrony documentation"
+  author: "chrony project"
+  year: 2025
+  kind: docs
+  url: https://chrony-project.org/documentation.html
+rfc5905:
+  title: "RFC 5905: Network Time Protocol Version 4"
+  author: "D. Mills, J. Martin, J. Burbank, W. Kasch"
+  year: 2010
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5905
+io-uring-pdf:
+  title: "Efficient IO with io_uring"
+  author: "Jens Axboe"
+  year: 2019
+  kind: paper
+  url: https://kernel.dk/io_uring.pdf
+liburing:
+  title: "liburing"
+  author: "Jens Axboe"
+  year: 2025
+  kind: docs
+  url: https://github.com/axboe/liburing
+use-method:
+  title: "The USE Method"
+  author: "Brendan Gregg"
+  year: 2012
+  kind: article
+  url: https://www.brendangregg.com/usemethod.html
+netflix-60s:
+  title: "Linux Performance Analysis in 60,000 Milliseconds"
+  author: "Brendan Gregg (Netflix Technology Blog)"
+  year: 2015
+  kind: article
+  url: https://netflixtechblog.com/linux-performance-analysis-in-60-000-milliseconds-accc10403c55
+flame-graphs:
+  title: "Flame Graphs"
+  author: "Brendan Gregg"
+  year: 2016
+  kind: article
+  url: https://www.brendangregg.com/flamegraphs.html
+perf-wiki:
+  title: "perf wiki"
+  author: "perf maintainers"
+  year: 2025
+  kind: docs
+  url: https://perfwiki.github.io/main/
+bpftrace:
+  title: "bpftrace reference guide"
+  author: "bpftrace project"
+  year: 2025
+  kind: docs
+  url: https://github.com/bpftrace/bpftrace/blob/master/man/adoc/bpftrace.adoc
+strace-man:
+  title: "strace(1) manual"
+  author: "strace project"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/strace.1.html
+lsof:
+  title: "lsof: LiSt Open Files"
+  author: "lsof-org"
+  year: 2025
+  kind: docs
+  url: https://github.com/lsof-org/lsof
+gcc-instrumentation:
+  title: "GCC manual: Program Instrumentation Options (stack protector)"
+  author: "Free Software Foundation"
+  year: 2025
+  kind: docs
+  url: https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html
+uefi-spec:
+  title: "UEFI Specification"
+  author: "UEFI Forum"
+  year: 2024
+  kind: spec
+  url: https://uefi.org/specifications
+grub-manual:
+  title: "GNU GRUB Manual"
+  author: "Free Software Foundation"
+  year: 2024
+  kind: docs
+  url: https://www.gnu.org/software/grub/manual/grub/grub.html
+acl-man:
+  title: "acl(5) - Access Control Lists"
+  author: "Andreas Gruenbacher (acl project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/acl.5.html
+passwd-man:
+  title: "passwd(5) - the password file"
+  author: "shadow-utils project"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/passwd.5.html
+shadow-man:
+  title: "shadow(5) - shadowed password file"
+  author: "shadow-utils project"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/shadow.5.html
+limits-conf:
+  title: "limits.conf(5) - configuration file for the pam_limits module"
+  author: "Linux-PAM project"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/limits.conf.5.html
+udev-man:
+  title: "udev(7) - Dynamic device management"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/udev.7.html
+ext4-wiki:
+  title: "Ext4 Disk Layout (ext4 wiki)"
+  author: "ext4 developers"
+  year: 2019
+  kind: docs
+  url: https://archive.kernel.org/oldwiki/ext4.wiki.kernel.org/index.php/Ext4_Disk_Layout.html
+zfs-docs:
+  title: "OpenZFS documentation"
+  author: "OpenZFS project"
+  year: 2025
+  kind: docs
+  url: https://openzfs.github.io/openzfs-docs/
+btrfs-docs:
+  title: "BTRFS documentation"
+  author: "btrfs developers"
+  year: 2025
+  kind: docs
+  url: https://btrfs.readthedocs.io/
+v8-gc:
+  title: "Trash talk: the Orinoco garbage collector"
+  author: "Peter Marshall (V8 blog)"
+  year: 2019
+  kind: article
+  url: https://v8.dev/blog/trash-talk
+pillai-alice:
+  title: "All File Systems Are Not Created Equal: On the Complexity of Crafting Crash-Consistent Applications"
+  author: "T. S. Pillai va boshqalar"
+  year: 2014
+  kind: paper
+  url: https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai
+coffman-deadlock:
+  title: "System Deadlocks"
+  author: "E. G. Coffman, M. J. Elphick, A. Shoshani"
+  year: 1971
+  kind: paper
+  url: https://dl.acm.org/doi/10.1145/356586.356588
+x86-tso:
+  title: "x86-TSO: A Rigorous and Usable Programmer's Model for x86 Multiprocessors"
+  author: "P. Sewell, S. Sarkar, S. Owens, F. Zappa Nardelli, M. O. Myreen"
+  year: 2010
+  kind: paper
+  url: https://www.cl.cam.ac.uk/~pes20/weakmemory/cacm.pdf
+eevdf-paper:
+  title: "Earliest Eligible Virtual Deadline First: A Flexible and Accurate Mechanism for Proportional Share Resource Allocation"
+  author: "Ion Stoica, Hussein Abdel-Wahab"
+  year: 1995
+  kind: paper
+  url: https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=805acf7726282721504c8f00575d91ebfd750564
+man-mount8:
+  title: "Linux man-pages: mount(8)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/mount.8.html
+man-swapon:
+  title: "Linux man-pages: swapon(8)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/swapon.8.html
+man-fdisk:
+  title: "Linux man-pages: fdisk(8)"
+  author: "util-linux loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/fdisk.8.html
+man-systemd-oomd:
+  title: "Linux man-pages: systemd-oomd.service(8)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/systemd-oomd.service.8.html
+kerrisk-namespaces:
+  title: "Namespaces in operation (LWN series, part 1)"
+  author: "Michael Kerrisk"
+  year: 2013
+  kind: article
+  url: https://lwn.net/Articles/531114/

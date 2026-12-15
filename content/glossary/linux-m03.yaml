@@ -1,0 +1,245 @@
+- term: task_struct
+  aliases: [task_struct'lar]
+  uz: "Linux kernel'ning har bajarilish birligi (jarayon yoki thread) uchun saqlaydigan asosiy ma'lumot tuzilmasi: identifikatorlar, holat, address space, fayl jadvali, signal holati va credentials unga bog'langan."
+  course: linux
+  lesson: 17
+- term: PID
+  aliases: [PID'lar, PID'ni, process ID]
+  uz: "Jarayon yaratilganda kernel beradigan noyob musbat son. U kernel.pid_max ga yetgach aylanib, bo'shagan raqamlarni qayta ishlatadi, shuning uchun umr bo'yi noyob emas."
+  course: linux
+  lesson: 17
+- term: address space
+  aliases: [address space'i, adres maydoni]
+  uz: "Jarayonning virtual manzillar to'plami: kod, ma'lumot, heap, stack va mmap hududlari. Har jarayonda alohida bo'ladi va kernel'da mm_struct bilan ifodalanadi."
+  course: linux
+  lesson: 17
+- term: fork
+  aliases: [fork()]
+  uz: "Jarayonning deyarli to'liq nusxasini yaratuvchi system call. Ota'da qaytish qiymati bola PID'i, bolada 0; xotira copy-on-write bilan nusxalanadi."
+  course: linux
+  lesson: 18
+- term: exec
+  aliases: [execve, execve()]
+  uz: "Joriy jarayondagi dasturni yangisi bilan almashtiruvchi system call. PID, ochiq fd'lar (FD_CLOEXEC'dan tashqari) qoladi, address space va signal handler'lar almashadi."
+  course: linux
+  lesson: 18
+- term: exit status
+  aliases: [exit code, exit kodi]
+  uz: "Tugagan jarayonning holati: exit kodi yoki o'ldirgan signal raqami va core dump biti. Ota wait() bilan oladi, shell uni $? ga yozadi (signal bo'lsa 128 + raqam)."
+  course: linux
+  lesson: 18
+- term: posix_spawn
+  aliases: [posix_spawn()]
+  uz: "fork va exec o'rniga yangi dastur ishga tushiradigan standart funksiya: address space'ni nusxalamaydi, fd va atributlar o'zgarishi parametr (file actions) sifatida beriladi."
+  course: linux
+  lesson: 18
+- term: uninterruptible sleep
+  aliases: [D holati, TASK_UNINTERRUPTIBLE]
+  uz: "Jarayonning signal bilan uyg'onmaydigan kutish holati (ps da D). Kernel uni I/O kabi yarim bajarilgan amallarda ishlatadi, shuning uchun kill -9 kutish tugaguncha ta'sir qilmaydi."
+  course: linux
+  lesson: 19
+- term: WCHAN
+  aliases: [wait channel]
+  uz: "ps va /proc/<pid>/wchan ko'rsatadigan ustun: uxlayotgan jarayon kernel'ning qaysi funksiyasida kutayotgani. D holatini tashxislashda eng arzon belgi."
+  course: linux
+  lesson: 19
+- term: tracing stop
+  aliases: [t holati]
+  uz: "Jarayonni debugger yoki tracer (gdb, strace) ptrace orqali to'xtatgan holat; ps da kichik t, status faylida TracerPid kuzatuvchi PID'ini beradi."
+  course: linux
+  lesson: 19
+- term: zombie
+  aliases: [zombie'lar, zombie jarayon, zombie'ni, defunct]
+  uz: "Tugagan, lekin ota hali wait() qilmagan jarayon. Xotirasi bo'shagan, faqat PID va exit status yozuvi qoladi; ps da Z. Uni kill bilan o'ldirib bo'lmaydi, ota yig'adi."
+  course: linux
+  lesson: 20
+- term: orphan
+  aliases: [orphan'lar, orphan'ni, orphan jarayon]
+  uz: "Ota'si tugagan, o'zi esa tirik jarayon. Kernel uni eng yaqin subreaper'ga yoki PID namespace'ning PID 1'iga bog'laydi (reparenting)."
+  course: linux
+  lesson: 20
+- term: subreaper
+  aliases: [subreaper'ga, PR_SET_CHILD_SUBREAPER]
+  uz: "prctl bilan belgilangan jarayon: avlodlari orphan bo'lganda ular PID 1 o'rniga unga o'tadi. U ularni wait() bilan yig'ishi kerak."
+  course: linux
+  lesson: 20
+- term: thread group
+  aliases: [thread guruhi, thread guruhining, thread guruhiga, TGID]
+  uz: "Bitta jarayonning hamma thread'lari: ular bir PID (TGID) ni ulashadi, har birining o'z TID'i bor. CLONE_THREAD bilan yaratilgan task shu guruhga kiradi."
+  course: linux
+  lesson: 21
+- term: TID
+  aliases: [TID'i, TID'ni, thread ID, gettid]
+  uz: "Kernel'da har task'ning o'z raqami. Main thread uchun TID guruh raqamiga (TGID, ya'ni getpid) teng; boshqa thread'larniki farqli."
+  course: linux
+  lesson: 21
+- term: NPTL
+  aliases: [NPTL'da, NPTL'ni, Native POSIX Threads Library]
+  uz: "Linux'dagi POSIX thread kutubxonasi (glibc ichida). 1:1 model: har pthread_create kernel'da bitta task yaratadi."
+  course: linux
+  lesson: 21
+- term: libuv
+  aliases: [libuv'ning, libuv'ni, libuv'da]
+  uz: "Node.js ostidagi event loop va async I/O kutubxonasi. Bloklovchi ishlarni (fs, getaddrinfo) umumiy threadpool'ga beradi."
+  course: linux
+  lesson: 21
+- term: process group
+  aliases: [process group'ga, process group'da, process group'ning, process group'lar, PGID, guruh lideri]
+  uz: "Bir xil PGID ga ega jarayonlar to'plami (job). Shell har buyruq yoki pipeline uchun bitta guruh yaratadi; kill(-pgid, sig) butun guruhga signal yuboradi."
+  course: linux
+  lesson: 22
+- term: session leader
+  aliases: [session lideri, session lideriga, session'ning lideri, setsid, SID]
+  uz: "setsid() chaqirgan jarayon: yangi session'ning ID'i uning PID'iga teng. Controlling terminal'ni session lideri o'rnatadi; terminal uzilganda SIGHUP unga yuboriladi."
+  course: linux
+  lesson: 22
+- term: controlling terminal
+  aliases: [controlling terminal'ni, controlling terminal'ga, controlling terminal'da]
+  uz: "Session'dagi hamma jarayon ulashadigan terminal. Faqat foreground job undan o'qiy oladi, fon job o'qisa SIGTTIN bilan to'xtaydi; setsid qilingan session'da u yo'q."
+  course: linux
+  lesson: 22
+- term: job control
+  aliases: [job control'ning, job control'i, foreground job, background job]
+  uz: "Shell'ning jarayon guruhlarini foreground va background'ga bo'lib boshqarishi: Ctrl+C, Ctrl+Z, fg, bg. Kernel'da process group, session va terminal qoidalariga tayanadi."
+  course: linux
+  lesson: 22
+- term: SIGHUP
+  aliases: [SIGHUP'ni, SIGHUP'ga, SIGHUP'dan, hangup, nohup]
+  uz: "Controlling terminal uzilganda yoki controlling jarayon o'lganda yuboriladigan signal; default harakati jarayonni tugatish. nohup uni e'tiborsiz qoldiradi."
+  course: linux
+  lesson: 22
+- term: daemon
+  aliases: [daemon'lar, daemon'ning, daemon'ni, double fork]
+  uz: "Terminalsiz fonda ishlaydigan servis jarayoni. Klassik usul: fork, setsid, yana fork; shunda u session lideri emas va orphan sifatida init'ga o'tadi."
+  course: linux
+  lesson: 22
+- term: hidepid
+  aliases: [hidepid'ni, hidepid=n]
+  uz: "proc fayl tizimini mount qilish opsiyasi: foydalanuvchilarga boshqalarning /proc/<pid> papkasini ko'rishni yopadi."
+  course: linux
+  lesson: 23
+- term: fdinfo
+  aliases: [fdinfo'da, /proc/PID/fdinfo]
+  uz: "/proc/<pid>/fdinfo/<fd> fayli: ochiq fd ning offset (pos), ochilish bayroqlari va boshqa holati."
+  course: linux
+  lesson: 23
+- term: VmSize
+  aliases: [VmSize'ni, VmSize'da]
+  uz: "/proc/<pid>/status dagi virtual xotira hajmi (kB): xaritalangan hududlar yig'indisi, ishlatilishidan qat'i nazar. Jismoniy qismi VmRSS."
+  course: linux
+  lesson: 23
+- term: cmdline
+  aliases: [cmdline'ni, cmdline'da, /proc/PID/cmdline]
+  uz: "/proc/<pid>/cmdline: jarayonning buyruq qatori, argumentlar NUL bayt bilan ajratilgan. Zombie uchun bo'sh."
+  course: linux
+  lesson: 23
+- term: ELF
+  aliases: [ELF'ning, ELF'da, ELF'ni, ELF header, ELF fayl]
+  uz: "Executable and Linkable Format: Linux'dagi ijro fayllari, shared library va object fayllar formati. Sarlavha, program header va section header jadvallaridan iborat."
+  course: linux
+  lesson: 24
+- term: program header
+  aliases: [program header'lar, program header'ni, program header'larni, segment]
+  uz: "ELF'dagi segment yozuvi: faylning qaysi qismini qaysi virtual manzilga, qanday ruxsat bilan xaritalash kerak. execve va dynamic loader shuni o'qiydi."
+  course: linux
+  lesson: 24
+- term: PT_LOAD
+  aliases: [PT_LOAD'ni, PT_LOAD segment, LOAD segment]
+  uz: "Xotiraga yuklanadigan segment turi. p_filesz bayt fayldan olinadi; p_memsz katta bo'lsa, ortiqcha baytlar nol bilan to'ldiriladi (.bss)."
+  course: linux
+  lesson: 24
+- term: entry point
+  aliases: [entry point'i, entry point'ga, entry, e_entry]
+  uz: "ELF sarlavhasidagi dastur boshlanadigan manzil. U main emas, odatda libc'ning _start kodi."
+  course: linux
+  lesson: 24
+- term: auxv
+  aliases: [auxv'ni, auxiliary vector, AT_ENTRY, AT_BASE]
+  uz: "Kernel execve paytida jarayon stack'iga qo'yadigan AT_* juftliklar: dastur entry'si, program header manzili, loader bazasi, sahifa hajmi va boshqalar."
+  course: linux
+  lesson: 24
+- term: ELF interpreter
+  aliases: [ELF interpreter'ni, PT_INTERP, dynamic loader]
+  uz: "PT_INTERP ko'rsatgan dastur (odatda ld-linux...so): kernel dinamik binar'da boshqaruvni avval shunga beradi, u kutubxonalarni yuklaydi."
+  course: linux
+  lesson: 24
+- term: ld.so
+  aliases: [ld.so'ni, ld-linux-x86-64.so.2, ld.so.cache]
+  uz: "Dinamik binar'dan oldin ishga tushadigan loader: NEEDED kutubxonalarni qidiradi, xaritalaydi, simvollarni bog'laydi va keyin dastur entry'siga o'tadi."
+  course: linux
+  lesson: 25
+- term: shared library
+  aliases: [shared library'ni, shared object, .so fayl]
+  uz: "Ko'p jarayon o'z address space'iga xaritalaydigan kutubxona fayli (.so); kod sahifalari jarayonlar orasida ulashiladi, dasturni qayta yig'maslik bilan yangilash mumkin."
+  course: linux
+  lesson: 25
+- term: LD_PRELOAD
+  aliases: [LD_PRELOAD'ni, preload, RTLD_NEXT]
+  uz: "Loader'ga ko'rsatilgan obyektlarni boshqalardan oldin yuklashni aytadigan muhit o'zgaruvchisi: ularning simvollari birinchi topiladi, shuning uchun funksiyalarni almashtirish mumkin."
+  course: linux
+  lesson: 25
+- term: soname
+  aliases: [soname'i, SONAME, libx.so.1]
+  uz: "Kutubxonaning ABI versiyasini ko'rsatuvchi nomi (masalan libx.so.1); binar'ning NEEDED yozuvida shu nom turadi, fayl nomi emas."
+  course: linux
+  lesson: 25
+- term: RUNPATH
+  aliases: [RUNPATH'ni, RPATH, $ORIGIN]
+  uz: "Binar ichiga yozilgan kutubxona qidiruv kataloglari; LD_LIBRARY_PATH'dan keyin ko'riladi, $ORIGIN esa binar turgan katalogni bildiradi."
+  course: linux
+  lesson: 25
+- term: lazy binding
+  aliases: [lazy binding'da, BIND_NOW, eager binding]
+  uz: "Funksiya manzilini birinchi chaqiruvda bog'lash; BIND_NOW esa hamma simvolni main'dan oldin bog'laydi va yo'qolgan simvolni ishga tushishdayoq aniqlaydi."
+  course: linux
+  lesson: 25
+- term: dlopen
+  aliases: [dlopen'ni, dlsym, dlerror]
+  uz: "Dastur ishlab turganda kutubxona yuklash funksiyasi; xatoda NULL qaytaradi va dlerror matn beradi, dastur esa to'xtamaydi."
+  course: linux
+  lesson: 25
+- term: ldconfig
+  aliases: [ldconfig'ni, /etc/ld.so.conf]
+  uz: "Kutubxona kataloglarini ko'rib soname symlink'larini yasaydigan va /etc/ld.so.cache ni yangilaydigan buyruq."
+  course: linux
+  lesson: 25
+- term: rlimit
+  aliases: [rlimit'lar, resource limit, getrlimit, setrlimit]
+  uz: "Jarayonning ba'zi resurslarni (ochiq fayllar, jarayonlar soni, stack, core hajmi) qancha ishlata olishini cheklaydigan soft va hard qiymatlar juftligi; fork'da meros bo'ladi, execve'da saqlanadi."
+  course: linux
+  lesson: 26
+- term: soft limit
+  aliases: [soft limit'ni, soft limit'i]
+  uz: "Kernel aynan qo'llaydigan joriy chegara; jarayon uni 0 dan hard limit'gacha o'zi o'zgartira oladi."
+  course: linux
+  lesson: 26
+- term: hard limit
+  aliases: [hard limit'ni, hard limit'i]
+  uz: "Soft limit uchun shift: imtiyozsiz jarayon uni faqat kamaytira oladi, oshirish uchun CAP_SYS_RESOURCE kerak."
+  course: linux
+  lesson: 26
+- term: prlimit
+  aliases: [prlimit'ni, prlimit --pid]
+  uz: "Boshqa jarayonning resource limit'larini ko'rish va o'zgartirish uchun buyruq va system call; faqat ko'rsatilgan jarayonga ta'sir qiladi."
+  course: linux
+  lesson: 26
+- term: RLIMIT_NPROC
+  aliases: [RLIMIT_NPROC'ni, NPROC]
+  uz: "Real user ID bo'yicha jami jarayonlar (thread'lar) soni chegarasi; oshsa fork EAGAIN qaytaradi, root va CAP_SYS_RESOURCE egalariga qo'llanmaydi."
+  course: linux
+  lesson: 26
+- term: RLIMIT_STACK
+  aliases: [RLIMIT_STACK'ni, ulimit -s]
+  uz: "Jarayon stack'ining maksimal hajmi; chegaraga yetganda SIGSEGV yuboriladi, bu yerda default soft qiymat 8192 KB."
+  course: linux
+  lesson: 26
+- term: limits.conf
+  aliases: [limits.conf'ni, pam_limits, limits.d]
+  uz: "PAM orqali kirgan foydalanuvchilar uchun resource limit'lar fayli (domain, type, item, value); tizim servislarining limitiga ta'sir qilmaydi."
+  course: linux
+  lesson: 26
+- term: LimitNOFILE
+  aliases: [LimitNOFILE'ni, LimitNPROC, LimitCORE]
+  uz: "systemd unit'dagi parametr: servis jarayonining RLIMIT_NOFILE qiymatini belgilaydi; boshqa Limit* parametrlari ham xuddi shunday ishlaydi."
+  course: linux
+  lesson: 26

@@ -1,0 +1,241 @@
+# Linux kursi, 4-modul atamalari, darslar: 27-35.
+- term: turnaround
+  aliases: [turnaround time]
+  uz: "Job so'ralgan (navbatga kelgan) paytdan to'liq tugaguncha o'tgan vaqt: tugash vaqti minus arrival. CPU'da ishlash, navbatda kutish va I/O hammasi unga kiradi."
+  course: linux
+  lesson: 27
+- term: response time
+  aliases: [response]
+  uz: "Job navbatga kelganidan birinchi marta CPU'da ishga tushgunicha o'tgan vaqt. Interaktiv servislar uchun muhim: foydalanuvchi 'javob boshlandi' deb his qiladigan kechikish."
+  course: linux
+  lesson: 27
+- term: convoy effect
+  aliases: []
+  uz: "Uzun job CPU'ni olib turganda orqasidagi qisqa job'larning hammasi uni kutishga majbur bo'lishi. FIFO siyosatining asosiy kamchiligi: o'rtacha kutish vaqti keskin oshadi."
+  course: linux
+  lesson: 27
+- term: SJF
+  aliases: [shortest job first]
+  uz: "Tayyor job'lar orasidan eng qisqa burst'lisini tanlaydigan siyosat. Hamma job bir vaqtda kelganda o'rtacha turnaround bo'yicha optimal, lekin burst oldindan ma'lum bo'lishi va uzun job starvation'ga uchrashi mumkinligi sharti bilan."
+  course: linux
+  lesson: 27
+- term: starvation
+  aliases: [och qolish]
+  uz: "Job tayyor bo'lsa ham scheduler uni doimo boshqalardan keyinga surib, u hech qachon yoki juda uzoq CPU olmasligi. SJF va qat'iy priority siyosatlarida uchraydi."
+  course: linux
+  lesson: 27
+- term: runqueue
+  aliases: [run queue]
+  uz: "CPU'ga ishlashga tayyor, lekin hali CPU olmagan task'lar ro'yxati (Linux'da har CPU uchun alohida). Scheduling kechikishi shu navbatda o'tkazilgan vaqt."
+  course: linux
+  lesson: 27
+- term: time slice
+  aliases: [quantum, time quantum]
+  uz: "Scheduler jarayonga CPU'ni to'xtovsiz ishlatishga beradigan eng uzun vaqt bo'lagi. Tugagach, jarayon tugamagan bo'lsa ham, navbat boshqasiga o'tadi. Qisqa bo'lak response'ni yaxshilaydi, lekin context switch narxini oshiradi."
+  course: linux
+  lesson: 28
+- term: Round Robin
+  aliases: [RR]
+  uz: "Hamma tayyor job'lar navbat bilan teng time slice oladigan va slice tugagach navbat oxiriga o'tadigan siyosat. Response time past, lekin teng uzunlikdagi job'lar uchun turnaround yomon."
+  course: linux
+  lesson: 28
+- term: MLFQ
+  aliases: [multi-level feedback queue]
+  uz: "Bir necha priority navbatidan iborat scheduler: yangi job yuqorida boshlaydi, allotment'ni tugatsa pastga tushadi, vaqti-vaqti bilan hamma yuqoriga qaytariladi. Job'ning qisqa yoki uzunligini oldindan bilmay, xulq-atvoridan o'rganadi."
+  course: linux
+  lesson: 28
+- term: priority boost
+  aliases: [boost]
+  uz: "MLFQ'da har S millisekundda hamma job'ni eng yuqori navbatga qaytarish. Past navbatdagi job starvation'dan chiqadi va CPU-bound'dan interaktivga o'tgan job qayta baholanadi."
+  course: linux
+  lesson: 28
+- term: allotment
+  aliases: []
+  uz: "MLFQ'da job ma'lum navbatda sarflashi mumkin bo'lgan jami CPU vaqti. Tugagach job pastga tushadi; sarf job necha marta CPU'ni bergani qat'i nazar jami hisoblanadi."
+  course: linux
+  lesson: 28
+- term: scheduling class
+  aliases: [scheduling class'lar, scheduler class]
+  uz: "Linux scheduler'ining ustuvorlik tartibidagi qismi: deadline, real-time, fair (oddiy) va idle. Kernel avval yuqori class'dan task so'raydi, shuning uchun real-time task oddiylarni nice'dan qat'i nazar siqib chiqaradi."
+  course: linux
+  lesson: 29
+- term: nice
+  aliases: [nice qiymati, nice value, renice]
+  uz: "Oddiy (fair) jarayonning -20 dan +19 gacha nisbiy ustuvorligi. Kernel uni og'irlikka aylantiradi (nice 0 = 1024, har qadam 1.25 marta atrofida); CPU ulushi og'irlik / raqobatchilar og'irliklari yig'indisi. Faqat raqobat bo'lganda ishlaydi."
+  course: linux
+  lesson: 29
+- term: autogroup
+  aliases: [autogroup'lar]
+  uz: "Har sessiya uchun avtomatik yaratiladigan scheduler guruhi (setsid bilan). CPU avval guruhlar o'rtasida tenglashtiriladi, nice esa faqat guruh ichida ta'sir qiladi. Linux 2.6.38 dan beri mavjud, /proc/<pid>/autogroup da ko'rinadi."
+  course: linux
+  lesson: 29
+- term: SCHED_FIFO
+  aliases: []
+  uz: "Real-time siyosat (priority 1-99), time slice'siz: job bloklanguncha, yuqoriroq priority'li job siqib chiqarguncha yoki sched_yield() gacha ishlaydi. Bloklanmaydigan SCHED_FIFO job yadroni egallab oladi."
+  course: linux
+  lesson: 29
+- term: SCHED_DEADLINE
+  aliases: []
+  uz: "Job'ga priority emas, har period da kerakli runtime va deadline beriladigan siyosat (EDF va CBS). Kernel umumiy foydalanishni admission control bilan tekshiradi; sig'masa EBUSY qaytaradi."
+  course: linux
+  lesson: 29
+- term: priority inversion
+  aliases: []
+  uz: "Yuqori priority'li job past priority'li job ushlab turgan lock'ni kutganda, o'rtadagi job past job'ni siqib chiqarib ishlayveradigan holat. Priority inheritance (past job vaqtincha yuqori priority oladi) uni davolaydi."
+  course: linux
+  lesson: 29
+- term: aging
+  aliases: []
+  uz: "Priority scheduling'da job kutgan sari uning samarali priority'sini oshirish. Past ustuvorlikdagi job'ni starvation'dan qutqaradi."
+  course: linux
+  lesson: 29
+- term: vruntime
+  aliases: [virtual runtime, vruntime'i, vruntime'lar]
+  uz: "Fair scheduler'da task'ning og'irlikka normalizatsiya qilingan ish vaqti: haqiqiy vaqt * NICE_0_LOAD / og'irlik. Og'irligi kichik task'da u tezroq o'sadi. Eng kichik vruntime'li task eng kam ishlagan hisoblanadi."
+  course: linux
+  lesson: 30
+- term: min_vruntime
+  aliases: [min_vruntime'i]
+  uz: "Runqueue'dagi eng kichik vruntime'ni kuzatadigan, hech qachon kamaymaydigan qiymat. Yangi va uyg'ongan task'lar vruntime'i shu atrofga qo'yiladi, shunda ular o'tmish 'qarz'ini to'lamaydi yoki cheksiz 'avans' olmaydi."
+  course: linux
+  lesson: 30
+- term: sleeper fairness
+  aliases: []
+  uz: "Uzoq uyquda bo'lgan task uyg'onganda vruntime'i min_vruntime'dan cheklangan miqdorda (yarim latency) chapga qo'yilishi. Shu sabab interaktiv task tez ishga tushadi, lekin uyqu vaqtini 'jamg'ara' olmaydi."
+  course: linux
+  lesson: 30
+- term: EEVDF
+  aliases: [EEVDF'ning, EEVDF'da, EEVDF'ga, Earliest Eligible Virtual Deadline First]
+  uz: "Earliest Eligible Virtual Deadline First: Linux 6.6 dan fair class'ning tanlash qoidasi. Eligible task'lar orasidan eng erta virtual deadline'lisi ishga tushadi. 1995 yilda Stoica va Abdel-Wahab nashr etgan algoritm asosida."
+  course: linux
+  lesson: 31
+- term: lag
+  aliases: [lag'i, lag'ni, lag'ning]
+  uz: "EEVDF'da task'ning ideal ulushi bilan haqiqiy olgan CPU'si orasidagi farq: w * (V - vruntime). Musbat lag task'ga CPU qarz ekanini, manfiy lag ulushdan ortiq olganini bildiradi."
+  course: linux
+  lesson: 31
+- term: eligible
+  aliases: [eligible task, eligible task'lar]
+  uz: "Lag'i nolga teng yoki musbat (vruntime <= V) task. Faqat eligible task'lar EEVDF tanlovida qatnashadi, ulushidan ortiq olganlar kutadi."
+  course: linux
+  lesson: 31
+- term: virtual deadline
+  aliases: [virtual deadline'i, virtual deadline'lisi]
+  uz: "EEVDF'da task so'rovining virtual vaqtdagi muddati: vd = vruntime + slice / weight. Qisqa slice yoki katta og'irlik deadline'ni yaqinlashtiradi, eng erta deadline'li eligible task tanlanadi."
+  course: linux
+  lesson: 31
+- term: run-to-parity
+  aliases: [RUN_TO_PARITY]
+  uz: "Ishlayotgan task 0-lag nuqtasiga yetguncha yoki slice'ini tugatguncha wakeup preemption'ni to'xtatadigan kernel xususiyati. Ortiqcha context switch'ni kamaytiradi, qisqa slice'li task uchun PREEMPT_SHORT uni bekor qila oladi."
+  course: linux
+  lesson: 31
+- term: sched domain
+  aliases: [sched domain'lar, scheduling domain]
+  uz: "Load balancing hierarxiyasi: har CPU'ning domain'i bir nechta CPU'ni qamraydi (span) va group'larga bo'linadi. Pastdan yuqoriga SMT, MC (umumiy kesh), NUMA; balans domain ichida group'lar o'rtasida bo'ladi."
+  course: linux
+  lesson: 32
+- term: load balancing
+  aliases: [balans, load balance]
+  uz: "Task'larni CPU runqueue'lari o'rtasida tenglashtirish: fork/wakeup'da joylashtirish, bo'shagan CPU'ning tortib olishi (newidle) va tick'dan chaqiriladigan davriy balans (sched_balance_rq)."
+  course: linux
+  lesson: 32
+- term: CPU affinity
+  aliases: [affinity, affinity maskasi, cpus_mask]
+  uz: "Task qaysi CPU'larda ishlashi mumkinligini belgilovchi maska (sched_setaffinity, taskset, cpuset). Balans maskadan tashqariga task ko'chirmaydi, shuning uchun hamma narsani mixlash yuk tarqalishini o'chiradi."
+  course: linux
+  lesson: 32
+- term: cache-hot
+  aliases: [task_hot]
+  uz: "So'nggi sysctl_sched_migration_cost (standart 0.5 ms) ichida ishlagan, cache'i hali issiq deb hisoblangan task. Davriy balans uni ko'chirishga urinmaydi, chunki ko'chirish cache'ni buzadi."
+  course: linux
+  lesson: 32
+- term: NUMA
+  aliases: [NUMA node, NUMA balancing]
+  uz: "Non-Uniform Memory Access: xotira node'larga bo'lingan, o'z node'idagi xotiraga murojaat tez, remote node'ga sekin. NUMA balancing sahifa xatolari bo'yicha xotira va task'ni bir node'ga yaqinlashtiradi."
+  course: linux
+  lesson: 32
+- term: context switch
+  aliases: [context switch'lar, context switch'ning, context switch'lari]
+  uz: "CPU'ning bir task'ni to'xtatib boshqasini davom ettirishi: registrlar va stack saqlanadi/tiklanadi, kerak bo'lsa address space almashadi. Narxi to'g'ridan-to'g'ri qism va cache/TLB sovishidan iborat."
+  course: linux
+  lesson: 33
+- term: voluntary context switch
+  aliases: [voluntary, involuntary, nvcswch/s, cswch/s]
+  uz: "Task o'zi bloklanganda (I/O, sleep, lock) bo'ladigan almashish. Scheduler siqib chiqarganda bo'lgani involuntary. /proc/<pid>/status da voluntary_ctxt_switches va nonvoluntary_ctxt_switches."
+  course: linux
+  lesson: 33
+- term: hardirq
+  aliases: [hardirq'ning, top half]
+  uz: "Qurilma yoki taymer IRQ'iga kernel'ning birinchi, eng qisqa javobi. Uxlay olmaydi; ishning qolgani softirq, tasklet yoki workqueue'ga kechiktiriladi."
+  course: linux
+  lesson: 33
+- term: softirq
+  aliases: [softirq'lar, softirq'ning, ksoftirqd]
+  uz: "Hardirq'dan keyin kechiktirilgan ish: interrupt chiqishida ishlaydi, uxlay olmaydi. Turlari /proc/softirqs da (TIMER, NET_RX, BLOCK, SCHED, RCU va h.k.); ko'payib ketsa ksoftirqd/N thread'iga o'tadi."
+  course: linux
+  lesson: 33
+- term: workqueue
+  aliases: [workqueue'lar, kworker, kworker'lar]
+  uz: "Kechiktirilgan ishni kworker kernel thread'ida (process context) bajarish mexanizmi. Handler uxlashi va lock olishi mumkin, softirq'dan farqli."
+  course: linux
+  lesson: 33
+- term: preemption model
+  aliases: [PREEMPT_NONE, PREEMPT_DYNAMIC, preemption modellari, cond_resched]
+  uz: "Kernel-mode kod qachon siqib chiqarilishini belgilovchi rejim: none (faqat cond_resched), voluntary (cond_resched va might_sleep), full (preempt-disable qilinmagan har joyda). PREEMPT_DYNAMIC buni boot'da preempt= bilan tanlashga imkon beradi."
+  course: linux
+  lesson: 33
+- term: load average
+  aliases: [load average'ning, load average'ni, loadavg, /proc/loadavg]
+  uz: "nr_running + nr_uninterruptible ning 1, 5 va 15 daqiqalik eksponensial so'nuvchi o'rtachasi, kernel har 5 soniyada yangilaydi. Ishlayotgan, navbatdagi va D holatidagi task'larni birga sanaydi: CPU talabi emas, tizimga umumiy yuk."
+  course: linux
+  lesson: 34
+- term: nr_active
+  aliases: [nr_running, nr_uninterruptible]
+  uz: "Load average hisobidagi namuna: hamma CPU'lardagi runnable task'lar (nr_running) va uninterruptible sleep'dagilar (nr_uninterruptible) yig'indisi. nr_uninterruptible faqat barcha CPU'lar bo'yicha yig'indida mazmunli."
+  course: linux
+  lesson: 34
+- term: eksponensial so'nuvchi o'rtacha
+  aliases: [eksponensial o'rtacha, EWMA]
+  uz: "Har yangi namuna eski qiymatni exp ga ko'paytirib, namunani (1 - exp) ga ko'paytirib qo'shadigan o'rtacha: eski ma'lumot sekin unutiladi. Vaqt doimiysida (load average uchun 60, 300, 900 soniya) maqsadning 63% iga yetadi."
+  course: linux
+  lesson: 34
+- term: fixed-point
+  aliases: [fixed-point arifmetika, FSHIFT, FIXED_1]
+  uz: "Kasrli sonni butun son sifatida saqlash: kernel'da float yo'q, load average FSHIFT = 11 bit kasr bilan (FIXED_1 = 2048 birga teng) hisoblanadi, ko'rsatishda kasr qismi yuzlikka qirqiladi."
+  course: linux
+  lesson: 34
+- term: USER_HZ
+  aliases: [CLK_TCK]
+  uz: "/proc/stat dagi vaqt hisoblagichlari birligi: soniyasiga 100 tick (getconf CLK_TCK). Kernel'ning ichki HZ (bu mashinada 250) dan mustaqil; foizlar ikki surat farqidan hisoblanadi."
+  course: linux
+  lesson: 34
+- term: steal
+  aliases: ["%steal", steal vaqti, st]
+  uz: "VM'ning vCPU'si ishga tayyor bo'lsa-da, hypervisor unga fizik CPU bermagan vaqt: /proc/stat ning 8-ustuni, mpstat da %steal, vmstat da st. Doimiy noldan katta bo'lsa, host oversubscribe qilingan bo'lishi mumkin."
+  course: linux
+  lesson: 34
+- term: CFS bandwidth control
+  aliases: [bandwidth control, sched-bwc, CFS bandwidth]
+  uz: "cgroup'ga CPU tavanini berish mexanizmi: har period ichida guruh quota mikrosekund CPU oladi, tugagach keyingi period boshigacha butun guruh throttle qilinadi. Quota per-CPU runqueue'larga slice bo'laklarida beriladi."
+  course: linux
+  lesson: 35
+- term: throttling
+  aliases: [throttle, throttled, throttle bo'lgan]
+  uz: "Quota tugagach cgroup thread'larini keyingi period boshigacha ishga qo'ymaslik. cpu.stat da nr_throttled va throttled_time (v1 nanosekund, v2 throttled_usec) sanaydi; bu CPU kutish bo'lib latency'ni oshiradi."
+  course: linux
+  lesson: 35
+- term: cpu.max
+  aliases: [cpu.cfs_quota_us, cpu.cfs_period_us]
+  uz: "CPU tavani: v2 da 'MAX PERIOD' (standart 'max 100000'), v1 da cpu.cfs_quota_us va cpu.cfs_period_us juftligi. Guruh har PERIOD mikrosekundda ko'pi bilan MAX mikrosekund CPU sarflaydi; MAX nechta CPU bo'lsa ham umumiy."
+  course: linux
+  lesson: 35
+- term: cpu.weight
+  aliases: [cpu.shares]
+  uz: "CPU uchun nisbiy og'irlik: v2 da standart 100, v1 da cpu.shares standart 1024. Faqat guruhlar CPU uchun raqobatlashganda nisbatni belgilaydi; bo'sh CPU'ni cheklamaydi."
+  course: linux
+  lesson: 35
+- term: millicore
+  aliases: [millicpu, 100m, 500m, 250m]
+  uz: "Kubernetes'da CPU birligi: 1000m = 1 yadro, 100m = 0.1 CPU. requests cpu.shares ga (m * 1024 / 1000), limits quota'ga (m * period / 1000) aylanadi."
+  course: linux
+  lesson: 35

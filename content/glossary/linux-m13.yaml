@@ -1,0 +1,160 @@
+- term: USE method
+  aliases: [USE metodi]
+  uz: "Performance tahlil metodi: har bir resurs (CPU, xotira, disk, tarmoq) uchun utilization, saturation va errors tekshiriladi. Resurslar ro'yxati bo'yicha tizimli yuradi va tor bo'g'inni tez toraytiradi."
+  course: linux
+  lesson: 106
+- term: saturation
+  aliases: [saturation'ni, saturation'ga, saturated]
+  uz: "Resurs qo'shimcha ishni qabul qila olmay, ish navbatda turishi darajasi: CPU'da run queue, diskda so'rovlar navbati, xotirada reclaim yoki swap. Latency aynan saturation boshlanganda keskin o'sadi."
+  course: linux
+  lesson: 106
+- term: PSI
+  aliases: [Pressure Stall Information]
+  uz: "Kernel'ning resurs bosimi o'lchovi (`/proc/pressure/cpu`, `memory`, `io`): vazifalar resursni kutib turgan vaqt ulushini 10, 60 va 300 soniyalik oynalarda beradi. Saturation'ni to'g'ridan-to'g'ri ko'rsatadi."
+  course: linux
+  lesson: 106
+- term: strace
+  aliases: [strace'ni, strace'dan, strace bilan, strace ostida]
+  uz: "Jarayonning barcha system call'larini (nom, argument, qaytish qiymati, errno, vaqt) kuzatuvchi asbob. `ptrace` orqali ishlaydi va jarayonni sezilarli sekinlashtiradi."
+  course: linux
+  lesson: 107
+- term: ptrace
+  aliases: [ptrace(2), ptrace'ni, ptrace orqali]
+  uz: "Bir jarayon (tracer) boshqasini (tracee) kuzatishi va boshqarishi uchun system call. strace va gdb shunga tayanadi; tracee har syscall'da yoki signal'da to'xtaydi, tracer uning registrlari va xotirasini o'qiydi."
+  course: linux
+  lesson: 107
+- term: tracee
+  aliases: [tracee'ni, tracee'ga, tracee'dan]
+  uz: "ptrace orqali kuzatilayotgan jarayon (yoki thread). Bitta tracee'ni bir vaqtda faqat bitta tracer kuzata oladi."
+  course: linux
+  lesson: 107
+- term: errno
+  aliases: [errno'ni, errno nomi, errno'dagi]
+  uz: "System call xato bilan tugaganda (qaytish -1) kernel qaytaradigan xato kodi (ENOENT, EACCES, EAGAIN va h.k.). strace uni nomi va izohi bilan ko'rsatadi."
+  course: linux
+  lesson: 107
+- term: perf
+  aliases: [perf'ni, perf'dan, perf bilan, perf'ning]
+  uz: "Linux'ning profiling va hodisa sanash asbobi (`perf stat`, `perf record`, `perf report`). Kernel'ning `perf_event` interfeysidan foydalanadi va jarayonni to'xtatmasdan CPU vaqti qayerga ketayotganini namunalar bilan ko'rsatadi."
+  course: linux
+  lesson: 108
+- term: flame graph
+  aliases: [flame graph'ni, flame graph'da, flame graph'ning, flame graph'lar]
+  uz: "Namunalangan stack'larni bloklar sifatida ko'rsatadigan diagramma: kenglik shu funksiyaning namunalar ulushi, y o'qi stack chuqurligi, x o'qi alifbo tartibi (vaqt emas). Tepasi bo'sh keng blok funksiyaning o'zida ketgan CPU vaqtini bildiradi."
+  course: linux
+  lesson: 108
+- term: sampling profiler
+  aliases: [sampling profiler'lar, sampling]
+  uz: "Dasturning stack'ini belgilangan chastotada (masalan sekundiga 99 marta) suratga olib, funksiyalar bo'yicha vaqt ulushini statistik baholaydigan profiler. Dasturni deyarli sekinlashtirmaydi, lekin kam namunada aniqligi past."
+  course: linux
+  lesson: 108
+- term: folded stack
+  aliases: [folded stack'lar, folded stack'larga, folded stack'dan]
+  uz: "Flame graph uchun oraliq format: har qator `a;b;c 12` ko'rinishida, `;` bilan ajratilgan stack (chapda eng pastki frame) va shu stack'ning namunalar soni."
+  course: linux
+  lesson: 108
+- term: frame pointer
+  aliases: [frame pointer'ni, frame pointer'siz, frame pointer'lar]
+  uz: "Har funksiya o'z stack frame'ining boshini saqlaydigan registr (`rbp`); frame'lar zanjiri bo'ylab yurib stack'ni arzon yig'ish mumkin. Kompilyator uni olib tashlagan bo'lsa, `perf -g` zanjiri uziladi."
+  course: linux
+  lesson: 108
+- term: eBPF
+  aliases: [BPF, eBPF'ni, eBPF'ning, eBPF dasturi, eBPF dasturlari]
+  uz: "Kernel ichida xavfsiz bajariladigan kichik dasturlar mexanizmi: dastur yuklanganda verifier tekshiradi, JIT native kodga aylantiradi, hodisaga (tracepoint, kprobe, paket) ulanadi va natijani map'larda yig'adi."
+  course: linux
+  lesson: 109
+- term: verifier
+  aliases: [verifier'i, verifier'ga, verifier tekshiradi]
+  uz: "eBPF dasturi yuklanayotganda kernel'ning statik tahlilchisi: cheksiz sikl, noto'g'ri xotira kirishi yoki tekshirilmagan ko'rsatkich topsa, dasturni yuklashni rad etadi. Shu tufayli eBPF kernel'ni osib qo'ya olmaydi."
+  course: linux
+  lesson: 109
+- term: bpftrace
+  aliases: [bpftrace'ni, bpftrace'ning, bpftrace skripti, bpftrace'da]
+  uz: "eBPF uchun AWK uslubidagi qisqa til va asbob (`probe /filtr/ { amal }`): skriptni BPF bytecode'ga aylantirib yuklaydi va `count()`, `hist()` kabi natijalarni kernel ichida yig'adi."
+  course: linux
+  lesson: 109
+- term: tracepoint
+  aliases: [tracepoint'lar, tracepoint'ga, tracepoint'larga, tracepoint'ni, tracepoint'lari]
+  uz: "Kernel kodiga oldindan joylashtirilgan statik kuzatuv nuqtasi (masalan `sched:sched_switch`, `syscalls:sys_enter_openat`). Kprobe'dan farqli ravishda nomi va argumentlari kernel versiyalari orasida barqarorroq."
+  course: linux
+  lesson: 109
+- term: kprobe
+  aliases: [kprobe'lar, kprobe'ga, kprobe'lar]
+  uz: "Deyarli istalgan kernel funksiyasiga dinamik ulanadigan kuzatuv nuqtasi. Moslashuvchan, lekin ichki funksiya nomlariga bog'liq bo'lgani uchun kernel yangilanganda buzilishi mumkin."
+  course: linux
+  lesson: 109
+- term: BPF map
+  aliases: [BPF map'lar, BPF map'larda]
+  uz: "eBPF dasturi va user space o'rtasida umumiy ma'lumot tuzilmasi (hash yoki array). bpftrace'ning `@nom`, `count()` va `hist()` natijalari shu map'larda saqlanadi."
+  course: linux
+  lesson: 109
+- term: dmesg
+  aliases: [dmesg'ni, dmesg'da, dmesg'ga, dmesg'dagi]
+  uz: "Kernel ring buffer'ini o'qiydigan buyruq: printk xabarlari, OOM hisobotlari, driver va disk xatolari shu yerda. `-x` daraja va facility'ni, `-l` darajani filtrlaydi, `-T` vaqtni sanaga aylantiradi (suspend'dan keyin noaniq bo'lishi mumkin)."
+  course: linux
+  lesson: 110
+- term: printk
+  aliases: [printk'ni, printk'dan, printk()]
+  uz: "Kernel ichidan xabar yozish funksiyasi: xabarni 0 (emerg) dan 7 (debug) gacha daraja bilan kernel ring buffer'iga qo'shadi. `kernel.printk` sysctl'i qaysi darajalar konsolga chiqishini boshqaradi."
+  course: linux
+  lesson: 110
+- term: oops
+  aliases: [Oops, kernel oops, oops'dan]
+  uz: "Kernel kodidagi tiklanadigan xato (masalan null ko'rsatkich): stack trace va registrlar loga yoziladi, jarayon o'ldiriladi, tizim esa ko'pincha davom etadi. `kernel.panic_on_oops=1` bo'lsa oops panic'ga aylanadi."
+  course: linux
+  lesson: 110
+- term: kernel panic
+  aliases: [panic, kernel panic'dan, panic'ga]
+  uz: "Kernel davom eta olmaydigan xato: tizim to'xtaydi. `kernel.panic` qiymati nol bo'lsa kernel abadiy to'xtab turadi, musbat bo'lsa shuncha soniyadan keyin qayta yuklanadi."
+  course: linux
+  lesson: 110
+- term: tainted
+  aliases: [Tainted, tainted kernel, tainted bayrog'i, tainted holat]
+  uz: "Kernel o'zini 'ishonchsiz' deb belgilagan holat: proprietary modul, warning, out-of-tree modul va boshqa sabablar `/proc/sys/kernel/tainted` bitmaskasida saqlanadi. Sabab bartaraf etilsa ham reboot'gacha qaytmaydi."
+  course: linux
+  lesson: 110
+- term: SysRq
+  aliases: [magic SysRq, SysRq'ni, SysRq orqali]
+  uz: "Kernel'ga to'g'ridan-to'g'ri buyruq berish mexanizmi (`/proc/sysrq-trigger` ga bir harf yozish): `w` bloklangan tasklar, `m` xotira, `l` CPU backtrace, `f` OOM killer, `s`/`u`/`b` sync, read-only va reboot. `CONFIG_MAGIC_SYSRQ` kerak."
+  course: linux
+  lesson: 110
+- term: sysctl.d
+  aliases: [sysctl.d(5), /etc/sysctl.d]
+  uz: "Doimiy sysctl sozlamalari fayllari katalogi (`/etc`, `/run`, `/usr/local/lib`, `/usr/lib`). Bir xil nomli fayldan eng yuqori ustuvor katalogdagisi qoladi, keyin hamma fayl nomi bo'yicha tartiblanib qo'llanadi va keyingisi yutadi."
+  course: linux
+  lesson: 111
+- term: RLIMIT_NOFILE
+  aliases: [ulimit -n]
+  uz: "Jarayonning bir vaqtda ochiq tuta oladigan fayl deskriptorlari soni chegarasi (`ulimit -n`). Tugasa `EMFILE` xatosi chiqadi. Ko'tarilishi mumkin bo'lgan eng yuqori qiymatni `fs.nr_open` belgilaydi."
+  course: linux
+  lesson: 111
+- term: ENFILE
+  aliases: [ENFILE xatosi]
+  uz: "Butun tizim bo'yicha ochiq fayl dastaklari soni (`fs.file-max`) tugagan holat xatosi. Jarayon o'z chegarasiga (`RLIMIT_NOFILE`) yetganda esa `EMFILE` chiqadi."
+  course: linux
+  lesson: 111
+- term: event loop lag
+  aliases: [event loop kechikishi, event loop lag'i, event loop lag'ning]
+  uz: "Node.js event loop'ning keyingi iteratsiyasi rejalashtirilgandan qancha kech boshlangani (`monitorEventLoopDelay` bilan o'lchanadi). Main thread uzoq sinxron ish (masalan `pbkdf2Sync`) bajarsa lag oshadi va barcha so'rovlar kutadi."
+  course: linux
+  lesson: 112
+- term: continuous profiling
+  aliases: [doimiy profiling, continuous profiling'ni]
+  uz: "Production'da profilerni past yuk bilan doimiy ishlatib namunalarni saqlash (Parca, Pyroscope yoki eBPF asosidagi yig'uvchilar). Kam uchraydigan sekinlikni hodisadan keyin ham profil orqali ko'rish imkonini beradi."
+  course: linux
+  lesson: 112
+- term: heap snapshot
+  aliases: [Heap snapshot, heap snapshot'ni, heap snapshot'da]
+  uz: "V8 heap'idagi hamma obyekt va ularni ushlab turgan bog'lanishlarning surati (Node.js'da `--heapsnapshot-signal` bilan olinadi). Qaysi massiv yoki Map xotirani ushlab turganini (retainer) topish uchun ishlatiladi, lekin jarayonni bir necha soniya to'xtatadi."
+  course: linux
+  lesson: 112
+- term: retainer
+  aliases: [retainer'lar, retainer sifatida]
+  uz: "Heap snapshot'da obyektni tirik ushlab turgan boshqa obyekt yoki ildiz. Xotira sizishida 'kim bu Buffer'larni ushlab turibdi' savoliga retainer zanjiri javob beradi."
+  course: linux
+  lesson: 112
+- term: per-CPU
+  aliases: [per-CPU ko'rinish, per-CPU yoki]
+  uz: "Ko'rsatkichni har yadro uchun alohida ko'rish (`mpstat -P ALL`). Umumiy o'rtacha bitta yadro to'liq band bo'lganini yashirishi mumkin, shuning uchun single-threaded runtime'larda per-CPU qiymat muhim."
+  course: linux
+  lesson: 112

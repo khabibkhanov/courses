@@ -1,0 +1,215 @@
+- term: UID
+  aliases: [UID'lar, UID'ni, UID'i, GID]
+  uz: "Foydalanuvchi yoki guruhni kernel'da ifodalovchi raqam. Kernel nomlarni bilmaydi: ruxsat tekshiruvi jarayon va inode'dagi UID/GID raqamlarini solishtirish bilan bajariladi."
+  course: linux
+  lesson: 83
+- term: effective UID
+  aliases: [effective UID'ni, effective UID'i]
+  uz: "Jarayon hozir kimning huquqi bilan harakat qilayotganini bildiruvchi UID. Setuid dastur ishga tushganda u fayl egasiga o'tadi, real UID esa o'zgarmaydi."
+  course: linux
+  lesson: 83
+- term: saved set-user-ID
+  aliases: [saved UID]
+  uz: "Exec paytidagi effective UID nusxasi. Setuid dastur huquqni vaqtincha tashlab, keyin saqlangan qiymatga qaytarib olishi uchun kerak."
+  course: linux
+  lesson: 83
+- term: supplementary group
+  aliases: [supplementary group'lar, supplementary group'ni, qo'shimcha guruh, qo'shimcha guruhlar]
+  uz: "Jarayonning asosiy GID'idan tashqari a'zo bo'lgan guruhlari ro'yxati. Login paytida credential'ga nusxalanadi va fayl ruxsati tekshiruvida ishlatiladi."
+  course: linux
+  lesson: 83
+- term: NSS
+  aliases: [Name Service Switch]
+  uz: "Name Service Switch: libc funksiyalari (`getpwnam`, `getgrgid`) foydalanuvchi va guruh nomlarini `/etc/nsswitch.conf` ko'rsatgan manbalardan (fayllar, LDAP, sss) topish mexanizmi."
+  course: linux
+  lesson: 83
+- term: yescrypt
+  aliases: []
+  uz: "Parol xeshlash funksiyasi: xotira talab qiladi va GPU bilan taxmin qilishni qimmatlashtiradi. Yangi Ubuntu'da `/etc/shadow` da `$y$` prefiksi bilan ko'rinadi."
+  course: linux
+  lesson: 83
+- term: umask
+  aliases: [umask'ning, umask'dan, umask'ni]
+  uz: "Jarayonning fayl yaratish maskasi: yangi fayl rejimidan shu maskadagi bitlar o'chiriladi (`0666 & ~umask`). Hech qachon bit qo'shmaydi va `fork()` bilan meros qoladi."
+  course: linux
+  lesson: 84
+- term: setuid
+  aliases: [setuid biti, setuid bit, set-user-ID]
+  uz: "Ijro etiladigan faylda `04000` biti: `execve()` effective UID'ni ishga tushirgan foydalanuvchiga emas, fayl egasiga o'rnatadi. Interpretator skriptlarda kernel uni e'tiborsiz qoldiradi."
+  course: linux
+  lesson: 84
+- term: setgid
+  aliases: [setgid biti, set-group-ID]
+  uz: "`02000` biti. Faylda effective GID'ni fayl guruhiga o'rnatadi, katalogda esa yangi fayl va kataloglarga katalogning guruhini beradi."
+  course: linux
+  lesson: 84
+- term: sticky bit
+  aliases: [sticky biti, sticky]
+  uz: "Katalogdagi `01000` biti: katalogda `w` huquqi bo'lsa ham, fayl nomini faqat faylning egasi, katalog egasi yoki root o'chira oladi. `/tmp` shu bilan himoyalangan."
+  course: linux
+  lesson: 84
+- term: ACL
+  aliases: [ACL'li, ACL'ni, ACL'ga, ACL'dan, ACL'lar, access control list]
+  uz: "Access control list: faylga owner/group/other'dan tashqari alohida foydalanuvchi va guruhlar uchun huquq yozuvlari qo'shish mexanizmi (`setfacl`, `getfacl`). Fayl tizimida extended attribute sifatida saqlanadi."
+  course: linux
+  lesson: 85
+- term: default ACL
+  aliases: [default ACL'ni, default ACL'dan]
+  uz: "Katalogdagi ikkinchi ACL: katalogning o'ziga ta'sir qilmaydi, ichida yaratiladigan yangi fayl va kataloglarga nusxalanadi. Mavjud bo'lsa umask qo'llanmaydi."
+  course: linux
+  lesson: 85
+- term: extended attribute
+  aliases: [extended attributes, xattr, xattr'lar, xattr'ni]
+  uz: "Fayl yoki katalogga biriktirilgan `namespace.nom=qiymat` juftligi. `user`, `trusted`, `security` va `system` namespace'lari turli ruxsat qoidalariga ega."
+  course: linux
+  lesson: 85
+- term: named user
+  aliases: [named user yozuvi, named group]
+  uz: "ACL'dagi aniq bir foydalanuvchi (yoki guruh) uchun yozuv. Uning haqiqiy huquqi yozuv va mask kesishmasi bo'ladi."
+  course: linux
+  lesson: 85
+- term: capability
+  aliases: [capability'lar, capability'ni, capability'ga, capability'si, capability'lari, capabilities]
+  uz: "Root huquqining alohida bo'lagi (`CAP_NET_BIND_SERVICE`, `CAP_CHOWN`, `CAP_SYS_ADMIN` va boshqalar). Kernel imtiyozli amallarni UID 0 ga emas, mos capability'ga bog'laydi."
+  course: linux
+  lesson: 86
+- term: bounding set
+  aliases: [bounding set'dan, bounding set'ni, bounding set'ga, bounding]
+  uz: "Jarayonning capability'lari uchun qaytmas yuqori chegara (`CapBnd`): undan olib tashlangan capability hech qaysi exec'da, hatto root uchun ham qaytmaydi."
+  course: linux
+  lesson: 86
+- term: ambient capability
+  aliases: [ambient capability'lar, ambient capability'ni, ambient]
+  uz: "Capability to'plami (`CapAmb`), u fayl capability'siz oddiy dastur exec qilinganda ham permitted va effective'ga o'tadi. Ambient'ga ko'tarish uchun capability permitted va inheritable'da bo'lishi kerak."
+  course: linux
+  lesson: 86
+- term: fayl capability
+  aliases: [fayl capability'si, fayl capability'lari, fayl capability'sini, file capability]
+  uz: "Ijro etiladigan faylning `security.capability` extended attribute'iga yozilgan capability to'plami (`setcap`). Exec'da jarayon uni bounding set cheklovi ichida oladi."
+  course: linux
+  lesson: 86
+- term: no_new_privs
+  aliases: [no_new_privs bit, NoNewPrivs]
+  uz: "Jarayon va avlodlari uchun qaytarib bo'lmaydigan bit: `execve()` setuid, setgid yoki fayl capability'si orqali yangi huquq bera olmaydi."
+  course: linux
+  lesson: 86
+- term: PAM
+  aliases: [PAM'ga, PAM'dan, PAM'ni, PAM'da, Pluggable Authentication Modules]
+  uz: "Pluggable Authentication Modules: dasturlar (sudo, su, sshd) autentifikatsiyani o'zlari bajarmay, `/etc/pam.d/` dagi xizmat fayli ko'rsatgan modullar zanjiriga topshiradigan kutubxona."
+  course: linux
+  lesson: 87
+- term: sudoers
+  aliases: [sudoers'dan, sudoers'ni, sudoers'dagi, sudoers qoidasi, sudoers qoidalari]
+  uz: "`sudo` ruxsatlari yoziladigan fayl (`/etc/sudoers`, `/etc/sudoers.d/`): kim, qaysi hostda, kim nomidan, qaysi buyruqni bajarishi. Buyruqqa mos kelgan oxirgi qoida hal qiladi."
+  course: linux
+  lesson: 87
+- term: env_reset
+  aliases: [env_reset'ni]
+  uz: "sudo'ning default sozlamasi: chaqiruvchining muhit o'zgaruvchilarini tashlab, faqat xavfsizlarini qoldiradi va `HOME`, `USER`, `SUDO_USER` kabilarni o'zi o'rnatadi."
+  course: linux
+  lesson: 87
+- term: secure_path
+  aliases: []
+  uz: "sudoers sozlamasi: sudo orqali ishga tushgan buyruq uchun `PATH` ni chaqiruvchining qiymatiga emas, qat'iy ro'yxatga o'rnatadi."
+  course: linux
+  lesson: 87
+- term: authorized_keys
+  aliases: [authorized_keys'dagi, authorized_keys'ni, authorized_keys'ga]
+  uz: "Foydalanuvchining `~/.ssh/authorized_keys` fayli: serverga shu foydalanuvchi sifatida kirishga ruxsat berilgan ochiq kalitlar ro'yxati. Qator oldida `command=`, `from=`, `restrict` kabi opsiyalar bo'lishi mumkin."
+  course: linux
+  lesson: 88
+- term: known_hosts
+  aliases: [known_hosts'ga, known_hosts'ni]
+  uz: "Client tomonidagi fayl: ilgari ulangan serverlarning host key'lari. Keyingi ulanishda server kaliti shu yozuv bilan solishtiriladi; farq bo'lsa ssh ulanishni to'xtatadi."
+  course: linux
+  lesson: 88
+- term: host key
+  aliases: [host key'i, host key'ini, host key'ni]
+  uz: "sshd'ning o'z kalit juftligi (serverning shaxsi). Client uni known_hosts bilan solishtirib, to'g'ri serverga ulanayotganini tekshiradi."
+  course: linux
+  lesson: 88
+- term: fingerprint
+  aliases: [fingerprint'i, fingerprint'ni]
+  uz: "Ochiq kalit blobining xeshi (SHA256, base64 ko'rinishida). Uzun kalitni qisqa ko'rinishda solishtirish uchun ishlatiladi: `ssh-keygen -lf`."
+  course: linux
+  lesson: 88
+- term: ssh-agent
+  aliases: [agent forwarding, ssh-agent'ga]
+  uz: "Ochilgan private kalitni xotirada ushlab, jarayonlarga faqat imzolash xizmatini beradigan dastur. `SSH_AUTH_SOCK` soketi orqali ulanadi; `ssh -A` shu soketni masofaviy serverga yo'naltiradi."
+  course: linux
+  lesson: 88
+- term: StrictModes
+  aliases: []
+  uz: "sshd_config direktivasi (default yes): authorized_keys va uning yo'lidagi kataloglarning egasi va yozish ruxsatlari xavfli bo'lsa, sshd kalit faylini e'tiborsiz qoldiradi."
+  course: linux
+  lesson: 88
+- term: MAC
+  aliases: [mandatory access control, MAC'ni, MAC'ning]
+  uz: "Mandatory access control: ruxsatni fayl egasi emas, markaziy siyosat belgilaydi. Kernel avval DAC'ni, so'ng MAC'ni tekshiradi va ikkalasi ham ruxsat berishi kerak."
+  course: linux
+  lesson: 89
+- term: LSM
+  aliases: [Linux Security Modules, LSM'ning, LSM'dir]
+  uz: "Linux Security Modules: kernelning muhim nuqtalariga qo'yilgan hook'lar framework'i. SELinux, AppArmor, Landlock va capability mantig'i shu hook'larga ulanadi."
+  course: linux
+  lesson: 89
+- term: type enforcement
+  aliases: [type enforcement'ning, type enforcement'ga]
+  uz: "SELinux'ning asosiy mexanizmi: jarayon domeni (type) va obyekt turi orasidagi amallar `allow` qoidalari bilan ruxsat qilinadi, qoida yo'q bo'lsa rad etiladi."
+  course: linux
+  lesson: 89
+- term: AppArmor
+  aliases: [AppArmor'ning, AppArmor'da, AppArmor'ni]
+  uz: "Yo'l naqshlariga asoslangan MAC moduli: har dastur uchun profile uning qaysi yo'llarga qanday huquq bilan kira olishini sanaydi. Profile'siz jarayon unconfined."
+  course: linux
+  lesson: 89
+- term: Landlock
+  aliases: [Landlock'ni, Landlock'ning, Landlock'da]
+  uz: "Oddiy foydalanuvchi jarayoni o'zini va bolalarini cheklaydigan stackable LSM: ruleset yaratiladi, qoidalar qo'shiladi va `landlock_restrict_self` bilan qaytarib bo'lmas qilib qo'llanadi."
+  course: linux
+  lesson: 89
+- term: seccomp
+  aliases: [seccomp'ning, seccomp'ni, seccomp'da, seccomp filtri]
+  uz: "Jarayon o'zi uchun tizim chaqiruvlarini cheklaydigan kernel mexanizmi: filter rejimida BPF dasturi har chaqiruvda ruxsat, errno yoki jarayonni o'ldirish haqida qaror qaytaradi."
+  course: linux
+  lesson: 90
+- term: cBPF
+  aliases: [classic BPF, klassik BPF]
+  uz: "Klassik Berkeley Packet Filter: akkumulyator va bir necha ko'rsatma (ld, jeq, ret) dan iborat kichik dastur. seccomp filtrlari shu tilda yoziladi."
+  course: linux
+  lesson: 90
+- term: seccomp_data
+  aliases: [seccomp_data'ning]
+  uz: "Filtr dasturi ko'radigan 64 baytlik struktura: tizim chaqiruv raqami, arch, instruction pointer va oltita argument qiymati."
+  course: linux
+  lesson: 90
+- term: SIGSYS
+  aliases: [SIGSYS'ni, SIGSYS bilan]
+  uz: "Noto'g'ri tizim chaqiruvi signali. seccomp KILL_PROCESS jarayonni shu signal bilan tugatadi (shell chiqish kodi 128 + 31 = 159), TRAP esa uni jarayonga yuboradi."
+  course: linux
+  lesson: 90
+- term: allow-list
+  aliases: [allow-list'ni, allow-list'ga, allow-list'da]
+  uz: "Faqat ruxsat etilgan tizim chaqiruvlari sanalgan ro'yxat; qolgani rad etiladi. Deny-list'dan ishonchli, chunki noma'lum va yangi chaqiruvlar o'z-o'zidan rad etiladi."
+  course: linux
+  lesson: 90
+- term: NX
+  aliases: [NX bit, NX'ni, no-execute]
+  uz: "No-execute: sahifa jadvalidagi bit, ma'lumot sahifalarini (stack, heap) bajarib bo'lmaydigan qiladi. Stack'ga yozilgan kod SIGSEGV beradi; ELF'da GNU_STACK `RW` bo'lsa NX yoqilgan."
+  course: linux
+  lesson: 91
+- term: stack canary
+  aliases: [canary, canary'ni, canary'ning, stack canary'ni]
+  uz: "Funksiya stack kadrida return manzili oldiga qo'yiladigan tasodifiy qiymat; chiqishdan oldin tekshiriladi, o'zgargan bo'lsa jarayon `stack smashing detected` bilan to'xtaydi."
+  course: linux
+  lesson: 91
+- term: KASLR
+  aliases: [KASLR'ni, KASLR'ning, KASLR'da]
+  uz: "Kernel address space layout randomization: kernel kodining bazasi boot paytida siljitiladi (`CONFIG_RANDOMIZE_BASE`). Kernel manzillari sizsa, uning qiymati yo'qoladi."
+  course: linux
+  lesson: 91
+- term: PIE
+  aliases: [PIE'siz, PIE'ni, position-independent executable]
+  uz: "Position-independent executable: istalgan manzilga yuklanishi mumkin bo'lgan dastur. ASLR dastur kodini faqat PIE bo'lsa tasodifiy joylashtiradi."
+  course: linux
+  lesson: 91
