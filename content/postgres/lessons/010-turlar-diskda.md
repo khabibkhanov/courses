@@ -30,8 +30,8 @@ quiz:
     explain: "Alignment turning hajmiga emas, typalign belgisiga bog'liq: uuid ning typalign = c (char alignment), ya'ni 1 bayt chegarasi, shuning uchun padding kerak emas. Laboratoriyada pg_type: uuid 16 bayt, c. Aksincha bigint, float8 va timestamptz 8 bayt hajmli va d alignment talab qiladi."
   - q: "Quyidagi ustunlar to'plami uchun qaysi tartib qator hajmini eng kichik qiladi: smallint, boolean, bigint, int, boolean (hammasi NOT NULL, text yo'q)?"
     options:
-      - "smallint, boolean, boolean, int, bigint"
-      - "boolean, boolean, smallint, int, bigint"
+      - "smallint, bigint, boolean, int, boolean"
+      - "boolean, bigint, smallint, int, boolean"
       - "bigint, int, smallint, boolean, boolean"
       - "int, bigint, smallint, boolean, boolean"
     answer: 2

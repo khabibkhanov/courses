@@ -38,20 +38,12 @@ quiz:
     explain: "Pin buffer'ni almashtirishdan himoya qiladi: pin'langan buffer boshqa sahifa uchun olinmaydi. README: skan joriy sahifani u bilan ishlab bo'lguncha ushlab turishi mumkin, lekin pin transaction chegarasidan o'tmaydi. Laboratoriyada kursorni yopgandan keyin pin'langan buffer 0 ga tushdi. Shuning uchun uzoq ochiq kursor yoki skan sahifaning cleanup lock'ini (VACUUM va pruning uchun kerak) kechiktirishi mumkin."
   - q: "Backend yangi sahifani o'qimoqchi, clock hand ko'rsatgan buffer dirty, pin'lanmagan va usage_count = 0. Nima bo'ladi?"
     options:
-      - "Backend buffer'ni darhol yangi sahifa bilan ustidan yozadi, o'zgarishlar yo'qoladi"
       - "Backend avval dirty sahifani diskka yozadi (WAL shu sahifaning LSN'igacha yozilgan bo'lishi kerak), keyin buffer'ni yangi sahifaga beradi"
+      - "Backend buffer'ni darhol yangi sahifa bilan ustidan yozadi, o'zgarishlar yo'qoladi"
       - "Backend dirty buffer'ni o'tkazib yuboradi va hech qachon ishlatmaydi"
       - "Backend checkpoint tugashini kutadi"
-    answer: 1
-    explain: "README: tanlangan buffer dirty bo'lsa, uni qayta ishlatishdan oldin yozish kerak. Sahifani diskka yozishdan oldin uning o'zgarishlarini tasvirlovchi WAL yozuvlari diskka tushgan bo'lishi shart (sahifa LSN'i, 8-dars; 73-dars). Backend yozishi sekin yo'l: shu sababli background writer va checkpointer oldindan dirty sahifalarni yozib boradi."
-  - q: "pg_buffercache orqali 128 MB shared_buffers bilan jami nechta buffer ko'rinadi va nega?"
-    options:
-      - "16384: 128 MB / 8 KB, har buffer bitta sahifa"
-      - "128: bir buffer bitta megabayt"
-      - "131072: bir buffer bitta kilobayt"
-      - "Soni jadvallar soniga bog'liq"
     answer: 0
-    explain: "shared_buffers = 128MB va BLCKSZ = 8 KB, ya'ni 128 * 1024 / 8 = 16384 buffer. pg_buffercache bufferid bo'yicha har buffer uchun bir qator qaytaradi, ishlatilmaganlarning maydonlari bufferid'dan tashqari NULL. Laboratoriyada count(*) aynan 16384 chiqdi."
+    explain: "README: tanlangan buffer dirty bo'lsa, uni qayta ishlatishdan oldin yozish kerak. Sahifani diskka yozishdan oldin uning o'zgarishlarini tasvirlovchi WAL yozuvlari diskka tushgan bo'lishi shart (sahifa LSN'i, 8-dars; 73-dars). Backend yozishi sekin yo'l: shu sababli background writer va checkpointer oldindan dirty sahifalarni yozib boradi."
   - q: "Quyidagilardan qaysi biri dirty buffer'ni diskka yozmaydi?"
     options:
       - "Background writer"
@@ -63,18 +55,18 @@ quiz:
   - q: "Nega buffer'ning content lock'i bilan pin bir narsa emas?"
     options:
       - "Ular bir xil, faqat nomi boshqa"
-      - "Pin buffer'ni almashtirishdan saqlaydi va uzoq ushlanishi mumkin; content lock sahifa ma'lumotiga kirish huquqi, qisqa muddatli (shared/exclusive)"
       - "Pin faqat yozish uchun, content lock faqat o'qish uchun"
+      - "Pin buffer'ni almashtirishdan saqlaydi va uzoq ushlanishi mumkin; content lock sahifa ma'lumotiga kirish huquqi, qisqa muddatli (shared/exclusive)"
       - "Content lock disk fayliga, pin esa xotiraga tegishli"
-    answer: 1
+    answer: 2
     explain: "README: sahifa bilan ishlash uchun avval pin, so'ng kerakli content lock olinadi. Sahifadan tuple o'qish uchun pin va kamida shared lock, tuple qo'shish yoki xmin/xmax o'zgartirish uchun exclusive lock kerak; tuple'ni topgach lock'ni qo'yib yuborib, pin ushlanib qolishi mumkin. Content lock qisqa, pin esa uzun bo'la oladi. PostgreSQL 19 da share-exclusive rejimi qo'shilgan."
   - q: "shared_buffers ni 25% RAM atrofida boshlash tavsiyasi (hujjat) nega 'ko'proq doim yaxshi' emas?"
     options:
-      - "PostgreSQL 40% dan ortiq RAM'ni umuman ishlatolmaydi"
+      - "PostgreSQL OS page cache'ga ham tayanadi; hujjat 40% dan ortiq ajratish kam hollarda yaxshiroq ishlashini aytadi, katta shared_buffers esa max_wal_size ni ham oshirishni talab qiladi"
       - "Ko'p shared_buffers PostgreSQL'ni sekin ishga tushiradigan yagona sabab"
       - "Katta shared_buffers jadval fayllarini siqib qo'yadi"
-      - "PostgreSQL OS page cache'ga ham tayanadi; hujjat 40% dan ortiq ajratish kam hollarda yaxshiroq ishlashini aytadi, katta shared_buffers esa max_wal_size ni ham oshirishni talab qiladi"
-    answer: 3
+      - "PostgreSQL 40% dan ortiq RAM'ni umuman ishlatolmaydi"
+    answer: 0
     explain: "Hujjat dedicated server uchun 25% RAM'ni boshlang'ich qiymat deydi, 40% dan ortig'i kamdan-kam yaxshi ishlaydi, chunki OS keshi ham ishtirok etadi (double buffering, 15-dars). Katta shared_buffers ko'proq dirty ma'lumot to'plashi mumkin, shu sabab max_wal_size ham oshiriladi. Bu chegara qat'iy emas va ish yukiga bog'liq: o'lchash kerak (92-dars)."
 task:
   title: "Sovuq kesh"
@@ -189,7 +181,7 @@ Keshda joy tugaganda victim tanlanadi. PostgreSQL oddiy clock-sweep ishlatadi:
 3. Strelka ko'rsatgan buffer pin'langan yoki usage count > 0 bo'lsa, tegilmaydi: usage count bittaga kamayadi va strelka keyingisiga o'tadi.
 4. Pin'lanmagan va usage count = 0 bo'lgan birinchi buffer victim bo'ladi.
 
-Natija: sahifa qanchalik tez-tez ishlatilsa, strelkaning shuncha ko'p aylanishiga chidaydi (eng ko'pi 5 aylanish), bir marta o'qilgan sahifa esa tez siqib chiqariladi. Bu LRU emas: vaqt tartibi saqlanmaydi, faqat "yaqinda ishlatilganmi" degan qo'pol belgi bor. Buning arzonligi asosiy ustunlik: usage count'ni oshirish buffer sarlavhasi uchun baribir olinadigan lock ichida bajariladi.
+Natija: sahifa qanchalik tez-tez ishlatilsa, strelkaning shuncha ko'p aylanishiga chidaydi (eng ko'pi 5 aylanish), bir marta o'qilgan sahifa esa tez siqib chiqariladi. Bu LRU emas: vaqt tartibi saqlanmaydi, faqat "yaqinda ishlatilganmi" degan qo'pol belgi bor. Buning arzonligi asosiy ustunlik: usage count buffer holatining bir qismi bo'lib, pin qilinganda atomik amal bilan oshiriladi, alohida tartib saqlash kerak emas.
 
 ### Dirty buffer va kim yozadi
 

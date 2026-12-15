@@ -27,7 +27,7 @@ quiz:
       - "Ko'p sahifalarda visibility map'da all-visible biti o'rnatilmagan, shuning uchun tuple ko'rinishini tekshirish uchun heap'ga borishga to'g'ri keladi"
       - "Heap Fetches doim qatorlar soniga teng bo'ladi"
     answer: 2
-    explain: "Indeks yozuvida tuple ko'rinishi haqida ma'lumot yo'q. Planner heap sahifasi VM'da all-visible bo'lsa, heap'ga bormaydi; bit yo'q bo'lsa, har qator uchun sahifani tekshiradi. Odatda bit VACUUM bilan o'rnatiladi, shuning uchun yangi yuklangan yoki ko'p o'zgargan jadvalda Heap Fetches katta bo'ladi. Laboratoriyada VACUUM'dan keyin 0, bitta UPDATE'dan keyin 1 edi."
+    explain: "Indeks yozuvida tuple ko'rinishi haqida ma'lumot yo'q. Executor heap sahifasi VM'da all-visible bo'lsa, heap'ga bormaydi; bit yo'q bo'lsa, har qator uchun sahifani tekshiradi. Odatda bit VACUUM bilan o'rnatiladi, shuning uchun yangi yuklangan yoki ko'p o'zgargan jadvalda Heap Fetches katta bo'ladi. Laboratoriyada VACUUM'dan keyin 0, bitta UPDATE'dan keyin 1 edi."
   - q: "all-visible bit o'rnatilgan sahifada bitta qatorga UPDATE qilindi. VM'da nima bo'ladi?"
     options:
       - "Hech narsa: VM faqat VACUUM bilan o'zgaradi"
@@ -52,14 +52,6 @@ quiz:
       - "6176 sahifaning tartib raqami"
     answer: 1
     explain: "Har sahifa uchun bitta bayt saqlanadi, ya'ni 256 ta kategoriya, 8 KB sahifada qadam 8192/256 = 32 bayt. 6176 = 193 * 32. Qiymat 'shuncha va undan ko'p bo'sh joy bor' degan konservativ taxmin, aniq bayt soni emas."
-  - q: "Quyidagilardan qaysi biri to'g'ri: indekslarda FSM va VM bormi?"
-    options:
-      - "Ikkalasi ham hamma indeksda bor"
-      - "Indekslarda FSM ham, VM ham yo'q"
-      - "Hash'dan tashqari indeksda FSM bor (u faqat butunlay bo'sh sahifalarni kuzatadi), VM esa faqat jadvalda, indekslarda yo'q"
-      - "VM indeksda bor, FSM faqat jadvalda"
-    answer: 2
-    explain: "Hujjat: hash'dan tashqari har heap va indeks relation'ida FSM bor; indeks uchun faqat butunlay ishlatilmayotgan sahifalar kuzatiladi, chunki indeks yozuvi joyi kalit tartibi bilan belgilanadi. VM esa faqat heap sahifalari uchun: 'indexes do not have VMs'. Laboratoriyada yangi indeksning _fsm va _vm hajmi 0 edi."
   - q: "VACUUM (FREEZE) dan keyin pg_visibility_map_summary 18 / 18 qaytardi (all_visible / all_frozen). all-frozen bitning foydasi nima?"
     options:
       - "Sahifadagi tuple'larni o'zgartirib bo'lmaydi"
@@ -164,7 +156,7 @@ VM har heap sahifasi uchun ikki bit saqlaydi:
 - **all-visible**: sahifadagi hamma tuple hozirgi va kelajakdagi hamma tranzaksiyaga ko'rinadi. Ya'ni sahifada VACUUM tozalashi kerak bo'lgan hech narsa yo'q (o'lik tuple'lar yo'q).
 - **all-frozen**: sahifadagi hamma tuple muzlatilgan. Anti-wraparound VACUUM ham bu sahifani qayta ko'rmaydi, sahifa o'zgarmaguncha.
 
-Ikki foydasi bor. Birinchi, VACUUM all-visible sahifalarni o'tkazib yuboradi, shuning uchun katta, ko'p o'zgarmaydigan jadvalda u arzon (30-31-darslar), all-frozen sahifalar esa muzlatish (32-dars) ishini ham kamaytiradi. Ikkinchi, index-only scan indeksdagi yozuv uchun tuple ko'rinishini heap'ga bormasdan hal qila oladi (41-darsda batafsil): indeks yozuvida xmin/xmax yo'q, shuning uchun planner sahifa VM'da all-visible bo'lsa heap'ga bormaydi, aks holda ko'rinishni tekshirish uchun sahifaga o'tadi. `EXPLAIN (ANALYZE)` dagi `Heap Fetches` aynan shu o'tishlar soni.
+Ikki foydasi bor. Birinchi, VACUUM all-visible sahifalarni o'tkazib yuboradi, shuning uchun katta, ko'p o'zgarmaydigan jadvalda u arzon (30-31-darslar), all-frozen sahifalar esa muzlatish (32-dars) ishini ham kamaytiradi. Ikkinchi, index-only scan indeksdagi yozuv uchun tuple ko'rinishini heap'ga bormasdan hal qila oladi (41-darsda batafsil): indeks yozuvida xmin/xmax yo'q, shuning uchun executor sahifa VM'da all-visible bo'lsa heap'ga bormaydi, aks holda ko'rinishni tekshirish uchun sahifaga o'tadi. `EXPLAIN (ANALYZE)` dagi `Heap Fetches` aynan shu o'tishlar soni.
 
 Bitlarning hayot sikli hujjatda shunday: bit o'rnatilganda shart rost bo'lishi kafolatlanadi (konservativ), o'rnatilmagan bo'lsa ham shart rost bo'lishi mumkin. Hujjat "bitlarni faqat VACUUM o'rnatadi, o'zgartiruvchi har operatsiya o'chiradi" deydi. PostgreSQL 19 release notes qo'shimcha qiladi: skan ham, pruning paytida sahifa all-visible bo'lib chiqsa, uni belgilashi mumkin (avval faqat VACUUM va `COPY ... FREEZE` qila olardi). Kodda (`heap_page_prune_opt`) bu faqat so'rov jadvalni o'zgartirmasligi plan vaqtida ma'lum bo'lganda va sahifa deyarli to'lgan bo'lganda (bo'sh joy 10% dan kam yoki fillfactor chegarasi) amalga oshadi. Misol qismida buni ko'ramiz.
 

@@ -14,7 +14,7 @@ sources:
   - id: suzuki
     note: "Concurrency Control bobi (5-bob): transaction snapshot va ko'rinish qoidalari tushuntirilishi; bu darsdagi har bir fakt 19 hujjati va manba kodi bilan qayta tekshirilgan"
 quiz:
-  - q: "Snapshot 100:110:102,105 ko'rinishida. Quyidagi xid'lardan qaysi biri bu snapshot uchun 'tugagan' hisoblanadi (commit bo'lgan bo'lsa tuple'lari ko'rinadi)?"
+  - q: "Snapshot 102:110:102,105 ko'rinishida. Quyidagi xid'lardan qaysi biri bu snapshot uchun 'tugagan' hisoblanadi (commit bo'lgan bo'lsa tuple'lari ko'rinadi)?"
     options:
       - "105: u xmin va xmax orasida"
       - "110: u xmax'ga teng, ya'ni oxirgi hisobga olingan xid"
@@ -73,7 +73,7 @@ quiz:
 task:
   title: "Snapshot qoidasini SQL bilan yozish"
   prompt: |
-    `snap` jadvalida bitta snapshot (`100:110:102,105,108`), `xact_log` jadvalida esa 95 dan 112 gacha bo'lgan xid'lar va ularning yakuniy natijasi (`committed`: commit bo'lgan yoki rollback qilingan) turibdi. `xact_log` snapshot'dan keyingi yakuniy holatni ko'rsatadi: masalan 102 va 105 snapshot'dan keyin commit bo'lgan.
+    `snap` jadvalida bitta snapshot (`102:110:102,105,108`), `xact_log` jadvalida esa 95 dan 112 gacha bo'lgan xid'lar va ularning yakuniy natijasi (`committed`: commit bo'lgan yoki rollback qilingan) turibdi. `xact_log` snapshot'dan keyingi yakuniy holatni ko'rsatadi: masalan 102 va 105 snapshot'dan keyin commit bo'lgan.
 
     `answer` view'si har xid uchun `state` ustunini hisoblashi kerak:
 
@@ -84,7 +84,7 @@ task:
     Boshlang'ich view faqat `xid < xmax` ni tekshiradi va xip ro'yxatini unutgan. Uni to'g'rilang (`pg_snapshot_xmin`, `pg_snapshot_xmax`, `pg_snapshot_xip` yoki `pg_visible_in_snapshot` dan foydalaning). Tekshiruv view natijasini aniq xid'lar bo'yicha solishtiradi.
   lang: sql
   starter: |
-    create table snap as select '100:110:102,105,108'::pg_snapshot as s;
+    create table snap as select '102:110:102,105,108'::pg_snapshot as s;
     create table xact_log (xid xid8 primary key, committed boolean not null);
     insert into xact_log
     select x::text::xid8, x not in (99, 103, 107)
@@ -99,7 +99,7 @@ task:
 
     select state, count(*) from answer group by state order by state;
   solution: |
-    create table snap as select '100:110:102,105,108'::pg_snapshot as s;
+    create table snap as select '102:110:102,105,108'::pg_snapshot as s;
     create table xact_log (xid xid8 primary key, committed boolean not null);
     insert into xact_log
     select x::text::xid8, x not in (99, 103, 107)
@@ -360,7 +360,7 @@ Bir buyruq ichida `bump()` qator qo'shdi. `cnt_stable()` chaqiruvchi buyruqning 
 Starter `xid < xmax` qoidasi bilan cheklanadi va xip ro'yxatini unutgan, shuning uchun snapshot olingandan keyin commit bo'lgan 102, 105 va 108 ni `visible` deb ko'rsatadi.
 
 ```pg run
-create table snap as select '100:110:102,105,108'::pg_snapshot as s;
+create table snap as select '102:110:102,105,108'::pg_snapshot as s;
 create table xact_log (xid xid8 primary key, committed boolean not null);
 insert into xact_log
 select x::text::xid8, x not in (99, 103, 107)

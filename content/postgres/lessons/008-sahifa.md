@@ -171,7 +171,7 @@ Narxi: har tuple uchun qo'shimcha 4 bayt va bitta qo'shimcha o'tish. Foydasi: sa
 
 ## Chuqurroq: header maydonlari va chegaralar
 
-`PageHeaderData` 24 bayt va to'qqiz maydondan iborat. `pageinspect` ning `page_header` funksiyasi ularni ustun sifatida beradi:
+`PageHeaderData` 24 bayt va sakkiz maydondan iborat. `pageinspect` ning `page_header` funksiyasi ularni ustun sifatida beradi (`pd_pagesize_version` ikki ustunga bo'linadi):
 
 | Ustun | Maydon | Ma'nosi |
 |---|---|---|

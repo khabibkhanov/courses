@@ -57,9 +57,9 @@ quiz:
       - "Ikkalasi ham olib tashlangan"
       - "CLUSTER faqat tablespace'ni o'zgartiradi"
       - "VACUUM FULL jadvalni tartiblaydi, CLUSTER esa joyni qaytaradi"
-      - "Yangi REPACK buyrug'i ikkalasini birlashtiradi: CLUSTER REPACK ... USING INDEX ga teng, eski buyruqlar moslik uchun qolgan; REPACK (CONCURRENTLY) ACCESS EXCLUSIVE lock'siz ishlaydi, lekin MVCC-xavfsiz emas"
+      - "Yangi REPACK buyrug'i ikkalasini birlashtiradi: CLUSTER REPACK ... USING INDEX ga teng, eski buyruqlar moslik uchun qolgan; REPACK (CONCURRENTLY) ACCESS EXCLUSIVE lock'ni faqat oxirgi almashtirishda qisqa muddatga oladi, lekin MVCC-xavfsiz emas"
     answer: 3
-    explain: "Release notes: REPACK VACUUM FULL va CLUSTER o'rnini egallaydi, eski buyruqlar moslik uchun saqlangan. CLUSTER hujjati uni 'REPACK ... USING INDEX ga ekvivalent' deb tavsiflaydi. CONCURRENTLY varianti jadvalni bloklamaydi, lekin hujjat ogohlantiradi: u MVCC-safe emas (eski snapshot'li tranzaksiya commit'dan keyin jadvalni bo'sh ko'rishi mumkin)."
+    explain: "Release notes: REPACK VACUUM FULL va CLUSTER o'rnini egallaydi, eski buyruqlar moslik uchun saqlangan. CLUSTER hujjati uni 'REPACK ... USING INDEX ga ekvivalent' deb tavsiflaydi. CONCURRENTLY varianti ishning asosiy qismida SHARE UPDATE EXCLUSIVE lock bilan ishlaydi (ACCESS EXCLUSIVE faqat oxirgi almashtirishda), lekin hujjat ogohlantiradi: u MVCC-safe emas (eski snapshot'li tranzaksiya commit'dan keyin jadvalni bo'sh ko'rishi mumkin)."
   - q: "id ustuni uchun correlation -0.98. Bu nimani anglatadi?"
     options:
       - "Indeks buzilgan"
@@ -68,14 +68,6 @@ quiz:
       - "Statistika hali to'planmagan"
     answer: 2
     explain: "Correlation -1 dan +1 gacha. Hujjat: qiymat -1 yoki +1 ga yaqin bo'lsa index scan arzonroq baholanadi, chunki tasodifiy diskka murojaat kamayadi. Planner narxni correlation kvadrati orqali hisoblaydi, shuning uchun -0.98 va +0.98 teng. Nolga yaqin qiymat tartibsizlikni bildiradi."
-  - q: "Nega tez-tez UPDATE bo'ladigan jadvalda CLUSTER natijasi uzoq turmaydi va fillfactor bu yerda nima beradi?"
-    options:
-      - "UPDATE yangi versiyani qayerda joy bo'lsa o'sha yerga yozadi, shu sabab tartib buziladi; fillfactor < 100 bo'lsa yangi versiya imkon qadar eski sahifada qoladi va tartib uzoqroq saqlanadi"
-      - "fillfactor CLUSTER'ni avtomatik takrorlaydi"
-      - "UPDATE qatorni har doim jadval oxiriga yozadi, fillfactor buni o'zgartirmaydi"
-      - "Tartib buzilmaydi: CLUSTER doim indeksga ergashadi"
-    answer: 0
-    explain: "Hujjat aynan shunday deydi: fillfactor 100 dan kichik bo'lsa, yangilangan qator joy yetsa o'sha sahifada qoladi (HOT uchun ham foydali, 13-dars). Joy yetmasa yangi versiya FSM ko'rsatgan boshqa sahifaga ketadi (12-dars) va tartib buziladi. Davriy qayta klasterlash baribir kerak bo'ladi."
 task:
   title: "Jadvalni indeks tartibiga keltirish"
   prompt: |
@@ -144,12 +136,12 @@ Correlation faqat ustunning tartibi bilan o'lchanadi, har ustun uchun alohida. `
 
 `CLUSTER jadval USING indeks` jadvalni yangi faylga, indeks tartibida qayta yozadi. Hujjat tafsilotlari:
 
-- jadvalga `ACCESS EXCLUSIVE` lock olinadi: operatsiya davomida o'qish ham, yozish ham to'xtaydi (70-dars);
+- jadvalga `ACCESS EXCLUSIVE` lock olinadi: operatsiya davomida o'qish ham, yozish ham to'xtaydi (65-dars);
 - jadval va hamma indekslarning yangi nusxasi yoziladi, shuning uchun ularning yig'indisiga teng bo'sh joy kerak. Agar planner ketma-ket skan va saralashni tanlasa, jadval hajmicha vaqtinchalik fayl ham kerak bo'ladi;
 - operatsiya bir martalik: keyingi `INSERT` va `UPDATE` tartibni saqlamaydi. Kerak bo'lsa buyruq takrorlanadi; `fillfactor` < 100 tartibni uzoqroq saqlaydi, chunki o'zgargan qator sahifada joy yetsa o'sha sahifada qoladi;
 - planner statistikasi avtomatik yangilanmaydi: CLUSTER'dan keyin `ANALYZE` kerak.
 
-PostgreSQL 19 da yangi `REPACK` buyrug'i `VACUUM FULL` va `CLUSTER` o'rnini egallaydi, eski buyruqlar moslik uchun qoldirilgan. `CLUSTER` hujjati uni `REPACK ... USING INDEX` ga ekvivalent deydi; `REPACK` `ANALYZE` va `VERBOSE` opsiyalarini ham beradi, jarayonni `pg_stat_progress_repack` ko'rsatadi. `REPACK (CONCURRENTLY)` jadvalni `ACCESS EXCLUSIVE` lock'siz qayta yozadi, lekin hujjat ogohlantiradi: u MVCC-safe emas (commit'dan keyin eski snapshot jadvalni bo'sh ko'rishi mumkin) va band jadvalda ish oxirida xato bilan tugashi ham mumkin. VACUUM FULL, pg_repack va bloat haqida 33-darsda.
+PostgreSQL 19 da yangi `REPACK` buyrug'i `VACUUM FULL` va `CLUSTER` o'rnini egallaydi, eski buyruqlar moslik uchun qoldirilgan. `CLUSTER` hujjati uni `REPACK ... USING INDEX` ga ekvivalent deydi; `REPACK` `ANALYZE` va `VERBOSE` opsiyalarini ham beradi, jarayonni `pg_stat_progress_repack` ko'rsatadi. `REPACK (CONCURRENTLY)` ishning asosiy qismini `SHARE UPDATE EXCLUSIVE` lock bilan bajaradi, `ACCESS EXCLUSIVE` esa faqat oxirgi almashtirishda va odatda qisqa muddatga olinadi, lekin hujjat ogohlantiradi: u MVCC-safe emas (commit'dan keyin eski snapshot jadvalni bo'sh ko'rishi mumkin) va juda ko'p parallel o'zgarish bo'lsa (taxminan 104 million qatordan ortiq) xato bilan tugaydi. VACUUM FULL, pg_repack va bloat haqida 33-darsda.
 
 CLUSTER indeksni "clustering indeksi" sifatida eslab qoladi (`pg_index.indisclustered`; `ALTER TABLE ... CLUSTER ON`/`SET WITHOUT CLUSTER` bilan qo'lda boshqariladi). Indeks ko'rsatilmasa, shu belgilangan indeks ishlatiladi.
 
@@ -365,7 +357,7 @@ select 'indeks mavjud va yaroqli' as test,
 ## Qachon qo'llamaslik kerak
 
 - Doim CLUSTER qilmang. Jadval qatorlarini indeks bo'yicha tartiblash faqat ma'lum bir indeks bo'yicha range so'rovlar yoki bitta kalit bilan ko'p qator oladigan so'rovlar ustun bo'lganda foyda beradi. Tasodifiy bitta qator qidiruvida tartibning ahamiyati yo'q (hujjat ham shunday deydi).
-- Ish vaqtida CLUSTER, VACUUM FULL yoki oddiy REPACK ishga tushirmang: ularning hammasi `ACCESS EXCLUSIVE` lock oladi va jadval operatsiya davomida mavjud emas. Katta jadvalda bu soatlar bo'lishi mumkin. `REPACK (CONCURRENTLY)` lock'siz, lekin MVCC-safe emas va qo'shimcha resurs (replication slot, qo'shimcha WAL) talab qiladi.
+- Ish vaqtida CLUSTER, VACUUM FULL yoki oddiy REPACK ishga tushirmang: ularning hammasi `ACCESS EXCLUSIVE` lock oladi va jadval operatsiya davomida mavjud emas. Katta jadvalda bu soatlar bo'lishi mumkin. `REPACK (CONCURRENTLY)` ACCESS EXCLUSIVE lock'ni faqat oxirida qisqa oladi, lekin MVCC-safe emas va qo'shimcha resurs (replication slot, qo'shimcha WAL) talab qiladi.
 - Bo'sh joy yetishmayotgan diskda CLUSTER qilmang: jadval va indekslarning to'liq yangi nusxasi kerak. Disk to'lib qolishi xavfi bor.
 - Tartib bir martalik, deb tez o'zgaradigan jadvalda umid qilmang. Har UPDATE tartibni buzadi: bunday jadval uchun fillfactor < 100 va davriy qayta klasterlash yoki boshqa yechim (partitioning, 88-dars; ma'lumotni vaqt bo'yicha bo'lish) kerak.
 - Faqat correlation past ekanini ko'rib CLUSTER'ga shoshilmang. Avval so'rov haqiqatan ko'p sahifa o'qiyotganini `EXPLAIN (ANALYZE, BUFFERS)` bilan tekshiring. Ustunga yaxshi mos indeks (masalan, covering indeks, 41-dars) yoki Index Only Scan muammoni jadvalni qayta yozmasdan hal qilishi mumkin.
@@ -385,5 +377,5 @@ select 'indeks mavjud va yaroqli' as test,
 - Heap tartibsiz; B-tree indeks tartiblangan. `pg_stats.correlation` (-1..+1) ular qanchalik mos kelishini ko'rsatadi, planner narxni correlation kvadrati bo'yicha baholaydi. Laboratoriyada bir xil range so'rov tartibli jadvalda 43, sochilgan jadvalda 787 buffer murojaati talab qildi.
 - Correlation past bo'lsa planner Bitmap Heap Scan yoki ketma-ket skanni tanlaydi; CLUSTER (PostgreSQL 19 da `REPACK ... USING INDEX`) jadvalni indeks tartibida yangi faylga qayta yozadi.
 - CLUSTER `ACCESS EXCLUSIVE` lock oladi, jadval va indekslar hajmicha bo'sh joy talab qiladi, bir martalik (keyingi o'zgarishlar tartibni buzadi: laboratoriyada correlation 1 dan 0.5 dan pastga tushdi) va statistikani o'zi yangilamaydi: `ANALYZE` kerak.
-- PostgreSQL 19 da `REPACK` `VACUUM FULL` va `CLUSTER` o'rnini egallaydi (eski buyruqlar qolgan); `REPACK (CONCURRENTLY)` lock'siz, lekin MVCC-safe emas.
+- PostgreSQL 19 da `REPACK` `VACUUM FULL` va `CLUSTER` o'rnini egallaydi (eski buyruqlar qolgan); `REPACK (CONCURRENTLY)` ACCESS EXCLUSIVE lock'ni faqat oxirida qisqa oladi, lekin MVCC-safe emas.
 - Tablespace fayllar file system'da qayerda turishini belgilaydi (`pg_default`, `pg_global`, `CREATE TABLESPACE ... LOCATION`), qator tartibiga ta'sir qilmaydi. Keyingi modul: tranzaksiyalar va MVCC (17-dars).

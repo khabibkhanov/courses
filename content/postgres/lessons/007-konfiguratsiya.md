@@ -346,7 +346,7 @@ HINT: Available values: local, remote_write, remote_apply, on, off.
 
 `max_connections` (postmaster) sessiyada o'zgarmaydi va xabar buni aytadi. `block_size` (internal) umuman o'zgarmaydi. Noto'g'ri enum qiymat rad etiladi. `current_setting(name, true)` mavjud bo'lmagan parametr uchun xato o'rniga NULL qaytaradi. `set_config(..., false)` oddiy `SET` ga teng, `true` esa `SET LOCAL` ga: qiymat faqat tranzaksiya ichida, `ROLLBACK` dan keyin sessiya qiymati (12MB) qaytadi.
 
-To'rtinchi blok: doimiy qatlamlar. Laboratoriyada postmaster yo'q, shuning uchun `pg_reload_conf()` signalni yubora olmaydi: u ham ogohlantirish beradi, ham qiymatni qo'llamaydi. Shu sababli `ALTER SYSTEM` ning faylga yozilganini `pg_file_settings` dan, hali qo'llanmaganini `pg_settings` dan ko'rsatamiz.
+To'rtinchi blok: doimiy qatlamlar. Laboratoriyada postmaster yo'q, shuning uchun reload signalini yuboradigan jarayon ham yo'q va `pg_reload_conf()` ga tayanmaymiz. Shu sababli `ALTER SYSTEM` ning faylga yozilganini `pg_file_settings` dan, hali qo'llanmaganini `pg_settings` dan ko'rsatamiz.
 
 ```pg run
 alter system set work_mem = '32MB';

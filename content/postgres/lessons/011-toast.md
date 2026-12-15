@@ -39,7 +39,7 @@ quiz:
   - q: "text ustuni ustiga oddiy B-tree indeks yaratilganda xato chiqdi: index row size 6408 exceeds btree version 4 maximum 2704. TOAST nega buni hal qilmadi?"
     options:
       - "Indeks yozuvlari TOAST'dan umuman foydalanmaydi"
-      - "Indeks yozuvi 8 KB dan katta bo'lolmaydi, 6392 esa 8192 dan kichik, shuning uchun xato soxta"
+      - "Indeks yozuvi 8 KB dan katta bo'lolmaydi, 6408 esa 8192 dan kichik, shuning uchun xato soxta"
       - "Indeks yozuvidagi qiymat siqilishi mumkin, lekin tashqariga chiqarib bo'lmaydi; siqilgandan keyin ham katta bo'lsa, B-tree sahifasining uchdan biri chegarasidan oshadi"
       - "TOAST faqat PRIMARY KEY bo'lmagan indekslarda ishlaydi"
     answer: 2
@@ -59,7 +59,7 @@ quiz:
       - "Ha: 1500 bayt hammasi tashqariga chiqariladi"
       - "Faqat default_toast_compression = pglz bo'lsa"
     answer: 0
-    explain: "TOAST ustun qiymatiga emas, butun qator hajmiga qaraydi: qator toast_tuple_target (default'da 8 KB sahifada 2040 bayt) dan oshsagina siqish yoki tashqariga ko'chirish sinaladi. 1550 baytli qator o'z holicha asosiy sahifada turadi. Siqish usuli (pglz yoki lz4) bunga aloqador emas."
+    explain: "TOAST ustun qiymatiga emas, butun qator hajmiga qaraydi: qator toast_tuple_target (default'da 8 KB sahifada 2032 bayt) dan oshsagina siqish yoki tashqariga ko'chirish sinaladi. 1550 baytli qator o'z holicha asosiy sahifada turadi. Siqish usuli (pglz yoki lz4) bunga aloqador emas."
   - q: "Asosiy jadvalning tuple'ida tashqarida saqlangan 5 MB li qiymat o'rnida nima turadi?"
     options:
       - "5 MB ning birinchi 2 KB si, qolgani TOAST jadvalida"
@@ -127,7 +127,7 @@ TOAST faqat o'zgaruvchan uzunlikli (varlena) turlarda ishlaydi: `text`, `varchar
 
 ### Qachon ishga tushadi
 
-TOAST qiymatga emas, qatorga qaraydi. Yangi tuple yozilayotganda uning hajmi `TOAST_TUPLE_THRESHOLD` dan oshsa (8 KB sahifada qator 4 tadan sig'adigan eng katta hajm, ya'ni default'da 2040 bayt, hujjatda "normally 2 kB"), TOAST kodi qatorni qisqartirishga kirishadi. U ustunlarni kattaligi bo'yicha ko'rib chiqadi, siqadi va/yoki tashqariga ko'chiradi, qator `TOAST_TUPLE_TARGET` (default'da yana 2040) dan kichik bo'lguncha yoki foyda qolmaguncha. Natijada qator 2 KB dan oshmasa TOAST'ga umuman tegilmaydi: 1500 baytlik matn o'z holicha sahifada turadi. Chegara har jadval uchun `ALTER TABLE ... SET (toast_tuple_target = N)` bilan o'zgartiriladi (N 128 bayt dan sahifa hajmi minus header gacha, faqat yangi tuple'larga ta'sir qiladi).
+TOAST qiymatga emas, qatorga qaraydi. Yangi tuple yozilayotganda uning hajmi `TOAST_TUPLE_THRESHOLD` dan oshsa (8 KB sahifada qator 4 tadan sig'adigan eng katta hajm, ya'ni default'da 2032 bayt (manba kodida `MaximumBytesPerTuple(4)`; hujjat 2040 deb yozadi, lekin 1996 baytlik chunk hajmi 2032 dan chiqadi), hujjatda "normally 2 kB"), TOAST kodi qatorni qisqartirishga kirishadi. U ustunlarni kattaligi bo'yicha ko'rib chiqadi, siqadi va/yoki tashqariga ko'chiradi, qator `TOAST_TUPLE_TARGET` (default'da yana 2032) dan kichik bo'lguncha yoki foyda qolmaguncha. Natijada qator 2 KB dan oshmasa TOAST'ga umuman tegilmaydi: 1500 baytlik matn o'z holicha sahifada turadi. Chegara har jadval uchun `ALTER TABLE ... SET (toast_tuple_target = N)` bilan o'zgartiriladi (N 128 bayt dan sahifa hajmi minus header gacha, faqat yangi tuple'larga ta'sir qiladi).
 
 ### Siqish va tashqi saqlash
 
@@ -401,7 +401,7 @@ Aggregate (actual rows=1.00 loops=1)
         Buffers: shared hit=1
 ```
 
-`a` (`EXTERNAL`) qiymati 64 000 bayt, siqilmagan (`a_comp` = `NULL`). `b` da `lz4` uni 59 574 baytga siqdi. 50 qatordan faqat birinchi 100 belgini o'qiganda `a` 159 buffer, `b` 509 buffer sarfladi: siqilgan qiymatni to'liq o'qib ochish kerak, siqilmaganidan esa faqat birinchi chunk'lar olinadi. Narxi: siqilmagan qiymat siqilganidan 7 foizdan ko'proq joy oladi (64 000 va 59 574 bayt); yaxshi siqiladigan matnda farq ancha katta bo'ladi.
+`a` (`EXTERNAL`) qiymati 64 000 bayt, siqilmagan (`a_comp` = `NULL`). `b` da `lz4` uni 59 574 baytga siqdi. 50 qatordan faqat birinchi 100 belgini o'qiganda `a` 159 buffer, `b` 509 buffer sarfladi: `lz4` bilan siqilgan qiymatdan prefiks olish uchun ham butun siqilgan qiymat o'qiladi (`pglz` da manba kodi faqat yetarli bo'lakni oladi), siqilmaganidan esa faqat birinchi chunk'lar olinadi. Narxi: siqilmagan qiymat siqilganidan 7 foizdan ko'proq joy oladi (64 000 va 59 574 bayt); yaxshi siqiladigan matnda farq ancha katta bo'ladi.
 
 Indeks yozuvining cheklovi.
 
@@ -480,7 +480,7 @@ TOAST bilan bog'liq kuzatiladigan narsalar:
 
 ## Xulosa
 
-- Tuple sahifalar orasida bo'linmaydi, shuning uchun qator 2 KB (`TOAST_TUPLE_THRESHOLD`, 8 KB sahifada 2040 bayt) dan oshganda TOAST ustun qiymatlarini siqadi va/yoki TOAST jadvaliga ko'chiradi.
+- Tuple sahifalar orasida bo'linmaydi, shuning uchun qator 2 KB (`TOAST_TUPLE_THRESHOLD`, 8 KB sahifada 2032 bayt) dan oshganda TOAST ustun qiymatlarini siqadi va/yoki TOAST jadvaliga ko'chiradi.
 - Tashqi qiymat jadvalga biriktirilgan `pg_toast.pg_toast_<oid>` jadvalida 1996 baytlik chunk'lar bo'lib turadi; asosiy tuple'da 18 baytlik pointer qoladi (qiymat hajmiga bog'liq emas) va `HEAP_HASEXTERNAL` bayrog'i o'rnatiladi.
 - To'rt strategiya: `PLAIN`, `EXTENDED` (default, avval siqadi, keyin tashqariga), `EXTERNAL` (siqishsiz, qisman o'qish uchun), `MAIN`. `SET STORAGE` faqat yangi qiymatlarga ta'sir qiladi. PostgreSQL 19 da default siqish usuli `lz4`.
 - UPDATE'da o'zgarmagan tashqi qiymat qayta yozilmaydi; o'zgargan qiymat butunlay yangi chunk'lar bilan yoziladi va eskilari VACUUM kutadi.

@@ -30,7 +30,7 @@
   lesson: 1
 - term: autovacuum launcher
   aliases: []
-  uz: "Autovacuum ishini koordinatsiya qiluvchi doimiy fon jarayoni: kerak bo'lganda jadvallarga autovacuum worker'larni ishga tushiradi. autovacuum o'chirilsa, launcher ishlamaydi."
+  uz: "Autovacuum ishini koordinatsiya qiluvchi doimiy fon jarayoni: kerak bo'lganda jadvallarga autovacuum worker'larni ishga tushiradi. autovacuum o'chirilsa launcher odatda ishlamaydi, lekin xid wraparound xavfi bo'lsa tizim baribir autovacuum'ni ishga tushiradi."
   course: postgres
   lesson: 1
 - term: io worker

@@ -15,10 +15,10 @@ quiz:
   - q: "Soat 03:00 da 40 GB jadvalni to'liq o'qiydigan hisobot ketma-ket skan (Seq Scan) bilan ishlaydi, shared_buffers = 8GB. Ertalab OLTP so'rovlar sekinlashmaydi. Buning asosiy sababi nima?"
     options:
       - "Hisobot indeks orqali ishlaydi va shared buffers'ni ishlatmaydi"
-      - "Katta ketma-ket skan butun shared buffers'ga emas, o'ziga ajratilgan kichik ring buffer'ga sahifa o'qiydi va uni qayta-qayta ishlatadi, shuning uchun boshqa foydali sahifalarni siqib chiqarmaydi"
-      - "PostgreSQL katta jadvallarni umuman keshlamaydi"
       - "Hisobot OS keshiga to'g'ridan-to'g'ri yozadi"
-    answer: 1
+      - "PostgreSQL katta jadvallarni umuman keshlamaydi"
+      - "Katta ketma-ket skan butun shared buffers'ga emas, o'ziga ajratilgan kichik ring buffer'ga sahifa o'qiydi va uni qayta-qayta ishlatadi, shuning uchun boshqa foydali sahifalarni siqib chiqarmaydi"
+    answer: 3
     explain: "Jadval shared_buffers'ning to'rtdan biridan katta bo'lsa (bu yerda 2 GB dan), heap skan bulk-read strategiyasini oladi: sahifalar kichik halqa buffer'larida aylanadi. Laboratoriyada 5000 sahifalik jadval ketma-ket o'qilgach keshda atigi 98 sahifa qoldi, 'normal' strategiya bilan o'qiladigan kichik jadval esa to'liq (18 ta) keshga tushdi. Aks holda kecha hisobot butun keshni o'zining bir martalik sahifalari bilan to'ldirardi."
   - q: "shared_buffers = 8GB. Jadval hajmi qanchadan oshganda ketma-ket skan ring (bulk-read) strategiyasini ishlatadi?"
     options:
@@ -60,14 +60,6 @@ quiz:
       - "Halqadagi buffer'lar doim dirty bo'ladi, shuning uchun ring amalda oddiy strategiyaga aylanadi (README)"
     answer: 3
     explain: "README: dirty bo'lgan va LSN'i yangilangan ring buffer'ini qayta ishlatishdan oldin WAL'ni yozish va flush qilish kerak bo'lardi, shuning uchun bunday buffer halqadan chiqariladi va keyin oddiy clock sweep tanlaydi. Ring faqat o'qiydigan (yoki ko'pi bilan hint bit yozadigan) skanlar uchun yaxshi ishlaydi; hamma sahifani o'zgartiradigan UPDATE/DELETE'da ring samarasiz."
-  - q: "Server 64 GB RAM'da, shared_buffers = 48GB (75%). Nega bu odatda yomon g'oya?"
-    options:
-      - "Hamma jadval avtomatik ikki nusxada saqlanadi"
-      - "PostgreSQL OS page cache'ga ham tayanadi: shared buffers'ga ko'p xotira berilsa, OS keshi va boshqa ehtiyojlarga (backend'lar, work_mem) joy kam qoladi; hujjat 40% dan ortig'i kamdan-kam yaxshiroq ishlashini aytadi"
-      - "PostgreSQL 32 GB dan katta shared_buffers'ni ishga tushirolmaydi"
-      - "RAM'ning 75% ni ishlatish OS tomonidan taqiqlangan"
-    answer: 1
-    explain: "Hujjat dedicated server uchun 25% dan boshlashni tavsiya qiladi; 40% dan ortiq ajratish kamdan-kam yaxshiroq ishlaydi, chunki PostgreSQL OS keshiga ham tayanadi. Bundan tashqari backend'lar (work_mem, maintenance_work_mem) va OS'ning o'zi xotira talab qiladi, katta shared_buffers esa max_wal_size ni ham oshirishni talab qiladi. Aniq qiymat ish yukiga bog'liq."
   - q: "Ikki karra keshlash (double buffering) nima?"
     options:
       - "Bir sahifa ham shared buffers'da, ham OS page cache'da bo'lishi mumkin: bir xil ma'lumot ikki joyda xotira egallaydi, shuning uchun samarali kesh hajmi ikki keshning yig'indisidan kam"
@@ -151,7 +143,7 @@ README va `freelist.c` uchta ring strategiyasini belgilaydi:
 | bulk write | `COPY ... FROM`, `CREATE TABLE AS` | 16 MB, lekin `shared_buffers` ning 1/8 qismidan ko'p emas |
 | vacuum | `VACUUM`, `ANALYZE` | `vacuum_buffer_usage_limit`, default 2MB |
 
-Oddiy sahifa o'qish (indeks skan, kichik jadvallar, UPDATE) ring ishlatmaydi: oddiy clock sweep.
+Oddiy sahifa o'qish (indeks skan, kichik jadvallar, yangi versiyani yozish) ring ishlatmaydi: oddiy clock sweep.
 
 ### Bulk read: threshold va o'lcham
 

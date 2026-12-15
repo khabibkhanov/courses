@@ -73,7 +73,7 @@ quiz:
 task:
   title: "Tuple ko'rinishini SQL bilan yozish"
   prompt: |
-    `versions` jadvalida 12 ta tuple versiyasi (`created_by` shu versiyani yaratgan xid, `deleted_by` o'chirgan xid), `xact_log` da xid'larning yakuniy natijasi (`committed`), `snap` da bitta snapshot (`100:110:102,105,108`) turibdi. Xid 99, 103 va 107 rollback qilingan, qolganlari commit bo'lgan. `deleted_by` NULL bo'lsa tuple o'chirilmagan.
+    `versions` jadvalida 12 ta tuple versiyasi (`created_by` shu versiyani yaratgan xid, `deleted_by` o'chirgan xid), `xact_log` da xid'larning yakuniy natijasi (`committed`), `snap` da bitta snapshot (`102:110:102,105,108`) turibdi. Xid 99, 103 va 107 rollback qilingan, qolganlari commit bo'lgan. `deleted_by` NULL bo'lsa tuple o'chirilmagan.
 
     `visible_versions` view'si snapshot uchun ko'rinadigan `id` larni qaytarishi kerak:
 
@@ -83,7 +83,7 @@ task:
     Boshlang'ich `committed_before` funksiyasi faqat `xact_log` ga qaraydi va snapshot'ni unutgan. Uni snapshot bilan to'ldiring (`pg_visible_in_snapshot` dan foydalaning).
   lang: sql
   starter: |
-    create table snap as select '100:110:102,105,108'::pg_snapshot as s;
+    create table snap as select '102:110:102,105,108'::pg_snapshot as s;
     create table xact_log (xid xid8 primary key, committed boolean not null);
     insert into xact_log
     select x::text::xid8, x not in (99, 103, 107)
@@ -107,7 +107,7 @@ task:
 
     select array_agg(id order by id) as visible_ids from visible_versions;
   solution: |
-    create table snap as select '100:110:102,105,108'::pg_snapshot as s;
+    create table snap as select '102:110:102,105,108'::pg_snapshot as s;
     create table xact_log (xid xid8 primary key, committed boolean not null);
     insert into xact_log
     select x::text::xid8, x not in (99, 103, 107)
@@ -387,7 +387,7 @@ Keyingi `FOR UPDATE` tranzaksiyasi (xid 3) oxirgi tuple'ga `xmax_` 3 yozdi va ba
 Starter `committed_before` funksiyasi faqat `xact_log` ga qaraydi. Natijada snapshot olingandan keyin commit bo'lgan 102, 105 va 108 "tugagan" deb hisoblanadi va ba'zi qatorlar noto'g'ri hal qilinadi (5, 8, 9 va 4 ning natijasi teskari).
 
 ```pg run
-create table snap as select '100:110:102,105,108'::pg_snapshot as s;
+create table snap as select '102:110:102,105,108'::pg_snapshot as s;
 create table xact_log (xid xid8 primary key, committed boolean not null);
 insert into xact_log
 select x::text::xid8, x not in (99, 103, 107)

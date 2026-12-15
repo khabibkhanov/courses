@@ -62,11 +62,11 @@ quiz:
     explain: "Foydali ish faqat tranzaksiya ichida bajariladi. Ko'p klient so'rovlar orasida ilova kodida yoki tarmoqda bo'ladi, shu paytda server ulanishi bo'sh turishi o'rniga boshqa klientga beriladi. Natija: PostgreSQL'da oz backend va ProcArray'da oz o'rin. Cheklov: 'idle in transaction' klient server ulanishini band qiladi (28-darsda), shuning uchun tranzaksiyani qisqa ushlash zarur."
   - q: "Ulanish byudjetini hisoblashda qaysi xato eng ko'p uchraydi?"
     options:
-      - "Faqat bitta ilova nusxasi (instance) pool hajmini hisoblash va nusxalar sonini unutish: 8 nusxa x 10 ulanish = 80, 10 emas"
       - "max_connections ni superuser_reserved_connections ga qo'shish"
       - "Pool hajmini max_connections ning o'ziga teng qilib qo'yish: ilovalar sonidan qat'i nazar xavfsiz"
       - "Autovacuum worker'lar sonini ham ilova ulanishlariga qo'shib, byudjetni ikki baravar kamaytirish"
-    answer: 0
+      - "Faqat bitta ilova nusxasi (instance) pool hajmini hisoblash va nusxalar sonini unutish: 8 nusxa x 10 ulanish = 80, 10 emas"
+    answer: 3
     explain: "Ilova ulanishlari instansiyalar soni x pool hajmi ko'rinishida ko'payadi; rolling deploy paytida eski va yangi nusxa bir vaqtda ishlaydi, shuning uchun byudjetda zaxira kerak. Darsdagi mashq aynan shu hisobni qiladi: foydalanish mumkin bo'lgan slotlar (max_connections minus zaxira slotlar) va so'ralgan ulanishlar (instance x pool_size)."
 task:
   title: "Ulanish byudjeti: sig'adimi?"
