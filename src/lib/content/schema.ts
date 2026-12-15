@@ -9,6 +9,9 @@ export const courseSchema = z.object({
   audience: z.string().min(1),
   order: z.number().int(),
   color: z.string().regex(/^#[0-9a-f]{6}$/i),
+  /** Bosh sahifadagi katalog filtrlari uchun (src/lib/catalog.ts). */
+  category: z.enum(["asoslar", "tillar", "arxitektura", "xavfsizlik"]),
+  level: z.enum(["boshlangich", "orta", "ilgor"]),
   /** Dars fayllari formati: qarang `loaders/`. */
   format: z.enum(["lessons-md", "clean-code"]),
   passScore: z.number().gt(0).lte(1),

@@ -329,3 +329,9 @@ figure[data-rehype-pretty-code-figure] span {
     scroll-behavior: auto !important;
   }
 }
+
+/* Bosh sahifa: boshlangan kurs bo'lmasa "Davom ettirish" o'rniga zaxira blok (continue-learning.tsx). */
+.continue:not(:has(li)) .continue-list,
+.continue:has(li) .continue-empty {
+  display: none;
+}

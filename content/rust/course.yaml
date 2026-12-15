@@ -10,6 +10,8 @@ description: >-
 audience: "Boshqa tilda (masalan, Node.js/TypeScript, Go yoki Python) tajribasi bor dasturchilar uchun. Rust'ni bilish shart emas: til noldan, lekin dasturlash asoslarini qayta tushuntirmasdan o'rgatiladi. Asosiy e'tibor Rust'ga xos g'oyalarga: ownership, borrow checker, tiplar tizimi va xavfsiz concurrency. Misollar real servislar atrofida: telemetriya, buyurtmalar, to'lovlar."
 order: 6
 color: "#ce422b"
+category: tillar
+level: orta
 format: clean-code
 passScore: 1
 library:

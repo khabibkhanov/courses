@@ -2,9 +2,10 @@ import Link from "next/link";
 import { listCourses, publishedNumbers, syllabus } from "@/lib/content";
 import { siteStats, RUNNABLE_LANGUAGES } from "@/lib/stats";
 import { faqItems } from "@/lib/faq";
-import { MetroHero } from "@/components/metro-hero";
-import { CourseCta } from "@/components/course-cta";
 import { FaqList } from "@/components/faq-list";
+import { CourseCatalog } from "@/components/course-catalog";
+import { ContinueLearning } from "@/components/continue-learning";
+import type { CatalogCourse } from "@/lib/catalog";
 
 const PRINCIPLES = [
   {
@@ -34,65 +35,73 @@ const STEPS = [
 
 export default function HomePage() {
   const stats = siteStats();
-  const courses = listCourses().map((c) => {
+  const courses: CatalogCourse[] = listCourses().map((c) => {
     const all = syllabus(c);
     return {
-      course: c,
+      slug: c.slug,
+      title: c.title,
+      subtitle: c.subtitle,
+      color: c.color,
+      category: c.category,
+      level: c.level,
+      modules: c.modules.length,
       total: all.length,
       published: publishedNumbers(c),
       titles: Object.fromEntries(all.map((l) => [l.n, l.title])),
     };
   });
+  const stat = [
+    [stats.courses, "kurs"],
+    [stats.lessons, "dars"],
+    [stats.terms, "atama lug'atda"],
+    [RUNNABLE_LANGUAGES.length + 1, "til darsda ishlaydi"],
+  ] as const;
 
   return (
     <>
       <div className="mx-auto max-w-6xl px-4">
-        <section className="pt-14 pb-8 sm:pt-24">
-          <h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
-            Dasturlashni o&apos;zbek tilida, ichidan o&apos;rganing.
-          </h1>
-          <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted">
-            Computer science asoslari, toza kod, system design va Go. Har dars manbalarga tayanadi va test hamda amaliy
-            topshiriq bilan tugaydi. Ro&apos;yxatdan o&apos;tish shart emas.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a
-              href="#kurslar"
-              className="rounded-lg bg-ink px-5 py-3 font-medium text-paper hover:opacity-90"
-            >
-              Kurslarni ko&apos;rish
-            </a>
-            <Link href="/haqida" className="font-medium underline underline-offset-4 hover:no-underline">
-              Platforma haqida
-            </Link>
+        <section className="grid gap-10 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div>
+            <h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl">
+              Dasturlashni o&apos;zbek tilida, ichidan o&apos;rganing.
+            </h1>
+            <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-muted">
+              Har dars manbalarga tayanadi va test hamda amaliy topshiriq bilan tugaydi. Kod darsning ichida ishlaydi.
+              Ro&apos;yxatdan o&apos;tish shart emas.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href="#kurslar" className="rounded-lg bg-ink px-5 py-3 font-medium text-paper hover:opacity-90">
+                Kurslarni ko&apos;rish
+              </a>
+              <Link href="/haqida" className="font-medium underline underline-offset-4 hover:no-underline">
+                Platforma haqida
+              </Link>
+            </div>
           </div>
-
-          <dl className="mt-12 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
-            {[
-              [stats.courses, "kurs"],
-              [stats.lessons, "dars"],
-              [stats.terms, "atama lug'atda"],
-              [RUNNABLE_LANGUAGES.length + 1, "til darsda ishlaydi"],
-            ].map(([n, label]) => (
-              <div key={label} className="border-l-2 border-ink pl-3">
-                <dt className="sr-only">{label}</dt>
-                <dd className="text-3xl font-semibold tracking-tight">{n}</dd>
-                <dd className="text-sm text-muted">{label}</dd>
-              </div>
-            ))}
-          </dl>
+          <ContinueLearning
+            courses={courses}
+            fallback={
+              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-rule">
+                {stat.map(([n, label]) => (
+                  <div key={label} className="bg-sheet p-4">
+                    <dt className="sr-only">{label}</dt>
+                    <dd className="text-3xl font-semibold tracking-tight">{n}</dd>
+                    <dd className="text-sm text-muted">{label}</dd>
+                  </div>
+                ))}
+              </dl>
+            }
+          />
         </section>
 
-        <section className="-mx-2 mb-20 sm:mx-0">
-          <MetroHero
-            lines={courses.map(({ course, published }) => ({
-              slug: course.slug,
-              title: course.title,
-              color: course.color,
-              published,
-              modules: course.modules.map((m) => ({ n: m.n, title: m.title, lessons: m.lessons.map((l) => l.n) })),
-            }))}
-          />
+        <section id="kurslar" className="mb-24 scroll-mt-20">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Kurslar</h2>
+            <p className="text-sm text-muted">
+              {stats.courses} kurs, {stats.lessons} dars
+            </p>
+          </div>
+          <CourseCatalog courses={courses} />
         </section>
 
         <section className="mb-24">
@@ -105,36 +114,6 @@ export default function HomePage() {
                 <h3 className="font-semibold">{p.title}</h3>
                 <p className="mt-2 max-w-[55ch] leading-relaxed text-muted">{p.text}</p>
               </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="kurslar" className="mb-24 scroll-mt-20">
-          <h2 className="mb-8 text-2xl font-semibold tracking-tight sm:text-3xl">Kurslar</h2>
-          <div className="border-t border-rule">
-            {courses.map(({ course, total, published, titles }) => (
-              <article
-                key={course.slug}
-                style={{ "--line": course.color } as React.CSSProperties}
-                className="grid gap-6 border-b border-rule py-10 md:grid-cols-[1fr_minmax(0,22rem)] md:gap-12"
-              >
-                <div className="relative pl-6">
-                  <span aria-hidden className="absolute top-1 bottom-1 left-0 w-1.5 rounded-full bg-line" />
-                  <h3 className="text-2xl font-semibold tracking-tight">
-                    <Link href={`/${course.slug}`} className="underline-offset-4 hover:underline">
-                      {course.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-1 text-muted">{course.subtitle}</p>
-                  <p className="mt-4 max-w-[65ch] leading-relaxed">{course.description}</p>
-                  <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-muted">
-                    <span className="font-medium text-ink">Kim uchun.</span> {course.audience}
-                  </p>
-                </div>
-                <div className="pl-6 md:pt-1 md:pl-0">
-                  <CourseCta course={course.slug} published={published} total={total} titles={titles} />
-                </div>
-              </article>
             ))}
           </div>
         </section>

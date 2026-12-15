@@ -10,6 +10,8 @@ description: >-
 audience: "Backend tajribasi bor dasturchilar uchun (masalan, Node.js/TypeScript'dan Go'ga o'tayotganlar yoki Go'ni sirtdan biladiganlar). Go sintaksisini o'qiy olish kifoya; til asoslari ham spetsifikatsiya darajasida, tuzoqlari bilan qayta ko'riladi. Misollar real servislar atrofida: telemetriya, buyurtmalar, to'lovlar."
 order: 4
 color: "#00a7c7"
+category: tillar
+level: ilgor
 format: clean-code
 passScore: 1
 library:
