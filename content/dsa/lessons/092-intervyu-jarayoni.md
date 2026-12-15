@@ -38,11 +38,11 @@ quiz:
     explain: "Phone screen raundida odatda bitta interviewer bo'ladi, shuning uchun 'pass' ekvivalenti (leaning hire va undan yuqori) olinmasa, to'liq siklga o'tilmaydi. Aniq signal chiqmagan bo'lsa, qo'shimcha phone screen taklif qilinishi mumkin. To'liq siklda esa aralash natijalar muhokama qilinadi, bu boshqa bosqich."
   - q: "indexOf bilan har bir elementni qolgan qismda qidiruvchi yechim va Set bilan bir o'tishda ishlaydigan yechim takrorsiz n = 4000 elementli massivda mos ravishda necha taqqoslash/tekshiruv qiladi?"
     options:
-      - "Ikkalasi ham 4000 qadam atrofida"
       - "7 998 000 taqqoslash va 4000 tekshiruv: birinchisi kvadratik, ikkinchisi chiziqli"
+      - "Ikkalasi ham 4000 qadam atrofida"
       - "4000 va 7 998 000: Set yechimi ko'proq ishlaydi"
       - "16 000 000 va 4000"
-    answer: 1
+    answer: 0
     explain: "Takror yo'q bo'lsa indexOf yechimi i-qadamda n - i - 1 ta element ko'radi: (n-1) + (n-2) + ... + 0 = n(n-1)/2 = 7 998 000. Set yechimi har elementga bitta has va bitta add qiladi, jami 4000 ta o'tish. Darsdagi hisoblagich aynan shu sonlarni chiqardi."
   - q: "Interviewda vaqt tugab, siz regex o'rniga split bilan chala yechim yozdingiz. Qaysi xatti-harakat yaxshiroq signal beradi?"
     options:

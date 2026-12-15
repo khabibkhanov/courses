@@ -72,7 +72,7 @@ Bu fayl DSA kursidagi har bir darsni yozish uchun yagona standart. Format Clean 
 
 ## Mashqlar (quiz)
 
-- `quiz`: 5-6 savol. Yodlash emas, tushunish: "bu kod qaysi kirishda xato beradi", "murakkablik qancha va nega", "qaysi texnika mos", "bu invariant qaysi qatorda buziladi", "keyingi qadamda pointer qayerda bo'ladi". Noto'g'ri variantlar ishonarli bo'lsin (keng tarqalgan xatolar). `answer` - 0 dan boshlanadigan indeks. **To'g'ri javob o'rnini aralashtiring** (0, 1, 2, 3 hammasi uchrasin, bitta darsda bir xil indeks ikki martadan ko'p takrorlanmasin). `explain` nega to'g'ri va nega boshqalari noto'g'ri ekanini aytadi.
+- `quiz`: 5-7 savol. Yodlash emas, tushunish: "bu kod qaysi kirishda xato beradi", "murakkablik qancha va nega", "qaysi texnika mos", "bu invariant qaysi qatorda buziladi", "keyingi qadamda pointer qayerda bo'ladi". Noto'g'ri variantlar ishonarli bo'lsin (keng tarqalgan xatolar). `answer` - 0 dan boshlanadigan indeks. **To'g'ri javob o'rnini aralashtiring** (0, 1, 2, 3 hammasi uchrasin, bitta darsda bir xil indeks ikki martadan ko'p takrorlanmasin). `explain` nega to'g'ri va nega boshqalari noto'g'ri ekanini aytadi.
 
 ## YAML ehtiyotkorligi
 

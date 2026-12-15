@@ -435,8 +435,11 @@ check("kengayish chegarasida push/pop thrashing qilmaydi", () => {
 });
 check("100000 push 300000 dan ko'p nusxalamaydi", () => {
   const a = new DynamicArray();
-  for (let i = 0; i < 100000; i++) a.push(i);
-  return a.copies <= 300000;
+  for (let i = 0; i < 100000; i++) {
+    a.push(i);
+    if (a.copies > 300000) return false; // sekin starter vaqt chegarasiga yetmasin
+  }
+  return true;
 });
 ```
 

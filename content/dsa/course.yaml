@@ -161,4 +161,4 @@ modules:
       - { n: 97, slug: mock-1, title: "Mock intervyu 1: o'rta daraja", sources: [tih, cph, skiena] }
       - { n: 98, slug: mock-2, title: "Mock intervyu 2: qiyin daraja", sources: [tih, cph, cp-algo] }
       - { n: 99, slug: mock-3, title: "Mock intervyu 3: graf va DP aralash", sources: [tih, cph, clrs] }
-      - { n: 100, slug: tayyorgarlik-rejasi, title: "Tayyorgarlik rejasi: qanday mashq qilish va takrorlash", sources: [tih, google-interview, skiena] }
+      - { n: 100, slug: tayyorgarlik-rejasi, title: "Tayyorgarlik rejasi: qanday mashq qilish va takrorlash", sources: [tih] }
