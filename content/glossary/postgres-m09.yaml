@@ -1,0 +1,145 @@
+- term: walsender
+  aliases: ["WAL sender"]
+  uz: "Primary'dagi jarayon: replikatsiya ulanishiga xizmat qilib, standby'ga WAL oqimini yuboradi. Har standby (yoki logical subscription) uchun bittadan walsender ishlaydi va max_wal_senders chegarasiga kiradi."
+  course: postgres
+  lesson: 82
+- term: walreceiver
+  aliases: ["WAL receiver"]
+  uz: "Standby'dagi jarayon: primary'ning walsender'iga ulanib WAL oqimini oladi, diskka yozadi va flush qiladi. Olingan WAL'ni qo'llash esa startup jarayonining ishi."
+  course: postgres
+  lesson: 82
+- term: streaming replikatsiya
+  aliases: ["streaming replication", "oqimli replikatsiya"]
+  uz: "Standby WAL yozuvlarini primary'dan segment tugashini kutmay, tarmoq orqali uzluksiz oladi va qo'llaydi. Natija: primary'ning baytma-bayt fizik nusxasi, ko'pincha bir necha millisekund kechikish bilan."
+  course: postgres
+  lesson: 82
+- term: wal_keep_size
+  aliases: []
+  uz: "Primary standby uchun saqlab turadigan WAL hajmining quyi chegarasi. Slot ishlatilmasa, standby shu hajmdan ko'p orqada qolsa kerakli WAL o'chib ketadi va standby'ni qayta qurishga to'g'ri keladi."
+  course: postgres
+  lesson: 82
+- term: replication slot
+  aliases: ["replikatsiya slot'i", "replication slot'lar"]
+  uz: "Primary'dagi nomli yozuv: iste'molchi (standby yoki logical subscription) qayergacha o'qiganini eslab qoladi va shu pozitsiyadan keyingi WAL'ni o'chirishdan saqlaydi. Ishlamayotgan slot WAL to'plab diskni to'ldirishi mumkin."
+  course: postgres
+  lesson: 83
+- term: restart_lsn
+  aliases: []
+  uz: "pg_replication_slots'dagi ustun: slot talab qilishi mumkin bo'lgan eng eski WAL pozitsiyasi. Primary shu LSN'dan oldingi WAL segmentlarini o'chira oladi, undan keyingilarini saqlaydi."
+  course: postgres
+  lesson: 83
+- term: max_slot_wal_keep_size
+  aliases: []
+  uz: "Slot'lar ushlab turishi mumkin bo'lgan WAL hajmining yuqori chegarasi. Chegaradan oshgan slot yaroqsiz bo'ladi (WAL yo'qoladi), lekin disk to'lishining oldi olinadi. Default -1: cheklov yo'q."
+  course: postgres
+  lesson: 83
+- term: sinxron replikatsiya
+  aliases: ["synchronous replication", "sinxron standby"]
+  uz: "COMMIT standby'dan tasdiq kelgunicha qaytmaydigan replikatsiya. Tasdiqlangan commit'lar failover'da yo'qolmaydi, narxi esa har commit'ga tarmoq kechikishi qo'shilishi va standby yiqilganda commit'lar muzlashi."
+  course: postgres
+  lesson: 84
+- term: quorum commit
+  aliases: ["ANY quorum"]
+  uz: "synchronous_standby_names = 'ANY k (...)' shakli: commit ro'yxatdagi istalgan k ta standby tasdiqlashi bilan davom etadi. FIRST k dan farqi: standby'lar tartibi (priority) muhim emas, shuning uchun eng tez k tasi yetadi."
+  course: postgres
+  lesson: 84
+- term: remote_apply
+  aliases: []
+  uz: "synchronous_commit'ning eng qattiq darajasi: commit standby WAL'ni qo'llab ham bo'lganini kutadi, shuning uchun commit'dan keyin standby'dagi so'rov o'zgarishni ko'radi (read-your-writes). Eng katta kechikish."
+  course: postgres
+  lesson: 84
+- term: hot standby
+  aliases: ["hot_standby"]
+  uz: "Standby rejimidagi server o'qish so'rovlarini qabul qiladi, startup jarayoni esa WAL'ni qo'llayveradi. Ulanishlar faqat o'qish uchun; standby'dagi eski snapshot'lar primary'ning cleanup'i bilan to'qnashishi mumkin."
+  course: postgres
+  lesson: 85
+- term: recovery conflict
+  aliases: ["so'rov konflikti", "conflict with recovery"]
+  uz: "Standby'da WAL yozuvini qo'llash ishlayotgan so'rovga halaqit berganda paydo bo'ladi (masalan, VACUUM o'chirgan qatorni so'rov hali ko'rishi kerak). Replay max_standby_streaming_delay gacha kutadi, keyin so'rov bekor qilinadi (SQLSTATE 40001)."
+  course: postgres
+  lesson: 85
+- term: hot_standby_feedback
+  aliases: []
+  uz: "Standby primary'ga o'zining eng eski snapshot'ini xabar qiladi, shunda primary VACUUM'i standby so'rovlari hali kerak bo'lgan qatorlarni o'chirmaydi. Konfliktlarni kamaytiradi, lekin standby'dagi uzoq so'rov primary'da bloat'ga olib keladi."
+  course: postgres
+  lesson: 85
+- term: snapshotConflictHorizon
+  aliases: []
+  uz: "Cleanup WAL yozuvidagi tranzaksiya ID chegarasi: snapshot'i shu ID'dan eski bo'lgan standby so'rovi yozuv o'chiradigan qatorlarni ko'rishi mumkin, demak yozuv bilan to'qnashadi."
+  course: postgres
+  lesson: 85
+- term: logical decoding
+  aliases: ["mantiqiy dekodlash"]
+  uz: "WAL yozuvlarini tranzaksiya commit tartibida jadval darajasidagi o'zgarishlar oqimiga (INSERT, UPDATE, DELETE) o'girish. Logical slot orqali ishlaydi, formatni output plugin (pgoutput, test_decoding) belgilaydi."
+  course: postgres
+  lesson: 86
+- term: publication
+  aliases: ["publication'lar"]
+  uz: "Logical replication'da publisher serverdagi obyekt: qaysi jadvallar, ustunlar (column list), qatorlar (row filter) va amallar ko'chirilishini belgilaydi. pg_publication va pg_publication_tables katalogida ko'rinadi."
+  course: postgres
+  lesson: 86
+- term: subscription
+  aliases: ["subscription'lar"]
+  uz: "Logical replication'da subscriber serverdagi obyekt: publisher'ga ulanadi, slot ochadi, boshlang'ich nusxani oladi va apply worker orqali kelgan o'zgarishlarni qo'llaydi."
+  course: postgres
+  lesson: 86
+- term: replica identity
+  aliases: ["REPLICA IDENTITY"]
+  uz: "Jadvalning UPDATE va DELETE'da eski qatorni aniqlovchi kalit sozlamasi: DEFAULT (primary key), USING INDEX, FULL (butun qator) yoki NOTHING. Kalit yo'q bo'lsa publisher o'zgartirishni rad etadi."
+  course: postgres
+  lesson: 86
+- term: split-brain
+  aliases: ["splitbrain"]
+  uz: "Ikki server bir vaqtda o'zini primary deb bilib yozuv qabul qilish holati: ikki xil tarix paydo bo'ladi va ma'lumot yo'qotilishi mumkin. Fencing (STONITH) va DCS'dagi leader kaliti bilan oldi olinadi."
+  course: postgres
+  lesson: 87
+- term: STONITH
+  aliases: ["fencing"]
+  uz: "Shoot The Other Node In The Head: failover'dan keyin eski primary'ni ishonchli to'xtatish usuli, shunda u qaytib ikkinchi primary bo'lib qolmaydi. PostgreSQL buni o'zi qilmaydi, tashqi vosita hal qiladi."
+  course: postgres
+  lesson: 87
+- term: pg_rewind
+  aliases: []
+  uz: "Timeline'lari ajralgan eski primary'ni yangi primary bilan sinxronlaydigan vosita: ajralish nuqtasini topib, faqat o'zgargan bloklarni nusxalaydi. wal_log_hints yoki data checksums talab qilinadi."
+  course: postgres
+  lesson: 87
+- term: switchover
+  aliases: []
+  uz: "Rejalashtirilgan primary almashtirish: eski primary toza to'xtatiladi, standby barcha WAL'ni olib promote qilinadi, ma'lumot yo'qolmaydi. Failover'dan farqi: failover primary kutilmaganda yiqilganda bajariladi."
+  course: postgres
+  lesson: 87
+- term: partitioned jadval
+  aliases: ["partitioned table", "partitioning"]
+  uz: "O'zi ma'lumot saqlamaydigan, faqat sxema va partition kalitini tutadigan jadval; ma'lumot partition'larda (range, list yoki hash). Server qatorni kalit bo'yicha mos partition'ga yo'naltiradi."
+  course: postgres
+  lesson: 88
+- term: partition pruning
+  aliases: []
+  uz: "Planner (plan vaqtida) yoki executor (bajarilishda) so'rov shartiga mos kelmaydigan partition'larni o'qishdan chiqarib tashlashi. EXPLAIN'da keraksiz partition'lar ko'rinmaydi yoki 'Subplans Removed' deb yoziladi."
+  course: postgres
+  lesson: 88
+- term: default partition
+  aliases: []
+  uz: "Boshqa partition'larga tushmagan hamma qatorni oladigan partition. INSERT xatosini oldini oladi, lekin yangi partition qo'shishda skanerlanadi va kattalashib ketsa operatsiyani sekinlashtiradi."
+  course: postgres
+  lesson: 88
+- term: DETACH PARTITION
+  aliases: []
+  uz: "Partition'ni parent'dan ajratib mustaqil jadvalga aylantiradi, ma'lumot joyida qoladi. CONCURRENTLY varianti qisqartirilgan qulf bilan ishlaydi, lekin tranzaksiya blokida va default partition bor jadvalda ishlamaydi."
+  course: postgres
+  lesson: 89
+- term: partition-wise join
+  aliases: ["partitionwise join", "enable_partitionwise_join"]
+  uz: "Ikki bir xil bo'lingan jadvalning mos partition'larini alohida join qilib, natijani Append bilan yig'ish. Join sharti partition kalitlarini o'z ichiga olishi kerak; sozlama default o'chiq."
+  course: postgres
+  lesson: 89
+- term: foreign data wrapper
+  aliases: ["FDW", "postgres_fdw"]
+  uz: "Boshqa manbadagi (masalan, boshqa PostgreSQL serveridagi) ma'lumotni oddiy jadval sifatida ko'rsatadigan mexanizm. postgres_fdw filtr va join'ni remote serverga yuboradi, lekin ikki fazali commit'ni qo'llab-quvvatlamaydi."
+  course: postgres
+  lesson: 90
+- term: sharding
+  aliases: ["shard", "shard kaliti"]
+  uz: "Ma'lumotni bir necha mustaqil serverga (shard) bo'lish: har server ma'lumotning bir qismini saqlaydi. Yozuvni va hajmni masshtablaydi, lekin cross-shard so'rovlar, tranzaksiyalar va resharding murakkab."
+  course: postgres
+  lesson: 90

@@ -1,0 +1,150 @@
+- term: line pointer
+  aliases: ["line pointer'lar", "line pointer'i", "ItemId"]
+  uz: "Sahifa boshidagi 4 baytlik yozuv: tuple'ning sahifa ichidagi siljishi (lp_off), uzunligi va holati (lp_flags). Tuple'larga ctid ning ikkinchi qismi shu yozuv orqali murojaat qiladi, shuning uchun tuple sahifa ichida ko'chsa ham tashqi havolalar o'zgarmaydi."
+  course: postgres
+  lesson: 8
+- term: ctid
+  aliases: ["ctid'lar"]
+  uz: "Tuple'ning jismoniy manzili: (sahifa raqami, line pointer raqami) juftligi. Indekslar heap tuple'ga aynan ctid orqali ishora qiladi. UPDATE yangi versiyani boshqa ctid ga yozadi."
+  course: postgres
+  lesson: 8
+- term: pd_lower
+  aliases: []
+  uz: "Sahifa sarlavhasidagi maydon: line pointer massivi tugaydigan joyni ko'rsatadi. pd_upper bilan birga sahifadagi bo'sh joy chegarasini belgilaydi."
+  course: postgres
+  lesson: 8
+- term: xmin
+  aliases: []
+  uz: "Tuple sarlavhasidagi maydon: shu tuple versiyasini yaratgan tranzaksiyaning xid raqami. Tuple ko'rinishini aniqlashda xmax bilan birga ishlatiladi."
+  course: postgres
+  lesson: 9
+- term: xmax
+  aliases: []
+  uz: "Tuple sarlavhasidagi maydon: tuple'ni o'chirgan yoki yangilagan (yoki qulflagan) tranzaksiyaning xid raqami. Nolga teng bo'lsa, versiya hali o'chirilmagan."
+  course: postgres
+  lesson: 9
+- term: infomask
+  aliases: ["t_infomask", "t_infomask2"]
+  uz: "Tuple sarlavhasidagi bit maydonlari: NULL bor-yo'qligi, hint bit'lar (xmin va xmax tranzaksiyalari commit yoki abort qilingani), HOT belgilari va boshqa holatlar. pageinspect bilan o'qish mumkin."
+  course: postgres
+  lesson: 9
+- term: null bitmap
+  aliases: ["null bitmap'i"]
+  uz: "Tuple sarlavhasidan keyingi bit massivi: qaysi ustunlar NULL ekanini belgilaydi. NULL qiymatlar ma'lumot qismida joy egallamaydi, shuning uchun NULL ko'p ustunlar tuple'ni qisqartiradi."
+  course: postgres
+  lesson: 9
+- term: alignment
+  aliases: ["alignment'i", "typalign"]
+  uz: "Tur qiymati xotirada o'z o'lchamiga karrali manzildan boshlanishi talabi (1, 2, 4 yoki 8 bayt). Ustunlar orasida kerakli manzilga yetish uchun padding qo'shiladi, shuning uchun ustunlar tartibi qator hajmiga ta'sir qiladi."
+  course: postgres
+  lesson: 10
+- term: padding
+  aliases: ["padding'lar"]
+  uz: "Alignment talabini bajarish uchun ustunlar orasiga qo'yiladigan bo'sh baytlar. Katta alignment talab qiladigan ustunlarni oldinga qo'yish padding'ni kamaytiradi va jadvalni ixchamlashtiradi."
+  course: postgres
+  lesson: 10
+- term: varlena
+  aliases: ["varlena'lar"]
+  uz: "O'zgaruvchan uzunlikdagi turlar (text, bytea, numeric va boshqalar) uchun umumiy saqlash formati: qiymat boshida uzunlik sarlavhasi turadi. Katta varlena qiymatlar TOAST orqali siqiladi yoki alohida jadvalga chiqariladi."
+  course: postgres
+  lesson: 10
+- term: TOAST
+  aliases: ["toast", "TOAST'lash", "toast table", "TOAST jadvali"]
+  uz: "Katta qiymatlarni siqish va asosiy jadvaldan tashqarida, alohida TOAST jadvalida bo'laklarga bo'lib saqlash mexanizmi. Shu tufayli qator sahifaga sig'adi, katta ustun esa faqat kerak bo'lganda o'qiladi."
+  course: postgres
+  lesson: 11
+- term: free space map
+  aliases: ["FSM", "free space map'i"]
+  uz: "Har jadval uchun alohida fork (_fsm): har sahifadagi bo'sh joyni bir bayt bilan (32 bayt qadam bilan) saqlaydi. INSERT uchun yetarli joyli sahifani tez topishga yordam beradi, VACUUM yangilaydi."
+  course: postgres
+  lesson: 12
+- term: all-visible
+  aliases: ["all visible", "PD_ALL_VISIBLE"]
+  uz: "Sahifadagi barcha tuple'lar hamma tranzaksiyaga ko'rinishini bildiruvchi belgi (visibility map biti). UPDATE yoki DELETE bu belgini darhol o'chiradi."
+  course: postgres
+  lesson: 12
+- term: all-frozen
+  aliases: ["all frozen"]
+  uz: "Sahifadagi barcha tuple'lar muzlatilganini (freeze) bildiruvchi visibility map biti. Bunday sahifani aggressive vacuum ham o'tkazib yuboradi."
+  course: postgres
+  lesson: 12
+- term: fillfactor
+  aliases: ["fillfactor'ni"]
+  uz: "Jadval yoki indeks sahifasini qancha foizgacha to'ldirish (10-100) parametri. Jadval uchun default 100: pastroq qiymat sahifada yangilanishlar uchun joy qoldiradi va HOT update ehtimolini oshiradi."
+  course: postgres
+  lesson: 13
+- term: redirecting line pointer
+  aliases: ["redirect line pointer", "redirect"]
+  uz: "HOT chain ildizidagi line pointer: tuple'i tozalangach, o'zi qoladi va chain'dagi tirik versiyaga yo'naltiradi (lp_flags = 2). Indeks yozuvi o'zgarmay qolishi shu tufayli mumkin."
+  course: postgres
+  lesson: 13
+- term: HOT chain
+  aliases: ["HOT chain'i"]
+  uz: "Bir sahifada ketma-ket HOT update bilan hosil bo'lgan tuple versiyalari zanjiri. Indeks faqat ildizga ishora qiladi, skan zanjir bo'ylab ketadi."
+  course: postgres
+  lesson: 13
+- term: buffer tag
+  aliases: ["BufferTag"]
+  uz: "Buffer'dagi sahifani aniqlovchi kalit: relation fayli, fork va blok raqami. Buffer mapping hash jadvali shu kalit bo'yicha sahifa shared buffers da bor-yo'qligini topadi."
+  course: postgres
+  lesson: 14
+- term: clock sweep
+  aliases: []
+  uz: "Shared buffers da bo'shatiladigan buffer'ni tanlash algoritmi: soat mili kabi aylanib, har buffer'ning usage count ini kamaytiradi va pin qilinmagan, nolga tushgan buffer'ni almashtiradi."
+  course: postgres
+  lesson: 14
+- term: usage count
+  aliases: ["usagecount"]
+  uz: "Buffer'ning qanchalik ko'p ishlatilganini ko'rsatuvchi hisoblagich (eng ko'pi 5). Har murojaatda oshadi, clock sweep aylanishida kamayadi."
+  course: postgres
+  lesson: 14
+- term: buffer pin
+  aliases: ["pin qilish", "pin qilingan", "pinned"]
+  uz: "Buffer'ni ishlatayotgan backend uning hisoblagichini (refcount) oshiradi: pin qilingan buffer'ni almashtirib bo'lmaydi. Pin qisqa content lock dan farq qiladi va sahifa tarkibini himoya qilmaydi."
+  course: postgres
+  lesson: 14
+- term: dirty buffer
+  aliases: ["dirty buffer'lar", "dirty sahifa", "dirty page"]
+  uz: "Shared buffers da o'zgartirilgan, lekin diskka hali yozilmagan sahifa (BM_DIRTY). Uni background writer, checkpointer yoki kerak bo'lsa backend o'zi yozadi."
+  course: postgres
+  lesson: 14
+- term: pg_buffercache
+  aliases: []
+  uz: "Shared buffers ichidagi har bir buffer holatini (qaysi relation, dirty yoki yo'qligi, usage count, pin soni) ko'rsatuvchi extension. Keshni o'rganish uchun asosiy vosita."
+  course: postgres
+  lesson: 14
+- term: ring buffer
+  aliases: ["ring buffer'lar", "buffer ring", "buffer access strategy"]
+  uz: "Katta ketma-ket skan, VACUUM yoki ommaviy yozish shared buffers ni to'ldirib yubormasligi uchun ajratiladigan kichik, aylanuvchi buffer'lar to'plami. Turlari: bulkread, bulkwrite, vacuum."
+  course: postgres
+  lesson: 15
+- term: double buffering
+  aliases: []
+  uz: "Bir sahifaning ham shared buffers da, ham operatsion tizimning page cache ida bo'lishi: xotira ikki marta sarflanadi. Shu sababli shared_buffers odatda RAM ning bir qismi bilan cheklanadi."
+  course: postgres
+  lesson: 15
+- term: page cache
+  aliases: ["OS page cache", "page cache'i"]
+  uz: "Operatsion tizim yadrosining fayl ma'lumotlarini xotirada saqlaydigan keshi. PostgreSQL fayllarni shu kesh orqali o'qiydi, shuning uchun shared buffers dagi 'read' ham haqiqiy diskdan o'qishni anglatmasligi mumkin."
+  course: postgres
+  lesson: 15
+- term: effective_cache_size
+  aliases: []
+  uz: "Planner uchun sozlama: shared buffers va OS keshi birgalikda qancha ma'lumotni ushlashini planner'ga bildiradi. Hech qanday xotira ajratmaydi, faqat indeks skan narxini baholashga ta'sir qiladi."
+  course: postgres
+  lesson: 15
+- term: correlation
+  aliases: ["correlation'i"]
+  uz: "pg_stats dagi ustun statistikasi (-1 dan +1 gacha): ustun qiymatlarining jismoniy tartibi mantiqiy tartibga qanchalik mos kelishini ko'rsatadi. Index scan narxini hisoblashda planner shuni ishlatadi."
+  course: postgres
+  lesson: 16
+- term: CLUSTER
+  aliases: ["CLUSTER'ni", "CLUSTER'dan"]
+  uz: "Jadvalni indeks tartibida yangi faylga qayta yozadigan buyruq. Bir martalik, ACCESS EXCLUSIVE lock oladi, keyingi o'zgarishlar tartibni saqlamaydi, ANALYZE alohida kerak."
+  course: postgres
+  lesson: 16
+- term: tablespace
+  aliases: ["tablespace'lar", "tablespace'ga", "tablespace'ni"]
+  uz: "Ma'lumot fayllari yoziladigan file system katalogi. Jadval, indeks yoki bazani turli qurilmalarga joylashtirish imkonini beradi; qator tartibiga ta'sir qilmaydi. Default tablespace'lar: pg_default va pg_global."
+  course: postgres
+  lesson: 16

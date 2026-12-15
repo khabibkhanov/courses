@@ -1,0 +1,163 @@
+slug: postgres
+title: PostgreSQL ichidan
+subtitle: Sahifa va tuple'dan MVCC, indekslar, query planner, WAL va replikatsiyagacha - 99 darslik kurs
+description: >-
+  PostgreSQL ichki tuzilishini o'rgatuvchi kurs: jarayonlar va xotira, sahifa va tuple tuzilishi, TOAST, buffer manager,
+  tranzaksiyalar va MVCC, izolyatsiya darajalari va SSI, VACUUM va wraparound, B-tree va boshqa indekslar, query planner,
+  statistika va join algoritmlari, qulflar, WAL va tiklash, replikatsiya, partitioning va production amaliyoti. Har darsda
+  brauzerning o'zida haqiqiy PostgreSQL 19 (PGlite) ishlaydi: pageinspect bilan sahifani ochib ko'rasiz, EXPLAIN ANALYZE bilan
+  planner qarorini tekshirasiz. Asosiy manbalar: PostgreSQL 19 hujjatlari va manba kodi, Rogov "PostgreSQL 14 Internals",
+  Suzuki "The Internals of PostgreSQL" va original maqolalar.
+audience: "SQL yozadigan va backend'da PostgreSQL ishlatgan dasturchilar uchun (Node.js, Go, Python yoki boshqa til): SELECT, JOIN, indeks va tranzaksiya nima ekanini bilasiz, lekin PostgreSQL ichida nima bo'layotganini tizimli o'rganmagansiz. CS50 kursining SQL qismi va System Design kursidan keyingi chuqurlashuv. Kurs PostgreSQL 19 bo'yicha; versiyalar orasidagi muhim farqlar darsda aytiladi."
+order: 8
+color: "#336791"
+category: arxitektura
+level: ilgor
+format: clean-code
+passScore: 1
+library:
+  - { title: "PostgreSQL 19 Documentation", by: "The PostgreSQL Global Development Group", href: "https://www.postgresql.org/docs/19/" }
+  - { title: "PostgreSQL 14 Internals", by: "Egor Rogov", href: "https://postgrespro.com/community/books/internals" }
+  - { title: "The Internals of PostgreSQL", by: "Hironobu Suzuki", href: "https://www.interdb.jp/pg/" }
+  - { title: "Use The Index, Luke", by: "Markus Winand", href: "https://use-the-index-luke.com/" }
+  - { title: "Designing Data-Intensive Applications", by: "Martin Kleppmann", href: "https://dataintensive.net/" }
+modules:
+  - n: 1
+    title: "Arxitektura va laboratoriya"
+    goal: "PostgreSQL qanday tuzilgan: jarayonlar, xotira, katalog, diskdagi fayllar va brauzerdagi laboratoriya"
+    lessons:
+      - { n: 1, slug: arxitektura, title: "Kurs, laboratoriya va PostgreSQL arxitekturasi: postmaster, backend va fon jarayonlari", sources: [pg-arch, pg-overview, rogov] }
+      - { n: 2, slug: sorov-hayoti, title: "So'rovning hayoti: parse, analyze, rewrite, plan, execute", sources: [pg-query-path, src-optimizer, suzuki] }
+      - { n: 3, slug: xotira, title: "Xotira: shared memory, shared_buffers, work_mem, maintenance_work_mem", sources: [pg-resources, rogov, suzuki] }
+      - { n: 4, slug: katalog, title: "System catalog: pg_class, pg_attribute, OID va katalogdan o'qish", sources: [pg-catalogs, rogov, suzuki] }
+      - { n: 5, slug: disk-tuzilishi, title: "Diskdagi tuzilish: PGDATA, relfilenode, fork'lar (main, fsm, vm) va segmentlar", sources: [pg-file-layout, pg-storage, suzuki] }
+      - { n: 6, slug: ulanish-modeli, title: "Ulanish modeli: wire protocol, nega har ulanish alohida process, connection pooling g'oyasi", sources: [pg-protocol, pg-arch, pgbouncer] }
+      - { n: 7, slug: konfiguratsiya, title: "Konfiguratsiya: postgresql.conf, kontekstlar (postmaster, sighup, user), pg_settings", sources: [pg-config, pg-resources, rogov] }
+  - n: 2
+    title: "Saqlash qatlami"
+    goal: "Ma'lumot diskda va xotirada qanday yotadi: sahifa, tuple, TOAST, FSM/VM, HOT va buffer manager"
+    lessons:
+      - { n: 8, slug: sahifa, title: "Sahifa (8 KB page) tuzilishi: header, line pointer, tuple", sources: [pg-page, src-bufpage, pg-pageinspect] }
+      - { n: 9, slug: tuple-header, title: "Tuple header: xmin, xmax, ctid, infomask va null bitmap", sources: [pg-page, src-htup, pg-pageinspect] }
+      - { n: 10, slug: turlar-diskda, title: "Ma'lumot turlari diskda: alignment, padding va ustunlar tartibi", sources: [pg-page, pg-catalogs, rogov] }
+      - { n: 11, slug: toast, title: "TOAST: katta qiymatlar, siqish va tashqi saqlash", sources: [pg-toast, rogov, suzuki] }
+      - { n: 12, slug: fsm-vm, title: "Free space map va visibility map", sources: [pg-fsm, pg-vm, pg-visibility] }
+      - { n: 13, slug: fillfactor-hot, title: "Fillfactor va HOT update", sources: [pg-hot, src-hot, rogov] }
+      - { n: 14, slug: buffer-manager, title: "Buffer manager: shared buffers, clock sweep, pin va dirty sahifalar", sources: [src-buffer, pg-buffercache, suzuki] }
+      - { n: 15, slug: ring-buffer-os-cache, title: "Ring buffer, OS page cache va double buffering", sources: [src-buffer, pg-resources, rogov] }
+      - { n: 16, slug: jismoniy-tartib, title: "Jismoniy tartib: correlation, CLUSTER va tablespace", sources: [pg-planner-stats, pg-storage, winand] }
+  - n: 3
+    title: "Tranzaksiyalar va MVCC"
+    goal: "Tranzaksiya ID, snapshot va ko'rinish qoidalari; izolyatsiya darajalari, SSI, MultiXact va wraparound"
+    lessons:
+      - { n: 17, slug: tranzaksiya, title: "Tranzaksiya: ACID, BEGIN/COMMIT, savepoint", sources: [pg-transactions, pg-mvcc, ddia] }
+      - { n: 18, slug: xid-clog, title: "Transaction ID, commit log (pg_xact) va hint bits", sources: [pg-xid, src-transam, rogov] }
+      - { n: 19, slug: snapshot, title: "Snapshot: xmin, xmax, xip va pg_current_snapshot", sources: [src-transam, pg-mvcc, suzuki] }
+      - { n: 20, slug: visibility, title: "Ko'rinish (visibility) qoidalari: tuple qachon ko'rinadi", sources: [src-heapam-visibility, suzuki, rogov] }
+      - { n: 21, slug: izolyatsiya, title: "Izolyatsiya darajalari va anomaliyalar: dirty read'dan write skew'gacha", sources: [pg-isolation, berenson, ddia] }
+      - { n: 22, slug: read-committed, title: "Read Committed ichida: UPDATE qayta tekshiruvi (EvalPlanQual)", sources: [pg-isolation, src-executor, rogov] }
+      - { n: 23, slug: repeatable-read, title: "Repeatable Read: snapshot isolation va serialization failure", sources: [pg-isolation, pg-serialization, berenson] }
+      - { n: 24, slug: serializable-ssi, title: "Serializable: SSI, predicate lock va rw-conflict", sources: [ports-grittner, src-ssi, pg-isolation] }
+      - { n: 25, slug: subtransaction, title: "Subtransaction'lar: SAVEPOINT narxi va pg_subtrans", sources: [pg-subxacts, src-transam, rogov] }
+      - { n: 26, slug: multixact, title: "MultiXact: bir qatorni bir necha tranzaksiya qulflaganda", sources: [src-multixact, src-tuplock, rogov] }
+      - { n: 27, slug: wraparound-freeze, title: "Transaction ID wraparound va freeze", sources: [pg-vacuum, pg-xid, rogov] }
+      - { n: 28, slug: uzun-tranzaksiya, title: "Uzun tranzaksiyalar va idle in transaction: xavf va monitoring", sources: [pg-monitoring, pg-vacuum, rogov] }
+  - n: 4
+    title: "VACUUM"
+    goal: "Eski tuple versiyalarini tozalash: VACUUM bosqichlari, autovacuum, freeze, bloat va tuning"
+    lessons:
+      - { n: 29, slug: nega-vacuum, title: "Nega VACUUM kerak: dead tuple va bloat", sources: [pg-vacuum, rogov, suzuki] }
+      - { n: 30, slug: vacuum-ichida, title: "VACUUM ichida: heap scan, index vacuum, heap vacuum, truncate", sources: [pg-vacuum, pg-monitoring, suzuki] }
+      - { n: 31, slug: autovacuum, title: "Autovacuum: threshold, scale factor, worker'lar va cost limit", sources: [pg-vacuum, pg-autovacuum-config, rogov] }
+      - { n: 32, slug: freeze-aggressive, title: "Freeze, aggressive vacuum va failsafe", sources: [pg-vacuum, pg-autovacuum-config, rogov] }
+      - { n: 33, slug: bloat, title: "Bloat'ni o'lchash va kurashish: pgstattuple, VACUUM FULL, pg_repack", sources: [pg-vacuum, pg-repack, rogov] }
+      - { n: 34, slug: page-pruning, title: "Page pruning va HOT chain tozalash", sources: [src-hot, pg-hot, pg-pageinspect] }
+      - { n: 35, slug: vacuum-tuning, title: "VACUUM tuning amaliyoti: katta va tez o'zgaradigan jadvallar", sources: [pg-autovacuum-config, pg-vacuum, pg-monitoring] }
+  - n: 5
+    title: "Indekslar"
+    goal: "Indeks access method'lari ichidan: B-tree tuzilishi va operatsiyalari, maxsus indekslar va ularning narxi"
+    lessons:
+      - { n: 36, slug: indeks-ichida, title: "Indeks ichida: access method interfeysi va operator class", sources: [pg-indexam, pg-indexes, rogov] }
+      - { n: 37, slug: btree-tuzilishi, title: "B-tree tuzilishi: Lehman-Yao B-link tree, high key, sahifalar", sources: [src-nbtree, lehman-yao, pg-btree] }
+      - { n: 38, slug: btree-operatsiyalar, title: "B-tree operatsiyalari: qidiruv, insert va page split", sources: [src-nbtree, pg-btree, pg-pageinspect] }
+      - { n: 39, slug: btree-dedup, title: "B-tree deduplication va bottom-up deletion", sources: [pg-btree, src-nbtree, rogov] }
+      - { n: 40, slug: kop-ustunli, title: "Ko'p ustunli indeks va ustunlar tartibi", sources: [pg-multicolumn, winand, pg-btree] }
+      - { n: 41, slug: index-only-scan, title: "Index-only scan, visibility map va INCLUDE", sources: [pg-ios, pg-vm, winand] }
+      - { n: 42, slug: partial-expression, title: "Partial va expression indekslar", sources: [pg-partial, pg-expr-index, winand] }
+      - { n: 43, slug: hash-indeks, title: "Hash indeks", sources: [pg-hash, pg-indexes, rogov] }
+      - { n: 44, slug: gin, title: "GIN: jsonb, massiv va full-text search", sources: [pg-gin, src-gin, rogov] }
+      - { n: 45, slug: gist-spgist, title: "GiST va SP-GiST", sources: [pg-gist, pg-spgist, rogov] }
+      - { n: 46, slug: brin, title: "BRIN: katta, tartibli jadvallar uchun", sources: [pg-brin, rogov, pg-indexes] }
+      - { n: 47, slug: indeks-yaratish, title: "Indeks yaratish: CREATE INDEX CONCURRENTLY va REINDEX", sources: [pg-createindex, pg-indexes, rogov] }
+      - { n: 48, slug: indeks-narxi, title: "Indeks narxi: write amplification, ishlatilmaydigan indekslar va bloat", sources: [pg-monitoring, pg-hot, winand] }
+      - { n: 49, slug: matn-indekslari, title: "Matn indekslari: collation, LIKE, text_pattern_ops va pg_trgm", sources: [pg-trgm, pg-indexes, winand] }
+  - n: 6
+    title: "Query planner va executor"
+    goal: "EXPLAIN'ni o'qish, cost modeli, statistika va baholash, scan va join algoritmlari, plan cache va executor"
+    lessons:
+      - { n: 50, slug: explain, title: "EXPLAIN o'qish: tugunlar, cost, rows, width", sources: [pg-explain, pg-sql-explain, winand] }
+      - { n: 51, slug: explain-analyze, title: "EXPLAIN ANALYZE va BUFFERS", sources: [pg-explain, pg-sql-explain, rogov] }
+      - { n: 52, slug: cost-modeli, title: "Cost modeli: seq_page_cost, random_page_cost va cpu_* parametrlar", sources: [pg-query-config, selinger, rogov] }
+      - { n: 53, slug: statistika, title: "Statistika: pg_statistic, MCV, histogram va n_distinct", sources: [pg-planner-stats, pg-row-estimation, rogov] }
+      - { n: 54, slug: selectivity, title: "Selectivity baholash va baholash xatolari", sources: [pg-row-estimation, pg-planner-stats, selinger] }
+      - { n: 55, slug: extended-stats, title: "Extended statistics: bog'liq ustunlar", sources: [pg-multivariate, pg-planner-stats, rogov] }
+      - { n: 56, slug: scan-turlari, title: "Scan turlari: seq, index, bitmap va index-only", sources: [pg-explain, pg-indexes, winand] }
+      - { n: 57, slug: join-algoritmlari, title: "Join algoritmlari: nested loop, hash join, merge join", sources: [pg-planner, rogov, winand] }
+      - { n: 58, slug: join-tartibi, title: "Join tartibi: dinamik dasturlash va GEQO", sources: [src-optimizer, pg-planner, selinger] }
+      - { n: 59, slug: sort-agg-workmem, title: "Saralash, agregatsiya va work_mem: disk'ga to'kilish", sources: [pg-resources, pg-explain, rogov] }
+      - { n: 60, slug: parallel-query, title: "Parallel query", sources: [pg-parallel, rogov, pg-query-config] }
+      - { n: 61, slug: subquery-cte, title: "Subquery, CTE va pull-up: planner so'rovni qanday qayta yozadi", sources: [src-optimizer, pg-query-path, rogov] }
+      - { n: 62, slug: plan-cache, title: "Prepared statement va plan cache: generic va custom plan", sources: [pg-prepare, pg-query-config, rogov] }
+      - { n: 63, slug: executor-jit, title: "Executor modeli (Volcano) va JIT", sources: [volcano, src-executor, pg-jit] }
+      - { n: 64, slug: sekin-sorov, title: "Sekin so'rovni tahlil qilish amaliyoti: pg_stat_statements va auto_explain", sources: [pg-stat-statements, pg-auto-explain, pg-explain] }
+  - n: 7
+    title: "Qulflar va konkurentlik"
+    goal: "Jadval va qator qulflari, deadlock, advisory lock, ichki qulflar va xavfsiz migratsiya naqshlari"
+    lessons:
+      - { n: 65, slug: jadval-qulflari, title: "Jadval qulflari: rejimlar va konflikt matritsasi", sources: [pg-locks, src-lmgr, rogov] }
+      - { n: 66, slug: qator-qulflari, title: "Qator qulflari: FOR UPDATE/SHARE va ular tuple'da qanday saqlanadi", sources: [src-tuplock, pg-locks, rogov] }
+      - { n: 67, slug: deadlock, title: "Deadlock: aniqlash va oldini olish", sources: [pg-locks, src-lmgr, rogov] }
+      - { n: 68, slug: advisory-lock, title: "Advisory lock", sources: [pg-advisory, pg-locks, rogov] }
+      - { n: 69, slug: lwlock-wait-events, title: "LWLock, spinlock va wait event'lar", sources: [src-lmgr, pg-monitoring, rogov] }
+      - { n: 70, slug: ddl-migratsiya, title: "DDL va qulflar: migratsiyani xavfsiz qilish (lock_timeout, lock queue)", sources: [pg-locks, pg-monitoring-locks, rogov] }
+      - { n: 71, slug: skip-locked, title: "SKIP LOCKED bilan job queue", sources: [pg-locks, src-tuplock, ddia] }
+      - { n: 72, slug: lost-update, title: "Lost update va optimistic concurrency naqshlari", sources: [pg-isolation, ddia, berenson] }
+  - n: 8
+    title: "WAL, checkpoint va tiklash"
+    goal: "Write-ahead logging, checkpoint, crash recovery, durability sozlamalari, backup va PITR"
+    lessons:
+      - { n: 73, slug: wal, title: "Write-ahead logging: WAL nima va LSN", sources: [pg-wal-intro, pg-wal-internals, aries] }
+      - { n: 74, slug: wal-yozuvlari, title: "WAL yozuvlari ichida: pg_walinspect va full page writes", sources: [pg-walinspect, pg-wal-internals, rogov] }
+      - { n: 75, slug: checkpoint, title: "Checkpoint: jarayon va sozlash", sources: [pg-wal-config, pg-wal-settings, rogov] }
+      - { n: 76, slug: crash-recovery, title: "Crash recovery: REDO qanday ishlaydi", sources: [pg-wal-config, aries, suzuki] }
+      - { n: 77, slug: durability, title: "Durability trade-off'lar: fsync, synchronous_commit va group commit", sources: [pg-async-commit, pg-wal-reliability, pg-wal-settings] }
+      - { n: 78, slug: pitr, title: "WAL arxivlash va PITR", sources: [pg-pitr, pg-wal-settings, suzuki] }
+      - { n: 79, slug: backup, title: "Backup: pg_dump, pg_basebackup va incremental backup", sources: [pg-backup, pg-basebackup, pg-dump] }
+      - { n: 80, slug: unlogged, title: "Unlogged jadvallar va WAL hajmini kamaytirish", sources: [pg-wal-config, pg-wal-settings, rogov] }
+      - { n: 81, slug: checksums-amcheck, title: "Data checksums, korrupsiya va amcheck", sources: [pg-checksums, pg-amcheck, pg-wal-reliability] }
+  - n: 9
+    title: "Replikatsiya va masshtablash"
+    goal: "Streaming va logical replikatsiya, slot'lar, hot standby, HA, partitioning va sharding"
+    lessons:
+      - { n: 82, slug: streaming, title: "Streaming replikatsiya: walsender va walreceiver", sources: [pg-standby, pg-ha, suzuki] }
+      - { n: 83, slug: replication-slot, title: "Replication slot'lar", sources: [pg-standby, pg-repl-config, rogov] }
+      - { n: 84, slug: sinxron-replikatsiya, title: "Sinxron replikatsiya va quorum commit", sources: [pg-standby, pg-repl-config, suzuki] }
+      - { n: 85, slug: hot-standby, title: "Hot standby: so'rov konfliktlari va hot_standby_feedback", sources: [pg-hot-standby, pg-repl-config, rogov] }
+      - { n: 86, slug: logical, title: "Logical decoding va logical replication", sources: [pg-logical-decoding, pg-logical, rogov] }
+      - { n: 87, slug: failover-ha, title: "Failover va HA: Patroni va split-brain", sources: [patroni, pg-ha, ddia] }
+      - { n: 88, slug: partitioning, title: "Partitioning: declarative partitioning va partition pruning", sources: [pg-partitioning, rogov, pg-query-config] }
+      - { n: 89, slug: partitioning-amaliyot, title: "Partitioning amaliyoti: retention, indekslar, partition-wise join", sources: [pg-partitioning, pg-query-config, rogov] }
+      - { n: 90, slug: sharding, title: "Sharding: Citus va postgres_fdw", sources: [citus, pg-fdw, ddia] }
+  - n: 10
+    title: "Ishlab chiqarishda PostgreSQL"
+    goal: "Monitoring, tuning, connection pooling, Node.js bilan ishlash, sxema dizayni, xavfsizlik, extension'lar, upgrade va capstone"
+    lessons:
+      - { n: 91, slug: monitoring, title: "Monitoring: pg_stat_* view'lari va asosiy metrikalar", sources: [pg-monitoring, pg-monitoring-locks, rogov] }
+      - { n: 92, slug: tuning, title: "Konfiguratsiya tuning: xotira, WAL, planner va autovacuum", sources: [pg-resources, pg-wal-config, pg-query-config] }
+      - { n: 93, slug: pgbouncer, title: "Connection pooling amaliyoti: PgBouncer rejimlari va prepared statement", sources: [pgbouncer, pg-protocol, pg-prepare] }
+      - { n: 94, slug: nodejs, title: "Node.js va PostgreSQL: pool, tranzaksiyalar, Prisma/Kysely va N+1", sources: [node-pg, prisma, kysely] }
+      - { n: 95, slug: sxema-dizayni, title: "Sxema dizayni ichki tuzilish nuqtai nazaridan: turlar, bigint va UUIDv7", sources: [pg-uuid, rfc9562, pg-page] }
+      - { n: 96, slug: rls, title: "Rollar, privilegiyalar va Row-Level Security", sources: [pg-roles, pg-rls, rogov] }
+      - { n: 97, slug: extensionlar, title: "Extension arxitekturasi va hook'lar", sources: [pg-extend, pg-tableam, pg-indexam] }
+      - { n: 98, slug: upgrade, title: "Major versiya upgrade: pg_upgrade va logical replication orqali", sources: [pg-upgrade, pg-upgrading, pg-logical] }
+      - { n: 99, slug: capstone, title: "Capstone: GPS telemetriya bazasini loyihalash va optimallash", sources: [pg-partitioning, pg-brin, pg-explain] }

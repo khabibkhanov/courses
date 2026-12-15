@@ -1,0 +1,80 @@
+- term: dead tuple
+  aliases: ["dead tuple'lar", "o'lik tuple"]
+  uz: "Hech bir faol snapshot ko'ra olmaydigan eski satr versiyasi: UPDATE yoki DELETE'dan keyin sahifada qoladi va joy egallaydi. Uni VACUUM tozalaydi."
+  course: postgres
+  lesson: 29
+- term: bloat
+  aliases: []
+  uz: "Jadval yoki indeks faylidagi tirik ma'lumotga kerak bo'lmagan joy: dead tuple'lar va ularni tozalagandan keyin qolgan bo'sh sahifalar. U so'rovlarni sekinlashtiradi va diskni to'ldiradi."
+  course: postgres
+  lesson: 29
+- term: index vacuum
+  aliases: ["indekslarni tozalash"]
+  uz: "VACUUM'ning ikkinchi bosqichi: heap scan'da yig'ilgan dead tuple manzillariga ishora qiluvchi indeks yozuvlari o'chiriladi. Shundan keyingina line pointer'larni bo'shatish mumkin."
+  course: postgres
+  lesson: 30
+- term: heap vacuum
+  aliases: ["heap vacuum bosqichi"]
+  uz: "VACUUM'ning uchinchi bosqichi: indeks yozuvlari o'chirilgandan keyin dead line pointer'lar LP_UNUSED qilinadi va sahifadagi joy qayta ishlatishga tayyorlanadi."
+  course: postgres
+  lesson: 30
+- term: autovacuum worker
+  aliases: ["autovacuum worker'lar"]
+  uz: "Autovacuum launcher chaqiradigan fon jarayoni: bitta ma'lumotlar bazasida chegarasi oshgan jadvallarni VACUUM va ANALYZE qiladi. Bir vaqtda ishlaydigan worker'lar soni autovacuum_max_workers bilan cheklangan."
+  course: postgres
+  lesson: 31
+- term: vacuum threshold
+  aliases: ["autovacuum vacuum threshold"]
+  uz: "Autovacuum jadvalni VACUUM qilishi uchun kerak bo'lgan o'zgargan qatorlar soni: threshold + scale_factor * reltuples, autovacuum_vacuum_max_threshold (default 100 000 000) bilan yuqoridan cheklangan."
+  course: postgres
+  lesson: 31
+- term: freeze
+  aliases: ["freezing", "freeze qilish"]
+  uz: "Tuple'ni transaction ID taqqoslashdan chiqarish: xmin hamma uchun o'tmishda deb belgilanadi (bayroq bilan), shunda xid doirasi aylanganda tuple yo'qolmaydi. Freeze'ni VACUUM bajaradi."
+  course: postgres
+  lesson: 32
+- term: aggressive vacuum
+  aliases: ["aggressive VACUUM"]
+  uz: "Hamma sahifani, shu jumladan all-visible lekin hali all-frozen bo'lmaganlarni ham ko'rib chiqadigan va relfrozenxid'ni oldinga suradigan VACUUM. Jadvalning yoshi vacuum_freeze_table_age'ga yetganda ishga tushadi."
+  course: postgres
+  lesson: 32
+- term: failsafe
+  aliases: ["failsafe rejimi"]
+  uz: "Wraparound xavfi juda yaqin bo'lganda (vacuum_failsafe_age) VACUUM'ning favqulodda rejimi: indekslarni tozalash, truncate va cost delay o'tkazib yuboriladi, faqat freeze bajariladi."
+  course: postgres
+  lesson: 32
+- term: REPACK
+  aliases: ["REPACK buyrug'i"]
+  uz: "PostgreSQL 19 buyrug'i: jadvalni (va indekslarni) tirik qatorlar bilan yangi faylga qayta yozib bloat'ni yo'qotadi. VACUUM FULL va CLUSTER o'rnini egallaydi; CONCURRENTLY opsiyasi qulfni kamaytiradi."
+  course: postgres
+  lesson: 33
+- term: pg_repack
+  aliases: []
+  uz: "Jadvalni uzoq eksklyuziv qulfsiz qayta yozadigan tashqi kengaytma: o'zgarishlarni trigger bilan log'ga yig'adi va oxirida qisqa qulf bilan fayllarni almashtiradi."
+  course: postgres
+  lesson: 33
+- term: pgstattuple
+  aliases: []
+  uz: "Jadvalni o'qib, tirik va dead tuple'lar hamda bo'sh joyning aniq ulushini beradigan contrib kengaytmasi. Bloat'ni baholashning eng aniq usuli, lekin butun jadvalni skanerlaydi."
+  course: postgres
+  lesson: 33
+- term: page pruning
+  aliases: ["pruning"]
+  uz: "Sahifa ichida eski versiyalarni oddiy backend tomonidan tozalash: HOT chain qisqartiriladi, o'lik heap-only tuple'lar bo'shatiladi, joy defragmentatsiya qilinadi. Indekslarga tegmaydi."
+  course: postgres
+  lesson: 34
+- term: HOT update
+  aliases: ["HOT", "Heap-Only Tuple update"]
+  uz: "Indekslangan ustun o'zgarmaganda va sahifada joy bo'lganda UPDATE yangi versiyani o'sha sahifaga yozadi va hech bir indeksga qo'shmaydi. Eski versiya yangisiga t_ctid orqali bog'lanadi."
+  course: postgres
+  lesson: 34
+- term: heap-only tuple
+  aliases: ["heap-only tuple'lar"]
+  uz: "HOT update yaratgan, hech bir indeks to'g'ridan-to'g'ri ishora qilmaydigan tuple versiyasi (HEAP_ONLY_TUPLE bayrog'i). Unga faqat chain boshidagi line pointer orqali kelinadi."
+  course: postgres
+  lesson: 34
+- term: cost-based delay
+  aliases: ["cost-based vacuum delay"]
+  uz: "VACUUM yuklamasini cheklash mexanizmi: sahifalarga tegishda cost to'planadi (hit 1, miss 2, dirty 20), limitga yetganda VACUUM delay miqdoricha uxlaydi."
+  course: postgres
+  lesson: 35

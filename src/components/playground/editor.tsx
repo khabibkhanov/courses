@@ -7,7 +7,7 @@ import { defaultKeymap, history, historyKeymap, indentWithTab } from "@codemirro
 import { HighlightStyle, bracketMatching, indentOnInput, syntaxHighlighting } from "@codemirror/language";
 import { tags as t } from "@lezer/highlight";
 import { python } from "@codemirror/lang-python";
-import { sql } from "@codemirror/lang-sql";
+import { PostgreSQL, sql } from "@codemirror/lang-sql";
 import { javascript } from "@codemirror/lang-javascript";
 import { cpp } from "@codemirror/lang-cpp";
 import { html } from "@codemirror/lang-html";
@@ -38,6 +38,7 @@ const theme = EditorView.theme({
 const language = {
   python: () => python(),
   sql: () => sql(),
+  pg: () => sql({ dialect: PostgreSQL }),
   js: () => javascript(),
   ts: () => javascript({ typescript: true }),
   c: () => cpp(),

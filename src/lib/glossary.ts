@@ -59,6 +59,8 @@ export function glossary(): GlossaryEntry[] {
 
 // So'z chegarasi: lotin harf, raqam, "_" va "-" so'z ichida hisoblanadi ("cache" "cache-aside" ichida topilmaydi).
 const WORD = "A-Za-z0-9_\\-";
+/** Atama o'zbekcha tutuq belgisidan keyin boshlanmaydi: "ko'pincha" ichidagi "pincha" atama emas. */
+const APOSTROPHE = "'\u2019\u02BB\u2018";
 /**
  * O'zbekcha qo'shimchalar atamaga qo'shib yoziladi ("texnik qarzni", "branded tiplar"): faqat shu ro'yxatdagilar,
  * shuning uchun inglizcha "indexing" "index" deb topilmaydi.
@@ -83,7 +85,7 @@ export function termMatcher(course: string): TermMatcher {
   for (const entry of glossary().filter((e) => e.course === course))
     for (const form of [entry.term, ...entry.aliases]) byForm.set(form.toLowerCase(), { form, entry });
   const forms = [...byForm.values()].map((f) => f.form).sort((a, b) => b.length - a.length);
-  const re = forms.length ? new RegExp(`(?<![${WORD}])(?<t>${forms.map(escape).join("|")})${SUFFIX}(?![${WORD}])`, "gi") : null;
+  const re = forms.length ? new RegExp(`(?<![${WORD}${APOSTROPHE}])(?<t>${forms.map(escape).join("|")})${SUFFIX}(?![${WORD}])`, "gi") : null;
   const matcher: TermMatcher = {
     find(text) {
       if (!re) return [];

@@ -25,7 +25,7 @@ type Mode = "run" | "test";
 const now = () => performance.now();
 type TestOutput = Extract<Output, { kind: "test" }>;
 
-const NOTE_SHORT: Partial<Record<RunLang, string>> = { c: "32-bit", go: "go.dev'da ishlaydi", rust: "play.rust-lang.org'da ishlaydi" };
+const NOTE_SHORT: Partial<Record<RunLang, string>> = { c: "32-bit", pg: "yangi baza, bitta sessiya", go: "go.dev'da ishlaydi", rust: "play.rust-lang.org'da ishlaydi" };
 
 /** Darsdagi tahrirlanadigan va ishga tushiriladigan kod bloki; testlar bo'lsa - mashq. */
 export function Playground({ lang, code: initial, tests, stdin, args, files, course, n, index }: Props) {
@@ -317,8 +317,8 @@ export function Playground({ lang, code: initial, tests, stdin, args, files, cou
                   <table className="border-collapse text-left">
                     <thead>
                       <tr>
-                        {o.columns.map((c) => (
-                          <th key={c} className="border-b border-ink px-2 py-1 font-semibold">
+                        {o.columns.map((c, k) => (
+                          <th key={k} className="border-b border-ink px-2 py-1 font-semibold">
                             {c}
                           </th>
                         ))}
