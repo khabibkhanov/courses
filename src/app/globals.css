@@ -21,6 +21,11 @@
   --board-rule: #262d37;
   --plex-sans: "IBM Plex Sans", system-ui, sans-serif;
   --plex-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --plex-serif: "IBM Plex Serif", Georgia, serif;
+  /* O'qish sozlamalari (src/lib/reader-prefs.ts): <html data-read-*> bilan almashadi. */
+  --read-font: var(--plex-sans);
+  --read-size: 1.0625rem;
+  --read-width: 70ch;
   /* Kod muharriri (CodeMirror) ranglari */
   --cm-keyword: #7c3aed;
   --cm-string: #0f7b45;
@@ -82,15 +87,83 @@ body {
   outline-offset: 2px;
 }
 
+/* O'qish sozlamalari */
+[data-read-font="serif"] {
+  --read-font: var(--plex-serif);
+}
+[data-read-size="0"] {
+  --read-size: 15px;
+}
+[data-read-size="1"] {
+  --read-size: 16px;
+}
+[data-read-size="3"] {
+  --read-size: 19px;
+}
+[data-read-size="4"] {
+  --read-size: 21px;
+}
+[data-read-width="narrow"] {
+  --read-width: 60ch;
+}
+[data-read-width="wide"] {
+  --read-width: 88ch;
+}
+
+/* Dars sahifasi: chapda modul, o'rtada matn, keng ekranda o'ngda mundarija. Fokus rejimida faqat matn. */
+.lesson-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+.lesson-aside {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .lesson-grid {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  .lesson-aside-left {
+    display: block;
+  }
+}
+@media (min-width: 80rem) {
+  .lesson-grid {
+    grid-template-columns: 240px minmax(0, 1fr) 220px;
+  }
+  .lesson-aside-right {
+    display: block;
+  }
+}
+[data-read-focus] .lesson-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-read-focus] .lesson-aside {
+  display: none;
+}
+[data-read-focus] .lesson-grid > article {
+  justify-self: center;
+  width: min(100%, var(--read-width));
+}
+.lesson-head,
+.lesson-next {
+  max-width: max(70ch, var(--read-width));
+}
+
 /* Dars matni */
 .lesson {
-  font-size: 1.0625rem;
+  font-family: var(--read-font);
+  font-size: var(--read-size);
   line-height: 1.72;
-  max-width: 70ch;
+  max-width: var(--read-width);
   overflow-wrap: anywhere;
 }
+.lesson h2,
+.lesson h3,
+.lesson table {
+  font-family: var(--plex-sans);
+}
 .lesson h2 {
-  font-size: 1.5rem;
+  font-size: 1.5em;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
@@ -98,7 +171,7 @@ body {
   scroll-margin-top: 5rem;
 }
 .lesson h3 {
-  font-size: 1.15rem;
+  font-size: 1.15em;
   font-weight: 600;
   margin: 2rem 0 0.5rem;
   scroll-margin-top: 5rem;
