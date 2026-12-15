@@ -20,6 +20,13 @@
 @page front { @top-left { content: none; } @top-right { content: none; } }
 @page frontbare { @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
 
+/* Lug'at izohlari: atamaning bobdagi birinchi uchrashi "*", ta'rifi sahifa ostida. Belgi raqamsiz, izoh atama nomi bilan boshlanadi. */
+@page { @footnote { border-top: 0.5pt solid #000; padding-top: 4pt; margin-top: 8pt; max-height: 40%; } }
+.fn { float: footnote; footnote-display: block; font: 400 7.6pt/1.35 "IBM Plex Sans"; font-style: normal; color: #000; text-align: left; margin-bottom: 2pt; }
+.fn strong { font-weight: 600; }
+.fn::footnote-call { content: "*"; font: 600 0.8em "IBM Plex Sans"; vertical-align: super; line-height: 0; }
+.fn::footnote-marker { content: "* "; font-weight: 600; }
+
 html { font-family: "IBM Plex Serif", serif; line-height: 1.45; color: #000; orphans: 2; widows: 2; }
 body { margin: 0; }
 p { margin: 0 0 0.55em; text-align: left; }

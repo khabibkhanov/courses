@@ -75,6 +75,8 @@ export async function buildEpub(book: Book, out: string): Promise<void> {
     "--resource-path",
     dir,
     "--no-highlight",
+    "--lua-filter",
+    path.join(BOOK, "src", "footnotes.lua"),
     ...meta.flatMap(([k, v]) => ["--metadata", `${k}=${v}`]),
     ...(fs.existsSync(cover) ? ["--epub-cover-image", cover] : []),
   ];

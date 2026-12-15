@@ -171,8 +171,8 @@ function slugify(s: string) {
     .replace(/^-|-$/g, "");
 }
 
-/** hast: id'lar, "N-bob" havolalari, sarlavha darajalari, indeks belgilari. */
-function rehypeBook(opts: { chapter: number; definedHere: Set<string>; index: Map<string, IndexEntry> }) {
+/** hast: id'lar, "N-bob" havolalari, sarlavha darajalari, indeks belgilari, atama izohlari. */
+function rehypeBook(opts: { chapter: number; definedHere: Set<string>; index: Map<string, IndexEntry>; terms: Map<string, GlossaryEntry> }) {
   return (tree: HRoot) => {
     const { chapter } = opts;
     // Sarlavhalar: ## -> h3, ### -> h4 (h1 - qism, h2 - bob).
@@ -208,26 +208,39 @@ function rehypeBook(opts: { chapter: number; definedHere: Set<string>; index: Ma
       return i + parts.length;
     });
     // Indeks: atama bobda kamida 2 marta uchrasa (yoki shu bobda tushuntirilgan bo'lsa), birinchi uchrashiga belgi.
+    // Izoh: lug'atdagi atamaning bobdagi birinchi uchrashiga sahifa ostida "*" izoh (saytdagi tooltip o'rnida).
+    // Atama tushuntirilgan bobning o'zida izoh yo'q; jadval ichida emas (izoh katak ichidan sahifa ostiga chiqmaydi).
     const { find } = termMatcher("system-design");
     const hits = new Map<string, { node: Text; start: number; end: number; count: number }>();
+    const notes = new Map<string, { node: Text; start: number; end: number }>();
     visitParents(tree, "text", (node: Text, ancestors) => {
       if (ancestors.some((a) => a.type === "element" && (NO_TERMS.has(a.tagName) || (a.properties.className as string[] | undefined)?.includes("quiz")))) return;
+      const inTable = ancestors.some((a) => a.type === "element" && a.tagName === "table");
       for (const { start, end, entry } of find(node.value)) {
         const h = hits.get(entry.slug);
         if (h) h.count++;
         else hits.set(entry.slug, { node, start, end, count: 1 });
+        if (!inTable && !notes.has(entry.slug) && !opts.definedHere.has(entry.slug)) notes.set(entry.slug, { node, start, end });
       }
     });
     // Bitta matn tuguniga bir necha belgi tushishi mumkin: oxiridan boshlab bo'lamiz.
-    const byNode = new Map<Text, { start: number; end: number; slug: string }[]>();
+    type Mark = { start: number; end: number; slug: string; ix: boolean; note: boolean };
+    const byNode = new Map<Text, Mark[]>();
+    const mark = (node: Text, m: Mark) => {
+      const list = byNode.get(node) ?? [];
+      const same = list.find((x) => x.start === m.start && x.slug === m.slug);
+      if (same) Object.assign(same, { ix: same.ix || m.ix, note: same.note || m.note });
+      else byNode.set(node, [...list, m]);
+    };
     for (const [slug, h] of hits) {
       const main = opts.definedHere.has(slug);
       if (h.count < 2 && !main) continue;
       const id = `ix-${slug}-${chapter}`;
       const entry = opts.index.get(slug)!;
       entry.anchors.push({ chapter, id, main });
-      byNode.set(h.node, [...(byNode.get(h.node) ?? []), { start: h.start, end: h.end, slug }]);
+      mark(h.node, { start: h.start, end: h.end, slug, ix: true, note: false });
     }
+    for (const [slug, n] of notes) mark(n.node, { start: n.start, end: n.end, slug, ix: false, note: true });
     visitParents(tree, "text", (node: Text, ancestors) => {
       const marks = byNode.get(node);
       if (!marks) return;
@@ -238,7 +251,12 @@ function rehypeBook(opts: { chapter: number; definedHere: Set<string>; index: Ma
       for (const m of marks.sort((a, b) => a.start - b.start)) {
         if (m.start < last) continue;
         parts.push(txt(node.value.slice(last, m.start)));
-        parts.push(el("span", { id: `ix-${m.slug}-${chapter}`, className: ["ix"] }, [txt(node.value.slice(m.start, m.end))]));
+        const word = txt(node.value.slice(m.start, m.end));
+        parts.push(m.ix ? el("span", { id: `ix-${m.slug}-${chapter}`, className: ["ix"] }, [word]) : word);
+        if (m.note) {
+          const t = opts.terms.get(m.slug)!;
+          parts.push(el("span", { className: ["fn"] }, [el("strong", {}, [txt(t.term)]), txt(`: ${bookWording(t.uz)}`)]));
+        }
         last = m.end;
       }
       parts.push(txt(node.value.slice(last)));
@@ -306,6 +324,7 @@ export async function assemble(slug: string): Promise<Book> {
   if (!course) throw new Error(`kurs topilmadi: ${config.course}`);
   const terms = glossary().filter((e) => e.course === course.slug);
   const index = new Map<string, IndexEntry>(terms.map((e) => [e.slug, { term: e.term, slug: e.slug, anchors: [] }]));
+  const termBySlug = new Map(terms.map((e) => [e.slug, e]));
 
   // 1. Har bir darsni o'qish va mdast'ga aylantirish.
   const works: ChapterWork[] = [];
@@ -344,7 +363,7 @@ export async function assemble(slug: string): Promise<Book> {
     transformBlocks(w, runs, fs.existsSync(solFile) ? fs.readFileSync(solFile, "utf8") : null);
     const definedHere = new Set(terms.filter((t) => t.lesson === n).map((t) => t.slug));
     const hast = (await unified().use(remarkRehype).run(w.tree)) as HRoot;
-    rehypeBook({ chapter: n, definedHere, index })(hast);
+    rehypeBook({ chapter: n, definedHere, index, terms: termBySlug })(hast);
     const bodyHtml = highlight.stringify(await highlight.run(hast));
 
     const quiz = w.lesson.quiz?.questions ?? [];
