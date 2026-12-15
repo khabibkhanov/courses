@@ -336,5 +336,5 @@ select 'sessiyaning synchronous_commit qiymati off' as test,
 - `synchronous_commit = off` flush kutishni olib tashlaydi: oxirgi tranzaksiyalar (3 x `wal_writer_delay` gacha) yo'qolishi mumkin, lekin ma'lumot buzilmaydi va commit tartibi saqlanadi. Rejimni tranzaksiya bo'yicha `SET LOCAL` bilan tanlash mumkin.
 - DROP TABLE kabi buyruqlar va ikki fazali commit doim sinxron; sinxron commit oldingi async yozuvlarni ham flush qiladi.
 - `fsync = off` butun klasterni OS crash'ida buzishi mumkin: faqat qayta yaratish oson bo'lgan holatlarda. `full_page_writes = off` ham shunga o'xshash, lekin kichikroq xavf.
-- Group commit bir flush bilan ko'p commit'ni qamrab oladi. `commit_delay` (default 0) uni kuchaytiradi, lekin faqat `commit_siblings` dan ko'p faol tranzaksiya va yoqilgan `fsync` bo'lsa; qiymatni `pg_test_fsync` o'lchovining yarmidan boshlab, yuklama ostida sinang.
+- Group commit bir flush bilan ko'p commit'ni qamrab oladi. `commit_delay` (default 0) uni kuchaytiradi, lekin faqat kamida `commit_siblings` ta boshqa faol tranzaksiya va yoqilgan `fsync` bo'lsa; qiymatni `pg_test_fsync` o'lchovining yarmidan boshlab, yuklama ostida sinang.
 - Durability qurilma keshiga ham bog'liq: uchuvchan write-back kesh `fsync` ni yolg'onga aylantiradi. Keyingi dars: WAL arxivlash va PITR.

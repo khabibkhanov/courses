@@ -120,7 +120,7 @@
   lesson: 77
 - term: group commit
   aliases: []
-  uz: "Bir vaqtda commit qilayotgan tranzaksiyalarning bitta WAL flush'ini bo'lishishi. commit_delay guruhga qo'shilish oynasini kengaytiradi, faqat commit_siblings dan ko'p faol tranzaksiya bo'lsa."
+  uz: "Bir vaqtda commit qilayotgan tranzaksiyalarning bitta WAL flush'ini bo'lishishi. commit_delay guruhga qo'shilish oynasini kengaytiradi, faqat kamida commit_siblings ta boshqa faol tranzaksiya bo'lsa."
   course: postgres
   lesson: 77
 - term: WAL arxivlash

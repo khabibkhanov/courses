@@ -193,7 +193,7 @@ Dirty buffer'larning hammasini bir zumda yozish disk navbatini to'ldiradi va so'
 `log_checkpoints` (default on) checkpoint tugaganda bitta qator yozadi. Uning shakli (manba kodidagi format, qiymatlar o'rniga belgilar):
 
 ```text
-checkpoint complete: wrote N buffers (P%); N SLRU buffers; N WAL file(s) added, N removed, N recycled;
+checkpoint complete: wrote N buffers (P%), wrote N SLRU buffers; N WAL file(s) added, N removed, N recycled;
 write=X s, sync=X s, total=X s; sync files=N, longest=X s, average=X s;
 distance=N kB, estimate=N kB; lsn=A/B, redo lsn=A/B
 ```
@@ -367,7 +367,7 @@ select 'trigger_segments default sozlamalarda 33' as test,
 ## Qachon qo'llamaslik kerak
 
 - `checkpoint_timeout` ni 30 soniyaga tushirib "tezroq recovery" olishga urinmang: har checkpoint iflos sahifalarni yozadi va keyingi o'zgarishlar yana FPI talab qiladi, WAL va I/O oshadi. Tiklash vaqti ma'lum maqsad bo'lsa, uni o'lchang (76-dars), faqat keyin sozlang.
-- `checkpoint_timeout` ni 1 kun qilib "I/O ni kamaytirish" ham xavfli: crash'dan keyin kun bo'yi yozilgan WAL'ni o'ynashingiz kerak bo'ladi, standby'da esa restartpoint kechikadi. Hujjat shuni ochiq aytadi.
+- `checkpoint_timeout` ni 1 kun qilib "I/O ni kamaytirish" ham xavfli: crash'dan keyin kun bo'yi yozilgan WAL'ni o'ynashingiz kerak bo'ladi. Hujjat intervalni oshirish crash recovery vaqtini uzaytirishini ochiq aytadi.
 - `checkpoint_completion_target` ni 1.0 ga yaqinlashtirmang, 0.9 dan kamaytirmang. Birinchisi vaqtida tugamaslik xavfini, ikkinchisi I/O siqilishini beradi.
 - `CHECKPOINT` ni dastur kodidan har so'rovdan keyin chaqirmang. Bu "normal ishlash uchun mo'ljallanmagan" buyruq: u hamma iflos buffer'ni yozadi va keyin FPI sakrashini keltiradi. Uni backup, upgrade yoki sinov oldidan ishlatish o'rinli.
 - "Checkpoint kam bo'lsin" uchun `max_wal_size` ni diskka sig'maydigan qiymatga ko'tarmang. Bu soft limit: arxivlash yiqilsa u oshib ketadi, shuning uchun disk zaxirasi qoldiring.

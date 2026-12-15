@@ -58,7 +58,7 @@ quiz:
       - "amcheck xatolari soxta bo'lishi mumkin, e'tibor bermang"
       - "amcheck xato bergan bo'lsa, u hech qachon soxta (false positive) emas: umumiy tuzatish usuli yo'q, avval ildiz sababni toping, REINDEX korrupsiyani tuzatmasligi ham mumkin"
       - "Korrupsiya faqat pg_checksums bilan tuzatiladi"
-    answer: 0
+    answer: 2
     explain: "Hujjat: amcheck'ning korrupsiya xatosi hech qachon false positive bo'lmasligi kerak, chunki u hech qachon bo'lmasligi kerak bo'lgan holatlarda xato beradi. Umumiy tuzatish usuli yo'q, REINDEX korrupsiyani tuzatmasligi mumkin: sabab (disk, noto'g'ri IMMUTABLE funksiya, collation, bug) aniqlanmasa u qaytadi. pageinspect tashxis uchun foydali. Heap buzilgan bo'lsa backup'dan tiklash (79-dars)."
 task:
   title: "Indekslarni heapallindexed bilan tekshirish"

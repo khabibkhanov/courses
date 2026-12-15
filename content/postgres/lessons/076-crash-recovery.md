@@ -185,7 +185,7 @@ REDO tugagach, ulanishlarni ochishdan oldin server quyidagilarni bajaradi (`Star
 
 - Unlogged jadvallar init fork'dagi bo'sh holatga qaytariladi: ularning crash oldidagi holati noma'lum, chunki ular WAL'siz (80-dars).
 - Crash'dan qolgan eksport qilingan snapshot fayllari o'chiriladi.
-- End-of-recovery checkpoint so'raladi (tez va kutiladigan): recovery natijasi diskka yoziladi va keyingi crash yangi checkpoint'dan boshlanadi. Standby promote qilinganda esa yengil end-of-recovery yozuvi yoziladi, checkpoint keyinroq (82-dars).
+- End-of-recovery checkpoint so'raladi (tez va kutiladigan): recovery natijasi diskka yoziladi va keyingi crash yangi checkpoint'dan boshlanadi. Standby promote qilinganda esa yengil end-of-recovery yozuvi yoziladi, checkpoint keyinroq (87-dars).
 
 Shundan keyingina postmaster oddiy ulanishlarni qabul qiladi. Shu paytgacha `FATAL: the database system is starting up`.
 
