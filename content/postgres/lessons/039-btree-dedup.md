@@ -485,8 +485,8 @@ select 'jadval o''zgarmagan: 30000 qator' as test,
 - Indeks hajmini kuzating: `pg_relation_size`. Ko'p dublikatli ustundagi indeks kutilganidan ancha katta bo'lsa, `bt_metap` dagi `allequalimage` ni tekshiring (rost bo'lishi kerak) va `reloptions` da `deduplicate_items=off` borligini ko'ring. Ish serverida `pgstattuple` ning `pgstatindex()` funksiyasi leaf zichligini beradi.
 - Indeks `deduplicate_items=off` bilan yaratilgan yoki turi dedup'ni qo'llab-quvvatlamagan bo'lsa, parametrni o'zgartirish yetmaydi: mavjud indeksni `REINDEX CONCURRENTLY` bilan qayta quring (47-dars). `ALTER INDEX ... SET (deduplicate_items = off)` faqat kelajak insertlarga ta'sir qiladi va mavjud posting list'larni yoymaydi.
 - Birlamchi kalit indeksi bir xil `UPDATE` oqimida o'sib borsa, birinchi sabab uzun tranzaksiya: u eski versiyalarni o'chirishga yo'l qo'ymaydi va bottom-up ishlamaydi. `pg_stat_activity.xact_start` va `backend_xmin` ga qarang (28-dars).
-- `UPDATE`larning HOT ulushi: `pg_stat_user_tables.n_tup_hot_upd` va `n_tup_upd` nisbati. HOT ulushi past bo'lsa, har `UPDATE` har indeksga yozadi: indekslangan ustunlarni kamaytirish va fillfactor'ni pasaytirish (34-dars) bottom-up'dan ko'ra samaraliroq.
-- `VACUUM` indekslarni baribir bir marta to'liq aylanadi: bottom-up va dedup bu ishni kamaytiradi, bekor qilmaydi (31-dars). Indeks yozuvlari narxi 48-darsda.
+- `UPDATE`larning HOT ulushi: `pg_stat_user_tables.n_tup_hot_upd` va `n_tup_upd` nisbati. HOT ulushi past bo'lsa, har `UPDATE` har indeksga yozadi: indekslangan ustunlarni kamaytirish va fillfactor'ni pasaytirish (13-dars) bottom-up'dan ko'ra samaraliroq.
+- `VACUUM` indekslarni baribir bir marta to'liq aylanadi: bottom-up va dedup bu ishni kamaytiradi, bekor qilmaydi (30-dars). Indeks yozuvlari narxi 48-darsda.
 
 ## Xulosa
 

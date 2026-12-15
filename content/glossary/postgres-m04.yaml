@@ -25,7 +25,7 @@
   lesson: 31
 - term: vacuum threshold
   aliases: ["autovacuum vacuum threshold"]
-  uz: "Autovacuum jadvalni VACUUM qilishi uchun kerak bo'lgan o'zgargan qatorlar soni: threshold + scale_factor * reltuples, PostgreSQL 19 da autovacuum_vacuum_max_threshold bilan yuqoridan cheklangan."
+  uz: "Autovacuum jadvalni VACUUM qilishi uchun kerak bo'lgan o'zgargan qatorlar soni: threshold + scale_factor * reltuples, autovacuum_vacuum_max_threshold (default 100 000 000) bilan yuqoridan cheklangan."
   course: postgres
   lesson: 31
 - term: freeze

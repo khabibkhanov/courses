@@ -198,7 +198,7 @@ select pg_typeof(pg_current_xact_id()) as joriy_xid_turi, pg_typeof(xmin) as xmi
 (1 row)
 ```
 
-Birinchi so'rovda `autovacuum_freeze_max_age` ning `postmaster` kontekstiga e'tibor bering: uni faqat server restart bilan o'zgartirish mumkin (pg_xact kataloglari hajmi unga bog'liq). Qolgan sozlamalar `user` kontekstida: sessiya darajasida o'zgaradi. Ikkinchi so'rov chegaralarni mutlaq xid raqami sifatida beradi. Laboratoriyadagi baza yangi bo'lgani uchun ular kichik raqamlar; real serverda `datfrozenxid` millionlab bo'ladi va qiymatlar `% 2^32` bo'yicha o'raladi. Uchinchi so'rov: `pg_current_xact_id()` 64-bitli `xid8` qaytaradi, u epoch'ni ham o'z ichiga oladi va doira bo'ylab aylanmaydi; tuple'dagi `xmin` esa 32-bitli oddiy `xid`.
+Birinchi so'rovda `autovacuum_freeze_max_age` ning `postmaster` kontekstiga e'tibor bering: uni faqat server restart bilan o'zgartirish mumkin. Qolgan sozlamalar `user` kontekstida: sessiya darajasida o'zgaradi. Ikkinchi so'rov chegaralarni mutlaq xid raqami sifatida beradi. Laboratoriyadagi baza yangi bo'lgani uchun ular kichik raqamlar; real serverda `datfrozenxid` millionlab bo'ladi va qiymatlar `% 2^32` bo'yicha o'raladi. Uchinchi so'rov: `pg_current_xact_id()` 64-bitli `xid8` qaytaradi, u epoch'ni ham o'z ichiga oladi va doira bo'ylab aylanmaydi; tuple'dagi `xmin` esa 32-bitli oddiy `xid`.
 
 ## Chuqurroq: taqqoslash, aggressive vacuum va hajmlar
 

@@ -197,7 +197,7 @@ select pg_relation_size('payments') / 8192 as pages_after;
 (1 row)
 ```
 
-Birinchi sahifa (0) to'la bo'lgani uchun yangi versiyalar oxirgi sahifaga tushdi, shuning uchun jadval 5 dan 6 sahifaga o'sdi (`pages_after`). 1-3 raqamli qatorlarda `t_xmax` noldan farqli: bu eski versiyalar, ularni o'sha `UPDATE` o'chirgan. `t_ctid` yangi versiyaga ishora qiladi (bu yerda 5-sahifa). 4-qatorda `t_xmax = 0` va `t_ctid` o'ziga ishora qiladi: bu tirik, tegmagan qator. `lp_flags = 1` hammasida: dead tuple hali joyida turibdi, chunki hech kim uni tozalamagan.
+Birinchi sahifa (0) to'la bo'lgani uchun yangi versiyalar jadvalning oxirgi sahifasiga (5) tushdi. U yerda bo'sh joy bor edi, shuning uchun jadval 6 sahifa bo'lib qoldi (`pages` va `pages_after` bir xil), lekin eski va yangi versiyalar endi yonma-yon turibdi. 1-3 raqamli qatorlarda `t_xmax` noldan farqli: bu eski versiyalar, ularni o'sha `UPDATE` o'chirgan. `t_ctid` yangi versiyaga ishora qiladi (bu yerda 5-sahifa). 4-qatorda `t_xmax = 0` va `t_ctid` o'ziga ishora qiladi: bu tirik, tegmagan qator. `lp_flags = 1` hammasida: dead tuple hali joyida turibdi, chunki hech kim uni tozalamagan.
 
 Endi o'sishni solishtiramiz: bir xil ikki jadval, beshta to'liq `UPDATE`. `b` jadvalida har yangilashdan keyin `VACUUM` ishlaydi, `a` da yo'q.
 

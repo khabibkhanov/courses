@@ -2,7 +2,7 @@
 n: 31
 slug: autovacuum
 title: "Autovacuum: threshold, scale factor, worker'lar va cost limit"
-summary: "Autovacuum qachon va qaysi jadvalni tozalashni qanday hal qiladi: launcher va worker'lar, autovacuum_naptime, autovacuum_max_workers va worker_slots, vacuum threshold = min(max_threshold, threshold + scale_factor * reltuples), insert threshold (unfrozen sahifalar ulushi), analyze threshold, jadval darajasidagi storage parametrlar, wraparound uchun majburiy vacuum. PostgreSQL 19 yangiliklari: autovacuum_vacuum_max_threshold, jadvallarni scoring bilan tartiblash (pg_stat_autovacuum_scores), parallel autovacuum. Laboratoriyada chegaralarni hisoblash va reloptions."
+summary: "Autovacuum qachon va qaysi jadvalni tozalashni qanday hal qiladi: launcher va worker'lar, autovacuum_naptime, autovacuum_max_workers va worker_slots, vacuum threshold = min(max_threshold, threshold + scale_factor * reltuples), insert threshold (unfrozen sahifalar ulushi), analyze threshold, jadval darajasidagi storage parametrlar, wraparound uchun majburiy vacuum. autovacuum_vacuum_max_threshold. PostgreSQL 19 yangiliklari: jadvallarni scoring bilan tartiblash (pg_stat_autovacuum_scores), parallel autovacuum. Laboratoriyada chegaralarni hisoblash va reloptions."
 duration: 50
 sources:
   - id: pg-vacuum

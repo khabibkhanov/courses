@@ -316,7 +316,7 @@ select lp, lp_flags, t_ctid from items where lp_flags <> 0 order by lp;
 (2 rows)
 ```
 
-52 ta UPDATE'dan keyin sahifada 53 versiya bor, 52 tasi heap-only, chain `t_ctid` orqali bog'langan va bo'sh joy 748 bayt: 819 chegarasidan past, lekin pruning hali bo'lmagan, chunki uni faqat keyingi kirish ishga tushiradi. `pd_prune_xid` = 664: sahifada tozalash imkoniyati paydo bo'lgan eng eski xid, bu holda birinchi yozuvning xid'i. Oddiy `SELECT` dan keyin sahifa 7820 bayt bo'sh, 53 line pointer'dan faqat 2 tasi band: 1-chi `LP_REDIRECT` (flags = 2, `t_ctid` yo'q), 53-chi tirik versiya. 51 ta oraliq versiya `LP_UNUSED`. `prune_xid` nolga tushdi: sahifada tozalanadigan narsa qolmadi. Bu tozalashni autovacuum emas, SELECT'ning o'zi bajardi.
+52 ta UPDATE'dan keyin sahifada 53 versiya bor, 52 tasi heap-only, chain `t_ctid` orqali bog'langan va bo'sh joy 748 bayt: 819 chegarasidan past, lekin pruning hali bo'lmagan, chunki uni faqat keyingi kirish ishga tushiradi. `pd_prune_xid` = 664: sahifada tozalash imkoniyati paydo bo'lgan eng eski xid, ya'ni birinchi eski versiyani yangilagan tranzaksiyaning xid'i. Oddiy `SELECT` dan keyin sahifa 7820 bayt bo'sh, 53 line pointer'dan faqat 2 tasi band: 1-chi `LP_REDIRECT` (flags = 2, `t_ctid` yo'q), 53-chi tirik versiya. 51 ta oraliq versiya `LP_UNUSED`. `prune_xid` nolga tushdi: sahifada tozalanadigan narsa qolmadi. Bu tozalashni autovacuum emas, SELECT'ning o'zi bajardi.
 
 Ikkinchi tajribada xuddi shunday jadval, lekin `v` ustuniga indeks bor, shuning uchun UPDATE'lar HOT bo'lmaydi. `SELECT` dan keyin pruning nima qoldirganini va VACUUM'dan keyin nima o'zgarishini ko'ramiz:
 

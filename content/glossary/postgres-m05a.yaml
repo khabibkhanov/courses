@@ -20,7 +20,7 @@
   lesson: 36
 - term: high key
   aliases: ["high key tuple"]
-  uz: "B-tree sahifasidagi maxsus birinchi element (haqiqiy ma'lumot emas): shu sahifaga kirishi mumkin bo'lgan kalitlarning yuqori chegarasi. O'ng qo'shnisiga o'tishni hal qilishda ishlatiladi."
+  uz: "B-tree'da o'ng qo'shnisi bor sahifadagi maxsus birinchi element (haqiqiy ma'lumot emas): shu sahifaga kirishi mumkin bo'lgan kalitlarning yuqori chegarasi. O'ng qo'shnisiga o'tishni hal qilishda ishlatiladi."
   course: postgres
   lesson: 37
 - term: pivot tuple

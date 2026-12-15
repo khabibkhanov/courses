@@ -27,7 +27,7 @@ quiz:
       - "Line pointer'lar LP_UNUSED bo'ladi, faqat indekslar tozalanmaydi"
       - "Dead tuple'lar to'liq saqlanadi, chunki pruning faqat indeks tozalangandan keyin ishlaydi"
     answer: 0
-    explain: "Heap skani (pruning) ishlaydi: tuple ma'lumoti joyi bo'shaydi, lekin line pointer LP_DEAD bo'lib qoladi, chunki indeks vacuum va heap vacuum o'tkazib yuborilgan. Laboratoriyada aynan shu: LP_DEAD soni 2501. Keyingi oddiy VACUUM ularni LP_UNUSED qiladi."
+    explain: "Heap skani (pruning) ishlaydi: tuple ma'lumoti joyi bo'shaydi, lekin line pointer LP_DEAD bo'lib qoladi, chunki indeks vacuum va heap vacuum o'tkazib yuborilgan. Laboratoriyada aynan shu: LP_DEAD soni 2500. Keyingi oddiy VACUUM ularni LP_UNUSED qiladi."
   - q: "5000 qatorli jadvalda bitta qator o'chirildi va VACUUM ishladi. Keyin pageinspect LP_DEAD uyani ko'rsatdi va u LP_UNUSED bo'lmadi. Nega?"
     options:
       - "VACUUM xatoga uchradi"
@@ -35,7 +35,7 @@ quiz:
       - "Qator tranzaksiyasi hali commit bo'lmagan"
       - "Index bypass optimizatsiyasi: LP_DEAD bor sahifalar soni jadval sahifalarining 2% idan kam, shuning uchun indekslar va heap vacuum o'tkazib yuborildi"
     answer: 3
-    explain: "Dead item'lar juda kam bo'lsa VACUUM ularni nol deb hisoblaydi: indeks vacuum va heap vacuum o'tkazib yuboriladi, faqat indeks cleanup bajariladi. Shartlar: LP_DEAD bor sahifalar soni jadval sahifalari sonining 2% idan (butun songa yaxlitlangan) kam va TID store 32 MB dan oshmagan. LP_DEAD keyingi, kattaroq vacuum'da tozalanadi."
+    explain: "Dead item'lar juda kam bo'lsa VACUUM ularni nol deb hisoblaydi: indeks vacuum va heap vacuum o'tkazib yuboriladi, faqat indeks cleanup bajariladi. Shartlar: LP_DEAD bor sahifalar soni jadval sahifalari sonining 2% idan kam va TID store 32 MB dan oshmagan. LP_DEAD keyingi, kattaroq vacuum'da tozalanadi."
   - q: "pg_stat_progress_vacuum'da index_vacuum_count = 7 va 'vacuuming indexes' bilan 'scanning heap' navbatma-navbat almashmoqda. Bu nimani bildiradi va nimani o'zgartirish kerak?"
     options:
       - "Jadvalda 7 ta indeks bor; ulardan keraksizlarini o'chirish kerak"
@@ -144,7 +144,7 @@ Skan visibility map'dan foydalanib sahifalarni o'tkazib yuboradi (12-dars). All-
 
 ### Index bypass
 
-Hamma VACUUM ham indekslarni skanerlamaydi. Agar heap skani juda kam dead item topsa, indekslarni to'liq o'qish xarajati foydadan katta bo'ladi. VACUUM bu holda phase II va III ni o'tkazib yuboradi (faqat index cleanup bajariladi). Shartlar (kodda): `LP_DEAD` bor sahifalar soni jadval sahifalari sonining 2% idan kam, va TID store 32 MB dan oshmagan. Chegara butun songa yaxlitlanadi: 334 sahifali jadval uchun 6, 87 sahifali jadval uchun 1 va "1 dan kam" sharti bajarilmaydi. Natija: bypass qilingan VACUUM'dan keyin `LP_DEAD` uyalar qoladi va kelgusi kattaroq vacuum'da tozalanadi.
+Hamma VACUUM ham indekslarni skanerlamaydi. Agar heap skani juda kam dead item topsa, indekslarni to'liq o'qish xarajati foydadan katta bo'ladi. VACUUM bu holda phase II va III ni o'tkazib yuboradi (faqat index cleanup bajariladi). Shartlar (kodda): `LP_DEAD` bor sahifalar soni jadval sahifalari sonining 2% idan kam, va TID store 32 MB dan oshmagan. Taqqoslash kasr qiymat bilan qilinadi: 334 sahifali jadval uchun chegara 6,68, ya'ni `LP_DEAD` bor sahifalar 6 tagacha bo'lsa bypass ishlaydi; 87 sahifali jadvalda chegara 1,74, ya'ni bitta sahifagacha. Natija: bypass qilingan VACUUM'dan keyin `LP_DEAD` uyalar qoladi va kelgusi kattaroq vacuum'da tozalanadi.
 
 `INDEX_CLEANUP` parametri bu qarorni boshqaradi: `AUTO` (default) bypass'ga ruxsat beradi, `ON` uni o'chiradi (indekslar har doim tozalanadi), `OFF` indeks vacuum va heap vacuum'ni butunlay o'tkazib yuboradi. Hujjat `OFF` ni wraparound xavfida VACUUM'ni imkon qadar tez tugatish uchun ko'rsatadi, lekin bunday holatda ham failsafe ishlashini aytadi (32-dars). `OFF` bilan muntazam ishlash noto'g'ri: indekslar dead yozuvlar bilan to'lib boradi, heap'da `LP_DEAD` uyalar to'planadi.
 
@@ -245,7 +245,7 @@ select * from jobs_lp;
 (1 row)
 ```
 
-Bitta o'chirilgan qatordan keyin VACUUM tugadi, lekin `dead = 1`: 334 sahifaning 2% i 6 ga yaxlitlanadi, bitta sahifa 6 dan kam, shuning uchun indekslar va heap vacuum o'tkazib yuborildi. Yigirma qator yigirma xil sahifada: endi `LP_DEAD` bor sahifalar 6 dan ko'p, bypass ishlamadi, indekslar skanerlandi va oldingi `LP_DEAD` ham yangilari bilan birga bo'shatildi (`dead = 0`, `normal` = 5000 - 21 = 4979). `unused` 21 emas, 14: oxiridagi bo'sh uyalar yana massivdan kesilgan. Bypass mantiqiy: bitta uya uchun barcha indekslarni to'liq o'qish nomaqbul.
+Bitta o'chirilgan qatordan keyin VACUUM tugadi, lekin `dead = 1`: 334 sahifaning 2% i 6,68, bitta sahifa esa undan kam, shuning uchun indekslar va heap vacuum o'tkazib yuborildi. Yigirma qator yigirma xil sahifada: endi `LP_DEAD` bor sahifalar 6 dan ko'p, bypass ishlamadi, indekslar skanerlandi va oldingi `LP_DEAD` ham yangilari bilan birga bo'shatildi (`dead = 0`, `normal` = 5000 - 21 = 4979). `unused` 21 emas, 14: oxiridagi bo'sh uyalar yana massivdan kesilgan. Bypass mantiqiy: bitta uya uchun barcha indekslarni to'liq o'qish nomaqbul.
 
 Endi truncate. Jadvalning dumini o'chiramiz va avval kesishni o'chirib, keyin yoqib VACUUM qilamiz.
 

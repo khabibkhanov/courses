@@ -476,7 +476,7 @@ select pg_relation_size('big_pkey') / 8192 as pages_after_reinsert;
 (1 row)
 ```
 
-15000 qator o'chirilgach, `VACUUM` 40 ta sahifani daraxtdan chiqardi: ular `d` (deleted) turida, 15 ta leaf va root qoldi, lekin fayl hajmi 57 sahifa bo'lib turibdi. Ikkinchi `VACUUM` oldidan `pg_current_xact_id()` yangi tranzaksiya raqamini sarfladi: shundan keyin o'chirilgan sahifalarning belgisi hamma snapshot'lar uchun o'tmish bo'lib, ikkinchi `VACUUM` ularni FSM'ga topshirdi. 15000 yangi qator (ketma-ket kalitlar, o'ng chetga) shu sahifalarga yozildi va fayl atigi bir sahifaga o'sdi (57 dan 58 ga). Bu kutish shart ekanini alohida tajribada ham ko'rdim: ikkinchi `VACUUM` dan oldin tranzaksiya sarflanmasa, o'chirilgan sahifalar FSM'ga o'tmaydi va xuddi shu 15000 qator fayl hajmini 98 sahifagacha oshirdi.
+15000 qator o'chirilgach, `VACUUM` 40 ta sahifani daraxtdan chiqardi: ular `d` (deleted) turida, 15 ta leaf va root qoldi, lekin fayl hajmi 57 sahifa bo'lib turibdi. Ikkinchi `VACUUM` oldidan `pg_current_xact_id()` yangi tranzaksiya raqamini sarfladi: shundan keyin o'chirilgan sahifalarning belgisi hamma snapshot'lar uchun o'tmish bo'lib, ikkinchi `VACUUM` ularni FSM'ga topshirdi. 15000 yangi qator (ketma-ket kalitlar, o'ng chetga) shu sahifalarga yozildi va fayl atigi bir sahifaga o'sdi (57 dan 58 ga). Bu kutish shart: README bo'yicha deleted sahifa faqat hamma snapshot'lar uni o'chirgan tranzaksiyadan o'tib ketgandan keyingina FSM'ga qo'yiladi, aks holda yangi qatorlar fayl hajmini oshirgan bo'lar edi.
 
 ### Mashq: ketma-ket va tasodifiy indekslarni solishtirish
 

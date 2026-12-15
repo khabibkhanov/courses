@@ -113,7 +113,7 @@ task:
 
 Har bir necha haftada `events` jadvalida (2 TB, faqat INSERT) uzun ish boshlanadi: `pg_stat_activity` da `autovacuum: VACUUM public.events (to prevent wraparound)`. U olti soat ishlaydi, diskni to'ldirib o'qiydi, migratsiya `ALTER TABLE events ...` uning orqasida navbatda turadi, autovacuum esa bekor qilinmaydi. Jadvalda bitta ham dead tuple yo'q, ya'ni joyni tozalash kerak emas. Yana bir hodisa: logda `WARNING: database "app" must be vacuumed within 99985967 transactions`.
 
-Bu hodisalar freeze mexanizmidan keladi. Lesson 27 xid wraparound muammosining o'zini tushuntirdi: 32 bitli xid doirasi va 2 milliardlik "o'tmish" oynasi. Bu darsda VACUUM tomoni: nima va qachon freeze qilinadi, nega ba'zi vacuum'lar butun jadvalni o'qiydi, va vaziyat yomonlashganda VACUUM o'zini qanday o'zgartiradi.
+Bu hodisalar freeze mexanizmidan keladi. 27-dars xid wraparound muammosining o'zini tushuntirdi: 32 bitli xid doirasi va 2 milliardlik "o'tmish" oynasi. Bu darsda VACUUM tomoni: nima va qachon freeze qilinadi, nega ba'zi vacuum'lar butun jadvalni o'qiydi, va vaziyat yomonlashganda VACUUM o'zini qanday o'zgartiradi.
 
 ## Asosiy g'oya
 

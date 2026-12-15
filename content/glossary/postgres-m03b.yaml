@@ -10,7 +10,7 @@
   lesson: 23
 - term: write skew
   aliases: []
-  uz: "Ikki tranzaksiya bir-birining o'qigan qatorlarini emas, har biri boshqa qatorni o'zgartirib, birgalikda invariantni buzadigan anomaliya (masalan, ikkala navbatchi shifokor ketib qolishi). Snapshot isolation'da yuz beradi, Serializable'da to'xtatiladi."
+  uz: "Ikki tranzaksiya bir xil qatorni emas, har biri boshqa-boshqa qatorni o'zgartiradi (shartni esa ikkalasi ham eski holat bo'yicha tekshirgan), natijada birgalikda invariantni buzadigan anomaliya (masalan, ikkala navbatchi shifokor ketib qolishi). Snapshot isolation'da yuz beradi, Serializable'da to'xtatiladi."
   course: postgres
   lesson: 23
 - term: SSI

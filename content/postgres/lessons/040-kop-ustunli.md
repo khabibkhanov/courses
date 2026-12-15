@@ -145,9 +145,9 @@ Hujjatdagi aniq qoida shunday: boshdagi ustunlardagi tenglik shartlari va birinc
 Misol, `(a, b, c)` indeksi va `WHERE a = 5 AND b >= 42 AND c < 77`:
 
 - `a = 5` va `b >= 42` oraliqni belgilaydi: `a = 5, b = 42` dan `a = 5` ning oxirigacha;
-- `c < 77` shartiga to'g'ri kelmaydigan yozuvlar o'sha oraliq ichida bo'ladi, indeks ularni ko'radi va tashlab ketadi, heap'ga bormaydi.
+- `c < 77` shartiga to'g'ri kelmaydigan yozuvlar o'sha oraliq ichida bo'ladi, indeks ularni ko'radi va tashlab ketadi, heap'ga bormaydi (skip scan foydali bo'lsa, ularni indeks ichida o'tkazib yuborish ham mumkin, quyida).
 
-Shu qoidadan ikki oqibat: tenglik shartlari bor ustunlar oldinda, diapazon yoki tengsizlik shartli ustun oxirda bo'lsa, oraliq eng tor bo'ladi; va `a > 5 AND b = 10` kabi shartda birinchi ustun diapazon bo'lgani uchun `b = 10` oraliqni toraytirmaydi.
+Shu qoidadan ikki oqibat: tenglik shartlari bor ustunlar oldinda, diapazon yoki tengsizlik shartli ustun oxirda bo'lsa, oraliq eng tor bo'ladi; va `a > 5 AND b = 10` kabi shartda birinchi ustun diapazon bo'lgani uchun `b = 10` oraliqni toraytirmaydi (skip scan qo'llanmasa).
 
 ### Skip scan: boshdagi ustunsiz so'rov
 

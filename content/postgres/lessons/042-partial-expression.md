@@ -67,7 +67,7 @@ quiz:
       - "WHERE bio LIKE 'matn%'"
       - "Faqat WHERE md5(bio) = 'abc...' yetarli, to'qnashuv mumkin emas"
     answer: 1
-    explain: "Expression indeks faqat so'rovda aynan shu ifoda bo'lganda ishlatiladi. md5 32 belgilik qisqa kalit beradi va 1/3 sahifa chegarasiga tushmaydi (37-dars). Hash qiymatlari nazariy jihatdan to'qnashishi mumkin, shuning uchun asl ustun bo'yicha tenglikni ham qo'shish to'g'ri. Variant 3 yagona tenglik bilan qoladi va to'qnashuvda xato qator qaytarishi mumkin."
+    explain: "Expression indeks faqat so'rovda aynan shu ifoda bo'lganda ishlatiladi. md5 32 belgilik qisqa kalit beradi va 1/3 sahifa chegarasiga tushmaydi (37-dars). Hash qiymatlari nazariy jihatdan to'qnashishi mumkin, shuning uchun asl ustun bo'yicha tenglikni ham qo'shish to'g'ri. To'rtinchi variant yagona tenglik bilan qoladi va to'qnashuvda xato qator qaytarishi mumkin."
 task:
   title: "Soft delete uchun partial va expression unique indeks"
   prompt: |
