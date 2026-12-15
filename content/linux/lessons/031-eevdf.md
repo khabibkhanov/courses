@@ -61,15 +61,15 @@ quiz:
       - "Real-time task'larga SCHED_OTHER'dan oldin ishlash huquqini beradi"
       - "Task'ni boshqa CPU'ga ko'chiradi"
     answer: 0
-    explain: "features.h izohi: wakeup preemption 'joriy task 0-lag nuqtasiga yetguncha yoki slice'ini tugatguncha' to'xtatiladi; PREEMPT_SHORT esa shu to'siqni qisqaroq slice'li uyg'ongan task uchun bekor qiladi. Laboratoriyada runToParity=true va baseSlice=3 da web o'rtacha 1.65 ms kutdi, runToParity=false da 0, lekin hog'lar uchun siqib chiqarishlar biroz ko'paydi (781 va 763 almashish)."
-  - q: "Laboratoriyada baseSlice 3 dan 0.3 ms ga tushirilganda (runToParity=true) web'ning o'rtacha kutishi 1.65 dan 0.18 ms ga tushdi, lekin almashishlar 763 dan 8014 ga o'sdi va hog1 tugashi 2459 dan 2822 ms ga cho'zildi (har almashish 0.05 ms). Xulosa?"
+    explain: "features.h izohi: wakeup preemption 'joriy task 0-lag nuqtasiga yetguncha yoki slice'ini tugatguncha' to'xtatiladi; PREEMPT_SHORT esa shu to'siqni qisqaroq slice'li uyg'ongan task uchun bekor qiladi. Laboratoriyada to'siqni o'chirishning o'zi web'ga yordam bermadi (baseSlice=3 da o'rtacha kutish 1.95 va 1.96 ms), almashishlar esa ko'paydi (764 dan 816 ga): web'ning slice'i hog'larniki bilan bir xil, shuning uchun uyg'onganda uning deadline'i erta bo'lmaydi."
+  - q: "Laboratoriyada baseSlice 3 dan 0.3 ms ga tushirilganda (runToParity=true) web'ning o'rtacha kutishi 1.95 dan 0.29 ms ga tushdi, lekin almashishlar 764 dan 8078 ga o'sdi va hog1 tugashi 2459 dan 2825 ms ga cho'zildi (har almashish 0.05 ms). Xulosa?"
     options:
       - "Qisqa slice har doim yaxshi: faqat foyda"
       - "Qisqa slice latency'ni kamaytiradi, lekin almashish narxi hisobiga jami throughput tushadi; shuning uchun slice'ni hamma uchun emas, faqat latency-sezgir task uchun qisqartirish kerak"
       - "Slice latency'ga ta'sir qilmaydi"
       - "Slice faqat priority bilan birga ishlaydi"
     answer: 1
-    explain: "Bu EEVDF'ning asosiy savdosi: latency va overhead. Hamma uchun global kichik slice 'adolatli' ko'rinadi, lekin 8014 almashish hog1 ning tugash vaqtini 15% cho'zdi (2459 dan 2822 gacha). sched_setattr slice'ni task bo'yicha belgilash imkonini beradi: faqat web/audio kabi task qisqa slice so'raydi, hog'lar standartda qoladi."
+    explain: "Bu EEVDF'ning asosiy savdosi: latency va overhead. Hamma uchun global kichik slice 'adolatli' ko'rinadi, lekin 8078 almashish hog1 ning tugash vaqtini 15% cho'zdi (2459 dan 2825 gacha). sched_setattr slice'ni task bo'yicha belgilash imkonini beradi: faqat web/audio kabi task qisqa slice so'raydi, hog'lar standartda qoladi."
 task:
   title: "EEVDF tanlovi: eligible va eng erta deadline"
   prompt: |
@@ -268,14 +268,14 @@ os.table([run(3, true), run(1, true), run(0.3, true), run(3, false), run(0.3, fa
 ```text
  baseSlice | runToParity | web kutish o'rtacha | web kutish max | switches | hog1 tugadi
 -----------+-------------+---------------------+----------------+----------+-------------
- 3         | true        | 1.65                | 3              | 763      | 2459.1
- 1         | true        | 0.53                | 0.95           | 2079     | 2524.9
- 0.3       | true        | 0.18                | 0.3            | 8014     | 2821.65
- 3         | false       | 0                   | 0              | 781      | 2460
- 0.3       | false       | 0                   | 0              | 8022     | 2822.05
+ 3         | true        | 1.95                | 3.75           | 764      | 2459.15
+ 1         | true        | 2.06                | 3.7            | 2250     | 2533.45
+ 0.3       | true        | 0.29                | 0.8            | 8078     | 2824.85
+ 3         | false       | 1.96                | 6.2            | 816      | 2458.7
+ 0.3       | false       | 0.22                | 0.6            | 8079     | 2824.55
 ```
 
-Birinchi qator standart rejim (`baseSlice` 3 ms, `runToParity` yoqilgan): `web` uyg'onganda hog'ning joriy slice'i tugashini kutadi, o'rtacha 1.65 ms, eng ko'pi bilan 3 ms (slice uzunligi). `baseSlice` 1 ms ga tushsa kutish 0.53 ms, 0.3 ms da 0.18 ms. Narxi esa jadvalning keyingi ikki ustunida: almashishlar 763 dan 8014 ga o'sdi va `hog1` 2459 dan 2822 ms da tugadi, ya'ni 15% sekinroq, chunki har almashish 0.05 ms yeydi. `runToParity` o'chirilsa `web` kutmaydi (0), chunki uyg'onishi bilan o'z deadline'i erta bo'lgani uchun hog'ni darhol siqib chiqaradi. Ammo almashishlar ham ko'p (781 ga 763): to'siqning qiymati aynan shu. Global slice hamma task'ga bir xil ta'sir qiladi va latency uchun to'lovni hamma to'laydi. Real kernel buni task bo'yicha hal qiladi: faqat `web` qisqa slice so'raydi. Modelning o'zida bunday parametr yo'q, shuning uchun uni mashqda o'zimiz yozamiz.
+Birinchi qator standart rejim (`baseSlice` 3 ms, `runToParity` yoqilgan): `web` uyg'onganda o'rtacha 1.95 ms, eng ko'pi bilan 3.75 ms kutadi. Sabab lag: uxlayotgan task lag yig'maydi, shuning uchun `web` har uyg'onishda o'zining 1 ms lik ishini navbatda turib "topishi" kerak (uch task navbatda bo'lganda V uning kutishining uchdan biri tezligida o'sadi). `baseSlice` 1 ms ga tushsa kutish deyarli o'zgarmaydi (2.06 ms), 0.3 ms da esa 0.29 ms gacha tushadi: `web` ning so'rovi kichik bo'laklarga bo'linadi va har bo'lak uchun deadline erta keladi. Narxi jadvalning keyingi ikki ustunida: almashishlar 764 dan 8078 ga o'sdi va `hog1` 2459 dan 2825 ms da tugadi, ya'ni 15% sekinroq, chunki har almashish 0.05 ms yeydi. `runToParity` ning o'chirilishi 3 ms da deyarli hech narsa bermadi (1.96 ga 1.95 ms), almashishlar esa ko'paydi (816 ga 764): `web` ning slice'i hog'larniki bilan bir xil bo'lgani uchun uyg'onganda uning deadline'i hog'nikidan erta emas va siqib chiqarish sharti bajarilmaydi. To'siqni olib tashlash yetarli emas: uyg'ongan task qisqaroq slice so'rashi kerak (`PREEMPT_SHORT` aynan shuni hisobga oladi). Global slice hamma task'ga bir xil ta'sir qiladi va latency uchun to'lovni hamma to'laydi. Real kernel buni task bo'yicha hal qiladi: faqat `web` qisqa slice so'raydi. Modelning o'zida bunday parametr yo'q, shuning uchun uni mashqda o'zimiz yozamiz.
 
 ### Og'irlik: ulush va deadline
 
@@ -384,7 +384,7 @@ slice=  100000 ns  nr_switches=254  exec=1005 ms
 slice=  100000 ns  nr_switches=252  exec=1008 ms
 ```
 
-Har hog 1 soniyaga yaqin CPU oldi va ~250 marta almashdi: har ~4 ms da bitta, slice 2.1 ms yoki 0.1 ms bo'lishidan qat'i nazar. Demak, slice tugaganini scheduler tick paytida ko'radi, shuning uchun qisqa slice ishlayotgan task'ni tezroq almashtirmaydi (modeldagi 8014 almashish real kernelda bunday bo'lmaydi). Qisqa slice'ning foydasi boshqa joyda: uyg'onayotgan task'ning deadline'i erta bo'lishi, bu yuqoridagi probe'da ko'rindi.
+Har hog 1 soniyaga yaqin CPU oldi va ~250 marta almashdi: har ~4 ms da bitta, slice 2.1 ms yoki 0.1 ms bo'lishidan qat'i nazar. Demak, slice tugaganini scheduler tick paytida ko'radi, shuning uchun qisqa slice ishlayotgan task'ni tezroq almashtirmaydi (modeldagi 8078 almashish real kernelda bunday bo'lmaydi). Qisqa slice'ning foydasi boshqa joyda: uyg'onayotgan task'ning deadline'i erta bo'lishi, bu yuqoridagi probe'da ko'rindi.
 
 ### Mashq: eligible va eng erta deadline
 
@@ -453,4 +453,4 @@ Yechimdan keyin jadvalda uchala task ham CPU'ning uchdan birini oladi (100 ms at
 - Tanlash qoidasi: eligible task'lar orasidan eng erta virtual deadline, `vd = vruntime + slice * 1024 / weight`. Kichik og'irlik deadline'ni uzoqlashtiradi, qisqa slice yaqinlashtiradi.
 - Uyquda lag saqlanadi (`PLACE_LAG`, `+-max(2 * slice, tick)` bilan cheklangan) va deferred dequeue qisqa uyqu bilan qarzni o'chirishga yo'l qo'ymaydi.
 - Real 6.18: standart `se.slice` = 2.1 ms (0.7 ms * 3), `sched_setattr` bilan 0.1 ms dan 100 ms gacha so'rash mumkin, 0.1 ms slice uyg'onish kechikishining p99 sini 2763 dan 80 mikrosekundga tushirdi.
-- Qisqa slice almashishlarni ko'paytiradi (laboratoriyada 763 dan 8014 gacha), ishlayotgan task'ni tick (4 ms) dan tez siqib chiqarmaydi, shuning uchun uni faqat latency-sezgir task uchun so'rang.
+- Qisqa slice almashishlarni ko'paytiradi (laboratoriyada 764 dan 8078 gacha), ishlayotgan task'ni tick (4 ms) dan tez siqib chiqarmaydi, shuning uchun uni faqat latency-sezgir task uchun so'rang.

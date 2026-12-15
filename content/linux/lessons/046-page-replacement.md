@@ -209,11 +209,11 @@ os.table(rows);
 ```text
  frames | fifo | lru | clock | opt
 --------+------+-----+-------+-----
- 3      | 9    | 10  | 10    | 7
- 4      | 10   | 8   | 8     | 6
+ 3      | 9    | 10  | 9     | 7
+ 4      | 10   | 8   | 10    | 6
 ```
 
-FIFO 3 ramkada 9, 4 ramkada 10 fault: ko'proq xotira ko'proq fault berdi. LRU, Clock va OPT'da ramka oshganda fault kamaydi. Sababi: LRU va OPT stack xossasiga ega (kichik xotiradagi sahifalar to'plami katta xotiradagi to'plamning ichida), FIFO'da bunday emas. OPT hamma holatda eng kam fault beradi (7 va 6): bu real algoritmlar uchun quyi chegara.
+FIFO 3 ramkada 9, 4 ramkada 10 fault: ko'proq xotira ko'proq fault berdi. Clock'da ham xuddi shunday (9 va 10), LRU va OPT'da esa ramka oshganda fault kamaydi. Sababi: LRU va OPT stack xossasiga ega (kichik xotiradagi sahifalar to'plami katta xotiradagi to'plamning ichida), FIFO va Clock'da bunday kafolat yo'q. Bu ketma-ketlikda har sahifa yuklangach strelka kelguncha yana ishlatilmaydi, shuning uchun Clock FIFO kabi ishlaydi. OPT hamma holatda eng kam fault beradi (7 va 6): bu real algoritmlar uchun quyi chegara.
 
 ### Algoritmlar bir ketma-ketlikda
 
@@ -231,7 +231,7 @@ os.vm.replace({ frames: 3, refs: "1 2 3 1 4 1 2", policy: "clock" }).table();
 ```text
 fifo   fault: 15 hit: 5 hitRate: 0.25
 lru    fault: 12 hit: 8 hitRate: 0.4
-clock  fault: 11 hit: 9 hitRate: 0.45
+clock  fault: 14 hit: 6 hitRate: 0.3
 opt    fault: 9 hit: 11 hitRate: 0.55
  ref | natija | chiqarildi | ramkalar
 -----+--------+------------+----------
@@ -239,12 +239,12 @@ opt    fault: 9 hit: 11 hitRate: 0.55
  2   | FAULT  |            | 1 2
  3   | FAULT  |            | 1 2 3
  1   | hit    |            | 1 2 3
- 4   | FAULT  | 2          | 1 4 3
- 1   | hit    |            | 1 4 3
- 2   | FAULT  | 3          | 1 4 2
+ 4   | FAULT  | 1          | 4 2 3
+ 1   | FAULT  | 2          | 4 1 3
+ 2   | FAULT  | 3          | 4 1 2
 ```
 
-20 murojaatda FIFO 15, LRU 12, OPT 9 fault: tartib kutilganidek. Clock 11 fault berib LRU'dan yaxshi chiqdi: u LRU'ning aniq taqlidi emas, bu ketma-ketlikda ikkinchi imkoniyat qoidasi tasodifan foydali bo'ldi. Umumiy qoida emas: Clock odatda LRU'ga yaqin, lekin ikkalasidan biri har doim yaxshi deb bo'lmaydi. Jadvalda `1 2 3 1 4`: `1` ga hit bo'lgach, `4` kelganda "2" chiqariladi (1 yaqinda ishlatilgan, uning bit'i bor), shu Clock mexanizmi.
+20 murojaatda FIFO 15, LRU 12, OPT 9 fault: tartib kutilganidek. Clock 14 fault bilan LRU va FIFO orasida: bir bit "oxirgi aylanishdan beri ishlatildimi" degan savolga javob beradi, LRU'ning aniq tartibini emas. Jadval Clock'ning zaif holatini ko'rsatadi. Yangi yuklangan sahifaning bit'i 1 (unga hozirgina murojaat bo'ldi). `1 2 3 1 4` da `4` kelganda uchala sahifaning bit'i 1: strelka bir aylanib hammasini 0 ga tushiradi va boshlagan joyidagi `1` ni chiqaradi, garchi `1` eng yaqinda ishlatilgan bo'lsa ham. Hamma bit o'rnatilgan bo'lsa Clock FIFO'ga aylanadi. Shuning uchun real tizimlar bit'larni fonda vaqti-vaqti bilan tozalaydi va bitta bit o'rniga ro'yxatlardan foydalanadi (pastda).
 
 ### Sof LRU va oqim
 

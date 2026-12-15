@@ -354,6 +354,8 @@ os.table([
 ```
 
 ```text
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
  dastur       | writes | steps | bytes
 --------------+--------+-------+-------
  baytma-bayt  | 64     | 69    | 64

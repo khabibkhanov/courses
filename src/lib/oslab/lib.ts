@@ -18,6 +18,9 @@ import { labkit } from "../labkit";
 export const os = (() => {
   const { hex, toHex, ascii, fromAscii, concat, hexdump, Reader, Writer, table, plot, prng } = labkit;
   type Bytes = Uint8Array;
+  // Dastur generatorlarida `yield` natijasi (syscall qiymati) foydalanuvchi kodida erkin ishlatiladi.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  type Yielded = any;
 
   // ---------------------------------------------------------------- umumiy
   /** Suzuvchi nuqta shovqinini olib tashlash: 0.1 + 0.2 -> 0.3. */
@@ -236,8 +239,8 @@ export const os = (() => {
     const ready = (c: Cpu) => tasks.filter((t) => t.state === "ready" && allowed(t, c.id) && (!perCpu || t.cpu === c.id));
     const fair = P === "cfs" || P === "eevdf";
     // EEVDF: V - runnable task'larning vazn bo'yicha o'rtacha vruntime'i (avg_vruntime).
-    const avgV = (c: Cpu) => {
-      const rs = runnable(c.id).filter((t) => !t.rt);
+    const avgV = (c: Cpu, skip?: Task) => {
+      const rs = runnable(c.id).filter((t) => !t.rt && t !== skip);
       if (!rs.length) return c.minV;
       const w = rs.reduce((s, t) => s + t.weight, 0);
       return rs.reduce((s, t) => s + t.weight * t.vruntime, 0) / w;
@@ -272,7 +275,11 @@ export const os = (() => {
         else if (how === "wake") t.vruntime = Math.max(t.vruntime, c.minV - latency / 2);
       } else if (P === "eevdf" && (how === "new" || how === "wake")) {
         // Joylashtirish: lag saqlanadi (yangi task'da 0), v = V - lag; yangi so'rov: deadline = v + vslice.
-        t.vruntime = avgV(c) - (how === "new" ? 0 : t.lag);
+        // place_entity kabi: V task'ning o'zisiz olinadi, lag esa (W + w) / W ga kattalashtiriladi,
+        // chunki task qo'shilgach V uning tomoniga siljiydi va lag shu siljishdan keyin saqlanishi kerak.
+        const W = runnable(c.id).filter((x) => !x.rt && x !== t).reduce((s, x) => s + x.weight, 0);
+        const lag = how === "new" ? 0 : W > 0 ? (t.lag * (W + t.weight)) / W : t.lag;
+        t.vruntime = avgV(c, t) - lag;
         t.deadline = t.vruntime + vsliceOf(t);
       }
     };
@@ -435,7 +442,7 @@ export const os = (() => {
           t.level = 0;
           t.levelUsed = 0;
         }
-        for (const c of cpus) if (c.cur) c.cur.sliceEnd = c.lastSegStart + sliceFor(c.cur, c) + (c.cur.levelUsed = 0);
+        for (const c of cpus) if (c.cur) c.cur.sliceEnd = now + sliceFor(c.cur, c);
         log(now, "MLFQ: priority boost, hamma task yuqori navbatga");
         nextBoost += boostEvery;
       }
@@ -853,8 +860,8 @@ export const os = (() => {
           refbit.delete(victim);
         }
         loaded.set(p, i);
-        // Yangi yuklangan sahifa: Linux va Clock modelida referenced bit 0 dan boshlanadi.
-        refbit.set(p, false);
+        // Yangi yuklangan sahifaga murojaat bo'ldi: Clock (second chance) modelida use bit 1 bo'ladi.
+        refbit.set(p, true);
       }
       used.set(p, i);
       rows.push({ i, ref: p, hit, victim, frames: frames.join(" ") });
@@ -1298,6 +1305,12 @@ export const os = (() => {
           this.stats.pgfault++;
           this.stats.pgmajfault++;
           major++;
+          if (write && pg.mappers.size > 1 && !r.shared && pg.kind === "anon") {
+            // Swap'dan qaytgan umumiy sahifaga yozish: shu fault ichida copy-on-write nusxa olinadi.
+            if (!this.getFrame(p)) break;
+            pg.mappers.delete(p);
+            r.map.set(i, { id: this.nextId++, kind: "anon", dirty: true, inRam: true, swapped: false, mappers: new Set([p]), lastUse: this.clock, cgroup: p.cgroup });
+          } else if (write) pg.dirty = true;
           continue;
         }
         // PTE yo'q: demand paging.
@@ -1312,9 +1325,12 @@ export const os = (() => {
           if (!this.getFrame(p)) break;
           pg = { id: this.nextId++, kind: "anon", dirty: write, inRam: true, swapped: false, mappers: new Set([p]), lastUse: this.clock, cgroup: p.cgroup };
           r.map.set(i, pg);
-          p.minflt++;
-          this.stats.pgfault++;
-          if (r.kind === "anon") minor++;
+          // Private fayl mapping'da fault cachePage ichida bir marta sanalgan.
+          if (r.kind === "anon") {
+            p.minflt++;
+            this.stats.pgfault++;
+            minor++;
+          }
           continue;
         }
         const res = this.cachePage(p, r.file!, r.offset + i);
@@ -1569,6 +1585,8 @@ export const os = (() => {
     cred: Cred = { uid: 0, gid: 0 };
     umask = 0o022;
     openFiles = new Map<number, { ino: number; path: string; count: number }>();
+    /** Kernel ochiq fayl tavsiflari ushlab turgan inode'lar (ino -> soni). */
+    private held = new Map<number, number>();
     trace: boolean;
     writes: string[] = [];
     /** Katalog yozuvlari saqlanadigan bloklar (metadata); qolgan data bloklar - fayl ma'lumoti. */
@@ -1620,7 +1638,10 @@ export const os = (() => {
     private freeInode(ino: number) {
       const n = this.inode(ino);
       this.set("bbitmap", this.get<number[]>("bbitmap").filter((b) => !n.blocks.includes(b)));
-      for (const b of n.blocks) this.set(`data:${b}`, null);
+      for (const b of n.blocks) {
+        this.set(`data:${b}`, null);
+        this.dirBlocks.delete(b);
+      }
       this.set("ibitmap", this.get<number[]>("ibitmap").filter((i) => i !== ino));
       this.set(`inode:${ino}`, null);
     }
@@ -1644,7 +1665,7 @@ export const os = (() => {
         const ino = ents[parts[i]];
         if (ino === undefined) this.err("ENOENT", `${"/" + parts.slice(0, i + 1).join("/")} topilmadi`);
         o.steps?.push(`${parts[i]} -> inode ${ino}`);
-        let next = this.inode(ino);
+        const next = this.inode(ino);
         const last = i === parts.length - 1;
         if (next.type === "symlink" && (!last || o.follow !== false)) {
           if (++hops > 40) this.err("ELOOP", "symlink'lar juda ko'p (40)");
@@ -1719,7 +1740,9 @@ export const os = (() => {
         n = this.inode(n.ino);
       }
       const old = o.append ? this.read(n) : "";
-      const text = old + data;
+      return this.store(n, old + data);
+    }
+    private store(n: Inode, text: string) {
       const need = Math.max(0, Math.ceil(text.length / this.blockSize));
       while (n.blocks.length < need) n.blocks.push(this.allocBlock());
       const extra = n.blocks.splice(need);
@@ -1816,8 +1839,7 @@ export const os = (() => {
       n.nlink -= wantDir ? 2 : 1;
       n.ctime = ++this.clock;
       this.set(`inode:${n.ino}`, n);
-      const open = [...this.openFiles.values()].some((f) => f.ino === ino);
-      if (n.nlink <= 0 && !open) this.freeInode(ino);
+      if (n.nlink <= 0 && !this.isOpen(ino)) this.freeInode(ino);
       return ino;
     }
     unlink(path: string) {
@@ -1833,17 +1855,43 @@ export const os = (() => {
       const dst = this.parent(to);
       if (!checkAccess(this.cred, src.dir, "wx") || !checkAccess(this.cred, dst.dir, "wx")) this.err("EACCES", "rename uchun ikkala katalogda w+x kerak");
       const old = this.entries(dst.dir)[dst.name];
+      if (old === ino) return;
+      const moved = this.inode(ino);
+      const isDir = moved.type === "dir";
+      if (old !== undefined) {
+        const o = this.inode(old);
+        if (isDir && o.type !== "dir") this.err("ENOTDIR", `${to} katalog emas`);
+        if (!isDir && o.type === "dir") this.err("EISDIR", `${to} katalog`);
+        if (o.type === "dir" && Object.keys(this.entries(o)).length > 2) this.err("ENOTEMPTY", to);
+      }
       const sd = this.entries(src.dir);
       delete sd[src.name];
       this.set(`data:${src.dir.blocks[0]}`, sd);
       const dd = this.entries(dst.dir);
       dd[dst.name] = ino;
       this.set(`data:${dst.dir.blocks[0]}`, dd);
-      if (old !== undefined && old !== ino) {
+      // Katalog boshqa otaga ko'chsa: ".." yangi otaga ko'rsatadi, eski ota nlink'i kamayadi, yangisiniki oshadi.
+      if (isDir && src.dir.ino !== dst.dir.ino) {
+        const me = this.entries(moved);
+        me[".."] = dst.dir.ino;
+        this.set(`data:${moved.blocks[0]}`, me);
+        const sp = this.inode(src.dir.ino);
+        sp.nlink--;
+        this.set(`inode:${sp.ino}`, sp);
+        const dp = this.inode(dst.dir.ino);
+        dp.nlink++;
+        this.set(`inode:${dp.ino}`, dp);
+      }
+      if (old !== undefined) {
         const n = this.inode(old);
-        n.nlink--;
+        n.nlink -= n.type === "dir" ? 2 : 1;
         this.set(`inode:${old}`, n);
-        if (n.nlink <= 0 && ![...this.openFiles.values()].some((f) => f.ino === old)) this.freeInode(old);
+        if (n.type === "dir") {
+          const dp = this.inode(dst.dir.ino);
+          dp.nlink--;
+          this.set(`inode:${dp.ino}`, dp);
+        }
+        if (n.nlink <= 0 && !this.isOpen(old)) this.freeInode(old);
       }
     }
     chmod(path: string, mode: number) {
@@ -1874,19 +1922,44 @@ export const os = (() => {
     /** Ochiq fayl: o'chirilsa ham (unlink) yopilguncha inode va bloklar saqlanadi. */
     open(path: string) {
       const n = this.resolve(path);
-      const fd = 3 + this.openFiles.size + [...this.openFiles.keys()].filter((k) => k >= 3 + this.openFiles.size).length;
+      // Eng kichik bo'sh fd (0, 1, 2 - stdin/stdout/stderr band).
+      let fd = 3;
+      while (this.openFiles.has(fd)) fd++;
       this.openFiles.set(fd, { ino: n.ino, path, count: 1 });
-      const fsys = this;
       return {
         fd,
         ino: n.ino,
-        read: () => fsys.read(fsys.inode(n.ino)),
-        close() {
-          fsys.openFiles.delete(fd);
-          const m = fsys.get<Inode | null>(`inode:${n.ino}`);
-          if (m && m.nlink <= 0) fsys.freeInode(n.ino);
+        read: () => this.read(this.inode(n.ino)),
+        close: () => {
+          if (!this.openFiles.delete(fd)) return;
+          this.releaseIfUnlinked(n.ino);
         },
       };
+    }
+    private isOpen(ino: number) {
+      return (this.held.get(ino) ?? 0) > 0 || [...this.openFiles.values()].some((f) => f.ino === ino);
+    }
+    private releaseIfUnlinked(ino: number) {
+      const m = this.get<Inode | null>(`inode:${ino}`);
+      if (m && m.nlink <= 0 && !this.isOpen(ino)) this.freeInode(ino);
+    }
+    /** Kernel open(2): inode ochiq tavsif yopilguncha saqlanadi (unlink qilinsa ham). */
+    hold(ino: number) {
+      this.held.set(ino, (this.held.get(ino) ?? 0) + 1);
+    }
+    release(ino: number) {
+      const k = (this.held.get(ino) ?? 0) - 1;
+      if (k > 0) this.held.set(ino, k);
+      else this.held.delete(ino);
+      this.releaseIfUnlinked(ino);
+    }
+    /** Ochiq fd orqali o'qish: yo'l emas, saqlangan inode ishlatiladi (ruxsat open paytida tekshirilgan). */
+    readIno(ino: number) {
+      return this.read(this.inode(ino));
+    }
+    /** Ochiq fd orqali yozish: butun kontentni saqlangan inode'ga yozadi. */
+    writeIno(ino: number, text: string) {
+      return this.store(this.inode(ino), text);
     }
     /** lsof +L1: o'chirilgan, lekin hali ochiq fayllar (disk joyini ushlab turadi). */
     deletedOpen() {
@@ -1986,6 +2059,7 @@ export const os = (() => {
       this.mem = new Map([...this.disk].map(([k, v]) => [k, structuredClone(v)]));
       this.dirty = [];
       this.openFiles.clear();
+      this.held.clear();
       return { written: r.writes, replayed, discarded: this.journal !== "none" && !r.committed ? r.journal.length : 0 };
     }
     /** fsck: diskdagi holatni izchillikka tekshiradi. Bo'sh ro'yxat - fayl tizimi izchil. */
@@ -2047,13 +2121,13 @@ export const os = (() => {
   // Dastur - generator funksiya: function* (sys, argv) { const pid = yield sys.getpid(); ... }.
   // `yield` - kernelga kirish (system call): kernel so'rovni bajaradi va natijani `yield` ning qiymati qilib qaytaradi.
   // fork modelda bola dasturini argument qilib oladi: real C'dagi `if (fork() == 0) { ... }` shoxchasi shu funksiya.
-  type Program = (sys: Sys, argv: string[]) => Generator<SysReq, unknown, any>;
+  type Program = (sys: Sys, argv: string[]) => Generator<SysReq, unknown, Yielded>;
   type SysReq = { op: string; args: unknown[] };
-  type Handler = "dfl" | "ign" | ((sys: Sys, sig: number) => Generator<SysReq, unknown, any>);
+  type Handler = "dfl" | "ign" | ((sys: Sys, sig: number) => Generator<SysReq, unknown, Yielded>);
   type Ofd = { kind: "tty" | "pipe-r" | "pipe-w" | "file"; pipe?: Pipe; ino?: number; path?: string; offset: number; flags: string; refs: number };
   type Pipe = { id: number; buf: string; cap: number; readers: number; writers: number };
   type PState = "R" | "S" | "Z" | "T" | "X";
-  type Frame = { gen: Generator<SysReq, unknown, any>; sig?: number; saved?: unknown; errno?: string; block?: () => unknown; blockWhat?: string };
+  type Frame = { gen: Generator<SysReq, unknown, Yielded>; sig?: number; saved?: unknown; errno?: string; block?: () => unknown; blockWhat?: string };
   type PidNs = { id: number; parent?: PidNs; next: number; init?: Proc; level: number };
   type Proc = {
     pid: number; ppid: number; pgid: number; sid: number; name: string; argv: string[]; state: PState;
@@ -2068,7 +2142,7 @@ export const os = (() => {
       "getpid", "getppid", "fork", "clone", "exec", "exit", "wait", "waitpid", "kill", "signal", "sigprocmask", "pause", "sleep",
       "pipe", "read", "write", "close", "dup", "dup2", "open", "lseek", "unlink", "setsid", "setpgid", "getpgid", "getsid", "yield", "getuid", "raise",
     ] as const;
-    return Object.fromEntries(ops.map((o) => [o, mk(o)])) as unknown as Record<(typeof ops)[number], (...a: any[]) => SysReq> & { errno?: string };
+    return Object.fromEntries(ops.map((o) => [o, mk(o)])) as unknown as Record<(typeof ops)[number], (...a: Yielded[]) => SysReq> & { errno?: string };
   };
   type Sys = ReturnType<typeof sysBuilder>;
 
@@ -2093,10 +2167,10 @@ export const os = (() => {
         // Oddiy init (systemd yoki tini kabi): bolalarni kutib turadi va har qanday zombie'ni yig'ib oladi.
         const init = this.create("init", [], undefined, this.nsRoot);
         // SIGCHLD uchun bo'sh handler: pause() uziladi va init yana wait() ga qaytadi.
-        init.handlers.set(17, function* sigchld(): Generator<SysReq, unknown, any> {
+        init.handlers.set(17, function* sigchld(): Generator<SysReq, unknown, Yielded> {
           return undefined;
         });
-        init.frames = [{ gen: (function* (sys: Sys): Generator<SysReq, unknown, any> {
+        init.frames = [{ gen: (function* (sys: Sys): Generator<SysReq, unknown, Yielded> {
           for (;;) {
             const r = yield sys.wait();
             if (r === -1) yield sys.pause();
@@ -2181,13 +2255,16 @@ export const os = (() => {
       o.refs--;
       if (o.kind === "pipe-r") o.pipe!.readers--;
       if (o.kind === "pipe-w") o.pipe!.writers--;
+      if (o.kind === "file" && o.refs === 0) this.fsys!.release(o.ino!);
     }
     // ---- signallar
-    private post(p: Proc, sig: number) {
+    private post(p: Proc, sig: number, fromAncestor = false) {
       if (p.state === "Z" || p.state === "X") return;
       const h = p.handlers.get(sig) ?? "dfl";
       // PID 1 (namespace init) ga default harakatli signal yetib bormaydi (handler o'rnatilmagan bo'lsa).
-      if (p === p.ns.init && h === "dfl" && sig !== 9 && sig !== 19) {
+      // Istisno: ota namespace'dan kelgan SIGKILL/SIGSTOP ichki namespace init'iga yetadi; root init'ga hech qachon.
+      const forced = (sig === 9 || sig === 19) && fromAncestor && p.ns !== this.nsRoot;
+      if (p === p.ns.init && h === "dfl" && !forced) {
         if (SIGNALS[sigName(sig)]?.action === "ign") return;
         this.log(p, `--- ${sigName(sig)} e'tiborsiz: PID 1 da handler yo'q ---`);
         return;
@@ -2198,6 +2275,14 @@ export const os = (() => {
     }
     /** Kutilayotgan signallarni yetkazadi. true - jarayon to'xtadi yoki o'ldi. */
     private deliver(p: Proc): boolean {
+      // To'xtagan (T) jarayon SIGCONT'gacha signallarni qayta ishlamaydi: faqat SIGKILL uni o'ldiradi.
+      if (p.state === "T") {
+        if (!p.pending.includes(9)) return true;
+        p.pending = p.pending.filter((s) => s !== 9);
+        this.log(p, `--- SIGKILL ---`);
+        this.doExit(p, { signal: 9 });
+        return true;
+      }
       for (let i = 0; i < p.pending.length; i++) {
         const sig = p.pending[i];
         if (p.mask.has(sig) && sig !== 9 && sig !== 19) continue;
@@ -2354,14 +2439,8 @@ export const os = (() => {
           const ts = target > 0 ? inNs.filter((q) => this.localPid(q, p.ns) === target) : target === 0 ? inNs.filter((q) => q.pgid === p.pgid) : inNs.filter((q) => q.pgid === -target);
           if (!ts.length) return this.err(p, "ESRCH");
           if (p.uid !== 0 && ts.some((q) => q.uid !== p.uid)) return this.err(p, "EPERM");
-          for (const q of ts) if (sig) {
-            // Ota namespace'dan kelgan SIGKILL namespace init'ini ham o'ldiradi.
-            if (sig === 9 && q === q.ns.init && q.ns !== p.ns) {
-              this.doExit(q, { signal: 9 });
-              continue;
-            }
-            this.post(q, sig);
-          }
+          // Ota namespace'dan kelgan SIGKILL/SIGSTOP namespace init'iga ham yetadi.
+          for (const q of ts) if (sig) this.post(q, sig, q.ns !== p.ns);
           return 0;
         }
         case "raise":
@@ -2426,7 +2505,7 @@ export const os = (() => {
           if (!o || !o.flags.includes("r")) return this.err(p, "EBADF");
           if (o.kind === "tty") return "";
           if (o.kind === "file") {
-            const text = fsys!.readFile(o.path!);
+            const text = fsys!.readIno(o.ino!);
             const out = text.slice(o.offset, o.offset + n);
             o.offset += out.length;
             return out;
@@ -2453,16 +2532,15 @@ export const os = (() => {
             return data.length;
           }
           if (o.kind === "file") {
-            const cur = (() => {
-              try {
-                return fsys!.readFile(o.path!);
-              } catch {
-                return "";
-              }
-            })();
+            const cur = fsys!.readIno(o.ino!);
             const at = o.flags.includes("a") ? cur.length : o.offset;
             const text = cur.slice(0, at).padEnd(at, "\u0000") + data + cur.slice(at + data.length);
-            fsys!.writeFile(o.path!, text);
+            try {
+              fsys!.writeIno(o.ino!, text);
+            } catch (e) {
+              if (e instanceof FsError) return this.err(p, e.code);
+              throw e;
+            }
             o.offset = at + data.length;
             return data.length;
           }
@@ -2512,6 +2590,7 @@ export const os = (() => {
           }
           const fd = this.lowestFd(p);
           const ino = fsys!.resolve(path).ino;
+          fsys!.hold(ino);
           p.fds.set(fd, { kind: "file", path, ino, offset: 0, flags: flags.includes("r") || flags === "r" ? (flags.includes("w") || flags.includes("a") ? "rw" + (flags.includes("a") ? "a" : "") : "r") : "w" + (flags.includes("a") ? "a" : ""), refs: 1 });
           if (o2?.cloexec) p.cloexec.add(fd);
           return fd;
@@ -2649,6 +2728,11 @@ export const os = (() => {
       }
     }
     private report(why: string) {
+      // Oxirgi qatorda \n bo'lmasa ham terminal chiqishi ko'rinsin.
+      if (this.line) {
+        console.log(this.line);
+        this.line = "";
+      }
       const stuck = [...this.procs.values()].filter((p) => p.state === "S" && p.blockWhat !== "pause" && p !== this.nsRoot.init);
       return { reason: why, steps: this.steps, blocked: stuck.map((p) => `${p.pid} ${p.name}: ${p.blockWhat}`) };
     }
@@ -2656,7 +2740,7 @@ export const os = (() => {
     kill(pid: number, sig: string | number) {
       const p = this.procs.get(pid);
       if (!p) fail("Kernel.kill", `PID ${pid} yo'q`);
-      this.post(p!, sigNum(sig));
+      this.post(p!, sigNum(sig), true);
     }
     /** ps -eo pid,ppid,pgid,sid,stat,cmd (root namespace ko'rinishi yoki berilgan jarayon namespace'idan). */
     ps(o: { from?: number } = {}) {
@@ -2715,11 +2799,11 @@ export const os = (() => {
   // ---------------------------------------------------------------- threads: interleaving tadqiqotchisi (race, deadlock)
   // Har bir `yield t.op(...)` - bitta atomar qadam. explore() hamma mumkin bo'lgan almashinuvlarni (interleaving) sanab chiqadi.
   type TReq = { op: string; args: unknown[] };
-  type TProg = (t: TOps, id: number) => Generator<TReq, unknown, any>;
+  type TProg = (t: TOps, id: number) => Generator<TReq, unknown, Yielded>;
   const tOpsBuilder = () => {
     const mk = (op: string) => (...args: unknown[]): TReq => ({ op, args });
     const ops = ["load", "store", "add", "cas", "xchg", "lock", "trylock", "unlock", "wait", "signal", "broadcast", "semWait", "semPost", "yield", "print"] as const;
-    return Object.fromEntries(ops.map((o) => [o, mk(o)])) as unknown as Record<(typeof ops)[number], (...a: any[]) => TReq>;
+    return Object.fromEntries(ops.map((o) => [o, mk(o)])) as unknown as Record<(typeof ops)[number], (...a: Yielded[]) => TReq>;
   };
   type TOps = ReturnType<typeof tOpsBuilder>;
   type ThreadSpec = { shared?: Record<string, number>; sems?: Record<string, number>; threads: TProg[] };
@@ -2727,7 +2811,7 @@ export const os = (() => {
     mem: Record<string, number>; owner: Record<string, number | undefined>; sems: Record<string, number>;
     cvs: Record<string, number[]>; out: string[]; trace: string[];
   };
-  type TThread = { id: number; gen: Generator<TReq, unknown, any>; req?: TReq; done: boolean; ret?: unknown; phase?: "cv" | "reacquire"; cvMutex?: string };
+  type TThread = { id: number; gen: Generator<TReq, unknown, Yielded>; req?: TReq; done: boolean; ret?: unknown; phase?: "cv" | "reacquire"; cvMutex?: string };
   const tDesc = (r: TReq) => `${r.op}(${r.args.map((a) => JSON.stringify(a)).join(", ")})`;
   const tRunOnce = (spec: ThreadSpec, choose: (runnable: number[], step: number) => number, o: { maxSteps?: number } = {}) => {
     const st: ThState = { mem: { ...(spec.shared ?? {}) }, owner: {}, sems: { ...(spec.sems ?? {}) }, cvs: {}, out: [], trace: [] };
@@ -2756,14 +2840,18 @@ export const os = (() => {
     };
     const schedule: number[] = [];
     const max = o.maxSteps ?? 1000;
+    let truncated = true;
     for (let step = 0; step < max; step++) {
       const runnable = ths.filter(canRun).map((t) => t.id);
-      if (!runnable.length) break;
+      if (!runnable.length) {
+        truncated = false;
+        break;
+      }
       const id = choose(runnable, step);
       schedule.push(id);
       const t = ths[id];
       const r = t.req!;
-      const a = r.args as any[];
+      const a = r.args as Yielded[];
       let res: unknown;
       if (t.phase === "reacquire") {
         st.owner[t.cvMutex!] = t.id;
@@ -2817,9 +2905,11 @@ export const os = (() => {
       advance(t, res);
     }
     const stuck = ths.filter((t) => !t.done);
-    const deadlock = stuck.length > 0;
+    // maxSteps tugab qolsa bu deadlock emas (masalan cheksiz spin): truncated deb belgilanadi.
+    if (!stuck.length) truncated = false;
+    const deadlock = stuck.length > 0 && !truncated;
     const waiting = stuck.map((t) => t.phase === "cv" ? `T${t.id}: ${tDesc(t.req!)} (signal kutmoqda)` : `T${t.id}: ${tDesc(t.req!)}${t.req!.op === "lock" ? ` (egasi T${st.owner[(t.req!.args as string[])[0]]})` : ""}`);
-    return { final: st.mem, returns: ths.map((t) => t.ret), output: st.out, deadlock, waiting, schedule, trace: st.trace };
+    return { final: st.mem, returns: ths.map((t) => t.ret), output: st.out, deadlock, truncated, waiting, schedule, trace: st.trace };
   };
   type TOutcome = ReturnType<typeof tRunOnce> & { count: number; key: string };
   const threads = {

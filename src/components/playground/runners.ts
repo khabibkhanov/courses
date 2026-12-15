@@ -6,14 +6,12 @@
 import type { RunLang } from "@/lib/playground";
 import { splitSql } from "@/lib/sql-split";
 import { pgBundles } from "@/lib/pg-extensions";
-import { NET_PRELUDE } from "@/lib/netlab/prelude.generated";
-import { OS_PRELUDE } from "@/lib/oslab/prelude.generated";
 
 // Laboratoriya tillari: o'quvchi kodidan oldin shu kutubxona turadi.
-// lines - `${prelude};\n` o'quvchi kodidan oldin qo'shadigan satrlar soni.
-const LAB_PRELUDE: Partial<Record<RunLang, { code: string; lines: number }>> = {
-  net: { code: NET_PRELUDE, lines: NET_PRELUDE.split("\n").length },
-  os: { code: OS_PRELUDE, lines: OS_PRELUDE.split("\n").length },
+// Kutubxona matni katta, shuning uchun faqat shu tildagi blok ishga tushganda yuklanadi (playground chunk'iga kirmaydi).
+const LAB_PRELUDE: Partial<Record<RunLang, () => Promise<string>>> = {
+  net: () => import("@/lib/netlab/prelude.generated").then((m) => m.NET_PRELUDE),
+  os: () => import("@/lib/oslab/prelude.generated").then((m) => m.OS_PRELUDE),
 };
 
 export type { RunLang };
@@ -485,11 +483,16 @@ export function run(
         source = await transpile(tests ? `${code}\n;\n${tests}` : code, lang !== "js");
         // Laboratoriya kutubxonasi o'quvchi kodidan oldin, o'sha scope'da (sintaksis xatosi satr raqamlari o'quvchi kodiga mos qoladi).
         if (lab) {
-          source = `${lab.code};\n${source}`;
-          lineOffset = lab.lines;
+          const prelude = await lab().catch((e: Error) => {
+            throw new Error(`laboratoriya kutubxonasi yuklanmadi (${e.message})`);
+          });
+          source = `${prelude};\n${source}`;
+          // `${prelude};\n` o'quvchi kodidan oldin qo'shadigan satrlar soni.
+          lineOffset = prelude.split("\n").length;
         }
       } catch (err) {
-        onOutput({ kind: "err", text: `Sintaksis xatosi: ${(err as Error).message}` });
+        const msg = (err as Error).message;
+        onOutput({ kind: "err", text: msg.startsWith("laboratoriya") ? msg : `Sintaksis xatosi: ${msg}` });
         return;
       }
     }

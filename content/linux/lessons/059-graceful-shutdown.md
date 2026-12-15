@@ -300,7 +300,7 @@ container("3) tini PID 1, node uning bolasi:", tini);
 1) shell wrapper (sh -c 'node app.js'):
   [runtime] SIGTERM -> PID 1
   [runtime] 40 birlik o'tdi: SIGKILL
-  [runtime] container tugadi: {"pid":3,"signal":9}
+  [runtime] container tugadi: {"pid":3,"signal":9,"core":false}
 2) exec node app.js (node = PID 1):
   [runtime] SIGTERM -> PID 1
     [node] SIGTERM: ulanishlar yopildi, DB pool yopildi
