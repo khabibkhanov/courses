@@ -297,7 +297,7 @@ Sampling statistik: namunalar kam bo'lsa ulushlar tebranadi. Funksiyaning haqiqi
 
 ### Ruxsat: perf_event_paranoid
 
-`/proc/sys/kernel/perf_event_paranoid` perf'ni kim ishlata olishini belgilaydi (k-perf-security): `-1` cheklovsiz, `0` va undan yuqori qiymatlarda tobora ko'proq cheklov; `2` - oddiy foydalanuvchi faqat user-space o'lchovlarini qila oladi (4.6 versiyadan beri default). Bu muhitda qiymat 2, root esa cheklanmagan. Production'da oddiy foydalanuvchiga ruxsat berish uchun `CAP_PERFMON` capability (5.9 dan) ishlatiladi: u `CAP_SYS_ADMIN` dan torroq (86-dars). Konteynerda perf ishlashi uchun capability va seccomp profili ham `perf_event_open` ga ruxsat berishi kerak.
+`/proc/sys/kernel/perf_event_paranoid` perf'ni kim ishlata olishini belgilaydi (k-perf-security): `-1` cheklovsiz, `0` va undan yuqori qiymatlarda tobora ko'proq cheklov; `2` - oddiy foydalanuvchi faqat user-space o'lchovlarini qila oladi (kernel hujjatiga ko'ra default 2). Bu muhitda qiymat 2, root esa cheklanmagan. Production'da oddiy foydalanuvchiga ruxsat berish uchun `CAP_PERFMON` capability (5.8 dan) ishlatiladi: u `CAP_SYS_ADMIN` dan torroq (86-dars). Konteynerda perf ishlashi uchun capability va seccomp profili ham `perf_event_open` ga ruxsat berishi kerak.
 
 ## Misol: namunalardan flame graph daraxti
 

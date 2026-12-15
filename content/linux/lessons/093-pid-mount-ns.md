@@ -32,11 +32,11 @@ quiz:
     explain: "Ota o'lgan bola namespace'ning init'iga reparent bo'ladi, init uning exit status'ini `wait` bilan olmaguncha jarayon zombie bo'lib turadi. Zombie'ni `kill -9` bilan o'ldirib bo'lmaydi: u allaqachon tugagan, faqat exit status'i o'qilishini kutadi. Zombie xotira kam oladi, lekin PID jadvalidagi yozuvni band qiladi: ko'payib ketsa `fork` `EAGAIN` beradi. Tini kabi kichik init faqat shuni (va signal uzatishni) qiladi."
   - q: "Konteyner ichida `ps aux` hostdagi hamma jarayonni ko'rsatdi, lekin `echo $$` 1 qaytardi. Nega bunday bo'lishi mumkin?"
     options:
-      - "Jarayon hali ham host PID namespace'ida; `$$` shell'ning ichki hisobchisi"
       - "`ps` jarayonlar ro'yxatini `/proc` dan o'qiydi; yangi PID namespace'da `/proc` qayta mount qilinmagan, shuning uchun hostning procfs'i ko'rinmoqda"
+      - "Jarayon hali ham host PID namespace'ida; `$$` shell'ning ichki hisobchisi"
       - "`ps` to'g'ridan-to'g'ri kernel'ning global jadvalini o'qiydi"
       - "Docker `ps` ni host versiyasiga almashtirgan"
-    answer: 1
+    answer: 0
     explain: "`/proc` mount qilinganda procfs mount qiluvchi jarayonning PID namespace'ini eslab qoladi. Mount namespace'ni ajratmay yoki `--mount-proc` ni qo'ymay `unshare --pid` ishlatsangiz, `getpid` yangi raqamni beradi, lekin `ps` eski `/proc` ni o'qiydi. Shu sabab konteyner runtime'i PID va mount namespace'larini birga yaratadi va `/proc` ni yangidan mount qiladi."
   - q: "Mount namespace yaratganingizdan keyin ichida `mount -t tmpfs none /data` qildingiz, lekin hostda ham `/data` ostida tmpfs paydo bo'ldi. Qaysi holat bu natijani beradi?"
     options:
@@ -49,10 +49,10 @@ quiz:
   - q: "Runtime yangi rootfs ga o'tmoqchi: `pivot_root /tmp/rootfs /tmp/rootfs/old` `EINVAL` berdi. `/tmp/rootfs` oddiy katalog, mount nuqtasi emas. Eng kichik tuzatish?"
     options:
       - "`chroot /tmp/rootfs` ishlatish: u pivot_root bilan bir xil"
-      - "`/tmp/rootfs` ni o'zining ustiga bind mount qilish (`mount --bind /tmp/rootfs /tmp/rootfs`) va keyin `pivot_root`"
       - "`put_old` ni `/` ga o'zgartirish"
+      - "`/tmp/rootfs` ni o'zining ustiga bind mount qilish (`mount --bind /tmp/rootfs /tmp/rootfs`) va keyin `pivot_root`"
       - "`pivot_root` ni namespace'dan tashqarida chaqirish"
-    answer: 1
+    answer: 2
     explain: "`new_root` mount nuqtasi bo'lishi shart. Oddiy katalogni o'zining ustiga bind mount qilib mount nuqtasiga aylantirish standart usul. `put_old` `new_root` ichida bo'lishi kerak, `/` bo'la olmaydi. Chroot boshqa mexanizm: u faqat jarayonning root yo'lini o'zgartiradi, eski root mount'i esa kernel'da qoladi va izolyatsiya bermaydi."
   - q: "`pivot_root` dan keyin runtime `umount -l /old` bajaradi. Nega oddiy `umount /old` yetmaydi va `-l` nimani o'zgartiradi?"
     options:

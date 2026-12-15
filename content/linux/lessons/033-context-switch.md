@@ -2,7 +2,7 @@
 n: 33
 slug: context-switch
 title: "Context switch, interrupt, softirq va preemption"
-summary: "Context switch nimani saqlaydi va qancha turadi: bu mashinada pipe ping-pong bitta CPU'da 1.1 mikrosekund, ikki CPU orasida 11-17 mikrosekund (rescheduling IPI tufayli). Voluntary va involuntary almashishlar (pidstat -w, nr_voluntary_switches), hardirq, softirq, tasklet va workqueue (kworker) farqi, /proc/interrupts va /proc/softirqs, timer tick (HZ=250) va preemption modellari (PREEMPT_NONE, VOLUNTARY, FULL, PREEMPT_DYNAMIC). Laboratoriyada switchCost narxi va preemption bor-yo'qligi, mashqda /proc/stat'dan ctxt, intr va softirq tezliklari hisoblanadi."
+summary: "Context switch nimani saqlaydi va qancha turadi: bu mashinada pipe ping-pong bitta CPU'da 1.1 mikrosekund, ikki CPU orasida 14-17 mikrosekund (rescheduling IPI tufayli). Voluntary va involuntary almashishlar (pidstat -w, nr_voluntary_switches), hardirq, softirq, tasklet va workqueue (kworker) farqi, /proc/interrupts va /proc/softirqs, timer tick (HZ=250) va preemption modellari (PREEMPT_NONE, VOLUNTARY, FULL, PREEMPT_DYNAMIC). Laboratoriyada switchCost narxi va preemption bor-yo'qligi, mashqda /proc/stat'dan ctxt, intr va softirq tezliklari hisoblanadi."
 duration: 60
 sources:
   - id: love-lkd
@@ -29,7 +29,7 @@ quiz:
       - "Pipe boshqa CPU'larda ishlamaydi"
       - "Python boshqa CPU'da sekinroq"
     answer: 0
-    explain: "RES (Rescheduling interrupts) /proc/interrupts da IPI'ni sanaydi: bitta CPU'da +47, ikki CPU'da +41992. Bo'sh CPU'ni uyg'otish (IPI, hypervisor orqali HLT'dan chiqish) bu o'lchovda har almashishga 11-17 mikrosekund qo'shdi, bitta CPU'da esa 1.1 mikrosekund atrofida (pipe chaqiruvlari bilan). Dastur bir xil, farq faqat uyg'otish yo'lida."
+    explain: "RES (Rescheduling interrupts) /proc/interrupts da IPI'ni sanaydi: bitta CPU'da +47, ikki CPU'da +41992. Bo'sh CPU'ni uyg'otish (IPI, hypervisor orqali HLT'dan chiqish) bu o'lchovda har almashishga 14-17 mikrosekund qo'shdi, bitta CPU'da esa 1.1 mikrosekund atrofida (pipe chaqiruvlari bilan). Dastur bir xil, farq faqat uyg'otish yo'lida."
   - q: "Softirq va workqueue haqida qaysi gap to'g'ri?"
     options:
       - "Ikkalasi ham hardirq kontekstida ishlaydi"
@@ -69,7 +69,7 @@ quiz:
       - "Task'larni ko'proq CPU'ga tarqatish kerak"
       - "Har uyg'otishda ishni to'plab (batching) kattaroq bo'lakda bajarish, ya'ni uyg'onishlar sonini kamaytirish va bitta CPU'da ushlab turish narxni ulushga nisbatan kichraytiradi"
     answer: 3
-    explain: "Foydali ish 5 mikrosekundga teng bo'lganda har almashishning 12 mikrosekundlik narxi 70% ni yeydi. Narxni ish miqdoriga nisbatan kamaytirishning ikki yo'li bor: har uyg'onishda ko'proq ish qilish (batching, vectored I/O) va uyg'otish yo'lini arzonlashtirish (bir CPU'ga mixlash, busy-polling). Bu bir CPU'da 1.1 va ikki CPU'da 11-17 mikrosekund o'lchoviga mos."
+    explain: "Foydali ish 5 mikrosekundga teng bo'lganda har almashishning 12 mikrosekundlik narxi 70% ni yeydi. Narxni ish miqdoriga nisbatan kamaytirishning ikki yo'li bor: har uyg'onishda ko'proq ish qilish (batching, vectored I/O) va uyg'otish yo'lini arzonlashtirish (bir CPU'ga mixlash, busy-polling). Bu bir CPU'da 1.1 va ikki CPU'da 14-17 mikrosekund o'lchoviga mos."
 task:
   title: "/proc/stat dan ctxt, intr va softirq tezliklari"
   prompt: |
@@ -140,7 +140,7 @@ task:
 
 `vmstat 1` da `cs` ustuni 900 000 ko'rsatyapti, `sy` 17%. Bu yaxshimi yoki yomonmi? Yana bir holat: DB serverining p99 latency'si vaqti-vaqti bilan sakrayapti va kimdir "kernel preempt qilmayapti, shuning uchun" deydi. Uchinchisi: `top` da `si` (softirq) yuqori, lekin hech bir jarayon CPU yemayapti. Bu uch savol bitta mavzuga tegadi: CPU task'dan task'ga qanday o'tadi, o'rtada interrupt nima qiladi va kernel kodi qachon to'xtatilishi mumkin.
 
-Bu dars context switch'ning narxini haqiqiy o'lchov bilan beradi (bitta CPU'da 1.1 mikrosekund, ikki CPU orasida 11-17 mikrosekund), interrupt, softirq va workqueue o'rtasidagi farqni `/proc` da ko'rsatadi va preemption modellarini bu mashinaning kernel config'i bilan bog'laydi. 34-darsdagi `us`, `sy`, `si` ustunlari shu darsning davomi.
+Bu dars context switch'ning narxini haqiqiy o'lchov bilan beradi (bitta CPU'da 1.1 mikrosekund, ikki CPU orasida 14-17 mikrosekund), interrupt, softirq va workqueue o'rtasidagi farqni `/proc` da ko'rsatadi va preemption modellarini bu mashinaning kernel config'i bilan bog'laydi. 34-darsdagi `us`, `sy`, `si` ustunlari shu darsning davomi.
 
 ## Asosiy g'oya
 
@@ -322,13 +322,13 @@ procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu----
  5  0      0 11622376 304020 3028368    0    0     0     0 1042 894871 55 20 25  0  0  0
 ```
 
-Ikkita hog hech qachon bloklanmaydi: `cswch/s` = 0, `nvcswch/s` = 125 va 125.5. Tick 250 Hz da slice tugashini ko'radi va ikkala task orasida almashtiradi: 250 / 2 = 125 har biriga. Bu 31-darsdagi o'lchovga to'g'ri keladi: slice 0.1 ms bo'lsa ham ~4 ms da almashish. Ping-pong jarayoni esa soniyasiga 227 mingdan ortiq voluntary va 215 mingdan ortiq involuntary almashish yaratdi: bu `vmstat` dagi `cs` = 898172 ning deyarli hammasi. Bo'sh mashinada `cs` 222-229/s edi. Shuning uchun "cs = 900 ming" faqat belgi, tashxis emas: bu yerda sabab bitta jarayon va hech qanday nosozlik yo'q (tezlikka 1.1 mikrosekund narxini ko'paytirsangiz, bir butun CPU-soniya/soniya atrofida chiqadi).
+Ikkita hog hech qachon bloklanmaydi: `cswch/s` = 0, `nvcswch/s` = 125 va 125.5. Tick 250 Hz da slice tugashini ko'radi va ikkala task orasida almashtiradi: 250 / 2 = 125 har biriga. Bu 31-darsdagi o'lchovga to'g'ri keladi: slice 0.1 ms bo'lsa ham ~4 ms da almashish. Ping-pong'ning ota jarayoni esa soniyasiga 227 mingdan ortiq voluntary va 215 mingdan ortiq involuntary almashish yaratdi; bola jarayon ham shunga yaqin (`pidstat` da u ko'rsatilmagan, chunki faqat uchta PID so'ralgan), ya'ni ikkalasi birgalikda ~885 ming: bu `vmstat` dagi `cs` = 898172 ning deyarli hammasi. Bo'sh mashinada `cs` 222-229/s edi. Shuning uchun "cs = 900 ming" faqat belgi, tashxis emas: bu yerda sabab bitta jarayon va hech qanday nosozlik yo'q (tezlikka 1.1 mikrosekund narxini ko'paytirsangiz, bir butun CPU-soniya/soniya atrofida chiqadi).
 
 ## Misol: laboratoriya va mashq
 
 ### Switch narxi va ish miqdori
 
-Ikki task (A va B) navbatma-navbat 5 mikrosekund ishlab, 5 mikrosekund bloklanadi: pipe ping-pong'ning modeli. Har almashish `switchCost` ga tushadi. Real o'lchovdan: 0.001 ms (1 mikrosekund) bitta CPU'ga, 0.012 va 0.017 ms ikki CPU orasidagi uyg'otishga mos keladi:
+Ikki task (A va B) navbatma-navbat 5 mikrosekund ishlab, 5 mikrosekund bloklanadi: pipe ping-pong'ning modeli. Har almashish `switchCost` ga tushadi. Real o'lchovdan: 0.001 ms (1 mikrosekund) bitta CPU'ga, 0.012 va 0.017 ms ikki CPU orasidagi uyg'otish narxiga (o'lchovda 14-17 mikrosekund) yaqin qiymatlar:
 
 ```os run
 // ikki task navbatma-navbat 0.005 ms (5 mikrosekund) ishlaydi va 0.005 ms bloklanadi: pipe ping-pong
@@ -352,7 +352,7 @@ os.table(rows);
  0.017           | 201          | 3.42            | 4.427    | 0.23
 ```
 
-Almashishlar soni har safar bir xil (201), lekin ularning narxi ish miqdorining o'ziga yaqinlashgani sari foydali ulush tushadi: 1 mikrosekundda 0.83, 5 da 0.50, 12 da 0.30, 17 da 0.23. Real o'lchovdagi bitta CPU va ikki CPU orasidagi farq (1.1 ga qarshi 11-17 mikrosekund) aynan shu jadvalning birinchi va to'rtinchi qatorlari: CPU ishining 83% i yoki 30% i foydali. Shuning uchun mayda ish bo'laklari bilan ko'p thread orasida ping-pong qiladigan dasturlar bitta CPU'ga mixlanganda tezlashadi, katta bo'laklarga to'plansa esa narx ulushi kichrayadi. Modelning cheklovi: `switchCost` faqat to'g'ridan-to'g'ri narxni beradi (cache/TLB sovishi yo'q) va 1 mikrosekunddan ingichka qiymatda (men 0.0012 ni sinadim) "juda ko'p hodisa" xatosi bilan to'xtaydi, shuning uchun qiymatlar butun mikrosekundga yaxlitlandi.
+Almashishlar soni har safar bir xil (201), lekin ularning narxi ish miqdorining o'ziga yaqinlashgani sari foydali ulush tushadi: 1 mikrosekundda 0.83, 5 da 0.50, 12 da 0.30, 17 da 0.23. Real o'lchovdagi bitta CPU va ikki CPU orasidagi farq (1.1 ga qarshi 14-17 mikrosekund) shu jadvalning birinchi va to'rtinchi-beshinchi qatorlariga mos: CPU ishining 83% i yoki 23-30% i foydali. Shuning uchun mayda ish bo'laklari bilan ko'p thread orasida ping-pong qiladigan dasturlar bitta CPU'ga mixlanganda tezlashadi, katta bo'laklarga to'plansa esa narx ulushi kichrayadi. Modelning cheklovi: `switchCost` faqat to'g'ridan-to'g'ri narxni beradi (cache/TLB sovishi yo'q) va 1 mikrosekunddan ingichka qiymatda (men 0.0012 ni sinadim) "juda ko'p hodisa" xatosi bilan to'xtaydi, shuning uchun qiymatlar butun mikrosekundga yaxlitlandi.
 
 ### Preemption bor yo'qligi
 
@@ -449,8 +449,8 @@ check("boshqa ma'lumot: kasr oraliq va qatorlar teskari tartibda", () => {
 
 ## Qachon qo'llamaslik kerak
 
-- **Yuqori `cs` ni darhol nosozlik deb hisoblamang.** Bu o'lchovda 898 ming almashish/s bitta oddiy ping-pong jarayonidan edi. Manbani `pidstat -w` bilan toping va voluntary/involuntary tarkibini ko'ring.
-- **Narxni bitta raqamga bog'lamang.** 1.1 mikrosekund bitta CPU'da pipe ping-pong uchun, ikki CPU orasida 11-17, boshqa dasturda va boshqa mashinada (jismoniy server, boshqa hypervisor) boshqa bo'ladi. Qaror uchun o'z yukingizda o'lchang.
+- **Yuqori `cs` ni darhol nosozlik deb hisoblamang.** Bu o'lchovda 898 ming almashish/s bitta oddiy ping-pong juftligidan (ota va bola) edi. Manbani `pidstat -w` bilan toping va voluntary/involuntary tarkibini ko'ring.
+- **Narxni bitta raqamga bog'lamang.** 1.1 mikrosekund bitta CPU'da pipe ping-pong uchun, ikki CPU orasida 14-17, boshqa dasturda va boshqa mashinada (jismoniy server, boshqa hypervisor) boshqa bo'ladi. Qaror uchun o'z yukingizda o'lchang.
 - **Preemption model'ini taxmin qilmang.** `uname -v` va config build standartini aytadi, `preempt=` cmdline uni o'zgartirishi mumkin, runtime qiymat debugfs'da. Ularni tekshirmasdan "kernel preempt qilmayapti" deyish xato.
 - **Hardirq handler'ga og'ir ish qo'ymang.** U uxlay olmaydi va boshqa interrupt'larni kechiktiradi: ishni softirq yoki workqueue'ga o'tkazing. Uxlashi mumkin bo'lgan ish faqat workqueue (process context) yoki threaded IRQ'ga mos.
 - **IPI'ni yashirin xarajat deb unutmang.** Ko'p CPU'li dasturda har uyg'otish IPI'ga olib kelishi mumkin (`RES`); mayda ping-pong ko'p CPU'da bitta CPU'dagidan o'n baravar qimmat bo'lishi o'lchandi.
@@ -467,7 +467,7 @@ check("boshqa ma'lumot: kasr oraliq va qatorlar teskari tartibda", () => {
 
 ## Xulosa
 
-- Context switch task'larni almashtiradi (`switch_mm`, `switch_to`): o'lchovda bitta CPU'da 1.1 mikrosekund atrofida, ikki CPU orasida 11-17 mikrosekund, chunki bo'sh CPU'ni IPI bilan uyg'otish kerak (RES hisobi).
+- Context switch task'larni almashtiradi (`switch_mm`, `switch_to`): o'lchovda bitta CPU'da 1.1 mikrosekund atrofida, ikki CPU orasida 14-17 mikrosekund, chunki bo'sh CPU'ni IPI bilan uyg'otish kerak (RES hisobi).
 - Voluntary almashish task bloklanganda, involuntary scheduler siqib chiqarganda bo'ladi (`pidstat -w`: cswch/s, nvcswch/s). Ikki hog bitta CPU'da har biri 125 nvcswch/s oldi: tick HZ=250 ni bo'lishdi.
 - Hardirq qisqa, uxlay olmaydi. Ishning qolgani softirq'ga (interrupt chiqishida, ksoftirqd'ga o'tishi mumkin) yoki workqueue'ga (kworker, process context, uxlashi mumkin) o'tadi. `/proc/interrupts` va `/proc/softirqs` kumulyativ hisoblagich: tezlik ikki surat farqidan.
 - Preemption bayroq (`TIF_NEED_RESCHED`) qo'yilgach keyingi preemption nuqtasida amalga oshadi. Bu mashinada `PREEMPT_DYNAMIC` va build standarti `PREEMPT_NONE`: kernel-mode kod `cond_resched()` nuqtalarida preempt qilinadi, user-mode kod esa tick va wakeup preemption bilan har doim.

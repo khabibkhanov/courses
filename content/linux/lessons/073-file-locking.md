@@ -182,7 +182,7 @@ POSIX standarti qulfni jarayonga bog'laydi va jarayon faylning istalgan fd'sini 
 
 ### /proc/locks va lslocks
 
-`/proc/locks` har qulf uchun bitta qator beradi: raqam, tur (`FLOCK`, `POSIX`, `OFDLCK`), `ADVISORY` yoki `MANDATORY`, rejim (`READ`/`WRITE`), qulfni ushlagan PID, `major:minor:inode` (o'n oltilik), boshlanish va tugash (`EOF`). `lslocks` shu ma'lumotni o'qib, PID dan buyruq nomini va inode'dan fayl yo'lini topadi.
+`/proc/locks` har qulf uchun bitta qator beradi: raqam, tur (`FLOCK`, `POSIX`, `OFDLCK`), `ADVISORY` yoki `MANDATORY`, rejim (`READ`/`WRITE`), qulfni ushlagan PID, `major:minor:inode` (major va minor o'n oltilik, inode o'nlik), boshlanish va tugash (`EOF`). `lslocks` shu ma'lumotni o'qib, PID dan buyruq nomini va inode'dan fayl yo'lini topadi.
 
 ## Misol: real tajribalar va model
 

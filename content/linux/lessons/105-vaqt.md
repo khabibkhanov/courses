@@ -264,7 +264,7 @@ tsc kvm-clock
 
 Joriy clocksource `tsc` (protsessor hisoblagichi), mavjudlari `tsc` va `kvm-clock` (virtual mashina uchun paravirtual soat). Clocksource'ni almashtirish (`current_clocksource` ga yozish) global o'zgarish, shuning uchun tegmadik.
 
-Vaqtni tez-tez so'rash kerak: log, timeout, metrikalar. Shuning uchun `clock_gettime` x86-64 da vDSO orqali kernelga kirmasdan, kernel ulashgan xotiradan o'qiydi (`__vdso_clock_gettime`, man vdso(7)). Buni strace bilan ko'rdik: 1000 marta libc `clock_gettime` va 1000 marta bevosita `syscall(SYS_clock_gettime)`:
+Vaqtni tez-tez so'rash kerak: log, timeout, metrikalar. Shuning uchun `clock_gettime` x86-64 da vDSO orqali kernelga kirmasdan, kernel ulashgan xotira sahifasidan o'qiydi (`__vdso_clock_gettime`, man vdso(7)). Buni strace bilan ko'rdik: 1000 marta libc `clock_gettime` va 1000 marta bevosita `syscall(SYS_clock_gettime)`:
 
 ```bash
 strace -f -c -e trace=clock_gettime python3 vdso.py

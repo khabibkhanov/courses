@@ -51,7 +51,7 @@ quiz:
       - "Hech qanday o'zgarish: kod muzlatilgan"
       - "Asosan xatolarni tuzatish (regressiyalar); yangi imkoniyatlar keyingi merge window'ga qoladi"
     answer: 3
-    explain: "Kernel hujjatiga ko'ra rc1 stabilizatsiya boshlanganini bildiradi: keyingi 6-10 hafta davomida deyarli faqat muammolarni tuzatuvchi patch'lar qabul qilinadi, har hafta yangi rc chiqadi. Yangi katta imkoniyatlar merge window'da (taxminan ikki hafta) kiritiladi."
+    explain: "Kernel hujjatiga ko'ra rc1 stabilizatsiya boshlanganini bildiradi: keyingi 6-10 hafta davomida deyarli faqat muammolarni tuzatuvchi patch'lar qabul qilinadi, har hafta yangi rc chiqadi. Yangi katta imkoniyatlar merge window'da (ikki hafta atrofida) kiritiladi."
   - q: "Eski Node.js binary yillar oldingi kernel'da qurilgan va yangi kernel'da muammosiz ishlaydi. Ammo uchinchi tomon drayveri (kernel moduli) yangi kernel'da qayta kompilyatsiya talab qiladi. Nega bunday farq?"
     options:
       - "Drayverlar user space dasturlaridan sekinroq, shuning uchun qayta kompilyatsiya kerak"
@@ -203,7 +203,7 @@ Kernel hujjati yana bir narsani eslatadi: kernel semantik versiyalashdan foydala
 
 Kernel vaqt bo'yicha, rolling modelda chiqadi: yangi release har ikki-uch oyda. Sikl kernel hujjatiga ko'ra shunday:
 
-1. **Merge window** (taxminan ikki hafta): tayyor va ma'qullangan kod mainline'ga qo'shiladi, kunda 1000 ga yaqin o'zgarish.
+1. **Merge window** (ikki hafta atrofida): tayyor va ma'qullangan kod mainline'ga qo'shiladi, kunda 1000 ga yaqin o'zgarish.
 2. Linus `-rc1` ni e'lon qiladi: yangi imkoniyatlar to'xtaydi.
 3. Keyingi 6-10 hafta ichida deyarli faqat xatolarni tuzatish; har hafta yangi `-rcN`, odatda `-rc6` dan `-rc9` gacha.
 4. Release chiqadi va sikl qaytadan boshlanadi.
@@ -212,7 +212,7 @@ Release'dan keyin uni **stable jamoa** (hujjatda Greg Kroah-Hartman va Sasha Lev
 
 ```mermaid
 flowchart LR
-  A["merge window (taxminan 2 hafta)"] --> B["-rc1"]
+  A["merge window (ikki hafta atrofida)"] --> B["-rc1"]
   B --> C["-rc2, -rc3, ... (haftalik)"]
   C --> D["release 6.x"]
   D --> E["stable: 6.x.1, 6.x.2, ..."]

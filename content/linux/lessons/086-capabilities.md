@@ -15,10 +15,10 @@ quiz:
   - q: "Konteyner ichida `id -u` 0 chiqadi, lekin `chown` va `mount` `Operation not permitted` beradi. Eng ehtimolli sabab?"
     options:
       - "Konteynerda root UID'i aslida 0 emas"
-      - "UID 0 o'zi yetarli emas: huquq capability'larda, konteyner runtime bounding set'dan `CAP_CHOWN` va `CAP_SYS_ADMIN` ni olib tashlagan"
       - "Fayl tizimi faqat o'qish uchun ochilgan, boshqa sabab bo'lishi mumkin emas"
       - "Docker root'ni har chaqiruvda qayta tekshiradi"
-    answer: 1
+      - "UID 0 o'zi yetarli emas: huquq capability'larda, konteyner runtime bounding set'dan `CAP_CHOWN` va `CAP_SYS_ADMIN` ni olib tashlagan"
+    answer: 3
     explain: "Kernel imtiyozli amallarni UID 0 ga emas, mos capability'ga bog'laydi. Bounding set capability yuqori chegarasi: u yerda yo'q capability hech qachon qaytib kelmaydi, hatto root uchun ham. Real mashinada `capsh --drop=cap_chown` qilingan UID 0 jarayon `chown` da `Operation not permitted` oldi."
   - q: "Non-root foydalanuvchi sifatida ishlaydigan Node.js 80-portni tinglashi kerak. Eng kam huquq beradigan to'g'ri yo'l qaysi?"
     options:
@@ -47,18 +47,18 @@ quiz:
   - q: "Servis `CAP_NET_BIND_SERVICE` ni *ambient* sifatida oldi. Servis `/usr/bin/node` ni exec qiladi (fayl capability'si yo'q). Natija?"
     options:
       - "Capability yo'qoladi: exec'da permitted to'plam har doim nolga tushadi"
-      - "Capability saqlanadi: ambient to'plam fayl capability'sidan mustaqil bo'lgan non-privileged fayl exec'ida permitted va effective'ga o'tadi"
       - "Faqat root uchun saqlanadi"
       - "Capability faqat bola jarayonlarda qoladi, o'zida yo'qoladi"
-    answer: 1
+      - "Capability saqlanadi: ambient to'plam fayl capability'sidan mustaqil bo'lgan non-privileged fayl exec'ida permitted va effective'ga o'tadi"
+    answer: 3
     explain: "Ambient capability'lar aynan shu uchun ixtiro qilingan: oddiy (setuid/fayl capability'siz) dasturga exec qilinganda ham saqlanadi. Formula: `P'(ambient) = P(ambient)` (fayl privileged bo'lmasa), `P'(permitted) = ... | P'(ambient)`, `P'(effective) = F(effective) ? P'(permitted) : P'(ambient)`. Real mashinada ambient bilan ishga tushirilgan `node` da `CapPrm`, `CapEff` va `CapAmb` hammasi `0x400` bo'ldi. Ambient ga ko'tarish uchun capability permitted va inheritable'da bo'lishi kerak."
   - q: "`CapBnd: 000001fffeffffff` ko'rsatilgan root jarayonda `0x...feffffff` ning bitta biti yo'q. Bu nimani bildiradi?"
     options:
-      - "Bu jarayon barcha 41 capability'ga ega"
       - "Bitta capability bounding set'dan olib tashlangan: bu mashinada `CAP_SYS_RESOURCE` (bit 24), hech qanday exec uni qaytarib bermaydi"
+      - "Bu jarayon barcha 41 capability'ga ega"
       - "Bu xato qiymat, kernel bunday maskani yaratmaydi"
       - "Bitta capability ambient'ga o'tgan"
-    answer: 1
+    answer: 0
     explain: "`01ffffffffff` hamma 41 bitni bildiradi (0 dan 40 gacha). Berilgan qiymatda 24-bit nol: `CAP_SYS_RESOURCE`. Bounding set faqat kamayadi: undan olingan capability keyingi hamma exec'lar uchun yo'qoladi. `capsh --decode` yoki `os.caps.missing` bilan nomini topish mumkin."
 task:
   title: "Capability auditi"

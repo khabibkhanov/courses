@@ -17,7 +17,7 @@ quiz:
   - q: "Redis jarayoni 20 GB xotira ishlatadi. `BGSAVE` (fork) paytida so'rovlar bir necha o'nlab millisekundga to'xtaydi, lekin bola jarayon hali hech narsa yozmagan va RAM ham o'smagan. Nega fork baribir sekin?"
     options:
       - "Kernel 20 GB ni bolaga nusxalaydi, shuning uchun hali RAM o'sishi ko'rinmaydi"
-      - "Fork ma'lumot sahifalarini emas, ularning page table'larini (va VMA'larni) nusxalaydi: jadval hajmi xotira hajmiga proporsional (20 GB uchun yuz megabaytlar), shuning uchun vaqt ham o'sadi"
+      - "Fork ma'lumot sahifalarini emas, ularning page table'larini (va VMA'larni) nusxalaydi: jadval hajmi xotira hajmiga proporsional (20 GB uchun o'nlab megabaytlar: 5 million PTE x 8 bayt), shuning uchun vaqt ham o'sadi"
       - "Fork bola jarayonni diskka yozadi"
       - "Fork faqat birinchi chaqiruvda sekin"
     answer: 1
@@ -131,7 +131,7 @@ Uchala muammoning manbai bitta mexanizm: **copy-on-write** (COW). `fork` jarayon
 
 ### Sodda fork va uning narxi
 
-`fork()` yangi jarayon yaratadi: bola ota jarayonning xotirasi, ochiq fayllari va holatining nusxasini oladi (3 va 21-darslardagi jarayon modeli). Eng sodda realizatsiya bu: ota address space'idagi har sahifani yangi frame'ga nusxalash. Muammolar ikkita:
+`fork()` yangi jarayon yaratadi: bola ota jarayonning xotirasi, ochiq fayllari va holatining nusxasini oladi (17 va 18-darslardagi jarayon modeli). Eng sodda realizatsiya bu: ota address space'idagi har sahifani yangi frame'ga nusxalash. Muammolar ikkita:
 
 - **Vaqt va xotira hajmga proporsional.** 20 GB nusxa soniyalar oladi va RAM ni ikki baravar qiladi.
 - **Ko'pincha behuda.** Kodning katta qismi `fork` dan darhol keyin `exec` chaqiradi (shell buyruq ishga tushiradi), exec esa butun nusxani tashlab yuboradi. Bola ko'p holatda ota xotirasining ozgina qismini yozadi yoki umuman o'qimaydi.
@@ -232,7 +232,7 @@ THP bilan birinchi yozuv qimmatroq (8 mikrosoniya 2.1 ga qarshi), va `AnonHugePa
 
 ### exec va fork'ning ajratilgani
 
-Unix'da jarayon yaratish ikki qadam: `fork` (nusxa) va `exec` (boshqa dasturga almashish). Bu ajratish qulay (bola `fork` va `exec` orasida fd'lar, signal, cwd'ni sozlay oladi, 21-dars), lekin katta jarayon uchun ortiqcha ish: nusxalangan jadval darhol tashlanadi. COW buni arzonlashtiradi, lekin nolga tushirmaydi (yuqoridagi 19 ms).
+Unix'da jarayon yaratish ikki qadam: `fork` (nusxa) va `exec` (boshqa dasturga almashish). Bu ajratish qulay (bola `fork` va `exec` orasida fd'lar, signal, cwd'ni sozlay oladi, 18-dars), lekin katta jarayon uchun ortiqcha ish: nusxalangan jadval darhol tashlanadi. COW buni arzonlashtiradi, lekin nolga tushirmaydi (yuqoridagi 19 ms).
 
 ### vfork va posix_spawn
 
@@ -399,7 +399,7 @@ check("hamma sahifa yozilsa frame'lar ikki baravar", () => cowCount(6, Array.fro
 
 - `perf stat -e page-faults <buyruq>` yoki `pidstat -r`: `minflt/s`. Snapshot paytida ota va bola jarayonlarning `minflt` o'sishi COW ko'lamini ko'rsatadi.
 - `grep -E 'Rss|Pss|Private_Dirty|Shared_Dirty' /proc/<pid>/smaps_rollup`: ulashish. Fork'dan keyin `Shared_Dirty` katta, bola yozgan sari `Private_Dirty` o'sadi.
-- `redis-cli info persistence` dagi `latest_fork_usec`: fork vaqti (mikrosoniya). Hajmga proporsional o'sishini kuzating. Boshqa servislarda `strace -T -e trace=clone,clone3,fork,vfork` fork davomiyligini beradi.
+- `redis-cli info stats` dagi `latest_fork_usec`: fork vaqti (mikrosoniya). Hajmga proporsional o'sishini kuzating. Boshqa servislarda `strace -T -e trace=clone,clone3,fork,vfork` fork davomiyligini beradi.
 - `sysctl vm.overcommit_memory`: strict (2) rejimda fork ENOMEM berishi mumkin.
 - `strace -f -e trace=clone,clone3,execve <buyruq>`: dastur qanday jarayon yaratayotganini (CLONE_VM bor yoki yo'qligi) ko'rsatadi.
 - `grep -E 'VmPTE|VmRSS' /proc/<pid>/status`: jarayon jadvali hajmi fork narxining baholovchisi.

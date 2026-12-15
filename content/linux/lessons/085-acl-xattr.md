@@ -46,9 +46,9 @@ quiz:
     options:
       - "Backup ni qayta ishga tushirish, bu normal"
       - "ACL va xattr faylning ichida saqlanadi, shuning uchun yo'qolishi mumkin emas, ehtimol disk xatosi"
-      - "Atributlarni saqlovchi opsiyalar bilan ko'chirish: `cp -a`, `rsync -aAX`, `tar --acls --xattrs`"
       - "Faqat root bilan ko'chirish"
-    answer: 2
+      - "Atributlarni saqlovchi opsiyalar bilan ko'chirish: `cp -a`, `rsync -aAX`, `tar --acls --xattrs`"
+    answer: 3
     explain: "ACL va xattr faylning ma'lumoti emas, inode bilan bog'liq metama'lumot; oddiy `cp -r` ularni ko'chirmaydi (real tekshiruvda `cp` dan keyin `user.*` yo'qoldi, `cp -a` ularni saqladi). Backup vositasi ularni qo'llab-quvvatlashini va tiklashda target fayl tizimida ham yoqilganini tekshiring. Root bilan ko'chirish bu holatni o'zgartirmaydi."
   - q: "`setfattr -n trusted.tag -v 1 fayl` oddiy foydalanuvchi uchun `Operation not permitted` beradi, `user.tag` esa fayl egasi uchun ishlaydi. Nega?"
     options:

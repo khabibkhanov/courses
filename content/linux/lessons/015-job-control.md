@@ -504,7 +504,7 @@ Testlar real bash'dagi `jobs` ketma-ketliklarini takrorlaydi: uch fon job, `kill
 
 - **Uzoq buyruq:** `tmux new -s migratsiya` ichida ishga tushiring, `Ctrl-b d` bilan ajraling. Qaytganda `tmux ls` va `tmux attach -t migratsiya`. Tmux session'iga ism bering, boshqa odam ham tushunadi.
 - **Loglar:** `nohup buyruq > /var/log/ish.log 2>&1 &` shaklida stdout va stderr'ni aniq yo'naltiring: `nohup.out` joriy katalogda kutilmagan joyda paydo bo'ladi.
-- **To'xtatilgan job'larni qoldirmang:** `jobs` ni tekshiring, shell'dan chiqishda to'xtatilgan job haqidagi ogohlantirishni e'tiborsiz qoldirmang. Kerak bo'lsa `kill %1` (to'xtatilgan job SIGCONT kelguncha SIGTERM'ni bajarmaydi: `kill -CONT %1; kill %1` yoki `kill -9 %1`).
+- **To'xtatilgan job'larni qoldirmang:** `jobs` ni tekshiring, shell'dan chiqishda to'xtatilgan job haqidagi ogohlantirishni e'tiborsiz qoldirmang. Kerak bo'lsa `kill %1`: bash to'xtatilgan job'ga SIGTERM'dan keyin SIGCONT ham yuboradi (real bash 5.2 da job tugadi). Oddiy `kill PID` esa SIGCONT yubormaydi: to'xtatilgan jarayon `State: T` holatida qoladi va SIGTERM'ni SIGCONT kelguncha bajarmaydi (`kill -CONT PID` yoki `kill -9 PID`).
 - **Fon job'ni topish:** boshqa terminaldan `ps -o pid,pgid,sid,stat,tty,args -u $USER`; `STAT` dagi `T` to'xtatilgan, `TTY` `?` terminalsiz (nohup yoki tmux server) degani.
 - **Signal yuborish group'ga:** `kill -TERM -- -PGID` butun job'ga (manfiy PID group'ni bildiradi), shunda quvurning hamma a'zosi to'xtaydi.
 - **Hamma narsa tmux emas:** avtomatik, takrorlanadigan ish uchun cron yoki systemd timer, chunki tmux session'i server qayta yuklanganda yo'qoladi.

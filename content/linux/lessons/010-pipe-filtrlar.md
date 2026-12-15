@@ -21,7 +21,7 @@ quiz:
       - "`head` bitta satrni o'qib chiqib ketdi, `yes` esa yopilgan pipe'ga yozganda SIGPIPE (13) oldi va 128 + 13 = 141 bilan tugadi; pipefail buni xato deb hisobladi"
       - "Pipe to'lib ketdi va kernel jarayonni to'xtatdi"
     answer: 2
-    explain: "O'quvchisi qolmagan pipe'ga yozuv SIGPIPE beradi, default harakat jarayonni tugatish. Shell signal bilan o'lgan jarayon kodini 128 + signal raqami deb beradi. Odatda pipeline kodi oxirgi buyruqniki (head - 0), pipefail esa noldan farqli birinchi (o'ngdagi) kodni qaytaradi. Bu yerda xato yo'q, faqat kutilgan yon ta'sir."
+    explain: "O'quvchisi qolmagan pipe'ga yozuv SIGPIPE beradi, default harakat jarayonni tugatish. Shell signal bilan o'lgan jarayon kodini 128 + signal raqami deb beradi. Odatda pipeline kodi oxirgi buyruqniki (head - 0), pipefail esa noldan farqli eng o'ngdagi kodni qaytaradi. Bu yerda xato yo'q, faqat kutilgan yon ta'sir."
   - q: "`ls *.txt | xargs rm` ikki xabar chiqardi: `rm: cannot remove 'my'` va `rm: cannot remove 'report.txt'`, o'chirishi kerak bo'lgan fayl `my report.txt` edi. Sabab va to'g'ri yo'l?"
     options:
       - "xargs kirishni bo'shliq va qator oxirida bo'ladi; nomlarni NUL bilan ajrating: `find . -maxdepth 1 -name '*.txt' -print0 | xargs -0 rm`"
@@ -61,7 +61,7 @@ quiz:
       - "`head` oxirgi qatorlarni oladi"
       - "`uniq` faqat ketma-ket (qo'shni) takrorlarni birlashtiradi; oldin `sort` bilan bir xil IP'larni yonma-yon keltirish kerak"
     answer: 3
-    explain: "`uniq` xotirada hamma qatorni saqlamaydi: faqat oldingi qator bilan solishtiradi. Shuning uchun `sort | uniq -c` juftligi klassik. Darsdagi modelda `uniq -c` ni saralanmagan kirishda sinab ko'rdik: bir IP uch marta alohida sanaldi."
+    explain: "`uniq` xotirada hamma qatorni saqlamaydi: faqat oldingi qator bilan solishtiradi. Shuning uchun `sort | uniq -c` juftligi klassik. Darsdagi modelda `uniq -c` ni saralanmagan kirishda sinab ko'rdik: bir IP to'rt marta alohida (har safar 1) sanaldi."
 task:
   title: "Pipeline yig'uvchi (shell qismi)"
   prompt: |
@@ -314,7 +314,7 @@ ls: cannot access 'report.txt': No such file or directory
 ./other.txt
 ```
 
-`find -print0 | xargs -0` NUL bilan ajratadi va nomni butun saqlaydi. Ikkinchisi: jami argument uzunligi `ARG_MAX` (bu mashinada `getconf ARG_MAX` = 2097152) bilan cheklangan. `xargs` o'zi buyruqni bir necha marta chaqirib, cheklovdan oshmaydi (`--show-limits` bilan ko'rinadi: amalda 2060190 bayt), `-n N` esa har chaqiruvga N tadan argument beradi. `-P N` buyruqlarni N parallel ishga tushiradi: to'rtta `sleep 1` ketma-ket 4.013 s, `-P2` bilan 2.016 s oldi. `-I{}` har kirish qatorini shablonga qo'yadi, `-r` (GNU) bo'sh kirishda buyruqni umuman ishga tushirmaydi (`xargs echo bo'sh` kirishsiz ham bir marta ishlaydi, `-r` bilan yo'q). `rm -rf` bilan ishlatganda `-r` va `-0` xavfsizlik uchun muhim.
+`find -print0 | xargs -0` NUL bilan ajratadi va nomni butun saqlaydi. Ikkinchisi: jami argument uzunligi `ARG_MAX` (bu mashinada `getconf ARG_MAX` = 2097152) bilan cheklangan. `xargs` o'zi buyruqni bir necha marta chaqirib, cheklovdan oshmaydi (`--show-limits` bilan ko'rinadi: amalda 2 MB dan sal kam, bu mashinada 2060172 bayt), `-n N` esa har chaqiruvga N tadan argument beradi. `-P N` buyruqlarni N parallel ishga tushiradi: to'rtta `sleep 1` ketma-ket 4.013 s, `-P2` bilan 2.016 s oldi. `-I{}` har kirish qatorini shablonga qo'yadi, `-r` (GNU) bo'sh kirishda buyruqni umuman ishga tushirmaydi (`xargs echo bo'sh` kirishsiz ham bir marta ishlaydi, `-r` bilan yo'q). `rm -rf` bilan ishlatganda `-r` va `-0` xavfsizlik uchun muhim.
 
 ## Misol: pipeline modeli va filtrlar
 
@@ -488,7 +488,7 @@ sort'siz uniq -c (qo'shni bo'lmagan takrorlar birlashmaydi):
       1 192.0.2.55
 ```
 
-Birinchi natija real `cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head -3` bilan bir xil: `4 203.0.113.7`, so'ng teng 3 sonlilarda `198.51.100.23` `192.0.2.55` dan oldin (teskari tartib). Ikkinchi natija: `500` ikki marta, `502` bir marta. Uchinchisi `sort`siz `uniq -c` ning xatosi: `203.0.113.7` uchta alohida bo'lak bo'lib qoldi, har birining soni 1 (real `uniq -c` ham xuddi shu `1 203.0.113.7`, `1 198.51.100.23`, `1 203.0.113.7`, `1 192.0.2.55` deb boshlanadi).
+Birinchi natija real `cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head -3` bilan bir xil: `4 203.0.113.7`, so'ng teng 3 sonlilarda `198.51.100.23` `192.0.2.55` dan oldin (teskari tartib). Ikkinchi natija: `500` ikki marta, `502` bir marta. Uchinchisi `sort`siz `uniq -c` ning xatosi: `203.0.113.7` to'rtta alohida bo'lak bo'lib qoldi (bu yerda faqat birinchi to'rt qator ko'rsatilgan), har birining soni 1 (real `uniq -c` ham xuddi shu `1 203.0.113.7`, `1 198.51.100.23`, `1 203.0.113.7`, `1 192.0.2.55` deb boshlanadi).
 
 ### Mashq: pipeline yig'uvchi
 

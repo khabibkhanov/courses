@@ -159,7 +159,7 @@ Eng muhimi ikki tur: **minor fault** diskka murojaat qilmasdan hal qilinadi (fra
 
 ### Narx: o'lchov
 
-Bitta C dasturida uch xil fault o'lchandi. Anonymous 64 MiB ga yozish 16387 ta minor fault berdi va 0.0203 s oldi, ya'ni fault boshiga 1.2 mikrosoniya atrofida. Sovuq faylni (page cache'dan `posix_fadvise(DONTNEED)` bilan chiqarilgan) `MADV_RANDOM` bilan tasodifiy o'qishda 1867 major fault bo'ldi va har biri 39 mikrosoniya oldi: bu VM'ning virtual diski uchun, jismoniy disklarda ancha sekinroq bo'lishi mumkin (SSD'da o'nlab, HDD'da millisekundlar).
+Bitta C dasturida uch xil fault o'lchandi. Anonymous 64 MiB ga yozish 16387 ta minor fault berdi va 0.0203 s oldi, ya'ni fault boshiga 1.2 mikrosoniya atrofida. Sovuq faylni (page cache'dan `posix_fadvise(DONTNEED)` bilan chiqarilgan) `MADV_RANDOM` bilan tasodifiy o'qishda 1867 major fault bo'ldi va 2000 murojaatning har biri o'rtacha 39 mikrosoniya oldi (0.0779 s / 2000): bu VM'ning virtual diski uchun, jismoniy disklarda ancha sekinroq bo'lishi mumkin (SSD'da o'nlab, HDD'da millisekundlar).
 
 ```text
 anon yozish 64 MiB           minflt= 16387 majflt=    0  0.0203 s
@@ -174,7 +174,7 @@ Qatorlarni izohlash:
 
 - **Anonymous yozish**: har sahifa uchun bitta minor fault (16384 ta sahifa + dasturning o'zi).
 - **Anonymous o'qish**: 16394 minor fault, lekin RSS o'smadi (tekshirilganda `RssAnon` yozilgan 64 MiB ga mos 65656 kB edi, o'qilgan ikkinchi hudud uni ko'paytirmadi). Kernel hech qachon yozilmagan anonymous sahifani o'qishda umumiy nollangan "zero page" ga xaritalaydi: frame ajratmaydi. Yozish urinishida ikkinchi fault bo'ladi va haqiqiy frame beriladi.
-- **Fayl sovuq va issiq (ketma-ket o'qish)**: 16384 sahifa bo'lsa-da atigi 518 minor va 1 major fault. Sababi ikki optimallashtirish: **readahead** (kernel faylni oldindan va katta bloklarda o'qiydi, shuning uchun keyingi sahifalar allaqachon page cache'da) va **fault-around** (bitta fault cache'da turgan qo'shni sahifalarni ham xaritalaydi: o'rtacha 31-32 sahifaga bitta fault). Cache issiq bo'lganda vaqt 0.0231 dan 0.0007 s ga tushdi.
+- **Fayl sovuq va issiq (ketma-ket o'qish)**: 16384 sahifa bo'lsa-da atigi 518 minor va 1 major fault. Sababi ikki optimallashtirish: **readahead** (kernel faylni oldindan va katta bloklarda o'qiydi, shuning uchun keyingi sahifalar allaqachon page cache'da) va **fault-around** (bitta fault cache'da turgan qo'shni sahifalarni ham xaritalaydi; odatiy `fault_around_bytes` 64 KiB, ya'ni 16 sahifagacha. Bu mashinada alohida sinovda 64 MiB ni ketma-ket o'qish 1024 minor fault berdi, ya'ni 16 sahifaga bitta; yuqoridagi 518 ning aniq sababi qayta tekshirilmagan). Cache issiq bo'lganda vaqt 0.0231 dan 0.0007 s ga tushdi.
 - **Tasodifiy o'qish `MADV_RANDOM` bilan**: readahead va fault-around o'chiq, har sahifa o'z major fault'ini beradi (2000 ta tasodifiy tanlovda takrorlar bo'lgani uchun 1867 ta noyob sahifa). Qayta tegishda fault yo'q: PTE o'rnatilgan.
 
 Nega bu muhim: cold start paytida major fault'lar sonini kamaytirish mumkin (fayllarni oldindan `cat > /dev/null` yoki `vmtouch` bilan cache'ga o'qish, 45-dars), tasodifiy mmap o'qishlar esa har safar disk kechikishini to'laydi.

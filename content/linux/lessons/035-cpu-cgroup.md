@@ -184,7 +184,7 @@ hugetlb
 1:cpu:/
 ```
 
-Ildiz cgroup'da `cpu.cfs_quota_us = -1` (cheklov yo'q), `cpu.cfs_period_us = 100000` (100 ms) va `cpu.shares = 1024`. `sched_cfs_bandwidth_slice_us` = 5000 (5 ms) pastda tushuntiriladi. `cpu.cfs_burst_us` v1 da ham bor (burst, pastda). Muhim: v2 daraxtining `cgroup.controllers` faylida faqat `hugetlb` bor, ya'ni bu mashinada v2 `cpu` kontrolleri yoqilmagan va `cpu.max` yozib bo'lmaydi (sababi aniqlanmadi). Shuning uchun real o'lchovlar v1 fayllari bilan qilindi. Ular bir xil quota va period tushunchalarini beradi: `cpu.max` = `$MAX $PERIOD` (standart `max 100000`) v1 dagi `cpu.cfs_quota_us` va `cpu.cfs_period_us` ning juftligi (`k-cgroup-v2`).
+Ildiz cgroup'da `cpu.cfs_quota_us = -1` (cheklov yo'q), `cpu.cfs_period_us = 100000` (100 ms) va `cpu.shares = 1024`. `sched_cfs_bandwidth_slice_us` = 5000 (5 ms) pastda tushuntiriladi. `cpu.cfs_burst_us` v1 da ham bor (burst, pastda). Muhim: v2 daraxtining `cgroup.controllers` faylida faqat `hugetlb` bor, ya'ni bu mashinada v2 `cpu` kontrolleri yoqilmagan va `cpu.max` yozib bo'lmaydi. Sabab kernel hujjatida (cgroup-v2): v1 iyerarxiyasiga bog'langan kontroller v2 ildizida ko'rinmaydi, bu yerda `cpu` v1 ga bog'langan. Shuning uchun real o'lchovlar v1 fayllari bilan qilindi. Ular bir xil quota va period tushunchalarini beradi: `cpu.max` = `$MAX $PERIOD` (standart `max 100000`) v1 dagi `cpu.cfs_quota_us` va `cpu.cfs_period_us` ning juftligi (`k-cgroup-v2`).
 
 ### Quota qanday ishlaydi
 

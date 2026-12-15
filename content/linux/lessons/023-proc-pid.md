@@ -145,7 +145,7 @@ Ikkala savolning javobi bitta joyda: `/proc/<pid>/`. U yerda har jarayon uchun p
 
 ### /proc - o'qilganda yasaladigan fayllar
 
-`/proc` - procfs, kernel'ning virtual fayl tizimi (64-dars). U diskda saqlanmaydi: har bir "fayl" kernel xotirasidagi strukturalardan (17-darsdagi `task_struct` va unga bog'liq obyektlar) o'qish paytida matnga formatlanadi. Shu sabab `stat` fayl hajmini 0 deb ko'rsatadi, `cat` esa to'liq matn chiqaradi (pastda real tajribada ko'ramiz). Faylni o'qish "hozirgi lahza surati": ikki alohida fayl ketma-ket o'qilsa, ular bir vaqtdagi holatni ko'rsatishi shart emas.
+`/proc` - procfs, kernel'ning virtual fayl tizimi (71-dars). U diskda saqlanmaydi: har bir "fayl" kernel xotirasidagi strukturalardan (17-darsdagi `task_struct` va unga bog'liq obyektlar) o'qish paytida matnga formatlanadi. Shu sabab `stat` fayl hajmini 0 deb ko'rsatadi, `cat` esa to'liq matn chiqaradi (pastda real tajribada ko'ramiz). Faylni o'qish "hozirgi lahza surati": ikki alohida fayl ketma-ket o'qilsa, ular bir vaqtdagi holatni ko'rsatishi shart emas.
 
 Har jarayonning papkasi PID bilan nomlanadi: `/proc/4360/`. `/proc/self` esa o'qiyotgan jarayonning o'zining papkasiga ishora qiluvchi simvolik havola (`/proc/thread-self` thread uchun). 21-darsda `/proc/<PID>/task/<TID>/` thread papkalarini ko'rdik; ularning ichida ko'p fayl asosiy papka bilan bir xil nomli.
 
@@ -446,7 +446,7 @@ check("jami hajm hamma toifalar yig'indisiga teng", () => {
 
 `/proc` jarayon ma'lumotining eng to'g'ri manbai, lekin har masalaga mos emas. Birinchidan, uning formati kernel versiyasi bilan o'zgaradi: `status` ga yangi maydonlar qo'shiladi, `stat` ning maydonlar soni oshadi. Skriptda "N-ustun" raqamiga tayanmang, maydon nomi bo'yicha o'qing yoki tayyor vositadan (`ps -o`, `pidstat`) foydalaning.
 
-Ikkinchidan, `/proc` o'qish arzon emas va poyga bor. `smaps` har hudud uchun sahifalarni sanab chiqadi, shuning uchun katta jarayonda uni o'qish sezilarli vaqt oladi (o'zingizda `time cat /proc/<pid>/smaps > /dev/null` bilan o'lchab ko'ring). Jarayon ro'yxatini o'qish davomida jarayonlar tug'iladi va o'ladi: `ls /proc/*/fd | ...` kabi zanjir yarim yo'lda `No such file or directory` berishi normal. Sekundiga yuzlab marta sinab turuvchi monitoring uchun cgroup va eBPF'dan (95, 110-darslar) foydalaning.
+Ikkinchidan, `/proc` o'qish arzon emas va poyga bor. `smaps` har hudud uchun sahifalarni sanab chiqadi, shuning uchun katta jarayonda uni o'qish sezilarli vaqt oladi (o'zingizda `time cat /proc/<pid>/smaps > /dev/null` bilan o'lchab ko'ring). Jarayon ro'yxatini o'qish davomida jarayonlar tug'iladi va o'ladi: `ls /proc/*/fd | ...` kabi zanjir yarim yo'lda `No such file or directory` berishi normal. Sekundiga yuzlab marta sinab turuvchi monitoring uchun cgroup va eBPF'dan (95, 109-darslar) foydalaning.
 
 Uchinchidan, `/proc/<pid>/environ` va `cmdline` ga ishonchli manba sifatida qarash xavfli: `environ` dastlabki holat, `cmdline` jarayon o'zgartirgan bo'lishi mumkin. Va nihoyat, konteyner ichida `/proc` konteyner PID namespace'ini ko'rsatadi (92-93-darslar): host jarayonlarini ko'rish uchun host'dan o'qing, konteynerning `/proc` i orqali emas.
 

@@ -430,7 +430,7 @@ Hamma narsani lock bilan o'rash yechim emas. Lock'ni ortiqcha qo'ysangiz, parall
 Uchta keng tarqalgan noto'g'ri qaror:
 
 - **`volatile` bilan tuzatish.** C va C++'da `volatile` kompilyatorga o'zgaruvchini har safar RAM'dan o'qishni aytadi, lekin atomiklikni ham, tartibni ham bermaydi. `volatile long counter; counter++` hamon load, add, store. Java'dagi `volatile` boshqa ma'noga ega, ularni aralashtirmang.
-- **"Faqat bir yadroda ishlatamiz."** Bitta yadroli konteyner limiti (`cpu.max`) oqimlarni bir vaqtda ishlatmaydi, lekin ularni istalgan buyruqda almashtirishi mumkin. Race kamayadi, yo'qolmaydi.
+- **"Faqat bir yadroda ishlatamiz."** `cpu.max` kvotasi oqimlarni parallel ishlashdan to'xtatmaydi (u faqat jami CPU vaqtini cheklaydi, oqimlar bir necha yadroda bir vaqtda ishlashi mumkin). Faqat `taskset` yoki cpuset oqimlarni bitta yadroga bog'laydi, bunda ham scheduler ularni istalgan buyruqda almashtirishi mumkin. Race kamayadi, yo'qolmaydi.
 - **Sleep qo'shib tuzatish.** `sleep(1)` race oynasini surib qo'yadi. Yuklama oshganda oyna yana ochiladi.
 
 Eng yaxshi yechim ko'pincha sinxronizatsiyasiz: o'zgarmas ma'lumot, har oqimga alohida holat (har worker o'z hisoblagichi, metrika agent'i yig'adi), yoki serverda tranzaktsiya (PostgreSQL'da `UPDATE ... SET x = x + 1` qatorni qulflaydi). Umumiy o'zgaruvchan holat qanchalik kam bo'lsa, shuncha kam race.

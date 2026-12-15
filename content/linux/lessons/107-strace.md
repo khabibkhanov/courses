@@ -2,7 +2,7 @@
 n: 107
 slug: strace
 title: "strace bilan syscall darajasida debugging"
-summary: "Ilova logi jim, lekin servis noto'g'ri ishlayapti: strace jarayonning kernel bilan barcha muloqotini ko'rsatadi. Dars strace qanday ishlashini (ptrace, har syscall'da ikki to'xtash), satr formatini (argumentlar, qaytish qiymati, errno, vaqt), asosiy flag'larni (-f, -p, -e trace, -e status=failed, -T, -c, -y) va uning narxini ko'rsatadi: haqiqiy o'lchovda dd 0.037 s o'rniga 10.3 s, --seccomp-bpf bilan esa 0.045 s. Node.js servisi try/catch bilan yashirgan ENOENT va ishlayotgan servisga ulanish real ushlanadi. Laboratoriyada strace uslubidagi log kernel modelidan olinadi va haqiqiy strace -T matni parse qilinib, strace -c kabi jadval yig'iladi."
+summary: "Ilova logi jim, lekin servis noto'g'ri ishlayapti: strace jarayonning kernel bilan barcha muloqotini ko'rsatadi. Dars strace qanday ishlashini (ptrace, har syscall'da ikki to'xtash), satr formatini (argumentlar, qaytish qiymati, errno, vaqt), asosiy flag'larni (-f, -p, -e trace, -e status=failed, -T, -c, -y) va uning narxini ko'rsatadi: haqiqiy o'lchovda dd 0.034 s o'rniga 10.3 s, --seccomp-bpf bilan esa 0.040 s. Node.js servisi try/catch bilan yashirgan ENOENT va ishlayotgan servisga ulanish real ushlanadi. Laboratoriyada strace uslubidagi log kernel modelidan olinadi va haqiqiy strace -T matni parse qilinib, strace -c kabi jadval yig'iladi."
 duration: 55
 sources:
   - id: strace-man
@@ -32,10 +32,10 @@ quiz:
     options:
       - "Servis lock'lar bilan to'silgan, muammo `futex`da"
       - "`futex` ni almashtirish kerak"
-      - "`-c` jadvalidagi vaqt syscall ichida o'tgan vaqt: bo'sh turgan worker thread'lar `futex`da kutib turibdi va jadvalni egallagan. CPU vaqti user space'da (`pidstat` %usr), shuning uchun tor bo'g'in syscall emas"
+      - "`-c` jadvalidagi vaqt syscall'larda o'tgan vaqt: worker thread'lar sinxronizatsiyasi (`futex`) jadvalni egallagan, bu ish emas. CPU vaqti user space'da (`pidstat` %usr), shuning uchun tor bo'g'in syscall emas"
       - "Syscall'lar soni kam, shuning uchun hammasi yaxshi"
     answer: 2
-    explain: "`-c` syscall ichida o'tkazilgan vaqtni yig'adi. Bloklangan thread'lar (libuv threadpool) `futex_wait` da uzoq kutib, summani egallaydi, lekin ular CPU yemaydi. Jarayon 98% CPU yeb turgan bo'lsa, bu vaqt user space kodida o'tmoqda va profiling (108-dars) kerak. Birinchi variant bloklangan thread'ni to'siq deb adashadi, ikkinchisida `futex` almashtiriladigan narsa emas, to'rtinchisi syscall sonini tahlil qilmaydi."
+    explain: "`-c` default'da syscall'larda sarflangan tizim vaqtini yig'adi (`-w` bilan devor soati davomiyligini). Ko'p thread'li (`-f`) kuzatuvda `futex` (libuv threadpool thread'larining kutish va uyg'otish sinxronizatsiyasi) jadvalni egallaydi, lekin bu ilovaning ishi emas. Jarayon 98% CPU yeb turgan bo'lsa, bu vaqt user space kodida o'tmoqda va profiling (108-dars) kerak. Birinchi variant bloklangan thread'ni to'siq deb adashadi, ikkinchisida `futex` almashtiriladigan narsa emas, to'rtinchisi syscall sonini tahlil qilmaydi."
   - q: "Kubernetes pod'ida `strace -p 1` `Operation not permitted` beradi, jarayon esa o'sha konteynerniki va siz root'siz. Eng ehtimolli sabab?"
     options:
       - "strace faqat host'da ishlaydi, konteynerda umuman ishlamaydi"
@@ -51,7 +51,7 @@ quiz:
       - "Server 3 soniya javob yubordi"
       - "Bu CPU vaqti, ilovaning hisoblashi"
     answer: 0
-    explain: "`-T` har syscall'ning bajarilish vaqtini soniyada ko'rsatadi. Bloklanuvchi `connect` ichidagi 3.0 s ulanish o'rnatilishiga ketgan (3-way handshake'da qayta yuborish, 40-dars networking kursida). Bu CPU vaqti emas (syscall ichida jarayon uxlab turadi) va server javobi ham emas, chunki `read` alohida syscall."
+    explain: "`-T` har syscall'ning bajarilish vaqtini soniyada ko'rsatadi. Bloklanuvchi `connect` ichidagi 3.0 s ulanish o'rnatilishiga ketgan (3-way handshake'da SYN qayta yuborilishi). Bu CPU vaqti emas (syscall ichida jarayon uxlab turadi) va server javobi ham emas, chunki `read` alohida syscall."
   - q: "`read(3, \"\", 1024) = 0` satrini qanday o'qiysiz?"
     options:
       - "Xato: 0 bayt o'qildi, fayl bo'sh bo'lmasligi kerak edi"
@@ -243,7 +243,7 @@ Boshqa jarayonga ulanish `ptrace` huquqini talab qiladi. Root bo'lmagan foydalan
 
 ### Thread'lar va `-c` jadvali
 
-Node.js bitta event loop thread'i bilan birga libuv threadpool (default 4 ta) va V8 yordamchi thread'lariga ega: `strace -p PID` faqat asosiy thread'ni, `strace -f -p PID` hammasini kuzatadi. `-c` jadvali syscall ichida o'tgan vaqtni yig'adi, shuning uchun bloklangan thread'lar jadvalni egallab oladi. Real 5 soniyalik o'lchov:
+Node.js bitta event loop thread'i bilan birga libuv threadpool (default 4 ta) va V8 yordamchi thread'lariga ega: `strace -p PID` faqat asosiy thread'ni, `strace -f -p PID` hammasini kuzatadi. `-c` jadvali default'da syscall'larda sarflangan tizim vaqtini yig'adi (`-w` devor soati davomiyligini), ko'p thread'li kuzatuvda esa `futex` odatda jadvalni egallab oladi. Real 5 soniyalik o'lchov:
 
 ```text
 % time     seconds  usecs/call     calls    errors syscall
@@ -255,7 +255,7 @@ Node.js bitta event loop thread'i bilan birga libuv threadpool (default 4 ta) va
   0.04    0.000068           0        96           epoll_pwait
 ```
 
-Node jarayoni shu paytda 98% CPU'da edi (`pidstat`), `futex` esa 99% "vaqt"ni egallagan: bu yig'ilgan kutish bo'lib, bo'sh worker thread'lar `futex_wait` da turibdi (53-darsda futex). Haqiqiy ish `read` va `writev` bilan 695-698 ta so'rovga javob, ularning narxi mikrosoniyalarda. CPU esa user space'da sarflanmoqda: syscall tahlili "tor bo'g'in syscall emas" degan xulosani berdi, keyingi qadam profiling (108-dars). `-c` bilan birga `-w` bersangiz, jadval syscall'ning tizim vaqti o'rniga devor soati davomiyligini yig'adi, lekin ma'no o'zgarmaydi: strace CPU sarfini emas, syscall chegarasini ko'rsatadi.
+Node jarayoni shu paytda 98% CPU'da edi (`pidstat`), `futex` esa 99% "vaqt"ni egallagan: bu thread'lar sinxronizatsiyasi (`futex_wait` va `futex_wake`, 53-darsda futex), foydali ish emas. Haqiqiy ish `read` va `writev` bilan 695-698 ta so'rovga javob, ularning narxi mikrosoniyalarda. CPU esa user space'da sarflanmoqda: syscall tahlili "tor bo'g'in syscall emas" degan xulosani berdi, keyingi qadam profiling (108-dars). `-c` bilan birga `-w` bersangiz, jadval syscall'ning tizim vaqti o'rniga devor soati davomiyligini yig'adi (bloklangan thread'lar kutgan vaqt ham qo'shiladi, `futex` ulushi yanada oshadi), ma'no esa o'zgarmaydi: strace CPU sarfini emas, syscall chegarasini ko'rsatadi.
 
 ### Satr uzunligi, `unfinished` va signal'lar
 
@@ -458,5 +458,5 @@ Starter xatolar va vaqtni hisoblamaydi va tartiblamaydi. Xato belgisi uchun `) =
 - `-e trace=` yolg'iz narxni kamaytirmaydi (5.98 s); `--seccomp-bpf` bilan faqat tanlangan syscall'larda to'xtaydi (0.040 s).
 - Satrni o'qish: `nom(args) = qaytish`, xato `= -1 ERRNO`, `read = 0` EOF, `<...>` syscall ichida o'tgan vaqt. `ENOENT` va `EAGAIN` har doim ham xato emas.
 - `-f -p PID -e status=failed -e trace=%file,%network` ilova yutgan xatolarni ko'rsatadi; `-T` va `-tt` sekin syscall'larni topadi.
-- `-c` jadvalini ehtiyotkorlik bilan o'qing: bloklangan thread'lar `futex` vaqtini oshiradi, CPU-bound dasturda esa syscall'lar tor bo'g'in emas. Bunday holda keyingi vosita profiling.
+- `-c` jadvalini ehtiyotkorlik bilan o'qing: ko'p thread'li kuzatuvda `futex` sinxronizatsiyasi jadvalni egallaydi, CPU-bound dasturda esa syscall'lar tor bo'g'in emas. Bunday holda keyingi vosita profiling.
 - Boshqa jarayonga ulanish `ptrace` huquqini talab qiladi: konteynerda `CAP_SYS_PTRACE` va seccomp profili, host'da Yama `ptrace_scope` ni tekshiring.

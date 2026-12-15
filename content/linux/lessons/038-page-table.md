@@ -30,7 +30,7 @@ quiz:
       - "TLB tegi sifatida saqlanadi va jadvalda ishlatilmaydi"
     answer: 2
     explain: "4 KiB sahifa ichidagi 4096 ta bayt o'rnini 12 bit belgilaydi. Qolgan 36 bit to'rtta 9-bitli indeksga bo'linadi (PGD, PUD, PMD, PTE). Offset frame boshiga qo'shilib fizik manzilni beradi."
-  - q: "Bo'sh jarayon 1 GiB mmap qildi va tegmadi: `VmPTE` 48 kB. Keyin 512 ta sahifaga ketma-ket tegdi: 56 kB (+8 kB). Yana 512 ta sahifaga har 2 MiB da bittadan tegdi: 2100 kB (+2044 kB). Nega ikkinchi holatda jadval 250 barobar ko'p o'sdi?"
+  - q: "Bo'sh jarayon 1 GiB mmap qildi va tegmadi: `VmPTE` 48 kB. Keyin 512 ta sahifaga ketma-ket tegdi: 56 kB (+8 kB). Yana 512 ta sahifaga har 2 MiB da bittadan tegdi: 2100 kB (+2044 kB). Nega ikkinchi holatda jadval 255 barobar ko'p o'sdi?"
     options:
       - "Ikkinchi holatda page fault'lar sekinroq, shuning uchun kernel ko'proq jadval ajratadi"
       - "Har 2 MiB lik hudud o'zining PTE jadvaliga (4 KiB) muhtoj; ketma-ket 512 sahifa bitta (yoki ikkita) jadvalga sig'adi, tarqoq 512 sahifa 512 ta jadval talab qiladi"
@@ -210,7 +210,7 @@ boshida (1 GiB mmap, tegilmagan)   VmSize= 1051284 kB  VmRSS=  1748 kB  VmPTE=  
 yana 512 sahifa, har 2 MiB da bitta VmSize= 1051284 kB  VmRSS=  5908 kB  VmPTE= 2100 kB
 ```
 
-Birinchi 1 GiB tegilmagan mmap `VmPTE` ni o'zgartirmadi (48 kB: dasturning o'z jadvallari). 512 ta ketma-ket sahifa (2 MiB) faqat 8 kB (ikkita jadval sahifasi) qo'shdi, chunki ular bir yoki ikki PTE jadvaliga sig'adi. Boshlang'ich manzil 2 MiB chegarasiga to'g'ri kelmagani uchun ikkita jadval kerak bo'ldi. Keyingi 512 ta sahifaga har 2 MiB da bittadan tegilganda RSS yana bir xil 2 MiB (512 x 4 kB) ga o'sdi, lekin `VmPTE` 2044 kB ga o'sdi: har tegilgan sahifa o'zining 4 kB lik PTE jadvalini ochdi. Jami 512 jadval x 4 kB = 2048 kB ga yaqin. Xotira bir xil, jadval 250 baravar farq qildi.
+Birinchi 1 GiB tegilmagan mmap `VmPTE` ni o'zgartirmadi (48 kB: dasturning o'z jadvallari). 512 ta ketma-ket sahifa (2 MiB) faqat 8 kB (ikkita jadval sahifasi) qo'shdi, chunki ular bir yoki ikki PTE jadvaliga sig'adi. Boshlang'ich manzil 2 MiB chegarasiga to'g'ri kelmagani uchun ikkita jadval kerak bo'ldi. Keyingi 512 ta sahifaga har 2 MiB da bittadan tegilganda RSS yana bir xil 2 MiB (512 x 4 kB) ga o'sdi, lekin `VmPTE` 2044 kB ga o'sdi: har tegilgan sahifa o'zining 4 kB lik PTE jadvalini ochdi. Jami 512 jadval x 4 kB = 2048 kB ga yaqin. Xotira bir xil, jadval 255 baravar farq qildi.
 
 ## Misol: walk va jadval xotirasi
 

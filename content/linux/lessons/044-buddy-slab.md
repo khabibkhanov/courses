@@ -171,7 +171,7 @@ Order'ning ma'nosi narx bilan bog'liq. Order 0-3 "arzon" hisoblanadi (`PAGE_ALLO
 
 ### Tashqi fragmentatsiya, migrate type va compaction
 
-Buddy ichki fragmentatsiyani boshqarmaydi (blok o'lchami so'ralganidan katta bo'lishi mumkin), asosiy muammo **tashqi fragmentatsiya**: bo'sh sahifalar ko'p, lekin hammasi yakka. Ketma-ket order-0 ajratishlar va tasodifiy bo'shatishlar xotirani shunday "teshik-teshik" qiladi. Kernel buni sekinlashtirish uchun sahifalarni **migrate type** bo'yicha guruhlaydi: ko'chirib bo'ladigan (`Movable`, masalan user anon sahifalar), qaytarib olinadigan (`Reclaimable`, page cache va slab'ning bir qismi) va ko'chmaydigan (`Unmovable`, kernel ma'lumotlari). Shunda ko'chmaydigan sahifa harakatchan hudud ichiga kirib uni buzmaydi. `/proc/pagetypeinfo` shu bo'linishni ko'rsatadi. Fragmentatsiya paydo bo'lsa **compaction** harakatchan sahifalarni bir tomonga ko'chirib, bo'sh joyni bitta blokka yig'adi (`kcompactd` fon jarayoni yoki direct compaction). Statistikasi `/proc/vmstat` da: `compact_stall`, `compact_success`, `compact_fail`.
+Buddy ichki fragmentatsiyani boshqarmaydi (blok o'lchami so'ralganidan katta bo'lishi mumkin), asosiy muammo **tashqi fragmentatsiya**: bo'sh sahifalar ko'p, lekin hammasi yakka. Ketma-ket order-0 ajratishlar va tasodifiy bo'shatishlar xotirani shunday "teshik-teshik" qiladi. Kernel buni sekinlashtirish uchun sahifalarni **migrate type** bo'yicha guruhlaydi: ko'chirib bo'ladigan (`Movable`, masalan user anon sahifalar va page cache), qaytarib olinadigan (`Reclaimable`, slab'ning qaytariladigan qismi: dentry, inode cache) va ko'chmaydigan (`Unmovable`, kernel ma'lumotlari). Shunda ko'chmaydigan sahifa harakatchan hudud ichiga kirib uni buzmaydi. `/proc/pagetypeinfo` shu bo'linishni ko'rsatadi. Fragmentatsiya paydo bo'lsa **compaction** harakatchan sahifalarni bir tomonga ko'chirib, bo'sh joyni bitta blokka yig'adi (`kcompactd` fon jarayoni yoki direct compaction). Statistikasi `/proc/vmstat` da: `compact_stall`, `compact_success`, `compact_fail`.
 
 ### GFP bayroqlari
 
@@ -342,7 +342,7 @@ slabtop -o -s c | head -14
   4669   4617  98%    0.68K    203       23      3248K proc_inode_cache       
 ```
 
-Slab'ning 99% i `ext4_inode_cache` va `dentry`: bu 16 GB RAMli mashinada 190 MB va 43 MB. `OBJ/SLAB` ustuni `objperslab`, `OBJ SIZE` obyekt o'lchami. Ustun nomlari `slabinfo(5)` dagi maydonlarga mos.
+Slab hajmining (jami 291 MB) asosiy qismi `ext4_inode_cache` va `dentry` da: bu 16 GB RAMli mashinada 191 MB va 43 MB. `USE` ustunidagi 99% esa shu cache'dagi obyektlarning qanchasi band ekanini bildiradi. `OBJ/SLAB` ustuni `objperslab`, `OBJ SIZE` obyekt o'lchami. Ustun nomlari `slabinfo(5)` dagi maydonlarga mos.
 
 `/proc/buddyinfo` esa bu muhitda:
 

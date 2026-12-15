@@ -54,10 +54,10 @@ quiz:
     options:
       - "Oddiy jarayon uchun time slice yo'q, ya'ni u hech qachon siqib chiqarilmaydi"
       - "Oddiy jarayonlarning slice'i 0.1 s dan katta"
-      - "SCHED_RR uchun slice sozlanadigan sobit son (default 100 ms), SCHED_OTHER uchun esa u bu interfeysda ko'rsatilmaydi: slice dinamik va boshqa raqobatchilarga bog'liq"
+      - "SCHED_RR uchun slice sozlanadigan sobit son (default 100 ms); SCHED_OTHER uchun interfeys slice'ni butun jiffy'larga kesib qaytaradi, bu yerda slice (2.1 ms) tick'dan (4 ms) qisqa, shuning uchun 0.0"
       - "Bu bug"
     answer: 2
-    explain: "sched(7) bo'yicha sched_rr_get_interval(2) SCHED_RR bo'lagini qaytaradi. Real o'lchovda (darsda) SCHED_OTHER jarayonlar bir-birini 4 ms atrofida almashtirdi, ya'ni ularning bo'lagi bor, lekin u bu interfeys orqali sobit son sifatida ochilmaydi. 0.0 'siqib chiqarilmaydi' degani emas."
+    explain: "sched(7) bo'yicha sched_rr_get_interval(2) SCHED_RR bo'lagini qaytaradi. Kernel manbasida SCHED_OTHER uchun `se->slice` jiffy'ga o'tkaziladi (butun songa kesiladi): bu mashinada slice 2.1 ms, tick esa 4 ms (`CONFIG_HZ=250`), shuning uchun natija 0.0. Real o'lchovda (darsda) SCHED_OTHER jarayonlar bir-birini 4 ms atrofida almashtirdi, ya'ni ularning bo'lagi bor. 0.0 'siqib chiqarilmaydi' degani emas."
 task:
   title: "Round Robin'ni o'zingiz yozing"
   prompt: |

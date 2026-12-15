@@ -53,7 +53,7 @@ quiz:
       - "250 atrofida, standart slice bilan deyarli bir xil: slice tugashi tick (HZ=250, 4 ms) da aniqlanadi"
       - "Aynan 2 ta"
     answer: 2
-    explain: "Standart slice (2.1 ms) bilan 250 va 251, slice 0.1 ms bilan 254 va 252 ta almashish: sekundiga 125 ta, ya'ni har ~4 ms da. Kernel hujjati ham base_slice tick'dan kichik bo'lsa ta'siri kam deb yozadi. Qisqa slice asosan uyg'onishdagi preemption qarorlariga ta'sir qiladi, ishlayotgan task'ni tick'dan tez almashtirmaydi."
+    explain: "Standart slice (2.1 ms) bilan 250 va 251, slice 0.1 ms bilan 254 va 252 ta almashish: har jarayonda sekundiga 125 ta, ikkalasida birgalikda sekundiga 250, ya'ni har ~4 ms da. Kernel hujjati ham base_slice tick'dan kichik bo'lsa ta'siri kam deb yozadi. Qisqa slice asosan uyg'onishdagi preemption qarorlariga ta'sir qiladi, ishlayotgan task'ni tick'dan tez almashtirmaydi."
   - q: "RUN_TO_PARITY nima uchun kerak?"
     options:
       - "Ishlayotgan task 0-lag nuqtasiga yetguncha yoki slice'ini tugatguncha uyg'ongan task uni siqib chiqarmasin: ortiqcha context switch kamayadi"
@@ -235,7 +235,7 @@ sched_runtime = 0 -> se.slice = 2100000
 
 ### Slice, run-to-parity va latency narxi
 
-`web` task 1 ms hisoblaydi, keyin 6 dan 9.2 ms gacha notekis kutadi (I/O). Ikkita hog har biri 1200 ms CPU talab qiladi. Modelda har almashishga 0.05 ms narx qo'yilgan. Jadval `baseSlice` va `runToParity` o'zgarganda `web` ning uyg'onishdan CPU'ga chiqishgacha kutishi, jami almashishlar soni va `hog1` ning tugash vaqtini beradi:
+`web` task 1 ms hisoblaydi, keyin 6 dan 10 ms gacha notekis kutadi (I/O). Ikkita hog har biri 1200 ms CPU talab qiladi. Modelda har almashishga 0.05 ms narx qo'yilgan. Jadval `baseSlice` va `runToParity` o'zgarganda `web` ning uyg'onishdan CPU'ga chiqishgacha kutishi, jami almashishlar soni va `hog1` ning tugash vaqtini beradi:
 
 ```os run
 // web: 1 ms CPU, so'ng 6-9 ms I/O (notekis davr); ikkita hog 1200 ms CPU talab qiladi.
@@ -433,7 +433,7 @@ Yechimdan keyin jadvalda uchala task ham CPU'ning uchdan birini oladi (100 ms at
 ## Qachon qo'llamaslik kerak
 
 - **Slice hard real-time kafolat emas.** Qisqa slice faqat deadline tartibida oldinga chiqaradi. Aniq muddat kerak bo'lsa SCHED_FIFO/RR yoki SCHED_DEADLINE ishlating (29-dars).
-- **Hamma jarayonga qisqa slice bermang.** Laboratoriyada 0.3 ms slice almashishlarni o'n baravar ko'paytirdi va hog 14% sekinlashdi. Slice'ni faqat latency-sezgir task uchun so'rang.
+- **Hamma jarayonga qisqa slice bermang.** Laboratoriyada 0.3 ms slice almashishlarni o'n baravar ko'paytirdi va hog 15% sekinlashdi. Slice'ni faqat latency-sezgir task uchun so'rang.
 - **Slice ulushni o'zgartirmaydi.** CPU ulushini nice yoki `cpu.weight` belgilaydi (35-dars). `sched_setattr` bilan slice qisqartirib "ko'proq CPU" olib bo'lmaydi.
 - **Tick'dan qisqa slice'dan almashishni kutmang.** Bu kernelda HZ=250 va o'lchovda ikki hog ham slice 0.1 ms bo'lganda ham ~4 ms da almashdi. Qisqa slice faqat uyg'onish preemption'ida ishlaydi.
 - **Eski ko'rsatmalarni qidirmang.** `sched_latency_ns` va `sched_min_granularity_ns` EEVDF'dan keyingi kernel'larda yo'q, `/proc/sys/kernel/` da faqat `sched_rr_timeslice_ms`, RT va deadline sysctl'lari, `sched_autogroup_enabled` va `sched_cfs_bandwidth_slice_us` ko'rinadi. Slice'ni SCHED_OTHER uchun `sched_setattr` bilan qabul qilish bu dars yozilgan 6.18 da tekshirildi, eski kernel'larda ishlashiga kafolat yo'q.

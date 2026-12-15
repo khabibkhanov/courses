@@ -37,18 +37,18 @@ quiz:
   - q: "Stekda birinchi modul `required` va muvaffaqiyatsiz, ikkinchisi `sufficient` va muvaffaqiyatli. Natija?"
     options:
       - "Muvaffaqiyat: sufficient muvaffaqiyat darhol qabul qiladi"
-      - "Rad etish: oldingi required xatosi saqlanadi va sufficient muvaffaqiyati uni bekor qila olmaydi"
       - "Stek noaniq natija beradi"
       - "Bu stek xatolik bilan to'xtaydi (config error)"
-    answer: 1
+      - "Rad etish: oldingi required xatosi saqlanadi va sufficient muvaffaqiyati uni bekor qila olmaydi"
+    answer: 3
     explain: "`required` muvaffaqiyatsiz bo'lsa stek oxirigacha davom etadi, lekin natija rad bo'ladi. `sufficient` esa faqat oldin hech bir required muvaffaqiyatsiz bo'lmaganda stekni muvaffaqiyat bilan tugatadi. Shuning uchun parol tekshiruvi `sufficient` ga qo'yilsa, undan oldingi `required` cheklovlar (masalan hisob bloklangan) chetlab o'tilmaydi."
   - q: "Oddiy foydalanuvchi `sudo -n whoami` qilganda `sudo: a password is required` chiqdi, `sudo -l` esa unga hech narsa ko'rsatmaydi. Eng ehtimolli sabab?"
     options:
       - "PAM modullari yuklanmagan"
-      - "Foydalanuvchi uchun hech qanday mos sudoers qoidasi yo'q (yoki mos qoida parol talab qiladi va `-n` rejimi so'rashga ruxsat bermaydi)"
       - "sudo setuid biti olib tashlangan"
+      - "Foydalanuvchi uchun hech qanday mos sudoers qoidasi yo'q (yoki mos qoida parol talab qiladi va `-n` rejimi so'rashga ruxsat bermaydi)"
       - "`secure_path` noto'g'ri sozlangan"
-    answer: 1
+    answer: 2
     explain: "`-n` (non-interactive) parol so'ramaydi, shuning uchun parol kerak bo'lgan har qanday holat shu xabar bilan tugaydi, shu jumladan qoida umuman yo'q holat ham (sudo ruxsatsizlikni parol so'ragandan keyin aytadi). `sudo -l` qoidalarni ko'rsatadi, shuni tekshiring. Setuid biti olib tashlansa xabar boshqacha: sudo root huquqini ololmaydi."
   - q: "Foydalanuvchi `APP_MODE=dev sudo -u deploy env` qildi, chiqishda `APP_MODE` yo'q, `HOME` esa `/home/deploy`, `SUDO_USER` mavjud. Bu qaysi sozlama tufayli?"
     options:

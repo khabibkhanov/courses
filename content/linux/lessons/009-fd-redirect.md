@@ -166,7 +166,7 @@ Bularning hammasi bitta mexanizmga olib boradi: **file descriptor**. Shell'dagi 
 
 ### Uch daraja: descriptor, description, inode
 
-Jarayon ochgan har narsa (fayl, pipe, socket, terminal) uning **file descriptor** (fd) jadvalida kichik butun son bilan ro'yxatga olinadi. Bu son jarayonga xos va faqat indeks. Jadval yozuvi esa **open file description** (OFD) ga ishora qiladi: kernel'dagi obyekt, unda joriy **offset**, ochish flag'lari (`O_APPEND`, `O_RDONLY`...) va fayl inode'iga havola turadi. Inode (8-darsdagi `ls -li` dan tanish) esa faylning o'zi: egasi, rejimi va ma'lumot bloklari.
+Jarayon ochgan har narsa (fayl, pipe, socket, terminal) uning **file descriptor** (fd) jadvalida kichik butun son bilan ro'yxatga olinadi. Bu son jarayonga xos va faqat indeks. Jadval yozuvi esa **open file description** (OFD) ga ishora qiladi: kernel'dagi obyekt, unda joriy **offset**, ochish flag'lari (`O_APPEND`, `O_RDONLY`...) va fayl inode'iga havola turadi. Inode (8-darsda yo'l qidiruvida ko'rgan) esa faylning o'zi: egasi, rejimi va ma'lumot bloklari.
 
 ```mermaid
 flowchart LR
@@ -240,7 +240,7 @@ Bu `> /tmp/l09out 2>&1` ning aniq tarjimasi: avval `open(..., O_WRONLY|O_CREAT|O
 - `cmd > f 2>&1`: avval fd 1 faylga o'tadi, keyin fd 2 shu faylga ulanadi. Ikkala oqim faylda.
 - `cmd 2>&1 > f`: avval fd 2 hozirgi fd 1 (terminal) ga ulanadi, keyin fd 1 faylga o'tadi. Stderr terminalda qoladi.
 
-Haqiqiy bash'da shu ikki buyruqni bir xil `ls /nonexistent-l09 /etc/hostname` bilan sinadik. Birinchisining faylida xato ham, `/etc/hostname` ham bor. Ikkinchisining faylida faqat `/etc/hostname`, xato xabari esa terminalga chiqdi. Aynan shunday natijani Kernel modelida ko'ramiz (quyida). Bash 4+ dagi `&> f` yozuvi `> f 2>&1` ga teng, lekin POSIX `sh` (dash) da yo'q: `#!/bin/sh` skriptida uni ishlatmang.
+Haqiqiy bash'da shu ikki buyruqni bir xil `ls /nonexistent-l09 /etc/hostname` bilan sinadik. Birinchisining faylida xato ham, `/etc/hostname` ham bor. Ikkinchisining faylida faqat `/etc/hostname`, xato xabari esa terminalga chiqdi. Aynan shunday natijani Kernel modelida ko'ramiz (quyida). Bash'dagi `&> f` yozuvi `> f 2>&1` ga teng, lekin POSIX `sh` (dash) da yo'q: `#!/bin/sh` skriptida uni ishlatmang.
 
 ### Umumiy offset: fork va dup
 

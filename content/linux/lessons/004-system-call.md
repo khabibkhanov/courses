@@ -224,7 +224,7 @@ Eng arzon system call (`getpid`, hech qanday ish yo'q) ham 67 ns. 1-darsdagi `dd
 
 Ayrim chaqiruvlar shunchalik tez-tez ishlatiladiki, ularning narxi umumiy tezlikni belgilaydi. Vaqtni so'rash eng tipik misol: vaqt sir emas, istalgan jarayon bir xil javob oladi. Kernel shu sababli vaqt ma'lumotlarini jarayon o'qiy oladigan xotira sahifasiga yozib qo'yadi va o'qish kodini **vDSO** (virtual dynamic shared object) deb ataladigan kichik kutubxona sifatida har jarayonga xaritalaydi. `vdso(7)` bo'yicha shundan keyin `gettimeofday` kabi chaqiruv system call'dan oddiy funksiya chaqiruvi va bir necha xotira o'qishiga aylanadi.
 
-x86-64 da vDSO to'rtta funksiya eksport qiladi: `clock_gettime`, `getcpu`, `gettimeofday`, `time`. Kutubxonani jarayon manzil bo'shlig'ida ko'rish mumkin: `[vdso]` (kod) va `[vvar]` (kernel yangilab turadigan ma'lumot). Uning manzili har `execve` da tasodifiy (ASLR), `AT_SYSINFO_EHDR` tegi bilan beriladi. glibc sizning o'rningizga vDSO'dan foydalanadi: kodda hech narsa o'zgarmaydi.
+x86-64 da `vdso(7)` to'rtta funksiyani sanaydi: `clock_gettime`, `getcpu`, `gettimeofday`, `time`. Bu mashinadagi 6.18 kernel'ning vDSO'sida (`nm -D` bilan tekshirildi) ularga qo'shimcha `clock_getres` va `getrandom` ham bor. Kutubxonani jarayon manzil bo'shlig'ida ko'rish mumkin: `[vdso]` (kod) va `[vvar]` (kernel yangilab turadigan ma'lumot). Uning manzili har `execve` da tasodifiy (ASLR), `AT_SYSINFO_EHDR` tegi bilan beriladi. glibc sizning o'rningizga vDSO'dan foydalanadi: kodda hech narsa o'zgarmaydi.
 
 Oqibati: vDSO funksiyalari **strace'da ko'rinmaydi va seccomp filtrlariga ham ko'rinmaydi** (`vdso(7)`). Agar kernel'ning vaqt manbai (clocksource) vDSO'ni qo'llamasa, chaqiruv oddiy system call'ga qaytishi mumkin; bu mashinada manba `tsc`.
 

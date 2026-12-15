@@ -57,10 +57,10 @@ quiz:
   - q: "Loyiha katalogi `/srv/proj` `l84g` guruhiga tegishli, rejimi `2775`. Guruh a'zosi `a` (asosiy guruhi `a`, `umask 002`) ichida fayl yaratdi. Faylning guruhi va rejimi nima bo'ladi?"
     options:
       - "Guruh `a`, rejim `0664`"
-      - "Guruh `l84g` (katalogdan meros), rejim `0664`; setgid katalog yangi fayllarga katalog guruhini beradi"
       - "Guruh `l84g`, rejim `2664`"
       - "Yaratib bo'lmaydi: setgid katalogda faqat root fayl yaratadi"
-    answer: 1
+      - "Guruh `l84g` (katalogdan meros), rejim `0664`; setgid katalog yangi fayllarga katalog guruhini beradi"
+    answer: 3
     explain: "Katalogda setgid yoqilgan bo'lsa, yangi fayl va kataloglarning guruhi jarayonning guruhi emas, katalogning guruhi bo'ladi. Yangi kataloglarga setgid biti ham o'tadi (zanjir davom etadi), oddiy fayllarda esa bit qo'yilmaydi. Rejim yaratuvchi umask'idan: `0666 & ~002 = 0664`. Guruh a'zolari yozishi uchun `umask 002` ham kerak."
 task:
   title: "chmod ifodalarini hisoblash"

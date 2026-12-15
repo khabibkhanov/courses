@@ -187,7 +187,7 @@ Reclaim qaysi turdan sahifa olishini hal qiladi: fayl sahifasini tashlash arzon 
 
 ### Workingset va refault
 
-Sahifa chiqarilganda kernel uning o'rnida "soya" yozuvini (shadow entry) qoldiradi, unda sahifa qaysi vaqtda chiqarilgani bor. Agar sahifa tez orada yana o'qilsa, bu **refault**: kernel sahifa keshga sig'magan ishchi to'plamga tegishli ekanini bilib, uni to'g'ridan-to'g'ri active ro'yxatga qo'yadi. `workingset_refault_file` va `workingset_refault_anon` (`/proc/vmstat` va cgroup `memory.stat`) bu hodisalarni sanaydi. Refault'larning tez o'sishi thrashing belgisi: ishchi to'plam RAM'dan katta va kernel sahifalarni chiqarib, darhol qaytarib o'qiydi. Bu holatni bosim ko'rsatkichi (PSI) ham ushlaydi: `/proc/pressure/memory` da `some` va `full` qatorlari, bu mashinada `avg10=0.00`.
+Sahifa chiqarilganda kernel uning o'rnida "soya" yozuvini (shadow entry) qoldiradi, unda sahifa qaysi vaqtda chiqarilgani bor. Agar sahifa tez orada yana o'qilsa, bu **refault**: kernel sahifa keshga sig'magan ishchi to'plamga tegishli bo'lishi mumkinligini bilib (chiqarilgandan beri o'tgan masofa active ro'yxat hajmidan oshmasa), uni to'g'ridan-to'g'ri active ro'yxatga qo'yadi. `workingset_refault_file` va `workingset_refault_anon` (`/proc/vmstat` va cgroup `memory.stat`) bu hodisalarni sanaydi. Refault'larning tez o'sishi thrashing belgisi: ishchi to'plam RAM'dan katta va kernel sahifalarni chiqarib, darhol qaytarib o'qiydi. Bu holatni bosim ko'rsatkichi (PSI) ham ushlaydi: `/proc/pressure/memory` da `some` va `full` qatorlari, bu mashinada `avg10=0.00`.
 
 ### MGLRU
 

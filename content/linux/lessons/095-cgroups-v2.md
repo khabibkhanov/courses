@@ -30,11 +30,11 @@ quiz:
     explain: "Root bo'lmagan cgroup o'z jarayonlari bo'lsa, domain controller'larni bolalariga taqsimlay olmaydi: aks holda bolalar ota ichidagi jarayonlar bilan raqobatlashardi. Yechim: jarayonlarni bolalar cgroup'iga ko'chirib, keyin controller'ni yoqish. Controller yo'q bo'lsa xato `ENOENT` bo'lardi."
   - q: "Ikki konteyner bir xil ota cgroup ostida: `api` uchun `cpu.weight=200`, `worker` uchun `cpu.weight=100`. CPU to'liq band bo'lganda taqsimot qanday, `worker` o'chiq (bo'sh) bo'lsa-chi?"
     options:
-      - "`api` 200 ms, `worker` 100 ms qat'iy chegarada, bo'sh vaqt yo'qoladi"
       - "Band bo'lganda 2:1 nisbatda; `worker` bo'sh bo'lsa `api` CPU'ning hammasini oladi (work-conserving)"
+      - "`api` 200 ms, `worker` 100 ms qat'iy chegarada, bo'sh vaqt yo'qoladi"
       - "Doim 2:1, boshqasi band bo'lmasa ham"
       - "Weight yig'indisi 1000 bo'lishi shart, aks holda yozuv rad etiladi"
-    answer: 1
+    answer: 0
     explain: "Weight - proportional model: faqat faol bolalar ishtirok etadi va ulushlar nisbatiga ko'ra taqsimlanadi, bo'sh resurs yo'qolmaydi. Qat'iy chegara (`cpu.max`) esa boshqa mexanizm: u limit modeli. Weight diapazoni 1-10000, default 100."
   - q: "Pod `cpu.max` `50000 100000` bilan ishga tushgan. Ichida 4 oqimli Node.js worker pool CPU'ni to'liq yuklaydi. Node 100 ms davrida qancha CPU vaqti oladi va nima ko'rinadi?"
     options:
@@ -46,11 +46,11 @@ quiz:
     explain: "cpu.max quota ishlatilgan CPU vaqtini sanaydi: 4 oqim parallel ishlasa 50 ms quota 12.5 ms real vaqtda tugaydi, qolgan 87.5 ms cgroup to'xtatiladi. Silliq sekinlashish emas, ketma-ket ishlash va to'xtash. `cpu.stat` dagi `nr_throttled` va `throttled_usec` shuni ko'rsatadi."
   - q: "`ls /sys/fs/cgroup/svc/api` ichida `memory.max` yo'q, lekin `cgroup.procs` bor. `memory` controller yadroda mavjud. Eng ehtimolli sabab?"
     options:
-      - "`api` ni yaratish uchun root huquqi yetishmagan"
       - "Controller faylarini ota cgroup boshqaradi: `svc` ning `cgroup.subtree_control` ida `memory` yoqilmagan"
+      - "`api` ni yaratish uchun root huquqi yetishmagan"
       - "`memory.max` faqat root cgroup'da bo'ladi"
       - "Fayl keyinroq o'zi paydo bo'ladi"
-    answer: 1
+    answer: 0
     explain: "Controller interfeys fayllari bolada ota controller'ni yoqqanda yaratiladi: ular `cgroup.` bilan boshlanmaydigan fayllar ota tomonidan egalik qilinadi. `cgroup.subtree_control` ga `+memory` yozilmaguncha bolada `memory.*` fayllari yo'q. `cgroup.controllers` ham bolada bo'sh bo'ladi."
   - q: "Konteyner ichida `process.constrainedMemory()` 14338265088 (13.4 GiB atrofida), `os.totalmem()` esa 16868548608 qaytardi. Qaysi qiymat ilovaning haqiqiy xotira chegarasi, va nima uchun ikki xil?"
     options:
@@ -161,7 +161,7 @@ Bu hodisalarning hammasi jarayonlar guruhi uchun resurs hisobi va chegaralari ke
 
 **cgroup** - jarayonlarni ierarxik guruhlarga ajratib, har guruh uchun resurslarni hisoblash va cheklash mexanizmi. Kernel'da u `cgroup` fayl tizimi (`cgroup2`) orqali ko'rsatiladi: katalog yaratish guruh yaratadi, katalog ichidagi fayllar interfeys. Kernel konsepsiyasi oddiy:
 
-- cgroup'lar daraxt tashkil qiladi; har jarayon aynan bitta cgroup'da turadi (yoki v2'da bitta cgroup'da).
+- cgroup'lar daraxt tashkil qiladi; har jarayon har ierarxiyada aynan bitta cgroup'da turadi (v2'da ierarxiya bitta, demak jarayon ham bitta cgroup'da).
 - **Controller** (subsystem) bitta turdagi resursni boshqaradi: `cpu`, `memory`, `io`, `pids`, `cpuset`, `hugetlb` va boshqalar.
 - Controller daraxtning aniq qismlarida yoqiladi va bolalarga resursni taqsimlaydi.
 
@@ -169,7 +169,7 @@ Bu hodisalarning hammasi jarayonlar guruhi uchun resurs hisobi va chegaralari ke
 
 cgroup v1'da har controller (yoki bir nechtasi) o'z mustaqil ierarxiyasiga ega edi: `cpu` daraxti, `memory` daraxti, `pids` daraxti alohida. Bitta jarayon har daraxtda boshqa joyda turishi mumkin; bu `/proc/<pid>/cgroup` ichida har controller uchun qator berardi. Natija: controller'lar bir-biri bilan muvofiqlashmaydi (masalan, xotira reclaim'i va I/O writeback'ni bog'lab bo'lmaydi) va boshqarish murakkab.
 
-cgroup v2 **yagona ierarxiya**: bitta daraxt, hamma controller shu daraxtda. Jarayon bitta cgroup'da, controller'lar daraxtning har tugunida yoqiladi yoki yoqilmaydi. Zamonaviy distributivlar (va Kubernetes) v2 ni default qilgan; v1 eski. Bu mashina **hybrid**: `memory`, `cpu`, `pids` v1 ierarxiyalarida (`/sys/fs/cgroup/<controller>`), v2 esa `/sys/fs/cgroup/unified` da, unda faqat `hugetlb` controller bor. Shuning uchun quyida v2 mexanikasi shu yerda, xotira va CPU bilan real tajribalar esa v1'da ko'rsatiladi (96, 99-darslar); farqni har joyda aytamiz.
+cgroup v2 **yagona ierarxiya**: bitta daraxt, hamma controller shu daraxtda. Jarayon bitta cgroup'da, controller'lar daraxtning har tugunida yoqiladi yoki yoqilmaydi. Zamonaviy distributivlar v2 ni default qilgan, Kubernetes ham v2 ni qo'llab-quvvatlaydi; v1 eski. Bu mashina **hybrid**: `memory`, `cpu`, `pids` v1 ierarxiyalarida (`/sys/fs/cgroup/<controller>`), v2 esa `/sys/fs/cgroup/unified` da, unda faqat `hugetlb` controller bor. Shuning uchun quyida v2 mexanikasi shu yerda, xotira va CPU bilan real tajribalar esa v1'da ko'rsatiladi (96, 99-darslar); farqni har joyda aytamiz. Fayl nomlari ham farq qiladi: xotira chegarasi v1'da `memory.limit_in_bytes`, v2'da `memory.max`; CPU kvotasi v1'da `cpu.cfs_quota_us` va `cpu.cfs_period_us`, v2'da bitta `cpu.max` (`$MAX $PERIOD`); CPU ulushi v1'da `cpu.shares`, v2'da `cpu.weight`.
 
 ```mermaid
 flowchart TB

@@ -220,7 +220,7 @@ Tracepoint'ga ulangan dastur har hodisada bajariladi. `openat` kabi kam sodir bo
 
 ### Qamrov va shovqin
 
-Tracepoint tizim bo'ylab ishlaydi. `comm == "python3"` shu nomli har jarayonni tutadi (15 belgigacha qisqartirilgan nom, 107-dars). Aniq jarayon uchun `pid == $1` filtri va `bpftrace -e '...' PID` ko'rinishida argument bering. Quyidagi misollarda shu muhitda bir nechta agent ishlaydi, shuning uchun hamma filtrlar `pid` bo'yicha.
+Tracepoint tizim bo'ylab ishlaydi. `comm == "python3"` shu nomli har jarayonni tutadi (15 belgigacha qisqartirilgan nom, 17-dars). Aniq jarayon uchun `pid == $1` filtri va `bpftrace -e '...' PID` ko'rinishida argument bering. Quyidagi misollarda shu muhitda bir nechta agent ishlaydi, shuning uchun hamma filtrlar `pid` bo'yicha.
 
 ## Misol: real o'lchovlar
 

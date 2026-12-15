@@ -48,12 +48,12 @@ quiz:
     explain: "(512 - 160) / 3 = 117 soniya: shu mantiq `leakEta` mashqida. Chegaraga yetganda kernel cgroup ichidan qurbon tanlab SIGKILL yuboradi (110-dars): Node jarayoni hech narsa yozmaydi, faqat `exit code 137` va `dmesg` da hisobot qoladi. `heap out of memory` V8 heap chegarasi (`--max-old-space-size`) oshganda chiqadi, bu yerda esa heap 10 MB, o'sish Buffer'larda."
   - q: "`strace -c -f -p` jadvalida `futex` vaqtning 99.8% ni egallaydi (220 chaqiruv, 25 xato), `read` va `writev` ~730 tadan. Bu CPU muammosi sababi haqida nima deydi?"
     options:
-      - "Hech narsa: `futex` jadvaldagi vaqt idle worker thread'lar kutayotgan vaqt (thread uyg'onishini kutish), bottleneck emas; qimmat ish user space'da (perf ko'rsatdi), syscall'lar arzon (`read`/`writev` 0 usecs/call)"
+      - "Hech narsa: `futex` jadvaldagi vaqt idle worker thread'lar sinxronizatsiyasi (kutish va uyg'otish), bottleneck emas; qimmat ish user space'da (perf ko'rsatdi), syscall'lar arzon (`read`/`writev` 0 usecs/call)"
       - "`futex` shu sekinlikning sababi: lock kurashi bor"
       - "`read` va `writev` soni teng bo'lgani uchun tarmoq buzilgan"
       - "99.8% CPU yuk degani"
     answer: 0
-    explain: "`strace -c` syscall ichida o'tgan (wall-clock) vaqtni yig'adi: bloklangan `futex` kutishi uni to'ldiradi, vaholanki bu parallel thread'lar nofaol turgan vaqt. Haqiqiy javob: `read` va `writev` ~0 usecs/call, ya'ni syscall'lar bottleneck emas, CPU `perf` ko'rsatganidek user space'da (SHA-256 hisoblash). 107-darsdagi qoida: `-c` jadvalidagi eng katta vaqtga ko'r-ko'rona ishonmang."
+    explain: "`strace -c` default'da syscall'larda sarflangan tizim vaqtini yig'adi (`-w` bilan devor soati vaqtini); ko'p thread'li (`-f`) kuzatuvda `futex` jadvalni to'ldiradi, vaholanki bu parallel thread'lar nofaol turgan vaqt, foydali ish emas. Haqiqiy javob: `read` va `writev` ~0 usecs/call, ya'ni syscall'lar bottleneck emas, CPU `perf` ko'rsatganidek user space'da (SHA-256 hisoblash). 107-darsdagi qoida: `-c` jadvalidagi eng katta vaqtga ko'r-ko'rona ishonmang."
   - q: "Tuzatishdan keyin (async `crypto.pbkdf2` + chegaralangan `history`) p99 79 dan 35 ms ga, event loop p99 lag ~45 dan ~15 ms ga tushdi, lekin `mpstat` da umumiy CPU 92% ga chiqdi. Nega bu yomon emas?"
     options:
       - "Bu regressiya: CPU oshgani sekinlashishni bildiradi"
@@ -296,7 +296,7 @@ head -8 strace.txt
   0.00    0.000001           0         5           getpid
 ```
 
-`futex` 99.8% (220 chaqiruv, 25 xato) tasodifiy emas: bu parallel worker thread'larning kutish vaqti (107-dars: idle thread'lar `-c` jadvalini egallaydi). Muhimi boshqasi: `read` va `writev` 730 atrofida (so'rovlar bilan teng), har biri 0 usecs/call, `epoll_pwait` 101 marta. Syscall'lar arzon va kam, demak ilova I/O'da kutmayapti; vaqt user space'da yo'qolayapti (perf shuni ko'rsatdi). Faraz "I/O" rad etildi.
+`futex` 99.8% (220 chaqiruv, 25 xato) tasodifiy emas: bu parallel worker thread'larning kutish va uyg'otish sinxronizatsiyasi (107-dars: ko'p thread'li kuzatuvda `futex` `-c` jadvalini egallaydi). Muhimi boshqasi: `read` va `writev` 730 atrofida (so'rovlar bilan teng), har biri 0 usecs/call, `epoll_pwait` 101 marta. Syscall'lar arzon va kam, demak ilova I/O'da kutmayapti; vaqt user space'da yo'qolayapti (perf shuni ko'rsatdi). Faraz "I/O" rad etildi.
 
 Event loop kechikishi servisning o'zida ham o'lchanadi (`monitorEventLoopDelay`, 10 ms resolution). Loglarda `loop_p99_ms=42.8...51.4`: main thread har so'rovda 40000 iteratsiyani ketma-ket hisoblagani uchun boshqa so'rovlar uni 45 ms atrofida kutadi. Mijoz tomonda p50 37.2 ms, p99 79.1 ms (8 parallel ulanish, 36 soniyada 6756 so'rov, ya'ni ~188 so'rov/s).
 
@@ -319,7 +319,7 @@ while true; do echo "$(date +%s) $(grep VmRSS /proc/$PID/status | tr -s ' ')"; s
 1797359284 VmRSS:  167676 kB
 ```
 
-Birinchi namuna (44 MB) ishga tushish davri: undan keyin tekis o'sish, har 5 soniyada 15-17 MB, ya'ni ~3.2 MB/s. Oxirgi holat: `VmRSS 171320 kB`, `RssAnon 129092 kB`, `RssFile 42228 kB`. Fayl bilan bog'liq qism (kutubxonalar, binary) 42 MB da turibdi, anonim xotira esa o'sdi: bu page cache emas, ilovaning o'z ajratgan xotirasi. Swap yo'q (`vmstat` da `swpd 0`), shuning uchun "RSS ni kernel tushirib yuboradi" degan umid yo'q.
+Birinchi namuna (44 MB) ishga tushish davri: undan keyin tekis o'sish, har 5 soniyada 14-18 MB, ya'ni ~3.2 MB/s. Oxirgi holat: `VmRSS 171320 kB`, `RssAnon 129092 kB`, `RssFile 42228 kB`. Fayl bilan bog'liq qism (kutubxonalar, binary) 42 MB da turibdi, anonim xotira esa o'sdi: bu page cache emas, ilovaning o'z ajratgan xotirasi. Swap yo'q (`vmstat` da `swpd 0`), shuning uchun "RSS ni kernel tushirib yuboradi" degan umid yo'q.
 
 Anonim xotira JS heap'idami yoki heap'dan tashqarida? Buni `process.memoryUsage()` aytadi (`-r mu.js` bilan har 5 soniya):
 
@@ -519,7 +519,7 @@ Starter ikki xato qiladi: `warmupSec` ni e'tiborsiz qoldiradi va faqat chekka nu
 
 - Tahlil ketma-ketligi: avval arzon va keng (USE: `uptime`, `vmstat`, `mpstat -P ALL`, `pidstat`, PSI), keyin faraz va qimmatroq aniq asbob (`perf`, `strace -c`), oxirida tuzatish va qayta o'lchash.
 - Umumiy CPU o'rtachasi (37% band) bitta to'yingan thread'ni yashiradi: CPU 0 da 99% `%usr`. Node.js'ning JS kodi bitta thread'da, shuning uchun shu yadro servisning chegarasi va event loop lag (p99 ~45 ms) shundan.
-- `perf record -g` va `--perf-basic-prof` CPU'ni JS funksiyasigacha bog'ladi: `signPacket` -> `pbkdf2Sync` 97.5% (children), self'da esa `sha256_block_data_order_shaext` 61%. `strace -c` esa syscall farazini rad etdi (`futex` vaqti idle thread'lardan).
+- `perf record -g` va `--perf-basic-prof` CPU'ni JS funksiyasigacha bog'ladi: `signPacket` -> `pbkdf2Sync` 97.5% (children), self'da esa `sha256_block_data_order_shaext` 61%. `strace -c` esa syscall farazini rad etdi (`futex` vaqti idle thread'lar sinxronizatsiyasidan).
 - Xotira: `VmRSS` qiyaligi ~3.2 MB/s, `heapUsed` tekis, `arrayBuffers` 12 dan 100 MB gacha o'sdi. Sizish `history` ushlab turgan 16 KiB Buffer'larda: 6390 x 16 KiB = 99.8 MiB, uch mustaqil o'lchov (proc, `memoryUsage`, kod hisobi) bir-birini tasdiqlaydi.
 - 512 MiB chegarada ~113 soniyadan keyin OOM kutiladi: Node jarayoni jim `exit code 137` bilan o'ladi, guvoh `dmesg` hisoboti (`CONSTRAINT_MEMCG`).
 - Tuzatish natijasi: async `pbkdf2` (thread pool) va cheklangan `history` bilan throughput 188 dan 559 so'rov/s ga, p99 79 dan 35 ms ga, event loop lag 45 dan ~15 ms ga, RSS esa tekis qoldi. Umumiy CPU 92% ga chiqdi: bu endi yadrolar soniga bog'liq capacity.

@@ -18,7 +18,7 @@ sources:
   - id: k-sysfs-rules
     note: "sysfs qoidalari: `/sys` har doim shu joyda, qurilma bu faqat qurilma, devpath, subsystem va driver symlink'ning oxirgi elementidan olinadi, ichki tuzilma barqaror emas"
 quiz:
-  - q: "`ls -l /proc/meminfo` hajmi 0 ko'rsatadi, lekin `cat /proc/meminfo` bir necha yuz qator chiqaradi (`wc -c` 1503 bayt). Nega?"
+  - q: "`ls -l /proc/meminfo` hajmi 0 ko'rsatadi, lekin `cat /proc/meminfo` 54 qator, 1503 bayt matn chiqaradi (`wc -l -c`). Nega?"
     options:
       - "Fayl buzilgan, `fsck` kerak"
       - "Fayl siqilgan va `ls` uni noto'g'ri o'qiydi"
@@ -145,7 +145,7 @@ task:
 
 ## Muammo
 
-Linux'da javobni qayerdan olish kerakligini bilmaslik ko'p vaqt oladi. Tipik holatlar: `man kill` siz so'ragan sahifani emas, boshqasini ochadi. `ls -l /proc/meminfo` hajmi nol bo'lgan faylni ko'rsatadi, `cat` esa bir necha yuz bayt chiqaradi. Monitoring skripti `/proc/<pid>/stat` ni `split(" ")` bilan bo'ladi va brauzer jarayonining nomida bo'sh joy bo'lgani uchun noto'g'ri raqam beradi. Bir kernel yangilanishidan keyin `/sys/devices/...` ning uzun yo'liga qattiq bog'langan skript ishlamay qoladi.
+Linux'da javobni qayerdan olish kerakligini bilmaslik ko'p vaqt oladi. Tipik holatlar: `man kill` siz so'ragan sahifani emas, boshqasini ochadi. `ls -l /proc/meminfo` hajmi nol bo'lgan faylni ko'rsatadi, `cat` esa 1 KB dan ortiq matn chiqaradi. Monitoring skripti `/proc/<pid>/stat` ni `split(" ")` bilan bo'ladi va brauzer jarayonining nomida bo'sh joy bo'lgani uchun noto'g'ri raqam beradi. Bir kernel yangilanishidan keyin `/sys/devices/...` ning uzun yo'liga qattiq bog'langan skript ishlamay qoladi.
 
 Hamma bu holatlarning ildizi bir: Linux o'z holatini fayllar orqali ochadi, lekin bu fayllar oddiy fayllar emas, va ularning har birining o'z qoidalari bor (kim yozgan, qanday format, qanchalik barqaror). Dars shu qoidalarni beradi: man sahifa bo'limlari va ularning tuzilishi, `/proc` va `/sys` nima ekanini, o'qish va yozishning ma'nosini, hamda qaysi interfeysga tayanish xavfsiz ekanini.
 

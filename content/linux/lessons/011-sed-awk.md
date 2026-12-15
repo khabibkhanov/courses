@@ -182,7 +182,7 @@ Shu sababli `sed '/ERROR/p'` ERROR qatorlarini ikki marta beradi (`p` bir marta,
 
 | Buyruq | Ma'nosi | Misol |
 |---|---|---|
-| `s/re/yangi/flag` | almashtirish; flag: `g` (hammasi), `p`, son (N-chi moslik), `I` (registrsiz) | `s/foo/bar/g` |
+| `s/re/yangi/flag` | almashtirish; flag: `g` (hammasi), `p`, son (N-chi moslik), `I` (registrsiz) | `s/eski/yangi/g` |
 | `d` | pattern space'ni o'chirib, yangi sikl | `/^#/d` |
 | `p` | pattern space'ni chop etish | `-n '3,5p'` |
 | `q` | chiqish (avval chop etadi) | `5q` |
@@ -194,7 +194,7 @@ Manzillar: `N` (qator raqami), `N,M` (oraliq), `$` (oxirgi qator), `/re/` (regex
 
 ### sed va regex: BRE, ERE
 
-sed default'da **BRE** (basic regular expression) ishlatadi: `+`, `?`, `|`, `(`, `)` oddiy belgilar, ular maxsus bo'lishi uchun GNU kengaytmasi sifatida `\+`, `\?`, `\|`, `\(`, `\)` yozish kerak. `-E` (yoki `-r`) bilan **ERE** (extended): `+`, `?`, `|`, `()` maxsus. Real mashinada `echo 'a+b' | sed 's/a+b/Z/'` `Z` berdi, chunki BRE'da `+` oddiy belgi va `a+b` matnning o'zi topildi; `echo aab | sed 's/a\+b/Z/'` va `sed -E 's/a+b/Z/'` ikkalasi ham `Z` berdi. Nuqta har qanday belgi: `echo foo.bar | sed 's/./X/g'` `XXXXXXX` berdi, chunki `.` regex'da hamma belgi; `s/\./X/g` esa faqat nuqtani almashtirdi (`fooXbar`). `s` buyrug'ining o'rniga qo'yish qismida `&` butun mos kelgan matn, `\1`..`\9` guruhlar.
+sed default'da **BRE** (basic regular expression) ishlatadi: `+`, `?`, `|`, `(`, `)` oddiy belgilar, ular maxsus bo'lishi uchun GNU kengaytmasi sifatida `\+`, `\?`, `\|`, `\(`, `\)` yozish kerak. `-E` (yoki `-r`) bilan **ERE** (extended): `+`, `?`, `|`, `()` maxsus. Real mashinada `echo 'a+b' | sed 's/a+b/Z/'` `Z` berdi, chunki BRE'da `+` oddiy belgi va `a+b` matnning o'zi topildi; `echo aab | sed 's/a\+b/Z/'` va `sed -E 's/a+b/Z/'` ikkalasi ham `Z` berdi. Nuqta har qanday belgi: `echo log.txt | sed 's/./X/g'` `XXXXXXX` berdi, chunki `.` regex'da hamma belgi; `s/\./X/g` esa faqat nuqtani almashtirdi (`logXtxt`). `s` buyrug'ining o'rniga qo'yish qismida `&` butun mos kelgan matn, `\1`..`\9` guruhlar.
 
 ### awk: shart va amal
 

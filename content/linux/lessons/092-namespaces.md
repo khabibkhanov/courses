@@ -297,8 +297,8 @@ const NS = [
 ];
 const hex = (n: number) => "0x" + n.toString(16).padStart(8, "0");
 const decode = (flags: number) => NS.filter((n) => (flags & n.flag) !== 0).map((n) => n.nom);
-// CAP_SYS_ADMIN faqat user namespace bo'lmagan namespace'lar uchun kerak (user namespace imtiyozsiz).
-const needsAdmin = (flags: number) => (flags & ~NS[4].flag & NS.reduce((a, n) => a | n.flag, 0)) !== 0;
+// Imtiyozsiz chaqiruvda CAP_SYS_ADMIN kerak, agar user namespace yaratilmasa: --user bor bo'lsa, qolganlari uning ichida yaratiladi.
+const needsAdmin = (flags: number) => (flags & NS[4].flag) === 0 && (flags & NS.reduce((a, n) => a | n.flag, 0)) !== 0;
 
 os.table(NS.map((n) => ({ nom: n.nom, flag: n.ism, qiymat: hex(n.flag), izolyatsiya: n.izolyatsiya })));
 const calls: [string, number][] = [
@@ -326,7 +326,7 @@ os.table(calls.map(([nom, f]) => ({ chaqiruv: nom, flags: hex(f), namespace: dec
  unshare --uts --pid --fork            | 0x24000000 | uts+pid                    | kerak
  konteyner: mnt+uts+ipc+pid+net+cgroup | 0x6e020000 | mnt+cgroup+uts+ipc+pid+net | kerak
  unshare --user                        | 0x10000000 | user                       | kerak emas
- unshare --user --net                  | 0x50000000 | user+net                   | kerak
+ unshare --user --net                  | 0x50000000 | user+net                   | kerak emas
 ```
 
 Birinchi jadval `sched.h` qiymatlarini beradi. `CLONE_NEWTIME` boshqalardan farqli kichik bit (0x80). Ikkinchi jadvalda `unshare --uts --pid` bitta son (0x24000000), `docker run` kabi to'plam esa olti bit. `--user` yolg'iz imtiyoz so'ramaydi. Oxirgi ustun soddalashtirilgan qoida: `--user --net` rootless foydalanuvchi uchun ishlaydi, chunki kernel avval user namespace yaratadi va `net` namespace'ni uning ichida, shu namespace'ning capability'lari bilan yaratadi. Haqiqiy tekshiruv kernel'da `ns_capable` orqali, yaratilayotgan namespace'ning egasi user namespace'iga nisbatan bajariladi.

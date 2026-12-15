@@ -41,10 +41,10 @@ quiz:
   - q: "Nega seccomp'da odatda allow-list (ruxsat etilganlar ro'yxati) deny-list'dan ishonchli deb hisoblanadi?"
     options:
       - "Allow-list filtrni tezroq bajaradi, shuning uchun xavfsizroq"
-      - "Deny-list'da hamma chaqiruvni sanab bo'lmaydi va qiymatni boshqacha ifodalash orqali aylanib o'tish mumkin; yangi chaqiruv qo'shilsa deny-list yangilanishi kerak"
       - "Deny-list faqat root uchun ishlaydi"
+      - "Deny-list'da hamma chaqiruvni sanab bo'lmaydi va qiymatni boshqacha ifodalash orqali aylanib o'tish mumkin; yangi chaqiruv qo'shilsa deny-list yangilanishi kerak"
       - "Allow-list `no_new_privs` ni talab qilmaydi"
-    answer: 1
+    answer: 2
     explain: "seccomp(2) allow-list'ni kuchli tavsiya qiladi: deny-list yangi xavfli chaqiruv paydo bo'lganda yangilanishi kerak, va qiymatning boshqa ko'rinishi orqali aylanib o'tilishi mumkin. Allow-list'da noma'lum narsa o'z-o'zidan rad etiladi. Laboratoriyada `allowList(['read','write','exit'])` `openat` ni `ERRNO(EPERM)` ga yo'naltirdi."
   - q: "`python3 sc.py kill; echo $?` `159` chiqardi va shell `Bad system call` yozdi. Bu nimani bildiradi?"
     options:
@@ -56,19 +56,19 @@ quiz:
     explain: "KILL_PROCESS jarayonni 'go'yo SIGSYS signali bilan o'ldirilgandek' tugatadi, signal handler bo'lsa ham e'tiborsiz. Shell signal bilan o'lgan bola uchun 128 + signal raqamini beradi: 128 + 31 = 159, va xabar `Bad system call` (SIGSYS nomi). Sabab: filtr `getppid` uchun KILL_PROCESS qaytardi, chaqiruv bajarilmadi."
   - q: "seccomp filtri `open()` ga berilgan fayl nomini (`/etc/shadow`) tekshirib, uni rad eta oladimi?"
     options:
-      - "Ha, filtr `args[0]` ko'rsatgan satrni o'qiydi"
       - "Yo'q: BPF pointer'larni o'qiy olmaydi, faqat chaqiruv raqami va argument qiymatlarining o'zini ko'radi; yo'l bo'yicha cheklash uchun Landlock yoki MAC kerak"
+      - "Ha, filtr `args[0]` ko'rsatgan satrni o'qiydi"
       - "Ha, lekin faqat root uchun"
       - "Yo'q: seccomp argumentlarni umuman ko'rmaydi"
-    answer: 1
+    answer: 0
     explain: "Kernel hujjatiga ko'ra BPF dasturlari pointer'larni dereference qila olmaydi, shu sabab TOCTOU hujumlari yo'q, lekin filtr satrlarni (yo'llarni) ko'ra olmaydi. Argument qiymatlari (masalan `socket` domeni) esa tekshirilishi mumkin: real filtr `socket(AF_INET)` ni rad etib, `AF_UNIX` ni o'tkazdi. Yo'l bo'yicha cheklash uchun 89-darsdagi Landlock/AppArmor/SELinux."
   - q: "`/proc/<pid>/status` da `Seccomp: 2` va `Seccomp_filters: 1` ko'rinadi. Bu nimani bildiradi?"
     options:
       - "Jarayon strict rejimda, filtr yo'q"
-      - "Jarayon filter rejimida (mode 2) va unga bitta filtr biriktirilgan"
       - "Jarayon ikki marta o'ldirilgan"
       - "Jarayonda 2 ta ochiq fayl bor"
-    answer: 1
+      - "Jarayon filter rejimida (mode 2) va unga bitta filtr biriktirilgan"
+    answer: 3
     explain: "`Seccomp` maydoni rejimni ko'rsatadi: 0 - o'chiq, 1 - strict, 2 - filter. `Seccomp_filters` biriktirilgan filtrlar soni. Real tekshiruvda filtr o'rnatishdan oldin `0 0`, keyin `2 1`, ikkinchi filtrdan keyin `2 2` bo'ldi. Filtr fork va exec orqali meros bo'lgani uchun bola jarayonlarda ham ko'rinadi."
 task:
   title: "Filtr qatlamlarini birlashtirish"

@@ -1858,8 +1858,8 @@ export const os = (() => {
       if (this.cred.uid !== 0) this.err("EPERM", "chown faqat root (CAP_CHOWN)");
       n.uid = uid;
       if (gid >= 0) n.gid = gid;
-      // Egasi o'zgarsa setuid/setgid bitlari tushiriladi.
-      n.mode &= ~0o6000;
+      // Katalog bo'lmagan faylda egasi o'zgarsa setuid tushiriladi, setgid esa guruh x biti bo'lsa (Linux chown(2) kabi).
+      if (n.type !== "dir") n.mode &= ~(0o4000 | (n.mode & 0o010 ? 0o2000 : 0));
       this.set(`inode:${n.ino}`, n);
     }
     /** access(2): joriy foydalanuvchi uchun "r", "w", "x" yoki ularning birikmasi. */

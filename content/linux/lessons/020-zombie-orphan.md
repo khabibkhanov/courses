@@ -61,7 +61,7 @@ quiz:
       - "0: ota'si yo'q"
       - "Nevara avtomatik zombie bo'ladi"
     answer: 1
-    explain: "Subreaper PID 1 o'rniga orphan avlodlarning ota'si bo'ladi, shuning uchun u `wait` qilishi shart. systemd va konteyner runtime'lari shunday ishlatadi, tini `-s` bayrog'i bilan PID 1 bo'lmasa ham zombie yig'a oladi. Dars real tajribasida nevara PPID'i 1 dan subreaper PID'iga o'zgardi."
+    explain: "Subreaper PID 1 o'rniga orphan avlodlarning ota'si bo'ladi, shuning uchun u `wait` qilishi shart. systemd va konteyner runtime'lari shunday ishlatadi, tini `-s` bayrog'i bilan PID 1 bo'lmasa ham zombie yig'a oladi. Dars real tajribasida oddiy ishga tushirishda nevara PPID'i 1 bo'ldi, subreaper bilan esa subreaper'ning PID'i bo'ldi."
   - q: "tini bilan ishlayotgan konteynerga `docker stop` yuborildi: SIGTERM tini'ga keldi, ilova tugadi. Konteyner chiqish kodi 143. Bu nimani anglatadi?"
     options:
       - "tini xato bilan tugadi"

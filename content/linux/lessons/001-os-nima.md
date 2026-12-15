@@ -289,7 +289,7 @@ write(1, "salom\n", 6)                  = 6
 +++ exited with 0 +++
 ```
 
-`echo` shell'ning ichki buyrug'i: u 1-raqamli file descriptor'ga 6 bayt yozishni so'radi va kernel `6` qaytardi. Ekranga yozilgan `salom` ni kernel (terminal drayveri) chiqardi, `sh` emas. `-e trace=write` filtri faqat `write` ni qoldirdi; filtrsiz holda `execve`, kutubxonalarni ochish (`openat`, `mmap`) va boshqa yuzlab qator chiqadi. Node.js uchun bitta `console.log('salom')` shu mashinada `strace -f` ostida 803 qator hosil qildi: ularning ko'pi dvigatelning ishga tushishi va thread'larning yaratilishi.
+`echo` shell'ning ichki buyrug'i: u 1-raqamli file descriptor'ga 6 bayt yozishni so'radi va kernel `6` qaytardi. Ekranga yozilgan `salom` ni kernel (terminal drayveri) chiqardi, `sh` emas. `-e trace=write` filtri faqat `write` ni qoldirdi; filtrsiz holda `execve`, kutubxonalarni ochish (`openat`, `mmap`) va boshqa yuzlab qator chiqadi. Node.js uchun bitta `console.log('salom')` shu mashinada `strace -f` ostida yetti yuz qatordan ko'p qator hosil qildi: ularning ko'pi dvigatelning ishga tushishi va thread'larning yaratilishi.
 
 Kernel thread'lar va PID 1 esa `ps` da:
 

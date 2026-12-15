@@ -330,7 +330,7 @@ mutex, 8 oqim, 500000 iteratsiya/oqim: counter=4000000, 54 ms (13.4 ns/lock)
 mutex, 8 oqim, 500000 iteratsiya/oqim: counter=4000000, 64 ms (16.0 ns/lock)
 ```
 
-Spinlock 202-758 ms, mutex 54-68 ms: farq 3-12 baravar va spinlock natijasi har ishga tushirishda keskin o'zgaradi. Sabab lock holder preemption. `perf stat` buni context switch va CPU vaqti bilan tasdiqlaydi (bu VM'da faqat software hodisalar bor):
+Spinlock 202-758 ms, mutex 54-68 ms: farq 3-14 baravar va spinlock natijasi har ishga tushirishda keskin o'zgaradi. Sabab lock holder preemption. `perf stat` buni context switch va CPU vaqti bilan tasdiqlaydi (bu VM'da faqat software hodisalar bor):
 
 ```bash
 perf stat -e context-switches,task-clock taskset -c 0,1 ./mx 8 spin 500000 2>&1 | grep -E "context|task-clock"
@@ -469,7 +469,7 @@ check("kutuvchi yo'q holatda unlock chaqiruv qo'shmaydi", () => countSyscalls(["
 
 ## Qachon qo'llamaslik kerak
 
-**Spinlock.** User space'da oddiy spinlock deyarli doim noto'g'ri tanlov. Oqimlar yadrolardan ko'p bo'lsa, konteynerda CPU limiti bo'lsa (CPU throttling, 35-dars), yoki critical section qisqa deb kafolat berib bo'lmasa, lock holder preemption butun natijani buzadi (yuqorida 3-12 baravar). Spinlock faqat oqim soni yadrolardan oshmasligi aniq, preemption nazorat qilinadigan, va critical section nanosekundlar bo'lgan joyda (yoki kernel'da, preemption o'chirilgan joyda) o'rinli. Aksariyat hollarda `pthread_mutex` yetadi (oddiy mutex kutganda uxlaydi; kerak bo'lsa `PTHREAD_MUTEX_ADAPTIVE_NP` turi uxlashdan oldin qisqa spin qiladi).
+**Spinlock.** User space'da oddiy spinlock deyarli doim noto'g'ri tanlov. Oqimlar yadrolardan ko'p bo'lsa, konteynerda CPU limiti bo'lsa (CPU throttling, 35-dars), yoki critical section qisqa deb kafolat berib bo'lmasa, lock holder preemption butun natijani buzadi (yuqorida 3-14 baravar). Spinlock faqat oqim soni yadrolardan oshmasligi aniq, preemption nazorat qilinadigan, va critical section nanosekundlar bo'lgan joyda (yoki kernel'da, preemption o'chirilgan joyda) o'rinli. Aksariyat hollarda `pthread_mutex` yetadi (oddiy mutex kutganda uxlaydi; kerak bo'lsa `PTHREAD_MUTEX_ADAPTIVE_NP` turi uxlashdan oldin qisqa spin qiladi).
 
 **Mutex'ni mikro-qisqa narsalar uchun.** Bitta hisoblagich uchun mutex ortiqcha: atomic (52-dars) bitta buyruq. Aksincha, bir nechta o'zgaruvchining umumiy invarianti uchun atomic yetmaydi, mutex kerak.
 
@@ -491,7 +491,7 @@ check("kutuvchi yo'q holatda unlock chaqiruv qo'shmaydi", () => countSyscalls(["
 
 - Futex - 32 bitli oddiy so'z va ikki amal: `FUTEX_WAIT` (so'z kutilgan qiymatda bo'lsagina atomik uxla) va `FUTEX_WAKE`. Lock holati user space'da, kernel faqat kutuvchilarni boshqaradi.
 - Uch holatli so'z (0, 1, 2) tufayli raqobatsiz lock va unlock kernel'ga chiqmaydi: 1 000 000 lock'da bitta futex chaqiruvi (u ham `join`ning), 800 000 raqobatli lock'da 571.
-- Spinlock kutganda CPU yoqadi. Oqimlar yadrolardan ko'p bo'lsa, lock holder preemption tufayli u mutex'dan 3-12 baravar sekin chiqdi (8 oqim, 2 yadro).
+- Spinlock kutganda CPU yoqadi. Oqimlar yadrolardan ko'p bo'lsa, lock holder preemption tufayli u mutex'dan 3-14 baravar sekin chiqdi (8 oqim, 2 yadro).
 - Uyg'otish narxi mikrosekundlarda (bu VM'da 10-15 mikrosekund, bitta yadroda 660-680 ns), raqobatsiz lock esa 14 ns. Shuning uchun yaxshi lock'lar gibrid: avval qisqa spin, keyin uxlash.
 - Tekshirish va olish bitta atomik amal bo'lishi shart: load keyin store bilan yasalgan lock mutual exclusion'ni buzadi.
 - Amaliy qoida: mutex ishlating, critical section'ni qisqa tuting, raqobatni lock'ni bo'lish bilan kamaytiring.

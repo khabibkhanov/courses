@@ -53,7 +53,7 @@ quiz:
       - "`server.close()` keep-alive ulanishlar yopilmaguncha tugamaydi: idle ulanishlarni yopish va chegarali kutish kerak, `TimeoutStopSec` esa shu chegaradan sal katta bo'lsin"
       - "`TimeoutStopSec=0` qo'yish kerak: shunda systemd kutmaydi"
     answer: 2
-    explain: "Default `TimeoutStopSec` 90 soniya, shundan keyin SIGKILL keladi. Servis shuncha vaqt tirik bo'lsa, handler tugamayapti: Node.js'da `server.close()` hali ochiq (keep-alive) ulanishlar bor ekan callback qaytarmaydi. To'g'ri yo'l 59-darsdagidek: yangi ulanishni to'xtatish, idle ulanishlarni yopish, ishlayotgan so'rovlarga chegarali vaqt berish. systemd SIGTERM'ni yuboradi va Node.js uni ushlaydi, `KillSignal` bilan aloqasi yo'q. `TimeoutStopSec=0` hujjatda kutishni o'chirish emas, boshqa ma'noda ishlatiladi."
+    explain: "Default `TimeoutStopSec` 90 soniya, shundan keyin SIGKILL keladi. Servis shuncha vaqt tirik bo'lsa, handler tugamayapti: Node.js'da `server.close()` hali ochiq (keep-alive) ulanishlar bor ekan callback qaytarmaydi. To'g'ri yo'l 59-darsdagidek: yangi ulanishni to'xtatish, idle ulanishlarni yopish, ishlayotgan so'rovlarga chegarali vaqt berish. systemd SIGTERM'ni yuboradi va Node.js uni ushlaydi, `KillSignal` bilan aloqasi yo'q. `TimeoutStopSec=0` systemd manba kodida `infinity` ga aylanadi: kutish chegarasi o'chadi, systemd cheksiz kutadi va SIGKILL yubormaydi, ya'ni osilib qolish yomonlashadi."
   - q: "`systemd-analyze security` bare unit uchun 9.4 UNSAFE, `DynamicUser`, `ProtectSystem=strict` va boshqalar qo'shilgandan keyin 1.3 OK ko'rsatdi. Bu raqam nimani anglatadi?"
     options:
       - "Servis hujumdan himoyalangan degani: kafolat"

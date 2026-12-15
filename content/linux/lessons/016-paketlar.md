@@ -337,7 +337,7 @@ tmux:
 
 Har versiyaning yonidagi raqam **priority**. Repository'lar odatda 500, o'rnatilgan paketning `/var/lib/dpkg/status` dagi yozuvi 100. `***` o'rnatilgan versiyani bildiradi. **candidate versiya** bu `apt install` o'rnatadigan versiya: eng yuqori priority'li, teng bo'lsa eng yuqori versiyali. Bu yerda ikki 500 ning ichida `3.4-1ubuntu0.3` katta, shuning uchun u candidate. O'rnatilgan versiya 100 bo'lgani uchun uni ustun qilib bo'lmaydi: yangilanish shundan kelib chiqadi.
 
-**pin** bu priority'ni qo'lda o'zgartirish: `/etc/apt/preferences` orqali ma'lum paket yoki repository uchun priority beriladi. Pin yordamida paketni muayyan versiyada ushlab turish yoki boshqa suite'dan olish mumkin. Ikkinchi laboratoriya shu tanlashni modellaydi va oxirida gipoteza ko'rsatadi: agar `noble/main` ga yuqoriroq priority berilsa candidate o'zgaradi (bu modeldagi hisob, real mashinada sinalgan emas):
+**pin** bu priority'ni qo'lda o'zgartirish: `/etc/apt/preferences` orqali ma'lum paket yoki repository uchun priority beriladi. Pin yordamida paketni muayyan versiyada ushlab turish yoki boshqa suite'dan olish mumkin. Ikkinchi laboratoriya shu tanlashni modellaydi va oxirida gipoteza ko'rsatadi: agar `noble/main` ga 1000 dan yuqori priority berilsa candidate o'zgaradi. Real apt'da o'rnatilgandan eski versiyaga qaytish (downgrade) faqat priority 1000 dan yuqori bo'lganda candidate bo'ladi: sinov faylida `Pin-Priority: 1001` bilan `apt-cache policy tmux` candidate'ni `3.4-1build1` qildi, `600` bilan esa `3.4-1ubuntu0.3` qoldi (modelda bu 1000 chegarasi hisobga olinmagan):
 
 ```os run
 // apt-cache policy modeli: har versiya manbasi va priority'si bor. Candidate = eng yuqori priority, teng bo'lsa eng yuqori versiya.
@@ -381,15 +381,15 @@ console.log("Installed:", installed);
 console.log("Candidate:", c.version, `(${c.source})`);
 console.log("yangilanish kerakmi:", cmpVer(c.version, installed) > 0 ? "ha" : "yo'q");
 // Gipoteza (modelda): noble/main ga yuqoriroq priority berilsa candidate o'zgaradi
-const pinned = tmux.map((e) => (e.source === "noble/main" ? { ...e, priority: 600 } : e));
-console.log("noble/main priority 600 bo'lsa candidate:", candidate(pinned).version);
+const pinned = tmux.map((e) => (e.source === "noble/main" ? { ...e, priority: 1001 } : e));
+console.log("noble/main priority 1001 bo'lsa candidate:", candidate(pinned).version);
 ```
 
 ```text
 Installed: 3.4-1ubuntu0.2
 Candidate: 3.4-1ubuntu0.3 (noble-updates/main)
 yangilanish kerakmi: ha
-noble/main priority 600 bo'lsa candidate: 3.4-1build1
+noble/main priority 1001 bo'lsa candidate: 3.4-1build1
 ```
 
 Model chegarasi: real apt priority'ni pin qoidalari, `NotAutomatic` bayrog'i va boshqa sozlamalardan hisoblaydi, modelda esa jadval tayyor beriladi.

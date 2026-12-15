@@ -139,7 +139,7 @@ sequenceDiagram
 
 **O'qish.** `read()` avval keshdan qidiradi. Sahifa bo'lsa, ma'lumot RAM'dan nusxalanadi (hit). Yo'q bo'lsa, kernel bo'sh sahifa ajratadi, diskdan o'qiydi, keshga qo'yadi (miss). Ketma-ket o'qish payqalsa, kernel keyingi sahifalarni oldindan o'qiydi (**readahead**): bu mashinadagi disk uchun `/sys/block/vda/queue/read_ahead_kb` 128 KiB. Keshga tushgan sahifa keyingi o'qish uchun tayyor.
 
-**Yozish.** `write()` ma'lumotni keshdagi sahifaga nusxalaydi, sahifani **dirty** deb belgilaydi va qaytadi. Disk bu paytda hali yangilanmagan. Shu tufayli yozish xotira tezligida bo'ladi, lekin `write()` ning muvaffaqiyati "ma'lumot diskda" degani emas. Diskka yozish **writeback**: kernel'ning flusher thread'lari (jarayon ro'yxatida `kworker/...writeback` ko'rinishida) dirty sahifalarni yozib, ularni yana toza qiladi.
+**Yozish.** `write()` ma'lumotni keshdagi sahifaga nusxalaydi, sahifani **dirty** deb belgilaydi va qaytadi. Disk bu paytda hali yangilanmagan. Shu tufayli yozish xotira tezligida bo'ladi, lekin `write()` ning muvaffaqiyati "ma'lumot diskda" degani emas. Diskka yozish **writeback**: kernel'ning flusher thread'lari (jarayon ro'yxatida odatda `kworker/u8:3-flush-253:0` kabi, qurilma major:minor raqami bilan ko'rinadi; nomi kernel versiyasiga qarab farq qiladi) dirty sahifalarni yozib, ularni yana toza qiladi.
 
 ### Writeback qachon boshlanadi
 
@@ -172,7 +172,7 @@ Dirty sahifalar `dirty_background_ratio` dan oshsa, flusher thread'lar yozadi. A
 
 ### O_DIRECT va fadvise
 
-`O_DIRECT` bilan ochilgan fayl keshni chetlab o'tadi: ma'lumot ilova buferidan diskka (hizalash talablari bilan) yuboriladi. Ma'lumotlar bazasi o'zi keshlaganda (masalan, PostgreSQL `shared_buffers`, boshqa DB'larda o'z buffer pool'i) ikki marta keshlashni oldini olish uchun ishlatiladi. `posix_fadvise(DONTNEED)` esa muayyan fayl sahifalarini keshdan chiqarishni so'raydi (dirty bo'lmasa), `dd iflag=nocache` shu chaqiruvni ishlatadi. Ikkala vosita ham keshni boshqarish uchun to'g'ri yo'l, global `drop_caches` esa yomon.
+`O_DIRECT` bilan ochilgan fayl keshni chetlab o'tadi: ma'lumot ilova buferidan diskka (hizalash talablari bilan) yuboriladi. Ma'lumotlar bazasi o'z buffer pool'ini yuritganda ikki marta keshlashni oldini olish uchun ishlatiladi (masalan, MySQL InnoDB `innodb_flush_method=O_DIRECT`; PostgreSQL esa odatda OS keshiga tayanadi). `posix_fadvise(DONTNEED)` esa muayyan fayl sahifalarini keshdan chiqarishni so'raydi (dirty bo'lmasa), `dd iflag=nocache` shu chaqiruvni ishlatadi. Ikkala vosita ham keshni boshqarish uchun to'g'ri yo'l, global `drop_caches` esa yomon.
 
 ## Misol: kesh va dirty sahifalar
 

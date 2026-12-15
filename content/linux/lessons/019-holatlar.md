@@ -306,19 +306,20 @@ Tasks: 122 total,   2 running, 112 sleeping,   0 stopped,   8 zombie
 %Cpu(s): 40.0 us,  2.5 sy,  0.0 ni, 55.0 id,  0.0 wa,  0.0 hi,  2.5 si,  0.0 st 
 ```
 
-`Tasks:` qatori: 2 running, 112 sleeping, 0 stopped, 8 zombie. Load average 1.94 va CPU 55% idle: bu holda load R bilan bog'liq. Lekin bu qatorda D uchun hisoblagich yo'q. Buni tekshiramiz: `dd oflag=direct` D holatida turganda `top` sarlavhasini va `ps` dagi holatlar sanog'ini yonma-yon olamiz:
+`Tasks:` qatori: 2 running, 112 sleeping, 0 stopped, 8 zombie. Load average 1.94 va CPU 55% idle: bu holda load R bilan bog'liq. Lekin bu qatorda D uchun hisoblagich yo'q. Buni tekshiramiz: uchta `dd oflag=direct` D holatida turganda bitta `top` chiqishini olib, sarlavhani va shu chiqishdagi `S` ustuni sanog'ini solishtiramiz (ikki alohida buyruq emas, shunda sonlar bir lahzaga tegishli bo'ladi):
 
 ```bash
-top -b -n1 | sed -n 2p
-ps -eo stat= | cut -c1 | sort | uniq -c | tr '\n' ' '
+top -b -n1 -w 200 > /tmp/l19top.txt
+sed -n 2p /tmp/l19top.txt
+awk 'NR>7 {print $8}' /tmp/l19top.txt | sort | uniq -c | tr '\n' ' '
 ```
 
 ```text
-Tasks: 128 total,   5 running, 123 sleeping,   0 stopped,   0 zombie
-      3 D      57 I       5 R      66 S 
+Tasks: 107 total,   1 running, 106 sleeping,   0 stopped,   0 zombie
+      3 D      55 I       1 R      48 S 
 ```
 
-`ps` uchta `D` jarayonni ko'rsatdi (dd'ning o'zi va kernel'ning ishchi oqimlari), `top` esa 123 sleeping yozdi: bu 66 `S` va 57 `I` yig'indisi. D jarayonlar sarlavhadagi hech bir hisoblagichga tushmadi (procps manba kodida ham `D` alohida `disk_sleep` hisoblagichida, `top` uni chop etmaydi). Demak sarlavhadagi "sleeping" kernel thread'larning `I` holatini ham o'z ichiga oladi va D'ni yashiradi: D jarayonlarni `ps` yoki `vmstat` ning `b` ustuni bilan qidiring.
+Ro'yxatda uchta `D` bor (`dd` lar), lekin sarlavhada `D` uchun alohida hisoblagich yo'q: `106 sleeping` = 3 `D` + 55 `I` + 48 `S`. Demak `top` sarlavhasidagi "sleeping" uzilmaydigan uyquni (D) va kernel thread'larning `I` holatini ham o'z ichiga oladi va D'ni alohida ko'rsatmaydi: D jarayonlarni `ps` (`STAT` bo'yicha) yoki `vmstat` ning `b` ustuni bilan qidiring.
 
 ### Model: jarayon holatlari orqali
 

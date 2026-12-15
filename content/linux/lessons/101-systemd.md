@@ -195,7 +195,7 @@ Bu muammolarning ildizi bitta: "A ishga tushishidan oldin B tayyor bo'lsin" va "
 
 ### PID 1 va unit
 
-systemd - system and service manager: kernel birinchi user space jarayonini (PID 1) ishga tushirgach, boot'ning qolgan qismi shu jarayonning ishi. U xizmatlarni parallel boshlaydi, ularni cgroup'larda kuzatadi (94-95-darslar), jarayon tushsa qayta ishga tushiradi va to'xtatganda butun guruhini yig'adi. Bu mashinada PID 1 systemd emas, shuning uchun `systemctl` ishlamaydi (u bilan ishlaydigan buyruqlar quyida chiqishsiz keltiriladi); biz unit fayllarni va `systemd-analyze verify` kabi fayl bilan ishlaydigan asboblarni ishlatamiz.
+systemd - system and service manager: kernel birinchi user space jarayonini (PID 1) ishga tushirgach, boot'ning qolgan qismi shu jarayonning ishi. U xizmatlarni parallel boshlaydi, ularni cgroup'larda kuzatadi (95-96-darslar), jarayon tushsa qayta ishga tushiradi va to'xtatganda butun guruhini yig'adi. Bu mashinada PID 1 systemd emas, shuning uchun `systemctl` ishlamaydi (u bilan ishlaydigan buyruqlar quyida chiqishsiz keltiriladi); biz unit fayllarni va `systemd-analyze verify` kabi fayl bilan ishlaydigan asboblarni ishlatamiz.
 
 Boshqariladigan har narsa **unit** deyiladi va u oddiy ini-uslubidagi matn fayl bilan tavsiflanadi. Unit turi fayl kengaytmasidan ma'lum: `service` (jarayon), `socket` (tinglovchi socket), `timer` (vaqt bo'yicha ishga tushirish, 104-dars), `mount` va `automount`, `swap`, `device`, `path` (fayl o'zgarishini kuzatish), `slice` va `scope` (cgroup guruhlari) hamda `target`. Fayl uch bo'limdan iborat bo'lishi mumkin: `[Unit]` (umumiy: tavsif, dependency'lar), turga xos bo'lim (`[Service]`, `[Timer]` va hokazo) va `[Install]` (unit'ni qanday yoqish).
 

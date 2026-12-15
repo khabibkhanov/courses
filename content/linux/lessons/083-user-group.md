@@ -40,11 +40,11 @@ quiz:
     explain: "Fayl tizimi tekshiruvi FSUID, FSGID va supplementary group'larga tayanadi. Effective UID o'zgarganda kernel filesystem UID'ni avtomatik shunga tenglaydi, shuning uchun setuid-root dasturda fayllar root huquqi bilan ochiladi. Real UID esa 'kim ishga tushirdi' ma'lumoti va signal yuborish ruxsatlarida ishtirok etadi."
   - q: "Foydalanuvchi `l83ops` guruhiga `usermod -aG` bilan qo'shildi, lekin ochiq SSH sessiyasida `id` yangi guruhni ko'rsatmaydi va fayl ochilmaydi. Nima uchun va nima qilish kerak?"
     options:
+      - "Supplementary group'lar jarayon yaratilganda (login'da) credential'ga nusxalanadi; mavjud jarayonlar eskisini saqlaydi, shuning uchun qayta login (yoki `newgrp`/yangi sessiya) kerak"
       - "Kernel guruh ro'yxatini har 24 soatda yangilaydi, kutish kerak"
       - "Guruh a'zoligi `/etc/group` ga yozilmagan, buyruq xato bergan"
-      - "Supplementary group'lar jarayon yaratilganda (login'da) credential'ga nusxalanadi; mavjud jarayonlar eskisini saqlaydi, shuning uchun qayta login (yoki `newgrp`/yangi sessiya) kerak"
       - "Guruh qo'shish faqat reboot'dan keyin ishlaydi"
-    answer: 2
+    answer: 0
     explain: "Guruh ro'yxati login paytida o'rnatilib, `fork()` orqali bolalarga meros qoladi. Fayl o'zgargani ochiq sessiyaga ta'sir qilmaydi. Shuning uchun systemd servis yoki uzoq yashovchi jarayon uchun guruh qo'shilgach servisni qayta ishga tushirish kerak. Reboot shart emas."
   - q: "Node.js servis `nobody` (UID 65534) sifatida ishlaydi, `/var/lib/app` esa UID 1000 ga tegishli, rejimi `0750`. Servis o'qiy oladimi?"
     options:
@@ -57,10 +57,10 @@ quiz:
   - q: "`useradd` bilan yangi hisob yaratganda `/etc/subuid` ga `l83app:100000:65536` yozuvi tushdi. Bu nimaga kerak?"
     options:
       - "Foydalanuvchining parol xeshini saqlaydi"
-      - "Foydalanuvchi ishlata oladigan qo'shimcha UID diapazoni: user namespace'da rootless konteyner uchun UID xaritalash (94-darsda)"
       - "Disk kvotasini bildiradi"
       - "Foydalanuvchining maksimal jarayonlar sonini bildiradi"
-    answer: 1
+      - "Foydalanuvchi ishlata oladigan qo'shimcha UID diapazoni: user namespace'da rootless konteyner uchun UID xaritalash (94-darsda)"
+    answer: 3
     explain: "`/etc/subuid` va `/etc/subgid` foydalanuvchiga 100000 dan boshlanuvchi 65536 ta UID/GID ajratadi. Rootless Docker/Podman user namespace ichida shu diapazonni 0..65535 ga xaritalaydi. Parol xeshi shadow'da, kvota va limitlar boshqa mexanizmlarda."
 task:
   title: "id chiqishini tiklash"

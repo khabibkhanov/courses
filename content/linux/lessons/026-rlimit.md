@@ -183,7 +183,7 @@ NOFILE   max number of open files 20000 20000 files
 NPROC    max number of processes  64259 64259 processes
 ```
 
-Stack soft limit 8388608 bayt = 8192 KB (21-darsda thread stack'i shu qiymatdan 8392704 baytli `mmap` bo'lib chiqqan edi), hard esa cheksiz. Core fayl soft limiti 0: bu muhitda jarayon crash bo'lsa ham core fayl yozilmaydi. `NOFILE` 20000 ikki qiymat ham teng, ya'ni jarayon bu limitni ko'tara olmaydi. Hamma jarayonda ham bir xil emas: `grep "open files" /proc/1/limits /proc/$$/limits` bu mashinada PID 1 uchun `65536`, joriy shell uchun `20000` ni ko'rsatdi. Limit har jarayonga alohida beriladi.
+Stack soft limit 8388608 bayt = 8192 KB (21-darsda thread stack'i shu qiymatdan 8392704 baytli `mmap` bo'lib chiqqan edi), hard esa cheksiz. Core fayl soft limiti 0: bu muhitda jarayon crash bo'lsa ham core fayl yozilmaydi. `NOFILE` 20000 ikki qiymat ham teng, ya'ni imtiyozsiz jarayon bu limitni ko'tara olmaydi. Hamma jarayonda ham bir xil emas: `grep "open files" /proc/1/limits /proc/$$/limits` bu mashinada PID 1 uchun `65536`, joriy shell uchun `20000` ni ko'rsatdi. Limit har jarayonga alohida beriladi.
 
 ## Chuqurroq: soft va hard qoidalari, EMFILE, meros va manbalar
 

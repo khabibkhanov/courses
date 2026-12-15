@@ -372,7 +372,7 @@ katalogga link: EPERM: katalogga hard link qilib bo'lmaydi
 }
 ```
 
-Birinchi jadvalda `data.log` va `data.hard` bir inode (`4`) va link soni 2, symlink alohida inode'da. Model inode raqamlarini real ext4'dan boshqacha ajratadi (real fayl tizimida birinchi bo'sh inode 11 dan boshlanadi, modelda 3 dan), lekin tuzilma bir xil. `unlink` dan keyin link soni 1 ga tushadi, hard link orqali ma'lumot o'qiladi, symlink esa `ENOENT` beradi. `df` natijasida 3 ta blok band: ildiz katalog, `/srv` katalogi va faylning bitta bloki. Band inode'lar 4 ta: ildiz, `/srv`, fayl va symlink.
+Birinchi jadvalda `data.log` va `data.hard` bir inode (`4`) va link soni 2, symlink alohida inode'da. Model inode raqamlarini real ext4'dan boshqacha ajratadi (real ext4'da 1-10 inode'lar zaxiralangan, 11 `lost+found` ga ketadi va oddiy fayllar 12 dan boshlanadi; modelda 3 dan), lekin tuzilma bir xil. `unlink` dan keyin link soni 1 ga tushadi, hard link orqali ma'lumot o'qiladi, symlink esa `ENOENT` beradi. `df` natijasida 3 ta blok band: ildiz katalog, `/srv` katalogi va faylning bitta bloki. Band inode'lar 4 ta: ildiz, `/srv`, fayl va symlink.
 
 ### Laboratoriya: yo'lni hal qilish va releases/current
 

@@ -53,7 +53,7 @@ quiz:
       - "`0x0000800000000000`"
       - "`0x0000000000400000`"
     answer: 2
-    explain: "4 darajali page table'da 48 bit ishlatiladi: 47-bit ustidagi barcha bitlar bir xil bo'lishi kerak. `0x0000800000000000` da 47-bit 1, undan yuqorilari 0, shuning uchun u canonical emas va protsessor general protection xatosi beradi. Birinchi manzil user yarmida (stack), ikkinchisi kernel yarmida (vsyscall sahifasi, user rejimda ochilmaydi, lekin canonical), to'rtinchisi oddiy past manzil."
+    explain: "4 darajali page table'da 48 bit ishlatiladi: 47-bit ustidagi barcha bitlar bir xil bo'lishi kerak. `0x0000800000000000` da 47-bit 1, undan yuqorilari 0, shuning uchun u canonical emas va protsessor general protection xatosi beradi. Birinchi manzil user yarmida (stack), ikkinchisi kernel yarmida va canonical (u eski vsyscall sahifasi: maps da `--xp`, ya'ni faqat bajarish ruxsati bilan ko'rinadi), to'rtinchisi oddiy past manzil."
   - q: "Jarayonning `maps` ida `[heap]` hududi 132 kB, lekin kod `malloc` bilan jami 300 MB so'ragan. Eng ehtimolli tushuntirish?"
     options:
       - "malloc 300 MB ni ham `brk` bilan beradi, `maps` esa noto'g'ri ko'rsatadi"
@@ -366,7 +366,7 @@ Bu darsdagi bilim "xarita" haqida, shuning uchun uni noto'g'ri qo'llash xavfi ha
 - **VSZ bo'yicha alarm qo'ymang.** `VmSize` mmap bilan zahiralangan hududlarni ham sanaydi. Garbage-collected runtime'lar (Go, JVM, V8) bu raqamni katta qilib qo'yadi. Production monitoring'ida RSS va konteyner uchun cgroup xotira hisobi (`memory.current`) ishlatiladi.
 - **ASLR'ni o'chirmang.** Debug qulayligi uchun `randomize_va_space=0` qilib qoldirsangiz, hujumchi manzillarni oldindan biladi. Kerak bo'lsa bitta jarayon uchun `setarch -R` yoki `gdb` ning standart xulqidan foydalaning.
 - **Manzilni identifikator sifatida saqlamang.** Log'ga yozilgan `0x7f...` manzil boshqa ishga tushirishda ma'nosiz. Funksiyani aniqlash uchun `binary + offset` yoki symbol ishlating (`addr2line`, `gdb info symbol`).
-- **Stack'ni katta massivlar uchun ishlatmang.** 8 MiB limit oddiy. Bir necha megabaytlik lokal massiv (`char buf[4<<20]`) `SIGSEGV` beradi. Thread stack'i odatda ham shu limit atrofida bo'ladi (53-dars).
+- **Stack'ni katta massivlar uchun ishlatmang.** 8 MiB limit oddiy. 8 MiB dan katta lokal massiv (`char buf[16<<20]`) `SIGSEGV` beradi. Thread stack'i odatda ham shu limit atrofida bo'ladi (21-dars).
 - **`maps` faylini tez-tez o'qimang.** Har o'qishda kernel jarayonning VMA daraxtini aylanadi va xotira lock'ini ushlaydi. Monitoring agentida har soniyada minglab jarayon uchun `maps` o'qish tizimni sekinlashtiradi; `smaps_rollup` yengilroq.
 
 ## Production'da

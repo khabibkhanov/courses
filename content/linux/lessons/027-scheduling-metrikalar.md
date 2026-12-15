@@ -41,7 +41,7 @@ quiz:
       - "A bloklanguncha, tugaguncha yoki sched_yield() chaqirguncha kutadi; bir xil priority'li FIFO job'ni hech kim siqib chiqarmaydi"
       - "A 100 ms ishlagach CFS uni almashtiradi"
     answer: 2
-    explain: "sched(7): SCHED_FIFO time slicing'siz; job faqat bloklanganda, yuqoriroq priority'li job tomonidan siqib chiqarilganda yoki sched_yield() da CPU'ni beradi. Shu sabab darsdagi real o'lchovda B va C 600 ms dan ko'proq kutdi. CFS/EEVDF faqat SCHED_OTHER uchun, real-time siyosatlar ulardan oldin turadi."
+    explain: "sched(7): SCHED_FIFO time slicing'siz; job faqat bloklanganda, yuqoriroq priority'li job tomonidan siqib chiqarilganda yoki sched_yield() da CPU'ni beradi. Shu sabab darsdagi real o'lchovda B va C, A tugamaguncha (t=613 ms gacha) ishga tusha olmadi. CFS/EEVDF faqat SCHED_OTHER uchun, real-time siyosatlar ulardan oldin turadi."
   - q: "O'rtacha response time'ni kamaytirish uchun scheduler nima qilishi kerak va bu nimaga olib kelishi mumkin?"
     options:
       - "Job'larni tez-tez almashtirishi kerak: har job tezroq birinchi marta CPU oladi, lekin uzun job'lar uchun turnaround va context switch narxi o'sadi"

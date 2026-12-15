@@ -37,7 +37,7 @@ quiz:
       - "To'rtta `pbkdf2` libuv threadpool'ning hamma 4 ta worker'ini band qildi, `readFile` navbatda qoldi"
       - "Node.js bir vaqtda faqat bitta async amalni bajaradi"
     answer: 2
-    explain: "Default pool 4 thread. `pbkdf2` ham, `fs.readFile` ham shu pool'dan o'tadi, shuning uchun beshinchi ish worker bo'shashini kutadi. Event loop'ning o'zi band emas: `net.connect` shu paytda 2-6 ms oldi. Yechim: og'ir ishni alohida `worker_threads`'ga yoki `UV_THREADPOOL_SIZE`ni oshirish (CPU yadrolari chegarasida)."
+    explain: "Default pool 4 thread. `pbkdf2` ham, `fs.readFile` ham shu pool'dan o'tadi, shuning uchun beshinchi ish worker bo'shashini kutadi. Event loop'ning o'zi band emas: `net.connect` shu paytda 2 ms oldi. Yechim: og'ir ishni alohida `worker_threads`'ga yoki `UV_THREADPOOL_SIZE`ni oshirish (CPU yadrolari chegarasida)."
   - q: "Ikki thread bitta `n` hisoblagichiga `load`, keyin `store(v+1)` qiladi. Modelda 6 ta interleaving'dan nechtasi `n = 1` beradi va nega bu yomon?"
     options:
       - "Hech biri: har amal atomik"

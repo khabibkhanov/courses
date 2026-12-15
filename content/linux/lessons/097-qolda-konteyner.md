@@ -61,7 +61,7 @@ quiz:
       - "Xatti-harakat aniqlanmagan (undefined): kernel hujjati upper va work yo'llarini bir vaqtda bir nechta overlay'ga berishni taqiqlaydi"
       - "Faqat o'qish rejimida ishlaydi"
     answer: 2
-    explain: "overlayfs hujjati: upper layer va/yoki workdir boshqa overlay mount'da ishlatilayotgan bo'lsa, xatti-harakat aniqlanmagan. Shuning uchun har konteynerga o'z upper va work katalogi beriladi, lower qatlamlar esa umumiy bo'la oladi."
+    explain: "overlayfs hujjati: upper layer va/yoki workdir boshqa overlay mount'da ishlatilayotgan bo'lsa, xatti-harakat aniqlanmagan. Kernel ikkinchi mount'ni har doim rad etmaydi (bu mashinada 6.18 mount'ni qabul qilib, `dmesg` ga ogohlantirish yozdi). Shuning uchun har konteynerga o'z upper va work katalogi beriladi, lower qatlamlar esa umumiy bo'la oladi."
   - q: "Qo'lda yasalgan konteynerda ichkaridagi `root` uchun host'ga nisbatan qanday xavf bor?"
     options:
       - "Xavf yo'q: pivot_root hamma narsani ajratadi"

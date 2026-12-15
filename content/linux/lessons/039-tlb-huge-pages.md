@@ -336,7 +336,7 @@ check("reach 2 MiB bilan", () => reach(64, 2 ** 21) === 134217728);
 
 ## Qachon qo'llamaslik kerak
 
-- **THP `always` ni hamma uchun yoqmang.** Kernel hujjati ham `madvise` ni default qiladi: xotirani ko'p yeyish xavfi bor dasturlar o'zi tanlasin. Ma'lumotlar bazalari (Redis, MongoDB va boshqa), ayniqsa fork yoki tarqoq kichik obyekt bilan ishlaydiganlar, THP'ni o'chirishni tavsiya qiladi. Qaror o'z yukingizda o'lchov bilan qilinadi.
+- **THP `always` ni hamma uchun yoqmang.** Bu mashinada default `madvise` (kernel hujjatida `defrag` uchun `madvise` default deb yozilgan, `enabled` ning boshlang'ich qiymati esa kernel build sozlamasiga bog'liq): xotirani ko'p yeyish xavfi bor dasturlar o'zi tanlasin. Ma'lumotlar bazalari (Redis, MongoDB va boshqa), ayniqsa fork yoki tarqoq kichik obyekt bilan ishlaydiganlar, THP'ni o'chirishni tavsiya qiladi. Qaror o'z yukingizda o'lchov bilan qilinadi.
 - **THP'ni kechikishga sezgir servisda sinamasdan yoqmang.** `defrag` rejimi (`always`, `defer+madvise`) allocation'ni compaction'ni kutishga majbur qilishi mumkin: bu p99 sakrashlari.
 - **Kichik xotirali va qisqa umrli jarayonlarga foyda bermaydi.** 2 MiB dan kichik hududlar uchun THP ishlamaydi (tekislash va hajm talabi). Node.js worker'ida heap'ning katta qismi V8 tomonidan boshqariladi; foyda alohida o'lchanadi.
 - **hugetlbfs pool'ni "ehtiyot uchun" katta qilmang.** Ajratilgan sahifalar boshqa maqsadga ishlatilmaydi va swap'ga chiqmaydi. Hajmni `shared_buffers` kabi aniq talab bo'yicha hisoblang; ortiqchasi oddiy xotirani kamaytiradi.

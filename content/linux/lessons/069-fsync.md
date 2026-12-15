@@ -44,14 +44,14 @@ quiz:
       - "Fayl tizimi albatta buziladi va `fsck` talab qilinadi"
     answer: 2
     explain: "Atomiklik va chidamlilik boshqa narsalar. Tmp fsync qilingani uchun yangi fayl to'liq, rename esa har doim butun yoki umuman yo'q. Shuning uchun natija eski yoki yangi, aralash emas. Lekin `fsync(katalog)` bo'lmasa, rename kerakli commit'ga hali tushmagan bo'lishi va qayta yuklashdan keyin eski versiya ko'rinishi mumkin. Laboratoriyada C naqshi shuni ko'rsatdi."
-  - q: "`fdatasync` o'rniga `fsync` qachon sezilarli farq beradi va nega darsdagi o'lchovda `append + fdatasync` doimo tezroq bo'lmadi?"
+  - q: "`fdatasync` o'rniga `fsync` qachon sezilarli farq beradi va nega darsdagi o'lchovda `fdatasync` ustunligi katta va barqaror chiqmadi?"
     options:
       - "`fdatasync` doim 10 baravar tez"
       - "`fdatasync` ma'lumotni keyingi o'qishga kerak bo'lmagan metadata'siz yozadi (masalan, `mtime`), lekin o'lcham o'zgarsa (append) uni baribir yozadi. Shuning uchun append'da tejash kam, joyida qayta yozishda ko'proq bo'lishi mumkin"
       - "`fdatasync` o'qish uchun, `fsync` yozish uchun"
       - "`fdatasync` faqat ma'lumotni yozadi, metadata'ni ham, o'lchamni ham yozmaydi"
     answer: 1
-    explain: "fsync(2): fdatasync metadata'ni, uni keyingi o'qish uchun zarur bo'lmasa, yozmaydi. `st_size` o'zgarishi (ftruncate, append) esa metadata flush'ini talab qiladi. Real o'lchovlarda farq shovqin ichida qoldi: ikki ishga tushirishning birida `append + fdatasync` sekinroq chiqdi."
+    explain: "fsync(2): fdatasync metadata'ni, uni keyingi o'qish uchun zarur bo'lmasa, yozmaydi. `st_size` o'zgarishi (ftruncate, append) esa metadata flush'ini talab qiladi. Real o'lchovlarda farq shovqin ichida qoldi: append'da `fdatasync` 10-25% tezroq, joyida yozishda esa ikkinchi ishga tushirishda deyarli teng chiqdi."
   - q: "Ext4 `auto_da_alloc` ni default yoqadi. Bu ilova `fsync` ni tashlab qo'yishi mumkin degani emasmi?"
     options:
       - "Yo'q, mumkin emas: bu faqat xato ilovalar uchun yumshatuvchi evristika. `replace-via-rename` va `replace-via-truncate` naqshlarini topib, ma'lumot bloklarini rename commit'idan oldin yozishga majbur qiladi, lekin faqat ext4 va faqat shu naqshlarda, boshqa fayl tizimlarida va boshqa holatlarda kafolat yo'q"

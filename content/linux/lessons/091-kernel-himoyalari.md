@@ -56,11 +56,11 @@ quiz:
     explain: "Real mashinada `kptr_restrict=0`, `perf_event_paranoid=2`. Kernel manbasida (`kernel/ksyms_common.c`, `kallsyms_show_value`) `kptr_restrict == 0` bo'lsa manzil faqat `perf_event_paranoid <= 1` bo'lganda yoki jarayonda `CAP_SYSLOG` bo'lganda ko'rsatiladi. Kuzatuv ham shu: oddiy foydalanuvchi `0000000000000000 T _text`, root `ffffffff81000000 T _text` ko'rdi. Xulosa: kernel manzillarini sizdirmaslik bir necha sozlama birgalikda ishlashiga bog'liq."
   - q: "Bu mashinada `CONFIG_RANDOMIZE_BASE=y`, lekin `/proc/kallsyms` da `_text` = `ffffffff81000000`. Bu nimani bildiradi?"
     options:
-      - "KASLR kompilyatsiya qilingan, lekin bu boot'da kernel bazasi siljitilmagan: `_text` x86-64 ning randomizatsiyasiz default manzilida"
       - "KASLR 2^64 variant orasidan aynan shu manzilni tanladi"
+      - "KASLR kompilyatsiya qilingan, lekin bu boot'da kernel bazasi siljitilmagan: `_text` x86-64 ning randomizatsiyasiz default manzilida"
       - "Kernel bazasi doim `ffffffff81000000` bo'lishi shart"
       - "KASLR faqat modullarga tegishli"
-    answer: 0
+    answer: 1
     explain: "Kernel hujjati: `CONFIG_RANDOMIZE_BASE` kernel bazasini boot paytida siljitadi. `ffffffff81000000` randomizatsiyasiz default joy bo'lgani uchun u KASLR ishlamaganini ko'rsatadi. Sababini men tekshirmadim (Firecracker kernelni to'g'ridan-to'g'ri yuklashi mumkin), faqat kuzatdim. Production serverda `_text` har boot'da boshqacha bo'lishi kerak; `nokaslr` parametri va `/proc/kallsyms` shuni tekshirishga yordam beradi."
 task:
   title: "Canary'ni bayt-ma-bayt tiklash"
