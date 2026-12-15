@@ -30,84 +30,37 @@ const ACCENTS = ["#2a5bd7", "#0d8a6a", "#d2532d"];
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-type Layer = "nodes" | "flows" | "failures";
-type Vol = { n: number; title: string; layer: Layer; accent: string; modules: string[] };
+type Vol = { n: number; title: string; accent: string; modules: string[] };
 
 /* ------------------------------------------------------------------ grafika */
 
-// Consistent hashing halqasi - system design'ning eng tanish belgisi. Uchala jildda bir xil halqa,
-// har jildda boshqa hikoya: I - tugunlar va kalitlar, II - replikatsiya (har oraliq keyingi 3 tugunda),
-// III - bitta tugun yiqilgan, uning oralig'ini qo'shnisi oladi.
-const CX = 300, CY = 300, R = 210;
-const NODE_ANGLES = [-90, -40, 5, 50, 100, 150, 195, 240]; // daraja, soat yo'nalishi bo'yicha
-const KEY_ANGLES = [-68, -20, 28, 72, 125, 172, 218, 262, -55, 38, 140, 205];
-const pt = (deg: number, r = R) => [CX + r * Math.cos((deg * Math.PI) / 180), CY + r * Math.sin((deg * Math.PI) / 180)] as const;
-/** Soat yo'nalishi bo'yicha yoy a dan b gacha, r radiusda. */
-const arc = (a: number, b: number, r: number) => {
-  const span = (((b - a) % 360) + 360) % 360;
-  const [x1, y1] = pt(a, r), [x2, y2] = pt(a + span, r);
-  return `M${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${span > 180 ? 1 : 0} 1 ${x2.toFixed(1)},${y2.toFixed(1)}`;
-};
-const nextNode = (deg: number) => {
-  const norm = (d: number) => ((d % 360) + 360) % 360;
-  return NODE_ANGLES.map((a, i) => ({ i, d: norm(a - deg) })).sort((x, y) => x.d - y.d)[0].i;
-};
+// Partitsiyalar setkasi: 8x6 katak - shardlar. "a" urg'u rangli, "k" qora, "x" bo'sh qolgan (yiqilgan) shard,
+// "." band emas. Har jild o'z hikoyasi: I - bitta kalit diapazoni shardlar bo'ylab, II - replikalar sochilgan,
+// III - bitta ustun (replika zanjiri) va undagi yiqilgan shard.
+const GRIDS = [
+  ["aak....k", ".aa....k", ".kaa....", "...aa.k.", ".k..aakk", ".....aa."],
+  ["a..a..a.", ".akka.ka", "..a..a.k", "a..akka.", "kak.a..a", "..a..a.."],
+  ["..k.ka..", "...kka..", "....kxk.", "k....ak.", "..k..a..", "kk...a.."],
+];
+/** Kindle (butun kitob): uch jild naqshi bitta setkada, har biri o'z rangida. */
+const KINDLE_GRID = ["0a1.2.1k", ".0a1.k2.", "1.0a.2k1", ".k.0a2.1", "k1..0a1k", "..1..0a."];
 
-function ring(kind: Layer, accent: string, id: string): string {
-  const ticks = Array.from({ length: 120 }, (_, i) => {
-    const a = i * 3, long = i % 10 === 0;
-    const [x1, y1] = pt(a, R + 8), [x2, y2] = pt(a, R + (long ? 20 : 13));
-    return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${long ? C.ink : C.rule}" stroke-width="${long ? 1.4 : 1}"/>`;
-  }).join("");
-  const guides = [R - 46, R - 92, R - 138].map((r) => `<circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="${C.faint}" stroke-width="1"/>`).join("");
-  const down = kind === "failures" ? 3 : -1;
-
-  let bands = "";
-  if (kind === "flows" || kind === "failures") {
-    // har tugun oralig'i (oldingi tugundan shu tugungacha) ichki halqalarda: replikalar
-    NODE_ANGLES.forEach((a, i) => {
-      const prev = NODE_ANGLES[(i + NODE_ANGLES.length - 1) % NODE_ANGLES.length];
-      const reps = kind === "flows" ? 3 : 1;
-      for (let k = 0; k < reps; k++) {
-        const r = R - 23 - k * 46;
-        const owner = (i + k) % NODE_ANGLES.length;
-        const failed = owner === down;
-        bands += `<path d="${arc(prev + 2, a - 2, r)}" fill="none" stroke="${failed ? C.rule : accent}" stroke-width="${failed ? 10 : 14}" stroke-opacity="${failed ? 1 : 0.9 - k * 0.28}" ${failed ? 'stroke-dasharray="3 5"' : ""}/>`;
-      }
-    });
-    if (kind === "failures") {
-      // yiqilgan tugun oralig'ini keyingi tugun oladi
-      const a = NODE_ANGLES[down], b = NODE_ANGLES[down + 1], prev = NODE_ANGLES[down - 1];
-      bands += `<path d="${arc(prev + 2, b - 2, R - 52)}" fill="none" stroke="${accent}" stroke-width="14"/>`;
-      const [lx, ly] = pt((a + b) / 2, R - 82);
-      bands += `<text x="${lx}" y="${ly}" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="${accent}">handoff</text>`;
-    }
-  }
-
-  let keys = "";
-  if (kind === "nodes") {
-    keys = KEY_ANGLES.map((k) => {
-      const owner = NODE_ANGLES[nextNode(k)];
-      const [x, y] = pt(k, R - 34);
-      return `<path d="${arc(k, owner - 4, R - 34)}" fill="none" stroke="${accent}" stroke-width="2" marker-end="url(#a${id})"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${C.ink}"/>`;
-    }).join("");
-  }
-
-  const nodes = NODE_ANGLES.map((a, i) => {
-    const [x, y] = pt(a);
-    const [lx, ly] = pt(a, R + 40);
-    const failed = i === down;
-    const mark = failed
-      ? `<rect x="${x - 13}" y="${y - 13}" width="26" height="26" fill="${C.paper}" stroke="${accent}" stroke-width="2.4"/><path d="M${x - 7},${y - 7} L${x + 7},${y + 7} M${x + 7},${y - 7} L${x - 7},${y + 7}" stroke="${accent}" stroke-width="2.6"/>`
-      : `<rect x="${x - 13}" y="${y - 13}" width="26" height="26" fill="${kind === "nodes" ? accent : C.ink}"/>`;
-    return `${mark}<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="${C.muted}">n${i + 1}</text>`;
-  }).join("");
-
-  return `<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
-<defs><marker id="a${id}" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="${accent}"/></marker></defs>
-${guides}<circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="${C.ink}" stroke-width="2"/>${ticks}${bands}${keys}${nodes}
-</svg>`;
+function grid(rows: string[], color: (ch: string) => string | null): string {
+  const cells = rows
+    .join("")
+    .split("")
+    .map((ch) => {
+      if (ch === "x") return `<i class="x"></i>`;
+      const c = color(ch);
+      return `<i${c ? ` style="background:${c}"` : ""}></i>`;
+    })
+    .join("");
+  return `<div class="grid" style="grid-template-columns:repeat(${rows[0].length},1fr)">${cells}</div>`;
 }
+
+const volGrid = (vol: Vol) => grid(GRIDS[(vol.n - 1) % GRIDS.length], (ch) => (ch === "a" ? vol.accent : ch === "k" ? C.ink : null));
+const kindleGrid = () =>
+  grid(KINDLE_GRID, (ch) => (/[0-2]/.test(ch) ? ACCENTS[Number(ch)] : ch === "a" ? ACCENTS[0] : ch === "k" ? C.ink : null));
 
 /* ------------------------------------------------------------------ sahifalar */
 
@@ -119,15 +72,14 @@ function splitTitle(title: string) {
 /** Old muqova: kengligi har xil bo'lishi mumkin (qog'oz 7", Kindle 6.25"), balandlik 10". */
 function front(cfg: BookConfig, vol: Vol | null, width: number, height: number): string {
   const t = splitTitle(cfg.title);
-  const accent = vol?.accent ?? ACCENTS[0];
-  const label = vol ? `${ROMAN[vol.n]} jild` : "To'liq nashr";
-  const vtitle = vol ? vol.title : "I–III jildlar";
+  const accent = vol?.accent ?? C.ink;
+  const label = vol ? `${ROMAN[vol.n]} jild · ${vol.title}` : "To'liq nashr · I–III jildlar";
   return `<div class="front" style="width:${width}in;height:${height}in;--acc:${accent}">
-  <div class="top"><span>${label}</span><span>${esc(vtitle)}</span></div>
-  <h1 style="font-size:${(width * 8.85).toFixed(1)}pt">${esc(t.main)}</h1>
+  ${vol ? volGrid(vol) : kindleGrid()}
+  <div class="vlabel">${esc(label)}</div>
+  <h1 style="font-size:${(width * 8.6).toFixed(1)}pt">${esc(t.main)}</h1>
   ${t.rest ? `<div class="rest">${esc(t.rest)}</div>` : ""}
-  <div class="art">${ring(vol?.layer ?? "flows", accent, vol ? `f${vol.n}` : "k")}</div>
-  <div class="band"><div class="sub">${esc(cfg.subtitle)}</div><div class="author">${esc(cfg.author)}</div></div>
+  <div class="foot"><div class="author">${esc(cfg.author)}</div><div class="sub">${esc(cfg.subtitle)}</div></div>
 </div>`;
 }
 
@@ -140,22 +92,19 @@ function back(cfg: BookConfig, vol: Vol, all: Vol[]): string {
   <div class="label">Kitob uch jilddan iborat</div>
   <ul class="series">${all.map((v) => `<li class="${v.n === vol.n ? "on" : ""}" style="--c:${v.accent}"><i></i><span>${ROMAN[v.n]}</span>${esc(v.title)}</li>`).join("")}</ul>
   <p class="aud">${esc(c.audience)}</p>
-  <div class="band"><div class="site">${esc(cfg.website.replace(/^https?:\/\//, ""))}</div></div>
+  <div class="foot"><div class="site">${esc(cfg.website.replace(/^https?:\/\//, ""))}</div></div>
 </div>`;
 }
 
 function spine(cfg: BookConfig, vol: Vol, width: number, pages: number): string {
-  if (pages < SPINE_TEXT_MIN_PAGES) return `<div class="spine" style="width:${width}in;--acc:${vol.accent}"><div class="sp-band"></div></div>`;
+  if (pages < SPINE_TEXT_MIN_PAGES) return `<div class="spine" style="width:${width}in;--acc:${vol.accent}"></div>`;
   const t = splitTitle(cfg.title);
   return `<div class="spine" style="width:${width}in;--acc:${vol.accent}">
-  <div class="sp-author">${esc(cfg.author)}</div>
+  <div class="sp-num">${ROMAN[vol.n]}</div>
   <div class="sp-text"><b>${esc(t.main)}</b>${t.rest ? `<span>${esc(t.rest)}</span>` : ""}</div>
-  <div class="sp-band"><span>${ROMAN[vol.n]}</span></div>
+  <div class="sp-author">${esc(cfg.author)}</div>
 </div>`;
 }
-
-/** Pastki rangli band balandligi; old, qalinlik va orqada bir xil - javonda bitta chiziq bo'lib turadi. */
-const BAND = 1.55;
 
 const css = (guides: boolean) => `
 ${fontFaceCss()}
@@ -163,25 +112,20 @@ ${fontFaceCss()}
 html,body{background:${C.paper};color:${C.ink};font-family:"IBM Plex Sans";-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .wrap{display:flex;position:relative;background:${C.paper}}
 .front,.back,.spine{position:relative;display:flex;flex-direction:column}
-.front{padding:0.75in 0.65in 0}
-.top{display:flex;justify-content:space-between;font-family:"IBM Plex Mono";font-size:10pt;letter-spacing:.12em;text-transform:uppercase;
-  border-top:3px solid ${C.ink};padding-top:.1in;color:${C.ink}}
-.top span:first-child{color:var(--acc);font-weight:600}
-h1{font-size:62pt;line-height:.95;font-weight:700;letter-spacing:-.03em;margin-top:.38in}
-.rest{font-size:22pt;line-height:1.15;font-weight:400;color:${C.muted};margin-top:.12in}
-.art{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:.3in 0 .35in}
-.art svg{height:100%;width:auto!important;max-width:100%}
-.band{position:absolute;left:-${BLEED}in;right:-${BLEED}in;bottom:-${BLEED}in;height:${BAND + BLEED}in;background:var(--acc);color:#fff;
-  padding:.32in calc(0.65in + ${BLEED}in) calc(.45in + ${BLEED}in);display:flex;flex-direction:column;justify-content:space-between}
-.front .band{left:0;right:-${BLEED}in;padding-left:.65in}
-.back .band{left:-${BLEED}in;right:0}
-.front .art{margin-bottom:${BAND}in}
-.sub{font-size:12pt;letter-spacing:.02em;opacity:.92}
-.author{font-size:17pt;font-weight:600;letter-spacing:.02em}
-.back{width:7in;padding:0.75in 0.65in 0}
+.front{padding:.66in .6in .7in}
+.grid{display:grid;gap:.1in}
+.grid i{aspect-ratio:1;background:${C.faint}}
+.grid i.x{background:${C.paper};outline:2px dashed var(--acc,${ACCENTS[2]});outline-offset:-2px}
+.vlabel{font-family:"IBM Plex Mono";font-size:9pt;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-top:.42in}
+h1{line-height:1;font-weight:700;letter-spacing:-.025em;margin-top:.3in}
+.rest{font-size:19pt;line-height:1.2;font-weight:400;color:${C.muted};margin-top:.1in}
+.foot{margin-top:auto;border-top:2px solid ${C.ink};padding-top:.2in}
+.author{font-size:12.5pt;font-weight:600}
+.sub{font-size:9pt;color:${C.muted};margin-top:.06in}
+.back{width:7in;padding:.66in .6in .7in}
 .blurb p{font-family:"IBM Plex Serif";font-size:10.5pt;line-height:1.55;color:${C.ink};margin-bottom:.12in}
-.blurb p.lead{font-family:"IBM Plex Sans";font-size:15pt;line-height:1.32;font-weight:600;border-top:3px solid ${C.ink};padding-top:.14in}
-.label{font-family:"IBM Plex Mono";font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600;margin:.2in 0 .07in}
+.blurb p.lead{font-family:"IBM Plex Sans";font-size:15pt;line-height:1.32;font-weight:600}
+.label{font-family:"IBM Plex Mono";font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:.2in 0 .07in}
 .modules{list-style:none}
 .modules li{font-size:10.5pt;line-height:1.55;padding-left:.18in;position:relative}
 .modules li:before{content:"";position:absolute;left:0;top:.62em;width:.08in;height:.08in;background:var(--acc)}
@@ -192,14 +136,14 @@ h1{font-size:62pt;line-height:.95;font-weight:700;letter-spacing:-.03em;margin-t
 .series li.on{color:${C.ink};font-weight:600}
 .series li.on i{opacity:1}
 .aud{font-size:9.5pt;line-height:1.5;color:${C.muted};margin-top:.2in;max-width:3.9in}
-.site{font-family:"IBM Plex Mono";font-size:10pt;margin-top:auto}
-.spine{align-items:center;justify-content:space-between;padding-top:.5in;border-left:1px solid ${C.faint};border-right:1px solid ${C.faint}}
-.sp-text{writing-mode:vertical-rl;font-size:18pt;white-space:nowrap;flex:1;display:flex;align-items:center;justify-content:center}
+.back .foot{max-width:3.4in}
+.site{font-family:"IBM Plex Mono";font-size:10pt}
+.spine{align-items:center;justify-content:space-between;padding:.5in 0 .6in;border-left:1px solid ${C.faint};border-right:1px solid ${C.faint}}
+.sp-num{width:.36in;height:.36in;background:var(--acc);color:#fff;font-family:"IBM Plex Mono";font-size:11pt;font-weight:600;display:flex;align-items:center;justify-content:center}
+.sp-text{writing-mode:vertical-rl;font-size:17pt;white-space:nowrap;flex:1;display:flex;align-items:center;justify-content:center}
 .sp-text span{color:${C.muted};font-size:12pt;margin-top:.2in}
 .sp-text b{font-weight:700}
-.sp-author{writing-mode:vertical-rl;font-size:10pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:${C.muted};margin-bottom:.3in}
-.sp-band{align-self:stretch;margin:0 -1px -${BLEED}in;height:${BAND + BLEED}in;background:var(--acc);color:#fff;display:flex;align-items:flex-start;justify-content:center;padding-top:.32in}
-.sp-band span{font-family:"IBM Plex Mono";font-size:18pt;font-weight:600}
+.sp-author{writing-mode:vertical-rl;font-size:9.5pt;font-weight:600;letter-spacing:.06em;color:${C.ink}}
 .g{position:absolute;pointer-events:none;z-index:5}
 .g.line{border:0 dashed #ff3b6b}
 .g.box{border:1.5px dashed #333;background:#fff;color:#333;font:9pt "IBM Plex Sans";display:flex;align-items:center;justify-content:center}
@@ -249,11 +193,9 @@ async function main() {
   if (!cfg.cover) throw new Error("book.yaml da cover: bo'limi yo'q");
   const course = getCourse(cfg.course);
   if (!course) throw new Error(`kurs topilmadi: ${cfg.course}`);
-  const layers: Layer[] = ["nodes", "flows", "failures"];
   const vols: Vol[] = cfg.volumes.map((v, i) => ({
     n: v.n,
     title: v.title ?? `${v.n}-jild`,
-    layer: layers[i % layers.length],
     accent: ACCENTS[i % ACCENTS.length],
     modules: course.modules.filter((m) => v.modules.includes(m.n)).map((m) => m.title),
   }));
