@@ -65,9 +65,12 @@ export function splitSql(sql: string): string[] {
       if (parens > 0) parens--;
       i++;
     } else if (/[A-Za-z_]/.test(c) && !/[\w$]/.test(sql[i - 1] ?? "")) {
-      const word = sql.slice(i).match(/^[A-Za-z_][\w$]*/)![0].toLowerCase();
-      const head = sql.slice(start, i).replace(/--[^\n]*|\/\*[\s\S]*?\*\//g, "");
-      if (word === "begin" && /^\s*create\s+(or\s+replace\s+)?(function|procedure)\b/i.test(head)) blocks++;
+      // Sticky regex: qolgan matnni har so'z uchun nusxalamaydi.
+      const re = /[A-Za-z_][\w$]*/y;
+      re.lastIndex = i;
+      const word = re.exec(sql)![0].toLowerCase();
+      const head = () => sql.slice(start, i).replace(/--[^\n]*|\/\*[\s\S]*?\*\//g, "");
+      if (word === "begin" && /^\s*create\s+(or\s+replace\s+)?(function|procedure)\b/i.test(head())) blocks++;
       else if (word === "case" && blocks > 0) blocks++;
       else if (word === "end" && blocks > 0) blocks--;
       i += word.length;

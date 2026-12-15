@@ -14,7 +14,8 @@ export function pgBundles(text: string): string[] {
   ];
   const out = new Set<string>();
   for (const e of list) {
-    if (!new RegExp(`(?<![\\w-])${e.sql}(?![\\w-])`, "i").test(text)) continue;
+    // Faqat CREATE EXTENSION dagi nom hisoblanadi: GROUP BY CUBE(...) kabi so'zlar bundle yuklatmaydi.
+    if (!new RegExp(`create\\s+extension\\s+(if\\s+not\\s+exists\\s+)?"?${e.sql}"?(?![\\w-])`, "i").test(text)) continue;
     for (const d of e.deps ?? []) out.add(d);
     out.add(e.bundle);
   }

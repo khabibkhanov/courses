@@ -184,7 +184,9 @@ const pgBundles = ${pgBundles.toString()};
 const raw = new Proxy({}, { get: () => (v) => v });
 const loaded = new Map();
 const extension = (name) => {
-  if (!loaded.has(name)) loaded.set(name, import("${PGLITE}contrib/" + name + ".js").then((m) => m[name]));
+  // Yuklash xato bersa keshdan olib tashlanadi: tarmoq tiklangach keyingi ishga tushirish qayta urinadi.
+  if (!loaded.has(name))
+    loaded.set(name, import("${PGLITE}contrib/" + name + ".js").then((m) => m[name], (err) => { loaded.delete(name); throw err; }));
   return loaded.get(name);
 };
 // Keyingi ishga tushirish uchun tayyor turgan bo'sh baza (extension'larsiz): yangi baza yaratish 1-2 soniya oladi.
@@ -214,8 +216,8 @@ self.onmessage = async (e) => {
   let db;
   try {
     db = await fresh(names);
-    const onNotice = (m) => send({ kind: "info", text: (m.severity || "NOTICE") + ": " + m.message });
     let shown = false;
+    const onNotice = (m) => { shown = true; send({ kind: "info", text: (m.severity || "NOTICE") + ": " + m.message }); };
     for (const stmt of splitSql(code)) {
       try {
         for (const r of await db.exec(stmt, { parsers: raw, onNotice, rowMode: "array" })) {
@@ -449,6 +451,10 @@ export function run(
   if (lang === "go" || lang === "rust") return runRemote(lang, code, onOutput, onLoading);
   const kind = lang === "ts" ? "js" : lang;
   let stop = () => {};
+  // Navbatda turgan yoki runtime yuklanayotgan blok to'xtatilsa, kod umuman yuborilmaydi.
+  let cancelled = false;
+  let cancel = () => {};
+  const cancelSignal = new Promise<null>((resolve) => (cancel = () => resolve(null)));
   const done = (async () => {
     let source = code;
     if (kind === "js") {
@@ -462,11 +468,22 @@ export function run(
     }
     // Qayta ishlatiladigan worker bir vaqtda bitta ishni bajaradi: javoblarda ishga tushirish belgisi yo'q,
     // shuning uchun keyingi blok oldingisi tugashini kutadi (aks holda chiqishlar aralashib ketadi).
-    let cancelled = false;
     stop = () => {
       cancelled = true;
+      cancel();
     };
-    const release = kind === "js" ? () => {} : await turn(kind);
+    let release = () => {};
+    if (kind !== "js") {
+      const mine = turn(kind);
+      const got = await Promise.race([mine, cancelSignal]);
+      if (!got) {
+        // Navbat baribir kelganda darhol bo'shatiladi, aks holda keyingi bloklar kutib qoladi.
+        void mine.then((r) => r());
+        onOutput({ kind: "err", text: "Foydalanuvchi to'xtatdi." });
+        return;
+      }
+      release = got;
+    }
     try {
       if (cancelled) return;
       await execute(source);
@@ -488,6 +505,10 @@ export function run(
       return;
     } finally {
       if (firstLoad) onLoading(false);
+    }
+    if (cancelled) {
+      onOutput({ kind: "err", text: "Foydalanuvchi to'xtatdi." });
+      return;
     }
 
     await new Promise<void>((resolve) => {
