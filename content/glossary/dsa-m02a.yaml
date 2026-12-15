@@ -1,0 +1,116 @@
+# DSA kursi, 2-modul (birinchi yarmi) atamalari, darslar: 9-14.
+- term: sig'im
+  aliases: [capacity]
+  uz: "Dinamik massiv yoki hash table uchun xotirada ajratilgan joy soni. Elementlar soni (size) sig'imdan oshmaydi; to'lganda sig'im oshiriladi va elementlar ko'chiriladi."
+  course: dsa
+  lesson: 9
+- term: bo'sh katak
+  aliases: [empty slot, hole, teshik, sparse massiv]
+  uz: "JavaScript massivida mavjud bo'lmagan indeks: u undefined qiymatli element emas. forEach va map uni o'tkazib yuboradi, includes esa undefined deb o'qiydi."
+  course: dsa
+  lesson: 9
+- term: joyida
+  aliases: [in-place, in place]
+  uz: "Yangi massiv yaratmasdan, kirish massivining o'zida o'zgartirish bajaradigan algoritm. Qo'shimcha xotira O(1) bo'ladi."
+  course: dsa
+  lesson: 9
+- term: two pointers
+  aliases: [ikki ko'rsatkich]
+  uz: "Massiv yoki satrda ikkita indeksni yuritish texnikasi: ular qarama-qarshi uchlardan yoki bir yo'nalishda yuradi va har qadamda bittasi siljiydi. Brute force'dagi juftliklar ko'pincha bitta o'tishga qisqaradi."
+  course: dsa
+  lesson: 10
+- term: sliding window
+  aliases: [siljuvchi oyna]
+  uz: "Massiv yoki satrning uzluksiz qismini (oynani) chap va o'ng chegarasi bilan siljitish: har qadamda oynaga bitta element kiradi yoki chiqadi, natija noldan hisoblanmaydi."
+  course: dsa
+  lesson: 11
+- term: prefix sum
+  aliases: [prefiks yig'indi, prefix sum massivi]
+  uz: "P[i + 1] = P[i] + a[i] bo'lgan oldindan hisoblangan massiv. U oraliq yig'indisini ikki elementning ayirmasi (P[r + 1] - P[l]) sifatida O(1) da beradi."
+  course: dsa
+  lesson: 12
+- term: difference array
+  aliases: [farqlar massivi]
+  uz: "Qo'shni elementlar farqi massivi: oraliqqa qiymat qo'shish ikkita katakni o'zgartirishga aylanadi (d[l] += v, d[r + 1] -= v), oxirida prefix sum natijaviy massivni beradi."
+  course: dsa
+  lesson: 12
+- term: o'zgarmas satr
+  aliases: [immutable, immutability, o'zgarmaslik]
+  uz: "Qiymatini o'zgartirib bo'lmaydigan satr: har bir toUpperCase, slice, += kabi amal yangi satr yaratadi va asl satrga tegmaydi."
+  course: dsa
+  lesson: 13
+- term: code unit
+  aliases: [UTF-16 code unit]
+  uz: "UTF-16 kodlashdagi 16 bitli birlik. JavaScript satrining length, indekslash va slice amallari aynan code unit'lar bilan ishlaydi."
+  course: dsa
+  lesson: 13
+- term: code point
+  aliases: [Unicode code point]
+  uz: "Unicode belgisining raqami. BMP belgisi bitta, qolganlari (emoji kabi) ikkita code unit'dan iborat. for...of va Array.from satrni code point bo'yicha yuradi."
+  course: dsa
+  lesson: 13
+- term: surrogate pair
+  aliases: [surrogate juftlik, lone surrogate]
+  uz: "BMP dan tashqari belgini UTF-16 da ifodalaydigan ikkita code unit: yuqori (0xD800-0xDBFF) va past (0xDC00-0xDFFF) surrogate. Juftlikni ikkiga bo'lish yaroqsiz satr hosil qiladi."
+  course: dsa
+  lesson: 13
+- term: grapheme cluster
+  aliases: [grapheme]
+  uz: "Foydalanuvchi bitta belgi deb ko'radigan birlik; u bir nechta code point'dan (asos harf va urg'u belgisi) iborat bo'lishi mumkin. Intl.Segmenter shularni ajratadi."
+  course: dsa
+  lesson: 13
+- term: normalizatsiya
+  aliases: [normalize, NFC]
+  uz: "Bir xil ko'rinadigan, lekin turli code point ketma-ketligi bilan yozilgan matnni yagona shaklga keltirish. Satrlarni taqqoslash yoki kalit qilishdan oldin normalize(\"NFC\") ishlatiladi."
+  course: dsa
+  lesson: 13
+- term: hash funksiya
+  aliases: [hash function]
+  uz: "Kalitni butun songa aylantiradigan funksiya: bir xil kalit doim bir xil qiymat beradi, turli kalitlar qiymatlari bir tekis tarqaladi. Indeks h(key) % m bilan topiladi."
+  course: dsa
+  lesson: 14
+- term: hash table
+  aliases: [hash jadval, hash map, hash tuzilmasi]
+  uz: "Kalit-qiymat juftliklarini hash funksiya yordamida massivdagi katakka joylashtiradigan tuzilma. O'rtacha qidirish, qo'shish va o'chirish O(1), eng yomon holatda O(n)."
+  course: dsa
+  lesson: 14
+- term: to'qnashuv
+  aliases: [collision, kolliziya]
+  uz: "Ikki turli kalit bitta katakka tushishi. Kalitlar maydoni kataklar sonidan katta bo'lgani uchun to'qnashuv muqarrar: uni chaining yoki open addressing hal qiladi."
+  course: dsa
+  lesson: 14
+- term: chaining
+  aliases: [separate chaining, zanjirlash]
+  uz: "To'qnashuvni hal qilish usuli: har katak shu katakka tushgan kalitlar ro'yxatini saqlaydi. Qidirish katakni topib, ro'yxatni yuradi."
+  course: dsa
+  lesson: 14
+- term: open addressing
+  aliases: [ochiq manzillash]
+  uz: "To'qnashuvni hal qilish usuli: barcha kalitlar massivning o'zida saqlanadi, band katak uchrasa probe ketma-ketligi bo'yicha boshqa katak sinaladi."
+  course: dsa
+  lesson: 14
+- term: linear probing
+  aliases: [chiziqli probing]
+  uz: "Open addressing varianti: band katak uchrasa i, i + 1, i + 2, ... kataklar ketma-ket (aylana bo'ylab) sinaladi. Bir-biriga yaqin band kataklar klaster hosil qiladi."
+  course: dsa
+  lesson: 14
+- term: load factor
+  aliases: [yuk koeffitsienti]
+  uz: "Hash table'dagi kalitlar sonining kataklar soniga nisbati (alpha = n / m). Katta bo'lsa to'qnashuvlar ko'payadi, shuning uchun u chegaradan oshganda jadval kattalashtiriladi."
+  course: dsa
+  lesson: 14
+- term: rehash
+  aliases: [qayta hash]
+  uz: "Jadval kattalashganda hamma kalitni yangi sig'imga nisbatan qayta joylashtirish. Indeks sig'imga bog'liq bo'lgani uchun eski joylar yaroqsiz bo'ladi."
+  course: dsa
+  lesson: 14
+- term: tombstone
+  aliases: [o'chirilgan belgisi]
+  uz: "Open addressing'da o'chirilgan katak belgisi: qidiruv undan o'tib davom etadi (zanjir uzilmaydi), qo'shishda esa katak qayta ishlatilishi mumkin. Tombstone'lar ham yuk hisobiga kiradi."
+  course: dsa
+  lesson: 14
+- term: hash flooding
+  aliases: [hash to'qnashuv hujumi]
+  uz: "Tajovuzkor ataylab bir katakka tushadigan kalitlar yuborib hash table'ni sekinlashtirishi. Himoya: tasodifiy boshlang'ich qiymat (seed) bilan hash."
+  course: dsa
+  lesson: 14

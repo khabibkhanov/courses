@@ -1,0 +1,121 @@
+# DSA kursi, 5-modul (ikkinchi yarmi) atamalari, darslar: 46-51.
+- term: red-black tree
+  aliases: [qizil-qora daraxt]
+  uz: "Har tugunga qizil yoki qora rang beriladigan balanslangan BST: ildiz qora, qizil tugunning bolalari qora, ildizdan har bir bo'sh havolagacha qora tugunlar soni teng. Balandligi 2 log2(n + 1) dan oshmaydi."
+  course: dsa
+  lesson: 46
+- term: qora balandlik
+  aliases: [black height]
+  uz: "Red-black tree'da ildizdan bo'sh havolagacha yo'ldagi qora tugunlar soni; barcha yo'llar uchun bir xil bo'lishi shart."
+  course: dsa
+  lesson: 46
+- term: B-tree
+  aliases: [btree]
+  uz: "Tugunida ko'p kalit va ko'p farzand bo'lgan balanslangan qidiruv daraxti: hamma barglar bir xil chuqurlikda, tugun bitta disk sahifasiga mos keladi. Ma'lumotlar bazasi indekslarining asosi."
+  course: dsa
+  lesson: 46
+- term: fanout
+  aliases: [branching factor]
+  uz: "Daraxt tuguni farzandlarining soni. B-tree'da fanout yuzlab bo'lgani uchun milliardlab kalit uchun 3-4 daraja yetadi."
+  course: dsa
+  lesson: 46
+- term: page split
+  aliases: [sahifa bo'linishi]
+  uz: "B-tree'da to'lgan sahifa ikkiga bo'linadi va o'rta kalit ota sahifaga ko'tariladi. Bo'linish yuqoriga tarqalishi mumkin, ildiz bo'linsa daraxt bir daraja o'sadi."
+  course: dsa
+  lesson: 46
+- term: heap
+  aliases: [binary heap]
+  uz: "Massivda saqlanadigan to'liq binary daraxt, unda har bir tugun bolalaridan kichik (min-heap) yoki katta (max-heap) bo'ladi. push va pop O(log n), eng chekka element O(1)."
+  course: dsa
+  lesson: 47
+- term: min-heap
+  aliases: []
+  uz: "Har bir tugun o'z bolalaridan kichik yoki teng bo'lgan heap: ildizda eng kichik element turadi."
+  course: dsa
+  lesson: 47
+- term: max-heap
+  aliases: []
+  uz: "Har bir tugun o'z bolalaridan katta yoki teng bo'lgan heap: ildizda eng katta element turadi."
+  course: dsa
+  lesson: 47
+- term: priority queue
+  aliases: [ustuvorlik navbati]
+  uz: "Har safar eng ustuvor (eng kichik yoki eng katta) elementni olib beradigan tuzilma. Odatda heap bilan amalga oshiriladi."
+  course: dsa
+  lesson: 47
+- term: siftUp
+  aliases: [sift up, swim]
+  uz: "Heap'ga qo'shilgan element massiv oxiridan ota-onasi bilan almashib yuqoriga ko'tariladi, to'g'ri joyga yetguncha. Balandlik bo'yicha O(log n)."
+  course: dsa
+  lesson: 47
+- term: siftDown
+  aliases: [sift down, sink]
+  uz: "Heap ildizidagi element ikkala boladan kichigi bilan almashib pastga tushadi, heap xossasi tiklanguncha. Balandlik bo'yicha O(log n)."
+  course: dsa
+  lesson: 47
+- term: heapify
+  aliases: []
+  uz: "Massivni heap'ga aylantirish: oxirgi ichki tugundan ildizgacha har bir tugunga siftDown qo'llanadi. Umumiy vaqt O(n)."
+  course: dsa
+  lesson: 47
+- term: lazy deletion
+  aliases: [kechiktirilgan o'chirish]
+  uz: "Elementni darhol o'chirmasdan, eski yozuvni qoldirib navbatdagi pop'da tekshirib tashlash usuli. Heap'da ustuvorlikni o'zgartirish uchun ishlatiladi."
+  course: dsa
+  lesson: 47
+- term: top-k
+  aliases: [top k]
+  uz: "Oqim yoki massivdagi eng katta (yoki eng kichik) k ta elementni topish masalasi. Hajmi k bo'lgan heap bilan O(n log k) vaqtda yechiladi."
+  course: dsa
+  lesson: 48
+- term: oqim medianasi
+  aliases: [running median, median of data stream]
+  uz: "Elementlar bittalab kelganda har safar medianani topish: past yarmi max-heap'da, yuqori yarmi min-heap'da saqlanadi, o'lchamlar farqi 1 dan oshmaydi."
+  course: dsa
+  lesson: 48
+- term: trie
+  aliases: [prefix tree, prefiks daraxti]
+  uz: "Har qirrasi bitta belgi bo'lgan daraxt: ildizdan tugungacha yo'l prefiksni beradi, umumiy prefikslar umumiy tugunlardan o'tadi. insert, search va startsWith O(L)."
+  course: dsa
+  lesson: 49
+- term: autocomplete
+  aliases: [avtoto'ldirish]
+  uz: "Foydalanuvchi yozgan prefiks bo'yicha mos so'zlarni taklif qilish. Trie'da prefiks tugunidan DFS qilib, so'zlarni leksikografik tartibda olish mumkin."
+  course: dsa
+  lesson: 49
+- term: segment tree
+  aliases: [kesmalar daraxti]
+  uz: "Massiv bo'laklarining agregatini (yig'indi, minimum va boshqalar) daraxtda saqlaydigan tuzilma: qurish O(n), oraliq so'rovi va nuqtaviy yangilash O(log n)."
+  course: dsa
+  lesson: 50
+- term: lazy propagation
+  aliases: [lazy tag]
+  uz: "Segment tree'da oraliqni yangilashni darhol bolalarga tushirmasdan tugunda tag sifatida saqlash va kerak bo'lganda (push) bolalarga o'tkazish. Oraliqli yangilash O(log n) bo'ladi."
+  course: dsa
+  lesson: 50
+- term: neytral element
+  aliases: [identity element]
+  uz: "Birlashtirish amalida natijani o'zgartirmaydigan qiymat: yig'indi uchun 0, minimum uchun cheksizlik. Segment tree'da kesishmaydigan bo'lak uchun qaytariladi."
+  course: dsa
+  lesson: 50
+- term: Fenwick tree
+  aliases: [binary indexed tree, BIT]
+  uz: "Prefix yig'indisi va nuqtaviy yangilanishni O(log n) da beradigan bitta massivli tuzilma: tree[i] oxirgi lowbit(i) ta element yig'indisini saqlaydi."
+  course: dsa
+  lesson: 51
+- term: lowbit
+  aliases: []
+  uz: "Sonning ikkilik yozuvidagi eng quyi o'rnatilgan bitning qiymati, i & -i. Fenwick tree'da tugun qamrovi va yurish qadamini belgilaydi."
+  course: dsa
+  lesson: 37
+- term: koordinata siqish
+  aliases: [coordinate compression]
+  uz: "Katta yoki manfiy qiymatlarni saralangan noyob qiymatlardagi o'rniga (1..m) almashtirish. Fenwick tree'ni qiymatlar bo'yicha qurishda ishlatiladi."
+  course: dsa
+  lesson: 51
+- term: inversiya
+  aliases: [inversion]
+  uz: "Massivda i < j va a[i] > a[j] bo'lgan juftlik. Inversiyalar soni massivning saralanganlikdan qanchalik uzoqligini o'lchaydi."
+  course: dsa
+  lesson: 22

@@ -1,0 +1,151 @@
+# DSA kursi, 6-modul (1-yarmi) atamalari, darslar: 52-58.
+- term: graf
+  aliases: [graph]
+  uz: "Tugunlar (vertex) to'plami va ularni bog'lovchi qirralar (edge) to'plami: narsalar va ular orasidagi aloqalarni modellaydi (do'stlik, yo'l, bog'liqlik)."
+  course: dsa
+  lesson: 52
+- term: yo'nalishli graf
+  aliases: [directed graph, digraph]
+  uz: "Har qirrasi aniq yo'nalishga ega (u dan v ga) graf: 'u v ga havola beradi' va 'v u ga havola beradi' har xil narsa."
+  course: dsa
+  lesson: 52
+- term: yo'nalishsiz graf
+  aliases: [undirected graph]
+  uz: "Qirrasi ikki tomonlama bo'lgan graf: {u, v} qirra u dan v ga ham, v dan u ga ham o'tishga imkon beradi. Ro'yxatda har qirra ikki marta yoziladi."
+  course: dsa
+  lesson: 52
+- term: vaznli graf
+  aliases: [weighted graph]
+  uz: "Har qirrasiga son (masofa, narx, vaqt) biriktirilgan graf. Eng qisqa yo'l bu sonlar yig'indisi bo'yicha o'lchanadi."
+  course: dsa
+  lesson: 52
+- term: kiruvchi daraja
+  aliases: [in-degree]
+  uz: "Yo'nalishli grafda tugunga kiruvchi qirralar soni. Kahn algoritmi aynan shu sonni kamaytirib boradi."
+  course: dsa
+  lesson: 52
+- term: chiquvchi daraja
+  aliases: [out-degree]
+  uz: "Yo'nalishli grafda tugundan chiqadigan qirralar soni. Qo'l siqish lemmasi: chiquvchi darajalar yig'indisi kiruvchilar yig'indisiga teng va E ga teng."
+  course: dsa
+  lesson: 52
+- term: adjacency list
+  aliases: [qo'shnilar ro'yxati]
+  uz: "Har tugun uchun uning qo'shnilari ro'yxatini saqlash usuli. Xotira Theta(V + E), qo'shnilarni aylanish deg(u) qadam: siyrak graflar uchun standart tanlov."
+  course: dsa
+  lesson: 52
+- term: adjacency matrix
+  aliases: [qo'shnilik matritsasi]
+  uz: "V x V jadval, matrix[u][v] qirra borligini (yoki vaznini) ko'rsatadi. Qirra tekshiruvi O(1), lekin xotira Theta(V^2) va qo'shnilarni aylanish O(V)."
+  course: dsa
+  lesson: 52
+- term: edge list
+  aliases: [qirralar ro'yxati]
+  uz: "Graf qirralarini [u, v] juftliklari ro'yxati sifatida saqlash. Qurish oson, lekin tugunning qo'shnilarini topish uchun butun ro'yxatni ko'rish kerak; izolyatsiyalangan tugunlarni saqlamaydi."
+  course: dsa
+  lesson: 52
+- term: siyrak graf
+  aliases: [sparse graph]
+  uz: "Qirralar soni E tugunlar soni V ga yaqin tartibda bo'lgan graf (E << V^2). Real graflarning ko'pchiligi shunday, ular uchun adjacency list mos."
+  course: dsa
+  lesson: 52
+- term: zich graf
+  aliases: [dense graph, graf zich]
+  uz: "Qirralar soni V^2 ga yaqin bo'lgan graf. Bunda adjacency matrix xotira jihatidan ham mos tushadi va qirra tekshiruvi O(1) bo'ladi."
+  course: dsa
+  lesson: 52
+- term: teskari graf
+  aliases: [transpose graph, transpose]
+  uz: "Yo'nalishli grafda hamma qirra yo'nalishi almashtirilgan graf: [u, v] o'rniga [v, u]. Qurish O(V + E), 'kim menga havola beradi' savoliga javob beradi."
+  course: dsa
+  lesson: 52
+- term: CSR
+  aliases: [compressed sparse row]
+  uz: "Hamma qo'shnilarni bitta massivga ketma-ket joylab, har tugunning qismini offset massivi bilan ko'rsatadigan ixcham graf formati. Katta statik graflarda cache uchun qulay."
+  course: dsa
+  lesson: 52
+- term: implicit graf
+  aliases: [yashirin graf]
+  uz: "Qirralari oldindan saqlanmay, kerak bo'lganda formula yoki qoida bilan topiladigan graf: katakli xarita, jumboq holatlari. Tugun ko'pincha holat bo'ladi."
+  course: dsa
+  lesson: 55
+- term: multi-source BFS
+  aliases: [ko'p manbali BFS]
+  uz: "Hamma boshlang'ich tugunlar masofa 0 bilan bir vaqtda navbatga solinadigan BFS: bitta o'tishda har tugun uchun eng yaqin manbagacha masofa topiladi."
+  course: dsa
+  lesson: 53
+- term: back edge
+  aliases: [orqaga qaytuvchi qirra]
+  uz: "DFS da kulrang (hali tugamagan) tugunga, ya'ni ajdodga qaytuvchi qirra. Yo'nalishli grafda sikl bor faqat va faqat back edge bo'lsa."
+  course: dsa
+  lesson: 54
+- term: finish vaqti
+  aliases: [tugash vaqti]
+  uz: "DFS da tugundan chiqilgan, ya'ni uning hamma qo'shnilari ko'rib bo'lingan vaqt belgisi. Kamayish tartibi topologik tartibni beradi."
+  course: dsa
+  lesson: 54
+- term: flood fill
+  aliases: [oqizib to'ldirish]
+  uz: "Bitta katakdan boshlab unga bog'langan hamma kataklarni belgilab chiqish (BFS yoki DFS bilan). Orollar va hududlarni sanashning asosi."
+  course: dsa
+  lesson: 55
+- term: DAG
+  aliases: [directed acyclic graph, siklsiz yo'nalishli graf]
+  uz: "Siklsiz yo'nalishli graf. Topologik tartib faqat DAG da mavjud; bog'liqliklar va jadvallar odatda DAG sifatida modellashtiriladi."
+  course: dsa
+  lesson: 56
+- term: topologik tartib
+  aliases: [topologik saralash, topological sort]
+  uz: "Yo'nalishli grafda tugunlarning shunday ketma-ketligi, har qirra u -> v da u v dan oldin keladi. Faqat DAG uchun mavjud, odatda yagona emas."
+  course: dsa
+  lesson: 56
+- term: Kahn algoritmi
+  aliases: [Kahn]
+  uz: "Topologik saralash: kiruvchi darajasi 0 bo'lgan tugunlarni navbat bilan chiqarib, qo'shnilarning darajasini kamaytirib boradi. Chiqarilganlar soni V dan kam bo'lsa sikl bor. Vaqt O(V + E)."
+  course: dsa
+  lesson: 56
+- term: kritik yo'l
+  aliases: [critical path]
+  uz: "DAG dagi eng uzun (vazn yoki davomiylik bo'yicha) yo'l: loyihaning eng kam tugash vaqtini belgilaydi. Topologik tartib bo'yicha bitta o'tishda hisoblanadi."
+  course: dsa
+  lesson: 56
+- term: Union-Find
+  aliases: [DSU, Disjoint Set Union, disjoint set]
+  uz: "Kesishmaydigan to'plamlar tuzilmasi: find (to'plam vakili) va union (ikki to'plamni birlashtirish). Ildizli daraxtlar o'rmoni bilan quriladi, amortizatsiyalangan deyarli O(1)."
+  course: dsa
+  lesson: 57
+- term: quick-find
+  aliases: []
+  uz: "Har element uchun komponent raqamini massivda saqlaydigan sodda variant: find O(1), lekin union butun komponentni qayta yozadi (O(n)). n ta amalda n^2 tartibida."
+  course: dsa
+  lesson: 57
+- term: union by size
+  aliases: [union by rank]
+  uz: "Ikki daraxtni birlashtirganda kichigining ildizini kattasining ostiga ulash qoidasi. Daraxt balandligi log2 n dan oshmaydi."
+  course: dsa
+  lesson: 57
+- term: path compression
+  aliases: [path halving]
+  uz: "find paytida o'tilgan tugunlarni ildizga yaqinlashtirish (halving da ota-onani bobosiga ko'tarish). Union by size bilan birga amortizatsiyalangan O(alpha(n)) beradi."
+  course: dsa
+  lesson: 57
+- term: teskari Ackermann funksiyasi
+  aliases: [inverse Ackermann, alpha(n)]
+  uz: "Juda sekin o'suvchi funksiya: hamma amaliy n uchun 4 dan oshmaydi. Union-Find ning amortizatsiyalangan narxi shu tartibda."
+  course: dsa
+  lesson: 57
+- term: Dijkstra algoritmi
+  aliases: [Dijkstra]
+  uz: "Manfiy bo'lmagan vaznli grafda bitta manbadan hamma tugunlargacha eng qisqa masofani topadigan greedy algoritm: har safar eng kichik masofali hal qilinmagan tugun tanlanadi. Heap bilan O((V + E) log V)."
+  course: dsa
+  lesson: 58
+- term: relaxation
+  aliases: [relax, relax qilish]
+  uz: "Qirra (u, v, w) bo'yicha dist[u] + w < dist[v] bo'lsa dist[v] ni kamaytirish: u orqali v ga yaxshiroq yo'l topilgan."
+  course: dsa
+  lesson: 58
+- term: eskirgan yozuv
+  aliases: [stale entry]
+  uz: "Lazy Dijkstra da tugunning masofasi kamayganda eskisi heap'da qoladi; chiqqanda uning masofasi dist dan katta bo'lsa, u o'tkazib yuboriladi."
+  course: dsa
+  lesson: 58

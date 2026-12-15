@@ -1,0 +1,96 @@
+# DSA kursi, 2-modul (ikkinchi yarmi) atamalari, darslar: 15-20.
+- term: frequency map
+  aliases: [frequency maps]
+  uz: "Har bir qiymatning necha marta uchraganini saqlaydigan Map: kalit qiymatning o'zi, qiymat uning soni. Bitta o'tishda quriladi va sanash masalalariga tayyor javob beradi."
+  course: dsa
+  lesson: 15
+- term: kanonik kalit
+  aliases: [canonical key, guruh kaliti]
+  uz: "Guruhlashda bir guruhdagi elementlar uchun bir xil, boshqa guruhlar uchun har xil bo'ladigan kalit. Masalan, anagramlar uchun harflari saralangan satr."
+  course: dsa
+  lesson: 15
+- term: SameValueZero
+  aliases: []
+  uz: "Map va Set kalitlarni solishtirishda ishlatadigan tenglik qoidasi: NaN o'ziga teng, 0 va -0 bir xil, obyektlar esa havola bo'yicha solishtiriladi."
+  course: dsa
+  lesson: 15
+- term: linked list
+  aliases: [bog'langan ro'yxat]
+  uz: "Tugunlar zanjiri: har bir tugun qiymat va keyingi tugunga havolani saqlaydi, tartibni xotiradagi joy emas, havolalar belgilaydi. Boshiga qo'shish va havolasi ma'lum tugunni o'chirish O(1), indeks bo'yicha kirish O(n)."
+  course: dsa
+  lesson: 16
+- term: singly linked list
+  aliases: [singly list]
+  uz: "Har bir tugunda faqat keyingi tugunga havola (next) bo'lgan linked list: faqat oldinga yurish mumkin, tugun o'z oldingisini bilmaydi."
+  course: dsa
+  lesson: 16
+- term: doubly linked list
+  aliases: [doubly list]
+  uz: "Har bir tugunda keyingi (next) va oldingi (prev) havolalar bor linked list: ikki yo'nalishda yurish va tugunni o'zi bo'yicha O(1) da o'chirish mumkin."
+  course: dsa
+  lesson: 16
+- term: sentinel tugun
+  aliases: [sentinel, soxta tugun]
+  uz: "Ro'yxat boshida (yoki aylanma ro'yxatda) turadigan qiymatsiz maxsus tugun: bo'sh ro'yxat va birinchi yoki oxirgi tugun uchun alohida shartlarni yo'qotadi, qo'shish va o'chirish kodi har joyda bir xil bo'ladi."
+  course: dsa
+  lesson: 16
+- term: tail pointer
+  aliases: [tail]
+  uz: "Linked list'ning oxirgi tuguniga ishora qiluvchi qo'shimcha havola: oxiriga qo'shishni O(1) qiladi, lekin singly list'da oxirgini o'chirishni tezlashtirmaydi."
+  course: dsa
+  lesson: 16
+- term: fast/slow pointer
+  aliases: [fast slow pointer, tortoise and hare]
+  uz: "Ikki havola turli tezlikda yuradi (slow 1 qadam, fast 2 qadam): fast oxirga yetganda slow o'rtada turadi, sikl bo'lsa ikkalasi albatta uchrashadi."
+  course: dsa
+  lesson: 17
+- term: Floyd algoritmi
+  aliases: [Floyd cycle algoritmi]
+  uz: "Ro'yxatda siklni O(1) xotirada topish usuli: slow va fast uchrashsa sikl bor; keyin slow ni boshiga qaytarib ikkalasini bir tezlikda yurgizsak, ular sikl boshida uchrashadi."
+  course: dsa
+  lesson: 17
+- term: stack
+  aliases: [stek]
+  uz: "LIFO tartibidagi tuzilma: faqat tepasiga qo'shiladi (push) va faqat tepasidan olinadi (pop). Oxirgi qo'shilgan element birinchi chiqadi."
+  course: dsa
+  lesson: 18
+- term: LIFO
+  aliases: []
+  uz: "Last in, first out: oxirgi kirgan element birinchi chiqadigan tartib. Stack shu tartibda ishlaydi."
+  course: dsa
+  lesson: 18
+- term: monotonic stack
+  aliases: [monoton stack]
+  uz: "Elementlari doim tartiblangan (o'suvchi yoki kamayuvchi) saqlanadigan stack: yangi element tartibni buzadigan elementlarni chiqarib yuboradi. Eng yaqin kattaroq yoki kichikroq element masalalarini O(n) da yechadi."
+  course: dsa
+  lesson: 18
+- term: min stack
+  aliases: [minimum stack]
+  uz: "Hozirgi minimumni O(1) da beradigan stack: har bir element 'shu joygacha minimum' bilan juftlab saqlanadi, pop minimumni avtomatik tiklaydi."
+  course: dsa
+  lesson: 18
+- term: queue
+  aliases: [navbat]
+  uz: "FIFO tartibidagi tuzilma: elementlar oxiriga qo'shiladi (enqueue) va boshidan olinadi (dequeue). Birinchi kelgan birinchi chiqadi."
+  course: dsa
+  lesson: 19
+- term: FIFO
+  aliases: []
+  uz: "First in, first out: birinchi kirgan element birinchi chiqadigan tartib. Queue shu tartibda ishlaydi."
+  course: dsa
+  lesson: 19
+- term: deque
+  aliases: [double-ended queue]
+  uz: "Ikkala uchida ham qo'shish va olib tashlash mumkin bo'lgan navbat. Circular buffer yoki doubly linked list bilan to'rtala amal O(1) da bajariladi."
+  course: dsa
+  lesson: 19
+- term: circular buffer
+  aliases: [ring buffer, halqa bufer]
+  uz: "Qat'iy uzunlikdagi massivda navbat: head va size saqlanadi, indekslar oxiriga yetganda modulo bilan boshiga aylanadi. Qo'shish va olish O(1), siljitish kerak emas."
+  course: dsa
+  lesson: 19
+- term: monotonic queue
+  aliases: [monotonic deque, monoton navbat]
+  uz: "Elementlari monoton tartibda saqlanadigan deque: yangi element oxiridan o'ziga yetmaydiganlarni olib tashlaydi, eskirganlari boshidan chiqadi. Oyna ichidagi maksimum yoki minimumni amortizatsiyalangan O(1) da beradi."
+  course: dsa
+  lesson: 20

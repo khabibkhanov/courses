@@ -1,0 +1,51 @@
+# DSA kursi, 10-modul atamalari, darslar: 92-96.
+- term: rubric
+  aliases: [baholash rubric'i]
+  uz: "Intervyuda nomzod javobini baholash uchun oldindan belgilangan mezonlar jadvali: har yo'nalish (muloqot, masala yechish, texnik malaka, testlash) uchun signallar va ball darajalari."
+  course: dsa
+  lesson: 92
+- term: phone screen
+  aliases: []
+  uz: "Telefon yoki video orqali o'tadigan dastlabki texnik suhbat: odatda bitta interviewer va umumiy kod muharriri bilan bitta masala yechiladi."
+  course: dsa
+  lesson: 92
+- term: onsite
+  aliases: [onsite intervyu]
+  uz: "Intervyu jarayonining yakuniy bosqichi: bir necha raund (kodlash, system design, behavioral), odatda bir necha soat davom etadi."
+  course: dsa
+  lesson: 92
+- term: structured interviewing
+  aliases: []
+  uz: "Bir lavozimga ko'rilayotgan hamma nomzod bir xil rubric va bir xil mezonlar bilan baholanadigan intervyu usuli."
+  course: dsa
+  lesson: 92
+- term: aniqlashtiruvchi savol
+  aliases: [clarifying question, aniqlashtiruvchi savollar]
+  uz: "Masala sharti noaniq qismlarini (kirish formati, chegaralar, bo'sh kirish, takrorlar, natija formati) kodlashdan oldin interviewerdan so'rash."
+  course: dsa
+  lesson: 92
+- term: dry run
+  aliases: [qo'lda yurgizish]
+  uz: "Kodni ishga tushirmasdan, test misolida o'zgaruvchilar qiymatini qadam-baqadam jadvalga yozib tekshirish."
+  course: dsa
+  lesson: 93
+- term: BTTC
+  aliases: [Best Theoretical Time Complexity]
+  uz: "Masala uchun yenga olmaydigan eng yaxshi vaqt murakkabligi (pastki chegara), masalan tartibsiz massivda har bir elementni ko'rish kerakligi uchun O(n)."
+  course: dsa
+  lesson: 93
+- term: LRU cache
+  aliases: [LRU, Least Recently Used]
+  uz: "To'lganda eng uzoq vaqt ishlatilmagan kalitni chiqaradigan cache; hash map va doubly linked list bilan get va put O(1) da bajariladi."
+  course: dsa
+  lesson: 95
+- term: LFU cache
+  aliases: [LFU, Least Frequently Used]
+  uz: "To'lganda eng kam ishlatilgan kalitni chiqaradigan cache, chastota teng bo'lsa eng eskisini; kalitlar chastota guruhlarida saqlanadi."
+  course: dsa
+  lesson: 95
+- term: lazy iterator
+  aliases: []
+  uz: "Hamma ma'lumotni oldindan yoymasdan, har next() chaqiruvida keyingi elementni topadigan iterator; ichki holatni (masalan stack) o'zi saqlaydi."
+  course: dsa
+  lesson: 95

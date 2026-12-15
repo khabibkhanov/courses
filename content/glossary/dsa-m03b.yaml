@@ -1,0 +1,56 @@
+# DSA kursi, 3-modul (ikkinchi yarmi) atamalari, darslar: 27-31.
+- term: quickselect
+  aliases: []
+  uz: "Massivning k-chi eng kichik elementini saralamasdan topuvchi algoritm: partition'dan keyin pivot o'z o'rniga tushadi va faqat k joylashgan tomonga qaytiladi. Tasodifiy pivot bilan o'rtacha O(n)."
+  course: dsa
+  lesson: 27
+- term: tartib statistikasi
+  aliases: [order statistic, k-chi tartib statistikasi]
+  uz: "Massiv saralanganda k-chi o'rinda turadigan element: k = 0 minimum, k = n - 1 maksimum, o'rtadagisi median."
+  course: dsa
+  lesson: 27
+- term: three-way partition
+  aliases: [3-way partition, Dutch national flag]
+  uz: "Massivni pivotdan kichiklar, pivotga tengilar va pivotdan kattalar deb uch guruhga ajratish. Takrorlanuvchi qiymatlarda ham diapazonni kafolatli qisqartiradi."
+  course: dsa
+  lesson: 24
+- term: median of medians
+  aliases: [medianalar medianasi]
+  uz: "Massivni 5 tadan guruhlarga bo'lib, guruh medianalarining medianasini pivot qilib tanlash usuli: pivot har doim o'rtaga yaqin tushadi va k-chi element eng yomon holatda ham O(n) da topiladi."
+  course: dsa
+  lesson: 27
+- term: lower bound
+  aliases: [lowerBound]
+  uz: "Saralangan massivda x dan kichik bo'lmagan (a[i] >= x) birinchi element indeksi; bunday element yo'q bo'lsa massiv uzunligi. x ni tartibni buzmasdan qo'yish o'rnini ham beradi."
+  course: dsa
+  lesson: 28
+- term: upper bound
+  aliases: [upperBound]
+  uz: "Saralangan massivda x dan qat'iy katta (a[i] > x) birinchi element indeksi; bunday element yo'q bo'lsa massiv uzunligi. upperBound - lowerBound x ning takrorlar sonini beradi."
+  course: dsa
+  lesson: 28
+- term: monoton predikat
+  aliases: [monotonic predicate, predikat monoton]
+  uz: "Argument o'sganda javobi bir marta false dan true ga o'tadigan (yoki teskarisi) shart. Binary search faqat shunday predikatning o'tish nuqtasini topadi."
+  course: dsa
+  lesson: 28
+- term: javob bo'yicha binary search
+  aliases: [binary search on the answer, binary search on answer]
+  uz: "Optimallash masalasini 'x yetadimi?' degan monoton qaror masalasiga aylantirib, javob qiymatlari oralig'ida binary search qilish. Vaqt: O(bitta tekshiruv narxi * log(oraliq uzunligi))."
+  course: dsa
+  lesson: 29
+- term: sweep line
+  aliases: [supuruvchi chiziq]
+  uz: "Hodisalarni koordinata (masalan, vaqt) bo'yicha saralab, chiziqni chapdan o'ngga yurgizib holatni yangilash texnikasi. Intervallarda har bir boshlanish +1, har bir tugash -1 hodisasi bo'ladi."
+  course: dsa
+  lesson: 30
+- term: comparator
+  aliases: [compareFn, taqqoslash funksiyasi]
+  uz: "Saralashda ikki element tartibini aniqlovchi funksiya: manfiy son (a oldin), nol (teng) yoki musbat son (a keyin) qaytaradi. Anti-simmetrik va tranzitiv bo'lishi shart."
+  course: dsa
+  lesson: 31
+- term: decorate-sort-undecorate
+  aliases: [Schwartzian transform]
+  uz: "Qimmat kalitni har elementdan bir marta hisoblab (decorate), kalit bo'yicha saralash (sort) va asl elementlarni qaytarish (undecorate). Kalit hisoblashlari n log n dan n ga tushadi."
+  course: dsa
+  lesson: 31

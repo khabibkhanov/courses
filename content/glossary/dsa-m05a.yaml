@@ -1,0 +1,136 @@
+# DSA kursi, 5-modul (birinchi yarmi) atamalari, darslar: 39-45.
+- term: ildizli daraxt
+  aliases: [rooted tree]
+  uz: "Bitta tugun ildiz deb tanlangan, qolgan tugunlar ildizdan pastga joylashgan va har tugunning bitta otasi bor (ildizniki yo'q) bog'langan atsiklik graf. n tugunli ildizli daraxtda n - 1 qirra bor."
+  course: dsa
+  lesson: 39
+- term: barg
+  aliases: [leaf]
+  uz: "Bolasi yo'q daraxt tuguni. Bolasi bor tugunlar ichki tugun deyiladi."
+  course: dsa
+  lesson: 39
+- term: qism daraxt
+  aliases: [subtree]
+  uz: "Daraxtdagi biror tugun va uning barcha avlodlaridan iborat daraxt. Har tugun o'z qism daraxtining ildizi."
+  course: dsa
+  lesson: 39
+- term: chuqurlik
+  aliases: [depth]
+  uz: "Daraxtda ildizdan tugungacha yo'ldagi qirralar soni; ildizning chuqurligi 0. Ma'lumot otadan bolaga yuqoridan pastga uzatiladi."
+  course: dsa
+  lesson: 39
+- term: balandlik
+  aliases: [height]
+  uz: "Daraxt tugunidan o'z qism daraxtidagi eng uzoq bargigacha qirralar soni; bargning balandligi 0. Daraxtning balandligi ildizning balandligiga teng."
+  course: dsa
+  lesson: 39
+- term: binary tree
+  aliases: [ikkilik daraxt]
+  uz: "Har bir tugunida ko'pi bilan ikkita bola bo'lgan daraxt; bolalar chap (left) va o'ng (right) deb farqlanadi."
+  course: dsa
+  lesson: 39
+- term: perfect binary tree
+  aliases: [perfect daraxt]
+  uz: "Hamma ichki tugunida ikkita bola bor va hamma barglar bir sathda bo'lgan binary tree. Balandligi h bo'lsa 2^(h+1) - 1 tugunga ega."
+  course: dsa
+  lesson: 39
+- term: complete binary tree
+  aliases: [complete daraxt]
+  uz: "Oxirgi sathdan boshqa hamma sathi to'la va oxirgi sathi chapdan o'ngga qatorlab to'lgan binary tree. Massivda zich saqlanadi (heap shu shaklda)."
+  course: dsa
+  lesson: 39
+- term: full binary tree
+  aliases: [full tree]
+  uz: "Har bir tugunida 0 yoki 2 ta bola bo'lgan binary tree."
+  course: dsa
+  lesson: 39
+- term: parent massivi
+  aliases: [parent array]
+  uz: "Daraxtni parent[i] = i-tugunning otasi ko'rinishida saqlash (ildizniki -1). Ixcham, yuqoriga yurish arzon, lekin tugunning bolalarini topish uchun hamma massivni ko'rish kerak."
+  course: dsa
+  lesson: 39
+- term: traversal
+  aliases: []
+  uz: "Daraxtning har bir tugunini aniq bir tartibda ketma-ket ko'rib chiqish: preorder, inorder, postorder (DFS) yoki level-order (BFS). Vaqti Theta(n)."
+  course: dsa
+  lesson: 40
+- term: DFS
+  aliases: [depth-first search]
+  uz: "Bitta yo'ldan imkon qadar pastga tushib, tugagach qaytib keyingi tarmoqqa o'tadigan aylanish; rekursiya yoki aniq stack bilan yoziladi. Xotirasi O(balandlik)."
+  course: dsa
+  lesson: 40
+- term: BFS
+  aliases: [breadth-first search]
+  uz: "Tugunlarni sathma-sath, ildizdan yaqinlari avval ko'radigan aylanish; queue ishlatiladi. Xotirasi eng keng sath tugunlari soniga teng."
+  course: dsa
+  lesson: 40
+- term: preorder
+  aliases: [pre-order]
+  uz: "Tartib: tugun, chap qism daraxt, o'ng qism daraxt. Ota bolalaridan oldin chiqadi: nusxalash va serializatsiya uchun."
+  course: dsa
+  lesson: 40
+- term: inorder
+  aliases: [in-order]
+  uz: "Tartib: chap qism daraxt, tugun, o'ng qism daraxt. Binary search tree'da kalitlarni o'sish tartibida beradi."
+  course: dsa
+  lesson: 40
+- term: postorder
+  aliases: [post-order]
+  uz: "Tartib: chap qism daraxt, o'ng qism daraxt, tugun. Bolalar otadan oldin tugaydi: balandlik, o'lcham hisoblash va bo'shatish uchun."
+  course: dsa
+  lesson: 40
+- term: level-order
+  aliases: [level order, sathma-sath aylanish]
+  uz: "Daraxtni sath bo'yicha (avval ildiz, keyin 1-sath, 2-sath va hokazo) yurish; queue bilan bajariladi, ya'ni BFS."
+  course: dsa
+  lesson: 40
+- term: daraxt diametri
+  aliases: [diametr, diameter]
+  uz: "Daraxtdagi ikki tugun orasidagi eng uzun yo'lning qirralar soni. Har bir tugunni yo'lning eng yuqori nuqtasi deb olib, chap va o'ng balandliklar yig'indisi bilan bitta o'tishda topiladi."
+  course: dsa
+  lesson: 41
+- term: path sum
+  aliases: [yo'l yig'indisi]
+  uz: "Daraxtdagi yo'l bo'ylab tugun qiymatlari yig'indisi. Masalalar: ildizdan bargga yo'l yig'indisi berilgan songa tengmi, eng katta yo'l yig'indisi, yig'indisi target bo'lgan pastga yo'llar soni."
+  course: dsa
+  lesson: 41
+- term: serializatsiya
+  aliases: [serialization, deserializatsiya, deserialization]
+  uz: "Daraxtni matn yoki sonlar ketma-ketligiga aylantirish va undan daraxtni yo'qotishsiz tiklash. Preorder aylanishi bo'sh havolalar belgisi bilan 2n + 1 token beradi."
+  course: dsa
+  lesson: 42
+- term: binary search tree
+  aliases: [BST]
+  uz: "Har bir tugunning chap qism daraxtidagi hamma kalit undan kichik, o'ng qism daraxtidagi hamma kalit undan katta bo'lgan binary tree. Qidiruv, qo'shish va o'chirish O(balandlik)."
+  course: dsa
+  lesson: 43
+- term: inorder successor
+  aliases: [successor]
+  uz: "BST'da berilgan kalitdan keyingi eng kichik kalit: o'ng qism daraxt bo'lsa uning minimumi, aks holda chap tomondan kelgan eng yaqin ajdod. Ikki bolali tugunni o'chirishda ishlatiladi."
+  course: dsa
+  lesson: 43
+- term: LCA
+  aliases: [lowest common ancestor]
+  uz: "Ikki tugunning eng pastki umumiy ajdodi: ikkalasi ham avlod bo'lgan eng chuqur tugun (tugun o'zining ajdodi hisoblanadi). BST'da p va q turli tomonga ajraladigan birinchi tugun."
+  course: dsa
+  lesson: 44
+- term: balanslangan daraxt
+  aliases: [balanslanadigan daraxt, balanced tree, self-balancing tree]
+  uz: "Qo'shish va o'chirishdan keyin balandligini O(log n) da ushlab turuvchi qidiruv daraxti (AVL, red-black, B-tree). Oddiy BST saralangan kirishda zanjirga aylanadi."
+  course: dsa
+  lesson: 45
+- term: AVL daraxt
+  aliases: [AVL tree, AVL]
+  uz: "Har bir tugunda chap va o'ng qism daraxt balandliklari farqi 1 dan oshmaydigan BST. Buzilishlar rotatsiya bilan tuzatiladi, balandligi 1.44 log2 n dan oshmaydi."
+  course: dsa
+  lesson: 45
+- term: balans koeffitsienti
+  aliases: [balance factor]
+  uz: "Tugunning chap va o'ng qism daraxt balandliklari farqi. AVL daraxtida har tugunda -1, 0 yoki +1 bo'lishi shart."
+  course: dsa
+  lesson: 45
+- term: rotatsiya
+  aliases: [rotation, rotatsiyalar]
+  uz: "Daraxtda bir necha ko'rsatkichni o'zgartirib, tugun va uning bolasi o'rnini almashtirish: shakl va balandlik o'zgaradi, inorder tartibi va BST xossasi saqlanadi. Vaqti O(1)."
+  course: dsa
+  lesson: 45

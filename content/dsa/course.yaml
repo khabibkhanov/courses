@@ -1,0 +1,164 @@
+slug: dsa
+title: Algoritmlar va ma'lumotlar tuzilmalari
+subtitle: Murakkablik tahlilidan graflar va dinamik dasturlashgacha, texnik intervyuga tayyorgarlik bilan - 100 darslik kurs
+description: >-
+  Algoritmlar va ma'lumotlar tuzilmalarini tizimli o'rgatuvchi kurs: asimptotik tahlil va to'g'rilikni isbotlash,
+  massiv, hash table, linked list, stack va queue, saralash va binary search, backtracking, daraxtlar, heap,
+  trie, segment tree, graflar, dinamik dasturlash, greedy, sonlar nazariyasi va satr algoritmlari. Oxirgi modul
+  texnik intervyuga bag'ishlangan: masala yechish freymvorki, naqshni tanib olish va mock intervyular. Kod
+  TypeScript'da, mashqlar brauzerda avtomatik testlar bilan tekshiriladi. Asosiy manbalar: CLRS, Sedgewick va
+  Wayne, Skiena, Erickson, Competitive Programmer's Handbook va cp-algorithms.
+audience: "Dasturlashni biladigan (JavaScript/TypeScript, Python yoki Go), lekin algoritmlarni tizimli o'rganmagan yoki texnik intervyuga tayyorlanayotgan dasturchilar uchun. CS50 kursidan keyingi tabiiy qadam. Kod TypeScript'da yoziladi; TypeScript'ning faqat oddiy qismi ishlatiladi, shuning uchun boshqa tilni biladigan o'quvchi ham bemalol o'qiydi. Matematika maktab darajasida yetadi: kerakli joyda (logarifm, induksiya, modular arifmetika) darsning o'zida tushuntiriladi."
+order: 7
+color: "#2f855a"
+category: asoslar
+level: orta
+format: clean-code
+passScore: 1
+library:
+  - { title: "Introduction to Algorithms (4th ed.)", by: "Cormen, Leiserson, Rivest, Stein", href: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+  - { title: "Algorithms (4th ed.)", by: "Robert Sedgewick, Kevin Wayne", href: "https://algs4.cs.princeton.edu/home/" }
+  - { title: "The Algorithm Design Manual (3rd ed.)", by: "Steven S. Skiena", href: "https://www.algorist.com/" }
+  - { title: "Algorithms", by: "Jeff Erickson", href: "https://jeffe.cs.illinois.edu/teaching/algorithms/" }
+  - { title: "Competitive Programmer's Handbook", by: "Antti Laaksonen", href: "https://cses.fi/book/book.pdf" }
+modules:
+  - n: 1
+    title: "Asoslar va murakkablik tahlili"
+    goal: "Algoritmni baholash tili: asimptotik tahlil, rekursiya va amortizatsiya, to'g'rilikni isbotlash va testlash"
+    lessons:
+      - { n: 1, slug: kurs-va-algoritm, title: "Algoritm va ma'lumotlar tuzilmasi: kurs qanday o'qiladi", sources: [clrs, skiena, erickson] }
+      - { n: 2, slug: asimptotik-tahlil, title: "Asimptotik tahlil: Big-O, Big-Omega, Big-Theta", sources: [clrs, sedgewick, mit-6006] }
+      - { n: 3, slug: murakkablikni-hisoblash, title: "Kod murakkabligini hisoblash: sikllar, ichma-ich sikllar va log n", sources: [clrs, sedgewick, cph] }
+      - { n: 4, slug: rekurrent-master, title: "Rekursiya murakkabligi: rekurrent tenglamalar va Master teorema", sources: [clrs, erickson, mit-6006] }
+      - { n: 5, slug: amortizatsiya, title: "Amortizatsiyalangan tahlil: dinamik massiv misolida", sources: [clrs, sedgewick, v8-elements] }
+      - { n: 6, slug: xotira-va-cache, title: "Xotira va real kompyuter: cache, V8 massivlari, konstantalar nega muhim", sources: [v8-elements, sedgewick, skiena] }
+      - { n: 7, slug: invariant-induksiya, title: "To'g'rilikni isbotlash: loop invariant va induksiya", sources: [clrs, erickson, skiena] }
+      - { n: 8, slug: testlash-stress, title: "Algoritmni testlash: edge case'lar va brute force bilan stress-test", sources: [cph, skiena, tih] }
+  - n: 2
+    title: "Chiziqli tuzilmalar va asosiy texnikalar"
+    goal: "Massiv, satr, hash table, linked list, stack va queue hamda ular ustida ishlaydigan two pointers, sliding window, prefix sum texnikalari"
+    lessons:
+      - { n: 9, slug: massiv-dinamik, title: "Massiv va dinamik massiv: JS Array ichida", sources: [clrs, v8-elements, mdn-array] }
+      - { n: 10, slug: two-pointers, title: "Two pointers", sources: [cph, tih, skiena] }
+      - { n: 11, slug: sliding-window, title: "Sliding window", sources: [cph, tih, cp-algo] }
+      - { n: 12, slug: prefix-sum, title: "Prefix sum va difference array", sources: [cph, cp-algo, clrs] }
+      - { n: 13, slug: satrlar, title: "Satrlar: immutability, satr yig'ish va UTF-16 nozikliklari", sources: [mdn-string, ecma262, tih] }
+      - { n: 14, slug: hash-table, title: "Hash table ichida: hash funksiya, chaining va open addressing", sources: [clrs, sedgewick, v8-hash] }
+      - { n: 15, slug: map-set-masalalar, title: "Map va Set bilan masalalar: sanash, guruhlash, two sum oilasi", sources: [mdn-map, tih, cph] }
+      - { n: 16, slug: linked-list, title: "Linked list: singly, doubly va sentinel tugun", sources: [clrs, sedgewick, skiena] }
+      - { n: 17, slug: linked-list-texnikalar, title: "Linked list texnikalari: fast/slow pointer, reverse, merge", sources: [tih, clrs, sedgewick] }
+      - { n: 18, slug: stack, title: "Stack: qavslar, ifoda hisoblash va monotonic stack", sources: [clrs, sedgewick, cp-algo] }
+      - { n: 19, slug: queue-deque, title: "Queue, deque va circular buffer", sources: [clrs, sedgewick, mdn-array] }
+      - { n: 20, slug: monotonic-queue, title: "Monotonic queue: sliding window maximum", sources: [cp-algo, cph, tih] }
+  - n: 3
+    title: "Saralash va qidiruv"
+    goal: "Saralash algoritmlari, ularning chegaralari va real kutubxonalardagi implementatsiyasi; binary search va intervallar"
+    lessons:
+      - { n: 21, slug: saralash-asoslari, title: "Saralash: barqarorlik, comparison model va n log n chegarasi", sources: [clrs, sedgewick, ecma262] }
+      - { n: 22, slug: oddiy-saralashlar, title: "Insertion, selection va bubble sort: qachon oddiy yaxshiroq", sources: [clrs, sedgewick, skiena] }
+      - { n: 23, slug: merge-sort, title: "Merge sort va divide and conquer", sources: [clrs, sedgewick, erickson] }
+      - { n: 24, slug: quick-sort, title: "Quick sort: partition sxemalari va tasodifiy pivot", sources: [hoare-quicksort, clrs, sedgewick] }
+      - { n: 25, slug: heap-intro-timsort, title: "Heap sort, introsort va TimSort (Array.prototype.sort ichida)", sources: [v8-sort, timsort, clrs] }
+      - { n: 26, slug: counting-radix, title: "Counting, radix va bucket sort", sources: [clrs, sedgewick, cph] }
+      - { n: 27, slug: quickselect, title: "Quickselect: k-chi element", sources: [clrs, bfprt, erickson] }
+      - { n: 28, slug: binary-search, title: "Binary search: invariant va to'g'ri chegaralar", sources: [clrs, cph, erickson] }
+      - { n: 29, slug: binary-search-javob, title: "Javob bo'yicha binary search", sources: [cph, cp-algo, tih] }
+      - { n: 30, slug: intervallar, title: "Intervallar: saralash va sweep line", sources: [cph, clrs, tih] }
+      - { n: 31, slug: comparator, title: "Comparator va kalit bo'yicha saralash naqshlari", sources: [mdn-array, ecma262, v8-sort] }
+  - n: 4
+    title: "Rekursiya, backtracking va bitlar"
+    goal: "Rekursiyani boshqarish, divide and conquer masalalari, qidiruv maydonini backtracking bilan kesish va bit operatsiyalari"
+    lessons:
+      - { n: 32, slug: rekursiya-chuqur, title: "Rekursiya chuqur: call stack, chuqurlik limiti va iterativga o'tkazish", sources: [erickson, ecma262, sedgewick] }
+      - { n: 33, slug: divide-conquer, title: "Divide and conquer masalalari: inversiyalar, eng yaqin juftlik", sources: [clrs, erickson, cph] }
+      - { n: 34, slug: backtracking-asoslari, title: "Backtracking asoslari: subset va permutatsiyalar", sources: [erickson, skiena, cph] }
+      - { n: 35, slug: kombinatsiyalar-pruning, title: "Kombinatsiyalar va pruning", sources: [skiena, cph, tih] }
+      - { n: 36, slug: n-queens-sudoku, title: "Cheklovli backtracking: N-Queens va Sudoku", sources: [erickson, skiena, cph] }
+      - { n: 37, slug: bit-manipulation, title: "Bit manipulation asoslari (JS'da 32-bit va BigInt)", sources: [ecma262, mdn-bigint, cph] }
+      - { n: 38, slug: bitmask-subset, title: "Bitmask bilan subset'larni sanab chiqish", sources: [cph, cp-algo, skiena] }
+  - n: 5
+    title: "Daraxtlar va heap"
+    goal: "Daraxtlarni aylanish va ular ustidagi masalalar, BST va balanslash, heap, trie va oraliq so'rovlari uchun tuzilmalar"
+    lessons:
+      - { n: 39, slug: daraxt-asoslari, title: "Daraxtlar: atamalar va kodda ifodalash", sources: [clrs, sedgewick, skiena] }
+      - { n: 40, slug: daraxt-aylanish, title: "Binary tree aylanishi: DFS (rekursiv, iterativ) va BFS", sources: [clrs, sedgewick, tih] }
+      - { n: 41, slug: daraxt-naqshlari, title: "Daraxt masalalari naqshlari: balandlik, diametr, path sum", sources: [cph, tih, erickson] }
+      - { n: 42, slug: daraxt-qurish, title: "Daraxtni qurish va serializatsiya", sources: [clrs, tih, cph] }
+      - { n: 43, slug: bst, title: "BST: qidiruv, qo'shish, o'chirish", sources: [clrs, sedgewick, skiena] }
+      - { n: 44, slug: bst-masalalar, title: "BST masalalari: validatsiya, k-chi eng kichik, LCA", sources: [clrs, cp-algo, tih] }
+      - { n: 45, slug: avl, title: "Balanslangan daraxtlar: AVL va rotatsiyalar", sources: [clrs, sedgewick, skiena] }
+      - { n: 46, slug: red-black-btree, title: "Red-black tree va B-tree: DB indekslari bilan bog'lanish", sources: [clrs, bayer-btree, pg-btree] }
+      - { n: 47, slug: heap, title: "Heap va priority queue: implementatsiya", sources: [clrs, sedgewick, cph] }
+      - { n: 48, slug: heap-masalalar, title: "Heap masalalari: top-k, k ta ro'yxatni birlashtirish, oqim medianasi", sources: [sedgewick, tih, cph] }
+      - { n: 49, slug: trie, title: "Trie", sources: [sedgewick, skiena, cp-algo] }
+      - { n: 50, slug: segment-tree, title: "Segment tree", sources: [cp-algo, cph, skiena] }
+      - { n: 51, slug: fenwick, title: "Fenwick tree", sources: [fenwick, cp-algo, cph] }
+  - n: 6
+    title: "Graflar"
+    goal: "Graflarni ifodalash va aylanish, eng qisqa yo'llar, bog'lanish, spanning tree va oqim algoritmlari"
+    lessons:
+      - { n: 52, slug: graf-asoslari, title: "Graf asoslari: turlari va ifodalash", sources: [clrs, sedgewick, skiena] }
+      - { n: 53, slug: bfs, title: "BFS: vaznsiz eng qisqa yo'l va multi-source BFS", sources: [clrs, sedgewick, cph] }
+      - { n: 54, slug: dfs, title: "DFS: komponentlar, sikl topish va ranglash", sources: [clrs, tarjan-dfs, sedgewick] }
+      - { n: 55, slug: grid-masalalar, title: "Grid masalalari: matritsa graf sifatida", sources: [cph, tih, cp-algo] }
+      - { n: 56, slug: topologik-saralash, title: "Topologik saralash: Kahn va DFS", sources: [kahn, clrs, sedgewick] }
+      - { n: 57, slug: union-find, title: "Union-Find (DSU)", sources: [tarjan-dsu, clrs, cp-algo] }
+      - { n: 58, slug: dijkstra, title: "Dijkstra", sources: [dijkstra, clrs, sedgewick] }
+      - { n: 59, slug: bellman-ford, title: "Bellman-Ford va manfiy sikllar", sources: [bellman, clrs, cp-algo] }
+      - { n: 60, slug: floyd-warshall, title: "Floyd-Warshall: barcha juftliklar uchun eng qisqa yo'l", sources: [floyd, clrs, cph] }
+      - { n: 61, slug: 01bfs-astar, title: "0-1 BFS va A*", sources: [astar, cp-algo, skiena] }
+      - { n: 62, slug: mst, title: "Minimal spanning tree: Kruskal va Prim", sources: [kruskal, prim, clrs] }
+      - { n: 63, slug: bipartite, title: "Bipartite graflar", sources: [clrs, cp-algo, skiena] }
+      - { n: 64, slug: scc-bridges, title: "Kuchli bog'langan komponentlar, ko'priklar va artikulyatsiya nuqtalari", sources: [tarjan-dfs, clrs, cp-algo] }
+      - { n: 65, slug: max-flow, title: "Maksimal oqim: Ford-Fulkerson va Edmonds-Karp", sources: [edmonds-karp, clrs, cp-algo] }
+  - n: 7
+    title: "Dinamik dasturlash"
+    goal: "DP holatini loyihalash va klassik DP oilalari: knapsack, subsequence, grid, interval, daraxt va bitmask"
+    lessons:
+      - { n: 66, slug: dp-goyasi, title: "DP g'oyasi: memoization va tabulation", sources: [clrs, erickson, bellman-dp] }
+      - { n: 67, slug: dp-1d, title: "1D DP: zinapoya, house robber", sources: [erickson, tih, cph] }
+      - { n: 68, slug: dp-holat, title: "DP holatini loyihalash: state, o'tish, asos, tartib", sources: [erickson, skiena, cph] }
+      - { n: 69, slug: knapsack-01, title: "0/1 knapsack", sources: [clrs, cph, skiena] }
+      - { n: 70, slug: unbounded-coin, title: "Unbounded knapsack va coin change", sources: [cph, skiena, tih] }
+      - { n: 71, slug: lis, title: "LIS: O(n^2) va O(n log n)", sources: [cph, cp-algo, erickson] }
+      - { n: 72, slug: lcs-edit, title: "Satrlarda DP: LCS va edit distance", sources: [clrs, wagner-fischer, skiena] }
+      - { n: 73, slug: grid-dp, title: "Grid DP", sources: [cph, tih, erickson] }
+      - { n: 74, slug: interval-dp, title: "Interval DP", sources: [clrs, erickson, cp-algo] }
+      - { n: 75, slug: tree-dp, title: "Daraxtlarda DP", sources: [cph, erickson, cp-algo] }
+      - { n: 76, slug: bitmask-dp, title: "Bitmask DP", sources: [cph, held-karp, cp-algo] }
+      - { n: 77, slug: palindrom-dp, title: "Palindrom va subsequence DP", sources: [skiena, erickson, tih] }
+      - { n: 78, slug: dp-optimizatsiya, title: "DP optimizatsiyasi: xotirani qisqartirish va javobni tiklash", sources: [clrs, cph, erickson] }
+  - n: 8
+    title: "Greedy va matematik algoritmlar"
+    goal: "Greedy tanlovni isbotlash, siqish, sonlar nazariyasi, kombinatorika, tasodifiy algoritmlar va JS'dagi son tiplari"
+    lessons:
+      - { n: 79, slug: greedy-goya, title: "Greedy: g'oya va exchange argument bilan isbot", sources: [clrs, erickson, cph] }
+      - { n: 80, slug: greedy-masalalar, title: "Greedy masalalari: interval scheduling, jump game, gas station", sources: [erickson, cph, tih] }
+      - { n: 81, slug: huffman, title: "Huffman coding", sources: [huffman, clrs, sedgewick] }
+      - { n: 82, slug: sonlar-nazariyasi, title: "Sonlar nazariyasi: GCD, modular arifmetika, tez darajaga ko'tarish", sources: [clrs, cp-algo, cph] }
+      - { n: 83, slug: tub-sonlar, title: "Tub sonlar: Eratosfen elagi va faktorizatsiya", sources: [cp-algo, cph, clrs] }
+      - { n: 84, slug: kombinatorika, title: "Kombinatorika: nCr mod p", sources: [cp-algo, cph, skiena] }
+      - { n: 85, slug: tasodifiy-algoritmlar, title: "Tasodifiy algoritmlar: Fisher-Yates va reservoir sampling", sources: [vitter, sedgewick, clrs] }
+      - { n: 86, slug: sonlar-js, title: "Sonlar va JS: Number, overflow, BigInt va float xatolari", sources: [ecma262, mdn-number, mdn-bigint] }
+  - n: 9
+    title: "Satr algoritmlari"
+    goal: "Satrda naqsh qidirish, hashing, prefiks funksiyalari, palindromlar va suffix array"
+    lessons:
+      - { n: 87, slug: kmp, title: "Satrda qidiruv: naive va KMP", sources: [kmp, clrs, cp-algo] }
+      - { n: 88, slug: rabin-karp, title: "Rabin-Karp va rolling hash", sources: [karp-rabin, clrs, cp-algo] }
+      - { n: 89, slug: z-function, title: "Z-function", sources: [cp-algo, cph, skiena] }
+      - { n: 90, slug: manacher, title: "Palindromlar va Manacher algoritmi", sources: [manacher, cp-algo, cph] }
+      - { n: 91, slug: suffix-array, title: "Suffix array asoslari", sources: [manber-myers, cp-algo, skiena] }
+  - n: 10
+    title: "Texnik intervyuga tayyorgarlik"
+    goal: "Intervyu jarayoni, masala yechish freymvorki, naqshni tanib olish, dizayn masalalari va mock intervyular"
+    lessons:
+      - { n: 92, slug: intervyu-jarayoni, title: "Texnik intervyu: bosqichlar va nima baholanadi", sources: [tih, google-interview, skiena] }
+      - { n: 93, slug: yechish-freymvorki, title: "Masala yechish freymvorki: savol, misol, brute force, optimallash, kod, test", sources: [tih, polya, skiena] }
+      - { n: 94, slug: naqsh-tanish, title: "Naqshni tanib olish: masala shartidan texnikaga", sources: [tih, cph, skiena] }
+      - { n: 95, slug: lru-lfu-dizayn, title: "Dizayn masalalari: LRU va LFU cache, min stack, iterator", sources: [tih, sedgewick, mdn-map] }
+      - { n: 96, slug: kod-sifati-intervyu, title: "Intervyuda kod sifati, edge case'lar va murakkablikni muhokama qilish", sources: [tih, google-interview, skiena] }
+      - { n: 97, slug: mock-1, title: "Mock intervyu 1: o'rta daraja", sources: [tih, cph, skiena] }
+      - { n: 98, slug: mock-2, title: "Mock intervyu 2: qiyin daraja", sources: [tih, cph, cp-algo] }
+      - { n: 99, slug: mock-3, title: "Mock intervyu 3: graf va DP aralash", sources: [tih, cph, clrs] }
+      - { n: 100, slug: tayyorgarlik-rejasi, title: "Tayyorgarlik rejasi: qanday mashq qilish va takrorlash", sources: [tih, google-interview, skiena] }
