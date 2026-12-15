@@ -1,0 +1,115 @@
+- term: IHL
+  aliases: [Internet Header Length]
+  uz: "IPv4 header uzunligi, 32-bitli so'zlarda (4 bit): eng kami 5 (20 bayt), eng ko'pi 15 (60 bayt). Payload paketning IHL * 4 baytidan boshlanadi."
+  course: networking
+  lesson: 16
+- term: IP TTL
+  aliases: []
+  uz: "IPv4 header'idagi 8 bitli hisoblagich: har router uni 1 ga kamaytiradi, 0 ga yetganda paket tashlanadi va yuboruvchiga ICMP time exceeded yuboriladi. Marshrutlash sirtmoqlarini cheksiz aylanishdan to'xtatadi."
+  course: networking
+  lesson: 16
+- term: header checksum
+  aliases: [Header Checksum]
+  uz: "IPv4 header'ining nazorat yig'indisi: 16-bitli so'zlarning one's complement yig'indisining inversi. Faqat header'ni qoplaydi va TTL har hop'da o'zgargani uchun router uni har hop'da yangilaydi."
+  course: networking
+  lesson: 16
+- term: DSCP
+  aliases: [Differentiated Services Code Point]
+  uz: "IPv4 header'idagi xizmat sinfi maydoni (tos baytining yuqori 6 biti). Router'lar unga qarab navbat va ustuvorlikni tanlashi mumkin, lekin faqat tarmoq operatori sozlagan bo'lsa."
+  course: networking
+  lesson: 16
+- term: ECN
+  aliases: [Explicit Congestion Notification]
+  uz: "IP header'idagi 2 bitli maydon (tos baytining pastki 2 biti): ECN-capable oqimda router tiqilishni paketni tashlamasdan CE (11) belgisi bilan bildiradi."
+  course: networking
+  lesson: 16
+- term: Internet checksum
+  aliases: []
+  uz: "RFC 1071 algoritmi: 16-bitli so'zlarni one's complement arifmetikasida qo'shib, natijaning inversini olish. IP, ICMP, UDP va TCP shuni ishlatadi; maydon o'zgarganda uni butun ma'lumotni qayta o'qimasdan yangilash mumkin."
+  course: networking
+  lesson: 16
+- term: CIDR
+  aliases: [Classless Inter-Domain Routing]
+  uz: "Prefix uzunligi istalgan (/0 dan /32 gacha) bo'ladigan manzillash va marshrutlash usuli, classful A/B/C sinflarining o'rniga. Bitta yozuvga qo'shni prefix'larni birlashtirish (aggregation) imkonini beradi."
+  course: networking
+  lesson: 17
+- term: prefix
+  aliases: [prefix uzunligi, prefix'lar]
+  uz: "IP manzilning tarmoq qismi, uzunligi bitlarda: 10.20.4.0/22 da dastlabki 22 bit. Marshrut jadvalidagi yozuv shu bilan qaysi nishon manzillarni qoplashini aytadi."
+  course: networking
+  lesson: 17
+- term: subnet mask
+  aliases: [mask]
+  uz: "Tarmoq bitlari 1, host bitlari 0 bo'lgan 32 bit (prefix uzunligining ikkinchi yozuvi): /22 uchun 255.255.252.0. Manzil AND mask tarmoq manzilini beradi."
+  course: networking
+  lesson: 17
+- term: subnetting
+  aliases: [subnet]
+  uz: "Katta manzil blokini host qismidan bitlarni tarmoq qismiga o'tkazib kichik subnet'larga bo'lish. Har qo'shimcha bit blokni ikkiga bo'ladi."
+  course: networking
+  lesson: 17
+- term: VLSM
+  aliases: [variable-length subnet masks]
+  uz: "Bir parent blok ichida turli prefix uzunlikdagi subnet'lar ajratish: har tarmoqqa kerakli o'lcham beriladi. Eng katta bloklar birinchi joylashtiriladi, bloklar o'z o'lchamiga tekislangan bo'ladi."
+  course: networking
+  lesson: 17
+- term: broadcast address
+  aliases: [broadcast manzil]
+  uz: "Subnet'dagi hamma host bitlari 1 bo'lgan manzil: unga yuborilgan paket shu tarmoqdagi hammaga boradi. Network manzil (hamma host bitlari 0) bilan birga oddiy subnet'da host uchun ishlatilmaydi."
+  course: networking
+  lesson: 17
+- term: route aggregation
+  aliases: [aggregation, supernetting]
+  uz: "Qo'shni va tekislangan prefix'larni bitta kattaroq prefix'ga birlashtirish: to'rtta ketma-ket /24 bitta /22 bo'ladi. Marshrut jadvalini kichraytiradi."
+  course: networking
+  lesson: 17
+- term: private manzil
+  aliases: [private manzillar, private address, RFC 1918]
+  uz: "Internet'da marshrutlanmaydigan, tashkilot ichida bemalol ishlatiladigan IPv4 bloklar: 10.0.0.0/8, 172.16.0.0/12 va 192.168.0.0/16. Tashqariga NAT orqali chiqiladi."
+  course: networking
+  lesson: 18
+- term: loopback
+  aliases: [loopback manzil]
+  uz: "127.0.0.0/8 bloki: hostning o'ziga qaytadigan manzillar, paket tarmoq interfeysiga chiqmaydi. Linux'da butun /8 lokal."
+  course: networking
+  lesson: 18
+- term: link-local
+  aliases: [link-local manzil]
+  uz: "Faqat bitta link ichida ishlaydigan manzil, router uni uzatmaydi. IPv4'da 169.254.0.0/16: DHCP bo'lmaganda host o'ziga avtomatik tanlaydi (RFC 3927). IPv6'da fe80::/10: har interfeysda avtomatik paydo bo'ladi va NDP hamda router bilan aloqada ishlatiladi (RFC 4291)."
+  course: networking
+  lesson: 18
+- term: CGNAT
+  aliases: [CGN, carrier-grade NAT, shared address space]
+  uz: "Provayder abonentlarni ikkinchi marta NAT qiladigan tizim. Provayder bilan abonent router'i orasidagi link uchun 100.64.0.0/10 (shared address space) ishlatiladi; ko'p abonent bitta public manzilni bo'lishadi."
+  course: networking
+  lesson: 18
+- term: martian
+  aliases: [martian source, bogon]
+  uz: "Shu interfeysdan kelishi mumkin bo'lmagan manzil yoki Internet'da bo'lmasligi kerak bo'lgan blokdagi manzil (masalan tashqi interfeysda loopback manba). Yadro bunday paketni tashlaydi."
+  course: networking
+  lesson: 18
+- term: routing table
+  aliases: [marshrut jadvali]
+  uz: "IP qurilmadagi yozuvlar jadvali: prefix, next hop yoki interfeys va metric. Har paket uchun nishon manzilga mos yozuv shu jadvaldan tanlanadi."
+  course: networking
+  lesson: 19
+- term: longest prefix match
+  aliases: [longest match, eng uzun prefix]
+  uz: "Marshrut tanlash qoidasi: nishonga mos kelgan yozuvlar ichidan eng uzun prefix'lisi yutadi; teng bo'lsa metric kichigi. Default route (/0) faqat boshqa hech narsa mos kelmaganda ishlaydi."
+  course: networking
+  lesson: 19
+- term: next hop
+  aliases: [gateway]
+  uz: "Paket yo'lda keyingi beriladigan router manzili (marshrut jadvalida via). U shu qurilma bilan bir link'da (on-link) bo'lishi shart."
+  course: networking
+  lesson: 19
+- term: default route
+  aliases: [default gateway]
+  uz: "0.0.0.0/0 yozuvi: prefix uzunligi 0, hamma nishonga mos keladi. Boshqa hech qaysi marshrut mos kelmaganda ishlatiladi."
+  course: networking
+  lesson: 19
+- term: metric
+  aliases: []
+  uz: "Marshrut afzalligi qiymati: bir xil prefix uchun bir nechta yo'l bo'lsa kichigi tanlanadi. Prefix uzunligidan ustun emas."
+  course: networking
+  lesson: 19

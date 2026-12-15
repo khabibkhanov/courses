@@ -48,3 +48,4 @@ __pycache__/
 # run-blocks.py misollari repo ildizida yaratgan vaqtinchalik fayllar
 /*.db
 /*.csv
+.scratch/

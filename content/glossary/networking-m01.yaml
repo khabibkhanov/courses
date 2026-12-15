@@ -1,0 +1,35 @@
+- term: host
+  aliases: [host'lar, end system]
+  uz: "Ilova ishlaydigan va tarmoq chekkasida turgan qurilma: noutbuk, telefon, server, container. Ma'lumot host'da paydo bo'ladi va host'da iste'mol qilinadi, oraliq qurilmalar uni faqat uzatadi."
+  course: networking
+  lesson: 1
+- term: link
+  aliases: [link'lar]
+  uz: "Ikki qurilmani bog'laydigan kanal (kabel, optik tola, radiokanal, virtual interfeys). Asosiy parametrlari: bandwidth (sekundiga necha bit) va propagation delay (signal qancha vaqtda yetadi)."
+  course: networking
+  lesson: 1
+- term: packet switching
+  aliases: []
+  uz: "Ma'lumotni header'li paketlarga bo'lib, har paketni tarmoqda mustaqil uzatish usuli. Link sig'imi oldindan band qilinmaydi, shu daqiqada yuborayotganlar orasida bo'linadi."
+  course: networking
+  lesson: 1
+- term: circuit switching
+  aliases: []
+  uz: "Aloqa boshlanishidan oldin yo'l bo'ylab har link sig'imining bir qismini shu aloqa uchun band qilish usuli (an'anaviy telefon tarmog'i). Kechikish o'zgarmas, lekin band qilingan ulush ishlatilmasa ham boshqalarga berilmaydi."
+  course: networking
+  lesson: 1
+- term: store-and-forward
+  aliases: []
+  uz: "Packet switch paketni to'liq qabul qilib bo'lgandan keyingina keyingi link'da uzatishni boshlaydigan usul. Har hop paketning transmission delay'ini (L*8/R) qo'shadi."
+  course: networking
+  lesson: 1
+- term: statistical multiplexing
+  aliases: []
+  uz: "Umumiy link sig'imini oldindan bo'lmasdan, shu daqiqada faol bo'lgan oqimlar orasida taqsimlash. Portlovchi trafikda ko'proq foydalanuvchiga xizmat qiladi, narxi esa navbat va yo'qolish."
+  course: networking
+  lesson: 1
+- term: best-effort
+  aliases: []
+  uz: "IP xizmatining tabiati: tarmoq paketni yetkazishga harakat qiladi, lekin yetkazish, tartib va kechikishni kafolatlamaydi va yo'qolgan paket haqida xabar bermaydi. Ishonchlilik host'lardagi protokollarning (TCP) ishi."
+  course: networking
+  lesson: 1

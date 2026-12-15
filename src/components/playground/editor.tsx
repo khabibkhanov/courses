@@ -41,6 +41,7 @@ const language = {
   pg: () => sql({ dialect: PostgreSQL }),
   js: () => javascript(),
   ts: () => javascript({ typescript: true }),
+  net: () => javascript({ typescript: true }),
   c: () => cpp(),
   html: () => html(),
   go: () => go(),

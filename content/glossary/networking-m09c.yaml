@@ -1,0 +1,140 @@
+- term: QUIC
+  aliases: []
+  uz: "UDP ustida qurilgan transport protokoli: TLS 1.3 handshake'ni ichiga oladi, stream'larni o'zi multiplekslaydi, yo'qolgan paketlarni o'zi qayta yuboradi va ulanishni IP manzildan emas, connection ID dan taniydi (RFC 9000)."
+  course: networking
+  lesson: 80
+- term: connection ID
+  aliases: []
+  uz: "QUIC paketi qaysi ulanishga tegishli ekanini ko'rsatadigan identifikator. Mijoz IP manzili yoki porti o'zgarganda ham ulanish davom etadi; load balancer paketni shu qiymat bo'yicha kerakli serverga yo'naltirishi mumkin."
+  course: networking
+  lesson: 80
+- term: variable-length integer
+  aliases: []
+  uz: "QUIC va HTTP/3 da butun sonlar uchun 1, 2, 4 yoki 8 baytli o'zgaruvchan kodlash: birinchi baytning yuqori ikki biti umumiy uzunlikni, qolgan bitlar qiymatni beradi. Kichik sonlar kam bayt egallaydi."
+  course: networking
+  lesson: 80
+- term: long header
+  aliases: []
+  uz: "QUIC'ning handshake bosqichidagi paketlar (Initial, Handshake, 0-RTT, Retry) uchun sarlavhasi: versiya va ikkala connection ID uzunligi ochiq yoziladi."
+  course: networking
+  lesson: 80
+- term: short header
+  aliases: []
+  uz: "Handshake tugagach 1-RTT paketlar uchun QUIC sarlavhasi: versiya yo'q, faqat qabul qiluvchining connection ID si va himoyalangan paket raqami bor, shuning uchun ixcham."
+  course: networking
+  lesson: 80
+- term: header protection
+  aliases: []
+  uz: "QUIC'da paket raqami va sarlavha bayti bitlarini paket namunasidan hosil qilingan niqob bilan yashirish. Shu sababli tashqi kuzatuvchi paket raqamini ko'rmaydi va tshark'ga TLS kalitlari kerak."
+  course: networking
+  lesson: 80
+- term: anti-amplification
+  aliases: []
+  uz: "QUIC serveri manzili hali tasdiqlanmagan peer'ga olgan baytlaridan 3 baravar ko'p yubormasligi qoidasi. Soxta manzildan keladigan so'rovlar orqali server hujum kuchaytirgichiga aylanmasligi uchun."
+  course: networking
+  lesson: 80
+- term: PTO
+  aliases: []
+  uz: "Probe timeout: QUIC'da ACK kelmaganda probe paket yuborishni boshlaydigan taymer. Muddati srtt, rttvar va max_ack_delay dan hisoblanadi, ketma-ket har taymerda ikki baravar oshadi."
+  course: networking
+  lesson: 80
+- term: path validation
+  aliases: []
+  uz: "QUIC'da yangi manzildan kelgan paketdan keyin peer o'sha manzilda haqiqatan borligini PATH_CHALLENGE va PATH_RESPONSE frame'lari bilan tekshirish. Tekshiruv tugaguncha ortiqcha trafik yuborilmaydi."
+  course: networking
+  lesson: 80
+- term: stateless reset
+  aliases: []
+  uz: "Ulanish holatini yo'qotgan QUIC endpoint'i (masalan qayta ishga tushgan server) peer'ga holatsiz yuboradigan, oldindan kelishilgan token bilan tasdiqlanadigan paket: peer ulanishni yopadi."
+  course: networking
+  lesson: 80
+- term: packet number space
+  aliases: []
+  uz: "QUIC'da paket raqamlari, ACK'lar va kalitlari alohida uch guruh: Initial, Handshake va ilova ma'lumoti. Packet number har space'da faqat o'sadi va qayta ishlatilmaydi."
+  course: networking
+  lesson: 80
+- term: migration
+  aliases: []
+  uz: "QUIC ulanishining mijoz manzili o'zgarganda (masalan Wi-Fi'dan LTE'ga o'tganda yoki NAT portni almashtirganda) uzilmasdan yangi yo'lga o'tishi. Server yangi manzilni path validation bilan tekshiradi."
+  course: networking
+  lesson: 80
+- term: HTTP/3
+  aliases: []
+  uz: "HTTP semantikasining QUIC ustidagi varianti: har so'rov alohida QUIC stream'ida, frame'lar (HEADERS, DATA, SETTINGS) HTTP/2 ga o'xshash, lekin stream'lar transport darajasida mustaqil. ALPN identifikatori h3 (RFC 9114)."
+  course: networking
+  lesson: 81
+- term: QPACK
+  aliases: []
+  uz: "HTTP/3 uchun sarlavha siqish formati (RFC 9204). HPACK'ga o'xshash statik va dinamik jadval ishlatadi, lekin jadval yangilanishlari alohida bir tomonlama stream'larda yuboriladi, shuning uchun bitta stream boshqasini to'smaydi."
+  course: networking
+  lesson: 81
+- term: Alt-Svc
+  aliases: []
+  uz: "Server o'sha resursga boshqa protokol yoki port orqali (masalan h3) ham kirish mumkinligini bildiradigan HTTP header'i (RFC 7838). ma parametri keshlash muddatini beradi, default 24 soat."
+  course: networking
+  lesson: 81
+- term: field section
+  aliases: []
+  uz: "HTTP/3 da bitta xabarning sarlavhalar yoki trailer to'plami; QPACK uni prefiks va field line'lar ketma-ketligi sifatida kodlaydi."
+  course: networking
+  lesson: 81
+- term: WebSocket
+  aliases: []
+  uz: "HTTP/1.1 Upgrade bilan boshlanib, shu TCP ulanishda ikki tomonlama frame oqimiga aylanadigan protokol (RFC 6455). Matn va binary xabarlar, ping/pong va close frame'lari bor."
+  course: networking
+  lesson: 82
+- term: Sec-WebSocket-Accept
+  aliases: []
+  uz: "WebSocket handshake javobidagi header: mijozning Sec-WebSocket-Key qiymati va qat'iy GUID birlashtirilib, SHA-1 va base64 qilingan natija. Server WebSocket'ni tushunishini tasdiqlaydi."
+  course: networking
+  lesson: 82
+- term: mask kaliti
+  aliases: []
+  uz: "Mijoz WebSocket frame'ida payload bilan XOR qilinadigan 4 baytli qiymat. Frame ichida ochiq yuboriladi, shuning uchun shifrlash emas; oraliq proxy'larni chalg'itishdan himoya qiladi."
+  course: networking
+  lesson: 82
+- term: Server-Sent Events
+  aliases: [SSE]
+  uz: "Server mijozga text/event-stream formatida, oddiy HTTP javobi sifatida voqealar oqimini yuboradigan mexanizm. Brauzerda EventSource o'qiydi va uzilsa Last-Event-ID bilan o'zi qayta ulanadi."
+  course: networking
+  lesson: 82
+- term: Last-Event-ID
+  aliases: []
+  uz: "SSE mijozi qayta ulanganda yuboradigan header: oxirgi qabul qilingan voqea id qiymati. Server undan keyingi voqealarni qayta yuboradi."
+  course: networking
+  lesson: 82
+- term: extended CONNECT
+  aliases: []
+  uz: "HTTP/2 va HTTP/3 da :protocol pseudo-header'i bilan CONNECT so'rovi: stream'ni WebSocket tunneliga aylantiradi. Server avval ENABLE_CONNECT_PROTOCOL sozlamasini e'lon qilishi shart (RFC 8441)."
+  course: networking
+  lesson: 82
+- term: gRPC
+  aliases: []
+  uz: "Servislararo chaqiruv protokoli: har chaqiruv bitta HTTP/2 stream'i, xabarlar Length-Prefixed-Message shaklida, natija trailers'dagi grpc-status va grpc-message da. Sxema odatda protobuf'da yoziladi."
+  course: networking
+  lesson: 83
+- term: Length-Prefixed-Message
+  aliases: []
+  uz: "gRPC xabarining DATA frame ichidagi shakli: 1 bayt Compressed-Flag, 4 bayt big-endian uzunlik, keyin xabar baytlari. DATA frame chegaralari xabar chegarasiga mos kelmaydi."
+  course: networking
+  lesson: 83
+- term: Trailers-Only
+  aliases: []
+  uz: "Darhol xato bilan tugaydigan gRPC javobi: alohida DATA va trailers'siz, bitta HEADERS frame'ida :status, content-type va grpc-status birga yuboriladi."
+  course: networking
+  lesson: 83
+- term: grpc-status
+  aliases: []
+  uz: "gRPC natija kodi (0-16), javob trailers'ida ASCII raqam sifatida keladi. 0 OK, 4 DEADLINE_EXCEEDED, 5 NOT_FOUND, 14 UNAVAILABLE. HTTP status esa deyarli doim 200."
+  course: networking
+  lesson: 83
+- term: grpc-timeout
+  aliases: []
+  uz: "gRPC so'rov header'i: nisbiy muddat, 8 raqamgacha son va birlik (H, M, S, m, u, n). Bo'lmasa server cheksiz muddat deb hisoblaydi."
+  course: networking
+  lesson: 83
+- term: deadline propagation
+  aliases: []
+  uz: "Zanjirdagi har servis o'ziga kelgan muddatdan sarflagan vaqtini ayirib, qolganini keyingi chaqiruvga uzatishi. Aks holda mijoz voz kechgan ish orqa servislarda davom etadi."
+  course: networking
+  lesson: 83

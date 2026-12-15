@@ -6,6 +6,10 @@
 import type { RunLang } from "@/lib/playground";
 import { splitSql } from "@/lib/sql-split";
 import { pgBundles } from "@/lib/pg-extensions";
+import { NET_PRELUDE } from "@/lib/netlab/prelude.generated";
+
+// `${NET_PRELUDE};\n` o'quvchi kodidan oldin qo'shadigan satrlar soni.
+const NET_PRELUDE_LINES = NET_PRELUDE.split("\n").length;
 
 export type { RunLang };
 export type Output =
@@ -27,6 +31,7 @@ export const LANG_LABEL: Record<RunLang, string> = {
   pg: "PostgreSQL 19",
   js: "JavaScript",
   ts: "TypeScript",
+  net: "TypeScript + net",
   c: "C",
   html: "HTML",
   go: "Go",
@@ -36,6 +41,7 @@ export const LANG_LABEL: Record<RunLang, string> = {
 export const LANG_NOTE: Partial<Record<RunLang, string>> = {
   c: "32-bit muhit: pointer va long 4 bayt (odatiy 64-bit kompyuterda 8 bayt)",
   pg: "Brauzerdagi haqiqiy PostgreSQL 19 (PGlite): har ishga tushirishda yangi, bo'sh baza; bitta sessiya",
+  net: "Brauzerdagi tarmoq laboratoriyasi: `net` kutubxonasi (paketlarni o'qish va deterministik tarmoq simulyatori)",
   go: "Kod rasmiy Go Playground'ga (go.dev, Google) yuboriladi va u yerda ishlaydi",
   rust: "Kod rasmiy Rust Playground'ga (play.rust-lang.org) yuboriladi va u yerda ishlaydi (stable, edition 2024, debug)",
 };
@@ -46,13 +52,14 @@ export const LOADING_LABEL: Record<RunLang, string> = {
   pg: "PostgreSQL (PGlite, ~10 MB)",
   js: "JavaScript",
   ts: "TypeScript",
+  net: "Tarmoq laboratoriyasi",
   c: "C kompilyatori (clang, ~23 MB)",
   html: "Sahifa",
   go: "Go Playground",
   rust: "Rust Playground",
 };
 // C: vaqt kompilyatsiyani ham o'z ichiga oladi. HTML iframe'da ishlaydi, chegarasi playground.tsx da.
-const LIMIT_MS: Record<Exclude<RunLang, "html">, number> = { python: 15000, sql: 5000, pg: 20000, js: 5000, ts: 5000, c: 10000, go: 20000, rust: 30000 };
+const LIMIT_MS: Record<Exclude<RunLang, "html">, number> = { python: 15000, sql: 5000, pg: 20000, js: 5000, ts: 5000, net: 5000, c: 10000, go: 20000, rust: 30000 };
 
 // console.log formati (worker va HTML ko'prigi uchun bitta): primitivlar String() bilan (NaN, undefined, 10n),
 // obyektlar JSON ko'rinishida (BigInt ichida bo'lsa ham).
@@ -77,7 +84,11 @@ const check = (name, fn) => pending.push((async () => {
 // Kutilayotgan setTimeout'lar: kod tugagach ham ular bajarilib bo'lguncha natija yopilmaydi (vaqt chegarasi baribir bor).
 const live = new Set();
 let idle = () => {};
-const report = (err) => postMessage({ type: "out", out: { kind: "err", text: String((err && err.stack) || err) } });
+// net bloklarida o'quvchi kodidan oldin kutubxona turadi: stack'dagi satr raqamlari o'quvchi kodiga qaytariladi
+// (new Function sarlavhasi va async o'ram 3 satr qo'shadi).
+let lineOffset = 0;
+const fixLines = (t) => lineOffset ? t.replace(/<anonymous>:(\\d+):(\\d+)/g, (m, l, c) => { const n = +l - 3 - lineOffset; return n > 0 ? "satr " + n + ":" + c : "net kutubxonasi"; }) : t;
+const report = (err) => postMessage({ type: "out", out: { kind: "err", text: fixLines(String((err && err.stack) || err)) } });
 const nativeSet = setTimeout.bind(self), nativeClear = clearTimeout.bind(self);
 self.setTimeout = (fn, ms, ...args) => {
   const id = nativeSet(() => {
@@ -91,6 +102,7 @@ self.setTimeout = (fn, ms, ...args) => {
 self.clearTimeout = (id) => { live.delete(id); nativeClear(id); if (!live.size) idle(); };
 self.addEventListener("unhandledrejection", (e) => report("Ushlanmagan xato (Promise): " + ((e.reason && e.reason.message) || e.reason)));
 self.onmessage = async (e) => {
+  lineOffset = e.data.lineOffset || 0;
   try {
     const exports = {};
     const require = (m) => { throw new Error("import/require bu yerda ishlamaydi: " + m); };
@@ -104,7 +116,7 @@ self.onmessage = async (e) => {
       await Promise.all(pending);
     } while (live.size);
   } catch (err) {
-    postMessage({ type: "out", out: { kind: "err", text: err && err.stack ? String(err.stack).split("\\n    at new Function")[0] : String(err) } });
+    postMessage({ type: "out", out: { kind: "err", text: err && err.stack ? fixLines(String(err.stack).split("\\n    at new Function")[0]) : String(err) } });
   }
   postMessage({ type: "done" });
 };`;
@@ -449,7 +461,7 @@ export function run(
 ): RunHandle {
   const { tests, stdin, argv, files } = extra;
   if (lang === "go" || lang === "rust") return runRemote(lang, code, onOutput, onLoading);
-  const kind = lang === "ts" ? "js" : lang;
+  const kind = lang === "ts" || lang === "net" ? "js" : lang;
   let stop = () => {};
   // Navbatda turgan yoki runtime yuklanayotgan blok to'xtatilsa, kod umuman yuborilmaydi.
   let cancelled = false;
@@ -457,10 +469,14 @@ export function run(
   const cancelSignal = new Promise<null>((resolve) => (cancel = () => resolve(null)));
   const done = (async () => {
     let source = code;
+    let lineOffset = 0;
     if (kind === "js") {
       try {
         // JS/TS'da testlar kod bilan bitta scope'da: o'quvchining funksiyalari testlarga ko'rinadi.
-        source = await transpile(tests ? `${code}\n;\n${tests}` : code, lang === "ts");
+        source = await transpile(tests ? `${code}\n;\n${tests}` : code, lang !== "js");
+        // `net` kutubxonasi o'quvchi kodidan oldin, o'sha scope'da (sintaksis xatosi satr raqamlari o'quvchi kodiga mos qoladi).
+        if (lang === "net") source = `${NET_PRELUDE};\n${source}`;
+        if (lang === "net") lineOffset = NET_PRELUDE_LINES;
       } catch (err) {
         onOutput({ kind: "err", text: `Sintaksis xatosi: ${(err as Error).message}` });
         return;
@@ -486,14 +502,14 @@ export function run(
     }
     try {
       if (cancelled) return;
-      await execute(source);
+      await execute(source, lineOffset);
     } finally {
       release();
     }
   })();
   return { done, stop: () => stop() };
 
-  async function execute(source: string) {
+  async function execute(source: string, lineOffset = 0) {
     const { worker, ready, loaded } = acquire(kind);
     const firstLoad = !loaded;
     if (firstLoad) onLoading(true);
@@ -531,7 +547,7 @@ export function run(
           resolve();
         }
       };
-      worker.postMessage({ code: source, tests: kind === "python" || kind === "pg" ? tests : undefined, stdin, argv, files });
+      worker.postMessage({ code: source, lineOffset, tests: kind === "python" || kind === "pg" ? tests : undefined, stdin, argv, files });
     });
   }
 }

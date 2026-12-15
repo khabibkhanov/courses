@@ -1,0 +1,60 @@
+- term: HTTP/2
+  aliases: [h2]
+  uz: "HTTP'ning ikkilik protokoli (RFC 9113): so'rov va javoblar frame'larga bo'linib, bitta TCP ulanishda mustaqil stream'lar sifatida aralashtirib yuboriladi. Semantika HTTP/1.1 bilan bir xil, o'zgargan narsa uning ulanishda tashilish usuli."
+  course: networking
+  lesson: 77
+- term: h2c
+  aliases: []
+  uz: "Shifrlanmagan (TLS'siz) HTTP/2. Hozirgi RFC 9113 da faqat 'prior knowledge' usuli qoldirilgan: mijoz oldindan serverning h2c qo'llashini biladi va to'g'ridan-to'g'ri connection preface yuboradi. Upgrade orqali o'tish eskirgan."
+  course: networking
+  lesson: 77
+- term: connection preface
+  aliases: [client preface]
+  uz: "HTTP/2 ulanishining boshida mijoz yuboradigan 24 baytli satr (PRI * HTTP/2.0, SM) va undan keyin SETTINGS frame'i. Server HTTP/2 bilishini shu bilan tasdiqlaydi; HTTP/1.1 serveri uni tushunmaydi."
+  course: networking
+  lesson: 77
+- term: SETTINGS
+  aliases: [SETTINGS frame]
+  uz: "Ulanish parametrlarini (HEADER_TABLE_SIZE, MAX_CONCURRENT_STREAMS, INITIAL_WINDOW_SIZE, MAX_FRAME_SIZE va boshqalar) e'lon qiluvchi HTTP/2 frame'i. Har ikki tomon o'z qiymatlarini yuboradi va qabul qiluvchi ACK flag'li SETTINGS bilan tasdiqlaydi."
+  course: networking
+  lesson: 77
+- term: MAX_CONCURRENT_STREAMS
+  aliases: [SETTINGS_MAX_CONCURRENT_STREAMS]
+  uz: "Peer bir vaqtda ochiq (open yoki half-closed) ushlashi mumkin bo'lgan stream'lar sonining chegarasi. U tezlikni emas, bir vaqtdagi stream'larni cheklaydi: reset qilingan stream darhol hisobdan chiqadi."
+  course: networking
+  lesson: 77
+- term: RST_STREAM
+  aliases: [RST_STREAM frame]
+  uz: "Bitta stream'ni darhol tugatuvchi HTTP/2 frame'i, 4 baytli xato kodi bilan (masalan CANCEL, REFUSED_STREAM). Ulanishga tegmaydi. Qonuniy foydalanish: brauzer yuklashni bekor qiladi; ommaviy suiiste'mol rapid reset hujumining asosi."
+  course: networking
+  lesson: 77
+- term: GOAWAY
+  aliases: [GOAWAY frame]
+  uz: "HTTP/2 ulanishini tinch yoki xato bilan yopishni e'lon qiluvchi frame: oxirgi ishlov berilishi mumkin bo'lgan stream raqami va xato kodini ko'taradi. Undan keyingi stream'lar qayta urinish uchun xavfsiz hisoblanadi."
+  course: networking
+  lesson: 77
+- term: HPACK
+  aliases: []
+  uz: "HTTP/2 header'larini siqish formati (RFC 7541): 61 yozuvli statik jadval, ulanish bo'yicha dinamik jadval, prefiksli butun sonlar va Huffman bilan kodlangan satrlar. Jadval holati ulanishga bog'liq."
+  course: networking
+  lesson: 78
+- term: never-indexed literal
+  aliases: [never-indexed]
+  uz: "HPACK'da dinamik jadvalga qo'shilmaydigan va oraliq proxy qayta kodlaganda ham shunday qolishi shart bo'lgan literal (0001 prefiksi). Authorization va cookie kabi sezgir qiymatlar uchun, siqish orqali qiymatni taxmin qilish hujumidan himoya."
+  course: networking
+  lesson: 78
+- term: WINDOW_UPDATE
+  aliases: [WINDOW_UPDATE frame]
+  uz: "HTTP/2 flow control kreditini qaytaruvchi frame: qabul qiluvchi stream yoki butun ulanish uchun yuboruvchining oynasini 1 dan 2^31-1 gacha qiymatga oshiradi. Faqat DATA frame'lari oynani sarflaydi."
+  course: networking
+  lesson: 78
+- term: rapid reset
+  aliases: [CVE-2023-44487]
+  uz: "HTTP/2 serverlariga qarshi hujum naqshi: stream ochilib darhol RST_STREAM bilan yopiladi, shuning uchun u MAX_CONCURRENT_STREAMS hisobiga kirmaydi, server esa ish boshlab qo'ygan bo'ladi. Himoya: ulanish bo'yicha reset hisobi, backend ishini cheklash va GOAWAY."
+  course: networking
+  lesson: 79
+- term: ENHANCE_YOUR_CALM
+  aliases: ["0x0b"]
+  uz: "HTTP/2 xato kodi (0x0b): endpoint peer haddan tashqari yuk keltiradigan xatti-harakat qilayotganini aniqladi. Serverlar uni reset yoki so'rovlar oqimi chegaradan oshganda GOAWAY bilan yuboradi."
+  course: networking
+  lesson: 79

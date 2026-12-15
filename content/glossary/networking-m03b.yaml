@@ -1,0 +1,75 @@
+- term: fragmentation
+  aliases: [fragment'lash, fragment, fragment'lar, fragment'lanish, fragment'lanmaydigan]
+  uz: "IPv4 datagram'ini chiqish link'ining MTU'siga sig'dirish uchun bir nechta kichik datagram'ga (fragment) bo'lish. Hamma fragment bir xil Identification oladi; qayta yig'ishni faqat manzil host bajaradi. Bitta fragment yo'qolsa, butun datagram yo'qoladi."
+  course: networking
+  lesson: 20
+- term: reassembly
+  aliases: [qayta yig'ish]
+  uz: "Manzil host'ning fragment'larni Identification, manba, nishon va protokol bo'yicha guruhlab, Fragment Offset bo'yicha joylashtirib, asl datagram'ni tiklashi. Hamma bo'lak kelmasa, vaqt tugagach (Linux'da ipfrag_time) bo'laklar tashlanadi."
+  course: networking
+  lesson: 20
+- term: DF bit
+  aliases: [Don't Fragment, DF flag]
+  uz: "IPv4 header'idagi Don't Fragment bayrog'i. U o'rnatilgan datagram'ni router fragment'lamaydi: link MTU'dan katta bo'lsa, tashlab, ICMP destination unreachable code 4 (fragmentation needed) yuboradi. Path MTU Discovery shunga tayanadi."
+  course: networking
+  lesson: 20
+- term: fragment offset
+  aliases: [Fragment Offset]
+  uz: "Fragment'ning asl datagram ma'lumotidagi o'rnini ko'rsatadigan 13 bitli maydon, 8 baytlik birliklarda. Shu sababli har fragment (oxirgisidan tashqari) ma'lumot hajmi 8 ga bo'linishi kerak. Oxirgi fragment'ni More Fragments (MF) bayrog'ining nolligi bildiradi."
+  course: networking
+  lesson: 20
+- term: Path MTU Discovery
+  aliases: [PMTUD, path MTU]
+  uz: "Manzilgacha yo'ldagi eng kichik MTU'ni (path MTU) aniqlash usuli. Host DF bit bilan yuboradi, kichik MTU'li link'dagi router paketni tashlab, ICMP 'fragmentation needed' va Next-Hop MTU qaytaradi, host esa segment hajmini kichraytiradi."
+  course: networking
+  lesson: 20
+- term: PMTUD black hole
+  aliases: [black hole, PMTUD black hole'lar]
+  uz: "ICMP 'fragmentation needed' xabarlari yo'lda filtrlanganda paydo bo'ladigan nosoz holat: kichik paketlar o'tadi, DF bit'li katta segment'lar jim yo'qoladi va TCP ulanishi handshake'dan keyin qotib qoladi. Davosi: ICMP'ni ruxsat etish, MSS clamping, tcp_mtu_probing yoki PLPMTUD (RFC 8899)."
+  course: networking
+  lesson: 20
+- term: ICMP
+  aliases: [Internet Control Message Protocol, ICMP'ni, ICMP'ga, ICMP'da]
+  uz: "IP bilan birga ishlaydigan boshqaruv va xato xabarlari protokoli. Xabar IP paketida (protokol 1) yuboriladi: echo (ping), destination unreachable, time exceeded va boshqalar. Xatolar manbaga qaytariladi, lekin faqat birinchi fragment va uning boshidagi bir qismi bilan."
+  course: networking
+  lesson: 21
+- term: destination unreachable
+  aliases: [ICMP unreachable, port unreachable, host unreachable]
+  uz: "ICMP type 3: paket manzilga yetkazib bo'lmasligini bildiradi. Code qiymati sababni beradi: network, host, protocol, port unreachable, fragmentation needed (code 4), administratively prohibited (code 13). Ilovada ECONNREFUSED, EHOSTUNREACH kabi xatolarga aylanadi."
+  course: networking
+  lesson: 21
+- term: time exceeded
+  aliases: [ICMP time exceeded, TTL exceeded]
+  uz: "ICMP type 11: router paketning TTL'i nolga tushgani uchun uni tashlaganini bildiradi (code 0). Traceroute yo'ldagi router'larni shu xabarlardan taniydi; routing loop'da ham shu xabar paydo bo'ladi."
+  course: networking
+  lesson: 21
+- term: echo request
+  aliases: [echo reply, ICMP echo, ping]
+  uz: "ICMP type 8 (echo request) va type 0 (echo reply): ping asbobining paketlari. Manzil host so'rov ma'lumotini o'zgartirmay qaytaradi. Identifier va sequence number javobni so'rovga moslaydi; NAT identifier'ni port o'rnida ishlatadi."
+  course: networking
+  lesson: 21
+- term: ICMP rate limiting
+  aliases: [icmp_ratelimit, ICMP tezlik cheklovi]
+  uz: "Router yoki host'ning ICMP xato xabarlarini yuborish chastotasini cheklashi (RFC 1812). Linux'da icmp_ratelimit va icmp_ratemask boshqaradi. Cheklov traceroute va mtr'da oraliq hop'da soxta yo'qolish ko'rinishini beradi."
+  course: networking
+  lesson: 21
+- term: NAT
+  aliases: [Network Address Translation, NAT'ning, NAT'da, NAT'ni, NAT'lar, NAT'lari]
+  uz: "Paketdan o'tishda IP manzillarni (va ko'pincha portlarni) almashtiruvchi qurilma yoki qoida. Ichki private manzillar bitta public IP orqali chiqadi. Almashtirishni eslab qolish uchun har oqim uchun holat (conntrack yozuvi) saqlanadi, u idle timeout'dan keyin o'chadi."
+  course: networking
+  lesson: 23
+- term: NAPT
+  aliases: [Network Address Port Translation, PAT, Port Address Translation, NAPT'da]
+  uz: "NAT'ning manzil bilan birga TCP/UDP port (yoki ICMP query ID) ni ham almashtiradigan turi, RFC 3022 bo'yicha. Shu tufayli ko'p ichki host bitta tashqi IP ortida ishlaydi; bir xil manba port to'qnashsa, NAT birining portini almashtiradi."
+  course: networking
+  lesson: 23
+- term: SNAT
+  aliases: [source NAT, SNAT'da]
+  uz: "Chiqayotgan paketning manba manzilini almashtirish (nftables'da snat va masquerade). Ichki host'lar tashqariga NAT manzili bilan chiqadi. Javob paketlari yozuv bo'yicha teskari almashtiriladi."
+  course: networking
+  lesson: 23
+- term: endpoint-independent mapping
+  aliases: [EIM, NAT mapping]
+  uz: "RFC 4787 REQ-1: ichki (IP, port) juftligi turli masofadagi manzillarga bir xil tashqi (IP, port) bilan chiqadi. Filtering bundan alohida: tashqaridan kelgan paket qaysi manbadan qabul qilinishini belgilaydi (endpoint-independent yoki address-dependent)."
+  course: networking
+  lesson: 23

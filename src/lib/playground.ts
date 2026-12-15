@@ -9,6 +9,8 @@ export const RUN_LANGS = {
   javascript: "js",
   ts: "ts",
   typescript: "ts",
+  // Tarmoqlar kursi laboratoriyasi: TypeScript + tayyor `net` kutubxonasi (src/lib/netlab).
+  net: "net",
   c: "c",
   html: "html",
   go: "go",
@@ -34,7 +36,7 @@ export type PlaygroundSpec = {
 };
 
 /** Test bloki faqat shu tillarda: check(nom, () => shart) yordamchisi bilan. */
-export const TESTABLE: RunLang[] = ["python", "js", "ts", "html", "pg"];
+export const TESTABLE: RunLang[] = ["python", "js", "ts", "html", "pg", "net"];
 
 /** Test bloki tili: html sahifasi testlari JavaScript'da yoziladi (```js test). */
 export const testLang = (lang: RunLang): RunLang => (lang === "html" ? "js" : lang);

@@ -1,0 +1,100 @@
+- term: BGP
+  aliases: [BGP-4, Border Gateway Protocol]
+  uz: "Avtonom tizimlar (AS) orasida prefikslar va ularga yo'llarni almashadigan routing protokoli. TCP 179-port ustida ishlaydi; qaysi yo'l tanlanishini AS_PATH uzunligi bilan birga policy ham belgilaydi."
+  course: networking
+  lesson: 32
+- term: AS_PATH
+  aliases: [AS path]
+  uz: "BGP UPDATE'dagi atribut: prefiks e'loni o'tgan AS raqamlarining ro'yxati. Yo'l uzunligini o'lchaydi va AS loop'ni aniqlash uchun ishlatiladi; eBGP chegarasidan o'tganda yuboruvchi AS boshiga qo'shiladi, iBGP'da o'zgarmaydi."
+  course: networking
+  lesson: 32
+- term: NLRI
+  aliases: [Network Layer Reachability Information]
+  uz: "BGP UPDATE xabarining oxirida keladigan prefikslar ro'yxati: shu UPDATE'dagi atributlar qaysi prefikslarga tegishli ekanini bildiradi. Yo'lni qaytarib olish uchun esa alohida withdrawn routes maydoni ishlatiladi."
+  course: networking
+  lesson: 32
+- term: hold timer
+  aliases: [Hold Time]
+  uz: "BGP qo'shnisidan xabar (UPDATE yoki KEEPALIVE) kutish chegarasi. OPEN'da har tomon o'z qiymatini yuboradi, kelishilgan qiymat kichigi bo'ladi; KEEPALIVE odatda uning uchdan biri oralig'ida yuboriladi. Muddat tugasa sessiya NOTIFICATION bilan yopiladi."
+  course: networking
+  lesson: 32
+- term: AS_TRANS
+  aliases: ["23456"]
+  uz: "4 baytli AS raqamini tushunmaydigan eski BGP speaker'ga ko'rsatiladigan o'rin bosuvchi 2 baytli AS raqami (23456, RFC 6793). Haqiqiy yo'l esa AS4_PATH atributida yetkaziladi."
+  course: networking
+  lesson: 32
+- term: eBGP
+  aliases: [external BGP]
+  uz: "Turli AS'lar orasidagi BGP sessiyasi. Yo'l yuborilganda o'z AS raqami AS_PATH boshiga qo'shiladi."
+  course: networking
+  lesson: 32
+- term: iBGP
+  aliases: [internal BGP]
+  uz: "Bir AS ichidagi BGP sessiyasi. AS_PATH o'zgarmaydi, LOCAL_PREF uzatiladi; iBGP qo'shnisidan o'rgangan yo'l boshqa iBGP qo'shnisiga qayta e'lon qilinmaydi (route reflector bundan mustasno), shuning uchun iBGP odatda full mesh talab qiladi."
+  course: networking
+  lesson: 32
+- term: LOCAL_PREF
+  aliases: [local preference]
+  uz: "BGP yo'l tanlashdagi birinchi mezon: AS ichida yo'llarga beriladigan ustuvorlik, katta qiymat yaxshiroq. Faqat iBGP qo'shnilarga yuboriladi, AS tashqarisiga chiqmaydi; operatorlar uni mijoz, peer va transit yo'llarini ajratish uchun ishlatadi."
+  course: networking
+  lesson: 33
+- term: MED
+  aliases: [MULTI_EXIT_DISC, Multi-Exit Discriminator]
+  uz: "BGP atributi: qo'shni AS'ga \"bizga qaysi kirish nuqtasi afzal\" deb beriladigan taklif, kichik qiymat yaxshiroq. Faqat bir xil qo'shni AS'dan kelgan yo'llar orasida solishtiriladi, shuning uchun solishtirish tranzitiv emas."
+  course: networking
+  lesson: 33
+- term: prefix hijack
+  aliases: [BGP hijack, prefix hijacking]
+  uz: "AS o'ziga tegishli bo'lmagan prefiksni (yoki uning aniqroq qismini) e'lon qilib, trafikni o'ziga tortishi. Aniqroq prefiks longest prefix match tufayli g'alaba qozonadi, shuning uchun RPKI tekshiruvi maxsus prefiks uzunligini ham hisobga oladi."
+  course: networking
+  lesson: 33
+- term: RPKI
+  aliases: [Resource Public Key Infrastructure]
+  uz: "IP prefikslar va AS raqamlariga egalikni kriptografik imzo bilan tasdiqlaydigan infratuzilma. Eganing ROA imzolaydi, router'lar esa uni tekshirib BGP e'lonlarini baholaydi."
+  course: networking
+  lesson: 33
+- term: ROA
+  aliases: [Route Origin Authorization]
+  uz: "RPKI'dagi imzolangan yozuv: qaysi AS qaysi prefiksni, qaysi maksimal uzunlikkacha e'lon qilishga ruxsat berilgani. ROV uchun asos bo'ladigan ma'lumot."
+  course: networking
+  lesson: 33
+- term: ROV
+  aliases: [Route Origin Validation]
+  uz: "BGP e'lonining origin AS'ini ROA bilan solishtirish va Valid, Invalid yoki NotFound holatini belgilash (RFC 6811). Natija bilan nima qilish (masalan Invalid'ni tashlash) har operatorning o'z policy'si."
+  course: networking
+  lesson: 33
+- term: anycast
+  aliases: [anycast manzil]
+  uz: "Bitta IP manzil routing tizimiga bir nechta joydan e'lon qilinishi: har mijoz routing bo'yicha \"yaqin\" node'ga boradi. Node yiqilsa e'lon qaytarib olinadi (withdraw); routing dastur holatini bilmagani uchun xizmat holati bilan route'ni bog'lash kerak."
+  course: networking
+  lesson: 34
+- term: ECMP
+  aliases: [Equal-Cost Multi-Path]
+  uz: "Bir manzilga bir nechta teng narxli nexthop bo'lganda trafikni ular orasida bo'lish. Bir oqim hash orqali doim bir yo'lda qoladi, shuning uchun paketlar tartibi buzilmaydi."
+  course: networking
+  lesson: 34
+- term: hash-threshold
+  aliases: [hash threshold]
+  uz: "ECMP nexthop tanlash algoritmi (RFC 2992): hash maydoni nexthop'lar soniga (yoki vaznlarga) mos oraliqlarga bo'linadi va hash tushgan oraliqdagi nexthop tanlanadi. Nexthop chiqsa oqimlarning 1/4 dan 1/2 gachasi ko'chadi, modulo-N'da esa deyarli hammasi."
+  course: networking
+  lesson: 34
+- term: policy routing
+  aliases: [siyosatga asoslangan routing]
+  uz: "Paketni faqat manzilga emas, source manzil, fwmark, protokol, port va boshqa selektorlarga qarab yo'naltirish. Linux'da `ip rule` qoidalari va bir nechta routing jadval bilan amalga oshiriladi."
+  course: networking
+  lesson: 35
+- term: RPDB
+  aliases: [routing policy database]
+  uz: "Linux'dagi qoidalar ro'yxati: har qoida selektor va action'dan iborat, pref bo'yicha o'sish tartibida ko'riladi. Qoida route yoki xato qaytarsa lookup tugaydi, aks holda keyingi qoidaga o'tiladi. Standart qoidalar: 0 (local), 32766 (main), 32767 (default)."
+  course: networking
+  lesson: 35
+- term: fwmark
+  aliases: [firewall mark, mark]
+  uz: "Paketga firewall qoidasi yoki `SO_MARK` bilan qo'yiladigan son belgisi. `ip rule fwmark` selektori orqali routing qarorida ishlatiladi."
+  course: networking
+  lesson: 35
+- term: suppress_prefixlength
+  aliases: [suppress prefixlength]
+  uz: "`ip rule` parametri: jadvaldan topilgan yo'lning prefiks uzunligi berilgan sondan katta bo'lmasa, qoida natijasi rad etiladi va keyingi qoidaga o'tiladi. `suppress_prefixlength 0` main'ning default route'ini yashirib, aniqroq yo'llarni qoldiradi."
+  course: networking
+  lesson: 35

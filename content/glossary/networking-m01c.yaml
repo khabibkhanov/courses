@@ -1,0 +1,75 @@
+- term: RFC
+  aliases: [RFC'lar, RFC'ning, RFC'ni]
+  uz: "Request for Comments: Internet protokollari va amaliyotini tasvirlaydigan, raqamlangan va o'zgartirilmaydigan nashr etilgan hujjat. Yangi RFC eskisini Obsoletes yoki Updates bilan almashtiradi; hujjat maqomi (standards track, BCP, Informational va boshqalar) sarlavhada ko'rsatiladi."
+  course: networking
+  lesson: 5
+- term: IETF
+  aliases: []
+  uz: "Internet Engineering Task Force: protokollarni ishchi guruhlarda ochiq muhokama qiladigan hamjamiyat, RFC'larning asosiy ishlab chiqaruvchisi."
+  course: networking
+  lesson: 5
+- term: Internet-Draft
+  aliases: [Internet-Draft'lar, Internet-Draft'ga]
+  uz: "RFC'dan oldingi ishchi hujjat. Rasmiy maqomi yo'q, olti oy ichida RFC bo'lmasa yoki yangilanmasa olib tashlanadi, shuning uchun uni barqaror standart deb olmaslik kerak."
+  course: networking
+  lesson: 5
+- term: Proposed Standard
+  aliases: []
+  uz: "Standards track'ning kirish darajasi: hujjat barqaror va yetarlicha ko'rib chiqilgan, lekin hali o'zgarishi mumkin. Keyingi daraja Internet Standard."
+  course: networking
+  lesson: 5
+- term: Internet Standard
+  aliases: []
+  uz: "Standards track'ning yuqori darajasi: keng amaliy sinovdan va o'zaro ishlaydigan implementatsiyalardan o'tgan spetsifikatsiya. STD raqami oladi va RFC raqamini saqlaydi."
+  course: networking
+  lesson: 5
+- term: BCP 14
+  aliases: [BCP]
+  uz: "Best Current Practice seriyasidagi 14-hujjat (RFC 2119 va RFC 8174): MUST, SHOULD, MAY kabi kalit so'zlarning aniq ma'nosini belgilaydi. Kalit so'zlar faqat to'liq bosh harflarda shu ma'noga ega."
+  course: networking
+  lesson: 5
+- term: libpcap
+  aliases: []
+  uz: "Paket ushlash kutubxonasi: interfeysni ochadi, filtrni kernelga yuklaydi va paketlarni dasturga beradi. tcpdump va Wireshark shu kutubxona va uning fayl formatiga tayanadi."
+  course: networking
+  lesson: 6
+- term: pcap
+  aliases: [pcap fayl, pcap formati]
+  uz: "Ushlangan paketlarni saqlash formati: 24 baytlik global header (magic, versiya, snaplen, linktype) va har paket oldida 16 baytlik record header (vaqt, ushlangan va asl uzunlik)."
+  course: networking
+  lesson: 6
+- term: pcapng
+  aliases: []
+  uz: "Pcap'ning blokli, yangiroq formati: bir faylda bir necha interfeys va qo'shimcha metadata bo'lishi mumkin. 0a 0d 0d 0a baytlari bilan boshlanadi."
+  course: networking
+  lesson: 6
+- term: snaplen
+  aliases: [snapshot length]
+  uz: "Har paketdan faylga saqlanadigan maksimal bayt soni (tcpdump -s). Paket undan uzun bo'lsa kesiladi, asl uzunlik record header'dagi orig_len'da qoladi."
+  course: networking
+  lesson: 6
+- term: capture filter
+  aliases: [capture filter'ni, capture filter'lar]
+  uz: "Ushlash paytida qaysi paket faylga tushishini belgilaydigan pcap-filter ifodasi (masalan tcp port 8080). Display filter'dan farqi: ushlashdan oldin ishlaydi."
+  course: networking
+  lesson: 6
+- term: display filter
+  aliases: [display filter'ni]
+  uz: "Wireshark yoki tshark'da allaqachon ushlangan paketlardan ko'rsatiladiganini tanlaydigan ifoda (tcp.port == 8080). Ushlashni cheklamaydi va capture filter'dan boshqa sintaksisga ega."
+  course: networking
+  lesson: 6
+- term: traceroute
+  aliases: []
+  uz: "Yo'ldagi router'larni TTL'ni 1 dan oshirib yuborilgan probe paketlari va router'larning ICMP time exceeded javoblari orqali aniqlaydigan asbob."
+  course: networking
+  lesson: 7
+- term: mtr
+  aliases: []
+  uz: "Traceroute va ping'ni birlashtirib, har hop uchun yo'qolish va kechikish statistikasini doimiy yig'adigan asbob. Oraliq hop'dagi yo'qolish, keyingi hop'larda ko'rinmasa, odatda haqiqiy yo'qolish emas."
+  course: networking
+  lesson: 7
+- term: TTFB
+  aliases: [time to first byte]
+  uz: "So'rov boshlanishidan javobning birinchi baytigacha o'tgan vaqt. curl'da starttransfer o'zgaruvchisi; pretransfer bilan farqi serverning javob tayyorlash vaqtini ko'rsatadi."
+  course: networking
+  lesson: 7
