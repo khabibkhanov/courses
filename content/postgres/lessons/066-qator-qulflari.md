@@ -43,7 +43,7 @@ quiz:
       - "Umuman ko'rinmaydi: kutish ichki, `pg_locks` faqat jadval qulflarini ko'rsatadi"
       - "`locktype = 'relation'` bo'yicha jadvalga `AccessExclusiveLock` ni kutayotgan"
     answer: 1
-    explain: "Qator qulflari diskda saqlanadi va odatda pg_locks'da ko'rinmaydi. Kutayotgan jarayon esa qator qulfini ushlab turgan tranzaksiyaning ID'siga ShareLock so'raydi: bu tranzaksiya tugaguncha berilmaydi. `tuple` qatori esa bir nechta kutuvchi bir qatorni talashganda paydo bo'lishi mumkin (navbat arbitri). Jadval darajasidagi qulf bu yerda ROW EXCLUSIVE, u to'qnashmaydi."
+    explain: "Qator qulflari diskda saqlanadi va odatda pg_locks'da ko'rinmaydi. Kutayotgan jarayon esa qator qulfini ushlab turgan tranzaksiyaning ID'siga ShareLock so'raydi: bu tranzaksiya tugaguncha berilmaydi. `tuple` qatori ham ko'rinishi mumkin: bu kutuvchi ushlagan yoki kutayotgan tuple heavyweight lock'i (navbat arbitri), lekin asosiy kutish baribir `transactionid` bo'yicha. Jadval darajasidagi qulf bu yerda ROW EXCLUSIVE, u to'qnashmaydi."
   - q: "`SELECT * FROM jobs WHERE status = 'new' ORDER BY id LIMIT 3 FOR UPDATE` bajarildi. Nechta qator qulflanadi?"
     options:
       - "Hamma `status = 'new'` qatorlari: qulf WHERE shartiga mos hamma qatorga qo'yiladi"
@@ -55,10 +55,10 @@ quiz:
   - q: "`SELECT ... FOR UPDATE NOWAIT` bajarilyapti, qatorlar bo'sh. Lekin jadvalda boshqa sessiya `ALTER TABLE` uchun ACCESS EXCLUSIVE'ni kutyapti (ushlab turgan emas, navbatda turibdi). NOWAIT nima qiladi?"
     options:
       - "Darhol xato: NOWAIT har qanday kutishni taqiqlaydi, jadval qulfi ham"
-      - "Qator qulfi bo'yicha xato bermaydi, lekin jadval qulfini (ROW SHARE) oddiy tartibda, ya'ni kutib oladi: NOWAIT faqat qator qulflariga tegishli"
-      - "NOWAIT'ni e'tiborsiz qoldiradi va jadvaldagi hamma qatorlarni o'tkazib yuboradi"
       - "ALTER TABLE'ni bekor qiladi, chunki NOWAIT undan yuqori ustuvorlikka ega"
-    answer: 1
+      - "NOWAIT'ni e'tiborsiz qoldiradi va jadvaldagi hamma qatorlarni o'tkazib yuboradi"
+      - "Qator qulfi bo'yicha xato bermaydi, lekin jadval qulfini (ROW SHARE) oddiy tartibda, ya'ni kutib oladi: NOWAIT faqat qator qulflariga tegishli"
+    answer: 3
     explain: "SELECT sahifasida aytilgani: NOWAIT va SKIP LOCKED faqat qator qulflariga tegishli, kerakli ROW SHARE jadval qulfi odatdagidek olinadi. Navbatdagi ACCESS EXCLUSIVE bilan ROW SHARE to'qnashadi, shuning uchun so'rov kutadi. Jadval qulfini ham kutmaslik kerak bo'lsa, avval `LOCK TABLE ... NOWAIT` yoki `lock_timeout` ishlatiladi (70-dars)."
   - q: "Nega tuple qulfini kutish faqat tranzaksiya ID'sini kutish bilan cheklanmaydi, balki yana `LockTuple` heavyweight lock ham ishlatiladi?"
     options:
@@ -154,7 +154,7 @@ Million qatorni qulflash kerak bo'lishi mumkin, shared memory esa cheklangan. Sh
 
 Qulflangan qatorni kutish uchun oddiy yo'l tayyor: `xmax` dagi tranzaksiya tugashini kutish (`XactLockTableWait` yoki MultiXact uchun `MultiXactIdWait`). Bu 22-darsda ko'rgan "tranzaksiya ID'sini ShareLock bilan kutish". Lekin bu yo'l hamma kutuvchini bir vaqtda uyg'otadi. Qaysi biri qatorni olishi tasodifga qoladi, ayniqsa shared qulflar oqimi eksklyuziv qulf kutayotganni abadiy to'sib qo'yishi mumkin. Shuning uchun lock manager ikkinchi bosqich qo'shadi. Protokol README.tuplock'da shunday: tuple heavyweight lock (`LockTuple`) olinadi, keyin `XactLockTableWait`, keyin tuple "meniki" deb belgilanadi, keyin `UnlockTuple`. Bir nechta kutuvchi bo'lsa, kim keyingi bo'lishini `LockTuple` navbati hal qiladi. Har backend bir vaqtda ko'pi bilan bitta tuple qulfini ushlaydi yoki kutadi, shuning uchun lock table to'lib ketmaydi.
 
-Bu heavyweight qulf rejimi yuqoridagi to'rt rejimdan olinadi: `KEY SHARE` uchun `AccessShareLock`, `SHARE` uchun `RowShareLock`, `NO KEY UPDATE` uchun `ExclusiveLock`, `UPDATE` uchun `AccessExclusiveLock` (heapam.c). Demak 65-darsdagi konflikt matritsasi shu yerda ham ishlaydi. Natijada `pg_locks` da qator qulflari odatda yo'q, kutayotgan jarayon esa qator qulfini ushlab turgan tranzaksiya ID'siga `ShareLock` kutayotgan `transactionid` qatori bo'lib ko'rinadi. `tuple` turidagi qator esa bir nechta kutuvchi bir qatorni talashganda paydo bo'lishi mumkin.
+Bu heavyweight qulf rejimi yuqoridagi to'rt rejimdan olinadi: `KEY SHARE` uchun `AccessShareLock`, `SHARE` uchun `RowShareLock`, `NO KEY UPDATE` uchun `ExclusiveLock`, `UPDATE` uchun `AccessExclusiveLock` (heapam.c). Demak 65-darsdagi konflikt matritsasi shu yerda ham ishlaydi. Natijada `pg_locks` da qator qulflari odatda yo'q, kutayotgan jarayon esa qator qulfini ushlab turgan tranzaksiya ID'siga `ShareLock` kutayotgan `transactionid` qatori bo'lib ko'rinadi. `tuple` turidagi qator ham ko'rinadi: birinchi kutuvchi tuple heavyweight lock'ni ushlab turadi, keyingi kutuvchilar unda navbatda turadi (`granted = false`).
 
 | Vaqt | Sessiya A | Sessiya B |
 |---|---|---|

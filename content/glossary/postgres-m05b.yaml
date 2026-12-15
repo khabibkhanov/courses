@@ -10,7 +10,7 @@
   lesson: 43
 - term: overflow page
   aliases: ["overflow sahifa"]
-  uz: "Hash indeksda bucket page'ga sig'magan yozuvlar uchun ulanadigan qo'shimcha sahifa. Zanjir uzayganda qidiruv sekinlashadi, uni faqat REINDEX bilan qisqartirish mumkin."
+  uz: "Hash indeksda bucket page'ga sig'magan yozuvlar uchun ulanadigan qo'shimcha sahifa. Zanjir uzayganda qidiruv sekinlashadi; indeks fayli hajmi faqat REINDEX bilan qisqaradi."
   course: postgres
   lesson: 43
 - term: metapage
@@ -90,7 +90,7 @@
   lesson: 46
 - term: INVALID indeks
   aliases: ["invalid index", "indisvalid"]
-  uz: "CREATE INDEX CONCURRENTLY xato bilan to'xtaganda qoladigan, planner ishlatmaydigan, lekin yozuvlar tomonidan yangilanishda davom etadigan indeks (pg_index.indisvalid = false). DROP INDEX bilan olib tashlanadi."
+  uz: "CREATE INDEX CONCURRENTLY xato bilan to'xtaganda qoladigan, planner ishlatmaydigan indeks (pg_index.indisvalid = false); u yozuvlarni yangilashda ishtirok etadimi, pg_index.indisready belgilaydi. DROP INDEX bilan olib tashlanadi."
   course: postgres
   lesson: 47
 - term: CREATE INDEX CONCURRENTLY

@@ -35,7 +35,7 @@ quiz:
       - "Faqat o'sha UPDATE'ni qayta yuborish: qulf allaqachon bo'shagan"
       - "Butun tranzaksiyani (ROLLBACK, keyin boshidan) qayta bajarish; tranzaksiya abort holatida, uning qulflari bo'shagan va natijalari yo'qolgan"
     answer: 3
-    explain: "Xato tranzaksiyani abort holatiga o'tkazadi: u ROLLBACK'dan boshqa narsani qabul qilmaydi (28-dars) va barcha o'zgarishlar bekor. Faqat oxirgi buyruqni qayta yuborish bo'lmaydi, chunki oldingi qadamlar ham yo'qolgan. Butun tranzaksiya mantiqi bilan, qisqa kutish (backoff) va urinishlar chegarasi bilan qayta ishlanadi."
+    explain: "Xato tranzaksiyani abort holatiga o'tkazadi: u ROLLBACK'dan boshqa narsani qabul qilmaydi (17-dars) va barcha o'zgarishlar bekor. Faqat oxirgi buyruqni qayta yuborish bo'lmaydi, chunki oldingi qadamlar ham yo'qolgan. Butun tranzaksiya mantiqi bilan, qisqa kutish (backoff) va urinishlar chegarasi bilan qayta ishlanadi."
   - q: "Production'da deadlock'larni tezroq ko'rish uchun `deadlock_timeout` ni 10 millisekundga tushirishdi. Eng ehtimoliy oqibat qaysi?"
     options:
       - "Deadlock umuman yo'qoladi: qisqa timeout sikl hosil bo'lishiga ulgurtirmaydi"
@@ -151,7 +151,7 @@ Deadlock'ga aniq qulf yoki `LOCK TABLE` kerak emas: oddiy `UPDATE` lar o'z qator
 
 Har qulf kutishida deadlock tekshiruvini ishga tushirish isrof: ko'p kutishlar qisqa va tabiiy tugaydi. Shuning uchun PostgreSQL optimistik kutadi. Qulf darhol berilmasa, jarayon tekshirmasdan uxlaydi va taymer o'rnatadi. Taymer `deadlock_timeout` (default 1 soniya) dan keyin ishlaydi. Agar jarayon shu vaqtgacha qulfni olgan bo'lsa, tekshiruv bo'lmaydi. Taymer ishlasa, jarayon tekshiruvni o'zi bajaradi: odatda sikl yo'q va u uxlashda davom etadi. Sikl bor bo'lsa, tekshiruvni ishga tushirgan jarayon o'z so'rovini bekor qiladi: tranzaksiyasi `ERROR: deadlock detected` (SQLSTATE `40P01`) bilan abort bo'ladi va qulflari bo'shaydi. Bitta tranzaksiyani bekor qilish siklni uzish uchun yetarli, hammasini o'ldirish shart emas.
 
-Demak, qurbon "kam ish qilgani" yoki "keyin kelgani" bo'lmaydi: u shunchaki taymeri birinchi tugagan jarayon. Hujjat ham qaysi tranzaksiya bekor bo'lishini oldindan aytib bo'lmasligini ta'kidlaydi. Parametr haqida: `deadlock_timeout` ni oshirish tekshiruvga sarflanadigan vaqtni kamaytiradi, lekin haqiqiy deadlock xabari kechikadi. Hujjat tavsiyasi: u tipik tranzaksiya vaqtidan uzunroq bo'lsin, shunda ko'p qulflar tekshiruvdan oldin bo'shaydi. Qiymat faqat superuser tomonidan o'zgartiriladi.
+Demak, qurbon "kam ish qilgani" yoki "keyin kelgani" bo'lmaydi: u shunchaki taymeri birinchi tugagan jarayon. Hujjat ham qaysi tranzaksiya bekor bo'lishini oldindan aytib bo'lmasligini ta'kidlaydi. Parametr haqida: `deadlock_timeout` ni oshirish tekshiruvga sarflanadigan vaqtni kamaytiradi, lekin haqiqiy deadlock xabari kechikadi. Hujjat tavsiyasi: u tipik tranzaksiya vaqtidan uzunroq bo'lsin, shunda ko'p qulflar tekshiruvdan oldin bo'shaydi. Qiymatni superuser yoki tegishli `SET` privilegiyasi bor rol o'zgartira oladi.
 
 ## Chuqurroq: aniqlash algoritmi
 
@@ -208,7 +208,7 @@ select pg_blocking_pids(pg_backend_pid()) as blocked_by;
 (1 row)
 ```
 
-`deadlock_timeout` = 1000 ms, uni faqat superuser o'zgartiradi (`context = superuser`). `lock_timeout` va `idle_in_transaction_session_timeout` default'da 0: o'chiq, ya'ni qulfni abadiy kutish mumkin. `log_lock_waits` yoqiq. `pg_blocking_pids` bo'sh massiv: hech kim bu sessiyani bloklamayapti.
+`deadlock_timeout` = 1000 ms, uni superuser (yoki `SET` privilegiyasi bor rol) o'zgartiradi (`context = superuser`). `lock_timeout` va `idle_in_transaction_session_timeout` default'da 0: o'chiq, ya'ni qulfni abadiy kutish mumkin. `log_lock_waits` yoqiq. `pg_blocking_pids` bo'sh massiv: hech kim bu sessiyani bloklamayapti.
 
 Endi waits-for graph. `waits` jadvali `FindLockCycle` kiritiladigan yoylarni saqlaydi: 101, 102 va 103 siklda (101 kutadi 102 ni, 102 kutadi 103 ni, 103 kutadi 101 ni). 104 sikldagi 101 ni kutadi, lekin o'zi siklda emas. 105 esa hech kimni siklda kutmaydi. Rekursiv so'rov har jarayondan boshlab yoylar bo'ylab yuradi va yana o'ziga qaytib kelsa, deadlock'da deydi. Bu algoritmning soddalashtirilgan modeli, `deadlock.c` ning nusxasi emas.
 

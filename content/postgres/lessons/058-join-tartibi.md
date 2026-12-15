@@ -311,7 +311,7 @@ where cu.country = 'UZ' and c.id = 7 group by c.name $q$, 1);
 (3 rows)
 ```
 
-Birinchi jadval ikkala limit default 8 ekanini va `geqo_threshold` 12 ekanini tasdiqlaydi. Ikkinchida DP (limit 8) so'rovning yozilishidan qat'i nazar eng arzon tartibni topdi. Tartib qotganda (limit 1) yomon yozilgan variant 2,6 baravar qimmat, yaxshi yozilgani esa aynan DP'ning narxiga teng: planner shu tartibni o'zi ham tanlagan edi. Bu hujjat aytgan texnikaning mohiyati: agar tartibni siz planner'dan yaxshiroq bilsangiz, uni `JOIN` sintaksisi bilan qotirasiz. Odatda aksincha bo'ladi, shuning uchun qotirishni ehtiyotkorlik bilan qo'llang. Endi yomon tartibning rejasi qanday ko'rinishini ko'ramiz.
+Birinchi jadval ikkala limit default 8 ekanini va `geqo_threshold` 12 ekanini tasdiqlaydi. Ikkinchida DP (limit 8) so'rovning yozilishidan qat'i nazar eng arzon tartibni topdi. Tartib qotganda (limit 1) yomon yozilgan variant 2,7 baravar qimmat, yaxshi yozilgani esa aynan DP'ning narxiga teng: planner shu tartibni o'zi ham tanlagan edi. Bu hujjat aytgan texnikaning mohiyati: agar tartibni siz planner'dan yaxshiroq bilsangiz, uni `JOIN` sintaksisi bilan qotirasiz. Odatda aksincha bo'ladi, shuning uchun qotirishni ehtiyotkorlik bilan qo'llang. Endi yomon tartibning rejasi qanday ko'rinishini ko'ramiz.
 
 ```pg run
 create table categories (id int primary key, name text);

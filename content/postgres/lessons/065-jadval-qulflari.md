@@ -51,7 +51,7 @@ quiz:
       - "Qulf tranzaksiya oxirini kutmasdan, statement tugashi bilan bo'shatiladi"
       - "Qulf boshqa backend'lar tomonidan ko'rinmaydi va deadlock tekshiruviga umuman qatnashmaydi"
     answer: 0
-    explain: "Fast path faqat 'zaif' qulflar (ACCESS SHARE, ROW SHARE, ROW EXCLUSIVE) uchun, faqat oddiy jadval va indekslarda va faqat to'qnashuvchi 'kuchli' qulf yo'qligi tekshirilgandan keyin ishlatiladi. Kuchli qulf kelganda u mos fast-path yozuvlarni asosiy lock table'ga ko'chiradi, shu sabab deadlock tekshiruvi ularni ko'radi (to'rtinchi variant noto'g'ri). Qulf muddati o'zgarmaydi: u baribir tranzaksiya oxirigacha ushlanadi."
+    explain: "Fast path faqat 'zaif' qulflar (ACCESS SHARE, ROW SHARE, ROW EXCLUSIVE) uchun, faqat joriy bazadagi relation (jadval, indeks) qulflari uchun va faqat to'qnashuvchi 'kuchli' qulf yo'qligi tekshirilgandan keyin ishlatiladi. Kuchli qulf kelganda u mos fast-path yozuvlarni asosiy lock table'ga ko'chiradi, shu sabab deadlock tekshiruvi ularni ko'radi (to'rtinchi variant noto'g'ri). Qulf muddati o'zgarmaydi: u baribir tranzaksiya oxirigacha ushlanadi."
   - q: "Tranzaksiya `LOCK TABLE orders` (rejimsiz) bajardi, keyin shu jadvaldan `SELECT` va `UPDATE` qildi. Bu tranzaksiya o'zini bloklaydimi?"
     options:
       - "Ha: ACCESS EXCLUSIVE hamma rejim bilan, jumladan ACCESS SHARE va ROW EXCLUSIVE bilan ham to'qnashadi, shuning uchun tranzaksiya o'zini kutadi va deadlock'ga tushadi"
@@ -63,10 +63,10 @@ quiz:
   - q: "Tranzaksiyada `SAVEPOINT s; LOCK TABLE orders IN ACCESS EXCLUSIVE MODE; ROLLBACK TO s;` bajarildi. Tranzaksiya hali ochiq. Jadvaldagi ACCESS EXCLUSIVE qulfi haqida nima to'g'ri?"
     options:
       - "U tranzaksiya oxirigacha qoladi: qulf hech qachon oldin bo'shatilmaydi"
-      - "U darhol bo'shatiladi, chunki savepoint'dan keyin olingan qulf ROLLBACK TO bilan qaytariladi"
       - "U ACCESS SHARE'ga tushiriladi (downgrade), chunki tranzaksiya jadvalni o'qigan"
+      - "U darhol bo'shatiladi, chunki savepoint'dan keyin olingan qulf ROLLBACK TO bilan qaytariladi"
       - "U faqat COMMIT'da bo'shatiladi, lekin boshqa sessiyalar uchun allaqachon ko'rinmaydi"
-    answer: 1
+    answer: 2
     explain: "Hujjat: savepoint o'rnatilgandan keyin olingan qulf shu savepoint'ga ROLLBACK TO qilinganda darhol bo'shatiladi, chunki rollback savepoint'dan keyingi hamma ta'sirni bekor qiladi (PL/pgSQL exception bloki ham xuddi shunday). Laboratoriyada shuni pg_locks'da ko'rasiz. Qulf boshqa sessiyalar uchun ko'rinmay qolmaydi: u haqiqatan yo'qoladi."
 task:
   title: "Hisobot uchun eng yengil to'sish"
@@ -109,7 +109,7 @@ task:
     select * from answer;
   solutionNotes: |
     - Yozuvchilar jadvalda ROW EXCLUSIVE oladi. Unga to'qnashadigan rejimlar: SHARE, SHARE ROW EXCLUSIVE, EXCLUSIVE, ACCESS EXCLUSIVE. O'quvchi ACCESS SHARE oladi, u faqat ACCESS EXCLUSIVE bilan to'qnashadi. Demak mos nomzodlar: SHARE, SHARE ROW EXCLUSIVE, EXCLUSIVE.
-    - Ulardan eng kam konflikt qiladigani `SHARE`: u o'zi bilan to'qnashmaydi (bir nechta hisobot parallel ishlaydi) va SHARE ROW EXCLUSIVE va EXCLUSIVE ham to'qnashadigan boshqa rejimlarni (ROW SHARE, SHARE UPDATE EXCLUSIVE) bloklamaydi.
+    - Ulardan eng kam konflikt qiladigani `SHARE`: u o'zi bilan to'qnashmaydi (bir nechta hisobot parallel ishlaydi), `SHARE ROW EXCLUSIVE` esa o'zi bilan ham to'qnashadi, `EXCLUSIVE` yana `ROW SHARE` (`FOR UPDATE`) ni ham to'sadi.
     - `SHARE UPDATE EXCLUSIVE` yetmaydi: u ROW EXCLUSIVE bilan to'qnashmaydi, yozuvchilar o'tib ketadi.
     - `LOCK TABLE ... IN SHARE MODE` tranzaksiya blokidan tashqarida xato beradi, shuning uchun `begin` ... `commit` kerak. `answer` tranzaksiya ichida yaratiladi, chunki commit'dan keyin qulf bo'shaydi va `pg_locks` da hech narsa qolmaydi.
   checklist:
@@ -376,7 +376,7 @@ commit;
 (1 row)
 ```
 
-Birinchi so'rov formulani qo'llaydi: `max_locks_per_transaction` = 128 dan 8 guruh va 128 slot chiqadi. Lekin tranzaksiya 120 jadval va 120 indeksni, jami 240 ta relation qulfini oldi: faqat 64 tasi `fast` bo'ldi, qolganlari asosiy lock table'da (`slow`). Slotlar 128 ta bo'lsa ham, guruhlar notekis to'ldi: bir guruh 16 slotdan oshgach, qulf boshqa guruhda bo'sh joy bo'lsa ham asosiy jadvalga o'tadi. Real serverda bunday tranzaksiya ko'p partition'li jadvalga murojaat qilganda bo'ladi; oqibati `LWLock: LockManager` kutishlari (69-dars).
+Birinchi so'rov formulani qo'llaydi: `max_locks_per_transaction` = 128 dan 8 guruh va 128 slot chiqadi. Lekin tranzaksiya 120 jadval va 120 indeksga, jami 240 ta relation qulfi oldi (so'rovning o'zi `pg_locks` ga olgan qulfi bilan 241 ta): faqat 64 tasi `fast` bo'ldi, qolganlari asosiy lock table'da (`slow`). Slotlar 128 ta bo'lsa ham, guruhlar notekis to'ldi: bir guruh 16 slotdan oshgach, qulf boshqa guruhda bo'sh joy bo'lsa ham asosiy jadvalga o'tadi. Real serverda bunday tranzaksiya ko'p partition'li jadvalga murojaat qilganda bo'ladi; oqibati `LWLock: LockManager` kutishlari (69-dars).
 
 ### Mashq: hisobot uchun eng yengil to'sish
 

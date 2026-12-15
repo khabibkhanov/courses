@@ -1,6 +1,6 @@
 - term: dynamic programming
   aliases: []
-  uz: "Join tartibini qidirish usuli: planner avval 2 ta, keyin 3 ta va hokazo jadvallar to'plamlari uchun eng arzon yo'lni topadi va kichik to'plamlar natijasidan kattalarini quradi. Jadvallar soni geqo_threshold dan oshmaguncha shu usul ishlaydi."
+  uz: "Join tartibini qidirish usuli: planner avval 2 ta, keyin 3 ta va hokazo jadvallar to'plamlari uchun eng arzon yo'lni topadi va kichik to'plamlar natijasidan kattalarini quradi. Jadvallar (FROM elementlari) soni geqo_threshold ga yetmaguncha shu usul ishlaydi."
   course: postgres
   lesson: 58
 - term: GEQO
@@ -50,7 +50,7 @@
   lesson: 59
 - term: Gather
   aliases: ["Gather Merge"]
-  uz: "Parallel plan'ning yuqori tuguni: worker jarayonlari hosil qilgan qatorlarni leader'ga yig'adi. Gather Merge worker'lardan kelgan tartiblangan oqimlarni tartibni saqlab birlashtiradi."
+  uz: "Parallel plan'ning parallel qismi tepasidagi tugun: worker jarayonlari hosil qilgan qatorlarni leader'ga yig'adi. Gather Merge worker'lardan kelgan tartiblangan oqimlarni tartibni saqlab birlashtiradi."
   course: postgres
   lesson: 60
 - term: parallel worker

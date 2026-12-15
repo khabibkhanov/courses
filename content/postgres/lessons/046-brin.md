@@ -22,12 +22,12 @@ quiz:
     explain: "BRIN indeks tuple'i bitta block range uchun umumlashtirilgan ma'lumot (minmax opclass'da min va max). Yozuvlar soni = jadval sahifalari / pages_per_range. Bu holda 1088 / 128 = 9 yozuv. Siqish yo'q, hamma sahifa qoplanadi va NULL ham alohida belgilanadi."
   - q: "Jadvalga tasodifiy tartibda yozilgan created_at ustida BRIN indeks bor, pg_stats.correlation = -0.001. So'rov 600 qatorni qidiradi. Nima kuzatiladi?"
     options:
-      - "BRIN baribir tez ishlaydi, chunki vaqt monoton"
-      - "Planner Seq Scan tanlaydi; BRIN'ni majburlasak ham hamma range mos keladi va butun jadval (576 sahifa) lossy o'qiladi"
       - "BRIN xato qaytaradi"
       - "Planner indeksni avtomatik B-tree'ga almashtiradi"
-    answer: 0
-    explain: "BRIN faqat ustun qiymati jadvaldagi joylashuv bilan bog'liq bo'lganda ishlaydi. Tasodifiy tartibda har range ning min va max'i deyarli butun diapazonni qamraydi, shuning uchun har range so'rovga mos nomzod bo'ladi. Laboratoriyada enable_seqscan = off bilan ham 576 ta lossy sahifa o'qildi. Birinchi javobdagi tasavvur noto'g'ri: monotonlik jadvaldagi joylashuvga tegishli, SQL qiymatiga emas."
+      - "Planner Seq Scan tanlaydi; BRIN'ni majburlasak ham hamma range mos keladi va butun jadval (576 sahifa) lossy o'qiladi"
+      - "BRIN baribir tez ishlaydi, chunki vaqt monoton"
+    answer: 2
+    explain: "BRIN faqat ustun qiymati jadvaldagi joylashuv bilan bog'liq bo'lganda ishlaydi. Tasodifiy tartibda har range ning min va max'i deyarli butun diapazonni qamraydi, shuning uchun har range so'rovga mos nomzod bo'ladi. Laboratoriyada enable_seqscan = off bilan ham 576 ta lossy sahifa o'qildi. "BRIN baribir tez ishlaydi" tasavvuri noto'g'ri: monotonlik jadvaldagi joylashuvga tegishli, SQL qiymatiga emas."
   - q: "pages_per_range ni 128 dan 16 ga tushirdik: indeks 3 sahifa bo'lib qoldi (avval ham shu), 10 daqiqalik oraliq so'rovi esa 128 emas, 16 ta heap sahifasini o'qidi. Bu nimani bildiradi?"
     options:
       - "Kichik pages_per_range har doim tezroq va arzonroq"
@@ -67,7 +67,7 @@ quiz:
       - "Faqat fillfactor = 100 bo'lsa"
       - "Ha, agar sahifada joy bo'lsa: BRIN summarizing indeks (amsummarizing), u alohida tuple'larga emas block range'ga ko'rsatadi, shuning uchun HOT'ni bloklamaydi"
     answer: 3
-    explain: "Hujjatga ko'ra HOT uchun yangilanish indekslangan ustunlarga tegmasligi kerak, summarizing indekslar bundan mustasno; core'dagi yagona summarizing metod BRIN. Yangi tuple versiyasi shu sahifada qolsa BRIN summary o'zgarmaydi yoki kengayadi. HOT uchun sahifada bo'sh joy baribir kerak (34-darsda, 48-darsda)."
+    explain: "Hujjatga ko'ra HOT uchun yangilanish indekslangan ustunlarga tegmasligi kerak, summarizing indekslar bundan mustasno; core'dagi yagona summarizing metod BRIN. Yangi tuple versiyasi shu sahifada qolsa BRIN summary o'zgarmaydi yoki kengayadi. HOT uchun sahifada bo'sh joy baribir kerak (13-darsda, 48-darsda)."
 task:
   title: "Log jadvali uchun BRIN indeks"
   prompt: |
@@ -152,7 +152,7 @@ BRIN ishlashi uchun qiymat jadvaldagi joylashuv bilan bog'liq bo'lishi shart. Me
 
 ### Xossalari
 
-`brinhandler` bo'yicha: faqat `amgetbitmap` (oddiy Index Scan va index-only scan yo'q), `ORDER BY` yo'q, UNIQUE yo'q, `INCLUDE` yo'q, ko'p ustunli indeks mumkin, parallel qurish mumkin. Bundan tashqari BRIN `amsummarizing` = true: u alohida tuple'larga emas, block range'ga ko'rsatadi. Shuning uchun HOT update (34-darsda) BRIN'li ustun yangilanganda ham mumkin: hujjat HOT shartlarida summarizing indekslarni istisno qiladi, core'dagi yagona summarizing metod BRIN.
+`brinhandler` bo'yicha: faqat `amgetbitmap` (oddiy Index Scan va index-only scan yo'q), `ORDER BY` yo'q, UNIQUE yo'q, `INCLUDE` yo'q, ko'p ustunli indeks mumkin, parallel qurish mumkin. Bundan tashqari BRIN `amsummarizing` = true: u alohida tuple'larga emas, block range'ga ko'rsatadi. Shuning uchun HOT update (13-darsda) BRIN'li ustun yangilanganda ham mumkin: hujjat HOT shartlarida summarizing indekslarni istisno qiladi, core'dagi yagona summarizing metod BRIN.
 
 ## Chuqurroq: opclass'lar, summarizatsiya va chegaralar
 
@@ -185,7 +185,7 @@ Unsummarized range'ni summarizatsiya qilish yo'llari: `VACUUM` (qo'lda yoki auto
 ### Chegaralar
 
 - UPDATE yoki DELETE'dan keyin summary hech qachon torayib o'zi yangilanmaydi: min va max faqat kengayadi. Jadvalda tasodifiy yangilanishlar ko'p bo'lsa, range'lar tobora kengayib BRIN foydasi yo'qoladi.
-- Yangi tuple versiyasi boshqa sahifaga tushsa (joy bo'lmasa), qiymat o'sha sahifa range'ining summary'sini kengaytiradi. Bu `fillfactor` va HOT bilan bog'liq (34-darsda).
+- Yangi tuple versiyasi boshqa sahifaga tushsa (joy bo'lmasa), qiymat o'sha sahifa range'ining summary'sini kengaytiradi. Bu `fillfactor` va HOT bilan bog'liq (13-darsda).
 - Jadvalning fizik tartibini o'zgartirish (`CLUSTER`, `VACUUM FULL`, qayta yuklash) korrelyatsiyani qaytarishi mumkin, lekin yozuvlarni qulflaydi (33-darsda).
 
 ## Misol: laboratoriyada BRIN
@@ -400,7 +400,7 @@ from generate_series(1, 100000) i;
 create index shuffled_brin on shuffled using brin (created_at);
 vacuum analyze shuffled;
 
-select attname, round(correlation::numeric, 3) as correlation
+select attname, abs(correlation) < 0.05 as nolga_yaqin
 from pg_stats where tablename = 'shuffled' and attname = 'created_at';
 
 explain (analyze, buffers, costs off, timing off, summary off)
@@ -414,9 +414,9 @@ where created_at >= '2026-01-01 05:00:00' and created_at < '2026-01-01 05:10:00'
 ```
 
 ```text
- attname    | correlation
+ attname    | nolga_yaqin
 ------------+-------------
- created_at | -0.001
+ created_at | t
 (1 row)
 
 Aggregate (actual rows=1.00 loops=1)
@@ -443,7 +443,7 @@ Planning:
   Buffers: shared hit=1
 ```
 
-`correlation` = -0.001, ya'ni nolga yaqin: vaqt jadvalda tasodifiy joylashgan. Planner BRIN indeksga qaramaydi va `Seq Scan` tanlaydi. Uni `enable_seqscan = off` bilan majburlasak (faqat diagnostika uchun), BRIN barcha 576 sahifani nomzod qiladi: `Heap Blocks: lossy=576`, ya'ni indeks hech narsani o'tkazib yubormaydi va oddiy skanerlashdan ham qimmatroq (581 buffer). Har range'ning min va max'i deyarli butun diapazonni qamraydi.
+`correlation` nolga yaqin (`abs(correlation) < 0.05`; aniq qiymat har ANALYZE'da biroz o'zgaradi): vaqt jadvalda tasodifiy joylashgan. Planner BRIN indeksga qaramaydi va `Seq Scan` tanlaydi. Uni `enable_seqscan = off` bilan majburlasak (faqat diagnostika uchun), BRIN barcha 576 sahifani nomzod qiladi: `Heap Blocks: lossy=576`, ya'ni indeks hech narsani o'tkazib yubormaydi va oddiy skanerlashdan ham qimmatroq (581 buffer). Har range'ning min va max'i deyarli butun diapazonni qamraydi.
 
 ### Mashq: log jadvali uchun BRIN
 

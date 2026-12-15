@@ -457,7 +457,7 @@ Natija real serverga bog'liq, shuning uchun bu yerda keltirilmagan: o'z bazangiz
 
 - Jadval kichik yoki yozuvlar yo'q bo'lsa (test baza, texnik xizmat oynasi): oddiy `CREATE INDEX` tezroq va oddiyroq. `CONCURRENTLY` ikki marta skanerlaydi va soatlab kutishi mumkin.
 - Migratsiya vositasi barcha buyruqlarni bitta tranzaksiyada bajarsa: `CONCURRENTLY` ishlamaydi. Bunday buyruqni tranzaksiyadan tashqarida, alohida migratsiya sifatida yuborish kerak (Prisma, Knex va boshqa vositalarda tranzaksiyani o'chirish sozlamasi bor).
-- Concurrent qurilish xavfsiz emas deb o'ylamang, lekin natijasini tekshirmasdan ham qoldirmang: yakunda `indisvalid` ni tekshiring. Xato bo'lsa indeks INVALID qoladi va yozuvlarni sekinlashtiradi.
+- Concurrent qurilish xavfsiz emas deb o'ylamang, lekin natijasini tekshirmasdan ham qoldirmang: yakunda `indisvalid` ni tekshiring. Xato bo'lsa indeks INVALID qoladi va yozuvlarni sekinlashtirishi mumkin.
 - `REINDEX`'ni "tezlashtirish uchun" muntazam ishlatmang. Hujjatga ko'ra B-tree bloat'i faqat ayrim kam uchraydigan hollarda yuzaga keladi; indeksni qayta qurish bloat sababi (masalan uzoq tranzaksiya) hal qilinmasa takrorlanadi (33-darsda).
 - Exclusion constraint indekslari va tizim katalogi indekslari uchun `CONCURRENTLY` yo'q: ularni oddiy `REINDEX` bilan yozuv to'xtatilgan oynada qayta quring.
 - `REINDEX CONCURRENTLY` ikki baravar joy talab qiladi (eski va yangi indeks birga bo'ladi): diskda joy bo'lganini tekshiring.
@@ -476,7 +476,7 @@ Natija real serverga bog'liq, shuning uchun bu yerda keltirilmagan: o'z bazangiz
 
 - Oddiy `CREATE INDEX` jadvalga `SHARE` lock qo'yadi: yozuv bloklanadi, o'qish yo'q. Productionda katta jadvalda `CREATE INDEX CONCURRENTLY` ishlating.
 - `CONCURRENTLY` ikki marta skanerlaydi, mavjud yozuvchilarni va eski snapshot'larni kutadi, tranzaksiya ichida ishlamaydi. Kutish fazasida qotib qolsa, `pg_stat_progress_create_index.current_locker_pid` ga qarang.
-- Xato qolsa INVALID indeks qoladi (`indisvalid = false`): planner uni ishlatmaydi, lekin yozuvlar uni yangilaydi. `DROP INDEX` va qayta urinish yoki `REINDEX INDEX CONCURRENTLY`.
+- Xato qolsa INVALID indeks qoladi (`indisvalid = false`): planner uni ishlatmaydi, `indisready = true` bo'lsa yozuvlar uni yangilashda davom etadi. `DROP INDEX` va qayta urinish yoki `REINDEX INDEX CONCURRENTLY`.
 - `REINDEX` bloat bo'lgan, buzilgan yoki parametri o'zgargan indeksni qayta quradi: `VACUUM` yarim bo'sh B-tree sahifalarini qisqartirmaydi. `REINDEX CONCURRENTLY` yangi `oid` bilan almashtiradi va `_ccnew` / `_ccold` qoldiqlari bo'lishi mumkin.
 - Cheklovlar: partitsiyalangan jadvalda per-partition `CONCURRENTLY` va parent'da oddiy `CREATE INDEX`; exclusion constraint indekslari concurrent qayta qurilmaydi.
 - `maintenance_work_mem` va parallel build qurilish tezligiga ta'sir qiladi; diskda joyni oldindan tekshiring.

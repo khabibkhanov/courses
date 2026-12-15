@@ -240,7 +240,7 @@ order by 1;
 (3 rows)
 ```
 
-Birinchi jadval: hash indeks 258 sahifa (2,1 MB), B-tree 586 sahifa (4,8 MB), ya'ni 64 belgili kalitda hash indeks 2,2 baravar kichik. Ikkinchi jadval metapage: `ntuples` = 50000, `ffactor` = 307, `maxbucket` = 255. Indeks qurilganda 50000 / 307 = 163 bucket kerak bo'lgan, ikkining darajasigacha yaxlitlanib 256 bucket (maxbucket 255, `highmask` 511, `lowmask` 255) ajratilgan. Hozir 50000 < 307 * 256 = 78592, shuning uchun split hali kerak emas. Uchinchi jadval fayl tarkibi: 1 metapage, 256 bucket page va 1 bitmap page, overflow page yo'q: kalitlar bir tekis taqsimlangan.
+Birinchi jadval: hash indeks 258 sahifa (2,1 MB), B-tree 586 sahifa (4,8 MB), ya'ni 64 belgili kalitda hash indeks 2,3 baravar kichik. Ikkinchi jadval metapage: `ntuples` = 50000, `ffactor` = 307, `maxbucket` = 255. Indeks qurilganda 50000 / 307 = 163 bucket kerak bo'lgan, ikkining darajasigacha yaxlitlanib 256 bucket (maxbucket 255, `highmask` 511, `lowmask` 255) ajratilgan. Hozir 50000 < 307 * 256 = 78592, shuning uchun split hali kerak emas. Uchinchi jadval fayl tarkibi: 1 metapage, 256 bucket page va 1 bitmap page, overflow page yo'q: kalitlar bir tekis taqsimlangan.
 
 Endi qidiruv. Bitta tokenni tenglik bilan topamiz va `Buffers` ni kuzatamiz, so'ng xuddi shuni B-tree bilan takrorlaymiz. Har variantda faqat bitta indeks qoldiramiz, shunda planner tanlay olmaydi.
 

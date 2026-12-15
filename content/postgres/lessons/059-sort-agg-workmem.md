@@ -64,9 +64,9 @@ quiz:
     options:
       - "Sort faqat user_id bo'yicha tartiblaydi, id ni e'tiborsiz qoldiradi"
       - "Hamma qator xotiraga yuklanib bitta katta sort bajariladi"
-      - "Planner ORDER BY ni LIMIT bilan almashtiradi"
       - "Kirish allaqachon user_id bo'yicha tartiblangan, shuning uchun sort har bir user_id guruhini alohida, kichik partiyada tartiblaydi: xotira bir guruhga yetadi, butun jadvalga emas"
-    answer: 3
+      - "Planner ORDER BY ni LIMIT bilan almashtiradi"
+    answer: 2
     explain: "Incremental Sort kirish qisman (prefiks bo'yicha) tartiblangan bo'lsa ishlaydi: har bir bir xil prefiksli guruh alohida sort qilinadi (Full-sort Groups), shuning uchun xotira talabi eng katta guruhga bog'liq. id e'tiborsiz qoldirilmaydi, natija to'liq tartiblangan bo'ladi."
 task:
   title: "Spill'siz saralash va agregatsiya"

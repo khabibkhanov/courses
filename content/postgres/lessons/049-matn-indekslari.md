@@ -293,7 +293,7 @@ Indekssiz `ILIKE '%cde%'` Seq Scan: 319 buffer (jadvalning hamma sahifasi) va 49
 
 ### GIN yoki GiST
 
-Farq ikkita asosiy. GIN indeksi odatda qidiruvda tezroq va yangilashda sekinroq (pending list, 44-darsda), GiST kichikroq yangilash narxi bilan. Bizning jadvalda GIN 461 sahifa, GiST esa 728 sahifa edi. Ikkinchi farq tartiblash: `ORDER BY title <-> 'matn'` (trigram masofa, KNN) faqat GiST'dan indeks bilan olinadi (45-darsda KNN), GIN buni qo'llamaydi. Umumiy tomon: `%`, `LIKE`, `ILIKE` va regex'ni ikkalasi ham indeksdan bajaradi.
+Farq ikkita asosiy. GIN indeksi odatda qidiruvda tezroq va yangilashda sekinroq (pending list, 44-darsda), GiST kichikroq yangilash narxi bilan. Bizning jadvalda GIN 461 sahifa, GiST esa undan ancha katta edi (730 sahifa atrofida; aniq son qurilishga qarab biroz farq qiladi). Ikkinchi farq tartiblash: `ORDER BY title <-> 'matn'` (trigram masofa, KNN) faqat GiST'dan indeks bilan olinadi (45-darsda KNN), GIN buni qo'llamaydi. Umumiy tomon: `%`, `LIKE`, `ILIKE` va regex'ni ikkalasi ham indeksdan bajaradi.
 
 ```pg run
 create extension pg_trgm;
@@ -302,7 +302,7 @@ insert into p select i, translate(left(md5(i::text), 8), '0123456789', 'ghijklmn
 create index p_gin on p using gin (title gin_trgm_ops);
 create index p_gist on p using gist (title gist_trgm_ops);
 analyze p;
-select pg_relation_size('p_gin') / 8192 as gin_pages, pg_relation_size('p_gist') / 8192 as gist_pages;
+select pg_relation_size('p_gin') / 8192 as gin_pages, pg_relation_size('p_gist') > pg_relation_size('p_gin') as gist_katta;
 select id, title, round(similarity(title, 'ofhkekl tcvzdcqu')::numeric, 3) as sim
 from p where title % 'ofhkekl tcvzdcqu' order by title <-> 'ofhkekl tcvzdcqu' limit 3;
 explain (costs off) select id from p where title % 'ofhkekl tcvzdcqu' order by title <-> 'ofhkekl tcvzdcqu' limit 3;
@@ -311,9 +311,9 @@ explain (costs off) select id from p where title % 'ofhkekl tcvzdcqu' order by t
 ```
 
 ```text
- gin_pages | gist_pages
+ gin_pages | gist_katta
 -----------+------------
- 461       | 731
+ 461       | t
 (1 row)
 
  id | title             | sim
