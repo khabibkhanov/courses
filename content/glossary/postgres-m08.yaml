@@ -1,0 +1,245 @@
+- term: WAL
+  aliases: ["write-ahead log", "write-ahead logging", "WAL yozuvi", "WAL yozuvlari"]
+  uz: "Write-ahead log: ma'lumot sahifalariga tegadigan har bir o'zgarish avval ketma-ket yoziladigan log. Log diskka flush qilingandan keyingina o'zgarish data faylga tushishi mumkin, crash'dan keyin esa server logni qayta o'ynab tiklanadi."
+  course: postgres
+  lesson: 73
+- term: LSN
+  aliases: ["log sequence number", "pg_lsn"]
+  uz: "WAL ichidagi 64 bitli bayt offset. Matnda '0/3A7F2C8' ko'rinishida (yuqori va quyi 32 bit hex) yoziladi; ikki LSN farqi ular orasidagi WAL hajmini bayt bilan beradi."
+  course: postgres
+  lesson: 73
+- term: REDO
+  aliases: ["roll-forward"]
+  uz: "Crash'dan keyin WAL yozuvlarini oxirgi checkpoint'ning redo pozitsiyasidan boshlab qayta bajarish, shunda diskka yetib ulgurmagan o'zgarishlar tiklanadi. PostgreSQL'da faqat REDO bor, undo bosqichi yo'q."
+  course: postgres
+  lesson: 73
+- term: pd_lsn
+  aliases: ["page LSN", "sahifa LSN"]
+  uz: "Sahifa sarlavhasidagi maydon: shu sahifaga tegadigan oxirgi WAL yozuvining LSN'i. Buffer manager sahifani yozishdan oldin WAL'ni shu pozitsiyagacha flush qiladi, recovery esa yozuv allaqachon qo'llanganini shu bilan aniqlaydi."
+  course: postgres
+  lesson: 73
+- term: WAL segment
+  aliases: ["segment fayl", "WAL segmenti"]
+  uz: "pg_wal papkasidagi WAL fayl, default 16 MB, ichida 8 kB'lik WAL sahifalar. Fayl nomi 24 hex belgi: timeline, LSN yuqori qismi va segment raqami."
+  course: postgres
+  lesson: 73
+- term: WAL buffer
+  aliases: ["wal_buffers"]
+  uz: "Shared memory'dagi hali diskka yozilmagan WAL yozuvlari uchun buffer. Yozuv avval shu yerga qo'yiladi, commit paytida yoki WAL writer ishlaganda diskka tushadi."
+  course: postgres
+  lesson: 73
+- term: resource manager
+  aliases: ["rmgr"]
+  uz: "WAL yozuvini yaratuvchi va REDO paytida qayta bajaruvchi modul (Heap, Btree, Transaction va boshqalar). Har yozuv sarlavhasida uning resource manager identifikatori bor."
+  course: postgres
+  lesson: 73
+- term: full page image
+  aliases: ["FPI", "full page write", "full_page_writes"]
+  uz: "Sahifaning checkpoint'dan keyingi birinchi o'zgarishida WAL yozuviga qo'shiladigan butun sahifa nusxasi. Crash recovery yozuvni qo'llash o'rniga nusxani tiklaydi, shuning uchun yarim yozilgan sahifa xavfli emas."
+  course: postgres
+  lesson: 74
+- term: torn page
+  aliases: ["partial page write", "yarim yozilgan sahifa"]
+  uz: "Quvvat yoki OS xatosi 8 KB'lik sahifa yozuvi o'rtasida sodir bo'lib, diskda eski va yangi baytlar aralash qolgan sahifa. WAL'dagi full page image shu holatdan himoya qiladi."
+  course: postgres
+  lesson: 74
+- term: pg_walinspect
+  aliases: ["pg_waldump"]
+  uz: "WAL yozuvlarini SQL funksiyalari bilan ko'rsatadigan extension: pg_get_wal_records_info, pg_get_wal_block_info, pg_get_wal_stats. Default'da faqat superuser va pg_read_server_files roli ishlatadi."
+  course: postgres
+  lesson: 74
+- term: wal_compression
+  aliases: []
+  uz: "Full page image'larni siqadigan sozlama (off, on, pglz, lz4, zstd). WAL hajmini kamaytiradi, CPU sarflaydi; 19 da 'on' mavjud usullardan eng yaxshisini tanlaydi."
+  course: postgres
+  lesson: 74
+- term: FPI_FOR_HINT
+  aliases: []
+  uz: "XLOG resource manager yozuvi: data checksums yoqilganda hint bit tufayli o'zgargan sahifaning to'liq nusxasi. Shu sabab oddiy SELECT ham checkpoint'dan keyin WAL yozishi mumkin."
+  course: postgres
+  lesson: 74
+- term: checkpoint
+  aliases: ["CHECKPOINT"]
+  uz: "WAL ketma-ketligidagi nuqta, undan oldingi hamma o'zgarish data fayllarda ekani kafolatlanadi. Checkpointer iflos buffer'larni yozib, checkpoint yozuvini WAL'ga va pg_control'ga qo'yadi; recovery shu nuqtadan boshlanadi."
+  course: postgres
+  lesson: 75
+- term: redo pointer
+  aliases: ["redo pozitsiyasi", "redo LSN"]
+  uz: "Checkpoint boshlanganda belgilanadigan LSN: crash recovery WAL'ni aynan shu joydan qayta o'ynashni boshlaydi. Undan oldingi WAL segmentlari tiklash uchun kerak emas."
+  course: postgres
+  lesson: 75
+- term: pg_control
+  aliases: []
+  uz: "PGDATA/global ichidagi kichik boshqaruv fayli: oxirgi checkpoint yozuvining joyi, redo pozitsiyasi va klaster holati shu yerda. Recovery avval shu faylni o'qiydi."
+  course: postgres
+  lesson: 75
+- term: max_wal_size
+  aliases: []
+  uz: "Avtomatik checkpoint'lar orasida WAL o'sishining 'soft' chegarasi (default 1GB). Checkpoint WAL hajmi bo'yicha max_wal_size / (1 + checkpoint_completion_target) segmentdan keyin so'raladi."
+  course: postgres
+  lesson: 75
+- term: checkpoint_completion_target
+  aliases: []
+  uz: "Checkpoint yozuvini checkpoint_timeout intervalining qancha ulushiga yoyish (default 0.9), shunda I/O bir tekis bo'ladi. Kamaytirish tavsiya etilmaydi, 1.0 ga yaqinlashtirish kechikishga olib kelishi mumkin."
+  course: postgres
+  lesson: 75
+- term: restartpoint
+  aliases: []
+  uz: "Standby yoki arxivdan tiklash paytidagi checkpoint'ning analogi: server holatini diskka yozadi va pg_control'ni yangilaydi, lekin faqat qabul qilingan checkpoint yozuvlarida bajarilishi mumkin."
+  course: postgres
+  lesson: 75
+- term: crash recovery
+  aliases: ["avtomatik recovery"]
+  uz: "Server noto'g'ri to'xtagandan keyin ishga tushganda bajariladigan tiklash: oxirgi checkpoint'ning redo pozitsiyasidan WAL oxirigacha yozuvlar qayta o'ynaladi. Natijada data fayllar commit qilingan holatga keladi."
+  course: postgres
+  lesson: 76
+- term: end-of-recovery checkpoint
+  aliases: ["recovery oxiridagi checkpoint"]
+  uz: "REDO tugagach so'raladigan tezkor checkpoint: tiklangan holatni diskka mustahkamlaydi, shundan keyin server yangi so'rovlarni qabul qiladi."
+  course: postgres
+  lesson: 76
+- term: BLK_DONE
+  aliases: ["BLK_RESTORED", "BLK_NEEDS_REDO"]
+  uz: "REDO paytida XLogReadBufferForRedo qaytaradigan natijalar. BLK_RESTORED: sahifa to'liq nusxadan tiklandi. BLK_DONE: sahifa LSN'i yozuvdan yangi yoki teng, qayta o'ynash kerak emas. BLK_NEEDS_REDO: o'zgarishni qo'llash kerak."
+  course: postgres
+  lesson: 76
+- term: synchronous_commit
+  aliases: []
+  uz: "COMMIT javob qaytarishdan oldin WAL qayta ishlashining qaysi qismi tugashini belgilovchi sozlama (on, off, local, remote_write, remote_apply). Tranzaksiya bo'yicha o'zgartirish mumkin: rejimni commit boshlangan paytdagi qiymat belgilaydi."
+  course: postgres
+  lesson: 77
+- term: asynchronous commit
+  aliases: ["async commit", "asinxron commit"]
+  uz: "synchronous_commit = off bilan commit: server WAL flush'ini kutmasdan muvaffaqiyat qaytaradi. Crash'da oxirgi tranzaksiyalar (3 x wal_writer_delay gacha) yo'qolishi mumkin, lekin klaster izchil qoladi."
+  course: postgres
+  lesson: 77
+- term: fsync
+  aliases: []
+  uz: "Server fayllarni diskka majburan yozishini (fsync chaqiruvlari) yoqadigan sozlama. O'chirilsa tezlik oshadi, lekin OS yoki quvvat crash'i ma'lumotni buzishi mumkin."
+  course: postgres
+  lesson: 77
+- term: group commit
+  aliases: []
+  uz: "Bir vaqtda commit qilayotgan tranzaksiyalarning bitta WAL flush'ini bo'lishishi. commit_delay guruhga qo'shilish oynasini kengaytiradi, faqat commit_siblings dan ko'p faol tranzaksiya bo'lsa."
+  course: postgres
+  lesson: 77
+- term: WAL arxivlash
+  aliases: ["WAL archiving", "archive_command"]
+  uz: "To'lgan WAL segmentini qayta ishlatilishidan oldin xavfsiz joyga nusxalash (archive_mode, archive_command yoki archive_library). Buyruq faqat muvaffaqiyatda nol qaytarishi va mavjud faylni ustidan yozmasligi kerak."
+  course: postgres
+  lesson: 78
+- term: PITR
+  aliases: ["point-in-time recovery"]
+  uz: "Base backup va arxivlangan WAL yordamida bazani o'tmishdagi istalgan nuqtaga (vaqt, LSN, tranzaksiya yoki nomlangan restore point) tiklash."
+  course: postgres
+  lesson: 78
+- term: restore_command
+  aliases: []
+  uz: "Arxivdan WAL segmentini olib keluvchi shell buyrug'i. Arxivda yo'q fayl so'ralsa nolga teng bo'lmagan qiymat qaytarishi kerak: bu xato emas."
+  course: postgres
+  lesson: 78
+- term: timeline
+  aliases: ["timeline ID"]
+  uz: "Har arxiv tiklash yoki promote'dan keyin yaratiladigan yangi WAL tarixi. ID WAL fayl nomining boshida turadi, shuning uchun yangi tarix eskisini ezmaydi."
+  course: postgres
+  lesson: 78
+- term: restore point
+  aliases: ["pg_create_restore_point"]
+  uz: "pg_create_restore_point() bilan WAL'ga yoziladigan nomli belgi. recovery_target_name bilan aynan shu nuqtagacha tiklash mumkin."
+  course: postgres
+  lesson: 78
+- term: pg_dump
+  aliases: ["mantiqiy backup", "logical backup"]
+  uz: "Bazani SQL buyruqlari yoki arxiv fayl (custom, directory, tar) ko'rinishida chiqaradigan mantiqiy backup dasturi. Dump boshlangan paytdagi izchil snapshot, yangi versiyaga yuklanadi, lekin PITR bermaydi."
+  course: postgres
+  lesson: 79
+- term: pg_basebackup
+  aliases: ["base backup"]
+  uz: "Ishlayotgan klasterning jismoniy nusxasini oladigan dastur (REPLICATION huquqi va replikatsiya ulanishi orqali). WAL arxivi bilan birga PITR uchun asos, backup_manifest yaratadi."
+  course: postgres
+  lesson: 79
+- term: backup_label
+  aliases: []
+  uz: "pg_backup_stop qaytaradigan va backup bilan saqlanadigan matn fayli: LABEL, START WAL LOCATION, CHECKPOINT LOCATION kabi maydonlar. Tiklashda server WAL'ni qaysi joydan boshlashni shundan biladi."
+  course: postgres
+  lesson: 79
+- term: incremental backup
+  aliases: ["inkremental backup"]
+  uz: "Oldingi backup'dan beri o'zgargan bloklarnigina oladigan backup. summarize_wal = on va WAL summaries kerak, tiklash pg_combinebackup bilan birlashtirilgan zanjirdan."
+  course: postgres
+  lesson: 79
+- term: WAL summary
+  aliases: ["summarize_wal"]
+  uz: "WAL summarizer jarayoni pg_wal/summaries ga yozadigan fayllar: qaysi bloklar o'zgargani yozilgan. Incremental backup ularsiz ishlamaydi, wal_summary_keep_time ularni saqlash muddatini belgilaydi."
+  course: postgres
+  lesson: 79
+- term: pg_combinebackup
+  aliases: []
+  uz: "To'liq backup va unga bog'liq incremental backup'lardan sintetik to'liq backup yasaydigan dastur (eskisidan yangisiga tartib bilan beriladi, -o chiqish katalogi)."
+  course: postgres
+  lesson: 79
+- term: backup manifest
+  aliases: ["backup_manifest"]
+  uz: "pg_basebackup yaratadigan fayl: backup'dagi har fayl uchun o'lcham, o'zgarish vaqti va checksum. pg_verifybackup shu bilan backup'ni solishtiradi, incremental backup oldingi backup manifestiga tayanadi."
+  course: postgres
+  lesson: 79
+- term: unlogged table
+  aliases: ["UNLOGGED", "unlogged jadval"]
+  uz: "CREATE UNLOGGED TABLE bilan yaratilgan jadval: o'zgarishlari WAL'ga yozilmaydi, shuning uchun tez, lekin crash yoki toza bo'lmagan to'xtatishdan keyin bo'shatiladi va standby'ga ko'chmaydi. Indekslari ham unlogged."
+  course: postgres
+  lesson: 80
+- term: init fork
+  aliases: ["init fork'i"]
+  uz: "Unlogged jadval va indekslarning bo'sh boshlang'ich nusxasini saqlaydigan fork. Crash'dan keyin recovery asosiy fork'ni o'chirib, init fork'ni uning o'rniga nusxalaydi."
+  course: postgres
+  lesson: 80
+- term: wal_level
+  aliases: []
+  uz: "WAL'ga qancha ma'lumot yozilishini belgilaydi: minimal (faqat crash recovery uchun), replica (default, arxiv va replikatsiya), logical (logical decoding uchun qo'shimcha). Faqat server ishga tushganda o'zgaradi."
+  course: postgres
+  lesson: 80
+- term: effective_wal_level
+  aliases: []
+  uz: "19 da haqiqiy amaldagi WAL darajasini ko'rsatuvchi parametr: wal_level = replica bo'lsa ham logical replication slot bo'lsa logical deb ko'rinadi."
+  course: postgres
+  lesson: 80
+- term: wal_skip_threshold
+  aliases: []
+  uz: "wal_level = minimal bo'lganda yangi yaratilgan yoki qayta yozilgan jadval commit'da qanday saqlanishini belgilaydi: shu hajmdan kichik bo'lsa WAL'ga yoziladi, kattaroq bo'lsa fayllar fsync qilinadi (default 2MB)."
+  course: postgres
+  lesson: 80
+- term: data checksums
+  aliases: ["data_checksums", "page checksum"]
+  uz: "Har data sahifasi sarlavhasidagi checksum: sahifa yozilganda hisoblanadi va o'qilganda tekshiriladi. Butun klaster darajasida, default yoqilgan; keyinroq faqat oflayn pg_checksums bilan o'zgartiriladi. Faqat fizik buzilishni topadi."
+  course: postgres
+  lesson: 81
+- term: pg_checksums
+  aliases: []
+  uz: "Toza to'xtatilgan klasterda data checksum'larni tekshiradigan (--check), yoqadigan (--enable, har blokni qayta yozadi) yoki o'chiradigan (--disable, faqat pg_control) dastur."
+  course: postgres
+  lesson: 81
+- term: ignore_checksum_failure
+  aliases: []
+  uz: "Checksum xatosini ogohlantirishga aylantirib so'rovni davom ettiradigan sozlama (default off). Korrupsiyani yashirishi yoki yoyishi mumkin, faqat ma'lumot qutqarish uchun."
+  course: postgres
+  lesson: 81
+- term: zero_damaged_pages
+  aliases: []
+  uz: "Sarlavhasi buzilgan sahifani xotirada nollab davom etadigan sozlama (default off). Sahifadagi hamma qatorni yo'q qiladi, tiklash umidi uzilgandan keyingina."
+  course: postgres
+  lesson: 81
+- term: amcheck
+  aliases: ["pg_amcheck"]
+  uz: "Jadval va indekslarning mantiqiy izchilligini tekshiradigan kengaytma (bt_index_check, bt_index_parent_check, gin_index_check, verify_heapam) va uning buyruq qatori dasturi pg_amcheck. Checksum topa olmaydigan korrupsiyani ushlaydi."
+  course: postgres
+  lesson: 81
+- term: heapallindexed
+  aliases: []
+  uz: "amcheck B-tree funksiyalarining parametri: heap'dagi har tuple uchun indeks yozuvini qayta hisoblab, indeksda borligini tekshiradi. Bir necha baravar sekinroq, xotira maintenance_work_mem bilan cheklangan."
+  course: postgres
+  lesson: 81
+- term: verify_heapam
+  aliases: []
+  uz: "amcheck funksiyasi: jadvalning sahifalarini tekshirib, topilgan har korrupsiya uchun (blkno, offnum, attnum, msg) qator qaytaradi. Bo'sh natija korrupsiya topilmadi degani, yo'qligining isboti emas."
+  course: postgres
+  lesson: 81
