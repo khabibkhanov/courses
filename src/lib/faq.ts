@@ -38,7 +38,7 @@ export function faqItems(): FaqItem[] {
     },
     {
       q: "Progressim qayerda saqlanadi?",
-      a: "Faqat shu brauzerning o'zida (localStorage). Boshqa qurilmaga yoki boshqa brauzerga o'tmaydi, brauzer ma'lumotlarini tozalasangiz yo'qoladi. Akkaunt orqali sinxronlash hozircha yo'q.",
+      a: "Standart holatda progress saqlanmaydi: sahifani yangilasangiz yo'qoladi. Testdan keyin yoki dars sahifasidagi o'qish sozlamalarida \"Progressni saqlash\"ni yoqsangiz, u faqat shu brauzerning o'zida (localStorage) saqlanadi. Boshqa qurilmaga yoki boshqa brauzerga o'tmaydi, brauzer ma'lumotlarini tozalasangiz yo'qoladi. Akkaunt orqali sinxronlash hozircha yo'q.",
     },
     {
       q: "Darsdagi xatoni qanday xabar qilaman?",

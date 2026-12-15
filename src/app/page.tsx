@@ -128,7 +128,7 @@ export default function HomePage() {
               Birinchi darsdan boshlang.
             </h2>
             <p className="mt-4 max-w-[50ch] text-lg leading-relaxed text-[var(--xr-muted)]">
-              Hisob ochish kerak emas. Progress shu brauzerda saqlanadi.
+              Hisob ochish kerak emas. Progressni saqlashni xohlasangiz, u faqat shu brauzerda saqlanadi.
             </p>
           </div>
           <a

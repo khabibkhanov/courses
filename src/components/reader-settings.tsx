@@ -1,6 +1,7 @@
 "use client";
 
 import { READER_SIZES, DEFAULT_PREFS, setReaderPrefs, useReaderPrefs, type ReaderPrefs } from "@/lib/reader-prefs";
+import { ProgressSavingSwitch } from "./progress-saving";
 
 const FONTS: { value: ReaderPrefs["font"]; label: string }[] = [
   { value: "sans", label: "Sans" },
@@ -71,8 +72,13 @@ export function ReaderSettings({ id }: { id: string }) {
             />
           </button>
         </Row>
+        <Row label="Progressni saqlash">
+          <ProgressSavingSwitch />
+        </Row>
       </dl>
-      <p className="mt-3 text-xs text-muted">Fokus rejimi yon panellarni yashiradi.</p>
+      <p className="mt-3 text-xs text-muted">
+        Fokus rejimi yon panellarni yashiradi. Progress yoqilgan bo&apos;lsa, faqat shu brauzerda saqlanadi.
+      </p>
       <button
         type="button"
         onClick={() => setReaderPrefs(DEFAULT_PREFS)}

@@ -87,7 +87,7 @@ export default function AboutPage() {
           <h2 className="text-2xl font-semibold tracking-tight">Hozircha yo&apos;q</h2>
           <p className="mt-3 max-w-[62ch] leading-relaxed text-muted">
             Akkaunt va qurilmalar orasida progress sinxronlash, sertifikat, forum yoki ommaviy izohlar yo&apos;q. Progress
-            faqat o&apos;zingizning brauzeringizda saqlanadi.
+            saqlashni yoqsangiz, faqat o&apos;zingizning brauzeringizda saqlanadi.
           </p>
         </section>
 

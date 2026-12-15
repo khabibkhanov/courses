@@ -15,7 +15,8 @@ const SECTIONS = [
   {
     title: "Brauzeringizda saqlanadiganlar",
     body: [
-      "Progress (o'tilgan darslar, test natijalari), mashqlarga yozgan kodingiz, tanlangan mavzu (Tizim, Yorug', Qorong'i) va anonim qurilma identifikatori (tasodifiy UUID) brauzerning localStorage'ida turadi. Bular serverga progress sifatida yuborilmaydi va brauzer ma'lumotlarini tozalasangiz o'chadi.",
+      "Progress (o'tilgan darslar, test natijalari, topshiriq javoblari, mashqlarga yozgan kodingiz) faqat \"Progressni saqlash\" yoqilgan bo'lsa yoziladi. O'chirsangiz, saqlangan progress brauzerdan o'chiriladi.",
+      "Saqlash yoqilgan bo'lsa progress, shuningdek tanlangan mavzu (Tizim, Yorug', Qorong'i) va anonim qurilma identifikatori (tasodifiy UUID) brauzerning localStorage'ida turadi. Bular serverga progress sifatida yuborilmaydi va brauzer ma'lumotlarini tozalasangiz o'chadi.",
       "Qurilma identifikatori faqat bitta qurilma bitta darsga bitta baho berishi uchun kerak.",
     ],
   },
@@ -49,7 +50,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHeader title="Maxfiylik">
-        {SITE.name} qanday ma&apos;lumotlarni qayerda saqlashi. Oxirgi yangilanish: 2026-11-03.
+        {SITE.name} qanday ma&apos;lumotlarni qayerda saqlashi. Oxirgi yangilanish: 2026-12-15.
       </PageHeader>
       <div className="mx-auto max-w-3xl px-4 pt-2 pb-24">
         <div className="mt-10 space-y-10">
