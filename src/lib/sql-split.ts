@@ -1,5 +1,6 @@
 /**
- * SQL matnini psql kabi alohida buyruqlarga ajratadi: `;` faqat satr, identifikator, dollar-quote va izohdan tashqarida ajratadi.
+ * SQL matnini psql kabi alohida buyruqlarga ajratadi: `;` faqat satr, identifikator, dollar-quote, izoh, qavs va
+ * CREATE FUNCTION/PROCEDURE ichidagi `BEGIN ATOMIC ... END` tanasidan tashqarida ajratadi.
  * Har buyruq alohida yuborilishi kerak: bir nechta buyruq bitta so'rovda yuborilsa, PostgreSQL ularni bitta yashirin
  * tranzaksiyada bajaradi (VACUUM ishlamaydi, txid hammasida bir xil bo'ladi).
  *
@@ -9,6 +10,9 @@ export function splitSql(sql: string): string[] {
   const out: string[] = [];
   let start = 0;
   let i = 0;
+  let parens = 0;
+  // psql kabi: BEGIN faqat CREATE FUNCTION/PROCEDURE ichida blok ochadi, ichidagi CASE ham END bilan yopiladi.
+  let blocks = 0;
   const n = sql.length;
   const push = (end: number) => {
     const stmt = sql.slice(start, end).trim();
@@ -54,7 +58,20 @@ export function splitSql(sql: string): string[] {
         const end = sql.indexOf(tag[0], i + tag[0].length);
         i = end === -1 ? n : end + tag[0].length;
       } else i++;
-    } else if (c === ";") {
+    } else if (c === "(") {
+      parens++;
+      i++;
+    } else if (c === ")") {
+      if (parens > 0) parens--;
+      i++;
+    } else if (/[A-Za-z_]/.test(c) && !/[\w$]/.test(sql[i - 1] ?? "")) {
+      const word = sql.slice(i).match(/^[A-Za-z_][\w$]*/)![0].toLowerCase();
+      const head = sql.slice(start, i).replace(/--[^\n]*|\/\*[\s\S]*?\*\//g, "");
+      if (word === "begin" && /^\s*create\s+(or\s+replace\s+)?(function|procedure)\b/i.test(head)) blocks++;
+      else if (word === "case" && blocks > 0) blocks++;
+      else if (word === "end" && blocks > 0) blocks--;
+      i += word.length;
+    } else if (c === ";" && parens === 0 && blocks === 0) {
       push(i);
       start = ++i;
     } else i++;

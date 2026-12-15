@@ -159,7 +159,7 @@
   course: postgres
   lesson: 5
 - term: relation fork
-  aliases: ["fork", "fork'lar"]
+  aliases: ["relation fork'lar", "main fork", "initialization fork", "vm fork"]
   uz: "Bitta relation uchun alohida fayl qatlami: main (ma'lumot), _fsm, _vm va unlogged uchun _init. Har fork 1GB li segmentlarga bo'linadi."
   course: postgres
   lesson: 5

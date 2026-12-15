@@ -14,10 +14,9 @@ import fs from "node:fs";
 import matter from "gray-matter";
 import { PGlite } from "@electric-sql/pglite";
 import { splitSql } from "../src/lib/sql-split.ts";
+import { pgBundles } from "../src/lib/pg-extensions.ts";
 
 const LIMIT_MS = 20000; // runners.ts: LIMIT_MS.pg
-// runners.ts dagi PG_EXTENSIONS bilan bir xil.
-const NAMES = ["pageinspect", "pg_walinspect", "pg_visibility", "pg_buffercache", "pg_freespacemap", "amcheck", "pg_trgm", "btree_gin", "btree_gist", "bloom", "hstore", "citext", "pgcrypto", "uuid_ossp", "tablefunc", "ltree", "cube", "earthdistance", "pg_surgery", "tsm_system_rows"];
 const raw = new Proxy({}, { get: () => (v) => v });
 const cell = (v) => (v === null ? "NULL" : typeof v === "object" ? JSON.stringify(v) : String(v));
 
@@ -33,7 +32,7 @@ function table(cols, rows) {
 
 async function extensions(text) {
   const ext = {};
-  for (const n of NAMES) if (new RegExp(`\\b${n}\\b`, "i").test(text)) ext[n] = (await import(`@electric-sql/pglite/contrib/${n}`))[n];
+  for (const n of pgBundles(text)) ext[n] = (await import(`@electric-sql/pglite/contrib/${n}`))[n];
   return ext;
 }
 
@@ -119,6 +118,7 @@ for (const file of process.argv.slice(2).filter((a) => a !== "--print")) {
       const r = await run(b.code, next.code);
       if (print) console.log(`--- ${file} mashq ${exercises}\n${r.results.map((t) => (t.ok ? "OK " : "YIQILDI ") + t.name).join("\n")}`);
       if (r.timeout) console.log(`  eslatma ${file}: mashq ${exercises} starteri vaqt chegarasidan oshdi`);
+      else if (r.error) fail(file, `mashq ${exercises}: starter xato bilan ishladi: ${r.error}`);
       else if (r.results.length === 0) fail(file, `mashq ${exercises}: testlar natija bermadi (test va ok ustunli SELECT kerak)`);
       else if (r.results.every((t) => t.ok)) fail(file, `mashq ${exercises}: starter hamma testdan o'tdi`);
       continue;

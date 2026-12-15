@@ -5,6 +5,7 @@
 
 import type { RunLang } from "@/lib/playground";
 import { splitSql } from "@/lib/sql-split";
+import { pgBundles } from "@/lib/pg-extensions";
 
 export type { RunLang };
 export type Output =
@@ -19,8 +20,6 @@ const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/";
 const SQLJS = "https://cdn.jsdelivr.net/npm/sql.js@1.15.2/dist/";
 // PGlite: WASM'ga kompilyatsiya qilingan haqiqiy PostgreSQL (19.0). Contrib extension'lar alohida tar.gz bo'lib yuklanadi.
 const PGLITE = "https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.6.3/dist/";
-/** PostgreSQL darslarida ishlatiladigan extension'lar: kodda nomi uchrasa, shu ishga tushirishda yuklanadi. */
-export const PG_EXTENSIONS = ["pageinspect", "pg_walinspect", "pg_visibility", "pg_buffercache", "pg_freespacemap", "amcheck", "pg_trgm", "btree_gin", "btree_gist", "bloom", "hstore", "citext", "pgcrypto", "uuid_ossp", "tablefunc", "ltree", "cube", "earthdistance", "pg_surgery", "tsm_system_rows"];
 
 export const LANG_LABEL: Record<RunLang, string> = {
   python: "Python",
@@ -180,7 +179,7 @@ self.onmessage = async (e) => {
 const PG_WORKER = `
 import { PGlite } from "${PGLITE}index.js";
 const splitSql = ${splitSql.toString()};
-const NAMES = ${JSON.stringify(PG_EXTENSIONS)};
+const pgBundles = ${pgBundles.toString()};
 // Natijalar psql'dagidek matn ko'rinishida qoladi (t/f, NULL, sana): tipga aylantirilmaydi.
 const raw = new Proxy({}, { get: () => (v) => v });
 const loaded = new Map();
@@ -192,8 +191,10 @@ const extension = (name) => {
 let spare = null;
 const fresh = async (names) => {
   if (!names.length && spare) {
-    const db = await spare;
+    // Kutishdan oldin olinadi: aks holda bir vaqtdagi ikkinchi ishga tushirish ham shu bazani oladi.
+    const pending = spare;
     spare = null;
+    const db = await pending;
     if (db) return db;
   }
   const extensions = {};
@@ -209,7 +210,7 @@ const errorText = (err) => "ERROR: " + String(err.message || err) + (err.detail 
 self.onmessage = async (e) => {
   const { code, tests } = e.data;
   const all = code + "\\n" + (tests || "");
-  const names = NAMES.filter((n) => new RegExp("\\\\b" + n + "\\\\b", "i").test(all));
+  const names = pgBundles(all);
   let db;
   try {
     db = await fresh(names);
@@ -269,6 +270,21 @@ const SOURCES: Record<Kind, { src?: string; url?: string; module: boolean }> = {
 // Python, SQL, PostgreSQL va C runtime'i og'ir: bitta worker qayta ishlatiladi. JS har safar yangi worker'da.
 type Runtime = { worker: Worker; ready: Promise<void>; loaded: boolean };
 const cached = new Map<string, Runtime>();
+const queues = new Map<Kind, Promise<void>>();
+
+/** Shu turdagi worker navbatini oladi: oldingi ish tugagach qaytadi, qaytgan funksiya navbatni bo'shatadi. */
+async function turn(kind: Kind): Promise<() => void> {
+  const previous = queues.get(kind) ?? Promise.resolve();
+  let release!: () => void;
+  const mine = new Promise<void>((resolve) => (release = resolve));
+  const tail = previous.then(() => mine);
+  queues.set(kind, tail);
+  await previous;
+  return () => {
+    release();
+    if (queues.get(kind) === tail) queues.delete(kind);
+  };
+}
 
 function spawn(kind: Kind): Runtime {
   const { src, url: file, module } = SOURCES[kind];
@@ -444,6 +460,23 @@ export function run(
         return;
       }
     }
+    // Qayta ishlatiladigan worker bir vaqtda bitta ishni bajaradi: javoblarda ishga tushirish belgisi yo'q,
+    // shuning uchun keyingi blok oldingisi tugashini kutadi (aks holda chiqishlar aralashib ketadi).
+    let cancelled = false;
+    stop = () => {
+      cancelled = true;
+    };
+    const release = kind === "js" ? () => {} : await turn(kind);
+    try {
+      if (cancelled) return;
+      await execute(source);
+    } finally {
+      release();
+    }
+  })();
+  return { done, stop: () => stop() };
+
+  async function execute(source: string) {
     const { worker, ready, loaded } = acquire(kind);
     const firstLoad = !loaded;
     if (firstLoad) onLoading(true);
@@ -479,6 +512,5 @@ export function run(
       };
       worker.postMessage({ code: source, tests: kind === "python" || kind === "pg" ? tests : undefined, stdin, argv, files });
     });
-  })();
-  return { done, stop: () => stop() };
+  }
 }

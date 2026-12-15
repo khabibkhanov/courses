@@ -24,7 +24,7 @@
   course: postgres
   lesson: 37
 - term: pivot tuple
-  aliases: ["pivot"]
+  aliases: []
   uz: "B-tree'da qidiruvni yo'naltiruvchi tuple: ichki sahifalardagi elementlar va har sahifaning high key'i. Ular faqat navigatsiya uchun, heap'dagi qatorga ishora qilmaydi."
   course: postgres
   lesson: 37

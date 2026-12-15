@@ -98,8 +98,8 @@
   uz: "Buffer'ning qanchalik ko'p ishlatilganini ko'rsatuvchi hisoblagich (eng ko'pi 5). Har murojaatda oshadi, clock sweep aylanishida kamayadi."
   course: postgres
   lesson: 14
-- term: pin
-  aliases: ["pin'lar", "pin qilish", "pinned"]
+- term: buffer pin
+  aliases: ["pin qilish", "pin qilingan", "pinned"]
   uz: "Buffer'ni ishlatayotgan backend uning hisoblagichini (refcount) oshiradi: pin qilingan buffer'ni almashtirib bo'lmaydi. Pin qisqa content lock dan farq qiladi va sahifa tarkibini himoya qilmaydi."
   course: postgres
   lesson: 14
