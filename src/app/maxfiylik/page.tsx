@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/page-header";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -46,23 +47,24 @@ const SECTIONS = [
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-12 pb-24">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Maxfiylik</h1>
-      <p className="mt-3 max-w-[62ch] leading-relaxed text-muted">
+    <>
+      <PageHeader title="Maxfiylik">
         {SITE.name} qanday ma&apos;lumotlarni qayerda saqlashi. Oxirgi yangilanish: 2026-11-03.
-      </p>
-      <div className="mt-10 space-y-10">
-        {SECTIONS.map((s) => (
-          <section key={s.title} className="border-t border-rule pt-4">
-            <h2 className="text-xl font-semibold tracking-tight">{s.title}</h2>
-            {s.body.map((p) => (
-              <p key={p} className="mt-3 max-w-[65ch] leading-relaxed text-muted">
-                {p}
-              </p>
-            ))}
-          </section>
-        ))}
+      </PageHeader>
+      <div className="mx-auto max-w-3xl px-4 pt-2 pb-24">
+        <div className="mt-10 space-y-10">
+          {SECTIONS.map((s) => (
+            <section key={s.title} className="border-t border-rule pt-4">
+              <h2 className="text-xl font-semibold tracking-tight">{s.title}</h2>
+              {s.body.map((p) => (
+                <p key={p} className="mt-3 max-w-[65ch] leading-relaxed text-muted">
+                  {p}
+                </p>
+              ))}
+            </section>
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

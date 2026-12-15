@@ -108,13 +108,18 @@ function CourseTrack({ course: c }: { course: CatalogCourse }) {
           {c.modules.map((m) => {
             const passed = m.lessons.filter((n) => progress[n]?.passed).length;
             return (
-              <li
-                key={m.title}
-                title={`${m.title}: ${m.lessons.length} dars`}
-                style={{ flexGrow: m.lessons.length }}
-                className="relative basis-0 overflow-hidden rounded-full bg-line/20"
-              >
-                <span className="absolute inset-y-0 left-0 bg-line" style={{ width: `${(passed / m.lessons.length) * 100}%` }} />
+              <li key={m.title} style={{ flexGrow: m.lessons.length }} className="group/m relative z-10 basis-0">
+                <span className="absolute inset-0 overflow-hidden rounded-full bg-line/20 transition-colors group-hover/m:bg-line/45">
+                  <span className="absolute inset-y-0 left-0 bg-line" style={{ width: `${(passed / m.lessons.length) * 100}%` }} />
+                </span>
+                {/* Kengroq ko'rinmas maydon: ingichka chiziq ustiga sichqonchani olib borish oson bo'lsin. */}
+                <span aria-hidden className="absolute -inset-y-3 inset-x-0" />
+                <span className="pointer-events-none absolute bottom-full left-1/2 mb-3 w-max max-w-56 -translate-x-1/2 translate-y-1 rounded-lg bg-ink px-3 py-2 text-xs leading-snug text-paper opacity-0 shadow-lg transition group-hover/m:translate-y-0 group-hover/m:opacity-100">
+                  <span className="font-semibold">{m.title}</span>
+                  <span className="block opacity-70">
+                    {m.lessons.length} dars{passed > 0 ? `, ${passed} tasi o'tildi` : ""}
+                  </span>
+                </span>
               </li>
             );
           })}

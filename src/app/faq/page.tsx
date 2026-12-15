@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/page-header";
 import Link from "next/link";
 import { faqItems } from "@/lib/faq";
 import { FaqList } from "@/components/faq-list";
@@ -21,19 +22,18 @@ export default function FaqPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-12 pb-24">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Ko&apos;p so&apos;raladigan savollar</h1>
-      <p className="mt-3 max-w-[62ch] leading-relaxed text-muted">
+    <>
+      <PageHeader title="Ko'p so'raladigan savollar">
         Javobini topmasangiz, darsdagi matnni belgilab izoh qoldiring yoki{" "}
-        <Link href="/haqida" className="underline underline-offset-4 hover:no-underline">
+        <Link href="/haqida" className="text-ink underline underline-offset-4 hover:no-underline">
           platforma haqida
         </Link>{" "}
         sahifasini ko&apos;ring.
-      </p>
-      <div className="mt-10">
+      </PageHeader>
+      <div className="mx-auto max-w-3xl px-4 pt-12 pb-24">
         <FaqList items={items} />
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-    </div>
+    </>
   );
 }

@@ -335,8 +335,10 @@ figure[data-rehype-pretty-code-figure] span {
   display: none;
 }
 
-/* Bosh sahifa qahramoni: "rentgen" linzasi (xray-hero.tsx). Ikkala mavzuda ham to'q plyonka. */
-.xray {
+/* Bosh sahifa qahramoni: "rentgen" linzasi (xray-hero.tsx). Ikkala mavzuda ham to'q plyonka.
+   .xr - xuddi shu to'q palitra boshqa bloklar uchun (sahifa sarlavhalari, vitrina, yakuniy chaqiriq). */
+.xray,
+.xr {
   --xr-bg: #070b18;
   --xr-src: #2f3c62;
   --xr-glow: #7cf2ff;
@@ -347,6 +349,13 @@ figure[data-rehype-pretty-code-figure] span {
   --ly: 50%;
   background: var(--xr-bg);
   color: var(--xr-ink);
+  /* Ichidagi umumiy komponentlar (text-muted, border-rule ...) to'q fonga moslashadi. */
+  --ink: var(--xr-ink);
+  --muted: var(--xr-muted);
+  --rule: rgb(255 255 255 / 0.12);
+  --paper: var(--xr-bg);
+  --sheet: rgb(255 255 255 / 0.04);
+  --soft: rgb(255 255 255 / 0.06);
 }
 @media (max-width: 40rem) {
   .xray {
@@ -423,4 +432,34 @@ figure[data-rehype-pretty-code-figure] span {
 }
 .xray {
   animation: xray-open 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s backwards;
+}
+
+/* To'q bloklarda fon kodi: linzasiz, xira. */
+.xr-code {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 1.25rem 1rem 0;
+  columns: 30rem;
+  column-gap: 3rem;
+  column-fill: auto;
+  font-family: var(--plex-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  tab-size: 4;
+  color: var(--xr-src);
+  opacity: 0.45;
+  -webkit-mask-image: linear-gradient(90deg, transparent 50%, #000 85%);
+  mask-image: linear-gradient(90deg, transparent 50%, #000 85%);
+}
+
+/* Bosh sahifa vitrinasi: atama izohi kabi kichik namunalar. */
+.xr-term {
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--xr-glow);
 }
