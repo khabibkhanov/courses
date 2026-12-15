@@ -1,0 +1,180 @@
+- term: dynamic programming
+  aliases: []
+  uz: "Join tartibini qidirish usuli: planner avval 2 ta, keyin 3 ta va hokazo jadvallar to'plamlari uchun eng arzon yo'lni topadi va kichik to'plamlar natijasidan kattalarini quradi. Jadvallar soni geqo_threshold dan oshmaguncha shu usul ishlaydi."
+  course: postgres
+  lesson: 58
+- term: GEQO
+  aliases: ["genetic query optimizer"]
+  uz: "Genetic Query Optimizer: jadvallar soni geqo_threshold (default 12) ga yetganda dynamic programming o'rniga ishlatiladigan evristik rejalash usuli. Join tartibini genetik algoritm bilan qidiradi, natijada yaxshi, lekin eng arzon bo'lmasligi mumkin bo'lgan reja beradi."
+  course: postgres
+  lesson: 58
+- term: bushy
+  aliases: ["bushy plan"]
+  uz: "Join daraxtining ikki tomoni ham o'zi join bo'lgan reja shakli (left-deep va right-deep dan farqli). Planner dynamic programming bosqichida bushy rejalarni ham ko'rib chiqadi."
+  course: postgres
+  lesson: 58
+- term: join_collapse_limit
+  aliases: []
+  uz: "Explicit JOIN yozuvini planner qayta tartiblashi mumkin bo'lgan elementlar soni chegarasi (default 8). 1 qo'yilsa so'rovda yozilgan join tartibi o'zgarmaydi."
+  course: postgres
+  lesson: 58
+- term: from_collapse_limit
+  aliases: []
+  uz: "Subquery tashqi so'rovga qo'shilishi uchun natijaviy FROM ro'yxati nechta elementdan oshmasligi kerakligini belgilaydigan sozlama (default 8)."
+  course: postgres
+  lesson: 58
+- term: top-N heapsort
+  aliases: []
+  uz: "ORDER BY bilan LIMIT birga bo'lganda ishlatiladigan saralash usuli: faqat eng yaxshi N ta qatorni heap'da saqlaydi, shuning uchun xotira kam ketadi va diskka to'kilmaydi. Kirishni baribir to'liq o'qiydi."
+  course: postgres
+  lesson: 59
+- term: HashAggregate
+  aliases: []
+  uz: "Guruhlash tuguni: har guruh uchun hash jadvalda holat saqlaydi. Hash jadval work_mem x hash_mem_multiplier dan oshsa qatorlarni diskka partitsiyalab bo'lib-bo'lib qayta ishlaydi (spill)."
+  course: postgres
+  lesson: 59
+- term: spill
+  aliases: ["spill to disk"]
+  uz: "Operatsiya (saralash, hash join, hash agregatsiya) work_mem ga sig'masdan oraliq ma'lumotni vaqtinchalik fayllarga yozishi. EXPLAIN ANALYZE da Disk yoki Batches, statistikada temp_blks_written ko'rinadi."
+  course: postgres
+  lesson: 59
+- term: Incremental Sort
+  aliases: []
+  uz: "Kirish allaqachon ba'zi ustunlar bo'yicha tartiblangan bo'lsa, qolgan ustunlarni faqat har bir guruh ichida saralaydigan usul. To'liq saralashdan arzon, chunki ketma-ket guruhlar alohida kichik saralanadi."
+  course: postgres
+  lesson: 59
+- term: log_temp_files
+  aliases: []
+  uz: "Belgilangan hajmdan katta vaqtinchalik fayl yaratilganda server log'iga yozuv qo'shadigan sozlama (default -1, ya'ni o'chiq). Spill bo'ladigan so'rovlarni topish uchun ishlatiladi."
+  course: postgres
+  lesson: 59
+- term: Gather
+  aliases: ["Gather Merge"]
+  uz: "Parallel plan'ning yuqori tuguni: worker jarayonlari hosil qilgan qatorlarni leader'ga yig'adi. Gather Merge worker'lardan kelgan tartiblangan oqimlarni tartibni saqlab birlashtiradi."
+  course: postgres
+  lesson: 60
+- term: parallel worker
+  aliases: ["background worker"]
+  uz: "Parallel so'rovning bir qismini bajarish uchun leader so'raydigan qo'shimcha jarayon. Worker'lar max_worker_processes pool'idan olinadi va so'rov tugagach to'xtaydi."
+  course: postgres
+  lesson: 60
+- term: parallel safe
+  aliases: ["parallel unsafe", "parallel restricted"]
+  uz: "Funksiya va operatsiyalarning parallel bajarilishdagi xavfsizlik toifasi: safe worker'larda bajarilishi mumkin, restricted faqat leader'da, unsafe esa so'rovda parallel'ni butunlay o'chiradi. Foydalanuvchi funksiyalari default'da unsafe."
+  course: postgres
+  lesson: 60
+- term: Partial Aggregate
+  aliases: ["Finalize Aggregate"]
+  uz: "Parallel agregatsiyaning ikki bosqichi: har jarayon o'z qatorlari bo'yicha qisman natija hisoblaydi (Partial), keyin leader ularni birlashtirib yakuniy natijani beradi (Finalize)."
+  course: postgres
+  lesson: 60
+- term: Parallel Hash
+  aliases: ["Parallel Hash Join"]
+  uz: "Parallel join usuli: bir nechta jarayon bitta umumiy hash jadvalni birgalikda quradi, keyin probe tomonini parallel o'qiydi. Oddiy hash join'da har jarayon o'z nusxasini quradi."
+  course: postgres
+  lesson: 60
+- term: pull-up
+  aliases: ["subquery pull-up"]
+  uz: "Planner'ning oddiy subquery'ni tashqi so'rovga qo'shib yuborishi: subquery'dagi jadvallar va shartlar tashqi so'rovga o'tadi, join tartibi va shartlar birga optimallashtiriladi. Agregat, GROUP BY, LIMIT, DISTINCT bor subquery pull-up qilinmaydi."
+  course: postgres
+  lesson: 61
+- term: semi join
+  aliases: []
+  uz: "Tashqi qator ichki tomonda kamida bitta mos qator bo'lsa saqlanadigan join turi, ichki tomon nusxalari natijani ko'paytirmaydi. IN va EXISTS sublink'lari shunday join'ga aylanadi."
+  course: postgres
+  lesson: 61
+- term: anti join
+  aliases: ["anti-semijoin"]
+  uz: "Tashqi qator ichki tomonda mos qator bo'lmaganda saqlanadigan join turi. NOT EXISTS shunday join'ga aylanadi, NOT IN esa NULL semantikasi tufayli aylanmaydi."
+  course: postgres
+  lesson: 61
+- term: SubPlan
+  aliases: []
+  uz: "Join'ga aylantirib bo'lmagan subquery'ni tashqi so'rov qatorlari uchun alohida bajaradigan reja tuguni. Korrelyatsiyalangan skalyar subquery va NOT IN odatda SubPlan bo'ladi."
+  course: postgres
+  lesson: 61
+- term: optimization fence
+  aliases: []
+  uz: "Planner shartlarni va join tartibini o'tkazmaydigan to'siq: materialize qilingan CTE, OFFSET 0 yoki LIMIT li subquery. Natijada tashqi shartlar ichkariga tushmaydi va indeksdan foydalanilmasligi mumkin."
+  course: postgres
+  lesson: 61
+- term: CTE
+  aliases: ["common table expression"]
+  uz: "WITH bilan nomlangan so'rov. PostgreSQL 12 dan boshlab rekursiv bo'lmagan va yon ta'sirsiz CTE bir marta murojaat qilinsa tashqi so'rovga qo'shiladi, bir necha marta murojaat qilinsa materialize bo'ladi. MATERIALIZED va NOT MATERIALIZED bu qarorni bekor qiladi."
+  course: postgres
+  lesson: 61
+- term: prepared statement
+  aliases: []
+  uz: "Bir marta parse qilinib serverda saqlanadigan, keyin parametr qiymatlari bilan qayta-qayta bajariladigan so'rov (PREPARE va EXECUTE, drayver yoki PL/pgSQL orqali). Reja custom yoki generic bo'lishi mumkin."
+  course: postgres
+  lesson: 62
+- term: generic plan
+  aliases: []
+  uz: "Parametr qiymatlariga bog'liq bo'lmagan, bir marta tuzilib qayta ishlatiladigan reja (EXPLAIN da $1 belgilari). Rejalash vaqtini tejaydi, lekin skew'li ma'lumotda yomon bo'lishi mumkin."
+  course: postgres
+  lesson: 62
+- term: custom plan
+  aliases: []
+  uz: "Har bajarishda aniq parametr qiymatlari bilan qayta tuziladigan reja. Qiymatga moslashadi, lekin har safar rejalash vaqtini talab qiladi."
+  course: postgres
+  lesson: 62
+- term: plan cache
+  aliases: []
+  uz: "Backend'ning prepared statement va PL/pgSQL so'rovlari uchun reja saqlaydigan keshi. Keshlangan reja DDL yoki statistika yangilanishida bekor qilinadi va qayta tuziladi."
+  course: postgres
+  lesson: 62
+- term: plan_cache_mode
+  aliases: []
+  uz: "Prepared statement'ning custom yoki generic plan tanlashini boshqaruvchi sozlama: auto (default), force_custom_plan, force_generic_plan. Keshlangan reja bajarilayotganda hisobga olinadi."
+  course: postgres
+  lesson: 62
+- term: Volcano
+  aliases: ["Volcano model"]
+  uz: "Executor modeli (Graefe, 1994): har operator bir xil interfeys orqali keyingi qatorni qaytaradi, yuqori tugun bolalarini talab bo'yicha chaqiradi. PostgreSQL executor'i shu demand-pull konveyer shaklida ishlaydi."
+  course: postgres
+  lesson: 63
+- term: demand-pull
+  aliases: []
+  uz: "Qatorlar faqat yuqori tugun so'raganda hisoblanadigan bajarish usuli. LIMIT beshta qatorni olgach bolasini chaqirmaydi va quyi daraxt to'xtaydi."
+  course: postgres
+  lesson: 63
+- term: PlanState
+  aliases: []
+  uz: "Ijro boshida reja daraxtiga parallel qurilgan state daraxti: ijro davomida o'zgaradigan hamma ma'lumot shu yerda saqlanadi, reja daraxti (Plan) esa faqat o'qiladi."
+  course: postgres
+  lesson: 63
+- term: JIT
+  aliases: ["JIT compilation"]
+  uz: "Just-in-time kompilyatsiya: LLVM yordamida ifoda hisoblash va tuple deforming'ni runtime'da native kodga aylantirish. Qaror reja narxi bo'yicha plan paytida qabul qilinadi (jit_above_cost). PostgreSQL 19 da default'da o'chiq."
+  course: postgres
+  lesson: 63
+- term: tuple deforming
+  aliases: []
+  uz: "Diskdagi tuple'ni xotiradagi ustunlar massiviga aylantirish jarayoni. JIT jadval tuzilishiga maxsus funksiya yaratib uni tezlashtirishi mumkin."
+  course: postgres
+  lesson: 63
+- term: pg_stat_statements
+  aliases: []
+  uz: "Normallashtirilgan so'rovlar (queryid) bo'yicha chaqiruvlar soni, vaqt, bufer, vaqtinchalik fayl va WAL statistikasini yig'adigan kengaytma. shared_preload_libraries va restart talab qiladi."
+  course: postgres
+  lesson: 64
+- term: auto_explain
+  aliases: []
+  uz: "Belgilangan vaqtdan uzoq ishlagan so'rovning haqiqiy rejasini server log'iga yozadigan modul. Default'da hech narsa qilmaydi, log_min_duration ni qo'yish kerak."
+  course: postgres
+  lesson: 64
+- term: queryid
+  aliases: ["query ID"]
+  uz: "So'rov daraxtidan konstantalarsiz hisoblangan identifikator: konstantasi farqli so'rovlar bir xil queryid oladi. pg_stat_statements va EXPLAIN (VERBOSE) shu ID bilan so'rovlarni bog'laydi."
+  course: postgres
+  lesson: 64
+- term: compute_query_id
+  aliases: []
+  uz: "Query ID ni server o'zi hisoblashini boshqaruvchi sozlama: off, on, auto (default, pg_stat_statements kabi modullar yoqadi) va regress."
+  course: postgres
+  lesson: 64
+- term: log_min_duration_statement
+  aliases: []
+  uz: "Belgilangan millisekunddan uzoq ishlagan har so'rovning matni va vaqtini server log'iga yozadigan sozlama (-1 bo'lsa o'chiq)."
+  course: postgres
+  lesson: 64

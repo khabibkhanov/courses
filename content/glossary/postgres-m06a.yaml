@@ -1,0 +1,115 @@
+- term: EXPLAIN
+  aliases: ["EXPLAIN buyrug'i"]
+  uz: "Planner tanlagan rejani so'rovni bajarmasdan matn yoki JSON shaklida ko'rsatadigan buyruq. Har tugun uchun hisoblangan narx, qatorlar soni va kenglik beradi."
+  course: postgres
+  lesson: 50
+- term: startup cost
+  aliases: ["total cost", "boshlang'ich narx"]
+  uz: "EXPLAIN dagi cost=A..B juftligi: A birinchi qator chiqquncha sarflanadigan narx, B hamma qatorlar uchun umumiy narx. Ota tugun narxi bolalarnikini o'z ichiga oladi."
+  course: postgres
+  lesson: 50
+- term: EXPLAIN ANALYZE
+  aliases: []
+  uz: "Rejani haqiqatan bajarib, har tugun uchun haqiqiy vaqt, qatorlar soni va loops ni ko'rsatadigan EXPLAIN varianti. So'rovni bajargani uchun yozuvchi buyruqlar BEGIN va ROLLBACK ichida sinaladi."
+  course: postgres
+  lesson: 51
+- term: loops
+  aliases: []
+  uz: "EXPLAIN ANALYZE da tugun necha marta bajarilganini bildiradi. Haqiqiy vaqt va qatorlar soni bitta bajarilish uchun o'rtacha, shuning uchun umumiy ish ularni loops ga ko'paytirib topiladi."
+  course: postgres
+  lesson: 51
+- term: seq_page_cost
+  aliases: []
+  uz: "Ketma-ket o'qiladigan bitta disk sahifasining narxi (default 1.0). Boshqa narx parametrlari shu birlikka nisbatan o'lchanadi."
+  course: postgres
+  lesson: 52
+- term: random_page_cost
+  aliases: []
+  uz: "Tasodifiy o'qiladigan sahifaning narxi (default 4.0). Qiymat sahifalarning ko'pi keshda turishini hisobga oladi: uni pasaytirish indeksli yo'llarni arzonlashtiradi."
+  course: postgres
+  lesson: 52
+- term: cpu_tuple_cost
+  aliases: []
+  uz: "Bitta qatorni qayta ishlash uchun CPU narxi (default 0.01). Seq Scan narxida sahifalar narxiga qatorlar soni * cpu_tuple_cost qo'shiladi."
+  course: postgres
+  lesson: 52
+- term: pg_stats
+  aliases: []
+  uz: "Planner statistikasini (null_frac, n_distinct, MCV, histogram va boshqalar) o'qishning hamma uchun ochiq view'si. Asl katalog pg_statistic faqat superuser uchun."
+  course: postgres
+  lesson: 53
+- term: MCV
+  aliases: ["most common values"]
+  uz: "Ustunning eng ko'p uchraydigan qiymatlari va ularning chastotalari (most_common_vals va most_common_freqs). Tenglik shartlari bahosi aniq shu chastotadan olinadi."
+  course: postgres
+  lesson: 53
+- term: histogram_bounds
+  aliases: ["histogram"]
+  uz: "MCV'dan tashqari qiymatlarni teng sonli guruhlarga bo'luvchi chegaralar ro'yxati. Planner diapazon shartlari (<, >, BETWEEN) bahosini shu chegaralardan interpolyatsiya qilib oladi."
+  course: postgres
+  lesson: 53
+- term: n_distinct
+  aliases: []
+  uz: "Ustundagi noyob qiymatlar soni bahosi. Musbat bo'lsa shu son, manfiy bo'lsa qatorlar sonining ulushi (-1: hamma qiymat noyob)."
+  course: postgres
+  lesson: 53
+- term: default_statistics_target
+  aliases: ["statistics target"]
+  uz: "ANALYZE qancha statistika yig'ishini belgilovchi sozlama (default 100): MCV va histogram uzunligi hamda tanlama hajmi (300 * target). Ustun uchun ALTER TABLE ... SET STATISTICS bilan o'zgartiriladi."
+  course: postgres
+  lesson: 53
+- term: selectivity
+  aliases: []
+  uz: "Shartdan o'tadigan qatorlar ulushi, 0 dan 1 gacha. Skan tugunining rows qiymati jadval qatorlari soni va shartlar selectivity'sining ko'paytmasi."
+  course: postgres
+  lesson: 54
+- term: mustaqillik farazi
+  aliases: ["independence assumption"]
+  uz: "Planner turli ustunlardagi shartlarni bir-biriga bog'liq emas deb hisoblab, ularning selectivity'sini ko'paytirishi. Ustunlar bog'liq bo'lsa bu qatorlar sonini kam baholashga olib keladi."
+  course: postgres
+  lesson: 54
+- term: extended statistics
+  aliases: ["statistika obyekti", "CREATE STATISTICS"]
+  uz: "Bir nechta ustun yoki ifoda bo'yicha qo'shimcha statistika (dependencies, ndistinct, mcv va ifodalar), CREATE STATISTICS bilan so'raladi va ANALYZE to'ldiradi."
+  course: postgres
+  lesson: 55
+- term: functional dependency
+  aliases: ["funksional bog'lanish"]
+  uz: "Bir ustun qiymati boshqasini aniqlaydigan bog'lanish (zip aniqlaydi city ni). Extended statistics dependencies turi uning darajasini saqlab, AND tenglik bahosini to'g'rilaydi."
+  course: postgres
+  lesson: 55
+- term: Seq Scan
+  aliases: ["sequential scan"]
+  uz: "Jadvalning hamma sahifasini ketma-ket o'qib, har qatorni shartga tekshiradigan skan. Jadvalning katta qismi kerak bo'lganda eng arzon yo'l."
+  course: postgres
+  lesson: 56
+- term: Bitmap Heap Scan
+  aliases: ["Bitmap Index Scan", "bitmap scan"]
+  uz: "Ikki bosqichli skan: Bitmap Index Scan mos qatorlar joylashuvini bitmap'ga yig'adi, Bitmap Heap Scan sahifalarni fizik tartibda bir martadan o'qiydi. BitmapAnd va BitmapOr bilan indekslarni birlashtirish mumkin."
+  course: postgres
+  lesson: 56
+- term: Heap Fetches
+  aliases: []
+  uz: "Index Only Scan visibility map biti o'rnatilmagan sahifalar uchun heap'ga necha marta borishga majbur bo'lganini bildiradi. Nolga yaqin bo'lsa index-only to'liq ishlayapti."
+  course: postgres
+  lesson: 56
+- term: nested loop
+  aliases: ["Nested Loop"]
+  uz: "Tashqi tomondagi har qator uchun ichki tomon skan qilinadigan join. Tashqi tomon kichik va ichkida indeks bo'lsa eng arzon, har qanday join shartini qo'llaydi."
+  course: postgres
+  lesson: 57
+- term: hash join
+  aliases: ["Hash Join"]
+  uz: "Ichki tomondan xotirada hash jadval quriladi, tashqi tomon unga qarab tekshiriladi. Faqat tenglik sharti uchun; jadval work_mem * hash_mem_multiplier ga sig'masa Batches ortadi."
+  course: postgres
+  lesson: 57
+- term: merge join
+  aliases: ["Merge Join"]
+  uz: "Ikki tomon join kaliti bo'yicha tartiblangan holda birgalikda bir marta o'qiladigan join. Tartiblangan kirishni indeks bersa arzon, aks holda Sort narxi qo'shiladi."
+  course: postgres
+  lesson: 57
+- term: Memoize
+  aliases: []
+  uz: "Nested loop ichki tomonida takrorlanuvchi qidiruv natijalarini parametr bo'yicha keshlaydigan tugun. Tashqi tomonda bir xil kalitlar ko'p bo'lsa foydali."
+  course: postgres
+  lesson: 57
