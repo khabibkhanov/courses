@@ -1,0 +1,60 @@
+- term: DNS over TLS
+  aliases: [DoT]
+  uz: "DNS xabarlarini TLS ichida, TCP 853 portida almashish (RFC 7858). Xabar formati oddiy DNS bilan bir xil, har xabar oldidan 2 baytlik uzunlik maydoni turadi. Stub va rekursiv resolver orasidagi yo'lni shifrlaydi."
+  course: networking
+  lesson: 70
+- term: DNS over HTTPS
+  aliases: [DoH]
+  uz: "DNS xabarini HTTPS so'rovga joylash (RFC 8484): media type application/dns-message, GET'da xabar base64url ko'rinishida dns parametrida, POST'da tanada. Boshqa HTTPS trafik bilan aralashadi va HTTP keshidan foydalanishi mumkin."
+  course: networking
+  lesson: 70
+- term: ndots
+  aliases: [ndots:5]
+  uz: "resolv.conf dagi chegara: nomda kamida shuncha nuqta bo'lsa nom avval to'liq so'raladi, kam bo'lsa avval search nomlari sinab ko'riladi. glibc'da default 1, Kubernetes pod'larida 5."
+  course: networking
+  lesson: 71
+- term: search domain
+  aliases: [search domain'lar]
+  uz: "resolv.conf dagi search ro'yxati: qisqa nomga ketma-ket qo'shiladigan domenlar. Kubernetes'da namespace.svc.cluster.local, svc.cluster.local va cluster.local. Har nomzod alohida DNS so'rovi (A va AAAA) bo'ladi."
+  course: networking
+  lesson: 71
+- term: getaddrinfo
+  aliases: []
+  uz: "C kutubxonasidagi nomni manzilga aylantirish funksiyasi: /etc/hosts, nsswitch.conf va resolv.conf'ga bo'ysunadi. Node.js'da dns.lookup uni libuv threadpool'da sinxron chaqiradi."
+  course: networking
+  lesson: 71
+- term: threadpool
+  aliases: [libuv threadpool]
+  uz: "libuv ning bir nechta thread'dan iborat havzasi: fayl tizimi, dns.lookup, crypto va zlib kabi bloklovchi ishlar shu yerda bajariladi. Sekin DNS javobi bu navbatni band qilib, boshqa ishlarni ham kechiktiradi."
+  course: networking
+  lesson: 71
+- term: cache poisoning
+  aliases: [DNS cache poisoning, keshni zaharlash]
+  uz: "Rekursiv resolver soxta javobni haqiqiy deb qabul qilib keshlashi: yozuv TTL tugaguncha hamma mijozga beriladi. UDP'da javob faqat manzil, port, ID va savol bo'yicha tekshiriladi, shuning uchun bu atributlar taxmin qilib bo'lmaydigan bo'lishi kerak."
+  course: networking
+  lesson: 72
+- term: amplification
+  aliases: [reflection, reflector]
+  uz: "Kichik so'rov katta javob beradigan DNS serverni, so'rovdagi soxta manba manzil orqali, begona qurbonga trafik yuborishga ishlatish. Uch shart: soxta manba, hammaga javob beruvchi server, katta javob."
+  course: networking
+  lesson: 72
+- term: kuchaytirish koeffitsienti
+  aliases: [amplification factor]
+  uz: "Javob hajmining so'rov hajmiga nisbati. Darsdagi lokal serverda 1250 baytlik javob 56 baytlik so'rovga qaytdi: koeffitsient 22 atrofida."
+  course: networking
+  lesson: 72
+- term: ochiq rekursiv server
+  aliases: [open resolver]
+  uz: "Internetdagi istalgan manzilga rekursiv xizmat ko'rsatadigan DNS server. RFC 5358 bunday serverlarni reflector sifatida ishlatilishidan saqlanish uchun rekursiyani faqat mo'ljallangan mijozlarga ochishni tavsiya qiladi."
+  course: networking
+  lesson: 72
+- term: ingress filtering
+  aliases: [BCP 38]
+  uz: "Tarmoq chetida kirayotgan paketning manba manzili shu tarmoqqa tegishliligini tekshirish (RFC 2827). Soxta manbali paketlar chiqmaydi, shuning uchun reflection hujumi boshlanmaydi."
+  course: networking
+  lesson: 72
+- term: DNS Cookies
+  aliases: [DNS Cookie]
+  uz: "So'rovchi manzilini tasdiqlaydigan yengil mexanizm (RFC 7873). Majburiy bo'lsa, soxta manbali so'rovga faqat qisqa xato javobi qaytadi, kuchaytirish va soxta javob xavfi kamayadi."
+  course: networking
+  lesson: 72

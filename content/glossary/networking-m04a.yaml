@@ -1,0 +1,140 @@
+- term: static route
+  aliases: [static routing]
+  uz: "Administrator qo'lda yozgan marshrut qatori. U routing protokolisiz turadi va next hop tirik yoki yo'qligini tekshirmaydi: jadvaldan faqat qo'lda yoki interfeys yo'qolganda o'chadi."
+  course: networking
+  lesson: 28
+- term: floating static route
+  aliases: []
+  uz: "Zaxira yo'l sifatida katta metric bilan yozilgan static route: asosiy qator jadvaldan yo'qolsa ishga tushadi. Next hop'ning ishlamay qolishini o'zi sezmaydi."
+  course: networking
+  lesson: 28
+- term: routing loop
+  aliases: []
+  uz: "Paket bir necha router orasida aylanib yuradigan holat, odatda noto'g'ri yoki mos kelmaydigan marshrutlardan. Uni faqat TTL to'xtatadi: u nolga yetgach paket tashlanadi."
+  course: networking
+  lesson: 28
+- term: distance vector
+  aliases: [masofa vektori]
+  uz: "Router faqat qo'shnilarning yuborgan 'manzil -> narx' vektorlariga tayanib eng qisqa yo'lni hisoblaydigan marshrutlash algoritmi. RIP shunday ishlaydi."
+  course: networking
+  lesson: 29
+- term: Bellman-Ford
+  aliases: []
+  uz: "Eng qisqa yo'l tenglamasi d(x,y) = min(c(x,v) + d(v,y)) ga asoslangan algoritm. Distance vector protokollarida har router uni qo'shnilar vektorlari bilan qayta-qayta qo'llaydi."
+  course: networking
+  lesson: 29
+- term: RIP
+  aliases: [Routing Information Protocol]
+  uz: "Hop soniga asoslangan eng sodda distance vector protokoli: UDP 520 port, metric 16 'yetib bo'lmaydi', har 30 soniyada butun jadval yuboriladi. Faqat kichik tarmoqlar uchun mos."
+  course: networking
+  lesson: 29
+- term: count-to-infinity
+  aliases: [counting to infinity]
+  uz: "Distance vector'da link uzilganda router'lar bir-birining eskirgan e'loniga ishonib metric'ni bosqichma-bosqich 'infinity' (RIP'da 16) gacha oshiradigan va shu vaqt paketlar aylanib yuradigan hodisa."
+  course: networking
+  lesson: 29
+- term: split horizon
+  aliases: []
+  uz: "Marshrutni o'sha marshrutni o'rgatgan qo'shniga qaytarib e'lon qilmaslik qoidasi. Ikki router orasidagi sodda count-to-infinity aylanasini darhol buzadi."
+  course: networking
+  lesson: 29
+- term: poisoned reverse
+  aliases: [split horizon with poisoned reverse]
+  uz: "Split horizon varianti: marshrut o'rgangan qo'shniga qaytarib e'lon qilinadi, lekin metric 16 (yetib bo'lmaydi) bilan. Eskirgan ma'lumotni tezroq o'chiradi, xabarlar esa kattaroq bo'ladi."
+  course: networking
+  lesson: 29
+- term: triggered update
+  aliases: []
+  uz: "Metric o'zgarganda 30 soniyalik taymerni kutmasdan, darhol (RIP'da 1-5 soniya tasodifiy kechikish bilan) faqat o'zgargan qatorlarni yuborish. Yaqinlashuvni tezlashtiradi."
+  course: networking
+  lesson: 29
+- term: convergence
+  aliases: [yaqinlashuv]
+  uz: "Marshrutlash protokolida hamma router'ning jadvallari tarmoq o'zgarganidan keyin yangi barqaror, bir-biriga mos holatga kelishi. Yaqinlashguncha vaqtincha loop yoki yo'qolgan yo'l bo'lishi mumkin."
+  course: networking
+  lesson: 29
+- term: link state
+  aliases: []
+  uz: "Har router o'z link'lari holatini butun tarmoqqa tarqatadigan, hamma bir xil xarita yig'ib eng qisqa yo'llarni o'zi hisoblaydigan marshrutlash yondashuvi. OSPF shunday ishlaydi."
+  course: networking
+  lesson: 30
+- term: LSA
+  aliases: [link state advertisement]
+  uz: "Link State Advertisement: router o'z link'lari va ularning narxini tasvirlaydigan xabar. Sequence raqami bilan butun area'ga tarqatiladi."
+  course: networking
+  lesson: 30
+- term: LSDB
+  aliases: [link state database]
+  uz: "Router yig'gan hamma LSA'lar bazasi, ya'ni tarmoq grafi. Barqaror holatda area'dagi hamma router'da bir xil bo'ladi va SPF hisoblash shundan olinadi."
+  course: networking
+  lesson: 30
+- term: flooding
+  aliases: []
+  uz: "Link state'da yangi LSA'ni qabul qilgan router uni kelgan joyidan boshqa hamma qo'shnilariga qayta yuborishi. Sequence raqami eski yoki takroriy nusxalarni to'xtatadi."
+  course: networking
+  lesson: 30
+- term: Dijkstra algoritmi
+  aliases: [Dijkstra]
+  uz: "Manfiy bo'lmagan narxli grafda ildizdan hamma tugunga eng arzon yo'lni topadigan algoritm: har qadamda eng kichik tentative narxli tugun tugallanadi. OSPF'da SPF hisoblash shu."
+  course: networking
+  lesson: 30
+- term: OSPF
+  aliases: [Open Shortest Path First]
+  uz: "Link state protokoli (IP protokol 89): Hello bilan qo'shni topadi, LSA'larni flooding qiladi, Dijkstra bilan yo'l hisoblaydi. Tarmoq area'larga bo'linadi, area 0 backbone."
+  course: networking
+  lesson: 30
+- term: area
+  aliases: [area 0]
+  uz: "OSPF'da LSA'lar tarqaladigan hudud. LSDB va SPF hajmini cheklaydi; area 0 (backbone) markaz bo'lib, qolgan area'lar u bilan area border router orqali ulanadi."
+  course: networking
+  lesson: 30
+- term: Designated Router
+  aliases: [DR]
+  uz: "Broadcast segmentda saylanadigan OSPF router'i: qolgan router'lar faqat DR va zaxira BDR bilan adjacency qiladi, shuning uchun adjacency soni N(N-1)/2 dan kamayadi."
+  course: networking
+  lesson: 30
+- term: Autonomous System
+  aliases: [ASN]
+  uz: "Bitta texnik boshqaruv va yagona routing siyosati ostidagi tarmoqlar to'plami, o'z raqami (ASN) bilan. Ichkarida IGP, boshqa AS bilan BGP ishlatadi."
+  course: networking
+  lesson: 31
+- term: transit
+  aliases: []
+  uz: "Mijoz AS provayderga to'lab, provayder orqali butun Internet'ga yo'l oladigan ulanish. Provayder mijoz prefikslarini hammaga e'lon qiladi."
+  course: networking
+  lesson: 31
+- term: peering
+  aliases: [peer]
+  uz: "Ikki AS faqat o'z va o'z mijozlarining trafigini odatda bepul (settlement-free) almashadigan ulanish. Peer orqali Internet'ning qolgan qismiga chiqib bo'lmaydi."
+  course: networking
+  lesson: 31
+- term: IXP
+  aliases: [Internet Exchange Point]
+  uz: "Ko'p AS bitta umumiy Layer 2 tarmoqqa ulanib o'zaro peering qiladigan joy. Mahalliy trafik chet el transitiga chiqmay almashadi, kechikish va xarajat kamayadi."
+  course: networking
+  lesson: 31
+- term: Tier 1
+  aliases: []
+  uz: "Hech kimdan transit sotib olmay, boshqa Tier 1 AS'lar bilan peering orqali butun Internet'ga yo'l topadigan eng yuqori darajali provayder."
+  course: networking
+  lesson: 31
+- term: valley-free
+  aliases: []
+  uz: "AS yo'li shakli: avval mijozdan provayderga ko'tarilish, ko'pi bilan bitta peering qadami, keyin mijozlarga tushish. Pastga tushib yana ko'tarilish ('vodiy') qoida buzilishi, ya'ni route leak."
+  course: networking
+  lesson: 31
+- term: route leak
+  aliases: []
+  uz: "Marshrut e'lonining mo'ljallangan siyosatdan tashqariga tarqalishi, masalan mijoz peer'dan o'rgangan marshrutni boshqa provayderiga e'lon qilishi. Natijada trafik kutilmagan yo'ldan ketadi."
+  course: networking
+  lesson: 31
+- term: route server
+  aliases: []
+  uz: "IXP'da ishtirokchilar marshrutlarini bitta server bilan almashadigan va u ularni boshqalarga tarqatadigan BGP serveri. Trafikni o'zi uzatmaydi, juftlik sessiyalar sonini kamaytiradi."
+  course: networking
+  lesson: 31
+- term: customer cone
+  aliases: [mijozlar konusi]
+  uz: "AS'ning o'zi, mijozlari, ularning mijozlari va hokazo: peering orqali bepul yetkaziladigan prefikslar to'plami."
+  course: networking
+  lesson: 31

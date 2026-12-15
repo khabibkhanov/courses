@@ -1,0 +1,90 @@
+- term: congestion collapse
+  aliases: [congestion collapse'ga]
+  uz: "Tarmoq tiqilganda kechikkan paketlarning qayta yuborilishi nusxalar yaratib link'ni band qiladi, foydali throughput esa odatdagining kichik ulushiga tushib qoladi (RFC 896)."
+  course: networking
+  lesson: 49
+- term: congestion window
+  aliases: [cwnd, cwnd'ni, cwnd'ning]
+  uz: "Yuboruvchi o'zi yuritadigan chegara: tarmoqda bir vaqtda tasdiqlanmagan bo'lishi mumkin bo'lgan ma'lumot miqdori. Yo'ldagi ma'lumot min(cwnd, rwnd) dan oshmaydi, cwnd esa tiqilish signaliga qarab o'zgaradi."
+  course: networking
+  lesson: 49
+- term: AIMD
+  aliases: [additive increase, multiplicative decrease]
+  uz: "Additive Increase, Multiplicative Decrease: tiqilish yo'q paytda oynani doimiy qadam bilan oshirish, signal kelganda ko'paytuvchi bilan (masalan yarmiga) kamaytirish. Ikki oqimni samaradorlik va adolatga olib keladigan oddiy qoida."
+  course: networking
+  lesson: 49
+- term: goodput
+  aliases: []
+  uz: "Qabul qiluvchiga yetgan foydali (noyob) ma'lumot tezligi. Link'dagi jami trafikdan qayta yuborilgan nusxalar va header'lar chiqarib tashlanadi."
+  course: networking
+  lesson: 49
+- term: global synchronization
+  aliases: []
+  uz: "Drop-tail navbat to'lganda bir nechta oqimdan bir vaqtda paket tashlanib, ularning hammasi bir vaqtda sekinlashishi va bir vaqtda tezlashishi. Yig'indi yuklama to'lqinsimon bo'lib, link yetarlicha ishlatilmaydi."
+  course: networking
+  lesson: 49
+- term: ACK clocking
+  aliases: [ACK clock]
+  uz: "Yangi paket yuborish tezligini kelayotgan ACK'lar belgilashi: har ACK bitta paket tarmoqdan chiqqanini bildiradi, shuning uchun yangisini yuborish mumkin. Bu tarmoqdagi ma'lumot hajmini barqaror ushlaydi."
+  course: networking
+  lesson: 49
+- term: slow start
+  aliases: []
+  uz: "cwnd ssthresh'dan kichik paytda har ACK'da yangi tasdiqlangan bayt miqdorida (SMSS gacha) oshirish: oyna har RTT da deyarli ikki baravar o'sadi. Sig'imni tez topish uchun."
+  course: networking
+  lesson: 50
+- term: congestion avoidance
+  aliases: []
+  uz: "cwnd ssthresh'dan oshgandan keyingi bosqich: har ACK'da SMSS*SMSS/cwnd qo'shiladi, ya'ni oyna har RTT da bir segmentga yaqin o'sadi (chiziqli o'sish)."
+  course: networking
+  lesson: 50
+- term: ssthresh
+  aliases: [slow start threshold]
+  uz: "Slow start va congestion avoidance orasidagi chegara. Boshida juda katta, yo'qotishdan keyin max(FlightSize/2, 2*SMSS) ga o'rnatiladi (RFC 5681)."
+  course: networking
+  lesson: 50
+- term: fast recovery
+  aliases: []
+  uz: "Fast retransmit'dan keyingi bosqich: cwnd yarmiga tushadi (ssthresh + 3 SMSS), har duplicate ACK'da oshadi, yangi ma'lumotni tasdiqlovchi ACK kelganda cwnd = ssthresh bo'ladi va ulanish 1 segmentga tushmaydi."
+  course: networking
+  lesson: 50
+- term: NewReno
+  aliases: [Reno]
+  uz: "Reno'ning fast recovery'ga qo'shimchasi (RFC 6582): recover raqamiga yetmagan ACK'da (partial ACK) navbatdagi teshikni darhol qayta yuborib recovery'da qoladi, shuning uchun bir oynadagi bir nechta yo'qotishda RTO'ga tushmaydi."
+  course: networking
+  lesson: 50
+- term: partial ACK
+  aliases: []
+  uz: "Fast recovery paytida kelgan, lekin recover raqamigacha yetmaydigan yangi ACK. U keyingi segment ham yo'qolganini bildiradi."
+  course: networking
+  lesson: 50
+- term: CUBIC
+  aliases: []
+  uz: "Congestion control algoritmi (RFC 9438): cwnd oxirgi yo'qotishdan o'tgan vaqtning kubik funksiyasi bilan o'sadi, yo'qotishda 0.7 ga kamayadi. Katta BDP'da Reno'dan tez tiklanadi va o'sishi RTT'ga bog'liq emas."
+  course: networking
+  lesson: 51
+- term: BBR
+  aliases: [BBRv1, BBRv3]
+  uz: "Model asosidagi congestion control: bottleneck bandwidth va navbatsiz RTT'ni o'lchab, yo'ldagi ma'lumotni BDP atrofida ushlaydi. Yo'qotishni asosiy signal sifatida ishlatmaydi."
+  course: networking
+  lesson: 52
+- term: BtlBw
+  aliases: [bottleneck bandwidth]
+  uz: "BBR'ning yo'l sig'imi bahosi: yetkazish tezligi namunalarining oxirgi bir necha round'dagi maksimumi."
+  course: networking
+  lesson: 52
+- term: RTprop
+  aliases: [min_rtt]
+  uz: "Navbatsiz (propagation) RTT bahosi: BBR uni oxirgi 10 soniyadagi eng kichik RTT namunasi sifatida oladi."
+  course: networking
+  lesson: 52
+- term: pacing
+  aliases: [pacing_rate]
+  uz: "Paketlarni oynaga qarab burst bilan emas, belgilangan tezlik bilan tekis tarqatib yuborish. BBR'da pacing_rate = pacing_gain x BtlBw."
+  course: networking
+  lesson: 52
+- term: ProbeRTT
+  aliases: []
+  uz: "BBR holati: har 10 soniyada oynani qisqa muddatga kamaytirib navbatni bo'shatadi va navbatsiz RTT (RTprop) bahosini yangilaydi."
+  course: networking
+  lesson: 52

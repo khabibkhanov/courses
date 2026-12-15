@@ -1,0 +1,105 @@
+- term: sliding window
+  aliases: [sliding window'dan]
+  uz: "Yuboruvchi bir vaqtda ko'p tasdiqlanmagan bayt yo'lda ushlashi mumkin bo'lgan mexanizm: ruxsat etilgan diapazon SND.UNA dan SND.UNA + oyna gacha, yangi ACK kelganda ikkala chegara oldinga siljiydi."
+  course: networking
+  lesson: 43
+- term: flow control
+  aliases: []
+  uz: "Tez yuboruvchi sekin qabul qiluvchini bosib ketmasligi uchun TCP oynasi orqali yuborish tezligini cheklash. Qabul qiluvchi ACK'dagi win maydonida bufer bo'sh joyini e'lon qiladi."
+  course: networking
+  lesson: 43
+- term: cumulative ACK
+  aliases: [cumulative]
+  uz: "ACK raqami keyingi kutilayotgan baytni bildiradi: shu raqamdan oldingi hamma bayt qabul qilingan. Teshikdan keyingi baytlarni bunday ACK tasdiqlay olmaydi."
+  course: networking
+  lesson: 43
+- term: zero window
+  aliases: [win 0]
+  uz: "Qabul qiluvchi buferi to'lganida e'lon qilinadigan nol oyna: yuboruvchi ma'lumot yuborishni to'xtatadi, faqat probe segmentlar yuboradi."
+  course: networking
+  lesson: 43
+- term: zero window probe
+  aliases: [window probe, probe]
+  uz: "Oyna 0 bo'lganda yuboruvchi eksponensial oraliqlar bilan yuboradigan kichik segment. U yo'qolgan window update'dan keyin ikki tomon abadiy kutib qolishining oldini oladi."
+  course: networking
+  lesson: 43
+- term: silly window syndrome
+  aliases: [SWS]
+  uz: "Oyna va segmentlar mayda bo'laklarga bo'linib ketishi: har bir foydali bayt uchun 40 bayt header yuboriladi. Qabul qiluvchi oynani min(bufer/2, MSS) qadamlarida kengaytirib, bunga yo'l qo'ymaydi."
+  course: networking
+  lesson: 43
+- term: bandwidth-delay product
+  aliases: [BDP]
+  uz: "Link bandwidth'i va RTT ko'paytmasi: linkni to'liq to'ldirish uchun yo'lda bo'lishi kerak bo'lgan bayt miqdori, ya'ni kerakli oyna."
+  course: networking
+  lesson: 43
+- term: RTO
+  aliases: [retransmission timeout]
+  uz: "Segment tasdiqlanmasa qayta yuborilishidan oldingi kutish vaqti. RFC 6298 bo'yicha SRTT + max(G, 4 * RTTVAR) ga teng, Linux'da pastki chegarasi 200 ms."
+  course: networking
+  lesson: 44
+- term: SRTT
+  aliases: [silliqlangan RTT]
+  uz: "RTT o'lchovlarining eksponensial o'rtachasi: SRTT = 0.875 * SRTT + 0.125 * yangi o'lchov. RTO hisobidagi markaziy qiymat."
+  course: networking
+  lesson: 44
+- term: RTTVAR
+  aliases: []
+  uz: "RTT tebranishining o'lchovi: RTTVAR = 0.75 * RTTVAR + 0.25 * |SRTT - yangi o'lchov|. RTO ga 4 * RTTVAR zaxira sifatida qo'shiladi."
+  course: networking
+  lesson: 44
+- term: Karn algoritmi
+  aliases: [Karn qoidasi]
+  uz: "Qayta yuborilgan segmentning ACK'idan RTT o'lchanmaydi, chunki ACK qaysi yuborishga tegishli ekani noma'lum. Timestamps yoqilgan bo'lsa bu cheklov yo'qoladi."
+  course: networking
+  lesson: 44
+- term: exponential backoff
+  aliases: [backoff]
+  uz: "Taymer tugab segment qayta yuborilganda RTO ni ikki baravar oshirish. Tarmoq tiqilgan bo'lsa, tez-tez qayta yuborish ahvolni yomonlashtirmasligi uchun."
+  course: networking
+  lesson: 44
+- term: fast retransmit
+  aliases: []
+  uz: "Uchta duplicate ACK kelgach, RTO taymerini kutmay yo'qolgan segmentni darhol qayta yuborish (RFC 5681)."
+  course: networking
+  lesson: 44
+- term: duplicate ACK
+  aliases: [dup ACK, dup ACK'lar]
+  uz: "Avvalgi ACK bilan bir xil raqamli, ma'lumotsiz va oynasi o'zgarmagan ACK. Qabul qiluvchi tartibsiz segment olganda yuboradi va teshik borligini bildiradi."
+  course: networking
+  lesson: 44
+- term: tail loss probe
+  aliases: [TLP]
+  uz: "Linux mexanizmi: oqimning oxirgi segmenti yo'qolganda RTO'dan qisqa taymerdan keyin uni qayta yuborib, RTO kutishni oldini oladi."
+  course: networking
+  lesson: 44
+- term: MSS
+  aliases: [maximum segment size]
+  uz: "Bir TCP segmentidagi ma'lumotning (header'siz) eng katta o'lchami. SYN'dagi option bilan e'lon qilinadi; Ethernet'da odatda 1460 bayt."
+  course: networking
+  lesson: 45
+- term: MSS clamping
+  aliases: []
+  uz: "O'rta qurilma (router, firewall) SYN'dagi MSS option'ini kichikroq qiymatga o'zgartirishi, shunda tunnel yoki kichik MTU'li yo'lda katta segmentlar yo'qolmaydi."
+  course: networking
+  lesson: 45
+- term: window scale
+  aliases: [window scaling]
+  uz: "SYN'da kelishiladigan option: win maydoni 2^shift marta ko'paytiriladi (shift 14 gacha, oyna 1 GiB gacha). Bo'lmasa oyna 65535 bayt bilan cheklanadi."
+  course: networking
+  lesson: 45
+- term: SACK
+  aliases: [selective acknowledgment]
+  uz: "ACK'da cumulative ACK'dan tashqari qabul qilingan tartibsiz bloklarni (chap va o'ng chegara) bildirish option'i, shunda yuboruvchi faqat haqiqiy teshiklarni qayta yuboradi."
+  course: networking
+  lesson: 45
+- term: timestamps
+  aliases: [TSval, TSecr]
+  uz: "Har segmentda TSval va TSecr tashiydigan TCP option'i: har ACK'da RTT o'lchash va eski segmentlardan himoya (PAWS) uchun."
+  course: networking
+  lesson: 45
+- term: PAWS
+  aliases: []
+  uz: "Protection against wrapped sequences: timestamps bo'yicha TSval kichrayib ketgan segment eski deb tashlanadi, sequence raqami aylanib o'tganda adashish bo'lmasligi uchun."
+  course: networking
+  lesson: 45

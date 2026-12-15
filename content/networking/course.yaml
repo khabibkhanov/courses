@@ -43,14 +43,14 @@ modules:
       - { n: 11, slug: vlan, title: "VLAN (802.1Q) va trunk", sources: [ieee-8021q, kurose, man-ip-link] }
       - { n: 12, slug: stp, title: "Spanning Tree va L2 loop", sources: [ieee-8021q, perlman-stp, kurose] }
       - { n: 13, slug: wifi, title: "Wi-Fi (802.11): CSMA/CA, kanallar, nega Wi-Fi'da latency o'zgaruvchan", sources: [ieee-80211, kurose] }
-      - { n: 14, slug: mtu, title: "MTU, jumbo frame va qatlamlar overhead'i", sources: [rfc894, rfc791, rfc8200] }
+      - { n: 14, slug: mtu, title: "MTU, jumbo frame va qatlamlar overhead'i", sources: [rfc894, rfc791, rfc8200, rfc2516, rfc7348] }
       - { n: 15, slug: linux-interfeyslar, title: "Linux'da interfeyslar: ip link, veth, bridge", sources: [man-ip-link, man-veth, linux-bridge] }
   - n: 3
     title: "IP qatlami"
     goal: "Paket tarmoqlar orasida qanday yuradi: IPv4 header, manzillash, routing table, fragmentation, ICMP, NAT, DHCP va IPv6"
     lessons:
       - { n: 16, slug: ipv4-header, title: "IPv4 header maydonma-maydon va header checksum", sources: [rfc791, rfc1071, rfc3168] }
-      - { n: 17, slug: cidr, title: "Manzillash: CIDR, subnet mask, subnetting", sources: [rfc4632, rfc950, kurose] }
+      - { n: 17, slug: cidr, title: "Manzillash: CIDR, subnet mask, subnetting", sources: [rfc4632, rfc950, kurose, rfc3021] }
       - { n: 18, slug: maxsus-manzillar, title: "Maxsus manzillar: private, loopback, link-local, CGNAT", sources: [rfc1918, rfc6598, rfc3927, rfc6890] }
       - { n: 19, slug: routing-table, title: "Routing table va longest prefix match", sources: [rfc1812, rfc4632, man-ip-route] }
       - { n: 20, slug: fragmentation, title: "Fragmentation, DF bit va Path MTU Discovery (PMTUD black hole)", sources: [rfc791, rfc1191, rfc2923, rfc8899] }
@@ -68,7 +68,7 @@ modules:
       - { n: 28, slug: static-routing, title: "Static routing, default route va Linux ip route", sources: [man-ip-route, rfc1812, kurose] }
       - { n: 29, slug: distance-vector, title: "Distance vector: Bellman-Ford, RIP, count-to-infinity", sources: [rfc2453, rfc1058, kurose] }
       - { n: 30, slug: link-state, title: "Link state: Dijkstra va OSPF", sources: [rfc2328, dijkstra1959, kurose] }
-      - { n: 31, slug: internet-tuzilishi, title: "Internet tuzilishi: AS, IXP, peering va transit", sources: [rfc1930, rfc4271, kurose] }
+      - { n: 31, slug: internet-tuzilishi, title: "Internet tuzilishi: AS, IXP, peering va transit", sources: [rfc1930, rfc4271, kurose, rfc7908, rfc7947, rfc6996, rfc5398, rfc7454] }
       - { n: 32, slug: bgp, title: "BGP asoslari: sessiya, UPDATE, AS_PATH", sources: [rfc4271, rfc6793, kurose] }
       - { n: 33, slug: bgp-policy, title: "BGP yo'l tanlash, policy, prefix hijack va RPKI", sources: [rfc4271, rfc6811, rfc6480] }
       - { n: 34, slug: anycast-ecmp, title: "Anycast va ECMP", sources: [rfc4786, rfc2992, man-ip-route] }
@@ -112,34 +112,34 @@ modules:
       - { n: 60, slug: node-http-agent, title: "Node.js HTTP klient: keep-alive Agent, pool, ECONNRESET va socket hang up", sources: [node-http, node-errors, rfc9112] }
       - { n: 61, slug: socket-options, title: "Socket parametrlari: SO_REUSEADDR, SO_REUSEPORT, SO_LINGER", sources: [man-socket7, unp, rfc9293] }
       - { n: 62, slug: ephemeral-port, title: "Ephemeral port tugashi va TIME_WAIT", sources: [ip-sysctl, rfc6056, rfc1337] }
-      - { n: 63, slug: tarmoq-xatolari, title: "Tarmoq xatolarini o'qish: ECONNREFUSED, ETIMEDOUT, EPIPE, EHOSTUNREACH", sources: [man-errno, node-errors, man-tcp7] }
+      - { n: 63, slug: tarmoq-xatolari, title: "Tarmoq xatolarini o'qish: ECONNREFUSED, ETIMEDOUT, EPIPE, EHOSTUNREACH", sources: [man-errno, node-errors, man-tcp7, rfc9110, ip-sysctl] }
   - n: 8
     title: "DNS"
     goal: "Nom manzilga qanday aylanadi: zona va delegation, xabar formati, resolve jarayoni, record turlari, cache, DNSSEC, shifrlangan DNS va amaliy muammolar"
     lessons:
-      - { n: 64, slug: dns-tuzilishi, title: "DNS tuzilishi: zona, delegation, root va TLD", sources: [rfc1034, rfc9499, iana-root] }
+      - { n: 64, slug: dns-tuzilishi, title: "DNS tuzilishi: zona, delegation, root va TLD", sources: [rfc1034, rfc9499, rfc8109, rfc4786, iana-root] }
       - { n: 65, slug: dns-xabar, title: "DNS xabari bayt-bayt: header, question, RR, name compression", sources: [rfc1035, rfc6891, rfc3596] }
       - { n: 66, slug: resolve, title: "Resolve jarayoni: stub, recursive, iterative", sources: [rfc1034, rfc9499, dig-man] }
-      - { n: 67, slug: dns-yozuvlar, title: "Record turlari: A, AAAA, CNAME, MX, TXT, NS, SOA, SRV, CAA, HTTPS/SVCB", sources: [rfc1035, rfc2782, rfc8659, rfc9460] }
-      - { n: 68, slug: dns-cache, title: "Caching, TTL va negative caching", sources: [rfc1034, rfc2308, rfc8767] }
-      - { n: 69, slug: dnssec, title: "DNSSEC", sources: [rfc4033, rfc4034, rfc4035] }
-      - { n: 70, slug: dot-doh, title: "DoT, DoH va maxfiylik", sources: [rfc7858, rfc8484, rfc9156] }
+      - { n: 67, slug: dns-yozuvlar, title: "Record turlari: A, AAAA, CNAME, MX, TXT, NS, SOA, SRV, CAA, HTTPS/SVCB", sources: [rfc1035, rfc2782, rfc8659, rfc9460, rfc2181] }
+      - { n: 68, slug: dns-cache, title: "Caching, TTL va negative caching", sources: [rfc1034, rfc2308, rfc8767, rfc2181] }
+      - { n: 69, slug: dnssec, title: "DNSSEC", sources: [rfc4033, rfc4034, rfc4035, rfc5155, rfc6605, rfc4509] }
+      - { n: 70, slug: dot-doh, title: "DoT, DoH va maxfiylik", sources: [rfc7858, rfc8484, rfc9156, rfc8310, rfc7830] }
       - { n: 71, slug: dns-amaliyot, title: "DNS amaliyoti: Kubernetes ndots, search domain, Node.js dns.lookup va dns.resolve", sources: [node-dns, k8s-dns, man-resolvconf] }
-      - { n: 72, slug: dns-hujumlar, title: "DNS hujumlari: cache poisoning va amplification", sources: [rfc5452, rfc5358, rfc4033] }
+      - { n: 72, slug: dns-hujumlar, title: "DNS hujumlari: cache poisoning va amplification", sources: [rfc5452, rfc5358, rfc4033, rfc2827, rfc7873] }
   - n: 9
     title: "HTTP"
     goal: "HTTP semantikasi va uning uch transporti: HTTP/1.1 matn formati, HTTP/2 framing, QUIC va HTTP/3; caching, WebSocket va gRPC"
     lessons:
-      - { n: 73, slug: http-semantika, title: "HTTP semantikasi: metod, status, header (RFC 9110)", sources: [rfc9110, rfc9112] }
+      - { n: 73, slug: http-semantika, title: "HTTP semantikasi: metod, status, header (RFC 9110)", sources: [rfc9110, rfc9112, rfc5789, rfc6585] }
       - { n: 74, slug: http11-wire, title: "HTTP/1.1 wire format: parsing, Content-Length va chunked", sources: [rfc9112, rfc9110, portswigger-smuggling] }
       - { n: 75, slug: http-ulanishlar, title: "Ulanishlarni boshqarish: keep-alive, pipelining, ulanishlar soni", sources: [rfc9112, rfc9110, node-http] }
-      - { n: 76, slug: http-cache, title: "HTTP caching: Cache-Control, ETag va revalidation", sources: [rfc9111, rfc9110, rfc5861] }
+      - { n: 76, slug: http-cache, title: "HTTP caching: Cache-Control, ETag va revalidation", sources: [rfc9111, rfc9110, rfc5861, rfc8246] }
       - { n: 77, slug: http2-framing, title: "HTTP/2: framing, stream va multiplexing", sources: [rfc9113, rfc9110] }
       - { n: 78, slug: http2-hpack-flow, title: "HTTP/2: HPACK va flow control", sources: [rfc7541, rfc9113] }
       - { n: 79, slug: http2-muammolar, title: "HTTP/2 muammolari: TCP HoL va rapid reset", sources: [rfc9113, cloudflare-rapid-reset, rfc9000] }
       - { n: 80, slug: quic, title: "QUIC: connection ID, handshake, loss recovery, migration", sources: [rfc9000, rfc9001, rfc9002] }
       - { n: 81, slug: http3, title: "HTTP/3, QPACK va kashf qilish (Alt-Svc, HTTPS RR)", sources: [rfc9114, rfc9204, rfc7838, rfc9460] }
-      - { n: 82, slug: websocket-sse, title: "WebSocket va SSE: upgrade va framing", sources: [rfc6455, whatwg-sse, rfc8441] }
+      - { n: 82, slug: websocket-sse, title: "WebSocket va SSE: upgrade va framing", sources: [rfc6455, whatwg-sse, rfc8441, rfc9220] }
       - { n: 83, slug: grpc, title: "gRPC: HTTP/2 ustida, deadline va status", sources: [grpc-http2, grpc-status, rfc9113] }
   - n: 10
     title: "TLS"
@@ -149,7 +149,7 @@ modules:
       - { n: 85, slug: tls-record, title: "TLS record layer", sources: [rfc8446, rfc5116] }
       - { n: 86, slug: tls13-handshake, title: "TLS 1.3 handshake bayt-bayt", sources: [rfc8446, tls13-illustrated, rfc8701] }
       - { n: 87, slug: x509, title: "X.509 sertifikatlar, zanjir va validatsiya", sources: [rfc5280, rfc9525, cabf-br] }
-      - { n: 88, slug: sni-alpn-ech, title: "SNI, ALPN va ECH", sources: [rfc6066, rfc7301, ech-draft] }
+      - { n: 88, slug: sni-alpn-ech, title: "SNI, ALPN va ECH", sources: [rfc6066, rfc7301, rfc9849] }
       - { n: 89, slug: resumption-0rtt, title: "Session resumption, PSK va 0-RTT replay", sources: [rfc8446, rfc8470] }
       - { n: 90, slug: mtls-acme, title: "mTLS va sertifikat avtomatlashtirish (ACME)", sources: [rfc8555, rfc8446, rfc5280] }
       - { n: 91, slug: openssl-debug, title: "TLS xatolarini tahlil qilish: openssl s_client", sources: [openssl-sclient, rfc8446, rfc5280] }
@@ -159,10 +159,10 @@ modules:
     lessons:
       - { n: 92, slug: load-balancing, title: "Load balancing: L4 va L7, NAT, DSR, consistent hashing", sources: [maglev, karger97, haproxy-conf] }
       - { n: 93, slug: reverse-proxy, title: "Reverse proxy: timeout'lar, retry, X-Forwarded-For va PROXY protocol", sources: [proxy-protocol, rfc7239, nginx-proxy] }
-      - { n: 94, slug: cdn, title: "CDN: edge, cache, anycast", sources: [rfc9111, rfc4786, rfc9213] }
+      - { n: 94, slug: cdn, title: "CDN: edge, cache, anycast", sources: [rfc9111, rfc4786, rfc9213, rfc5861] }
       - { n: 95, slug: netfilter, title: "Linux paket yo'li: netfilter, nftables va conntrack", sources: [nftables-wiki, man-nft, ip-sysctl] }
       - { n: 96, slug: container-tarmoq, title: "Container tarmog'i: network namespace, veth, bridge va Docker", sources: [man-netns7, man-veth, docker-net] }
       - { n: 97, slug: kubernetes-tarmoq, title: "Kubernetes tarmog'i: CNI, Service, kube-proxy va eBPF", sources: [k8s-network-model, k8s-service, cni-spec] }
-      - { n: 98, slug: vpn-overlay, title: "VPN va overlay: WireGuard, IPsec, VXLAN", sources: [wireguard-paper, rfc4301, rfc7348] }
+      - { n: 98, slug: vpn-overlay, title: "VPN va overlay: WireGuard, IPsec, VXLAN", sources: [wireguard-paper, rfc4301, rfc7348, rfc4303] }
       - { n: 99, slug: debugging, title: "Tarmoq debugging metodologiyasi: qatlam bo'yicha qidirish va tcpdump filtrlari", sources: [pcap-filter, tcpdump-man, man-ss] }
       - { n: 100, slug: capstone, title: "Capstone: GPS trekerlar uchun TCP server va sekin so'rovni paketdan tahlil qilish", sources: [node-net, rfc9293, tcpdump-man] }

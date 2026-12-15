@@ -1,0 +1,65 @@
+- term: three-way handshake
+  aliases: [3-way handshake, handshake]
+  uz: "TCP ulanishini ochish tartibi: SYN, SYN-ACK, ACK. Ikki tomon boshlang'ich sequence number'larini (ISN) kelishadi va ulanish ESTABLISHED holatiga o'tadi."
+  course: networking
+  lesson: 40
+- term: ISN
+  aliases: [initial sequence number]
+  uz: "Initial Sequence Number: TCP ulanishida SYN bilan yuboriladigan boshlang'ich sequence number. RFC 6528 bo'yicha u soat va ulanish to'rtligi hamda maxfiy kalitdan hisoblanadi, shunda tashqaridan taxmin qilib bo'lmaydi."
+  course: networking
+  lesson: 40
+- term: SYN flood
+  aliases: []
+  uz: "Server'ga ko'plab SYN yuborib, ACK bilan yakunlamaslik orqali half-open ulanishlar navbatini to'ldirish hujumi. Navbat to'lgach, haqiqiy mijozlar ulana olmaydi."
+  course: networking
+  lesson: 40
+- term: SYN cookies
+  aliases: [SYN cookie]
+  uz: "SYN flood'dan himoya: server SYN-ACK'ning sequence number'iga holatni kodlaydi va ulanish haqida xotirada hech narsa saqlamaydi. Faqat to'g'ri ACK kelganda ulanish tiklanadi."
+  course: networking
+  lesson: 40
+- term: half-open connection
+  aliases: [half-open]
+  uz: "Server SYN-ACK yuborib, mijozning ACK'ini kutayotgan ulanish (SYN_RECV). Bunday yozuvlar backlog navbatida turadi va SYN flood'ning nishoni bo'ladi."
+  course: networking
+  lesson: 40
+- term: half-close
+  aliases: [half-closed, shutdown(SHUT_WR)]
+  uz: "Bir tomon FIN yuborib o'z yo'nalishini yopadi, lekin qarama-qarshi yo'nalishda ma'lumot olishda davom etadi. FIN yuborgan tomon FIN-WAIT-2, qabul qilgan tomon CLOSE-WAIT holatida bo'ladi."
+  course: networking
+  lesson: 41
+- term: TIME-WAIT
+  aliases: [TIME_WAIT]
+  uz: "Ulanishni birinchi yopgan tomon oxirgi ACK'dan keyin 2*MSL davomida turadigan holat. Kechikkan paketlar yangi ulanishga aralashmasligini va oxirgi ACK yo'qolsa qayta yuborilishini ta'minlaydi."
+  course: networking
+  lesson: 41
+- term: MSL
+  aliases: [Maximum Segment Lifetime]
+  uz: "Maximum Segment Lifetime: segment tarmoqda yashashi mumkin bo'lgan eng uzun vaqt. RFC 9293 uni 2 daqiqa deb oladi, TIME-WAIT esa 2*MSL davom etadi."
+  course: networking
+  lesson: 41
+- term: TIME-WAIT assassination
+  aliases: []
+  uz: "TIME-WAIT holatidagi ulanish eski paketga javoban kelgan RST bilan muddatidan oldin yopilishi (RFC 1337). Natijada kechikkan segmentlar yangi ulanishga aralashishi mumkin."
+  course: networking
+  lesson: 41
+- term: RST
+  aliases: [reset]
+  uz: "TCP bayrog'i: ulanishni darhol uzadi, yopish tartibi va qayta uzatish kutilmaydi. Yopiq portga SYN kelganda yoki ulanish bo'lmagan segment kelganda yuboriladi."
+  course: networking
+  lesson: 41
+- term: TCP state machine
+  aliases: [TCP holatlari]
+  uz: "TCP ulanishi o'tadigan holatlar va ular orasidagi o'tishlar (RFC 9293, 11 holat): LISTEN, SYN-SENT, ESTABLISHED, FIN-WAIT-1, CLOSE-WAIT, TIME-WAIT va boshqalar. O'tishni ilova chaqiruvi, kelgan segment yoki taymer qo'zg'atadi."
+  course: networking
+  lesson: 42
+- term: CLOSE-WAIT
+  aliases: [CLOSE_WAIT]
+  uz: "Peer'dan FIN kelib, ilova hali close() chaqirmagan holat. Ko'p CLOSE-WAIT ulanishlar odatda ilovada ulanishni yopishni unutgan xato borligini ko'rsatadi."
+  course: networking
+  lesson: 42
+- term: FIN-WAIT-2
+  aliases: [FIN_WAIT_2]
+  uz: "FIN yuborilib, uning ACK'i olingan, lekin peer'ning FIN'i hali kelmagan holat. Peer ilovasi yopmaguncha ulanish shu holatda turadi."
+  course: networking
+  lesson: 42

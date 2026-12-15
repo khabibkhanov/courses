@@ -248,6 +248,12 @@ rfc4632:
   year: 2006
   kind: spec
   url: https://www.rfc-editor.org/rfc/rfc4632
+rfc8109:
+  title: "RFC 8109: Initializing a DNS Resolver with Priming Queries"
+  author: P. Koch, M. Larson, P. Hoffman
+  year: 2017
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8109
 rfc4786:
   title: "RFC 4786: Operation of Anycast Services"
   author: J. Abley, K. Lindqvist
@@ -680,12 +686,12 @@ rfc9525:
   year: 2023
   kind: spec
   url: https://www.rfc-editor.org/rfc/rfc9525
-ech-draft:
-  title: TLS Encrypted Client Hello (draft-ietf-tls-esni)
+rfc9849:
+  title: "RFC 9849: TLS Encrypted Client Hello"
   author: E. Rescorla, K. Oku, N. Sullivan, C. A. Wood
-  year: 2025
+  year: 2026
   kind: spec
-  url: https://datatracker.ietf.org/doc/draft-ietf-tls-esni/
+  url: https://www.rfc-editor.org/rfc/rfc9849
 bbr-draft:
   title: BBR Congestion Control (draft-ietf-ccwg-bbr)
   author: N. Cardwell, I. Swett, J. Beshay
@@ -1118,3 +1124,123 @@ iana-root:
   year: 2025
   kind: web
   url: https://www.iana.org/domains/root/db
+rfc8310:
+  title: "RFC 8310: Usage Profiles for DNS over TLS and DNS over DTLS"
+  author: S. Dickinson, D. Gillmor, T. Reddy
+  year: 2018
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8310
+rfc7830:
+  title: "RFC 7830: The EDNS(0) Padding Option"
+  author: A. Mayrhofer
+  year: 2016
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7830
+rfc2827:
+  title: "RFC 2827: Network Ingress Filtering: Defeating Denial of Service Attacks which employ IP Source Address Spoofing"
+  author: P. Ferguson, D. Senie
+  year: 2000
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc2827
+rfc7873:
+  title: "RFC 7873: Domain Name System (DNS) Cookies"
+  author: D. Eastlake 3rd, M. Andrews
+  year: 2016
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7873
+rfc2181:
+  title: "RFC 2181: Clarifications to the DNS Specification"
+  author: R. Elz, R. Bush
+  year: 1997
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc2181
+rfc5155:
+  title: "RFC 5155: DNS Security (DNSSEC) Hashed Authenticated Denial of Existence"
+  author: B. Laurie, G. Sisson, R. Arends, D. Blacka
+  year: 2008
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5155
+rfc6605:
+  title: "RFC 6605: Elliptic Curve Digital Signature Algorithm (DSA) for DNSSEC"
+  author: P. Hoffman, W.C.A. Wijngaards
+  year: 2012
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6605
+rfc4509:
+  title: "RFC 4509: Use of SHA-256 in DNSSEC Delegation Signer (DS) Resource Records (RRs)"
+  author: W. Hardaker
+  year: 2006
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4509
+rfc8246:
+  title: "RFC 8246: HTTP Immutable Responses"
+  author: P. McManus
+  year: 2017
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8246
+rfc5789:
+  title: "RFC 5789: PATCH Method for HTTP"
+  author: L. Dusseault, J. Snell
+  year: 2010
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5789
+rfc6585:
+  title: "RFC 6585: Additional HTTP Status Codes"
+  author: M. Nottingham, R. Fielding
+  year: 2012
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6585
+rfc3021:
+  title: "RFC 3021: Using 31-Bit Prefixes on IPv4 Point-to-Point Links"
+  author: A. Retana, R. White, V. Fuller, D. McPherson
+  year: 2000
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc3021
+rfc7908:
+  title: "RFC 7908: Problem Definition and Classification of BGP Route Leaks"
+  author: K. Sriram, D. Montgomery, D. McPherson, E. Osterweil, B. Dickson
+  year: 2016
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7908
+rfc7947:
+  title: "RFC 7947: Internet Exchange BGP Route Server"
+  author: E. Jasinska, N. Hilliard, R. Raszuk, N. Bakker
+  year: 2016
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7947
+rfc6996:
+  title: "RFC 6996: Autonomous System (AS) Reservation for Private Use"
+  author: J. Mitchell
+  year: 2013
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6996
+rfc5398:
+  title: "RFC 5398: Autonomous System (AS) Number Reservation for Documentation Use"
+  author: G. Huston
+  year: 2008
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5398
+rfc7454:
+  title: "RFC 7454: BGP Operations and Security"
+  author: J. Durand, I. Pepelnjak, G. Doering
+  year: 2015
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7454
+rfc2516:
+  title: "RFC 2516: A Method for Transmitting PPP Over Ethernet (PPPoE)"
+  author: L. Mamakos, K. Lidl, J. Evarts, D. Carrel, D. Simone, R. Wheeler
+  year: 1999
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc2516
+rfc4303:
+  title: "RFC 4303: IP Encapsulating Security Payload (ESP)"
+  author: S. Kent
+  year: 2005
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4303
+rfc9220:
+  title: "RFC 9220: Bootstrapping WebSockets with HTTP/3"
+  author: R. Hamilton
+  year: 2022
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9220

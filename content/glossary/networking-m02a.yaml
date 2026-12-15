@@ -1,0 +1,150 @@
+- term: Ethernet frame
+  aliases: []
+  uz: "Bitta link'da yuboriladigan ma'lumot birligi: destination va source MAC, EtherType, payload (46-1500 bayt) va oxirida FCS. Router har hop'da frame'ni tashlab, yangisini quradi."
+  course: networking
+  lesson: 8
+- term: MAC manzil
+  aliases: [MAC address, MAC manzillar]
+  uz: "Tarmoq interfeysining 48 bitli (6 bayt) link qatlami manzili, masalan 6e:d2:fd:e7:9e:28. U faqat bitta link segmentida ma'noga ega va uni dasturiy o'zgartirish mumkin."
+  course: networking
+  lesson: 8
+- term: OUI
+  aliases: []
+  uz: "MAC manzilning birinchi 3 bayti: ishlab chiqaruvchini bildiradi. Birinchi baytning ikkita bitidan I/G (unicast yoki group) va U/L (universal yoki lokal) ma'nolari olinadi."
+  course: networking
+  lesson: 8
+- term: unicast
+  aliases: []
+  uz: "Bitta qabul qiluvchiga mo'ljallangan frame yoki paket. MAC manzilda birinchi baytning I/G biti 0 bo'ladi."
+  course: networking
+  lesson: 8
+- term: multicast
+  aliases: []
+  uz: "Guruhga mo'ljallangan frame: MAC manzilning I/G biti 1, lekin hamma bitlar 1 emas. Faqat guruhga obuna bo'lgan qurilmalar uni qabul qiladi."
+  course: networking
+  lesson: 8
+- term: FCS
+  aliases: [frame check sequence, CRC-32, CRC32]
+  uz: "Ethernet frame oxiridagi 4 baytlik nazorat yig'indisi (CRC-32). Qabul qiluvchi karta uni qayta hisoblaydi va mos kelmagan frame'ni kernel'ga bermasdan tashlaydi."
+  course: networking
+  lesson: 8
+- term: padding
+  aliases: []
+  uz: "Payload 46 baytdan qisqa bo'lganda frame'ni minimal o'lchamgacha to'ldiradigan nol baytlar. Padding IP paketning qismi emas va IP total length'ga kirmaydi."
+  course: networking
+  lesson: 8
+- term: preamble
+  aliases: []
+  uz: "Frame oldidan liniyaga chiqadigan 7 baytlik sinxronlash ketma-ketligi (undan keyin 1 baytlik SFD). Uni tcpdump ko'rsatmaydi, lekin bandwidth hisobiga kiradi."
+  course: networking
+  lesson: 8
+- term: interpacket gap
+  aliases: []
+  uz: "Ketma-ket frame'lar orasida liniyada saqlanadigan kamida 12 baytlik jim interval. Minimal frame uchun preamble va gap bilan birga liniyada 84 bayt band bo'ladi."
+  course: networking
+  lesson: 8
+- term: MAC table
+  aliases: [FDB, forwarding database, CAM table]
+  uz: "Switch'ning MAC manzil, port va oxirgi ko'rilgan vaqtni saqlaydigan jadvali. Switch uni kelgan frame'larning source MAC'idan o'zi quradi (VLAN ishlatilsa, kalit VLAN bilan birga)."
+  course: networking
+  lesson: 9
+- term: MAC learning
+  aliases: [learning]
+  uz: "Switch har frame'ning source MAC'ini kelgan porti bilan MAC table'ga yozishi. Shu tufayli switch'ni oldindan sozlash kerak emas."
+  course: networking
+  lesson: 9
+- term: unknown unicast
+  aliases: [noma'lum unicast]
+  uz: "Destination MAC switch jadvalida yo'q unicast frame. Switch uni ingress'dan boshqa hamma portga flood qiladi."
+  course: networking
+  lesson: 9
+- term: aging time
+  aliases: [aging, ageing_time]
+  uz: "MAC table yozuvi hech frame kelmasa o'chiriladigan muddat (Linux bridge'da default 300 s). Faqat source sifatida ko'rilgan frame'lar yozuvni yangilaydi."
+  course: networking
+  lesson: 9
+- term: broadcast domain
+  aliases: [broadcast domain'lar]
+  uz: "Broadcast frame yetib boradigan qurilmalar to'plami. Switch'lar uni kengaytiradi, router yoki VLAN chegaralaydi."
+  course: networking
+  lesson: 9
+- term: collision domain
+  aliases: []
+  uz: "Bir vaqtda faqat bitta qurilma yuborishi mumkin bo'lgan segment (hub'da hamma portlar). To'liq duplex switch'li tarmoqda har port alohida va to'qnashuv yo'q."
+  course: networking
+  lesson: 9
+- term: hub
+  aliases: []
+  uz: "Bir portdan kelgan signalni hamma boshqa portga takrorlaydigan eski qurilma. Hamma hamma narsani ko'radi, switch esa frame'ni faqat kerakli portga uzatadi."
+  course: networking
+  lesson: 9
+- term: MAC flooding
+  aliases: [MAC table overflow]
+  uz: "Hujumchi soxta source MAC'lar bilan switch jadvalini to'ldiradi, shundan keyin boshqa hostlarning unicast trafigi hamma portga flood qilinadi. Himoya: port xavfsizligi (har portda MAC soni chegarasi)."
+  course: networking
+  lesson: 9
+- term: MAC flapping
+  aliases: [flapping]
+  uz: "Bitta MAC'ning switch jadvalida portlar orasida tez almashib turishi. Sababi odatda L2 loop yoki ikki qurilmada bir xil MAC."
+  course: networking
+  lesson: 9
+- term: cut-through
+  aliases: []
+  uz: "Switch destination MAC kelishi bilanoq frame'ni uzata boshlaydigan usul. Kechikish kamayadi, lekin FCS oxirida kelgani uchun buzilgan frame ham tarqalishi mumkin."
+  course: networking
+  lesson: 9
+- term: ARP
+  aliases: [Address Resolution Protocol]
+  uz: "IPv4 manzildan MAC manzilni topadigan protokol (RFC 826): broadcast so'rov (who-has) va unicast javob (is-at). ARP paketi faqat bitta link ichida yuradi."
+  course: networking
+  lesson: 10
+- term: ARP cache
+  aliases: [neighbour jadvali, neighbour table, ARP keshi]
+  uz: "Host IP-MAC juftliklarini holat bilan saqlaydigan jadval (Linux'da ip neigh). Yozuv REACHABLE'dan STALE'ga o'tadi, javob bo'lmasa FAILED bo'ladi."
+  course: networking
+  lesson: 10
+- term: gratuitous ARP
+  aliases: [ARP Announcement]
+  uz: "Sender va target IP bir xil bo'lgan ARP so'rovi: hamma hostlar keshidagi yozuvni yangilaydi, hech kim javob bermaydi. Failover va migratsiyadan keyin yangi MAC'ni e'lon qiladi."
+  course: networking
+  lesson: 10
+- term: ARP Probe
+  aliases: []
+  uz: "Sender IP 0.0.0.0 bo'lgan ARP so'rovi (RFC 5227): manzil band emasligini tekshiradi va boshqa hostlarning keshlarini ifloslantirmaydi."
+  course: networking
+  lesson: 10
+- term: ARP spoofing
+  aliases: [ARP poisoning]
+  uz: "Hujumchi soxta ARP javoblari bilan boshqa hostlarning keshiga o'z MAC'ini yozdiradi va trafikni o'zi orqali o'tkazadi (man-in-the-middle). ARP'da autentifikatsiya yo'q, shuning uchun mumkin."
+  course: networking
+  lesson: 10
+- term: VLAN
+  aliases: [virtual LAN, VLAN'lar]
+  uz: "Bitta fizik switch'ni bir nechta mustaqil broadcast domain'ga bo'lish. Frame qaysi VLAN'ga tegishli ekani 802.1Q tag'i yoki port sozlamasi bilan aniqlanadi."
+  course: networking
+  lesson: 11
+- term: 802.1Q
+  aliases: [802.1Q tag, VLAN tag]
+  uz: "Frame'ga qo'shiladigan 4 baytlik tag: TPID 0x8100, 3 bit PCP, 1 bit DEI va 12 bit VLAN ID. Tag tufayli frame 1522 baytgacha o'sadi."
+  course: networking
+  lesson: 11
+- term: access port
+  aliases: [access portlar]
+  uz: "Bitta VLAN'ga tegishli, hostlar uchun port: host tagsiz frame yuboradi, switch tag'ni kirishda biriktiradi va chiqishda olib tashlaydi."
+  course: networking
+  lesson: 11
+- term: trunk
+  aliases: [trunk port, trunk portlar]
+  uz: "Bir nechta VLAN'ni bitta link orqali tegli frame'lar bilan tashiydigan port, odatda switch'lar orasida. Ruxsat etilgan VLAN'lar ro'yxati (allowed) cheklanadi."
+  course: networking
+  lesson: 11
+- term: native VLAN
+  aliases: []
+  uz: "Trunk'da tagsiz yuboriladigan va tagsiz kelgan frame biriktiriladigan VLAN. Ikkala tomonda bir xil bo'lishi kerak va double tagging hujumida ishlatiladi."
+  course: networking
+  lesson: 11
+- term: VLAN hopping
+  aliases: [double tagging]
+  uz: "Hujumchi native VLAN qoidasidan foydalanib frame'ni boshqa VLAN'ga yuborishi: tashqi tag native VLAN, ichki tag nishon VLAN. Native VLAN'ni foydalanuvchi portlaridan ajratish bilan oldi olinadi."
+  course: networking
+  lesson: 11

@@ -1,0 +1,105 @@
+- term: idempotent
+  aliases: [idempotentlik]
+  uz: "Bir xil so'rovni N marta yuborish serverga bir marta yuborish bilan bir xil ta'sir qiladigan metod (GET, PUT, DELETE kabi). Shuning uchun javob kelmay uzilgan idempotent so'rovni avtomatik qayta yuborish mumkin."
+  course: networking
+  lesson: 73
+- term: redirect
+  aliases: [yo'naltirish]
+  uz: "3xx status kodli javob: klient Location header'idagi boshqa manzilga o'tadi. 301 va 302 da klient POST'ni GET'ga o'zgartirishi mumkin, 307 va 308 metod va body'ni saqlaydi."
+  course: networking
+  lesson: 73
+- term: Retry-After
+  aliases: []
+  uz: "Server qachon qayta urinish mumkinligini aytadigan header: soniyalar soni yoki HTTP sana. 503 va 429 javoblari bilan birga kelganda klient shu muddatni kutishi kerak."
+  course: networking
+  lesson: 73
+- term: Idempotency-Key
+  aliases: []
+  uz: "POST kabi idempotent bo'lmagan so'rovni xavfsiz qayta yuborish uchun mijoz yaratadigan noyob kalit. Server kalit bo'yicha takroriy so'rovga birinchi natijani qaytaradi. RFC 9110 ning qismi emas, keng tarqalgan amaliyot."
+  course: networking
+  lesson: 73
+- term: Content-Length
+  aliases: []
+  uz: "HTTP/1.1 xabar body'sining uzunligini baytlarda bildiruvchi header. Qabul qiluvchi shuncha bayt o'qiydi; qiymat noto'g'ri yoki ziddiyatli bo'lsa xabar rad etiladi."
+  course: networking
+  lesson: 74
+- term: Transfer-Encoding
+  aliases: []
+  uz: "Body'ning tarmoqda qanday kodlanganini bildiruvchi header; chunked qiymati body'ni o'z uzunligi bilan kelgan bo'laklarga ajratadi. Content-Length bilan birga kelsa, Transfer-Encoding ustun, lekin bunday xabar shubhali hisoblanadi."
+  course: networking
+  lesson: 74
+- term: chunked
+  aliases: [chunked kodlash]
+  uz: "HTTP/1.1 da body'ni oldindan uzunligini bilmasdan yuborish usuli: har bo'lak hex uzunlik, ma'lumot va CRLF bilan keladi, nol uzunlikli bo'lak tugashni bildiradi."
+  course: networking
+  lesson: 74
+- term: chunk extension
+  aliases: [chunk extension'lar]
+  uz: "Chunk-size'dan keyin ';' bilan yoziladigan per-chunk metadata. Qabul qiluvchi tanilmagan extension'larni e'tiborsiz qoldirishi shart."
+  course: networking
+  lesson: 74
+- term: trailer
+  aliases: [trailer'lar]
+  uz: "Chunked body tugagandan keyin yuboriladigan header'ga o'xshash maydonlar (masalan yakuniy hisob). Oraliq tugunlar ularni saqlab o'tkazishi kafolatlanmagan."
+  course: networking
+  lesson: 74
+- term: request smuggling
+  aliases: [smuggling]
+  uz: "Ikki HTTP tugun (masalan proxy va ilova serveri) xabar chegarasini turlicha aniqlashidan foydalanadigan hujum turi. Himoya: noaniq xabarni rad etish va ikkala tugunda bir xil qat'iy parsing."
+  course: networking
+  lesson: 74
+- term: keep-alive
+  aliases: [persistent connection]
+  uz: "HTTP/1.1 da ulanishni bir necha so'rov uchun ochiq saqlash: default xatti-harakat, Connection: close bilan o'chiriladi. Har so'rovda yangi handshake narxini tejaydi."
+  course: networking
+  lesson: 75
+- term: idle timeout
+  aliases: [idle timeout'lar]
+  uz: "Ulanishda ma'lumot almashinuvi bo'lmagan muddat tugagach, uni yopish qoidasi. Klient va server idle timeout'lari kelishmasa, reuse qilinayotgan ulanishda ECONNRESET paydo bo'ladi."
+  course: networking
+  lesson: 75
+- term: Little qonuni
+  aliases: [Little's law]
+  uz: "Tizimdagi o'rtacha elementlar soni kelish tezligi va har bir elementning tizimda o'tkazgan o'rtacha vaqtiga ko'paytmasiga teng. Pool hajmini baholashda: ulanishlar = so'rovlar tezligi * so'rov davomiyligi."
+  course: networking
+  lesson: 75
+- term: freshness
+  aliases: [freshness lifetime, yangilik muddati]
+  uz: "Kesh javobni originga so'ramasdan ishlatishi mumkin bo'lgan muddat: javob yangi, agar freshness lifetime uning yoshidan (age) katta bo'lsa. Lifetime s-maxage, max-age yoki Expires'dan olinadi."
+  course: networking
+  lesson: 76
+- term: ETag
+  aliases: [entity tag]
+  uz: "Resurs versiyasini bildiruvchi noaniq belgi (validator). Kesh uni If-None-Match bilan qaytarib yuboradi, resurs o'zgarmagan bo'lsa server body'siz 304 javob beradi."
+  course: networking
+  lesson: 76
+- term: revalidation
+  aliases: [revalidate]
+  uz: "Eskirgan keshlangan javobni originda shartli so'rov (If-None-Match yoki If-Modified-Since) bilan tekshirish. O'zgarmagan bo'lsa 304 qaytadi va saqlangan javob qayta ishlatiladi."
+  course: networking
+  lesson: 76
+- term: no-cache
+  aliases: []
+  uz: "Cache-Control direktivasi: javob saqlanishi mumkin, lekin har ishlatishdan oldin originda tekshirilishi shart. Saqlamaslik uchun no-store kerak."
+  course: networking
+  lesson: 76
+- term: no-store
+  aliases: []
+  uz: "Cache-Control direktivasi: kesh so'rov va javobni umuman saqlamasligi kerak. Bu kesh siyosati, maxfiylik kafolati emas."
+  course: networking
+  lesson: 76
+- term: Vary
+  aliases: []
+  uz: "Javob qaysi so'rov header'lariga bog'liqligini sanaydigan header (masalan Vary: Accept-Language). Kesh saqlangan javobni faqat shu header'lari mos kelgan so'rovga beradi."
+  course: networking
+  lesson: 76
+- term: stale-while-revalidate
+  aliases: []
+  uz: "Cache-Control kengaytmasi (RFC 5861): max-age tugagandan keyingi belgilangan oynada kesh eskirgan javobni darhol berib, fonda tekshiradi. Kechikishni yashiradi, eskirishni yo'q qilmaydi."
+  course: networking
+  lesson: 76
+- term: stale-if-error
+  aliases: []
+  uz: "Cache-Control kengaytmasi (RFC 5861): origin 500, 502, 503 yoki 504 qaytarsa, kesh belgilangan muddatgacha eskirgan javobni berishi mumkin."
+  course: networking
+  lesson: 76

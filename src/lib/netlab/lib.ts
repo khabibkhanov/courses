@@ -27,9 +27,14 @@ export const net = (() => {
       .split("\n")
       .map((line) => {
         const body = line.replace(/^\s*(0x)?[0-9a-fA-F]{4,8}(:\s*|\s{2,})/, "").trim();
+        const hasOffset = body.length !== line.trim().length;
         const kept: string[] = [];
         for (const seg of body.split(/\s{2,}/)) {
           if (!/^([0-9a-fA-F]{2}[\s:]?)+$/.test(seg)) break;
+          // Qisqa oxirgi satrdagi ASCII ustuni hex'ga o'xshashi mumkin ("6700  g." emas, "3637  67"):
+          // bo'shliqsiz segment uzunligi shu satrdagi bayt soniga teng bo'lsa, bu ASCII ustuni.
+          const bytes = kept.join("").replace(/[^0-9a-fA-F]/g, "").length / 2;
+          if (hasOffset && kept.length && !/\s/.test(seg) && seg.length === bytes) break;
           kept.push(seg);
         }
         return kept.join(" ");
@@ -868,7 +873,7 @@ export const net = (() => {
   // pcap (libpcap fayl formati): kichik capture'larni darsga hex qilib qo'yish uchun.
   const pcap = {
     parse(b: Bytes) {
-      const magic = (b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3];
+      const magic = ((b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3]) >>> 0;
       const le = magic === 0xd4c3b2a1 || magic === 0x4d3cb2a1;
       const nano = magic === 0xa1b23c4d || magic === 0x4d3cb2a1;
       const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
@@ -1078,17 +1083,38 @@ export const net = (() => {
     }
     at(t: number, fn: () => void) {
       const ev: Ev = { t: Math.max(t, this.now), seq: this.seq++, fn, id: this.seq };
-      // Ikkilik qidiruv bilan tartiblangan joyga qo'yish (t, keyin qo'shilish tartibi).
-      let lo = 0, hi = this.q.length;
-      while (lo < hi) {
-        const mid = (lo + hi) >> 1;
-        const m = this.q[mid];
-        if (m.t < ev.t || (m.t === ev.t && m.seq < ev.seq)) lo = mid + 1;
-        else hi = mid;
+      // Binary heap: (t, keyin qo'shilish tartibi) bo'yicha eng kichigi tepada.
+      const q = this.q;
+      q.push(ev);
+      for (let i = q.length - 1; i > 0; ) {
+        const p = (i - 1) >> 1;
+        if (!this.before(q[i], q[p])) break;
+        [q[i], q[p]] = [q[p], q[i]];
+        i = p;
       }
-      this.q.splice(lo, 0, ev);
       this.byId.set(ev.id, ev);
       return ev.id;
+    }
+    private before(a: Ev, b: Ev) {
+      return a.t < b.t || (a.t === b.t && a.seq < b.seq);
+    }
+    private pop() {
+      const q = this.q;
+      const top = q[0];
+      const last = q.pop()!;
+      if (q.length) {
+        q[0] = last;
+        for (let i = 0; ; ) {
+          const l = 2 * i + 1, r = l + 1;
+          let m = i;
+          if (l < q.length && this.before(q[l], q[m])) m = l;
+          if (r < q.length && this.before(q[r], q[m])) m = r;
+          if (m === i) break;
+          [q[i], q[m]] = [q[m], q[i]];
+          i = m;
+        }
+      }
+      return top;
     }
     after(dt: number, fn: () => void) {
       return this.at(this.now + dt, fn);
@@ -1103,7 +1129,7 @@ export const net = (() => {
     run(opts: { until?: number; maxSteps?: number } = {}) {
       const until = opts.until ?? Infinity, max = opts.maxSteps ?? 2_000_000;
       while (this.q.length && this.q[0].t <= until) {
-        const ev = this.q.shift()!;
+        const ev = this.pop();
         if (ev.dead) continue;
         this.byId.delete(ev.id);
         this.now = ev.t;
@@ -1183,6 +1209,8 @@ export const net = (() => {
     drop?: (pkt: Packet, n: number, dir: 0 | 1) => boolean;
     /** Navbatdagi paketlarda ECN CE belgilash chegarasi (paket). */
     ecnThreshold?: number;
+    /** AQM: CoDel (RFC 8289). target va interval ms da, standart 5 va 100. ECN-capable paket tashlanmaydi, CE belgilanadi. */
+    aqm?: "codel" | { kind: "codel"; target?: number; interval?: number };
   };
 
   type Packet = { size?: number; [k: string]: unknown };
@@ -1195,8 +1223,10 @@ export const net = (() => {
     mtu: number;
     ends: [Iface, Iface] = [] as unknown as [Iface, Iface];
     up = true;
-    stats = [0, 1].map(() => ({ sent: 0, delivered: 0, queueDrops: 0, lost: 0, bytes: 0, maxQueue: 0 }));
-    private queues: { pkt: Packet; size: number }[][] = [[], []];
+    stats = [0, 1].map(() => ({ sent: 0, delivered: 0, queueDrops: 0, aqmDrops: 0, ceMarks: 0, lost: 0, bytes: 0, maxQueue: 0 }));
+    private queues: { pkt: Packet; size: number; t: number }[][] = [[], []];
+    private queuedBytes = [0, 0];
+    private codel = [0, 1].map(() => ({ firstAboveTime: 0, dropNext: 0, count: 0, lastCount: 0, dropping: false }));
     private busy = [false, false];
     private counter = [0, 0];
     constructor(public sim: Sim, public opts: LinkOpts, public name: string) {
@@ -1223,13 +1253,90 @@ export const net = (() => {
         if (this.sim.trace) this.sim.log(`${this.name}: navbat to'la, paket tashlandi`);
         return;
       }
-      if (this.opts.ecnThreshold !== undefined && this.queues[dir].length >= this.opts.ecnThreshold && pkt.ecn) pkt.ce = true;
-      this.queues[dir].push({ pkt, size });
+      if (this.opts.ecnThreshold !== undefined && this.queues[dir].length >= this.opts.ecnThreshold && pkt.ecn && !pkt.ce) {
+        pkt.ce = true;
+        st.ceMarks++;
+      }
+      this.queues[dir].push({ pkt, size, t: this.sim.now });
+      this.queuedBytes[dir] += size;
       st.maxQueue = Math.max(st.maxQueue, this.queues[dir].length - (this.busy[dir] ? 0 : 1));
       if (!this.busy[dir]) this.next(dir);
     }
-    private next(dir: 0 | 1) {
+    /** Navbatdagi paketlar baytlari (uzatilayotgan paketsiz). */
+    queueBytes(dir: 0 | 1) {
+      return this.queuedBytes[dir];
+    }
+    private shift(dir: 0 | 1) {
       const item = this.queues[dir].shift();
+      if (item) this.queuedBytes[dir] -= item.size;
+      return item;
+    }
+    /** RFC 8289 5-bo'lim psevdokodi: dodequeue. */
+    private codelDodequeue(dir: 0 | 1, target: number, interval: number) {
+      const c = this.codel[dir];
+      const now = this.sim.now;
+      const item = this.shift(dir);
+      if (!item) {
+        c.firstAboveTime = 0;
+        return { item, okToDrop: false };
+      }
+      const sojourn = now - item.t;
+      let okToDrop = false;
+      if (sojourn < target || this.queuedBytes[dir] <= this.mtu) c.firstAboveTime = 0;
+      else if (c.firstAboveTime === 0) c.firstAboveTime = now + interval;
+      else if (now >= c.firstAboveTime) okToDrop = true;
+      return { item, okToDrop };
+    }
+    /** RFC 8289 5-bo'lim: dequeue. ECN-capable paket tashlanmaydi, CE belgilanib uzatiladi. */
+    private codelDequeue(dir: 0 | 1) {
+      const a = this.opts.aqm;
+      const target = typeof a === "object" ? a.target ?? 5 : 5;
+      const interval = typeof a === "object" ? a.interval ?? 100 : 100;
+      const c = this.codel[dir];
+      const st = this.stats[dir];
+      const now = this.sim.now;
+      const law = (t: number, count: number) => t + interval / Math.sqrt(count);
+      // true: paket tashlandi; false: CE belgilandi (paket qoladi).
+      const signal = (item: { pkt: Packet }) => {
+        if (item.pkt.ecn) {
+          if (!item.pkt.ce) st.ceMarks++;
+          item.pkt.ce = true;
+          return false;
+        }
+        st.aqmDrops++;
+        if (this.sim.trace) this.sim.log(`${this.name}: CoDel paketni tashladi`);
+        return true;
+      };
+      let r = this.codelDodequeue(dir, target, interval);
+      if (!r.item) {
+        c.dropping = false;
+        return r.item;
+      }
+      if (c.dropping) {
+        if (!r.okToDrop) c.dropping = false;
+        while (now >= c.dropNext && c.dropping) {
+          c.count++;
+          if (!signal(r.item!)) {
+            c.dropNext = law(c.dropNext, c.count);
+            break;
+          }
+          r = this.codelDodequeue(dir, target, interval);
+          if (!r.item || !r.okToDrop) c.dropping = false;
+          else c.dropNext = law(c.dropNext, c.count);
+        }
+      } else if (r.okToDrop) {
+        const dropped = signal(r.item);
+        if (dropped) r = this.codelDodequeue(dir, target, interval);
+        c.dropping = true;
+        const delta = c.count - c.lastCount;
+        c.count = delta > 1 && now - c.dropNext < 16 * interval ? delta : 1;
+        c.dropNext = law(now, c.count);
+        c.lastCount = c.count;
+      }
+      return r.item;
+    }
+    private next(dir: 0 | 1) {
+      const item = this.opts.aqm ? this.codelDequeue(dir) : this.shift(dir);
       if (!item) {
         this.busy[dir] = false;
         return;
@@ -1680,6 +1787,10 @@ export const net = (() => {
         c.ssthresh = Math.max(Math.floor(c.cwnd * BETA), 2 * c.mss);
         c.cwnd = c.ssthresh;
       },
+      // RFC 9438 4.6 va RFC 3168: ECE yo'qotish kabi kamaytiradi (bir oynada bir marta, buni TcpConn ta'minlaydi).
+      onEcn(c) {
+        this.onLoss(c);
+      },
       onTimeout(c) {
         epoch = -1;
         wMax = c.cwnd / c.mss;
@@ -1856,14 +1967,16 @@ export const net = (() => {
     private peerWscale = 0; private myWscale = 0; private sackPermitted = false;
     // vaqt
     srtt?: number; rttvar?: number; rto: number; minRto: number;
-    private rtoTimer?: number; private dackTimer?: number; private kaTimer?: number; private readTimer?: number; private twTimer?: number;
+    private rtoTimer?: number; private dackTimer?: number; private kaTimer?: number; private readTimer?: number; private twTimer?: number; private readFreeAt = 0;
     private timed?: { seq: number; at: number };
     backoff = 0;
     dupAcks = 0; inRecovery = false; private recover = 0;
     private sacked: [number, number][] = [];
     private pendingAcks = 0;
+    // ECN (RFC 3168): ecnOk - SYN almashinuvida kelishilgan; ceEcho - qabul qiluvchi ECE yuboradi; cwrPending - yuboruvchi CWR yuborishi kerak.
+    ecnOk = false; private ceEcho = false; private cwrPending = false; private ecnRecover = 0;
     // statistika
-    stats = { segmentsSent: 0, segmentsRecv: 0, retransmits: 0, fastRetransmits: 0, timeouts: 0, bytesAcked: 0, dupAcks: 0, zeroWindowProbes: 0 };
+    stats = { segmentsSent: 0, segmentsRecv: 0, retransmits: 0, fastRetransmits: 0, timeouts: 0, bytesAcked: 0, dupAcks: 0, zeroWindowProbes: 0, ceReceived: 0, ecnReductions: 0 };
     trace: { t: number; cwnd: number; ssthresh: number; flight: number; srtt?: number; rto: number; acked: number; state: string }[] = [];
     deliveryRate = 0;
     /** BBR holati: mode, btlBw (Mbit/s), rtProp (ms), pacingGain, round. */
@@ -1923,6 +2036,11 @@ export const net = (() => {
         const rest = this.ooo.filter((b) => b !== first).sort((a, b) => b[0] - a[0]);
         full.sack = (first ? [first, ...rest] : rest).slice(0, 3).map(([l, r]) => [l, r] as [number, number]);
       }
+      if (full.flags.includes("A") && this.ceEcho && !full.flags.includes("S")) full.ece = true;
+      if (full.len > 0 && this.cwrPending && !retransmit) {
+        full.cwr = true;
+        this.cwrPending = false;
+      }
       this.stats.segmentsSent++;
       if (retransmit) this.stats.retransmits++;
       if (full.flags.includes("A")) {
@@ -1930,7 +2048,7 @@ export const net = (() => {
         this.sim.cancel(this.dackTimer);
         this.dackTimer = undefined;
       }
-      this.stack.host.sendIp({ dst: this.remoteIp, proto: "tcp", data: full, size: 20 + full.len + (full.mss ? 12 : 0), ecn: this.opts.ecn });
+      this.stack.host.sendIp({ dst: this.remoteIp, proto: "tcp", data: full, size: 20 + full.len + (full.mss ? 12 : 0), ecn: this.ecnOk && full.len > 0 && !retransmit });
     }
     open(isn: number) {
       this.iss = isn;
@@ -1941,7 +2059,9 @@ export const net = (() => {
       this.sendSyn(false);
     }
     private sendSyn(ack: boolean) {
-      this.emit({ seq: this.iss, ack: ack ? this.rcvNxt : 0, flags: ack ? "SA" : "S", len: 0, mss: this.mss, wscale: this.myWscale, sackOk: this.opts.sack !== false, win: Math.min(0xffff, this.rcvBuf) });
+      // RFC 3168 6.1.1: ECN-setup SYN da ECE va CWR, SYN-ACK da faqat ECE.
+      const ecnSyn = ack ? this.ecnOk : !!this.opts.ecn;
+      this.emit({ seq: this.iss, ack: ack ? this.rcvNxt : 0, flags: ack ? "SA" : "S", len: 0, mss: this.mss, wscale: this.myWscale, sackOk: this.opts.sack !== false, win: Math.min(0xffff, this.rcvBuf), ece: ecnSyn || undefined, cwr: (!ack && ecnSyn) || undefined });
       this.armRto();
     }
     /** n bayt yozish (ilova). */
@@ -2099,6 +2219,7 @@ export const net = (() => {
         this.irs = s.seq;
         this.rcvNxt = s.seq + 1;
         this.applySynOptions(s);
+        this.ecnOk = !!this.opts.ecn && !!s.ece && !!s.cwr;
         this.iss = (this.opts as { isn?: number }).isn ?? 0;
         this.sndUna = this.iss;
         this.sndNxt = this.iss + 1;
@@ -2113,6 +2234,7 @@ export const net = (() => {
           this.rcvNxt = s.seq + 1;
           this.sndUna = s.ack;
           this.applySynOptions(s);
+          this.ecnOk = !!this.opts.ecn && !!s.ece && !s.cwr;
           this.sndWnd = s.win;
           this.sim.cancel(this.rtoTimer);
           this.rtoTimer = undefined;
@@ -2143,12 +2265,19 @@ export const net = (() => {
           return;
         } else return;
       }
+      // ECN qabul qiluvchi (RFC 3168 6.1.3): CWR kelsa ECE to'xtaydi, CE kelsa ECE boshlanadi.
+      if (this.ecnOk && s.cwr) this.ceEcho = false;
+      if (this.ecnOk && pkt.ce === true && s.len > 0) {
+        this.stats.ceReceived++;
+        this.ceEcho = true;
+      }
       // ACK ishlov berish
       if (s.flags.includes("A")) this.processAck(s, pkt);
       if (this.state === "CLOSED") return;
       // Ma'lumot
       if (s.len > 0 || s.flags.includes("F")) this.processData(s);
-      else if (s.len === 0 && s.seq < this.rcvNxt && s.flags === "A" && this.sndWnd === 0) this.emit({ seq: this.sndNxt, ack: this.rcvNxt, flags: "A", len: 0 });
+      // Qabul qilinmaydigan segment (seq < RCV.NXT), masalan keepalive probe: ACK bilan javob (RFC 9293 3.10.7.4, RFC 1122 4.2.3.6).
+      else if (s.len === 0 && s.seq < this.rcvNxt && s.flags === "A") this.emit({ seq: this.sndNxt, ack: this.rcvNxt, flags: "A", len: 0 });
       if (s.len === 0 && s.flags === "A" && this.rcvWnd === 0) this.emit({ seq: this.sndNxt, ack: this.rcvNxt, flags: "A", len: 0 });
     }
     private applySynOptions(s: TcpSegment) {
@@ -2161,8 +2290,13 @@ export const net = (() => {
     private processAck(s: TcpSegment, pkt: IpPacket) {
       const ack = s.ack;
       if (ack > this.sndMax) return;
-      if (pkt.ce === true && this.opts.ecn) this.cc.onEcn?.(this);
-      if (s.ece && this.opts.ecn) this.cc.onEcn?.(this);
+      // ECN yuboruvchi (RFC 3168 6.1.2): ECE uchun bir oynada (RTT) bir marta kamaytirish, keyin CWR.
+      if (s.ece && this.ecnOk && !this.inRecovery && ack > this.ecnRecover) {
+        this.stats.ecnReductions++;
+        this.cc.onEcn?.(this);
+        this.ecnRecover = this.sndMax;
+        this.cwrPending = true;
+      }
       if (s.sack) this.mergeSack(s.sack);
       const win = s.win << this.peerWscale;
       if (ack > this.sndUna) {
@@ -2319,6 +2453,7 @@ export const net = (() => {
         return;
       }
       const fits = Math.min(len, this.rcvWnd);
+      const startNxt = this.rcvNxt;
       this.rcvNxt += fits;
       this.rcvQueued += fits;
       // tartibsiz bo'laklar endi ulanishi mumkin
@@ -2334,7 +2469,8 @@ export const net = (() => {
           filledGap = true;
         }
       }
-      if (fits > 0) this.scheduleRead(fits);
+      // Ilovaga o'qish uchun: shu segment va unga ulangan tartibsiz bo'laklar.
+      if (this.rcvNxt > startNxt) this.scheduleRead(this.rcvNxt - startNxt);
       const fin = s.flags.includes("F") && fits === len;
       if (fin) {
         this.rcvNxt += 1;
@@ -2367,8 +2503,8 @@ export const net = (() => {
     }
     private scheduleRead(n: number) {
       const rate = this.opts.readRate;
-      const before = this.rcvWnd;
       const finish = (k: number) => {
+        const before = this.rcvWnd;
         this.rcvQueued -= k;
         this.delivered += k;
         for (const f of this.onData) f(k);
@@ -2379,8 +2515,9 @@ export const net = (() => {
         finish(n);
         return;
       }
-      const delay = (n / rate) * 1000;
-      this.sim.after(delay, () => finish(n));
+      // Ilova ketma-ket o'qiydi: navbatdagi o'qish oldingisi tugagach boshlanadi.
+      this.readFreeAt = Math.max(this.sim.now, this.readFreeAt) + (n / rate) * 1000;
+      this.sim.after(this.readFreeAt - this.sim.now, () => finish(n));
     }
     private enterTimeWait() {
       this.setState("TIME-WAIT");

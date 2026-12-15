@@ -1,0 +1,70 @@
+- term: tunnel
+  aliases: [tunnel'lar, tunnel'ning, tunneling]
+  uz: "Bitta paketni boshqa protokolning payload'i sifatida o'rab, ikki nuqta orasida olib o'tish usuli. Ichki paket tashqi header ichida yo'l oladi va narigi uchida ochiladi."
+  course: networking
+  lesson: 98
+- term: overlay
+  aliases: [overlay tarmoq, overlay'lar]
+  uz: "Fizik tarmoq (underlay) ustida tunnel'lar orqali qurilgan virtual tarmoq. Overlay manzillari underlay'dan mustaqil bo'ladi."
+  course: networking
+  lesson: 98
+- term: underlay
+  aliases: [underlay tarmoq, underlay'ning]
+  uz: "Tunnel paketlarini haqiqatda tashiydigan oddiy IP tarmog'i. Overlay'dagi paketlar underlay uchun faqat tashqi header'li oddiy payload."
+  course: networking
+  lesson: 98
+- term: VXLAN
+  aliases: [VXLAN'ning, VXLAN'da]
+  uz: "RFC 7348: Ethernet frame'ni UDP (4789-port) ichiga solib, 3-qatlam tarmog'i ustida virtual 2-qatlam segmentini quradigan overlay. 8 baytlik header va 24 bitli VNI ishlatadi."
+  course: networking
+  lesson: 98
+- term: VNI
+  aliases: [VXLAN Network Identifier, VNI'lar]
+  uz: "VXLAN Network Identifier: header'dagi 24 bitli maydon, virtual tarmoqni aniqlaydi (2^24 = 16 777 216 ta segment)."
+  course: networking
+  lesson: 98
+- term: VTEP
+  aliases: [VXLAN Tunnel Endpoint, VTEP'lar]
+  uz: "VXLAN Tunnel Endpoint: frame'ni VNI bilan o'rab UDP orqali yuboradigan va qabul qilganda ochadigan tunnel uchi."
+  course: networking
+  lesson: 98
+- term: WireGuard
+  aliases: [WireGuard'ning, WireGuard'da]
+  uz: "UDP ustida ishlaydigan zamonaviy VPN protokoli: Noise IK handshake, ChaCha20-Poly1305 shifrlash va cryptokey routing. Sozlamasi kichik, sessiya holati minimal."
+  course: networking
+  lesson: 98
+- term: cryptokey routing
+  aliases: [cryptokey routing'da]
+  uz: "WireGuard'da har bir peer'ning ochiq kaliti unga ruxsat etilgan IP diapazonlari (allowed IPs) bilan bog'lanadi: chiqishda manzil bo'yicha kalit tanlanadi, kirishda manba manzil kalitga mos kelishi tekshiriladi."
+  course: networking
+  lesson: 98
+- term: IPsec
+  aliases: [IPsec'ning, IPsec'da]
+  uz: "IP qatlamida autentifikatsiya va shifrlashni beruvchi protokollar oilasi: kalit kelishuvi uchun IKE, ma'lumot uchun ESP. Tunnel va transport mode'larda ishlaydi."
+  course: networking
+  lesson: 98
+- term: ESP
+  aliases: [Encapsulating Security Payload, ESP'ning]
+  uz: "IP protokol 50: IPsec'da payload'ni shifrlaydigan va autentifikatsiya qiladigan header (SPI, sequence number, padding, ICV). NAT orqasida UDP 4500 ichida o'raladi (NAT-T)."
+  course: networking
+  lesson: 98
+- term: SPI
+  aliases: [Security Parameters Index, SPI'ning]
+  uz: "ESP header'idagi 4 baytlik indeks: qabul qiluvchiga paket qaysi xavfsizlik assotsiatsiyasiga (kalit, algoritm) tegishli ekanini ko'rsatadi."
+  course: networking
+  lesson: 98
+- term: framing
+  aliases: [framing'ning, freymlash]
+  uz: "TCP byte stream'ida xabar chegaralarini belgilash usuli (masalan, uzunlik prefiksi). TCP chegarani saqlamaydi, shuning uchun dastur o'zi frame'larni ajratadi."
+  course: networking
+  lesson: 100
+- term: heartbeat
+  aliases: [heartbeat'lar, heartbeat'ni]
+  uz: "Ulanish tirikligini tekshirish uchun ilova darajasida vaqti-vaqti bilan yuboriladigan kichik xabar. Javob kelmasa, ulanish o'lik deb yopiladi."
+  course: networking
+  lesson: 100
+- term: tail loss
+  aliases: [tail loss'da]
+  uz: "Oqimdagi oxirgi segment(lar) yo'qolishi: undan keyin segment bo'lmagani uchun takroriy ACK kelmaydi, fast retransmit ishlamaydi va kechikish RTO'ga teng bo'ladi."
+  course: networking
+  lesson: 100

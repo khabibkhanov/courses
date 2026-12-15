@@ -1,0 +1,50 @@
+- term: bufferbloat
+  aliases: []
+  uz: "Router yoki modemdagi haddan katta bufer to'lib, loss-based congestion control'ni kutilganidan ham ko'proq to'ldirgani: yuklama paytida RTT yuzlab millisekundga o'sadi, throughput esa o'zgarmaydi."
+  course: networking
+  lesson: 53
+- term: standing queue
+  aliases: [doimiy navbat]
+  uz: "Link'da burst o'tgandan keyin ham bo'shamay turadigan navbat. Burst'ni yutadigan good queue'dan farqli, u faqat har paketga kutish qo'shadi va foyda bermaydi."
+  course: networking
+  lesson: 53
+- term: AQM
+  aliases: [active queue management]
+  uz: "Navbat to'lishini kutmasdan paketni oldindan tashlaydigan yoki ECN bilan belgilaydigan navbat boshqaruvi. CoDel va fq_codel shu turga kiradi."
+  course: networking
+  lesson: 53
+- term: sojourn time
+  aliases: []
+  uz: "Paket navbatda turgan vaqt: navbatdan chiqishdagi vaqt minus navbatga kirishdagi vaqt. CoDel qarorini navbat uzunligiga emas, aynan shu o'lchovga asoslaydi."
+  course: networking
+  lesson: 53
+- term: CoDel
+  aliases: [Controlled Delay]
+  uz: "RFC 8289 AQM algoritmi: minimal sojourn time INTERVAL (100 ms) davomida TARGET (5 ms) dan yuqori tursa paket tashlashni boshlaydi va tashlash orasidagi masofani INTERVAL / sqrt(count) bo'yicha qisqartiradi."
+  course: networking
+  lesson: 53
+- term: fq_codel
+  aliases: [FQ-CoDel]
+  uz: "RFC 8290: har oqimni 5-tuple xeshi bo'yicha o'z navbatiga ajratadigan va har navbatda CoDel ishlatadigan algoritm. Kam ma'lumotli oqimlar new ro'yxatda turib, katta oqimlardan oldin xizmat qilinadi."
+  course: networking
+  lesson: 53
+- term: Mathis formulasi
+  aliases: [Mathis formula]
+  uz: "Reno turidagi oqimning yo'qolish bilan cheklangan o'rtacha tezligi: (MSS / RTT) * sqrt(3/2) / sqrt(p). Yo'qolish ehtimoli p 4 baravar oshsa yoki RTT 2 baravar oshsa tezlik yarmiga tushadi."
+  course: networking
+  lesson: 54
+- term: autotuning
+  aliases: [buferni avtomatik sozlash]
+  uz: "Linux kernelining TCP buferini yo'lning talabiga qarab o'stirishi (qabul tomonida tcp_moderate_rcvbuf, chegarasi tcp_rmem'ning maksimumi). Ilova SO_RCVBUF o'rnatsa, shu socket uchun o'chadi."
+  course: networking
+  lesson: 55
+- term: SO_RCVBUF
+  aliases: [SO_SNDBUF]
+  uz: "Socket'ning qabul (SO_SNDBUF: yuborish) buferini ilova ichidan belgilaydigan socket opsiyasi. Kernel qiymatni ikkiga ko'paytiradi, rmem_max (wmem_max) bilan cheklaydi va shu socket uchun autotuning'ni o'chiradi."
+  course: networking
+  lesson: 55
+- term: app-limited
+  aliases: [ilova cheklagan]
+  uz: "Ulanishni tarmoq emas, ilovaning yetarli ma'lumot bermasligi cheklagan holat. ss -ti qatorida app_limited belgisi bilan ko'rinadi, kernel sozlamasi yordam bermaydi."
+  course: networking
+  lesson: 55

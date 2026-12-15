@@ -1,0 +1,135 @@
+- term: STUN
+  aliases: [Session Traversal Utilities for NAT]
+  uz: "NAT ortidagi host'ga uning tashqi (public) IP manzili va port'ini aytib beradigan yengil protokol. Host STUN serverga so'rov yuboradi, server so'rov qaysi manzildan kelganini javobda qaytaradi."
+  course: networking
+  lesson: 24
+- term: TURN
+  aliases: [Traversal Using Relays around NAT]
+  uz: "To'g'ridan-to'g'ri ulanish imkonsiz bo'lganda trafikni o'zi uzatib beradigan relay server. Eng ishonchli, lekin eng qimmat yo'l: butun trafik server orqali o'tadi."
+  course: networking
+  lesson: 24
+- term: ICE
+  aliases: [Interactive Connectivity Establishment]
+  uz: "Ikki host orasidagi nomzod manzil juftliklarini (host, server reflexive, relay) yig'ib, ustuvorlik bo'yicha tartiblab sinab ko'radigan va ishlaydigan eng yaxshi juftlikni tanlaydigan algoritm."
+  course: networking
+  lesson: 24
+- term: UDP hole punching
+  aliases: [hole punching]
+  uz: "Ikki NAT ortidagi host'lar bir vaqtda bir-biriga paket yuborib, har bir NAT'da kiruvchi paketga javob beradigan yozuv ochishi usuli. Mapping'i har manzil uchun alohida bo'lgan symmetric NAT'da ishlamaydi."
+  course: networking
+  lesson: 24
+- term: symmetric NAT
+  aliases: [simmetrik NAT]
+  uz: "Har bir tashqi manzil uchun alohida tashqi port ajratadigan NAT turi. STUN aytgan port boshqa tomonga to'g'ri kelmagani uchun hole punching odatda ishlamaydi va TURN kerak bo'ladi."
+  course: networking
+  lesson: 24
+- term: server reflexive
+  aliases: [srflx]
+  uz: "ICE nomzodi turi: NAT'ning tashqi tomonidagi manzil, uni host STUN server orqali bilib oladi. Ustuvorligi host nomzodidan past, relay nomzodidan yuqori."
+  course: networking
+  lesson: 24
+- term: DHCP
+  aliases: [Dynamic Host Configuration Protocol]
+  uz: "Host'ga tarmoqqa ulanganda IP manzil, subnet maskasi, gateway, DNS va boshqa sozlamalarni avtomatik beradigan protokol. Manzil vaqtincha, lease asosida beriladi."
+  course: networking
+  lesson: 25
+- term: lease
+  aliases: [lease'lar, ijara muddati]
+  uz: "DHCP server manzilni mijozga bergan muddat. Mijoz muddatning yarmida (T1) uzaytirishni so'raydi, 0.875 qismida (T2) esa istalgan serverga murojaat qiladi."
+  course: networking
+  lesson: 25
+- term: DHCP relay
+  aliases: [relay agent]
+  uz: "Boshqa subnet'dagi DHCP serverga mijozning broadcast so'rovlarini unicast qilib yetkazadigan router yoki switch funksiyasi. Shu sabab har subnet'da alohida server kerak emas."
+  course: networking
+  lesson: 25
+- term: DHCP snooping
+  aliases: [snooping]
+  uz: "Switch'da ruxsat etilgan portlardagina DHCP server javoblarini o'tkazish va ruxsatsiz (rogue) serverni to'sish xususiyati. Berilgan manzillar jadvalini ham yuritadi."
+  course: networking
+  lesson: 25
+- term: DHCPv6
+  aliases: [DHCP for IPv6]
+  uz: "IPv6 uchun DHCP versiyasi (RFC 8415). Mijoz 546, server 547 port'ida ishlaydi, multicast manzili ff02::1:2. Manzil va DNS kabi sozlamalarni stateful yoki stateless usulda beradi."
+  course: networking
+  lesson: 25
+- term: DORA
+  aliases: [Discover Offer Request Acknowledge]
+  uz: "DHCP almashinuvining to'rt bosqichi: DISCOVER, OFFER, REQUEST, ACK. Mijoz broadcast bilan server qidiradi, server taklif beradi, mijoz tanlaydi, server tasdiqlaydi."
+  course: networking
+  lesson: 25
+- term: IPv6
+  aliases: [IP version 6]
+  uz: "128 bitli manzillar ishlatadigan IP versiyasi. Header sodda va qat'iy 40 bayt, fragmentatsiyani faqat yuboruvchi bajaradi, qo'shimcha imkoniyatlar extension header orqali beriladi."
+  course: networking
+  lesson: 26
+- term: extension header
+  aliases: [extension header'lar]
+  uz: "IPv6 asosiy header'i va yuqori qatlam header'i orasiga zanjir sifatida qo'yiladigan ixtiyoriy header'lar (hop-by-hop, routing, fragment va boshqalar). Har birining Next Header maydoni keyingisini ko'rsatadi."
+  course: networking
+  lesson: 26
+- term: flow label
+  aliases: [flow label'lar]
+  uz: "IPv6 header'idagi 20 bitli maydon: bir oqimga tegishli paketlarni belgilash uchun. Router'lar oqimni portlarni o'qimasdan aniqlashi va balanslashda foydalanishi mumkin."
+  course: networking
+  lesson: 26
+- term: ULA
+  aliases: [unique local address]
+  uz: "fc00::/7 diapazonidagi (amalda fd00::/8) IPv6 private manzillar, RFC 4193. Tashkilot ichida yo'naltiriladi, global internetda yo'naltirilmaydi."
+  course: networking
+  lesson: 26
+- term: interface identifier
+  aliases: [IID, interfeys identifikatori]
+  uz: "IPv6 manzilning pastki 64 biti: interfeysni subnet ichida aniqlaydi. Uni qo'lda berish, EUI-64 yoki tasodifiy hosil qilish mumkin."
+  course: networking
+  lesson: 26
+- term: hop limit
+  aliases: [hop limit'lar]
+  uz: "IPv6 header'idagi 8 bitli maydon, IPv4 TTL'ning vazifadoshi. Har router uni bittaga kamaytiradi, nolga yetganda paket tashlanadi. NDP paketlarida 255 bo'lishi shart."
+  course: networking
+  lesson: 26
+- term: NDP
+  aliases: [Neighbor Discovery Protocol]
+  uz: "IPv6'da ARP o'rnini bosuvchi va undan ko'proq ishlarni bajaradigan protokol (RFC 4861): qo'shnining link-layer manzilini topish, router topish, prefix va sozlamalarni olish, manzil takrorlanishini tekshirish. ICMPv6 ustida ishlaydi."
+  course: networking
+  lesson: 27
+- term: SLAAC
+  aliases: [Stateless Address Autoconfiguration]
+  uz: "Host'ning IPv6 manzilni DHCP serversiz, Router Advertisement'dagi prefix va o'z interface identifier'idan o'zi hosil qilishi (RFC 4862). Hosil bo'lgan manzil DAD bilan tekshiriladi."
+  course: networking
+  lesson: 27
+- term: Duplicate Address Detection
+  aliases: [DAD]
+  uz: "Manzilni ishlatishdan oldin link'da boshqa host unga egalik qilmasligini tekshirish. Host o'z manziliga Neighbor Solicitation yuboradi, javob kelsa manzil takrorlangan hisoblanadi."
+  course: networking
+  lesson: 27
+- term: Router Advertisement
+  aliases: [RA]
+  uz: "Router'ning link'dagi hamma host'larga yuboradigan ICMPv6 xabari: prefix, default router lifetime, M va O flag'lari. Host'lar SLAAC uchun shundan foydalanadi, router solicitation bilan so'ralganda ham yuboriladi."
+  course: networking
+  lesson: 27
+- term: Neighbor Solicitation
+  aliases: [NS]
+  uz: "Qo'shnining link-layer manzilini so'raydigan yoki uning mavjudligini tekshiradigan ICMPv6 xabari (ARP so'rovining o'rnida). Odatda nishon manzilning solicited-node multicast manziliga yuboriladi."
+  course: networking
+  lesson: 27
+- term: solicited-node multicast
+  aliases: [solicited-node multicast manzil]
+  uz: "Unicast manzilning pastki 24 bitidan ff02::1:ff00:0/104 prefiksi bilan hosil qilingan multicast manzil. Neighbor Solicitation faqat shu manzilga a'zo host'larga yetadi, butun link'ni bezovta qilmaydi."
+  course: networking
+  lesson: 27
+- term: dual stack
+  aliases: [dual-stack]
+  uz: "Host yoki tarmoqda IPv4 va IPv6'ni bir vaqtda ishlatish. O'tish davrining asosiy usuli, ilova qaysi oilani ishlatishni o'zi tanlaydi."
+  course: networking
+  lesson: 27
+- term: Happy Eyeballs
+  aliases: [Happy Eyeballs v2]
+  uz: "Dual stack'da ulanishni tezlashtiruvchi algoritm (RFC 8305): manzillar tartiblanadi va navbatdagi urinish avvalgisi tugashini kutmay, qisqa kechikishdan (odatda 250 ms) keyin boshlanadi. Birinchi muvaffaqiyatli ulanish tanlanadi."
+  course: networking
+  lesson: 27
+- term: neighbor cache
+  aliases: [neighbor cache'lar]
+  uz: "IPv6 qo'shnilarining manzillari va holati (REACHABLE, STALE, DELAY, PROBE) saqlanadigan jadval, ARP keshining vazifadoshi. Holatlar NDP bilan boshqariladi."
+  course: networking
+  lesson: 27

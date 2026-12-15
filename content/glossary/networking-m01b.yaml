@@ -1,0 +1,110 @@
+- term: OSI modeli
+  aliases: [OSI model, OSI]
+  uz: "Tarmoq funksiyalarini yetti qatlamga ajratadigan nazariy model: physical, data link, network, transport, session, presentation, application. Amalda uning raqamlari (L2, L3, L4, L7) qurilma va muammolarni nomlash uchun ishlatiladi."
+  course: networking
+  lesson: 2
+- term: TCP/IP modeli
+  aliases: [TCP/IP model, Internet protocol suite]
+  uz: "Internet protokollarini to'rt qatlamga ajratadigan amaliy model (RFC 1122): application, transport, internet, link. OSI'ning yuqori qatlamlari unda bitta ilova qatlamiga birlashgan."
+  course: networking
+  lesson: 2
+- term: inkapsulatsiya
+  aliases: [encapsulation, decapsulation]
+  uz: "Har qatlam yuqoridan kelgan ma'lumotni o'z header'iga o'rashi (Ethernet'da trailer ham qo'shadi): HTTP xabari segmentga, segment packet'ga, packet frame'ga aylanadi. Qabul qiluvchi teskari tartibda header'larni olib tashlaydi."
+  course: networking
+  lesson: 2
+- term: demultiplexing
+  aliases: [demultiplexing'da]
+  uz: "Qabul qiluvchining keyingi header qaysi protokolniki ekanini maydon qiymatidan topishi: EtherType frame ichidagi protokolni, IP protocol maydoni TCP yoki UDP'ni, port esa socket'ni tanlaydi."
+  course: networking
+  lesson: 2
+- term: payload
+  aliases: [payload'i]
+  uz: "Qatlam o'z header'ining ichiga o'rab olgan, yuqori qatlamdan kelgan ma'lumot. Masalan TCP segment IP paketning payload'i, HTTP so'rov esa TCP segmentning payload'i."
+  course: networking
+  lesson: 2
+- term: EtherType
+  aliases: []
+  uz: "Ethernet header'idagi 2 baytli maydon: frame ichida qaysi protokol borligini aytadi (0x0800 IPv4, 0x86dd IPv6, 0x0806 ARP, 0x8100 VLAN tag)."
+  course: networking
+  lesson: 2
+- term: byte order
+  aliases: [endianness, bayt tartibi]
+  uz: "Ko'p baytli sonning baytlari xotirada yoki simda qaysi tartibda turishi. Ikki variant bor: big-endian (eng yuqori bayt birinchi) va little-endian (eng quyi bayt birinchi). Bir baytli maydon va matn bunga bog'liq emas."
+  course: networking
+  lesson: 3
+- term: big-endian
+  aliases: []
+  uz: "Ko'p baytli sonning eng yuqori (ahamiyatli) bayti birinchi turadigan tartib: 0x1f90 baytlari 1f 90."
+  course: networking
+  lesson: 3
+- term: little-endian
+  aliases: []
+  uz: "Ko'p baytli sonning eng quyi bayti birinchi turadigan tartib: 0x1f90 baytlari 90 1f. x86 protsessorlari shunday saqlaydi."
+  course: networking
+  lesson: 3
+- term: network byte order
+  aliases: []
+  uz: "Tarmoq protokollari header'laridagi ko'p baytli sonlar uchun kelishilgan tartib: big-endian. C'da htons, htonl, ntohs, ntohl host tartibidan unga o'giradi."
+  course: networking
+  lesson: 3
+- term: nibble
+  aliases: [nibble'lar]
+  uz: "4 bit, ya'ni bitta hex raqam. Bir bayt ikkita nibble'dan iborat: IPv4 header'ning birinchi baytida yuqori nibble version, quyi nibble IHL."
+  course: networking
+  lesson: 3
+- term: two's complement
+  aliases: [two's complement'da]
+  uz: "Ishorali butun sonlarni saqlash usuli: yuqori bit 1 bo'lsa son manfiy. 32 bitli 0xfffe0cc8 ishorasiz 4294839496, ishorali esa -127800."
+  course: networking
+  lesson: 3
+- term: fixed-point
+  aliases: []
+  uz: "Kasr qiymatni qat'iy ko'paytiruvchi bilan butun songa aylantirib saqlash: 41.2995 daraja 1e6 ga ko'paytirilib 41299500 bo'ladi. Float'dan ixchamroq va aniq."
+  course: networking
+  lesson: 3
+- term: hex dump
+  aliases: []
+  uz: "Baytlarning o'n oltilik ko'rinishi, odatda offset va ASCII ustuni bilan (tcpdump -XX, xxd, od). Baytlar simdagi tartibda, chapdan o'ngga chiqariladi."
+  course: networking
+  lesson: 3
+- term: latency
+  aliases: [kechikish]
+  uz: "Ma'lumot bir nuqtadan ikkinchisiga yetguncha o'tgan vaqt. Tarmoqda to'rt qismdan yig'iladi: processing, queuing, transmission va propagation delay."
+  course: networking
+  lesson: 4
+- term: RTT
+  aliases: [round-trip time]
+  uz: "Paket yuborilgandan javobi qaytib kelguncha o'tgan vaqt: ikki yo'nalish kechikishi va qarshi tomondagi ishlov. Minimum RTT yo'lning tayanch kechikishi, undan yuqorisi odatda navbat."
+  course: networking
+  lesson: 4
+- term: propagation delay
+  aliases: []
+  uz: "Signalning link bo'ylab masofani bosib o'tish vaqti (masofa / signal tezligi). Tolada 1 km uchun 5 mikrosekund atrofida va bandwidth'ga bog'liq emas."
+  course: networking
+  lesson: 4
+- term: transmission delay
+  aliases: [serialization delay]
+  uz: "Paketning barcha bitlarini link'ga chiqarish uchun kerak vaqt: L * 8 / R (L - paket bayti, R - link bit/s). Tezroq link yoki kichikroq paket uni kamaytiradi."
+  course: networking
+  lesson: 4
+- term: queuing delay
+  aliases: [queueing delay]
+  uz: "Paketning chiqish link'i bo'shashini kutib navbatda turgan vaqti. Yuklamaga nochiziqli bog'liq: yuklama 100% ga yaqinlashganda keskin o'sadi va kechikish tebranishining asosiy manbai."
+  course: networking
+  lesson: 4
+- term: jitter
+  aliases: []
+  uz: "Paketlar kechikishining tebranishi. Asosiy sababi navbat kechikishining o'zgaruvchanligi: bir xil yo'lda ketma-ket paketlar turli vaqtda yetib keladi."
+  course: networking
+  lesson: 4
+- term: traffic intensity
+  aliases: []
+  uz: "Link yuklamasi ρ = L * a / R: kirish tezligi (a paket/s, har biri L bit) ning link tezligi R ga nisbati. ρ 1 ga yaqinlashganda navbat kechikishi keskin o'sadi."
+  course: networking
+  lesson: 4
+- term: LFN
+  aliases: [long fat network, "long, fat network"]
+  uz: "Bandwidth * delay katta bo'lgan yo'l (RFC 7323). Unda 64 KiB oyna throughput'ni cheklaydi, shuning uchun window scaling va katta qabul buferi kerak."
+  course: networking
+  lesson: 4
