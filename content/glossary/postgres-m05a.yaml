@@ -1,0 +1,105 @@
+- term: access method
+  aliases: ["index access method", "AM"]
+  uz: "Indeks turini amalga oshiruvchi modul (btree, hash, gin, gist, brin va boshqalar). Planner va executor unga yagona interfeys orqali murojaat qiladi, indeks ichidagi joylashuv esa metodning o'z ishi."
+  course: postgres
+  lesson: 36
+- term: operator class
+  aliases: ["opclass"]
+  uz: "Ma'lumot turi uchun indeks metodiga qaysi operatorlar va yordamchi funksiyalar bilan ishlashni aytuvchi to'plam. Indeks ustuni qaysi tartib va qidiruv operatorlarini qo'llab-quvvatlashini belgilaydi."
+  course: postgres
+  lesson: 36
+- term: operator family
+  aliases: []
+  uz: "Bir-biriga mos operator class'lar guruhi (masalan, har xil butun son turlari). Turlararo taqqoslash indeksdan foydalanishi uchun operatorlar bir oilada bo'lishi kerak."
+  course: postgres
+  lesson: 36
+- term: support function
+  aliases: ["yordamchi funksiya"]
+  uz: "Operator class'ga biriktirilgan va indeks metodi ichkarida chaqiradigan funksiya. B-tree uchun asosiysi taqqoslash funksiyasi; boshqa raqamlar sort support, skip support kabi vazifalarga ajratilgan."
+  course: postgres
+  lesson: 36
+- term: high key
+  aliases: ["high key tuple"]
+  uz: "B-tree sahifasidagi maxsus birinchi element (haqiqiy ma'lumot emas): shu sahifaga kirishi mumkin bo'lgan kalitlarning yuqori chegarasi. O'ng qo'shnisiga o'tishni hal qilishda ishlatiladi."
+  course: postgres
+  lesson: 37
+- term: pivot tuple
+  aliases: ["pivot"]
+  uz: "B-tree'da qidiruvni yo'naltiruvchi tuple: ichki sahifalardagi elementlar va har sahifaning high key'i. Ular faqat navigatsiya uchun, heap'dagi qatorga ishora qilmaydi."
+  course: postgres
+  lesson: 37
+- term: suffix truncation
+  aliases: []
+  uz: "Sahifa bo'linganda yangi pivot tuple'ga kalitning faqat ajratish uchun yetarli bosh ustunlarini qoldirish. Ichki sahifalar ixchamlashadi, daraxt kichrayadi."
+  course: postgres
+  lesson: 37
+- term: fast root
+  aliases: []
+  uz: "Meta sahifada saqlanadigan qisqartirilgan ildiz: haqiqiy ildizdan pastroq, lekin barcha tirik kalitlar joylashgan daraxt qismining boshi. Qidiruv keraksiz darajalarni o'tkazib yuboradi."
+  course: postgres
+  lesson: 37
+- term: page split
+  aliases: ["sahifa bo'linishi"]
+  uz: "B-tree'da sahifa to'lganda yangi sahifa ajratilib, elementlar ikkiga bo'linishi va ota sahifaga yangi pivot qo'shilishi. Bo'linish bir necha sahifani o'zgartirgani uchun yozuv narxini oshiradi."
+  course: postgres
+  lesson: 38
+- term: posting list
+  aliases: ["posting list tuple"]
+  uz: "B-tree'da bir xil kalitga ega ko'p qatorning heap TID'larini bitta indeks tuple'ida saqlovchi tuzilma. Kalit bir marta yoziladi, shu sabab takrorlanuvchi qiymatlarda indeks kichrayadi."
+  course: postgres
+  lesson: 39
+- term: deduplication
+  aliases: ["dedup", "deduplikatsiya"]
+  uz: "Sahifa to'lib, bo'linishdan oldin bir xil kalitli tuple'larni posting list'ga birlashtirish. deduplicate_items parametri bilan boshqariladi."
+  course: postgres
+  lesson: 39
+- term: bottom-up deletion
+  aliases: []
+  uz: "Version churn paytida sahifa bo'linishidan oldin eski, o'lik versiyalarga ishora qiluvchi indeks yozuvlarini heap'ni tekshirib o'chirish. UPDATE'dan indekslangan ustun o'zgarmaganda sahifa bo'linishini kechiktiradi."
+  course: postgres
+  lesson: 39
+- term: LP_DEAD
+  aliases: ["kill bit"]
+  uz: "Indeks tuple'ining item pointer'idagi belgi: indeks skanerlash paytida heap'da qator hammaga o'lik ekani aniqlansa qo'yiladi. Belgilangan tuple'lar keyingi skanerlarda o'tkazib yuboriladi va sahifa to'lganda sodda o'chirishda tozalanadi."
+  course: postgres
+  lesson: 39
+- term: version churn
+  aliases: []
+  uz: "Bir mantiqiy qatorning UPDATE'lari natijasida ko'p versiya paydo bo'lishi va har biri uchun indeksga yangi yozuv kirishi. Indeks sahifalari keraksiz bo'linadi."
+  course: postgres
+  lesson: 39
+- term: skip scan
+  aliases: ["skip skanerlash"]
+  uz: "Ko'p ustunli B-tree'da bosh ustun bo'yicha shart bo'lmaganda, uning har bir qiymati uchun ichki qidiruvni takrorlab indeksdan foydalanish usuli. PostgreSQL 18 dan bor; bosh ustunda qiymatlar kam bo'lsagina foydali."
+  course: postgres
+  lesson: 40
+- term: index-only scan
+  aliases: ["Index Only Scan"]
+  uz: "So'rov kerakli ustunlarni to'g'ridan-to'g'ri indeksdan oladigan skanerlash turi. Heap'ga faqat visibility map sahifani ko'rinadi deb belgilamaganda boriladi."
+  course: postgres
+  lesson: 41
+- term: visibility map
+  aliases: ["VM"]
+  uz: "Har heap sahifa uchun bitlar xaritasi: all-visible bit sahifadagi hamma qator barcha tranzaksiyalarga ko'rinishini bildiradi. Uni VACUUM o'rnatadi, sahifani o'zgartirish tozalaydi."
+  course: postgres
+  lesson: 41
+- term: covering indeks
+  aliases: ["covering index"]
+  uz: "So'rov uchun kerak bo'lgan hamma ustunni o'z ichiga olgan indeks, shu sabab index-only scan mumkin bo'ladi. Qo'shimcha ustunlar INCLUDE bilan beriladi."
+  course: postgres
+  lesson: 41
+- term: INCLUDE
+  aliases: ["INCLUDE ustunlar", "payload ustun"]
+  uz: "CREATE INDEX'dagi band: ro'yxatdagi ustunlar indeks tuple'ida saqlanadi, lekin kalit va tartibga kirmaydi, noyoblikka ta'sir qilmaydi. Yuqori darajalardan olib tashlanadi."
+  course: postgres
+  lesson: 41
+- term: partial indeks
+  aliases: ["partial index"]
+  uz: "Faqat WHERE predikatiga mos qatorlarni indekslaydigan indeks. Hajmi va yozuv narxi kamayadi; planner uni faqat so'rov sharti predikatni mantiqan taqozo qilsa ishlatadi."
+  course: postgres
+  lesson: 42
+- term: expression indeks
+  aliases: ["expression index", "ifodali indeks"]
+  uz: "Ustun emas, ifoda natijasi (masalan lower(email)) bo'yicha qurilgan indeks. Ifoda IMMUTABLE bo'lishi va so'rovda aynan shunday yozilishi kerak."
+  course: postgres
+  lesson: 42

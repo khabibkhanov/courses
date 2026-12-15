@@ -1,0 +1,130 @@
+- term: hash indeks
+  aliases: ["hash index"]
+  uz: "Qiymatning 4 baytlik hash kodi va TID'ni saqlaydigan indeks. Faqat tenglik (=) qidiruvini qo'llaydi, tartiblash, unique va ko'p ustunli indeks yo'q; kalit o'zi indeksda saqlanmagani uchun natija jadvaldan qayta tekshiriladi (lossy)."
+  course: postgres
+  lesson: 43
+- term: bucket page
+  aliases: ["bucket sahifa"]
+  uz: "Hash indeksda bir xil hash bo'lagiga tushgan yozuvlar saqlanadigan asosiy sahifa. To'lib qolsa, unga overflow page'lar zanjiri ulanadi."
+  course: postgres
+  lesson: 43
+- term: overflow page
+  aliases: ["overflow sahifa"]
+  uz: "Hash indeksda bucket page'ga sig'magan yozuvlar uchun ulanadigan qo'shimcha sahifa. Zanjir uzayganda qidiruv sekinlashadi, uni faqat REINDEX bilan qisqartirish mumkin."
+  course: postgres
+  lesson: 43
+- term: metapage
+  aliases: ["meta sahifa"]
+  uz: "Hash indeksning nolinchi sahifasi: bucket'lar soni, fill factor va boshqa boshqaruv ma'lumotlarini saqlaydi."
+  course: postgres
+  lesson: 43
+- term: GIN
+  aliases: ["Generalized Inverted Index"]
+  uz: "Teskari indeks: har bir kalit (jsonb kaliti, massiv elementi, so'z) uchun u uchragan qatorlar TID ro'yxatini saqlaydi. Bitta qiymatda ko'p kalit bo'lgan ma'lumot uchun mos; faqat bitmap scan qaytaradi."
+  course: postgres
+  lesson: 44
+- term: entry tree
+  aliases: ["entry B-tree"]
+  uz: "GIN indeksining kalitlar daraxti. Har kalit uchun TID ro'yxati (posting list) yoki uning posting tree'iga havola shu daraxtda turadi."
+  course: postgres
+  lesson: 44
+- term: posting tree
+  aliases: []
+  uz: "GIN'da bitta kalit juda ko'p qatorda uchrasa, uning TID'lari entry tree'dagi ro'yxat o'rniga alohida B-tree'da, siqilgan segmentlarda saqlanadi."
+  course: postgres
+  lesson: 44
+- term: pending list
+  aliases: ["GIN pending list"]
+  uz: "fastupdate yoqilganda GIN'ga yangi yozuvlar avval shu qisqa ro'yxatga yoziladi va keyin ommaviy asosiy daraxtga ko'chiriladi. Ro'yxat gin_pending_list_limit'dan oshsa yoki vacuum ishlasa tozalanadi; ro'yxat katta bo'lsa qidiruv sekinlashadi."
+  course: postgres
+  lesson: 44
+- term: fastupdate
+  aliases: []
+  uz: "GIN indeks parametri: yozuvni darhol daraxtga emas, pending list'ga yozadi. Yozish tezlashadi, lekin qidiruv paytida ro'yxatni ham ko'rib chiqish kerak bo'ladi."
+  course: postgres
+  lesson: 44
+- term: jsonb_path_ops
+  aliases: []
+  uz: "jsonb ustidagi GIN uchun opclass: faqat yo'l va qiymat birikmasini (@>, @? va @@ so'rovlari uchun) indekslaydi. jsonb_ops'dan kichikroq va tezroq, lekin ? kabi kalit mavjudligi operatorlarini qo'llamaydi."
+  course: postgres
+  lesson: 44
+- term: GiST
+  aliases: ["Generalized Search Tree"]
+  uz: "Muvozanatli daraxt asosidagi umumiy indeks metodi: oraliqlari bir-birini kesishi mumkin bo'lgan predikatlar (geometriya, diapazonlar, trigram) uchun. Masofa bo'yicha tartiblash (KNN), ko'p ustunli indeks va exclusion constraint'ni qo'llaydi."
+  course: postgres
+  lesson: 45
+- term: SP-GiST
+  aliases: ["space-partitioned GiST"]
+  uz: "Muvozanatsiz, fazoni kesishmaydigan bo'laklarga bo'luvchi daraxtlar (quad-tree, k-d tree, radix tree) uchun indeks metodi. Telefon prefikslari, nuqtalar, matn prefiksi kabi bo'linadigan ma'lumotda yaxshi, ko'p ustunli indeksni qo'llamaydi."
+  course: postgres
+  lesson: 45
+- term: KNN
+  aliases: ["k nearest neighbors", "eng yaqin qo'shnilar"]
+  uz: "ORDER BY col <-> qiymat LIMIT k shaklidagi qidiruv: indeksdan masofa tartibida k ta eng yaqin natijani olish. GiST va SP-GiST qo'llaydi, B-tree'ning oddiy ORDER BY'idan farqli."
+  course: postgres
+  lesson: 45
+- term: exclusion constraint
+  aliases: ["EXCLUDE"]
+  uz: "Unique cheklovning umumlashmasi: ikki qator berilgan operatorlar bo'yicha bir vaqtda mos kelishi mumkin emas (masalan, bron oraliqlari kesishmasligi). Indeks (odatda GiST) orqali ta'minlanadi."
+  course: postgres
+  lesson: 45
+- term: BRIN
+  aliases: ["Block Range Index"]
+  uz: "Jadvalning ketma-ket sahifa bloklari uchun faqat xulosa (masalan, min va max) saqlaydigan juda kichik indeks. Qiymatlar jismoniy tartibga mos kelgan katta jadvallarda ishlaydi, natijani jadvaldan qayta tekshiradi (lossy)."
+  course: postgres
+  lesson: 46
+- term: block range
+  aliases: ["blok diapazoni"]
+  uz: "BRIN indeksi bitta xulosa yozuvi bilan qamrab oladigan ketma-ket jadval sahifalari guruhi. Hajmi pages_per_range parametri bilan belgilanadi."
+  course: postgres
+  lesson: 46
+- term: pages_per_range
+  aliases: []
+  uz: "BRIN indeks parametri: bitta block range nechta sahifani qamrashi (standart 128). Kichik qiymat aniqroq, lekin kattaroq indeks beradi."
+  course: postgres
+  lesson: 46
+- term: unsummarized range
+  aliases: ["xulosasiz diapazon"]
+  uz: "BRIN'da hali xulosa yig'ilmagan block range (masalan, yangi qo'shilgan sahifalar). Qidiruv uni har doim nomzod deb hisoblaydi; vacuum yoki summarize chaqiruvi uni to'ldiradi."
+  course: postgres
+  lesson: 46
+- term: INVALID indeks
+  aliases: ["invalid index", "indisvalid"]
+  uz: "CREATE INDEX CONCURRENTLY xato bilan to'xtaganda qoladigan, planner ishlatmaydigan, lekin yozuvlar tomonidan yangilanishda davom etadigan indeks (pg_index.indisvalid = false). DROP INDEX bilan olib tashlanadi."
+  course: postgres
+  lesson: 47
+- term: CREATE INDEX CONCURRENTLY
+  aliases: ["CIC"]
+  uz: "Jadvalga yozuvlarni bloklamasdan indeks quradigan variant: ikki marta skanerlaydi va eski tranzaksiyalarni kutadi. Tranzaksiya blokida ishlamaydi va xato bo'lsa INVALID indeks qoldiradi."
+  course: postgres
+  lesson: 47
+- term: REINDEX CONCURRENTLY
+  aliases: []
+  uz: "Indeksni yozuvlarni bloklamasdan qayta quradi: yangi indeksni _ccnew nomi bilan yaratib, nomlarni almashtiradi va eskisini o'chiradi. Indeks oid'i o'zgaradi va xatoda _ccnew yoki _ccold qoldiqlari qolishi mumkin."
+  course: postgres
+  lesson: 47
+- term: write amplification
+  aliases: ["yozuv kuchayishi"]
+  uz: "Bitta mantiqiy o'zgarish bir nechta jismoniy yozuvga aylanishi: har bir indeks har yangi qator uchun alohida yoziladi. Indeks soni ko'paygan sari INSERT va non-HOT UPDATE qimmatlashadi."
+  course: postgres
+  lesson: 48
+- term: idx_scan
+  aliases: ["pg_stat_user_indexes"]
+  uz: "pg_stat_user_indexes dagi hisoblagich: indeks bo'yicha nechta qidiruv boshlangani. 0 qiymat o'chirishga nomzod belgisi, lekin statistika nollanishi, replikalar va cheklov indekslari sababli isbot emas."
+  course: postgres
+  lesson: 48
+- term: collation
+  aliases: ["saralash qoidasi"]
+  uz: "Matn qiymatlarini solishtirish va tartiblash qoidasi (C, ICU, libc). B-tree indeksi tartibini collation belgilaydi, shuning uchun collation o'zgarsa indekslarni REINDEX bilan qayta qurish kerak."
+  course: postgres
+  lesson: 49
+- term: text_pattern_ops
+  aliases: ["varchar_pattern_ops", "bpchar_pattern_ops"]
+  uz: "Matn ustuni B-tree opclass'i: qiymatlarni locale qoidalarisiz, belgi-belgi solishtiradi. Non-C collation'da LIKE 'abc%' va tenglikni tezlashtiradi, lekin <, > va ORDER BY uchun yaramaydi."
+  course: postgres
+  lesson: 49
+- term: trigram
+  aliases: ["trigraf"]
+  uz: "Matndagi uch ketma-ket belgidan iborat bo'lak (har so'z oldiga ikki, orqasiga bitta bo'sh joy qo'shiladi). pg_trgm trigram'larni indekslab, LIKE '%x%', ILIKE, regex va o'xshashlik qidiruvini tezlashtiradi."
+  course: postgres
+  lesson: 49
