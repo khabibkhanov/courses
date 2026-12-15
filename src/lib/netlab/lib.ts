@@ -83,6 +83,7 @@ export const net = (() => {
       return this.offset >= this.bytes.length;
     }
     private need(n: number) {
+      if (!Number.isInteger(n) || n < 0) throw new Error(`Reader: noto'g'ri uzunlik ${n}`);
       if (this.offset + n > this.bytes.length) throw new Error(`Reader: ${this.offset}-baytdan ${n} bayt o'qib bo'lmaydi (uzunlik ${this.bytes.length})`);
     }
     u8() {
@@ -349,6 +350,7 @@ export const net = (() => {
       const tos = r.u8();
       const totalLength = r.u16(), id = r.u16(), ff = r.u16(), ttl = r.u8(), protocol = r.u8(), csum = r.u16();
       const src = ip4Format(r.take(4)), dst = ip4Format(r.take(4));
+      if (ihl < 5) throw new Error(`IPv4: IHL ${ihl} (kamida 5 bo'lishi kerak, RFC 791)`);
       const options = r.take(ihl * 4 - 20);
       const header = b.subarray(0, ihl * 4);
       const payload = b.slice(ihl * 4, Math.min(totalLength, b.length));
@@ -480,6 +482,7 @@ export const net = (() => {
         continue;
       }
       const len = r.u8();
+      if (len < 2) throw new Error(`TCP option ${kind}: uzunlik ${len} (kamida 2 bo'lishi kerak, RFC 9293 3.1)`);
       const data = r.take(len - 2);
       const d = new Reader(data);
       if (kind === 2) o.mss = d.u16();
@@ -1431,6 +1434,7 @@ export const net = (() => {
     routes: Route[] = [];
     arpCache = new Map<number, string>();
     private arpWait = new Map<number, IpPacket[]>();
+    private arpTimer = new Map<number, number>();
     udpHandlers = new Map<number, (msg: { src: string; srcPort: number; dstPort: number; data: unknown; size: number }) => void>();
     tcp: TcpStack;
     icmpLog: { type: string; from: string; data?: unknown }[] = [];
@@ -1471,15 +1475,19 @@ export const net = (() => {
     routingTable() {
       return this.routes.map((r) => ({ prefix: r.prefix.toString(), via: r.via !== undefined ? ip4Format(r.via) : "", iface: r.iface ? r.iface.name : "", metric: r.metric }));
     }
-    private ownsIp(d: string) {
+    ownsIp(d: string) {
       const n = ip4Parse(d);
       return this.ifaces.some((i) => i.ip === n) || d === "127.0.0.1";
     }
+    /** dst ga ketadigan paketning manba manzili: chiqish interfeysining IP'si. */
+    sourceFor(dst: string): string {
+      const r = this.lookup(dst);
+      const out = r ? this.egress(r) : undefined;
+      return out?.iface.ip !== undefined ? ip4Format(out.iface.ip) : this.ip ?? "0.0.0.0";
+    }
     /** Yuqori qatlamdan paket yuborish (src avtomatik). */
     sendIp(p: { dst: string; proto: string; data?: unknown; size?: number; ttl?: number; src?: string; df?: boolean; ecn?: boolean }) {
-      const r = this.lookup(p.dst);
-      const out = r ? this.egress(r) : undefined;
-      const src = p.src ?? (out?.iface.ip !== undefined ? ip4Format(out.iface.ip) : this.ip ?? "0.0.0.0");
+      const src = p.src ?? this.sourceFor(p.dst);
       const pkt: IpPacket = { src, dst: p.dst, ttl: p.ttl ?? 64, proto: p.proto, data: p.data, size: (p.size ?? 0) + 20, id: ++this.ipId, df: p.df, ecn: p.ecn };
       if (this.sim.trace) this.sim.log(`${this.name}: ${describe(pkt)}`);
       if (this.ownsIp(p.dst)) {
@@ -1528,9 +1536,23 @@ export const net = (() => {
         waiting.push(pkt);
         return;
       }
-      this.arpWait.set(nextHop, [pkt]);
-      if (this.sim.trace) this.sim.log(`${this.name}: ARP who-has ${ip4Format(nextHop)} tell ${ip4Format(iface.ip ?? 0)}`);
-      iface.send({ l2: "arp", op: "request", srcMac: iface.mac, dstMac: "ff:ff:ff:ff:ff:ff", spa: ip4Format(iface.ip ?? 0), tpa: ip4Format(nextHop), size: 28 });
+      const queue = [pkt];
+      this.arpWait.set(nextHop, queue);
+      // Linux kabi: so'rov 1 s oraliq bilan 3 marta; javob bo'lmasa navbat tashlanadi,
+      // keyingi paket ARP'ni qaytadan boshlaydi (birinchi so'rov yo'qolsa host abadiy "qora tuynuk" bo'lmasin).
+      const ask = (left: number) => {
+        if (this.arpWait.get(nextHop) !== queue) return;
+        if (left === 0) {
+          this.arpWait.delete(nextHop);
+          this.arpTimer.delete(nextHop);
+          if (this.sim.trace) this.sim.log(`${this.name}: ARP ${ip4Format(nextHop)} javob bermadi, ${queue.length} paket tashlandi`);
+          return;
+        }
+        if (this.sim.trace) this.sim.log(`${this.name}: ARP who-has ${ip4Format(nextHop)} tell ${ip4Format(iface.ip ?? 0)}`);
+        iface.send({ l2: "arp", op: "request", srcMac: iface.mac, dstMac: "ff:ff:ff:ff:ff:ff", spa: ip4Format(iface.ip ?? 0), tpa: ip4Format(nextHop), size: 28 });
+        this.arpTimer.set(nextHop, this.sim.after(1000, () => ask(left - 1)));
+      };
+      ask(3);
     }
     receive(iface: Iface, raw: Packet) {
       if (raw.l2 === "arp") {
@@ -1543,6 +1565,8 @@ export const net = (() => {
         const waiting = this.arpWait.get(spa);
         if (waiting) {
           this.arpWait.delete(spa);
+          this.sim.cancel(this.arpTimer.get(spa));
+          this.arpTimer.delete(spa);
           for (const p of waiting) iface.send({ ...p, srcMac: iface.mac, dstMac: raw.srcMac, l2: "ip" });
         }
         return;
@@ -1585,7 +1609,7 @@ export const net = (() => {
           this.sendIp({ dst: pkt.src, proto: "icmp", data: { type: "echo-reply", id: d.id, seq: d.seq, sentAt: (d as { sentAt?: number }).sentAt }, size: pkt.size! - 20 });
           return;
         }
-        this.onIcmp?.(pkt);
+        if (!this.matchPing(pkt)) this.onIcmp?.(pkt);
         const original = (d as { original?: { proto: string; data: { srcPort?: number } } }).original;
         if (original?.proto === "tcp") this.tcp.icmp(pkt);
         return;
@@ -1599,19 +1623,27 @@ export const net = (() => {
       }
       if (pkt.proto === "tcp") this.tcp.input(pkt);
     }
+    private pendingPings: { id: number; seq: number; sentAt: number; cb?: (r: { rtt: number; from: string; type: string }) => void }[] = [];
+    /** Kutilayotgan ping'ga (id, seq) mos javob bo'lsa uni yopadi va true qaytaradi. */
+    private matchPing(p: IpPacket): boolean {
+      const d = p.data as { type: string; id?: number; seq?: number; original?: { data?: { id?: number; seq?: number } } };
+      // Bir xil (id, seq) bilan bir nechta ping kutilayotgan bo'lsa javob eng oxirgisiga beriladi.
+      let i = this.pendingPings.length - 1;
+      while (i >= 0) {
+        const w = this.pendingPings[i];
+        if ((d.type === "echo-reply" && d.id === w.id && d.seq === w.seq) || (d.original?.data?.id === w.id && d.original?.data?.seq === w.seq)) break;
+        i--;
+      }
+      if (i < 0) return false;
+      const [w] = this.pendingPings.splice(i, 1);
+      w.cb?.({ rtt: this.sim.now - w.sentAt, from: p.src, type: d.type });
+      return true;
+    }
     /** ping: echo-request yuboradi, javob kelganda cb(rtt ms) chaqiriladi. */
     ping(dst: string, opts: { id?: number; seq?: number; ttl?: number; size?: number; df?: boolean } = {}, cb?: (r: { rtt: number; from: string; type: string }) => void) {
       const sentAt = this.sim.now;
       const id = opts.id ?? 1, seq = opts.seq ?? 1;
-      const prev = this.onIcmp;
-      this.onIcmp = (p) => {
-        const d = p.data as { type: string; id?: number; seq?: number; original?: { data?: { id?: number; seq?: number } } };
-        const match = (d.type === "echo-reply" && d.id === id && d.seq === seq) || (d.original?.data?.id === id && d.original?.data?.seq === seq);
-        if (match) {
-          this.onIcmp = prev;
-          cb?.({ rtt: this.sim.now - sentAt, from: p.src, type: d.type });
-        } else prev?.(p);
-      };
+      this.pendingPings.push({ id, seq, sentAt, cb });
       this.sendIp({ dst, proto: "icmp", ttl: opts.ttl, df: opts.df, data: { type: "echo-request", id, seq, sentAt }, size: 8 + (opts.size ?? 56) });
     }
     udpBind(port: number, handler: (msg: { src: string; srcPort: number; dstPort: number; data: unknown; size: number }) => void) {
@@ -1876,7 +1908,9 @@ export const net = (() => {
     mss?: number;
     /** Qabul qiluvchi buferi (bayt), e'lon qilinadigan oyna shundan. */
     rcvBuf?: number;
-    cc?: "reno" | "newreno" | "cubic" | "bbr" | CongestionControl;
+    /** Algoritm nomi, obyekt yoki fabrika. Obyekt holati ulanishlar orasida umumiy bo'ladi:
+     *  listen() da bir nechta ulanish uchun fabrika bering, masalan `cc: () => net.cc.bbr()`. */
+    cc?: "reno" | "newreno" | "cubic" | "bbr" | CongestionControl | (() => CongestionControl);
     initialCwnd?: number;
     nagle?: boolean;
     delayedAck?: number | false;
@@ -1904,7 +1938,7 @@ export const net = (() => {
     }
     connect(dst: string, dstPort: number, opts: TcpOpts & { srcPort?: number; isn?: number } = {}) {
       const srcPort = opts.srcPort ?? this.nextPort++;
-      const c = new TcpConn(this, this.host.ip ?? "0.0.0.0", srcPort, dst, dstPort, opts);
+      const c = new TcpConn(this, this.host.ownsIp(dst) ? dst : this.host.sourceFor(dst), srcPort, dst, dstPort, opts);
       this.conns.set(c.key, c);
       c.open(opts.isn ?? 0);
       return c;
@@ -1999,7 +2033,7 @@ export const net = (() => {
       this.minRto = opts.minRto ?? 200; // Linux TCP_RTO_MIN; RFC 6298 tavsiyasi 1 s
       this.rto = opts.initialRto ?? 1000; // RFC 6298: 1 s
       const cc = opts.cc ?? "cubic";
-      this.cc = typeof cc === "object" ? cc : cc === "reno" ? reno(false) : cc === "newreno" ? reno(true) : cc === "bbr" ? bbr() : cubic();
+      this.cc = typeof cc === "function" ? cc() : typeof cc === "object" ? cc : cc === "reno" ? reno(false) : cc === "newreno" ? reno(true) : cc === "bbr" ? bbr() : cubic();
       this.cc.init(this);
       this.nagle = opts.nagle ?? true;
       this.delayedAck = opts.delayedAck ?? 40;
@@ -2048,8 +2082,10 @@ export const net = (() => {
         this.sim.cancel(this.dackTimer);
         this.dackTimer = undefined;
       }
-      this.stack.host.sendIp({ dst: this.remoteIp, proto: "tcp", data: full, size: 20 + full.len + (full.mss ? 12 : 0), ecn: this.ecnOk && full.len > 0 && !retransmit });
+      this.stack.host.sendIp({ src: this.localIp, dst: this.remoteIp, proto: "tcp", data: full, size: 20 + full.len + (full.mss ? 12 : 0), ecn: this.ecnOk && full.len > 0 && !retransmit });
     }
+    /** Oxirgi SYN (yoki SYN-ACK) yuborilgan vaqt: handshake RTT namunasi uchun. */
+    private synSentAt = 0;
     open(isn: number) {
       this.iss = isn;
       this.sndUna = isn;
@@ -2061,6 +2097,7 @@ export const net = (() => {
     private sendSyn(ack: boolean) {
       // RFC 3168 6.1.1: ECN-setup SYN da ECE va CWR, SYN-ACK da faqat ECE.
       const ecnSyn = ack ? this.ecnOk : !!this.opts.ecn;
+      this.synSentAt = this.sim.now;
       this.emit({ seq: this.iss, ack: ack ? this.rcvNxt : 0, flags: ack ? "SA" : "S", len: 0, mss: this.mss, wscale: this.myWscale, sackOk: this.opts.sack !== false, win: Math.min(0xffff, this.rcvBuf), ece: ecnSyn || undefined, cwr: (!ack && ecnSyn) || undefined });
       this.armRto();
     }
@@ -2085,11 +2122,14 @@ export const net = (() => {
     private close(reason?: string) {
       if (reason) this.error = reason;
       for (const t of [this.rtoTimer, this.dackTimer, this.kaTimer, this.readTimer, this.twTimer]) this.sim.cancel(t);
+      // Yarim ochiq ulanish qanday yopilmasin (RST yoki timeout), backlog'dagi joyi bo'shaydi.
+      if (this.listener && this.state === "SYN-RECEIVED") this.listener.pending--;
       this.setState("CLOSED");
       this.stack.conns.delete(this.key);
     }
     private pump() {
-      if (!["ESTABLISHED", "CLOSE-WAIT"].includes(this.state)) return;
+      // FIN yuborilgan holatlarda ham: RTO'dan keyin ma'lumot va FIN qayta yuboriladi.
+      if (!["ESTABLISHED", "CLOSE-WAIT", "FIN-WAIT-1", "CLOSING", "LAST-ACK"].includes(this.state)) return;
       for (;;) {
         const inFlight = this.sackRecovery ? this.pipe() : this.sndNxt - this.sndUna;
         const can = Math.min(this.cwnd - inFlight, this.sndWnd - (this.sndNxt - this.sndUna));
@@ -2130,7 +2170,8 @@ export const net = (() => {
         this.emit({ seq: this.sndNxt, ack: this.rcvNxt, flags: "FA", len: 0 });
         this.sndNxt += 1;
         this.sndMax = Math.max(this.sndMax, this.sndNxt);
-        this.setState(this.state === "ESTABLISHED" ? "FIN-WAIT-1" : "LAST-ACK");
+        if (this.state === "ESTABLISHED") this.setState("FIN-WAIT-1");
+        else if (this.state === "CLOSE-WAIT") this.setState("LAST-ACK");
         this.armRto(false);
       }
     }
@@ -2171,8 +2212,7 @@ export const net = (() => {
       this.sendBuf += Math.max(0, pending);
       if (this.finSent && this.finSeq >= this.sndUna) {
         this.finSent = false;
-        this.finQueued = true;
-        this.setState(this.state === "FIN-WAIT-1" ? "ESTABLISHED" : this.state === "LAST-ACK" ? "CLOSE-WAIT" : this.state);
+        this.finQueued = true; // holat o'zgarmaydi: FIN-WAIT-1/CLOSING/LAST-ACK da qolib, FIN qayta yuboriladi
       }
       this.sndNxt = this.sndUna;
       this.retxd = [];
@@ -2211,7 +2251,6 @@ export const net = (() => {
       this.armKeepalive();
       if (s.flags.includes("R")) {
         if (this.state === "SYN-SENT") return this.close("ECONNREFUSED");
-        if (this.listener && this.state === "SYN-RECEIVED") this.listener.pending--;
         return this.close("ECONNRESET");
       }
       if (this.state === "CLOSED" && s.flags === "S") {
@@ -2238,7 +2277,7 @@ export const net = (() => {
           this.sndWnd = s.win;
           this.sim.cancel(this.rtoTimer);
           this.rtoTimer = undefined;
-          if (this.backoff === 0) this.updateRtt(this.sim.now - (this.trace[0]?.t ?? 0));
+          if (this.backoff === 0) this.updateRtt(this.sim.now - this.synSentAt);
           else if (this.rto > 3000) this.cwnd = this.mss; // RFC 6298 5.7: SYN qayta yuborilgan bo'lsa IW = 1
           this.backoff = 0;
           this.rto = this.srtt !== undefined ? this.rto : Math.max(this.minRto, 1000);

@@ -8,6 +8,9 @@ import { splitSql } from "@/lib/sql-split";
 import { pgBundles } from "@/lib/pg-extensions";
 import { NET_PRELUDE } from "@/lib/netlab/prelude.generated";
 
+// `${NET_PRELUDE};\n` o'quvchi kodidan oldin qo'shadigan satrlar soni.
+const NET_PRELUDE_LINES = NET_PRELUDE.split("\n").length;
+
 export type { RunLang };
 export type Output =
   | { kind: "out" | "err" | "info" | "in"; text: string }
@@ -81,7 +84,11 @@ const check = (name, fn) => pending.push((async () => {
 // Kutilayotgan setTimeout'lar: kod tugagach ham ular bajarilib bo'lguncha natija yopilmaydi (vaqt chegarasi baribir bor).
 const live = new Set();
 let idle = () => {};
-const report = (err) => postMessage({ type: "out", out: { kind: "err", text: String((err && err.stack) || err) } });
+// net bloklarida o'quvchi kodidan oldin kutubxona turadi: stack'dagi satr raqamlari o'quvchi kodiga qaytariladi
+// (new Function sarlavhasi va async o'ram 3 satr qo'shadi).
+let lineOffset = 0;
+const fixLines = (t) => lineOffset ? t.replace(/<anonymous>:(\\d+):(\\d+)/g, (m, l, c) => { const n = +l - 3 - lineOffset; return n > 0 ? "satr " + n + ":" + c : "net kutubxonasi"; }) : t;
+const report = (err) => postMessage({ type: "out", out: { kind: "err", text: fixLines(String((err && err.stack) || err)) } });
 const nativeSet = setTimeout.bind(self), nativeClear = clearTimeout.bind(self);
 self.setTimeout = (fn, ms, ...args) => {
   const id = nativeSet(() => {
@@ -95,6 +102,7 @@ self.setTimeout = (fn, ms, ...args) => {
 self.clearTimeout = (id) => { live.delete(id); nativeClear(id); if (!live.size) idle(); };
 self.addEventListener("unhandledrejection", (e) => report("Ushlanmagan xato (Promise): " + ((e.reason && e.reason.message) || e.reason)));
 self.onmessage = async (e) => {
+  lineOffset = e.data.lineOffset || 0;
   try {
     const exports = {};
     const require = (m) => { throw new Error("import/require bu yerda ishlamaydi: " + m); };
@@ -108,7 +116,7 @@ self.onmessage = async (e) => {
       await Promise.all(pending);
     } while (live.size);
   } catch (err) {
-    postMessage({ type: "out", out: { kind: "err", text: err && err.stack ? String(err.stack).split("\\n    at new Function")[0] : String(err) } });
+    postMessage({ type: "out", out: { kind: "err", text: err && err.stack ? fixLines(String(err.stack).split("\\n    at new Function")[0]) : String(err) } });
   }
   postMessage({ type: "done" });
 };`;
@@ -461,12 +469,14 @@ export function run(
   const cancelSignal = new Promise<null>((resolve) => (cancel = () => resolve(null)));
   const done = (async () => {
     let source = code;
+    let lineOffset = 0;
     if (kind === "js") {
       try {
         // JS/TS'da testlar kod bilan bitta scope'da: o'quvchining funksiyalari testlarga ko'rinadi.
         source = await transpile(tests ? `${code}\n;\n${tests}` : code, lang !== "js");
         // `net` kutubxonasi o'quvchi kodidan oldin, o'sha scope'da (sintaksis xatosi satr raqamlari o'quvchi kodiga mos qoladi).
         if (lang === "net") source = `${NET_PRELUDE};\n${source}`;
+        if (lang === "net") lineOffset = NET_PRELUDE_LINES;
       } catch (err) {
         onOutput({ kind: "err", text: `Sintaksis xatosi: ${(err as Error).message}` });
         return;
@@ -492,14 +502,14 @@ export function run(
     }
     try {
       if (cancelled) return;
-      await execute(source);
+      await execute(source, lineOffset);
     } finally {
       release();
     }
   })();
   return { done, stop: () => stop() };
 
-  async function execute(source: string) {
+  async function execute(source: string, lineOffset = 0) {
     const { worker, ready, loaded } = acquire(kind);
     const firstLoad = !loaded;
     if (firstLoad) onLoading(true);
@@ -537,7 +547,7 @@ export function run(
           resolve();
         }
       };
-      worker.postMessage({ code: source, tests: kind === "python" || kind === "pg" ? tests : undefined, stdin, argv, files });
+      worker.postMessage({ code: source, lineOffset, tests: kind === "python" || kind === "pg" ? tests : undefined, stdin, argv, files });
     });
   }
 }

@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "tsx scripts/validate.ts && tsx scripts/migrate.ts && tsx scripts/search-index.mts && next build",
+    "build": "node scripts/build-netlab.mjs --check && tsx scripts/validate.ts && tsx scripts/migrate.ts && tsx scripts/search-index.mts && next build",
     "start": "next start",
     "lint": "eslint",
-    "validate": "tsx scripts/validate.ts",
+    "validate": "node scripts/build-netlab.mjs --check && tsx scripts/validate.ts",
     "migrate": "tsx scripts/migrate.ts",
     "search-index": "tsx scripts/search-index.mts"
   },
