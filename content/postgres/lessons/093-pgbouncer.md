@@ -149,7 +149,7 @@ PgBouncer hujjatidagi "xususiyatlar xaritasi" ning umumiy ma'nosi: sessiya holat
 - `ON COMMIT PRESERVE ROWS` temp jadvallar va sessiyaga bog'liq obyektlar;
 - `LOAD`, rol sozlamalari (login paytida qo'llanadi) va `SET ROLE` natijasi.
 
-PgBouncer'ning yangi versiyalari protokol darajasidagi nomli prepared statement'larni kuzatish imkoniyatini bergan (sozlama `max_prepared_statements`); bu versiyaga bog'liq imkoniyat, ishlatayotgan versiyangiz hujjatidan tekshiring. SQL darajasidagi `PREPARE` esa baribir sessiyaga bog'liq. Drayver tomonida yechim: nomli statement'larni o'chirish (Prisma uchun ulanish satriga `pgbouncer=true` parametri qo'shiladi, 94-darsda) yoki session rejimi.
+PgBouncer'ning yangi versiyalari protokol darajasidagi nomli prepared statement'larni kuzatish imkoniyatini bergan (sozlama `max_prepared_statements`); bu versiyaga bog'liq imkoniyat, ishlatayotgan versiyangiz hujjatidan tekshiring. SQL darajasidagi `PREPARE` esa baribir sessiyaga bog'liq. Drayver tomonida yechim: nomli statement'larni o'chirish (Prisma'da eski versiyalarda ulanish satriga `pgbouncer=true` parametri kerak edi, 94-darsda) yoki session rejimi.
 
 ## Chuqurroq: pool o'lchami, navbat va admin konsol
 
@@ -157,7 +157,7 @@ PgBouncer'ning yangi versiyalari protokol darajasidagi nomli prepared statement'
 
 PostgreSQL jarayon modelida (1-dars) parallel faol backend'lar soni CPU yadrolari va disk parallelligidan oshganda, ular bir-birini kutadi: lock, I/O, kontekst almashinuvi. Shuning uchun ish ko'p klient bo'lsa ham, serverda bir vaqtda ishlaydigan so'rovlar soni cheklangan bo'lgani yaxshi: ortiqchasi pooler'dagi navbatda kutadi, bu PostgreSQL ichidagi raqobatdan arzon. Aniq son yo'q: u yuklama va uskunaga bog'liq. Qoida: kichikdan boshlang (server yadrolari sonining bir necha baravari), `cl_waiting` va javob vaqtini kuzating, keyin oshiring.
 
-Hisob qoidasi (6-darsdagi byudjet): serverdagi oddiy ulanishlar `max_connections - superuser_reserved_connections - reserved_connections`, shundan ilova pool'lari yig'indisi (barcha pooler nusxalari, har biri `default_pool_size` ni har (baza, foydalanuvchi) juftligi uchun ishlatadi) va zaxira: migratsiya, monitoring, admin. Laboratoriyada bu uchta sozlama: 100, 3 va 0.
+Hisob qoidasi (6-darsdagi byudjet): serverdagi oddiy ulanishlar `max_connections - superuser_reserved_connections - reserved_connections`, shundan ilova pool'lari yig'indisi (barcha pooler nusxalari, har biri `default_pool_size` ni har (baza, foydalanuvchi) juftligi uchun ishlatadi) va zaxira: migratsiya, monitoring, admin. Default'lar mos ravishda 100, 3 va 0 (6-dars).
 
 ### Sozlamalar guruhlari
 

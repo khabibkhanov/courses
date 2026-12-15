@@ -202,7 +202,7 @@ Uch qoida: `finally` ichida `release`; xatoda `ROLLBACK`; tranzaksiya ichida tas
 
 `client.query(text, values)` extended protocol (Parse, Bind, Execute) bilan ishlaydi: SQL matni va qiymatlar alohida yuboriladi, qiymat hech qachon SQL sifatida tahlil qilinmaydi. Shuning uchun parametrli so'rov SQL injection'ga qarshi, string birlashtirish esa yo'q. `$1` faqat qiymat o'rnida ishlaydi: jadval nomi yoki `ORDER BY` ustuni parametr bo'la olmaydi.
 
-Query config'ga `name` berilsa, node-pg uni nomli prepared statement sifatida ishlatadi va hujjatga ko'ra reja **har ulanishda alohida** keshlanadi: client uni faqat birinchi marta Parse qiladi. Bu 62-darsdagi sessiya ichidagi prepared statement. PgBouncer transaction rejimida u ulanish almashganda yo'qoladi (93-dars), shuning uchun pooler ortida nomli so'rovlardan voz kechiladi yoki pooler buni qo'llab-quvvatlashi kerak. Hujjat o'zi ham tavsiya qiladi: ko'p so'rov prepared statement'dan sezilarli yutmaydi, ularni juda murakkab va tez-tez ishlaydigan so'rovlar uchun ishlating.
+Query config'ga `name` berilsa, node-pg uni nomli prepared statement sifatida ishlatadi va hujjatga ko'ra reja **har ulanishda alohida** keshlanadi: client uni faqat birinchi marta Parse qiladi. Bu 62-darsdagi sessiya ichidagi prepared statement. PgBouncer transaction rejimida u ulanish almashganda yo'qoladi (93-dars), shuning uchun pooler ortida nomli so'rovlardan voz kechiladi yoki pooler buni qo'llab-quvvatlashi kerak. Ko'p so'rov prepared statement'dan sezilarli yutmaydi: uni faqat juda murakkab va tez-tez ishlaydigan so'rovlar uchun o'lchab ko'rib ishlating.
 
 ### N+1: nima va nega yashirin
 

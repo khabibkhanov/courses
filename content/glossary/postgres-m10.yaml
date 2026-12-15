@@ -25,7 +25,7 @@
   lesson: 92
 - term: effective_io_concurrency
   aliases: []
-  uz: "Bitmap heap scan kabi operatsiyalarda disk o'qishni oldindan (prefetch) so'rash chuqurligini belgilovchi parametr. PostgreSQL 19 da default 16; qiymatni qurilma imkoniyatiga qarab o'lchab tanlash kerak."
+  uz: "Bitta sessiya bir vaqtda boshlashga urinadigan asinxron I/O so'rovlari sonini belgilovchi parametr (0 ularni o'chiradi). PostgreSQL 19 da default 16; qiymatni qurilma imkoniyatiga qarab o'lchab tanlash kerak."
   course: postgres
   lesson: 92
 - term: transaction pooling

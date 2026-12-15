@@ -155,7 +155,7 @@ v7 ham ideal emas. Millisekundga ko'p qator tushsa, ularning tartibi sub-millise
 Kalitdan tashqari ham bir necha qaror hajm va xatti-harakatga ta'sir qiladi:
 
 - Vaqt uchun `timestamptz`: `timestamp` bilan bir xil 8 bayt, lekin vaqt zonasini to'g'ri qayta ishlaydi. Zonasiz turni faqat hamma joyda zona ma'nosiz bo'lgan holda ishlating.
-- Pul va aniq hisob uchun `numeric`: o'zgaruvchan uzunlik, laboratoriyada kichik qiymat 12 bayt (12345.67). `float8` taxminiy hisob va yig'indida xato to'playdi.
+- Pul va aniq hisob uchun `numeric`: o'zgaruvchan uzunlik (hajmi raqamlar soniga bog'liq), lekin aniq. `float8` taxminiy hisob va yig'indida xato to'playdi.
 - Matn uchun `text`: PostgreSQL'da `varchar(n)` ga nisbatan ishlash farqi yo'q, `n` faqat cheklov. Qat'iy uzunlik kerak bo'lsa `CHECK` ishlating.
 - `boolean` 1 bayt, lekin alignment sababli qo'shni ustunlar bilan padding hosil qilishi mumkin: ustunlar tartibi (10-dars) qator hajmini o'zgartiradi. Katta jadvalda keng ustunlarni (8 bayt) boshiga, kichiklarini oxiriga qo'ying.
 - Cheklangan qiymatlar to'plami uchun alohida lug'at jadvali (`smallint` kalit) yoki `CHECK` yetarli: enum qiymatlarini keyin olib tashlab bo'lmaydi.

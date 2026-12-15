@@ -160,7 +160,7 @@ Hisob misoli, default'lar bilan: `max_connections` 100, `work_mem` 4MB, `hash_me
 
 ### Planner
 
-`random_page_cost` default 4.0, `seq_page_cost` 1.0. Hujjat sababini yozadi: tasodifiy o'qish sekvensialdan ancha qimmat, lekin indeks o'qishlarining ko'pi keshda deb taxmin qilinib, 4.0 olingan. Qiymatni pasaytirish indeks skanlarini afzal qiladi; ma'lumot to'liq keshda yoki tez SSD'da bo'lsa bu asosli. Qiymat tablespace bo'yicha alohida ham berilishi mumkin. `effective_io_concurrency` PostgreSQL 19 da default 16 (bitmap heap scan va boshqa operatsiyalarda oldindan o'qish chuqurligi). `default_statistics_target` (default 100) ustun statistikasi aniqligini oshiradi, `ANALYZE` narxini ham (53-darsda). `jit` PostgreSQL 19 da default off: release notes sababini aytadi, costing ishonchsiz bo'lib chiqqan; ko'p katta analitik so'rovli saytlar uni o'zi yoqishi kerak (63-darsda).
+`random_page_cost` default 4.0, `seq_page_cost` 1.0. Hujjat sababini yozadi: tasodifiy o'qish sekvensialdan ancha qimmat, lekin indeks o'qishlarining ko'pi keshda deb taxmin qilinib, 4.0 olingan. Qiymatni pasaytirish indeks skanlarini afzal qiladi; ma'lumot to'liq keshda yoki tez SSD'da bo'lsa bu asosli. Qiymat tablespace bo'yicha alohida ham berilishi mumkin. `effective_io_concurrency` PostgreSQL 19 da default 16 (bitta sessiya bir vaqtda boshlashga urinadigan asinxron I/O so'rovlari soni; 0 ularni o'chiradi). `default_statistics_target` (default 100) ustun statistikasi aniqligini oshiradi, `ANALYZE` narxini ham (53-darsda). `jit` PostgreSQL 19 da default off: release notes sababini aytadi, costing ishonchsiz bo'lib chiqqan; ko'p katta analitik so'rovli saytlar uni o'zi yoqishi kerak (63-darsda).
 
 ### Autovacuum
 

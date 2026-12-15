@@ -24,7 +24,7 @@ quiz:
     options:
       - "BRIN har qanday so'rovni btree'dan tezroq bajaradi"
       - "BRIN noyoblikni ham ta'minlaydi"
-      - "BRIN har blok diapazoni uchun faqat min/max saqlaydi, shuning uchun indeks juda kichik (laboratoriyada btree'dan ikki baravar kichik, PK'dan o'n baravar), tartibli ma'lumotda esa kerakli bloklarni yaxshi tanlaydi"
+      - "BRIN har blok diapazoni uchun faqat min/max saqlaydi, shuning uchun indeks juda kichik (laboratoriyada btree'dan ikki baravar kichik, PK'dan o'n baravardan ko'p kichik), tartibli ma'lumotda esa kerakli bloklarni yaxshi tanlaydi"
       - "BRIN partition pruning o'rnini bosadi"
     answer: 2
     explain: "BRIN lossy: u blok diapazonlarini tanlaydi, qatorlarni emas. Foydasi jadval tartibi qiymat bilan korrelyatsiyalangan bo'lganda. Korrelyatsiya buzilsa (masalan, ko'p UPDATE yoki tartibsiz yuklash) diapazonlar keng bo'ladi va BRIN foydasiz. Laboratoriyadagi o'lchamlar shu ma'lumotga xos."
@@ -56,9 +56,9 @@ quiz:
     options:
       - "Barcha ustunlarni text qilish"
       - "Hamma ustunni NOT NULL'dan chiqarish"
-      - "Ustunlarni bir xil hajmli guruhlarga, kattalari oldinga tartiblash (ts, device_id, lat, lon, speed): align padding kamayadi; laboratoriyada 50 o'rniga 46 bayt"
       - "Faqat double precision ishlatish"
-    answer: 2
+      - "Ustunlarni bir xil hajmli guruhlarga, kattalari oldinga tartiblash (ts, device_id, lat, lon, speed): align padding kamayadi; laboratoriyada 50 o'rniga 46 bayt"
+    answer: 3
     explain: "10-darsdagi alignment qoidasi: 8 baytli ustun 8 ga tekislanadi. device_id int dan keyin timestamptz kelsa, 4 bayt padding qoladi. Tartibni o'zgartirish bepul va har qatorda tejaydi; 43 milliondan ortiq qatorli sutkalik partitsiyada bu sezilarli."
   - q: "Partition'langan jadvalga katta yuklashdan so'ng so'rovlar noto'g'ri reja tanlayapti. Autovacuum bu yerda nima qiladi?"
     options:

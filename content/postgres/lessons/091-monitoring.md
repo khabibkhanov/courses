@@ -185,7 +185,7 @@ Laboratoriyada ham view'lar mavjud, ustunlarini katalogdan o'qib tekshirish mumk
 
 Eslatmalar, ular noto'g'ri xulosadan saqlaydi:
 
-- `pg_stat_activity.state` qiymatlari: `active`, `idle`, `idle in transaction` va `idle in transaction (aborted)`. `xact_start` tranzaksiya yoshini, `state_change` oxirgi holat o'zgargan vaqtni beradi. Tranzaksiya ochiq, lekin `idle in transaction` bo'lsa, u hech narsa qilmayapti va snapshot'ni ushlab turibdi.
+- `pg_stat_activity.state` asosiy qiymatlari: `active`, `idle`, `idle in transaction` va `idle in transaction (aborted)`. `xact_start` tranzaksiya yoshini, `state_change` oxirgi holat o'zgargan vaqtni beradi. Tranzaksiya ochiq, lekin `idle in transaction` bo'lsa, u hech narsa qilmayapti va snapshot'ni ushlab turibdi.
 - `pg_stat_user_tables.n_dead_tup` va `n_live_tup` taxmin qiymatlar, aniq hisob emas: autovacuum ularga qarab ishga tushadi (31-darsda).
 - `pg_stat_database.blks_hit` faqat PostgreSQL buffer keshidagi topilishlarni sanaydi, OS page cache hisobga olinmaydi (15-darsda). Shu sababli `blks_hit / (blks_hit + blks_read)` nisbati "keshdan o'qildi" degani emas, "shared_buffers dan o'qildi" degani.
 - `pg_stat_io` PostgreSQL 19 da ham bor: backend turi, obyekt (`relation`, `temp relation`, `wal`) va kontekst (`normal`, `init`, `vacuum`, `bulkread`, `bulkwrite`) bo'yicha ajratilgan. Qaysi jarayon (backend, checkpointer, autovacuum) disk bilan band ekanini shu ko'rsatadi.
