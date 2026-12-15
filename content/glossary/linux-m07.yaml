@@ -1,0 +1,135 @@
+- term: signal
+  aliases: [signal'lar, signal'ni, signal'ga]
+  uz: "Kernel yoki boshqa jarayon tomonidan jarayonga yuboriladigan qisqa asinxron xabar. Unda faqat raqam (1-64) bor, ma'lumot yo'q; jarayon uni default harakat, ignore yoki handler bilan qayta ishlaydi."
+  course: linux
+  lesson: 57
+- term: disposition
+  aliases: [dispozitsiya, dispozitsiyasi, dispozitsiyalarni]
+  uz: "Jarayonning bitta signal'ga javob usuli: default harakat, e'tiborsiz qoldirish yoki o'z handler funksiyasini chaqirish. Har signal uchun alohida saqlanadi."
+  course: linux
+  lesson: 57
+- term: real-time signal
+  aliases: [real-time signal'lar, real-time signal'larni]
+  uz: "SIGRTMIN dan SIGRTMAX gacha (Linux'da 34-64) signal'lar: ma'nosi yo'q, navbatga turadi, tartibi saqlanadi va sigqueue() bilan qiymat tashiydi. Standart signal'lardan farqi shu."
+  course: linux
+  lesson: 57
+- term: wait status
+  aliases: [wait status'da, wait status'ni]
+  uz: "Ota jarayon wait() orqali bola haqida oladigan natija: bola exit code bilan chiqdimi yoki qaysi signal bilan (va core dump bilanmi) o'ldi. Shell uni $? ga 128 + signal ko'rinishida siqadi."
+  course: linux
+  lesson: 57
+- term: signal mask
+  aliases: [signal mask'i, signal mask'ni, signal maskasi, maska]
+  uz: "Thread bloklagan signal'lar to'plami. Bloklangan signal yo'qolmaydi: pending bo'lib turadi va blok olingach yetkaziladi. Maska fork va execve'dan keyin ham saqlanadi."
+  course: linux
+  lesson: 58
+- term: EINTR
+  aliases: [EINTR xatosi]
+  uz: "Bloklangan system call signal handler chaqirilgani uchun uzilganda qaytadigan xato (Interrupted system call). SA_RESTART bilan o'rnatilgan handler'da ko'p call'lar o'zi davom etadi, boshqalarida dastur qayta chaqirishi kerak."
+  course: linux
+  lesson: 58
+- term: async-signal-safe
+  aliases: [async-signal-safe funksiyalar]
+  uz: "Signal handler ichidan xavfsiz chaqiriladigan funksiya: qayta kirish xavfsiz yoki signal'ga nisbatan atomar. write va _exit shunday, printf va malloc emas."
+  course: linux
+  lesson: 58
+- term: self-pipe
+  aliases: [self-pipe usuli]
+  uz: "Signal handler faqat pipe'ga bitta bayt yozadi, asosiy sikl esa pipe'ning o'qish uchini epoll bilan kutadi. Signal oddiy fd hodisasiga aylanadi va hamma ish handler'dan tashqarida bajariladi."
+  course: linux
+  lesson: 58
+- term: signalfd
+  aliases: [signalfd'ni, signalfd'da]
+  uz: "Pending signal'larni fd orqali o'qish imkonini beradigan system call: har read() 128 baytlik signalfd_siginfo qaytaradi va signal'ni iste'mol qiladi. Signal'lar avval bloklangan bo'lishi shart."
+  course: linux
+  lesson: 58
+- term: graceful shutdown
+  aliases: [graceful shutdown'ni, graceful shutdown'da]
+  uz: "Jarayonni yangi ish qabul qilmaydigan, boshlangan ishni tugatadigan va resurslarni yopadigan tarzda to'xtatish. SIGTERM'dan keyin SIGKILL kelguncha bo'lgan muddatga sig'ishi kerak."
+  course: linux
+  lesson: 59
+- term: PID 1
+  aliases: [PID 1 ga, PID 1 da, PID 1'ga]
+  uz: "PID namespace'dagi birinchi jarayon (init). Kernel unga faqat u o'zi handler o'rnatgan signal'larni yetkazadi, yetim jarayonlarni qabul qiladi, u chiqsa namespace'dagi hamma jarayon SIGKILL oladi."
+  course: linux
+  lesson: 59
+- term: tini
+  aliases: [tini'ni]
+  uz: "Konteyner uchun kichik init: PID 1 bo'lib ilovani bola sifatida ishga tushiradi, signal'larni unga uzatadi, zombie'larni yig'adi va bolaning exit code'i bilan chiqadi."
+  course: linux
+  lesson: 59
+- term: drain
+  aliases: [drain qilish, drain vaqti]
+  uz: "To'xtatish paytida ishlayotgan so'rovlar va vazifalarni tugatish bosqichi: yangi ish olinmaydi, boshlanganlari bajariladi, so'ng resurslar yopiladi."
+  course: linux
+  lesson: 59
+- term: FIFO
+  aliases: [FIFO'ni, FIFO'ga, FIFO'ning, named pipe]
+  uz: "Fayl tizimida nomi bor pipe: mkfifo bilan yaratiladi, ls -l da turi p va hajmi 0. Ma'lumot diskka yozilmaydi; blokirovkali open ikkinchi uch ochilguncha kutadi."
+  course: linux
+  lesson: 60
+- term: PIPE_BUF
+  aliases: [PIPE_BUF'dan]
+  uz: "Pipe'ga bitta write bilan atomar yoziladigan eng katta hajm (Linux'da 4096 bayt). Undan uzun yozuvlar boshqa yozuvchilar yozuvi bilan aralashishi mumkin."
+  course: linux
+  lesson: 60
+- term: EOF
+  aliases: [EOF'ni, EOF oladi]
+  uz: "Fayl yoki pipe oxiri: read() 0 qaytaradi. Pipe'da u hamma yozuv uchlari yopilgandagina keladi, shuning uchun bola jarayonda ortiqcha fd yopilmasa o'quvchi EOF'ni ko'rmaydi."
+  course: linux
+  lesson: 60
+- term: Unix domain socket
+  aliases: [Unix domain socket'lar, Unix domain socket'ning]
+  uz: "Bitta mashina ichidagi jarayonlar uchun socket (AF_UNIX): manzili fayl yo'li yoki abstract nom, ma'lumot tarmoq stack'idan o'tmaydi. Pipe'dan farqi: ikki tomonlama, xabar chegarasi turlari bor va ancillary data orqali fd uzatadi."
+  course: linux
+  lesson: 61
+- term: SCM_RIGHTS
+  aliases: [SCM_RIGHTS'da, SCM_RIGHTS'ni]
+  uz: "Ancillary data turi: sendmsg bilan ochiq fd'larni boshqa jarayonga uzatadi. Qabul qiluvchi yangi fd raqami oladi, open file description va offset umumiy qoladi. Bir xabarga 253 tagacha fd."
+  course: linux
+  lesson: 61
+- term: ancillary data
+  aliases: [ancillary data'ni]
+  uz: "sendmsg/recvmsg'dagi msg_control buferi: oddiy baytlar bilan birga yuboriladigan cmsghdr yozuvlari (fd'lar uchun SCM_RIGHTS, kredensiallar uchun SCM_CREDENTIALS). cmsg_len va 8 ga hizalash qoidasi bor."
+  course: linux
+  lesson: 61
+- term: socketpair
+  aliases: [socketpair'ga]
+  uz: "socketpair(2): nomsiz, allaqachon ulangan ikkita socket fd'sini qaytaradi. Linux'da faqat AF_UNIX. Ota-bola uchun ikki tomonlama kanal; Node.js child_process IPC shunga tayanadi."
+  course: linux
+  lesson: 61
+- term: abstract socket
+  aliases: [abstract nom]
+  uz: "Linux'ga xos AF_UNIX manzili: sun_path[0] NUL bayt, nom uzunligi addrlen bilan belgilanadi. Fayl tizimida fayl yaratilmaydi, oxirgi fd yopilganda o'zi yo'qoladi, fayl ruxsatlari ma'nosiz."
+  course: linux
+  lesson: 61
+- term: SO_PEERCRED
+  aliases: [SO_PEERCRED'ni]
+  uz: "getsockopt opsiyasi: ulangan AF_UNIX socket'dagi tomonning PID, UID va GID'ini beradi. Qiymatlarni kernel connect/listen/socketpair paytida yozadi, mijoz soxtalashtira olmaydi."
+  course: linux
+  lesson: 61
+- term: shared memory
+  aliases: [shared memory'ni, shared memory'ga, shared memory'da]
+  uz: "Ikki yoki ko'proq jarayon mmap(MAP_SHARED) bilan bitta fizik sahifalarni o'z manzil maydoniga ulaydi: nusxalash va system call yo'q, shuning uchun eng tez IPC. Sinxronizatsiyani (semaphore, mutex) dastur o'zi qiladi."
+  course: linux
+  lesson: 62
+- term: shm_open
+  aliases: [shm_open'ni]
+  uz: "POSIX shared memory obyektini nom bo'yicha yaratadi yoki ochadi va fd qaytaradi. Linux'da obyekt /dev/shm (tmpfs) dagi fayl; o'lchami ftruncate bilan qo'yiladi, o'chirish shm_unlink bilan."
+  course: linux
+  lesson: 62
+- term: memfd_create
+  aliases: [memfd_create'ni]
+  uz: "Fayl tizimida nomsiz anonim fayl yaratadi va fd qaytaradi. /dev/shm da yozuv yo'q, /proc/self/fd da /memfd:nom (deleted) ko'rinadi, hamma havolalar yopilganda o'zi tozalanadi. Boshqa jarayonga fd uzatib beriladi."
+  course: linux
+  lesson: 62
+- term: System V IPC
+  aliases: [System V segment, System V segmenti]
+  uz: "POSIX'dan oldingi IPC interfeysi (shmget, semget, msgget): obyekt son kalit va ID bilan topiladi, fayl tizimida ko'rinmaydi. Kuzatuv ipcs va lsipc, o'chirish ipcrm bilan."
+  course: linux
+  lesson: 62
+- term: kernel persistence
+  aliases: [kernel persistence'ga]
+  uz: "POSIX shared memory va named semaphore obyektlari jarayon o'lgandan keyin ham saqlanib qoladi: tizim o'chguncha yoki shm_unlink/sem_unlink chaqirilguncha. Shuning uchun kill -9 dan keyin /dev/shm da fayl qoladi."
+  course: linux
+  lesson: 62

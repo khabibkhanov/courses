@@ -207,6 +207,7 @@ export const os = (() => {
       names.add(s.name);
       const phases = s.bursts ?? (s.burst !== undefined ? [s.burst] : fail("sched.run", `${s.name}: burst yoki bursts kerak`));
       if (!phases.length || phases.some((x) => !(x > 0))) fail("sched.run", `${s.name}: burst'lar musbat bo'lishi kerak`);
+      if (phases.length % 2 === 0) fail("sched.run", `${s.name}: bursts toq uzunlikda bo'lishi kerak: [CPU, I/O, CPU, ..., CPU]`);
       if (s.cpus?.some((c) => c < 0 || c >= nCpu)) fail("sched.run", `${s.name}: cpus ichida 0..${nCpu - 1} dan tashqari CPU bor`);
       if (s.cgroup && !opts.cgroups?.[s.cgroup]) fail("sched.run", `${s.name}: cgroup "${s.cgroup}" opts.cgroups ichida yo'q`);
       return {
@@ -517,6 +518,9 @@ export const os = (() => {
       if (opts.balance) next = Math.min(next, nextBalance);
       next = Math.min(next, until);
       if (!Number.isFinite(next)) break;
+      // Vaqt 1 us (0.001 ms) aniqlikda yuradi: yaxlitlangan qadam har doim oldinga siljiydi, aks holda kasr slice chegarasida sikl qotadi.
+      next = r3(next);
+      if (next <= now) next = r3(now + 0.001);
       const dt = Math.max(0, next - now);
       // 5) vaqtni surish
       for (const c of cpus) {
@@ -539,7 +543,7 @@ export const os = (() => {
         else waits.push({ task: t.name, kind: t.state, start: r3(now), end: r3(next) });
       }
       for (const g of Object.values(groups)) if (g.throttled) g.throttledTime += dt;
-      now = r3(next);
+      now = next;
       // 6) tugagan burst'lar va quota
       for (const c of cpus) {
         const t = c.cur;
@@ -1629,10 +1633,10 @@ export const os = (() => {
       return this.get<Record<string, number>>(`data:${dir.blocks[0]}`);
     }
     /** Yo'lni inode'ga aylantiradi (path walk). steps - har komponentda qaysi katalogdan qaysi inode topildi. */
-    resolve(path: string, o: { follow?: boolean; steps?: string[] } = {}): Inode {
+    resolve(path: string, o: { follow?: boolean; steps?: string[]; hops?: number } = {}): Inode {
       let cur = this.inode(2);
       const parts = this.parts(path);
-      let hops = 0;
+      let hops = o.hops ?? 0;
       for (let i = 0; i < parts.length; i++) {
         if (cur.type !== "dir") this.err("ENOTDIR", `${parts.slice(0, i).join("/")} katalog emas`);
         if (!checkAccess(this.cred, cur, "x")) this.err("EACCES", `/${parts.slice(0, i).join("/")} katalogiga x (search) ruxsati yo'q`);
@@ -1648,7 +1652,7 @@ export const os = (() => {
           const base = t.startsWith("/") ? [] : parts.slice(0, i);
           const rest = parts.slice(i + 1);
           o.steps?.push(`${parts[i]} symlink -> ${t}`);
-          return this.resolve("/" + [...base, ...t.split("/").filter(Boolean), ...rest].join("/"), o);
+          return this.resolve("/" + [...base, ...t.split("/").filter(Boolean), ...rest].join("/"), { ...o, hops });
         }
         cur = next;
       }
@@ -1894,7 +1898,8 @@ export const os = (() => {
     /** df va df -i. */
     df() {
       const b = this.get<number[]>("bbitmap").length, i = this.get<number[]>("ibitmap").filter((x) => x >= 2).length;
-      return { blocks: this.blocks, used: b, avail: this.blocks - b, inodes: this.inodes - 2, iused: i, ifree: this.inodes - 2 - i };
+      // Inode 1 band (zaxira), 2 - root, 3..N - fayllar: jami N - 1 ta, iused root'ni ham sanaydi (df -i kabi).
+      return { blocks: this.blocks, used: b, avail: this.blocks - b, inodes: this.inodes - 1, iused: i, ifree: this.inodes - 1 - i };
     }
     tree(path = "/", indent = "") {
       const lines: string[] = [];
@@ -1924,7 +1929,12 @@ export const os = (() => {
           return home(keys);
         case "ordered":
           // Fayl ma'lumoti avval o'z joyiga, keyin metadata journal'ga va commit, keyin checkpoint.
-          return [...home(data), ...jr(meta), ...commit, ...home(meta)];
+          // Bo'shatilgan bloklar (qiymati null) commit'dan keyingina qayta ishlatiladi/tozalanadi, xuddi ext4 kabi.
+          {
+            const freed = data.filter((k) => this.mem.get(k) == null);
+            const live = data.filter((k) => !freed.includes(k));
+            return [...home(live), ...jr(meta), ...commit, ...home(meta), ...home(freed)];
+          }
         case "writeback":
           // Metadata journal'da, fayl ma'lumoti tartibsiz: commit'dan keyin yozilishi mumkin.
           return [...jr(meta), ...commit, ...home(meta), ...home(data)];
@@ -3060,9 +3070,10 @@ export const os = (() => {
   });
   const proc = {
     samples: SAMPLE_PROC,
-    /** /proc/<pid>/status: "kB" bilan tugaganlar songa (kB) aylanadi. */
+    /** /proc/<pid>/status: "kB" bilan tugaganlar songa (kB) aylanadi. Bitmaska va maskalar (Sig*, Shd*, Cap*, Umask, *_allowed) hamda 0 bilan boshlanadigan qiymatlar matn bo'lib qoladi. */
     status(text: string) {
-      return Object.fromEntries(kvLines(text).map(([k, v]) => [k, /^\d+ kB$/.test(v) ? Number(v.split(" ")[0]) : /^-?\d+$/.test(v) ? Number(v) : v])) as Record<string, string | number>;
+      const keepText = (k: string, v: string) => /^(Sig|Shd|Cap|Umask|Cpus_allowed|Mems_allowed)/.test(k) || /^-?0\d/.test(v);
+      return Object.fromEntries(kvLines(text).map(([k, v]) => [k, keepText(k, v) ? v : /^\d+ kB$/.test(v) ? Number(v.split(" ")[0]) : /^-?\d+$/.test(v) ? Number(v) : v])) as Record<string, string | number>;
     },
     /** /proc/meminfo: hamma qiymat kB (HugePages_* - dona). */
     meminfo(text: string) {

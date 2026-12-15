@@ -1,0 +1,175 @@
+- term: inode
+  aliases: [inode'lar, inode'ning, inode'ni, inode'da]
+  uz: "Fayl haqidagi hamma narsani (tur, ruxsatlar, egasi, o'lcham, vaqtlar, bloklar yoki extent'lar) saqlaydigan fayl tizimi yozuvi. Faylning nomi inode'da emas, katalog yozuvida turadi."
+  course: linux
+  lesson: 63
+- term: hard link
+  aliases: [hard link'lar, hard link'ning, hard link'ni, hard link'dan]
+  uz: "Bitta inode'ga ko'rsatuvchi qo'shimcha katalog yozuvi. Hamma nomlar teng huquqli va inode faqat oxirgi nom o'chirilib, ochiq fayl qolmagandagina bo'shatiladi."
+  course: linux
+  lesson: 63
+- term: symlink
+  aliases: [symlink'lar, symlink'ning, symlink'ni, symbolic link]
+  uz: "Mazmuni boshqa yo'l bo'lgan alohida inode. Yo'l o'qilganda kernel uni kuzatib boradi, shuning uchun u boshqa fayl tizimiga ham ko'rsata oladi, lekin nishon o'chsa singan bo'lib qoladi."
+  course: linux
+  lesson: 63
+- term: dangling symlink
+  aliases: [dangling symlink'lar, dangling symlink'ni, dangling symlink'ning, dangling]
+  uz: "Nishoni mavjud bo'lmagan symlink. U o'zi mavjud va `ls -l` da ko'rinadi, lekin `open` ENOENT bilan tugaydi."
+  course: linux
+  lesson: 63
+- term: directory entry
+  aliases: [directory entry'lar, directory entry'ning, directory entry'si]
+  uz: "Katalog ichidagi (nom, inode raqami) juftligi. Fayl nomi shu yerda yashaydi, hard link yaratish esa yangi directory entry qo'shishdir."
+  course: linux
+  lesson: 63
+- term: EXDEV
+  aliases: [EXDEV'ni, EXDEV xatosi]
+  uz: "rename(2) va link(2) eski va yangi yo'l turli fayl tizimida (mount'da) bo'lganda qaytaradigan xato kodi. Inode raqami faqat o'z fayl tizimida ma'noga ega, shuning uchun bunday amal atomik bajarilmaydi."
+  course: linux
+  lesson: 63
+- term: VFS
+  aliases: [VFS'ning, VFS'da, VFS'dan, Virtual File System]
+  uz: "Kernel'dagi fayl tizimlari ustidagi umumiy qatlam. U superblock, inode, dentry va file obyektlari bilan ishlaydi va ext4, tmpfs, procfs kabi tizimlarni bir xil interfeys ortida yashiradi."
+  course: linux
+  lesson: 64
+- term: superblock
+  aliases: [superblock'lar, superblock'ning, superblock'i, superblock'da]
+  uz: "Ulangan fayl tizimini tavsiflovchi obyekt: blok o'lchami, turi, magic raqami va holati. VFS'da u mount vaqtida xotirada quriladi, ext4'da esa diskdagi superblock'dan o'qiladi."
+  course: linux
+  lesson: 64
+- term: negative dentry
+  aliases: [negative dentry'lar, negative dentry'ni, negative dentry'ning]
+  uz: "Mavjud bo'lmagan nom uchun keshlangan dentry (inode'siz). Takroriy ENOENT so'rovlari diskka bormaydi, lekin ko'p noyob nomlarni so'rash dcache'ni to'ldirishi mumkin."
+  course: linux
+  lesson: 64
+- term: RCU-walk
+  aliases: [RCU-walk'ning, RCU-walk'da, REF-walk]
+  uz: "Yo'lni qulfsiz, faqat o'qish bilan yurib chiqadigan tez rejim. Biror qadamda xavfsizlikni kafolatlab bo'lmasa, kernel REF-walk (hisoblagichlar bilan sekin rejim) ga tushadi."
+  course: linux
+  lesson: 64
+- term: fd jadvali
+  aliases: [fd jadvalini, fd jadvalida, fd jadvalining]
+  uz: "Jarayonning ochiq fayl deskriptorlari massivi: har raqam (fd) bitta open file description'ga ko'rsatadi. fork bilan bola nusxasini oladi, dup2 esa bir yozuvni boshqa raqamga nusxalaydi."
+  course: linux
+  lesson: 65
+- term: FD_CLOEXEC
+  aliases: [O_CLOEXEC, close-on-exec]
+  uz: "Deskriptor bayrog'i: exec chaqirilganda shu fd avtomatik yopiladi. Uni qo'ymasangiz, fayl, soket yoki pipe bola jarayonga beixtiyor o'tib ketadi."
+  course: linux
+  lesson: 65
+- term: EMFILE
+  aliases: [EMFILE xatosi, EMFILE'ni]
+  uz: "Jarayon ochiq fayllar chegarasiga (RLIMIT_NOFILE, `ulimit -n`) yetganda open, socket va accept qaytaradigan xato. Tizim bo'yicha chegara tugasa ENFILE chiqadi."
+  course: linux
+  lesson: 65
+- term: block device
+  aliases: [block device'lar, block device'ning, block qurilma]
+  uz: "Tasodifiy murojaat qilinadigan, aniq o'lchamli sektorlarga bo'lingan qurilma (disk, SSD, loop, LVM hajmi). `ls -l` da `b` harfi va major:minor juftligi bilan ko'rinadi."
+  course: linux
+  lesson: 66
+- term: sektor
+  aliases: [sektorlar, sektorning, sektori, sector]
+  uz: "Block qurilmaning eng kichik manzillanadigan birligi. Kernel sektorlarni 512 baytlik birliklarda sanaydi, qurilmaning logical va physical sektor o'lchami esa boshqacha bo'lishi mumkin."
+  course: linux
+  lesson: 66
+- term: 512e
+  aliases: [512e disk, 512e'da]
+  uz: "Physical sektori 4096, logical sektori 512 bayt bo'lgan disk. Eski interfeysni taqlid qiladi, lekin 4096 ga tekislanmagan yozuv qurilma ichida read-modify-write'ga aylanadi."
+  course: linux
+  lesson: 66
+- term: read-modify-write
+  aliases: [RMW, read-modify-write'ga]
+  uz: "Qurilma yozuvning bir qismini o'zgartirish uchun butun physical blokni o'qib, o'zgartirib, qayta yozishi. Tekislanmagan yozuvlarda yuz beradi va yozish tezligini pasaytiradi."
+  course: linux
+  lesson: 66
+- term: MBR
+  aliases: [MBR'da, MBR'ning, MBR jadvali]
+  uz: "Diskning birinchi sektoridagi eski partition jadvali: 446 baytlik boot code, 16 baytlik to'rtta yozuv va `55 aa` imzo. 32 bitli LBA tufayli 2 TiB gacha adreslay oladi."
+  course: linux
+  lesson: 66
+- term: GPT
+  aliases: [GPT'da, GPT'ning, GUID Partition Table]
+  uz: "UEFI davridagi partition jadvali: 64 bitli LBA, CRC32 bilan himoyalangan header va yozuvlar massivi, diskning oxirida zaxira nusxa. LBA 0 da faqat himoya MBR turadi."
+  course: linux
+  lesson: 66
+- term: PARTUUID
+  aliases: [PARTUUID'ni, PARTUUID bilan]
+  uz: "Partition jadvalida saqlanadigan partition identifikatori. Fayl tizimining UUID'sidan farqli, u mkfs'dan keyin ham o'zgarmaydi va `/dev/sdX` nomiga bog'liq emas."
+  course: linux
+  lesson: 66
+- term: block group
+  aliases: [block group'lar, block group'ning, block group'da, block group'ga]
+  uz: "ext4'da diskning bitta bitmap bloki adreslay oladigan bo'lagi (4 KiB blokda 32768 blok). Har guruhda o'z bitmap'lari, inode jadvali va ma'lumot bloklari bor."
+  course: linux
+  lesson: 67
+- term: group descriptor
+  aliases: [group descriptor'lar, group descriptor'ning, group descriptor'dan]
+  uz: "Har block group uchun yozuv: bitmap'lar va inode jadvalining joyi, bo'sh bloklar va inode'lar soni, bayroqlar va checksum. Hammasi superblock'dan keyingi jadvalda turadi."
+  course: linux
+  lesson: 67
+- term: flex_bg
+  aliases: [flex_bg'da, flex_bg bilan]
+  uz: "ext4 xususiyati: bir nechta block group'ning bitmap'lari va inode jadvallari birinchi guruhda ketma-ket joylanadi. Metadata bir joyga yig'ilib, katta fayllar uchun uzluksiz ma'lumot bloklari qoladi."
+  course: linux
+  lesson: 67
+- term: sparse_super
+  aliases: [sparse_super'ni, sparse_super bilan]
+  uz: "Superblock va group descriptor zaxira nusxalarini faqat 0, 1 va 3, 5, 7 ning darajalaridagi guruhlarda saqlaydigan xususiyat. Zaxira kerak bo'lganda `e2fsck -b` ishlatiladi."
+  course: linux
+  lesson: 67
+- term: extent tree
+  aliases: [extent tree'ning, extent tree'da, extent tree'ni]
+  uz: "Faylning mantiqiy bloklarini diskdagi bloklarga bog'laydigan daraxt. Ildizi inode'ning 60 baytlik i_block maydonida, 4 tadan ko'p extent bo'lsa index orqali alohida bloklarga chuqurlashadi."
+  course: linux
+  lesson: 67
+- term: siyrak fayl
+  aliases: [siyrak fayllar, siyrak faylning, sparse file, hole]
+  uz: "Ba'zi bo'laklari (hole) yozilmagan fayl: ular uchun disk bloki ajratilmaydi va o'qilganda nol qaytadi. `ls -l` mantiqiy uzunlikni, `du` esa haqiqiy band joyni ko'rsatadi."
+  course: linux
+  lesson: 67
+- term: crash consistency
+  aliases: [crash consistency'ni, crash consistency muammosi]
+  uz: "Bir amal bir nechta blok yozuviga aylanishi sababli o'chish ular orasida kelsa diskning ziddiyatli holatda qolishi muammosi. fsck va journal shu muammoni hal qilish usullari."
+  course: linux
+  lesson: 68
+- term: write-ahead log
+  aliases: [WAL, write-ahead logging]
+  uz: "O'zgarishni asosiy joyiga yozishdan oldin jurnalga yozib, commit bilan belgilash usuli. O'chishdan keyin commit qilinganlari qayta o'ynaladi, qolgani tashlanadi."
+  course: linux
+  lesson: 68
+- term: checkpoint
+  aliases: [checkpoint'ga, checkpoint'dan, checkpoint'ning]
+  uz: "Commit qilingan jurnal bloklarini ularning asosiy joyiga yozish bosqichi. Tugagach jurnaldagi o'rin bo'shatiladi."
+  course: linux
+  lesson: 68
+- term: jbd2
+  aliases: [jbd2'ning, jbd2'da]
+  uz: "ext4 jurnalini boshqaradigan kernel moduli. Jurnal superblock, descriptor va commit bloklarini big-endian formatda yozadi (ext4'ning o'zi little-endian)."
+  course: linux
+  lesson: 68
+- term: fsck
+  aliases: [fsck'ni, fsck'ga, e2fsck]
+  uz: "Fayl tizimi izchilligini tekshiruvchi va tuzatuvchi dastur. Butun metadata'ni o'qiydi, shuning uchun vaqti disk hajmiga mutanosib va jurnalli tizimda faqat jiddiy muammolarda kerak bo'ladi."
+  course: linux
+  lesson: 68
+- term: barrier
+  aliases: [barrier'ni, barrier'lar, write barrier]
+  uz: "Jurnal tartibini saqlash uchun commit oldidan va keyin disk keshini diskka flush qilish talabi. ext4'da default yoqilgan, o'chirilsa (nobarrier) tartib kafolati yo'qoladi."
+  course: linux
+  lesson: 68
+- term: auto_da_alloc
+  aliases: [auto_da_alloc'ni, auto_da_alloc bilan]
+  uz: "ext4 mount opsiyasi: fsync'siz replace-via-rename va replace-via-truncate naqshlarini aniqlab, yangi ma'lumot bloklarini rename commit'idan oldin yozishga majbur qiladi. Xato ilovalar uchun evristika, kafolat emas."
+  course: linux
+  lesson: 69
+- term: O_TRUNC
+  aliases: [O_TRUNC'li, O_TRUNC bilan]
+  uz: "open bayrog'i: fayl ochilishi bilan uzunligi nolga tushiriladi. Joyida qayta yozishda ochish va yozish orasida boshqa jarayon yoki crash bo'sh fayl ko'radi."
+  course: linux
+  lesson: 69
+- term: atomik almashtirish
+  aliases: [atomik almashtiradi, atomik almashtirishda]
+  uz: "rename(2) bilan mavjud nom yangi inode'ga bitta amalda o'tishi: o'quvchi hech qachon yo'q yoki yarim faylni ko'rmaydi. Chidamli bo'lishi uchun tmp fayl va katalog fsync qilinadi."
+  course: linux
+  lesson: 69

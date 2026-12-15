@@ -1124,6 +1124,18 @@ k-sysctl-vm:
   year: 2026
   kind: docs
   url: https://docs.kernel.org/admin-guide/sysctl/vm.html
+k-ip-sysctl:
+  title: "Linux kernel documentation: IP Sysctl"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/networking/ip-sysctl.html
+man-sysctl-d:
+  title: "systemd man page: sysctl.d(5)"
+  author: "systemd project"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/sysctl.d.5.html
 k-sysctl-kernel:
   title: "Linux kernel documentation: Documentation for /proc/sys/kernel/"
   author: "The Linux kernel development community"

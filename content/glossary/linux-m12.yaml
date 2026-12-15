@@ -1,0 +1,140 @@
+- term: unit
+  aliases: [unit fayl, unit fayllar]
+  uz: "systemd boshqaradigan har bir narsa (servis, socket, timer, mount, target va boshqalar) va uni tavsiflovchi ini-uslubidagi fayl. Turi fayl kengaytmasidan ma'lum bo'ladi."
+  course: linux
+  lesson: 101
+- term: target
+  aliases: [target unit]
+  uz: "O'zi hech narsa bajarmaydigan systemd unit'i: tizim ma'lum holatga yetganini bildiradi va boshqa unit'larni guruhlaydi (masalan multi-user.target)."
+  course: linux
+  lesson: 101
+- term: drop-in
+  aliases: [drop-in fayl, drop-in'lar]
+  uz: "unit.d/ katalogidagi *.conf fayl: asosiy unit faylidan keyin o'qiladi va uni tahrir qilmasdan sozlamalarni qo'shadi yoki o'zgartiradi."
+  course: linux
+  lesson: 101
+- term: requirement dependency
+  aliases: [requirement dependency'lar]
+  uz: "Unit boshqa unit'ni ham ishga tushirishini belgilaydigan bog'lanish (Wants=, Requires=, BindsTo=). Start tartibini o'zi belgilamaydi."
+  course: linux
+  lesson: 101
+- term: ordering dependency
+  aliases: [ordering dependency'lar]
+  uz: "Unit'lar qaysi tartibda boshlanishini belgilaydigan bog'lanish (After=, Before=). Unit'ni tranzaksiyaga qo'shmaydi."
+  course: linux
+  lesson: 101
+- term: transaction
+  aliases: [tranzaksiya]
+  uz: "systemd unit start qilinganda tuzadigan job'lar to'plami: requirement dependency'lar bo'yicha yetib boriladigan unit'lar va ular orasidagi ordering grafi."
+  course: linux
+  lesson: 101
+- term: crash loop
+  aliases: [crash loop'lar]
+  uz: "Servis ishga tushgach darhol yiqilib, avtomatik qayta ishga tushirilishi va yana yiqilishi takrorlanadigan holat. systemd start limit bilan uni to'xtatadi."
+  course: linux
+  lesson: 102
+- term: start limit
+  aliases: [start rate limiting]
+  uz: "systemd'ning StartLimitIntervalSec= va StartLimitBurst= bilan unit'ni belgilangan oynada ko'pi bilan burst marta ishga tushirishga ruxsat beradigan cheklovi; oshsa unit failed holatida qoladi."
+  course: linux
+  lesson: 102
+- term: sandboxing
+  aliases: [sandbox, sandbox'lar]
+  uz: "Servis jarayonining ko'ra oladigan fayllari, capability'lari, syscall'lari va tarmog'ini kernel mexanizmlari (mount namespace, no_new_privs, seccomp) bilan cheklash."
+  course: linux
+  lesson: 102
+- term: journald
+  aliases: [systemd-journald]
+  uz: "systemd'ning log demoni: native socket, stdout stream va syslog orqali kelgan xabarlarni qabul qiladi va indekslangan binary journal fayllarida saqlaydi."
+  course: linux
+  lesson: 103
+- term: journal
+  aliases: [journal fayl, journal fayllar]
+  uz: "journald'ning binary log ombori: har yozuv maydonlar to'plami, fayl hash jadvallari bilan indekslangan, shuning uchun maydon bo'yicha qidiruv tez ishlaydi."
+  course: linux
+  lesson: 103
+- term: ishonchli maydon
+  aliases: [trusted field, ishonchli maydonlar]
+  uz: "Nomi underscore bilan boshlanadigan journal maydoni (_PID, _SYSTEMD_UNIT): uni mijoz emas, journald yuboruvchining credentials'idan o'zi qo'shadi, shuning uchun soxtalashtirib bo'lmaydi."
+  course: linux
+  lesson: 103
+- term: native protokol
+  aliases: [native journal protokoli]
+  uz: "journald'ning /run/systemd/journal/socket datagram socket'iga KEY=VALUE maydonlarini to'g'ridan-to'g'ri yuborish usuli; ko'p satrli xabar bitta yozuv bo'lib qoladi."
+  course: linux
+  lesson: 103
+- term: timer unit
+  aliases: [timer, systemd timer, .timer]
+  uz: "Vaqti kelganda boshqa unit'ni (odatda bir xil nomli servisni) ishga tushiradigan systemd unit turi. Ishning o'zini bajarmaydi, faqat qachon ishga tushirishni biladi."
+  course: linux
+  lesson: 104
+- term: cron
+  aliases: [crontab, cron job]
+  uz: "Klassik Unix rejalashtiruvchisi: besh maydonli satr (minut, soat, kun-oy, oy, hafta-kuni) bo'yicha buyruqlarni sh orqali ishga tushiradi. Kun-oy va hafta-kuni ikkalasi cheklangan bo'lsa YOKI qoidasi ishlaydi."
+  course: linux
+  lesson: 104
+- term: OnCalendar
+  aliases: [calendar event, kalendar hodisasi]
+  uz: "Timer'ning devor soatiga (REALTIME) bog'liq direktivasi: DOW YYYY-MM-DD HH:MM:SS shaklidagi ifoda. Maydonlar VA bilan birlashadi; systemd-analyze calendar bilan tekshiriladi."
+  course: linux
+  lesson: 104
+- term: monotonic timer
+  aliases: [monotonic timer'lar, OnBootSec, OnUnitActiveSec]
+  uz: "Devor soatiga emas, boshlang'ich nuqtadan (boot, timer'ning faollashuvi, nishon unit'ning oxirgi faollashuvi yoki to'xtashi) o'tgan vaqtga bog'liq timer. Soat o'zgarishi unga ta'sir qilmaydi."
+  course: linux
+  lesson: 104
+- term: Persistent
+  aliases: [Persistent=, Persistent=true]
+  uz: "OnCalendar timer'lari uchun sozlama: servisning oxirgi ishga tushgan vaqti diskda saqlanadi va timer to'xtab turgan paytda o'tkazib yuborilgan ish bo'lsa, faollashganda bir marta darhol bajariladi."
+  course: linux
+  lesson: 104
+- term: RandomizedDelaySec
+  aliases: [RandomizedDelaySec=]
+  uz: "Timer'ga 0 dan berilgan qiymatgacha tasodifiy kechikish qo'shadi, shunda ko'p mashina bir vaqtda ishga tushib yuk keskin oshmaydi (default 0)."
+  course: linux
+  lesson: 104
+- term: AccuracySec
+  aliases: [AccuracySec=]
+  uz: "Timer elapse bo'lishi mumkin bo'lgan oyna kengligi (default 1min). Oyna ichidagi o'rin host uchun tasodifiy lekin barqaror; CPU uyg'onishlarini birlashtiradi. Aniq vaqt uchun 1us."
+  course: linux
+  lesson: 104
+- term: CLOCK_REALTIME
+  aliases: [REALTIME]
+  uz: "Devor soati: 1970-01-01 UTC dan sekundlar. Qo'lda o'zgartirish va NTP step bilan sakrashi mumkin, shuning uchun log vaqt belgisi va JWT uchun, davomiylikni o'lchash uchun emas."
+  course: linux
+  lesson: 105
+- term: CLOCK_MONOTONIC
+  aliases: [MONOTONIC]
+  uz: "Orqaga ketmaydigan soat: Linux'da boot'dan beri o'tgan vaqt, sakrashlarga bo'ysunmaydi lekin NTP chastota tuzatishlariga bo'ysunadi, suspend vaqtini sanamaydi. Timeout va latency o'lchash uchun."
+  course: linux
+  lesson: 105
+- term: CLOCK_BOOTTIME
+  aliases: [BOOTTIME]
+  uz: "CLOCK_MONOTONIC ga o'xshash soat, lekin tizim suspend bo'lgan vaqtni ham sanaydi. /proc/uptime shu soatga mos."
+  course: linux
+  lesson: 105
+- term: vDSO
+  aliases: [vdso]
+  uz: "Kernel jarayon xotirasiga ulashadigan kichik kutubxona: clock_gettime kabi chaqiruvlar kernelga kirmasdan (syscall'siz) vaqtni o'qiydi, shuning uchun strace ularni ko'rmaydi."
+  course: linux
+  lesson: 105
+- term: slewing
+  aliases: [slew, slew qilish]
+  uz: "Soatni sakratmasdan, tezligini sal o'zgartirib asta tuzatish. Soat orqaga ketmaydi, lekin katta offset uchun sekin; sakratish (step) esa tez, lekin vaqtni sakratadi."
+  course: linux
+  lesson: 105
+- term: NTP
+  aliases: [Network Time Protocol]
+  uz: "Soatni tarmoq orqali sinxronlash protokoli: klient to'rt vaqt belgisidan offset va delay hisoblaydi (RFC 5905) va soatni tuzatadi."
+  course: linux
+  lesson: 105
+- term: chrony
+  aliases: [chronyd, chronyc]
+  uz: "NTP klienti va serveri (chronyd) va boshqaruv utilitasi (chronyc). Soatni default slew bilan tuzatadi, makestep bilan esa katta xatoni boot'da sakratadi."
+  course: linux
+  lesson: 105
+- term: time namespace
+  aliases: [time namespace'lar]
+  uz: "Faqat CLOCK_MONOTONIC va CLOCK_BOOTTIME qiymatlarini namespace uchun siljitadigan namespace turi; REALTIME virtualizatsiya qilinmaydi."
+  course: linux
+  lesson: 105
