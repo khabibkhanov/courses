@@ -1,0 +1,19 @@
+/* EPUB: o'quvchi dastur shrift va o'lchamni o'zi boshqaradi, shuning uchun faqat tuzilish. */
+body { line-height: 1.5; }
+h1, h2, h3, h4 { line-height: 1.25; page-break-after: avoid; }
+.part-label { display: block; font-size: 0.55em; text-transform: uppercase; letter-spacing: 0.08em; }
+.part-goal { font-style: italic; }
+.chapter-number { display: block; font-size: 1.4em; opacity: 0.6; }
+pre { font-family: monospace; font-size: 0.8em; white-space: pre-wrap; word-wrap: break-word; border-left: 2px solid #999; padding-left: 0.6em; }
+code { font-family: monospace; }
+.code-title { font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.1em; }
+.code-label { font-size: 0.85em; margin-bottom: 0.1em; }
+table { border-collapse: collapse; font-size: 0.85em; }
+th, td { border-bottom: 1px solid #888; padding: 0.25em 0.4em; text-align: left; vertical-align: top; }
+figure.diagram { margin: 1em 0; text-align: center; }
+figure.diagram img { max-width: 100%; height: auto; }
+.quiz ol.options { list-style-type: upper-alpha; }
+.glossary dt { font-weight: bold; margin-top: 0.6em; }
+.glossary dd { margin-left: 1em; }
+.index-list { list-style: none; padding: 0; }
+.index-list .ix-ref::before { content: ", "; }
