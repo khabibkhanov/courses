@@ -1,0 +1,26 @@
+# Kitob sozlamalari. Matn content/system-design/ dan olinadi, bu yerda faqat kitobga xos narsalar.
+course: system-design
+title: "System Design"
+subtitle: "Talablardan distributed tizimlar va real case study'largacha"
+# TODO(Enth): muallif ismi va ISBN. KDP bepul ISBN beradi; uni olgach shu yerga yozing.
+author: "MUALLIF ISMI"
+isbn: ""
+edition: "1-nashr"
+year: 2026
+language: uz
+website: "https://courses-enth.vercel.app/system-design"
+
+# Amazon KDP paperback. O'lcham dyuymda (trim size). 7x10 - texnik kitoblar uchun keng tarqalgan.
+# KDP qog'oz kitob 828 sahifadan oshmasligi kerak, shuning uchun kitob jildlarga bo'linadi.
+print:
+  trim: { width: 7, height: 10 }
+  # KDP: 701-828 sahifali kitobda ichki hoshiya kamida 0.875".
+  margin: { top: 0.75, bottom: 0.8, inside: 0.875, outside: 0.6 }
+  fontSize: 10
+
+# Har jild qaysi modullardan iborat. Javoblar va indeks har jildda o'zining boblari uchun, lug'at to'liq.
+# 2 jildda har biri 925-977 sahifa chiqdi (7x10, 10pt), shuning uchun 3 jild: ~620-730 sahifa.
+volumes:
+  - { n: 1, modules: [1, 2, 3] }
+  - { n: 2, modules: [4, 5, 6] }
+  - { n: 3, modules: [7, 8, 9, 10, 11] }

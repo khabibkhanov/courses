@@ -1,0 +1,126 @@
+/* Chop etish (PDF, Paged.js). @page o'lchami va hoshiyalari pdf.ts da book.yaml dan qo'shiladi. */
+
+@page {
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+@page :left {
+  @top-left { content: ""; font: 400 7.5pt "IBM Plex Sans"; color: #444; text-transform: uppercase; letter-spacing: 0.04em; }
+  @bottom-left { content: counter(page); font: 600 8.5pt "IBM Plex Sans"; }
+}
+@page :right {
+  @top-right { content: ""; font: 400 7.5pt "IBM Plex Sans"; color: #444; }
+  @bottom-right { content: counter(page); font: 600 8.5pt "IBM Plex Sans"; }
+}
+/* Running head matni pdf.ts da (Paged.js string-set o'zbekcha apostrofli matnni buzadi).
+   Bo'sh, qism va bob boshlanadigan sahifalarda sarlavha yo'q. */
+@page :blank { @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+@page partpage { @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+/* Sahifalar butun kitob bo'yicha bitta arab raqamlashida (Paged.js'da counter-reset ishonchsiz). */
+@page front { @top-left { content: none; } @top-right { content: none; } }
+@page frontbare { @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+
+html { font-family: "IBM Plex Serif", serif; line-height: 1.45; color: #000; orphans: 2; widows: 2; }
+body { margin: 0; }
+p { margin: 0 0 0.55em; text-align: left; }
+a { color: inherit; text-decoration: none; }
+strong { font-weight: 600; }
+ul, ol { margin: 0 0 0.6em; padding-left: 1.4em; }
+li { margin-bottom: 0.15em; }
+li > p { margin-bottom: 0.2em; }
+code { font-family: "IBM Plex Mono", monospace; font-size: 0.86em; overflow-wrap: anywhere; }
+
+h1, h2, h3, h4, h5 { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; line-height: 1.2; break-after: avoid; page-break-after: avoid; }
+h3 { font-size: 1.3em; margin: 1.4em 0 0.5em; }
+h4 { font-size: 1.1em; margin: 1.1em 0 0.4em; }
+h5 { font-size: 1em; margin: 1em 0 0.3em; }
+
+/* ---------- front matter */
+.front { page: front; break-before: right; }
+.half-title, .title-page, .copyright { page: frontbare; }
+.half-title .book-title { font: 600 22pt "IBM Plex Sans"; margin-top: 2.2in; text-align: center; }
+.title-page { text-align: center; }
+.title-page .book-title { font: 700 34pt "IBM Plex Sans"; margin-top: 1.6in; margin-bottom: 0.2in; }
+.title-page .book-subtitle { font: 400 14pt "IBM Plex Sans"; color: #333; margin-bottom: 0.4in; }
+.volume { font: 600 14pt "IBM Plex Sans"; text-align: center; }
+.title-page .book-author { font: 600 14pt "IBM Plex Sans"; margin-top: 2.4in; }
+.copyright { break-before: left; font-size: 0.85em; padding-top: 4.8in; }
+.copyright p { margin-bottom: 0.6em; }
+.front-title { font-size: 2em; margin: 0 0 1em; }
+.preface h2 { font-size: 1.25em; margin: 1.3em 0 0.5em; }
+
+.toc { list-style: none; padding: 0; }
+.toc li { margin: 0; }
+.toc a { display: flex; }
+.toc a::after { content: target-counter(attr(href), page); margin-left: auto; padding-left: 0.6em; font-family: "IBM Plex Sans"; }
+.toc-part { font: 600 0.95em "IBM Plex Sans"; margin-top: 0.8em !important; }
+.toc-chapter { font-size: 0.92em; padding-left: 0.2em; }
+.toc-n { display: inline-block; min-width: 2.2em; font-family: "IBM Plex Sans"; color: #444; }
+
+/* ---------- qismlar va boblar */
+.part { page: partpage; break-before: right; padding-top: 1.6in; }
+.part-title { font-size: 2.1em; margin: 0 0 0.6em; }
+.part-label { font: 400 1.05em "IBM Plex Sans"; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4em; }
+.part-goal { font-style: italic; margin-bottom: 1.2em; }
+.part-chapters { list-style: none; padding: 0; font: 0.9em "IBM Plex Sans"; }
+
+.chapter { break-before: right; }
+.chapter-number { font: 300 3em/1 "IBM Plex Sans"; color: #555; margin: 0.6in 0 0.15em; break-after: avoid; }
+.chapter-title { font-size: 1.9em; margin: 0 0 1em; }
+
+/* ---------- jadvallar */
+table { border-collapse: collapse; width: 100%; font: 0.8em/1.3 "IBM Plex Sans"; margin: 0.6em 0 1em; break-inside: auto; }
+th, td { border-bottom: 0.5pt solid #888; padding: 0.3em 0.4em; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { border-bottom: 1pt solid #000; font-weight: 600; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+
+/* ---------- kod */
+figure[data-rehype-pretty-code-figure], pre.plain { margin: 0.5em 0 0.9em; }
+pre { font: 7.8pt/1.4 "IBM Plex Mono", monospace; border-left: 1.5pt solid #999; padding: 0.35em 0 0.35em 0.7em; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { font-size: 1em; display: block !important; }
+/* Shiki har qatorni <span data-line> ga o'raydi; qatorlar orasidagi "\n" ikkinchi marta bo'sh qator bermasin. */
+pre code[data-language] { white-space: normal; }
+pre code [data-line] { display: block; white-space: pre-wrap; min-height: 1.4em; }
+[data-rehype-pretty-code-title] { font: 600 7.5pt "IBM Plex Sans"; text-transform: uppercase; letter-spacing: 0.06em; color: #444; margin-bottom: 0.15em; }
+[data-rehype-pretty-code-title] + pre { border-left-style: dotted; background: none; }
+.code-label { font: 0.8em "IBM Plex Sans"; margin: 0.8em 0 0.1em; break-after: avoid; }
+
+/* ---------- diagrammalar */
+figure.diagram { margin: 0.8em auto 1em; break-inside: avoid; text-align: center; }
+figure.diagram .svg { margin: 0 auto; }
+figure.diagram svg { width: 100% !important; height: auto !important; max-width: none !important; }
+
+/* ---------- boshqa */
+blockquote { margin: 0.6em 0; padding-left: 0.9em; border-left: 2pt solid #000; font-style: italic; }
+hr { border: 0; border-top: 0.5pt solid #888; margin: 1em 0; }
+.xref { font-weight: 400; }
+
+/* Manbalar: havola manzili matndan keyin kichik shriftda. */
+h3[id$="-manbalar"] ~ ul a[href^="http"]::after, h3[id$="-manbalar"] ~ ol a[href^="http"]::after {
+  content: " " attr(href); font: 0.75em "IBM Plex Mono"; overflow-wrap: anywhere; color: #333;
+}
+
+.quiz { margin-top: 1.4em; border-top: 1pt solid #000; }
+.quiz .questions { padding-left: 1.6em; }
+.quiz .questions > li { margin-bottom: 0.7em; break-inside: avoid; }
+.quiz .options { list-style-type: upper-alpha; padding-left: 1.4em; margin-top: 0.2em; font-size: 0.95em; }
+
+/* ---------- ilovalar */
+.appendix { break-before: right; }
+.appendix-title { font-size: 1.9em; margin: 0.6in 0 1em; }
+.answers { font-size: 0.92em; }
+.answers-chapter { font-size: 1.15em; margin: 1.6em 0 0.4em; break-after: avoid; }
+.answers h4 { font-size: 0.95em; margin: 0.8em 0 0.3em; }
+.answer-key { padding-left: 1.6em; }
+.glossary dl { margin: 0; font-size: 0.9em; }
+.glossary dt { font: 600 1em "IBM Plex Sans"; margin-top: 0.55em; break-after: avoid; }
+.glossary dd { margin: 0.1em 0 0 1em; }
+.glossary .aliases { font-weight: 400; color: #444; }
+.glossary .where { font: 0.85em "IBM Plex Sans"; color: #333; white-space: nowrap; }
+.library .url { font: 0.8em "IBM Plex Mono"; overflow-wrap: anywhere; }
+.index-list { list-style: none; padding: 0; columns: 2; column-gap: 1.6em; font-size: 0.85em; }
+.index-list li { break-inside: avoid; margin-bottom: 0.2em; padding-left: 1em; text-indent: -1em; }
+.index-list .ix-ref::before { content: ", "; font-weight: 400; }
+.index-list .ix-ref::after { content: target-counter(attr(href), page); }
+.index-list .ix-ref.main::after { font-weight: 700; }
