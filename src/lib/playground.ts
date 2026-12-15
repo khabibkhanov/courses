@@ -3,6 +3,8 @@ export const RUN_LANGS = {
   python: "python",
   py: "python",
   sql: "sql",
+  pg: "pg",
+  postgres: "pg",
   js: "js",
   javascript: "js",
   ts: "ts",
@@ -32,7 +34,7 @@ export type PlaygroundSpec = {
 };
 
 /** Test bloki faqat shu tillarda: check(nom, () => shart) yordamchisi bilan. */
-export const TESTABLE: RunLang[] = ["python", "js", "ts", "html"];
+export const TESTABLE: RunLang[] = ["python", "js", "ts", "html", "pg"];
 
 /** Test bloki tili: html sahifasi testlari JavaScript'da yoziladi (```js test). */
 export const testLang = (lang: RunLang): RunLang => (lang === "html" ? "js" : lang);

@@ -1,0 +1,704 @@
+# PostgreSQL kursida ishlatiladigan manbalar ro'yxati.
+# Darslar `sources` maydonida shu kalitlarga (id) murojaat qiladi. Bob/bo'lim aniqligi dars faylida `note` orqali beriladi.
+
+# --- PostgreSQL 19 rasmiy hujjatlari ---
+pg-arch:
+  title: "PostgreSQL 19 Documentation: Architectural Fundamentals"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/tutorial-arch.html
+pg-overview:
+  title: "PostgreSQL 19 Documentation: Overview of PostgreSQL Internals"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/overview.html
+pg-query-path:
+  title: "PostgreSQL 19 Documentation: The Path of a Query"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/query-path.html
+pg-resources:
+  title: "PostgreSQL 19 Documentation: Server Configuration: Resource Consumption"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/runtime-config-resource.html
+pg-catalogs:
+  title: "PostgreSQL 19 Documentation: System Catalogs"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/catalogs.html
+pg-file-layout:
+  title: "PostgreSQL 19 Documentation: Database File Layout"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/storage-file-layout.html
+pg-storage:
+  title: "PostgreSQL 19 Documentation: Database Physical Storage"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/storage.html
+pg-protocol:
+  title: "PostgreSQL 19 Documentation: Frontend/Backend Protocol"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/protocol.html
+pg-config:
+  title: "PostgreSQL 19 Documentation: Setting Parameters"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/config-setting.html
+pg-page:
+  title: "PostgreSQL 19 Documentation: Database Page Layout"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/storage-page-layout.html
+pg-toast:
+  title: "PostgreSQL 19 Documentation: TOAST"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/storage-toast.html
+pg-fsm:
+  title: "PostgreSQL 19 Documentation: Free Space Map"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/storage-fsm.html
+pg-vm:
+  title: "PostgreSQL 19 Documentation: Visibility Map"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/storage-vm.html
+pg-hot:
+  title: "PostgreSQL 19 Documentation: Heap-Only Tuples (HOT)"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/storage-hot.html
+pg-pageinspect:
+  title: "PostgreSQL 19 Documentation: pageinspect"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/pageinspect.html
+pg-buffercache:
+  title: "PostgreSQL 19 Documentation: pg_buffercache"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/pgbuffercache.html
+pg-transactions:
+  title: "PostgreSQL 19 Documentation: Transaction Processing"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/transactions.html
+pg-xid:
+  title: "PostgreSQL 19 Documentation: Transactions and Identifiers"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/transaction-id.html
+pg-subxacts:
+  title: "PostgreSQL 19 Documentation: Subtransactions"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/subxacts.html
+pg-mvcc:
+  title: "PostgreSQL 19 Documentation: Concurrency Control"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/mvcc.html
+pg-isolation:
+  title: "PostgreSQL 19 Documentation: Transaction Isolation"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/transaction-iso.html
+pg-serialization:
+  title: "PostgreSQL 19 Documentation: Serialization Failure Handling"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/mvcc-serialization-failure-handling.html
+pg-vacuum:
+  title: "PostgreSQL 19 Documentation: Routine Vacuuming"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/routine-vacuuming.html
+pg-autovacuum-config:
+  title: "PostgreSQL 19 Documentation: Server Configuration: Automatic Vacuuming"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/runtime-config-autovacuum.html
+pg-visibility:
+  title: "PostgreSQL 19 Documentation: pg_visibility"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/pgvisibility.html
+pg-indexes:
+  title: "PostgreSQL 19 Documentation: Indexes"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/indexes.html
+pg-indexam:
+  title: "PostgreSQL 19 Documentation: Index Access Method Interface Definition"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/indexam.html
+pg-btree:
+  title: "PostgreSQL 19 Documentation: B-Tree Indexes"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/btree.html
+pg-multicolumn:
+  title: "PostgreSQL 19 Documentation: Multicolumn Indexes"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/indexes-multicolumn.html
+pg-ios:
+  title: "PostgreSQL 19 Documentation: Index-Only Scans and Covering Indexes"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/indexes-index-only-scans.html
+pg-partial:
+  title: "PostgreSQL 19 Documentation: Partial Indexes"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/indexes-partial.html
+pg-expr-index:
+  title: "PostgreSQL 19 Documentation: Indexes on Expressions"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/indexes-expressional.html
+pg-hash:
+  title: "PostgreSQL 19 Documentation: Hash Indexes"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/hash-index.html
+pg-gin:
+  title: "PostgreSQL 19 Documentation: GIN Indexes"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/gin.html
+pg-gist:
+  title: "PostgreSQL 19 Documentation: GiST Indexes"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/gist.html
+pg-spgist:
+  title: "PostgreSQL 19 Documentation: SP-GiST Indexes"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/spgist.html
+pg-brin:
+  title: "PostgreSQL 19 Documentation: BRIN Indexes"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/brin.html
+pg-createindex:
+  title: "PostgreSQL 19 Documentation: CREATE INDEX"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/sql-createindex.html
+pg-trgm:
+  title: "PostgreSQL 19 Documentation: pg_trgm"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/pgtrgm.html
+pg-amcheck:
+  title: "PostgreSQL 19 Documentation: amcheck"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/amcheck.html
+pg-explain:
+  title: "PostgreSQL 19 Documentation: Using EXPLAIN"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/using-explain.html
+pg-sql-explain:
+  title: "PostgreSQL 19 Documentation: EXPLAIN"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/sql-explain.html
+pg-planner-stats:
+  title: "PostgreSQL 19 Documentation: Statistics Used by the Planner"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/planner-stats.html
+pg-row-estimation:
+  title: "PostgreSQL 19 Documentation: Row Estimation Examples"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/row-estimation-examples.html
+pg-multivariate:
+  title: "PostgreSQL 19 Documentation: Multivariate Statistics Examples"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/multivariate-statistics-examples.html
+pg-planner:
+  title: "PostgreSQL 19 Documentation: Planner/Optimizer"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/planner-optimizer.html
+pg-query-config:
+  title: "PostgreSQL 19 Documentation: Server Configuration: Query Planning"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/runtime-config-query.html
+pg-parallel:
+  title: "PostgreSQL 19 Documentation: Parallel Query"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/parallel-query.html
+pg-prepare:
+  title: "PostgreSQL 19 Documentation: PREPARE"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/sql-prepare.html
+pg-jit:
+  title: "PostgreSQL 19 Documentation: Just-in-Time Compilation (JIT)"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/jit.html
+pg-stat-statements:
+  title: "PostgreSQL 19 Documentation: pg_stat_statements"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/pgstatstatements.html
+pg-auto-explain:
+  title: "PostgreSQL 19 Documentation: auto_explain"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/auto-explain.html
+pg-locks:
+  title: "PostgreSQL 19 Documentation: Explicit Locking"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/explicit-locking.html
+pg-advisory:
+  title: "PostgreSQL 19 Documentation: Advisory Locks"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/advisory-locks.html
+pg-monitoring:
+  title: "PostgreSQL 19 Documentation: The Cumulative Statistics System"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/monitoring-stats.html
+pg-wal-intro:
+  title: "PostgreSQL 19 Documentation: Write-Ahead Logging (WAL)"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/wal-intro.html
+pg-wal-internals:
+  title: "PostgreSQL 19 Documentation: WAL Internals"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/wal-internals.html
+pg-wal-config:
+  title: "PostgreSQL 19 Documentation: WAL Configuration"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/wal-configuration.html
+pg-wal-reliability:
+  title: "PostgreSQL 19 Documentation: Reliability"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/wal-reliability.html
+pg-async-commit:
+  title: "PostgreSQL 19 Documentation: Asynchronous Commit"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/wal-async-commit.html
+pg-walinspect:
+  title: "PostgreSQL 19 Documentation: pg_walinspect"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/pgwalinspect.html
+pg-wal-settings:
+  title: "PostgreSQL 19 Documentation: Server Configuration: Write Ahead Log"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/runtime-config-wal.html
+pg-pitr:
+  title: "PostgreSQL 19 Documentation: Continuous Archiving and Point-in-Time Recovery (PITR)"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/continuous-archiving.html
+pg-backup:
+  title: "PostgreSQL 19 Documentation: Backup and Restore"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/backup.html
+pg-basebackup:
+  title: "PostgreSQL 19 Documentation: pg_basebackup"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/app-pgbasebackup.html
+pg-dump:
+  title: "PostgreSQL 19 Documentation: pg_dump"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/app-pgdump.html
+pg-checksums:
+  title: "PostgreSQL 19 Documentation: Data Checksums"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/checksums.html
+pg-ha:
+  title: "PostgreSQL 19 Documentation: High Availability, Load Balancing, and Replication"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/high-availability.html
+pg-standby:
+  title: "PostgreSQL 19 Documentation: Log-Shipping Standby Servers"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/warm-standby.html
+pg-hot-standby:
+  title: "PostgreSQL 19 Documentation: Hot Standby"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/hot-standby.html
+pg-repl-config:
+  title: "PostgreSQL 19 Documentation: Server Configuration: Replication"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/runtime-config-replication.html
+pg-logical-decoding:
+  title: "PostgreSQL 19 Documentation: Logical Decoding"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/logicaldecoding.html
+pg-logical:
+  title: "PostgreSQL 19 Documentation: Logical Replication"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/logical-replication.html
+pg-partitioning:
+  title: "PostgreSQL 19 Documentation: Table Partitioning"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/ddl-partitioning.html
+pg-fdw:
+  title: "PostgreSQL 19 Documentation: postgres_fdw"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/postgres-fdw.html
+pg-rls:
+  title: "PostgreSQL 19 Documentation: Row Security Policies"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/ddl-rowsecurity.html
+pg-roles:
+  title: "PostgreSQL 19 Documentation: Database Roles"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/user-manag.html
+pg-extend:
+  title: "PostgreSQL 19 Documentation: Extending SQL"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/extend.html
+pg-tableam:
+  title: "PostgreSQL 19 Documentation: Table Access Method Interface Definition"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/tableam.html
+pg-upgrade:
+  title: "PostgreSQL 19 Documentation: pg_upgrade"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/pgupgrade.html
+pg-upgrading:
+  title: "PostgreSQL 19 Documentation: Upgrading a PostgreSQL Cluster"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/upgrading.html
+pg-uuid:
+  title: "PostgreSQL 19 Documentation: UUID Type"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/datatype-uuid.html
+pg-monitoring-locks:
+  title: "PostgreSQL 19 Documentation: Viewing Locks"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/19/monitoring-locks.html
+
+# --- PostgreSQL manba kodi (REL_19_STABLE) ---
+src-nbtree:
+  title: "nbtree README: Btree indexing implementation"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: web
+  url: https://github.com/postgres/postgres/blob/REL_19_STABLE/src/backend/access/nbtree/README
+src-hot:
+  title: "README.HOT: Heap Only Tuples"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: web
+  url: https://github.com/postgres/postgres/blob/REL_19_STABLE/src/backend/access/heap/README.HOT
+src-tuplock:
+  title: "README.tuplock: Locking tuples"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: web
+  url: https://github.com/postgres/postgres/blob/REL_19_STABLE/src/backend/access/heap/README.tuplock
+src-transam:
+  title: "transam README: The Transaction System"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: web
+  url: https://github.com/postgres/postgres/blob/REL_19_STABLE/src/backend/access/transam/README
+src-lmgr:
+  title: "lmgr README: Locking Overview"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: web
+  url: https://github.com/postgres/postgres/blob/REL_19_STABLE/src/backend/storage/lmgr/README
+src-ssi:
+  title: "README-SSI: Serializable Snapshot Isolation"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: web
+  url: https://github.com/postgres/postgres/blob/REL_19_STABLE/src/backend/storage/lmgr/README-SSI
+src-buffer:
+  title: "buffer README: Notes About Shared Buffer Access Rules"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: web
+  url: https://github.com/postgres/postgres/blob/REL_19_STABLE/src/backend/storage/buffer/README
+src-optimizer:
+  title: "optimizer README"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: web
+  url: https://github.com/postgres/postgres/blob/REL_19_STABLE/src/backend/optimizer/README
+src-executor:
+  title: "executor README"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: web
+  url: https://github.com/postgres/postgres/blob/REL_19_STABLE/src/backend/executor/README
+src-gin:
+  title: "GIN README"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: web
+  url: https://github.com/postgres/postgres/blob/REL_19_STABLE/src/backend/access/gin/README
+src-multixact:
+  title: "multixact.c"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: web
+  url: https://github.com/postgres/postgres/blob/REL_19_STABLE/src/backend/access/transam/multixact.c
+src-heapam-visibility:
+  title: "heapam_visibility.c"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: web
+  url: https://github.com/postgres/postgres/blob/REL_19_STABLE/src/backend/access/heap/heapam_visibility.c
+src-bufpage:
+  title: "bufpage.h"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: web
+  url: https://github.com/postgres/postgres/blob/REL_19_STABLE/src/include/storage/bufpage.h
+src-htup:
+  title: "htup_details.h"
+  author: The PostgreSQL Global Development Group
+  year: 2026
+  kind: web
+  url: https://github.com/postgres/postgres/blob/REL_19_STABLE/src/include/access/htup_details.h
+
+# --- Kitoblar, maqolalar va boshqa hujjatlar ---
+rogov:
+  title: "PostgreSQL 14 Internals"
+  author: "Egor Rogov"
+  year: 2023
+  kind: book
+  url: https://postgrespro.com/community/books/internals
+suzuki:
+  title: "The Internals of PostgreSQL"
+  author: "Hironobu Suzuki"
+  year: 2024
+  kind: book
+  url: https://www.interdb.jp/pg/
+winand:
+  title: "Use The Index, Luke: SQL Performance Explained"
+  author: "Markus Winand"
+  year: 2012
+  kind: book
+  url: https://use-the-index-luke.com/
+ddia:
+  title: "Designing Data-Intensive Applications"
+  author: "Martin Kleppmann"
+  year: 2017
+  kind: book
+  url: https://dataintensive.net/
+lehman-yao:
+  title: "Efficient Locking for Concurrent Operations on B-Trees"
+  author: "Philip L. Lehman, S. Bing Yao"
+  year: 1981
+  kind: paper
+  url: https://doi.org/10.1145/319628.319663
+ports-grittner:
+  title: "Serializable Snapshot Isolation in PostgreSQL"
+  author: "Dan R. K. Ports, Kevin Grittner"
+  year: 2012
+  kind: paper
+  url: https://arxiv.org/abs/1208.4179
+berenson:
+  title: "A Critique of ANSI SQL Isolation Levels"
+  author: "Hal Berenson, Phil Bernstein, Jim Gray, Jim Melton, Elizabeth O'Neil, Patrick O'Neil"
+  year: 1995
+  kind: paper
+  url: https://arxiv.org/abs/cs/0701157
+aries:
+  title: "ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging"
+  author: "C. Mohan, Don Haderle, Bruce Lindsay, Hamid Pirahesh, Peter Schwarz"
+  year: 1992
+  kind: paper
+  url: https://doi.org/10.1145/128765.128770
+selinger:
+  title: "Access Path Selection in a Relational Database Management System"
+  author: "P. Griffiths Selinger, M. M. Astrahan, D. D. Chamberlin, R. A. Lorie, T. G. Price"
+  year: 1979
+  kind: paper
+  url: https://doi.org/10.1145/582095.582099
+volcano:
+  title: "Volcano: An Extensible and Parallel Query Evaluation System"
+  author: "Goetz Graefe"
+  year: 1994
+  kind: paper
+  url: https://doi.org/10.1109/69.273032
+pgbouncer:
+  title: "PgBouncer documentation"
+  author: "PgBouncer project"
+  year: 2026
+  kind: docs
+  url: https://www.pgbouncer.org/config.html
+patroni:
+  title: "Patroni documentation"
+  author: "Patroni project"
+  year: 2026
+  kind: docs
+  url: https://patroni.readthedocs.io/en/latest/
+citus:
+  title: "Citus documentation"
+  author: "Citus Data / Microsoft"
+  year: 2026
+  kind: docs
+  url: https://docs.citusdata.com/
+pg-repack:
+  title: "pg_repack"
+  author: "pg_repack project"
+  year: 2026
+  kind: docs
+  url: https://reorg.github.io/pg_repack/
+node-pg:
+  title: "node-postgres documentation"
+  author: "Brian Carlson"
+  year: 2026
+  kind: docs
+  url: https://node-postgres.com/
+prisma:
+  title: "Prisma ORM documentation"
+  author: "Prisma"
+  year: 2026
+  kind: docs
+  url: https://www.prisma.io/docs/orm
+kysely:
+  title: "Kysely documentation"
+  author: "Kysely"
+  year: 2026
+  kind: docs
+  url: https://kysely.dev/docs/intro
+rfc9562:
+  title: "RFC 9562: Universally Unique IDentifiers (UUIDs)"
+  author: "K. Davis, B. Peabody, P. Leach"
+  year: 2024
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc9562
+pglite:
+  title: "PGlite: Postgres in WASM"
+  author: "ElectricSQL"
+  year: 2026
+  kind: docs
+  url: https://pglite.dev/docs/

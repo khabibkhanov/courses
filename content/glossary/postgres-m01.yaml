@@ -1,0 +1,40 @@
+- term: postmaster
+  aliases: []
+  uz: "PostgreSQL instance'ining birinchi jarayoni: portni tinglaydi, fon jarayonlarini ishga tushirib kuzatadi va har yangi ulanish uchun backend process yaratadi (fork). So'rovlarni o'zi bajarmaydi."
+  course: postgres
+  lesson: 1
+- term: backend process
+  aliases: ["backend", "client backend"]
+  uz: "Bitta mijoz sessiyasiga xizmat qiluvchi server jarayoni: so'rovni parse qiladi, reja tuzadi, bajaradi va natijani qaytaradi. Postmaster uni ulanish paytida fork qiladi, mijoz uzilganda u tugaydi."
+  course: postgres
+  lesson: 1
+- term: shared memory
+  aliases: []
+  uz: "Instance'dagi hamma jarayon ko'radigan umumiy xotira: eng katta qismi shared buffers (sahifalar keshi), shuningdek WAL buffer'lari va jarayonlararo ma'lumotlar. Hajmi server ishga tushganda belgilanadi."
+  course: postgres
+  lesson: 1
+- term: background writer
+  aliases: []
+  uz: "Fon jarayoni: iflos sahifalarni shared buffers'dan diskka doimiy, kichik porsiyalarda yozadi (bgwriter_delay oralig'ida), shunda backend'lar yangi sahifa uchun joy kutib qolmaydi."
+  course: postgres
+  lesson: 1
+- term: checkpointer
+  aliases: []
+  uz: "Checkpoint'larni bajaruvchi fon jarayoni: shared memory'dagi iflos sahifalarni diskka yozib, tiklash nuqtasini belgilaydi. Avtomatik checkpoint oralig'i checkpoint_timeout bilan beriladi."
+  course: postgres
+  lesson: 1
+- term: WAL writer
+  aliases: []
+  uz: "Fon jarayoni: shared memory'dagi WAL buffer'ni WAL fayllariga yozadi (wal_writer_delay oralig'ida), mijoz jarayonlaridan alohida."
+  course: postgres
+  lesson: 1
+- term: autovacuum launcher
+  aliases: []
+  uz: "Autovacuum ishini koordinatsiya qiluvchi doimiy fon jarayoni: kerak bo'lganda jadvallarga autovacuum worker'larni ishga tushiradi. autovacuum o'chirilsa, launcher ishlamaydi."
+  course: postgres
+  lesson: 1
+- term: io worker
+  aliases: ["io worker'lar"]
+  uz: "PostgreSQL 19 da io_method = worker bo'lganda asinxron I/O ni bajaradigan alohida server jarayonlari. Ularning soni io_min_workers va io_max_workers oralig'ida avtomatik boshqariladi."
+  course: postgres
+  lesson: 1
