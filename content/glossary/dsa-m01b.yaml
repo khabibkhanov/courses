@@ -1,0 +1,134 @@
+# DSA kursi, 1-modul atamalari, darslar: 5-8.
+- term: amortizatsiyalangan tahlil
+  aliases: [amortized analysis, amortizatsiya, amortizatsiyalangan]
+  uz: "Amallar ketma-ketligining jami narxini amallar soniga bo'lib, har bir amalning o'rtacha narxini topish. Bitta amal qimmat bo'lsa ham, eng yomon ketma-ketlikda ham o'rtacha narx chegaralangan bo'ladi; ehtimolga tayanmaydi."
+  course: dsa
+  lesson: 5
+- term: dinamik massiv
+  aliases: [dynamic array, resizing array]
+  uz: "To'lganda sig'imini oshirib, elementlarni yangi bo'lakka ko'chiradigan massiv. Sig'im ko'paytirilsa (masalan, ikki baravar), push amortizatsiyalangan O(1) bo'ladi."
+  course: dsa
+  lesson: 5
+- term: potential usuli
+  aliases: [potential method, potensial usuli]
+  uz: "Amortizatsiyalangan tahlil usuli: tuzilma holatiga Phi qiymat beriladi, amalning amortizatsiyalangan narxi haqiqiy narx va Phi o'zgarishi yig'indisiga teng."
+  course: dsa
+  lesson: 5
+- term: thrashing
+  aliases: []
+  uz: "Chegara holatida kengayish va qisqarishning ketma-ket takrorlanishi, natijada har amal butun massivni ko'chiradi. Kengayish va qisqarish chegaralari orasiga bufer qo'yish uni oldini oladi."
+  course: dsa
+  lesson: 5
+- term: cache line
+  aliases: [cache liniyasi]
+  uz: "Cache xotiradan bir martada yuklaydigan ketma-ket baytlar bo'lagi, odatda 64 bayt. Bitta element so'ralganda uning qo'shnilari ham birga keladi."
+  course: dsa
+  lesson: 6
+- term: cache miss
+  aliases: [cache hit]
+  uz: "Kerakli ma'lumot cache'da topilmasligi va uni sekinroq xotiradan yuklash zarurati. Topilsa, bu cache hit."
+  course: dsa
+  lesson: 6
+- term: spatial locality
+  aliases: [makon bo'yicha yaqinlik]
+  uz: "Murojaat qilingan element yaqinidagi elementlarga tez orada murojaat qilinishi. Ketma-ket o'qish uni to'liq ishlatadi, katta qadamli o'qish ishlatmaydi."
+  course: dsa
+  lesson: 6
+- term: temporal locality
+  aliases: [vaqt bo'yicha yaqinlik]
+  uz: "Yaqinda ishlatilgan ma'lumotga yana murojaat qilinishi. Bunday ma'lumot cache'da qolgani uchun qayta o'qish tez."
+  course: dsa
+  lesson: 6
+- term: ishchi to'plam
+  aliases: [working set]
+  uz: "Dasturning ma'lum bosqichida qayta-qayta ishlatiladigan ma'lumot to'plami. U cache'ga sig'sa tez, sig'masa har murojaat miss'ga aylanishi mumkin."
+  course: dsa
+  lesson: 6
+- term: elements kind
+  aliases: [elements kinds]
+  uz: "V8 massiv elementlarini saqlash turi: SMI, DOUBLE yoki oddiy elementlar, har biri PACKED yoki HOLEY. O'tishlar faqat aniqdan umumiyga bo'ladi, orqaga qaytmaydi."
+  course: dsa
+  lesson: 6
+- term: loop invariant
+  aliases: [sikl invarianti]
+  uz: "Sikl har iteratsiyasi boshida rost bo'ladigan da'vo. Boshlanishda rost (initialization), har iteratsiyada saqlanadi (maintenance) va tugashda natijani beradi (termination)."
+  course: dsa
+  lesson: 7
+- term: loop variant
+  aliases: [kamayuvchi o'lchov]
+  uz: "Sikl holatidan olingan manfiy bo'lmagan butun son, u har iteratsiyada kamayadi. Shuning uchun sikl tugaydi."
+  course: dsa
+  lesson: 7
+- term: matematik induksiya
+  aliases: [mathematical induction, induksiya]
+  uz: "Isbot usuli: baza holat rost va n uchun rostlikdan n + 1 uchun rostlik kelib chiqsa, da'vo hamma n uchun rost. Rekursiv algoritmlar to'g'riligi shu bilan isbotlanadi."
+  course: dsa
+  lesson: 7
+- term: kuchli induksiya
+  aliases: [strong induction]
+  uz: "Induksiya turi: n uchun isbotlashda 1 dan n - 1 gacha hamma qiymatlar uchun da'vo rost deb olinadi. Kirishni bir nechta kichik qismga bo'luvchi rekursiyalar uchun qulay."
+  course: dsa
+  lesson: 7
+- term: yarim ochiq oraliq
+  aliases: [half-open interval]
+  uz: "[lo, hi) ko'rinishidagi oraliq: lo kiradi, hi kirmaydi. Uzunligi hi - lo, bo'sh bo'lishi lo === hi, qo'shni oraliqlar kesishmaydi; off-by-one xatolarini kamaytiradi."
+  course: dsa
+  lesson: 7
+- term: stress-test
+  aliases: [stress test, differential testing]
+  uz: "Tezkor yechimni sodda va to'g'ri brute force bilan kichik tasodifiy kirishlarda solishtirish. Javoblar farq qilsa, qarshi misol chop etiladi."
+  course: dsa
+  lesson: 8
+- term: qarshi misol
+  aliases: [counterexample]
+  uz: "Algoritm noto'g'ri javob beradigan aniq kirish. Uni qisqartirish (shrinking) xatoni tushunishni osonlashtiradi."
+  course: dsa
+  lesson: 8
+- term: edge case
+  aliases: [edge case'lar, chekka holat, corner case]
+  uz: "Kirishning chegaradagi holati: bo'sh, bitta element, takrorlar, manfiy yoki maksimal qiymat. Xatolar ko'pincha shu yerda chiqadi."
+  course: dsa
+  lesson: 8
+- term: property test
+  aliases: [property-based testing, property testlar]
+  uz: "Natijaning har qanday kirishda bajariladigan xossasini tekshirish, masalan 'natija saralangan va tarkibi saqlangan'. Etalon yechim yozish qiyin bo'lganda foydali."
+  course: dsa
+  lesson: 8
+- term: Big O
+  aliases: [Big-O]
+  uz: "Yuqori chegara: f(n) = O(g(n)), agar biror n0 dan boshlab f(n) <= c * g(n) bo'ladigan musbat c topilsa. Funksiya g dan tezroq o'smaydi."
+  course: dsa
+  lesson: 2
+- term: Big Omega
+  aliases: [Big-Omega]
+  uz: "Quyi chegara: f(n) = Omega(g(n)), agar biror n0 dan boshlab f(n) >= c * g(n) bo'ladigan musbat c topilsa. Funksiya g dan sekinroq o'smaydi."
+  course: dsa
+  lesson: 2
+- term: Big Theta
+  aliases: [Big-Theta]
+  uz: "Aniq tartib: f(n) = Theta(g(n)), agar f bir vaqtda O(g(n)) va Omega(g(n)) bo'lsa, ya'ni c1 * g(n) <= f(n) <= c2 * g(n) oraliqda qolsa."
+  course: dsa
+  lesson: 2
+- term: asimptotik tahlil
+  aliases: [asymptotic analysis]
+  uz: "Algoritmlarni kirish hajmi n katta bo'lgandagi qadamlar sonining o'sish tartibi bo'yicha solishtirish. Koeffitsientlar va kichik hadlar hisobga olinmaydi."
+  course: dsa
+  lesson: 2
+- term: brute force
+  uz: "Barcha mumkin variantlarni ketma-ket sinab ko'rish: sodda va to'g'ri, lekin ko'pincha sekin yechim. Tezkor yechimlarni tekshirishda etalon bo'ladi."
+  course: dsa
+  lesson: 8
+- term: eng yomon holat
+  aliases: [worst case]
+  uz: "Berilgan hajmdagi kirishlar orasida algoritm eng ko'p qadam qiladigan holat. Murakkablik odatda shu holat uchun aytiladi."
+  course: dsa
+  lesson: 2
+- term: rekursiya
+  aliases: [recursion]
+  uz: "Funksiyaning ishning bir qismini bajarish uchun o'zini kichikroq kirish bilan chaqirishi. Baza holat va kirishni kichraytiruvchi rekursiv qadamdan iborat."
+  course: dsa
+  lesson: 4
+- term: invariant
+  uz: "Algoritm yoki siklning har qadamida rost qoladigan da'vo. Uni isbotlash algoritm to'g'riligini isbotlashning asosiy usullaridan biri."
+  course: dsa
+  lesson: 7

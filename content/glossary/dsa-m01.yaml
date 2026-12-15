@@ -1,0 +1,56 @@
+# DSA kursi, 1-modul atamalari, darslar: 1-4.
+- term: algoritm
+  aliases: [algorithm]
+  uz: "Kirishni chiqishga aylantiruvchi aniq belgilangan hisoblash tartibi: har qadami aniq va tartib tugaydi."
+  course: dsa
+  lesson: 1
+- term: ma'lumotlar tuzilmasi
+  aliases: [data structure]
+  uz: "Ma'lumotni unga kirish va uni o'zgartirish qulay bo'ladigan tarzda saqlash va tashkil qilish usuli: massiv, Set, daraxt va boshqalar."
+  course: dsa
+  lesson: 1
+- term: kirish hajmi
+  aliases: [input size]
+  uz: "Algoritm vaqti qaysi kattalik bilan o'lchanadigan o'zgaruvchi, odatda n: massiv uzunligi, tugunlar soni yoki son yozuvidagi bitlar soni."
+  course: dsa
+  lesson: 3
+- term: o'sish tartibi
+  aliases: [order of growth, o'sish tartib]
+  uz: "Kirish hajmi o'sganda qadamlar soni qanday qonun bilan o'sishi: konstanta, log n, n, n log n, n^2, 2^n va hokazo. Koeffitsientlar va kichik hadlar hisobga olinmaydi."
+  course: dsa
+  lesson: 2
+- term: yetakchi had
+  aliases: [dominant term]
+  uz: "Funksiyaning katta n da qolgan hadlardan ustun turadigan eng tez o'suvchi hadi: 3n^2 + 10n da 3n^2."
+  course: dsa
+  lesson: 2
+- term: ikkilantirish tajribasi
+  aliases: [doubling test, doubling ratio]
+  uz: "Kirish hajmini ikki baravar oshirib ish necha marta o'sganini o'lchash: nisbat 2 chiziqli, 4 kvadratik, 8 kubik o'sishni bildiradi. Gipoteza beradi, isbot emas."
+  course: dsa
+  lesson: 3
+- term: psevdopolinomial
+  aliases: [pseudo-polynomial]
+  uz: "Kirish qiymatiga ko'phad bo'lgan, lekin kirish yozuvining bitlar soniga eksponensial vaqt. Masalan, d = 2 dan n - 1 gacha bo'luvchi qidirish."
+  course: dsa
+  lesson: 3
+- term: rekurrent tenglama
+  aliases: [recurrence, recurrence relation]
+  uz: "Rekursiv algoritm vaqti T(n) ni kichikroq kirishlardagi T orqali ifodalovchi tenglama, masalan T(n) = 2T(n/2) + n."
+  course: dsa
+  lesson: 4
+- term: rekursiya daraxti
+  aliases: [recursion tree]
+  uz: "Har rekursiv chaqiruv tugun, uning o'z ishi tugun yorlig'i bo'lgan daraxt. Satrlar bo'yicha ishni qo'shib rekurrent tenglama yechiladi."
+  course: dsa
+  lesson: 4
+- term: substitution usuli
+  aliases: [substitution method, almashtirish usuli, substitution]
+  uz: "Rekurrent yechimini taxmin qilib, induksiya bilan isbotlash usuli. Isbotlanayotgan tengsizlikning aniq shakli induksiya qadamida chiqishi shart."
+  course: dsa
+  lesson: 4
+- term: Master teoremasi
+  aliases: [Master theorem, master theorem, master teorema]
+  uz: "T(n) = aT(n/b) + f(n) rekurrentini f(n) bilan n^(log_b a) ni solishtirib yechadigan teorema: barglar hukmron, teng yoki ildiz hukmron holatlar."
+  course: dsa
+  lesson: 4

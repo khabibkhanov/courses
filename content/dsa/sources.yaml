@@ -1,0 +1,275 @@
+# DSA kursida ishlatiladigan manbalar ro'yxati.
+# Darslar `sources` maydonida shu kalitlarga (id) murojaat qiladi.
+# Bob/bo'lim aniqligi dars faylida `note` orqali beriladi.
+
+# --- Darsliklar ---
+clrs:
+  title: "Introduction to Algorithms (4th ed.)"
+  author: Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein
+  year: 2022
+  kind: book
+  url: https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/
+sedgewick:
+  title: "Algorithms (4th ed.)"
+  author: Robert Sedgewick, Kevin Wayne
+  year: 2011
+  kind: book
+  url: https://algs4.cs.princeton.edu/home/
+skiena:
+  title: "The Algorithm Design Manual (3rd ed.)"
+  author: Steven S. Skiena
+  year: 2020
+  kind: book
+  url: https://www.algorist.com/
+erickson:
+  title: "Algorithms"
+  author: Jeff Erickson
+  year: 2019
+  kind: book
+  url: https://jeffe.cs.illinois.edu/teaching/algorithms/
+cph:
+  title: "Competitive Programmer's Handbook"
+  author: Antti Laaksonen
+  year: 2018
+  kind: book
+  url: https://cses.fi/book/book.pdf
+bellman-dp:
+  title: "Dynamic Programming"
+  author: Richard Bellman
+  year: 1957
+  kind: book
+  url: https://press.princeton.edu/books/paperback/9780691146683/dynamic-programming
+polya:
+  title: "How to Solve It"
+  author: George Polya
+  year: 1945
+  kind: book
+  url: https://press.princeton.edu/books/paperback/9780691164076/how-to-solve-it
+
+# --- Kurslar va ma'lumotnomalar ---
+mit-6006:
+  title: "MIT 6.006 Introduction to Algorithms (Spring 2020)"
+  author: Erik Demaine, Jason Ku, Justin Solomon
+  year: 2020
+  kind: web
+  url: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/
+cp-algo:
+  title: "Algorithms for Competitive Programming (cp-algorithms)"
+  author: cp-algorithms mualliflari
+  year: 2026
+  kind: web
+  url: https://cp-algorithms.com/
+tih:
+  title: "Tech Interview Handbook"
+  author: Yangshun Tay
+  year: 2026
+  kind: web
+  url: https://www.techinterviewhandbook.org/
+google-interview:
+  title: "How we hire (Google Careers)"
+  author: Google
+  year: 2026
+  kind: web
+  url: https://www.google.com/about/careers/applications/how-we-hire/
+
+# --- JavaScript va V8 ---
+ecma262:
+  title: "ECMAScript Language Specification (ECMA-262)"
+  author: Ecma TC39
+  year: 2026
+  kind: spec
+  url: https://tc39.es/ecma262/
+mdn-array:
+  title: "MDN: Array"
+  author: MDN contributors
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array
+mdn-map:
+  title: "MDN: Map"
+  author: MDN contributors
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map
+mdn-string:
+  title: "MDN: String"
+  author: MDN contributors
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String
+mdn-number:
+  title: "MDN: Number"
+  author: MDN contributors
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number
+mdn-bigint:
+  title: "MDN: BigInt"
+  author: MDN contributors
+  year: 2026
+  kind: docs
+  url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
+v8-sort:
+  title: "Getting things sorted in V8"
+  author: Simon Zünd
+  year: 2018
+  kind: article
+  url: https://v8.dev/blog/array-sort
+v8-elements:
+  title: "Elements kinds in V8"
+  author: Mathias Bynens
+  year: 2017
+  kind: article
+  url: https://v8.dev/blog/elements-kinds
+v8-hash:
+  title: "Optimizing hash tables: hiding the hash code"
+  author: Sathya Gunasekaran
+  year: 2018
+  kind: article
+  url: https://v8.dev/blog/hash-code
+timsort:
+  title: "listsort.txt: TimSort tavsifi (CPython)"
+  author: Tim Peters
+  year: 2002
+  kind: docs
+  url: https://github.com/python/cpython/blob/main/Objects/listsort.txt
+pg-btree:
+  title: "PostgreSQL: B-Tree Indexes"
+  author: PostgreSQL Global Development Group
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/btree.html
+
+# --- Original maqolalar ---
+hoare-quicksort:
+  title: "Quicksort"
+  author: C. A. R. Hoare
+  year: 1962
+  kind: paper
+  url: https://doi.org/10.1093/comjnl/5.1.10
+bfprt:
+  title: "Time bounds for selection"
+  author: Blum, Floyd, Pratt, Rivest, Tarjan
+  year: 1973
+  kind: paper
+  url: https://doi.org/10.1016/S0022-0000(73)80033-9
+bayer-btree:
+  title: "Organization and maintenance of large ordered indexes"
+  author: Rudolf Bayer, Edward McCreight
+  year: 1972
+  kind: paper
+  url: https://doi.org/10.1007/BF00288683
+fenwick:
+  title: "A new data structure for cumulative frequency tables"
+  author: Peter M. Fenwick
+  year: 1994
+  kind: paper
+  url: https://doi.org/10.1002/spe.4380240306
+tarjan-dfs:
+  title: "Depth-first search and linear graph algorithms"
+  author: Robert Tarjan
+  year: 1972
+  kind: paper
+  url: https://doi.org/10.1137/0201010
+kahn:
+  title: "Topological sorting of large networks"
+  author: Arthur B. Kahn
+  year: 1962
+  kind: paper
+  url: https://doi.org/10.1145/368996.369025
+tarjan-dsu:
+  title: "Efficiency of a good but not linear set union algorithm"
+  author: Robert Tarjan
+  year: 1975
+  kind: paper
+  url: https://doi.org/10.1145/321879.321884
+dijkstra:
+  title: "A note on two problems in connexion with graphs"
+  author: Edsger W. Dijkstra
+  year: 1959
+  kind: paper
+  url: https://doi.org/10.1007/BF01386390
+bellman:
+  title: "On a routing problem"
+  author: Richard Bellman
+  year: 1958
+  kind: paper
+  url: https://doi.org/10.1090/qam/102435
+floyd:
+  title: "Algorithm 97: Shortest path"
+  author: Robert W. Floyd
+  year: 1962
+  kind: paper
+  url: https://doi.org/10.1145/367766.368168
+astar:
+  title: "A formal basis for the heuristic determination of minimum cost paths"
+  author: Hart, Nilsson, Raphael
+  year: 1968
+  kind: paper
+  url: https://doi.org/10.1109/TSSC.1968.300136
+kruskal:
+  title: "On the shortest spanning subtree of a graph and the traveling salesman problem"
+  author: Joseph B. Kruskal
+  year: 1956
+  kind: paper
+  url: https://doi.org/10.1090/S0002-9939-1956-0078686-7
+prim:
+  title: "Shortest connection networks and some generalizations"
+  author: Robert C. Prim
+  year: 1957
+  kind: paper
+  url: https://doi.org/10.1002/j.1538-7305.1957.tb01515.x
+edmonds-karp:
+  title: "Theoretical improvements in algorithmic efficiency for network flow problems"
+  author: Jack Edmonds, Richard M. Karp
+  year: 1972
+  kind: paper
+  url: https://doi.org/10.1145/321694.321699
+held-karp:
+  title: "A dynamic programming approach to sequencing problems"
+  author: Michael Held, Richard M. Karp
+  year: 1962
+  kind: paper
+  url: https://doi.org/10.1137/0110015
+wagner-fischer:
+  title: "The string-to-string correction problem"
+  author: Robert A. Wagner, Michael J. Fischer
+  year: 1974
+  kind: paper
+  url: https://doi.org/10.1145/321796.321811
+huffman:
+  title: "A method for the construction of minimum-redundancy codes"
+  author: David A. Huffman
+  year: 1952
+  kind: paper
+  url: https://doi.org/10.1109/JRPROC.1952.273898
+vitter:
+  title: "Random sampling with a reservoir"
+  author: Jeffrey S. Vitter
+  year: 1985
+  kind: paper
+  url: https://doi.org/10.1145/3147.3165
+kmp:
+  title: "Fast pattern matching in strings"
+  author: Knuth, Morris, Pratt
+  year: 1977
+  kind: paper
+  url: https://doi.org/10.1137/0206024
+karp-rabin:
+  title: "Efficient randomized pattern-matching algorithms"
+  author: Richard M. Karp, Michael O. Rabin
+  year: 1987
+  kind: paper
+  url: https://doi.org/10.1147/rd.312.0249
+manacher:
+  title: "A new linear-time on-line algorithm for finding the smallest initial palindrome of a string"
+  author: Glenn Manacher
+  year: 1975
+  kind: paper
+  url: https://doi.org/10.1145/321892.321896
+manber-myers:
+  title: "Suffix arrays: a new method for on-line string searches"
+  author: Udi Manber, Gene Myers
+  year: 1993
+  kind: paper
+  url: https://doi.org/10.1137/0222058

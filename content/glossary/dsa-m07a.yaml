@@ -1,0 +1,76 @@
+# DSA kursi, 7-modul (birinchi yarmi) atamalari, darslar: 66-72.
+- term: dinamik dasturlash
+  aliases: [dynamic programming, DP]
+  uz: "Masalani takrorlanuvchi kichik masalalarga ajratib, har birini bir marta hisoblash va javobini saqlash usuli. Holatlar soni ko'paytirilgan har bir holat uchun o'tishlar narxi vaqtni beradi."
+  course: dsa
+  lesson: 66
+- term: memoization
+  aliases: [memoizatsiya, top-down DP, yuqoridan pastga]
+  uz: "Rekursiv yechimga kesh qo'shish: funksiya natijasi parametrlari bo'yicha saqlanadi va takroriy chaqiruvda qayta hisoblanmaydi. Faqat javobga kerak bo'lgan holatlar hisoblanadi, lekin rekursiya chuqurligi katta bo'lishi mumkin."
+  course: dsa
+  lesson: 66
+- term: tabulation
+  aliases: [bottom-up DP, pastdan yuqoriga]
+  uz: "DP jadvalini eng kichik holatlardan boshlab to'g'ri tartibda sikl bilan to'ldirish. Rekursiya yo'q, xotirani oxirgi qatorlarni saqlab qisqartirish oson."
+  course: dsa
+  lesson: 66
+- term: overlapping subproblems
+  aliases: [takrorlanuvchi kichik masalalar]
+  uz: "Rekursiya daraxtida bir xil kichik masala ko'p marta uchrashi. Turli kichik masalalar soni daraxt hajmidan ancha kam bo'lsa, javoblarni saqlash vaqtni eksponensialdan polinomialga tushiradi."
+  course: dsa
+  lesson: 66
+- term: optimal substructure
+  aliases: [optimal tuzilma]
+  uz: "Katta masalaning optimal javobi kichik masalalarning optimal javoblaridan yig'ilishi xususiyati. DP ishlashi uchun overlapping subproblems bilan birga kerak."
+  course: dsa
+  lesson: 66
+- term: DP holati
+  aliases: [dp state, state]
+  uz: "DP jadvalining indeksi bo'lgan parametrlar to'plami. U kelajak uchun kerakli axborotni to'liq saqlashi va iloji boricha kichik bo'lishi kerak: kam holat xato javob beradi, ortiqcha holat vaqtni oshiradi."
+  course: dsa
+  lesson: 68
+- term: 0/1 knapsack
+  aliases: [knapsack, rukzak masalasi]
+  uz: "Sig'imi W bo'lgan rukzakka har bir buyumni ko'pi bilan bir marta solib eng katta qiymat olish masalasi. dp[i][w] = max(dp[i-1][w], dp[i-1][w - weight] + value), vaqt O(n * W)."
+  course: dsa
+  lesson: 69
+- term: subset sum
+  aliases: [qism yig'indi masalasi]
+  uz: "Massivdan yig'indisi aynan berilgan songa teng qism to'plam tanlash mumkinmi degan savol. 0/1 knapsack'ning boolean varianti: reachable[s] sig'im bo'yicha o'ngdan chapga yangilanadi."
+  course: dsa
+  lesson: 69
+- term: unbounded knapsack
+  aliases: [cheksiz knapsack]
+  uz: "Har bir buyumdan istalgancha olish mumkin bo'lgan knapsack. 1D jadvalda sig'im sikli chapdan o'ngga yuradi, shunda yangilangan qiymat qayta ishlatiladi."
+  course: dsa
+  lesson: 70
+- term: coin change
+  aliases: [tanga masalasi, change-making]
+  uz: "Tangalar to'plamidan berilgan summani yig'ish masalasi: eng kam tanga soni yoki usullar soni. Eng kam soni dp[a] = min(dp[a - c] + 1) bilan topiladi, greedy esa har qanday tizimda to'g'ri emas."
+  course: dsa
+  lesson: 70
+- term: qism ketma-ketlik
+  aliases: [subsequence]
+  uz: "Asl ketma-ketlikdan ba'zi elementlarni o'chirib, qolganlarning tartibini saqlab hosil qilingan ketma-ketlik. Elementlar ketma-ket joylashishi shart emas (qism satrdan farqi shu)."
+  course: dsa
+  lesson: 71
+- term: LIS
+  aliases: [eng uzun o'suvchi qism ketma-ketlik, longest increasing subsequence]
+  uz: "Massivdagi qiymatlari o'sib boradigan eng uzun qism ketma-ketlik. dp[i] = i-elementda tugaydigan eng uzun uzunlik bilan O(n^2), tails massivi va binary search bilan O(n log n) da topiladi."
+  course: dsa
+  lesson: 71
+- term: tails massivi
+  aliases: [tails]
+  uz: "LIS'ning O(n log n) yechimida tails[k] uzunligi k + 1 bo'lgan o'suvchi qism ketma-ketliklarning eng kichik mumkin bo'lgan oxirgi elementi. U doim saralangan bo'ladi, ammo qism ketma-ketlikning o'zi emas."
+  course: dsa
+  lesson: 71
+- term: LCS
+  aliases: [eng uzun umumiy qism ketma-ketlik, longest common subsequence]
+  uz: "Ikki satrda ham bir xil tartibda uchraydigan eng uzun qism ketma-ketlik. dp[i][j] prefikslar uchun javob: oxirgi belgilar teng bo'lsa diagonal + 1, aks holda ikki qo'shnining kattasi; vaqt O(m * n)."
+  course: dsa
+  lesson: 72
+- term: edit distance
+  aliases: [Levenshtein masofasi, tahrir masofasi]
+  uz: "Bir satrni ikkinchisiga aylantirish uchun kerak bo'lgan eng kam qo'shish, o'chirish va almashtirish amallari soni. dp[i][j] = min(o'chirish, qo'shish, almashtirish yoki moslik), asos dp[i][0] = i va dp[0][j] = j."
+  course: dsa
+  lesson: 72

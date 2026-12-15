@@ -1,0 +1,121 @@
+# DSA kursi, 3-modul (birinchi yarmi) atamalari, darslar: 21-26.
+- term: barqarorlik
+  aliases: [stability, stable sort, barqaror saralash]
+  uz: "Saralashda teng kalitli elementlarning dastlabki o'zaro tartibi saqlanishi. Masalan, buyurtmalar avval sana bo'yicha, keyin mijoz bo'yicha saralanganda, bir mijozning buyurtmalari sana tartibida qoladi."
+  course: dsa
+  lesson: 21
+- term: taqqoslashga asoslangan saralash
+  aliases: [comparison sort, comparison model, taqqoslash modeli]
+  uz: "Elementlar haqida faqat 'a < b?' kabi taqqoslash orqali bilim oladigan saralash. Bunday algoritmlar eng yomon holatda kamida log2(n!) = Ω(n log n) taqqoslash qiladi."
+  course: dsa
+  lesson: 21
+- term: izchil comparator
+  aliases: [consistent comparator, izchil taqqoslash funksiyasi]
+  uz: "Bir xil juftlikda doim bir xil natija beradigan, antisimmetrik va tranzitiv taqqoslash funksiyasi. Izchil bo'lmasa, saralash natijasi dvigatelga bog'liq bo'lib qoladi."
+  course: dsa
+  lesson: 21
+- term: adaptivlik
+  aliases: [adaptive sort, adaptiv saralash, adaptiv]
+  uz: "Saralash vaqti kirishning dastlabki tartibiga bog'liq bo'lishi: deyarli saralangan massivda tezroq ishlash. Insertion sort Θ(n + k) vaqtda ishlaydi, bunda k inversiyalar soni."
+  course: dsa
+  lesson: 22
+- term: insertion sort
+  aliases: [qo'yish usulida saralash]
+  uz: "Har bir elementni chapdagi saralangan qismning to'g'ri o'rniga siljitib qo'yadigan saralash. Barqaror, joyida ishlaydi, yomon holatda O(n^2), deyarli saralangan kirishda esa chiziqli."
+  course: dsa
+  lesson: 22
+- term: selection sort
+  aliases: [tanlash usulida saralash]
+  uz: "Har qadamda qolgan qismdagi eng kichik elementni topib, o'z o'rniga almashtiradigan saralash. Taqqoslashlar doim Θ(n^2), lekin almashtirishlar atigi n - 1 tagacha; barqaror emas."
+  course: dsa
+  lesson: 22
+- term: bubble sort
+  aliases: [pufakchali saralash]
+  uz: "Qo'shni elementlarni ketma-ket solishtirib, noto'g'ri tartibdagilarini almashtiradigan saralash. Barqaror, lekin amalda insertion sort'dan sekin."
+  course: dsa
+  lesson: 22
+- term: binary insertion sort
+  aliases: [ikkilik qo'yish usulida saralash]
+  uz: "Insertion sort'ning o'rnini topish qadamini binary search bilan bajaradigan varianti. Taqqoslashlar O(n log n) ga tushadi, lekin siljitishlar baribir O(n^2) bo'lib qoladi."
+  course: dsa
+  lesson: 22
+- term: merge sort
+  aliases: [birlashtirib saralash]
+  uz: "Massivni ikkiga bo'lib, har bir yarmini saralab, so'ng ikki saralangan qismni birlashtiradigan algoritm. Har doim Θ(n log n), barqaror, lekin yordamchi xotira talab qiladi."
+  course: dsa
+  lesson: 23
+- term: merge
+  aliases: [birlashtirish, merge qadami]
+  uz: "Ikki saralangan ketma-ketlikni bitta saralangan ketma-ketlikka aylantirish: har qadamda ikkala boshdagi kichigi olinadi. n ta element uchun O(n) vaqt ketadi."
+  course: dsa
+  lesson: 23
+- term: bottom-up merge sort
+  aliases: [pastdan yuqoriga merge sort, bottom-up variant]
+  uz: "Rekursiyasiz merge sort: avval uzunligi 1, keyin 2, 4, 8 bo'lgan qo'shni bo'laklar ketma-ket birlashtiriladi. Natija va murakkablik oddiy variantnikidek."
+  course: dsa
+  lesson: 23
+- term: partition
+  aliases: [bo'lish qadami, Lomuto, Hoare]
+  uz: "Massivni pivotga nisbatan ikki qismga ajratish: kichiklar bir tomonda, kattalar ikkinchi tomonda. Quick sort va quickselect shu qadamga tayanadi; Lomuto va Hoare sxemalari mashhur."
+  course: dsa
+  lesson: 24
+- term: pivot
+  aliases: [tayanch element]
+  uz: "Partition qadamida boshqa elementlar solishtiriladigan tanlangan element. Yomon tanlansa (masalan, saralangan massivda oxirgisi) quick sort O(n^2) ga tushadi."
+  course: dsa
+  lesson: 24
+- term: quick sort
+  aliases: [tez saralash]
+  uz: "Partition orqali massivni pivotga nisbatan bo'lib, ikki qismni rekursiv saralaydigan algoritm. O'rtacha O(n log n), eng yomon holatda O(n^2), joyida ishlaydi, barqaror emas."
+  course: dsa
+  lesson: 24
+- term: heap sort
+  aliases: [uyum bilan saralash]
+  uz: "Massivni max-heap'ga aylantirib, ildizni (eng kattani) oxiriga ko'chirib boradigan saralash. Eng yomon holatda ham O(n log n), joyida ishlaydi, lekin barqaror emas."
+  course: dsa
+  lesson: 25
+- term: introsort
+  aliases: [introspective sort]
+  uz: "Quick sort bilan boshlab, rekursiya chuqurligi chegaradan oshsa heap sort'ga o'tadigan gibrid. Amalda tez, eng yomon holatda ham O(n log n)."
+  course: dsa
+  lesson: 25
+- term: TimSort
+  aliases: [Timsort]
+  uz: "Tabiiy run'larni topib, ularni insertion sort bilan to'ldirib va merge qilib saralaydigan barqaror gibrid algoritm. Saralangan kirishda O(n); Python va V8 (7.0 dan) shundan foydalanadi."
+  course: dsa
+  lesson: 25
+- term: run
+  aliases: [tabiiy run, natural run]
+  uz: "Kirishdagi uzluksiz o'sib boruvchi (yoki qat'iy kamayuvchi) bo'lak. TimSort shunday bo'laklarni topib, ularni birlashtirish orqali tayyor tartibdan foydalanadi."
+  course: dsa
+  lesson: 25
+- term: minrun
+  aliases: [minimal run uzunligi]
+  uz: "TimSort'da run uchun minimal uzunlik: qisqaroq run binary insertion sort bilan shu uzunlikkacha uzaytiriladi. Tanlov merge'lar muvozanatli bo'lishini ta'minlaydi."
+  course: dsa
+  lesson: 25
+- term: galloping
+  aliases: [galloping rejimi]
+  uz: "TimSort merge'ida bir tomondan ketma-ket ko'p element olinayotganini sezganda ishga tushadigan eksponensial qidiruv: oldinlab sakrab, qancha elementni birdan ko'chirish mumkinligini topadi."
+  course: dsa
+  lesson: 25
+- term: introsort chuqurlik chegarasi
+  aliases: [depth limit, chuqurlik limiti]
+  uz: "Introsort'da quick sort rekursiyasi uchun ruxsat etilgan chuqurlik (odatda 2 log2 n atrofida). Oshib ketsa, qolgan qism heap sort bilan saralanadi."
+  course: dsa
+  lesson: 25
+- term: counting sort
+  aliases: [sanab saralash]
+  uz: "Kalitlar kichik butun diapazonda bo'lganda har qiymat necha marta uchrashini sanab, saralangan natijani yig'adigan algoritm. O(n + k) vaqt, taqqoslashsiz; start pozitsiyalari bilan barqaror qilinadi."
+  course: dsa
+  lesson: 26
+- term: radix sort
+  aliases: [razryadli saralash, LSD radix sort]
+  uz: "Kalitlarni razryad (yoki bayt) bo'yicha, eng kichik razryaddan boshlab, har safar barqaror saralash bilan saralaydigan algoritm. d razryadli kalitlar uchun O(d (n + b))."
+  course: dsa
+  lesson: 26
+- term: bucket sort
+  aliases: [chelakli saralash]
+  uz: "Elementlarni qiymatiga qarab chelaklarga taqsimlab, har chelakni alohida saralaydigan algoritm. Tekis taqsimotda o'rtacha chiziqli, notekis (to'planib qolgan) kirishda esa sekinlashadi."
+  course: dsa
+  lesson: 26
