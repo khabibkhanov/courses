@@ -1,0 +1,101 @@
+- term: encryption at rest
+  aliases: [encryption at rest'ni, encryption at rest'ga]
+  uz: "API server resurslarni (masalan Secret'larni) etcd'ga yozishdan oldin shifrlashi. `EncryptionConfiguration` va `--encryption-provider-config` bilan yoqiladi; default `identity` provayder shifrlamaydi."
+  course: devops
+  lesson: 115
+- term: envelope encryption
+  uz: "Ma'lumot data key bilan, data key esa klasterdan tashqaridagi key encryption key (KMS) bilan shifrlanadigan sxema. Hujumchi etcd'ni ham, KMS'ni ham egallashi kerak bo'ladi."
+  course: devops
+  lesson: 115
+- term: Vault
+  aliases: [Vault'ni, Vault'ning, Vault'da, Vault'dan]
+  uz: "HashiCorp'ning secret menejeri: identifikatsiya (Kubernetes auth), policy va lease asosida secret beradi, dynamic secret (masalan qisqa muddatli baza login'i) yarata oladi."
+  course: devops
+  lesson: 115
+- term: dynamic secret
+  aliases: [dynamic secret'lar]
+  uz: "So'rov paytida yaratiladigan va lease tugagach yaroqsiz bo'ladigan credential. Har mijozga alohida beriladi, shuning uchun sizib chiqish oynasi qisqa va kim olgani ma'lum."
+  course: devops
+  lesson: 115
+- term: Vault lease
+  uz: "Vault'da secret'ning amal qilish muddati (`lease_duration`): tugaganda yoki bekor qilinganda credential o'chiriladi, kerak bo'lsa yangilanadi."
+  course: devops
+  lesson: 115
+- term: External Secrets Operator
+  aliases: [ESO, ExternalSecret, SecretStore]
+  uz: "Tashqi secret store'dan (Vault, bulut menejerlari) qiymatni olib, Kubernetes `Secret` yaratuvchi va `refreshInterval` bo'yicha yangilab turuvchi controller."
+  course: devops
+  lesson: 115
+- term: SOPS
+  aliases: [SOPS'ni, SOPS'da]
+  uz: "Fayl qiymatlarini age yoki KMS kalitlari bilan shifrlaydigan va kalitlarni ochiq qoldiradigan asbob. MAC butun fayl butunligini tekshiradi, shuning uchun shifrlangan YAML Git'da diff va review bilan saqlanadi."
+  course: devops
+  lesson: 115
+- term: Sealed Secrets
+  aliases: [SealedSecret, kubeseal]
+  uz: "Klaster ichidagi controller kaliti bilan Secret'ni `SealedSecret`ga shifrlaydigan yechim: shifrlangan YAML Git'ga qo'yiladi, faqat shu klasterdagi controller uni ochadi. Default scope `strict`."
+  course: devops
+  lesson: 115
+- term: RBAC
+  aliases: [RBAC'ni, RBAC'da, RBAC'ga]
+  uz: "Kubernetes'da role asosidagi avtorizatsiya: Role va ClusterRole qoidalari binding orqali User, Group yoki ServiceAccount'ga bog'lanadi. Faqat ruxsat beruvchi qoidalar bor, deny yo'q."
+  course: devops
+  lesson: 116
+- term: Role
+  aliases: [Role'ni, Role'ga, Role'lar]
+  uz: "Namespace ichidagi RBAC qoidalar to'plami (`apiGroups`, `resources`, `verbs`, ixtiyoriy `resourceNames`). Ruxsat faqat `RoleBinding` bilan bog'langanda amal qiladi."
+  course: devops
+  lesson: 116
+- term: ClusterRole
+  aliases: [ClusterRole'ni, ClusterRole'lar, ClusterRoleBinding]
+  uz: "Klaster darajasidagi yoki namespace'lar bo'ylab qayta ishlatiladigan RBAC qoidalar to'plami. `RoleBinding` bilan bir namespace'ga, `ClusterRoleBinding` bilan butun klasterga beriladi."
+  course: devops
+  lesson: 116
+- term: ServiceAccount
+  aliases: [ServiceAccount'ni, ServiceAccount'ga, ServiceAccount'lar, ServiceAccount'iga]
+  uz: "Pod'ning Kubernetes API'dagi identifikatori: namespace'ga tegishli obyekt, username'i `system:serviceaccount:<ns>:<nom>`. Pod unga bog'liq qisqa muddatli token bilan API'ga murojaat qiladi."
+  course: devops
+  lesson: 116
+- term: bound token
+  aliases: [bound token'lar, projected token]
+  uz: "TokenRequest API orqali beriladigan, muddati (default 1 soat), audience'i va pod'ga bog'liqligi bor ServiceAccount token'i. Pod o'chirilsa yaroqsiz bo'ladi, kubelet uni avtomatik yangilaydi."
+  course: devops
+  lesson: 116
+- term: Pod Security Standards
+  aliases: [PSS]
+  uz: "Pod'lar uchun uch xavfsizlik profili: privileged, baseline va restricted. Har biri `securityContext` va boshqa maydonlarga talablar belgilaydi."
+  course: devops
+  lesson: 116
+- term: Pod Security Admission
+  aliases: [PSA]
+  uz: "Pod Security Standards'ni namespace label'lari (`pod-security.kubernetes.io/enforce`, `audit`, `warn`) orqali qo'llaydigan o'rnatilgan admission controller. Pod yaratilganda ishlaydi, mavjud pod'larga tegmaydi."
+  course: devops
+  lesson: 116
+- term: subresource
+  aliases: [subresource'lar, subresource'ga]
+  uz: "Resursning qo'shimcha endpoint'i (`pods/log`, `pods/exec`, `deployments/scale`). RBAC'da alohida ruxsat talab qiladi: `pods` ruxsati `pods/exec`ni bermaydi."
+  course: devops
+  lesson: 116
+- term: securityContext
+  aliases: [securityContext'ni, securityContext'da, securityContext'ga]
+  uz: "Pod yoki konteyner manifestidagi xavfsizlik sozlamalari bloki: foydalanuvchi, capability'lar, seccomp, read-only rootfs, `privileged` va boshqalar."
+  course: devops
+  lesson: 117
+- term: allowPrivilegeEscalation
+  uz: "Konteyner jarayoni ota jarayondan ko'proq huquq olishi mumkinmi (setuid orqali). `false` yadroda `no_new_privs` bayrog'ini o'rnatadi; berilmasa default `true`."
+  course: devops
+  lesson: 117
+- term: readOnlyRootFilesystem
+  uz: "Konteynerning root fayl tizimini read-only ulaydigan `securityContext` maydoni. Ilovaning yozuvlari uchun alohida `emptyDir` volume kerak bo'ladi."
+  course: devops
+  lesson: 117
+- term: seccomp
+  aliases: [seccomp'ni, seccomp'da]
+  uz: "Jarayonga ruxsat berilgan syscall'lar filtri. Kubernetes'da `seccompProfile.type`: `RuntimeDefault`, `Localhost` yoki `Unconfined` (default, `seccompDefault` yoqilmagan bo'lsa)."
+  course: devops
+  lesson: 117
+- term: privileged konteyner
+  aliases: [privileged pod, "privileged: true"]
+  uz: "`securityContext.privileged: true` konteyneri: deyarli barcha capability va qurilmalarga ega, ko'p himoya o'chadi. Baseline va restricted profillar uni taqiqlaydi."
+  course: devops
+  lesson: 117

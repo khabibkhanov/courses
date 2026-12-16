@@ -1,0 +1,115 @@
+- term: admission controller
+  aliases: [admission control, admission controller'lar]
+  uz: "API server ichidagi, so'rov autentifikatsiya va RBAC'dan o'tgandan keyin obyekt etcd'ga yozilishidan oldin ishlaydigan tekshiruv yoki o'zgartirish bosqichi. Avval mutating, keyin validating controller'lar ishlaydi; bittasi rad etsa, so'rov to'xtaydi."
+  course: devops
+  lesson: 118
+- term: admission webhook
+  aliases: [webhook, admission webhook'lar]
+  uz: "API server tashqi HTTPS servisga so'rovni yuborib, javobiga qarab uni qabul qiladigan, o'zgartiradigan yoki rad etadigan admission usuli. `failurePolicy`, `timeoutSeconds` va `namespaceSelector` sozlamalari klaster ishonchliligiga bevosita ta'sir qiladi."
+  course: devops
+  lesson: 118
+- term: ValidatingAdmissionPolicy
+  aliases: [ValidatingAdmissionPolicy'ni, VAP]
+  uz: "API server ichida CEL ifodalari bilan obyektni tekshiradigan o'rnatilgan policy turi (Kubernetes 1.30 dan stable). Tashqi webhook kerak emas; u ValidatingAdmissionPolicyBinding bilan doira va rejimga ulanadi."
+  course: devops
+  lesson: 118
+- term: ValidatingAdmissionPolicyBinding
+  aliases: [Binding, ValidatingAdmissionPolicyBinding'ni]
+  uz: "ValidatingAdmissionPolicy'ni qaysi namespace yoki obyektlarga, qaysi parametr bilan va qaysi `validationActions` rejimida qo'llashni belgilaydigan obyekt. Binding bo'lmasa policy hech narsa qilmaydi."
+  course: devops
+  lesson: 118
+- term: CEL
+  aliases: [Common Expression Language]
+  uz: "Google'ning kichik ifoda tili; Kubernetes uni admission policy va API validatsiyasida ishlatadi. Ifoda `object`, `oldObject`, `params` kabi o'zgaruvchilarga murojaat qiladi va `true` yoki `false` qaytaradi."
+  course: devops
+  lesson: 118
+- term: validationActions
+  uz: "ValidatingAdmissionPolicyBinding maydoni: buzilish bo'lganda nima qilish ro'yxati. `Deny` so'rovni rad etadi, `Warn` foydalanuvchiga ogohlantirish qaytaradi, `Audit` audit event'ga yozadi. `Deny` va `Warn` birga ishlatilmaydi."
+  course: devops
+  lesson: 118
+- term: Kyverno
+  uz: "Kubernetes uchun policy engine: policy'lar YAML'da yoziladi va validate, mutate, generate hamda image imzosini tekshirish imkonini beradi. `Audit` rejimida faqat yozadi, `Enforce` da rad etadi."
+  course: devops
+  lesson: 118
+- term: OPA Gatekeeper
+  aliases: [Gatekeeper, Gatekeeper'da]
+  uz: "Open Policy Agent asosidagi Kubernetes admission webhook'i. Mantiq Rego tilidagi ConstraintTemplate'da, qo'llanishi esa Constraint obyektida yoziladi; `enforcementAction` qiymatlari `deny`, `dryrun` va `warn`."
+  course: devops
+  lesson: 118
+- term: ConstraintTemplate
+  aliases: [Constraint]
+  uz: "Gatekeeper'da policy mantig'ini (Rego) va yangi Constraint turini tasvirlaydigan obyekt. Shu turdagi Constraint obyekti qayerga va qanday parametrlar bilan qo'llanishini aytadi."
+  course: devops
+  lesson: 118
+- term: cosign
+  aliases: [cosign verify]
+  uz: "Sigstore'ning image va artifact'larni imzolash hamda imzoni tekshirish vositasi. Keyless rejimda `cosign verify` imzo bilan birga `--certificate-identity` va `--certificate-oidc-issuer` ni ham tekshiradi."
+  course: devops
+  lesson: 118
+- term: Fulcio
+  uz: "Sigstore'ning sertifikat markazi: OIDC token'dagi identity'ga qisqa muddatli imzolash sertifikati beradi, shuning uchun uzoq muddatli shaxsiy kalitni saqlash kerak emas."
+  course: devops
+  lesson: 118
+- term: Rekor
+  uz: "Sigstore'ning ochiq, faqat qo'shiladigan shaffoflik jurnali: imzo, sertifikat va image digest'i unga yoziladi, tekshirishda yozuv mavjudligi (inclusion proof) ham tasdiqlanadi."
+  course: devops
+  lesson: 118
+- term: platform engineering
+  uz: "Ichki platformani (self-service imkoniyatlar to'plami) mahsulot sifatida qurish va yuritish amaliyoti. Maqsad dasturchilarning kognitiv yukini kamaytirish va yetkazib berishni tezlashtirish."
+  course: devops
+  lesson: 119
+- term: internal developer platform
+  aliases: [IDP]
+  uz: "Dasturchilar servis yaratish, deploy qilish va kuzatish uchun foydalanadigan ichki mahsulot: portal, shablonlar, API'lar va avtomatlashtirish. Murakkab infratuzilmani yashirib, self-service beradi."
+  course: devops
+  lesson: 119
+- term: golden path
+  aliases: [golden path'ni, golden path'lar]
+  uz: "Biror narsani qurishning tavsiya etilgan va qo'llab-quvvatlanadigan yo'li (shablon, hujjat va avtomatlashtirish bilan). Majburiy emas: qulay va xavfsiz bo'lgani uchun tanlanadi."
+  course: devops
+  lesson: 119
+- term: Backstage
+  uz: "Developer portal qurish uchun framework (Spotify'dan, CNCF loyihasi): Software Catalog, Software Templates, TechDocs va plugin'lar. Tayyor platforma emas, platforma interfeysini qurish asosi."
+  course: devops
+  lesson: 119
+- term: Software Catalog
+  uz: "Backstage'dagi servislar, API'lar, resurslar va jamoalarning yagona reestri. Ma'lumot har repo'dagi `catalog-info.yaml` fayldan olinadi."
+  course: devops
+  lesson: 119
+- term: Software Templates
+  aliases: [software template, scaffolder]
+  uz: "Backstage'da yangi komponent yaratish shablonlari: parametrlar so'raladi, keyin `fetch:template`, `publish:github` va `catalog:register` kabi qadamlar bajariladi."
+  course: devops
+  lesson: 119
+- term: catalog-info.yaml
+  uz: "Repo ildizidagi Backstage deskriptori: komponent nomi, turi (`spec.type`), hayot sikli (`spec.lifecycle`) va egasi (`spec.owner`). `catalog:register` qadami uni Software Catalog'ga ro'yxatdan o'tkazadi."
+  course: devops
+  lesson: 119
+- term: Team Topologies
+  uz: "Matthew Skelton va Manuel Pais kitobi: jamoalarni to'rt turga (stream-aligned, platform, enabling, complicated-subsystem) va uch o'zaro ta'sir usuliga bo'ladi, kognitiv yukni boshqarishni markaziy masala qiladi."
+  course: devops
+  lesson: 119
+- term: stream-aligned jamoa
+  aliases: [stream-aligned]
+  uz: "Team Topologies'da biznes oqimi bo'yicha ishlaydigan, mahsulotni boshdan oxirigacha o'zi yuritadigan jamoa. Platforma jamoasi shu jamoalarning ishini osonlashtiradi."
+  course: devops
+  lesson: 119
+- term: X-as-a-Service
+  uz: "Team Topologies'da o'zaro ta'sir usuli: bir jamoa xizmatni self-service sifatida beradi, boshqa jamoa uni doimiy hamkorliksiz ishlatadi. Platforma jamoasi uchun asosiy usul."
+  course: devops
+  lesson: 119
+- term: kognitiv yuk
+  aliases: [cognitive load]
+  uz: "Jamoa bir vaqtda ushlab tura oladigan narsalar (texnologiyalar, jarayonlar, kontekst) miqdori. Ichki platformaning maqsadi shu yukni kamaytirish."
+  course: devops
+  lesson: 119
+- term: thinnest viable platform
+  aliases: [TVP]
+  uz: "Team Topologies g'oyasi: platforma jamoalar ishini yengillashtirish uchun yetarli bo'lgan eng yupqa qatlam bo'lsin, katta ichki mahsulot emas."
+  course: devops
+  lesson: 119
+- term: production readiness review
+  aliases: [readiness review]
+  uz: "Servis production'ga chiqishidan oldin zanjirning har halqasi (image, CI, deploy, rollout, xavfsizlik, observability, SLO, incident) tekshiriladigan checklist asosidagi ko'rik."
+  course: devops
+  lesson: 120

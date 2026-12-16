@@ -1,0 +1,101 @@
+- term: registry
+  aliases: [registry'ga, registry'da, registry'ning]
+  uz: "Image blob'lari (layer, config) va manifest'larini digest bo'yicha saqlaydigan va OCI Distribution HTTP API (`/v2/...`) orqali beradigan server. Tag shu yerda manifest digest'iga ko'rsatadi."
+  course: devops
+  lesson: 12
+- term: image index
+  aliases: [image index'ga, image index'ni]
+  uz: "Bitta tag ostida bir nechta platforma (os, architecture, variant) uchun manifest digest'larini sanaydigan manifest. Pull mijozning platformasiga mosini tanlaydi; multi-arch image shu orqali beriladi."
+  course: devops
+  lesson: 12
+- term: cross-repo mount
+  uz: "Registry'da blob boshqa repository'da allaqachon bor bo'lsa, uni qayta yuklamasdan `POST ...?mount=<digest>&from=<repo>` bilan ulash. Bir xil base layer'lar uchun push trafigini kamaytiradi."
+  course: devops
+  lesson: 12
+- term: attestation
+  aliases: [attestation manifest]
+  uz: "BuildKit image index'ga qo'shadigan provenance yoki SBOM manifest'i (platforma `unknown/unknown`). Pull uni runtime image sifatida tanlamaydi."
+  course: devops
+  lesson: 12
+- term: dockerd
+  uz: "Docker daemon: REST API'ni (odatda `/var/run/docker.sock`) taqdim etadi, image, container, network va volume ob'ektlarini boshqaradi, konteyner ishini containerd'ga, build'ni BuildKit'ga topshiradi."
+  course: devops
+  lesson: 13
+- term: containerd-shim
+  uz: "Har konteyner uchun alohida jarayon (`containerd-shim-runc-v2`): runc chiqib ketgach konteyner jarayoniga ota bo'lib qoladi, stdio va exit kodni ushlab turadi. Daemon qayta ishga tushsa ham konteyner jarayoni shim ostida yashaydi."
+  course: devops
+  lesson: 13
+- term: BuildKit
+  uz: "Docker'ning default builder'i: Dockerfile'ni LLB grafiga aylantiradi, mustaqil stage'larni parallel bajaradi, ishlatilmaydiganlarini o'tkazib yuboradi va cache'ni kirish checksum'lari bo'yicha qidiradi."
+  course: devops
+  lesson: 13
+- term: LLB
+  uz: "Low-Level Build: BuildKit'ning content-addressable bog'liqlik grafi formati. Dockerfile frontend uni hosil qiladi, solver bajaradi."
+  course: devops
+  lesson: 13
+- term: live-restore
+  aliases: [live restore]
+  uz: "`daemon.json` dagi `live-restore: true`: dockerd to'xtaganda ishlab turgan konteynerlar to'xtatilmaydi. Default'da (o'chiq) daemon to'xtasa konteynerlar ham to'xtatiladi."
+  course: devops
+  lesson: 13
+- term: containerd image store
+  uz: "Docker 29.0 dan toza o'rnatishlarda default: image'lar graph driver o'rniga containerd snapshotter'lari orqali saqlanadi (multi-platform image va attestation'lar bilan ishlaydi, disk ko'proq oladi)."
+  course: devops
+  lesson: 13
+- term: restart policy
+  aliases: [restart policy'lar, restart policy'si]
+  uz: "Konteyner chiqqanda Docker uni qayta ishga tushirishini belgilaydi: `no`, `on-failure[:N]`, `always`, `unless-stopped`. Kechikish 100 ms dan ikki baravar oshib 1 daqiqagacha boradi, 10 soniya ishlagan konteynerda qayta 100 ms."
+  course: devops
+  lesson: 14
+- term: healthcheck
+  aliases: [healthcheck'ni, healthcheck'lar]
+  uz: "Konteyner ichida davriy bajariladigan buyruq; holatlar `starting`, `healthy`, `unhealthy`. Docker Engine natijani faqat ko'rsatadi, konteynerni restart qilmaydi."
+  course: devops
+  lesson: 14
+- term: tini
+  aliases: [docker-init]
+  uz: "Kichik init jarayon (`docker run --init`): PID 1 bo'lib signallarni ilovaga uzatadi va yetim jarayonlarni yig'adi. Handler'siz ilova bilan `docker stop` 143 bilan tez tugaydi."
+  course: devops
+  lesson: 14
+- term: veth
+  uz: "Virtual Ethernet jufti: bir uchi konteyner network namespace'ida `eth0`, ikkinchisi host'da bridge'ga ulangan. `ifindex` va `iflink` juftlikni ko'rsatadi."
+  course: devops
+  lesson: 15
+- term: user-defined bridge
+  aliases: [user-defined tarmoq, user-defined bridge'da]
+  uz: "`docker network create` bilan yaratilgan bridge tarmog'i: ichki DNS (`127.0.0.11`) konteyner nomlarini hal qiladi va tarmoqlar orasida izolyatsiya bor. Default `bridge` tarmog'ida nom bo'yicha DNS yo'q."
+  course: devops
+  lesson: 15
+- term: port publish
+  aliases: [publish qilingan port]
+  uz: "`-p [host_ip:]host_port:container_port`: host'da port ochib, trafikni iptables DNAT qoidasi bilan konteynerga yo'naltirish. Host IP ko'rsatilmasa port hamma interfeysda (0.0.0.0) ochiladi."
+  course: devops
+  lesson: 15
+- term: docker-proxy
+  uz: "Publish qilingan port uchun Docker ishga tushiradigan userland jarayon: host'ning o'z manzillaridan (masalan loopback) kelgan ulanishlarni konteynerga uzatadi."
+  course: devops
+  lesson: 15
+- term: named volume
+  aliases: [named volume'ni, named volume'lar]
+  uz: "Docker boshqaradigan doimiy saqlash (`/var/lib/docker/volumes/<nom>/_data`): konteyner o'chganda saqlanadi, bir nechta konteynerga ulanadi, bo'sh bo'lsa image kontenti bilan to'ldiriladi."
+  course: devops
+  lesson: 16
+- term: bind mount
+  aliases: [bind mount'ni, bind mount'da]
+  uz: "Host'dagi mavjud yo'lni konteynerga ulash. Konteyner fayllarni host'dagi haqiqiy UID/GID bilan ko'radi; mount nuqtasidagi image kontenti yashiriladi."
+  course: devops
+  lesson: 16
+- term: tmpfs
+  uz: "Faqat xotirada yashaydigan fayl tizimi (`--tmpfs /run:size=8m`): diskka yozilmaydi, konteyner to'xtaganda yo'qoladi, `size` bilan cheklanadi."
+  course: devops
+  lesson: 16
+- term: anonim volume
+  aliases: [anonim volume'lar, anonim volume'ni]
+  uz: "Image'dagi `VOLUME` instruksiyasi sabab `-v` siz yaratiladigan 64 belgili nomli volume. `docker rm -f` uni o'chirmaydi (faqat `rm -v` yoki `run --rm`), shuning uchun diskda chiqindi to'planadi."
+  course: devops
+  lesson: 16
+- term: yozish layer'i
+  aliases: [yozish layer'ining, yozish layer'iga]
+  uz: "Konteynerning image layer'lari ustidagi yagona yozuvchan qatlam (overlayfs upperdir): konteyner bilan birga o'chadi va lower'dagi faylni o'zgartirganda butun faylni nusxalaydi."
+  course: devops
+  lesson: 16

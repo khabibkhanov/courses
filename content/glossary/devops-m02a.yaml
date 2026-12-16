@@ -1,0 +1,111 @@
+- term: konteyner
+  aliases: [konteynerlar, konteynerni]
+  uz: "Oddiy Linux jarayoni, unga namespace (nimani ko'rishi), cgroup (qancha resurs olishi) va alohida root filesystem berilgan. Virtual mashina emas, yadro host bilan umumiy."
+  course: devops
+  lesson: 7
+- term: root filesystem
+  aliases: [rootfs]
+  uz: "Konteyner ichida '/' bo'lib ko'rinadigan fayl daraxti. Image qatlamlaridan overlayfs bilan yig'iladi va pivot_root orqali jarayonning ildiziga aylanadi."
+  course: devops
+  lesson: 7
+- term: CPU throttling
+  aliases: [throttling]
+  uz: "cgroup CPU kvotasi tugagach yadro jarayonlarni keyingi davrgacha to'xtatib qo'yishi. Konteyner sekinlashadi, lekin o'lmaydi."
+  course: devops
+  lesson: 7
+- term: descriptor
+  aliases: [descriptor'lar]
+  uz: "OCI'da boshqa blob'ga havola: mediaType, digest va size. Index manifest'larga, manifest config va layer'larga shu orqali ishora qiladi."
+  course: devops
+  lesson: 8
+- term: media type
+  aliases: [mediaType]
+  uz: "Blob qanday hujjat ekanini bildiruvchi qator, masalan manifest, config yoki layer. Registry va runtime shunga qarab qanday o'qishni biladi."
+  course: devops
+  lesson: 8
+- term: content-addressable
+  aliases: [content-addressable storage]
+  uz: "Ma'lumot o'z mazmunining hash'i (digest) bilan saqlanadigan va topiladigan tizim. Mazmun o'zgarsa, manzil ham o'zgaradi."
+  course: devops
+  lesson: 8
+- term: digest
+  aliases: [digest'lar]
+  uz: "Blob mazmunining sha256 hash'i, 'sha256:...' ko'rinishida. Tag o'zgarishi mumkin, digest esa aniq bitta mazmunni ko'rsatadi."
+  course: devops
+  lesson: 9
+- term: diff_id
+  aliases: [diffId, DiffID]
+  uz: "Layer'ning siqilmagan tar arxivining digest'i. Registry'dagi siqilgan blob digest'idan farq qiladi va chainID hisoblashda ishlatiladi."
+  course: devops
+  lesson: 9
+- term: chainID
+  uz: "Layer zanjirining identifikatori: birinchisi uchun diff_id, keyingilari uchun sha256(oldingi chainID + bo'sh joy + diff_id). Containerd snapshot kaliti shu."
+  course: devops
+  lesson: 9
+- term: layer
+  aliases: [layer'lar, qatlam]
+  uz: "Image'ning bitta o'zgarish to'plami: fayllarni qo'shish, o'zgartirish yoki o'chirish yozilgan tar arxivi. Layer'lar o'zgarmas va ketma-ket ustma-ust qo'yiladi."
+  course: devops
+  lesson: 9
+- term: empty_layer
+  uz: "Image tarixida (history) fayl o'zgartirmagan buyruq belgisi, masalan ENV yoki CMD. Bunday qadam uchun layer blob'i yo'q."
+  course: devops
+  lesson: 9
+- term: lowerdir
+  uz: "overlayfs'ning faqat o'qiladigan pastki katalogi (yoki bir nechtasi). Image layer'lari shu yerga ulanadi."
+  course: devops
+  lesson: 10
+- term: upperdir
+  uz: "overlayfs'ning yoziladigan yuqori katalogi. Konteyner o'zgartirgan, qo'shgan va o'chirgan hamma narsa faqat shu yerda qoladi."
+  course: devops
+  lesson: 10
+- term: copy-up
+  aliases: [Copy-up]
+  uz: "Konteyner pastki layer'dagi faylni birinchi marta o'zgartirganda butun faylning upperdir'ga ko'chirilishi. Hatto chmod ham shuni ishga tushiradi."
+  course: devops
+  lesson: 10
+- term: whiteout
+  aliases: [whiteout'lar]
+  uz: "Pastki layer'dagi faylni 'o'chirilgan' deb belgilovchi maxsus yozuv. overlayfs'da 0/0 belgi qurilmasi, OCI tar'da '.wh.' prefiksli fayl."
+  course: devops
+  lesson: 10
+- term: opaque
+  aliases: [opaque directory]
+  uz: "Pastki layer'lardagi mazmunni yashiradigan katalog belgisi (trusted.overlay.opaque=y). Katalog butunlay almashtirilganda qo'yiladi."
+  course: devops
+  lesson: 10
+- term: snapshotter
+  uz: "containerd'da layer'larni diskda yig'ish usuli (masalan overlayfs). Image qatlamlaridan konteyner uchun fayl tizimini tayyorlaydi."
+  course: devops
+  lesson: 10
+- term: containerd
+  uz: "Image'larni yuklab olish, snapshot'larni boshqarish va konteyner hayot siklini yuritadigan runtime daemon. dockerd va Kubernetes uning ustida ishlaydi."
+  course: devops
+  lesson: 11
+- term: shim
+  aliases: [containerd-shim-runc-v2]
+  uz: "Har konteyner uchun ishlaydigan kichik jarayon: runc chiqib ketgach ham konteyner jarayonining ota-onasi bo'lib qoladi, chiqish kodini va I/O'ni ushlaydi."
+  course: devops
+  lesson: 11
+- term: CRI
+  aliases: [Container Runtime Interface]
+  uz: "Kubernetes kubelet va container runtime orasidagi gRPC interfeysi, RuntimeService va ImageService'dan iborat."
+  course: devops
+  lesson: 11
+- term: container runtime
+  aliases: [runtime]
+  uz: "Image'dan konteyner yaratib ishga tushiradigan dastur. Yuqori darajada containerd, quyi darajada runc."
+  course: devops
+  lesson: 11
+- term: RuntimeClass
+  uz: "Kubernetes obyekti: pod qaysi runtime handler bilan ishlashini tanlaydi, masalan oddiy runc yoki sandbox runtime."
+  course: devops
+  lesson: 11
+- term: crictl
+  uz: "CRI runtime'ga to'g'ridan-to'g'ri ulanib pod, konteyner va image'larni ko'rsatadigan buyruq qatori vositasi. Tugundagi muammolarni tekshirishda ishlatiladi."
+  course: devops
+  lesson: 11
+- term: dockershim
+  uz: "Kubernetes ichida Docker'ni CRI'ga moslashtirgan qatlam. 1.24 versiyada olib tashlangan."
+  course: devops
+  lesson: 11

@@ -1,0 +1,110 @@
+- term: Little qonuni
+  aliases: [Little formulasi]
+  uz: "Barqaror tizimda tizim ichidagi o'rtacha so'rovlar soni L kirish tezligi lambda va o'rtacha o'tkazilgan vaqt W ko'paytmasiga teng: L = lambda x W. Taqsimotga bog'liq emas, pool va worker o'lchamini hisoblashda ishlatiladi."
+  course: devops
+  lesson: 111
+- term: hockey stick
+  uz: "Latency yuklamaga chiziqli emas: yuklama (rho) 70-80% gacha deyarli tekis, undan keyin keskin yuqoriga ko'tariladigan egri chiziq shakli. Navbat nazariyasining natijasi."
+  course: devops
+  lesson: 111
+- term: coordinated omission
+  uz: "Closed modelli yuklama testida server sekinlashganda virtual foydalanuvchilar javobni kutib kamroq so'rov yuboradi, natijada test og'riqni yashiradi. Arrival-rate (open model) bilan oldi olinadi."
+  course: devops
+  lesson: 111
+- term: open model
+  aliases: [open modelda, open modellar]
+  uz: "Yuklama testida so'rovlar server holatiga qaramay belgilangan tezlikda keladi (k6'da arrival-rate executor'lari). Real internet trafigiga mos, closed modelga qarama-qarshi."
+  course: devops
+  lesson: 111
+- term: retry storm
+  uz: "Timeout bilan retry va cheksiz navbat birga bo'lganda sodir bo'ladigan holat: navbat behuda ishlanayotgan so'rovlar bilan to'lib, retry'lar yukni oshiradi va yuk kamaygandan keyin ham tizim o'zi tiklanmaydi."
+  course: devops
+  lesson: 111
+- term: load shedding
+  aliases: [queueLimit]
+  uz: "Tizim to'lib ketganda ortiqcha so'rovlarni darhol rad etish (masalan, 503). Navbat qisqa qoladi, qabul qilingan so'rovlar tez xizmat oladi va tizim o'zi tiklanadi."
+  course: devops
+  lesson: 111
+- term: headroom
+  aliases: [zaxira]
+  uz: "Cho'qqi yuk, deploy va nosozlik uchun ataylab qoldiriladigan bo'sh sig'im ulushi. Pod soni hisobida bitta pod'ning sig'imi (1 - headroom) ga ko'paytirilib olinadi."
+  course: devops
+  lesson: 111
+- term: chaos engineering
+  aliases: [Chaos engineering]
+  uz: "Tizimning nosozlikka chidamliligiga ishonchni nazorat ostida real hodisalar kiritib, steady state gipotezasini sinash bilan oshirish amaliyoti. Tasodifiy sindirish emas, ilmiy tajriba."
+  course: devops
+  lesson: 112
+- term: steady state
+  uz: "Tizim normal ishlayotganini ko'rsatadigan o'lchanadigan chiqish (throughput, xato ulushi, latency persentillari). Chaos tajribasining gipotezasi shu holat hodisa paytida ham saqlanishi."
+  course: devops
+  lesson: 112
+- term: blast radius
+  uz: "Chaos tajribasi yoki o'zgarish mijozlar va tizimga ta'sir qilishi mumkin bo'lgan ko'lam. Chaos Mesh'da selector, mode va duration bilan cheklanadi."
+  course: devops
+  lesson: 112
+- term: Chaos Mesh
+  uz: "Kubernetes uchun chaos tajribalari vositasi: nosozliklar CRD sifatida (PodChaos, NetworkChaos, Schedule, Workflow) beriladi va selector hamda mode bilan blast radius cheklanadi."
+  course: devops
+  lesson: 112
+- term: gameday
+  aliases: [Gameday]
+  uz: "Jamoa bilan oldindan kelishilgan vaqtda o'tkaziladigan chaos tajribasi: dashboard va on-call tayyor, maqsad tizimni ham, jamoaning reaksiyasini ham sinash."
+  course: devops
+  lesson: 112
+- term: RPO
+  aliases: [Recovery Point Objective]
+  uz: "Recovery Point Objective: yo'qotish mumkin bo'lgan ma'lumot oynasi, oxirgi tiklanadigan nuqtadan avariyagacha o'tgan vaqt. RPO 15 daqiqa bo'lsa, eng ko'pi bilan 15 daqiqalik yozuvlar yo'qolishi mumkin."
+  course: devops
+  lesson: 113
+- term: RTO
+  aliases: [Recovery Time Objective]
+  uz: "Recovery Time Objective: avariyadan to xizmat qaytguncha ruxsat etilgan to'xtash vaqti. Tiklash hajmi, WAL replay va tekshiruv bilan belgilanadi."
+  course: devops
+  lesson: 113
+- term: PITR
+  aliases: [point-in-time recovery, Point-in-time recovery]
+  uz: "PostgreSQL'da base backup va arxivlangan WAL yordamida bazani istalgan o'tgan vaqtga (recovery target) qaytarish. Natijada yangi timeline yaratiladi."
+  course: devops
+  lesson: 113
+- term: WAL archiving
+  aliases: [continuous archiving]
+  uz: "PostgreSQL'da to'lgan WAL segmentlarini archive_command bilan xavfsiz joyga nusxalash. Base backup bilan birga uzluksiz zaxira va PITR imkonini beradi."
+  course: devops
+  lesson: 113
+- term: base backup
+  aliases: [base backup'ni, pg_basebackup]
+  uz: "Ishlayotgan PostgreSQL klasterining fayl tizimi darajasidagi to'liq nusxasi (pg_basebackup bilan). WAL arxivi bilan birga tiklashning boshlang'ich nuqtasi bo'ladi."
+  course: devops
+  lesson: 113
+- term: restore drill
+  aliases: [drill]
+  uz: "Zaxirani bo'sh muhitga muntazam tiklab sinash: ma'lumot to'g'riligi tekshiriladi va haqiqiy tiklash vaqti (RTO) o'lchanadi. Tiklanmagan zaxira faraz hisoblanadi."
+  course: devops
+  lesson: 113
+- term: Velero
+  uz: "Kubernetes obyektlari va volume'larni zaxiralaydigan vosita: Backup, Schedule va Restore CRD'lari bilan obyektlar tarball'ini object storage'ga yuklaydi va PV snapshot'larini oladi."
+  course: devops
+  lesson: 113
+- term: CloudNativePG
+  aliases: [CNPG]
+  uz: "PostgreSQL klasterini Kubernetes'da boshqaradigan operator. Zaxira uchun WAL arxivi va base backup'dan foydalanadi, tiklash esa yangi klaster sifatida bootstrap qilinadi."
+  course: devops
+  lesson: 113
+- term: FinOps
+  uz: "Muhandislik, moliya va biznes hamkorligi bilan texnologiyadan eng ko'p biznes qiymat olishga qaratilgan madaniy amaliyot va ish tartibi (Inform, Optimize, Operate bosqichlari)."
+  course: devops
+  lesson: 114
+- term: OpenCost
+  uz: "Kubernetes xarajatini taqsimlash uchun ochiq usul va loyiha: workload narxi max(request, usage) bo'yicha, idle esa node narxi minus workload narxlari."
+  course: devops
+  lesson: 114
+- term: idle cost
+  aliases: [idle narx, idle]
+  uz: "Hech bir workload'ga ajratilmagan node sig'imining narxi: node (asset) narxlari minus workload narxlari. Ortiqcha node va ortiqcha request'dan hosil bo'ladi."
+  course: devops
+  lesson: 114
+- term: showback
+  uz: "Xarajatni jamoalar yoki namespace'lar bo'yicha ko'rsatish (to'lov yozmasdan). Idle xarajat teng, proporsional yoki metrika bo'yicha taqsimlanishi mumkin."
+  course: devops
+  lesson: 114

@@ -13,6 +13,8 @@ export const RUN_LANGS = {
   net: "net",
   // Linux kursi laboratoriyasi: TypeScript + tayyor `os` kutubxonasi (src/lib/oslab).
   os: "os",
+  // DevOps kursi laboratoriyasi: TypeScript + tayyor `ops` kutubxonasi (src/lib/opslab).
+  ops: "ops",
   c: "c",
   html: "html",
   go: "go",
@@ -38,7 +40,7 @@ export type PlaygroundSpec = {
 };
 
 /** Test bloki faqat shu tillarda: check(nom, () => shart) yordamchisi bilan. */
-export const TESTABLE: RunLang[] = ["python", "js", "ts", "html", "pg", "net", "os"];
+export const TESTABLE: RunLang[] = ["python", "js", "ts", "html", "pg", "net", "os", "ops"];
 
 /** Test bloki tili: html sahifasi testlari JavaScript'da yoziladi (```js test). */
 export const testLang = (lang: RunLang): RunLang => (lang === "html" ? "js" : lang);

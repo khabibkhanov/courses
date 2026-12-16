@@ -1,0 +1,107 @@
+- term: HorizontalPodAutoscaler
+  aliases: [HPA]
+  uz: "Deployment yoki StatefulSet replica sonini metrikalar (CPU, xotira, custom, external) bo'yicha avtomatik o'zgartiradigan controller. Formula: desiredReplicas = ceil(currentReplicas x currentMetric / targetMetric)."
+  course: devops
+  lesson: 71
+- term: tolerance
+  uz: "HPA'da joriy va maqsad metrika nisbati 1.0 dan shu qiymatdan (default 0.1) kam farq qilsa, replica soni o'zgartirilmaydi. Mayda tebranishlarda flapping'ni oldini oladi."
+  course: devops
+  lesson: 71
+- term: stabilizationWindowSeconds
+  aliases: [stabilization window]
+  uz: "HPA behavior'da oxirgi N soniya ichidagi tavsiyalardan eng konservativini tanlaydigan oyna. Scale-down uchun default 300 s: yuk qisqa muddat tushsa, replica'lar darhol kamaymaydi."
+  course: devops
+  lesson: 71
+- term: VPA
+  aliases: [VerticalPodAutoscaler]
+  uz: "VerticalPodAutoscaler: pod'larning CPU va xotira request'larini haqiqiy sarfga qarab tavsiya qiladi (va qo'llaydi). HPA replica sonini, VPA bitta pod hajmini o'zgartiradi."
+  course: devops
+  lesson: 72
+- term: right-sizing
+  uz: "Resurs request'larini haqiqiy ehtiyojga moslab qo'yish: juda kattasi node'larni bekorga band qiladi, juda kichigi throttling yoki OOM beradi."
+  course: devops
+  lesson: 72
+- term: recommender
+  uz: "VPA komponenti: pod'ning o'tgan sarfi metrikalaridan (percentile bo'yicha) target, lower bound va upper bound tavsiyalarini hisoblaydi. Updater va admission controller shu tavsiyani qo'llaydi."
+  course: devops
+  lesson: 72
+- term: in-place resize
+  uz: "Ishlab turgan pod'ning CPU va xotira request/limit qiymatini pod'ni qayta yaratmasdan o'zgartirish (resize subresource). resizePolicy har resurs uchun konteyner restart kerak yoki yo'qligini belgilaydi."
+  course: devops
+  lesson: 72
+- term: Cluster Autoscaler
+  uz: "Pending (Unschedulable) pod'lar uchun node group'ga node qo'shadigan va uzoq vaqt kam yuklangan node'larni olib tashlaydigan autoscaler. Node group'lar va simulyatsiya asosida ishlaydi."
+  course: devops
+  lesson: 73
+- term: Karpenter
+  uz: "Node'larni node group'larsiz, Pending pod'larning talablariga qarab to'g'ridan-to'g'ri provider'dan oladigan node autoscaler. NodePool qoidalari va consolidation bilan ishlaydi."
+  course: devops
+  lesson: 73
+- term: NodePool
+  uz: "Karpenter'da qaysi node'lar (instance turi, zona, limit, taint) yaratilishi mumkinligini va ularni qachon birlashtirish/almashtirishni belgilaydigan resurs."
+  course: devops
+  lesson: 73
+- term: bin packing
+  uz: "Pod'larni iloji boricha kam node'ga zich joylashtirish: bo'sh qolgan node'larni olib tashlash va narxni tushirish imkonini beradi. Scheduler'dagi MostAllocated strategiyasi shunga yaqin."
+  course: devops
+  lesson: 73
+- term: consolidation
+  uz: "Karpenter'da kam yuklangan node'larning pod'larini boshqa node'larga ko'chirib, node'ni olib tashlash yoki arzonroq bilan almashtirish jarayoni."
+  course: devops
+  lesson: 73
+- term: expander
+  uz: "Cluster Autoscaler'da bir nechta node group mos kelganda qaysi biriga node qo'shishni tanlaydigan strategiya (masalan, random, least-waste, priority)."
+  course: devops
+  lesson: 73
+- term: overprovisioning
+  uz: "Past ustuvorlikdagi 'bo'sh' pod'lar bilan zaxira sig'im ushlab turish: haqiqiy pod kelganda ular evict bo'lib joy bo'shatadi, yangi node kutish vaqti kamayadi."
+  course: devops
+  lesson: 73
+- term: KEDA
+  uz: "Kubernetes Event-driven Autoscaling: tashqi manbalar (navbat uzunligi, Kafka lag, cron va boshqalar) bo'yicha Deployment'ni masshtablaydigan komponent. HPA'ga external metric beradi va 0 replica'gacha tushira oladi."
+  course: devops
+  lesson: 74
+- term: ScaledObject
+  uz: "KEDA'ning asosiy custom resource'i: qaysi workload, qaysi trigger'lar, min/max replica va polling/cooldown parametrlarini belgilaydi."
+  course: devops
+  lesson: 74
+- term: cooldownPeriod
+  uz: "KEDA'da oxirgi aktiv trigger'dan keyin workload'ni 0 replica'ga tushirishdan oldin kutiladigan vaqt. 1 dan 0 gacha tushishga tegishli, 1+ replica'lar orasida HPA behavior ishlaydi."
+  course: devops
+  lesson: 74
+- term: failure domain
+  aliases: [failure domain'lar]
+  uz: "Bir sababga ko'ra birga yo'qoladigan komponentlar to'plami (node, rack, zona, region). Yuqori mavjudlik komponentlarni bir nechta failure domain bo'ylab tarqatish bilan erishiladi."
+  course: devops
+  lesson: 75
+- term: stacked etcd
+  aliases: [stacked]
+  uz: "kubeadm topologiyasi: har control plane node'i o'z etcd a'zosini ham ishlatadi. Oddiy, lekin node yo'qolsa etcd a'zosi va control plane nusxasi birga yo'qoladi."
+  course: devops
+  lesson: 75
+- term: minDomains
+  uz: "topologySpreadConstraints maydoni: mos domen soni shundan kam bo'lsa global minimum 0 deb olinadi va pod'lar Pending bo'ladi, to yangi domen paydo bo'lguncha."
+  course: devops
+  lesson: 75
+- term: leader election
+  uz: "Bir nechta nusxadan faqat bittasi faol bo'lishini ta'minlash: kube-scheduler va controller-manager Lease obyekti orqali leader tanlaydi, qolganlari kutadi."
+  course: devops
+  lesson: 75
+- term: version skew
+  uz: "Klaster komponentlari orasidagi versiya farqi. Siyosat: kubelet apiserver'dan yangi emas va 3 minor'gacha eski, controller-manager 1 minor'gacha eski, kubectl +-1."
+  course: devops
+  lesson: 76
+- term: cordon
+  aliases: [uncordon]
+  uz: "Node'ni unschedulable qilish: yangi pod joylanmaydi, ishlayotganlari qoladi. kubectl uncordon uni yana ochadi."
+  course: devops
+  lesson: 76
+- term: drain
+  aliases: [kubectl drain]
+  uz: "Node'ni cordon qilib, undagi pod'larni eviction API orqali boshqa node'larga ko'chirish. PDB ruxsat bermasa eviction 429 qaytaradi va drain qayta urinadi."
+  course: devops
+  lesson: 76
+- term: unhealthyPodEvictionPolicy
+  uz: "PDB maydoni: tayyor bo'lmagan pod'lar evict qilinishi mumkinmi. AlwaysAllow bilan buzuq pod drain'ni to'smaydi; default IfHealthyBudget."
+  course: devops
+  lesson: 76

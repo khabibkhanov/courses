@@ -1,0 +1,80 @@
+- term: ReplicaSet
+  uz: "Berilgan sondagi bir xil pod'ni doim ishlab turishini ta'minlaydigan controller. Selector bo'yicha pod'larni topadi, yetishmasa yaratadi, ortiqchasini o'chiradi. Odatda Deployment orqali boshqariladi."
+  course: devops
+  lesson: 52
+- term: pod-template-hash
+  uz: "Deployment pod template'dan hisoblagan hash. ReplicaSet nomiga va label'iga qo'shiladi, shuning uchun har template versiyasi o'z ReplicaSet'ini oladi va ularning pod'lari aralashmaydi."
+  course: devops
+  lesson: 52
+- term: rollout
+  uz: "Deployment'ning pod template o'zgarganda eski ReplicaSet'dan yangisiga bosqichma-bosqich o'tishi. maxSurge va maxUnavailable chegaralari ichida eskisi kamayadi, yangisi oshadi."
+  course: devops
+  lesson: 53
+- term: revisionHistoryLimit
+  uz: "Deployment saqlaydigan eski ReplicaSet'lar soni (default 10). Rollback shu ReplicaSet'lardan foydalanadi; chegaradan ortig'i eng eskisidan boshlab o'chiriladi."
+  course: devops
+  lesson: 53
+- term: minReadySeconds
+  uz: "Yangi pod Ready bo'lgandan keyin available hisoblanishi uchun kutish soniyasi (default 0). Bir lahza Ready bo'lib qulaydigan versiyani rollout oldinga surishidan saqlaydi."
+  course: devops
+  lesson: 53
+- term: progressDeadlineSeconds
+  uz: "Deployment rollout'i taraqqiyotsiz qolganda xato deb belgilanishigacha vaqt (default 600). Muddat o'tsa Progressing sharti ProgressDeadlineExceeded bo'ladi, lekin rollback avtomatik bajarilmaydi."
+  course: devops
+  lesson: 53
+- term: liveness probe
+  aliases: [liveness]
+  uz: "Kubelet konteyner qotib qolmaganini tekshirish uchun bajaradigan probe. failureThreshold marta ketma-ket muvaffaqiyatsiz bo'lsa, konteyner o'ldirilib restartPolicy bo'yicha qayta ishga tushiriladi."
+  course: devops
+  lesson: 54
+- term: readiness probe
+  aliases: [readiness]
+  uz: "Konteyner trafik qabul qilishga tayyorligini tekshiradigan probe. Muvaffaqiyatsiz bo'lsa pod Ready'dan chiqadi va Service endpoint'laridan olinadi, lekin qayta ishga tushirilmaydi."
+  course: devops
+  lesson: 54
+- term: startup probe
+  aliases: [startup]
+  uz: "Sekin ishga tushadigan ilova uchun probe: u o'tmaguncha liveness va readiness ishlamaydi. failureThreshold va periodSeconds ko'paytmasi ishga tushish byudjetini beradi."
+  course: devops
+  lesson: 54
+- term: preStop
+  aliases: [preStop hook]
+  uz: "Konteyner to'xtatilishidan oldin ishlaydigan lifecycle hook (exec, httpGet yoki sleep). U tugamaguncha SIGTERM yuborilmaydi va uning vaqti terminationGracePeriodSeconds hisobiga kiradi."
+  course: devops
+  lesson: 55
+- term: terminationGracePeriodSeconds
+  aliases: [grace period]
+  uz: "Pod o'chirish so'rovidan SIGKILL'gacha beriladigan umumiy vaqt (default 30). preStop hook va SIGTERM'dan keyingi tozalash shu vaqtdan sarflanadi."
+  course: devops
+  lesson: 55
+- term: graceful shutdown
+  uz: "Ilovaning to'xtatish signalini olib, yangi so'rovlarni qabul qilishni to'xtatishi, joriy ishlarni tugatishi va ulanishlarni yopib chiqishi. Kubernetes'da SIGTERM, preStop va grace period bilan boshqariladi."
+  course: devops
+  lesson: 55
+- term: OOMKilled
+  aliases: [OOMKilled bo'ldi]
+  uz: "Konteyner xotira limitidan oshganda kernel OOM killer uni o'ldirgani haqidagi holat sababi (reason). Exit kod 137 bo'ladi va kubelet restartPolicy bo'yicha qayta ishga tushiradi."
+  course: devops
+  lesson: 56
+- term: QoS klassi
+  aliases: [QoS class, Guaranteed, Burstable, BestEffort]
+  uz: "Pod'ning request va limit shaklidan hisoblanadigan sinf: Guaranteed (teng), Burstable (teng emas) yoki BestEffort (yo'q). OOM ustuvorligini va eviction tartibini belgilaydi."
+  course: devops
+  lesson: 56
+- term: oom_score_adj
+  uz: "Kernel OOM killer jarayon tanlashda ballga qo'shadigan siljish (-1000 dan 1000 gacha). Kubelet uni QoS bo'yicha qo'yadi: Guaranteed -997, BestEffort 1000, Burstable xotira request'iga qarab."
+  course: devops
+  lesson: 56
+- term: allocatable
+  uz: "Node'da pod'lar uchun ajratilgan resurs: sig'imdan kube-reserved, system-reserved va hard eviction chegarasi ayirilgani. Scheduler pod request'lari yig'indisini shu qiymatga solishtiradi."
+  course: devops
+  lesson: 56
+- term: compressible
+  aliases: [compressible resource, siqiladigan resurs]
+  uz: "Tanqis bo'lganda jarayonni o'ldirmasdan cheklash mumkin bo'lgan resurs. CPU shunday: limit oshsa throttling sekinlashtiradi. Xotira siqilmaydi, oshsa OOMKilled bo'ladi."
+  course: devops
+  lesson: 56
+- term: node-pressure eviction
+  uz: "Node'da xotira yoki disk kabi resurs chegaradan pastga tushganda kubelet pod'larni chiqarib yuborishi. Birinchi bo'lib sarfi request'idan oshgan BestEffort va Burstable pod'lar tanlanadi."
+  course: devops
+  lesson: 56

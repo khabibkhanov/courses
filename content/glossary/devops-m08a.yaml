@@ -1,0 +1,142 @@
+- term: CNI
+  aliases: [Container Network Interface]
+  uz: "Konteyner tarmog'ini sozlovchi plugin'lar uchun spetsifikatsiya: runtime plugin'ni muhit o'zgaruvchilari va stdin'dagi JSON bilan chaqiradi (ADD, DEL, CHECK), plugin interfeys, IP va marshrutlarni o'rnatadi."
+  course: devops
+  lesson: 62
+- term: podCIDR
+  uz: "Har node'ga ajratilgan pod IP diapazoni (odatda /24). Node'dagi pod'lar IP'ni shu diapazondan oladi."
+  course: devops
+  lesson: 62
+- term: host-local
+  uz: "CNI IPAM plugin'i: node'ning podCIDR diapazonidan manzillarni aylanma (round-robin) tartibda beradi va oxirgi berilganini faylda saqlaydi."
+  course: devops
+  lesson: 62
+- term: IPAM
+  aliases: [IP Address Management]
+  uz: "Pod'larga IP manzil ajratish va qaytarib olishni boshqaruvchi mexanizm; CNI'da alohida IPAM plugin (masalan host-local) bajaradi."
+  course: devops
+  lesson: 62
+- term: overlay tarmoq
+  aliases: [overlay network]
+  uz: "Node'lar orasidagi mavjud tarmoq ustiga o'ralgan virtual tarmoq. Pod trafigi paketga qo'shimcha sarlavha (masalan VXLAN) qo'shib tashiladi."
+  course: devops
+  lesson: 62
+- term: VXLAN
+  uz: "L2 kadrlarni UDP paketlar ichida tashiydigan o'rash protokoli. flannel node'lar orasida pod trafigi uchun ishlatadi, sarlavha 50 bayt qo'shadi."
+  course: devops
+  lesson: 62
+- term: EndpointSlice
+  uz: "Service'ga tegishli endpoint'lar (pod IP va port) ro'yxati, har endpoint uchun ready, serving, terminating shartlari bilan. Controller yuritadi, kube-proxy o'qiydi."
+  course: devops
+  lesson: 63
+- term: ClusterIP
+  uz: "Service'ning klaster ichidagi virtual IP'si. Hech qaysi interfeysda turmaydi, kube-proxy qoidalari uni pod IP'ga almashtiradi."
+  course: devops
+  lesson: 63
+- term: conntrack
+  uz: "Linux yadrosining ulanishlarni kuzatish jadvali. DNAT natijasi shu yerda saqlanadi, shuning uchun endpoint tanlovi ulanish bo'yicha amalga oshadi."
+  course: devops
+  lesson: 63
+- term: DNAT
+  aliases: [destination NAT]
+  uz: "Paketning manzilini almashtirish: kube-proxy Service IP'ni tanlangan pod IP'siga o'zgartiradi."
+  course: devops
+  lesson: 63
+- term: session affinity
+  aliases: [sessionAffinity]
+  uz: "Service'da bir manba IP'dan kelgan ulanishlarni bir pod'ga yo'naltirish (ClientIP). Standart muddati 10800 soniya, NAT ortida ishonchsiz."
+  course: devops
+  lesson: 63
+- term: NodePort
+  uz: "Har node'da ochiladigan port (standart 30000-32767) orqali Service'ni tashqaridan ochadigan tur. ClusterIP ustiga quriladi."
+  course: devops
+  lesson: 64
+- term: LoadBalancer
+  uz: "Tashqi balansirovka qiluvchi so'raydigan Service turi. Uni cloud controller, MetalLB yoki k3s ServiceLB yaratadi; bo'lmasa EXTERNAL-IP pending qoladi."
+  course: devops
+  lesson: 64
+- term: headless Service
+  aliases: [headless]
+  uz: "clusterIP: None bo'lgan Service: virtual IP va kube-proxy qoidasi yo'q, DNS pod IP'larining o'zini qaytaradi."
+  course: devops
+  lesson: 64
+- term: ExternalName
+  uz: "Selector va endpoint'siz Service turi: faqat tashqi nomga CNAME yozuvi qaytaradi, trafikni proksilamaydi."
+  course: devops
+  lesson: 64
+- term: externalTrafficPolicy
+  uz: "NodePort va LoadBalancer uchun: Cluster (istalgan endpoint, manba IP yo'qoladi) yoki Local (faqat shu node'dagi endpoint, manba IP saqlanadi)."
+  course: devops
+  lesson: 64
+- term: ServiceLB
+  aliases: [klipper-lb]
+  uz: "k3s'ning ichki LoadBalancer controller'i: har Service uchun kube-system'da svclb DaemonSet yaratadi va node IP'sini EXTERNAL-IP qiladi."
+  course: devops
+  lesson: 64
+- term: healthCheckNodePort
+  uz: "externalTrafficPolicy: Local bo'lgan LoadBalancer uchun ajratiladigan port: tashqi balansirovka qiluvchi shu orqali node'da lokal endpoint borligini tekshiradi."
+  course: devops
+  lesson: 64
+- term: CoreDNS
+  uz: "Klaster DNS serveri: kubernetes plugin'i bilan Service va pod nomlarini hal qiladi, qolganini forward qiladi. kube-dns Service'i ortida ishlaydi."
+  course: devops
+  lesson: 65
+- term: ndots
+  uz: "resolv.conf variantlari: nomdagi nuqtalar soni ndots'dan kam bo'lsa, nom avval search domain'lar bilan so'raladi. Kubernetes'da standart 5."
+  course: devops
+  lesson: 65
+- term: search domain
+  aliases: [search path]
+  uz: "resolv.conf'dagi qo'shimcha domen ro'yxati (masalan ns.svc.cluster.local); qisqa nomga ketma-ket qo'shib sinab ko'riladi."
+  course: devops
+  lesson: 65
+- term: dnsPolicy
+  uz: "Pod'ning DNS siyosati: ClusterFirst (standart), Default (node'dan meros), ClusterFirstWithHostNet va None."
+  course: devops
+  lesson: 65
+- term: NXDOMAIN
+  uz: "DNS javob kodi: bunday nom mavjud emas. ndots tufayli search domain'lar bilan ketma-ket so'rovlarda ko'p qaytadi."
+  course: devops
+  lesson: 65
+- term: NodeLocal DNSCache
+  uz: "Har node'da ishlaydigan DNS keshi (DaemonSet): pod'lar lokal manzilga so'raydi, CoreDNS yuklamasi va NXDOMAIN so'rovlari kamayadi."
+  course: devops
+  lesson: 65
+- term: SRV record
+  aliases: [SRV yozuvi, SRV]
+  uz: "Nomli port uchun DNS yozuvi: priority, weight, port va target ko'rsatadi (_http._tcp.api.ns.svc.cluster.local)."
+  course: devops
+  lesson: 65
+- term: Ingress
+  uz: "HTTP(S) yo'naltirish qoidalari (host, path, TLS) to'plami. O'zi hech narsa qilmaydi: uni Ingress controller bajaradi. API muzlatilgan."
+  course: devops
+  lesson: 66
+- term: IngressClass
+  uz: "Qaysi controller Ingress'ni bajarishini belgilovchi klaster darajasidagi obyekt; Ingress'da ingressClassName bilan tanlanadi."
+  course: devops
+  lesson: 66
+- term: ingress controller
+  aliases: [Ingress controller]
+  uz: "Ingress obyektlarini o'qib proksini (nginx, Envoy, Traefik) sozlaydigan va statusga tashqi manzil yozadigan dastur."
+  course: devops
+  lesson: 66
+- term: pathType
+  uz: "Ingress yo'lining moslik turi: Exact, Prefix (/ bo'yicha element-element) yoki ImplementationSpecific. Majburiy maydon."
+  course: devops
+  lesson: 66
+- term: Gateway API
+  uz: "Ingress o'rniga yangi API: GatewayClass, Gateway va HTTPRoute orqali rollarga ajratilgan, header, vazn va filtrlar standart maydonlarda."
+  course: devops
+  lesson: 66
+- term: GatewayClass
+  uz: "Gateway'larni qaysi controller amalga oshirishini belgilovchi klaster darajasidagi resurs (controllerName)."
+  course: devops
+  lesson: 66
+- term: HTTPRoute
+  uz: "Gateway API'da HTTP yo'naltirish qoidalari: parentRefs bilan Gateway'ga ulanadi, hostnames, matches, filters va backendRefs beradi."
+  course: devops
+  lesson: 66
+- term: ReferenceGrant
+  uz: "Boshqa namespace'dagi resursga (masalan Service'ga) murojaat qilishga ruxsat beruvchi Gateway API resursi."
+  course: devops
+  lesson: 66

@@ -12,6 +12,7 @@ import { pgBundles } from "@/lib/pg-extensions";
 const LAB_PRELUDE: Partial<Record<RunLang, () => Promise<string>>> = {
   net: () => import("@/lib/netlab/prelude.generated").then((m) => m.NET_PRELUDE),
   os: () => import("@/lib/oslab/prelude.generated").then((m) => m.OS_PRELUDE),
+  ops: () => import("@/lib/opslab/prelude.generated").then((m) => m.OPS_PRELUDE),
 };
 
 export type { RunLang };
@@ -36,6 +37,7 @@ export const LANG_LABEL: Record<RunLang, string> = {
   ts: "TypeScript",
   net: "TypeScript + net",
   os: "TypeScript + os",
+  ops: "TypeScript + ops",
   c: "C",
   html: "HTML",
   go: "Go",
@@ -47,6 +49,7 @@ export const LANG_NOTE: Partial<Record<RunLang, string>> = {
   pg: "Brauzerdagi haqiqiy PostgreSQL 19 (PGlite): har ishga tushirishda yangi, bo'sh baza; bitta sessiya",
   net: "Brauzerdagi tarmoq laboratoriyasi: `net` kutubxonasi (paketlarni o'qish va deterministik tarmoq simulyatori)",
   os: "Brauzerdagi OS laboratoriyasi: `os` kutubxonasi (kernel, scheduler, xotira va fayl tizimining deterministik modellari)",
+  ops: "Brauzerdagi DevOps laboratoriyasi: `ops` kutubxonasi (image, CI, Kubernetes, Terraform va monitoring'ning deterministik modellari)",
   go: "Kod rasmiy Go Playground'ga (go.dev, Google) yuboriladi va u yerda ishlaydi",
   rust: "Kod rasmiy Rust Playground'ga (play.rust-lang.org) yuboriladi va u yerda ishlaydi (stable, edition 2024, debug)",
 };
@@ -59,13 +62,14 @@ export const LOADING_LABEL: Record<RunLang, string> = {
   ts: "TypeScript",
   net: "Tarmoq laboratoriyasi",
   os: "OS laboratoriyasi",
+  ops: "DevOps laboratoriyasi",
   c: "C kompilyatori (clang, ~23 MB)",
   html: "Sahifa",
   go: "Go Playground",
   rust: "Rust Playground",
 };
 // C: vaqt kompilyatsiyani ham o'z ichiga oladi. HTML iframe'da ishlaydi, chegarasi playground.tsx da.
-const LIMIT_MS: Record<Exclude<RunLang, "html">, number> = { python: 15000, sql: 5000, pg: 20000, js: 5000, ts: 5000, net: 5000, os: 5000, c: 10000, go: 20000, rust: 30000 };
+const LIMIT_MS: Record<Exclude<RunLang, "html">, number> = { python: 15000, sql: 5000, pg: 20000, js: 5000, ts: 5000, net: 5000, os: 5000, ops: 5000, c: 10000, go: 20000, rust: 30000 };
 
 // console.log formati (worker va HTML ko'prigi uchun bitta): primitivlar String() bilan (NaN, undefined, 10n),
 // obyektlar JSON ko'rinishida (BigInt ichida bo'lsa ham).
@@ -90,7 +94,7 @@ const check = (name, fn) => pending.push((async () => {
 // Kutilayotgan setTimeout'lar: kod tugagach ham ular bajarilib bo'lguncha natija yopilmaydi (vaqt chegarasi baribir bor).
 const live = new Set();
 let idle = () => {};
-// net va os bloklarida o'quvchi kodidan oldin kutubxona turadi: stack'dagi satr raqamlari o'quvchi kodiga qaytariladi
+// net, os va ops bloklarida o'quvchi kodidan oldin kutubxona turadi: stack'dagi satr raqamlari o'quvchi kodiga qaytariladi
 // (new Function sarlavhasi va async o'ram 3 satr qo'shadi).
 let lineOffset = 0;
 const fixLines = (t) => lineOffset ? t.replace(/<anonymous>:(\\d+):(\\d+)/g, (m, l, c) => { const n = +l - 3 - lineOffset; return n > 0 ? "satr " + n + ":" + c : "laboratoriya kutubxonasi"; }) : t;
@@ -468,7 +472,7 @@ export function run(
   const { tests, stdin, argv, files } = extra;
   if (lang === "go" || lang === "rust") return runRemote(lang, code, onOutput, onLoading);
   const lab = LAB_PRELUDE[lang];
-  const kind = lang === "ts" || lang === "net" || lang === "os" ? "js" : lang;
+  const kind = lang === "ts" || lang === "net" || lang === "os" || lang === "ops" ? "js" : lang;
   let stop = () => {};
   // Navbatda turgan yoki runtime yuklanayotgan blok to'xtatilsa, kod umuman yuborilmaydi.
   let cancelled = false;
