@@ -10,6 +10,8 @@ const LABS = {
   net: { src: "../src/lib/netlab/lib.ts", out: "../src/lib/netlab/prelude.generated.ts", constName: "NET_PRELUDE" },
   // ```os run - Linux va operatsion tizimlar kursi
   os: { src: "../src/lib/oslab/lib.ts", out: "../src/lib/oslab/prelude.generated.ts", constName: "OS_PRELUDE" },
+  // ```ops run - DevOps kursi
+  ops: { src: "../src/lib/opslab/lib.ts", out: "../src/lib/opslab/prelude.generated.ts", constName: "OPS_PRELUDE" },
 };
 
 const toJs = (rel) => {
