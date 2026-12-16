@@ -1,0 +1,83 @@
+- term: cardinality
+  aliases: [cardinality'si, kardinallik]
+  uz: "Bitta metrika yoki butun Prometheus hosil qiladigan noyob time series'lar soni. Label qiymatlari sonlarining ko'paytmasi sifatida o'sadi va xotira, scrape hajmi hamda so'rov narxini belgilaydi."
+  course: devops
+  lesson: 98
+- term: series churn
+  uz: "Label qiymati o'zgarishi (masalan, yangi pod nomi) sabab eski series'lar to'xtab, yangilari yaratilib turishi. Faol qatorlar soni kichik bo'lsa ham retention davomida noyob series'lar to'planadi."
+  course: devops
+  lesson: 98
+- term: sample_limit
+  uz: "Prometheus scrape konfiguratsiyasidagi limit: metrika relabeling'dan keyingi namunalar soni undan oshsa, butun scrape muvaffaqiyatsiz hisoblanadi (target down bo'ladi). Default 0, ya'ni cheksiz."
+  course: devops
+  lesson: 98
+- term: labeldrop
+  uz: "`metric_relabel_configs` amali: regex'ga mos label'larni olib tashlaydi. Qiymatlarni yig'maydi: label tashlangach bir xil label to'plamli series'lardan faqat bittasi saqlanadi."
+  course: devops
+  lesson: 98
+- term: RED metodi
+  aliases: [RED, RED method]
+  uz: "So'rov qabul qiladigan servislar uchun uchta metrika: Rate (so'rovlar tezligi), Errors (xatolar) va Duration (javob vaqti taqsimoti). Foydalanuvchi tajribasining proksisi."
+  course: devops
+  lesson: 99
+- term: USE metodi
+  aliases: [USE, USE method]
+  uz: "Resurslar uchun uchta o'lchov: Utilization (band vaqt ulushi), Saturation (xizmat ko'rsatilmay turgan ish, navbat) va Errors (xato hodisalari). Muammo sababini topishga yordam beradi."
+  course: devops
+  lesson: 99
+- term: golden signals
+  aliases: [golden signal, to'rt golden signal]
+  uz: "Google SRE kitobidagi to'rt signal: latency, traffic, errors va saturation. Servis holatini kuzatishning minimal to'plami."
+  course: devops
+  lesson: 99
+- term: saturation
+  uz: "Resurs xizmat ko'rsata olmay turgan ish miqdori (navbat, kutish). Ko'p tizim utilization 100% ga yetmasdan oldin sekinlashadi, shuning uchun saturation erta ogohlantiradi."
+  course: devops
+  lesson: 99
+- term: event loop lag
+  aliases: [event loop kechikishi]
+  uz: "Node.js event loop'ga qo'yilgan ish qancha kechikib bajarilishi. Loop CPU ishi bilan band bo'lsa o'sadi va barcha so'rovlarning latency'sini oshiradi."
+  course: devops
+  lesson: 99
+- term: event loop utilization
+  aliases: [ELU]
+  uz: "Event loop'ning band vaqti ulushi (0 dan 1 gacha), `performance.eventLoopUtilization()` bilan o'lchanadi. 1 ga yaqin qiymat loop to'yinganini bildiradi."
+  course: devops
+  lesson: 99
+- term: $__rate_interval
+  aliases: [rate_interval]
+  uz: "Grafana'ning `rate()` va `increase()` uchun oyna o'zgaruvchisi: `max($__interval + scrape_interval, 4 * scrape_interval)`. Oynada kamida to'rt namuna bo'lishini kafolatlaydi."
+  course: devops
+  lesson: 100
+- term: dashboard sprawl
+  uz: "Dashboard'larning nazoratsiz ko'payishi (odatda nusxalab bitta narsani o'zgartirish tufayli). Template variable'lar, version control va davriy tozalash bilan cheklanadi."
+  course: devops
+  lesson: 100
+- term: template variable
+  aliases: [query variable, variable]
+  uz: "Grafana dashboard'idagi o'zgaruvchi (`$job`, `$route`), qiymatlari data source'dan olinadi. Bitta dashboard'ni ko'p servis uchun qayta ishlatish imkonini beradi."
+  course: devops
+  lesson: 100
+- term: strukturali log
+  aliases: [strukturali loglar, structured logging]
+  uz: "Har log satri kalit-qiymat maydonlari to'plami (odatda bir qatorli JSON) bo'lgan log. Maydon bo'yicha filtrlash va sanash regex'siz bajariladi."
+  course: devops
+  lesson: 101
+- term: korrelyatsiya ID
+  aliases: [request ID, reqId]
+  uz: "Bitta so'rovning hamma log satrlarini va servislar orasidagi yo'lini bog'laydigan identifikator. Sarlavha (`x-request-id`) orqali uzatiladi."
+  course: devops
+  lesson: 101
+- term: redact
+  aliases: [redaction]
+  uz: "pino opsiyasi: yo'llar ro'yxatidagi maydon qiymatlari log chiqishidan oldin almashtiriladi (default `[Redacted]`) yoki olib tashlanadi. Sirlarning logga tushishidan himoya."
+  course: devops
+  lesson: 101
+- term: LogQL
+  uz: "Grafana Loki so'rovlar tili: stream selektor (`{app=\"api\"}`), qator filtri (`|=`), parser (`| json`) va metrik funksiyalar (`count_over_time`, `rate`)."
+  course: devops
+  lesson: 101
+- term: pino
+  uz: "Node.js uchun tez JSON logger: sonli log darajalari (10-60), child logger, mixin, redact va transport'lar. Fastify'ning ichki logger'i."
+  course: devops
+  lesson: 101
