@@ -76,7 +76,7 @@ Laboratoriya kutubxonasi `ops` global obyekt sifatida har ```ops run va ```ops t
 - `new ops.Registry({ name, latencyMs, bandwidthMBps })`: `push`, `pull(ref, { have, platform })`, `resolve`, `tag`, `tags`, `catalog`, `delete`, `gc({ deleteUntagged })`, `stats`, `.log`.
 - `ops.overlay.merge(lower[], upper?)`, `ops.overlay.container(layers)`: `read write append chmod remove diff upperSize ls commit` (copy-up va whiteout ko'rinadi).
 - `ops.docker.build(dockerfile, ctxFiles, { cache, buildArgs, target, platform, secrets, progress, tag, noCache })` natijasi: `image layers steps logs size duration cacheHits cacheMisses stages fs pid1Shell`, `print()`, `history()`, `timeline()`. `ops.docker.cache()` build'lar orasida keshni saqlaydi; `ops.docker.cache({ key })` mashqda o'quvchining kesh kaliti funksiyasini ulaydi. `parseDockerfile`, `dockerignore`, `subst`, `images` (o'lchangan base image'lar).
-- `new ops.docker.Engine()`: `run`, `stop`, `kill`, `start`, `rm`, `advance(sec)`, `ps`, `events`, `logs`, `inspect` (restart policy backoff, healthcheck).
+- `new ops.docker.Engine()`: `run`, `stop`, `kill`, `start`, `rm`, `advance(sec)`, `ps`, `events`, `logs`, `inspect` (restart policy backoff; healthcheck bu modelda yo'q, u faqat `ops.compose` da).
 - `ops.compose.load(text | [base, override], { name })` -> `up({ profiles, behavior })`, `advance`, `timeline`, `ps`, `resolve`, `state`, `order` (depends_on shartlari, healthcheck).
 - Farqlar: qatlamlar siqilmagan tar (gzip hajmi x0.35 baholanadi); RUN kichik interpretator (`npm apk apt-get go adduser chown cp rm` va o'xshash), heredoc va ADD arxiv ochish yo'q; FROM digest'lari soxta; compose `!reset`/`!override` va restart policy'ni e'tiborsiz qoldiradi.
 

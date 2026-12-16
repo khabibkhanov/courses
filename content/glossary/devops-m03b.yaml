@@ -1,0 +1,80 @@
+- term: npm ci
+  uz: "Lock fayl bo'yicha aniq versiyalarni o'rnatadigan npm buyrug'i: mavjud node_modules'ni o'chiradi, lock faylni o'zgartirmaydi va package.json bilan mos kelmasa xato beradi. Docker build'da npm install o'rniga ishlatiladi."
+  course: devops
+  lesson: 22
+- term: exec form
+  aliases: [exec shakli]
+  uz: "Dockerfile'da CMD va ENTRYPOINT'ning JSON massiv ko'rinishi (CMD [\"node\", \"server.js\"]). Buyruq to'g'ridan-to'g'ri PID 1 bo'ladi va signal'lar unga yetib boradi."
+  course: devops
+  lesson: 22
+- term: shell form
+  aliases: [shell shakli]
+  uz: "Dockerfile'da CMD yoki ENTRYPOINT'ning oddiy matn ko'rinishi (CMD node server.js). Docker uni /bin/sh -c ichida ishga tushiradi, shell PID 1 bo'ladi va signal'ni doim ham bolasiga uzatmaydi."
+  course: devops
+  lesson: 22
+- term: NODE_ENV
+  uz: "Node.js ilovalari va npm o'qiydigan muhit o'zgaruvchisi. production qiymati bilan kutubxonalar production rejimida ishlaydi va npm devDependencies'ni o'rnatmaydi."
+  course: devops
+  lesson: 22
+- term: reproducible build
+  aliases: [reproducible build'lar]
+  uz: "Bir xil kirishdan (kod, Dockerfile, base image digest, lock fayl, vaqt qiymati) har safar bit-bit bir xil image digest beradigan build. Vaqt belgilari va harakatlanuvchi kirishlar uni buzadi."
+  course: devops
+  lesson: 23
+- term: SOURCE_DATE_EPOCH
+  uz: "Build natijasidagi vaqt belgilarini bitta Unix vaqtiga qadash uchun konvensiya. BuildKit uni image config'dagi created va history vaqtlari uchun ishlatadi, layer ichidagi fayl vaqtlari uchun esa rewrite-timestamp opsiyasi kerak."
+  course: devops
+  lesson: 23
+- term: multi-platform build
+  aliases: [multi-platform image]
+  uz: "Bitta buyruq bilan bir nechta OS va CPU arxitekturasi (masalan linux/amd64 va linux/arm64) uchun image yig'ish. Natija har platforma manifest'iga ishora qiluvchi image index bo'ladi."
+  course: devops
+  lesson: 24
+- term: manifest list
+  uz: "Image index'ning Docker nomi: bitta tag ostida har platforma uchun alohida manifest'ga ishora qiluvchi ro'yxat. Pull paytida klient o'z platformasiga mosini tanlaydi."
+  course: devops
+  lesson: 24
+- term: cross-compilation
+  aliases: [cross-compile]
+  uz: "Kompilyatsiya builder'ning o'z platformasida bajariladi va boshqa platforma uchun binary chiqaradi. Docker build'da FROM --platform=$BUILDPLATFORM bilan emulation'siz multi-platform natija beradi."
+  course: devops
+  lesson: 24
+- term: QEMU
+  uz: "Boshqa CPU arxitekturasini dasturiy emulyatsiya qiladigan dastur. binfmt_misc orqali arm64 konteynerlarni amd64 xostda ishga tushirish mumkin, lekin native'dan ancha sekin."
+  course: devops
+  lesson: 24
+- term: BUILDPLATFORM
+  aliases: [TARGETPLATFORM, TARGETARCH]
+  uz: "Dockerfile frontend bergan avtomatik ARG'lar: BUILDPLATFORM builder platformasi, TARGETPLATFORM va TARGETARCH natija image platformasi. Ishlatish uchun Dockerfile'da ARG bilan e'lon qilinadi."
+  course: devops
+  lesson: 24
+- term: exec format error
+  uz: "Kernel faylni ishga tushira olmaganini bildiruvchi xato: binary boshqa CPU arxitekturasi uchun yig'ilgan (masalan arm64 image amd64 xostda)."
+  course: devops
+  lesson: 24
+- term: hadolint
+  uz: "Dockerfile'ni AST sifatida tahlil qiladigan linter. DLxxxx qoidalari Dockerfile uchun, SCxxxx qoidalari RUN ichidagi shell kod uchun (ShellCheck). CI uchun --failure-threshold bilan sozlanadi."
+  course: devops
+  lesson: 25
+- term: Trivy
+  uz: "Aqua Security'ning skaneri: image, fayl tizimi va SBOM'dagi paketlarni zaiflik bazasi bilan solishtiradi. --severity, --ignore-unfixed, --exit-code va .trivyignore bilan CI gate sifatida ishlatiladi."
+  course: devops
+  lesson: 25
+- term: vulnerability scanning
+  aliases: [zaiflik skaneri, zaiflik skanerlash]
+  uz: "Image yoki bog'liqlik ro'yxatidagi paketlarni ma'lum zaifliklar bazasi bilan solishtirib, topilmalarni darajasi (severity) va tuzatilgan versiyasi bilan chiqarish."
+  course: devops
+  lesson: 25
+- term: SBOM
+  aliases: [Software Bill of Materials]
+  uz: "Image tarkibining (paket nomi, versiya, manba, litsenziya) mashina o'qiydigan inventari. Build paytida yoziladi va yangi zaiflik e'lon qilinganda image'ni qayta tortmasdan tekshirish uchun saqlanadi."
+  course: devops
+  lesson: 25
+- term: SPDX
+  uz: "Linux Foundation'ning SBOM formati. BuildKit --sbom=true uni image index'iga attestation sifatida qo'shadi (predicate turi https://spdx.dev/Document)."
+  course: devops
+  lesson: 25
+- term: CycloneDX
+  uz: "OWASP'ning SBOM formati: components ro'yxati, har biri type (library, file, operating-system), name va version bilan. syft va Trivy uni yaratadi."
+  course: devops
+  lesson: 25

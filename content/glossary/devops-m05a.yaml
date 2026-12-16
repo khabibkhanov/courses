@@ -1,0 +1,105 @@
+- term: continuous integration
+  aliases: [CI]
+  uz: "Jamoa a'zolari o'zgarishlarini asosiy chiziqqa tez-tez integratsiya qiladi va har integratsiya avtomatik build va testlar bilan tekshiriladi. Maqsad: nomuvofiqlikni imkon qadar erta topish."
+  course: devops
+  lesson: 31
+- term: continuous delivery
+  aliases: []
+  uz: "Har o'zgarish istalgan paytda production'ga chiqarishga tayyor holatda saqlanadi; chiqarish qarori odam tomonidan (tugma, tasdiq) qabul qilinadi."
+  course: devops
+  lesson: 31
+- term: continuous deployment
+  aliases: []
+  uz: "Hamma tekshiruvlardan o'tgan har o'zgarish production'ga odam aralashuvisiz avtomatik chiqariladi."
+  course: devops
+  lesson: 31
+- term: deployment pipeline
+  aliases: []
+  uz: "Commit'dan production'gacha bo'lgan avtomatlashtirilgan bosqichlar zanjiri: build, tekshiruvlar, staging, production. Bir marta yig'ilgan artifact bosqichlardan o'zgarishsiz o'tadi."
+  course: devops
+  lesson: 31
+- term: artifact
+  aliases: [build artifact]
+  uz: "Pipeline natijasida hosil bo'ladigan va keyingi bosqichga uzatiladigan fayl yoki image (arxiv, paket, hisobot). Bir marta yig'iladi va muhitlar orasida o'zgarmay ishlatiladi."
+  course: devops
+  lesson: 31
+- term: fail fast
+  aliases: []
+  uz: "Arzon va tez tekshiruvlarni oldin ishga tushirib, xato topilsa keyingi qimmat bosqichlarni to'xtatish. Xato tezroq ma'lum bo'ladi, vaqt va pul tejaladi."
+  course: devops
+  lesson: 31
+- term: workflow
+  aliases: [GitHub Actions workflow]
+  uz: "GitHub Actions'da `.github/workflows/` ichidagi YAML fayl: qaysi event'da qaysi job'lar ishga tushishini tavsiflaydi."
+  course: devops
+  lesson: 32
+- term: runner
+  aliases: [GitHub-hosted runner]
+  uz: "Job'ni bajaradigan mashina. GitHub-hosted runner'da har job toza virtual mashinada ishlaydi va tugagach o'chiriladi."
+  course: devops
+  lesson: 32
+- term: merge ref
+  aliases: [refs/pull/N/merge]
+  uz: "`pull_request` event'ida GitHub tekshiradigan PR branch'i va base'ning vaqtinchalik birlashtirilgan holati (`refs/pull/N/merge`). Merge konflikti bo'lsa workflow ishga tushmaydi."
+  course: devops
+  lesson: 32
+- term: matrix
+  aliases: [strategy.matrix]
+  uz: "Job'ni o'qlar qiymatlarining dekart ko'paytmasi bo'yicha bir necha kombinatsiyada ishga tushirish (masalan OS va Node versiyasi). `include` va `exclude` bilan to'g'rilanadi."
+  course: devops
+  lesson: 33
+- term: concurrency group
+  aliases: [concurrency]
+  uz: "Bir vaqtda ko'pi bilan bitta run ishlaydigan guruh. Yangi run kelganda guruhdagi kutayotgan run bekor bo'ladi; `cancel-in-progress` ishlayotganini ham bekor qiladi."
+  course: devops
+  lesson: 33
+- term: cache key
+  aliases: [kesh kaliti]
+  uz: "`actions/cache` keshni aniqlaydigan satr, odatda lock fayli hash'idan quriladi. Mavjud key ostidagi kesh o'zgarmas: yangi tarkib uchun yangi key kerak."
+  course: devops
+  lesson: 34
+- term: restore-keys
+  aliases: []
+  uz: "Aniq key topilmaganda ketma-ket sinaladigan prefikslar ro'yxati; mos kelganlardan eng yangisi tiklanadi, `cache-hit` esa false bo'ladi."
+  course: devops
+  lesson: 34
+- term: layer cache
+  aliases: [Docker layer cache]
+  uz: "Docker/BuildKit qatlamlarini qayta ishlatish: o'zgarmagan qatlam qayta bajarilmaydi. CI'da runner yangi bo'lgani uchun `type=gha` kabi backend'da saqlanadi."
+  course: devops
+  lesson: 34
+- term: service container
+  aliases: [services]
+  uz: "Job bilan birga ishga tushadigan yordamchi konteyner (baza, Redis). Job konteynerda bo'lsa hostname label nomiga teng, runner'da bo'lsa `localhost:port` orqali ulanadi."
+  course: devops
+  lesson: 35
+- term: flaky test
+  aliases: [flaky]
+  uz: "Kod o'zgarmaganda ham ba'zan o'tadigan, ba'zan yiqiladigan test. Qizil signalga ishonchni kamaytiradi."
+  course: devops
+  lesson: 35
+- term: test piramidasi
+  aliases: [test pyramid]
+  uz: "Ko'p tez unit testlar, ozroq integration va juda kam end-to-end testlardan iborat suite shakli: yuqoriga chiqqan sari testlar sekinroq va beqarorroq."
+  course: devops
+  lesson: 35
+- term: required status check
+  aliases: [required check]
+  uz: "Branch protection yoki ruleset'da merge uchun majburiy check. `success`, `skipped` yoki `neutral` bo'lishi kerak; hisobot qilinmagan check Pending bo'lib merge'ni to'sadi."
+  course: devops
+  lesson: 36
+- term: branch protection
+  aliases: []
+  uz: "Branch'ga qo'yiladigan merge qoidalari: majburiy check'lar, review'lar, yangilik talabi. Qoida buzilsa merge qilib bo'lmaydi."
+  course: devops
+  lesson: 36
+- term: ruleset
+  aliases: []
+  uz: "GitHub'da branch va tag'larga qoidalar to'plami. Bir nechta ruleset bir branch'ga mos kelsa aggregatsiya qilinadi va eng qattiq versiya qo'llanadi; Active, Evaluate yoki Disabled rejimda."
+  course: devops
+  lesson: 36
+- term: quality gate
+  aliases: [sifat darvozasi]
+  uz: "Merge yoki deploy'dan oldin avtomatik majburiy tekshiruv (lint, typecheck, test, coverage chegarasi): shart bajarilmasa o'tish yo'q."
+  course: devops
+  lesson: 36

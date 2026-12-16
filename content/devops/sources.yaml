@@ -1897,3 +1897,15 @@ golden-paths:
   year: 2020
   kind: article
   url: https://engineering.atspotify.com/2020/08/how-we-use-golden-paths-to-solve-fragmentation-in-our-software-ecosystem
+buildkit-repro:
+  title: "Build reproducibility"
+  author: "Moby BuildKit authors"
+  year: 2025
+  kind: docs
+  url: https://github.com/moby/buildkit/blob/master/docs/build-repro.md
+gha-environments:
+  title: "Managing environments for deployment"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments

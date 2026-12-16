@@ -29,3 +29,115 @@
   uz: "Production'dagi incident sababli qilingan rejadan tashqari deploy'lar ulushi. DORA'ning ikkinchi instability metrikasi."
   course: devops
   lesson: 1
+- term: Twelve-Factor App
+  aliases: [twelve-factor]
+  uz: "Heroku muhandislari 2011 yilda yozgan o'n ikki qoida: ilovani deploy'ga tayyorlash uchun config, backing service, process, log va boshqa jihatlar qanday tuzilishi kerakligi."
+  course: devops
+  lesson: 2
+- term: backing service
+  aliases: [backing service'lar]
+  uz: "Ilova tarmoq orqali URL bilan ulanadigan resurs: ma'lumotlar bazasi, navbat, kesh, SMTP. Mahalliy yoki tashqi servisga almashtirish kodni emas, faqat config'ni o'zgartirishi kerak."
+  course: devops
+  lesson: 2
+- term: disposability
+  aliases: [disposable]
+  uz: "Process'ning istalgan vaqtda tez ishga tushishi va SIGTERM kelganda joriy ishni tugatib, toza to'xtashi. Deploy, autoscaling va crash'ga chidamlilik shunga tayanadi."
+  course: devops
+  lesson: 2
+- term: sticky session
+  aliases: [sticky session'lar]
+  uz: "Foydalanuvchi so'rovlarini doim bir nusxaga yo'naltirib, session'ni o'sha nusxaning xotirasida saqlash usuli. Twelve-Factor uni noto'g'ri deb hisoblaydi: nusxa o'chsa session yo'qoladi."
+  course: devops
+  lesson: 2
+- term: trunk-based development
+  aliases: [trunk-based]
+  uz: "Hamma dasturchi main (trunk) branch'iga kamida kuniga bir marta integratsiya qiladigan oqim. Branch'lar qisqa yashaydi, yarim tayyor kod feature flag orqasida qo'shiladi."
+  course: devops
+  lesson: 3
+- term: GitFlow
+  uz: "Uzoq yashaydigan main va develop branch'lari, feature, release va hotfix branch'lariga asoslangan oqim. Release sikli uzun mahsulotlar uchun, uzluksiz yetkaziladigan veb-ilovalar uchun og'ir."
+  course: devops
+  lesson: 3
+- term: merge commit
+  uz: "Ikki yoki undan ko'p otasi bor commit: branch'larni birlashtiradi va PR chegarasini grafda saqlaydi. Uni qaytarish uchun `git revert -m 1` kerak."
+  course: devops
+  lesson: 3
+- term: squash and merge
+  aliases: [squash]
+  uz: "PR'dagi hamma commit'ni main'ga bitta oddiy commit sifatida qo'shish usuli. Tarix chiziqli va revert oson, lekin asl commit'lar bilan aloqa yo'qoladi."
+  course: devops
+  lesson: 3
+- term: rebase and merge
+  aliases: [rebase]
+  uz: "PR commit'larini main'ning oxiriga yangi SHA bilan ko'chirib, merge commit'siz chiziqli tarix beradigan usul. Boshqalar tayangan branch'da xavfli."
+  course: devops
+  lesson: 3
+- term: SemVer
+  aliases: [Semantic Versioning, semantic versioning]
+  uz: "MAJOR.MINOR.PATCH versiya qoidalari: MAJOR - orqaga mos bo'lmagan o'zgarish, MINOR - mos yangi imkoniyat, PATCH - mos xato tuzatish. Chiqarilgan versiya mazmuni o'zgarmaydi."
+  course: devops
+  lesson: 4
+- term: Conventional Commits
+  uz: "Commit xabari formati `type(scope)!: description`. `feat` MINOR, `fix` PATCH, breaking change MAJOR bilan bog'lanadi; shu sababli release asbobi versiyani tarixdan hisoblay oladi."
+  course: devops
+  lesson: 4
+- term: breaking change
+  aliases: [breaking change'lar]
+  uz: "Mavjud mijozlarni buzishi mumkin bo'lgan, orqaga mos bo'lmagan o'zgarish. SemVer'da MAJOR versiyani oshiradi, Conventional Commits'da `!` yoki `BREAKING CHANGE:` footer bilan belgilanadi."
+  course: devops
+  lesson: 4
+- term: pre-release
+  aliases: [pre-release versiya]
+  uz: "Tire bilan yoziladigan (`1.0.0-rc.1`) sinov versiyasi. Tegishli oddiy versiyadan past turadi va default holda range'larga kirmaydi."
+  course: devops
+  lesson: 4
+- term: changelog
+  aliases: [CHANGELOG]
+  uz: "Loyihaning versiyalar bo'yicha o'zgarishlar tarixi, odamlar o'qishi uchun yoziladi (Added, Changed, Fixed va boshqa bo'limlar). Git log'ning xom nusxasi emas."
+  course: devops
+  lesson: 4
+- term: lockfile
+  aliases: [package-lock.json]
+  uz: "Bog'liqliklarning tanlangan aniq versiyalarini yozadigan fayl. `package.json`dagi range ruxsat etilgan oraliq, lockfile esa o'rnatiladigan aniq versiya; `npm ci` shuni o'zgartirmasdan o'rnatadi."
+  course: devops
+  lesson: 4
+- term: staging
+  uz: "Production'ga eng yaqin sinov muhiti: o'sha artifact, o'sha stack, lekin sintetik yoki maskalangan ma'lumot. Production'dan oldingi oxirgi tekshiruv nuqtasi."
+  course: devops
+  lesson: 5
+- term: dev/prod parity
+  aliases: [parity]
+  uz: "Development, staging va production orasidagi farqni kichik tutish: vaqt, odamlar va asboblar bo'shliqlarini qisqartirish (Twelve-Factor X). Farqning bir qismi (hajm, trafik) baribir qoladi."
+  course: devops
+  lesson: 5
+- term: preview environment
+  aliases: [preview muhit]
+  uz: "Pull request uchun vaqtincha yaratiladigan va PR yopilganda o'chiriladigan alohida muhit. Review'ni brauzerda ko'rish imkonini beradi va staging'ga navbatni kamaytiradi."
+  course: devops
+  lesson: 5
+- term: build once, deploy many
+  uz: "Artifact (image) bir marta build qilinadi va aynan o'sha digest hamma muhitdan o'tadi; muhitlar orasidagi farq faqat config'da. Production'da ishlaydigan baytlar staging'da sinalgan baytlar."
+  course: devops
+  lesson: 5
+- term: configuration drift
+  uz: "Muhitlar (yoki kod va haqiqiy holat) vaqt o'tishi bilan sezdirmay bir-biridan ajralib ketishi. Overlay va farqni avtomatik ko'rsatish buni ko'rinadigan qiladi."
+  course: devops
+  lesson: 5
+- term: block scalar
+  uz: "YAML'da ko'p qatorli matnni yozish usuli: `|` qatorlarni saqlaydi, `>` qatorlarni bitta qatorga buklaydi. Skript va uzun matnlar uchun qulay."
+  course: devops
+  lesson: 6
+- term: anchor
+  aliases: [YAML anchor]
+  uz: "YAML'da qiymatga `&nom` bilan belgi qo'yib, keyin `*nom` bilan qayta ishlatish. Takrorni kamaytiradi, lekin parser va asbobga bog'liq tafsilotlari bor."
+  course: devops
+  lesson: 6
+- term: merge key
+  aliases: [<<]
+  uz: "YAML 1.1'dagi `<<` kaliti: anchor bilan belgilangan map'ni joriy map'ga qo'shadi. Barcha parser'lar uni qo'llamaydi, shuning uchun qo'llashdan oldin tekshirish kerak."
+  course: devops
+  lesson: 6
+- term: JSON Schema
+  uz: "JSON (va YAML) hujjatining shaklini tavsiflovchi sxema: maydonlar, turlar, majburiylik. Config'ni ishga tushirishdan oldin avtomatik tekshirish uchun ishlatiladi."
+  course: devops
+  lesson: 6
