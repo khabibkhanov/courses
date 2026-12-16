@@ -464,8 +464,8 @@ rollout(true);
 ```
 
 ```text
-preStop=false: 40 xato / 2900 so'rov, xato bo'lgan soniyalar: 4
-preStop=true: 0 xato / 2900 so'rov, xato bo'lgan soniyalar: 0
+preStop=false: 40 xato / 2850 so'rov, xato bo'lgan soniyalar: 4
+preStop=true: 0 xato / 2850 so'rov, xato bo'lgan soniyalar: 0
 ```
 
 Modelda har o'chgan pod uchun bir soniya xato bor: 4 pod, 4 soniya. `preStop` 5 soniya pod'ni "terminating" holatda ushlab turadi, shu vaqtda kube-proxy qoidani olib tashlab ulguradi va yangi ulanishlar pod'ga kelmaydi. Raqamlar model natijasi: real klasterda kechikish 1 s emas, uning yuki va kube-proxy sozlamalari ta'sir qiladi. Kechikishni o'zgartirib tekshirish mumkin: `config: { endpointPropagation: 3 }` bilan klaster yaratilsa, shu model preStop'siz 130 xato (12 soniya), 2 soniyalik preStop bilan hali ham 40 xato beradi: preStop kechikishdan uzunroq bo'lishi kerak.

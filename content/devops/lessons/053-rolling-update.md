@@ -250,14 +250,14 @@ ops.table([
 ```text
  strategiya                | davomiylik, s | eng kam Ready | kutilgan min | eng ko'p pod | kutilgan max
 ---------------------------+---------------+---------------+--------------+--------------+--------------
- surge 1, unavailable 0    | 50            | 4             | 4            | 5            | 5
+ surge 1, unavailable 0    | 49            | 4             | 4            | 5            | 5
  surge 0, unavailable 1    | 49            | 3             | 3            | 4            | 4
  surge 2, unavailable 1    | 24            | 3             | 3            | 6            | 6
- surge 100%, unavailable 0 | 17            | 4             | 4            | 8            | 8
+ surge 100%, unavailable 0 | 16            | 4             | 4            | 8            | 8
  Recreate                  | 17            | 0             | 0            | 4            | 4
 ```
 
-Natija formulalar bilan mos. `surge 1, unavailable 0` rollout davomida hech qachon to'rtdan kam Ready pod qoldirmaydi, lekin eng sekin (50 soniya): har yangi pod'ni 6 soniya kutib, keyin keyingisiga o'tadi. `surge 0, unavailable 1` shu tezlikda, lekin bitta pod kam ishlaydi va qo'shimcha joy kerak emas. `surge 2, unavailable 1` ikki baravar tez, `100%` ikki baravar resurs bilan eng tez. `Recreate` ham tez, lekin 0 Ready pod'li oraliq bor: servis to'liq to'xtaydi. Davomiylik modelning o'lchovi: haqiqiy rollout'da pull va probe vaqtlari boshqacha bo'ladi, lekin tartib (kam surge sekinroq) saqlanadi.
+Natija formulalar bilan mos. `surge 1, unavailable 0` rollout davomida hech qachon to'rtdan kam Ready pod qoldirmaydi, lekin eng sekin (49 soniya): har yangi pod'ni 6 soniya kutib, keyin keyingisiga o'tadi. `surge 0, unavailable 1` shu tezlikda, lekin bitta pod kam ishlaydi va qo'shimcha joy kerak emas. `surge 2, unavailable 1` ikki baravar tez, `100%` ikki baravar resurs bilan eng tez. `Recreate` ham tez, lekin 0 Ready pod'li oraliq bor: servis to'liq to'xtaydi. Davomiylik modelning o'lchovi: haqiqiy rollout'da pull va probe vaqtlari boshqacha bo'ladi, lekin tartib (kam surge sekinroq) saqlanadi.
 
 Eslatma: bu laboratoriyada `25%` default bilan o'tkazilgan sinov jadvalga kiritilmagan. Modelda `maxSurge` ham, `maxUnavailable` ham noldan katta bo'lgan ba'zi juftliklarda (masalan, 25% va 25%) available pod'lar `replicas - maxUnavailable` dan pastga tushib ketdi. Bu modelning kamchiligi: real manba kodi `maxScaledDown` hisobi bilan bunga yo'l qo'ymaydi. Shu sababli default'ning xatti-harakati quyida real klasterda ko'rsatilgan.
 

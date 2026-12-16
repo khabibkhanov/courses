@@ -255,10 +255,10 @@ ops.table(rows.slice(0, 14));
  0 | default-scheduler         | bind   | Pod        | ingest-api-RS-dmwjx
  0 | kubelet/node-1            | patch  | Pod        | ingest-api-RS-cgcj7
  0 | kubelet/node-3            | patch  | Pod        | ingest-api-RS-dmwjx
- 1 | replicaset-controller     | patch  | ReplicaSet | ingest-api-RS
- 2 | deployment-controller     | patch  | Deployment | ingest-api
+ 1 | deployment-controller     | patch  | Deployment | ingest-api
  6 | kubelet/node-1            | patch  | Pod        | ingest-api-RS-cgcj7
  6 | kubelet/node-3            | patch  | Pod        | ingest-api-RS-dmwjx
+ 7 | replicaset-controller     | patch  | ReplicaSet | ingest-api-RS
 ```
 
 Jadval 43-darsdagi loop'larni ketma-ket ko'rsatadi. Birinchi qator: `kubectl` Deployment yaratadi. Keyin `deployment-controller` ReplicaSet yaratadi, `replicaset-controller` ikkita Pod yaratadi, `default-scheduler` har biriga `bind` qiladi (node tanlaydi), `kubelet/node-N` pod holatini yozadi. Har komponent faqat o'z navbatidagi qadamni qiladi va natijani API'ga yozadi. Controller'larning `patch` yozuvlari `status` yangilashi (masalan, `replicas` hisoblagichi).

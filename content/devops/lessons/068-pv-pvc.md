@@ -345,7 +345,7 @@ No resources found
 
 Model real klasterdagi ketma-ketlikni takrorlaydi: pod yo'q vaqtda `Pending`, pod'dan keyin `Bound` va PV paydo bo'ldi, events'da `WaitForFirstConsumer`, `ExternalProvisioning`, `Provisioning`. Pod va PVC o'chirilgach, `Delete` policy PV'ni ham olib tashladi: `No resources found`.
 
-Endi statik PV, `Retain` va `Released`. Modelda `status: { phase: Available }` ni YAML'da berish kerak: controller yangi PV'ni o'zi `Available` qilmaydi (real klasterda qiladi), shuning uchun bu qator model uchun yordamchi.
+Endi statik PV, `Retain` va `Released`.
 
 ```ops run
 const c = new ops.k8s.Cluster({ seed: 1, nodes: [{ name: "vm", cpu: 4, memory: "8Gi" }] });
@@ -356,7 +356,6 @@ spec:
   storageClassName: ""
   accessModes: [ReadWriteOnce]
   resources: { requests: { storage: ${size} } }`;
-// Model eslatmasi: PV controller yangi PV'ni o'zi Available qilmaydi, shuning uchun status berilgan
 c.apply(`apiVersion: v1
 kind: PersistentVolume
 metadata: { name: archive }
@@ -365,8 +364,7 @@ spec:
   accessModes: [ReadWriteOnce]
   persistentVolumeReclaimPolicy: Retain
   storageClassName: ""
-  hostPath: { path: /data/archive }
-status: { phase: Available }`);
+  hostPath: { path: /data/archive }`);
 c.apply(claim("big", "10Gi"));
 c.apply(claim("fit", "2Gi"));
 c.run(3);

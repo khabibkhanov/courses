@@ -20,14 +20,14 @@ quiz:
       - "Kubernetes barcha pod'larni qayta ishga tushiradi"
     answer: 2
     explain: "Controller voqealar tarixiga emas, hozirgi holatga qaraydi (level-triggered). Uzilgandan keyin Reflector qayta list qiladi, shuning uchun o'tkazib yuborilgan voqea kesh holatida baribir ko'rinadi. Voqeaga tayanadigan (edge-triggered) tizimda bu xato doimiy bo'lardi. Boshqa variantlar mavjud mexanizm emas."
-  - q: "Laboratoriyada 6 pod yaratilganda ReplicaSet uchun 28 ta voqea keldi, lekin bitta worker 3 marta `sync` qildi. Voqealar qayerda 'yo'qoldi'?"
+  - q: "Laboratoriyada 6 pod yaratilganda ReplicaSet uchun 27 ta voqea keldi, lekin bitta worker 3 marta `sync` qildi. Voqealar qayerda 'yo'qoldi'?"
     options:
       - "Voqealar tashlab yuborildi, shuning uchun controller ishonchsiz"
       - "Event handler faqat kalit (`default/web-cc4df8f46`) qo'yadi, workqueue esa navbatda turgan bir xil kalitni qaytadan qo'shmaydi. Sync har safar keshdan hozirgi holatni o'qiydi, shuning uchun bitta sync ko'p voqeani qoplaydi"
-      - "Har sync 28 ta pod'ni bir vaqtda ishlaydi"
+      - "Har sync 27 ta pod'ni bir vaqtda ishlaydi"
       - "ReplicaSet controller voqealarning faqat har o'ninchisini oladi"
     answer: 1
-    explain: "Hech narsa yo'qolmadi: har voqea kalitni navbatga qo'yadi, takrorlar birlashadi. Sync voqea mazmuniga emas, obyektning hozirgi holatiga qaraydi, shuning uchun bitta sync 28 ta o'zgarishning natijasini ko'radi. Shu sababli handler'larda 'nima o'zgardi' degan mantiq yozilmaydi."
+    explain: "Hech narsa yo'qolmadi: har voqea kalitni navbatga qo'yadi, takrorlar birlashadi. Sync voqea mazmuniga emas, obyektning hozirgi holatiga qaraydi, shuning uchun bitta sync 27 ta o'zgarishning natijasini ko'radi. Shu sababli handler'larda 'nima o'zgardi' degan mantiq yozilmaydi."
   - q: "Worker `default/web-rs` kalitini qayta ishlayapti (hali `Done` chaqirilmagan). Shu paytda yana ikki marta `Add(\"default/web-rs\")` bo'ldi. Workqueue nima qiladi?"
     options:
       - "Ikkinchi worker'ga shu kalitni darhol beradi, parallel ishlash tezroq"
@@ -332,11 +332,11 @@ console.log("sync soni (har sync 1 s):", drain(1));
 ```
 
 ```text
-voqealar: 28  ReplicaSet kalitlari: 1
+voqealar: 27  ReplicaSet kalitlari: 1
 sync soni (har sync 1 s): 3
 ```
 
-28 ta voqea faqat bitta kalitga tegishli va bitta worker 3 marta sync qildi. Birinchi sync pod'larni yaratgan paytda voqealar kelaverdi, ular navbatda bitta kalit bo'lib birlashdi. Uchinchi sync oxirgi status o'zgarishini ko'rdi. Agar controller har voqeaga alohida javob bersa, 28 ta ishlov bo'lardi va ularning ko'pi bir xil "hammasi joyida" natijasini berardi.
+27 ta voqea faqat bitta kalitga tegishli va bitta worker 3 marta sync qildi. Birinchi sync pod'larni yaratgan paytda voqealar kelaverdi, ular navbatda bitta kalit bo'lib birlashdi. Uchinchi sync oxirgi status o'zgarishini ko'rdi. Agar controller har voqeaga alohida javob bersa, 27 ta ishlov bo'lardi va ularning ko'pi bir xil "hammasi joyida" natijasini berardi.
 
 ### Garbage collector modelda
 

@@ -530,7 +530,7 @@ sh.helm.release.v1.web.v6   helm.sh/release.v1   1      1s
 
 Har revision alohida Secret: ma'lumot base64 va gzip qilingan JSON (Secret ichida yana base64, shuning uchun ikki marta `base64 -d`). Ichida `chart`, `config` (qiymatlar), `manifest` va `info` (holat) bor. Release'ni `helm uninstall web -n l78` va namespace'ni `kubectl delete namespace l78` bilan o'chirdik.
 
-Endi release modelida shu o'zgarishlar. Chart sodda: ConfigMap va checksum annotation'li Deployment. To'rtinchi blokda `upgrade` qiymatlarni nollaydi (3-revision'da replika 4 dan 2 ga qaytadi), `rollback` eski manifestni qaytaradi va `atomic` (Helm 4'da `--rollback-on-failure`) xato upgrade'ni avtomatik qaytaradi.
+Endi release modelida shu o'zgarishlar. Chart sodda: ConfigMap va checksum annotation'li Deployment. To'rtinchi blokda `upgrade` qiymatlarni nollaydi (3-revision'da replika 4 dan 2 ga qaytadi), `rollback` eski manifestni qaytaradi va `rollbackOnFailure` (Helm 4 flag'i `--rollback-on-failure`, Helm 3'da `--atomic`) xato upgrade'ni avtomatik qaytaradi.
 
 ```ops run
 const chart: Record<string, string> = {
@@ -576,7 +576,7 @@ rel.install(chart, {});
 rel.upgrade(chart, { set: ["replicaCount=4"] });
 rel.upgrade(chart, { set: ["env.LOG_LEVEL=debug"] });
 rel.rollback(1);
-rel.upgrade(chart, { set: ["image.tag=9.9.9"], atomic: true, failWith: "context deadline exceeded" });
+rel.upgrade(chart, { set: ["image.tag=9.9.9"], rollbackOnFailure: true, failWith: "context deadline exceeded" });
 ops.table(rel.history().map((r: any) => ({ rev: r.revision, status: r.status, description: r.description.slice(0, 48) })));
 console.log("---");
 const field = (m: string, re: RegExp) => re.exec(m)![1];
@@ -607,13 +607,13 @@ rev 6: checksum=b1a28c1d18d2 replicas=2
 revision 5: status=pending-upgrade
 resurslar qo'llandi: ConfigMap/web-config, Deployment/web
 revision 5: failed (context deadline exceeded)
---atomic: avtomatik rollback revision 4 ga
+--rollback-on-failure: avtomatik rollback revision 4 ga
 revision 6: status=pending-rollback
 resurslar qo'llandi: ConfigMap/web-config, Deployment/web
 revision 6: deployed
 ```
 
-2-revision faqat `replicas`ni o'zgartirdi, shuning uchun `checksum` shu bilan bir xil: ConfigMap o'zgarmagan, pod'lar qayta ishga tushmaydi, faqat masshtab o'zgaradi. 3-revision'da `LOG_LEVEL=debug`: checksum o'zgardi va `replicas` default 2 ga qaytdi (nollash). 4-revision (`rollback 1`) 1-revision bilan bir xil manifest. 5-revision `failed`, model avtomatik 6-revision'ni "Rollback to 4" qildi: real helm'dagi xulq bilan bir xil. `--atomic` modelda helm 3 nomi bilan; Helm 4 flag'i `--rollback-on-failure`.
+2-revision faqat `replicas`ni o'zgartirdi, shuning uchun `checksum` shu bilan bir xil: ConfigMap o'zgarmagan, pod'lar qayta ishga tushmaydi, faqat masshtab o'zgaradi. 3-revision'da `LOG_LEVEL=debug`: checksum o'zgardi va `replicas` default 2 ga qaytdi (nollash). 4-revision (`rollback 1`) 1-revision bilan bir xil manifest. 5-revision `failed`, model avtomatik 6-revision'ni "Rollback to 4" qildi: real helm'dagi xulq bilan bir xil. Modelda option `rollbackOnFailure` (Helm 4 flag'i `--rollback-on-failure`); eski `atomic` nomi ham qabul qilinadi.
 
 ### Mashq: values birlashtirish
 

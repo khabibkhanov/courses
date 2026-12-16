@@ -412,14 +412,14 @@ console.log("3) qaytarishdan keyin xato so'rovlar =", errors());
 deployment "ingest-api" successfully rolled out
 1) sha-2222222: xato so'rovlar = 0
 NAME                          READY   STATUS    RESTARTS      AGE
-ingest-api-6458c8d687-6l2tw   1/1     Running   0             86s
-ingest-api-6458c8d687-cngxz   1/1     Running   0             112s
-ingest-api-6458c8d687-dck65   1/1     Running   0             99s
-ingest-api-6458c8d687-mss92   1/1     Running   0             79s
+ingest-api-6458c8d687-6l2tw   1/1     Running   0             85s
+ingest-api-6458c8d687-cngxz   1/1     Running   0             111s
+ingest-api-6458c8d687-dck65   1/1     Running   0             98s
+ingest-api-6458c8d687-mss92   1/1     Running   0             78s
 ingest-api-6d68b884bb-2strs   0/1     Error     3 (41s ago)   60s
 error: timed out waiting for the condition
 NAME         READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                                SELECTOR
-ingest-api   4/4     4            4           3m3s   api          ghcr.io/acme/ingest-api:sha-2222222   app=ingest-api
+ingest-api   4/4     4            4           3m2s   api          ghcr.io/acme/ingest-api:sha-2222222   app=ingest-api
 3) qaytarishdan keyin xato so'rovlar = 0
 ```
 

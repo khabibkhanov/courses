@@ -2047,7 +2047,17 @@ export const ops = (() => {
       const upper: View = new Map();
       const copyUps: { path: string; size: number }[] = [];
       const cur = () => merge([[...lower.values()]], [...upper.values()]);
+      // Fayl upper'ga yozilganda ota kataloglar ham upper'da paydo bo'ladi (lower'dagisi copy-up, yangisi yaratiladi);
+      // o'chirilgan (whiteout) katalog qayta yaratilsa, u opaque katalogga aylanadi (pastki qatlam yashiriladi).
+      const ensureParents = (path: string) => {
+        for (let d = dirname(path); d !== "/"; d = dirname(d)) {
+          const u = upper.get(d);
+          if (u?.type === "whiteout") upper.set(d, toEntry(d, { opaque: true }));
+          else if (!u) upper.set(d, lower.has(d) ? { ...lower.get(d)! } : toEntry(d, { dir: true }));
+        }
+      };
       const ensureUp = (path: string) => {
+        ensureParents(path);
         if (!upper.has(path) && lower.has(path) && lower.get(path)!.type === "file") { upper.set(path, { ...lower.get(path)! }); copyUps.push({ path, size: lower.get(path)!.size }); }
       };
       const api = {
@@ -2077,7 +2087,7 @@ export const ops = (() => {
         diff(): string[] {
           const marks = new Map<string, string>();
           for (const [p, e] of upper) {
-            marks.set(p, e.type === "whiteout" ? "D" : lower.has(p) ? "C" : "A");
+            marks.set(p, e.type === "whiteout" ? "D" : lower.has(p) && !(e.type === "opaque" && lower.get(p)!.type !== "dir") ? "C" : "A");
             for (let d = dirname(p); d !== "/"; d = dirname(d)) if (lower.has(d) && !marks.has(d)) marks.set(d, "C");
           }
           return [...marks].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([p, m]) => `${m} ${p}`);
@@ -2572,7 +2582,7 @@ export const ops = (() => {
             const pk = ops.slice(1).filter((p, i, a) => a[i - 1] !== "--virtual" && args[args.indexOf(p) - 1] !== "--virtual");
             if (ops[0] === "add") {
               if (sh.uid !== 0) throw new ShellExit(99, ["ERROR: Unable to lock database: Permission denied", "ERROR: Failed to open apk database: Permission denied"]);
-              if (!args.includes("--no-cache")) writeFile(sh, "/var/cache/apk/APKINDEX.tar.gz", { size: 2.4 * MB, content: "APKINDEX (model, taxminiy hajm)" });
+              if (!args.includes("--no-cache")) writeFile(sh, "/var/cache/apk/APKINDEX.tar.gz", { size: 2.4 * MB, content: "APKINDEX (model hajmi)" });
               const tot = installOs(sh, "apk", pk, false);
               sh.out.push(`fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz`, ...pk.map((p, i) => `(${i + 1}/${pk.length}) Installing ${p}`), `OK: ${Math.round((sh.info.size! + tot) / 1048576)} MiB in ${sh.info.packages.length + pk.length} packages`);
             } else if (ops[0] === "del") { for (const p of pk) { rmrf(sh.fs, `/usr/bin/${p}`); rmrf(sh.fs, `/usr/lib/.opslab/apk-${p}`); } }
@@ -3269,7 +3279,7 @@ export const ops = (() => {
         this.behavior = o.behavior ?? {};
         const prof = new Set(o.profiles ?? []);
         const enabled = Object.keys(this.services).filter((s) => !this.services[s].profiles?.length || this.services[s].profiles!.some((p) => prof.has(p)) || o.services?.includes(s));
-        for (const s of enabled) for (const [d, x] of Object.entries(this.services[s].depends_on ?? {})) if (!enabled.includes(d) && x.required !== false && this.services[d]) fail("compose", `service "${s}" depends on service "${d}" which is disabled by profiles (--profile ${this.services[d].profiles?.join(",")})`);
+        for (const s of enabled) for (const [d, x] of Object.entries(this.services[s].depends_on ?? {})) if (!enabled.includes(d) && x.required !== false && this.services[d]) fail("compose", `service "${s}" depends on undefined service "${d}": invalid compose project`); // real docker compose: profil bilan o'chirilgan servis "undefined" deb ko'rinadi
         this.active = this.order(enabled.filter((s) => !o.services || o.services.includes(s) || o.services.some((x) => this.order([x]).includes(s))));
         const nets = [...new Set(this.active.flatMap((s) => this.nets(s)))];
         nets.forEach((n, i) => { this.netIdx.set(n, 18 + i); this.nextIp.set(n, 2); this.log(`Network ${this.name}_${n}  Creating`); this.log(`Network ${this.name}_${n}  Created`); });
@@ -4300,7 +4310,7 @@ export const ops = (() => {
         if (env) {
           inst.envName = toStr(isObj(env) ? env.name : env);
           const raw = this.o.environments?.[inst.envName];
-          const prot = (raw && "protection" in raw ? raw.protection : raw) as Protection | undefined;
+          const prot = (raw && "protection" in raw ? { ...raw, ...(raw as { protection: Protection }).protection } : raw) as Protection | undefined; // ichki va tashqi maydonlar birlashtiriladi
           const branch = toStr(this.github.ref_name);
           if (prot?.branches && !filterMatch(prot.branches, branch)) return this.endInst(inst, t, "failure", `Branch "${branch}" is not allowed to deploy to ${inst.envName} due to environment protection rules.`);
           const wait = Math.max((prot?.waitTimer ?? 0) * 60, prot?.reviewers?.length ? prot.approveAfter ?? 60 : 0);
@@ -5712,6 +5722,11 @@ export const ops = (() => {
                 if (rq !== undefined && lm !== undefined && (r === "cpu" ? cpuMilli(rq) > cpuMilli(lm) : memBytes(rq) > memBytes(lm)))
                   e.push(`${path}.${f}[${i}].resources.requests: Invalid value: "${rq}": must be less than or equal to ${r} limit of ${lm}`);
               }
+              const grace = ps.terminationGracePeriodSeconds ?? 30; // validateSleepAction (gracePeriod default'dan keyin)
+              for (const h of ["preStop", "postStart"]) {
+                const sl = c.lifecycle?.[h]?.sleep;
+                if (sl && (sl.seconds < 0 || sl.seconds > grace)) e.push(`${path}.${f}[${i}].lifecycle.${h}.sleep: Invalid value: ${sl.seconds}: must be non-negative and less than terminationGracePeriodSeconds (${grace})`);
+              }
             }),
           );
           if (ps.restartPolicy && !["Always", "OnFailure", "Never"].includes(ps.restartPolicy))
@@ -6544,7 +6559,8 @@ export const ops = (() => {
       const s = pod.spec, W = c.sched.weights, out: Record<string, number[]> = {};
       const pz = nonZero(s), pr = podRequests(s);
       if (W.NodeResourcesFit) out.NodeResourcesFit = feas.map((ni) => {
-        const sc = (req: number, cap: number) => (cap === 0 || req > cap ? 0 : Math.floor(((c.sched.strategy === "MostAllocated" ? req : cap - req) * 100) / cap));
+        // least_allocated.go: req > cap -> 0; most_allocated.go: req > cap -> req = cap (100)
+        const sc = (req: number, cap: number) => (cap === 0 ? 0 : c.sched.strategy === "MostAllocated" ? Math.floor((Math.min(req, cap) * 100) / cap) : req > cap ? 0 : Math.floor(((cap - req) * 100) / cap));
         return Math.floor((sc(ni.nz.cpu + pz.cpu, ni.alloc.cpu) + sc(ni.nz.mem + pz.mem, ni.alloc.mem)) / 2);
       });
       if (W.NodeResourcesBalancedAllocation) out.NodeResourcesBalancedAllocation = feas.map((ni) => {
@@ -6586,7 +6602,8 @@ export const ops = (() => {
           const raw = feas.map((ni) => cons.reduce((a, tc) => {
             if (topo(ni.node, tc.topologyKey) === undefined) return a;
             const counts = spreadCounts(pod, tc, infos);
-            return a + ((counts.get(topo(ni.node, tc.topologyKey)!) ?? 0) + tc.maxSkew - 1) * Math.log(counts.size + 2);
+            // scoring.go scoreForCount: cnt * ln(size + 2) + (maxSkew - 1)
+            return a + (counts.get(topo(ni.node, tc.topologyKey)!) ?? 0) * Math.log(counts.size + 2) + (tc.maxSkew - 1);
           }, 0)).map((v) => Math.round(v));
           const max = Math.max(...raw), min = Math.min(...raw);
           out.PodTopologySpread = raw.map((v) => (max === 0 ? 100 : Math.floor((100 * (max + min - v)) / max)));
@@ -7449,17 +7466,25 @@ export const ops = (() => {
         const prev = JSON.stringify(rs.status);
         const sel = rs.spec.selector;
         for (const p of c.all("Pod", rs.metadata.namespace)) if (!ctrlRef(p) && isActive(p) && matches(sel, p.metadata.labels)) { p.metadata.ownerReferences = [...(p.metadata.ownerReferences ?? []), ownerRef(rs)]; c.put(p, "replicaset-controller"); }
-        const pods = c.podsOf(rs.metadata.uid).filter((p) => matches(sel, p.metadata.labels));
-        const active = pods.filter(isActive);
+        // ClaimPods: selector'ga endi mos kelmaydigan pod bo'shatiladi (ownerReference olib tashlanadi)
+        for (const p of c.podsOf(rs.metadata.uid)) if (!matches(sel, p.metadata.labels)) { p.metadata.ownerReferences = (p.metadata.ownerReferences ?? []).filter((r: Any) => r.uid !== rs.metadata.uid); if (!p.metadata.ownerReferences.length) delete p.metadata.ownerReferences; c.put(p, "replicaset-controller"); }
         const minReady = rs.spec.minReadySeconds ?? 0;
-        const st = rs.status;
-        st.replicas = active.length;
-        st.fullyLabeledReplicas = active.length;
-        st.readyReplicas = active.filter(podReady).length;
-        st.availableReplicas = active.filter((p) => podAvailable(c, p, minReady)).length;
-        st.terminatingReplicas = pods.filter((p) => p.metadata.deletionTimestamp && !isTerminal(p)).length;
-        st.observedGeneration = rs.metadata.generation;
-        for (const k2 of ["fullyLabeledReplicas", "readyReplicas", "availableReplicas", "terminatingReplicas"]) if (!st[k2]) delete st[k2];
+        // calculateStatus; pod o'chirish/yaratish hodisasi real controller'da darhol qayta sync qiladi, shuning uchun model
+        // statusni manageReplicas'dan keyin ham qayta hisoblaydi (aks holda deployment-controller 1 s eskirgan status ko'radi)
+        const calc = () => {
+          const pods = c.podsOf(rs.metadata.uid).filter((p) => matches(sel, p.metadata.labels));
+          const active = pods.filter(isActive);
+          const st = rs.status;
+          st.replicas = active.length;
+          st.fullyLabeledReplicas = active.length;
+          st.readyReplicas = active.filter(podReady).length;
+          st.availableReplicas = active.filter((p) => podAvailable(c, p, minReady)).length;
+          st.terminatingReplicas = pods.filter((p) => p.metadata.deletionTimestamp && !isTerminal(p)).length;
+          st.observedGeneration = rs.metadata.generation;
+          for (const k2 of ["fullyLabeledReplicas", "readyReplicas", "availableReplicas", "terminatingReplicas"]) if (!st[k2]) delete st[k2];
+          return active;
+        };
+        const active = calc();
         const diff = active.length - rs.spec.replicas;
         if (diff < 0) for (let i = 0; i < Math.min(-diff, 500); i++) {
           const p = c.createObj(podFromTemplate(rs, rs.spec.template, { generateName: `${rs.metadata.name}-` }), "replicaset-controller");
@@ -7471,6 +7496,7 @@ export const ops = (() => {
             c.event(rs, "Normal", "SuccessfulDelete", `Deleted pod: ${p.metadata.name}`, "replicaset-controller");
           }
         }
+        if (diff !== 0) calc();
         putIfChanged(c, rs, prev, "replicaset-controller");
       }
     }
@@ -7497,8 +7523,14 @@ export const ops = (() => {
     // ---------------------------------------------------------------- StatefulSet (pkg/controller/statefulset)
     function statefulSetController(c: Cluster) {
       for (const sts of c.all("StatefulSet")) {
-        if (sts.metadata.deletionTimestamp) continue;
         const s = sts.spec, ns = sts.metadata.namespace!, name = sts.metadata.name;
+        // persistentVolumeClaimRetentionPolicy (default Retain/Retain): Delete bo'lsa PVC ham o'chiriladi
+        const rp = s.persistentVolumeClaimRetentionPolicy ?? {};
+        const claimsOf = (pred: (i: number) => boolean) => (s.volumeClaimTemplates ?? []).flatMap((vt: Any) =>
+          c.all("PersistentVolumeClaim", ns).filter((pvc) => { const m = pvc.metadata.name.match(new RegExp(`^${vt.metadata.name}-${name}-(\\d+)$`)); return !!m && !pvc.metadata.deletionTimestamp && pred(+m[1]); }));
+        if (sts.metadata.deletionTimestamp) continue;
+        // whenDeleted: Delete -> PVC'ga StatefulSet ownerReference qo'yiladi, garbage collector o'chiradi
+        if (rp.whenDeleted === "Delete") for (const pvc of claimsOf(() => true)) if (!pvc.metadata.ownerReferences?.some((r: Any) => r.uid === sts.metadata.uid)) { pvc.metadata.ownerReferences = [...(pvc.metadata.ownerReferences ?? []), ownerRef(sts)]; c.put(pvc, "statefulset-controller"); }
         sts.status ??= { replicas: 0, availableReplicas: 0 };
         const prev = JSON.stringify(sts.status);
         const rev = `${name}-${tplHash(s.template).slice(0, 10)}`;
@@ -7543,6 +7575,7 @@ export const ops = (() => {
             blocked = true;
           }
         }
+        if (rp.whenScaled === "Delete") for (const pvc of claimsOf((i) => i >= s.replicas && !pods.has(i))) c.deleteObj(pvc, { user: "statefulset-controller" });
         // RollingUpdate: eng katta ordinal'dan, partition'gacha, bittadan
         if (!blocked && s.updateStrategy?.type !== "OnDelete") {
           const part = s.updateStrategy?.rollingUpdate?.partition ?? 0;
@@ -7952,7 +7985,11 @@ export const ops = (() => {
         return limited(maxRec, "", "", maxRec);
       }
       // behavior bilan (autoscaling/v2 defaults.go: scaleUp 0s, [4 Pods/15s, 100%/15s] Max; scaleDown 300s, [100%/15s])
-      const up = s.behavior.scaleUp, down = s.behavior.scaleDown;
+      // defaults.go: berilmagan tomon (yoki uning policies/selectPolicy) default bilan to'ldiriladi
+      const up = { stabilizationWindowSeconds: 0, selectPolicy: "Max", ...(s.behavior.scaleUp ?? {}) };
+      if (!up.policies) up.policies = [{ type: "Pods", value: 4, periodSeconds: 15 }, { type: "Percent", value: 100, periodSeconds: 15 }];
+      const down = { selectPolicy: "Max", ...(s.behavior.scaleDown ?? {}) };
+      if (!down.policies) down.policies = [{ type: "Percent", value: 100, periodSeconds: 15 }];
       const upWin = up.stabilizationWindowSeconds ?? 0, downWin = down.stabilizationWindowSeconds ?? c.config.hpaDownscaleStabilization;
       let upRec = desired, downRec = desired;
       for (const r of hs.recs) { if (r.t > now - upWin) upRec = Math.min(upRec, r.r); if (r.t > now - downWin) downRec = Math.max(downRec, r.r); }
@@ -8168,6 +8205,8 @@ export const ops = (() => {
 
     // ---------------------------------------------------------------- PV controller va provisioner (pkg/controller/volume/persistentvolume)
     function pvController(c: Cluster) {
+      // yangi statik PV: Pending -> Available (claimRef yo'q bo'lsa)
+      for (const pv of c.all("PersistentVolume")) if ((!pv.status?.phase || pv.status.phase === "Pending") && !pv.spec.claimRef) { pv.status = { phase: "Available", lastPhaseTransitionTime: c.ts() }; c.put(pv, "persistentvolume-controller"); }
       for (const pvc of c.all("PersistentVolumeClaim")) {
         const ns = pvc.metadata.namespace!, s = pvc.spec;
         if (pvc.metadata.deletionTimestamp) {
@@ -8186,7 +8225,10 @@ export const ops = (() => {
         // statik PV qidirish
         const stat = c.all("PersistentVolume").find((pv) => pv.status?.phase === "Available" && (pv.spec.storageClassName ?? "") === (s.storageClassName ?? "") && memBytes(pv.spec.capacity.storage) >= want && s.accessModes.every((m: string) => pv.spec.accessModes.includes(m)) && (!s.volumeName || s.volumeName === pv.metadata.name));
         if (stat) { bindPv(c, pvc, stat); continue; }
-        if (!sc) continue;
+        if (!sc) {
+          if (!c.marks.has(`fb/${pvc.metadata.uid}`)) { c.marks.set(`fb/${pvc.metadata.uid}`, 1); c.event(pvc, "Warning", "FailedBinding", s.storageClassName ? `storageclass.storage.k8s.io "${s.storageClassName}" not found` : "no persistent volumes available for this claim and no storage class is set", "persistentvolume-controller"); }
+          continue;
+        }
         const key = `prov/${pvc.metadata.uid}`;
         let node: Obj | undefined;
         if (sc.volumeBindingMode === "WaitForFirstConsumer") {
@@ -10252,7 +10294,7 @@ export const ops = (() => {
         fromYamlArray: (s) => { try { const v = yamlLoad(S(s)); return Array.isArray(v) ? v : []; } catch (e) { return [(e as Error).message]; } },
         fromJson: (s) => { try { return JSON.parse(S(s)); } catch (e) { return { Error: (e as Error).message }; } },
         semverCompare: (c, v) => semverCompare(S(c), S(v)), semver: (v) => { const p = semParse(S(v)); if (!p) execFail("Invalid Semantic Version"); return { Major: new GInt(p![0]), Minor: new GInt(p![1]), Patch: new GInt(p![2]), Prerelease: p![3] }; },
-        fail: (msg) => { throw new UserFail(S(msg)); },
+        fail: (msg) => { if (lintWarn) return ""; throw new UserFail(S(msg)); }, // LintMode: slog.Info, xato emas
         // helm (pkg/engine/funcs.go)
         include(this: Ctx, name, data) {
           try { return runTemplate(this.eng, S(name), data); }
@@ -10263,7 +10305,8 @@ export const ops = (() => {
           this.eng.set.defs.set(name, { body: tplParse(S(text), name, this.eng.set), file: this.file, src: S(text) });
           return runTemplate(this.eng, name, data).replace(/<no value>/g, "");
         },
-        required: (msg, v) => { if (v === null || v === undefined || v === "") throw new UserFail(S(msg)); return v; },
+        // engine.go: LintMode da required xato emas, slog.Warn ("missing required value") va "" qaytaradi
+        required: (msg, v) => { if (v === null || v === undefined || v === "") { if (lintWarn) { lintWarn.push(`level=WARN msg="missing required value${v === "" ? "s" : ""}" message=${goQuote(S(msg))}`); return ""; } throw new UserFail(S(msg)); } return v; },
         lookup: () => ({}),
       };
     }
@@ -10342,10 +10385,12 @@ export const ops = (() => {
       for (const [k, v] of Object.entries(over)) {
         if (v === null) delete base[k];
         else if (isObj(v) && isObj(base[k])) coalesce(base[k] as Obj, v);
-        else base[k] = clone(v);
+        else base[k] = v instanceof GInt ? v : cloneGo(v);
       }
       return base;
     }
+    /** clone, lekin --set int64 (GInt) qiymatlarini saqlaydi. */
+    const cloneGo = (v: unknown): unknown => (v instanceof GInt ? v : Array.isArray(v) ? v.map(cloneGo) : isObj(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, cloneGo(x)])) : v);
     const dropNulls = (v: unknown): unknown => {
       if (isObj(v)) for (const k of Object.keys(v)) { if (v[k] === null) delete v[k]; else dropNulls(v[k]); }
       return v;
@@ -10379,6 +10424,8 @@ export const ops = (() => {
       const pre = Object.keys(files).find((k) => k.endsWith("Chart.yaml"))?.replace(/Chart\.yaml$/, "") ?? "";
       return Object.fromEntries(Object.entries(files).filter(([k]) => k.startsWith(pre)).map(([k, v]) => [k.slice(pre.length), v]));
     };
+    /** helm lint paytida (engine LintMode) required ogohlantirishlari shu yerga yig'iladi. */
+    let lintWarn: string[] | null = null;
     function render(chartFiles: Record<string, string>, opts: HelmOpts = {}): Rendered {
       const files = chartKey(chartFiles);
       if (!files["Chart.yaml"]) fail("helm.template", "Chart.yaml topilmadi");
@@ -10475,8 +10522,9 @@ export const ops = (() => {
       let i = 0, j = 0;
       while (i < n || j < m) {
         if (i < n && j < m && a[i] === b[j]) { out.push([" ", a[i]]); i++; j++; }
-        else if (j < m && (i >= n || dp[i][j + 1] >= dp[i + 1][j])) out.push(["+", b[j++]]);
-        else out.push(["-", a[i++]]);
+        // helm-diff (difflib) kabi: o'chirilgan qatorlar qo'shilganlardan oldin
+        else if (i < n && (j >= m || dp[i + 1][j] >= dp[i][j + 1])) out.push(["-", a[i++]]);
+        else out.push(["+", b[j++]]);
       }
       return out;
     }
@@ -10511,7 +10559,7 @@ export const ops = (() => {
       revision: number; updated: string; status: string; chart: string; appVersion: string; description: string;
       manifest: string; values: Obj; hooks: HelmHook[]; manifests: HelmDoc[]; log: string[];
     };
-    type ReleaseOpts = HelmOpts & { atomic?: boolean; failWith?: string; failHook?: string; wait?: boolean };
+    type ReleaseOpts = HelmOpts & { /** Helm 4: --rollback-on-failure (Helm 3 dagi --atomic) */ rollbackOnFailure?: boolean; /** eski nom, rollbackOnFailure bilan bir xil */ atomic?: boolean; failWith?: string; failHook?: string; wait?: boolean };
     function makeRelease(init: { name?: string; namespace?: string } = {}) {
       const name = init.name ?? "my-release";
       const namespace = init.namespace ?? "default";
@@ -10540,7 +10588,7 @@ export const ops = (() => {
         const log: string[] = [];
         const rev: Revision = {
           revision: revs.length + 1, updated: ansic(clock), status: op === "install" ? "pending-install" : op === "upgrade" ? "pending-upgrade" : "pending-rollback",
-          chart: chartLabel, appVersion, description: "", manifest: formatManifests(r), values: clone(r.values),
+          chart: chartLabel, appVersion, description: "", manifest: formatManifests({ manifests: r.manifests, hooks: [] }) /* helm get manifest: hook'larsiz */, values: clone(r.values),
           hooks: r.hooks, manifests: r.manifests, log,
         };
         revs.push(rev);
@@ -10560,14 +10608,14 @@ export const ops = (() => {
           rev.description = op === "install" ? `Release "${name}" failed: ${err}` : `Upgrade "${name}" failed: ${err}`;
           log.push(`revision ${rev.revision}: failed (${err.split("\n")[0]})`);
           lastLog = log;
-          if (opts.atomic && prev) {
-            log.push(`--atomic: avtomatik rollback revision ${prev.revision} ga`);
+          if ((opts.rollbackOnFailure || opts.atomic) && prev) {
+            log.push(`--rollback-on-failure: avtomatik rollback revision ${prev.revision} ga`);
             const rb = deploy("rollback", prev, {}, `Rollback to ${prev.revision}`, prev.chart, prev.appVersion);
             log.push(...rb.log);
             lastLog = log;
             return rb;
           }
-          if (opts.atomic && op === "install") { revs.pop(); log.push("--atomic: o'rnatish bekor qilindi, release o'chirildi"); }
+          if ((opts.rollbackOnFailure || opts.atomic) && op === "install") { revs.pop(); log.push("--rollback-on-failure: o'rnatish bekor qilindi, release o'chirildi"); }
           return rev;
         }
         if (prev) prev.status = "superseded";
@@ -10586,7 +10634,7 @@ export const ops = (() => {
           const r = render(chartFiles, { ...opts, releaseName: name, namespace, revision: 1 });
           return deploy("install", r, opts, "Install complete", `${S(r.chart.name)}-${S(r.chart.version)}`, S(r.chart.appVersion));
         },
-        /** helm upgrade: yangi revision; xato bo'lsa failed, `atomic: true` bo'lsa oxirgi deployed'ga qaytadi. */
+        /** helm upgrade: yangi revision; xato bo'lsa failed, `rollbackOnFailure: true` (Helm 4 --rollback-on-failure, eski nomi atomic) bo'lsa oxirgi deployed'ga qaytadi. */
         upgrade(chartFiles: Record<string, string>, opts: ReleaseOpts & { reuseValues?: boolean } = {}): Revision {
           const prev = current();
           if (!prev) fail("helm.upgrade", `UPGRADE FAILED: "${name}" has no deployed releases`);
@@ -10659,9 +10707,10 @@ export const ops = (() => {
       /** Go yaml.v2 uslubida YAML (toYaml bilan bir xil). */
       toYaml: (v: unknown) => toYaml(v),
       /** helm lint: { ok, messages: [{severity, path, message}], text }. */
-      lint(chartFiles: Record<string, string>, opts: HelmOpts & { path?: string } = {}) {
+      lint(chartFiles: Record<string, string>, opts: HelmOpts & { path?: string; strict?: boolean } = {}) {
         const files = chartKey(chartFiles);
         const msgs: { severity: "INFO" | "WARNING" | "ERROR"; path: string; message: string }[] = [];
+        const logs: string[] = [];
         const add = (severity: "INFO" | "WARNING" | "ERROR", path: string, message: string) => msgs.push({ severity, path, message });
         let meta: Obj = {};
         if (!files["Chart.yaml"]) add("ERROR", "Chart.yaml", "file does not exist");
@@ -10669,30 +10718,33 @@ export const ops = (() => {
           try { meta = (yamlLoad(files["Chart.yaml"]) ?? {}) as Obj; } catch (e) { add("ERROR", "Chart.yaml", `unable to parse YAML: ${(e as Error).message}`); }
           if (!meta.name) add("ERROR", "Chart.yaml", "name is required");
           if (!meta.apiVersion) add("ERROR", "Chart.yaml", 'apiVersion is required. The value must be either "v1" or "v2"');
+          for (const k of ["version", "appVersion"]) if (meta[k] !== undefined && typeof meta[k] !== "string") add("ERROR", "Chart.yaml", `${k} should be of type string but it's of type ${typeof meta[k] === "number" ? "float64" : typeof meta[k] === "boolean" ? "bool" : "map[string]interface {}"}`);
           if (!meta.version) add("ERROR", "Chart.yaml", "version is required");
           if (!meta.icon) add("INFO", "Chart.yaml", "icon is recommended");
           if (meta.apiVersion === "v1" && meta.type) add("ERROR", "Chart.yaml", "chart type is not valid in apiVersion 'v1'. It is valid in apiVersion 'v2'");
-          if (meta.apiVersion === "v1") add("WARNING", "Chart.yaml", "apiVersion v1 eskirgan, v2 ishlating (dependencies Chart.yaml ichida)");
           if (meta.version !== undefined && !semParse(S(meta.version))) add("WARNING", "Chart.yaml", `version '${S(meta.version)}' is not a valid SemVerV2`);
         }
         if (files["values.yaml"] !== undefined) { try { yamlLoad(files["values.yaml"]); } catch (e) { add("ERROR", "values.yaml", `unable to parse YAML: ${(e as Error).message}`); } }
         if (!Object.keys(files).some((k) => k.startsWith("templates/"))) add("WARNING", "templates/", "directory does not exist");
         else if (!msgs.some((m) => m.severity === "ERROR")) {
           try {
-            const r = render(chartFiles, { releaseName: "test-release", namespace: "test-namespace", ...opts });
+            lintWarn = logs;
+            let r: Rendered;
+            try { r = render(chartFiles, { releaseName: "test-release", namespace: "test-namespace", ...opts }); } finally { lintWarn = null; }
             for (const m of [...r.manifests, ...r.hooks]) {
               const o = yamlLoad(m.content) as Obj | null;
               const rel = m.path.replace(/^[^/]+\//, "");
               if (!o) continue;
               if (!o.apiVersion) add("ERROR", rel, `object has no apiVersion field`);
               if (!o.kind) add("ERROR", rel, `object has no kind field`);
-              if (m.name && !/^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$/.test(m.name)) add("ERROR", rel, `object name does not conform to Kubernetes naming requirements: "${m.name}"`);
+              // template.go: validateMetadataName -> WarningSev
+              if (m.name && !/^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$/.test(m.name)) add("WARNING", rel, `object name does not conform to Kubernetes naming requirements: "${m.name}": metadata.name: Invalid value: "${m.name}": a lowercase RFC 1123 subdomain must consist of lower case alphanumeric characters, '-' or '.', and must start and end with an alphanumeric character (e.g. 'example.com', regex used for validation is '[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*')`);
               if (m.name.length > 253) add("ERROR", rel, `object name is too long`);
             }
           } catch (e) { add("ERROR", "templates/", (e as Error).message.replace(/^ops\.helm\.template: /, "")); }
         }
-        const ok = !msgs.some((m) => m.severity === "ERROR");
-        const text = `==> Linting ${opts.path ?? "./" + (S(meta.name) || "chart")}\n` + msgs.map((m) => `[${m.severity}] ${m.path}: ${m.message}`).join("\n") +
+        const ok = !msgs.some((m) => m.severity === "ERROR" || (opts.strict && m.severity === "WARNING"));
+        const text = logs.map((l) => l + "\n").join("") + `==> Linting ${opts.path ?? "./" + (S(meta.name) || "chart")}\n` + msgs.map((m) => `[${m.severity}] ${m.path}: ${m.message}`).join("\n") +
           `\n\n${ok ? "" : "Error: "}1 chart(s) linted, ${ok ? 0 : 1} chart(s) failed`;
         return { ok, messages: msgs, text };
       },
@@ -11643,6 +11695,21 @@ export const ops = (() => {
         const s = PROVIDERS[type];
         const full: Obj = { ...clone(attrs), ...s.gen(attrs, this.gen(), this.region) };
         for (const [k, spec] of Object.entries(s.attrs)) if (full[k] === undefined || (full[k] === null && spec.def !== null)) full[k] = clone(spec.def);
+        // EC2 CreateSubnet tekshiruvi: CIDR VPC ichida va boshqa subnet bilan kesishmasligi kerak
+        if (type === "aws_subnet") {
+          const vpc = this.objs.get(S(attrs.vpc_id));
+          const rng = (c: string) => { const [ip, l] = c.split("/"); const size = 2 ** (32 - +l); const base = Math.floor(ip4(ip) / size) * size; return [base, base + size]; };
+          const [a0, a1] = rng(S(attrs.cidr_block));
+          const req = () => this.gen().uuid();
+          if (vpc && vpc.type === "aws_vpc") {
+            const [v0, v1] = rng(S(vpc.attrs.cidr_block));
+            if (a0 < v0 || a1 > v1) { this.log.push(`CREATE ${type} -> XATO`); return { error: `creating EC2 Subnet: operation error EC2: CreateSubnet, https response error StatusCode: 400, RequestID: ${req()}, api error InvalidSubnet.Range: The CIDR '${S(attrs.cidr_block)}' is invalid.` }; }
+            for (const o of this.objs.values()) if (o.type === "aws_subnet" && o.attrs.vpc_id === attrs.vpc_id) {
+              const [b0, b1] = rng(S(o.attrs.cidr_block));
+              if (a0 < b1 && b0 < a1) { this.log.push(`CREATE ${type} -> XATO`); return { error: `creating EC2 Subnet: operation error EC2: CreateSubnet, https response error StatusCode: 400, RequestID: ${req()}, api error InvalidSubnet.Conflict: The CIDR '${S(attrs.cidr_block)}' conflicts with another subnet` }; }
+            }
+          }
+        }
         const f = this.takeFail(type, "create");
         if (f) {
           this.log.push(`CREATE ${type} ${S(full.id)} -> XATO`);
@@ -11878,6 +11945,8 @@ export const ops = (() => {
         for (const mc of cfg.modules) {
           const files = this.ws.modules[mc.source] ?? this.ws.modules[mc.source.replace(/^\.\//, "")];
           if (!files) throw tfDiag("Module not installed", `This module's local cache directory  could not be read. Run "terraform init" to install all modules required by this configuration. (Model: workspace({ modules: { "${mc.source}": "...hcl..." } }) bering.)`, { file: mc.block.file, line: mc.block.line, src: cfg.src });
+          for (const meta of ["count", "for_each"]) if (mc.block.attrs[meta])
+            throw tfDiag("Unsupported in this model", `module "${mc.name}" da ${meta}: bu o'quv modelida modul bitta instansiya (module.${mc.name}). Real Terraform module.${mc.name}["key"] / module.${mc.name}[0] manzillarini yaratadi; uni real terraform bilan ko'rsating.`, { file: mc.block.file, line: mc.block.attrs[meta].line, src: cfg.src, ctx: `module "${mc.name}"` });
           const allowed = new Set(["source", "version", "count", "for_each", "depends_on", "providers"]);
           const child = this.inst(loadModule(files, mc.source), `${prefix}module.${mc.name}.`, mi, mc);
           for (const k of Object.keys(mc.block.attrs)) if (!allowed.has(k) && !child.cfg.vars.has(k))
@@ -13188,6 +13257,19 @@ export const ops = (() => {
 
     // ---------------------------------------------------------------- fmt va console
     /** `terraform fmt` (soddalashtirilgan): 2 bo'shliqli chekinish, " = " va ketma-ket atributlarning "=" ni tekislash. */
+    /** Bir qatordagi obyekt/ro'yxat: `{Name="x",b=1}` -> `{ Name = "x", b = 1 }` (satrlar ichiga tegmaydi). */
+    function inlineObj(rest: string): string {
+      if (!/[{[]/.test(rest.replace(/"(?:[^"\\]|\\.)*"/g, '""'))) return rest;
+      const parts = rest.split(/("(?:[^"\\]|\\.)*")/);
+      let out = parts.map((x, i) => (i % 2 ? x : x
+        .replace(/([A-Za-z_][\w-]*)\s*=(?![=>])\s*/g, "$1 = ")
+        .replace(/\s*,\s*/g, ", ")
+        .replace(/\{\s*(?=\S)(?!\})/g, "{ ")
+        .replace(/(\S)\s*\}/g, (mm, c) => (c === "{" ? "{}" : `${c} }`))
+        .replace(/^\s*\}/, (mm) => (i > 0 ? " }" : mm)))).join("");
+      out = out.replace(/,\s*$/, ",");
+      return out;
+    }
     function tfFmt(src: string): string {
       let depth = 0;
       const rows: { ind: number; key: string | null; rest: string }[] = [];
@@ -13199,7 +13281,7 @@ export const ops = (() => {
         const lead = (bare.match(/^[}\])]+/) ?? [""])[0].length;
         const ind = Math.max(0, depth - lead);
         const m = l.match(/^([A-Za-z_][\w-]*)\s*=(?!=)\s*(.*)$/);
-        rows.push({ ind, key: m ? m[1] : null, rest: m ? m[2] : l });
+        rows.push({ ind, key: m ? m[1] : null, rest: inlineObj(m ? m[2] : l) });
         depth = Math.max(0, depth + opens - closes);
       }
       const out: string[] = [];
@@ -14463,6 +14545,12 @@ export const ops = (() => {
       return Object.keys(l).filter((n) => n !== NAME && !names.includes(n)).sort().map((n) => `${n}\x00${l[n]}`).join("\x01");
     }
 
+    /** Moslash guruhi yorlig'lari (promql/engine.go: on() bo'lsa faqat shu nomlar, aks holda ignoring dan tashqari hammasi). */
+    function matchGroup(l: Labels, on: boolean, names: string[]): Labels {
+      const keys = on ? names.filter((k) => l[k] !== undefined) : Object.keys(l).filter((k) => k !== NAME && !names.includes(k));
+      return Object.fromEntries(keys.sort().map((k) => [k, l[k]]));
+    }
+
     class Evaluator {
       private lookback: number;
       constructor(private db: TSDB, private start: number, private end: number, private opts: QOpts) {
@@ -14572,7 +14660,7 @@ export const ops = (() => {
         for (const s of one) {
           const k = sigOf(s.metric, n.on, n.labels);
           if (oneMap.has(k))
-            this.err(`found duplicate series for the match group ${fmtMetric(dropName(s.metric))} on the ${n.card === "1:n" ? "left" : "right"} hand-side of the operation: [${fmtMetric(oneMap.get(k)!.metric)}, ${fmtMetric(s.metric)}];many-to-many matching not allowed: matching labels must be unique on one side`);
+            this.err(`found duplicate series for the match group ${fmtMetric(matchGroup(s.metric, n.on, n.labels))} on the ${n.card === "1:n" ? "left" : "right"} hand-side of the operation: [${fmtMetric(oneMap.get(k)!.metric)}, ${fmtMetric(s.metric)}];many-to-many matching not allowed: matching labels must be unique on one side`);
           oneMap.set(k, s);
         }
         const out: Sample[] = [], seenSig = new Set<string>(), seenOut = new Set<string>();
@@ -15026,7 +15114,7 @@ export const ops = (() => {
       });
     }
     type AState = "pending" | "firing" | "resolved" | "inactive";
-    interface AlertEvent { at: number; alertname: string; labels: Labels; state: AState; value: number; annotations: Labels; activeAt: number }
+    interface AlertEvent { at: number; alertname: string; labels: Labels; state: AState; value: number; annotations: Labels; activeAt: number; firedAt?: number }
     interface ActiveAlert { labels: Labels; annotations: Labels; value: number; state: "pending" | "firing" | "inactive"; activeAt: number; firedAt?: number; resolvedAt?: number; keepSince?: number; isNew?: boolean }
     /** AM'ga yuboriladigan alert (prometheus notifier modeli). */
     interface AmAlert { at: number; labels: Labels; annotations?: Labels; startsAt?: number; endsAt?: number; state?: "firing" | "resolved" }
@@ -15083,14 +15171,14 @@ export const ops = (() => {
                   }
                   if (a.state === "pending" || (a.resolvedAt !== undefined && t - a.resolvedAt > 900)) act.delete(k); // resolvedRetention = 15m
                   if (a.state !== "inactive" && !keep) {
-                    events.push({ at: t, alertname: r.alert!, labels: a.labels, state: a.state === "firing" ? "resolved" : "inactive", value: a.value, annotations: a.annotations, activeAt: a.activeAt });
+                    events.push({ at: t, alertname: r.alert!, labels: a.labels, state: a.state === "firing" ? "resolved" : "inactive", value: a.value, annotations: a.annotations, activeAt: a.activeAt, firedAt: a.firedAt });
                     a.state = "inactive"; a.resolvedAt = t;
                   }
                   if (!keep) continue;
                 } else a.keepSince = undefined;
                 if (a.state === "pending" && t - a.activeAt >= (r.for ?? 0) - 1e-9) {
                   a.state = "firing"; a.firedAt = t;
-                  events.push({ at: t, alertname: r.alert!, labels: a.labels, state: "firing", value: a.value, annotations: a.annotations, activeAt: a.activeAt });
+                  events.push({ at: t, alertname: r.alert!, labels: a.labels, state: "firing", value: a.value, annotations: a.annotations, activeAt: a.activeAt, firedAt: t });
                 } else if (a.isNew) events.push({ at: t, alertname: r.alert!, labels: a.labels, state: "pending", value: a.value, annotations: a.annotations, activeAt: a.activeAt });
                 a.isNew = false;
                 const al = { ...a.labels, alertstate: a.state, [NAME]: "ALERTS" };
@@ -15117,11 +15205,11 @@ export const ops = (() => {
           return [...st.values()].filter((e) => e.state === "firing").map((e) => ({ labels: e.labels, annotations: e.annotations }))
             .sort((a, b) => cmpLabels(a.labels, b.labels));
         },
-        /** Alertmanager'ga yuboriladigan alertlar: firing bo'lganda (startsAt = activeAt) va resolved bo'lganda (endsAt). */
+        /** Alertmanager'ga yuboriladigan alertlar: firing bo'lganda va resolved bo'lganda (endsAt). startsAt = firing boshlangan vaqt (rules/manager.go SendAlerts: StartsAt = FiredAt). */
         toAlertmanager(): AmAlert[] {
           return timeline.filter((e) => e.state === "firing" || e.state === "resolved").map((e) => e.state === "firing"
-            ? { at: e.at, labels: e.labels, annotations: e.annotations, startsAt: e.activeAt, state: "firing" as const }
-            : { at: e.at, labels: e.labels, annotations: e.annotations, startsAt: e.activeAt, endsAt: e.at, state: "resolved" as const });
+            ? { at: e.at, labels: e.labels, annotations: e.annotations, startsAt: e.firedAt ?? e.at, state: "firing" as const }
+            : { at: e.at, labels: e.labels, annotations: e.annotations, startsAt: e.firedAt ?? e.activeAt, endsAt: e.at, state: "resolved" as const });
         },
         /** Vaqt chizig'ini jadval qilib chop etadi. */
         printTimeline(): string {
@@ -15318,7 +15406,7 @@ export const ops = (() => {
       }
       return all.length ? all : [r];
     }
-    const asConfig = (c: AmConfig | string | Record<string, unknown>) => ("route" in (c as object) && (c as AmConfig).receivers instanceof Map ? (c as AmConfig) : load(c as string));
+    const asConfig = (c: AmConfig | string | Record<string, unknown>) => (typeof c === "object" && "route" in c && (c as AmConfig).receivers instanceof Map ? (c as AmConfig) : load(c as string));
     /**
      * Label'lar qaysi route'ga tushadi (`amtool config routes test` kabi): { receivers, routes: [{ receiver, groupBy, groupWait,
      * groupInterval, repeatInterval, path }] }. String(natija) - receiver nomlari vergul bilan.
@@ -15770,8 +15858,9 @@ export const ops = (() => {
         L.push(`      - alert: ${camel}ErrorBudgetBurn${sev === "page" ? "" : sev[0].toUpperCase() + sev.slice(1)}`, "        expr: |");
         list.forEach((a, i) => {
           const m = (w: string | number) => `slo:sli_error:ratio_rate${wname(w)}{slo_service="${svc}"} > (${a.burn} * ${eb})`;
-          L.push(`          (`, `            ${m(a.long)}`, "            and", `            ${m(a.short)}`, "          )");
-          if (i < list.length - 1) L.push("          or");
+          // Sloth kabi: recording qoidalarda slo_window label'i har xil, shuning uchun and/or ignoring(slo_window)
+          L.push(`          (`, `            ${m(a.long)}`, "            and ignoring(slo_window)", `            ${m(a.short)}`, "          )");
+          if (i < list.length - 1) L.push("          or ignoring(slo_window)");
         });
         L.push("        labels:", `          severity: ${sev}`, `          slo_service: ${svc}`, "        annotations:",
           `          summary: "${svc}: error budget tez yonmoqda (SLO ${clean(o.objective * 100)}%)"`,
@@ -15799,7 +15888,7 @@ export const ops = (() => {
             warning: `le=${le} eng katta chekli bucket'dan (${lo[0]}) katta: faqat pastki baho. Shu qiymatda bucket qo'shing.` };
           const est = lo[1] + ((b[1] - lo[1]) * (le - lo[0])) / (b[0] - lo[0]);
           return { fraction: total ? est / total : 1, exact: false, good: r3(est), total,
-            warning: `le=${le} bucket chegarasi emas: ${lo[0]}..${b[0]} oralig'ida chiziqli interpolatsiya (taxmin). ` +
+            warning: `le=${le} bucket chegarasi emas: ${lo[0]}..${b[0]} oralig'ida chiziqli interpolatsiya (aniq emas). ` +
               `SLO chegarasini bucket chegarasiga moslang (masalan le="${le}" bucket qo'shing).` };
         }
         lo = b;
@@ -15918,11 +16007,19 @@ export const ops = (() => {
        * ProbabilitySampler(ratio): T = round((1 - ratio) * 2^56) (14 hex), R = traceId'ning oxirgi 14 hex belgisi, R >= T -> sample.
        * Bir xil traceId har serviceda bir xil qaror beradi (izchil sampling). Ota-ona flag'iga qaramaydi: parentBased bilan o'rang.
        */
-      ratio(r: number): Sampler {
+      ratio(r: number, opts: { precision?: number } = {}): Sampler {
         if (!(r >= 0 && r <= 1)) fail("trace.samplers.ratio", "ratio 0..1 bo'lishi kerak");
-        let x = 1 - r, T = "";
-        for (let i = 0; i < 14; i++) { x *= 16; const d = Math.min(15, Math.floor(x)); T += d.toString(16); x -= d; }
-        const th = r >= 1 ? "0" : T.replace(/0+$/, "") || "0";
+        // Spec: tracestate-probability-sampling.md probability_to_threshold_with_precision (SDK default precision 4).
+        let th = "0";
+        if (r > 0 && r < 1) {
+          const exp = Math.floor(Math.log2(r)) + 1; // math.frexp exponent
+          const prec = Math.max(1, Math.min(12, (opts.precision ?? 4) + Math.floor(exp / -4)));
+          const rej = 2 - r + Math.pow(2, -4 * prec - 1);
+          let digits = "fffffffffffff";
+          if (rej < 2) { let x = rej - 1; digits = ""; for (let i = 0; i < 13; i++) { x *= 16; const d = Math.floor(x); digits += d.toString(16); x -= d; } }
+          th = digits.slice(0, prec).replace(/0+$/, "") || "0";
+        }
+        const T = th.padEnd(14, "0");
         return {
           description: `ProbabilitySampler{${r.toFixed(6)}}`,
           shouldSample: ({ traceId }) => {
@@ -16617,7 +16714,7 @@ export const ops = (() => {
           ]);
           console.log(`aktiv stream'lar (label kombinatsiyalari): ${streams}`);
           for (const w of res.warnings) console.log(`ogohlantirish: ${w}`);
-          console.log("Eslatma: koeffitsientlar taxminiy model; Loki'da qidiruv brute-force (chunk'larni o'qiydi), full-text'da tez lekin qimmat.");
+          console.log("Eslatma: koeffitsientlar model parametrlari (compression, fullTextOverhead); Loki'da qidiruv brute-force (chunk'larni o'qiydi), full-text'da tez lekin qimmat.");
           return res;
         },
       };
@@ -16671,7 +16768,7 @@ export const ops = (() => {
       let seq = 0;
       const push = (e: Omit<Ev, "seq">) => heap.push({ ...e, seq: seq++ } as Ev);
       const N = Math.ceil(D);
-      const per = Array.from({ length: N }, () => ({ offered: 0, sent: 0, ok: 0, failed: 0, queue: 0, busy: 0, cap: 0, inflight: 0, lat: [] as number[] }));
+      const per = Array.from({ length: N }, () => ({ offered: 0, sent: 0, ok: 0, failed: 0, finOk: 0, finFailed: 0, queue: 0, busy: 0, cap: 0, inflight: 0, lat: [] as number[] }));
       const durations: number[] = [], okDur: number[] = [], iterDur: number[] = [];
       const status = { ok: 0, timeout: 0, rejected: 0, reset: 0, error: 0 };
       let wasted = 0, sentTotal = 0, iterations = 0, inflight = 0, maxInflight = 0, minInflight = Infinity, busy = 0, cap = workersAt(0), lastT = 0;
@@ -16691,6 +16788,8 @@ export const ops = (() => {
           push({ t: t + delay, type: 3, vu: r.vu, attempt: r.attempt + 1, iterStart: r.iterStart });
           return;
         }
+        // yakuniy natija (retry'lardan keyin): foydalanuvchi ko'radigan muvaffaqiyat/xato
+        if (t < D) { const p = per[sec(t)]; if (ok) p.finOk++; else p.finFailed++; }
         iterations++; iterDur.push((t - r.iterStart) * 1000);
         if (r.vu >= 0 && t < D && cfg.arrival.type === "closed") push({ t: t + (cfg.arrival.thinkTime ?? 0), type: 3, vu: r.vu, attempt: 0, iterStart: -1 });
       };
@@ -16757,7 +16856,7 @@ export const ops = (() => {
       }
       const secs = per.map((p, t) => {
         const l = sortNum(p.lat);
-        return { t, offered: p.offered, sent: p.sent, ok: p.ok, failed: p.failed, queue: p.queue, inflight: p.inflight, workers: p.cap,
+        return { t, offered: p.offered, sent: p.sent, ok: p.ok, failed: p.failed, finalOk: p.finOk, finalFailed: p.finFailed, queue: p.queue, inflight: p.inflight, workers: p.cap,
           utilization: p.cap ? r3(p.busy / p.cap) : 0, p50: r3(pctl(l, 50)), p99: r3(pctl(l, 99)), max: r3(l.length ? l[l.length - 1] : 0) };
       });
       return { D, secs, durations: sortNum(durations), okDur: sortNum(okDur), iterDur: sortNum(iterDur), status, wasted, sentTotal, iterations,
@@ -16921,7 +17020,7 @@ export const ops = (() => {
      * "zone-outage" | "latency" | "cpu" | "errors", at, duration, count?, ms?, factor?, rate? }, steadyState(m) har `window`
      * (default 10s) oynada tekshiriladi; m = { t, rps, errorRate, p50, p99 } (ms). Natija: holds, oynalar, fazalar; print().
      */
-    function experiment(o: { steadyState: (m: { t: number; rps: number; errorRate: number; p50: number; p99: number }) => boolean;
+    function experiment(o: { steadyState: (m: { t: number; rps: number; errorRate: number; userErrorRate: number; p50: number; p99: number }) => boolean;
       inject: { type: "kill-pod" | "zone-outage" | "latency" | "cpu" | "errors"; at: number; duration?: number; count?: number; ms?: number; factor?: number; rate?: number };
       system: { replicas: number; zones?: number; perReplicaRps: number; rps: number | ((t: number) => number); retries?: number; timeout?: number; serviceTime?: number; queueLimit?: number };
       duration?: number; window?: number; seed?: number; name?: string }) {
@@ -16942,7 +17041,9 @@ export const ops = (() => {
         const ss = raw.secs.slice(a, b);
         const lat = sortNum(ss.flatMap((s) => [s.p50, s.p99]));
         const okN = ss.reduce((s, x) => s + x.ok, 0), failN = ss.reduce((s, x) => s + x.failed, 0);
-        return { t: a, rps: r2(okN / Math.max(1, b - a)), errorRate: r3(failN / Math.max(1, okN + failN)), p50: r3(pctl(sortNum(ss.map((s) => s.p50)), 50)), p99: r3(lat.length ? Math.max(...ss.map((s) => s.p99)) : 0) };
+        const fOk = ss.reduce((s, x) => s + x.finalOk, 0), fFail = ss.reduce((s, x) => s + x.finalFailed, 0);
+        // errorRate - har urinish (server ko'radigan), userErrorRate - retry'lardan keyingi yakuniy (foydalanuvchi ko'radigan)
+        return { t: a, rps: r2(okN / Math.max(1, b - a)), errorRate: r3(failN / Math.max(1, okN + failN)), userErrorRate: r3(fFail / Math.max(1, fOk + fFail)), p50: r3(pctl(sortNum(ss.map((s) => s.p50)), 50)), p99: r3(lat.length ? Math.max(...ss.map((s) => s.p99)) : 0) };
       };
       const wins: (ReturnType<typeof agg> & { ok: boolean; chaos: boolean })[] = [];
       for (let a = 0; a < D; a += win) { const m = agg(a, Math.min(D, a + win)); wins.push({ ...m, ok: o.steadyState(m), chaos: a < to && a + win > from }); }
@@ -16953,7 +17054,7 @@ export const ops = (() => {
         print() {
           console.log(`Chaos eksperiment: ${res.name} (${sys.replicas} replika x ${r2(wpr / st)} rps, ${zones} zona, yuk ${typeof sys.rps === "number" ? sys.rps : "f(t)"} rps)`);
           console.log(`Gipoteza: ${holds ? "STEADY STATE SAQLANDI" : "STEADY STATE BUZILDI"}`);
-          table(phases.map((p) => ({ faza: p.phase, rps: p.rps, "xato %": r2(p.errorRate * 100), "p50 ms": p.p50, "p99 ms": p.p99 })));
+          table(phases.map((p) => ({ faza: p.phase, rps: p.rps, "xato %": r2(p.errorRate * 100), "foydalanuvchi xato %": r2(p.userErrorRate * 100), "p50 ms": p.p50, "p99 ms": p.p99 })));
           table(wins.map((w) => ({ t: `${w.t}s`, chaos: w.chaos ? "*" : "", rps: w.rps, "xato %": r2(w.errorRate * 100), "p99 ms": w.p99, steady: w.ok ? "ok" : "BUZILDI" })));
           return res;
         },

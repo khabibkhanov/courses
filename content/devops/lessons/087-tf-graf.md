@@ -548,7 +548,7 @@ const hcl = (cidr: string) => `resource "aws_vpc" "main" {
 
 resource "aws_subnet" "a" {
   vpc_id     = aws_vpc.main.id
-  cidr_block = "10.0.1.0/24"
+  cidr_block = cidrsubnet(aws_vpc.main.cidr_block, 8, 1)
 }
 
 resource "aws_instance" "ingest" {
@@ -569,6 +569,7 @@ console.log(ws.apply(p, { duration: () => 2 }).timeline());
 ```text
 {"add":3,"change":0,"destroy":3,"import":0}
 ~ subnet_id                   = "subnet-fb64afebede10d4e8" -> (known after apply) # forces replacement
+~ cidr_block              = "10.0.1.0/24" -> "10.1.1.0/24" # forces replacement
 ~ vpc_id                  = "vpc-a08ff49b6f7726327" -> (known after apply) # forces replacement
 ~ cidr_block                = "10.0.0.0/16" -> "10.1.0.0/16" # forces replacement
 aws_instance.ingest delete |████████                                          | 0s-2s
@@ -580,7 +581,7 @@ aws_instance.ingest create |                                          ███�
                             jami: 12s, parallelism=10
 ```
 
-VPC'ning `cidr_block` i o'zgardi, subnet'ning `vpc_id` i yangi VPC'ning `(known after apply)` id'siga aylandi va u ham `ForceNew`, shuning uchun subnet almashtiriladi; subnet'ning id'si instance'ning `subnet_id` ida `ForceNew`, shuning uchun instance ham almashtiriladi. Natija: "3 to add, 3 to destroy". Gantt tartibni ko'rsatadi: o'chirish teskari (instance, subnet, VPC), yaratish to'g'ri (VPC, subnet, instance). Kodda bitta qator o'zgardi, plan'da esa uchta almashtirish: shuning uchun plan'ning `must be replaced` qatorlarini sanash kerak. Oxirgi blok `create_before_destroy` ni modelda ko'rsatadi:
+VPC'ning `cidr_block` i o'zgardi, subnet'ning `vpc_id` i yangi VPC'ning `(known after apply)` id'siga aylandi va u ham `ForceNew`, shuning uchun subnet almashtiriladi; subnet'ning id'si instance'ning `subnet_id` ida `ForceNew`, shuning uchun instance ham almashtiriladi. Subnet'ning `cidr_block` i `cidrsubnet(aws_vpc.main.cidr_block, 8, 1)` bilan VPC'dan olinadi: qattiq yozilgan `10.0.1.0/24` yangi `10.1.0.0/16` VPC'ga sig'masdi va AWS subnet yaratishda `InvalidSubnet.Range` xatosini qaytarardi. Natija: "3 to add, 3 to destroy". Gantt tartibni ko'rsatadi: o'chirish teskari (instance, subnet, VPC), yaratish to'g'ri (VPC, subnet, instance). Kodda bitta qator o'zgardi, plan'da esa uchta almashtirish: shuning uchun plan'ning `must be replaced` qatorlarini sanash kerak. Oxirgi blok `create_before_destroy` ni modelda ko'rsatadi:
 
 ```ops run
 const hcl = (ami: string) => `resource "aws_instance" "ingest" {

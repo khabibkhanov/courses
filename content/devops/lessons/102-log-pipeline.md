@@ -362,7 +362,7 @@ qatorlar: 6005
  full-text indeks (x1.1, 1 replika)     | 114GB  | 3.4TB
 aktiv stream'lar (label kombinatsiyalari): 10000
 ogohlantirish: 10000 stream: Loki default max_global_streams_per_user=5000 dan ko'p - yuqori kardinallikli label (pod, user_id, reqId) ni label qilmang
-Eslatma: koeffitsientlar taxminiy model; Loki'da qidiruv brute-force (chunk'larni o'qiydi), full-text'da tez lekin qimmat.
+Eslatma: koeffitsientlar model parametrlari (compression, fullTextOverhead); Loki'da qidiruv brute-force (chunk'larni o'qiydi), full-text'da tez lekin qimmat.
 ```
 
 Label sifatida `{app}` bo'lsa 2 stream, `{app,namespace,pod}` bo'lsa 4 (har servisda ikki pod), `{app,route,status}` bo'lsa 32. `reqId` qo'shilganda stream soni qatorlar soniga (6005) teng bo'ldi: har qator o'z stream'i. Narx jadvali **model** koeffitsientlari bilan hisoblangan (Loki'da siqish 10x atrofida, full-text indeksda x1.1 va bitta replika), real tizimda ular ma'lumotga bog'liq. Tartib o'zi muhim: 2000 qator/s (300 bayt) kuniga 51.8 GB xom log beradi; modelda Loki o'ndan bir qismi atrofini, full-text indeks esa xom hajmdan ikki baravar ko'pini egallaydi. Alohida diqqat: `app` (50), `namespace` (5) va `pod` (40) qiymatli label'lar birga 10000 stream beradi va Loki'ning default limitidan (5000) oshadi.

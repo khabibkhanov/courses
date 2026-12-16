@@ -294,7 +294,7 @@ console.log("req_id label bilan:", bad.streams, "stream,", bad.warnings.length, 
  full-text indeks (x1.1, 1 replika)     | 114GB  | 3.4TB
 aktiv stream'lar (label kombinatsiyalari): 10000
 ogohlantirish: 10000 stream: Loki default max_global_streams_per_user=5000 dan ko'p - yuqori kardinallikli label (pod, user_id, reqId) ni label qilmang
-Eslatma: koeffitsientlar taxminiy model; Loki'da qidiruv brute-force (chunk'larni o'qiydi), full-text'da tez lekin qimmat.
+Eslatma: koeffitsientlar model parametrlari (compression, fullTextOverhead); Loki'da qidiruv brute-force (chunk'larni o'qiydi), full-text'da tez lekin qimmat.
 req_id label bilan: 10000000000 stream, 1 ogohlantirish
 ```
 

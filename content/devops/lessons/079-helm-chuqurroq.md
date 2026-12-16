@@ -529,12 +529,12 @@ console.log("o'zgarishsiz diff:", JSON.stringify(ops.helm.diff(current, current,
 ```text
 l79, web, Deployment (apps) has changed:
   spec:
-+   replicas: 3
 -   replicas: 2
++   replicas: 3
     selector:
         - name: api
-+         image: ingest-api:1.5.0
 -         image: ingest-api:1.4.0
++         image: ingest-api:1.5.0
 
 o'zgarishsiz diff: ""
 ```
