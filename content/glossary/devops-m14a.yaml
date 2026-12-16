@@ -17,8 +17,7 @@
   uz: "So'rov paytida yaratiladigan va lease tugagach yaroqsiz bo'ladigan credential. Har mijozga alohida beriladi, shuning uchun sizib chiqish oynasi qisqa va kim olgani ma'lum."
   course: devops
   lesson: 115
-- term: lease
-  aliases: [lease'ni, lease'dan, lease'ga]
+- term: Vault lease
   uz: "Vault'da secret'ning amal qilish muddati (`lease_duration`): tugaganda yoki bekor qilinganda credential o'chiriladi, kerak bo'lsa yangilanadi."
   course: devops
   lesson: 115

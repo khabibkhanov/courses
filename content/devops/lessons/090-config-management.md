@@ -149,10 +149,10 @@ Avtomatlashtirishga urinish ham muammo tug'diradi. Bash skript `echo "LOG_LEVEL=
 
 Ansible agentsiz ishlaydi: boshqaruv mashinasi inventory'dagi hostlarga SSH bilan ulanadi, har task uchun kichik Python modulini yuboradi va natijani qaytaradi. Asosiy tushunchalar:
 
-- **inventory** - hostlar ro'yxati va guruhlari (`[ingest]`).
+- **inventory** (Ansible inventory) - hostlar ro'yxati va guruhlari (`[ingest]`).
 - **playbook** - YAML fayl: qaysi hostlarda (`hosts`) qaysi tasklar ketma-ket bajariladi.
 - **task** - bitta modul chaqiruvi: `ansible.builtin.file`, `template`, `lineinfile`, `package`, `service`.
-- **handler** - faqat biror task `changed` bo'lganda va `notify` qilinganda, play oxirida bir marta ishlaydigan task (odatda servisni restart qilish).
+- **handler** (Ansible handler) - faqat biror task `changed` bo'lganda va `notify` qilinganda, play oxirida bir marta ishlaydigan task (odatda servisni restart qilish).
 
 Moduldagi `state: directory` yoki `line: LOG_LEVEL=info` buyruq emas, kerakli holat tavsifi. Modul avval hostning haqiqiy holatini tekshiradi va faqat farq bo'lsa o'zgartiradi. Natija `ok` (hech narsa qilinmadi) yoki `changed` (o'zgartirildi). Play oxiridagi PLAY RECAP shu sonlarni beradi. Yaxshi playbook'ni ikkinchi marta ishga tushirsangiz `changed=0` chiqishi kerak: bu idempotency'ning amaliy tekshiruvi.
 

@@ -144,7 +144,7 @@ State konfiguratsiya manzillarini real obyektlarga bog'laydi. Konfiguratsiyada `
 - bog'liqliklarni eslab qoladi: konfiguratsiyadan resurs olib tashlansa, uni qaysi tartibda o'chirishni state'dagi ma'lumot aniqlaydi;
 - konfiguratsiyada endi yo'q resursni topishga imkon beradi (o'chirish uchun; 84-darsdagi kerakli va haqiqiy holat farqiga state uchinchi manba bo'lib qo'shiladi).
 
-State oddiy JSON fayl (format version 4). Lokal backend'da u ish katalogidagi `terraform.tfstate`. Boshqa backend'larda xuddi shu JSON bulutda saqlanadi.
+State oddiy JSON fayl (format version 4). Lokal Terraform backend'da u ish katalogidagi `terraform.tfstate`. Boshqa backend'larda xuddi shu JSON bulutda saqlanadi.
 
 ### Lokal state'ning muammolari va remote backend
 

@@ -180,7 +180,7 @@ Natijada pod yaratilganda quyidagi ketma-ketlik bajariladi: runtime pod uchun ne
 
 Mashq shu algoritmni to'liq takrorlaydi.
 
-### Node'lar orasida: overlay
+### Node'lar orasida: overlay tarmoq
 
 Bir node ichida pod'lar bridge orqali gaplashadi. Node'lar orasida paket boshqa node'dagi pod CIDR'iga yetishi kerak, uning marshruti esa underlay (haqiqiy tarmoq) router'larida yo'q. flannel'ning default backend'i VXLAN: boshqa node'ga ketadigan pod paketini UDP datagram ichiga o'rab (default port 8472) manzil node'ga yuboradi. Host'da buning uchun `flannel.1` interfeysi bor. Overlay har paketga 50 bayt qo'shadi, shuning uchun pod MTU'si underlay'dan 50 kam: bu node'da `eth0` 1400, `flannel.1` va `cni0` va pod'ning `eth0`si 1350.
 

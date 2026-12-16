@@ -181,8 +181,8 @@ Hammasining savoli bitta: **scheduler pod uchun node'ni qanday tanlaydi?** Bu ro
 
 Qaror ikki yarmidan iborat:
 
-1. **Filtering**: pod'ga umuman mos kelmaydigan node'larni chiqarib tashlash (qattiq shartlar).
-2. **Scoring**: qolgan (feasible) node'larni ballash va eng yuqorisini tanlash (yumshoq afzalliklar).
+1. **Filtering** (scheduler filter): pod'ga umuman mos kelmaydigan node'larni chiqarib tashlash (qattiq shartlar).
+2. **Scoring** (scheduler score): qolgan (feasible) node'larni ballash va eng yuqorisini tanlash (yumshoq afzalliklar).
 
 Feasible node bo'lmasa pod `Pending` qoladi va `FailedScheduling` hodisasi yoziladi. Faqat bitta feasible node bo'lsa, scoring o'tkazib yuboriladi: manba kodida `len(feasibleNodes) == 1` bo'lsa node to'g'ridan-to'g'ri qaytariladi.
 

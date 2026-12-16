@@ -22,11 +22,11 @@
   uz: "Ansible'dagi YAML fayl: qaysi hostlarda qaysi tasklar ketma-ket bajarilishini tasvirlaydi."
   course: devops
   lesson: 90
-- term: inventory
+- term: Ansible inventory
   uz: "Ansible'da boshqariladigan hostlar va ularning guruhlari ro'yxati."
   course: devops
   lesson: 90
-- term: handler
+- term: Ansible handler
   uz: "Ansible'da faqat biror task changed bo'lib notify qilganda, play oxirida bir marta ishlaydigan task (odatda servisni restart qilish)."
   course: devops
   lesson: 90

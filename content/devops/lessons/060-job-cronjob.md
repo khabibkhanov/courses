@@ -157,7 +157,7 @@ Ikkinchisi: oxiriga yetadigan ish. Ma'lumotlar bazasi migratsiyasi, bir martalik
 
 Uchinchisi: jadval bo'yicha takrorlanadigan ish. Har kecha soat 02:30 da hisobot. VM'dagi `cron` ishlaydi, lekin u bitta mashinaga bog'langan, uning log'lari va xatolari klaster monitoringidan tashqarida, mashina o'chsa ish ham yo'qoladi.
 
-Kubernetes shu uch holat uchun uch controller beradi: DaemonSet, Job va CronJob. Ularning har biri o'z "tugallanish" ta'rifiga ega va aynan shu ta'rif ularni ajratadi.
+Kubernetes shu uch holat uchun uch controller beradi: DaemonSet, Kubernetes Job va CronJob. Ularning har biri o'z "tugallanish" ta'rifiga ega va aynan shu ta'rif ularni ajratadi.
 
 ## Asosiy g'oya
 

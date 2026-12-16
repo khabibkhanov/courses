@@ -198,7 +198,7 @@ Gauge istalgan tomonga o'zgaradigan hozirgi qiymat: navbat uzunligi, in-flight s
 
 ### Histogram
 
-Histogram har kuzatuvni (masalan, so'rov davomiyligini) oldindan belgilangan bucket'lardan biriga hisoblaydi. Bitta histogram uch xil qator oilasini chiqaradi:
+Histogram har kuzatuvni (masalan, so'rov davomiyligini) oldindan belgilangan bucket'lardan (histogram bucket) biriga hisoblaydi. Bitta histogram uch xil qator oilasini chiqaradi:
 
 - `<nom>_bucket{le="0.5"}` - qiymati 0.5 ga teng yoki kam bo'lgan kuzatuvlar soni. `le` - "less than or equal". Bucket'lar kumulyativ: `le="1"` qatori `le="0.5"` ga tushganlarni ham o'z ichiga oladi.
 - `<nom>_bucket{le="+Inf"}` - hamma kuzatuvlar, doim `_count` ga teng.

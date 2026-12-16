@@ -197,7 +197,7 @@ kubeconfig YAML fayl bo'lib, uchta ro'yxat va bitta ko'rsatkichdan iborat:
 
 - `clusters`: nom va `server` (API server manzili), `certificate-authority` (server sertifikatini tekshirish uchun CA).
 - `users`: nom va credential: client sertifikat va kalit, bearer token, yoki `exec` plugin (bulut provayderlarining token beruvchi dasturi).
-- `contexts`: nom va uchlik (`cluster`, `user`, ixtiyoriy `namespace`).
+- `contexts` (kubeconfig context): nom va uchlik (`cluster`, `user`, ixtiyoriy `namespace`).
 - `current-context`: kubectl default tanlaydigan context.
 
 Hujjat kubeconfig'ni umumiy atama deb ta'riflaydi: `kubeconfig` degan fayl bo'lishi shart emas. Default joy `$HOME/.kube/config`. Boshqa joy: `--kubeconfig` bayrog'i (faqat bitta fayl, birlashtirishsiz) yoki `KUBECONFIG` muhit o'zgaruvchisi (Linux va macOS'da ikki nuqta bilan ajratilgan ro'yxat).

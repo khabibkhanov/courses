@@ -16,8 +16,8 @@
   uz: "Pod'larga IP manzil ajratish va qaytarib olishni boshqaruvchi mexanizm; CNI'da alohida IPAM plugin (masalan host-local) bajaradi."
   course: devops
   lesson: 62
-- term: overlay
-  aliases: [overlay tarmoq]
+- term: overlay tarmoq
+  aliases: [overlay network]
   uz: "Node'lar orasidagi mavjud tarmoq ustiga o'ralgan virtual tarmoq. Pod trafigi paketga qo'shimcha sarlavha (masalan VXLAN) qo'shib tashiladi."
   course: devops
   lesson: 62

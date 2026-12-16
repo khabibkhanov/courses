@@ -93,8 +93,7 @@
   uz: "kubectl uchun sozlama fayli: clusters, users va contexts ro'yxati hamda `current-context`. `KUBECONFIG` o'zgaruvchisi bir nechta faylni birlashtiradi."
   course: devops
   lesson: 51
-- term: context
-  aliases: [contexts]
+- term: kubeconfig context
   uz: "kubeconfig yozuvi: cluster, user va (ixtiyoriy) namespace uchligiga nom beradi. `kubectl --context` yoki `current-context` tanlaydi."
   course: devops
   lesson: 51

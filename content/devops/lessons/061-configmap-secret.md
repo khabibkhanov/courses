@@ -148,7 +148,7 @@ Twelve-factor ilovaning III qoidasi shuni aytadi: konfiguratsiya kod bilan birga
 
 ## Asosiy g'oya
 
-**ConfigMap** oddiy (maxfiy bo'lmagan) kalit-qiymat juftlari yoki butun fayl matni. **Secret** xuddi shu shakl, lekin maxfiy ma'lumot uchun: parol, token, TLS kalit. Ikkalasi ham 1 MiB dan oshmasligi kerak, ikkalasi ham namespace ichida yashaydi, pod ularga faqat shu namespace'dan murojaat qiladi.
+**ConfigMap** oddiy (maxfiy bo'lmagan) kalit-qiymat juftlari yoki butun fayl matni. **Secret** (Kubernetes Secret) xuddi shu shakl, lekin maxfiy ma'lumot uchun: parol, token, TLS kalit. Ikkalasi ham 1 MiB dan oshmasligi kerak, ikkalasi ham namespace ichida yashaydi, pod ularga faqat shu namespace'dan murojaat qiladi.
 
 Pod ularni uch usul bilan oladi:
 

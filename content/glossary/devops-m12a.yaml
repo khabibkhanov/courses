@@ -23,8 +23,7 @@
   uz: "Kvantillarni ilovaning o'zida hisoblaydigan metrika turi. Ularni bir nechta pod bo'yicha to'g'ri qo'shib bo'lmaydi, shuning uchun aggregatsiya kerak bo'lsa histogram afzal."
   course: devops
   lesson: 94
-- term: bucket
-  aliases: [bucket'lar]
+- term: histogram bucket
   uz: "Histogram'ning bir oralig'i: le (yuqori chegara) va unga teng yoki kichik kuzatuvlar soni (kumulyativ). Bucket tanlovi percentile bahosining aniqligini belgilaydi."
   course: devops
   lesson: 94
@@ -61,7 +60,7 @@
   uz: "Namunalar xotiradagi head'ga tushishidan oldin yoziladigan jurnal. Prometheus restart bo'lganda head shu jurnaldan tiklanadi."
   course: devops
   lesson: 95
-- term: retention
+- term: Prometheus retention
   uz: "Prometheus'ning eski bloklarni saqlash muddati (default 15 kun) yoki hajmi. Disk hajmi retention, namuna/soniya va bayt/namunaga bog'liq."
   course: devops
   lesson: 95

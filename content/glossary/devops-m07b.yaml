@@ -3,13 +3,11 @@
   uz: "Pod'ni qaysi node'da ishlashini tanlaydigan control plane komponenti. Avval mos kelmaydigan node'larni chiqarib tashlaydi (filter), qolganlarini ball bilan baholaydi (score), keyin tanlanganiga bog'laydi (bind)."
   course: devops
   lesson: 57
-- term: filter
-  aliases: [filtering]
+- term: scheduler filter
   uz: "Scheduler bosqichi: pod'ga umuman yaramaydigan node'larni chiqarib tashlash (resurs yetmaydi, taint, selector, affinity va spread qoidalari bo'yicha). Hech bir node qolmasa, pod Pending va FailedScheduling hodisasi."
   course: devops
   lesson: 57
-- term: score
-  aliases: [scoring]
+- term: scheduler score
   uz: "Scheduler bosqichi: filtrdan o'tgan har node'ga plugin'lar 0-100 ball beradi, ballar vazn bilan qo'shiladi va eng yuqorisi tanlanadi. Teng bo'lsa tasodifiy."
   course: devops
   lesson: 57
@@ -78,7 +76,7 @@
   uz: "Har mos node'da bittadan pod ushlab turadigan controller. Node qo'shilsa pod keladi. Log agent, node exporter va CNI kabi node darajasidagi jarayonlar uchun."
   course: devops
   lesson: 60
-- term: Job
+- term: Kubernetes Job
   uz: "Oxiriga yetadigan ish: belgilangan sondagi pod muvaffaqiyatli tugaguncha pod'lar yaratadi. Xatoda backoffLimit gacha qayta urinadi, tugagach pod'lar Completed holatida qoladi."
   course: devops
   lesson: 60
@@ -98,7 +96,7 @@
   uz: "Maxfiy bo'lmagan konfiguratsiyani kalit-qiymat yoki fayl shaklida saqlaydigan obyekt. Pod'ga env yoki volume sifatida beriladi. Hajmi 1 MiB gacha."
   course: devops
   lesson: 61
-- term: Secret
+- term: Kubernetes Secret
   uz: "Maxfiy ma'lumot (parol, token, TLS kalit) uchun ConfigMap'ga o'xshash obyekt. Qiymatlari base64 kodlangan (shifr emas). Himoya RBAC va etcd'da encryption at rest orqali."
   course: devops
   lesson: 61

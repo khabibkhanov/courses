@@ -13,7 +13,7 @@
   uz: "Real infratuzilma holati kod yoki state'dagi tasvirdan qo'lda yoki boshqa vosita orqali o'zgarishi natijasida chetga chiqishi."
   course: devops
   lesson: 84
-- term: provider
+- term: Terraform provider
   aliases: [provider plugin]
   uz: "Terraform'ning ma'lum platforma (AWS, Kubernetes va boshqalar) API'si bilan gaplashadigan plagini: resurs turlari va data source'larni beradi va ularni yaratadi, o'qiydi, o'zgartiradi, o'chiradi."
   course: devops
@@ -33,12 +33,12 @@
   uz: "Terraform funksiyasi: berilgan CIDR blokdan raqam bo'yicha kichikroq subnet blokini hisoblaydi, masalan `cidrsubnet(\"10.0.0.0/16\", 8, 2)` natijasi `10.0.2.0/24`."
   course: devops
   lesson: 85
-- term: state
-  aliases: [terraform state, terraform.tfstate]
+- term: Terraform state
+  aliases: [terraform.tfstate]
   uz: "Terraform konfiguratsiyadagi resurs manzillarini real obyekt ID'lariga va oxirgi ma'lum atributlariga bog'laydigan JSON fayl. Plan shu holat bilan konfiguratsiyani solishtiradi."
   course: devops
   lesson: 86
-- term: backend
+- term: Terraform backend
   aliases: [state backend]
   uz: "State qayerda saqlanishi va operatsiyalar qanday bajarilishini belgilovchi Terraform konfiguratsiyasi: mahalliy fayl yoki masofaviy saqlash (S3 va boshqalar), qulf va birgalikda ishlash bilan."
   course: devops
@@ -88,8 +88,8 @@
   uz: "Terraform bir vaqtda bajaradigan amallarning eng ko'p soni (`-parallelism=N`, default 10). Graf kengligi bilan birga apply vaqtini belgilaydi."
   course: devops
   lesson: 87
-- term: module
-  aliases: [modul, child module]
+- term: Terraform module
+  aliases: [child module]
   uz: "Terraform'da `module` bloki bilan chaqiriladigan, qayta ishlatiladigan `.tf` fayllar papkasi. Kirishni variable orqali oladi, tashqariga faqat output orqali chiqaradi."
   course: devops
   lesson: 88
