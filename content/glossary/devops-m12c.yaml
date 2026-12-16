@@ -1,0 +1,107 @@
+- term: Fluent Bit
+  uz: "Yengil log agenti: input'lardan o'qiydi, filter bilan qayta ishlaydi va output'larga yuboradi. Kubernetes'da odatda har node'da DaemonSet sifatida ishlaydi va pod loglarini fayldan o'qiydi."
+  course: devops
+  lesson: 102
+- term: VRL
+  uz: "Vector Remap Language: Vector log pipeline'idagi `remap` transformida hodisani o'zgartirish, tozalash va maydonlarni ajratish uchun maxsus til. Xatolar ishga tushishdan oldin tekshiriladi."
+  course: devops
+  lesson: 102
+- term: backpressure
+  uz: "Qabul qiluvchi (masalan, log backend) sekin bo'lganda bosimning yuboruvchiga qaytishi. Pipeline'da buferni to'ldirib, keyin yo ishlashni sekinlashtiradi (block), yo ma'lumotni tashlaydi (drop): qaysi biri tanlanishi sozlamaga bog'liq."
+  course: devops
+  lesson: 102
+- term: at-least-once
+  uz: "Yetkazish kafolati: har hodisa kamida bir marta yetkaziladi, lekin qayta urinishlar tufayli takror bo'lishi mumkin. Log pipeline'larda odatda chegaralar ichida (disk buferi, ack) beriladi; qat'iy ravishda emas."
+  course: devops
+  lesson: 102
+- term: kubelet rotatsiyasi
+  aliases: [kubelet log rotation]
+  uz: "Log fayli o'lchamga yetganda yangisiga almashtirilishi va eskisining arxivlanishi yoki o'chirilishi. Kubelet'da `containerLogMaxSize` va `containerLogMaxFiles` bilan boshqariladi: agent o'qib ulgurmagan qism rotatsiya natijasida yo'qolishi mumkin."
+  course: devops
+  lesson: 102
+- term: trace
+  uz: "Bitta so'rovning butun tizim bo'ylab yo'li: umumiy trace ID'ga ega span'lar daraxti. Qaysi servis qancha vaqt olganini va xato qayerda boshlanganini ko'rsatadi."
+  course: devops
+  lesson: 103
+- term: span
+  uz: "Trace'dagi bitta ish birligi: nomi, boshlanish va tugash vaqti, atributlari, ota span'i va holati (OK yoki ERROR). Span'lar ota-bola munosabati bilan daraxt hosil qiladi."
+  course: devops
+  lesson: 103
+- term: traceparent
+  uz: "W3C Trace Context sarlavhasi: `versiya-trace_id-parent_id-flags` (masalan, `00-...-...-01`). Trace ID 32, span ID 16 ta kichik hex belgi, flags'dagi bit esa sampled qarorini tashiydi."
+  course: devops
+  lesson: 103
+- term: tracestate
+  uz: "W3C Trace Context'ning ikkinchi sarlavhasi: vendorga xos `kalit=qiymat` juftliklari ro'yxati (eng ko'pi 32 a'zo). OpenTelemetry sampling bo'sag'asini `ot=th:...` ko'rinishida shu yerga yozadi."
+  course: devops
+  lesson: 103
+- term: context propagation
+  aliases: [context uzatish]
+  uz: "Trace kontekstini (trace ID, parent span, sampled bayrog'i) servis chegaralaridan o'tkazish: chiquvchi so'rovga sarlavha qo'shiladi, kiruvchi so'rovdan o'qiladi. Biror bo'g'inda uzilsa, trace ikkiga bo'linadi."
+  course: devops
+  lesson: 103
+- term: self time
+  uz: "Span'ning o'z ishiga ketgan vaqti: umumiy davomiylikdan bolalar span'larining qamrab olgan vaqti ayirilgan. Self time katta bo'lsa, vaqt shu servis kodining ichida o'tgan, kutishda emas."
+  course: devops
+  lesson: 103
+- term: ParentBased
+  uz: "Sampler turi: ota span bo'lsa uning sampled qaroriga ergashadi, ildiz span uchun esa sozlangan ichki sampler (masalan, ratio) qaror qiladi. Trace'ning hamma servislarda butunligini saqlaydi."
+  course: devops
+  lesson: 103
+- term: OTLP
+  uz: "OpenTelemetry Protocol: telemetriyani SDK, Collector va backend o'rtasida uzatadigan protokol. Transportlari: gRPC (port 4317) va HTTP (port 4318, trace uchun `/v1/traces`), kodlash protobuf yoki JSON."
+  course: devops
+  lesson: 104
+- term: OpenTelemetry Collector
+  uz: "Telemetriyani qabul qiladigan, qayta ishlaydigan va yuboradigan mustaqil jarayon. Receiver, processor, exporter va connector'lardan pipeline quriladi; agent (node'da) yoki gateway (markazda) sifatida joylashtiriladi."
+  course: devops
+  lesson: 104
+- term: head sampling
+  uz: "Trace saqlash qarori boshida, ildiz span ochilganda qabul qilinadigan sampling. Arzon va deterministik, lekin so'rov natijasini (xato, sekin) bilmaydi, shuning uchun kam uchraydigan muhim trace'larni ham tasodifiy tashlaydi."
+  course: devops
+  lesson: 104
+- term: tail sampling
+  uz: "Trace saqlash qarori trace tugagandan keyin, hamma span'lar ma'lum bo'lganda qabul qilinadigan sampling (xato yoki sekin trace'larni to'liq saqlash mumkin). Evaziga Collector xotirasida buferlash va trace'ning hamma span'lari bitta instansiyaga tushishi kerak."
+  course: devops
+  lesson: 104
+- term: decision_wait
+  uz: "`tail_sampling` processor sozlamasi: trace'ning birinchi span'idan keyin qaror qabul qilinguncha kutiladigan vaqt (default 30 s). Bufer hajmi tezlik x `decision_wait` ga teng, shuning uchun uni oshirish xotirani oshiradi."
+  course: devops
+  lesson: 104
+- term: BatchSpanProcessor
+  uz: "OpenTelemetry SDK'dagi span processor: tugagan span'larni navbatga yig'ib, davriy ravishda guruh bilan exporter'ga beradi. Ilovani har span'da bloklamaydi, shuning uchun production default'i (`SimpleSpanProcessor` har span'ni darhol yuboradi)."
+  course: devops
+  lesson: 104
+- term: spanmetrics
+  uz: "Collector connector'i: span'lardan metrikalar (so'rov soni, xatolar, davomiylik taqsimoti) hosil qiladi. Sampling'dan oldin ishlatilsa, RED metrikalar hamma trafikni aks ettiradi."
+  course: devops
+  lesson: 104
+- term: sampling profiler
+  uz: "Dastur stack'ini davriy namunalar bilan yozib oladigan profiler. Har funksiyaga timer qo'ymaydi, shuning uchun xarajati past; natija statistik: funksiya vaqti emas, namunalardagi ulushi."
+  course: devops
+  lesson: 105
+- term: folded stack
+  uz: "Profil namunalarining matn ko'rinishi: har satrda frame'lar `;` bilan ajratilgan stack va namunalar soni (`main;handle;dedupe 22`). Flame graph shundan chiziladi; grep va diff bilan ishlaydi."
+  course: devops
+  lesson: 105
+- term: flame graph
+  uz: "Profilning rasmi: blok kengligi shu frame'ni o'z ichiga olgan namunalar ulushi, balandligi chaqiruv chuqurligi. X o'qi vaqt emas; chapdan o'ngga tartib bloklarni birlashtirish uchun."
+  course: devops
+  lesson: 105
+- term: continuous profiling
+  aliases: [doimiy profiling]
+  uz: "Production'da kichik chastotada doimiy profil olish va ularni label'lar (servis, versiya, region) bilan saqlash. Kechagi spike'ni ko'rish, ko'p namunani birlashtirib aniqlikni oshirish va deploy'lar diff'ini olish imkonini beradi."
+  course: devops
+  lesson: 105
+- term: Pyroscope
+  uz: "Grafana'ning continuous profiling tizimi: profillarni object storage'da saqlaydi va label hamda vaqt oynasi bo'yicha birlashtiradi. Ma'lumot SDK push, Alloy pull yoki eBPF orqali keladi."
+  course: devops
+  lesson: 105
+- term: inlining
+  uz: "JIT yoki kompilyatorning kichik funksiyani chaqiruvchining ichiga qo'shib yuborishi. Profilda funksiya alohida frame bo'lmay qoladi va vaqti chaqiruvchining self ulushiga yoziladi."
+  course: devops
+  lesson: 105
+- term: off-CPU
+  uz: "Jarayon protsessorda ishlamay, kutib turgan vaqt (I/O, lock, uyqu). On-CPU profil buni ko'rsatmaydi; sekin, lekin CPU bo'sh bo'lgan holatni off-CPU yoki wall profil tushuntiradi."
+  course: devops
+  lesson: 105
