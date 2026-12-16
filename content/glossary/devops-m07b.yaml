@@ -1,0 +1,113 @@
+- term: kube-scheduler
+  aliases: [scheduler]
+  uz: "Pod'ni qaysi node'da ishlashini tanlaydigan control plane komponenti. Avval mos kelmaydigan node'larni chiqarib tashlaydi (filter), qolganlarini ball bilan baholaydi (score), keyin tanlanganiga bog'laydi (bind)."
+  course: devops
+  lesson: 57
+- term: filter
+  aliases: [filtering]
+  uz: "Scheduler bosqichi: pod'ga umuman yaramaydigan node'larni chiqarib tashlash (resurs yetmaydi, taint, selector, affinity va spread qoidalari bo'yicha). Hech bir node qolmasa, pod Pending va FailedScheduling hodisasi."
+  course: devops
+  lesson: 57
+- term: score
+  aliases: [scoring]
+  uz: "Scheduler bosqichi: filtrdan o'tgan har node'ga plugin'lar 0-100 ball beradi, ballar vazn bilan qo'shiladi va eng yuqorisi tanlanadi. Teng bo'lsa tasodifiy."
+  course: devops
+  lesson: 57
+- term: nodeSelector
+  uz: "Pod spec'idagi eng oddiy node tanlash usuli: node label'lari pod'dagi barcha juftlarga to'liq mos kelishi shart. Murakkab shart kerak bo'lsa, node affinity ishlatiladi."
+  course: devops
+  lesson: 57
+- term: node affinity
+  aliases: [nodeAffinity]
+  uz: "Node label'lari bo'yicha ifodali qoidalar: majburiy (requiredDuringSchedulingIgnoredDuringExecution) yoki afzal (preferred, vazn bilan). nodeSelector'dan farqli, `In`, `NotIn`, `Exists` kabi operatorlar bor."
+  course: devops
+  lesson: 57
+- term: taint
+  uz: "Node'ga qo'yiladigan belgi (key, value, effect): toleration'siz pod'larni qaytaradi. Effect: NoSchedule, PreferNoSchedule yoki NoExecute (mavjud pod'larni ham chiqaradi)."
+  course: devops
+  lesson: 57
+- term: toleration
+  uz: "Pod'ning taint'ga chidashi: mos taint'li node'ga tushishga ruxsat beradi. Ruxsat beradi, lekin o'sha node'ga majburlamaydi (buning uchun affinity yoki selector kerak)."
+  course: devops
+  lesson: 57
+- term: topologySpreadConstraints
+  aliases: [topology spread constraints, topology spread]
+  uz: "Pod'larni topologiya domenlari (zona, node) bo'yicha tekis taqsimlash qoidasi. maxSkew domenlar orasidagi ruxsat etilgan farq, whenUnsatisfiable esa DoNotSchedule yoki ScheduleAnyway."
+  course: devops
+  lesson: 58
+- term: maxSkew
+  uz: "topologySpreadConstraints'da eng ko'p va eng kam pod'li domen orasidagi ruxsat etilgan farq. maxSkew: 1 bo'lsa, zonalar orasida farq 1 dan oshmaydi."
+  course: devops
+  lesson: 58
+- term: PodDisruptionBudget
+  aliases: [PDB]
+  uz: "Ixtiyoriy uzilishlarda (drain, eviction) ilovadan eng ko'pi bilan nechta pod bir vaqtda yo'qolishi mumkinligini belgilaydi (minAvailable yoki maxUnavailable). Rolling update va to'g'ridan-to'g'ri o'chirishni cheklamaydi."
+  course: devops
+  lesson: 58
+- term: eviction
+  aliases: [Eviction API]
+  uz: "Pod'ni 'muloyim' chiqarib yuborish: Eviction API PDB'ni hisobga oladi va budjet yetmasa 429 qaytaradi. `kubectl drain` shu API'dan foydalanadi."
+  course: devops
+  lesson: 58
+- term: preemption
+  uz: "Yuqori priority'li pod joy topa olmaganda scheduler kam priority'li pod'larni node'dan chiqarib joy bo'shatishi. preemptionPolicy: Never bo'lsa, pod boshqalarni siqib chiqarmaydi."
+  course: devops
+  lesson: 58
+- term: PriorityClass
+  uz: "Pod'ning scheduling priority'sini belgilovchi klaster darajasidagi obyekt. Joy yetmaganda yuqori priority oldin joylashadi va preemption'ni boshlashi mumkin. Tizim sinflari: system-cluster-critical, system-node-critical."
+  course: devops
+  lesson: 58
+- term: StatefulSet
+  uz: "Har pod'ga barqaror identifikator beradigan controller: ordinal nom (pg-0, pg-1), barqaror DNS va har pod uchun alohida PVC. Pod'lar tartib bilan yaratiladi va yangilanadi."
+  course: devops
+  lesson: 59
+- term: ordinal
+  aliases: [ordinal indeks]
+  uz: "StatefulSet pod'ining 0 dan boshlanadigan tartib raqami. Nom, DNS yozuvi va PVC shu raqamga bog'langan va pod qayta yaratilganda saqlanadi."
+  course: devops
+  lesson: 59
+- term: volumeClaimTemplates
+  uz: "StatefulSet'dagi shablon: har pod uchun alohida PVC yaratadi (`<shablon>-<sts>-<i>`). Pod qayta yaratilsa, xuddi shu PVC qayta ulanadi."
+  course: devops
+  lesson: 59
+- term: partition
+  uz: "StatefulSet rolling update'da yangilanadigan eng kichik ordinal: `ordinal >= partition` yangi revision oladi, qolganlari eski revision'da qoladi. Bosqichli (canary) yangilash uchun."
+  course: devops
+  lesson: 59
+- term: DaemonSet
+  uz: "Har mos node'da bittadan pod ushlab turadigan controller. Node qo'shilsa pod keladi. Log agent, node exporter va CNI kabi node darajasidagi jarayonlar uchun."
+  course: devops
+  lesson: 60
+- term: Job
+  uz: "Oxiriga yetadigan ish: belgilangan sondagi pod muvaffaqiyatli tugaguncha pod'lar yaratadi. Xatoda backoffLimit gacha qayta urinadi, tugagach pod'lar Completed holatida qoladi."
+  course: devops
+  lesson: 60
+- term: backoffLimit
+  uz: "Job'da xato pod'lar soni limiti (default 6). Qayta urinishlar orasida eksponensial kutish (10 s, 20 s, ... 6 daqiqagacha). Limitga yetganda Job Failed, sabab BackoffLimitExceeded."
+  course: devops
+  lesson: 60
+- term: CronJob
+  uz: "Cron jadvali bo'yicha Job yaratuvchi controller. concurrencyPolicy, startingDeadlineSeconds, suspend va tarix limitlari bilan boshqariladi. Kafolat aniq bir marta emas, shuning uchun ish idempotent bo'lishi kerak."
+  course: devops
+  lesson: 60
+- term: concurrencyPolicy
+  uz: "CronJob'da oldingi Job hali ishlayotganda yangi tick'ga munosabat: Allow (parallel), Forbid (o'tkazib yuborish) yoki Replace (eskisini o'chirib yangisini boshlash)."
+  course: devops
+  lesson: 60
+- term: ConfigMap
+  uz: "Maxfiy bo'lmagan konfiguratsiyani kalit-qiymat yoki fayl shaklida saqlaydigan obyekt. Pod'ga env yoki volume sifatida beriladi. Hajmi 1 MiB gacha."
+  course: devops
+  lesson: 61
+- term: Secret
+  uz: "Maxfiy ma'lumot (parol, token, TLS kalit) uchun ConfigMap'ga o'xshash obyekt. Qiymatlari base64 kodlangan (shifr emas). Himoya RBAC va etcd'da encryption at rest orqali."
+  course: devops
+  lesson: 61
+- term: subPath
+  uz: "Volume'ning faqat bir qismini (fayl yoki ichki katalog) ulash. ConfigMap/Secret'ni subPath bilan ulasangiz, fayl yangilanmaydi: pod qayta yaratilishi kerak."
+  course: devops
+  lesson: 61
+- term: immutable ConfigMap
+  aliases: [immutable]
+  uz: "`immutable: true` belgilangan ConfigMap yoki Secret: ma'lumotni o'zgartirib bo'lmaydi, kubelet uni kuzatmaydi. O'zgartirish uchun yangi nomli obyekt yaratilib, havola almashtiriladi."
+  course: devops
+  lesson: 61

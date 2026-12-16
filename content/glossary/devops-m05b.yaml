@@ -1,0 +1,153 @@
+- term: OIDC
+  aliases: [OpenID Connect]
+  uz: "GitHub Actions job'iga qisqa muddatli imzolangan JWT beradigan protokol: bulut shu token'ni tekshirib, doimiy kalitsiz vaqtinchalik kirish beradi. Job'da `id-token: write` ruxsati kerak."
+  course: devops
+  lesson: 37
+- term: GITHUB_TOKEN
+  uz: "Har workflow run uchun GitHub avtomatik beradigan va job tugagach o'chadigan token. Huquqlari `permissions:` bilan cheklanadi, fork'dan kelgan pull request'da faqat o'qish huquqi bo'ladi."
+  course: devops
+  lesson: 37
+- term: subject claim
+  aliases: [sub claim]
+  uz: "OIDC token'ning `sub` maydoni: qaysi repository, branch, tag yoki environment'dan job ishga tushganini bildiradi. Bulut trust policy'si aynan shu qiymatni cheklaydi."
+  course: devops
+  lesson: 37
+- term: trust policy
+  uz: "Bulut tomonidagi qoida: qaysi OIDC issuer, audience va subject claim'dagi token qaysi rolni olishi mumkin. Juda keng yozilgan policy (masalan butun organization) xavfli."
+  course: devops
+  lesson: 37
+- term: niqoblash
+  aliases: [secret masking, masking]
+  uz: "GitHub log'larda ma'lum secret qiymatini `***` bilan almashtirishi. Faqat aynan mos keluvchi matnni yashiradi: o'zgartirilgan (base64, bo'lingan) qiymat ko'rinib qolishi mumkin."
+  course: devops
+  lesson: 37
+- term: script injection
+  uz: "`${{ }}` ifodasi `run:` skriptiga matn sifatida o'rnatilishi sababli ishonchsiz kirish (masalan PR sarlavhasi) buyruqqa aylanishi. Davosi: qiymatni `env:` orqali berib, skriptda o'zgaruvchi sifatida o'qish."
+  course: devops
+  lesson: 37
+- term: pwn request
+  uz: "`pull_request_target` yoki `workflow_run` workflow'ida fork PR kodini checkout qilib ishga tushirish: ishonchsiz kod base repository'ning secret'lari va yozish huquqi bilan ishlaydi."
+  course: devops
+  lesson: 37
+- term: action pinning
+  aliases: [SHA pinning]
+  uz: "Uchinchi tomon action'ni o'zgaruvchan tag (`@v4`) o'rniga to'liq 40 belgili commit SHA bilan ko'rsatish: tag ko'chirilsa ham bajariladigan kod o'zgarmaydi."
+  course: devops
+  lesson: 38
+- term: Dependabot
+  uz: "GitHub'ning bog'liqlik va action versiyalarini yangilovchi PR'lar yaratuvchi xizmati. `dependabot.yml` bilan jadval, guruhlash va `cooldown` sozlanadi."
+  course: devops
+  lesson: 38
+- term: cooldown
+  uz: "Dependabot'da yangi chiqqan versiya uchun PR ochishdan oldin kutish muddati: zararli yoki xatoli yangi release tezda olib tashlanishiga vaqt beradi."
+  course: devops
+  lesson: 38
+- term: supply chain
+  aliases: [software supply chain]
+  uz: "Hujumchi ilovaning o'ziga emas, uning bog'liqliklari, action'lari yoki build jarayoniga kirib, ishonchli deb qabul qilingan artifact orqali kod ishga tushirishi."
+  course: devops
+  lesson: 38
+- term: SLSA
+  uz: "Supply-chain Levels for Software Artifacts: build'ning kimdan va qanday kelganini isbotlash darajalari (Build L1, L2, L3) tizimi. Asosiy vosita provenance."
+  course: devops
+  lesson: 38
+- term: provenance
+  uz: "Artifact qayerda, qaysi manba commit'dan va qaysi build jarayoni bilan yaratilganini bildiruvchi imzolangan yozuv (attestation). SLSA'da build platformasi uni yaratadi."
+  course: devops
+  lesson: 38
+- term: Sigstore
+  uz: "Imzo va tekshiruv uchun ochiq loyiha: qisqa muddatli sertifikat (Fulcio), shaffof jurnal (Rekor) va `cosign`. Uzoq muddatli maxfiy kalitsiz imzolashga imkon beradi."
+  course: devops
+  lesson: 38
+- term: immutable tag
+  uz: "Registry'da bir marta push qilingach boshqa digest'ga ko'chirib bo'lmaydigan tag (masalan `sha-3f2a9c1`). Odatiy tag o'zgaruvchan, immutable rejim registry sozlamasi."
+  course: devops
+  lesson: 39
+- term: promotion
+  uz: "Sinalgan artifact'ni keyingi muhitga (staging, production) qayta build qilmasdan olib o'tish: registry'da tag'ni shu digest'ga ko'chirish yoki deploy konfiguratsiyasida digest'ni yangilash."
+  course: devops
+  lesson: 39
+- term: harakatlanuvchi tag
+  aliases: [floating tag, moving tag]
+  uz: "Vaqt o'tishi bilan boshqa digest'ga ko'chadigan tag (`latest`, `main`, `staging`). Deploy manifestida nima ishlayotganini aniq aytmaydi."
+  course: devops
+  lesson: 39
+- term: recreate
+  uz: "Deploy strategiyasi: avval hamma eski nusxa to'xtatiladi, keyin yangilari ishga tushadi. Downtime kamida yangi nusxaning ishga tushish vaqtiga teng. Kubernetes'da `strategy.type: Recreate`."
+  course: devops
+  lesson: 40
+- term: rolling update
+  uz: "Nusxalarni bosqichma-bosqich almashtirish: yangi pod tayyor bo'lgach eskisi o'chadi. Kubernetes Deployment'ning default strategiyasi, `maxSurge` va `maxUnavailable` bilan boshqariladi."
+  course: devops
+  lesson: 40
+- term: maxSurge
+  uz: "Rolling update paytida kerakli replika sonidan nechta ortiqcha pod yaratish mumkinligi (son yoki foiz). Foiz yuqoriga yaxlitlanadi."
+  course: devops
+  lesson: 40
+- term: maxUnavailable
+  uz: "Rolling update paytida nechta pod tayyor bo'lmasligi mumkinligi (son yoki foiz). Foiz pastga yaxlitlanadi; `maxSurge` bilan birga ikkalasi aniq 0 bo'lishi mumkin emas."
+  course: devops
+  lesson: 40
+- term: blue-green deployment
+  aliases: [blue-green]
+  uz: "Ikki bir xil muhit: biri jonli trafik oladi (blue), ikkinchisiga yangi versiya qo'yilib sinaladi (green). Tayyor bo'lgach trafik birdaniga o'tkaziladi, eski muhit tez rollback uchun turadi."
+  course: devops
+  lesson: 40
+- term: canary release
+  aliases: [canary]
+  uz: "Yangi versiyani avval trafikning kichik ulushiga berish, metrikalarni kuzatish va yaxshi bo'lsa ulushni oshirish (yomon bo'lsa orqaga qaytarish). Zarar doirasini kichraytiradi."
+  course: devops
+  lesson: 40
+- term: zarar doirasi
+  aliases: [blast radius]
+  uz: "Xato yoki yomon versiya ta'sir qiladigan foydalanuvchilar va tizim qismlari miqdori. Deploy strategiyasi va kesh yoki token huquqlari uni belgilaydi."
+  course: devops
+  lesson: 40
+- term: expand and contract
+  aliases: [parallel change]
+  uz: "Buzuvchi o'zgarishni uch bosqichga bo'lish: expand (yangi tuzilmani eskisi yoniga qo'shish), migrate (iste'molchilarni o'tkazish) va contract (eskisini olib tashlash)."
+  course: devops
+  lesson: 41
+- term: backfill
+  uz: "Yangi ustun yoki tuzilmani mavjud qatorlar uchun to'ldirish. Sxema migratsiyasidan alohida, bo'laklab va qayta ishga tushirsa xavfsiz (idempotent) bajariladi."
+  course: devops
+  lesson: 41
+- term: dual-write
+  uz: "Migratsiya davomida ma'lumotni ham eski, ham yangi tuzilmaga yozish (ilovada yoki trigger bilan), shuning uchun eski va yangi kod versiyasi bir xil ma'lumotni ko'radi."
+  course: devops
+  lesson: 41
+- term: lock_timeout
+  uz: "PostgreSQL sozlamasi: qulf olish uchun kutish chegarasi. Migratsiyada qisqa qo'yiladi, shunda `ALTER TABLE` uzoq kutib jadvalni to'xtatmaydi, balki xato bilan to'xtab qayta uriniladi."
+  course: devops
+  lesson: 41
+- term: path filter
+  aliases: [paths-ignore]
+  uz: "Workflow'ni faqat belgilangan yo'llardagi fayl o'zgarganda ishga tushirish (`paths`, `paths-ignore`). O'tkazib yuborilgan workflow required check'ni Pending qoldiradi."
+  course: devops
+  lesson: 42
+- term: monorepo
+  uz: "Bir nechta ilova va paketni bitta repository'da saqlash. CI uchun muammo: har o'zgarishda hammasini build qilmaslik uchun o'zgarish va bog'liqlik tahlili kerak."
+  course: devops
+  lesson: 42
+- term: remote cache
+  aliases: [remote caching]
+  uz: "Task natijalarini hash bo'yicha umumiy serverda saqlash: bir mashinada bajarilgan task boshqa mashina yoki CI runner'da qayta bajarilmaydi. Yozish huquqi ishonchli job'larga beriladi."
+  course: devops
+  lesson: 42
+- term: self-hosted runner
+  uz: "O'zingiz boshqaradigan mashinadagi GitHub Actions runner. Ko'proq nazorat va tezlik beradi, lekin toza muhit kafolati yo'q va public repository'larda deyarli ishlatilmaydi."
+  course: devops
+  lesson: 42
+- term: JIT runner
+  aliases: [ephemeral runner]
+  uz: "Just-in-time runner: REST API orqali yaratiladi va ko'pi bilan bitta job bajarib o'zi o'chadi. Self-hosted runner xavfini kamaytiradi."
+  course: devops
+  lesson: 42
+- term: gate job
+  uz: "Hamma muhim job'larning natijasini yig'uvchi va `if: always()` bilan har doim ishlaydigan job. Faqat u required check bo'ladi, shunda path filtr sabab o'tkazib yuborilgan job'lar PR'ni bloklamaydi."
+  course: devops
+  lesson: 42
+- term: cache poisoning
+  uz: "Ishonchsiz kod umumiy keshga zararli artifact yozishi va keyin ishonchli build uni hash bo'yicha yuklab olishi. Yozishni ishonchli tarmoqlarga cheklash va imzo bilan oldi olinadi."
+  course: devops
+  lesson: 42

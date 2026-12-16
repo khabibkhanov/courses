@@ -272,7 +272,7 @@ base:qurildi deps:qurildi build:qurildi test:o'tkazildi runtime:qurildi
 --target build: base, build 210.1Mi
 ```
 
-Jadval: single-stage'da typescript, `src/` va shell bor va jarayon `root`; multi-stage'da typescript ham, manba ham yo'q, `node` foydalanuvchisi; distroless'da shell ham yo'q, hajm eng kichik. Modeldagi hajmlar mutlaq raqam emas (model `node_modules` hajmini taxmin qiladi), yo'nalish esa real bilan mos, quyida ko'ramiz. Stage ro'yxatida `test` `o'tkazildi`: model ham BuildKit kabi unga yetmagan stage'ni bajarmaydi (`RUN sleep 100` ishlamadi, vaqt 9.6 s). `timeline` da `deps` va `build` (`npm ci`) bir vaqtda boshlandi: bir-biriga bog'liq emas. `--target build` faqat `base` va `build` ni yig'di.
+Jadval: single-stage'da typescript, `src/` va shell bor va jarayon `root`; multi-stage'da typescript ham, manba ham yo'q, `node` foydalanuvchisi; distroless'da shell ham yo'q, hajm eng kichik. Modeldagi hajmlar mutlaq raqam emas (model `node_modules` hajmini baholaydi), yo'nalish esa real bilan mos, quyida ko'ramiz. Stage ro'yxatida `test` `o'tkazildi`: model ham BuildKit kabi unga yetmagan stage'ni bajarmaydi (`RUN sleep 100` ishlamadi, vaqt 9.6 s). `timeline` da `deps` va `build` (`npm ci`) bir vaqtda boshlandi: bir-biriga bog'liq emas. `--target build` faqat `base` va `build` ni yig'di.
 
 ### Real Docker 29
 

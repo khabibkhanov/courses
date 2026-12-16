@@ -13,6 +13,10 @@ sources:
     note: "Layer tartibi, kichik context, bind va cache mount, tashqi cache"
   - id: buildkit
     note: "LLB: content-addressable graf va checksum'larni kuzatadigan cache modeli"
+  - id: docker-cache-backends
+    note: "Tashqi cache backend'lari: inline, registry, local, gha; mode=min va mode=max"
+  - id: docker-cache-gc
+    note: "BuildKit cache garbage collection: chegaralar va saqlash qoidalari"
 quiz:
   - q: "Dockerfile'da `COPY . .` keyin `RUN npm ci` turibdi. Dasturchi faqat `README.md` dagi bitta so'zni tuzatdi, lekin CI'da `npm ci` yana butun bog'liqliklarni o'rnatdi. Nega?"
     options:
@@ -144,7 +148,7 @@ Cache - build tezligining asosiy qismi, shuningdek korrektlik xavfi. Bu darsda k
 
 ## Asosiy g'oya
 
-BuildKit Dockerfile'ni LLB (low-level build) grafiga aylantiradi: har qadam kirishlari va operatsiyasi bilan belgilanadi. Cache bu grafning content-addressable keshi: qadam natijasi uning **cache kaliti** bilan topiladi. Kalit "nima bajarildi va nimaga qarab" degan savolga javob:
+BuildKit Dockerfile'ni LLB (low-level build) grafiga aylantiradi: har qadam kirishlari va operatsiyasi bilan belgilanadi. **Build cache** bu grafning content-addressable keshi: qadam natijasi uning **cache kaliti** bilan topiladi. Kalit "nima bajarildi va nimaga qarab" degan savolga javob:
 
 - **ota qadam kaliti** (`parent`): qadam qaysi holatga qo'llanildi;
 - **instruksiya** (`RUN` uchun buyruq satri va mount'lar, `COPY` uchun manba va maqsad yo'li);
@@ -152,7 +156,7 @@ BuildKit Dockerfile'ni LLB (low-level build) grafiga aylantiradi: har qadam kiri
 - **muhit**: ENV va shu nuqtagacha e'lon qilingan ARG qiymatlari `RUN` uchun;
 - **platforma** (`linux/amd64` va `linux/arm64` bo'lishmaydi).
 
-Kalit topilsa qadam `CACHED`, bajarilmaydi va layer qayta ishlatiladi. Topilmasa bajariladi va natija shu kalit ostida saqlanadi. Eng muhim xususiyat: kalit **zanjir**. Ota kaliti kalitga kirgani uchun bitta qadam miss olsa, undan keyingi hamma qadamlar ham yangi kalitga ega bo'ladi va miss oladi. Shu sababli Dockerfile'da kam o'zgaradigan qadamlar yuqorida, tez-tez o'zgaradiganlari pastda turishi kerak.
+Kalit topilsa (**cache hit**) qadam `CACHED`, bajarilmaydi va layer qayta ishlatiladi. Topilmasa (**cache miss**) bajariladi va natija shu kalit ostida saqlanadi. Eng muhim xususiyat: kalit **zanjir**. Ota kaliti kalitga kirgani uchun bitta qadam miss olsa, undan keyingi hamma qadamlar ham yangi kalitga ega bo'ladi va miss oladi. Shu sababli Dockerfile'da kam o'zgaradigan qadamlar yuqorida, tez-tez o'zgaradiganlari pastda turishi kerak.
 
 ```mermaid
 flowchart LR

@@ -1909,3 +1909,39 @@ gha-environments:
   year: 2025
   kind: docs
   url: https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments
+docker-cache-backends:
+  title: "Cache storage backends"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/cache/backends/
+docker-cache-gc:
+  title: "Build garbage collection"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/cache/garbage-collection/
+ingress-nginx-retirement:
+  title: "Ingress NGINX Retirement: What You Need to Know"
+  author: "Kubernetes SIG Network"
+  year: 2025
+  kind: article
+  url: https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/
+kep-3866:
+  title: "KEP-3866: nftables kube-proxy backend"
+  author: "Kubernetes SIG Network"
+  year: 2024
+  kind: spec
+  url: https://github.com/kubernetes/enhancements/tree/master/keps/sig-network/3866-nftables-proxy
+kep-3668:
+  title: "KEP-3668: Reserve NodePort ranges for dynamic and static allocation"
+  author: "Kubernetes SIG Network"
+  year: 2023
+  kind: spec
+  url: https://github.com/kubernetes/enhancements/tree/master/keps/sig-network/3668-reserved-service-nodeport-range
+gateway-api-httproute-types:
+  title: "Gateway API: HTTPRoute types (httproute_types.go)"
+  author: "Kubernetes SIG Network"
+  year: 2025
+  kind: docs
+  url: https://github.com/kubernetes-sigs/gateway-api/blob/main/apis/v1/httproute_types.go

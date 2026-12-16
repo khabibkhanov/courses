@@ -191,7 +191,7 @@ sequenceDiagram
 
 ## Chuqurroq: claim'lar va trust policy
 
-JWT'dagi asosiy claim'lar: `iss` (issuer, GitHub uchun `https://token.actions.githubusercontent.com`), `aud` (auditoriya: default'da repository egasining URL'i, bulutlar odatda o'zining qiymatini kutadi, masalan AWS uchun `sts.amazonaws.com`), `sub` (subject, workflow identifikatori) va qo'shimcha claim'lar: `repository`, `ref`, `environment`, `event_name`, `job_workflow_ref`, `runner_environment` va boshqalar.
+JWT'dagi asosiy claim'lar: `iss` (issuer, GitHub uchun `https://token.actions.githubusercontent.com`), `aud` (auditoriya: default'da repository egasining URL'i, bulutlar odatda o'zining qiymatini kutadi, masalan AWS uchun `sts.amazonaws.com`), `sub` (subject claim, workflow identifikatori) va qo'shimcha claim'lar: `repository`, `ref`, `environment`, `event_name`, `job_workflow_ref`, `runner_environment` va boshqalar.
 
 `sub` formati job qaysi kontekstda ishlaganiga bog'liq (hujjat bo'yicha):
 
