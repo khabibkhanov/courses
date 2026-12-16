@@ -231,7 +231,7 @@ Default'da PVC'lar StatefulSet o'chirilganda ham, kichraytirilganda ham saqlanad
 | `whenDeleted` | StatefulSet o'chirilsa PVC qoladi | PVC ham o'chadi |
 | `whenScaled` | kichraytirishda PVC qoladi | kamayib ketgan ordinal PVC'lari o'chadi |
 
-PVC o'chganda PV'ning taqdiri storage class `reclaimPolicy` (Delete yoki Retain) bilan belgilanadi (66-darslar). Eslatma: PVC retention faqat ordinal kichraytirish va StatefulSet o'chirilishida ishlaydi, pod oddiy qayta yaratilganda yoki node drain'da PVC o'chmaydi.
+PVC o'chganda PV'ning taqdiri storage class `reclaimPolicy` (Delete yoki Retain) bilan belgilanadi (68-dars). Eslatma: PVC retention faqat ordinal kichraytirish va StatefulSet o'chirilishida ishlaydi, pod oddiy qayta yaratilganda yoki node drain'da PVC o'chmaydi.
 
 ### StatefulSet nima emas
 

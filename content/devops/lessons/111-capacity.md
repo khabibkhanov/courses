@@ -164,7 +164,7 @@ export const options = {
 };
 ```
 
-Hujjat bo'yicha threshold muvaffaqiyatsiz bo'lsa k6 noldan farqli exit kod bilan tugaydi, shuning uchun uni CI'da darvoza sifatida ishlatish mumkin (36-darsda sifat darvozalari). Arrival-rate executor iteratsiyalar tezligini o'zi boshqaradi, shuning uchun iteratsiya oxiriga `sleep()` qo'yish shart emas. `preAllocatedVUs` yetarli bo'lmasa, k6 kerakli tezlikni ushlay olmaydi: kerakli VU soni iteratsiya davomiyligiga bog'liq va ko'pincha sinov-xato bilan topiladi (aynan Little qonuni: VU soni = rate x iteratsiya vaqti).
+Hujjat bo'yicha threshold muvaffaqiyatsiz bo'lsa k6 noldan farqli exit kod bilan tugaydi, shuning uchun uni CI'da darvoza sifatida ishlatish mumkin (36-darsda sifat darvozalari). Arrival-rate executor iteratsiyalar tezligini o'zi boshqaradi, shuning uchun iteratsiya oxiriga `sleep()` qo'yish shart emas. `preAllocatedVUs` yetarli bo'lmasa k6 `maxVUs` gacha qo'shimcha VU ochadi; `maxVUs` ham yetmasa, k6 kerakli tezlikni ushlay olmaydi va iteratsiyalarni tashlab yuboradi (`dropped_iterations`): kerakli VU soni iteratsiya davomiyligiga bog'liq va ko'pincha sinov-xato bilan topiladi (aynan Little qonuni: VU soni = rate x iteratsiya vaqti).
 
 Test turlari k6 hujjatidagi bo'yicha: **smoke** (kam yuk, skript va minimal holat to'g'riligi), **average-load** (odatiy production yuki), **stress** (o'rtachadan yuqori yuk), **soak** (uzoq muddat, soatlar, sizib ketish va degradatsiyani topish), **spike** (qisqa va keskin ko'tarilish), **breakpoint** (yuk tizim buzilguncha oshiriladi, sig'im chegarasini topish uchun). Tavsiya: smoke bilan boshlang, keyin oldinga o'ting, load patternni sodda tuting (ko'tarilish, plato, tushish).
 

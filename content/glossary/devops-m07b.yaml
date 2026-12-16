@@ -83,7 +83,7 @@
   course: devops
   lesson: 60
 - term: backoffLimit
-  uz: "Job'da xato pod'lar soni limiti (default 6). Qayta urinishlar orasida eksponensial kutish (10 s, 20 s, ... 6 daqiqagacha). Limitga yetganda Job Failed, sabab BackoffLimitExceeded."
+  uz: "Job'da xato pod'lar soni limiti (default 6). Qayta urinishlar orasida eksponensial kutish (10 s, 20 s, ... 10 daqiqagacha). Limitga yetganda Job Failed, sabab BackoffLimitExceeded."
   course: devops
   lesson: 60
 - term: CronJob

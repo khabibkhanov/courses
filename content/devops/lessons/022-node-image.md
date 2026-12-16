@@ -202,7 +202,7 @@ ERROR: process "/bin/sh -c npm ci" did not complete successfully: exit code: 243
 
 ### PID 1: signal, zombie va exec form
 
-Konteynerda Dockerfile'dagi buyruq PID 1 bo'ladi. Linux kursida ko'rganimizdek, kernel PID 1 uchun signal'larning default action'ini qo'llamaydi: handler o'rnatilmagan bo'lsa signal e'tiborsiz qoladi. `docker stop` SIGTERM yuboradi, `stop_timeout` (default 10 soniya) kutadi, so'ng SIGKILL (exit 137) (14-darsda `docker stop` va restart policy). Deploy paytida eski konteyner nega 10 soniya osilib turishi mana shu.
+Konteynerda Dockerfile'dagi buyruq PID 1 bo'ladi. Linux kursida ko'rganimizdek, kernel PID 1 uchun signal'larning default action'ini qo'llamaydi: handler o'rnatilmagan bo'lsa signal e'tiborsiz qoladi. `docker stop` SIGTERM yuboradi, `--stop-timeout` (default 10 soniya) kutadi, so'ng SIGKILL (exit 137) (14-darsda `docker stop` va restart policy). Deploy paytida eski konteyner nega 10 soniya osilib turishi mana shu.
 
 Shu yerda `CMD` ning ikki shakli hal qiladi (Dockerfile reference):
 

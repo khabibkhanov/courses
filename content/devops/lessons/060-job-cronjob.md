@@ -27,7 +27,7 @@ quiz:
       - "Pod cheksiz qayta yaratiladi, `backoffLimit` faqat ogohlantirish"
       - "1 ta pod yaratiladi, container uni ichida 2 marta qayta ishga tushadi"
     answer: 0
-    explain: "`restartPolicy: Never` da har xato yangi pod beradi: 1 + backoffLimit. Qayta urinishlar eksponensial kutish bilan (10 s, 20 s, 40 s, ... ko'pi bilan 6 daqiqa). Limitga yetganda Job `Failed` bo'ladi. Container ichida qayta ishga tushish `OnFailure` ga xos, `Never` ga emas."
+    explain: "`restartPolicy: Never` da har xato yangi pod beradi: 1 + backoffLimit. Qayta urinishlar eksponensial kutish bilan (10 s, 20 s, 40 s, ... ko'pi bilan 10 daqiqa). Limitga yetganda Job `Failed` bo'ladi. Container ichida qayta ishga tushish `OnFailure` ga xos, `Never` ga emas."
   - q: "CronJob har 5 daqiqada, `concurrencyPolicy: Forbid`, bitta ish 7 daqiqa davom etadi. 10:05 da boshlangan ish ketayotganda 10:10 tick keldi. Nima bo'ladi?"
     options:
       - "10:10 da ikkinchi Job parallel boshlanadi"
@@ -65,7 +65,7 @@ task:
   prompt: |
     Job va CronJob'ning deterministik qoidalarini kodga aylantiring:
 
-    - `retryDelay(retry)` - `retry`-chi qayta urinishdan oldingi kutish (soniya, `retry >= 1`): 10, 20, 40, ... , lekin 360 dan oshmaydi.
+    - `retryDelay(retry)` - `retry`-chi qayta urinishdan oldingi kutish (soniya, `retry >= 1`): 10, 20, 40, ... , lekin 600 dan oshmaydi.
     - `maxPods(backoffLimit)` - `restartPolicy: Never` va har urinish xato bo'lganda Job eng ko'pi bilan nechta pod yaratadi: `backoffLimit + 1`.
     - `waves(completions, parallelism)` - hammasi muvaffaqiyatli bo'lsa, ish nechta ketma-ket to'lqinda tugaydi: `ceil(completions / parallelism)`.
     - `onTick(policy, running)` - jadval vaqti keldi, oldingi Job `running` yoki yo'q. `Allow` doim `"start"`. `Forbid`: ishlayotgan bo'lsa `"skip"`, aks holda `"start"`. `Replace`: ishlayotgan bo'lsa `"replace"`, aks holda `"start"`.
@@ -74,7 +74,7 @@ task:
     Starter qiymatlarni to'g'ri qaytarmaydi.
   lang: ts
   starter: |
-    // n-chi qayta urinishdan oldingi kutish: 10, 20, 40, ... 360 dan oshmaydi.
+    // n-chi qayta urinishdan oldingi kutish: 10, 20, 40, ... 600 dan oshmaydi.
     function retryDelay(retry: number): number {
       // TODO
       return 10;
@@ -106,9 +106,9 @@ task:
 
     console.log(retryDelay(3), maxPods(2), waves(6, 2), onTick("Forbid", true), canStartLate(300, 120));
   solution: |
-    // n-chi qayta urinishdan oldingi kutish: 10, 20, 40, ... 360 dan oshmaydi.
+    // n-chi qayta urinishdan oldingi kutish: 10, 20, 40, ... 600 dan oshmaydi.
     function retryDelay(retry: number): number {
-      return Math.min(10 * 2 ** (retry - 1), 360);
+      return Math.min(10 * 2 ** (retry - 1), 600);
     }
 
     // restartPolicy: Never, hammasi xato: nechta pod.
@@ -134,13 +134,13 @@ task:
 
     console.log(retryDelay(3), maxPods(2), waves(6, 2), onTick("Forbid", true), canStartLate(300, 120));
   solutionNotes: |
-    - Qayta urinishlar eksponensial kutish bilan: 10 s, 20 s, 40 s, ... va 6 daqiqada to'xtaydi. Shuning uchun katta `backoffLimit` kutishni cheksiz uzaytirmaydi, lekin Job uzoq vaqt `Running` ko'rinishi mumkin. Kutishni qisqartirish kerak bo'lsa `activeDeadlineSeconds` bilan umumiy vaqtni cheklang.
+    - Qayta urinishlar eksponensial kutish bilan: 10 s, 20 s, 40 s, ... va 10 daqiqada to'xtaydi. Shuning uchun katta `backoffLimit` kutishni cheksiz uzaytirmaydi, lekin Job uzoq vaqt `Running` ko'rinishi mumkin. Kutishni qisqartirish kerak bo'lsa `activeDeadlineSeconds` bilan umumiy vaqtni cheklang.
     - `restartPolicy: Never` da har xato yangi pod beradi, shuning uchun jami `backoffLimit + 1` pod. `OnFailure` da esa container shu pod ichida qayta ishga tushadi.
     - `waves` ideal holatni hisoblaydi: haqiqatda har pod turli vaqt oladi, shuning uchun controller yangi pod'ni oldingisi tugashi bilan yaratadi (laboratoriyada `0 0 11 11 16 16`).
     - `Forbid` o'tkazib yuborilgan tick'ni keyin kechikib boshlashi mumkin, `Replace` esa ishlayotgan Job'ni o'chiradi, shuning uchun Replace faqat qayta boshlash xavfsiz bo'lgan ishlarga mos.
     - `startingDeadlineSeconds` bo'lmasa, kechikib boshlash vaqt bo'yicha cheklanmaydi: controller eng so'nggi o'tkazib yuborilgan jadval uchun Job yaratadi.
   checklist:
-    - "`retryDelay` ikki barobar o'sadi va 360 da to'xtaydi"
+    - "`retryDelay` ikki barobar o'sadi va 600 da to'xtaydi"
     - "`maxPods` = `backoffLimit + 1`"
     - "`waves` yuqoriga yaxlitlaydi"
     - "`onTick` uch siyosatni to'g'ri ajratadi"
@@ -199,7 +199,7 @@ Asosiy maydonlar:
 - `parallelism` (default 1): bir vaqtda nechta pod.
 - `completionMode: Indexed`: har pod 0 dan `completions - 1` gacha indeks oladi (`JOB_COMPLETION_INDEX` env va pod nomida). Bu ish bo'laklarga bo'linganda foydali: pod o'z shardini indeksdan biladi.
 - `backoffLimit` (default 6): xato pod'lar soni limitga yetsa, Job `Failed` bo'ladi, sabab `BackoffLimitExceeded`.
-- Qayta urinishlar orasidagi kutish eksponensial: 10 s, 20 s, 40 s va hokazo, ko'pi bilan 6 daqiqa.
+- Qayta urinishlar orasidagi kutish eksponensial: 10 s, 20 s, 40 s va hokazo, ko'pi bilan 10 daqiqa.
 - `activeDeadlineSeconds`: Job'ning umumiy ishlash vaqti chegarasi. Chegaraga yetsa, ishlayotgan pod'lar to'xtatiladi va Job `Failed` bo'ladi (`DeadlineExceeded`), `backoffLimit` e'tiborga olinmaydi.
 - `ttlSecondsAfterFinished`: tugagan Job (va pod'lari) shuncha soniyadan keyin avtomatik o'chiriladi. Aks holda ular qoladi va minglab Job to'planib, API serverni og'irlashtiradi.
 - `suspend`: Job'ni to'xtatib turish (pod'lar o'chiriladi, Job qoladi).
@@ -427,7 +427,7 @@ O'tkazib yuborilgan uch tick (10:05, 10:10, 10:15) uchun uchta Job emas: faqat e
 Qayta urinish kutishi, pod soni, to'lqinlar va concurrencyPolicy qarorlarini o'zingiz yozing.
 
 ```ops run
-// n-chi qayta urinishdan oldingi kutish: 10, 20, 40, ... 360 dan oshmaydi.
+// n-chi qayta urinishdan oldingi kutish: 10, 20, 40, ... 600 dan oshmaydi.
 function retryDelay(retry: number): number {
   // TODO
   return 10;
@@ -462,7 +462,7 @@ console.log(retryDelay(3), maxPods(2), waves(6, 2), onTick("Forbid", true), canS
 
 ```ops test
 check("retryDelay: 10, 20, 40", () => retryDelay(1) === 10 && retryDelay(2) === 20 && retryDelay(3) === 40);
-check("retryDelay: 6-urinish 320, 7 dan boshlab 360 cheklov", () => retryDelay(6) === 320 && retryDelay(7) === 360 && retryDelay(12) === 360);
+check("retryDelay: 6-urinish 320, 7 dan boshlab 600 cheklov", () => retryDelay(6) === 320 && retryDelay(7) === 600 && retryDelay(12) === 600);
 check("maxPods: backoffLimit + 1", () => maxPods(2) === 3 && maxPods(6) === 7 && maxPods(0) === 1);
 check("waves: yuqoriga yaxlitlanadi", () => waves(6, 2) === 3 && waves(5, 2) === 3 && waves(4, 10) === 1);
 check("Allow doim start", () => onTick("Allow", true) === "start" && onTick("Allow", false) === "start");
@@ -592,7 +592,7 @@ Ish 78 s, tick 60 s: har ikkinchi tick `JobAlreadyActive` bilan o'tkazib yuboril
 ## Xulosa
 
 - DaemonSet har mos node'da bitta pod ushlab turadi; node qo'shilsa pod keladi. Node holati taint'lariga toleration avtomatik qo'shiladi, maxsus taint uchun o'zingiz yozasiz.
-- Job oxiriga yetadigan ish: `completions`, `parallelism`, Indexed rejimi; xatolarda `backoffLimit` gacha eksponensial kutish (10 s dan 6 daqiqagacha) bilan qayta urinadi.
+- Job oxiriga yetadigan ish: `completions`, `parallelism`, Indexed rejimi; xatolarda `backoffLimit` gacha eksponensial kutish (10 s dan 10 daqiqagacha) bilan qayta urinadi.
 - `restartPolicy` faqat `Never` (har xato yangi pod) yoki `OnFailure` (shu pod ichida restart). `activeDeadlineSeconds` va `ttlSecondsAfterFinished` ishni chegaralaydi va tozalaydi.
 - CronJob jadval bo'yicha Job yaratadi: `concurrencyPolicy` (`Allow`, `Forbid`, `Replace`), `startingDeadlineSeconds`, `suspend`, tarix limitlari va `timeZone` bilan boshqariladi.
 - Kafolat "aynan bir marta" emas: Job kamida bir marta, CronJob esa tick'ni o'tkazib yuborishi yoki (kam hollarda) ikki marta ishga tushirishi mumkin, shuning uchun ish idempotent bo'lishi kerak.

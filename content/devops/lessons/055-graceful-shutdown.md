@@ -238,7 +238,7 @@ Pod'dagi konteynerlar SIGTERM'ni har xil vaqtda va ixtiyoriy tartibda oladi (run
 
 ### EndpointSlice: ready, serving, terminating
 
-Endpoint uch shartga ega (EndpointSlice API, stable 1.26 dan):
+Endpoint uch shartga ega (EndpointSlice API 1.21 dan stable, bu shartlar esa 1.26 dan):
 
 - `serving`: endpoint javob berishga tayyor. Pod endpoint'lari uchun bu pod'ning `Ready` sharti.
 - `terminating`: pod'ga `deletionTimestamp` qo'yilgan. Konteynerlar hali chiqmagan bo'lishi mumkin.
