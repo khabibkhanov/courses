@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Quiz as QuizData } from "@/lib/content/schema";
 import { saveProgress, useProgress } from "@/lib/progress";
+import { SaveProgressPrompt } from "./progress-saving";
 
 type Props = { course: string; n: number; quiz: QuizData; hasNext: boolean };
 
@@ -125,6 +126,7 @@ export function Quiz({ course, n, quiz: raw, hasNext }: Props) {
         )}
         {!allAnswered && !checked && <span className="text-sm text-muted">Hamma savolga javob bering</span>}
       </div>
+      {checked && <SaveProgressPrompt />}
     </section>
   );
 }

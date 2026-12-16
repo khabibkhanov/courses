@@ -48,7 +48,72 @@ function renumber(course: string, value: CourseProgress, from: number): CoursePr
     .reduce((acc, step) => renumberKeys(acc, step, ({ exercises: _e, checklist: _c, answer: _a, ...rest }) => rest), value);
 }
 
+/**
+ * Progressni saqlash o'quvchi tanlovi bilan (kalit `progress-save`: "on" / "off"). Tanlov yo'q bo'lsa:
+ * brauzerda avvaldan progress bor bo'lsa - yoqilgan (mavjud o'quvchilar hech narsa yo'qotmaydi), aks holda o'chiq.
+ * O'chiq paytda progress faqat shu tab xotirasida turadi va sahifa yangilanganda yo'qoladi.
+ */
+const SAVE_KEY = "progress-save";
+let saving: boolean | null = null;
+const savingListeners = new Set<() => void>();
+
+const isProgressKey = (k: string) => k.startsWith("progress:") || Object.values(LEGACY).includes(k);
+
+function storedKeys(): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && isProgressKey(k)) out.push(k);
+  }
+  return out;
+}
+
+export function isSavingProgress(): boolean {
+  if (saving === null) {
+    try {
+      const v = localStorage.getItem(SAVE_KEY);
+      saving = v ? v === "on" : storedKeys().length > 0;
+    } catch {
+      saving = false;
+    }
+  }
+  return saving;
+}
+
+/** Yoqilganda shu paytgacha xotiradagi progress yoziladi; o'chirilganda brauzerdagi progress o'chiriladi. */
+export function setSavingProgress(on: boolean) {
+  try {
+    localStorage.setItem(SAVE_KEY, on ? "on" : "off");
+    if (!on) storedKeys().forEach((k) => localStorage.removeItem(k));
+  } catch {
+    // localStorage yo'q: tanlov faqat shu sessiyada amal qiladi.
+  }
+  saving = on;
+  if (on) for (const [course, value] of cache) if (value !== EMPTY) write(course, value);
+  savingListeners.forEach((l) => l());
+}
+
+function subscribeSaving(listener: () => void) {
+  savingListeners.add(listener);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === SAVE_KEY || e.key === null) {
+      saving = null;
+      listener();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    savingListeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+export function useSavingProgress(): boolean {
+  return useSyncExternalStore(subscribeSaving, isSavingProgress, () => true);
+}
+
 function write(course: string, value: CourseProgress): boolean {
+  if (!isSavingProgress()) return false;
   try {
     localStorage.setItem(key(course), JSON.stringify(value));
     return true;
@@ -149,6 +214,8 @@ export function importProgress(course: string, raw: string): number {
   // Eski saytlar qayta raqamlashdan oldingi raqamlar bilan yuboradi.
   const parsed = parse(raw);
   if (!parsed) return 0;
+  // Eski saytdan progress olib kelish - saqlashni xohlagani: yoqiladi.
+  if (!isSavingProgress()) setSavingProgress(true);
   const incoming = renumber(course, parsed, 0);
   const merged = { ...read(course) };
   let added = 0;
