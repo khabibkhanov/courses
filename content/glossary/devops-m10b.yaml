@@ -32,6 +32,7 @@
   course: devops
   lesson: 82
 - term: canary analysis
+  aliases: [metrika tahlili]
   uz: "Canary versiyaning xato ulushi va latency kabi metrikalarini chegara yoki stable versiya bilan avtomatik solishtirish. Natijaga qarab trafik ulushi oshadi yoki canary orqaga qaytariladi."
   course: devops
   lesson: 82

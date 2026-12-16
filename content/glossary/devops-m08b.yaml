@@ -26,6 +26,7 @@
   course: devops
   lesson: 68
 - term: dynamic provisioning
+  aliases: [dinamik provisioning]
   uz: "PVC yaratilganda provisioner unga mos PV va storage'ni o'zi yaratishi. Administrator oldindan PV tayyorlashi shart emas."
   course: devops
   lesson: 68

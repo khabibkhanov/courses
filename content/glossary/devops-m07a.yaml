@@ -7,7 +7,6 @@
   course: devops
   lesson: 52
 - term: rollout
-  aliases: [rolling update]
   uz: "Deployment'ning pod template o'zgarganda eski ReplicaSet'dan yangisiga bosqichma-bosqich o'tishi. maxSurge va maxUnavailable chegaralari ichida eskisi kamayadi, yangisi oshadi."
   course: devops
   lesson: 53
@@ -76,7 +75,6 @@
   course: devops
   lesson: 56
 - term: node-pressure eviction
-  aliases: [eviction]
   uz: "Node'da xotira yoki disk kabi resurs chegaradan pastga tushganda kubelet pod'larni chiqarib yuborishi. Birinchi bo'lib sarfi request'idan oshgan BestEffort va Burstable pod'lar tanlanadi."
   course: devops
   lesson: 56

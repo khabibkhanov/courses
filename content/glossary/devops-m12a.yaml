@@ -38,6 +38,7 @@
   course: devops
   lesson: 95
 - term: pull model
+  aliases: [Prometheus pull modeli]
   uz: "Metrikani server o'zi ilovadan olib turadigan model (push'ning teskarisi). Foydasi: up bepul, markaziy nazorat, endpoint'ni qo'lda tekshirish mumkin."
   course: devops
   lesson: 95

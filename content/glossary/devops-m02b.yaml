@@ -4,7 +4,7 @@
   course: devops
   lesson: 12
 - term: image index
-  aliases: [manifest list, image index'ga, image index'ni]
+  aliases: [image index'ga, image index'ni]
   uz: "Bitta tag ostida bir nechta platforma (os, architecture, variant) uchun manifest digest'larini sanaydigan manifest. Pull mijozning platformasiga mosini tanlaydi; multi-arch image shu orqali beriladi."
   course: devops
   lesson: 12
@@ -22,7 +22,6 @@
   course: devops
   lesson: 13
 - term: containerd-shim
-  aliases: [shim]
   uz: "Har konteyner uchun alohida jarayon (`containerd-shim-runc-v2`): runc chiqib ketgach konteyner jarayoniga ota bo'lib qoladi, stdio va exit kodni ushlab turadi. Daemon qayta ishga tushsa ham konteyner jarayoni shim ostida yashaydi."
   course: devops
   lesson: 13

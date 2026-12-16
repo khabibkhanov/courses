@@ -62,7 +62,6 @@
   course: devops
   lesson: 80
 - term: pull modeli
-  aliases: [pull model]
   uz: "Deploy usuli: klaster ichidagi agent Git'dan o'zgarishni o'zi oladi va qo'llaydi. Klaster kaliti CI'ga berilmaydi, drift esa agent tomonidan doimiy ko'riladi."
   course: devops
   lesson: 80

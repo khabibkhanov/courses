@@ -72,7 +72,7 @@
   course: devops
   lesson: 50
 - term: pod conditions
-  aliases: [Pod conditions]
+  aliases: [Pod conditions, conditions]
   uz: "Pod'ning bosqichlarini ko'rsatadigan belgilar: PodScheduled, Initialized, ContainersReady, Ready. Har biri True, False yoki Unknown."
   course: devops
   lesson: 50

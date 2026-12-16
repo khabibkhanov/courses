@@ -99,7 +99,6 @@
   course: devops
   lesson: 40
 - term: zarar doirasi
-  aliases: [blast radius]
   uz: "Xato yoki yomon versiya ta'sir qiladigan foydalanuvchilar va tizim qismlari miqdori. Deploy strategiyasi va kesh yoki token huquqlari uni belgilaydi."
   course: devops
   lesson: 40

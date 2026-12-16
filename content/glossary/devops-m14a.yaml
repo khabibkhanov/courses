@@ -96,7 +96,7 @@
   course: devops
   lesson: 117
 - term: privileged konteyner
-  aliases: [privileged pod, privileged: true]
+  aliases: [privileged pod, "privileged: true"]
   uz: "`securityContext.privileged: true` konteyneri: deyarli barcha capability va qurilmalarga ega, ko'p himoya o'chadi. Baseline va restricted profillar uni taqiqlaydi."
   course: devops
   lesson: 117
