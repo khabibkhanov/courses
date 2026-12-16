@@ -13,11 +13,11 @@ quiz:
   - q: "Jamoa yangi `worker` batch yozuvchisini main'ga merge qildi, deploy qildi va flag orqali faqat 5% tenant uchun yoqdi. Ikki soatdan keyin PostgreSQL'da lock'lar ko'paydi. Eng tez va xavfsiz javob nima?"
     options:
       - "Image'ni oldingi versiyaga rollback qilish, chunki flag faqat test uchun"
-      - "Flag'ni o'chirish (kill switch): kod production'da qoladi, lekin yangi yo'l ishlatilmaydi va redeploy yoki yangi image kerak emas"
+      - "Flag'ni o'chirish (kill switch): kod production'da qoladi, lekin yangi yo'l ishlatilmaydi va yangi image yig'ish, deploy yoki rollout kutish kerak emas"
       - "Hamma pod'larni qayta ishga tushirish"
       - "PostgreSQL'ni masshtablash"
     answer: 1
-    explain: "Deploy va release ajratilgan: kod allaqachon production'da, qaror esa flag qiymatida. Flag'ni o'chirish soniyalarda (provayder yetkazish vaqti bilan) ta'sir qiladi va yangi image yig'ish, deploy qilish va rollout kutishni talab qilmaydi. Rollback ham ishlaydi, lekin sekinroq va migratsiyalarga bog'liq."
+    explain: "Deploy va release ajratilgan: kod allaqachon production'da, qaror esa flag qiymatida. Flag'ni o'chirish provayderning yetkazish vaqti bilan ta'sir qiladi (provayderga bog'liq: soniyalardan minutgacha) va yangi image yig'ish, deploy qilish va rollout kutishni talab qilmaydi. Rollback ham ishlaydi, lekin sekinroq va migratsiyalarga bog'liq."
   - q: "`ops.flags` modelida foizli rollout 10% dan 25% ga o'zgartirildi. Nima kutiladi?"
     options:
       - "Foydalanuvchilarning yarmi variantini o'zgartiradi, chunki hash qayta hisoblanadi"
@@ -41,7 +41,7 @@ quiz:
       - "Hech biri yangilanmaydi, pod'ni qayta ishga tushirish kerak"
       - "Faqat (a) volume yangilanadi; `subPath` va env pod qayta ishga tushguncha eski qiymatni ko'rsatadi"
     answer: 3
-    explain: "Real k3s klasterida o'lchandi: volume ichidagi fayl 1-2 soniyada yangilandi, `subPath` fayl va env eski qiymatda qoldi (70 soniyadan keyin ham). Kubernetes hujjati ham `subPath` mount ConfigMap yangilanishini olmasligini aytadi, env o'zgaruvchilar esa konteyner ishga tushganda o'qiladi."
+    explain: "Real k3s klasterida o'lchandi: volume ichidagi fayl 44-82 soniyadan keyin yangilandi, `subPath` fayl va env eski qiymatda qoldi (volume yangilangach 70 soniya kutilganda ham). Kubernetes hujjati ham `subPath` mount ConfigMap yangilanishini olmasligini aytadi, env o'zgaruvchilar esa konteyner ishga tushganda o'qiladi."
   - q: "Release toggle uch oy oldin 100% ga chiqarilgan, lekin kodda hali `if (flag)` bor. Qaysi xulosa to'g'ri?"
     options:
       - "Zarari yo'q, flag kod yo'lini tezlashtiradi"
@@ -207,23 +207,26 @@ Toggle inventory'dir: har biri egasi, sanasi va olib tashlash rejasi bilan. Hodg
 
 ## Misol: ConfigMap, baholash va rollout hisoboti
 
-Real tajriba: k3s, namespace `l83` (keyin o'chirildi). `flags` ConfigMap'ida `new-batch-writer: "off"`. Birinchi pod uni volume sifatida `/flags` ga ulaydi. Qiymat `on` ga o'zgartirilgach fayl necha soniyada yangilanishini o'lchaymiz:
+Real tajriba: k3s, namespace `l83` (keyin o'chirildi). `flags` ConfigMap'ida `new-batch-writer: "off"`. Pod uni volume sifatida `/flags` ga ulaydi. Qiymatni navbat bilan `on` va `off` ga o'zgartirib, pod ichidagi fayl yangilanguncha necha soniya o'tishini 6 marta o'lchadik (har 0.5 soniyada `kubectl exec ... cat`):
 
 ```bash
 export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
-kubectl -n l83 exec api -- cat /flags/new-batch-writer
-s=$(date +%s); kubectl -n l83 patch cm flags --type merge -p '{"data":{"new-batch-writer":"on"}}'
-# fayl 'on' bo'lguncha har soniya o'qiymiz
-for i in $(seq 150); do [ "$(kubectl -n l83 exec api -- cat /flags/new-batch-writer)" = on ] && break; sleep 1; done
-echo "o'zgarish ko'rindi: $(( $(date +%s) - s )) s"
+s=$(date +%s.%N)
+kubectl -n l83 patch cm flags --type merge -p '{"data":{"new-batch-writer":"on"}}'
+until [ "$(kubectl -n l83 exec api -- cat /flags/new-batch-writer)" = on ]; do sleep 0.5; done
+echo "$(echo "$(date +%s.%N) - $s" | bc) s"       # 6 marta, on va off navbatma-navbat
 ```
 
 ```text
-off
-o'zgarish ko'rindi: 2 s
+trial 1: 43.988356496 s
+trial 2: 69.977424846 s
+trial 3: 81.940317648 s
+trial 4: 56.212572306 s
+trial 5: 54.666409879 s
+trial 6: 72.956574191 s
 ```
 
-Bir tugunli k3s'da volume 2 soniyada yangilandi. Bu o'lchov faqat shu muhit uchun: ko'p tugunli klasterda kubelet sync davri va cache sababli kechikish uzoqroq bo'lishi mumkin. Ikkinchi pod bir vaqtda uch yo'lni sinaydi: volume, `subPath` fayl va `configMapKeyRef` env o'zgaruvchi:
+Fayl 44 dan 82 soniyagacha kechikib yangilandi. Bu ConfigMap volume'ning eventual consistency'si: hujjatga ko'ra kechikish kubelet sync davri va cache tarqalish kechikishi yig'indisiga teng bo'lishi mumkin. Bu darsni tayyorlashda yana bir marta o'lchaganda 2 soniya ham, 75 soniya ham chiqdi: kechikish kubelet sync fazasiga bog'liq va oldindan aytib bo'lmaydi. "Flagni o'zgartirdim, darhol ishlaydi" deb o'ylash xato: ConfigMap orqali flag yetkazish minut darajasidagi kechikishga ega. Ikkinchi pod bir vaqtda uch yo'lni sinaydi: volume, `subPath` fayl va `configMapKeyRef` env o'zgaruvchi:
 
 ```yaml
     env:
@@ -243,11 +246,10 @@ echo "dir=$(kubectl -n l83 exec api2 -- cat /flags/new-batch-writer) subPath=$(k
 ```
 
 ```text
-dir yangilandi: 1 s
 dir=off subPath=on env=on
 ```
 
-Volume (`dir`) `off` bo'ldi va 1 soniyada ko'rindi, `subPath` bilan ulangan fayl va env o'zgaruvchi `on` da qoldi. Bu hujjatdagi qoidaga mos: `subPath` mount yangilanishni olmaydi, env faqat konteyner start'ida o'qiladi. Natija: ConfigMap'ni flag manbai sifatida ishlatsangiz, fayl volume sifatida (butun papka) ulang va SDK/provider uni qayta o'qisin; env va `subPath` flag'lari faqat redeploy bilan o'zgaradi, ya'ni ular flag emas, konfiguratsiya.
+Volume (`dir`) `off` bo'ldi, `subPath` bilan ulangan fayl va env o'zgaruvchi esa `on` da qoldi. Bu hujjatdagi qoidaga mos: `subPath` mount yangilanishni olmaydi, env faqat konteyner start'ida o'qiladi. Natija: ConfigMap'ni flag manbai sifatida ishlatsangiz, fayl volume sifatida (butun papka) ulang va SDK/provider uni qayta o'qisin; kechikish minut darajasida bo'lishini hisobga oling. Env va `subPath` flag'lari faqat redeploy bilan o'zgaradi, ya'ni ular flag emas, konfiguratsiya. Soniyalarda ta'sir qilishi kerak bo'lgan kill switch uchun polling yoki streaming provider (flagd, Unleash kabi) kerak.
 
 Endi baholash. `ops.flags.evaluate` OpenFeature reason nomlarini ishlatadi. Flag'da ikkita qoida (ichki jamoa, UZ'dagi pilot tenant'lar) va 10% foizli rollout bor:
 
@@ -370,7 +372,7 @@ check("ikki flag bog'liq emas: ikkalasi ham yoqilganlar 10% * 10% = 1% atrofida"
 
 - **Flag inventory.** Har flag: egasi, turi (release, ops, experiment, permissioning), yaratilgan sana, olib tashlash sanasi. Muddati o'tgan release toggle'lar uchun alert yoki test.
 - **Qaror izi.** Hook yoki middleware orqali har baholashning variant, reason va flag key'ini log va trace'ga yozing (kardinallik: `tenant` emas, `variant` label'i). Qaysi so'rov qaysi yo'ldan o'tganini bilmasdan xatoni tushuntirib bo'lmaydi.
-- **Kill switch mashqi.** Production'dagi ops toggle'larni muntazam sinab ko'ring: o'chirish necha soniyada hamma pod'larda ta'sir qiladi? Provayder polling oralig'i va ConfigMap volume kechikishini o'lchang.
+- **Kill switch mashqi.** Production'dagi ops toggle'larni muntazam sinab ko'ring: o'chirish necha soniyada hamma pod'larda ta'sir qiladi? Provayder polling oralig'i va ConfigMap volume kechikishini (yuqorida 44-82 soniya) o'lchang.
 - **Default'lar.** Har chaqiruvdagi default qiymat eski, sinalgan yo'l bo'lsin. `FLAG_NOT_FOUND`, `PROVIDER_NOT_READY` va `TYPE_MISMATCH` xatolari sonini kuzating: u konfiguratsiya yoki integratsiya muammosi belgisi.
 - **Rollout tartibi.** Ichki foydalanuvchilar, pilot tenant'lar, 5%, 25%, 100%; har qadam oldidan metrika (xato ulushi, latency, yozuv kechikishi) yaxshi ekanini tekshiring. Salt'ni rollout paytida o'zgartirmang.
 - **Checklist.** Flag egasi va muddati bor; default xavfsiz; kalit barqaror (tenant yoki device ID); variant telemetriyaga yoziladi; kill switch sinalgan; ConfigMap flag volume sifatida ulangan (env yoki `subPath` emas); flag 100% ga chiqqach kod va flag o'chiriladi.
@@ -381,5 +383,5 @@ check("ikki flag bog'liq emas: ikkalasi ham yoqilganlar 10% * 10% = 1% atrofida"
 - Toggle'lar to'rt turga bo'linadi (release, experiment, ops, permissioning) va umri hamda dinamikasi farq qiladi; release toggle qisqa yashashi va olib tashlanishi kerak.
 - OpenFeature vendor'dan mustaqil API beradi: typed client, provider, evaluation context (`targetingKey`), hook'lar va `reason` bilan details. Xatoda default qiymat qaytadi, shuning uchun default xavfsiz bo'lsin.
 - Foizli rollout bucket'i hash(flag key, salt, kalit) dan chiqadi: sticky, monoton va flag'lar orasida mustaqil. Kalit barqaror bo'lishi shart.
-- ConfigMap'dagi flag volume sifatida yangilanadi (bu klasterda 1-2 soniya), `subPath` va env esa pod qayta ishga tushguncha eski qiymatda qoladi.
+- ConfigMap'dagi flag volume sifatida yangilanadi, lekin kechikish bilan (bu klasterda 6 o'lchovda 44-82 soniya), `subPath` va env esa pod qayta ishga tushguncha eski qiymatda qoladi.
 - Flag sxema o'zgarishini hal qilmaydi va xavfsizlik chegarasi emas; toggle qarzi inventory, muddat va olib tashlash bilan boshqariladi.

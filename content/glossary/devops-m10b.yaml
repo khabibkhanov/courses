@@ -1,0 +1,66 @@
+- term: ApplicationSet
+  uz: "Argo CD resursi: generator (masalan git repo'dagi papkalar ro'yxati) asosida har muhit yoki klaster uchun bittadan `Application` yaratadi. Yangi muhit qo'shish papka qo'shishga teng bo'ladi."
+  course: devops
+  lesson: 81
+- term: ImageUpdateAutomation
+  uz: "Flux resursi: `ImagePolicy` tanlagan yangi image tag'ini Git'dagi manifestga (marker'li maydonlarga) yozib, commit va push qiladi. Staging'ga promotion'ni avtomatlashtirishda ishlatiladi."
+  course: devops
+  lesson: 81
+- term: sync window
+  aliases: [sync window'lar]
+  uz: "Argo CD'da sync'lar ruxsat etilgan (`allow`) yoki bloklangan (`deny`) vaqt oynasi: cron jadvali va davomiylik bilan beriladi. Faol deny window mos allow window'ni bosadi."
+  course: devops
+  lesson: 81
+- term: progressive delivery
+  uz: "Yangi versiyani trafikning kichik ulushidan boshlab bosqichma-bosqich oshirish, har bosqichda metrikalarni avtomatik tahlil qilish va yomon bo'lsa orqaga qaytarish. Canary va blue-green'ning avtomatlashtirilgan shakli."
+  course: devops
+  lesson: 82
+- term: Argo Rollouts
+  uz: "Kubernetes controller: `Rollout` resursi Deployment o'rnini bosadi va canary hamda blue-green strategiyalarini qadamlar (`steps`) va metrika tahlili bilan boshqaradi."
+  course: devops
+  lesson: 82
+- term: Flagger
+  uz: "Flux loyihasidagi progressive delivery operatori: mavjud Deployment ustiga `Canary` resursi qo'yiladi, Flagger primary nusxa yaratadi, trafikni bosqichma-bosqich o'tkazadi va metrikalar yomon bo'lsa orqaga qaytaradi."
+  course: devops
+  lesson: 82
+- term: AnalysisTemplate
+  uz: "Argo Rollouts resursi: qaysi metrikani (masalan Prometheus so'rovi), qanday muvaffaqiyat sharti (`successCondition`) va limitlar (`failureLimit`) bilan o'lchashni tasvirlovchi shablon."
+  course: devops
+  lesson: 82
+- term: AnalysisRun
+  uz: "`AnalysisTemplate`ning bajarilgan nusxasi (Job kabi). Natijasi `Successful`, `Failed` yoki `Inconclusive` bo'ladi va Rollout'ning davom etishi, abort qilinishi yoki to'xtab turishini belgilaydi."
+  course: devops
+  lesson: 82
+- term: canary analysis
+  uz: "Canary versiyaning xato ulushi va latency kabi metrikalarini chegara yoki stable versiya bilan avtomatik solishtirish. Natijaga qarab trafik ulushi oshadi yoki canary orqaga qaytariladi."
+  course: devops
+  lesson: 82
+- term: feature flag
+  aliases: [feature flag'lar, feature toggle]
+  uz: "Kod yo'lini runtime'da tanlaydigan shart, qiymati konfiguratsiyadan keladi. Deploy'ni release'dan ajratadi: yangi kod o'chirilgan holda production'ga tushadi va keyin bosqichma-bosqich yoqiladi."
+  course: devops
+  lesson: 83
+- term: release toggle
+  uz: "Tugallanmagan yoki yangi funksiyani main'ga yashirib qo'yish uchun qisqa umrli flag. To'liq yoqilgach flag va eski kod yo'li olib tashlanishi kerak."
+  course: devops
+  lesson: 83
+- term: kill switch
+  uz: "Muammo chiqqanda funksiyani tezda o'chirish uchun ops toggle. Redeploy talab qilmaydi, lekin ta'sir qilish vaqti flag yetkazish usuliga bog'liq."
+  course: devops
+  lesson: 83
+- term: OpenFeature
+  uz: "CNCF'ning vendor'dan mustaqil feature flag standarti: typed client, provider, evaluation context, hook'lar va reason bilan evaluation details. Provider almashsa ilova kodi o'zgarmaydi."
+  course: devops
+  lesson: 83
+- term: evaluation context
+  uz: "Flag baholash uchun beriladigan ma'lumot: targeting key va atributlar (tenant, plan, mamlakat). Targeting qoidalari va foizli rollout shu ma'lumotga qarab variant tanlaydi."
+  course: devops
+  lesson: 83
+- term: targeting key
+  uz: "Evaluation context'dagi baholash sub'ektini (foydalanuvchi, tenant, qurilma) aniqlovchi kalit. Foizli rollout bucket'i undan hisoblanadi, shuning uchun barqaror bo'lishi kerak."
+  course: devops
+  lesson: 83
+- term: toggle qarzi
+  uz: "Olib tashlanmagan eskirgan flag'lar to'planishi: ortiqcha kod yo'llari, test kombinatsiyalari va tasodifiy buzilish xavfi. Flag'ga egasi va muddat berish bilan boshqariladi."
+  course: devops
+  lesson: 83

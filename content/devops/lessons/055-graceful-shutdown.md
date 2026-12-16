@@ -145,7 +145,7 @@ task:
 
 `ingest-api` ning yangi versiyasi rolling update bilan chiqarilmoqda. Dashboard'da har deploy paytida 5-10 soniyalik xato to'lqini ko'rinadi: ba'zi mijozlar `502`, ba'zilari `connection reset by peer` oladi. Yangi pod'lar sog'lom, eski pod'lar toza o'chiriladi, 53-darsdagi `maxUnavailable: 0` ham qo'yilgan, mavjudlik hech qachon kamaymaydi. Xatolar baribir bor. Boshqa safar Node.js ilovasi SIGTERM handler'i bilan yozilgan, lekin pod har safar to'liq 30 soniya `Terminating` turadi va exit kodi 137: handler hech qachon ishlamaydi.
 
-Ikkala belgi bitta savolga olib keladi: pod o'chirilganda aslida nima bo'ladi va qaysi tartibda. Javobdagi muhim narsa shuki, "pod o'chirildi" bitta voqea emas. Konteynerni to'xtatish (kubelet ishi) va pod'ni trafikdan chiqarish (control plane va kube-proxy ishi) bir vaqtda, bir-biridan bexabar ketadi va tarmoqqa yetib borish tezligi har xil. Bu darsda shu ikki yo'lni manba kodi, laboratoriya va real klaster bilan ajratamiz va `terminationGracePeriodSeconds` hamda `preStop` qanday birgalikda ishlashini hisoblaymiz.
+Ikkala belgi bitta savolga olib keladi: pod o'chirilganda aslida nima bo'ladi va qaysi tartibda. Javobdagi muhim narsa shuki, "pod o'chirildi" bitta voqea emas. Konteynerni to'xtatish (kubelet ishi) va pod'ni trafikdan chiqarish (control plane va kube-proxy ishi) bir vaqtda, bir-biridan bexabar ketadi va tarmoqqa yetib borish tezligi har xil. Ilovaning kutilgan tarzda to'xtashi (yangi so'rovni qabul qilmaslik, joriylarini tugatish, ulanishlarni yopish) graceful shutdown deyiladi. Bu darsda shu ikki yo'lni manba kodi, laboratoriya va real klaster bilan ajratamiz va `terminationGracePeriodSeconds` hamda `preStop` qanday birgalikda ishlashini hisoblaymiz.
 
 ## Asosiy g'oya
 

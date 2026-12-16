@@ -32,9 +32,9 @@ quiz:
     options:
       - "Deployment controller o'chirishdan oldin har pod'ga `SIGTERM` yuboradi"
       - "Pod'lar Deployment label'iga bog'liq, label yo'qolsa kubelet ularni to'xtatadi"
-      - "Deployment, ReplicaSet va Pod `ownerReferences` bilan bog'langan; owner yo'qolgach garbage collector dependent'larni o'chiradi"
       - "`kubectl` har bir pod'ni alohida o'chiradi"
-    answer: 2
+      - "Deployment, ReplicaSet va Pod `ownerReferences` bilan bog'langan; owner yo'qolgach garbage collector dependent'larni o'chiradi"
+    answer: 3
     explain: "Egalik `ownerReferences` bilan yoziladi. Default `background` cascade'da owner darhol o'chadi, garbage collector esa owner'i yo'q dependent'larni (avval ReplicaSet, keyin Pod) o'chiradi. `--cascade=orphan` bilan dependent'lar qoladi, faqat `ownerReferences` olib tashlanadi."
   - q: "`kubectl apply` selector'ni `app: ingest` ga o'zgartirgan manifestda `field is immutable` xatosini berdi. Nima qilish kerak?"
     options:

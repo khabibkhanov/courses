@@ -160,7 +160,7 @@ Har konteyner va probe turi uchun kubelet bitta **worker** ishga tushiradi (`pkg
 - Liveness xatosida va startup'ning har ikki natijasida worker to'xtaydi (`onHold`) va yangi konteyner ID ko'rinmaguncha probe qilmaydi: restart'dan oldin konteynerga ortiqcha yuk bermaslik uchun.
 - Pod o'chirilayotgan bo'lsa (`deletionTimestamp`), liveness va startup probe'lar to'xtaydi: natija `Success` deb yoziladi, restart qilinmasligi uchun. Readiness esa ishlashda davom etadi.
 
-Natija: probe xatosini aniqlash vaqti taxminiy emas, aniq: `failureThreshold * periodSeconds` soniyagacha (xato birinchi tick'dan boshlansa). Startup probe uchun bu "ishga tushish budjeti".
+Natija: probe xatosini aniqlash vaqti yaqinlashtirma emas, aniq: `failureThreshold * periodSeconds` soniyagacha (xato birinchi tick'dan boshlansa). Startup probe uchun bu "ishga tushish budjeti".
 
 ```mermaid
 stateDiagram-v2

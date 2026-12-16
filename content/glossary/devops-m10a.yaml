@@ -1,0 +1,89 @@
+- term: Kustomize
+  uz: "Kubernetes manifestlarini shablonsiz boshqaradigan vosita: umumiy base ustiga muhitga xos overlay va patch'lar qo'yiladi, natija `kubectl kustomize` yoki `kubectl apply -k` bilan yig'iladi."
+  course: devops
+  lesson: 77
+- term: Kustomize overlay
+  aliases: [overlay'lar]
+  uz: "Kustomize'da base'ga tayanib, muhitga xos farqlarni (namespace, replicas, image, patch) qo'shadigan papka. Har muhit uchun alohida overlay yoziladi, base esa o'zgarmaydi."
+  course: devops
+  lesson: 77
+- term: strategic merge patch
+  aliases: [SMP]
+  uz: "Kubernetes obyektiga qisman o'zgarish beradigan patch: ro'yxatlar ichidagi elementlar `name` kabi kalit bo'yicha moslanadi va birlashadi, butun ro'yxat almashmaydi."
+  course: devops
+  lesson: 77
+- term: JSON 6902 patch
+  aliases: [JSON 6902]
+  uz: "RFC 6902 bo'yicha patch: `add`, `remove`, `replace` amallari va JSON yo'li (`path`) bilan aniq joyni o'zgartiradi. Ro'yxat elementi indeks bo'yicha adreslanadi."
+  course: devops
+  lesson: 77
+- term: configMapGenerator
+  uz: "Kustomize generatori: fayl yoki literal'lardan ConfigMap yaratadi va nomiga tarkib xeshini qo'shadi. Xesh o'zgarsa havola qilingan Pod shablonlari ham yangilanib, rollout boshlanadi."
+  course: devops
+  lesson: 77
+- term: hash suffix
+  uz: "Kustomize generator yaratgan ConfigMap yoki Secret nomining oxiridagi tarkib xeshi (`ingest-config-7c9bh544d8`). Tarkib o'zgarsa nom o'zgaradi, shuning uchun unga tayangan Deployment qayta yoyiladi."
+  course: devops
+  lesson: 77
+- term: Helm
+  uz: "Kubernetes uchun paket menejeri: manifestlar shablonlar va qiymatlar bilan chart'ga o'raladi, o'rnatish natijasi nomli release sifatida saqlanadi va tarixiga ega bo'ladi."
+  course: devops
+  lesson: 78
+- term: Helm chart
+  aliases: [chart]
+  uz: "Helm paketi: `Chart.yaml`, standart `values.yaml` va `templates/` papkasidagi Go shablonlari. Chart qiymatlar bilan render qilinib, oddiy Kubernetes manifestlariga aylanadi."
+  course: devops
+  lesson: 78
+- term: Helm release
+  aliases: [release'lar]
+  uz: "Chart'ning klasterdagi nomlangan o'rnatilgan nusxasi. Har install, upgrade va rollback yangi revision yaratadi, ular `sh.helm.release.v1` Secret'larida saqlanadi."
+  course: devops
+  lesson: 78
+- term: values.yaml
+  uz: "Chart'ning standart qiymatlari fayli. Ustiga `-f` fayli va `--set` qo'yiladi, obyektlar chuqur birlashadi, massivlar esa to'liq almashadi."
+  course: devops
+  lesson: 78
+- term: subchart
+  aliases: [subchart'lar]
+  uz: "Parent chart'ning `dependencies` ro'yxati orqali ulangan chart. U faqat o'z qiymatlarini va parent'dagi o'z nomi ostidagi bo'limni ko'radi, `global` esa parent'dan keladi."
+  course: devops
+  lesson: 79
+- term: Chart.lock
+  uz: "`helm dependency update` yozadigan fayl: dependency'larning aniq versiyalari va xeshini qotiradi, shuning uchun `helm dependency build` har safar bir xil chart'larni oladi."
+  course: devops
+  lesson: 79
+- term: Helm hook
+  aliases: [helm hook, hook'lar]
+  uz: "`helm.sh/hook` annotation'li manifest (masalan pre-upgrade Job). Helm uni release hayot siklining belgilangan nuqtasida weight tartibida bajaradi, tugashini kutadi va release manifestidan alohida saqlaydi."
+  course: devops
+  lesson: 79
+- term: GitOps
+  uz: "Istalgan holat Git'da deklarativ saqlanadigan va klaster ichidagi agent uni o'zi tortib olib, klasterni unga uzluksiz tenglashtiradigan ish usuli."
+  course: devops
+  lesson: 80
+- term: pull modeli
+  aliases: [pull model]
+  uz: "Deploy usuli: klaster ichidagi agent Git'dan o'zgarishni o'zi oladi va qo'llaydi. Klaster kaliti CI'ga berilmaydi, drift esa agent tomonidan doimiy ko'riladi."
+  course: devops
+  lesson: 80
+- term: Argo CD
+  uz: "Kubernetes uchun GitOps vositasi. `Application` obyekti Git manbasini (repo, revision, path) va maqsad klaster hamda namespace'ni bog'laydi, sync status Synced yoki OutOfSync bo'ladi."
+  course: devops
+  lesson: 80
+- term: Flux
+  uz: "GitOps vositasi: `GitRepository` (source-controller) manbani oladi, `Kustomization` (kustomize-controller) manifestlarni interval bilan klasterga qo'llaydi, prune va wait kabi sozlamalar bilan."
+  course: devops
+  lesson: 80
+- term: selfHeal
+  aliases: [self-heal]
+  uz: "Argo CD sozlamasi: klasterda qo'lda o'zgargan obyektni Git'dagi holatga avtomatik qaytaradi. Yoqilmasa o'zgarish faqat OutOfSync sifatida ko'rinadi."
+  course: devops
+  lesson: 80
+- term: prune
+  uz: "GitOps sync paytida Git'dan olib tashlangan, lekin klasterda qolgan obyektlarni o'chirish. Argo CD'da default o'chiq; Flux Kustomization'da majburiy boolean maydon."
+  course: devops
+  lesson: 80
+- term: OutOfSync
+  uz: "Argo CD sync holati: Git'dagi istalgan holat va klasterdagi joriy holat farq qiladi. Farq yo'qolganda holat Synced bo'ladi."
+  course: devops
+  lesson: 80
