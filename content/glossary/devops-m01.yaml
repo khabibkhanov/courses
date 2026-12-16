@@ -1,0 +1,31 @@
+- term: DevOps
+  uz: "Dasturiy ta'minotni commit'dan production'gacha tez va xavfsiz yetkazish va production'dan tez o'rganishga qaratilgan madaniyat va amaliyotlar to'plami. Lavozim yoki asbob emas."
+  course: devops
+  lesson: 1
+- term: CALMS
+  uz: "DevOps'ni baholash modeli: Culture (umumiy javobgarlik), Automation, Lean (kichik partiyalar, kam kutish), Measurement va Sharing."
+  course: devops
+  lesson: 1
+- term: change lead time
+  aliases: [lead time]
+  uz: "O'zgarish version control'ga commit qilingandan production'da deploy bo'lgunicha o'tgan vaqt. Har commit uchun alohida o'lchanadi va median, p90 bilan ko'rsatiladi."
+  course: devops
+  lesson: 1
+- term: deployment frequency
+  uz: "Ma'lum davrdagi production deploy'lar soni yoki deploy'lar orasidagi vaqt. DORA'ning throughput metrikalaridan biri."
+  course: devops
+  lesson: 1
+- term: change fail rate
+  aliases: [CFR]
+  uz: "Deploy'dan keyin darhol aralashuv (rollback, hotfix) talab qilgan deploy'lar ulushi. DORA'ning instability metrikasi."
+  course: devops
+  lesson: 1
+- term: failed deployment recovery time
+  uz: "Darhol aralashuv talab qilgan xato deploy'dan tiklanishgacha ketgan vaqt. Avvalgi to'rt kalit modelidagi MTTR o'rnini olgan."
+  course: devops
+  lesson: 1
+- term: deployment rework rate
+  aliases: [rework rate]
+  uz: "Production'dagi incident sababli qilingan rejadan tashqari deploy'lar ulushi. DORA'ning ikkinchi instability metrikasi."
+  course: devops
+  lesson: 1
