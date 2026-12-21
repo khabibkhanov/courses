@@ -1,0 +1,85 @@
+- term: service account
+  aliases: [service account, service akkaunt]
+  uz: "Dastur yoki xizmat o'z nomidan ishlaydigan akkaunt. Paroli odam tanlagan va yillab o'zgarmagan bo'lsa, huquqi bilan birga jiddiy xavf tug'diradi."
+  course: offensive
+  lesson: 60
+- term: Service Principal Name
+  aliases: [Service Principal Name, SPN]
+  uz: "Xizmat instansiyasining noyob nomi. U xizmat kiradigan akkauntga yoziladi va Kerberos service ticket shu nom bo'yicha beriladi."
+  course: offensive
+  lesson: 60
+- term: gMSA
+  aliases: [gMSA]
+  uz: "Group Managed Service Account: parolini Windows yaratadigan va davriy almashtiradigan xizmat akkaunti, bir nechta serverda ishlay oladi."
+  course: offensive
+  lesson: 60
+- term: Kerberoasting
+  aliases: [Kerberoasting]
+  uz: "SPN'li foydalanuvchi akkaunti uchun olingan service ticket'ni parolni oflayn taxmin qilish uchun ishlatish g'oyasi. Himoya: gMSA yoki uzun tasodifiy parol, AES va 4769 kuzatuvi."
+  course: offensive
+  lesson: 60
+- term: unconstrained delegation
+  aliases: [unconstrained delegation]
+  uz: "Cheklovsiz Kerberos delegatsiyasi: foydalanuvchining TGT'si xizmatga forward qilinadi va xizmat istalgan joyga uning nomidan kira oladi."
+  course: offensive
+  lesson: 61
+- term: constrained delegation
+  aliases: [constrained delegation]
+  uz: "Xizmat foydalanuvchi nomidan faqat ro'yxatdagi SPN'larga kira oladigan delegatsiya turi."
+  course: offensive
+  lesson: 61
+- term: resource-based constrained delegation
+  aliases: [resource-based constrained delegation, RBCD]
+  uz: "Delegatsiya ruxsati resurs obyektining o'zida yoziladigan tur: resurs egasi qaysi akkaunt boshqalar nomidan kirishi mumkinligini belgilaydi."
+  course: offensive
+  lesson: 61
+- term: protocol transition
+  aliases: [Protocol transition, protocol transition]
+  uz: "Foydalanuvchi Kerberos bilan kirmagan bo'lsa ham, xizmatga uning nomidan ticket olishga ruxsat beradigan delegatsiya varianti."
+  course: offensive
+  lesson: 61
+- term: enterprise access model
+  aliases: [enterprise access model]
+  uz: "Microsoft'ning klassik tier modelini kengaytirgan modeli: control, management va data/workload plane va ularga kirish yo'llari."
+  course: offensive
+  lesson: 62
+- term: Privileged Access Workstation
+  aliases: [Privileged Access Workstation, PAW]
+  uz: "Faqat boshqaruv ishlari uchun ishlatiladigan mustahkamlangan alohida qurilma."
+  course: offensive
+  lesson: 62
+- term: Protected Users
+  aliases: [Protected Users]
+  uz: "A'zolari uchun NTLM va delegatsiya to'silgan, TGT muddati qisqartirilgan AD xavfsizlik guruhi."
+  course: offensive
+  lesson: 62
+- term: advanced audit policy
+  aliases: [advanced audit policy]
+  uz: "Windows Security logiga qaysi hodisalar yozilishini subkategoriyalar bo'yicha belgilaydigan audit sozlamalari."
+  course: offensive
+  lesson: 63
+- term: TicketEncryptionType
+  aliases: [TicketEncryptionType]
+  uz: "4769 hodisasidagi ticket shifr turi maydoni: 0x12 AES256, 0x11 AES128, 0x17 RC4."
+  course: offensive
+  lesson: 63
+- term: PreAuthType
+  aliases: [PreAuthType]
+  uz: "4768 hodisasidagi pre-authentication turi: 0 bo'lsa, TGT pre-authentication'siz so'ralgan."
+  course: offensive
+  lesson: 63
+- term: chokepoint
+  aliases: [chokepoint]
+  uz: "Imtiyoz grafida bir nechta hujum yo'li o'tadigan qirra; uni olib tashlash bir yo'la ko'p yo'lni yopadi."
+  course: offensive
+  lesson: 64
+- term: rollback rejasi
+  aliases: [Rollback rejasi, rollback rejasi]
+  uz: "O'zgarish muammo chiqarsa oldingi holatga qanday qaytilishi va qarorni kim qabul qilishi yozilgan reja."
+  course: offensive
+  lesson: 64
+- term: audit rejimi
+  aliases: [Audit rejimi, audit rejimi]
+  uz: "Himoya sozlamasini majburlashdan oldin kim eski xatti-harakatga tayanayotganini faqat yozib kuzatadigan bosqich."
+  course: offensive
+  lesson: 64

@@ -1,0 +1,54 @@
+- term: executive summary
+  uz: "Pentest hisobotining rahbariyat uchun qismi: maqsad, umumiy holat, biznes xavfi, tizimli sabab va kerakli qarorlar biznes tilida."
+  course: offensive
+  lesson: 88
+- term: overall posture
+  uz: "PTES executive summary qismidagi umumiy xavfsizlik holati haqida so'z bilan berilgan baho va test maqsadiga erishilgani."
+  course: offensive
+  lesson: 88
+- term: POA&M
+  uz: "Plan of action and milestones: har zaiflik uchun aniq tuzatish amali, egasi va muddati yozilgan reja (NIST SP 800-115 ichki hisobotda nazarda tutadi)."
+  course: offensive
+  lesson: 88
+- term: retest mezoni
+  uz: "Topilma qachon yopilgan hisoblanishini oldindan belgilaydigan, tekshirsa bo'ladigan natija."
+  course: offensive
+  lesson: 89
+- term: CWE-639
+  uz: "Authorization Bypass Through User-Controlled Key: foydalanuvchi boshqaradigan kalit orqali boshqaning obyektiga yetish (IDOR turi)."
+  course: offensive
+  lesson: 89
+- term: vaqtinchalik chora
+  aliases: [vaqtinchalik chorani]
+  uz: "Asosiy tuzatish tayyor bo'lguncha riskni kamaytiradigan qadam (compensating control); zaiflikni yo'qotmaydi."
+  course: offensive
+  lesson: 89
+- term: qoldiq risk
+  uz: "Tuzatish yoki nazoratdan keyin ham saqlanib qoladigan risk; hisobotda alohida yoziladi."
+  course: offensive
+  lesson: 90
+- term: qabul qilingan risk
+  aliases: [Qabul qilingan risk]
+  uz: "Risk egasi asos, kompensatsion nazorat va qayta ko'rish sanasi bilan yozma ravishda tuzatmaslikka qaror qilgan topilma; tuzatilgan hisoblanmaydi."
+  course: offensive
+  lesson: 90
+- term: de-identifikatsiya
+  aliases: [de-identified]
+  uz: "Shaxsni aniqlamaydigan darajada shaxsiy ma'lumotni olib tashlash yoki yashirish; kod yoki jadval orqali qayta bog'lash imkoni qolishi mumkin."
+  course: offensive
+  lesson: 91
+- term: anonimlashtirish
+  aliases: [anonymized]
+  uz: "De-identifikatsiya qilingan va qayta bog'lash kodi yoki boshqa aloqasi qolmagan ma'lumot holatiga keltirish."
+  course: offensive
+  lesson: 91
+- term: pseudonimlash
+  aliases: [pseudonim]
+  uz: "Qiymatni barqaror belgi bilan almashtirish; bog'lovchi kalit yoki jadval mavjud bo'lgani uchun anonimlashtirish hisoblanmaydi."
+  course: offensive
+  lesson: 91
+- term: dalil manifesti
+  aliases: [manifestga]
+  uz: "Asl dalil fayllarining identifikatori va hash'i yozilgan ro'yxat; fayllar keyin o'zgarmaganini tekshirishga xizmat qiladi."
+  course: offensive
+  lesson: 91

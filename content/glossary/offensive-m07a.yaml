@@ -1,0 +1,102 @@
+- term: Active Directory Domain Services
+  aliases: [AD DS]
+  uz: "Windows tarmog'idagi obyektlarni saqlaydigan katalog va autentifikatsiya xizmati; uni domain controller'lar yuritadi."
+  course: offensive
+  lesson: 55
+- term: domain controller
+  uz: "AD katalogini saqlaydigan va Kerberos hamda NTLM autentifikatsiyasini bajaradigan server."
+  course: offensive
+  lesson: 55
+- term: organizational unit
+  uz: "Domen ichida obyektlarni guruhlaydigan konteyner: unga GPO bog'lanadi va boshqaruv delegatsiya qilinadi. Xavfsizlik chegarasi emas."
+  course: offensive
+  lesson: 55
+- term: Group Policy Object
+  uz: "Site, domen yoki OU'ga bog'lanadigan sozlamalar to'plami; qo'llanish tartibi local, site, domen, OU."
+  course: offensive
+  lesson: 55
+- term: userAccountControl
+  uz: "AD akkaunt holatini bayroqlar yig'indisi sifatida saqlaydigan atribut (masalan o'chirilgan, pre-authentication talab qilinmaydi)."
+  course: offensive
+  lesson: 55
+- term: Key Distribution Center
+  aliases: [KDC]
+  uz: "Kerberos'ning ticket beruvchi xizmati (AS va TGS); Active Directory'da domain controller'da ishlaydi."
+  course: offensive
+  lesson: 56
+- term: Ticket-Granting Ticket
+  aliases: [TGT]
+  uz: "AS almashinuvida beriladigan va keyin xizmat ticket'lari so'rash uchun ko'rsatiladigan, krbtgt kaliti bilan shifrlangan ticket."
+  course: offensive
+  lesson: 56
+- term: service ticket
+  uz: "Bitta xizmat uchun TGS beradigan ticket; xizmat akkaunti kaliti bilan shifrlanadi."
+  course: offensive
+  lesson: 56
+- term: pre-authentication
+  uz: "AS-REQ bilan mijoz parolni bilishini oldindan isbotlashi; o'chirilgan akkauntda oflayn taxmin xavfi paydo bo'ladi."
+  course: offensive
+  lesson: 56
+- term: krbtgt
+  uz: "TGT'larni shifrlaydigan maxsus domen akkaunti; uning kaliti oshkor bo'lsa ticket soxtalashtirish xavfi paydo bo'ladi."
+  course: offensive
+  lesson: 56
+- term: NTLM
+  uz: "Windows'ning challenge-response autentifikatsiya protokoli; Microsoft uni eskirgan (deprecated) deb e'lon qilgan."
+  course: offensive
+  lesson: 57
+- term: NTLM relay
+  uz: "Mijozning autentifikatsiya xabarlarini boshqa xizmatga uzatib, uning nomidan sessiya ochish xavfi; signing va channel binding himoya qiladi."
+  course: offensive
+  lesson: 57
+- term: LDAP signing
+  uz: "LDAP xabarlariga imzo qo'yishni talab qilish; imzosiz bind'larni DC rad etadi."
+  course: offensive
+  lesson: 57
+- term: channel binding
+  uz: "Autentifikatsiyani aynan shu TLS kanaliga bog'lash; boshqa kanalga uzatilgan sessiya rad etiladi."
+  course: offensive
+  lesson: 57
+- term: Extended Protection for Authentication
+  aliases: [EPA]
+  uz: "HTTPS kabi xizmatlarda autentifikatsiyani TLS kanaliga va nishon nomiga bog'laydigan Windows mexanizmi."
+  course: offensive
+  lesson: 57
+- term: DACL
+  uz: "Obyektga kimning qanday huquqi borligini yoki taqiqlanganini yozadigan ACE ro'yxati."
+  course: offensive
+  lesson: 58
+- term: SACL
+  uz: "Obyekt ustidagi qaysi amallar audit logiga yozilishini belgilaydigan ACE ro'yxati."
+  course: offensive
+  lesson: 58
+- term: access control entry
+  uz: "Bitta allow, deny yoki audit yozuvi: kimga (SID), qaysi huquq, qaysi obyekt turi va meros bayroqlari."
+  course: offensive
+  lesson: 58
+- term: extended right
+  uz: "Oddiy o'qish-yozishga kirmaydigan maxsus AD huquqi (masalan parolni reset qilish yoki replikatsiya), GUID bilan belgilanadi."
+  course: offensive
+  lesson: 58
+- term: AdminSDHolder
+  uz: "Himoyalangan akkaunt va guruhlar ruxsatlarining andoza obyekti; SDProp har 60 daqiqada ularni shunga qaytaradi."
+  course: offensive
+  lesson: 58
+- term: choke point
+  aliases: [choke point'lar]
+  uz: "Imtiyozga olib boruvchi ko'p yo'llar o'tadigan umumiy bog'lanish; uni yopish bir vaqtda ko'p yo'lni yopadi."
+  course: offensive
+  lesson: 59
+- term: BloodHound
+  uz: "AD va Entra ID bog'lanishlarini graf sifatida ko'rsatib, imtiyoz yo'llarini topadigan SpecterOps vositasi; himoyachilar ham ishlatadi."
+  course: offensive
+  lesson: 59
+- term: imtiyoz yo'li
+  aliases: ["imtiyoz yo'l"]
+  uz: "Oddiy akkaunt yoki roldan eng yuqori nazoratgacha (AD'da Tier 0, cloud'da administrator huquqi) olib boradigan a'zolik, huquq va sessiyalar zanjiri."
+  course: offensive
+  lesson: 66
+- term: traversable
+  uz: "Grafda yo'l bo'ylab o'tish mumkin bo'lgan, ya'ni haqiqatan nazorat beradigan qirra belgisi."
+  course: offensive
+  lesson: 59

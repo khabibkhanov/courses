@@ -12,6 +12,8 @@ const LABS = {
   os: { src: "../src/lib/oslab/lib.ts", out: "../src/lib/oslab/prelude.generated.ts", constName: "OS_PRELUDE" },
   // ```ops run - DevOps kursi
   ops: { src: "../src/lib/opslab/lib.ts", out: "../src/lib/opslab/prelude.generated.ts", constName: "OPS_PRELUDE" },
+  // ```pt run - Offensive security (pentest) kursi
+  pt: { src: "../src/lib/ptlab/lib.ts", out: "../src/lib/ptlab/prelude.generated.ts", constName: "PT_PRELUDE" },
 };
 
 const toJs = (rel) => {

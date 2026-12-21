@@ -1,0 +1,1455 @@
+# Offensive security (pentest) kursida ishlatiladigan manbalar ro'yxati.
+# Darslar `sources` maydonida shu kalitlarga (id) murojaat qiladi. Bo'lim aniqligi dars faylida `note` orqali beriladi.
+
+nist-800-115:
+  title: "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment"
+  author: "NIST (Scarfone, Souppaya, Cody, Orebaugh)"
+  year: 2008
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/115/final
+nist-gloss-pentest:
+  title: "Glossary: penetration testing"
+  author: "NIST CSRC"
+  year: 2026
+  kind: web
+  url: https://csrc.nist.gov/glossary/term/penetration_testing
+nist-gloss-red-team:
+  title: "Glossary: red team"
+  author: "NIST CSRC"
+  year: 2026
+  kind: web
+  url: https://csrc.nist.gov/glossary/term/red_team
+nist-gloss-va:
+  title: "Glossary: vulnerability assessment"
+  author: "NIST CSRC"
+  year: 2026
+  kind: web
+  url: https://csrc.nist.gov/glossary/term/vulnerability_assessment
+ptes:
+  title: "The Penetration Testing Execution Standard"
+  author: "PTES"
+  year: 2014
+  kind: web
+  url: https://pentest-standard.readthedocs.io/en/latest/
+ptes-pre:
+  title: "PTES: Pre-engagement Interactions"
+  author: "PTES"
+  year: 2014
+  kind: web
+  url: https://pentest-standard.readthedocs.io/en/latest/preengagement_interactions.html
+ptes-intel:
+  title: "PTES: Intelligence Gathering"
+  author: "PTES"
+  year: 2014
+  kind: web
+  url: https://pentest-standard.readthedocs.io/en/latest/intelligence_gathering.html
+ptes-threat:
+  title: "PTES: Threat Modeling"
+  author: "PTES"
+  year: 2014
+  kind: web
+  url: https://pentest-standard.readthedocs.io/en/latest/threat_modeling.html
+ptes-exploitation:
+  title: "PTES: Exploitation"
+  author: "PTES"
+  year: 2014
+  kind: web
+  url: https://pentest-standard.readthedocs.io/en/latest/exploitation.html
+ptes-post:
+  title: "PTES: Post Exploitation"
+  author: "PTES"
+  year: 2014
+  kind: web
+  url: https://pentest-standard.readthedocs.io/en/latest/post_exploitation.html
+ptes-reporting:
+  title: "PTES: Reporting"
+  author: "PTES"
+  year: 2014
+  kind: web
+  url: https://pentest-standard.readthedocs.io/en/latest/reporting.html
+osstmm:
+  title: "OSSTMM 3: The Open Source Security Testing Methodology Manual"
+  author: "ISECOM (Pete Herzog)"
+  year: 2010
+  kind: book
+  url: https://www.isecom.org/OSSTMM.3.pdf
+wstg:
+  title: "Web Security Testing Guide"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://owasp.org/projects/web-security-testing-guide
+wstg-info:
+  title: "WSTG v4.2: 4.1 Information Gathering"
+  author: "OWASP Foundation"
+  year: 2020
+  kind: web
+  url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/
+wstg-info-02:
+  title: "WSTG v4.2: Fingerprint Web Server (WSTG-INFO-02)"
+  author: "OWASP Foundation"
+  year: 2020
+  kind: web
+  url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server/
+wstg-info-06:
+  title: "WSTG v4.2: Identify Application Entry Points (WSTG-INFO-06)"
+  author: "OWASP Foundation"
+  year: 2020
+  kind: web
+  url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/06-Identify_Application_Entry_Points/
+wstg-info-07:
+  title: "WSTG v4.2: Map Execution Paths Through Application (WSTG-INFO-07)"
+  author: "OWASP Foundation"
+  year: 2020
+  kind: web
+  url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/07-Map_Execution_Paths_Through_Application/
+wstg-info-08:
+  title: "WSTG v4.2: Fingerprint Web Application Framework (WSTG-INFO-08)"
+  author: "OWASP Foundation"
+  year: 2020
+  kind: web
+  url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework/
+wstg-athn:
+  title: "WSTG v4.2: 4.4 Authentication Testing"
+  author: "OWASP Foundation"
+  year: 2020
+  kind: web
+  url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/04-Authentication_Testing/
+wstg-athz:
+  title: "WSTG v4.2: 4.5 Authorization Testing"
+  author: "OWASP Foundation"
+  year: 2020
+  kind: web
+  url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/05-Authorization_Testing/
+wstg-sess:
+  title: "WSTG v4.2: 4.6 Session Management Testing"
+  author: "OWASP Foundation"
+  year: 2020
+  kind: web
+  url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/06-Session_Management_Testing/
+wstg-inpv:
+  title: "WSTG v4.2: 4.7 Input Validation Testing"
+  author: "OWASP Foundation"
+  year: 2020
+  kind: web
+  url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/
+wstg-busl:
+  title: "WSTG v4.2: 4.10 Business Logic Testing"
+  author: "OWASP Foundation"
+  year: 2020
+  kind: web
+  url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/
+wstg-clnt:
+  title: "WSTG v4.2: 4.11 Client-side Testing"
+  author: "OWASP Foundation"
+  year: 2020
+  kind: web
+  url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/11-Client-side_Testing/
+wstg-apit:
+  title: "WSTG v4.2: 4.12 API Testing"
+  author: "OWASP Foundation"
+  year: 2020
+  kind: web
+  url: https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/12-API_Testing/
+wstg-reporting:
+  title: "WSTG v4.2: 5. Reporting"
+  author: "OWASP Foundation"
+  year: 2020
+  kind: web
+  url: https://wstg.owasp.org/v4.2/5-Reporting/
+asvs:
+  title: "OWASP Application Security Verification Standard 5.0.0"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: spec
+  url: https://github.com/OWASP/ASVS/tree/v5.0.0
+api-top10:
+  title: "OWASP Top 10 API Security Risks - 2023"
+  author: "OWASP Foundation"
+  year: 2023
+  kind: web
+  url: https://api-security.owasp.org/editions/2023/en/0x11-t10/
+cs-authz:
+  title: "Authorization Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+cs-authn:
+  title: "Authentication Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+cs-session:
+  title: "Session Management Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+cs-xss:
+  title: "Cross Site Scripting Prevention Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+cs-csrf:
+  title: "Cross-Site Request Forgery Prevention Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+cs-injection:
+  title: "Injection Prevention Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html
+cs-password-storage:
+  title: "Password Storage Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+cs-credential-stuffing:
+  title: "Credential Stuffing Prevention Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html
+cs-attack-surface:
+  title: "Attack Surface Analysis Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html
+cs-vuln-disclosure:
+  title: "Vulnerability Disclosure Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html
+owasp-threat-modeling:
+  title: "Threat Modeling Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+owasp-risk-rating:
+  title: "OWASP Risk Rating Methodology"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://owasp.org/www-community/OWASP_Risk_Rating_Methodology
+zap-docs:
+  title: "ZAP Documentation"
+  author: "ZAP Dev Team"
+  year: 2026
+  kind: docs
+  url: https://www.zaproxy.org/docs/
+lex-criminal-code:
+  title: "O'zbekiston Respublikasining Jinoyat kodeksi"
+  author: "O'zbekiston Respublikasi"
+  year: 1994
+  kind: spec
+  url: https://lex.uz/docs/-111453
+lex-cyber:
+  title: "O'RQ-764-son 15.04.2022. Kiberxavfsizlik to'g'risida (O'zbekiston Respublikasining Qonuni)"
+  author: "O'zbekiston Respublikasi"
+  year: 2022
+  kind: spec
+  url: https://lex.uz/docs/-5960604
+lex-pdp:
+  title: "O'RQ-547-son 02.07.2019. Shaxsga doir ma'lumotlar to'g'risida (O'zbekiston Respublikasining Qonuni)"
+  author: "O'zbekiston Respublikasi"
+  year: 2019
+  kind: spec
+  url: https://lex.uz/uz/docs/-4396419
+attack:
+  title: "MITRE ATT&CK"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/
+attack-enterprise:
+  title: "ATT&CK Matrix for Enterprise"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/matrices/enterprise/
+attack-tactics:
+  title: "Enterprise Tactics"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/tactics/enterprise/
+attack-data-sources:
+  title: "ATT&CK Data Sources"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/datasources/
+attack-recon:
+  title: "TA0043 Reconnaissance"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/tactics/TA0043/
+attack-ta0003:
+  title: "TA0003 Persistence"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/tactics/TA0003/
+attack-ta0004:
+  title: "TA0004 Privilege Escalation"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/tactics/TA0004/
+attack-ta0008:
+  title: "TA0008 Lateral Movement"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/tactics/TA0008/
+attack-ta0010:
+  title: "TA0010 Exfiltration"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/tactics/TA0010/
+attack-ta0011:
+  title: "TA0011 Command and Control"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/tactics/TA0011/
+attack-t1018:
+  title: "T1018 Remote System Discovery"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1018/
+attack-t1021:
+  title: "T1021 Remote Services"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1021/
+attack-t1046:
+  title: "T1046 Network Service Discovery"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1046/
+attack-t1053:
+  title: "T1053 Scheduled Task/Job"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1053/
+attack-t1078-001:
+  title: "T1078.001 Valid Accounts: Default Accounts"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1078/001/
+attack-t1078-004:
+  title: "T1078.004 Valid Accounts: Cloud Accounts"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1078/004/
+attack-t1110:
+  title: "T1110 Brute Force"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1110/
+attack-t1110-003:
+  title: "T1110.003 Brute Force: Password Spraying"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1110/003/
+attack-t1530:
+  title: "T1530 Data from Cloud Storage"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1530/
+attack-t1548:
+  title: "T1548 Abuse Elevation Control Mechanism"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1548/
+attack-t1552:
+  title: "T1552 Unsecured Credentials"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1552/
+attack-t1552-005:
+  title: "T1552.005 Unsecured Credentials: Cloud Instance Metadata API"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1552/005/
+attack-t1558-003:
+  title: "T1558.003 Steal or Forge Kerberos Tickets: Kerberoasting"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1558/003/
+attack-t1574:
+  title: "T1574 Hijack Execution Flow"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1574/
+attack-t1589:
+  title: "T1589 Gather Victim Identity Information"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1589/
+attack-t1590:
+  title: "T1590 Gather Victim Network Information"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1590/
+attack-t1591:
+  title: "T1591 Gather Victim Org Information"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1591/
+attack-t1592:
+  title: "T1592 Gather Victim Host Information"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1592/
+attack-t1593:
+  title: "T1593 Search Open Websites/Domains"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1593/
+attack-t1596:
+  title: "T1596 Search Open Technical Databases"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1596/
+attack-t1611:
+  title: "T1611 Escape to Host"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1611/
+attack-t1621:
+  title: "T1621 Multi-Factor Authentication Request Generation"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1621/
+kill-chain:
+  title: "Intelligence-Driven Computer Network Defense Informed by Analysis of Adversary Campaigns and Intrusion Kill Chains"
+  author: "Eric M. Hutchins, Michael J. Cloppert, Rohan M. Amin (Lockheed Martin)"
+  year: 2011
+  kind: paper
+  url: https://www.lockheedmartin.com/content/dam/lockheed-martin/rms/documents/cyber/LM-White-Paper-Intel-Driven-Defense.pdf
+tiber-eu:
+  title: "TIBER-EU Framework"
+  author: "European Central Bank"
+  year: 2025
+  kind: web
+  url: https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/html/index.en.html
+ctid-emulation:
+  title: "Adversary Emulation Library"
+  author: "MITRE Center for Threat-Informed Defense"
+  year: 2026
+  kind: web
+  url: https://github.com/center-for-threat-informed-defense/adversary_emulation_library
+sigma-spec:
+  title: "Sigma Specification"
+  author: "SigmaHQ"
+  year: 2026
+  kind: spec
+  url: https://github.com/SigmaHQ/sigma-specification
+sysmon:
+  title: "Sysmon"
+  author: "Microsoft Sysinternals"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+nist-800-86:
+  title: "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response"
+  author: "NIST"
+  year: 2006
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/86/final
+nist-800-94:
+  title: "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS)"
+  author: "NIST"
+  year: 2007
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/94/final
+nist-800-40r4:
+  title: "NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning"
+  author: "NIST"
+  year: 2022
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+nist-800-61r3:
+  title: "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management"
+  author: "NIST"
+  year: 2025
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+nist-800-122:
+  title: "NIST SP 800-122, Guide to Protecting the Confidentiality of Personally Identifiable Information (PII)"
+  author: "NIST"
+  year: 2010
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/122/final
+nist-800-123:
+  title: "NIST SP 800-123, Guide to General Server Security"
+  author: "NIST"
+  year: 2008
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/123/final
+nist-63b:
+  title: "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management"
+  author: "NIST"
+  year: 2025
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/63/b/4/final
+nist-nice:
+  title: "NICE Framework"
+  author: "NIST"
+  year: 2026
+  kind: web
+  url: https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center
+isc2-ethics:
+  title: "ISC2 Code of Ethics"
+  author: "ISC2"
+  year: 2026
+  kind: web
+  url: https://www.isc2.org/ethics
+rfc-768:
+  title: "RFC 768: User Datagram Protocol"
+  author: "J. Postel"
+  year: 1980
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc768
+rfc-792:
+  title: "RFC 792: Internet Control Message Protocol"
+  author: "J. Postel"
+  year: 1981
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc792
+rfc-826:
+  title: "RFC 826: An Ethernet Address Resolution Protocol"
+  author: "D. Plummer"
+  year: 1982
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc826
+rfc-1034:
+  title: "RFC 1034: Domain Names - Concepts and Facilities"
+  author: "P. Mockapetris"
+  year: 1987
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc1034
+rfc-1035:
+  title: "RFC 1035: Domain Names - Implementation and Specification"
+  author: "P. Mockapetris"
+  year: 1987
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc1035
+rfc-1812:
+  title: "RFC 1812: Requirements for IP Version 4 Routers"
+  author: "F. Baker"
+  year: 1995
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc1812
+rfc-3414:
+  title: "RFC 3414: User-based Security Model (USM) for SNMPv3"
+  author: "U. Blumenthal, B. Wijnen"
+  year: 2002
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc3414
+rfc-3596:
+  title: "RFC 3596: DNS Extensions to Support IP Version 6"
+  author: "S. Thomson, C. Huitema, V. Ksinant, M. Souissi"
+  year: 2003
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc3596
+rfc-3849:
+  title: "RFC 3849: IPv6 Address Prefix Reserved for Documentation"
+  author: "G. Huston, A. Lord, P. Smith"
+  year: 2004
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc3849
+rfc-3912:
+  title: "RFC 3912: WHOIS Protocol Specification"
+  author: "L. Daigle"
+  year: 2004
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc3912
+rfc-4120:
+  title: "RFC 4120: The Kerberos Network Authentication Service (V5)"
+  author: "C. Neuman, T. Yu, S. Hartman, K. Raeburn"
+  year: 2005
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4120
+rfc-4253:
+  title: "RFC 4253: The Secure Shell (SSH) Transport Layer Protocol"
+  author: "T. Ylonen, C. Lonvick"
+  year: 2006
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4253
+rfc-4861:
+  title: "RFC 4861: Neighbor Discovery for IP version 6 (IPv6)"
+  author: "T. Narten, E. Nordmark, W. Simpson, H. Soliman"
+  year: 2007
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4861
+rfc-5321:
+  title: "RFC 5321: Simple Mail Transfer Protocol"
+  author: "J. Klensin"
+  year: 2008
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5321
+rfc-5737:
+  title: "RFC 5737: IPv4 Address Blocks Reserved for Documentation"
+  author: "J. Arkko, M. Cotton, L. Vegoda"
+  year: 2010
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5737
+rfc-5936:
+  title: "RFC 5936: DNS Zone Transfer Protocol (AXFR)"
+  author: "E. Lewis, A. Hoenes"
+  year: 2010
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5936
+rfc-6238:
+  title: "RFC 6238: TOTP: Time-Based One-Time Password Algorithm"
+  author: "D. M'Raihi, S. Machani, M. Pei, J. Rydell"
+  year: 2011
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6238
+rfc-6265:
+  title: "RFC 6265: HTTP State Management Mechanism"
+  author: "A. Barth"
+  year: 2011
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6265
+rfc-6761:
+  title: "RFC 6761: Special-Use Domain Names"
+  author: "S. Cheshire, M. Krochmal"
+  year: 2013
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6761
+rfc-6762:
+  title: "RFC 6762: Multicast DNS"
+  author: "S. Cheshire, M. Krochmal"
+  year: 2013
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6762
+rfc-6962:
+  title: "RFC 6962: Certificate Transparency"
+  author: "B. Laurie, A. Langley, E. Kasper"
+  year: 2013
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6962
+rfc-6996:
+  title: "RFC 6996: Autonomous System (AS) Reservation for Private Use"
+  author: "J. Mitchell"
+  year: 2013
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc6996
+rfc-7208:
+  title: "RFC 7208: Sender Policy Framework (SPF)"
+  author: "S. Kitterman"
+  year: 2014
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7208
+rfc-7489:
+  title: "RFC 7489: Domain-based Message Authentication, Reporting, and Conformance (DMARC)"
+  author: "M. Kucherawy, E. Zwicky"
+  year: 2015
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7489
+rfc-7707:
+  title: "RFC 7707: Network Reconnaissance in IPv6 Networks"
+  author: "F. Gont, T. Chown"
+  year: 2016
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7707
+rfc-8018:
+  title: "RFC 8018: PKCS #5: Password-Based Cryptography Specification Version 2.1"
+  author: "K. Moriarty, B. Kaliski, A. Rusch"
+  year: 2017
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8018
+rfc-8200:
+  title: "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification"
+  author: "S. Deering, R. Hinden"
+  year: 2017
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8200
+rfc-8446:
+  title: "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3"
+  author: "E. Rescorla"
+  year: 2018
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8446
+rfc-8484:
+  title: "RFC 8484: DNS Queries over HTTPS (DoH)"
+  author: "P. Hoffman, P. McManus"
+  year: 2018
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8484
+rfc-8725:
+  title: "RFC 8725: JSON Web Token Best Current Practices"
+  author: "Y. Sheffer, D. Hardt, M. Jones"
+  year: 2020
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8725
+rfc-8996:
+  title: "RFC 8996: Deprecating TLS 1.0 and TLS 1.1"
+  author: "K. Moriarty, S. Farrell"
+  year: 2021
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8996
+rfc-9083:
+  title: "RFC 9083: JSON Responses for the Registration Data Access Protocol (RDAP)"
+  author: "S. Hollenbeck, A. Newton"
+  year: 2021
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9083
+rfc-9110:
+  title: "RFC 9110: HTTP Semantics"
+  author: "R. Fielding, M. Nottingham, J. Reschke"
+  year: 2022
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9110
+rfc-9116:
+  title: "RFC 9116: A File Format to Aid in Security Vulnerability Disclosure"
+  author: "E. Foudil, Y. Shafranovich"
+  year: 2022
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9116
+rfc-9162:
+  title: "RFC 9162: Certificate Transparency Version 2.0"
+  author: "B. Laurie, E. Messeri, R. Stradling"
+  year: 2021
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9162
+rfc-9293:
+  title: "RFC 9293: Transmission Control Protocol (TCP)"
+  author: "W. Eddy"
+  year: 2022
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9293
+rfc-9325:
+  title: "RFC 9325: Recommendations for Secure Use of TLS and DTLS"
+  author: "Y. Sheffer, P. Saint-Andre, T. Fossati"
+  year: 2022
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9325
+iana-tls:
+  title: "Transport Layer Security (TLS) Parameters"
+  author: "IANA"
+  year: 2026
+  kind: spec
+  url: https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml
+mozilla-tls:
+  title: "Security/Server Side TLS"
+  author: "Mozilla"
+  year: 2026
+  kind: web
+  url: https://wiki.mozilla.org/Security/Server_Side_TLS
+ct-project:
+  title: "Certificate Transparency"
+  author: "Google (certificate.transparency.dev)"
+  year: 2026
+  kind: web
+  url: https://certificate.transparency.dev/
+nmap-book:
+  title: "Nmap Network Scanning"
+  author: "Gordon Fyodor Lyon"
+  year: 2009
+  kind: book
+  url: https://nmap.org/book/
+nmap-basics:
+  title: "Nmap Reference Guide: Port Scanning Basics"
+  author: "Gordon Fyodor Lyon"
+  year: 2026
+  kind: docs
+  url: https://nmap.org/book/man-port-scanning-basics.html
+nmap-techniques:
+  title: "Nmap Reference Guide: Port Scanning Techniques"
+  author: "Gordon Fyodor Lyon"
+  year: 2026
+  kind: docs
+  url: https://nmap.org/book/man-port-scanning-techniques.html
+nmap-discovery:
+  title: "Nmap Reference Guide: Host Discovery"
+  author: "Gordon Fyodor Lyon"
+  year: 2026
+  kind: docs
+  url: https://nmap.org/book/man-host-discovery.html
+nmap-version:
+  title: "Nmap Reference Guide: Service and Version Detection"
+  author: "Gordon Fyodor Lyon"
+  year: 2026
+  kind: docs
+  url: https://nmap.org/book/man-version-detection.html
+nmap-timing:
+  title: "Nmap Reference Guide: Timing and Performance"
+  author: "Gordon Fyodor Lyon"
+  year: 2026
+  kind: docs
+  url: https://nmap.org/book/man-performance.html
+nmap-services:
+  title: "nmap-services fayli (Nmap manba kodi)"
+  author: "Nmap Project"
+  year: 2026
+  kind: docs
+  url: https://github.com/nmap/nmap/blob/master/nmap-services
+gh-secret-scanning:
+  title: "About secret scanning"
+  author: "GitHub"
+  year: 2026
+  kind: docs
+  url: https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning
+gitleaks:
+  title: "Gitleaks"
+  author: "Zachary Rice va hissa qo'shuvchilar"
+  year: 2026
+  kind: web
+  url: https://github.com/gitleaks/gitleaks
+cve-program:
+  title: "CVE Program: Overview"
+  author: "The CVE Program (MITRE)"
+  year: 2026
+  kind: web
+  url: https://www.cve.org/About/Overview
+nvd-cpe:
+  title: "Official Common Platform Enumeration (CPE) Dictionary"
+  author: "NIST NVD"
+  year: 2026
+  kind: web
+  url: https://nvd.nist.gov/products/cpe
+nistir-7695:
+  title: "NISTIR 7695, Common Platform Enumeration: Naming Specification Version 2.3"
+  author: "NIST (Cheikes, Waltermire, Scarfone)"
+  year: 2011
+  kind: spec
+  url: https://csrc.nist.gov/pubs/ir/7695/final
+deb-version:
+  title: "deb-version(7): Debian package version number format"
+  author: "Debian (dpkg)"
+  year: 2026
+  kind: docs
+  url: https://manpages.debian.org/bookworm/dpkg-dev/deb-version.7.en.html
+ubuntu-cve-tracker:
+  title: "Ubuntu CVE reports"
+  author: "Canonical"
+  year: 2026
+  kind: web
+  url: https://ubuntu.com/security/cves
+ubuntu-usn:
+  title: "Ubuntu Security Notices"
+  author: "Canonical"
+  year: 2026
+  kind: web
+  url: https://ubuntu.com/security/notices
+debian-security-faq:
+  title: "Debian Security FAQ"
+  author: "Debian"
+  year: 2026
+  kind: web
+  url: https://www.debian.org/security/faq
+cvss31:
+  title: "Common Vulnerability Scoring System v3.1: Specification Document"
+  author: "FIRST"
+  year: 2019
+  kind: spec
+  url: https://www.first.org/cvss/v3.1/specification-document
+cvss4:
+  title: "CVSS v4.0 Specification Document"
+  author: "FIRST"
+  year: 2023
+  kind: spec
+  url: https://www.first.org/cvss/v4.0/specification-document
+cvss4-faq:
+  title: "CVSS v4.0 Frequently Asked Questions"
+  author: "FIRST"
+  year: 2023
+  kind: web
+  url: https://www.first.org/cvss/v4.0/faq
+cvss4-calculator:
+  title: "CVSS v4.0 calculator (manba kodi)"
+  author: "FIRST, Red Hat va hissa qo'shuvchilar"
+  year: 2024
+  kind: docs
+  url: https://github.com/FIRSTdotorg/cvss-v4-calculator
+epss:
+  title: "Exploit Prediction Scoring System (EPSS)"
+  author: "FIRST"
+  year: 2026
+  kind: web
+  url: https://www.first.org/epss/
+epss-faq:
+  title: "EPSS Frequently Asked Questions"
+  author: "FIRST EPSS SIG"
+  year: 2026
+  kind: web
+  url: https://www.first.org/epss/faq
+kev:
+  title: "Known Exploited Vulnerabilities Catalog"
+  author: "CISA"
+  year: 2026
+  kind: web
+  url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+kev-data:
+  title: "CISA KEV data (JSON/CSV mirror)"
+  author: "CISA"
+  year: 2026
+  kind: docs
+  url: https://github.com/cisagov/kev-data
+cisa-bod-22-01:
+  title: "BOD 22-01: Reducing the Significant Risk of Known Exploited Vulnerabilities (revoked 2026-06-10, superseded by BOD 26-04)"
+  author: "CISA"
+  year: 2021
+  kind: spec
+  url: https://www.cisa.gov/news-events/directives/bod-22-01-reducing-significant-risk-known-exploited-vulnerabilities-revoked
+cisa-bod-26-04:
+  title: "BOD 26-04: Prioritizing Security Updates Based on Risk"
+  author: "CISA"
+  year: 2026
+  kind: spec
+  url: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk
+cisa-bod-23-01:
+  title: "BOD 23-01: Improving Asset Visibility and Vulnerability Detection on Federal Networks"
+  author: "CISA"
+  year: 2022
+  kind: spec
+  url: https://www.cisa.gov/news-events/directives/bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks
+ssvc:
+  title: "Stakeholder-Specific Vulnerability Categorization (SSVC)"
+  author: "CISA"
+  year: 2026
+  kind: web
+  url: https://www.cisa.gov/resources-tools/resources/stakeholder-specific-vulnerability-categorization-ssvc
+cisa-phishing-resistant-mfa:
+  title: "Implementing Phishing-Resistant MFA (fact sheet)"
+  author: "CISA"
+  year: 2022
+  kind: web
+  url: https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf
+cis-benchmarks:
+  title: "CIS Benchmarks"
+  author: "Center for Internet Security"
+  year: 2026
+  kind: web
+  url: https://www.cisecurity.org/cis-benchmarks
+cis-controls:
+  title: "CIS Critical Security Controls"
+  author: "Center for Internet Security"
+  year: 2026
+  kind: web
+  url: https://www.cisecurity.org/controls
+cwe-about:
+  title: "About CWE (Common Weakness Enumeration)"
+  author: "MITRE"
+  year: 2026
+  kind: web
+  url: https://cwe.mitre.org/about/index.html
+cwe-74:
+  title: "CWE-74: Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection')"
+  author: "MITRE"
+  year: 2026
+  kind: web
+  url: https://cwe.mitre.org/data/definitions/74.html
+cwe-256:
+  title: "CWE-256: Plaintext Storage of a Password"
+  author: "MITRE"
+  year: 2026
+  kind: web
+  url: https://cwe.mitre.org/data/definitions/256.html
+cwe-306:
+  title: "CWE-306: Missing Authentication for Critical Function"
+  author: "MITRE"
+  year: 2026
+  kind: web
+  url: https://cwe.mitre.org/data/definitions/306.html
+cwe-798:
+  title: "CWE-798: Use of Hard-coded Credentials"
+  author: "MITRE"
+  year: 2026
+  kind: web
+  url: https://cwe.mitre.org/data/definitions/798.html
+cwe-840:
+  title: "CWE-840: Business Logic Errors"
+  author: "MITRE"
+  year: 2026
+  kind: web
+  url: https://cwe.mitre.org/data/definitions/840.html
+cwe-1392:
+  title: "CWE-1392: Use of Default Credentials"
+  author: "MITRE"
+  year: 2026
+  kind: web
+  url: https://cwe.mitre.org/data/definitions/1392.html
+pci-dss:
+  title: "PCI DSS v4.0.1 (Document Library)"
+  author: "PCI Security Standards Council"
+  year: 2024
+  kind: spec
+  url: https://www.pcisecuritystandards.org/document_library/
+crest:
+  title: "CREST"
+  author: "CREST International"
+  year: 2026
+  kind: web
+  url: https://www.crest-approved.org/
+iso-29147:
+  title: "ISO/IEC 29147:2018 Vulnerability disclosure"
+  author: "ISO/IEC"
+  year: 2018
+  kind: spec
+  url: https://www.iso.org/standard/72311.html
+iso-30111:
+  title: "ISO/IEC 30111:2019 Vulnerability handling processes"
+  author: "ISO/IEC"
+  year: 2019
+  kind: spec
+  url: https://www.iso.org/standard/69725.html
+cert-cvd-guide:
+  title: "The CERT Guide to Coordinated Vulnerability Disclosure"
+  author: "CERT/CC (Carnegie Mellon SEI)"
+  year: 2026
+  kind: web
+  url: https://certcc.github.io/CERT-Guide-to-CVD/
+hashcat-examples:
+  title: "hashcat example hashes"
+  author: "hashcat"
+  year: 2026
+  kind: docs
+  url: https://hashcat.net/wiki/doku.php?id=example_hashes
+webauthn:
+  title: "Web Authentication: An API for accessing Public Key Credentials Level 3"
+  author: "W3C"
+  year: 2025
+  kind: spec
+  url: https://www.w3.org/TR/webauthn-3/
+openapi-31:
+  title: "OpenAPI Specification v3.1.0"
+  author: "OpenAPI Initiative"
+  year: 2021
+  kind: spec
+  url: https://spec.openapis.org/oas/v3.1.0
+graphql-spec:
+  title: "GraphQL Specification (October 2021)"
+  author: "GraphQL Foundation"
+  year: 2021
+  kind: spec
+  url: https://spec.graphql.org/October2021/
+fetch-cors:
+  title: "Fetch Standard: CORS protocol"
+  author: "WHATWG"
+  year: 2026
+  kind: spec
+  url: https://fetch.spec.whatwg.org/#http-cors-protocol
+pg-hba:
+  title: "PostgreSQL: The pg_hba.conf File"
+  author: "PostgreSQL Global Development Group"
+  year: 2026
+  kind: docs
+  url: https://www.postgresql.org/docs/current/auth-pg-hba-conf.html
+redis-security:
+  title: "Redis security"
+  author: "Redis"
+  year: 2026
+  kind: docs
+  url: https://redis.io/docs/latest/operate/oss_and_stack/management/security/
+es-security:
+  title: "Elasticsearch: Secure the Elastic Stack"
+  author: "Elastic"
+  year: 2026
+  kind: docs
+  url: https://www.elastic.co/docs/deploy-manage/security
+nginx-autoindex:
+  title: "Module ngx_http_autoindex_module"
+  author: "nginx"
+  year: 2026
+  kind: docs
+  url: https://nginx.org/en/docs/http/ngx_http_autoindex_module.html
+prometheus-security:
+  title: "Prometheus: Security model"
+  author: "Prometheus Authors"
+  year: 2026
+  kind: docs
+  url: https://prometheus.io/docs/operating/security/
+man-capabilities:
+  title: "capabilities(7)"
+  author: "Linux man-pages (Michael Kerrisk)"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/capabilities.7.html
+man-execve:
+  title: "execve(2)"
+  author: "Linux man-pages (Michael Kerrisk)"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/execve.2.html
+man-crontab:
+  title: "crontab(5)"
+  author: "Linux man-pages"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/crontab.5.html
+man-path-resolution:
+  title: "path_resolution(7)"
+  author: "Linux man-pages (Michael Kerrisk)"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/path_resolution.7.html
+sudoers:
+  title: "sudoers(5)"
+  author: "Todd C. Miller (sudo project)"
+  year: 2026
+  kind: docs
+  url: https://www.sudo.ws/docs/man/sudoers.man/
+systemd-exec:
+  title: "systemd.exec(5)"
+  author: "systemd project"
+  year: 2026
+  kind: docs
+  url: https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html
+docker-run-privileges:
+  title: "Docker: Runtime privilege and Linux capabilities"
+  author: "Docker Inc."
+  year: 2026
+  kind: docs
+  url: https://docs.docker.com/engine/containers/run/#runtime-privilege-and-linux-capabilities
+k8s-pss:
+  title: "Pod Security Standards"
+  author: "The Kubernetes Authors"
+  year: 2026
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+k8s-rbac:
+  title: "Using RBAC Authorization"
+  author: "The Kubernetes Authors"
+  year: 2026
+  kind: docs
+  url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+k8s-rbac-good:
+  title: "Role Based Access Control Good Practices"
+  author: "The Kubernetes Authors"
+  year: 2026
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+k8s-sa:
+  title: "Service Accounts"
+  author: "The Kubernetes Authors"
+  year: 2026
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/security/service-accounts/
+k8s-audit:
+  title: "Auditing"
+  author: "The Kubernetes Authors"
+  year: 2026
+  kind: docs
+  url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+aws-shared-responsibility:
+  title: "Shared Responsibility Model"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: web
+  url: https://aws.amazon.com/compliance/shared-responsibility-model/
+aws-pentest-policy:
+  title: "Penetration Testing (AWS customer support policy)"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: web
+  url: https://aws.amazon.com/security/penetration-testing/
+azure-pentest-rules:
+  title: "Penetration Testing Rules of Engagement"
+  author: "Microsoft"
+  year: 2026
+  kind: web
+  url: https://www.microsoft.com/en-us/msrc/pentest-rules-of-engagement
+aws-policy-eval:
+  title: "Policy evaluation logic"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+aws-iam-best:
+  title: "Security best practices in IAM"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+aws-iam-identifiers:
+  title: "IAM identifiers"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html
+aws-imds:
+  title: "Configure the Instance Metadata Service options"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html
+aws-temp-creds:
+  title: "Temporary security credentials in IAM"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html
+aws-s3-bpa:
+  title: "Blocking public access to your Amazon S3 storage"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+aws-security-groups:
+  title: "Security groups for your VPC"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+aws-cloudtrail:
+  title: "What Is AWS CloudTrail?"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+aws-cloudtrail-events:
+  title: "CloudTrail record contents"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html
+ms-adds-overview:
+  title: "Active Directory Domain Services overview"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview
+ms-adts:
+  title: "[MS-ADTS]: Active Directory Technical Specification"
+  author: "Microsoft"
+  year: 2026
+  kind: spec
+  url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/d2435927-0999-4c62-8c6d-13ba31a52e1a
+ms-gpo:
+  title: "Group Policy overview"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview
+ms-kerberos:
+  title: "Kerberos authentication overview"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+ms-kile:
+  title: "[MS-KILE]: Kerberos Protocol Extensions"
+  author: "Microsoft"
+  year: 2026
+  kind: spec
+  url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-kile/2a32282e-dd48-4ad9-a542-609804b02cc9
+ms-ntlm:
+  title: "NTLM overview"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows-server/security/kerberos/ntlm-overview
+ms-nlmp:
+  title: "[MS-NLMP]: NT LAN Manager (NTLM) Authentication Protocol"
+  author: "Microsoft"
+  year: 2026
+  kind: spec
+  url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/b38c36ed-2804-4868-a9ff-8dd3182128e4
+ms-smb-signing:
+  title: "Overview of Server Message Block signing"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/overview-server-message-block-signing
+ms-ldap-signing:
+  title: "How to enable LDAP signing in Windows Server"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/enable-ldap-signing-in-windows-server
+ms-acl:
+  title: "Access Control Lists"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists
+ms-adminsdholder:
+  title: "Appendix C: Protected Accounts and Groups in Active Directory"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory
+bloodhound-docs:
+  title: "BloodHound documentation"
+  author: "SpecterOps"
+  year: 2026
+  kind: docs
+  url: https://bloodhound.specterops.io/home
+ms-privileged-access:
+  title: "Enterprise access model"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+ms-spn:
+  title: "Service Principal Names"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows/win32/ad/service-principal-names
+ms-gmsa:
+  title: "Group Managed Service Accounts overview"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview
+ms-kcd:
+  title: "Kerberos Constrained Delegation overview"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-constrained-delegation-overview
+ms-protected-users:
+  title: "Protected Users security group"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+ms-laps:
+  title: "Windows LAPS overview"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+ms-audit-policy:
+  title: "Advanced security audit policy settings"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/advanced-security-audit-policy-settings
+ms-event-4624:
+  title: "4624(S): An account was successfully logged on"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624
+ms-event-4625:
+  title: "4625(F): An account failed to log on"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625
+ms-event-4662:
+  title: "4662(S, F): An operation was performed on an object"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4662
+ms-event-4768:
+  title: "4768(S, F): A Kerberos authentication ticket (TGT) was requested"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768
+ms-event-4769:
+  title: "4769(S, F): A Kerberos service ticket was requested"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769
+ms-event-4771:
+  title: "4771(F): Kerberos pre-authentication failed"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+ms-account-lockout:
+  title: "Account Lockout Policy"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/account-lockout-policy
+ms-password-policy:
+  title: "Password Policy"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/password-policy
+ms-service-security:
+  title: "Service Security and Access Rights"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights
+ms-icacls:
+  title: "icacls"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls
+ms-createprocess:
+  title: "CreateProcessA function"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessa
+ms-access-tokens:
+  title: "Access Tokens"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens
+ms-uac:
+  title: "How User Account Control works"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works
+ms-alwaysinstallelevated:
+  title: "AlwaysInstallElevated"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows/win32/msi/alwaysinstallelevated
+ms-user-rights:
+  title: "User Rights Assignment"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/user-rights-assignment
+ms-gpp-passwords:
+  title: "MS14-025: Vulnerability in Group Policy Preferences could allow elevation of privilege"
+  author: "Microsoft"
+  year: 2014
+  kind: docs
+  url: https://learn.microsoft.com/en-us/security-updates/securitybulletins/2014/ms14-025

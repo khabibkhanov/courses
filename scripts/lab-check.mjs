@@ -1,4 +1,4 @@
-// Laboratoriya darslaridagi ```net run (tarmoqlar), ```os run (Linux) va ```ops run (DevOps) kodini Node'da tekshiradi. Brauzer runner'iga
+// Laboratoriya darslaridagi ```net run (tarmoqlar), ```os run (Linux) ```ops run (DevOps) va ```pt run (pentest) kodini Node'da tekshiradi. Brauzer runner'iga
 // (src/components/playground/runners.ts, JS_WORKER + prelude) mos: sucrase, laboratoriya kutubxonasi, check(), console formati,
 // 5 soniya chegarasi, Node global'lari yo'q.
 //
@@ -129,7 +129,7 @@ for (const file of process.argv.slice(2).filter((a) => a !== "--print")) {
   let runs = 0, exercises = 0, lastTests, lastStarter, lastLab;
   for (let i = 0; i < bs.length; i++) {
     const b = bs[i];
-    const lab = b.info.match(/^(net|os|ops) run$/)?.[1];
+    const lab = b.info.match(/^(net|os|ops|pt) run$/)?.[1];
     if (!lab) continue;
     const next = bs[i + 1];
     if (next && next.info === `${lab} test`) {

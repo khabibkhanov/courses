@@ -44,6 +44,7 @@ const language = {
   net: () => javascript({ typescript: true }),
   os: () => javascript({ typescript: true }),
   ops: () => javascript({ typescript: true }),
+  pt: () => javascript({ typescript: true }),
   c: () => cpp(),
   html: () => html(),
   go: () => go(),

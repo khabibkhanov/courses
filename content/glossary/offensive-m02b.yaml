@@ -1,0 +1,60 @@
+- term: secret scanning
+  aliases: [secret scanning, Secret scanning]
+  uz: "Kod va git tarixidan parol, kalit va token'larni format qoidalari va entropiya bilan qidirish. Topilgan sir bekor qilinadi, faqat o'chirib qo'yish yetarli emas."
+  course: offensive
+  lesson: 14
+- term: push protection
+  aliases: [push protection, Push protection]
+  uz: "Sir aniqlangan push'ni repo'ga yetib borishidan oldin bloklaydigan tekshiruv."
+  course: offensive
+  lesson: 14
+- term: Shannon entropiyasi
+  aliases: [Shannon entropiyasi]
+  uz: "Satrdagi belgilar taqsimotidan hisoblanadigan, bir belgiga to'g'ri keladigan bitlar soni. Tasodifiy ko'ringan sirlarni topishga yordam beradi, lekin hash'larda ham yuqori."
+  course: offensive
+  lesson: 14
+- term: attack surface management
+  aliases: [attack surface management, Attack surface management]
+  uz: "Tashkilotning tashqaridan ko'rinadigan aktivlarini doimiy topish, egasini aniqlash, holatini tekshirish va keraksizini yopish jarayoni."
+  course: offensive
+  lesson: 15
+- term: asset discovery
+  aliases: [asset discovery, Asset discovery]
+  uz: "Tarmoqdagi manzilli aktivlarni va ularning manzillarini aniqlash. Passiv kuzatuv yoki aktiv so'rovlar bilan bajariladi."
+  course: offensive
+  lesson: 15
+- term: CMDB
+  aliases: [CMDB]
+  uz: "Configuration management database: tashkilot o'z aktivlari, egalari va bog'lanishlarini yozib boradigan hisob bazasi."
+  course: offensive
+  lesson: 15
+- term: fingerprint
+  aliases: [fingerprinting, web server fingerprint, web server fingerprinting]
+  uz: "Header, xato sahifasi va xatti-harakat izlaridan web server turini va ba'zan versiyasini aniqlash. Natija gipoteza, tasdiq emas."
+  course: offensive
+  lesson: 16
+- term: WSTG-INFO-02
+  aliases: [WSTG-INFO-02]
+  uz: "OWASP WSTG'dagi web server fingerprint testi."
+  course: offensive
+  lesson: 16
+- term: X-Powered-By
+  aliases: [X-Powered-By]
+  uz: "Ilova yoki framework o'zini tanitadigan HTTP response header'i. Majburiy emas va odatda o'chirib qo'yiladi."
+  course: offensive
+  lesson: 16
+- term: razvedka gipotezasi
+  aliases: [razvedka gipotezasi]
+  uz: "Razvedka kuzatuvidan chiqqan, xavfsiz usulda tasdiqlanishi yoki rad etilishi mumkin bo'lgan da'vo. Dalil, tekshiruv, ruxsat va holat bilan yoziladi."
+  course: offensive
+  lesson: 17
+- term: Intelligence Gathering
+  aliases: [Intelligence Gathering]
+  uz: "PTES'dagi razvedka bo'limi. Uch chuqurlik darajasi va passiv, yarim-passiv, aktiv usullarni ajratadi."
+  course: offensive
+  lesson: 17
+- term: TA0043
+  aliases: [TA0043]
+  uz: "MITRE ATT&CK'dagi Reconnaissance taktikasi: hujumchi keyingi amallarni rejalash uchun ma'lumot yig'adigan texnikalar."
+  course: offensive
+  lesson: 17

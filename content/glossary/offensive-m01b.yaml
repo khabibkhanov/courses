@@ -1,0 +1,45 @@
+- term: intrusion kill chain
+  aliases: [Intrusion kill chain]
+  uz: "Lockheed Martin modelidagi hujumning yetti ketma-ket bosqichi (Reconnaissance'dan Actions on Objectives'gacha). Himoyachi zanjirni istalgan bosqichda uzishga harakat qiladi."
+  course: offensive
+  lesson: 6
+- term: MITRE ATT&CK
+  aliases: [ATT&CK]
+  uz: "Real hujumlar haqidagi ochiq hisobotlarga asoslangan hujumchi xatti-harakatlari bilim bazasi: taktikalar, texnikalar, sub-technique'lar, mitigation va aniqlash bo'limlari."
+  course: offensive
+  lesson: 6
+- term: sub-technique
+  aliases: [Sub-technique]
+  uz: "ATT&CK texnikasining aniqroq ko'rinishi, id'si nuqta bilan yoziladi (masalan T1110.003 Password Spraying)."
+  course: offensive
+  lesson: 6
+- term: protsedura
+  aliases: [Protsedura, protseduralar]
+  uz: "Texnikaning aniq bajarilishi: qaysi vosita, nishon, tartib va tezlik. Aniqlash qoidasi aynan protsedura ustida sinaladi."
+  course: offensive
+  lesson: 6
+- term: chain of custody
+  aliases: [Chain of custody]
+  uz: "Dalil kimning qo'lida bo'lgani, qachon va u bilan nima qilingani yozib boriladigan jurnal; NIST SP 800-86 da tavsiflangan."
+  course: offensive
+  lesson: 7
+- term: hash zanjiri
+  aliases: [Hash zanjiri]
+  uz: "Har yozuv hash'i oldingi yozuv hash'ini ham qamraydigan jurnal usuli: o'rtadagi tahrir yoki o'chirish zanjirni uzadi."
+  course: offensive
+  lesson: 7
+- term: izolyatsiyalangan laboratoriya
+  aliases: [Izolyatsiyalangan laboratoriya]
+  uz: "Tashqi va mijoz tarmog'iga yo'li yo'q sinov muhiti: vosita va tekshiruv xavfsiz sharoitda oldindan sinaladi."
+  course: offensive
+  lesson: 7
+- term: minimal dalil
+  aliases: [Minimal dalil]
+  uz: "Topilmani isbotlash uchun yetarli, lekin shaxsiy ma'lumot va sir qiymatlarini ko'chirmaydigan dalil: son, maydon nomi, huquq, vaqt."
+  course: offensive
+  lesson: 8
+- term: ISC2 Code of Ethics
+  aliases: [Code of Ethics]
+  uz: "Xavfsizlik mutaxassislari uchun preambula va to'rtta kanondan iborat kasb etikasi kodeksi."
+  course: offensive
+  lesson: 8

@@ -1,0 +1,60 @@
+- term: command and control
+  aliases: [Command and Control]
+  uz: "Buzilgan tizim bilan tashqaridan boshqaruv aloqasi (ATT&CK TA0011). Himoya: chiqish yo'llarini toraytirish, DNS, proxy, oqim va endpoint jurnallarini kuzatish."
+  course: offensive
+  lesson: 84
+- term: DNS over HTTPS
+  aliases: [DoH]
+  uz: "DNS so'rov va javobini HTTPS ichida yuborish (RFC 8484). Tashqi resolver ishlatilsa, korporativ resolver jurnalida so'rov ko'rinmaydi."
+  course: offensive
+  lesson: 84
+- term: egress siyosati
+  aliases: [egress nazorati]
+  uz: "Ichki tizimlar tashqariga qaysi manzil va protokollar bilan chiqa olishini belgilovchi qoidalar."
+  course: offensive
+  lesson: 84
+- term: adversary emulation
+  aliases: [emulation plan]
+  uz: "Raqibga xos xatti-harakatlarni kelishilgan va cheklangan tarzda taqlid qilib, himoya nimani ko'rishini tekshirish."
+  course: offensive
+  lesson: 85
+- term: micro emulation plan
+  aliases: [micro emulation]
+  uz: "Ko'p raqiblarda uchraydigan qisqa harakatlar to'plamini takrorlaydigan kichik emulyatsiya rejasi."
+  course: offensive
+  lesson: 85
+- term: purple team
+  aliases: [Purple team, purple teaming]
+  uz: "Hujum va himoya tomoni birga ishlab, har band aniqlanganini tekshiradigan va bo'shliqni yopadigan ish usuli."
+  course: offensive
+  lesson: 85
+- term: detection engineering
+  aliases: [Detection engineering]
+  uz: "Aniqlashni muhandislik ishi sifatida yuritish: ma'lumot manbasi, qoida, sinov, istisnolar, egasi va versiyasi."
+  course: offensive
+  lesson: 86
+- term: data component
+  aliases: [Data Component]
+  uz: "ATT&CK'da texnikani aniqlash uchun kerakli ma'lumot turi, masalan Process Creation yoki Network Traffic Content."
+  course: offensive
+  lesson: 86
+- term: detection strategy
+  aliases: [Detection Strategy]
+  uz: "ATT&CK'da texnikani aniqlash yondashuvi; platformaga xos analytic'larni birlashtiradi."
+  course: offensive
+  lesson: 86
+- term: Sigma qoidasi
+  aliases: [Sigma qoida]
+  uz: "SIEM'ga bog'liq bo'lmagan YAML formatidagi aniqlash qoidasi: logsource, detection va condition."
+  course: offensive
+  lesson: 86
+- term: artefakt reestri
+  aliases: [Artefakt reestri]
+  uz: "Test davomida yaratilgan yoki o'zgartirilgan har narsaning ro'yxati: teskari amal, egasi va dalili bilan."
+  course: offensive
+  lesson: 87
+- term: tozalash ilovasi
+  aliases: [Tozalash ilovasi]
+  uz: "Hisobotdagi artefaktlar holati jadvali: yopilgan, ochiq yoki mijozga topshirilgan, dalil va sana bilan."
+  course: offensive
+  lesson: 87

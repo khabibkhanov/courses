@@ -1,0 +1,56 @@
+- term: unquoted service path
+  aliases: [qo'shtirnoqsiz yo'l, qo'shtirnoqsiz servis yo'li]
+  uz: "Bo'sh joyli va qo'shtirnoqqa olinmagan servis fayli yo'li. Oraliq katalogga imtiyozsiz akkaunt yoza olsa xavfli; tuzatish: qo'shtirnoq va toraytirilgan ACL."
+  course: offensive
+  lesson: 76
+- term: SERVICE_CHANGE_CONFIG
+  uz: "Windows servisining sozlamasini, shu jumladan bajariladigan faylini o'zgartirish huquqi. Faqat administratorlarda bo'lishi kerak."
+  course: offensive
+  lesson: 76
+- term: servis DACL'i
+  aliases: [servis obyektining DACL'i]
+  uz: "Servis obyektida kim holatni o'qishi, ishga tushirishi yoki sozlashi mumkinligini belgilaydigan ruxsat ro'yxati."
+  course: offensive
+  lesson: 76
+- term: access token
+  uz: "Windows jarayonining xavfsizlik konteksti: foydalanuvchi va guruh SID'lari, privilege'lar va token turi. Ruxsat shu va obyekt DACL'i bo'yicha hisoblanadi."
+  course: offensive
+  lesson: 77
+- term: integrity level
+  uz: "Windows jarayonining ishonch darajasi; pastroq darajadagi jarayon yuqoriroq darajadagini o'zgartira olmaydi."
+  course: offensive
+  lesson: 77
+- term: Admin Approval Mode
+  uz: "UAC rejimi: administrator kirganda standart va to'liq token oladi, to'liq token faqat ko'tarilish tasdiqlangandan keyin ishlatiladi."
+  course: offensive
+  lesson: 77
+- term: AlwaysInstallElevated
+  uz: "Har qanday Windows Installer paketini yuqori huquqda o'rnatadigan siyosat; HKLM va HKCU ikkalasida 1 bo'lsa kuchda. Microsoft ishlatmaslikni tavsiya qiladi."
+  course: offensive
+  lesson: 77
+- term: SeDebugPrivilege
+  uz: "Boshqa akkaunt jarayonlari va xotirasiga kirishga imkon beradigan foydalanuvchi huquqi; odatda faqat Administrators'da qoldiriladi."
+  course: offensive
+  lesson: 77
+- term: saqlangan sir
+  aliases: [unsecured credential, saqlangan sirlar]
+  uz: "Parol, token yoki kalitning uni ishlatmasligi kerak bo'lgan akkaunt o'qiy oladigan joyda ochiq yoki oson tiklanadigan holda turishi (ATT&CK T1552)."
+  course: offensive
+  lesson: 78
+- term: Group Policy Preferences
+  uz: "Group Policy'ning sozlama tarqatish qismi; eski parollari SYSVOL'da ochiladigan shaklda qolgan bo'lishi mumkin (MS14-025)."
+  course: offensive
+  lesson: 78
+- term: PSReadLine
+  uz: "PowerShell buyruq satri moduli; buyruqlar tarixini faylga yozadi, ayrim sir so'zli satrlarni filtrlaydi."
+  course: offensive
+  lesson: 78
+- term: CIS Critical Security Controls
+  aliases: [CIS Controls]
+  uz: "CIS'ning tashkilot darajasidagi ustuvor xavfsizlik nazoratlari ro'yxati (v8.1 da 18 ta); Control 4 xavfsiz konfiguratsiyaga bag'ishlangan."
+  course: offensive
+  lesson: 79
+- term: istisno reestri
+  uz: "Bazaviy konfiguratsiyadan qabul qilingan og'ishlar ro'yxati: band, sabab, egasi, kompensatsion nazorat va tugash sanasi."
+  course: offensive
+  lesson: 79

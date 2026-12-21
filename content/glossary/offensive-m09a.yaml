@@ -1,0 +1,52 @@
+- term: privilege escalation
+  aliases: [Privilege Escalation]
+  uz: "Tizim yoki tarmoqda dastlabkidan yuqoriroq huquq olish (vertikal) yoki boshqa akkaunt huquqini egallash (gorizontal). Bu kursda konfiguratsiya auditi sifatida o'rganiladi."
+  course: offensive
+  lesson: 72
+- term: konfiguratsiya auditi
+  uz: "Sozlama va ruxsatlarni o'qib, xavfli holatni dalil, ta'sir, tuzatish va aniqlash bilan hujjatlash; ekspluatatsiya qilinmaydi."
+  course: offensive
+  lesson: 72
+- term: ishonch zanjiri
+  uz: "Yuqori huquqli jarayon tayanadigan fayl, katalog, argument va o'zgaruvchilar ketma-ketligi; ulardan birini past huquqli akkaunt boshqarsa, zanjir buziladi."
+  course: offensive
+  lesson: 72
+- term: sudoedit
+  uz: "Faylning vaqtinchalik nusxasini foydalanuvchining o'z huquqida tahrirlatib, keyin joyiga qaytaradigan sudo rejimi."
+  course: offensive
+  lesson: 73
+- term: NOPASSWD
+  uz: "sudoers tag'i: ko'rsatilgan buyruq uchun parol so'ralmaydi."
+  course: offensive
+  lesson: 73
+- term: SUID bazaviy ro'yxati
+  aliases: [bazaviy ro'yxat]
+  uz: "Toza o'rnatmada kutilgan SUID va SGID fayllar ro'yxati; auditda undan ortiqchasi tekshiriladi."
+  course: offensive
+  lesson: 73
+- term: NoNewPrivileges
+  uz: "systemd sozlamasi: servis va uning bolalari execve orqali (SUID, SGID, file capability) yangi huquq ololmaydi."
+  course: offensive
+  lesson: 74
+- term: LoadCredential
+  uz: "systemd'da sirni muhit o'zgaruvchisisiz, servisga alohida credential sifatida uzatish sozlamasi."
+  course: offensive
+  lesson: 74
+- term: PATH interception
+  aliases: [Path Interception]
+  uz: "Qidiruv yo'lida oldinda turgan yoziladigan katalog sababli nisbiy nomli buyruq o'rniga boshqa fayl topilishi (ATT&CK T1574.007)."
+  course: offensive
+  lesson: 74
+- term: Livepatch
+  uz: "Ubuntu xizmati: ayrim kernel xavfsizlik tuzatishlarini qayta yuklamasdan qo'llaydi."
+  course: offensive
+  lesson: 75
+- term: reboot-required
+  uz: "Ubuntu'da o'rnatilgan yangilanish qayta yuklashni kutayotganini bildiradigan /var/run dagi belgi fayli."
+  course: offensive
+  lesson: 75
+- term: Ubuntu Universe
+  aliases: [Universe]
+  uz: "Ubuntu'ning jamoa yuritadigan paketlar komponenti; LTS standart xavfsizlik ta'minoti Main'ga beriladi."
+  course: offensive
+  lesson: 75
