@@ -17,6 +17,8 @@ sources:
     note: "Tarixiy: KEV katalogini yaratgan 2021-11-03 direktivasi, hozir bekor qilingan"
   - id: kev-data
     note: "KEV JSON: katalog versiyasi 2026.12.18, yozuv maydonlari, CVE-2025-32463 yozuvi"
+  - id: epss-using
+    note: "EPSS'ni CVSS bilan ko'paytirmaslik, KEV ustuvorligi va bir nechta zaiflik ehtimolini qo'shish"
 quiz:
   - q: "CVE'ning EPSS qiymati 0.02, lekin u KEV katalogida. Qanday munosabat?"
     options:

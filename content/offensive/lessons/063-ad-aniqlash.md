@@ -17,6 +17,12 @@ sources:
     note: "AD obyektida amal; faqat obyektda mos SACL bo'lsa yoziladi"
   - id: ms-event-4771
     note: "Kerberos pre-authentication muvaffaqiyatsiz; 0x18 noto'g'ri parol"
+  - id: ms-appendix-l
+    note: "Kuzatiladigan AD hodisalari ro'yxati va tavsiya etilgan ustuvorlik"
+  - id: ms-event-4672
+    note: "4672 hodisasi: maydonlari va qachon yoziladi"
+  - id: ms-event-4724
+    note: "4724 hodisasi: maydonlari va qachon yoziladi"
 quiz:
   - q: "SOC `4662` ni kutgan edi, lekin DCSync sinovidan keyin hech narsa yo'q. Eng ehtimolli sabab?"
     options:

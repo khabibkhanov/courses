@@ -13,6 +13,8 @@ sources:
     note: "Windows LAPS lokal administrator parolini har qurilmada almashtiradi va AD yoki Microsoft Entra ID'da ACL va ixtiyoriy shifrlash bilan saqlaydi"
   - id: ms-event-4624
     note: "4624 logon turlari: 2 interaktiv, 3 tarmoq, 10 masofaviy interaktiv; qaysi akkaunt qayerga kirganini ko'rsatadi"
+  - id: ms-event-4672
+    note: "4672 hodisasi: maydonlari va qachon yoziladi"
 quiz:
   - q: "Domain Admin akkaunti `FS01` ga RDP bilan kirib turibdi. Tiering nuqtai nazaridan asosiy muammo nima?"
     options:

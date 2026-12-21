@@ -15,6 +15,8 @@ sources:
     note: "SPF: 8.4 fail va 8.5 softfail natijalari"
   - id: rfc-7489
     note: "DMARC (RFC 7489, 2026-yilda RFC 9989-9991 bilan almashtirilgan): none, quarantine, reject siyosatlari"
+  - id: rfc-9989
+    note: "DMARC ning joriy hujjati (2026-yil may): RFC 7489 ni almashtiradi"
 quiz:
   - q: "Xodimning ismi va ish emaili korporativ saytda e'lon qilingan. Ular shaxsga doir ma'lumot bo'ladimi?"
     options:

@@ -31,7 +31,7 @@ modules:
     goal: "Pentest turlari, O'zbekiston qonunchiligi, scope va RoE, metodologiyalar, tahdid modeli, ATT&CK, ish muhiti va etika"
     lessons:
       - { n: 1, slug: pentest-nima, title: "Kurs, laboratoriya va pentest nima: red team, pentest, vulnerability assessment va bug bounty", sources: [nist-800-115, nist-gloss-pentest, nist-gloss-red-team, nist-gloss-va, ptes] }
-      - { n: 2, slug: huquqiy-chegaralar, title: "Huquqiy chegaralar: O'zbekiston qonunchiligi, ruxsat xati va javobgarlik", sources: [lex-criminal-code, lex-cyber, lex-pdp, nist-800-115, ptes-pre] }
+      - { n: 2, slug: huquqiy-chegaralar, title: "Huquqiy chegaralar: O'zbekiston qonunchiligi, ruxsat xati va javobgarlik", sources: [lex-criminal-code, lex-cyber, lex-pdp, nist-800-115, ptes-pre, lex-admin-code] }
       - { n: 3, slug: scope-va-roe, title: "Scope va rules of engagement: nima, qachon, qanday va kim bilan aloqa", sources: [ptes-pre, nist-800-115, rfc-6761, rfc-5737] }
       - { n: 4, slug: metodologiyalar, title: "Metodologiyalar: PTES, NIST SP 800-115, OSSTMM va WSTG", sources: [ptes, nist-800-115, osstmm, wstg] }
       - { n: 5, slug: tahdid-modeli, title: "Tahdid modeliga asoslangan baholash: qaysi hujumchini taqlid qilamiz", sources: [attack, ptes-threat, owasp-threat-modeling, tiber-eu] }
@@ -46,7 +46,7 @@ modules:
       - { n: 10, slug: dns-razvedka, title: "Domen va DNS: zonalar, yozuv turlari va subdomain'larni topish", sources: [rfc-1034, rfc-1035, rfc-5936, rfc-3596, attack-t1590] }
       - { n: 11, slug: certificate-transparency, title: "Certificate Transparency loglari", sources: [rfc-6962, rfc-9162, ct-project, attack-t1596] }
       - { n: 12, slug: ip-asn, title: "IP manzillar, ASN va hosting xaritasi", sources: [rfc-9083, rfc-3912, rfc-6996, rfc-5737, attack-t1590] }
-      - { n: 13, slug: odamlar-osint, title: "Tashkilot va odamlar: ochiq manbalar va maxfiylik chegarasi", sources: [attack-t1589, attack-t1591, lex-pdp, rfc-7208, rfc-7489] }
+      - { n: 13, slug: odamlar-osint, title: "Tashkilot va odamlar: ochiq manbalar va maxfiylik chegarasi", sources: [attack-t1589, attack-t1591, lex-pdp, rfc-7208, rfc-7489, rfc-9989] }
       - { n: 14, slug: kod-va-sirlar, title: "Kod va sirlar: ochiq repo'larda sizgan kalitlar", sources: [gh-secret-scanning, gitleaks, cwe-798, attack-t1593, aws-iam-identifiers] }
       - { n: 15, slug: attack-surface, title: "Attack surface management: tashqi aktivlar inventari", sources: [cs-attack-surface, cisa-bod-23-01, nist-800-115, rfc-6762] }
       - { n: 16, slug: texnologiya-aniqlash, title: "Texnologiya aniqlash: header, fingerprint va framework izlari", sources: [wstg-info-02, wstg-info-08, rfc-9110, attack-t1592] }
@@ -61,7 +61,7 @@ modules:
       - { n: 21, slug: host-discovery, title: "Host discovery: ICMP, ARP va firewall ortidagi host'lar", sources: [nmap-discovery, rfc-792, rfc-826, attack-t1018] }
       - { n: 22, slug: versiya-aniqlash, title: "Xizmat va versiya aniqlash: banner, probe va ishonch darajasi", sources: [nmap-version, nmap-services, rfc-4253] }
       - { n: 23, slug: skan-shovqini, title: "Skan tezligi, shovqin va IDS: qanday ko'rinamiz", sources: [nmap-timing, nist-800-94, attack-t1046] }
-      - { n: 24, slug: tls-inventar, title: "TLS inventarizatsiyasi: protokol, shifr to'plamlari va sertifikatlar", sources: [rfc-8446, rfc-8996, rfc-9325, iana-tls, mozilla-tls] }
+      - { n: 24, slug: tls-inventar, title: "TLS inventarizatsiyasi: protokol, shifr to'plamlari va sertifikatlar", sources: [rfc-8446, rfc-8996, rfc-9325, iana-tls, mozilla-tls, rfc-9846] }
       - { n: 25, slug: keng-tarqalgan-xizmatlar, title: "Keng tarqalgan xizmatlar: SSH, SMB, RDP, SMTP, DNS va SNMP xavfsizlik nuqtai nazaridan", sources: [rfc-4253, ms-smb-signing, rfc-5321, rfc-3414, rfc-5936] }
       - { n: 26, slug: baza-va-kesh, title: "Ma'lumotlar bazasi va kesh xizmatlari internetda: PostgreSQL, Redis va Elasticsearch", sources: [pg-hba, redis-security, es-security, cwe-306] }
       - { n: 27, slug: ipv6, title: "IPv6 va ikki stekli tarmoqlar: ko'rinmaydigan hujum yuzasi", sources: [rfc-8200, rfc-4861, rfc-7707, rfc-3849] }
@@ -70,9 +70,9 @@ modules:
     goal: "Vulnerability assessment jarayoni, CVE va CPE, CVSS 3.1 va 4.0, EPSS va KEV, skanerlar, misconfiguration, patch, ta'sirsiz tasdiqlash va prioritetlash"
     lessons:
       - { n: 28, slug: vuln-assessment, title: "Vulnerability assessment jarayoni: topishdan tasdiqlashgacha", sources: [nist-800-115, nist-800-40r4, cve-program] }
-      - { n: 29, slug: cve-cpe, title: "CVE, CPE va versiyani zaiflikka bog'lash", sources: [cve-program, nvd-cpe, nistir-7695, deb-version, ubuntu-cve-tracker] }
+      - { n: 29, slug: cve-cpe, title: "CVE, CPE va versiyani zaiflikka bog'lash", sources: [cve-program, nvd-cpe, nistir-7695, deb-version, ubuntu-cve-tracker, nist-nvd-2026] }
       - { n: 30, slug: cvss, title: "CVSS 3.1 va 4.0: metrikalar va hisoblash", sources: [cvss31, cvss4, cvss4-calculator, cvss4-faq] }
-      - { n: 31, slug: epss-kev, title: "EPSS va CISA KEV: ehtimollik va faol ekspluatatsiya", sources: [epss, epss-faq, kev, cisa-bod-26-04, cisa-bod-22-01, kev-data] }
+      - { n: 31, slug: epss-kev, title: "EPSS va CISA KEV: ehtimollik va faol ekspluatatsiya", sources: [epss, epss-faq, kev, cisa-bod-26-04, cisa-bod-22-01, kev-data, epss-using] }
       - { n: 32, slug: skanerlar, title: "Avtomatik skanerlar: qanday ishlaydi, false positive va false negative", sources: [nist-800-115, ubuntu-cve-tracker, debian-security-faq, cis-controls] }
       - { n: 33, slug: misconfiguration, title: "Noto'g'ri konfiguratsiya: default sozlamalar, ochiq panellar va keraksiz xizmatlar", sources: [redis-security, rfc-3414, nginx-autoindex, prometheus-security, cis-benchmarks] }
       - { n: 34, slug: patch-boshqaruvi, title: "Patch boshqaruvi va kompensatsion nazoratlar", sources: [nist-800-40r4, ubuntu-usn, cisa-bod-26-04, pci-dss] }
@@ -98,7 +98,7 @@ modules:
     lessons:
       - { n: 47, slug: parol-hujumlari, title: "Parol hujumlari toifalari: online va offline, brute force, spraying va stuffing", sources: [attack-t1110, cs-credential-stuffing, nist-63b] }
       - { n: 48, slug: hash-turlari, title: "Hash turlari va ularni aniqlash: nima uchun tuz va sekin hash muhim", sources: [cs-password-storage, rfc-8018, ms-ntlm, hashcat-examples] }
-      - { n: 49, slug: parol-siyosati, title: "Parol siyosati auditi: entropiya, uzunlik va NIST SP 800-63B", sources: [nist-63b, cs-authn, ms-password-policy] }
+      - { n: 49, slug: parol-siyosati, title: "Parol siyosati auditi: entropiya, uzunlik va NIST SP 800-63B", sources: [nist-63b, cs-authn, ms-password-policy, ms-min-password-length] }
       - { n: 50, slug: parol-auditi, title: "O'quv hash'lar ustida parol auditi: lug'at, qoidalar va vaqt hisobi", sources: [nist-63b, cs-password-storage, hashcat-examples, lex-criminal-code] }
       - { n: 51, slug: lockout-spraying, title: "Lockout, rate limit va spraying'ni aniqlash", sources: [ms-account-lockout, ms-event-4625, ms-event-4771, attack-t1110-003] }
       - { n: 52, slug: mfa-baholash, title: "MFA'ni baholash: zaif joylar va phishing-resistant MFA", sources: [cisa-phishing-resistant-mfa, webauthn, rfc-6238, attack-t1621] }
@@ -108,16 +108,16 @@ modules:
     title: "Active Directory xavfsizligini baholash"
     goal: "AD tuzilishi, Kerberos va NTLM, ACL va ACE, graf tahlili, service account va SPN, delegatsiya, tiering, aniqlash va tuzatish rejasi"
     lessons:
-      - { n: 55, slug: ad-tuzilishi, title: "Active Directory tuzilishi: domen, forest, OU va GPO", sources: [ms-adds-overview, ms-adts, ms-gpo] }
-      - { n: 56, slug: kerberos, title: "Kerberos asoslari: AS, TGS, ticket va kalitlar", sources: [rfc-4120, ms-kerberos, ms-kile] }
-      - { n: 57, slug: ntlm, title: "NTLM va uning zaif tomonlari", sources: [ms-ntlm, ms-nlmp, ms-smb-signing, ms-ldap-signing] }
-      - { n: 58, slug: ad-acl, title: "AD obyekt ruxsatlari: ACL, ACE va delegatsiya qilingan boshqaruv", sources: [ms-acl, ms-adts, ms-adminsdholder] }
+      - { n: 55, slug: ad-tuzilishi, title: "Active Directory tuzilishi: domen, forest, OU va GPO", sources: [ms-adds-overview, ms-adts, ms-gpo, ms-gpo-processing, ms-appendix-l, ms-event-5136] }
+      - { n: 56, slug: kerberos, title: "Kerberos asoslari: AS, TGS, ticket va kalitlar", sources: [rfc-4120, ms-kerberos, ms-kile, ms-kb-rc4-2026] }
+      - { n: 57, slug: ntlm, title: "NTLM va uning zaif tomonlari", sources: [ms-ntlm, ms-nlmp, ms-smb-signing, ms-ldap-signing, ms-deprecated-features, ms-ldap-channel-binding] }
+      - { n: 58, slug: ad-acl, title: "AD obyekt ruxsatlari: ACL, ACE va delegatsiya qilingan boshqaruv", sources: [ms-acl, ms-adts, ms-adminsdholder, ms-event-4724, ms-event-5136] }
       - { n: 59, slug: graf-tahlili, title: "Graf tahlili: imtiyozga olib boruvchi yo'llarni topish", sources: [bloodhound-docs, ms-acl, ms-privileged-access] }
-      - { n: 60, slug: service-account-spn, title: "Service account va SPN: xavfli konfiguratsiyalar va ularni aniqlash", sources: [ms-spn, ms-gmsa, ms-event-4769, attack-t1558-003] }
-      - { n: 61, slug: delegatsiya, title: "Delegatsiya turlari va xavflari", sources: [ms-kcd, ms-kile, ms-protected-users] }
-      - { n: 62, slug: tiering, title: "Tiering modeli va privileged access", sources: [ms-privileged-access, ms-protected-users, ms-laps] }
-      - { n: 63, slug: ad-aniqlash, title: "AD hujumlarini aniqlash: hodisa ID'lari va telemetriya", sources: [ms-audit-policy, ms-event-4768, ms-event-4769, ms-event-4624, ms-event-4662] }
-      - { n: 64, slug: ad-tuzatish-rejasi, title: "AD baholash natijasi: tuzatish rejasi", sources: [ms-privileged-access, ms-protected-users, ms-laps, ms-gmsa] }
+      - { n: 60, slug: service-account-spn, title: "Service account va SPN: xavfli konfiguratsiyalar va ularni aniqlash", sources: [ms-spn, ms-gmsa, ms-event-4769, attack-t1558-003, ms-kb-rc4-2026] }
+      - { n: 61, slug: delegatsiya, title: "Delegatsiya turlari va xavflari", sources: [ms-kcd, ms-kile, ms-protected-users, ms-event-4738, ms-event-4742] }
+      - { n: 62, slug: tiering, title: "Tiering modeli va privileged access", sources: [ms-privileged-access, ms-protected-users, ms-laps, ms-event-4672] }
+      - { n: 63, slug: ad-aniqlash, title: "AD hujumlarini aniqlash: hodisa ID'lari va telemetriya", sources: [ms-audit-policy, ms-event-4768, ms-event-4769, ms-event-4624, ms-event-4662, ms-appendix-l, ms-event-4672, ms-event-4724] }
+      - { n: 64, slug: ad-tuzatish-rejasi, title: "AD baholash natijasi: tuzatish rejasi", sources: [ms-privileged-access, ms-protected-users, ms-laps, ms-gmsa, ms-event-4738, ms-event-5136] }
   - n: 8
     title: "Cloud va konteyner muhitlarini baholash"
     goal: "Shared responsibility, IAM policy tahlili, metadata servislari, storage va tarmoq, konteyner, Kubernetes RBAC va cloud audit loglari"
@@ -137,8 +137,8 @@ modules:
       - { n: 73, slug: linux-sudo-suid, title: "Linux: sudoers, SUID/SGID va capability'lar auditi", sources: [sudoers, man-capabilities, man-execve, attack-t1548] }
       - { n: 74, slug: linux-cron-servis, title: "Linux: cron, servislar, yozish ruxsatlari va PATH", sources: [man-crontab, systemd-exec, man-path-resolution, attack-t1053] }
       - { n: 75, slug: linux-patch-holati, title: "Linux: kernel va paket versiyalari, patch holati", sources: [ubuntu-usn, ubuntu-cve-tracker, deb-version, nist-800-40r4] }
-      - { n: 76, slug: windows-servislar, title: "Windows: servislar, ruxsatlar va noto'g'ri sozlangan yo'llar", sources: [ms-service-security, ms-icacls, ms-createprocess, attack-t1574] }
-      - { n: 77, slug: windows-token-uac, title: "Windows: token, UAC va siyosatlar (tushuncha darajasida)", sources: [ms-access-tokens, ms-uac, ms-alwaysinstallelevated, ms-user-rights] }
+      - { n: 76, slug: windows-servislar, title: "Windows: servislar, ruxsatlar va noto'g'ri sozlangan yo'llar", sources: [ms-service-security, ms-icacls, ms-createprocess, attack-t1574, ms-event-4697] }
+      - { n: 77, slug: windows-token-uac, title: "Windows: token, UAC va siyosatlar (tushuncha darajasida)", sources: [ms-access-tokens, ms-uac, ms-alwaysinstallelevated, ms-user-rights, ms-event-4672] }
       - { n: 78, slug: saqlangan-sirlar, title: "Saqlangan sirlar: konfiguratsiya fayllari, tarix va muhit o'zgaruvchilari", sources: [attack-t1552, cwe-798, cwe-256, ms-gpp-passwords] }
       - { n: 79, slug: mustahkamlash, title: "Mustahkamlash: CIS Benchmarks va avtomatik tekshiruv", sources: [cis-benchmarks, cis-controls, nist-800-123] }
   - n: 10
@@ -146,9 +146,9 @@ modules:
     goal: "Post-exploitation chegaralari, lateral movement, persistence, exfiltration va C2 tushunchalari, adversary emulation, detection engineering va engagement'ni tozalash"
     lessons:
       - { n: 80, slug: post-exploitation, title: "Post-exploitation nima va pentest'da uning chegaralari", sources: [ptes-post, nist-800-115, lex-criminal-code] }
-      - { n: 81, slug: lateral-movement, title: "Lateral movement: tushuncha, protokollar va izlar", sources: [attack-ta0008, ms-event-4624, attack-t1021] }
-      - { n: 82, slug: persistence, title: "Persistence turlari: ATT&CK bo'yicha xarita va aniqlash", sources: [attack-ta0003, sysmon, attack-t1053] }
-      - { n: 83, slug: exfiltration, title: "Ma'lumot chiqarish (exfiltration) xavfi va DLP", sources: [attack-ta0010, nist-800-61r3, lex-pdp] }
+      - { n: 81, slug: lateral-movement, title: "Lateral movement: tushuncha, protokollar va izlar", sources: [attack-ta0008, ms-event-4624, attack-t1021, ms-event-4672, ms-event-4648] }
+      - { n: 82, slug: persistence, title: "Persistence turlari: ATT&CK bo'yicha xarita va aniqlash", sources: [attack-ta0003, sysmon, attack-t1053, ms-event-4697, ms-event-4698, ms-event-4720] }
+      - { n: 83, slug: exfiltration, title: "Ma'lumot chiqarish (exfiltration) xavfi va DLP", sources: [attack-ta0010, nist-800-61r3, lex-pdp, nist-gloss-dlp] }
       - { n: 84, slug: c2-tushunchasi, title: "Command and control: tushuncha va tarmoq izlari", sources: [attack-ta0011, nist-800-94, rfc-8484] }
       - { n: 85, slug: adversary-emulation, title: "Purple team: adversary emulation rejasi", sources: [ctid-emulation, attack, tiber-eu] }
       - { n: 86, slug: detection-engineering, title: "Detection engineering bilan ishlash: har bir texnikaga log manbasi", sources: [sigma-spec, attack-data-sources, ms-audit-policy, sysmon] }

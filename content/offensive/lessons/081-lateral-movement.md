@@ -13,6 +13,10 @@ sources:
     note: "4624 hodisasi kirilgan kompyuterda yoziladi; logon type jadvali va IpAddress, WorkstationName, AuthenticationPackageName maydonlari"
   - id: ms-event-4625
     note: "Muvaffaqiyatsiz logon hodisasi"
+  - id: ms-event-4672
+    note: "4672 hodisasi: maydonlari va qachon yoziladi"
+  - id: ms-event-4648
+    note: "4648 hodisasi: maydonlari va qachon yoziladi"
 quiz:
   - q: "`4624` hodisasi qaysi kompyuterda yoziladi?"
     options:

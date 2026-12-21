@@ -15,6 +15,8 @@ sources:
     note: "TGT so'rovi hodisasi: PreAuthType va TicketEncryptionType qiymatlari, natija kodlari, yangi etype maydonlari"
   - id: ms-event-4769
     note: "Service ticket so'rovi hodisasi: ServiceName, TicketEncryptionType, Failure Code, TransmittedServices"
+  - id: ms-kb-rc4-2026
+    note: "KDC'da RC4 standart holatining 2026-yildagi o'zgarishi va 201-209 hodisalari"
 quiz:
   - q: "TGS-REP ichidagi service ticket qaysi kalit bilan shifrlanadi va bu nimani anglatadi?"
     options:

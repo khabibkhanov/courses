@@ -15,6 +15,8 @@ sources:
     note: "6.6-bo'lim (Legal Considerations): yuristlar ishtiroki, javobgarlikni cheklash bandlari, maxfiylik kelishuvi, shaxsga doir ma'lumot; Appendix B (RoE shabloni)"
   - id: ptes-pre
     note: "Permission to Test hujjati (doira, imzo, beqarorlik ogohlantirishi, imzosiz boshlamaslik), Dealing with Third Parties, Cloud Services, Validate Ranges"
+  - id: lex-admin-code
+    note: "Ma'muriy javobgarlik moddalari (155-1, 155-2, 46-2), AppSec 9 va 96-darslar talqini bo'yicha"
 quiz:
   - q: "Siz mijozning `status.avtopark.test` sahifasini ham sinamoqchisiz. Nom mijoz domenida, lekin server SaaS provayderniki. Mijoz xatida \"barcha *.avtopark.test\" deyilgan. Nima to'g'ri?"
     options:

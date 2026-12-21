@@ -11,6 +11,10 @@ sources:
     note: "Katalog obyektlari ruxsatlari, extended right (control access) va ularning GUID'lari"
   - id: ms-adminsdholder
     note: "AdminSDHolder va SDProp: 60 daqiqalik davr, PDC Emulator, himoyalangan akkaunt va guruhlar, inheritance o'chirilishi"
+  - id: ms-event-4724
+    note: "4724 hodisasi: maydonlari va qachon yoziladi"
+  - id: ms-event-5136
+    note: "5136 hodisasi: maydonlari va qachon yoziladi"
 quiz:
   - q: "DACL'da oddiy (explicit) allow ACE va meros (inherited) deny ACE bir foydalanuvchiga bir xil huquq uchun yozilgan. Kanonik tartibda natija nima?"
     options:

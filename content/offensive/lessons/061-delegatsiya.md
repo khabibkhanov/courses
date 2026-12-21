@@ -11,6 +11,10 @@ sources:
     note: "Microsoft Kerberos kengaytmalari spetsifikatsiyasi: akkaunt sozlamalariga bog'liq KDC xatti-harakati"
   - id: ms-protected-users
     note: "Protected Users a'zosi uchun unconstrained va constrained delegatsiya yo'q; TGT 240 daqiqa; service va computer akkauntlarni qo'shmaslik ogohlantirishi"
+  - id: ms-event-4738
+    note: "4738 hodisasi: maydonlari va qachon yoziladi"
+  - id: ms-event-4742
+    note: "4742 hodisasi: maydonlari va qachon yoziladi"
 quiz:
   - q: "Fayl serverida (`FS01$`) unconstrained delegation yoqilgan. Eng to'g'ri xavf tavsifi qaysi?"
     options:

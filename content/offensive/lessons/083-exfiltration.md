@@ -11,6 +11,8 @@ sources:
     note: "Hodisaga javobni CSF 2.0 doirasida xavfni boshqarishga kiritish (2025 aprel, Rev. 2 o'rniga)"
   - id: lex-pdp
     note: "O'RQ-547 shaxsga doir ma'lumotlarni himoya qilish talablari; AppSec kursining 96-darsi orqali"
+  - id: nist-gloss-dlp
+    note: "Data loss prevention ta'rifi (CNSSI 4009-2022)"
 quiz:
   - q: "ATT&CK `TA0010` nimani tasvirlaydi?"
     options:

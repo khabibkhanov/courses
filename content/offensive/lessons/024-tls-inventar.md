@@ -15,6 +15,8 @@ sources:
     note: "TLS Cipher Suites reyestri: to'plam kodlari va Recommended ustuni (Y, N, D)"
   - id: mozilla-tls
     note: "Server Side TLS tavsiyalari jamoatchilik saytiga ko'chirilgani (Modern va Intermediate profillari)"
+  - id: rfc-9846
+    note: "TLS 1.3 ning joriy hujjati (2026-yil iyul): RFC 8446 ni almashtiradi, protokol versiyasi o'sha 1.3"
 quiz:
   - q: "Server `TLSv1.2` va `TLSv1.3` ni yoqqan, lekin 1.2 da `TLS_RSA_WITH_AES_128_CBC_SHA` ham bor. Asosiy muammo nima?"
     options:

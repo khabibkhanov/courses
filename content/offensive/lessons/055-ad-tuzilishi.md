@@ -11,6 +11,12 @@ sources:
     note: "Katalog modeli: naming context, obyekt sinflari va atributlari, LDAP orqali kirish, userAccountControl bayroqlari"
   - id: ms-gpo
     note: "Group Policy umumiy tavsifi: GPO, site, domen va OU'ga bog'lash"
+  - id: ms-gpo-processing
+    note: "Group Policy qo'llanish tartibi, Enforced, Block Inheritance va yangilanish oralig'i"
+  - id: ms-appendix-l
+    note: "Kuzatiladigan AD hodisalari ro'yxati"
+  - id: ms-event-5136
+    note: "5136 hodisasi: maydonlari va qachon yoziladi"
 quiz:
   - q: "Mijoz ikki bo'limni alohida domenga ajratgan va \"endi ular bir-biridan to'liq izolyatsiyalangan\" deydi. Ikkala domen bitta forest'da. Qaysi javob to'g'ri?"
     options:

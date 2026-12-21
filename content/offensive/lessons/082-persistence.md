@@ -13,6 +13,12 @@ sources:
     note: "Scheduled Task/Job: sub-texnikalar, taktikalar (execution, persistence, privilege escalation) va mitigation'lar"
   - id: ms-audit-policy
     note: "Advanced audit policy kategoriyalari: hodisa yozilishi uchun tegishli subkategoriya yoqilgan bo'lishi kerak"
+  - id: ms-event-4697
+    note: "4697 hodisasi: maydonlari va qachon yoziladi"
+  - id: ms-event-4698
+    note: "4698 hodisasi: maydonlari va qachon yoziladi"
+  - id: ms-event-4720
+    note: "4720 hodisasi: maydonlari va qachon yoziladi"
 quiz:
   - q: "ATT&CK ta'rifiga ko'ra persistence nima?"
     options:

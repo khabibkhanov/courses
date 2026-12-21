@@ -13,6 +13,8 @@ sources:
     note: "HKLM va HKCU kalitlari ikkalasi 1 bo'lishi shart; Microsoft bu to'liq administrator huquqini berishga teng deb ogohlantiradi"
   - id: ms-user-rights
     note: "User Rights Assignment: SeDebugPrivilege, SeImpersonatePrivilege, SeBackupPrivilege va boshqa huquqlar"
+  - id: ms-event-4672
+    note: "4672 hodisasi: maydonlari va qachon yoziladi"
 quiz:
   - q: "Lokal Administrators a'zosi UAC yoqilgan hostda Notepad ochdi. Jarayon qaysi token bilan ishlaydi?"
     options:

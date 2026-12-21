@@ -13,6 +13,8 @@ sources:
     note: "lpApplicationName NULL bo'lganda bo'sh joyli qo'shtirnoqsiz yo'l bir necha xil talqin qilinadi; tavsiya qo'shtirnoq"
   - id: attack-t1574
     note: "T1574.009 Path Interception by Unquoted Path, T1574.010 Services File Permissions Weakness, T1574.011 Services Registry Permissions Weakness"
+  - id: ms-event-4697
+    note: "4697 hodisasi: maydonlari va qachon yoziladi"
 quiz:
   - q: "Servis `BinaryPathName` qo'shtirnoqsiz va bo'sh joyli, lekin yo'ldagi barcha kataloglarga faqat administratorlar yoza oladi. Hisobotda eng to'g'ri baho qaysi?"
     options:

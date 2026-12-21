@@ -17,6 +17,8 @@ sources:
     note: "T1558.003 Kerberoasting: tavsif, 25+ belgili parol, gMSA va AES tavsiyalari, 4769 RC4 aniqlash strategiyasi"
   - id: ms-event-4768
     note: "Pre-Authentication Type 0 pre-authentication'siz TGT so'rovi; uni kuzatish tavsiyasi"
+  - id: ms-kb-rc4-2026
+    note: "Servis akkauntlari uchun RC4 standartining 2026-yildagi o'zgarishi"
 quiz:
   - q: "Auditda `svc_sql` uchun uchta dalil bor: SPN mavjud, RC4 ruxsat etilgan, akkauntda domen replikatsiya huquqi bor. Nega bu kritik topilma?"
     options:

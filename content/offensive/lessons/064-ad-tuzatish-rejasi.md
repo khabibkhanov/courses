@@ -13,6 +13,10 @@ sources:
     note: "Windows LAPS lokal admin parolini avtomatik almashtirish va ACL bilan himoyalash"
   - id: ms-gmsa
     note: "gMSA parolni Windows boshqaradi; failover cluster cheklovi"
+  - id: ms-event-4738
+    note: "4738 hodisasi: maydonlari va qachon yoziladi"
+  - id: ms-event-5136
+    note: "5136 hodisasi: maydonlari va qachon yoziladi"
 quiz:
   - q: "Mijozda 20 ta topilma bor. Birinchi to'lqinga nima kiradi?"
     options:

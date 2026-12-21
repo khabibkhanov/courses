@@ -13,6 +13,10 @@ sources:
     note: "SMB imzolash siyosatlari: RequireSecuritySignature, SMB2 da EnableSecuritySignature e'tiborga olinmaydi"
   - id: ms-ldap-signing
     note: "DC'da LDAP signing talabini yoqish va imzosiz bind'larni 2886-2889 hodisalari bilan topish"
+  - id: ms-deprecated-features
+    note: "NTLM'ning eskirgan deb e'lon qilinishi va NTLMv1 olib tashlanishi"
+  - id: ms-ldap-channel-binding
+    note: "LDAP channel binding va 3039-3041, 3074, 3075 hodisalari"
 quiz:
   - q: "NTLM'da server parolni ko'rmaydi. Nega relay baribir mumkin?"
     options:

@@ -11,6 +11,8 @@ sources:
     note: "Parol talablari va autentifikatsiya bo'yicha amaliy tavsiyalar"
   - id: ms-password-policy
     note: "Windows Password Policy sozlamalari, default domain policy va fine-grained password policy haqida"
+  - id: ms-min-password-length
+    note: "14 belgidan uzun minimal parol uzunligini yoqish va audit hodisalari"
 quiz:
   - q: "Siyosat: kamida 8 belgi, katta harf, raqam va belgi majburiy, 90 kunda almashtirish, MFA yo'q. SP 800-63B-4 bo'yicha qaysi baho to'g'ri?"
     options:
