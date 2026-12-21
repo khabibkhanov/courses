@@ -113,7 +113,7 @@ task:
 
 ## Muammo
 
-`ws-103` da bir xodimning PowerShell tarixida tarmoq ulashiga ulanish buyrug'i turibdi, parol ham shu satrda. `C:\Windows\Panther` katalogida o'rnatishdan qolgan javob fayli. Kiosk akkaunti uchun avtomatik kirish yoqilgan. `app01` serverida `.env` faylini hamma o'qiy oladi va servis unit faylida API token yozilgan. Bu joylarning birortasida murakkab zaiflik yo'q: sir shunchaki ochiq yotibdi.
+`ws-103` da bir xodimning PowerShell tarixida fayl serveri uchun hisob ma'lumotini saqlaydigan `cmdkey` buyrug'i turibdi, parol ham shu satrda. `C:\Windows\Panther` katalogida o'rnatishdan qolgan javob fayli. Kiosk akkaunti uchun avtomatik kirish yoqilgan. `app01` serverida `.env` faylini hamma o'qiy oladi va servis unit faylida API token yozilgan. Bu joylarning birortasida murakkab zaiflik yo'q: sir shunchaki ochiq yotibdi.
 
 Pentester uchun bu topilmalar muhim, chunki bitta saqlangan parol ko'pincha boshqa host yoki xizmatga yo'l ochadi (lateral movement, 81-darsda). Shu bilan birga bu eng nozik dalil turi: parolni hisobotga ko'chirsangiz, siz yangi sizish manbasini yaratasiz. 14-darsda kod repozitoriylaridagi sirlarni ko'rdik, bu darsda ishlab turgan hostdagi sirlar.
 
@@ -200,7 +200,7 @@ for (const f of win.run({ categories: ["secrets"] }).findings) {
    NT AUTHORITY\SYSTEM:(OI)(CI)(F)
 [high] faylda ochiq parol: ConsoleHost_history.txt (T1552.003)
    C:\Users\a.karimov\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt
-   net use \\fs01.corp.avtopark.test\backup /user:CORP\svc_backup /pass:La****
+   cmdkey /add:fs01.corp.avtopark.test /user:CORP\svc_backup /pass:La****
    NT AUTHORITY\SYSTEM:(F)
 [high] avtomatik kirish paroli registry'da ochiq (T1552.002)
    HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon: AutoAdminLogon=1, DefaultUserName=kiosk, DefaultPassword=La****
@@ -268,7 +268,7 @@ console.log(JSON.stringify(scan(["DB_PASSWORD=LabOnly-Demo-1", "PORT=8080"])));
 ```
 
 ```pt test
-const hits = scan(["# izoh", "api_token=LabOnly-Tok-9", "net use \\\\fs\\b /pass:LabOnly-Zz", "setup.exe -Password Qx-LabOnly-7", "DB_PASSWORD=${VAULT_DB}", "PORT=8080"]);
+const hits = scan(["# izoh", "api_token=LabOnly-Tok-9", "cmdkey /add:fs /user:u /pass:LabOnly-Zz", "setup.exe -Password Qx-LabOnly-7", "DB_PASSWORD=${VAULT_DB}", "PORT=8080"]);
 check("uchta topilma, to'g'ri satrlar", () => hits.map((h) => h.line).join() === "2,3,4");
 check("turlar ajratilgan", () => hits.map((h) => h.kind).join() === "env,arg,arg");
 check("to'liq qiymat natijada yo'q", () => hits.length > 0 && !JSON.stringify(hits).includes("LabOnly-"));

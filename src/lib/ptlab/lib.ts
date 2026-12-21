@@ -1894,7 +1894,7 @@ export const pt = (() => {
           const add = (id: string, severity: TlsIssue["severity"], text: string, fix: string) => issues.push({ id, severity, text, fix });
           const old = versions.filter((v) => v === "TLSv1.0" || v === "TLSv1.1");
           if (old.length) add("old-protocol", "medium", `eskirgan ${old.join(", ")} yoqilgan (RFC 8996)`, "Faqat TLS 1.2 va 1.3 qoldiring.");
-          if (!versions.includes("TLSv1.3")) add("no-tls13", "info", "TLS 1.3 yo'q (RFC 9325 uni qo'llashni talab qiladi)", "TLS 1.3 ni yoqing.");
+          if (!versions.includes("TLSv1.3")) add("no-tls13", "info", "TLS 1.3 yo'q (RFC 9325 uni qo'llashni tavsiya qiladi)", "TLS 1.3 ni yoqing.");
           if (all.some((s) => s.name.includes("3DES"))) add("3des", "medium", "3DES (64-bit blok, Sweet32, CVE-2016-2183)", "3DES to'plamlarini o'chiring.");
           if (all.some((s) => s.name.startsWith("TLS_RSA_"))) add("no-forward-secrecy", "low", "RSA key transport: forward secrecy yo'q (RFC 9325 4.1)", "Faqat (EC)DHE to'plamlarini qoldiring.");
           if (all.some((s) => s.name.includes("_CBC_"))) add("cbc", "low", "CBC rejimidagi (AEAD bo'lmagan) to'plamlar", "AEAD (GCM, ChaCha20-Poly1305) to'plamlariga o'ting.");
@@ -6810,7 +6810,7 @@ export const pt = (() => {
         } as Record<string, Ace[]>,
         files: {
           "C:\\Windows\\Panther\\unattend.xml": "<UserAccounts>\n  <AdministratorPassword>\n    <Value>LabOnly-Setup-2024</Value>\n    <PlainText>true</PlainText>\n  </AdministratorPassword>\n</UserAccounts>",
-          "C:\\Users\\a.karimov\\AppData\\Roaming\\Microsoft\\Windows\\PowerShell\\PSReadLine\\ConsoleHost_history.txt": "Get-Service FleetAgent\nnet use \\\\fs01.corp.avtopark.test\\backup /user:CORP\\svc_backup /pass:LabOnly-Bkp-2025\nGet-HotFix",
+          "C:\\Users\\a.karimov\\AppData\\Roaming\\Microsoft\\Windows\\PowerShell\\PSReadLine\\ConsoleHost_history.txt": "Get-Service FleetAgent\ncmdkey /add:fs01.corp.avtopark.test /user:CORP\\svc_backup /pass:LabOnly-Bkp-2025\nGet-HotFix",
           "C:\\Scripts\\inventory.ps1": "# o'quv skripti: inventar yig'adi",
         } as Record<string, string>,
         registry: {
