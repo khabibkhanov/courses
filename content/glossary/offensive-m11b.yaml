@@ -1,0 +1,63 @@
+- term: kick-off yig'ilishi
+  aliases: [Kick-off yig'ilishi]
+  uz: "Sinov boshlanishidan oldingi uchrashuv: scope, oyna, aloqa shaxslari, kanal va to'xtatish mezonlari yozma kelishiladi."
+  course: offensive
+  lesson: 92
+- term: darhol xabar
+  aliases: [Darhol xabar]
+  uz: "Kritik topilma yoki begona hujumchi izi haqida yakuniy hisobotni kutmasdan RoE'dagi shaxsga yuboriladigan qisqa, sirsiz xabar."
+  course: offensive
+  lesson: 92
+- term: debrief
+  aliases: [Debrief]
+  uz: "Engagement oxiridagi muhokama: rahbariyat va muhandislar bilan natija, topilma egalari, muddat va retest kelishiladi."
+  course: offensive
+  lesson: 92
+- term: barqaror kalit
+  aliases: [Barqaror kalit]
+  uz: "Retestda topilmani vosita raqamiga emas, aktiv, joy va tekshiruv turiga qarab moslashtirish belgisi."
+  course: offensive
+  lesson: 93
+- term: retest xati
+  aliases: [Retest xati]
+  uz: "Har asl topilmaning retestdagi holati, dalili va tekshirilmaganlari sanasi bilan yozilgan qisqa hujjat."
+  course: offensive
+  lesson: 93
+- term: regressiya
+  aliases: [Regressiya]
+  uz: "Tuzatishdan keyin boshqa funksiyaning buzilishi yoki yangi zaiflik paydo bo'lishi."
+  course: offensive
+  lesson: 93
+- term: coordinated vulnerability disclosure
+  aliases: [Coordinated vulnerability disclosure, CVD]
+  uz: "Zaiflik xabarini yig'ish, manfaatdor tomonlar bilan kelishib ulashish va tuzatish chorasi bilan birga ma'lum qilish jarayoni."
+  course: offensive
+  lesson: 94
+- term: security.txt
+  uz: "RFC 9116 bo'yicha /.well-known/ yo'lida turadigan fayl: zaiflik xabarini qayerga yuborishni aytadi (Contact va Expires majburiy)."
+  course: offensive
+  lesson: 94
+- term: vulnerability handling
+  aliases: [Vulnerability handling]
+  uz: "Qabul qilingan zaiflik xabarini tekshirish va tuzatishni ishlab chiqish ichki jarayoni (ISO/IEC 30111)."
+  course: offensive
+  lesson: 94
+- term: full disclosure
+  aliases: [Full disclosure]
+  uz: "Zaiflik tafsiloti topilishi bilan ochiq e'lon qilinadigan model; foydalanuvchilar himoyalanishga ulgurmasligi mumkin."
+  course: offensive
+  lesson: 94
+- term: cardholder data environment
+  aliases: [CDE]
+  uz: "PCI DSS'da karta ma'lumoti saqlanadigan, qayta ishlanadigan yoki uzatiladigan muhit."
+  course: offensive
+  lesson: 95
+- term: CREST
+  uz: "Xalqaro notijorat a'zolik tashkiloti: xavfsizlik kompaniyalarini akkreditatsiya qiladi va mutaxassis imtihonlarini o'tkazadi."
+  course: offensive
+  lesson: 95
+- term: NICE Framework
+  aliases: [NICE Workforce Framework]
+  uz: "NIST'ning kiberxavfsizlik ishi, bilim va ko'nikmalarini tavsiflash uchun umumiy til beruvchi ramkasi."
+  course: offensive
+  lesson: 95

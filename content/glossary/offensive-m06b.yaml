@@ -1,0 +1,55 @@
+- term: account lockout
+  uz: "Akkauntga ketma-ket xato urinishlar chegaradan oshsa uni vaqtincha bloklash. Brute force'ni sekinlashtiradi, spraying'ni ko'rmaydi va ataylab bloklash xavfi bor."
+  course: offensive
+  lesson: 51
+- term: rate limit
+  uz: "Belgilangan vaqtda manba yoki akkaunt bo'yicha urinishlar sonini cheklash; ortiqchasi odatda 429 javobi bilan rad etiladi."
+  course: offensive
+  lesson: 51
+- term: canary
+  aliases: [canary akkaunt]
+  uz: "Hech kim ishlatmaydigan maxsus sinov akkaunti: unga har qanday kirish urinishi shubhali signal."
+  course: offensive
+  lesson: 51
+- term: phishing resistance
+  uz: "Protokol soxta tekshiruvchiga sir yoki yaroqli javob bermaydigan va foydalanuvchi hushyorligiga tayanmaydigan xossasi (NIST SP 800-63B-4)."
+  course: offensive
+  lesson: 52
+- term: restricted authenticator
+  uz: "NIST xavfini tan olib cheklov bilan qabul qiladigan authenticator; hozir telefon tarmog'i orqali yuboriladigan out-of-band kod."
+  course: offensive
+  lesson: 52
+- term: push charchog'i
+  aliases: [push fatigue]
+  uz: "Parolni biladigan hujumchi ko'p tasdiqlash so'rovi yuborib, foydalanuvchini bittasini qabul qildirishga urinishi (ATT&CK T1621)."
+  course: offensive
+  lesson: 52
+- term: verifier name binding
+  uz: "Authenticator javobini tekshiruvchining domen nomiga bog'lash; FIDO2/WebAuthn shu usul bilan soxta saytga javob bermaydi."
+  course: offensive
+  lesson: 52
+- term: standart parol
+  uz: "Ishlab chiqaruvchi yoki o'rnatish jarayoni qo'ygan, ommaga ma'lum boshlang'ich parol (CWE-1392). Almashtirilmasa arzon kirish yo'li."
+  course: offensive
+  lesson: 53
+- term: Windows LAPS
+  uz: "Har Windows qurilmasining mahalliy administrator parolini avtomatik almashtirib, AD yoki Microsoft Entra ID'da saqlaydigan imkoniyat."
+  course: offensive
+  lesson: 53
+- term: takroriy parol
+  aliases: [takroriy parollar]
+  uz: "Bir xil parol yoki sirning bir necha akkaunt yoki tizimda ishlatilishi: bittasi ochilsa, qolganlari ham xavfda."
+  course: offensive
+  lesson: 53
+- term: yopiq ilova
+  uz: "Hisobotning tor doiraga beriladigan qismi: tuzatish uchun akkauntlar ro'yxati bor, parollar yo'q."
+  course: offensive
+  lesson: 54
+- term: niqoblangan parol
+  uz: "Bir qismi yulduzcha bilan yopilgan parol. Uzunlik va chetki belgilarni oshkor qiladi, shuning uchun hisobot dalili emas."
+  course: offensive
+  lesson: 54
+- term: parolsiz dalil
+  uz: "Zaiflikni parolning o'zisiz isbotlash: akkaunt, qoida, nomzod tartibi, vaqt va muhit."
+  course: offensive
+  lesson: 54

@@ -1,0 +1,75 @@
+- term: port holati
+  aliases: [port holatlari]
+  uz: "Skanerning probe javobidan chiqargan xulosasi: open, closed, filtered va boshqalar. Portning o'zgarmas xossasi emas, manba, vaqt va probe turiga bog'liq."
+  course: offensive
+  lesson: 18
+- term: stateful firewall
+  aliases: [holatli firewall, stateful]
+  uz: "Ulanishlar jadvalini yuritadigan filtr: jadvalda yo'q ulanishga tegishli paketni ham tashlaydi."
+  course: offensive
+  lesson: 18
+- term: ACK probe
+  aliases: []
+  uz: "Ulanishsiz yuborilgan ACK segmenti. Xizmat bor-yo'qligini emas, filtr holatli yoki holatsizligini ko'rsatadi."
+  course: offensive
+  lesson: 18
+- term: SYN skan
+  aliases: [SYN skanning]
+  uz: "SYN yuborib, SYN, ACK kelsa ulanishni tugatmasdan RST bilan uzadigan TCP skan (half-open). Ilova logida emas, tarmoq sensorida ko'rinadi."
+  course: offensive
+  lesson: 19
+- term: connect skan
+  aliases: [connect skanning]
+  uz: "Operatsion tizim orqali to'liq TCP ulanish ochadigan skan. Maxsus huquq talab qilmaydi va ilova logida iz qoldiradi."
+  course: offensive
+  lesson: 19
+- term: Xmas skan
+  aliases: [Xmas]
+  uz: "FIN, PSH va URG bayroqli probe bilan skan. RFC'ga rioya qiladigan stekda yopiq port RST qaytaradi, Windows esa doim RST beradi."
+  course: offensive
+  lesson: 19
+- term: UDP skan
+  aliases: [UDP skanning]
+  uz: "UDP portlarga datagramma yuborib, UDP javob yoki ICMP xatosiga qarab holat aniqlash. Sekin va ko'pincha noaniq."
+  course: offensive
+  lesson: 20
+- term: port unreachable
+  aliases: []
+  uz: "ICMP type 3 code 3 xabari: host yetib borildi, lekin UDP portda tinglayotgan dastur yo'q."
+  course: offensive
+  lesson: 20
+- term: ICMP rate limiting
+  aliases: [ICMP tezlik chegarasi]
+  uz: "Host yoki router ICMP xato xabarlarini belgilangan tezlikdan ko'p yubormasligi. UDP skanni keskin sekinlashtiradi."
+  course: offensive
+  lesson: 20
+- term: host discovery
+  aliases: []
+  uz: "Manzillar oralig'idan javob beradigan host'larni aniqlash. Javobsizlik host o'chiqligini isbotlamaydi."
+  course: offensive
+  lesson: 21
+- term: ARP sweep
+  aliases: []
+  uz: "O'z segmentidagi manzillarga ARP so'rovi yuborib tirik qurilmalarni topish. Router ortiga o'tmaydi."
+  course: offensive
+  lesson: 21
+- term: ACK ping
+  aliases: []
+  uz: "Host tirikligini aniqlash uchun yolg'iz ACK yuborib RST kutish. Holatli firewall uni tashlaydi."
+  course: offensive
+  lesson: 21
+- term: versiya aniqlash
+  aliases: []
+  uz: "Ochiq portdagi xizmat, mahsulot va versiyani banner va protokol probe'lari orqali aniqlash."
+  course: offensive
+  lesson: 22
+- term: NULL probe
+  aliases: []
+  uz: "Ulanishdan keyin hech narsa yubormasdan xizmat banner'ini kutish."
+  course: offensive
+  lesson: 22
+- term: identification string
+  aliases: [identifikatsiya satri]
+  uz: "SSH ulanishi boshida yuboriladigan SSH-protoversion-softwareversion satri (RFC 4253), ixtiyoriy izoh bilan."
+  course: offensive
+  lesson: 22

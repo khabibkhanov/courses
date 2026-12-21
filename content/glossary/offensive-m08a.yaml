@@ -1,0 +1,60 @@
+- term: shared responsibility
+  aliases: [Shared responsibility]
+  uz: "Cloud xavfsizligi javobgarligining taqsimoti: provayder infratuzilmani, mijoz ichidagi konfiguratsiya, identity va ma'lumotni himoya qiladi."
+  course: offensive
+  lesson: 65
+- term: Simulated Events
+  aliases: [Simulated Events]
+  uz: "AWS'da C2, yashirin red team, phishing simulyatsiyasi kabi mashqlar uchun oldindan yuboriladigan so'rov formasi."
+  course: offensive
+  lesson: 65
+- term: management plane
+  aliases: [Management plane]
+  uz: "Cloud resurslarini yaratish, o'zgartirish va o'qish API'lari qatlami; kim so'rayotgani IAM identity bilan aniqlanadi va CloudTrail'ga yoziladi."
+  course: offensive
+  lesson: 65
+- term: permissions boundary
+  aliases: [Permissions boundary]
+  uz: "IAM user yoki role ruxsatlarining eng yuqori chegarasi; o'zi huquq bermaydi, identity policy bilan kesishmasi ishlaydi."
+  course: offensive
+  lesson: 66
+- term: iam:PassRole
+  aliases: ["iam:PassRole"]
+  uz: "Principal'ga mavjud role'ni AWS servisiga biriktirish huquqi; API chaqiruvi emas, shuning uchun alohida CloudTrail yozuvi qoldirmaydi."
+  course: offensive
+  lesson: 66
+- term: service control policy
+  aliases: [SCP]
+  uz: "AWS Organizations darajasidagi policy: a'zo akkauntlardagi ruxsatlarning yuqori chegarasini belgilaydi, huquq bermaydi."
+  course: offensive
+  lesson: 66
+- term: Instance Metadata Service
+  aliases: [IMDS]
+  uz: "EC2 instance ichida 169.254.169.254 manzilida ishlaydigan, instance ma'lumoti va role'ning vaqtinchalik kalitlarini beradigan servis."
+  course: offensive
+  lesson: 67
+- term: IMDSv2
+  aliases: [IMDSv2]
+  uz: "Metadata servisining session tokenli versiyasi: avval PUT bilan muddatli token olinadi, keyin har GET'da header'da beriladi."
+  course: offensive
+  lesson: 67
+- term: hop limit
+  aliases: [HttpPutResponseHopLimit]
+  uz: "IMDSv2 token javobi necha tarmoq sakrashidan o'ta olishini belgilaydigan sozlama; 1 bo'lsa qo'shimcha qatlam ortidagi konteynerga yetib bormaydi."
+  course: offensive
+  lesson: 67
+- term: Block Public Access
+  aliases: [BPA]
+  uz: "S3 sozlamalari to'plami: policy va ACL ochiqlik bersa ham, ommaviy kirishni organization, akkaunt, access point yoki bucket darajasida cheklaydi."
+  course: offensive
+  lesson: 68
+- term: data event
+  aliases: [data event'lar]
+  uz: "CloudTrail'da resurs ichidagi amallar (masalan S3 obyektini o'qish) yozuvi; sukut bo'yicha yozilmaydi, alohida yoqiladi."
+  course: offensive
+  lesson: 68
+- term: security group
+  aliases: [security group'da]
+  uz: "Instance oldidagi stateful tarmoq filtri: faqat ruxsat qoidalari bor, yangi guruhda kiruvchi qoida yo'q."
+  course: offensive
+  lesson: 68

@@ -1,0 +1,60 @@
+- term: ruxsat xati
+  aliases: [Permission to Test]
+  uz: "Tizim egasi imzolaydigan hujjat: nishonlar, ruxsat etilgan amallar, muddat va kontaktlar. Imzosiz sinov boshlanmaydi."
+  course: offensive
+  lesson: 2
+- term: bazaviy hisoblash miqdori
+  aliases: [BHM]
+  uz: "O'zbekiston kodekslarida jarimalar o'lchanadigan birlik. Qiymati kodeksning o'zida emas va vaqt o'tishi bilan o'zgaradi."
+  course: offensive
+  lesson: 2
+- term: muhim axborot infratuzilmasi
+  uz: "O'RQ-764 da bank-moliya, energetika, transport va boshqa sohalardagi muhim tizimlar. Ularni baholash vakolatli organ ruxsati bilan o'tadi (31-modda)."
+  course: offensive
+  lesson: 2
+- term: rules of engagement
+  aliases: [RoE]
+  uz: "Sinov qanday o'tishini belgilaydigan qoidalar: vaqt, tezlik, taqiqlangan amallar, aloqa va to'xtatish mezonlari."
+  course: offensive
+  lesson: 3
+- term: exclude ro'yxati
+  uz: "Scope bloki ichida bo'lsa ham sinalmaydigan nishonlar ro'yxati. Include'dan ustun turadi."
+  course: offensive
+  lesson: 3
+- term: scope creep
+  uz: "Loyiha davomida yozma kelishuvsiz ish doirasining asta-sekin kengayishi."
+  course: offensive
+  lesson: 3
+- term: deconfliction
+  uz: "Ruxsatli test faoliyatini haqiqiy hujumdan manba manzili, vaqt va logbook orqali ajratish."
+  course: offensive
+  lesson: 3
+- term: OSSTMM
+  uz: "ISECOM ning xavfsizlik sinovini o'lchashga qaratilgan ochiq metodologiya qo'llanmasi: kanallar, test turlari, metrikalar."
+  course: offensive
+  lesson: 4
+- term: Four Point Process
+  aliases: [4PP]
+  uz: "OSSTMM jarayoni: induction, inquest, interaction va intervention."
+  course: offensive
+  lesson: 4
+- term: double blind
+  uz: "Tahlilchi himoyani, nishon jamoasi esa testni oldindan bilmaydigan sinov turi (OSSTMM)."
+  course: offensive
+  lesson: 4
+- term: tahdid agenti
+  uz: "Aktivga zarar yetkazishi mumkin bo'lgan shaxs yoki guruh: joylashuvi, imkoniyati va motivatsiyasi bilan tavsiflanadi."
+  course: offensive
+  lesson: 5
+- term: ikkilamchi aktiv
+  uz: "Sinalayotgan tizim orqali yetiladigan boshqa qiymat (PTES). U tahdid manzarasini o'zgartiradi."
+  course: offensive
+  lesson: 5
+- term: TIBER-EU
+  uz: "ECB va milliy markaziy banklarning threat intelligence asosidagi ethical red teaming karkasi."
+  course: offensive
+  lesson: 5
+- term: control team
+  uz: "TIBER-EU testida tashkilot ichida testdan xabardor bo'lgan va uni boshqaradigan kichik guruh."
+  course: offensive
+  lesson: 5

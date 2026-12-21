@@ -1,0 +1,70 @@
+- term: authorization matritsasi
+  aliases: [authorization matritsasi]
+  uz: "Rol va foydalanuvchi bo'yicha qaysi funksiya va obyektga ruxsat yoki rad kutilishini testdan oldin yozib qo'yadigan jadval."
+  course: offensive
+  lesson: 42
+- term: BOLA
+  aliases: [BOLA]
+  uz: "Broken Object Level Authorization (API1:2023): server so'ralgan obyekt so'rovchiga tegishli ekanini tekshirmaydi. IDOR uning tanish ko'rinishi."
+  course: offensive
+  lesson: 42
+- term: BFLA
+  aliases: [BFLA]
+  uz: "Broken Function Level Authorization (API5:2023): past rol yoki anonim yuqori rol funksiyasini chaqira oladi."
+  course: offensive
+  lesson: 42
+- term: CWE-74
+  aliases: [CWE-74]
+  uz: "Injection sinfi: tashqi ma'lumotdagi maxsus elementlar neytrallanmagani uchun keyingi komponent uni boshqacha talqin qiladi."
+  course: offensive
+  lesson: 43
+- term: injection ko'rsatkichi
+  aliases: [injection ko'rsatkichi]
+  uz: "Kirish interpretator sintaksisiga ta'sir qilayotgani haqidagi signal. Ta'sir yoki sabab hali isbotlanmagan."
+  course: offensive
+  lesson: 43
+- term: differensial solishtirish
+  aliases: [differensial solishtirish, differensial sinov]
+  uz: "Sinov qiymatining javobini oddiy bazaviy qiymat javobi bilan solishtirib signal olish usuli."
+  course: offensive
+  lesson: 43
+- term: zararsiz marker
+  aliases: [zararsiz marker]
+  uz: "Hech narsa bajarmaydigan o'ziga xos satr: kirish javobning qayerida va qanday o'zgarib chiqishini kuzatish uchun."
+  course: offensive
+  lesson: 44
+- term: preflight
+  aliases: [preflight]
+  uz: "Brauzer ba'zi cross-origin so'rovlardan oldin yuboradigan OPTIONS so'rovi. Unda kredensial bo'lmaydi."
+  course: offensive
+  lesson: 44
+- term: DOM XSS
+  aliases: [DOM XSS]
+  uz: "Brauzerdagi skript ishonchsiz manbani xavfli sink'ka berganda yuzaga keladigan XSS; server javobida ko'rinmasligi mumkin."
+  course: offensive
+  lesson: 44
+- term: GraphQL introspection
+  aliases: [GraphQL introspection, introspection]
+  uz: "GraphQL sxemasini __schema va __type maydonlari orqali so'rash imkoniyati. Tester uchun xarita."
+  course: offensive
+  lesson: 45
+- term: Improper Inventory Management
+  aliases: [Improper Inventory Management]
+  uz: "API9:2023: eski versiya, hujjatsiz yo'l va egasiz API'lar hisobsiz qolishi."
+  course: offensive
+  lesson: 45
+- term: misuse case
+  aliases: [misuse case, suiiste'mol holati]
+  uz: "Funksiyani noto'g'ri tartib, qiymat yoki sonda ishlatish ssenariysi; biznes mantiq testining kirishi."
+  course: offensive
+  lesson: 46
+- term: CWE-840
+  aliases: [CWE-840]
+  uz: "Business Logic Errors toifasi: qonuniy funksiyalardan noto'g'ri foydalanishga yo'l qo'yadigan zaifliklar."
+  course: offensive
+  lesson: 46
+- term: holat mashinasi
+  aliases: [holat mashinasi]
+  uz: "Obyekt holatlari va ruxsat etilgan o'tishlar modeli. Server majburlamasa, qadam sakrab o'tiladi."
+  course: offensive
+  lesson: 46

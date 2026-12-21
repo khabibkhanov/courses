@@ -1,0 +1,58 @@
+- term: post-exploitation
+  aliases: [Post-exploitation]
+  uz: "Kirish olingandan keyingi bosqich. Ruxsatli baholashda maqsad topilmaning biznes ta'sirini ta'sirsiz dalil bilan ko'rsatish."
+  course: offensive
+  lesson: 80
+- term: dalil darajalari
+  aliases: [Dalil darajalari]
+  uz: "Ta'sirni isbotlash pog'onalari: ruxsat, metadata, kanareyka, mazmun. Yetarli bo'lgan eng past pog'ona tanlanadi."
+  course: offensive
+  lesson: 80
+- term: flag fayl
+  uz: "Mijoz oldindan joylagan zararsiz belgi fayli; tester unga yetganini ko'rsatib, real ma'lumotga tegmasdan ta'sirni isbotlaydi."
+  course: offensive
+  lesson: 80
+- term: lateral movement
+  aliases: [Lateral movement]
+  uz: "ATT&CK TA0008: muhitdagi boshqa tizimlarga kirib, ularni boshqarishga urinish. Aniqlash: yangi akkaunt, manba va nishon juftliklari."
+  course: offensive
+  lesson: 81
+- term: LogonType
+  aliases: [logon type]
+  uz: "Windows 4624 hodisasidagi kirish turi raqami: masalan 3 tarmoq, 10 masofaviy interaktiv."
+  course: offensive
+  lesson: 81
+- term: yo'l matritsasi
+  aliases: [Yo'l matritsasi]
+  uz: "Qaysi zona yoki host turi qaysiga, qaysi protokol bilan va nima uchun ulanishi mumkinligi yozilgan jadval; firewall qoidalari shu bilan solishtiriladi."
+  course: offensive
+  lesson: 81
+- term: persistence
+  aliases: [Persistence]
+  uz: "ATT&CK TA0003: qayta yuklash yoki hisob ma'lumoti o'zgarishidan keyin ham kirishni saqlab qolish."
+  course: offensive
+  lesson: 82
+- term: Sysmon
+  uz: "Microsoft Sysinternals xizmati va drayveri: jarayon, fayl, registry va boshqa hodisalarni Windows logiga yozadi; tahlil qilmaydi."
+  course: offensive
+  lesson: 82
+- term: inventar bazasi
+  aliases: [Inventar bazasi]
+  uz: "Vazifa, servis, akkaunt va kalitlarning ma'lum holati; keyingi holat bilan solishtirib o'zgarishlar topiladi."
+  course: offensive
+  lesson: 82
+- term: exfiltration
+  aliases: [Exfiltration]
+  uz: "ATT&CK TA0010: ma'lumotni tarmoqdan ruxsatsiz olib chiqish."
+  course: offensive
+  lesson: 83
+- term: DLP
+  aliases: [data loss prevention]
+  uz: "Ishlatilayotgan, harakatdagi va saqlanayotgan ma'lumotni aniqlash, kuzatish va himoya qilish qobiliyati."
+  course: offensive
+  lesson: 83
+- term: ma'lumot tasnifi
+  aliases: [Ma'lumot tasnifi]
+  uz: "Ma'lumotni sezgirligi, egasi va ruxsat etilgan yo'llari bo'yicha guruhlash; DLP qoidalari shunga tayanadi."
+  course: offensive
+  lesson: 83

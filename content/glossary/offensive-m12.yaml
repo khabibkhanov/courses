@@ -1,0 +1,64 @@
+- term: assumed breach
+  uz: "Sinov modeli: kirish bosqichi sinalmaydi, testerga ichki akkaunt yoki nuqta beriladi va undan qayergacha yetish mumkinligi baholanadi. Bu cheklov hisobotga yoziladi."
+  course: offensive
+  lesson: 96
+- term: go/no-go
+  uz: "Faol ish boshlanishidan oldingi qaror nuqtasi: imzo, aloqa, to'xtatish mezonlari va scope tayyor bo'lmasa, sinov boshlanmaydi."
+  course: offensive
+  lesson: 96
+- term: to'xtatish mezonlari
+  uz: "RoE'da oldindan yozilgan sharoitlar (xizmat sekinlashishi, haqiqiy buzilish izi, scope tashqarisidagi ma'lumot), ular yuz bersa sinov to'xtaydi."
+  course: offensive
+  lesson: 96
+- term: qamrov jadvali
+  aliases: [Qamrov jadvali]
+  uz: "Har aktivning sinov holati va sinalmagan bo'lsa sababini ko'rsatadigan ro'yxat. Topilma yo'qligini xavfsizlik deb o'qishning oldini oladi."
+  course: offensive
+  lesson: 97
+- term: shoshilinch topilma
+  uz: "Yakuniy hisobotni kutmaydigan natija (masalan sizgan kalit): RoE tartibi bo'yicha shu kuni xavfsiz kanalda xabar qilinadi."
+  course: offensive
+  lesson: 97
+- term: uch quti
+  uz: "Aktivlarni sinash, so'rash va tegmaslik guruhlariga ajratish usuli: egalik, scope va DNS holatiga qarab."
+  course: offensive
+  lesson: 97
+- term: topilmalar reestri
+  uz: "Tasdiqlangan, takrorsiz va prioritetlangan topilmalar ro'yxati; skaner va audit chiqishlaridan quriladi va hisobotning asosi bo'ladi."
+  course: offensive
+  lesson: 98
+- term: tizimli sabab
+  uz: "Bir nechta topilmani keltirib chiqargan umumiy ildiz (jarayon yoki standart yo'qligi); bitta tuzatish ko'p topilmani yopadi."
+  course: offensive
+  lesson: 88
+- term: negativ natija
+  aliases: [Negativ natija]
+  uz: "Tekshirilib, ta'sir qilmasligi dalil bilan aniqlangan holat. Tekshirilmagan holatdan alohida qayd qilinadi."
+  course: offensive
+  lesson: 98
+- term: aniqlash qamrovi
+  uz: "Sinalgan protseduralardan qaysilari alert berdi, qaysilari faqat loglandi yoki ko'rinmadi degan o'lchov."
+  course: offensive
+  lesson: 99
+- term: emulyatsiya rejasi
+  aliases: [Emulyatsiya rejasi]
+  uz: "Purple team uchun kelishilgan texnikalar, xavfsiz protseduralar, kutiladigan log manbalari va qoidalar ro'yxati."
+  course: offensive
+  lesson: 99
+- term: test artefakti
+  uz: "Sinov uchun yaratilgan narsa (akkaunt, guruh a'zoligi, kalit, fayl); engagement oxirida olib tashlanadi va bu dalil bilan qayd etiladi."
+  course: offensive
+  lesson: 99
+- term: yo'l xaritasi
+  uz: "Hisobotdagi tuzatish ishlarining muddatli tartibi: avval shoshilinch bandlar, keyin tizimli sabablar, har biri egasi bilan."
+  course: offensive
+  lesson: 100
+- term: topshirish darvozasi
+  aliases: [Topshirish darvozasi]
+  uz: "Hisobot mijozga yuborilishidan oldingi sifat tekshiruvi: dalil, tavsiya, egasi, cheklovlar va sinalmagan qismlar."
+  course: offensive
+  lesson: 100
+- term: technical report
+  uz: "Hisobotning tuzatuvchilar uchun qismi: scope, usul, har topilmaning dalili va tavsiyasi."
+  course: offensive
+  lesson: 88
