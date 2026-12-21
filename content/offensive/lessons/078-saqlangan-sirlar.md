@@ -113,7 +113,7 @@ task:
 
 ## Muammo
 
-`ws-103` da bir xodimning PowerShell tarixida fayl serveri uchun hisob ma'lumotini saqlaydigan `cmdkey` buyrug'i turibdi, parol ham shu satrda. `C:\Windows\Panther` katalogida o'rnatishdan qolgan javob fayli. Kiosk akkaunti uchun avtomatik kirish yoqilgan. `app01` serverida `.env` faylini hamma o'qiy oladi va servis unit faylida API token yozilgan. Bu joylarning birortasida murakkab zaiflik yo'q: sir shunchaki ochiq yotibdi.
+`ws-103` da bir xodimning PowerShell tarixida fayl serveri uchun hisob ma'lumotini saqlaydigan `cmdkey` buyrug'i turibdi, parol ham shu satrda. `C:\Windows\Panther` katalogida o'rnatishdan qolgan javob fayli. Kiosk akkaunti uchun avtomatik kirish yoqilgan. `app01` serverida `.env` faylini boshqa akkauntlar o'qiy oladi va servis unit faylida API token yozilgan. Bu joylarning birortasida murakkab zaiflik yo'q: sir shunchaki ochiq yotibdi.
 
 Pentester uchun bu topilmalar muhim, chunki bitta saqlangan parol ko'pincha boshqa host yoki xizmatga yo'l ochadi (lateral movement, 81-darsda). Shu bilan birga bu eng nozik dalil turi: parolni hisobotga ko'chirsangiz, siz yangi sizish manbasini yaratasiz. 14-darsda kod repozitoriylaridagi sirlarni ko'rdik, bu darsda ishlab turgan hostdagi sirlar.
 
@@ -222,17 +222,14 @@ for (const f of rep.findings.filter((x) => /sir/.test(x.title))) {
 ```
 
 ```text
-[high] hammaga o'qiladigan faylda sir: /opt/ingest/.env
+[high] boshqa akkauntlar o'qiy oladigan faylda sir: /opt/ingest/.env
    -rw-r--r-- ingest     ingest     /opt/ingest/.env
    DB_PASSWORD=La****
-[high] hammaga o'qiladigan faylda sir: /home/deploy/.bash_history
-   -rw-r--r-- deploy     deploy     /home/deploy/.bash_history
-   PGPASSWORD=La**** psql -h db01.srv.avtopark.test -U ingest
 [medium] unit faylida ochiq sir: ingest.service
    /etc/systemd/system/ingest.service: Environment=API_TOKEN=la****
 ```
 
-Linux'da manzara o'xshash: `.env` va `.bash_history` hammaga o'qiladi (`-rw-r--r--`), unit faylida ochiq token bor. `.bash_history` dagi `PGPASSWORD=...` satri ma'lumotlar bazasiga yo'l ko'rsatadi. Biz u yerga ulanib ko'rmaymiz: bu boshqa tizim va alohida ruxsat masalasi.
+Linux'da manzara o'xshash: `.env` faylini boshqa akkauntlar o'qiy oladi (`-rw-r--r--`, yo'ldagi kataloglar ham ochiq), unit faylida ochiq token bor. Qiziq jihati, `/home/deploy/.bash_history` ham `-rw-r--r--` va ichida `PGPASSWORD=...` satri bor, lekin skaner uni topilma qilmadi. Sababi ota katalog: `/home/deploy` ning ruxsati `750`, ya'ni begona akkaunt unga kira olmaydi va fayl bitlari yolg'iz hal qilmaydi. Shuning uchun "fayl `644`" degan dalil yetarli emas, yo'ldagi har katalogning ruxsati ham tekshiriladi. Bu sir baribir hisobotga kiradi, faqat pastroq jiddiylikda: `deploy` akkaunti buzilsa, u ma'lumotlar bazasiga yo'l ko'rsatadi. Biz u yerga ulanib ko'rmaymiz: bu boshqa tizim va alohida ruxsat masalasi.
 
 ### Himoyachi izi va tuzatish
 

@@ -1234,7 +1234,7 @@ export const pt = (() => {
       3268: "globalcatLDAP", 3306: "mysql", 3389: "ms-wbt-server", 5432: "postgresql", 5900: "vnc", 6379: "redis",
       8080: "http-proxy", 8443: "https-alt", 9090: "zeus-admin",
     };
-    // nmap-services dagi chastota bo'yicha eng ko'p uchraydigan 100 TCP va 20 UDP port.
+    // nmap-services chastotasiga asoslangan, laboratoriya uchun moslashtirilgan 100 TCP va 20 UDP port ro'yxati (nmap'ning --top-ports ro'yxati bilan aynan bir xil emas).
     const TOP_TCP = [
       80, 23, 443, 21, 22, 25, 3389, 110, 445, 139, 143, 53, 135, 3306, 8080, 1723, 111, 995, 993, 5900, 1025, 587, 8888, 199,
       1720, 465, 548, 113, 81, 6001, 10000, 514, 5060, 179, 1026, 2000, 8443, 8000, 32768, 554, 26, 1433, 2001, 515, 8008,
@@ -3747,7 +3747,7 @@ export const pt = (() => {
         c("truncate", !p.truncate, "parol to'liq tekshirilsin, kesilmasin", p.truncate),
         c("rate-limit", p.maxFailedAttempts !== null && p.maxFailedAttempts <= 100, "ketma-ket xato urinishlar 100 tadan oshmasin (3.2.2)", p.maxFailedAttempts ?? "cheklanmagan"),
         c("salt", p.salted, "kamida 32 bitli tuz bilan hash", p.salted),
-        c("hashing", /argon2|bcrypt|scrypt|pbkdf2|yescrypt|crypt/i.test(p.hashing), "parol hash sxemasi (cost factor imkon qadar yuqori)", p.hashing),
+        c("hashing", /argon2|bcrypt|scrypt|pbkdf2|yescrypt|sha512crypt|sha256crypt/i.test(p.hashing), "parol hash sxemasi (cost factor imkon qadar yuqori)", p.hashing),
       ];
     }
 
@@ -3789,7 +3789,8 @@ export const pt = (() => {
       st.last = t;
       if (p.threshold > 0 && st.count >= p.threshold) {
         st.count = 0;
-        st.lockedUntil = t + p.durationMin;
+        // AD: davomiylik 0 = administrator qo'lda ochguncha bloklangan.
+        st.lockedUntil = p.durationMin === 0 ? Infinity : t + p.durationMin;
         return "locks";
       }
       return "bad-password";
@@ -4756,6 +4757,19 @@ export const pt = (() => {
         walk(need(name));
         return [...seen];
       };
+      /** LDAP_MATCHING_RULE_IN_CHAIN: faqat member/memberOf zanjiri, primary guruh hisobga olinmaydi (real AD kabi). */
+      const chainGroups = (name: string): string[] => {
+        const seen = new Set<string>();
+        const walk = (o: Obj) => {
+          for (const g of directGroups(o).map((x) => x.name))
+            if (!seen.has(g)) {
+              seen.add(g);
+              walk(need(g));
+            }
+        };
+        walk(need(name));
+        return [...seen];
+      };
       const isDcHost = (o: Obj) => o.kind === "computer" && !!(o.uac & UAC.SERVER_TRUST_ACCOUNT);
       /** Tier 0: domen ustidan nazorat beradigan obyektlar; Tier 1: serverlar; Tier 2: qolganlari. */
       const tier0Groups = ["Domain Admins", "Enterprise Admins", "Schema Admins", "Administrators", "Backup Operators", "Account Operators", "Server Operators"];
@@ -4835,8 +4849,8 @@ export const pt = (() => {
             const other = W.objs.find((o) => dnOf(o).toLowerCase() === want);
             if (!other) return false;
             const self = W.objs.find((o) => dnOf(o).toLowerCase() === me)!;
-            if (n.attr.toLowerCase() === "memberof") return allGroups(self.name).includes(other.name);
-            if (n.attr.toLowerCase() === "member") return allGroups(other.name).includes(self.name);
+            if (n.attr.toLowerCase() === "memberof") return chainGroups(self.name).includes(other.name);
+            if (n.attr.toLowerCase() === "member") return chainGroups(other.name).includes(self.name);
             return false;
           }
           if (!n.rule) return vals.some((v) => v.toLowerCase() === want);
@@ -6699,8 +6713,8 @@ export const pt = (() => {
         } },
         { id: "SECRET", category: "secrets", title: "fayllar va tarixdagi sirlar", run: () =>
           w.files
-            .filter((x) => x.type === "file" && x.mode & 0o004 && !x.path.endsWith(".service") && SECRET_RE.test(x.content ?? ""))
-            .map((x): Draft => ({ title: `hammaga o'qiladigan faylda sir: ${x.path}`, severity: "high", evidence: [lsLine(x), ...(x.content ?? "").split("\n").filter((l) => SECRET_RE.test(l)).map(mask)], impact: "Lokal akkaunt boshqa xizmatlarga (masalan ma'lumotlar bazasiga) kirish ma'lumotini oladi.", recommendation: "Sirni almashtiring, faylni 600 qiling, sirlarni secret manager'da saqlang; buyruq satriga parol yozmang.", attack: [x.path.endsWith("history") ? "T1552.003" : "T1552.001"] })) },
+            .filter((x) => x.type === "file" && !x.path.endsWith(".service") && SECRET_RE.test(x.content ?? "") && w.users.some((u) => u.uid !== 0 && u.name !== x.owner && canAccess(u.name, x.path, "r")))
+            .map((x): Draft => ({ title: `boshqa akkauntlar o'qiy oladigan faylda sir: ${x.path}`, severity: "high", evidence: [lsLine(x), ...(x.content ?? "").split("\n").filter((l) => SECRET_RE.test(l)).map(mask)], impact: "Lokal akkaunt boshqa xizmatlarga (masalan ma'lumotlar bazasiga) kirish ma'lumotini oladi.", recommendation: "Sirni almashtiring, faylni 600 qiling, sirlarni secret manager'da saqlang; buyruq satriga parol yozmang.", attack: [x.path.endsWith("history") ? "T1552.003" : "T1552.001"] })) },
         { id: "PATCH", category: "patch", title: "paket va kernel versiyalari", run: () => {
           const pending = w.packages.filter((p) => p.security && p.installed !== p.available);
           const out: Draft[] = [];
@@ -7762,7 +7776,7 @@ export const pt = (() => {
         rule({ name: "SSH: tashqi manzildan muvaffaqiyatli kirish", source: "auth", where: (e) => /accepted/i.test(String(field(e, "result") ?? e.kind)) && external(e), attack: ["T1021.004", "T1078"] }),
         rule({ name: "IDS: skan alerti", source: "ids", kind: "alert", groupBy: "src", window: 10, attack: ["T1046", "T1018"], level: "low" }),
         rule({ name: "DNS: zona transferi (AXFR) so'rovi", source: "dns", kind: "axfr", attack: "T1590.002", level: "medium" }),
-        rule({ name: "Kubernetes: secrets o'qildi", source: "k8s-audit", where: { verb: ["get", "list", "watch"], "objectRef.resource": "secrets" }, not: { "user.username": { startsWith: "system:" } }, attack: "T1552.007", level: "high" }),
+        rule({ name: "Kubernetes: secrets o'qildi", source: "k8s-audit", where: { verb: ["get", "list", "watch"], "objectRef.resource": "secrets" }, not: { "user.username": { re: "^(system:kube-controller-manager|system:kube-scheduler|system:node:[^:]+|system:serviceaccount:fleet-prod:api-sa)$" } }, attack: "T1552.007", level: "high" }),
       ];
     }
     /** Qamrov: har texnika uchun qaysi qoidalar bor ("qoida" aniq, "qisman" - ota yoki bola texnika qoidasi). */
@@ -8110,7 +8124,7 @@ export const pt = (() => {
           dc(4720, { targetUserName: "yangi.xodim", subjectUserName: "a.karimov" }),
           { source: "web", kind: "access", host: "api.avtopark.test", src: "198.51.100.99", data: { method: "POST", path: "/api/v1/login", status: 401 } },
           { source: "cloudtrail", kind: "api", src: "10.20.20.20", data: { eventName: "ListBuckets", eventSource: "s3.amazonaws.com" } },
-          { source: "k8s-audit", kind: "audit", data: { verb: "get", objectRef: { resource: "secrets" }, user: { username: "system:serviceaccount:prod:api" } } },
+          { source: "k8s-audit", kind: "audit", data: { verb: "get", objectRef: { resource: "secrets" }, user: { username: "system:serviceaccount:fleet-prod:api-sa" } } },
         ];
         for (const e of events) lab.eng.emit(e);
         return events.length;

@@ -56,7 +56,7 @@ quiz:
       - "KEV va paket versiyasi bilan tasdiqlangan CVE yuqoriroq turishi mumkin, Redis esa ma'lumot qiymati va yetib borish yo'liga qarab baholanadi"
     answer: 3
     explain: "CVSS jiddiylik, KEV ekspluatatsiya dalili, aktiv qiymati va yetib borish esa kontekst (31 va 36-darslar). Konfiguratsiya xatosi CVE'siz ham jiddiy bo'lishi mumkin."
-  - q: "Linux hostda 20 dan ortiq konfiguratsiya topilmasi chiqdi. Mijozga qanday taqdim qilasiz?"
+  - q: "Linux hostda 20 ga yaqin konfiguratsiya topilmasi chiqdi. Mijozga qanday taqdim qilasiz?"
     options:
       - "Tizimli sabab bo'yicha guruhlab (masalan root ishga tushiradigan yoziladigan fayllar), har guruhga bitta tuzatish va dalillar ilovada"
       - "Har birini bir xil ahamiyatda ro'yxat qilib"
@@ -261,7 +261,7 @@ console.log(JSON.stringify(src));
 ```text
 cloud ruxsat etilgan so'rovlar: 7
 cloud: {"high":6,"medium":3,"info":1,"critical":4,"low":1}
-app01: {"critical":5,"high":9,"medium":4,"low":1,"info":1}
+app01: {"critical":5,"high":8,"medium":4,"low":1,"info":1}
 ws-103: {"critical":4,"high":8,"low":1}
 app01 benchmark bahosi: 0
 {"cloudtrail":11,"auth":16,"edr":7}

@@ -214,8 +214,8 @@ for (const rep of [lab.audit.linux("app01").run(), lab.audit.windows("ws-103").r
 ```
 
 ```text
-app01.srv.avtopark.test tekshiruv: 8 topilma: 20
-{"critical":5,"high":9,"medium":4,"low":1,"info":1}
+app01.srv.avtopark.test tekshiruv: 8 topilma: 19
+{"critical":5,"high":8,"medium":4,"low":1,"info":1}
 ws-103.corp.avtopark.test tekshiruv: 7 topilma: 13
 {"critical":4,"high":8,"low":1}
 ```

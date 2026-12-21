@@ -36,7 +36,7 @@ quiz:
       - "Qolgan server uchun yangi id bilan yangi topilma, eskisi yopiladi"
     answer: 2
     explain: "Id o'zgarmaydi, ta'sirlangan aktivlar alohida belgilanadi (89-dars). Yopilgan deyish qolgan serverni unutishga olib keladi."
-  - q: "Retest vaqtida vosita topilma id'larini qaytadan raqamladi: avvalgi SECRET-01 endi boshqa faylga ishora qiladi. Nega bu xavfli va yechim nima?"
+  - q: "Retest vaqtida vosita topilma id'larini qaytadan raqamladi: avvalgi SUID-01 endi boshqa faylga ishora qiladi. Nega bu xavfli va yechim nima?"
     options:
       - "Id bilan solishtirish boshqa muammoni yopilgan yoki ochiq deb ko'rsatadi; aktiv va sarlavha kabi barqaror kalit bilan solishtirish kerak"
       - "Xavfli emas, id faqat tartib raqami"
@@ -179,14 +179,14 @@ Retest natijasi alohida qisqa hujjat: asl hisobot versiyasi, tekshirilgan sana v
 
 ### Asl audit va "tuzatildi" da'volari
 
-Laboratoriyada app01 serverini SUID, cron va sirlar bo'yicha tekshiramiz. Keyin tizim egasi ikkita narsani haqiqatan tuzatadi (bu yerda `chmod`, real ishda ularni mijoz bajaradi) va yana ikkitasini "tuzatildi" deb e'lon qiladi. Retest `verify` funksiyasi bilan auditni qaytadan ishga tushiradi va topilmani aktiv va sarlavha bo'yicha qidiradi.
+Laboratoriyada app01 serverini SUID, cron va sirlar bo'yicha tekshiramiz. Keyin tizim egasi bitta narsani haqiqatan tuzatadi (bu yerda `chmod`, real ishda buni mijoz bajaradi), yana bittasini "tuzatildi" deb e'lon qiladi, uchinchisi uchun esa riskni qabul qiladi. Retest `verify` funksiyasi bilan auditni qaytadan ishga tushiradi va topilmani aktiv va sarlavha bo'yicha qidiradi.
 
 ```pt run
 const lab = pt.lab();
 const host = lab.audit.linux("app01");
 const cats = { categories: ["suid", "secrets"] };
 const before = host.run(cats).findings;
-host.chmod("/usr/bin/find", "755").chmod("/opt/ingest/.env", "600");
+host.chmod("/usr/bin/find", "755");
 const after = host.run(cats).findings;
 const key = (f: any) => f.asset + "|" + f.title;
 const stillThere = (f: any) => after.some((x: any) => key(x) === key(f));
@@ -194,7 +194,7 @@ console.log("oldin: " + before.map((f: any) => f.id).join(", "));
 console.log("keyin: " + after.map((f: any) => f.id).join(", "));
 const claims: Record<string, "fixed" | "risk-accepted"> = {
   "HOST-APP01-SUID-01": "fixed", "HOST-APP01-SECRET-01": "fixed",
-  "HOST-APP01-SECRET-02": "fixed", "HOST-APP01-SUID-02": "risk-accepted",
+  "HOST-APP01-SUID-02": "risk-accepted",
 };
 const fixes = before.map((f: any) => ({
   id: f.id, status: claims[f.id] ?? "fixed", verify: () => !stillThere(f),
@@ -203,20 +203,19 @@ pt.report.printRetest(pt.report.retest(before, fixes));
 ```
 
 ```text
-oldin: HOST-APP01-SUID-01, HOST-APP01-SUID-02, HOST-APP01-SECRET-01, HOST-APP01-SECRET-02
+oldin: HOST-APP01-SUID-01, HOST-APP01-SUID-02, HOST-APP01-SECRET-01
 keyin: HOST-APP01-SUID-01, HOST-APP01-SECRET-01
  id                   | jiddiylik | holat         | izoh
 ----------------------+-----------+---------------+-------------------------------------
  HOST-APP01-SUID-01   | critical  | fixed         | qayta tekshiruv o'tdi
- HOST-APP01-SECRET-01 | high      | fixed         | qayta tekshiruv o'tdi
- HOST-APP01-SECRET-02 | high      | not-fixed     | qayta tekshiruvda zaiflik hanuz bor
+ HOST-APP01-SECRET-01 | high      | not-fixed     | qayta tekshiruvda zaiflik hanuz bor
  HOST-APP01-SUID-02   | high      | risk-accepted |
-Ochiq qolgan: HOST-APP01-SECRET-02
+Ochiq qolgan: HOST-APP01-SECRET-01
 ```
 
-Avval ikki qatorga qarang. Ikkinchi auditda `HOST-APP01-SECRET-01` id'si yana bor, lekin u endi boshqa faylga (`.bash_history`) ishora qiladi: `.env` yopilgach, qolgan sir birinchi raqamni oldi. Id bo'yicha solishtirsangiz, `.env` ochiq va tarix fayli yopilgan degan ikki xato xulosa chiqaradingiz. Barqaror kalit buni oldini oladi.
+Avval ikki qatorga qarang. Ikkinchi auditda `HOST-APP01-SUID-01` id'si yana bor, lekin u endi boshqa faylga (`fleet-report`) ishora qiladi: `find` tuzatilgach, qolgan SUID topilma birinchi raqamni oldi. Id bo'yicha solishtirsangiz, `find` hanuz zaif va `fleet-report` yo'qolgan degan ikki xato xulosa chiqarardingiz. Barqaror kalit buni oldini oladi.
 
-Jadvalda `find` va `.env` `fixed`: `verify` ular yo'qligini ko'rdi. `.bash_history` uchun "tuzatildi" deyilgan edi, lekin topilma joyida, shuning uchun `not-fixed`. `fleet-report` uchun risk egasi qabul qilgan: u zaif bo'lib qoladi va ochiqlar ro'yxatida ko'rinmasa ham, hisobotda alohida bo'limda turishi kerak. Laboratoriyaning "Ochiq qolgan" qatori faqat tuzatilishi kutilayotganlarni ko'rsatadi.
+Jadvalda `find` `fixed`: `verify` u yo'qligini ko'rdi. `.env` uchun "tuzatildi" deyilgan edi, lekin fayl ruxsati o'zgarmagan va topilma joyida, shuning uchun `not-fixed`. `fleet-report` uchun risk egasi qabul qilgan: u zaif bo'lib qoladi va ochiqlar ro'yxatida ko'rinmasa ham, hisobotda alohida bo'limda turishi kerak. Laboratoriyaning "Ochiq qolgan" qatori faqat tuzatilishi kutilayotganlarni ko'rsatadi.
 
 ### Himoyachi tomonidagi iz
 
@@ -288,7 +287,7 @@ stat -c '%a %U:%G %n' /opt/ingest/.env
 chmod 600 /opt/ingest/.env
 ```
 
-Retest natijasidan jarayon haqida ham xulosa chiqaring. Bir xil turdagi topilma `not-fixed` bo'lib qaytsa, muammo odatda bitta server emas: konfiguratsiya shablonida, deploy skriptida yoki egasi noaniqligida. app01 misolida `.env` yopilib, tarix faylidagi parol qolgani shuni ko'rsatadi: jamoa hisobotdagi aniq yo'lni tuzatgan, "sir ochiq faylda turmasin" qoidasini emas. Debrief'da shu tizimli sababni ayting va uni tekshiradigan avtomatik nazoratni taklif qiling.
+Retest natijasidan jarayon haqida ham xulosa chiqaring. Bir xil turdagi topilma `not-fixed` bo'lib qaytsa, muammo odatda bitta server emas: konfiguratsiya shablonida, deploy skriptida yoki egasi noaniqligida. app01 misolida `find` dagi SUID olib tashlanib, `.env` ruxsati "tuzatildi" deb yozilgani, lekin o'zgarmagani shuni ko'rsatadi: jamoa tiketni yopgan, natijani esa tekshirmagan. Debrief'da shu tizimli sababni ayting va bitta fayl o'rniga "sir boshqalar o'qiy oladigan faylda turmasin" qoidasini tekshiradigan avtomatik nazoratni taklif qiling.
 
 Sir fayli bir marta ochiq turgan bo'lsa, ruxsatni to'g'rilash yetmaydi: parolni almashtiring, chunki u allaqachon o'qilgan bo'lishi mumkin. Retest hisoboti buni ham ko'rsatishi kerak.
 
