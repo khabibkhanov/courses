@@ -132,7 +132,7 @@ Uch natija uch xil tuzatishni talab qiladi: detected qatorda javob jarayoni teks
 
 ### Xavfsizlik chegarasi
 
-Emulyatsiya protsedurasi zarar yetkazmaydi: ma'lumot chiqarish o'rniga sun'iy fayl, C2 o'rniga mazmunsiz DNS nomlari, akkaunt yaratilsa kelishilgan nom va darhol qaytarish. Persistence, log o'chirish va himoyani chetlab o'tish rejaga kirmaydi. Laboratoriyada emulyatsiya faqat telemetriya yozuvlarini yaratadi.
+Emulyatsiya protsedurasi zarar yetkazmaydi: ma'lumot chiqarish o'rniga sun'iy fayl, C2 o'rniga mazmunsiz DNS nomlari, akkaunt yaratilsa kelishilgan nom va darhol qaytarish. Akkaunt, guruh va access key bandlari ATT&CK'da Persistence taktikasiga ham tegishli, lekin sinovdan keyin qoladigan kirish, log o'chirish va himoyani chetlab o'tish rejaga kirmaydi. Laboratoriyada emulyatsiya faqat telemetriya yozuvlarini yaratadi.
 
 ## Chuqurroq: qoida sifati
 
@@ -256,7 +256,7 @@ Bu natijadan yana bir dars chiqadi. Kutubxonadagi qoidalar asosan hajmga va ma'l
 
 ### Sinovning o'zi ko'rinadimi
 
-Emulyatsiyadan tashqari 97-98 darslarda haqiqiy amallar bajardik. Ularning izini ham qoidalardan o'tkazamiz.
+Emulyatsiyadan tashqari 97-98-darslarda haqiqiy amallar bajardik. Ularning izini ham qoidalardan o'tkazamiz.
 
 ```pt run
 const lab = pt.lab();

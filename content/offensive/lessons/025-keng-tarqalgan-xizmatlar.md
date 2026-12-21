@@ -150,7 +150,7 @@ Pochta protokoli (RFC 5321). Uch savol: server begona domendan begona domenga xa
 
 ### DNS
 
-53-port UDP va TCP. Autoritativ server zona transferini (`AXFR`, RFC 5936) faqat ikkilamchi serverlarga berishi kerak. Standart shunday cheklash imkonini nazarda tutadi: IP manzil ro'yxati yoki `TSIG` imzosi. Cheklanmagan transfer zonadagi barcha nomlarni bir so'rovda beradi (11-darsda razvedka tomoni).
+53-port UDP va TCP. Autoritativ server zona transferini (`AXFR`, RFC 5936) faqat ikkilamchi serverlarga berishi kerak. Standart shunday cheklash imkonini nazarda tutadi: IP manzil ro'yxati yoki `TSIG` imzosi. Cheklanmagan transfer zonadagi barcha nomlarni bir so'rovda beradi (10-darsda razvedka tomoni).
 
 ### SNMP
 

@@ -214,7 +214,7 @@ Spraying qoidasidagi "5 akkaunt" kursning o'quv chegarasi, standart emas. Haqiqi
 
 ## Misol: shovqin ichidan belgilarni ajratish
 
-> **Ta'lim maqsadida.** Login urinishlari, ticket so'rovi modeli va sinov guruh o'zgarishi faqat kursning o'ylab topilgan laboratoriyasida ko'rsatilgan; real tizimda egasining yozma ruxsati va scope doirasida bajaring. Ruxsatsiz urinish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish), o'zgartirish 278-4-moddasi (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). 2-dars.
+> **Ta'lim maqsadida.** Login urinishlari, ticket so'rovi modeli va sinov guruh o'zgarishi faqat kursning o'ylab topilgan laboratoriyasida ko'rsatilgan; real tizimda egasining yozma ruxsati va scope doirasida bajaring. Ruxsatsiz urinish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish), o'zgartirish 278-4-moddasi (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 Laboratoriyada oddiy kunlik faoliyat (`baseline`) ustiga bir necha shubhali amal qo'shamiz: RC4 ticket so'rovi modeli, pre-authentication'siz logon, bir manbadan besh akkauntda noto'g'ri parol va `DCSync` qirrasining ta'sirsiz tasdiqlanishi.
 

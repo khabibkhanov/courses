@@ -157,6 +157,8 @@ Hujjatlar uchun `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24` (RFC 5737) a
 
 Mijozga `198.51.100.0/26` ajratilgan bo'lsa, bu `.0` dan `.63` gacha. `.80` boshqa blok, hatto raqami yaqin ko'rinsa ham. Scope'ni `/24` deb yozib yuborish 192 ta begona manzilni qo'shib yuboradi. Scope'dagi har prefiksni RDAP va mijoz tasdig'i bilan solishtiring.
 
+Avtopark'ning o'zida ham shunday farq bor: laboratoriyaning ASN ro'yxati `/26` ko'rsatadi, kursning oldingi engagement misollarida esa `/24` yozilgan. Real ishda bunday nomuvofiqlik aktiv bosqichdan oldin mijoz bilan aniqlashtiriladi va scope tuzatiladi: qolgan 192 ta manzil kimniki ekani noma'lum.
+
 ### IPv6 ham xaritaga kiradi
 
 Xarita faqat IPv4 bo'lsa, yarim yuza ko'rinmay qoladi. `AAAA` yozuvlari (10-dars) alohida prefiksga ishora qiladi, uning egasi IPv4 blok egasidan boshqa bo'lishi mumkin, firewall qoidalari esa ko'pincha IPv4 uchun yozilib, IPv6 uchun unutiladi. Laboratoriyada `www`, `api`, `mail` va `dev-panel` uchun `2001:db8::/32` dagi manzillar bor (RFC 3849 hujjatlar uchun ajratgan). IPv6 subnetini manzilma-manzil ko'rib chiqish amalda imkonsiz, shuning uchun manba DNS, CT va egasining inventari bo'ladi (27-dars).

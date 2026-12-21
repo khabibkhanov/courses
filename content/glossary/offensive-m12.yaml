@@ -30,7 +30,7 @@
 - term: tizimli sabab
   uz: "Bir nechta topilmani keltirib chiqargan umumiy ildiz (jarayon yoki standart yo'qligi); bitta tuzatish ko'p topilmani yopadi."
   course: offensive
-  lesson: 98
+  lesson: 88
 - term: negativ natija
   aliases: [Negativ natija]
   uz: "Tekshirilib, ta'sir qilmasligi dalil bilan aniqlangan holat. Tekshirilmagan holatdan alohida qayd qilinadi."
@@ -61,4 +61,4 @@
 - term: technical report
   uz: "Hisobotning tuzatuvchilar uchun qismi: scope, usul, har topilmaning dalili va tavsiyasi."
   course: offensive
-  lesson: 100
+  lesson: 88

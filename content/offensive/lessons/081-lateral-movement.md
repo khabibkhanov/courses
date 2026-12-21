@@ -124,7 +124,7 @@ Asosiy texnikalar:
 | ATT&CK | Mazmuni | Himoya savoli |
 |---|---|---|
 | `T1021` Remote Services | haqiqiy akkaunt bilan masofaviy xizmatga kirish | kim qayerga kira oladi |
-| `T1550` Use Alternate Authentication Material | parol o'rniga token, hash yoki ticket ishlatish (54-64 darslardagi obyektlar) | bunday material qayerda paydo bo'ladi |
+| `T1550` Use Alternate Authentication Material | parol o'rniga token, hash yoki ticket ishlatish (54-64-darslardagi obyektlar) | bunday material qayerda paydo bo'ladi |
 | `T1210` Exploitation of Remote Services | ichki xizmatdagi zaiflik orqali kirish | ichki patch holati |
 | `T1570` Lateral Tool Transfer | fayllarni hostlar orasida ko'chirish | kutilmagan uzatish ko'rinadimi |
 

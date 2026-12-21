@@ -148,7 +148,7 @@ Patch "o'rnatildi" holatidan "kuchda" holatiga o'tgani retest'da tasdiqlanadi.
 
 Uchta manba bor va ishonchliligi har xil.
 
-**Banner.** Tarmoqdan ko'rinadi, autentifikatsiya talab qilmaydi (23-dars). Distributiv revision'ini har doim ham bermaydi, o'zgartirilishi yoki yashirilishi mumkin. Bu faqat nomzod topilma.
+**Banner.** Tarmoqdan ko'rinadi, autentifikatsiya talab qilmaydi (22-dars). Distributiv revision'ini har doim ham bermaydi, o'zgartirilishi yoki yashirilishi mumkin. Bu faqat nomzod topilma.
 
 **Paket bazasi.** Autentifikatsiyali skan yoki host auditi `dpkg` bazasidan aniq versiyani oladi. Bu ancha ishonchli, lekin baza faqat paket menejeri orqali o'rnatilganlarni biladi. Qo'lda yig'ilgan binar, `npm` bog'liqliklari, konteyner image ichidagi paketlar bu ro'yxatda yo'q.
 

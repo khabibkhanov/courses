@@ -218,7 +218,7 @@ Shakl web uchun emas, hamma topilma uchun. Konfiguratsiya auditidagi topilma:
 | Tavsiya | fayl egasini `root` qilish, guruh va boshqalar uchun yozishni olib tashlash, o'zgarishni konfiguratsiya boshqaruviga kiritish |
 | Retest | ruxsat bitlari qayta o'qiladi, audit bandi o'tadi |
 
-Bu yerda qayta ishlab chiqarish qadami holatni o'qishdan iborat: skriptni o'zgartirib ko'rish shart emas (73-74 darslar). Zaiflik ruxsatning o'zidan ko'rinadi.
+Bu yerda qayta ishlab chiqarish qadami holatni o'qishdan iborat: skriptni o'zgartirib ko'rish shart emas (73-74-darslar). Zaiflik ruxsatning o'zidan ko'rinadi.
 
 ### Id'lar va takroriy topilmalar
 
@@ -232,7 +232,7 @@ Muhandis takrorlay olmasa, darhol bahsga kirishmang. Avval shartlarni solishtiri
 
 ## Misol: IDOR topilmasini yozish
 
-> **Ta'lim maqsadida.** Ikki sinov tenanti bilan API authorization sinovi faqat kursning o'ylab topilgan laboratoriyasida ko'rsatilgan; real API'da uni egasining yozma ruxsati va kelishilgan scope doirasida, faqat sinov akkauntlari bilan bajaring. Ruxsatsiz bajarish 278-2 (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Ikki sinov tenanti bilan API authorization sinovi faqat kursning o'ylab topilgan laboratoriyasida ko'rsatilgan; real API'da uni egasining yozma ruxsati va kelishilgan scope doirasida, faqat sinov akkauntlari bilan bajaring. Ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 ### Kuzatuv
 

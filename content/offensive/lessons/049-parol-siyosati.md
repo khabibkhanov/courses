@@ -151,7 +151,7 @@ Audit uchun amaliy xulosa: entropiya raqamini hisobotga "kuchlilik isboti" sifat
 
 ### Blocklist qanday ishlaydi
 
-Ro'yxatga sizgan parollar, lug'at so'zlari va kontekst so'zlari (xizmat nomi, foydalanuvchi nomi va ulardan hosil bo'lganlar) kiradi. NIST butun parolni solishtirishni talab qiladi, qism satrlarni emas: aks holda `avtopark` so'zi uchraydigan har uzun ibora rad etilardi. Ro'yxat online hujumdan himoya uchun, u esa urinishlar soni cheklanganda cheklanadi, shuning uchun NIST haddan tashqari katta ro'yxat foydasi kam, foydalanuvchiga esa ortiqcha noqulaylik deb yozadi. Rad etilganda sabab aytilishi va kuchli parol tanlash bo'yicha yo'riqnoma berilishi kerak.
+Ro'yxatga sizgan parollar, lug'at so'zlari va kontekst so'zlari (xizmat nomi, foydalanuvchi nomi va ulardan hosil bo'lganlar) kiradi. NIST butun parolni solishtirishni talab qiladi, qism satrlarni emas: aks holda `avtopark` so'zi uchraydigan har uzun ibora rad etilardi. Ro'yxat online taxmindan himoya uchun, bunday hujumni esa rate limit allaqachon cheklaydi, shuning uchun NIST haddan tashqari katta ro'yxatning qo'shimcha foydasi kam deb yozadi. Rad etilganda sabab aytilishi va kuchli parol tanlash bo'yicha yo'riqnoma berilishi kerak.
 
 ### Active Directory'dagi amaliy chegaralar
 

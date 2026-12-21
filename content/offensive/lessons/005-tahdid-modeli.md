@@ -12,7 +12,7 @@ sources:
   - id: attack
     note: "Groups sahifasi: guruh - umumiy nom bilan kuzatiladigan faoliyat klasteri, texnikalar ochiq manbalardagi xabarlar asosida bog'langan; texnika id'lari laboratoriyadagi v20.1 ma'lumoti bilan"
   - id: tiber-eu
-    note: "Threat intelligence asosidagi ethical red-teaming; blue team, threat intelligence provider, red-team testers, control team, TIBER cyber team; scoping, threat intelligence, red-team testing, remediation; ECB va milliy markaziy banklar, 2018, 2024 yangilangan"
+    note: "Threat intelligence asosidagi ethical red-teaming; blue team, threat intelligence provider, red-team testers, control team, TIBER cyber team; scoping, threat intelligence, red-team testing, remediation; ECB va milliy markaziy banklar, 2018, 2025-yil fevralda yangilangan"
 quiz:
   - q: "Avtopark'ning eng katta xavfi GPS telemetriyasining to'xtashi. Pentester hammasini teng sinamoqchi. Tahdid modeli nima beradi?"
     options:
@@ -172,7 +172,7 @@ ATT&CK Groups sahifalari umumiy nom bilan kuzatiladigan faoliyat klasterlarini v
 
 ### Threat intelligence asosidagi red teaming
 
-TIBER-EU - ECB va Yevropa milliy markaziy banklari ishlab chiqqan (2018-yilda e'lon qilingan, 2024-yilda yangilangan) threat intelligence asosidagi ethical red teaming karkasi. U maxsus tuzilgan tahdid ma'lumoti bo'yicha real hujumchi taktikalarini taqlid qiladi va tashkilotning kritik funksiyalarini sinaydi. Rollar:
+TIBER-EU - ECB va Yevropa milliy markaziy banklari ishlab chiqqan (2018-yilda e'lon qilingan, 2025-yil fevralida yangilangan) threat intelligence asosidagi ethical red teaming karkasi. U maxsus tuzilgan tahdid ma'lumoti bo'yicha real hujumchi taktikalarini taqlid qiladi va tashkilotning kritik funksiyalarini sinaydi. Rollar:
 
 | Rol | Vazifa |
 |---|---|

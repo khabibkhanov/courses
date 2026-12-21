@@ -335,7 +335,7 @@ Bitta hisobotda ikki o'xshash topilma turli daraja olsa, mijoz buni darhol payqa
 
 Hisobotni qabul qilgan tomon o'z muhitini pentesterdan yaxshiroq biladi: aktiv ahamiyati, ma'lumot turi, kompensatsion nazoratlar. Shu ma'lumot bilan CVSS environmental metrikalarini o'zingiz to'ldiring va darajani qayta ko'ring, lekin asl vektorni saqlang va o'zgarish tarixini yuriting.
 
-Aniqlash imkoniyati ham riskka ta'sir qiladi: hujum urinishi log va alertda ko'rinsa, javob berish vaqti bor. Buni "aniqlandi" yoki "aniqlanmadi" deb topilmaga qo'shing (85-86 darslar). Muddatlar siyosati darajaga bog'lansa, daraja ta'riflari yozma va oldindan kelishilgan bo'lishi kerak, aks holda har muddat bahs mavzusiga aylanadi.
+Aniqlash imkoniyati ham riskka ta'sir qiladi: hujum urinishi log va alertda ko'rinsa, javob berish vaqti bor. Buni "aniqlandi" yoki "aniqlanmadi" deb topilmaga qo'shing (85-86-darslar). Muddatlar siyosati darajaga bog'lansa, daraja ta'riflari yozma va oldindan kelishilgan bo'lishi kerak, aks holda har muddat bahs mavzusiga aylanadi.
 
 ## Xulosa
 

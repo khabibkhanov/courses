@@ -179,7 +179,7 @@ scope:
   exclude: [mail.avtopark.test, 198.51.100.20]
 usullar:
   ruxsat: [OSINT, DNS, discovery, port skan, versiya, web, auth, AD, cloud o'qish, host audit, emulyatsiya]
-  taqiq: [DoS va yuklama, ijtimoiy muhandislik, real mijoz ma'lumotini nusxalash, persistence, exfiltration]
+  taqiq: [DoS va yuklama, ijtimoiy muhandislik, real mijoz ma'lumotini nusxalash, sinovdan keyin qoladigan persistence, real ma'lumotni tashqariga chiqarish]
 tezlik: 10 so'rov/s
 manbalar: [203.0.113.50, 203.0.113.200, 203.0.113.250, 198.51.100.200, 10.20.10.200, 10.20.30.50]
 sinov_akkauntlari: [ikki web tenant, dispetcher darajasidagi domen akkaunti, pentest-auditor (cloud, o'qish)]

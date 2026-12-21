@@ -206,7 +206,7 @@ Baholash paytida sizniki bo'lmagan o'zgarish (noma'lum a'zo, yangi delegatsiya y
 
 ## Misol: reja, bajarish va qayta tekshirish
 
-> **Ta'lim maqsadida.** Katalogni tahlil qilish va sozlamalarni o'zgartirish faqat kursning o'ylab topilgan laboratoriyasida ko'rsatilgan; real tizimda bu ishni tizim egasining yozma ruxsati va o'zgarish tartibi bilan bajaring. Ruxsatsiz o'qish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish), o'zgartirish 278-4-moddasi (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). 2-dars.
+> **Ta'lim maqsadida.** Katalogni tahlil qilish va sozlamalarni o'zgartirish faqat kursning o'ylab topilgan laboratoriyasida ko'rsatilgan; real tizimda bu ishni tizim egasining yozma ruxsati va o'zgarish tartibi bilan bajaring. Ruxsatsiz o'qish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish), o'zgartirish 278-4-moddasi (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 Boshlang'ich holat va eng qisqa yo'llarni yopadigan taklif.
 

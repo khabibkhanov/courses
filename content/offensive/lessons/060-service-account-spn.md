@@ -233,7 +233,7 @@ svc_web  aes256-cts-hmac-sha1-96  xavf ostida: false
 4769 m.ergasheva@CORP.AVTOPARK.TEST -> svc_web etype 0x12 ::ffff:10.20.10.101
 ```
 
-Ikkala so'rov ham `m.ergasheva` nomidan, ya'ni oddiy dispetcher akkauntidan ketdi va ikkalasi ham muvaffaqiyatli: KDC huquqni tekshirmaydi. Farq `TicketEncryptionType` da. `svc_sql` uchun `0x17` (RC4), `svc_web` uchun `0x12` (AES256). Himoyachi qoidasi aynan shu farqga tayanadi. Lekin diqqat: AES ticket xavfsiz degani emas, u faqat RC4 alertidan chiqib qoladi. Parol zaif bo'lsa, xavf qoladi.
+Ikkala so'rov ham `m.ergasheva` nomidan, ya'ni oddiy dispetcher akkauntidan ketdi va ikkalasi ham muvaffaqiyatli: KDC huquqni tekshirmaydi. Farq `TicketEncryptionType` da. `svc_sql` uchun `0x17` (RC4), `svc_web` uchun `0x12` (AES256). 56-darsdagi oddiy logon'da `svc_sql` uchun AES256 berilgan edi: bu yerda model RC4 ruxsati yo'l qo'yadigan eng yomon holatni ko'rsatadi. Himoyachi qoidasi aynan shu farqga tayanadi. Lekin diqqat: AES ticket xavfsiz degani emas, u faqat RC4 alertidan chiqib qoladi. Parol zaif bo'lsa, xavf qoladi.
 
 Endi audit topilmasini, keyin mustahkamlashdan keyingi holatni ko'ramiz.
 

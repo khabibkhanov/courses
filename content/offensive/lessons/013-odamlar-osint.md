@@ -151,7 +151,7 @@ Bunday faktlar tasdiqlanmagan hisoblanadi. E'londagi texnologiya rejalashtirilga
 
 Email formati ma'lum bo'lsa, keyingi savol: kimdir shu domen nomidan xat yubora oladimi? Bu DNS'dagi ikki `TXT` yozuvidan o'qiladi (Networking kursining 67-darsi).
 
-**SPF** (RFC 7208) domen nomidan qaysi serverlar xat yubora olishini e'lon qiladi. Oxiridagi `-all` natijasi `fail`, `~all` natijasi `softfail`: standart bo'yicha qabul qiluvchi faqat shu asosda xatni rad etmasligi kerak, ko'proq tekshirishi mumkin. SPF xatning envelope manzilini tekshiradi, foydalanuvchi ko'radigan `From` ni emas.
+**SPF** (RFC 7208) domen nomidan qaysi serverlar xat yubora olishini e'lon qiladi. Oxiridagi `-all` natijasi `fail`, `~all` natijasi `softfail`. `softfail` uchun standart qabul qiluvchiga faqat shu asosda xatni rad etmaslikni tavsiya qiladi, lekin u xatni ko'proq tekshirishi mumkin. SPF xatning envelope manzilini tekshiradi, foydalanuvchi ko'radigan `From` ni emas.
 
 **DMARC** ko'rinadigan `From` domeni SPF yoki DKIM bilan mos kelishini talab qiladi va muvaffaqiyatsiz xatlar uchun siyosat e'lon qiladi: `none` (kuzatuv), `quarantine`, `reject`. Asl RFC 7489 2026-yil may oyida RFC 9989, 9990 va 9991 bilan almashtirildi; `p=none` ma'nosi - domen egasi hech qanday choralarni so'ramaydi - saqlangan.
 

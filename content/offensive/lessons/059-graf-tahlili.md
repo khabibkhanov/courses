@@ -81,7 +81,7 @@ task:
     console.log(choke([[{ from: "a", rel: "AdminTo", to: "pc" }]]));
   solutionNotes: |
     - `Set` bir yo'l ichidagi takrorni bir marta sanaydi.
-    - `MemberOf` chiqariladi: u odatda ish vazifasidan kelib chiqqan va kesib bo'lmaydigan bog'lanish.
+    - `MemberOf` chiqariladi: u odatda ish vazifasidan kelib chiqqan bog'lanish, tuzatish esa odatda huquq, lokal admin yoki sessiyaga qaratiladi.
     - Eng ko'p uchragan qirra birinchi nomzod, lekin yakuniy qarorga tuzatish narxi va biznes ta'siri ham kiradi.
   checklist:
     - "eng ko'p yo'lda uchragan qirra birinchi"

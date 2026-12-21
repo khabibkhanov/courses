@@ -39,7 +39,7 @@ quiz:
   - q: "EPSS 0.10 va percentile 95% nimani bildiradi?"
     options:
       - "Zaiflik 95% ehtimol bilan ishlatiladi"
-      - "30 kunda ekspluatatsiya ehtimoli 10%, va bu ball baholangan CVE'larning taxminan 95 foizidan yuqori"
+      - "30 kunda ekspluatatsiya ehtimoli 10%, va bu ball baholangan CVE'larning 95 foizidan yuqori"
       - "10% hostlar zaif"
       - "Tuzatish ehtimoli 10%"
     answer: 1
@@ -168,7 +168,7 @@ FIRST tavsiyasi: KEV'dagi zaiflikni EPSS'dan qat'i nazar faol ekspluatatsiya qil
 
 ### Ma'lumotni olish va eskirishi
 
-EPSS qiymatlari CSV fayl va API orqali ochiq beriladi. CSV'ning birinchi izoh qatorida model versiyasi yoziladi; model taxminan yilda bir qayta o'qitilgan, shuning uchun ikki yil orasidagi ballarni bir xil deb o'qimang. Skriptingiz sana va model versiyasini natija bilan saqlasin, aks holda "nega o'tgan oy 0.04, bugun 0.3" degan savolga javob bo'lmaydi.
+EPSS qiymatlari CSV fayl va API orqali ochiq beriladi. CSV'ning birinchi izoh qatorida model versiyasi yoziladi; FIRST FAQ'iga ko'ra model amalda deyarli yilda bir marta qayta o'qitilgan, shuning uchun ikki yil orasidagi ballarni bir xil deb o'qimang. Skriptingiz sana va model versiyasini natija bilan saqlasin, aks holda "nega o'tgan oy 0.04, bugun 0.3" degan savolga javob bo'lmaydi.
 
 KEV uchun ham shunday: katalog versiyasi va yuklab olingan vaqt yoziladi. Yangi yozuv paydo bo'lganda bu eski topilmaning shoshilinchligini o'zgartiradi, shuning uchun reyting bir martalik hisob emas, qayta hisoblanadigan narsa. Tashqi manbaga so'rov yuborayotganda mijozning CVE ro'yxatini bitta xizmatga to'liq uzatish ham ma'lumot chiqishi ekanini o'ylang: to'liq faylni yuklab, mahalliy solishtirish xavfsizroq.
 
@@ -183,7 +183,7 @@ CISA 2021-11-03 dagi BOD 22-01 bilan KEV katalogini yaratgan edi. 2026-06-10 dag
 | Exploit automation | hujumchi barcha qadamlarni avtomatlashtira oladimi? |
 | Technical impact | qisman yoki to'liq nazoratmi? |
 
-Eng shoshilinch holatda uch kun va aktivni forensik triage qilish (buzilganmi, tekshirish), eng past holatda "tizim keyingi yirik yangilanishida tuzatish". CISA KEV holati, avtomatlashtirish va texnik ta'sir javoblarini Vulnrichment dasturi kabi xizmatlar orqali e'lon qiladi. Direktiva AQSh federal agentliklari uchun; boshqa tashkilot uni namuna sifatida o'qiydi. Undagi jadvalning boshqa aniq muddatlari bu darsda keltirilmaydi.
+Eng shoshilinch holatda uch kun va aktivni forensik triage qilish (buzilganmi, tekshirish), eng past holatda "tizim keyingi yirik yangilanishida tuzatish". CISA esa KEV holati, avtomatlashtirish va texnik ta'sir javoblarini Vulnrichment dasturi kabi xizmatlar orqali e'lon qiladi. Direktiva AQSh federal agentliklari uchun; boshqa tashkilot uni namuna sifatida o'qiydi. Undagi jadvalning boshqa aniq muddatlari bu darsda keltirilmaydi.
 
 ### Yozma siyosat namunasi
 

@@ -244,7 +244,7 @@ console.log("jurnalda:", lab.cloud.cloudtrail().length, " jami so'rov:", lab.clo
 jurnalda: 8  jami so'rov: 12
 ```
 
-Sakkiz yozuv ko'rinadi, o'n ikkita so'rov yuborilgan. To'rtta `AccessDenied` turidagi javob (EC2 da kodi `Client.UnauthorizedOperation`) SOC uchun aniq naqsh: bitta kalit, bir daqiqa ichida turli servislarni sinayapti. Vaqt 04:00 ko'rinadi, laboratoriya soati esa Toshkent bo'yicha 09:00: `eventTime` UTC'da.
+Sakkiz yozuv ko'rinadi, o'n ikkita so'rov yuborilgan. To'rtta `AccessDenied` turidagi javob (EC2 da kodi `Client.UnauthorizedOperation`) SOC uchun aniq naqsh: bitta kalit, ikki daqiqa ichida turli servislarni sinayapti. Vaqt 04:00 ko'rinadi, laboratoriya soati esa Toshkent bo'yicha 09:00: `eventTime` UTC'da.
 
 Yo'qolgan to'rt so'rovni ko'ramiz:
 

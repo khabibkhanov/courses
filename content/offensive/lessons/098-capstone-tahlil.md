@@ -150,7 +150,7 @@ Har yo'nalishda uchta savol: bu haqiqatan bormi (tasdiq), u qayerga olib boradi 
 
 ### Uch xil o'lchov
 
-CVSS 4.0 zaiflikning texnik jiddiyligini beradi, EPSS keyingi davrda ekspluatatsiya qilinish ehtimolini baholaydi, KEV esa ekspluatatsiya allaqachon kuzatilganini aytadi (30-31 darslar). Hech biri sizning mijozingizdagi riskni to'liq bermaydi: aktiv internetdami, unda qanday ma'lumot bor, himoya qatlami bormi. Laboratoriyadagi `prioritize` bahosi shu omillarni birlashtiradigan kurs modeli, standart emas.
+CVSS 4.0 zaiflikning texnik jiddiyligini beradi, EPSS keyingi davrda ekspluatatsiya qilinish ehtimolini baholaydi, KEV esa ekspluatatsiya allaqachon kuzatilganini aytadi (30-31-darslar). Hech biri sizning mijozingizdagi riskni to'liq bermaydi: aktiv internetdami, unda qanday ma'lumot bor, himoya qatlami bormi. Laboratoriyadagi `prioritize` bahosi shu omillarni birlashtiradigan kurs modeli, standart emas.
 
 ### Zanjir
 

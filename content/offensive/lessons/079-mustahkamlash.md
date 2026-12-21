@@ -112,7 +112,7 @@ task:
 
 Audit tugadi: `ws-103` va `app01` bo'yicha o'nlab topilma, administratorlar ularni bir haftada tuzatdi, retest toza. Uch oydan keyin yangi o'rnatilgan stansiyada o'sha kamchiliklarning yarmi yana bor: o'rnatish shabloni o'zgarmagan, bir GPO eski qiymatni qaytaradi, kimdir nosozlikni tuzatayotib UAC so'rovini o'chirib, yoqishni unutgan. Bir martalik audit holatning rasmi, mustahkamlash esa jarayon.
 
-72-78 darslarda alohida kamchiliklarni ko'rdik: sudoers va SUID, cron va servis ruxsatlari, patch, Windows servislari, token va siyosatlar, saqlangan sirlar. Bu darsda ularni bazaviy konfiguratsiyaga yig'amiz va avtomatik tekshiramiz. 33-darsdagi security misconfiguration va konfiguratsiya drifti tushunchalari shu yerda amaliy shaklga keladi.
+72-78-darslarda alohida kamchiliklarni ko'rdik: sudoers va SUID, cron va servis ruxsatlari, patch, Windows servislari, token va siyosatlar, saqlangan sirlar. Bu darsda ularni bazaviy konfiguratsiyaga yig'amiz va avtomatik tekshiramiz. 33-darsdagi security misconfiguration va konfiguratsiya drifti tushunchalari shu yerda amaliy shaklga keladi.
 
 ## Asosiy g'oya
 
@@ -215,7 +215,7 @@ Bazaviy holat rolga qarab farq qiladi: xodim stansiyasi, kiosk, domain controlle
 
 ## Misol: tekshiruv, tuzatish, qayta tekshiruv
 
-> **Ta'lim maqsadida.** Hostlarda avtomatik konfiguratsiya tekshiruvi va modelda mustahkamlash faqat o'ylab topilgan laboratoriyada ko'rsatilgan; real tizimda egasining yozma ruxsati, scope va change jarayoni doirasida bajaring. Ruxsatsiz bajarish 278-2 (Kompyuter axborotidan ruxsatsiz foydalanish) va 278-4 (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Hostlarda avtomatik konfiguratsiya tekshiruvi va modelda mustahkamlash faqat o'ylab topilgan laboratoriyada ko'rsatilgan; real tizimda egasining yozma ruxsati, scope va change jarayoni doirasida bajaring. Ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) va 278-4-moddasi (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 Laboratoriyadagi `LAB-WIN` va `LAB-LNX` band raqamlari o'ylab topilgan, CIS raqamlari emas. Real ishda CIS'ning aynan shu OS versiyasi uchun hujjati olinadi.
 
@@ -339,13 +339,13 @@ Bir nechta tekshiruv natijasini solishtirganda bir xil bazaviy versiyadan foydal
 
 ## Himoyachi nuqtai nazaridan
 
-Ishlaydigan tsikl: bazaviy konfiguratsiya, avtomatik tekshiruv (kunlik yoki haftalik), og'ish uchun tiket va muddat, istisnolar reestri, davriy qayta ko'rib chiqish. O'zgarishlarni real vaqtda ko'rish uchun 76-78 darslardagi hodisalar (`4697`, `4657`, `4670`, `4704`) va fayl yaxlitligi kuzatuvi ishlatiladi: tekshiruv holatni, hodisa esa o'zgarish vaqti va muallifini ko'rsatadi.
+Ishlaydigan tsikl: bazaviy konfiguratsiya, avtomatik tekshiruv (kunlik yoki haftalik), og'ish uchun tiket va muddat, istisnolar reestri, davriy qayta ko'rib chiqish. O'zgarishlarni real vaqtda ko'rish uchun 76-78-darslardagi hodisalar (`4697`, `4657`, `4670`, `4704`) va fayl yaxlitligi kuzatuvi ishlatiladi: tekshiruv holatni, hodisa esa o'zgarish vaqti va muallifini ko'rsatadi.
 
 O'lchanadigan ko'rsatkichlar: bazaviy holatga mos hostlar ulushi, ochiq kritik og'ishlar soni va o'rtacha yopilish vaqti, muddati o'tgan istisnolar soni, qamrovga kirmagan hostlar. Oxirgisi eng ko'p yashiriladi: tekshirilmagan host mos degani emas.
 
 Hisobotga: qaysi benchmark, versiya va profil; qaysi hostlar tekshirilgan va qaysilari yo'q; baho va alohida kritik topilmalar; istisnolar; doimiy tuzatish joyi (GPO, shablon, kod); retest sanasi.
 
-9-modul shu bilan tugaydi. 10-modul post-exploitation tushunchalariga o'tadi (80-87 darslar): kirishdan keyingi bosqich qayerda to'xtaydi va uni qanday aniqlash kerak.
+9-modul shu bilan tugaydi. 10-modul post-exploitation tushunchalariga o'tadi (80-87-darslar): kirishdan keyingi bosqich qayerda to'xtaydi va uni qanday aniqlash kerak.
 
 ## Xulosa
 

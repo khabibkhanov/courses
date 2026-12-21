@@ -270,7 +270,7 @@ for (const e of lab.eng.events({ source: "dc" }))
 4625 fs01 m.ergasheva 0xc000006d
 ```
 
-DC `4771` yozadi (`0x18` - noto'g'ri parol), urinish qilingan server esa `4625`. 51-darsda aytilganidek, faqat DC logini yig'ish manzarani to'liq bermaydi.
+DC `4771` yozadi (`0x18` - noto'g'ri parol), urinish qilingan server esa `4625`. Model ikkalasini ham yozadi; real muhitda Kerberos'da parol xato bo'lsa, so'rov serverga yetmasligi mumkin va `4625` kirish urinilgan mashinada paydo bo'ladi. 51-darsda aytilganidek, faqat DC logini yig'ish manzarani to'liq bermaydi.
 
 ### Mashq: hodisadagi belgi
 

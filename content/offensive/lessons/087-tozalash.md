@@ -172,7 +172,7 @@ Test favqulodda to'xtasa (haqiqiy hodisa, production ta'siri, ruxsat bekor qilin
 
 Tozalash natijasi bitta jadval va ikki jumla bilan beriladi. Jadvalda har artefakt uchun holat uch qiymatdan biri: "yopilgan" (dalil bilan), "ochiq" (sabab, egasi, muddat bilan) va "mijozga topshirilgan" (mijoz o'zi bajaradigan ishlar). Jumlalardan biri nechta artefakt yaratilgani va nechtasi yopilganini, ikkinchisi ochiq qolganlarning xavfini aytadi. "Barchasi tozalandi" degan yagona jumla tekshirib bo'lmaydigan da'vo.
 
-Masalan: "`A3`, `ci-deploy` foydalanuvchisiga qo'shilgan access key: ochiq. Sabab: cloud administratori ta'tilda. Egasi: bo'lim rahbari. Muddat: 2026-03-09. Vaqtinchalik chora: kalit faolsizlantirilgan." Bunda o'quvchi xavfni ham, keyingi qadamni ham ko'radi.
+Masalan: "`A3`, `ci-deployer` foydalanuvchisiga qo'shilgan access key: ochiq. Sabab: cloud administratori ta'tilda. Egasi: bo'lim rahbari. Muddat: 2026-03-09. Vaqtinchalik chora: kalit faolsizlantirilgan." Bunda o'quvchi xavfni ham, keyingi qadamni ham ko'radi.
 
 ### Reestrni jurnal bilan solishtirish
 
@@ -285,7 +285,7 @@ Birinchisi: test akkauntini o'chirish o'rniga faqat parolini almashtirish. Akkau
 
 ### Avtopark misolida tartib
 
-Faraz qilaylik, engagement davomida to'rt narsa paydo bo'ldi: `pt-test-01` akkaunti, uning `Domain Admins` a'zoligi, `ci-deploy` uchun qo'shimcha kalit va web ilovadagi test buyurtmasi. Yopish tartibi: avval a'zolik olib tashlanadi, chunki u eng katta imtiyoz; keyin kalit faolsizlantiriladi va CI ishlayotgani tekshiriladi, so'ng o'chiriladi; keyin akkaunt o'chiriladi; oxirida ilova egasi test buyurtmasini hisob-kitobga tushmaganini tekshirib yopadi. Har qadamdan keyin dalil yoziladi. Agar ikkinchi qadamda CI to'xtab qolsa, demak o'chirilmoqchi bo'lgan kalit testga tegishli emas: faolsizlantirishni qaytarish mumkin, o'chirishni esa yo'q. Shuning uchun qaytarib bo'ladigan amal har doim qaytarib bo'lmaydiganidan oldin turadi.
+Faraz qilaylik, engagement davomida to'rt narsa paydo bo'ldi: `pt-test-01` akkaunti, uning `Domain Admins` a'zoligi, `ci-deployer` uchun qo'shimcha kalit va web ilovadagi test buyurtmasi. Yopish tartibi: avval a'zolik olib tashlanadi, chunki u eng katta imtiyoz; keyin kalit faolsizlantiriladi va CI ishlayotgani tekshiriladi, so'ng o'chiriladi; keyin akkaunt o'chiriladi; oxirida ilova egasi test buyurtmasini hisob-kitobga tushmaganini tekshirib yopadi. Har qadamdan keyin dalil yoziladi. Agar ikkinchi qadamda CI to'xtab qolsa, demak o'chirilmoqchi bo'lgan kalit testga tegishli emas: faolsizlantirishni qaytarish mumkin, o'chirishni esa yo'q. Shuning uchun qaytarib bo'ladigan amal har doim qaytarib bo'lmaydiganidan oldin turadi.
 
 ## Qachon qo'llamaslik kerak
 

@@ -194,7 +194,7 @@ Siyosat auditida yana bir savol: kim lokal Administrators a'zosi va nega. UAC so
 
 ## Misol: `ws-103` siyosat auditi
 
-> **Ta'lim maqsadida.** Hostdagi UAC, installer siyosati va foydalanuvchi huquqlarini o'qish hamda modelda tuzatish faqat o'ylab topilgan laboratoriyada ko'rsatilgan; real tizimda egasining yozma ruxsati va scope doirasida bajaring. Ruxsatsiz bajarish 278-2 (Kompyuter axborotidan ruxsatsiz foydalanish) va 278-4 (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Hostdagi UAC, installer siyosati va foydalanuvchi huquqlarini o'qish hamda modelda tuzatish faqat o'ylab topilgan laboratoriyada ko'rsatilgan; real tizimda egasining yozma ruxsati va scope doirasida bajaring. Ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) va 278-4-moddasi (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 ```pt run
 const lab = pt.lab();

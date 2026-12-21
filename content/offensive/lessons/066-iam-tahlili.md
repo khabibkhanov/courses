@@ -29,7 +29,7 @@ quiz:
       - "Kalit so'rov kontekstida yo'q, shart mos kelmaydi va Deny ishlamaydi"
       - "So'rov 401 bilan qaytadi"
     answer: 2
-    explain: "AWS hujjatiga ko'ra bu kalit access key bilan imzolangan so'rovlarda mavjud emas. Oddiy Bool operatori yo'q kalitga mos kelmaydi. Niyatni `BoolIfExists` amalga oshiradi."
+    explain: "AWS hujjatiga ko'ra bu kalit uzoq muddatli access key bilan imzolangan so'rovlarda mavjud emas. Oddiy Bool operatori yo'q kalitga mos kelmaydi. Niyatni `BoolIfExists` amalga oshiradi."
   - q: "Policy `iam:PassRole` ni `Resource: \"*\"` bilan beradi. Auditor buni qanday baholaydi?"
     options:
       - "Xavfsiz, chunki PassRole faqat role nomini ko'rsatadi"
@@ -195,7 +195,7 @@ Bir xil toifadagi ikki topilma har xil og'irlikda bo'lishi mumkin. Og'irlik uch 
 
 ### Condition operatorlari
 
-Condition blokida turli operator va kalitlar o'zaro AND, bitta kalitning qiymatlari OR bilan birlashadi. So'rov kontekstida kalit bo'lmasa, oddiy operator mos kelmaydi, `IfExists` qo'shimchasi esa mos deb hisoblaydi. Shu yerda eng mashhur xato yashiringan. `aws:MultiFactorAuthPresent` kaliti access key bilan imzolangan so'rovlarda mavjud emas: `Bool ... false` bilan yozilgan Deny ularni to'xtatmaydi. To'g'ri niyat `BoolIfExists` bilan beriladi (kalit yo'q bo'lsa ham Deny ishlaydi). Laboratoriyada buni ko'ramiz.
+Condition blokida turli operator va kalitlar o'zaro AND, bitta kalitning qiymatlari OR bilan birlashadi. So'rov kontekstida kalit bo'lmasa, oddiy operator mos kelmaydi, `IfExists` qo'shimchasi esa mos deb hisoblaydi. Shu yerda eng mashhur xato yashiringan. `aws:MultiFactorAuthPresent` kaliti uzoq muddatli (`AKIA`) access key bilan imzolangan so'rovlarda mavjud emas: `Bool ... false` bilan yozilgan Deny ularni to'xtatmaydi. To'g'ri niyat `BoolIfExists` bilan beriladi (kalit yo'q bo'lsa ham Deny ishlaydi). Laboratoriyada buni ko'ramiz.
 
 ### PassRole izi
 
@@ -359,5 +359,5 @@ Keyingi dars ruxsatlarning yana bir manbasi, instance ichidagi vaqtinchalik kali
 - Explicit Deny hammasidan ustun; SCP va boundary huquq bermaydi, faqat chegaralaydi; bir akkauntda identity va resource policy birlashadi.
 - Xavf ko'pincha bitta statement'da emas, birikmada: keng PassRole va administrator role, o'z policy'sini o'zgartirish ruxsati.
 - Har topilma dalil (policy, biriktirilish, baholash), ta'sir va aniq tuzatish bilan yoziladi; yozadigan isbot kerak emas.
-- `aws:MultiFactorAuthPresent` access key so'rovida yo'q: `Bool` Deny ishlamaydi, `BoolIfExists` kerak.
+- `aws:MultiFactorAuthPresent` uzoq muddatli access key so'rovida yo'q: `Bool` Deny ishlamaydi, `BoolIfExists` kerak.
 - PassRole alohida CloudTrail yozuvi qoldirmaydi: resurs yaratish va o'zgartirish yozuvlarini kuzating.

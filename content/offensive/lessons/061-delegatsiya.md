@@ -183,7 +183,7 @@ Ishlab chiquvchi "delegatsiya bo'lmasa portal ishlamaydi" deydi. Javob "o'chirin
 
 ## Misol: delegatsiya inventari va tuzatish
 
-> **Ta'lim maqsadida.** Delegatsiya sozlamalarini katalogdan o'qish va mustahkamlash faqat kursning o'ylab topilgan laboratoriyasida ko'rsatilgan; real tizimda egasining yozma ruxsati va scope doirasida bajaring. Ruxsatsiz o'qish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish), o'zgartirish 278-4-moddasi (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). 2-dars.
+> **Ta'lim maqsadida.** Delegatsiya sozlamalarini katalogdan o'qish va mustahkamlash faqat kursning o'ylab topilgan laboratoriyasida ko'rsatilgan; real tizimda egasining yozma ruxsati va scope doirasida bajaring. Ruxsatsiz o'qish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish), o'zgartirish 278-4-moddasi (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 Laboratoriyada inventar ikki yo'l bilan olinadi: LDAP bit filtri va tayyor tahlil. `1.2.840.113556.1.4.803` qoidasi "barcha ko'rsatilgan bitlar yoqilgan" degani.
 

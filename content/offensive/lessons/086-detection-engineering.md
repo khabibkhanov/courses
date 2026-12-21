@@ -134,7 +134,7 @@ Data component mavjudligi hodisa yozilishini anglatmaydi. Windows'da ko'p hodisa
 
 ### Aniqlash talabi
 
-Qoida yozishdan oldin bir necha qatorlik talab yoziladi: qaysi xatti-harakatni ko'rmoqchimiz, qaysi tizimda, qaysi identity uchun, alert kelsa kim nima qiladi. Masalan: "`ci-deploy` identity'si kelishilgan manzillardan tashqaridan cloud API chaqirsa, navbatchi o'n besh daqiqa ichida ko'rsin va kalit egasidan so'rasin." Bunday talab qoidaning mantiqini ham, sinov holatlarini ham, istisnolarini ham belgilaydi. Talabsiz yozilgan qoida odatda "biror shubhali narsa" uchun yoziladi va uni na sinab, na o'chirib bo'ladi.
+Qoida yozishdan oldin bir necha qatorlik talab yoziladi: qaysi xatti-harakatni ko'rmoqchimiz, qaysi tizimda, qaysi identity uchun, alert kelsa kim nima qiladi. Masalan: "`ci-deployer` identity'si kelishilgan manzillardan tashqaridan cloud API chaqirsa, navbatchi o'n besh daqiqa ichida ko'rsin va kalit egasidan so'rasin." Bunday talab qoidaning mantiqini ham, sinov holatlarini ham, istisnolarini ham belgilaydi. Talabsiz yozilgan qoida odatda "biror shubhali narsa" uchun yoziladi va uni na sinab, na o'chirib bo'ladi.
 
 ### Signal turlari
 
@@ -290,7 +290,7 @@ Bu raqam qoida mavjudligini sanaydi. Masalan `T1110.003` qoidasi bor, lekin u DC
 
 ### Qoida kartasi namunasi
 
-`T1078.004` uchun yozilgan qoidaning kartasi quyidagicha bo'lishi mumkin. Maqsad: `ci-deploy` identity'si kutilmagan manzildan ishlatilganini ko'rish. Manba: CloudTrail management event'lari. Istisnolar: ichki tarmoq va monitoring NAT manzili, egasi bo'lim administratori, har chorakda qayta ko'riladi. Sinov: emulyatsiya bandi alert berishi, monitoring chaqiruvi bermasligi. Alert kelganda: kalit egasidan so'rash, shu identity'ning keyingi chaqiruvlarini ko'rish, tushuntirilmasa kalitni faolsizlantirish va incident response'ga o'tish. Ma'lum ko'r joylar: kelishilgan manzildan turib qilingan noto'g'ri foydalanishni bu qoida ko'rmaydi, uni identity xatti-harakatidagi boshqa belgilar bilan to'ldirish kerak. Oxirgi qator eng ko'p tushirib qoldiriladi, holbuki keyingi qoidani aynan u belgilaydi.
+`T1078.004` uchun yozilgan qoidaning kartasi quyidagicha bo'lishi mumkin. Maqsad: `ci-deployer` identity'si kutilmagan manzildan ishlatilganini ko'rish. Manba: CloudTrail management event'lari. Istisnolar: ichki tarmoq va monitoring NAT manzili, egasi bo'lim administratori, har chorakda qayta ko'riladi. Sinov: emulyatsiya bandi alert berishi, monitoring chaqiruvi bermasligi. Alert kelganda: kalit egasidan so'rash, shu identity'ning keyingi chaqiruvlarini ko'rish, tushuntirilmasa kalitni faolsizlantirish va incident response'ga o'tish. Ma'lum ko'r joylar: kelishilgan manzildan turib qilingan noto'g'ri foydalanishni bu qoida ko'rmaydi, uni identity xatti-harakatidagi boshqa belgilar bilan to'ldirish kerak. Oxirgi qator eng ko'p tushirib qoldiriladi, holbuki keyingi qoidani aynan u belgilaydi.
 
 ### Mashq: aniqlash holatini baholash
 

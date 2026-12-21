@@ -187,7 +187,7 @@ Bitta hostdagi topilma ko'pincha shablon muammosi. Agar `FleetAgent` barcha ish 
 
 ## Misol: `ws-103` servislarini tekshirish
 
-> **Ta'lim maqsadida.** Windows hostidagi servis va ACL auditi hamda modeldagi sozlamani tuzatish faqat kursning o'ylab topilgan laboratoriyasida ko'rsatilgan; real tizimda egasining yozma ruxsati va scope doirasida bajaring. Ruxsatsiz bajarish 278-2 (Kompyuter axborotidan ruxsatsiz foydalanish) va 278-4 (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Windows hostidagi servis va ACL auditi hamda modeldagi sozlamani tuzatish faqat kursning o'ylab topilgan laboratoriyasida ko'rsatilgan; real tizimda egasining yozma ruxsati va scope doirasida bajaring. Ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) va 278-4-moddasi (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 `lab.audit.windows("ws-103")` xotiradagi model: servislar ro'yxati, soddalashtirilgan ACL va registry. Real Windows'da ACE'larning deny yozuvlari va meros tartibi ham hisobga olinadi, model ularni hisoblamaydi. Avval faqat servis kategoriyasini yurgizamiz.
 

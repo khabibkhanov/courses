@@ -67,7 +67,7 @@ task:
 
     1. Endpoint `disabled` yoki role yo'q bo'lsa: `"low"`.
     2. `httpTokens` `optional` bo'lsa: `"high"`.
-    3. `hopLimit` 1 dan katta va konteyner ishlamasa: `"medium"`; hop limit 1 dan katta va konteyner ishlasa ham `"medium"`.
+    3. `hopLimit` 1 dan katta bo'lsa (konteyner bor yoki yo'qligidan qat'i nazar): `"medium"`.
     4. Aks holda: `"low"`.
   lang: ts
   starter: |

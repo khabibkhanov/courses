@@ -143,7 +143,7 @@ WSTG-INFO-06 so'rovlarda `GET` va `POST` parametrlarini, yashirin forma maydonla
 
 ### Rollar matritsasi
 
-Sinovdan oldin kutilgan siyosatni mijozdan oling va jadval qiling. Avtopark ilovasida: `anon` faqat login; `dispatcher` o'z tenantining mashina, reys va hisob-fakturalari, reys yaratish va o'z profili (rolsiz); `client-admin` bunga qo'shimcha tenant foydalanuvchilari; `admin` hammasi. Mijoz "bilmaymiz" desa, bu ham topilma: siyosati yozilmagan ilovani tekshirish mumkin emas. WSTG-IDNT-01 rol ta'riflarini tekshirishni alohida test qiladi.
+Sinovdan oldin kutilgan siyosatni mijozdan oling va jadval qiling. Avtopark ilovasida: `anon` faqat login; `dispatcher` o'z tenantining mashina, reys va hisob-fakturalari, reys yaratish va o'z profili (rol maydonisiz); `client-admin` bunga qo'shimcha tenant foydalanuvchilari; `admin` hammasi. Mijoz "bilmaymiz" desa, bu ham topilma: siyosati yozilmagan ilovani tekshirish mumkin emas. WSTG-IDNT-01 rol ta'riflarini tekshirishni alohida test qiladi.
 
 ### Holat xaritasi
 

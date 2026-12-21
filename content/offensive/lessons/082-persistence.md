@@ -123,7 +123,7 @@ ATT&CK `TA0003` Persistence - raqib o'z pozitsiyasini saqlab qolishga urinishi: 
 
 | Guruh | ATT&CK misoli | Qayerda ko'rinadi |
 |---|---|---|
-| Akkaunt va huquq | `T1136` Create Account, `T1098` Account Manipulation (`.001` qo'shimcha cloud hisobi, `.004` SSH `authorized_keys`), `T1078` Valid Accounts | DC, cloud audit, fayl o'zgarishi |
+| Akkaunt va huquq | `T1136` Create Account, `T1098` Account Manipulation (`.001` qo'shimcha cloud hisob ma'lumoti, `.004` SSH `authorized_keys`), `T1078` Valid Accounts | DC, cloud audit, fayl o'zgarishi |
 | Rejalashtirilgan ish | `T1053` Scheduled Task/Job (`.003` Cron, `.005` Scheduled Task, `.006` Systemd Timers) | vazifa ro'yxati, unit va cron fayllari |
 | Servis va avtostart | `T1543` Create or Modify System Process, `T1547` Boot or Logon Autostart Execution | servis ro'yxati, registry, unit |
 | Hodisaga bog'langan ishga tushish | `T1546` Event Triggered Execution | WMI obunasi, shell profili |
@@ -231,7 +231,7 @@ lab.purple.run(plan).print();
 ```text
 09:05 dc 4720 pt-test-01
 09:20 dc 4728 Domain Admins
-09:35 cloudtrail CreateAccessKey ci-deploy
+09:35 cloudtrail CreateAccessKey ci-deployer
  band | texnika   | natija   | izoh
 ------+-----------+----------+---------------------------------------------------
  P01  | T1136.002 | detected | Yangi domen akkaunti (4720)

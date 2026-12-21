@@ -237,7 +237,7 @@ Eski shablondan boshqa mijoz nomining qolishi nafaqat uyat, balki maxfiylik buzi
 
 ## Misol: topilmalardan hisobot qoralamasi
 
-> **Ta'lim maqsadida.** Port skani va versiya bo'yicha zaiflik skani faqat kursning o'ylab topilgan laboratoriyasida ko'rsatilgan; real tizimda uni egasining yozma ruxsati va kelishilgan scope doirasida bajaring. Ruxsatsiz bajarish 278-2 (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Port skani va versiya bo'yicha zaiflik skani faqat kursning o'ylab topilgan laboratoriyasida ko'rsatilgan; real tizimda uni egasining yozma ruxsati va kelishilgan scope doirasida bajaring. Ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 Kichik engagement'ni takrorlaymiz: sinov panelini skanerlaymiz, zaiflik skani natijasini tasdiqlashdan o'tkazamiz va faqat tasdiqlangan hamda kuzatilgan narsalarni hisobotga olamiz.
 

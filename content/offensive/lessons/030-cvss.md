@@ -290,7 +290,7 @@ CNA 9.3 Critical impact 6.048 exploitability 2.515
 NVD 7.8 High impact 5.873 exploitability 1.835
 ```
 
-Farq ikki metrikada: CNA `PR:N` va `S:C` deb, NVD `PR:L` va `S:U` deb baholagan. Ikkalasi ham asoslanishi mumkin: hujumchiga baribir lokal hisob kerak bo'ladi, sudo esa huquq chegarasini boshqaradi. Laboratoriyadagi advisory CNA vektorini (Ubuntu bergan 9.3) ishlatadi. Hisobotda qaysi manbaning vektori olingani va nega yoziladi. O'rtacha chiqarish mantiqsiz.
+Farq ikki metrikada: CNA `PR:N` va `S:C` deb, NVD `PR:L` va `S:U` deb baholagan. Ikkalasi ham asoslanishi mumkin: hujumchiga baribir lokal hisob kerak bo'ladi, sudo esa huquq chegarasini boshqaradi. Laboratoriyadagi advisory CNA (MITRE) vektorini ishlatadi; Ubuntu sahifasi ham shu 9.3 ni ko'rsatadi. Hisobotda qaysi manbaning vektori olingani va nega yoziladi. O'rtacha chiqarish mantiqsiz.
 
 ### Mashq: nom va sinf
 

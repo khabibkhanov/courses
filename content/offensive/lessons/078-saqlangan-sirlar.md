@@ -180,7 +180,7 @@ Dalilni saqlash ham qoidaga muhtoj. Skrinshotda parol ko'rinmasin, terminal tari
 
 ## Misol: ikki hostda saqlangan sirlar
 
-> **Ta'lim maqsadida.** Hostdagi fayl, tarix va registry qiymatlarini sir uchun tekshirish faqat o'ylab topilgan laboratoriyada ko'rsatilgan; real tizimda egasining yozma ruxsati va scope doirasida bajaring. Ruxsatsiz bajarish 278-2 (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini); shaxsiy ma'lumot bo'yicha 2 va 8-darslarga qarang.
+> **Ta'lim maqsadida.** Hostdagi fayl, tarix va registry qiymatlarini sir uchun tekshirish faqat o'ylab topilgan laboratoriyada ko'rsatilgan; real tizimda egasining yozma ruxsati va scope doirasida bajaring. Ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini); shaxsiy ma'lumot bo'yicha 2 va 8-darslarga qarang.
 
 Laboratoriyadagi barcha qiymatlar o'quv uchun to'qilgan. Model ularni chiqishda o'zi niqoblaydi; haqiqiy vositada buni siz sozlaysiz.
 
@@ -189,7 +189,7 @@ const lab = pt.lab();
 const win = lab.audit.windows("ws-103");
 for (const f of win.run({ categories: ["secrets"] }).findings) {
   console.log(`[${f.severity}] ${f.title} (${(f.attack ?? []).join(",")})`);
-  for (const line of f.evidence.slice(0, 3)) console.log("   " + line);
+  for (const line of f.evidence) console.log("   " + line);
 }
 ```
 
@@ -198,10 +198,14 @@ for (const f of win.run({ categories: ["secrets"] }).findings) {
    C:\Windows\Panther\unattend.xml
    <Value>La****</Value>
    NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+   BUILTIN\Administrators:(OI)(CI)(F)
+   BUILTIN\Users:(OI)(CI)(RX)
 [high] faylda ochiq parol: ConsoleHost_history.txt (T1552.003)
    C:\Users\a.karimov\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt
    cmdkey /add:fs01.corp.avtopark.test /user:CORP\svc_backup /pass:La****
    NT AUTHORITY\SYSTEM:(F)
+   BUILTIN\Administrators:(F)
+   CORP\a.karimov:(F)
 [high] avtomatik kirish paroli registry'da ochiq (T1552.002)
    HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon: AutoAdminLogon=1, DefaultUserName=kiosk, DefaultPassword=La****
 ```

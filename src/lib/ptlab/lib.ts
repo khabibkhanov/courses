@@ -8015,7 +8015,7 @@ export const pt = (() => {
     const DC = "dc01.corp.avtopark.test";
     const seq = <T,>(n: number, f: (i: number) => T) => Array.from({ length: n }, (_, i) => f(i));
     const dc = (eventId: number, data: Record<string, unknown>): Ev => ({ source: "dc", kind: "security", host: DC, src: INT, data: { eventId, ...data } });
-    const ct = (eventName: string, eventSource: string): Ev => ({ source: "cloudtrail", kind: "api", src: EXT, data: { eventName, eventSource, sourceIPAddress: EXT, userIdentity: { userName: "ci-deploy" } } });
+    const ct = (eventName: string, eventSource: string): Ev => ({ source: "cloudtrail", kind: "api", src: EXT, data: { eventName, eventSource, sourceIPAddress: EXT, userIdentity: { userName: "ci-deployer" } } });
     const USERS = ["d.rahimov", "n.yusupova", "a.karimov", "s.tursunov", "m.ergasheva", "b.aliyev"];
     // Har ssenariy faqat "himoyachi nimani ko'rardi" yozuvlarini beradi: buyruq, payload yoki so'rov yo'q.
     const SCENARIOS: Scenario[] = [

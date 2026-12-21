@@ -162,7 +162,7 @@ Faylni **o'zgartirish** va **almashtirish** alohida huquqlar:
 
 ### PATH
 
-Nisbiy nom `PATH` dagi kataloglar bo'yicha chapdan o'ngga qidiriladi. Yoziladigan katalog ro'yxat boshida tursa, haqiqiy dasturdan oldin topiladi. ATT&CK bu texnikani `T1574.007` (PATH Interception) deb belgilaydi. `sudo` da `secure_path` chaqiruvchining `PATH` qiymatini almashtiradi, cron va skriptlarda esa har faylning o'z `PATH` qatori va to'liq yo'llar tekshiriladi.
+Nisbiy nom `PATH` dagi kataloglar bo'yicha chapdan o'ngga qidiriladi. Yoziladigan katalog ro'yxat boshida tursa, haqiqiy dasturdan oldin topiladi. ATT&CK bu texnikani `T1574.007` (Path Interception by PATH Environment Variable) deb belgilaydi. `sudo` da `secure_path` chaqiruvchining `PATH` qiymatini almashtiradi, cron va skriptlarda esa har faylning o'z `PATH` qatori va to'liq yo'llar tekshiriladi.
 
 ### Audit tartibi
 
