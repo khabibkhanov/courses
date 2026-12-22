@@ -79,9 +79,9 @@ task:
 
     const fail = "Failed password for root from 203.0.113.50";
     const batch: Rec[] = [
-      { host: "web-01", boot: "b1", seq: 1, msg: fail },
-      { host: "web-01", boot: "b1", seq: 2, msg: fail },
-      { host: "web-01", boot: "b1", seq: 2, msg: fail },
+      { host: "www", boot: "b1", seq: 1, msg: fail },
+      { host: "www", boot: "b1", seq: 2, msg: fail },
+      { host: "www", boot: "b1", seq: 2, msg: fail },
     ];
     console.log(uniqueEvents(batch).length);
   solution: |
@@ -93,9 +93,9 @@ task:
 
     const fail = "Failed password for root from 203.0.113.50";
     const batch: Rec[] = [
-      { host: "web-01", boot: "b1", seq: 1, msg: fail },
-      { host: "web-01", boot: "b1", seq: 2, msg: fail },
-      { host: "web-01", boot: "b1", seq: 2, msg: fail },
+      { host: "www", boot: "b1", seq: 1, msg: fail },
+      { host: "www", boot: "b1", seq: 2, msg: fail },
+      { host: "www", boot: "b1", seq: 2, msg: fail },
     ];
     console.log(uniqueEvents(batch).length);
   solutionNotes: |
@@ -225,7 +225,7 @@ Yuqoridagi qarorlarni bir joyda saqlash uchun har manbaga qisqa pasport yuriting
 
 | Manba | Usul | Bufer | To'lganda | Yo'qotishni qanday bilamiz |
 |---|---|---|---|---|
-| `bastion` auth loglari | agent, TLS | disk, 24 soat cho'qqi | kutish | host jim alerti, offset orqada qolishi |
+| `www` auth loglari | agent, TLS | disk, 24 soat cho'qqi | kutish | host jim alerti, offset orqada qolishi |
 | chegara router | syslog, relay orqali | relay diski | eng eskisini o'chirish | relay hisoblagichlari |
 | ilova debug loglari | agent | xotira | yangisini tashlash | tashlangan hodisalar soni |
 | cloud audit | API orqali tortish | yig'uvchi holati | kutish | oxirgi olingan hodisa vaqti |
@@ -266,9 +266,9 @@ kerak: 360000 hodisa, 216 MB, bo'shatish 1200 s
 const r = soc.logs.simulate({ inEps: 200, outEps: 500, buffer: 100_000, seconds: 600, ackLoss: 0.05, batch: 100, seed: 3 });
 console.log(`yetkazildi ${r.delivered}, qayta yuborilgan ${r.duplicates}`);
 const sent = [
-  { host: "web-01", seq: 7, msg: "Failed password for admin" },
-  { host: "web-01", seq: 8, msg: "Failed password for admin" },
-  { host: "web-01", seq: 7, msg: "Failed password for admin" },
+  { host: "www", seq: 7, msg: "Failed password for admin" },
+  { host: "www", seq: 8, msg: "Failed password for admin" },
+  { host: "www", seq: 7, msg: "Failed password for admin" },
 ];
 console.log("kalit bo'yicha:", soc.logs.dedup(sent, (e) => `${e.host}#${e.seq}`).length);
 console.log("matn bo'yicha:", soc.logs.dedup(sent, (e) => e.msg).length);
@@ -294,17 +294,17 @@ function uniqueEvents(list: Rec[]): Rec[] {
 
 const fail = "Failed password for root from 203.0.113.50";
 const batch: Rec[] = [
-  { host: "web-01", boot: "b1", seq: 1, msg: fail },
-  { host: "web-01", boot: "b1", seq: 2, msg: fail },
-  { host: "web-01", boot: "b1", seq: 2, msg: fail },
+  { host: "www", boot: "b1", seq: 1, msg: fail },
+  { host: "www", boot: "b1", seq: 2, msg: fail },
+  { host: "www", boot: "b1", seq: 2, msg: fail },
 ];
 console.log(uniqueEvents(batch).length);
 ```
 
 ```soc test
 check("qayta yuborilgan nusxa olib tashlanadi, haqiqiy takror qoladi", () => uniqueEvents(batch).length === 2);
-check("boshqa host alohida", () => uniqueEvents([{ host: "web-01", boot: "b1", seq: 1, msg: "a" }, { host: "web-02", boot: "b1", seq: 1, msg: "a" }]).length === 2);
-check("qayta yuklanishdan keyin seq takrorlanishi mumkin", () => uniqueEvents([{ host: "db-01", boot: "b1", seq: 1, msg: "start" }, { host: "db-01", boot: "b2", seq: 1, msg: "start" }]).length === 2);
+check("boshqa host alohida", () => uniqueEvents([{ host: "www", boot: "b1", seq: 1, msg: "a" }, { host: "api", boot: "b1", seq: 1, msg: "a" }]).length === 2);
+check("qayta yuklanishdan keyin seq takrorlanishi mumkin", () => uniqueEvents([{ host: "db01", boot: "b1", seq: 1, msg: "start" }, { host: "db01", boot: "b2", seq: 1, msg: "start" }]).length === 2);
 check("birinchi nusxa saqlanadi", () => uniqueEvents([{ host: "h", boot: "b", seq: 1, msg: "birinchi" }, { host: "h", boot: "b", seq: 1, msg: "ikkinchi" }])[0].msg === "birinchi");
 check("maydonlar chegarasi aralashmaydi", () => uniqueEvents([{ host: "a", boot: "b1", seq: 1, msg: "x" }, { host: "ab", boot: "1", seq: 1, msg: "x" }]).length === 2);
 ```

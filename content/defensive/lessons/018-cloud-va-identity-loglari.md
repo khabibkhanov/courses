@@ -15,6 +15,8 @@ sources:
     note: "Audit bosqichlari, None, Metadata, Request va RequestResponse darajalari, birinchi mos qoida, policy berilmasa hech narsa yozilmasligi"
   - id: entra-signin
     note: "Sign-in log turlari: interaktiv, interaktiv bo'lmagan, service principal va managed identity"
+  - id: iam-identifiers
+    note: "AKIA (access key) va ASIA (vaqtinchalik STS kaliti) prefikslari"
 quiz:
   - q: "S3 bucket'dan fayllar o'qilganini tekshiryapsiz. CloudTrail'da default sozlama bilan trail bor, lekin `GetObject` yozuvi yo'q. Eng to'g'ri xulosa?"
     options:
@@ -201,7 +203,7 @@ rules:
   - level: Metadata
 ```
 
-Secret uchun `Metadata`: tana yozilsa, sir log omboriga ko'chadi. `pods/exec` subresursi alohida ko'rsatiladi, chunki `pods` qoidasi subresurslarga mos kelmaydi. Qoidani faqat verb'ga bog'lamang: interaktiv ulanishlarda verb mijoz protokoli va versiyaga qarab farq qilishi mumkin, `subresource` maydoni ishonchliroq. Yuqoridagi `None` qoidalari bilan shovqinli tizim komponentlarini chiqarishda ehtiyot bo'ling: keng istisno o'sha service account nomidan qilingan harakatni ham yashiradi.
+Secret uchun `Metadata`: tana yozilsa, sir log omboriga ko'chadi. `pods/exec` subresursi alohida ko'rsatiladi, chunki `pods` qoidasi subresurslarga mos kelmaydi. Qoidani faqat verb'ga bog'lamang: interaktiv ulanishlarda verb mijoz protokoli va versiyaga qarab farq qilishi mumkin, `subresource` maydoni ishonchliroq. `None` darajali qoidalar bilan shovqinli tizim komponentlarini chiqarishda ehtiyot bo'ling: keng istisno o'sha service account nomidan qilingan harakatni ham yashiradi.
 
 ### Manbalar bo'ylab bitta odam
 

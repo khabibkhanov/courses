@@ -50,9 +50,9 @@ quiz:
     options:
       - "Ha, log qayta yozilyapti"
       - "Ha, agar trail multi-region bo'lsa"
-      - "Yo'q: kim va nega o'chirgani tekshiriladi, o'chiq davr logi qaytmaydi"
       - "Yo'q, trailni butunlay o'chirish kerak"
-    answer: 2
+      - "Yo'q: kim va nega o'chirgani tekshiriladi, o'chiq davr logi qaytmaydi"
+    answer: 3
     explain: "Sozlama tuzaldi, hodisa emas. Kim o'chirgani va oraliqda nima bo'lgani alohida savol."
   - q: "Posture topilmasi `critical`, lekin resurs test akkauntida va ma'lumot yo'q. Nima ustuvorlikni belgilaydi?"
     options:
@@ -175,7 +175,7 @@ O'zgarish begona manzil yoki sizgan kalit bilan qilingan bo'lsa, bu endi CSPM is
 AWS Config tuzatish amallarini Systems Manager Automation hujjatlari orqali qo'llaydi, qo'lda yoki avtomatik. Avtomatik tuzatishdan oldin so'rovlar:
 
 1. Amal qaytariladimi va qaytarish yo'li bormi?
-2. Qonuniy ishlatish uzilishi mumkinmi (ommaviy sayt, VPN siz admin)?
+2. Qonuniy ishlatish uzilishi mumkinmi (ommaviy sayt, VPN'siz admin)?
 3. Amal qayta-qayta bajarilsa zarar qiladimi (idempotentlik)?
 4. Kim xabardor bo'ladi va istisno qayerda yoziladi?
 5. Tuzatishning o'zi ham CloudTrail'da yozuv qoldiradi: uni hujumchi harakati deb o'qimaslik uchun tuzatish rolini alohida belgilang.

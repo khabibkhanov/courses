@@ -172,11 +172,11 @@ Tarmoqdagi hajm qoidasi faqat bitta yo'lni ko'radi. Himoyachi ma'lumot chiqishi 
 | Chiqish yo'li | Asosiy dalil | Tipik bo'shliq |
 |---|---|---|
 | Tashqi bulut yoki fayl almashuv sayti | proxy, DNS, xizmat audit logi | shaxsiy akkaunt auditi sizda yo'q |
-| Elektron pochta | pochta serveri yoki xizmati logi, DLP | yo'naltirish qoidalari (67-69 darslar) |
+| Elektron pochta | pochta serveri yoki xizmati logi, DLP | yo'naltirish qoidalari (68-dars) |
 | Boshqa protokol (SSH, FTP, SMB) tashqariga | egress firewall, flow | ruxsat etilgan hamkor manzillari |
 | DNS so'rovlari ichida | resolver logi (46-dars) | begona resolverga to'g'ridan-to'g'ri so'rov |
 | Olinadigan disk | endpoint agenti, qurilma auditi | agentsiz qurilma |
-| Cloud'dagi ruxsat o'zgartirish yoki nusxa | cloud audit logi (70-dars) | tarmoqda umuman trafik yo'q |
+| Cloud'dagi ruxsat o'zgartirish yoki nusxa | cloud audit logi (69-dars) | tarmoqda umuman trafik yo'q |
 
 Oxirgi qatorga alohida e'tibor bering: obyektni ommaviy qilish yoki boshqa akkauntga nusxalash sizning tarmog'ingizdan o'tmaydi. ATT&CK bunday holatni alohida sub-technique sifatida ko'radi (`T1537` Transfer Data to Cloud Account). Demak "egress'da hech narsa yo'q" javobi cloud hodisasini istisno qilmaydi.
 
@@ -256,6 +256,29 @@ sequenceDiagram
   W->>B: 6 ta yuklash, jami 5.7 GB (22:20-22:53)
   B-->>W: 12 MB javob
 ```
+
+### Bo'lingan yuklash va manba yig'indisi
+
+Yuqoridagi qoida `(manba, manzil)` juftligini ko'radi. Bitta stansiyadan uchta tashqi manzilga 80 MB dan ketgan sun'iy misolda uni manba bo'yicha yig'indi bilan solishtiramiz:
+
+```soc run
+const T = soc.time.parse("2026-03-03T10:00:00Z");
+const base = soc.day({ date: "2026-03-02", seed: 2 });
+const ws = soc.asset("ws-104")!.ip;
+const yuklash = [21, 22, 23].map((n, i) => ({ d: soc.make.flow(T + i * 600, ws, `198.51.100.${n}`, 443, { out: 8e7, in: 2e5 }) }));
+const ex = soc.net.exfil(soc.dataset(yuklash).events, { baseline: base.events });
+console.log(`juftlik bo'yicha belgilangan: ${ex.filter((x) => x.flagged).length} / ${ex.length}`);
+const jami = ex.reduce((n, x) => n + x.out, 0);
+const odat = base.of("flow").filter((e) => e.src === ws && !soc.asset(e.dst!)).reduce((n, e) => n + Number(e.data.orig_bytes), 0);
+console.log(`manba jami: ${jami / 1e6} MB, oldingi kunda ${(odat / 1e6).toFixed(2)} MB, belgilandi: ${jami >= 1e8 && jami >= 3 * odat}`);
+```
+
+```text
+juftlik bo'yicha belgilangan: 0 / 3
+manba jami: 240 MB, oldingi kunda 0.05 MB, belgilandi: true
+```
+
+Har juftlik `100 MB` chegarasidan past, shuning uchun birinchi qoida jim. Manba bo'yicha jami esa 240 MB va hostning o'z odatidan ming barobardan ko'p. Ikkala hisob birga yuritiladi: juftlik manzilni aniq ko'rsatadi, manba yig'indisi bo'lingan yuklashni qoplaydi. Belgilangan host baribir nomzod: bir necha xizmatga qonuniy yuklash ham shunday ko'rinadi.
 
 ### Mashq: yig'ish va yuborishni bog'lash
 

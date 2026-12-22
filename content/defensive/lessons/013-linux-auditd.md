@@ -197,7 +197,7 @@ Kernel navbati to'lsa, hodisa tashlanadi. `-b` navbat chegarasini belgilaydi (ke
 | Login qilmagan xizmat nima ishga tushirdi | Yo'q | Qoida yozilgan bo'lsa ha |
 | Hajm va sozlash narxi | Kichik | Katta |
 
-Ikki manba bir-birini almashtirmaydi. Odatda tergov `auth.log` dan boshlanadi (kim, qachon kirdi), keyin audit bilan davom etadi (kirgandan keyin nima qildi). Bog'lovchi kalitlar: host, akkaunt, vaqt oralig'i va audit tomonda `ses`. Akkaunt nomi bilan `auid` raqamini solishtirish uchun o'sha hostdagi foydalanuvchilar ro'yxati kerak, shuning uchun asset va identity ma'lumotini oldindan yig'ib qo'ying (32-darsda boyitish).
+Ikki manba bir-birini almashtirmaydi. Odatda tergov `auth.log` dan boshlanadi (kim, qachon kirdi), keyin audit bilan davom etadi (kirgandan keyin nima qildi). Bog'lovchi kalitlar: host, akkaunt, vaqt oralig'i va audit tomonda `ses`. Akkaunt nomi bilan `auid` raqamini solishtirish uchun o'sha hostdagi foydalanuvchilar ro'yxati kerak, shuning uchun asset va identity ma'lumotini oldindan yig'ib qo'ying (25-darsda boyitish).
 
 ### Qoidani savoldan boshlash
 

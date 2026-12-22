@@ -142,7 +142,7 @@ Ikkinchi qatlam - qamrov: kutilgan hostlarning qanchasi yuboryapti va qoidaga ke
 
 ### Heartbeat
 
-Sukunat ikki xil ma'noga ega. Tunda ofisda hech kim kirmasa, Windows logi haqiqatan bo'sh. Buni buzilishdan ajratish uchun agent muntazam, masalan har daqiqada, "men tirikman" signalini yuboradi. Heartbeat kelib, hodisa kelmasa - sokin payt. Heartbeat ham kelmasa - tekshiriladi. Heartbeat agentning tirikligini ko'rsatadi, to'g'ri kanal o'qilayotganini esa emas. Shuning uchun nazoratli sinov hodisasi (kanareyka yozuv) yanada kuchli dalil: u manbada yoziladi va SIEM'da belgilangan vaqtda paydo bo'lishi shart.
+Sukunat ikki xil ma'noga ega. Tunda ofisda hech kim kirmasa, Windows logi haqiqatan bo'sh. Buni buzilishdan ajratish uchun agent muntazam, masalan har daqiqada, "men tirikman" signalini yuboradi. Heartbeat kelib, hodisa kelmasa - sokin payt. Heartbeat ham kelmasa - tekshiriladi. Heartbeat agentning tirikligini ko'rsatadi, to'g'ri kanal o'qilayotganini esa emas. Shuning uchun nazoratli sinov hodisasi (canary yozuv) yanada kuchli dalil: u manbada yoziladi va SIEM'da belgilangan vaqtda paydo bo'lishi shart.
 
 ### Uzilish qayerda bo'lishi mumkin
 

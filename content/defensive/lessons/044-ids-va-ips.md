@@ -281,7 +281,7 @@ limit: 5 alert, birinchisi +0s
 both: 1 alert, birinchisi +4s
 ```
 
-12 ta moslik `threshold` da 2 ta, `limit` da 5 ta, `both` da 1 ta alertga aylanadi. `limit` birinchisini darhol beradi, `both` esa beshinchi urinishgacha kutadi: tez xabar bilan kam shovqin o'rtasida tanlov. Alert soni 4000 dan 1 ga tushishi hodisa yo'qolgani emas: kontekst (nechta urinish, qaysi portlar) flow logidan olinadi.
+12 ta moslik `threshold` da 2 ta, `limit` da 5 ta, `both` da 1 ta alertga aylanadi. `limit` birinchisini darhol beradi, `both` esa beshinchi urinishgacha kutadi: tez xabar bilan kam shovqin o'rtasida tanlov. Alert soni kamayishi hodisa yo'qolgani emas: kontekst (nechta urinish, qaysi portlar) flow logidan olinadi.
 
 ### Mashq: telnet va ochiq HTTP login
 

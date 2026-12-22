@@ -15,6 +15,8 @@ sources:
     note: "Servis o'rnatilganda yoziladigan hodisa, maydonlar, ishga tushish turi qiymatlari, Audit Security System Extension"
   - id: ms-event-4698
     note: "Vazifa yaratilganda yoziladigan hodisa, Task Content XML, Audit Other Object Access Events"
+  - id: ms-run-keys
+    note: "Run va RunOnce qachon ishlashi, undov belgisi, 260 belgi chegarasi"
 quiz:
   - q: "4697 hodisasida `ServiceStartType` qiymati 3. Bu nimani anglatadi?"
     options:
@@ -258,7 +260,7 @@ for (const [name, group] of soc.groupBy(svc, (e) => String(e.data.ServiceName)))
 WinHelpSvc: 5 host, StartType 3, kim: a.karimov
 ```
 
-`WinHelpSvc` besh hostda, olti daqiqaga yaqin oraliqda, bitta `a.karimov` akkaunti bilan o'rnatilgan. Fayl `C:\Windows\Temp` ichida. `StartType` 3, ya'ni qo'lda ishga tushadigan: bu yerda servis birinchi navbatda masofadan bajarish vositasi bo'lib ko'rinadi, lekin u hostlarda qoladi va olib tashlanishi kerak. Run kaliti esa boshqa hodisa, `ws-117` dagi phishingdan keyingi yozuv. Ikkalasini birlashtirib yubormang: host, vaqt va akkaunt har xil.
+`WinHelpSvc` besh hostda, olti daqiqadan sal ko'proq oraliqda, bitta `a.karimov` akkaunti bilan o'rnatilgan. Fayl `C:\Windows\Temp` ichida. `StartType` 3, ya'ni qo'lda ishga tushadigan: bu yerda servis birinchi navbatda masofadan bajarish vositasi bo'lib ko'rinadi, lekin u hostlarda qoladi va olib tashlanishi kerak. Run kaliti esa boshqa hodisa, `ws-117` dagi phishingdan keyingi yozuv. Ikkalasini birlashtirib yubormang: host, vaqt va akkaunt har xil.
 
 Modeldagi servis tarqalishi uchun yozma xulosa (o'quv misoli):
 

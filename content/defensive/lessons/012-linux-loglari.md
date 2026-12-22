@@ -13,6 +13,8 @@ sources:
     note: "sshd ulanish, autentifikatsiya va tugashini tizim logiga yozishi, -T bilan amaldagi konfiguratsiyani chiqarish"
   - id: openssh-src
     note: "auth.c, auth_log: xabar shakli Accepted/Failed/Partial, invalid user va yozilish darajasi (INFO yoki VERBOSE) shartlari"
+  - id: man-journal-fields
+    note: "`_` prefiksli trusted maydonlarni journald qo'shishi va mijoz kodi o'zgartira olmasligi, _COMM, _EXE, _AUDIT_LOGINUID ma'nosi"
 quiz:
   - q: "`journalctl -t sshd` natijasida `Accepted password for root` satri ko'rindi. Uni sshd yozganini nima isbotlaydi?"
     options:
@@ -147,12 +149,12 @@ Ko'p distributivda journald bilan yonma-yon syslog daemon ham ishlaydi va xabarl
 ### journalctl bilan savol berish
 
 ```bash
-journalctl _COMM=sshd --since "2026-03-10 00:00:00" -o json
+journalctl _COMM=sshd _COMM=sshd-session --since "2026-03-10 00:00:00" -o json
 journalctl -t sshd -t sudo --since today
 journalctl --verify
 ```
 
-`FIELD=VALUE` ko'rinishidagi filtrlar maydon bo'yicha ishlaydi; `-t` (`--identifier`) esa jarayon o'zi yozgan identifikator bo'yicha. Dalil sifatida `_COMM` kabi trusted maydon ustuvor. `--verify` journal fayllarining ichki izchilligini tekshiradi; Forward Secure Sealing (FSS) yoqilgan va verify kaliti berilgan bo'lsa, haqiqiyligini ham.
+`FIELD=VALUE` ko'rinishidagi filtrlar maydon bo'yicha ishlaydi, bitta maydon ikki marta berilsa "yoki" deb tushuniladi; `-t` (`--identifier`) esa jarayon o'zi yozgan identifikator bo'yicha. Dalil sifatida `_COMM` kabi trusted maydon ustuvor. `--verify` journal fayllarining ichki izchilligini tekshiradi; Forward Secure Sealing (FSS) yoqilgan va verify kaliti berilgan bo'lsa, haqiqiyligini ham.
 
 ## Chuqurroq: sshd va sudo
 
@@ -177,7 +179,7 @@ Yangi OpenSSH'da (9.8 dan) `sshd` ikki dasturga bo'lingan: tinglovchi `sshd` va 
 - usul `password`;
 - muvaffaqiyatsiz urinishlar `MaxAuthTries` ning yarmiga yetgan.
 
-Demak `INFO` sozlamasida mavjud foydalanuvchiga bir necha marta noto'g'ri kalit bilan qilingan urinish logga tushmaydi. Qoidaning ko'r nuqtasini yopish uchun sshd'da `LogLevel VERBOSE` yoqing: u muvaffaqiyatli kirishdagi kalit ma'lumotini va past darajali urinishlarni ham ko'rsatadi. Hajm oshishini hisobga oling va o'zgarishni sinab ko'ring.
+Demak `INFO` sozlamasida mavjud foydalanuvchiga bir necha marta noto'g'ri kalit bilan qilingan urinish logga tushmaydi. Qoidaning ko'r nuqtasini yopish uchun sshd'da `LogLevel VERBOSE` yoqing: shunda past darajada qoladigan bu urinishlar ham yoziladi (muvaffaqiyatli kirishdagi kalit fingerprinti `INFO` da ham bor). Hajm oshishini hisobga oling va o'zgarishni sinab ko'ring.
 
 Amaldagi sozlamani taxmin qilmang, so'rab oling. `sshd -T` konfiguratsiyani tekshirib, kuchda bo'lgan qiymatlarni chiqaradi:
 
@@ -264,7 +266,7 @@ console.log(`muvaffaqiyatsiz: ${failed}, shundan mavjud bo'lmagan akkauntga: ${u
 muvaffaqiyatsiz: 200, shundan mavjud bo'lmagan akkauntga: 45
 ```
 
-Qatorlarni bir qarashda o'qish mumkin: kirishlarning hammasi ichki manbadan va kalit bilan, bittasi tashqi manzildan parol bilan, soat 03:07 da. Bu farq shubhani kuchaytiradi. Muvaffaqiyatsizlarning ko'pi mavjud foydalanuvchiga qaratilgan (ssenariy `deploy` nomini tanlagan), mavjud bo'lmaganlari esa internet shovqini.
+Qatorlarni bir qarashda o'qish mumkin: bittadan boshqa hamma kirish ichki manbadan va kalit bilan; o'sha bittasi tashqi manzildan, parol bilan, soat 03:07 da. Bu farq shubhani kuchaytiradi. Muvaffaqiyatsizlarning ko'pi mavjud foydalanuvchiga qaratilgan (ssenariy `deploy` nomini tanlagan), mavjud bo'lmaganlari esa internet shovqini.
 
 ### Journal yozuvi va soxta matn
 

@@ -121,7 +121,7 @@ task:
 
 ## Muammo
 
-Tun yarmida SOC tahlilchisi Avtopark MChJ'ning bir buxgalteriya stansiyasida shubhali jarayon ko'radi. Birinchi savol "bu nima" emas, "bundan qayerga yetib borish mumkin". Agar tarmoq tekis bo'lsa, javob dahshatli: fayl serveri, ma'lumotlar bazasi, parolsiz Redis, boshqa o'n ikkilab stansiya. Tahlilchi bu holatda faqat bitta narsa qila oladi: hamma narsani shoshilinch uzish. Segmentlangan tarmoqda esa javob tor ro'yxat bo'ladi va containment qarori ham tor.
+Tun yarmida SOC tahlilchisi Avtopark MChJ'ning bir buxgalteriya stansiyasida shubhali jarayon ko'radi. Birinchi savol "bu nima" emas, "bundan qayerga yetib borish mumkin". Agar tarmoq tekis bo'lsa, javob dahshatli: fayl serveri, ma'lumotlar bazasi, parolsiz Redis, boshqa o'nlab stansiya. Tahlilchi bu holatda faqat bitta narsa qila oladi: hamma narsani shoshilinch uzish. Segmentlangan tarmoqda esa javob tor ro'yxat bo'ladi va containment qarori ham tor.
 
 Segmentatsiya ko'pincha "VLAN ochdik" bilan tugaydi: nomi bor, lekin VLAN'lar orasida hamma narsa ruxsat etilgan. Bu dars tarmoqni haqiqatan cheklaydigan ruxsat matritsasini qanday yozish, uni joriy etishdan oldin qanday tekshirish va qayerda ojiz ekanini ko'rsatadi.
 

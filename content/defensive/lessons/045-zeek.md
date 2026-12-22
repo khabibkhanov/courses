@@ -9,6 +9,8 @@ sources:
     note: "Zeek loglari ro'yxati: conn, dns, http, ssl, files, weird, notice, capture_loss"
   - id: zeek-conn
     note: "conn.log maydonlari, conn_state qiymatlari va history harflari; misol ShADadFf"
+  - id: zeek-conn-script
+    note: "Skript izohlari: conn_state qiymatlari va history harflarining ta'rifi, UDP uchun holat"
   - id: zeek-docs
     note: "Zeek hujjatlari: log tizimi va skriptlar (fayl hash'lash skripti)"
 quiz:

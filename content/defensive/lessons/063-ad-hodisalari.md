@@ -125,7 +125,7 @@ task:
 
 ## Muammo
 
-Dushanba kuni soat 15:00 da domen kontrolleridan olti hodisa: bitta moliya xodimi akkaunti bir necha soniya ichida olti xil servis akkauntiga ticket so'ragan. Hech biri xato bilan tugamagan, hammasi `Status 0x0`. Tahlilchi "muvaffaqiyatli, demak normal" deb o'tib ketishi mumkin. Aslida bu yerda aynan muvaffaqiyat xavfli: domen ticket berdi.
+Seshanba kuni soat 15:00 da domen kontrolleridan olti hodisa: bitta moliya xodimi akkaunti bir necha soniya ichida olti xil servis akkauntiga ticket so'ragan. Hech biri xato bilan tugamagan, hammasi `Status 0x0`. Tahlilchi "muvaffaqiyatli, demak normal" deb o'tib ketishi mumkin. Aslida bu yerda aynan muvaffaqiyat xavfli: domen ticket berdi.
 
 Active Directory (AD) korxonaning identifikatsiya markazi. Kim kirdi, qaysi servisga ticket oldi, kim qaysi guruhga qo'shildi, kim katalogni o'zgartirdi - hammasi domen kontrolleri (DC) jurnalida qolishi mumkin. "Mumkin", chunki bir qismi faqat audit sozlangan bo'lsa yoziladi. Bu darsda himoyachi shu jurnaldan nimani o'qishi va qayerda ko'r qolishi mumkinligi ko'riladi. Kerberos'ning ishlashi Offensive kursining 56-darsida, AD tuzilishi 55-darsida tushuntirilgan.
 
@@ -255,7 +255,7 @@ guruh: fs01-adminlar added, kim: a.karimov, imtiyozli: false
 pre-auth'siz TGT: svc_scan RC4-HMAC
 ```
 
-`DC01$` ning replikatsiyasi qoidaga tushmadi (u ruxsat etilgan ro'yxatda), `s.toirova` esa tushdi: oddiy foydalanuvchi replikatsiya huquqini ishlatishi mumkin emas. Uch hodisa (replikatsiya, o'zini Domain Admins'ga qo'shish, oqshom vaqti) birga incidentni ko'rsatadi.
+`DC01$` ning replikatsiyasi qoidaga tushmadi (u ruxsat etilgan ro'yxatda), `s.toirova` esa tushdi: oddiy foydalanuvchi replikatsiya huquqini ishlatishi mumkin emas. Uch hodisa (replikatsiya, o'zini Domain Admins'ga qo'shish, tungi vaqt: 21:14 UTC, ya'ni Toshkentda 02:14) birga incidentni ko'rsatadi.
 
 `fs01-adminlar` satriga e'tibor bering: model uni imtiyozli demadi, chunki modelning ro'yxatida faqat standart guruhlar bor. Aslida fayl serverining administratorlari ham imtiyozli. Guruhlar ro'yxati sizning muhitingizdan olinadi.
 

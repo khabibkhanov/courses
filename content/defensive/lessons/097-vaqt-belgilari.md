@@ -174,6 +174,51 @@ findmnt -o TARGET,VFS-OPTIONS /
 
 Birinchisi to'rt vaqtni (mavjud bo'lsa yaratilishni ham) ko'rsatadi, ikkinchisi atime siyosatini. Faylni o'qish atime'ni o'zgartirishi mumkin, shuning uchun imkon bo'lsa image'da ishlang (96-dars).
 
+### Amallar va vaqtlar
+
+Qaysi amal qaysi vaqtni o'zgartirishini bilmasdan talqin qilib bo'lmaydi. Linux uchun `inode(7)` mantiqidan:
+
+| Amal | mtime | ctime | atime |
+|---|---|---|---|
+| Fayl mazmunini o'zgartirish | yangilanadi | yangilanadi | o'zgarmaydi |
+| `chmod`, `chown` | o'zgarmaydi | yangilanadi | o'zgarmaydi |
+| Faylni o'qish | o'zgarmaydi | o'zgarmaydi | siyosatga bog'liq |
+
+Nusxalash esa yangi inode yaratadi. Oddiy nusxa vaqtlari yangi, lekin vaqtni saqlaydigan rejimda mtime eskicha qoladi, btime yangi bo'ladi: aynan shu "mtime yaratilishdan oldin" manzarasini beradi. NTFS'da ham shunga o'xshash: nusxada o'zgartirilgan vaqt yaratilgan vaqtdan eski bo'lishi odatiy.
+
+Arxivdan ochish va paket o'rnatish arxiv ichidagi vaqtlarni ko'chiradi. Shuning uchun bitta katalogda yuzlab fayl bir xil eski mtime bilan bo'lsa, bu ko'pincha deploy yoki paket izi. Bitta fayl esa atrofidagilardan keskin farq qilsa, e'tibor shu yerga: bir xil katalogdagi vaqtlar taqsimoti foydali baseline.
+
+### Ziddiyatni yechish tartibi
+
+Ikki manba kelishmasa, "qaysi biri rost" deb emas, "har biri qanday paydo bo'ladi" deb so'rang. Tartib:
+
+1. vaqt mintaqasi va soat og'ishini tekshiring, chunki bu eng arzon izoh;
+2. fayl tizimining aniqligi va atime siyosatini hisobga oling;
+3. nusxalash, arxiv, o'rnatish kabi zararsiz amallarni paket va deploy jurnalidan qidiring;
+4. process loglari yoki EDR'dan faylni kim yaratganini toping;
+5. qolgan ziddiyatni hisobotda hal qilinmagan deb qoldiring.
+
+Beshinchi qadam muvaffaqiyatsizlik emas. Tushuntirilmagan farqni bitta chiroyli hikoyaga siqish, keyin qarama-qarshi dalil chiqqanda butun hisobotga ishonchni yo'qotadi (103-dars).
+
+### Katalog bo'yicha baseline
+
+Bitta faylning vaqti kamdan-kam gapiradi, ammo yuzlab fayl orasida farq ko'rinadi. Triage paytida quyidagi savollar tez javob beradi:
+
+- shu katalogdagi fayllarning ko'pi qaysi davrda yaratilgan va ko'rilayotgan fayl undan qanchalik uzoq;
+- faylning ctime yoki `$MFT` o'zgarish vaqti hodisa oralig'iga tushadimi;
+- shu hash yoki nom boshqa hostlarda qanday vaqt bilan uchraydi;
+- katalogning o'z mtime'i fayl qo'shilgan paytni ko'rsatadimi.
+
+Oxirgi savol foydali: katalog mtime'i unda fayl yaratilganda yoki o'chirilganda yangilanadi, ya'ni fayl vaqti orqaga surilgan bo'lsa ham, katalog boshqa narsa aytishi mumkin. Albatta, uni ham o'zgartirish mumkin, lekin har qo'shimcha manba izchil soxtalashtirishni qiyinlashtiradi va ziddiyatni ko'rinadigan qiladi. Real vaqtda esa FIM (57-dars) vaqtga emas, hash o'zgarishiga tayanadi, shuning uchun timestomping uni chalg'itmaydi.
+
+### Hisobotda vaqt qanday yoziladi
+
+"Fayl 05:16 da yaratilgan" degan gap ortida kamida uchta savol bor: qaysi mintaqa, qaysi atribut, qaysi manbaga ko'ra. To'liq yozuv shunday ko'rinadi: "`$FN` yaratilgan vaqti 2026-03-03T05:16:18Z, `ws-117` image'idagi MFT yozuvidan; host soati og'ishi o'lchanmagan". Keyingi o'quvchi bunday gapni tekshira oladi va boshqa manba bilan solishtira oladi.
+
+Aniqlikni ham sun'iy oshirmang. NTFS qiymati yettita kasr xonaga ega, lekin bu soat shunchalik aniq degani emas: tizim soati soniyalar yoki daqiqalarga og'ishi mumkin. Kasr xonalari tartib va "bitta amal izi" uchun foydali, mutlaq vaqt uchun esa og'ish bahosi muhimroq.
+
+Vaqt yo'q yoki ishonchsiz bo'lsa, uni bo'sh qoldiring va sababini yozing. Taxminiy vaqtni o'lchangan vaqtlar qatoriga qo'shish keyin timeline'da sabab-oqibat tartibini teskari qilib qo'yishi mumkin. Tartibni aniqlash uchun ba'zan vaqtdan tashqari belgi yordam beradi: log yozuvlarining ketma-ket raqami, fayl ichidagi ma'lumot yoki bir amal ikkinchisisiz bo'lishi mumkin emasligi (avval fayl paydo bo'ladi, keyin u ochiladi).
+
 ## Misol: timeline va belgilar
 
 > **Ta'lim maqsadida.** Vaqtlarni o'zgartirish izi bu yerda sintetik fayl yozuvlarida ko'rsatiladi. Kompyuter axborotini ruxsatsiz o'zgartirish Jinoyat kodeksining 278-4-moddasiga tushishi mumkin (kurs talqini); foydalanuvchi papkalari shaxsga doir ma'lumot saqlaydi, ularni vakolat doirasida o'qing (O'RQ-547, 10-modda, kurs talqini). Batafsil: 2-dars.

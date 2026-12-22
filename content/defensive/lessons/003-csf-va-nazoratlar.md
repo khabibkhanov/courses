@@ -293,7 +293,7 @@ check("bo'sh ro'yxat", () => gapPlan([]).length === 0);
 
 **Freymvorkni natija o'rniga qo'ymang.** To'ldirilgan jadval hujumni to'xtatmaydi. Agar profil hech qaysi qarorni o'zgartirmasa (nima sotib olinadi, nima yoziladi, kim navbatchi), u hujjat uchun hujjat.
 
-**Katalogni to'liq ko'chirmang.** 800-53 federal tizimlar uchun ham batafsil, kichik jamoaga u boshlanish nuqtasi emas. IG1 va tanlangan CSF natijalari bilan boshlang.
+**Katalogni to'liq ko'chirmang.** 800-53 AQSh federal tizimlari uchun tuzilgan juda batafsil katalog, kichik jamoa uchun boshlanish nuqtasi emas. IG1 va tanlangan CSF natijalari bilan boshlang.
 
 **Tier va ballni raqobatga aylantirmang.** "Biz 2.8 ball oldik" degan raqam ikki tashkilot orasida solishtirib bo'lmaydi, chunki shkala va doira har xil. Har ball yonida dalil yozing.
 

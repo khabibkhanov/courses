@@ -219,7 +219,7 @@ Umumiy lug'atning egasi bo'lishi kerak. Har jamoa o'z maydonini o'zicha nomlasa 
 
 > **Ta'lim maqsadida.** Password spraying va SSH brute force izlari hamda xodim loginlari bu yerda faqat sintetik log sifatida berilgan. Ruxsatsiz kirish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin; real identity loglarini faqat vakolat doirasida o'qing (kurs talqini). Batafsil: 2-dars.
 
-`soc.siem.ecs` hodisani ECS ko'rinishidagi tekis obyektga o'tkazadi. Laboratoriya xaritasi qisqa: qaysi hodisa qaysi turkumga tushishi kutubxona muallifining tanlovi, real integratsiyalar boshqacha tanlashi mumkin.
+`soc.siem.ecs` hodisani ECS ko'rinishidagi tekis obyektga o'tkazadi. Laboratoriya xaritasi qisqa: qaysi hodisa qaysi turkumga tushishi kutubxona muallifining tanlovi, real integratsiyalar boshqacha tanlashi mumkin. Masalan, laboratoriya DNS hodisasiga (`event.type` ichida `info` bor) ham `event.outcome` qo'yadi, ECS hujjati esa `event.type:info` hodisalarida bu maydon odatda to'ldirilmasligini aytadi.
 
 ```soc run
 const day = soc.day({ date: "2026-03-10", seed: 7, scenarios: ["password-spray", "ssh-bruteforce"] });

@@ -19,6 +19,16 @@ sources:
     note: "authorized_keys formati va kalit opsiyalari (from, command, restrict)"
   - id: man-audit-rules
     note: "Fayl kuzatuvi qoidalari va kalit nomi bilan qidirish"
+  - id: man-cron
+    note: "Crontab fayllari joyi va egasidan boshqalarga yozish uchun ochiq bo'lmasligi sharti (cronie varianti)"
+  - id: man-ld-so
+    note: "/etc/ld.so.preload: har dasturdan oldin yuklanadigan kutubxonalar ro'yxati"
+  - id: man-dpkg
+    note: "--verify faqat MD5 bilan mazmunni solishtirishi va xavfsizlik tekshiruvi emasligi; --search"
+  - id: man-systemctl
+    note: "cat, list-timers, disable va --now"
+  - id: man-bash-history
+    note: "Login va interaktiv qobiqda o'qiladigan profil fayllari tartibi"
 quiz:
   - q: "Baseline bilan taqqoslash `ssh.service` hash'i o'zgarganini ko'rsatdi, fayl `openssh-server` paketiga tegishli. Birinchi qadam?"
     options:
@@ -36,7 +46,7 @@ quiz:
       - "Kalit paketdan kelgan"
     answer: 2
     explain: "Ball faqat mavjud belgilarga qaraydi. \"0 ball\" \"toza\" degani emas; yangi kirish huquqi inventarda egasi va sababi bilan bo'lishi kerak."
-  - q: "Kiruvchi vazifalar ro'yxatida `/etc/cron.d` va foydalanuvchi crontab'lari tekshirildi. Yana qaysi joy vaqt bo'yicha ishga tushirishni beradi?"
+  - q: "Rejalashtirilgan vazifalar ko'rigida `/etc/cron.d` va foydalanuvchi crontab'lari tekshirildi. Yana qaysi joy vaqt bo'yicha ishga tushirishni beradi?"
     options:
       - "Faqat shell profillari"
       - "`/etc/hosts`"
@@ -158,6 +168,8 @@ Persistence joylari cheksiz emas, lekin ko'p. Usul uchta qadam:
 | Shell profillari | Login yoki yangi qobiqda buyruq | T1546.004 |
 | `/etc/ld.so.preload` | Har dasturga oldindan yuklanadigan kutubxona | T1574.006 |
 
+Oxirgi qatorga izoh: ATT&CK v20.1 da T1574.006 Persistence emas, Execution va Stealth taktikalarida turadi. Inventarga u baribir kiradi, chunki yozuv qayta yuklashdan keyin ham saqlanadi.
+
 Bu ro'yxat to'liq emas. Ilova ichidagi rejalashtiruvchi, konteyner qayta ishga tushirish siyosati, cloud user data yoki yangi akkaunt (T1136) ham shu maqsadga xizmat qilishi mumkin.
 
 ## Chuqurroq: har joyni qanday o'qish
@@ -185,7 +197,7 @@ systemctl cat ssh.service
 
 ### SSH kalitlari
 
-`authorized_keys` har qatorda bitta kalit. Har birining egasi va sababi inventarda bo'lishi kerak; izoh maydoni (`foydalanuvchi@host`) faqat matn, uni hech kim tekshirmaydi. Qator boshida opsiyalar bo'lishi mumkin: `from="..."` manbani cheklaydi, `command="..."` faqat bitta buyruqni bajartiradi, `restrict` qo'shimcha imkoniyatlarni o'chiradi. Kalitsiz-opsiyasiz uzun muddatli CI kaliti himoya nuqtayi nazaridan zaif.
+`authorized_keys` har qatorda bitta kalit. Har birining egasi va sababi inventarda bo'lishi kerak; izoh maydoni (`foydalanuvchi@host`) faqat matn, uni hech kim tekshirmaydi. Qator boshida opsiyalar bo'lishi mumkin: `from="..."` manbani cheklaydi, `command="..."` faqat bitta buyruqni bajartiradi, `restrict` qo'shimcha imkoniyatlarni o'chiradi. Cheklov opsiyalarisiz, uzoq muddatli CI kaliti himoya nuqtayi nazaridan zaif.
 
 Diqqat: `sshd_config` dagi `AuthorizedKeysFile` boshqa yo'lni ko'rsatishi, `AuthorizedKeysCommand` esa kalitni dastur orqali olishi mumkin. Faqat standart faylni tekshirsangiz, ikkalasi ko'rinmaydi.
 

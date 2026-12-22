@@ -13,6 +13,10 @@ sources:
     note: "DMARC (2026): alignment, DNS tree walk, policy, t tegi, bilvosita yetkazish muammosi; RFC 7489 o'rnini oladi"
   - id: rfc-8617
     note: "ARC: Experimental maqomdagi autentifikatsiya zanjiri"
+  - id: rfc-8301
+    note: "DKIM algoritmlari yangilanishi: rsa-sha1 imzolash va tekshirishda ishlatilmaydi"
+  - id: rfc-9990
+    note: "DMARC aggregate hisoboti: tarkibi, kunlik davr va disposition qiymatlari (none, pass, quarantine, reject)"
 quiz:
   - q: "Xatda SPF `pass`, lekin MAIL FROM domeni `tarqatma.example.net`, From sarlavhasida esa `avtopark.test`. DKIM yo'q. DMARC natijasi?"
     options:
@@ -125,7 +129,7 @@ task:
 
 Buxgalteriyaga xat keldi: yuboruvchi sifatida kompaniya direktori, manzil `avtopark.test`, matnda shoshilinch to'lov so'rovi. Pochta mijozi hech qanday ogohlantirish ko'rsatmadi. Xodim so'raydi: "Domen bizniki-ku, demak haqiqiymi?"
 
-Javobi yo'q, chunki klassik pochta protokoli `From` sarlavhasini tekshirmaydi: uni xat tuzuvchi o'zi yozadi. Shu bo'shliqni uch mexanizm qisman yopadi. SPF yuboruvchi serverning IP manzilini tekshiradi, DKIM xat ustidagi raqamli imzoni, DMARC esa ikkalasini `From` domeniga bog'laydi va domen egasining siyosatini e'lon qiladi.
+Javob: yo'q, bu isbot emas, chunki klassik pochta protokoli `From` sarlavhasini tekshirmaydi: uni xat tuzuvchi o'zi yozadi. Shu bo'shliqni uch mexanizm qisman yopadi. SPF yuboruvchi serverning IP manzilini tekshiradi, DKIM xat ustidagi raqamli imzoni, DMARC esa ikkalasini `From` domeniga bog'laydi va domen egasining siyosatini e'lon qiladi.
 
 SOC tahlilchisi bu uchovini tez-tez noto'g'ri o'qiydi. "SPF pass" ko'rib, xat ichki deb yopiladi. "DMARC pass" ko'rib, xavfsiz deb hisoblanadi. Forward qilingan qonuniy xat esa "soxta" deb bloklanadi. Ushbu darsda har bir natija aynan nimani tasdiqlashini ajratamiz.
 
@@ -141,7 +145,7 @@ Xatda ikki xil yuboruvchi bor. **Konvert** (SMTP `MAIL FROM`, `HELO`) serverlar 
 
 DMARC qarori oddiy: **moslashgan SPF pass yoki moslashgan DKIM pass** bo'lsa DMARC pass. Ikkalasi ham bo'lmasa, qabul qiluvchi domen egasi so'ragan choraga qaraydi: `none` (chora so'ralmaydi), `quarantine` (shubhali deb ajratish) yoki `reject` (rad etish). Yakuniy qaror baribir qabul qiluvchining o'z siyosatida.
 
-Alignment ikki rejimda bo'ladi. `relaxed` (standart) da tashkilot domeni bir xil bo'lsa yetarli: `bounce.avtopark.test` va `avtopark.test` mos keladi. `strict` (`aspf=s`, `adkim=s`) da domenlar to'liq bir xil bo'lishi kerak. Tashkilot domenini 2026 yildagi RFC 9989 DNS tree walk bilan aniqlaydi: avvalgi RFC 7489 dagi Public Suffix List yondashuvi o'rniga yuqori domenlar bo'ylab `_dmarc` yozuvlari qidiriladi.
+Alignment ikki rejimda bo'ladi. `relaxed` (standart) da tashkilot domeni bir xil bo'lsa yetarli: `bounce.avtopark.test` va `avtopark.test` mos keladi. `strict` (`aspf=s`, `adkim=s`) da domenlar to'liq bir xil bo'lishi kerak. Tashkilot domenini 2026-yildagi RFC 9989 DNS tree walk bilan aniqlaydi: avvalgi RFC 7489 dagi Public Suffix List yondashuvi o'rniga yuqori domenlar bo'ylab `_dmarc` yozuvlari qidiriladi.
 
 ```mermaid
 flowchart TD
@@ -167,7 +171,7 @@ Imzo `DKIM-Signature` sarlavhasida yuradi. `From` sarlavhasi imzolanishi shart. 
 
 Oddiy forward'da xat boshqa serverdan ketadi, shuning uchun SPF odatda yiqiladi. DKIM esa matn o'zgarmasa omon qoladi. Mailing list mavzuga prefiks yoki tanaga izoh qo'shsa, DKIM ham buziladi. RFC 9989 `p=reject` bilan bunday bilvosita yo'llar buzilishi mumkinligini alohida ogohlantiradi. Shu sababli domen egasi faqat SPF'ga tayanib `reject` e'lon qilmasligi, DKIM imzosini sozlashi kerak.
 
-**ARC** (Authenticated Received Chain, RFC 8617) shu muammoga urinish: vositachi server qabul qilgan paytdagi autentifikatsiya natijasini va o'z imzosini qatlam-qatlam qo'shib boradi (`ARC-Authentication-Results`, `ARC-Message-Signature`, `ARC-Seal`). RFC 8617 **Experimental** maqomida. 2026 yil oxirida IETF'da ARC'ni Historic qilib qayta tasniflash taklifi (draft) muhokamada, u tasdiqlanmagan. Amaliy xulosa: ARC zanjiri faqat o'sha vositachiga ishonilsa dalil, avtomatik "pass" emas.
+**ARC** (Authenticated Received Chain, RFC 8617) shu muammoga urinish: vositachi server qabul qilgan paytdagi autentifikatsiya natijasini va o'z imzosini qatlam-qatlam qo'shib boradi (`ARC-Authentication-Results`, `ARC-Message-Signature`, `ARC-Seal`). RFC 8617 **Experimental** maqomida. 2026-yil oxirida IETF'da ARC'ni Historic qilib qayta tasniflash haqida taklif (draft) bor, lekin u tasdiqlanmagan. Amaliy xulosa: ARC zanjiri faqat o'sha vositachiga ishonilsa dalil, avtomatik "pass" emas.
 
 ### Sinov rejimi va subdomenlar
 
@@ -298,7 +302,7 @@ o'xshash domen         pass (spf aligned=false, dkim aligned=true)
 198.51.100.10 avtopark-hujjat.test: 1 ta, disposition=pass, spf=fail, dkim=pass
 ```
 
-`avtopark-hujjat.test` xati DMARC'dan o'tdi, chunki u o'z domenini to'g'ri sozlagan. Autentifikatsiya "kim yubordi" savoliga javob beradi, "bunga ishonsa bo'ladimi" savoliga emas. Hisobot satrida `spf=` va `dkim=` moslashgan natijani bildiradi: ikkinchi satr begona manbadan sizning domeningiz nomida urinish bo'lganini ko'rsatadi.
+`avtopark-hujjat.test` xati DMARC'dan o'tdi, chunki u o'z domenini to'g'ri sozlagan. Autentifikatsiya "kim yubordi" savoliga javob beradi, "bunga ishonsa bo'ladimi" savoliga emas. Hisobot satrida `disposition=pass` RFC 9990 qiymati: DMARC o'tgan, chora qo'llanmagan. `spf=` va `dkim=` moslashgan natijani bildiradi: ikkinchi satr begona manbadan sizning domeningiz nomida urinish bo'lganini ko'rsatadi.
 
 ### Mashq: DMARC qarorini hisoblang
 
@@ -342,7 +346,7 @@ check("t=y bir daraja yumshatadi", () => r("avtopark.test", {}, { p: "reject", t
 
 ## Amalda nima qilish kerak
 
-1. Barcha yuboruvchi domenlar uchun SPF va DKIM sozlang, yuborilmaydigan domenlarga `v=spf1 -all` va `p=reject` qo'ying.
+1. Barcha yuboruvchi domenlar uchun SPF va DKIM sozlang, xat yuborilmaydigan domenlarga `v=spf1 -all` va `p=reject` qo'ying.
 2. DMARC'ni `p=none; rua=...` dan boshlang, bir necha hafta hisobot yig'ing, noma'lum manbalarni inventar bilan solishtiring.
 3. DNS o'zgarishlarini nazorat ostiga oling: SPF termlari sonini va DKIM selectorlarini versiyalang.
 4. Shlyuzda `Authentication-Results` ni saqlang; tashqaridan kelgan, sizning nomingizni da'vo qiladigan shunday sarlavhalar o'chirilishini tekshiring.

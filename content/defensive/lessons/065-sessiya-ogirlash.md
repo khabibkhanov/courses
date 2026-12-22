@@ -25,7 +25,7 @@ quiz:
       - "Parol allaqachon hujumchida va tasdiqlangan sessiya uniki bo'lishi mumkin: sessiyalarni bekor qilish, parolni almashtirish va sessiyada qilingan amallarni tekshirish"
       - "Faqat manba IP'ni bloklash yetarli"
     answer: 2
-    explain: "Push faqat parol to'g'ri kiritilganda keladi, shuning uchun parol buzilgan. Tasdiqlash esa bosimga chidolmaslik natijasi bo'lishi mumkin. IP bloklash berilgan sessiyani o'chirmaydi."
+    explain: "Bu oqimda push parol to'g'ri kiritilgandan keyin keladi, shuning uchun parol buzilgan deb hisoblanadi. Tasdiqlash esa bosimga chidolmaslik natijasi bo'lishi mumkin. IP bloklash berilgan sessiyani o'chirmaydi."
   - q: "Xodim ofisdan kirdi, 20 daqiqadan keyin VPN provayder manzilidan (boshqa mamlakat) kirdi. Impossible travel chiqdi va `excused` = `VPN`. To'g'ri yondashuv?"
     options:
       - "Belgini ko'rib alertni darhol o'chirish"
@@ -142,7 +142,7 @@ Mudofaa ham ikki qavatli: kirishni **phishing'ga chidamli** qilish (FIDO2/WebAut
 
 ### Push seriyasi
 
-IdP logida har MFA natijasi alohida: `push-approved`, `push-denied`, `push-timeout`. Qoida: qisqa oynada bir foydalanuvchiga bir nechta rad yoki javobsiz so'rov. Seriyadan keyingi tasdiq eng yuqori daraja. Muhim tushuncha: push faqat parol to'g'ri bo'lganda yuboriladi, shuning uchun rad seriyasining o'zi ham parol buzilganini bildiradi.
+IdP logida har MFA natijasi alohida: `push-approved`, `push-denied`, `push-timeout`. Qoida: qisqa oynada bir foydalanuvchiga bir nechta rad yoki javobsiz so'rov. Seriyadan keyingi tasdiq eng yuqori daraja. Muhim tushuncha: push ikkinchi bosqich bo'lsa, u parol to'g'ri kiritilgandan keyin yuboriladi, shuning uchun rad seriyasining o'zi ham parol buzilganini bildiradi. Parolsiz kirishda push birinchi bosqich bo'lishi mumkin, u holda bu xulosa chiqmaydi: avval IdP oqimini aniqlang.
 
 ### Impossible travel
 

@@ -5,6 +5,8 @@ title: "Vaqt: NTP, UTC, vaqt mintaqasi va soat og'ishi"
 summary: "Timeline nega noto'g'ri soatdan buziladi: NTP offset va delay formulasi, RFC 3339 ko'rinishi, mintaqasiz loglar va satr sifatida saralash tuzog'i. Laboratoriyada 17 daqiqa orqada qolgan ish stansiyasi hodisalar tartibini ag'daradi, keyin tarmoq yozuvlari orqali og'ish o'lchanadi va tuzatiladi."
 duration: 45
 sources:
+  - id: rfc-9557
+    note: "Z belgisining yangilangan ma'nosi: UTC ma'lum, mahalliy siljish noma'lum"
   - id: rfc-5905
     note: "NTPv4: stratum tushunchasi, to'rt vaqt belgisidan offset va delay hisobi, soat sinxronlanmaganligini bildiruvchi leap indicator"
   - id: rfc-3339
@@ -17,8 +19,8 @@ sources:
     note: "Eski syslog vaqti mahalliy, yil va mintaqasiz"
   - id: cs-logging
     note: "Hodisa vaqti va yozilgan vaqt farq qilishi mumkinligi"
-  - id: man-systemd-journald
-    note: "journald yozuvlari tuzilishi; vaqt maydonlari ma'nosi systemd.journal-fields(7) da"
+  - id: man-journal-fields
+    note: "journald yozuvlari maydonlari, shu jumladan vaqt maydonlarining ma'nosi"
   - id: nginx-log
     note: "$time_local va $time_iso8601 o'zgaruvchilari mahalliy vaqtni yozadi"
   - id: man-ausearch
@@ -167,7 +169,7 @@ Loglarda vaqtni bitta ko'rinishda saqlash kerak: RFC 3339, iloji bo'lsa UTC.
 2026-03-10T04:00:02-00:00         UTC ma'lum, mahalliy ofset noma'lum
 ```
 
-`Z` va `+00:00` UTC'ni afzal nuqta deb belgilaydi, `-00:00` esa UTC vaqti ma'lum, lekin yozuvchining mahalliy ofseti noma'lum degani. Mintaqa umuman yozilmagan `2026-03-10 09:00:02` satri eng yomon holat: uni kim, qaysi mintaqada yozganini taxmin qilasiz.
+`+00:00` UTC'ni afzal nuqta deb belgilaydi, `-00:00` esa UTC vaqti ma'lum, lekin yozuvchining mahalliy ofseti noma'lum degani. `Z` RFC 3339 da `+00:00` bilan bir ma'noda edi, uni yangilagan RFC 9557 esa `Z` ga `-00:00` ma'nosini berdi. Uchalasi ham bir xil lahzani ko'rsatadi, farq faqat mahalliy ofset haqidagi ma'lumotda. Mintaqa umuman yozilmagan `2026-03-10 09:00:02` satri eng yomon holat: uni kim, qaysi mintaqada yozganini taxmin qilasiz.
 
 RFC 3339 satrlarini matn sifatida saralash faqat shartlar bajarilganda to'g'ri natija beradi: hammasi bir xil mintaqa belgisi bilan va kasr soniyalar soni bir xil bo'lsa. Aralash formatda avval vaqtga aylantiring, keyin saralang.
 

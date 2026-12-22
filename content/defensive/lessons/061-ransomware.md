@@ -6,7 +6,7 @@ summary: "Ransomware hodisasining himoyachi ko'radigan izlari: tiklash nusxalari
 duration: 55
 sources:
   - id: cisa-stopransomware
-    note: "#StopRansomware Guide (2023-yil may tahriri): offline shifrlangan zaxira va uni sinash, ta'sirlangan tizimlarni ajratish, quvvatni o'chirish chorasi va dalil yo'qolishi, out-of-band aloqa, image va xotira nusxasi"
+    note: "#StopRansomware Guide (2023-yil sentabr tahriri): offline shifrlangan zaxira va uni sinash, ta'sirlangan tizimlarni ajratish, quvvatni o'chirish chorasi va dalil yo'qolishi, out-of-band aloqa, image va xotira nusxasi"
   - id: attack-t1486
     note: "Data Encrypted for Impact: ommaviy shifrlash bilan mavjudlikni buzish"
   - id: attack-t1490
@@ -129,7 +129,7 @@ flowchart LR
   E --> F["Eslatma va talab"]
 ```
 
-Shifrlash boshlanganda aniqlash yaxshi, lekin kech. Ideal holat undan oldingi bosqichlarda ushlash (login hujumlari, lateral movement, 62-72 darslar). Bu dars oxirgi ikki bosqichni ko'radi: u yerda ham tezlik zararni kamaytiradi.
+Shifrlash boshlanganda aniqlash yaxshi, lekin kech. Ideal holat undan oldingi bosqichlarda ushlash (lateral movement 50-darsda, login hujumlari 62-darsda). Bu dars oxirgi ikki bosqichni ko'radi: u yerda ham tezlik zararni kamaytiradi.
 
 ### Tayyorgarlik
 
@@ -253,7 +253,7 @@ birinchi alarm: 2026-03-10 01:15:23
  300     | 301     | 301   | 0     | 1
 ```
 
-Bu `whsvc.exe` 58-darsdagi `Temp` papkasidagi shubhali fayl nomi. Tiklash buyrug'i birinchi signal: alarm bo'lishidan 23 soniya oldin. Javob vaqti jadvali eng muhim xulosani beradi: 10 soniyada to'xtatilsa 231 fayl qoladi, 60 soniyada bitta. Odam o'qib, tasdiqlab, telefon qilguncha o'tadigan vaqtda avtomatik ajratish yoki processni to'xtatish kerak bo'ladi, lekin faqat ishonchli signalda (92-93 darslardagi avtomatlashtirish shartlari). Modelning cheklovi: bu yerda yozish tezligi o'zgarmas va bitta host; real hodisa bir necha hostda parallel va boshqa tezlikda kechadi.
+Bu `whsvc.exe` 58-darsdagi `Temp` papkasidagi shubhali fayl nomi. Tiklash buyrug'i birinchi signal: alarm bo'lishidan 23 soniya oldin. Javob vaqti jadvali eng muhim xulosani beradi: 10 soniyada to'xtatilsa 231 fayl qoladi, 60 soniyada bitta. Odam o'qib, tasdiqlab, telefon qilguncha o'tadigan vaqtda avtomatik ajratish yoki processni to'xtatish kerak bo'ladi, lekin faqat ishonchli signalda (93-darsdagi avtomatlashtirish shartlari). Modelning cheklovi: bu yerda yozish tezligi o'zgarmas va bitta host; real hodisa bir necha hostda parallel va boshqa tezlikda kechadi.
 
 ### Mashq: ransomware signaliga qaror
 

@@ -722,9 +722,9 @@ rfc-1035:
   kind: spec
   url: https://www.rfc-editor.org/rfc/rfc1035
 cisa-pdns:
-  title: "Selecting a Protective DNS Service (Version 1.3)"
+  title: "Selecting a Protective DNS Service (Version 1.5)"
   author: "NSA, CISA"
-  year: 2025
+  year: 2026
   kind: docs
   url: https://media.defense.gov/2025/Mar/24/2003675043/-1/-1/0/CSI-SELECTING-A-PROTECTIVE-DNS-SERVICE-V1.3.PDF
 ja4:
@@ -1196,11 +1196,11 @@ cisa-phishing-guide:
   kind: docs
   url: https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one
 fbi-ic3:
-  title: "IC3 Annual Reports"
+  title: "Business Email Compromise (BEC)"
   author: "FBI Internet Crime Complaint Center"
   year: 2026
   kind: web
-  url: https://www.ic3.gov/AnnualReport/Reports
+  url: https://www.ic3.gov/CrimeInfo/BEC
 attack-t1114-003:
   title: "MITRE ATT&CK T1114.003: Email Forwarding Rule"
   author: "The MITRE Corporation"
@@ -1749,7 +1749,7 @@ comptia-cysa:
   url: https://www.comptia.org/en-us/certifications/cybersecurity-analyst/
 man-cron:
   title: "cron(8)"
-  author: "Linux man-pages"
+  author: "cronie loyihasi (man7.org nashri)"
   year: 2026
   kind: docs
   url: https://man7.org/linux/man-pages/man8/cron.8.html
@@ -1761,13 +1761,13 @@ man-ld-so:
   url: https://man7.org/linux/man-pages/man8/ld.so.8.html
 man-dpkg:
   title: "dpkg(1)"
-  author: "Linux man-pages"
+  author: "dpkg loyihasi (man7.org nashri)"
   year: 2026
   kind: docs
   url: https://man7.org/linux/man-pages/man1/dpkg.1.html
 man-systemctl:
   title: "systemctl(1)"
-  author: "Linux man-pages"
+  author: "systemd loyihasi (man7.org nashri)"
   year: 2026
   kind: docs
   url: https://man7.org/linux/man-pages/man1/systemctl.1.html
@@ -1820,13 +1820,13 @@ iam-identifiers:
   kind: docs
   url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html
 rfc-8301:
-  title: "RFC 8301: Cryptographic Algorithm and Key Usage Update to DKIM"
+  title: "RFC 8301: Cryptographic Algorithm and Key Usage Update to DomainKeys Identified Mail (DKIM)"
   author: "IETF"
   year: 2018
   kind: spec
   url: https://www.rfc-editor.org/rfc/rfc8301
 rfc-9990:
-  title: "RFC 9990: DMARC Aggregate Reporting"
+  title: "RFC 9990: Domain-Based Message Authentication, Reporting, and Conformance (DMARC) Aggregate Reporting"
   author: "IETF"
   year: 2026
   kind: spec
@@ -1843,3 +1843,45 @@ first-cti-curriculum:
   year: 2026
   kind: web
   url: https://www.first.org/global/sigs/cti/curriculum/cti-introduction
+rfc-9557:
+  title: "RFC 9557: Date and Time on the Internet: Timestamps with Additional Information"
+  author: "IETF"
+  year: 2024
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9557
+man-proc-pid-exe:
+  title: "proc_pid_exe(5)"
+  author: "Linux man-pages project"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/proc_pid_exe.5.html
+man-unlink:
+  title: "unlink(2)"
+  author: "Linux man-pages project"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/unlink.2.html
+man-elf:
+  title: "elf(5)"
+  author: "Linux man-pages project"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/elf.5.html
+aws-exposed-key-blog:
+  title: "What to Do If You Inadvertently Expose an AWS Access Key"
+  author: "Amazon Web Services"
+  year: 2014
+  kind: docs
+  url: https://aws.amazon.com/blogs/security/what-to-do-if-you-inadvertently-expose-an-aws-access-key/
+ms-entra-emergency:
+  title: "Manage emergency access accounts in Microsoft Entra ID"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access
+ms-app-consent-policies:
+  title: "Manage app consent policies"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-app-consent-policies

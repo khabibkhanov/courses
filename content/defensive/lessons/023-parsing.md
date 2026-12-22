@@ -224,7 +224,7 @@ ikki parser bilan: 212 / 212
 
 Bitta parser bilan 212 qatordan 5 tasi o'qilmadi, foiz 0.976. Qaraganda bular `sudo` qatorlari ekan. Eng muhim voqeadan biri (parol tanlangach ishlatilgan `sudo`) aynan shu 2.4 foizning ichida. "97.6 foiz yaxshi natija" degan baho adashtiradi: qaysi qatorlar qolganini ko'rmaguncha foizning og'irligi noma'lum.
 
-Endi turli formatlar aralashgan oqim: ikkitasi to'g'ri, biri qirqilgan JSON, biri boshqa vaqt formatidagi matn va bittasi shubhali kv qatori.
+Endi turli formatlar aralashgan oqim: uchtasi to'g'ri, biri qirqilgan JSON, biri boshqa vaqt formatidagi matn va bittasi shubhali kv qatori.
 
 ```soc run
 const lines = [

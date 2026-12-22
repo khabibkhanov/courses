@@ -147,7 +147,7 @@ Zamonaviy vositalar pcapng formatidan ham foydalanadi; laboratoriyaning modeli f
 
 ### Qatlamlar
 
-Ethernet sarlavhasi 14 bayt; undan keyin IPv4 (uzunligi sarlavhadagi IHL maydonida), so'ng TCP (uzunligi data offset maydonida) yoki UDP (8 bayt). Payload qayerdan boshlanishi shu uzunliklardan hisoblanadi. Networking kursining 6 va 39-darslari sarlavhalarni maydonma-maydon beradi.
+Ethernet sarlavhasi 14 bayt; undan keyin IPv4 (uzunligi sarlavhadagi IHL maydonida), so'ng TCP (uzunligi data offset maydonida) yoki UDP (8 bayt). Payload qayerdan boshlanishi shu uzunliklardan hisoblanadi. Networking kursining 8, 16, 37 va 39-darslari Ethernet, IPv4, UDP va TCP sarlavhalarini maydonma-maydon beradi.
 
 ### TCP sequence raqami
 

@@ -55,10 +55,10 @@ quiz:
   - q: "Boyitish bazasida host topilmadi. To'g'ri yozuv qanday?"
     options:
       - "Muhimlik `low` deb qo'yiladi"
-      - "Maydon bo'sh qoldiriladi yoki \"noma'lum\" belgilanadi va noma'lum aktiv alohida ko'rib chiqiladi"
       - "Hodisa tashlab yuboriladi"
+      - "Maydon bo'sh qoldiriladi yoki \"noma'lum\" belgilanadi va noma'lum aktiv alohida ko'rib chiqiladi"
       - "Eng yaqin IP'dagi host yoziladi"
-    answer: 1
+    answer: 2
     explain: "Noma'lumni past deb yozish inventar bo'shlig'ini yashiradi. Ro'yxatda yo'q qurilmaning o'zi topilma."
 task:
   title: "IP egasini vaqt bo'yicha aniqlash"

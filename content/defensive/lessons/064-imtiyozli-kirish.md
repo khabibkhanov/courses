@@ -13,6 +13,8 @@ sources:
     note: "Protected Users guruhi: NTLM, RC4 va delegatsiya cheklovi, TGT 4 soat, servis va kompyuter akkauntlarini qo'shmaslik"
   - id: cis-controls
     note: "CIS Control 5 Account Management: admin va servis akkauntlari uchun credential boshqaruvi"
+  - id: ms-entra-emergency
+    note: "favqulodda kirish akkauntlari: har ishlatilishda alert va muntazam sinov"
 quiz:
   - q: "Domen administratori akkaunti oddiy xodim ish stansiyasiga RDP bilan kirdi (`LogonType` 10). Nima uchun bu xavfli?"
     options:
@@ -274,7 +276,7 @@ const R2 = { tiers: { adm_karimov: 0, "a.karimov": 1 }, breakGlass: ["bg_admin"]
 const ev = (user: string, host: string, src: string, LogonType: number, EventID = 4624, t = 0) => ({ t, host, user, src, data: { EventID, LogonType } });
 check("0-darajali akkaunt ish stansiyasida interaktiv", () => rate(ev("adm_karimov", "ws-101", "10.20.10.103", 10), R2) === "kritik");
 check("tarmoq kirishi ish stansiyasidan tekshiriladi", () => rate(ev("adm_karimov", "dc01", "10.20.10.103", 3), R2) === "tekshir");
-check("boshqaruv manbasidan DC'ga kirish normal", () => rate(ev("a.karimov", "app01", "10.20.20.40", 10), R2) === "ok");
+check("server darajasidagi manbadan serverga kirish normal", () => rate(ev("a.karimov", "app01", "10.20.20.40", 10), R2) === "ok");
 check("break-glass tasdiqlangan oynada", () => rate(ev("bg_admin", "dc01", "10.20.1.30", 10, 4624, 150), R2) === "qayd");
 check("break-glass muvaffaqiyatsiz va tasdiqsiz", () => rate(ev("bg_admin", "dc01", "10.20.10.110", 3, 4625, 500), R2) === "kritik");
 check("imtiyozsiz akkaunt jim", () => rate(ev("b.aliyev", "ws-102", "10.20.10.102", 2), R2) === "ok");

@@ -128,7 +128,7 @@ task:
 
 Incident tergovi uchinchi haftada. Yurist so'raydi: "Bu log o'zgartirilmaganini qanday isbotlaysiz?" Javob "serverda turibdi, hech kim tegmagandir" bo'lsa, dalil kuchsiz. Hujumchi admin huquqini olgan bo'lsa, o'sha serverdagi logni o'zgartira oladi yoki o'chira oladi.
 
-Ikkinchi muammo teskari tomondan: tashkilot "nima bo'lsa ham o'chirmaymiz" deb hamma logni cheksiz saqlaydi. Unda login, IP, ba'zan pasport raqami bor. Bu allaqachon himoya emas, xavf va qonun buzilishi.
+Ikkinchi muammo teskari tomondan: tashkilot "nima bo'lsa ham o'chirmaymiz" deb hamma logni cheksiz saqlaydi. Unda login, IP, ba'zan pasport raqami bor. Bu endi himoya emas, xavf: 2-darsdagi maqsad va muddat talabiga ham zid bo'lishi mumkin.
 
 ## Asosiy g'oya
 

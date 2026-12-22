@@ -13,6 +13,10 @@ sources:
     note: "Log uchun chiqishni zararsizlantirmaslik zaifligi va log forging"
   - id: rfc-9110
     note: "User-Agent, Referer va Via sarlavhalarining ma'nosi: ularni mijoz yoki vositachi yozadi"
+  - id: nginx-realip
+    note: "set_real_ip_from, real_ip_recursive, $realip_remote_addr va modul default yig'ilmasligi"
+  - id: rfc-7239
+    note: "Forwarded sarlavhasi va 8.1-bo'lim: uni yo'ldagi har kim, jumladan mijoz o'zgartirishi mumkin"
 quiz:
   - q: "Access logda `10.20.20.5` dan minglab `POST /api/v1/login` 401 bor. Bu manzil ichki reverse proxy. Nima xato?"
     options:
@@ -48,19 +52,19 @@ quiz:
     explain: "Strukturali format yozuv chegarasini saqlaydi, lekin mazmunni filtrlamaydi. Sirni logga yozmaslik va maskalash alohida ish. JSON serializatsiya `\\n` ni ekranlaydi, ammo ayrim belgilar (masalan U+2028) escape qilinmaydi."
   - q: "Web logda noma'lum manba `/uploads/avatar-81.php` ga to'rt marta `POST` yubordi, hammasi 200. Access log nimani isbotlaydi?"
     options:
-      - "Serverda buyruqlar bajarilganini"
       - "Shu yo'lga so'rov yuborilgani va server 200 qaytarganini. So'rov tanasi va serverda nima bo'lgani alohida manbadan (ilova log, audit, fayl tizimi) tekshiriladi"
+      - "Serverda buyruqlar bajarilganini"
       - "Fayl zararli ekanini"
       - "Ma'lumot chiqib ketganini"
-    answer: 1
+    answer: 0
     explain: "Access log so'rov satri, holat kodi, hajm va sarlavhalarni beradi, so'rov tanasini odatda yozmaydi. Buyruq bajarilgani auditd kabi host manbasidan ko'rinadi, ikkalasi vaqt bo'yicha bog'lanadi."
   - q: "nginx `access_log` buferlash bilan yozilmoqda va SIEM'da hodisa kechikyapti. Buni qanday tushuntirasiz?"
     options:
       - "Buferlash yozuvlarni o'chiradi"
       - "Kechikish mumkin emas"
-      - "Buferdagi yozuv satr sig'may qolganda, `flush` muddati o'tganda yoki worker qayta ochganda yoziladi: kam trafikli hostda `flush` belgilanmasa yozuv kechikadi"
       - "SIEM bufferlashni o'zi o'chiradi"
-    answer: 2
+      - "Buferdagi yozuv satr sig'may qolganda, `flush` muddati o'tganda yoki worker qayta ochganda yoziladi: kam trafikli hostda `flush` belgilanmasa yozuv kechikadi"
+    answer: 3
     explain: "nginx hujjati buferlangan yozuvning uch holatda diskka tushishini aytadi. Aniqlash vaqtiga ta'siri bo'lgani uchun `flush` qiymati ongli tanlanadi (19 va 30-darslar)."
 task:
   title: "Bitta xavfsiz log yozuvi"
@@ -196,7 +200,7 @@ Bitta so'rov kamdan-kam narsani isbotlaydi, shuning uchun qoida odatda naqshga q
 
 Har bir naqshning oddiy sababi ham bor: buzilgan havola ko'p 404 beradi, eski mobil ilova versiyasi ko'p 401 yozadi, tungi hisobot katta javob qaytaradi. Shuning uchun qoida yozishdan oldin bir necha kunlik oddiy trafik ko'riladi va kontekst (qaysi akkaunt, qaysi ilova versiyasi) qo'shiladi. Aynan shu kontekst ilova logidan keladi: access logda `401` turgan joyda ilova log "token muddati o'tgan" yoki "parol xato" deb farqlaydi.
 
-Ilova loggida kamida shu hodisalar bo'lishi foydali: kirish va chiqish (muvaffaqiyatli va muvaffaqiyatsiz), parol va MFA o'zgarishi, avtorizatsiya rad etilishi, rol yoki rekvizit o'zgarishi, ommaviy eksport, kirish ma'lumotining validatsiyadan o'tmasligi. Har biriga barqaror `event` nomi bering: matn o'zgarsa ham qoida ishlayveradi.
+Ilova logida kamida shu hodisalar bo'lishi foydali: kirish va chiqish (muvaffaqiyatli va muvaffaqiyatsiz), parol va MFA o'zgarishi, avtorizatsiya rad etilishi, rol yoki rekvizit o'zgarishi, ommaviy eksport, kirish ma'lumotining validatsiyadan o'tmasligi. Har biriga barqaror `event` nomi bering: matn o'zgarsa ham qoida ishlayveradi.
 
 ## Misol: access log nimani ko'rsatadi
 
@@ -330,7 +334,7 @@ check("token URL'da maskalanadi", () => { const s = run({ url: "/reset?token=Zx8
 
 **Hamma so'rov tanasini yozmang.** "Tergovda kerak bo'ladi" degan niyat parol, hujjat va shaxsiy ma'lumotni log omboriga ko'chiradi, ombor esa ko'p odamga ochiq. Kerakli maydonni tanlab yozing.
 
-**Access logga yolg'iz suyanmang.** U hujumni ko'rsatmasligi mumkin: tanadagi muammo, 200 qaytaradigan suiiste'mol (boshqa odamning obyektini o'qish), sekin urinishlar. Biznes mantiqi ilova loggida aniqlanadi.
+**Access logga yolg'iz suyanmang.** U hujumni ko'rsatmasligi mumkin: tanadagi muammo, 200 qaytaradigan suiiste'mol (boshqa odamning obyektini o'qish), sekin urinishlar. Biznes mantiqi ilova logida aniqlanadi.
 
 **Maskalash ro'yxatini himoya deb hisoblamang.** U faqat tanigan naqshni yopadi. Asosiy qaror sirni logga bermaslik.
 

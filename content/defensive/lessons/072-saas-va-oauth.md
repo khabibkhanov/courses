@@ -13,6 +13,8 @@ sources:
     note: "Consent hodisasini tekshirish, ilovani o'chirib qo'yish, consent siyosati"
   - id: cisa-scuba
     note: "M365 va Google Workspace uchun xavfsiz sozlama bazaviy to'plamlari"
+  - id: ms-app-consent-policies
+    note: "foydalanuvchi roziligi siyosati va Microsoft boshqaradigan standart siyosat"
 quiz:
   - q: "OAuth'da `scope` nimani belgilaydi?"
     options:
@@ -57,10 +59,10 @@ quiz:
   - q: "`offline_access` scope'i nima beradi?"
     options:
       - "Internet yo'q paytda ilova ishlaydi"
-      - "Ilova refresh token olib, foydalanuvchi qatnashmasdan yangi access token so'ray oladi"
-      - "Admin huquqi"
       - "Faqat profil ma'lumoti"
-    answer: 1
+      - "Admin huquqi"
+      - "Ilova refresh token olib, foydalanuvchi qatnashmasdan yangi access token so'ray oladi"
+    answer: 3
     explain: "Refresh token uzoq yashaydi va yangi access token olish uchun ishlatiladi."
 task:
   title: "Ilova bo'yicha qaror"
@@ -132,7 +134,7 @@ Microsoft identity platformasida access token odatda bir soatcha yashaydi, refre
 | delegated | kirgan foydalanuvchi | foydalanuvchi yoki admin |
 | application | foydalanuvchisiz, ilovaning o'zi | admin |
 
-Microsoft Graph ma'lumotnomasida `Mail.Read`, `Mail.Send` va `Files.ReadWrite.All` kabi delegated ruxsatlar admin roziligini talab qilmaydi deb belgilangan, `Directory.ReadWrite.All` esa talab qiladi. Ya'ni standart sozlamada oddiy foydalanuvchi o'z pochtasiga kirishni begona ilovaga bera olishi mumkin. Haqiqiy holat tenant'ning consent siyosatiga bog'liq.
+Microsoft Graph ma'lumotnomasida `Mail.Read`, `Mail.Send` va `Files.ReadWrite.All` kabi delegated ruxsatlar admin roziligini talab qilmaydi deb belgilangan, `Directory.ReadWrite.All` esa talab qiladi. Lekin bu yakuniy javob emas: tenant'ning consent siyosati foydalanuvchi roziligini toraytiradi. Microsoft boshqaradigan standart siyosat (yangi tenant'larda default) pochta o'qish va keng fayl ruxsatlariga, masalan `Mail.Read` va `Files.ReadWrite.All` ga, foydalanuvchining o'zi rozilik berishiga yo'l qo'ymaydi. Eski yoki yumshoqroq sozlangan tenant'da esa oddiy foydalanuvchi o'z pochtasiga kirishni begona ilovaga bera olishi mumkin. Shuning uchun amaldagi siyosatni tekshiring.
 
 ## Chuqurroq: inventar, baholash va bekor qilish
 
@@ -290,7 +292,7 @@ check("tasdiqlanmagan tor ilova qoldiriladi", () => appDecision({ name: "a", ver
 check("tasdiqlangan, yangi manbali keng ilova ko'riladi", () => appDecision({ name: "b", verified: true, scopes: ["Mail.Send"], lastUsedDays: 1, newSourceIp: true }) === "korib-chiqish");
 ```
 
-Mashq qoidasi sodda. Haqiqiy triajda tasdiqlangan nashriyot hisobi ham buzilishi mumkinligi va ilova egasining tushuntirishi hisobga olinadi.
+Mashq qoidasi sodda. Haqiqiy triage'da tasdiqlangan nashriyot hisobi ham buzilishi mumkinligi va ilova egasining tushuntirishi hisobga olinadi.
 
 ## Qachon qo'llamaslik kerak
 

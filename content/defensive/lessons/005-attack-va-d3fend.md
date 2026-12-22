@@ -35,7 +35,7 @@ quiz:
       - "Darhol EDR qoidasi yozish: D3FEND tavsiya qilgan"
       - "D3FEND xato, undan umuman foydalanmaslik kerak"
       - "T1621 ni qamrov ro'yxatidan o'chirish"
-      - "Bog'lanish umumiy artefaktlardan avtomatik chiqarilgan: nomzod sifatida ko'rib, o'z stsenariyingizda ishlamasligini sabab bilan yozish"
+      - "Bog'lanish umumiy artefaktlardan avtomatik chiqarilgan: nomzod sifatida ko'rib, o'z ssenariyingizda ishlamasligini sabab bilan yozish"
     answer: 3
     explain: "D3FEND sahifalari bunday bog'lanishlarni inferred va experimental deb belgilaydi, FAQ esa chorani buyurmasligi va samaradorlikni baholamasligini aytadi. IdP'dagi push rad etishlariga process tahlili yordam bermaydi."
   - q: "Qoidada `attack.t1505.003` tegi bor, lekin laboratoriya T1505.003 deb belgilagan web hodisalarida u alert bermadi, chunki u auditd'dagi shell ishga tushishiga qaraydi. Qamrov jadvalida nima yozasiz?"

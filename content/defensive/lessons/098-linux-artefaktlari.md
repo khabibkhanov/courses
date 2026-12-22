@@ -15,6 +15,10 @@ sources:
     note: "--since, --utc, --list-boots, --verify (FSS bilan haqiqiylik tekshiruvi)"
   - id: man-proc
     note: "/proc/pid orqali ishlab turgan process va ochiq fayllar"
+  - id: man-proc-pid-exe
+    note: "/proc/pid/exe havolasi va o'chirilgan faylda (deleted) qo'shimchasi"
+  - id: man-unlink
+    note: "ochiq fayl oxirgi deskriptor yopilguncha saqlanishi"
 quiz:
   - q: "`~/.bash_history` da shubhali buyruq yo'q. Bundan nima kelib chiqadi?"
     options:
@@ -173,6 +177,46 @@ ls -l /proc/*/exe 2>/dev/null | grep '(deleted)'
 
 Linux'da faylni o'chirish uning nomini olib tashlaydi. Agar biror process uni hali ochiq tutgan bo'lsa, tarkib oxirgi deskriptor yopilguncha saqlanadi. Ishlab turgan processning bajariladigan fayli o'chirilsa, `/proc/<pid>/exe` havolasi `(deleted)` qo'shimchasini ko'rsatadi. Himoyachi uchun xulosa: processni darhol o'ldirmang, avval `/proc/<pid>` orqali ma'lumot va fayl nusxasini oling (95-darsdagi tartib). Zararsiz sabab ham ko'p: paket yangilangan, xizmat esa hali eski versiyada ishlayapti.
 
+### Uch manbani birga o'qish
+
+Alohida artefakt kam gapiradi, ammo ustma-ust qo'yilganda savollar aniqlashadi. Oddiy tekshirish tartibi:
+
+| Savol | Birinchi manba | Tasdiq |
+|---|---|---|
+| Kim, qachon, qayerdan kirdi | `wtmp`, sshd logi | `lastlog`, markaziy log |
+| Qaysi usul bilan kirdi | sshd xabari (parol yoki kalit) | `authorized_keys` o'zgarishi |
+| Kirgach nima ishga tushdi | auditd `execve` | shell tarixi, `sudo` logi |
+| Nima o'rnatildi | `dpkg.log` | fayl vaqtlari, journal |
+| Nima qoldirildi | persistence inventari (54-dars) | baseline farqi |
+
+Tasdiq ustunidagi manba birinchisidan mustaqil bo'lishi shart. `wtmp` va `lastlog` bitta login jarayoni yozadi, shuning uchun ularning mosligi kuchsiz tasdiq; markaziy logdagi sshd satri esa boshqa joyda saqlanadi.
+
+Login yozuvi bo'lib, buyruq izi umuman yo'q bo'lsa, ikki narsani o'ylang. Birinchisi: kirish interaktiv shell emas, masalan fayl uzatish yoki tunnel bo'lishi mumkin, unda tarix yozilmaydi. Ikkinchisi: buyruqlar yozilgan, lekin manba yoqilmagan. Ikkalasida ham javob "hech narsa qilinmagan" emas, "bu manbalar buni ko'rmaydi".
+
+### Manbani himoyalash
+
+Bu artefaktlarning hammasi tekshirilayotgan hostda turadi, ya'ni root huquqini olgan odam ularni o'zgartira oladi. Himoya choralari oldindan qilinadi: muhim loglar real vaqtda boshqa serverga yuboriladi (19-dars), saqlash joyi o'zgarmas rejimda bo'ladi (20-dars), log yuborish to'xtashi alohida alert beradi (30-dars). Tergov paytida esa mahalliy nusxa va markaziy nusxa solishtiriladi: faqat markazda bor satrlar mahalliy faylda yo'qligi o'zi topilma.
+
+Buning uchun qoidalar ham kerak: `wtmp` yo'q bo'lib qolsa yoki hajmi birdan kichraysa, journal fayllari kamaysa, auditd to'xtasa. Bular hodisa isboti emas, ammo ko'rish qobiliyati yo'qolayotganini bildiradi va shu sababli yuqori ustuvorlik oladi.
+
+### Journal va log saqlash muddati
+
+Artefaktdan javob kutishdan oldin u qancha orqaga borishini tekshiring. Journal faqat xotirada saqlanayotgan bo'lsa, qayta yuklash uni yo'qotadi; diskda saqlanayotgan bo'lsa ham hajm va muddat chegarasi eski yozuvlarni o'chiradi. `journalctl --list-boots` qaysi yuklanishlar mavjudligini va ularning birinchi va oxirgi yozuv vaqtini ko'rsatadi: hodisa sanasi ro'yxatda bo'lmasa, bu manbadan javob yo'q.
+
+```bash
+journalctl --disk-usage
+journalctl --list-boots
+ls -l /var/log/wtmp* /var/log/dpkg.log*
+```
+
+Log aylantirish (rotation) tufayli eski yozuvlar `.1` yoki siqilgan fayllarda bo'ladi. Ularni ham yig'ing, aks holda timeline boshlanishi sun'iy ravishda hodisaga to'g'ri kelib qoladi va "bundan oldin hech narsa bo'lmagan" degan noto'g'ri taassurot beradi. Hisobotga har manbaning birinchi yozuv vaqtini yozib qo'ying: bu o'quvchiga ko'rinish qayerdan boshlanishini ko'rsatadi. Saqlash muddati hodisa aniqlanadigan odatiy vaqtdan qisqa bo'lsa, buni tizim egasiga chora sifatida bildiring.
+
+### Zararsiz tushuntirishlarni tekshirish
+
+Har topilmaga avval oddiy izoh qidiring, keyin uni dalil bilan rad eting yoki tasdiqlang. Tashqi manzildan kirish ofisdan tashqarida ishlayotgan administrator bo'lishi mumkin: undan so'raladi, lekin javob mustaqil manba bilan tekshiriladi (VPN yozuvi, MFA hodisasi, navbatchilik jadvali), chunki akkaunt egasining "bu men emasman" yoki "menman" degani ham bir manba. Tungi `dpkg` amallari avtomatik yangilanish bo'lishi mumkin: `startup` qatorlari va jadval shuni ko'rsatadi. `(deleted)` bilan turgan xizmat yangilanishdan keyin qayta ishga tushirilmagan bo'lishi mumkin.
+
+Izoh topilsa ham yozib qo'ying: nima ko'rilgan, qaysi izoh tekshirilgan va nimaga asoslanib qabul qilingan. Shunda o'sha signal keyingi safar kelganda boshqa tahlilchi noldan boshlamaydi, qoida egasi esa istisno kerakmi degan qarorni dalil bilan qiladi (36-dars). Izoh topilmasa, topilma ochiq qoladi va severity qarori shu noaniqlik bilan qabul qilinadi.
+
 ## Misol: uch artefakt
 
 > **Ta'lim maqsadida.** Begona manzildan kirish va undan keyingi buyruqlar bu yerda sintetik yozuvlar. Ruxsatsiz kirish Jinoyat kodeksining 278-2-moddasiga tushishi mumkin (kurs talqini); login va shell tarixi shaxsga doir ma'lumot, ularni vakolat va zarur hajm doirasida o'qing (O'RQ-547, 10 va 19-moddalar, kurs talqini). Batafsil: 2-dars.
@@ -205,8 +249,8 @@ const F = soc.forensics;
 const h = F.bashHistory("whoami\n#1772511060\nid\n#1772511600\nls -la /etc/cron.d\n#1772511000\nuname -a\n");
 for (const e of h.entries) console.log(e.time ? e.time.slice(11, 19) : "vaqtsiz ", e.cmd);
 for (const w of h.warnings) console.log("ogohlantirish:", w);
-const log = "2026-03-03 09:12:40 startup archives unpack\n2026-03-03 09:12:41 install socat:amd64 <none> 1.8.0\n2026-03-03 09:12:43 status installed socat:amd64 1.8.0";
-for (const r of F.dpkgLog(log, 5)) if (r.action !== "startup") console.log(r.time, r.action, r.pkg, r.state ?? r.version);
+const log = "2026-03-03 09:12:40 startup archives unpack\n2026-03-03 09:12:41 install jq:amd64 <none> 1.7\n2026-03-03 09:12:43 status installed jq:amd64 1.7";
+for (const r of F.dpkgLog(log, 5)) if (r.action !== "startup") console.log(r.time, r.action, r.pkg, r.state ?? r.available);
 ```
 
 ```text
@@ -216,8 +260,8 @@ vaqtsiz  whoami
 04:10:00 uname -a
 ogohlantirish: vaqt orqaga ketgan: 2026-03-03T04:10:00Z < 2026-03-03T04:20:00Z
 ogohlantirish: 1 ta yozuvda vaqt yo'q
-2026-03-03T04:12:41Z install socat:amd64 <none>
-2026-03-03T04:12:43Z status socat:amd64 installed
+2026-03-03T04:12:41Z install jq:amd64 1.7
+2026-03-03T04:12:43Z status jq:amd64 installed
 ```
 
 Ikki ogohlantirish: vaqtsiz yozuv va vaqt orqaga ketishi. Ikkalasi ham "tahrirlangan" degani emas (bir nechta shell faylni qo'shib yozishi mumkin), lekin tartibga ishonmaslik sababi. `dpkgLog` ning ikkinchi argumenti server mintaqasi (UTC+5): 09:12 mahalliy vaqt UTC'da 04:12 bo'lib chiqadi. Shu vaqt wtmp'dagi tashqi sessiya ichiga tushadi, lekin kim o'rnatganini paket jurnali aytmaydi.

@@ -170,7 +170,7 @@ Maqsad o'zgarsa (xavfsizlik uchun yig'ilgan login jurnalidan xodim intizomini ba
 
 25-modda maxsus ma'lumotlarni sanaydi: irqiy va ijtimoiy kelib chiqish, siyosiy va diniy e'tiqod, partiya va kasaba uyushmasi a'zoligi, salomatlik, shaxsiy hayot, sudlanganlik. Ularga ishlov berish istisnolardan tashqari taqiqlanadi. Proxy yoki DNS logida tibbiy sayt yoki diniy tashkilot domeni shunday ma'lumotga aylanishi mumkin (kurs talqini). Amaliy javob: toifalash kerak bo'lsa domen kategoriyasi bilan ishlang, odam bo'yicha "qiziqishlar ro'yxati" tuzmang.
 
-26-modda biometrik va genetik ma'lumotga faqat istisnolardan tashqari rozilik bilan ishlov berishni belgilaydi. 27-1-modda esa biometrik va genetik ma'lumotlarni hamda O'zbekistondagi telekommunikatsiya operatorlaridagi foydalanuvchi ma'lumotlarini O'zbekistonda saqlashni shart qiladi; boshqa ma'lumotni chet elda saqlash uchun uch shartdan biri kerak (96-dars). Bulutdagi SIEM'ni tanlashda shu savol birinchi kuni beriladi: loglar qayerda jismonan turadi va ular qaysi toifada.
+26-modda biometrik va genetik ma'lumotga, shaxsni aniqlash uchun ishlatilsa, istisnolardan tashqari faqat subyekt roziligi bilan ishlov berishni belgilaydi. 27-1-modda esa biometrik va genetik ma'lumotlarni hamda O'zbekistondagi telekommunikatsiya operatorlaridagi foydalanuvchi ma'lumotlarini O'zbekistonda saqlashni shart qiladi; boshqa ma'lumotni chet elda saqlash uchun uch shartdan biri kerak (AppSec kursining 96-darsi). Bulutdagi SIEM'ni tanlashda shu savol birinchi kuni beriladi: loglar qayerda jismonan turadi va ular qaysi toifada.
 
 ## Chuqurroq: kirish, muddat va xabar berish
 
@@ -183,7 +183,7 @@ Maqsad o'zgarsa (xavfsizlik uchun yig'ilgan login jurnalidan xodim intizomini ba
 - o'z yozuvini yoki yaqin kishining yozuvini tekshirmaslik: ish boshqa tahlilchiga o'tadi;
 - HR yoki rahbar so'rovi alohida yozma asos bilan keladi, chatdagi "qarab ber" asos emas.
 
-Kirish huquqi bor xodim qoidani buzib axborot yo'q qilinishi yoki o'zgarishiga sabab bo'lsa, Ma'muriy kodeksning 155-1-moddasi ko'riladi. O'qishning o'zi uchun esa 46-2 va shaxsiy hayotga oid normalar turadi.
+Kirish huquqi bor xodim qoidani buzib axborot yo'q qilinishi yoki o'zgarishiga sabab bo'lsa, Ma'muriy kodeksning 155-1-moddasi ko'riladi. O'qishning o'zi uchun esa 46-2 va shaxsiy hayotga oid normalar turadi (kurs talqini).
 
 ### Qancha saqlanadi
 
@@ -221,7 +221,7 @@ Hujum izi ko'rsatiladigan darslardagi "Ta'lim maqsadida" bloklari quyidagi raqam
 | Ma'muriy kodeks 46-2 | Shaxsga doir ma'lumotlar to'g'risidagi qonunchilikni buzish | Ma'lumotni qonunga xilof yig'ish, saqlash, uzatish | Fuqarolarga 7, mansabdorlarga 50 BHM |
 | Jinoyat kodeksi 141-2 | Shaxsga doir ma'lumotlar to'g'risidagi qonunchilikni buzish | 46-2 dagi huquqbuzarlik ma'muriy jazodan keyin | 100-150 BHM jarima, yoki 3 yilgacha huquqdan mahrum qilish, yoki 2 yilgacha axloq tuzatish ishlari |
 
-XX1 bobda yaxshi niyatli tadqiqotchi uchun istisno yo'q (9-dars). "Men SOC xodimiman" degani ham har qanday amalni oqlamaydi: vakolat ish beruvchi yoki tizim egasi bergan vazifa doirasida.
+XX1 bobda yaxshi niyatli tadqiqotchi uchun istisno yo'q (AppSec kursining 9-darsi). "Men SOC xodimiman" degani ham har qanday amalni oqlamaydi: vakolat ish beruvchi yoki tizim egasi bergan vazifa doirasida.
 
 ## Misol: loglardagi odam
 

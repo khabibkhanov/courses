@@ -203,6 +203,30 @@ ISO/IEC 27037 aynan shu bosqichlarni (aniqlash, yig'ish, olish, saqlash) qamrayd
 
 Oddiy jadvaldagi custody yozuvini kimdir keyin tahrirlashi mumkin. Har yozuvga oldingi yozuv hash'ini qo'shish (20-darsdagi hash zanjiri) tahrirni sezdiradi. Ammo zanjir oxiridan kesilgan yoki boshidan qayta hisoblangan bo'lsa, faqat tashqarida saqlangan oxirgi hash yoki imzo yordam beradi.
 
+### Misol holat: app01 da birinchi soat
+
+Alert: `app01` da yangi `systemd` unit yozilgan va akkaunt shu daqiqalarda ishlagan. Tergovchi qarorlarni ketma-ket qabul qiladi:
+
+| Qadam | Nima qilinadi | Nega shu o'rinda | Nima yoziladi |
+|---|---|---|---|
+| 1 | Vaqt va soat og'ishi o'lchanadi | Keyin hamma manbani birlashtirish uchun kerak | UTC vaqt, og'ish, o'lchash usuli |
+| 2 | Ulanishlar, processlar, imkon bo'lsa xotira | Birinchi yo'qoladigan manba | Buyruq, vosita versiyasi, hash |
+| 3 | Containment qarori | Zarar davom etyaptimi yoki yo'qmi | Kim qaror qildi, nima yo'qoladi |
+| 4 | Disk yoki snapshot | Barqarorroq, lekin o'zgarishi mumkin | Usul, manifest, saqlash joyi |
+| 5 | Markaziy loglar eksporti | Saqlash muddati tugashidan oldin | So'rov, vaqt oralig'i, hash |
+
+Har qadamning natijasi custody jurnaliga tushadi. Uchinchi qadam ikkinchidan keyin turishi ideal holat: agar `app01` shu paytda boshqa serverga ulanayotgan bo'lsa, ajratish birinchi bo'ladi va bu ham yoziladi.
+
+Diqqat qiling: vosita ishga tushirish tizimga o'z izini qo'shadi. Process ro'yxatini olish ham xotirada yangi process, diskda yangi yozuv demak. Buning oldini to'liq olib bo'lmaydi, lekin qaysi buyruq qachon bajarilgani yozilsa, keyin tergovchi o'z izingizni hujumchi izidan ajrata oladi. Shuning uchun terminal sessiyasini yozib oling va buyruqlarni vaqti bilan saqlang.
+
+### Kim dalilga tega oladi
+
+Custody faqat jurnal emas, ruxsat tizimi ham. Kichik jamoada quyidagi qoida yetarli boshlanish: dalil omboriga yozish huquqi yig'uvchiga, o'qish huquqi tergovga tayinlangan ikki-uch kishiga; asl nusxa o'zgarmas rejimda; har kirish alohida jurnalga tushadi. Ombor administratori dalilni ko'ra olmasligi kerak bo'lsa, shifrlash kaliti undan ajratiladi. Bu talab yuridik emas, amaliy: dalilni kim o'zgartirishi mumkinligi savoli keyin albatta beriladi.
+
+Hodisa yopilgandan keyin dalil abadiy saqlanmaydi. Saqlash muddati, yo'q qilish tartibi va huquqiy ushlab qolish (legal hold, 20-dars) oldindan yozilgan bo'lsin, yo'qsa ombor shaxsiy ma'lumot yig'indisiga aylanadi.
+
+Custody yozuvidagi vaqt ham UTC'da bo'lsin va har yozuvda ismdan tashqari rol ko'rsatilsin: olti oydan keyin "Sardor" kim bo'lgani va nega dalilga kirgani tushunarli qolishi kerak.
+
 ## Misol: jurnal va zanjir
 
 > **Ta'lim maqsadida.** Server persistence izi va undan yig'iladigan dalil bu yerda faqat sintetik yozuvlar. Ruxsatsiz o'zgartirish Jinoyat kodeksining 278-4-moddasiga tushishi mumkin (kurs talqini); dalil shaxsga doir ma'lumot saqlashi mumkin, uni vakolat va maqsad doirasida yig'ing (O'RQ-547, 10 va 19-moddalar, kurs talqini). Batafsil: 2-dars.

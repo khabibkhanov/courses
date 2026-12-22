@@ -45,7 +45,7 @@ quiz:
       - "Faqat alertni ikki marta beradi"
       - "Vaqtni o'zi tuzatadi"
     answer: 0
-    explain: "Tartibli korrelyatsiya soatlarga ishonadi. NTP yo'q bo'lsa, qoidada kichik orqaga ruxsat (masalan `dt >= -60`) yoki tartibsiz temporal tur ishlatiladi, sababi yozib qo'yiladi."
+    explain: "Tartibli korrelyatsiya soatlarga ishonadi. NTP yo'q bo'lsa, qoidada kichik orqaga ruxsat (bu yerda kamida farq qadar: `dt >= -120`) yoki tartibsiz temporal tur ishlatiladi, sababi yozib qo'yiladi."
   - q: "Dinamik manzilli Wi-Fi'da flow `10.20.30.50` dan, process yozuvi esa host nomi bilan keladi. Ularni qanday bog'lash kerak?"
     options:
       - "Hozirgi DNS nomi bo'yicha"

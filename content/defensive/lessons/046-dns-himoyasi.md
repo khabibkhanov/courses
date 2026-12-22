@@ -11,6 +11,8 @@ sources:
     note: "Domain Generation Algorithms: tasodifiy ko'rinishli va so'zli DGA, M1031 mitigation"
   - id: isc-rpz
     note: "RPZ: DNS firewall g'oyasi"
+  - id: bind-arm
+    note: "response-policy: trigger turlari (client IP, QNAME, IP, NSDNAME, NSIP) va siyosat amallari (NXDOMAIN, NODATA, PASSTHRU, local data)"
   - id: rfc-1035
     note: "Label 63 oktet, nom 255 oktet chegarasi va RCODE qiymatlari"
   - id: cisa-pdns
@@ -40,7 +42,7 @@ quiz:
       - "Javobsizlik har doim hujum belgisi"
     answer: 0
     explain: "RFC 1035 RCODE 3 nom mavjud emasligini bildiradi. Javobsizlik esa tarmoq, filtr yoki sensor bilan bog'liq bo'lishi mumkin."
-  - q: "RPZ orqali domen bloklandi. Kompaniya uchun tekshiruv nimani ko'rsatishi mumkin emas?"
+  - q: "RPZ orqali domen bloklandi. RPZ logi quyidagilardan qaysi birini ko'rsata olmaydi?"
     options:
       - "Kim shu nomni so'ragan"
       - "To'g'ridan-to'g'ri IP bilan ulangan yoki boshqa resolver ishlatgan qurilmani"

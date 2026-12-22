@@ -119,7 +119,7 @@ task:
   solutionNotes: |
     - Muhr birinchi tekshiriladi: buzilgan baseline bilan olingan "farq yo'q" hech narsani isbotlamaydi.
     - `meta` o'zgarishi oynaga qarab yopilmaydi, chunki chmod mtime'ni yangilamaydi va eski mtime tasodifan oynaga tushishi mumkin.
-    - `ignore` ro'yxati ko'r joy: unga faqat boshqa nazorat (masalan log butunligi, 15-dars) qamraydigan yo'llar kiradi.
+    - `ignore` ro'yxati ko'r joy: unga faqat boshqa nazorat (masalan log butunligi, 20-dars) qamraydigan yo'llar kiradi.
     - Model kaliti kod ichida; real tizimda kalit kuzatilayotgan hostda turmaydi.
   checklist:
     - "muhr mos kelmasa taqqoslash natijasi berilmaydi"
@@ -197,7 +197,7 @@ Hamma faylni kuzatish shovqin bilan tugaydi. Boshlang'ich ro'yxat:
 | `/usr/bin/`, `/usr/sbin/` | Tizim binarlari (paket yangilanishi bilan solishtiring) |
 | Ilova binari va sozlamasi | Deploy tiketi bilan solishtiriladi |
 
-Log, kesh va vaqtinchalik papkalar doim o'zgaradi; ularni mazmun bo'yicha kuzatish ma'nosiz. Loglar uchun alohida butunlik choralari bor (15-dars). `ignore` ro'yxati har doim ko'r joy, egasi va sababi yozilsin.
+Log, kesh va vaqtinchalik papkalar doim o'zgaradi; ularni mazmun bo'yicha kuzatish ma'nosiz. Loglar uchun alohida butunlik choralari bor (20-dars). `ignore` ro'yxati har doim ko'r joy, egasi va sababi yozilsin.
 
 ### O'zgarish oynasi va taqqoslash manbasi
 
@@ -339,7 +339,7 @@ check("meta o'zgarishi oynaga tushsa ham qoladi", () => run(a, undefined, w).pat
 
 **Faqat hash'ga tayanmang.** Ruxsatlar, egalik va yangi fayl ham muhim. Faqat mazmun tekshiruvi setuid holatini o'tkazib yuboradi.
 
-**Konteynerda klassik FIM har doim o'rinli emas.** Qisqa yashaydigan konteynerda o'zgarishni ko'rishdan ko'ra, image'ni imzolash, faqat o'qiladigan fayl tizimi va ish vaqtidagi aniqlash foydaliroq bo'lishi mumkin (72-dars).
+**Konteynerda klassik FIM har doim o'rinli emas.** Qisqa yashaydigan konteynerda o'zgarishni ko'rishdan ko'ra, image'ni imzolash, faqat o'qiladigan fayl tizimi va ish vaqtidagi aniqlash foydaliroq bo'lishi mumkin (71-dars).
 
 **Imzoni xavfsizlik kafolati deb o'qimang.** U kelib chiqishni va o'zgarmaganlikni bog'laydi, niyatni emas.
 

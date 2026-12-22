@@ -13,6 +13,8 @@ sources:
     note: "NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, CapabilityBoundingSet, SystemCallFilter, RestrictAddressFamilies, MemoryDenyWriteExecute direktivalari"
   - id: man-systemd-analyze
     note: "systemd-analyze security: 0.0-10.0 exposure bahosi, faqat systemd'ning o'z mexanizmlarini ko'rishi"
+  - id: linux-sysctl-docs
+    note: "kernel va fs bo'limlari: randomize_va_space, kptr_restrict, dmesg_restrict, suid_dumpable, protected_symlinks ma'nolari"
 quiz:
   - q: "`systemd-analyze security` xizmatga yuqori exposure bahosi berdi. Bu nimani isbotlaydi?"
     options:
@@ -164,7 +166,7 @@ O'chirishda ham tartib bor: avval xizmatni to'xtatib (`systemctl disable --now`)
 
 ## Chuqurroq: sysctl, systemd va istisnolar
 
-Quyidagi uch mexanizm bir-birini almashtirmaydi. Kernel parametri butun hostga ta'sir qiladi, unit direktivasi bitta xizmatga, istisno tartibi esa ikkalasi ustidan boshqaruv qatlami. Tahlilchi uchun amaliy savol har safar bir xil: shu process buzilsa, u nimaga yeta oladi. Javobni unit fayli, akkaunt ruxsatlari va tarmoq qoidalari birga beradi. Konteynerlarda o'sha savol boshqa vositalar bilan hal qilinadi (Kubernetes `securityContext`, 72-dars), kernel parametrlari esa tugun darajasida qoladi.
+Quyidagi uch mexanizm bir-birini almashtirmaydi. Kernel parametri butun hostga ta'sir qiladi, unit direktivasi bitta xizmatga, istisno tartibi esa ikkalasi ustidan boshqaruv qatlami. Tahlilchi uchun amaliy savol har safar bir xil: shu process buzilsa, u nimaga yeta oladi. Javobni unit fayli, akkaunt ruxsatlari va tarmoq qoidalari birga beradi. Konteynerlarda o'sha savol boshqa vositalar bilan hal qilinadi (Kubernetes `securityContext`, 71-dars), kernel parametrlari esa tugun darajasida qoladi.
 
 ### Kernel parametrlari
 
@@ -224,7 +226,7 @@ systemd-analyze security avtopark-api.service
 
 Sandboxing'dan oldin eng oddiy cheklov: har xizmatning o'z akkaunti, shu akkaunt faqat o'z fayllarini o'qiydi va faqat o'z ma'lumot papkasiga yozadi. Ilova binari va sozlamasi xizmat akkaunti **yoza olmaydigan** bo'lsin: aks holda ilovadagi bitta zaiflik kodni almashtirishga yetadi va 57-darsdagi FIM buni faqat keyin ko'rsatadi. Deploy qiluvchi akkaunt bilan ishga tushiruvchi akkaunt ham ajratiladi. SSH tomonida ikkita sozlama eng ko'p drift beradi: `PasswordAuthentication` va `PermitRootLogin` (Linux kursi). Ularni drift nazoratining birinchi qatoriga qo'ying.
 
-Foydalanuvchi tarafida ham xuddi shu tamoyil: kundalik akkaunt administrator emas, imtiyoz kerak bo'lganda `sudo` orqali aniq buyruqqa beriladi va logga tushadi. Imtiyozli akkauntlarni kuzatish 64-65 darslarda.
+Foydalanuvchi tarafida ham xuddi shu tamoyil: kundalik akkaunt administrator emas, imtiyoz kerak bo'lganda `sudo` orqali aniq buyruqqa beriladi va logga tushadi. Imtiyozli akkauntlarni kuzatish 64-darsda.
 
 ### Istisno
 

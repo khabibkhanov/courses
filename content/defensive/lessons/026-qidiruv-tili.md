@@ -236,7 +236,7 @@ soc.siem.print(soc.q(day.events, "source=sysmon EventID=1 | top limit=3 Image"))
  C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE | 35    | 13.566
 ```
 
-Muvaffaqiyatsiz urinishlar ikki tungi soatga to'plangan, ish soatlarida esa yakka holatlar. Jadvaldagi bo'sh soatlar nol bilan ko'rsatiladi: model `count` uchun bo'sh qutilarni to'ldiradi. Ikkinchi jadval `top` ni jarayon logida ko'rsatadi: eng ko'p ishga tushgan dasturlar odatiy ofis va dispetcherlik ilovalari.
+Vaqt UTC'da: 00:00 va 01:00 kataklari Toshkentda 05:00-07:00. Muvaffaqiyatsiz urinishlar shu ikki erta tonggi soatga to'plangan, keyingi soatlarda esa yakka holatlar. Jadvaldagi bo'sh soatlar nol bilan ko'rsatiladi: model `count` uchun bo'sh qutilarni to'ldiradi. Ikkinchi jadval `top` ni jarayon logida ko'rsatadi: eng ko'p ishga tushgan dasturlar odatiy ofis va dispetcherlik ilovalari.
 
 Muvaffaqiyatsiz urinishlar topildi, lekin eng muhim savol qoldi: ulardan biri muvaffaqiyatli tugadimi? Shu uch manbadan `result=success` bor-yo'qligini alohida so'rang. Bu kunda bitta akkaunt, `m.ergasheva`, `203.0.113.11` manzilidan kirgan. Hujum urinishlarini sanash ogohlantirish beradi, muvaffaqiyatni tekshirish esa hodisa darajasini o'zgartiradi (85-dars).
 
@@ -277,7 +277,7 @@ Qavssiz so'rov to'rt qator ortiqcha qaytaradi: `or` ning chap tomonida `LogonTyp
 
 ### Mashq: chegarani so'rovga yozish
 
-Birinchi jadvalni detektsiya shartiga aylantiring.
+Birinchi jadvalni aniqlash shartiga aylantiring.
 
 ```soc run
 function sprayQuery(): string {

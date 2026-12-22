@@ -249,6 +249,31 @@ ssl.log: api.avtopark.test TLS 13 false
 
 Sensor `public.example.com` ni ko'radi. Ichidagi haqiqiy nom modelda ham, haqiqiy trafikda ham tashqaridan o'qilmaydi. `ech: true` bayrog'i esa faqat kengaytma borligini bildiradi: haqiqiy ECH yoki GREASE ekanini modeldan ham, real kuzatuvchidan ham bilib bo'lmaydi. Laboratoriyaning `client_version` va `ech` maydonlari o'z nomlashi; haqiqiy Zeek maydonlari yuqorida sanalgan.
 
+### Bir xil iz, boshqa dastur
+
+Barmoq izi dasturni emas, TLS stekini tasvirlashini tekshiramiz. Uch mijoz bitta kutubxona sozlamasini ishlatadi, uchinchisida kutubxona yangilanib, bitta shifr qo'shilgan:
+
+```soc run
+const N = soc.net;
+const kutubxona = { ciphers: [0x1301, 0x1302, 0xc02f], groups: [29, 23], pointFormats: [0], sigAlgs: [0x0403, 0x0804], versions: [0x0304, 0x0303], alpn: ["http/1.1"] };
+const iz = (x: object) => N.tls.ja4(N.tls.parse(N.tls.clientHello({ ...kutubxona, ...x }))!).ja4;
+const mijozlar: [string, string][] = [
+  ["inventardagi agent", iz({ sni: "yangilanish.example.net" })],
+  ["noma'lum jarayon", iz({ sni: "avtopark-hujjat.test" })],
+  ["agent, yangi versiya", iz({ sni: "yangilanish.example.net", ciphers: [...kutubxona.ciphers, 0x1303] })],
+];
+const tanish = mijozlar[0][1];
+for (const [nom, ja4] of mijozlar) console.log(nom.padEnd(20), ja4, ja4 === tanish ? "tanish" : "yangi");
+```
+
+```text
+inventardagi agent   t13d0306h1_40b44b994229_fb71836bce29 tanish
+noma'lum jarayon     t13d0306h1_40b44b994229_fb71836bce29 tanish
+agent, yangi versiya t13d0406h1_77f0cd3447db_fb71836bce29 yangi
+```
+
+Inventar bo'yicha qoida ikki marta yanglishdi: noma'lum jarayon tanish agent bilan bir xil iz berdi, qonuniy agentning yangi versiyasi esa "yangi" bo'lib chiqdi. Shuning uchun "tanish JA4" xavfsizlik belgisi emas, "yangi JA4" esa hujum belgisi emas. Birinchi xatoni SNI, DNS va jarayon yozuvi, ikkinchisini dastur yangilanishlari jurnali tuzatadi.
+
 ### Mashq: yangi mijozlarni ajratish
 
 Bir necha kunlik `ssl.log` dan yig'ilgan `(host, ja4)` juftliklari bor. Faqat bitta hostda paydo bo'lgan yangi qiymatlarni ajrating.

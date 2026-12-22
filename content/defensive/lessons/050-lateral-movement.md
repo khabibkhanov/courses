@@ -242,6 +242,29 @@ vaqtli yo'llar: A -> B; A -> B -> C
 
 Bu ssenariy oddiy: bitta manba, hamma nishon to'g'ridan-to'g'ri. Haqiqiy hodisada zanjir bir necha bosqichli bo'lishi va akkauntlar almashishi mumkin.
 
+### Akkaunt ko'rinishi
+
+Flow akkauntni bilmaydi. Endi yangilikni `(akkaunt, host)` juftligi bo'yicha, faqat tarmoq logonlaridan hisoblaymiz:
+
+```soc run
+const tarmoq = (d: ReturnType<typeof soc.day>) => d.of("windows").filter((e) => e.data.EventID === 4624 && e.data.LogonType === 3);
+const bugun = tarmoq(soc.day({ scenarios: ["lateral-ransomware"] }));
+const kecha = tarmoq(soc.day({ date: "2026-03-02", seed: 2 }));
+const odat = new Set(kecha.map((e) => `${e.user} ${e.host}`));
+const yangi = bugun.filter((e) => !odat.has(`${e.user} ${e.host}`));
+console.log(`bugun ${bugun.length} logon, yangi juftlikda ${yangi.length}`);
+for (const [user, evs] of soc.groupBy(yangi, "user")) console.log(user, "->", [...new Set(evs.map((e) => e.host))].join(", "));
+console.log("fs01 ga kirish odatiymi:", odat.has("a.karimov fs01"));
+```
+
+```text
+bugun 96 logon, yangi juftlikda 4
+a.karimov -> ws-101, ws-102, ws-110, ws-115
+fs01 ga kirish odatiymi: true
+```
+
+96 kirishdan to'rttasi yangi juftlikda va hammasi bitta akkauntdan: natija flow'dagi yangi juftliklar bilan mos, endi akkaunt nomi ham bor. `fs01` bu yerda ham yo'q, chunki `a.karimov` unga odatda kiradi. Ikki yangilik qoidasi bir xil ko'r nuqtaga ega, uni yuqoridagi NTLM va servis belgisi yopdi.
+
 ### Mashq: tez tarqalishni toping
 
 ```soc run
@@ -287,7 +310,7 @@ Nomzod chiqqanda tartib:
 4. Nishonda nima bo'ldi: servis, vazifa, yangi jarayon, ommaviy fayl o'zgarishi.
 5. Manbaning o'zi qanday zararlangan: undan oldingi pochta, veb va jarayon izlari.
 
-Javob tasdiqlangan bo'lsa, containment faqat bitta hostni emas, **akkauntni va manbani** birga qamraydi: parolni almashtirish va sessiyalarni bekor qilmasdan host ajratilsa, hujumchi boshqa joydan davom etadi. Scoping uchun grafni oldinga (yana kimga o'tgan) va orqaga (manbaga qayerdan kelingan) kengaytiring. Containment tartibi 88-darsda batafsil.
+Javob tasdiqlangan bo'lsa, containment faqat bitta hostni emas, **akkauntni va manbani** birga qamraydi: parolni almashtirish va sessiyalarni bekor qilmasdan host ajratilsa, hujumchi boshqa joydan davom etadi. Scoping uchun grafni oldinga (yana kimga o'tgan) va orqaga (manbaga qayerdan kelingan) kengaytiring. Containment qarori 86-darsda batafsil.
 
 Profilaktika ham shu ma'lumotdan chiqadi: stansiyadan stansiyaga SMB va RDP kerak bo'lmasa, host firewall'da yopiladi (42-dars). Shunda qoida nafaqat aniqlaydi, yo'lning o'zini yo'q qiladi.
 

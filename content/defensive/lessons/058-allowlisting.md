@@ -20,7 +20,7 @@ quiz:
       - "Siyosat buzilgan va o'chirilishi kerak"
     answer: 1
     explain: "Audit rejimi hech narsani to'xtatmaydi, faqat yozadi. U qoidalarni sozlash uchun; natija tekshiruvsiz allow ro'yxatiga qo'shilmaydi."
-  - q: "`C:\\\\Windows\\\\**` path qoidasi bor, `Temp` uchun alohida qoida yo'q. Asosiy xavf nima?"
+  - q: "`C:\\Windows\\**` path qoidasi bor, `Temp` uchun alohida qoida yo'q. Asosiy xavf nima?"
     options:
       - "Hech qanday xavf yo'q, Windows papkasi himoyalangan"
       - "Qoida juda tor"
@@ -178,7 +178,7 @@ Bu yozuvlar Code Integrity loglaridan keladi va SIEM'ga yuborilishi kerak (21-da
 
 **Attack surface** hujumchi urinishi mumkin bo'lgan hamma kirish va bajarish yo'llari. Allowlisting ularning bir qismini yopadi. Microsoft Defender'dagi **ASR (attack surface reduction) qoidalari** esa ma'lum xulqlarni yopadi: masalan barcha ofis dasturlariga child process yaratishni bloklash yoki pochta mijozi va webmail'dan kelgan bajariladigan kontentni bloklash. Bu 56-darsdagi "ofis dasturidan interpretator" belgisining bloklovchi ko'rinishi.
 
-Microsoft hujjatiga ko'ra qoidani block, audit yoki warn rejimida yoqish mumkin. Audit rejimi amalni bajarmaydi, lekin yozib qo'yadi. Warn rejimida foydalanuvchi ogohlantirishdan 24 soatga blokni ochib o'tishi mumkin, shuning uchun uni to'liq himoya deb hisoblamang. Qoidalarni keng yoqishdan oldin audit rejimida sinash tavsiya qilinadi.
+Microsoft hujjatiga ko'ra qoidani block, audit yoki warn rejimida yoqish mumkin. Audit rejimi amalni bajarmaydi, lekin yozib qo'yadi. Warn rejimida blokni ogohlantirish oynasidan 24 soatga ochish mumkin (Defender platformasining 4.18.26060 versiyasidan boshlab buning uchun administrator tasdig'i kerak), shuning uchun uni to'liq himoya deb hisoblamang. Qoidalarni keng yoqishdan oldin audit rejimida sinash tavsiya qilinadi.
 
 Undan tashqari attack surface kamaytirishning vositadan mustaqil yo'llari bor: keraksiz dastur va xizmatni o'chirish, foydalanuvchiga administrator huquqini bermaslik, skript interpretatorlarini faqat kerakli akkauntlarga qoldirish. Keyingi darsdagi hardening shu qatlam.
 

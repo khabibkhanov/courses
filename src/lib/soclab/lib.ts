@@ -7527,7 +7527,7 @@ export const soc = (() => {
     /** O'quv wtmp: oddiy kirishlar va begona manzildan bitta kirish. */
     function sampleWtmp() {
       const t = parseTime("2026-03-03T04:00:00Z");
-      const rec = (type: number, dt: number, line: string, user: string, host: string, pid: number): Utmp => ({ type, pid, line, id: line.slice(-4), user, host, t: t + dt, ...(/^\d/.test(host) ? { ip: host } : {}) });
+      const rec = (type: number, dt: number, line: string, user: string, host: string, pid: number): Utmp => ({ type, pid, line, id: line.slice(-4), user, host, t: t + dt, ...(/^\d+(?:\.\d+){3}$/.test(host) ? { ip: host } : {}) });
       return wtmpWrite([
         rec(UT.BOOT_TIME, -7200, "~", "reboot", "6.8.0-generic", 0), rec(UT.USER_PROCESS, 0, "pts/0", "a.karimov", "10.20.10.103", 2101),
         rec(UT.USER_PROCESS, 600, "pts/1", "deploy", "203.0.113.20", 4200), rec(UT.DEAD_PROCESS, 1500, "pts/0", "", "", 2101), rec(UT.DEAD_PROCESS, 2400, "pts/1", "", "", 4200),
@@ -7593,7 +7593,7 @@ export const soc = (() => {
     /** Bajarilganlik va mavjudlik artefaktlari: nimani ko'rsatadi va nimani ko'rsatmaydi (soddalashtirilgan). */
     const artifacts = [
       { name: "Prefetch", where: "C:\\Windows\\Prefetch\\NOM.EXE-HASH.pf", shows: "dastur ishga tushgan, ishga tushirishlar soni, oxirgi vaqtlar (Windows 8+ da 8 tagacha)", not: "kim ishga tushirgani va buyruq satri; o'chirilgan yoki yo'q bo'lishi (server, sozlama) ishlamaganini bildirmaydi" },
-      { name: "Amcache", where: "C:\\Windows\\AppCompat\\Programs\\Amcache.hve", shows: "fayl tizimda bo'lgan: yo'l, hajm, SHA-1, nashriyot", not: "dastur ishga tushganini o'z-o'zidan isbotlamaydi" },
+      { name: "Amcache", where: "C:\\Windows\\AppCompat\\Programs\\Amcache.hve", shows: "fayl tizimda bo'lgan: yo'l va inventar ma'lumotlari", not: "dastur ishga tushganini o'z-o'zidan isbotlamaydi" },
       { name: "Run kaliti", where: "...\\CurrentVersion\\Run (HKLM yoki NTUSER.DAT)", shows: "kirishda ishga tushirish sozlangan; kalitning LastWrite vaqti", not: "qiymat ishlaganini; LastWrite qaysi qiymat o'zgarganini aytmaydi" },
       { name: "$MFT", where: "NTFS volume ildizi", shows: "fayl yozuvi, $SI va $FN vaqtlari, o'chirilgan yozuvlar", not: "yozuv qayta ishlatilgan bo'lsa eski fayl" },
       { name: "SRUM", where: "C:\\Windows\\System32\\sru\\SRUDB.dat", shows: "ilova bo'yicha tarmoq va resurs sarfi (vaqt oraliqlarida)", not: "qaysi manzilga va nima yuborilgani" },

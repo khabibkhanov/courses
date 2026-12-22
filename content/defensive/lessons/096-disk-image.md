@@ -168,6 +168,48 @@ Katta diskning ko'p qismi nol bloklar bo'ladi. Forensik formatlar ularni ixcham 
 
 **Triage to'plami** - to'liq image o'rniga savolga javob beradigan tanlab yig'ilgan fayllar: log, konfiguratsiya, persistence joylari, artefaktlar. U tez va kichik, lekin chegarasi aniq: tanlanmagan narsa yo'q. Qaysi savolga javob berishini va nimani qamramaganini yozib qo'ying. Severity yuqori va ildiz sabab noma'lum bo'lsa, to'liq image olish asosliroq.
 
+### Imaging jarayoni qadam-baqadam
+
+Image olish bitta buyruq emas, tartib. Har qadam yozib boriladi:
+
+| Qadam | Nima tekshiriladi | Tez-tez xato |
+|---|---|---|
+| Tashuvchini aniqlash | Model, seriya raqami, hajm | Noto'g'ri diskni nusxalash |
+| Qabul qiluvchi diskni tayyorlash | Toza, manbadan katta | Eski ma'lumot bilan aralashish |
+| Write blocker orqali ulash | Yozish to'silgani | Diskni to'g'ridan-to'g'ri ulash |
+| Nusxalash va xato jurnali | O'qilmagan sektorlar | Xatoni e'tiborsiz qoldirish |
+| Hash va manifest | Umumiy va blok hash'lari | Hash'ni keyinroq hisoblash |
+| Asl tashuvchini saqlash | Belgi, muhr, custody yozuvi | Asl diskni qayta ishga qaytarish |
+
+NIST SP 800-86 qabul qiluvchi tashuvchi toza va manbadan sig'imliroq bo'lishini tavsiya qiladi: aks holda eski qoldiq yangi dalilga aralashadi yoki nusxa sig'maydi. Image olinayotgan asl diskda o'qib bo'lmaydigan joy bo'lsa, vosita o'sha joyni to'ldirib davom etishi mumkin; hisobotda qaysi sektorlar o'qilmagani aytiladi.
+
+### Cloud va virtual muhit
+
+Zamonaviy infratuzilmada ko'p "disk" jismoniy emas. VM uchun hypervisor yoki provayder snapshot'i olinadi, keyin undan alohida, ajratilgan tahlil muhitida disk yaratiladi. Bu yerda ham qoidalar o'zgarmaydi: snapshot identifikatori va vaqti yoziladi, unga kirish cheklanadi, tahlil nusxada bo'ladi. Farqi shundaki, write blocker o'rnini ruxsatlar bosadi: snapshot'ni o'zgartirish yoki o'chirish huquqi ko'pchilikda bo'lmasligi kerak. Xotira esa snapshot'ga odatda kirmaydi, shuning uchun uni alohida rejalang.
+
+### Natijani o'qish
+
+Tekshiruv natijasi uch xil bo'ladi va har biriga boshqa javob beriladi. To'liq mos kelsa, "nusxa manifestga mos" deb yoziladi, xolos. Qisman buzilgan bo'lsa, buzilgan bloklar ro'yxati, ularning fayl tizimidagi taxminiy joyi va shu joyga tegadigan xulosalar alohida ko'rsatiladi. Hajm mos kelmasa yoki manifest yo'q bo'lsa, nusxa dalil sifatida ishlatilmaydi, asldan qayta olinadi; asl ham yo'q bo'lsa, buni ochiq yozib, natijani faqat yo'naltiruvchi ma'lumot deb belgilang.
+
+### Triage to'plamining tarkibi
+
+To'plam oldindan yozilgan profil bo'lsa, tunda kim yig'ishi ahamiyatsiz bo'ladi. Misol sifatida ikki profil:
+
+| Tizim | Kiradi | Ongli ravishda kirmaydi |
+|---|---|---|
+| Linux server | auth va journal loglari, `wtmp`, `dpkg.log`, cron va `systemd` unitlari, `authorized_keys`, veb server loglari | Foydalanuvchi ma'lumotlari bazasi, o'chirilgan fayl qoldiqlari |
+| Windows stansiya | Event loglar, registry hive'lari, Prefetch, `$MFT`, brauzer yuklamalari ro'yxati | Hujjatlar mazmuni, pochta arxivi |
+
+"Kirmaydi" ustuni muhim: u hisobotga cheklov sifatida ko'chadi va maxfiylik chegarasini ham belgilaydi. Profil har chorakda sinov hostida ishga tushirib tekshirilsin: yo'l o'zgargan, ruxsat yetmagan yoki log boshqa joyga ko'chgan bo'lsa, to'plam jimgina bo'sh chiqadi. Yig'ish natijasida fayllar soni, umumiy hajm, har fayl hash'i va o'qib bo'lmagan fayllar ro'yxati saqlanadi. Oxirgi ro'yxat bo'lmasa, yo'q fayl "hostda bo'lmagan" deb noto'g'ri o'qiladi.
+
+### Saqlash, shifrlash va nusxalar soni
+
+Image olingach ish tugamaydi. Disk nusxasida parollar, sessiya ma'lumotlari, mijozlar fayllari bo'lishi mumkin, ya'ni u manba tizimdan ham sezgirroq obyekt: bitta faylda hammasi jamlangan va endi manbaning ruxsat tizimi uni himoya qilmaydi. Shuning uchun image shifrlangan omborda saqlanadi, kalit dalil bilan bir joyda turmaydi va ko'chirish faqat custody yozuvi bilan bo'ladi.
+
+Amaliy tartib: asl tashuvchi muhrlanadi, birinchi (master) nusxa o'qishga ham kamdan-kam ochiladi, tahlil ikkinchi ishchi nusxada bajariladi. Ishchi nusxa buzilsa yoki vosita uni o'zgartirsa, master'dan qayta yaratiladi va manifest bilan tekshiriladi. Tahlil davomida ajratib olingan fayllar ham alohida hash oladi va qaysi image, qaysi manzildan olingani yoziladi, shunda hisobotdagi har faylni orqaga kuzatish mumkin.
+
+Nusxalar ko'paygan sari yo'q qilish qiyinlashadi. Qaysi nusxa qayerda turganini bitta ro'yxatda yuriting: hodisa yopilib, saqlash muddati tugaganda hammasi shu ro'yxat bo'yicha o'chiriladi va o'chirish ham jurnalga yoziladi.
+
 ## Misol: image tekshiruvi
 
 > **Ta'lim maqsadida.** Phishing hodisasidan keyingi disk dalili bu yerda sintetik baytlar. Begona kompyuter axborotini ruxsatsiz nusxalash Jinoyat kodeksining 278-2-moddasiga tushishi mumkin (kurs talqini); diskda shaxsga doir ma'lumot bor, nusxani faqat vakolat doirasida oling (O'RQ-547, 10-modda, kurs talqini). Batafsil: 2-dars.

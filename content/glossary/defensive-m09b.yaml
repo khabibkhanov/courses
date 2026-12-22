@@ -39,3 +39,60 @@
   uz: "Qaysi xizmat qaysi tartibda qaytishi: avval bog'liqlik, keyin biznes muhimligi. Hodisadan oldin kelishiladi."
   course: defensive
   lesson: 90
+- term: web shell
+  uz: "Ochiq web serverga joylangan va so'rov orqali serverda buyruq bajarishga imkon beradigan skript. Himoyachi uni fayl, web log va process izlaridan topadi."
+  course: defensive
+  lesson: 91
+- term: known-good
+  aliases: [known-good nusxa]
+  uz: "Tekshirilgan, ishonchli holat nusxasi (masalan deploy vaqtidagi fayl manifesti). Ishlab turgan tizim unga solishtiriladi."
+  course: defensive
+  lesson: 91
+- term: qayta deploy
+  uz: "Buzilgan serverni tozalashga urinmay, toza va versiyalangan image'dan qayta yaratish."
+  course: defensive
+  lesson: 91
+- term: vaqtinchalik credential
+  uz: "STS kabi xizmat cheklangan muddatga bergan kalit, maxfiy qism va sessiya tokeni. Manba kaliti yopilsa ham muddati tugaguncha ishlashi mumkin."
+  course: defensive
+  lesson: 92
+- term: sizgan kalit
+  uz: "Egasi bo'lmagan tomon qo'liga tushgan access key. Uni yopish bilan birga u yaratgan narsalar ham qidiriladi."
+  course: defensive
+  lesson: 92
+- term: AWSRevokeOlderSessions
+  uz: "IAM rolga qo'shiladigan, ko'rsatilgan vaqtdan oldin berilgan sessiyalarga hamma ruxsatni rad etadigan ichki siyosat."
+  course: defensive
+  lesson: 92
+- term: idempotentlik
+  uz: "Amal bir necha marta bajarilganda ham bir marta bajarilgandagi natija saqlanishi. Playbook'da qayta urinishni xavfsiz qiladi."
+  course: defensive
+  lesson: 93
+- term: blast radius
+  uz: "Bitta xato, buzilgan akkaunt yoki avtomatik qoida tegishi mumkin bo'lgan doira: nishonlar, aktivlar va ta'sir."
+  course: defensive
+  lesson: 93
+- term: tasdiq darvozasi
+  uz: "Sezilarli yoki keng ta'sirli avtomatik amaldan oldin odamdan ruxsat so'raydigan nazorat nuqtasi."
+  course: defensive
+  lesson: 93
+- term: CACAO
+  uz: "Playbook'larni mashina o'qiydigan shaklda yozish uchun OASIS spetsifikatsiyasi."
+  course: defensive
+  lesson: 93
+- term: OpenC2
+  uz: "Himoya vositasiga buyruqni ishlab chiqaruvchidan mustaqil ifodalaydigan OASIS tili: Action va Target asosiy qismlar."
+  course: defensive
+  lesson: 93
+- term: blameless postmortem
+  uz: "Hodisaning aybdor qidirmaydigan yozma tahlili: sharoit va tizim kamchiliklari o'rganiladi, choralar belgilanadi."
+  course: defensive
+  lesson: 94
+- term: contributing factor
+  uz: "Hodisani mumkin qilgan yoki og'irlashtirgan sharoitlardan biri. Bitta ildiz sabab o'rniga bir nechtasi yoziladi."
+  course: defensive
+  lesson: 94
+- term: hindsight
+  uz: "Natijani bilgandan keyin o'tmishdagi qaror osondek ko'rinishi. Tahlilda qaror paytida ma'lum bo'lgan narsaga qarab baholanadi."
+  course: defensive
+  lesson: 94

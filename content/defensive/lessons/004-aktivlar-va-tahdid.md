@@ -53,7 +53,7 @@ quiz:
       - "U ochiq manbalardagi hisobotlardan olingan qism, shuning uchun to'liq deb o'ylanmaydi va hodisani guruhga bog'lash uchun yetarli emas"
       - "Uning texnikalari ishlatilsa, hujumchi aynan shu guruh"
     answer: 2
-    explain: "Sahifa bu to'liq emas, ochiq hisobotlar asosida ekanini aytadi. Texnika mos kelishi atribut bermaydi: bir texnikani ko'p tomonlar ishlatadi."
+    explain: "Sahifa bu to'liq emas, ochiq hisobotlar asosida ekanini aytadi. Texnika mos kelishi attribution bermaydi: bir texnikani ko'p tomonlar ishlatadi."
 task:
   title: "Log va inventarni solishtirish"
   prompt: |
@@ -166,7 +166,7 @@ Bu jadval kursning modeli. Haqiqiy tashkilotda u arxitektura diagrammasi va egal
 
 Zaiflik va ta'sirni ajrating: `ID.RA-01` zaiflikni, `ID.RA-05` esa tahdid, zaiflik, ehtimol va ta'sir birgalikda ustuvorlik berishini aytadi. CVSS balli o'zi xavf emas (AppSec kursining 7-darsi, 104-darsda batafsil).
 
-**ATT&CK guruhlari** - ochiq manbalarda kuzatilgan faoliyat klasterlari. Sahifaning o'zi ikki ogohlantirish beradi: turli tashkilotlar bir xil faoliyatni har xil nomlashi va ro'yxat mos kelmasligi mumkin; ko'rsatilgan texnikalar faqat ochiq hisobotlardan yig'ilgan qism. Amaliy ishlatish: o'z sohangizga oid hisobotlarda takrorlanadigan texnikalarni detection rejasiga qo'shish. Noto'g'ri ishlatish: "bu texnika guruh X'niki, demak hujumchi X". Atribut SOC kundalik ishining natijasi emas.
+**ATT&CK guruhlari** - ochiq manbalarda kuzatilgan faoliyat klasterlari. Sahifaning o'zi ikki ogohlantirish beradi: turli tashkilotlar bir xil faoliyatni har xil nomlashi va ro'yxat mos kelmasligi mumkin; ko'rsatilgan texnikalar faqat ochiq hisobotlardan yig'ilgan qism. Amaliy ishlatish: o'z sohangizga oid hisobotlarda takrorlanadigan texnikalarni detection rejasiga qo'shish. Noto'g'ri ishlatish: "bu texnika guruh X'niki, demak hujumchi X". Attribution SOC kundalik ishining natijasi emas.
 
 ### Inventar nega eskiradi
 
@@ -232,7 +232,7 @@ app01 (high): akkauntlar deploy
 fs01 (high): 31 ta akkaunt
 ```
 
-`db01` da xizmat akkaunti `deploy` va IT administrator ko'rinadi: ularning kompromati to'g'ridan-to'g'ri crown jewel'ga yo'l. `fs01` ga deyarli hamma xodim kiradi, shuning uchun uni ajratish qarori (87-darsda) ko'p odamga ta'sir qiladi. Bu loglardagi ko'rinish, ruxsatlar ro'yxati emas: hech qachon kirmagan akkauntning huquqi bo'lishi mumkin.
+`db01` da xizmat akkaunti `deploy` va IT administrator ko'rinadi: ularning kompromati to'g'ridan-to'g'ri crown jewel'ga yo'l. `fs01` ga deyarli hamma xodim kiradi, shuning uchun uni ajratish qarori (86-darsda) ko'p odamga ta'sir qiladi. Bu loglardagi ko'rinish, ruxsatlar ro'yxati emas: hech qachon kirmagan akkauntning huquqi bo'lishi mumkin.
 
 ### Mashq: solishtirish
 
@@ -268,13 +268,11 @@ check("katta to'plam bilan", () => { const d = soc.day({ date: "2026-03-03", see
 
 **Inventarni bir martalik loyiha qilmang.** Hujjat bir oyda eskiradi. Egasi, manbasi va yangilanish sanasi bo'lmagan ro'yxatga SOC ishonmaydi.
 
-**Faol skanerni inventar uchun ruxsatsiz ishga tushirmang.** Skan ham tizimga so'rov: ruxsat, doira va vaqt kerak, mo'rt qurilmalarga zarar yetkazishi ham mumkin. Passiv manbalardan (log, DHCP, agent) boshlang.
+**Faol skanerni inventar uchun ruxsatsiz ishga tushirmang.** Skan ham ta'sirli amal: u mo'rt qurilmani to'xtatishi va boshqa tizimning alertlarini uyg'otishi mumkin. Skanerlash oynasi, manzillar doirasi va egasining yozma roziligi oldindan kelishiladi, skaner manbasi esa SOC ga ma'lum qilinadi. Passiv manbalardan (log, DHCP, agent) boshlang.
 
 **Hamma narsani "critical" deb belgilamang.** Agar 40 aktivdan 35 tasi `critical` bo'lsa, ustun tartib yo'q. Crown jewels ro'yxati qisqa va har biri uchun sababi yozilgan bo'lsin.
 
 **Tahdid modelini ATT&CK matritsasini to'ldirishga aylantirmang.** 100 ta texnikani "rejaga" yozishdan ko'ra, bitta muhim yo'lni oxirigacha ko'rib chiqish foydaliroq (39-darsda qamrov).
-
-**Skanerni ruxsatsiz ishlatmang.** Inventar to'ldirish uchun tarmoq skaneri ham ta'sirli amal: u zaif qurilmani to'xtatishi va boshqa tizimning alertlarini uyg'otishi mumkin. Skanerlash oynasi, manzillar doirasi va egasining yozma roziligi oldindan kelishiladi, skaner manbasi esa SOC ga ma'lum qilinadi (2-dars).
 
 ## Amalda nima qilish kerak
 
@@ -290,5 +288,5 @@ check("katta to'plam bilan", () => { const d = soc.day({ date: "2026-03-03", see
 - Inventar SOC ning birinchi ma'lumot manbai: logdagi manzilni egaga va qiymatga bog'laydi.
 - Crown jewels kichik ro'yxat; qiymat biznes ta'siridan keladi, navbatga qiymat, ekspozitsiya va ko'rinish birga ta'sir qiladi.
 - Tahdid modeli yo'llar ro'yxati: boshlanish, maqsad, ATT&CK nomi, ko'rsatadigan manba va to'sib qoladigan chora.
-- ATT&CK guruh sahifasi ochiq hisobotlarning qismi; texnika mosligi atribut emas.
+- ATT&CK guruh sahifasi ochiq hisobotlarning qismi; texnika mosligi attribution emas.
 - Modelda `fw01` inventarda yo'q, `vpn` va boshqa to'rt aktiv jim chiqdi. Keyingi dars texnikadan aniqlash va qarshi choraga o'tadi.

@@ -17,6 +17,8 @@ sources:
     note: "Buzilgan access key: deactivate qilish, Event history'da kalit bo'yicha qidirish"
   - id: aws-revoke-sessions
     note: "Rolning eski vaqtinchalik credential'larini bekor qilish"
+  - id: aws-exposed-key-blog
+    note: "kalit almashtirilgandan keyin ham vaqtinchalik hisob ma'lumotlari ishlashi mumkinligi"
 quiz:
   - q: "CI kaliti odatda bitta ofis IP'sidan `PutObject` va `GetObject` chaqiradi. Bugun boshqa IP'dan `ListUsers` va `ListSecrets` keldi, ko'pi `AccessDenied`. Eng to'g'ri baho?"
     options:
@@ -26,7 +28,7 @@ quiz:
       - "`AccessDenied` bo'lgani uchun faqat oylik hisobotga yozish"
     answer: 1
     explain: "Rad javobi muvaffaqiyatsizlikni ko'rsatadi, niyatni yo'qotmaydi: kimdir bu kalit bilan nima qila olishini sinayapti, ba'zi chaqiruvlar o'tgan bo'lishi ham mumkin."
-  - q: "Begona manzildan `CreateAccessKey` chaqirildi, `requestParameters.userName` boshqa foydalanuvchi. Kalit sinovdan o'tgan CI kalitini o'chirish yetarlimi?"
+  - q: "Begona manzildan `CreateAccessKey` chaqirildi, `requestParameters.userName` boshqa foydalanuvchi. Sizgan CI kalitini o'chirish yetarlimi?"
     options:
       - "Ha, hujumchida boshqa hech narsa yo'q"
       - "Ha, agar parol ham almashtirilsa"
@@ -54,9 +56,9 @@ quiz:
     options:
       - "Qoidani o'chirish"
       - "Har bir yangi IP'ni avtomatik ruxsat etilganlarga qo'shish"
-      - "O'zgarishni egasi va change yozuvi bilan tasdiqlab, profilni yangilash; identity o'zgartiruvchi amallar uchun istisno bermaslik"
       - "Alertni faqat kunduzi ko'rsatish"
-    answer: 2
+      - "O'zgarishni egasi va change yozuvi bilan tasdiqlab, profilni yangilash; identity o'zgartiruvchi amallar uchun istisno bermaslik"
+    answer: 3
     explain: "Profil eskiradi, yangilanishi nazorat ostida bo'lishi kerak. Avtomatik qo'shish hujumchi manzilini ham odatiyga aylantiradi."
   - q: "`sourceIPAddress` o'rnida xizmat DNS nomi turibdi. Parser nima qilishi kerak?"
     options:
@@ -176,7 +178,7 @@ Yakka chaqiruv emas, tartib hikoya qiladi: "men kimman" (`GetCallerIdentity`), r
 
 Yaxshi qurilgan muhitda uzoq muddatli kalit kam, rol sessiyasi ko'p bo'ladi. Aniqlash mantig'i ham shunga moslashadi: `userIdentity.type` `AssumedRole` bo'lganda kalit identifikatori har sessiyada yangi, shuning uchun profilni kalit bo'yicha emas, rol ARN'i va sessiya nomi bo'yicha quring. Aks holda har yangi sessiya "noma'lum identity" bo'lib chiqadi va qoida ishlatib bo'lmaydigan darajada shovqinli bo'ladi. Aksincha, rol bo'yicha juda keng profil bitta rolni ishlatadigan o'nlab ish ichida begona sessiyani yashiradi.
 
-EC2 roli uchun berilgan credential instansiyadan tashqarida ishlatilishi alohida kuchli signal: u faqat shu server uchun yaratilgan. GuardDuty buning uchun `InstanceCredentialExfiltration` turlarini beradi. Konteyner va funksiya credential'lari uchun ham o'xshash turlar bor.
+EC2 roli uchun berilgan credential instansiyadan tashqarida ishlatilishi alohida kuchli signal: u faqat shu server uchun yaratilgan. GuardDuty buning uchun `InstanceCredentialExfiltration` turlarini beradi. Lambda funksiyasi va ECS task credential'lari uchun `ResourceCredentialExfiltration` turlari bor.
 
 ### Tergov qamrovi
 

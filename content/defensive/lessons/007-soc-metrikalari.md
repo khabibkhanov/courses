@@ -136,7 +136,7 @@ NIST SP 800-55 shkala turini eslatadi: severity kabi tartib (ordinal) shkalada "
 
 ### Vaqt belgilari qayerdan olinadi
 
-Metrika sifati vaqt belgilarining sifatidan yuqori bo'lolmaydi. `acked` va `contained` kartadagi holat o'zgarishidan avtomatik olinishi kerak. Keyin qo'lda yozilgan vaqt yaxlitlanadi va chiroyli tomonga siljiydi. `detected` alert yaratilgan vaqtmi yoki SIEM ga kelgan vaqtmi, bir marta kelishiladi. `start` esa tergov natijasi: eng erta tasdiqlangan hodisa yozuvi olinadi va keyin topilgan yangi dalil uni orqaga surishi mumkin. Hamma manba bir xil vaqt zonasida (UTC) va sinxron soat bilan yozilmasa, farqlar manfiy yoki ma'nosiz chiqadi; `soc.ir.metrics` manfiy farqni xato deb qaytaradi. Soat va zona muammolari 9-darsdagi log asoslarida ko'riladi.
+Metrika sifati vaqt belgilarining sifatidan yuqori bo'lolmaydi. `acked` va `contained` kartadagi holat o'zgarishidan avtomatik olinishi kerak. Keyin qo'lda yozilgan vaqt yaxlitlanadi va chiroyli tomonga siljiydi. `detected` alert yaratilgan vaqtmi yoki SIEM ga kelgan vaqtmi, bir marta kelishiladi. `start` esa tergov natijasi: eng erta tasdiqlangan hodisa yozuvi olinadi va keyin topilgan yangi dalil uni orqaga surishi mumkin. Hamma manba bir xil vaqt zonasida (UTC) va sinxron soat bilan yozilmasa, farqlar manfiy yoki ma'nosiz chiqadi; `soc.ir.metrics` manfiy farqni xato deb qaytaradi. Soat va zona muammolari 10-darsda ko'riladi.
 
 ### Yuklama va sifat ko'rsatkichlari
 
@@ -149,9 +149,9 @@ Vaqtdan tashqari bir nechta sanoq SOC holatini ko'rsatadi. Har birining tuzog'i 
 | Qoida bo'yicha true positive ulushi | qoida foydaliligi | verdictlar sifatiga bog'liq |
 | Kerakli log manbalarining ulanganligi | qamrov | ulangan manba to'liq ma'lumot bermasligi mumkin |
 | Qayta ochilgan kartalar ulushi | yopish sifati | kichik sonlarda tebranadi |
-| Sinov stsenariysining aniqlanishi | detection ishlayaptimi | faqat sinalgan yo'lni ko'rsatadi |
+| Sinov ssenariysining aniqlanishi | detection ishlayaptimi | faqat sinalgan yo'lni ko'rsatadi |
 
-Qoida kesimidagi ulush ayniqsa foydali: umumiy "alertlarning ko'pi yolg'on" degan gap hech nima qilmaydi, "shu uchta qoida navbatning yarmini beradi va deyarli hammasi ruxsatli ish" degani esa aniq vazifa. Aniqlik va to'liqlikni o'lchash 35-darsda batafsil.
+Qoida kesimidagi ulush ayniqsa foydali: umumiy "alertlarning ko'pi yolg'on" degan gap hech nima qilmaydi, "shu uchta qoida navbatning yarmini beradi va deyarli hammasi ruxsatli ish" degani esa aniq vazifa. Aniqlik va to'liqlikni o'lchash 34-darsda batafsil.
 
 Qamrov bilan vaqt metrikalari birga o'qilsin. Yangi log manbasi ulangach hodisalar soni ko'payishi va MTTD o'rtachasi yomonlashishi mumkin, chunki endi ilgari ko'rinmagan sekin hodisalar ham sanaladi. Buni jamoa oldindan bilmasa, yaxshilanish jazoga aylanadi.
 
@@ -253,7 +253,7 @@ Ko'r joy: dns-tunnel uchun resolver logi yo'q.
 Qaror so'ralmoqda: shu logni ulash; ikki shovqinli qoidani sozlash.
 ```
 
-Oxirgi ikki qator eng muhimi: hisobot qarorga olib boradi. Sonlar yonida ko'r joyni yozmasangiz, rahbar "o'lchanmagan" degan joyni "muammosiz" deb o'qiydi. Yuqoridagi matn namunadir, sonlari shu darsdagi sintetik misoldan olingan.
+Oxirgi ikki qator eng muhimi: hisobot qarorga olib boradi. Sonlar yonida ko'r joyni yozmasangiz, rahbar "o'lchanmagan" degan joyni "muammosiz" deb o'qiydi. Yuqoridagi matn namunadir, undagi sonlar sintetik.
 
 ## Qachon qo'llamaslik kerak
 
@@ -273,7 +273,7 @@ Oxirgi ikki qator eng muhimi: hisobot qarorga olib boradi. Sonlar yonida ko'r jo
 - median, p90 va `n` ni birga ko'rsating, dumdagi hodisalarni nomi bilan o'rganing;
 - har oy tasodifiy yopilgan alertlardan bir qismini ikkinchi tahlilchi qayta ko'rsin;
 - yuklamani kuzating: kelish tezligi, ochiq soni, eng eski yoshi, smena bo'yicha;
-- yuklama yuqori bo'lsa avval shovqinli qoidalarni sozlang, keyin odam sonini hisoblang (36 va 89-darslar);
+- yuklama yuqori bo'lsa avval shovqinli qoidalarni sozlang, keyin odam sonini hisoblang (36 va 107-darslar);
 - metrika bilan birga "qaysi qarorga ta'sir qiladi" degan ustun yozing, bo'sh qolganlarini o'chiring.
 
 ## Xulosa

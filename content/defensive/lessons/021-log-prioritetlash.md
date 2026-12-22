@@ -12,12 +12,12 @@ sources:
   - id: attack-detection-strategies
     note: "Har detection strategy uchun analytics va kerakli log manbalari (data component) ko'rsatiladi"
 quiz:
-  - q: "Manba sekundiga 50 hodisa, har biri o'rtacha 800 bayt yozadi. Bir kunda taxminiy hajm (1 GB = 1e9 bayt)?"
+  - q: "Manba sekundiga 50 hodisa, har biri o'rtacha 800 bayt yozadi. Bir kunlik hajm qancha (1 GB = 1e9 bayt)?"
     options:
-      - "Taxminan 3.5 GB"
-      - "Taxminan 35 MB"
-      - "Taxminan 35 GB"
-      - "Taxminan 350 GB"
+      - "3.5 GB atrofida"
+      - "35 MB atrofida"
+      - "35 GB atrofida"
+      - "350 GB atrofida"
     answer: 0
     explain: "50 * 800 * 86400 = 3 456 000 000 bayt, ya'ni 3.46 GB. EPS va hodisa hajmi birga hisoblanadi: faqat EPS yetmaydi."
   - q: "Byudjet yetmayapti. Hamkasbingiz eng katta manbani (DNS) butunlay o'chirishni taklif qildi. Birinchi savol?"
@@ -186,7 +186,7 @@ Muddatlar 20-darsdagidek asoslanadi. "Issiq" muddatni qoidalarning eng uzun oyna
 
 ### Hajmni kamaytirish
 
-Butun manbani o'chirishdan oldin: kerak bo'lmagan hodisa turlarini manbada filtrlash, takroriy maydonlarni qisqartirish, DNS kabi manbada ichki ishonchli domenlar bo'yicha yig'ma hisob qoldirish, sovuq qatlamga to'g'ridan yuborish. Har filtr o'zi xavf: tashlangan hodisa tergovga qaytmaydi. Shuning uchun har filtrning egasi, sababi va sinovi bo'lsin, va uni detection-as-code kabi ko'rib chiqing (31-dars).
+Butun manbani o'chirishdan oldin: kerak bo'lmagan hodisa turlarini manbada filtrlash, takroriy maydonlarni qisqartirish, DNS kabi manbada ichki ishonchli domenlar bo'yicha yig'ma hisob qoldirish, sovuq qatlamga to'g'ridan yuborish. Har filtr o'zi xavf: tashlangan hodisa tergovga qaytmaydi. Shuning uchun har filtrning egasi, sababi va sinovi bo'lsin, va uni detection-as-code kabi ko'rib chiqing (35-dars).
 
 ### Qiymatni baholash
 
@@ -252,7 +252,7 @@ dns 369 117 0.04 MB/kun
 
 Dataset sintetik va kichik, mutlaq hajm real tashkilotnikidan juda uzoq. Lekin usul o'sha: hajm = hodisalar soni va hajmi. E'tibor bering, hodisasi kam manba (Sysmon, Windows) baytlari ko'pligi uchun birinchi o'rinda, ko'p hodisali flow esa pastroq.
 
-### Tarif bilan yillik hisob
+### Tarif bilan oylik hisob
 
 Narxlar o'ylab topilgan va faqat hisob usulini ko'rsatadi: o'z tarifingizni qo'ying.
 

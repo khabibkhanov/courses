@@ -13,6 +13,8 @@ sources:
     note: "Shubhali faylni tahlil qilish: ishga tushirmasdan ko'rish va faol tahlilni ishlab chiqarishdan alohida tizimda bajarish"
   - id: yara-docs
     note: "YARA qoidasi satrlar va mantiqiy shart (condition) dan iborat"
+  - id: man-elf
+    note: "ELF sarlavhasi maydonlari, ochiladigan man sahifa"
 quiz:
   - q: "Fayl nomi `rasm.jpg`, boshidagi baytlar `50 4b 03 04`. Qaysi xulosa to'g'ri?"
     options:

@@ -123,13 +123,13 @@ Baseline'ni uch savol bilan quring:
 
 ### Markaz va tarqalish
 
-NIST e-Handbook tarqalishni o'lchashning bir necha usulini beradi: variance va standart og'ish, median absolute deviation, interquartile range. Standart og'ish ma'lumot taxminan normal bo'lganda yaxshi; uzun dumli, ya'ni ba'zan juda katta qiymat chiqadigan ma'lumotda MAD va IQR chidamliroq. Xavfsizlik telemetriyasi (trafik hajmi, hodisalar soni) ko'pincha aynan shunday.
+NIST e-Handbook tarqalishni o'lchashning bir necha usulini beradi: variance va standart og'ish, median absolute deviation, interquartile range. Standart og'ish ma'lumot normal taqsimotga yaqin bo'lganda yaxshi; uzun dumli, ya'ni ba'zan juda katta qiymat chiqadigan ma'lumotda MAD va IQR chidamliroq. Xavfsizlik telemetriyasi (trafik hajmi, hodisalar soni) ko'pincha aynan shunday.
 
 - **Mediana:** saralangan qiymatlarning o'rtasi.
 - **MAD:** har qiymatning medianadan uzoqligi olinadi, shu uzoqliklarning medianasi.
 - **O'zgartirilgan z-score** (Iglewicz va Hoaglin): `M = 0.6745 * (x - mediana) / MAD`. NIST sahifasi `|M| > 3.5` bo'lgan kuzatuvlarni mumkin bo'lgan chetga chiqqanlar deb belgilashni tavsiya sifatida keltiradi.
 
-Muhim cheklov: bu testlar ma'lumot taxminan normal taqsimlangan deb faraz qiladi. Telemetriya odatda normal emas, shuning uchun 3.5 - boshlang'ich nuqta, qonun emas. NIST outlier'ni ko'r-ko'rona o'chirishni ham tavsiya qilmaydi: xato ekanini isbotlay olmasangiz, u ma'lumot.
+Muhim cheklov: bu testlar ma'lumot normal taqsimotga yaqin deb faraz qiladi. Telemetriya odatda normal emas, shuning uchun 3.5 - boshlang'ich nuqta, qonun emas. NIST outlier'ni ko'r-ko'rona o'chirishni ham tavsiya qilmaydi: xato ekanini isbotlay olmasangiz, u ma'lumot.
 
 ### Percentil
 

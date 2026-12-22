@@ -190,7 +190,7 @@ NIST SP 800-61r3 `RS.AN-03` voqealar ketma-ketligi va ildiz sababni aniqlashni, 
 
 > **Ta'lim maqsadida.** Bu yerdagi parol purkash (password spraying) va dispetcher akkauntiga kirish sintetik log. Bunday amalni ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Real tizimda xodim yozuvlarini faqat vakolat va zarur hajm doirasida ko'ring (O'RQ-547, 10 va 19-moddalar, kurs talqini). Batafsil: 2-dars.
 
-Avval faktlar. Hodisa `password-spray` stsenariysidan, `seed` o'zgarmas.
+Avval faktlar. Hodisa `password-spray` ssenariysidan, `seed` o'zgarmas.
 
 ```soc run
 const d = soc.day({ date: "2026-03-03", seed: 7, scenarios: ["password-spray"] });

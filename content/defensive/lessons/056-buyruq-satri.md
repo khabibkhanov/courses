@@ -13,6 +13,8 @@ sources:
     note: "Script block logging va Protected Event Logging, EventID 4104 va Operational kanali, maxfiy ma'lumot xavfi"
   - id: attack-t1027
     note: "Obfuscation: kodlash va siqish, T1027.010 Command Obfuscation"
+  - id: ms-cmdline-audit
+    note: "4688 ga buyruq satrini qo'shadigan siyosat standart holatda yoqilmagani va maxfiy ma'lumot haqidagi ogohlantirish"
 quiz:
   - q: "Alert: `powershell.exe -EncodedCommand ...` bajarildi. Bu nimani isbotlaydi?"
     options:

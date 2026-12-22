@@ -242,6 +242,35 @@ Uch mustaqil belgi birga keldi: davriylik, yagona mijoz va yangi manzil (nomi ya
 
 Bu natija ham hukm emas. Tahlilchi yozadi: "`ws-117` 05:16 dan 06:46 gacha (UTC) `203.0.113.45:443` ga medianasi 59.8 s bo'lgan intervalda 90 marta ulandi; nom `avtopark-hujjat.test`; mijoz bitta; jarayon hali tekshirilmagan". Keyingi qadam EDR yoki Sysmon'da shu ulanishni ochgan jarayonni topish (53-dars) va boshlanish sababini (pochta, yuklab olish) qidirish.
 
+### Tanaffus va oyna
+
+Ikki da'voni kichik sun'iy flow to'plamida tekshiramiz: mediana va MAD uyqu tanaffusiga chidamli, oyna uzunligi esa qaysi davr ko'rinishini belgilaydi. `10.20.10.104` har 60 soniyada ulanadi va o'rtada 40 daqiqa uxlaydi, `10.20.10.106` esa har 4 soatda bir marta ulanadi:
+
+```soc run
+const T = soc.time.parse("2026-03-02T00:00:00Z");
+const oqim = (t: number, src: string, dst: string) => ({ d: soc.make.flow(t, src, dst, 443, { out: 500, in: 300 }) });
+const uyqu = Array.from({ length: 30 }, (_, i) => oqim(T + i * 60 + (i >= 15 ? 2400 : 0), "10.20.10.104", "198.51.100.20"));
+const siyrak = Array.from({ length: 42 }, (_, i) => oqim(T + i * 4 * 3600, "10.20.10.106", "198.51.100.30"));
+const iv = uyqu.slice(1).map((x, i) => x.d.t - uyqu[i].d.t);
+const orta = iv.reduce((a, b) => a + b, 0) / iv.length;
+const ogish = Math.sqrt(iv.reduce((a, b) => a + (b - orta) ** 2, 0) / iv.length);
+const s = soc.net.spread(iv);
+console.log(`o'rtacha ${orta.toFixed(0)} s, standart og'ish ${ogish.toFixed(0)} s, mediana ${s.median} s, MAD ${s.mad} s`);
+const hammasi = soc.dataset([...uyqu, ...siyrak]).events;
+for (const kun of [1, 7]) {
+  const r = soc.net.beacons(hammasi.filter((e) => e.t < T + kun * 86400));
+  console.log(`${kun} kunlik oyna:`, r.map((x) => `${x.src} (${x.count} ta, ${x.interval} s)`).join(", "));
+}
+```
+
+```text
+o'rtacha 143 s, standart og'ish 438 s, mediana 60 s, MAD 0 s
+1 kunlik oyna: 10.20.10.104 (30 ta, 60 s)
+7 kunlik oyna: 10.20.10.106 (42 ta, 14400 s), 10.20.10.104 (30 ta, 60 s)
+```
+
+Bitta tanaffus o'rtachani 60 dan 143 soniyaga siljitdi va standart og'ishni o'rtachadan uch barobar katta qildi, mediana va MAD esa o'zgarmadi. Bir kunlik oynada siyrak ulanish atigi 6 ta, ya'ni standart `minCount` (10) dan kam va natijada yo'q. Yetti kunlik oynada u 42 ta ulanish va 14400 soniyalik interval bilan chiqadi. Himoyachi shu sababli qisqa va uzun oynali hisobni birga yuritadi.
+
 ### Mashq: tekshiruv navbati
 
 ```soc run

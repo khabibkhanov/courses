@@ -140,6 +140,18 @@ Xato ham shu yerda yashirin. Tahlilchi vosita ko'rsatgan faylni oladi, hash'ini 
 
 Fayl ajratish faqat tarmoqda ochiq ko'ringan trafikda ishlaydi. TLS ichidan kalitsiz hech narsa chiqmaydi (47-dars). NIST hujumchining shaxsini aniqlash ko'pincha birinchi darajali vazifa emasligini ham aytadi: avval hujumni to'xtatish va tiklash.
 
+### Ulanishni tanlash
+
+Yozuvni boshidan oxirigacha o'qimang. Hodisani belgilang (NIST ko'pincha alert yoki foydalanuvchi shikoyatidan boshlanishini aytadi), keyin toraytiring:
+
+1. vaqt oralig'i: alert vaqtidan oldin va keyin bir necha daqiqa, soat og'ishini hisobga olib;
+2. manzillar: ichki host va proxy yoki DNS logida ko'ringan tashqi manzil;
+3. ulanishlar ro'yxati: holat va hajm bo'yicha, eng katta javoblardan boshlab, lekin kichiklarini tashlamang;
+4. tanlangan ulanishni yig'ish va obyektlarni ajratish;
+5. boshqa ulanishlarda shu manzil yoki shu hash yo'qligini tekshirish.
+
+Har qadamda qo'llagan filtringizni yozib boring. Boshqa tahlilchi xuddi shu yozuvdan xuddi shu natijaga kela olishi kerak (103-dars).
+
 ### Vositalar
 
 Wireshark'da **Follow Stream** tanlangan suhbatning ilova ko'rinishini yig'ib beradi, **Export Objects** esa tanlangan protokol (masalan HTTP) oqimlaridan yig'ilgan obyektlarni diskka saqlaydi. Zeek'ning `files.log` i fayl haqidagi yozuv: `fuid` (fayl identifikatori), `uid` (ulanish bilan bog'), `source`, `depth`, `mime_type`, `filename`, `seen_bytes`, `total_bytes`, `missing_bytes`. `md5`, `sha1`, `sha256` hash analizatorlari yoqilganda paydo bo'ladi.
@@ -174,6 +186,14 @@ Tarmoqdan ajratilgan faylning SHA-256 i diskdagi fayl hash'iga teng bo'lsa, ikka
 - tenglik yo'lni isbotlamaydi: diskda shu tarkib boshqa yo'l bilan kelgan bo'lishi mumkin, vaqt tartibini tekshiring;
 - farq aloqa yo'qligini isbotlamaydi: fayl diskda o'zgartirilgan, ochilgan arxivdan chiqqan yoki yozuvni antivirus karantinga olgan bo'lishi mumkin;
 - to'liq bo'lmagan fayl hash'i solishtirishga yaramaydi.
+
+### Zeek hisoblagichlari
+
+`seen_bytes` fayl tahliliga berilgan baytlar, `total_bytes` fayl to'liq hajmi (ma'lum bo'lsa), `missing_bytes` tahlil paytida butunlay o'tkazib yuborilgan baytlar, masalan paket tashlanishi tufayli. `timedout` tahlil kutish vaqtidan oshganini, `parent_fuid` fayl boshqa konteyner fayldan ajratilganini bildiradi. Hash'ni ishlatishdan oldin `missing_bytes` nol ekanini, `total_bytes` berilgan bo'lsa `seen_bytes` bilan tengligini tekshiring. `total_bytes` yo'q bo'lsa, to'liqlik e'lon qilingan uzunlikdan emas, ulanishning yopilishidan baholanadi va bu zaifroq dalil.
+
+### Shifrlangan trafikdan nima qoladi
+
+TLS ulanishida tarkib yopiq, lekin forensik ma'lumot yo'qolmaydi: boshlanish va davomiylik, har yo'nalishdagi hajm, `ClientHello` dagi server nomi va mijoz xususiyatlari (47-dars), DNS so'rovi va proxy'dagi `CONNECT` yozuvi. Ulardan "shu vaqtda shu stansiya shu nomli serverdan shu hajmda ma'lumot oldi" deb yozish mumkin. "Shu fayl yuklandi" deb yozish mumkin emas: buni host dalili isbotlaydi.
 
 ### NAT xaritasi
 
@@ -227,7 +247,7 @@ Real tarmoqda keyingi qadam: `uid` orqali `conn` va `http` yozuvlarini, vaqt orq
 
 ### Capture buzilsa
 
-Endi bitta yozuvning to'rt nusxasini solishtiramiz: to'liq, segmentsiz, boshi kesilgan va ziddiyatli.
+Endi bitta yozuvning to'rt nusxasini solishtiramiz: to'liq, o'rtasi teshik, birinchi segmenti yo'q va ziddiyatli.
 
 ```soc run
 const N = soc.net, me = "10.20.10.117", srv = "203.0.113.45";
@@ -244,7 +264,7 @@ const show = (label: string, list: typeof pk) => {
 };
 show("to'liq capture", pk);
 show("bitta segment yo'q", pk.filter((p) => p !== data[2]));
-show("boshi yo'q (o'rtadan)", pk.filter((p) => p !== data[0]));
+show("birinchi segment yo'q", pk.filter((p) => p !== data[0]));
 const d = N.packet.decode(data[2])!;
 const begona = d.payload.slice().fill(88);
 const soxta = N.packet.tcp({ t: d.t + 0.0001, src: srv, dst: me, sport: 80, dport: 50100, flags: "PA", seq: d.seq, ack: d.ack, payload: begona });
@@ -255,7 +275,7 @@ show("zid nusxa oldin kelgan", [...pk, { ...soxta, t: d.t - 0.0001 }]);
 ```text
 to'liq capture: 214 bayt, teshik 0, ziddiyat 0, fayl to'liq ad703cd8
 bitta segment yo'q: 214 bayt, teshik 1, ziddiyat 0, fayl to'liq emas
-boshi yo'q (o'rtadan): 214 bayt, teshik 1, ziddiyat 0, fayl ajratilmadi
+birinchi segment yo'q: 214 bayt, teshik 1, ziddiyat 0, fayl ajratilmadi
 zid nusxa keyin kelgan: 214 bayt, teshik 0, ziddiyat 1, fayl to'liq ad703cd8
 zid nusxa oldin kelgan: 214 bayt, teshik 0, ziddiyat 1, fayl to'liq 730d4874
 ```
@@ -294,6 +314,22 @@ check("boshqa hash", () => holat({}, [d({ sha256: "h2" })]) === "topilmadi");
 ```
 
 Xulosa matni shunday tuziladi: "05:15 UTC da `ws-117` `avtopark-hujjat.test` dan `varaqa.docm` olgan (fayl to'liq, SHA-256 ...). Shu hash'li fayl stansiyaning `Downloads` katalogida 05:15 dan keyin yaratilgan. Fayl ochilgani host telemetriyasi bilan alohida tekshiriladi." Tarmoq dalili yuklashni, disk dalili mavjudlikni, process telemetriyasi ishga tushishni ko'rsatadi: har biri faqat o'z qismiga javob beradi.
+
+### Manfiy natija
+
+"Boshqa stansiyalar bu manzilga ulanmagan" degan gap faqat ko'rgan nuqtangiz uchun to'g'ri. Sensor qaysi segmentlarni ko'radi, mobil va uydagi qurilmalar trafigi undan o'tadimi, saqlash muddati hodisa boshini qoplaydimi, shularni tekshiring. Qoplamagan joy bo'lsa, gapni "tekshirilgan manbalarda ko'rinmadi" deb yozing va manbalarni sanang. Bir xil savolni DNS va flow loglariga ham bering: ular odatda paket yozuvidan uzoqroq saqlanadi va kengroq nuqtani qoplaydi.
+
+### Hisobot qatori qanday bo'ladi
+
+| Maydon | Namuna |
+|---|---|
+| Manba | `capture.pcap`, SHA-256, sensor va interfeys |
+| Ulanish | vaqt (UTC), ikkala uch, `uid` |
+| Obyekt | so'rov, nom, hajm, SHA-256, `complete` holati |
+| Usul | vosita va versiya, qo'llangan filtr |
+| Cheklov | teshik soni, ziddiyat, shifrlangan yoki yozilmagan qism |
+
+Bu jadval qayta tekshirish uchun yetarli bo'lsin: fayl nomini yozib, hash'ini va vositani yozmaslik keyingi tahlilchini noldan boshlashga majbur qiladi.
 
 ## Qachon qo'llamaslik kerak
 

@@ -57,10 +57,10 @@ quiz:
   - q: "Vendor \"XDR\" deb atagan mahsulot taklif qildi. Eng foydali savol qaysi?"
     options:
       - "Nomida XDR bormi"
-      - "Qaysi ma'lumotni yig'adi, qancha saqlaydi, o'z loglarimizni qabul qiladimi va qanday amal bajara oladi"
       - "Ekranda nechta grafik bor"
+      - "Qaysi ma'lumotni yig'adi, qancha saqlaydi, o'z loglarimizni qabul qiladimi va qanday amal bajara oladi"
       - "Bir yilda nechta alert chiqaradi"
-    answer: 1
+    answer: 2
     explain: "XDR atamasi mahsulotlar orasida turlicha ishlatiladi (52-dars). Qaror uchun qamrov, saqlash, ochiqlik va javob imkoniyati kerak, nom va grafik emas."
 task:
   title: "Saqlash qatlamlari: hajm va yoshga qarab joy"

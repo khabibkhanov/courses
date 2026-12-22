@@ -117,7 +117,7 @@ task:
 
 ## Muammo
 
-Soat 10:20 da buxgalteriya xodimi yozadi: "Ish haqi haqidagi xat shubhali tuyuldi, lekin havolani bosib qo'ydim". Xat bir nechta kishiga kelgan. Navbatchining vazifasi uch savolga tez javob berish: bu xat nima, kim oldi va kim bosdi, nimani tozalash kerak.
+Soat 10:20 da IT bo'limidagi backend dasturchi yozadi: "Ish haqi haqidagi xat shubhali tuyuldi, lekin havolani bosib qo'ydim". Xat bir nechta kishiga kelgan. Navbatchining vazifasi uch savolga tez javob berish: bu xat nima, kim oldi va kim bosdi, nimani tozalash kerak.
 
 Ko'p xato shu yerda tug'iladi. Tahlilchi havolani o'z brauzerida ochib ko'radi. "From" nomiga ishonadi. Bitta qutidan xatni o'chirib alertni yopadi, qolgan oluvchilar va foydalanuvchi qurilmasi esa tekshirilmay qoladi. Bu darsda xavfsiz va tartibli triage'ni o'rganamiz.
 

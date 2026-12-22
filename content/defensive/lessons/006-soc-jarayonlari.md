@@ -251,7 +251,7 @@ Qadamlarda "tekshiring" so'zi yetarli emas: qayerda va qanday natija nimani angl
 
 Avtopark SOC'ida kunduzi ikki-uch kishi bor, tunda bitta on-call. Bunday jamoada jarayon shunday soddalashadi: navbat bitta, severity uch-to'rt darajali, L1 va L2 roli navbatchiga, incident lead roli SOC yetakchisiga beriladi, u bo'lmasa oldindan tayinlangan zaxiraga. Qoida bitta: rolni kim bajarayotgani har doim ma'lum bo'lsin. Bir odam ikki rolda bo'lsa, muhim o'zgartirishdan oldin ikkinchi odamning, masalan tizim egasining, tasdig'i olinadi.
 
-Kechalik stsenariy: 22:07Z da alert keladi (mahalliy vaqtda 03:07), navbatchi kartani ochadi, egasiga xabar yuboradi, javob yo'qligi va crown jewel emasligini, lekin kirish muvaffaqiyatli ekanini yozadi, severity qo'yadi va runbook bo'yicha eskalatsiya qiladi. Ertalab kunduzgi smena shu kartadan davom etadi, hech kimga qo'ng'iroq qilib "nima bo'lgandi" deb so'ramaydi.
+Tungi ssenariy: 22:07Z da alert keladi (mahalliy vaqtda 03:07), navbatchi kartani ochadi, egasiga xabar yuboradi, javob yo'qligi va crown jewel emasligini, lekin kirish muvaffaqiyatli ekanini yozadi, severity qo'yadi va runbook bo'yicha eskalatsiya qiladi. Ertalab kunduzgi smena shu kartadan davom etadi, hech kimga qo'ng'iroq qilib "nima bo'lgandi" deb so'ramaydi.
 
 ## Misol: karta va playbook
 

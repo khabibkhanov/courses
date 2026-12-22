@@ -226,6 +226,32 @@ Natija ikki nazoratning chegarasini aniq ko'rsatadi. Rate limit ssenariydagi 45 
 
 Oxirgi ikki qator false positive'ni ko'rsatadi: talaba uyushmasi haqidagi oddiy qidiruv ball 5 olib bloklandi. Bunday holda butun qoidani o'chirish emas, shu yo'l uchun tor istisno (laboratoriyada `exclude: [{ id: 1001, path: "/api/v1/search" }]`) va ilova parametrlangan so'rov ishlatishini tasdiqlash. Laboratoriyaning qoidalari ataylab sodda va raqamlari o'zimizniki, ular CRS qoidalari emas.
 
+### Kalit tanlovi
+
+Qimmat hisobot endpoint'iga 200 ta manbadan bir daqiqada 600 ta so'rov keladi, shu vaqtda 20 ta mijoz xaritani odatdagidek so'raydi. Bir xil trafikni ikki kalit bilan cheklaymiz:
+
+```soc run
+const T = soc.time.parse("2026-03-06T06:00:00Z");
+const sorov = (t: number, n: number, path: string) => ({ d: soc.make.web(t, `198.51.100.${n}`, "GET", path, 200, 900, "AvtoparkMobile/4.2") });
+const web = soc.dataset([
+  ...Array.from({ length: 600 }, (_, i) => sorov(T + i / 10, 1 + (i % 200), "/api/v1/report")),
+  ...Array.from({ length: 60 }, (_, i) => sorov(T + i, 201 + (i % 20), "/api/v1/track")),
+]).events;
+const yol = (e: { data: Record<string, unknown> }) => String(e.data.path);
+for (const [nom, o] of [["manba IP", { rate: 0.2, burst: 5 }], ["endpoint", { rate: 2, burst: 20, key: yol }]] as const) {
+  const { limited } = soc.net.rateLimit(web, o);
+  const soni = (p: string) => limited.filter((e) => yol(e) === p).length;
+  console.log(`${nom}: hisobot ${soni("/api/v1/report")}/600, xarita ${soni("/api/v1/track")}/60 cheklandi`);
+}
+```
+
+```text
+manba IP: hisobot 0/600, xarita 0/60 cheklandi
+endpoint: hisobot 461/600, xarita 0/60 cheklandi
+```
+
+Manba bo'yicha cheklov hech narsani kesmadi: har manzil daqiqada atigi 3 ta so'rov yubordi. Endpoint kaliti hisobot yukini uning sig'imiga tushirdi va xaritaga tegmadi. Narxi ham ko'rinadi: endpoint kaliti hisobotni so'ragan qonuniy mijozni hujumchidan ajratmaydi, u faqat orqadagi resursni asraydi. Shuning uchun akkaunt yoki API kalit bo'yicha cheklov va kesh bilan birga ishlatiladi.
+
 ### Mashq: cheklovchini yozing
 
 ```soc run

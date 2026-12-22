@@ -57,10 +57,10 @@ quiz:
   - q: "Namespace'ga Pod Security `baseline` majburiy qilindi. Nimani kafolatlaydi?"
     options:
       - "Secret o'qishni ham to'sadi"
-      - "Yangi pod'larda ma'lum imtiyoz oshirish sozlamalarini rad etadi; RBAC, tarmoq va runtime nazorati alohida"
-      - "Barcha hujumni to'xtatadi"
       - "Ishlayotgan pod'larni avtomatik o'chiradi"
-    answer: 1
+      - "Barcha hujumni to'xtatadi"
+      - "Yangi pod'larda ma'lum imtiyoz oshirish sozlamalarini rad etadi; RBAC, tarmoq va runtime nazorati alohida"
+    answer: 3
     explain: "Pod Security Standards pod spec'iga tegishli. Kim secret o'qiy olishi RBAC masalasi."
 task:
   title: "Pod spec'idagi xavfli sozlamalar"
@@ -171,7 +171,7 @@ Kubernetes uch profil belgilaydi: `Privileged` (cheklovsiz), `Baseline` (ma'lum 
 4. Yaratilgan pod, rol bog'lanishi va boshqa obyektlarni qidiring.
 5. Node darajasiga chiqish ehtimoli bo'lsa, node ham tekshiriladi.
 
-### Triaj: kim, qayerdan, odatdami
+### Triage: kim, qayerdan, odatdami
 
 Kubernetes signali ko'pincha qonuniy avtomatlashtirishdan keladi, shuning uchun hukmdan oldin uch savolga javob kerak.
 
@@ -254,7 +254,7 @@ Request, oddiy pod: sa-pod-create/high
 Request, privileged: privileged-pod/critical
 ```
 
-Birinchi ikkisi bir xil signal beradi: model oddiy spec va yozilmagan spec'ni farqlamaydi. Tahlilchi ham farqlamasligi mumkin, shuning uchun "tanani yozganmizmi" savoli tekshiruv ro'yxatida turishi kerak.
+Birinchi ikkisi bir xil signal beradi: model oddiy spec va yozilmagan spec'ni farqlamaydi. Tahlilchi ham farqlamasligi mumkin, shuning uchun "tanani yozganmizmi" savoli tekshiruv ro'yxatida turishi kerak. Modelning yana bir ko'r nuqtasi: `privileged-pod` qoidasi `privileged` belgisini faqat asosiy `containers` ichidan qidiradi, `initContainers`, `ephemeralContainers`, `hostIPC` va qo'shimcha capability'larni ko'rmaydi. Mashqda shu bo'shliqni yopasiz.
 
 Endi konteyner ichidagi signallar. Quyidagi yozuvlar Falco formati emas, uning g'oyasini ko'rsatuvchi o'quv shakli.
 
@@ -278,7 +278,7 @@ Oddiy ilova jarayoni jim, qolgan uchtasi har xil sababdan ko'tarildi. Audit `exe
 
 ### Xulosani qanday yozamiz
 
-Bu misolda isbotlangani: `api-sa` tokeni bilan uch namespace'ning secret'lari so'ralgan, birida ro'yxat qaytgan, bitta pod ichiga exec ochilgan va pod yaratilgan. Isbotlanmagani: token qanday qo'lga kiritilgan, exec ichida nima qilingan (bu uchun runtime yozuvi kerak) va yaratilgan pod nima uchun ishlatilgan. Hisobotda ikkalasini alohida yozing. Signal yo'qligi tinch kunda nol chiqqani ham qoidalar to'liq degani emas: u faqat shu sintetik kunda yolg'on ijobiy yo'qligini ko'rsatadi.
+Bu misolda isbotlangani: `api-sa` tokeni bilan uch namespace'ning secret'lari so'ralgan, birida ro'yxat qaytgan, bitta pod ichiga exec ochilgan va pod yaratilgan. Isbotlanmagani: token qanday qo'lga kiritilgan, exec ichida nima qilingan (bu uchun runtime yozuvi kerak) va yaratilgan pod nima uchun ishlatilgan. Hisobotda ikkalasini alohida yozing. Tinch kunda signal soni nol chiqqani ham qoidalar to'liq degani emas: bu faqat shu sintetik kunda yolg'on ijobiy yo'qligini ko'rsatadi.
 
 ### Mashq: pod spec'ini tekshiring
 
