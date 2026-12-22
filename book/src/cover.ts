@@ -151,7 +151,7 @@ h1{line-height:1;font-weight:700;letter-spacing:-.025em;margin-top:.3in}
 .g{position:absolute;pointer-events:none;z-index:5}
 .g.line{border:0 dashed #ff3b6b}
 .g.box{border:1.5px dashed #333;background:#fff;color:#333;font:9pt "IBM Plex Sans";display:flex;align-items:center;justify-content:center}
-${guides ? "" : ".g{display:none}"}`;
+${guides ? "" : ".g{display:none !important}"}`;
 
 /** To'liq o'ram: bleed + orqa + qalinlik + old + bleed. Chegaralar faqat preview uchun. */
 function wrapHtml(cfg: BookConfig, vol: Vol, all: Vol[], pages: number, guides: boolean) {
