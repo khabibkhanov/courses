@@ -1,0 +1,76 @@
+- term: SIEM
+  uz: "Turli manbalardan hodisalarni yig'ib, qidirish, korrelyatsiya va alert qoidalarini bajaradigan markaziy tizim."
+  course: defensive
+  lesson: 22
+- term: SOAR
+  uz: "Alert bo'yicha takroriy qadamlarni (boyitish, chipta ochish, tasdiqli javob amali) playbook orqali avtomatlashtiradigan tizim."
+  course: defensive
+  lesson: 22
+- term: data lake
+  uz: "Katta hajmdagi xom yoki yarim tuzilgan ma'lumotni arzon saqlab, keyin turli vositalar bilan o'qiladigan ombor."
+  course: defensive
+  lesson: 22
+- term: schema on write
+  uz: "Maydonlar tuzilishi ma'lumot yozilayotganda qo'llanadigan yondashuv: qidiruv tez, ammo parsing oldindan to'g'ri bo'lishi kerak."
+  course: defensive
+  lesson: 22
+- term: schema on read
+  uz: "Maydonlar so'rov paytida ajratiladigan yondashuv: xom yozuv saqlanadi, har qidiruv qo'shimcha ish qiladi."
+  course: defensive
+  lesson: 22
+- term: ReDoS
+  uz: "Regex dvigateli ayrim kirishlarda juda ko'p variantni sinab, protsessorni band qilib qo'yadigan xizmat ko'rsatishdan mahrum qilish holati."
+  course: defensive
+  lesson: 23
+- term: grok
+  uz: "Nomlangan tayyor andozalar yordamida log qatoridan maydon ajratadigan regex ustidagi yozuv usuli."
+  course: defensive
+  lesson: 23
+- term: parse foizi
+  uz: "Kelgan hodisalarning qancha qismi kerakli maydonlarga muvaffaqiyatli ajratilganini ko'rsatadigan o'lchov."
+  course: defensive
+  lesson: 23
+- term: backtracking
+  uz: "Regex dvigatelining moslik topilmaganda ortga qaytib boshqa variantni sinashi."
+  course: defensive
+  lesson: 23
+- term: normalizatsiya
+  uz: "Turli manbalardagi bir ma'noli maydon va qiymatlarni yagona nom va ko'rinishga keltirish."
+  course: defensive
+  lesson: 24
+- term: ECS
+  uz: "Elastic Common Schema: hodisa maydonlari uchun umumiy nomlar va ruxsat etilgan qiymatlar to'plami."
+  course: defensive
+  lesson: 24
+- term: OCSF
+  uz: "Open Cybersecurity Schema Framework: xavfsizlik hodisalarini kategoriya va klasslarga ajratadigan ochiq sxema."
+  course: defensive
+  lesson: 24
+- term: enrichment
+  uz: "Hodisaga aktiv, xodim, geolokatsiya yoki tahdid indikatori kabi kontekst maydonlarini qo'shish."
+  course: defensive
+  lesson: 25
+- term: DHCP lease
+  uz: "Manzilning qaysi qurilmaga qaysi vaqt oralig'ida berilgani haqidagi yozuv."
+  course: defensive
+  lesson: 25
+- term: geolokatsiya
+  uz: "IP manzil tegishli tarmoq bloki bo'yicha mamlakat yoki shaharni baholash; odamning aniq joyini bildirmaydi."
+  course: defensive
+  lesson: 25
+- term: retro hunt
+  uz: "Yangi indikator yoki bilim paydo bo'lganda uni eski hodisalar bo'yicha orqaga qarab qidirish."
+  course: defensive
+  lesson: 25
+- term: timechart
+  uz: "Hodisalarni teng vaqt qutilariga bo'lib, har quti bo'yicha agregat hisoblaydigan so'rov bosqichi."
+  course: defensive
+  lesson: 26
+- term: distinct count
+  uz: "Guruh ichidagi takrorlanmaydigan qiymatlar sonini hisoblaydigan agregat."
+  course: defensive
+  lesson: 26
+- term: pipe
+  uz: "Har bosqich oldingisining natijasini `|` belgisi orqali oladigan so'rov yozish usuli."
+  course: defensive
+  lesson: 26

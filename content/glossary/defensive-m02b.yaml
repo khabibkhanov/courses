@@ -1,0 +1,101 @@
+- term: "Sysmon"
+  uz: "Windows'da process yaratilishi, tarmoq ulanishi va fayl amallari kabi batafsil hodisalarni event logga yozadigan Microsoft xizmati va drayveri; nima yozilishi konfiguratsiya bilan belgilanadi."
+  course: defensive
+  lesson: 15
+- term: "IMPHASH"
+  uz: "Ijroiy faylning import jadvalidan hisoblanadigan xesh; umumiy importli namunalarni guruhlashga yordam beradi, faylni yagona aniqlamaydi."
+  course: defensive
+  lesson: 15
+- term: "process telemetriyasi"
+  uz: "Process kim tomonidan, qaysi buyruq satri va ota process bilan ishga tushgani haqidagi yozuvlar oqimi."
+  course: defensive
+  lesson: 15
+- term: "access log"
+  uz: "Web yoki proxy server har so'rov uchun yozadigan qator: manzil, vaqt, so'rov, status va hajm."
+  course: defensive
+  lesson: 16
+- term: "log injection"
+  uz: "Foydalanuvchi kiritgan ma'lumot orqali logga soxta qator yoki maydon qo'shilishi; kirishni tozalash va strukturali yozish bilan oldi olinadi."
+  course: defensive
+  lesson: 16
+- term: "strukturali log"
+  uz: "Maydonlari nom bilan ajratilgan (masalan JSON) log yozuvi; parsing va qidiruvni ishonchli qiladi."
+  course: defensive
+  lesson: 16
+- term: "X-Forwarded-For"
+  uz: "Proxy zanjiridagi mijoz manzillarini yozadigan HTTP header; uni mijoz o'zi yubora oladi, shuning uchun faqat ishonchli proxy qo'shgan qism dalil bo'ladi."
+  course: defensive
+  lesson: 16
+- term: "NetFlow"
+  uz: "Tarmoq uskunasi oqimlar (kim, kimga, qaysi port, qancha bayt) haqida yuboradigan yozuv formati; paket mazmunini saqlamaydi."
+  course: defensive
+  lesson: 17
+- term: "IPFIX"
+  uz: "Flow ma'lumotini eksport qilish uchun IETF standarti (RFC 7011)."
+  course: defensive
+  lesson: 17
+- term: "flow yozuvi"
+  uz: "Umumiy xususiyatli paketlar to'plamining jamlangan tavsifi: manzillar, portlar, protokol, vaqt va hajm."
+  course: defensive
+  lesson: 17
+- term: "management event"
+  uz: "CloudTrail'da resurslarni boshqarish amallari (masalan rol yaratish) haqidagi hodisa."
+  course: defensive
+  lesson: 18
+- term: "data event"
+  uz: "Resurs ichidagi amallar (masalan obyektni o'qish) haqidagi CloudTrail hodisasi; default yozilmaydi."
+  course: defensive
+  lesson: 18
+- term: "userIdentity"
+  uz: "CloudTrail yozuvida chaqiruvchi kimligini tavsiflaydigan blok: tur, ARN, kalit id va sessiya konteksti."
+  course: defensive
+  lesson: 18
+- term: "Event history"
+  uz: "CloudTrail'da hech narsa sozlamasdan ko'rinadigan oxirgi 90 kunlik management eventlar ro'yxati."
+  course: defensive
+  lesson: 18
+- term: "backpressure"
+  uz: "Qabul qiluvchi ulgurmaganini yuqoridagi bosqichlarga uzatadigan signal; manba sekinlashadi yoki ma'lumotni o'zida ushlab turadi."
+  course: defensive
+  lesson: 19
+- term: "at-least-once"
+  uz: "Tasdiq kelmaguncha qayta yuboradigan yetkazish kafolati: yo'qotishni kamaytiradi, dublikat berishi mumkin."
+  course: defensive
+  lesson: 19
+- term: "at-most-once"
+  uz: "Yuborib, tasdiq kutmaydigan yetkazish: dublikat bo'lmaydi, lekin ma'lumot jim yo'qolishi mumkin."
+  course: defensive
+  lesson: 19
+- term: "disk buferi"
+  uz: "Yuborilmagan hodisalarni diskda saqlaydigan navbat; agent qayta ishga tushganda davom etish imkonini beradi."
+  course: defensive
+  lesson: 19
+- term: "hash zanjiri"
+  uz: "Har yozuv xeshi oldingi xeshni ham qamraydigan tuzilma; tahrir va o'rtadan o'chirishni ko'rsatadi."
+  course: defensive
+  lesson: 20
+- term: "Object Lock"
+  aliases: ["S3 Object Lock"]
+  uz: "S3 obyekt versiyasini belgilangan muddat yoki muddatsiz o'chirish va ustidan yozishdan himoyalaydigan imkoniyat."
+  course: defensive
+  lesson: 20
+- term: "WORM"
+  uz: "Write once, read many: bir marta yozilib, keyin o'zgartirilmaydigan saqlash modeli."
+  course: defensive
+  lesson: 20
+- term: "legal hold"
+  uz: "Muddati yo'q, faqat aniq olib tashlanganda bekor bo'ladigan saqlash qulfi."
+  course: defensive
+  lesson: 20
+- term: "EPS"
+  uz: "Events per second: sekundiga keladigan hodisalar soni; bufer, litsenziya va sig'imni hisoblashda ishlatiladi."
+  course: defensive
+  lesson: 21
+- term: "GB/kun"
+  uz: "Bir kunda yig'iladigan log hajmi: EPS, o'rtacha hodisa hajmi va 86400 ko'paytmasi."
+  course: defensive
+  lesson: 21
+- term: "sovuq qatlam"
+  uz: "Kam qidiriladigan eski loglar uchun arzon va sekinroq saqlash darajasi."
+  course: defensive
+  lesson: 21

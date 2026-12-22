@@ -56,7 +56,7 @@ const RULES: Record<Course["format"], (l: Lesson, raw: string, course: Course) =
       if (!hs.some((h) => h.startsWith(s))) e.push(`"## ${s}" bo'limi yo'q`);
     if (words(l.body) < 1100) e.push(`qisqa: ${words(l.body)} so'z`);
     // pg/sql bloklari PostgreSQL kursida, net (laboratoriya) bloklari tarmoqlar kursida asosiy kod hisoblanadi.
-    const extra = course.slug === "postgres" ? "|pg|sql" : course.slug === "networking" ? "|net" : course.slug === "linux" ? "|os" : course.slug === "devops" ? "|ops" : course.slug === "offensive" ? "|pt" : "";
+    const extra = course.slug === "postgres" ? "|pg|sql" : course.slug === "networking" ? "|net" : course.slug === "linux" ? "|os" : course.slug === "devops" ? "|ops" : course.slug === "offensive" ? "|pt" : course.slug === "defensive" ? "|soc" : "";
     const code = new RegExp("```(ts|tsx|js|typescript|go|rust" + extra + ")[ \\t\\n]");
     if (!code.test(l.body)) e.push(`ts/tsx/go/rust${extra.replaceAll("|", "/")} kod bloki yo'q`);
     return e;

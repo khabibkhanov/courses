@@ -1,0 +1,105 @@
+- term: password spraying
+  aliases: []
+  uz: "Kam sonli keng tarqalgan parolni ko'p akkauntga sinab ko'rish: har bir akkauntga urinish kam, shuning uchun bitta akkaunt bo'yicha chegara uni ko'rmaydi."
+  course: defensive
+  lesson: 62
+- term: credential stuffing
+  aliases: []
+  uz: "Boshqa joydan sizib chiqqan login va parol juftliklarini avtomatik sinab ko'rish; parolni qayta ishlatish odatiga tayanadi."
+  course: defensive
+  lesson: 62
+- term: brute force
+  aliases: []
+  uz: "Parol yoki sirni ko'p marta sinab topishga urinish; logda bitta manbadan ko'p muvaffaqiyatsiz kirish sifatida ko'rinadi."
+  course: defensive
+  lesson: 62
+- term: DCSync
+  aliases: []
+  uz: "Domain controller replikatsiya huquqlaridan foydalanib katalog sirlarini so'rash; himoyachi buni domain controller bo'lmagan subyektning replikatsiya huquqi ishlatilishidan ko'radi."
+  course: defensive
+  lesson: 63
+- term: Kerberoasting
+  aliases: []
+  uz: "Ko'p xizmat akkaunti uchun servis ticket so'rab, ularning parolini oflayn tanlashga urinish; 4769 hodisalaridagi g'ayrioddiy to'plam bilan seziladi, uzun tasodifiy parol, gMSA va AES bilan kamaytiriladi."
+  course: defensive
+  lesson: 63
+- term: SACL
+  aliases: []
+  uz: "Obyektga qaysi amallar audit qilinishini belgilaydigan ro'yxat; u bo'lmasa 4662 va 5136 kabi hodisalar yozilmaydi."
+  course: defensive
+  lesson: 63
+- term: break-glass
+  aliases: ["favqulodda kirish akkaunti"]
+  uz: "Oddiy kirish yo'li ishlamay qolganda ishlatiladigan favqulodda akkaunt: alohida saqlanadi, sinab turiladi va har ishlatilishi alert beradi."
+  course: defensive
+  lesson: 64
+- term: Protected Users
+  aliases: []
+  uz: "Active Directory'dagi guruh: a'zolarga NTLM, zaif shifrlash va delegatsiya kabi yo'llarni cheklaydi; servis va kompyuter akkauntlari qo'shilmaydi."
+  course: defensive
+  lesson: 64
+- term: imtiyozli kirish
+  aliases: []
+  uz: "Tizimni boshqarish yoki keng ma'lumotga ta'sir qilish huquqi bilan bajariladigan kirish; alohida akkaunt, qurilma va kuzatuv talab qiladi."
+  course: defensive
+  lesson: 64
+- term: push fatigue
+  aliases: []
+  uz: "Foydalanuvchiga ketma-ket MFA tasdiq so'rovlarini yuborib, charchatib yoki adashtirib tasdiqlashga majbur qilishga urinish."
+  course: defensive
+  lesson: 65
+- term: impossible travel
+  aliases: []
+  uz: "Ikki kirish joyi orasidagi masofa va vaqt real harakatga sig'masligi belgisi; VPN va mobil tarmoq tufayli yolg'on signal beradi."
+  course: defensive
+  lesson: 65
+- term: token replay
+  aliases: []
+  uz: "Boshqa joyda berilgan sessiya cookie'si yoki tokenini qayta ishlatib, qayta autentifikatsiyasiz kirish."
+  course: defensive
+  lesson: 65
+- term: continuous access evaluation
+  aliases: []
+  uz: "Resurs tokenni muddati tugashini kutmasdan bekor qilish kabi hodisalarga qarab qayta baholaydigan mexanizm."
+  course: defensive
+  lesson: 65
+- term: SPF
+  aliases: ["Sender Policy Framework"]
+  uz: "Domen nomidan xat yuborishga ruxsat etilgan serverlarni DNS'da e'lon qilish va ulangan IP'ni tekshirish standarti."
+  course: defensive
+  lesson: 66
+- term: DKIM
+  aliases: ["DomainKeys Identified Mail"]
+  uz: "Xat sarlavhalari va tanasini domen kaliti bilan imzolash; qabul qiluvchi imzoni DNS'dagi ochiq kalit bilan tekshiradi."
+  course: defensive
+  lesson: 66
+- term: DMARC
+  aliases: []
+  uz: "SPF yoki DKIM natijasining From domeniga mosligini tekshiradigan va domen egasining siyosati hamda hisobot manzilini e'lon qiladigan standart."
+  course: defensive
+  lesson: 66
+- term: ARC
+  aliases: ["Authenticated Received Chain"]
+  uz: "Vositachi serverlar ko'rgan autentifikatsiya natijasini imzolangan zanjir sifatida saqlaydigan tajriba maqomidagi protokol."
+  course: defensive
+  lesson: 66
+- term: o'xshash domen
+  aliases: []
+  uz: "Haqiqiy domenga ko'rinishi yoki nomi bilan taqlid qilib ro'yxatdan o'tkazilgan domen."
+  course: defensive
+  lesson: 67
+- term: ishonch chegarasi
+  aliases: []
+  uz: "Xat sarlavhalarida o'z serverlaringiz qo'shgan qism bilan yuboruvchi to'qib yozishi mumkin bo'lgan qism orasidagi chegara."
+  course: defensive
+  lesson: 67
+- term: punycode
+  aliases: []
+  uz: "Xalqaro harfli domen nomini DNS uchun xn-- bilan boshlanadigan ASCII ko'rinishida yozish usuli."
+  course: defensive
+  lesson: 67
+- term: Reply-To
+  aliases: []
+  uz: "Javob qaysi manzilga yuborilishini ko'rsatadigan sarlavha; From'dan farq qilishi tekshirishga sabab."
+  course: defensive
+  lesson: 67

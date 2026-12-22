@@ -1,0 +1,69 @@
+- term: file integrity monitoring
+  aliases: [FIM]
+  uz: "Muhim fayllarning ma'lum yaxshi holati (mazmun digesti va atributlari) bilan joriy holatini solishtirib, o'zgarishlarni ko'rsatadigan nazorat."
+  course: defensive
+  lesson: 57
+- term: o'zgarish oynasi
+  uz: "Rejali ish uchun tiket, vaqt oralig'i va yo'llar bilan oldindan belgilangan muddat; FIM shovqinini kamaytiradi, lekin o'zgarish qonuniyligining isboti emas."
+  course: defensive
+  lesson: 57
+- term: baseline muhri
+  aliases: [muhr]
+  uz: "Baseline o'zgartirilmaganini tekshirish uchun maxfiy kalit bilan hisoblangan HMAC yoki raqamli imzo; kalit kuzatilayotgan hostda saqlanmaydi."
+  course: defensive
+  lesson: 57
+- term: application allowlisting
+  aliases: [allowlisting, allowlist, whitelisting]
+  uz: "Faqat oldindan ruxsat etilgan dasturlar bajarilishi, qolgani rad etilishi tamoyilidagi nazorat."
+  course: defensive
+  lesson: 58
+- term: publisher qoidasi
+  aliases: [publisher qoidalari]
+  uz: "Faylni raqamli imzosidagi ishlab chiqaruvchi bo'yicha ruxsat beradigan yoki rad etadigan qoida; yangilanishga chidamli, lekin qamrovi keng."
+  course: defensive
+  lesson: 58
+- term: ASR qoidalari
+  aliases: [attack surface reduction]
+  uz: "Microsoft Defender'da ma'lum xavfli xulqlarni (masalan ofis dasturidan child process) bloklaydigan yoki audit qiladigan qoidalar to'plami."
+  course: defensive
+  lesson: 58
+- term: hardening
+  uz: "Tizimda faqat ish uchun zarur imkoniyatni qoldirib, keraksizini o'chirish va qolganini cheklash."
+  course: defensive
+  lesson: 59
+- term: configuration drift
+  aliases: [drift]
+  uz: "Tizimning haqiqiy sozlamasi vaqt o'tishi bilan kelishilgan baseline'dan uzoqlashishi."
+  course: defensive
+  lesson: 59
+- term: systemd sandboxing
+  aliases: [sandboxing]
+  uz: "Unit faylidagi direktivalar bilan xizmat processining fayl tizimi, imtiyoz va syscall imkoniyatlarini cheklash."
+  course: defensive
+  lesson: 59
+- term: statik tahlil
+  uz: "Faylni ishga tushirmasdan hash, tuzilma, satrlar va sarlavha bo'yicha ko'rish."
+  course: defensive
+  lesson: 60
+- term: magic number
+  aliases: [magic baytlar]
+  uz: "Fayl boshidagi formatni bildiruvchi xos baytlar; kengaytmaga qaramasdan haqiqiy turni aniqlashda ishlatiladi."
+  course: defensive
+  lesson: 60
+- term: Certificate Table
+  uz: "PE faylda raqamli imzo ma'lumoti joylashuvini ko'rsatuvchi jadval; borligi imzo to'g'riligini isbotlamaydi."
+  course: defensive
+  lesson: 60
+- term: ransomware
+  uz: "Ma'lumotni shifrlab yoki boshqacha qulflab, tiklash evaziga to'lov talab qiladigan hujum; ko'pincha ma'lumotni oshkor qilish tahdidi ham qo'shiladi."
+  course: defensive
+  lesson: 61
+- term: canary fayl
+  uz: "Oddiy ishda tegilmaydigan joyga qo'yilgan soxta fayl; unga amal bo'lishi erta ogohlantirish beradi, o'zi himoya qilmaydi."
+  course: defensive
+  lesson: 61
+- term: o'zgarmas nusxa
+  aliases: [immutable]
+  uz: "Belgilangan muddat davomida o'zgartirib yoki o'chirib bo'lmaydigan zaxira nusxa."
+  course: defensive
+  lesson: 61

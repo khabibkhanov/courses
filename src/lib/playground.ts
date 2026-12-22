@@ -17,6 +17,8 @@ export const RUN_LANGS = {
   ops: "ops",
   // Offensive security kursi laboratoriyasi: TypeScript + tayyor `pt` kutubxonasi (src/lib/ptlab).
   pt: "pt",
+  // Defensive security kursi laboratoriyasi: TypeScript + tayyor `soc` kutubxonasi (src/lib/soclab).
+  soc: "soc",
   c: "c",
   html: "html",
   go: "go",
@@ -42,7 +44,7 @@ export type PlaygroundSpec = {
 };
 
 /** Test bloki faqat shu tillarda: check(nom, () => shart) yordamchisi bilan. */
-export const TESTABLE: RunLang[] = ["python", "js", "ts", "html", "pg", "net", "os", "ops", "pt"];
+export const TESTABLE: RunLang[] = ["python", "js", "ts", "html", "pg", "net", "os", "ops", "pt", "soc"];
 
 /** Test bloki tili: html sahifasi testlari JavaScript'da yoziladi (```js test). */
 export const testLang = (lang: RunLang): RunLang => (lang === "html" ? "js" : lang);

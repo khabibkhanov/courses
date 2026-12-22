@@ -1,0 +1,84 @@
+- term: zero trust
+  aliases: [zero trust'ni]
+  uz: "Tarmoqdagi joylashuv yoki aktiv egaligiga qarab ishonch bermaydigan yondashuv. Har resursga kirish sessiya oldidan subyekt va qurilma bo'yicha tekshiriladi (NIST SP 800-207)."
+  course: defensive
+  lesson: 42
+- term: policy enforcement point
+  aliases: [PEP]
+  uz: "Kirish qarorini amalda ijro qiladigan nuqta, masalan identity-aware proxy, API gateway yoki host agenti. Qarorni alohida qaror nuqtasi (PDP) chiqaradi."
+  course: defensive
+  lesson: 42
+- term: soyada qolgan qoida
+  aliases: [shadowed rule]
+  uz: "Undan oldinroq turgan kengroq qoida hamma trafigini ushlab qolgani uchun hech qachon ishlamaydigan firewall qoidasi."
+  course: defensive
+  lesson: 42
+- term: egress filtering
+  uz: "Tarmoqdan tashqariga chiqayotgan trafikni ruxsat ro'yxati bo'yicha saralash. Buzilgan hostning tashqariga ulanishini cheklaydi."
+  course: defensive
+  lesson: 42
+- term: offload
+  uz: "Tarmoq kartasi checksum kabi ishlarni host o'rniga bajarishi. Shu sabab hostning o'zida olingan capture'da checksum noto'g'ri ko'rinishi mumkin."
+  course: defensive
+  lesson: 43
+- term: Follow Stream
+  uz: "Wireshark'da bitta ulanish paketlarini sequence raqami bo'yicha yig'ib, uzluksiz oqim sifatida ko'rsatadigan amal."
+  course: defensive
+  lesson: 43
+- term: asimmetrik marshrut
+  uz: "Suhbatning ikki yo'nalishi turli yo'ldan o'tishi. Sensor faqat bir tomonni ko'rib, oqimni to'liq yig'a olmasligi mumkin."
+  course: defensive
+  lesson: 43
+- term: IDS
+  aliases: [IDS'ni]
+  uz: "Trafik yoki hodisalarni kuzatib, shubhali belgida alert beradigan tizim. O'zi trafikni to'xtatmaydi."
+  course: defensive
+  lesson: 44
+- term: IPS
+  aliases: [IPS'ni]
+  uz: "Trafik yo'lida turib, qoidaga mos kelganini to'xtata oladigan tizim. Noto'g'ri qoida ishlayotgan xizmatni ham uzib qo'yadi."
+  course: defensive
+  lesson: 44
+- term: fail-open
+  aliases: [fail-closed]
+  uz: "Inline qurilma yiqilganda trafikning tekshirilmay o'tishi. Aksi, trafikning to'xtashi, fail-closed deyiladi."
+  course: defensive
+  lesson: 44
+- term: sticky buffer
+  uz: "Suricata qoidasida keyingi qidiruv shartlarini bitta protokol maydoniga, masalan HTTP URI'ga, bog'laydigan kalit so'z."
+  course: defensive
+  lesson: 44
+- term: conn.log
+  aliases: [conn.log'dan]
+  uz: "Zeek'ning har ulanish uchun bitta qator yozadigan logi: ikki tomon manzili, xizmat, davomiylik, baytlar va holat."
+  course: defensive
+  lesson: 45
+- term: conn_state
+  uz: "Zeek conn.log dagi ulanish qanday boshlanib, qanday tugaganini bildiradigan qisqa belgi, masalan S0, REJ, SF."
+  course: defensive
+  lesson: 45
+- term: capture_loss.log
+  uz: "Zeek sensori trafikning qancha qismini o'tkazib yuborganini baholaydigan log. Jim loglarni talqin qilishdan oldin tekshiriladi."
+  course: defensive
+  lesson: 45
+- term: DNS tunneling
+  aliases: [DNS tunnel]
+  uz: "Buyruq yoki ma'lumotni DNS so'rov va javoblari ichiga joylab uzatish. Himoyachi uni nom uzunligi, noyoblik va hajm belgilaridan qidiradi."
+  course: defensive
+  lesson: 46
+- term: DGA
+  uz: "Domain generation algorithm: zararli dastur boshqaruv domenlarini algoritm bilan yasashi. Ko'p NXDOMAIN javobi uning belgilaridan biri."
+  course: defensive
+  lesson: 46
+- term: RPZ
+  uz: "Response Policy Zone: resolver ma'lum nom yoki manzillar uchun javobni siyosat bo'yicha o'zgartiradigan maxsus zona."
+  course: defensive
+  lesson: 46
+- term: sinkhole
+  uz: "Zararli nom so'ralganda haqiqiy manzil o'rniga himoyachi boshqaradigan manzilni qaytarish. Zararlangan hostlarni ham ko'rsatadi."
+  course: defensive
+  lesson: 46
+- term: protective DNS
+  uz: "So'ralgan nom va qaytgan javobni tahdid ma'lumoti bilan solishtirib, shubhalisini bloklaydigan yoki yo'naltiradigan resolver xizmati."
+  course: defensive
+  lesson: 46

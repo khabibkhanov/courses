@@ -14,6 +14,8 @@ const LABS = {
   ops: { src: "../src/lib/opslab/lib.ts", out: "../src/lib/opslab/prelude.generated.ts", constName: "OPS_PRELUDE" },
   // ```pt run - Offensive security (pentest) kursi
   pt: { src: "../src/lib/ptlab/lib.ts", out: "../src/lib/ptlab/prelude.generated.ts", constName: "PT_PRELUDE" },
+  // ```soc run - Defensive security (SOC) kursi: `pt` dunyosi va modellari ustiga quriladi
+  soc: { src: ["../src/lib/ptlab/lib.ts", "../src/lib/soclab/lib.ts"], out: "../src/lib/soclab/prelude.generated.ts", constName: "SOC_PRELUDE" },
 };
 
 const toJs = (rel) => {
@@ -24,14 +26,16 @@ const toJs = (rel) => {
     .trim();
 };
 
+const sources = (lab) => ["../src/lib/labkit.ts", lab.src].flat();
+
 export function labPrelude(name) {
   const lab = LABS[name];
   if (!lab) throw new Error(`Noma'lum laboratoriya: ${name}`);
-  return `${toJs("../src/lib/labkit.ts")}\n${toJs(lab.src)}\n`;
+  return `${sources(lab).map(toJs).join("\n")}\n`;
 }
 
 const fileFor = (name) =>
-  `// Avtomatik yaratilgan: node scripts/build-labs.mjs (manba: src/lib/labkit.ts + ${LABS[name].src.slice(3)}). Qo'lda o'zgartirmang.\nexport const ${LABS[name].constName} = ${JSON.stringify(labPrelude(name))};\n`;
+  `// Avtomatik yaratilgan: node scripts/build-labs.mjs (manba: ${sources(LABS[name]).map((s) => s.slice(3)).join(" + ")}). Qo'lda o'zgartirmang.\nexport const ${LABS[name].constName} = ${JSON.stringify(labPrelude(name))};\n`;
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {
   const check = process.argv.includes("--check");
