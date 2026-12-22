@@ -49,3 +49,7 @@ __pycache__/
 /*.db
 /*.csv
 .scratch/
+
+# kitob build
+/book/dist/
+/book/.cache/
