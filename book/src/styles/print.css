@@ -50,6 +50,7 @@ h5 { font-size: 1em; margin: 1em 0 0.3em; }
 .title-page .book-title { font: 700 34pt "IBM Plex Sans"; margin-top: 1.6in; margin-bottom: 0.2in; }
 .title-page .book-subtitle { font: 400 14pt "IBM Plex Sans"; color: #333; margin-bottom: 0.4in; }
 .volume { font: 600 14pt "IBM Plex Sans"; text-align: center; }
+.title-page .volume { text-align: left; }
 .title-page .book-author { font: 600 14pt "IBM Plex Sans"; margin-top: 2.4in; }
 .copyright { break-before: left; font-size: 0.85em; padding-top: 4.8in; }
 .copyright p { margin-bottom: 0.6em; }
