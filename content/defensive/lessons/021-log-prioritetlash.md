@@ -22,48 +22,48 @@ quiz:
     explain: "50 * 800 * 86400 = 3 456 000 000 bayt, ya'ni 3.46 GB. EPS va hodisa hajmi birga hisoblanadi: faqat EPS yetmaydi."
   - q: "Byudjet yetmayapti. Hamkasbingiz eng katta manbani (DNS) butunlay o'chirishni taklif qildi. Birinchi savol?"
     options:
-      - "DNS kimga yoqadi?"
-      - "Qaysi aniqlashlar va tergov savollari shu manbaga bog'liq va ularni boshqa manba qoplaydimi?"
-      - "Qaysi format tezroq?"
-      - "Disk qanchaga tushadi?"
+      - "DNS loglarini oxirgi marta kim va qachon qidiruvda ochib ko'rgan?"
+      - "Unga qaysi aniqlash va savollar bog'liq, boshqa manba qoplaydimi?"
+      - "DNS loglarini ixchamroq formatga o'tkazib, hajmini qancha qisqartirsa bo'ladi?"
+      - "Issiq qatlam diski yiliga qancha turadi va arxivga o'tkazish arzonroqmi?"
     answer: 1
     explain: "Manba faqat hajmi bilan baholanmaydi: u qaysi savolga javob berishi muhim. O'chirishdan oldin filtrlash, qisqa issiq muddat yoki arzon qatlam ham ko'riladi."
   - q: "Aniqlash loyihasi orqaga qarab tanlanadi. To'g'ri tartib?"
     options:
       - "Hamma logni yig'ib, keyin qoida o'ylash"
-      - "Eng arzon manbadan boshlash"
-      - "Tahdid va aniqlashni tanlash, unga kerak ma'lumot tarkibini yozish, keyin manbani ulash"
-      - "Vendor ro'yxatini ko'chirish"
+      - "Eng arzon manbadan boshlab, byudjet tugaguncha navbatdagisini qo'shib borish"
+      - "Aniqlashni tanlash, kerakli maydonlarni yozish, keyin manbani ulash"
+      - "Vendor tavsiya qilgan manbalar ro'yxatini ulab, qoidalarini standart holda yoqish"
     answer: 2
     explain: "ATT&CK detection strategy sahifalari har analytics uchun log manbalarini ko'rsatadi. Bu 'nega yig'amiz' savoliga javob beradi."
   - q: "`soc.logs.choose` kabi ochko'z (greedy) usul natijasi haqida nima to'g'ri?"
     options:
-      - "Har doim eng optimal"
-      - "Qiymatlarni o'zi o'lchaydi"
-      - "Byudjetni hisobga olmaydi"
-      - "Tez va foydali taxmin, lekin optimal yechim kafolatlanmaydi; qiymat bahosi sizniki"
+      - "Har doim optimal: hamma kombinatsiyani solishtirib chiqadi"
+      - "Manba qiymatini alertlar tarixidan o'zi o'lchab, bahoni yangilaydi"
+      - "Byudjetga qaramay, qiymati eng yuqori manbalarning hammasini oladi"
+      - "Foydali taxmin, ammo optimal emas; qiymat bahosi esa sizniki"
     answer: 3
     explain: "Usul qiymat/hajm nisbati bo'yicha tanlaydi. Manbalar bir-birini qoplashi va qiymat bahosi noaniqligini odam hisobga oladi."
   - q: "Manba byudjetdan tashqarida qoldi. Keyingi eng muhim qadam?"
     options:
-      - "Uni qayta eslamaslik"
-      - "Qaysi aniqlashlar ishlamasligini, kim qabul qilganini va qachon qayta ko'rilishini yozish"
-      - "Rahbarga aytmaslik"
-      - "Loglarni qo'lda nusxalash"
+      - "Manbani jadvaldan olib tashlash"
+      - "Ko'rinmay qoladigan aniqlashlar, qaror egasi va sanasini yozish"
+      - "Byudjet qarorini keyingi yilgacha rahbarga aytmaslik"
+      - "Loglarni har kuni qo'lda nusxalash"
     answer: 1
     explain: "Ochiq bo'shliq yozilmasa, hamma uni yopilgan deb o'ylaydi. Qaror egasi va muddati bo'lishi shart."
   - q: "Issiq qatlam 30 kun, jami saqlash 365 kun. Hajmni yarimga kamaytirish (filtrlash) oylik xarajatga qanday ta'sir qiladi?"
     options:
       - "Faqat ingest narxi kamayadi"
-      - "Hech narsa o'zgarmaydi"
-      - "Ingest, issiq va sovuq saqlashning hammasi proporsional kamayadi"
-      - "Faqat sovuq qatlam kamayadi"
+      - "Oylik xarajat o'zgarmaydi, chunki qatlamlar muddati 30 va 365 kunligicha qoladi"
+      - "Ingest, issiq va sovuq xarajatning hammasi proporsional kamayadi"
+      - "Faqat sovuq qatlam kamayadi, chunki filtr arxivga o'tishda qo'llanadi"
     answer: 2
     explain: "Model bo'yicha uch xarajat ham GB ga bog'liq. Amalda litsenziya, minimal to'lov va qidiruv narxi boshqacha bo'lishi mumkin."
 task:
   title: "Byudjet ichida qamrovni tanlash"
   prompt: |
-    `pick(sources, budgetGb)` funksiyasini yozing. Har manbada `name`, `gb` (GB/kun) va `detects` (shu manba yopadigan aniqlashlar ro'yxati) bor. Har qadamda byudjetga sig'adigan manbalar ichidan **hali yopilmagan yangi aniqlashlar soni / gb** eng katta bo'lganini oling. Yangi aniqlash qo'shmaydigan manba olinmaydi. Natija: tanlangan nomlar ro'yxati, tanlash tartibida.
+    `pick(sources, budgetGb)` funksiyasini yozing. Har manbada `name`, `gb` (GB/kun) va `detects` (shu manba yopadigan aniqlashlar ro'yxati) bor. Har qadamda byudjetga sig'adigan manbalar ichidan **hali yopilmagan yangi aniqlashlar soni / gb** eng katta bo'lganini oling. Yangi aniqlash qo'shmaydigan manba olinmaydi. Nisbat teng bo'lsa, ro'yxatda oldin turgan manba olinadi. Natija: tanlangan nomlar ro'yxati, tanlash tartibida.
 
     Starter faqat eng kichik manbalardan boshlaydi.
   lang: ts

@@ -20,36 +20,36 @@ sources:
 quiz:
   - q: "Bitta foydalanuvchiga 14 daqiqada 14 ta push so'rovi keldi, hammasi rad etildi, keyin o'sha manbadan bittasi tasdiqlandi. Nima xulosa chiqadi?"
     options:
-      - "Foydalanuvchi telefonida tugmani noto'g'ri bosgan, yopish kerak"
-      - "Hech qanday xavf yo'q, chunki MFA ishladi"
-      - "Parol allaqachon hujumchida va tasdiqlangan sessiya uniki bo'lishi mumkin: sessiyalarni bekor qilish, parolni almashtirish va sessiyada qilingan amallarni tekshirish"
-      - "Faqat manba IP'ni bloklash yetarli"
+      - "Foydalanuvchi tugmani adashib bosgan: 14 ta rad javobi uning hushyorligini ko'rsatadi, alertni yopish kerak"
+      - "MFA oxirgi so'rovgacha ishlagan, akkaunt uchun faqat foydalanuvchiga eslatma yuborish yetarli"
+      - "Parol buzilgan, sessiya begona bo'lishi mumkin: sessiyani bekor qilish, parol almashtirish, amallarni tekshirish"
+      - "So'rovlar bitta manbadan kelgan, shuning uchun shu IP'ni bloklash sessiyani ham uzadi va hodisa yopiladi"
     answer: 2
     explain: "Bu oqimda push parol to'g'ri kiritilgandan keyin keladi, shuning uchun parol buzilgan deb hisoblanadi. Tasdiqlash esa bosimga chidolmaslik natijasi bo'lishi mumkin. IP bloklash berilgan sessiyani o'chirmaydi."
   - q: "Xodim ofisdan kirdi, 20 daqiqadan keyin VPN provayder manzilidan (boshqa mamlakat) kirdi. Impossible travel chiqdi va `excused` = `VPN`. To'g'ri yondashuv?"
     options:
-      - "Belgini ko'rib alertni darhol o'chirish"
-      - "VPN izohini hisobga olib tekshirish: VPN kompaniyanikimi, qurilma tanishmi, MFA qanday o'tgan"
-      - "Akkauntni bloklash"
-      - "Geolokatsiyani butunlay o'chirish"
+      - "`excused` qo'yilgani uchun alertni false positive deb yopish va shu foydalanuvchini istisnoga qo'shish"
+      - "VPN kompaniyaniki yoki begonaligini, qurilma tanishligini va MFA qanday o'tganini tekshirish"
+      - "Tezlik chegaradan oshgani isbot, akkauntni darhol bloklab, keyin foydalanuvchidan so'rash"
+      - "Geolokatsiyani qoidadan olib tashlab, faqat muvaffaqiyatsiz MFA natijalarini kuzatishda davom etish"
     answer: 1
     explain: "`excused` - geolokatsiya ishonchsiz degani, xavfsiz degani emas: hujumchi ham VPN ishlatadi. Qaror qurilma, MFA turi va keyingi harakatlar asosida qabul qilinadi."
   - q: "Parol almashtirildi, lekin o'g'irlangan refresh token bekor qilinmadi. Modelda nima bo'ladi?"
     options:
-      - "Sessiya darhol tugaydi"
-      - "Faqat access token tugaydi va sessiya shu bilan yopiladi"
-      - "Hech qanday token bo'lmaydi"
-      - "Refresh token yashayveradi va undan yangi access token olinishi mumkin, shuning uchun sessiyalar alohida bekor qilinadi"
+      - "Parol almashgan zahoti hamma token bekor bo'ladi va hujumchining sessiyasi darhol tugaydi"
+      - "Access token muddati tugagach refresh token ham u bilan birga tugaydi va sessiya shu bilan yopiladi"
+      - "Keyingi access token olishda server yangi parolni so'raydi, shuning uchun eski refresh token ishlamaydi"
+      - "Refresh token yashayveradi va yangi access token olib beraveradi: uni alohida bekor qilish kerak"
     answer: 3
     explain: "Parol almashtirish o'z-o'zidan sessiya va refresh tokenlarni bekor qilishi shart emas. Mahsulotga qarab farq qiladi, shuning uchun bekor qilish alohida, aniq qadam sifatida bajariladi va tekshiriladi."
   - q: "Sessiyalar bekor qilindi, lekin hujumchi yana 40 daqiqa ma'lumot o'qiy oldi. Eng ehtimoliy sabab?"
     options:
-      - "Berilgan access token muddati tugaguncha yaroqli, resurs bekor qilishni o'zi tekshirmaydi"
-      - "Log soati noto'g'ri"
-      - "Bekor qilish hech qachon ishlamaydi"
-      - "MFA o'chirilgan"
+      - "Oldin berilgan access token muddati tugaguncha yaroqli va resurs bekor qilishni tekshirmaydi"
+      - "Bekor qilish buyrug'i faqat interaktiv sessiyalarga ta'sir qiladi, token bilan ochilganiga emas"
+      - "Bekor qilish MFA usuli almashtirilmaguncha kuchga kirmaydi, parol bosqichi esa ochiq qoladi"
+      - "Resurs logidagi vaqt IdP soatidan 40 daqiqa orqada, aslida o'qish bekor qilishdan oldin bo'lgan"
     answer: 0
-    explain: "Access token odatda o'zini o'zi tekshiriladigan qisqa muddatli ruxsat. Darhol to'xtashi uchun resurs bekor qilishni tekshirishi kerak (masalan continuous access evaluation)."
+    explain: "Access token odatda markaziy serverga so'rov yubormasdan tekshiriladigan qisqa muddatli ruxsat. Darhol to'xtashi uchun resurs bekor qilishni tekshirishi kerak (masalan continuous access evaluation)."
   - q: "Qaysi MFA turi phishing sahifasi orqali kodni yoki tasdiqni olib o'tishga eng chidamli?"
     options:
       - "SMS kod"
@@ -60,10 +60,10 @@ quiz:
     explain: "FIDO2/WebAuthn javobni sayt domeniga bog'laydi, soxta domendagi sahifa undan foydalana olmaydi. Boshqa usullarda kod yoki tasdiq uchinchi tomon orqali uzatilishi mumkin."
   - q: "`sessionId` bitta, lekin IP ikki marta o'zgargan, qurilma va mamlakat bir xil. Bu signalni qanday baholaysiz?"
     options:
-      - "Aniq token o'g'irligi"
-      - "Kuchsiz signal: mobil tarmoq va proxy IP'ni o'zgartiradi; qurilma, mamlakat va interaktiv kirish bilan birga ko'riladi"
-      - "Hech qachon tekshirilmaydi"
-      - "Sessiya cookie'si eskirgan"
+      - "Aniq token o'g'irligi: bitta `sessionId`da IP o'zgarishi boshqa mijoz tokenni ishlatayotganini isbotlaydi"
+      - "Kuchsiz signal: mobil tarmoq va proxy ham IP'ni o'zgartiradi, shuning uchun boshqa belgilar bilan ko'riladi"
+      - "Signal emas: qurilma va mamlakat bir xil bo'lsa, bunday sessiyani keyin ham tekshirish shart bo'lmaydi"
+      - "Sessiya cookie'si muddati tugab qayta berilgan: IP faqat yangi cookie olinganda almashadi"
     answer: 1
     explain: "IP o'zgarishi yolg'iz o'zi ko'p qonuniy sabablarga ega. Kuchli signal bir nechta o'lchov birga o'zgarishi yoki sessiyaning interaktiv kirishsiz paydo bo'lishi."
 task:
@@ -244,7 +244,7 @@ maxKmh=900: 1 topilma
 maxKmh=1000: 0 topilma
 ```
 
-Uch dars bor. Birinchisi: `j.nazarov` VPN sababli chiqdi, odatiy false positive. Ikkinchisi: `g.saidova` "mobil operator" izohi bilan chiqdi, lekin ikkinchi manzil Amsterdamdagi hosting; izoh birinchi manzilga tegishli bo'lgani uchun xavfli holatni ham "kechirilgan" deb ko'rsatdi. Izohni o'chirib tashlash sababi emas, tekshirish sababi deb o'qing. Uchinchisi: chegarani 900 dan 1000 ga ko'tarsangiz, 950 km/soatli haqiqiy holat yo'qoladi. Chegaraning o'zi ko'r nuqta yaratadi, shuning uchun yagona signal bilan cheklanmang.
+Uch xulosa chiqadi. Birinchisi: `j.nazarov` VPN sababli chiqdi, odatiy false positive. Ikkinchisi: `g.saidova` "mobil operator" izohi bilan chiqdi, lekin ikkinchi manzil Amsterdamdagi hosting; izoh birinchi manzilga tegishli bo'lgani uchun xavfli holatni ham "kechirilgan" deb ko'rsatdi. Izohni o'chirib tashlash sababi emas, tekshirish sababi deb o'qing. Uchinchisi: chegarani 900 dan 1000 ga ko'tarsangiz, 950 km/soatli haqiqiy holat yo'qoladi. Chegaraning o'zi ko'r nuqta yaratadi, shuning uchun yagona signal bilan cheklanmang.
 
 ### Bekor qilish vaqti
 

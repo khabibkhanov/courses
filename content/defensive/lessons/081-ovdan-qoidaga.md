@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Ov hech qanday zararli iz topmadi. Qaysi natija baribir qimmatli?"
     options:
-      - "Hech biri: ov bekorga ketdi"
-      - "Faqat rahbarga \"tizim xavfsiz\" degan xabar"
-      - "Tekshirilgan doira, baseline, yig'ish bo'shliqlari va takrorlanadigan so'rov yozib qoldirilishi"
-      - "Qidiruv loglarini o'chirib tashlash"
+      - "Hech biri: gipoteza tasdiqlanmagani uchun ov bekor ketgan va yozishga narsa qolmagan"
+      - "Rahbarga tizim xavfsiz degan yozma kafolat, chunki tekshirilgan loglarda iz topilmadi"
+      - "Doira, baseline, yig'ish bo'shliqlari va takrorlanadigan so'rovning yozib qoldirilishi"
+      - "Bo'sh natijali so'rovlarni o'chirish, shunda keyingi tahlilchi boshqa yo'ldan boshlaydi"
     answer: 2
     explain: "Keyingi ov va detection shu yozuvdan boshlanadi. Umumiy xavfsizlik da'vosi esa dalil bermaydi."
   - q: "Ov topilmasi qoidaga aylantirildi, sinovda 5 ta TP, FP yo'q, lekin umumiy hujum hodisalarining recall'i 0.016. Xulosa?"
     options:
-      - "Qoida faqat bitta qadamni qamraydi; o'z qadamida to'liq bo'lishi mumkin, qolgan qadamlar uchun boshqa qoidalar kerak"
-      - "Qoida yaroqsiz va o'chirilishi kerak"
-      - "FP yo'q, demak hujum to'liq qamralgan"
-      - "Recall hisobi hech qachon ma'noga ega emas"
+      - "Qoida butun zanjirning faqat bitta qadamini qamraydi; qolgani uchun boshqa qoidalar kerak"
+      - "Qoida yaroqsiz: umumiy recall past bo'lsa, TP va FP sonidan qat'i nazar o'chirib tashlanadi"
+      - "FP yo'q va 5 ta TP bor, demak butun hujum zanjiri shu qoida bilan qamralgan"
+      - "Recall noto'g'ri hisoblangan: FP nol bo'lsa, recall ham birga teng bo'lishi kerak"
     answer: 0
     explain: "Umumiy recall butun hujum zanjiriga nisbatan o'lchanadi. Qoida o'zi mo'ljallangan qadamga nisbatan baholanishi kerak."
   - q: "Yangi qoida hali ishlab chiqarishda sinalmagan va shovqin berishi mumkin. Sigma `status` qiymati?"
@@ -38,26 +38,26 @@ quiz:
     explain: "Sigma'da experimental - yolg'on natija yoki shovqin berishi mumkin bo'lgan, sinov ostidagi qoida. stable ishlab chiqarishga tayyor, deprecated almashtirilgan."
   - q: "Ovda DNS manbasi yo'qligi aniqlandi. Nima qilinadi?"
     options:
-      - "Gipoteza rad etildi deb yoziladi"
-      - "Jim yopiladi"
-      - "Boshqa manbadan taxmin qilib natija yoziladi"
-      - "\"Aniqlab bo'lmadi\" natijasi va manbani yig'ish bo'yicha egali, muddatli talab yoziladi"
+      - "Gipoteza rad etildi deb yoziladi: bor loglarda iz ko'rinmadi"
+      - "Ov jim yopiladi va DNS manbasi paydo bo'lguncha qaytilmaydi"
+      - "Flow hajmidan DNS mazmuni taxmin qilinib, natija deb yoziladi"
+      - "\"Aniqlab bo'lmadi\" deb yozilib, manbaga egali va muddatli talab qo'yiladi"
     answer: 3
     explain: "Ma'lumotsiz rad etish asossiz. Bo'shliq stakeholder'ga yetkaziladigan alohida natija."
   - q: "Ov natijasi qaysi holatda avtomatik alert qoidasiga aylanmasligi kerak?"
     options:
-      - "Belgi aniq va zararsiz holatlar ma'lum bo'lsa"
-      - "Belgi juda ko'p zararsiz holatda paydo bo'lsa: dashboard yoki davriy hisobot yaxshiroq"
-      - "Qoida uchun sinov yozuvi bor bo'lsa"
-      - "Javob tartibi yozilgan bo'lsa"
+      - "Belgi aniq va zararsiz holatlari ro'yxati kichik bo'lsa"
+      - "Belgi ko'p zararsiz holatda chiqsa: dashboard yoki hisobot yaxshiroq"
+      - "Qoida uchun musbat va manfiy sinov yozuvlari tayyor bo'lib, CI'da o'tayotgan bo'lsa"
+      - "Javob tartibi yozilib, navbatchi qachon eskalatsiya qilishni biladigan bo'lsa"
     answer: 1
     explain: "PEAK har g'ayrioddiy narsaga alert qo'ymaslikni tavsiya qiladi. Shovqinli alert navbatni to'ldiradi va haqiqiysini yashiradi."
   - q: "ADS hujjatidagi Validation bo'limi nimani ko'rsatadi?"
     options:
-      - "Qoidaning narxini"
-      - "Muallif ismini"
-      - "Qoidaning haqiqiy musbat holatni ushlashini qanday takrorlab tekshirishni"
-      - "Faqat false positive ro'yxatini"
+      - "Qoida SIEM'da qancha resurs sarflashi va saqlash narxini"
+      - "Qoidani kim yozgani va qaysi sanada ishga tushirilganini"
+      - "Haqiqiy musbat holatni takrorlab, qoida ishlashini tekshirish usulini"
+      - "Qaysi zararsiz holatlar alert berishi va ularni qanday yopishni"
     answer: 2
     explain: "Palantir ADS true positive validation talab qiladi. Tekshirib bo'lmaydigan qoida qayta ishlanadi yoki tashlanadi."
 task:
@@ -395,7 +395,7 @@ So'rovlarni qoida repozitoriyasiga versiya bilan saqlang: keyingi ov o'sha so'ro
 
 **Har topilmani alert qilish.** Shovqinli qoida navbatni to'ldiradi va haqiqiy signalni yashiradi; 34-darsdagi base rate bu yerda ham ishlaydi.
 
-**Sinovsiz qoida.** Haqiqiy musbat holatni qayta yaratib bo'lmasa, ADS bo'yicha qoida qayta ishlanadi, maydalanadi yoki tashlanadi.
+**Sinovsiz qoida.** Haqiqiy musbat holatni qayta yaratib bo'lmasa, ADS bo'yicha qoida qayta ishlanadi, bo'laklarga ajratiladi yoki tashlanadi.
 
 **Bitta hodisaga moslangan qoida.** Aniq fayl nomi (`whsvc.exe`) yozilgan qoida keyingi safar ishlamaydi. Xulqqa (yo'l va hodisa turi) yozing, indikatorni alohida IOC ro'yxatiga qo'shing (74-dars).
 

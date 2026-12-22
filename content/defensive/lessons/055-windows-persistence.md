@@ -20,42 +20,42 @@ sources:
 quiz:
   - q: "4697 hodisasida `ServiceStartType` qiymati 3. Bu nimani anglatadi?"
     options:
-      - "Servis yuklanishda avtomatik boshlanadi"
-      - "Servis o'chirilgan"
-      - "Qo'lda (manual) ishga tushadi: bu persistence emas, bir martalik bajarish izi ham bo'lishi mumkin"
-      - "Servis drayver"
+      - "Servis har yuklanishda o'zi boshlanadi, ya'ni bu aniq persistence yozuvidir"
+      - "Servis o'chirilgan holatda ro'yxatga olingan va uni endi ishga tushirib bo'lmaydi"
+      - "Qo'lda ishga tushadi: persistence emas, bir martalik bajarish izi bo'lishi ham mumkin"
+      - "Servis kernel drayveri sifatida yuklanadi va oddiy process ro'yxatida ko'rinmaydi"
     answer: 2
     explain: "Jadvalda 2 avtomatik, 3 qo'lda, 4 o'chirilgan. Qo'lda ishga tushadigan servis qayta yuklanishda o'zi boshlanmaydi, lekin o'rnatilish fakti baribir tushuntirilishi kerak."
   - q: "Yozuv imzolangan dasturni ko'rsatadi, fayl esa `AppData` ostida. Xulosa?"
     options:
-      - "Imzo bor, demak xavfsiz"
-      - "`AppData` bo'lgani uchun albatta zararli"
-      - "Tekshirishga hojat yo'q"
-      - "Imzo noshirni ko'rsatadi, niyatni emas; yo'l va noshir kutilganmi, tekshiriladi"
+      - "Imzo bor, demak xavfsiz: imzolangan dastur zararli ish qila olmaydi"
+      - "`AppData` ostidagi har qanday ishga tushish yozuvi zararli, imzo buni o'zgartirmaydi"
+      - "Noshir taniqli bo'lsa, yo'l tekshirilmaydi va yozuv baseline'ga kiradi"
+      - "Imzo noshirni ko'rsatadi, niyatni emas; yo'l va noshir kutilganligi tekshiriladi"
     answer: 3
     explain: "Ba'zi qonuniy dasturlar AppData'da turadi, imzolangan vosita ham suiiste'mol qilinishi mumkin. Ikkala belgi birga kontekst bilan o'qiladi."
   - q: "Security logida 4698 umuman yo'q. Tahlilchi nima deb yozishi mumkin emas?"
     options:
-      - "\"Vazifa yaratilmagan\""
-      - "\"4698 yozilgani yoki yo'qligi audit siyosatiga bog'liq\""
-      - "\"Vazifalar ro'yxati hostdan tekshirildi\""
+      - "\"Bu hostda vazifa yaratilmagani tasdiqlandi\""
+      - "\"4698 yozilishi audit siyosatiga bog'liq\""
+      - "\"Vazifalar ro'yxati hostning o'zidan tekshirildi\""
       - "\"Audit Other Object Access Events holati aniqlanmadi\""
     answer: 0
     explain: "Audit yoqilmagan bo'lsa hodisa yozilmaydi. Yozuv yo'qligi vazifa yo'qligini isbotlamaydi; hostdagi ro'yxat va fayllar tekshiriladi."
   - q: "Besh hostda bir soat ichida bir xil nomli yangi servis paydo bo'ldi. Eng to'g'ri talqin?"
     options:
-      - "Ommaviy bo'lgani uchun rasmiy yangilanish"
-      - "Bitta yoyilish hodisasi bo'lishi mumkin: o'zgarish tiketi bormi, kim o'rnatgan, qaysi manbadan kirgan, qolgan hostlarda ham bormi"
-      - "Har host alohida tekshirilib, bir-biriga bog'lanmaydi"
-      - "Faqat bitta host tekshiriladi"
+      - "Ko'p hostda bir vaqtda chiqqani uchun rasmiy yangilanish, alohida tekshirish shart emas"
+      - "Yoyilish bo'lishi mumkin: tiket, o'rnatgan akkaunt, manba va boshqa hostlar tekshiriladi"
+      - "Har host alohida alert sifatida yopiladi, chunki 4697 hostlar orasida bog'lanish bermaydi"
+      - "Servis nomi bir xil bo'lgani uchun bitta hostni tekshirib, xulosani qolganlariga ko'chirish"
     answer: 1
     explain: "Ommaviylik ikki tomonlama: rasmiy deploy ham, tarqalish ham shunday ko'rinadi. Farqni tiket, akkaunt, yo'l va imzo beradi."
   - q: "Run kaliti `HKCU` ostida. `HKLM` dan farqi nima?"
     options:
-      - "`HKCU` faqat tizim yuklanganda ishlaydi"
-      - "`HKCU` hech qachon zararli bo'lmaydi"
-      - "`HKCU` yozuvi shu foydalanuvchi login qilganda ishlaydi; uni yozish uchun odatda administrator huquqi kerak emas"
-      - "Ikkalasi bir xil"
+      - "`HKCU` yozuvi faqat tizim yuklanganda, hali hech kim login qilmasdan oldin bajariladi"
+      - "`HKCU` yozuvi cheklangan huquqda ishlagani uchun persistence vositasi bo'la olmaydi"
+      - "Shu foydalanuvchi login qilganda ishlaydi; yozish uchun odatda admin huquqi kerak emas"
+      - "Farq faqat saqlanish joyida: ikkalasi ham istalgan foydalanuvchi login qilganda ishlaydi"
     answer: 2
     explain: "Foydalanuvchi o'z daraxtiga yozadi, shuning uchun bu joy oddiy huquq bilan ham ishlatiladi. Tekshiruv barcha foydalanuvchi profillari bo'yicha bo'lishi kerak, faqat joriy sessiya emas."
 task:
@@ -64,7 +64,7 @@ task:
     `level(x, changed)` funksiyasini yozing. `x` - yozuv (`kind`, `target`, `signer`), `changed` - baseline'dagi yozuv o'zgarganmi.
 
     - `"yuqori"`: imzo yo'q va `target` foydalanuvchi yoza oladigan papkada (`Temp`, `AppData`, `ProgramData`, `Users\Public`);
-    - `"o'rta"`: yuqoriga tushmaydigan, lekin imzosi yo'q, skript fayl (`.vbs`, `.js`, `.ps1`, `.bat`, `.cmd`, `.hta`) yoki `kind` qiymati `wmi`;
+    - `"o'rta"`: yuqoriga tushmaydigan, lekin quyidagilardan kamida bittasi to'g'ri: imzosi yo'q, fayl skript (`.vbs`, `.js`, `.ps1`, `.bat`, `.cmd`, `.hta`) yoki `kind` qiymati `wmi`;
     - `"tekshir"`: qolganlardan o'zgargan yozuv;
     - `"past"`: boshqa hammasi.
   lang: ts

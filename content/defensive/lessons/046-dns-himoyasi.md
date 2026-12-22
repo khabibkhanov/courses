@@ -20,50 +20,50 @@ sources:
 quiz:
   - q: "Bitta mijoz soatiga `d4f0a9.static.example.net` kabi 100 ta noyob subdomen so'radi. Tunnel deyishdan oldin nimani tekshirasiz?"
     options:
-      - "Hech narsani, noyob nom yetarli dalil"
-      - "Faqat entropiyani: yuqori bo'lsa tunnel"
-      - "Subdomen uzunligi, TXT ulushi, domen egasi (CDN yoki antivirus) va so'rovlar qayerdan chiqayotganini"
-      - "Domen nomi inglizcha so'zga o'xshaydimi"
+      - "Hech narsani: 100 ta noyob nom tunnel uchun yetarli"
+      - "Faqat entropiyani: yuqori chiqsa, tunnel deb hostni ajratish"
+      - "Nom uzunligi, TXT ulushi, domen egasi va so'rov manbasini"
+      - "Nom lug'at so'ziga o'xshaydimi: o'xshasa zararsiz deb yopish"
     answer: 2
     explain: "CDN va antivirus xizmatlari ham noyob nom ishlab chiqaradi. Hukm bir nechta belgi va kontekstdan chiqadi, istisno esa egasi aniqlangan domenlar uchun yoziladi."
   - q: "Nega DGA'ni (ro'yxatdan o'tgan) domen bo'yicha guruhlab, subdomen sonini sanaydigan qoida ko'rmaydi?"
     options:
-      - "DGA shifrlangan"
-      - "DGA faqat TXT so'rovidan foydalanadi"
-      - "DNS logida DGA yozilmaydi"
-      - "DGA har urinishda boshqa ro'yxatdan o'tgan domen so'raydi: har guruhda bitta nom qoladi"
+      - "DGA so'rovlari shifrlangan bo'lib, resolver logida nom ko'rinmaydi"
+      - "DGA nomlari 63 oktetdan uzun bo'lgani uchun parser ularni tashlaydi"
+      - "DGA javoblari muvaffaqiyatsiz, ular DNS logiga umuman yozilmaydi"
+      - "Har nom alohida ro'yxatdan o'tgan domen: har guruhda bitta nom qoladi"
     answer: 3
     explain: "Tunnel bitta domen ostida ko'p nom beradi, DGA esa ko'p domen. Shuning uchun DGA uchun hisob mijoz bo'yicha, NXDOMAIN bo'lgan noyob domenlar ustida olib boriladi."
   - q: "`NXDOMAIN` va javobsiz so'rov (`rcode` yo'q) farqi?"
     options:
-      - "`NXDOMAIN` \"bunday nom yo'q\" degan javob, javobsizlik esa javob kelmagani yoki ko'rilmagani"
-      - "Farqi yo'q"
-      - "`NXDOMAIN` tarmoq nosozligi"
-      - "Javobsizlik har doim hujum belgisi"
+      - "`NXDOMAIN` - \"nom yo'q\" degan javob, ikkinchisida javob kelmagan"
+      - "Farqi yo'q: ikkalasi ham nom mavjud emasligini tasdiqlaydi"
+      - "`NXDOMAIN` resolver nosozligi, javobsizlik esa domen yo'qligi"
+      - "`NXDOMAIN` RPZ bloki, javobsizlik esa har doim hujum belgisi"
     answer: 0
     explain: "RFC 1035 RCODE 3 nom mavjud emasligini bildiradi. Javobsizlik esa tarmoq, filtr yoki sensor bilan bog'liq bo'lishi mumkin."
   - q: "RPZ orqali domen bloklandi. RPZ logi quyidagilardan qaysi birini ko'rsata olmaydi?"
     options:
-      - "Kim shu nomni so'ragan"
-      - "To'g'ridan-to'g'ri IP bilan ulangan yoki boshqa resolver ishlatgan qurilmani"
-      - "Qaysi qoida ishlagan"
-      - "Qaytarilgan javob turi"
+      - "Shu nomni qaysi mijoz va qachon so'raganini"
+      - "IP bilan ulangan yoki boshqa resolver ishlatgan qurilmani"
+      - "So'ralgan nomga siyosatdagi qaysi trigger va qaysi qoida mos kelganini"
+      - "Mijozga qaytarilgan javob turini (`NXDOMAIN` yoki boshqa)"
     answer: 1
     explain: "Protective DNS faqat o'zidan o'tgan so'rovni ko'radi. CISA hujjati ham IP bilan bevosita yuradigan trafik uni chetlab o'tishini aytadi, shuning uchun firewall va egress nazorati kerak."
   - q: "Sinkhole nima beradi, `NXDOMAIN` dan farqli?"
     options:
-      - "Zararli dasturni o'chiradi"
-      - "Domen egasini almashtiradi"
-      - "Mijozni ichki boshqariladigan manzilga yo'naltirib, keyingi ulanish urinishlarini ham yozib, zararlangan hostlarni topishga yordam beradi"
-      - "Hech qanday farqi yo'q"
+      - "Hostdagi zararli jarayonni to'xtatib, faylini o'chirib beradi"
+      - "Authoritative serverga so'rov yuborib, domenni tortib oladi"
+      - "Keyingi ulanishlarni himoyachi boshqaradigan manzilda ko'rsatadi"
+      - "Faqat mijozdagi xato matni farq qiladi, yangi yozuv hosil bo'lmaydi"
     answer: 2
     explain: "Sinkhole javobi boshqariladigan manzil bo'ladi, unga kelgan ulanishlar qaysi host va qaysi port bilan urinayotganini ko'rsatadi."
   - q: "Bir mijozda 30 daqiqada `wpad.corp.avtopark.test` va `printer.corp.avtopark.test` uchun `NXDOMAIN` ko'p. Eng ehtimolli izoh?"
     options:
-      - "DGA"
-      - "Ma'lumot sizib chiqishi"
-      - "Resolver buzilgan, hujum"
-      - "Ichki avtomatik qidiruv yoki noto'g'ri sozlash: bitta ichki domen, DGA ko'rinishi emas"
+      - "DGA: `NXDOMAIN` ko'pligi algoritm yasagan domenni bildiradi"
+      - "DNS orqali sizib chiqish: nomlarga fayl bo'laklari kodlangan"
+      - "Resolver buzilgan va ichki nomlarga ataylab xato javob beradi"
+      - "Ichki nomlarni avtomatik qidirish yoki noto'g'ri sozlash"
     answer: 3
     explain: "Hisob mijoz bo'yicha **noyob ro'yxatdan o'tgan domenlar** ustida bo'lsa, bu nomlar bitta domenga tegishli va chegaradan o'tmaydi. Lekin sozlash xatosi sababi yozib qo'yiladi."
 task:

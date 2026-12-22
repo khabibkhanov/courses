@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Threshold va suppression farqi nimada?"
     options:
-      - "Farqi yo'q, ikkalasi alert sonini kamaytiradi"
-      - "Threshold alert chiqishidan oldingi shart, suppression esa chiqqan alertning takrorini yubormaydi"
-      - "Suppression qoida mantig'ini o'zgartiradi, threshold esa bildirishnomani"
-      - "Threshold faqat SIEM'da, suppression faqat pochta tizimida ishlaydi"
+      - "Farqi yo'q, chunki ikkalasi ham faqat navbatdagi alert sonini kamaytiradi"
+      - "Threshold signaldan oldingi shart, suppression chiqqan signal takrorini to'xtatadi"
+      - "Suppression qoida mantig'ini o'zgartiradi, threshold esa faqat bildirishnomani"
+      - "Threshold hodisalarni o'chiradi, suppression esa ularni arxivga ko'chiradi"
     answer: 1
     explain: "Threshold qancha hodisadan keyin signal paydo bo'lishini belgilaydi. Suppression signal paydo bo'lgandan keyin ishlaydi: birinchisi yuboriladi, keyingilari sanaladi."
   - q: "Laboratoriyada bostirish kaliti faqat qoida nomi, oyna 3600 s bo'lganda uch zararli manbadan bittasigina ko'rindi. Nega?"
     options:
-      - "Qoida ikki manbani o'tkazib yubordi"
-      - "Loglar kechikib keldi"
-      - "Oyna juda qisqa edi"
-      - "Kalitda manba yo'q: boshqa manbadan kelgan alert birinchisining takrori deb hisoblandi"
+      - "Qoidaning o'zi boshqa ikki manbadan kelgan hodisalarni topa olmadi"
+      - "Ikki manbaning loglari kechikib kelgani uchun oynadan tashqarida qoldi"
+      - "Bir soatlik oyna juda qisqa bo'lib, qolgan manbalar unga sig'madi"
+      - "Kalitda manba yo'q, boshqa manbadan kelgani takror sanaldi"
     answer: 3
     explain: "Bostirish kaliti 'bir xil alert' nimani anglatishini belgilaydi. Kalitga kirmagan maydon farqi yo'qoladi."
   - q: "Chegara 1 dan 10 ga ko'tarilganda zararli alertlar soni o'zgarmadi (3). Savdo qayerda?"
     options:
-      - "Birinchi zararli alert keyinroq chiqadi: laboratoriyada 0 s o'rniga 596 s"
-      - "Hech qanday savdo yo'q"
-      - "FP soni ko'paydi"
-      - "Qoida endi boshqa texnikani ushlaydi"
+      - "Shovqin kamayadi, lekin birinchi zararli alert hujum boshidan ancha kechroq chiqadi"
+      - "Savdo yo'q, chunki yolg'on alert kamayib, zararlilari to'liq saqlandi"
+      - "Yolg'on alertlar soni ko'payib, tahlilchi yuklamasi oshib ketadi"
+      - "Recall tushib, uch zararli manbadan bittasi ko'rinmay qoladi"
     answer: 0
     explain: "Chegara shovqinni kamaytiradi, lekin aniqlash kechikadi. Kechikish davomida hujum davom etadi va muvaffaqiyatga erishishi mumkin."
   - q: "Lateral movement va ransomware izida `host` bo'yicha guruhlash 5 guruh, `user` bo'yicha 2 guruh berdi. Qaysi xulosa to'g'ri?"
     options:
-      - "`user` har doim to'g'ri kalit"
-      - "`host` har doim to'g'ri kalit"
-      - "Bitta maydon butun hodisani bog'lamadi; kalit savolga qarab tanlanadi va tahlilchi guruhlarni birlashtira olishi kerak"
-      - "Alertlar xato"
+      - "`user` doim to'g'ri kalit, chunki u kamroq guruh va to'liqroq manzara beradi"
+      - "`host` doim to'g'ri kalit, chunki zararli jarayon mashinada ishlaydi"
+      - "Bitta maydon butun voqeani bog'lamadi, guruhlarni tahlilchi birlashtiradi"
+      - "Ikki natija farq qilgani uchun alertlarning bir qismi xato deb hisoblanishi kerak"
     answer: 2
     explain: "Akkaunt va jarayon konteksti almashadi (a.karimov, keyin SYSTEM), hostlar esa ko'p. Avtomatik guruh boshlang'ich taxmin, incident chegarasi tahlil natijasi."
   - q: "Alertmanager'da butun klaster yetib bo'lmaydigan bo'lsa, shu klasterning boshqa alertlarini ovozsiz qilish qaysi mexanizm?"
     options:
-      - "Grouping"
-      - "Inhibition"
-      - "Silence"
-      - "repeat_interval"
+      - "Grouping: klaster nomi bo'yicha bitta xabarga yig'ish"
+      - "Inhibition: boshqa alert faolligida bostirish"
+      - "Silence, ya'ni vaqtga bog'langan qo'lda ovozsizlantirish"
+      - "repeat_interval, ya'ni takror xabar oralig'ini uzaytirish"
     answer: 1
     explain: "Inhibition boshqa alert faol bo'lganda bildirishnomani bostiradi. Silence vaqtga bog'langan qo'lda ovozsizlantirish, grouping esa o'xshash alertlarni bitta xabarga yig'ish."
   - q: "Elastic'da bostirish oynasi ochiq paytda tahlilchi alertni yopdi. Default holatda keyingi mos hodisa nima qiladi?"
     options:
-      - "Eski alertga qo'shiladi"
-      - "Yozilmaydi"
-      - "Faqat hisoblagichni oshiradi"
-      - "Yangi bostirish oynasi va yangi alert ochadi"
+      - "Hodisa yopilgan alertga qo'shilib, uni qayta ochadi"
+      - "Oyna tugaguncha hech qanday alert yaratilmaydi"
+      - "Faqat yopilgan alertdagi bostirilganlar hisoblagichi oshadi"
+      - "Yangi bostirish oynasi boshlanib, yangi alert ochiladi"
     answer: 3
     explain: "Hujjatga ko'ra yopish default holatda bostirishni qayta boshlaydi. Shuning uchun alertni erta yopish navbatni yana to'ldirishi mumkin."
 task:

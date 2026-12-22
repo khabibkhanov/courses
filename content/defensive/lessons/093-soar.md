@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Playbook `revoke` qadamida tarmoq uzilib qoldi va ishga tushirgich uni qayta chaqirdi. Qaysi xususiyat xavfsizlikni ta'minlaydi?"
     options:
-      - "Tezlik"
-      - "Idempotentlik: bir xil amal ikki marta chaqirilsa ham natija bir xil, takror zarar bermaydi"
-      - "Qadamlarni parallel bajarish"
-      - "Logni o'chirish"
+      - "Amalning tezligi: javob kelguncha qayta chaqirishga vaqt qolmaydi"
+      - "Idempotentlik: takror chaqiruv natijani o'zgartirmaydi"
+      - "Qadamlarni parallel qilish: biri uzilsa, boshqasi o'rnini bosadi"
+      - "Har urinishni logga yozish: keyin takrorlarni qo'lda bekor qilsa bo'ladi"
     answer: 1
     explain: "Javob yo'qolsa, amal bajarilgan yoki bajarilmagani noma'lum. Qayta chaqiruv xavfsiz bo'lishi uchun amal idempotent yoki idempotent kalit bilan himoyalangan bo'lishi kerak."
   - q: "Qoida 200 ta akkauntni bir vaqtda o'chirmoqchi. Eng to'g'ri javob?"
     options:
-      - "Avtomatika tez, darhol bajaradi"
-      - "Faqat birinchi 5 tasini o'chirib, qolganini unutadi"
-      - "Blast radius chegarasidan oshgani uchun to'xtaydi va odam tasdig'ini so'raydi"
-      - "Alertni yopadi"
+      - "Qoida ishonchli bo'lsa, tarqalishni to'xtatish uchun hammasini darhol bajarish"
+      - "5 tasini o'chirib, qolgan alertni yopish"
+      - "Chegaradan oshgani uchun to'xtab, odam tasdig'ini so'rash"
+      - "Akkauntlarni bittadan, orasida bir daqiqa pauza bilan tasdiqsiz o'chirish"
     answer: 2
     explain: "Keng ta'sirli amal ko'pincha noto'g'ri qoida yoki noto'g'ri ma'lumot belgisi. Chegara odamni aralashtiradi."
   - q: "Qaysi amalni to'liq avtomatlashtirish eng xavfsiz?"
     options:
-      - "Alert'ga geolokatsiya, aktiv egasi va oldingi alertlarni qo'shish (enrichment)"
-      - "Serverni qayta o'rnatish"
-      - "Rahbar akkauntini o'chirish"
-      - "Zaxira nusxalarini o'chirish"
+      - "Alert'ni aktiv egasi va oldingi alertlar bilan boyitish"
+      - "Buzilgan deb gumon qilingan serverni toza image'dan avtomatik qayta o'rnatish"
+      - "Past ishonchli alertda ham rahbar akkauntini darhol vaqtincha o'chirib turish"
+      - "Eski zaxira nusxalarini tasdiqsiz o'chirish"
     answer: 0
     explain: "Enrichment faqat o'qiydi va qaytarib bo'ladigan. Qolganlari ta'sirli yoki qaytmas."
   - q: "Playbook avtomatik ravishda IP'ni bloklaydi. Bloklangan IP ofisning NAT manzili bo'lib chiqdi. Nima yetishmagan?"
     options:
-      - "Tezroq bloklash"
-      - "Hech narsa"
-      - "Ko'proq IP bloklash"
-      - "Istisno ro'yxati va aktiv konteksti tekshiruvi, hamda muddatli bloklash va qaytarish yo'li"
+      - "IP'ni tezroq bloklaydigan integratsiya"
+      - "Hech narsa: ofisdan ham hujum keladi, blok to'g'ri"
+      - "Bitta IP o'rniga butun /24 ni bloklash"
+      - "Istisno va aktiv tekshiruvi, muddatli qaytariladigan blok"
     answer: 3
     explain: "Avtomatika amaldan oldin kontekstni tekshirishi, amal muddatli va qaytariladigan bo'lishi kerak."
   - q: "Playbook qadami muvaffaqiyatsiz tugadi. Keyingi qadamlar haqida to'g'ri yondashuv?"
     options:
-      - "Hammasi davom etadi"
-      - "Bog'liq qadamlar bloklanadi, odam xabardor qilinadi, bajarilganlari qayd etiladi"
-      - "Playbook jimgina to'xtaydi"
-      - "Boshidan cheksiz qayta urinadi"
+      - "Qolgan hamma qadamni bajarib, xatoni hisobot oxirida ko'rsatish"
+      - "Bog'liq qadamlarni bloklab, bajarilganini yozib, odamga xabar berish"
+      - "Playbook'ni jimgina boshidan qayta boshlash"
+      - "Muvaffaqiyatgacha cheksiz qayta urinish"
     answer: 1
     explain: "Yarim bajarilgan holat ko'rinib turishi kerak: nima bajarildi, nima yo'q, kim hal qiladi."
 task:

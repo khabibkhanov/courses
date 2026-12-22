@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Audit logda `list` `secrets` `403` turibdi, subyekt ilova service account'i. Buni qanday o'qiysiz?"
     options:
-      - "Rad etilgan, demak e'tibor berish shart emas"
-      - "Ilova akkaunti o'z vazifasidan tashqari secret so'rayapti: ruxsat ishlagan, lekin token begona qo'lda bo'lishi mumkin"
-      - "403 audit yozuvida bo'lmaydi"
-      - "Secret'lar albatta o'qib bo'lingan"
+      - "Rad etilgan so'rov hech narsa bermagan, shuning uchun uni shovqin deb filtrlash mumkin"
+      - "Vazifadan tashqari so'rov: ruxsat tizimi ishlagan, lekin token begona qo'lda bo'lishi mumkin"
+      - "`403` javobi RBAC qoidasi buzilganini bildiradi: ilova akkauntiga `secrets` ruxsatini qo'shish kerak"
+      - "Secret'lar o'qib bo'lingan: `403` faqat audit yozuvi yaratilgandan keyin qaytgan javob"
     answer: 1
     explain: "403 himoya ishlaganini ko'rsatadi, so'rov esa nima uchun yuborilganini tushuntirishni talab qiladi. Ilova odatda boshqa namespace'larning secret'larini so'ramaydi."
   - q: "`secrets` uchun `list` ruxsati bor, `get` yo'q. Xavf qanday?"
     options:
-      - "Xavfsiz: list faqat nomlarni qaytaradi"
-      - "Faqat metadata qaytadi"
-      - "Xavfli: list javobi secret tarkibini ham qaytaradi"
-      - "Faqat o'z namespace'idagi nomlar ko'rinadi"
+      - "Xavfsiz: `list` faqat secret nomlarini qaytaradi, qiymatni olish uchun `get` shart"
+      - "Xavfi cheklangan: `list` javobida metadata va label'lar keladi, `data` maydoni bo'sh qoladi"
+      - "Xavfli: `list` javobida har bir secret'ning `data` maydoni, ya'ni tarkibi ham qaytadi"
+      - "Faqat `watch` qo'shilsa xavfli: `list` bir martalik bo'lgani uchun mazmun qaytmaydi"
     answer: 2
     explain: "Kubernetes RBAC yo'riqnomasi list va watch ham secret mazmunini ochishini aytadi."
   - q: "`create` `pods` `exec` yozuvi bor. Konteyner ichida nima buyruq bajarilganini audit logdan bilasizmi?"
     options:
-      - "Ha, har buyruq audit yozuvida"
-      - "Umuman olganda yo'q: audit API so'rovini yozadi, konteyner ichidagi harakatni runtime sensor ko'radi"
-      - "Faqat 101 kod bo'lsa"
-      - "Faqat `get` bo'lsa"
+      - "Ha: exec sessiyasida terilgan har bir buyruq alohida audit yozuvi bo'lib tushadi"
+      - "Qisman: boshlang'ich buyruq `requestURI` da ko'rinishi mumkin, sessiya ichidagilar esa yo'q"
+      - "Ha, agar javob kodi `101` bo'lsa: protokol almashgandan keyingi oqim ham yozuvga qo'shiladi"
+      - "Yo'q: exec kubelet orqali o'tadi va API serverda hech qanday yozuv qoldirmaydi"
     answer: 1
-    explain: "Exec so'rovi API orqali o'tadi, keyingi interaktiv oqim esa audit hodisalariga buyruq sifatida yozilmaydi. Ichkarini syscall darajasidagi signal ko'radi."
+    explain: "Audit API so'rovini yozadi: `requestURI` da exec bilan berilgan boshlang'ich buyruq ko'rinishi mumkin, keyingi interaktiv oqim esa yozilmaydi. Ichkarini syscall darajasidagi signal ko'radi."
   - q: "`sa-pod-create` signali bor, lekin audit policy `Metadata` darajasida. Pod privileged ekanini qanday tekshirasiz?"
     options:
-      - "Audit yozuvida spec bo'lmasa ham, klasterdagi pod obyektini (hali bo'lsa) va admission loglarini tekshirish; keyin `pods` yaratish uchun Request darajasini qo'shish"
-      - "Pod privileged emas deb yopish"
-      - "Klasterni o'chirish"
-      - "Faqat service account nomiga qarab hukm qilish"
+      - "Pod obyekti va admission loglarini tekshirib, `pods` yaratishga `Request` darajasini qo'shish"
+      - "`Metadata` yozuvida `privileged` maydoni ko'rinmaydi, demak pod imtiyozsiz deb yopish"
+      - "Pod'ni darhol o'chirib, spec'ni keyin audit logidan qayta tiklash va tekshirish"
+      - "Service account nomi va namespace bo'yicha hukm chiqarish: spec faqat `RequestResponse`da bo'ladi"
     answer: 0
     explain: "Metadata darajasi so'rov tanasini yozmaydi. Yo'qligi xavfsizlik dalili emas; obyektning o'zi va keyinroq policy to'ldiriladi."
   - q: "Falco qoidasi \"konteynerda shell\" doimiy ishlab turibdi, chunki deploy skripti `sh` ishlatadi. To'g'ri yechim?"
     options:
-      - "Qoidani o'chirish"
-      - "Barcha namespace'larga istisno"
-      - "Aniq image, parent va buyruq bilan tor istisno, egasi va muddati bilan; boshqa holatlar alert bo'lib qoladi"
-      - "Faqat tunda yoqish"
+      - "Deploy skripti qonuniy bo'lgani uchun \"konteynerda shell\" qoidasini butun klasterda o'chirish"
+      - "Shu jamoaning barcha namespace'larini qoidadan chiqarib, boshqa jamoalarda qoldirish"
+      - "Aniq image, parent va buyruq bo'yicha tor istisno, unga ega va tugash muddati yozilgan"
+      - "`sh` nomli jarayonni istisno qilib, `bash` va boshqa shell'lar uchun alertni qoldirish"
     answer: 2
     explain: "Keng istisno ko'r nuqta ochadi. Tor istisno odatiy ishni ajratadi va g'ayrioddiysini saqlab qoladi."
   - q: "Namespace'ga Pod Security `baseline` majburiy qilindi. Nimani kafolatlaydi?"
     options:
-      - "Secret o'qishni ham to'sadi"
-      - "Ishlayotgan pod'larni avtomatik o'chiradi"
-      - "Barcha hujumni to'xtatadi"
-      - "Yangi pod'larda ma'lum imtiyoz oshirish sozlamalarini rad etadi; RBAC, tarmoq va runtime nazorati alohida"
+      - "Namespace'dagi service account'lar boshqa namespace secret'larini o'qiy olmaydi"
+      - "Profilga mos kelmaydigan ishlayotgan pod'lar darhol to'xtatilib, qayta yaratiladi"
+      - "Konteyner ichidagi shell va tashqi ulanishlarni bloklaydi, runtime sensor kerak bo'lmaydi"
+      - "Yangi pod'larda ma'lum imtiyoz oshirish sozlamalari admission bosqichida rad etiladi"
     answer: 3
     explain: "Pod Security Standards pod spec'iga tegishli. Kim secret o'qiy olishi RBAC masalasi."
 task:
@@ -144,7 +144,7 @@ Falco yadro syscall'larini kuzatib, qoidalar bilan baholaydi: konteynerda shell 
 Audit yozuvida kerakli maydonlar: `verb`, `user.username`, `sourceIPs`, `userAgent`, `objectRef` (`resource`, `namespace`, `name`, `subresource`), `responseStatus.code`. Kuchli signallar:
 
 - **`secrets` uchun `get` yoki `list`** tizim bo'lmagan subyektdan. Kubernetes RBAC yo'riqnomasi `list` va `watch` ham secret mazmunini ochishini ogohlantiradi.
-- **`pods/exec` va `pods/attach`**: prod'da odatda kam, har biri egasi bilan solishtiriladi.
+- **`pods/exec` va `pods/attach`**: prod'da odatda kam, har biri egasi bilan solishtiriladi. Qoidani `subresource` ga bog'lang, faqat `create` verb'iga emas: WebSocket orqali ulanadigan yangi mijozlarda so'rov HTTP `GET` bilan boshlanadi va yozuvda `get` turishi mumkin (18-dars).
 - **Service account pod yaratishi**, ayniqsa privileged yoki `hostPath` bilan. Controller'lar (kube-system) buni muntazam qiladi, ilova akkaunti esa kamdan-kam.
 - **Service account token o'zga manzildan**: token pod ichidan emas, tashqaridan ishlatilayotgani ehtimoli.
 - **`system:anonymous` muvaffaqiyatli so'rovi**: klaster sozlamasi muammosi.
@@ -153,7 +153,7 @@ Rad etilgan (`403`) so'rovlar ham qimmat: ruxsat ishlagan, lekin kimdir o'z vazi
 
 ### Audit nima yozmaydi
 
-Policy berilmasa audit umuman yo'q. `Metadata` darajasida pod spec'i yozilmaydi: privileged bo'lganini yozuvdan bilmaysiz. `secrets` uchun esa ataylab `Metadata` qoldiriladi, aks holda sir log omboriga ko'chadi. `pods` yaratish uchun `Request` darajasi foydali. Exec ochilgandan keyingi buyruqlar audit'da ko'rinmaydi: u yerda runtime sensor kerak.
+Policy berilmasa audit umuman yo'q. `Metadata` darajasida pod spec'i yozilmaydi: privileged bo'lganini yozuvdan bilmaysiz. `secrets` uchun esa ataylab `Metadata` qoldiriladi, aks holda sir log omboriga ko'chadi. `pods` yaratish uchun `Request` darajasi foydali. Exec so'rovidagi boshlang'ich buyruq `requestURI` dagi `command=` parametrlarida ko'rinishi mumkin, lekin sessiya ochilgandan keyin terilgan buyruqlar audit'da yo'q: u yerda runtime sensor kerak.
 
 ### Falco turidagi qoidalar
 

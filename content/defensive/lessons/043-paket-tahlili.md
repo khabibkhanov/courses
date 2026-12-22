@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Capture'da serverdan kelgan uchta segmentdan o'rtadagisi yo'q. Yig'ilgan fayl hajmi `Content-Length` dan 1460 baytga kam. Qaysi xulosa to'g'ri?"
     options:
-      - "Fayl mijozga ham yetib bormagan"
-      - "Fayl zararli, chunki to'liq emas"
-      - "Capture'da teshik bor: fayl yetib borgan bo'lishi ham mumkin, lekin bu dalildan uning tarkibi va hash'i to'liq aniqlanmaydi"
-      - "Qolgan qism bo'yicha hash hisoblansa, asl faylning hash'i chiqadi"
+      - "Fayl mijozga ham yetib bormagan: serverning o'zi shu segmentni yubormagan"
+      - "Fayl zararli, chunki server uni ataylab to'liq bo'lmagan holda uzatgan"
+      - "Capture'da teshik bor: fayl tarkibi va hash'i bu dalildan aniqlanmaydi"
+      - "Mavjud baytlarning hash'i asl faylniki, chunki TCP yo'qolgan qismni o'zi to'ldiradi"
     answer: 2
     explain: "Sensor paketni yo'qotishi mumkin. Mijoz tomondan kumulyativ ACK keyingi baytlargacha yetgan bo'lsa, u olgan bo'lishi mumkin, lekin bizda bayt yo'q. To'liq bo'lmagan baytlarning hash'i boshqa faylniki."
   - q: "`udp or tcp and port 80` filtri qanday o'qiladi?"
     options:
-      - "`(udp or tcp) and port 80`, chunki `and` va `or` teng ustunlikda va chapdan o'ngga"
-      - "`udp or (tcp and port 80)`, chunki `and` har doim `or` dan ustun"
-      - "Sintaksis xatosi"
-      - "Faqat `port 80` qismi ishlaydi"
+      - "`(udp or tcp) and port 80`: teng ustunlik, chapdan o'ngga bog'lanadi"
+      - "`udp or (tcp and port 80)`: `and` ko'p tillardagi kabi `or` dan har doim ustun"
+      - "Sintaksis xatosi: qavssiz `and` va `or` aralashgan filtr kompilyatsiya qilinmaydi"
+      - "`udp or tcp` va `port 80` ikkita mustaqil filtr sifatida alohida qo'llanadi"
     answer: 0
     explain: "pcap-filter'da negatsiya eng yuqori, `and` va `or` esa teng va chapdan o'ngga bog'lanadi. Ko'p dasturlash tilidan farqli: noaniqlikni qavs bilan yo'qoting."
   - q: "SOC serverining o'zida yozilgan capture'da shu server yuborgan paketlarning TCP checksum'i noto'g'ri ko'rinmoqda, kelayotgan paketlarda esa hammasi joyida. Eng ehtimolli sabab?"
     options:
-      - "Hujumchi paketlarni o'zgartirmoqda"
-      - "Checksum offloading: hisobni tarmoq kartasi keyin bajaradi, capture esa undan oldin olingan"
-      - "Server vaqti noto'g'ri"
-      - "pcap fayli pcapng ga aylantirilgan"
+      - "Yo'lda turgan hujumchi serverdan chiqayotgan paketlarni o'zgartirmoqda"
+      - "Checksum offloading: capture karta checksum'ni hisoblashidan oldin olingan"
+      - "Server soati noto'g'ri, checksum esa vaqt belgisidan ham hisoblanadi"
+      - "pcapng dan pcap'ga aylantirishda checksum maydonlari buzilgan"
     answer: 1
     explain: "Wireshark hujjati shu holatni tushuntiradi: capture qilayotgan host o'zi yuborgan paketda checksum hali to'ldirilmagan bo'lishi mumkin. Boshqa nuqtada olingan capture bilan tasdiqlanadi."
   - q: "Capture'da `snaplen 96` bilan yozilgan. Undan nimani olib bo'ladi?"
     options:
-      - "Fayl tarkibi va hash"
-      - "Hech narsani, fayl yaroqsiz"
-      - "To'liq HTTP javobi, chunki sarlavha qisqa"
-      - "Manzillar, portlar, bayroqlar va hajm: payload'ning katta qismi kesilgan"
+      - "Fayl tarkibi va hash'i: asl uzunlik paket sarlavhasida saqlanadi"
+      - "Hech narsani: kesilgan paketli capture'ni vositalar o'qimaydi"
+      - "To'liq HTTP javobini: TCP kesilgan qismni qayta yig'ib beradi"
+      - "Manzil, port, bayroq va paket hajmi; payload asosan kesilgan"
     answer: 3
     explain: "Har paket boshidan cheklangan bayt saqlanadi, asl uzunlik esa per-packet sarlavhada qoladi. Metadata tahlili mumkin, tarkib tiklanmaydi."
   - q: "`10.20.20.12:3389` ga bitta `SYN` ketgan va hech qanday javob yo'q. `10.20.20.11:23` ga `SYN` ga `RA` qaytgan. Farqi nima?"
     options:
-      - "Ikkalasi ham ulangan"
-      - "Birinchisida javob yo'q (filtr, o'chiq host yoki capture nuqtasi muammosi bo'lishi mumkin), ikkinchisida port faol ravishda rad etilgan"
-      - "Birinchisi rad etilgan, ikkinchisi javobsiz"
-      - "Ikkinchisi ulanish o'rnatilganini bildiradi"
+      - "Ikkalasida ham port ochiq, ikkinchisi ulanishni keyin yopgan"
+      - "Birinchisi javobsiz (sababi noma'lum), ikkinchisi faol rad etilgan"
+      - "Birinchisi rad etilgan, ikkinchisi firewall'da javobsiz tashlangan"
+      - "Birinchisi yopiq port, ikkinchisi o'rnatilgan ulanishni bildiradi"
     answer: 1
     explain: "`RST` javobi host mavjud va port yopiq (yoki qurilma faol rad etyapti) ekanini ko'rsatadi. Jimlik esa bir nechta sababga ega, bittasi sensorning faqat bir yo'nalishni ko'rishi."
   - q: "SOC yuklab olingan faylni pcap'dan chiqarib, ichida xodimning ismi va telefon raqamlari bor ro'yxatni ko'rdi. Eng to'g'ri harakat qaysi?"
     options:
-      - "Ro'yxatni jamoa chatiga yuborib, fikr so'rash"
-      - "Faylni shaxsiy noutbukda saqlash"
-      - "Capture va ajratilgan faylni cheklangan joyda saqlash, faqat tergovga kerakli hajmni ko'rish va kirishni yozib qo'yish"
-      - "Capture'ni darhol o'chirib yuborish"
+      - "Ro'yxatni jamoa chatiga yuborib, kimga xabar berishni birga hal qilish"
+      - "Faylni shaxsiy noutbukda shifrlab saqlash va tergov tugagach o'chirish"
+      - "Cheklangan joyda saqlab, faqat keragini ko'rish va kirishni qayd etish"
+      - "Shaxsiy ma'lumot bo'lgani uchun capture va faylni darhol o'chirib yuborish"
     answer: 2
     explain: "Paket yozuvi shaxsga doir ma'lumot va sirlarni o'z ichiga olishi mumkin. O'chirish dalilni yo'qotadi, tarqatish esa vakolatdan tashqari."
 task:

@@ -20,52 +20,52 @@ sources:
 quiz:
   - q: "Access logda `10.20.20.5` dan minglab `POST /api/v1/login` 401 bor. Bu manzil ichki reverse proxy. Nima xato?"
     options:
-      - "Logda xato yo'q, hujumchi ichki tarmoqda"
-      - "Hujum yo'q, chunki manzil ichki"
-      - "nginx haqiqiy mijoz manzilini emas, ulanayotgan proxy'ni yozyapti: ishonchli proxy'dan kelgan sarlavha asosida real IP sozlanishi kerak"
-      - "401 kodi firewall tomonidan yozilgan"
+      - "Logda xato yo'q: hujumchi ichki tarmoqqa kirib, proxy'ning o'zidan parol sinayapti"
+      - "Hujum yo'q: bu servislararo oddiy shovqin"
+      - "nginx mijozni emas, proxy manzilini yozyapti: real IP sozlanmagan"
+      - "401 yozuvlarini proxy o'zi yaratgan, so'rovlar ilovaga umuman yetib bormagan"
     answer: 2
     explain: "`$remote_addr` TCP ulanishning narigi uchi. Proxy ortida u proxy manzili bo'ladi. Manzil bo'yicha qoida hammani bitta mijoz deb ko'radi yoki hech kimni ajratmaydi. Ichki manzil hujumni inkor qilmaydi."
   - q: "Ilova `X-Forwarded-For` ro'yxatining eng chap elementini mijoz IP'si deb yozadi. Nega bu xavfli?"
     options:
-      - "Chap element har doim proxy manzili"
-      - "Chap qismni mijozning o'zi yuborishi mumkin: ishonchli proxy'lar faqat o'ngga qo'shadi, shuning uchun o'ngdan chapga, ishonchli manzillarni tashlab o'qiladi"
-      - "Sarlavha shifrlanmagani uchun bo'sh keladi"
-      - "IPv4 manzilni bu sarlavha saqlay olmaydi"
+      - "Chap element har doim eng yaqin proxy manzili, mijozniki esa o'ng chetda turadi"
+      - "Chap qismni mijoz o'zi yozishi mumkin, ro'yxat o'ngdan chapga o'qiladi"
+      - "Sarlavha shifrlanmagani uchun yo'lda bo'shab qoladi va mijoz IP'si yo'qoladi"
+      - "Har proxy ro'yxatni qaytadan yozadi, shuning uchun chapda eskirgan manzil qoladi"
     answer: 1
     explain: "Har proxy o'zi ko'rgan manzilni ro'yxat oxiriga qo'shadi. Mijoz so'rovga oldindan yozgan qiymat chapda qoladi. Ishonch faqat o'zingiz boshqaradigan proxy qo'shgan qismga beriladi."
   - q: "Logda `user=ali` satridan keyin mustaqil ko'ringan `login ok user=admin` satri paydo bo'ldi. Ilova username'ni tekshirmasdan matn logiga yozadi. Birinchi xulosa qaysi?"
     options:
-      - "admin haqiqatan kirgan"
-      - "Log fayli buzilgan, o'chirib yuborish kerak"
-      - "Ikkinchi satr foydalanuvchi kiritgan qiymat ichidagi yangi satr belgisidan paydo bo'lgan bo'lishi mumkin: boshqa manbada (IdP, sessiya) tasdiqlash kerak"
-      - "Bu faqat JSON loglarda bo'ladi"
+      - "`admin` haqiqatan kirgan: satrda vaqt va natija bor, bu yetarli dalil"
+      - "Log fayli buzilgan: soxta satrni o'chirib, faylni toza holatga qaytarish kerak"
+      - "Satr kiritilgan qiymatdagi yangi satrdan chiqqan bo'lishi mumkin, tekshiriladi"
+      - "Ilova ikki parallel so'rovni aralashtirib yozgan, bu buferlashning odatiy natijasi"
     answer: 2
-    explain: "Matnli logda yangi satr yangi yozuv deb o'qiladi, shuning uchun qiymat soxta yozuv yasay oladi (CWE-117). Yozuvni o'chirish dalilni yo'qotadi. JSON to'g'ri serializatsiya qilinsa satr bo'linmaydi."
+    explain: "Matnli logda yangi satr yangi yozuv deb o'qiladi, shuning uchun qiymat soxta yozuv yasay oladi (CWE-117). Shuning uchun avval boshqa manbada (IdP, sessiya) tasdiqlanadi. Yozuvni o'chirish dalilni yo'qotadi. JSON to'g'ri serializatsiya qilinsa satr bo'linmaydi."
   - q: "Ilova loglari JSON bo'ldi. Qaysi xavf qoladi?"
     options:
-      - "Hech qanday: JSON hamma muammoni hal qiladi"
-      - "Qiymat ichidagi parol va token baribir yoziladi, serializatsiya sirni yashirmaydi"
-      - "JSON qiymatlari yangi satr yasaydi"
-      - "JSON logni SIEM o'qiy olmaydi"
+      - "Yo'q: JSON serializator sirlarni yashiradi"
+      - "Parol va token baribir yoziladi, serializatsiya sirni yashirmaydi"
+      - "Qiymat ichidagi yangi satr JSON'da soxta yozuv yasaydi"
+      - "Qiymat kalit nomiga aylanib qoladi"
     answer: 1
     explain: "Strukturali format yozuv chegarasini saqlaydi, lekin mazmunni filtrlamaydi. Sirni logga yozmaslik va maskalash alohida ish. JSON serializatsiya `\\n` ni ekranlaydi, ammo ayrim belgilar (masalan U+2028) escape qilinmaydi."
   - q: "Web logda noma'lum manba `/uploads/avatar-81.php` ga to'rt marta `POST` yubordi, hammasi 200. Access log nimani isbotlaydi?"
     options:
-      - "Shu yo'lga so'rov yuborilgani va server 200 qaytarganini. So'rov tanasi va serverda nima bo'lgani alohida manbadan (ilova log, audit, fayl tizimi) tekshiriladi"
-      - "Serverda buyruqlar bajarilganini"
-      - "Fayl zararli ekanini"
-      - "Ma'lumot chiqib ketganini"
+      - "Shu yo'lga so'rov kelgani va server 200 qaytargani, ichki amal esa emas"
+      - "Serverda buyruqlar bajarilgani"
+      - "Fayl zararli ekani, chunki noma'lum manbadan kelgan `POST` qabul qilingan"
+      - "Ma'lumot chiqib ketgani, chunki to'rtta javobning hammasi muvaffaqiyatli bo'lgan"
     answer: 0
     explain: "Access log so'rov satri, holat kodi, hajm va sarlavhalarni beradi, so'rov tanasini odatda yozmaydi. Buyruq bajarilgani auditd kabi host manbasidan ko'rinadi, ikkalasi vaqt bo'yicha bog'lanadi."
   - q: "nginx `access_log` buferlash bilan yozilmoqda va SIEM'da hodisa kechikyapti. Buni qanday tushuntirasiz?"
     options:
-      - "Buferlash yozuvlarni o'chiradi"
-      - "Kechikish mumkin emas"
-      - "SIEM bufferlashni o'zi o'chiradi"
-      - "Buferdagi yozuv satr sig'may qolganda, `flush` muddati o'tganda yoki worker qayta ochganda yoziladi: kam trafikli hostda `flush` belgilanmasa yozuv kechikadi"
+      - "Buferlash eski yozuvlarni tashlaydi"
+      - "nginx har so'rovni darhol yozadi, kechikish faqat SIEM indekslashidan kelib chiqadi"
+      - "Yozuv faqat log rotatsiyasida diskka tushadi"
+      - "Bufer to'lmasa va `flush` belgilanmasa, yozuv xotirada kutib turadi"
     answer: 3
-    explain: "nginx hujjati buferlangan yozuvning uch holatda diskka tushishini aytadi. Aniqlash vaqtiga ta'siri bo'lgani uchun `flush` qiymati ongli tanlanadi (19 va 30-darslar)."
+    explain: "nginx hujjati bo'yicha buferdagi yozuv satr sig'may qolganda, `flush` muddati o'tganda yoki worker faylni qayta ochganda (yoki to'xtaganda) diskka tushadi. Aniqlash vaqtiga ta'siri bo'lgani uchun `flush` qiymati ongli tanlanadi (19 va 30-darslar)."
 task:
   title: "Bitta xavfsiz log yozuvi"
   prompt: |
@@ -303,7 +303,7 @@ proxy'siz to'g'ridan: 203.0.113.9
 }
 ```
 
-Uch holatda ham natija `203.0.113.9`: mijoz oldindan yozgan `198.51.100.7` e'tiborga olinmadi, proxy'siz ulanishda esa sarlavha umuman o'qilmadi. Maskalash parol va tokenni topdi, lekin email qoldi: `mask` qoidalar ro'yxati, u ro'yxatda yo'q sirni yoki shaxsiy ma'lumotni ko'rmaydi. Bu model; real pipeline'da maskalash ham agentda, ham ilovada qo'yiladi va namuna yozuvlar muntazam qidirib tekshiriladi.
+Uch holatda ham natija `203.0.113.9`: mijoz oldindan yozgan `198.51.100.7` e'tiborga olinmadi, proxy'siz ulanishda esa sarlavha umuman o'qilmadi. Maskalash parol va tokenni topdi (`found` da ikkalasi ham `password` toifasida), lekin email qoldi: `mask` qoidalar ro'yxati, u ro'yxatda yo'q sirni yoki shaxsiy ma'lumotni ko'rmaydi. Bu model; real pipeline'da maskalash ham agentda, ham ilovada qo'yiladi va namuna yozuvlar muntazam qidirib tekshiriladi.
 
 ### Mashq: bitta xavfsiz yozuv
 

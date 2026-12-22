@@ -15,15 +15,15 @@ quiz:
       - "meta"
       - "strings"
       - "condition"
-      - "tags"
+      - "tags (teglar)"
     answer: 2
     explain: "Shartsiz qoida yo'q. strings va meta ixtiyoriy: masalan qoida faqat filesize yoki uint bilan yozilishi mumkin."
   - q: "`$a = \"vssadmin\"` (modifikatorsiz) Windows binaridagi 2 baytli (wide) matnni topadimi?"
     options:
-      - "Yo'q, default ascii; wide qo'shish kerak"
-      - "Ha, avtomatik"
-      - "Faqat nocase bilan"
-      - "Faqat fullword bilan"
+      - "Yo'q, default faqat ascii; wide qo'shish kerak"
+      - "Ha, YARA har matnni ikkala kodlashda qidiradi"
+      - "Ha, lekin faqat `nocase` qo'shilganda topadi"
+      - "Yo'q, wide matn faqat hex naqsh bilan topiladi"
     answer: 0
     explain: "wide har belgidan keyin nol bayt kutadi. Ikkalasi ham kerak bo'lsa ascii wide birga yoziladi."
   - q: "`fullword` bilan `\"domain\"` qaysi matnda mos keladi?"
@@ -36,26 +36,26 @@ quiz:
     explain: "Mos kelgan joyning atrofida harf yoki raqam bo'lmasligi kerak; defis ajratuvchi hisoblanadi."
   - q: "`uint16(0) == 0x5A4D` shartining ma'nosi?"
     options:
-      - "Fayl 5A4D baytdan katta"
-      - "Fayl boshidagi ikki bayt little-endian o'qilganda 0x5A4D, ya'ni MZ"
-      - "Faylda MZ satri istalgan joyda bor"
-      - "Fayl shifrlangan"
+      - "Fayl hajmi 0x5A4D baytga teng ekani"
+      - "Boshidagi ikki bayt little-endian 0x5A4D (MZ)"
+      - "Faylning istalgan joyida ketma-ket 0x5A va 0x4D uchrashi"
+      - "Fayl to'liq PE tekshiruvidan o'tgani va bajariluvchi ekani"
     answer: 1
     explain: "uint funksiyalari little-endian o'qiydi. MZ bilan boshlanish fayl haqiqiy PE ekanini hali isbotlamaydi."
   - q: "Qoida zararsiz admin skriptida ham ishlaydi. Eng yaxshi birinchi qadam?"
     options:
-      - "Qoidani o'chirish"
-      - "Faqat faylni istisno qilish"
-      - "Kuchli belgilarni birlashtirish va fayl turi shartini qo'shish, keyin toza korpusda sinash"
-      - "Stringni nocase'siz qoldirish"
+      - "Qoidani o'chirib, shu belgi uchun yangisini keyinroq qaytadan yozish"
+      - "Shu skript fayli nomini istisnoga qo'shib, qoidani o'zgartirmaslik"
+      - "Belgilarni birlashtirib, fayl turi shartini qo'shib qayta sinash"
+      - "Skript yozuvi mos kelmasligi uchun `nocase` modifikatorini olib tashlash"
     answer: 2
     explain: "Bitta umumiy satr zaif belgi. Bir necha belgi va struktura sharti aniqlikni oshiradi."
   - q: "Qoida mos kelgani nimani isbotlaydi?"
     options:
-      - "Faylda shartdagi naqshlar bor"
-      - "Fayl ishga tushirilgan"
-      - "Fayl albatta zararli"
-      - "Tizim buzilgan"
+      - "Faylda shart talab qilgan naqshlar bor"
+      - "Fayl shu hostda ishga tushirilgan"
+      - "Fayl zararli oilaga tegishli ekani aniq"
+      - "Fayl turgan host allaqachon buzilgan"
     answer: 0
     explain: "YARA tarkibni tekshiradi. Zararlilik va bajarilganlik boshqa dalillar bilan aniqlanadi."
 task:

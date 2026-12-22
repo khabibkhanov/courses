@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Domen administratori akkaunti oddiy xodim ish stansiyasiga RDP bilan kirdi (`LogonType` 10). Nima uchun bu xavfli?"
     options:
-      - "RDP taqiqlangan protokol"
-      - "Yuqori imtiyozli akkauntning hisob ma'lumoti past ishonchli mashinada paydo bo'ladi: u mashina buzilgan bo'lsa, admin akkaunt ham xavfda"
-      - "Ish stansiyasi RDP'ni qo'llamaydi"
-      - "Xavfi yo'q, admin istalgan joyga kirishi mumkin"
+      - "RDP eskirgan va ishonchsiz protokol, shuning uchun admin uni hech qaysi hostga ishlatmasligi kerak"
+      - "Admin hisob ma'lumoti past ishonchli mashinada qoladi: u buzilgan bo'lsa, domen ham xavfda qoladi"
+      - "Ish stansiyasi RDP sessiyasini audit qilmaydi, shuning uchun bu kirish hech qayerda qayd etilmaydi"
+      - "Xavfi yo'q: akkaunt parol bilan tekshirilgan, demak admin istalgan hostga xavfsiz kira oladi"
     answer: 1
     explain: "Tier (yoki plane) ajratishining maqsadi yuqori imtiyozli hisob ma'lumotlarini past ishonchli tizimlarga olib bormaslik. RDP o'zi taqiqlanmagan; muammo akkauntning darajasi va hostning darajasi orasidagi farq."
   - q: "`4672` hodisasi `LOCAL SYSTEM` uchun har daqiqada keladi. Qoidani qanday yozish to'g'ri?"
     options:
-      - "Har `4672` ga alert berish"
-      - "`4672` ni umuman yig'maslik"
-      - "Faqat tunda keladigan `4672` ni alert qilish"
-      - "Tizim akkauntlarini chiqarib, qolganini imtiyozli akkauntlar ro'yxati va kutilgan host bilan solishtirish"
+      - "Har `4672` ga past darajali alert ochib, tahlilchi navbatda qo'lda saralashi"
+      - "`4672` ni yig'ishni to'xtatib, imtiyozli kirishni faqat `4624` bo'yicha kuzatish"
+      - "Faqat ish vaqtidan tashqarida kelgan `4672` yozuvlarini qoidaga kiritish"
+      - "Tizim akkauntlarini chiqarib, qolganlarini admin ro'yxati va kutilgan host bilan solishtirish"
     answer: 3
     explain: "Microsoft hujjati ham LOCAL SYSTEM, NETWORK SERVICE, LOCAL SERVICE kabilardan tashqaridagi akkauntlarni kuzatishni tavsiya qiladi. Butunlay o'chirish yoki faqat tunga qarash kunduzgi suiiste'molni ko'rinmas qiladi."
   - q: "Break-glass akkaunt tunda domen kontrolleriga muvaffaqiyatsiz kirishga urindi. Tasdiqlangan oyna yo'q. Qaysi javob?"
     options:
-      - "Muvaffaqiyatsiz bo'lgani uchun e'tiborsiz qoldirish"
-      - "Ertalab hisobotda ko'rsatish kifoya"
-      - "Darhol eskalatsiya: bu akkaunt faqat favqulodda holat uchun, har qanday urinish tekshiriladi"
-      - "Akkauntni o'chirib tashlash"
+      - "Kirish muvaffaqiyatsiz bo'lgani uchun parol himoyalagan deb, alertni yopish"
+      - "Kunlik hisobotga kiritib, ertalabki smenada boshqa rad etilgan kirishlar bilan ko'rish"
+      - "Darhol eskalatsiya: favqulodda akkauntga har qanday urinish tekshiriladi"
+      - "Akkauntni darhol domendan o'chirib, urinish takrorlanishining oldini olish"
     answer: 2
     explain: "Favqulodda akkaunt kundalik ishda ishlatilmaydi, shuning uchun muvaffaqiyatsiz urinishning o'zi ham kimdir uni bilishini va sinab ko'rayotganini anglatishi mumkin. O'chirish favqulodda yo'lni yo'qotadi."
   - q: "Zaxira xizmati akkauntini Protected Users guruhiga qo'shish taklif qilindi. Nega bu noto'g'ri?"
     options:
-      - "Microsoft servis va kompyuter akkauntlarini bu guruhga qo'shmaslikni aytadi; himoya to'liq ishlamaydi va xizmat buzilishi mumkin"
-      - "Guruh faqat Linux uchun"
-      - "Zaxira xizmatiga imtiyoz kerak emas"
-      - "Guruh akkauntni o'chirib qo'yadi"
+      - "Bu guruh servis akkauntlari uchun mo'ljallanmagan: cheklovlari xizmatni to'xtatib qo'yishi mumkin"
+      - "Guruh faqat interaktiv kiradigan akkauntlarda ishlaydi va servis logonlariga umuman ta'sir etmaydi"
+      - "Guruh a'zosiga TGT berilmaydi, shuning uchun xizmat domenda autentifikatsiyadan o'ta olmaydi"
+      - "Guruh a'zosining barcha imtiyozlarini olib tashlaydi, zaxira xizmati fayllarni o'qiy olmaydi"
     answer: 0
     explain: "Hujjat aniq ogohlantiradi: servis akkauntlarning paroli host'da doim mavjud, shuning uchun guruh ularga mahalliy himoya bermaydi, ustiga-ustak delegatsiya va RC4 cheklovlari xizmatni to'xtatishi mumkin."
   - q: "Kunlik ishida bir akkaunt bilan ham pochta o'qiydigan, ham server boshqaradigan admin uchun qoidalar tinimsiz alert beryapti. Eng yaxshi yechim?"
     options:
-      - "Adminni qoidadan istisno qilish"
-      - "Alohida admin akkaunt va alohida boshqaruv ish joyi: kundalik akkaunt imtiyozsiz qoladi, qoida endi ma'noli bo'ladi"
-      - "Qoidani o'chirish"
-      - "Hamma adminni ishdan vaqtincha chetlatish"
+      - "Shu adminning ikkala vazifasini qamrab oladigan doimiy istisno qo'shib, shovqinni yo'qotish"
+      - "Alohida admin akkaunt va boshqaruv ish joyi berib, kundalik akkauntni imtiyozsiz qoldirish"
+      - "Qoidani o'chirib, shu admin faoliyatini oyiga bir marta qo'lda ko'rib chiqish"
+      - "Alert chegarasini ko'tarib, faqat bir kunda o'ndan ortiq chetlanish bo'lganda xabar berish"
     answer: 1
     explain: "Muammo qoidada emas, jarayonda: bitta akkaunt ikki vazifada. Ajratilmaguncha alert yoki shovqin, yoki (istisnodan keyin) ko'r nuqta bo'ladi."
   - q: "`privileged` natijasida `break-glass` yozuvi tasdiq ticket'i bilan chiqdi. Nega u baribir qayd qilinadi?"
     options:
-      - "Ticket soxta bo'ladi"
-      - "Qoida xatosi"
-      - "Favqulodda akkauntning har bir ishlatilishi keyin tekshiriladi va ticket bilan solishtiriladi"
-      - "Chunki SIEM yozuvni o'chira olmaydi"
+      - "Ticket raqami bor yozuv ham soxta deb hisoblanadi, shuning uchun uni alohida hodisa qilinadi"
+      - "Qoida tasdiq oynasini o'qiy olmaydi, shuning uchun har bir ishlatilish bir xil baholanadi"
+      - "Favqulodda akkauntning har bir ishlatilishi ticket bilan ham keyin solishtirib tekshiriladi"
+      - "Tasdiq oynasi faqat muvaffaqiyatsiz urinishni qoplaydi, muvaffaqiyatli kirishni emas"
     answer: 2
     explain: "Tasdiq ruxsatni beradi, lekin nazoratni olib tashlamaydi: kim, qachon, nima qilgani favqulodda holat tugagach ko'rib chiqiladi va parol almashtiriladi."
 task:
@@ -288,7 +288,7 @@ check("imtiyozsiz akkaunt jim", () => rate(ev("b.aliyev", "ws-102", "10.20.10.10
 
 **"Admin" degan belgini istisnoga aylantirish.** "IT xodimlari har joyga kiradi" deb qoida o'chirilsa, buzilgan admin akkaunt eng katta ko'r nuqta bo'ladi.
 
-**Darhol bloklash.** Admin akkauntni ishlab chiqarish to'xtashi paytida bloklash o'zini zarar. Shubha bo'lsa avval egasi bilan boshqa kanalda tasdiqlang va containment narxini hisoblang (86-dars).
+**Darhol bloklash.** Ishlab chiqarish to'xtagan paytda admin akkauntni bloklash o'zingizga zarar yetkazishi mumkin. Shubha bo'lsa avval egasi bilan boshqa kanalda tasdiqlang va containment narxini hisoblang (86-dars).
 
 **Vositaga tayanish.** PAM bor, degan gap nazorat ishlayapti degani emas: PAM'dan tashqaridagi kirish yo'llari (mahalliy admin, eski servis parol) alohida inventarlanadi.
 

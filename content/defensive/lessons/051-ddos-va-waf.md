@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Kanalingiz 1 Gbit/s, hujum trafigi 20 Gbit/s. Ofisdagi WAF yordam beradimi?"
     options:
-      - "Ha, WAF HTTP so'rovlarni filtrlaydi"
-      - "Ha, rate limit'ni kuchaytirsak yetadi"
-      - "Yo'q: kanal WAF'gacha to'ladi, trafik provayder yoki DDoS himoya xizmati darajasida tozalanishi kerak"
-      - "Yo'q, chunki WAF faqat DNS'ni ko'radi"
+      - "Ha, WAF hujum so'rovlarini bloklasa, ular kanalda joy egallamay qo'yadi"
+      - "Ha, WAF'dagi rate limit'ni keskin qattiqlashtirsak, kirish kanali yana bo'shaydi"
+      - "Yo'q, trafik kanalni WAF'ga yetmasdan to'ldiradi: tozalash provayder darajasida kerak"
+      - "Yo'q, WAF faqat DNS so'rovlarini tekshiradi va bu trafikni umuman ko'rmaydi"
     answer: 2
     explain: "Hajmiy hujum o'tkazish qobiliyatini tugatadi. Undan keyin turgan qurilma faqat kanal o'tkazgan qismni ko'radi."
   - q: "SYN cookie nima uchun backlog tugashini yengadi?"
     options:
-      - "Server yarim ochiq ulanish uchun holat saqlamaydi, ma'lumotni SYN-ACK raqamiga joylaydi"
-      - "Hujumchi IP'larini avtomatik bloklaydi"
-      - "Backlog hajmini cheksiz qiladi"
-      - "UDP'ga o'tadi"
+      - "Server yarim ochiq ulanish uchun holat saqlamay, kerakli ma'lumotni SYN-ACK raqamiga kodlaydi"
+      - "Server SYN yuborgan har manbani tekshirib, javob bermaganlarini firewall'da bloklaydi"
+      - "Backlog chegarasi olib tashlanadi va yarim ochiq ulanishlar diskda navbatda saqlanadi"
+      - "Server ulanish o'rnatishni UDP orqali bajaradi, UDP'da esa yarim ochiq holat bo'lmaydi"
     answer: 0
     explain: "RFC 4987 bo'yicha SYN cookie SYN-RECEIVED holati uchun holat ajratmaydi. Buning narxi: ayrim TCP opsiyalarini saqlash qiyinlashadi."
   - q: "WAF `DetectionOnly` rejimida. Nimani kutish kerak?"
     options:
-      - "Mos so'rovlar bloklanadi, lekin loglanmaydi"
-      - "Qoidalar ishlaydi va yozib boradi, lekin hech narsa to'xtatilmaydi"
-      - "Qoidalar umuman ishlamaydi"
-      - "Faqat javoblar tekshiriladi"
+      - "Mos so'rovlar bloklanadi, ammo audit logga hech narsa yozilmaydi"
+      - "Qoidalar ishlab, yozib boradi, lekin hech narsani to'xtatmaydi"
+      - "Qoidalar umuman baholanmaydi, logga faqat o'tgan so'rovlarning o'zi tushadi"
+      - "Faqat CRITICAL qoidalar bloklaydi, qolgan mosliklar shunchaki logga yoziladi"
     answer: 1
     explain: "Bu sozlash davri: false positive'larni ko'rish mumkin. Uni blok rejimi deb hisoblash xavfli."
   - q: "Qidiruv sahifasidagi qonuniy so'rov SQL qoidasiga tushib, bloklanmoqda. Eng yaxshi tuzatish?"
     options:
-      - "WAF'ni butunlay o'chirish"
-      - "Hamma SQL qoidalarini o'chirish"
-      - "Chegarani 100 ga ko'tarish"
-      - "Faqat shu yo'l va shu qoida (yoki parametr) uchun istisno yozib, ilovada parametrlangan so'rovni tasdiqlash"
+      - "Shu yo'ldagi hamma so'rovlar uchun WAF'ni o'chirib, faqat loglashni saqlab qolish"
+      - "Hamma yo'llarda SQL qoidalarini o'chirish, chunki ilovaning o'zi himoya qilishi kerak"
+      - "Umumiy anomaly chegarasini 100 ga ko'tarib, qonuniy qidiruvlarni bloklamaslik"
+      - "Shu yo'l va qoidaga tor istisno, ilovada parametrlangan so'rovni tasdiqlash"
     answer: 3
-    explain: "Tor istisno ko'r nuqtani minimal saqlaydi. WAF ilovadagi himoyaning o'rnini bosmaydi."
+    explain: "Tor istisno ko'r nuqtani minimal saqlaydi. WAF ilovadagi himoyaning o'rnini bosmaydi, shuning uchun ilovada parametrlangan so'rov tasdiqlanadi. Qolgan variantlar himoyani keragidan keng o'chiradi."
   - q: "Manba IP bo'yicha rate limit qo'yildi. Minglab turli manzildan kam-kam so'rov keladi. Natija?"
     options:
-      - "Har manba chegaradan pastda qoladi, jami yuk esa serverni bosadi: global va endpoint bo'yicha cheklov ham kerak"
-      - "Rate limit hammasini to'xtatadi"
-      - "Faqat HTTPS so'rovlar o'tadi"
-      - "Server avtomatik kengayadi"
+      - "Har manba chegaradan past qolib, server baribir bosiladi: global va endpoint cheklovi ham kerak"
+      - "Rate limit jami so'rovni ham sanaydi va server sig'imiga yetganda ortig'ini to'xtatadi"
+      - "Cheklov manzillar sonidan qat'i nazar ishlaydi, chunki chelak hamma manbaga umumiy"
+      - "Manba uchun chegarani juda pasaytirsak, hujum to'xtaydi va mijozlar buni sezmaydi"
     answer: 0
     explain: "Kalit tanlovi qoidaning ko'r nuqtasi. Bir nechta kalit (manba, akkaunt, endpoint, jami) birga ishlatiladi."
   - q: "Trafik keskin oshdi. Birinchi qadam?"
     options:
-      - "Hamma xorijiy manzilni bloklash"
-      - "Serverni qayta ishga tushirish"
-      - "Bu hujummi yoki qonuniy yuk (aksiya, mobil ilova xatosi) ekanini baseline, manba va so'rov taqsimoti bo'yicha tasdiqlash"
-      - "Loglashni o'chirib yuklamani kamaytirish"
+      - "Manbalar orasida xorijiylar ko'p bo'lsa, barcha xorij manzillarini darhol bloklash"
+      - "Serverni qayta ishga tushirib, yig'ilgan ulanishlarni tozalash va keyin kuzatish"
+      - "Baseline, manba va yo'l taqsimoti bo'yicha hujum yoki qonuniy yukligini tasdiqlash"
+      - "Loglashni vaqtincha o'chirib, bo'shagan resursni so'rovlarga xizmat qilishga berish"
     answer: 2
     explain: "Noto'g'ri tashxis qonuniy mijozlarni uzadi. Ayni paytda provayderga oldindan xabar berish va playbook'ni faollashtirish kechiktirilmaydi."
 task:

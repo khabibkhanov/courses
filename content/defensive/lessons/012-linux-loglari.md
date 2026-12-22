@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "`journalctl -t sshd` natijasida `Accepted password for root` satri ko'rindi. Uni sshd yozganini nima isbotlaydi?"
     options:
-      - "`SYSLOG_IDENTIFIER=sshd` ning o'zi"
-      - "Matnning sshd xabari shakliga mosligi"
-      - "Journald qo'shgan `_` bilan boshlanuvchi maydonlar: `_COMM`, `_EXE`, `_UID`, `_SYSTEMD_UNIT`"
-      - "Satr auth toifasida ekani"
+      - "`SYSLOG_IDENTIFIER=sshd`: uni journald jarayon nomidan o'zi belgilaydi"
+      - "Matnning `auth.c` chiqaradigan xabar shakliga harfma-harf mosligi"
+      - "Journald o'zi qo'shgan `_COMM`, `_EXE`, `_UID` kabi maydonlar"
+      - "Satr auth toifasida: unga faqat root xizmatlari yoza oladi"
     answer: 2
     explain: "Identifikator va matnni yozuvchi jarayonning o'zi tanlaydi. `_` prefiksli maydonlarni journald qo'shadi va mijoz kodi ularni o'zgartira olmaydi. -t faqat identifikator bo'yicha filtrlaydi."
   - q: "`sshd` LogLevel INFO bo'lib, haqiqiy foydalanuvchiga ikki marta noto'g'ri SSH kaliti bilan urinildi. Logda nima bo'ladi?"
     options:
-      - "Har urinish INFO darajada yoziladi"
-      - "Bu urinishlar VERBOSE darajada yoziladi, INFO sozlamasida ko'rinmasligi mumkin"
-      - "Urinishlar yozilmaydi va hech qachon yozilishi mumkin emas"
-      - "Faqat sudo logida ko'rinadi"
+      - "Ikkala urinish ham INFO'da yoziladi: har rad etish xato sanaladi"
+      - "VERBOSE darajada yoziladi, INFO sozlamasida ko'rinmasligi mumkin"
+      - "Kalit urinishlari hech qaysi darajada yozilmaydi, faqat parol"
+      - "Ular faqat sudo jurnalida ko'rinadi: kalit root nomidan tekshiriladi"
     answer: 1
     explain: "auth.c da muvaffaqiyat, partial, mavjud bo'lmagan foydalanuvchi, parol usuli yoki MaxAuthTries yarmiga yetgan urinishlar INFO'ga ko'tariladi. Qolgani VERBOSE. Parol emas, kalit urinishi bo'lsa va soni kam bo'lsa, INFO'da ko'rinmaydi."
   - q: "Server logida `Failed password for invalid user admin`. `invalid user` nimani anglatadi?"
     options:
-      - "Parol noto'g'ri, lekin akkaunt bor"
-      - "Akkaunt bloklangan"
-      - "Foydalanuvchi nomida taqiqlangan belgi bor"
-      - "Bunday tizim foydalanuvchisi yo'q: urinayotgan tomon nomlarni taxmin qilyapti"
+      - "Akkaunt bor va SSH'ga ruxsatli, faqat parol noto'g'ri"
+      - "Akkaunt ko'p urinishdan keyin PAM tomonidan qulflangan"
+      - "Nomda taqiqlangan belgi bor, parol umuman tekshirilmagan"
+      - "sshd bu nomni yaroqli foydalanuvchi deb qabul qilmagan"
     answer: 3
-    explain: "Akkaunt mavjud emas. Bu shovqinning ko'p qismi shu. `invalid user` siz xato urinish mavjud akkauntga qaratilgan va muhimroq."
+    explain: "Ko'pincha bunday akkaunt umuman yo'q, internet shovqinining katta qismi shu. Mavjud akkaunt sshd qoidasi (masalan `DenyUsers`) bilan rad etilganda ham shu so'z yoziladi. `invalid user` siz xato urinish yaroqli akkauntga qaratilgan va muhimroq."
   - q: "`sudo` satri: `deploy : PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/id`. Undan nimani bilib bo'lmaydi?"
     options:
-      - "Kim qaysi buyruqni kimning nomidan ishga tushirgani"
-      - "Kirish qaysi manba IP'dan bo'lgani va sessiya kalit yoki parol bilan ochilgani"
-      - "Ishga tushirilgan papka"
-      - "Maqsad foydalanuvchi"
+      - "Kim qaysi buyruqni kimning nomidan ishga tushirganini"
+      - "Manba IP'ni va sessiya qaysi usulda ochilganini"
+      - "Buyruq paytida foydalanuvchi qaysi papkada turganini"
+      - "Buyruqqa qanday argumentlar berilganini"
     answer: 1
     explain: "sudo satrida manzil yo'q. Uni SSH satri bilan vaqt va foydalanuvchi bo'yicha, yaxshisi sessiya identifikatori yoki auditd `ses` orqali bog'lash kerak (13 va 28-darslar)."
   - q: "`journalctl --verify` xatosiz o'tdi. Nima isbotlandi?"
     options:
-      - "Journal fayllari ichki tuzilishi izchil; FSS kaliti berilmasa haqiqiyligi tekshirilmaydi"
-      - "Hech kim hech qachon yozuvni o'chirmagan"
-      - "Loglar SIEM'dagi nusxa bilan bir xil"
-      - "Serverga kirilmagan"
+      - "Fayllar ichki tuzilishi izchil; FSS'siz haqiqiylik isbotlanmaydi"
+      - "Hech bir yozuv o'chirilmagan yoki qo'shilmagan, hatto root tomonidan"
+      - "Serverdagi yozuvlar SIEM nusxasi bilan satrma-satr bir xil"
+      - "Serverga ruxsatsiz kirilmagan, chunki sessiyalar ham solishtiriladi"
     answer: 0
     explain: "--verify ichki izchillikni tekshiradi. Haqiqiylik faqat FSS yoqilgan va verify kaliti berilganda tekshiriladi. Root huquqiga ega hujumchi yozuvlarni boshqacha yo'l bilan yo'qotishi mumkin, shuning uchun tashqi nusxa kerak (20-dars)."
   - q: "Persistent journal yo'q, faqat `/run/log/journal` bor. Server qayta yoqilsa nima bo'ladi?"
     options:
-      - "Hammasi auth.log'ga ko'chadi"
-      - "Hech narsa o'zgarmaydi"
-      - "Journal yozuvlari yo'qoladi, chunki `/run` xotiradagi vaqtinchalik joy"
-      - "journald ularni SIEM'ga yuboradi"
+      - "journald o'chishdan oldin hammasini `/var/log/journal` ga ko'chiradi"
+      - "Hech narsa: `/run` ham diskda, faqat hajmiga chegara qo'yilgan"
+      - "Journal yozuvlari yo'qoladi: `/run` vaqtinchalik joy"
+      - "journald ularni SIEM'ga yuborib, tasdiq kelgach qayta yuklaydi"
     answer: 2
     explain: "Volatile saqlash qayta yuklashda yo'qoladi. Hodisadan keyin server o'chirilgan bo'lsa, dalil ketgan bo'lishi mumkin. Storage sozlamasini oldindan tekshiring."
 task:
@@ -142,7 +142,7 @@ Maydonlar ikki guruhga bo'linadi:
 
 Shu sabab "`MESSAGE` nima deydi" va "xabarni kim yozdi" alohida savollar. Birinchisiga matn, ikkinchisiga trusted maydonlar javob beradi.
 
-Saqlash joyi: doimiy `/var/log/journal/` yoki vaqtinchalik `/run/log/journal/` (qayta yuklashda yo'qoladi). `/var/log/journal/` yuklash paytida mavjud bo'lsa, doimiy saqlanadi, aks holda standart holatda vaqtinchalikka o'tadi. Journal fayllarini o'qish `systemd-journal` guruhiga berilgan.
+Saqlash joyi: doimiy `/var/log/journal/` yoki vaqtinchalik `/run/log/journal/` (qayta yuklashda yo'qoladi). `Storage=auto` sozlamasida `/var/log/journal/` papkasi mavjud bo'lsa doimiy saqlanadi, aks holda vaqtinchalik. Standart qiymat distributiv yig'ilishiga bog'liq, shuning uchun amaldagisini tekshiring. Journal fayllarini o'qish `systemd-journal` guruhiga berilgan.
 
 Ko'p distributivda journald bilan yonma-yon syslog daemon ham ishlaydi va xabarlarni `/var/log/auth.log` kabi matn fayliga yozadi. Matn faylida trusted maydonlar yo'q, faqat satr. Tergovda ikkalasini solishtirish mumkin.
 
@@ -166,7 +166,7 @@ journalctl --verify
 <natija> <usul> for [invalid user ]<foydalanuvchi> from <IP> port <port> ssh2[: <qo'shimcha>]
 ```
 
-Natija `Accepted`, `Failed`, `Partial` yoki `Postponed`; usul `password`, `publickey`, `keyboard-interactive/pam` va boshqalar; `publickey` uchun qo'shimcha qismda kalit turi va fingerprint bo'ladi. `invalid user` tizimda bunday foydalanuvchi yo'qligini bildiradi. MaxAuthTries oshib ketsa alohida `maximum authentication attempts exceeded` xabari chiqadi.
+Natija `Accepted`, `Failed`, `Partial` yoki `Postponed`; usul `password`, `publickey`, `keyboard-interactive/pam` va boshqalar; `publickey` uchun qo'shimcha qismda kalit turi va fingerprint bo'ladi. `invalid user` sshd bu nomni yaroqli foydalanuvchi deb qabul qilmaganini bildiradi: odatda tizimda bunday akkaunt yo'q, lekin mavjud akkaunt `AllowUsers` yoki `DenyUsers` kabi qoida tufayli, yoki shell fayli yo'qligi yoki bajarilmasligi sabab rad etilganda ham shunday yoziladi. MaxAuthTries oshib ketsa alohida `maximum authentication attempts exceeded` xabari chiqadi.
 
 Yangi OpenSSH'da (9.8 dan) `sshd` ikki dasturga bo'lingan: tinglovchi `sshd` va har sessiya uchun `sshd-session`, shuning uchun ayrim xabarlar `sshd-session` nomi bilan keladi. Qoidangiz faqat `sshd` ni qidirsa, yangilanishdan keyin jim qoladi.
 
@@ -175,7 +175,7 @@ Yangi OpenSSH'da (9.8 dan) `sshd` ikki dasturga bo'lingan: tinglovchi `sshd` va 
 `auth_log` funksiyasida har satr avval `VERBOSE` darajada turadi va faqat quyidagi holatlarda `INFO` ga ko'tariladi:
 
 - autentifikatsiya muvaffaqiyatli yoki qisman muvaffaqiyatli;
-- foydalanuvchi mavjud emas;
+- foydalanuvchi yaroqsiz (`invalid user`);
 - usul `password`;
 - muvaffaqiyatsiz urinishlar `MaxAuthTries` ning yarmiga yetgan.
 
@@ -203,7 +203,7 @@ Chapda buyruqni bergan foydalanuvchi, `USER` qaysi nomdan ishlagani, `COMMAND` b
 
 Journal to'liq nusxa emas. Ikki sababni eslang. Birinchisi **rate limiting**: journald juda ko'p yozadigan xizmatning xabarlarini sozlangan chegaradan keyin tashlaydi, va aynan shovqin payti (masalan ko'p urinish) eng ko'p yozuv paydo bo'ladi. Chegara qiymati sozlamada beriladi: uni muhim xizmatlar uchun tekshiring va tashlangan xabarlar haqida jurnalda qanday iz qolishini sinov bilan aniqlang. Ikkinchisi **disk chegarasi**: journal belgilangan hajmga yetgach eski yozuvlar o'chiriladi. Shuning uchun hodisadan bir oy keyin so'ralgan satr serverda topilmasligi mumkin.
 
-Uchinchi holat jim qolishdir: yig'uvchi agent to'xtasa yoki journal fayli aylantirilsa, SIEM'da sukut bo'ladi, sukut esa "hech narsa bo'lmadi" degani emas. `www` dan kelayotgan autentifikatsiya hodisalari soni nolga tushishi ham alert sharti bo'lishi kerak (30-dars).
+Uchinchi holat jim qolishdir: yig'uvchi agent to'xtasa yoki fayl aylantirilgandan keyin yangi faylni o'qimay qolsa, SIEM'da sukut bo'ladi, sukut esa "hech narsa bo'lmadi" degani emas. `www` dan kelayotgan autentifikatsiya hodisalari soni nolga tushishi ham alert sharti bo'lishi kerak (30-dars).
 
 ### Tergovda savollar tartibi
 
@@ -294,7 +294,7 @@ matn: Accepted password for root from 10.20.10.103 port 40000 ssh2
 auth.log ko'rinishi: Mar  9 22:07:23 www sshd[4200]: Accepted password for deploy from 203.0.113.20 port 51514 ssh2
 ```
 
-Ikkala yozuv ham `sshd` identifikatorli. Faqat trusted maydonlar farqni ko'rsatadi: ikkinchisini `_UID` 1001 bo'lgan `logger` dasturi yozgan. Matn faylida (`auth.log` ko'rinishi, oxirgi satr) bunday farq ko'rinmaydi, va RFC 3164 vaqti yil hamda mintaqasiz (11-dars). Model soddalashtirilgan: real journal yozuvida maydonlar ko'proq va `_COMM` yangi versiyalarda `sshd-session` bo'lishi mumkin.
+Ikkala yozuv ham `sshd` identifikatorli. Faqat trusted maydonlar farqni ko'rsatadi: ikkinchisini `_UID` 1001 bo'lgan `logger` dasturi yozgan. Matn faylida (`auth.log` ko'rinishi, oxirgi satr) bunday farq ko'rinmaydi, va RFC 3164 vaqti yil hamda mintaqasiz (11-dars). Bu satrdagi 22:07:23 UTC, jadvaldagi 03:07:23 esa o'sha lahzaning Toshkent vaqti. Model soddalashtirilgan: real journal yozuvida maydonlar ko'proq va `_COMM` yangi versiyalarda `sshd-session` bo'lishi mumkin.
 
 ### Mashq: trusted maydon bilan saralash
 
@@ -335,7 +335,7 @@ Jadvaldagi ikkinchi savol eng ko'p signal beradi, lekin yolg'on signal ham berad
 
 ### Muammodagi savolga javob
 
-Boshidagi `root` satri uchun tahlilchi trusted maydonlarni ko'radi: `_COMM` `sshd` yoki `sshd-session` emas va `_UID` `0` emas bo'lsa, satr root kirishi dalili emas. Bu holatda savol o'zgaradi: kim va nega shunday xabar yozgan? Test skripti bo'lishi ham, log oqimini chalkashtirishga urinish ham mumkin; ikkalasi ham tekshiriladi va qaror yoziladi. Maydonlar haqiqiy sshd'ga mos kelsa, keyingi qadam jadvaldagi savollar: manba `10.0.0.5` kimga tegishli va root kirishi umuman ruxsat etilganmi.
+Boshidagi `root` satri uchun tahlilchi trusted maydonlarni ko'radi: `_COMM` `sshd` yoki `sshd-session` bo'lmasa yoki `_UID` `0` bo'lmasa, satr root kirishi dalili emas. Bu holatda savol o'zgaradi: kim va nega shunday xabar yozgan? Test skripti bo'lishi ham, log oqimini chalkashtirishga urinish ham mumkin; ikkalasi ham tekshiriladi va qaror yoziladi. Maydonlar haqiqiy sshd'ga mos kelsa, keyingi qadam jadvaldagi savollar: manba `10.0.0.5` kimga tegishli va root kirishi umuman ruxsat etilganmi.
 
 ## Qachon qo'llamaslik kerak
 

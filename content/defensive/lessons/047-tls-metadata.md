@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Passiv sensor TLS 1.3 ulanishini kuzatmoqda. Quyidagilardan qaysi birini u odatda o'qiy oladi?"
     options:
-      - "Server sertifikatidagi subject va issuer"
-      - "So'ralgan URL yo'li"
-      - "ClientHello'dagi server_name (ECH bo'lmasa)"
-      - "HTTP javobining holat kodi"
+      - "Server sertifikatidagi subject va issuer maydonlari"
+      - "HTTPS so'rovidagi URL yo'li, lekin query qatorisiz"
+      - "ClientHello'dagi server_name qiymati (ECH bo'lmasa)"
+      - "HTTP holat kodi: u javob boshida har doim ochiq keladi"
     answer: 2
     explain: "ClientHello ochiq yuboriladi. TLS 1.3 da ServerHello'dan keyingi xabarlar, jumladan sertifikat, shifrlanadi; URL va holat kodi esa ilova ma'lumoti ichida."
   - q: "Bir ichki hostdan chiqqan ulanishning JA4 qiymati hech qayerda ko'rilmagan. Eng to'g'ri xulosa qaysi?"
     options:
-      - "Bu yangi mijoz dasturi yoki versiya bo'lishi mumkin: host, jarayon va manzil bo'yicha tekshiriladi"
-      - "Bu aniq zararli dastur, chunki barmoq izi noma'lum"
-      - "Bu sensor xatosi, chunki JA4 o'zgarmas bo'lishi kerak"
-      - "Manzilning sertifikati soxta"
+      - "Yangi mijoz yoki versiya bo'lishi mumkin: hostda tekshiriladi"
+      - "Aniq zararli dastur: qonuniy dasturlarning JA4 qiymati doim ma'lum"
+      - "Sensor xatosi: bitta hostdagi JA4 qiymati o'zgarmas bo'lishi kerak"
+      - "Server soxta sertifikat bilan javob berib, mijoz izini o'zgartirgan"
     answer: 0
     explain: "JA4 mijoz kutubxonasi va sozlamasini tasvirlaydi. Kutubxona yangilanganda u o'zgaradi. Noyoblik savol beradi, hukm bermaydi."
   - q: "Ikki ClientHello faqat shifr va kengaytmalar tartibi bilan farq qiladi. JA3 va JA4 qanday bo'ladi?"
     options:
-      - "Ikkalasi ham bir xil"
-      - "Ikkalasi ham boshqa"
-      - "JA3 bir xil, JA4 boshqa"
-      - "JA3 boshqa, JA4 bir xil"
+      - "Ikkalasi bir xil: ikkala usul ham ro'yxatlarni saralaydi"
+      - "Ikkalasi ham boshqa: ikki hash ham baytlar tartibidan olinadi"
+      - "JA3 bir xil, JA4 boshqa: faqat JA4 tartibni hisobga oladi"
+      - "JA3 boshqa (tartib muhim), JA4 bir xil (ro'yxat saralanadi)"
     answer: 3
     explain: "JA3 qiymatlarni kelgan tartibida birlashtiradi. JA4 shifr va kengaytma ro'yxatini saralab hash qiladi (imzo algoritmlari tartibi saqlanadi), shuning uchun bu ikki holatda bir xil chiqadi."
   - q: "ClientHello'da encrypted_client_hello kengaytmasi ko'rindi. Bundan nima kelib chiqadi?"
     options:
-      - "Mijoz albatta haqiqiy ECH ishlatmoqda"
-      - "Haqiqiy ECH yoki GREASE ECH bo'lishi mumkin: kuzatuvchi bu ikkisini faqat kengaytmaning borligidan ajrata olmaydi"
-      - "Server TLS 1.2 dan foydalanmoqda"
-      - "Ulanish shifrlanmagan"
+      - "Haqiqiy ECH ishlatilmoqda va ichki SNI albatta bor"
+      - "Haqiqiy ECH yoki faqat GREASE ECH bo'lishi mumkin"
+      - "Server TLS 1.2 ni tanlagan: kengaytma eski versiya uchun"
+      - "Mijoz zararli: oddiy brauzerlar bu kengaytmani yubormaydi"
     answer: 1
     explain: "RFC 9849 ECH konfiguratsiyasi yo'q mijozga ham tasodifiy to'ldirilgan kengaytma yuborishni tavsiya qiladi. Maqsad haqiqiy ECH ulanishlari ajralib turmasligi."
   - q: "TLS'ni ochib tekshiradigan proxy joriy etish taklif qilindi. Qaysi savol birinchi hal qilinishi kerak?"
     options:
-      - "Proxy qaysi rangdagi logotipni ko'rsatadi"
-      - "Hamma sertifikatlarni bitta kunda o'chirish mumkinmi"
-      - "Qaysi trafik, qanday vakolat va maqsad bilan ochiladi, nima istisno qilinadi va ochilgan ma'lumot qanday himoyalanadi"
-      - "JA4 hisoblashni butunlay to'xtatish kerakmi"
+      - "Proxy qaysi vendordan va qanday o'tkazuvchanlikda olinishi"
+      - "Butun chiquvchi trafikni bir kunda istisnosiz ochishga o'tish"
+      - "Vakolat, maqsad, qamrov, istisnolar va ochilgan ma'lumot himoyasi"
+      - "Proxy'dan keyin JA4 va SNI loglarini to'xtatish mumkinmi"
     answer: 2
     explain: "Shifrni ochish shaxsiy va sirli ma'lumotni yangi joyga to'playdi. Vakolat, qamrov, istisno va saqlash qoidasisiz u yangi xavfga aylanadi."
   - q: "ssl.log da `server_name` bo'sh, manzil tashqi IP. Bu nimani isbotlaydi?"
     options:
-      - "Ulanish zararli"
-      - "Mijoz SNI yubormagan yoki sensor ClientHello'ni ko'rmagan: sababini tekshirish kerak"
-      - "Sertifikat muddati o'tgan"
-      - "DNS so'rovi bo'lmagan"
+      - "Ulanish zararli: qonuniy dasturlar har doim server nomini yuboradi"
+      - "SNI yuborilmagan yoki sensor ClientHello'ni ko'rmagan bo'lishi mumkin"
+      - "Sertifikat muddati o'tgan, shuning uchun sensor nomni yozmagan"
+      - "Mijoz DNS so'ramagan va manzilni qattiq kodlangan ro'yxatdan olgan"
     answer: 1
     explain: "SNI'siz ulanishni IP'ga to'g'ridan-to'g'ri ulanadigan oddiy dastur ham, noodatiy mijoz ham beradi. Sensor o'rtadan boshlagan bo'lsa ham maydon bo'sh qoladi."
 task:

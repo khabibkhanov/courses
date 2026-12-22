@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "800-61r3 eski to'rt bosqichli doiraviy modelni o'zgartirishining asosiy sababi qaysi?"
     options:
-      - "Eski modelda containment bosqichi yo'q edi"
-      - "Hodisalar endi tez-tez bo'ladi, tiklanish haftalab cho'ziladi va saboqni tiklanish tugashini kutmasdan ulashish kerak"
-      - "CSF 2.0 qonun bilan majburiy qilingan"
-      - "Yangi model aniq buyruqlar va vositalarni beradi"
+      - "Eski modelda containment va eradication bosqichlari yo'q edi, r3 ularni qo'shib berdi"
+      - "Hodisalar tez-tez, tiklanish uzun; saboqni tiklanish tugashini kutmasdan ulashish kerak"
+      - "CSF 2.0 qonun bilan majburiy bo'lgani uchun eski modeldan foydalanish taqiqlandi"
+      - "Yangi model eski doiradagi umumiy so'zlar o'rniga aniq buyruqlar va vositalarni beradi"
     answer: 1
     explain: "Hujjat eski modelni hodisalar kam va tor bo'lgan davrga mos deb tushuntiradi. Yangisida takomillashish doimiy. Eski modelda containment bor edi, r3 esa texnik tafsilotlarni ataylab bermaydi, CSF ham qonun emas."
   - q: "Yangi modelda Govern, Identify va Protect qayerda turadi?"
     options:
-      - "Incident response'ning o'zi: hodisa paytidagi birinchi uch qadam"
-      - "Faqat hodisadan keyin bajariladi"
-      - "Incident response'dan tashqaridagi kengroq xavf boshqaruvi ishlari, ular javobni qo'llab-quvvatlaydi; javobning o'zi Detect, Respond va Recover"
-      - "Modelda umuman yo'q"
+      - "Incident response'ning o'zi: hodisa e'lon qilingach bajariladigan birinchi uch qadam"
+      - "Tiklanishdan keyin bajariladigan post-incident ishi, r2 dagi oxirgi katakning o'rni"
+      - "Javobdan tashqaridagi keng xavf boshqaruvi; javobning o'zi Detect, Respond, Recover"
+      - "Modelda yo'q: r3 faqat Respond funksiyasining kategoriyalarini qamrab oladi"
     answer: 2
     explain: "Hujjatning 2-rasmida pastki qatlam tayyorgarlik (GV, ID, PR), yuqori qatlam esa incident response (DE, RS, RC). O'rtada ID.IM orqali takomillashish turadi."
   - q: "Karta `contained` holatida. Serverda begona SSH kaliti topildi. To'g'ri qadam qaysi?"
     options:
-      - "Kartani `investigating` ga sababi bilan qaytarish: qamrov noto'g'ri baholangan"
-      - "Kartani yopib, yangi hodisa ochmaslik"
-      - "Kalitni jimgina o'chirib, `eradicated` deb belgilash"
-      - "Hech narsa: containment tugagan, qaytish mumkin emas"
+      - "Sababi bilan investigating'ga qaytarish: qamrov noto'g'ri baholangan"
+      - "Kartani yopib qo'yish va kalitni bog'lanmagan yangi hodisa sifatida keyinroq ko'rib chiqish"
+      - "Kalitni darhol o'chirib, tergovga qaytmasdan kartani eradicated deb belgilash"
+      - "Kartani contained holatida qoldirish: containment tugagach orqaga qaytib bo'lmaydi"
     answer: 0
     explain: "Yangi iz chiqsa qamrov qayta aniqlanadi. Jimgina o'chirish dalilni va boshqa joylardagi shunga o'xshash kalitlarni ko'rmay qolishga olib keladi. Orqaga qaytish xato emas, halol yozuv."
   - q: "`RS.MA` bo'yicha navbatda bir nechta hodisa bo'lsa, ularni qaysi tartibda boshlash kerak?"
     options:
-      - "Kelgan tartibida: birinchi kelgan birinchi"
-      - "Eng qiziqarli texnikasi bor hodisadan"
-      - "Eng ko'p event chiqargan hodisadan"
-      - "Xavf omillari bo'yicha: aktiv muhimligi, funksional va ma'lumot ta'siri, faollik bosqichi, tiklanish imkoni"
+      - "Kelgan tartibida: birinchi kelgan hodisa birinchi ko'riladi, shunda hech biri unutilmaydi"
+      - "Eng yangi yoki murakkab ATT&CK texnikasi ko'ringan hodisadan, chunki u eng xavfli"
+      - "Eng ko'p event va alert chiqargan hodisadan, chunki hajm ta'sir kattaligini ko'rsatadi"
+      - "Xavf omillari bo'yicha: aktiv muhimligi, ta'sir, faollik va tiklanish imkoni"
     answer: 3
     explain: "Hujjat resurs cheklanganligi uchun birinchi kelganga birinchi xizmat qilmaslikni tavsiya qiladi va shunday omillarni misol qiladi."
   - q: "Kichik kompaniya SANS uslubidagi olti bosqichli checklist bilan ishlaydi. r3 nuqtai nazaridan u nima qilishi kerak?"
     options:
-      - "Darhol checklist'ni tashlab, CSF jadvalini nusxalashi"
-      - "O'ziga mos life cycle modelini saqlashi mumkin, lekin incident response'ni butun xavf boshqaruvida hisobga olishi va saboqni kutmasdan qaytarishi kerak"
-      - "Faqat federal talablarni bajarishi"
-      - "Hech narsa qilmasligi: model tanlash ahamiyatsiz"
+      - "Checklist'ni darhol tashlab, r3 jadvalidagi har qatorni o'z playbook'iga nusxalashi"
+      - "Modelini saqlab, javobni xavf boshqaruvida hisobga olishi va saboqni kutmay qaytarishi"
+      - "Hech narsani o'zgartirmasligi: r3 faqat AQSH federal idoralariga tegishli hujjat"
+      - "Olti bosqichni r2 dagi to'rt bosqichga qaytarishi, chunki NIST faqat o'sha doirani tan oladi"
     answer: 1
     explain: "r3 tashkilot o'ziga mos modelni ishlatishini aytadi. O'z modeli CSF asosida, lekin u yagona to'g'ri model deb da'vo qilmaydi."
   - q: "`ID.IM-03` ga ko'ra saboqlar qayerdan keladi?"
     options:
-      - "Faqat yillik auditdan"
-      - "Faqat katta hodisadan keyingi majlisdan"
-      - "Jarayon va protseduralarni bajarishning o'zidan, jumladan barcha javob va tiklash ishlaridan"
-      - "Faqat tashqi pentestdan"
+      - "Faqat yillik mustaqil audit va baholashlardan, chunki jamoa o'zini xolis baholay olmaydi"
+      - "Faqat katta hodisa tiklangach o'tkaziladigan lessons learned majlisining bayonidan"
+      - "Jarayonlarni bajarishning o'zidan, shu jumladan javob va tiklash ishlaridan"
+      - "Faqat tashqi pentest va red team topilmalaridan, ichki ish jurnali manba hisoblanmaydi"
     answer: 2
     explain: "Hujjat barcha javob va tiklash ishlarini takomillashish manbai deb sanaydi. Majlis va audit ham manba, lekin yagona emas."
 task:

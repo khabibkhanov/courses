@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Qoida ikki oydan beri bitta ham alert bermadi. To'g'ri birinchi qadam qaysi?"
     options:
-      - "O'chirish: ishlamayotgan qoida keraksiz"
-      - "Darajasini critical qilish"
-      - "Manba kelayotganini va sinov hodisasida alert berishini tekshirish, keyin qaror qilish"
-      - "Threshold'ni yarmiga tushirish"
+      - "Qoidani o'chirish: ikki oy ichida bitta ham alert bermagan mantiq keraksiz"
+      - "Darajasini `critical` qilish, shunda keyingi mos hodisa e'tibordan qolmaydi"
+      - "Manba kelayotganini va sun'iy sinov hodisasida qoida alert chiqara olishini tekshirish"
+      - "Threshold'ni yarmiga tushirib, qoidaning alert bera boshlashini kutish"
     answer: 2
     explain: "Jimlik ikki xil narsani bildirishi mumkin: hodisa yo'q yoki qoida ko'r. Ikkalasini faqat manba tekshiruvi va sinov ajratadi. Sinovsiz o'chirish himoyani yo'qotadi, threshold'ni tasodifiy tushirish shovqin beradi."
   - q: "ADS hujjatining \"Blind Spots and Assumptions\" bo'limi nima uchun kerak?"
     options:
-      - "Qoida qaysi holatda jim qolishini va qanday taxminga tayanishini yozish, toki javob beruvchi alert yo'qligini dalil deb o'ylamasin"
-      - "Qoidani kim yozganini saqlash"
-      - "Mijozga hisobot yuborish"
-      - "False positive sonini sanash"
+      - "Qoida qachon jim qolishi va qaysi taxminga tayanishini oldindan yozish"
+      - "Qoidani chetlab o'tgan hujumlarni avtomatik aniqlab, ro'yxatini yuritib borish"
+      - "Ko'rib chiquvchilar topgan sintaksis xatolari va ularning tuzatilishini saqlash"
+      - "Alertni yopishda tahlilchi tanlaydigan false positive sabablarini sanab borish"
     answer: 0
     explain: "Alert kelmagani faqat taxminlar bajarilgan bo'lsa ma'noga ega: agent ishlayapti, audit qoidasi yoqilgan, yo'l ro'yxatda. Bu yozilmasa, \"alert yo'q\" noto'g'ri tinchlantiradi."
   - q: "Yangi qoida eskisining o'rnini bosdi. Sigma hujjatida buni qanday qayd etasiz?"
     options:
-      - "Eski faylni jimgina o'chirish"
-      - "Eski qoidaning title'ini o'zgartirish"
-      - "Yangi qoidada eski id'ni qayta ishlatish"
-      - "Yangi qoidaga yangi id berib, related orqali eskisiga obsolete bog'lash va eskisini deprecated deb belgilash"
+      - "Eski faylni o'chirib, yangisiga uning id'sini berish, shunda alert tarixi uzilmaydi"
+      - "Yangi qoidaga `derived` bog'lanishi berib, eskisini `stable` holatda qoldirish"
+      - "Ikkala qoidaga bir xil id berib, eskisining `status` qiymatini `test` ga tushirish"
+      - "Yangi id berib, `related` da eskisini `obsolete` deb bog'lash va eskisini `deprecated` qilish"
     answer: 3
     explain: "Sigma'da deprecated holati related maydoni orqali almashtiruvchi qoida bilan bog'lanadi. Bir id ikki xil mantiqni bildirsa, eski alertlarni tahlil qilib bo'lmaydi."
   - q: "Qoida lint'dan o'tdi, lekin ijobiy sinov namunasi yo'q. Uni ishlab chiqarishga chiqarish mumkinmi?"
     options:
-      - "Ha, sintaksis to'g'ri"
-      - "Yo'q: hech qachon alert berishi ko'rsatilmagan qoida ko'r bo'lishi mumkin, ADS tasdiqlashni talab qiladi"
-      - "Ha, agar level low bo'lsa"
-      - "Ha, chunki muallifi tajribali"
+      - "Ha: lint maydon nomi va sintaksisni tekshirgani uchun mantiq ham tasdiqlangan"
+      - "Yo'q: alert bera olishi ko'rsatilmagan qoida ko'r bo'lishi mumkin"
+      - "Ha, `level: low` qo'yilsa, chunki past darajali qoida sinovni talab qilmaydi"
+      - "Ha, tajribali muallif yozib, ikkinchi muhandis o'qib chiqqan bo'lsa yetarli"
     answer: 1
     explain: "Lint faqat shaklni tekshiradi. Maydon nomi noto'g'ri bo'lsa ham qoida lint'dan o'tadi va abadiy jim turadi."
   - q: "Kimning ishi \"qoida shovqinli\" shikoyatini hal qilish?"
     options:
-      - "Navbatdagi birinchi daraja tahlilchisi alertlarni jim yopib turadi"
-      - "Qoidaning egasi: shikoyat yozma qayd etiladi, sabab tahlil qilinadi va o'zgarish ko'rib chiqiladi"
-      - "SIEM sotuvchisi"
-      - "Hech kim, shovqin tabiiy"
+      - "Birinchi daraja tahlilchisi: u shovqinli alertlarni o'rganib, o'zi jim yopaveradi"
+      - "Qoida egasi: shikoyat yozib olinadi, o'lchanadi va o'zgarish boshqa odam ko'rigidan o'tadi"
+      - "SIEM sotuvchisi: shovqin platformaning standart sozlamalaridan kelib chiqadi"
+      - "Navbatchi: u qoidani darhol o'chirib, keyingi smenaga og'zaki xabar beradi"
     answer: 1
     explain: "Egasiz qoida sozlanmaydi. Tahlilchining yopish izohlari egaga ma'lumot bo'lib borishi va o'zgarish ko'rib chiqishdan o'tishi kerak."
   - q: "Talab \"persistence'ni aniqlang\" deb berildi. Birinchi savolingiz qaysi?"
     options:
-      - "Qaysi SIEM sintaksisida yozamiz"
-      - "Alert qaysi kanalga boradi"
-      - "Aynan qaysi xatti-harakat, qaysi hostlarda, qaysi ma'lumot uni ko'rsatadi va alert kelganda kim nima qiladi"
-      - "Qoida nechta qator bo'ladi"
+      - "Qoidani qaysi SIEM sintaksisida yozamiz va keyin boshqasiga qanday o'giramiz"
+      - "Alert qaysi kanalga va qaysi darajada boradi, tunda kimga qo'ng'iroq qilinadi"
+      - "Aniq qaysi xatti-harakat, qaysi hostda, qaysi ma'lumot va kim nima qiladi"
+      - "Persistence texnikalarining qaysi biriga ochiq manbada tayyor qoida bor"
     answer: 2
     explain: "Keng talabdan qoida chiqmaydi. Goal tor xatti-harakatni, Technical Context manbani, Response esa harakatni belgilaydi."
 task:

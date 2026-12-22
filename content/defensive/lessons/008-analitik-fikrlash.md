@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "ACH matritsasida qaysi dalil eng kam foydali?"
     options:
-      - "Bitta gipotezaga qarshi bo'lgan dalil"
-      - "Barcha gipotezalar bilan bir xil mos keladigan dalil"
-      - "Ikki gipotezani ajratadigan dalil"
-      - "Kutilgan, lekin ko'rinmagan dalil"
+      - "Faqat bitta gipotezaga qarshi chiqadigan dalil"
+      - "Barcha gipotezalarga bir xil mos keladigan dalil"
+      - "Kutilgan, lekin to'liq manbada topilmagan dalil"
+      - "Logdan emas, xodimning yozma javobidan olingan dalil"
     answer: 1
     explain: "Hamma gipotezaga mos dalil ularni ajratmaydi, ya'ni diagnostik qiymati yo'q. U ko'p bo'lsa ham xulosani kuchaytirmaydi."
   - q: "Tahlilchi birinchi ko'rgan alertga qarab \"akkaunt o'g'irlangan\" dedi va faqat shuni tasdiqlaydigan log qidiryapti. Bu nima?"
     options:
-      - "Little qonuni"
-      - "Diagnostiklik"
-      - "Confirmation bias va erta to'xtash xavfi"
-      - "Severity matritsasi"
+      - "Anchoring'ning davosi: birinchi baho yangi dalil bilan boyitilyapti"
+      - "ACH usuli: yetakchi gipotezani tasdiqlovchi dalillar yig'ilyapti"
+      - "Confirmation bias: qarshi dalil va muqobillar ko'rilmayapti"
+      - "Key Assumptions Check: asosiy faraz log bilan tekshirilyapti"
     answer: 2
     explain: "Tanlangan fikrni tasdiqlash izlash va qarshi dalilni ko'rmaslik confirmation bias. Davo: muqobil gipotezalarni yozish va ularni rad etishga urinish."
   - q: "ACH da asosiy urg'u nimaga qaratiladi?"
     options:
-      - "Gipotezani rad etadigan (nomuvofiq) dalillarga"
-      - "Eng ko'p tasdiq yig'ishga"
-      - "Eng jiddiy severity ga"
-      - "Birinchi yozilgan gipotezaga"
+      - "Gipotezani rad etadigan, unga nomuvofiq dalillarga"
+      - "Eng ko'p tasdiq yig'gan gipotezani tanlashga"
+      - "Ta'siri eng og'ir gipotezani avval isbotlashga"
+      - "Birinchi gipotezani yangi dalillar bilan boyitishga"
     answer: 0
     explain: "Heuer va Tradecraft Primer tasdiqlash emas, rad etishga intilishni aytadi: tasdiqlovchi dalil bir nechta gipotezaga mos bo'lishi mumkin."
   - q: "Xulosada ishonch darajasi nima uchun yoziladi?"
     options:
-      - "Hisobotni uzaytirish uchun"
-      - "Tahlilchini himoya qilish uchun"
-      - "Severity o'rniga"
-      - "Qaror qabul qiluvchi dalil kuchi va noma'lumlarni bilsin"
+      - "Keyin xato chiqsa, tahlilchi javobgarlikdan himoyalanishi uchun"
+      - "Severity o'rnini bosib, navbat tartibini belgilash uchun"
+      - "Ishonch past bo'lsa, chora ko'rilmasligini qayd etish uchun"
+      - "Qaror egasi dalil kuchi va noma'lumlarni bilishi uchun"
     answer: 3
     explain: "Ishonch darajasi asoslari bilan birga aytiladi: qaysi dalil, qaysi faraz va nima o'zgartiradi."
   - q: "Key Assumptions Check nima?"
     options:
-      - "Loglarni siqish usuli"
-      - "Xulosa tayanadigan asosiy farazlarni ro'yxat qilib, to'g'riligini tekshirish"
-      - "MFA sozlamasi"
-      - "Navbat simulyatsiyasi"
+      - "Har gipotezaga eng ko'p tasdiq bergan dalillarni yig'ish"
+      - "Xulosa tayanadigan farazlarni ro'yxatlab, tekshirish"
+      - "Har manbadagi yozuvlar sonini kutilgani bilan solishtirish"
+      - "Xulosani rahbarga tasdiqlatib, kartaga yozib qo'yish"
     answer: 1
     explain: "Masalan, \"log to'liq\", \"soat sinxron\", \"qurilma yorlig'i ishonchli\" farazlari. Biri noto'g'ri chiqsa, xulosa o'zgarishi mumkin."
 task:
@@ -211,7 +211,7 @@ spray manzillaridan rad etilgan: 60 | akkaunt: 30
 shu soatda ws-101/domen yozuvlari: 4
 ```
 
-Uch gipoteza: (A) akkauntni begona egallagan; (B) xodimning o'zi shaxsiy VPN xizmati yoki qurilmasi orqali kirgan; (C) IT ruxsatli sinov o'tkazgan. Endi matritsa. Ikkita qatorni log emas, inson javobi beradi: ruxsat jadvalida sinov yo'q, xodim esa hali javob bermagan (bu mashqda shunday deb belgilangan).
+Uch gipoteza: (A) akkauntni begona egallagan; (B) xodimning o'zi shaxsiy VPN xizmati yoki qurilmasi orqali kirgan; (C) IT ruxsatli sinov o'tkazgan. Endi matritsa. Oxirgi qatorni log emas, inson javobi beradi: ruxsat jadvalida sinov yo'q. Xodim esa hali javob bermagan, shuning uchun uning javobi jadvalda qator bo'lib turmaydi (ikkalasi ham bu mashqda shunday deb belgilangan).
 
 ```soc run
 const r = soc.intel.ach({

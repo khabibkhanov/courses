@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "Hodisaning 20-daqiqasi. Mijoz so'rayapti: \"ma'lumotlarim sizib chiqdimi?\". Loglar hali tekshirilmagan. Qaysi javob to'g'ri?"
     options:
-      - "Hech qanday ma'lumot chiqmagan, xavotir olmang"
-      - "Ta'sir hali aniqlanmadi; tekshiruv davom etmoqda, keyingi xabar aytilgan vaqtda bo'ladi"
-      - "Ehtimol chiqmagan, hujumchi odatda ma'lumot olmaydi"
-      - "Tekshiruv tugamaguncha javob bermaslik kerak"
+      - "Hozircha ma'lumot chiqmagan, xavotirga o'rin yo'q, o'zimiz yozamiz"
+      - "Ta'sir hali aniqlanmadi; keyingi xabar aytilgan vaqtda bo'ladi"
+      - "Ehtimol chiqmagan: bunday hodisada hujumchi mijoz ma'lumotiga tegmaydi"
+      - "Tekshiruv tugamaguncha javob yo'q, keyin hisobot yuboramiz"
     answer: 1
     explain: "Isbotlanmagan mutlaq da'vo ham, taxmin ham keyin qaytarib olinadi. Jim turish mijozni boshqa manbadan eshitishga qoldiradi. Aniq \"hali aniqlanmadi\" va va'da qilingan vaqt - tasdiqlangan ma'lumot."
   - q: "Hodisa korporativ pochta akkauntining buzilishi. Jamoa muhokamani shu pochta va unga bog'langan chatda yuritmoqda. Asosiy xavf nima?"
     options:
-      - "Xatlar sekin yetib boradi"
-      - "Loglar hajmi oshadi"
-      - "Hujumchi muhokamani o'qib, javob choralaridan oldin harakat qilishi mumkin: out-of-band kanalga o'tish kerak"
-      - "Xavf yo'q, chunki chat shifrlangan"
+      - "Buzilgan akkauntdan yuborilgan xatlar kechikib boradi"
+      - "Muhokama loglarni ko'paytirib, kerakli yozuvlarni ko'mib yuboradi"
+      - "Hujumchi rejani o'qib, javob choralaridan oldinroq harakat qilishi mumkin"
+      - "Xavf yo'q: chat shifrlangani uchun begona o'qiy olmaydi"
     answer: 2
     explain: "Kanal tekshirilayotgan akkauntga bog'liq bo'lsa, uni hujumchi ham ko'rishi mumkin. Transport shifrlanishi akkaunt egasidek kirgan odamdan himoya qilmaydi."
   - q: "Tashkilot chet elga uzatgan shaxsga doir ma'lumot sizib chiqqani aniqlandi. 2-darsga ko'ra muddat qanday?"
     options:
-      - "Muddat yo'q, hisobot oy oxirida"
-      - "Har qanday hodisa uchun 72 soat"
-      - "Faqat mijoz shikoyat qilsa, 30 kun"
-      - "VMQ-415 4-bandi: 24 soatda vakolatli organga xabar, 72 soatda sabablar va choralar"
+      - "Muddat yo'q: hisobot tekshiruv yakunlangach yoki oy oxirida beriladi"
+      - "Har qanday kiberhodisa uchun yagona 72 soatlik xabar muddati bor"
+      - "Faqat shaxs shikoyat qilsa, shikoyatdan boshlab 30 kun ichida"
+      - "VMQ-415 4-band: 24 soatda xabar, 72 soatda sabablar va choralar"
     answer: 3
     explain: "Bu aynan chet elga uzatilgan ma'lumot holati. O'RQ-764 16-moddasidagi xabardor qilishda muddat matnda yozilmagan, shuning uchun 24 va 72 soatni umumiy hodisalarga ko'chirmang."
   - q: "Rahbariyatga yangilanish yoziladi. Qaysi mazmun eng foydali?"
     options:
-      - "Barcha IP, hash va Event ID ro'yxati"
-      - "Ta'sir va uning ishonch darajasi, qilingan ish, kerak bo'lgan qaror va keyingi yangilanish vaqti"
-      - "Faqat \"ishlayapmiz\""
-      - "Kim xato qilgani va uning ismi"
+      - "Barcha IP, hash va Event ID ro'yxati, rahbar dalilni o'zi baholashi uchun"
+      - "Ta'sir va ishonch darajasi, qilingan ish, kerakli qaror, keyingi vaqt"
+      - "\"Ishlayapmiz\" degan xabar, qolgani tergov tugagach hisobotda"
+      - "Xato qilgan xodimning ismi va unga taklif qilinayotgan chora"
     answer: 1
     explain: "Rahbar qaror qabul qiladi: unga ta'sir, noaniqlik va so'ralayotgan qaror kerak. Texnik ro'yxat texnik kanalga, ayblov esa hech qayerga kirmaydi."
   - q: "Va'da qilingan yangilanish vaqti keldi, lekin yangi fakt yo'q. Nima qilinadi?"
     options:
-      - "Xabar yuboriladi: holat o'zgarmagani, nima tekshirilayotgani va keyingi vaqt aytiladi"
-      - "Yangi fakt chiqquncha kutiladi"
-      - "Taxminiy sabab yoziladi, shunda xabar bo'sh ko'rinmaydi"
-      - "Ritm bekor qilinadi"
+      - "Holat o'zgarmagani, nima tekshirilayotgani va keyingi vaqt yuboriladi"
+      - "Yangi fakt chiqquncha kutiladi: bo'sh xabar ishonchni kamaytiradi"
+      - "Eng ehtimolli sabab taxmin sifatida yozib yuboriladi"
+      - "Ritm bekor qilinib, tiklanishdan keyin yakuniy xabar beriladi"
     answer: 0
     explain: "Ritmning maqsadi ishonch va so'rovlar oqimini kamaytirish. O'tkazib yuborilgan vaqt yomon xabar sifatida o'qiladi; taxmin bilan to'ldirish esa keyin tuzatishga majbur qiladi."
 task:

@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "Sizgan kalit `Inactive` qilindi. Hujumchi undan oldin shu kalit bilan vaqtinchalik sessiya olgan. Nima bo'ladi?"
     options:
-      - "Sessiya darhol o'ladi"
-      - "Sessiya muddati tugaguncha ishlashi mumkin: ruxsatlarni alohida rad etish kerak"
-      - "Sessiya faqat bitta chaqiruv qila oladi"
-      - "Hech qanday farq yo'q, sessiya mavjud emas"
+      - "Sessiya kalit bilan birga darhol bekor bo'ladi"
+      - "Sessiya muddati tugaguncha ishlashi mumkin, uni alohida rad etish kerak"
+      - "Sessiya o'qishni davom ettiradi, lekin yozish chaqiruvlari shu zahoti rad etiladi"
+      - "Sessiya keyingi chaqiruvda ota kalit holatini tekshiradi va rad etiladi"
     answer: 1
     explain: "AWS hujjatiga ko'ra vaqtinchalik credential muddati tugaguncha yaroqli; bekor qilish uchun foydalanuvchi yoki rol ruxsatlarini o'zgartirish yoki rol sessiyalarini vaqt bo'yicha rad etish kerak."
   - q: "`aws:TokenIssueTime` sharti bilan eski rol sessiyalari rad etildi. Hujumchida hali faol uzoq muddatli kalit bor va u shu rolni qayta oladi. Xulosa?"
     options:
-      - "Yangi sessiya ham rad etiladi"
-      - "Tartib noto'g'ri emas, rol o'zi himoyalaydi"
-      - "Yangi sessiya rad etilmaydi: avval manba kalitini yopish kerak"
-      - "Rolni o'chirish yagona yo'l"
+      - "Yangi sessiya ham rad etiladi, chunki siyosat shu rolga biriktirilgan"
+      - "Rol himoyalangan: `Deny` turgan ekan, hujumchi uni qayta ololmaydi"
+      - "Yangi sessiya o'tadi, shuning uchun manba kaliti yopiladi"
+      - "Yangi sessiya faqat MFA bilan o'tadi: kalitning o'zi yetmaydi"
     answer: 2
     explain: "Deny faqat ko'rsatilgan vaqtdan oldin berilgan sessiyalarga qo'llanadi. Kalit ochiq qolsa, hujumchi yangisini oladi."
   - q: "Nega kalitni darhol o'chirmay, avval `Inactive` qilinadi?"
     options:
-      - "`Inactive` qaytarilishi mumkin: biror qonuniy ilova to'xtasa, tiklash va tekshirish imkoni qoladi"
-      - "O'chirib bo'lmaydi"
-      - "`Inactive` kalit ishlayveradi"
-      - "Log'dan o'chirilmasligi uchun"
+      - "`Inactive` qaytariladi: qonuniy ilova to'xtasa, tiklasa bo'ladi"
+      - "AWS kalitni 24 soatgacha o'chirtirmaydi"
+      - "`Inactive` kalit o'qish chaqiruvlarini qabul qiladi, shuning uchun tekshiruv davom etadi"
+      - "O'chirilsa, eski loglar ham o'chadi"
     answer: 0
     explain: "AWS ham eski kalitni darhol o'chirmaslikni tavsiya qiladi. Buzilgan kalitda kutish uzoq bo'lmaydi, lekin qaytish yo'li bor."
   - q: "CloudTrail'da `userIdentity.accessKeyId` `ASIA` bilan boshlanadi. Bu nimani bildiradi?"
     options:
       - "Uzoq muddatli IAM foydalanuvchi kaliti"
-      - "Root kaliti"
-      - "Kalit sizgan"
-      - "Vaqtinchalik (STS) credential: qayerdan olinganini sessiya konteksti va oldingi AssumeRole yoki GetSessionToken hodisalaridan topish kerak"
+      - "Root foydalanuvchining kaliti bilan imzolangan so'rov, shuning uchun u eng xavfli turdagi hodisa"
+      - "Kalit sizgan va begona qo'lda ekani"
+      - "Vaqtinchalik (STS) credential bilan imzolangan so'rov"
     answer: 3
     explain: "AKIA uzoq muddatli, ASIA vaqtinchalik. Prefiksning o'zi sizganlikni ko'rsatmaydi."
   - q: "Playbook'da `newkeys` qadami nimaga kerak?"
     options:
-      - "Kalit o'zgartirilgan bo'lsa, ilovalarni yangilash uchun"
-      - "Hujumchi kalit yoki foydalanuvchi yaratib qo'ygan bo'lishi mumkin: asosiy kalit yopilsa ham u ichkarida qoladi"
-      - "Hisob-kitobni tekshirish uchun"
-      - "Log formatini almashtirish uchun"
+      - "Sizgan kalitni ishlatadigan ilovalarga yangi kalit tarqatib, sozlamasini yangilash uchun"
+      - "Hujumchi yaratgan yangi kalit yoki foydalanuvchini topish uchun"
+      - "Hisob-kitobdagi qo'shimcha to'lovni hisoblash uchun"
+      - "Yangi kalit CloudTrail'ga yozilishini tekshirish uchun"
     answer: 1
     explain: "Cloud'da persistence ko'pincha yangi kalit, foydalanuvchi yoki rol shaklida bo'ladi."
 task:

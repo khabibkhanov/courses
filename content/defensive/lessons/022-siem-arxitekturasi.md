@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "SIEM'da qoida bor, lekin kerakli log manbasi ikki soatdan beri kechikib kelyapti. Qoida har daqiqada oxirgi 5 daqiqani hodisa vaqti bo'yicha tekshiradi. Natija qanday?"
     options:
-      - "Kechikkan hodisalar kelganda qoida ularni albatta ko'radi"
-      - "Kechikkan hodisalar qoida tekshirgan oynadan eski bo'lib keladi va alert chiqmasligi mumkin"
-      - "SIEM kechikkan hodisalarni o'zi o'chiradi"
-      - "Alert ikki marta chiqadi"
+      - "Qoida ularni keyingi ishga tushishda ko'radi"
+      - "Ular oynadan eski bo'lib keladi va alert chiqmasligi mumkin"
+      - "SIEM kechikkan yozuvlarni o'chiradi"
+      - "Kechikkan har bir hodisa uchun qoida alertni ikki marta chiqaradi"
     answer: 1
     explain: "Qoida hodisa vaqti bo'yicha oxirgi 5 daqiqani ko'rsa, ikki soat oldingi vaqtli yozuv hech qaysi ishga tushishga tushmaydi. Shuning uchun kechikish o'lchanadi, qoida oynasi unga moslanadi yoki kelish vaqti bo'yicha qayta tekshiruv qilinadi (27 va 30-darslar)."
   - q: "Normalizatsiya bosqichi nima beradi?"
     options:
-      - "Log hajmini nolga tushiradi"
-      - "Hujumni o'zi aniqlaydi"
-      - "Turli manbalardagi bir xil ma'noli maydonlar bir xil nom va ko'rinishga keladi, shuning uchun bitta so'rov bir nechta manbaga ishlaydi"
-      - "Asl logni almashtiradi, shuning uchun asl nusxa kerak emas"
+      - "Takroriy maydonlarni olib tashlab, log hajmini va litsenziya narxini keskin kamaytiradi"
+      - "Turli manbalardagi yozuvlarni bog'lab, hujum zanjirini o'zi aniqlab beradi"
+      - "Bir ma'noli maydonlarga bir nom beradi: bitta so'rov hammasiga ishlaydi"
+      - "Asl logni yagona sxemadagi yozuv bilan almashtirib, xom nusxani keraksiz qiladi"
     answer: 2
     explain: "Normalizatsiya nom va qiymatlarni bir xillashtiradi. U aniqlamaydi, hajmni kamaytirishga xizmat qilmaydi va asl yozuv o'rnini bosmaydi: parser xatosi bo'lsa, tergov asl satrga qaytadi."
   - q: "SOAR asosan nima uchun?"
     options:
-      - "Alert ustidagi takrorlanadigan qadamlarni (boyitish, ticket, tasdiqli javob) avtomatlashtirish va tartibga solish"
+      - "Alert ustidagi takrorlanadigan qadamlarni avtomatlashtirish"
       - "Loglarni uzoq muddat arzon saqlash"
-      - "Endpointda process kuzatish"
-      - "Tarmoq paketini yozib olish"
+      - "Endpointda process va fayl harakatlarini kuzatib, zararlisini bloklash"
+      - "Tarmoq paketlarini yozib olib, sessiyani keyin qayta tiklash imkonini berish"
     answer: 0
     explain: "SOAR (Security Orchestration, Automation and Response) ish oqimini boshqaradi. Saqlash data lake yoki sovuq qatlam ishi, process kuzatish EDR ishi."
   - q: "Spraying qoidasi 60 ta muvaffaqiyatsiz hodisani topdi va precision 1. Nega bu yetarli emas?"
     options:
-      - "Precision 1 bo'lishi mumkin emas"
-      - "Qoida juda kam hodisa topdi, chegarani 1 ga tushirish kerak"
-      - "Muvaffaqiyatsiz hodisalar muhim emas"
-      - "Topilmagan ikki hodisa muvaffaqiyatli kirish: hodisaning og'irligini aynan ular belgilaydi"
+      - "Precision 1 doim o'lchov xatosi: real qoidada u 0.9 dan oshmaydi"
+      - "Qoida kam hodisa topdi: akkaunt chegarasini birga tushirish kerak"
+      - "Muvaffaqiyatsiz kirishlar signal emas: qoidani qayta yozish kerak"
+      - "O'tib ketgan ikki hodisa aynan muvaffaqiyatli kirish bo'lgan"
     answer: 3
-    explain: "recall 0.968: qolgan ikki hodisa shu manbadan qabul qilingan kirishlar. Qoida urinishni ko'rdi, natijani emas. Alertga boyitish yoki korrelyatsiya kerak (28-dars)."
+    explain: "recall 0.968: qolgan ikki hodisa shu manbadan qabul qilingan kirishlar. Hodisaning og'irligini aynan shu kirishlar belgilaydi: qoida urinishni ko'rdi, natijani emas. Alertga boyitish yoki korrelyatsiya kerak (28-dars)."
   - q: "Kompaniya 400 kunlik audit izini saqlashi kerak, lekin tahlilchilar deyarli doim oxirgi 30 kunni qidiradi. Qaysi arxitektura mantiqli?"
     options:
-      - "Hammasini eng tez diskda saqlash"
-      - "Yaqin muddatni tez qatlamda, qolganini arzon sovuq qatlamda saqlash va qayta yuklash tartibini oldindan sinash"
-      - "30 kundan eskisini o'chirish"
-      - "Faqat alertlarni saqlash"
+      - "400 kunning hammasini tez diskda saqlash"
+      - "Yaqin muddat tez, qolgani sovuq qatlamda, tiklash sinalgan"
+      - "30 kundan eski loglarni o'chirish"
+      - "400 kun faqat alertlarni saqlab, loglarni tashlash"
     answer: 1
     explain: "Qatlamli saqlash narx va tezlik o'rtasidagi kelishuv. Sovuq qatlamdan o'qish sekin, shuning uchun qayta tiklash sinovdan o'tmasa, saqlangan ma'lumot kerak paytda ishlatilmay qolishi mumkin."
   - q: "Vendor \"XDR\" deb atagan mahsulot taklif qildi. Eng foydali savol qaysi?"
     options:
-      - "Nomida XDR bormi"
-      - "Ekranda nechta grafik bor"
-      - "Qaysi ma'lumotni yig'adi, qancha saqlaydi, o'z loglarimizni qabul qiladimi va qanday amal bajara oladi"
-      - "Bir yilda nechta alert chiqaradi"
+      - "Mahsulot analitiklar hisobotida XDR toifasiga rasman kiritilganmi?"
+      - "Konsolida nechta tayyor dashboard, grafik va ATT&CK xaritasi bor?"
+      - "Nimani yig'adi va saqlaydi, loglarimizni oladimi, nima qila oladi?"
+      - "Bir yilda nechta alert chiqaradi, ya'ni boshqalardan qanchalik sezgir?"
     answer: 2
     explain: "XDR atamasi mahsulotlar orasida turlicha ishlatiladi (52-dars). Qaror uchun qamrov, saqlash, ochiqlik va javob imkoniyati kerak, nom va grafik emas."
 task:
@@ -327,7 +327,7 @@ soc.siem.print(["windows", "idp", "dns"].map((source) => {
  dns     | 3   | 12   | 28
 ```
 
-`windows` manbasining p50 qiymati 5 soniya, p95 esa soatdan ko'p. O'rtacha yoki median "hammasi joyida" deydi, dumi esa boshqa narsani ko'rsatadi. Qoida oynasi va kechikish kelishmasa, shu manbadagi hodisa alertsiz qoladi.
+`windows` manbasining p50 qiymati 5 soniya, p95 esa soatdan ko'p. Median "hammasi joyida" deydi, dumi esa boshqa narsani ko'rsatadi. Qoida oynasi va kechikish kelishmasa, shu manbadagi hodisa alertsiz qoladi.
 
 ### Mashq: saqlash qatlamlari
 

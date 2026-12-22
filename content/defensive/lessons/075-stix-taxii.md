@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "STIX bundle'ning ichidagi ikki obyekt haqida nimani aytish mumkin?"
     options:
-      - "Bir bundle'da bo'lgani uchun ular bir-biriga bog'langan"
-      - "Ular bir xil TLP'ga ega"
-      - "Ular bir kampaniyaga tegishli"
-      - "Bundle faqat konteyner; bog'lanish faqat relationship yoki ref xususiyati orqali ifodalanadi"
+      - "Bir bundle'da kelgani uchun ular bir-biriga bog'langan, relationship alohida shart emas"
+      - "Ular bundle'ning TLP belgisini meros oladi, shuning uchun markirovka bir xil bo'ladi"
+      - "Ular bitta kampaniyaga tegishli, chunki yaratuvchi bundle'ni mavzu bo'yicha yig'adi"
+      - "Ular orasidagi bog'lanish faqat relationship obyekti yoki ref xususiyati orqali ifodalanadi"
     answer: 3
     explain: "STIX bundle semantik ma'no bermaydi. Bog'lanish kerak bo'lsa relationship obyekti yoki ref xususiyati yoziladi."
   - q: "Mijoz bir xil id'li indicator'ni ikki marta oldi: `modified` 1-mart va 5-mart. Qaysi biri amaldagi holat?"
     options:
-      - "`modified` qiymati eng yangi versiya"
-      - "Birinchi kelgani"
-      - "Ikkalasi alohida indicator"
-      - "`created` eng eski bo'lgani"
+      - "`modified` qiymati eng yangi bo'lgan versiya, qaysi tartibda kelganidan qat'i nazar"
+      - "Mijozga birinchi kelgan nusxa: keyingisi takror deb tashlanadi va baza o'zgarmay qoladi"
+      - "Ikkalasi alohida indikator, chunki `modified` farqi yangi obyekt yaratilganini bildiradi"
+      - "Eng oxirgi qabul qilingan nusxa: kelish tartibi har doim versiya tartibiga mos keladi"
     answer: 0
     explain: "Versiya id va modified juftligi bilan aniqlanadi; eng yangi modified joriy holat. Kelish tartibiga tayanib bo'lmaydi."
   - q: "`revoked: true` bo'lgan indicator nimani anglatadi?"
     options:
-      - "Indikator vaqtincha to'xtatilgan, keyin yangilanadi"
-      - "Obyekt formati buzilgan"
-      - "Yaratuvchi uni endi yaroqli hisoblamaydi; u qaytarilmaydi, iste'molchi aniqlash ro'yxatidan olishi kerak"
-      - "Bu indikator faqat TLP:RED uchun"
+      - "Indikator vaqtincha to'xtatilgan: yaratuvchi keyingi versiyada `revoked: false` qiladi"
+      - "Obyekt validatsiyadan o'tmagan, yaratuvchi formatni tuzatib, o'sha id bilan qayta yuboradi"
+      - "Yaratuvchi uni endi yaroqsiz deydi va bu doimiy: obyekt aniqlash ro'yxatidan olinadi"
+      - "`valid_until` o'tgan indikatorga server avtomatik qo'yadigan belgi, tarixda amal qiladi"
     answer: 2
     explain: "Revoke doimiy: keyingi versiyalar yaratilmaydi. Iste'mol qiluvchi tizim qoidasini olib tashlashni o'zi amalga oshirishi kerak, standart buni belgilamaydi."
   - q: "TAXII javobida `more: true` va `next` bor. Mijoz nima qilishi kerak?"
     options:
-      - "Ikkinchi so'rovni yubormaslik: birinchi sahifa yetadi"
-      - "`next` qiymatini asl so'rov parametrlari bilan birga qaytarib, `more` false bo'lguncha davom etish"
-      - "`next` qiymatini hisoblab, raqamni o'zi oshirish"
-      - "Collection'ni qaytadan yaratish"
+      - "Birinchi sahifani to'liq natija deb olib, qolganini keyingi kunlik sinxronlashga qoldirish"
+      - "`next` ni asl so'rov parametrlari bilan qaytarib, `more` false bo'lguncha davom etish"
+      - "`next` raqamini o'zi bittaga oshirib, filtrlarsiz javob bo'sh bo'lguncha so'rash"
+      - "`added_after` ga hozirgi vaqtni qo'yib, so'rovni `next` siz boshidan takrorlash"
     answer: 1
     explain: "`next` mijoz uchun opaque qiymat: uni talqin qilmaydi. Sahifalash asl filtrlar bilan davom etadi, aks holda ma'lumot tushib qoladi."
   - q: "Laboratoriyada `FOLLOWEDBY ... WITHIN 5 SECONDS` pattern mos kelmadi, 600 sekundda mos keldi. Bu nimani ko'rsatadi?"
     options:
-      - "Pattern sintaksisi xato"
-      - "Domen noto'g'ri"
-      - "STIX vaqtni e'tiborsiz qoldiradi"
-      - "Vaqt oynasi talabi moslikni hal qildi: tor oyna haqiqiy ketma-ketlikni ham o'tkazib yuboradi"
+      - "Pattern sintaksisi xato: `FOLLOWEDBY` faqat `WITHIN` 600 va undan katta bo'lsa ishlaydi"
+      - "Domen noto'g'ri yozilgan: 600 soniyalik moslik boshqa hostdagi tasodifiy yozuvdan kelgan"
+      - "STIX patterning vaqtni hisobga olmaydi, natija farqi validator xatosidan kelib chiqqan"
+      - "Tor vaqt oynasi haqiqiy ketma-ketlikni o'tkazib yuborishi mumkin, oynani dalilga qarab tanlash kerak"
     answer: 3
     explain: "WITHIN kuzatuvlar orasidagi vaqtni cheklaydi. Oynani ma'lumot kelishidagi kechikish va haqiqiy bosqichlar tezligiga qarab tanlang."
   - q: "Validator bundle'da xato topmadi. Qaysi xulosa ortiqcha?"
     options:
-      - "Ichidagi ma'lumot to'g'ri, dolzarb va bizning muhitga tegishli"
-      - "Majburiy xususiyatlar va ref'lar (tekshirilgan doirada) joyida"
-      - "Pattern sintaktik jihatdan tahlil qilindi"
-      - "Id shakli to'g'ri"
+      - "Demak ichidagi ma'lumot to'g'ri, hozir ham dolzarb va aynan bizga tegishli"
+      - "Majburiy xususiyatlar va ref'lar validator tekshiradigan doirada joyida ekan"
+      - "Indicator pattern'i sintaktik jihatdan tahlil qilinib, o'qiladigan shaklda ekan"
+      - "Obyekt identifikatorlari va vaqt maydonlari standartdagi shaklda yozilgan ekan"
     answer: 0
     explain: "Format tekshiruvi mazmunni tasdiqlamaydi. To'g'ri yozilgan STIX ham eski yoki noto'g'ri indikator tashishi mumkin."
 task:

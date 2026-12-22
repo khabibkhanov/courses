@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Kompaniya PCI DSS auditidan o'tdi. Qaysi xulosa to'g'ri?"
     options:
-      - "Endi buzib bo'lmaydi"
-      - "Baholash doirasidagi muhitda, baholash davrida talablar bajarilgani ko'rsatilgan; bu hodisa bo'lmasligiga kafolat emas"
-      - "SOC endi kerak emas"
-      - "Barcha tizimlar avtomatik ISO 27001 ga ham mos"
+      - "Muhitdagi barcha tizimlar endi buzib bo'lmaydigan holatda"
+      - "Baholangan doira va davrda talablar bajarilgan; bu kafolat emas"
+      - "Talablarning barchasi bajarilgani uchun SOC monitoringini qisqartirish mumkin"
+      - "Barcha tizimlar ISO/IEC 27001 ga ham avtomatik mos bo'ladi"
     answer: 1
     explain: "Muvofiqlik ma'lum doira va davr uchun baholanadi. Doiradan tashqaridagi aktiv va baholashdan keyingi o'zgarishlar qamralmaydi."
   - q: "Auditor \"loglar har kuni ko'rib chiqiladimi?\" deb so'raydi. Eng yaxshi dalil qaysi?"
     options:
-      - "SIEM sotib olingani haqida hisob-faktura"
-      - "Siyosatda \"loglar ko'rib chiqiladi\" degan jumla"
-      - "Bugungi dashboard skrinshoti"
-      - "Davr bo'yicha alert kartalari va smena yozuvlari: kim, qachon, nimani ko'rdi va nima qildi"
+      - "SIEM sotib olingani va litsenziyasi amalda ekani haqida hisob-faktura"
+      - "Rahbar tasdiqlagan siyosatdagi \"loglar har kuni ko'rib chiqiladi\" jumlasi"
+      - "Audit kuni olingan, alertli dashboard skrinshoti"
+      - "Butun davr bo'yicha alert kartalari va smena yozuvlari"
     answer: 3
-    explain: "Dalil amal bajarilganini vaqt davomida ko'rsatadi. Siyosat niyatni, skrinshot bir lahzani, xarid esa hech narsani isbotlaydi."
+    explain: "Dalil amal bajarilganini vaqt davomida ko'rsatadi. Siyosat niyatni, skrinshot bir lahzani ko'rsatadi, xarid esa hech narsani isbotlamaydi."
   - q: "PCI DSS 10.5.1 bo'yicha audit log tarixi qancha saqlanadi?"
     options:
-      - "Kamida 12 oy, shundan oxirgi 3 oyi tahlil uchun darhol mavjud"
-      - "3 oy"
-      - "Faqat hodisa bo'lgan kunlar"
-      - "7 yil hammasi tezkor saqlashda"
+      - "Kamida 12 oy, shundan oxirgi 3 oyi darhol mavjud"
+      - "Kamida 3 oy, hammasi darhol ochiladigan tezkor saqlashda"
+      - "Faqat hodisaga aloqador kunlar, hodisa yopilguncha"
+      - "Kamida 7 yil, hammasi tezkor saqlashda qidiruvga tayyor"
     answer: 0
     explain: "Talab: kamida 12 oy saqlash va eng so'nggi uch oy darhol tahlilga tayyor. Bu faqat PCI DSS doirasi uchun; boshqa majburiyatlar alohida."
   - q: "Log yig'uvchi agent bir haftadan beri o'chgan, hech kim sezmadi. PCI DSS qaysi g'oyasiga zid?"
     options:
-      - "Vaqt sinxronlash"
-      - "Parol murakkabligi"
-      - "Muhim xavfsizlik nazorati ishdan chiqqani tez aniqlanib, ogohlantirilib, hal qilinishi"
-      - "Diskni shifrlash"
+      - "Vaqt sinxronlash: agent o'chsa, host soati markazdan og'ib ketadi"
+      - "Parol murakkabligi: agent akkaunti paroli eskirib, ulanish uzilgan"
+      - "Muhim nazorat ishdan chiqishi tez aniqlanib, hal qilinishi kerakligi"
+      - "Diskni shifrlash: yig'ilmagan loglar hostda ochiq qolgan"
     answer: 2
     explain: "10.7.2 kritik xavfsizlik nazorati tizimlarining ishdan chiqishi aniqlanishi va hal qilinishini talab qiladi. Jim qolgan manba shunday holat."
   - q: "PCI DSS dagi 12 oylik muddatni hamma loglarga qo'llaymizmi?"
     options:
-      - "Ha, chunki u eng qattiq"
-      - "Yo'q: u karta ma'lumoti muhiti doirasi uchun; boshqa loglar muddati maqsad va qonun talabiga qarab alohida belgilanadi"
-      - "Yo'q, PCI DSS log saqlashni talab qilmaydi"
-      - "Ha, aks holda SOC 2 olinmaydi"
+      - "Ha: eng qattiq talab qo'llansa, boshqa hamma majburiyat ham bajarilgan bo'ladi"
+      - "Yo'q: u karta muhiti uchun, qolganlari muddati alohida asoslanadi"
+      - "Yo'q: PCI DSS log saqlash muddatini belgilamaydi, uni tashkilot o'zi tanlaydi"
+      - "Ha: aks holda auditor SOC 2 hisobotida hamma manbani kamchilik deb yozadi"
     answer: 1
     explain: "Keraksiz uzoq saqlash shaxsga doir ma'lumot va narx bo'yicha yangi xavf. Muddat har manba uchun asoslanadi (2 va 21-darslar)."
   - q: "SOC 2 hisoboti bilan ISO 27001 sertifikati bir xilmi?"
     options:
-      - "Ha, nomi boshqa, xolos"
-      - "SOC 2 faqat davlat idoralari uchun"
-      - "Yo'q: biri xizmat ko'rsatuvchi tashkilot nazoratlari bo'yicha auditor hisoboti, ikkinchisi boshqaruv tizimiga talablar standarti bo'yicha muvofiqlik"
-      - "ISO 27001 faqat shifrlash haqida"
+      - "Ha: ikkalasi bir xil talablarning Amerika va xalqaro nomdagi ko'rinishi"
+      - "SOC 2 Security Operations Center sertifikati, ISO 27001 esa butun kompaniyaniki"
+      - "Yo'q: biri auditor hisoboti, ikkinchisi ISMS standarti bo'yicha sertifikat"
+      - "SOC 2 boshqaruv tizimini, ISO 27001 esa faqat shifrlash nazoratlarini tekshiradi"
     answer: 2
     explain: "SOC 2 AICPA doirasidagi tekshiruv hisoboti, ISO/IEC 27001 esa ISMS talablari. Qamrov, natija shakli va o'quvchisi boshqa."
 task:
@@ -135,7 +135,7 @@ Teskari xato ham bor: audit toza o'tdi, demak xavfsizmiz. Muvofiqlik va xavfsizl
 
 ## Chuqurroq: SOC'ga tegadigan talablar va dalil
 
-PCI DSS v4.0 dan SOC bevosita ta'minlaydigan bandlar (rasmiy SAQ D matnidan, o'z so'zimiz bilan; v4.0 2024-12-31 da iste'moldan chiqqan, amaldagi v4.0.1 esa talab qo'shmagan va o'chirmagan cheklangan tahrir, audit oldidan aynan uning matnini oching):
+PCI DSS v4.0 dan SOC bevosita ta'minlaydigan bandlar (rasmiy SAQ D matnidan, o'z so'zimiz bilan; v4.0 2024-12-31 da iste'moldan chiqqan, amaldagi v4.0.1 esa talab qo'shmagan va o'chirmagan cheklangan tahrir; quyidagi bandlar v4.0.1 matni bilan ham solishtirilgan, audit oldidan aynan uning matnini oching):
 
 | Talab | Mazmuni | SOC dalili |
 |---|---|---|

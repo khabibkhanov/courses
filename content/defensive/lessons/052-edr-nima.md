@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Konsol \"agentlar o'rnatilgan: 93%\" deb ko'rsatadi. Bu son qamrov haqida nimani isbotlamaydi?"
     options:
-      - "Agent o'rnatilgan hostlar ishlayotgani va yangi versiyada ekanini: jim, o'chirilgan yoki eski agent ham \"o'rnatilgan\" sanaladi"
-      - "Agentlar soni aktivlar sonidan kichik ekanini"
-      - "Konsol ishlayotganini"
-      - "Litsenziya sotib olinganini"
+      - "Shu agentlar ishlayotgani va yangiligini: jim, o'chirilgan yoki eskisi ham sanaladi"
+      - "Maxrajdagi ayrim hostlarga agent o'rnatilmaganini, ya'ni qolgan 7% borligini"
+      - "Maxrajdagi hostlarning ko'pchiligida agent bir paytlar o'rnatib chiqilganini"
+      - "Agenti o'rnatilgan hostlar soni maxrajdagi hostlar sonidan oshib ketmaganini"
     answer: 0
-    explain: "O'rnatilganlik eng yumshoq o'lchov. Modelda installed 0.929, sog'lom ulush esa 0.81. Qolgan variantlar bu sondan baribir ma'lum yoki savolga aloqasi yo'q."
+    explain: "O'rnatilganlik eng yumshoq o'lchov. Modelda installed 0.929, sog'lom ulush esa 0.81. Qolgan uch narsa esa aynan shu sondan kelib chiqadi, ya'ni u ularni ko'rsatadi."
   - q: "Qamrov foizini hisoblashda maxraj nima bo'lishi kerak?"
     options:
-      - "EDR konsolidagi agentlar soni"
-      - "Kecha log yuborgan hostlar soni"
-      - "Aktivlar ro'yxati (CMDB): agenti yo'q host konsolda ko'rinmaydi"
-      - "Alert bergan hostlar soni"
+      - "EDR konsolida ro'yxatdan o'tgan agentlar soni, chunki holatni faqat o'shalar beradi"
+      - "Oxirgi sutkada log yuborgan hostlar soni, chunki faqat tirik hostlar himoyaga muhtoj"
+      - "Aktivlar ro'yxati (CMDB): agentsiz host konsolda umuman ko'rinmaydi"
+      - "Shu oyda kamida bitta alert bergan hostlar soni, chunki xavf aynan o'shalarda"
     answer: 2
     explain: "Konsol faqat o'zi biladigan agentlarni sanaydi, shuning uchun agentsiz server maxrajga tushmaydi va foiz o'z-o'zidan yuqori chiqadi. Alert bergan hostlar esa qamrov emas, natija."
   - q: "`app01` agenti sog'lom, lekin `detect` rejimida. Bu nimani anglatadi?"
     options:
-      - "Host himoyasiz va hech narsa yozilmayapti"
-      - "Telemetriya va alert bor, lekin agent harakatni o'zi to'xtatmaydi: javob odamga qoladi"
-      - "Agent eskirgan"
-      - "Host aktivlar ro'yxatidan o'chirilgan"
+      - "Host amalda himoyasiz: detect rejimida telemetriya yozilmaydi va alert ham chiqmaydi"
+      - "Alert bor, lekin agent harakatni o'zi to'xtatmaydi: javob odamga qoladi"
+      - "Agent versiyasi eskirgan, shuning uchun yangilanmaguncha faqat aniqlash ishlab turadi"
+      - "Agent bloklaydi, ammo har blokni tahlilchi konsolda tasdiqlagandan keyingina bajaradi"
     answer: 1
     explain: "Detect rejimida ko'rish saqlanadi, avtomatik bloklash yo'q. Bu ataylab qilingan qaror bo'lishi mumkin, lekin yozilgan bo'lishi va tungi javob rejasida hisobga olinishi kerak."
   - q: "`dev-panel` da EDR yo'q, `auditd` esa buyruqlarni yozgan. Tahlilchi nima deb yozishi to'g'ri?"
     options:
-      - "Hodisa bo'lmagan, chunki EDR alert bermadi"
-      - "EDR yo'qligi uchun hech narsani bilib bo'lmaydi"
-      - "`auditd` EDR bilan bir xil narsa, shuning uchun bo'shliq yo'q"
-      - "`auditd` va web log buyruqlarni ko'rsatadi; fayl mazmuni, tarmoq ulanishi va ajdodlar zanjiri kabi ma'lumot yo'q bo'lishi mumkin, shu noma'lum deb yoziladi"
+      - "Hodisa tasdiqlanmadi: EDR alert bermagan, `auditd` yozuvlari esa dalil sanalmaydi"
+      - "EDR bo'lmagani uchun hostdagi buyruqlarni ham, ularning vaqtini ham bilib bo'lmaydi"
+      - "`auditd` buyruqlarni yozgani uchun EDR yo'qligi bu tergovga hech ta'sir qilmaydi"
+      - "Buyruqlar ko'rinadi, lekin fayl mazmuni va tarmoq ulanishlari noma'lum deb yoziladi"
     answer: 3
     explain: "Boshqa manbalar bor, lekin qamrovi torroq. \"EDR jim\" degani \"tinch\" degani emas, va bitta manbaning borligi hamma savolga javob bermaydi."
   - q: "Vendor ATT&CK Evaluations natijasini \"biz birinchi o'rindamiz\" deb keltirdi. To'g'ri munosabat qaysi?"
     options:
-      - "Ishonish: MITRE reyting e'lon qiladi"
-      - "MITRE reyting bermaydi va g'olib e'lon qilmaydi; natijani o'z tahdid modelingiz va muhitingizda sinash kerak"
-      - "Bu baholashlar umuman foydasiz"
-      - "Faqat narxga qarab tanlash"
+      - "Qabul qilish: MITRE mahsulotlarni ball bo'yicha tartiblaydi va o'rin beradi"
+      - "MITRE reyting bermaydi; natijani o'z tahdid modeli va muhitingizda sinash kerak"
+      - "Rad etish: sinovlar laboratoriyada o'tgani uchun ulardan hech qanday foydali ma'lumot chiqmaydi"
+      - "Hamma qadamni ko'rgan vendorni olish: u sizning muhitda ham xuddi shunday ko'radi"
     answer: 1
     explain: "MITRE sahifasi natijalar reyting emasligini aytadi. Ma'lumot foydali, lekin u sizning konfiguratsiyangiz, shovqiningiz va javob jarayoningizni o'lchamaydi."
   - q: "Agent `lastSeen` 9 kun oldin, host esa yoqilgan. Birinchi qadam qaysi?"
     options:
-      - "Alertlarni o'chirib qo'yish"
-      - "Hostni darhol qayta o'rnatish"
-      - "Hostni ro'yxatdan o'chirib, foizni tuzatish"
-      - "Egasi bilan bog'lanib, agent xizmati, tarmoq yo'li va shu davrdagi boshqa loglarni tekshirish, natijani yozish"
+      - "Shu hostning alertlarini o'chirib, agent qaytishini kutish"
+      - "Hostni darhol qayta o'rnatish: jim agent buzilish belgisi"
+      - "Hostni faol aktivlar ro'yxatidan chiqarib, qamrov foizi to'g'ri hisoblanishini ta'minlash"
+      - "Egasidan so'rab, agent xizmati, tarmoq yo'li va boshqa loglarni tekshirish"
     answer: 3
     explain: "Jimlik nosozlik ham, ataylab o'chirilganlik ham bo'lishi mumkin. Avval sabab va shu davrdagi boshqa manbalar tekshiriladi; ro'yxatdan o'chirish ko'r joyni yashiradi."
 task:

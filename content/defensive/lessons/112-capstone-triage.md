@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "A1 alerti \"muvaffaqiyatli kirishli parol tanlash\" deydi. Xom logda 53 manzildan 180 xato urinish bor, shu manzillardan birorta `Accepted` yo'q. Qaror?"
     options:
-      - "True positive: urinishlar haqiqiy"
-      - "Benign true positive: internetda skan odatiy"
-      - "False positive: qoida nomidagi kirish bo'lmagan; urinishlarning o'zi alohida ekspozitsiya sifatida yoziladi"
-      - "Yopib, hech narsa yozmaslik"
+      - "True positive: 180 urinish rostdan bo'lgan, qoida parol tanlashni to'g'ri ko'rgan"
+      - "Benign true positive: internetdagi skan odatiy, shuning uchun unga ruxsat bor deb yopiladi"
+      - "False positive: qoida aytgan kirish bo'lmagan; skan alohida yoziladi"
+      - "False positive: hech narsa yozmasdan yopiladi, chunki skan xavf emas"
     answer: 2
     explain: "Hukm qoida tasvirlagan narsaga beriladi. Muvaffaqiyatli kirish bo'lmagan, demak qoida noto'g'ri ishlagan. Skan haqiqat bo'lsa ham u boshqa savol: qoidani tuzatish va ochiq SSH'ni ko'rib chiqish."
   - q: "Bir xil davriy trafik olti ish stansiyasida bor va domen `telemetry.example.net`. Bu benign ekanini nima tasdiqlaydi?"
     options:
-      - "Egasi yoki o'rnatilgan dasturlar ro'yxati shu agentni va manzilni tasdiqlashi"
-      - "Olti hostda bir xil bo'lishining o'zi"
-      - "Domen nomida `telemetry` so'zi borligi"
-      - "Trafik hajmi kichikligi"
+      - "Aktiv egasi yoki dasturlar ro'yxati agent va manzilni tasdiqlashi"
+      - "Olti hostda bir xil naqsh borligi: zararli dastur bunday bir tekis tarqalmaydi"
+      - "Domendagi `telemetry` so'zi va barqaror DNS javobi"
+      - "Hajm kichik: 620 bayt ma'lumot chiqarishga yetmaydi"
     answer: 0
     explain: "Ko'p hostda bir xillik va nom faqat gipoteza beradi: zararli dastur ham ko'p hostda bo'lishi va tinch nom olishi mumkin. Ruxsat savoliga egasi javob beradi."
-  - q: "Scoping filtri faqat ma'lum ikki manzil va parol bilan kirishni olgan. `www` dagi `sudo` satri natijaga kirmadi. Bu nimani ko'rsatadi?"
+  - q: "Scoping filtri faqat oldindan ma'lum manzil va belgilarni olgan. `www` dagi `sudo` satri natijaga kirmadi. Bu nimani ko'rsatadi?"
     options:
-      - "`sudo` hodisaga aloqasi yo'q"
-      - "Filtr hozir bilganingizni kodlaydi; tashqarida qolgan yozuvlarni host bo'yicha vaqt oynasida qo'lda ko'rish kerak"
-      - "Algoritm xato, uni ishlatmaslik kerak"
-      - "Filtrni butunlay olib tashlash har doim yaxshiroq"
+      - "`sudo` satri hodisaga aloqasi yo'q, filtr uni to'g'ri chetlab o'tgan"
+      - "Filtr bilganingizni kodlaydi; qolganini host va vaqt bo'yicha qo'lda ko'rasiz"
+      - "Scoping algoritmi xato ishlagan, uning natijasini tashlab, faqat alertlarga tayanish kerak"
+      - "Filtrni olib tashlash yetadi: filtrsiz natijaning hammasi hodisaga tegishli bo'ladi"
     answer: 1
     explain: "`sudo` satrida manba manzili yo'q, shuning uchun filtrga tushmaydi. Filtrsiz qidiruv esa begona faoliyatni tortadi. Ikkalasining natijasi qo'lda birlashtiriladi."
   - q: "Navbatda A1 eng eski alert. A5, A6 va A7 keyinroq kelgan. Qaysi tartib asosliroq?"
     options:
-      - "Kelish tartibida, chunki adolatli"
-      - "Eng ko'p hodisali alertdan"
-      - "Raqam tartibida, chunki SIEM shunday beradi"
-      - "Aktiv muhimligi va muvaffaqiyat belgisiga qarab, avval hozir ham davom etishi mumkin bo'lganidan"
+      - "Kelish tartibida: A1 eng uzoq kutgan, avval u olinadi"
+      - "Eng ko'p yozuvli alertdan: katta son katta ta'sir degani"
+      - "Raqam tartibida: SIEM alertlarni xavf bo'yicha raqamlab beradi"
+      - "Muhim aktivga tegishli va hozir ham davom etishi mumkin bo'lganidan"
     answer: 3
     explain: "Ustuvorlik xavfga qarab belgilanadi. Cloud'da yangi kalit yaratilgani va muhim serverda persistence davom etayotgan bo'lishi mumkin, eski skan esa kutib turadi."
   - q: "Akkaunt `deploy` uch hostda ishlatiladi. Scoping `host:www` ni \"umumiy obyekt\" deb o'tkazib yuborsa, to'g'ri harakat qaysi?"
     options:
-      - "`www` ni tergovdan chiqarish"
-      - "Uni alohida, vaqt oynasi bilan qo'lda tekshirish, chunki u buzilgan hostning o'zi bo'lishi mumkin"
-      - "Chegarani cheksiz qilish"
-      - "Hamma unga ulangan hostni buzilgan deb e'lon qilish"
+      - "`www` ni tergovdan chiqarish: umumiy obyekt scoping uchun ma'lumot bermaydi"
+      - "Uni kengaytirmay, hodisa vaqt oynasida alohida qo'lda tekshirish"
+      - "Raund va obyekt chegarasini cheksiz qilib, filtrsiz hamma bog'lanishni qo'shish"
+      - "`www` ga ulangan har hostni buzilgan deb e'lon qilib, hammasini ajratish"
     answer: 1
     explain: "Ko'p qo'shnili obyekt avtomatik kengaytirilmaydi, lekin u tekshirilmaydi degani emas (85-dars)."
 task:
@@ -260,7 +260,7 @@ A5 dagi tashqi manzildan boshlaymiz:
 ```soc run
 const d = soc.capstone().dataset;
 const BAD = ["203.0.113.20", "203.0.113.50"];
-// Filtr: tashqi shubhali manzillar, parol bilan kirish, auditd'ning persist/secrets yozuvlari.
+// Filtr: tashqi shubhali manzillar, parol bilan kirish, auditd'ning persist/secrets yozuvlari, www'dan SSH oqimi.
 const suspicious = (e: any) =>
   BAD.includes(e.src) || BAD.includes(e.dst) ||
   String(e.data.message ?? "").startsWith("Accepted password") ||

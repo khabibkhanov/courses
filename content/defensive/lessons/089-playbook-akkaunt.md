@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "Tahlilchi buzilgan akkauntning parolini almashtirdi va kartani yopdi. Keyin hujumchi manzilidan yana pochta o'qilgani ko'rindi. Eng ehtimolli sabab?"
     options:
-      - "Parol bir zumda hamma joyga tarqalmagan, kutish yetarli"
-      - "Oldin berilgan sessiya yoki token bekor qilinmagan, ular o'z muddatigacha yashaydi"
-      - "SIEM loglari soati noto'g'ri"
-      - "Hujumchi yangi parolni albatta topgan"
+      - "Yangi parol hali barcha serverlarga tarqalmagan, biroz kutish kifoya"
+      - "Oldin berilgan sessiya yoki token bekor qilinmagan, u hali amalda"
+      - "SIEM log'ni kechikib olgan: o'qish parol almashtirilishidan oldingi"
+      - "Hujumchi yangi parolni topgan: eski sessiya parolsiz ishlamaydi"
     answer: 1
     explain: "Parol keyingi kirishlarga ta'sir qiladi. Berilgan refresh yoki sessiya tokeni alohida bekor qilinadi, access token esa odatda muddatigacha yaroqli."
   - q: "Buzilgan akkauntda hujumchi yaratgan pochta qoidasi bor. Nega uni o'chirishdan oldin nusxasini saqlash kerak?"
     options:
-      - "Qoida o'chmaydi, shuning uchun nusxa shart"
-      - "Nusxa parolni tiklashga yordam beradi"
-      - "Qoidaning shartlari va yo'naltirish manzili qaysi xatlar ta'sirlanganini va qamrovni ko'rsatadi: o'chirilsa bu dalil yo'qoladi"
-      - "Qonun har bir o'chirishdan oldin ruxsat talab qiladi"
+      - "Qoidani oddiy o'chirib bo'lmaydi, avval nusxa olib pochta qayta yaratiladi"
+      - "Nusxa buzilgan akkauntning parolini tiklash uchun kerak bo'ladi"
+      - "Qoidaning shartlari va manzili ta'sirlangan xatlarni ko'rsatib beradi"
+      - "Qonun har qanday o'chirishdan oldin yozma ruxsat talab qiladi"
     answer: 2
     explain: "Qoida hujumchining maqsadi va ta'sir doirasi haqida dalil. Avval eksport, keyin o'chirish."
   - q: "Access token bir soatlik. Siz hozir refresh tokenni bekor qildingiz. Nimani va'da qila olasiz?"
     options:
-      - "Yangi access token olinmaydi, lekin mavjud access token muddati tugaguncha ishlashi mumkin"
-      - "Hamma kirish shu zahoti to'xtaydi"
-      - "Faqat parol o'zgarsa token o'ladi"
-      - "Hech narsa o'zgarmaydi"
+      - "Yangilash to'xtaydi, joriy access token muddatigacha qolishi mumkin"
+      - "Barcha ilovalardagi kirish, shu jumladan access token, shu zahoti to'xtaydi"
+      - "Parol ham almashtirilmaguncha refresh token yangi access token olishda davom etadi"
+      - "Access token ham bekor bo'ladi, faqat ilova sessiyasi ertasi kungacha yashaydi"
     answer: 0
     explain: "Refresh token bekor qilinsa yangilash to'xtaydi. Davomiy tekshiruv (CAE) qo'llaydigan resurslar tezroq rad etadi, qolganlari muddatni kutadi."
   - q: "Playbook'da `enable` qadami `mfa`, `oauth` va `mailrules` dan keyin turadi. Nega?"
     options:
-      - "Jadval chiroyli ko'rinishi uchun"
-      - "Akkauntni o'chirib turish bepul bo'lgani uchun shoshilmaslik kerak"
-      - "MFA'ni faqat o'chirilgan akkauntda o'zgartirib bo'lmaydi"
-      - "Hujumchi qoldirgan yo'l yopilmasdan akkaunt yoqilsa, u qayta kirib yoki xatlarni olib turaveradi"
+      - "MFA va OAuth'ni faqat o'chirilgan akkauntda o'zgartirish mumkin"
+      - "O'chiq akkaunt xarajat talab qilmaydi, shuning uchun shoshilinmaydi"
+      - "Yoqishdan keyingina eski sessiyalar bekor bo'lib, tozalash tugaydi"
+      - "Hujumchi qoldirgan yo'l ochiq holda akkaunt yoqilsa, u yana undan foydalanadi"
     answer: 3
     explain: "Qaytarish mezoni: barcha qoldiq yo'llar yopilgan. Aks holda tiklash xuddi buzilgan holatni qaytaradi."
   - q: "Buzilgan akkaunt xizmat (service) akkaunti, u to'lov integratsiyasini yuritadi. Playbook'ning \"avval o'chir\" qadami haqida to'g'ri fikr?"
     options:
-      - "Har doim darhol o'chiriladi, oqibat ahamiyatsiz"
-      - "O'chirish narxi va muqobili (kalit almashtirish, manbani cheklash) baholanadi va tasdiqni egasi beradi"
-      - "Xizmat akkaunti buzilmaydi"
-      - "Faqat parol almashtirish kifoya"
+      - "Darhol o'chiriladi: xavfsizlik har qanday biznes oqibatidan ustun"
+      - "O'chirish narxi va muqobil cheklov baholanib, egasi tasdiqlaydi"
+      - "Xizmat akkaunti interaktiv kirmaydi, unga containment kerak emas"
+      - "Kalitni ish vaqtidan keyin almashtirish yetadi"
     answer: 1
     explain: "Containment narxga ega. Tasdiq talab qiladigan qadam shu baho uchun; baribir nazoratsiz qoldirilmaydi."
 task:
@@ -86,7 +86,7 @@ task:
     const d = soc.day({ date: "2026-03-03", seed: 5, scenarios: ["bec"] });
     console.log(remediation(d.of("idp"), "b.aliyev", ["203.0.113.200"]));
   solutionNotes: |
-    - Ro'yxat hodisadan chiqariladi, xotiradan emas: qoidaning nomi nuqta bo'lsa ham topiladi.
+    - Ro'yxat xodim xotirasiga emas, hodisalarga tayanadi: qoidaning nomi nuqta bo'lsa ham topiladi.
     - Manba va foydalanuvchi filtri birga: boshqa odamning yoki o'z qurilmasidagi sessiya o'chirilmaydi.
     - `badIps` to'liq bo'lmasa ro'yxat ham to'liq emas. Ro'yxat scoping bilan birga kengaytiriladi.
   checklist:
@@ -106,7 +106,7 @@ Buzilgan akkaunt - bir nechta mustaqil narsa: parol, sessiyalar, tokenlar, MFA u
 
 Valid Accounts (ATT&CK `T1078`) usulida hujumchi haqiqiy credential yoki sessiya bilan kiradi, ya'ni logda hammasi "muvaffaqiyatli kirish" bo'lib ko'rinadi. Shuning uchun **akkaunt buzilishi** javobi ikki savolga tayanadi: u nima bilan kirdi (parol, token, sessiya) va ichkarida nima qoldirdi.
 
-Tartib quyidagicha; har qadam oldingisiga bog'liq.
+Tartib quyidagicha. Ayrim qadamlar oldingisini kutadi, ayrimlari (masalan, `oauth` va `mailrules`) bir-biriga bog'liq emas.
 
 | Qadam | Nima qilinadi | Nega shu yerda |
 |---|---|---|
@@ -293,5 +293,5 @@ check("boshqa qoida va takrorsiz", () => remediation([mk("x", "192.0.2.9", { eve
 - Akkaunt buzilishi parol, sessiya, token, MFA, ilova ruxsati va pochta sozlamasidan iborat: hammasi alohida yopiladi.
 - Avval dalil, keyin o'chirish va bekor qilish, oxirida yoqish.
 - Parol almashtirish sessiyani tugatmaydi; access token muddatigacha yashashi mumkin.
-- Tasdiq talab qiladigan va muvaffaqiyatsiz qadam keyingisini bloklaydi.
+- Tasdiqsiz yoki muvaffaqiyatsiz qadam unga bog'liq qadamlarni bloklaydi.
 - Keyingi dars ransomware playbook'i: birinchi soat qarorlari va tiklash tartibi.

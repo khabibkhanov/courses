@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "Inventarda `fw01` yo'q, lekin SIEM har kuni undan voqea olyapti. Eng to'g'ri birinchi qadam?"
     options:
-      - "Uni e'tiborsiz qoldirish, chunki u log yubormoqda"
-      - "Manbani bloklash"
-      - "Egasini va vazifasini aniqlab inventarga qo'shish, shu vaqtgacha nima o'qiy olishini tekshirish"
-      - "Hodisa e'lon qilib hostni o'chirish"
+      - "`fw01` muntazam log yuborayotgani uchun ishonchli: inventar keyingi yillik ko'rikda yangilanadi"
+      - "Manba inventarda yo'q, demak begona: undan kelayotgan loglarni bloklab, yozuvlarini o'chirish"
+      - "Egasi va vazifasini aniqlab inventarga qo'shish, nimalarga kira olishini tekshirish"
+      - "Noma'lum qurilmani buzilgan deb hisoblab, hodisa e'lon qilish va darhol tarmoqdan uzib qo'yish"
     answer: 2
     explain: "Noma'lum manba egasiz aktiv: avval egasi aniqlanadi. Yuborayotgani hujum emas, ammo inventardagi bo'shliq; bloklash yoki o'chirish dalilni yo'qotishi va ishlab turgan qurilmani to'xtatishi mumkin."
   - q: "`ns1` bir kun davomida o'z logini bermadi. Nimani isbotlaydi?"
     options:
-      - "Host o'chiq"
-      - "Hech qaysi hujum bo'lmagan"
-      - "Manba buzilgan"
-      - "Faqat shu to'plamda undan yozuv yo'qligini: sababni (o'chiq, agent yo'q, filtr, yo'qotish) alohida tekshirish kerak"
+      - "Host o'chiq bo'lgan: ishlayotgan DNS server bir kunda albatta log yozadi"
+      - "O'sha kuni `ns1` orqali hujum yoki shubhali so'rov bo'lmaganini isbotlaydi"
+      - "Log manbasi ataylab o'chirilgan: hujumchi izini yashirayotgani aniq"
+      - "Faqat shu to'plamda undan yozuv yo'qligini; sababi alohida tekshiriladi"
     answer: 3
     explain: "Yozuv yo'qligi voqea yo'qligini ham, buzilishni ham isbotlamaydi. Sabablari bir nechta, har biri alohida tekshiriladi."
   - q: "Crown jewels ro'yxatiga nima kiradi?"
     options:
-      - "Yo'qolsa yoki buzilsa biznes uchun eng og'ir oqibat beradigan ma'lumot va jarayonlar, ularni ushlab turgan tizimlar bilan"
-      - "Eng qimmat apparat"
-      - "Internetga ochiq barcha serverlar"
-      - "Eng ko'p log beradigan hostlar"
+      - "Yo'qolsa yoki buzilsa biznesga eng og'ir zarar beradigan ma'lumot va tizimlar"
+      - "Xarid narxi va almashtirish qiymati eng yuqori bo'lgan server va tarmoq uskunalari"
+      - "Internetdan ko'rinadigan hamma serverlar, chunki hujum odatda aynan ulardan boshlanadi"
+      - "SIEM'ga eng ko'p log va alert yuboradigan, ya'ni eng faol hostlar"
     answer: 0
     explain: "Qiymat biznes ta'siridan kelib chiqadi. Narx, ekspozitsiya yoki log hajmi qiymatni belgilamaydi."
   - q: "Internetga ochiq sinov paneli `low` muhimlikda. Nega uni birinchi o'ringa qo'yish mumkin?"
     options:
-      - "Past muhimlik hech qachon birinchi bo'lmaydi"
-      - "U ichki tarmoqqa kirish nuqtasi: ekspozitsiya va yo'l hisobga olinadi, faqat aktivning o'z qiymati emas"
-      - "Test panellari qonunan taqiqlangan"
-      - "Chunki log hajmi kichik"
+      - "Internetga ochiq har qanday aktiv `critical` hisoblanadi va domain controller'dan oldin turadi"
+      - "U ichki tarmoqqa yo'l bo'lishi mumkin: qiymat bilan ekspozitsiya ham hisoblanadi"
+      - "Sinov panelini yopish arzon, arzon bajariladigan ish esa doim ro'yxatda birinchi turadi"
+      - "Undan log kam keladi, jim turgan aktiv esa qiymatidan qat'i nazar ro'yxat boshiga chiqadi"
     answer: 1
     explain: "Tahdid modelida aktivning qiymati, ekspozitsiyasi va undan qimmatroqqa yo'l birga baholanadi. Past qiymatli, ammo ochiq va ichki tarmoqqa ulangan aktiv xavfli yo'lning boshi bo'lishi mumkin."
   - q: "ATT&CK guruh sahifasida ko'rsatilgan texnikalar ro'yxati haqida qaysi gap to'g'ri?"
     options:
-      - "U guruhning barcha usullari, boshqasini kutmaslik mumkin"
-      - "U faqat bank sohasiga tegishli"
-      - "U ochiq manbalardagi hisobotlardan olingan qism, shuning uchun to'liq deb o'ylanmaydi va hodisani guruhga bog'lash uchun yetarli emas"
-      - "Uning texnikalari ishlatilsa, hujumchi aynan shu guruh"
+      - "U guruhning to'liq arsenali: ro'yxatda yo'q texnikani rejalash shart emas"
+      - "Ro'yxat MITRE sensorlari ko'rgan holatlardan avtomatik tuziladi va to'liq"
+      - "Ochiq hisobotlardan yig'ilgan qism: to'liq emas va attribution uchun yetmaydi"
+      - "Texnikalarning ko'pi mos kelsa, hujumchi shu guruh ekani isbotlanadi"
     answer: 2
     explain: "Sahifa bu to'liq emas, ochiq hisobotlar asosida ekanini aytadi. Texnika mos kelishi attribution bermaydi: bir texnikani ko'p tomonlar ishlatadi."
 task:

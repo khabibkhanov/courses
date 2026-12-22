@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "API access logida `POST /api/v1/login` va `401` bor, foydalanuvchi nomi yo'q. Bu log nimaga javob bera olmaydi?"
     options:
-      - "So'rov qachon kelganiga"
-      - "Qaysi akkauntga urinish bo'lganiga: bitta akkauntga ko'p urinish bilan ko'p akkauntga bittadan urinishni ajratib bo'lmaydi"
-      - "So'rov muvaffaqiyatli bo'lgan-bo'lmaganiga"
-      - "So'rov qaysi manbadan kelganiga"
+      - "So'rov aniq qachon kelganiga: access logda vaqt belgisi odatda yozib borilmaydi"
+      - "Qaysi akkauntga urinilganiga: brute force va spraying ajralmaydi"
+      - "So'rov rad etilganiga: `401` faqat tarmoq nosozligini bildiradi"
+      - "So'rov qaysi manbadan kelganiga: `POST` so'rovlarida manba IP logga yozilmaydi"
     answer: 1
     explain: "Vaqt, manba va status bor, lekin 'kim' yo'q. Brute force va spraying farqi aynan akkaunt ustunida (62-darsda). Access log yolg'iz o'zi yetmaydi, ilova autentifikatsiya natijasini o'zi yozishi kerak."
   - q: "Dasturchi debug uchun so'rovning butun `Authorization` sarlavhasini logga yozdi. Nega bu hodisa darajasidagi muammo?"
     options:
-      - "Log fayli kattalashadi"
-      - "Token shifrlanmagan bo'lsa ham, logni faqat adminlar ko'radi, demak xavf yo'q"
-      - "Token hali amal qilayotgan bo'lsa, logni o'qiy oladigan har kim uni ishlatishi mumkin, log esa ko'pincha bir necha joyga nusxalanadi"
-      - "Muammo faqat foydalanuvchi parolini yozganda paydo bo'ladi"
+      - "Uzun sarlavha log hajmini oshiradi va saqlash muddati ichida diskni to'ldirib qo'yishi mumkin"
+      - "Logni faqat adminlar o'qiydi, shuning uchun xavf log tashqariga chiqib ketsagina boshlanadi"
+      - "Amaldagi tokenni log o'qigan har kim ishlata oladi, log nusxasi esa ko'p"
+      - "Access token qisqa yashaydi va parol kabi sir hisoblanmaydi"
     answer: 2
     explain: "Log SIEM'ga, arxivga va backupga ko'chiriladi, kirish huquqi esa ilova bazasiga qaraganda kengroq bo'ladi. Token parol kabi ishlaydi. To'g'ri choralar: yozmaslik, tokenni bekor qilish va eski nusxalarni hisobga olish."
   - q: "Jamoa `INFO` va undan past darajalarni SIEM'ga yubormaslikka qaror qildi: hajm ikki baravar kamayadi. Eng katta xavf qaysi?"
     options:
-      - "Muvaffaqiyatli kirish ko'pincha `INFO` darajada yoziladi, u yo'qolsa hodisaning og'irligini belgilaydigan dalil yo'qoladi"
-      - "Xatolar (`ERROR`) ham yo'qoladi"
-      - "SIEM `INFO` siz ishlamaydi"
-      - "Daraja xavfsizlikka aloqasi yo'q, shuning uchun xavf yo'q"
+      - "Muvaffaqiyatli kirish ko'pincha `INFO`: og'irlikni ko'rsatadigan dalil yo'qoladi"
+      - "`ERROR` yozuvlari ham kesiladi, chunki filtr yuqoridan boshlab qo'llanadi"
+      - "SIEM `INFO` siz manbaning jim qolganini va vaqt mintaqasini aniqlay olmaydi"
+      - "Xavf sezilarli emas: xavfsizlik hodisalari doim `WARN` va undan yuqori"
     answer: 0
     explain: "Daraja dasturchining diagnostika ehtiyojini aks ettiradi, xavfsizlik ahamiyatini emas. Muvaffaqiyatli autentifikatsiya OWASP ro'yxatida majburiy hodisa. Filtrni daraja bo'yicha emas, hodisa turi bo'yicha tuzing."
   - q: "`mask()` funksiyasi parol, token va karta raqamini yashiradi. Bundan qanday xulosa to'g'ri?"
     options:
-      - "Endi dasturchi so'rov tanasini bemalol logga yozishi mumkin"
-      - "Maskalash shifrlash bilan bir xil"
-      - "Ro'yxatda yo'q sir (masalan yangi formatdagi kalit) o'tib ketadi, shuning uchun asosiy himoya sirni yozmaslik, maskalash esa ikkinchi qatlam"
-      - "Maskalashni faqat SIEM tomonida qilish yetarli"
+      - "Endi so'rov tanasini to'liq yozish mumkin: sirlar diskka tushishidan oldin baribir yashiriladi"
+      - "Maskalangan log shifrlanganga teng: vakolatli odam asl qiymatni kerak paytda qayta tiklaydi"
+      - "Ro'yxatda yo'q sir o'tib ketadi: asosiysi yozmaslik, maskalash ikkinchi qatlam"
+      - "Maskalashni SIEM tomoniga ko'chirish kerak: bitta markaziy joy hamma nusxani himoya qiladi"
     answer: 2
     explain: "Naqshga asoslangan filtr faqat bilgan shaklni ushlaydi. SIEM'da maskalash ham kech: xom nusxa allaqachon diskda va yo'lda bo'lgan."
-  - q: "`user_id: 7` va `username: \"akmal\"` ikkalasi ham logda bor. `jwt` ichidagi `sub` ni yozish o'rniga butun tokenni yozgan hamkasb nima yutqazdi?"
+  - q: "Hamkasb `jwt` ichidagi `sub` qiymatini yozish o'rniga butun tokenni logga yozdi. Tergov uchun bu nima beradi?"
     options:
-      - "Hech narsa, ikkalasi bir xil ma'lumot"
-      - "Identifikatorni bilish uchun tokenning o'zi kerak"
-      - "Faqat disk joyi"
-      - "Tergovga kerakli narsa (kim) identifikator bilan yetadi, token esa keraksiz va xavfli nusxa"
+      - "Ortiqcha narsa yo'q: token ichida `sub` bor, xavfi ham bir xil"
+      - "`sub` soxtalashtirilishi mumkin, faqat to'liq token dalil bo'ladi"
+      - "Faqat disk sarfi oshadi: imzolangan tokenni boshqa odam ishlata olmaydi"
+      - "Hech qanday foyda: identifikator yetadi, token esa xavfli nusxa"
     answer: 3
     explain: "Log uchun savol 'kim', javob identifikator. Token o'zi kirish kaliti: u yozilsa log o'qiydigan odam shu foydalanuvchi bo'la oladi."
   - q: "Ilova login natijasini yozadi, lekin yozuvda `outcome` yo'q, faqat matn: `Login processed`. Qoida muallifi nima qiladi?"
     options:
-      - "Har ikkala holatni muvaffaqiyatli deb hisoblaydi"
-      - "Ilova egasidan alohida `outcome` maydonini (success yoki failure) va sabab maydonini so'raydi"
-      - "HTTP statusdan har doim natijani aniqlaydi"
-      - "Qoida yozmaydi va bu talabni unutadi"
+      - "`processed` ni muvaffaqiyat deb olib, qoidani shu matnga tayantiradi"
+      - "Ilova egasidan alohida `outcome` va sabab maydonini so'raydi"
+      - "Natijani HTTP statusdan oladi: `200` har ilovada muvaffaqiyat"
+      - "Login qoidasidan voz kechadi: bunday logga talab qo'yib bo'lmaydi"
     answer: 1
     explain: "Natija aniq maydon bo'lishi kerak. HTTP status yo'qotadi: ko'p ilova xato parolga ham 200 qaytaradi. Talabni log egasiga yetkazish detection engineering ishining bir qismi."
 task:

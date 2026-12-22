@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Ofis internetga bitta NAT manzili bilan chiqadi. Qoida \"shu `src` dan xato login, keyin muvaffaqiyatli login\" ni `src` bo'yicha bog'laydi. Eng katta xavf nima?"
     options:
-      - "Qoida umuman ishlamaydi"
-      - "Bir-biriga aloqasi yo'q xodimlarning xatosi va kirishi bitta hikoyaga ulanadi"
-      - "Hodisalar vaqti o'zgaradi"
-      - "NAT muvaffaqiyatli kirishlarni yashiradi"
+      - "Qoida umuman ishlamaydi, chunki NAT ortidagi hodisalarda `src` maydoni yozilmaydi"
+      - "Aloqasiz xodimlarning xato urinishi va muvaffaqiyatli kirishi bitta hikoyaga ulanib qoladi"
+      - "Bitta xodimning xatosi va kirishi turli `src` ga tushib, hech qachon ulanmaydi"
+      - "NAT ulanishlarni birlashtirgani uchun muvaffaqiyatli kirishlar logga tushmaydi"
     answer: 1
     explain: "NAT ortidagi yuzlab odam bitta manzilda ko'rinadi. Umumiy kalit odamni emas, chiqish nuqtasini bildiradi. Bunday manzil uchun kalitga akkaunt yoki qurilma qo'shiladi."
   - q: "Spraying'da hujumchi xato urinishlarni bir manzildan, muvaffaqiyatli kirishni ham shu manzildan qilgan. Qoida faqat `user` bo'yicha bog'lasa nima yo'qolishi mumkin?"
     options:
-      - "Hech narsa: akkaunt eng aniq kalit"
-      - "Faqat vaqt tartibi"
-      - "Manbaning ko'p akkauntga urinayotgani: har akkauntda bitta-ikkita xato oddiy ko'rinadi"
-      - "Muvaffaqiyatli kirish yozuvi o'chadi"
+      - "Hech narsa: akkaunt eng aniq kalit, u manba haqidagi savolga ham javob beradi"
+      - "Hodisalarning vaqt tartibi, chunki `user` bo'yicha guruhlash vaqtni aralashtiradi"
+      - "Manbaning ko'p akkauntga urinayotgani: har bir akkaunt ichida esa xato juda kam ko'rinadi"
+      - "Muvaffaqiyatli kirishning o'zi, chunki u boshqa akkauntlar guruhiga tushib qoladi"
     answer: 2
     explain: "Kalit savolga bog'liq. \"Bu akkauntga nima bo'ldi\" uchun `user`, \"bu manba nima qilyapti\" uchun `src` kerak. Spraying manba kesimida ko'rinadi."
   - q: "Proxy yozuvidan keyin 600 soniyada o'sha hostda PowerShell ishga tushgan. Bu nimani isbotlaydi?"
     options:
-      - "Sayt PowerShell'ni ishga tushirgan"
-      - "Kompyuter albatta buzilgan"
-      - "Hech narsani, chunki manbalar har xil"
-      - "Vaqt va host bo'yicha yaqinlikni: sabab-natija uchun process daraxti yoki boshqa dalil kerak"
+      - "Saytdan kelgan kod PowerShell'ni ishga tushirganini, chunki host ham, vaqt ham mos"
+      - "Kompyuter buzilganini, chunki tarmoq ulanishidan keyin skript muhiti ochilgan"
+      - "Hech narsani: proxy va process loglari turli manba bo'lgani uchun solishtirilmaydi"
+      - "Vaqt va host yaqinligini: sababni isbotlashga yana dalil kerak"
     answer: 3
     explain: "Join yaqinlikni topadi, sababni emas. Ota process, buyruq satri, fayl yaratish yozuvi kabi to'g'ridan-to'g'ri bog'lanish dalili hikoyani kuchaytiradi."
   - q: "Ikki manba bir hodisani yozgan, lekin biri soati 2 daqiqa oldinda. \"A dan keyin B\" deb yozilgan qoida nima qiladi?"
     options:
       - "Tartibni teskari ko'rib, haqiqiy zanjirni o'tkazib yuborishi mumkin"
-      - "Har doim to'g'ri ishlaydi"
-      - "Faqat alertni ikki marta beradi"
-      - "Vaqtni o'zi tuzatadi"
+      - "To'g'ri ishlayveradi, chunki SIEM hodisalarni har doim yetib kelish tartibida solishtiradi"
+      - "Zanjirni ikki marta topadi: bir marta to'g'ri va yana bir marta teskari tartibda"
+      - "Ikki manba orasidagi farqni korrelyatsiya dvigateli kalit bo'yicha o'zi tuzatadi"
     answer: 0
     explain: "Tartibli korrelyatsiya soatlarga ishonadi. NTP yo'q bo'lsa, qoidada kichik orqaga ruxsat (bu yerda kamida farq qadar: `dt >= -120`) yoki tartibsiz temporal tur ishlatiladi, sababi yozib qo'yiladi."
   - q: "Dinamik manzilli Wi-Fi'da flow `10.20.30.50` dan, process yozuvi esa host nomi bilan keladi. Ularni qanday bog'lash kerak?"
     options:
-      - "Hozirgi DNS nomi bo'yicha"
-      - "Hodisa vaqtidagi DHCP lease orqali IP'ni hostga aylantirib, keyin host va vaqt bo'yicha"
-      - "Faqat vaqt bo'yicha"
-      - "Bog'lab bo'lmaydi"
+      - "IP'ni hozirgi DNS nomi orqali hostga aylantirib, so'ng host bo'yicha ulash"
+      - "Hodisa vaqtidagi DHCP lease bilan hostni topib, host va vaqt bo'yicha"
+      - "Flow va process yozuvlarini kalitsiz, faqat vaqt yaqinligiga qarab ulash"
+      - "Shu IP eng uzoq vaqt berilgan hostni tanlab, barcha flow'larni o'shanga ulash"
     answer: 1
     explain: "IP vaqtga bog'liq kalit. Lease uni o'sha paytdagi hostga aylantiradi (25-dars). Hozirgi nom o'tmishdagi egani ko'rsatmaydi."
   - q: "Bitta pochta sessiyasi (`sessionId`) Toshkentdagi xodimning akkauntida boshqa mamlakatdan qoida yaratdi. `sessionId` bo'yicha bog'lashning afzalligi nima?"
     options:
-      - "U parolni tiklaydi"
-      - "U foydalanuvchining joyini aniq aytadi"
-      - "Boshqa sessiyalarni avtomatik yopadi"
-      - "Shu sessiyada qilingan barcha amallarni IP yoki nom o'zgarsa ham bitta guruhga yig'adi"
+      - "Akkauntning barcha sessiyalaridagi amallarni bitta identifikator ostida ko'rsatadi"
+      - "Sessiyani ochgan qurilma va odamning aniq geografik joyini isbotlab beradi"
+      - "Boshqa ilovalarda mustaqil ochilgan sessiyalardagi amallarni ham o'zi bog'laydi"
+      - "Shu sessiyadagi amallarni IP yoki nom o'zgarsa ham bir guruhga yig'adi"
     answer: 3
     explain: "Session identifikatori ilova bergan aniq kalit: qamrovni bir so'rovda ko'rsatadi. Lekin hujumchi bir nechta sessiya ochgan bo'lishi mumkin, shuning uchun akkaunt bo'yicha ham qidiriladi."
 task:

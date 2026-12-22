@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Ikki hodisada bir xil C2 IP ko'rindi, u katta umumiy hosting manzili. Bu nimani bildiradi?"
     options:
-      - "Faqat shu belgi bo'yicha bog'lash zaif: umumiy infratuzilmani ko'p tomon ishlatadi, boshqa noyob belgi kerak"
-      - "Hodisalar albatta bitta aktorniki"
-      - "Aktor mamlakati ma'lum bo'ldi"
-      - "IP'ni bloklash shart emas"
+      - "Bog'lash zaif: bunday manzilni ko'p tomon ishlatadi, noyob belgi kerak"
+      - "Ikkala hodisa bitta aktorniki, chunki C2 manzili tasodifan takrorlanmaydi"
+      - "Aktor hosting joylashgan mamlakatda ishlaydi va bu attribution uchun yetarli"
+      - "Manzil umumiy bo'lgani uchun uni o'z loglaringizda qidirishdan ham foyda yo'q"
     answer: 0
     explain: "Ko'pchilik ishlatadigan qiymat bog'lovchi emas. Guruhlashda uni common ro'yxatga kiritib, qolgan belgilarga qarash kerak."
   - q: "Diamond Model'da pivot nima?"
     options:
-      - "Jadval ustunlarini almashtirish"
-      - "Hodisani yopish"
-      - "Bir belgidan (masalan domen) unga bog'liq boshqa belgilarni (IP, vosita, jabrlanuvchi) topishga o'tish"
-      - "Aktorni nomlash"
+      - "Bir nechta hodisaning umumiy belgisiga qarab ularni bitta kampaniyaga yig'ish"
+      - "Raqib gipotezalardan eng ko'p tasdiq olganini asosiy xulosa qilib tanlash"
+      - "Bir belgidan (masalan domen) unga bog'liq boshqa belgilarga o'tish"
+      - "Aniqlangan belgidan boshlab aktor shaxsi yoki tashkilotini nomlash"
     answer: 2
-    explain: "Pivot belgilar orasidagi bog'lanishdan yangi ma'lumot topadi. Natija gipoteza, har qadamni dalil bilan tekshirish kerak."
+    explain: "Pivot belgilar orasidagi bog'lanishdan yangi ma'lumot topadi. Natija gipoteza, har qadamni dalil bilan tekshirish kerak. Hodisalarni yig'ish (guruhlash) va aktorni nomlash boshqa ishlar."
   - q: "Aktivlik guruhi (activity group) va aniq shaxs attribution'i orasidagi to'g'ri farq qaysi?"
     options:
-      - "Farqi yo'q"
-      - "Guruhlash o'xshash belgili hodisalarni birlashtiradi; kim turganini aytish alohida, ancha kuchli dalil talab qiladi"
-      - "Guruh faqat bir tashkilotdan bo'ladi"
-      - "Attribution guruhlashdan oldin qilinadi"
+      - "Activity group bitta shaxsning ichki nomi, attribution esa o'sha nomni ommaga e'lon qilish"
+      - "Guruhlash o'xshash hodisalarni yig'adi; kim turgani alohida, kuchli dalil talab qiladi"
+      - "Activity group faqat bitta jabrlanuvchidagi hodisalardan tuziladi, attribution esa bir nechtasidan"
+      - "Attribution avval bajariladi, keyin hodisalar nomlangan aktor bo'yicha guruhlarga ajratiladi"
     answer: 1
     explain: "Kill chain maqolasi ham kampaniya tahlilining maqsadi avvalo intruderning qanday ishlashi ekanini, shaxsni aniqlash ko'pincha yon natija ekanini aytadi."
   - q: "Laboratoriyada H-A va H-B gipotezalari 'qarshi' balida teng chiqdi. To'g'ri xulosa?"
     options:
-      - "H-A yutadi, chunki tarafdor dalili ko'proq"
-      - "H-B yutadi"
-      - "Matritsa noto'g'ri"
-      - "Ikkalasi ham rad etilmagan; ularni ajratadigan yangi dalil yig'ish kerak"
+      - "H-A yutadi: 'qarshi' bali teng bo'lsa, tarafdor dalili ko'pi tanlanadi"
+      - "H-B yutadi: umumiy vosita versiyasi soddaroq bo'lgani uchun ustun turadi"
+      - "Matritsa noto'g'ri tuzilgan: ACH oxirida doim bitta yetakchi qolishi shart"
+      - "Ikkalasi ham rad etilmagan: ajratadigan yangi dalil yig'ish kerak"
     answer: 3
     explain: "Tasdiq soni confirmation bias'ga tortadi. Tenglik ma'lumot yetarli emasligini ko'rsatadi."
   - q: "Hisobotda 'hujum vositasi X, demak Y guruhi qilgan' deyilgan. Muammo nimada?"
     options:
-      - "Vositalarni eslatib bo'lmaydi"
-      - "Guruhlar nomlanmaydi"
-      - "Vosita ko'p tomonlarga ma'lum va o'g'irlanishi yoki sotilishi mumkin, shuning uchun yolg'iz o'zi aktorni ko'rsatmaydi"
-      - "Vosita faqat bitta guruhga tegishli bo'ladi"
+      - "Vosita nomini hisobotda yozib bo'lmaydi, chunki u TLP bo'yicha doim yopiq ma'lumot"
+      - "Aktor faqat infratuzilma bo'yicha aniqlanadi, capability esa Diamond Model belgisiga kirmaydi"
+      - "Vosita ko'pchilikka ma'lum yoki o'g'irlanishi mumkin, yolg'iz o'zi aktorni ko'rsatmaydi"
+      - "Xulosa to'g'ri, faqat vosita versiyasi va fayl hash'i ham yozilishi kerak edi"
     answer: 2
     explain: "Umumiy vosita bog'lovchi sifatida zaif. Noyob infratuzilma, xulq va vaqt bilan birga qaralsa ham ishonch darajasi aytiladi."
   - q: "Kichik SOC attribution'ga qancha vaqt sarflashi kerak?"
     options:
-      - "Har alertda guruh nomini aniqlashi"
-      - "Himoya qarorini o'zgartirsa va ishonch asoslansa, cheklangan vaqt; aks holda TTP va himoyaga e'tibor"
-      - "Hech qachon hodisalarni bog'lamasligi"
-      - "Faqat vendor nomiga ishonishi"
+      - "Har alertda guruh nomi topilgunicha, chunki containment aktor nomiga qarab tanlanadi"
+      - "Himoya qarorini o'zgartirsa va asos bo'lsa cheklangan vaqt, aks holda TTP'ga e'tibor"
+      - "Umuman sarflamasligi va hodisalarni bir-biriga bog'lashdan ham voz kechishi kerak"
+      - "Vendor hisobotidagi nom mos kelguncha izlab, keyin uni tasdiqlangan fakt deb yozadi"
     answer: 1
     explain: "Guruhlash (bir kampaniyami) himoya uchun foydali, shaxsni aniqlash ko'pincha yo'q."
 task:
@@ -248,7 +248,7 @@ diagnostik emas: kodlangan PowerShell
 hal qiluvchi: bir xil C2 IP, hosting umumiy xizmat ekani
 ```
 
-H-A va H-B `qarshi` balida teng (1), H-C uzoqroq qoldi. Tasdiq bo'yicha saralasangiz H-A birinchi chiqadi. `kodlangan PowerShell` diagnostik emas: u uchala gipotezaga mos. `bir xil C2 IP` va `hosting umumiy xizmat ekani` hal qiluvchi: bittasini olib tashlasangiz yetakchi o'zgaradi. Demak keyingi qadam shu IP'ning hosting turini va boshqa mijozlarini tekshirish. Rahbarga to'g'ri gap: "Ikki hodisa bog'liq bo'lishi mumkin, ishonch past-o'rta, kim qilgani noma'lum."
+H-A va H-B `qarshi` balida teng (1), H-C uzoqroq qoldi. Tasdiq bo'yicha saralasangiz H-A birinchi chiqadi. `kodlangan PowerShell` diagnostik emas: u uchala gipotezaga mos. `bir xil C2 IP` va `hosting umumiy xizmat ekani` hal qiluvchi: bittasini olib tashlasangiz yetakchi o'zgaradi. `hosting umumiy xizmat ekani` hozircha tekshirilmagan faraz, xulosa esa aynan unga tayanadi. Demak keyingi qadam shu IP'ning hosting turini va boshqa mijozlarini tekshirish. Rahbarga to'g'ri gap: "Ikki hodisa bog'liq bo'lishi mumkin, ishonch past-o'rta, kim qilgani noma'lum."
 
 ### Mashq: bog'lanish kuchi
 

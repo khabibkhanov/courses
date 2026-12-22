@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "`sshd_config` hash'i baseline'dagidan farq qildi. Bu nimani isbotlaydi?"
     options:
-      - "Hujum bo'lganini"
-      - "Fayl mazmuni baseline olingan paytdagidan boshqa ekanini. Kim, qachon va nega o'zgartirgani boshqa manbalardan aniqlanadi"
-      - "Faylni `root` emas, begona odam o'zgartirganini"
-      - "Xizmat allaqachon yangi sozlama bilan ishlayotganini"
+      - "Host buzilganini: sozlama fayli faqat hujumda o'zgaradi"
+      - "Mazmun baseline'dagidan boshqaligini; kim, qachon va nega ekani boshqa manbadan"
+      - "`root` bo'lmagan begona akkaunt o'zgartirganini, chunki `root` yozganda hash saqlanadi"
+      - "`sshd` allaqachon yangi sozlama bilan ishlab, parol orqali kirishni qabul qilayotganini"
     answer: 1
     explain: "Hash faqat mazmun farqini ko'rsatadi. Muallif va sabab audit logi, tiket va o'zgarish oynasidan keladi. Sozlama kuchga kirishi uchun xizmat uni qayta o'qishi kerak, buni ham alohida tekshirasiz."
   - q: "`/usr/bin/ss` mazmuni o'zgarmagan, lekin mode `0755` dan `4755` ga o'tgan. Qaysi fikr to'g'ri?"
     options:
-      - "Hash bir xil, demak e'tiborsiz qoldiriladi"
-      - "mtime eski, demak o'zgarish ham eski"
-      - "Bu faqat kosmetik farq"
-      - "Metama'lumot o'zgarishi alohida tekshiriladi: chmod mtime'ni o'zgartirmaydi, `4` esa setuid biti"
+      - "Mazmun hash'i bir xil, shuning uchun farq e'tiborsiz qoldirilib, baseline yangilanadi"
+      - "mtime eski bo'lgani uchun ruxsat o'zgarishi ham baseline olinishidan oldin qilingan"
+      - "`4755` faqat ro'yxatdagi ko'rinishni o'zgartiradi, dastur huquqiga ta'sir qilmaydi"
+      - "Metama'lumot alohida tekshiriladi: chmod mtime'ni yangilamaydi, `4` esa setuid biti"
     answer: 3
     explain: "Mazmun hash'i ruxsatlarni ko'rmaydi. inode(7) ga ko'ra mode o'zgarishi mtime'ni emas, ctime'ni yangilaydi. setuid biti dasturni egasi huquqida ishga tushiradi."
   - q: "Fayl o'zgarishi tasdiqlangan deploy oynasiga tushdi (`CHG-118`). Nega bu hali to'liq isbot emas?"
     options:
-      - "Oyna faqat vaqt va yo'lni solishtiradi: mtime soxtalashtirilishi mumkin va oyna ichida begona o'zgarish ham bo'lishi mumkin"
-      - "Tiket raqami hash'dan ishonchsiz"
-      - "FIM deploy'ni umuman ko'rmaydi"
-      - "Oyna faqat Windows'da ishlaydi"
+      - "Oyna faqat vaqt va yo'lni solishtiradi: ichida begona o'zgarish ham bo'lishi mumkin"
+      - "Tiket raqami oddiy matn bo'lgani uchun FIM uni fayl farqi bilan bog'lay olmaydi"
+      - "FIM deploy paytida o'chirib qo'yiladi, shuning uchun oynadagi farqlar aslida yozilmaydi"
+      - "Oynadagi fayllar uchun digest hisoblanmaydi, faqat fayl nomlari o'zaro taqqoslanadi"
     answer: 0
     explain: "Oyna shovqinni kamaytiradi. Kutilgan hash yoki artefakt imzosi bilan solishtirish kuchliroq dalil beradi."
   - q: "Baseline fayli kuzatilayotgan serverning o'zida saqlanadi. Asosiy xavf nima?"
     options:
-      - "Baseline juda katta bo'lib ketadi"
-      - "Hash funksiyasi sekinlashadi"
-      - "Serverda yozish huquqini olgan kishi faylni ham, baseline'ni ham o'zgartirib, farqni yo'qotishi mumkin"
-      - "Hech qanday xavf yo'q, hash'ni qayta hisoblab bo'lmaydi"
+      - "Baseline kattalashib, serverning diskini to'ldirib qo'yishi"
+      - "Digest hisoblash server resursini yeb, tekshiruv paytida ilovani sekinlashtirishi"
+      - "Yozish huquqini olgan kishi faylni ham, baseline'ni ham o'zgartira olishi"
+      - "Baseline'ni o'qigan kishi digestlardan sozlama fayllarining mazmunini tiklab olishi"
     answer: 2
     explain: "Hash kalitsiz hisoblanadi, shuning uchun yangi baseline ham to'g'ri ko'rinadi. Baseline boshqa joyda, faqat o'qiladigan yoki imzolangan holda saqlanadi."
   - q: "inotify asosidagi kuzatuvchi `IN_Q_OVERFLOW` hodisasini oldi. To'g'ri xulosa?"
     options:
-      - "Hamma o'zgarish yozib olingan"
-      - "Ba'zi hodisalar yo'qolgan bo'lishi mumkin: kuzatilayotgan yo'llarni to'liq qayta skanerlash kerak"
-      - "Fayl tizimi buzilgan"
-      - "inotify'ni o'chirib qo'yish kerak"
+      - "Hamma o'zgarish yozilgan: bu hodisa faqat navbat hajmi haqida ma'lumot beradi"
+      - "Hodisalar yo'qolgan bo'lishi mumkin: kuzatilgan yo'llar to'liq qayta skanerlanadi"
+      - "Fayl tizimi buzilgan: avval diskni tekshirib, keyingina kuzatuvni qayta yoqish kerak"
+      - "Tashlangan hodisalar navbat bo'shagach o'zi qayta yuboriladi, shuning uchun kutiladi"
     answer: 1
     explain: "Navbat to'lsa hodisalar tashlanadi. Real vaqtli kuzatuv davriy to'liq taqqoslash bilan qo'llab-quvvatlanadi."
   - q: "`sha256` digesti bilan raqamli imzoning farqi nima?"
     options:
-      - "Farqi yo'q"
-      - "Imzo faylni shifrlaydi"
-      - "Digest faqat matn uchun, imzo faqat binar uchun"
-      - "Digest mazmunni solishtiradi, imzo esa uni maxfiy kalit egasiga bog'laydi va ochiq kalit bilan tekshiriladi"
+      - "Digest faylni kalit bilan shifrlaydi, imzo esa uni shifrsiz holda solishtiradi"
+      - "Imzo fayl mazmunini shifrlab yashiradi, digest esa faqat o'zgarishni ko'rsatadi"
+      - "Digestni faqat fayl egasi hisoblay oladi, imzoni esa istalgan kishi qo'ya oladi"
+      - "Digest mazmunni solishtiradi, imzo esa uni maxfiy kalit egasiga bog'laydi"
     answer: 3
     explain: "Digestni har kim hisoblay oladi. Imzo kalit egasi tasdiqlaganini ko'rsatadi, lekin imzolangan dastur yaxshi niyatli ekanini kafolatlamaydi."
 task:

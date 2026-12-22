@@ -20,50 +20,50 @@ sources:
 quiz:
   - q: "S3 bucket'dan fayllar o'qilganini tekshiryapsiz. CloudTrail'da default sozlama bilan trail bor, lekin `GetObject` yozuvi yo'q. Eng to'g'ri xulosa?"
     options:
-      - "Fayllar o'qilmagan"
-      - "Data event default yozilmaydi: yozuv yo'qligi o'qilmaganini isbotlamaydi"
-      - "CloudTrail S3 ni umuman qo'llamaydi"
-      - "Hujumchi CloudTrail'ni o'chirgan"
+      - "Fayllar o'qilmagan: trail hammasini yozadi"
+      - "`GetObject` data event: yozuv yo'qligi hech narsani isbotlamaydi"
+      - "CloudTrail S3 ni yozmaydi, obyekt o'qishlari faqat VPC flow logda ko'rinadi"
+      - "Hujumchi trail'ni to'xtatgan, chunki o'qish yozuvi boshqa sababdan yo'qolmaydi"
     answer: 1
     explain: "`GetObject` data plane amali. Hujjatga ko'ra trail va event data store data eventlarni default yozmaydi. Xulosa uchun boshqa manba kerak, keyingi safar uchun esa muhim bucket'larda data event yoqiladi."
   - q: "Yozuvda `userIdentity.type` = `AssumedRole`, `arn` oxiri `assumed-role/deploy-role/ci-4411`. Odam yoki tizimni topish uchun keyingi qadam?"
     options:
-      - "Rol nomi `deploy-role`, demak aybdor deploy jamoasi"
-      - "Rol hech kimga bog'lanmaydi"
-      - "Faqat `accountId` ni o'qish yetarli"
-      - "Sessiya nomi va kalit id'si bo'yicha rolni kim olganini `AssumeRole` yozuvidan qidirish"
+      - "Javobgar deb deploy jamoasini yozish"
+      - "`ci-4411` ning parolini almashtirish"
+      - "`accountId` bo'yicha akkaunt egasini javobgar deb yozish"
+      - "Shu sessiyani bergan `AssumeRole` yozuvini qidirib topish"
     answer: 3
     explain: "Rolni ko'p odam va tizim olishi mumkin. Javobgarni rolni olish hodisasi ko'rsatadi: unda chaqiruvchining o'z identity'si bor. Sessiya nomini o'zingiz majburlab qo'ysangiz, qidiruv osonlashadi."
   - q: "`accessKeyId` `AKIA` bilan boshlanadi. Bu nimani bildiradi?"
     options:
-      - "Uzoq muddatli access key: qo'lda bekor qilinmaguncha yashaydi"
-      - "STS bergan vaqtinchalik kalit"
-      - "Faqat root kaliti"
-      - "Kalit bloklangan"
+      - "IAM uzoq muddatli access key, bekor qilinmaguncha yashaydi"
+      - "STS bergan vaqtinchalik kalit, muddati tugagach o'zi eskiradi"
+      - "Faqat root akkauntiga beriladigan kalit turi"
+      - "AWS bloklagan kalit, har bir chaqiruvi rad etiladi"
     answer: 0
     explain: "AWS identifikator hujjati `AKIA` ni access key, `ASIA` ni vaqtinchalik (STS) kalit prefiksi deb beradi. Sizgan uzoq muddatli kalit o'zi eskirmaydi, shuning uchun bekor qilish shoshilinch."
   - q: "Kubernetes klasterda `--audit-policy-file` berilmagan. Secret o'qilgani haqida audit yozuvi qayerda?"
     options:
-      - "kube-apiserver har doim yozadi"
-      - "Faqat kubelet'da"
+      - "kube-apiserver standart logida, Secret o'qilishi policy'siz ham yoziladi"
+      - "Pod ishlayotgan tugunning kubelet logida"
       - "Hech qayerda: policy berilmasa audit hodisasi yozilmaydi"
-      - "etcd ichida"
+      - "etcd tarixida, har bir o'qish so'rovi kalit reviziyasi sifatida saqlanadi"
     answer: 2
     explain: "Kubernetes hujjati policy fayli bo'lmasa hech qanday hodisa yozilmasligini aytadi. Orqaga qaytib tiklab bo'lmaydi: policy hodisadan oldin yoqilishi kerak."
   - q: "Secret'lar uchun audit darajasini `RequestResponse` qilish taklif qilindi. Nega bu xavfli?"
     options:
-      - "Daraja umuman ishlamaydi"
-      - "Javob tanasida secret qiymati logga tushadi, log omborini o'qiydigan hamma sirni oladi"
-      - "Faqat hajm kamayadi"
-      - "Audit o'chib qoladi"
+      - "Bu daraja faqat `pods` uchun ishlaydi, Secret qoidasi tashlab ketiladi"
+      - "Javob tanasi yoziladi: secret qiymati log omboriga tushadi"
+      - "Yozuvdan foydalanuvchi va vaqt tushib qolib, faqat obyekt tanasi saqlanadi"
+      - "Hajm oshsa, apiserver audit'ni o'zi o'chirib, so'rovlarni yozmaydi"
     answer: 1
     explain: "`RequestResponse` so'rov va javob tanasini yozadi. Secret uchun `Metadata` kim, qachon, qaysi obyekt savoliga javob beradi va qiymatni ko'chirmaydi."
   - q: "IdP logida `m.ergasheva` uchun tashqi manzildan muvaffaqiyatli kirish bor, lekin interaktiv kirishlar ro'yxatida uning keyingi faolligi yo'q. Nima tekshiriladi?"
     options:
-      - "Hech narsa: interaktiv kirish yo'q, demak faollik yo'q"
-      - "Faqat parol almashganini"
-      - "Foydalanuvchining ish vaqtini"
-      - "Interaktiv bo'lmagan (token yangilash) kirishlar va ilova loglari: sessiya parolsiz davom etishi mumkin"
+      - "Hech narsa: sessiya ishlatilmagan"
+      - "Faqat parol o'zgargan-o'zgarmagani, chunki har qanday faollik shundan boshlanadi"
+      - "Kirish ish soatida bo'lganmi"
+      - "Interaktiv bo'lmagan kirishlar va ilova loglari"
     answer: 3
     explain: "Kirish bir marta bo'ladi, keyin token bilan so'rovlar yuradi. Entra hujjati interaktiv bo'lmagan kirishlarni alohida tur sifatida beradi va eski ko'rinish faqat interaktivlarini ko'rsatadi."
 task:
@@ -281,7 +281,7 @@ console.log("api-sa oddiy kunda secret o'qiydimi:", day.of("k8s").some((e) => e.
 api-sa oddiy kunda secret o'qiydimi: false
 ```
 
-`fleet-prod` dagi ilova service account'i pod ro'yxatini oladi, `kube-system` va `default` da secret o'qishda 403 oladi, `monitoring` da 200. Keyin o'sha nomdan mavjud pod ichiga `exec` (101 - protokol almashtirildi) va yangi pod yaratiladi. Ikki alohida signal bor: ilova service account'i hech qachon secret sanamaydi va 403 lardan keyin 200. Modeldagi oddiy kunda bu akkaunt umuman ko'rinmaydi; real klasterda uning odatiy amallari bazaviy ro'yxatdan olinadi. Xulosaga "secret qiymati o'qilgan" deb yozilmaydi: `Metadata` darajasi qiymatni ko'rsatmaydi, shuning uchun o'sha namespace'dagi secretlar almashtirishga nomzod (71-dars).
+`fleet-prod` dagi ilova service account'i pod ro'yxatini oladi, `kube-system` va `default` da secret o'qishda 403 oladi, `monitoring` da 200. Keyin o'sha nomdan mavjud pod ichiga `exec` (101 - protokol almashtirildi) va yangi pod yaratiladi. Ikki alohida signal bor: ilova service account'i hech qachon secret sanamaydi va 403 lardan keyin 200. Modeldagi oddiy kunda bu akkaunt umuman ko'rinmaydi; real klasterda uning odatiy amallari bazaviy ro'yxatdan olinadi. `Metadata` darajasi javob tanasini ko'rsatmaydi, shuning uchun qaysi qiymatlar olinganini bu loglar aytmaydi. Lekin muvaffaqiyatli `list secrets` javobi secret qiymatlarini ham qaytarishi mumkin, shu sababli o'sha namespace'dagi secretlar oshkor bo'lgan deb hisoblanib almashtiriladi (71-dars).
 
 ### Mashq: userIdentity'ni o'qish
 

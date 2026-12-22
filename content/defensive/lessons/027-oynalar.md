@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Qoida: tumbling 5 daqiqalik oynada bitta manbadan 8 ta muvaffaqiyatsiz urinish. 12:58-12:59 da 4 ta, 13:01-13:02 da 4 ta urinish bo'ldi. Nima bo'ladi?"
     options:
-      - "Alert chiqadi, chunki 4 daqiqada 8 ta urinish bor"
-      - "Alert chiqmaydi: 13:00 chegarasi urinishlarni 4 + 4 ga bo'ladi"
-      - "Ikkita alert chiqadi"
-      - "Natija tasodifiy"
+      - "Alert chiqadi, chunki tumbling oyna birinchi urinishdan boshlab 5 daqiqa sanaydi"
+      - "Alert yo'q: 13:00 chegarasi urinishlarni 4 + 4 ga bo'ladi"
+      - "Ikkita alert chiqadi, chunki ikki katakning har birida urinishlar bor"
+      - "Alert chiqadi, chunki ikki qo'shni katakning sanoqlari qo'shib baholanadi"
     answer: 1
     explain: "Tumbling oynalar qat'iy chegaraga ega va har hodisa bittasiga tushadi. Ikkala oynada 4 tadan bor, chegara 8 ga yetmaydi. Sliding oyna 12:58-13:02 ni bitta oraliqda ko'radi."
   - q: "Session oynada `gap` 5 daqiqa. Hujumchi emas, sog'lom monitoring agenti har 4 daqiqada xato login qilyapti. Session oynasi qanday xulq qiladi?"
     options:
-      - "Har 5 daqiqada yangi sessiya boshlanadi"
-      - "Har hodisa alohida sessiya bo'ladi"
-      - "Sessiya hech qachon yopilmaydi va soni cheksiz o'sadi, shuning uchun maksimal uzunlik ham kerak"
-      - "Sessiya 4 daqiqada yopiladi"
+      - "Har 5 daqiqada yopilib, o'rniga yangi sessiya boshlanadi, chunki `gap` 5 daqiqa"
+      - "Har urinish alohida sessiya bo'ladi, chunki ular orasida 4 daqiqa pauza bor"
+      - "Sessiya yopilmaydi va cho'zilaveradi: maksimal uzunlik ham kerak"
+      - "Har 4 daqiqalik pauzada sessiya yopilib, keyingi urinishda qayta ochiladi"
     answer: 2
     explain: "Session oyna faqat jimlik bilan yopiladi. Oraliq `gap` dan kichik bo'lsa, sessiya davom etadi. Uzluksiz shovqin uchun maksimal davomiylik chegarasi kerak (KQL `row_window_session` da shunday ikkinchi parametr bor)."
   - q: "`idp` loglari 40 daqiqa kechikib keldi. Real vaqtdagi qoida hech narsa ko'rsatmadi, ertasi kuni esa o'sha so'rov 6 ta natija berdi. Eng to'g'ri tushuntirish qaysi?"
     options:
-      - "Qoida noto'g'ri yozilgan, sintaksis xatosi bor"
-      - "Hujumchi loglarni o'zgartirgan"
-      - "Ertasi kungi so'rov boshqa ma'lumotni o'qigan"
-      - "Hodisalar oyna yopilgandan keyin yetib kelgan va real vaqt hisobiga kirmagan; so'rov esa hammasini saqlangan holda ko'rdi"
+      - "Qoidada sintaksis xatosi bor, qo'lda yozilgan so'rov esa uni o'zi tuzatib o'qigan"
+      - "Kimdir loglarni kechasi o'zgartirib, urinishlarni keyin qo'shib qo'ygan"
+      - "Ertasi kungi so'rov boshqa kunning hodisalarini o'qib, tasodifan mos kelgan"
+      - "Hodisalar oyna yopilgach yetib kelgan, so'rov esa saqlanganini ko'rgan"
     answer: 3
     explain: "Oqimda oyna watermark o'tganda yopiladi, kech kelgan hodisa hisobga kirmaydi. Keyin qilingan qidiruv saqlangan hodisalarning hammasini o'qiydi. Farqning sababi kechikish, uni ingest lag bilan o'lchash kerak (30-dars)."
   - q: "Watermark kechikish zaxirasini 1 daqiqadan 1 soatga oshirsak, asosiy narx nima?"
     options:
-      - "Natija kechroq chiqadi va ochiq oynalar holati uzoqroq xotirada turadi"
-      - "Alertlar soni har doim kamayadi"
-      - "Hodisa vaqti o'zgaradi"
-      - "Narx yo'q, bu faqat foyda"
+      - "Natija kechroq chiqadi, ochiq oynalar esa uzoqroq saqlanib, ko'proq xotira band qiladi"
+      - "Alertlar soni kamayadi, chunki kechikkan hodisalar oynadagilarni siqib chiqaradi"
+      - "Hodisalarning event time qiymati bir soatgacha oldinga surilib qoladi"
+      - "Oynaning uzunligi bir soatga uzayadi va chegara ham shunga moslashtiriladi"
     answer: 0
     explain: "Kattaroq zaxira kechikkan hodisalarni ushlaydi, ammo oyna shuncha kech yopiladi: alert tahlilchiga kech yetadi va tizim ko'proq holat saqlaydi."
   - q: "Sigma correlation qoidasida `timespan: 10m` bor. Backend uni 10 daqiqalik qat'iy kataklarga aylantirdi. Nima deyish to'g'ri?"
     options:
-      - "Qoida aynan shunday ishlashi shart"
-      - "Katak chegarasida bo'lingan hodisalar o'tib ketishi mumkin: bu false negative manbai, konvertatsiya natijasini tekshirish kerak"
-      - "Bu faqat false positive beradi"
-      - "`timespan` ni 20m qilish muammoni to'liq yo'qotadi"
+      - "`timespan` qat'iy kataklarni bildiradi, shuning uchun qoida aynan shunday ishlashi shart"
+      - "Chegarada bo'lingan hodisalar o'tib ketishi mumkin: natijani tekshirish kerak"
+      - "Chegaradagi hodisalar ikki katakda ham sanaladi, shuning uchun faqat ortiqcha alert bo'ladi"
+      - "`timespan: 20m` qo'yilsa, katak chegarasiga bog'liq muammo butunlay yo'qoladi"
     answer: 1
     explain: "Spetsifikatsiya aynan shu holatni cheklov sifatida aytadi. Oynani kattalashtirish chegarani siljitadi, lekin yo'q qilmaydi: chegara baribir bor."
   - q: "Kunlik tumbling oyna Unix davriga tekislangan. Avtopark uchun (UTC+5) \"bir kun ichida\" degan qoida qaysi soatda yangi kun boshlaydi?"

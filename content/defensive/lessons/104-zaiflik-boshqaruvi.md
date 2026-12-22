@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Skaner ikki topilma beradi: A - CVSS 9.8, ichki sinov serverida, KEV'da yo'q; B - CVSS 7.2, internetga ochiq API'da, KEV'da. Qaysi birinchi?"
     options:
-      - "A, chunki CVSS balli yuqori"
-      - "B: faol ekspluatatsiya dalili va ekspozitsiya bor, CVSS esa bularni o'z ichiga olmaydi"
-      - "Ikkalasi bir kunda, chunki ikkalasi ham yuqori"
-      - "Hech biri, avval yillik reja tuziladi"
+      - "A: CVSS 9.8 eng og'ir ta'sirni va hujum ehtimolini ko'rsatadi"
+      - "B: faol ekspluatatsiya dalili (KEV) va internetdan ochiqligi bor"
+      - "Ikkalasi bir muddatda: 7.0 dan yuqori har bir ball shoshilinch"
+      - "A: ichki sinov serveri kam kuzatiladi, shuning uchun hujumchi avval unga boradi"
     answer: 1
     explain: "CVSS bazaviy balli zaiflikning xususiyatini tavsiflaydi, u hozir ekspluatatsiya qilinayotganini yoki sizda ochiq turganini bilmaydi. KEV va ekspozitsiya aynan shu ikki faktni qo'shadi."
   - q: "Zaiflik KEV katalogida yo'q. Bu nimani bildiradi?"
     options:
-      - "Zaiflik ekspluatatsiya qilinmaydi"
-      - "Patch kerak emas"
-      - "CISA mezonlari bo'yicha faol ekspluatatsiya dalili hozircha ro'yxatga kirmagan; yo'qligi xavfsizlik isboti emas"
-      - "CVE ID berilmagan"
+      - "Zaiflik hozircha ekspluatatsiya qilinmayapti, buni CISA tekshirib tasdiqlagan"
+      - "Ishlab chiqaruvchi yangilanish chiqarmagan, shuning uchun hozir chora yo'q"
+      - "Faol ekspluatatsiya dalili hali kiritilmagan; bu xavfsizlik isboti emas"
+      - "Zaiflikning EPSS bahosi past bo'lgani uchun katalog mezonidan o'tmagan"
     answer: 2
     explain: "Katalog dalil yetganda to'ldiriladi. Ro'yxatda yo'qligi hodisa bo'lmayotganini isbotlamaydi, o'z loglaringizni ham tekshirasiz."
   - q: "BOD 26-04 jadvalida ochiq, KEV'da, avtomatlashtiriladigan va to'liq nazorat beradigan zaiflik uchun nima talab qilinadi?"
     options:
-      - "3 kalendar kun ichida tuzatish va forensic triage: allaqachon buzilganmi tekshirish"
-      - "Faqat 3 kun ichida patch"
-      - "14 kun va haftalik hisobot"
-      - "Navbatdagi rejali yangilanish"
+      - "3 kalendar kun ichida tuzatish va buzilish izini forensic triage bilan tekshirish"
+      - "3 kun ichida patch qo'yish; buzilish izini faqat alert chiqsa tekshirish"
+      - "14 kun ichida patch qo'yish va shu davrda haftalik holat hisobotini yuborish"
+      - "Navbatdagi rejali yirik yangilanishda tuzatish va istisno yozuvini ochish"
     answer: 0
     explain: "Eng shoshilinch holatda patch yetmaydi: zaiflik ochiq turgan paytda tizim buzilgan bo'lishi mumkin, shuning uchun dalil tekshiruvi ham talab qilinadi."
   - q: "Patch ishlab chiqaruvchidan hali chiqmagan, zaif tizim ishlab turishi shart. SOC'ning eng foydali qadami qaysi?"
     options:
-      - "Kutish, chunki SOC patch qila olmaydi"
-      - "Alertlarni vaqtincha o'chirish"
-      - "Faqat hisobotga yozish"
-      - "Ekspozitsiyani kamaytirishni so'rash, shu tizim uchun izni ko'radigan qoida va log manbasini tekshirish, muddatli xavf qabulini yozdirish"
+      - "Patch chiqquncha kutish: SOC zaiflikni o'zi tuzata olmaydi, bu IT vazifasi"
+      - "Shu tizimning alertlarini o'chirish: zaiflik ma'lum, navbatda takrorlanmasin"
+      - "Skaner hisobotiga \"patch yo'q\" deb yozib, topilmani keyingi chorakka o'tkazish"
+      - "Ekspozitsiyani kamaytirish, aniqlashni tekshirish, muddatli xavf qabuli"
     answer: 3
     explain: "Kompensatsion nazorat (tarmoq cheklovi, funksiyani o'chirish) va aniqlash xavfni kamaytiradi; qabul qilingan qoldiq xavfning egasi va muddati bo'lishi kerak."
-  - q: "Laboratoriyada web server bolalik jarayoni qoidasi alert berdi. Jamoa \"demak patch shart emas\" deydi. Nima noto'g'ri?"
+  - q: "Laboratoriyada web server bola jarayoni qoidasi alert berdi. Jamoa \"demak patch shart emas\" deydi. Nima noto'g'ri?"
     options:
-      - "Qoida faqat Windows uchun"
-      - "Aniqlash hujumni to'xtatmaydi, va qoida faqat o'zi ko'radigan yo'lni ko'radi"
-      - "Alert har doim false positive bo'ladi"
-      - "Patch faqat KEV'dagi zaiflikka qo'yiladi"
+      - "Bunday qoida faqat Windows'da ishlaydi, Linux hostni ko'rmaydi"
+      - "Aniqlash hujumni to'xtatmaydi va faqat o'zi kutgan yo'lni ko'radi"
+      - "Laboratoriyada ishlagan qoida tizimda sinalguncha patch kechiktiriladi"
+      - "Patch faqat KEV uchun, qolganini qoida bilan kuzatish yetadi"
     answer: 1
     explain: "Aniqlash hodisadan keyin ishlaydi va bitta xulqni kutadi. Boshqa ta'sir yo'li jim o'tadi. Kompensatsion aniqlash vaqt yutadi, o'rin bosmaydi."
   - q: "SSVC natijasi Track* bo'ldi. Qanday o'qiladi?"
     options:
-      - "Darhol rahbariyatni uyg'otish"
-      - "Zaiflik yo'q"
-      - "Hozircha rejali muddatda tuzatiladi, lekin o'zgarishlarni diqqat bilan kuzatish kerak"
-      - "Faqat skanerni qayta ishga tushirish"
+      - "Darhol tuzatish: yulduzcha rahbariyatni shu kuni jalb qilish kerakligini bildiradi"
+      - "Harakat shart emas: yulduzcha topilma skanerning yolg'on xulosasi ekanini bildiradi"
+      - "Rejali muddatda tuzatiladi, lekin o'zgarishlar diqqat bilan kuzatiladi"
+      - "Rejadan oldin tuzatiladi va rahbar e'tibori talab qilinadi"
     answer: 2
     explain: "Track* rejali tuzatishda qoladi, ammo ekspluatatsiya holati o'zgarsa qaror qayta ko'riladi."
 task:

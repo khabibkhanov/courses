@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`files.log` da `seen_bytes` 3000, `total_bytes` 4000, `missing_bytes` 1000. SHA-256 bor. Nima qilasiz?"
     options:
-      - "Hash'ni reputatsiya bazasida qidiraman va natijani hukm deb yozaman"
-      - "Fayl to'liq emas deb yozaman; hash butun faylniki emas, to'liq nusxani boshqa manbadan qidiraman"
-      - "Faylni o'z kompyuterimda ochib ko'raman"
-      - "Yetishmagan baytlarni nol deb hisoblab, hash'ni haqiqiy deb qabul qilaman"
+      - "Hash'ni reputatsiya bazasida qidiraman va topilmasa faylni toza deb yozaman"
+      - "Fayl to'liq emas deb yozib, uning to'liq nusxasini izlayman"
+      - "Faylni ish kompyuterimda ochib, o'qilsa to'liq deb hisoblayman"
+      - "Yetishmagan baytlarni nol bilan to'ldirib, hash'ni qayta olaman"
     answer: 1
     explain: "Yetishmagan baytlar bor faylning hash'i asl faylnikiga teng bo'lmaydi. To'liq nusxa diskdan, proxy keshidan yoki boshqa sensordan olinishi mumkin."
   - q: "Ajratilgan faylning SHA-256 i `ws-117` diskidagi fayl hash'iga teng, lekin diskdagi fayl yuklashdan ikki kun oldin yaratilgan. Qaysi xulosa to'g'ri?"
     options:
-      - "Fayl shu yuklash orqali keldi"
-      - "Hash'lar tasodifan teng bo'lgan"
-      - "Bir xil tarkib ikki joyda bor, lekin shu yuklash uni keltirgani isbotlanmadi"
-      - "Disk dalili soxtalashtirilgan"
+      - "Fayl aynan shu yuklash orqali keldi: hash'larning tengligi yo'lni ham isbotlaydi"
+      - "Hash'lar tasodifan teng chiqqan"
+      - "Tarkib bir xil, lekin shu yuklash keltirgani isbotlanmadi"
+      - "Disk dalili soxtalashtirilgan: yuklashdan oldin bunday fayl bo'lishi mumkin emas"
     answer: 2
     explain: "Hash tarkib tengligini isbotlaydi, yo'lni emas. Sabab-oqibat uchun vaqt tartibi ham kerak."
   - q: "Capture ulanish o'rtasidan boshlangan: `SYN` yo'q. Nimaga ehtiyot bo'lasiz?"
     options:
-      - "Hech narsaga: oqim to'liq"
-      - "Faqat checksum'ga"
-      - "Ulanish soxta ekaniga"
-      - "Oqim boshi va sarlavhalar yo'qolgan bo'lishi, boshlovchi tomon esa taxmin ekaniga"
+      - "Hech narsaga: oqim baribir to'liq tiklanadi"
+      - "Faqat checksum'ga: `SYN` paketi oqim yig'ishda boshqa ahamiyatga ega emas"
+      - "Ulanish soxta: haqiqiy TCP suhbati yozuvda har doim `SYN` bilan ko'rinadi"
+      - "Oqim boshi yo'q, boshlovchi tomon esa taxmin ekaniga"
     answer: 3
     explain: "SYN'siz boshlanish va yo'nalishni aniqlash mumkin emas, birinchi bayt raqami ma'lum emas. Hisobotda cheklov sifatida yoziladi."
   - q: "Ikki segment bir xil sequence oralig'ini turli baytlar bilan egalladi. To'g'ri yondashuv?"
     options:
-      - "Ziddiyatni qayd etib, qaysi nusxa qabul qilinganini vosita va qabul qiluvchi bo'yicha tekshirish"
-      - "Keyingi kelganini doim to'g'ri deb olish"
-      - "Bu oddiy retransmit, e'tiborsiz qoldirish"
-      - "Capture'ni o'chirib yuborish"
+      - "Ziddiyatni yozib, qaysi nusxa olinganini tekshirish"
+      - "Keyin kelgan nusxani doim to'g'ri deb olish, chunki u oldingisini almashtirish uchun yuborilgan"
+      - "Bu oddiy retransmit: raqamlar bir xil, demak farqli baytlarni e'tiborsiz qoldirsa bo'ladi"
+      - "Capture'ni yaroqsiz deb o'chirish"
     answer: 0
     explain: "Qabul qiluvchi steklar va vositalar ziddiyatni turlicha hal qilishi mumkin. Jim tanlash xulosani vositaga bog'lab qo'yadi."
   - q: "Shifrlangan HTTPS ulanishidan fayl ajratishga harakat qilmoqdasiz. Nima kutasiz?"
     options:
-      - "Wireshark fayllarni avtomatik ko'rsatadi"
-      - "Tarkib ko'rinmaydi; hajm, vaqt, server nomi va boshqa manba (proxy, host) qoladi"
-      - "Zeek hash'ni baribir hisoblaydi"
+      - "Wireshark TLS oqimidan ham fayllarni avtomatik yig'ib, eksport ro'yxatida ko'rsatadi"
+      - "Tarkib ko'rinmaydi: hajm, vaqt, server nomi va host dalili qoladi"
+      - "Zeek faylni ochmasdan ham uning SHA-256 ini hisoblab, `files.log` ga yozadi"
       - "Faqat fayl nomi ko'rinadi"
     answer: 1
     explain: "Kalitsiz tarkib o'qilmaydi. Fayl ajratish shifrlanmagan yoki tizim egasi qonuniy tarzda ochib beradigan trafikda ishlaydi."
   - q: "Ajratilgan `.docm` fayl bilan birinchi qadam?"
     options:
-      - "Uni ochib ko'rish"
-      - "Xat bilan hamkasbga yuborish"
-      - "Hash hisoblab, custody yozib, ijro etilmaydigan muhitda triage'ga berish"
-      - "Nomiga qarab zararli deb e'lon qilish"
+      - "Izolyatsiyasiz stansiyada ochib, makro ishini ko'zdan kechirish"
+      - "Xatga biriktirib, tajribaliroq hamkasbga baholash uchun yuborish"
+      - "Hash olib custody yozish, keyin ochmasdan triage qilish"
+      - "Kengaytmasi `.docm` bo'lgani uchun zararli deb e'lon qilib, faylni o'chirish"
     answer: 2
     explain: "Ajratilgan baytlar ishonchsiz ma'lumot. Statik tekshiruv va izolyatsiya (60-dars), ochish esa yo'q."
 task:
@@ -212,7 +212,7 @@ flowchart LR
 
 ## Misol: yuklangan narsani tiklash
 
-> **Ta'lim maqsadida.** Phishing yuklab olish izi bu yerda sintetik paketlar sifatida berilgan; trafikni faqat vakolat doirasida yozing (O'RQ-547, 10 va 19-moddalar). Uni ruxsatsiz o'qish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Phishing yuklab olish izi bu yerda sintetik paketlar sifatida berilgan; trafikni faqat vakolat doirasida yozing (O'RQ-547, 10 va 19-moddalar, kurs talqini). Uni ruxsatsiz o'qish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 ### Ikki obyekt bitta ulanishda
 

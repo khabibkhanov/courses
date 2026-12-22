@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "`Received` sarlavhalarini qaysi tartibda o'qiysiz va qaysilariga ishonasiz?"
     options:
-      - "Yuqoridan pastga, hammasiga teng ishonamiz"
-      - "Har server o'z satrini tepaga qo'shadi: pastdan yuqoriga vaqt tartibi, ishonch faqat o'z serverlarimiz qo'shgan satrlarga"
-      - "Faqat eng pastdagisiga, chunki u asl manba"
-      - "Tartib ahamiyatsiz"
+      - "Yuqoridan pastga vaqt tartibida o'qiladi, SPF o'tgan xatda hamma satrga teng ishoniladi"
+      - "Pastdan yuqoriga o'qiladi, lekin faqat o'z serverlarimiz qo'shgan satrlarga ishoniladi"
+      - "Faqat eng pastki satrga ishoniladi, chunki asl manbani birinchi server yozib qo'ygan bo'ladi"
+      - "Vaqt tamg'asi bo'yicha saralanadi, keyin eng erta vaqtli satr haqiqiy manba deb olinadi"
     answer: 1
     explain: "Chegaradan pastdagi satrlarni yuboruvchi o'zi yozishi mumkin, shuning uchun o'z shlyuzingiz qo'shgan satr ishonchli boshlang'ich nuqta."
   - q: "Xatda ikkita `Authentication-Results` bor: biri `mail.avtopark.test`, ikkinchisi `mx.begona.test` nomidan `dmarc=pass`. Nima qilinadi?"
     options:
-      - "Ikkinchisi ham hisobga olinadi"
-      - "Xat darhol ishonchli deb belgilanadi"
-      - "Faqat o'z shlyuzimiz (`mail.avtopark.test`) qo'shganiga qaraladi, begonasi ishonchsiz"
-      - "Ikkalasi ham o'chiriladi va natija hisoblanmaydi"
+      - "`mx.begona.test` natijasi ham qabul qilinadi, chunki u xat yo'lidagi avvalgi server"
+      - "Ikkita natijadan yaxshirog'i olinadi: bitta `dmarc=pass` bo'lsa, xat o'tgan hisoblanadi"
+      - "Faqat o'z shlyuzimiz `mail.avtopark.test` qo'shgani o'qiladi, begonasi hisobga olinmaydi"
+      - "Ikki natija ziddiyatli bo'lsa, ikkalasi ham bekor qilinib, DMARC `none` deb yoziladi"
     answer: 2
     explain: "RFC 8601 bo'yicha qabul qiluvchi o'z identifikatorini da'vo qiladigan begona sarlavhalarni o'chiradi; boshqa nomlardagisiga ishonish asos talab qiladi."
   - q: "`https://avtopark.test@203.0.113.41/x` havolasining haqiqiy hosti qaysi?"
@@ -40,26 +40,26 @@ quiz:
     explain: "`@` dan oldingi qism URL'da foydalanuvchi ma'lumoti, host `@` dan keyin."
   - q: "Xat 40 kishiga yetkazilgan, 3 kishi havolani bosgan. Qidiruv va tozalash kimlarga qaratiladi?"
     options:
-      - "Xat barcha 40 qutidan olib tashlanadi, 3 kishining qurilma va akkauntlari chuqur tekshiriladi"
-      - "Faqat 3 kishining qutisidan o'chiriladi"
-      - "Hech kimdan o'chirilmaydi, foydalanuvchilar ogohlantiriladi"
-      - "Butun pochta serveri o'chiriladi"
+      - "Xat 40 qutidan olinadi, 3 kishining qurilma va akkaunti chuqur tekshiriladi"
+      - "Xat faqat 3 kishining qutisidan olinadi, chunki qolgan 37 kishi havolaga qiziqmagan"
+      - "Xat qutilarda qoldirilib, domen bloklanadi va 40 kishiga ogohlantirish yuboriladi"
+      - "40 kishining hammasi qurilmasi ajratiladi va paroli almashtiriladi, xat esa dalil uchun qoladi"
     answer: 0
     explain: "Bosmaganlar keyin bosishi mumkin, shuning uchun xat hammadan olib tashlanadi. Bosganlarda esa parol kiritish va fayl ishga tushishi alohida tekshiriladi."
   - q: "Foydalanuvchi soxta sahifaga parol kiritganini aytdi. Birinchi navbatda?"
     options:
-      - "Faqat domenni bloklash yetarli"
-      - "Parolni almashtirish, sessiya va tokenlarni bekor qilish, MFA qurilmalari va pochta qoidalarini tekshirish"
-      - "Kompyuterni darhol formatlash"
-      - "Hech narsa, xat o'chirilgan"
+      - "Soxta domenni shlyuz va proxy'da bloklab, boshqa oluvchilar kirmasligini ta'minlash"
+      - "Parolni almashtirish, sessiyalarni bekor qilish, MFA va pochta qoidalarini tekshirish"
+      - "Kompyuterni darhol formatlab, operatsion tizimni qayta o'rnatish va parolni keyinroq o'zgartirish"
+      - "MFA yoqilganini tekshirish: yoqilgan bo'lsa, parol o'zi yetarli emas va hodisa yopiladi"
     answer: 1
     explain: "Akkaunt buzilgan bo'lishi mumkin: faqat xatni o'chirish berilgan sessiyani va o'rnatilgan qoidalarni yo'qotmaydi."
   - q: "Shubhali biriktirmani tekshirishda qaysi ish to'g'ri?"
     options:
-      - "Ish kompyuterida ochib ko'rish"
-      - "Faylni hammaga yuborib ogohlantirish"
-      - "Hash va meta ma'lumotni olish, ochmasdan, kerak bo'lsa ajratilgan sandbox va tashkilot qoidasi bilan tekshirish"
-      - "Kengaytmani o'zgartirib ochish"
+      - "Ish kompyuterida internetni uzib ochish: antivirus zararli kontentni to'xtatib qoladi"
+      - "Faylni IT jamoasiga oddiy biriktirma sifatida yuborib, bir necha kishiga ochib ko'rishni so'rash"
+      - "Ochmasdan hash va metama'lumotini olish, kerak bo'lsa faqat ajratilgan sandboxda tekshirish"
+      - "Kengaytmani `.txt` ga o'zgartirib matn muharririda ochish, shunda fayl ishga tushmaydi"
     answer: 2
     explain: "Fayl ochilmaydi. Hash bo'yicha qidiruv va ajratilgan muhit xavfni kamaytiradi; tashqi xizmatga fayl yuklashda maxfiylik qoidasi hisobga olinadi."
 task:

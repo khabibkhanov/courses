@@ -22,50 +22,50 @@ sources:
 quiz:
   - q: "Bitta oddiy foydalanuvchi akkauntidan bir daqiqada oltita turli servis akkaunt uchun 4769, hammasida `TicketEncryptionType` = `0x17`. Bu nimani isbotlaydi?"
     options:
-      - "Oltita servis akkauntning paroli o'g'irlangan"
-      - "Domen kontrolleri buzilgan"
-      - "Shubhali naqsh: ko'p servis ticket'i RC4 bilan so'ralgan. Parol buzilganini isbotlamaydi, lekin darhol tekshirish va servis parollari holatini ko'rish kerak"
-      - "Hech narsa: servis ticket so'rash Kerberos'ning oddiy ishi"
+      - "Oltita servis akkauntning paroli allaqachon o'g'irlangan va hujumchi qo'lida turibdi"
+      - "Domen kontrolleri buzilgan, chunki u RC4 bilan ticket berishga o'zi rozi bo'lgan"
+      - "Shubhali so'rov naqshi: parol buzilganini isbotlamaydi, lekin tekshirish shart"
+      - "Hech narsani: servis ticket so'rash Kerberos'ning oddiy ishi va `Status` `0x0` qaytgan"
     answer: 2
     explain: "Ticket so'rashning o'zi oddiy, lekin qisqa vaqtda ko'p akkaunt uchun va RC4 bilan so'rash Kerberoasting belgisi. Parol buzilgan yoki yo'qligi logdan ko'rinmaydi: u domen kontrolleridan tashqarida sodir bo'ladi."
   - q: "Qoida faqat `0x17` bo'yicha filtrlaydi. Xuddi shu naqsh AES (`0x12`) bilan kelsa nima bo'ladi va nima qilish kerak?"
     options:
-      - "Qoida baribir ishlaydi"
-      - "Qoida ko'rmaydi: shifrlash turidan qat'i nazar, bitta akkaunt qisqa vaqtda nechta turli SPN so'raganini sanaydigan ikkinchi qoida qo'shiladi"
-      - "AES so'rovlari xavfsiz, hech narsa qilinmaydi"
-      - "AES'ni domenda o'chirish kerak"
+      - "Qoida ishlayveradi: KDC AES so'rovini ham jurnalga `0x17` qiymati bilan yozadi"
+      - "Qoida ko'rmaydi: etype'dan qat'i nazar turli SPN sanaydigan ikkinchi qoida qo'shiladi"
+      - "Qoida jim qoladi va bu to'g'ri: AES bilan olingan ticket'dan parolni taxmin qilib bo'lmaydi"
+      - "AES domenda o'chiriladi, shunda bu naqsh doim RC4 bilan kelib, mavjud qoidaga tushadi"
     answer: 1
     explain: "AES parol taxminini ancha qimmatlashtiradi, lekin zaif parolni himoya qilmaydi va so'rov naqshi o'zgarmaydi. Shuning uchun naqshni shifrlash turidan mustaqil sanash kerak; AES'ni o'chirish esa aksincha zarar."
   - q: "4662 da replikatsiya huquqlari GUID'i ko'rindi, `SubjectUserName` = `DC02$` (ikkinchi domen kontrolleri). To'g'ri qaror?"
     options:
-      - "Darhol DC02'ni o'chirish"
-      - "Hamma 4662 hodisalarini e'tiborsiz qoldirish"
-      - "Barcha kompyuter akkauntlarini istisno qilish"
-      - "Domen kontrollerlari ro'yxatini tekshirish: DC02 haqiqiy DC bo'lsa bu normal replikatsiya, ro'yxatda yo'q bo'lsa jiddiy signal"
+      - "DC02'ni darhol o'chirish: replikatsiya huquqi DCSync dalili"
+      - "Hodisani yopish: `$` bilan tugagan akkaunt kompyuter, demak replikatsiyasi doim qonuniy"
+      - "Qoidadan barcha kompyuter akkauntlarini chiqarish, chunki ular odatda shovqin beradi"
+      - "DC ro'yxatidan tekshirish: DC02 unda bo'lsa odatiy, bo'lmasa jiddiy signal"
     answer: 3
     explain: "Domen kontrollerlari bir-biri bilan replikatsiya qiladi. Istisno aniq ro'yxat bo'yicha beriladi, `$` belgisi bilan tugagan har qanday akkaunt bo'yicha emas, chunki boshqa kompyuter akkaunti ham buzilgan bo'lishi mumkin."
   - q: "Domain Admins guruhiga a'zo qo'shildi (4728). Qaysi birinchi qadam to'g'ri?"
     options:
-      - "O'zgarish tasdiqlangan so'rovga (change ticket) mos keladimi, kim qilgan va o'sha akkaunt o'sha paytda qayerdan kirganini tekshirish"
-      - "Alertni yopish, chunki qo'shgan odam IT xodimi"
-      - "Butun domenni o'chirish"
-      - "Faqat qo'shilgan a'zoga xat yozish"
+      - "Tasdiqlangan so'rovga mosligi, ijrochi va uning sessiya kontekstini tekshirish"
+      - "Alertni yopish: a'zoni IT xodimining akkaunti qo'shgan bo'lsa, bu vakolatli o'zgarish"
+      - "Domen kontrollerlarini o'chirib, guruhni zaxira nusxadan qayta tiklash"
+      - "Qo'shilgan a'zodan xat orqali so'rab, javobiga qarab alertni yopish"
     answer: 0
     explain: "IT xodimining akkaunti ham buzilgan bo'lishi mumkin. Tasdiq, ijrochi va sessiya konteksti birga tekshiriladi; tasdiqlanmasa a'zolik olib tashlanadi va incident ko'tariladi."
   - q: "Domen kontrollerida 4662 va 5136 hodisalari umuman yo'q. Eng ehtimoliy sabab?"
     options:
-      - "Domenda hech kim hech narsa o'zgartirmayapti"
-      - "Bu hodisalar faqat Linux'da yoziladi"
-      - "Tegishli audit siyosati yoki obyektdagi SACL sozlanmagan, shuning uchun yozilmayapti"
-      - "Event ID'lar eskirgan"
+      - "Kuzatuv davrida domenda birorta obyekt yoki huquq o'zgartirilmagan"
+      - "Bu ikki hodisani DC emas, o'zgarishni boshlagan ish stansiyasi yozadi"
+      - "Audit subkategoriyasi yoki obyektdagi SACL sozlanmagan, shuning uchun yozilmaydi"
+      - "Bu Event ID'lar eskirgan va o'rnini 4768 hamda 4769 egallagan"
     answer: 2
     explain: "Bu ikki hodisa faqat obyektda mos SACL (va audit subkategoriyasi) bo'lsa yoziladi. Yozuv yo'qligi harakat yo'qligini bildirmaydi: avval manba borligini tekshiring."
   - q: "`PreAuthType` = `0` bo'lgan muvaffaqiyatli 4768 nimani ko'rsatadi?"
     options:
-      - "Parol noto'g'ri kiritilgan"
-      - "Shu akkaunt uchun pre-authentication o'chirilgan; akkaunt sozlamasini tekshirib tuzatish kerak"
-      - "Akkaunt bloklangan"
-      - "Ticket AES bilan shifrlangan"
+      - "Parol noto'g'ri kiritilgan, lekin KDC baribir TGT berib, xatoni shu qiymat bilan belgilagan"
+      - "Akkauntda pre-authentication o'chirilgan: akkaunt sozlamasini tekshirib tuzatish kerak"
+      - "Akkaunt bloklangan, shuning uchun KDC pre-authentication'ni o'tkazib yuborgan"
+      - "Ticket shifrlanmagan holda berilgan, domenda AES majburiy qilinishi kerak"
     answer: 1
     explain: "Microsoft jadvalida `0` pre-authentication'siz logon. Noto'g'ri parol esa 4771 va `0x18` bilan ko'rinadi. Pre-authentication o'chirilgan akkaunt oflayn parol taxminiga ochiq, shuning uchun sozlama tuzatiladi."
 task:
@@ -255,7 +255,7 @@ guruh: fs01-adminlar added, kim: a.karimov, imtiyozli: false
 pre-auth'siz TGT: svc_scan RC4-HMAC
 ```
 
-`DC01$` ning replikatsiyasi qoidaga tushmadi (u ruxsat etilgan ro'yxatda), `s.toirova` esa tushdi: oddiy foydalanuvchi replikatsiya huquqini ishlatishi mumkin emas. Uch hodisa (replikatsiya, o'zini Domain Admins'ga qo'shish, tungi vaqt: 21:14 UTC, ya'ni Toshkentda 02:14) birga incidentni ko'rsatadi.
+`DC01$` ning replikatsiyasi qoidaga tushmadi (u ruxsat etilgan ro'yxatda), `s.toirova` esa tushdi: oddiy foydalanuvchi replikatsiya huquqini ishlatishi mumkin emas. Uch belgi (replikatsiya, o'zini Domain Admins'ga qo'shish, tungi vaqt: 21:14 UTC, ya'ni Toshkentda 02:14) birga incidentni ko'rsatadi.
 
 `fs01-adminlar` satriga e'tibor bering: model uni imtiyozli demadi, chunki modelning ro'yxatida faqat standart guruhlar bor. Aslida fayl serverining administratorlari ham imtiyozli. Guruhlar ro'yxati sizning muhitingizdan olinadi.
 

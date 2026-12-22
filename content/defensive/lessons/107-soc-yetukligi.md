@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Rahbar \"bitta tungi post uchun bitta odam yollaymiz\" deydi. Nima noto'g'ri?"
     options:
-      - "Uzluksiz bitta post haftada 168 soat; 40 soatlik ish, ta'til va kasallik bilan buning uchun 5 kishidan ko'p kerak"
-      - "Tungi postga ikki kishi qonunan shart"
-      - "Tungi postga faqat L3 qo'yiladi"
-      - "Alert tunda kelmaydi"
+      - "Haftada 168 soatlik bitta postni yopishga 5 kishidan ko'p kerak"
+      - "Tungi postda qonunan ikki kishi kerak, bitta birlik ochib bo'lmaydi"
+      - "Post haftada 40 soat, shuning uchun 2 kishi ta'til bilan ham yetadi"
+      - "Tunda alert kam, telefondagi navbatchi yetarli, post shart emas"
     answer: 0
     explain: "168 / 40 = 4.2 faqat ta'tilsiz hisob. Mavjudlik 0.8 bo'lsa 5.25, yuqoriga yaxlitlansa 6 kishi."
   - q: "Bandlik 1.19 chiqdi. Bu nimani bildiradi?"
     options:
-      - "Tahlilchilar 19 foiz tezroq ishlaydi"
-      - "Kuniga 19 ta false positive bor"
-      - "Kelayotgan ish mavjud vaqtdan ko'p: navbat to'xtovsiz o'sadi"
-      - "Hamma alert vaqtida yopiladi"
+      - "Tahlilchilar alertni rejadagidan 19 foiz tezroq yopmoqda"
+      - "Navbatdagi alertlarning 19 foizi false positive bo'lib, qayta ochilmoqda"
+      - "Kelayotgan ish mavjud vaqtdan ko'p, shuning uchun navbat o'sadi"
+      - "Jamoada 19 foiz zaxira bor, kutilmagan to'lqin shunga sig'adi"
     answer: 2
     explain: "1 dan katta bandlikda barqaror holat yo'q. Yo alert kamaytiriladi, yo vaqt qisqartiriladi, yo odam qo'shiladi."
   - q: "Bandlik yuqori. Eng avval nima qilinadi?"
     options:
-      - "Darhol ikki kishi yollanadi"
-      - "Eng ko'p shovqin beradigan qoidalar va takroriy qo'l ishi tahlil qilinadi, keyin shtat qayta hisoblanadi"
-      - "Past darajali alertlar o'chiriladi"
-      - "Har alertga 2 daqiqa chegara qo'yiladi"
+      - "Darhol ikki kishi yollanadi, chunki bandlik faqat shtat soniga bog'liq"
+      - "Shovqinli qoida va qo'l ishi tahlil qilinib, shtat qayta hisoblanadi"
+      - "Past darajali alertlar o'chiriladi, chunki ular hodisaga aylanmaydi"
+      - "Har alertga 2 daqiqalik chegara qo'yilib, undan oshgani avtomatik yopiladi"
     answer: 1
     explain: "Yuklama sifatini tuzatish arzon va tez. Ko'r-ko'rona o'chirish ko'r nuqta ochadi, vaqt chegarasi esa yuzaki yopishga olib keladi."
   - q: "Tashqi SOC (MSSP) bilan shartnomada eng muhim band qaysi?"
     options:
-      - "Dashboard ranglari"
-      - "Provayderning mijozlar soni"
-      - "Qaysi SIEM brendi ishlatilishi"
-      - "Kim qaysi qarorni qabul qiladi, containment huquqi, javob vaqti, loglarga egalik va chiqish tartibi"
+      - "Provayder dashboard'i va oylik hisobot shablonining tafsiloti"
+      - "Hodisa oqibatigacha barcha mas'uliyat provayderga o'tishi"
+      - "Provayder ishlatadigan SIEM brendi va uning litsenziya qilingan hajmi"
+      - "Qaror va containment huquqi, javob vaqti, loglar egaligi va chiqish tartibi"
     answer: 3
     explain: "Monitoringni topshirish mas'uliyatni topshirmaydi. Aktiv egasi, ajratish ruxsati va dalil kimda qolishi yozilmasa hodisada vaqt yo'qoladi."
   - q: "SOC-CMM o'z-o'zini baholashda o'rtacha ball o'sdi, lekin tungi alertlar 6 soat kutmoqda. Qaysi xulosa to'g'ri?"
     options:
-      - "Yetuklik o'sgan, muammo yo'q"
-      - "O'rtacha ball zaif joyni yashiradi; domen kesimida va operatsion ko'rsatkich bilan birga o'qiladi"
-      - "SOC-CMM noto'g'ri"
-      - "Metrikani o'chirish kerak"
+      - "Yetuklik o'sgan, demak tungi kutish ham o'zi kamayib boradi"
+      - "O'rtacha zaif joyni yashiradi; domen va navbat vaqti bilan o'qiladi"
+      - "SOC-CMM operatsion natijani o'lchamaydi, shuning uchun undan voz kechish kerak"
+      - "Kutishni kamaytirish uchun eng yuqori ball olgan domenga yana sarmoya kiritiladi"
     answer: 1
     explain: "Yetuklik bahosi jarayon va imkoniyatni tasvirlaydi, natijani emas. Eng past domen va navbat vaqti qarorni belgilaydi."
   - q: "Yangi vosita uchun budjet so'raysiz. Eng kuchli asos qaysi?"
     options:
-      - "Vosita bozorda mashhur"
-      - "Qo'shni tashkilot sotib olgan"
-      - "Aniq bo'shliq, unga tegadigan aktiv, hozirgi o'lchov va xariddan keyin qanday o'zgarishi"
-      - "Yetuklik balli kam ekani"
+      - "Vosita bozorda eng ko'p tanilgan va yirik tashkilotlar tomonidan ishlatilishi"
+      - "Qo'shni tashkilot shu vositani sotib olgani va undan mamnun ekani"
+      - "Aniq bo'shliq, tegishli aktiv, hozirgi o'lchov va kutilayotgan o'zgarish"
+      - "Yetuklik balli pastligi va vositaning uni ko'tarishi"
     answer: 2
     explain: "Rahbar xavf va natijani baholaydi. O'lchanadigan oldin va keyin bo'lmasa, xarid foydasi keyin ham isbotlanmaydi."
 task:
@@ -135,7 +135,7 @@ Unumli ulush 1 emas: yig'ilish, hujjat, qoida ishi va tanaffus bor. Bandlik 1 da
 
 Alert charchog'i irodaning emas, tizimning belgisi: bir xil shovqinli alert yuzinchi marta kelsa, odam uni o'qimasdan yopadi. Kamaytirish yo'llari tartib bilan:
 
-1. eng ko'p alert beradigan qoidalarni tuzatish yoki birlashtirish (35-dars);
+1. eng ko'p alert beradigan qoidalarni tuzatish yoki birlashtirish (36 va 37-darslar);
 2. enrichment va takroriy qadamlarni avtomatlashtirish (93-dars);
 3. smena jadvalini ketma-ket tunlarsiz tuzish, hodisadan keyin dam;
 4. tahlilchiga faqat navbat emas, qoida, hunting va mashq vaqti;

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`psscan` da bor, `pslist` da yo'q process topildi va tugash vaqti yo'q. Bu nimani isbotlaydi?"
     options:
-      - "Process yashirilgan, demak rootkit bor"
-      - "Faqat ikki usul natijasi farq qilishini: yashirish, smear yoki qoldiq tuzilma bo'lishi mumkin, boshqa dalil kerak"
-      - "Dump buzilgan, tahlilni boshidan qilish kerak"
-      - "Process zararsiz, chunki ro'yxatda yo'q process ishlamaydi"
+      - "Process ataylab yashirilgan, demak yadroda rootkit ishlayapti"
+      - "Faqat ikki usul natijasi farq qilishini, sababini esa boshqa dalil ko'rsatadi"
+      - "Dump yaroqsiz: ikkala ro'yxat bir xil bo'lishi shart"
+      - "Process zararsiz: OS ro'yxatida yo'q narsa protsessorda ishlamaydi"
     answer: 1
     explain: "pslist operatsion tizim yuritadigan ro'yxatni o'qiydi, psscan xotirani tuzilmalar uchun skanerlaydi. Farq sabablari bir nechta. Ulanish, xotira sohasi va disk yoki EDR dalili bilan tekshiriladi."
   - q: "Ishlayotgan Windows serverda shubhali ulanish ko'rindi. Xotirani olishdan oldin server o'chirildi. Nima yo'qoldi?"
     options:
-      - "Hech narsa: diskda hammasi bor"
+      - "Hech narsa: hammasi diskda ham bor"
       - "Faqat brauzer keshi"
-      - "Process ro'yxati, ochiq ulanishlar va faqat xotirada turgan kod: qayta yoqilganda ular tiklanmaydi"
-      - "Faqat event log'lar"
+      - "Process ro'yxati, ochiq ulanishlar va RAM'dagi kod"
+      - "Faqat event log'lar: ular xotirada turadi va o'chirishda tozalanib ketadi"
     answer: 2
     explain: "NIST SP 800-86 ta'kidlaydi: volatile ma'lumot faqat o'chirilmagan va qayta yuklanmagan tizimdan yig'iladi."
   - q: "`malfind` `chrome.exe` ichida bajarish va yozish ruxsati bo'lgan, faylsiz xotira sohasini ko'rsatdi. To'g'ri qaror qaysi?"
     options:
-      - "Belgini nomzod deb yozib, JIT ehtimolini, sohaning tarkibi va boshqa dalillarni tekshirish"
-      - "Darhol incident ochib, hamma stansiyalarni uzish"
-      - "Natijani o'chirish: brauzer doim toza"
-      - "Faqat fayl nomiga qarab hukm chiqarish"
+      - "Nomzod deb yozib, JIT ehtimoli va boshqa dalillarni tekshirish"
+      - "Darhol incident ochib, brauzer ishlayotgan barcha stansiyalarni tarmoqdan uzish"
+      - "Natijani o'chirish: brauzerda bu doim JIT"
+      - "Sohani zararli deb yozish: faylsiz bajariladigan xotirani qonuniy dastur yaratmaydi"
     answer: 0
     explain: "JIT kompilyatorlar ham bajariladigan xotira yaratadi. Plagin ta'rifi \"potentsial inject qilingan kod\" deydi: bu hukm emas, saralash."
   - q: "Xotira nusxasi 8 daqiqada olindi va tizim shu paytda ishlab turdi. Qaysi xulosa to'g'ri?"
     options:
-      - "Nusxa bitta aniq lahzaning surati"
-      - "Uzoq nusxalash dalilni ishonchliroq qiladi"
+      - "Nusxa boshlanish lahzasining aniq surati: vosita avval tizimni muzlatib qo'yadi"
+      - "Uzoqroq nusxalash ishonchliroq: har sahifa bir necha marta qayta tekshirib olinadi"
       - "Smear faqat disk image'da bo'ladi"
-      - "Nusxa turli paytdagi sahifalardan yig'ilgan, shuning uchun ro'yxat va ko'rsatkichlar bir-biriga zid bo'lishi mumkin (smear)"
+      - "Nusxada turli lahzalar aralashib, ziddiyat bo'lishi mumkin"
     answer: 3
     explain: "Jonli tizimda sahifalar o'zgarib turadi. Smear'ni hisobga olib, bitta zid natijadan xulosa chiqarilmaydi."
   - q: "Xotira nusxasini tahlilga berishdan oldin nima qilinadi?"
     options:
-      - "Uni zip qilib pochtaga yuborish"
-      - "Ichidagi matnni ochiq umumiy papkaga qo'yish"
-      - "SHA-256 hisoblash, custody yozuvi ochish, nusxa bilan ishlash va kirishni cheklash"
-      - "Original faylda to'g'ridan-to'g'ri tahlil qilish"
+      - "Uni arxivlab, parolsiz holda tahlilchiga pochta orqali yuborish"
+      - "Ichidagi matnlarni umumiy papkaga chiqarib, jamoada ko'rish"
+      - "Hash olib, custody yozuvini ochib, kirishni cheklash"
+      - "Vaqtni tejab, asl faylda tahlil boshlab, hash'ni keyin olish"
     answer: 2
     explain: "Xotirada parol, token va shaxsiy xabarlar bo'ladi. Hash yaxlitlikni, custody kim tegganini ko'rsatadi (95-dars)."
   - q: "`ldrmodules` da bitta modul uch ro'yxatning hech birida yo'q, lekin xotirada fayl sifatida ko'rinadi. Nima qilasiz?"
     options:
-      - "Modulni zararli deb e'lon qilaman"
-      - "Belgini yozaman, faylning yo'li, hash'i va imzosini, shuningdek process'ning boshqa belgilarini tekshiraman"
-      - "Hech narsa: ro'yxatlar ahamiyatsiz"
-      - "Kompyuterni formatlayman"
+      - "Zararli deb e'lon qilaman: qonuniy modul doim uch ro'yxatda"
+      - "Belgini yozib qo'yib, faylni va process'ni tekshiraman"
+      - "Hech narsa qilmayman: ro'yxatlarning dalil qiymati yo'q"
+      - "Kompyuterni darhol formatlab, modul qayta paydo bo'lishini kuzataman"
     answer: 1
     explain: "Ro'yxatdan yo'qolish yashirishga urinish bo'lishi mumkin, lekin yuklash usuli yoki smear ham sabab bo'ladi. Dalil yig'ib tekshiriladi."
 task:
@@ -223,7 +223,7 @@ Volatility 3 Linux uchun ham `linux.pslist`, `linux.pstree`, `linux.bash` va `li
 
 ## Misol: kichik xotira modeli
 
-> **Ta'lim maqsadida.** Process injection izi bu yerda sintetik model sifatida berilgan; xotira parol va xatni saqlaydi, uni faqat vakolat doirasida oling (O'RQ-547, 10 va 19-moddalar). Zararli dastur ishlatish Jinoyat kodeksining 278-6-moddasi (Zarar keltiruvchi dasturlar) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Process injection izi bu yerda sintetik model sifatida berilgan; xotira parol va xatni saqlaydi, uni faqat vakolat doirasida oling (O'RQ-547, 10 va 19-moddalar, kurs talqini). Zararli dastur ishlatish Jinoyat kodeksining 278-6-moddasi (Zarar keltiruvchi dasturlar) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 `soc.forensics.memory()` real dump emas: to'rtta ro'yxatdan iborat o'quv modeli (`pslist`, `psscan`, `connections`, `regions`), stansiya `ws-122` (10.20.10.122). Real vosita natijalarida yuzlab process va minglab sohalar bo'ladi.
 

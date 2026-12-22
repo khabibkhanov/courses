@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Kecha 09:10 da `10.20.30.50` dan shubhali ulanish bo'lgan. Bugun shu IP ws-114 ga biriktirilgan. Kim tergov qilinadi?"
     options:
-      - "ws-114, chunki hozir manzil unda"
-      - "Kecha 09:10 da lease kimga berilganini ko'rsatadigan DHCP yozuvidagi host"
-      - "Hech kim, IP hech narsani bildirmaydi"
-      - "Ikkalasi ham, ikkisini ham tarmoqdan uzib"
+      - "ws-114, chunki aktivlar ro'yxatida shu manzil hozir unga biriktirilgan"
+      - "Kecha 09:10 dagi DHCP lease yozuvida shu IP berilgan deb ko'rsatilgan host"
+      - "Kecha shu IP'ni kun davomida eng uzoq vaqt ushlab turgan host"
+      - "Hech biri, chunki dinamik manzil orqali qurilmani aniqlab bo'lmaydi"
     answer: 1
     explain: "Dinamik manzil vaqtga bog'liq. Boyitish hodisa vaqtidagi holatni olishi kerak; hozirgi inventar kechagi hodisani noto'g'ri odamga yopishtiradi."
   - q: "Geo boyitish login manzilini Amsterdam deb ko'rsatdi. Qaysi xulosa asosli?"
     options:
-      - "Xodim Amsterdamda"
-      - "Xodim akkaunti albatta buzilgan"
-      - "Manzil shu mamlakat yoki shahar tarmog'iga tegishli bo'lishi mumkin; VPN, hosting yoki baza xatosi mumkin, tekshirish kerak"
-      - "Manzil aniq ko'cha manzilini beradi"
+      - "Xodim login paytida Amsterdamda bo'lgan, chunki shahar darajasidagi geo aniq"
+      - "Akkaunt buzilgan, chunki xorijdan kelgan login o'g'irlangan parolni bildiradi"
+      - "Manzil o'sha hudud tarmog'iga o'xshaydi, xodim joyi esa hali noma'lum"
+      - "Manzil egasining ko'cha manzili ma'lum, provayderga so'rov kerak emas"
     answer: 2
     explain: "IP geolokatsiyasi odamning joyini emas, tarmoq bloki haqidagi taxminni beradi. Anonimlashtiruvchi proxy yoki VPN bo'lsa, foydalanuvchi joyi ko'rinmaydi."
   - q: "Indikator ro'yxatida domen muddati kecha tugagan. Bugungi ulanish shu domenga. Boyitish nima qilishi mantiqli?"
     options:
-      - "Indikatorni albatta qo'llash, muddat ahamiyatsiz"
-      - "Amaldagi ogohlantirish sifatida belgilamaslik, lekin tarixiy moslikni alohida ko'rish imkonini saqlash"
-      - "Hodisani o'chirish"
-      - "Domenni bloklamasdan unutish"
+      - "Amaldagi moslik sifatida alert berish, chunki domen bir marta zararli deb topilgan"
+      - "Joriy alert bermaslik, tarixiy moslikni esa alohida belgi bilan ko'rsatib, tergovga qoldirish"
+      - "Indikatorni bazadan o'chirib, tarixiy qidiruvdan ham chiqarib tashlash"
+      - "Domenni ishonchli ro'yxatga qo'shish, chunki muddat tugashi tozalikni bildiradi"
     answer: 1
     explain: "Indikator vaqt bilan eskiradi: domen boshqa egaga o'tishi mumkin. Muddati o'tgani avtomatik alert bermasin, ammo tergovda tarixiy moslik foydali."
   - q: "Boyitishni yozish paytida qilishning asosiy kamchiligi?"
     options:
-      - "Yozuvga o'sha paytdagi holat singadi: manbadagi xato yoki keyin ma'lum bo'lgan narsa eski hodisalarga avtomatik tushmaydi"
-      - "So'rovlar sekinlashadi"
-      - "Yozib bo'lmaydi"
-      - "Faqat geo ishlaydi"
+      - "Eski yozuvlarga keyin tuzatilgan yoki yangi bilim o'zi tushmaydi"
+      - "Har qidiruvda manba bazasiga qayta murojaat qilinadi va so'rovlar sekinlashadi"
+      - "Hodisa vaqtidagi lease va aktiv holati yo'qoladi, faqat bugungisi ko'rinadi"
+      - "Faqat geo maydonlarini qo'shsa bo'ladi, identity va indikatorni qo'shib bo'lmaydi"
     answer: 0
     explain: "Yozishda boyitish tez qidiradi va tarixiy holatni saqlaydi, lekin keyin tuzatilgan yoki yangi bilim eski yozuvlarda paydo bo'lmaydi: qayta ishlash kerak."
   - q: "Alert past muhimlikdagi ish stansiyasidan keldi. Foydalanuvchisi IT administratori. Qanday baholaysiz?"
     options:
-      - "Past: faqat host muhimligi hisobga olinadi"
-      - "Alertni yopish"
-      - "Faqat akkaunt muhim, host e'tiborsiz"
-      - "Aktiv va akkaunt konteksti birga qaraladi: imtiyozli akkaunt past hostdan ham katta xavf"
+      - "Past ustuvorlik: alert qaysi hostdan kelgan bo'lsa, shu hostning muhimligi hal qiladi"
+      - "Yopiladi: administratorning g'alati ko'ringan amallari xizmat vazifasiga kiradi"
+      - "Faqat akkaunt bo'yicha: admin ishlaganda host muhimligi ahamiyatini yo'qotadi"
+      - "Host va akkaunt birga: imtiyozli akkaunt past muhimlikdagi hostda ham xavfni oshiradi"
     answer: 3
     explain: "Boyitish bir nechta o'qni beradi. Zararning yuqori chegarasini ko'pincha akkaunt huquqi belgilaydi."
   - q: "Boyitish bazasida host topilmadi. To'g'ri yozuv qanday?"
     options:
-      - "Muhimlik `low` deb qo'yiladi"
-      - "Hodisa tashlab yuboriladi"
-      - "Maydon bo'sh qoldiriladi yoki \"noma'lum\" belgilanadi va noma'lum aktiv alohida ko'rib chiqiladi"
-      - "Eng yaqin IP'dagi host yoziladi"
+      - "Muhimlik `low` qo'yiladi, chunki muhim aktivlar ro'yxatdan tushib qolmaydi"
+      - "Hodisa qoidalarga yuborilmaydi, chunki kontekstsiz alertni baholab bo'lmaydi"
+      - "\"Noma'lum\" deb belgilab, ro'yxatda yo'q aktivning kimligini alohida tekshirib chiqish"
+      - "Shu subnetdagi eng yaqin IP'li hostning muhimligi va egasi ko'chirib yoziladi"
     answer: 2
     explain: "Noma'lumni past deb yozish inventar bo'shlig'ini yashiradi. Ro'yxatda yo'q qurilmaning o'zi topilma."
 task:
@@ -117,7 +117,7 @@ task:
 
 ## Muammo
 
-Tungi alert: `10.20.30.50` dan yangi ro'yxatdan o'tgan domenga ulanish. Navbatchi tahlilchi aktivlar ro'yxatini ochadi, manzilga mos hostni topadi va egasiga qo'ng'iroq qiladi. Ertalab ma'lum bo'ladiki, hodisa vaqtida bu manzil butunlay boshqa noutbukda bo'lgan: Wi-Fi tarmog'ida manzil har ulanishda boshqaga beriladi. Noto'g'ri odam tergov qilindi, haqiqiy qurilma esa tarmoqda qoldi.
+Tungi alert: `10.20.30.50` dan yangi ro'yxatdan o'tgan domenga ulanish. Navbatchi tahlilchi aktivlar ro'yxatini ochadi, manzilga mos hostni topadi va egasiga qo'ng'iroq qiladi. Ertalab ma'lum bo'ladiki, hodisa vaqtida bu manzil butunlay boshqa noutbukda bo'lgan: Wi-Fi tarmog'ida manzil bir qurilmadan bo'shab, tez orada boshqasiga beriladi. Noto'g'ri odam tergov qilindi, haqiqiy qurilma esa tarmoqda qoldi.
 
 Hodisaning o'zi qisqa: manzil, port, vaqt. Qaror uchun esa boshqa savollar kerak: bu qaysi host, qanchalik muhim, kimniki, foydalanuvchi qaysi bo'limda va qanday huquqqa ega, tashqi manzil qaysi tarmoqqa tegishli, domen oldin shubhali deb belgilanganmi. Shu kontekstni qo'shish **enrichment**.
 

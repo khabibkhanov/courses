@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "To'qqizta hodisa 10 daqiqada, bittasi 1000 daqiqada aniqlandi. Qaysi ko'rsatkich odatiy hodisani yaxshiroq tasvirlaydi?"
     options:
-      - "O'rtacha"
+      - "O'rtacha: u o'nta hodisani teng hisobga oladi"
       - "Median, yoniga p90 va dumni alohida ko'rish"
-      - "Maksimal qiymat"
-      - "Yig'indi"
+      - "Maksimum: eng yomon holat darajani ko'rsatadi"
+      - "1000 daqiqalik holatsiz o'rtacha"
     answer: 1
     explain: "Bitta uzun hodisa o'rtachani keskin ko'taradi. Median ko'pchilikni, p90 esa yomon dumni ko'rsatadi."
   - q: "Soatiga 12 alert keladi, har biri o'rtacha 30 daqiqa ishda turadi. Little qonuni bo'yicha bir vaqtda o'rtacha nechta alert tizimda?"
     options:
-      - "6"
-      - "24"
-      - "0.4"
-      - "360"
+      - "6 ta alert"
+      - "24 ta alert"
+      - "0.4 ta alert"
+      - "360 ta alert"
     answer: 0
     explain: "L = λW = 12 * 0.5 soat = 6. Birliklar mos bo'lishi shart: λ soatda, W ham soatda."
   - q: "M/M/c modelida bandlik rho = 1 yoki undan katta bo'lsa nima bo'ladi?"
     options:
-      - "Navbat o'z-o'zidan tenglashadi"
-      - "Kutish vaqti nolga tushadi"
+      - "To'liq bandlikda navbat bir xil uzunlikda turadi"
+      - "Kutish vaqti bandlikka mutanosib ravishda biroz uzayadi"
       - "Navbat o'sishda davom etadi, barqaror holat yo'q"
-      - "Faqat severity o'zgaradi"
+      - "Tahlilchilar tezlashadi va navbat o'zi tenglashib qoladi"
     answer: 2
     explain: "Kelish oqimi xizmat quvvatidan kam bo'lmasa, navbat cheksiz o'sadi. O'rtacha yuklama 100 foizdan sal past bo'lsa ham kutish keskin oshadi."
   - q: "Jamoaga \"MTTR 1 soatdan oshmasin\" maqsadi qo'yildi. Nima kutiladi?"
     options:
-      - "Sifat albatta yaxshilanadi"
-      - "Hech narsa o'zgarmaydi"
-      - "Alertlar soni kamayadi"
-      - "Ba'zi alertlar erta yoki tekshirilmay yopilishi mumkin, shuning uchun sifat nazorati kerak"
+      - "Intizom oshib, tergov sifati vaqt bilan birga yaxshilanadi"
+      - "Alertlar kamayadi, chunki har biri tez yopilib ketadi"
+      - "Hech narsa o'zgarmaydi: maqsad faqat hisobotga tegishli"
+      - "Ba'zi alertlar tekshirilmay yopiladi, sifat nazorati kerak"
     answer: 3
     explain: "MITRE: yopilish vaqtiga bog'langan SLA zaif tergovga majburlashi mumkin. Vaqt metrikasi yoniga sifat tekshiruvi qo'yiladi."
   - q: "NIST SP 800-55 o'lchov turlaridan qaysi biri \"tizimlarning necha foizi log yuboryapti\" savoliga mos?"
     options:
-      - "Impact"
-      - "Implementation"
-      - "Efficiency"
-      - "Hech qaysi"
+      - "Impact: biznesga ta'siri"
+      - "Implementation: joriy etilganlik"
+      - "Efficiency: resurs va vaqt sarfi"
+      - "Effectiveness: natija berishi"
     answer: 1
     explain: "Implementation o'lchovlari nazorat joriy etilgan darajani, ko'pincha foizda, ko'rsatadi. Effectiveness u ishlayaptimi degan savolga javob beradi."
   - q: "MTTD qaysi ikki vaqt orasidagi farq (kurs laboratoriyasi ta'rifida)?"
@@ -214,7 +214,7 @@ simulyatsiya (c=4): o'rtacha 6.8 daq, p90 22.7 daq, eng uzun navbat 11
 Little: L = 4.524
 ```
 
-Uch tahlilchi quvvati kelish tezligiga teng, shuning uchun barqaror holat yo'q. To'rtinchi odam navbatni barqaror qiladi, beshinchisi kutishni bir necha barobar qisqartiradi. Simulyatsiya formulaga yaqin, lekin aynan teng emas: u chekli sondagi tasodifiy alert. p90 o'rtachadan ancha katta: ayrim alertlar ko'ringanidan uzoq kutadi. Oxirgi qator Little qonunini tekshiradi.
+Uch tahlilchi quvvati kelish tezligiga teng, shuning uchun barqaror holat yo'q. To'rtinchi odam navbatni barqaror qiladi, beshinchisi kutishni bir necha barobar qisqartiradi. Simulyatsiya formulaga yaqin, lekin aynan teng emas: u chekli sondagi tasodifiy alert. p90 o'rtachadan ancha katta: ayrim alertlar ko'ringanidan uzoq kutadi. Oxirgi qator Little qonunini qo'llaydi: to'rt tahlilchida tizimda (navbat va ishda) o'rtacha qancha alert turadi.
 
 ### Mashq: nechta tahlilchi
 

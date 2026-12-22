@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Fayl nomi `rasm.jpg`, boshidagi baytlar `50 4b 03 04`. Qaysi xulosa to'g'ri?"
     options:
-      - "Bu buzilmagan JPEG"
-      - "Tarkibi ZIP formatiga o'xshaydi: kengaytma mos emas, sababini tekshirish kerak, lekin bu o'zi zararlilik isboti emas"
-      - "Fayl albatta zararli dastur"
-      - "Kengaytma hal qiluvchi, baytlar ahamiyatsiz"
+      - "Buzilmagan JPEG: fayl turini kengaytma belgilaydi, boshidagi baytlar ikkilamchi"
+      - "ZIP'ga o'xshaydi: kengaytma mos emas, sababi tekshiriladi; zararlilik hali isbotlanmagan"
+      - "Zararli dastur: kengaytma bilan tarkibning mos kelmasligi niqoblashni isbotlaydi"
+      - "Noto'g'ri nomlangan PNG rasm, chunki `50 4b` baytlari rasm formatlarining belgisi"
     answer: 1
     explain: "Turni baytlar belgilaydi. Kengaytma mos kelmasligi niqoblash yoki oddiy xato (noto'g'ri nom bilan saqlash) bo'lishi mumkin."
   - q: "PE faylda `.pack0` nomli section RWX va entropiyasi 7.95. Bu nimani bildiradi?"
     options:
-      - "Fayl shubhasiz shifrlovchi"
-      - "Fayl buzilgan"
-      - "Siqilgan yoki shifrlangan bo'lishi mumkin va yoziladigan-bajariladigan xotira odatdagidan farqli: qo'shimcha tahlil uchun sabab"
-      - "Imzo to'g'ri"
+      - "Fayl shifrlovchi dastur: bunday entropiyali section faqat ransomware'da uchraydi"
+      - "Fayl buzilgan: bunday entropiyali section'ni operatsion tizim yuklay olmaydi"
+      - "Siqilgan yoki shifrlangan bo'lishi mumkin, RWX odatiy emas: chuqurroq tahlilga sabab"
+      - "Section imzo ma'lumotini saqlaydi, chunki kriptografik imzo baytlari ham tasodifiy"
     answer: 2
     explain: "Yuqori entropiya siqilgan arxiv va o'rnatgichlarda ham bor. Bu ustuvorlik belgisi, hukm emas."
   - q: "Hash'ni ommaviy tekshiruv xizmatida qidirdingiz, natija topilmadi. Xulosa?"
     options:
-      - "Bu hash xizmatda ma'lum emas; fayl yangi yoki faqat sizga qarshi tayyorlangan bo'lishi mumkin, xavfsiz degani emas"
-      - "Fayl xavfsiz"
-      - "Hash noto'g'ri hisoblangan"
-      - "Fayl albatta yangi zararli dastur"
+      - "Xizmatda bu hash ma'lum emas: fayl yangi yoki noyob bo'lishi mumkin, xavfsiz degani emas"
+      - "Fayl xavfsiz, chunki zararli fayllarning hash'lari ommaviy bazaga albatta tushgan bo'ladi"
+      - "Hash noto'g'ri hisoblangan, chunki xizmat har qanday mavjud faylning digestini biladi"
+      - "Fayl yangi zararli dastur, chunki qonuniy fayllarning hammasi bazada oldindan turadi"
     answer: 0
     explain: "Topilmaslik ma'lumot yo'qligini bildiradi. Bir bayt o'zgarsa hash o'zgaradi."
   - q: "Nega shubhali hujjatning o'zini (hash'ni emas) tashqi sandbox'ga yuklash xavfli bo'lishi mumkin?"
     options:
-      - "Fayl hajmi katta"
-      - "Sandbox har doim yolg'on natija beradi"
-      - "Hash o'zgarib ketadi"
-      - "Fayl ichida shaxsga doir yoki tijorat ma'lumoti bo'lishi mumkin va xizmat uni boshqalarga ko'rsatishi ehtimoli bor"
+      - "Katta faylni sandbox qisman tahlil qiladi va natija chala chiqadi"
+      - "Sandbox hujjatni bajara olmaydi, shuning uchun uning natijasi har doim yolg'on toza"
+      - "Yuklashda faylning hash'i o'zgaradi va keyingi qidiruvlar topa olmaydi"
+      - "Ichida maxfiy ma'lumot bo'lishi va xizmat uni boshqalarga ko'rsatishi mumkin"
     answer: 3
     explain: "Yuklashdan oldin xizmat shartlari va fayl mazmunini o'ylang; maxfiy holatda ichki sandbox yoki faqat hash."
   - q: "PE sarlavhasidagi `TimeDateStamp` 2026-03-02. Tahlilchi nima deyishi kerak?"
     options:
-      - "Fayl aniq shu kuni yaratilgan"
-      - "Bu qiymat faylni yig'gan tomonidan yoziladi va o'zgartirilishi mumkin: dalil emas, yordamchi ko'rsatkich"
-      - "Fayl shu kuni hostga tushgan"
-      - "Imzo sanasi"
+      - "Fayl aniq shu kuni yaratilgan, chunki bu qiymatni yig'ilgandan keyin o'zgartirib bo'lmaydi"
+      - "Qiymatni faylni yig'gan tomon nazorat qiladi: yordamchi ko'rsatkich, dalil emas"
+      - "Fayl shu kuni hostga tushgan, chunki operatsion tizim saqlashda bu maydonni yangilaydi"
+      - "Bu raqamli imzo qo'yilgan sana, shuning uchun imzo beruvchi markaz uni tasdiqlagan"
     answer: 1
     explain: "Hostga tushish vaqti fayl tizimi va jarayon hodisalaridan olinadi, sarlavha qiymatidan emas."
   - q: "Triage natijasi \"belgi kam\" chiqdi, ammo fayl `WINWORD.EXE` dan yozilgan. Nima qilinadi?"
     options:
-      - "Fayl toza deb yopiladi"
-      - "Fayl o'chiriladi va hech narsa yozilmaydi"
-      - "Statik belgi kamligi xavfsizlik degani emas: hodisa konteksti (ota process, manba, boshqa hostlar) bilan baholanadi"
-      - "Faylni o'z kompyuteringizda ochib ko'rish"
+      - "Statik belgi kam bo'lgani uchun fayl toza deb yopiladi va digesti ishonchli ro'yxatga kiradi"
+      - "Ota process ofis dasturi bo'lgani uchun fayl darhol o'chiriladi, alohida yozuv shart emas"
+      - "Kontekst bilan baholanadi: ota process, fayl manbasi va boshqa hostlar tekshiriladi"
+      - "Fayl tahlilchi kompyuterida ochib ko'riladi va xatti-harakati ko'z bilan tekshiriladi"
     answer: 2
     explain: "Statik tahlil nimani ko'rmaganini aytmaydi. Shubhali faylni ish kompyuterida ochmang."
 task:

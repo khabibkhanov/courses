@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Eradication boshlashdan oldin CISA playbook'i nimani talab qiladi?"
     options:
-      - "Hamma serverni o'chirish"
-      - "Hujumchining barcha kirish yo'llari hisobga olingani, faoliyat yetarlicha cheklangani va dalil yig'ilgani"
-      - "Faqat rahbar imzosi"
-      - "Loglarni tozalash"
+      - "Ta'sirlangan barcha serverlarni o'chirib, hujumchi faoliyatini to'liq to'xtatib qo'yishni"
+      - "Kirish vositalari hisobga olingan, faoliyat cheklangan va dalil yig'ilgan bo'lishini"
+      - "Eradication rejasi rahbar va huquqshunos imzosi bilan tasdiqlanib, jamoaga e'lon qilinishini"
+      - "Buzilgan hostlardagi loglarni tozalab, kuzatuvni toza holatdan boshlashni"
     answer: 1
     explain: "Chala tozalash hujumchiga 'toza' joylarga qaytish imkonini beradi. Dalil yo'q qilinsa, sabab aniqlanmay qoladi."
   - q: "`app01` da topilgan cron faylini o'chirdingiz. Nega bu yetarli emas?"
     options:
-      - "Cron faqat Windows'da bo'ladi"
-      - "O'chirilgan fayl o'zi tiklanadi"
-      - "Cron fayli zararsiz"
-      - "Boshqa persistence yo'llari, masalan SSH kaliti va systemd unit, va kirish yo'li qolgan bo'lishi mumkin"
+      - "Cron faqat Windows mexanizmi, Linux persistence boshqa joyda"
+      - "O'chirilgan cron fayli host qayta yuklanganda diskdan o'zi tiklanadi"
+      - "Cron fayli zararsiz: uni yaratgan process to'xtasa, masala hal"
+      - "SSH kaliti, systemd unit, kirish yo'li qolgan bo'lishi mumkin"
     answer: 3
     explain: "Bitta artefakt butun persistence emas. CISA hujumchilar ko'pincha bir nechta mexanizm ishlatishini eslatadi; ildiz sabab yopilmasa hodisa takrorlanadi."
   - q: "Eng so'nggi zaxira nusxa olindi, lekin buzilish belgisi undan oldingi kunda. Nima qilasiz?"
     options:
-      - "Buzilishdan oldingi, butunligi tekshirilgan nusxani tanlaysiz va yo'qotiladigan oraliqni rahbarga aytasiz"
-      - "Eng yangisini tiklaysiz: ma'lumot yo'qotilmaydi"
-      - "Nusxani tekshirmasdan tiklab, keyin ko'rasiz"
-      - "Tiklashni butunlay bekor qilasiz"
+      - "Buzilishdan oldingi tekshirilgan nusxani olib, yo'qotishni aytasiz"
+      - "Eng yangisini tiklab, undagi zararli fayllarni keyin antivirus bilan tozalab chiqasiz"
+      - "Eng yangisini tekshirmasdan tiklab, muammo qaytsa eskisiga o'tib, vaqtni tejaysiz"
+      - "Toza nusxa borligi aniq bo'lmagani uchun tiklashni butunlay bekor qilasiz"
     answer: 0
     explain: "`RC.RP-03` tiklash aktivlarini ishlatishdan oldin tekshirishni talab qiladi. Buzilgan nusxa hujumchini qaytaradi."
   - q: "Qaysi holatda tiklash erta boshlangan hisoblanadi?"
     options:
-      - "Nusxa tekshirilgan"
-      - "Qaytish mezoni yozilgan va bajarilgan"
-      - "Kirish yo'li hali aniqlanmagan va faoliyat iziga qarash davom etyapti"
-      - "Tizim egasi tasdiqlagan"
+      - "Nusxa tekshirilgan, lekin egasi vaqtni tanlamagan"
+      - "Mezonlar bajarilgan, kuchaytirilgan kuzatuv davom etyapti"
+      - "Kirish yo'li aniqlanmagan va buzg'unchi faoliyati izi hali o'rganilyapti"
+      - "Egasi tasdiqlagan, lekin cheklangan funksiya bilan qaytarish"
     answer: 2
     explain: "800-184 tergov hujumchi izini tushunmasdan tiklash uni ogohlantirib, taktikasini o'zgartirishi mumkinligini aytadi."
   - q: "Tiklash jadvalida `app01` RTO'dan kechikdi. Eng foydali javob?"
     options:
-      - "Jadvaldagi RTO'ni kattalashtirib, hisobotni yashirish"
-      - "Bog'liqlikni ko'rmay `app01` ni birinchi tiklash"
-      - "Kuzatuvni to'xtatib vaqt tejash"
-      - "Kechikishni oldindan egasiga aytib, parallel ishlash yoki muvaqqat yechim kabi variantlarni muhokama qilish"
+      - "RTO qiymatini model natijasiga moslab kattalashtirib, kechikishni hisobotdan olib tashlash"
+      - "db01 va dc01 ni kutmasdan app01 ni birinchi tiklab, bog'liqliklarni keyin ulash"
+      - "Tiklangan tizimlarni tekshirish va kuchaytirilgan kuzatuvni bekor qilib, vaqtni tejash"
+      - "Egasiga oldindan aytib, muvaqqat yechim kabi variantlarni muhokama qilish"
     answer: 3
     explain: "RTO biznes kutgan qiymat. Model buzilishni oldindan ko'rsatadi; yashirish va bog'liqlikni buzish yangi nosozlik beradi."
   - q: "Tiklangan tizimda eng muhim tekshiruv qaysi?"
     options:
-      - "Server yoqilganmi"
-      - "Ildiz sabab bartaraf etilgani va buzilish belgilari yo'qligi, undan keyin ishlashini egasi tasdiqlashi"
-      - "Disk bo'sh joyi"
-      - "Versiya raqami"
+      - "Server yoqilgani, barcha servislar ishga tushgani va monitoring yashil ekani"
+      - "Ildiz sabab va buzilish belgilari yo'qligi tekshirilgani, egasi tasdig'i"
+      - "Tiklangan ma'lumot hajmi oldingi kundagi disk hajmiga mos kelishi"
+      - "Dastur versiyasi hodisadan oldingisi bilan aynan bir xil bo'lishi"
     answer: 1
     explain: "`RC.RP-05` tiklangan aktivni ishlab chiqarishga qo'yishdan oldin buzilish belgilariga tekshirish va ildiz sababni tuzatishni talab qiladi."
 task:
@@ -285,7 +285,7 @@ buzilish 2026-03-09T20:00:00Z: nusxa 2026-03-08T21:00:00Z, yo'qotiladigan oraliq
 buzilish 2026-03-10T01:00:00Z: nusxa 2026-03-09T21:00:00Z, yo'qotiladigan oraliq 36 soat
 ```
 
-Bitta jamoada `app01` 13-soatda tayyor bo'ladi, RTO esa 12. Ikkinchi jamoa `www` ni parallel qiladi, ammo `app01` hamon kechikadi, chunki zanjir `dc01 -> db01 -> app01` ketma-ket. Qo'shimcha odam ketma-ket bog'liqlikni qisqartirmaydi: variantlar zanjirni tezlashtirish yoki `app01` ni muvaqqat rejimda ko'tarish. Buni hodisa paytida emas, rejada bilib olish kerak.
+Bitta jamoada `app01` 13-soatda tayyor bo'ladi, RTO esa 12. Ikkinchi jamoa `www` va `fs01` ni parallel qiladi, ammo `app01` hamon kechikadi, chunki zanjir `dc01 -> db01 -> app01` ketma-ket. Qo'shimcha odam ketma-ket bog'liqlikni qisqartirmaydi: variantlar zanjirni tezlashtirish yoki `app01` ni muvaqqat rejimda ko'tarish. Buni hodisa paytida emas, rejada bilib olish kerak.
 
 Oxirgi ikki satr bitta zaxira ro'yxatidan ikki xil natija beradi. Buzilish boshlanishi 03-09 20:00 deb hisoblansa, 36 soatlik emas, 60 soatlik ma'lumot yo'qotiladi. Scoping'dagi vaqt aniqligi to'g'ridan-to'g'ri biznes narxiga aylanadi.
 

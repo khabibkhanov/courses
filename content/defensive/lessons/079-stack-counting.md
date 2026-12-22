@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Stack counting'da nega ro'yxat eng kam uchragan qiymatdan o'qiladi?"
     options:
-      - "Kam uchragan hamma narsa zararli"
-      - "Ko'p uchraganlar hech qachon zararli bo'lmaydi"
-      - "Bu SIEM litsenziyasini tejaydi"
-      - "Ko'p hostda bir xil takrorlanadigan qiymatlar odatda ish odati, kam va g'ayrioddiy qiymatlar esa tekshirishga eng arzon nomzodlar"
+      - "Kam uchragan har qanday qiymat zararli, shuning uchun ro'yxat boshi tayyor incidentlar ro'yxati"
+      - "Ko'p uchragan qiymatlar hech qachon zararli bo'lmaydi, shuning uchun ularni o'qish shart emas"
+      - "SIEM kam uchragan qiymatlarnigina indekslaydi, ko'p uchraganlari so'rovni sekinlashtiradi"
+      - "Takrorlanadiganlar odatda ish odati; kam va g'alatilari tekshirishga eng arzon nomzod"
     answer: 3
     explain: "Kamlik zararni isbotlamaydi va ko'plik tozalikni kafolatlamaydi. Bu tekshirish tartibi: odam vaqti cheklangan, shuning uchun eng kam tushuntirilgan qiymatlardan boshlanadi."
   - q: "`svchost.exe` 91 marta uchradi. Nega nom bo'yicha stack masqueradingni ko'rmasligi mumkin?"
     options:
-      - "Sysmon nomni yozmaydi"
-      - "Soxta nusxa qonuniy nom bilan bir guruhga tushadi; yo'l bo'yicha sanash uni alohida qiymatga ajratadi"
-      - "svchost.exe hech qachon noyob bo'lmaydi"
-      - "Stack counting faqat tarmoq loglarida ishlaydi"
+      - "Sysmon jarayon hodisasida faqat fayl nomini yozadi va soxta nusxaning joyini bilib bo'lmaydi"
+      - "Soxta nusxa qonuniy nom bilan bir guruhga tushadi; yo'l bo'yicha sanash uni ajratadi"
+      - "svchost.exe 30 hostda uchragani uchun uning har qanday nusxasi baseline'ga kirgan hisoblanadi"
+      - "Stack counting faqat tarmoq loglaridagi manzillarga mo'ljallangan, jarayon nomlariga emas"
     answer: 1
     explain: "Masquerading aynan nomga ishonchni ishlatadi. Guruhlash kaliti nima bo'lsa, ko'r nuqta ham shunga bog'liq."
   - q: "Buyruq satrida har ishga tushishda yangi GUID bor. Normallashtirmasdan stack qilsangiz nima bo'ladi?"
     options:
-      - "Har biri noyob ko'rinib, ro'yxat boshini zararsiz shovqin egallaydi"
-      - "Hech narsa o'zgarmaydi"
-      - "Hujumlar avtomatik o'chadi"
-      - "Jadval bitta qatorga yig'iladi"
+      - "Har biri noyob ko'rinib, ro'yxat boshini zararsiz shovqin egallab oladi"
+      - "Hech narsa o'zgarmaydi: stack counting bunday qismlarni o'zi e'tiborsiz qoldiradi"
+      - "Bir xil dastur qiymatlari bitta qatorga yig'ilib, noyobi yashirinadi"
+      - "count o'zgaradi, lekin ro'yxat boshi o'sha-o'sha qoladi"
     answer: 0
     explain: "O'zgaruvchan qismlar bir xil dasturni yuzlab qiymatga bo'ladi. Ortiqcha normallashtirish esa farqlarni yo'qotadi, shuning uchun qoida tanlanganini hujjatlang."
   - q: "Qiymat 1 ta emas, 5 ta hostda bir xil va bir necha daqiqa ichida paydo bo'lgan yangi servis. Faqat `count` ga qarab ro'yxatni kesish nimani yo'qotadi?"
     options:
-      - "Hech narsani, 5 ko'p son"
-      - "Faqat vaqtni"
-      - "Tarqalayotgan narsani: u noyob emas, lekin yangi va bir nechta hostga qisqa vaqtda tushgan"
-      - "Faqat foydalanuvchi nomini"
+      - "Hech narsani: besh hostda uchragan servis ish tizimi, demak u allaqachon baseline qismi"
+      - "Faqat birinchi ko'rilgan vaqtni, chunki tarqalish darajasi count ustunidan to'liq ko'rinadi"
+      - "Tarqalayotgan narsani: noyob emas, lekin yangi va qisqa vaqtda bir nechta hostga tushgan"
+      - "Faqat servisni o'rnatgan akkaunt nomini, servis fayli va vaqti esa ro'yxatda qoladi"
     answer: 2
     explain: "Kam uchrash bitta mezon. Yangilik va tarqalish tezligi alohida o'qiladi, aks holda lateral movement izi o'rtacha sondan yashirinib qoladi."
   - q: "Stack'da noyob `diskcheck.exe` bitta administrator hostida topildi. Birinchi to'g'ri qadam?"
     options:
-      - "Hostni darhol tarmoqdan uzish"
-      - "Ota process, yo'l, imzo, ishga tushirgan akkaunt va egasi bilan tekshirish, keyin baseline'ga sabab bilan qo'shish yoki eskalatsiya"
-      - "Noyob bo'lgani uchun zararli deb incident ochish"
-      - "Noyobligini e'tiborsiz qoldirish"
+      - "Hostni darhol tarmoqdan uzish, chunki administrator hostidagi noyob fayl kritik xavf demakdir"
+      - "Ota process, yo'l, imzo, akkaunt va egasini tekshirib, keyin baseline yoki eskalatsiya"
+      - "Faylni o'chirib, keyingi ovda shu nom yana chiqsa incident ochib tergovni boshlash"
+      - "Bitta hostda bir marta ishlagani uchun uni tasodif deb hisoblab, e'tiborsiz qoldirish"
     answer: 1
     explain: "Noyob qiymat - savol, javob emas. Kontekst yig'ilmaguncha hukm ham, e'tiborsizlik ham erta."
   - q: "Baseline ovida ma'lum zararsiz noyob qiymatlarni yozib qo'yishdan maqsad?"
     options:
-      - "Alertlarni abadiy o'chirish"
-      - "Hisobot hajmini oshirish"
-      - "Keyingi ovda ularni qayta tergamaslik, lekin yozuvga egasi va sababini qo'shib, vaqti-vaqti bilan qayta ko'rish"
-      - "Ularni hujum deb belgilash"
+      - "Shu qiymatlar bo'yicha barcha detection alertlarini muddatsiz o'chirib, navbatni yengillatish"
+      - "Ro'yxatni uzaytirib, rahbariyatga ov hajmi va tekshirilgan qiymatlar sonini ko'rsatish"
+      - "Qayta tergamaslik, lekin har yozuvga egasi va sababini qo'shib, muddatida qayta ko'rish"
+      - "Ularni bir marta tasdiqlab, keyingi ovlarda stack natijasidan butunlay va abadiy chiqarish"
     answer: 2
     explain: "Ma'lum zararsizlar ro'yxati baseline'ning qismi. Egasiz va sababsiz istisno keyin ko'r nuqtaga aylanadi."
 task:
@@ -218,7 +218,7 @@ Bitta ustun hukm bermaydi: ichki yangilovchi ham foydalanuvchi katalogida ishlay
 
 ## Misol: uch kunlik jarayon hodisalari
 
-> **Ta'lim maqsadida.** Lateral movement va niqoblanish bu yerda sintetik endpoint yozuvi sifatida berilgan; ruxsatsiz bajarilsa, 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) yoki 278-6-moddasi (Zarar keltiruvchi dasturlar) doirasiga tushishi mumkin (kurs talqini). Endpoint ma'lumotini faqat vakolat doirasida yig'ing. Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Lateral movement va niqoblanish bu yerda sintetik endpoint yozuvi sifatida berilgan; ruxsatsiz bajarilsa, Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) yoki 278-6-moddasi (Zarar keltiruvchi dasturlar) doirasiga tushishi mumkin (kurs talqini). Endpoint ma'lumotini faqat vakolat doirasida yig'ing. Batafsil: 2-dars.
 
 Laboratoriya kunlari ssenariy hodisalarini bersa ham, umumiy shovqin juda bir xil. Shuning uchun dastlabki uch blokda ikki qo'shimcha holat qo'shiladi: oltita ish stansiyasida foydalanuvchi katalogidan ishlaydigan ichki yangilovchi (zararsiz, har safar yangi sessiya GUID) va `ws-112` dagi Temp katalogidan ishga tushgan `svchost.exe` (faqat iz sifatida).
 

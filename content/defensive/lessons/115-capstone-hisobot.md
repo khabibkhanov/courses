@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Hisobotda \"Cloud kaliti `app01` dagi fayldan olingan\" degan gap fakt sifatida yozilgan. Muammo nima?"
     options:
-      - "Fayl nomi ko'rsatilmasligi kerak"
-      - "Bu taxmin: fayl o'qilgani va ulanish bor, kalit chiqqani ko'rinmaydi; ishonch darajasi va muqobil izoh yozilishi kerak"
-      - "Rahbariyat uchun juda texnik"
-      - "Hech qanday muammo yo'q"
+      - "Fayl yo'li keng tarqaladigan hisobotda umuman yozilmasligi kerak"
+      - "Bu taxmin: fayl o'qilgani ko'ringan, kalit tashqariga chiqqani esa ko'rinmagan"
+      - "Gap rahbariyat uchun juda texnik: \"server buzilgan\" deb yozilsa, fakt bo'lib qolaveradi"
+      - "Muammo yo'q: fayl o'qilgach cloud chaqiruvlari boshlangani bog'lanishni to'liq isbotlaydi"
     answer: 1
     explain: "Fayl o'qilishi va ulanish fakt, mazmun ko'rinmagan. Taxminni fakt deb yozish keyingi qarorlarni (masalan boshqa sizish yo'lini qidirmaslik) noto'g'ri yo'naltiradi."
   - q: "Qaysi chora rejaga yaroqli?"
     options:
-      - "Xodimlar ehtiyotroq bo'lsin"
-      - "Xavfsizlikni kuchaytiramiz"
-      - "`deploy` parolini yana bir marta o'zgartiramiz"
-      - "Ochiq SSH'da parol bilan kirishni o'chirish; egasi platforma, muddat 2026-03-09, tekshiruv `sshd -T` natijasi"
+      - "Xodimlar parolga ehtiyot bo'lsin; egasi hamma, muddat doimiy, tekshiruv yillik suhbat"
+      - "Xavfsizlikni har tomonlama kuchaytirish; egasi xavfsizlik jamoasi, muddat imkon qadar tez"
+      - "`deploy` parolini yana almashtirib, jamoaga eslatma yuborish va hodisani yopish"
+      - "Parol bilan SSH'ni o'chirish; egasi platforma, muddat 2026-03-09, tekshiruv `sshd -T` natijasi"
     answer: 3
     explain: "Chorada egasi, muddati va o'lchovi bor va u tizimni o'zgartiradi. Ogohlantirish va umumiy va'dani tekshirib bo'lmaydi."
   - q: "Yangi `deploy` parol bilan kirish qoidasi 15 oddiy kunlik laboratoriya logida nol signal berdi. Bu nimani isbotlaydi?"
     options:
-      - "Generator bu yerda shunday kirish yaratmaydi; real false positive darajasini o'z logingizda o'lchash kerak"
-      - "Qoidada false positive hech qachon bo'lmaydi"
-      - "Qoida barcha hujumlarni ushlaydi"
-      - "Qoidani sinov holatidan chiqarish mumkin, boshqa tekshiruv shart emas"
+      - "Bu ma'lumotda signal yo'q, xolos; false positive'ni o'z logingizda o'lchash kerak"
+      - "Qoidada false positive bo'lmaydi: 15 kun va besh xil seed har qanday real muhitni yetarlicha qamrab oladi"
+      - "Qoida `deploy` ga qarshi barcha hujumlarni ushlaydi va boshqalarini almashtiradi"
+      - "Nol signal yuk yo'qligini ko'rsatadi, qoida darrov sinov holatidan chiqadi"
     answer: 0
     explain: "Nol natija sinov ma'lumotining xossasi ham bo'lishi mumkin. Qoida tarixiy real logda va test holatida ko'rilgach, egasi tasdig'i bilan ishlatiladi."
   - q: "Blameless tahlilda \"Operator `deploy` paroli kuchsizligini ko'rmadi\" o'rniga qaysi yozuv foydali?"
     options:
-      - "Operatorga tanbeh berildi"
-      - "Kuchsiz parol bo'lgan, boshqa hech narsa"
-      - "Xizmat akkauntiga parol bilan kirish texnik jihatdan yopilmagan va parol sifatini tekshiradigan nazorat yo'q edi"
-      - "Aybdor topilmadi, demak choraning keragi yo'q"
+      - "Operator parolga e'tibor bermagani uchun ogohlantirildi va parol talablari qo'llanmasini qayta o'qidi"
+      - "`deploy` paroli kuchsiz bo'lgan: bu inson omili, tizimda o'zgarish shart emas"
+      - "Akkauntga parol bilan kirish yopilmagan va parol sifatini tekshiradigan nazorat yo'q edi"
+      - "Blameless tamoyilga ko'ra hech kim aybdor emas, demak sababni yozish va chora belgilashning hojati yo'q"
     answer: 2
     explain: "Blameless tahlil odamni emas, sharoitni tekshiradi: nega tizim bunday holatga yo'l qo'ygan. Shundan o'zgartiriladigan nazorat chiqadi."
   - q: "`ci-deployer` qoidasi ofis NAT manzilidan boshqa hamma chaqiruvni signal qiladi. Asosiy ko'r nuqtasi qaysi?"
     options:
-      - "Ofis NAT ortidan qilingan suiiste'mol signal bermaydi, bunga boshqa belgi (chaqiruv turi, vaqt, `userAgent`) kerak"
-      - "U faqat `GetObject` ni ko'radi"
-      - "U CloudTrail'siz ham ishlaydi"
-      - "U yozish amallarini ko'rmaydi"
+      - "Ofis NAT ortidan, masalan buzilgan CI runner'dan qilingan suiiste'mol signal bermaydi"
+      - "U faqat `GetObject` ni ko'radi: kalit yaratish va ro'yxatlash chaqiruvlari filtrdan o'tib ketadi"
+      - "U CloudTrail yozuvlarisiz ham ishlaydi, shuning uchun manba uzilib qolganini sezib bo'lmaydi"
+      - "U faqat o'qish amallarini ko'radi: `CreateAccessKey` kabi yozish amallari alohida qoida talab qiladi"
     answer: 0
     explain: "Filtr manzilga tayanadi. Ofis ichidan yoki CI runner'ning o'zi buzilsa, qoida jim qoladi, shu cheklov ADS hujjatida yoziladi va boshqa qoida bilan to'ldiriladi."
   - q: "Rahbariyat xulosasida nima bo'lishi shart?"
     options:
-      - "Har bir Event ID va xom log satrlari"
-      - "Hujumchi haqida taxminiy portret"
-      - "Nima bo'ldi, ta'sir nima, nima noma'lum, qaysi qaror so'ralyapti va keyingi yangilanish vaqti"
-      - "Faqat \"hammasi nazoratda\" degan gap"
+      - "Har bir Event ID, xom log satri va hash: rahbar xulosani o'zi tekshirsin"
+      - "Hujumchining taxminiy portreti: rahbariyat avvalo \"kim qildi\" deb so'raydi"
+      - "Nima bo'ldi, ta'sir, noma'lum joylar, so'ralayotgan qaror va keyingi yangilanish vaqti"
+      - "Faqat \"vaziyat nazoratda, ta'sir yo'q\" degan tasdiq, noma'lumlarsiz"
     answer: 2
     explain: "Rahbariyat qaror qabul qiladi, shuning uchun ta'sir, noma'lum joy va so'ralayotgan qaror kerak. Texnik dalil ilovada turadi, isbotsiz tinchlantirish esa keyin ishonchni buzadi."
 task:

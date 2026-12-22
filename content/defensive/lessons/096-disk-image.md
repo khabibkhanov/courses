@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Fayllarni oddiy nusxalab olgan tahlilchi o'chirilgan faylni topolmadi. Sabab nima?"
     options:
-      - "Hash noto'g'ri hisoblangan"
-      - "Logical nusxa faqat fayl tizimidagi mavjud fayllarni oladi; o'chirilgan fayl qoldiqlari va bo'sh joy kirmaydi"
-      - "Write blocker yoqilmagan"
-      - "Disk shifrlangan bo'lishi shart"
+      - "Hash hisoblanmagani uchun o'chirilgan fayl tashlab ketilgan"
+      - "Logical nusxa faqat mavjud fayllarni oladi, o'chirilgan qoldiq unga kirmaydi"
+      - "Write blocker yo'qligi faylni diskdan o'chirib yuborgan"
+      - "O'chirilgan fayl darhol ustiga yoziladi, shuning uchun uni bit stream image ham ololmas edi"
     answer: 1
     explain: "NIST 800-86: logical backup katalog va fayllarni nusxalaydi, o'chirilgan fayllar va slack space'ni emas. Bit stream image bit ma-bit hamma narsani oladi."
   - q: "Image olingandan keyin umumiy SHA-256 mos kelmadi, lekin blok hash'larida faqat bitta blok farq qiladi. Eng to'g'ri harakat?"
     options:
-      - "Image'ni butunlay toza deb hisoblash: bitta blok muhim emas"
-      - "Umumiy hash'ni yangisiga almashtirib qo'yish"
-      - "Qolgan bloklarni ham tashlab yuborish"
-      - "Farqni hujjatlashtirish, imkon bo'lsa qayta olish; shu blokka tegadigan natijalarni ishonchsiz deb belgilash"
+      - "Bitta blok muhim emas, image'ni toza deb hisoblash"
+      - "Manifest hash'ini yangisiga almashtirib, mos deb yozish"
+      - "Butun image'ni yaroqsiz deb tashlab yuborish"
+      - "Farqni yozib, shu blokka tegadigan natijani ishonchsiz deb belgilash"
     answer: 3
     explain: "Blok hash'i zararni lokalizatsiya qiladi: qolgan ma'lumot ishlatilishi mumkin, ammo farq yashirilmaydi. Manifestni 'tuzatish' dalilni soxtalashtirishdir."
   - q: "Write blocker nima qiladi va nimani kafolatlamaydi?"
     options:
-      - "Kompyuterning tashuvchiga yozishini to'sadi; OS keshidagi o'zgarishlar va ishlab turgan tizimning o'zi yozishi boshqa masala"
-      - "Image'ni shifrlaydi"
-      - "Diskdagi zararli dasturni o'chiradi"
-      - "Hash hisoblashning o'rnini bosadi"
+      - "Tashuvchiga yozishni to'sadi, lekin hash tekshiruvining o'rnini bosmaydi"
+      - "Image'ni yozish paytida avtomatik shifrlaydi"
+      - "Diskdagi zararli dasturni ishga tushirmaydi, lekin uni nusxadan ham avtomatik o'chiradi"
+      - "Nusxa asl bilan bir xilligini kafolatlaydi, hash kerak emas"
     answer: 0
     explain: "800-86 ta'rifi: saqlash tashuvchisiga yozishni to'sadigan apparat yoki dasturiy vosita. MAC vaqtlari OS keshida o'zgargan ko'rinishi mumkinligi ham o'sha hujjatda aytilgan. Nusxa to'g'riligini baribir hash bilan tekshirasiz."
   - q: "Severity past, 2 TB disk, hozir kerakli javob faqat oxirgi kirishlar. Nima maqsadga muvofiq?"
     options:
-      - "Har doim to'liq image, boshqa yo'l yo'q"
-      - "Hech narsa yig'masdan hostni o'chirish"
-      - "Maqsadli triage to'plami (loglar, konfiguratsiya, artefaktlar), cheklovi yozilgan va to'liq image kerak bo'lsa keyin olinadi"
-      - "Faqat tizim vaqtini yozib olish"
+      - "Har qanday hodisada faqat to'liq image olib, natijasi chiqquncha boshqa manbaga tegmaslik"
+      - "Hostni o'chirib, loglarni keyin olish"
+      - "Triage to'plamini yig'ib, cheklovini yozish"
+      - "Faqat tizim vaqtini yozib qo'yish"
     answer: 2
     explain: "To'liq image vaqt va joy talab qiladi. Triage to'plami tezroq, lekin unga kirmagan narsa (o'chirilgan fayllar) yo'qolishi mumkin, shuning uchun cheklov yoziladi."
   - q: "Tahlil qayerda bajarilishi kerak?"
     options:
-      - "Asl diskda, shunda hech narsa farq qilmaydi"
-      - "Tasdiqlangan ishchi nusxada; asl tashuvchi va birinchi nusxa o'zgarmas saqlanadi"
-      - "Faqat ishlab turgan serverda"
-      - "Ishonchli xodimning shaxsiy kompyuterida"
+      - "Asl diskda: nusxada tahlil qilinsa, natija dalil hisoblanmaydi"
+      - "Tekshirilgan ishchi nusxada, asl va master o'zgarmas saqlanadi"
+      - "Ishlab turgan serverning o'zida: u yerda holat eng to'liq va vaqt tejaladi"
+      - "Master nusxada: u asl bilan mos, shuning uchun ikkinchi nusxa ortiqcha"
     answer: 1
     explain: "800-86 tahlilni nusxa ustida olib borishni va asl tashuvchi saqlanishini tavsiya qiladi: nusxa buzilsa, undan qayta yaratiladi."
   - q: "Nusxa hajmi manifestdagidan kichik. Bu nimani anglatadi?"
     options:
-      - "Disk siqilgan, demak hammasi joyida"
-      - "Hash algoritmi noto'g'ri"
-      - "Nusxa to'liq emas: kesilgan yoki yetishmayotgan qism bor, o'sha bloklar tekshiruvdan o'tmaydi"
-      - "Write blocker ma'lumotni qisqartirgan"
+      - "Disk siqilgan yoki sparse, demak mantiqiy tarkib baribir to'liq"
+      - "Hash algoritmi noto'g'ri tanlangan va hajmni boshqacha hisoblagan"
+      - "Nusxa to'liq emas: ayrim bloklar yetishmaydi va tekshiruvdan o'tmaydi"
+      - "Write blocker bo'sh sektorlarni nusxaga o'tkazmagan"
     answer: 2
     explain: "Hajm mosligi alohida tekshiriladi. Kesilgan image'ning oxirgi bloklari yetishmaydi va ularga tegishli xulosalar qilinmaydi."
 task:

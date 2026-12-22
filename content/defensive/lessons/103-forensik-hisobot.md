@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Qaysi gap forensik hisobotda fakt sifatida yozilishi mumkin?"
     options:
-      - "Hujumchi serverni egallab oldi"
-      - "`auth.log` da 03:07:23 (Toshkent) vaqtli, 203.0.113.20 manzilli `Accepted password for deploy` satri bor"
-      - "Xodim parolini atayin bergan"
-      - "Ehtimol ma'lumot o'g'irlangan"
+      - "Hujumchi parolni tanlab topib, `www` serverini to'liq egallab oldi"
+      - "`auth.log` da 03:07:23 (Toshkent) da 203.0.113.20 dan `Accepted password for deploy` bor"
+      - "`deploy` egasi o'z parolini 203.0.113.20 dagi begona odamga atayin bergan"
+      - "203.0.113.20 manzilidagi odam kirgandan keyin mijozlar ma'lumotini ko'chirib olgan"
     answer: 1
     explain: "Fakt - manbada kuzatilgan narsa, manba bilan. Qolganlari talqin yoki niyat haqida da'vo."
   - q: "Hisobotda \"140 ta urinish bo'lgan\" deyilgan. Boshqa tahlilchi 141 sanadi. Birinchi qadam?"
     options:
-      - "Kattaroq sonni yozish"
-      - "Farqni jim tuzatish"
-      - "Hisobotni o'chirish"
-      - "Filtr, manba va vaqt oralig'ini solishtirib, qaysi satr qo'shimcha ekanini aniqlash"
+      - "Kattaroq 141 ni yozish, chunki unda hech bir satr tashlanmagan"
+      - "Yaxlitlash farqi deb, hisobotda \"140 atrofida\" deb yozish"
+      - "Hisobot muallifi dalilni birinchi ko'rgani uchun uning 140 sonini qoldirish"
+      - "Filtr, manba va vaqt oralig'ini solishtirib, ortiqcha satrni topish"
     answer: 3
     explain: "Son qanday olinganini yozgan hisobot qayta tekshiriladi. Farq muhim: qo'shimcha satr muvaffaqiyatli kirish bo'lishi mumkin."
   - q: "Kuzatuvga bitta izoh mos keladi. Nega muqobil izohlar ham yoziladi?"
     options:
-      - "Boshqa sabablarni rad etgan dalil ko'rsatilmasa, xulosa tekshirilmagan taxmin bo'lib qoladi"
-      - "Hisobot uzunroq ko'rinsin"
-      - "Qonun har doim uchta izoh talab qiladi"
-      - "Muqobil izoh faqat tergovchi ishi"
+      - "Rad etilmagan muqobil bor ekan, xulosa tekshirilmagan taxmin bo'lib qoladi"
+      - "Muqobillar ro'yxati hisobotni hajmli va ishonarli ko'rsatib, savollarni kamaytiradi"
+      - "Muqobil izohlar yozilsa, asosiy xulosaga ishonch darajasini ko'rsatish shart bo'lmaydi"
+      - "Muqobil izoh faqat sud ekspertizasida kerak, ichki hisobotda esa yo'q"
     answer: 0
     explain: "NIST SP 800-86 bir nechta asosli izoh bo'lsa, har birini ko'rib chiqishni va isbotlash yoki rad etishga urinishni aytadi."
   - q: "Xotira dumpi olinmagan. Bu hisobotda qanday yoziladi?"
     options:
-      - "Yozilmaydi: kamchilik ko'rsatilmaydi"
-      - "\"Xotirada hech narsa topilmadi\""
-      - "Cheklovlar bo'limida: olinmagan, sababi va qaysi savollar shu tufayli ochiq"
-      - "\"Xotira toza\""
+      - "Yozilmaydi: hisobot faqat yig'ilgan va tahlil qilingan dalillarni sanaydi"
+      - "\"Xotirada zararli process topilmadi\", chunki boshqa dalillarda ham u ko'rinmagan"
+      - "Cheklovlarda: olinmagani, sababi va shu tufayli ochiq qolgan savollar"
+      - "\"Disk va loglar toza bo'lgani uchun xotirada ham iz yo'q deb hisoblandi\""
     answer: 2
     explain: "Olinmagan dalil haqida manfiy xulosa chiqarib bo'lmaydi. Cheklov o'quvchiga xulosaning chegarasini ko'rsatadi."
   - q: "Rahbariyat uchun hisobot va texnik ilova farqi?"
     options:
-      - "Hech qanday: bitta matn hammaga"
-      - "Rahbariyat matnida xulosa, ta'sir va qarorlar sodda tilda; texnik ilovada dalil, usul va tafsilot"
-      - "Rahbariyat matnida dalil bo'lmasligi kerak, ilovada ham"
-      - "Rahbariyatga faqat muvaffaqiyatlar yoziladi"
+      - "Farq faqat uzunlikda: rahbariyat matni ilovaning dastlabki ikki sahifasidan nusxa olinadi"
+      - "Rahbariyatga sodda tilda xulosa, ta'sir va qaror; ilovada dalil va usul"
+      - "Rahbariyat matnida ishonch darajasi olib tashlanib, xulosa qat'iy qilinadi"
+      - "Bular ikki alohida tergov: xulosa ilovadagi topilmalarga bog'lanmaydi"
     answer: 1
     explain: "NIST auditoriyani hisobot omillari qatorida sanaydi; SWGDE natijani mutaxassis bo'lmagan odam ham tushunadigan qilishni talab qiladi."
   - q: "Yakuniy hisobot chiqqandan keyin yangi log topildi va xulosa o'zgardi. To'g'ri harakat?"
     options:
-      - "Eski faylni jim almashtirish"
-      - "Yangi log'ni e'tiborsiz qoldirish"
-      - "Tuzatishni alohida versiya sifatida, nima va nega o'zgarganini yozib chiqarish"
-      - "Yangi log'ni o'chirish"
+      - "Eski faylni shu nom bilan almashtirib, ikki versiya chalkashligining oldini olish"
+      - "Yakuniy hisobot o'zgarmaydi: yangi log keyingi hodisa hisobotiga qoldiriladi"
+      - "Nima va nega o'zgargani yozilgan yangi versiya chiqarib, oluvchilarga yuborish"
+      - "Yangi log'ni eski ilovaga sanasiz qo'shib, xulosani o'zgarishsiz qoldirish"
     answer: 2
     explain: "Oldingi hisobot bo'yicha qarorlar qabul qilingan bo'lishi mumkin. O'zgarish ko'rinadigan bo'lishi kerak."
 task:

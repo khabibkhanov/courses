@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Alert: `powershell.exe -EncodedCommand ...` bajarildi. Bu nimani isbotlaydi?"
     options:
-      - "Hujum bo'lganini"
-      - "Buyruq matni argumentda ochiq ko'rinmaydi; uni matn sifatida ochib, ota process va keyingi faoliyatni ko'rish kerak"
-      - "PowerShell buzilganini"
-      - "Foydalanuvchi parolini o'g'irlashganini"
+      - "Hujum bo'lganini: qonuniy administrator skriptlarida kodlangan argument ishlatilmaydi"
+      - "Matn argumentda ochiq emas: uni matn sifatida ochib, ota va keyingi faoliyat ko'riladi"
+      - "PowerShell binari buzilganini, chunki asl nusxasi faqat ochiq matnli buyruqni qabul qiladi"
+      - "Foydalanuvchi qoidani ataylab chetlab o'tayotganini, ya'ni ichki tahdid borligini"
     answer: 1
     explain: "Kodlash qonuniy vazifa uchun ham ishlatiladi (murakkab qo'shtirnoqlar). Belgi ko'rish kerakligini aytadi, hukm bermaydi."
   - q: "Rarity jadvalida yashirin oynali PowerShell buyrug'i bitta hostda bir marta, `Get-Service` esa uch hostda to'rt marta uchradi. Qaysi xulosa noto'g'ri?"
     options:
       - "Noyoblik birinchi buyruqni tekshirish navbatida yuqoriga chiqaradi"
-      - "`Get-Service` ham kontekstga qarab shubhali bo'lishi mumkin"
-      - "Noyob buyruq albatta zararli"
-      - "Noyoblik normallashtirishga bog'liq"
+      - "`Get-Service` ham ota va akkauntga qarab shubhali bo'lishi mumkin"
+      - "Bir marta uchragani birinchi buyruq zararli ekanini ko'rsatadi"
+      - "Noyoblik soni satrlar qanday normallashtirilganiga bog'liq"
     answer: 2
     explain: "Yangi ichki skript ham bir marta uchraydi. Noyoblik ustuvorlik belgisi, dalil emas."
   - q: "Entropiya yuqori chiqqan buyruq satri haqida qaysi fikr to'g'ri?"
     options:
-      - "Yuqori entropiya doim kodlangan zararli matn"
-      - "Past entropiya xavfsizlik belgisi"
-      - "Faqat uzunlik muhim"
-      - "Uzun yo'l, GUID va hash ham entropiyani oshiradi; u qo'shimcha signal, yakka o'zi qoida emas"
+      - "Yuqori entropiya satrda kodlangan zararli matn borligini deyarli aniq ko'rsatadi"
+      - "Past entropiyali satrni xavfsiz deb hisoblab, ko'rib chiqish navbatidan chiqarish mumkin"
+      - "Entropiya uzunlikning boshqacha ko'rinishi, shuning uchun uzunlikni o'lchash yetarli"
+      - "GUID va uzun yo'l ham uni oshiradi: bu qo'shimcha signal, yakka qoida emas"
     answer: 3
     explain: "Satr entropiyasi belgilar xilma-xilligini o'lchaydi. Qonuniy o'rnatgichlar ham shunday ko'rinadi, qisqa buyruqlar esa past chiqadi."
   - q: "Script block logging yoqilgan, 4104 da katta skript ikki bo'lakda kelgan, faqat bittasi indekslangan. Xulosa?"
     options:
-      - "Matn to'liq emas; ikkinchi bo'lak qidiriladi va natijada bu cheklov yoziladi"
-      - "Mavjud bo'lak butun skript deb hisoblanadi"
-      - "4104 ishonchsiz"
-      - "Skript hech qachon bajarilmagan"
+      - "Matn to'liq emas: ikkinchi bo'lak qidiriladi va bu cheklov yoziladi"
+      - "Indekslangan bo'lak butun skript deb olinadi, chunki har 4104 mustaqil blokni yozadi"
+      - "4104 yozuvlari ishonchsiz, shuning uchun xulosa faqat buyruq satriga tayanib yoziladi"
+      - "Ikkinchi bo'lak yo'qligi skript oxirigacha bajarilmay to'xtab qolganini bildiradi"
     answer: 0
     explain: "Bo'lakli yozuv `MessageNumber` va jami soni bo'yicha yig'iladi. Yetishmagan bo'lakni to'ldirish o'rniga bo'shliq qayd qilinadi."
   - q: "Kompaniya buyruq satrlarini markazga yig'moqchi. Qaysi xavf alohida hal qilinishi kerak?"
     options:
-      - "Satrlar juda qisqa bo'lishi"
-      - "Argument va skript matnida parol, token va shaxsga doir ma'lumot bo'lishi: kirish cheklovi, himoya va saqlash muddati kerak"
-      - "Satrlar faqat inglizcha bo'lishi"
-      - "Windows'da satr yozib bo'lmasligi"
+      - "Satrlar juda qisqa bo'lib, tergov uchun deyarli hech qanday ma'lumot bermasligi"
+      - "Argumentdagi parol, token va shaxsga doir ma'lumot: kirish va saqlash cheklanadi"
+      - "Satrlar turli tildagi matn bo'lgani uchun ularni markazda indekslab bo'lmasligi"
+      - "Yig'ish yoqilgach Windows ishlab turgan processlarni qayta ishga tushirishi mumkinligi"
     answer: 1
     explain: "Microsoft script block logging bilan birga Protected Event Logging'ni tavsiya qiladi, chunki skriptdagi maxfiy ma'lumot logga tushishi mumkin."
   - q: "`T1218` (System Binary Proxy Execution) nima uchun nom bo'yicha bloklash bilan hal bo'lmaydi?"
     options:
-      - "Binarlar har kuni nomini o'zgartiradi"
-      - "Ular faqat Linux'da bor"
-      - "Vositalar imzolangan va tizimda qonuniy ishlatiladi; farq argument, ota va kontekstda"
-      - "Antivirus ularni ko'rmaydi"
+      - "Bu binarlar har yangilanishda nomini o'zgartiradi, ro'yxat eskiradi"
+      - "Ular tizim yadrosi ichida ishlaydi va alohida process sifatida bloklab bo'lmaydi"
+      - "Ular imzolangan va qonuniy ishlatiladi: farq argument, ota process va kontekstda"
+      - "Antivirus imzolangan fayllarni umuman tekshirmaydi, shuning uchun bloklash ham ishlamaydi"
     answer: 2
     explain: "Bir xil binar kundalik boshqaruvda ham, suiiste'molda ham ishlatiladi. Bloklash ba'zi muhitlarda mumkin, lekin avval foydalanish inventari kerak."
 task:

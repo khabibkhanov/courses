@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Linux faylida mtime o'tgan yil, ctime esa kecha. Eng to'g'ri talqin qaysi?"
     options:
-      - "Fayl mazmuni kecha o'zgargan"
-      - "Kecha fayl faqat o'qilgan"
-      - "Kecha metadata (egasi, ruxsat, link yoki yozish) o'zgargan; mazmun vaqti mtime bo'yicha eski ko'rsatilgan, sabab tekshiriladi"
-      - "Fayl tizimi buzilgan"
+      - "Mazmun kecha o'zgargan: ctime yangi mazmun yaratilgan payt"
+      - "Fayl kecha faqat o'qilgan: o'qish ctime'ni ham yangilaydi"
+      - "Kecha faylning metadata'si o'zgargan, buning sababi tekshiriladi"
+      - "Fayl tizimi buzilgan: ctime mtime'dan yangi bo'lolmaydi"
     answer: 2
     explain: "ctime - status o'zgarishi vaqti: yozish yoki inode ma'lumoti (egasi, guruh, link soni, mode) o'zgarganda yangilanadi. U 'yaratilgan vaqt' emas. Farqni ruxsat o'zgarishi, ko'chirish yoki mtime'ni orqaga surish izohlashi mumkin."
   - q: "NTFS faylida $SI yaratilgan vaqti $FN yaratilganidan ancha eski. Bu timestomping isbotimi?"
     options:
-      - "Yo'q, bu belgi: arxivdan ochish yoki o'rnatuvchi ham eski vaqt berishi mumkin, qo'shimcha dalil kerak"
-      - "Ha, $SI va $FN farqi faqat hujumda bo'ladi"
-      - "Yo'q, $FN har doim noto'g'ri"
-      - "Ha, chunki $FN ni hech kim o'zgartira olmaydi"
+      - "Yo'q: bu tekshirishga sabab, xulosa uchun qo'shimcha dalil kerak"
+      - "Ha: bunday farq faqat timestomping'da bo'ladi"
+      - "Yo'q: `$FN` vaqtlari har doim noto'g'ri, shuning uchun tergovda faqat `$SI` olinadi"
+      - "Ha: `$FN` o'zgarmaydi, demak `$SI` soxta"
     answer: 0
     explain: "ATT&CK $SI ni foydalanuvchi darajasidan o'zgartirish osonroq ekanini aytadi, lekin $FN ham yadro darajasida yoki nomini o'zgartirish orqali o'zgartirilishi mumkin. Farq - tekshirishga sabab."
   - q: "Faylning access time bir oy oldingi. Fayl shu oy o'qilmaganini bildiradimi?"
     options:
-      - "Ha, atime har o'qishda yangilanadi"
-      - "Yo'q: noatime, NTFS'da o'chirilgan last access yoki vaqtning o'zgartirilgani sabab o'qish atime'da ko'rinmasligi mumkin"
-      - "Ha, lekin faqat Linux'da"
-      - "Yo'q, atime umuman ishlamaydi"
+      - "Ha: atime har o'qishda yangilanadi va uni foydalanuvchi o'zgartira olmaydi"
+      - "Yo'q: sozlama yoki o'zgartirish sababli o'qish atime'da ko'rinmasligi mumkin"
+      - "Faqat Linux'da ha: u yerda `relatime` har o'qishni yozadi, NTFS esa yozmaydi"
+      - "Yo'q: atime fayl mazmuni o'zgargandagina yangilanadi, o'qish unga tegmaydi"
     answer: 1
     explain: "noatime bilan mount qilingan tizimda yoki last access o'chirilgan NTFS'da o'qish iz qoldirmaydi, atime'ni o'zgartirish ham mumkin. relatime bir kundan eski atime'ni keyingi o'qishda yangilaydi, shuning uchun avval siyosat tekshiriladi. atime yakka o'zi 'o'qilmagan' ni isbotlamaydi."
   - q: "Ikki fayl nanosekundda ham bir xil vaqt bilan. Keyingi to'g'ri qadam?"
     options:
-      - "Ikkalasini zararli deb o'chirish"
-      - "E'tiborsiz qoldirish, vaqt mazmun emas"
-      - "Faqat bittasini tahlil qilish"
-      - "Bitta amal (nusxalash, o'rnatish, arxiv ochish) natijasimi yoki boshqa faylning vaqti ko'chirilganmi, boshqa manbadan tekshirish"
+      - "Ikkalasini zararli deb, dalil nusxasisiz darhol o'chirish"
+      - "Vaqt mazmun emas, shuning uchun moslikni e'tiborsiz qoldirish"
+      - "Moslikni timestomping isboti deb hisobotga fakt qilib yozish"
+      - "Bu bitta amalning izimi yoki ko'chirilgan vaqtmi, loglardan tekshirish"
     answer: 3
     explain: "Bir xil vaqt paket o'rnatish yoki arxivdan ochishda oddiy. Boshqa faylning vaqtini ko'chirish ham mumkin. Jarayon loglari va paket jurnali farqlaydi."
   - q: "Vaqt belgilari haqida qaysi gap to'g'ri?"
     options:
-      - "Vaqtlar har doim real soatni ko'rsatadi"
-      - "Vaqt tizim soatiga bog'liq va o'zgartirilishi mumkin, shuning uchun mustaqil manba bilan solishtiriladi"
-      - "UTC saqlansa, soat og'ishi ahamiyatsiz"
-      - "FILETIME 1970 yildan sanaydi"
+      - "NTFS vaqtlari har doim real vaqtni ko'rsatadi"
+      - "Vaqt tizim soatiga bog'liq, shuning uchun mustaqil manba bilan solishtiriladi"
+      - "Vaqt UTC'da saqlansa, host soatining og'ishi tahlilga ta'sir qilmaydi"
+      - "FILETIME 1970-yildan soniyalarni sanaydi"
     answer: 1
     explain: "UTC mintaqa muammosini yechadi, lekin noto'g'ri sozlangan soatni emas. FILETIME 1601 yildan 100 ns birliklarda sanaydi."
   - q: "Ext4 faylining yaratilgan vaqtini oddiy stat() chaqiruvi bilan olib bo'ladimi?"
     options:
-      - "Ha, har doim st_ctime yaratilgan vaqt"
-      - "Ha, har qanday fayl tizimida"
-      - "Yo'q: crtime/btime stat() da qaytmaydi, statx yoki forensik vosita kerak, ba'zi fayl tizimlarida esa umuman yo'q"
-      - "Yo'q, ext4 hech qanday vaqt saqlamaydi"
+      - "Ha: `st_ctime` yaratilgan vaqt"
+      - "Ha: har qanday fayl tizimi btime saqlaydi va `stat()` uni to'rtinchi maydonda qaytaradi"
+      - "Yo'q: `statx` yoki forensik vosita kerak"
+      - "Yo'q: ext4 yaratilgan vaqtni umuman saqlamaydi, uni faqat paket jurnalidan olish mumkin"
     answer: 2
     explain: "man inode(7): btime stat tuzilmasida yo'q, statx da bor; ayrim fayl tizimlari uni saqlamaydi. ctime status o'zgarishi, yaratilish emas."
 task:

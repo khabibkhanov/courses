@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "NCISS usulida ball qanday hisoblanadi?"
     options:
-      - "Eng og'ir toifaning bali olinadi"
-      - "Og'irlikli yig'indi minimal va maksimal mumkin yig'indi orasida 0-100 ga keltiriladi"
-      - "Alertlar soni aktivlar soniga bo'linadi"
-      - "Faqat CVSS bali ko'chiriladi"
+      - "Sakkiz toifaning eng og'ir bahosi to'g'ridan-to'g'ri daraja bo'ladi"
+      - "Og'irlikli yig'indi nazariy min va max orasida 0-100 shkalasiga keltiriladi"
+      - "Alertlar soni ta'sirlangan aktivlar soniga bo'linib, foizda beriladi"
+      - "Zaifliklarning CVSS bali aktivlar soni og'irligiga ko'paytiriladi"
     answer: 1
     explain: "Har javob bali toifa og'irligiga ko'paytiriladi, yig'indidan minimum ayiriladi va diapazonga bo'linadi. Og'irliklarni tashkilot o'zi belgilaydi."
   - q: "PagerDuty hujjatiga ko'ra SEV-2 yoki SEV-1 ekaniga ishonchingiz komil emas. Nima qilasiz?"
     options:
-      - "Past darajani tanlab, keyin ko'tarasiz"
-      - "Darajani qo'ymasdan majlis chaqirasiz"
-      - "Alert qoidasidagi yorliqni ko'chirasiz"
-      - "Yuqori darajani tanlaysiz va keyingi tahlilda qayta ko'rasiz"
+      - "Pastini tanlab, odamlarni bekorga uyg'otmaslik uchun dalil kutasiz"
+      - "Darajani bo'sh qoldirib, mezonni kelishish uchun majlis chaqirasiz"
+      - "SIEM yorlig'ini ko'chirasiz: muallif baholagan"
+      - "Yuqori darajani tanlab, keyingi tahlilda qayta ko'rasiz"
     answer: 3
     explain: "Hujjat hodisa paytida darajani bahslashmaslikni, yuqorisini olib keyin postmortem'da ko'rib chiqishni maslahat beradi."
   - q: "Scoping paytida DNS serveri `dc01` hamma ish stansiyalari bilan bog'liq ko'rinadi. To'g'ri yondashuv qaysi?"
@@ -38,26 +38,26 @@ quiz:
     explain: "Umumiy infratuzilma obyekti orqali kengaytirish butun tarmoqni 'bog'liq' qiladi. Lekin u buzilgan bo'lishi ham mumkin, shuning uchun qo'lda tekshiriladi."
   - q: "Phishing xati yana uch kishiga borgani topildi. Bu nimani isbotlaydi?"
     options:
-      - "Uch akkaunt ham buzilgan"
-      - "Faqat xat yetkazilganini: ochilgan yoki bosilganini alohida dalil ko'rsatishi kerak"
-      - "Hech narsa, ularni tekshirish shart emas"
-      - "Domen xavfsiz"
+      - "Uch akkaunt ham buzilgan: bir xil domendan bir xil xat yetib borgan"
+      - "Faqat xat yetkazilganini: ochish va bosishga alohida dalil kerak"
+      - "Hech narsani: asosiy host topilgan, qolganlar tekshirilmaydi"
+      - "Filtr o'tkazgani uchun uchchalasida ham process ishga tushgan"
     answer: 1
     explain: "Qabul qilish buzilish emas. Ular tekshirish ro'yxatiga kiradi: DNS, proxy va login yozuvlari bosgan-bosmaganini ko'rsatadi."
   - q: "Scoping natijasida yangi obyekt chiqmay qoldi. Bu qamrov to'liq ekanini isbotlaydimi?"
     options:
-      - "Ha, algoritm tugadi"
-      - "Ha, agar uch raund o'tgan bo'lsa"
-      - "Yo'q: log yo'q manba, saqlash muddati va boshlang'ich iz tanlovi ko'r joy qoldiradi"
-      - "Yo'q, chunki har doim hamma host buzilgan"
+      - "Ha: yangi obyekt chiqmadi, demak hamma narsa topilgan"
+      - "Ha, agar oxirgi raundda yangi hodisa qo'shilmagan bo'lsa"
+      - "Yo'q: logsiz manbalar, saqlash muddati va seed tanlovi ko'r joy qoldiradi"
+      - "Yo'q: umumiy obyekt bor tarmoqda hamma host buzilgan sanaladi"
     answer: 2
     explain: "Iterativ qidiruv faqat bor telemetriyada va tanlangan bog'lanishlar bo'yicha yuradi. Cheklovlar hisobotda yoziladi."
   - q: "`RS.MA-04` dagi eskalatsiya va elevation farqi qaysi?"
     options:
-      - "Eskalatsiya - resurs yoki muddatni oshirish, elevation - yuqori boshqaruvni jalb etish"
-      - "Ikkalasi bir xil"
-      - "Eskalatsiya faqat texnik, elevation faqat qonuniy"
-      - "Elevation alertni yopish, eskalatsiya ochish"
+      - "Eskalatsiya resurs yoki muddatni oshiradi, elevation yuqori boshqaruvni jalb etadi"
+      - "Ikkalasi bitta amalning ikki nomi: hodisani keyingi darajadagi tahlilchiga uzatish"
+      - "Eskalatsiya faqat texnik jamoaga, elevation esa faqat huquqshunos va regulyatorga xabar"
+      - "Elevation hodisa severity'sini ko'tarish, eskalatsiya esa u uchun yangi karta ochish"
     answer: 0
     explain: "Hujjat ikkalasini ajratadi: biri javobga kuch qo'shadi, ikkinchisi qaror darajasini ko'taradi."
 task:

@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "`ci-deployer` kaliti hujumchida ham, qonuniy CI runner'da ham ishlayapti. To'g'ri yondashuv qaysi?"
     options:
-      - "Kalitga tegmaslik, chunki CI to'xtaydi"
-      - "Kalitni darhol o'chirib tashlash va hech kimga aytmaslik"
-      - "Faqat `203.0.113.50` ni bloklash"
-      - "Yangi kalitni CI'ga o'rnatishni tayyorlab, eskisini Inactive qilish; CI egasi bilan kelishilgan qisqa uzilishni qabul qilish"
+      - "Deploy to'xtamasligi uchun kalitni faol qoldirib, har bir chaqiruvni CloudTrail'da hodisa yopilguncha kuzatish"
+      - "Kalitni darhol butunlay o'chirib, CI egasiga keyin, tiklash paytida xabar berish"
+      - "Faqat `203.0.113.50` ni bloklash: begona chaqiruvlar shundan kelgan, CI to'xtamaydi"
+      - "Yangi kalitni CI uchun tayyorlab, eskisini Inactive qilish va qisqa uzilishni egasi bilan kelishish"
     answer: 3
     explain: "Manzil oson almashadi, o'chirish esa qaytmas. Yangi kalit tayyor bo'lsa uzilish qisqa, eski kalit Inactive holatida kerak bo'lsa tekshirishga qoladi. Hujum faol bo'lsa, CI uzilishi kutib turmaydi."
   - q: "Nega `app01` ni o'chirib qo'yish (`power-off`) odatda birinchi tanlov emas?"
     options:
-      - "Xotira, tarmoq ulanishlari va ishlab turgan processlar haqidagi dalil yo'qoladi"
-      - "O'chirish persistence'ni mustahkamlaydi"
-      - "Ajratishdan arzon bo'lgani uchun"
-      - "Cloud kalitini ham o'chiradi"
+      - "Xotira, tarmoq ulanishlari va ishlab turgan processlar haqidagi dalil o'chirish bilan yo'qoladi"
+      - "O'chirish persistence'ni mustahkamlaydi: keyingi yoqilishda u ko'proq huquq oladi"
+      - "O'chirish tarmoqdan ajratishga qaraganda arzon va tez, shuning uchun u faqat past muhimlikdagi hostlarda qo'llanadi"
+      - "Hostni o'chirish undagi cloud kalitini ham bekor qiladi, natijada CloudTrail'da hujum izi davom etmay qoladi"
     answer: 0
     explain: "Volatile dalil o'chirishda yo'qoladi. Tarmoqdan ajratish aloqani kesadi va xotirani saqlaydi. Muammo boshqa: ajratilgan hostda persistence va process qoladi."
   - q: "`app01` dagi `authorized_keys` hodisa paytida yozilgan. Eng to'g'ri eradication qaysi?"
     options:
-      - "Faylni o'chirib tashlash"
-      - "Faylni toza baseline bilan solishtirib, host toza image'dan qayta qurilguncha begona yozuvni olib tashlash va qonuniy kalitni saqlash"
-      - "Faylni o'zgarishsiz qoldirish"
-      - "Faqat `deploy` parolini almashtirish"
+      - "Faylni butunlay o'chirib tashlash va deploy kalitini keyin qo'lda qayta qo'shish"
+      - "Begona yozuvni baseline bilan solishtirib olib tashlash, keyin hostni toza image'dan qayta qurish"
+      - "Faylni dalil sifatida o'zgarishsiz qoldirish: ajratilgan hostda u xavf tug'dirmaydi"
+      - "Faqat `deploy` parolini almashtirish: shunda begona SSH kaliti ham kuchini yo'qotadi"
     answer: 1
     explain: "Qonuniy deploy shu akkauntga `publickey` bilan kiradi, o'chirish uni ham sindiradi. Root huquqi bo'lgan sessiyadan keyin ayrim fayllarni tozalash yetarli emas, qayta qurish kerak. Parol SSH kalitiga ta'sir qilmaydi."
   - q: "Zaxira nusxalar: 03-02 (tekshirilgan), 03-03 (tekshirilmagan), 03-04 (tekshirilgan). Birinchi kirish 03-03 22:06. Qaysi birini tanlaysiz?"
     options:
-      - "03-04: eng yangisi"
-      - "03-03: hodisadan oldin"
-      - "03-02: hodisadan oldingi tekshirilgan nusxa; yo'qotiladigan oraliq yoziladi"
-      - "Hech birini, zaxiraga ishonib bo'lmaydi"
+      - "03-04: eng yangi, yo'qotish eng kam"
+      - "03-03: kirishdan oldin olingan, tekshirmasdan ham ishonchli"
+      - "03-02: birinchi kirishdan oldingi, tekshirilgan nusxa"
+      - "Hech birini: barcha zaxiralar shubhali, noldan qurish kerak"
     answer: 2
     explain: "03-04 buzilishdan keyin olingan. 03-03 nusxa tekshirilmagan, `RC.RP-03` ishlatishdan oldin tekshirishni talab qiladi. 03-02 dan hozirgacha bo'lgan ma'lumot boshqa yo'l bilan tiklanadi yoki yo'qotish sifatida qabul qilinadi."
   - q: "Eradication'ga o'tishdan oldin nima tekshiriladi?"
     options:
-      - "Faqat yangi parol o'rnatilgani"
-      - "Barcha kirish yo'llari hisobga olingani, faoliyat to'xtatilgani va dalil to'plangani"
-      - "Rahbar hisobotni o'qigani"
-      - "Qamrov foizi 100 bo'lgani"
+      - "Barcha parollar almashtirilgani: qolgan yo'llar shunda o'zi yopiladi"
+      - "Kirish yo'llari hisobga olingani, faoliyat chegaralangani va dalil to'plangani"
+      - "Rahbariyat yakuniy hisobotni o'qib tasdiqlagani, chunki tozalash qaytarib bo'lmaydigan amal"
+      - "Qoidalar qamrovi 100 foizga yetgani: har bir bo'shliq ochiq yo'ldir"
     answer: 1
     explain: "CISA playbook shu uch shartni ta'kidlaydi. Bitta yo'l qolib ketsa, tozalash hujumchiga qaytish va sizga ogohlantirish beradi xolos."
 task:
@@ -180,7 +180,7 @@ B: o'chirib qo'yish: qolgan [persistence] | uzilish 3 | yo'qoladi [xotira,tarmoq
 C: ajratish: qolgan [persistence] | uzilish 2 | yo'qoladi []
 ```
 
-Birinchi ikki satr bir narsani ko'rsatadi: ofis NAT'dan `ci-runner` qonuniy chaqiruvlari hodisadan keyin ham davom etgan. Kalit umumiy. (O'quv to'plami oldindan yozilgan: containment qaroringiz undagi 5-mart satrlarini o'zgartirmaydi.) `blastRadius` esa faqat `www` ni ko'rsatdi, chunki funksiya `dst` maydoni bor yozuvlarga qaraydi: `mon01` dan SSH kirishlari `sshd` satrida va ro'yxatga kirmagan. Ko'ringan yagona `www` ulanishi esa hujum izining o'zi, qonuniy bog'liqlik emas. Avtopark mashinalaridan keladigan telemetriya ham bu ro'yxatda yo'q. Bo'sh yoki qisqa ro'yxat "hech kim ta'sirlanmaydi" degani emas. Vosita javobini aktiv egasi bilan tekshiring.
+`ci-deployer` bo'yicha ikki satr bir narsani ko'rsatadi: ofis NAT'dan `ci-runner` qonuniy chaqiruvlari hodisadan keyin ham davom etgan. Kalit umumiy. (O'quv to'plami oldindan yozilgan: containment qaroringiz undagi 5-mart satrlarini o'zgartirmaydi.) `blastRadius` esa faqat `www` ni ko'rsatdi, chunki funksiya `dst` maydoni bor yozuvlarga qaraydi: `mon01` dan SSH kirishlari `sshd` satrida va ro'yxatga kirmagan. Ko'ringan yagona `www` ulanishi esa hujum izining o'zi, qonuniy bog'liqlik emas. Avtopark mashinalaridan keladigan telemetriya ham bu ro'yxatda yo'q. Bo'sh yoki qisqa ro'yxat "hech kim ta'sirlanmaydi" degani emas. Vosita javobini aktiv egasi bilan tekshiring.
 
 Variantlar: bloklash uchta ehtiyojni ochiq qoldiradi. O'chirish ko'p narsani yopadi, lekin volatile dalilni yo'qotadi. Ajratish dalilni saqlaydi, persistence esa keyingi bosqichga qoladi. Modeldagi `uzilish` bali o'quv bahosi; real qarorda telemetriya qancha vaqt to'xtashini `app01` egasi aytadi.
 

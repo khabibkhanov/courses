@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`<34>` PRI qiymati nimani bildiradi?"
     options:
-      - "Facility 3, severity 4"
-      - "Facility 4 (auth), severity 2 (critical)"
-      - "Severity 34"
-      - "Facility 2, severity 18"
+      - "Facility 3 (daemon), severity 10"
+      - "Facility 4 (auth), severity 2 (crit)"
+      - "Facility 2 (mail), severity 4 (warning)"
+      - "Facility 34, severity ko'rsatilmagan"
     answer: 1
     explain: "PRI = facility * 8 + severity. 34 = 4 * 8 + 2. Severity 0..7 oralig'ida, shuning uchun qoldiq 2, bo'linma 4."
   - q: "UDP orqali syslog yuborayotgan server loglarining yo'qolganini kim biladi?"
     options:
-      - "Jo'natuvchi, chunki UDP tasdiq kutadi"
-      - "Qabul qiluvchi har doim xato yozadi"
-      - "Protokolning o'zida hech kim: yetkazish mexanizmi yo'q, bo'shliqni boshqa usul bilan o'lchash kerak"
-      - "Tarmoq switch'i"
+      - "Jo'natuvchi: UDP tasdig'i kelmasa, bir necha soniyadan keyin qayta yuboradi"
+      - "Qabul qiluvchi: datagrammalardagi tartib raqami bo'yicha UDP o'zi bildiradi"
+      - "Protokolning o'zida hech kim: bo'shliqni boshqa usulda o'lchash kerak"
+      - "Tarmoq switch'i: tashlagan har bir paket haqida jo'natuvchiga syslog xatosi qaytaradi"
     answer: 2
     explain: "RFC 5424 yetkazishni kafolatlovchi mexanizm yo'qligini ochiq aytadi. Yo'qotishni ketma-ketlik raqamlari, manba va qabul qiluvchi sanoqlarini solishtirish yoki heartbeat bilan aniqlang."
   - q: "Ilova xabar ichida `\\n` bo'lgan matn yubordi, yig'uvchi TCP'da non-transparent framing ishlatadi. Nima bo'ladi?"
     options:
-      - "Bitta xabar ikkiga bo'linib qoladi va ikkinchi qismi mustaqil soxta yozuvga o'xshashi mumkin"
-      - "Hech narsa, TCP xabar chegarasini o'zi saqlaydi"
-      - "Ulanish darhol uziladi"
-      - "Xabar shifrlanadi"
+      - "Xabar ikkiga bo'linadi, ikkinchi qism alohida yozuvga o'xshaydi"
+      - "Hech narsa: TCP har bir yuborish chegarasini saqlab beradi"
+      - "Yig'uvchi ulanishni uzadi va xabarni qayta so'raydi"
+      - "LF avtomatik kodlanadi, chunki syslog matnida u taqiqlangan"
     answer: 0
     explain: "TCP baytlar oqimi, xabar chegarasi yo'q. LF ajratuvchi bo'lsa, ichidagi LF ham ajratadi. Octet counting uzunlikni oldindan aytgani uchun bu muammodan xoli."
   - q: "TLS bilan syslog (RFC 5425) nimani himoya qilmaydi?"
     options:
-      - "Ikki qo'shni nuqta orasidagi trafikning maxfiyligini"
-      - "Uzatish paytida o'zgartirilishdan"
-      - "Qabul qiluvchi kimligini tekshirishni"
-      - "Xabar ichidagi HOSTNAME rostligini va keyingi relay'lardan o'tishda himoyani"
+      - "Ikki qo'shni nuqta orasidagi trafik mazmunining maxfiyligini"
+      - "Ikki qo'shni nuqta orasida baytlar o'zgartirilishidan himoyani"
+      - "Sertifikat orqali qabul qiluvchi kimligini tekshirishni"
+      - "HOSTNAME maydoni rostligini va relay ichidagi himoyani"
     answer: 3
     explain: "TLS har bo'g'in (hop-by-hop) orasini himoya qiladi. RFC 5425 transportdagi autentifikatsiya qilingan kimlik HOSTNAME maydoniga bog'liq bo'lishi shart emasligini aytadi. Relay buzilgan bo'lsa, xabarni o'zgartirishi mumkin."
   - q: "Qurilma `Mar 10 09:00:02` yozadigan eski formatda, yig'uvchi UTC deb o'qiydi, qurilma esa Toshkent vaqtida. SIEM'da nima ko'rinadi?"
     options:
-      - "Hodisalar 5 soat keyinga siljiydi (kelajakka)"
-      - "Hodisalar 5 soat oldinga, o'tmishga siljiydi"
-      - "Hech narsa o'zgarmaydi"
-      - "Faqat sana o'zgaradi"
+      - "Hodisalar 5 soat keyinga (kelajakka) siljiydi"
+      - "Hodisalar 5 soat o'tmishga siljib ko'rinadi"
+      - "Hech narsa: syslog mintaqani o'zi qo'shadi"
+      - "Yig'uvchi vaqtni rad etib, qabul vaqtini yozadi"
     answer: 0
     explain: "09:00 mahalliy vaqt aslida 04:00 UTC. Uni 09:00 UTC deb o'qish hodisani 5 soat keyinga qo'yadi. RFC 3164 da mintaqa yo'qligi sabab bu sozlama qo'lda to'g'ri berilishi kerak."
-  - q: "Nima uchun severity `emerg` bo'lgan xabar `info` xabaridan muhimroq deb hisoblab, SIEM'da faqat severity bo'yicha filtrlash xato?"
+  - q: "Nima uchun SIEM'da yozuvlarni faqat severity bo'yicha filtrlash xato?"
     options:
-      - "Severity faqat kernel uchun"
-      - "Severity qiymatini jo'natuvchi o'zi tanlaydi va xavfsizlik uchun muhim hodisa info darajada bo'lishi mumkin"
-      - "Severity raqami kattalashgan sari muhimroq"
-      - "RFC 5424 severity'ni bekor qilgan"
+      - "Severity faqat kernel xabarlarida to'ldiriladi, ilovalarda bo'sh"
+      - "Uni jo'natuvchi qo'yadi: muhim hodisa ham `info` bo'lishi mumkin"
+      - "Raqam kattalashgan sari muhimlik oshadi, filtr teskari ishlaydi"
+      - "RFC 5424 severity'ni bekor qilgan, yangi formatda u yo'q"
     answer: 1
     explain: "Severity jo'natuvchi qo'yadigan yorliq. Muvaffaqiyatli SSH kirishi ko'pincha info, tergovda esa hal qiluvchi dalil. Shuningdek raqam kichiklashgan sari muhimlik oshadi."
 task:
@@ -103,7 +103,7 @@ task:
     console.log(split(stream));
   solutionNotes: |
     - Uzunlik baytlarda berilgan, shuning uchun satrni avval UTF-8 baytlariga aylantiring: `é` ikki bayt.
-    - TCP xabarni istalgan joyda bo'lishi mumkin, shu sabab tugamagan qism xato emas, `rest`.
+    - TCP xabarni istalgan joyidan bo'lib yuborishi mumkin, shu sabab tugamagan qism xato emas, `rest`.
     - Uzunlik o'rnida harf kelsa oqim sinxronlikni yo'qotgan: taxmin qilib davom etish yozuvlarni aralashtiradi, ulanishni yopib qayta ochish to'g'ri.
     - Real yig'uvchida e'lon qilingan uzunlikka yuqori chegara ham qo'ying, aks holda bitta yolg'on raqam xotirani to'ldiradi.
   checklist:
