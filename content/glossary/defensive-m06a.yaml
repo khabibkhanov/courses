@@ -1,0 +1,68 @@
+- term: endpoint detection and response
+  aliases: [EDR]
+  uz: "Hostdagi faoliyat telemetriyasini yozadigan, shubhali xulqni aniqlaydigan va masofadan javob berish (ajratish, processni to'xtatish) imkonini beradigan vosita."
+  course: defensive
+  lesson: 52
+- term: XDR
+  uz: "Endpoint, pochta, identity va tarmoq kabi bir nechta manba signallarini bitta tergovda bog'lashga mo'ljallangan vositalar uchun atama; chegarasi mahsulotlar orasida qat'iy emas."
+  course: defensive
+  lesson: 52
+- term: agent qamrovi
+  aliases: [qamrov maxraji]
+  uz: "Himoyalanishi kerak bo'lgan aktivlarning qancha qismida ishlayotgan agent borligi. Maxraj agentlar ro'yxati emas, aktivlar inventari."
+  course: defensive
+  lesson: 52
+- term: detect rejimi
+  uz: "Agent shubhali harakatni qayd qiladi va alert beradi, lekin o'zi bloklamaydi; javob odamga qoladi."
+  course: defensive
+  lesson: 52
+- term: process daraxti
+  uz: "Processlar orasidagi ota-bola bog'lanishlari tuzilmasi; endpoint tergovida bitta harakat kim tomonidan va qanday zanjirda boshlanganini ko'rsatadi."
+  course: defensive
+  lesson: 53
+- term: ProcessGuid
+  uz: "Sysmon har processga beradigan, domen bo'ylab noyob identifikator; PID qayta berilganda ham hodisalarni to'g'ri bog'lashga yordam beradi."
+  course: defensive
+  lesson: 53
+- term: stack counting
+  uz: "Qiymatlarni (masalan ota-bola juftliklarini) butun park bo'yicha sanab, eng kam uchraydiganlarini birinchi tekshirish usuli."
+  course: defensive
+  lesson: 53
+- term: persistence inventari
+  uz: "Tizimda avtomatik ishga tushadigan yoki kirish beradigan hamma yozuvlar ro'yxati; baseline bilan taqqoslanib, har farqning egasi va sababi aniqlanadi."
+  course: defensive
+  lesson: 54
+- term: drop-in
+  uz: "systemd unit'ining asosiy faylini o'zgartirmasdan sozlamasini qo'shadigan yoki almashtiradigan `.d` papkasidagi `.conf` fayl."
+  course: defensive
+  lesson: 54
+- term: authorized_keys
+  uz: "SSH serverida akkauntga kalit bilan kirishga ruxsat berilgan ochiq kalitlar fayli; har qatorda bitta kalit va ixtiyoriy cheklov opsiyalari."
+  course: defensive
+  lesson: 54
+- term: Run kaliti
+  aliases: [Run va RunOnce, Run kalitlari]
+  uz: "Windows registry'sidagi qiymatlari foydalanuvchi login qilganda bajariladigan kalit; `HKLM` hammaga, `HKCU` bitta foydalanuvchiga tegishli."
+  course: defensive
+  lesson: 55
+- term: WMI obunasi
+  uz: "WMI'da hodisa filtri, consumer va ularni bog'lovchi binding'dan iborat yozuv; shart bajarilganda amal avtomatik ishlaydi."
+  course: defensive
+  lesson: 55
+- term: Autoruns
+  uz: "Sysinternals vositasi: Windows'da avtomatik ishga tushadigan joylarni bitta ro'yxatda ko'rsatadi, imzoni tekshiradi."
+  course: defensive
+  lesson: 55
+- term: living off the land
+  aliases: [LOTL, LOLBAS]
+  uz: "Hujumchi begona fayl o'rniga tizimda bor qonuniy vositalardan foydalanishi; nom va imzo bo'yicha aniqlash bu holatda yetmaydi."
+  course: defensive
+  lesson: 56
+- term: script block logging
+  uz: "PowerShell bajarayotgan skript bloklarining mazmunini hodisa logiga (EventID 4104) yozadigan sozlama; maxfiy ma'lumot ham tushishi mumkin."
+  course: defensive
+  lesson: 56
+- term: Protected Event Logging
+  uz: "Windows logiga yoziladigan maxfiy mazmunni ochiq kalit bilan shifrlash imkoniyati; script block logging bilan birga tavsiya etiladi."
+  course: defensive
+  lesson: 56

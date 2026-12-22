@@ -2802,6 +2802,14 @@ export const soc = (() => {
       "T1543|Create or Modify System Process|45|File Modification,Command Execution,Service Creation,Process Creation,Windows Registry Key Modification",
       "T1566.001|Spearphishing Attachment|2|Application Log Content,Process Creation,File Creation,Network Connection Creation,Network Traffic Flow",
       "T1003.001|LSASS Memory|8|Process Access,Process Creation,File Creation,User Account Metadata,Windows Registry Key Modification",
+      "T1546|Event Triggered Execution|45|Scheduled Job Creation,WMI Creation,Windows Registry Key Modification,Process Creation,File Metadata",
+      "T1574|Hijack Execution Flow|36|Process Creation,Module Load,Windows Registry Key Modification,File Creation,File Modification",
+      "T1036.005|Match Legitimate Resource Name or Location|6|Process Creation,File Creation,File Access,Process Modification,File Metadata",
+      "T1546.003|Windows Management Instrumentation Event Subscription|45|WMI Creation,Process Creation,Module Load",
+      "T1546.004|Unix Shell Configuration Modification|45|File Modification,Process Creation,Network Traffic Content",
+      "T1564.003|Hidden Window|6|Process Creation,Windows Registry Key Modification,Command Execution,Process Metadata,File Modification",
+      "T1574.006|Dynamic Linker Hijacking|36|Process Creation,File Creation,Process Metadata,File Modification,Module Load",
+      "T1027.010|Command Obfuscation|6|Process Creation,Command Execution",
       "T1572|Protocol Tunneling|c|Process Creation,Network Connection Creation,Network Traffic Content,Application Log Content,Network Traffic Flow",
     ];
     const tactics = () => pt.attack.tactics() as { id: string; short: string; name: string; uz: string }[];
@@ -4486,8 +4494,8 @@ export const soc = (() => {
       ];
       const current = baseline.map((x) => (x.name === "GoogleUpdater" ? { ...x, hash: "41b7a09c5d2e6f13" } : x)).concat([
         w("service", "WinHelpSvc", `${svc}\\WinHelpSvc`, "C:\\Windows\\Temp\\whsvc.exe"),
-        w("run-key", "Yangilovchi", `${run}\\Yangilovchi`, "C:\\Users\\s.toirova\\AppData\\Roaming\\yangilovchi.exe", { user: "s.toirova" }),
-        w("task", "OneDriveSync", "\\OneDriveSync", "C:\\Users\\Public\\sync.vbs", { user: "s.toirova" }),
+        w("run-key", "Yangilovchi", `${run}\\Yangilovchi`, "C:\\Users\\f.olimova\\AppData\\Roaming\\yangilovchi.exe", { user: "f.olimova" }),
+        w("task", "OneDriveSync", "\\OneDriveSync", "C:\\Users\\Public\\sync.vbs", { user: "f.olimova" }),
         w("wmi", "SysFilter", "root\\subscription\\__EventFilter.Name=\"SysFilter\"", "C:\\ProgramData\\wm.exe"),
       ]);
       return { host: "ws-115", baseline, current };
