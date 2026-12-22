@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Birlashtirishda ikki elementning kaliti teng bo'lsa, barqaror merge sort qaysi qoidadan foydalanadi?"
     options:
-      - "O'ngdagisini oladi: teng elementlar o'ng yarmidan chiqadi"
-      - "Qaysi biri ekani farq qilmaydi: barqarorlik rekursiya tuzilishidan keladi"
-      - "Ikkalasini birdan chiqarib yozadi"
-      - "Chapdagisini oladi: chap yarmi kirishda oldin kelgan, nisbiy tartib saqlanadi"
+      - "O'ngdagisini oladi: o'ng yarmi keyin kelgani uchun ustun"
+      - "Farqi yo'q: barqarorlikni rekursiya tuzilishi o'zi ta'minlaydi"
+      - "Ikkalasidan bittasini oladi, ikkinchisini takror deb tashlaydi"
+      - "Chapdagisini oladi: u kirishda oldin kelgan, tartib saqlanadi"
     answer: 3
     explain: "Chap yarmi massivda o'ng yarmidan oldin turgan. Teng kalitda chapdagini oldin yozsak, teng elementlarning boshlang'ich nisbiy tartibi saqlanadi. O'ngdagini olish teng elementlarni teskari tartibga tushiradi (mashqdagi starter shunday). Rekursiya tuzilishi barqarorlikni o'zi kafolatlamaydi: bitta noto'g'ri taqqoslash (`<` o'rniga `<=`) uni buzadi."
   - q: "n = 1 000 000 uchun top-down merge sort rekursiyasi nechta daraja chuqurlikka tushadi (barg darajasini hisobga olmasdan, bo'linishlar)?"
     options:
-      - "10"
+      - "10: log2(1 000 000) ikkiga bo'linadi, ikki tomon bor"
       - "20: log2(1 000 000) = 19.9, yuqoriga yaxlitlanadi"
-      - "1000"
-      - "500 000"
+      - "1000: daraja soni 1 000 000 ning kvadrat ildiziga teng"
+      - "500 000: har daraja ikkita elementni bitta juftlaydi"
     answer: 1
     explain: "Har bo'linishda masala hajmi ikki baravar kamayadi. 2^19 = 524 288 < 1 000 000 <= 2^20 = 1 048 576, demak 20 ta daraja. Shu sabab rekursiya steki muammo emas (JS'da bir necha ming kadr chegarasidan ancha past) va umumiy ish 20 ta daraja * har darajada n. 500 000 va 1000 chiziqli yoki kvadrat ildiz tartibidagi chuqurlik, merge sort'da bunday emas."
   - q: "Uzunligi 5 va 6 bo'lgan ikkita saralangan massivni birlashtirishda eng ko'pi bilan nechta taqqoslash bo'ladi?"
     options:
-      - "11"
-      - "10: har taqqoslashdan keyin bitta element chiqadi va oxirgisi taqqoslashsiz qoladi"
-      - "30"
-      - "6"
+      - "11: n + m, har bir element uchun bittadan taqqoslash"
+      - "10: n + m - 1, oxirgi element taqqoslashsiz ko'chadi"
+      - "30: n * m, har element ikkinchisining hammasi bilan"
+      - "5: min(n, m), kalta massiv tugagach ish to'xtaydi"
     answer: 1
     explain: "Har taqqoslash bitta elementni chiqishga yozadi. Bitta massiv tugashi bilan qolgani taqqoslashsiz ko'chiriladi, shuning uchun taqqoslashlar n + m - 1 = 10 dan oshmaydi (eng yomon holat: massivlar navbatma-navbat chiqadi). Eng yaxshi holatda min(n, m) = 5: bir massivning hamma elementi ikkinchisidan kichik. 11 hamma elementlar taqqoslashga muhtoj deb o'ylaydi, 30 esa har juftlikni (5 * 6) solishtiradi."
   - q: "Nega merge sort'ni oddiy usulda joyida (O(1) qo'shimcha xotirada) birlashtirib bo'lmaydi?"
     options:
-      - "Natijani kirish ustiga yozsak, hali o'qilmagan elementlarni ustidan yozib yuboramiz: shuning uchun natija uchun alohida joy (buffer) kerak"
-      - "Saralash joyida bo'lishi nazariy jihatdan mumkin emas"
-      - "Rekursiya doim O(n) stek talab qiladi"
-      - "JS massivlari o'zgartirilishi mumkin emas"
+      - "Kirish ustiga yozsak, hali o'qilmagan elementlar yo'qoladi"
+      - "Joyida saralash nazariy jihatdan hech bir algoritmda mumkin emas"
+      - "Rekursiya steki O(n) joy oladi, shuning uchun O(1) ga erishilmaydi"
+      - "JS massivlari o'zgarmas, har yozuv yangi massiv hosil qiladi"
     answer: 0
     explain: "Birlashtirishda chiquvchi element joyi hali birlashtirilmagan kirish elementi turgan joy bilan to'qnashadi: a[k] ga yozsak, hali o'qilmagan a[j] yo'qoladi. Buffer buni hal qiladi. Joyida birlashtiradigan murakkab algoritmlar bor, lekin ular ancha murakkab va sekin. Rekursiya steki O(log n), O(n) emas. Saralash joyida bo'lishi mumkin (heap sort, quick sort), JS massivlari esa o'zgaruvchan."
   - q: "Massiv allaqachon saralangan. Oddiy top-down merge sort (`a[mid - 1] <= a[mid]` tekshiruvisiz) qancha vaqt oladi?"
     options:
-      - "O(n): hamma narsa saralanganini aniqlaydi"
-      - "O(1)"
-      - "Theta(n log n): har birlashtirish baribir ishlaydi, faqat taqqoslashlar kamroq ((n log n) / 2 atrofida)"
-      - "O(n^2)"
+      - "O(n): algoritm massiv saralanganini o'zi aniqlab, to'xtaydi"
+      - "O(1): saralangan kirishda rekursiya darhol qaytib ketadi"
+      - "Theta(n log n): har darajada birlashtirish baribir ishlaydi"
+      - "O(n^2): saralangan kirish merge sort uchun eng yomon holat"
     answer: 2
     explain: "Oddiy merge sort kirishning tuzilishini ko'rmaydi: har daraja n ta elementni qayta yozadi, jami n log n yozuv. Saralangan kirishda taqqoslashlar ham eng kam (har birlashtirishda faqat chap yarmi tugaguncha), n log n / 2 atrofida. `a[mid - 1] <= a[mid]` tekshiruvi qo'shilsa har birlashtirish O(1) ga tushadi va jami O(n) bo'ladi. Eng yomon holat hech qachon n log n dan oshmaydi, shuning uchun O(n^2) emas."
   - q: "Nega merge sort bog'langan ro'yxat (linked list) saralash uchun juda mos?"
     options:
-      - "Chunki list'da binary search ishlaydi"
-      - "Chunki list'da rekursiya kerak emas"
-      - "Chunki list'da quick sort ishlamaydi"
-      - "Birlashtirishda tugunlarni qayta ulash yetadi (qo'shimcha buffer kerak emas), o'rtani esa slow/fast pointer bilan topish mumkin, indekslab kirish shart emas"
+      - "Chunki list'da o'rtani binary search bilan O(log n) da topish mumkin"
+      - "Chunki list'da merge sort rekursiyasiz va bo'lishsiz bir o'tishda ishlaydi"
+      - "Chunki list'da indeks yo'q, quick sort esa indekssiz umuman ishlay olmaydi"
+      - "Tugunlarni qayta ulash yetadi, o'rtani esa slow/fast pointer bilan topsa bo'ladi"
     answer: 3
     explain: "Merge uchun ketma-ket o'qish yetadi, bu list'ga mos. Elementlarni ko'chirish o'rniga tugunlar havolalarini o'zgartiramiz, shuning uchun O(1) qo'shimcha xotira (rekursiyasiz bottom-up variantda). Bo'lish uchun o'rtani fast/slow pointer bilan topamiz (17-dars). Quick sort list'da ishlaydi, lekin pivot tanlash va partition noqulay. Binary search list'da ishlamaydi, bu merge sort'ga aloqasi yo'q."
 task:

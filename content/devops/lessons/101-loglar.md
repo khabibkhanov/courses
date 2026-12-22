@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Servis `timeout for device dev-13 after 3000ms` kabi matn log yozadi. Bir soatdagi timeout'larni qurilma bo'yicha sanash kerak. Nega bu qiyin, JSON log bilan esa qanday osonlashadi?"
     options:
-      - "Matn log'da vaqt yo'q, JSON'da bor"
-      - "Qurilma ID'si va davomiylik erkin matn ichida: har format uchun regex yozish va uni xabar matni o'zgarganda yangilash kerak. JSON'da `deviceId` va `duration_ms` alohida maydon, so'rov to'g'ridan-to'g'ri ularga yoziladi"
-      - "Matn log'ni Loki o'qimaydi"
-      - "JSON log'ni faqat Elasticsearch o'qiydi"
+      - "Matn log'da vaqt tamg'asi bo'lmaydi; JSON log'da u `time` maydonida turgani uchun sanash mumkin"
+      - "ID matn ichida, regex kerak; JSON'da u alohida maydon, so'rov unga yoziladi"
+      - "Loki matn log qatorlarini qabul qilmaydi; JSON'ga o'tilgandan keyingina ularni sanash mumkin"
+      - "Matn log'ni regex bilan ham ajratib bo'lmaydi; JSON'da esa har maydon avtomatik label bo'ladi"
     answer: 1
     explain: "Struktura yozish paytida beriladi, o'qish paytida regex bilan tiklanmaydi. Matn xabarining so'zlari o'zgarsa (`timed out` o'rniga `timeout`) hamma regex buziladi. JSON maydon nomlari esa shartnoma. Vaqt har ikki holda ham bor, Loki esa matnni ham o'qiydi, lekin maydon bo'yicha filtrlay olmaydi."
   - q: "pino log'ida `\"level\":50`. Jamoa `level >= 40` filtri bilan qidiryapti. Qaysi darajalar tushadi?"
     options:
-      - "Faqat error"
-      - "info, warn va error"
-      - "debug dan boshlab hammasi"
+      - "Faqat error (50), chunki filtr eng yaqin darajani oladi"
+      - "info (30), warn (40) va error (50)"
+      - "debug (20) dan boshlab barcha yuqori darajalar"
       - "warn (40), error (50) va fatal (60)"
     answer: 3
     explain: "pino darajalari: trace 10, debug 20, info 30, warn 40, error 50, fatal 60. Son bo'lgani uchun `>=` solishtirish ishlaydi. Matn darajalar (`\"warn\"` < `\"error\"` satr sifatida) bunday emas: alifbo tartibi daraja tartibi bilan mos kelmaydi. Shuning uchun pino son saqlaydi va label'ga kerak bo'lsa formatter bilan nomga aylantiriladi."
   - q: "Fastify logida `request completed` satrida `trace_id` bor, lekin shu so'rovning `incoming request` satrida yo'q. `trace_id` `mixin` va AsyncLocalStorage orqali qo'shiladi. Eng ehtimol sabab?"
     options:
-      - "Fastify `incoming request` ni `onRequest` hook'laridan oldin yozadi: AsyncLocalStorage kontekst'i hali o'rnatilmagan, mixin bo'sh obyekt qaytaradi. Kontekstni hook'larga qadar o'rnatish kerak (masalan, `genReqId` yoki server darajasidagi middleware'da) yoki bu satrni `reqId` bilan bog'lash kifoya"
-      - "pino birinchi satrga mixin qo'llamaydi"
-      - "`traceparent` sarlavhasi faqat oxirgi javobda yuboriladi"
-      - "Bu satr debug darajasida, shuning uchun maydonlar yo'q"
+      - "`incoming request` kontekst o'rnatilishidan oldin yoziladi, mixin bo'sh obyekt qaytaradi"
+      - "pino har so'rovning birinchi log satriga mixin qo'llamaydi, chunki u hali child logger emas"
+      - "`traceparent` sarlavhasi faqat javob bilan keladi, shuning uchun boshida trace_id yo'q"
+      - "`incoming request` debug darajasida yoziladi, mixin esa info va undan yuqorida ishlaydi"
     answer: 0
     explain: "Real tekshiruvda aynan shu ko'rindi: 4 satrdan `incoming request` da trace_id yo'q, qolganlarida bor. mixin har log chaqiruvida ishlaydi, lekin ALS kontekst'i `onRequest` hook'ida o'rnatilgan; Fastify esa kiruvchi so'rov satrini undan oldin yozadi. Satr info darajasida edi (30), pino mixin'ni har satrga qo'llaydi."
   - q: "Jamoa Loki'da tez qidirish uchun `reqId` ni label qildi (har so'rovda yangi qiymat). Bir hafta o'tib ingest to'xtab qoldi. Nima bo'ldi va to'g'ri yo'l qaysi?"
     options:
-      - "Label sodda qidirishni tezlashtiradi; muammo tarmoqda"
-      - "reqId juda uzun, uni qisqartirish kerak"
-      - "Har noyob label to'plami alohida stream; reqId millionlab stream hosil qiladi (stream limiti oshadi, indeks va chunk'lar maydalashadi). reqId log qatorida qoladi, qidiruv `|= \"req-9c01\"` yoki `| json | reqId=\"...\"` bilan, label'lar esa kam va chegaralangan (app, namespace, env)"
-      - "Loki faqat bitta label qo'llaydi"
+      - "Label qidiruvni tezlashtirgan, to'xtashga esa tarmoq sabab: label'larni saqlab, agent'ni sozlash kerak"
+      - "reqId juda uzun bo'lgani uchun indeks to'lgan: uni 8 belgiga qisqartirib, label sifatida qoldirish kerak"
+      - "Har noyob label to'plami yangi stream ochadi; reqId ni log qatorida qoldirib, matndan qidirish kerak"
+      - "Loki bitta stream'ga bitta label qo'llaydi: `app` ni olib tashlab, faqat reqId ni qoldirish kerak"
     answer: 2
     explain: "Loki indekslari faqat label'lar bo'yicha; label qiymatlari kardinalligi stream sonini belgilaydi (98-darsdagi mantiq, boshqa tizimda). Laboratoriyada 1 000 000 qiymatli label 10 000 000 000 stream beradi va limit ogohlantirishi chiqadi. Qidiruv label'siz, qator filtri bilan bajariladi: u chunk'larni o'qiydi, lekin vaqt va label bilan avval torayadi."
   - q: "Loki'dan bir so'rovning to'rt satri keldi: `db write failed` (error) `points accepted` dan oldin chiqdi. Kodda esa avval qabul qilinadi, keyin yoziladi. Nega tartib teskari ko'rindi va bundan qanday xulosa chiqariladi?"
     options:
-      - "Kod noto'g'ri: error doim oldin yoziladi"
-      - "Loki darajalar bo'yicha tartiblaydi, error birinchi"
-      - "Log vaqti haqiqatda teskari bo'lgan, serverlarning soatlari farq qiladi"
-      - "pino `time` ni millisekundda yozadi va uch satr bir xil millisekundda yozilgan; Loki bir xil vaqtli satrlar orasida yozilgan tartibni kafolatlamaydi. Sabab-oqibat tartibi uchun vaqtga tayanmang: ketma-ketlik raqami, span'lar yoki kodning o'zini ko'ring"
+      - "Kod teskari yozilgan: `db write failed` chiqqani yozish qabuldan oldin boshlanganini isbotlaydi"
+      - "Loki satrlarni daraja bo'yicha saralaydi: error birinchi chiqadi, so'ng info; vaqt bunga ta'sir qilmaydi"
+      - "Serverlar soatlari farq qiladi: bitta so'rov satrlari turli vaqt oladi, shuning uchun NTP'ni sozlash kerak"
+      - "Satrlar vaqti bir xil millisekund, Loki esa ular orasidagi tartibni kafolatlamaydi"
     answer: 3
     explain: "Real tekshiruvda to'rt satrdan uchtasi bir xil nanosekunda (1797395556513000000) bilan keldi. Ms aniqlik yuqori tezlikdagi kodda yetmaydi. Daraja bo'yicha tartiblash Loki'da yo'q, bitta server soati ham o'zgarmaydi. Shuning uchun log tahlilida 'qaysi biri oldin' deb faqat timestamp'ga ishonmang."
   - q: "Servis `Authorization` sarlavhasini va `deviceToken` ni logga tasodifan yozadi. Eng ishonchli himoya qaysi?"
     options:
-      - "Dasturchilar yodda tutsin: sirlarni log qilmaslik"
-      - "Logger darajasida `redact` (yo'llar ro'yxati): qiymat serializatsiya paytida `[REDACTED]` ga almashadi, ya'ni log hech qachon sir bilan chiqmaydi; ustiga log tizimida ham maskalash qatlami"
-      - "Loki'da log'larni o'chirish"
-      - "Log darajasini error ga qo'yish"
+      - "Dasturchilar kelishuvi: sirlarni log qilmaslik, buni code review'da tekshirish"
+      - "Logger'da `redact`: qiymat log'ga yozilishidan oldin `[REDACTED]` ga almashadi"
+      - "Loki'da retention'ni qisqartirish, shunda sirli log'lar tez o'chib ketadi"
+      - "Production'da log darajasini error qilish, shunda sirlar logga tushmaydi"
     answer: 1
     explain: "Inson e'tiboriga tayanish ishonchsiz. pino `redact` yo'llar bo'yicha qiymatni log chiqishidan oldin almashtiradi (real chiqishda `deviceToken` `[REDACTED]`). Faqat yo'llar ro'yxatiga kiritilganlar yashiriladi, shuning uchun yangi maydon ro'yxatdan chiqib qolishi mumkin: pipeline darajasida ham tekshiruv (102-dars) va sirlarni log'ga umuman bermaslik qoidasi kerak. Yo'llarni foydalanuvchi kiritishidan olmang."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`ingest-api` 150 rps qabul qiladi va o'rtacha javob vaqti 200 ms. Little qonuniga ko'ra o'rtacha nechta so'rov bir vaqtda tizim ichida bo'ladi va bu raqam nima uchun kerak?"
     options:
-      - "0.75 ta: 150 ni 0.2 ga bo'lish kerak, bu connection pool o'lchamiga aloqasiz"
-      - "150 ta: har soniyada kelgan so'rovlar soni, bu worker sonini bildiradi"
-      - "30 ta: L = lambda x W; PostgreSQL pool, worker va socket'lar soni shu raqamdan past bo'lsa so'rovlar navbatda kutadi"
-      - "300 ta: javob vaqtini ikkiga ko'paytirish kerak, chunki so'rov kelishi va ketishi bor"
+      - "750 ta: 150 ni 0.2 ga bo'lish kerak, bu kerakli pool o'lchamini beradi"
+      - "150 ta: bir soniyada kelgan so'rovlar soni, bu worker sonini bildiradi"
+      - "30 ta: L = lambda x W; pool va worker soni shundan kam bo'lsa navbat o'sadi"
+      - "60 ta: L = 2 x lambda x W, chunki har so'rov kirishda ham, chiqishda ham sanaladi"
     answer: 2
     explain: "L = lambda x W = 150 x 0.2 = 30. Bu o'rtacha qiymat va uni chegara emas, minimum deb o'qing: pool 30 ta bo'lsa o'rtacha yukda ham navbat paydo bo'ladi, cho'qqida esa ancha ko'p kerak. Boshqa variantlar formulani noto'g'ri qo'llagan: bo'lish yoki ikkiga ko'paytirish Little qonunida yo'q."
   - q: "8 worker, har so'rov o'rtacha 50 ms. CPU grafigi 94% ni ko'rsatmoqda va p99 sekundga yaqin. Jamoa 'CPU hali 100% emas, yetadi' deydi. Nima noto'g'ri?"
     options:
-      - "Navbat modelida kutish vaqti rho 1 ga yaqinlashganda keskin o'sadi: 94% da so'rovlarning 80% dan ko'pi navbatda kutadi, shuning uchun 70-80% atrofida kengaytirish kerak"
-      - "Hech narsa: p99 har doim sekundga yaqin bo'ladi"
-      - "CPU 94% emas, 100% bo'lganda latency o'sa boshlaydi, shu paytgacha kutish bo'lmaydi"
-      - "Faqat GC pauzasi sabab, navbatlar bu yerga aloqasiz"
+      - "rho 1 ga yaqinlashganda kutish keskin o'sadi, shuning uchun 70-80% da kengaytiriladi"
+      - "Hech narsa: p99 sekundga yaqin bo'lishi CPU'ga bog'liq emas, 100% gacha zaxira bor"
+      - "CPU'da kutish faqat 100% dan keyin paydo bo'ladi, shungacha so'rovlar navbatsiz ishlaydi"
+      - "Sekinlik sababi faqat GC pauzasi: 50 ms li so'rovlarda navbat hosil bo'lmaydi"
     answer: 0
     explain: "Laboratoriyada 150 rps uchun rho 0.94 va P(kutish) 0.81. Latency egri chizig'i chiziqli emas: hockey stick shaklida. 100% ga yetmasdan oldin ham kutish qo'shiladi, chunki so'rovlar tasodifiy keladi va worker band bo'lishi mumkin. Shuning uchun p99 'yetadi' deyishdan ancha oldin buziladi."
   - q: "k6'da `constant-vus` (closed model) bilan server 4 baravar sekinlashgan paytda test natijasi 'p99 yaxshi' chiqdi. Open modelda (`constant-arrival-rate`) esa p99 bir necha soniya. Qaysi biri to'g'ri va nega?"
     options:
-      - "Closed model to'g'ri, chunki u haqiqiy foydalanuvchilarga o'xshaydi"
-      - "Ikkalasi bir xil, farq faqat tasodifdan"
-      - "Open model xato: k6 ortiqcha so'rov yuboradi"
-      - "Open model: so'rovlar tizim sekinlashganda ham kelaveradi, closed model esa javobni kutib kamroq yuboradi (coordinated omission) va og'riqni yashiradi"
+      - "Closed model to'g'ri: VU javobni kutgani uchun u real internet trafigiga o'xshaydi"
+      - "Ikkalasi ham to'g'ri: farq tasodifiy, testni ko'p marta takrorlasa yo'qoladi"
+      - "Open model xato: server sekinlashganda k6 ortiqcha so'rov yuborib, p99 ni buzadi"
+      - "Open model: closed model sekin serverga yukni o'zi kamaytirib, og'riqni yashiradi"
     answer: 3
     explain: "Closed modelda VU oldingi iteratsiya tugamaguncha keyingisini boshlamaydi, shuning uchun server sekinlashsa test o'zi yukni kamaytiradi. Real internetdan keladigan trafik (alohida odamlar) server holatiga qaramaydi, shuning uchun ularni arrival-rate bilan modellash aniqroq. Modelda: 100 rps open bilan 6183 so'rov va p99 12 s, closed bilan 4686 so'rov va p99 0.5 s."
   - q: "Servisda timeout 0.5 s va 3 ta retry bor, `queueLimit` yo'q. 10 soniyalik cho'qqi o'tib ketdi, yuk esa normal darajaga qaytdi, lekin throughput nolga yaqin qoldi. Sabab nima?"
     options:
-      - "Retry'lar yangi so'rov yaratadi, navbat esa javobi allaqachon kerak bo'lmagan so'rovlar bilan to'la va worker'lar behuda ishlaydi: tizim o'z-o'zini tiklay olmaydi (retry storm)"
-      - "Autoscaler pod'larni kamaytirdi"
-      - "k6 yuk berishni to'xtatmadi"
-      - "PostgreSQL pool tugadi, boshqa sabab yo'q"
+      - "Retry'lar navbatni behuda ish bilan to'ldiradi va tizim o'zini tiklay olmaydi"
+      - "Autoscaler cho'qqidan keyin pod'larni keskin kamaytirgani uchun sig'im yetmay qolgan"
+      - "k6 cho'qqi tugagandan keyin ham o'sha yukni beradi, shuning uchun navbat bo'shamaydi"
+      - "PostgreSQL pool'idagi ulanishlar cho'qqi paytida yopilib, qayta ochilmay qolgan"
     answer: 0
     explain: "Navbatdagi so'rov mijoz timeout bergandan keyin ham ishlanadi (behuda ish), mijoz esa retry yuboradi. Kirish tezligi haqiqiy yuk plus retry'lar bo'lib qoladi va navbat o'sib boradi. `queueLimit` ortiqchani darhol rad etadi (503), navbat qisqaradi va tizim tiklanadi. Modelda queueLimit 20 bilan 60-soniyada throughput normal."
   - q: "3000 rps cho'qqi, bitta pod 200 rps ko'taradi, 30% zaxira va 3 zona kerak, bitta zona butunlay tushsa ham yetishi shart. Nechta pod?"
     options:
-      - "15: 3000 / 200"
-      - "22: zaxira bilan, zona hisobga olinmaydi"
-      - "33: 22 pod zaxira bilan, qolgan ikki zona ularni ko'tarishi uchun har zonada 11"
-      - "45: har zonada 15"
+      - "15: 3000 / 200, chunki zaxira zonalarning o'zida allaqachon bor"
+      - "22: 3000 / (200 x 0.7), zonalar orasida teng bo'linsa yetadi"
+      - "33: har zonada 11, chunki qolgan ikki zona 22 pod berishi kerak"
+      - "45: har zonada 15, chunki har zona butun cho'qqini o'zi ko'tarishi kerak"
     answer: 2
     explain: "15 ta pod faqat o'rtacha cho'qqi. 30% zaxira bilan 3000 / (200 x 0.7) = 21.4, ya'ni 22. Zona tushganda qolgan ikki zonada 22 ta pod bo'lishi kerak: har zonada 11. Jami 3 x 11 = 33. Bu N+1 zona qoidasi: narx 15 ta podga nisbatan 2.2 baravar."
   - q: "Smoke test nima uchun qilinadi va nega stress testdan oldin keladi?"
     options:
-      - "Smoke test serverni sindirish uchun, stress test esa funksional tekshiruv uchun"
-      - "Kam yukda skript to'g'ri ishlashi va tizim minimal yukda me'yorida ekanini tekshiradi; shundan keyingina kattaroq yuk beriladi, aks holda xato skriptda ekanini bilmay qolasiz"
-      - "Smoke test faqat production'da ishlatiladi"
-      - "Ikkalasi bir xil, faqat nomi farq qiladi"
+      - "Tizimni sindirish nuqtasini topadi, keyin stress test funksiyalarni tekshiradi"
+      - "Kam yukda skript va tizim to'g'ri ishlashini tekshirib, asos yaratadi"
+      - "Uzoq yukda xotira oqishini topadi, shundan keyin stress testga o'tiladi"
+      - "Keskin sakrashga chidamni tekshiradi, shu sababli stress testdan oldin keladi"
     answer: 1
     explain: "k6 hujjatida tavsiya: avval smoke, keyin average-load, so'ng stress, spike, soak va breakpoint. Skript yoki test muhitidagi xato katta yuk testida tizim muammosi bo'lib ko'rinadi va vaqt yo'qotiladi."
 task:

@@ -22,10 +22,10 @@ quiz:
     explain: "Oyna chegarasi `oyna * 8 / RTT`: 65535 * 8 / 0.08 = 6.55 Mbit/s. Link bo'sh bo'lishi bunga ta'sir qilmaydi: bitta ulanish RTT davomida atigi 64 KiB yubora oladi. Yo'qolish bu hisobda yo'q."
   - q: "100 Mbit/s link va 80 ms RTT uchun BDP nechaga teng va bu nimani anglatadi?"
     options:
-      - "100 000 bayt: link bir soniyada shuncha uzatadi"
-      - "80 000 bayt: RTT millisekundlarda sanalgani uchun"
-      - "10 000 000 bayt: bit baytga aylantirilmagan"
-      - "1 000 000 bayt: linkni to'ldirish uchun yo'lda shuncha ma'lumot turishi kerak"
+      - "100 000 bayt: link bir soniya davomida aynan shuncha uzata oladi"
+      - "80 000 bayt: yo'lda RTT'ning har bir millisekundiga 1000 bayt turadi"
+      - "10 000 000 bayt: linkni to'ldirish uchun buferlar shuncha joy olsin"
+      - "1 000 000 bayt: linkni to'ldirishga yo'lda shuncha turishi kerak"
     answer: 3
     explain: "BDP = bandwidth * RTT = 100e6 bit/s * 0.08 s / 8 = 1 000 000 bayt. Oyna shundan kichik bo'lsa quvur to'lmaydi, katta bo'lsa ortiqcha qismi navbatda turadi."
   - q: "Mathis formulasi bo'yicha RTT o'zgarmaganda yo'qolish ehtimoli 4 baravar oshsa, Reno ulanishining tezligi nima bo'ladi?"
@@ -38,34 +38,34 @@ quiz:
     explain: "`throughput = (MSS / RTT) * sqrt(3/2) / sqrt(p)`. p 4 baravar oshsa sqrt(p) 2 baravar oshadi va tezlik yarmiga tushadi. RTT 2 baravar oshsa ham tezlik yarmiga tushadi."
   - q: "Real tbf link'da `SO_RCVBUF` 8 KiB, 32 KiB va 128 KiB bo'lganda `rtt` 7 ms, 25 ms va 99 ms bo'ldi, qabul qiluvchi tezligi esa uchala holatda 9.58 Mbit/s. Bu nimani ko'rsatadi?"
     options:
-      - "Katta oyna tezlikni 14 baravar oshirdi"
-      - "8 KiB oyna ham linkni to'ldirgan edi (BDP juda kichik); undan kattasi faqat navbatni va kechikishni oshirdi"
-      - "tbf noto'g'ri sozlangan: u buferni hisobga olmaydi"
-      - "Bu natija faqat Linux'da bo'ladi, simulyatorda boshqacha"
+      - "Katta oyna linkni 14 baravar tezlashtirdi, buni `rtt` ning o'sishi ko'rsatadi"
+      - "8 KiB ham linkni to'ldirgan; katta oyna faqat kechikishni oshirdi"
+      - "tbf noto'g'ri sozlangan: u oyna o'zgarganda ham buferni hisobga olmayapti"
+      - "Oyna hali ham cheklov: tezlik oshishi uchun buferni 512 KiB qilish kerak"
     answer: 1
     explain: "Bu yo'lning o'z RTT'si millisekundning bir bo'lagi, shuning uchun BDP juda kichik. Oyna BDP dan oshgach, qo'shimcha baytlar bottleneck navbatida turadi: tezlik 9.58 Mbit/s da qoldi, `rtt` esa navbat hisobiga o'sdi. `rwnd_limited` 100% dan 1.5% gacha tushishi ham oyna endi cheklovchi emasligini bildiradi."
   - q: "Simulyatorda BDP 33 paket bo'lgan link'da bitta Reno oqimi uchun bufer 3 paket bo'lganda foydalanish 81%, 33 paket bo'lganda 100% chiqdi. Nega kichik buferda foydalanish tushdi?"
     options:
-      - "Kichik bufer paketlarni tezroq uzatadi va link bo'sh qoladi"
-      - "Reno kichik buferda slow start'ni o'chiradi"
-      - "Yo'qolishdan keyin cwnd yarmiga tushadi; bufer kichik bo'lsa oyna BDP dan pastga tushib, quvur bir muddat to'lmay qoladi"
-      - "Simulyator kichik buferda tasodifiy yo'qolish qo'shadi"
+      - "Kichik bufer paketlarni tezroq uzatib yuboradi va link ko'pincha bo'sh qoladi"
+      - "Reno kichik buferni sezib slow start'ni o'chiradi va oynani sekin oshiradi"
+      - "Yo'qolishdan keyin yarmiga tushgan oyna BDP dan kichik bo'lib, link to'lmaydi"
+      - "Simulyator kichik buferda paketlarga qo'shimcha tasodifiy yo'qolish kiritadi"
     answer: 2
     explain: "Reno yo'qolishdan keyin cwnd'ni yarmiga tushiradi. Bufer BDP ga teng bo'lsa, yarim oyna ham hali quvurni to'ldiradi (bufer bo'shab ulguradi). Bufer kichik bo'lsa yarim oyna BDP dan kichik va link bo'sh qoladi."
   - q: "150 KB lik HTTP javobi 100 Mbit/s linkda, RTT 80 ms bo'lganda simulyatorda 564 ms (7 RTT) oldi. Bandwidth'ni 1 Gbit/s ga oshirsak nima bo'ladi?"
     options:
-      - "Vaqt deyarli o'zgarmaydi: tezlikni slow start'dagi RTT'lar soni belgilaydi"
-      - "Vaqt 10 baravar qisqaradi"
-      - "Vaqt oshadi, chunki katta link ko'proq navbat hosil qiladi"
-      - "Vaqt 0 ga yaqinlashadi"
+      - "Vaqt deyarli o'zgarmaydi: uni slow start RTT'lari belgilaydi"
+      - "Vaqt 10 baravar qisqaradi: uzatish tezligi aynan shuncha marta oshadi"
+      - "Vaqt oshadi: tezroq link slow start'da ko'proq navbat va yo'qolish beradi"
+      - "Vaqt nolga yaqinlashadi: javob birinchi oynaning o'zida ketib bo'ladi"
     answer: 0
     explain: "Qisqa oqim hech qachon linkni to'ldirmaydi: har RTT'da oyna ikki baravar o'sadi va uzatish RTT'larga bo'linadi. Bandwidth emas, RTT'ni qisqartirish (yaqinroq server, CDN, ulanishni qayta ishlatish) yordam beradi."
   - q: "Bitta uzun ulanish 6 Mbit/s beryapti, lekin 8 ta parallel ulanish 8 baravar ko'p beradi. Nimani ko'rsatadi va qachon bu yordam bermaydi?"
     options:
-      - "Link tezligi 6 Mbit/s ekanini; parallel ulanish hech qachon yordam bermaydi"
-      - "Yo'qolish yo'qligini; faqat UDP yordam beradi"
-      - "Qabul qiluvchi 8 ta nusxa xotira ajratgani uchun; bu faqat Windows'da"
-      - "Bitta ulanishni oyna yoki yo'qolish chegaralari cheklayapti, ular har ulanishga alohida; bottleneck link to'lsa parallel ulanish foyda bermaydi va boshqa oqimlar hisobiga ko'proq ulush oladi"
+      - "Link tezligi 6 Mbit/s ekanini; bunda parallel ulanishlar hech qachon yordam bermaydi"
+      - "Yo'lda yo'qolish yo'qligini; bottleneck to'lsa, faqat UDP'ga o'tish yordam beradi"
+      - "Server har ulanishga alohida CPU bergani; bitta yadroli serverda yordam bermaydi"
+      - "Cheklov har ulanishda alohida (oyna, yo'qolish); link to'lsa, parallellik yordamsiz"
     answer: 3
     explain: "Oyna / RTT va Mathis chegaralari har ulanishga alohida qo'llanadi, shuning uchun parallel ulanishlar ularni aylanib o'tadi. Link chegarasi esa umumiy: u to'lgach qo'shimcha ulanishlar faqat boshqalardan ulush oladi."
 task:

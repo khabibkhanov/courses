@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Checkpoint tugadi, uning redo pozitsiyasi 0/5000000 (16 MB segmentlar). Qaysi WAL segmentlari endi crash recovery uchun kerak emas (arxivlash va slot yo'q deb faraz qiling)?"
     options:
-      - "Hamma segmentlar: checkpoint WAL'ni to'liq o'chiradi"
-      - "Redo pozitsiyasi joylashgan segmentdan oldingi segmentlar; shu segment va undan keyingilari kerak"
-      - "Faqat checkpoint yozuvining o'zi joylashgan segment"
-      - "Hech qaysisi: WAL'ni faqat VACUUM tozalaydi"
+      - "Hamma segmentlar: tugagan checkpoint barcha eski va joriy WAL'ni keraksiz qiladi"
+      - "Redo pozitsiyasi turgan segmentdan oldingi hamma eski segmentlar kerak emas"
+      - "Checkpoint yozuvi joylashgan segment: uning vazifasi yozuv bilan tugaydi"
+      - "Hech qaysisi: WAL segmentlarini checkpoint emas, faqat VACUUM bo'shatadi"
     answer: 1
     explain: "Redo pozitsiyasigacha hamma o'zgarish data fayllarda, shuning uchun recovery shu pozitsiyadan boshlanadi. Undan oldingi segmentlar qayta ishlatiladi yoki o'chiriladi (arxivlash yoki replication slot ushlab turmasa). Redo pozitsiyasi joylashgan segment va undan keyingilari kerak bo'lib qoladi. WAL'ni VACUUM emas, checkpoint boshqaradi."
   - q: "Server log'ida har ~25 soniyada 'checkpoint starting: wal' va 'checkpoints are occurring too frequently (25 seconds apart)' chiqmoqda. checkpoint_timeout = 5min. Nima qilish kerak?"
     options:
-      - "checkpoint_timeout ni 30 soniyaga tushirish"
-      - "checkpoint_completion_target ni 0.1 ga tushirish"
-      - "fsync ni o'chirish"
-      - "max_wal_size ni oshirish: checkpoint'lar vaqt bo'yicha emas, WAL hajmi bo'yicha (cause: wal) boshlanmoqda"
+      - "checkpoint_timeout ni 30 soniyaga tushirib, jadvalni logdagiga moslash"
+      - "checkpoint_completion_target ni 0.1 ga tushirib, yozishni tezlatish"
+      - "fsync ni o'chirish: checkpoint tez tugab, ogohlantirish yo'qoladi"
+      - "max_wal_size ni oshirish: checkpoint'larni WAL hajmi boshlatyapti"
     answer: 3
     explain: "'starting: wal' checkpoint WAL hajmi tufayli boshlanganini bildiradi: yozuv yuki 5 daqiqalik intervaldan oldin max_wal_size'dan hisoblangan masofaga yetyapti. Davo: max_wal_size ni oshirish (shunda checkpoint'lar asosan vaqt bo'yicha bo'ladi). timeout'ni kamaytirish checkpoint'larni yanada ko'paytiradi. completion_target'ni kamaytirish I/O ni siqib, tig'izlashtiradi. fsync'ni o'chirish xavfsizlikni buzadi va bu muammoni hal qilmaydi."
   - q: "checkpoint_completion_target = 0.9 va checkpoint_timeout = 5min bo'lsa checkpointer qanday ishlaydi?"
     options:
-      - "Iflos buffer'larni intervalning 90% ga yaqin vaqtigacha, ya'ni 4.5 daqiqa atrofida bir tekis yozib, I/O ni taqsimlaydi"
-      - "Checkpoint'ni 0.9 soniyada tugatishga harakat qiladi"
-      - "Iflos buffer'larning 90% ini yozadi, qolgan 10% keyingi checkpoint'ga qoladi"
-      - "Har checkpoint orasida 0.9 daqiqa kutadi"
+      - "Iflos buffer'larni taxminan 4.5 daqiqaga bir tekis taqsimlab yozadi"
+      - "Har bir checkpoint'ni 0.9 soniya ichida tugatishga harakat qiladi"
+      - "Iflos buffer'larning 90% ini yozadi, qolganini keyingi checkpoint'ga qoldiradi"
+      - "Har checkpoint oldidan 0.9 daqiqa kutib, keyin hammasini yozadi"
     answer: 0
     explain: "Parametr checkpoint yozuvini intervalning ulushi sifatida spread qiladi: 0.9 - intervalning 90% da tugatishga maqsad. Qolgan vaqt checkpoint'ning boshqa ishlari (fsync va yozuv) uchun zaxira. Qiymatni 1.0 qilish checkpoint'larning kechikishiga olib kelishi mumkin. Checkpoint tugaganda hamma iflos buffer yozilgan bo'lishi shart, 90% emas."
   - q: "Laboratoriyada unlogged jadvalga INSERT, so'ng oddiy CHECKPOINT: jadvalning iflos buffer'lari soni o'zgarmadi. Nega, va nima o'zgartiradi?"
     options:
-      - "Checkpoint unlogged jadvalni buzadi, shuning uchun u o'tkazib yuboriladi"
-      - "pg_buffercache faqat logged jadvallarni ko'rsatadi"
-      - "Standart CHECKPOINT unlogged jadvallarning iflos buffer'larini yozmaydi (ular crash'dan keyin baribir tiklanmaydi); CHECKPOINT (FLUSH_UNLOGGED) ularni ham yozadi"
-      - "Iflos buffer'lar faqat background writer yozadi, checkpointer emas"
+      - "Checkpoint unlogged jadvalni buzib qo'ymaslik uchun uni har qanday holda o'tkazadi"
+      - "pg_buffercache unlogged buffer holatini yangilamaydi; VACUUM esa yangilatadi"
+      - "Oddiy CHECKPOINT ularni yozmaydi; CHECKPOINT (FLUSH_UNLOGGED) esa yozadi"
+      - "Iflos buffer'larni checkpointer emas, background writer yozadi; uni sozlash kerak"
     answer: 2
-    explain: "Unlogged jadval WAL yozmaydi va crash'dan keyin bo'shatiladi, shuning uchun checkpoint uning buffer'larini yozishga majbur emas. 19 dagi FLUSH_UNLOGGED opsiyasi buni so'rovga ko'ra yoqadi. Checkpointer logged jadvallarning hamma iflos buffer'ini yozadi, shuning uchun to'rtinchi variant noto'g'ri."
+    explain: "Unlogged jadval WAL yozmaydi va crash'dan keyin bo'shatiladi, shuning uchun checkpoint uning buffer'larini yozishga majbur emas. 19 dagi FLUSH_UNLOGGED opsiyasi buni so'rovga ko'ra yoqadi. Checkpointer logged jadvallarning hamma iflos buffer'ini yozadi, shuning uchun 'faqat background writer yozadi' degan fikr noto'g'ri."
   - q: "Quyidagilardan qaysi biri checkpoint_timeout ni 1 soatga ko'tarishning oqibati?"
     options:
-      - "Crash'dan keyin tiklanish tezlashadi, chunki ma'lumot yaxshiroq siqilgan"
-      - "Full page image'lar ko'proq yoziladi, chunki sahifalar kam 'toza' bo'ladi"
-      - "Hech narsa o'zgarmaydi: tiklash vaqti faqat shared_buffers ga bog'liq"
-      - "Checkpoint'lar kamayadi, FPI va fsync yuki kamayadi, lekin crash recovery uzayadi va WAL uchun disk joyi ko'proq kerak"
+      - "Crash'dan keyin tiklanish tezlashadi, chunki WAL'dagi ma'lumot yaxshiroq siqiladi"
+      - "FPI'lar ko'payadi, chunki uzun intervalda sahifalar ko'proq marta 'toza' bo'ladi"
+      - "Sezilarli o'zgarish bo'lmaydi: tiklash vaqti shared_buffers hajmiga bog'liq"
+      - "FPI va fsync yuki kamayadi, lekin crash'dan keyin tiklanish uzayadi"
     answer: 3
-    explain: "Hujjat: checkpoint'lar orasini ko'paytirish crash recovery vaqtini uzaytiradi (REDO ko'proq WAL'ni qayta o'ynaydi), shu bilan birga FPI hajmi kamayadi, chunki sahifa checkpoint'dan keyin bir marta nusxa oladi. Birinchi variant teskari, ikkinchisi ham: FPI kamayadi, ko'paymaydi. Tiklash vaqti redo masofasiga bog'liq."
+    explain: "Hujjat: checkpoint'lar orasini ko'paytirish crash recovery vaqtini uzaytiradi (REDO ko'proq WAL'ni qayta o'ynaydi) va WAL uchun disk joyi ko'proq kerak bo'ladi, shu bilan birga FPI hajmi kamayadi, chunki sahifa checkpoint'dan keyin bir marta nusxa oladi. Tiklanish tezlashmaydi va FPI ko'paymaydi. Tiklash vaqti redo masofasiga bog'liq."
   - q: "max_wal_size = 1GB, checkpoint_completion_target = 0.9, segment 16 MB. Manba kodiga ko'ra WAL hajmi bo'yicha checkpoint necha segmentdan keyin so'raladi?"
     options:
-      - "33 segment: 64 / (1 + 0.9) ni pastga yaxlitlash"
-      - "64 segment: 1 GB to'lganda"
-      - "32 segment: 64 / 2"
-      - "58 segment: 64 x 0.9"
+      - "33 segment: 64 / (1 + 0.9), pastga yaxlitlab"
+      - "64 segment: 1 GB to'liq to'lgan paytda so'raladi"
+      - "32 segment: 64 / 2, ya'ni yarmi to'lgan paytda"
+      - "57 segment: 64 x 0.9, pastga yaxlitlanadi"
     answer: 0
     explain: "CalculateCheckpointSegments: max_wal_size segmentlarda / (1 + checkpoint_completion_target), pastga yaxlitlanadi. Sabab: checkpoint davomida ham WAL yoziladi (target x checkpoint oralig'i), shuning uchun checkpoint boshlangandan tugaguncha umumiy WAL max_wal_size'dan oshmasligi kerak. Shuning uchun max_wal_size 'soft limit'."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Naive diametr: har bir tugun uchun height(left) va height(right) ni alohida rekursiya bilan hisoblaymiz. n tugunli zanjirga o'xshash daraxtda jami necha tugun tashrifi bo'ladi?"
     options:
-      - "O(n), chunki har bir tugun faqat bir marta ko'riladi"
-      - "O(n log n)"
-      - "O(n^2): har bir tugun uchun uning butun qism daraxti qayta ko'riladi, yig'indi (n-1) + (n-2) + ... + 0"
-      - "O(2^n)"
+      - "O(n): har bir tugun butun hisob davomida bir marta ko'riladi"
+      - "O(n log n): har tugundan faqat log n balandlikkacha tushiladi"
+      - "O(n^2): har tugunning butun qism daraxti qaytadan ko'riladi"
+      - "O(2^n): har tugunda ikkita rekursiya ishni ikkilantiradi"
     answer: 2
     explain: "height(v) v ning qism daraxtini to'liq aylanadi. Zanjirda qism daraxt o'lchamlari n-1, n-2, ..., 0, yig'indi n(n-1)/2. Darsdagi o'lchovda n = 2000 uchun 1 999 000 tashrif, bitta o'tishlik yechimda esa 2000. Perfect daraxtda yig'indi n log n atrofida, shuning uchun yomonlik daraxt shakliga bog'liq."
   - q: "Quyidagi usul diametrni (eng uzun yo'l, qirralarda) topishga urinadi: faqat ildiz uchun height(left) + height(right) + 2. Qaysi daraxtda xato beradi?"
     options:
-      - "Perfect daraxtda"
-      - "Bitta tugundan iborat daraxtda"
-      - "Ildizning bitta bolasi bor daraxtlarda"
-      - "Eng uzun yo'l ildizdan o'tmaydigan daraxtda: chap qism daraxtning o'zida chuqur va keng shox bor"
+      - "Perfect daraxtda, chunki unda eng uzun yo'llar juda ko'p"
+      - "Bitta tugunli daraxtda, chunki formula u yerda 2 beradi"
+      - "Ildizning bitta bolasi bor har qanday daraxtda xato beradi"
+      - "Eng uzun yo'li ildizdan o'tmaydigan daraxtda xato beradi"
     answer: 3
     explain: "Eng uzun yo'l ildiz orqali o'tishi shart emas: u har qanday tugunda 'burilishi' mumkin. Shuning uchun har bir tugunni 'eng baland tugun' (yo'lning eng yuqori nuqtasi) deb ko'rib, height(left) + height(right) + 2 ni hisoblab, maksimumni olamiz. Faqat ildiz uchun hisoblash chap yoki o'ng qism daraxt ichidagi uzun yo'lni o'tkazib yuboradi."
   - q: "Max path sum (ixtiyoriy tugundan tugungacha) yechimida boladan kelgan 'gain' nega max(0, gain) bilan olinadi?"
     options:
-      - "Yo'l qiymati manfiy bo'lgan shoxga kirmasdan to'xtash mumkin: manfiy gain umumiy yig'indini faqat kamaytiradi"
-      - "Rekursiya manfiy sonlar bilan ishlamaydi"
-      - "Yo'l har doim barg bilan tugashi kerak, shuning uchun 0 qo'shamiz"
-      - "Yig'indi hech qachon manfiy bo'lmasligi uchun"
+      - "Manfiy shoxni olmaslik mumkin: u yo'l yig'indisini faqat kamaytiradi"
+      - "Rekursiya manfiy qaytarma qiymatlarni to'g'ri birlashtira olmaydi"
+      - "Yo'l bargda tugashi shart, 0 esa barg ostidagi null qiymatini bildiradi"
+      - "Masala shartiga ko'ra eng katta javob hech qachon manfiy bo'lmaydi"
     answer: 0
     explain: "Yo'lni istalgan tugunda to'xtatish mumkin, shuning uchun bola shoxi yig'indiga manfiy hissa qo'shsa, uni umuman olmaymiz (hissa 0). Bu yo'l faqat bitta tugundan iborat bo'lishi mumkinligini ham beradi: barcha qiymatlar manfiy bo'lsa, javob eng katta (nolga eng yaqin) qiymat bo'ladi, nol emas. Javobni 0 dan boshlab maksimallashtirsak, bu holat buziladi."
   - q: "hasPathSum(root, target) (ildizdan bargga yo'l yig'indisi target ga teng bormi) yozilgan: `if (node === null) return remaining === 0;`. Qaysi kirishda yolg'on 'true' beradi?"
     options:
-      - "Ildizning faqat bitta bolasi bor va ildiz qiymati target ga teng: yo'l bargda emas, 'null' o'rnida to'xtagan"
-      - "Perfect daraxtda"
-      - "Hamma qiymatlar manfiy bo'lganda"
-      - "Bo'sh daraxtda"
+      - "Ildizda bitta bola bor va ildiz qiymati target'ga teng bo'lganda"
+      - "Daraxt perfect bo'lib, target bitta barg yo'lining yig'indisi bo'lganda"
+      - "Daraxtdagi barcha qiymatlar manfiy va target ham manfiy son bo'lganda"
+      - "Daraxt bo'sh bo'lib, so'ralgan target noldan farqli son bo'lganda"
     answer: 0
     explain: "Ildiz 5, faqat chap bolasi bor, target = 5 bo'lsin. Ildizdan keyin o'ng null ga tushganda remaining = 0 bo'ladi va funksiya true qaytaradi, holbuki 5 bargda tugamaydi: bu ildizdan bargga yo'l emas. To'g'ri shart: tugun barg (ikkala bola null) va remaining shu tugun qiymatiga teng. Bo'sh daraxt esa false bo'lishi kerak."
   - q: "Quyidagilardan qaysi biri 'yuqoridan pastga' (parametr uzatiladigan) naqshga mos?"
     options:
-      - "Daraxt balandligi"
-      - "Qism daraxtdagi tugunlar soni"
-      - "Ildizdan joriy tugungacha yo'l yig'indisi yoki joriy chuqurlik"
-      - "Diametr"
+      - "Daraxt balandligini bolalar balandligidan hisoblash"
+      - "Qism daraxtdagi tugunlar sonini yig'ib chiqish"
+      - "Ildizdan tugungacha yo'l yig'indisini uzatish"
+      - "Diametrni bolalarning balandliklari orqali topish"
     answer: 2
     explain: "Ildizdan joriy tugungacha ma'lumot (yo'l yig'indisi, chuqurlik, yuqoridagi chegaralar) otadan bolaga parametr sifatida uzatiladi. Balandlik, o'lcham, diametr bolalarning natijasiga bog'liq, ular qaytarma qiymat bilan pastdan yuqoriga yig'iladi (postorder)."
   - q: "Prefix sum bilan 'pastga yo'llar soni' yechimida tugundan chiqishda seen[prefix] ni 1 ga kamaytiramiz. Agar kamaytirmasak nima bo'ladi?"
     options:
-      - "Hech narsa: baribir to'g'ri javob chiqadi"
-      - "Boshqa shoxdagi tugunlar bu prefiksni o'z ajdodi deb hisoblaydi va yo'l bo'lmagan juftliklarni sanaydi"
-      - "Dastur cheksiz rekursiyaga tushadi"
-      - "Faqat bargda xato bo'ladi"
+      - "Hech narsa: prefikslar noyob bo'lgani uchun javob baribir to'g'ri chiqadi"
+      - "Boshqa shoxdagi prefiks ajdodniki deb olinib, mavjud bo'lmagan yo'llar sanaladi"
+      - "Dastur cheksiz rekursiyaga tushadi, chunki seen ichidagi sonlar kamaymaydi"
+      - "Faqat bargda tugaydigan yo'llar ikki marta sanaladi, qolganlari to'g'ri chiqadi"
     answer: 1
     explain: "seen faqat joriy ildizdan-tugungacha yo'ldagi prefikslarni saqlashi kerak. Shoxdan chiqqach prefiksni o'chirmasak, qo'shni shoxdagi tugun boshqa shoxdagi prefiksni ajdod yo'li deb sanab, mavjud bo'lmagan yo'llarni qo'shadi. Bu backtracking: kirishda qo'shamiz, chiqishda olib tashlaymiz (34-dars)."
 task:

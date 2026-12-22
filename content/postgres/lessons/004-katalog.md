@@ -14,49 +14,49 @@ sources:
 quiz:
   - q: "Jadvalda faqat bitta indeks bor edi. DROP INDEX bajarilgach `select relhasindex from pg_class where oid = 'lone'::regclass` hamon `t` qaytardi. Nega?"
     options:
-      - "DROP INDEX bajarilmagan: u tranzaksiya oxirida kuchga kiradi"
-      - "Bu PostgreSQL xatosi; relhasindex har doim aniq bo'lishi kerak"
-      - "Katalog keshi eskirgan, sessiyani qayta ulash kerak"
-      - "relhasindex kech yangilanadigan bayroq: CREATE INDEX uni qo'yadi, DROP INDEX o'chirmaydi, uni VACUUM topgach tozalaydi (race condition'lardan qochish va concurrency uchun)"
+      - "DROP INDEX hali kuchga kirmagan: u indeksni navbatdagi checkpoint paytida o'chiradi"
+      - "Bu PostgreSQL'dagi xato: relhasindex har qanday paytda aniq qiymat ko'rsatishi shart"
+      - "Sessiyaning katalog keshi eskirgan: qayta ulangan mijoz darhol `f` qiymatini ko'radi"
+      - "relhasindex kech yangilanadi: DROP INDEX uni o'chirmaydi, keyinroq VACUUM uni tozalaydi"
     answer: 3
     explain: "Hujjatga ko'ra pg_class dagi bir nechta bool bayroq 'lazily' ushlab turiladi: ular to'g'ri holatda rost ekani kafolatlanadi, lekin holat o'zgarganda darhol yolg'onga qaytmaydi. Laboratoriyada VACUUM'dan keyin relhasindex f bo'ldi. Shu sababli 'indeksi yo'q jadvallar' ni topishda bu bayroqqa tayanib bo'lmaydi: pg_index yoki pg_constraint dan foydalaning."
   - q: "`select attnum, attname from pg_attribute where attrelid = 'orders'::regclass` natijasida attnum = -1, -2, ..., -6 qatorlar chiqdi (ctid, xmin, cmin, xmax, cmax, tableoid). Ular nima?"
     options:
-      - "Bu jadvalning tizim ustunlari: har jadvalda bor, hujjatga ko'ra manfiy (ixtiyoriy) raqamlanadi; ular relnatts ga kirmaydi va `select ctid, xmin from orders` bilan o'qiladi"
-      - "O'chirilgan ustunlarning qoldig'i"
-      - "Jadvalga bog'langan indekslarning ustunlari"
-      - "TOAST jadvalining ustunlari"
+      - "Jadvalning tizim ustunlari: ular har bir jadvalda bor va manfiy raqamlar bilan yuritiladi"
+      - "O'chirilgan ustunlarning qoldig'i: har DROP COLUMN navbatdagi manfiy raqamni oladi"
+      - "Jadvalga bog'langan indekslarning ustunlari: ular manfiy raqam bilan ajratib ko'rsatiladi"
+      - "TOAST jadvalining ustunlari: katta qiymatlar uchun asosiy jadvalga ulab qo'yilgan"
     answer: 0
-    explain: "pg_attribute da har jadval uchun 1 dan boshlanadigan foydalanuvchi ustunlari va manfiy attnum bilan tizim ustunlari (ctid, xmin, xmax, tableoid va boshqalar) bor. relnatts faqat foydalanuvchi ustunlari sonini beradi. O'chirilgan ustun esa musbat attnum bilan qoladi va attisdropped = true bo'ladi. Tizim ustunlari tuple sarlavhasi bilan bog'liq (9-darsda)."
+    explain: "pg_attribute da har jadval uchun 1 dan boshlanadigan foydalanuvchi ustunlari va manfiy attnum bilan tizim ustunlari (ctid, xmin, xmax, tableoid va boshqalar) bor. relnatts faqat foydalanuvchi ustunlari sonini beradi. O'chirilgan ustun esa musbat attnum bilan qoladi va attisdropped = true bo'ladi. Tizim ustunlari tuple sarlavhasi bilan bog'liq (9-darsda). Tizim ustunlarini `select ctid, xmin from orders` kabi nomi bilan o'qish mumkin."
   - q: "`alter table orders drop column note` dan keyin pg_attribute da ustun qatori qoldi: attname = '........pg.dropped.4........', attisdropped = true, relnatts esa hali 5 (to'rtta ustun va o'chirilgan joy). Nega?"
     options:
-      - "DROP COLUMN yangi jadval yasab, eski ma'lumotni qayta yozadi, qator qoldig'i tozalanishni kutadi"
-      - "Fizik tuple'larda o'chirilgan ustunning joyi qoladi; DROP COLUMN jadvalni qayta yozmaydi, faqat ustunni katalogda 'dropped' deb belgilaydi, shuning uchun attnum raqamlari buzilmaydi"
-      - "Katalog o'chirishni qo'llab-quvvatlamaydi, faqat qo'shish mumkin"
-      - "O'chirilgan ustun rollback uchun saqlanadi va tranzaksiya tugagach yo'qoladi"
+      - "DROP COLUMN jadvalni yangidan yozadi, katalogdagi qator esa keyingi VACUUM'ni kutadi"
+      - "Jadval qayta yozilmaydi: ustun katalogda 'dropped' deb belgilanadi, joyi esa qoladi"
+      - "Katalogdan qator o'chirib bo'lmaydi: system catalog'lar faqat qo'shishni qo'llaydi"
+      - "O'chirilgan ustun rollback uchun saqlanadi va tranzaksiya commit bo'lgach yo'qoladi"
     answer: 1
     explain: "Hujjatga ko'ra o'chirilgan ustun jadvalda fizik mavjud, lekin parser uni e'tiborsiz qoldiradi, atttypid nolga tushadi, attlen kabi maydonlar esa tuple'larni o'qishda kerak bo'lgani uchun saqlanadi. Jadval qayta yozilmaydi, shuning uchun DROP COLUMN tez, lekin joy darhol bo'shamaydi. Rollback bilan bog'liq emas: o'chirish commit bo'lgandan keyin ham qator turaveradi."
   - q: "`begin; create table t (a int); select count(*) from pg_class where relname = 't'; rollback;` birinchi count 1, rollbackdan keyin 0 berdi. Bu katalog haqida nimani isbotlaydi?"
     options:
-      - "Katalog xotirada turadi va diskka yozilmaydi"
-      - "Kataloglar oddiy jadvallar va MVCC qoidalariga bo'ysunadi: CREATE TABLE katalogga qator qo'shadi, rollback esa uni ko'rinmas qiladi; shuning uchun DDL tranzaksiyali"
-      - "pg_class ko'rinishi faqat joriy sessiya uchun ishlaydi va doim tozalanadi"
-      - "Rollback jadvalni diskdan darhol o'chiradi, katalog bu bilan bog'liq emas"
+      - "Katalog xotirada turadi va diskka yozilmaydi, shuning uchun rollback uni oson tiklaydi"
+      - "Kataloglar MVCC qoidalariga bo'ysunadigan oddiy jadvallar, shuning uchun DDL tranzaksiyali"
+      - "pg_class joriy sessiyaning vaqtinchalik ko'rinishi: u rollback'da avtomatik tozalanadi"
+      - "Rollback jadval faylini diskdan o'chiradi, count 0 bo'lishining sababi katalogga bog'liq emas"
     answer: 1
     explain: "System catalog'lar ham heap jadvallari va ularning satrlari MVCC bo'yicha ko'rinadi. CREATE TABLE tranzaksiya ichida katalogga qator yozadi, abort bo'lsa o'sha qator hech kimga ko'rinmaydi. Shu tufayli PostgreSQL'da DDL tranzaksiya ichiga o'rab, bekor qilish mumkin. Bu natija keshga yoki sessiyaga xos emas: boshqa sessiya tranzaksiya commit bo'lmaguncha qatorni baribir ko'rmasdi."
   - q: "TRUNCATE dan keyin `pg_class.relfilenode = oid` sharti yolg'on bo'ldi. Bu nima ma'noni anglatadi?"
     options:
-      - "Jadval ob'ekti o'chib yangisi yaratildi: boshqa jadvallardagi foreign key'lar uzildi"
-      - "Katalog buzildi"
-      - "Jadvalning OID'i (ob'ekt identifikatori) o'zgarishsiz qoldi, lekin disk fayli yangisiga almashtirildi: relfilenode - fayl nomi, OID - ob'ektning o'zi"
-      - "relfilenode faqat indekslar uchun ishlaydi"
+      - "Eski jadval ob'ekti o'chib, yangisi yaratildi: boshqa jadvallardagi foreign key'lar uzildi"
+      - "Katalog buzildi: sog'lom bazada relfilenode qiymati jadval OID'iga doim teng turishi shart"
+      - "Jadvalning OID'i o'zgarmadi, disk fayli esa yangisiga almashtirildi: relfilenode fayl nomidir"
+      - "relfilenode indekslarning fayli uchun yuritiladi, jadvalda u ma'nosiz tasodifiy raqamga aylanadi"
     answer: 2
     explain: "OID ob'ektning doimiy shaxsi: view, foreign key va katalogdagi boshqa havolalar shunga bog'langan. relfilenode esa diskdagi fayl nomi va TRUNCATE, VACUUM FULL, REINDEX kabi buyruqlar yangi fayl yaratib, uni o'zgartiradi. Shuning uchun OID o'zgarmaydi, bog'lanishlar buzilmaydi (5-darsda batafsil)."
   - q: "Vazifa: public sxemadagi birlamchi kaliti (PRIMARY KEY) yo'q jadvallarni topish. Qaysi so'rov to'g'ri va eng ishonchli?"
     options:
-      - "`select relname from pg_class where relkind = 'r' and not relhasindex`"
-      - "`select table_name from information_schema.tables where table_type = 'VIEW'`"
-      - "`select relname from pg_class where relkind = 'r' and reltuples = 0`"
+      - "`select relname from pg_class c where relnamespace = 'public'::regnamespace and relkind in ('r','p') and not relispartition and not relhasindex order by relname`"
+      - "`select table_name from information_schema.tables t where table_schema = 'public' and table_type = 'VIEW' and not exists (select 1 from information_schema.table_constraints k where k.table_name = t.table_name and k.constraint_type = 'PRIMARY KEY')`"
+      - "`select relname from pg_class c where relnamespace = 'public'::regnamespace and relkind in ('r','p') and not relispartition and reltuples = 0 order by relname`"
       - "`select relname from pg_class c where relnamespace = 'public'::regnamespace and relkind in ('r','p') and not relispartition and not exists (select 1 from pg_constraint k where k.conrelid = c.oid and k.contype = 'p')`"
     answer: 3
     explain: "Aynan birlamchi kalit pg_constraint da contype = 'p' qatori bilan turadi. relhasindex kech yangilanadi va boshqa indekslarni ham hisoblaydi, reltuples faqat baho (-1 ham bo'lishi mumkin), information_schema.tables view'larni ko'rsatadi. relkind 'p' partitsiyalangan jadvalni ushlaydi, relispartition esa bola partitsiyalarni chiqarib tashlaydi."

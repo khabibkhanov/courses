@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Jamoa har kecha pg_dump oladi. Qaysi vazifani shu backup bilan bajarib bo'lmaydi?"
     options:
-      - "Bitta bazani boshqa serverga ko'chirish"
-      - "Bazani kecha soat 14:04:59 dagi holatiga qaytarish (PITR)"
-      - "Bitta jadvalni tiklash"
+      - "Bitta bazani boshqa serverga ko'chirib, u yerda tiklash"
+      - "Bazani kecha 14:04:59 dagi holatiga qaytarish (PITR)"
+      - "Dump ichidan bitta jadvalni ajratib olib tiklash"
       - "Bazani PostgreSQL'ning yangi major versiyasiga yuklash"
     answer: 1
     explain: "pg_dump dump boshlangan paytdagi bitta snapshot beradi: u WAL arxivi bilan bog'lanmagan, shuning uchun dump va keyingi nuqta o'rtasidagi holatga qaytib bo'lmaydi. PITR uchun base backup va arxivlangan WAL kerak (78-dars). Bitta jadval (-t), bitta baza va yangi versiyaga yuklash esa aynan pg_dump'ning kuchli tomonlari."
   - q: "Fayl darajasidagi backup (pg_basebackup) va pg_dump'ni versiya nuqtai nazaridan solishtiring. Qaysi gap to'g'ri?"
     options:
-      - "Ikkalasi ham istalgan major versiyaga yuklanadi"
-      - "pg_basebackup natijasini yangi major versiyada to'g'ridan-to'g'ri ishga tushirish mumkin"
-      - "Faqat fayl darajasidagi backup arxitekturadan mustaqil"
-      - "pg_dump chiqishi odatda yangi PostgreSQL versiyalariga yuklanadi va boshqa arxitekturaga ham ko'chiriladi. Fayl darajasidagi backup va uzluksiz arxivlash serverning aniq versiyasiga bog'liq"
+      - "Ikkala usulning natijasi ham istalgan major versiyaga muammosiz yuklanadi"
+      - "pg_basebackup nusxasini yangi major versiya serverida to'g'ridan-to'g'ri ishga tushirsa bo'ladi"
+      - "Fayl darajasidagi backup versiya va arxitekturadan mustaqil, pg_dump esa bog'liq"
+      - "pg_dump chiqishi odatda yangiroq versiyaga yuklanadi, fayl backup'i esa yuklanmaydi"
     answer: 3
     explain: "Hujjat: pg_dump chiqishini odatda yangi PostgreSQL versiyalariga yuklash mumkin, fayl darajasidagi backup va uzluksiz arxivlash esa serverning aniq versiyasiga bog'liq. pg_dump yagona usul, u boshqa mashina arxitekturasiga ham ko'chirishga imkon beradi. Shuning uchun major versiya yangilashda mantiqiy dump yoki pg_upgrade ishlatiladi."
   - q: "pg_basebackup -X stream bilan ishga tushirilganda max_wal_senders = 1 bo'lsa nima uchun muammo bo'lishi mumkin?"
     options:
-      - "-X stream backup'ni oqimlash uchun ikkinchi ulanish ochadi: backup uchun bitta va WAL oqimi uchun bitta walsender kerak"
-      - "-X stream hech qachon walsender talab qilmaydi"
-      - "Faqat tar formatda ikkita walsender kerak"
-      - "max_wal_senders faqat standby'larga tegishli"
+      - "`-X stream` ikkinchi ulanish ochadi: backup va WAL oqimiga alohida walsender kerak"
+      - "`-X stream` walsender talab qilmaydi, chunki WAL oxirida arxivdan `restore_command` bilan olinadi"
+      - "Ikkita walsender tar formatda kerak, plain formatda esa WAL backup ulanishining o'zida keladi"
+      - "`max_wal_senders` standby'larga tegishli, pg_basebackup esa oddiy SQL ulanishidan foydalanadi"
     answer: 0
     explain: "Hujjat: server backup uchun kamida bitta walsender va (WAL oqimi ishlatilsa) yana bittasi bilan sozlangan bo'lishi kerak: -X stream (default) ikkita replikatsiya ulanishini ochadi. Bundan tashqari foydalanuvchida REPLICATION huquqi bo'lishi va pg_hba.conf'da replikatsiya ulanishiga ruxsat bo'lishi shart."
   - q: "Katta bazada kechagi to'liq backup bor. Bugun incremental backup olinmoqchi: pg_basebackup --incremental=... xato beradi: WAL summaries topilmadi. Nima kerak edi?"
     options:
-      - "full_page_writes = off bo'lishi kerak edi"
-      - "archive_mode = always bo'lishi kerak edi"
-      - "summarize_wal = on bo'lishi (va wal_summary_keep_time oldingi backup'dan bugungi backup'gacha oraliqni qoplashi) kerak edi"
-      - "pg_dump bilan oldingi backup olinishi kerak edi"
+      - "`full_page_writes = off` bo'lishi kerak edi, aks holda o'zgargan bloklarni ajratib bo'lmaydi"
+      - "`archive_mode = always` kerak edi, chunki incremental backup bloklarni WAL arxividan oladi"
+      - "`summarize_wal = on` va `wal_summary_keep_time` oldingi backup'dan beri oraliqni qoplashi"
+      - "Oldingi to'liq backup pg_dump bilan olinishi kerak edi, chunki incremental unga tayanadi"
     answer: 2
     explain: "Incremental backup server qaysi bloklar o'zgarganini WAL summaries (pg_wal/summaries) orqali biladi. Ular oldingi backup boshlanishidan hozirgi backup boshlanishigacha butun LSN oralig'ini qoplashi shart, aks holda backup muvaffaqiyatsiz. summarize_wal default off, wal_summary_keep_time default 10 kun."
   - q: "pg_dump'ni 8 parallel jarayon bilan tezlatmoqchisiz. Qaysi variant ishlaydi?"
@@ -54,10 +54,10 @@ quiz:
     explain: "Parallel dump faqat directory formatida (-Fd) ishlaydi, chunki bu yagona format bo'lib, unda bir nechta jarayon bir vaqtda yoza oladi. Plain, custom va tar formatlarida -j ishlamaydi. Tiklash esa pg_restore bilan (u ham parallel bo'lishi mumkin)."
   - q: "pg_verifybackup backup'ingizni muvaffaqiyatli tekshirdi. Bundan nima kelib chiqadi?"
     options:
-      - "Fayllar manifestga mos: ko'p muammolar (yetishmayotgan yoki o'zgargan fayl, checksum xatosi) topilmadi. Lekin hujjat baribir test restore'ni tavsiya etadi"
-      - "Backup 100% tiklanadi, test restore kerak emas"
-      - "Backup shifrlangan"
-      - "WAL arxivi ham tekshirildi"
+      - "Fayllar manifestga mos, lekin hujjat baribir test restore qilishni tavsiya etadi"
+      - "Backup 100% tiklanishi isbotlandi, shuning uchun test restore o'tkazish endi kerak emas"
+      - "Backup shifrlangan va butunligi tasdiqlangan, uni kalitsiz o'zgartirib yoki ochib bo'lmaydi"
+      - "Server arxividagi butun WAL ham boshidan oxirigacha tekshirildi va unda bo'shliq yo'q"
     answer: 0
     explain: "pg_verifybackup backup_manifest'dagi fayl ro'yxati, o'lcham va checksum'larni tekshiradi va saqlash yoki foydalanuvchi xatolaridan kelib chiqqan ko'p muammoni topadi. Lekin u ishlayotgan server backup'dan foydalanishda bajaradigan hamma tekshiruvni qamrab ola olmaydi: hujjat test restore va natijaviy baza to'g'riligini tekshirishni baribir talab qiladi."
 task:

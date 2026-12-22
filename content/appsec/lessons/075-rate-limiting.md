@@ -20,50 +20,50 @@ sources:
 quiz:
   - q: "Fixed window limiti: daqiqada 100 so'rov. Mijoz 59-soniyada 100 ta, 61-soniyada yana 100 ta yubordi. Nima bo'ldi?"
     options:
-      - "Ikkinchi paket rad etildi, chunki limit 100"
-      - "Ikkala paket ham o'tdi: 2-3 soniya ichida 200 so'rov, limitning ikki barobari (window chegarasidagi burst)"
-      - "Faqat birinchi 50 so'rov o'tdi"
-      - "Limit daqiqaga emas, soniyaga hisoblanadi"
+      - "Ikkinchi paket rad etildi: 100 talik limit oxirgi 60 soniya bo'yicha hisoblanadi"
+      - "Ikkalasi ham o'tdi: 2-3 soniya ichida 200 so'rov, ya'ni window chegarasidagi burst"
+      - "Ikkala paketdan 50 tadan o'tdi: limit ikki oynaga teng bo'lib taqsimlanadi"
+      - "Deyarli hammasi rad etildi: daqiqalik limit soniyasiga 2 so'rovga bo'linadi"
     answer: 1
     explain: "Fixed window hisoblagichni har oyna boshida nolga tushiradi. Oyna oxiridagi va keyingi oyna boshidagi so'rovlar alohida hisoblanadi, shuning uchun qisqa oraliqda limitning ikki barobarigacha so'rov o'tishi mumkin. Sliding window yoki token bucket buni yumshatadi."
   - q: "Rate limiter kaliti `req.headers['x-forwarded-for']`. Hujumchi nima qiladi va qanday tuzatiladi?"
     options:
-      - "Har so'rovda header qiymatini o'zgartiradi va har safar yangi kalit oladi; tuzatish: faqat ishonchli proxy qo'shgan qiymatni (yoki autentifikatsiyalangan foydalanuvchini) kalit qilish"
-      - "Hech narsa: header server tomonidan qo'yiladi"
-      - "Header'ni o'chiradi; tuzatish: header o'rniga cookie ishlatish"
-      - "Parolni taxmin qiladi; tuzatish: murakkabroq parol"
+      - "Header'ni o'zgartirib yangi kalit oladi; kalit ishonchli proxy qiymati yoki autentifikatsiyalangan ID bo'lsin"
+      - "Hech narsa qila olmaydi: bu header'ni brauzer emas, yo'ldagi proxy qo'yadi, mijoz yoza olmaydi"
+      - "Header'ni yubormay, limiterni butunlay o'chiradi; tuzatish: kalitni header o'rniga cookie'dan olish"
+      - "Header orqali SQL injection qiladi; tuzatish: kalitni Redis'ga yozishdan oldin qo'shtirnoqni ekranlash"
     answer: 0
     explain: "Header'ni mijoz yozishi mumkin; unga ishonish limitni chetlab o'tishga yo'l ochadi. Proxy ortida ishlaganda ishonchli hop'ni aniq belgilash kerak (NestJS hujjati ham adapterda trust proxy sozlashni aytadi)."
   - q: "Login uchun limit faqat 'akkaunt nomi bo'yicha, 5 urinish / 15 daqiqa'. Qaysi yangi muammo paydo bo'ladi?"
     options:
-      - "Parol ro'yxatlari ishlamay qoladi, boshqa muammo yo'q"
-      - "Limit sekinlashadi"
-      - "Foydalanuvchi parolni tiklay olmaydi, chunki IP o'zgaradi"
-      - "Hujumchi ataylab xato parol yuborib, boshqa odam akkauntini bloklashi mumkin (DoS); limitni IP, qurilma belgisi yoki progressiv kechikish bilan birlashtirish kerak"
+      - "Parol ro'yxatlari bilan hujum to'liq to'xtaydi va limitdan yangi muammo kelib chiqmaydi"
+      - "Hisoblagich akkaunt bo'yicha yuritilgani sababli har bir login so'rovi sezilarli sekinlashadi"
+      - "Foydalanuvchi IP'si o'zgarsa, limit uni begona deb topib, parolni tiklashga yo'l qo'ymaydi"
+      - "Birovning akkauntini ataylab bloklash (DoS) mumkin; limit kalitlarini birlashtirish kerak"
     answer: 3
     explain: "Faqat akkaunt kaliti qurbonning akkauntini bloklash vositasiga aylantiradi. Kalitlarni birlashtirish yoki bloklash o'rniga kechikishni oshirish (55-dars) ikkala xavfni kamaytiradi."
   - q: "Redis'da hisoblagich `INCR key` keyin alohida `EXPIRE key 60` bilan yuritiladi. Qaysi nuqson bor?"
     options:
-      - "INCR sekin"
-      - "EXPIRE faqat birinchi so'rovda chaqirilsa va INCR'dan keyin jarayon uzilsa, kalit TTL'siz qoladi va foydalanuvchi doimiy bloklanadi; ikkala amalni bitta atomik skript yoki bitta buyruqda bajarish kerak"
-      - "Redis kalitlarni o'chirib tashlaydi"
-      - "EXPIRE millisekundni qabul qilmaydi"
+      - "`INCR` katta qiymatlarda sekinlashadi, shuning uchun hisoblagichni bazada yuritish kerak"
+      - "Orada uzilsa, kalit TTL'siz qolib, foydalanuvchini doimiy bloklaydi; amallar atomik bo'lsin"
+      - "`EXPIRE` har chaqirilganda hisoblagichni nolga tushiradi, shuning uchun limit ishlamaydi"
+      - "`INCR` yo'q kalitda xato beradi, shuning uchun avval `SET` bilan nol yozish kerak"
     answer: 1
     explain: "Ikki alohida buyruq orasida uzilish yoki race bo'lishi mumkin. Atomik bajarish (Lua skript yoki Redis'ning bitta amali) invariantni saqlaydi: hisoblagich har doim TTL bilan bog'liq."
   - q: "OWASP API4 bo'yicha quyidagilardan qaysi biri rate limiting'dan tashqari, alohida talab qilinadigan nazorat?"
     options:
-      - "Kiruvchi payload o'lchami va satr/massiv uzunligi chegarasi, shuningdek per-request to'lanadigan xizmatlar uchun spending limit yoki billing alert"
-      - "Barcha javoblarni siqish"
-      - "Faqat HTTPS"
-      - "CORS sozlamasi"
+      - "Payload va uzunlik chegaralari, pullik xizmatga xarajat limiti"
+      - "Barcha javoblarni siqib yuborish va statik fayllarni kesh orqali tarqatish"
+      - "Barcha so'rovlarni HTTPS orqali qabul qilib, HSTS sarlavhasini yoqib qo'yish"
+      - "CORS'da faqat o'z domeningizga ruxsat berib, begona originlarni rad etish"
     answer: 0
     explain: "Chastota limiti bitta ingichka o'lchov. Katta tana, cheksiz sahifa yoki pullik SMS integratsiyasi kam so'rov bilan ham katta zarar yetkazadi, shuning uchun o'lcham chegaralari va xarajat limiti ham kerak."
   - q: "Rate limiter ishlatayotgan Redis uzilib qoldi. Login endpoint uchun mantiqiy qaror qaysi?"
     options:
-      - "Hamma so'rovni cheklovsiz o'tkazish, chunki mavjudlik muhim"
-      - "Login uchun fail closed (yoki qattiq mahalliy zaxira limiti), umumiy o'qish endpoint'lari uchun esa mahalliy zaxira limit bilan fail open; qaror endpoint xavfiga qarab ongli tanlanadi"
-      - "Barcha endpoint'larni abadiy bloklash"
-      - "Redis xatosini e'tiborsiz qoldirish"
+      - "Hamma so'rovni cheklovsiz o'tkazish: limiter yordamchi qatlam, mavjudlik muhimroq"
+      - "Login uchun fail closed yoki qattiq zaxira limit: qaror endpoint xavfiga qarab tanlanadi"
+      - "Redis qaytguncha barcha endpoint'larni bloklash: cheklovsiz hech qaysi so'rov xavfsiz emas"
+      - "Redis xatosini ushlab, hisoblagichni nol deb olish: foydalanuvchi buni sezmasligi kerak"
     answer: 1
     explain: "OWASP A10:2025 tranzaksiya o'rtasidagi xatoda hammasini qaytarish (fail closed) ni talab qiladi, limiter uzilishiga uni to'g'ridan-to'g'ri qo'llash esa kursning talqini. Lekin limiter nosozligi sabab butun platformani o'chirib qo'yish ham mavjudlikka zarar. Xavfi yuqori endpoint (login, OTP) uchun yopiq, qolgani uchun mahalliy zaxira limit bilan ochiq qaror odatiy kelishuv (bu muallifning tavsiyasi)."
 task:

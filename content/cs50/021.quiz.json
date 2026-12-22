@@ -15,10 +15,10 @@
     {
       "q": "IRV raundida qolgan nomzodlarda 4, 3, 1 va 1 ovoz bor, faol byulletenlar 9 ta. Darsdagi qoida bo'yicha nima bo'ladi?",
       "options": [
-        "4 ovozli nomzod yutadi: u eng ko'p ovoz oldi",
-        "Durang e'lon qilinadi",
-        "Alifbo bo'yicha birinchi 1 ovozli nomzod chiqariladi",
-        "1 ovozli ikkala nomzod birga chiqariladi va keyingi raund boshlanadi"
+        "4 ovozli nomzod darhol yutadi, chunki u boshqalardan ko'p ovoz olgan",
+        "Durang e'lon qilinadi, chunki hech kim yarmidan ko'p ovoz olmagan",
+        "Alifboda birinchi turgan bitta 1 ovozli nomzod chiqariladi",
+        "1 ovozli ikkala nomzod birga chiqarilib, yangi raund boshlanadi"
       ],
       "answer": 3,
       "why": "4 ovoz 9 ning yarmidan (4.5) ko'p emas. Hamma teng emas, shuning uchun eng kam ovozlilarning hammasi birga chiqariladi."
@@ -26,9 +26,9 @@
     {
       "q": "Ranked pairs da duellar kuchi bo'yicha saralangan: A yutadi B (7), B yutadi C (5), C yutadi A (3), A yutadi D (2). Qaysi duel tashlanadi va kim yutadi?",
       "options": [
-        "C yutadi A tashlanadi, chunki A dan B orqali C ga yo'l bor; g'olib A",
-        "A yutadi D tashlanadi; g'olib C",
-        "Hech biri tashlanmaydi; g'olib aniqlanmaydi",
+        "C yutadi A tashlanadi, chunki A dan C ga yo'l allaqachon bor; g'olib A",
+        "A yutadi D tashlanadi, chunki u eng zaif duel; g'olib C",
+        "Hech biri tashlanmaydi, chunki sikl bor; g'olib aniqlanmaydi",
         "A yutadi B tashlanadi, chunki u sikldagi eng kuchli; g'olib B"
       ],
       "answer": 0,
@@ -37,10 +37,10 @@
     {
       "q": "Lock bosqichida faqat \"teskari strelka allaqachon lock qilinganmi?\" (edge[l][w]) tekshirilsa, qaysi holat o'tkazib yuboriladi?",
       "options": [
-        "Durang juftliklar",
-        "3 va undan ko'p nomzoddan iborat sikllar, masalan C, A, D, C",
-        "Condorcet g'olibi bor holatlar",
-        "Bir xil kuchli duellar"
+        "Teng ovozli, ya'ni durang juftliklar",
+        "3 va undan ko'p nomzodli uzun sikllar",
+        "Condorcet g'olibi mavjud bo'lgan holatlar",
+        "Kuchi bir xil bo'lgan ikkita duel holati"
       ],
       "answer": 1,
       "why": "Bu tekshiruv faqat 2 tugunli siklni topadi. Uzunroq sikl uchun l dan w ga istalgan uzunlikdagi yo'lni rekursiv qidirish kerak."
@@ -48,10 +48,10 @@
     {
       "q": "Arrow teoremasi nimani tasdiqlaydi?",
       "options": [
-        "Ranked pairs eng yaxshi saylov usuli ekanini",
-        "Ikki nomzodli saylovda ham adolatli usul yo'qligini",
-        "Kamida uch variant bo'lsa, tartiblangan byulletenlardan jamiyat tartibini tuzadigan hech bir qoida bir vaqtda hamma tabiiy shartlarni (Pareto, IIA, diktator yo'qligi va boshqalar) bajara olmasligini",
-        "Plurality har doim Condorcet g'olibini tanlashini"
+        "Ranked pairs barcha adolat shartlarini bajaradigan yagona usul ekanini",
+        "Ikki nomzodli saylovda ham adolatli ovoz berish qoidasi yo'qligini",
+        "3+ variantda barcha tabiiy shartlarni bajaradigan qoida yo'qligini",
+        "Plurality usuli Condorcet g'olibi mavjud bo'lsa, har doim uni tanlashini"
       ],
       "answer": 2,
       "why": "Arrow (1951) ko'rsatdiki, 3 va undan ko'p variantda bu shartlar birga bajarilmaydi. Shuning uchun har bir usul qaysidir shartdan voz kechadi."
@@ -70,9 +70,9 @@
     {
       "q": "Juftlik afzalliklari matritsasi 4 nomzod va 15 byulleten uchun nechta `support[x][y]++` amalini bajaradi?",
       "options": [
-        "90: har byulletenda 4 · 3 / 2 = 6 juftlik, 15 · 6",
-        "60: 15 · 4",
-        "240: 15 · 16",
+        "90: 15 byulleten · 6 juftlik",
+        "60: 15 byulleten · 4 nomzod",
+        "240: 15 · 4 · 4 ta katak",
         "15: har byulletenga bitta"
       ],
       "answer": 0,
@@ -81,10 +81,10 @@
     {
       "q": "IRV da 11 ta faol byulleten bor. G'olib bo'lish uchun kamida nechta ovoz kerak?",
       "options": [
-        "5: yarmi",
-        "5.5",
-        "11: hammasi",
-        "6: yarmidan ko'p, ya'ni votes * 2 > 11"
+        "5 ta: 11 ning butun yarmi",
+        "5.5 ta: aniq yarmi yetarli",
+        "11 ta: barcha byulletenlar",
+        "6 ta: `votes * 2 > 11`"
       ],
       "answer": 3,
       "why": "11 / 2 = 5.5, yarmidan ko'p degani kamida 6. Shart butun sonlarda `votes * 2 > active` ko'rinishida yoziladi."
@@ -92,10 +92,10 @@
     {
       "q": "3 saylovchi: A > B > C, B > C > A, C > A > B. Condorcet g'olibi kim?",
       "options": [
-        "A: birinchi saylovchi uni yuqori qo'ygan",
-        "Yo'q: A B dan, B C dan, C A dan 2:1 yutadi (sikl)",
-        "B: o'rtada turadi",
-        "C: oxirgi saylovchi uni yuqori qo'ygan"
+        "A: birinchi saylovchi uni eng yuqoriga qo'ygan nomzod",
+        "Yo'q: juftliklar A, B, C, A siklini hosil qiladi",
+        "B: u har bir byulletenda o'rtacha o'rinni egallab turgan yagona nomzod",
+        "C: oxirgi saylovchi uni eng yuqoriga qo'ygan"
       ],
       "answer": 1,
       "why": "Har juftlikda 2 : 1 hisobi sikl hosil qiladi. Bu Condorcet paradoksi: har saylovchi izchil, lekin ko'pchilik emas."

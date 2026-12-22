@@ -16,12 +16,12 @@ sources:
 quiz:
   - q: "Go 1 compatibility va'dasi aynan nimani kafolatlaydi?"
     options:
-      - "Kompilyatsiya qilingan binary yangi release bilan qayta kompilyatsiyasiz ham ishlayveradi"
-      - "Dasturning tezligi release'lar orasida o'zgarmaydi"
-      - "Go 1 spetsifikatsiyasiga mos yozilgan manba kodi keyingi 1.x release'larda ham kompilyatsiya bo'ladi va to'g'ri ishlaydi (hujjatdagi istisnolardan tashqari)"
-      - "go build va go vet chiqishi release'lar orasida bir xil qoladi"
+      - "Kompilyatsiya qilingan binary yangi release'da ham qayta kompilyatsiyasiz ishlashi kafolatlanadi"
+      - "Dasturning tezligi va xotira sarfi 1.x release'lar orasida hozirgidan yomonlashmasligi kafolatlanadi"
+      - "Spetsifikatsiyaga mos manba kodi keyingi 1.x release'larda ham kompilyatsiya bo'lib ishlaydi"
+      - "go build va go vet chiqishi barcha 1.x release'larda aynan bir xil bo'lib qoladi"
     answer: 2
-    explain: "Kafolat manba kodi darajasida va faqat til hamda standart paketlar uchun. Binary compatibility berilmagan (yangi release'dan keyin qayta kompilyatsiya kerak), performance va toolchain xatti-harakati ham kafolat doirasidan tashqarida."
+    explain: "Kafolat manba kodi darajasida va faqat til hamda standart paketlar uchun, unda hujjatda sanab o'tilgan istisnolar ham bor. Binary compatibility berilmagan (yangi release'dan keyin qayta kompilyatsiya kerak), performance va toolchain xatti-harakati ham kafolat doirasidan tashqarida."
   - q: "Kutubxona o'zining exported struct'iga yangi maydon qo'shdi. Qaysi kod bundan keyin ham kompilyatsiya bo'ladi?"
     options:
       - "geo.Point{Lat: 41.3, Lon: 69.2}"
@@ -40,26 +40,26 @@ quiz:
     explain: "Siyosat: har bir major release o'zidan keyin ikkita yangi major release chiqquniga qadar qo'llab-quvvatlanadi. 1.26 dan keyin faqat 1.27 chiqqan, shuning uchun u hali qo'llab-quvvatlanadi. 1.25 dan keyin 1.26 va 1.27 chiqqan, demak 1.25 endi qo'llab-quvvatlanmaydi."
   - q: "Go 1.21+ toolchain go.mod'ida `go 1.20` yozilgan modulni kompilyatsiya qilyapti. `panic(nil)` ushlanganda `recover()` nima qaytaradi?"
     options:
-      - "Har doim *runtime.PanicNilError, go.mod'dagi versiya bunga ta'sir qilmaydi"
-      - "nil: GODEBUG default'lari go.mod'dagi eski versiyaga moslanadi va panicnil=1 bo'ladi"
-      - "Kompilyatsiya xato bilan to'xtaydi, chunki panic(nil) taqiqlangan"
-      - "Qiymat toolchain versiyasiga emas, faqat GOOS ga bog'liq"
+      - "*runtime.PanicNilError, chunki xatti-harakatni go.mod emas, toolchain versiyasi belgilaydi"
+      - "nil, chunki go.mod'dagi eski versiya sabab panicnil=1 bo'ladi"
+      - "Kompilyatsiya xatosi, chunki Go 1.21 dan boshlab panic(nil) yozish butunlay taqiqlangan"
+      - "Qiymat toolchain versiyasiga emas, dastur qurilayotgan GOOS ga bog'liq"
     answer: 1
     explain: "GODEBUG default'lari uch manbadan olinadi: toolchain default'lari, go.mod'dagi go versiyasiga moslash va //go:debug qatorlari. go 1.20 bo'lsa panicnil=1 va recover() nil qaytaradi. Yangi default (panicnil=0) esa recover() ga *runtime.PanicNilError beradi."
   - q: "Quyidagilardan qaysi biri Go 1 compatibility kafolati doirasidan tashqarida?"
     options:
-      - "fmt.Println funksiyasining imzosi"
-      - "net/http.Get funksiyasining imzosi"
+      - "fmt.Println funksiyasining parametrlari va natijalaridan iborat imzosi"
+      - "net/http.Get funksiyasining parametrlari va natijalaridan iborat imzosi"
       - "unsafe orqali runtime'ning ichki joylashuviga tayanadigan kod"
       - "Til spetsifikatsiyasida aniq yozilgan xatti-harakat"
     answer: 2
     explain: "Hujjat unsafe import qiladigan paketlar implementatsiyaning ichki xususiyatlariga tayanishi mumkinligini va bunday kod buzilishi mumkinligini ochiq aytadi. Qolgan uch variant kafolatlangan til va standart paket API'siga tegishli."
   - q: "GODEBUG sozlamalari haqida qaysi gap to'g'ri?"
     options:
-      - "Compatibility uchun qo'shilgan sozlamalar kamida ikki yil (to'rt release) saqlanadi, ba'zilari ancha uzoq"
-      - "GODEBUG faqat environment o'zgaruvchisi orqali beriladi, kod yoki go.mod orqali bo'lmaydi"
-      - "Sozlama qo'shilgan release'dan keyingi release'dayoq o'chiriladi"
-      - "Noma'lum GODEBUG kaliti dasturning ishga tushishini to'xtatadi"
+      - "Compatibility sozlamalari kamida ikki yil (to'rt release) saqlanadi"
+      - "GODEBUG qiymati environment orqali beriladi, koddan yoki go.mod'dan boshqarib bo'lmaydi"
+      - "Sozlama o'zi qo'shilgan release'dan keyingi release'dayoq olib tashlanadi"
+      - "Noma'lum GODEBUG kaliti dasturni ishga tushishda to'xtatadi"
     answer: 0
     explain: "Hujjat minimal muddatni ikki yil (to'rt Go release) deb belgilaydi. Sozlama environment, `//go:debug` qatori yoki go.mod'dagi godebug qatori orqali beriladi, noma'lum kalitlar esa e'tiborsiz qoldiriladi."
 task:

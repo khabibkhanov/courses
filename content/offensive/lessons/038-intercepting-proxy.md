@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "HTTPS trafikini intercepting proxy o'qiy olishi uchun nima kerak?"
     options:
-      - "Proxy serverning TLS maxfiy kalitini TLS handshake'dan hisoblab oladi"
-      - "Hech narsa: HTTP proxy shifrlangan trafikni ham avtomatik o'qiydi"
-      - "Test brauzeri proxy yaratgan CA sertifikatiga ishonishi kerak, proxy esa ikki alohida TLS ulanish ochadi"
-      - "Serverda TLS o'chirilishi kerak"
+      - "Proxy serverning TLS maxfiy kalitini handshake'dan hisoblab olishi"
+      - "Hech narsa: HTTP proxy shifrlangan trafikni ham avtomatik o'qiy oladi"
+      - "Brauzer proxy CA'siga ishonishi, proxy ikki alohida TLS ulanish ochishi"
+      - "Serverda TLS o'chirilishi: shunda trafik proxy'gacha ochiq matnda keladi"
     answer: 2
     explain: "Proxy klientga har host uchun o'z CA'si bilan imzolangan sertifikat ko'rsatadi va serverga alohida TLS ulanish ochadi. Brauzer bu CA'ga ishonmasa, sertifikat xatosi chiqadi. TLS kalitini handshake'dan hisoblab bo'lmaydi."
   - q: "Saytdagi formada masofa maydoni faqat musbat son qabul qiladi (JavaScript tekshiruvi). Proxy orqali manfiy qiymat yuborildi va server 201 qaytardi. Xulosa nima?"
     options:
-      - "Server o'zi validatsiya qilmaydi: brauzer tekshiruvi foydalanuvchi qulayligi, xavfsizlik nazorati emas"
-      - "Zaiflik proxy'da: u so'rovni buzgan"
-      - "Zaiflik yo'q, chunki oddiy foydalanuvchi bunday so'rov yubora olmaydi"
-      - "Bu faqat brauzer xatosi"
+      - "Server o'zi validatsiya qilmaydi: brauzer tekshiruvi nazorat emas"
+      - "Zaiflik proxy'da: u so'rovni buzgan, server esa to'g'ri qiymatni kutgan"
+      - "Zaiflik yo'q, chunki oddiy foydalanuvchi bunday so'rovni yubora olmaydi"
+      - "Zaiflik faqat JavaScript'da: tekshiruv to'g'rilansa, muammo yopiladi"
     answer: 0
     explain: "Klient foydalanuvchi qo'lida: u istalgan so'rovni yubora oladi. Proxy buni ko'rinarli qiladi. Server qiymatni o'zi tekshirishi kerak (46-darsda biznes qoidalari)."
   - q: "Proxy'da faol skan tugmasini bosishdan oldin eng muhim ish nima?"
     options:
-      - "Sertifikatni yangilash"
-      - "Scope'ni belgilash va skanni faqat scope ichidagi manzillarga cheklaydigan rejimni tanlash, RoE'da faol skan ruxsatini tekshirish"
-      - "History'ni tozalash"
-      - "Brauzer keshini o'chirish"
+      - "CA sertifikatini yangilash: eskirgan sertifikat bilan skan natijasi noto'g'ri chiqadi"
+      - "Scope'ni belgilab, faol skanni shu doiraga cheklash va RoE ruxsatini tekshirish"
+      - "History'ni tozalash: eski so'rovlar qolsa, skaner ularni ikki marta sanaydi"
+      - "Brauzer keshini o'chirish: keshlangan javoblar skan natijasini buzib yuboradi"
     answer: 1
     explain: "Brauzer sahifasi uchinchi tomon domenlarini ham chaqiradi. ZAP'ning Protected rejimi xavfli amallarni scope bilan cheklaydi. Faol skan so'rovlar yuboradi va ma'lumot yaratishi mumkin, shuning uchun alohida kelishuv kerak."
   - q: "Proxy tarixidan so'rovni qayta yubordingiz (replay). Qaysi fikr to'g'ri?"
     options:
-      - "Replay passiv, chunki so'rov avval ham yuborilgan"
-      - "Replay faqat GET uchun ishlaydi"
-      - "Replay server logiga tushmaydi"
-      - "Replay yangi so'rov: log'ga tushadi va holatni o'zgartiruvchi metod bo'lsa amal qayta bajariladi"
+      - "Replay passiv: so'rov avval yuborilgan, server uni ikkinchi marta bajarmaydi"
+      - "Replay faqat GET uchun ishlaydi: proxy POST tanasini saqlab qolmaydi"
+      - "Replay server logiga tushmaydi, chunki u brauzerdan emas, proxy'dan ketadi"
+      - "Replay yangi so'rov: log'ga tushadi va amalni qayta bajarishi mumkin"
     answer: 3
     explain: "Server uni oddiy yangi so'rov sifatida qayta ishlaydi. `POST` qayta yuborilsa, ikkinchi reys yoki ikkinchi to'lov yaratilishi mumkin. `GET` RFC 9110 bo'yicha safe deb belgilangan, lekin ilova buni buzishi mumkin."
   - q: "Hisobotga dalil sifatida proxy yozuvini qo'ymoqchisiz. Nima qilinadi?"
     options:
-      - "To'liq holda qo'yiladi, aks holda dalil ishonchsiz"
-      - "Faqat status qoldiriladi"
-      - "Token, cookie, parol va shaxsga doir qiymatlar redaksiya qilinadi, metod, yo'l, status va akkaunt qoladi"
-      - "Skrinshot olinadi, shunda maxfiylik muammosi yo'q"
+      - "To'liq holda qo'yiladi, chunki biror qiymati yashirilgan dalil ishonchsiz sanaladi"
+      - "Faqat status kodi qoldiriladi, metod, yo'l va akkaunt ham olib tashlanadi"
+      - "Maxfiy qiymatlar redaksiya qilinadi, metod, yo'l, status va akkaunt qoladi"
+      - "Matn o'rniga skrinshot olinadi, shunda maxfiylik muammosi o'z-o'zidan yopiladi"
     answer: 2
     explain: "Dalil zaiflikni ko'rsatishga yetadigan minimal ma'lumot bo'lishi kerak. Hisobot ko'chiriladi va yuboriladi, undagi ishlaydigan token yangi risk. Skrinshot ham o'sha qiymatlarni ko'rsatadi."
 task:

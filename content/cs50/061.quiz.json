@@ -10,10 +10,10 @@
     {
       "q": "SHAttered (2017) natijasi nima uchun aynan raqamli imzo va sertifikatlar uchun xavfli?",
       "options": [
-        "SHA-1 dan parolni teskari hisoblash mumkin bo'lib qoldi",
-        "Imzo hujjat hashiga qo'yiladi: bir xil SHA-1 hashli ikki hujjatdan biriga olingan imzo ikkinchisiga ham to'g'ri keladi",
-        "SHA-1 hashlari endi 160 emas, 80 bitli bo'lib qoldi",
-        "SHA-1 bilan shifrlangan ma'lumotlarni ochish mumkin bo'ldi"
+        "SHA-1 hashidan asl parolni teskari hisoblash amalda mumkin bo'lib qolgani",
+        "Bir xil hashli ikki hujjatdan biriga qo'yilgan imzo boshqasiga o'tadi",
+        "SHA-1 natijasi 160 bitdan 80 bitga qisqarib, eski imzolar yaroqsiz bo'lgani",
+        "SHA-1 bilan shifrlab qo'yilgan hujjatlarni kalitsiz ochish mumkin bo'lgani"
       ],
       "answer": 1,
       "why": "Collision resistance buzilsa, zararsiz hujjatga olingan imzo bir xil hashli zararli hujjatga ko'chiriladi. Preimage (paroldan hash) bu hujumda buzilmagan."
@@ -22,9 +22,9 @@
       "q": "Dasturchi API so'rovlarini tag = SHA-256(sir + xabar) bilan himoyalamoqchi. Eng to'g'ri baho qaysi?",
       "options": [
         "Xavfsiz, chunki sir hash ichida va uni hashdan tiklab bo'lmaydi",
-        "Xavfsiz emas, chunki SHA-256 buzilgan",
-        "Xavfsiz emas: length extension hujumi bilan sirni bilmasdan uzaytirilgan xabar uchun to'g'ri tag yasash mumkin; HMAC ishlatish kerak",
-        "Xavfsiz, faqat == o'rniga compare_digest ishlatilsa"
+        "Xavfsiz emas, chunki SHA-256 da amaliy collision allaqachon topilgan",
+        "Xavfsiz emas: length extension mumkin, shuning uchun HMAC kerak",
+        "Xavfsiz, agar taglar == o'rniga compare_digest bilan solishtirilsa"
       ],
       "answer": 2,
       "why": "Merkle-Damgard tuzilishidagi hash'larda H(sir ‖ m) dan H(sir ‖ m ‖ qo'shimcha) ni hisoblash mumkin. HMAC ikki qatlamli tuzilma bilan buni yopadi."
@@ -32,10 +32,10 @@
     {
       "q": "Bitta one-time pad kaliti ikki xabarni shifrlash uchun ishlatildi va hujumchi ikkala shifrni oldi. U nimani bevosita hisoblay oladi?",
       "options": [
-        "Kalitni, chunki u ikki marta takrorlangan",
-        "Hech narsani, one-time pad mukammal maxfiylik beradi",
-        "Faqat xabarlar uzunligini",
-        "c1 XOR c2 = m1 XOR m2: kalit yo'qoladi, bir xil joylar ko'rinadi, bitta xabar ma'lum bo'lsa ikkinchisi to'liq ochiladi"
+        "Kalitning o'zini, chunki u ikkala shifrda takrorlanib qolgan",
+        "Hech narsani, chunki one-time pad doim mukammal maxfiylik beradi",
+        "Faqat ikki xabarning uzunligini, mazmuni esa yashirin qoladi",
+        "c1 XOR c2 = m1 XOR m2, ya'ni kalit qisqarib ketadi"
       ],
       "answer": 3,
       "why": "Mukammal maxfiylik faqat kalit bir marta ishlatilganda. Ikki marta ishlatilsa, XOR'da kalit qisqarib ketadi."
@@ -43,10 +43,10 @@
     {
       "q": "AES-ECB bilan shifrlangan rasmda nega obyekt konturi ko'rinib qoladi?",
       "options": [
-        "Har 16 baytli blok bir xil kalit bilan alohida shifrlanadi, shuning uchun bir xil ochiq bloklar bir xil shifr bloklarga aylanadi",
-        "AES 128 bitli kalit bilan zaif, 256 bit kerak edi",
-        "ECB rasmning faqat yarmini shifrlaydi",
-        "Rasm sarlavhasi (header) shifrlanmay qoladi"
+        "Bir xil ochiq bloklar bir xil shifr bloklarga aylanadi",
+        "AES 128 bitli kalit bilan zaif, 256 bitli kalit kerak edi",
+        "ECB rasmdagi bloklarning faqat har ikkinchisini shifrlaydi",
+        "Rasm sarlavhasi (header) shifrlanmay, konturni ochib qo'yadi"
       ],
       "answer": 0,
       "why": "ECB deterministik va bloklarni bog'lamaydi: naqsh shifr matnda saqlanadi. CTR yoki GCM nonce bilan har blokni har xil qiladi."
@@ -54,10 +54,10 @@
     {
       "q": "AES-CTR bilan shifrlangan 'amount=100' xabarida hujumchi kalitni bilmasdan nima qila oladi, AES-GCM esa buni qanday to'xtatadi?",
       "options": [
-        "Hech narsa: CTR ham, GCM ham bir xil himoya beradi",
-        "Shifr matndagi bitlarni o'zgartirib, ochiq matnni oldindan aytiladigan tarzda o'zgartira oladi; GCM'dagi tag ochishda buni aniqlab InvalidTag beradi",
-        "Kalitni tiklay oladi; GCM uzunroq kalit ishlatadi",
-        "Xabarni o'qiy oladi; GCM uni ikki marta shifrlaydi"
+        "Hech narsa: CTR ham o'zgartirilgan bitlarni GCM kabi aniqlab, xato beradi",
+        "Matn bitlarini kalitsiz o'zgartira oladi; GCM esa buni tag orqali aniqlaydi",
+        "Shifr matndan kalitni tiklay oladi; GCM buni uzunroq kalit bilan to'xtatadi",
+        "Xabarni bevosita o'qiy oladi; GCM uni ikki marta shifrlab, buni to'xtatadi"
       ],
       "answer": 1,
       "why": "CTR'da ochiq matn = shifr XOR keystream, bit o'zgarishi bevosita o'tadi. AEAD (GCM) 16 baytli tag bilan yaxlitlikni tekshiradi."
@@ -77,10 +77,10 @@
     {
       "q": "TLS 1.3 handshake'dagi CertificateVerify xabari qaysi muammoni hal qiladi?",
       "options": [
-        "Mijoz va server qaysi TLS versiyasini ishlatishini kelishadi",
-        "Ma'lumotni AES-GCM bilan shifrlash uchun kalit yaratadi",
-        "Sertifikat muddatini uzaytiradi",
-        "Server sertifikatdagi ochiq kalitga mos yopiq kalitga ega ekanini handshake ustidan imzo bilan isbotlaydi va DH'ni o'rtadagi odamdan himoya qiladi"
+        "Mijoz va server qaysi TLS versiyasini ishlatishini o'zaro kelishadi",
+        "Ma'lumotni AES-GCM bilan shifrlash uchun umumiy seans kalitini yaratadi",
+        "Server sertifikatining amal qilish muddatini handshake vaqtida uzaytiradi",
+        "Server sertifikatga mos yopiq kalit egasi ekanini imzo bilan isbotlaydi"
       ],
       "answer": 3,
       "why": "DH o'zi autentifikatsiya qilmaydi. Sertifikat kalitning yopiq qismisiz hujumchi handshake'ga to'g'ri imzo qo'ya olmaydi."
@@ -88,10 +88,10 @@
     {
       "q": "Foydalanuvchi bank xatidagi havola orqali haqiqiy sertifikatli HTTPS saytga kirdi, manzil satrida qulf bor, lekin domen bankniki emas. HTTPS bu holatda nimani kafolatlaydi?",
       "options": [
-        "Ulanish shifrlangan va u aynan shu (soxta) domen bilan; sayt halol ekanini kafolatlamaydi",
-        "Sayt bank tomonidan tasdiqlangan",
-        "Kiritilgan parol bankka yetib boradi",
-        "Hech narsani, chunki sertifikat soxta bo'lishi shart"
+        "Ulanish aynan shu (soxta) domen bilan shifrlangan, halolligi esa noma'lum",
+        "Saytni bank tekshirib tasdiqlagan, faqat u boshqa domenda joylashgan",
+        "Kiritilgan parol shifrlangan holda o'zgarmasdan bankning serveriga yetadi",
+        "Hech narsani, chunki bunday domen uchun sertifikat albatta soxta bo'ladi"
       ],
       "answer": 0,
       "why": "Har qanday domen egasi o'z domeniga haqiqiy sertifikat oladi. HTTPS kanalni himoya qiladi, saytning niyatini emas; phishing'dan passkey himoya qiladi (60-dars)."

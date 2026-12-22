@@ -16,26 +16,26 @@ sources:
 quiz:
   - q: "`ls -li` ikkita nomni bir xil `13` inode bilan va link soni `2` ko'rsatdi: `data.log` va `data.hard`. `rm data.log` dan keyin nima bo'ladi?"
     options:
-      - "`data.hard` bo'sh fayl bo'lib qoladi, chunki ma'lumot asl nom bilan bog'langan edi"
-      - "`data.hard` o'z ma'lumoti bilan ochiladi, inode 13 ning link soni 1 ga tushadi, bloklar bo'shatilmaydi"
-      - "`data.hard` ham o'chadi, chunki ikkalasi bir fayl"
-      - "Link soni 0 bo'ladi va inode `lost+found`ga o'tadi"
+      - "`data.hard` bo'sh fayl bo'lib qoladi, chunki ma'lumot asl nomga bog'langan edi"
+      - "`data.hard` ma'lumoti bilan qoladi, inode 13 ning link soni esa 1 ga tushadi"
+      - "`data.hard` ham o'chadi, chunki bir inode'dagi nomlar birgalikda o'chiriladi"
+      - "Inode 13 ning link soni 0 ga tushadi va u `lost+found` katalogiga ko'chiriladi"
     answer: 1
     explain: "`rm` faylni emas, directory entry'ni o'chiradi (`unlink`) va inode'dagi link sonini bittaga kamaytiradi. Inode va bloklar link soni 0 bo'lib, hech kim ochiq tutmagandagina bo'shatiladi. Asl nom bilan hard link orasida farq yo'q, ikkalasi teng huquqli. `lost+found` fsck topgan yetim inode'lar uchun."
   - q: "Node.js servisi yuklangan faylni `/tmp/upload.tmp` ga yozadi va `fs.rename('/tmp/upload.tmp', '/data/upload.bin')` qiladi. Konteynerda `/data` alohida volume. Natija `EXDEV: cross-device link not permitted`. Nega?"
     options:
-      - "Volume'da joy yetmaydi"
-      - "`rename` faqat bir xil foydalanuvchiga tegishli fayllar bilan ishlaydi"
-      - "Node.js `rename` ni qo'llab-quvvatlamaydi"
-      - "Inode raqami faqat o'z fayl tizimi ichida ma'noga ega: `rename` inode'ni qayta nomlaydi, ikki fayl tizimi orasida esa inode ko'chirib bo'lmaydi"
+      - "Volume'da joy yetmaydi: kernel to'lgan qurilmaga ko'chirishni `EXDEV` bilan rad etadi"
+      - "`rename` manba va maqsad katalog egasi har xil bo'lganda `EXDEV` qaytaradi"
+      - "Node.js `fs.rename` katalog almashtirishni bilmaydi, u bitta katalog ichida ishlaydi"
+      - "`rename` inode'ni ko'chirmaydi: manba va maqsad bitta fayl tizimida bo'lishi shart"
     answer: 3
     explain: "`rename(2)` bitta directory entry'ni boshqa joyga o'tkazadi va inode o'zgarmaydi, shuning uchun manba va maqsad bir mount'da bo'lishi shart. Joy yetmasa `ENOSPC` bo'lardi, huquq bo'lmasa `EACCES`. Yechim: vaqtinchalik faylni maqsad katalogning o'zida yarating yoki `copyFile` + `unlink` qiling (atomiklik yo'qoladi)."
   - q: "`ls -l` da `current -> releases/41` ko'rinadi, lekin `cat current/server.js` `No such file or directory` beradi. `releases/41` mavjud. Nima bo'lishi mumkin?"
     options:
-      - "Relative symlink target symlink turgan katalogga nisbatan hisoblanadi: `current` boshqa katalogdan ko'chirilgan va endi `releases/41` yonida yo'q"
-      - "Symlink'ning ruxsatlari `0777` emas"
-      - "Symlink hard link'ga aylangan"
-      - "`cat` symlink'ni hech qachon kuzatmaydi"
+      - "Nisbiy target symlink turgan katalogdan hisoblanadi, u yerda `releases/41` yo'q"
+      - "Symlink ruxsatlari `0777` dan toraytirilgan, shuning uchun uni kuzatib bo'lmaydi"
+      - "`releases/41` qayta yaratilgan: symlink eski inode raqamiga bog'lanib qolgan"
+      - "`cat` symlink'ni kuzatmaydi, uni ochish uchun avval `readlink` qilish shart bo'ladi"
     answer: 0
     explain: "Symlink faqat yo'l matnini saqlaydi va nisbiy matn symlink turgan katalogdan boshlab hal qilinadi, ishlayotgan jarayonning cwd'sidan emas. Fayl boshqa katalogga ko'chirilsa, matn boshqa joyga ko'rsatadi (dangling). Linux'da symlink ruxsatlari doim `0777` va ular tekshirilmaydi. `cat` (`open`) symlink'ni kuzatadi."
   - q: "`stat` katalog uchun `Links: 5` ko'rsatdi. Ext4'da bu katalog ichida nechta bevosita pastki katalog bor?"
@@ -48,18 +48,18 @@ quiz:
     explain: "Katalog 2 ta havolaga ega bo'ladi: ota katalogdagi nomi va o'zining `.` yozuvi. Har pastki katalog o'zining `..` yozuvi bilan yana bittadan qo'shadi. Oddiy fayllar katalog link soniga qo'shilmaydi. Shuning uchun 5 = 2 + 3. Bu darsdagi real chiqishda `.` (bitta pastki katalog bilan) `Links: 3` edi."
   - q: "Deploy skripti `ln -s releases/42 current` ni `rm current` dan keyin ishga tushiradi. Ikkinchi variant: yangi symlink'ni `current.tmp` nomi bilan yaratib, `mv -T current.tmp current`. Farqi nima?"
     options:
-      - "Farqi yo'q, ikkalasi ham bir xil system call'lar"
-      - "Birinchisi xavfsizroq, chunki eski symlink avval o'chadi"
-      - "`rm` bilan `ln` orasida `current` mavjud emas: shu oraliqda kelgan so'rovlar `ENOENT` oladi; `rename` esa nomni bitta atomik amalda almashtiradi"
-      - "`mv -T` fayl nusxasini ko'chiradi, shuning uchun sekinroq"
+      - "Farqi yo'q: ikkala variant ham kernel'da bir xil system call ketma-ketligini beradi"
+      - "Birinchisi xavfsizroq: eski symlink avval o'chgani uchun chalkash holat bo'lmaydi"
+      - "`rm` va `ln` orasida `current` yo'q bo'ladi, `rename` esa atomik almashtiradi"
+      - "`mv -T` symlink ko'rsatgan butun katalogni nusxalab ko'chiradi, shuning uchun sekin"
     answer: 2
     explain: "Ikki qadamli usulda `current` yo'q bo'lgan oyna bor. `rename(2)` maqsad nomni atomik almashtiradi: kuzatuvchi eski yoki yangi symlink'ni ko'radi, hech qachon bo'sh joyni emas. Bu darsda `ln -sfn` ham ichida shunday ishlashi strace bilan ko'rsatildi. `mv -T` bir fayl tizimida nusxa ko'chirmaydi."
   - q: "`stat -c '%n %s %b'` ikki symlink uchun: `a 8 0` va `b 100 8`. Ext4'da nega birinchisi 0 blok oladi?"
     options:
-      - "Birinchisi dangling, shuning uchun bloki yo'q"
-      - "`%b` symlink uchun doim 0 qaytaradi"
-      - "Qisqa (60 baytdan kam) target inode ichidagi `i_block` maydonida saqlanadi, uzun target esa alohida data blokka yoziladi"
-      - "Birinchisi hard link, ikkinchisi symlink"
+      - "`a` ning target'i mavjud emas (dangling), shuning uchun unga blok ajratilmagan"
+      - "`%b` symlink uchun blok sanamaydi, `b` dagi 8 esa target faylning bloklari"
+      - "Qisqa (60 baytdan kam) target inode ichida saqlanadi, uzuni esa data blokda"
+      - "`a` aslida hard link bo'lib, bloklari asl faylning hisobiga yozilgan bo'ladi"
     answer: 2
     explain: "Ext4 qisqa symlink target'ni inode'ning 60 baytlik `i_block` maydoniga joylaydi (fast symlink), blok ajratmaydi. 100 baytli target sig'maydi va 1 ta 4096 baytlik blok (`st_blocks` 512 baytlik birlikda 8) oladi. Dangling bo'lish blok soniga ta'sir qilmaydi, `%b` esa uzun symlink uchun 0 emas (8)."
 task:

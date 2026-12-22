@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Production'da `ingest-api` uchun 3 ta nusxa kerak. Bash skript uchta `docker run` bajaradi. Bir kundan keyin bitta konteyner qulagan. Skript va orkestrator bu holatda nima qiladi?"
     options:
-      - "Ikkalasi ham qulagan konteynerni qaytaradi, chunki ikkalasi ham 3 ta kerakligini biladi"
-      - "Skript qulagan konteynerni qaytaradi, orkestrator esa faqat yangi pod'lar yaratadi"
-      - "Orkestrator ham hech narsa qilmaydi, chunki konteynerni faqat odam qayta ishga tushirishi mumkin"
-      - "Skript hech narsa qilmaydi: u faqat buyruqlarni bir marta bajargan va maqsad (3 ta) haqida ma'lumot saqlamaydi. Orkestrator esa desired state'ni saqlaydi va farqni topgach yangi nusxa yaratadi"
+      - "Ikkalasi ham qaytaradi: skriptdagi uchta `docker run` maqsad 3 ekanini bildiradi"
+      - "Skript qulagan konteynerni qaytaradi, orkestrator esa yangisini odam so'rasa ochadi"
+      - "Ikkalasi ham hech narsa qilmaydi: qulagan konteynerni odam qayta ishga tushiradi"
+      - "Skript hech narsa qilmaydi, orkestrator esa farqni ko'rib, o'zi yangi nusxa yaratadi"
     answer: 3
     explain: "Imperativ skript harakatlar ketma-ketligi, u 'nima bo'lishi kerak'ligini eslab qolmaydi. Orkestratorda maqsad (replicas: 3) obyekt sifatida saqlanadi va controller har safar haqiqiy holatni shu bilan solishtiradi. Skript maqsadni bilmaydi, shuning uchun u qulagan konteynerni qaytara olmaydi. Orkestrator self-healing'ni aynan shu sabab bajaradi, qo'lda qayta ishga tushirish shart emas."
   - q: "`kubectl delete pod` buyrug'idan keyin Deployment'ning pod'i darhol qaytib keldi. Nega aynan shunday bo'ladi?"
     options:
-      - "kubectl delete buyrug'i o'chirishdan keyin pod'ni qayta yaratishni ham bajaradi"
-      - "Scheduler pod yo'qolganini sezib, uni boshqa node'ga ko'chiradi"
-      - "ReplicaSet controller `spec.replicas` (desired) va mavjud pod'lar soni (current) orasida farq ko'rdi va yangi pod yaratdi; o'chirish faqat current state'ni o'zgartirdi"
-      - "kubelet pod'ni o'chirishdan oldin nusxasini saqlab qo'yadi"
+      - "`kubectl delete` o'chirgach, o'sha pod'ni manifestdan qayta yaratishni ham so'raydi"
+      - "Scheduler pod yo'qolganini sezib, o'sha pod obyektini boshqa node'ga ko'chiradi"
+      - "ReplicaSet controller pod soni `spec.replicas` dan kamligini ko'rib, pod yaratadi"
+      - "kubelet o'chirilgan pod nusxasini lokal saqlab, uni static pod sifatida tiklaydi"
     answer: 2
     explain: "O'chirish desired state'ni (replicas) o'zgartirmaydi, faqat current state'ni. Farq paydo bo'ldi va controller uni yopdi. Scheduler yangi pod'ga node tanlaydi, lekin pod yaratmaydi, kubelet esa controller emas, node agent'i."
   - q: "Node tarmoqdan uzildi (kubelet heartbeat'i to'xtadi). Default sozlamalarda uning pod'lari boshqa node'da qachon qayta yaratiladi?"
     options:
-      - "Darhol, heartbeat to'xtagan zahoti"
-      - "50 soniyadan keyin node Unknown/NotReady bo'ladi, pod'lar esa NoExecute taint'ga 300 soniya (default `tolerationSeconds`) chidaydi, shundan keyin evict qilinadi"
-      - "Hech qachon: node qaytmaguncha pod'lar o'sha yerda qoladi"
-      - "10 soniyadan keyin, kubelet'ning `nodeStatusUpdateFrequency` qiymati bo'yicha"
+      - "Heartbeat to'xtagan zahoti: scheduler pod'larni darhol boshqa node'ga ko'chiradi"
+      - "Taxminan 350 soniyada: 50s da node NotReady, yana 300s toleration"
+      - "Node qaytmaguncha qayta yaratilmaydi: pod'lar o'sha node'ga biriktirilgan"
+      - "10 soniyada: kubelet'ning `nodeStatusUpdateFrequency` oralig'i o'tgach"
     answer: 1
     explain: "node-monitor-grace-period 50 s: shundan keyin node controller node'ni Unknown deb belgilaydi va taint qo'yadi. Pod'larda default tolerationSeconds 300, shuning uchun evict 350 soniyada (50 + 300). Bu kutish ataylab: qisqa tarmoq uzilishida pod'larni ko'chirmaslik uchun. Pod'lar node qaytmasa ham ko'chiriladi."
   - q: "Reconciliation loop 'level-triggered' deganda nima nazarda tutiladi?"
     options:
-      - "Controller har safar voqea tarixiga emas, hozirgi holat (daraja) bilan desired holat farqiga qarab ish qiladi, shuning uchun o'tkazib yuborilgan voqea keyingi sikl bilan tuzatiladi"
-      - "Controller faqat 'pod o'chdi' degan voqea kelganda ishlaydi va har voqeani bir marta qayta ishlaydi"
-      - "Controller faqat belgilangan daraja (log level) yetganda ishga tushadi"
-      - "Controller'lar bir-biriga ketma-ket daraja bo'yicha buyruq beradi"
+      - "Controller hozirgi holat bilan desired holat farqiga qarab ishlaydi"
+      - "Controller har bir o'zgarish voqeasini tartib bilan, aniq bir martadan qayta ishlaydi"
+      - "Controller log darajasi belgilangan chegaraga yetganda loop'ni ishga tushiradi"
+      - "Controller'lar daraja bo'yicha tartiblanib, yuqorisi pastkisiga buyruq beradi"
     answer: 0
     explain: "Edge-triggered tizim voqeani o'tkazib yuborsa, holat noto'g'ri qoladi. Level-triggered controller esa 'hozir nima bor va nima bo'lishi kerak' degan savolga javob beradi: voqea yo'qolsa ham keyingi sikl farqni topadi. Shuning uchun Kubernetes controller'lari xatoga chidamli."
   - q: "Dasturchi `kubectl scale deploy/ingest-api --replicas=5` qildi, lekin bir daqiqadan keyin `kubectl get pods` 3 ta pod ko'rsatyapti va `kubectl get deploy -o yaml` da `spec.replicas: 3`. Eng ehtimolli sabab?"
     options:
-      - "Kubernetes scale buyrug'ini e'tiborsiz qoldiradi"
-      - "Scheduler pod'larni joylashtira olmayapti, shuning uchun spec.replicas 3 ga qaytgan"
-      - "kubelet pod'larni o'chirib yubordi"
-      - "Boshqa narsa (masalan, CI/CD yoki HPA) desired state'ni qayta 3 ga yozmoqda: loop faqat so'nggi desired state'ga amal qiladi, kim yozganini hisobga olmaydi"
+      - "API server `scale` natijasini vaqtinchalik deb bilib, bir daqiqada bekor qiladi"
+      - "Scheduler 5 pod'ga joy topolmay, `spec.replicas` ni avtomatik 3 ga qaytargan"
+      - "kubelet node resursi yetmagach ikki pod'ni o'chirib, `spec.replicas` ni kamaytirgan"
+      - "Boshqa manba (CI/CD yoki HPA) `spec.replicas` ni qayta 3 qilib yozgan"
     answer: 3
     explain: "Scheduler spec.replicas'ni o'zgartirmaydi: joylashtirilmagan pod Pending bo'lib turadi. Agar spec o'zi 3 ga qaytsa, uni kimdir qayta yozgan: pipeline'dagi `kubectl apply`, GitOps yoki HPA. Desired state bitta manba bo'lishi kerak, aks holda ikki 'boshqaruvchi' bir-biriga qarshi kurashadi."
   - q: "Nega controller'lar bir-biriga to'g'ridan-to'g'ri murojaat qilmay, hamma o'zgarishni API server orqali o'tkazadi?"
     options:
-      - "Chunki API server controller'larni tezlashtiradi"
-      - "Chunki controller'lar turli tillarda yozilgan"
-      - "Chunki hamma holat bir joyda (API server va uning storage'ida) saqlanadi: har controller faqat o'z obyektiga qaraydi va natijani yozadi, boshqalar uni kuzatib o'z ishini qiladi. Controller qulasa ham holat yo'qolmaydi"
-      - "Chunki to'g'ridan-to'g'ri murojaat taqiqlangan, texnik sababi yo'q"
+      - "Controller'lar o'zaro murojaatsiz tezroq ishlaydi, chunki API server javobni keshlaydi"
+      - "Controller'lar turli tillarda yozilgani uchun to'g'ridan-to'g'ri gaplasha olmaydi"
+      - "Holat bitta joyda turadi: controller'lar bog'lanmagan, qulasa ham holat yo'qolmaydi"
+      - "API server controller'larni navbat bilan ishga tushirib, buyruqlarni o'zi tarqatadi"
     answer: 2
     explain: "Shared state va unga asoslangan bog'lanmagan controller'lar Borg/Omega tajribasidan keladi. Controller'ni qayta ishga tushirish xavfsiz: u holatni API'dan qayta o'qiydi. Til yoki tezlik bu loyihaning sababi emas, taqiq esa arxitektura tanlovi, qoida emas."
 task:

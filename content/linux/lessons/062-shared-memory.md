@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Docker konteynerida ishlayotgan dastur (masalan, brauzer yoki parallel so'rovli ma'lumotlar bazasi) shared memory'ga yozganda `No space left on device` bilan yiqiladi, hostda esa 16 GB bo'sh joy bor. Sabab?"
     options:
-      - "Konteynerning disk quotasi tugagan"
-      - "Konteynerdagi `/dev/shm` alohida tmpfs va uning default hajmi 64 MiB (moby'da `DefaultShmSize`), host'ning RAM'i bilan bog'liq emas. `--shm-size` bilan oshiriladi"
-      - "`/dev/shm` faqat root yozadi"
-      - "Docker shared memory'ni butunlay taqiqlaydi"
+      - "Konteyner disk kvotasi tugagan, `/dev/shm` ham shu overlay diskdan joy oladi"
+      - "Konteynerning `/dev/shm` i alohida tmpfs, default 64 MiB: `--shm-size` bilan oshiriladi"
+      - "`/dev/shm` ga root yozadi, boshqa foydalanuvchiga `ENOSPC` qaytariladi"
+      - "Docker konteynerlarda POSIX shared memory'ni seccomp bilan butunlay taqiqlaydi"
     answer: 1
     explain: "POSIX shared memory Linux'da `/dev/shm` (tmpfs) dagi fayl, hajmi shu mount'ning `size` parametriga bog'liq. Bu muhitda `tmpfs 16G`, lekin Docker daemon konteyner uchun default 64 MiB beradi (moby'da `DefaultShmSize = 64 * 1024 * 1024`). Yechim: `docker run --shm-size=...` yoki `/dev/shm` ga hajmli tmpfs mount."
   - q: "Ikkita jarayon umumiy xotiradagi bitta hisoblagichni 1 000 000 martadan oshirdi, natija 2 000 000 emas, 1 171 193 chiqdi. Nega?"
     options:
-      - "Kernel bir nechta yozuvni birlashtirdi"
-      - "`mmap` xotirani nusxalaydi, shuning uchun jarayonlar har biri o'z hisoblagichini oshirdi"
-      - "Hisoblagich `int` va 1 million'dan keyin to'lib ketdi"
-      - "`*cnt = *cnt + 1` uchta qadam (o'qish, qo'shish, yozish): ikki jarayon bir xil qiymatni o'qib, bir xil yangi qiymatni yozadi va bitta oshirish yo'qoladi. Sinxronizatsiya (semaphore, mutex yoki atomik amal) kerak"
+      - "Kernel bir manzilga deyarli bir vaqtda kelgan yozuvlarni birlashtirib yuboradi"
+      - "`mmap` har jarayonga alohida nusxa beradi, natijada bitta nusxaning qiymati ko'rindi"
+      - "Hisoblagich `int` bo'lgani uchun millionlik qiymatlarda to'lib, qayta boshlanadi"
+      - "O'qish, qo'shish, yozish bo'linadi: oshirish yo'qoladi, sinxronizatsiya kerak"
     answer: 3
     explain: "Umumiy xotira tezlik beradi, lekin sinxronizatsiya bermaydi. Real o'lchovda himoyasiz variant uch urinishda 1 099 888, 1 048 739 va 1 171 193 berdi (har safar boshqacha), `sem_wait`/`sem_post` bilan esa aniq 2 000 000. Laboratoriyada `threads.explore` shu yo'qotishni hamma interleaving'lar ichidan topdi (oltitadan to'rttasi 1 beradi)."
   - q: "Jarayon `kill -9` bilan o'ldirildi. `ls /dev/shm` da uning shared memory fayli hali turibdi va `Shmem` hisoblagichi pasaymadi. Kernel nega o'zi tozalamadi?"
     options:
-      - "POSIX shared memory obyekti kernel persistence'ga ega: nomi `shm_unlink` bilan o'chirilmaguncha yoki tizim o'chmaguncha yashaydi, jarayon o'lishi bilan bog'liq emas"
-      - "Chunki `kill -9` kernel'ni to'xtatib qo'yadi"
-      - "Fayl tmpfs'da emas, diskda, shuning uchun qoladi"
-      - "Chunki jarayon zombie bo'lib qoldi"
+      - "Obyekt `shm_unlink` yoki reboot'gacha yashaydi (kernel persistence)"
+      - "`kill -9` paytida kernel jarayon resurslarini tozalashni butunlay o'tkazib yuboradi"
+      - "Fayl aslida diskda turadi, `/dev/shm` esa unga havola, shuning uchun o'chmaydi"
+      - "Jarayon zombie bo'lib turibdi va ota `wait` qilmaguncha mapping'lari saqlanadi"
     answer: 0
     explain: "shm_overview(7): obyekt tizim o'chgunga yoki barcha jarayonlar unmap qilib va `shm_unlink` chaqirgunga qadar mavjud. Tajribada 8 MiB obyekt `kill -9` dan keyin ham `/dev/shm/l62big` da qoldi va `Shmem` 24852 kB da turdi. Chora: ishga tushganda eski nomni `shm_unlink` qilish, tozalovchi skript yoki `memfd_create` (nomsiz, havolalar tugasa o'zi yo'qoladi)."
   - q: "`memfd_create(\"buf\", 0)` va `shm_open(\"/buf\", ...)` o'rtasida amaliy farq nima?"
     options:
-      - "Farq yo'q, ikkalasi ham `/dev/shm` da fayl yaratadi"
-      - "`memfd_create` faqat root uchun"
-      - "`memfd_create` nomsiz anonim fayl beradi: `/dev/shm` da yozuv yo'q (`/proc/self/fd` da `/memfd:buf (deleted)` ko'rinadi), nom to'qnashuvi yo'q va hamma havolalar yopilganda o'zi yo'qoladi. Boshqa jarayonga fd uzatib (SCM_RIGHTS, 61-dars) beriladi"
-      - "`memfd_create` xotirani diskka yozadi"
+      - "Farq yo'q: ikkalasi ham `/dev/shm` da nomli fayl yaratadi, API'si boshqacha xolos"
+      - "`memfd_create` root huquqini talab qiladi, `shm_open` esa oddiy foydalanuvchiga ochiq"
+      - "`memfd_create` nomsiz anonim fayl beradi: havolalar yopilsa, u o'zi yo'qolib ketadi"
+      - "`memfd_create` ma'lumotni diskka yozadi, `shm_open` obyekti esa RAM'da turadi"
     answer: 2
     explain: "memfd_create(2): anonim fayl, barcha havolalar tugasa avtomatik o'chadi, nomi faqat debug uchun va `/proc/self/fd/N` da `/memfd:nom (deleted)` ko'rinishida. Real tajriba: `fayl nomi /dev/shm da bormi: False`. Boshqa jarayonga uzatish uchun nom emas, fd kerak: 61-darsdagi SCM_RIGHTS."
   - q: "Ikki jarayon bitta 8 MiB shared memory'ni mmap qilib hammasini tegdi. `ps` har birida RSS ~8 MiB ko'rsatadi. Tizim jami nechta xotira ishlatyapti?"
     options:
-      - "16 MiB, har jarayon uchun alohida"
-      - "Bir marta, ya'ni 8 MiB: fizik sahifalar umumiy. `/proc/meminfo` da `Shmem` 8 MiB ga oshdi (16668 -> 24852 kB), `Pss` esa sahifani sharing qilganlar orasida bo'ladi"
-      - "0, chunki shared memory xotira hisobiga kirmaydi"
-      - "4 MiB, kernel siqadi"
+      - "16 MiB atrofida: har jarayonning RSS'i alohida fizik sahifalarni bildiradi"
+      - "8 MiB atrofida: fizik sahifalar umumiy, RSS esa ularni har birida sanaydi"
+      - "0 atrofida: shared memory fayl tizimida turadi va RAM hisobiga kirmaydi"
+      - "4 MiB atrofida: kernel umumiy sahifalarni siqib, ikki baravar kam joylaydi"
     answer: 1
     explain: "RSS har jarayon uchun o'z xaritasini sanaydi, shuning uchun RSS yig'indisi tizim xotirasidan katta chiqishi mumkin. Real o'lchov: `RssShmem` = 8192 kB, `meminfo` dagi `Shmem` 8184 kB ga oshdi. Laboratoriyada ikki jarayon 16 sahifadan mmap qildi: har birining RSS 64 kB, lekin `Pss` 32 kB va `Cached` bir marta (64 kB)."
   - q: "`sem_open(\"/jobs\", O_CREAT, 0600, 1)` bilan yaratilgan named semaphore va `sem_init(&s, 1, 1)` bilan inisializatsiya qilingan unnamed semaphore'ning farqi?"
     options:
-      - "Named semaphore nom orqali topiladi (Linux'da `/dev/shm/sem.jobs`), unnamed esa o'zi turgan xotira bo'lagida yashaydi va jarayonlar orasida ishlashi uchun shu xotira shared bo'lishi (va `pshared` != 0) kerak"
-      - "Named semaphore faqat bitta jarayon uchun"
-      - "Unnamed semaphore doim thread'lar orasida ishlaydi, jarayonlar orasida emas"
-      - "Ular bir xil, faqat nomi boshqacha"
+      - "Named nom orqali topiladi, unnamed esa o'zi joylashgan (umumiy) xotirada yashaydi"
+      - "Named semaphore bitta jarayonga tegishli, unnamed esa jarayonlararo ishlatiladi"
+      - "Unnamed semaphore `pshared` qiymatidan qat'i nazar faqat thread'lar orasida ishlaydi"
+      - "Ular bir xil obyekt: `sem_open` shunchaki `sem_init` ga qulay nom qo'shib beradi"
     answer: 0
     explain: "sem_overview(7): named semaphore `/nom` ko'rinishida, `sem_open` bilan ochiladi, `sem_unlink` bilan o'chadi va tizim o'chgunga qadar yashaydi. Unnamed semaphore xotirada turadi: jarayonlararo bo'lsa, `shm_open` yoki SysV segmenti kabi umumiy xotirada joylashishi shart. Real o'lchov: `sem.l62sem` fayli 32 bayt."
   - q: "Mailbox laboratoriyasida `empty` semaphore'ni 1 o'rniga 0 bilan boshlasak nima bo'ladi (producer `semWait(\"empty\")` dan boshlaydi)?"
     options:
-      - "Producer birinchi xabarni yozadi, consumer o'qiydi: hech narsa o'zgarmaydi"
-      - "Consumer 0 ni o'qiydi"
-      - "Dastur xato bilan tugaydi: semaphore manfiy bo'lolmaydi"
-      - "Ikkala oqim ham abadiy kutadi (deadlock): producer `empty` ni kutadi, consumer `full` ni kutadi va hech kim `post` qilmaydi"
+      - "Hech narsa o'zgarmaydi: producer birinchi xabarni yozadi, consumer uni o'qiydi"
+      - "Consumer hali yozilmagan slot'dan 0 ni o'qiydi va dastur noto'g'ri yig'indi beradi"
+      - "Dastur darhol xato bilan tugaydi: semaphore 0 boshlang'ich qiymatni qabul qilmaydi"
+      - "Deadlock: producer `empty` ni, consumer `full` ni kutadi va hech kim `post` qilmaydi"
     answer: 3
     explain: "Semaphore boshlang'ich qiymati protokolning bir qismi. `empty = 1` (bo'sh slot bor) bilan hamma interleaving'larda `got = 30`, `empty = 0` bilan esa yagona natija deadlock. Real C dasturida bunday xato jarayonni abadiy uxlatadi."
 task:

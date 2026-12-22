@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Passkey nima uchun parol va TOTP'dan farqli ravishda phishing-resistant hisoblanadi?"
     options:
-      - "Passkey kodi uzunroq bo'lgani uchun"
-      - "Kalit relying party'ga (rpId) bog'langan va brauzer imzolanayotgan ma'lumotga haqiqiy origin'ni o'zi yozadi; foydalanuvchi sirni soxta saytga 'kiritib' yubora olmaydi"
-      - "Passkey faqat bir marta ishlaydi"
-      - "Passkey SMS orqali yetkaziladi"
+      - "Passkey imzosi TOTP kodidan ancha uzun, soxta sayt uni nusxalab olishga ulgura olmaydi"
+      - "Kalit rpId'ga bog'langan va brauzer origin'ni yozadi: nusxalanadigan sir kiritilmaydi"
+      - "Passkey har kirishda o'chirilib qayta yaratiladi, o'g'irlangan kalit ikkinchi marta ishlamaydi"
+      - "Passkey SMS kanaliga bog'langan: operator so'rov qaysi saytdan kelganini tekshiradi"
     answer: 1
     explain: "Ikkita mexanizm ishlaydi: credential faqat o'z RP ID'si uchun ishlatiladi va brauzer clientData ichiga sahifaning haqiqiy origin'ini yozadi. Hujumchining sahifasi foydalanuvchidan nusxalash mumkin bo'lgan sir olmaydi. Bir martalik bo'lish yoki uzunlik bu xususiyatni bermaydi."
   - q: "Server assertion'ni faqat imzo to'g'riligi va rpIdHash bo'yicha tekshiradi. Hujumchi `https://old-promo.alfa-fleet.example` (tashkilotning unutilgan subdomeni, hujumchi egallagan) sahifasidan assertion oladi. Nima bo'ladi va qanday to'siladi?"
     options:
-      - "Brauzer rad etadi, chunki subdomen rpId bo'la olmaydi"
-      - "Server rad etadi, chunki imzo noto'g'ri"
-      - "Hech narsa bo'lmaydi: passkey subdomenlarda ishlamaydi"
-      - "Brauzer rpId=alfa-fleet.example uchun ruxsat beradi, assertion yaroqli imzoli bo'ladi va server qabul qiladi; server clientData.origin'ni kutilgan aniq origin bilan solishtirishi kerak"
+      - "Brauzer assertion bermaydi: subdomendagi sahifa asosiy domenni rpId qilib ko'rsata olmaydi, qo'shimcha chora kerak emas"
+      - "Server imzoni rad etadi: subdomenda boshqa kalit juftligi ishlatiladi, shuning uchun rpIdHash tekshiruvi o'zi yetarli"
+      - "Hech narsa bo'lmaydi: passkey faqat ro'yxatdan o'tilgan aniq origin'da ishlaydi, subdomenlarda chaqirilmaydi"
+      - "Brauzer ruxsat beradi va server qabul qiladi; server `clientData.origin`'ni aniq qiymat bilan solishtirishi kerak"
     answer: 3
     explain: "RP ID domen bo'lib, sahifa origin'ining domen qismi unga teng yoki uning subdomeni bo'lsa brauzer ruxsat beradi. Shuning uchun imzo yaroqli. Aniq origin tekshiruvi serverning qo'shimcha chegarasi: usiz subdomen egallash passkey himoyasini chetlab o'tadi."
   - q: "Challenge uchun qaysi yondashuv to'g'ri?"
     options:
-      - "Server har ceremony uchun kamida 16 bayt tasodifiy qiymat yaratadi, sessiyaga bog'laydi va bir marta ishlatib o'chiradi"
-      - "Foydalanuvchi ID'sini challenge sifatida ishlatish"
-      - "Bitta doimiy challenge hammaga"
-      - "Mijoz yaratgan challenge'ni qabul qilish"
+      - "Server har ceremony uchun kamida 16 bayt tasodifiy, sessiyaga bog'langan bir martalik qiymat beradi"
+      - "Foydalanuvchi ID'sini challenge qilish: u har bir akkauntda noyob, demak replay ishlamaydi"
+      - "Serverda saqlangan bitta uzun tasodifiy challenge'ni barcha foydalanuvchilarga berish"
+      - "Mijoz yaratgan tasodifiy challenge'ni qabul qilish: imzo baribir uni o'zgarishdan himoyalaydi"
     answer: 0
     explain: "Challenge replay'ni to'sadi, shuning uchun kutilmagan, tasodifiy va bir martalik bo'lishi kerak. Spetsifikatsiya yetarli entropiya uchun kamida 16 bayt tavsiya qiladi. Doimiy yoki mijoz yaratgan challenge replay'ga yo'l ochadi."
   - q: "Authenticator signature counter qaytaradi. Server uni qanday ishlatishi mumkin?"
     options:
-      - "Counter foydalanuvchi parolini tekshiradi"
-      - "Counter vaqtni ko'rsatadi, shuning uchun TOTP o'rniga ishlatiladi"
-      - "Saqlangan qiymatdan katta bo'lmasa, kalit nusxalangan bo'lishi mumkin degan signal sifatida; lekin ba'zi authenticator'lar doim 0 qaytaradi, shunda tekshiruv ma'noga ega emas"
-      - "Counter challenge o'rnini bosadi"
+      - "Counter authenticator'da PIN necha marta noto'g'ri kiritilganini server tomonida cheklaydi"
+      - "Counter vaqt qadamini ko'rsatadi, shuning uchun server undan TOTP o'rnida foydalanadi"
+      - "O'smagan qiymat klonlanish signali; doim 0 bo'lsa, tekshiruv ma'nosiz"
+      - "Counter challenge o'rnini bosadi: u har safar o'sgani uchun server tasodifiy qiymat yubormaydi"
     answer: 2
     explain: "Spetsifikatsiya authenticator'larga hisoblagichni amalga oshirishni tavsiya qiladi (SHOULD): bu klonlashni aniqlashga yordam beradi. Hisoblagich qo'llanmasa, qiymat doim nol bo'ladi va uni signal sifatida ishlatib bo'lmaydi."
   - q: "Platforma admin akkauntlarida passkey majburlaydi, lekin 'kalitni yo'qotdim' tugmasi emailga bir martalik havola yuboradi va yangi passkey qo'shishga ruxsat beradi. Asosiy muammo?"
     options:
-      - "Passkey faqat emailga bog'liq bo'lishi kerak emas"
-      - "Tiklash yo'li eng zaif bo'g'in: hujumchi passkey'ni emas, emailni egallaydi va MFA butunlay chetlab o'tiladi"
-      - "Email havolasi juda tez ishlaydi"
-      - "Hech qanday muammo yo'q"
+      - "Passkey emailga bog'lanmagani: WebAuthn credential'i akkaunt emaili bilan imzolanishi kerak"
+      - "Tiklash yo'li zaif bo'g'in: emailni egallagan hujumchi MFA'ni chetlaydi"
+      - "Email havolasi bir martalik: foydalanuvchi uni adashib yopsa, akkauntga umuman qaytolmaydi"
+      - "Muammo yo'q: yangi passkey baribir phishing-resistant, demak tiklash yo'li ham shunday"
     answer: 1
     explain: "Tizimning ishonchi eng zaif kirish yo'li bilan belgilanadi (53-dars). Phishing-resistant authenticator tiklash zaif bo'lsa foydasiz; yangi authenticator qo'shish ham yuqori xavfli harakat bo'lib qayta autentifikatsiya va bildirishnoma talab qiladi (62-dars)."
   - q: "Passkey ro'yxatdan o'tkazishda `userVerification` ni 'discouraged' qoldirdingiz va server UV flagini tekshirmaydi. Admin amalini faqat shu passkey tasdiqlaydi. Nima yetishmayapti?"
     options:
-      - "Hech narsa: kalitga egalik yetarli"
-      - "Faqat challenge uzunligi"
-      - "Faqat rpId"
-      - "Foydalanuvchini lokal tasdiqlash (PIN/biometrik) talab qilinmagani uchun kalitga jismoniy egalik qilgan istalgan odam kirishi mumkin; nozik amallarda UV talab qilib, flagni tekshirish kerak"
+      - "Hech narsa: kalitga egalik o'zi ikki faktor, chunki private key qurilmadan tashqariga chiqmaydi"
+      - "Challenge uzunligi: 'discouraged' rejimida server uni 32 baytdan uzun yaratishi shart bo'ladi"
+      - "rpId cheklovi: UV talab qilinmasa, brauzer kalitni istalgan domendagi sahifaga ham beradi"
+      - "UV talab qilinmagan: qurilmani qo'lga olgan har kim admin amalini tasdiqlaydi"
     answer: 3
     explain: "UP flagi foydalanuvchi shunchaki mavjudligini, UV esa lokal tasdiqlangan bo'lganini bildiradi. Admin kabi nozik rol uchun UV'ni talab qiling va serverda flag tekshiring; faqat egalik faktori bitta faktor."
 task:

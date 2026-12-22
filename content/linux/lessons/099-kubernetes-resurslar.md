@@ -24,26 +24,26 @@ quiz:
     explain: "kubelet manba kodidagi MilliCPUToShares: shares = milliCPU * 1024 / 1000, eng kami 2, eng ko'pi 262144. 500m uchun 512. Shares nisbiy vazn: u faqat CPU uchun bahs bo'lganda ahamiyatli, bo'sh CPU'ni cheklamaydi."
   - q: "Pod `limits.cpu: 1` (quota 100000, period 100000) bilan 4 thread'li ilovani ishga tushiradi. Metrikada o'rtacha CPU 30% atrofida, lekin p99 latency yomon va `nr_throttled` o'sib bormoqda. Sabab?"
     options:
-      - "Har period (100 ms) boshida quota to'ldiriladi; 4 thread parallel ishlaganda 100 ms quota ~25 ms real vaqtda tugaydi va qolgan davr throttle qilinadi, shuning uchun o'rtacha past bo'lsa ham so'rovlar kechikadi"
-      - "Limit faqat o'rtachaga qaraydi, shuning uchun throttling bo'lmaydi"
-      - "Kubernetes limit'ni e'tiborsiz qoldiradi"
-      - "Bu faqat `cpu.shares` ning ta'siri"
+      - "Quota har period'da 4 thread bilan tez tugab, qolgan vaqt ilova throttle bo'ladi"
+      - "Limit o'rtacha sarfga qo'llanadi, `nr_throttled` esa bunga aloqasiz hisoblagich"
+      - "Kubernetes CPU limit'ni kernel'ga bermaydi, sabab node'dagi boshqa pod'larda"
+      - "`cpu.weight` juda past: scheduler bu pod'ga bo'sh yadrolarni ham bermayapti"
     answer: 0
     explain: "CFS bandwidth quota har period uchun beriladi, o'rtacha uchun emas. Quota yig'indi CPU vaqtini sanaydi: 4 thread bir vaqtda ishlasa u 4 barobar tez sarflanadi. Darsdagi modelda 3 thread, quota 100/100: tugash vaqti 100 ms o'rniga 233.3 ms bo'ldi."
   - q: "Pod'da bitta konteyner: `cpu` request=limit=1 va `memory` ko'rsatilmagan. QoS sinfi?"
     options:
-      - "Guaranteed: cpu teng bo'lsa yetarli"
-      - "BestEffort: memory yo'q"
-      - "Guaranteed, chunki limit bor"
-      - "Burstable: Guaranteed uchun cpu va memory ikkalasida request va limit teng va noldan katta bo'lishi kerak"
+      - "Guaranteed: cpu'da request va limit teng bo'lsa yetarli"
+      - "BestEffort: memory ko'rsatilmasa, pod shu sinfga tushadi"
+      - "Guaranteed: kamida bitta resursda limit borligi yetadi"
+      - "Burstable: Guaranteed'ga cpu va memory ikkisi ham kerak"
     answer: 3
     explain: "kubelet'dagi mezon: har resurs (cpu va memory) uchun request va limit teng va noldan katta bo'lsa Guaranteed; hammasi bo'sh bo'lsa BestEffort; qolgan hamma holat Burstable. Resurslardan biri Guaranteed, ikkinchisi BestEffort bo'lsa ham natija Burstable."
   - q: "Konteyner CPU limitini oshirib ishlatdi va xotira limitini oshirib ishlatdi. Ikki holatda kernel nima qiladi?"
     options:
-      - "Ikkalasida jarayonni o'ldiradi"
-      - "CPU'da throttle qiladi (kutdiradi, o'ldirmaydi); xotirada OOM killer jarayonni o'ldiradi"
-      - "Ikkalasida kutdiradi"
-      - "CPU'da o'ldiradi, xotirada kutdiradi"
+      - "Ikkala holatda ham limitdan oshgan jarayonni o'ldiradi"
+      - "CPU'da throttle qiladi, xotirada OOM killer o'ldiradi"
+      - "Ikkala holatda ham resurs bo'shaguncha kutdirib turadi"
+      - "CPU'da jarayonni o'ldiradi, xotirada ajratishni kutdiradi"
     answer: 1
     explain: "Kubernetes hujjati: CPU limit throttling bilan, memory limit esa OOM kill bilan amalga oshiriladi; container runtime'lar ortiqcha CPU ishlatgani uchun konteynerni to'xtatmaydi. Shuning uchun CPU limit sekinlashtiradi, xotira limiti esa jarayonni yo'q qiladi (96-dars)."
   - q: "Node'da xotira tugadi va kernel OOM killer'ni ishga tushirdi. Jarayonlar: Guaranteed pod (oom_score_adj -997), Burstable pod (ko'pincha 3 va 999 oralig'ida) va BestEffort pod (1000). Qaysi biri birinchi nomzod?"
@@ -56,10 +56,10 @@ quiz:
     explain: "kubelet QoS sinfiga qarab oom_score_adj beradi: Guaranteed -997, BestEffort 1000, Burstable 1000 - 1000*request/sig'im (3 va 999 oralig'ida). oom_score_adj badness ballga qo'shiladi, yuqori ball kernel OOM'da birinchi qurbon. Bu node darajasidagi kernel OOM; kubelet eviction esa alohida mexanizm."
   - q: "`kubectl describe pod` da `Last State: Terminated, Reason: OOMKilled, Exit Code: 137` ko'rinmoqda. Node'da MemAvailable katta. Eng ehtimoliy sabab va chora?"
     options:
-      - "Konteyner `limits.memory` chegarasiga urildi va cgroup OOM o'ldirdi: haqiqiy sarfni o'lchab limitni (va ilova heap sozlamasini) moslang"
-      - "Kubelet jarayonni tasodifan o'ldirdi: pod'ni qayta yarating"
-      - "CPU limit past: uni oshiring"
-      - "Node swap'i tugagan"
+      - "`limits.memory` ga urilgan: haqiqiy sarfni o'lchab, limitni moslang"
+      - "Kubelet node bosimi tufayli evict qilgan: node'ga xotira qo'shing"
+      - "CPU limit past, so'rovlar to'planib qolgan: `limits.cpu` ni oshiring"
+      - "Node'da swap tugagan: swap yoqing va pod'ni qayta ishga tushiring"
     answer: 0
     explain: "Hujjatga ko'ra `OOMKilled` konteyner xotira limitidan oshganini bildiradi (kernel cgroup OOM). Node'dagi bo'sh xotira bu qarorga ta'sir qilmaydi (96-dars). Chora: limitni real sarfga moslash, runtime heap limitini limitdan past qilish, sizishni topish."
   - q: "Kubelet `memoryThrottlingFactor: 0.9` bilan Memory QoS yoqilgan, Burstable konteyner: request 256 MiB, limit 1 GiB. `memory.high` qancha qo'yiladi?"

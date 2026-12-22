@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Kubernetes'da container uchun limits.cpu: 500m yozildi. Default period bilan kernel'da (cgroup v1) qanday qiymat paydo bo'ladi?"
     options:
-      - "cpu.shares = 500"
-      - "cpu.cfs_quota_us = 500000 va cpu.cfs_period_us = 1000000"
-      - "cpu.cfs_quota_us = 50000 va cpu.cfs_period_us = 100000 (v2 da cpu.max = '50000 100000'): har 100 ms da 50 ms CPU"
-      - "Hech narsa: limit faqat scheduler'ga maslahat"
+      - "`cpu.shares = 500`: limit nisbiy og'irlik sifatida yoziladi"
+      - "`cfs_quota_us` 500000, period 1000000: har 1 s da 500 ms"
+      - "`cfs_quota_us` 50000, period 100000: 100 ms da 50 ms"
+      - "Hech qanday qiymat: limit scheduler'ga maslahat, xolos"
     answer: 2
-    explain: "kubelet'ning MilliCPUToQuota funksiyasi: quota = milliCPU * period / 1000, period = 100000 mikrosekund (kubelet'dagi helpers_linux.go). 500m uchun 50000. Bu qattiq tavan: k8s-resources 'cpu limit kernel majburlaydigan qattiq limit' deydi. cpu.shares esa requests'dan olinadi (500m uchun 512)."
+    explain: "kubelet'ning MilliCPUToQuota funksiyasi: quota = milliCPU * period / 1000, period = 100000 mikrosekund (kubelet'dagi helpers_linux.go). 500m uchun 50000. Bu qattiq tavan: k8s-resources 'cpu limit kernel majburlaydigan qattiq limit' deydi. cpu.shares esa requests'dan olinadi (500m uchun 512). cgroup v2 da xuddi shu qiymatlar `cpu.max` = '50000 100000' ko'rinishida yoziladi."
   - q: "3 ta hog va 1 ta probe bitta cgroup'da, quota 100 ms / period 100 ms (1 CPU, mashinada 4 CPU bor). Probe 1 ms uxlab p50 = 1.08 ms, p99 = 28.23 ms, max = 74.39 ms oldi (cheklovsizda p99 = 1.17). Sabab nima?"
     options:
-      - "3 hog 100 ms quota'ni 33 ms ichida tugatib qo'yadi va qolgan ~67 ms ga butun cgroup, probe ham, throttle bo'ladi"
-      - "Probe sekin ishlaydi"
-      - "4 CPU ning uchtasi band bo'lgani uchun probe'ga CPU yetmaydi"
-      - "Python uxlashda xato qiladi"
+      - "3 hog quota'ni 33 ms da yeb, butun cgroup throttle bo'ladi"
+      - "Probe Python'da yozilgan, interpretator sekin uyg'ongan"
+      - "4 CPU'ning uchtasi band, probe'ga bo'sh yadro yetmaydi"
+      - "`sleep` aniqligi past: 1 ms uyqu 28 ms gacha cho'ziladi"
     answer: 0
     explain: "Quota cgroup bo'yicha umumiy: 3 ta hog parallel ishlab 100 ms quota'ni atigi 100/3 = 33 ms devor vaqtida yeydi, keyin period tugaguncha butun cgroup (probe ham) to'xtatiladi. cpu.stat: nr_periods 101, nr_throttled 100: deyarli har period'da throttle. CPU yetishmasligi emas: boshqa 3 CPU bo'sh edi, probe vaqt o'tgani uchun emas, cgroup limiti uchun to'xtadi."
   - q: "cpu.shares 2048 va 1024 bo'lgan ikki cgroup, ikkalasida bittadan hog, hammasi CPU 3 ga mixlangan: 6.65 s va 3.33 s oldi (nisbat 2:1). Agar ikkinchi cgroup bo'sh turganda birinchisi yolg'iz ishlasa nima bo'ladi?"
     options:
-      - "Birinchi 66% CPU'ni oladi, qolgani bekor ketadi"
-      - "Birinchi CPU'ning 50% ini oladi"
-      - "Ikkala cgroup ham baribir 2:1 oladi"
-      - "Birinchi CPU'ning butun vaqtini oladi: shares faqat raqobat bo'lganda nisbatni belgilaydi, tavan emas"
+      - "U 66% CPU oladi, qolgani bo'sh cgroup uchun zaxirada turadi"
+      - "U CPU'ning 50% ini oladi: 2048 bitta yadroning yarmiga teng"
+      - "Nisbat 2:1 saqlanadi: vaqtning uchdan biri bekor o'tadi"
+      - "U butun CPU'ni oladi: shares raqobatdagina ta'sir qiladi"
     answer: 3
     explain: "cpu.shares (v2 da cpu.weight) nisbiy og'irlik: scheduler uni faqat bir necha runnable entity CPU uchun raqobatlashganda ishlatadi (30-31-darslardagi weight). Raqobat yo'q bo'lsa hamma CPU bitta cgroup'ga ketadi. Qattiq tavan uchun cpu.max (v1 da cpu.cfs_quota_us) kerak, u bo'sh CPU bo'lsa ham to'xtatadi."
   - q: "4 ta hog, quota 200 ms / 100 ms, 10 soniya. cpu.stat: nr_periods 100, nr_throttled 100, throttled_time 19.76 s. Throttled vaqt 10 soniyalik devor vaqtidan ancha katta. Nega?"
     options:
-      - "O'lchov noto'g'ri"
-      - "Hog'lar 20 soniya ishlagan"
-      - "throttled_time cgroup'ning har CPU'dagi runqueue'si uchun alohida qo'shiladi: 4 hog har biri 5 soniya atrofida throttle bo'lgani uchun 4 * 5 = 20 s"
-      - "Throttle vaqti nanosekundda emas, millisekundda"
+      - "O'lchov xato: throttle vaqti devor vaqtidan katta bo'la olmaydi"
+      - "Quota sabab hog'lar 20 soniya ishlagan va shu vaqt hisobga kirgan"
+      - "Vaqt har CPU runqueue'si bo'yicha alohida qo'shiladi: 4 x 5 s atrofida"
+      - "`throttled_time` millisekundda yoziladi, shuning uchun 19.76 aslida kichik"
     answer: 2
     explain: "throttled_time (v2 da throttled_usec) per-CPU cfs_rq'larning throttle vaqti yig'indisi. Har hog 10 s ning yarmini ishladi (CPU 5.0 s atrofida) va yarmini throttled holatda o'tkazdi: 4 * 5 = 20 s, o'lchov 19.76. Shuning uchun throttled_time / devor vaqti 'o'rtacha necha runqueue throttled' ni beradi (1.98), foiz emas. Umumiy CPU 2.01 CPU, ya'ni quota 200 ms / 100 ms = 2 CPU."
   - q: "Servis o'rtacha 25% CPU ishlatadi (limit 1000m), lekin p99 latency yuqori va container_cpu_cfs_throttled_periods_total tez o'smoqda. Eng to'g'ri tushuntirish?"
     options:
-      - "Monitoring xato"
-      - "Limit o'rtacha bo'yicha emas, har 100 ms period ichida hisoblanadi: ko'p thread qisqa vaqtda quota'ni yeb qo'ysa, o'rtacha past bo'lsa ham period qolgan qismida throttle bo'ladi"
-      - "Limit 1000m juda katta"
-      - "Throttle faqat xotira yetishmasa bo'ladi"
+      - "Monitoring xato: o'rtacha 25% bo'lsa, throttle bo'lishi mumkin emas"
+      - "Quota har period'da hisoblanadi: qisqa burst uni tugatib qo'yadi"
+      - "1000m limit juda katta, scheduler shunday limitni bo'lib-bo'lib beradi"
+      - "Throttle xotira limitiga yaqinlashganda CPU'ni sekinlatish uchun yoqiladi"
     answer: 1
     explain: "Darsdagi o'lchov shuni ko'rsatadi: bitta cgroup'da 3 hog quota'ni 33 ms da yeydi va 67 ms to'xtaydi. O'rtacha band bo'lish (CPU time / devor vaqti) period ichidagi burst'ni yashiradi. Tekshiruv: nr_throttled / nr_periods va throttled vaqt. Chora: limitni oshirish, quota'ni burst'ni qoplaydigan qilish, thread'lar sonini cheklash, kichikroq period yoki cpu.max.burst."
   - q: "Laboratoriyada 3 hog va qisqa so'rovlar bitta cgroup'da. Quota 100 / period 100 da so'rov max 59 ms, quota 10 / period 10 da (bir xil 1 CPU) 8.75 ms. Nega?"
     options:
-      - "Quota 10 katta quota"
-      - "Period qisqa bo'lsa throttle oralig'i ham qisqa: cgroup eng ko'pi bilan period - quota/3 gacha to'xtatiladi, shuning uchun so'rov kechikishi kamayadi (lekin throttle uchun hisob-kitob va nr_throttled ko'payadi)"
-      - "Qisqa period CPU'ni ko'proq beradi"
-      - "Model xato"
+      - "quota 10 va period 10 jami ko'proq CPU beradi, shuning uchun so'rov tezlashadi"
+      - "Period qisqa bo'lsa, throttle holatida kutish oralig'i ham qisqa bo'ladi"
+      - "Qisqa period'da cgroup umuman throttle bo'lmaydi, hog'lar navbat bilan ishlaydi"
+      - "Model xatosi: bir xil 1 CPU limitda max kechikish bir xil chiqishi kerak"
     answer: 1
     explain: "k-sched-bwc: kichik period izchil latency beradi, burst imkoniyati hisobiga. Modelda ham, real o'lchovda ham shu: 100 ms / 100 ms da probe max 74.39 ms, 10 ms / 10 ms da 19.98 ms (boshqa safar 11.87 ms). Narxi: nr_periods 1004 va nr_throttled 1003 (10 soniyada), ya'ni ko'proq throttle hodisalari va per-CPU slice'lar bilan hisob."
   - q: "requests.cpu: 250m va requests.cpu: 1000m bo'lgan ikki pod bitta tugunda CPU uchun raqobatlashmoqda. Qaysi gap to'g'ri?"
     options:
-      - "250m pod 250 millisekund CPU kafolati oladi va undan ortig'ini ololmaydi"
-      - "Requests faqat scheduler uchun, kernel'ga ta'sir qilmaydi"
-      - "Requests quota'ga aylanadi"
-      - "cpu.shares 256 va 1024 (v2 da cpu.weight 35 va 100): raqobat paytida nisbat 1:4, raqobat bo'lmasa cheklov yo'q"
+      - "250m pod har soniyada 250 ms CPU oladi va undan ortig'ini ishlata olmaydi"
+      - "Requests faqat pod joylashtirish uchun, kernel'ga hech narsa yozilmaydi"
+      - "Requests CFS quota'ga aylanadi: 250m va 1000m qattiq tavan bo'lib qoladi"
+      - "Ular weight'ga aylanadi: raqobatda 1:4, raqobatsiz tavan qo'ymaydi"
     answer: 3
     explain: "kubelet requests'ni cpu.shares ga o'giradi (milliCPU * 1024 / 1000), cgroup v2 da runtime uni cpu.weight ga o'tkazadi (1024 -> 100). Bu nisbiy og'irlik: faqat CPU uchun raqobat bo'lganda ishlaydi va tavan emas. Tavan limits'dan (cpu.max). Shuning uchun requests to'g'ri qo'yilgan, limits'siz pod'lar noisy neighbor'dan weight orqali himoyalanadi, lekin throttle bo'lmaydi."
 task:

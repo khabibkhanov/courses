@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Yo'naltirilmagan grafda DFS daraxti (u, v) qirrasi uchun (u ota, v bola) low[v] > tin[u] bo'lsa nima deyish mumkin?"
     options:
-      - "u artikulyatsiya nuqtasi, lekin (u, v) ko'prik bo'lishi shart emas"
-      - "(u, v) qirrasi ko'prik: v ning sub-daraxtidan u yoki uning ajdodlariga boshqa yo'l yo'q"
-      - "Graf bipartite"
-      - "v ning sub-daraxtida sikl bor"
+      - "u artikulyatsiya nuqtasi, ammo (u, v) qirrasi ko'prik emas"
+      - "(u, v) qirrasi ko'prik: uni o'chirib tashlasak, graf ajraladi"
+      - "Graf bipartite: (u, v) atrofida toq uzunlikdagi sikl yo'q"
+      - "v sub-daraxtidan u ning ajdodiga back qirra bor"
     answer: 1
     explain: "low[v] > tin[u] degani v ning sub-daraxtidan u ga ham, undan yuqoriga ham tin <= tin[u] bo'lgan tugunga orqaga (back) qirra yo'q. (u, v) olib tashlansa sub-daraxt ajralib qoladi: ko'prik. Ko'prik uchun qat'iy tengsizlik (>) kerak: low[v] = tin[u] bo'lsa v sub-daraxti u ga orqa qirra bilan qaytadi va qirra ko'prik emas (u esa artikulyatsiya nuqtasi bo'lishi mumkin, ikkinchi shart bilan)."
   - q: "Artikulyatsiya nuqtasi tekshiruvi: root bo'lmagan u uchun qaysi shart to'g'ri, va root uchun?"
     options:
-      - "Root emas: biror bola v da low[v] >= tin[u]. Root: DFS daraxtida kamida ikki bola"
-      - "Root emas: low[v] > tin[u], root: kamida bitta bola"
-      - "Root emas: tin[u] = low[u]. Root: hech qachon artikulyatsiya nuqtasi emas"
-      - "Ikkala holat uchun low[v] > tin[u]"
+      - "Root emas: biror bolasida low[v] >= tin[u] bo'lsa. Root: kamida ikki bola"
+      - "Root emas: biror bolada low[v] > tin[u]. Root: kamida bitta bola"
+      - "Root emas: tin[u] = low[u] bo'lsa. Root: hech qachon bunday nuqta emas"
+      - "Root emas: biror bolada low[v] < tin[u]. Root: kamida ikkita back qirra"
     answer: 0
     explain: "Root bo'lmagan u uchun bola sub-daraxti u dan yuqoriga o'tolmasa (low[v] >= tin[u], tenglik ham ketadi: u ga qaytish u olib tashlansa baribir yo'q), u olib tashlanganda sub-daraxt ajraladi. Bu ko'prik sharti (>) dan yengilroq. Root'da orqaga qaytadigan ajdod yo'q, shuning uchun u faqat bolalari sub-daraxtlari bir-biri bilan bog'lanmasa (kamida ikki bola) kesadi."
   - q: "Yo'naltirilmagan grafda DFS bajarilganda nega faqat daraxt va orqaga (back) qirralar bo'ladi, cross qirra yo'q?"
     options:
-      - "Chunki yo'naltirilmagan graf daraxt"
-      - "Chunki DFS har qirrani faqat bir marta ko'radi"
-      - "Chunki cross qirra faqat BFS da bo'ladi"
-      - "u va v qo'shni bo'lsa, ikkalasi ham to'liq tugamasdan biri ikkinchisiga yetadi: DFS u ni tugatguncha v ni ham ko'rib chiqadi, shuning uchun ular ajdod-avlod munosabatida"
+      - "Chunki yo'naltirilmagan grafda DFS o'tadigan qism aslida daraxt bo'ladi"
+      - "Chunki DFS har qirrani bir marta ko'radi, cross uchun ikki marta kerak"
+      - "Chunki cross qirra BFS turi, DFS stekka asoslangani uchun uni yaratmaydi"
+      - "Chunki birinchi ochilgan uch tugamasdan oldin ikkinchisi kashf etiladi"
     answer: 3
     explain: "Yo'naltirilmagan qirra ikkala tomondan o'tiladi. Biri avval ochilsa, ikkinchisi birinchisi tugamasdan oldin kashf etilishi shart (aks holda birinchi tugab qirrani ko'rmagan bo'lardi). Demak ikkalasi ajdod-avlod. Yo'naltirilgan grafda bu emas, u yerda cross qirralar bor, shuning uchun Tarjan SCC'da stekda turish tekshiruvi kerak."
   - q: "Tarjan SCC algoritmida low[u] = min(low[u], tin[v]) yangilanishi faqat v hali stekda turgan bo'lsa bajariladi. Nega?"
     options:
-      - "Samaradorlik uchun, natija o'zgarmaydi"
-      - "Chunki steksiz tugunlar hali kashf etilmagan"
-      - "v steksiz (komponenti allaqachon yopilgan) bo'lsa, u dan v ga yo'l bor, lekin v dan u ga qaytib bo'lmaydi: ular bitta komponent emas va low ni pasaytirish komponentlarni noto'g'ri birlashtiradi"
-      - "Cross qirralar faqat steksiz tugunlarga boradi"
+      - "Samaradorlik uchun: tekshiruv olib tashlansa ham natija o'zgarmaydi"
+      - "Chunki stekda bo'lmagan tugunlar hali kashf etilmagan, tin qiymati yo'q"
+      - "Stekdan chiqqan v yopilgan boshqa SCC'da: undan u ga qaytib bo'lmaydi"
+      - "Chunki cross qirralar stekda yo'q tugunlarga boradi va tin[v] ni buzadi"
     answer: 2
-    explain: "Yopilgan (stekdan chiqarilgan) komponent boshqa SCC'ga tegishli: undan u ga yo'l yo'q, aks holda u ham o'sha komponentda bo'lardi. Unga qirra bor bo'lsa ham u kuchli bog'lanish hosil qilmaydi. Tekshiruvni olib tashlasak low qiymatlar noto'g'ri kichrayadi va alohida komponentlar birlashadi. Birinchi variant xato: natija o'zgaradi."
+    explain: "Yopilgan (stekdan chiqarilgan) komponent boshqa SCC'ga tegishli: undan u ga yo'l yo'q, aks holda u ham o'sha komponentda bo'lardi. Unga qirra bor bo'lsa ham u kuchli bog'lanish hosil qilmaydi. Tekshiruvni olib tashlasak low qiymatlar noto'g'ri kichrayadi va alohida komponentlar birlashadi, ya'ni bu shunchaki samaradorlik masalasi emas: natija o'zgaradi."
   - q: "Ko'priklarni topishda ota tugunga qaytuvchi qirrani 'v === parent' bilan o'tkazib yuborsak, qaysi graf uchun xato bo'ladi?"
     options:
-      - "Ikki tugun orasida ikkita parallel qirra bor graf: ikkalasi ham ko'prik emas, lekin kod ularni ko'prik deb chiqaradi"
-      - "Uchburchak"
-      - "Yo'l (zanjir)"
-      - "Yulduz"
+      - "Ikki tugun orasida parallel qirralari bor graf"
+      - "Uchta tugunni halqa qilib bog'lagan uchburchak graf"
+      - "Uchlari bir marta ulangan uzun yo'l (zanjir) ko'rinishidagi graf"
+      - "Markazga ko'p barg ulangan yulduz ko'rinishidagi graf"
     answer: 0
     explain: "Parallel qirralar bo'lsa ota-bola orasida ikkinchi qirra orqali ham qaytish mumkin, shuning uchun u ko'prik emas. 'v === parent' tekshiruvi ikkala qirrani ham o'tkazib yuboradi, low[v] ota tin ini ko'rmaydi va qirra xato ko'prik bo'lib chiqadi. To'g'ri yo'l: o'tkazib yuboriladigan qirra identifikatori (id), tugun emas. Oddiy graflarda (uchburchak, yo'l, yulduz) farq yo'q."
   - q: "Tarjan SCC algoritmi komponentlarni topgan tartib kondensatsiya DAG'ida qanday?"
     options:
-      - "Topologik tartibda: birinchi topilgan komponent hamma boshqalardan oldin"
-      - "Teskari topologik tartibda: birinchi topilgan komponentdan boshqa komponentga qirra chiqmaydi (sink)"
-      - "Komponent hajmi bo'yicha o'sish tartibida"
-      - "Tartib DFS boshlanish tugunlariga bog'liq, hech qanday qonuniyat yo'q"
+      - "Topologik tartibda: birinchi topilgani qolgan hammasidan oldin turadi"
+      - "Teskari topologik tartibda: birinchi topilgan komponent har doim sink bo'ladi"
+      - "Komponent hajmi bo'yicha: kichik komponentlar stekdan oldin chiqib ketadi"
+      - "Qonuniyat yo'q: tartib DFS boshlangan tugunlarga qarab o'zgaradi"
     answer: 1
     explain: "Komponent yopilganda (low[u] == tin[u]) uning hamma chiquvchi qirralari allaqachon yopilgan yoki shu komponent ichida: aks holda DFS yana bir komponentni qamrab olgan bo'lardi. Demak birinchi topilgan komponent sink, keyingilar faqat oldin topilganlarga qirra chiqaradi: teskari topologik tartib. Shuning uchun topologik tartib kerak bo'lsa, topilgan ro'yxatni teskari aylantiriladi."
 task:

@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Skaner `cache01` da Redis parolsiz javob berayotganini topdi. CVE raqami yo'q. Mijozning dasturchisi: \"CVE yo'q ekan, demak zaiflik emas\". To'g'ri javob qaysi?"
     options:
-      - "To'g'ri: CVE bo'lmasa hisobotga kirmaydi"
-      - "Bu konfiguratsiya xatosi: kodda nuqson yo'q, lekin sozlama ruxsatsiz o'qish va yozishga yo'l beradi, shuning uchun topilma, tuzatishi paket yangilash emas, sozlama"
-      - "Redis'ni eng yangi versiyaga yangilash muammoni yopadi"
-      - "Faqat CVSS hisoblab bo'lmasa topilma bo'lmaydi"
+      - "To'g'ri: zaiflik faqat CVE raqami bilan qayd etiladi, shusiz hisobotga kirmaydi"
+      - "Bu sozlama xatosi: ruxsatsiz o'qish va yozishga yo'l ochadi, demak bu topilma"
+      - "Bu eski versiya nuqsoni: Redis'ni eng yangisiga yangilash uni to'liq yopadi"
+      - "CVSS balli hisoblab bo'lmagani uchun buni topilma emas, tavsiya deb yozish kerak"
     answer: 1
     explain: "CVE mahsulotdagi nuqsonga beriladi. Parolsiz Redis esa o'rnatish qarori. Yangilash sozlamani o'zgartirmaydi, hisobotda u alohida topilma va alohida tuzatish."
   - q: "nginx `location /files/` blokida `autoindex` yozilmagan va `index.html` yo'q. Katalog ro'yxati chiqadimi?"
     options:
-      - "Yo'q: autoindex default `off`, yuqori kontekstda yoqilmagan bo'lsa ro'yxat chiqmaydi"
-      - "Ha: index fayl bo'lmasa nginx doim ro'yxat chiqaradi"
-      - "Ha: default `on`"
-      - "Faqat HTTPS'da chiqadi"
+      - "Yo'q: default qiymat `off`, yuqori kontekstda yoqilmagan bo'lsa chiqmaydi"
+      - "Ha: index fayl bo'lmasa, nginx `autoindex` sozlamasidan qat'i nazar ro'yxat chiqaradi"
+      - "Ha: `autoindex` default `on`, uni `location` ichida o'chirmaguncha ro'yxat chiqadi"
+      - "Faqat HTTPS'da chiqadi: oddiy HTTP so'rovda nginx katalogni yashiradi"
     answer: 0
     explain: "Default qiymat `off`. Lekin u `http` yoki `server` darajasida yoqilgan bo'lsa meros bo'lib tushadi, shuning uchun amaldagi (effective) konfiguratsiyani tekshirish kerak."
   - q: "Mijoz SNMPv2c community satrini `public` dan uzun tasodifiy qiymatga almashtirdi. Qanday qoldiq xavf bor?"
     options:
-      - "Hech qanday: tasodifiy satr yetarli"
-      - "Community faqat loopback'da ishlaydi"
-      - "SNMPv2c satr tarmoqda ochiq matnda yuradi, uni trafikni ko'rgan tomon oladi; SNMPv3 authPriv va manzil cheklovi kerak"
-      - "SNMPv3 ga o'tish shart emas, chunki UDP ishlatiladi"
+      - "Qoldiq xavf yo'q: uzun tasodifiy satrni taxmin qilib ham, ushlab ham bo'lmaydi"
+      - "Qoldiq xavf yo'q: v2c community satri faqat loopback interfeysida ishlaydi"
+      - "v2c satri ochiq matnda yuradi; SNMPv3 authPriv va manzil cheklovi kerak"
+      - "v3 ga o'tish shart emas: SNMP UDP ishlatgani uchun satrni ushlab bo'lmaydi"
     answer: 2
     explain: "v2c da community shifrlanmaydi. Tasodifiy qiymat taxminni qiyinlashtiradi, ushlashni emas. v3 USM autentifikatsiya va shifrlash beradi."
   - q: "Prometheus `9090` portida parolsiz javob beradi, admin API o'chiq. Eng aniq ta'sir bayoni qaysi?"
     options:
-      - "Ta'sir yo'q: admin API o'chiq"
-      - "Server ustidan to'liq boshqaruv olinadi"
-      - "Faqat o'qish ham yo'q: parolsiz bo'lsa ham metrikalar shifrlangan"
-      - "Kira olgan har kim vaqt qatorlari va debug ma'lumotini, jumladan ichki nishonlar ro'yxatini ko'radi; o'zgartirish va o'chirish admin API bilan alohida"
+      - "Ta'sir yo'q: admin API o'chiq bo'lsa, ma'lumotni ham o'qib bo'lmaydi"
+      - "Server ustidan to'liq boshqaruv olinadi: PromQL orqali buyruq bajariladi"
+      - "O'qish imkoni ham yo'q: parol bo'lmasa ham metrikalar shifrlangan bo'ladi"
+      - "Kirgan har kim metrikalar, debug ma'lumoti va nishonlar ro'yxatini ko'radi"
     answer: 3
     explain: "Prometheus xavfsizlik modeliga ko'ra HTTP endpoint'ga kira olgan foydalanuvchi hamma ma'lumotni ko'radi. Admin API default o'chiq, shuning uchun ta'sirni o'qish deb aniq yozish kerak, oshirib emas."
   - q: "Konfiguratsiya topilmalari har chorakda qaytib kelayapti. Qaysi tavsiya ildiz sababga qaratilgan?"
     options:
-      - "Har safar qo'lda tuzatib, hisobotni takrorlash"
-      - "Xavfsiz baseline'ni kodda (IaC, konfiguratsiya boshqaruvi) belgilash va driftni avtomatik tekshirish"
-      - "Skan tezligini pasaytirish"
-      - "Topilmalarni risk qabul qilindi deb yopish"
+      - "Har chorakda qo'lda tuzatib, avvalgi hisobot tavsiyalarini yana takrorlash"
+      - "Xavfsiz baseline'ni kodda belgilab, undan driftni avtomatik tekshirish"
+      - "Skan tezligini pasaytirib, qaytayotgan topilmalar sonini ancha kamaytirish"
+      - "Qaytgan topilmalarni risk qabul qilindi deb yopib, hisobotdan chiqarish"
     answer: 1
     explain: "Qaytalanish qo'lda o'zgarishlar va shablondagi xatodan keladi. Baseline manbada tuzatilsa va drift kuzatilsa, yangi server ham to'g'ri tug'iladi."
   - q: "`dev-panel` da FleetPanel login sahifasi internetdan ochiladi. Siz default login va parolni sinab ko'rmoqchisiz. Nima qilasiz?"
     options:
-      - "Bir necha marta sinab ko'raman, chunki default parol sozlama xatosi"
-      - "Hech narsa yozmayman, chunki login sahifasi normal"
-      - "RoE login urinishiga ruxsat bermasa sinamayman: ochiq panelning o'zini dalili bilan yozaman va hisob tekshiruvini mijoz bilan kelishaman"
-      - "Parolni topmaguncha urinaman va keyin xabar beraman"
+      - "Bir necha marta sinab ko'raman: default parol sozlama xatosi, ruxsat shart emas"
+      - "Hech narsa yozmayman: internetdan ochiladigan login sahifasi oddiy holat"
+      - "RoE ruxsat bermasa sinamayman: ochiq panelni yozib, tekshiruvni kelishaman"
+      - "Parolni topmaguncha urinaman, keyin mijozga natijani dalili bilan beraman"
     answer: 2
     explain: "Login urinishi alohida faol amal: lockout va ruxsat masalasi bor. Ochiq admin panel o'z-o'zidan topilma, hisob tekshiruvi RoE'da bo'lishi kerak (47-54 darslar)."
 task:

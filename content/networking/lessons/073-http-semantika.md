@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "To'lov provayderiga `POST /payments` yuborildi, 5 soniyadan keyin timeout bo'ldi: javob kelmadi. Kutubxona so'rovni avtomatik qayta yubordi va mijoz ikki marta to'lov qildi. Nima noto'g'ri bo'ldi?"
     options:
-      - "POST idempotent emas: timeout'da server so'rovni bajargan-bajarmaganini bilmaymiz, shuning uchun POST'ni kalit (Idempotency-Key kabi) yoki holatni tekshirish bo'lmasa avtomatik qayta yubormaslik kerak"
-      - "Timeout'da har doim qayta yuborish to'g'ri, xato provayderda"
-      - "POST o'rniga GET ishlatish kerak edi, chunki GET tezroq"
-      - "Qayta yuborishdan oldin 301 redirect kutish kerak edi"
+      - "POST idempotent emas: kalit yoki holat tekshiruvisiz avtomatik qayta yuborib bo'lmaydi"
+      - "Timeout server so'rovni olmaganini bildiradi: qayta yuborish to'g'ri, xato provayderda"
+      - "POST o'rniga GET ishlatish kerak edi: GET tezroq va timeout'ga kamroq uchraydi"
+      - "Qayta yuborishdan oldin 301 redirect kutish va yangi manzilga yuborish kerak edi"
     answer: 0
     explain: "Idempotent metodda bir xil so'rovni N marta yuborish serverdagi holatni bir marta yuborishdagi bilan bir xil qoldiradi. POST bunday kafolat bermaydi. Timeout'da so'rov serverga yetgan bo'lishi mumkin, shuning uchun qayta yuborish ikkinchi to'lovni yaratadi. GET to'lov yaratish uchun yaramaydi (safe emas), redirect esa bu holatga aloqasiz."
   - q: "Mijoz `curl -L -d 'a=1' http://api.example.com/old` yuboradi. Server 301 bilan `/new` ga yo'naltiradi. Ikkinchi so'rov qanday ketadi va nega bu xavfli?"
     options:
-      - "Xuddi shunday POST, body bilan: redirect metodni o'zgartirmaydi"
-      - "GET, body'siz: ko'p mijozlar 301 va 302'da POST'ni GET'ga almashtiradi, shuning uchun yozish operatsiyasi jimgina yo'qoladi; metod va body saqlanishi kerak bo'lsa 307 yoki 308 ishlatiladi"
-      - "PUT, chunki 301 doimiy ko'chish degani"
-      - "So'rov yuborilmaydi: curl POST redirect'ni rad etadi"
+      - "Xuddi shunday POST va body bilan: redirect metodni hech qanday holatda o'zgartirmaydi"
+      - "GET va body'siz: yozish amali jimgina yo'qoladi; saqlash uchun 307 yoki 308 ishlatiladi"
+      - "PUT va body bilan: 301 doimiy ko'chish, shuning uchun resurs yangi joyda yaratiladi"
+      - "Yuborilmaydi: curl POST'ga kelgan redirect'ni xavfli deb rad etib, xato bilan chiqadi"
     answer: 1
     explain: "Tarixiy sabablarga ko'ra 301 va 302'da klientlar POST'ni GET'ga o'zgartirishi mumkin va curl shunday qiladi (darsdagi chiqishda ikkinchi so'rov GET). 307 va 308 metod va body'ni saqlash uchun yaratilgan. Shuning uchun API'da yo'nalishni o'zgartirganda POST uchun 307/308 ishlating."
   - q: "Server `Cache-Control` va `Vary: Accept` bilan `/report` ni qaytaradi. Bir mijoz `Accept: text/csv`, boshqasi `Accept: application/json` yuboradi. `Vary: Accept` nimani anglatadi?"
     options:
-      - "Javob faqat bitta mijozga tegishli, uni umuman keshlash mumkin emas"
-      - "Server Accept qiymatiga qarab javobni tanlagan: oraliq kesh shu header qiymati bir xil bo'lgan so'rovlarga saqlangan javobni bera oladi, boshqa qiymatda esa serverdan so'rashi kerak"
-      - "Mijoz Accept header'ini keyingi so'rovlarda yuborishi shart"
-      - "Server Accept qiymatini o'zgartirib javobga qo'shadi"
+      - "Javob bitta mijozga tegishli, shuning uchun uni oraliq keshda saqlash taqiqlanadi"
+      - "Javob Accept'ga qarab tanlangan: kesh uni faqat shu qiymatli so'rovga qayta beradi"
+      - "Mijoz keyingi har bir so'rovda Accept header'ini aynan shu qiymatda yuborishi shart"
+      - "Server so'rovdagi Accept qiymatini o'zgartirib, javob header'iga qo'shib qaytaradi"
     answer: 1
     explain: "Vary javobni tanlashda ishtirok etgan so'rov header'larini sanaydi. Usiz kesh CSV javobini JSON so'ragan mijozga berib yuborishi mumkin edi. Vary: Accept javobni keshlashni taqiqlamaydi, faqat qaysi so'rovlar uchun yaroqli ekanini belgilaydi (76-darsda batafsil)."
   - q: "Server `503` bilan `Retry-After: 30` qaytardi. Klient kutubxonasi darhol qayta urinishlarni boshladi (har 100 ms). Bu holatda to'g'ri xatti-harakat qaysi?"
     options:
-      - "Retry-After faqat 429 uchun, 503 da e'tiborsiz qoldirish mumkin"
-      - "Qayta urinishlar sonini oshirish: server qancha ko'p so'rov ko'rsa, shuncha tez tiklanadi"
-      - "Aytilgan kechikishgacha (30 soniya) kutish, so'ng idempotent so'rovni qayta yuborish; to'lib turgan serverga tez urinishlar uni yanada yuklaydi"
-      - "503 ni 200 deb qabul qilish"
+      - "Retry-After faqat 429 ga tegishli: 503 da uni e'tiborsiz qoldirib urinaverish mumkin"
+      - "Urinishlarni ko'paytirish: server so'rovlarni qancha ko'p ko'rsa, shuncha tez tiklanadi"
+      - "Aytilgan 30 soniyani kutib, idempotent so'rovni qayta yuborish: tez urinishlar serverni yuklaydi"
+      - "503 ni muvaffaqiyat deb qabul qilish: server so'rovni navbatga qo'yib, keyin bajaradi"
     answer: 2
     explain: "Retry-After serverning qachon qayta urinish mumkinligi haqidagi ko'rsatmasi va 503 (hamda 3xx) bilan birga ishlatiladi. Kutubxona buni hisobga olishi, aks holda ortiqcha yuklama berishi mumkin. Kechikish soniyalarda yoki sana ko'rinishida kelishi mumkin, ikkalasini ham o'qing."
   - q: "Backend `GET /orders/42` o'rniga `HEAD /orders/42` yubordi. Javobda `Content-Length: 25` bor. Nega klient body'ni kutmasligi kerak?"
     options:
-      - "Content-Length: 25 xato, HEAD javobida bu header bo'lmasligi kerak"
-      - "Server body'ni ikkinchi paketda yuboradi"
-      - "HEAD javobi body olib yurmaydi: Content-Length GET bo'lganda qancha bo'lishini ko'rsatadi, xabar esa bo'sh qatordan keyin tugaydi; shuning uchun 204 va 304 kabi javoblarda ham body kutilmaydi"
-      - "Body faqat HTTPS'da yo'qoladi"
+      - "Content-Length: 25 server xatosi: HEAD javobida bu header umuman bo'lmasligi kerak"
+      - "Server 25 baytlik body'ni alohida ikkinchi paketda, biroz keyinroq yuboradi"
+      - "HEAD javobida body yo'q: bu Content-Length GET'da body necha bayt bo'lishini ko'rsatadi"
+      - "Body faqat HTTPS'da tushirib qoldiriladi, oddiy HTTP'da klient uni kutishi kerak"
     answer: 2
     explain: "HEAD, 1xx, 204 va 304 javoblari header'lardan keyingi bo'sh qatorda tugaydi (RFC 9112 6.3), Content-Length esa shu resurs GET'da qancha bo'lishini bildiradi. Body kutsangiz klient ulanishda abadiy osilib qoladi. Bu qoida HTTPS bilan bog'liq emas."
   - q: "API'ga `PUT /orders/42` yuborildi, lekin server faqat GET, HEAD va DELETE'ni qo'llaydi. Qaysi javob to'g'ri va klientga nima yordam beradi?"
     options:
-      - "404 Not Found, chunki resurs yo'q"
-      - "403 Forbidden, chunki metod ruxsat etilmagan"
-      - "400 Bad Request, header'siz"
-      - "405 Method Not Allowed va `Allow: GET, HEAD, DELETE`: resurs bor, metod ishlamaydi, Allow esa qaysi metodlar mumkinligini aytadi"
+      - "404 Not Found: bu metod uchun resurs yo'q, klient URL manzilini tekshirishi kerak"
+      - "403 Forbidden: metod ruxsat etilmagan, klient boshqa token bilan urinib ko'radi"
+      - "400 Bad Request: header qo'shmasdan, so'rov noto'g'ri tuzilganini bildirish kerak"
+      - "405 va `Allow: GET, HEAD, DELETE`: resurs bor, klient qaysi metodlar mumkinligini biladi"
     answer: 3
     explain: "405 resurs mavjud, lekin bu metod uni qo'llamasligini bildiradi va javobda Allow bo'lishi kerak. 404 resurs yo'qligini, 403 ruxsat yo'qligini (autentifikatsiya bor, huquq yo'q), 400 esa so'rov noto'g'ri tuzilganini anglatadi. Darsdagi curl chiqishida aynan shu javob ko'rsatilgan."
   - q: "Gateway 502 qaytardi, ilova esa o'zining 400 va 500 xatolarini sanaydi. 'Server xatolari' dashboard'ida 5xx ulushi qaysi qatlamdan o'lchanishi kerak?"
     options:
-      - "Ham gateway, ham ilova alohida: 502 va 504 gateway yuqoridagi server bilan muammo borligini aytadi, ilova esa uni umuman ko'rmagan bo'lishi mumkin"
-      - "Faqat ilova loglaridan: gateway'ning 502 si ilova xatosi emas"
-      - "Faqat brauzer konsolidan"
-      - "Faqat 500 ni sanash kifoya, qolgan 5xx kodlari bir xil"
+      - "Gateway va ilovada alohida: 502/504 ni ilova umuman ko'rmasligi mumkin"
+      - "Faqat ilova loglaridan: gateway qaytargan 502 ilova xatosi hisoblanmaydi"
+      - "Faqat brauzer konsolidan: mijoz ko'rgan xatolar server loglaridan ishonchliroq"
+      - "Faqat 500 ni ilovada sanash yetarli: qolgan 5xx kodlari aynan shu xatoni takrorlaydi"
     answer: 0
     explain: "502 va 504 oraliq tugun (gateway, proxy) yuqoridagi serverdan yaroqsiz javob olgani yoki kuta olmaganini bildiradi: so'rov ilovaga yetmagan yoki javob yo'qolgan bo'lishi mumkin. Faqat ilova loglariga qarasangiz bu xatolar ko'rinmaydi. Mijoz ko'radigan haqiqiy ko'rsatkich uchun gateway va ilovani alohida o'lchang."
 task:

@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Batcher faqat hajm triggeriga ega (100 ta yig'ilganda yozadi). Kechasi oqim sekinlashib, soatiga 10 ta nuqta keladi. Nima bo'ladi?"
     options:
-      - "Batcher avtomatik ravishda hajmni kamaytiradi"
-      - "Nuqtalar darhol yoziladi, chunki Go buferni o'zi flush qiladi"
-      - "Nuqtalar buferda soatlab turadi: vaqt triggeri bo'lmasa yozuv kechikishi chegarasiz va jarayon yiqilsa ular yo'qoladi"
-      - "Dastur panic qiladi, chunki bufer to'lmadi"
+      - "Batcher oqim sekinligini sezib, batch hajmini o'zi 10 ga tushiradi"
+      - "Nuqtalar darhol yoziladi: runtime bo'sh turgan buferni flush qiladi"
+      - "Nuqtalar buferda soatlab turadi va jarayon yiqilsa, ular yo'qoladi"
+      - "Bufer to'lmagani uchun `Add` chaqiruvlari shu zahoti bloklanadi"
     answer: 2
     explain: "Hajm triggeri yuqori oqimda, vaqt triggeri sekin oqimda kechikishni chegaralaydi. Ikkalasi birga ishlaganda eng katta kechikish interval bilan cheklanadi. Uchinchi trigger - yopilish: Close qolgan elementlarni yozishi kerak."
   - q: "Batcher fon goroutine'da flush qilganda uni birinchi element kelgan HTTP so'rovining konteksti bilan chaqirdi. Qanday xavf bor?"
     options:
-      - "Hech qanday xavf yo'q, kontekst baribir bir xil"
-      - "So'rov tugashi bilan kontekst bekor bo'ladi va boshqa so'rovlar elementlari ham bor batch yozilmay qoladi; flush o'z deadline'iga ega mustaqil kontekstda ishlashi kerak"
-      - "Kontekst faqat qiymat olib yuradi, bekor qilinmaydi"
-      - "Faqat sinovlarda muammo bo'ladi"
+      - "Xavf yo'q: handler qaytgach ham so'rov context'i faol qoladi"
+      - "So'rov tugagach context bekor bo'lib, batch yozilmay qolishi mumkin"
+      - "Context faqat qiymat tashiydi, shuning uchun flush deadline'siz qoladi"
+      - "Bitta context ko'p goroutine'da ishlatilsa, data race chiqadi"
     answer: 1
     explain: "Batch ko'p so'rovlar elementlarini birlashtiradi, shuning uchun bitta so'rovning hayot sikliga bog'lanmasligi kerak (100 Go Mistakes: kontekstni noto'g'ri uzatish). Namunada flush `context.WithTimeout(context.Background(), ...)` bilan ishlaydi, yopilishda ham yoziladi."
   - q: "Funksiya `defer tx.Rollback()` yozgan va oxirida `return tx.Commit()` qiladi. Commit muvaffaqiyatli bo'lsa, deferred Rollback nima qiladi?"
     options:
-      - "Commit qilingan o'zgarishlarni bekor qiladi"
-      - "Panic beradi"
-      - "Ulanishni yopadi"
-      - "sql.ErrTxDone qaytaradi va hech narsani o'zgartirmaydi; xato e'tiborsiz qoldiriladi"
+      - "Commit qilingan o'zgarishlarni bekor qilib, bazani orqaga qaytaradi"
+      - "Panic beradi, shuning uchun muvaffaqiyatda `defer` o'chirilishi kerak"
+      - "Ulanishni yopadi va uni havzadan butunlay chiqarib tashlaydi"
+      - "`sql.ErrTxDone` qaytaradi va bazadagi hech bir ma'lumotga tegmaydi, xolos"
     answer: 3
     explain: "Commit yoki Rollback'dan keyin tranzaksiya tugagan hisoblanadi, keyingi amallar ErrTxDone qaytaradi. Shu sababli `defer tx.Rollback()` xavfsizlik to'ri: har qanday erta return yoki panic'da tranzaksiya yopiladi, muvaffaqiyatda esa zarari yo'q."
   - q: "Nega `insertPoints` bitta INSERT'ga hamma qatorni emas, ko'pi bilan `maxRows` (1000) qatorni qo'yadi?"
     options:
-      - "Bitta so'rovdagi parametrlar soni cheklangan (PostgreSQL protokolida bu chegara 65535 deb ma'lum); juda katta batch xato beradi, shuning uchun bo'laklarga bo'linadi"
-      - "Go bitta so'rovga 1000 dan ortiq argument bera olmaydi"
-      - "Tranzaksiya faqat 1000 qatordan keyin commit qilinadi"
-      - "Qatorlar saralanishi uchun"
+      - "Bitta so'rovdagi parametrlar soni protokol bo'yicha cheklangan"
+      - "Go variadic funksiyaga 1000 tadan ortiq argument uzatmaydi"
+      - "Baza har 1000 qatorda tranzaksiyani o'zi commit qiladi"
+      - "`ON CONFLICT` bitta INSERT'da 1000 dan ko'p qatorni tekshirmaydi"
     answer: 0
     explain: "Parametr limiti baza protokolining xususiyati: Bind xabari parametrlar sonini `Int16` bilan uzatadi (PostgreSQL protokol hujjati), shuning uchun amalda 65535; boshqa baza uchun o'z hujjatini tekshiring. Bo'laklash bitta tranzaksiya ichida qoladi, shuning uchun butun batch atomik."
   - q: "`Batcher.Close()` chaqirilganda boshqa goroutine hali `Add` qilmoqda. Nima bo'lishi mumkin?"
     options:
-      - "Add xatosiz davom etadi, element yo'qoladi"
-      - "Yopiq kanalga yuborish panic beradi (send on closed channel); Close'dan oldin barcha yuboruvchilar to'xtatilgan bo'lishi kerak"
-      - "Close Add tugaguncha kutadi"
-      - "Add context.Canceled qaytaradi"
+      - "`Add` xatosiz qaytadi, element esa jimgina yo'qoladi"
+      - "Yopiq kanalga yuborishda `send on closed channel` panic"
+      - "`Close` barcha `Add` chaqiruvlari tugashini o'zi kutadi"
+      - "`Add` abadiy bloklanadi, chunki yopiq kanal o'qilmaydi"
     answer: 1
     explain: "Yopilgan kanalga yuborish panic. Shuning uchun to'xtatish tartibi: avval ishlab chiqaruvchilar (HTTP server Shutdown), keyin Close, keyin DB. Pipeline.Close (98-dars) yuborishni RWMutex bilan himoyalab, bu xavfni kamaytiradi."
   - q: "Batch INSERT `ON CONFLICT (vehicle_id, at) DO NOTHING` bilan yoziladi. Bu nima uchun kerak?"
     options:
-      - "INSERT tezroq ishlashi uchun"
-      - "Qatorlarni tartiblash uchun"
-      - "Commit javobi yo'qolsa yoki mijoz qayta yuborsa, bir xil nuqta ikkinchi marta yozilganda xato bermasdan o'tkazib yuboriladi, ya'ni yozuv idempotent bo'ladi"
-      - "Tranzaksiya kerak bo'lmasligi uchun"
+      - "Indeks tekshiruvini chetlab o'tib, batch INSERT'ni tezlashtirish uchun"
+      - "Qatorlarni `vehicle_id`, `at` bo'yicha tartiblab saqlash uchun"
+      - "Qayta yuborilgan nuqta xatosiz o'tkazilib, yozuv idempotent bo'ladi"
+      - "Bir nechta INSERT'ni tranzaksiyasiz ham atomik bajarish uchun"
     answer: 2
     explain: "At-least-once yetkazishda takrorlar muqarrar: commit muvaffaqiyatli, lekin javob yo'qolgan batch qayta yuboriladi. Tabiiy kalit bo'yicha UNIQUE cheklov va DO NOTHING takrorni zararsiz qiladi (84-dars). Tezlik yoki tartib uchun emas."
 task:

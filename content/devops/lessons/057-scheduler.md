@@ -16,34 +16,34 @@ sources:
 quiz:
   - q: "Pod `Pending`, hodisada: `0/5 nodes are available: 3 Insufficient memory, 2 node(s) had untolerated taint(s).` Bu xabar scheduler'ning qaysi bosqichida chiqqanini va nimani anglatishini to'g'ri aytadi?"
     options:
-      - "Score bosqichida beshta node ball oldi, lekin hech biri yetarli ball to'plamadi"
-      - "Filter bosqichida beshala node rad etildi: uchtasida pod'ning memory request'i bo'sh allocatable'dan katta, ikkitasida taint'ni pod toleration qilmaydi. Score umuman ishlamagan"
-      - "Uchta node'da xotira haqiqatan tugagan (`free -m` nolga yaqin), ikkitasi NotReady"
-      - "Scheduler pod'ni navbatga qo'ydi va keyingi cycle'da node'larni qayta baholaydi, xabar faqat ogohlantirish"
+      - "Score'da beshala node baholandi, lekin birortasi yetarli ball to'plamadi"
+      - "Filter beshala node'ni rad etdi: 3 tasida request sig'maydi, 2 tasida taint bor"
+      - "Filter 3 node'da RAM haqiqatan tugaganini, qolgan 2 tasi NotReady ekanini topdi"
+      - "Bu ogohlantirish: pod joylashgan, keyingi cycle'da faqat node'lar qayta baholanadi"
     answer: 1
     explain: "`0/N nodes are available` filter natijasi: feasible node qolmasa score bosqichiga o'tilmaydi. `Insufficient memory` request'lar yig'indisiga asoslangan (haqiqiy ishlatilgan xotira emas). NotReady node boshqa sabab bilan (`node.kubernetes.io/not-ready` taint) ko'rinardi. Pod navbatga qaytadi, lekin xabar aynan filter rad etganini ko'rsatadi."
   - q: "Node'da `spot=true:PreferNoSchedule` taint bor, pod'da toleration yo'q va boshqa node'lar ham mos. Nima bo'ladi?"
     options:
-      - "Pod bu node'ga hech qachon tushmaydi, chunki taint rad etadi"
-      - "Pod bu node'ga tushadi, lekin bu node'ni evict qiladi"
-      - "TaintToleration filter pod'ni rad etadi, score emas"
-      - "Filter o'tkazadi; TaintToleration score'i taint'siz node'larga 100, bunisiga kamroq ball beradi va og'irligi 3 bo'lgani uchun odatda boshqa node tanlanadi, lekin boshqa node'lar to'lgan bo'lsa pod shu yerga tushishi mumkin"
+      - "Pod bu node'ga tusha olmaydi: toleration'siz har qanday taint node'ni rad etadi"
+      - "Pod bu node'ga tushadi va keyin TaintManager uni darhol bu yerdan evict qiladi"
+      - "TaintToleration filter bosqichida node'ni ro'yxatdan chiqaradi, score ishlamaydi"
+      - "Node filter'dan o'tadi, lekin past ball oladi: odatda boshqasi tanlanadi"
     answer: 3
     explain: "`PreferNoSchedule` yumshoq taint: filter bosqichida faqat `NoSchedule` va `NoExecute` hisobga olinadi. `PreferNoSchedule` score plugin'ida kamaytiruvchi omil. Toleration yo'qligi rad etish emas, past ball. Evict qilish faqat `NoExecute` effect'iga tegishli."
   - q: "`scoringStrategy` `MostAllocated` qilindi, lekin 6 replikali Deployment baribir uchta node'ga 2 tadan taqsimlandi. Nega?"
     options:
-      - "Default `PodTopologySpread` score'i (og'irlik 2, hostname va zone bo'yicha yumshoq cheklov) 0-100 oraliqda normalize qilinadi va `MostAllocated` ning bir necha ballik farqidan katta ta'sir qiladi"
-      - "`MostAllocated` faqat bare Pod'larda ishlaydi, Deployment uchun ReplicaSet controller o'zi taqsimlaydi"
-      - "Scheduler strategiyani faqat restart'dan keyin o'qiydi"
-      - "`MostAllocated` faqat CPU bo'yicha ishlaydi, shuning uchun xotira farqi hisobga olinmadi"
+      - "Default `PodTopologySpread` score'i `MostAllocated` farqidan kuchliroq"
+      - "`MostAllocated` bare Pod'larga ta'sir qiladi, Deployment'ni ReplicaSet controller taqsimlaydi"
+      - "Scheduler yangi strategiyani mavjud node'larga qo'llamaydi, u yangi node'larda ishlaydi"
+      - "`MostAllocated` CPU'nigina sanaydi, shuning uchun xotira farqi umuman hisobga olinmadi"
     answer: 0
     explain: "Deployment pod'larida `topologySpreadConstraints` bo'lmasa, scheduler tizim default'lari (hostname maxSkew 3, zone maxSkew 5, `ScheduleAnyway`) bilan PodTopologySpread score'ini hisoblaydi. U normalize qilingan va og'irligi 2. Laboratoriyada spread og'irligini 0 qilsak pod'lar bitta node'ga yig'iladi. ReplicaSet controller joylashtirishga aralashmaydi, strategiya restart talab qilmaydi (config'da o'zgartirilsa scheduler qayta ishga tushadi, lekin bu sabab emas)."
   - q: "600 MiB image faqat uchta node'dan birida bor. ImageLocality shu node'ga qancha ball beradi va nega bu ball hal qiluvchi emas?"
     options:
-      - "100 ball, chunki image node'da bor"
-      - "Image hajmi node'lar ulushiga ko'paytiriladi (600 MiB * 1/3 = 200 MiB), 23 MiB va 1000 MiB chegaralari orasida chiziqli masshtablanadi: 18 ball atrofida. Weight 1 va boshqa plugin'lar farqidan kichik"
-      - "0 ball, chunki ImageLocality faqat registry bilan ishlaydi"
-      - "50 ball, chunki yarmi cache'langan"
+      - "100 ball: image node'da to'liq bor va uni qayta pull qilish shart emas"
+      - "18 ball atrofida: image hajmi node'lar ulushiga ko'paytiriladi, weight esa 1"
+      - "0 ball: ImageLocality registry'dagi image'larni baholaydi, node cache'ini emas"
+      - "50 ball: image'ning yarmi cache'da deb hisoblanadi, weight 1 ta'sirni kamaytiradi"
     answer: 1
     explain: "`scaledImageScore = size * (NumNodes / totalNodes)`; yig'indi 23 MiB dan 1000 MiB gacha (konteyner soniga ko'paytiriladi) chiziqli 0-100 ga o'tadi. Spread ko'paytmasi 'node heating' ni oldini oladi: hamma pod bitta node'ga tushib qolmasin. Natijada ball kichik."
   - q: "Ikki feasible node. A: Fit 60, BalancedAllocation 70, TaintToleration 100. B: Fit 100, BalancedAllocation 100, TaintToleration 50. Default og'irliklar (Fit 1, Balanced 1, Taint 3). Qaysi node tanlanadi?"
@@ -56,18 +56,18 @@ quiz:
     explain: "Jami ball = har plugin normalize qilingan ball * og'irlik yig'indisi. TaintToleration og'irligi 3 bo'lgani uchun A ustun. Tasodif faqat jami teng bo'lganda ishlaydi."
   - q: "Pod'ga `tolerations: [{key: dedicated, value: db, effect: NoSchedule}]` yozildi, `dedicated=db:NoSchedule` taint'li node bor. Pod aynan shu node'ga tushadimi?"
     options:
-      - "Ha, toleration pod'ni taint'li node'ga bog'laydi"
-      - "Yo'q, scheduler tolerationni e'tiborsiz qoldiradi"
-      - "Hech qaerga tushmaydi, chunki toleration node selector o'rnini bosmaydi"
-      - "Shart emas: toleration faqat ruxsat beradi. Pod boshqa node'larga ham tushishi mumkin. Aynan shu node'ga tushirish uchun nodeSelector yoki node affinity ham kerak"
+      - "Ha: toleration pod'ni mos taint'li node'ga bog'lab, o'sha yerga joylashtiradi"
+      - "Yo'q: scheduler `NoSchedule` taint'ida toleration'ni hisobga olmaydi"
+      - "Hech qayerga: toleration yozilsa, nodeSelector'siz pod `Pending` qoladi"
+      - "Shart emas: toleration ruxsat beradi xolos, pod'ni aynan shu node'ga jalb qilmaydi"
     answer: 3
     explain: "Taint node'ni qaytaradi, toleration pod'ga o'tishga ruxsat beradi, lekin jalb qilmaydi. Taint va nodeSelector (yoki affinity) birga dedicated node pool hosil qiladi."
   - q: "Klasterda 1000 node bor, `percentageOfNodesToScore` berilmagan (0). Scheduler bitta pod uchun nechta feasible node topgach qidirishni to'xtatadi?"
     options:
-      - "Hammasi (1000), chunki default 100%"
-      - "100 ta, minimal chegara"
-      - "420 ta: foiz = 50 - 1000/125 = 42, 1000 * 42 / 100"
-      - "500 ta, doim yarmi"
+      - "Hammasi, ya'ni 1000 ta: 0 qiymati 100% deb o'qiladi"
+      - "100 ta: 0 qiymatida minimal chegara ishlatiladi"
+      - "420 ta: foiz 50 - 1000/125 = 42, ya'ni 1000 ning 42%"
+      - "500 ta: default holatda node'larning yarmi olinadi"
     answer: 2
     explain: "Manba kodidagi `numFeasibleNodesToFind`: foiz berilmasa `50 - numAllNodes/125` (kamida 5%), natija kamida 100 node. 1000 node uchun 42% = 420. 100 dan kam node'li klasterda hamma node tekshiriladi."
 task:

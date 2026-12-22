@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`fn total<S: Sensor>(items: &[S])` uchta turli `S` bilan chaqirilgan. Debug rejimda (`nm`) nechta `total` nusxasi bo'ladi?"
     options:
-      - "Bitta: tip runtime'da tekshiriladi"
-      - "Ikkita: ma'lumot va kod uchun"
-      - "Nol: generic funksiyalar compile vaqtida o'chib ketadi"
-      - "Uchta: har instansiya uchun alohida mashina kodi (monomorphization)"
+      - "Bitta: trait bound tufayli qaysi tip kelgani runtime'da vtable'dan olinadi"
+      - "Oltita: har tipga ikkitadan, biri ma'lumot joylashuvi, biri metod chaqiruvlari uchun"
+      - "Nol: debug rejimda ham generic funksiyalar chaqiruv joyiga to'liq inline qilinadi"
+      - "Uchta: har bir instansiya uchun alohida mashina kodi yasaladi (monomorphization)"
     answer: 3
     explain: "Dars misolida `show_static` uch tip bilan chaqirilib, uchta alohida simvol (`show_static::<Fuel>` va hokazo) hosil bo'ldi, `show_dyn` esa bitta. Shunday qilib generic runtime narxini nolga tushiradi, binary hajmi va kompilyatsiya vaqti bilan to'laydi."
   - q: "Quyidagilardan qaysi biri `dyn Trait`ning haqiqiy afzalligi?"
     options:
-      - "Har doim tezroq ishlaydi"
-      - "Hech qanday allokatsiya talab qilmaydi"
-      - "Turli tiplarni bitta ro'yxatda saqlash va bitta funksiya nusxasi (kam binary hajmi); yangi tiplarni tashqaridan qo'shish mumkin"
-      - "Dyn compatibility qoidalariga bo'ysunmaydi"
+      - "Virtual chaqiruv compile'da ma'lum bo'lgani uchun generic'dan doim tezroq ishlaydi"
+      - "Har bir qiymat uchun allokatsiya ham, ko'rsatkich orqali o'tish ham talab qilinmaydi"
+      - "Turli tiplar bitta ro'yxatda turadi va funksiyaning bitta mashina kodi bo'ladi"
+      - "Dyn compatibility cheklovlarisiz istalgan trait'ni ro'yxatda ishlatish mumkin"
     answer: 2
     explain: "Dyn ochiq to'plam va bitta kod nusxasi beradi, narxi virtual chaqiruv (inlining to'siq) va odatda heap'dagi `Box`. Tezlik haqidagi da'vo har doim o'lchovga tayanishi kerak; dyn tezroq degan umumiy qoida yo'q."
   - q: "`impl std::fmt::Display for Vec<f64>` nima uchun E0117 beradi?"
     options:
-      - "Chunki `Vec<f64>` Copy emas"
-      - "Chunki trait ham (`Display`), tip ham (`Vec`) std'niki: orphan rule bo'yicha hech biri sizning crate'ingizniki emas"
-      - "Chunki `Display` faqat struct uchun implement qilinadi"
-      - "Chunki `f64` `Display`ni implement qilmaydi"
+      - "Chunki `Vec<f64>` `Copy` emas, `Display` esa faqat `Copy` tiplarga yoziladi"
+      - "Chunki `Display` trait'i ham, `Vec` tipi ham std'niki: orphan rule taqiqlaydi"
+      - "Chunki `Display`ni faqat `#[derive]` orqali olish mumkin, qo'lda yozilmaydi"
+      - "Chunki std'da `Vec<T>` uchun `Display` allaqachon bor, ikkinchi `impl` ortiqcha"
     answer: 1
     explain: "Orphan rule: implementatsiya faqat trait yoki implement qilinayotgan tiplardan kamida bittasi joriy crate'da e'lon qilingan bo'lsa ruxsat etiladi. Yechim: newtype `struct Readings(Vec<f64>)` yozib, `Display`ni o'shanga implement qilish."
   - q: "`struct Meters(f64); struct Feet(f64);` va `fn clearance(a: Meters, n: Meters)`. `clearance(Feet(120.0), Meters(27.7))` natijasi?"
     options:
-      - "E0308: expected `Meters`, found `Feet`: tip tizimi birliklarni aralashtirishni to'xtatadi"
-      - "Ishlaydi, ikkalasi ham `f64`"
-      - "Ishlaydi, lekin ogohlantirish chiqadi"
-      - "Runtime'da panic"
+      - "E0308: `Meters` kutilgan, `Feet` berilgan; birliklar o'zaro aralashtirilmaydi"
+      - "Ishlaydi: ikkala tuple struct ichida `f64` bo'lgani uchun tiplar mos keladi"
+      - "Ishlaydi, lekin compiler birliklar aralashgani haqida ogohlantirish chiqaradi"
+      - "Runtime'da panic: `Feet` qiymatini `Meters`ga aylantirish qoidasi topilmaydi"
     answer: 0
     explain: "Newtype'lar boshqa-boshqa tiplar, ichki `f64` bir xil bo'lsa ham. Bu runtime narxisiz (size_of bir xil) xavfsizlik beradi. Konversiya kerak bo'lsa, `From<Feet> for Meters` yoziladi."
   - q: "`impl<T: Sensor> Describe for T` bor. Shu bilan birga `impl Describe for Fuel` (`Fuel: Sensor`) yozilsa nima bo'ladi?"
     options:
-      - "Maxsus implementatsiya umumiysini bekor qiladi (specialization)"
-      - "Ikkala implementatsiya ketma-ket chaqiriladi"
-      - "Ogohlantirish chiqadi"
-      - "E0119: implementatsiyalar to'qnashadi (overlap), barqaror Rust'da specialization yo'q"
+      - "Aniqroq bo'lgan `impl Describe for Fuel` umumiy impl'dan ustun turadi"
+      - "Ikkala implementatsiya ham ishlaydi: avval umumiysi, keyin `Fuel`niki"
+      - "Ogohlantirish chiqadi va `Fuel` uchun blanket implementatsiya ishlatiladi"
+      - "E0119: implementatsiyalar to'qnashadi, barqaror Rust'da specialization yo'q"
     answer: 3
     explain: "Coherence qoidasi: bir tip uchun trait implementatsiyasi yagona bo'lishi kerak. `Fuel` blanket impl ostida ham, alohida impl ostida ham Describe bo'lib qoladi, shuning uchun overlap xatosi."
   - q: "Yopiq, ma'lum bo'lgan uch xil sensor to'plami uchun, ular ko'p marta tez-tez o'qiladi. Qaysi yondashuv odatda mos?"
     options:
-      - "`Vec<Box<dyn Sensor>>`, chunki u har doim eng tez"
-      - "`enum AnySensor` va match: yopiq to'plam, allokatsiyasiz va match to'liqligi tekshiriladi"
-      - "Har sensor uchun alohida `Vec` va generic funksiya, chunki enum ruxsat etilmaydi"
-      - "Hech biri ishlamaydi"
+      - "`Vec<Box<dyn Sensor>>`, chunki virtual chaqiruv har qanday to'plamda eng tez yo'l"
+      - "`enum AnySensor` va `match`: allokatsiyasiz, to'liqligini compiler tekshiradi"
+      - "Har sensor uchun alohida `Vec` va funksiya: enum ichida turli struct saqlab bo'lmaydi"
+      - "`Vec<T>` va `T: Sensor`: generic uchala tipni bitta ro'yxatga sig'dira oladi"
     answer: 1
     explain: "Variantlar oldindan ma'lum va yopiq bo'lsa, enum eng oddiy: to'liqlik tekshiruvi, qo'shimcha heap yo'q. Tashqaridan kengaytirish kerak bo'lsa dyn, bitta tip bilan ishlansa generic mos. Tezlik haqida qaror o'lchovga tayanadi (85-dars)."
 task:

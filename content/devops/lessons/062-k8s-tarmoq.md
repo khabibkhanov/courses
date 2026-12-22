@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`ingest-api` pod'i boshqa node'dagi `worker` pod'iga `curl 10.42.1.5:8080` qiladi. `ingest-api` Node.js kodi `req.socket.remoteAddress`ni `worker` ning IP'si deb ko'rishi kerakmi?"
     options:
-      - "Yo'q: kube-proxy manbani node IP'siga almashtiradi"
-      - "Yo'q: flannel har bir paketni masquerade qiladi"
-      - "Ha: Kubernetes tarmoq modeli pod'lar orasida NAT'siz aloqani talab qiladi, manba IP o'zgarmay yetib boradi"
-      - "Faqat bir node ichida, node'lar orasida har doim NAT bor"
+      - "Yo'q: node'lar orasida kube-proxy manbani node IP'siga almashtiradi"
+      - "Yo'q: flannel har bir paketni yuborishdan oldin masquerade qiladi"
+      - "Ha: tarmoq modelida pod'lar orasida NAT yo'q, manba IP o'zgarmay yetib boradi"
+      - "Yo'q: NAT'siz aloqa bir node ichidagi pod'lar uchungina kafolatlanadi"
     answer: 2
     explain: "Model qoidasi: barcha pod'lar bir-biri bilan NAT'siz gaplashadi, node'lar bir xil yoki turlicha bo'lishidan qat'i nazar. flannel masquerade qoidalari faqat pod'dan klaster tashqarisiga ketgan trafikka tegadi. kube-proxy esa faqat Service IP'ga yo'naltirilgan trafikda ishlaydi, to'g'ridan-to'g'ri pod IP'ga emas."
   - q: "Katta javoblar (masalan 200 KB JSON) qaytaradigan `ingest-api` boshqa node'dagi pod'dan chaqirilganda osilib qoladi, kichik javoblar ishlaydi. Pod'ning `eth0` MTU'si 1500, node'ning `eth0` MTU'si 1500. Eng ehtimolli sabab?"
     options:
-      - "Overlay (VXLAN) sarlavhasi uchun joy yo'q: pod MTU'si node MTU'sidan kamida 50 bayt kam bo'lishi kerak, aks holda katta paketlar fragment bo'lmaydi yoki yo'qoladi"
-      - "CoreDNS javobni keshlamagan"
-      - "Service'da `sessionAffinity: ClientIP` yoqilgan"
-      - "podCIDR /24 emas, /16 bo'lishi kerak"
+      - "Pod MTU'sida VXLAN o'rash sarlavhasiga joy qoldirilmagan"
+      - "CoreDNS katta javoblarni keshlay olmay, ulanishni uzoq kutdirib qo'yadi"
+      - "Service'da `sessionAffinity: ClientIP` yoqilib, oqim to'silgan"
+      - "podCIDR /24 bo'lgani uchun katta paketlar sig'may qolgan"
     answer: 0
     explain: "VXLAN har paketga 50 baytlik o'rash qo'shadi. Shu sababli real klasterda flannel pod MTU'sini node MTU'sidan 50 kam qiladi (bu darsdagi node'da 1400 va 1350). Pod MTU'si noto'g'ri sozlansa, kichik so'rovlar ishlaydi, katta javoblar PMTUD ishlamasa osilib qoladi. DNS, affinity va CIDR hajmi bu simptomni bermaydi."
   - q: "CNI plugin `ADD` chaqiruvida nimalarni oladi?"
     options:
-      - "Faqat pod nomi va namespace, qolganini plugin API server'dan o'qiydi"
-      - "Muhit o'zgaruvchilari (`CNI_COMMAND`, `CNI_CONTAINERID`, `CNI_NETNS`, `CNI_IFNAME`, `CNI_PATH`) va stdin orqali JSON konfiguratsiya; natijani stdout'ga JSON qilib qaytaradi"
-      - "gRPC so'rov, javob protobuf'da qaytadi"
-      - "Faqat buyruq qatori argumentlari: `plugin add <pod> <netns>`"
+      - "Pod nomi va namespace'ni argumentda; qolganini plugin API server'dan o'qiydi"
+      - "`CNI_*` muhit o'zgaruvchilari va stdin orqali JSON konfiguratsiya"
+      - "kubelet'dan gRPC so'rovi; natijani unga protobuf ko'rinishida qaytaradi"
+      - "`plugin add <pod> <netns>` ko'rinishidagi buyruq qatori argumentlari, stdin ishlatilmaydi"
     answer: 1
     explain: "CNI oddiy bajariladigan fayl shartnomasi: parametrlar muhit o'zgaruvchilarida, konfiguratsiya stdin'da, natija stdout'da (xato stderr'da). gRPC CRI uchun (kubelet va runtime orasida), CNI uchun emas. Plugin pod yoki namespace nomini bilmaydi, u `CNI_CONTAINERID` va `CNI_NETNS` bilan ishlaydi."
   - q: "Node'ning `podCIDR`i `10.42.3.0/24`, `maxPods` 110. Nega /24 (254 manzil) 110 pod uchun ham ajratiladi, ya'ni 110 ta /25 yetmaydimi?"
     options:
-      - "Chunki flannel /25 ni qo'llab-quvvatlamaydi"
-      - "Chunki Service IP'lar ham shu CIDR'dan olinadi"
-      - "Chunki /24 dan kichik CIDR Kubernetes'da taqiqlangan"
-      - "Pod'lar tez almashadi: yaqinda o'chgan pod'larning IP'lari qayta ishlatilmasligi (round-robin) va ajratilgan, lekin hali bo'shatilmagan manzillar uchun zaxira kerak"
+      - "flannel /25 ko'rinishidagi node diapazonini texnik jihatdan qo'llab-quvvatlamaydi"
+      - "Service IP'lari ham shu node'ning CIDR'idan olinadi, ularga ham joy kerak"
+      - "Kubernetes node uchun /24 dan kichik CIDR berishni validatsiyada taqiqlaydi"
+      - "Pod'lar tez almashadi: yaqinda bo'shagan IP manzillar darhol qayta berilmasin"
     answer: 3
     explain: "host-local IPAM manzillarni aylanma tartibda beradi, ya'ni yangi pod har safar oxirgi ajratilgan IP'dan keyingisini oladi va crash-loop konteyner bir xil IP'ni tez-tez ko'rmaydi. Tez almashadigan node'da 110 pod uchun 254 manzil ma'qul zaxira. Service IP'lar boshqa (10.43.0.0/16) diapazondan; /25 texnik jihatdan mumkin, lekin default `--node-cidr-mask-size` 24."
   - q: "Node'da `ip route` natijasida `10.42.0.0/24 dev cni0 scope link src 10.42.0.1` qatori bor. Bu qator nimani bildiradi?"
     options:
-      - "Shu node'dagi pod'larga paketlar cni0 bridge orqali to'g'ridan-to'g'ri (ikkinchi hop'siz) yuboriladi, 10.42.0.1 esa node'ning pod tarmog'idagi gateway manzili"
-      - "Boshqa node'larning pod'lari shu qator orqali topiladi"
-      - "Shu node'dagi pod'lar internetga cni0 orqali chiqadi"
-      - "10.42.0.1 klasterdagi birinchi pod'ning IP'si"
+      - "Shu node pod'lariga paketlar cni0 bridge orqali to'g'ridan-to'g'ri boradi"
+      - "Boshqa node'lardagi pod'larga paketlar cni0 orqali VXLAN'siz boradi"
+      - "Shu node pod'lari internetga cni0 orqali, default route'siz chiqadi"
+      - "10.42.0.1 klasterdagi birinchi pod, paketlar u orqali taqsimlanadi"
     answer: 0
     explain: "`scope link` qatori ulangan tarmoqni bildiradi: shu /24 dagi manzillar cni0 bridge orqali L2 darajasida yetadi. 10.42.0.1 bridge'ning o'z manzili va pod'lar uchun default gateway. Boshqa node'larning /24 diapazonlari flannel.1 orqali boradigan alohida marshrutlar bilan beriladi. Internetga chiqish default route va flannel'ning masquerade qoidalari orqali."
   - q: "Node'dan (host'dan) pod'ga `curl` qilinganda nginx jurnalida manba IP `10.42.0.1` ko'rinadi, pod'dan pod'ga qilinganda esa chaqiruvchi pod'ning IP'si. Nima uchun farq bor?"
     options:
-      - "Host'dan kelgan trafikni kube-proxy masquerade qiladi"
-      - "Host paketni cni0 bridge interfeysidan chiqaradi, shuning uchun manba manzil bridge'ning o'z IP'si (10.42.0.1) bo'ladi; pod paketi esa o'z eth0 manzili bilan keladi"
-      - "nginx jurnalida xato bor"
-      - "Host'dan kelgan trafikda NAT'ning o'zi yoqilgan"
+      - "Host'dan kelgan trafikni kube-proxy masquerade qilib, manbani almashtiradi"
+      - "Host paketni cni0'dan chiqaradi va manbaga bridge IP'si qo'yiladi"
+      - "nginx pod tarmog'idan tashqaridagi manbani jurnalda gateway deb yaxlitlaydi"
+      - "Host'dan pod'ga trafikda flannel NAT yoqadi, pod'lar orasida esa o'chiradi"
     answer: 1
     explain: "NAT yo'q: host yo'naltirish jadvaliga ko'ra paketni cni0 ga chiqaradi va manba sifatida shu interfeysning manzilini qo'yadi. Pod'dan pod'ga paket bridge orqali o'zgarmay o'tadi. Bu darsdagi real nginx jurnalida ikkala holat ko'rinadi."
 task:

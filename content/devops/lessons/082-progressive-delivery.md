@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Bitta Service ostida `ingest-stable` (4 pod, v1) va `ingest-canary` (1 pod, v2) turibdi, ikkalasi ham Service selector'iga mos. Trafikning qancha ulushi v2'ga boradi va v2'ga 5% yo'naltirish uchun nima qilish kerak?"
     options:
-      - "Aniq 5%, chunki canary Deployment'da shunday yozilgan"
-      - "Tartibi bo'yicha 50%, chunki ikki Deployment bor"
-      - "Tartibi bo'yicha 20% (1 pod / 5 pod). 5% uchun 19 stable va 1 canary pod kerak yoki Ingress, Gateway API va service mesh kabi vaznli routing"
-      - "Service pod'larning yoshiga qarab tanlaydi, shuning uchun ulushni boshqarib bo'lmaydi"
+      - "Aniq 5%, chunki Service canary deb nomlangan Deployment'ga kam trafik beradi"
+      - "Taxminan 50%: ikkala Deployment teng; 5% uchun vaznli router shart bo'ladi"
+      - "Taxminan 20%; 5% uchun 19 stable va 1 canary pod yoki vaznli routing kerak"
+      - "Service pod yoshiga qarab tanlaydi; 5% uchun canary pod'larni qayta ochish kerak"
     answer: 2
     explain: "Service endpoint'lar orasida taqsimlaydi, Deployment'lar soni ahamiyatsiz: ulush pod nisbatiga teng (real klasterda 1000 so'rovdan 185 va 207 ta v2 chiqdi). Argo Rollouts hujjati ham trafik router'siz yagona usul replica soni ekanini aytadi. Aniq kichik vazn uchun router kerak."
   - q: "`AnalysisTemplate`'da `failureLimit: 3`, `interval: 5m`. Argo Rollouts manba kodida shart `failed > failureLimit`. Tahlil nechanchi muvaffaqiyatsiz o'lchovda `Failed` bo'ladi?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Muvaffaqiyatsizliklar soni limitdan KATTA bo'lishi kerak, shuning uchun `failureLimit: 3` to'rtinchi muvaffaqiyatsizlikda tahlilni yiqitadi. Default 0 degani birinchi muvaffaqiyatsizlikdayoq Failed. Hujjatdagi umumiy tavsif 'uch marta' deb yozilgan, aniq qoida manba kodida."
   - q: "Flagger'da `interval: 1m`, `threshold: 10`, `maxWeight: 50`, `stepWeight: 5`. Metrikalar hamma vaqt yaxshi bo'lsa, canary analysis eng kamida qancha davom etadi va metrikalar yomon bo'lsa qachon rollback bo'ladi?"
     options:
-      - "50 daqiqa; birinchi yomon o'lchovdayoq"
-      - "5 daqiqa; 5 ta yomon o'lchovdan keyin"
-      - "1 daqiqa; yomon o'lchov bo'lmaguncha"
-      - "10 daqiqa (interval * maxWeight / stepWeight); yomon o'lchovlar 10 ta to'planganda, ya'ni 10 daqiqada (interval * threshold)"
+      - "Kamida 50 daqiqa; rollback birinchi yomon o'lchov chiqishi bilanoq bo'ladi"
+      - "Kamida 5 daqiqa; rollback 5 ta yomon o'lchov to'planganidan keyin bo'ladi"
+      - "Kamida 1 daqiqa; yomon o'lchov kelmaguncha tahlil davom etaveradi"
+      - "Kamida 10 daqiqa; rollback 10 ta yomon o'lchov to'planganda bo'ladi"
     answer: 3
     explain: "Flagger hujjatidagi formulalar: minimal vaqt interval * (maxWeight / stepWeight) = 1m * 10, rollback vaqti interval * threshold = 1m * 10. `threshold` yomon tekshiruvlarning ruxsat etilgan eng ko'p soni."
   - q: "Canary 1% trafik oladi (100 rps jami, ya'ni 1 rps), tahlil har 1 daqiqada xato ulushini o'lchaydi va chegara 2%. Haqiqiy xato ulushi 1%. Nega tahlil tez-tez yiqiladi?"
     options:
-      - "Prometheus 1% trafikni o'lchay olmaydi"
-      - "Namuna juda kichik: 1 daqiqada atigi 60 ga yaqin so'rov, shuning uchun o'lchangan ulush haqiqiy 1% atrofida katta tebranadi va 2% dan oshib ketishi oddiy hol; ulushni yoki oynani oshirish, yoki stable bilan nisbiy solishtirish kerak"
-      - "Argo Rollouts 2% chegarani qabul qilmaydi"
-      - "Canary doim ko'proq xato beradi"
+      - "Prometheus jami trafikning 1% idan kam ulushini ishonchli o'lchay olmaydi"
+      - "1 daqiqada atigi 60 ga yaqin so'rov: ulush keskin tebranadi"
+      - "Argo Rollouts 2% kabi kichik chegarani yaxlitlab, 0% deb qabul qiladi"
+      - "Canary pod'i yangi bo'lgani uchun uning xatosi haqiqatda ikki baravar ko'p"
     answer: 1
-    explain: "Namuna kichik bo'lsa binomial tebranish katta (standart og'ish sqrt(p(1-p)/n)): 120 so'rovda 1% haqiqiy ulushda standart og'ish 0.9% atrofida. Metrikaning o'zi emas, namuna hajmi muammo. Yechim: katta ulush yoki uzunroq oyna, `failureLimit` > 0 yoki `consecutiveSuccessLimit`."
+    explain: "Namuna kichik bo'lsa binomial tebranish katta (standart og'ish sqrt(p(1-p)/n)): 60 so'rovda 1% haqiqiy ulushda standart og'ish 1.3% atrofida. Metrikaning o'zi emas, namuna hajmi muammo. Yechim: katta ulush yoki uzunroq oyna, `failureLimit` > 0 yoki `consecutiveSuccessLimit`."
   - q: "Prometheus bir necha daqiqaga javob bermay qoldi. Analysis metrikasida `consecutiveErrorLimit` ko'rsatilmagan. Hujjatdagi default bilan metrika qachon Error holatga o'tadi?"
     options:
-      - "Birinchi xatoda"
-      - "Uchinchi ketma-ket xatoda"
-      - "Beshinchi ketma-ket xatoda: default 4 va shart `consecutiveError > limit`; oraliqdagi har bir boshqa natija hisoblagichni nolga qaytaradi"
-      - "Hech qachon, provayder xatolari e'tiborga olinmaydi"
+      - "Birinchi xatoning o'zida, chunki default limit nolga teng qilib olingan"
+      - "Uchinchi ketma-ket xatoda, chunki default limit ikkiga teng"
+      - "Beshinchi ketma-ket xatoda: default limit 4, undan oshishi kerak"
+      - "Hech qachon: provayder xatolari metrika holatini o'zgartirmaydi"
     answer: 2
     explain: "Hujjat: default 4, hisoblagich boshqa natija kelishi bilan nolga tushadi; manba kodida `ConsecutiveError > consecutiveErrorLimit`. Demak 5-ketma-ket xato Error beradi. Alohida uzilishlar tahlilni yiqitmaydi."
   - q: "Klasterda faqat oddiy Kubernetes Service (service mesh va ingress controller yo'q). Flagger bilan nima mumkin?"
     options:
-      - "Faqat blue-green: Flagger hujjatiga ko'ra uning uchun mesh yoki ingress kerak emas, canary va A/B esa L7 trafik boshqaruvini talab qiladi"
-      - "Canary va A/B, mesh'siz ham"
-      - "Hech narsa: Flagger hamma strategiya uchun Istio talab qiladi"
-      - "Faqat mirroring"
+      - "Blue-green: unga mesh yoki ingress kerak emas, canary uchun esa kerak"
+      - "Canary va A/B: Flagger vaznni pod sonini o'zgartirib o'zi boshqaradi"
+      - "Hech narsa: Flagger har qanday strategiya uchun Istio o'rnatishni talab qiladi"
+      - "Mirroring: Flagger so'rov nusxasini oddiy Service orqali yubora oladi"
     answer: 0
     explain: "Flagger hujjati: canary va A/B uchun L7 trafik boshqaruvi (mesh yoki ingress) kerak, blue-green uchun yo'q (Kubernetes CNI provider). Mesh'siz canary kerak bo'lsa Argo Rollouts'ning replica asosidagi canary'si bor, lekin aniq vazn bermaydi."
 task:

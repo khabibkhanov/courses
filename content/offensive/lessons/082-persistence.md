@@ -22,50 +22,50 @@ sources:
 quiz:
   - q: "ATT&CK ta'rifiga ko'ra persistence nima?"
     options:
-      - "Imtiyozni oshirish"
-      - "Qayta yuklash, hisob ma'lumoti o'zgarishi va boshqa uzilishlardan keyin ham kirishni saqlab qolish usullari"
-      - "Ma'lumotni tashqariga chiqarish"
-      - "Logni o'chirish"
+      - "Tizimga kirib olgandan keyin undagi huquqni administrator yoki SYSTEM darajasiga oshirish usullari"
+      - "Qayta yuklash va parol o'zgarishidan keyin ham kirishni saqlab qolish usullari"
+      - "Yig'ilgan ma'lumotni nishon tarmog'idan hujumchi boshqaradigan tashqi manzilga chiqarish usullari"
+      - "Faoliyat aniqlanmasligi uchun loglarni o'chirish va himoya vositalarini ishdan chiqarish usullari"
     answer: 1
     explain: "TA0003 aynan uzilishlardan keyin ham tizimda qolishga qaratilgan. Ba'zi texnikalar privilege escalation bilan ham kesishadi, lekin maqsad farqli."
   - q: "Windows'da yangi rejalashtirilgan vazifa yaratilganda qaysi hodisa kutiladi va nima kerak?"
     options:
-      - "`4720`, hech qanday sozlama kerak emas"
-      - "`4624` type 10"
+      - "`4720` hodisasi, u standart holatda yoziladi va sozlama talab qilmaydi"
+      - "`4624` type 10 hodisasi, chunki vazifa yaratish masofadan kirish hisoblanadi"
       - "`4698`, va tegishli audit subkategoriyasi yoqilgan bo'lishi kerak"
-      - "Sysmon bo'lmasa hech qanday hodisa yo'q"
+      - "Sysmon o'rnatilmagan bo'lsa, Windows bu haqda hech qanday hodisa yozmaydi"
     answer: 2
     explain: "4698 Audit Other Object Access Events subkategoriyasiga kiradi. Audit yoqilmagan bo'lsa hodisa yozilmaydi: qamrovni hodisa ro'yxati bilan emas, sinov bilan tekshiring."
   - q: "Sysmon o'rnatildi. Persistence endi aniqlanadimi?"
     options:
-      - "Ha, Sysmon o'zi hujumni aniqlab bloklaydi"
-      - "Faqat Linux'da"
-      - "Faqat tarmoq loglari bilan"
-      - "Yo'q, Sysmon hodisalarni yozadi, ularni tahlil qiladigan qoida va jarayon alohida kerak"
+      - "Ha: Sysmon'ning o'zi persistence urinishlarini aniqlab, ularni darhol avtomatik bloklaydi"
+      - "Ha: Sysmon hodisalarni ichki qoidalari bilan tahlil qilib, o'zi alert yuboradi"
+      - "Yo'q: Sysmon faqat tarmoq ulanishlarini yozadi, persistence unga umuman ko'rinmaydi"
+      - "Yo'q: Sysmon hodisani yozadi, uni tahlil qiladigan qoida va jarayon alohida kerak"
     answer: 3
     explain: "Microsoft hujjati Sysmon hodisalarni tahlil qilmasligini va o'zini yashirmasligini aytadi. U manba, detektor emas."
   - q: "Pentest'da mijoz \"saqlanib qolish mumkinligini isbotlang\" deydi. Eng to'g'ri yondashuv?"
     options:
-      - "Kerakli huquq borligini konfiguratsiyadan ko'rsatib, kelishilgan test akkaunti yaratilishini sinab, aniqlanganini tekshirish va darhol qaytarish"
-      - "Yashirin mexanizm o'rnatib, bir hafta kuzatish"
-      - "Mexanizm qoldirib, hisobotda aytmaslik"
-      - "Har qanday sinovni rad etish"
+      - "Huquqni ko'rsatib, kelishilgan test akkauntini sinab, aniqlanishini tekshirib qaytarish"
+      - "Yashirin mexanizm o'rnatib, SOC uni sezishini kutgan holda uni bir hafta davomida kuzatish"
+      - "Ishlaydigan mexanizmni qoldirib, mijoz o'zi topishi uchun uni hisobotda aytmasdan turish"
+      - "Persistence sinovi har qanday holatda taqiqlangani uchun so'rovni muqobilsiz rad etish"
     answer: 0
     explain: "Huquq mavjudligi va aniqlash ishlashi isbotlanadi. O'zgarish yozma ruxsat bilan, ro'yxatda qayd etilib va qaytariladigan shaklda bo'ladi. Yashirin qoldirish mumkin emas."
   - q: "Host inventari bazasida yo'q yangi `systemd` unit topildi. Keyingi qadam?"
     options:
-      - "Darhol o'chirish va unutish"
-      - "Faqat `critical` deb belgilab qoldirish"
-      - "Egasi va o'zgarish so'rovi bilan solishtirish, asossiz bo'lsa dalilni saqlab hodisa jarayonini boshlash"
-      - "Hostni o'chirib, diskni formatlash"
+      - "Unit'ni darhol o'chirib tashlash va inventar bazasini yangilab qo'yish"
+      - "Uni `critical` deb belgilab, keyingi rejali auditgacha qoldirib turish"
+      - "Egasi va o'zgarish so'rovi bilan solishtirish, asossiz bo'lsa hodisa ochish"
+      - "Hostni o'chirib, diskni formatlab, tizimni noldan qayta o'rnatib chiqish"
     answer: 2
     explain: "Yangi element o'zi zararli emas. O'zgarish boshqaruvi bilan solishtiriladi. Shoshib o'chirish dalilni yo'qotadi va ishlab turgan xizmatni to'xtatishi mumkin."
   - q: "Parolni almashtirish nega har doim kirishni uzmaydi?"
     options:
-      - "Parol hech narsaga ta'sir qilmaydi"
-      - "Chunki DC parolni saqlamaydi"
-      - "Chunki `4624` yozilmaydi"
-      - "Qo'shilgan SSH kaliti, cloud access key yoki boshqa akkaunt alohida kirish yo'li bo'lib qoladi"
+      - "Parol almashtirish Windows'da keyingi qayta yuklashgacha hech qayerda kuchga kirmaydi"
+      - "Domain controller eski parolni muddatsiz saqlaydi va u bilan kirishga doim ruxsat beradi"
+      - "`4624` yozilmagan sessiyalarni parol siyosati ham, administrator ham umuman yopa olmaydi"
+      - "Qo'shilgan SSH kaliti, access key yoki boshqa akkaunt alohida kirish yo'li bo'lib qoladi"
     answer: 3
     explain: "Persistence turlari paroldan mustaqil bo'lishi mumkin. Hodisaga javobda kalitlar, access key'lar, yangi akkauntlar va vazifalar ham tekshiriladi."
 task:

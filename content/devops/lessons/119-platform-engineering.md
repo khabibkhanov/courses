@@ -16,52 +16,52 @@ sources:
 quiz:
   - q: "Platforma jamoasi tez-tez 'platformadan foydalanish majburiy' deb qaror chiqardi, lekin ikki oydan keyin faqat 3 ta jamoa foydalanmoqda, qolganlari o'z skriptlarini yozishda. CNCF Platforms white paper'ining mantig'iga ko'ra nima noto'g'ri?"
     options:
-      - "Platformada Kubernetes yetishmaydi"
-      - "Platforma mahsulot sifatida yuritilmagan: foydalanuvchilar ehtiyoji o'rganilmagan, qiymat ko'rsatilmagan, faqat mandat bor, mandat esa qarshilik tug'diradi"
-      - "Platforma jamoasi juda katta"
-      - "Platforma faqat bitta bulutga bog'lanishi kerak"
+      - "Platformada Kubernetes va bir nechta bulut uchun tayyor integratsiyalar yetishmaydi"
+      - "Platforma mahsulot kabi yuritilmagan: foydalanuvchi ehtiyoji va qiymat o'rniga faqat mandat bor"
+      - "Mandat yumshoq: skript yozishni texnik jihatdan taqiqlash va muddat qo'yish kerak edi"
+      - "Platforma jamoasi juda katta: kichik jamoa bo'lsa, qabul qilish o'zi tezlashar edi"
     answer: 1
     explain: "White paper platformani foydalanuvchilari uchun mahsulot deb ataydi: ehtiyojni o'rganish, eng ko'p uchraydigan holatlarni birinchi o'ringa qo'yish, fikr-mulohaza va ko'rsatilgan qiymat bilan qabul qildirish. Faqat majburlash qarshilikka olib keladi. Texnologiya tanlovi (Kubernetes, bulut) bu muammoning sababi emas."
   - q: "Team Topologies'ga ko'ra platforma jamoasi stream-aligned jamoalar bilan odatda qaysi usulda ishlaydi?"
     options:
-      - "X-as-a-Service: platforma self-service xizmat sifatida beriladi, jamoalar uni so'rovsiz va kutmasdan ishlatadi"
-      - "Doimiy collaboration: har jamoa bilan birga ishlaydi"
-      - "Facilitating: faqat o'qitadi, o'zi hech narsa yaratmaydi"
-      - "Alohida o'zaro ta'sir bo'lmaydi"
+      - "X-as-a-Service: self-service xizmat, jamoalar uni so'rovsiz va kutmasdan ishlatadi"
+      - "Collaboration: har bir jamoa bilan doimiy birga ishlab, kodini yozishadi"
+      - "Facilitating: jamoalarni o'qitadi, lekin o'zi hech qanday xizmat bermaydi"
+      - "Ticket navbati: jamoalar so'rov ochadi va platforma ularni bajarib beradi"
     answer: 0
     explain: "Platforma jamoasining maqsadi stream-aligned jamoalarning kognitiv yukini kamaytirish. Doimiy hamkorlik (collaboration) qimmat va faqat yangi imkoniyat topilayotganda vaqtincha mantiqli, X-as-a-Service esa masshtablanadi. Facilitating enabling jamoalarning xos usuli."
   - q: "Template bilan 80 ta repo yaratildi, har birida shablondan nusxa ko'chirilgan `ci.yaml` bor. Endi action'dagi xavfsizlik teshigini hammasida tuzatish kerak. Bu muammoni nima kamaytiradi?"
     options:
-      - "Shablonni yana ham to'liqroq qilish"
-      - "Har repo uchun alohida PR yozishni avtomatlashtirmaslik"
-      - "Dasturchilardan ularning o'zi yangilashni so'rash"
-      - "Shablon repo'ga faqat yupqa `ci.yaml` qo'yadi va asosiy mantiq versiyalangan reusable workflow'da turadi: bitta joyda tuzatib, versiya yangilanadi"
+      - "Shablonni to'liqroq qilish, shunda eski repo'lar ham yangilanadi"
+      - "Har repo'ga qo'lda alohida PR ochib, har birini o'zicha tuzatib chiqish"
+      - "Har jamoadan o'z `ci.yaml` nusxasini o'zi yangilashini so'rash"
+      - "Umumiy mantiqni versiyalangan reusable workflow'da bitta joyda saqlash"
     answer: 3
     explain: "Scaffold bir martalik nusxa: generatsiyadan keyin repo'lar shablondan ajralib ketadi (drift). Umumiy mantiqni reusable workflow, shared action yoki base chart'ga chiqarsangiz, shablon faqat unga havola qiladi. Platforma jamoasi bitta joyni yangilaydi va Renovate yoki Dependabot kabi vosita versiya havolasini repo'larga PR bilan yetkazadi."
   - q: "Backstage'da yangi servis yaratilganda `catalog:register` action'i nima qiladi?"
     options:
-      - "Servisni Kubernetes'ga deploy qiladi"
-      - "Yaratilgan repo'dagi `catalog-info.yaml` ni Software Catalog'ga qo'shadi, shunda servis egasi va metama'lumotlari bilan katalogda ko'rinadi"
-      - "Docker image yig'adi"
-      - "GitHub'da yangi tashkilot ochadi"
+      - "Yangi servisni Kubernetes klasteriga birinchi marta deploy qiladi"
+      - "Repo'dagi `catalog-info.yaml` faylini Software Catalog'ga ro'yxatdan o'tkazadi"
+      - "Shablondan fayllarni hosil qilib, servisning Docker image'ini yig'adi"
+      - "GitHub'da servis uchun yangi repo ochib, shablon fayllarini push qiladi"
     answer: 1
     explain: "Scaffolder qadamlari: `fetch:template` fayllarni hosil qiladi, `publish:github` repo yaratadi, `catalog:register` repo'dagi `catalog-info.yaml` ni katalogga ro'yxatdan o'tkazadi. Deploy va build Backstage'ning ishi emas, ular repo'dagi CI va GitOps zimmasida."
   - q: "Laboratoriya modelida 3 kishilik platforma jamoasi (yiliga 5400 soat) har servisga 32 soat ongoing va yangi servisga 27 soat tejaydi. 40 servisli kompaniyada nima kuzatiladi?"
     options:
-      - "Jamoa darhol o'zini oqlaydi"
-      - "Tejalgan soatlar jamoa xarajatidan ancha kam: model bo'yicha platforma bu hajmda o'zini oqlamaydi, ekvilibr 135 servis atrofida"
-      - "Natija servis soniga bog'liq emas"
-      - "Model xato, platforma doim foydali"
+      - "Jamoa darhol o'zini oqlaydi: tejalgan soat xarajatdan ancha ko'p"
+      - "Bu hajmda o'zini oqlamaydi: ekvilibr 135 servis atrofida"
+      - "Natija servis soniga bog'liq emas: tejam faqat jamoa kattaligiga qarab o'zgaradi"
+      - "40 servisda aynan ekvilibr: tejam va xarajat ikkalasi 5400 soat"
     answer: 1
     explain: "40 servisda yillik tejam 1604 soat, jamoa xarajati esa 5400 soat. Ekvilibr nuqta tejam va xarajat tenglashgan joyda. Bu kichik kompaniyada to'liq platforma jamoasi emas, shablon va umumiy workflow'dan boshlash kerakligini ko'rsatadi. Bu faraz modeli, real raqam emas."
   - q: "Golden path haqida qaysi gap to'g'ri?"
     options:
-      - "Golden path yagona ruxsat etilgan yo'l, undan chiqib ketish taqiqlanadi"
-      - "Golden path faqat Kubernetes'ga tegishli"
-      - "Golden path tavsiya etilgan va qo'llab-quvvatlanadigan yo'l: u qulay va xavfsiz bo'lgani uchun tanlanadi, boshqa yo'l mumkin, lekin o'z javobgarligingiz bilan"
-      - "Golden path Backstage'ning ichki funksiyasi"
+      - "Golden path yagona ruxsat etilgan yo'l, undan chiqish texnik jihatdan yopiladi"
+      - "Golden path faqat Kubernetes manifestlari va Helm chart'lariga tegishli tushuncha"
+      - "Golden path tavsiya etilgan va qo'llab-quvvatlanadigan yo'l; boshqa yo'l ham mumkin"
+      - "Golden path Backstage funksiyasi bo'lib, Backstage'siz uni joriy qilib bo'lmaydi"
     answer: 2
-    explain: "Spotify tavsifida golden path majburiy emas: qo'llab-quvvatlanadigan, hujjatlashtirilgan, tez yo'l. Majbur qilish platformani mandatga aylantiradi (1-savol). Golden path Backstage'siz ham mavjud bo'lishi mumkin: shablon repo, umumiy chart va hujjat yetarli. Backstage bu yo'lni topish va ishga tushirish interfeysi."
+    explain: "Spotify tavsifida golden path majburiy emas: qo'llab-quvvatlanadigan, hujjatlashtirilgan, tez yo'l. Majbur qilish platformani mandatga aylantiradi. Golden path Backstage'siz ham mavjud bo'lishi mumkin: shablon repo, umumiy chart va hujjat yetarli. Backstage bu yo'lni topish va ishga tushirish interfeysi."
 task:
   title: "Shablon renderer: values, yo'llar va begona ifodalar"
   prompt: |

@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Jamoa staging'da `NODE_ENV=staging`, production'da `NODE_ENV=production` o'rnatdi. Nega bu muammo?"
     options:
-      - "Node.js `staging` qiymatini qabul qilmaydi va ishga tushmaydi"
-      - "Kutubxonalar `NODE_ENV` ni faqat `production` yoki boshqa (development) deb ajratadi: staging production'dan boshqa kod yo'li va sozlamalarni ishlatadi, shuning uchun staging production'ni to'liq tasdiqlay olmaydi. Muhit nomi uchun alohida o'zgaruvchi (masalan `APP_ENV`) kerak"
-      - "`NODE_ENV` faqat testlar uchun ishlatiladi"
-      - "Muammo yo'q, `NODE_ENV` ixtiyoriy matn va hech narsaga ta'sir qilmaydi"
+      - "Node.js `NODE_ENV`da `staging` qiymatini tanimaydi va ilova xato bilan ishga tushmaydi"
+      - "Kutubxonalar uni `production` emas deb biladi: staging production'dan boshqa kod yo'lida ishlaydi"
+      - "`NODE_ENV` test runner'lar uchun, staging'da uni o'rnatsangiz testlar rejimi yoqiladi"
+      - "Muammo yo'q: `NODE_ENV` ixtiyoriy matn bo'lib, kutubxonalar xulqiga ta'sir qilmaydi"
     answer: 1
     explain: "Node.js qiymatni tekshirmaydi, lekin ko'p kutubxona (va `npm install --omit=dev` kabi asboblar) `production` ni alohida rejim sifatida o'qiydi. Staging production kodining sinovi bo'lgani uchun u ham `NODE_ENV=production` bilan ishlashi kerak, muhit nomi esa alohida config'da turadi."
   - q: "Laboratoriyadagi config jadvalida `queue.url` staging'da `redis://localhost:6379`, production'da `redis://prod-queue:6379`. Bu qatorda nima xavfli?"
     options:
-      - "Production URL'ida `prod` so'zi bor, bu sir bo'lishi kerak"
-      - "Redis portini `6379` dan o'zgartirish kerak"
-      - "Hech narsa: muhitlar farq qilishi kerak"
-      - "Staging overlay'da `queue.url` o'zgartirilmagan: u base'dagi lokal qiymatda qolgan. Konteyner ichida `localhost` shu konteynerning o'zi, shuning uchun staging navbatga ulanmaydi (yoki boshqa narsaga ulanadi) va staging production uchun ishonchli sinov emas"
+      - "Production URL'ida `prod-queue` hosti ochiq turibdi, navbat manzili sir bo'lishi kerak"
+      - "Ikkala muhit `6379` portida: staging uchun Redis portini o'zgartirish kerak"
+      - "Xavf yo'q: qiymatlar farq qilyapti, muhitlar aynan shunday farq qilishi kerak"
+      - "Staging overlay'da base'dagi `localhost` qolib ketgan va u navbatga ulanmaydi"
     answer: 3
     explain: "Muhit farqi bo'lishi kerak (host, parol), lekin u ongli va to'liq bo'lishi kerak. Overlay'da unutilgan qiymat base'dagi dev qiymatida qolib, farq jadvalida shu tariqa ko'rinadi. Shu sababli farqlar ro'yxati ko'riladi va muhit uchun majburiy kalitlar tekshiriladi."
   - q: "Real kubectl chiqishida `l5-staging` va `l5-production` namespace'larida pod'lar bir xil `imageID` (sha256 digest) bilan, lekin turli `LOG_LEVEL` va `DATABASE_HOST` bilan ishladi. Bu qaysi tamoyilni ko'rsatadi?"
     options:
-      - "Build once, deploy many: artifact o'zgarmas va bir xil, muhitlar orasidagi farq faqat config'da. Production'da ishga tushadigan baytlar staging'da sinalgan baytlar"
-      - "Har muhit uchun alohida image build qilish kerak"
-      - "Config image ichiga yozilishi kerak, shunda u o'zgarmaydi"
-      - "Namespace'lar bir xil digest berishi tasodif"
+      - "Build once, deploy many: artifact bir xil, muhit farqi faqat config'da"
+      - "Har muhit alohida build oladi, bir xil koddan chiqqani uchun digest mos keladi"
+      - "Config image ichiga yozilgan va digest bir xilligi config o'zgarmasligini bildiradi"
+      - "Digest tag'ga bog'liq: bir xil tag berilsa, image mazmuni har xil bo'lsa ham mos keladi"
     answer: 0
     explain: "Config'ni image'dan tashqarida (ConfigMap, env) tutish va bir digest'ni promote qilish staging sinovini production uchun haqiqiy qiladi. Muhit uchun alohida build har safar boshqa baytlarni chiqaradi va sinov ma'nosini yo'qotadi."
   - q: "GitHub Actions'da `production` environment uchun required reviewer va environment secrets sozlangan. `deploy` job'i `environment: production` ni ko'rsatgan. Environment secrets job'ga qachon ochiladi?"
     options:
-      - "Workflow boshlanishi bilan, job navbatga qo'yilgan zahoti"
-      - "Faqat `main` branch'da, reviewer'dan qat'i nazar"
-      - "Job'ga protection rules (masalan reviewer tasdig'i) o'tgandan keyin; rule'lar o'tmaguncha job ishga tushmaydi va secret'larni ko'ra olmaydi"
-      - "Hech qachon, environment secrets repository secrets'ga aylantirilishi kerak"
+      - "Workflow boshlanishi bilan, job navbatga qo'yilgan zahoti, reviewer javobi kutilmasdan"
+      - "Job `main` branch'dan ishga tushsa darhol, reviewer tasdig'i esa keyingi audit uchun"
+      - "Job'ga qo'yilgan protection rules (masalan reviewer tasdig'i) to'liq o'tgandan keyin"
+      - "Environment secrets job'ga ochilmaydi, ularni repository secrets qilib ko'chirish kerak"
     answer: 2
     explain: "GitHub hujjatiga ko'ra environment'ga murojaat qilgan job protection rule'larga amal qilmaguncha ishga tushmaydi va uning secret'lariga kira olmaydi. Laboratoriyada ham production job'i tasdiq kutdi (umumiy davomiylikda 600 soniya) va `release/1.5` branch'idan bloklandi."
   - q: "Staging'da 200 ta qator, production'da 50 million qator bor. Migratsiya staging'da bir soniyada o'tdi, production'da jadvalni 40 daqiqa bloklab qo'ydi. Parity haqida nima deyish to'g'ri?"
     options:
-      - "Staging'ni production bilan bir xil qilish kerak: 50 million qatorli nusxa, xarajatga qaramasdan"
-      - "Staging shuning uchun foydasiz va uni o'chirish kerak"
-      - "Bu faqat migratsiya xatosi, parity bilan aloqasi yo'q"
-      - "Ma'lumot hajmi to'liq tenglashtirib bo'lmaydigan bo'shliq; uni hajmi production'ga yaqin sintetik yoki maskalangan ma'lumot bilan va xavfsiz migratsiya texnikasi (expand/contract) bilan yopish kerak, staging esa baribir kerak"
+      - "Staging'da baribir 50 million qatorli production nusxasi bo'lishi shart, xarajatga qaramasdan"
+      - "Staging bunday xatoni ko'rsata olmaydi, demak u foydasiz va uni o'chirish kerak"
+      - "Bu migratsiya skriptining xatosi, muhitlar orasidagi parity bilan aloqasi yo'q"
+      - "Hajm farqi to'liq yopilmaydi: realistik ma'lumot va expand/contract kerak"
     answer: 3
     explain: "Parity maqsad, absolyut shart emas: hajm, trafik va uchinchi tomon integratsiyalari staging'da to'liq takrorlanmaydi. Bunday farqlar ma'lum bo'lsa, ularga qarshi vosita tanlanadi (katta ma'lumotli sinov, 41-darsdagi expand/contract, canary va flag). Maskalanmagan production ma'lumotini nusxalash esa maxfiylik xavfi."
   - q: "Loyihada dev muhitida SQLite, production'da PostgreSQL ishlatiladi. Twelve-Factor X bo'yicha bu qaysi bo'shliq?"
     options:
-      - "Asboblar (tools) bo'shlig'i: backing service lokalda boshqa turda. Yengil o'rinbosar adapterlar orasidagi nozik farqlarni faqat production'da chiqaradi; lokalda ham haqiqiy PostgreSQL (masalan konteynerda) ishlating"
-      - "Vaqt bo'shlig'i: dasturchi kodni kech chiqaradi"
-      - "Odamlar bo'shlig'i: dasturchi va deploy qiluvchi boshqa kishilar"
-      - "Bu bo'shliq emas, SQLite lokalda tezroq"
+      - "Asboblar bo'shlig'i: lokalda va production'da backing service turi har xil"
+      - "Vaqt bo'shlig'i: SQLite bilan yozilgan kod production'ga haftalar o'tib chiqariladi"
+      - "Odamlar bo'shlig'i: kodni yozgan va deploy qilgan kishilar har xil bazani biladi"
+      - "Bu bo'shliq emas: ORM adapteri farqni yashiradi, SQLite lokalda tezroq ishlaydi"
     answer: 0
     explain: "X omil uch bo'shliqni sanaydi: vaqt (kod haftalar o'tib chiqadi), odamlar (yozuvchi va deploy qiluvchi boshqa) va asboblar (dev va prod stack farq qiladi). SQLite va PostgreSQL turlicha tip, tranzaksiya va SQL xatti-harakatiga ega. Docker bilan bu bo'shliqni yopish arzon (29-dars)."
 task:

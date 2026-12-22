@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Fowler'ning maqolasiga ko'ra YAGNI iborasi qayerdan kelib chiqqan?"
     options:
-      - "Robert Martin'ning Clean Code kitobidan"
-      - "C3 loyihasida Chet Hendrickson kelajakdagi imkoniyatlarni taklif qilganda Kent Beck'ning javobidan"
-      - "GoF kitobidan"
-      - "Unix falsafasidan"
+      - "Robert Martin'ning Clean Code kitobidagi funksiyalar haqidagi bobdan"
+      - "C3 loyihasida Chet Hendrickson takliflariga Kent Beck qaytargan qisqa javobdan"
+      - "GoF kitobidagi dizayn pattern'larni ortiqcha ishlatish haqidagi ogohlantirishdan"
+      - "Unix falsafasidagi \"bitta dastur bitta ishni yaxshi qilsin\" tamoyilidan"
     answer: 1
     explain: "Fowler YAGNI'ni Extreme Programming'ning dastlabki davridagi C3 loyihasidagi suhbatga bog'laydi: Hendrickson tizimga tez orada kerak bo'ladigan imkoniyatlarni sanaydi, Beck esa har biriga \"you aren't going to need it\" deb javob beradi."
   - q: "Jamoa olti oydan keyin kerak bo'lishi aniq bo'lgan feature'ni hozir quryapti va u to'g'ri chiqdi. Fowler bo'yicha qaysi xarajat baribir to'landi?"
     options:
-      - "Hech qanday, chunki feature kerak bo'ldi"
-      - "Faqat cost of repair"
-      - "Cost of delay (bugun foyda keltiradigan ish kechikdi) va cost of carry (feature olti oy davomida boshqa ishni sekinlashtirdi)"
-      - "Faqat cost of build"
+      - "Hech qanday: feature oxir-oqibat kerak bo'lib chiqqani uchun unga sarflangan vaqt to'liq oqlandi"
+      - "Cost of repair: olti oy oldin yozilgan feature'ni yangi talablarga moslab qayta ishlash narxi"
+      - "Cost of delay va cost of carry: boshqa foydali ish kechikdi va sekinlashdi"
+      - "Cost of build: feature erta qurilgani uchun uni yozishga odatdagidan ancha ko'p vaqt ketdi"
     answer: 2
     explain: "Fowler'ning muhim nuqtasi: bashorat to'g'ri chiqsa ham, erta qurish arzon emas. Build narxi bir xil, lekin delay va carry xarajatlari qo'shiladi. Bashorat noto'g'ri bo'lsa, yana build va repair qo'shiladi."
   - q: "Quyidagilardan qaysi biri YAGNI buzilishi EMAS?"
@@ -38,26 +38,26 @@ quiz:
     explain: "Fowler aniq aytadi: YAGNI kodni o'zgartirishni osonlashtiradigan harakatlarga (refaktoring, self-testing code, continuous delivery) tegishli emas. Aksincha, YAGNI ularga tayanadi: kodni keyin oson o'zgartirish mumkin bo'lgani uchun bugun qurmaslik xavfsiz."
   - q: "Fowler bo'yicha \"cost of carry\" nima?"
     options:
-      - "Feature mavjudligi tufayli qo'shilgan murakkablik boshqa barcha ishlarni sekinlashtirishi, toki u olib tashlanmaguncha"
-      - "Serverlarni saqlash narxi"
-      - "Feature'ni qurish uchun ketgan vaqt"
-      - "Feature noto'g'ri qurilganda uni tuzatish narxi"
+      - "Mavjud feature qo'shgan murakkablikning olib tashlanguncha boshqa ishlarni sekinlashtirishi"
+      - "Feature ma'lumotlarini serverda saqlash va uzatish uchun har oy to'lanadigan pul"
+      - "Feature'ni loyihalash, yozish va testlash uchun jamoa boshida sarflagan butun vaqt"
+      - "Noto'g'ri qurilgan feature'ni keyinchalik to'g'rilash va qayta yozish uchun ketadigan narx"
     answer: 0
     explain: "Cost of carry - eng ko'p e'tibordan chetda qoladigan xarajat: ishlatilmayotgan kod ham o'qilishi, tushunilishi, testlanishi va har bir o'zgarishda hisobga olinishi kerak. U har kuni to'lanadi."
   - q: "Kod review'da `NotificationChannel` abstrakt klassi, uning `SmsChannel` implementatsiyasi va `ChannelFactory` ko'rdingiz. Boshqa kanal yo'q va rejada ham yo'q. Fowler'ning Refactoring katalogi bo'yicha qaysi refaktoring mos?"
     options:
-      - "Extract Superclass"
-      - "Replace Conditional with Polymorphism"
-      - "Collapse Hierarchy va Inline Class/Function: abstraksiyani olib tashlab, faqat konkret SmsChannel'ni qoldirish"
-      - "Introduce Parameter Object"
+      - "Extract Superclass: kanallarning umumiy kodini yana bitta yuqori klassga chiqarib olish"
+      - "Replace Conditional with Polymorphism: har bir shartni alohida kanal klassiga aylantirish"
+      - "Collapse Hierarchy va Inline Class/Function: faqat konkret SmsChannel'ni qoldirish"
+      - "Introduce Parameter Object: factory parametrlarini bitta obyektga yig'ib uzatish"
     answer: 2
     explain: "Bu Speculative Generality code smell'i: kelajak uchun qurilgan, hozir hech narsaga xizmat qilmaydigan ierarxiya. Fowler bu smell uchun Collapse Hierarchy, Inline Function, Inline Class kabi refaktoringlarni tavsiya qiladi."
   - q: "Qaysi holatda kelajakni hisobga olgan qaror YAGNI'ga zid emas?"
     options:
-      - "Har doim, agar menejer so'rasa"
-      - "Kelajakka yo'naltirilgan tanlov hozir qo'shimcha murakkablik qo'shmasa yoki qarorni keyin o'zgartirish juda qimmat bo'lsa (masalan, ommaviy API yoki ma'lumotlar sxemasi)"
-      - "Faqat startaplarda"
-      - "Hech qachon"
+      - "Menejer yoki mijoz kelajakdagi imkoniyatni hozir qurishni aniq so'ragan har qanday holatda"
+      - "Tanlov hozir murakkablik qo'shmasa yoki keyin o'zgartirish juda qimmat bo'lsa (ommaviy API)"
+      - "Loyiha startap bo'lsa, chunki keyinchalik arxitekturani o'zgartirishga vaqt topilmay qoladi"
+      - "Hech qachon: kelajakni hisobga olgan har qanday qaror ta'rifiga ko'ra YAGNI buzilishidir"
     answer: 1
     explain: "Fowler YAGNI qo'shimcha murakkablik qo'shmaydigan tanlovlarga taalluqli emasligini aytadi. Qaytarilmaydigan qarorlar (ommaviy API, sxema) esa YAGNI'ning asosiy shartini - keyin arzon o'zgartirishni - buzadi, shuning uchun ular ko'proq oldindan o'ylashni talab qiladi."
 task:

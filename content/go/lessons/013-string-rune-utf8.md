@@ -38,10 +38,10 @@ quiz:
     explain: "TrimRight ikkinchi argumentni to'plam sifatida oladi va oxiridan 'x' yoki 'o' bo'lgan hamma rune'larni olib tashlaydi. Aniq suffix'ni olib tashlash uchun TrimSuffix kerak (u \"123o\" qaytaradi). Bu 100 Go Mistakes #38."
   - q: "Servis 1 MiB li log qatorlaridan device := line[28:34] bo'lagini olib, global map'ga kalit qilib yozadi. Xotira nega o'sadi va qanday tuzatiladi?"
     options:
-      - "Bo'lak string emas, []byte; uni string(...) ga o'tkazish kerak"
-      - "map har doim kalit nusxasini saqlaydi, xotira o'sishi map'ning o'zidan"
-      - "Substring asl satrning baytlariga ishora qiladi va butun 1 MiB ni tirik ushlab turadi; strings.Clone(device) kerak"
-      - "len(device) kichik bo'lgani uchun GC uni tezda yig'adi"
+      - "Bo'lak aslida []byte bo'lib qoladi; uni string(device) bilan konvertatsiya qilish kerak"
+      - "map kalitni har doim nusxalab saqlaydi, shuning uchun o'sish map bucket'laridan keladi"
+      - "Substring butun 1 MiB satrni tirik ushlaydi; strings.Clone(device) kerak"
+      - "len(device) atigi 6, demak GC asl satrni tez orada yig'ib oladi"
     answer: 2
     explain: "string header (pointer + len) asl satr baytlariga qaraydi, nusxa olmaydi. Bo'lak saqlanguncha butun satr xotirada. strings.Clone yangi allokatsiya qiladi va kichik nusxa asl satrdan mustaqil bo'ladi (100 Go Mistakes #41)."
   - q: "n := 65 bo'lsin. Qaysi ifoda \"65\" satrini beradi?"
@@ -54,10 +54,10 @@ quiz:
     explain: "string(n) va string(rune(n)) ham, string(byte(n)) ham 65 kodli belgini, ya'ni \"A\" ni beradi. Raqamli ko'rinish uchun strconv.Itoa(n) yoki fmt.Sprint(n). go vet string(n) uchun 'conversion from int to string yields a string of one rune' deb ogohlantiradi."
   - q: "Nima uchun 100 ta qismni s += part bilan birlashtirish strings.Builder ga qaraganda ancha ko'p allokatsiya qiladi?"
     options:
-      - "Builder kompilyator tomonidan stack'da ajratiladi"
-      - "+= operatori Go 1.24 dan beri taqiqlangan"
-      - "Builder string'ni mutatsiya qiladi, shuning uchun xotira umuman ajratilmaydi"
-      - "string o'zgarmas: har += yangi satr ajratadi va eskisini nusxalaydi; Builder bitta bufer to'ldiradi"
+      - "Builder kompilyator tomonidan to'liq stack'da ajratiladi, += esa doim heap'da"
+      - "Go 1.24 dan boshlab += satrlar uchun optimallashtirilmaydi va ikki marta ajratadi"
+      - "Builder satrni joyida mutatsiya qiladi, shuning uchun xotira umuman ajratmaydi"
+      - "string o'zgarmas: har += yangi satr ajratib, eskisini nusxalaydi"
     answer: 3
     explain: "Satrlar o'zgarmas, shuning uchun har += yangi massiv ajratib, eski baytlarni nusxalaydi. Builder ichki []byte ga yozadi va oxirida uni nusxasiz string qiladi. Biz o'lchaganda (Go 1.24.7) 100 qism uchun += 99 ta, Builder+Grow 1 ta allokatsiya berdi."
 task:

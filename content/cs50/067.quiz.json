@@ -4,10 +4,10 @@
     {
       "q": "unittest natijasida `EF..` chiqdi: `E` - `test_empty_raises`, `F` - `test_even_length`. Bu ikki holat qanday farqlanadi?",
       "options": [
-        "F - kod javob qaytardi, lekin u kutilganidan farq qildi; E - test ichida kutilmagan exception chiqdi (masalan, ValueError o'rniga IndexError)",
-        "E - test sekin ishladi, F - test tez ishladi",
-        "E va F bir xil narsa, faqat ketma-ketlikni bildiradi",
-        "F - test kodining o'zida sintaksis xatosi bor, E - funksiya to'g'ri ishladi"
+        "F: natija kutilganidan farqli; E: kutilmagan exception chiqqan",
+        "E: test juda sekin ishlagan; F: test tezda, lekin ogohlantirish bilan",
+        "E va F bir xil ma'noda, harflar faqat testlar tartibini ko'rsatadi",
+        "F: test kodida sintaksis xatosi bor; E: funksiya xato qiymat qaytargan"
       ],
       "answer": 0,
       "why": "FAIL assert metodi yiqilganini bildiradi (3 != 2.5). ERROR esa tekshiruvgacha yetib bormasdan kod exception bilan yiqilganini bildiradi."
@@ -15,10 +15,10 @@
     {
       "q": "Foydalanuvchi kiritgan yoshni tekshirish uchun `assert age >= 0` yozildi. Nima uchun bu xavfli?",
       "options": [
-        "assert faqat butun sonlar bilan ishlaydi",
-        "assert har doim ValueError ko'taradi, uni ushlab bo'lmaydi",
-        "Python `-O` bilan ishga tushirilganda barcha assert'lar o'chadi va tekshiruv umuman bajarilmaydi",
-        "assert faqat test fayllarida ishlaydi, oddiy kodda sintaksis xatosi beradi"
+        "assert butun sonlar bilan ishlaydi, kasr yosh esa jim o'tib ketaveradi",
+        "assert doim ValueError ko'taradi va uni ushlashning imkoni bo'lmaydi",
+        "`-O` rejimida assert'lar o'chirilib, tekshiruv butunlay yo'qoladi",
+        "assert test fayllarida ishlaydi, oddiy kodda esa sintaksis xatosi beradi"
       ],
       "answer": 2,
       "why": "assert `if __debug__:` ichida bajariladi, `-O` esa `__debug__` ni False qiladi. Kiritish tekshiruvi uchun `if ...: raise ValueError(...)` kerak."
@@ -37,10 +37,10 @@
     {
       "q": "`median` funksiyasi uchun bitta test bor: `median([3, 1, 2]) == 2`. Coverage vositasi 100% ko'rsatmoqda. Qaysi xulosa to'g'ri?",
       "options": [
-        "Funksiya to'g'ri, chunki har qator kamida bir marta bajarildi",
-        "Coverage 100% bo'lsa, chegaraviy holatlarni tekshirish shart emas",
-        "Test noto'g'ri, chunki coverage 100% dan oshishi kerak",
-        "Har qator bajarilgan, lekin juft uzunlik va bo'sh ro'yxat kabi holatlar tekshirilmagan; coverage xato yo'qligini kafolatlamaydi"
+        "Funksiya to'g'ri, chunki har bir qator kamida bir marta bajarilgan",
+        "Coverage 100% bo'lgach, chegaraviy holatlarni tekshirishga hojat yo'q",
+        "Test noto'g'ri, chunki bitta assert bilan 100% coverage chiqmaydi",
+        "Juft uzunlik tekshirilmagan: coverage xato yo'qligini bildirmaydi"
       ],
       "answer": 3,
       "why": "Coverage faqat qaysi qatorlar bajarilganini o'lchaydi, qaysi kirishlar to'g'ri ishlashini emas. Juft uzunlikdagi xato 100% qamrov bilan ham yashaydi."
@@ -48,10 +48,10 @@
     {
       "q": "PR'da `db.execute(f\"SELECT * FROM users WHERE name = '{name}'\")` qatorini ko'rdingiz. Qaysi review izohi eng foydali?",
       "options": [
-        "\"Bu noto'g'ri, qayta yozing.\"",
-        "\"nit: SELECT * o'rniga ustunlarni yozing.\"",
-        "\"[muhim] name f-string bilan SQL'ga qo'yilgan - SQL injection: name = x' OR '1'='1 hamma qatorni qaytaradi. Parametr ishlating: execute('... WHERE name = ?', (name,)), va shu holat uchun test qo'shing.\"",
-        "Izoh yozmaslik: testlar o'tgan bo'lsa, kod xavfsiz"
+        "\"Bu qator noto'g'ri yozilgan, iltimos, uni boshidan qayta yozib chiqing.\"",
+        "\"nit: `SELECT *` o'rniga kerakli ustunlar nomini birma-bir yozing.\"",
+        "\"[muhim] SQL injection: `name` ni `?` bilan bering, test qo'shing.\"",
+        "Izoh yozmaslik: testlar o'tgan bo'lsa, bu so'rov xavfsiz hisoblanadi"
       ],
       "answer": 2,
       "why": "Yaxshi izoh muammoning muhimligini belgilaydi, nima va nega noto'g'ri ekanini misol bilan ko'rsatadi va aniq yechim taklif qiladi. Funksional testlar injection'ni o'zi topmaydi."
@@ -70,10 +70,10 @@
     {
       "q": "Yangi test yozdingiz va hali kod yozmasdan ishga tushirdingiz. U darhol o'tib ketdi. TDD nuqtai nazaridan bu qanday ma'noga ega?",
       "options": [
-        "Yaxshi belgi: kod allaqachon to'g'ri ekan, keyingi qadamga o'tish mumkin",
-        "Test tezlashtirildi, shuning uchun o'tdi",
-        "Funksiya 100% qamrov bergani uchun o'tdi",
-        "Shubhali: test hech narsani tekshirmayapti yoki talab allaqachon bajarilgan; testni yiqilganini ko'rmaguncha unga ishonib bo'lmaydi"
+        "Yaxshi belgi: kod allaqachon to'g'ri, keyingi testga o'tish mumkin",
+        "Test juda tez yozilgan va ishlagani uchun TDD sikli tugagan bo'ladi",
+        "Funksiya 100% qamrov bergani uchun test darhol o'tishi tabiiy holat",
+        "Shubhali: test yiqilganini ko'rmaguncha unga ishonib bo'lmaydi"
       ],
       "answer": 3,
       "why": "TDD'da qizil bosqich testning ishlashini isbotlaydi. Yiqila olmaydigan test (masalan, assert'siz) regressiyadan himoya qilmaydi."
@@ -81,10 +81,10 @@
     {
       "q": "Jadvalda `name TEXT UNIQUE` cheklovi bor. Qaysi test uning ishlashini tekshira oladi?",
       "options": [
-        "Bazasiz `validate_name` uchun unit test",
-        "Xotiradagi SQLite bilan integratsion test: bir xil nomni ikki marta qo'shib, `IntegrityError` kutish",
-        "`assert True`",
-        "Faqat nom uzunligi chegarasini tekshiradigan unit test"
+        "Bazani ishlatmasdan `validate_name` funksiyasiga yozilgan unit test",
+        "SQLite'ga bir nomni ikki marta qo'shib, `IntegrityError` kutish",
+        "Jadval yaratilgandan so'ng `assert True` bilan tugaydigan oddiy smoke test",
+        "Nom uzunligi chegaralarini bazasiz tekshiradigan sof funksiya testi"
       ],
       "answer": 1,
       "why": "Cheklov bazada yashaydi, shuning uchun uni faqat bazani ishlatadigan (integratsion) test tekshira oladi; sof funksiya unit testi bu qismni ko'rmaydi."
@@ -92,10 +92,10 @@
     {
       "q": "`assert average([0.1, 0.2]) == 0.15` yiqiladi, chunki natija 0.15000000000000002 ga o'xshash. Testni qanday to'g'ri yozish kerak?",
       "options": [
-        "Tolerantlik bilan solishtirish: `math.isclose` yoki `assertAlmostEqual`",
-        "Natijani `int` ga aylantirish",
-        "Tenglikni `!=` bilan almashtirish",
-        "Testni olib tashlash, floating-point xatosi ahamiyatsiz"
+        "Tolerantlik bilan: `math.isclose` yoki `assertAlmostEqual`",
+        "Natijani ham, 0.15 ni ham `int` ga aylantirib solishtirish",
+        "`==` o'rniga `!=` yozib, teskari shartning o'tishini kutish",
+        "Testni olib tashlash, chunki bunday kichik farq ahamiyatsiz"
       ],
       "answer": 0,
       "why": "Haqiqiy sonlar ikkilik ko'rinishda aniq saqlanmaydi (7-dars), shuning uchun `==` o'rniga tolerantlik bilan solishtiriladi."
@@ -103,10 +103,10 @@
     {
       "q": "PR'da bir reviewer 20 ta izoh yozdi: bo'shliqlar, qavs joylashuvi, import tartibi. SQL so'rovi esa f-string bilan yig'ilgan, bu haqda izoh yo'q. Nimani o'zgartirish kerak?",
       "options": [
-        "Hech narsa: ko'p izoh - yaxshi review",
-        "Formatlashni formatter va linter'ga topshirib, birinchi navbatda xavfsizlik va to'g'rilikka (SQL injection) e'tibor qaratish, mayda izohlarni `nit:` bilan belgilash",
-        "Faqat SQL haqida yozib, formatlash haqidagi izohlarni majburiy qilib qo'yish",
-        "PR'ni darhol tasdiqlash, chunki testlar o'tgan"
+        "Hech narsani: izohlar ko'p bo'lgani review sifatli o'tganini ko'rsatadi",
+        "Formatni vositalarga topshirib, avvalo SQL injection'ga e'tibor qaratish",
+        "SQL haqida ham yozib, barcha formatlash izohlarini bir xil majburiy qilish",
+        "PR'ni darhol tasdiqlash, chunki testlar o'tgan va so'rov ham ishlayapti"
       ],
       "answer": 1,
       "why": "Odamning diqqati cheklangan: mashina tekshiradigan narsani vositalarga berib, muhim xavfni birinchi qo'yish kerak. Mayda didga oid izohlar `nit:` bilan belgilanadi va to'xtatuvchi emas."

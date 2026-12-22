@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "`max_connections` ni 200 qilib `postgresql.conf` ga yozdingiz va `select pg_reload_conf()` bajardingiz. Qiymat o'zgarmadi, `pg_settings` da esa `pending_restart = true`. Nega?"
     options:
-      - "pg_reload_conf faqat superuser uchun ishlaydi va jim muvaffaqiyatsiz tugagan"
-      - "max_connections konteksti postmaster: u faqat server ishga tushganda qo'llanadi, reload fayldagi qiymatni ko'radi, lekin qo'llay olmaydi va pending_restart bilan belgilaydi"
-      - "Reload bir necha daqiqadan keyin ishlaydi, shuning uchun kutish kerak"
-      - "Postgresql.conf dagi qiymat postgresql.auto.conf tomonidan har doim bekor qilinadi"
+      - "pg_reload_conf superuser huquqisiz chaqirilgan va hech qanday xabar bermay muvaffaqiyatsiz tugagan"
+      - "max_connections konteksti postmaster: u reload bilan emas, server qayta ishga tushganda qo'llanadi"
+      - "Reload asinxron: yangi qiymat bir necha daqiqadan keyin, yangi ulanishlar ochilganda qo'llanadi"
+      - "postgresql.conf dagi har qanday qiymatni postgresql.auto.conf doim bekor qiladi"
     answer: 1
     explain: "Hujjatga ko'ra postmaster kontekstidagi sozlamalar faqat server ishga tushganda qo'llanadi: fayldagi o'zgarish SIGHUP bilan ko'rinadi, lekin qiymat qo'llanmaydi va pg_settings.pending_restart rost bo'ladi. pg_file_settings da esa shu qator applied = false bo'lib, 'setting could not be applied' deb ko'rinadi. Yechim: serverni qayta ishga tushirish (rejalashtirilgan oynada)."
   - q: "Sessiyada `SET work_mem = '64MB'` qildingiz, keyin administrator `ALTER SYSTEM SET work_mem = '16MB'` va `pg_reload_conf()` bajardi. Sizning sessiyangizda work_mem nechaga teng?"
     options:
-      - "16MB: ALTER SYSTEM barcha sessiyalarni darhol yangilaydi"
-      - "4MB: reload sozlamani sukut qiymatiga qaytaradi"
-      - "Xato bo'ladi: ikki sozlama to'qnashadi"
-      - "64MB: user kontekstidagi sozlama uchun faylning o'zgarishi faqat sessiyada SET qilinmagan bo'lsagina ta'sir qiladi"
+      - "16MB: ALTER SYSTEM va reload mavjud sessiyalarning hamma qiymatini darhol yangilaydi"
+      - "4MB: reload sessiyadagi SET qiymatini bekor qilib, sozlamani sukut qiymatiga qaytaradi"
+      - "Keyingi so'rov xato beradi: sessiya va fayl qiymatlari to'qnashib, RESET talab qilinadi"
+      - "64MB: sessiyada SET bilan o'rnatilgan qiymat fayldagi yangi 16MB qiymatdan ustun qoladi"
     answer: 3
     explain: "Hujjatga ko'ra user va superuser kontekstidagi sozlamalar uchun postgresql.conf dagi o'zgarish mavjud sessiyalarga faqat ular o'zlari SET bilan qiymat o'rnatmagan bo'lsa ta'sir qiladi. SET (source = session) fayldan ustun. Sessiya RESET qilsa yoki yangi sessiya ochilsa, yangi 16MB ko'rinadi."
   - q: "Rol uchun `ALTER ROLE app SET statement_timeout = '30s'` bajarildi. Qaysi sessiyalar bu qiymatni oladi?"
     options:
-      - "`app` roli bilan keyin ochiladigan yangi sessiyalar; mavjudlari avvalgi qiymat bilan davom etadi"
-      - "Hozir ulangan barcha `app` sessiyalari darhol"
-      - "Server qayta ishga tushgandan keyingi barcha sessiyalar, rolidan qat'i nazar"
-      - "Faqat superuser sessiyalari"
+      - "`app` roli bilan keyin ochiladigan yangi sessiyalar"
+      - "Hozir ulangan barcha `app` sessiyalari, darhol"
+      - "Restartdan keyin har qanday rolning sessiyalari"
+      - "`app` a'zosi bo'lgan superuser'ning sessiyalari"
     answer: 0
     explain: "Hujjatga ko'ra ALTER DATABASE va ALTER ROLE qiymatlari faqat yangi sessiya boshlanganda qo'llanadi va sessiya oxirigacha default bo'lib qoladi. Ular pg_db_role_setting jadvalida saqlanadi. Server o'zi shu qatorlarni backend ishga tushishida o'qiydi (postinit.c, process_settings), shuning uchun mavjud sessiyaga ta'sir qilmaydi. Qatlam tartibi: baza + rol, keyin rol, keyin baza, keyin global."
   - q: "pg_settings'dagi `work_mem` qatorida `source = 'session'`, `setting = 16384`, `unit = kB`, `boot_val = 4096`, `reset_val = 4096`. Sessiyada `RESET work_mem` bajarilgach `source` va `setting` nima bo'ladi?"
     options:
-      - "source = session, setting = 16384: RESET faqat reset_val ni o'zgartiradi"
-      - "source = default, setting = 4096: RESET qiymatni reset_val ga qaytaradi, manba esa shu qiymat qayerdan kelganini ko'rsatadi"
-      - "source = configuration file, setting = 16384"
-      - "Xato: RESET faqat superuser uchun"
+      - "source = session, setting = 16384: RESET keyingi sessiya uchun reset_val'ni o'zgartiradi"
+      - "source = default, setting = 4096: qiymat reset_val'ga qaytib, uning manbasi ko'rsatiladi"
+      - "source = configuration file, setting = 16384: qiymat faylga yozilib, o'sha yerdan o'qiladi"
+      - "Xato chiqadi: `work_mem` ni RESET qilish superuser huquqini talab qiladi, qiymat qoladi"
     answer: 1
     explain: "reset_val: RESET shu sessiya uchun qaytariladigan qiymat. Bu yerda reset_val boot_val bilan bir xil (4096 kB), chunki fayl yoki rol o'zgartirmagan. Laboratoriyada SET dan so'ng source = session, RESET dan so'ng source = default bo'ldi. Fayl, ALTER ROLE yoki ALTER DATABASE qiymat bergan bo'lsa, RESET shu qiymatga qaytaradi va source shu qatlamni ko'rsatadi."
   - q: "Quyidagi parametrlar uchun to'g'ri ro'yxat qaysi? (1) `shared_buffers`, (2) `autovacuum_naptime`, (3) `work_mem`, (4) `block_size`."
@@ -54,10 +54,10 @@ quiz:
     explain: "shared_buffers ishga tushishda ajratiladigan umumiy xotira, shuning uchun postmaster. autovacuum_naptime launcher'ga tegishli, reload yetadi (sighup). work_mem sessiyada o'zgartiriladi (user). block_size esa kompilyatsiyada belgilanadi va faqat o'qish mumkin (internal). Aniq kontekstni doim pg_settings.context dan o'qing: u siz ishlatayotgan versiyaga mos."
   - q: "Production'da `postgresql.conf` ni o'zgartirishdan oldin xato bor-yo'qligini serverni reload qilmasdan qanday tekshirish mumkin?"
     options:
-      - "`select * from pg_settings` ni o'qish: u fayldagi yangi qiymatlarni ko'rsatadi"
-      - "Faylni tahrirlab, serverni qayta ishga tushirib, xato bo'lsa orqaga qaytarish"
-      - "`pg_file_settings` ni o'qish: u fayllarning joriy tarkibini ko'rsatadi, har qator uchun applied va error bilan; pg_settings esa serverning hozirgi qo'llangan holatini"
-      - "`show all` buyrug'i fayldagi xatoliklarni ham ro'yxat qiladi"
+      - "`pg_settings` ni o'qish: u fayldagi hali qo'llanmagan yangi qiymatlarni va xatolarni ko'rsatadi"
+      - "Faylni tahrirlab, serverni qayta ishga tushirish va xato chiqsa, eski faylni qaytarib qo'yish"
+      - "`pg_file_settings` ni o'qish: unda har qator uchun `applied` va `error` ustunlari bor"
+      - "`show all` ni bajarish: u har sozlama yonida fayldagi sintaksis xatolarini ham ro'yxatlaydi"
     answer: 2
     explain: "pg_file_settings fayllarning joriy tarkibini (include'lar bilan) ko'rsatadi va har qator uchun uni qo'llash mumkinligini belgilaydi: sintaksis xatosi bo'lsa hech bir qiymat applied bo'lmaydi. pg_settings esa serverda qo'llangan holat. Shuning uchun reload'dan oldin pg_file_settings tekshiriladi, keyin pg_settings va pending_restart."
 task:

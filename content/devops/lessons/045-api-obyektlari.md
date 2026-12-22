@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Servis `ingest-api` yaratildi, lekin unga so'rovlar `connection refused` bilan qaytyapti. `kubectl get endpointslice` da `ENDPOINTS` ustuni `<unset>`, pod'lar esa `Running` va `Ready`. Birinchi tekshiriladigan narsa?"
     options:
-      - "Pod'larning `terminationGracePeriodSeconds` qiymati"
-      - "Node'ning CPU resursi"
-      - "Service'ning `spec.selector` qiymati pod'larning `metadata.labels` iga aynan mos keladimi (harf xatosi, noto'g'ri qiymat)"
-      - "kube-proxy'ni qayta ishga tushirish"
+      - "Pod'larning `terminationGracePeriodSeconds` qiymati juda kichik emasmi"
+      - "Node'da CPU yetarlimi va kubelet pod'larni throttle qilmayaptimi"
+      - "Service `selector` qiymati pod label'lariga aynan mos kelayotganini"
+      - "kube-proxy endpoint qoidalarini yangilashi uchun uni restart qilish"
     answer: 2
     explain: "Service endpoint'larni selector bo'yicha topadi. Selector birorta pod'ga mos kelmasa, endpoint ro'yxati bo'sh bo'ladi va hech qanday xato chiqmaydi: bu eng keng tarqalgan 'jim' xatolardan biri. Pod'lar sog'lom bo'lgani uchun resurs yoki shutdown sozlamalari sabab emas, kube-proxy esa mavjud bo'lmagan endpoint'larni tarqata olmaydi."
   - q: "Deployment'ning `spec.selector.matchLabels` ga yangi label qo'shib `kubectl apply` qildingiz va `field is immutable` xatosini oldingiz. Nega va nima qilish kerak?"
     options:
-      - "Deployment selector'i yaratilgandan keyin o'zgarmaydi (ReplicaSet'lar uni pod'larni topish uchun ishlatadi). Yangi selector kerak bo'lsa, yangi Deployment yaratiladi yoki eskisi o'chirilib qayta yaratiladi"
-      - "Kubernetes versiyasi eski, yangilash kerak"
-      - "Kubectl bayrog'i `--force` yetishmayapti, u har qanday maydonni o'zgartiradi"
-      - "Faqat adminlar selector'ni o'zgartira oladi, RBAC sozlash kerak"
+      - "Deployment selector'i immutable: yangi selector uchun Deployment qayta yaratiladi"
+      - "Klaster versiyasi eski: yangi versiyada selector'ni `apply` bilan o'zgartirsa bo'ladi"
+      - "`kubectl patch` kerak: immutable tekshiruvi faqat `apply` yuborgan so'rovga qo'llanadi"
+      - "RBAC ruxsati yetmaydi: selector'ni o'zgartirish huquqi faqat cluster-admin'da bor"
     answer: 0
     explain: "`apps/v1` Deployment'da selector o'zgarmas: o'zgartirish mavjud ReplicaSet va pod'larni 'yo'qotib' qo'yardi. Xato huquqlarga bog'liq emas, versiya xatosi emas. `--force` obyektni o'chirib qayta yaratadi, ya'ni aynan yuqoridagi yo'l, lekin ongli ravishda va uzilish bilan."
   - q: "`kubectl get deploy ingest-api -o yaml` da `metadata.generation: 3`, `status.observedGeneration: 2`. Bu nimani bildiradi?"
     options:
-      - "Deployment 3 marta o'chirilgan"
-      - "Klasterda Deployment'ning 3 nusxasi bor"
-      - "Status noto'g'ri yozilgan, uni qo'lda tuzatish kerak"
-      - "`spec` uch marta o'zgargan, deployment controller esa hali 3-o'zgarishni ko'rib chiqmagan: status eskirgan va `Available` yoki `UpdatedReplicas` ni yangi spec bo'yicha o'qib bo'lmaydi"
+      - "Deployment 3 marta qayta yaratilgan, hozir esa 2-nusxasi kuzatilyapti"
+      - "3 ta revision saqlangan, ulardan 2 tasining pod'lari hozir ishlab turibdi"
+      - "3 ta replica so'ralgan, controller esa hozircha 2 tasini tayyor deb ko'ryapti"
+      - "`spec` o'zgargan, controller uni hali ko'rib chiqmagan: status eskirib qolgan"
     answer: 3
     explain: "`generation` har spec o'zgarganda oshadi, `observedGeneration` controller qaysi generation'ni qayta ishlaganini yozadi. Ular teng bo'lmaguncha status yangi spec'ni aks ettirmaydi. Shuning uchun `kubectl rollout status` va CI skriptlari ham avval shularni solishtiradi. Nusxalar soni `replicas` da, status'ni qo'lda yozish esa umuman mumkin emas."
   - q: "Deploy'dagi git commit SHA va build URL'ini obyektga yozmoqchisiz. Qayerga yozish to'g'ri?"
     options:
-      - "`metadata.labels`: label'lar har qanday ma'lumotni saqlaydi"
-      - "`metadata.annotations`: annotation selector uchun emas, ixtiyoriy (hatto katta) metadata uchun, label qiymati esa 63 belgigacha va cheklangan belgilar bilan"
-      - "`spec.selector`"
-      - "`status`"
+      - "`metadata.labels` ga: label istalgan uzunlikdagi ma'lumotni saqlaydi"
+      - "`metadata.annotations` ga: selector uchun bo'lmagan metadata"
+      - "`spec.selector.matchLabels` ga: u deploy versiyasini belgilaydi"
+      - "`status` ga: deploy natijasi haqidagi ma'lumot o'sha yerda"
     answer: 1
     explain: "Label identifikatsiya va tanlash uchun: qiymati 63 belgidan oshmaydi va harf, raqam, `-_.` dan iborat. Annotation tanlash uchun ishlatilmaydi, qiymati erkin (jami 256 KiB gacha). SHA va URL tanlanmaydi, shuning uchun annotation. `spec.selector` va `status` bunday ma'lumot uchun emas."
   - q: "`kubectl get pods -l 'tier!=cache'` buyrug'i `tier` label'i umuman yo'q pod'ni ham ko'rsatadimi?"
     options:
-      - "Yo'q, `!=` faqat `tier` mavjud va `cache`'ga teng bo'lmagan pod'larni tanlaydi"
-      - "Xato beradi: label'siz pod'larga `!=` qo'llanmaydi"
-      - "Ha: `!=` va `notin` label yo'q bo'lsa ham mos keladi. Faqat `tier` mavjud bo'lib `cache`'ga teng bo'lganlari chiqmaydi"
-      - "Faqat `--all-namespaces` bilan"
+      - "Yo'q: `!=` faqat `tier` bor va qiymati `cache` bo'lmagan pod'ni oladi"
+      - "Xato: `tier` label'i yo'q pod uchun `!=` operatorini hisoblab bo'lmaydi"
+      - "Ha: `!=` operatori `tier` label'i umuman yo'q pod'larga ham mos keladi"
+      - "Faqat `-A` bilan: joriy namespace'da label'siz pod'lar tashlab ketiladi"
     answer: 2
     explain: "Kubernetes selector'larida `key!=value` va `key notin (...)` label yo'q holatiga ham mos keladi. Bu ko'pincha kutilmagan natija beradi (masalan, ReplicaSet'dan chiqib ketgan orphan pod). Faqat 'label mavjud va boshqa qiymatli' kerak bo'lsa, `tier,tier!=cache` yozing."
   - q: "ReplicaSet boshqarayotgan pod'dan `kubectl label pod X app-` bilan `app` label'i olib tashlandi. Nima bo'ladi?"
     options:
-      - "Pod o'chadi, chunki u ReplicaSet'ga mos kelmay qoldi"
-      - "Hech narsa o'zgarmaydi: ReplicaSet pod'ni nom bo'yicha biladi"
-      - "ReplicaSet xato holatiga tushadi"
-      - "Pod ReplicaSet'dan 'bo'shatiladi' (ownerReferences olib tashlanadi) va ishlashda davom etadi, ReplicaSet esa replicas soni to'lishi uchun yangi pod yaratadi. Pod Service'dan ham chiqadi"
+      - "Pod darhol o'chiriladi: selector'ga mos kelmagan pod'ni ReplicaSet tozalaydi"
+      - "Hech narsa: ReplicaSet o'z pod'larini `ownerReferences` bo'yicha sanayveradi"
+      - "ReplicaSet label'ni template'dan ko'rib, shu pod'ga `app` ni qaytadan yozib qo'yadi"
+      - "Pod ajralib ishlayveradi, ReplicaSet esa replicas to'lishi uchun yangi pod yaratadi"
     answer: 3
     explain: "ReplicaSet pod'larni selector bo'yicha sanaydi. Selector'ga mos kelmay qolgan pod hisobga olinmaydi, shuning uchun yangi pod yaratiladi, eskisi esa orphan sifatida qoladi. Bu foydali debug usuli: shubhali pod'ni trafikdan va ReplicaSet'dan ajratib, tirik holda tekshirish mumkin. Faqat o'chirishni unutmang."
   - q: "Nima uchun `kubectl apply` bilan yuborilgan 15 qatorli Deployment manifest'i `kubectl get -o yaml` da 70 qator bo'lib qaytadi?"
     options:
-      - "kubectl manifest'ga ortiqcha maydonlar qo'shadi"
-      - "API server default qiymatlarni (`strategy`, `revisionHistoryLimit`, `terminationGracePeriodSeconds`, ...) to'ldiradi, `metadata` (uid, resourceVersion, generation) va controller'lar yozadigan `status` qo'shiladi"
-      - "YAML formati kengayadi"
-      - "Hamma qator ikki marta yoziladi"
+      - "`kubectl` yuborishdan oldin manifest'ni barcha mumkin bo'lgan maydonlar bilan to'ldiradi"
+      - "Default qiymatlar, `metadata` maydonlari va controller yozgan `status` qo'shiladi"
+      - "`-o yaml` har maydonning izohi va ruxsat etilgan qiymatlarini ham chop etadi"
+      - "API server oldingi barcha revision'larni ham shu obyekt ichida saqlab qaytaradi"
     answer: 1
     explain: "Server obyektni saqlashdan oldin defaulting qiladi, ya'ni manifest'da yozilmagan maydonlarga qiymat beradi, o'zi metadata maydonlarini to'ldiradi, controller'lar esa `status` ni yozadi. Shuning uchun manifest (xohlagan holat) va saqlangan obyekt farq qiladi, `kubectl diff` va apply aynan shu farqni hisoblaydi (46-darsda)."
 task:

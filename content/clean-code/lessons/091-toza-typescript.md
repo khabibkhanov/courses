@@ -22,42 +22,42 @@ quiz:
     explain: "TSConfig hujjatiga ko'ra strict oilasiga strictNullChecks, noImplicitAny, useUnknownInCatchVariables va boshqalar kiradi. noUncheckedIndexedAccess (va exactOptionalPropertyTypes) bu oilaga kirmaydi, ularni alohida yoqish kerak."
   - q: "Tashqi webhook'dan kelgan JSON uchun qaysi tip eng to'g'ri boshlang'ich nuqta?"
     options:
-      - "unknown, keyin runtime tekshiruv bilan aniq tipga toraytirish"
-      - "any, chunki shakl oldindan noma'lum"
-      - "Kutilgan interfeys bilan `as FuelWebhook` assertion"
-      - "Record<string, string>"
+      - "`unknown`, keyin runtime tekshiruv bilan aniq tipga toraytirish"
+      - "`any`, chunki webhook JSON shakli oldindan noma'lum"
+      - "Kutilgan interfeys bilan `as FuelWebhook` type assertion yozish"
+      - "`Record<string, string>`, chunki JSON qiymatlari satr"
     answer: 0
     explain: "unknown hech qanday amalga ruxsat bermaydi, shuning uchun tekshiruvni majburlaydi. any va `as` tekshiruvsiz ishonchni bildiradi: tip yolg'on bo'lib qoladi. Record<string, string> ham taxmin, chunki raqamlar va ichki obyektlar kelishi mumkin."
   - q: "`const limits = { TAS: 60, SAM: 90 } satisfies Record<string, number>;` va `const limits: Record<string, number> = {...}` o'rtasidagi asosiy farq nima?"
     options:
-      - "Farq yo'q, satisfies faqat qisqaroq yozuv"
-      - "satisfies runtime'da tekshiradi, annotatsiya esa compile-time'da"
-      - "satisfies obyektni readonly qiladi"
-      - "satisfies mos kelishni tekshiradi, lekin aniq inferred tipni saqlaydi: limits.TAS mavjud kalit sifatida qoladi"
+      - "Farq yo'q: `satisfies` annotatsiyaning shunchaki qisqaroq yangi yozuvi"
+      - "`satisfies` qiymatni runtime'da tekshiradi, annotatsiya esa compile-time'da"
+      - "`satisfies` obyektni readonly qiladi va kalitlarni o'zgartirishni taqiqlaydi"
+      - "`satisfies` moslikni tekshiradi, lekin aniq inferred tipni saqlab qoladi"
     answer: 3
     explain: "Annotatsiya o'zgaruvchi tipini Record<string, number> ga kengaytiradi va aniq kalitlar haqidagi ma'lumot yo'qoladi. satisfies faqat tekshiradi, ifodaning o'z tipini o'zgartirmaydi. Ikkalasi ham faqat compile-time, readonly qilish uchun as const kerak."
   - q: "Discriminated union'ning `switch`ida `default: { const _exhaustive: never = event; }` yozilishining maqsadi nima?"
     options:
-      - "Runtime'da noma'lum hodisalarni yashirin o'tkazib yuborish"
-      - "Union'ga yangi variant qo'shilganda, uni qayta ishlamagan har bir switch kompilyatsiya xatosi berishi"
-      - "Linter ogohlantirishini o'chirish"
-      - "Performance optimizatsiyasi"
+      - "Runtime'da noma'lum turdagi hodisalarni xato bermasdan o'tkazib yuborish"
+      - "Yangi variant qayta ishlanmasa, kompilyatsiya xatosi chiqishini ta'minlash"
+      - "`switch`da `default` yo'qligi haqidagi linter ogohlantirishini o'chirish"
+      - "Kompilyator `switch`ni jump table qilib, performance'ni oshirishiga yordam berish"
     answer: 1
     explain: "Barcha variantlar qayta ishlangan bo'lsa, default'da qiymat tipi never ga torayadi. Yangi variant qo'shilsa, u never ga tayinlanmaydi va kompilyator qayerni yangilash kerakligini ko'rsatadi. Bu shotgun surgery'ni xavfsiz qiladi."
   - q: "`function isVehicle(x: unknown): x is Vehicle { return typeof x === \"object\" && x !== null; }` funksiyasining muammosi nima?"
     options:
-      - "Type predicate kompilyator tomonidan tekshirilmaydi: funksiya yetarli tekshirmasdan Vehicle deb yolg'on gapiryapti"
-      - "Type predicate faqat klasslar bilan ishlaydi"
-      - "unknown parametr type predicate bilan ishlatilmaydi"
-      - "Muammo yo'q, bu standart yozuv"
+      - "Predicate tekshirilmaydi: funksiya yetarli tekshirmay `Vehicle` deb tasdiqlaydi"
+      - "Type predicate klass instansiyalari bilan ishlaydi, `interface` uchun ishlamaydi"
+      - "`unknown` parametrda type predicate ishlamaydi, parametr `any` bo'lishi shart"
+      - "Muammo yo'q: kompilyator funksiya tanasini `Vehicle` shakliga solishtirib tekshiradi"
     answer: 0
     explain: "Kompilyator `x is Vehicle` ga ishonadi, lekin tana haqiqatan Vehicle ekanini isbotlashini tekshirmaydi. Bu yerda har qanday obyekt Vehicle deb o'tadi. Predicate - bu `as` ning yashirin shakli, shuning uchun u to'liq tekshiruv qilishi yoki schema kutubxonasidan kelishi kerak."
   - q: "Jamoa eski loyihada strict'ni yoqmoqchi, lekin 2000 ta xato chiqdi. Eng oqilona yo'l qaysi?"
     options:
-      - "Barcha xatolarni `as any` bilan bir kunda yopish"
-      - "strict'dan voz kechish"
-      - "Flaglarni birma-bir yoqish yoki yangi modullar uchun alohida tsconfig ochib, xatolarni bosqichma-bosqich tuzatish"
-      - "Faqat CI'da strict'ni yoqish, lokal'da o'chirish"
+      - "Barcha 2000 ta xatoni `as any` bilan bir kunda yopib, strict'ni darhol yoqish"
+      - "strict'dan voz kechib, turlarga oid xatolarni testlar orqali ushlashga o'tish"
+      - "Flag yoki modullarni bosqichma-bosqich strict'ga o'tkazib borish"
+      - "strict'ni faqat CI'da yoqib, lokalda qulaylik uchun o'chirib qo'yish"
     answer: 2
     explain: "`as any` bilan yopish xatolarni yo'qotmaydi, faqat yashiradi va tiplarni yolg'onga aylantiradi. strict oilasidagi flaglarni alohida-alohida yoqish mumkin, bu migratsiyani boshqariladigan qiladi. CI va lokal farqi esa doimiy chalkashlik beradi."
 task:

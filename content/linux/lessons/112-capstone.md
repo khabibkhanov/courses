@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "`mpstat -P ALL` da `all` qatori `%idle 62.81`, lekin CPU 0 da `%usr 99.00`, `%idle 0.00`. Bu nimani bildiradi?"
     options:
-      - "Mashina bo'sh, tashvishga o'rin yo'q: umumiy idle 62% dan yuqori"
-      - "Bitta thread (bu yerda Node.js'ning main thread'i) bitta yadroni to'liq band qilgan: o'rtacha son shu to'yinishni yashiradi, o'sha thread'ning kechikishi esa real"
-      - "CPU 0 buzilgan va qayta o'chirilishi kerak"
-      - "Kernel hamma yadrolarni teng yuklay olmaydi, shuning uchun `sysctl` bilan balanslash kerak"
+      - "Mashinada zaxira katta: umumiy idle 62% ekan, demak servis CPU'ga muhtoj emas"
+      - "Bitta thread bitta yadroni to'ldirgan, o'rtacha son esa buni yashirib turibdi"
+      - "CPU 0 apparat nosozligi bilan ishlayapti, uni offline qilish kerak bo'ladi"
+      - "Kernel balanslay olmayapti: `sysctl` bilan yukni yadrolarga bo'lish kerak"
     answer: 1
     explain: "USE har resursni alohida ko'rishni talab qiladi: barcha yadrolar o'rtachasi (37% band) bitta yadro 100% bo'lganini ko'rsatmaydi. Node.js'ning JS kodi bitta thread'da bajariladi, shuning uchun uning to'yinishi (`pidstat` da `%CPU` 100) butun servisning navbatiga aylanadi. Kernel balansi bu yerda aybdor emas: yagona thread bir vaqtda bitta yadroda ishlay oladi."
   - q: "`perf report --children` da `JS:^signPacket` 97.5%, `--no-children` (self) da esa uning ulushi deyarli 0, eng yuqorida `sha256_block_data_order_shaext` (61%) turibdi. Qanday xulosa to'g'ri?"
     options:
-      - "`signPacket` ahamiyatsiz: self ulushi deyarli 0"
-      - "`sha256_block_data_order_shaext` ni qayta yozish kerak: u OpenSSL'ning xatosi"
-      - "perf noto'g'ri ishlagan, ikki hisobot bir xil bo'lishi kerak edi"
-      - "`signPacket` o'zi hisoblamaydi, lekin uning chaqiruvlari (`pbkdf2Sync` -> OpenSSL) CPU vaqtining deyarli hammasini sarflaydi: 'children' yig'indisi qaysi funksiya qimmat ekanini, 'self' esa vaqt aynan qayerda o'tayotganini ko'rsatadi"
+      - "`signPacket` ahamiyatsiz: self 0 ekan, uni profildan chiqarib tashlash mumkin"
+      - "`sha256_block_data_order_shaext` sekin: OpenSSL'dagi shu kodni qayta yozish kerak"
+      - "perf xato yozgan: to'g'ri profilda self va children ulushlari teng chiqadi"
+      - "`signPacket` chaqiruvlari CPU'ni yeyapti, vaqtning o'zi esa SHA-256 da o'tyapti"
     answer: 3
     explain: "Self - funksiyaning o'z kodidagi vaqt, children esa uning ostidagi hamma chaqiruvlarni qo'shadi. `signPacket` va `pbkdf2Sync` o'zi deyarli hisoblamaydi, ammo ular `pbkdf2` (40000 iteratsiya) ni chaqiradi va u SHA-256 bloklarida vaqt o'tkazadi. Tuzatish `sha256` ni emas, uni ishlatayotgan chaqiruvni (sinxron, har so'rovda) o'zgartiradi. OpenSSL kodi odatda to'g'ri va tez."
   - q: "`process.memoryUsage()` da `rss=160MB`, `heapUsed=9MB`, `arrayBuffers=100MB`. Xotira qayerda o'smoqda va `--heapsnapshot-signal` bilan qaysi qatlamni tekshirasiz?"
     options:
-      - "O'sish asosan Buffer'larda (`arrayBuffers`), JS heap'ida emas. Buffer'larni ushlab turgan JS obyektlari (massiv, Map) retainer sifatida heap snapshot'da ko'rinadi, shuning uchun snapshot'dan kimdir ularni ushlab turganini topasiz"
-      - "O'sish heap'da: GC'ni ko'proq ishga tushirish kerak"
-      - "Xotira swap'ga chiqmoqda"
-      - "Kernel page cache o'sayapti, ilovada muammo yo'q"
+      - "Buffer'larda: snapshot'da ularni ushlab turgan JS obyektlarini topasiz"
+      - "V8 heap'ida: GC'ni tez-tez majburan chaqirib, snapshot'ni solishtirasiz"
+      - "Swap'ga chiqqan sahifalarda: `vmstat` bilan, snapshot bu yerda foydasiz"
+      - "Kernel page cache'ida: ilovada muammo yo'q, snapshot olish shart emas"
     answer: 0
     explain: "`heapUsed` 6-10 MB'da tekis, `arrayBuffers` esa 12 dan 100 MB gacha o'sdi: Buffer ma'lumoti V8 heap'idan tashqarida. Lekin har Buffer'ni JS obyekti (bu yerda `history` massivining elementi) ushlab turadi: shu retainer zanjiri heap snapshot'da ko'rinadi. `RssFile` o'zgarmadi (42 MB atrofida) va swap 0, shuning uchun page cache yoki swap emas, anonim xotira (`RssAnon`) o'sdi."
   - q: "RSS 160 MB, o'sish tezligi 3 MB/s, konteyner xotira chegarasi 512 MB. OOM killer qachon ishga tushadi va qaysi log izini kutasiz?"
     options:
-      - "Hech qachon: RSS o'sishi cheksiz bo'la olmaydi"
-      - "Darhol, chunki 160 > 512 / 4"
-      - "Bir necha daqiqadan keyin: (512 - 160) / 3 = 117 soniya atrofida; `dmesg` da `Memory cgroup out of memory: Killed process` va `oom-kill:constraint=CONSTRAINT_MEMCG`; Node'da esa faqat `exit code 137`"
-      - "Chegara oshganda Node.js `heap out of memory` xatosini yozadi"
+      - "Ishga tushmaydi: 512 MB ga yaqinlashganda V8 GC RSS o'sishini to'xtatadi"
+      - "Darhol: RSS chegaraning 1/4 qismidan oshgani uchun `dmesg` da warning chiqadi"
+      - "Taxminan 117 s dan keyin: `CONSTRAINT_MEMCG` yozuvi va exit code 137"
+      - "Taxminan 170 s dan keyin: Node logida `JavaScript heap out of memory` xatosi"
     answer: 2
     explain: "(512 - 160) / 3 = 117 soniya: shu mantiq `leakEta` mashqida. Chegaraga yetganda kernel cgroup ichidan qurbon tanlab SIGKILL yuboradi (110-dars): Node jarayoni hech narsa yozmaydi, faqat `exit code 137` va `dmesg` da hisobot qoladi. `heap out of memory` V8 heap chegarasi (`--max-old-space-size`) oshganda chiqadi, bu yerda esa heap 10 MB, o'sish Buffer'larda."
   - q: "`strace -c -f -p` jadvalida `futex` vaqtning 99.8% ni egallaydi (220 chaqiruv, 25 xato), `read` va `writev` ~730 tadan. Bu CPU muammosi sababi haqida nima deydi?"
     options:
-      - "Hech narsa: `futex` jadvaldagi vaqt idle worker thread'lar sinxronizatsiyasi (kutish va uyg'otish), bottleneck emas; qimmat ish user space'da (perf ko'rsatdi), syscall'lar arzon (`read`/`writev` 0 usecs/call)"
-      - "`futex` shu sekinlikning sababi: lock kurashi bor"
-      - "`read` va `writev` soni teng bo'lgani uchun tarmoq buzilgan"
-      - "99.8% CPU yuk degani"
+      - "`futex` thread'lar sinxronizatsiyasi, qimmat ish esa syscall'da emas, user space'da"
+      - "`futex` asosiy sabab: lock kurashi CPU'ni yeyapti, uni kamaytirish kerak"
+      - "`read` va `writev` soni teng: ulanishlar uzilib, qayta urinish bo'lyapti"
+      - "99.8% `futex` CPU yuki: kernel vaqtning deyarli hammasini lock'da o'tkazyapti"
     answer: 0
-    explain: "`strace -c` default'da syscall'larda sarflangan tizim vaqtini yig'adi (`-w` bilan devor soati vaqtini); ko'p thread'li (`-f`) kuzatuvda `futex` jadvalni to'ldiradi, vaholanki bu parallel thread'lar nofaol turgan vaqt, foydali ish emas. Haqiqiy javob: `read` va `writev` ~0 usecs/call, ya'ni syscall'lar bottleneck emas, CPU `perf` ko'rsatganidek user space'da (SHA-256 hisoblash). 107-darsdagi qoida: `-c` jadvalidagi eng katta vaqtga ko'r-ko'rona ishonmang."
+    explain: "`strace -c` default'da syscall'larda sarflangan tizim vaqtini yig'adi (`-w` bilan devor soati vaqtini). Ko'p thread'li (`-f`) kuzatuvda jadvalni worker thread'larning uxlash va uyg'otish sinxronizatsiyasi (`futex`) to'ldiradi, bu foydali ish emas. Haqiqiy javob: `read` va `writev` ~0 usecs/call, ya'ni syscall'lar bottleneck emas, CPU `perf` ko'rsatganidek user space'da (SHA-256 hisoblash). 107-darsdagi qoida: `-c` jadvalidagi eng katta vaqtga ko'r-ko'rona ishonmang."
   - q: "Tuzatishdan keyin (async `crypto.pbkdf2` + chegaralangan `history`) p99 79 dan 35 ms ga, event loop p99 lag ~45 dan ~15 ms ga tushdi, lekin `mpstat` da umumiy CPU 92% ga chiqdi. Nega bu yomon emas?"
     options:
-      - "Bu regressiya: CPU oshgani sekinlashishni bildiradi"
-      - "Ish hajmi o'zgarmadi (40000 iteratsiya baribir hisoblanadi), lekin u main thread'dan libuv thread pool'iga ko'chdi: event loop bloklanmaydi (lag pasayadi), bir nechta yadro parallel ishlaydi va throughput oshadi. Bu CPU-bound yuk uchun kutilgan natija"
-      - "mpstat noto'g'ri o'lchagan"
-      - "Async funksiya CPU'ni ko'proq yeydi, shuning uchun kam ishlatish kerak"
+      - "Bu regressiya: CPU ko'proq band bo'ldi, demak har so'rov qimmatlashib ketgan"
+      - "Hisob thread pool'ga ko'chdi: yadrolar parallel ishlab, throughput ancha oshdi"
+      - "`mpstat` adashyapti: async ish CPU'da emas, kernel ichida kutib turadi xolos"
+      - "Async `pbkdf2` iteratsiyalarni kamaytirdi, 92% esa GC'ning vaqtinchalik ishi"
     answer: 1
-    explain: "Async `pbkdf2` hisoblashni libuv thread pool'iga beradi (default 4 thread), main thread esa boshqa so'rovlarni qabul qilaveradi. Shuning uchun so'rov tezligi ~188/s dan ~559/s ga ko'tarildi, CPU yuklanishi esa butun mashinaga yoyildi. CPU 92% xavfli bo'lishi mumkin: endi capacity yadrolar soni bilan cheklangan, yuk oshsa navbat paydo bo'ladi (kerak bo'lsa instansiyalarni ko'paytiring). Birinchi va to'rtinchi variantlar ish hajmi va parallelizmni adashtiradi."
+    explain: "Async `pbkdf2` hisoblashni libuv thread pool'iga beradi (default 4 thread), main thread esa boshqa so'rovlarni qabul qilaveradi: ish hajmi (40000 iteratsiya) o'zgarmaydi, lekin event loop bloklanmaydi va bir nechta yadro parallel ishlaydi. Shuning uchun so'rov tezligi ~188/s dan ~559/s ga ko'tarildi, CPU yuklanishi esa butun mashinaga yoyildi. CPU 92% xavfli bo'lishi mumkin: endi capacity yadrolar soni bilan cheklangan, yuk oshsa navbat paydo bo'ladi (kerak bo'lsa instansiyalarni ko'paytiring). CPU oshishining o'zi regressiya emas."
   - q: "Diagnostika uchun nega avval `uptime`, `vmstat`, `mpstat -P ALL`, PSI (USE) va faqat keyin `perf` ishlatildi?"
     options:
-      - "`perf` hamma kernel'larda ishlamaydi"
-      - "Tartib ahamiyatsiz, hozir hammasi bir vaqtda ishlatiladi"
-      - "`perf` va `strace` har doim sekinlashtiradi, shuning uchun ularni umuman ishlatmaslik kerak"
-      - "USE arzon va keng: qaysi resurs (CPU, xotira, disk, tarmoq) to'yinganini aytadi va keyingi (qimmatroq, aniq) asbobni tanlashga yordam beradi. Bu yerda 'CPU, bitta thread' ekani ma'lum bo'lgach `perf` bilan nuqtaga zarba berildi, disk va tarmoq esa chetlatildi"
+      - "`perf` ko'p kernel'larda ishlamaydi, shuning uchun u zaxira asbob sifatida qoldiriladi"
+      - "Tartib ahamiyatsiz: asboblar bir xil ma'lumot beradi, qulayi birinchi olinadi"
+      - "`perf` production'ni to'xtatib qo'yadi, uni boshqa usul qolmaganda ishlatish mumkin"
+      - "USE arzon va keng: to'yingan resursni topib, keyingi aniq asbobni tanlatadi"
     answer: 3
     explain: "Metodologiyaning mohiyati shu: arzon va keng o'lchovdan qimmat va aniqqa. USE yo'nalishni beradi (CPU to'yingan, xotira o'smoqda, disk va swap tinch), `perf` esa CPU'ni funksiyalarga bog'laydi, `strace -c` syscall farazini tekshiradi. Aks holda tasodifiy asbobni tanlab, noto'g'ri joyda vaqt sarflaysiz. `perf` ishlash uchun faqat kerakli ruxsat (`perf_event_paranoid`) kerak, `strace` esa haqiqatan sekinlashtiradi (107-dars)."
 task:

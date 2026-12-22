@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Javobda `Server: nginx` bor, versiya yo'q. Hisobotda nima yoziladi?"
     options:
-      - "Versiya yo'q, demak zaiflik yo'q"
-      - "Eng eski versiya deb hisoblanadi"
-      - "Eng yangi versiya deb hisoblanadi"
-      - "nginx izi bor, versiya aniqlanmadi; versiyaga bog'liq xulosa uchun egasidan paket ro'yxati kerak"
+      - "Versiya ko'rsatilmagan, demak bu nginx'da ma'lum zaiflik yo'q"
+      - "Versiya yashirilgani uchun eng eski zaif versiya deb yoziladi"
+      - "Banner sozlangani uchun eng yangi versiya deb hisoblab yoziladi"
+      - "nginx izi bor, versiya noma'lum: paket ro'yxati so'raladi"
     answer: 3
     explain: "Banner'da versiya bo'lmasligi sozlama natijasi, u yangi yoki eski ekanini aytmaydi. Taxminni fakt sifatida yozish false positive yoki false negative beradi."
   - q: "Banner `nginx/1.24.0 (Ubuntu)`. Upstream bo'yicha shu versiyaga tegishli CVE topdingiz. Keyingi to'g'ri qadam?"
     options:
-      - "Distributiv paket reviziyasi va shartni tekshirish: tuzatish backport qilingan bo'lishi mumkin"
-      - "Kritik topilma sifatida darhol yozish"
-      - "Exploit bilan sinab ko'rish"
-      - "CVE'ni e'tiborsiz qoldirish"
+      - "Paket reviziyasi va shartni tekshirish: backport bo'lishi mumkin"
+      - "Banner versiyani ko'rsatgani uchun darhol kritik topilma yozish"
+      - "Zaiflikni isbotlash uchun tayyor exploit bilan serverda sinab ko'rish"
+      - "Ubuntu paketida upstream CVE bo'lmaydi deb, uni e'tiborsiz qoldirish"
     answer: 0
     explain: "1-darsda ko'rilganidek, distributivlar tuzatishni eski versiya raqamiga qo'shadi. Banner gipoteza beradi, tasdiqlash paket yoki vendor ma'lumoti bilan bo'ladi."
   - q: "Bitta javobda `x-powered-by: Fastify` bor va shundan Node.js ham aniqlandi. Bu ikki xulosa haqida nima to'g'ri?"
     options:
-      - "Ikki mustaqil dalil bor"
-      - "Node.js ishonchi Fastify'dan yuqori"
-      - "Bitta dalildan ikki xulosa: Node.js bilvosita, Fastify header'i noto'g'ri bo'lsa ikkalasi ham noto'g'ri"
-      - "Header'lar soxtalashtirilmaydi"
+      - "Ikki mustaqil dalil bor: har bir xulosa ikkinchisini tasdiqlaydi"
+      - "Node.js ishonchi Fastify'nikidan yuqori, chunki u asosiy server platformasi"
+      - "Bitta dalildan ikki xulosa: header xato bo'lsa, ikkalasi ham xato"
+      - "Header'larni proxy yoki server o'zgartira olmaydi, xulosalar aniq"
     answer: 2
     explain: "Ishonch hisobida dalillar mustaqil deb olinadi. Bir manbadan kelgan xulosalar bir-birini mustahkamlamaydi, header'ni esa server yoki proxy istalgancha yozishi mumkin."
   - q: "Mijoz \"`Server` header'ini o'chirdik, endi xavfsizmiz\" dedi. Eng aniq javob?"
     options:
-      - "Ha, texnologiyani endi bilib bo'lmaydi"
-      - "Bu shovqinni kamaytiradi, lekin xatti-harakat va boshqa izlar qoladi; asosiy himoya yangilash va sozlash"
-      - "Header'ni o'chirish HTTP standartini buzadi va taqiqlangan"
-      - "Buning hech qanday foydasi yo'q va uni qaytarish kerak"
+      - "Ha: header bo'lmasa, hujumchi texnologiyani endi aniqlay olmaydi"
+      - "Shovqin kamayadi, lekin boshqa izlar qoladi; asosiysi yangilash"
+      - "Yo'q: `Server` header'ini o'chirish HTTP standartida taqiqlangan"
+      - "Yo'q: buning mutlaqo foydasi yo'q, header'ni qaytarish kerak"
     answer: 1
     explain: "WSTG yashirishni tavsiya qilishi bilan birga, INFO-08 yashirishning o'zi faqat sodda hujumchini sekinlashtirishini aytadi. Server header'i majburiy emas; uni kamaytirish foydali, ammo patch o'rnini bosmaydi."
   - q: "`lab.osint.fingerprint` passivmi yoki aktivmi?"
     options:
-      - "Passiv, chunki faqat bitta GET yuboradi"
-      - "Passiv, chunki hech narsani o'zgartirmaydi"
-      - "Faqat 200 javobida aktiv"
-      - "Aktiv: so'rov nishon serveriga boradi va web log'da qoladi"
+      - "Passiv: u faqat bitta oddiy GET so'rovini yuboradi"
+      - "Passiv: serverda hech narsani o'zgartirmay, o'qiydi"
+      - "Server 200 qaytarsa aktiv, boshqa kodda esa passiv"
+      - "Aktiv: so'rov nishonga boradi va web log'da qoladi"
     answer: 3
     explain: "Tasnif yozadi-o'qiydi farqiga emas, paket nishonga borishiga qarab qilinadi (9-dars). Bitta oddiy so'rov ham aktiv va ruxsat doirasida bo'lishi kerak."
   - q: "Uchinchi tomon CNAME'ida turgan `status.avtopark.test` texnologiyasini aniqlash so'raldi. Nima qilasiz?"
     options:
-      - "Provayder ruxsatisiz so'rov yubormayman; inventarda uchinchi tomon xizmati deb qoldiraman"
-      - "Bitta GET zararsiz, yuboraman"
-      - "Boshqa IP'dan yuboraman"
-      - "Faqat HEAD so'rovi yuboraman, bu ruxsat talab qilmaydi"
+      - "Ruxsatsiz so'rov yubormayman va uni inventarda uchinchi tomon xizmati deb qoldiraman"
+      - "Bitta GET oddiy tashrif bilan bir xil va zararsiz, shuning uchun yuboraman"
+      - "Mijoz tizimiga bog'lanmaslik uchun so'rovni boshqa IP manzildan yuboraman"
+      - "Tanasiz HEAD so'rovi ruxsat talab qilmaydi, faqat header'larni olaman"
     answer: 0
     explain: "Server egasi provayder, mijoz uning nomidan ruxsat bera olmaydi. Manba IP yoki metodni o'zgartirish huquqiy holatni o'zgartirmaydi."
 task:

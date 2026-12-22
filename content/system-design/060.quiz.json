@@ -28,10 +28,10 @@
     {
       "q": "Rate limiter Redis'da GET, keyin tekshirish, keyin SET bilan yozilgan. Yuqori yuklamada limit ba'zan oshib ketadi. Sababi va yechimi?",
       "options": [
-        "Redis sekin; Redis'ni kattaroq serverga ko'chirish",
-        "Read-modify-write race: ikki instance bir xil qiymatni o'qiydi; yechim - Lua script bilan atomik o'qish-qaror-yozish",
-        "TTL juda qisqa; TTL'ni oshirish",
-        "Kalitlar soni ko'p; kalitlarni birlashtirish"
+        "Redis buyruqlari sekin bajariladi; Redis'ni kuchliroq serverga ko'chirish kerak",
+        "Read-modify-write race; Lua script bilan o'qish va yozishni atomik qilish",
+        "Kalit TTL'i juda qisqa bo'lib, hisoblagich erta o'chadi; TTL'ni oshirish kerak",
+        "Kalitlar soni juda ko'p; bir nechta klientni bitta umumiy kalitga birlashtirish kerak"
       ],
       "answer": 1,
       "why": "Alohida buyruqlar orasida boshqa instance qiymatni o'zgartiradi. Lua script Redis'da atomik bajariladi va bitta round trip oladi."
@@ -39,10 +39,10 @@
     {
       "q": "Token bucket Lua script'ida vaqt nega ilova serveridan emas, Redis TIME buyrug'idan olinadi?",
       "options": [
-        "Redis vaqti aniqroq formatda",
-        "Turli ilova serverlarining soatlari farq qilishi mumkin va bu refill hisobini buzadi; bitta manba izchillik beradi",
-        "Lua'da Date funksiyasi yo'q",
-        "Bu faqat uslub masalasi"
+        "Redis TIME vaqtni mikrosekund aniqligida beradi, ilova serveri soati esa buni qila olmaydi",
+        "Ilova serverlari soatlari farq qiladi va bu refill hisobini buzadi",
+        "Redis'dagi Lua script'ga tashqaridan vaqtni argument sifatida uzatib bo'lmaydi",
+        "Bu uslub masalasi: serverlar NTP ishlatgani uchun ularning soati aynan bir xil bo'ladi"
       ],
       "answer": 1,
       "why": "Soat farqi bilan bir server chelakni ortiqcha to'ldiradi, boshqasi kam. Barcha qarorlar bitta vaqt manbasiga tayanishi kerak."
@@ -50,27 +50,27 @@
     {
       "q": "Redis 2 daqiqa javob bermayapti. Login endpoint'i va umumiy GET /vehicles endpoint'i uchun eng asosli siyosat?",
       "options": [
-        "Ikkalasi ham fail-closed",
-        "Ikkalasi ham fail-open",
-        "Login fail-closed (bruteforce xavfi), GET /vehicles fail-open va lokal zaxira limit bilan",
-        "Login fail-open, GET /vehicles fail-closed"
+        "Ikkalasi ham fail-closed: limitsiz hech narsa o'tkazilmaydi",
+        "Ikkalasi ham fail-open: mavjudlik hamma narsadan muhim",
+        "Login fail-closed, GET /vehicles fail-open va lokal limit",
+        "Login fail-open, GET /vehicles fail-closed va 503 qaytaradi"
       ],
       "answer": 2,
       "why": "Xavfsizlik-kritik endpoint himoyasiz qolmasligi kerak, umumiy API esa rate limiter sababli butunlay o'chmasligi kerak."
     },
     {
       "q": "Sliding window log 1 million faol klient uchun, limit 1 000/daqiqa. MEMORY USAGE o'lchovi 1 000 elementli sorted set uchun 118 000 bayt ko'rsatdi (skiplist encoding). Eng yomon holatda xotira taxminan qancha?",
-      "options": ["118 MB", "1.2 GB", "Taxminan 118 GB", "1.2 TB"],
+      "options": ["Taxminan 118 MB RAM", "Taxminan 1.2 GB RAM", "Taxminan 118 GB", "Taxminan 1.2 TB RAM"],
       "answer": 2,
       "why": "1 000 000 x 118 000 B = 1.18 x 10^11 B ≈ 118 GB. Shuning uchun katta masshtabda sliding window counter yoki token bucket afzal."
     },
     {
       "q": "Korporativ mijozning 300 xodimi bitta ofisdan ishlaydi va tez-tez 429 oladi, garchi har biri kam so'rov yuborsa ham. Eng ehtimoliy sabab?",
       "options": [
-        "Token bucket noto'g'ri ishlaydi",
-        "Limit IP bo'yicha qo'yilgan va hamma NAT ortida bitta tashqi IP'dan chiqadi",
-        "Redis xotirasi to'lgan",
-        "Ularning brauzeri retry qilyapti"
+        "Token bucket refill'ni noto'g'ri hisoblab, tokenlarni qaytarmayapti",
+        "Limit IP bo'yicha qo'yilgan, hammasi NAT ortida bitta IP'dan chiqadi",
+        "Redis xotirasi to'lib, limiter shu ofisning barcha so'rovlarini rad etyapti",
+        "Brauzerlar har so'rovni avtomatik retry qilib, shaxsiy limitni tugatyapti"
       ],
       "answer": 1,
       "why": "NAT yoki CGNAT ortida ko'p foydalanuvchi bitta IP'ga tushadi. Autentifikatsiyadan keyin foydalanuvchi yoki tenant bo'yicha cheklash kerak."
@@ -78,10 +78,10 @@
     {
       "q": "429 va 503 javoblarining farqi qaysi?",
       "options": [
-        "Farqi yo'q, ikkalasi ham 'keyinroq urinib ko'ring'",
-        "429 - klient o'z limitidan oshgan; 503 - server hozir umuman xizmat ko'rsata olmaydi (masalan load shedding)",
-        "429 faqat GET uchun, 503 POST uchun",
-        "503 klient xatosi, 429 server xatosi"
+        "Farqi yo'q: ikkalasi ham klientga keyinroq qayta urinishni aytadi",
+        "429: klient limitdan oshgan; 503: server hozir ishlay olmaydi",
+        "429 o'qish so'rovlari (GET), 503 esa yozish so'rovlari (POST) uchun",
+        "503: klient o'z limitidan oshgan; 429: server haddan tashqari band"
       ],
       "answer": 1,
       "why": "RFC 6585 bo'yicha 429 foydalanuvchi ko'p so'rov yuborganini bildiradi. Ularni aralashtirish klientlarning retry xatti-harakatini noto'g'ri qiladi."

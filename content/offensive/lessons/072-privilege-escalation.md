@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Pentest'da `s.tursunov` akkaunti bilan boshqa oddiy xodim `deploy` akkauntining uy katalogidagi faylni o'qish mumkinligi aniqlandi. Bu qaysi turga kiradi?"
     options:
-      - "Vertikal: har qanday ruxsat xatosi vertikal hisoblanadi"
+      - "Vertikal: ruxsat xatosi tufayli olingan har qanday kirish huquq oshirish hisoblanadi"
       - "Gorizontal: huquq darajasi oshmadi, lekin boshqa akkauntning resursiga kirildi"
-      - "Domen darajasi: ikki akkaunt ham xodimniki"
-      - "Privilege escalation emas, chunki root olinmadi"
+      - "Domen darajasi: ikkala akkaunt ham xodimlarniki va bitta tashkilotga tegishli"
+      - "Privilege escalation emas: root yoki administrator huquqi olinmagani uchun"
     answer: 1
     explain: "Vertikal oshirishda daraja ko'tariladi (oddiy foydalanuvchidan root yoki administratorga). Gorizontalda daraja o'sha, lekin boshqa subyektning ma'lumoti yoki huquqi qo'lga o'tadi. Root olinmagani uni ahamiyatsiz qilmaydi: o'sha faylda boshqa tizim paroli bo'lishi mumkin."
   - q: "app01 auditida ikki narsa topildi: eskirgan `sudo` paketi va `root` cron chaqiradigan, `developers` guruhi yozadigan skript. Ular orasidagi asosiy farq nima?"
     options:
-      - "Birinchisi dasturdagi zaiflik (patch bilan yopiladi), ikkinchisi noto'g'ri konfiguratsiya (patch uni tuzatmaydi)"
-      - "Birinchisi xavfli, ikkinchisi faqat tavsiya"
-      - "Ikkalasi ham paketni yangilash bilan yopiladi"
-      - "Ikkinchisi faqat ekspluatatsiya qilinganidan keyin topilma bo'ladi"
+      - "Birinchisi dasturdagi zaiflik (patch yopadi), ikkinchisi konfiguratsiya xatosi"
+      - "Birinchisi haqiqiy topilma, ikkinchisi esa hisobotga kirmaydigan yaxshilash tavsiyasi"
+      - "Ikkalasi ham dastur zaifligi: paketlarni to'liq yangilash ikkalasini ham yopib beradi"
+      - "Birinchisi darhol topilma, ikkinchisi ekspluatatsiya qilingandan keyin topilma bo'ladi"
     answer: 0
     explain: "Zaiflikda kod noto'g'ri ishlaydi va tuzatish vendor patch'i. Konfiguratsiya xatosida hamma dastur hujjatdagidek ishlaydi, lekin ruxsatlar noto'g'ri berilgan; to'liq yangilangan serverda ham qoladi. Konfiguratsiya topilmasi dalil bilan o'zi topilma, ekspluatatsiya talab qilmaydi."
   - q: "Auditda root huquqidagi servis `ingest` akkaunti egasi bo'lgan skriptni ishga tushirishi ko'rindi. Hisobotda eng to'g'ri dalil qaysi?"
     options:
-      - "Skriptni o'zgartirib, root nomidan buyruq ishga tushirilgani skrinshoti"
-      - "\"Serverda ruxsatlar yomon\" degan umumiy xulosa"
-      - "Unit faylidagi `ExecStart` qatori, `User=` yo'qligi, skript egasi va mode'i, unga kim yoza olishi"
-      - "Faqat audit vositasining jiddiylik bahosi"
+      - "Skriptni o'zgartirib, root nomidan buyruq ishga tushirilgani tasvirlangan skrinshot"
+      - "Serverda fayl ruxsatlari noto'g'ri berilgani va ularni ko'rib chiqish kerakligi haqida xulosa"
+      - "`ExecStart`, `User=` yo'qligi, skript egasi, mode'i va kim yoza olishi"
+      - "Audit vositasi chiqargan jiddiylik bahosi va u taklif qilgan tuzatish matni"
     answer: 2
     explain: "Ishonch zanjirining har bo'g'ini hujjatlanadi: kim yuqori huquqda ishlaydi, nimani bajaradi, uni kim o'zgartira oladi. Skriptni o'zgartirish production'da holatni buzadi va odatda RoE tashqarisida. Vosita bahosi dalil emas."
   - q: "Kompaniyada lokal audit toza, lekin Domain Admin akkaunti oddiy ofis kompyuteriga kirib ishlaydi. Bu nega privilege escalation riski?"
     options:
-      - "Risk emas, chunki lokal audit toza"
-      - "Chunki Windows bunday kirishni taqiqlaydi va bu xato logda ko'rinadi"
-      - "Faqat kompyuter eskirgan bo'lsa risk"
-      - "Past darajali hostda yuqori darajali kirish ma'lumoti paydo bo'ladi: hostni nazorat qilgan subyekt domen darajasiga ko'tarilishi mumkin"
+      - "Risk emas: ofis kompyuteridagi lokal audit toza bo'lsa, unga kirgan akkaunt ham xavfsiz"
+      - "Windows domen administratorining ish stansiyasiga kirishini taqiqlaydi, buzilsa xato chiqadi"
+      - "Kompyuter eskirgan bo'lsagina risk: yangilangan hostda kirish ma'lumotini olib bo'lmaydi"
+      - "Hostni nazorat qilgan subyekt yuqori kirish ma'lumotini olib, domen darajasiga ko'tarilishi mumkin"
     answer: 3
     explain: "Domen darajasidagi oshirish ko'pincha bitta hostdagi zaiflikdan emas, huquqlar va kirishlar munosabatidan chiqadi. Shu sababli tiering (62-dars) yuqori darajali akkauntlarni past darajali hostlardan ajratadi."
   - q: "Konfiguratsiya auditi uchun mijozdan autentifikatsiyali o'qish kirishini so'rash nimani beradi?"
     options:
-      - "Ruxsatsiz ishlashni qonuniylashtiradi"
-      - "sudoers, unit va ACL kabi ichki sozlamalarni to'liq ko'rishni, ya'ni taxmin o'rniga dalilni"
-      - "Ekspluatatsiyani majburiy qiladi"
-      - "Loglarni o'chirib qo'yishni"
+      - "Yozma ruxsatsiz ham auditni davom ettirishni qonuniy qiladigan asosni beradi"
+      - "sudoers, unit va ACL'larni to'liq ko'rishni, ya'ni taxmin o'rniga aniq dalilni"
+      - "Topilgan har bir xatoni ekspluatatsiya qilib isbotlash majburiyatini beradi"
+      - "Audit harakatlarini logga tushirmasdan, yashirin bajarish imkoniyatini beradi"
     answer: 1
     explain: "Tashqaridan sozlamalar ko'rinmaydi. O'qish huquqi bilan audit tezroq, xavfsizroq va to'liqroq. Ruxsat baribir yozma bo'lishi kerak, audit harakatlari ham logda qoladi."
   - q: "Audit harakatlari himoyachi tomonida qanday ko'rinishi kerak?"
     options:
-      - "Ko'rinmasligi kerak, aks holda audit sifatsiz"
-      - "Faqat topilma tasdiqlansa log yoziladi"
-      - "Kelishilgan akkaunt va vaqt oynasi bilan loglarda ko'rinadi, SOC buni oldindan biladi"
-      - "Faqat firewall logida"
+      - "Loglarda umuman ko'rinmasligi kerak, aks holda audit sifatsiz o'tgan hisoblanadi"
+      - "Topilma tasdiqlangandagina logga tushishi, boshqa harakatlar yozilmasligi kerak"
+      - "Kelishilgan akkaunt va vaqtda loglarda ko'rinishi, SOC buni oldindan bilishi kerak"
+      - "Firewall logida ko'rinishi yetarli, host loglari audit vaqtida o'chirib qo'yiladi"
     answer: 2
     explain: "Audit yashirin ish emas. Alohida akkaunt, oyna va logbook hodisalarni deconfliction qilishga (3-dars) va haqiqiy hujumni ajratishga imkon beradi."
 task:

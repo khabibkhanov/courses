@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Kod `await pool.query('BEGIN')`, so'ng `await pool.query('INSERT ...')`, so'ng `await pool.query('COMMIT')` ni ketma-ket bajaradi. Nima bo'ladi?"
     options:
-      - "Hammasi bitta tranzaksiyada: pool buyruqlar ketma-ketligini ushlab turadi"
-      - "pool.query har chaqiriqda boshqa client'ni tanlashi mumkin: BEGIN bir ulanishni tranzaksiyada qoldiradi, INSERT esa boshqasida autocommit bo'ladi, COMMIT yana boshqasida o'tadi; atomiklik yo'q, BEGIN qilingan ulanish esa idle in transaction bo'lib osilib qoladi"
-      - "PostgreSQL xato qaytaradi, chunki BEGIN pool orqali yuborilmaydi"
-      - "Tranzaksiya faqat COMMIT da boshlanadi"
+      - "Hammasi bitta tranzaksiyada: pool ketma-ket chaqiriqlarni bitta client'da ushlab turadi"
+      - "Buyruqlar turli client'larga tushishi mumkin, shuning uchun atomiklik yo'q"
+      - "PostgreSQL xato qaytaradi, chunki BEGIN'ni pool orqali yuborish taqiqlangan"
+      - "Tranzaksiya COMMIT kelganda boshlanadi, INSERT unga qadar buffer'da turadi"
     answer: 1
-    explain: "Tranzaksiya bitta server ulanishiga tegishli. node-pg hujjati aytadi: tranzaksiya uchun pool.query ishlatmang, pool.connect() bilan client oling va barcha buyruqlarni shu client'da bajaring. Xatoning ko'rinishi - ba'zan ishlaydi, ba'zan yo'q, shuning uchun sinovda topish qiyin."
+    explain: "Tranzaksiya bitta server ulanishiga tegishli. node-pg hujjati aytadi: tranzaksiya uchun pool.query ishlatmang, pool.connect() bilan client oling va barcha buyruqlarni shu client'da bajaring. Xatoning ko'rinishi - ba'zan ishlaydi, ba'zan yo'q, shuning uchun sinovda topish qiyin. BEGIN bajarilgan ulanish esa idle in transaction holatida qolib ketadi."
   - q: "API'da xato yo'lida client.release() chaqirilmaydigan handler bor. Bir necha xatodan keyin barcha so'rovlar osilib qoladi, log'da xato yo'q. Eng ehtimolli sabab va tuzatish?"
     options:
-      - "PostgreSQL max_connections ni oshirish kerak"
-      - "Garbage collector client'larni yig'adi, shuning uchun muammo vaqtinchalik"
-      - "Node.js event loop to'ldi, thread soni oshirilishi kerak"
-      - "Chiqarilmagan client'lar pool'da band qoladi (max default 10); connectionTimeoutMillis default 0, ya'ni cheksiz kutish, shuning uchun yangi so'rovlar xatosiz kutadi. try/finally ichida release va connectionTimeoutMillis qo'yish kerak"
+      - "PostgreSQL `max_connections` to'lgan: uni oshirib, serverni qayta ishga tushirish"
+      - "Garbage collector client'larni yig'adi: muammo o'zi o'tib ketadi"
+      - "Event loop bloklangan: `UV_THREADPOOL_SIZE` qiymatini ancha oshirish kerak"
+      - "Client'lar pool'da band qolgan: try/finally'da `release` va timeout qo'yish"
     answer: 3
     explain: "Pool'dan olingan client release qilinmasa, pool ichida band hisoblanadi. max ga yetgach so'rovlar navbatga tushadi va timeout bo'lmasa abadiy kutadi. Shu sababli har pool.connect() uchun finally ichida release, pool'da esa connectionTimeoutMillis kerak. Server tomonida bu ulanishlar idle yoki idle in transaction holatida ko'rinadi."
   - q: "Sahifa 100 ta buyurtmani chiqaradi: avval buyurtmalar ro'yxati (1 so'rov), keyin har buyurtma uchun mijoz nomi (100 so'rov). pg_stat_statements da nimani ko'rasiz va nima qilish kerak?"
     options:
-      - "Bir xil mijoz so'rovi (parametrlashtirilgan) calls ≈ 100 marta har sahifada; so'rovlar sonini bittaga tushirish kerak: JOIN yoki id = ANY($1) yoki ORM'ning include / jsonArrayFrom"
-      - "Bitta sekin so'rov: indeks qo'shish kerak"
-      - "Hech narsa: har so'rov 1 ms bo'lsa N+1 muammo emas"
-      - "Server xotirasi yetishmaydi: work_mem ni oshirish kerak"
+      - "Mijoz so'rovining calls soni katta: JOIN yoki `ANY($1)` bilan birlashtirish"
+      - "Bitta sekin so'rov ko'rinadi: mijozlar jadvaliga yangi indeks qo'shish kifoya"
+      - "Muammo ko'rinmaydi: har so'rov 1 ms bo'lsa, ularning soni ahamiyatsiz bo'ladi"
+      - "Katta temp yozuvlar ko'rinadi: xotira yetmaydi, `work_mem`ni oshirish kerak"
     answer: 0
     explain: "N+1 - bitta ro'yxat so'rovi va har element uchun qo'shimcha so'rov. Har biri tez bo'lishi mumkin, lekin tarmoq qaytishi, parse/plan va pool'dagi band ulanish N marta ko'payadi. pg_stat_statements da bir xil statement'ning calls soni anomal katta bo'ladi (64-dars). Yechim: ma'lumotni bitta yoki ikki so'rovda olish."
   - q: "`client.query('select * from users where id = $1', [id])` nega SQL injection'dan himoya qiladi?"
     options:
-      - "node-pg qiymatdagi apostroflarni qo'lda ekranlaydi (escape), keyin matnga yopishtiradi"
-      - "PostgreSQL har qiymatni faqat butun son deb qabul qiladi"
-      - "SQL matni va qiymatlar serverga alohida yuboriladi (extended protocol'da Parse va Bind): qiymat hech qachon SQL sifatida tahlil qilinmaydi"
-      - "Pool qiymatlarni ro'yxat bilan solishtiradi"
+      - "node-pg qiymatdagi apostroflarni escape qiladi va keyin uni SQL matniga yopishtiradi"
+      - "PostgreSQL parametr qiymatini raqam deb qabul qiladi, boshqa turlarni rad etadi"
+      - "SQL matni va qiymatlar alohida yuboriladi: qiymat SQL sifatida tahlil qilinmaydi"
+      - "Pool har qiymatni xavfli kalit so'zlar ro'yxati bilan solishtirib, filtrlaydi"
     answer: 2
     explain: "Parametrli so'rov extended protocol xabarlari bilan yuboriladi: Parse SQL matnini, Bind esa qiymatlarni beradi, shuning uchun qiymat matn tarkibiga aralashmaydi (6-dars). Satrlarni qo'lda birlashtirish (`'... ' + id`) esa bu himoyani yo'qotadi. $1 faqat qiymat o'rniga ishlaydi: jadval yoki ustun nomini parametr qilib bo'lmaydi."
   - q: "30 ta Node.js instansi, har birida pool max = 10. PostgreSQL'da max_connections = 100. Deploy paytida xato: sorry, too many clients already. Eng to'g'ri chora?"
     options:
-      - "max_connections ni 1000 ga ko'tarish"
-      - "Pool'larni max = 100 ga ko'tarish: ulanishlar yetishmaydi, shuning uchun ko'proq kerak"
-      - "idleTimeoutMillis ni 0 ga qo'yish"
-      - "Ulanish byudjetini hisoblash: instansi soni * max (deploy paytida eski va yangi nusxalar birga) server limitidan kichik bo'lishi kerak; pool max'ni kamaytirish yoki PgBouncer qo'yish (93-dars)"
+      - "`max_connections`ni 1000 ga ko'tarish: server ulanishlari deyarli tekin turadi"
+      - "Har pool'da max = 100 qo'yish: ulanish yetishmasa, ko'proq ulanish kerak"
+      - "`idleTimeoutMillis`ni 0 qilish: bo'sh ulanishlar darhol yopiladi"
+      - "Ulanish byudjetini hisoblash: pool'larni kichraytirish yoki PgBouncer qo'yish"
     answer: 3
-    explain: "30 * 10 = 300 server ulanishi mumkin, limit esa 100. Limitni ko'tarish xotira va kontekst almashinuvi narxini oshiradi (1-dars). Pool'ni kattalashtirish muammoni yomonlashtiradi. To'g'ri yo'l: byudjet hisobi, kichik pool va kerak bo'lsa tashqi pooler."
+    explain: "30 * 10 = 300 server ulanishi mumkin, limit esa 100. Limitni ko'tarish xotira va kontekst almashinuvi narxini oshiradi (1-dars). Pool'ni kattalashtirish muammoni yomonlashtiradi. To'g'ri yo'l: byudjet hisobi, kichik pool va kerak bo'lsa tashqi pooler. Byudjetda deploy paytida eski va yangi nusxalar birga ishlashi ham hisobga olinadi."
   - q: "Interaktiv tranzaksiya ichida kod to'lov provayderiga HTTP so'rov yuboradi va javobni kutadi (2-3 sekund). pg_stat_activity da shu ulanish idle in transaction. Nima uchun xavfli va qanday tuzatiladi?"
     options:
-      - "Tranzaksiya ochiq qolgan vaqt davomida qatorlar qulflangan va snapshot ushlab turilgan (vacuum dead tuple'ni olib tashlay olmaydi); tashqi chaqiriqni tranzaksiyadan tashqariga chiqarish va idle_in_transaction_session_timeout qo'yish kerak"
-      - "Xavfsiz: PostgreSQL idle tranzaksiyaga resurs sarflamaydi"
-      - "Faqat Prisma'da muammo, node-pg'da yo'q"
-      - "Faqat READ COMMITTED da muammo bo'ladi"
+      - "Qulf va snapshot ushlanadi: HTTP chaqiriqni tranzaksiyadan chiqarish"
+      - "Xavfsiz: idle tranzaksiya qulf ham, snapshot ham ushlamaydi va bemalol kutishi mumkin"
+      - "Bu Prisma'ga xos muammo: interaktiv tranzaksiyani node-pg'ga ko'chirish kifoya"
+      - "Faqat READ COMMITTED'da xavfli: izolyatsiyani SERIALIZABLE'ga ko'tarish kerak"
     answer: 0
     explain: "Ochiq tranzaksiya qator qulflari va snapshot'ni ushlab turadi: boshqa yozuvchilarni kutdiradi va vacuum'ni to'sadi (28-dars). Tashqi chaqiriqni tranzaksiyadan oldin yoki keyin bajarib, tranzaksiyani qisqa tuting; himoya sifatida idle_in_transaction_session_timeout. Muammo kutubxonaga bog'liq emas."
 task:

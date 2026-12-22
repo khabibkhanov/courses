@@ -21,50 +21,50 @@ quiz:
       println!("{km} {b}");
       ```
     options:
-      - "Yo'q: `km` ko'chirildi (E0382)"
-      - "Yo'q: `u32` ni ikki marta ishlatib bo'lmaydi"
-      - "Faqat `let b = km.clone();` bilan"
-      - "Ha: u32 Copy, assignment bitwise nusxa oladi va `km` yaroqli qoladi"
+      - "Yo'q: `let b = km;` qiymatni `b`ga ko'chiradi (E0382)"
+      - "Yo'q: `km`ni println!'da `b` bilan birga o'qib bo'lmaydi"
+      - "Faqat `let b = km.clone();` yozilsa kompilyatsiya bo'ladi"
+      - "Ha: u32 Copy tip, assignment undan bitwise nusxa oladi"
     answer: 3
     explain: "Butun sonlar stack'da turadigan oddiy qiymatlar va Copy trait'ini implement qiladi. Assignment ularni bitwise nusxalaydi, shuning uchun ikkala o'zgaruvchi mustaqil yashaydi. String uchun esa nusxa implicit bo'lmaydi: bufer heap'da va ikki egali bo'lib qolardi."
   - q: "Nega `#[derive(Clone, Copy)]` quyidagi struct'da xato beradi?\n\n```rust\nstruct Qurilma { id: u32, nom: String }\n```"
     options:
-      - "`derive` faqat enum uchun ishlaydi"
-      - "E0204: Copy faqat barcha maydonlari Copy bo'lgan tipda mumkin, `String` Copy emas"
-      - "Clone va Copy'ni birga derive qilib bo'lmaydi"
-      - "`u32` maydoni Copy bo'la olmaydi"
+      - "`derive(Copy)` faqat enum'larda ishlaydi, struct uchun qo'lda impl yoziladi"
+      - "E0204: `String` Copy emas, `Copy` esa barcha maydonlarning Copy bo'lishini talab qiladi"
+      - "Clone va Copy'ni bitta `derive` ro'yxatida birga yozishga ruxsat berilmaydi"
+      - "`u32` maydoni Copy emas, shu sabab butun struct ham Copy bo'la olmaydi"
     answer: 1
     explain: "Copy bitwise nusxa degani. String maydoni heap'ga pointer saqlaydi, bitwise nusxa ikkinchi egani yaratib double free'ga olib kelardi, shuning uchun compiler E0204 beradi va String maydonini ko'rsatadi. Clone va Copy birga derive qilinadi (Copy uchun Clone supertrait shart)."
   - q: "`#[derive(Clone)] struct Yozuv { id: u32 }` (Copy yo'q). `fn nusxa(y: &Yozuv) -> Yozuv { y.clone() }` ni yozsak nima bo'ladi?"
     options:
-      - "Kompilyatsiya bo'ladi: Clone derive qilingan, `y.clone()` Yozuv qaytaradi"
-      - "E0382"
-      - "Run-time panic"
-      - "E0308: `Yozuv` Clone emas bo'lsa `&Yozuv` ni nusxalardi"
+      - "Kompilyatsiya bo'ladi: derive qilingan `clone` metodi yangi Yozuv qaytaradi"
+      - "E0382: `y.clone()` reference ortidagi Yozuv qiymatini ko'chirib oladi"
+      - "Run-time panic: Copy bo'lmagan tipni reference orqali nusxalab bo'lmaydi"
+      - "E0308: Copy bo'lmagani uchun `y.clone()` yana `&Yozuv` qaytarib beradi"
     answer: 0
     explain: "Yozuv Clone implement qilgani uchun `y.clone()` method resolution'da Yozuv::clone ni topadi va Yozuv qaytaradi. E0308 faqat Clone yo'q bo'lganda chiqadi: unda `&Yozuv` (Copy) nusxalanadi va tip mos kelmaydi. Shuning uchun derive'ni unutmaslik muhim."
   - q: "`let a = vec![String::from(\"x\"), String::from(\"y\")]; let b = a.clone();` da nechta heap ajratmasi (allocation) bo'ladi?"
     options:
-      - "0: clone faqat sarlavhani nusxalaydi"
-      - "1: faqat Vec buferi yangi ajratiladi"
-      - "3: Vec uchun yangi bufer va har bir String uchun yangi bufer"
-      - "2: faqat ikkala String uchun"
+      - "0: faqat Vec sarlavhasi nusxalanadi, buferlar esa umumiy bo'ladi"
+      - "1: faqat Vec buferi yangi, String buferlari umumiy qoladi"
+      - "3: bitta yangi Vec buferi, yana har bir String uchun bittadan"
+      - "2: String'lar uchun ikkita, Vec buferi esa qayta ishlatiladi"
     answer: 2
     explain: "Vec::clone elementlarni bitta-bitta clone qiladi: yangi Vec buferi (1) va har bir String::clone uchun o'z buferi (2). Jami 3 ta. Clone chuqur nusxa va uning narxi ma'lumot hajmiga bog'liq. Shuning uchun u explicit: `.clone()` chaqiruvi kodda ko'rinib turadi."
   - q: "Quyidagilardan qaysi biri Copy bo'la OLMAYDI?"
     options:
-      - "`(u32, f64, bool)` tuple"
-      - "`&Reading` (shared reference)"
-      - "`[u8; 16]` massiv"
-      - "Drop implement qilgan struct, masalan `Soket`"
+      - "`(u32, f64, bool)` ko'rinishidagi tuple"
+      - "`&Reading` ko'rinishidagi shared reference"
+      - "`[u8; 16]` ko'rinishidagi baytlar massivi"
+      - "`Drop` implement qilingan struct (`Soket`)"
     answer: 3
     explain: "Drop implement qilgan tip Copy bo'la olmaydi (E0184): nusxa har safar alohida drop chaqirishni talab qilardi, Copy esa tushunarsiz bitwise nusxa. Shared reference (`&T`), Copy tiplardan iborat tuple va massiv Copy."
   - q: "Servisda `sensor_nomi.clone()` ni faqat E0382 xatosini yo'qotish uchun qo'ydingiz. Bu qaror haqida qaysi gap to'g'ri?"
     options:
-      - "Har doim to'g'ri: clone arzon"
-      - "Nusxa har safar heap ajratadi: avval qiymatni reference bilan uzatish yoki egalikni o'zgartirish mumkinmi, tekshiring; clone faqat haqiqiy mustaqil nusxa kerak bo'lganda"
-      - "Clone xatoni yashiradi va dastur noto'g'ri ishlaydi"
-      - "Faqat release'da ruxsat etiladi"
+      - "To'g'ri: matnni clone qilish deyarli bepul, E0382 uchun bu standart yechim"
+      - "Avval reference bilan uzatish imkonini ko'ring: clone har safar heap'dan joy ajratadi"
+      - "Noto'g'ri: clone asl matnga bog'liq qoladi va uni keyin buzishi mumkin"
+      - "Faqat release profilida maqbul, chunki u yerda ajratma optimallashib ketadi"
     answer: 1
     explain: "Clone ishlaydi va xavfsiz, lekin xarajati bor (ajratish va nusxalash), va ko'pincha dizayn signalini yashiradi: funksiya egalik olishi shart emasdir. Rust'da clone yomon emas, lekin 'compiler jim bo'lsin' uchun qo'yilgan clone yomon. Ongli qaror: nusxa kerakmi yoki qarz yetarlimi?"
 task:

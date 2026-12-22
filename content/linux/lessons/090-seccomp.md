@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Oddiy (non-root) jarayon `prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, ...)` chaqirdi va `EACCES` oldi. Filtr dasturi to'g'ri. Nima yetishmayapti?"
     options:
-      - "Filtr 4096 ko'rsatmadan uzun"
-      - "`no_new_privs` biti o'rnatilmagan (va jarayonda `CAP_SYS_ADMIN` yo'q): avval `prctl(PR_SET_NO_NEW_PRIVS, 1)` kerak"
-      - "Kernelda SELinux yoqilgan bo'lishi kerak"
-      - "Filtr faqat `fork()` dan oldin o'rnatiladi"
+      - "Filtr juda uzun: 4096 ko'rsatmadan oshsa, kernel uni `EACCES` bilan rad etadi"
+      - "`no_new_privs` yo'q (va `CAP_SYS_ADMIN` ham yo'q): avval uni o'rnatish kerak"
+      - "Kernelda SELinux yoqilmagan: seccomp filtri uning ruxsati orqali o'rnatiladi"
+      - "Filtr `fork()` dan keyin qo'yilgan: uni faqat ota jarayonda o'rnatish mumkin"
     answer: 1
     explain: "seccomp(2) bo'yicha filtr o'rnatish uchun jarayonda `CAP_SYS_ADMIN` bo'lishi yoki `no_new_privs` o'rnatilgan bo'lishi kerak, aks holda `EACCES`. Sabab: zararli filtr setuid dasturga `setuid()` muvaffaqiyatli bo'lgandek ko'rsatib, uni aldashi mumkin edi. Real tekshiruvda non-root jarayon `no_new_privs` siz `PermissionError: [Errno 13]` oldi, root esa o'sha chaqiruvni `no_new_privs` siz ham bajardi."
   - q: "Jarayonda ikki filtr bor: eski filtr `uname` uchun `ERRNO(EPERM)` qaytaradi, yangi filtr hamma narsaga `ALLOW` qaytaradi. `uname` natijasi?"
     options:
-      - "ALLOW: eng yangi filtr oxirgi so'zni aytadi"
-      - "ALLOW: ikkita filtr bir-birini bekor qiladi"
-      - "ERRNO(EPERM): hamma filtr bajariladi va eng yuqori ustuvorlikdagi harakat (ERRNO ALLOW'dan ustun) tanlanadi"
-      - "Xato: ikkinchi filtrni o'rnatib bo'lmaydi"
+      - "ALLOW: oxirgi o'rnatilgan filtr avvalgilarining qarorini bekor qiladi"
+      - "ALLOW: filtrlardan bittasi ruxsat bersa, chaqiruv bajarib yuboriladi"
+      - "`EPERM`: hamma filtr bajariladi, `ERRNO` esa `ALLOW` dan ustun turadi"
+      - "O'rnatish xatosi: ziddiyatli ikkinchi filtrni kernel qabul qilmaydi"
     answer: 2
     explain: "seccomp(2): barcha filtrlar eng yangisidan boshlab bajariladi, natija esa ustuvorligi eng yuqori harakat (KILL_PROCESS > KILL_THREAD > TRAP > ERRNO > USER_NOTIF > TRACE > LOG > ALLOW). Shuning uchun filtr qo'shish ruxsatni kengaytira olmaydi, faqat toraytiradi. Real mashinada bu holatda `os.uname()` `Operation not permitted` berdi, `/proc/self/status` da esa `Seccomp_filters: 2`."
   - q: "Nega seccomp filtri dastlab `seccomp_data.arch` maydonini tekshirishi kerak?"
     options:
-      - "Chunki tizim chaqiruv raqamlari arxitekturaga bog'liq va x86-64 yadrosida 32-bitli (i386) chaqiruv konvensiyasi ham ishlashi mumkin: boshqa arch'dagi `nr` boshqa chaqiruvni bildiradi"
-      - "Arch maydoni faqat log uchun"
-      - "Chunki filtr faqat ARM da ishlaydi"
-      - "Chunki `arch` maydoni `args` ni shifrlaydi"
+      - "Syscall raqami arxitekturaga bog'liq: i386 chaqiruvida `nr` boshqa ma'noda"
+      - "Arch maydoni audit log'ga yozilishi uchun o'qilmasa, kernel filtrni rad etadi"
+      - "ARM'da `nr` maydoni bo'sh keladi va raqamni `arch` ichidan olish kerak bo'ladi"
+      - "Arch bo'yicha `args` pointer'lari 32 yoki 64 bitli ekani aniqlanmasa o'qilmaydi"
     answer: 0
     explain: "Raqam `uname`=63 faqat x86-64 da; i386 da 63 boshqa chaqiruv. Arch tekshirilmasa, deny-list aylanib o'tiladi. Shuningdek x32 ABI ham `AUDIT_ARCH_X86_64` qaytaradi va `__X32_SYSCALL_BIT` bilan ajratiladi. Laboratoriyadagi filtr i386 chaqiruvni `KILL_PROCESS` ga yo'naltirdi (3 qadamda)."
   - q: "Nega seccomp'da odatda allow-list (ruxsat etilganlar ro'yxati) deny-list'dan ishonchli deb hisoblanadi?"
     options:
-      - "Allow-list filtrni tezroq bajaradi, shuning uchun xavfsizroq"
-      - "Deny-list faqat root uchun ishlaydi"
-      - "Deny-list'da hamma chaqiruvni sanab bo'lmaydi va qiymatni boshqacha ifodalash orqali aylanib o'tish mumkin; yangi chaqiruv qo'shilsa deny-list yangilanishi kerak"
-      - "Allow-list `no_new_privs` ni talab qilmaydi"
+      - "Allow-list filtr kamroq ko'rsatma bilan tez ishlaydi va shu sababli xavfsizroq"
+      - "Deny-list `CAP_SYS_ADMIN` siz o'rnatilmaydi, allow-list esa hammaga ochiq"
+      - "Deny-list'da hamma xavfli chaqiruvni sanab bo'lmaydi, aylanib o'tsa bo'ladi"
+      - "Allow-list `no_new_privs` talab qilmaydi, deny-list esa uni majburiy qiladi"
     answer: 2
     explain: "seccomp(2) allow-list'ni kuchli tavsiya qiladi: deny-list yangi xavfli chaqiruv paydo bo'lganda yangilanishi kerak, va qiymatning boshqa ko'rinishi orqali aylanib o'tilishi mumkin. Allow-list'da noma'lum narsa o'z-o'zidan rad etiladi. Laboratoriyada `allowList(['read','write','exit'])` `openat` ni `ERRNO(EPERM)` ga yo'naltirdi."
   - q: "`python3 sc.py kill; echo $?` `159` chiqardi va shell `Bad system call` yozdi. Bu nimani bildiradi?"
     options:
-      - "Dastur 159 qiymat bilan muvaffaqiyatli tugadi"
-      - "Python o'zi `exit(159)` chaqirdi"
-      - "Disk to'lib qolgan"
-      - "Filtr `SECCOMP_RET_KILL_PROCESS` qaytardi: jarayon SIGSYS (31) bilan o'ldirildi, shell esa 128 + 31 = 159 ni ko'rsatdi"
+      - "Dastur ishini tugatib, 159 chiqish kodini muvaffaqiyat sifatida qaytardi"
+      - "Python xatoni ushlab, o'zi `exit(159)` chaqirdi va xabarni ham o'zi chiqardi"
+      - "Filtr `ERRNO(159)` qaytardi va Python shu errno bilan odatdagidek tugadi"
+      - "Filtr `KILL_PROCESS` qildi: SIGSYS (31), shell 128 + 31 ni ko'rsatdi"
     answer: 3
     explain: "KILL_PROCESS jarayonni 'go'yo SIGSYS signali bilan o'ldirilgandek' tugatadi, signal handler bo'lsa ham e'tiborsiz. Shell signal bilan o'lgan bola uchun 128 + signal raqamini beradi: 128 + 31 = 159, va xabar `Bad system call` (SIGSYS nomi). Sabab: filtr `getppid` uchun KILL_PROCESS qaytardi, chaqiruv bajarilmadi."
   - q: "seccomp filtri `open()` ga berilgan fayl nomini (`/etc/shadow`) tekshirib, uni rad eta oladimi?"
     options:
-      - "Yo'q: BPF pointer'larni o'qiy olmaydi, faqat chaqiruv raqami va argument qiymatlarining o'zini ko'radi; yo'l bo'yicha cheklash uchun Landlock yoki MAC kerak"
-      - "Ha, filtr `args[0]` ko'rsatgan satrni o'qiydi"
-      - "Ha, lekin faqat root uchun"
-      - "Yo'q: seccomp argumentlarni umuman ko'rmaydi"
+      - "Yo'q: BPF pointer'ni o'qiy olmaydi, yo'l uchun Landlock yoki MAC kerak"
+      - "Ha: filtr `args[0]` ko'rsatgan satrni baytma-bayt o'qib, solishtira oladi"
+      - "Ha: `CAP_SYS_ADMIN` bilan o'rnatilgan filtr user xotirasidan satrni o'qiydi"
+      - "Yo'q: seccomp argument qiymatlarini ham ko'rmaydi, faqat syscall raqamini"
     answer: 0
     explain: "Kernel hujjatiga ko'ra BPF dasturlari pointer'larni dereference qila olmaydi, shu sabab TOCTOU hujumlari yo'q, lekin filtr satrlarni (yo'llarni) ko'ra olmaydi. Argument qiymatlari (masalan `socket` domeni) esa tekshirilishi mumkin: real filtr `socket(AF_INET)` ni rad etib, `AF_UNIX` ni o'tkazdi. Yo'l bo'yicha cheklash uchun 89-darsdagi Landlock/AppArmor/SELinux."
   - q: "`/proc/<pid>/status` da `Seccomp: 2` va `Seccomp_filters: 1` ko'rinadi. Bu nimani bildiradi?"
     options:
-      - "Jarayon strict rejimda, filtr yo'q"
-      - "Jarayon ikki marta o'ldirilgan"
-      - "Jarayonda 2 ta ochiq fayl bor"
-      - "Jarayon filter rejimida (mode 2) va unga bitta filtr biriktirilgan"
+      - "Jarayon strict rejimda (2) va unda bitta ichki filtr ishlayapti"
+      - "Jarayon filtrni ikki marta buzgan va bir marta to'silgan"
+      - "Jarayonga ikkita filtr qo'yilgan va ulardan bittasi hozir faol"
+      - "Jarayon filter rejimida (mode 2), bitta filtr biriktirilgan"
     answer: 3
     explain: "`Seccomp` maydoni rejimni ko'rsatadi: 0 - o'chiq, 1 - strict, 2 - filter. `Seccomp_filters` biriktirilgan filtrlar soni. Real tekshiruvda filtr o'rnatishdan oldin `0 0`, keyin `2 1`, ikkinchi filtrdan keyin `2 2` bo'ldi. Filtr fork va exec orqali meros bo'lgani uchun bola jarayonlarda ham ko'rinadi."
 task:

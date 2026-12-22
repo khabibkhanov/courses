@@ -22,18 +22,18 @@ quiz:
       ```
       Chaqiruvchida allaqachon `String` bor. API Guidelines'ning C-CALLER-CONTROL qoidasiga ko'ra imzo qanday bo'lishi kerak?
     options:
-      - "`matn: String`: funksiya egalik kerak bo'lgan qiymatni to'g'ridan-to'g'ri olsin, nusxa qilish qarorini chaqiruvchi qabul qilsin"
-      - "`matn: &String`, chunki reference har doim arzon"
-      - "`matn: &mut String`"
-      - "Imzo to'g'ri, o'zgartirish shart emas"
+      - "`matn: String`: egalik kerak, nusxani chaqiruvchi hal qilsin"
+      - "`matn: &String`: reference arzon va ichkarida ajratma bo'lmaydi"
+      - "`matn: &mut String`: mutable reference egalikni o'tkazadi"
+      - "`matn: &str` qolsin: qarz olish egalikdan doim afzalroq"
     answer: 0
     explain: "Funksiya `String` ga egalik qilishi kerak (Vec'ga saqlaydi), shuning uchun `String` olishi kerak: chaqiruvchida tayyor `String` bo'lsa, nusxa ham, ajratma ham bo'lmaydi; faqat `&str` bo'lsa, o'zi `String::from` qiladi. `&str` olish esa har doim funksiya ichida yashirin ajratma qiladi. Qoida: egalik kerak bo'lsa oling, kerak bo'lmasa qarz oling."
   - q: "`fn uzunlik(s: &String) -> usize` imzosining `fn uzunlik(s: &str) -> usize` dan asosiy kamchiligi nima?"
     options:
-      - "`&String` sekinroq ishlaydi"
-      - "`&String` faqat o'zgaruvchan matn uchun"
-      - "Farqi yo'q"
-      - "`&String` literalni (`\"abc\"`) qabul qilmaydi: u faqat `String` egasiga yaraydi; `&str` esa `&String` ni deref coercion orqali ham, literalni ham, kesimni ham qabul qiladi"
+      - "`&String` qo'shimcha bilvosita murojaat tufayli funksiyani bir necha barobar sekinlashtiradi"
+      - "`&String` faqat `mut` deb e'lon qilingan `String`ni qabul qiladi, `&str` esa istalganini oladi"
+      - "Amalda farqi yo'q: deref coercion tufayli ikkala imzo aynan bir xil argumentlarni qabul qiladi"
+      - "`&String` literal va matn kesimini qabul qilmaydi, `&str` esa ularni ham, `&String`ni ham oladi"
     answer: 3
     explain: "`&str` ham `&String` ni (deref coercion), ham string literalni, ham `&s[1..3]` kesimini qabul qiladi. `&String` esa faqat `String`ga reference. Funksiya faqat o'qisa, `&str` ko'proq chaqiruvchiga yaraydi va ma'lumotni o'zgartirmaydi. Xuddi shu sabab bilan `&Vec<T>` o'rniga `&[T]` yoziladi (15-dars)."
   - q: |
@@ -46,35 +46,35 @@ quiz:
       }
       ```
     options:
-      - "Lifetime yetishmayapti: `-> &'static str` yozish kerak"
-      - "`format!` reference qaytaradi"
-      - "E0515: `s` funksiya ichida yaratilgan va tugaganda drop bo'ladi. Natija yangi hisoblangan, shuning uchun `String` qaytarib egalikni chaqiruvchiga berish kerak"
-      - "`&mut s` yozish kerak"
+      - "Lifetime yetishmayapti: `-> &'static str` yozilsa, `s` dastur oxirigacha yashaydi"
+      - "`format!` reference qaytaradi, shuning uchun `&s` emas, `s`ning o'zini qaytarish kerak"
+      - "E0515: `s` funksiya oxirida drop bo'ladi, shuning uchun `String` qaytarib egalikni berish kerak"
+      - "`s` mutable emas: `&mut s` qaytarilsa, egalik chaqiruvchiga o'tadi va xato yo'qoladi"
     answer: 2
     explain: "Yangi hisoblangan qiymatga reference qaytarib bo'lmaydi: egasi (`s`) funksiya tugashi bilan o'ladi (E0515). `'static` yordam bermaydi. Reference faqat chaqiruvchining ma'lumotidan (`&self`, argumentlar) olingan bo'lsa qaytariladi; yangi qiymat bo'lsa `String` qaytariladi."
   - q: "Quyidagilardan qaysi biri `self`ni iste'mol qiluvchi `into_` konvensiyasiga to'g'ri keladi (C-CONV)?"
     options:
-      - "`fn into_nom(&self) -> &str`"
+      - "`fn into_nom(&self) -> &str`: ichki matnga reference beradi"
       - "`fn into_lower(&self) -> String`: yangi String yaratadi"
-      - "`fn into_len(&self) -> usize`"
-      - "`fn into_bytes(self) -> Vec<u8>`: egalikni oladi va ichki ma'lumotni arzon qaytaradi, `String::into_bytes` kabi"
+      - "`fn into_len(&self) -> usize`: uzunlikni hisoblab beradi"
+      - "`fn into_bytes(self) -> Vec<u8>`: baytlarni egalik bilan beradi"
     answer: 3
     explain: "C-CONV jadvali: `as_` arzon va borrowed -> borrowed (`as_bytes`); `to_` qimmat yoki borrowed -> owned (`to_lowercase`); `into_` owned -> owned, `self` ni iste'mol qiladi (`String::into_bytes`). `&self` oladigan metodni `into_` deb nomlash noto'g'ri, chunki qiymat sarflanmaydi."
   - q: |
       Builder metodlari `fn interval(mut self, s: u32) -> Self` shaklida (self qiymat bilan). Bu dizayn nimani anglatadi?
     options:
-      - "Builder'ni bir marta zanjirda ishlatib, keyin qayta ishlatib bo'lmaydi: har bir chaqiruv `self`ni ko'chiradi (E0382), lekin zanjir (`.interval(5).faol(true).qur()`) nusxasiz va qulay"
-      - "Builder har safar klonlanadi"
-      - "Builder'ni boshqa thread'da ishlatib bo'lmaydi"
-      - "`mut self` xato sintaksis"
+      - "Har chaqiruv builder'ni ko'chiradi: zanjir nusxasiz, eski nom esa yaroqsiz"
+      - "Har chaqiruv builder'ni klonlaydi, shuning uchun eski nusxasi ham ishlayveradi"
+      - "Builder'ni boshqa thread'ga berib bo'lmaydi, chunki `self` thread'ga bog'lanadi"
+      - "Metodlar `&mut self` kabi ishlaydi: chaqiruvchi builder'ni saqlab qoladi"
     answer: 0
     explain: "`self` qiymat bilan olinsa, metod builder'ni iste'mol qilib yangisini qaytaradi: zanjir har qadamda egalikni uzatadi, nusxa ham, clone ham yo'q. Bunday builder qayta ishlatilmasa maqbul; qayta ishlatish kerak bo'lsa `&mut self -> &mut Self` shakli yoki `Clone` kerak."
   - q: "`fn jami<I: IntoIterator<Item = f64>>(o: I) -> f64` ga qaysi argumentlarni uzatish mumkin?"
     options:
-      - "Faqat `Vec<f64>`"
-      - "`Vec<f64>`, `[f64; 3]` massivi va `(1..4).map(|x| x as f64)` kabi iteratorni: ularning har biri `f64` beruvchi `IntoIterator`"
-      - "Faqat `&[f64]`"
-      - "Faqat iteratorlarni, `Vec`ni emas"
+      - "Faqat `Vec<f64>`ni, chunki massiv `IntoIterator` emas"
+      - "`Vec<f64>`, `[f64; 3]` va `f64` beruvchi iteratorlarni"
+      - "Faqat `&[f64]` slice'ni, chunki u nusxasiz aylanadi"
+      - "Faqat tayyor iteratorlarni, `Vec` uchun `.iter()` shart"
     answer: 1
     explain: "`IntoIterator` parametri eng kam taxmin qiladi (C-GENERIC): funksiya faqat bir marta aylanib chiqadi, shuning uchun u `Vec`, massiv, iterator va boshqalarni qabul qiladi. Bu bilan birga `&Vec<f64>` ni uzatib bo'lmaydi (u `&f64` beradi): shunda `.iter().copied()` kerak bo'ladi."
 task:

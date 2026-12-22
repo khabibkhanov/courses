@@ -22,26 +22,26 @@ quiz:
       v.push(4);
       ```
     options:
-      - "Yo'q: `birinchi` scope tugamaguncha tirik, `push` E0502 beradi"
-      - "Yo'q: println! reference'ni ko'chiradi"
-      - "Ha: `birinchi` oxirgi marta println!'da ishlatiladi, undan keyin borrow tugagan va push mumkin (NLL)"
-      - "Faqat release rejimida"
+      - "Yo'q: `birinchi` scope oxirigacha tirik bo'ladi va `push` E0502 beradi"
+      - "Yo'q: println! `birinchi`ni ko'chiradi va `v` bo'sh qolib `push` xato beradi"
+      - "Ha: borrow oxirgi ishlatilishda (println!) tugaydi, keyin `push` mumkin"
+      - "Faqat release profilida: optimizator ishlatilmaydigan borrow'ni olib tashlaydi"
     answer: 2
     explain: "NLL (Rust 1.36 dan barcha edition'larda) borrow'ning yashashini reference'ning scope'idan emas, keyingi ishlatilishlaridan (liveness) aniqlaydi. `birinchi` println!'dan keyin hech qayerda ishlatilmaydi, shuning uchun `v.push(4)` paytida borrow tirik emas."
   - q: "`v.push(v.len())` nega kompilyatsiya bo'ladi, `v.extend_from_slice(&v)` esa yo'q?"
     options:
-      - "`len()` Copy qiymat qaytaradi, `&v` esa reference"
-      - "Ikkalasi ham kompilyatsiya bo'ladi"
-      - "Ikkalasi ham kompilyatsiya bo'lmaydi"
-      - "Two-phase borrow: `push`ning `&mut v` borrow'i avval 'zahiralanadi' (shared o'qishlarga ruxsat), `len()` tugagach faollashadi. `&v` argumenti esa chaqiruv ichida ham tirik qoladi va faollashgan &mut bilan to'qnashadi"
+      - "`len()` Copy qiymat beradi, shuning uchun `push` `&mut` borrow olmaydi, `extend_from_slice` esa oladi"
+      - "Aslida ikkalasi ham kompilyatsiya bo'ladi: two-phase borrow har qanday argumentdagi shared borrow'ga ruxsat beradi"
+      - "Aslida ikkalasi ham kompilyatsiya bo'lmaydi: `&mut v` borrow'i faol bo'lgach argumentda `v`ni o'qib bo'lmaydi"
+      - "Two-phase borrow: `len()` `&mut` borrow faollashguncha tugaydi, `&v` esa chaqiruv davomida ham tirik turadi"
     answer: 3
     explain: "Two-phase borrow: auto-ref qilingan `&mut` receiver avval 'reserved' bosqichda turadi, shu paytda shared o'qishlar mumkin. `len()` natijasi (usize) argumentga ko'chib bo'lgach, &mut faollashadi. `extend_from_slice(&v)` da esa `&v` reference o'zi argument sifatida chaqiruv davomida yashaydi, faollashish paytida ham, shuning uchun E0502."
   - q: "NLL'ning asosiy g'oyasi qaysi?"
     options:
-      - "Borrow scope'ning oxirigacha yashaydi, lekin compiler uni avtomatik qisqartiradi"
-      - "Borrow reference'ni e'lon qilgan joydan oxirgi ishlatilgan joygacha (barcha kod yo'llari bo'yicha) tirik hisoblanadi"
-      - "Hamma borrow faqat bitta statement davomida yashaydi"
-      - "Borrow checker run-time'da ishlaydi va faqat haqiqiy to'qnashuvlarni topadi"
+      - "Borrow scope oxirigacha yashaydi, lekin kompilyator xato chiqsa uni o'zi qisqartiradi"
+      - "Borrow reference'ning oxirgi ishlatilishigacha tirik hisoblanadi"
+      - "Har bir borrow faqat o'zi olingan bitta statement davomida tirik hisoblanadi"
+      - "Borrow checker run-time'da ishlab, faqat haqiqatan yuz bergan to'qnashuvni topadi"
     answer: 1
     explain: "Lifetime/region endi kod nuqtalarining to'plami: reference qayerlarda hali ishlatilishi mumkin bo'lsa, o'sha nuqtalarda tirik. Tekshiruv compile vaqtida bajariladi va barcha mumkin yo'llarni (if/loop) hisobga oladi."
   - q: |
@@ -55,26 +55,26 @@ quiz:
       }
       ```
     options:
-      - "`s.len()` paytida `r` hali tirik: u keyinroq (if ichida) ishlatilishi mumkin, shuning uchun E0502; shart yolg'on chiqishi muhim emas, tahlil barcha yo'llarni ko'radi"
-      - "`r` mutable, `if` ichida ishlatib bo'lmaydi"
-      - "`len()` mutable metod"
-      - "`if` ichida reference ishlatish taqiqlangan"
+      - "`s.len()` paytida `r` hali ham tirik, chunki u if ichida ishlatiladi: E0502"
+      - "`r` mutable reference, uni shartli blok ichida ishlatib bo'lmaydi: E0596"
+      - "`len()` mutable borrow oladi va `r` bilan ikkinchi &mut yuzaga keladi: E0499"
+      - "if ichida tashqaridan olingan reference'ni ishlatish taqiqlangan: E0597"
     answer: 0
     explain: "NLL tahlili statik: shart run-time'da false bo'lsa ham, kod yo'llaridan birida `r.push` bajarilishi mumkin, demak `r` `s.len()` nuqtasida tirik. Tuzatish: `s.len()` ni `&mut s` dan oldin hisoblash."
   - q: "`fn topish(v: &mut Vec<String>) -> &mut String` ichida siklda `return s;` (s - `iter_mut()` elementi) va sikldan keyin `v.push(..)` bor. Nega E0499 chiqadi?"
     options:
-      - "Siklda `return` taqiqlangan"
-      - "`push` Vec'ni ko'chiradi"
-      - "Qaytarilayotgan reference funksiya imzosidagi lifetime bilan bog'langani uchun, return yo'li borrow'ni funksiya oxirigacha cho'zadi va compiler uni boshqa yo'llarda ham tirik deb hisoblaydi (NLL bu shartli return holatini hali qabul qilmaydi)"
-      - "`iter_mut()` faqat bir marta chaqirilishi mumkin"
+      - "Siklda `return s;` iteratorni yopmaydi, shuning uchun `iter_mut()` borrow'i har qanday funksiyada abadiy qoladi"
+      - "`push` Vec'ni yangi manzilga ko'chiradi, `iter_mut()` esa sikldan keyin ham eski buferga qarab ishlayveradi"
+      - "Qaytadigan reference imzodagi lifetime'ga bog'langani uchun borrow boshqa kod yo'llarida ham tirik deb sanaladi"
+      - "`iter_mut()` Vec'ni funksiyada bir marta qarz oladi va shu sabab keyin Vec'ga umuman murojaat qilib bo'lmaydi"
     answer: 2
     explain: "Bu RFC 2094dagi 'problem case #3'. Return qiladigan yo'l borrow'ni chaqiruvchiga uzatgani uchun compiler `*v` borrow'ini butun funksiya davomida (return qilmaydigan yo'llarda ham) tirik hisoblaydi. Aylanib o'tish: avval `position()` bilan indeksni toping, `return &mut v[i]` qiling, keyin push."
   - q: "`let r = &v; let n = if v.is_empty() { 0 } else { r[0] }; v.push(n);` ni qanday baholaysiz?"
     options:
-      - "E0502: `r` scope oxirigacha tirik"
-      - "E0382: `n` ko'chirilgan"
-      - "Kompilyatsiya bo'ladi: `v.is_empty()` shared o'qish (r bilan mos), `r` oxirgi marta if ichida ishlatiladi, `push`dan oldin tugaydi"
-      - "E0499: ikkita mutable borrow"
+      - "E0502: `r` scope oxirigacha tirik, shuning uchun `v.push(n)` mumkin emas"
+      - "E0382: `r[0]` elementni `n`ga ko'chiradi va `v` yaroqsiz bo'lib qoladi"
+      - "Kompilyatsiya bo'ladi: `r` borrow'i `push` dan oldin tugagan"
+      - "E0499: `v.is_empty()` va `r` birga ikkita mutable borrow hosil qiladi"
     answer: 2
     explain: "Shared borrow'lar bir-biriga xalaqit bermaydi (`v.is_empty()` va `r`). `r`ning oxirgi ishlatilishi `r[0]`, `usize` Copy qiymat `n`ga nusxalanadi. `v.push(n)` paytida hech qanday reference tirik emas."
 task:

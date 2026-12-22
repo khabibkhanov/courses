@@ -20,50 +20,50 @@ sources:
 quiz:
   - q: "Siz mijozning `status.avtopark.test` sahifasini ham sinamoqchisiz. Nom mijoz domenida, lekin server SaaS provayderniki. Mijoz xatida \"barcha *.avtopark.test\" deyilgan. Nima to'g'ri?"
     options:
-      - "Xat wildcard bilan yozilgan, demak ruxsat bor"
-      - "Faqat HTTP GET so'rovlari bilan ehtiyotkorlik bilan sinash mumkin"
-      - "Mijoz provayder nomidan ruxsat bera olmaydi: provayderning yozma ruxsatisiz bu nishon sinalmaydi"
-      - "Nom mijozniki bo'lgani uchun server egasi ahamiyatsiz"
+      - "Xatda wildcard yozilgan, demak shu nom ostidagi barcha serverlarga ruxsat berilgan"
+      - "Faqat HTTP GET so'rovlari bilan, serverga zarar yetkazmasdan sinash mumkin"
+      - "Provayderning yozma ruxsatisiz sinalmaydi: mijoz buni bera olmaydi"
+      - "Nom mijozniki bo'lgani uchun server kimga tegishli ekani ahamiyatsiz"
     answer: 2
     explain: "PTES Dealing with Third Parties: mijoz uchinchi tomon provayder nomidan gapirmaydi, undan alohida ruxsat olinadi. Wildcard domen nomlarini qamraydi, server egaligini emas. Yengil so'rov ham ruxsatsiz tizimga so'rov bo'lib qoladi."
   - q: "Ruxsat bo'lmagan serverga kirib, mijozlar jadvalidan 20 yozuvni \"isbot uchun\" saqlab oldingiz, hech narsani o'zgartirmadingiz. 278-2 nuqtai nazaridan nima to'g'ri?"
     options:
-      - "Hech narsa o'chirilmagani uchun modda qo'llanmaydi"
-      - "Ruxsatsiz foydalanish va nusxa ko'chirish birga kelgan: nusxalashning o'zi modda sanagan oqibatlardan biri"
-      - "Yaxshi niyat javobgarlikni istisno qiladi"
-      - "Modda faqat davlat tizimlariga tegishli"
+      - "Hech narsa o'chirilmagani va o'zgartirilmagani uchun modda qo'llanmaydi"
+      - "Ruxsatsiz foydalanish bilan nusxalash bor: bu modda sanagan oqibatlardan biri"
+      - "Maqsad isbot bo'lgani uchun yaxshi niyat javobgarlikni istisno qiladi"
+      - "Modda faqat davlat tizimlaridagi ma'lumotga kirilganda qo'llanadi"
     answer: 1
     explain: "278-2 ruxsatsiz foydalanish axborotning yo'q qilinishi, to'sib qo'yilishi, modifikatsiyalanishi, nusxa ko'chirilishi yoki qo'lga kiritilishiga (yoki tizim ishi buzilishiga) sabab bo'lsa qo'llanadi. XX1 bobda halol tadqiqotchi uchun istisno yo'q."
   - q: "Kompaniyangizning tizim administratori sifatida serverga qonuniy kirish huquqingiz bor. Qoidaga zid tarzda zaxira nusxani o'chirib yubordingiz. Qaysi norma birinchi navbatda ko'riladi?"
     options:
-      - "278-3, chunki siz maxsus vosita ishlatdingiz"
-      - "278-7, chunki tarmoq orqali bog'landingiz"
-      - "Hech biri, ruxsatli xodimga qonun tegmaydi"
-      - "Ma'muriy kodeksning 155-1-moddasi (ruxsati bor shaxsning foydalanish qoidalarini buzishi); zarar va holatga qarab 278-1 yoki 278-4 ham ko'rilishi mumkin (kurs talqini)"
+      - "278-3-modda, chunki serverdagi buyruqlar maxsus vosita hisoblanib, alohida jazolanadi"
+      - "278-7-modda, chunki tarmoq orqali bog'lanib, ma'lumotga masofadan ta'sir qilingan"
+      - "Hech biri: qonuniy kirish huquqi bor xodimning amali faqat ichki intizomiy tartibda ko'riladi"
+      - "Ma'muriy kodeksning 155-1-moddasi; zarar va holatga qarab 278-1 yoki 278-4 ham (kurs talqini)"
     answer: 3
     explain: "155-1 aynan tizimga ruxsati bor shaxs qoidani buzib axborot yo'q qilinishi yoki uskuna ishi buzilishiga sabab bo'lsa qo'llanadi. 278-4 va 278-1 ko'p miqdorda zarar yoki jiddiy ziyon talab qiladi; aniq kvalifikatsiya yurist ishi. Ruxsatli kirish har qanday amalga ruxsat emas."
   - q: "Pentest tugadi, topilma tuzatildi. Siz texnik tafsilotli maqola yozmoqchisiz, mijoz ruxsat bermadi. O'RQ-764 24-moddasi bo'yicha nima to'g'ri?"
     options:
-      - "E'lon qilmaslik: himoya choralari ko'rilgan bo'lsa ham subyektning ruxsati kerak"
-      - "Tuzatilgani uchun erkin e'lon qilish mumkin"
-      - "90 kun kutib e'lon qilish qonuniy"
-      - "Faqat mijoz nomini o'zgartirsangiz ruxsat kerak emas"
+      - "E'lon qilmaslik: subyektning ruxsati kerak"
+      - "Tuzatilgani uchun erkin e'lon qilsa bo'ladi"
+      - "90 kun kutib e'lon qilish qonunda ruxsat etilgan"
+      - "Mijoz nomini o'zgartirsa, ruxsat kerak emas"
     answer: 0
     explain: "24-modda ikki shartni qo'yadi: himoya choralari ko'rilgan va subyektning ruxsati bor. 90 kun ayrim xalqaro siyosatlarning muddati, qonun matnidagi shart emas. Nomni o'zgartirish axborotni bezarar qilishi kafolatlanmaydi, shuning uchun ruxsat so'rang."
   - q: "Hisobotga ekran nusxasida haydovchilarning ismi va telefoni ko'rinib turibdi. Eng to'g'ri yondashuv qaysi?"
     options:
-      - "Hisobot maxfiy bo'lgani uchun hammasini qoldirish mumkin"
-      - "Faqat telefonni yashirish kifoya, ism shaxsga doir ma'lumot emas"
-      - "Dalil uchun yetarli minimal ko'rinishni qoldirish: ism, telefon va boshqa identifikatorlarni yashirish, real yozuvni imkon qadar umuman saqlamaslik"
-      - "Ekran nusxasini shifrlab, barcha yozuvlarni saqlab qo'yish"
+      - "Hisobot maxfiy hujjat bo'lgani uchun to'liq ekran nusxasini qoldirish mumkin"
+      - "Telefonni yashirish kifoya: ism yakka o'zi shaxsga doir ma'lumot hisoblanmaydi"
+      - "Shaxsiy identifikatorlarni yashirib, dalil uchun minimal ko'rinishni qoldirish"
+      - "Ekran nusxasini shifrlab, undagi barcha yozuvlarni dalil sifatida saqlab qo'yish"
     answer: 2
     explain: "4-moddaga ko'ra shaxsni identifikatsiya qilish imkonini beradigan har axborot shaxsga doir; ism ham shunday. 10 va 19-moddalar zarur va yetarli hajmni talab qiladi. Shifrlash himoya beradi, lekin ortiqcha yig'ishni oqlamaydi."
   - q: "Bank (muhim axborot infratuzilmasi) rahbari sizni shartnoma bilan baholashga chaqirdi. 31-modda nimani qo'shimcha talab qiladi?"
     options:
-      - "Hech narsa, rahbar imzosi yetarli"
-      - "Baholash vakolatli organ ruxsati bilan, ixtisoslashtirilgan tashkilotlar jalb etilgan holda o'tadi"
-      - "Faqat tungi vaqtda o'tkazilishi"
-      - "Natijani ochiq e'lon qilish"
+      - "Hech narsa: muhim obyektda ham rahbar imzolagan shartnoma yetarli"
+      - "Vakolatli organ ruxsati va ixtisoslashtirilgan tashkilotlar ishtiroki"
+      - "Xizmat uzilmasligi uchun baholashni faqat ish vaqtidan tashqarida o'tkazish"
+      - "Jamoatchilik xabardor bo'lishi uchun baholash natijasini ochiq e'lon qilish"
     answer: 1
     explain: "31-modda muhim axborot infratuzilmasi obyektlarining kiberxavfsizligini baholashni vakolatli organ ruxsati bilan ixtisoslashtirilgan tashkilotlar orqali o'tkazishni belgilaydi. Vakolatli organ 11-moddaga ko'ra Davlat xavfsizlik xizmati."
 task:

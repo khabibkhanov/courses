@@ -22,42 +22,42 @@ quiz:
     explain: "sumTo(n) sumTo(n - 1) javob qaytarmaguncha tugamaydi, shuning uchun eng chuqur nuqtada n + 1 ta frame stack'da bir vaqtda turadi. Har frame o'zgarmas hajmli, jami O(n). Siklli versiya O(1) xotira ishlatadi. Rekursiyaning xotira narxi chaqiruvlar soniga emas, bir vaqtdagi chuqurlikka bog'liq."
   - q: "Quyidagilardan qaysi biri tail call (strict mode'da spetsifikatsiya bo'yicha frame almashtiriladigan chaqiruv) bo'ladi va V8 (Node) da nima sodir bo'ladi?"
     options:
-      - "return go(n - 1, acc + n): chaqiruvdan keyin ish yo'q; spetsifikatsiya talab qiladi, lekin V8 buni qo'llamaydi, chuqur n da baribir RangeError"
-      - "return n + go(n - 1): chaqiruvdan keyin qo'shish bor; bu tail call, V8 uni siklga aylantiradi"
-      - "return go(n - 1, acc + n): bu tail call va V8 uni siklga aylantiradi, shuning uchun overflow bo'lmaydi"
-      - "Hech biri: tail call faqat funksiya o'zini chaqirmasa bo'ladi"
+      - "`go(n - 1, acc + n)` tail call, lekin V8 uni qo'llamaydi: chuqur n da RangeError"
+      - "`n + go(n - 1)` tail call; V8 uni siklga aylantiradi va stack o'smay qoladi"
+      - "`go(n - 1, acc + n)` tail call; V8 uni siklga aylantiradi, overflow bo'lmaydi"
+      - "Ikkalasi ham emas: o'zini o'zi chaqiradigan funksiyada tail call bo'lmaydi"
     answer: 0
     explain: "Tail call - chaqiruvdan keyin chaqiruvchi hech narsa qilmaydigan chaqiruv (natijani to'g'ridan-to'g'ri qaytaradi). n + go(n - 1) da qo'shish chaqiruvdan keyin bajariladi, demak tail call emas. ES2015 strict mode'da tail call'ni frame'ni almashtirib bajarishni talab qiladi, lekin V8 buni amalga oshirmagan va bayroqlarini olib tashlagan; Node'da tail shaklidagi funksiya ham chuqur n da stack'ni to'ldiradi (darsdagi o'lchov)."
   - q: "Naive fib(40) stack overflow bermaydi, lekin juda sekin. Nega?"
     options:
-      - "V8 fib'ni avtomatik memoizatsiya qiladi, sekinlik boshqa sababdan"
-      - "Chuqurlik ham eksponensial o'sadi, lekin stack katta"
-      - "Chuqurlik n ga teng bo'lib qoladi, lekin chaqiruvlar soni eksponensial o'sadi"
-      - "fib ikki marta chaqirilgani uchun chuqurlik 2n bo'ladi"
+      - "V8 fib natijalarini memoizatsiya qiladi, vaqt keshni tekshirishga ketadi"
+      - "Chuqurlik eksponensial o'sadi, lekin V8 stack'ni kerakcha kengaytiradi"
+      - "Chuqurlik n atrofida, chaqiruvlar soni esa eksponensial o'sadi"
+      - "Har chaqiruv ikkiga bo'lingani uchun chuqurlik n^2 ga yetib boradi"
     answer: 2
     explain: "fib(n) chaqiruvlar daraxtining eng uzun yo'li fib(n), fib(n-1), ..., fib(1): uzunligi n. Stack faqat joriy yo'ldagi frame'larni saqlaydi, shuning uchun chuqurlik O(n). Daraxtdagi jami tugunlar esa eksponensial: darsdagi hisobda fib(25) uchun 242 785 chaqiruv, maksimal chuqurlik 25. Vaqt chaqiruvlar soniga, stack xotira chuqurlikka bog'liq."
   - q: "Daraxt balandligini explicit stack bilan hisoblaganda har bir frame'da nima saqlash kerak? (height(node) = 1 + eng katta bola balandligi)"
     options:
       - "Faqat tugunning o'zi: stack'dan olib, bolalarini push qilish yetadi"
-      - "Tugun, keyingi ko'rilishi kerak bo'lgan bola indeksi va hozirgacha topilgan eng katta bola balandligi"
-      - "Faqat daraxtning umumiy tugunlar soni"
-      - "Hech narsa: balandlikni iterativ hisoblash mumkin emas"
+      - "Tugun, navbatdagi bola indeksi va hozircha eng katta bola balandligi"
+      - "Faqat daraxtdagi ko'rilgan tugunlar soni: balandlik shundan chiqadi"
+      - "Hech narsa: balandlikni rekursiyasiz, iterativ hisoblab bo'lmaydi"
     answer: 1
     explain: "Rekursiyada bu ma'lumotlar (qaysi bolaga yetdik, qisman natija) lokal o'zgaruvchilar sifatida call stack'da turadi. Qo'lda stack yozganda ularni frame obyektiga ko'chirish kerak. Faqat tugunni push qilish (oddiy DFS) natija tartibga bog'liq bo'lmagan masalalar uchun (masalan yig'indi) yetadi, balandlik esa bolalar tugagandan keyin ota-frame'da natijani birlashtirishni talab qiladi."
   - q: "Node'da sumTo(1_000_000) RangeError berdi. Eng ishonchli tuzatish qaysi?"
     options:
-      - "try/catch bilan xatoni ushlab, qayta urinish"
-      - "Har safar chaqirishdan oldin setTimeout bilan stack'ni bo'shatish"
-      - "Node'ni --stack-size bilan ishga tushirish va qiymatni millionlab oshirib borish"
-      - "Algoritmni siklga (yoki explicit stack'ga) o'tkazish: chuqurlik kirish hajmiga bog'liq bo'lmay qoladi"
+      - "try/catch bilan RangeError'ni ushlab, o'sha chaqiruvni qayta bajarish"
+      - "Har bir rekursiv chaqiruvni setTimeout ichiga o'rab, natijani darhol qaytarish"
+      - "Node'ni --stack-size bilan ishga tushirib, qiymatni millionlab oshirish"
+      - "Algoritmni siklga yoki explicit stack ishlatadigan ko'rinishga o'tkazish"
     answer: 3
     explain: "Chuqurlik limiti engine va muhitga bog'liq (brauzer, Node, worker'larda har xil), shuning uchun katta n ga umid qilish mo'rt. --stack-size faqat chegarani siljitadi va katta qiymatda jarayon stack'i tugab, boshqacha qulashi mumkin. Xatoni ushlash ishni qayta bajarmaydi. Sikl yoki explicit stack chuqurlikni heap'ga ko'chiradi, uning hajmi esa xotira bilan cheklanadi."
   - q: "Kimdir 100 000 ta ketma-ket bolasi bor 'zanjir' daraxtida rekursiv DFS yozdi va u RangeError berdi. Daraxt muvozanatli bo'lganda esa 1 000 000 tugunda ishladi. Nega?"
     options:
-      - "Muvozanatli daraxtda tugunlar kam bo'ladi"
-      - "Chuqurlik tugunlar soniga emas, daraxt balandligiga teng: zanjirda balandlik n, muvozanatli daraxtda log2 n atrofida"
-      - "Zanjirda har bir frame kattaroq bo'ladi"
-      - "Muvozanatli daraxtda JIT stack'ni kengaytiradi"
+      - "Muvozanatli daraxtda rekursiya tugunlarning faqat yarmiga kirib boradi"
+      - "Chuqurlik daraxt balandligiga teng: zanjirda n, muvozanatlida log2 n atrofida"
+      - "Zanjirda har bir frame barcha ajdodlarni ham saqlagani uchun ancha kattaroq bo'ladi"
+      - "Muvozanatli daraxtda JIT kompilyator stack hajmini avtomatik kengaytiradi"
     answer: 1
     explain: "Rekursiv DFS'da bir vaqtda stack'da turgan frame'lar ildizdan joriy tugungacha bo'lgan yo'l, ya'ni chuqurlik <= balandlik. Muvozanatli daraxtda 1 000 000 tugunning balandligi bor-yo'g'i 20 atrofida (log2 n). Zanjirda balandlik n ga teng. Shuning uchun xavfni tugunlar soni emas, eng yomon balandlik belgilaydi."
 task:

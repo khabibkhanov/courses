@@ -20,10 +20,10 @@ sources:
 quiz:
   - q: "Mijoz ikki bo'limni alohida domenga ajratgan va \"endi ular bir-biridan to'liq izolyatsiyalangan\" deydi. Ikkala domen bitta forest'da. Qaysi javob to'g'ri?"
     options:
-      - "Ha, domen xavfsizlik chegarasi"
-      - "Ha, agar har domenda o'z Domain Admins guruhi bo'lsa"
-      - "Yo'q, Microsoft hujjatiga ko'ra xavfsizlik chegarasi forest; bitta forest ichidagi domenlar to'liq izolyatsiya bermaydi"
-      - "Faqat OU'lar alohida bo'lsa izolyatsiya bor"
+      - "Ha: Active Directory'da har bir domen alohida va mustaqil xavfsizlik chegarasi hisoblanadi"
+      - "Ha, agar har domenda o'z Domain Admins guruhi bo'lsa va ular bir-biriga a'zo qilinmagan bo'lsa"
+      - "Yo'q: xavfsizlik chegarasi forest, uning ichidagi domenlar to'liq izolyatsiya bermaydi"
+      - "Domenning o'zi yetmaydi: har bo'lim alohida OU'larga ham ajratilsa, to'liq izolyatsiya bo'ladi"
     answer: 2
     explain: "Bitta forest schema, configuration va global catalog'ni ulashadi, domenlar o'zaro ikki tomonlama tranzitiv trust bilan bog'langan. Alohida Domain Admins guruhi boshqaruv chegarasi, xavfsizlik chegarasi emas. OU esa undan ham kichik boshqaruv birligi."
   - q: "OU'da Block Inheritance yoqilgan, domen darajasidagi GPO havolasi esa Enforced. OU'dagi kompyuterga domen GPO qo'llanadimi?"
@@ -36,26 +36,26 @@ quiz:
     explain: "Microsoft Learn bo'yicha Block Inheritance yuqori konteynerlardagi oddiy havolalarni to'sadi, Enforced havolani esa to'smaydi. Security filtering alohida mexanizm va Enforced mantig'ini bekor qilmaydi."
   - q: "`userAccountControl` qiymati 4194816. Laboratoriyadagi `uacFlags` uni `NORMAL_ACCOUNT` va `DONT_REQ_PREAUTH` deb ajratadi. Auditor nima deb yozadi?"
     options:
-      - "Akkaunt o'chirilgan"
-      - "Parol talab qilinmaydi"
-      - "Akkaunt domain controller"
-      - "Akkauntda Kerberos pre-authentication talab qilinmaydi: alohida topilma sifatida tekshiriladi va yoqilishi tavsiya qilinadi"
+      - "Akkaunt o'chirib qo'yilgan: unda u hozir tizimga kira olmaydi, past darajada qayd etiladi"
+      - "Akkauntga parol talab qilinmaydi: bo'sh parol bilan kirish mumkin, darhol parol o'rnatiladi"
+      - "Akkaunt domain controller'niki: yuqori huquqli obyekt sifatida alohida nazoratga olinadi"
+      - "Kerberos pre-authentication talab qilinmaydi: alohida topilma, uni yoqish tavsiya qilinadi"
     answer: 3
     explain: "0x400000 bayrog'i DONT_REQ_PREAUTH, 0x200 esa NORMAL_ACCOUNT. O'chirilgan akkaunt 0x2, parolsizlikka ruxsat 0x20, DC esa 0x2000 bayrog'i bilan ko'rinadi. 56-darsda bu sozlamaning xavfi ochiladi."
   - q: "Pentester LDAP orqali butun katalogdagi kompyuterlarni so'radi, mijoz SOC esa DC xavfsizlik logida hech narsa ko'rmadi. Nega?"
     options:
-      - "LDAP so'rovlari DC'ga yetib bormaydi"
-      - "LDAP so'rovi odatiy sozlamada Security logda alohida hodisa bermaydi; ko'rish uchun diagnostika loglari yoki trafik tahlili kerak"
-      - "Faqat autentifikatsiyasiz so'rov yoziladi"
-      - "So'rov Kerberos ticket bilan yashiringan"
+      - "LDAP so'rovlari DC'ga yetib bormaydi: ular global catalog keshidan javob oladi"
+      - "LDAP o'qishi odatiy sozlamada Security logga alohida hodisa yozmaydi"
+      - "DC xavfsizlik logiga autentifikatsiyasiz (anonim) LDAP so'rovlarigina tushadi"
+      - "So'rov Kerberos ticket bilan shifrlangani uchun DC uning mazmunini yoza olmaydi"
     answer: 1
     explain: "Oddiy o'qish AD da normal faoliyat va audit bo'yicha alohida yozilmaydi. Directory Service logidagi 1644 kabi diagnostika yozuvlari alohida yoqiladi. SOC bu bo'shliqni bilishi kerak: hisobotdagi kuzatuvlarning biri shu."
   - q: "Nega auditor akkauntlarni nom bilan emas, SID bilan solishtirishni tavsiya qiladi?"
     options:
-      - "Nom o'zgartirilishi mumkin, o'rnatilgan akkaunt va guruhlar esa ma'lum RID bilan tugaydi (masalan 500, 502, 512)"
-      - "SID nomdan qisqaroq"
-      - "SID parolni ham o'z ichiga oladi"
-      - "Nom faqat ingliz tilida bo'ladi"
+      - "Nom o'zgarishi mumkin, o'rnatilgan obyektlarning RID qiymati esa o'zgarmaydi"
+      - "SID nomdan qisqa va katalogda qidirish tezroq, hisobot jadvali ham ixcham bo'ladi"
+      - "SID ichida parol hash'i ham bor, shuning uchun parolni almashtirishni tekshirsa bo'ladi"
+      - "Akkaunt nomi mahalliylashtirilgan tizimlarda avtomatik tarjima qilinib, har kuni o'zgaradi"
     answer: 0
     explain: "`Administrator` akkaunti nomini o'zgartirish mumkin, lekin RID 500 qoladi; `krbtgt` 502, Domain Admins 512. SID parol saqlamaydi. Hisobot dalilida SID yozish nom o'zgarganda ham obyektni aniq ko'rsatadi."
 task:

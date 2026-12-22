@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "Mijoz: \"Domendagi barcha hash'larni o'zingiz chiqarib oling va noutbukingizda tekshiring.\" RoE'da faqat \"parol siyosatini baholash\" yozilgan. Eng to'g'ri javob qaysi?"
     options:
-      - "Ruxsat berildi, og'zaki so'rov yetarli"
-      - "Eksportni kim, qanday usulda qiladi, qayerda saqlanadi va qachon o'chiriladi: yozma kelishmasdan boshlamayman; afzali mijoz eksportni o'zi qilib, nazoratli muhitda tahlil qilinsin"
-      - "Hash parol emas, maxfiy ma'lumot hisoblanmaydi"
-      - "Faqat administrator hash'larini olaman, qolganlari kerak emas deb o'zim hal qilaman"
+      - "Mijozning o'zi so'ragani uchun og'zaki ruxsat yetarli, eksportni boshlayman"
+      - "Eksport usuli, saqlash va o'chirishni yozma kelishib olmaguncha boshlamayman"
+      - "Hash parol emasligi uchun maxfiy sanalmaydi, noutbukka bemalol ko'chirish mumkin"
+      - "Faqat administrator hash'larini olaman, qolgani kerak emasligini o'zim hal qilaman"
     answer: 1
     explain: "Hash bazasi parolga teng darajada sezgir: offline taxmin mumkin va ba'zi protokollarda hash'ning o'zi ishlatiladi. Qamrov, usul, saqlash va yo'q qilish yozma kelishiladi."
   - q: "Tuzsiz hash bazasida ikki akkaunt qiymati bir xil, lekin lug'at parolni topmadi. Audit nima yoza oladi?"
     options:
-      - "Ikki akkaunt bir xil parol ishlatadi: bu lug'atsiz ham ko'rinadigan topilma"
-      - "Hech narsa, parol topilmagan"
-      - "Parol zaif"
-      - "Hash funksiyasi noto'g'ri"
+      - "Ikkala akkaunt bir xil parol ishlatadi: bu lug'atsiz ham ko'rinib turibdi"
+      - "Hech narsa: lug'at parolni topmagani uchun hisobotga yozadigan dalil yo'q"
+      - "Ikkala akkaunt paroli zaif: bir xil qiymat uning qisqa ekanini isbotlaydi"
+      - "Hash funksiyasi noto'g'ri ishlayapti: ikki akkauntga bir xil qiymat bergan"
     answer: 0
     explain: "Tuzsiz sxemada bir xil parol bir xil qiymat beradi. Parolni bilmasdan ham takror ko'rinadi. Zaiflik darajasi haqida esa xulosa chiqmaydi."
   - q: "Portalda har akkauntga alohida tuz va 1000 iteratsiya. 1600 nomzod va 4 akkaunt uchun hisoblar soni qancha?"
@@ -48,18 +48,18 @@ quiz:
     explain: "Topilmagani faqat shu lug'at va shu qoidalar bilan topilmaganini bildiradi. Kattaroq lug'at yoki boshqa naqshlar boshqa natija berishi mumkin."
   - q: "Hisobotda topilgan parollar qanday ko'rsatiladi?"
     options:
-      - "To'liq ro'yxat, mijoz bilishi kerak"
-      - "Birinchi va oxirgi belgisi bilan niqoblab, har akkaunt uchun"
-      - "Parolsiz: akkaunt, turi, zaiflik sababi (qoida yoki naqsh) va tavsiya; agregat statistika"
-      - "Parollar alohida faylda pochta orqali"
+      - "Topilgan parollarning to'liq ro'yxati, chunki mijoz ularni bilishi kerak"
+      - "Har akkaunt paroli birinchi va oxirgi belgisi qoldirilib, niqoblangan holda"
+      - "Parolning o'zisiz: akkaunt, zaiflik sababi, tavsiya va umumiy statistika"
+      - "Parollar hisobotdan ajratilib, alohida faylda mijozga pochta orqali yuboriladi"
     answer: 2
     explain: "Mijozga parolning o'zi kerak emas: tuzatish uchun akkaunt va sabab yetadi. Niqoblangan qiymat ham uzunlik va belgilarni oshkor qiladi."
   - q: "Offline audit davomida SOC hech narsa ko'rmadi. Bu nimani anglatadi?"
     options:
-      - "SOC yomon ishlayapti"
-      - "Audit bajarilmagan"
-      - "Kutilgan holat: offline taxmin nishon tizimiga bormaydi; nazorat hash'ning olinishi va tashqariga chiqishida bo'lishi kerak"
-      - "Lockout ishlamagan"
+      - "SOC yomon ishlayapti: offline taxminning har biri log'ga tushishi kerak edi"
+      - "Audit bajarilmagan: haqiqiy parol taxmini domain controller'da hodisa qoldiradi"
+      - "Kutilgan holat: taxmin nishonga bormaydi, nazorat eksportda bo'ladi"
+      - "Lockout ishlamagan: u yoqilganida har bir xato taxmin akkauntni bloklar edi"
     answer: 2
     explain: "Hisoblash auditor mashinasida ketadi. Aniqlash nuqtasi eksport payti: baza, zaxira va domain controller ma'lumotiga murojaat."
 task:

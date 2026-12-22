@@ -23,18 +23,18 @@ quiz:
       }
       ```
     options:
-      - "Ha, `nom` va `nusxa` bir xil buferga qaraydi, ikkalasi ham ishlaydi"
-      - "Yo'q: `let nusxa = nom;` qiymatni ko'chirdi (move), `nom` endi yaroqsiz (E0382)"
-      - "Ha, lekin faqat release rejimida"
-      - "Yo'q: `len()` String'da mavjud emas"
+      - "Ha: `nom` va `nusxa` bitta buferga qaraydi va ikkalasi ham o'qiy oladi"
+      - "Yo'q: qiymat `nusxa`ga ko'chdi (move), `nom` endi yaroqsiz (E0382)"
+      - "Ha: `let nusxa = nom;` String buferini ham avtomatik nusxalaydi"
+      - "Yo'q: `len()` faqat `&str` da bor, `String` uchun u mavjud emas"
     answer: 1
     explain: "String Copy emas, shuning uchun assignment qiymatning egaligini `nusxa`ga o'tkazadi. `nom` nomi qoladi, lekin ishlatib bo'lmaydi: `borrow of moved value` (E0382). Ikkala o'zgaruvchi bitta heap buferiga egalik qilsa, ikkalasi ham uni bo'shatardi (double free). Move shuni oldini oladi."
   - q: "`let a = Sessiya::yangi(\"a\"); let b = Sessiya::yangi(\"b\");` (Sessiya Drop'ni implement qiladi, drop chaqirilganda nom chop etadi). Scope tugaganda chop etish tartibi qanday?"
     options:
-      - "a, keyin b: e'lon tartibida"
-      - "Tartib aniq emas, compiler tanlaydi"
-      - "Faqat oxirgi e'lon qilingani drop qilinadi"
-      - "b, keyin a: local o'zgaruvchilar e'lon qilinishining teskari tartibida drop qilinadi"
+      - "a, keyin b: o'zgaruvchilar e'lon qilingan tartibida drop bo'ladi"
+      - "Tartib kafolatlanmagan: uni kompilyator optimizatsiyaga qarab tanlaydi"
+      - "Faqat b chop etiladi: a ning drop'i dastur tugashida chaqirilmaydi"
+      - "b, keyin a: o'zgaruvchilar e'lon qilinishining teskari tartibida"
     answer: 3
     explain: "Reference bo'yicha scope'dagi o'zgaruvchilar e'lon tartibining teskarisida drop qilinadi: avval b, keyin a. Bu tartib kafolatlangan, shuning uchun keyin e'lon qilingan qiymat avval e'lon qilinganga tayanishi mumkin. Struct maydonlari esa aksincha, e'lon tartibida drop qilinadi."
   - q: |
@@ -49,29 +49,29 @@ quiz:
       - "`let n = qabul(String::from(\"x\"));`"
       - "`let y = String::from(\"x\"); let y = qabul(y.clone()); println!(\"{y}\");`"
     answer: 0
-    explain: "Birinchi variantda `y` qabul'ga uzatilib ko'chiriladi va keyin `println!` unga murojaat qiladi: E0382. Ikkinchi va uchinchida y ko'chirilgandan keyin ishlatilmaydi. To'rtinchida `.clone()` nusxa uzatadi, asl `y` yashaydi, keyin esa `y` nomi qayta e'lon qilinadi (shadowing)."
+    explain: "`let y = String::from(\"x\"); qabul(y); println!(\"{y}\");` kodida `y` qabul'ga uzatilib ko'chiriladi va keyin `println!` unga murojaat qiladi: E0382. `let n = qabul(y); println!(\"{n}\");` va `qabul(String::from(\"x\"))` chaqiruvlarida `y` ko'chirilgandan keyin ishlatilmaydi. `qabul(y.clone())` esa nusxa uzatadi, asl `y` yashaydi, keyin `y` nomi qayta e'lon qilinadi (shadowing)."
   - q: "`let royxat = vec![String::from(\"a\"), String::from(\"b\")]; let birinchi = royxat[0];` qanday xato beradi va nega?"
     options:
-      - "Xato yo'q: indeks element nusxasini qaytaradi"
-      - "E0382: `royxat` ko'chirildi"
-      - "E0507: indeks orqali Vec ichidan qiymatni ko'chirib chiqarib bo'lmaydi, chunki Vec'da 'teshik' qolardi"
-      - "Run-time panic: indeks chegaradan tashqarida"
+      - "Xato yo'q: indeks String elementining nusxasini `birinchi`ga qaytaradi"
+      - "E0382: butun `royxat` `birinchi`ga ko'chirilib, yaroqsiz bo'lib qoladi"
+      - "E0507: Vec ichidan indeks orqali String qiymatni ko'chirib olib bo'lmaydi"
+      - "Run-time panic: 0-indeks Vec'ning ruxsat etilgan chegarasidan tashqarida"
     answer: 2
     explain: "`royxat[0]` ifodasi Vec ichidagi joyni bildiradi (place). String Copy emas, shuning uchun uni o'sha joydan ko'chirib olish, Vec'ni yarim yaroqsiz qoldirardi (keyin Vec o'zi drop bo'lganda 0-element ikki marta drop qilinardi). Compiler `cannot move out of index of Vec<String>` (E0507) deb to'xtatadi. Yechim: `&royxat[0]` (borrow, 12-dars) yoki `.clone()` yoki `remove(0)`."
   - q: "Quyidagi kodda `Sessiya` Drop implement qiladi. `drop` qachon chaqiriladi?\n\n```rust\nlet mut s = Sessiya::yangi(\"eski\");\ns = Sessiya::yangi(\"yangi\");\n```"
     options:
-      - "Hech qachon: assignment eski qiymatni saqlab qoladi"
-      - "Assignment bajarilganda \"eski\" qiymatning drop'i darhol ishlaydi, \"yangi\" qiymat main tugaganda drop qilinadi"
-      - "Faqat main tugaganda, eski va yangi ketma-ket"
-      - "Ikkalasi ham assignment paytida"
+      - "Hech qachon: \"eski\" qiymat `s` ning tarixida saqlanib, drop chaqirilmaydi"
+      - "\"eski\" assignment paytida, \"yangi\" esa scope tugaganda drop bo'ladi"
+      - "Ikkalasi main tugaganda: avval \"eski\", keyin \"yangi\" drop qilinadi"
+      - "Ikkalasi ham assignment paytida, chunki `s` qayta initsializatsiya bo'ladi"
     answer: 1
     explain: "Reference'ga ko'ra assignment chap tomondagi (hali initsializatsiya qilingan) qiymatning destruktorini ishga tushiradi. Demak \"eski\" assignment'da drop bo'ladi, `s` endi \"yangi\"ga egalik qiladi va u scope tugaganda drop qilinadi."
   - q: "`x.drop();` yozsak (x Drop implement qiladi) nima bo'ladi?"
     options:
-      - "Qiymat darhol bo'shatiladi va keyin x'ni ishlatib bo'lmaydi"
-      - "Qiymat bo'shatiladi, lekin x ishlatilishi mumkin"
-      - "Run-time'da panic"
-      - "Kompilyatsiya xatosi E0040: Drop::drop'ni qo'lda chaqirib bo'lmaydi, buning uchun `drop(x)` (std::mem::drop) ishlatiladi"
+      - "Qiymat shu joyda bo'shatiladi va shundan keyin `x`ni ishlatib bo'lmaydi"
+      - "Qiymat shu joyda bo'shatiladi, lekin `x`ni yana ishlatish mumkin"
+      - "Run-time'da panic: scope oxirida qiymat ikkinchi marta drop qilinadi"
+      - "E0040: Drop::drop qo'lda chaqirilmaydi, o'rniga `drop(x)` ishlatiladi"
     answer: 3
     explain: "Agar `x.drop()` ruxsat etilsa, compiler scope tugaganda ikkinchi marta avtomatik drop chaqirardi (double drop). Shuning uchun metod chaqiruvi taqiqlangan (E0040). `std::mem::drop(x)` oddiy funksiya: u qiymatni o'ziga ko'chirib oladi va o'z scope'i tugaganda drop qiladi."
 task:

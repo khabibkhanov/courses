@@ -20,50 +20,50 @@ sources:
 quiz:
   - q: "Mijozda 20 ta topilma bor. Birinchi to'lqinga nima kiradi?"
     options:
-      - "Eng oson tuzatiladigan 20 ta `low` topilma"
-      - "Tier 0 gacha yo'lni kesadigan va ishdan chiqarish xavfi past o'zgarishlar"
-      - "Faqat eng yangi topilma"
-      - "Hammasi bir kechada"
+      - "Eng oson tuzatiladigan `low` topilmalar: yopilganlar soni mijozga natijani tez ko'rsatadi"
+      - "Tier 0 ga yo'lni kesadigan va sindirish xavfi past o'zgarishlar"
+      - "Eng oxirgi topilganlar: ular yangi bo'lgani uchun hujumchilar aynan shularni izlaydi"
+      - "Hamma 20 ta topilma bitta tunda, shunda hujumchiga oraliq holat ko'rinmaydi"
     answer: 1
     explain: "Birinchi to'lqin risk ko'p kamayib, sinish ehtimoli kam bo'lgan joydan boshlanadi. Hujum yo'lining bir qirrasini kesish ko'pincha bir nechta topilmani zararsizlantiradi."
   - q: "`remediationPlan` yo'lda `IT Helpdesk -[ForceChangePassword]-> svc_backup` qirrasini taklif qildi. Nega `Backup Operators` a'zoligidan boshlamadi?"
     options:
-      - "A'zolikni olib tashlash imkonsiz"
-      - "ACE olib tashlash zaxira ishini to'xtatmaydi, a'zolikni olib tashlash esa zaxira jarayonini sindirishi mumkin: narxi arzon qirra tanlanadi"
-      - "Guruh a'zoligi xavfsiz"
-      - "Reja tasodifiy"
+      - "`Backup Operators` a'zoligini texnik jihatdan guruhdan olib tashlab bo'lmaydi"
+      - "ACE'ni olish zaxirani to'xtatmaydi, a'zolikni olish esa uni sindirishi mumkin"
+      - "Guruh orqali kelgan huquq xavfsiz hisoblanadi, ACE esa har qanday holda kritik"
+      - "Funksiya qirralarni tasodifiy tanlaydi, keyingi ishga tushirishda boshqasi chiqadi"
     answer: 1
     explain: "Yo'lni istalgan bitta qirrani kesib yopish mumkin. Eng arzon va kam sindiradigani tanlanadi, qolgani keyingi to'lqinda ko'rib chiqiladi."
   - q: "Tuzatishdan keyin eng ishonchli retest qaysi?"
     options:
-      - "Administratorning \"tuzatdim\" xabari"
-      - "Tuzatish ticket'i yopilgani"
-      - "Bir xil so'rov va tahlilni qayta bajarib, atribut, yo'l va topilma holatini solishtirish"
-      - "Server qayta yuklanishi"
+      - "Administratorning o'zgarish bajarilgani haqidagi yozma tasdig'i va skrinshoti"
+      - "Tuzatish ticket'i yopilib, o'zgarishlar jurnaliga sana bilan kiritilgani"
+      - "O'sha so'rov va tahlilni qayta bajarib, atribut, yo'l va holatni solishtirish"
+      - "Server qayta yuklanib, xizmatlar va foydalanuvchi loginlari xatosiz ishlashi"
     answer: 2
     explain: "Retest dalil bilan: o'sha LDAP so'rov, o'sha graf savoli, o'sha mezon. Ticket holati texnik holatni isbotlamaydi (93-dars)."
   - q: "`dc01` da LDAP signing'ni majburiy qilishdan oldin nima qilish kerak?"
     options:
-      - "Imzosiz LDAP ishlatayotgan mijoz va dasturlarni audit rejimida aniqlash"
-      - "Domenni qayta o'rnatish"
-      - "Hech narsa, darhol yoqiladi"
-      - "Kerberos'ni o'chirish"
+      - "Imzosiz LDAP ishlatayotgan klientlarni audit rejimida aniqlash kerak"
+      - "Domenni qayta o'rnatib, barcha klientlarni boshqatdan domenga ulash"
+      - "Hech narsa: majburiy imzo eski klientlarga ta'sir qilmaydi, darhol yoqiladi"
+      - "Avval `dc01` da Kerberos'ni o'chirib, klientlarni NTLM'ga o'tkazish"
     answer: 0
     explain: "Eski printer, monitoring yoki ilova imzosiz bind qilishi mumkin. Kim buni ishlatayotganini bilmasdan majburlash uzilish beradi."
   - q: "Mijoz `svc_sql` ni gMSA'ga o'tkazolmaydi: dastur qo'llamaydi. To'g'ri javob?"
     options:
-      - "Topilmani yopiq deb belgilash"
-      - "Kompensatsiya: uzun tasodifiy parol, faqat AES, ortiqcha huquqlarni olib tashlash, egasi va qayta ko'rib chiqish sanasi bilan qoldiq riskni yozish"
-      - "Akkauntni o'chirish"
-      - "Parolni hech qachon almashtirmaslik"
+      - "Dastur qo'llamagani uchun topilmani yopiq deb belgilab, hisobotdan chiqarish"
+      - "Kompensatsiya: uzun tasodifiy parol, faqat AES, kam huquq, qoldiq risk"
+      - "Dastur yangilanguncha `svc_sql` akkauntini o'chirib qo'yish va xizmatni to'xtatish"
+      - "Ishlayotgan dasturga tegmaslik uchun parolni bundan keyin almashtirmaslik"
     answer: 1
     explain: "Qoldiq risk ochiq yozilishi kerak. Kompensatsion nazorat (34-dars) asosiy tuzatish bo'lmasa xavfni kamaytiradi va qarorni mijoz qabul qiladi."
   - q: "Reja qatorida qaysi maydon bo'lmasa, u ko'pincha bajarilmaydi?"
     options:
-      - "Rangli belgi"
-      - "Egasi, muddati va tekshirish mezoni"
-      - "Pentesterning ismi"
-      - "CVE raqami"
+      - "Rangli jiddiylik belgisi"
+      - "Egasi, muddati va mezoni"
+      - "Pentesterning ismi va sanasi"
+      - "CVE raqami va CVSS balli"
     answer: 1
     explain: "Egasiz va mezonsiz tavsiya niyat bo'lib qoladi. CVE ko'p AD konfiguratsiya topilmalarida umuman yo'q."
 task:

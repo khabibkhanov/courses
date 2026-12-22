@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`struct Payment { authorized: bool, captured: bool, refunded: bool }` nechta bool kombinatsiyasini ifodalay oladi va bu nima uchun muammo?"
     options:
-      - "3 ta: har bir maydon alohida holat, muammo yo'q"
-      - "6 ta, chunki har maydonning ikki qiymati bor"
-      - "9 ta, chunki bool uch holatli bo'lishi mumkin"
-      - "8 ta, ularning ko'pi ma'nosiz (masalan, to'lanmagan, lekin qaytarilgan) va ularni kod bilan har joyda qo'lda tekshirish kerak"
+      - "3 ta: har bir maydon bitta alohida holatni bildiradi, muammo yo'q"
+      - "6 ta: uchta maydonning har biri ikki qiymatli, ortiqcha joy oladi"
+      - "9 ta: uch maydon bir-biriga ko'paytiriladi va xotira isrof bo'ladi"
+      - "8 ta, ko'pi ma'nosiz (masalan, to'lanmay turib qaytarilgan)"
     answer: 3
     explain: "2 x 2 x 2 = 8 kombinatsiya, ulardan faqat bir nechtasi biznes jihatdan ma'noli. Qolgani tip darajasida taqiqlanmagan, shuning uchun har bir funksiya ularni tekshirishi yoki e'tiborsiz qoldirishi kerak. Enum esa faqat ma'noli holatlarni ifodalaydi."
   - q: "`enum Payment { Pending, Captured { amount_cents: u64 } }` va `let p: Payment = ...;` bo'lsa, `p.amount_cents` nima uchun kompilyatsiya bo'lmaydi?"
     options:
-      - "Chunki maydon `pub` emas"
-      - "Chunki `amount_cents` faqat `Captured` variantida bor: qiymat qaysi variantda ekani match bilan tekshirilmaguncha unga kirib bo'lmaydi (E0609)"
-      - "Chunki `u64` o'qib bo'lmaydi"
-      - "Chunki `p` mutable emas"
+      - "`amount_cents` `pub` deb belgilanmagan, variant maydonlari esa default holatda yopiq"
+      - "Maydon faqat `Captured`da bor, qaysi variant ekani esa match bilan tekshirilmagan"
+      - "`u64` maydonini enum ichidan o'qib bo'lmaydi, uni avval `clone` qilish kerak"
+      - "`p` mutable emas, variant maydoniga murojaat qilish esa `mut` binding talab qiladi"
     answer: 1
     explain: "Enum qiymatida maydonlar variantga bog'langan. Tip darajasida 'Pending holatidagi to'lovning summasi' degan narsa mavjud emas, shuning uchun xato qilib bo'lmaydi. Maydonga match yoki `if let` orqali kiriladi."
   - q: "`fn authorize(self, amount: u64) -> Payment` metodini `let a = p.authorize(100);` bilan chaqirgandan keyin `p` ishlatilsa nima bo'ladi?"
     options:
-      - "Eski holat ham ishlaydi, chunki Rust ichki nusxa oladi"
-      - "Faqat ogohlantirish chiqadi"
-      - "E0382: `self` bilan metod `p`ni ko'chirgan, eski holat yaroqsiz: oldingi holatni tasodifan ishlatib bo'lmaydi"
-      - "Runtime'da `None` qaytadi"
+      - "Eski holat ham ishlaydi: `self` olgan metodga `p`ning ichki nusxasi beriladi"
+      - "Faqat ishlatilgan eski qiymat haqida ogohlantirish chiqadi, kod ishlaydi"
+      - "E0382: `authorize` `p`ni ko'chirgan, eski holat endi yaroqsiz"
+      - "`p` o'rnida `None` qoladi va unga murojaat runtime'da panic keltiradi"
     answer: 2
     explain: "`self` bilan olingan metod qiymatni iste'mol qiladi. Holat o'tishlari uchun bu afzallik: eski holat 'Pending' ekanligini endi hech kim ishlatolmaydi, faqat yangi qiymat qoladi."
   - q: "`Payment::Captured { amount_cents: big @ 1_000_000.., receipt } => ...` pattern'ida `big @ 1_000_000..` nimani anglatadi?"
     options:
-      - "`amount_cents` 1_000_000 yoki undan katta bo'lsa moslashadi va qiymat `big` nomiga bog'lanadi"
-      - "`big` ga 1_000_000 qiymati tayinlanadi"
-      - "`amount_cents` har doim 1_000_000 ga teng bo'lishi kerak"
-      - "Bu sintaksis xatosi: `@` faqat Option bilan ishlaydi"
+      - "Qiymat 1_000_000 yoki undan katta bo'lsa moslashib, `big`ga bog'lanadi"
+      - "`big` nomiga 1_000_000 qiymati tayinlanadi, haqiqiy summa tashlab yuboriladi"
+      - "Faqat summa aynan 1_000_000 bo'lsa moslashadi, `..` esa boshqa maydonlar uchun"
+      - "Qiymat 1_000_000 dan kichik bo'lsa moslashadi va `big`ga bog'lanadi"
     answer: 0
     explain: "`nom @ pattern` qiymatni pattern bilan solishtiradi va moslashganda butun qiymatni `nom`ga bog'laydi. `1_000_000..` yarim ochiq oraliq: 1_000_000 va undan katta."
   - q: "Kutubxona crate'ida `pub enum Error` ga `#[non_exhaustive]` qo'yilgan. Tashqi crate'dagi `match err { Error::A => .., Error::B => .. }` haqida to'g'ri gap qaysi?"
     options:
-      - "Kompilyatsiya bo'ladi, barcha variantlar sanalgan"
-      - "Kompilyatsiya bo'lmaydi: tashqi crate `_` yoki boshqa umumiy arm yozishi shart, chunki kelajakda variant qo'shilishi mumkin"
-      - "Faqat ogohlantirish chiqadi"
-      - "Atribut faqat struct'larga ta'sir qiladi, enum'ga emas"
+      - "Kompilyatsiya bo'ladi: hozir mavjud barcha variantlar sanalgani yetarli"
+      - "Kompilyatsiya bo'lmaydi: tashqi crate'da `_` kabi umumiy arm yozilishi shart"
+      - "Kompilyatsiya bo'ladi, lekin `_` arm yo'qligi haqida ogohlantirish chiqadi"
+      - "Atribut faqat struct'larga ta'sir qiladi, shuning uchun bu `match` o'tadi"
     answer: 1
     explain: "Reference'ga ko'ra `non_exhaustive` kelajakda variant qo'shilishi mumkinligini bildiradi; o'sha crate ichida ta'siri yo'q, boshqa crate'larda esa match wildcard arm talab qiladi. Bu kutubxona muallifiga semver buzmasdan variant qo'shish imkonini beradi."
   - q: "Qaysi holatda enum bilan modellashtirish `bool` yoki `Option` maydonlaridan YOMONROQ tanlov bo'ladi?"
     options:
-      - "Holatlar soni ko'p va har birining ma'lumoti boshqacha bo'lsa"
-      - "Haqiqatan mustaqil ikkita holat (masalan, `is_admin` va `is_active`) bo'lib, ularning hamma kombinatsiyasi ma'noli bo'lsa"
-      - "Holatdan holatga o'tish tartibi qat'iy bo'lsa"
-      - "Variantga qarab turli maydonlar kerak bo'lsa"
+      - "Holatlar ko'p bo'lib, har biriga alohida ma'lumot kerak bo'lganda"
+      - "Ikki holat mustaqil va barcha kombinatsiyalari ma'noli bo'lganda"
+      - "Holatdan holatga o'tish tartibi qat'iy belgilab qo'yilganda"
+      - "Variantga qarab turlicha maydonlar saqlanishi kerak bo'lganda"
     answer: 1
     explain: "Enum noto'g'ri kombinatsiyalarni taqiqlaydi. Agar barcha kombinatsiyalar ma'noli bo'lsa, taqiqlanadigan narsa yo'q: ikki bool oddiyroq va to'g'ri. Uch holatdan ortiq mustaqil o'qlar bo'lsa, enum kombinatsiyalar sonini ko'paytirib yuboradi."
 task:

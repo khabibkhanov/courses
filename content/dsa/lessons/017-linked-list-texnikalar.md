@@ -20,44 +20,44 @@ quiz:
       - "null da"
     answer: 2
     explain: "Boshida slow = fast = 1. Birinchi qadam: slow = 2, fast = 3. Ikkinchi: slow = 3, fast = 5. Uchinchi: fast = 5 va fast.next = 6 null emas, shuning uchun slow = 4, fast = null. Sikl tugaydi, slow 4-tugunda. Juft uzunlikda bu ikkinchi o'rta. Birinchi o'rta kerak bo'lsa shart fast.next !== null && fast.next.next !== null bo'ladi."
-  - q: "Floyd algoritmida tezliklar aynan 1 va 2. Nega 1 va 3 emas (ya'ni fast har qadamda 3 qadam yursa nima bo'lishi mumkin)?"
+  - q: "Floyd algoritmida tezliklar aynan 1 va 2. Nega 1 va 3 emas (ya'ni fast har qadamda 3 qadam yursa, sikl ichida ixtiyoriy boshlang'ich farq bilan nima bo'lishi mumkin)?"
     options:
-      - "1 va 3 da ham hamisha uchrashadi, faqat tezroq"
-      - "1 va 3 xotirani ko'p oladi"
-      - "Fast null'ga tez yetib, sikl topilmaydi"
-      - "Sikl ichida masofa har qadamda 2 ga o'zgaradi va sikl uzunligi juft, masofa toq bo'lsa nolni sakrab o'tadi: ular hech qachon uchrashmasligi mumkin"
+      - "Istalgan boshlang'ich farqda ham albatta uchrashadi, qadam ko'proq"
+      - "1 va 3 da uchinchi pointer kerak bo'lib, O(1) xotira yo'qoladi"
+      - "1 va 3 da fast siklni sakrab o'tib ketadi va null'ga yetib qoladi"
+      - "Masofa har qadamda 2 ga o'zgaradi: ixtiyoriy farqda uchrashish kafolatsiz"
     answer: 3
-    explain: "1 va 2 da sikl ichidagi masofa har qadamda aynan 1 ga o'zgaradi (mod sikl uzunligi), shuning uchun u nolni sakray olmaydi va bir sikldan oshmay uchrashadi. 3 va 1 da masofa 2 ga o'zgaradi: sikl uzunligi juft va masofa toq bo'lsa, masofa hech qachon nolga teng bo'lmaydi. Sikl bor ro'yxatda fast hech qachon null'ga yetmaydi."
+    explain: "1 va 2 da sikl ichidagi masofa har qadamda aynan 1 ga o'zgaradi (mod sikl uzunligi), shuning uchun u nolni sakray olmaydi va istalgan boshlang'ich farqda bir sikldan oshmay uchrashadi. 1 va 3 da masofa 2 ga o'zgaradi: sikl uzunligi juft va masofa toq bo'lsa, masofa hech qachon nolga teng bo'lmaydi. Ikkalasi head'dan birga boshlasa, 1 va 3 ham uchrashadi, lekin bu boshlang'ich holatga bog'liq. Sikl bor ro'yxatda fast hech qachon null'ga yetmaydi."
   - q: "reverseList da `curr.next = prev` qatori `const next = curr.next` dan OLDIN yozilsa nima bo'ladi?"
     options:
-      - "Hech narsa: natija o'zgarmaydi"
-      - "Ro'yxatning davomi yo'qoladi: curr.next ni yozib bo'lgach keyingi tugunga havola qolmaydi, ro'yxat bir tugundan keyin uziladi"
-      - "Ro'yxat sikl bo'lib qoladi va dastur to'xtamaydi"
-      - "Xato: TypeScript kompilyatsiya qilmaydi"
+      - "Hech narsa: next qiymati curr.next yozilgandan keyin ham saqlanib qoladi"
+      - "Ro'yxatning davomiga havola yo'qoladi va u birinchi tugundayoq uziladi"
+      - "Ro'yxat sikl bo'lib qoladi: curr o'ziga ulanadi va while to'xtamaydi"
+      - "TypeScript xato beradi: next e'lon qilinishidan oldin curr.next o'zgargan"
     answer: 1
-    explain: "curr.next hozircha yagona havola bo'lib, ro'yxatning qolgan qismiga ishora qiladi. Uni prev bilan almashtirsak va keyingi tugunni oldindan saqlamagan bo'lsak, qolgan tugunlarga yetib bo'lmaydi. Shuning uchun tartib: next = curr.next, curr.next = prev, prev = curr, curr = next."
+    explain: "curr.next hozircha yagona havola bo'lib, ro'yxatning qolgan qismiga ishora qiladi. Uni prev bilan almashtirsak va keyingi tugunni oldindan saqlamagan bo'lsak, qolgan tugunlarga yetib bo'lmaydi: next = curr.next endi prev ni (birinchi qadamda null) oladi. Shuning uchun tartib: next = curr.next, curr.next = prev, prev = curr, curr = next."
   - q: "Ikki saralangan ro'yxatni (uzunliklari n va m) sentinel va tail bilan birlashtirish uchun vaqt va qo'shimcha xotira qancha?"
     options:
-      - "O(n + m) vaqt, O(1) qo'shimcha xotira: mavjud tugunlar qayta ulanadi"
-      - "O(n * m) vaqt"
-      - "O((n + m) log(n + m)) vaqt, chunki saralash kerak"
-      - "O(n + m) vaqt va O(n + m) xotira: yangi tugunlar yaratiladi"
+      - "O(n + m) vaqt, O(1) xotira: tugunlar qayta ulanadi"
+      - "O(n * m) vaqt: har tugun ikkinchi ro'yxatni yuradi"
+      - "O((n + m) log(n + m)) vaqt: natija saralanadi"
+      - "O(n + m) vaqt va xotira: tugunlar nusxalanadi"
     answer: 0
     explain: "Har qadamda ikki ro'yxat boshidan kichigini tail'ga ulaymiz va oldinga siljiymiz: jami n + m qadam. Yangi tugun yaratilmaydi, faqat next havolalari o'zgaradi, shuning uchun qo'shimcha xotira O(1) (sentinel va bir necha havola). Ro'yxatlar allaqachon saralangan, saralash kerak emas."
   - q: "Floyd algoritmida pointer'lar uchrashgach, slow ni head'ga qaytarib ikkalasini 1 qadamdan yurgizsak, ular qayerda uchrashadi va nega?"
     options:
-      - "Sikl boshida: head dan sikl boshigacha masofa mu, uchrashuv nuqtasidan sikl boshigacha masofa (mod lambda) ham mu"
-      - "Sikl o'rtasida"
-      - "Hamisha head'da"
-      - "Ro'yxat oxirida"
+      - "Sikl boshida: head ham, uchrashuv nuqtasi ham undan mu qadam (mod lambda)"
+      - "Sikl o'rtasida: uchrashuv nuqtasi sikl boshidan doim lambda/2 narida bo'ladi"
+      - "head'da: k qadam lambda ga karrali, shuning uchun ikkalasi boshga qaytib keladi"
+      - "Ro'yxat oxirida: ikkala pointer oxirgi tugunga bir paytda yetadi"
     answer: 0
     explain: "Uchrashguncha slow k qadam yurgan, fast 2k, ularning farqi k sikl uzunligi lambda ning karrali. Uchrashuv nuqtasi sikl boshidan (k - mu) mod lambda uzoqlikda, ya'ni sikl boshiga yetish uchun yana mu qadam kerak (mod lambda). Head'dan sikl boshigacha ham mu qadam. Ikkalasi bir tezlikda yursa mu qadamdan keyin sikl boshida uchrashadi."
   - q: "n = 100 000 tugunli ro'yxatni teskarilash uchun rekursiv yechim (reverse(head.next), keyin ulash) nima uchun xavfli?"
     options:
-      - "Rekursiv yechim har doim noto'g'ri natija beradi"
-      - "Rekursiya chuqurligi n ga teng: call stack chegarasi oshib RangeError berishi mumkin; iterativ yechim O(1) xotira ishlatadi"
-      - "Rekursiv yechim O(n^2) vaqt oladi"
-      - "Rekursiya linked list bilan ishlamaydi"
+      - "Rekursiv yechim uzun ro'yxatda tugunlarning bir qismini yo'qotib qo'yadi"
+      - "Chuqurlik n ga teng: call stack to'lib, RangeError chiqishi mumkin"
+      - "Rekursiv yechim har qaytishda ro'yxatni qayta yuradi: O(n^2) vaqt"
+      - "Linked list havolalarini rekursiya ichida o'zgartirib bo'lmaydi"
     answer: 1
     explain: "Rekursiv teskarilash to'g'ri, lekin n ta ichma-ich chaqiruv ochadi: stack chuqurligi O(n), JavaScript'da cheklangan (32-dars). Iterativ usul faqat uchta havola ishlatadi. Vaqt ikkala usulda ham O(n)."
 task:

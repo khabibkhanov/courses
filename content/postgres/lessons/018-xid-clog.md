@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "Katta jadval COPY bilan yuklandi, hech narsa o'zgartirilmadi. Birinchi SELECT count(*) shu jadvalning ko'p sahifasini iflos qildi va WAL yozdi. Sabab nima?"
     options:
-      - "SELECT tuple'larning xmin va xmax'ini hint bit sifatida yangilaydi: qaysi tranzaksiya commit bo'lganini birinchi o'qigan so'rov tuple'ga yozib qo'yadi, sahifa iflos bo'ladi"
-      - "SELECT jadvalning statistikasini yangilaydi va bu sahifalarni yozadi"
-      - "Checkpointer birinchi o'qishda jadvalni qayta yozadi"
-      - "Planner natijani keshlash uchun sahifalarni diskka chiqaradi"
+      - "SELECT hint bit qo'yadi: commit holatini tuple'ga yozib, sahifani iflos qiladi"
+      - "SELECT jadval statistikasini yangilab, uni jadvalning o'z sahifalariga yozib qo'yadi"
+      - "Checkpointer yangi jadvalni birinchi o'qishda to'liq qayta yozib, WAL'ga tushiradi"
+      - "Planner natijani keyingi so'rov uchun keshlab, sahifalarni diskka chiqarib yuboradi"
     answer: 0
     explain: "Yangi tuple'larda commit holati hint bit'larda yo'q. Birinchi o'quvchi pg_xact'dan natijani bilib, tuple'ga HEAP_XMIN_COMMITTED qo'yadi (MarkBufferDirtyHint). Data checksums yoqilgan bo'lsa (19 da initdb default'i) sahifadagi birinchi hint o'zgarishi checkpoint'dan keyin full page image sifatida WAL'ga yoziladi. Statistikani yangilash SELECT'ning ishi emas, checkpointer esa jadvalni qayta yozmaydi."
   - q: "pg_xact har xid uchun 2 bit saqlaydi. autovacuum_freeze_max_age default'i (200 million) chegarasida pg_xact qancha joy egallaydi?"
     options:
-      - "200 million bayt: har xid uchun 1 bayt"
-      - "400 MB: har xid uchun 2 bayt"
-      - "50 million bayt: har bayt 4 ta tranzaksiya holatini saqlaydi"
-      - "1 GB: butun 32 bitli xid maydoni uchun"
+      - "200 million bayt atrofida: har bir xid uchun 1 bayt"
+      - "400 million bayt atrofida: har bir xid uchun 2 bayt"
+      - "50 million bayt atrofida: har baytda 4 ta xid holati"
+      - "1 GB atrofida: 32 bitli butun xid maydoni uchun"
     answer: 2
     explain: "CLOG_BITS_PER_XACT = 2, ya'ni bir baytda 4 ta xid holati. 200 000 000 / 4 = 50 000 000 bayt. Bundan kattasi bo'lmasligi sababi: VACUUM xid'larni muzlatgach pg_xact'ning eski qismi o'chiriladi (hujjatdagi aynan shu sabab default 200 million kichik tanlangan)."
   - q: "Tuple'ning xmin'i boshqa tranzaksiyaga tegishli. Ko'rinish tekshiruvi nega avval snapshot/ProcArray'ni, keyin pg_xact'ni ko'radi, teskarisi emas?"
     options:
-      - "ProcArray tezroq, pg_xact esa har doim diskdan o'qiladi"
-      - "Commit avval pg_xact'da belgilanadi, keyin ProcArray'dan chiqariladi. Agar faqat pg_xact'ga qarasak, hali snapshot'lar uchun 'ishlayapti' hisoblanadigan tranzaksiyani committed deb ko'rib, ilova darajasida nomuvofiqlik hosil qilamiz"
-      - "pg_xact faqat aborted holatni saqlaydi"
-      - "ProcArray'da hamma tranzaksiyaning natijasi bor"
+      - "ProcArray xotirada va tez, pg_xact esa har murojaatda diskdan o'qiladi, gap tezlikda"
+      - "pg_xact'ga avval yoziladi: teskari tartib 'ishlayotgan'ni committed deb ko'rardi"
+      - "pg_xact aborted holatini saqlaydi, committed ekanini esa ProcArray'ning o'zi aytadi"
+      - "ProcArray har tranzaksiyaning yakuniy natijasini saqlaydi, pg_xact esa uning zaxirasi"
     answer: 1
     explain: "heapam_visibility.c sharhi: xact.c commit/abort'ni pg_xact'ga ProcArray'dan o'chirishdan oldin yozadi. Shu oraliqda TransactionIdIsInProgress ham, TransactionIdDidCommit ham true. Faqat pg_xact'ga qarasak, snapshot hali 'ishlayapti' deb hisoblagan tranzaksiyani committed deb ko'rib, snapshot ichida nomuvofiq natija chiqar edi. Shuning uchun tartib qat'iy: avval 'ishlayaptimi', keyin 'commit bo'ldimi'."
   - q: "synchronous_commit = off bilan commit qilingan tranzaksiyaning tuple'lariga birinchi o'quvchi HEAP_XMIN_COMMITTED qo'yishi mumkinmi?"
     options:
-      - "Ha, har doim: commit pg_xact'da belgilangan, shuning uchun hint qo'yiladi"
-      - "Yo'q: asinxron commit tufayli hint hech qachon qo'yilmaydi"
-      - "Faqat checkpoint'dan keyin"
-      - "Faqat commit yozuvi WAL'da diskka flush bo'lgandan keyin (yoki sahifaning LSN'i commit LSN'idan yangi bo'lsa); aks holda hint keyingi tekshiruvga qoldiriladi"
+      - "Ha, darhol: commit pg_xact'da belgilangan, hint uchun shuning o'zi yetarli"
+      - "Yo'q: asinxron commit qilingan tranzaksiya tuple'lariga hint bit qo'yilmaydi"
+      - "Ha, lekin keyingi checkpoint tugaganidan keyin, undan oldin qo'yilmaydi"
+      - "Ha, lekin commit WAL'i flush bo'lgach yoki sahifa LSN'i undan yangi bo'lsa"
     answer: 3
     explain: "Commit hint'i sahifada diskka commit yozuvidan oldin tushib qolsa, crash'dan keyin sahifa 'committed' deydi, WAL esa commit'ni bilmaydi. SetHintBitsExt shuning uchun XLogNeedsFlush(commitLSN) ni tekshiradi va hint'ni keyinga qoldiradi. Abort hint'ini esa har doim qo'yish mumkin."
   - q: "heap_tuple_infomask_flags natijasida combined_flags ustunida HEAP_XMIN_FROZEN ko'rindi, raw_flags da esa HEAP_XMIN_COMMITTED va HEAP_XMIN_INVALID ikkalasi bor. Bu nimani bildiradi?"
     options:
-      - "Tuple muzlatilgan: ikkala xmin bit'i birga 'frozen' ma'nosini beradi, xmin'ning haqiqiy qiymati esa tuple'da saqlanib qoladi, lekin tekshirilmaydi"
-      - "Tuple buzilgan: ikki qarama-qarshi bit bir vaqtda bo'lmasligi kerak"
-      - "Tuple'ni ikki tranzaksiya yaratgan"
-      - "Tuple o'chirilgan va qayta tiklangan"
+      - "Tuple muzlatilgan: ikki bit birga 'frozen' degan ma'noni beradi"
+      - "Tuple buzilgan: bu ikki qarama-qarshi bit birga turmasligi kerak"
+      - "Tuple'ni ikki tranzaksiya yozgan: biri commit, biri abort bo'lgan"
+      - "Tuple o'chirilgan, keyin o'chirgan tranzaksiya abort bo'lib tiklangan"
     answer: 0
     explain: "htup_details.h: HEAP_XMIN_FROZEN = HEAP_XMIN_COMMITTED | HEAP_XMIN_INVALID. Alohida bit sifatida bu holat ma'nosiz, shuning uchun kombinatsiya 'xmin hamma snapshot uchun committed va ko'rinadi' degan ma'no uchun olingan. Tuple'dagi xmin raqami saqlanadi (laboratoriyada 664 qoldi), ko'rinish esa bit'lardan hal qilinadi (32-darsda)."
   - q: "Server tranzaksiya ichida crash bo'ldi. Qayta ishga tushgandan keyin pg_xact_status() shu tranzaksiya xid'i uchun nima qaytaradi?"
     options:
-      - "in progress, chunki pg_xact'da holat hali '00'"
-      - "NULL, chunki crash'dan keyin xid unutiladi"
-      - "aborted: tranzaksiya ProcArray'da yo'q va committed emas, shuning uchun 'abort yoki crash' deb hisoblanadi"
-      - "committed, chunki WAL replay hamma narsani commit qiladi"
+      - "in progress: crash paytida holat yozilmagan va pg_xact'da hali '00' turibdi"
+      - "NULL: crash'dan keyin tugallanmagan xid unutiladi va uning holati saqlanmaydi"
+      - "aborted: tranzaksiya endi ishlamayapti va pg_xact'da committed deb belgilanmagan"
+      - "committed: recovery WAL'ni qayta o'ynaganda undagi hamma o'zgarishni commit qiladi"
     answer: 2
     explain: "pg_xact_status avval TransactionIdIsInProgress'ni, keyin TransactionIdDidCommit'ni tekshiradi, qolgan hammasi 'aborted'. Crash bo'lgan tranzaksiya pg_xact'da hech qachon committed bo'lmagan va endi hech qaysi backend'da ishlamayapti. Shu 'yo'qotish orqali topish' tamoyili ko'rinish qoidalarida ham ishlaydi."
   - q: "Ilova COMMIT yuborganda ulanish uzildi: commit bo'ldimi yoki yo'qmi, noma'lum. Bunda nima qilish mumkin?"
     options:
-      - "Tranzaksiyani darhol qayta bajarish: ikki marta commit zarar qilmaydi"
-      - "BEGIN'dan keyin xid'ni (pg_current_xact_id) saqlab qo'yib, qayta ulangach pg_xact_status(xid) bilan holatini tekshirish"
-      - "Hech narsa, buni aniqlab bo'lmaydi"
-      - "Jadvaldagi hamma qatorni taqqoslash"
+      - "Tranzaksiyani darhol qayta yuborish: ikkinchi commit'ni PostgreSQL o'zi inkor qiladi"
+      - "Xid'ni yozishdan oldin saqlab, qayta ulangach `pg_xact_status(xid)` bilan tekshirish"
+      - "Hech narsa: ulanish uzilgach tranzaksiya natijasini server tomonda aniqlab bo'lmaydi"
+      - "Server logidan oxirgi `COMMIT` qatorini qidirib, uni shu tranzaksiya deb qabul qilish"
     answer: 1
     explain: "pg_xact_status hujjatda aynan shu holat uchun tavsiya etilgan: u committed, aborted yoki in progress qaytaradi (xid yetarlicha yangi bo'lsa). Qayta bajarish idempotent bo'lmasa, qo'sh to'lovga olib keladi. Xid'ni yozuvdan oldin ilovaga qaytarib olish kerak: tranzaksiya yozishga ulgurgandan keyin pg_current_xact_id() bir xil xid'ni beradi."
 task:

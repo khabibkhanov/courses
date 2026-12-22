@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Kod har metrikani `float64(s.Value.Uint64())` bilan o'qiydi. `/cpu/classes/gc/total:cpu-seconds` ni o'qiganda nima bo'ladi?"
     options:
-      - "0 qaytadi, chunki metrika float"
-      - "Qiymat butun songa yaxlitlanadi"
-      - "Runtime panic: `called Uint64 on non-uint64 metric value`; metrika kindini `Value.Kind()` bilan tekshirish kerak"
-      - "Kompilyatsiya xatosi"
+      - "0 qaytadi, chunki metrika turi float64 bo'lsa, `Uint64()` nol qiymat beradi"
+      - "Qiymatning kasr qismi tashlanadi va butun soniyalar soni qaytariladi"
+      - "`Uint64()` panic qiladi, chunki metrika float64; `Value.Kind()` tekshiriladi"
+      - "Kompilyatsiya xatosi: compiler metrika nomidan uning turini aniqlaydi"
     answer: 2
     explain: "Value accessor'lari kind mos kelmasa panic qiladi (darsdagi starter aynan shu panikani berdi). Metrika kindi o'zgarmasligi kafolatlangan, lekin turli metrikalar turli kindda: uint64, float64, gistogramma. Mavjud bo'lmagan nom KindBad beradi."
   - q: "`/gc/cycles/total:gc-cycles` joriy qiymati 12345. Oxirgi daqiqada GC tezlashganmi yoki yo'qmi, shundan bilish mumkinmi?"
     options:
-      - "Yo'q: bu kumulyativ hisoblagich, oxirgi daqiqa uchun ikki o'lchov ayirmasi kerak (yoki monitoring tizimining rate funksiyasi)"
-      - "Ha: qiymat har sekund nolga qaytadi"
-      - "Ha: katta qiymat tez GC degani"
-      - "Yo'q: GC sikllarini umuman kuzatib bo'lmaydi"
+      - "Yo'q: bu kumulyativ hisoblagich, tezlikni bilish uchun ikki o'lchovning ayirmasi kerak"
+      - "Ha: hisoblagich har sekundda nolga qaytadi, shuning uchun u tezlikni ko'rsatadi"
+      - "Ha: 12345 kabi katta qiymatning o'zi GC so'nggi daqiqada tezlashganini bildiradi"
+      - "Yo'q: GC sikllarini runtime metrikalari orqali umuman kuzatib bo'lmaydi"
     answer: 0
     explain: "Description.Cumulative bu o'sib boruvchi hisoblagich ekanini bildiradi (Go 1.24.7 da 92 metrikadan 65 tasi shunday). Dastur boshidan beri jami sonning o'zi tezlik haqida gapirmaydi; oyna ayirmasi kerak (57-darsdagi `diff`)."
   - q: "Servisda goroutine `nil` map'ga yozib panic qildi, boshqa goroutine kanalda bloklangan. `GOTRACEBACK` o'rnatilmagan. Chiqishda nima bo'ladi?"
     options:
-      - "Barcha goroutine'lar va runtime ichki goroutine'lari chiqadi"
-      - "Hech narsa chiqmaydi, faqat chiqish kodi 2"
-      - "Faqat bloklangan goroutine chiqadi"
-      - "Faqat panic qilgan goroutine'ning stack'i (runtime ichki kadrlarsiz) chiqadi; boshqa goroutine'lar uchun `GOTRACEBACK=all` kerak"
+      - "Barcha foydalanuvchi va runtime ichki goroutine'larining stack'lari chiqadi"
+      - "Stack umuman chiqmaydi, jarayon faqat 2 chiqish kodi bilan tugaydi"
+      - "Faqat kanalda bloklangan goroutine'ning stack'i chiqadi, chunki u osilib qolgan"
+      - "Faqat panic qilgan joriy goroutine'ning stack'i chiqadi, boshqalari yo'q"
     answer: 3
     explain: "pkg runtime: default `single`, joriy goroutine stack'i chop etiladi va jarayon 2 kod bilan tugaydi. Darsdagi tajribada default 8 qator, `all` 14 qator (bloklangan `poll` goroutine'i qo'shildi), `system` 84 qator, `none` 2 qator berdi."
   - q: "Production'da `fatal error: concurrent map writes` chiqdi. To'g'ri javob qaysi?"
     options:
-      - "`recover()` bilan ushlash va davom etish"
-      - "Bu panic emas, runtime'ning fatal xatosi: recover ushlamaydi. Map'ga kirishni sinxronlash (mutex, `sync.Map` yoki egalik bitta goroutine'da) va `-race` bilan sinash kerak"
-      - "GOGC ni oshirish"
-      - "`GOTRACEBACK=none` o'rnatish"
+      - "Handler'ga `recover()` li middleware qo'shib xatoni ushlash va so'rovni davom ettirish kerak"
+      - "Bu fatal xato, recover ushlamaydi: map'ga kirishni sinxronlash va `-race` bilan sinash kerak"
+      - "Bu GC bosimi belgisi: GOGC ni oshirib sikllarni kamaytirsangiz, to'qnashuv yo'qoladi"
+      - "`GOTRACEBACK=none` o'rnatish kerak: shunda runtime bu xatoda jarayonni to'xtatmaydi"
     answer: 1
     explain: "Darsdagi tajribada 3 ishga tushirishning hammasida shu fatal xato chiqdi va jarayon 2 kod bilan tugadi. Runtime nosoz holatni aniqlaganda dasturni davom ettirish xavfli, shuning uchun u ushlanmaydigan `throw`. Aniqlash tasodifiy: har ishga tushirishda ushlanmasligi mumkin, shu uchun race detector kerak."
   - q: "Dashboard'da `/cpu/classes/gc/total:cpu-seconds` o'sish tezligi `top` dagi jarayon CPU foizining 70 foizini beryapti, lekin `top` GC'siz ham yuqori. Nega bu to'g'ridan-to'g'ri solishtirib bo'lmaydi?"
     options:
-      - "Metrika noto'g'ri ishlaydi"
-      - "top faqat bitta yadroni sanaydi"
-      - "Hujjat /cpu/classes metrikalarini overestimate deb ataydi va ularni faqat boshqa /cpu/classes metrikalari bilan solishtirishni tavsiya qiladi, tizim CPU vaqti bilan emas"
-      - "GC CPU'si metrikaga ikki marta qo'shiladi"
+      - "Metrika noto'g'ri hisoblanadi, shuning uchun uni hech narsa bilan solishtirib bo'lmaydi"
+      - "`top` faqat bitta yadroni sanaydi, metrika esa barcha yadrolar vaqtini qo'shib beradi"
+      - "/cpu/classes qiymatlari overestimate, ular faqat o'zaro solishtiriladi"
+      - "GC CPU'si metrikaga ikki marta qo'shiladi, shuning uchun uni avval ikkiga bo'lish kerak"
     answer: 2
     explain: "pkg-runtime-metrics: bu metrikalar taxmin va ortiqcha baholanishi mumkin, tizim CPU o'lchovlari bilan to'g'ridan-to'g'ri solishtirib bo'lmaydi. GC ulushi sifatida `/cpu/classes/gc/total` ni `/cpu/classes/total` ga nisbatan oling."
   - q: "Kod `/sched/goroutines/waiting:goroutines` ni o'qiydi. Go 1.24.7 da `Sample.Value.Kind()` nima qaytaradi va xavfsiz yondashuv qaysi?"
     options:
-      - "`KindBad`, chunki bu metrika Go 1.24.7 da yo'q (yangi hujjatda bor); xavfsiz kod `metrics.All()` dan mavjud nomlarni olib, `KindBad` ni tashlab ketadi"
-      - "`KindUint64` va qiymat 0"
-      - "Panic"
-      - "Xato qiymati bilan `error`"
+      - "`KindBad`, chunki metrika bu versiyada yo'q; nomlarni `metrics.All()` dan olish kerak"
+      - "`KindUint64` va 0 qiymat; noma'lum metrikani nolga teng deb qabul qilish xavfsiz"
+      - "Darhol panic bo'ladi; `metrics.Read` chaqiruvini `recover()` bilan o'rash kerak"
+      - "`KindFloat64` va NaN; qiymatni ishlatishdan oldin `math.IsNaN` bilan tekshirish kerak"
     answer: 0
     explain: "Darsdagi tajribada bu nom, `/gc/cleanups/queued:cleanups` va `/gc/finalizers/queued:finalizers` Go 1.24.7 da KindBad berdi (92 metrika ichida yo'q), mavjudlari esa o'z kindida o'qildi. Paket hujjati ham mavjud metrikalarni `All()` bilan aniqlashni tavsiya qiladi."
 task:

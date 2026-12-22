@@ -16,42 +16,42 @@ sources:
 quiz:
 - q: Overlay sifatida VXLAN ishlatiladigan klasterda pod'lar orasida `ping` va kichik so'rovlar ishlaydi, lekin 1400 baytdan katta javoblar osilib qoladi. Overlay interfeysi MTU'si 1500, underlay MTU'si ham 1500. Eng ehtimoliy sabab?
   options:
-  - VXLAN UDP 4789 port'i firewall'da yopilgan, shuning uchun katta paketlar o'tmaydi
-  - VNI 24 bit bo'lgani uchun katta paketlar kesiladi
-  - 'Ichki 1500 baytli paketga 50 bayt tashqi header qo''shiladi va 1550 baytli tashqi paket underlay''ga sig''maydi: overlay MTU''si 1450 bo''lishi kerak'
-  - TCP VXLAN ichida ishlay olmaydi, faqat UDP va ICMP o'tadi
+  - "VXLAN'ning UDP 4789 port'i firewall'da yopiq, shuning uchun katta paket o'tmaydi"
+  - "VNI 24 bitli bo'lgani uchun VXLAN ichidagi katta frame'lar kesilib qoladi"
+  - "Tashqi header 50 bayt qo'shadi, shu sabab overlay MTU'si 1450 bo'lishi kerak"
+  - "TCP VXLAN ichida katta segment yubora olmaydi, UDP va ICMP esa muammosiz o'tadi"
   answer: 2
   explain: 'Port yopiq bo''lsa kichik paketlar ham o''tmasdi. VNI maydoni 24 bit va paket uzunligiga aloqasi yo''q. TCP VXLAN ichida muammosiz ishlaydi, chunki VXLAN Ethernet frame''ni tashiydi. To''g''ri javob: tunnel 50 bayt qo''shadi (20 IPv4 + 8 UDP + 8 VXLAN + 14 ichki Ethernet), 1500 baytli ichki paket 1550 bo''ladi. Kichik paketlar sig''adi, katta segmentlar tashlanadi yoki fragmentatsiyaga uchraydi.'
 - q: Underlay interfeysida `tcpdump -i eth0 -nn 'udp port 4789'` ichki paketning IP manzillari va ICMP echo'ni ochiq ko'rsatdi. Bundan nima xulosa qilinadi?
   options:
-  - 'VXLAN ma''lumotni shifrlamaydi va autentifikatsiya qilmaydi: underlay''ga kirgan kishi overlay trafigini o''qiy oladi'
-  - tcpdump VXLAN kalitini avtomatik topib, paketni ochgan
-  - Bu faqat laboratoriyada bo'ladi, production VXLAN har doim shifrlangan
-  - Ichki paket ochiq ko'rinishi uchun VNI 0 bo'lishi kerak edi
+  - "VXLAN shifrlamaydi: underlay'ga kirgan har qanday kishi overlay trafigini o'qiydi"
+  - "tcpdump VXLAN kalitini paketlardan avtomatik topib, ichki frame'ni deshifrlagan"
+  - "Bu laboratoriyaga xos: production'dagi VXLAN standart holatda shifrlangan bo'ladi"
+  - "Shifrlash VNI bilan yoqiladi: ichki paket ochiq ko'rindi, demak VNI 0 qo'yilgan"
   answer: 0
   explain: 'VXLAN (RFC 7348) faqat inkapsulatsiya formati: shifrlash yo''q. tcpdump kalit ishlatmaydi, faqat VXLAN header''ini tanib ichki frame''ni ochadi. Production''da ham VXLAN o''zi shifrlanmaydi; himoya uchun IPsec yoki WireGuard ichida yuritiladi. VNI ko''rinish bilan bog''liq emas.'
 - q: Telefon Wi-Fi'dan mobil tarmoqqa o'tdi va tashqi IP manzili o'zgardi. WireGuard server qanday qilib yangi manzilni biladi?
   options:
-  - Telefon yangi handshake'ni majburiy ravishda 120 soniyadan keyin boshlaydi, shu vaqtgacha tunnel ishlamaydi
-  - Server peer'ning IP manzilini DNS orqali qayta so'raydi
-  - Administrator endpoint'ni qo'lda yangilashi kerak
-  - Eng so'nggi muvaffaqiyatli autentifikatsiyadan o'tgan paketning tashqi manba IP va UDP porti peer endpoint'i qilib yoziladi
+  - "Telefon 120 soniyalik rekey'ni kutadi: endpoint faqat yangi handshake'da almashadi"
+  - "Server peer nomini DNS orqali qayta so'rab, undan yangi tashqi manzilni oladi"
+  - "Administrator server konfiguratsiyasidagi Endpoint qatorini qo'lda yangilaydi"
+  - "Autentifikatsiyadan o'tgan so'nggi paketning manba IP va porti endpoint bo'ladi"
   answer: 3
   explain: Maqolaga (2.1-bo'lim) ko'ra endpoint har bir to'g'ri autentifikatsiyadan o'tgan paket bilan yangilanadi. 120 s - qayta kalit almashish (Rekey-After-Time), endpoint o'zgarishi bilan bog'liq emas. DNS yoki qo'lda yangilash kerak emas. Soxta paket endpoint'ni o'zgartira olmaydi, chunki autentifikatsiyadan o'tmaydi.
 - q: VXLAN'da VNI 24 bit, 802.1Q VLAN identifikatori esa 12 bit. Bu amalda nimani anglatadi?
   options:
-  - VXLAN paketlari VLAN'dan 12 bayt uzunroq
-  - VXLAN 2^24 = 16 777 216 ta virtual tarmoqni ajrata oladi, VLAN esa 4094 tadan ko'p emas (ko'p-ijarachili datacenter uchun muhim)
-  - VXLAN tezligi VLAN'dan 2^12 marta yuqori
-  - VNI qiymati MAC manzilga ko'chiriladi
+  - "VXLAN frame'lari VLAN tegli frame'lardan atigi 12 bayt uzunroq bo'ladi"
+  - "VXLAN 2^24 (16,7 mln) segmentni ajratadi, VLAN esa ko'pi bilan 4094 tasini"
+  - "VXLAN o'tkazish tezligi VLAN'nikidan nazariy jihatdan 2^12 marta yuqori"
+  - "VNI MAC manzilning 24 bitli qismiga yozilib, switch jadvalida qidiriladi"
   answer: 1
   explain: 'Identifikator uzunligi faqat nechta alohida segment ajratish mumkinligini belgilaydi, tezlik yoki paket uzunligini emas. VXLAN header''ning o''zi 8 bayt, 12 bayt farq degan narsa yo''q. VNI MAC manzilga aloqador emas: u VXLAN header ichida alohida maydon.'
 - q: Sizdan IPsec VPN'ni firewall orqali o'tkazish so'raldi. NAT ortidagi klient ulanmayapti. Qaysi filtr bilan trafikni ushlab tekshirgan to'g'ri?
   options:
-  - '`tcpdump ''tcp port 500''`, chunki IKE TCP ishlatadi'
-  - '`tcpdump ''udp port 4789''`, chunki ESP ham shu portda yuradi'
-  - '`tcpdump ''icmp''`, chunki IPsec ICMP orqali kalit almashadi'
-  - '`tcpdump ''esp or udp port 500 or udp port 4500''`: ESP IP protokol 50 da, IKE va NAT-T UDP 500/4500 da'
+  - "`tcpdump 'tcp port 500'`: IKE kalit almashuvi ham, ESP ham TCP 500 da"
+  - "`tcpdump 'udp port 4789'`: NAT ortidagi ESP shu UDP port ichida yuradi"
+  - "`tcpdump 'icmp'`: IPsec kalit almashuvi va ulanish nazorati ICMP orqali"
+  - "`tcpdump 'esp or udp port 500 or udp port 4500'`: ESP, IKE va NAT-T uchun"
   answer: 3
   explain: IKE UDP 500 (NAT aniqlansa 4500) da, ESP o'zi IP protokol 50, NAT ortida esa UDP 4500 ichiga o'raladi. 4789 - VXLAN porti. IPsec kalit almashish uchun ICMP ishlatmaydi. TCP port 500 IKE'ga tegishli emas.
 - q: WireGuard ichida 1440 baytli IPv4 paket yuboryapsiz, underlay MTU 1500, tashqi IP IPv4. Tashqi paket qanchaga teng va u sig'adimi?

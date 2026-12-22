@@ -4,10 +4,10 @@
     {
       "q": "api.example.com ning hozirgi TTL i 86 400 s. Ertaga soat 10:00 da servisni yangi IP ga ko'chirish rejalashtirilgan. Eng to'g'ri harakat qaysi?",
       "options": [
-        "Ertaga 10:00 da TTL ni 60 s ga tushirib, darhol IP ni almashtirish",
-        "Bugun, kamida 24 soat oldin, TTL ni 60 s ga tushirish, ertaga IP ni almashtirish va eski serverni bir muddat ishlatib turish",
-        "TTL ni o'zgartirmasdan IP ni almashtirish, resolver lar o'zi yangilanadi",
-        "TTL ni 0 qilish"
+        "Ertaga 10:00 da TTL ni 60 s ga tushirib, shu zahoti IP ni yangisiga almashtirish",
+        "24+ soat oldin TTL ni 60 s qilish, keyin IP almashtirib, eski serverni ushlab turish",
+        "TTL ga tegmasdan 10:00 da IP ni almashtirish, resolver lar o'zi darhol yangilanadi",
+        "Ko'chirish paytida TTL ni 0 qilib, IP almashgach eski serverni darhol o'chirish"
       ],
       "answer": 1,
       "why": "Resolver lar eski yozuvni eski TTL davomida ushlaydi. TTL ni oldindan pasaytirish kerak, eski server esa TTL ni hurmat qilmaydigan klientlar uchun qoladi."
@@ -15,10 +15,10 @@
     {
       "q": "Yangi subdomen yaratishdan oldin unga so'rov yuborildi va NXDOMAIN olindi. Subdomen yaratilgach, ba'zi foydalanuvchilar hali ham uni topa olmayapti. Sababi?",
       "options": [
-        "DNSSEC xatosi",
-        "Negative caching: NXDOMAIN javobi SOA dagi qiymatga ko'ra cache da qolgan",
-        "Anycast marshruti o'zgargan",
-        "TCP handshake muvaffaqiyatsiz"
+        "DNSSEC xatosi: yangi subdomen yozuvi hali imzolanmagan deb rad etilmoqda",
+        "Negative caching: NXDOMAIN javobi SOA dagi muddatgacha cache da turibdi",
+        "Anycast marshruti o'zgarib, ba'zi so'rovlar eski nom serveriga bormoqda",
+        "Yangi subdomen IP siga TCP handshake ba'zi tarmoqlarda muvaffaqiyatsiz"
       ],
       "answer": 1,
       "why": "RFC 2308 ga ko'ra 'nom yo'q' javobi ham cache lanadi; uning TTL i SOA MINIMUM va SOA TTL ining kichigi."
@@ -32,10 +32,10 @@
     {
       "q": "Nega anycast DNS uchun ayniqsa mos?",
       "options": [
-        "DNS faqat TCP orqali ishlaydi",
-        "DNS so'rovlari asosan bitta paketli UDP so'rov-javob, shuning uchun marshrut o'zgarishi ulanishni buzmaydi, va yaqin PoP latency ni kamaytiradi",
-        "Anycast DNS javoblarini shifrlaydi",
-        "Anycast TTL ni keraksiz qiladi"
+        "DNS faqat TCP orqali ishlaydi, anycast esa uzun TCP sessiyalarini barqaror ushlaydi",
+        "DNS asosan qisqa UDP so'rov-javob: marshrut o'zgarsa uzilmaydi, yaqin PoP latency ni kamaytiradi",
+        "Anycast DNS javoblarini yo'lda shifrlaydi, shuning uchun ularni soxtalashtirib bo'lmaydi",
+        "Anycast TTL va cache ni keraksiz qiladi, har bir so'rov authoritative serverga yetib boradi"
       ],
       "answer": 1,
       "why": "Har bir so'rov mustaqil; bundan tashqari anycast DDoS trafigini ko'p PoP ga tarqatadi va PoP o'chsa avtomatik boshqasiga o'tadi."
@@ -43,10 +43,10 @@
     {
       "q": "Korporativ mijozning 2 000 xodimi bitta ichki resolver orqali ishlaydi. Servisda round-robin DNS bilan 4 ta A yozuv bor. Qanday muammo bo'lishi mumkin?",
       "options": [
-        "Hech qanday muammo yo'q, trafik teng taqsimlanadi",
-        "Resolver bitta javobni TTL davomida cache lab, 2 000 xodimning trafigi asosan bitta serverga borishi mumkin",
-        "Resolver to'rtta serverga bir vaqtda so'rov yuboradi",
-        "DNS so'rovi TCP ga o'tadi"
+        "Muammo yo'q: round-robin 2 000 xodimning trafigini 4 serverga teng taqsimlaydi",
+        "Resolver bitta javobni TTL davomida cache lab, trafik bitta serverga yig'ilishi mumkin",
+        "Resolver har bir so'rovni 4 ta serverning hammasiga yuborib, yuklamani to'rtlantiradi",
+        "4 ta A yozuvli javob UDP ga sig'maydi va har bir so'rov sekin TCP ga o'tadi"
       ],
       "answer": 1,
       "why": "DNS darajasidagi taqsimot resolver va klient xatti-harakatiga bog'liq va notekis bo'ladi; aniq taqsimot uchun load balancer kerak."
@@ -54,10 +54,10 @@
     {
       "q": "Facebook ning 2021 yil oktyabr uzilishida DNS serverlari ishlab tursa ham nega foydalanuvchilar ularga yetib bora olmadi?",
       "options": [
-        "Domen ro'yxatdan o'tish muddati tugagan",
-        "DNS serverlari data-markazlarga ulana olmagach o'zini nosog'lom deb hisoblab, BGP e'lonlarini qaytarib oldi",
-        "TTL juda uzun edi",
-        "DNSSEC kalitlari muddati tugagan"
+        "Domen ro'yxatdan o'tish muddati tugab, registrator DNS delegatsiyani o'chirgan",
+        "DNS serverlari data-markazga ulana olmay, BGP e'lonlarini qaytarib olgan",
+        "TTL juda uzun bo'lib, resolver lar eskirgan IP manzillarni ushlab qolgan",
+        "DNSSEC kalitlari muddati tugab, resolver lar barcha javoblarni rad etgan"
       ],
       "answer": 1,
       "why": "Backbone uzilgach, health check ga bog'liq mexanizm barcha joylarda bir vaqtda e'lonlarni qaytarib oldi va DNS serverlariga marshrut qolmadi."
@@ -65,10 +65,10 @@
     {
       "q": "Kubernetes pod ida ndots:5 bilan tashqi 'api.partner.com' nomiga murojaat qilinadi. Nima bo'ladi?",
       "options": [
-        "Darhol to'g'ri resolve bo'ladi",
-        "Nomda 5 tadan kam nuqta bo'lgani uchun avval cluster qidiruv domenlari qo'shilgan variantlar so'raladi, bu ortiqcha so'rovlar va latency beradi",
-        "Nom resolve bo'lmaydi",
-        "So'rov faqat TCP orqali ketadi"
+        "Nomda nuqta borligi uchun u FQDN deb olinib, darhol bitta so'rov bilan topiladi",
+        "Avval cluster qidiruv domenli variantlar so'raladi: ortiqcha so'rov va latency",
+        "Nom resolve bo'lmaydi, chunki pod da 5 tadan kam nuqtali nomlar faqat ichki sanaladi",
+        "So'rov ndots qiymati tufayli UDP o'rniga darhol TCP orqali ketib, sekinlashadi"
       ],
       "answer": 1,
       "why": "Yechim: FQDN ni oxirida nuqta bilan yozish yoki pod da ndots qiymatini kamaytirish."
@@ -76,10 +76,10 @@
     {
       "q": "Node.js servisi har bir tashqi so'rovda yangi ulanish ochadi va DNS sekinlashdi. Shu payt fs.readFile operatsiyalari ham sekinlashdi. Eng ehtimoliy sabab?",
       "options": [
-        "Disk to'lgan",
-        "dns.lookup getaddrinfo ni libuv threadpool ida bajaradi va sekin DNS fayl operatsiyalari bilan umumiy pool ni band qiladi",
-        "Event loop DNS ni sinxron kutadi va hamma narsani bloklaydi",
-        "V8 garbage collector"
+        "Disk deyarli to'lgan, shuning uchun DNS cache yozuvlari ham, fayllar ham sekin o'qiladi",
+        "dns.lookup libuv threadpool ida ishlaydi va sekin DNS fayl operatsiyalari bilan pool ni band qiladi",
+        "Event loop har bir DNS javobini sinxron kutadi va boshqa barcha callback larni to'xtatib qo'yadi",
+        "Yangi ulanishlar ko'p obyekt yaratib, V8 garbage collector butun vaqtni egallab olmoqda"
       ],
       "answer": 1,
       "why": "Threadpool kichik va fs, zlib, crypto bilan umumiy. Connection pool, DNS cache yoki dns.resolve yordam beradi."
@@ -87,10 +87,10 @@
     {
       "q": "Ommaviy resolver ishlatgan Toshkentdagi foydalanuvchi geolocation siyosatli DNS dan uzoq regionga yo'naltirildi. Asosiy sabab nima bo'lishi mumkin?",
       "options": [
-        "Foydalanuvchi IPv6 ishlatadi",
-        "Authoritative server javobni foydalanuvchi emas, resolver IP si bo'yicha tanlaydi; resolver EDNS Client Subnet yubormagan",
-        "TTL juda qisqa",
-        "Anycast ishlamayapti"
+        "Foydalanuvchi IPv6 ishlatadi, geolocation siyosati esa faqat IPv4 manzillarni taniydi",
+        "Server javobni resolver IP si bo'yicha tanlaydi, resolver esa Client Subnet yubormagan",
+        "Javob TTL i juda qisqa, shuning uchun geolocation har so'rovda qaytadan adashib ketadi",
+        "Anycast ishlamayapti: geolocation siyosati regionni BGP marshruti bo'yicha tanlaydi"
       ],
       "answer": 1,
       "why": "ECS resolver ga foydalanuvchi subnet ini yuborish imkonini beradi, lekin maxfiylik sababli ba'zi resolver lar uni yubormaydi."
@@ -98,10 +98,10 @@
     {
       "q": "GPS treker firmware i DNS ni faqat yonganda bir marta resolve qiladi. Gateway uchun eng ishonchli yondashuv qaysi?",
       "options": [
-        "TTL ni 5 s qilish va DNS orqali failover",
-        "Barqaror IP (statik yoki anycast) va uning ortida load balancer, backend lar o'zgarsa ham qurilma ko'radigan manzil o'zgarmaydi",
-        "Har bir qurilmaga alohida subdomen berish",
-        "Round-robin DNS bilan 10 ta A yozuv"
+        "TTL ni 5 s qilib, nosozlikda qurilmalarni DNS failover orqali zaxiraga o'tkazish",
+        "Barqaror IP (statik yoki anycast) va uning ortida backend larga LB qo'yish",
+        "Har bir qurilmaga alohida subdomen berib, uni kerak paytda boshqa IP ga burish",
+        "10 ta A yozuvli round-robin DNS, qurilma o'lik IP o'rniga o'zi boshqasini oladi"
       ],
       "answer": 1,
       "why": "TTL ni hurmat qilmaydigan qurilmalarda DNS asosidagi o'zgarishlar ishlamaydi; manzilni barqaror ushlab, o'zgarishni LB ortida qilish kerak."

@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "docs jadvalida 200 qator, har birining body ustuni katta va tashqarida (out-of-line) saqlangan. EXPLAIN (ANALYZE, BUFFERS) da SELECT count(id) FROM docs Aggregate tugunida 2 buffer ko'rsatdi, SELECT sum(length(body)) FROM docs esa 937. Seq Scan tuguni ikkala holatda ham 2. Farq qayerdan?"
     options:
-      - "Ikkinchi so'rov indeksni ham o'qiydi"
-      - "length(body) qiymatni detoast qiladi: TOAST jadvalining chunk'larini o'qiydi, bu buffer'lar Aggregate tugunida hisoblanadi, Seq Scan esa faqat asosiy jadvalning 2 sahifasini ko'radi"
-      - "sum() funksiyasi har qatorni diskdan qayta o'qiydi"
-      - "937 buffer asosiy jadvalning o'zi, birinchi so'rov esa keshdan ishlagan"
+      - "Ikkinchi so'rov primary key indeksini ham boshidan oxirigacha o'qiydi: 935 buffer o'shaniki"
+      - "length(body) TOAST chunk'larini o'qiydi va bu o'qishlar Aggregate tugunida hisobga olinadi"
+      - "sum() har qator qiymatini qo'shayotganda asosiy jadval sahifasini diskdan qaytadan o'qiydi"
+      - "937 buffer asosiy jadval hajmi, count so'rovi esa shu sahifalarni visibility map'dan sanagan"
     answer: 1
     explain: "Asosiy jadvalda faqat 18 baytlik pointer turadi, qiymatning o'zi TOAST jadvalida. count(id) pointer'ni ochmaydi. length(body) esa qiymatni to'liq tiklashi kerak: u yo'lda TOAST jadvali va uning indeksidan chunk'larni o'qiydi. Bu o'qish ifoda (Aggregate) bajarilayotganda sodir bo'ladi, shuning uchun u Seq Scan'ga emas, shu tugunga yoziladi. Ikkala so'rov bir xil sahifalardan keshdan o'qiydi (hit)."
   - q: "10 MB li body ustuni tashqarida saqlanayotgan qatorda faqat title ustunini UPDATE qildik. TOAST jadvaliga nima bo'ladi?"
     options:
-      - "10 MB qiymat TOAST jadvalida qayta yoziladi, chunki qator yangi versiyaga o'tadi"
-      - "Eski chunk'lar o'chiriladi va yangi chunk'lar yoziladi"
-      - "UPDATE rad etiladi: TOAST'li qatorni o'zgartirib bo'lmaydi"
-      - "TOAST jadvaliga tegilmaydi: yangi tuple eski qiymatga ishora qiluvchi o'sha pointer'ni ko'chirib oladi"
+      - "10 MB qiymat TOAST jadvalida qayta yoziladi, chunki qatorning yangi versiyasi yaratiladi"
+      - "Eski chunk'lar darhol o'chirilib, o'rniga yangi chunk_id bilan aynan shu qiymat yoziladi"
+      - "body tashqaridan qaytarilib, yangi tuple ichiga to'liq ko'chiriladi va chunk'lar bo'shatiladi"
+      - "TOAST jadvaliga umuman tegilmaydi: yangi tuple o'sha eski pointer'ning o'zini ko'chirib oladi"
     answer: 3
     explain: "Hujjatga ko'ra UPDATE'da o'zgarmagan out-of-line qiymatlar o'z holicha saqlanadi, shuning uchun body'ga tegmaydigan UPDATE TOAST narxini keltirmaydi. Laboratoriyada title o'zgargan qatorlarda pg_column_toast_chunk_id o'zgarmadi. body o'zgarsa, butun yangi qiymat yangi chunk_id bilan yoziladi (qiymat qisman o'zgartirilmaydi), eski chunk'lar esa VACUUM bilan tozalanadi."
   - q: "Ustun uchun ALTER TABLE docs ALTER COLUMN body SET STORAGE EXTERNAL bajarildi. Jadvalda allaqachon siqilgan qiymatlar bor. Ularga nima bo'ladi?"
     options:
-      - "Hech narsa: yangi strategiya faqat yangi yoziladigan qiymatlarga qo'llanadi, eskilar siqilganicha qoladi (qayta yozilmaguncha)"
-      - "Hammasi darhol siqilmagan holatga o'tadi"
-      - "Hammasi jadvaldan o'chiriladi va qayta yuklanadi"
-      - "ALTER xato beradi, chunki jadvalda ma'lumot bor"
+      - "Hech narsa o'zgarmaydi: yangi strategiya bundan keyin yoziladigan qiymatlarga qo'llanadi"
+      - "ALTER jadvalni qayta yozib, ularning hammasini darhol siqilmagan holatga o'tkazadi"
+      - "Ular keyingi oddiy VACUUM paytida ochilib, siqilmagan holda qayta saqlanadi"
+      - "ALTER xato beradi: jadvalda siqilgan qiymat bor ustunning STORAGE'i o'zgarmaydi"
     answer: 0
     explain: "SET STORAGE faqat ustun strategiyasini katalogda o'zgartiradi, mavjud tuple'larga tegmaydi. Laboratoriyada ALTER dan keyin 88 ta qiymat hanuz siqilgan edi; UPDATE ... SET payload = payload || '' ularni yangi qiymat sifatida qayta yozdi va siqilganlar soni 0 ga tushdi. Oddiy SET payload = payload yetmaydi: o'zgarmagan qiymat saqlanib qoladi."
   - q: "text ustuni ustiga oddiy B-tree indeks yaratilganda xato chiqdi: index row size 6408 exceeds btree version 4 maximum 2704. TOAST nega buni hal qilmadi?"
     options:
-      - "Indeks yozuvlari TOAST'dan umuman foydalanmaydi"
-      - "Indeks yozuvi 8 KB dan katta bo'lolmaydi, 6408 esa 8192 dan kichik, shuning uchun xato soxta"
-      - "Indeks yozuvidagi qiymat siqilishi mumkin, lekin tashqariga chiqarib bo'lmaydi; siqilgandan keyin ham katta bo'lsa, B-tree sahifasining uchdan biri chegarasidan oshadi"
-      - "TOAST faqat PRIMARY KEY bo'lmagan indekslarda ishlaydi"
+      - "Indeks yozuvlari TOAST mexanizmidan foydalanmaydi: qiymatni siqib ham ko'rmaydi"
+      - "Xato soxta: 6408 bayt 8 KB sahifaga sig'adi, indeksni REINDEX qilsa yaratiladi"
+      - "Indeksda qiymat siqiladi, lekin tashqariga chiqmaydi va chegaradan oshib qoladi"
+      - "TOAST indeksdagi qiymatni tashqariga chiqaradi, lekin buning uchun PRIMARY KEY kerak"
     answer: 2
     explain: "Indeks yozuvi uchun TOAST faqat siqishni sinaydi (TOAST_INDEX_TARGET), qiymatni tashqariga chiqarmaydi. Tuple siqilgandan keyin ham B-tree sahifasida uchta yozuv sig'ishi uchun belgilangan chegaradan (8 KB sahifada 2704 bayt) oshsa, xato chiqadi. Yechim: indekslamaslik, qiymatning xesh yoki prefiksini indekslash (expression index), to'liq matn qidiruvi uchun boshqa indeks turi (44-darsda)."
   - q: "Katta, deyarli siqilmaydigan text ustunida ko'p so'rov substr(body, 1, 200) bilan faqat boshini o'qiydi. Qaysi strategiya shu ish yuki uchun mantiqiy?"
     options:
-      - "PLAIN: qiymat doim asosiy tuple ichida saqlansin"
-      - "EXTERNAL: siqishsiz tashqarida saqlanadi, substr esa faqat kerakli chunk'larni o'qiydi"
-      - "MAIN: qiymat siqilib, tashqariga chiqarilmasin"
-      - "EXTENDED, chunki u default va doim eng tez"
+      - "PLAIN: qiymat asosiy tuple ichida tursin, substr qo'shimcha jadvalga bormaydi"
+      - "EXTERNAL: siqishsiz tashqarida turadi va substr kerakli chunk'larnigina o'qiydi"
+      - "MAIN: qiymat siqilib asosiy tuple'da qoladi, substr uni ochmasdan boshini oladi"
+      - "EXTENDED: default strategiya, siqilgan qiymat istalgan substr uchun eng arzon"
     answer: 1
     explain: "Hujjat aynan shuni aytadi: EXTERNAL siqishni o'chiradi, shuning uchun text va bytea ustunlarida substring operatsiyalari faqat kerakli bo'lakni olib keladi. Laboratoriyada 50 ta 64 000 belgili qiymat uchun EXTERNAL da 159, siqilgan EXTENDED da 509 buffer sarflandi. PLAIN katta qiymatlarni saqlay olmaydi (qator sig'maydi), MAIN esa tashqariga chiqarishdan qochadi."
   - q: "text ustunida 1500 baytlik, yaxshi siqiladigan qiymat bor, jadvalning boshqa ustunlari kichik: qator hajmi 1550 bayt atrofida. TOAST ishga tushadimi?"
     options:
-      - "Yo'q: TOAST faqat qator hajmi TOAST_TUPLE_THRESHOLD (default'da 2 KB atrofida) dan oshganda ishlaydi, shuning uchun qiymat siqilmaydi ham, tashqariga ham chiqmaydi"
-      - "Ha: har text qiymati 1 KB dan oshsa siqiladi"
-      - "Ha: 1500 bayt hammasi tashqariga chiqariladi"
-      - "Faqat default_toast_compression = pglz bo'lsa"
+      - "Yo'q: qator hajmi 2 KB atrofidagi TOAST chegarasidan kichik"
+      - "Ha: 1 KB dan oshgan har qanday text qiymati avtomatik siqiladi"
+      - "Ha: 1500 baytli qiymatning hammasi TOAST jadvaliga chiqariladi"
+      - "Ha, lekin `default_toast_compression = lz4` qilingan bo'lsagina"
     answer: 0
     explain: "TOAST ustun qiymatiga emas, butun qator hajmiga qaraydi: qator toast_tuple_target (default'da 8 KB sahifada 2032 bayt) dan oshsagina siqish yoki tashqariga ko'chirish sinaladi. 1550 baytli qator o'z holicha asosiy sahifada turadi. Siqish usuli (pglz yoki lz4) bunga aloqador emas."
   - q: "Asosiy jadvalning tuple'ida tashqarida saqlangan 5 MB li qiymat o'rnida nima turadi?"
     options:
-      - "5 MB ning birinchi 2 KB si, qolgani TOAST jadvalida"
-      - "Qiymatning xeshi: u bo'yicha TOAST jadvali qidiriladi"
-      - "18 baytlik pointer: TOAST jadvalining OID'i, qiymat identifikatori (chunk_id), mantiqiy va jismoniy hajm, siqish usuli"
-      - "Hech narsa: tuple'da shu ustun NULL deb belgilanadi va qiymat TOAST'da turadi"
+      - "Qiymatning birinchi 2 KB qismi, qolgani esa TOAST jadvalidagi chunk'larda turadi"
+      - "Qiymatning xeshi: TOAST jadvalidagi chunk'lar aynan shu xesh bo'yicha qidiriladi"
+      - "18 baytlik pointer: qiymat TOAST'ning qayerida ekanini bildiradi"
+      - "Hech narsa: ustun null bitmap'da NULL deb belgilanib, qiymat TOAST'dan olinadi"
     answer: 2
     explain: "Pointer qiymat hajmiga bog'liq emas va 18 bayt: laboratoriyada tashqi ustunli qatorning ma'lumot qismi 31 bayt chiqdi (id 4, title 9 va pointer 18). Tuple'da HEAP_HASEXTERNAL bayrog'i o'rnatiladi. Qiymatning boshi asosiy tuple'da qolmaydi: qiymat butunligicha chunk'larga bo'linadi. NULL esa qiymat yo'q degani, bitmap bilan belgilanadi."
 task:

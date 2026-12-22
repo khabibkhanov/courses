@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Quyidagi parchada zaiflikning ildizi nima?\n\n```ts\nconst cmd = `grep ${term} /var/log/app.log`;\n```"
     options:
-      - "`term` uzun bo'lishi mumkin"
-      - "grep sekin ishlaydi"
-      - "`term` buyruq matniga qo'shilib, interpreter uni ham sintaksis sifatida o'qiy oladi"
-      - "Log fayl yo'li qattiq yozilgan"
+      - "`term` uzunligi cheklanmagani uchun buyruq qatori to'lib qolishi mumkin"
+      - "`grep` katta log faylda sekin ishlab, serverni band qilib qo'yadi"
+      - "`term` buyruq matniga qo'shilib, sintaksis sifatida o'qilishi mumkin"
+      - "Log fayl yo'li qattiq yozilgani uchun uni almashtirib bo'lmaydi"
     answer: 2
     explain: "Ma'lumot (term) va buyruq bitta qator ichida aralashgan, shuning uchun interpreter ma'lumot ichidagi probel yoki maxsus belgini sintaksis deb o'qiy oladi. Uzunlik, tezlik va qattiq yo'l injection mexanizmiga aloqador emas."
   - q: "Qaysi himoya injection'ni mexanizm darajasida yopadi?"
     options:
-      - "Ma'lumot va buyruqni alohida kanalda uzatish (masalan, parametrlangan so'rov)"
-      - "Kirishdagi `'` belgisini bo'sh joyga almashtirish"
-      - "Kirishni 50 belgigacha qisqartirish"
-      - "Faqat klient tomonda validatsiya qilish"
+      - "Ma'lumot va buyruqni alohida kanalda uzatish"
+      - "Kirishdagi `'` belgilarini bo'sh joy bilan almashtirish"
+      - "Kirish uzunligini 50 belgigacha qisqartirib qabul qilish"
+      - "Kirishni brauzerdagi formada tekshirib olish"
     answer: 0
-    explain: "Kanallar ajratilganda interpreter ma'lumotni hech qachon sintaksis sifatida o'qimaydi. Belgini almashtirish bitta kontekstga moslangan va chetlab o'tiladi, qisqartirish hujumni to'xtatmaydi, klient tekshiruvi esa hujumchi uchun mavjud emas."
+    explain: "Kanallar ajratilganda (masalan, parametrlangan so'rovda) interpreter ma'lumotni hech qachon sintaksis sifatida o'qimaydi. Belgini almashtirish bitta kontekstga moslangan va chetlab o'tiladi, qisqartirish hujumni to'xtatmaydi, klient tekshiruvi esa hujumchi uchun mavjud emas."
   - q: "Foydalanuvchi ism sifatida `O'Brien` kiritdi va ilova xato berdi. Bu nimani ko'rsatadi?"
     options:
-      - "Apostrof taqiqlangan belgi bo'lishi kerak"
-      - "Ilova ma'lumotni sintaksisdan ajratmayapti; xato hujumchi uchun ham belgi"
-      - "Ism maydoni uzunligi kam"
-      - "Bu faqat UX muammosi"
+      - "Apostrof xavfli belgi, uni ism maydonida butunlay taqiqlash kerak"
+      - "Ma'lumot sintaksisdan ajratilmagan: hujumchi ham shundan foydalanadi"
+      - "Ism ustuni juda qisqa: apostrof qo'shilgach qiymat sig'may qolgan"
+      - "Bu UX muammosi: foydalanuvchiga tushunarliroq xato matni ko'rsatilsa bo'ldi"
     answer: 1
     explain: "To'g'ri, zararsiz kiritish interpreter sintaksisini buzsa, hujumchi ham shu yo'l bilan sintaksisni boshqara oladi. Apostrofni taqiqlash ismni buzadi va muammoni yopmaydi."
   - q: "`ORDER BY ${sortField}` ustun nomi mijozdan keladi. Parametrlangan so'rov bu yerda nima uchun yetmaydi va nima yetadi?"
     options:
-      - "Yetadi: `ORDER BY ?` ishlaydi"
-      - "Yetmaydi; ustun nomi parametr bo'la olmaydi, shuning uchun ruxsat etilgan nomlar ro'yxatiga (allow-list) solishtirish kerak"
-      - "Yetmaydi; faqat `'` ni escape qilish kerak"
-      - "Yetmaydi; ustunni lowercase qilish yetarli"
+      - "Yetadi: `ORDER BY ?` drayverda ustun nomini xavfsiz joylab beradi"
+      - "Yetmaydi: ustun nomi parametr bo'lmaydi, allow-list kerak"
+      - "Yetmaydi: nomdagi `'` belgisini escape qilishning o'zi yetarli"
+      - "Yetmaydi: ustun nomini lowercase qilib qo'shish yetarli"
     answer: 1
     explain: "Parametr qiymat o'rnini egallaydi, identifikator (ustun, jadval) o'rnini emas. Identifikatorlar uchun ruxsat etilgan qiymatlar ro'yxati eng ishonchli usul. Escape va lowercase ko'p kontekstda buziladi."
   - q: "Birinchi tuzatish: kirishdagi `--` ni olib tashlaydigan filtr. Hujumchi `x' OR 1=1 #` yuboradi (boshqa izoh belgisi). Nima bo'ladi?"
     options:
-      - "Hujum to'xtaydi, chunki filtr izohlarni olib tashlaydi"
-      - "Hujum to'xtaydi, chunki `#` ruxsat etilmagan"
-      - "Hujum to'xtaydi, chunki `OR` kalit so'z"
-      - "Hujum ishlaydi: kontekstga bog'liq qora ro'yxat bitta variantni yopadi, interpreter boshqa sintaksis variantlarini ham tushunadi"
+      - "Hujum to'xtaydi: filtr izoh belgilarining hammasini olib tashlaydi"
+      - "Hujum to'xtaydi: `#` belgisi SQL so'rovida ruxsat etilmagan"
+      - "Hujum to'xtaydi: `OR` kalit so'zi qiymat ichida ishlamaydi"
+      - "Hujum ishlaydi: qora ro'yxat bitta variantni yopgan, xolos"
     answer: 3
     explain: "Qora ro'yxat (blacklist) hujumchining imkoniyatlarini sanab chiqolmaydi, chunki interpreter ko'p sintaksis variantlarini taniydi. Mexanizmni yopish kerak, belgilarni emas."
   - q: "Foydalanuvchi nomi bazaga xavfsiz yozildi (parametr bilan), keyin boshqa joyda hisobot qatoriga shu nomni qo'shib shell buyrug'i yasaldi. Nima uchun bu xavfli?"
     options:
-      - "Baza ma'lumotni o'zgartiradi"
-      - "Ma'lumot saqlanishi bilan xavfsiz bo'lib qolmaydi: har bir interpreter kirishida alohida himoya kerak (ikkinchi tartibli injection)"
-      - "Xavfli emas: ma'lumot bazadan kelgan, ishonchli"
-      - "Parametrli so'rov shell'ni ham himoya qiladi"
+      - "Xavfli, chunki baza saqlash paytida qiymatni o'zgartirib yuboradi"
+      - "Saqlash ma'lumotni xavfsiz qilmaydi: shell uchun alohida himoya kerak"
+      - "Xavfli emas: qiymat bazadan kelgan, demak u ishonchli"
+      - "Xavfli emas: parametrli so'rov saqlashda qiymatni shell uchun ham tozalagan"
     answer: 1
     explain: "Himoya interpreter chegarasida qo'llanadi, ma'lumot manbasida emas. Bazadagi qiymat ham asl foydalanuvchi kiritishi; u keyingi interpreter kirishida yana ma'lumot sifatida ajratilishi kerak."
 task:

@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "1000 ta butun son [0, 1 000 000 000) oraliqda. Counting sort qancha ish qiladi va bu nimani anglatadi?"
     options:
-      - "Theta(n) = 1000: counting sort doim chiziqli"
-      - "Theta(n + k) = 1 000 001 000: sanash massivi k = 10^9 uzunlikda bo'ladi, taqqoslashli saralash (n log n ~ 10 000) ancha arzon"
-      - "Theta(n log n), chunki sanash massivi saralanadi"
-      - "Algoritm ishlamaydi, chunki sonlar manfiy bo'lishi mumkin"
+      - "Theta(n) = 1000 qadam: counting sort istalgan diapazonda chiziqli"
+      - "Theta(n + k), taxminan 10^9: taqqoslashli saralash ancha arzon"
+      - "Theta(n log n): sanash massivining o'zi ham saralanishi kerak"
+      - "Ishlamaydi: 10^9 gacha kalitlarni indeksga aylantirib bo'lmaydi"
     answer: 1
-    explain: "Counting sort'ning narxi n + k: k kalit diapazoni. k = 10^9 da sanash massivini yaratishning o'zi milliard qadam va xotira. Shuning uchun u k = O(n) bo'lganda foydali. Bunday katta diapazonda radix sort (diapazonni razryadlarga bo'lib) yoki oddiy taqqoslashli saralash mos."
+    explain: "Counting sort'ning narxi n + k: k kalit diapazoni. k = 10^9 da sanash massivini yaratishning o'zi milliard qadam va xotira (n + k = 1 000 001 000), n log n esa taxminan 10 000. Shuning uchun u k = O(n) bo'lganda foydali. Bunday katta diapazonda radix sort (diapazonni razryadlarga bo'lib) yoki oddiy taqqoslashli saralash mos."
   - q: "LSD radix sort'da har razryad uchun ishlatiladigan saralash barqaror bo'lmasa nima bo'ladi?"
     options:
-      - "Hech narsa: razryadlar mustaqil, tartib baribir to'g'ri chiqadi"
-      - "Algoritm tezlashadi"
-      - "Faqat manfiy sonlar buziladi"
-      - "Natija noto'g'ri bo'lishi mumkin: eng quyi razryad bo'yicha saralashning natijasi keyingi o'tishda teng yuqori razryadli sonlar orasida yo'qoladi"
+      - "Hech narsa: razryadlar mustaqil, shuning uchun tartib baribir to'g'ri chiqadi"
+      - "Algoritm tezlashadi, natija esa oxirgi o'tishda o'z-o'zidan to'g'rilanadi"
+      - "Faqat manfiy sonlar buziladi, musbat sonlar esa to'g'ri saralanaveradi"
+      - "Quyi razryadlardagi tartib yo'qolib, natija buzilishi mumkin"
     answer: 3
     explain: "LSD radix invarianti: k-o'tishdan keyin massiv quyi k razryad bo'yicha saralangan. Keyingi o'tishda yuqori razryadi teng sonlar o'zaro tartibini saqlashi kerak, aks holda quyi razryaddagi tartib yo'qoladi. Masalan 21 va 25 yuqori razryadi teng: oldingi o'tishdan 21 oldin kelgan, barqaror bo'lmasa 25 oldinga o'tib ketishi mumkin. Barqarorlik bu algoritmning to'g'rilik shartidir (21-dars)."
   - q: "n ta son [0, n^2) oraliqda. Qaysi usul chiziqli vaqt beradi?"
     options:
-      - "Radix sort, asos n: ikkita razryad, ikkita counting o'tish, jami Theta(n)"
-      - "Counting sort: k = n^2, jami Theta(n + n^2)"
-      - "Bubble sort"
-      - "Hech qaysi: n log n dan tez bo'lmaydi"
+      - "Radix sort, asos n: ikkita counting o'tish, jami Theta(n)"
+      - "Counting sort, k = n^2: diapazon bitta o'tishda, Theta(n)"
+      - "Bubble sort, erta to'xtash bilan: bitta o'tishda, Theta(n)"
+      - "Hech qaysi: har qanday saralash kamida n log n talab qiladi"
     answer: 0
     explain: "n asosda har son ikkita razryaddan iborat (a * n + b, 0 <= a, b < n). Har o'tish Theta(n + n) = Theta(n), ikkita o'tish: Theta(n). Counting sort bu yerda Theta(n^2) bo'lardi. n log n chegarasi faqat taqqoslashli saralashga tegishli, radix sort uni buzmaydi: u kalitning ichki tuzilishidan foydalanadi (21-dars)."
   - q: "Bucket sort n ta bucket bilan n ta qiymatni saralaydi. Qaysi kirishda u kvadratik bo'lib qoladi?"
     options:
-      - "Qiymatlar [0, 1) da tekis taqsimlangan bo'lsa"
-      - "Hamma qiymat bitta bucket'ga tushsa (masalan, hammasi bir tor oraliqda): ichki saralash n elementli insertion sort bo'lib qoladi"
-      - "Qiymatlar allaqachon saralangan bo'lsa"
-      - "n juda katta bo'lsa"
+      - "Qiymatlar [0, 1) da tekis taqsimlansa: har bucket'ga element tushadi"
+      - "Hamma qiymat bitta bucket'ga tushsa va u insertion sort bilan saralansa"
+      - "Qiymatlar allaqachon saralangan bo'lsa: insertion sort bu holda eng sekin ishlaydi"
+      - "Qiymatlar juda keng oraliqdan olinsa ham, bucket'larga tekis tushsa"
     answer: 1
     explain: "Bucket sort'ning O(n) kutilgan vaqti kirish tekis taqsimlangan degan farazga tayanadi: har bucket'da o'rtacha 1 ta element. Hammasi bitta bucket'ga tushsa, ish ichki saralashga o'tadi: insertion sort bilan Theta(n^2) (kodda 5000 element uchun 6.3 million taqqoslash). Ichki saralash sifatida n log n algoritm ishlatilsa, eng yomon holat n log n bo'ladi."
   - q: "32 bitli nomanfiy butun sonlar uchun LSD radix sort, har o'tishda 8 bit (asos 256). Nechta o'tish kerak va bir o'tishning narxi qancha?"
@@ -51,13 +51,13 @@ quiz:
       - "32 ta o'tish, har biri Theta(n)"
       - "4 ta o'tish, har biri Theta(n + 256)"
     answer: 3
-    explain: "32 bit / 8 bit = 4 razryad, shuning uchun 4 o'tish. Har o'tishda 256 ta sanagich (asos) va n ta element: Theta(n + 256). Jami Theta(4(n + 256)). Birinchi variant 'asos' va 'bit' sonini aralashtiradi, ikkinchisi butun 32-bit kalitni bitta razryad deb counting sort qiladi (4 milliard sanagich), uchinchisi har bitni alohida o'tish qiladi (asos 2), bu savoldagi 8 bitli o'tishga mos kelmaydi va ortiqcha sekin ham."
+    explain: "32 bit / 8 bit = 4 razryad, shuning uchun 4 o'tish. Har o'tishda 256 ta sanagich (asos) va n ta element: Theta(n + 256). Jami Theta(4(n + 256)). '8 ta o'tish, n + 4' degan javob 'asos' va 'bit' sonini aralashtiradi; '1 ta o'tish, n + 2^32' butun 32-bit kalitni bitta razryad deb counting sort qiladi (4 milliard sanagich); '32 ta o'tish' har bitni alohida o'tish qiladi (asos 2), bu savoldagi 8 bitli o'tishga mos kelmaydi va ortiqcha sekin ham."
   - q: "[-5, 3, -1, 0, 3] ni counting sort bilan saralash uchun kalit diapazonini qanday tayyorlaysiz?"
     options:
-      - "Manfiy sonlar counting sort bilan saralanmaydi"
-      - "Massiv indekslari manfiy bo'lishi mumkin, shuning uchun to'g'ridan-to'g'ri ishlatamiz"
-      - "min = -5 ni ayirib kalitni [0, max - min] ga o'tkazamiz va chiqarishda qaytaramiz: kalitlar 0 dan 8 gacha, k = 9"
-      - "Hamma sonni kvadratga ko'taramiz"
+      - "Tayyorlab bo'lmaydi: counting sort manfiy sonlarni saralay olmaydi"
+      - "Tayyorlash shart emas: `count[-5]` ham massivning oddiy elementi bo'ladi"
+      - "min = -5 ni ayirib, kalitlarni [0, 8] ga o'tkazamiz (k = 9) va oxirida qaytaramiz"
+      - "Hamma sonni kvadratga ko'tarib, manfiy bo'lmagan kalit hosil qilamiz"
     answer: 2
     explain: "Siljitish (offset): key = x - min. Bu tartibni saqlaydi va barcha kalitlarni 0 dan boshlaydi. k = max - min + 1 = 3 - (-5) + 1 = 9. Natijada x = key + min qaytariladi. JS massivlarida `count[-5]` obyekt xossasi bo'lib qolardi (massiv elementi emas) va tezlik yo'qoladi. Kvadratga ko'tarish tartibni buzadi (-5 va 5 tenglashadi)."
 task:

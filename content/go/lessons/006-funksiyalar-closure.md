@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "makeCounter() har chaqirilganda `n := 0` e'lon qilib, `inc` va `get` closure'larini qaytaradi. `inc1, get1 := makeCounter(); inc2, get2 := makeCounter(); inc1(); inc1(); inc2()`. get1() va get2() nechta?"
     options:
-      - "3 va 3: n umumiy"
-      - "2 va 1: har chaqiruv o'z n'ini yaratadi, juft closure esa uni baham ko'radi"
-      - "0 va 0: closure qiymatni nusxalaydi"
-      - "Kompilyatsiya xatosi: closure tashqi o'zgaruvchini o'zgartira olmaydi"
+      - "3 va 3: n bitta umumiy o'zgaruvchi, barcha closure'lar shuni o'zgartiradi"
+      - "2 va 1: har chaqiruv o'z n'ini yaratadi, juft closure uni bo'lishadi"
+      - "0 va 0: closure n qiymatini yaratilgan paytda nusxalab oladi"
+      - "Kompilyatsiya xatosi: closure tashqi o'zgaruvchini o'zgartirmaydi"
     answer: 1
     explain: "Function literal'lar o'rab turuvchi funksiya o'zgaruvchilariga murojaat qiladi va ular closure bilan birga yashaydi (spetsifikatsiya). Har makeCounter chaqiruvi yangi n yaratadi, bir chaqiruvdan qaytgan inc va get esa bitta n'ni ko'radi: 2 va 1."
   - q: "`func f(ids ...int)` ni `f()` deb chaqirdik. Funksiya ichida `ids == nil` nima beradi va len(ids)?"
@@ -30,10 +30,10 @@ quiz:
     explain: "Spetsifikatsiya: variadic parametrga argument berilmasa, unga nil uzatiladi. Shuning uchun ids == nil true, len(ids) 0. Argumentlar bor bo'lsa yangi slice yaratiladi."
   - q: "`func zero(ids ...int) { ids[0] = 0 }` va `s := []int{7,8,9}`. `zero(s...)` dan keyin s nima? `zero(7,8,9)` chaqirilsa-chi?"
     options:
-      - "s = [0 8 9]: s... slice'ni o'zgarishsiz, bir xil backing array bilan uzatadi. zero(7,8,9) esa yangi slice yaratadi"
-      - "s = [7 8 9]: variadic uzatishda doim nusxa olinadi"
-      - "s = [0 0 0]: butun slice nollanadi"
-      - "Ikkala chaqiruv ham tashqi qiymatlarga ta'sir qiladi"
+      - "[0 8 9]: s... o'sha massivni uzatadi, zero(7,8,9) esa yangi slice yaratadi"
+      - "[7 8 9]: variadic uzatishda doim nusxa olinadi, ikkala chaqiruv ham ta'sirsiz"
+      - "[0 0 0]: s... har bir elementni alohida uzatib, butun slice'ni nollaydi"
+      - "Ikkala chaqiruv ham tashqi qiymatlarni o'zgartiradi, literal bo'lsa ham"
     answer: 0
     explain: "Spetsifikatsiya: oxirgi argument ...T parametr uchun slice bo'lib `...` bilan kelsa, u o'zgarishsiz uzatiladi va yangi slice yaratilmaydi. Alohida argumentlarda esa yangi slice va yangi massiv yaratiladi."
   - q: "`o := Odometer{Km: 10}; f := o.Report; o.Km = 100; f()`. Report value receiver (o Odometer). f() nimani qaytaradi?"
@@ -54,10 +54,10 @@ quiz:
     explain: "return natija parametrlarini defer ishga tushishidan oldin o'rnatadi (n=4, err=errBusy), keyin defer n ni 40 qiladi. err o'zgarmaydi. Shuning uchun qaytarilgan qiymat 40 va errBusy."
   - q: "func retry(n int, fn func() error) (err error) { for i := 0; i < n; i++ { if err := fn(); err == nil { return nil } }; return } da fn doim xato qaytarsa, retry nimani qaytaradi?"
     options:
-      - "fn ning oxirgi xatosini"
-      - "nil: ichki err tashqi (nomli natija) err ni yopib qo'ygan, tashqisi hech qachon to'ldirilmaydi"
-      - "Kompilyatsiya xatosi: result parameter err not in scope at return"
-      - "Run-time panic"
+      - "fn ning oxirgi xatosini: bare return uni olib chiqadi"
+      - "nil: ichki err nomli natija err ni shadow qiladi"
+      - "Kompilyatsiya xatosi: shadow qilingan err return'ni buzadi"
+      - "Run-time panic: nomli natija err hech qachon to'ldirilmagan"
     answer: 1
     explain: "if ichidagi := yangi err yaratadi (shadowing). Oxirgi bare return tashqi (nomli natija) err ni qaytaradi, u esa nol qiymatda (nil). Kompilyator xato bermaydi: 'not in scope at return' xatosi faqat shadow qilingan nom scope'da bo'lgan joydagi bare return uchun chiqadi."
 task:

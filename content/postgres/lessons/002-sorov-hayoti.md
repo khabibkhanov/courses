@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Laboratoriyada `select missing_col from orders` xato berdi: column \"missing_col\" does not exist. Bu xatoni nega raw parser emas, analyze bosqichi chiqaradi?"
     options:
-      - "Raw parser ham ustunlarni tekshiradi, lekin xatoni keyingi bosqich nomi bilan chiqaradi"
-      - "Parser faqat grammatikani tekshiradi va katalogga qaramaydi; ustun jadvalda bor-yo'qligini bilish uchun pg_attribute kerak, bunga faqat analyze bosqichi (transaksiya ichida) qaraydi"
-      - "Ustunlar tekshiruvi executor'da bo'ladi, shuning uchun xato qatorlarni o'qish paytida chiqadi"
-      - "Planner ustun bor-yo'qligini indekslar ro'yxatidan tekshiradi"
+      - "Raw parser ham ustunlarni katalogdan tekshiradi, lekin xatoni analyze nomi bilan chiqaradi"
+      - "Raw parser faqat grammatikani tekshiradi, katalogga esa keyingi analyze bosqichi qaraydi"
+      - "Ustunlar executor'da tekshiriladi, shuning uchun xato qatorlarni o'qish paytida chiqadi"
+      - "Ustun borligini planner tekshiradi: u ustun nomlarini indekslar ro'yxatidan qidiradi"
     answer: 1
     explain: "Raw parser (scan.l, gram.y) faqat SQL grammatikasi bo'yicha daraxt quradi va hech qanday katalog qidirmaydi. Nomlarni jadval va ustunlarga bog'lash analyze bosqichining ishi. Xato EXPLAIN paytida ham chiqadi (EXPLAIN ijro etmaydi), demak u executor'da emas. Planner esa allaqachon aniqlangan query tree bilan ishlaydi."
   - q: "View yaratilgandan keyin asosiy jadval ALTER TABLE ... RENAME bilan qayta nomlandi. View ishlashda davom etdi va pg_get_viewdef yangi nomni ko'rsatdi. Bu nimani anglatadi?"
     options:
-      - "Rewriter har so'rovda view matnini qayta parse qiladi va yangi nomni topadi"
-      - "View hech qanday jadvalga bog'lanmagan, u faqat matn makrosi"
-      - "View'ning rule'i jadvalga nomi bilan emas, OID bilan bog'langan: analyze bosqichi nomni OID'ga aylantirgan va query tree shu holatda pg_rewrite'da saqlangan"
-      - "PostgreSQL RENAME paytida hamma view matnlarini qayta yozib chiqadi"
+      - "Rewriter har so'rovda view matnini qayta parse qiladi va jadvalning yangi nomini topadi"
+      - "View jadvalga bog'lanmagan: u matn makrosi, nom esa har chaqiruvda taxmin qilinadi"
+      - "View rule'i pg_rewrite'da query tree bo'lib saqlanadi va jadvalga OID orqali bog'langan"
+      - "PostgreSQL RENAME paytida shu jadvalga tayangan view matnlarini qayta yozib chiqadi"
     answer: 2
     explain: "View ON SELECT DO INSTEAD qoidasi (_RETURN) va uning query tree'si pg_rewrite'da analyze natijasi, ya'ni OID'lar bilan saqlanadi. Shuning uchun nom o'zgarsa, view ishlayveradi, pg_get_viewdef esa daraxtni joriy nomlar bilan qayta matnga aylantiradi. Matnni har so'rovda qayta parse qilish yoki RENAME paytida qayta yozish sodir bo'lmaydi."
   - q: "`explain (analyze) select * from orders limit 3` natijasida Seq Scan tuguni 'actual rows=3' ko'rsatdi, jadvalda esa 1000 qator bor. Nega?"
     options:
-      - "Executor demand-pull konveyer: Limit tuguni uchta qator olgach pastdagi tugunni boshqa chaqirmaydi, shuning uchun Seq Scan faqat zarur qatorlarni o'qiydi"
-      - "Planner jadvaldagi qatorlar sonini LIMIT bilan kamaytirib statistikaga yozadi"
-      - "Seq Scan hamma qatorni o'qiydi, lekin EXPLAIN faqat birinchi uchtasini sanaydi"
-      - "LIMIT rewriter bosqichida WHERE shartiga aylantirilib, qatorlar filtrlanadi"
+      - "Limit uchta qator olgach pastdagi Seq Scan tugunini boshqa chaqirmaydi, o'qish to'xtaydi"
+      - "Planner LIMIT sababli statistikadagi qatorlar sonini kamaytirib, jadvalni 3 qatorli deb oladi"
+      - "Seq Scan 1000 qatorning hammasini o'qiydi, lekin EXPLAIN faqat qaytarilgan uchtasini sanaydi"
+      - "Rewriter LIMIT'ni WHERE shartiga aylantiradi va qolgan qatorlar filtrda tashlab yuboriladi"
     answer: 0
     explain: "Har tugun chaqirilganda keyingi qatorni qaytaradi (yoki tugaganini bildiradi). Limit uchinchi qatordan keyin tugaydi va bolasini chaqirmaydi. ORDER BY qo'shilsa Sort hamma qatorni o'qishga majbur (actual rows=1000), chunki birinchi qatorni qaytarishdan oldin hammasini saralashi kerak."
   - q: "`explain select 100 / (id - 500) from orders` muvaffaqiyatli ishladi, lekin shu so'rovning o'zi `division by zero` bilan yiqildi. Xato qaysi bosqichda chiqqan?"
     options:
-      - "Parser bosqichida: ifoda grammatik noto'g'ri"
-      - "Analyze bosqichida: turlar mos kelmagan"
-      - "Planner bosqichida: u hamma qatorni oldindan hisoblab chiqadi"
-      - "Executor'da: EXPLAIN reja tuzishda to'xtaydi, 500 raqamli qatorga yetgandagina bo'lish bajariladi"
+      - "Parser bosqichida: `100 / (id - 500)` ifodasi grammatik jihatdan noto'g'ri deb topilgan"
+      - "Analyze bosqichida: ifodadagi turlar mos kelmagan, EXPLAIN esa bu bosqichni o'tkazib yuboradi"
+      - "Planner bosqichida: u ifodani jadvaldagi hamma qator uchun oldindan hisoblab chiqadi"
+      - "Executor'da: EXPLAIN ijro etmaydi, bo'lish id = 500 qatorga yetganda bajariladi"
     answer: 3
     explain: "Ifoda grammatik va tur jihatidan to'g'ri, planner uni qator qiymatlarisiz hisoblay olmaydi (id o'zgaruvchi), shuning uchun reja tuziladi. Bo'lish faqat executor id = 500 qatorni qayta ishlaganda bajariladi. EXPLAIN (ANALYZE'siz) rejani tuzadi va ijro etmaydi, shuning uchun u xatosiz o'tadi."
   - q: "orders jadvaliga `ON INSERT ... DO INSTEAD INSERT INTO order_audit ...` qoidasi qo'yildi. `insert into orders values (...)` bajarilgach order_audit'da qator bor, orders esa bo'sh. Nega?"
     options:
-      - "Qoida triggerdan oldin ishlagani uchun jadvalga yozish bekor qilindi"
-      - "DO INSTEAD asl INSERT'ni qoida amali bilan almashtiradi: rewriter asl buyruqni olib tashlaydi. Ikkalasi ham bajarilishi uchun DO ALSO kerak"
-      - "INSERT planner'da audit jadvaliga yo'naltirilgan, chunki u kichikroq"
-      - "Qoidalar faqat view'lar uchun ishlaydi, jadvalda INSTEAD noaniq natija beradi"
+      - "Qoida triggerdan oldin ishlaydi, shuning uchun orders'ga yozishni trigger bekor qilgan"
+      - "DO INSTEAD asl INSERT'ni qoida amali bilan almashtiradi: rewriter asl buyruqni olib tashlaydi"
+      - "Planner INSERT'ni order_audit'ga yo'naltirgan, chunki bu jadval kichikroq va unga yozish arzon"
+      - "Qoidalar view'lar uchun mo'ljallangan: oddiy jadvalda INSTEAD natijasi noaniq bo'ladi"
     answer: 1
-    explain: "Rewriter qoidani query tree darajasida qo'llaydi. INSTEAD asl buyruqni qoida amali bilan almashtiradi, ALSO esa asl buyruqni qoldirib yoniga yana bitta qo'shadi. EXPLAIN shu holatda ikkita Insert tuguni ko'rsatadi. Qoidalar jadvallarda ham ishlaydi, planner'ning tanlovi bu yerda hech narsa hal qilmaydi."
+    explain: "Rewriter qoidani query tree darajasida qo'llaydi. INSTEAD asl buyruqni qoida amali bilan almashtiradi, ALSO esa asl buyruqni qoldirib yoniga yana bitta qo'shadi. EXPLAIN shu holatda ikkita Insert tuguni ko'rsatadi. Qoidalar jadvallarda ham ishlaydi, planner'ning tanlovi bu yerda hech narsa hal qilmaydi. Ikkalasi ham bajarilishi kerak bo'lsa, DO ALSO yoziladi."
   - q: "Tranzaksiya xato bilan abort holatida. `select 1` rad etiladi (current transaction is aborted), lekin `rollback` qabul qilinadi. Bu qaysi loyiha qarorining oqibati?"
     options:
-      - "Raw parser tranzaksiya buyruqlarini (BEGIN, ROLLBACK va boshqalar) katalog va tranzaksiyasiz ham taniy oladi; oddiy so'rovni tahlil qilish uchun esa ishlaydigan tranzaksiya kerak"
-      - "ROLLBACK doim superuser huquqi bilan bajariladi"
-      - "Planner abort holatidagi tranzaksiyada faqat bitta so'rovni rejalashtira oladi"
-      - "Executor ROLLBACK'ni boshqa jarayonga topshiradi"
+      - "Raw parser ROLLBACK kabi buyruqlarni katalog va tranzaksiyasiz ham taniydi"
+      - "ROLLBACK superuser huquqi bilan bajariladi, shuning uchun abort holati unga ta'sir qilmaydi"
+      - "Planner abort holatidagi tranzaksiyada jadvalsiz buyruqlarnigina rejalashtira oladi xolos"
+      - "Executor ROLLBACK'ni postmaster'ga topshiradi, u esa tranzaksiya holatidan tashqarida ishlaydi"
     answer: 0
     explain: "Hujjatga ko'ra raw parsing va semantik tahlil shuning uchun ajratilgan: katalog qidirishlari faqat tranzaksiya ichida bo'ladi, tranzaksiya boshqarish buyruqlarini esa raw parse bosqichining o'zi aniqlay oladi va ularni qo'shimcha tahlilsiz bajarish mumkin. Abort holatida shu buyruqlarning ba'zilari (ROLLBACK, COMMIT, ROLLBACK TO) ruxsat etiladi, oddiy so'rov esa analyze'ga yetmaydi."
 task:

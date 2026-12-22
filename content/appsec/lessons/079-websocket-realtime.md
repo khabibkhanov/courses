@@ -25,50 +25,50 @@ sources:
 quiz:
   - q: "Foydalanuvchi ilovaga kirgan (session cookie bor). U boshqa saytni ochdi va u sayt `new WebSocket('wss://app.fleet.example/live')` ni ishga tushirdi. Server faqat cookie'ni tekshiradi. Nima bo'ladi?"
     options:
-      - "Brauzer cookie yubormaydi, hujum ishlamaydi"
-      - "Server ulanishni rad etadi, chunki WebSocket CORS bilan himoyalangan"
-      - "Brauzer cookie'ni handshake bilan birga yuboradi va server ulanishni qabul qiladi; hujumchi sayti foydalanuvchi nomidan jonli ulanishga ega bo'ladi (CSWSH). Himoya: Origin allowlist"
-      - "Hujum faqat ws:// bilan ishlaydi, wss:// bilan emas"
+      - "Brauzer boshqa saytdan cookie yubormaydi, chunki same-origin policy to'sadi"
+      - "Server ulanishni rad etadi, chunki WebSocket avtomatik CORS bilan himoyalangan"
+      - "Cookie yuboriladi va hujumchi sayti nomingizdan ulanadi (CSWSH)"
+      - "Hujum faqat ws:// bilan ishlaydi, wss:// esa begona saytning ulanishini to'sadi"
     answer: 2
-    explain: "Cheat sheet'ga ko'ra brauzerlar cookie'larni WebSocket handshake'iga qo'shadi va aynan shu CSWSH imkonini beradi. wss:// shifrlaydi, lekin kim ulanayotganini tekshirmaydi. Origin sarlavhasini brauzer qo'yadi va zararli JavaScript uni o'zgartira olmaydi."
+    explain: "Cheat sheet'ga ko'ra brauzerlar cookie'larni WebSocket handshake'iga qo'shadi va aynan shu CSWSH imkonini beradi. Asosiy himoya: Origin allowlist. wss:// shifrlaydi, lekin kim ulanayotganini tekshirmaydi. Origin sarlavhasini brauzer qo'yadi va zararli JavaScript uni o'zgartira olmaydi."
   - q: "Origin tekshiruvi `origin.includes('fleet.example')` bilan yozilgan. Qaysi origin o'tib ketadi?"
     options:
-      - "`https://fleet.example.evil.test`: substring tekshiruvi uni qabul qiladi; to'g'ri usul: aniq allowlist bilan to'liq tenglik"
-      - "Faqat `https://fleet.example`"
-      - "Hech qaysi"
-      - "Faqat `http://` bilan boshlanuvchilar"
+      - "`https://fleet.example.evil.test`, chunki uning ichida ham shu substring bor"
+      - "Faqat `https://fleet.example`, chunki `includes` aniq tenglikni tekshiradi"
+      - "Hech qaysi begona origin, chunki brauzer `Origin` ni o'zi qo'yadi va himoyalaydi"
+      - "Faqat `http://fleet.example`, chunki `includes` sxemani hisobga olmaydi"
     answer: 0
-    explain: "Cheat sheet allowlist ishlatishni, wildcard yoki substring taqqoslashdan qochishni aytadi, chunki ular xatoga moyil. Aniq origin satrlarining to'plami (sxema, host, port) bilan to'liq tenglik tekshiriladi."
+    explain: "Cheat sheet allowlist ishlatishni, wildcard yoki substring taqqoslashdan qochishni aytadi, chunki ular xatoga moyil. `https://fleet.example.evil.test` satrida `fleet.example` bor, shuning uchun o'tib ketadi. Aniq origin satrlarining to'plami (sxema, host, port) bilan to'liq tenglik tekshiriladi."
   - q: "Token handshake URL'iga query parametri sifatida qo'yilgan (`/live?token=...`). Cheat sheet bunga qanday qaraydi va nima tavsiya etadi?"
     options:
-      - "Eng yaxshi usul, chunki oddiy"
-      - "Faqat HTTP uchun xavfli"
-      - "Xavfsiz, chunki wss URL'ni ham shifrlaydi va token hech qayerda ko'rinmaydi"
-      - "Token'ni birinchi xabarda wss orqali yuborish; autentifikatsiya muvaffaqiyatli bo'lguncha faqat autentifikatsiya xabari qabul qilinadi, himoyalangan ma'lumot yuborilmaydi, xato yoki timeout'da ulanish yopiladi"
+      - "Eng yaxshi usul deydi: oddiy va brauzer URL'ni hech qayerda saqlamaydi"
+      - "Faqat HTTP'da xavfli deydi: wss'da query parametrlari loglarga tushmaydi"
+      - "Xavfsiz deydi: wss URL'ni ham shifrlaydi, token hech qayerda ko'rinmaydi"
+      - "Token'ni URL'da emas, wss orqali birinchi xabarda yuborish"
     answer: 3
-    explain: "Cheat sheet tokenni URL query'da emas (u access log'larga tushishi mumkin), birinchi xabarda yuborishni, autentifikatsiyagacha faqat auth xabarini qabul qilishni va autentifikatsiyalanmagan ulanishlarni cheklashni aytadi. Token xabar loglariga ham tushmasligi kerak."
+    explain: "Cheat sheet tokenni URL query'da emas (u access log'larga tushishi mumkin), wss orqali birinchi xabarda yuborishni, autentifikatsiyagacha faqat auth xabarini qabul qilishni, himoyalangan ma'lumot yubormaslikni va xato yoki timeout'da ulanishni yopishni aytadi. Token xabar loglariga ham tushmasligi kerak."
   - q: "Ulanish autentifikatsiyadan o'tgan. Mijoz `{\"type\":\"subscribe\",\"channel\":\"tenant:beta:vehicles\"}` yubordi, u esa 'alfa' tenant'iga tegishli. Qaysi javob to'g'ri?"
     options:
-      - "Qabul qilish, chunki ulanish autentifikatsiyadan o'tgan"
-      - "Obuna so'rovi xabar darajasida tekshiriladi: kanal shu tenant'ga tegishli bo'lmasa rad etiladi; ulanish ochiq bo'lishi cheksiz kirish degani emas"
-      - "Ulanishni yopish va foydalanuvchini bloklash majburiy"
-      - "Kanal nomini shifrlash yetarli"
+      - "Qabul qilish: ulanish autentifikatsiyadan o'tgan, qayta tekshirish shart emas"
+      - "Xabar darajasida tekshirib, begona tenant kanaliga obuna so'rovini rad etish"
+      - "Ulanishni yopib, foydalanuvchini darhol va butunlay bloklash majburiy"
+      - "Kanal nomini shifrlash yetarli: mijoz begona kanal nomini bila olmaydi"
     answer: 1
     explain: "Cheat sheet 'ulanish ochiq' ni 'cheksiz kirish' deb qabul qilmaslikni va har harakat uchun avtorizatsiyani tekshirishni aytadi. Bu API1 va API5 ning real-time ko'rinishi. Rad etish va (monitoring uchun) logga yozish yetarli, bloklash alohida qaror."
   - q: "Foydalanuvchi logout qildi, lekin uning WebSocket ulanishi ochiq qoldi va telemetriya oqib turibdi. Qaysi nazorat bu bo'shliqni yopadi?"
     options:
-      - "Cookie'ni o'chirish"
-      - "Faqat parolni almashtirish"
-      - "Sessiya va ulanishlar xaritasini yuritish: logout yoki sessiya tugashida shu sessiyaning hamma WebSocket ulanishlarini yopish va ulanishlarda sessiyani davriy qayta tekshirish"
-      - "Mijoz kodida ulanishni yopish"
+      - "Brauzerdagi session cookie'ni o'chirish: ochiq ulanish o'zi uziladi"
+      - "Parolni almashtirishni talab qilish: eski ulanishlar o'zi bekor bo'ladi"
+      - "Sessiya tugaganda unga tegishli barcha WebSocket ulanishlarini serverdan yopish"
+      - "Mijoz kodida logout paytida `socket.close()` chaqirishning o'zi yetarli"
     answer: 2
-    explain: "WebSocket ulanishlari odatda oddiy sessiyadan uzoqroq yashaydi. Cheat sheet logout'da hamma ulanishni darhol yopishni, sessiya tugaganda yopishni va davriy qayta tekshirishni (30 daqiqa odatiy) aytadi. Mijoz tomondagi yopish hujumchiga ta'sir qilmaydi."
+    explain: "WebSocket ulanishlari odatda oddiy sessiyadan uzoqroq yashaydi. Cheat sheet sessiya va ulanishlar xaritasini yuritishni, logout'da hamma ulanishni darhol yopishni, sessiya tugaganda yopishni va davriy qayta tekshirishni (30 daqiqa odatiy) aytadi. Mijoz tomondagi yopish hujumchiga ta'sir qilmaydi."
   - q: "Mijoz sekundiga 10 000 ta kichik xabar yuboradi. Bitta xabar hajmi cheklangan (64 KB). Qaysi qo'shimcha nazorat zarur?"
     options:
-      - "Hech qaysi: hajm chegarasi hammasini hal qiladi"
-      - "Foydalanuvchi bo'yicha xabar chastotasi limiti, ulanishlar soni limiti, idle timeout va backpressure; xabar hajmi bitta o'lchov xolos"
-      - "Faqat HTTPS"
-      - "Faqat xabarlarni siqish"
+      - "Hech qaysi: xabar hajmi cheklangan, demak resurs ham cheklangan"
+      - "Xabar chastotasi va ulanishlar soni limiti, idle timeout va backpressure"
+      - "Faqat HTTPS (wss): shifrlangan kanalda xabarlar oqimi o'z-o'zidan sekinlashadi"
+      - "Faqat xabarlarni siqish (permessage-deflate): siqilgan oqim server yukini yo'qotadi"
     answer: 1
     explain: "Cheat sheet hajm chegarasi bilan birga xabar chastotasi limiti (100 xabar/daqiqa odatiy boshlang'ich), ulanishlar sonini cheklash, idle timeout, heartbeat va backpressure ni tavsiya qiladi. Siqish (permessage-deflate) esa, kerak bo'lmasa, o'chirilishi aytilgan."
 task:

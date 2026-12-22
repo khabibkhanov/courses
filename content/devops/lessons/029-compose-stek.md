@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "`docker compose up` quyidagi xato bilan to'xtadi: `required variable POSTGRES_PASSWORD is missing a value: POSTGRES_PASSWORD .env faylda bo'lishi shart`. Faylda qaysi yozuv bu natijani beradi va nega foydali?"
     options:
-      - "`POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}`: o'rnatilmagan o'zgaruvchi xato beradi"
-      - "`POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env faylda bo'lishi shart}`: o'rnatilmagan yoki bo'sh bo'lsa to'xtaydi, shunda baza bo'sh parol bilan jimgina ishga tushmaydi"
-      - "`env_file: .env` yozuvi, chunki fayl topilmasa Compose to'xtaydi"
-      - "`healthcheck` bo'limi parol yo'qligini aniqlaydi"
+      - "`POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}`, o'zgaruvchi yo'q bo'lsa Compose to'xtaydi"
+      - "`${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env faylda bo'lishi shart}` deb yozilgan qator"
+      - "`env_file: .env` yozuvi, fayl ichida parol bo'lmasa Compose shu matnni chiqaradi"
+      - "`healthcheck` dagi `test: pg_isready` yozuvi, u parol yo'qligini startdan oldin aniqlaydi"
     answer: 1
     explain: "`${VAR:?xabar}` sintaksisi o'zgaruvchi o'rnatilmagan yoki bo'sh bo'lsa interpolatsiya paytida xato beradi va xabarni ko'rsatadi. Oddiy `${VAR}` esa jimgina bo'sh satr beradi: baza parolsiz yoki bo'sh parol bilan yaratiladi. Majburiy sirlar uchun `:?` ishlating."
   - q: "`.env` faylda `API_PORT=` (qiymatsiz) yozilgan. Faylda `\"127.0.0.1:${API_PORT:-3000}:3000\"` bor. Port qaysi qiymat bilan chiqariladi? Agar `${API_PORT-3000}` yozilganda-chi?"
     options:
-      - "Ikkala holatda ham 3000"
-      - "Ikkala holatda ham bo'sh: port tasodifiy tanlanadi"
-      - "`:-` da 3000, `-` da ham 3000, chunki bo'sh satr ham o'rnatilmagan hisoblanadi"
-      - "`:-` bilan 3000 (bo'sh qiymat ham default'ga tushadi), `-` bilan bo'sh satr, ya'ni yaroqsiz port yozuvi"
+      - "Ikkala holatda ham 3000: ikkalasi bo'sh qiymatni o'rnatilmagan deb biladi"
+      - "Ikkala holatda ham bo'sh satr, natijada Docker host'da tasodifiy port tanlaydi"
+      - "`:-` bilan bo'sh satr, `-` bilan esa 3000, chunki `-` bo'shni ham almashtiradi"
+      - "`:-` bilan 3000, `-` bilan esa bo'sh satr chiqadi, ya'ni yaroqsiz port yozuvi"
     answer: 3
     explain: "`:-` o'zgaruvchi o'rnatilmagan yoki bo'sh bo'lsa default beradi. Ikki nuqtasiz `-` faqat o'rnatilmagan bo'lsa default beradi, bo'sh qiymat saqlanadi. Port uchun odatda `:-` kerak: `.env.example` dan nusxalangan bo'sh qator xato bermasligi uchun."
   - q: "`docker compose stop worker` qilindi, `ingest-api` esa xabarlarni qabul qilishda davom etdi (`202`). `redis-cli llen telemetry` 3 ni ko'rsatdi, `worker` qayta ishga tushgach 0 ga tushdi va PostgreSQL'da hamma qator paydo bo'ldi. Bu nimani isbotlaydi va qaysi sharoitda xabarlar yo'qolardi?"
     options:
-      - "Navbat API va worker'ni bir-biridan ajratadi: worker vaqtincha to'xtasa xabarlar Redis'da kutadi. Redis'ning o'zi qayta ishga tushsa (persistence o'chirilgan) navbat yo'qoladi"
-      - "Navbat hech qachon xabar yo'qotmaydi, Redis qayta ishga tushsa ham"
-      - "Xabarlar `ingest-api` xotirasida saqlandi va worker ulanganda yuborildi"
-      - "`depends_on` worker to'xtaganda API'ni ham to'xtatadi, shuning uchun xabar qabul qilinmagan"
+      - "Navbat API va worker'ni ajratadi, Redis persistence'siz restart bo'lsa yo'qoladi"
+      - "Navbat xabarni kafolatlaydi: Redis persistence'siz qayta ishga tushsa ham saqlanadi"
+      - "Xabarlarni `ingest-api` o'z xotirasida saqlagan, faqat API restart bo'lsa yo'qolardi"
+      - "`depends_on` worker qaytguncha so'rovlarni ushlab turgan, API o'chsagina yo'qolardi"
     answer: 0
     explain: "Navbat (Redis ro'yxati) ishlab chiqaruvchi va iste'molchini ajratadi (12-factor: backing service). Biroq `redis-server --save \"\" --appendonly no` bilan ma'lumot faqat xotirada: `docker compose restart cache` dan keyin `llen` 2 dan 0 ga tushdi. Navbat kafolati kerak bo'lsa persistence yoqiladi yoki boshqa broker ishlatiladi."
   - q: "`db` va `cache` servislarida `ports` yo'q, ular faqat `backend` tarmog'ida. Dasturchi host'dan `psql` bilan bazaga qanday ulanadi va host'dagi `(exec 3<>/dev/tcp/127.0.0.1/5432)` nima beradi?"
     options:
-      - "Host'dan ulanib bo'lmaydi, baza faqat production'da ishlaydi"
-      - "`Connection refused`: port chiqarilmagan. Baza ichiga `docker compose exec db psql -U telemetry` bilan kiriladi, boshqa konteyner esa `db:5432` bilan ulanadi"
-      - "Ulanish ishlaydi, chunki Docker barcha portlarni host'ga avtomatik ochadi"
-      - "Faqat `network_mode: host` bilan ishlaydi"
+      - "Ulanib bo'lmaydi va `exec` ham ishlamaydi: `ports` siz baza butunlay yopiq qoladi"
+      - "`Connection refused`, bazaga esa `docker compose exec db psql` bilan kiriladi"
+      - "Ulanish ochiladi, chunki Docker image'dagi `EXPOSE` portni host'ga o'zi chiqaradi"
+      - "Ulanish ochiladi, chunki host'dan `db:5432` nomi Docker DNS orqali topiladi"
     answer: 1
     explain: "Chiqarilmagan port host'dan ko'rinmaydi: baza tarmoq ichida yashirin, xavfsizlik uchun foydali. Muhim: `Connection refused` real chiqishda ko'rindi. Kerak bo'lsa `compose.override.yaml` da `127.0.0.1:5432:5432` qo'shiladi (28-dars). `exec` esa mavjud konteynerda buyruq bajaradi."
   - q: "`migrate` servisi `restart: \"no\"` bilan e'lon qilingan, `worker` va `ingest-api` esa `restart: unless-stopped`. Agar `migrate` ga ham `unless-stopped` yozilsa nima bo'ladi?"
     options:
-      - "Hech narsa: migratsiya bir marta tugagani uchun restart kerak emas"
-      - "`unless-stopped` faqat xato bilan chiqqanda ishlaydi, 0 kodi bilan chiqsa qayta ishga tushmaydi"
-      - "Compose xato beradi: bir martalik servisda restart ruxsat etilmagan"
-      - "Docker `migrate` ni 0 kodi bilan chiqqandan keyin ham qayta ishga tushiraveradi: u tugamaydi, `service_completed_successfully` esa to'xtab turgan konteynerni kutadi"
+      - "Hech narsa o'zgarmaydi: 0 kodi bilan tugagan konteyner qayta ishga tushirilmaydi"
+      - "`unless-stopped` faqat noldan farqli kodda ishlaydi, shuning uchun farq sezilmaydi"
+      - "Compose xato beradi: `service_completed_successfully` bilan restart taqiqlangan"
+      - "`migrate` 0 bilan chiqsa ham qayta ishga tushaveradi va tugallanmaydi"
     answer: 3
     explain: "`always` va `unless-stopped` konteyner qanday chiqsa ham (0 yoki xato) qayta ishga tushiradi, faqat qo'lda to'xtatilganda emas. `on-failure` esa faqat noldan farqli kodda. Bir martalik vazifa uchun `restart: \"no\"` (yoki `on-failure`) kerak. Qo'shtirnoq tavsiya etiladi: YAML 1.1 qoidalarida yalang'och `no` boolean bo'ladi (6-dars)."
   - q: "CI'da debug uchun `docker compose config` chiqishi job logiga yozildi. Qaysi xavf bor?"
     options:
-      - "Hech qanday: `config` faqat sintaksisni tekshiradi"
-      - "Interpolatsiya natijasi yoziladi: `DATABASE_URL` va `POSTGRES_PASSWORD` qiymatlari ochiq matnda log'ga tushadi"
-      - "`config` konteynerlarni qayta ishga tushiradi"
-      - "Log juda katta bo'ladi"
+      - "Xavf yo'q: `config` sintaksisni tekshiradi va `${...}` yozuvlarini o'zicha qoldiradi"
+      - "Interpolatsiya qilingan parol va `DATABASE_URL` log'ga ochiq matnda tushadi"
+      - "`config` ishlab turgan konteynerlarni yangi qiymatlar bilan qayta yaratib yuboradi"
+      - "Log hajmi juda kattalashib, CI job'ning keyingi qadamlari chiqishi kesilib qoladi"
     answer: 1
     explain: "`docker compose config` o'zgaruvchilarni almashtirib to'liq modelni chop etadi, shu jumladan parollarni (real chiqishda `DATABASE_URL: postgres://telemetry:dev-only-change-me@db...`). Sirlarni CI'da maskalangan secret sifatida bering va `config` chiqishini logga yozmang yoki `-q` (faqat tekshiruv) ishlating."
   - q: "`worker` konteyneriga `SIGTERM` keldi. `docker compose stop worker` 0.4 soniyada tugadi va logda `worker: SIGTERM`, `worker: bye` bor edi. Agar kodda SIGTERM handler bo'lmasa va `init: true` yozilmagan bo'lsa nima kutish mumkin?"
     options:
-      - "Xuddi shunday tez to'xtaydi: Node o'zi signalni tutadi"
-      - "Compose to'xtatishni rad etadi"
-      - "Docker `stop_grace_period` (default 10 soniya) kutib SIGKILL yuboradi: Node PID 1 bo'lsa SIGTERM'ni handler'siz tutmaydi va chiqish kodi 137 bo'ladi"
-      - "Konteyner darhol 0 kodi bilan chiqadi"
+      - "Xuddi shunday tez to'xtaydi: Node PID 1 bo'lsa ham SIGTERM'ni o'zi bajaradi"
+      - "Compose handler topilmagani uchun `stop` ni rad etadi va konteyner ishlayveradi"
+      - "Docker 10 soniyalik timeout'dan keyin SIGKILL yuboradi va chiqish kodi 137 bo'ladi"
+      - "Docker SIGKILL'ni darhol yuboradi, konteyner esa baribir 0 kodi bilan toza chiqib ketadi"
     answer: 2
     explain: "PID 1 handler'siz signalni e'tiborsiz qoldiradi (14 va 22-darslar), shuning uchun Docker timeout'ni kutib SIGKILL (137) yuboradi. Bu stekda ikki himoya bor: `init: true` (tini signalni uzatadi) va ilovadagi `process.on(\"SIGTERM\")` handler'i, u joriy xabarni tugatib toza chiqadi. Jarayon uzoq ishlasa `stop_grace_period` (misolda 15 soniya) oshiriladi."
 task:

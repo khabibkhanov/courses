@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Postmortem'da quyidagi ta'riflardan qaysi biri blameless tamoyilga mos? (incident: worker yangi versiyada REDIS_HOST o'qiydi, production'da esa REDIS_URL berilgan)"
     options:
-      - "Sababi: Dilnoza noto'g'ri versiyani deploy qildi"
+      - "Sababi: Dilnoza deploy oldidan qaysi konfiguratsiya chiqayotganini tekshirmagan"
       - "Sababi: review paytida reviewer konfiguratsiya nomlari mos kelmasligini ko'rmagan"
-      - "Konfiguratsiya nomi mos kelmasligini start'da ham, staging'da ham, CI'da ham hech narsa tekshirmaydi. Deploy qilgan odam hamma shu tizimda ishlaydigandek ishladi"
-      - "Sababi: yangi muhandislarga trening yetishmagan"
+      - "Nom mos kelmasligini start, staging va CI'da hech narsa tekshirmaydi"
+      - "Sababi: yangi muhandislarga trening yetmagan, shuning uchun deploy qilgan odam adashgan"
     answer: 2
-    explain: "Blameless tamoyil odamni emas, tizimdagi bo'shliqni sabab sifatida yozadi: qaysi tekshiruv yo'q edi va nima odamning xatosini incident'ga aylantirdi. 1-variant odamni aybdor qiladi, 2-variant ham bitta odamga (reviewer) qaytadi, 4-variant esa isbotsiz farazga tayanadi va yana odamga ishora qiladi. SRE kitobi postmortem'ni individual yoki jamoani ayblamasdan sabablarni topishga qaratadi."
+    explain: "Blameless tamoyil odamni emas, tizimdagi bo'shliqni sabab sifatida yozadi: qaysi tekshiruv yo'q edi va nima odamning xatosini incident'ga aylantirdi. Dilnozani tilga olgan javob odamni aybdor qiladi, reviewer haqidagi javob ham bitta odamga qaytadi, trening haqidagi javob esa isbotsiz farazga tayanadi va yana odamga ishora qiladi. SRE kitobi postmortem'ni individual yoki jamoani ayblamasdan sabablarni topishga qaratadi."
   - q: "Postmortem 5 ta contributing factor topdi (F1-F5) va 4 ta action item yozdi. Jadvalga qarasangiz F5 (incident e'lon qilish page'dan 12 daqiqa keyin bo'lgan, IC yo'q edi) hech bir item bilan yopilmagan. To'g'ri qaror qaysi?"
     options:
-      - "F5 ga item yozish yoki uni ongli ravishda 'qabul qilinadi, sababi: ...' deb yozib qo'yish; yopilmagan factor jim qolmasligi kerak"
-      - "F5 muhim emas, chunki asosiy sabab F1"
-      - "F5 ni o'chirish, chunki bu odamning xatosi"
-      - "Barcha item'larni F5 ga qayta bog'lash"
+      - "F5 ga item yozish yoki sababi bilan ongli ravishda qabul qilinganini qayd etish"
+      - "F5 ni e'tiborsiz qoldirish, chunki asosiy sabab F1 topilib, unga item yozilgan"
+      - "F5 ni jadvaldan o'chirish, chunki u odamlar xatosi va blameless hujjatga kirmaydi"
+      - "Mavjud 4 ta item'ni F5 ga qayta bog'lash, shunda jadvalda bo'sh qator qolmaydi"
     answer: 0
     explain: "Contributing factor'lar to'plamida har biri yo action item bilan yopiladi, yo ongli ravishda 'qabul qilindi' deb sababi bilan yoziladi. Jim qolib ketgan factor keyingi incident'da yana chiqadi. 'Asosiy sabab F1' degan fikr yagona root cause illyuziyasi: TTM'ga F5 ham ta'sir qilgan. F5 jarayon bo'shlig'i, odam aybi emas, uni o'chirish blameless tamoyilni noto'g'ri tushunish."
   - q: "Postmortem'dagi action item: 'Keyingi safar deploy paytida ehtiyotkor bo'lamiz'. Bu nimasi bilan yomon va uni qanday tuzatish kerak?"
     options:
-      - "Yomon emas, jamoaning niyatini ko'rsatadi"
-      - "Faqat muddat qo'shish kifoya"
-      - "Tracker'ga ko'chirish kifoya"
-      - "Tekshirib bo'lmaydi: egasi, muddati va mezoni yo'q. Aniq o'zgarishga aylantirish kerak: 'worker start'ida REDIS_URL yo'q bo'lsa jarayon ishga tushmasin', egasi va tracker raqami bilan"
+      - "Yomon emas: u jamoaning niyatini qayd etadi va blameless tamoyilga mos keladi"
+      - "Faqat muddati yo'q: matnni saqlab, aniq sana qo'shilsa, yaxshi item bo'ladi"
+      - "Faqat kuzatuvda yo'q: matnni o'zgarishsiz tracker'ga ko'chirish kifoya"
+      - "Tekshirib bo'lmaydi: uni egasi va muddati bor aniq o'zgarish qilish kerak"
     answer: 3
     explain: "Yaxshi action item tekshiriladigan: kimdir, muddatgacha, aniq o'zgarish qiladi va uni tugaganmi yo'qmi deb ayta olamiz. 'Ehtiyotkor bo'lish' odamning diqqatiga tayanadi, shuning uchun kechasi 03:00 da ham ishonchli emas. Muddat yoki tracker yolg'iz yetmaydi: matn o'zi tekshirib bo'lmaydigan bo'lsa, item yopilganda ham hech narsa o'zgarmaydi."
   - q: "SRE kitobiga ko'ra qaysi hodisalar postmortem'ni odatda majburiy qiladi?"
     options:
-      - "Har bir alert yoki page"
-      - "Foydalanuvchiga ko'rinadigan uzilish yoki sifat pasayishi, ma'lumot yo'qolishi, on-call aralashuvi (rollback, trafikni yo'naltirish), uzoq tiklanish, qo'lda aniqlangan nosozlik"
-      - "Faqat SLA buzilgan holatlar"
-      - "Faqat shikoyat qilgan mijozlar bo'lsa"
+      - "Har bir alert yoki page, hatto foydalanuvchi ta'sirlanmagan va aralashuv bo'lmagan bo'lsa ham"
+      - "Ko'rinadigan uzilish, ma'lumot yo'qolishi, on-call aralashuvi, uzoq tiklanish yoki qo'lda aniqlash"
+      - "Faqat shartnomadagi SLA buzilib, mijozga to'lov qaytarish majburiyati paydo bo'lgan holatlar"
+      - "Faqat mijozlar rasman shikoyat qilgan holatlar, chunki ta'sir shikoyat bilan o'lchanadi"
     answer: 1
     explain: "Kitob shu mezonlarni sanaydi: foydalanuvchiga ko'rinadigan downtime, har qanday ma'lumot yo'qolishi, on-call muhandis aralashuvi, tiklanish uzoq davom etgani va monitoring ishlamagani (qo'lda aniqlash). Har page uchun postmortem yozish jamoani charchatadi va sifatini tushiradi. Faqat SLA buzilganda yozish ko'p o'rgatadigan 'deyarli' holatlarni o'tkazib yuboradi."
   - q: "12 ta postmortem tahlilida har chorak median tiklanish vaqti 30-51 daqiqa atrofida turibdi, lekin teglar 'config-drift' 6 ta incident'da uchraydi. Qaysi xulosa to'g'ri?"
     options:
-      - "Hammasi yaxshi: median o'zgarmayapti"
-      - "Median tushmaguncha kutish kerak"
-      - "Median takrorlanishni ko'rsatmaydi, teglar ko'rsatadi: config-drift tizimli sabab, unga alohida (tizim darajasidagi) action item kerak va oldingi item'lar nega ishlamaganini tekshirish"
-      - "Postmortem'lar yaroqsiz, ularni to'xtatish kerak"
+      - "Hammasi yaxshi: median o'zgarmagani tizim barqarorligini ko'rsatadi"
+      - "Median tushguncha kutish kerak, chunki teglar qo'lda qo'yilgani uchun ishonchsiz"
+      - "config-drift takrorlanuvchi tizimli sabab: umumiy yechim kerak"
+      - "Postmortem'lar foyda bermayapti: ularni to'xtatib, faqat MTTR'ni kuzatish kerak"
     answer: 2
     explain: "Tiklanish vaqti incident qanchalik tez tuzatilganini o'lchaydi, bir xil sabab qaytayotganini emas. Teglar bo'yicha sanash takrorlanuvchi factor'larni ochadi: 12 dan 9 incident oldin uchragan sababni takrorlagan. Bu holda har incident'ni alohida yopish emas, takrorlanuvchi sababga umumiy yechim kerak. Postmortem'larni to'xtatish aksincha ma'lumot manbasini yo'qotadi."
   - q: "Postmortem shablonidagi 'qayerda omadimiz keldi' (where we got lucky) bo'limi nimaga kerak?"
     options:
-      - "Zarar kichik bo'lib qolgan, lekin bu tizim yaxshi loyihalangani uchun emas, tasodif uchun bo'lgan holatlarni topish va ularni action item'ga aylantirish"
-      - "Jamoani maqtash uchun"
-      - "Aybdor odamni topish uchun"
-      - "Faqat tashqi hisobot uchun"
+      - "Zarar faqat tasodif tufayli kichik qolgan joylarni topib, ularni ham tuzatish"
+      - "Incident paytida yaxshi ishlagan odamlarni nomma-nom maqtab, rag'batlantirish"
+      - "Xatosi kichik oqibat bergan odamni aniqlab, unga qo'shimcha trening berish"
+      - "Tashqi hisobotda incident'ni yengil ko'rsatib, mijozlar xavotirini kamaytirish"
     answer: 0
     explain: "SRE kitobi namunasi 'nima yaxshi ketdi', 'nima yomon ketdi' va 'qayerda omad keldi' bo'limlarini ajratadi. Omad: masalan, xato dam olish kuni kechasi bo'lgani uchun foydalanuvchilar kam edi. Keyingi safar omad bo'lmasligi mumkin, shuning uchun bu holatlar ham tuzatiladi. Maqtash va aybdorni topish bu bo'limning maqsadi emas."
 task:

@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Staging'da 1.28 versiyasi sinaldi. Production deploy'i CI'da `git checkout v1.28 && docker build` bilan qaytadan image yig'di. Muammo nimada?"
     options:
-      - "Hech narsada: tag bir xil bo'lsa image ham bir xil"
-      - "Production'da yangi build staging'da sinalgan image bilan bir xil bo'lishiga kafolat yo'q: base image yoki dependency o'zgargan bo'lishi mumkin. Sinalgan artifact'ni (digest bilan) o'zgarishsiz ko'chirish kerak"
-      - "Faqat build vaqti ortadi, xavf yo'q"
-      - "Production'ga faqat Docker Hub'dagi image'lar qo'yiladi"
+      - "Hech narsada: tag va kod commit'i bir xil bo'lsa, image ham albatta bir xil chiqadi"
+      - "Qayta yig'ilgan image staging'da sinalgan image bilan bir xil bo'lmasligi mumkin"
+      - "Build vaqti ortadi, xolos: Docker cache bir xil tag uchun bir xil natijani beradi"
+      - "Production'ga image CI'da yig'ilmasdan, Docker Hub'dan olinishi shart edi"
     answer: 1
     explain: "Build once, deploy many: sinov faqat shu bayt-bayt artifact uchun to'g'ri. Qayta build base image yangilanishi, dependency versiyasi yoki build muhiti farqi tufayli boshqa image berishi mumkin, tag esa bir xil qolaveradi. Promotion digest'ni (yoki o'zgarmas tag'ni) ko'chiradi."
   - q: "Config repo'da `overlays/staging` va `overlays/production` bor. `kubectl kustomize` natijalarini solishtirganda image tag, replicas, namespace, label va yana ingress hostname farq qilyapti. Qaysi farq promotion nuqtai nazaridan xavfli signal?"
     options:
-      - "Replicas farqi"
-      - "Namespace farqi"
-      - "Image tag yoki digest farqi, agar u promotion kutilmagan holatda bo'lsa: ya'ni production staging'da sinalmagan versiyada"
-      - "Ingress hostname farqi"
+      - "Replicas soni farqi: production staging'dagi bilan bir xil sonda ishlashi kerak"
+      - "Namespace farqi: ikkala muhit bir xil namespace nomida turishi shart edi"
+      - "Staging'da sinalmagan image tag yoki digest'ning production'da turgani"
+      - "Ingress hostname farqi: u production'ga sinalmagan manzil chiqqanini bildiradi"
     answer: 2
     explain: "Replicas, namespace, hostname va resurslar muhitga xos va farq qilishi kerak. Promotion'ning mohiyati: production tag'i oldin staging'da sinalgan tag bo'lishi. Tag'dagi kutilmagan farq (production staging'dan oldinda yoki umuman boshqa) pipeline'ni aylanib o'tilganini bildiradi."
   - q: "Jamoa har muhit uchun alohida git branch (`env/staging`, `env/production`) qildi va promotion'ni `main` dan merge bilan qiladi. Birinchi haftadayoq production branch'ida staging'ning replicas qiymati paydo bo'ldi. Nega bunday bo'ladi?"
     options:
-      - "Merge faqat o'zgargan qatorlarni ko'chiradi, replicas hech qachon o'tmaydi"
-      - "Argo CD branch'lar bilan ishlamaydi"
-      - "Branch'lar bitta fayl to'plamini ikkita kontekstda saqlaydi: merge fayl ichidagi muhitga xos va umumiy qatorlarni ajrata olmaydi, natijada muhitga xos qiymat oqib o'tadi yoki konflikt chiqadi"
-      - "Branch o'zi asinxron ishlaydi va commit'larni aralashtiradi"
+      - "Merge o'zgargan qatorlarni ko'chirmaydi, qiymatni kimdir qo'lda yozgan bo'lishi kerak"
+      - "Argo CD branch'larni kuzata olmay, staging manifestini production'ga ham qo'llagan"
+      - "Merge muhitga xos qatorni umumiy qatordan ajrata olmaydi va qiymat oqib o'tib ketadi"
+      - "Branch'lar asinxron ishlaydi va Git ikki muhit commit'larini o'zi aralashtiradi"
     answer: 2
     explain: "Branch-per-environment'da promotion merge bilan bajariladi, merge esa qaysi qator muhitga xos ekanini bilmaydi. Papka-per-muhit (overlay) da promotion bitta qatorli, o'qiladigan diff. Flux hujjati ham asosiy yo'l sifatida bitta branch'dagi papkalarni ko'rsatadi."
   - q: "Argo CD'da production uchun `deny` sync window (juma 18:00 dan dushanba 08:00 gacha) va 24/7 `allow` window bor. Juma kechqurun avtomatik sync nima qiladi?"
@@ -46,18 +46,18 @@ quiz:
     explain: "Hujjatga ko'ra deny window faol bo'lsa, matching allow window bo'lsa ham sync'lar rad etiladi. Hujjatga ko'ra manual sync uchun override mumkin, avtomatik sync esa deny window faol ekan bajarilmaydi. Qolgan variantlar hujjatdagi qoidaga zid."
   - q: "Promotion pipeline'i 5 bosqichli (dev, test, staging, preprod, production), har birida qo'lda tasdiq. O'zgarish commit'dan production'gacha o'rtacha 6 kun oladi. Qaysi xulosa to'g'ri?"
     options:
-      - "Bu normal: ko'p bosqich ko'p xavfsizlik degani"
-      - "Lead time asosan kutishdan iborat va har bosqich yangi o'zgarishlarni to'plab partiyani kattalashtiradi. Ko'p bosqich xavfsizlikni emas, partiya hajmini oshiradi; bosqichlarni kamaytirib, avtomatik darvozalar (smoke test, metrika) qo'yish kerak"
-      - "Faqat production'ga approval qoldirib, boshqalarni o'chirish kifoya"
-      - "Lead time o'lchanmaydi, chunki promotion deploy emas"
+      - "Bu normal: har qo'shimcha bosqich va qo'lda tasdiq production xavfsizligini oshiradi"
+      - "Kutish va katta partiya muammo: bosqichni kamaytirib, avtodarvoza qo'yish kerak"
+      - "Production'dagi approval sabab: qolgan to'rt bosqich tasdig'iga tegmaslik kifoya"
+      - "Lead time deploy tezligini o'lchaydi, shuning uchun promotion kutishi unga kirmaydi"
     answer: 1
     explain: "Dars boshida DORA bo'yicha: lead time commit'dan production'gacha. Qo'lda tasdiq kutish eng katta qism. Katta partiya xavfni oshiradi (1-dars). Tasdiq o'rniga ishonchli avtomatik darvoza va kichik, tez promotion afzal."
   - q: "Production Deployment'ida `replicas: 3` Git'da yozilgan, lekin HPA ham bu Deployment'ni boshqaradi. Har promotion'dan keyin replica soni qayta 3 ga tushyapti. Eng to'g'ri tuzatish?"
     options:
-      - "HPA'ni o'chirish"
-      - "Argo CD'da selfHeal'ni o'chirish va HPA'ga ishonish"
-      - "Production overlay'idan replicas qatorini olib tashlash, HPA minReplicas va maxReplicas'ni boshqarsin; replicas'ni faqat HPA yo'q muhitlar (dev) uchun Git'da saqlash"
-      - "Replicas qiymatini har promotion'da qo'lda yangilash"
+      - "HPA'ni o'chirib, replica sonini Git'da yuk cho'qqisiga moslab qat'iy belgilash"
+      - "Argo CD'da selfHeal'ni o'chirish: shunda promotion HPA qo'ygan replica soniga tegmaydi"
+      - "Production overlay'idan `replicas` qatorini olib tashlab, sonni HPA'ga qoldirish"
+      - "Har promotion oldidan Git'dagi `replicas`ni HPA'ning joriy soniga qo'lda tenglab qo'yish"
     answer: 2
     explain: "Argo CD best practices aynan shuni aytadi: replicas HPA bilan boshqarilsa, uni manifestda saqlamang, aks holda Git va HPA bir-biri bilan kurashadi. Muhitga xos farq bu yerda Git'da qaysi maydon borligida: production'da replicas yo'q, HPA bor."
 task:

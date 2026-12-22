@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "n x n jadvalni tekis massivda (index = i * n + j) saqlaymiz. Qator bo'yicha o'tish ham, ustun bo'yicha o'tish ham n^2 ta o'qish qiladi. Nega ustun bo'yicha o'tish katta n da sekinroq?"
     options:
-      - "Ustun bo'yicha o'tishda ko'proq qo'shish amali bor"
-      - "Ketma-ket o'qishlar orasida n ta element masofa bor: har o'qish yangi cache line'ni yuklaydi va line'ning qolgan elementlari ishlatilmasdan chiqib ketadi"
-      - "Ustunlar qatorlardan uzun"
-      - "Ustun bo'yicha o'tish O(n^3)"
+      - "Ustun bo'yicha o'tishda indeks uchun ancha ko'proq arifmetik amal bajariladi"
+      - "Qadam n element: har o'qish yangi cache line yuklaydi, qolgani ishlatilmaydi"
+      - "Tekis massivda ustunlar qatorlardan uzunroq, shuning uchun sikl ko'p aylanadi"
+      - "Ustun bo'yicha o'tishda har o'qish massiv boshidan qidiriladi: O(n^3)"
     answer: 1
     explain: "Operatsiyalar soni teng, farq xotiraga murojaat tartibida. Cache har safar butun line (odatda 64 bayt) olib keladi. Qator bo'yicha o'tishda bir line 8 ta double'ni beradi (1 miss, 7 hit). Ustun bo'yicha o'tishda qadam n element: bir o'qishdan keyin line'ning qolgan 7 elementi kerak bo'lmaydi, cache to'lib ketsa keyingi ustunda ularni qayta yuklashga to'g'ri keladi."
   - q: "Darsdagi modelda (64 line sig'imli LRU cache, line = 8 element) n = 64 uchun ustun bo'yicha o'tish 512 miss berdi, n = 128 uchun esa 16 384 (barcha o'qishlar miss). Nega?"
     options:
-      - "n = 128 da kod xato ishlaydi"
-      - "LRU ustun bo'yicha o'tishni qo'llamaydi"
-      - "n = 128 da massiv RAM'ga sig'maydi"
-      - "n = 64 da ustun o'tishining ishchi to'plami (working set) 64 ta line: cache'ga sig'adi va keyingi 7 ustunda line'lar qayta ishlatiladi; n = 128 da 128 ta line kerak, LRU eng eskisini chiqarib tashlaydi va ular kerak bo'lganda allaqachon yo'q"
+      - "n = 128 da index = i * n + j formulasi chegaradan chiqib ketib, noto'g'ri kataklarni o'qiydi"
+      - "LRU siyosati ustun bo'yicha o'tish tartibida yangi line'larni cache'ga umuman yozmaydi"
+      - "n = 128 da massiv RAM'ga sig'maydi va har o'qish diskdagi swap'ga boradi"
+      - "n = 64 da 64 ta line sig'adi; n = 128 da line qayta kerak bo'lguncha chiqib ketadi"
     answer: 3
-    explain: "Ustun j da n ta line ishlatiladi, ular keyingi ustun j + 1 da ham kerak (bir line 8 ustunni qoplaydi). Ishchi to'plam n line, cache esa 64. n <= 64 bo'lsa hammasi sig'adi: faqat dastlabki yuklashlar miss. n > 64 da LRU aylana tartibida har doim 'eng eski' line'ni chiqaradi, aynan ertaga kerak bo'ladiganini: har o'qish miss. Bu cache hajmiga bog'liq o'tish."
+    explain: "Ustun j da n ta line ishlatiladi, ular keyingi ustun j + 1 da ham kerak (bir line 8 ustunni qoplaydi). Ishchi to'plam (working set) n line, cache esa 64. n <= 64 bo'lsa hammasi sig'adi: faqat dastlabki yuklashlar miss. n > 64 da LRU aylana tartibida har doim 'eng eski' line'ni chiqaradi, aynan ertaga kerak bo'ladiganini: har o'qish miss. Bu cache hajmiga bog'liq o'tish."
   - q: "V8 blogiga ko'ra, [1, 2, 3] massiviga NaN qo'shsangiz nima o'zgaradi?"
     options:
-      - "Hech narsa, NaN ham Smi"
-      - "Massiv HOLEY bo'ladi"
-      - "Elements kind PACKED_SMI_ELEMENTS dan PACKED_DOUBLE_ELEMENTS ga o'tadi va keyin orqaga qaytmaydi"
-      - "Massiv dictionary rejimiga o'tadi"
+      - "Hech narsa: NaN ham `number` turida, massiv Smi bo'lib qoladi"
+      - "Massiv HOLEY bo'ladi, chunki NaN bo'sh joy kabi belgilanadi"
+      - "PACKED_DOUBLE_ELEMENTS ga o'tadi va orqaga qaytmaydi"
+      - "Massiv dictionary rejimiga o'tadi, chunki NaN o'ziga teng emas"
     answer: 2
     explain: "NaN, Infinity va -0 Smi sifatida ifodalanmaydi, double sifatida ifodalanadi. Blogda aytilganidek, o'tishlar faqat bitta yo'nalishda (aniqroqdan umumiyroqqa) bo'ladi: bitta NaN qo'shilgach, uni olib tashlasangiz ham massiv DOUBLE bo'lib qoladi. HOLEY esa massivda 'tuynuk' hosil bo'lganda paydo bo'ladi, NaN bilan emas."
   - q: "Quyidagilardan qaysi biri bilan 'holey' massiv hosil bo'ladi (V8 blogiga ko'ra)?"
     options:
-      - "const a = []; a.push(1); a.push(2);"
-      - "const a = [1, 2, 3];"
+      - "const a = []; a.push(1); a.push(2); a.push(3); a.push(4);"
+      - "const a = [1, 2, 3, 4]; a.push(5); a.push(6); a.push(7);"
       - "const a = new Array(3); a[0] = 1; a[1] = 2; a[2] = 3;"
       - "const a = Array.from({ length: 3 }, (_, i) => i);"
     answer: 2
     explain: "new Array(3) uzunligi 3 bo'lgan, lekin hali 'bo'sh' joylari bor massiv yaratadi: u HOLEY_SMI_ELEMENTS bo'ladi va hamma joy to'ldirilgandan keyin ham holey bo'lib qoladi (holey'dan packed'ga qaytish yo'q). Literal va push'li usullar packed massiv beradi. Blog shuni ham qo'shadi: amalda farq ko'pincha o'lchanmaydi, shuning uchun uni faqat o'lchov talab qilgandagina optimallashtiring."
   - q: "Ikki algoritm: A uchun T(n) = 5n va B uchun T(n) = 1000 * n^(1/2) (qadamlar). n = 10 000 da qaysi biri kamroq qadam qiladi va bu darsdan qanday xulosa?"
     options:
-      - "A: 50 000 qadam, B: 100 000 qadam; asimptotik tartib (n^(1/2) < n) bu n da hali hal qilmaydi: konstanta 1000 muhim, kesishish n = 40 000 da"
-      - "B tezroq, chunki n^(1/2) < n har doim"
-      - "Ikkalasi teng"
-      - "A tezroq har qanday n da"
+      - "A: 50 000 ga qarshi 100 000; bu n da konstanta 1000 hali hal qiluvchi"
+      - "B: n^(1/2) sekin o'sadi, demak n = 10 000 da ham u kamroq qadam qiladi"
+      - "Ikkalasi teng: n = 10 000 aynan ikki funksiyaning kesishish nuqtasi"
+      - "A: chiziqli algoritm istalgan n da ildizlidan kam qadam qiladi"
     answer: 0
-    explain: "5n = 1000 * sqrt(n) tenglamadan sqrt(n) = 200, ya'ni n = 40 000. n = 10 000 da A 50 000, B 100 000 qadam. Asimptotik tahlil faqat 'yetarlicha katta n' da kafolat beradi; yetarlicha katta qayerdan boshlanishi konstantalarga bog'liq. Shuning uchun real n va real konstantalar bilan o'lchash kerak."
+    explain: "5n = 1000 * sqrt(n) tenglamadan sqrt(n) = 200, ya'ni kesishish n = 40 000 da. n = 10 000 da A 50 000, B 100 000 qadam: n^(1/2) < n tartibi bu n da hali hal qilmaydi. Asimptotik tahlil faqat 'yetarlicha katta n' da kafolat beradi; yetarlicha katta qayerdan boshlanishi konstantalarga bog'liq. Shuning uchun real n va real konstantalar bilan o'lchash kerak."
   - q: "Benchmark yozyapsiz: bitta funksiyani bir marta ishga tushirib performance.now() bilan o'lchadingiz. Qaysi xulosa to'g'ri?"
     options:
-      - "Natija ishonchli, chunki millisekund aniqligi bor"
-      - "Faqat sekinroq natijani yozish kerak"
-      - "console.log ichida o'lchash kerak"
-      - "Birinchi chaqiruvlar JIT'dan oldin sekinroq bo'ladi va bitta o'lchov shovqinga ega; qizdirish (warm-up) va bir necha takrordan median olish kerak, natijani ishlatish kerak (dead code elimination'dan saqlanish)"
+      - "Natija ishonchli, chunki performance.now() millisekunddan ham aniq"
+      - "Faqat eng sekin natijani olish kerak, chunki u real holatni ko'rsatadi"
+      - "Funksiyani console.log ichida chaqirib o'lchash kerak, shunda aniq chiqadi"
+      - "Warm-up, ko'p takror va median kerak; natija ham ishlatilishi shart"
     answer: 3
-    explain: "V8 kodni avval sekin rejimda ishga tushiradi, ko'p chaqirilgach optimallashtiradi, shuning uchun birinchi o'lchov boshqa narsani o'lchaydi. Bitta o'lchovda shovqin (GC, boshqa jarayonlar) katta. Natija ishlatilmasa dvigatel hisobni umuman o'tkazib yuborishi mumkin. Amaliy qoida: qizdirish, ko'p takror, median va natijadan foydalanish."
+    explain: "V8 kodni avval sekin rejimda ishga tushiradi, ko'p chaqirilgach JIT optimallashtiradi, shuning uchun birinchi o'lchov boshqa narsani o'lchaydi. Bitta o'lchovda shovqin (GC, boshqa jarayonlar) katta. Natija ishlatilmasa dvigatel hisobni umuman o'tkazib yuborishi mumkin (dead code elimination). Amaliy qoida: qizdirish (warm-up), ko'p takror, median va natijadan foydalanish."
 task:
   title: "Cache line'lar soni (ishchi to'plam)"
   prompt: |

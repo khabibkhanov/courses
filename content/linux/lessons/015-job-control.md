@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Terminalda `grep ERROR big.log | sort | uniq -c` ishlayapti va siz Ctrl-C bosdingiz. Signal kimga yetadi?"
     options:
-      - "Faqat `grep` ga: u birinchi"
-      - "Faqat shell'ga"
-      - "Hamma jarayonga tizimda"
-      - "Terminalning foreground process group'idagi hamma jarayonga (uchala buyruq bitta job'da). Fon (`&`) job'lar boshqa group'da, signal olmaydi"
+      - "Faqat `grep` ga: u quvurning birinchi jarayoni va terminalni o'qiydi"
+      - "Faqat shell'ga: u signalni olib, job'larni keyinroq o'zi to'xtatadi"
+      - "Terminaldan ochilgan hamma jarayonga, shu jumladan `&` job'larga ham"
+      - "Foreground process group'dagi hamma jarayonga (uchala buyruqqa)"
     answer: 3
     explain: "Terminal drayveri Ctrl-C ni SIGINT'ga aylantirib foreground group'ning hammasiga yuboradi. Laboratoriyada fg-A va fg-B ikkalasi SIGINT bilan o'ldi (`$?` = 130), fon bg-C esa tegilmay qoldi."
   - q: "Terminal oynasi yopilganda (SIGHUP) `sleep 300 &` o'ladi, `nohup sleep 300 &` esa yashaydi. Real tajribada nima ko'rindi?"
     options:
-      - "`nohup` SIGHUP'ni e'tiborsiz qoldiradi: `/proc/PID/status` dagi `SigIgn` da oddiy job'da `...6` (INT va QUIT), nohup'da `...7` (HUP ham). Oddiy `sleep` SIGHUP'dan kod 129 bilan o'ldi, nohup'niki tirik qoldi"
-      - "`nohup` jarayonni boshqa kompyuterga ko'chiradi"
-      - "`nohup` jarayonga SIGKILL himoyasini beradi"
-      - "Ikkalasi ham o'ladi, faqat nohup xabar yozadi"
+      - "`nohup` SIGHUP'ni e'tiborsiz qiladi: `SigIgn` da HUP biti ham yonadi"
+      - "`nohup` jarayonni tizim xizmatiga aylantiradi: uning otasi darhol systemd bo'ladi"
+      - "`nohup` SIGHUP va SIGKILL'ni bloklaydi: `SigBlk` da ikkala bit ko'rinadi"
+      - "Ikkalasi ham o'ldi: `nohup` faqat chiqishni `nohup.out` ga yozib qoladi"
     answer: 0
     explain: "Real chiqish: `SigIgn oddiy : 0000000000000006`, `SigIgn nohup : 0000000000000007`; `kill -HUP` dan keyin oddiy sleep `kod=129` (128 + 1) berdi, nohup'niki `tirik`. SIGKILL ni hech narsa e'tiborsiz qoldira olmaydi."
   - q: "`bash -c 'sleep 1 & fg'` nega `fg: no job control` xatosini beradi?"
     options:
-      - "`fg` faqat root uchun"
-      - "`sleep` juda tez tugaydi"
-      - "Job control (monitor mode, `set -m`) interaktiv shell'da yoqiladi, non-interactive `bash -c` da o'chiq: u job'larni alohida process group'ga qo'ymaydi va terminalni uzatmaydi. Skriptda kerak bo'lsa `set -m`, lekin odatda `wait` yetarli"
-      - "`&` dan keyin `fg` ishlatib bo'lmaydi"
+      - "`fg` root huquqini talab qiladi: oddiy foydalanuvchida job control yopiq"
+      - "`sleep 1` `fg` dan oldin tugab ulguradi va job ro'yxati bo'shab qoladi"
+      - "Non-interactive shell'da job control (monitor mode) o'chiq bo'ladi"
+      - "`&` bilan ochilgan jarayonni bash umuman `fg` qila olmaydi: faqat `wait`"
     answer: 2
     explain: "Real xabar: `bash: line 1: fg: no job control`, kod 1. `set -m` bilan job'lar alohida process group'ga tushadi (`PGID` = job birinchi jarayonining PID'i), ammo terminal bo'lmagani uchun `fg` ma'nosiz."
   - q: "Server'ga SSH bilan kirib `tmux new -d -s work 'make'` ishga tushirdingiz va SSH uzildi. Nega `make` davom etadi?"
     options:
-      - "tmux SIGHUP'ni bloklaydi"
-      - "tmux server'i alohida jarayon: ota PID 1, o'z session'i, terminalsiz (`TTY ?`). Pane jarayoni tmux'ning o'z pseudo-terminalida (`pts/N`) o'z session'ida ishlaydi, SSH terminali yopilishi unga tegmaydi. Qaytib `tmux attach -t work` qilinadi"
-      - "`make` har doim fonda ishlaydi"
-      - "SSH uzilganda hech narsa o'lmaydi"
+      - "tmux `make` ga SIGHUP yetmasligi uchun uni `nohup` orqali ishga tushirib qo'yadi"
+      - "`make` alohida tmux server'ida, o'z PTY'sida ishlaydi: SSH unga bog'liq emas"
+      - "`new -d` `make` ni oddiy fon job qiladi, fon job'lar esa SIGHUP olmaydi"
+      - "SSH uzilganda kernel hech bir jarayonga signal yubormaydi: hamma jarayon yashayveradi"
     answer: 1
     explain: "Real `ps`: `tmux: server` PPID=1, SID=o'z PID'i, TTY `?`; `sleep` pane'i PPID=server, o'z SID'i, TTY `pts/0`. Uzilgan SSH faqat client'ni yo'qotadi. Aynan shu uchun uzoq ishlar tmux'da bajariladi."
   - q: "Uchta fon job (`[1] [2] [3]`) ichida `kill -STOP %1` qilindi. `jobs` qanday belgilar ko'rsatadi?"
     options:
-      - "`[1]+` to'xtatilgan job joriy bo'ladi, oldingi joriy (`[3]`) `-` belgisini oladi"
-      - "O'zgarmaydi: `[3]+`, `[2]-`"
-      - "`[1]-` va `[3]+`"
-      - "Hamma job'larda belgi yo'qoladi"
+      - "`[1]+`, `[3]-`: to'xtagan job joriy bo'ladi"
+      - "`[3]+`, `[2]-`: `STOP` belgilarni o'zgartirmaydi"
+      - "`[3]+`, `[1]-`: to'xtagan job oldingi bo'ladi"
+      - "`[2]+`, `[3]-`: `[1]` to'xtagach belgisiz qoladi"
     answer: 0
     explain: "Real chiqish: `[1]+  Stopped`, `[2]   Running`, `[3]-  Running`. To'xtatilgan job joriy bo'ladi va avvalgi joriy `-` bo'lib qoladi. `kill -CONT` esa belgilarni o'zgartirmaydi."
   - q: "Foreground'da ishlayotgan `sleep 300` ni Ctrl-C bilan to'xtatgandan keyin `echo $?` nima chop etadi?"
     options:
-      - "0"
-      - "1"
-      - "130: SIGINT (2) bilan o'lgan jarayon uchun shell 128 + 2 yozadi"
-      - "2"
+      - "0: foydalanuvchi o'zi to'xtatgani uchun shell buni xato deb hisoblamaydi"
+      - "1: uzilgan har qanday buyruq uchun shell umumiy xato kodini yozadi"
+      - "130: SIGINT (2) bilan o'lgani uchun shell 128 + 2 qiymatini yozadi"
+      - "2: shell `$?` ga jarayonni o'ldirgan signalning raqamini o'zini yozadi"
     answer: 2
     explain: "Shell signal bilan o'lgan bolaning kodini 128 + signal deb yozadi (13-dars). Bu darsda Ctrl-C laboratoriyada ham `$? = 130` berdi, real `sh -c 'kill -INT $$'` ham 130 chop etgan."
 task:

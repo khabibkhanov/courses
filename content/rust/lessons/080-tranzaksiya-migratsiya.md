@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Funksiyada `let mut tx = pool.begin().await?;` dan keyin birinchi UPDATE bajarildi, ikkinchi so'rovda `?` xato qaytardi va funksiya `Err` bilan tugadi. `tx.commit()` chaqirilmagan. Birinchi UPDATE taqdiri qanday?"
     options:
-      - "Saqlanib qoladi: har bir `execute` alohida commit qiladi"
-      - "Bekor qilinadi: `Transaction` `Drop` da (commit bo'lmagan bo'lsa) rollback boshlaydi"
-      - "Ulanish pool'ga qaytmaydi va tranzaksiya ochiq qoladi"
-      - "Dastur panic qiladi"
+      - "Saqlanadi: tranzaksiya ichida ham har bir `execute` o'zini alohida commit qiladi"
+      - "Bekor qilinadi: commit qilinmagan `Transaction` qiymati `Drop` da rollback boshlaydi"
+      - "Noaniq: tranzaksiya ochiq qoladi va ulanish pool'ga umuman qaytmaydi"
+      - "Saqlanadi: `Transaction` `Drop` da qolgan o'zgarishlarni avtomatik commit qiladi"
     answer: 1
     explain: "`Transaction` qiymati drop bo'lganda, agar `commit` yoki `rollback` chaqirilmagan bo'lsa, sqlx rollback'ni navbatga qo'yadi va u ulanishning keyingi ishlatilishida (pool'ga qaytarilganda ham) bajariladi. Shu sabab `?` bilan erta chiqish xavfsiz: o'zgarishlar saqlanmaydi."
   - q: "`tx.commit().await?;` dan keyin `sqlx::query(...).execute(&mut *tx)` yozilsa, nima bo'ladi?"
     options:
-      - "Runtime'da `Error::PoolClosed`"
-      - "Yangi tranzaksiya avtomatik ochiladi"
-      - "So'rov tranzaksiyadan tashqarida, oddiy rejimda ishlaydi"
-      - "Kompilyatsiya xatosi E0382: `commit` `self`ni iste'mol qiladi, `tx` ko'chirilgan"
+      - "Runtime'da `Error::PoolClosed`: commit ulanishni yopgani uchun so'rov rad etiladi"
+      - "Commit'dan keyin yangi tranzaksiya avtomatik ochiladi va so'rov uning ichida ketadi"
+      - "So'rov tranzaksiyadan tashqarida, shu ulanishda oddiy autocommit rejimida bajariladi"
+      - "Kompilyatsiya xatosi E0382: `commit` `self`ni iste'mol qilgan, `tx` ko'chirilgan"
     answer: 3
     explain: "`commit(mut self)` tranzaksiyaning egaligini oladi, shuning uchun commit'dan keyin `tx`dan foydalanish ownership qoidasi bilan taqiqlanadi (10-dars). Boshqa tillarda bu xato runtime'da, 'tranzaksiya allaqachon yopilgan' xabari bilan chiqadi."
   - q: "Ikki so'rov bir vaqtda bitta bo'sh qurilmaga ikki xil buyurtma biriktirmoqchi. Kod `UPDATE devices SET status='busy' WHERE id=$1 AND status='idle'` va `rows_affected()` ni tekshiradi. Natija qanday bo'ladi?"
     options:
-      - "Ikkalasi ham muvaffaqiyatli: PostgreSQL ikkita parallel UPDATE'ni birlashtiradi"
-      - "Ikkalasi `deadlock` xatosini oladi"
-      - "Qaysi biri birinchi qator qulfini olsa, o'sha yutadi (1 qator); ikkinchisi kutadi, yangilangan qatorni qayta tekshiradi, `status='idle'` endi to'g'ri kelmaydi va 0 qator o'zgaradi"
-      - "Natija tasodifiy: ikkalasi ham 1 qator ko'radi, lekin bittasi keyin bekor qilinadi"
+      - "Ikkalasida ham 1 qator o'zgaradi: PostgreSQL parallel UPDATE'larni birlashtirib bajaradi"
+      - "Ikkalasi ham `deadlock detected` xatosini oladi, chunki bitta qatorni bir vaqtda qulflaydi"
+      - "Biri 1 qator o'zgartiradi, ikkinchisi kutib, shartni qayta tekshiradi va 0 oladi"
+      - "Ikkalasi ham 1 qator ko'radi, lekin Read Committed keyin bittasini commit paytida bekor qiladi"
     answer: 2
-    explain: "Read Committed rejimida UPDATE topgan qatorni qulflaydi; parallel UPDATE qulf bo'shaguncha kutadi va qatorning yangi versiyasi bo'yicha WHERE shartini qayta tekshiradi. Shartli UPDATE va `rows_affected` ochiq `SELECT ... FOR UPDATE`siz atomik 'claim' beradi. Misolda tekshirilgan: 1 muvaffaqiyat, 1 rad."
+    explain: "Read Committed rejimida UPDATE topgan qatorni qulflaydi; parallel UPDATE qulf bo'shaguncha kutadi va qatorning yangi versiyasi bo'yicha WHERE shartini qayta tekshiradi: `status='idle'` endi to'g'ri kelmaydi. Shartli UPDATE va `rows_affected` ochiq `SELECT ... FOR UPDATE`siz atomik 'claim' beradi. Misolda tekshirilgan: 1 muvaffaqiyat, 1 rad."
   - q: "`0001_devices.sql` migratsiyasi production'da qo'llangan. Keyin kimdir fayl ichiga izoh qo'shib commit qildi. Servis keyingi ishga tushishda nima qiladi?"
     options:
-      - "`MigrateError::VersionMismatch(1)` bilan to'xtaydi: `_sqlx_migrations` dagi checksum fayl bilan mos kelmaydi"
-      - "Fayl o'zgarganini sezmaydi, chunki jadval allaqachon bor"
-      - "Migratsiyani qayta qo'llaydi"
-      - "Faqat ogohlantirish yozadi va davom etadi"
+      - "`VersionMismatch` bilan to'xtaydi: saqlangan checksum fayl bilan mos kelmaydi"
+      - "Sezmaydi: 0001 versiyasi `_sqlx_migrations` da borligi uchun fayl o'qilmaydi"
+      - "Migratsiyani qayta qo'llaydi va `table already exists` xatosini chiqaradi"
+      - "Izoh SQL'ni o'zgartirmagani uchun faqat ogohlantirish yozib, davom etadi"
     answer: 0
     explain: "sqlx har qo'llangan migratsiyaning checksum'ini saqlaydi va keyingi `run` da fayl bilan solishtiradi. Hatto bo'sh joy yoki izoh o'zgarishi ham xato beradi. Qo'llangan migratsiyani tahrirlamang, o'zgarishni yangi migratsiyada qiling."
   - q: "Qurilma bir xil telemetriya paketini tarmoq xatosi sababli ikki marta yubordi. `INSERT ... ON CONFLICT (device_id, seq) DO NOTHING` bilan qanday natija bo'ladi?"
     options:
-      - "Ikkinchi yuborish unique xatosi bilan butunlay rad etiladi"
-      - "Takror qatorlar ham qo'shiladi"
-      - "Faqat yangi `(device_id, seq)` qatorlar qo'shiladi, takrorlar e'tiborsiz qoladi; `rows_affected()` aynan qo'shilganlar sonini beradi (qayta yuborishda 0)"
-      - "Eski qatorlar yangi qiymatlar bilan almashtiriladi"
+      - "Ikkinchi `INSERT` unique violation xatosi bilan rad etilib, `?` orqali `Err` qaytadi"
+      - "Takror qatorlar ham qo'shiladi: `ON CONFLICT` faqat `UPDATE` so'rovlarida ta'sir qiladi"
+      - "Takrorlar tashlab yuboriladi, `rows_affected()` esa faqat qo'shilganlarni sanaydi"
+      - "Eski qatorlar yangi qiymatlar bilan almashtiriladi va ular ham sanaladi"
     answer: 2
     explain: "`DO NOTHING` ziddiyatli qatorni jimgina tashlaydi, shuning uchun qayta yuborish xavfsiz (idempotent). Almashtirish kerak bo'lsa, `DO UPDATE SET ...` yoziladi. Narxi: haqiqiy xato (masalan, noto'g'ri qiymatli takror) ham yashirinishi mumkin."
   - q: "Handler tranzaksiya ochib, ichida tashqi to'lov servisiga HTTP so'rov yuboradi (javob 2 soniya). Eng jiddiy xavf nima?"
     options:
-      - "Kompilyator bunday kodni rad etadi"
-      - "Tranzaksiya davomida ulanish va qator qulflari ushlab turiladi: kutayotgan so'rovlar to'planadi, pool tugaydi, tashqi servis sekinlashsa butun servis to'xtaydi"
-      - "sqlx tranzaksiyani 1 soniyadan keyin avtomatik yopadi"
-      - "Hech qanday xavf yo'q: async kod bloklamaydi"
+      - "Kompilyator rad etadi: `Transaction` ushlab turib tashqi `.await` qilib bo'lmaydi"
+      - "Ulanish va qator qulflari HTTP javobi kelguncha band qoladi, pool tugashi mumkin"
+      - "sqlx tranzaksiyani 1 soniyadan keyin avtomatik yopadi va keyingi so'rov xato beradi"
+      - "Xavf yo'q: `.await` thread bilan birga ulanish va qulflarni ham boshqalarga bo'shatadi"
     answer: 1
-    explain: "Async `.await` thread'ni bo'shatadi, lekin ulanish va PostgreSQL qulflari tranzaksiya tugaguncha band. Tashqi chaqiruvlarni tranzaksiyadan tashqarida bajaring yoki outbox naqshidan foydalaning. Tranzaksiya faqat bazadagi qisqa, bog'liq o'zgarishlarni o'rasin."
+    explain: "Async `.await` thread'ni bo'shatadi, lekin ulanish va PostgreSQL qulflari tranzaksiya tugaguncha band: kutayotgan so'rovlar to'planadi, pool tugaydi va tashqi servis sekinlashsa butun servis to'xtaydi. Tashqi chaqiruvlarni tranzaksiyadan tashqarida bajaring yoki outbox naqshidan foydalaning. Tranzaksiya faqat bazadagi qisqa, bog'liq o'zgarishlarni o'rasin."
 task:
   title: "O'rtada uzilgan yozuvni tranzaksiya bilan atomik qiling"
   prompt: |

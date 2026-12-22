@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "`hadolint Dockerfile` chiqishida `DL3006 warning: Always tag the version of an image explicitly` va `DL3008 warning: Pin versions in apt get install`. CI qaysi holatda qizil bo'ladi?"
     options:
-      - "Faqat `error` darajasidagi qoida bo'lsa"
-      - "Hech qachon: hadolint faqat tavsiya beradi"
-      - "Standart sozlamada `info` dan boshlab har qanday topilma exit kodi 1 beradi; `--failure-threshold` bilan chegarani ko'tarish mumkin"
-      - "Faqat `SC` (ShellCheck) qoidalari topilsa"
+      - "Faqat `error` darajasidagi topilma bo'lsa, `warning` job'ni yiqitmaydi"
+      - "Hech qachon: hadolint tavsiya beradi va exit kodi doim 0 bo'ladi"
+      - "Standart sozlamada `info` va undan yuqori har qanday topilmada"
+      - "Faqat `SC` (ShellCheck) qoidalari topilsa, `DL` qoidalari ogohlantiradi xolos"
     answer: 2
     explain: "Darsdagi real ishga tushirishda faqat `warning` va `info` topilmalari bor edi va exit kod 1 chiqdi. `--failure-threshold error` bilan xuddi shu Dockerfile 0 qaytardi. Chegarani jamoa tanlaydi: avval error, keyin warning."
   - q: "Trivy `node:22-alpine` skanerida OS paketlari uchun 0 topilma, lekin jami 52 ta (1 CRITICAL, 34 HIGH) ko'rsatdi. Topilmalar qayerdan?"
     options:
-      - "Trivy xato qilgan: Alpine'da zaiflik bo'lmaydi"
-      - "Node.js runtime binary'sining o'zidan (versiya 22.24.0 bo'yicha), `Node.js` nomli lang-pkgs target'i. Base image'ni almashtirish bularni yo'qotmaydi, Node.js versiyasini yangilash kerak"
-      - "npm kesh fayllaridan"
-      - "Alpine'ning `apk` indeksidan"
+      - "Trivy adashgan: Alpine musl ishlatgani uchun unda ma'lum zaiflik bo'lmaydi"
+      - "Node.js runtime'ning o'zidan (22.24.0 versiyasi), ya'ni `Node.js` lang-pkgs target'idan"
+      - "npm keshida qolgan eski tarball'lardan, ular OS paketi hisoblanmaydi"
+      - "Alpine'ning eskirgan `apk` indeksidan, `apk update` qilinsa yo'qoladi"
     answer: 1
     explain: "Trivy ikki turdagi target ko'rsatdi: `os-pkgs` (0) va `lang-pkgs: Node.js` (52). Topilmalar Node.js runtime versiyasiga bog'liq. Shuning uchun base image'ni distroless'ga almashtirish faqat OS paketlarini kamaytiradi, Node versiyasi uchun esa image'ni yangilash (yangi patch) kerak."
   - q: "`trivy image --ignore-unfixed` distroless/nodejs22 uchun topilmalarni 106 dan 40 ga tushirdi. Bu raqamni nima uchun hisobotga 'zaiflik yo'q' deb yozib bo'lmaydi?"
     options:
-      - "Fixed versiyasi chiqmagan zaifliklar yashiringan, ular haqiqatda bor; faqat siz hozir ular bilan hech narsa qila olmaysiz. Flag aksiya qilinadigan topilmalarga ko'chadi, xavf yo'qolmaydi"
-      - "Flag tasodifiy 66 ta topilmani o'chirib tashlaydi"
-      - "Faqat CRITICAL ko'rsatiladi"
-      - "Flag bazaning eski nusxasini ishlatadi"
+      - "Yamog'i chiqmagan zaifliklar faqat yashirilgan, ular image'da haligacha mavjud"
+      - "Flag skanerlashni tezlashtirish uchun 66 ta topilmani tasodifiy tashlab yuboradi"
+      - "Flag faqat CRITICAL darajani qoldiradi, HIGH va pastlari hisobga kirmay qoladi"
+      - "Flag bazaning eski nusxasini ishlatadi, yangi CVE'lar ko'rinmaydi"
     answer: 0
     explain: "`--ignore-unfixed` yamoq mavjud bo'lmagan topilmalarni chiqarmaydi. CI gate uchun foydali (bajarib bo'ladigan ishga qaratadi), lekin xavf baholashda yashirilgan topilmalarni alohida kuzatish kerak: yamoq chiqqach ular blocker bo'ladi."
   - q: "SBOM nima va nega faqat skaner natijasidan farq qiladi?"
     options:
-      - "SBOM image'dagi zaifliklar ro'yxati"
-      - "SBOM Dockerfile'ning nusxasi"
-      - "SBOM image'ni imzolaydi"
-      - "SBOM image tarkibining (paket nomi, versiya, manba) inventari: bir marta build paytida yoziladi va keyin yangi zaiflik e'lon qilinganda image'ni qayta skanerlamasdan shu ro'yxat bo'yicha tekshiriladi"
+      - "SBOM image'dagi ma'lum zaifliklarning build paytida muzlatib qo'yilgan ro'yxati"
+      - "SBOM Dockerfile va uning barcha layer buyruqlarining tarixiy nusxasi"
+      - "SBOM image kelib chiqishini tasdiqlaydigan kriptografik imzo fayli"
+      - "SBOM image tarkibining inventari: paket nomi, versiyasi va manbasi"
     answer: 3
     explain: "SBOM tarkibni qayd qiladi (SPDX yoki CycloneDX formatida), zaifliklar esa vaqt o'tishi bilan o'zgaradi. Darsda `trivy sbom` BuildKit yozgan SPDX fayldan image skaneri bilan bir xil natija berdi (1 CRITICAL, 34 HIGH), image'ning o'ziga tegmasdan."
   - q: "`docker buildx build --sbom=true` natijasini OCI tar'ga eksport qildik. Index ichida nimani ko'rish mumkin?"
     options:
-      - "Alohida registry"
-      - "SBOM image'ning ichidagi `/sbom.json` fayli"
-      - "Image manifest'idan tashqari `unknown/unknown` platformali `attestation-manifest`, uning layer'larida `in-toto.io/predicate-type` annotation'li SPDX hujjat (`https://spdx.dev/Document`) va provenance"
-      - "SBOM faqat build log'ida"
+      - "SBOM uchun yaratilgan alohida registry va unga ko'rsatuvchi havola yozuvi"
+      - "SBOM image fayl tizimiga qo'shilgan `/sbom.json` fayli, u oxirgi layer'da turadi"
+      - "`unknown/unknown` platformali `attestation-manifest` va uning ichida SPDX hujjat"
+      - "SBOM faqat build log'iga chiqadi, OCI tar ichida esa image manifest'ining o'zi qoladi"
     answer: 2
     explain: "BuildKit SBOM'ni attestation sifatida image'dan tashqarida (index'dagi alohida manifest) saqlaydi, image ichiga fayl qo'shmaydi. Shuning uchun image hajmi va digest'i image manifest'iga bog'liq, attestation uni o'zgartirmaydi (24-darsda ko'rgan `unknown/unknown` yozuvlari)."
   - q: "SBOM'dagi 220 ta paketdan 196 tasi `/usr/local/lib/node_modules/npm/...` ostidan. Nimani anglatadi va nima qilish mumkin?"
     options:
-      - "Bu paketlar npm'ning o'z bog'liqliklari, runtime image'da npm kerak bo'lmasa multi-stage bilan olib tashlash mumkin: SBOM kichrayadi va skaner topilmalari ham kamayadi"
-      - "Dasturingiz 196 ta bog'liqlikka ega, hammasini yangilash kerak"
-      - "SBOM xato hisoblagan"
-      - "Bu paketlar faqat build paytida ishlatiladi"
+      - "Bular npm'ning o'z bog'liqliklari, runtime'da npm kerak bo'lmasa olib tashlanadi"
+      - "Dasturingizning 196 ta tranzitiv bog'liqligi global o'rnatilgan, hammasini yangilash kerak"
+      - "syft bitta paketni bir necha marta sanagan, bu yozuvlarni e'tiborsiz qoldirish mumkin"
+      - "Bu paketlar faqat build stage'da turadi va yakuniy image hajmiga umuman kirmaydi"
     answer: 0
     explain: "Rasmiy `node` image'ga npm kiritilgan va syft uning ichki `node_modules` ni ham hisobga oladi. Runtime'da npm kerak bo'lmasa (22-dars: node'ni to'g'ridan-to'g'ri ishga tushiramiz), npm'siz image yoki distroless SBOM'ni va hujum yuzasini kamaytiradi."
   - q: "Bir jamoa CI gate'ni 'har qanday HIGH topilmasi pipeline'ni yiqitadi' qilib yozdi. Hafta o'tmay hamma `--exit-code 0` bilan o'tkazib yuboryapti. Qaysi o'zgarish gate'ni barqaror qiladi?"
     options:
-      - "Gate'ni butunlay olib tashlash"
-      - "Yamoq mavjud bo'lgan (fixed) CRITICAL/HIGH ni yiqitish, yamoqsizlarini ro'yxatga olib kuzatish, qasddan qabul qilingan topilmalarni sababi va muddati bilan `.trivyignore` ga yozish, base image'ni muntazam yangilash"
-      - "Faqat LOW ni tekshirish"
-      - "Skanerni faqat production'da ishga tushirish"
+      - "Gate'ni olib tashlab, skaner hisobotini haftada bir marta qo'lda ko'rib chiqishga o'tish"
+      - "Yamog'i bor CRITICAL/HIGH'da yiqitish, qabul qilinganini `.trivyignore` ga yozish"
+      - "Chegarani LOW'ga tushirib, jamoani har bir mayda topilmani darhol tuzatishga o'rgatish"
+      - "Skanerni faqat production'ga deploy bo'lgandan keyin ishga tushirib, xabar yuborish"
     answer: 1
     explain: "Aksiya qilib bo'lmaydigan topilma gate'ni shovqinga aylantiradi. `--ignore-unfixed` va ruxsat ro'yxati (sabab, muddat bilan) gate'ni haqiqatan bajariladigan ishga bog'laydi; base image'ni muntazam qayta yig'ish esa topilmalarning katta qismini o'zi yo'qotadi."
 task:

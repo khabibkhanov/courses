@@ -38,28 +38,28 @@ quiz:
     explain: "a[6] = 70 length ni 7 ga oshiradi, 3, 4, 5 indekslar bo'sh katak (hole) bo'lib qoladi, ular mavjud emas. forEach faqat mavjud indekslarni (0, 1, 2, 6) ko'radi, shuning uchun 4 marta chaqiriladi. Darsdagi natija: length 7, Object.keys 4 ta."
   - q: "const grid = new Array(3).fill([]); grid[0].push(1); Natija qanday va nega?"
     options:
-      - "[[1],[1],[1]]: fill bitta massiv obyektiga uchta havola qo'yadi"
-      - "[[1],[],[]]: fill har katak uchun yangi massiv yaratadi"
-      - "[[1]]: fill uzunlikni o'zgartirmaydi"
-      - "Xato: bo'sh kataklarga fill qo'llab bo'lmaydi"
+      - "[[1],[1],[1]]: uchala katak bitta massivga havola"
+      - "[[1],[],[]]: fill har katakka yangi massiv yaratadi"
+      - "[[1]]: fill bo'sh massiv uzunligini o'zgartirmaydi"
+      - "TypeError: fill argumenti obyekt bo'lishi mumkin emas"
     answer: 0
     explain: "fill argumentni bir marta hisoblaydi va uni barcha kataklarga yozadi, demak uchala katak bir xil massivga ishora qiladi. Ajratilgan qatorlar uchun Array.from({ length: 3 }, () => []) ishlatiladi: u har katak uchun callback chaqiradi."
   - q: "[1, 2, 3] massivga 4.5 qo'shildi (PACKED_DOUBLE_ELEMENTS), keyin shu element 4 ga almashtirildi. V8 elements kind'i qanday bo'ladi?"
     options:
-      - "PACKED_SMI_ELEMENTS ga qaytadi: hamma qiymat yana butun"
-      - "HOLEY_ELEMENTS, chunki qiymat almashtirildi"
-      - "PACKED_DOUBLE_ELEMENTS qoladi: o'tish faqat umumiyroq tomonga bo'ladi"
-      - "Har qiymat uchun alohida kind belgilanadi"
+      - "PACKED_SMI_ELEMENTS ga qaytadi, chunki qiymatlar yana butun"
+      - "HOLEY_ELEMENTS bo'ladi, chunki qayta yozilgan joyda teshik qoladi"
+      - "PACKED_DOUBLE_ELEMENTS qoladi: kind faqat umumiyroq tomonga o'tadi"
+      - "PACKED_ELEMENTS ga o'tadi, chunki massivda ikki xil tur uchragan"
     answer: 2
     explain: "V8 maqolasiga ko'ra elements kind massivning o'zi uchun belgilanadi va faqat aniqroqdan umumiyroq tomonga o'zgaradi (Smi, double, oddiy). Bir marta double bo'lgan massiv Smi'ga qaytmaydi, hatto kasr qiymat butunga almashtirilsa ham. Holey ham xuddi shunday: teshik hosil bo'lsa, to'ldirilganda ham holey qoladi."
   - q: "for (let i = 0; i <= arr.length; i++) sum += arr[i] kodi (arr = [3, 4, 5]) qanday natija beradi va nega yomon?"
     options:
-      - "12: oxirgi qadam e'tiborga olinmaydi"
-      - "NaN: arr[3] undefined, undefined bilan qo'shish NaN beradi; shuningdek chegaradan tashqari o'qish V8 da sekin yo'l"
-      - "RangeError tashlaydi"
-      - "12, lekin ikki baravar sekin ishlaydi"
+      - "12: chegaradan tashqaridagi arr[3] qo'shilmaydi"
+      - "NaN: arr[3] undefined, uni qo'shsak yig'indi buziladi"
+      - "RangeError: arr[3] o'qilganda chegara tekshiruvi ishga tushadi"
+      - "12: faqat bitta ortiqcha aylanish sabab sekinroq ishlaydi"
     answer: 1
-    explain: "JavaScript chegaradan tashqari o'qishda xato tashlamaydi, undefined qaytaradi. 3 + 4 + 5 + undefined = NaN. V8 maqolasi chegaradan tashqari o'qish prototip zanjirini qidirishga olib kelishini va taqqoslash/hisoblashni ham sekinlashtirishini ko'rsatadi. Sharti i < arr.length bo'lsin."
+    explain: "JavaScript chegaradan tashqari o'qishda xato tashlamaydi, undefined qaytaradi. 3 + 4 + 5 + undefined = NaN. V8 maqolasi chegaradan tashqari o'qish prototip zanjirini qidirishga olib kelishini va taqqoslash/hisoblashni ham sekinlashtirishini ko'rsatadi, ya'ni bu V8 da sekin yo'l. Sharti i < arr.length bo'lsin."
 task:
   title: "Massivni joyida o'ngga aylantirish"
   prompt: |

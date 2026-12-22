@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "`let nom = String::from(\"Toshkent\");` bajarilgandan keyin 64-bit platformada xotirada nima bor?"
     options:
-      - "Stack'da 8 baytli `nom` va matnning o'zi ham stack'da"
-      - "Hammasi heap'da, stack'da faqat nom yozuvi"
-      - "Stack'da pointer, length va capacity (jami 24 bayt), heap'da 8 baytli matn buferi"
-      - "Stack'da matn va heap'da uning nusxasi"
+      - "Stack'da 8 baytli `nom` pointer'i va matn, heap'da esa hech narsa yo'q"
+      - "Heap'da sarlavha va matn, stack'da faqat `nom` yozuvining o'zi"
+      - "Stack'da pointer, length, capacity (jami 24 bayt), heap'da 8 baytli matn"
+      - "Stack'da matnning o'zi, heap'da esa uning o'sishga mo'ljallangan nusxasi"
     answer: 2
     explain: "String uch maydondan iborat sarlavha (pointer, length, capacity) sifatida stack'da turadi, baytlar esa heap'da ajratilgan buferda. Sarlavha 3 ta mashina so'zi, ya'ni 64-bit platformada 24 bayt. Matn stack'da emas, chunki String o'sishi mumkin va uning uzunligi kompilyatsiya vaqtida noma'lum."
   - q: "64-bit platformada `size_of::<&str>()` nechaga teng va nega?"
     options:
-      - "16: reference matn baytlariga pointer va uzunlikni (len) saqlaydi"
-      - "8: reference faqat pointer"
-      - "Matn uzunligiga teng"
-      - "24: &str ham String kabi uchta maydon"
+      - "16: baytlarga pointer va uzunlik (len) saqlanadi"
+      - "8: har qanday reference kabi faqat bitta pointer"
+      - "Matn baytlari soniga teng, chunki &str matnni saqlaydi"
+      - "24: String kabi pointer, len va capacity saqlanadi"
     answer: 0
     explain: "&str - fat pointer: baytlarga pointer (8 bayt) va uzunlik (8 bayt). Oddiy &i32 esa faqat pointer, ya'ni 8 bayt. Uzunlik &str'da reference ichida turadi, chunki str o'zi dynamically sized. Capacity yo'q, chunki &str buferga egalik qilmaydi va uni o'zgartirolmaydi."
   - q: |
@@ -38,34 +38,34 @@ quiz:
       }
       ```
     options:
-      - "3000000 chiqaradi: massiv avtomatik heap'ga o'tadi"
-      - "Kompilyatsiya xatosi: massiv juda katta"
-      - "Faqat release rejimida muammo bo'ladi, debug rejimda ishlaydi"
-      - "Odatdagi 8 MiB main thread stack'iga sig'maydi (24 MB), dastur stack overflow bilan to'xtaydi"
+      - "3000000 chiqaradi: katta massivni kompilyator o'zi avtomatik heap'ga ko'chiradi"
+      - "Kompilyatsiya xatosi: stack'ga sig'maydigan massivni kompilyator oldindan rad etadi"
+      - "3000000 chiqaradi: stack dev profilida kerakli hajmgacha o'zi kengayib boraveradi"
+      - "Stack overflow bilan to'xtaydi: 24 MB odatdagi 8 MiB main thread stack'iga sig'maydi"
     answer: 3
     explain: "Massiv qiymati to'liq stack frame'ning ichida joylashadi. 3 000 000 * 8 bayt = 24 000 000 bayt, bu tipik 8 MiB stack'dan ko'p. Compiler bunday massivni o'zi heap'ga ko'chirmaydi. Savolda debug rejim aytilgan sababi: `-O` bilan optimizator bu misolda massivni butunlay olib tashlaydi va dastur 3000000 chiqaradi, ya'ni stack'ga sig'maslik xatosi optimizatsiyaga bog'liq tarzda yashirinishi mumkin, uni kafolat deb bo'lmaydi. Yechim: `vec![0.0_f64; 3_000_000]` bilan heap'da ajratish."
   - q: "Funksiya ichida `let satr = String::from(\"gps\");` e'lon qilingan va funksiya tugadi. Heap buferi qachon va kim tomonidan bo'shatiladi?"
     options:
-      - "Garbage collector keyingi sikl vaqtida"
-      - "Compiler qo'ygan drop chaqiruvi bilan funksiya tugagan joyda, dastur ishlash vaqtida alohida kollektor bo'lmaydi"
-      - "Dasturchi `free(satr)` chaqirishi shart, aks holda leak"
-      - "Dastur tugaguncha bo'shatilmaydi"
+      - "Garbage collector keyingi tozalash siklida, unga reference qolmaganini ko'rgach"
+      - "Scope tugagan joyda, kompilyator qo'ygan drop chaqiruvi bilan"
+      - "Dasturchi `free(satr)` ni qo'lda chaqirganda, aks holda xotira leak bo'ladi"
+      - "Dastur tugaganda, chunki heap'dagi buferlarni faqat operatsion tizim oladi"
     answer: 1
     explain: "Rust'da garbage collector yo'q. Compiler scope tugaydigan joyga String'ni drop qilish kodini qo'shadi va u heap buferini qaytaradi. Bu deterministik: vaqti kod tuzilishidan ma'lum. Qo'lda free yozish shart emas va (xavfsiz kodda) mumkin ham emas."
   - q: "`let nom: str = *\"datchik\";` nega kompilyatsiya bo'lmaydi?"
     options:
-      - "`str` o'zgaruvchi nomi sifatida band"
-      - "Literal'ni dereference qilib bo'lmaydi"
-      - "`str` dynamically sized type: o'lchami kompilyatsiya vaqtida noma'lum, shuning uchun uni local o'zgaruvchi sifatida stack'da saqlab bo'lmaydi (E0277)"
-      - "Literal'lar faqat String tipida bo'ladi"
+      - "`str` o'zgaruvchi tipi sifatida band qilingan va uni yozib bo'lmaydi"
+      - "String literal'ni `*` bilan dereference qilish sintaksisda taqiqlangan"
+      - "`str` o'lchami noma'lum, local o'zgaruvchi esa Sized bo'lishi shart"
+      - "Literal'ning tipi String, uni `str` tipiga o'zgartirib bo'lmaydi"
     answer: 2
     explain: "Stack frame o'lchami kompilyatsiya vaqtida aniq bo'lishi kerak, shuning uchun local o'zgaruvchilar Sized bo'lishi shart. `str` uzunligi tipda yo'q, uni faqat `&str` kabi pointer orqali ishlatamiz. Xato kodi E0277."
   - q: "`Vec<GpsPoint>` ichida 10 000 ta nuqta bor. `size_of::<Vec<GpsPoint>>()` (64-bit) nechani qaytaradi?"
     options:
-      - "10 000 * 16 = 160 000"
-      - "24: Vec tipining o'lchami elementlar soniga bog'liq emas, chunki elementlar heap'da"
-      - "8: faqat pointer"
-      - "16: bitta nuqta o'lchami"
+      - "160000: barcha elementlar hajmi ham Vec o'lchamiga qo'shiladi"
+      - "24: o'lcham element soniga bog'liq emas, chunki ular heap'da"
+      - "8: Vec faqat heap buferiga qaragan bitta pointer'dan iborat"
+      - "16: o'lcham bitta GpsPoint elementining o'lchamiga teng"
     answer: 1
     explain: "size_of tip uchun hisoblanadi, qiymat uchun emas. Vec har doim pointer, length va capacity saqlaydi (3 ta so'z). Elementlar heap buferida, ularning umumiy hajmini `len() * size_of::<GpsPoint>()` ko'rsatadi."
 task:

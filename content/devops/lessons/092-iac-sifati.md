@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "PR'da `instance_type = \"t3.mikro\"` bor. `terraform validate` va `terraform plan` o'tdi. Qaysi tekshiruv bu xatoni apply'dan oldin ushlay oladi?"
     options:
-      - "`terraform fmt -check`"
-      - "tflint AWS ruleset'i bilan (`aws_instance_invalid_type`)"
-      - "`terraform graph`"
-      - "Hech biri: faqat `apply` ushlaydi"
+      - "`terraform fmt -check`: noto'g'ri qiymatni format xatosi deb biladi"
+      - "AWS ruleset'li tflint: u noma'lum instance turini xato deb ko'rsatadi"
+      - "`terraform graph`: mavjud bo'lmagan turni bog'liqlik grafida ochib beradi"
+      - "Hech biri: instance turi xatosini faqat bulut `apply` paytida ushlaydi"
     answer: 1
     explain: "validate sintaksis va ichki havolalarni tekshiradi, instance turlari ro'yxatini bilmaydi. tflint AWS ruleset'i haqiqiy turlarni biladi. `fmt` faqat formatga qaraydi, `graph` faqat bog'liqlikni chizadi. Statik tekshiruv bu xatoni apply'dan oldin topadi."
   - q: "`terraform fmt -check` formatlanmagan fayl topganda nima qaytaradi?"
     options:
-      - "Fayllarni o'zi tuzatadi va 0 qaytaradi"
-      - "Fayllarni tuzatmaydi, noldan farqli chiqish kodi qaytaradi (real tekshiruvda 3), `-diff` bilan farqni ko'rsatadi"
-      - "Faqat ogohlantirish chiqaradi, chiqish kodi 0"
-      - "Plan'ni to'xtatadi"
+      - "Fayllarni o'zi formatlab tuzatadi va 0 chiqish kodini qaytaradi"
+      - "Fayllarni o'zgartirmaydi va noldan farqli chiqish kodini qaytaradi"
+      - "Formatlanmagan fayllar uchun ogohlantirish chiqarib, 0 kodini qaytaradi"
+      - "Ish papkasiga belgi qo'yib, keyingi `terraform plan`ni to'xtatib qo'yadi"
     answer: 1
     explain: "`-check` rejimida fmt hech narsani yozmaydi, faqat tekshiradi: formatlanmagan fayl bo'lsa kod noldan farqli bo'ladi, shuning uchun CI qadami yiqiladi. Tuzatish uchun `-check`siz `terraform fmt` kerak."
   - q: "Conftest siyosatida `deny` va `warn` qoidalari farqi nima?"
     options:
-      - "Farqi yo'q, ikkalasi ham testni yiqitadi"
-      - "`deny` ogohlantiradi, `warn` yiqitadi"
-      - "`deny` testni yiqitadi (chiqish kodi noldan farqli), `warn` natijada ko'rsatiladi lekin yiqitmaydi"
-      - "`warn` faqat Kubernetes uchun"
+      - "Farqi yo'q: ikkalasi ham buzilganda testni yiqitadi, faqat xabar boshqacha"
+      - "`deny` ogohlantirish chiqaradi, `warn` esa testni noldan farqli kod bilan yiqitadi"
+      - "`deny` testni yiqitadi, `warn` ko'rsatiladi, lekin yiqitmaydi"
+      - "`deny` Terraform plan'lari uchun, `warn` esa Kubernetes manifestlari uchun"
     answer: 2
     explain: "Conftest konventsiyasi: `deny` buzilishi muvaffaqiyatsizlik, `warn` esa ogohlantirish. Yangi siyosatni avval `warn` bilan yoqib, qancha joyda buzilishini ko'rib, keyin `deny` ga o'tkazish mumkin."
   - q: "Nega 'bazani o'chirma' qoidasini `.tf` fayllarni skanerlaydigan vosita bilan emas, plan JSON'i ustida yozgan afzal?"
     options:
-      - "Plan JSON'i tezroq"
-      - "Statik skaner faqat Python bilan ishlaydi"
-      - "Rego faqat JSON bilan ishlaydi"
-      - "Resurs o'chirilishi (`delete`, yoki `delete`+`create`) faqat plan natijasida ma'lum bo'ladi: u state bilan solishtirish natijasi, koddan ko'rinmaydi"
+      - "Plan JSON'i kichikroq bo'lgani uchun uni skanerlash `.tf` fayllardan ancha tez"
+      - "Statik skanerlar Python kodi uchun yozilgan va HCL resurslarini o'qiy olmaydi"
+      - "Rego JSON bilan ishlaydi, HCL'dan olingan ma'lumotga esa qoida yozib bo'lmaydi"
+      - "Resurs o'chirilishi faqat state bilan solishtirilgan plan natijasida ko'rinadi"
     answer: 3
     explain: "Baza `identifier` ni o'zgartirish koddagi bitta qator, lekin uning oqibati almashtirish. Bu `change.actions` da faqat plan'da paydo bo'ladi. Boshqa variantlar noto'g'ri: Rego JSON'dan tashqari ham ishlaydi (OPA umumiy dvigatel), skaner Python bilan cheklanmagan."
   - q: "`terraform test` faylida `run` blokida `command` ko'rsatilmagan. Nima bo'ladi?"
     options:
-      - "Real `apply` bajariladi (default), test oxirida yaratilgan resurslar o'chiriladi"
-      - "Faqat `plan` bajariladi"
-      - "Faqat sintaksis tekshiriladi"
-      - "Test o'tkazib yuboriladi"
+      - "Real `apply` bajariladi va test oxirida resurslar o'chiriladi"
+      - "`plan` bajariladi va hech qanday haqiqiy resurs yaratilmaydi"
+      - "Konfiguratsiya sintaksisi tekshiriladi, provider chaqirilmaydi"
+      - "`run` bloki to'liqsiz deb hisoblanib, test o'tkazib yuboriladi"
     answer: 0
     explain: "Default `command = apply`: real tekshiruvda state'da yaratilgan resurslar chop etildi. Tezkor PR testlari uchun `command = plan` yoziladi. `expect_failures` esa `validation` xatosini kutilgan natija sifatida sanash uchun."
   - q: "Jamoa Checkov'ni birinchi marta yoqdi va 300 ta xato chiqdi. Eng to'g'ri strategiya?"
     options:
-      - "Hammasini `deny` qilib, hamma tuzatilguncha merge'ni to'xtatish"
-      - "Skanerni o'chirish: ko'p xato noto'g'ri"
-      - "Hamma xatoni `skip` izohi bilan jim qilish"
-      - "Muhim bir necha qoidani `deny`, qolganini `warn` qilib boshlash, istisnolarni sabab bilan yozish va asta kengaytirish"
+      - "Hammasini darhol `deny` qilib, 300 tasi tuzatilguncha merge'ni to'xtatib turish"
+      - "Skanerni o'chirib qo'yish: shuncha ko'p topilma uning yolg'on xato berishini ko'rsatadi"
+      - "Hamma topilmaga `skip` izohi qo'yib, CI'ni yashil qilib, keyin unutmaslik"
+      - "Muhim bir necha qoidani `deny`, qolganini `warn` qilib, asta kengaytirish"
     answer: 3
     explain: "Hammasini darhol majburiy qilish jamoani CI'ni aylanib o'tishga undaydi. Jim `skip` esa siyosatni ma'nosiz qiladi. Aniq xavflardan (ochiq portlar, shifrlanmagan saqlash) boshlab, qolganini bosqichma-bosqich kengaytirish ishlaydi."
 task:

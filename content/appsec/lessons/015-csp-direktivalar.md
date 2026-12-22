@@ -20,50 +20,50 @@ sources:
 quiz:
   - q: "Siyosat: `script-src 'self' 'unsafe-inline'`. Sahifaga XSS orqali `<script>alert(1)</script>` kiritildi. Natija?"
     options:
-      - "Brauzer bloklaydi, chunki skript 'self' emas"
-      - "Skript bajariladi: 'unsafe-inline' inline skriptga ruxsat beradi"
-      - "Faqat nonce bo'lsa bajariladi"
-      - "Brauzer ogohlantiradi, lekin bajaradi"
+      - "Bloklanadi: kiritilgan skript `'self'` manbasidan emas"
+      - "Bajariladi: `'unsafe-inline'` inline skriptga ruxsat beradi"
+      - "Bloklanadi: inline skript nonce bo'lmasa bajarilmaydi"
+      - "Bajariladi: `'self'` sahifa ichidagi skriptni ham qamraydi"
     answer: 1
     explain: "'unsafe-inline' har qanday inline skriptga ruxsat beradi, shu jumladan hujumchi kiritganiga. Bu siyosat XSS'dan deyarli himoya qilmaydi. Nonce yoki hash qo'yilganda CSP3 brauzerlari 'unsafe-inline' ni e'tiborsiz qoldiradi."
   - q: "Nonce asosidagi CSP'da nonce qanday bo'lishi kerak?"
     options:
-      - "Har deploy'da bir marta yaratilgan doimiy qiymat"
-      - "Foydalanuvchi ID'sining hash'i"
-      - "Har javob (response) uchun yangi, tasodifiy va oldindan bilib bo'lmaydigan qiymat"
-      - "Sayt nomi, hamma sahifada bir xil"
+      - "Har deploy'da bir marta yaratiladigan uzun tasodifiy doimiy qiymat"
+      - "Foydalanuvchi ID'sidan hisoblanadigan SHA-256 hash qiymati"
+      - "Har javob uchun yangi, tasodifiy va bilib bo'lmaydigan qiymat"
+      - "Sayt nomidan olingan, hamma sahifada bir xil bo'lgan satr"
     answer: 2
     explain: "Nonce har javobda yangilanadi va CSPRNG bilan yaratiladi. Doimiy yoki taxmin qilinadigan nonce bo'lsa, hujumchi uni o'z inline skriptiga qo'yadi va siyosat ma'nosini yo'qotadi. Boshqa variantlar taxmin qilinadigan qiymatlar."
   - q: "`script-src https://cdn.example.com` ro'yxatida CDN umumiy kutubxonalarni (masalan, eski Angular) xizmat qiladi. Nima uchun bu xavfli bo'lishi mumkin?"
     options:
-      - "CDN domeni HTTPS emas"
-      - "CSP host ro'yxatini umuman qo'llamaydi"
-      - "Nonce ishlamay qoladi"
-      - "Hujumchi ruxsat etilgan hostdagi zaif yoki ixtiyoriy kod bajaruvchi skriptdan (masalan, JSONP yoki shablon kutubxonasi) foydalanib siyosatni aylanib o'tadi"
+      - "CDN manzili HTTPS'da bo'lsa ham, CSP uni aralash kontent deb o'qiydi"
+      - "CSP host ro'yxatini qo'llamaydi va hamma manzilni ochib yuboradi"
+      - "Host ro'yxati yozilgan siyosatda nonce bilan skript ishlamay qoladi"
+      - "Ruxsat etilgan hostdagi zaif skript orqali siyosat aylanib o'tiladi"
     answer: 3
     explain: "Host ro'yxati faqat 'qaysi manzildan' degan savolga javob beradi, 'qaysi kod' ga emas. Ruxsat etilgan hostdagi har skript sizning sahifangizda ishlaydi, shu jumladan hujumchi uchun foydali bo'lgani. Shu sababli OWASP va CSP3 nonce/hash va strict-dynamic ni afzal ko'radi."
   - q: "`'strict-dynamic'` bilan nonce'li skript boshqa skriptni dinamik yuklaydi (`document.createElement('script')`). CSP3 brauzerida natija?"
     options:
-      - "Dinamik skript yuklanadi: ishonchli skript yaratgan skript ishonchli, host ro'yxati esa e'tiborsiz"
-      - "Bloklanadi: dinamik skriptda ham nonce kerak"
-      - "Faqat 'self' hostdan yuklanadi"
-      - "Brauzer 'strict-dynamic' ni qo'llab-quvvatlamaydi"
+      - "Yuklanadi: nonce'li skript ishonchi u yaratgan skriptga o'tadi"
+      - "Bloklanadi: dinamik `script` elementida ham alohida nonce kerak"
+      - "Faqat 'self' va host ro'yxatidagi manzildan bo'lsa yuklab olinadi"
+      - "Brauzer 'strict-dynamic' ni tanimay, nonce'ni ham bekor qiladi"
     answer: 0
     explain: "strict-dynamic ishonchni nonce'li skriptdan u yaratgan skriptlarga o'tkazadi, host ro'yxati va 'self' esa e'tiborsiz qoldiriladi. Bu ko'p bo'lak ilovalar (bundler, lazy-load) uchun qulay. Eski brauzerlar uchun fallback qo'shiladi."
   - q: "Yangi CSP'ni production'da joriy qilish uchun eng xavfsiz birinchi qadam qaysi?"
     options:
-      - "Darhol `Content-Security-Policy` ni majburiy rejimda yoqish"
-      - "`Content-Security-Policy-Report-Only` bilan yuborib, buzilishlar hisobotini yig'ish"
-      - "Faqat `<meta>` tegida e'lon qilish"
-      - "`default-src *` bilan boshlash"
+      - "`Content-Security-Policy` ni darhol majburiy rejimda yoqib qo'yish"
+      - "`Content-Security-Policy-Report-Only` bilan hisobot yig'ish"
+      - "Siyosatni HTTP header o'rniga sahifaning `<meta>` tegida e'lon qilish"
+      - "`default-src *` bilan boshlab, keyin manbalarni bittalab qisqartirish"
     answer: 1
     explain: "Report-Only siyosatni bloklamasdan baholaydi va buzilishlarni hisobot qiladi. Majburiy rejim noma'lum inline skriptlar tufayli ilovani sindirishi mumkin. `default-src *` deyarli cheklov bermaydi."
   - q: "Nonce'li CSP bor, lekin sahifa kodida `element.innerHTML = userInput` bor va ilova boshqa joyda `eval` ni ishlatmaydi. Qaysi gap to'g'ri?"
     options:
-      - "CSP DOM XSS'ni to'liq bartaraf etadi"
-      - "CSP faqat server tomonni himoya qiladi"
-      - "Inline event handler va nonce'siz `<script>` bloklanadi, lekin boshqa vektorlar (masalan, ma'lumot o'zgartirish, sahifani buzish) qolishi mumkin; CSP chuqur himoya qatlami, XSS tuzatishning o'rni emas"
-      - "innerHTML CSP bilan ishlamaydi"
+      - "CSP DOM XSS'ni to'liq bartaraf etadi, shuning uchun `innerHTML` xavfsiz bo'ladi"
+      - "CSP server javobini himoya qiladi, brauzerdagi DOM o'zgarishiga ta'sir qilmaydi"
+      - "CSP inline skriptni bloklaydi, lekin XSS tuzatishning o'rnini bosmaydi"
+      - "Nonce'li CSP yoqilganda `innerHTML` ishlamaydi va brauzer xato qaytaradi"
     answer: 2
     explain: "CSP skript bajarilishini cheklaydi, lekin HTML kiritish, formani qayta yo'naltirish (form-action cheklanmasa), tarkibni o'zgartirish kabi zararlar qoladi. Birlamchi himoya output encoding va xavfsiz API (33-36-darslar), CSP esa ikkinchi qatlam."
 task:

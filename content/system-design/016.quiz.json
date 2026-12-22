@@ -4,10 +4,10 @@
     {
       "q": "Indeks (company_id, created_at). So'rov: WHERE company_id = 7 AND created_at > now() - interval '1 day' ORDER BY created_at. Nima bo'ladi?",
       "options": [
-        "Indeks ishlatilmaydi",
-        "Indeksning tor diapazoni skanerlanadi va natija allaqachon created_at bo'yicha tartiblangan, alohida sort kerak emas",
-        "Indeks faqat company_id uchun ishlatiladi, keyin sort",
-        "Faqat bitmap scan mumkin"
+        "Indeks ishlatilmaydi, chunki created_at dagi oraliq sharti uni bekor qiladi",
+        "Tor diapazon skanerlanadi, natija tartibli chiqadi: alohida sort kerak emas",
+        "Indeks faqat company_id uchun ishlatiladi, keyin natija alohida sort qilinadi",
+        "Ikki shart bitta indeksda bo'lgani uchun faqat bitmap scan qilish mumkin"
       ],
       "answer": 1,
       "why": "Boshlang'ich ustunda tenglik, keyingisida oraliq - diapazon tor; tenglik ichida kalitlar created_at bo'yicha saralangan."
@@ -15,10 +15,10 @@
     {
       "q": "Indeks (created_at, company_id). Xuddi shu so'rov (company_id = 7, oxirgi 1 kun). Asosiy muammo nima?",
       "options": [
-        "Hech qanday muammo yo'q",
-        "PostgreSQL bunday indeks yaratishga ruxsat bermaydi",
-        "Indeks faqat ORDER BY uchun ishlaydi",
-        "Oxirgi 1 kundagi barcha kompaniyalar yozuvlari skanerlanadi; company_id faqat indeks ichida filtr bo'ladi"
+        "Muammo yo'q: ustunlar tartibi ikkala shart bo'lganda skan hajmiga ta'sir qilmaydi",
+        "Bunday indeksni yaratib bo'lmaydi: oraliq so'raladigan ustun birinchi turolmaydi",
+        "Indeks faqat ORDER BY uchun ishlaydi, WHERE shartlari esa heap da tekshiriladi",
+        "1 kunlik barcha kompaniya yozuvlari skanerlanadi, company_id faqat filtr bo'ladi"
       ],
       "answer": 3,
       "why": "Tenglik sharti bo'lmagan birinchi ustundagi oraliq diapazonni belgilaydi; undan keyingi ustunlar skan hajmini kamaytirmaydi."
@@ -26,10 +26,10 @@
     {
       "q": "Jadval 10 000 sahifa, 1 mln qator; qatorlar tarqoq (correlation taxminan 0). Standart xarajatlarda index scan qaysi taxminiy chegaragacha seq scan'dan arzon?",
       "options": [
-        "Jadvalning 50% igacha",
-        "Jadvalning 10% igacha",
+        "Jadvalning taxminan 50% igacha (yarim million qator)",
+        "Jadvalning taxminan 10% igacha (yuz mingga yaqin qator)",
         "Jadvalning taxminan 0.5% igacha (bir necha ming qator)",
-        "Har doim arzon"
+        "Chegara yo'q: index scan har qanday ulushda arzonroq"
       ],
       "answer": 2,
       "why": "Seq scan taxminan 10 000 + 10 000 + 2 500 = 22 500; har bir tarqoq qator taxminan 4 birlik random o'qish, 22 500 / 4 taxminan 5 600 qator."
@@ -37,10 +37,10 @@
     {
       "q": "Index Only Scan'da EXPLAIN ANALYZE 'Heap Fetches: 480000' ko'rsatdi (480 ming qatordan). Eng ehtimolli sabab va yechim?",
       "options": [
-        "Visibility map'da sahifalar all-visible deb belgilanmagan; VACUUM kerak (va jadval tez-tez o'zgarsa, foyda cheklangan)",
-        "Indeks buzilgan, REINDEX kerak",
-        "work_mem kichik",
-        "INCLUDE ustunlari ko'p"
+        "Visibility map da sahifalar all-visible emas: VACUUM kerak",
+        "Indeks buzilib, yozuvlari eskirib qolgan: REINDEX kerak",
+        "work_mem kichik bo'lib, natija heap ga qaytmoqda: uni oshirish",
+        "INCLUDE ustunlari indeksga sig'may qolgan: ularni kamaytirish"
       ],
       "answer": 0,
       "why": "Indeks yozuvlarida ko'rinuvchanlik ma'lumoti yo'q; bit o'rnatilmagan sahifalar uchun heap'ga borish majburiy."
@@ -59,10 +59,10 @@
     {
       "q": "2 TB lik append-only telemetriya jadvali, ts bo'yicha oraliq so'rovlari. Qaysi indeks turi eng kichik va mos?",
       "options": [
-        "GIN",
-        "Hash",
+        "GIN (ts), chunki u takrorlanuvchi vaqt qiymatlarini ixcham saqlaydi",
+        "Hash (ts), chunki xesh qiymati B-tree kalitidan ancha kichik bo'ladi",
         "BRIN (ts), chunki ts jismoniy joylashuv bilan kuchli korrelyatsiyada",
-        "GiST"
+        "GiST (ts), chunki u oraliq so'rovlari uchun eng ixcham daraxt quradi"
       ],
       "answer": 2,
       "why": "BRIN har 128 sahifalik blok uchun faqat min/max saqlaydi - o'nlab MB; B-tree o'nlab GB bo'lardi. Shart - yuqori correlation."
@@ -70,10 +70,10 @@
     {
       "q": "WHERE city = 'Chirchiq' AND region = 'Toshkent viloyati' kabi bir-biriga bog'liq ustunlarda planner qatorlar sonini 100 baravar kam baholadi. To'g'ri birinchi qadam?",
       "options": [
-        "random_page_cost ni 0.1 ga tushirish",
-        "CREATE STATISTICS (dependencies, mcv) ON city, region va ANALYZE",
-        "Indeksni o'chirish",
-        "enable_seqscan = off ni global yoqish"
+        "random_page_cost ni 0.1 ga tushirib, indeksni arzonroq ko'rsatish",
+        "city, region uchun CREATE STATISTICS (dependencies, mcv) va ANALYZE",
+        "Planner adashtirayotgan indeksni o'chirib, seq scan ga majburlash",
+        "enable_seqscan = off ni global yoqib, planner ni indeksga majburlash"
       ],
       "answer": 1,
       "why": "Planner ustunlarni mustaqil deb selectivity'larni ko'paytiradi; extended statistics ustunlar bog'liqligini hisobga oladi."
@@ -82,9 +82,9 @@
       "q": "jsonb ustunida faqat bitta kalit bo'yicha tenglik qidiriladi: doc->>'vin' = '...'. Jadvalga yozish ko'p. Eng arzon yechim?",
       "options": [
         "Expression B-tree indeks ((doc->>'vin'))",
-        "GIN (doc) jsonb_ops",
-        "GIN (doc) jsonb_path_ops",
-        "BRIN (doc)"
+        "Butun hujjatga GIN (doc) jsonb_ops indeksi",
+        "Butun hujjatga GIN (doc) jsonb_path_ops",
+        "Butun hujjat ustiga BRIN (doc) indeksi"
       ],
       "answer": 0,
       "why": "GIN butun hujjatning barcha kalit/qiymatlarini indekslaydi va insert'ni qimmatlashtiradi; bitta kalit uchun expression B-tree kichik va arzon."
@@ -92,10 +92,10 @@
     {
       "q": "Prisma orqali WHERE company_id = $1 so'rovi bir necha marta bajarilgach sekinlashdi, faqat eng katta mijoz uchun. Ehtimoliy sabab?",
       "options": [
-        "Connection pool to'lgan",
-        "Prepared statement generic plan'ga o'tgan; parametr qiymatini bilmagan plan notekis taqsimotda katta mijoz uchun yomon",
-        "Indeks o'chirib yuborilgan",
-        "WAL to'lgan"
+        "Connection pool to'lgan va katta mijoz so'rovlari bo'sh ulanishni uzoq kutmoqda",
+        "Generic plan ga o'tilgan: parametr qiymatini bilmaydigan plan katta mijozga yomon",
+        "company_id indeksi o'chirilgan va faqat katta mijoz so'rovlari seq scan ga tushgan",
+        "WAL to'lgan, shuning uchun ko'p qator o'qiydigan so'rovlar flush ni kutmoqda"
       ],
       "answer": 1,
       "why": "Dastlab custom plan'lar quriladi, keyin generic plan arzon ko'rinsa, unga o'tiladi; plan_cache_mode = force_custom_plan yechimlardan biri."
@@ -103,10 +103,10 @@
     {
       "q": "Jadvalda (a), (b), (c), (d), (e) ustunlarining har biriga alohida indeks bor, so'rovlar esa doim a = ? AND b = ? AND c > ? shaklida. Qaysi o'zgarish to'g'ri?",
       "options": [
-        "Yana (a, b) indeksini qo'shish, qolganlarini ham saqlash",
-        "Hech narsa, bitmap AND yetarli",
-        "(a, b, c) composite indeksini yaratish va ishlatilmayotgan yakka indekslarni pg_stat_user_indexes bo'yicha tekshirib o'chirish",
-        "Barcha indekslarni Hash'ga almashtirish"
+        "Yakka indekslarni saqlab, ularning ustiga yana (a, b) composite indeksini qo'shish",
+        "Hech narsani o'zgartirmaslik: bitmap AND composite indeks bilan bir xil ishlaydi",
+        "(a, b, c) indeksini yaratib, ishlatilmaydigan yakka indekslarni tekshirib o'chirish",
+        "Besh yakka B-tree indeksning hammasini Hash indeksga almashtirib, hajmni kichraytirish"
       ],
       "answer": 2,
       "why": "Bitta composite indeks so'rovni tor diapazon bilan bajaradi; har bir ortiqcha indeks yozishga soliq va HOT'ni kamaytiradi."

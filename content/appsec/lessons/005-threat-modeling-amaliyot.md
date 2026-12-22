@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Avtopark platformasi modelida GPS qurilmadan ingest gateway'ga yo'l qaysi turdagi chegaradan o'tadi va nima uchun bu muhim?"
     options:
-      - "Chegaradan o'tmaydi, chunki qurilma kompaniya mulki"
-      - "Qurilma tashqi (kontrol qilinmaydigan) ob'ekt: ma'lumotni ishonchsiz deb qarash kerak"
-      - "Faqat HTTPS bo'lsa chegara bor"
-      - "Chegara faqat brauzer va API orasida bo'ladi"
+      - "Chegara yo'q: qurilma kompaniya mulki, demak ishonchli"
+      - "Qurilma nazoratimizda emas: undan kelgan ma'lumot ishonchsiz"
+      - "Chegara HTTPS yoqilsagina paydo bo'ladi, usiz esa yo'q"
+      - "Chegara brauzer bilan API orasida, qurilma yo'li ichki"
     answer: 1
     explain: "Qurilma jismonan mijoz transportida, uni egallash yoki soxtalashtirish mumkin. Ingest kanaliga kelgan har xabar trust boundary'dan o'tgan ishonchsiz ma'lumot."
   - q: "Ingest xabarida `deviceId` ochiq maydon va imzo yo'q. Qaysi STRIDE tahdidlari birinchi navbatda ko'rinadi?"
     options:
-      - "Faqat Denial of service"
-      - "Repudiation va Elevation of privilege"
-      - "Spoofing (boshqa qurilma nomidan) va Tampering (qiymatni o'zgartirish)"
-      - "Faqat Information disclosure"
+      - "Denial of service: soxta xabarlar gateway'ni to'ldiradi"
+      - "Repudiation va Elevation of privilege: huquq oshib ketadi"
+      - "Spoofing (begona qurilma nomi) va Tampering (qiymat)"
+      - "Information disclosure: `deviceId` begonaga ko'rinib qoladi"
     answer: 2
     explain: "Imzosiz xabarda kim yuborgani ham, mazmuni ham tekshirib bo'lmaydi: bu spoofing va tampering. Qolgani ham mumkin, lekin bevosita bu ikkitasi."
   - q: "Xabarga HMAC qo'shildi, lekin tartib raqami (seq) yo'q. Hujumchi eski to'g'ri imzolangan xabarni qayta yuboradi. Natija?"
     options:
-      - "Qabul qilinadi: imzo to'g'ri, xabar mazmuni eski bo'lsa ham"
-      - "Rad etiladi, chunki HMAC vaqtni tekshiradi"
-      - "Rad etiladi, chunki kalit o'zgargan"
-      - "Server ishlamay qoladi"
+      - "Qabul qilinadi: eski xabarning imzosi ham to'g'ri"
+      - "Rad etiladi: HMAC xabarning yuborilgan vaqtini tekshiradi"
+      - "Rad etiladi: har yuborishda HMAC kaliti o'zgargan bo'ladi"
+      - "Server to'xtaydi: bir xil imzo ikkinchi marta kelib qoladi"
     answer: 0
     explain: "HMAC xabar mazmunining yaxlitligi va kalit egasini tasdiqlaydi, lekin yangiligini emas. Replay'ga qarshi tartib raqami yoki vaqt oynasi kerak."
   - q: "Tahdidlar ro'yxatida 30 qator chiqdi. Eng to'g'ri keyingi qadam?"
     options:
-      - "Hammasini bir vaqtda tuzatish"
-      - "Ro'yxatni o'chirib tashlash, chunki ko'p"
-      - "Faqat eng birinchi qatorni tuzatish"
-      - "Ehtimollik va ta'sir bo'yicha tartiblab, eng yuqori ta'sirli va arzon tuzatiladiganlardan boshlash, qolganiga qaror yozish"
+      - "30 tahdidning hammasini bir vaqtda tuzatishga kirishib, relizni to'xtatib turish"
+      - "Ro'yxat uzun chiqqani uchun uni bekor qilib, modelni unutish"
+      - "Birinchi yozilgan qatorni tuzatib, qolganlarini qoldirish"
+      - "Ehtimollik va ta'sir bo'yicha tartiblab, har tahdidga qaror yozish"
     answer: 3
     explain: "Threat modeling natijasi ustuvorlik: qaror (kamaytirish, olib tashlash, o'tkazish, qabul qilish) har tahdid uchun yoziladi, hammasi darhol tuzatilmaydi. 1-darsdagi risk register mantiqi shu yerda ishlaydi."
   - q: "Modelni qachon yangilash kerak?"
     options:
-      - "Yilda bir marta, kalendar bo'yicha"
-      - "Yangi trust boundary, yangi integratsiya yoki yangi turdagi maxfiy ma'lumot paydo bo'lganda"
-      - "Hech qachon, bir marta yozilsa yetadi"
-      - "Faqat hodisadan keyin"
+      - "Yilda bir marta, kalendar bo'yicha belgilangan sanada"
+      - "Yangi trust boundary, integratsiya yoki maxfiy ma'lumot qo'shilganda"
+      - "Umuman shart emas: bir marta yozilgan model yetarli bo'ladi"
+      - "Hodisadan keyingina, undan oldin yangilash ortiqcha ish"
     answer: 1
     explain: "Model tizim bilan birga o'zgarishi kerak. Qo'shilgan har yangi chegara yoki ma'lumot turi yangi tahdidlarni ochadi; eski model ular haqida hech narsa demaydi."
   - q: "Quyidagi tuzatish qaysi hujumni qoplamaydi? Xabar: `HMAC(key, deviceId|seq|fuel)`, `seq` oldingisidan katta bo'lishi shart."
     options:
-      - "Boshqa qurilma nomidan soxta xabar"
-      - "Eski xabarni qayta yuborish"
-      - "Qiymatni yo'lda o'zgartirish"
-      - "Egallangan qurilmaning o'z kalitidan foydalanib yolg'on qiymat yuborishi"
+      - "Hujumchi boshqa qurilma nomidan soxta xabar yaratib yuborishi"
+      - "Tutib olingan eski xabarni o'zgartirmasdan qayta yuborish"
+      - "Yo'ldagi xabarda `fuel` qiymatini almashtirib yuborish"
+      - "Egallangan qurilma o'z kaliti bilan yolg'on yuborishi"
     answer: 3
     explain: "Qurilma kalitini egallagan hujumchi to'g'ri imzolangan yolg'on xabar yuboradi: imzo mazmun to'g'riligini emas, faqat manbani isbotlaydi. Uni aniqlash uchun qiymatni mantiqiy tekshirish (masalan, sakrash) va anomaliya monitoringi kerak."
 task:

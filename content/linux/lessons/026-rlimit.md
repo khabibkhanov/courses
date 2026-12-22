@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Python jarayoni `RLIMIT_NOFILE` ni 12 qilib, fayl ochishda davom etdi. Oxirgi muvaffaqiyatli `open` qaysi fd raqamini qaytaradi va keyingisi qaysi xato bilan yiqiladi?"
     options:
-      - "12, xato `ENFILE`"
-      - "13, xato `EMFILE`"
-      - "11, xato `EMFILE`: chegara eng katta fd raqamidan bittaga katta"
-      - "12, xato `EAGAIN`"
+      - "12, keyingi `open` `ENFILE` xatosi bilan yiqiladi"
+      - "13, keyingi `open` `EMFILE` xatosi bilan yiqiladi"
+      - "11, keyingi `open` `EMFILE` bilan yiqiladi"
+      - "12, keyingi `open` `EAGAIN` xatosi bilan yiqiladi"
     answer: 2
     explain: "`man getrlimit`: RLIMIT_NOFILE 'ochish mumkin bo'lgan eng katta fd raqamidan bitta katta' qiymat. Real tajribada limit 12 da oxirgi fd 11 bo'ldi (9 ta yangi fayl: 3 dan 11 gacha), keyingi `open` `24 Too many open files` (`EMFILE`) berdi. `ENFILE` esa tizim bo'yicha umumiy chegara tugaganda chiqadi."
   - q: "Administrator SSH orqali kirib `ulimit -n 65536` yozdi va `limits.conf` ga ham qator qo'shdi, lekin systemd servisi hamon eski chegarada yiqilmoqda. Nega va to'g'ri joy qayer?"
     options:
-      - "Servis unit faylidagi `LimitNOFILE=` bilan boshqariladi: shell'dagi `ulimit` faqat o'sha shell va uning bolalariga, `limits.conf` faqat PAM orqali kirganlarga ta'sir qiladi"
-      - "`ulimit` faqat root uchun ishlaydi"
-      - "systemd servislari limit tushunchasidan mustasno"
-      - "Servisni qayta ishga tushirish shart emas, limit darhol o'zgaradi"
+      - "systemd servisga unit'dagi `LimitNOFILE=` beriladi, shell va PAM ta'sir qilmaydi"
+      - "`ulimit` faqat root shell'ida kuchga kiradi: uni `sudo` bilan takrorlash kerak"
+      - "systemd servislarida fd chegarasi yo'q: xato `fs.file-max` sysctl'idan kelyapti"
+      - "`limits.conf` faqat reboot'dan keyin o'qiladi: serverni o'chirib yoqish kerak"
     answer: 0
     explain: "Bu mashinadagi `limits.conf` izohi: fayl 'PAM orqali kirgan foydalanuvchilar' uchun va 'tizim servislarining limitiga ta'sir qilmaydi'. Servis limitini unit'dagi `LimitNOFILE=` beradi (`man systemd.exec`). Shell'ning limiti esa faqat shu shell'dan fork qilingan jarayonlarga meros bo'ladi, boshqa daraxtdagi servislarga emas."
   - q: "Imtiyozsiz foydalanuvchi (`nobody`) jarayonida soft=60, hard=100. Quyidagi ketma-ketlik natijalari qaysi javobda to'g'ri: `ulimit -Sn 200`, `ulimit -Hn 300`, `ulimit -Sn 70`?"
     options:
-      - "Hammasi muvaffaqiyatli"
-      - "Birinchisi `EPERM`, ikkinchisi `EINVAL`, uchinchisi muvaffaqiyatli"
-      - "Birinchisi `EPERM`, qolganlari muvaffaqiyatli"
-      - "Birinchisi `EINVAL` (soft > hard), ikkinchisi `EPERM` (hard'ni oshirish), uchinchisi muvaffaqiyatli (soft hard doirasida)"
+      - "Uchalasi ham muvaffaqiyatli: kernel ortiqcha qiymatlarni jimgina qisqartiradi"
+      - "Birinchisi `EPERM`, ikkinchisi `EINVAL`, uchinchisi muvaffaqiyatli bo'ladi"
+      - "Birinchisi `EPERM`, ikkinchisi va uchinchisi muvaffaqiyatli bo'ladi"
+      - "Birinchisi `EINVAL`, ikkinchisi `EPERM`, uchinchisi esa muvaffaqiyatli bo'ladi"
     answer: 3
     explain: "Real tajribada aynan shunday chiqdi: `-Sn 200` `Invalid argument`, `-Hn 300` `Operation not permitted`, `-Sn 70` ishladi (soft 70, hard 100). `man getrlimit`: imtiyozsiz jarayon soft'ni 0 dan hard'gacha qo'ya oladi va hard'ni faqat kamaytira oladi (qaytarib bo'lmaydi)."
   - q: "Ishlab turgan `sleep` jarayoniga `prlimit --pid $P --nofile=100:200` berdingiz. Shundan keyin shell'dan yangi `bash -c 'ulimit -n'` ishga tushirdingiz. Nima chiqadi?"
     options:
-      - "100, chunki prlimit butun tizimning limitini o'zgartiradi"
-      - "Shell'ning o'z limiti (bu mashinada 20000): `prlimit --pid` faqat ko'rsatilgan jarayonga ta'sir qiladi"
-      - "200, chunki hard limit umumiy"
-      - "Xato: prlimit boshqa jarayonlarni bloklaydi"
+      - "100: `prlimit` bergan soft qiymat butun tizimga, jumladan shell'ga ham o'tadi"
+      - "Shell'ning o'z limiti (20000): `prlimit` bitta jarayonga ta'sir qiladi"
+      - "200: hard limit shu foydalanuvchining hamma jarayonlari uchun umumiy bo'ladi"
+      - "Xato: bir jarayonga `prlimit` berilgach, yangi shell ochish bloklanadi"
     answer: 1
     explain: "Real tajribada `/proc/$P/limits` da `Max open files 100 200` ko'rindi, yangi bola esa `20000` ni chiqardi. Limit jarayon xossasi: `fork` nusxa beradi va `execve` saqlaydi (`man getrlimit`), lekin boshqa jarayonlarning limiti `prlimit` bilan alohida o'zgartiriladi."
   - q: "`ulimit -Sn 1024` (hard 20000) bilan ishga tushirilgan Node `/proc/self/limits` da 20000 soft limit ko'rsatdi, Python esa `(1024, 20000)`. Bu nimani bildiradi?"
     options:
-      - "Node `ulimit` ni e'tiborsiz qoldiradi, kernel esa limit qo'ymaydi"
-      - "Python limit'ni noto'g'ri o'qiydi"
-      - "Bu tasodif, har ishga tushishda boshqacha"
-      - "Jarayon o'z soft limit'ini hard'gacha o'zi ko'tara oladi va Node ishga tushganda buni qildi, Python qilmadi"
+      - "Node `ulimit` ni chetlab o'tadi: V8 ichida fd uchun kernel limiti amal qilmaydi"
+      - "Python `/proc/self/limits` o'rniga eski, cache'langan qiymatni ko'rsatmoqda"
+      - "systemd Node binarlariga avtomatik hard limit beradi, Python'ga esa bermaydi"
+      - "Node ishga tushganda soft limit'ni hard'gacha o'zi ko'targan, Python esa yo'q"
     answer: 3
     explain: "`man getrlimit`: imtiyozsiz jarayon soft'ni hard'gacha ko'tara oladi. `man systemd.exec` ham ilovalar soft limitni hard'ga o'zlari ko'tarishlarini tavsiya qiladi. Shuning uchun `ulimit -Sn` ni ko'rib bu jarayonning real chegarasi deb bo'lmaydi: haqiqatni `/proc/PID/limits` beradi. Node'da bu xatti-harakat shu mashinada kuzatildi."
   - q: "`RLIMIT_NPROC` 6, bitta foydalanuvchi (`uid 1000`) ostida ikki servis ishlaydi: `api` 4 jarayon, `batch` 5 ta fork qilmoqchi. Modelda nima bo'ladi va nima uchun?"
     options:
-      - "`batch` faqat 2 ta jarayon ola oladi, qolganlari `EAGAIN` oladi: limit jarayon uchun emas, real UID bo'yicha jami hisoblanadi"
-      - "Har servis o'z 6 ta limitiga ega, hammasi muvaffaqiyatli"
-      - "`api` ham, `batch` ham to'xtatiladi"
-      - "`batch` 5 ta jarayon oladi, `api` 1 ta"
+      - "`batch` 2 ta jarayon oladi, qolganlariga `EAGAIN`: limit UID bo'yicha jami"
+      - "Har servis o'zining 6 talik limitiga ega, shuning uchun 5 ta fork ham o'tadi"
+      - "Limit oshgani uchun kernel `api` va `batch` jarayonlarining hammasini o'ldiradi"
+      - "`batch` 5 ta jarayonni oladi, joy bo'shatish uchun `api` dan 3 tasi o'ldiriladi"
     answer: 0
     explain: "`man getrlimit`: NPROC 'chaqiruvchining real user ID'si uchun mavjud jarayonlar (aniqrog'i thread'lar) soni'. Model: 4 + 2 = 6, qolgan 3 fork `EAGAIN`; `root` (uid 0) uchun esa cheklov qo'llanmaydi. `man systemd.exec` servis bo'yicha hisoblash uchun `TasksMax=` ni tavsiya qiladi."
   - q: "`ulimit -s 256` bilan chuqur rekursiv C dasturi ishga tushdi: oxirgi chop etilgan chuqurlik 200, chiqish kodi 139. Nima sodir bo'ldi?"
     options:
-      - "Stack limit'ga yetdi: kernel `SIGSEGV` yubordi (139 = 128 + 11), `ulimit -s 8192` da chuqurlik 7800 gacha o'sdi"
-      - "Dastur `exit(139)` chaqirdi"
-      - "Xotira (RAM) tugadi va OOM killer ishladi"
-      - "`RLIMIT_CPU` tugadi, `SIGXCPU` keldi"
+      - "Stack limit'ga yetdi va kernel `SIGSEGV` signalini yubordi (128 + 11)"
+      - "Dastur chuqurlikni sanab, o'zi `exit(139)` chaqirib chiqib ketdi"
+      - "Server RAM'i tugadi va OOM killer jarayonni `SIGKILL` bilan o'ldirdi"
+      - "`RLIMIT_CPU` tugadi va kernel jarayonga `SIGXCPU` signalini yubordi"
     answer: 0
     explain: "`man getrlimit`: RLIMIT_STACK ga yetganda `SIGSEGV` yuboriladi. Chiqish kodi 139 = 128 + 11 (signal 11). Real tajribada 256 KB da oxirgi chuqurlik 200, 1024 KB da 900, 8192 KB da 7800: chuqurlik limit bilan birga o'sdi (aniq son har bir freym hajmiga bog'liq)."
 task:

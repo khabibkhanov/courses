@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Access port VLAN 10 ga tegishli. Unga ulangan hostdan oddiy (tagsiz) frame keldi va switch uni trunk portga uzatmoqda (trunk'ning native VLAN'i 1). Trunk'ga chiqayotgan frame qanday bo'ladi?"
     options:
-      - "Tagsiz, chunki host tag yubormagan"
-      - "802.1Q tag'li, VID = 10: switch tag'ni kirishda port VLAN'iga qarab qo'shadi, native VLAN 1 faqat tagsiz chiqadi"
-      - "802.1Q tag'li, VID = 1: trunk'da hamma frame native VLAN bilan belgilanadi"
-      - "Tashlanadi: access portdan trunk'ga frame o'tmaydi"
+      - "Tagsiz chiqadi: switch tagsiz frame'ni o'zgartirmaydi"
+      - "802.1Q tag'li, VID = 10: switch uni kirish portining VLAN'iga qarab qo'yadi"
+      - "802.1Q tag'li, VID = 1: trunk'dagi hamma frame native VLAN raqami bilan belgilanadi"
+      - "Frame tashlanadi: access portdan kirgan frame trunk port orqali chiqa olmaydi"
     answer: 1
     explain: "Host VLAN'dan bexabar: switch kirishda frame'ni port VLAN'iga (10) biriktiradi va trunk'ga chiqarishda VID=10 tag'ini qo'shadi. Faqat VLAN trunk'ning native VLAN'iga teng bo'lsa (bu yerda 1), tag qo'shilmaydi. VID 1 yoki tashlab yuborish bu qoidalarga to'g'ri kelmaydi. Laboratoriyadagi modelda trunk'dagi frame 4 bayt kattaroq (68 bayt) va VID 10 bilan ko'rindi."
   - q: "Ikki switch orasidagi trunk'da birinchi switch'da native VLAN 1, ikkinchisida native VLAN 5. VLAN 1 dagi host frame yubordi. Nima bo'ladi?"
     options:
-      - "Frame ikkinchi switch'da ham VLAN 1 ga tushadi, chunki VLAN raqami frame'da saqlanadi"
-      - "Frame tashlanadi, chunki trunk'lar mos kelmaydi va port o'chadi"
-      - "Frame VLAN 5 da tegli bo'lib chiqadi"
-      - "Frame tagsiz yuboriladi (u birinchi switch'ning native VLAN'i), ikkinchi switch esa tagsiz frame'ni o'zining native VLAN'iga, ya'ni 5 ga biriktiradi: VLAN'lar adashadi"
+      - "Ikkinchi switch'da ham VLAN 1 ga tushadi: VLAN raqami frame ichida saqlanib boradi"
+      - "Frame tashlanadi: native VLAN mos kelmasa, port o'chadi"
+      - "Frame VID = 1 tag'i bilan boradi va ikkinchi switch uni VLAN 1 da to'g'ri qabul qiladi"
+      - "Tagsiz boradi va ikkinchi switch uni VLAN 5 ga biriktiradi: VLAN'lar adashadi"
     answer: 3
     explain: "Native VLAN tagsiz yuboriladi va qabul qiluvchi tagsiz frame'ni o'z native VLAN'iga qo'yadi. Mos kelmasa frame boshqa VLAN'ga tushadi: bu jim xato, port o'chmaydi (ba'zi apparatlar buni log'ga yozadi). Shuning uchun trunk ikkala tomonida native VLAN bir xil bo'lishi kerak. Tag'li variant VLAN 1 uchun to'g'ri kelmaydi, chunki native VLAN tag'siz ketadi."
   - q: "Switch'ning VLAN 10 dagi hosti VLAN 20 dagi hostga ping yuboradi, ikkalasi bir switch'da. Javob kelmayapti, ARP so'rovi ham javobsiz. Nega?"
     options:
-      - "VLAN'lar alohida broadcast domain: ARP so'rovi boshqa VLAN'ga flood qilinmaydi. VLAN'lar orasida aloqa uchun router (yoki L3 switch) kerak"
-      - "Switch MAC table to'lgan"
-      - "ARP faqat bitta VLAN ichida ishlaydi, shuning uchun host IP manzilini o'zgartirishi kerak"
-      - "Trunk port o'chiq"
+      - "VLAN'lar alohida broadcast domain: ular orasida router yoki L3 switch kerak"
+      - "Switch'ning MAC table'i to'lib qolgan: VLAN 20 dagi host manzilini o'rgana olmayapti"
+      - "ARP faqat bitta VLAN'da ishlaydi, shuning uchun hostning IP manzilini o'zgartirish kifoya"
+      - "Trunk o'chiq: VLAN'lar trunk orqali bog'lanadi"
     answer: 0
     explain: "Bitta switch'dagi har VLAN alohida L2 segment, MAC learning ham VLAN bo'yicha alohida. Ikki VLAN odatda ikki subnet va ularni bog'lash L3 ishi (router, 19-dars): host default gateway'ga yuboradi. Trunk bu holatda ishtirok etmaydi, chunki ikkala host ham bir switch'da. Laboratoriyada ham h3 ga mo'ljallangan unicast frame h3 ga yetmadi."
   - q: "802.1Q tag'li frame'da 14-15 baytlar 0xa064. PCP, DEI va VID qiymatlari qanday va qaysi tarkib?"
@@ -46,26 +46,26 @@ quiz:
     explain: "TCI 16 bit: yuqori 3 bit PCP, keyingi 1 bit DEI, qolgan 12 bit VID. 0xa064 = 1010 0000 0110 0100: PCP = 101 = 5, DEI = 0, VID = 0x064 = 100. Laboratoriyada real ushlangan frame'da ham aynan shunday ko'rindi (vlan 100, p 5). Boshqa variantlar bit chegaralarini noto'g'ri olgan; to'rtinchisi TCI'ni butun son deb o'qigan."
   - q: "Ethernet MTU 1500, lekin VLAN tag'li frame 1522 bayt. Tarmoqda eski switch faqat 1518 baytgacha frame'ni qabul qiladi. Nima bo'lishi mumkin?"
     options:
-      - "Hech narsa: tag payload ichida joylashadi"
-      - "IP MTU avtomatik 1496 ga tushadi"
-      - "Maksimal payload (1500 bayt) li tegli frame'lar shu switch'da tashlanadi, kichik paketlar o'tadi: ba'zi so'rovlar ishlaydi, katta javoblar (to'liq 1500 baytli) uzilib qoladi"
-      - "Switch frame'larni fragmentatsiya qiladi"
+      - "Hech narsa bo'lmaydi: tag payload ichida joylashgani uchun frame o'lchami 1518 dan oshmaydi"
+      - "IP MTU avtomatik 1496 ga tushadi va hostlar kichikroq paket yuboradi, shuning uchun yo'qotish bo'lmaydi"
+      - "To'liq o'lchamli tegli frame'lar shu switch'da tashlanadi, kichik paketlar esa o'tadi"
+      - "Switch katta frame'larni ikkiga fragmentatsiya qiladi, shuning uchun hamma so'rov sekinroq o'tadi"
     answer: 2
     explain: "Tag header'ga 4 bayt qo'shadi, payload (MTU) esa 1500 qoladi. Frame 1522 gacha o'sadi va yo'ldagi har qurilma shuni qabul qilishi kerak. Eski qurilma 1518 dan kattasini tashlaydi: faqat to'liq o'lchamli frame'lar yo'qoladi, qisqa so'rovlar o'tadi: aynan 'ba'zi so'rovlar ishlaydi, katta javoblar to'xtaydi' belgisi. Switch fragmentatsiya qilmaydi, IP MTU esa o'z-o'zidan o'zgarmaydi (14-dars)."
   - q: "Real Linux'da bir host boshqasiga VLAN 100 tegli ICMP echo yubordi: ikkinchi host'da VLAN interfeysi yo'q, tcpdump frame'ni ko'rsatdi, lekin javob bo'lmadi. Tagsiz echo esa javob oldi. Nima uchun?"
     options:
-      - "tcpdump tegli frame'larni to'g'ri ko'rsatmaydi"
-      - "VLAN 100 Linux'da band"
-      - "ICMP faqat tagsiz ishlaydi"
-      - "Tegli frame'lar VLAN interfeysiga yo'naltiriladi; unday interfeys bo'lmasa kernel frame'ni IP'ga uzatmaydi va javob yo'q: VLAN'ni ikkala tomonda sozlash kerak"
+      - "tcpdump tegli frame'ni kernel olmagan bo'lsa ham o'zi qayta yasab ko'rsatgan, frame hostga yetmagan"
+      - "VLAN 100 Linux kernel'ida xizmat uchun band qilingan, shu sababli undagi frame'larga javob berilmaydi"
+      - "ICMP echo faqat tagsiz frame'da ishlaydi, chunki 802.1Q tag'i ICMP checksum'ini buzadi"
+      - "VID 100 uchun VLAN interfeysi yo'q, shuning uchun kernel frame'ni IP qatlamiga bermaydi"
     answer: 3
     explain: "Tegli frame (EtherType 0x8100) IP paket emas: kernel uni VID bo'yicha mos VLAN subinterface'ga beradi. Interfeys bo'lmasa frame jimgina tashlanadi, tcpdump esa kartadan olingan frame'ni ko'rsatadi. Laboratoriyada ham: tagsiz echo javob oldi, VLAN 100 va qo'sh tegli echo javobsiz qoldi. Tcpdump xato qilmagan, ICMP esa tag bilan ham ishlaydi (VLAN interfeysi bo'lganda)."
   - q: "Hujumchi o'zi ulangan access porti (VLAN 1, trunk'ning native VLAN'i ham 1) orqali ichki VLAN 20 ga frame yubormoqchi. U ikkita tag qo'yib yubordi: tashqisi VID 1, ichkisi VID 20. Bu hujum nima deyiladi va eng samarali oldini olish qaysi?"
     options:
-      - "Double tagging orqali VLAN hopping: native VLAN'ni foydalanuvchi portlarida ishlatmaslik, trunk'larda native VLAN'ni ishlatilmayotgan alohida VID qilish va tashqi tag'ni ham tagsiz qoldirmaslik"
-      - "MAC flooding: port xavfsizligini yoqish"
-      - "ARP spoofing: statik ARP yozuvlari"
-      - "DHCP starvation: DHCP'ni o'chirish"
+      - "Double tagging: trunk'larda native VLAN sifatida hech kim ishlatmaydigan alohida VID belgilash"
+      - "MAC flooding: har bir access portda ruxsat etilgan MAC sonini port security bilan qat'iy cheklash"
+      - "ARP spoofing: gateway va serverlar uchun statik ARP yozuvlarini qo'lda birma-bir kiritib chiqish"
+      - "DHCP starvation: access portlarda DHCP snooping yoqib, so'rovlar tezligini cheklash"
     answer: 0
     explain: "Birinchi switch trunk'ga chiqarishda native VLAN (1) tag'ini olib tashlaydi, ichki VID 20 tag'i esa qoladi va ikkinchi switch frame'ni VLAN 20 ga qo'yadi. Hujum bir tomonlama (javob qaytmaydi). Foydalanuvchi portlari native VLAN'da bo'lmasa yoki native VLAN hech kim ishlatmaydigan VID bo'lsa, hujum ishlamaydi. Bu mexanizm 802.1Q qoidalaridan kelib chiqadi: real apparatda xatti-harakat konfiguratsiyaga bog'liq. Boshqa variantlar boshqa hujumlar."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Handler `Store` interface'ini oladi va test uchun `fakeStore` yozildi. Interface qaysi paketda e'lon qilingani nega muhim?"
     options:
-      - "Joylashuv muhim emas, lekin metodlar soni hech qachon ahamiyat kasb etmaydi"
-      - "Interface har doim realizatsiya paketida bo'lishi shart, aks holda kompilyator uni qabul qilmaydi"
-      - "Interface alohida `interfaces` paketida bo'lishi kerak, chunki aks holda import sikli yuzaga keladi"
-      - "Interface ishlatuvchi (iste'molchi) paketda, faqat kerakli metodlar bilan e'lon qilinsa, fake kichik va realizatsiyaga bog'liq bo'lmaydi"
+      - "Muhim emas: Go'da fake o'lchami interface metodlari soniga bog'liq bo'lmaydi"
+      - "Realizatsiya paketida bo'lishi shart, aks holda kompilyator uni qabul qilmaydi"
+      - "Alohida `interfaces` paketida bo'lmasa, import sikli albatta yuzaga keladi"
+      - "Iste'molchi paketda kerakli metodlar bilan bo'lsa, fake kichik chiqadi"
     answer: 3
     explain: "Go'da interface'ni implement qilish yashirin (structural). Shu sabab uni ishlatuvchi tomonda, faqat ishlatiladigan metodlar bilan e'lon qilish idiomatik: fake kichrayadi, realizatsiya esa interface'dan xabarsiz qoladi. Katta interface har bir fake'ga keraksiz metodlarni yozdiradi."
   - q: "`httptest.NewRecorder()` bilan handler testi va `httptest.NewServer()` bilan test orasidagi asosiy farq nima?"
     options:
-      - "NewRecorder haqiqiy TCP port ochadi, NewServer esa ochmaydi"
-      - "NewRecorder handler'ni to'g'ridan-to'g'ri chaqiradi (tarmoq, timeout va HTTP protokoli ishtirok etmaydi), NewServer esa haqiqiy listener ochib, to'liq HTTP orqali ishlaydi"
-      - "NewServer faqat HTTPS bilan ishlaydi"
-      - "Ikkalasi bir xil, faqat nomi boshqa"
+      - "NewRecorder loopback'da TCP port ochadi, NewServer esa handler'ni bevosita chaqiradi"
+      - "NewRecorder handler'ni bevosita chaqiradi, NewServer esa haqiqiy HTTP orqali ishlaydi"
+      - "NewServer HTTPS orqali ishlaydi, NewRecorder esa oddiy HTTP so'rovlarini yozib oladi"
+      - "Ikkalasi ham tarmoqsiz ishlaydi, NewServer esa bir nechta handler'ni ulash imkonini beradi"
     answer: 1
     explain: "Recorder handler.ServeHTTP'ni bevosita chaqiradi: tez, lekin server timeout'lari, keep-alive, haqiqiy header normalizatsiyasi tekshirilmaydi. NewServer loopback'da real listener ochadi, shuning uchun HTTP client kodini (Transport, redirect, retry) tekshirishga mos."
   - q: "Retry qiluvchi client testida fake server 503, 503, 202 qaytarishi kerak. Server handler'idagi chaqiruvlar hisoblagichi uchun qaysi tanlov to'g'ri?"
     options:
-      - "Oddiy `int` o'zgaruvchi: handler va test bir process'da ishlaydi, shuning uchun xavfsiz"
-      - "Global `map`"
-      - "`atomic.Int32`: handler server goroutine'ida ishlaydi, test esa boshqasida, shuning uchun oddiy o'zgaruvchi data race beradi"
-      - "Hisoblagich shart emas, status kodlarini tekshirish yetarli"
+      - "Oddiy `int`: handler va test bitta process'da ishlagani uchun xavfsiz"
+      - "Global `map[string]int`: map'ga yozish goroutine'lar uchun xavfsiz"
+      - "`atomic.Int32`: handler server goroutine'ida, test esa boshqasida ishlaydi"
+      - "Oddiy `int`: `httptest.Server` so'rovlarni test goroutine'ida bajaradi"
     answer: 2
     explain: "httptest.Server so'rovlarni o'z goroutine'larida qayta ishlaydi. Testning goroutine'i bilan umumiy oddiy o'zgaruvchi race detector tomonidan topiladi. atomic yoki mutex kerak. (Eslatma: client javobini olgach, handler yozuvi bilan o'qish orasida happens-before bor, lekin ketma-ket bir nechta so'rovlarda hisoblagichni himoyalash xavfsizroq va aniqroq.)"
   - q: "Integratsiya testi faylining birinchi qatori `//go:build integration` va undan keyin bo'sh qator. `go test ./...` bu testni ishga tushiradimi?"
     options:
-      - "Yo'q, fayl `-tags integration` berilmaguncha kompilyatsiyaga umuman kirmaydi"
-      - "Ha, lekin faqat `-short` bayrog'i berilmasa"
-      - "Ha, build tag faqat hujjat vazifasini bajaradi"
-      - "Yo'q, lekin `go vet` baribir uni tekshiradi va xato beradi"
+      - "Yo'q: `-tags integration` berilmasa, fayl kompilyatsiyaga umuman kirmaydi"
+      - "Ha: `-short` bayrog'i berilmaguncha integratsiya testlari ham ishlaydi"
+      - "Ha: build tag hujjat vazifasini bajaradi, fayl baribir kompilyatsiya bo'ladi"
+      - "Yo'q, lekin `go vet ./...` faylni baribir teg'siz ham tekshirib chiqadi"
     answer: 0
     explain: "Build constraint fayl paketga kiradimi-yo'qmi shuni hal qiladi. Teg berilmasa, fayl kompilyatsiyadan chiqib ketadi. go vet ham teg bilan alohida ishga tushiriladi (`go vet -tags integration`), aks holda fayl tekshirilmay qoladi. testing.Short esa boshqa mexanizm: kod ichida t.Skip bilan o'tkazib yuborish."
   - q: "`httptest.NewTLSServer` bilan test yozyapsiz, lekin `http.DefaultClient` bilan so'rov yuborganda sertifikat xatosi chiqdi. To'g'ri yechim?"
     options:
-      - "`InsecureSkipVerify: true` ni production client konfiguratsiyasiga qo'shish"
-      - "NewTLSServer o'rniga NewServer ishlatish va HTTPS'ni umuman tekshirmaslik"
-      - "Sertifikat xatosini e'tiborsiz qoldiruvchi global GODEBUG o'rnatish"
-      - "Testda `srv.Client()` ishlatish: u shu serverning sertifikatiga ishonadigan client qaytaradi"
+      - "`InsecureSkipVerify: true` ni production client'iga qo'shib qo'yish"
+      - "`NewServer` ga o'tib, HTTPS yo'lini testlardan butunlay chiqarib tashlash"
+      - "`GODEBUG` orqali butun jarayonda sertifikat tekshiruvini o'chirish"
+      - "`srv.Client()` ishlatish: u shu server sertifikatiga ishonadi"
     answer: 3
     explain: "NewTLSServer o'z-o'zidan imzolangan sertifikat bilan ishlaydi. srv.Client() shu sertifikatga ishonadigan client beradi, production kodni o'zgartirish shart emas. Client'ni parametr sifatida qabul qilish (Forwarder.Client kabi) aynan shu testlashni mumkin qiladi. Production client'da tekshiruvni o'chirish xavfsizlik teshigi."
   - q: "Fake va mock o'rtasidagi farq haqida qaysi gap aniq?"
     options:
-      - "Fake faqat HTTP uchun, mock esa ma'lumotlar bazasi uchun"
-      - "Fake - ishlaydigan soddalashtirilgan realizatsiya (masalan, xotiradagi Store), holatni tekshiramiz; mock - kutilgan chaqiruvlar ketma-ketligini oldindan belgilab, ularni tekshiradi"
-      - "Mock tezroq ishlaydi, fake esa har doim haqiqiy tarmoqdan foydalanadi"
-      - "Farq yo'q, ikkalasi bir narsaning sinonimi"
+      - "Fake HTTP qatlami uchun, mock esa ma'lumotlar bazasi qatlami uchun yozilgan almashtirgich"
+      - "Fake ishlaydigan soddalashgan kod, mock kutilgan chaqiruvlarni tekshiradi"
+      - "Mock ichida ishlaydigan soddalashgan mantiq bor, fake esa chaqiruvlar tartibini tekshiradi"
+      - "Farqi yo'q: ikkalasi ham testdagi bir xil almashtirgichning sinonim nomlari"
     answer: 1
     explain: "Fake'da mantiq bor (Save slice'ga qo'shadi, Get o'qiydi), test natijaviy holatni tekshiradi, shuning uchun u refaktoringga chidamli. Mock chaqiruvlar tartibini qotirib qo'yadi va ichki tafsilotga bog'laydi. Go jamoasida fake va kichik interface afzal ko'riladi, ammo bu uslub tanlovi, qat'iy qoida emas."
 task:

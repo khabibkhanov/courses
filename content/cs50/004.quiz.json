@@ -4,10 +4,10 @@
     {
       "q": "Scratch'dagi \"Hello, You\" zanjirida (ask, join, say) qaysi biri return value, qaysi biri side effect?",
       "options": [
-        "say qiymat qaytaradi, join ekranga chiqaradi",
-        "ikkalasi ham faqat side effect",
-        "join birlashtirilgan matnni qaytaradi, say uni ekranga chiqaradi (side effect)",
-        "ask ham, join ham faqat ekranga yozadi"
+        "`say` birlashgan matnni qaytaradi, `join` esa uni ekranga chiqaradi",
+        "`join` ham, `say` ham qiymat qaytarmaydi, ikkalasi faqat side effect",
+        "`join` matnni qaytaradi (return value), `say` uni chiqaradi (side effect)",
+        "`ask` ham, `join` ham qiymat qaytarmay, natijani ekranga yozadi"
       ],
       "answer": 2,
       "why": "join qiymat qaytaradi va u say ning input iga aylanadi. say hech narsa qaytarmaydi, uning ishi tashqi dunyoda: ekranda matn paydo bo'ladi."
@@ -78,10 +78,10 @@
     {
       "q": "Funksiyani qora quti sifatida ko'rishning amaliy foydasi qaysi?",
       "options": [
-        "Funksiya har doim tezroq ishlaydi",
-        "Ichki yechimni (masalan, linear search o'rniga binary search) chaqiruvchi kodni o'zgartirmasdan almashtirish mumkin",
-        "Funksiyaning ish hajmini bilish shart bo'lmay qoladi",
-        "Funksiya side effect ga ega bo'la olmaydi"
+        "Funksiya alohida bo'lgani uchun dastur har doim tezroq ishlaydi",
+        "Ichki yechimni chaqiruvchi kodni o'zgartirmasdan almashtirish mumkin",
+        "Funksiyaning ish hajmini endi umuman bilish va hisobga olish shart emas",
+        "Funksiya endi side effect ga ega bo'lmaydi, chunki ichi tashqaridan yopiq"
       ],
       "answer": 1,
       "why": "Chaqiruvchi faqat nima qilinishiga tayanadi, qanday qilinishiga emas. Ish hajmi esa yashirilgan narx bo'lib qoladi va uni baribir bilish kerak."

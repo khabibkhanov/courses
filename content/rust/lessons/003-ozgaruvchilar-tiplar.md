@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Quyidagi kod nima qiladi? let level = 10; let level = level + 5; println!(\"{level}\");"
     options:
-      - "Kompilyatsiya xatosi: level ikki marta e'lon qilingan"
-      - "Kompilyatsiya xatosi: o'zgarmas o'zgaruvchiga qayta qiymat berilgan (E0384)"
-      - "15 chiqaradi: ikkinchi let yangi o'zgaruvchi yaratadi va eskisini soya ostida qoldiradi"
-      - "10 chiqaradi: ikkinchi let e'tiborsiz qoldiriladi"
+      - "Kompilyatsiya xatosi: level bir scope ichida ikki marta e'lon qilib bo'lmaydi"
+      - "Kompilyatsiya xatosi: o'zgarmas level'ga qayta qiymat berilgan (E0384)"
+      - "15 chiqaradi: ikkinchi let eskisini soya qiluvchi yangi level yaratadi"
+      - "10 chiqaradi: bir xil nomli ikkinchi let e'tiborsiz qoldiriladi"
     answer: 2
     explain: "let har safar yangi bog'lash yaratadi. Bu shadowing: eski level hali xotirada bo'lishi mumkin, lekin nom endi yangisiga ishora qiladi. E0384 faqat mavjud o'zgarmas bog'lashga `=` bilan qayta qiymat berilganda chiqadi, ikkinchi `let` esa qayta tayinlash emas."
   - q: "Qaysi holatda mut o'rniga shadowing tanlash to'g'ri?"
     options:
-      - "Qiymat tipini o'zgartirish kerak: matn o'qildi (&str), keyin xuddi shu nom bilan son (f64) bo'ladi"
-      - "Siklda hisoblagich qiymatini har aylanishda oshirish kerak"
-      - "Yig'indini to'plash kerak: sikl tanasida har aylanishda `let total = total + x;` yozish"
-      - "Ikki thread bir o'zgaruvchini birga yangilashi kerak"
+      - "Tip o'zgarishi kerak: matn (&str) o'sha nom bilan songa aylanadi"
+      - "Sikldagi hisoblagich qiymatini har aylanishda bittaga oshirib borish kerak"
+      - "Yig'indini to'plash kerak: sikl tanasida har safar `let total = total + x;` yozish"
+      - "Ikki thread bitta o'zgaruvchining qiymatini navbat bilan yangilashi kerak"
     answer: 0
     explain: "mut qiymatni o'zgartiradi, lekin tipni emas: `let mut x = 72; x = \"yuz\";` E0308 beradi. Shadowing yangi bog'lash bo'lgani uchun tip o'zgarishi mumkin. Sikl hisoblagichi mut talab qiladi, chunki bitta bog'lashning qiymati o'zgaradi."
   - q: "const SPEED_LIMIT = 110; kodi nima uchun kompilyatsiya bo'lmaydi?"
@@ -38,26 +38,26 @@ quiz:
     explain: "Reference: constant item'lar aniq tipga ega bo'lishi kerak, inference ishlamaydi. Katta harf faqat konvensiya. const global scope'da ham, funksiya ichida ham e'lon qilinadi va har qanday constant expression bo'lishi mumkin."
   - q: "let sum = 0.1 + 0.2; println!(\"{}\", sum == 0.3); nima chiqaradi va nima uchun?"
     options:
-      - "true: matematik jihatdan 0.1 + 0.2 = 0.3"
-      - "false: 0.1 va 0.2 ikkilik kasrda aniq ifodalanmaydi, yig'indi 0.30000000000000004 bo'ladi"
-      - "Kompilyatsiya xatosi: f64 ni == bilan solishtirib bo'lmaydi"
-      - "Dastur panic qiladi"
+      - "true: kompilyator 0.1 + 0.2 ni aniq o'nli kasr kabi hisoblaydi"
+      - "false: 0.1 va 0.2 ikkilik kasrda aniq ifodalanmaydi"
+      - "Kompilyatsiya xatosi: f64 qiymatlarini == operatori bilan solishtirib bo'lmaydi"
+      - "Dastur panic qiladi: float taqqoslashda aniqlik yo'qolishi tekshiriladi"
     answer: 1
     explain: "f64 IEEE 754 binary64 formatida, 0.1 va 0.2 aniq saqlanmaydi, shu sabab yig'indi 0.3 dan biroz farq qiladi. == f64 uchun ruxsat etilgan va xato bermaydi, lekin natija kutilmagan. To'g'ri yo'l: farq belgilangan tolerantlikdan kichikligini tekshirish."
   - q: "Quyidagilardan qaysi biri to'g'ri? (64-bitli platformada)"
     options:
-      - "char 1 bayt, chunki u bitta belgi"
-      - "char 4 bayt va u Unicode scalar value; 'Ў'.len_utf8() esa uni UTF-8 da necha bayt egallashini beradi"
-      - "char 2 bayt (UTF-16 kabi)"
-      - "char o'lchami belgiga qarab o'zgaradi"
+      - "char 1 bayt, chunki u matndagi bitta belgini, ya'ni bitta baytni saqlaydi"
+      - "char 4 bayt va u matndagi bitta Unicode scalar value'ni saqlaydi"
+      - "char 2 bayt, chunki u Java'dagi kabi bitta UTF-16 kod birligini saqlaydi"
+      - "char o'lchami o'zgaruvchan: UTF-8 dagi kabi belgiga qarab 1-4 bayt bo'ladi"
     answer: 1
     explain: "Rust'da char har doim 4 bayt, har qanday Unicode scalar value'ni saqlay oladi. String ichida esa UTF-8 kodlash ishlatiladi va belgi 1-4 bayt egallaydi: Cyrillic 'Ў' 2 bayt, '€' 3 bayt. Bu farq 14-darsda muhim bo'ladi."
   - q: "Servis foydalanuvchi balansini (so'm) f64 da saqlaydi va 0.1 + 0.2 kabi qo'shishlar qiladi. Nima tavsiya etiladi?"
     options:
-      - "f32 ga o'tish: u tezroq va xotirani kam oladi"
-      - "Hech narsa: f64 pul uchun yetarlicha aniq"
+      - "f32 tipiga o'tish: u tezroq hisoblaydi, kam joy oladi va xato to'plamaydi"
+      - "Hech narsa qilmaslik: f64 ning aniqligi har qanday pul hisobiga yetarli"
       - "f64 ni saqlab, har safar == o'rniga abs() < EPSILON bilan solishtirish"
-      - "Butun sonda saqlash (masalan, tiyin yoki eng kichik birlik u64/i64 da) va faqat ko'rsatishda formatlash"
+      - "Eng kichik birlikda (tiyin) butun son sifatida (i64) saqlash"
     answer: 3
     explain: "Pul uchun o'nli kasrlarni ikkilik suzuvchi nuqtada saqlash yig'indida xato to'playdi. Butun son aniq hisoblanadi. f32 aniqligi yanada kam, tolerantlik bilan solishtirish esa to'planadigan xatoni yo'qotmaydi, faqat uni yashiradi."
 task:

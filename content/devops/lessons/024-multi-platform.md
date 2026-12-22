@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Jamoa M-seriyali noutbukda (arm64) image yig'ib `ingest-api:1.4` ni registry'ga push qildi. Production'dagi amd64 node'da pod `exec format error` bilan yiqildi. Nima bo'lgan va qanday tuzatiladi?"
     options:
-      - "Registry image'ni buzgan, qayta push qilish kerak"
-      - "Kubernetes arm64 image'larni qo'llab-quvvatlamaydi"
-      - "Node'dagi Docker versiyasi eski, uni yangilash kifoya"
-      - "Image faqat `linux/arm64` manifest'iga ega, amd64 node'da ishga tushadigan variant yo'q; `docker buildx build --platform linux/amd64,linux/arm64 --push` bilan index push qilinadi"
+      - "Registry push paytida image'ni buzgan: shu tag'ni qayta push qilish kerak"
+      - "Kubernetes arm64 image'larini tushunmaydi: manifest'da `platform`ni olib tashlash kerak"
+      - "Node'dagi containerd eski: uni yangilasangiz arm64 binary amd64'da ishlaydi"
+      - "Image faqat arm64 uchun: `buildx` bilan ikki platformali index push qilinadi"
     answer: 3
     explain: "Konteyner host kernel'ini bo'lishadi, shuning uchun binary CPU arxitekturasiga mos bo'lishi shart. Bitta platforma uchun yig'ilgan image boshqasida `exec format error` beradi (darsda real ko'rdik). Yechim: ikkala platforma uchun manifest'lar va ularni birlashtiruvchi index (manifest list)."
   - q: "`docker buildx imagetools inspect --raw node:22-alpine` chiqishida `unknown/unknown` platformali yozuvlar bor va ularning annotation'ida `attestation-manifest` deyilgan. Bu nima?"
     options:
-      - "Noma'lum arxitekturaga mo'ljallangan buzuq image'lar"
-      - "Shu image'ning SBOM va provenance attestation'lari uchun manifest'lar: platforma tanlashda ular tashlab o'tiladi, ammo index ichida turadi"
-      - "Windows image'lari"
-      - "Registry'ning ichki keshi"
+      - "Registry taniy olmagan arxitekturaga mo'ljallangan image'lar"
+      - "SBOM va provenance attestation manifest'lari"
+      - "OS maydoni to'ldirilmay qolgan Windows image'lari"
+      - "Registry layer'larni tez berish uchun tuzgan ichki kesh"
     answer: 1
     explain: "BuildKit provenance va SBOM attestation'larini image manifest'iga bog'langan alohida manifest sifatida index ichiga qo'yadi (`vnd.docker.reference.type: attestation-manifest`). Pull platforma bo'yicha tanlaydi, shuning uchun ular oddiy pull'ga ta'sir qilmaydi. Index'dagi manifest'lar sonini sanaganda ularni ham hisobga oling (SBOM: 25-dars)."
   - q: "Go servisni arm64 uchun QEMU ostida `RUN go build` bilan yig'moqchisiz va u sekin. Qaysi o'zgarish tezlashtiradi va nega arm64 binary baribir to'g'ri chiqadi?"
     options:
-      - "`FROM --platform=$BUILDPLATFORM golang:...` va `GOOS=$TARGETOS GOARCH=$TARGETARCH go build`: kompilyator native ishlaydi, Go o'zi arm64 uchun kod chiqaradi"
-      - "Build'ni `--no-cache` bilan ishga tushirish"
-      - "`CGO_ENABLED=1` qilish"
-      - "Faqat arm64 builder'ga o'tish yagona yo'l"
+      - "`FROM --platform=$BUILDPLATFORM` va `GOARCH=$TARGETARCH`: native kompilyatsiya"
+      - "`--no-cache` bilan yig'ish: QEMU eski emulyatsiya natijalarini qayta tekshirmaydi"
+      - "`CGO_ENABLED=1` qilish: C kompilyatori arm64 kodini QEMU'siz chiqaradi"
+      - "Native arm64 builder'ga o'tish: QEMU'siz arm64 binary olishning boshqa yo'li yo'q"
     answer: 0
     explain: "Cross-compilation: build bosqichi builder'ning o'z platformasida (`BUILDPLATFORM`) ishlaydi va `TARGETARCH` uchun binary chiqaradi. Darsdagi real tajribada `file` amd64 binary'ni `x86-64`, arm64 binary'ni `ARM aarch64` deb ko'rsatdi, `RUN` esa hech qachon emulation ostida bo'lmadi. Native node'lar ham yaxshi, lekin yagona yo'l emas."
   - q: "Dockerfile'ning birinchi qatori `FROM node:22-alpine`, keyin `RUN npm ci` (native addon bor, masalan `sharp`). `--platform linux/amd64,linux/arm64` bilan yig'ilmoqda, builder amd64. Nimaga ehtiyot bo'lish kerak?"
     options:
-      - "Hech narsaga: npm o'zi hamma platforma uchun o'rnatadi"
-      - "Native addon'ni kompilyatsiya qilish yoki platforma uchun tayyor binary tushirish talab etiladi; arm64 uchun `RUN npm ci` QEMU ostida ishlaydi (builder'da emulation bo'lmasa yiqiladi). Sof JavaScript bosqichini `$BUILDPLATFORM` da bajarish mumkin, native modullar esa target bosqichida o'rnatiladi"
-      - "Faqat `musl` bor image'larda muammo yo'q"
-      - "`npm ci` arm64 da ishlamaydi"
+      - "Hech narsaga: `npm ci` builder'ning o'zida ikkala platforma binary'sini o'rnatadi"
+      - "Native addon platformaga xos: bu yerda arm64 `RUN` uchun emulation kerak"
+      - "`musl`li alpine'da addon arxitekturadan mustaqil, glibc'da esa alohida yig'iladi"
+      - "`RUN npm ci`ni `$BUILDPLATFORM`da bajarish kifoya: addon arm64'da ham ishlaydi"
     answer: 1
     explain: "Sof JS (kompilyatsiya, bundle) platformadan mustaqil: `$BUILDPLATFORM` da bir marta bajarilsa yetadi. Native addon esa har platforma uchun alohida binary talab qiladi va `libc` (musl yoki glibc) ham farq qiladi; uni target platformada o'rnatish yoki cross-toolchain kerak. Darsda arm64 `RUN` bu muhitda `exec format error` (exit 255) berdi, chunki emulation yo'q."
   - q: "Registry'dagi `ingest-api:1.4` index'ida `linux/amd64` va `linux/arm64/v8` bor. `docker pull --platform linux/arm64 ingest-api:1.4` ishlaydimi va nima yuklanadi?"
     options:
-      - "Xato: variant ko'rsatilmagan"
-      - "Ikkala manifest ham yuklanadi, keyin mos keladigani ishlatiladi"
-      - "Ishlaydi: `arm64` so'rovi `v8` variantiga mos keladi, faqat arm64 manifest'i va uning layer'lari yuklanadi (amd64 layer'lari yuklanmaydi)"
-      - "Faqat index yuklanadi, layer'lar run paytida"
+      - "Xato beradi: `linux/arm64/v8` uchun variantni ham ko'rsatish shart"
+      - "Ikkala manifest ham yuklanadi, mosi run paytida tanlanadi"
+      - "Ishlaydi: arm64/v8 manifest'i va uning layer'lari yuklanadi"
+      - "Index yuklanadi, layer'lar esa birinchi `docker run`da keladi"
     answer: 2
     explain: "Pull index'ni o'qiydi, so'ralgan platformaga mos descriptor'ni tanlaydi va faqat shu manifest bilan layer'larni yuklaydi. `arm64` uchun standart variant `v8`. Laboratoriyada ham `selectPlatform` va registry pull shunday ishladi."
   - q: "`docker buildx build --platform linux/amd64,linux/arm64 -t ingest-api:1.4 --load .` klassik (containerd'siz) image store'li Docker'da xato beradi. Nega va qanday yo'llar bor?"
     options:
-      - "Klassik image store manifest list'ni saqlay olmaydi. Yechimlar: containerd image store'ni yoqish, yoki `docker-container` driver'li builder yaratib `--push` (yoki `--output`) ishlatish"
-      - "`--load` faqat Windows'da ishlaydi"
-      - "arm64 platformasi faqat Docker Desktop'da bor"
-      - "`-t` bayrog'i multi-platform bilan mos emas"
+      - "Klassik image store manifest list'ni (ya'ni multi-platform index'ni) saqlay olmaydi"
+      - "`--load` multi-platform natijani faqat Docker Desktop'dagi Windows rejimida yuklay oladi"
+      - "Linux'dagi Docker Engine arm64 image yig'a olmaydi, chunki QEMU faqat Desktop'da mavjud"
+      - "`-t` bayrog'i multi-platform build'da ishlamaydi: har platformaga alohida tag beriladi"
     answer: 0
-    explain: "Docker hujjatiga ko'ra multi-platform image'lar manifest list'ni qo'llab-quvvatlaydigan image store talab qiladi: Docker Engine 29 da containerd image store default (shu muhitda `--load`siz ham local store'da index paydo bo'ldi). Eski sozlamada `docker-container` builder va `--push` yo'li."
+    explain: "Docker hujjatiga ko'ra multi-platform image'lar manifest list'ni qo'llab-quvvatlaydigan image store talab qiladi: Docker Engine 29 da containerd image store default (shu muhitda `--load`siz ham local store'da index paydo bo'ldi). Eski sozlamada yechim: containerd image store'ni yoqish, yoki `docker-container` driver'li builder yaratib `--push` (yoki `--output`) ishlatish."
   - q: "Production'da bir qism node arm64 (Graviton), qolgani amd64. `ingest-api:1.4` faqat amd64 manifest'iga ega. Deployment 6 replica bilan ishga tushdi. Nima kuzatiladi?"
     options:
-      - "Hamma pod'lar muammosiz ishlaydi, Kubernetes arm64 node'da emulation qiladi"
-      - "Scheduler pod'larni faqat amd64 node'larga qo'yadi"
-      - "arm64 node'lar avtomatik cordon bo'ladi"
-      - "arm64 node'larga tushgan pod'lar image'ni pull qila olmaydi yoki `exec format error` bilan `CrashLoopBackOff` ga tushadi; scheduler platformani image'ga qarab tanlamaydi. Yechim: multi-platform index yoki `nodeSelector`/`affinity` bilan `kubernetes.io/arch`"
+      - "Hamma pod ishlaydi: Kubernetes arm64 node'da amd64 image'ni emulation qiladi"
+      - "Scheduler image manifest'ini o'qib, pod'larni faqat amd64 node'ga qo'yadi"
+      - "arm64 node'lar mos image yo'qligi uchun cordon qilinib, pod'lar ko'chadi"
+      - "arm64 node'dagi pod'lar pull xatosi yoki `exec format error` bilan yiqiladi"
     answer: 3
     explain: "Scheduler image arxitekturasini bilmaydi, `kubernetes.io/arch` label'iga faqat siz yozgan nodeSelector yoki affinity qarab ishlaydi. Image'da kerakli manifest bo'lmasa kubelet pull'da `no match for platform in manifest` xatosini beradi, yoki binary mos kelmasa `exec format error`. Doimiy yechim multi-platform index."
 task:

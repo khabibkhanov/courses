@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`src/lib.rs`da `mod validation;` yo'q, lekin `src/telemetry/gps.rs`da `use crate::validation::lat_in_range;` bor va `src/validation.rs` fayli mavjud. Nima bo'ladi?"
     options:
-      - "Kompilyatsiya bo'ladi: Cargo `src/` ichidagi barcha fayllarni avtomatik kiritadi"
-      - "E0432: `crate::validation` topilmadi, chunki fayl `mod validation;` e'lonisiz modul daraxtiga kirmaydi"
-      - "Faqat ogohlantirish chiqadi"
-      - "E0603: modul private"
+      - "Kompilyatsiya bo'ladi: Cargo `src/` ichidagi hamma `.rs` faylni modul qilib qo'shadi"
+      - "E0432: fayl `mod validation;`siz modul daraxtiga kirmaydi"
+      - "Kompilyatsiya bo'ladi: `use crate::validation` faylni topib, modulni o'zi e'lon qiladi"
+      - "E0603: fayl topiladi, lekin u `pub` e'lon qilinmagani uchun private"
     answer: 1
     explain: "`mod` fayl yuklash amali (include) emas, modul daraxtiga qo'shish e'loni. Fayl `mod validation;` bilan e'lon qilinmaguncha kompilyator uni ko'rmaydi. `use` esa hech qachon fayl yuklamaydi, faqat mavjud nom uchun qisqa yo'l beradi."
   - q: "`mod billing { pub mod tax { pub(super) fn vat(x: u64) -> u64 { x * 12 / 100 } } }` berilgan. `vat` ni qayerdan chaqirib bo'ladi?"
     options:
-      - "Butun crate'dan"
-      - "Faqat `tax` moduli ichidan"
-      - "Faqat `billing` modulidan (va uning avlodlaridan)"
-      - "Boshqa crate'lardan ham, chunki `pub` bor"
+      - "Butun crate'dan: `super` bu yerda crate ildizini anglatadi, chunki `billing` ildizda"
+      - "Faqat `tax` moduli va uning ichidagi bola modullardan turib"
+      - "Faqat `billing` moduli va uning avlodlaridan turib"
+      - "Boshqa crate'lardan ham: `tax` moduli `pub`, funksiyada esa `pub` so'zi bor"
     answer: 2
     explain: "`pub(super)` elementni ota modulga (`billing`) ko'rinadigan qiladi. Private element joriy modul va uning avlodlariga ko'rinadi, shuning uchun `billing` ichidagi barcha modullar ham `vat`ni ko'radi. Crate ildizidan chaqirsangiz E0603 chiqadi."
   - q: "Struct `pub struct GpsPoint { pub vehicle_id: u32, lat: f64, lon: f64 }` kutubxona crate'ida. Boshqa crate'dan `GpsPoint { vehicle_id: 1, lat: 1.0, lon: 2.0 }` yozsak?"
     options:
-      - "Ishlaydi: struct `pub`"
-      - "Ishlaydi, lekin faqat `mut` bilan"
-      - "E0616: maydonga o'qish mumkin emas"
-      - "E0451: `lat` va `lon` maydonlari private, shuning uchun struct literal yozib bo'lmaydi"
+      - "Ishlaydi: struct `pub` bo'lgani uchun uning barcha maydonlariga yozish ham ochiq"
+      - "Ishlaydi, chunki literal yaratishda private maydonlarga bir marta yozishga ruxsat bor"
+      - "E0616: faqat `vehicle_id` yoziladi, qolgan maydonlar avtomatik `0.0` qiymat oladi"
+      - "E0451: `lat` va `lon` private, shuning uchun tashqarida struct literal yozib bo'lmaydi"
     answer: 3
     explain: "Struct'ning `pub` bo'lishi maydonlarini ochmaydi. Bitta private maydon bo'lsa ham tashqaridan struct literal yozib bo'lmaydi (E0451), maydonni o'qish esa E0616 beradi. Bu konstruktor va getter orqali invariantni (masalan, koordinata diapazoni) saqlashning asosiy vositasi."
   - q: "`pub use telemetry::gps::GpsPoint;` (crate ildizida) nima beradi?"
     options:
-      - "`GpsPoint`ni ham `crate::telemetry::gps::GpsPoint`, ham `crate::GpsPoint` yo'li bilan ko'rinadigan qiladi: ichki tuzilma o'zgarsa ham tashqi yo'l o'zgarmaydi"
-      - "`gps` modulini public qiladi"
-      - "Fayl yuklaydi"
-      - "`GpsPoint`ni private qiladi"
+      - "`GpsPoint`ni `crate::GpsPoint` yo'li bilan ham ochadi (re-export)"
+      - "`gps` modulini va uning ichidagi barcha elementlarni tashqi crate'larga public qiladi"
+      - "`src/telemetry/gps.rs` faylini yuklab, `GpsPoint`ni modul daraxtiga qo'shadi"
+      - "`GpsPoint` ta'rifini crate ildiziga ko'chiradi: eski `telemetry::gps` yo'li yopiladi"
     answer: 0
     explain: "`pub use` (re-export) nomni boshqa yo'l orqali ochadi. Kutubxona ichki modul tuzilishini yashirib, tekis public API beradi. Ichki fayllarni qayta joylashtirsangiz, `pub use` yo'li barqaror qoladi."
   - q: "Quyidagi qaysi biri to'g'ri? \"Bola modul ota modulning private funksiyasini chaqira oladi.\""
     options:
-      - "Noto'g'ri: private faqat e'lon qilingan modulning o'ziga ko'rinadi"
-      - "To'g'ri, lekin faqat `pub(super)` yozilsa"
-      - "To'g'ri: private element joriy modul va uning barcha avlodlariga ko'rinadi"
-      - "Noto'g'ri: bola modul faqat `pub` elementlarni ko'radi"
+      - "Noto'g'ri: private element faqat o'zi e'lon qilingan modul ichida ko'rinadi, bolada emas"
+      - "To'g'ri, lekin ota funksiyaga `pub(super)` yozilgan bo'lsagina"
+      - "To'g'ri: private element modulning o'ziga va barcha avlodlariga ko'rinadi"
+      - "Noto'g'ri: bola modul ota modulda faqat `pub` yoki `pub(crate)` elementlarni ko'radi"
     answer: 2
     explain: "Rust'da privacy modul daraxti bo'yicha ishlaydi: element e'lon qilingan modul va uning descendant'lari uni ko'radi. Shuning uchun `fuel.rs` (bola) `telemetry.rs`dagi private `describe()`ni `use super::describe;` bilan oladi, tashqi crate esa ololmaydi."
   - q: "`src/telemetry.rs` va `src/telemetry/gps.rs` bor. `gps` modulini qayerda e'lon qilish kerak?"
     options:
-      - "`src/lib.rs`da: `mod gps;`"
-      - "`src/telemetry.rs`da: `pub mod gps;` (yoki `mod gps;`)"
-      - "`src/telemetry/gps.rs`ning o'zida: `mod gps;`"
-      - "Hech qayerda: fayl joyi yetarli"
+      - "`src/lib.rs`da `mod gps;` deb: barcha fayl modullari crate ildizida e'lon qilinadi"
+      - "`src/telemetry.rs` faylining o'zida: `mod gps;` yoki `pub mod gps;` deb"
+      - "`src/telemetry/gps.rs`ning o'zida: fayl boshiga `mod gps;` yoziladi"
+      - "Hech qayerda: `telemetry/` papkasidagi fayl avtomatik bola modul bo'ladi"
     answer: 1
     explain: "Modul e'loni modul daraxtidagi joyini belgilaydi, fayl yo'li esa shu joy bilan mos kelishi kerak. `gps` `telemetry`ning bolasi, shuning uchun `telemetry.rs`da e'lon qilinadi va fayl `src/telemetry/gps.rs` bo'ladi. `lib.rs`da e'lon qilinsa, compiler `src/gps.rs`ni qidiradi."
 task:

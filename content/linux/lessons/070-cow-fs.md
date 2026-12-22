@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "btrfs'da `cp --reflink=always` bilan 8 MiB fayl nusxalandi, keyin nusxaning o'rtasiga 64 KiB yozildi. `filefrag -v` nusxada 3 ta extent ko'rsatadi: 0-999 va 1016-2047 bloklari `shared`, 1000-1015 bloklari `shared` belgisiz va boshqa fizik joyda. Originalda hamon bitta extent. Nima bo'ldi?"
     options:
-      - "Yozuv originalga ham tushdi, shuning uchun ikkala fayl bir xil"
-      - "Fayl tizimi butun nusxani qayta yozdi, shuning uchun extent'lar bo'linib ketgan"
-      - "Yangi 16 blokli extent boshqa joyga yozildi va nusxaning ko'rsatkichlari unga o'tdi; qolgan qismlar originalniki bilan ulashilishda qoldi"
-      - "`shared` belgisi yo'qolgan qism bitmay qolgan, yozuv hali diskka tushmagan"
+      - "Yozuv originalga ham tushdi: ulashilgan bloklar ikkalasida birga o'zgaradi"
+      - "Fayl tizimi nusxani to'liq qayta yozdi, shuning uchun extent'lar bo'linib ketdi"
+      - "Yangi 16 blok boshqa joyga yozildi, qolgani ulashilganicha qoldi"
+      - "`shared`siz qism hali diskka tushmagan: u faqat page cache'da turgan yozuv"
     answer: 2
-    explain: "Reflink nusxa faqat extent ko'rsatkichlarini ulashadi. Ulashilgan blokka yozish joyida bajarilmaydi: yangi blok ajratiladi va faqat yozayotgan fayl metadata'si unga ko'rsatadi. Shuning uchun nusxa uch bo'lakka bo'linadi, original o'zgarmaydi. Ikkinchi variant noto'g'ri: faqat o'zgargan 16 blok yangi joyga yozildi, qolgani joyida."
+    explain: "Reflink nusxa faqat extent ko'rsatkichlarini ulashadi. Ulashilgan blokka yozish joyida bajarilmaydi: yangi blok ajratiladi va faqat yozayotgan fayl metadata'si unga ko'rsatadi. Shuning uchun nusxa uch bo'lakka bo'linadi, original o'zgarmaydi. Butun nusxa qayta yozilgan degan fikr noto'g'ri: faqat o'zgargan 16 blok yangi joyga yozildi, qolgani joyida."
   - q: "Production ma'lumotlar katalogi btrfs subvolume'da. Har kecha snapshot olinadi, eskilari o'chirilmaydi. Katalogdagi fayllar hajmi bir necha oydan beri o'zgarmagan, lekin disk to'lib bormoqda. Eng ehtimolli sabab?"
     options:
-      - "Har snapshot fayllarning o'sha paytdagi versiyasini ushlab turadi: keyin qayta yozilgan har blokning eski nusxasi bo'shamaydi"
-      - "Snapshot har kecha butun katalogni qayta nusxalaydi"
-      - "btrfs snapshot'larni RAM'da saqlaydi va to'lganda diskka tashlaydi"
-      - "Checksum'lar har kecha ikki baravar ko'payadi"
+      - "Snapshot'lar keyin qayta yozilgan bloklarning eski nusxalarini ham ushlab turadi"
+      - "Har kechalik snapshot butun katalogni diskka yangitdan to'liq nusxalab qo'yadi"
+      - "btrfs snapshot'larni RAM'da yig'adi va xotira to'lgach ularni diskka tashlaydi"
+      - "Checksum'lar har bir snapshot'da ikki baravar ko'payib, diskni egallab boradi"
     answer: 0
     explain: "Snapshot yaratilganda joy sarflamaydi, lekin undan keyin joriy subvolume'da o'zgargan har blokning eski varianti snapshot ko'rsatkichi tufayli saqlanib qoladi. Fayl hajmi o'zgarmasa ham, qayta yozish ko'p bo'lsa band joy o'sadi. `btrfs filesystem du` va `usage` ustunlari (Exclusive) buni ko'rsatadi."
   - q: "btrfs'dagi faylni o'qiyotganda `md5sum: Input/output error` chiqdi, `dmesg`da `csum failed ... expected csum` yozuvi bor. ext4'da xuddi shu blok buzilganda nima bo'lardi?"
     options:
-      - "Xuddi shu xato, chunki ext4 ham har blokni tekshiradi"
-      - "ext4 buzilgan blokni avtomatik tuzatardi"
-      - "ext4 faylni o'qishni rad etardi"
-      - "ext4 oddiy ma'lumot bloklarini tekshirmaydi: buzilgan baytlar jimgina ilovaga qaytardi"
+      - "Xuddi shu xato chiqardi: ext4 ham har bir ma'lumot blokini checksum bilan tekshiradi"
+      - "ext4 buzilgan blokni journal'dagi nusxadan tiklab, to'g'ri baytlarni berardi"
+      - "ext4 metadata checksum'i orqali buzilishni sezib, faylni o'qishni `EIO` bilan rad etardi"
+      - "ext4 ma'lumot bloklarini tekshirmaydi: buzilgan baytlar ilovaga jimgina qaytardi"
     answer: 3
     explain: "btrfs har ma'lumot blokining checksum'ini metadata'da saqlaydi va o'qishda solishtiradi, mos kelmasa buzilgan baytni bermay `EIO` qaytaradi. ext4 metadata'ni (journal'da checksum bilan) tekshirishi mumkin, lekin fayl ma'lumoti bloklarida checksum yo'q. Bu holatda ham single profilda tuzatish uchun ikkinchi nusxa yo'q: xato aniqlandi, lekin ma'lumot tiklanmadi."
   - q: "PostgreSQL ma'lumotlar katalogi btrfs'da, 8 KiB sahifalar tasodifiy joylarda qayta yoziladi. Bir necha haftadan keyin jadval fayllari yuzlab extent'ga bo'linadi va ketma-ket o'qish sekinlashadi. Katalogga `chattr +C` qo'yildi (fayllar bo'sh paytida). Nima o'zgaradi va nima yo'qoladi?"
     options:
-      - "Hammasi o'zgarmaydi: `+C` faqat snapshot'larni o'chiradi"
-      - "Yangi fayllar joyida yoziladi (extent'lar bo'linmaydi), lekin ma'lumot checksum'i va reflink yo'qoladi"
-      - "Fayl tizimi ZFS'ga o'tadi"
-      - "Fayllar avtomatik arxivlanadi va hajmi kamayadi"
+      - "Faqat snapshot olish o'chadi, yozish esa avvalgidek copy-on-write bo'lib qoladi"
+      - "Yangi fayllar joyida qayta yoziladi, lekin ma'lumot checksum'i yo'qoladi"
+      - "Extent bo'linishi to'xtaydi va checksum saqlanadi, faqat siqish imkoni yo'qoladi"
+      - "Eski fayllar fonda defragment qilinadi, evaziga metadata checksum'i o'chiriladi"
     answer: 1
     explain: "`+C` (nodatacow) fayl bloklarini joyida qayta yozishga qaytaradi, shu sababli fragmentatsiya o'smaydi. Narxi: ma'lumot checksum'i yo'q (buzilgan blok jimgina o'qiladi, darsdagi tajriba shuni ko'rsatdi)."
   - q: "CI skripti `fs.copyFileSync(src, dst, fs.constants.COPYFILE_FICLONE_FORCE)` ishlatadi. btrfs runner'da 5 ms, ext4 runner'da `ENOTSUP`. Skript ikkala muhitda ishlashi kerak. Nima qilish kerak?"
     options:
-      - "`ENOTSUP`ni e'tiborsiz qoldirib, nusxani o'tkazib yuborish"
-      - "ext4'ga reflink yoqish uchun `mount -o reflink` ishlatish"
-      - "`COPYFILE_FICLONE` bayrog'ini ishlatish: reflink bo'lsa ulaydi, bo'lmasa oddiy nusxaga o'tadi"
-      - "Faylni avval btrfs'ga ko'chirib, keyin ext4'ga qaytarish"
+      - "`ENOTSUP` xatosini yutib yuborish: nusxa bo'lmasa ham skript davom etaveradi"
+      - "ext4 runner diskini `mount -o reflink` bilan qayta ulab, `FORCE` ni qoldirish"
+      - "`COPYFILE_FICLONE` ishlatish: reflink bo'lmasa oddiy nusxaga o'tadi"
+      - "`COPYFILE_EXCL` qo'shish: u `FORCE` xatosini oddiy nusxaga almashtiradi"
     answer: 2
     explain: "`COPYFILE_FICLONE_FORCE` reflink bo'lmasa xato beradi, `COPYFILE_FICLONE` esa jimgina oddiy nusxaga qaytadi. ext4'da ulashiladigan extent tuzilmasi yo'q, uni mount opsiyasi bilan yoqib bo'lmaydi. Darsdagi tajribada shu ikki holat tekshirildi: FORCE ext4'da `ENOTSUP` berdi."
   - q: "Darsdagi copy-on-write daraxt modelida 8 ta ma'lumot bloki va har tugunda 2 ta bola bor (balandligi 3 daraja tugun + ma'lumot). Bitta ma'lumot blokini o'zgartirish nechta yangi blok yozilishiga olib keladi va nega?"
     options:
-      - "4 ta: yangi ma'lumot bloki va undan root'gacha bo'lgan 3 ta tugun, chunki har ota yangi bolaning manzili va checksum'ini saqlaydi"
-      - "1 ta: faqat o'zgargan blok"
-      - "8 ta: butun daraxt qayta yoziladi"
-      - "2 ta: ma'lumot bloki va root"
+      - "4 ta: yangi ma'lumot bloki va root'gacha 3 ta tugun (path copying)"
+      - "1 ta: faqat o'zgargan blok, tugunlar esa eski manzilni saqlab qoladi"
+      - "8 ta: bitta blok o'zgarsa, barcha ma'lumot bloklari qayta yoziladi"
+      - "2 ta: ma'lumot bloki va root, oraliq tugunlar joyida yangilanadi"
     answer: 0
     explain: "Eski blokni joyida o'zgartirib bo'lmaydi, shuning uchun yangi ma'lumot bloki yoziladi. Uning manzili va checksum'i ota tugunda turadi, demak ota ham yangi nusxada yoziladi, va shunday root'gacha (path copying). Daraxt balandligi logarifmik, shuning uchun 8 blokda 4 ta, million blokda ham yigirma atrofida yangi blok."
 task:

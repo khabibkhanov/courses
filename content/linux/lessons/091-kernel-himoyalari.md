@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`kernel.randomize_va_space = 2` nimani bildiradi?"
     options:
-      - "Faqat stack tasodifiy joylashtiriladi"
-      - "ASLR butunlay o'chiq"
-      - "ASLR to'liq: stack, mmap bazasi, VDSO, PIE kod joyi va heap (brk) tasodifiy joylashadi"
-      - "Har bir jarayon ikki marta qayta joylashtiriladi"
+      - "Faqat stack va `mmap` bazasi tasodifiy, heap joyi esa o'zgarmaydi"
+      - "ASLR o'chiq: 2 qiymati tasodifiylashni ikkinchi boot'gacha to'xtatadi"
+      - "ASLR to'liq: stack, `mmap`, VDSO, PIE kodi va heap (`brk`) tasodifiy"
+      - "Har jarayon manzillari ishlash davomida ikki marta qayta joylashtiriladi"
     answer: 2
     explain: "Kernel hujjati: 0 - o'chiq, 1 - mmap bazasi, stack va VDSO (shuningdek PIE kodi) tasodifiy, 2 - qo'shimcha ravishda heap (brk) ham. Real mashinada qiymat 2, uchta ketma-ket ishga tushirishda stack, heap, libc va PIE main manzillari har safar boshqacha chiqdi, `setarch -R` bilan esa bir xil."
   - q: "Nega stack canary ning past baytini odatda nol (`00`) qilib qo'yadilar?"
     options:
-      - "Past bayt tasodifiy bo'lsa, canary uzunligi o'zgarib ketadi"
-      - "Nol bayt C satr funksiyalarini (`strcpy`, `gets`) to'xtatadi: hujumchi canary'ni o'zgartirmasdan ustidan yoza olmaydi va uni satr sifatida sizdirish qiyin"
-      - "Nol bayt canary'ni tezroq tekshirishga yordam beradi"
-      - "Kernel faqat nol baytli qiymatlarni tanlaydi"
+      - "Past bayt nol bo'lmasa, canary uzunligi har ishga tushishda o'zgarib ketadi"
+      - "Nol bayt `strcpy` kabi satr funksiyalarini to'xtatib, canary'ni himoyalaydi"
+      - "Nol bayt tekshiruvni tezlashtiradi: CPU faqat shu baytni solishtiradi"
+      - "Nol bayt stack'ni 8 baytga tekislaydi, aks holda funksiya qaytishida yiqiladi"
     answer: 1
     explain: "glibc canary'ning past baytini 0 qiladi (terminator canary), shu sabab 8 bayt canary'da 56 bit tasodifiy. Real mashinada barcha olingan canary qiymatlari `...00` bilan tugadi (`0xefe7aa04e1e81400`, `0xc36ec69847e4c600` va boshqalar). `strcpy` shu nolda to'xtaydi: hujumchiga nolni yozmay, canary'ni o'zgartirmasdan oshib o'tish qiyin."
   - q: "Fork qiluvchi server (har ulanishga `fork()` bilan bola jarayon) canary'ni bayt-ma-bayt tiklash uchun hujumchiga qulay. Sabab?"
     options:
-      - "Bola jarayon ota canary'sini meros qilib oladi, shuning uchun har urinishda canary bir xil qoladi; noto'g'ri bayt faqat bolani yiqitadi va hujumchi har bayt uchun alohida (ko'pi bilan 256 urinish) sinay oladi"
-      - "Fork canary'ni o'chiradi"
-      - "Bola jarayonda canary hech qachon tekshirilmaydi"
-      - "Fork stack'ni executable qiladi"
+      - "Bolada canary bir xil qoladi: har baytni alohida sinash mumkin"
+      - "`fork()` bolada canary'ni nolga tushiradi: uni taxmin qilish shart emas"
+      - "Bolada canary tekshiruvi o'chadi: faqat ota jarayon uni solishtiradi"
+      - "`fork()` bolaning stack'ini executable qiladi: canary chetlab o'tiladi"
     answer: 0
     explain: "Canary jarayon boshlanishida (exec) tanlanadi va fork bilan nusxalanadi. Real tekshiruvda ota va fork qilingan bola bir xil qiymatni ko'rdi, exec qilingan bola esa boshqasini. Shuning uchun fork-server'da ustidan yozilgan bayt to'g'ri bo'lsa bola omon qoladi (aks holda yiqiladi), va 2^56 o'rniga ko'pi bilan 8 x 256 urinish yetadi. Himoya: har ulanishga yangi exec, yoki yiqilgan bolalarni cheklash."
   - q: "`readelf -lW` da `GNU_STACK ... RW` va `GNU_STACK ... RWE` farqi nimani bildiradi?"
     options:
-      - "RW da stack bajarilmaydi (NX), RWE da stack'ni bajarishga ruxsat so'ralgan: stack'dagi kod ishlaydi"
-      - "RW faqat o'qish, RWE esa yozish"
-      - "RWE - stack tezroq ishlaydi"
-      - "Farqi yo'q, faqat nomi boshqa"
+      - "`RW` da stack bajarilmaydi (NX), `RWE` da esa stack'dagi kod ishlaydi"
+      - "`RW` da stack faqat o'qiladi, `RWE` da unga yozish ham mumkin bo'ladi"
+      - "`RWE` da stack kengaya oladi, `RW` da esa uning hajmi qat'iy bo'ladi"
+      - "`RW` statik, `RWE` esa dinamik bog'langan (PIE) dasturni bildiradi"
     answer: 0
     explain: "GNU_STACK sarlavhasi stack'ning ruxsatlarini aytadi. Real tekshiruvda oddiy kompilyatsiya `RW` berdi va stack'dagi `ret` bayti `SIGSEGV` (chiqish kodi 139) bilan to'xtadi; `-z execstack` bilan `RWE` bo'ldi va kod bajarildi. NX bit protsessorning `nx` bayrog'iga tayanadi (bu mashinada `nx` mavjud)."
   - q: "`kernel.kptr_restrict = 0` bo'lsa ham, oddiy foydalanuvchi `/proc/kallsyms` da nol manzillarni ko'rdi, root esa `ffffffff81000000` ni. Nega?"
     options:
-      - "Oddiy foydalanuvchida `/proc` o'qilmaydi"
-      - "kptr_restrict = 0 faqat root uchun"
-      - "`/proc/kallsyms` bo'sh fayl"
-      - "kallsyms qo'shimcha tekshiruv qiladi: `perf_event_paranoid` > 1 bo'lsa va CAP_SYSLOG bo'lmasa manzillar nol ko'rsatiladi"
+      - "Oddiy foydalanuvchiga `/proc` dagi kernel fayllarini o'qish butunlay yopilgan"
+      - "`kptr_restrict = 0` manzillarni ochadi, lekin bu qiymat faqat root'ga ta'sir qiladi"
+      - "`/proc/kallsyms` aslida bo'sh fayl, manzillar faqat root so'raganda yaratiladi"
+      - "`perf_event_paranoid` > 1 bo'lib, CAP_SYSLOG bo'lmasa, manzillar baribir nol ko'rsatiladi"
     answer: 3
     explain: "Real mashinada `kptr_restrict=0`, `perf_event_paranoid=2`. Kernel manbasida (`kernel/ksyms_common.c`, `kallsyms_show_value`) `kptr_restrict == 0` bo'lsa manzil faqat `perf_event_paranoid <= 1` bo'lganda yoki jarayonda `CAP_SYSLOG` bo'lganda ko'rsatiladi. Kuzatuv ham shu: oddiy foydalanuvchi `0000000000000000 T _text`, root `ffffffff81000000 T _text` ko'rdi. Xulosa: kernel manzillarini sizdirmaslik bir necha sozlama birgalikda ishlashiga bog'liq."
   - q: "Bu mashinada `CONFIG_RANDOMIZE_BASE=y`, lekin `/proc/kallsyms` da `_text` = `ffffffff81000000`. Bu nimani bildiradi?"
     options:
-      - "KASLR 2^64 variant orasidan aynan shu manzilni tanladi"
-      - "KASLR kompilyatsiya qilingan, lekin bu boot'da kernel bazasi siljitilmagan: `_text` x86-64 ning randomizatsiyasiz default manzilida"
-      - "Kernel bazasi doim `ffffffff81000000` bo'lishi shart"
-      - "KASLR faqat modullarga tegishli"
+      - "KASLR 2^64 ta variant orasidan tasodifan aynan shu manzilni tanlagan"
+      - "Bu boot'da baza siljitilmagan: `_text` randomizatsiyasiz default manzilda"
+      - "KASLR ishlagan, lekin `kallsyms` doim siljishsiz asl manzilni ko'rsatadi"
+      - "KASLR faqat modullarni siljitadi, kernel `_text` manzili esa o'zgarmaydi"
     answer: 1
     explain: "Kernel hujjati: `CONFIG_RANDOMIZE_BASE` kernel bazasini boot paytida siljitadi. `ffffffff81000000` randomizatsiyasiz default joy bo'lgani uchun u KASLR ishlamaganini ko'rsatadi. Sababini men tekshirmadim (Firecracker kernelni to'g'ridan-to'g'ri yuklashi mumkin), faqat kuzatdim. Production serverda `_text` har boot'da boshqacha bo'lishi kerak; `nokaslr` parametri va `/proc/kallsyms` shuni tekshirishga yordam beradi."
 task:

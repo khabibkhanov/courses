@@ -22,50 +22,50 @@ sources:
 quiz:
   - q: "SPA login'dan keyin JWT'ni `localStorage.setItem('token', jwt)` bilan saqlaydi va har so'rovga `Authorization: Bearer` qo'shadi. Saytda bitta stored XSS topildi. Hujumchi nimaga erishadi?"
     options:
-      - "Hech narsaga: XSS localStorage'ni o'qiy olmaydi"
-      - "Faqat sessionStorage'ga"
-      - "Token'ni o'qib, o'z serveriga yuboradi va undan ixtiyoriy vaqtda, boshqa qurilmadan foydalanadi"
-      - "Faqat shu tabdagi ma'lumotlarga"
+      - "Hech narsaga: XSS skripti localStorage'ni o'qiy olmaydi"
+      - "sessionStorage'ga yetadi, localStorage yopiq"
+      - "Token'ni o'qib olib, boshqa qurilmadan ham ishlatadi"
+      - "Shu tabdagi DOM'ni ko'radi, token'ga yetolmaydi"
     answer: 2
     explain: "localStorage same-origin'dagi har qanday skript uchun o'qiladi, XSS skripti esa shu origin'da ishlaydi. OWASP Session Management Cheat Sheet aynan shu sababli token va sessiya identifikatorlarini localStorage va sessionStorage'da saqlamaslikni aytadi: bitta XSS hamma token'ni ochadi."
   - q: "Token `HttpOnly; Secure; SameSite=Lax` cookie'da. Shu saytdagi XSS hujumchiga nimani qoldiradi?"
     options:
-      - "Token'ni o'qish imkonini beradi, chunki XSS DOM'ga to'liq ega"
-      - "Tokenni o'qishni to'sadi, lekin sahifa ochiq turganda foydalanuvchi nomidan so'rov yuborish mumkin"
-      - "Hech narsani: HttpOnly XSS'ni to'liq to'xtatadi"
-      - "Faqat GET so'rovlarni"
+      - "Token'ni o'qib olish imkonini: XSS sahifa va cookie'larga to'liq ega"
+      - "Tokenni o'qiy olmaydi, lekin foydalanuvchi nomidan so'rov yubora oladi"
+      - "Hech narsani: `HttpOnly` XSS'ning barcha oqibatlarini to'xtatadi"
+      - "GET so'rov yuborishni: `SameSite=Lax` skriptning POST'ini bloklaydi"
     answer: 1
     explain: "HttpOnly skriptdan cookie qiymatini o'qishni to'sadi, shuning uchun token oflayn ishlatish uchun o'g'irlanmaydi. Ammo XSS sahifa kontekstida so'rov yuboradi va brauzer cookie'ni avtomatik qo'shadi. Cheat sheet ham HttpOnly faqat cookie maxfiyligini himoya qilishini yozadi."
   - q: "sessionStorage localStorage'dan qaysi jihati bilan xavfsizroq va qaysi jihati bilan bir xil?"
     options:
-      - "Tab yopilganda ma'lumot yo'qoladi va tablararo ulashilmaydi; lekin shu origin'dagi skript uchun baribir o'qiladi, shuning uchun XSS'dan himoya qilmaydi"
-      - "Shifrlangan saqlanadi; XSS'dan to'liq himoya qiladi"
-      - "Faqat HTTPS'da ishlaydi, shuning uchun xavfsiz"
-      - "Hech qanday farqi yo'q"
+      - "Tab yopilsa o'chadi, lekin XSS uni localStorage kabi o'qiydi"
+      - "Shifrlangan holda saqlanadi, shuning uchun XSS uni ocha olmaydi"
+      - "sessionStorage HTTPS'da ishlaydi, shuning uchun trafik orqali oqmaydi"
+      - "Farqi yo'q: ikkalasi ham yopilgandan keyin qoladi"
     answer: 0
     explain: "Cheat sheet: sessionStorage oyna/tab kontekstiga bog'langan va brauzer sessiyasi tugagach yo'qoladi, lekin same-origin skriptlar uchun ochiq va diskda shifrlanishi standart talab emas. Shuning uchun u token saqlash uchun tavsiya etilmaydi."
   - q: "Backend-for-Frontend (BFF) yondashuvida refresh va access token'lar qayerda turadi?"
     options:
-      - "Brauzerda localStorage'da, lekin shifrlangan"
-      - "URL fragmentida"
-      - "Brauzerning IndexedDB'sida"
-      - "Serverda (BFF); brauzerga faqat HttpOnly sessiya cookie'si beriladi"
+      - "Brauzerda localStorage'da, lekin kalit bilan shifrlangan holda"
+      - "URL fragmentida: u serverga yuborilmagani uchun xavfsiz saqlanadi"
+      - "Brauzerning IndexedDB'sida, chunki XSS skripti uni o'qiy olmaydi"
+      - "Serverda; brauzerga HttpOnly sessiya cookie'si beriladi"
     answer: 3
     explain: "BFF'da OAuth token'larni server ushlaydi, brauzer BFF bilan oddiy cookie sessiyasida ishlaydi. Shu bilan brauzer kodi token'ni hech qachon ko'rmaydi. Cheat sheet buni HttpOnly cookie bilan birga tavsiya etilgan variant sifatida ko'rsatadi."
   - q: "Frontend Web Worker ichida tokenni xotirada saqlab, asosiy oynaga qaytarmaydi. Bu XSS'dan to'liq himoya qiladimi?"
     options:
-      - "Ha: worker alohida jarayon, hujumchi unga yetmaydi"
-      - "Ha, agar worker yagona faylda bo'lsa"
-      - "Yo'q: zararli sahifa kodi worker interfeysi orqali token bilan amallarni so'rab, natijani o'qiy oladi; faqat to'g'ridan-to'g'ri o'g'irlashni qiyinlashtiradi"
-      - "Yo'q: worker token'ni doim asosiy oynaga uzatadi"
+      - "Ha: worker alohida oqim, sahifadagi hujumchi kodi unga yetolmaydi"
+      - "Ha, worker kodi alohida faylda bo'lsa va CSP bilan yuklansa"
+      - "Yo'q: zararli kod worker orqali token bilan amallar bajartira oladi"
+      - "Yo'q: worker token'ni har so'rovda asosiy oynaga uzatib turadi"
     answer: 2
     explain: "Cheat sheet: worker mavjud sirga to'g'ridan-to'g'ri kirishni kamaytiradi, lekin XSS'dan himoya qilmaydi, chunki zararli kod worker orqali sirga bog'liq amallarni so'rashi mumkin. Brauzer sirni ishlatishi shart bo'lmasa, HttpOnly cookie yoki sirni ushlaydigan backend afzal."
   - q: "Logout paytida `localStorage.clear()` chaqiriladi, lekin server tokenni bekor qilmaydi. Muammo nima?"
     options:
-      - "Muammo yo'q: token brauzerdan o'chdi"
-      - "Brauzerdan o'chgan token o'g'irlangan nusxada hali amal qiladi; token serverda ham bekor qilinishi kerak (58-dars)"
-      - "localStorage.clear cookie'ni o'chiradi"
-      - "Logout faqat UI uchun"
+      - "Muammo yo'q: token brauzerdan o'chgan, demak undan foydalanib bo'lmaydi"
+      - "O'g'irlangan nusxa amal qiladi: token serverda bekor qilinmagan"
+      - "`localStorage.clear()` cookie'larni ham o'chirib, boshqa sessiyalarni buzadi"
+      - "Logout interfeys amali, shuning uchun token muddati ahamiyatga ega emas"
     answer: 1
     explain: "Token allaqachon o'g'irlangan bo'lsa, mijozdagi tozalash nusxaga ta'sir qilmaydi. Server tomonda sessiyani bekor qilish yoki qisqa muddatli token zarur. Sessiyani bekor qilish 58-darsda."
 task:

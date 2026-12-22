@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Feathers bo'yicha seam nima?"
     options:
-      - "Ikki modul orasidagi fayl chegarasi"
-      - "Dasturdagi shunday joyki, u yerda xatti-harakatni o'sha joyni tahrirlamasdan o'zgartirish mumkin"
-      - "Test fayli va production kodi orasidagi bog'lanish"
-      - "Git'dagi merge nuqtasi"
+      - "Ikki modul orasidagi fayl chegarasi, ya'ni `import` qilinadigan joy"
+      - "Xatti-harakatni o'sha joyni tahrirlamasdan o'zgartirsa bo'ladigan joy"
+      - "Test fayli bilan u tekshiradigan production kodi orasidagi bog'lanish nuqtasi"
+      - "Git'da ikki branch o'zgarishlari birlashtiriladigan va konflikt chiqadigan joy"
     answer: 1
     explain: "Feathers ta'rifining kaliti - \"o'sha joyni tahrirlamasdan\". Masalan, konstruktorga uzatilgan dependency: chaqiruv kodiga tegmasdan, testda boshqa implementatsiyani berasiz. Qaysi implementatsiya ishlatilishini hal qiladigan joy - enabling point."
   - q: "Characterization test qaysi savolga javob beradi?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Characterization test mavjud xatti-harakatni qayd qiladi, u to'g'ri yoki noto'g'ri ekanidan qat'i nazar. Maqsad - refaktoring paytida xatti-harakat o'zgarmaganini bilish. Topilgan xatolar alohida qaror sifatida ko'tariladi, jimgina tuzatilmaydi."
   - q: "2000 qatorli `BillingService.generateInvoice` metodiga yangi qoida qo'shish kerak va metodni test harnessiga olib bo'lmaydi. Yangi mantiq o'zi mustaqil hisob. Qaysi usul eng arzon va xavfsiz?"
     options:
-      - "Sprout Method: yangi mantiqni testlangan alohida metodda yozib, eski metoddan uni chaqirish"
-      - "Metodni noldan qayta yozish"
-      - "Yangi mantiqni to'g'ridan-to'g'ri metod o'rtasiga qo'shish va qo'lda tekshirish"
-      - "Avval metodning barcha 2000 qatorini test bilan qoplash"
+      - "Sprout Method: yangi mantiqni testlangan alohida metodda yozib chaqirish"
+      - "Metodni noldan toza qilib qayta yozib, yangi qoidani ham unga kiritish"
+      - "Yangi mantiqni to'g'ridan-to'g'ri metod o'rtasiga qo'shib, qo'lda tekshirish"
+      - "Avval metodning barcha 2000 qatorini test bilan to'liq qoplab chiqish"
     answer: 0
-    explain: "Sprout Method yangi kodni TDD bilan, eski koddan mustaqil yozish imkonini beradi. Eski metodga faqat bitta chaqiruv qo'shiladi. Uchinchi variant Feathers aytgan Edit and Pray. To'liq qoplash ideal, lekin ko'pincha amaliy emas."
+    explain: "Sprout Method yangi kodni TDD bilan, eski koddan mustaqil yozish imkonini beradi. Eski metodga faqat bitta chaqiruv qo'shiladi. Mantiqni metod o'rtasiga qo'shib, qo'lda tekshirish Feathers aytgan Edit and Pray. To'liq qoplash ideal, lekin ko'pincha amaliy emas."
   - q: "Har safar buyurtma saqlanganda audit log yozish kerak. `save()` metodi ko'p joydan chaqiriladi va uning ichi chalkash. Qaysi usul mos?"
     options:
-      - "Sprout Class"
-      - "Extract Interface"
-      - "Characterization test"
-      - "Wrap Method: eski `save` ni yangi nom bilan qayta nomlab, `save` nomi ostida audit va eski metodni chaqiradigan yangi metod yaratish"
+      - "Sprout Class: audit yozadigan klass ochib, uni `save` ichidan chaqirish"
+      - "Extract Interface: `save` uchun interfeys chiqarib, chaqiruvchilarni ulash"
+      - "Characterization test: `save`ning hozirgi xatti-harakatini testda qayd etish"
+      - "Wrap Method: `save` nomi ostida audit va eski metodni chaqiradigan metod"
     answer: 3
     explain: "Wrap Method yangi xatti-harakatni mavjud xatti-harakatdan oldin yoki keyin qo'shish uchun: chaqiruvchilar o'zgarmaydi, eski kod ham deyarli tegilmaydi. Yangi xatti-harakat eski bilan vaqt bo'yicha bog'langan, lekin mantiq bo'yicha mustaqil."
   - q: "Feathers \"legacy code dilemma\" deb nimani ataydi?"
     options:
-      - "Eski kodni qayta yozish yoki saqlash orasidagi tanlov"
-      - "Kodni o'zgartirish uchun testlar kerak, testlarni qo'yish uchun esa ko'pincha kodni o'zgartirish kerak"
-      - "Eski framework'ni yangilash muammosi"
-      - "Hujjatlar va kod mos kelmasligi"
+      - "Eski kodni noldan qayta yozish yoki uni shu holida saqlab qolish orasidagi qiyin tanlov"
+      - "O'zgartirish uchun test kerak, test qo'yish uchun esa ko'pincha kodni o'zgartirish kerak"
+      - "Eski framework'ni yangilamasdan yangi feature qo'shib bo'lmasligi, yangilash esa xavfli ekani"
+      - "Hujjatlar koddan ortda qolib, qaysi biri to'g'ri xatti-harakat ekanini bilib bo'lmasligi"
     answer: 1
     explain: "Bu tovuq va tuxum muammosi. Feathers yechimi: testlarni qo'yish uchun kerak bo'lgan dastlabki o'zgarishlarni juda ehtiyotkor, mexanik, kichik qadamlar bilan qilish (dependency-breaking texnikalar), keyin esa testlar ostida erkin refaktoring qilish."
   - q: "NestJS servisi konstruktor ichida `new PaymeClient(process.env.PAYME_KEY)` yaratadi. Testda haqiqiy to'lov provayderiga so'rov ketmasligi uchun eng kichik xavfsiz o'zgarish qaysi?"
     options:
-      - "Servisni butunlay qayta yozish"
-      - "Testda `process.env.PAYME_KEY` ni bo'sh qilish"
-      - "Parameterize Constructor: klientni konstruktor parametri qilib, NestJS provider orqali berish; testda fake bilan almashtirish"
-      - "Global `fetch` ni mock qilish"
+      - "Servisni DI qoidalariga mos qilib butunlay qayta yozib chiqib, keyin test qo'shish"
+      - "Testda `process.env.PAYME_KEY` ni bo'sh qilib, so'rov rad etilishiga tayanish"
+      - "Parameterize Constructor: klientni konstruktor parametri qilib tashqaridan berish"
+      - "Global `fetch` ni mock qilib, `PaymeClient`ning ichki so'rovlarini ushlash"
     answer: 2
     explain: "Parameterize Constructor (Feathers katalogidagi dependency-breaking texnika) object seam yaratadi. NestJS DI uni tabiiy qiladi: enabling point - modul konfiguratsiyasi yoki `Test.createTestingModule`. `fetch` ni mock qilish ham seam, lekin mo'rt va implementatsiyaga bog'liq."
 task:

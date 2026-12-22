@@ -22,52 +22,52 @@ sources:
 quiz:
   - q: "Parolni tiklash tokeni `Math.random().toString(36).slice(2)` bilan yaratiladi. Eng aniq muammo qaysi?"
     options:
-      - "Token juda uzun"
-      - "Token faqat brauzerda ishlaydi"
-      - "toString(36) tokenni shifrlaydi"
-      - "Math.random xavfsizlik uchun mo'ljallanmagan PRNG: chiqishlar bashorat qilinishi mumkin, token CSPRNG'dan kelishi kerak"
+      - "Natija juda uzun bo'lib, reset havolasiga sig'masdan kesilib ketadi"
+      - "`Math.random` faqat brauzerda ishlaydi, serverda token yaratilmay qoladi"
+      - "`toString(36)` tokenni shifrlaydi va server uni qayta ocha olmaydi"
+      - "`Math.random` natijasini bashorat qilsa bo'ladi: CSPRNG kerak"
     answer: 3
-    explain: "OWASP Cryptographic Storage jadvali Node.js uchun Math.random'ni xavfli, crypto.randomBytes, randomInt va randomUUID'ni xavfsiz deb ko'rsatadi. A04 zaif PRNG'ni (CWE-338) asosiy sabablardan biri sifatida sanaydi."
+    explain: "Math.random xavfsizlik uchun mo'ljallanmagan PRNG. OWASP Cryptographic Storage jadvali Node.js uchun Math.random'ni xavfli, crypto.randomBytes, randomInt va randomUUID'ni xavfsiz deb ko'rsatadi. A04 zaif PRNG'ni (CWE-338) asosiy sabablardan biri sifatida sanaydi."
   - q: "Token generatori `seed = Date.now()` dan boshlanadi. Hujumchi o'z tokenini oldi va qurbonning so'rovi bir daqiqa atrofida vaqt ichida bo'lganini biladi. Nima uchun xavfli?"
     options:
-      - "Vaqt mavhum, ahamiyatsiz"
-      - "Seed makoni juda kichik (ming millisekund yoki bir necha ming qiymat): hujumchi barcha kandidat seed'lardan tokenlar hosil qilib, qurbon tokenini topadi"
-      - "Date.now() faqat server soatini ko'rsatadi"
-      - "Seed token uzunligini qisqartiradi"
+      - "Vaqtni millisekundgacha aniqlab bo'lmaydi, demak bu amalda xavfsiz"
+      - "Seed makoni juda kichik: hujumchi hamma variantni sinab, tokenni topadi"
+      - "`Date.now()` faqat server soatini beradi, soat noto'g'ri bo'lsa token takrorlanadi"
+      - "Seed son bo'lgani uchun hosil bo'lgan token uzunligi bir necha belgiga qisqaradi"
     answer: 1
-    explain: "Entropiya token uzunligi emas, hujumchiga noma'lum bo'lgan holatlar soni. Vaqt asosidagi seed bir necha ming variantga tushadi (CWE-331, CWE-1241 yo'nalishi)."
+    explain: "Entropiya token uzunligi emas, hujumchiga noma'lum bo'lgan holatlar soni. Bir daqiqalik oraliqda millisekundli seed atigi o'n minglab variantga ega (60 000 atrofida), hujumchi ularning hammasidan token hosil qilib, qurbonnikini topadi (CWE-331, CWE-1241 yo'nalishi)."
   - q: "`byte % 10` bilan 6 xonali kod yaratiladi, `byte` 0 dan 255 gacha bir tekis. Nima uchun raqamlar bir tekis taqsimlanmaydi?"
     options:
-      - "256 ni 10 ga bo'lganda qoldiq bor: 0-5 raqamlari 26 marta, 6-9 esa 25 marta chiqadi (modulo bias)"
-      - "Modulo faqat tub sonlar bilan ishlaydi"
-      - "Baytlar tasodifiy emas"
-      - "Raqam 9 hech qachon chiqmaydi"
+      - "256 soni 10 ga bo'linmaydi: 0-5 ko'proq chiqadi (modulo bias)"
+      - "Modulo amali faqat bo'luvchi tub son bo'lganda bir tekis natija beradi"
+      - "Operatsion tizim baytlarida katta qiymatlar kichiklaridan kam uchraydi"
+      - "9 raqami hech qachon chiqmaydi, chunki `% 10` natijasi 0 dan 8 gacha"
     answer: 0
-    explain: "256 = 25*10 + 6, shuning uchun kichik qoldiqlar bir marta ko'proq uchraydi. Yechim: 250 va undan katta baytlarni rad etish (rejection sampling) yoki crypto.randomInt."
+    explain: "256 = 25*10 + 6, shuning uchun 0-5 raqamlari 26 marta, 6-9 esa 25 marta chiqadi. Yechim: 250 va undan katta baytlarni rad etish (rejection sampling) yoki crypto.randomInt."
   - q: "ASVS 5.0.0 11.5.1 bo'yicha UUID haqida nima deyiladi?"
     options:
-      - "Har qanday UUID kalit uchun yaroqli"
-      - "Faqat UUID v1 yaroqli"
-      - "UUID kamida 128 bit entropiya talabini qondirmaydi: ularni taxmin qilib bo'lmaydigan qiymat sifatida ishlatmang"
-      - "UUID doimo CSPRNG'dan keladi, shuning uchun token sifatida yetarli"
+      - "Har qanday UUID versiyasi kriptografik kalit sifatida yaroqli"
+      - "UUID v1 eng yaroqlisi, chunki u vaqt va MAC manzilga asoslanadi"
+      - "UUID kamida 128 bit entropiya talabini qondirmaydi, sir bo'la olmaydi"
+      - "UUID doim CSPRNG'dan keladi va sessiya tokeni sifatida yetarli"
     answer: 2
-    explain: "ASVS 11.5.1 aniq yozadi: UUID bu shartni qondirmaydi. Cryptographic Storage cheat sheet: v1 vaqt va MAC manzildan iborat, v4'ning tasodifiyligi implementatsiyaga bog'liq. Taxmin qilinmaydigan token uchun CSPRNG bayt qatoridan foydalaning."
+    explain: "ASVS 11.5.1 aniq yozadi: UUID bu shartni qondirmaydi, ularni taxmin qilib bo'lmaydigan qiymat sifatida ishlatmang. Cryptographic Storage cheat sheet: v1 vaqt va MAC manzildan iborat, v4'ning tasodifiyligi implementatsiyaga bog'liq. Taxmin qilinmaydigan token uchun CSPRNG bayt qatoridan foydalaning."
   - q: "Reset tokeni bazada ochiq matnda saqlanadi. Nima uchun faqat yuqori entropiya yetmaydi?"
     options:
-      - "Entropiya taxmin qilishdan himoya qiladi, lekin bazani o'qigan odam tokenlarni ishlatishi mumkin; tokenning hash'ini saqlash bu xavfni kamaytiradi"
-      - "Yuqori entropiya bazani shifrlaydi"
-      - "Baza ochiq matnni avtomatik hash qiladi"
-      - "Tokenlar bazada saqlanmaydi"
+      - "Bazani o'qigan odam ochiq tokenni ishlatadi: hash'ini saqlash kerak"
+      - "Yuqori entropiya bazadagi qiymatni o'qib bo'lmaydigan qilib qo'yadi"
+      - "Yetadi: baza ochiq matnli token ustunini avtomatik ravishda hash qiladi"
+      - "Ochiq token hujumchiga keyingi tokenlarni bashorat qilish imkonini beradi"
     answer: 0
     explain: "Session Management cheat sheet: yuqori entropiya taxmin qilishdan himoyalaydi, ochilib qolgan tokendan emas. Tokenning to'liq SHA-256 hash'ini saqlash va kelganini hash qilib qidirish ochiq bazadan foydalanishni qiyinlashtiradi."
   - q: "Servis yuqori yuk ostida bir nechta soniya ichida minglab token yaratadi. Qaysi yondashuv to'g'ri?"
     options:
-      - "Tezlik uchun Math.random'ga o'tish"
-      - "Har soniya CSPRNG o'rniga oldingi tokenni +1 qilish"
-      - "Operatsion tizimning CSPRNG'iga tayangan tayyor API (crypto.randomBytes yoki getRandomValues) ishlatish; ASVS 11.5.2 generator yuk ostida ham xavfsiz ishlashi kerakligini talab qiladi"
-      - "Seed'ni qo'lda har daqiqa yangilash"
+      - "Tezlik uchun `Math.random` ga o'tish: qisqa muddatli tokenga yetadi"
+      - "Bitta CSPRNG tokenini olib, keyingilarini unga +1 qilib yaratib borish"
+      - "OS CSPRNG'iga tayangan tayyor API'ni (`crypto.randomBytes`) ishlatish"
+      - "Tez PRNG olib, uning seed'ini har daqiqada joriy vaqtdan yangilab turish"
     answer: 2
-    explain: "Zamonaviy API'larda CSPRNG o'zini seed qiladi (A04). Yuk ostida tezlik uchun xavfsizlikdan voz kechish yoki hisoblagich ishlatish tokenni bashorat qilinadigan qiladi."
+    explain: "Zamonaviy API'larda CSPRNG o'zini seed qiladi (A04). ASVS 11.5.2 generator yuk ostida ham xavfsiz ishlashi kerakligini talab qiladi. Yuk ostida tezlik uchun xavfsizlikdan voz kechish yoki hisoblagich ishlatish tokenni bashorat qilinadigan qiladi."
 task:
   title: "Modulo bias'siz raqamli kod"
   prompt: |

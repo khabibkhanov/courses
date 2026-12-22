@@ -15,10 +15,10 @@
     {
       "q": "Asinxron replikatsiyali active-passive tizimda primary region to'satdan o'chdi va standby ko'tarildi. Qanday muammo kutiladi?",
       "options": [
-        "Replikatsiya qilinmagan oxirgi yozuvlar eski regionda qolgan; region qaytgach biznes mantiq bo'yicha reconciliation kerak",
-        "Hech qanday - barcha yozuvlar allaqachon standby da",
-        "Standby faqat o'qiy oladi, yozishni hech qachon qabul qilmaydi",
-        "DNS avtomatik barcha ma'lumotni ko'chiradi"
+        "Oxirgi yozuvlar eski regionda qolgan, reconciliation kerak",
+        "Muammo yo'q: barcha commit bo'lgan yozuvlar standby'da allaqachon bor",
+        "Standby faqat o'qiy oladi: uni yozadigan primary'ga aylantirib bo'lmaydi",
+        "DNS failover yetishmayotgan yozuvlarni yangi regionga avtomatik ko'chiradi"
       ],
       "answer": 0,
       "why": "AWS qo'llanmasi ta'kidlaydi: asinxron replikatsiyada yuborilishi kutilayotgan yozuvlar ehtimoli yuqori va reconciliation baza emas, biznes mantiq vazifasi."
@@ -26,10 +26,10 @@
     {
       "q": "DynamoDB global tables (MREC) da A regionda element status maydoni, B regionda driver_id maydoni bir vaqtda o'zgartirildi. Natija?",
       "options": [
-        "Ikkala o'zgarish ham saqlanadi (maydon darajasida birlashtiriladi)",
-        "Ikkala region ham yozuvni rad etadi",
-        "Tranzaksiya xato bilan qaytadi",
-        "Last writer wins element darajasida: keyingi yozuv butun elementni belgilaydi, birinchi o'zgarish jimgina yo'qolishi mumkin"
+        "Ikkala o'zgarish ham saqlanadi, chunki ular maydon darajasida birlashtiriladi",
+        "Ikkala region ham konfliktni aniqlab, o'zaro zid yozuvlarni rad etadi",
+        "Keyinroq kelgan yozuv tranzaksiya konflikti xatosi bilan klientga qaytadi",
+        "Element darajasida last writer wins: bir o'zgarish jimgina yo'qolishi mumkin"
       ],
       "answer": 3,
       "why": "Konflikt element darajasida vaqt belgisi bo'yicha hal qilinadi va qayd etilmaydi. Shuning uchun hisoblagich va balans kabi ma'lumot uchun LWW xavfli."
@@ -37,10 +37,10 @@
     {
       "q": "B2B SaaS da konfliktlarsiz, lekin har foydalanuvchiga lokal yozish latency si beradigan multi-region yondashuv qaysi?",
       "options": [
-        "Barcha regionlarda multi-writer, last writer wins",
-        "Home region: har tenant bitta primary regionga ega (tenant = shard), boshqa regionlar nusxa saqlaydi",
-        "Faqat backup va restore",
-        "Barcha yozuvlarni sinxron 3 regionga yozish"
+        "Barcha regionlarda multi-writer va last writer wins konflikt yechimi",
+        "Home region: har bir tenant o'zining bitta primary regioniga ega",
+        "Bitta regionda ishlab, boshqa regionda faqat backup va restore",
+        "Har yozuvni 3 ta regionga sinxron yozib, commit'ni kutish"
       ],
       "answer": 1,
       "why": "Har ma'lumot uchun yagona yozuvchi konfliktni dizayn bilan yo'qotadi, region uzilishi esa faqat o'sha shardlarga ta'sir qiladi."
@@ -48,10 +48,10 @@
     {
       "q": "Read-local, write-global modelida foydalanuvchi profilini yangiladi, sahifani yangiladi va eski ma'lumotni ko'rdi. Bu qaysi anomaliya va yechimi?",
       "options": [
-        "Lost update - optimistik lock",
-        "Read-your-writes buzilishi - yozuvdan keyin qisqa muddat o'qishni primary ga yo'naltirish yoki versiya bo'yicha replika yetib kelishini kutish",
-        "Write skew - serializable izolyatsiya",
-        "Split-brain - fencing"
+        "Lost update; profil yozuviga optimistik lock va versiya qo'shish",
+        "Read-your-writes buzilishi; o'qishni vaqtincha primary'dan qilish",
+        "Write skew; tranzaksiyalarni serializable izolyatsiyaga o'tkazish",
+        "Split-brain; eski primary'ni fencing token orqali bloklash"
       ],
       "answer": 1,
       "why": "O'qish asinxron replikadan, u hali yozuvni olmagan. Klient versiyasi yoki primary ga yopishish bilan hal qilinadi."
@@ -59,10 +59,10 @@
     {
       "q": "Regionlararo sinxron replikatsiya bilan RPO = 0 kerak. AWS qo'llanmasiga ko'ra odatda qanday konfiguratsiya va narx?",
       "options": [
-        "2 region, yozish latency o'zgarmaydi",
-        "Faqat DNS failover",
-        "1 region yetarli",
-        "3 region va 2/3 kvorum; yozish latency si bir tartibga oshadi va ilova timeout/retry ni bunga moslashi kerak"
+        "2 region va sinxron commit; yozish latency si sezilarli o'zgarmaydi",
+        "Asinxron replikatsiya va DNS failover; qo'shimcha narx deyarli yo'q",
+        "1 region va uch AZ; regionlararo latency'siz bir xil kafolat beradi",
+        "3 region va 2/3 kvorum; yozish latency si taxminan bir tartibga oshadi"
       ],
       "answer": 3,
       "why": "Bitta region buzilganda ham yozish davom etishi uchun kvorum kerak, va har commit regionlararo RTT ni to'laydi."
@@ -70,10 +70,10 @@
     {
       "q": "DNS failover qilindi (TTL 60 s), lekin 10 daqiqadan keyin ham ba'zi mobil klientlar eski o'lik regionga ulanmoqda. Sabab?",
       "options": [
-        "Resolverlar va klient kutubxonalari (ulanish pool lari, DNS cache) eski IP ni TTL dan uzoqroq ushlab turadi",
-        "DNS TTL ishlamaydi",
-        "Anycast xatosi",
-        "Health check o'chirilgan"
+        "Resolver va klient kutubxonalari eski IP ni TTL dan uzoqroq saqlaydi",
+        "Mobil operatorlar DNS TTL qiymatini o'qiy olmaydi, shuning uchun yozuv abadiy qoladi",
+        "Anycast xatosi: BGP yangi regionga marshrutni faqat klient qayta o'rnatilganda beradi",
+        "Health check o'chirilgan, shuning uchun DNS hamma klientga eski region IP sini beradi"
       ],
       "answer": 0,
       "why": "DNS asosidagi failover klient xatti-harakatiga bog'liq. Anycast yoki global LB, qisqa ulanish umri va qayta resolve yordam beradi."
@@ -81,10 +81,10 @@
     {
       "q": "Regionlararo aloqa uzildi va ikkala region ham o'zini primary deb e'lon qilib yozishni davom ettirdi. Bu nima va qanday oldi olinadi?",
       "options": [
-        "Replication lag - kattaroq kanal bilan",
-        "Hot partition - sharding bilan",
-        "Split-brain - uchinchi joydagi kvorum/witness va eski primary ni fencing qilish bilan",
-        "Cache stampede - lock bilan"
+        "Replication lag: regionlar orasidagi kanalni kengaytirish bilan oldi olinadi",
+        "Hot partition: ma'lumotni yozuv kaliti bo'yicha ko'proq shard larga bo'lish kerak",
+        "Split-brain: uchinchi joydagi kvorum/witness va eski primary ni fencing qilish",
+        "Cache stampede: har ikkala regionda cache qayta to'ldirilishiga lock qo'yish kerak"
       ],
       "answer": 2,
       "why": "Tarmoq uzilishi regionni o'lik kabi ko'rsatadi. Qaror kvorum bilan, eski primary esa epoch yoki fencing token bilan to'xtatiladi."
@@ -103,10 +103,10 @@
     {
       "q": "Ma'lum mamlakat foydalanuvchilari ma'lumotini faqat o'sha mamlakat regionida saqlash kerak. Qaysi routing usuli to'g'ri?",
       "options": [
-        "Deterministik routing: geolocation yoki yaxshisi ilova darajasida tenantning home region iga yo'naltirish",
-        "Weighted DNS 50/50",
-        "Latency-based DNS - u eng tez regionni tanlaydi",
-        "Tasodifiy round-robin"
+        "Deterministik routing: geolocation yoki tenantni home region ga yo'naltirish",
+        "Weighted DNS: har mamlakat trafigini ikki region orasida 50/50 taqsimlash",
+        "Latency-based DNS: u foydalanuvchini doim o'z mamlakati regioniga olib boradi",
+        "Tasodifiy round-robin: ma'lumot barcha regionlarga teng taqsimlanadi"
       ],
       "answer": 0,
       "why": "Latency routing deterministik emas va foydalanuvchini boshqa mamlakat regioniga yuborishi mumkin. Residency uchun ma'lumot joylashuvi aniq boshqarilishi kerak."

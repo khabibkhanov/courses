@@ -22,42 +22,42 @@ quiz:
     explain: "Preorder boshidagi 1 ildiz. Inorder'da 1 oxirida, demak butun [3, 2] chap qism daraxt, o'ng bo'sh. Chap qism daraxtning preorder'i [2, 3], ildiz 2; inorder [3, 2] da 2 oxirida, demak 3 chap bola. Natija: 1 -> chap 2 -> chap 3. Yagonaligi qiymatlar takrorlanmagani uchun."
   - q: "buildTree(preorder, inorder) da ildizning inorder'dagi o'rnini har safar inorder.indexOf(root) bilan qidirsak va daraxt chap tomonga cho'zilgan zanjir bo'lsa, murakkablik qancha?"
     options:
-      - "O(n log n)"
-      - "O(n): indexOf tez ishlaydi"
-      - "O(n^2): har chaqiruvda qism ro'yxat uzunligiga teng qidiruv, yig'indi n + (n-1) + ... + 1"
-      - "O(2^n)"
+      - "O(n log n): indexOf har safar qidiruv oralig'ini ikkiga bo'ladi"
+      - "O(n): indexOf o'rnatilgan metod bo'lib, ildizni O(1) da topadi"
+      - "O(n^2): har chaqiruvda qism ro'yxat bo'ylab chiziqli qidiriladi"
+      - "O(2^n): har chaqiruv ikkita yangi qidiruvli chaqiruvga bo'linadi"
     answer: 2
     explain: "Zanjirda ildiz doim inorder qismining oxirida turadi, shuning uchun indexOf butun qismni ko'radi: n, n-1, ..., 1 taqqoslash, jami n(n+1)/2. Qiymat -> indeks Map'ini oldindan qurish (O(n)) bu qidiruvni O(1) ga tushiradi va jami O(n) bo'ladi. Darsdagi o'lchovda n = 4000 uchun 8 002 000 taqqoslashga qarshi 4000."
   - q: "Preorder + postorder daraxtni nega bir qiymatli tiklay olmaydi?"
     options:
-      - "Postorder'da ildiz oxirida turadi, shuning uchun uni topib bo'lmaydi"
-      - "Faqat bitta bolali tugunda bu bola chap yoki o'ngligini aniqlab bo'lmaydi: 1 -> chap 2 va 1 -> o'ng 2 uchun ikkala aylanish bir xil"
-      - "Preorder va postorder bir xil ma'lumot beradi"
-      - "Ular faqat perfect daraxtlarda ishlamaydi"
+      - "Postorder'da ildiz oxirida turgani uchun uni preorder ildiziga moslab bo'lmaydi"
+      - "Yagona bolaning chap yoki o'ng ekanini bu ikki ketma-ketlikdan aniqlab bo'lmaydi"
+      - "Preorder va postorder bir-birining teskarisi, demak ular bir xil ma'lumot beradi"
+      - "Ulardan qism daraxtlar o'lchamini faqat perfect daraxtda aniqlash mumkin bo'ladi"
     answer: 1
     explain: "Ildiz 1 va yagona bolasi 2 bo'lsa, ikkala holat uchun preorder [1, 2] va postorder [2, 1]. Chap/o'ng ma'lumoti faqat inorder'da bo'ladi (ildizdan oldin yoki keyin). Agar har tugunda 0 yoki 2 ta bola bo'lsa (full tree), noaniqlik yo'qoladi va preorder + postorder yetarli."
   - q: "n ta tugunli binary tree'ni preorder bilan '#' (null) belgilarini qo'shib serializatsiya qilsak, jami nechta token chiqadi?"
     options:
-      - "2n + 1: n ta tugun va n + 1 ta null"
-      - "n + 1"
-      - "3n"
-      - "2n - 1"
+      - "2n + 1: n ta tugun va yana n + 1 ta null belgi"
+      - "n + 1: n ta tugun va bitta yakuniy null"
+      - "3n: har tugun va uning ikkita null bolasi"
+      - "2n - 1: n ta tugun va n - 1 ta null"
     answer: 0
     explain: "Har tugunda 2 ta havola bor, jami 2n; ulardan n - 1 tasi tugunlarga boradi (qirralar soni), qolgan n + 1 tasi null. Tokenlar: n tugun + n + 1 null = 2n + 1. Bo'sh daraxt uchun bitta '#' (n = 0: 2 * 0 + 1 = 1)."
   - q: "Preorder = [1, 1], inorder = [1, 1]. Nega bu juftlikdan daraxtni tiklab bo'lmaydi?"
     options:
-      - "Inorder va preorder bir xil bo'lsa daraxt bo'lishi mumkin emas"
-      - "Ildiz topilmaydi"
-      - "Faqat massiv uzunligi 2 bo'lgani uchun"
-      - "Qiymat bo'yicha o'rnini topish aniq emas: ildiz 1 ning inorder'da ikkita mumkin o'rni bor, ikki xil daraxt (chap bola yoki o'ng bola) shu juftlikka mos"
+      - "Inorder va preorder bir xil chiqadigan binary daraxt umuman bo'lishi mumkin emas"
+      - "Preorder'ning birinchi elementi takrorlangani uchun daraxt ildizini topib bo'lmaydi"
+      - "Ikki elementli ketma-ketliklar daraxt shaklini aniqlash uchun har doim kamlik qiladi"
+      - "Ildizning inorder'dagi o'rni ikki xil bo'lib, ikki xil daraxt shu juftlikka mos keladi"
     answer: 3
     explain: "Ildiz inorder'ning 0-o'rnida bo'lsa o'ng bolasi bor, 1-o'rnida bo'lsa chap bolasi bor: ikkala daraxtning preorder'i [1, 1], inorder'i [1, 1]. Qiymat -> indeks Map'i bu holatda ma'nosiz. Qiymatlar noyob bo'lishi shart yoki aylanishga tugun identifikatori yoziladi."
   - q: "Postorder + inorder dan tiklashda postorder'ni oxiridan o'qiymiz. Qaysi qism daraxt avval quriladi va nega?"
     options:
-      - "Chap: inorder'da u ildizdan oldin"
-      - "O'ng: postorder oxiridan ildizdan keyin o'ng qism daraxtning ildizi keladi, so'ng chapniki"
-      - "Ikkalasi bir vaqtda"
-      - "Tartib muhim emas"
+      - "Chap: inorder'da u ildizdan oldin turgani uchun avval quriladi"
+      - "O'ng: oxiridan o'qiganda ildizdan keyin o'ng qism ildizi keladi"
+      - "Ikkalasi bir vaqtda: inorder ikkala qismning chegarasini beradi"
+      - "Tartib muhim emas: ko'rsatkich qaysi qismga kirsa ham mos keladi"
     answer: 1
     explain: "Postorder: chap, o'ng, ildiz. Oxiridan o'qisak: ildiz, o'ng qism daraxt (teskari), chap qism daraxt. Shuning uchun ko'rsatkich oldin o'ng qism daraxt tugunlarini 'iste'mol qiladi', keyin chapnikini. Chap avval qurilsa, ko'rsatkich noto'g'ri tugunga to'xtaydi."
 task:

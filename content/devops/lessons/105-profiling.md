@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "`node --cpu-prof` natijasida `handleBatch` ning self ulushi 60.7%, `dedupeSlow` esa atigi 10.3%. Kodda `handleBatch` ichida faqat chaqiruvlar bor. Nima bo'lgan va keyingi qadam qaysi?"
     options:
-      - "Profiler xato qilgan: `dedupeSlow` ni hisobga olmagan, qayta ishga tushirish kerak"
-      - "V8 optimizatsiyasi (inlining) `dedupeSlow` ni `handleBatch` ichiga qo'shib yuborgan, shuning uchun vaqt chaqiruvchiga yozilgan. `positionTicks` dagi eng issiq satrga (`dedupeSlow(ev)` chaqiruvi) qarash va shu chaqiruv ichini tekshirish kerak"
-      - "`handleBatch` ning o'zi 60% CPU ishlatadi, uni bo'laklarga bo'lish kerak"
-      - "Garbage collector vaqti `handleBatch` ga yozilgan, kodni o'zgartirish kerak emas"
+      - "Profiler `dedupeSlow` namunalarini yo'qotgan; profilni uzoqroq oynada qayta olish kerak"
+      - "Inlining tufayli vaqt chaqiruvchiga yozilgan; issiq satrdagi chaqiruvni tekshirish kerak"
+      - "`handleBatch` tanasidagi chaqiruvlar qimmat; uni bir necha mayda funksiyaga bo'lish kerak"
+      - "Garbage collector vaqti `handleBatch` ga yozilgan; kod emas, heap sozlamasi o'zgartiriladi"
     answer: 1
     explain: "Sampling profiler stack'ning tepasidagi frame'ga self yozadi. Inlining'da callee alohida frame bo'lmaydi, uning namunalari chaqiruvchining chaqiruv satriga tushadi. Real profilda `handleBatch:35` 130 tick oldi va bu aynan `dedupeSlow(ev)` satri edi; `--no-opt` bilan esa `dedupeSlow` o'zi 62.8% self oldi. GC alohida `(garbage collector)` frame'i sifatida ko'rinadi (10.3%)."
   - q: "Flame graph'da `validate` bloki chapda, `summarize` o'ngda turibdi. To'g'ri xulosa qaysi?"
     options:
-      - "`validate` `summarize` dan oldin bajarilgan"
-      - "`validate` kamroq vaqt olgan, chunki u chapda"
-      - "Rang qanchalik qizil bo'lsa, funksiya shunchalik sekin"
-      - "Joylashuv tartibi vaqtni bildirmaydi (odatda alifbo yoki ulush bo'yicha); muhimi blok kengligi: shu frame'ni o'z ichiga olgan namunalar ulushi"
+      - "`validate` `summarize` dan oldin bajarilgan, chunki x o'qi vaqtni ko'rsatadi"
+      - "`validate` kamroq vaqt olgan, chunki chapdagi bloklar ulush bo'yicha kichik"
+      - "Rangi qizilroq blok sekinroq, joylashuvi esa chaqiruv tartibini bildiradi"
+      - "Joylashuv vaqtni bildirmaydi; blok kengligi esa namunalar ulushini ko'rsatadi"
     answer: 3
     explain: "Flame graph'da x o'qi namunalar ulushi: kenglik = total. Chapdan o'ngga vaqt emas, tartib faqat bloklarni birlashtirish uchun. Rang odatda faqat ajratish uchun (yoki til/modul), tezlikni bildirmaydi. Vaqt bo'yicha ketma-ketlik kerak bo'lsa trace (103) ishlatiladi."
   - q: "10 namunada stack `main;f;f;f;g` uchrayapti (hammasi shu). `f` rekursiv. To'g'ri hisob qaysi?"
@@ -40,34 +40,34 @@ quiz:
     explain: "Total: namuna stack'da frame bor bo'lsa bir marta sanaladi (rekursiyada ham), aks holda total 100% dan oshib ketadi. Self faqat oxirgi frame'ga: bu `g`. Mashqdagi `selfTotal` shu qoidani `Set` bilan bajaradi."
   - q: "Production'da 10 Hz bilan 10 soniyalik profil oldingiz (100 namuna). Biror funksiya 2% ko'rindi. Laboratoriya natijasiga ko'ra bu haqda nima deyish mumkin?"
     options:
-      - "Funksiya aniq 2% CPU oladi"
-      - "Funksiyaning haqiqiy ulushi 0% bo'lgan, 2% xato"
-      - "100 namunada ulush qo'pol baholanadi (laboratoriyada haqiqiy 9% frame 200 ta profilda 2% dan 17% gacha chiqdi). Ishonchli xulosa uchun ko'p namuna kerak: uzoqroq oyna yoki ko'p pod'larni birlashtirish, aynan shuni continuous profiling beradi"
-      - "Namunalar sonidan qat'i nazar natija bir xil"
+      - "Funksiya aniq 2% CPU oladi, chunki sampling profiler ulushni xatosiz o'lchaydi"
+      - "Haqiqiy ulush 0%: 5% dan past natijalar profiler shovqini bo'lib, tashlab yuboriladi"
+      - "Baho juda qo'pol: ishonchli xulosa uchun ancha ko'proq namuna yig'ish kerak bo'ladi"
+      - "Namunalar soni ahamiyatsiz: 10 Hz profil uzaytirilsa ham aniqlik bir xil qoladi"
     answer: 2
     explain: "Namunalar tasodifiy, shuning uchun baho shovqinli: 100 namunada haqiqiy 9% ulush 2.0% dan 17.0% gacha, 10000 namunada 8.3% dan 9.9% gacha chiqdi. Continuous profiling ko'p instansiya va uzoq vaqtni bir label to'plamiga yig'ib ishonchli ulush beradi."
   - q: "Node.js ilovaga `@pyroscope/nodejs` ulandi, 25 soniya ishladi va chiqdi. Pyroscope'da bu servis umuman ko'rinmayapti. Eng ehtimoliy sabab?"
     options:
-      - "Pyroscope Node.js ni qo'llamaydi"
-      - "SDK profilni yig'adi-yu, serverga `flushIntervalMs` oralig'ida yuboradi (default 60000 ms); ilova birinchi yuborishdan oldin tugagan. `PYROSCOPE_FLUSH_INTERVAL_MS` ni kamaytirish yoki ilovani uzoqroq ishlatish kerak"
-      - "SDK faqat Linux'da ishlaydi"
-      - "Serverda eBPF yoqilmagan"
+      - "Pyroscope Node.js ilovalarini faqat eBPF orqali ko'radi, SDK profil yubormaydi"
+      - "Ilova SDK profilni birinchi marta yuborishidan (default 60 s) oldin tugagan"
+      - "SDK faqat konteyner ichida ishlaydi, oddiy jarayonda profil yig'maydi"
+      - "Serverda Node.js eBPF profiler'i yoqilmagani uchun SDK profillari rad etilgan"
     answer: 1
     explain: "Darsdagi real tajribada aynan shu bo'ldi: 25 s ishlagan ilova hech narsa yubormadi, `PYROSCOPE_FLUSH_INTERVAL_MS=10000` bilan ma'lumot paydo bo'ldi. Default qiymat SDK manba kodida `DEFAULT_FLUSH_DURATION_MS = 60000`. SDK usuli eBPF'ga bog'liq emas."
   - q: "Jamoa Pyroscope'ning eBPF profiler'ini Kubernetes'da DaemonSet qilib yoqmoqchi. Quyidagilardan qaysi biri hujjatdagi cheklovga mos?"
     options:
       - "Heap va lock profillarini ham yig'adi, kodni o'zgartirish shart emas"
-      - "Windows va macOS node'larida ham ishlaydi"
-      - "Faqat Go ilovalarini qo'llaydi"
-      - "Faqat CPU profillarini yig'adi, Linux'da ishlaydi va host'da root huquqi talab qiladi; xotira va lock profillari uchun SDK kerak"
+      - "Windows va macOS node'larida ham DaemonSet sifatida bir xil ishlaydi"
+      - "Faqat Go kabi kompilyatsiya qilinadigan tillarni qo'llaydi, Node.js'ni emas"
+      - "Faqat CPU profillarini yig'adi, Linux'da va root huquqi bilan ishlaydi"
     answer: 3
     explain: "Pyroscope eBPF hujjati: CPU profillari, Linux, root kerak; xotira va lock profillari yo'q. Qo'llab-quvvatlanadigan tillar C/C++, Go, Rust, Zig, shuningdek Java, .NET, Python, Ruby, PHP, Node.js va Perl. Natija: privileged DaemonSet (xavfsizlik siyosati bilan kelishish kerak), simvollar topilmasa funksiya nomi o'rniga manzil chiqadi."
   - q: "Profilda `dedupeSlow` 40% total oldi. Uni mutlaqo yo'q qilib (0 ga tushirib) hamma boshqa narsani o'zgartirmasangiz, eng ko'pi bilan qancha tezlanish kutish mumkin?"
     options:
-      - "2.5x ga yaqin"
-      - "40% tezlanish, ya'ni 1.4x"
-      - "1/(1-0.4) = 1.67x: qolgan 60% o'zgarmaydi"
-      - "Cheksiz, chunki funksiya yo'qoladi"
+      - "2.5x, chunki tezlanish 1/0.4 formulasi bilan topiladi"
+      - "1.4x, chunki 40% vaqt tejalsa tezlik ham 40% oshadi"
+      - "1.67x, chunki qolgan 60% ish o'zgarmaydi: 1/(1 - 0.4)"
+      - "Cheklanmagan, chunki yo'q qilingan funksiya vaqt olmaydi"
     answer: 2
     explain: "Amdahl qonuni: vaqtning p ulushini 0 ga tushirsangiz tezlanish chegarasi 1/(1-p). Darsdagi real misolda `handleBatch` self 87.7% edi: chegara 8.1x, o'lchangan 8.3x (136 va 1125 batch/30 s). Profil ulushi qayerga e'tibor berishni ko'rsatadi, bonus ham shu ulush bilan cheklangan."
 task:

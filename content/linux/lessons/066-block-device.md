@@ -18,26 +18,26 @@ sources:
 quiz:
   - q: "Bulutda disk 50 GB dan 100 GB ga kengaytirildi. `lsblk` diskni 100G ko'rsatadi, `df -h /` esa hamon 50G. Qaysi qadamlar kerak?"
     options:
-      - "Faqat `df` ni qayta ishga tushirish: u keshdan o'qiyapti"
-      - "Faqat `resize2fs`: partition jadvaliga tegmasdan fayl tizimi disk hajmini o'zi topadi"
-      - "Avval partition'ni kengaytirish (jadvalda oxirgi sektorni ko'chirish), keyin fayl tizimini unga moslash (`resize2fs` yoki `xfs_growfs`): disk, partition va fayl tizimi alohida qatlamlar"
-      - "`mkfs` ni qayta ishga tushirib, ma'lumotni zaxiradan tiklash"
+      - "`df` ni qayta ishga tushirish: u eski hajmni keshdan o'qiyapti, disk esa tayyor"
+      - "`resize2fs` ning o'zi yetadi: u partition chegarasini ham avtomatik suradi"
+      - "Avval partition'ni, so'ng fayl tizimini o'stirish (`resize2fs`, `xfs_growfs`)"
+      - "Diskda `mkfs` ni qayta ishga tushirib, ma'lumotlarni keyin zaxiradan tiklash"
     answer: 2
     explain: "Diskning hajmi block device qatlamida, partition chegarasi jadvaldagi yozuvda, fayl tizimining hajmi esa superblock'da saqlanadi. Hajmi o'zgargan disk partition'ni va fayl tizimini avtomatik kengaytirmaydi: ikkalasi alohida bosqich. `resize2fs` partition'ni kattalashtira olmaydi, `mkfs` esa ma'lumotni o'chiradi."
   - q: "Darsdagi tajribada partition'ga o'xshash loop qurilma (offset 1 MiB, 20 MiB uzunlik) oxiridan o'tib yozishga urinish qanday tugadi?"
     options:
-      - "`No space left on device`: kernel qurilmaning o'z chegarasidan keyingi sektorga yozishni rad etadi, tasvir faylidagi qo'shni baytlarga tegmaydi"
-      - "Yozuv jim o'tdi va qo'shni partition'ning birinchi sektorini buzdi"
-      - "Kernel qurilmani avtomatik kattalashtirdi"
-      - "`Permission denied`, chunki partition faqat o'qish uchun"
+      - "`No space left on device`: kernel qurilma chegarasidan nariga yozishga qo'ymaydi"
+      - "Yozuv jim o'tib ketdi va qo'shni partition'ning birinchi sektorini buzib qo'ydi"
+      - "Kernel loop qurilmani yozuvga yetadigan hajmgacha avtomatik kattalashtirib berdi"
+      - "`Permission denied`: partition chegarasidan tashqarisi faqat o'qishga ochiq edi"
     answer: 0
     explain: "Partition (yoki loop'ning `--sizelimit`i) kernel'dagi alohida block device: u o'z sektor 0 sini va uzunligini biladi, undan tashqariga bo'lgan so'rovni rad etadi. Shu sababli `/dev/vda1` ga xato yozuv qo'shni partition'ni buzmaydi. Butun disk qurilmasiga (`/dev/vda`) yozilsa, bu himoya yo'q."
   - q: "Disk `LOG-SEC 512`, `PHY-SEC 4096` (512e). Dastur 512 baytlik yozuvlarni 512 ga karrali, lekin 4096 ga karrali emas offsetlarda yuboradi. Bu nimaga olib keladi?"
     options:
-      - "Hech narsaga: logical sektor 512, demak hamma yozuv to'g'ri"
-      - "Kernel yozuvlarni rad etadi (`EINVAL`)"
-      - "Disk tezroq ishlaydi, chunki yozuvlar kichik"
-      - "Qurilma ichida read-modify-write: 4096 baytlik physical sektorni o'qib, 512 baytni o'zgartirib, qayta yozadi. Yozuv sekinlashadi, partition'ni 1 MiB'ga tekislash shuning uchun kerak"
+      - "Hech narsaga: logical sektor 512 bo'lgani uchun bunday yozuvlar to'liq optimal"
+      - "Kernel bunday yozuvlarni `EINVAL` bilan rad etadi, chunki 4096 ga karrali emas"
+      - "Disk tezroq ishlaydi: 512 baytlik yozuv 4096 baytlikdan 8 baravar kichik ish"
+      - "Qurilma ichida read-modify-write bo'ladi va yozuv sezilarli sekinlashadi"
     answer: 3
     explain: "512e disk 512 baytlik logical sektorlarni taqlid qiladi, lekin ichida 4096 baytlik physical sektor bilan ishlaydi. Physical chegaraga tekislanmagan yozuv RMW'ga olib keladi. Shu sababli zamonaviy asboblar partition'ni 1 MiB (2048 sektor) chegarasidan boshlaydi. `EINVAL` O_DIRECT va 4Kn qurilma kabi boshqa holatlarda chiqadi."
   - q: "MBR partition yozuvida boshlang'ich LBA va sektorlar soni 32 bitli. 512 baytlik sektorlarda bitta partition eng ko'pi bilan qancha hajmni adreslay oladi?"
@@ -50,18 +50,18 @@ quiz:
     explain: "2^32 sektor x 512 bayt = 2 TiB. Shu chegara tufayli katta disklar uchun GPT'ga o'tilgan: u 64 bitli LBA ishlatadi. CHS maydonlari zamonaviy tizimlarda ishlatilmaydi (darsdagi yozuvlarda `fe ff ff` to'ldiruvchi). Qolgan variantlar hisobga mos kelmaydi."
   - q: "GPT disk'ning boshidagi (LBA 1) header buzildi, lekin tizim ishlashda davom etadi va `blkid` jadvalni topadi. Nega?"
     options:
-      - "GPT header'ni kernel xotirada saqlaydi va diskka qaytarmaydi"
-      - "MBR nusxasidan tiklanadi"
-      - "`blkid` jadvalni LBA 0 dagi himoya MBR'idan o'qiydi"
-      - "GPT disk oxirida (oxirgi LBA da) header va yozuvlar massivining zaxira nusxasini saqlaydi, CRC32 esa buzilgan nusxani aniqlaydi"
+      - "Kernel GPT header'ni xotirada saqlab, `blkid` ga diskdan emas, o'sha yerdan beradi"
+      - "LBA 0 dagi himoya MBR'i jadvalning to'liq nusxasini saqlaydi va u tiklanadi"
+      - "`blkid` partition'larni jadvaldan emas, fayl tizimi superblock'laridan yig'adi"
+      - "Disk oxirida header va yozuvlarning zaxirasi bor, CRC32 buzilganini aniqlaydi"
     answer: 3
     explain: "GPT header'ning `alternate LBA` maydoni zaxira header'ni ko'rsatadi (darsdagi tasvirda LBA 131071, oxirgi sektor), yozuvlar massivining zaxirasi esa uning oldida. Har header va massiv CRC32 bilan himoyalangan, shuning uchun buzilgan nusxa ajratiladi. Himoya MBR (`PMBR`) faqat eski asboblar diskni bo'sh deb o'ylamasligi uchun."
   - q: "`/etc/fstab` da `/dev/sdb1 /data ext4 defaults 0 2` yozilgan. Qayta yuklashdan keyin `/data` ga boshqa disk ulandi. Eng ishonchli tuzatish?"
     options:
-      - "`UUID=<blkid chiqargan UUID>` yoki `PARTUUID=` / `/dev/disk/by-id/...` ishlatish: `/dev/sdX` nomlari qurilma topilish tartibiga bog'liq va beqaror"
-      - "`sdb` ni `sdc` ga almashtirish"
-      - "`/data` ni mount qilmaslik"
-      - "Qayta yuklashdan oldin `sync` chaqirish"
+      - "`UUID=` yoki `PARTUUID=` ishlatish: `/dev/sdX` nomlari topilish tartibiga bog'liq"
+      - "`sdb1` ni `sdc1` ga almashtirish: yangi disk doim keyingi harfni egallab turadi"
+      - "`defaults` ga `nofail` qo'shish: shunda kernel to'g'ri diskni o'zi topib ulaydi"
+      - "Qayta yuklashdan oldin `sync` chaqirish: qurilma nomi superblock'ga yozib qo'yiladi"
     answer: 0
     explain: "`/dev/sdX` va `/dev/vdX` nomlari kernel diskni qaysi tartibda topganiga bog'liq, bulutda esa disk qo'shilganda tartib o'zgaradi. Fayl tizimining UUID'si superblock ichida yoki partition jadvalidagi PARTUUID qurilma qayerga ulanishidan qat'i nazar o'zgarmaydi (`blkid` ko'rsatadi)."
 task:

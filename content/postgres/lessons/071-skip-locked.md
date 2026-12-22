@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "10 ta ishchi har biri `SELECT id FROM jobs WHERE status = 'pending' ORDER BY id LIMIT 1 FOR UPDATE` bajaradi (SKIP LOCKED yo'q). Nima bo'ladi?"
     options:
-      - "Har ishchi o'z qatorini oladi, chunki FOR UPDATE har bir sessiyaga alohida qator beradi"
-      - "Xato: bir vaqtda FOR UPDATE ni ikki sessiya bajara olmaydi"
-      - "Hammasi bir xil birinchi qatorga intiladi: bittasi qulfni oladi, qolganlari uning tranzaksiyasi tugashini kutadi va yana navbat bilan davom etadi, ya'ni ishlov amalda ketma-ket bo'ladi"
-      - "Qatorlar tasodifiy taqsimlanadi, kutish bo'lmaydi"
+      - "Har ishchi o'z qatorini oladi, chunki FOR UPDATE har sessiyaga boshqa qator ajratadi"
+      - "Ikkinchi ishchidan boshlab xato chiqadi: bitta qatorga ikkita FOR UPDATE bo'lmaydi"
+      - "Hammasi bir xil birinchi qatorga intiladi va uni navbat bilan kutib ishlaydi"
+      - "Qatorlar ishchilar orasida tasodifiy taqsimlanadi va hech biri boshqasini kutmaydi"
     answer: 2
     explain: "Qator qulfi tranzaksiya oxirigacha ushlanadi va FOR UPDATE to'qnashgan qatorni kutadi. Hamma bir xil tartibda (ORDER BY id) birinchi qatorga tushadi, shuning uchun 10 ta ishchining samarasi bittanikidan farq qilmaydi. SKIP LOCKED aynan shu kutishni olib tashlaydi."
   - q: "`... ORDER BY id LIMIT 5 FOR UPDATE SKIP LOCKED` so'rovida tartib bo'yicha dastlabki 3 qatorni boshqa tranzaksiyalar qulflab turibdi. Natija qanday?"
     options:
-      - "Qulflanmagan keyingi qatorlardan 5 tasi qaytadi: qulflangan 3 tasi o'tkazib yuboriladi, LIMIT esa qulflangan qatorlarni sanamaydi"
-      - "Faqat 2 qator qaytadi, chunki LIMIT 5 qulflanganlarni ham hisoblaydi"
-      - "So'rov birinchi qulflangan qatorda to'xtab, xato beradi"
-      - "Kutadi, chunki ORDER BY tartibni buzishga yo'l qo'ymaydi"
+      - "Qulflanmagan keyingi 5 ta qator qaytadi, qulflanganlar sanalmaydi"
+      - "Faqat 2 ta qator qaytadi, chunki LIMIT 5 qulflangan qatorlarni ham sanaydi"
+      - "So'rov birinchi qulflangan qatorga yetganda to'xtab, qulf xatosini qaytaradi"
+      - "So'rov kutadi, chunki ORDER BY qatorlarni tartibdan tashqari o'tkazishni taqiqlaydi"
     answer: 0
     explain: "LockRows tugunida qulflab bo'lmagan qator (TM_WouldBlock) tashlab ketiladi va tugun keyingisini so'raydi; Limit esa faqat qaytgan qatorlarni sanaydi. Natijada boshqalar qulflagan qatorlarni chetlab, beshta bo'sh qator olinadi."
   - q: "Bir tranzaksiyada `SELECT ... LIMIT 2 FOR UPDATE SKIP LOCKED` ikki marta ketma-ket bajarilsa, ikkinchi natija birinchisidan farq qiladimi?"
     options:
-      - "Ha: birinchi so'rov qulflagan qatorlarni ikkinchisi o'tkazib yuboradi"
-      - "Yo'q: o'z tranzaksiyasining qulfi unga to'sqinlik qilmaydi, shuning uchun bir xil qatorlar qaytadi; farq qiladigan hol boshqa sessiya qulflagani"
-      - "Ikkinchi so'rov xato beradi: qator allaqachon qulflangan"
-      - "Ikkinchi so'rov bo'sh natija beradi"
+      - "Ha: birinchi so'rov qulflagan qatorlarni ikkinchisi band deb o'tkazib yuboradi"
+      - "Yo'q: o'z tranzaksiyasining qulfi to'sqinlik qilmaydi, o'sha qatorlar qaytadi"
+      - "Ikkinchi so'rov xato beradi: bu qatorlar shu tranzaksiyada allaqachon qulflangan"
+      - "Ikkinchi so'rov bo'sh natija beradi: LIMIT kvotasi birinchi so'rovda sarflangan"
     answer: 1
     explain: "Tranzaksiya o'z qulfi bilan to'qnashmaydi. Laboratoriyada ikkala so'rov bir xil (5 va 2) qatorlarni qaytaradi. Shu sababli claim naqshida qatorning holati (`status = 'running'`) ham o'zgartiriladi: keyingi so'rovlar uni 'pending' sifatida ko'rmaydi."
   - q: "Ishchi job'ni claim qildi (`status = 'running'`, commit) va ishlov berish o'rtasida jarayon qulab tushdi. Job abadiy `running` bo'lib qolmasligi uchun nima qilinadi?"
     options:
-      - "Hech narsa: PostgreSQL qulagan ishchining qatorlarini avtomatik `pending` ga qaytaradi"
-      - "SKIP LOCKED o'zi buni hal qiladi, chunki qulfi bo'shaydi"
-      - "Job'larni hech qachon claim qilmaslik kerak"
-      - "Visibility timeout: claim vaqti (`locked_at`) saqlanadi va davriy vazifa muddati o'tgan `running` job'larni qayta `pending` ga o'tkazadi (urinishlar sonini hisoblab)"
+      - "Hech narsa: PostgreSQL qulagan ishchining qatorlarini o'zi `pending` ga qaytaradi"
+      - "SKIP LOCKED buni hal qiladi: qulf bo'shagach, keyingi ishchi job'ni qayta oladi"
+      - "Job'larni claim qilmaslik: bir job'ni bir necha ishchi olsa ham zarari bo'lmaydi"
+      - "Visibility timeout: muddati o'tgan `running` job'lar yana `pending` ga qaytariladi"
     answer: 3
     explain: "Claim UPDATE'i commit bo'lgach qator qulfi bo'shaydi va holat 'running' bo'lib qoladi: PostgreSQL ishchining qulashini ilova ma'nosida bilmaydi. Shuning uchun lease/visibility timeout va urinishlar hisoblagichi kerak; u ham yetmasa job dead letter holatiga o'tkaziladi."
   - q: "PostgreSQL hujjati SKIP LOCKED haqida nima deydi?"
     options:
-      - "U ma'lumotning izchil ko'rinishini kafolatlaydi va har qanday so'rovda ishlatsa bo'ladi"
-      - "U faqat SERIALIZABLE izolyatsiyada ishlaydi"
-      - "Qulflangan qatorlarni o'tkazish ma'lumotning nomuvofiq ko'rinishini beradi, shuning uchun umumiy ishlar uchun mos emas, lekin queue-ga o'xshash jadvalga bir nechta iste'molchi kirganda qulf kutishidan qochish uchun ishlatiladi"
-      - "U jadval darajasidagi qulfni ham o'tkazib yuboradi"
+      - "U ma'lumotning izchil ko'rinishini kafolatlaydi, shuning uchun har so'rovga yaraydi"
+      - "U SERIALIZABLE izolyatsiya uchun mo'ljallangan, boshqa darajalarda ta'siri bo'lmaydi"
+      - "Ko'rinish nomuvofiq bo'ladi: umumiy ishga emas, balki queue kabi jadvallarga mos keladi"
+      - "U qator qulfi bilan birga jadval darajasidagi qulfni ham chetlab o'tib ketadi"
     answer: 2
     explain: "select.sgml shu so'zlarni keltiradi. Shuningdek NOWAIT va SKIP LOCKED faqat qator qulfiga qo'llanadi: jadvaldagi ROW SHARE qulfi odatdagidek olinadi (va ACCESS EXCLUSIVE kutayotgan bo'lsa, u ham kutadi, 70-dars)."
   - q: "Claim so'rovi `REPEATABLE READ` tranzaksiyasida ishlayapti va tanlangan qatorni boshqa tranzaksiya commit qilib ulgurgan holda yangilagan. Nima bo'ladi?"
     options:
-      - "`could not serialize access due to concurrent update` (SQLSTATE 40001) xatosi: shu sababli queue ishchilari default READ COMMITTED da ishlashi kerak"
-      - "Qator jimgina o'tkazib yuboriladi, chunki SKIP LOCKED har qanday to'qnashuvni o'tkazadi"
-      - "So'rov yangilangan versiyani avtomatik oladi, xato bo'lmaydi"
-      - "Deadlock (40P01) xatosi"
+      - "40001 serialization xatosi: queue uchun READ COMMITTED ma'qul"
+      - "Qator jimgina tashlanadi, chunki SKIP LOCKED har qanday to'qnashuvni o'tkazadi"
+      - "So'rov yangilangan versiyani o'zi olib, shartni qayta tekshiradi, xato bo'lmaydi"
+      - "40P01 deadlock xatosi: snapshot va yangi versiya bir-birini kutib qoladi"
     answer: 0
     explain: "nodeLockRows.c: TM_Updated holatida IsolationUsesXactSnapshot() bo'lsa serialization xatosi beriladi. READ COMMITTED da esa yangilangan qator EvalPlanQual bilan qayta tekshiriladi va shartga (status = 'pending') endi mos kelmasa tashlanadi. SKIP LOCKED faqat hozir qulflangan qatorni o'tkazadi, allaqachon commit bo'lgan o'zgarishni emas."
 task:

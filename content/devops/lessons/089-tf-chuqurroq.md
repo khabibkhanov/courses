@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`aws_subnet.app` `count = length(var.cidrs)` bilan uchta subnet yaratgan. `var.cidrs` ning birinchi elementi olib tashlandi. `terraform plan` nima ko'rsatadi?"
     options:
-      - "Faqat `aws_subnet.app[0]` o'chadi, qolganlari tegilmaydi"
-      - "Hech narsa, chunki Terraform qiymatlar bo'yicha juftlaydi"
-      - "Ikkita almashtirish (`[0]`, `[1]`) va `[2]` ning o'chirilishi, chunki indekslar siljidi"
-      - "Plan xato beradi: count kamaytirilmaydi"
+      - "`aws_subnet.app[0]` o'chadi, qolgan ikkita subnet esa umuman tegilmaydi"
+      - "Hech narsa: Terraform eski va yangi subnet'larni CIDR qiymati bo'yicha juftlaydi"
+      - "`[0]` va `[1]` almashtiriladi, `[2]` esa o'chadi, chunki indekslar siljiydi"
+      - "Plan xato beradi: `count` ishlatilgan resurslar sonini kamaytirib bo'lmaydi"
     answer: 2
     explain: "`count` bilan instance kimligi indeks. `[0]` endi ikkinchi CIDR'ni, `[1]` uchinchisini kutadi, `[2]` ro'yxatdan chiqib ketdi. CIDR o'zgarishi subnet'ni almashtirishni talab qiladi. Qiymat bo'yicha juftlash `for_each` kalitlariga xos, `count` ga emas. `count` kamaytirilishi mumkin, plan shunchaki ortiqcha indeksni o'chiradi."
   - q: "Jamoa `aws_db_instance.db` ni `aws_db_instance.main` ga qayta nomladi va `terraform plan` bazani o'chirib qayta yaratmoqchi. Eng to'g'ri yechim qaysi?"
     options:
-      - "Konfiguratsiyada `moved { from = aws_db_instance.db, to = aws_db_instance.main }` yozish, plan `0 to destroy` bo'lishini tekshirish"
-      - "Eski nomni qaytarish, qayta nomlash mumkin emas"
-      - "`terraform apply -replace` ishlatib bazani yangi nom bilan qayta yaratish"
+      - "`moved` blokini yozib, plan'da `0 to destroy` chiqayotganini tekshirish"
+      - "Eski nomni qaytarish: resursni bazani yo'qotmasdan qayta nomlab bo'lmaydi"
+      - "`terraform apply -replace` bilan bazani yangi nom ostida qayta yaratish"
       - "`prevent_destroy` qo'yish: shunda plan o'chirishni o'tkazib yuboradi"
     answer: 0
     explain: "`moved` bloki state'dagi manzilni almashtiradi, obyekt qo'zg'almaydi. Plan faqat 'has moved to' ko'rsatadi. `-replace` bazani aynan qayta yaratadi, bu biz qochmoqchi bo'lgan narsa. `prevent_destroy` o'chirishni o'tkazib yubormaydi, planni xato bilan to'xtatadi. Qayta nomlash mumkin, faqat manzil o'zgarishini Terraform'ga aytish kerak."
   - q: "Autoscaler instance teglarini o'zgartiradi va har `plan` ularni qaytarmoqchi. `lifecycle { ignore_changes = [tags] }` qo'yildi. Keyin jamoa koddagi tegni o'zgartirdi. Nima bo'ladi?"
     options:
-      - "Teg mavjud instance'ga qo'llanadi, chunki kod o'zgardi"
-      - "Plan `No changes` ko'rsatadi: ignore_changes shu atribut diff'ini butunlay yashiradi, kod o'zgarishi ham mavjud instance'ga yetmaydi"
-      - "Plan xato beradi: ignore_changes bilan teg o'zgartirib bo'lmaydi"
-      - "Instance almashtiriladi"
+      - "Yangi teg mavjud instance'ga qo'llanadi, chunki o'zgarish koddan kelgan"
+      - "`No changes`: koddagi teg o'zgarishi ham mavjud instance'ga yetmaydi"
+      - "Plan xato beradi: ignore_changes qo'yilgan atributni kodda o'zgartirib bo'lmaydi"
+      - "Instance almashtiriladi, chunki tegni joyida o'zgartirib bo'lmaydigan bo'lib qoladi"
     answer: 1
     explain: "`ignore_changes` atribut bo'yicha farqni (tashqi ham, koddan kelgan ham) hisobga olmaydi. Yangi yaratiladigan instance koddagi qiymat bilan chiqadi, mavjudi esa o'zgarmaydi. Shuning uchun u faqat boshqa tizim ataylab boshqaradigan atributlarga qo'llanadi. Xato yo'q, almashtirish ham yo'q."
   - q: "Konfiguratsiyada `prevent_destroy = var.protect` yozildi. Nima bo'ladi va nega?"
     options:
-      - "Prod'da `true`, dev'da `false` bo'ladi, bu odatiy usul"
-      - "Faqat `terraform destroy` paytida xato beradi"
-      - "Terraform o'zgaruvchini e'tiborsiz qoldiradi va doim `false` oladi"
-      - "Xato: `Variables not allowed`, chunki `lifecycle` argumentlari faqat literal qiymat bo'lishi mumkin"
+      - "`var.protect` bo'yicha prod'da himoya yoqiladi, dev'da esa o'chiq qoladi"
+      - "Plan o'tadi, lekin `terraform destroy` paytida o'zgaruvchi baholanib xato chiqadi"
+      - "Terraform o'zgaruvchini e'tiborsiz qoldirib, `prevent_destroy`ni `false` deb oladi"
+      - "`Variables not allowed` xatosi: `lifecycle`da literal qiymat yozilishi kerak"
     answer: 3
     explain: "Real Terraform `Variables may not be used here` xatosini beradi: `lifecycle` qiymatlari konfiguratsiyani o'qish bosqichida, o'zgaruvchilar baholanmasdan talab qilinadi. Muhitga qarab himoya kerak bo'lsa, alohida resurs bloki yoki modul ishlatiladi."
   - q: "Eksport bucket'i qo'lda yaratilgan. Jamoa konfiguratsiyaga `aws_s3_bucket.exports` ni yozib `apply` qildi va 'BucketAlreadyOwnedByYou' xatosini oldi. Nima qilish kerak?"
     options:
-      - "Bucket'ni konsolda o'chirib, `apply` ni qaytarish"
-      - "`import { to = aws_s3_bucket.exports, id = \"<bucket nomi>\" }` bloki bilan mavjud obyektni state'ga olish, keyin `plan` `No changes` ko'rsatishini tekshirish"
-      - "`terraform state rm` bilan state'ni tozalash"
-      - "`ignore_changes = all` qo'yish"
+      - "Bucket'ni konsolda o'chirib, `apply` bilan uni Terraform orqali qayta yaratish"
+      - "`import` bloki bilan mavjud bucket'ni state'ga olib, `No changes` chiqishini tekshirish"
+      - "`terraform state rm` bilan state'dagi bucket yozuvini tozalab, qayta apply qilish"
+      - "`ignore_changes = all` qo'yish: shunda Terraform mavjud bucket'ni o'ziniki deb oladi"
     answer: 1
     explain: "Plan konfiguratsiyada bor, state'da yo'q resursni `create` deb rejalashtiradi, bulut esa mavjud nomni rad etadi. `import` obyektni state'ga bog'laydi. Konsolda o'chirish ma'lumot yo'qotishi mumkin. `state rm` aynan teskarisini qiladi (state'dan chiqaradi). `ignore_changes` mavjud obyektni state'ga bog'lamaydi."
   - q: "`for_each = toset([aws_vpc.main.id, \"b\"])` yozilganda `terraform plan` 'Invalid for_each argument' xatosini berdi. Sabab va to'g'ri yechim?"
     options:
-      - "for_each faqat map bilan ishlaydi, `tolist` ishlatish kerak"
-      - "VPC hali yaratilmagan, kalit apply'dan keyin ma'lum bo'ladi: kalitlarni statik qilib, VPC id ni qiymatga qo'yish kerak (masalan `{ main = aws_vpc.main.id }`)"
-      - "Bir resursda ikkita kalit bo'lishi mumkin emas"
-      - "Xatoni `-target` bilan hech qachon hal qilib bo'lmaydi, resursni `count` ga o'zgartirish yagona yo'l"
+      - "`for_each` map'ni qabul qiladi, set'ni emas: `toset` o'rniga `tolist` yozish kerak"
+      - "Kalit apply'gacha noma'lum: kalitlarni statik qilib, VPC id'ni qiymatga qo'yish"
+      - "Bitta resursda ikkita kalit bo'lmaydi: har kalit uchun alohida resurs bloki yozish"
+      - "Bu xato `-target` bilan ham hal bo'lmaydi: resursni `count`ga o'tkazish yagona yo'l"
     answer: 1
     explain: "Kalitlar plan paytida ma'lum bo'lishi kerak, chunki ular instance manzilini belgilaydi. Apply'dan keyin ma'lum bo'ladigan id kalit bo'la olmaydi, lekin qiymat bo'la oladi. for_each set va map ikkalasini ham qabul qiladi (list'ni emas). Bir resursda istalgancha kalit bo'ladi. `-target` ikki bosqichli apply uchun vaqtinchalik chora, lekin yagona emas."
   - q: "Refactoring PR'ida (`count` dan `for_each` ga o'tish, `moved` bloklari bilan) review'chi qaysi plan natijasini kutishi kerak?"

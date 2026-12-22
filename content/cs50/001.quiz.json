@@ -15,10 +15,10 @@
     {
       "q": "HTTP serverning event loop i ataylab cheksiz ishlaydi. Knuth ta'rifi bo'yicha u nima?",
       "options": [
-        "Algoritm, chunki har bir qadami aniq",
+        "Algoritm, chunki uning har bir qadami aniq yozilgan",
         "Computational method, chunki u to'xtamasligi mumkin",
-        "Algoritm emas, chunki inputi yo'q",
-        "Algoritm, chunki output beradi"
+        "Algoritm emas, chunki uning aniq inputi yo'q",
+        "Algoritm, chunki u har so'rovga output beradi"
       ],
       "answer": 1,
       "why": "Algoritm cheklangan qadamdan keyin to'xtashi shart (finiteness). Shu xususiyatdan boshqa hammasiga ega jarayonni Knuth computational method deb ataydi."
@@ -32,10 +32,10 @@
     {
       "q": "\"Ikki sahifadan\" algoritmda ism o'tib ketilganini tekshirib, bitta sahifa orqaga qaytish qadami olib tashlansa nima bo'ladi?",
       "options": [
-        "Algoritm tezroq va baribir to'g'ri bo'ladi",
-        "Algoritm ba'zi instance larda mavjud ismni topmaydi, ya'ni noto'g'ri bo'ladi",
-        "Algoritm binary search ga aylanadi",
-        "Algoritm hech qachon to'xtamaydi"
+        "Algoritm tezlashadi va baribir har qanday instance da to'g'ri ishlaydi",
+        "Ba'zi instance larda mavjud ismni topmaydi, ya'ni noto'g'ri bo'ladi",
+        "Algoritm binary search ga aylanadi, chunki endi orqaga qaytish yo'q",
+        "Algoritm ayrim instance larda to'xtamay qoladi: ismdan o'tib ketadi"
       ],
       "answer": 1,
       "why": "Ikki sahifadan sakraganda kerakli sahifa o'tkazib yuborilishi mumkin. Tuzatishsiz algoritm tez, lekin har qanday instance uchun to'g'ri emas."
@@ -43,10 +43,10 @@
     {
       "q": "[5, 1, 9, 3] massivida binary search bilan 5 qidirilsa, nima bo'ladi?",
       "options": [
-        "0 indeks qaytadi",
-        "Dastur xato (exception) bilan to'xtaydi",
+        "0 indeks qaytadi, chunki binary search saralashni talab qilmaydi",
+        "Dastur exception bilan to'xtaydi, chunki massiv saralanmagan",
         "-1 (topilmadi) qaytadi va hech qanday ogohlantirish bo'lmaydi",
-        "Cheksiz siklga tushadi"
+        "Cheksiz siklga tushadi, chunki saralanmagan oraliq hech bo'shamaydi"
       ],
       "answer": 2,
       "why": "Massiv saralanmagan, ya'ni precondition buzilgan. mid = 1 da 1 kichik bo'lgani uchun chap yarim tashlanadi, keyin 9 katta, oraliq bo'shaydi va -1 qaytadi, garchi 5 massivda bo'lsa ham."
@@ -54,10 +54,10 @@
     {
       "q": "Binary search siklida `lo = mid + 1` o'rniga `lo = mid` yozildi. Qaysi holatda muammo chiqadi?",
       "options": [
-        "Hech qachon, faqat bitta ortiqcha qadam bo'ladi",
-        "lo va hi qo'shni bo'lib, qidirilayotgan qiymat a[lo] dan katta bo'lganda cheksiz sikl",
-        "Faqat massiv bo'sh bo'lganda",
-        "Faqat qiymat massivning o'rtasida bo'lganda"
+        "Muammo chiqmaydi, sikl bor-yo'g'i bitta ortiqcha qadam bajaradi",
+        "lo va hi qo'shni, qiymat a[lo] dan katta bo'lsa, cheksiz sikl",
+        "Faqat massiv bo'sh bo'lsa, chunki mid massiv chegarasidan chiqib ketadi",
+        "Qiymat massiv o'rtasida bo'lsa, chunki mid elementi tashlab ketiladi"
       ],
       "answer": 1,
       "why": "lo va hi qo'shni bo'lsa, mid = lo bo'ladi. lo = mid oraliqni kichraytirmaydi, termination buziladi va sikl cheksiz aylanadi."
@@ -75,7 +75,12 @@
     },
     {
       "q": "Soniyasiga 10⁹ amal bajaradigan mashinada n = 10⁶ uchun n² algoritm taxminan qancha vaqt oladi?",
-      "options": ["1 ms", "1 soniya", "Taxminan 16.7 daqiqa", "Taxminan 31.7 yil"],
+      "options": [
+        "Taxminan 1 millisekund",
+        "Taxminan 1 soniya atrofida",
+        "Taxminan 16.7 daqiqa",
+        "Taxminan 31.7 yil atrofida"
+      ],
       "answer": 2,
       "why": "n² = 10¹² amal, 10¹² / 10⁹ = 1000 soniya, ya'ni taxminan 16.7 daqiqa. 31.7 yil n = 10⁹ uchun bo'lardi."
     },
@@ -88,10 +93,10 @@
     {
       "q": "Nega hech qanday static analyzer barcha dasturlar uchun \"bu kodda cheksiz sikl yo'q\" deb aniq kafolat bera olmaydi?",
       "options": [
-        "Chunki analyzer lar hali yetarlicha tez emas",
-        "Chunki halting problem uchun umumiy algoritm mavjud emasligi isbotlangan",
-        "Chunki cheksiz sikl faqat ish vaqtida paydo bo'ladi",
-        "Chunki dasturlash tillari bunga ruxsat bermaydi"
+        "Chunki analyzer lar katta kodni tekshirib chiqishga hali tez emas",
+        "Chunki halting problem ni to'liq yechadigan umumiy algoritm mavjud emas",
+        "Chunki cheksiz sikl ish vaqtida paydo bo'ladi, analyzer esa kodni ko'rmaydi",
+        "Chunki dasturlash tillari sikl shartini oldindan tahlil qilishni taqiqlaydi"
       ],
       "answer": 1,
       "why": "Ixtiyoriy dastur to'xtashini har doim to'g'ri aniqlaydigan algoritm yo'q (Turing, 1936 natijasi). Shu sabab analyzer lar faqat taxminiy ishlaydi."

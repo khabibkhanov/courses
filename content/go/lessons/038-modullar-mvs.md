@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Asosiy modul A v1.2 va B v1.2 ni talab qiladi. A v1.2 C v1.3 ni, B v1.2 esa C v1.4 ni talab qiladi. C ning v1.9 versiyasi ham chiqarilgan. MVS qaysi C versiyasini tanlaydi?"
     options:
-      - "C v1.9, eng yangisi"
-      - "C v1.3, birinchi uchragani"
-      - "C v1.4: talab qilinganlarning eng yuqorisi"
-      - "Xato: versiyalar to'qnashadi"
+      - "C v1.9: chiqarilganlar orasidagi eng yangi mos versiya"
+      - "C v1.3: graf bo'ylab birinchi uchragan talab ustun"
+      - "C v1.4: talab qilingan versiyalarning eng yuqorisi"
+      - "Xato: A va B talab qilgan versiyalar to'qnashadi"
     answer: 2
     explain: "MVS graf bo'ylab har modul uchun eng yuqori talab qilingan versiyani oladi, ya'ni minimal mos versiyani. Chiqarilgan v1.9 hech kim talab qilmagani uchun tanlanmaydi. Darsdagi demo: lib v1.3.0 mavjud edi, lekin go list -m all v1.2.0 ni ko'rsatdi."
   - q: "`example.com/lib` ning v1.3.0 versiyasi chiqdi. Hech narsa o'zgartirmasdan `go build` qilsangiz yangi versiya ishlatiladimi?"
     options:
-      - "Ha, go build har safar eng yangisini oladi"
-      - "Ha, lekin faqat go.sum yangilansa"
-      - "Faqat GOPROXY o'zgarsa"
-      - "Yo'q: build list talab qilingan minimal versiyalardan hisoblanadi va yangi chiqish uni o'zgartirmaydi; yangilash uchun `go get example.com/lib@latest`"
+      - "Ha: go build har safar proksidan eng yangi mos versiyani olib ishlatadi"
+      - "Ha: go build go.sum ni yangilab, yangi versiyaga o'zi o'tib oladi"
+      - "Ha: GOPROXY yangi versiyani ko'rsatishi bilan build uni tanlaydi"
+      - "Yo'q: build list go.mod'da talab qilingan versiyalardan tuziladi"
     answer: 3
     explain: "Reference: MVS deterministik, yangi versiya chiqishi build list'ni o'zgartirmaydi, shuning uchun lock fayl kerak emas. Darsda `go get example.com/lib@latest` lib ni v1.2.0 dan v1.3.0 ga ko'tardi va go.mod yangilandi."
   - q: "Kutubxonangiz `replace example.com/lib => ../libfork` yozgan va uni boshqa loyiha import qiladi. Boshqa loyiha buildida replace ishlaydimi?"
     options:
-      - "Yo'q: replace direktivalari faqat asosiy modulning go.mod faylida (yoki go.work da) ishlaydi, boshqa modullarda e'tiborga olinmaydi"
-      - "Ha, replace barcha iste'molchilarga o'tadi"
-      - "Faqat lokal yo'l bo'lsa"
-      - "Faqat go.sum da bo'lsa"
+      - "Yo'q: replace faqat asosiy modulning go.mod (yoki go.work) faylida ishlaydi"
+      - "Ha: kutubxonadagi replace uni import qilgan barcha loyihalarga ham o'tadi"
+      - "Ha, agar replace modul yo'liga emas, lokal katalog yo'liga qaratilgan bo'lsa"
+      - "Ha, agar almashtirilgan modul loyihaning go.sum faylida ham yozilgan bo'lsa"
     answer: 0
     explain: "go.dev/ref/mod: replace faqat asosiy modul go.mod faylida qo'llanadi va boshqa modullarda e'tiborga olinmaydi. Shuning uchun kutubxonaga replace yozib uni 'tuzatib' bo'lmaydi; iste'molchi o'zining go.mod faylida yozishi kerak."
   - q: "Modul `example.com/bad` v2.0.0 tegi bilan chiqarilgan, lekin go.mod ichida `module example.com/bad` (suffiks yo'q). `go get example.com/bad@v2.0.0` natijasi?"
     options:
-      - "Ishlaydi, versiya v2.0.0 bo'ladi"
-      - "Xato: `invalid version: should be v0 or v1, not v2`; v2 dan boshlab modul yo'li /v2 bilan tugashi kerak"
-      - "Ishlaydi, lekin ogohlantirish bilan"
-      - "Avtomatik /v2 qo'shiladi"
+      - "Ishlaydi: modul yo'li qanday yozilsa ham v2.0.0 o'rnatiladi"
+      - "Xato: `invalid version`, v2+ yo'li /v2 bilan tugashi shart"
+      - "Ogohlantirish bilan ishlaydi: versiya `+incompatible` bo'lib qoladi"
+      - "go buyrug'i yo'lga /v2 ni o'zi qo'shib, shu modulni o'rnatadi"
     answer: 1
     explain: "Reference: v2 dan boshlab modul yo'llari mos major suffiksga ega bo'lishi kerak (import compatibility rule). Darsda sintetik proksida aynan shu xato chiqdi. To'g'ri yo'l: `module example.com/lib/v2`, import ham `example.com/lib/v2`; v1 va v2 bir buildda birga yashashi mumkin."
   - q: "Kompaniyaning ichki moduli `corp.example.com/billing` ni public proksi va checksum DB ko'rmasligi kerak. Eng to'g'ri sozlama?"
@@ -54,10 +54,10 @@ quiz:
     explain: "GOPRIVATE modul yo'li prefikslarini private deb belgilaydi va GONOPROXY hamda GONOSUMDB uchun standart bo'ladi. GOPROXY=direct faqat proksidan voz kechadi, checksum DB sozlamasi (GONOSUMDB) alohida qoladi; GOSUMDB=off esa public modullar uchun ham tekshiruvni o'chiradi."
   - q: "Ikkita modulni bir vaqtda o'zgartiryapsiz: `tool` va `libw` (hali nashr qilinmagan). Qanday ishlaysiz va nima uchun?"
     options:
-      - "`replace` ni tool/go.mod ga yozib commit qilish: boshqalarga ham o'tadi"
-      - "libw ni tool papkasiga ko'chirish"
-      - "`go work init ./tool ./libw`: go.work ikkala modulni asosiy modullar qiladi, go.mod fayllarini o'zgartirmaydi"
-      - "GOFLAGS=-mod=mod o'rnatish"
+      - "`replace` ni tool/go.mod'ga yozib commit qilish: u boshqalarga ham o'tadi"
+      - "libw katalogini tool ichiga ko'chirib, uni oddiy paket sifatida ishlatish"
+      - "`go work init ./tool ./libw`: go.mod'larni o'zgartirmay birga ishlaysiz"
+      - "`GOFLAGS=-mod=mod` o'rnatish: go lokal libw katalogini o'zi topib oladi"
     answer: 2
     explain: "Darsdagi tajriba: workspace'siz tool `missing go.sum entry for module providing package example.com/libw` xatosi berdi (libw hali nashr qilinmagan), go.work bilan esa lokal nusxa ishladi. go.work lokal ishlab chiqish uchun, replace esa go.mod ga yoziladi va commit qilinsa shu modulni build qiladigan hamma uchun amal qiladi (lokal yo'l boshqa mashinada bo'lmasligi mumkin)."
 task:

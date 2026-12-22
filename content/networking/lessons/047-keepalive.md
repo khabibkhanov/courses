@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Tajribada NAT idle timeout'i 10 s edi. Mijoz bilan server 15 s jim turdi, server ma'lumot yubordi: mijoz 20 s kutib timeout oldi, server esa darhol ECONNRESET oldi. Nima bo'ldi?"
     options:
-      - "Server ilovasi ulanishni o'zi yopdi"
-      - "Mijoz kernel'i ma'lumotni qabul qildi, lekin ilovaga bermadi"
-      - "NAT jadvalidagi yozuv idle timeout bilan o'chdi; serverdan kelgan paket mijozga yo'naltirilmadi va NAT qurilmasining o'zi uni RST bilan qaytardi, mijoz hech narsa sezmadi"
-      - "Mijozning TCP keepalive'i serverni uzdi"
+      - "Server ilovasi jim turgan ulanishni o'z timeout'i bilan yopgan, mijoz FIN'ni ko'rmagan"
+      - "Mijoz kernel'i ma'lumotni qabul qildi, lekin jim turgan ilovaga uni yetkazib bermadi"
+      - "NAT yozuvi idle timeout bilan o'chgan; server paketiga NAT qurilmasi RST qaytargan"
+      - "Mijozning TCP keepalive probe'lari javobsiz qolib, ulanish mijoz tomonidan uzilgan"
     answer: 2
     explain: "Ichkaridan chiqqan oqim NAT'da yozuv yaratadi; yozuv idle timeout'dan keyin jimgina o'chadi, ikkala chekkaga FIN yoki RST ketmaydi. Keyin tashqaridan kelgan paket NAT'ning ommaviy manziliga tushadi va mos yozuv topilmaydi (bu laboratoriyada NAT qurilmasi o'zi RST yubordi). Mijoz esa bu paketni ko'rmagani uchun ESTABLISHED qolaveradi."
   - q: "Linux default'lari (tcp_keepalive_time 7200, tcp_keepalive_intvl 75, tcp_keepalive_probes 9) bilan SO_KEEPALIVE yoqilgan ulanishda peer yo'qolsa, kernel ulanishni qancha vaqtda o'lik deb hisoblaydi?"
     options:
-      - "75 soniyada"
-      - "7200 + 75 * 9 = 7875 soniya, ya'ni 2 soat 11 daqiqadan sal ko'proq"
-      - "9 * 75 = 675 soniya"
-      - "Hech qachon: keepalive faqat NAT uchun"
+      - "75 soniyada: birinchi javobsiz intervaldan keyin yopiladi"
+      - "7875 soniyada: 7200 + 75 * 9, ya'ni taxminan 2 soat 11 daqiqada"
+      - "675 soniyada: 9 * 75, chunki idle vaqti probe'lar bilan parallel sanaladi"
+      - "Hech qachon: keepalive NAT'ni yangilaydi, o'likni aniqlamaydi"
     answer: 1
     explain: "Birinchi probe 7200 s jimlikdan keyin ketadi, keyingi 8 tasi har 75 s da, to'qqizinchi javobsiz qolgach 75 s o'tib ulanish yopiladi (idle + interval * count). tcp.7 ham 11 daqiqa atrofida qo'shimcha deydi. Real NAT timeout'lari odatda 2 soatdan ancha qisqa, shuning uchun default'lar NAT'ni tirik saqlay olmaydi."
   - q: "NAT yozuvining idle timeout'i 60 s deb bilasiz va ulanish tirik qolishi kerak. Qaysi sozlama to'g'ri?"
@@ -38,26 +38,26 @@ quiz:
     explain: "Probe'lar NAT yozuvini faqat jimlik idle'dan oshgandagina yuboriladi; shuning uchun idle NAT timeout'idan kichik bo'lishi shart. Interval va count NAT'ni tirik saqlashda emas, o'lik peer aniqlashda ishlaydi (probe javobsiz qolganda). RFC 5382 faqat NAT uchun minimum talab, real qurilmalar uni sozlab qisqartiradi: tcp.7 ham bu haqda ogohlantiradi."
   - q: "Ushlashda TCP_KEEPIDLE = 4 s, TCP_KEEPINTVL = 2 s bo'lgan ulanishda probe'lar har ~4 s da ketdi (2 s da emas). Nega?"
     options:
-      - "Interval qiymati e'tiborga olinmadi"
-      - "Peer har probe'ga ACK bilan javob berdi, shuning uchun taymer idle'dan qayta boshlandi; interval faqat javobsiz probe'lardan keyin qo'llanadi"
-      - "NAT probe'larni kechiktirdi"
-      - "tcpdump vaqtlarni noto'g'ri ko'rsatdi"
+      - "Kernel 2 soniyalik intervalni e'tiborga olmadi, chunki u idle'dan kichik"
+      - "Har probe'ga ACK keldi va idle qayta sanaldi; interval javobsizlar uchun"
+      - "NAT har bir probe'ni 2 soniya ushlab turdi, shuning uchun oraliq 4 s bo'ldi"
+      - "tcpdump faqat javob olgan probe'larni, ya'ni har ikkinchisini ko'rsatdi"
     answer: 1
     explain: "Javob kelgach kernel ulanishni yana faol deb hisoblaydi va keyingi probe uchun to'liq idle kutadi. Interval faqat javob kelmagan probe'lar orasidagi masofa. Natijada tirik peer bilan trafik idle davrida bitta probe va bitta ACK."
   - q: "Kodda `new http.Agent({ keepAlive: true })` yozilgan. Bu TCP keepalive probe'lari yoqildi degani emasmi?"
     options:
-      - "Ha, ikkalasi bir narsa"
-      - "Yo'q, Agent keepAlive'i faqat server tomonda ishlaydi"
-      - "Yo'q, Agent'ning keepAlive'i HTTP ulanishni so'rovlar orasida pool'da ushlab qayta ishlatadi; TCP probe'lari alohida mexanizm (shu bilan birga Agent socket'ga probe sozlamalarini ham o'rnatadi)"
-      - "Ha, lekin faqat HTTPS uchun"
+      - "Ha, ikkalasi bir narsa: `keepAlive: true` faqat TCP probe'larini yoqadi"
+      - "Yo'q, Agent'ning keepAlive sozlamasi faqat server tomonida ishlaydi"
+      - "Yo'q, bu pool'da qayta ishlatish; probe alohida, Agent uni ham yoqadi"
+      - "Ha, lekin faqat HTTPS'da: TLS ulanishni probe'lar tirik saqlaydi"
     answer: 2
     explain: "HTTP keep-alive (ulanishni qayta ishlatish) va TCP keepalive (idle ulanishni tekshiruvchi probe) turli qatlamlar. Node.js hujjati Agent'ning keepAliveMsecs'i TCP Keep-Alive uchun boshlang'ich kechikish ekanini aytadi, ya'ni Agent ikkalasini birga o'rnatadi, lekin ular baribir ikki xil narsa. Agent keepAlive server tomonda emas, so'rov yuboruvchi tomonida."
   - q: "Simulyatorda NAT timeout'i 30 s, server 60 s jim turgandan keyin push yuboradi. Mijoz har 20 s da 1 baytlik heartbeat yozganda push yetib keldi, heartbeat'siz yetmadi. Sabab?"
     options:
-      - "Heartbeat NAT yozuvining 'oxirgi faollik' vaqtini yangilab turdi: har 20 s < 30 s, shuning uchun yozuv o'chmadi"
-      - "Heartbeat mijoz oynasini oshirdi"
-      - "Heartbeat serverning delayed ACK'ini o'chirdi"
-      - "Heartbeat TCP sequence raqamlarini yangiladi"
+      - "Heartbeat NAT yozuvini yangilab turdi: 20 s < 30 s"
+      - "Heartbeat mijozning qabul oynasini kattalashtirib turdi"
+      - "Heartbeat serverdagi delayed ACK'ni o'chirib qo'ydi"
+      - "Heartbeat eskirgan TCP sequence raqamlarini yangiladi"
     answer: 0
     explain: "NAT idle timeout'i oxirgi paketdan boshlab sanaladi; har paket (ma'lumot yoki ACK) yozuvni yangilaydi. Heartbeat intervali NAT timeout'idan kichik bo'lsa yozuv hech qachon eskirmaydi. Window, delayed ACK va sequence raqamlari bu holatga aloqasiz."
 task:
@@ -156,7 +156,7 @@ Probe javob olgach kernel ulanishni faol deb hisoblaydi va keyingi probe uchun y
 Bu atama bir nechta narsaga aytiladi, ularni adashtirmang:
 
 - **TCP keepalive** (shu dars): kernel'ning ma'lumotsiz probe'lari.
-- **HTTP keep-alive** (`Connection: keep-alive`, `http.Agent({ keepAlive: true })`): ulanishni keyingi so'rov uchun ochiq ushlab turish (75-dars). Bu probe yubormaydi; faqat pool'da ulanish saqlanadi. Server tomonda `server.keepAliveTimeout` shu bo'sh ulanishni qancha ushlashini belgilaydi (qiymati Node.js versiyasiga qarab o'zgargan, o'z versiyangiz hujjatidan tekshiring).
+- **HTTP keep-alive** (`Connection: keep-alive`, `http.Agent({ keepAlive: true })`): ulanishni keyingi so'rov uchun ochiq ushlab turish (75-dars). Uning asosiy vazifasi pool'da ulanishni saqlash; TCP probe'lar alohida mexanizm, lekin Node.js Agent'i pool'dagi socket'larda ularni ham yoqadi (`keepAliveMsecs`). Server tomonda `server.keepAliveTimeout` shu bo'sh ulanishni qancha ushlashini belgilaydi (qiymati Node.js versiyasiga qarab o'zgargan, o'z versiyangiz hujjatidan tekshiring).
 - **`socket.setTimeout(ms)`**: Node.js ilovasining idle taymeri; ms davomida socket'da faollik bo'lmasa `'timeout'` hodisasi chiqadi, lekin ulanish o'zi uzilmaydi (`end()` yoki `destroy()` ni o'zingiz chaqirasiz). Tarmoqqa hech narsa yubormaydi.
 - **Ilova heartbeat**: protokol darajasida ping/pong (WebSocket ping, gRPC keepalive, o'z `PING` xabaringiz). Bu oddiy ma'lumot, shuning uchun uni hamma oraliq qurilma (proxy, L7 load balancer) ko'radi.
 

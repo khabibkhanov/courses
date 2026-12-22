@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "Playbook'da `template` task butun env faylni yozadi, undan keyingi `lineinfile` task esa shu faylga `LOG_LEVEL=info` qo'shadi. Ikkinchi ishga tushirishda `PLAY RECAP` da `changed=2`. Sabab nima?"
     options:
-      - "Ansible har doim kamida ikkita `changed` beradi"
-      - "`lineinfile` modullari idempotent emas"
-      - "`template` har safar faylni qayta yozib qo'shilgan qatorni o'chiradi, `lineinfile` uni qaytaradi: ikki task bir faylga ega"
-      - "Handler ishga tushgani uchun"
+      - "Ansible `template` ishlatilgan playbook'da har doim kamida ikkita `changed` beradi"
+      - "`lineinfile` idempotent emas: qator bor bo'lsa ham uni har safar qayta qo'shadi"
+      - "`template` qo'shilgan qatorni o'chiradi, `lineinfile` esa uni yana qaytaradi"
+      - "Handler har ishga tushishda bajarilib, `PLAY RECAP`ga yana ikkita `changed` qo'shadi"
     answer: 2
     explain: "Shablon fayl mazmunini to'liq belgilaydi, shuning uchun `LOG_LEVEL` qatori yo'qoladi va `lineinfile` yana qo'shadi. Ikkala modul ham o'zi idempotent, lekin birgalikda hech qachon konvergent bo'lmaydi. Yechim: qatorni shablonning o'ziga qo'shish. Handler `changed` sonini oshirmaydi."
   - q: "`ansible.builtin.shell: echo \"migrated\" >> /var/log/migrations.log` task'i har ishga tushganda `changed` beradi. Qaysi o'zgartirish uni to'g'ri tuzatadi?"
     options:
-      - "`gather_facts: true` qo'yish"
-      - "Tasks'ni `ignore_errors: true` qilish"
-      - "`shell` o'rniga `command` yozish: u har doim idempotent"
-      - "`command` ga `creates:` bilan marker fayl berish yoki `changed_when` bilan natijani tavsiflash, yoki tayyor modul ishlatish"
+      - "`gather_facts: true` qo'yish: Ansible faylni oldindan o'qib, `ok` deydi"
+      - "Task'ga `ignore_errors: true` berish: shunda `changed` hisobga olinmaydi"
+      - "`shell`ni `command`ga almashtirish: `command` o'zi idempotent ishlaydi"
+      - "`creates:` yoki `changed_when` qo'shish, yoxud tayyor modul ishlatish"
     answer: 3
     explain: "Ansible `shell` va `command` buyruq nima qilishini bilmaydi, shuning uchun har safar `changed` deydi. `creates` marker fayl bor bo'lsa taskni o'tkazib yuboradi (real chiqishda ikkinchi ishga tushirishda `ok`). `command` ham xuddi shunday idempotent emas. `ignore_errors` va `gather_facts` bunga aloqasiz."
   - q: "`srv-9` da kimdir qo'lda `DEBUG=1` qo'ygan, playbook esa faqat `PORT` va `LOG_LEVEL` ni tasvirlaydi. Playbook ishga tushirilgandan keyin `DEBUG=1` ga nima bo'ladi?"
     options:
-      - "Qoladi: configuration management faqat tasvirlangan holatni tuzatadi, tasvirlanmagan narsaga tegmaydi"
-      - "O'chiriladi, chunki playbook butun faylni tozalaydi"
-      - "Ansible xato beradi"
-      - "Qoladi, lekin `changed` hisoblanadi"
+      - "Qoladi: playbook'da tasvirlanmagan sozlamaga Ansible umuman tegmaydi"
+      - "O'chadi: playbook faylni o'zi tasvirlagan holatga to'liq keltiradi"
+      - "Ansible noma'lum kalitni ko'rib, xato bilan ishni to'xtatadi"
+      - "Qoladi, lekin har ishga tushishda drift sifatida `changed` sanaladi"
     answer: 0
     explain: "Modul faqat o'zi tasvirlagan kalitni tekshiradi. `DEBUG` ro'yxatda yo'q, shuning uchun u qoladi va `ok`/`changed` sonida ko'rinmaydi. Bunday qoldiqlarni yo'qotish uchun alohida `state: absent` task yoki image'dan almashtirish kerak."
   - q: "Terraform'da `aws_instance` ning `user_data` ini o'zgartirib mavjud instance'ni cloud-init orqali qayta sozlashni kutdingiz, lekin hech narsa bo'lmadi. Eng ehtimoliy sabab?"
     options:
-      - "Terraform user-data'ni e'tiborsiz qoldiradi"
-      - "cloud-init modullari (`runcmd`, `write_files`, `packages`) asosan instance uchun bir marta ishlaydi, instance-id o'zgarmagan"
-      - "cloud-init faqat Ubuntu'da ishlaydi"
-      - "user-data hajmi chegaradan oshib ketgan, shuning uchun e'tiborsiz qoldirilgan"
+      - "Terraform `user_data` o'zgarishini e'tiborsiz qoldiradi va provayderga yubormaydi"
+      - "cloud-init modullari asosan bir marta ishlaydi, instance-id esa o'zgarmagan"
+      - "cloud-init Ubuntu'da ishlaydi, boshqa distributivlarda user-data o'qilmaydi"
+      - "user-data hajmi chegaradan oshgani uchun provayder yangi matnni jimgina tashlagan"
     answer: 1
     explain: "Modullarning chastotasi `PER_INSTANCE`: ular birinchi boot'da ishlaydi, instance-id o'zgarmaguncha qaytib ishga tushmaydi. cloud-init o'zgarishlarni yetkazish emas, instance'ni birinchi marta sozlash vositasi. Boshqa variantlar sababni to'g'ri ko'rsatmaydi: Terraform user-data'ni provayderga yuboradi, cloud-init ko'p distributivda ishlaydi, hajm chegarasi esa bu holatga aloqasiz."
   - q: "Immutable yondashuvda yangi AMI chiqdi va Terraform'da `ami` o'zgartirildi. `lifecycle { create_before_destroy = true }` bo'lsa plan va apply qanday bo'ladi?"
     options:
-      - "Eski instance joyida yangilanadi"
-      - "Avval eski instance'lar o'chadi, keyin yangilari yaratiladi (downtime bor)"
-      - "Plan `must be replaced` ko'rsatadi, apply esa avval yangi instance'larni yaratadi va keyingina eskilarini o'chiradi"
-      - "`ami` o'zgarishi planda ko'rinmaydi"
+      - "Eski instance yangi AMI bilan joyida yangilanadi va qayta yaratilmaydi"
+      - "Avval eski instance'lar o'chiriladi, keyin yangilari yaratiladi (downtime bilan)"
+      - "`must be replaced`: avval yangisi yaratiladi, keyin eskisi o'chiriladi"
+      - "`ami` o'zgarishi plan'da ko'rinmaydi, yangi instance'lar esa keyinroq oladi"
     answer: 2
     explain: "`ami` o'zgarishi joyida yangilanmaydi (`# forces replacement`). `create_before_destroy` tartibni o'zgartiradi: `+/-` belgisi va jurnalda `deposed object` eski nusxani anglatadi. Aks holda (default) avval o'chiriladi, keyin yaratiladi."
   - q: "Quyidagilardan qaysi servis immutable almashtirishga eng yomon mos?"
@@ -64,10 +64,10 @@ quiz:
     explain: "Immutable almashtirish ma'lumotni yo'qotmaslik uchun holatni serverdan ajratishni talab qiladi. Lokal diskdagi baza almashtirilsa, ma'lumot ketadi yoki ko'chirish kerak. Stateless servislar, worker'lar va statik nginx image'dan erkin almashtiriladi. Bazalar uchun boshqariladigan servis yoki alohida volume ishlatiladi."
   - q: "Ansible `--check --diff` bilan ishga tushirilganda nima qiladi?"
     options:
-      - "Playbook'ni haqiqatan bajaradi va keyin o'zgarishlarni ko'rsatadi"
-      - "Hech narsa o'zgartirmaydi: modullar o'zgarish bo'lishini hisoblaydi va fayl farqini (diff) ko'rsatadi"
-      - "Faqat sintaksisni tekshiradi, hostga ulanmaydi"
-      - "Handler'larni o'chirib, qolganini bajaradi"
+      - "Playbook'ni haqiqatan bajarib bo'lgach, qilingan o'zgarishlarni ko'rsatadi"
+      - "Hech narsani o'zgartirmaydi: bo'ladigan o'zgarish va diff'ni ko'rsatadi"
+      - "YAML sintaksisini tekshiradi va hostlarga ulanmasdan task'larni sanab beradi"
+      - "Handler'larni o'chirib qo'yib, qolgan task'larni bajaradi va diff chiqaradi"
     answer: 1
     explain: "Check rejimi o'zgartirishsiz 'nima o'zgarardi' ni hisoblaydi, `--diff` esa fayllar uchun farqni ko'rsatadi (real chiqishda `-PORT=9999` qatori). Sintaksis uchun `--syntax-check` alohida. Haqiqiy bajarish `--check`siz bo'ladi."
 task:

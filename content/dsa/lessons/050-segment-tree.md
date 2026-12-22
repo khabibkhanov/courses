@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Segment tree'da [l, r] oraliq yig'indisi so'ralganda nega O(log n) tugun ko'riladi?"
     options:
-      - "Har bir elementga alohida tugun bor, shuning uchun r - l + 1 tugun ko'riladi"
-      - "Har bir darajada oraliqni qisman kesadigan tugunlar ko'pi bilan ikkita, shuning uchun har daraja uchun ko'pi bilan to'rtta tugun ko'riladi; darajalar soni log n"
-      - "Daraxt tasodifiy balanslanadi"
-      - "So'rov faqat ildizni ko'radi"
+      - "Har elementga alohida barg bor va oraliqdagi barglarning soni log n bo'ladi"
+      - "Har darajada ko'pi bilan to'rtta tugun ko'riladi, darajalar soni esa log n atrofida"
+      - "Daraxt so'rovlar paytida tasodifiy balanslanib, kutilgan yo'l log n bo'ladi"
+      - "Ildizda butun massiv yig'indisi turadi, javob undan log n ta ayirishda chiqadi"
     answer: 1
     explain: "So'rov oralig'ining chap va o'ng chegarasi har darajada bitta tugundan o'tadi; oralig'i so'rovga to'liq kirgan tugunlarda to'xtaymiz, ichiga kirmaganlarda ham. Shu sabab har bir darajada kengayadigan tugun ko'pi bilan ikkita, ko'rilgan tugun ko'pi bilan to'rtta. Daraxt balandligi log n bo'lgani uchun jami O(log n)."
   - q: "Rekursiv segment tree uchun massiv uzunligi odatda 4n olinadi, 2n emas. Nega?"
     options:
-      - "Har tugun to'rt qiymat saqlaydi"
-      - "4n - cp-algorithms'da ham, Competitive Programmer's Handbook'da ham qat'iy talab"
-      - "Faqat n ikkining darajasi bo'lganda 2n yetadi"
-      - "Tugunlar 2v va 2v + 1 bilan raqamlanadi; n ikkining darajasi bo'lmasa oxirgi daraja to'liq emas va balandlik ceil(log2 n) ga yetadi, indekslar 2n dan katta bo'ladi, lekin 4n dan kichik"
+      - "Har tugun to'rtta qiymat saqlaydi: yig'indi, min, max va lazy tag uchun"
+      - "Lazy propagation qo'shilganda har bir tugunga ikkinchi nusxa kerak bo'ladi"
+      - "2n - 1 ta tugun aslida 4n ga yaqin, chunki har bargning ikki null bolasi bor"
+      - "2v, 2v+1 raqamlashda n ikki darajasi bo'lmasa indeks 2n dan oshishi mumkin"
     answer: 3
     explain: "Tugunlar soni 2n - 1 ta, lekin 1-asosli heap tartibidagi indekslash bilan oxirgi daraja to'liq bo'lmasa indekslar orasida bo'shliqlar qoladi. Eng katta indeks 2^(ceil(log2 n) + 1) dan kichik, bu esa 4n dan kichik. Shuning uchun 4n xavfsiz chegara. Bu 'tarixiy odat' emas, chegarani isbotlash mumkin; n ikkining darajasi bo'lsa 2n yetishi to'g'ri."
   - q: "Segment tree har bir tugunda bitta qiymat saqlaydi va qiymat bolalar qiymatlaridan birlashtiriladi. Quyidagilardan qaysi so'rov shu usul bilan to'g'ridan-to'g'ri yechilmaydi?"
     options:
-      - "Oraliqdagi median: ikki bo'lakning mediani butun oraliq medianasini aniqlamaydi"
-      - "Oraliq yig'indisi"
-      - "Oraliq minimumi"
-      - "Oraliq EKUB (gcd)"
+      - "Oraliqdagi median: ikki bo'lakning mediani butun javobni bermaydi"
+      - "Oraliq yig'indisi: bo'laklar yig'indisidan butunini olib bo'lmaydi"
+      - "Oraliq minimumi: min'ning teskari amali yo'qligi xalaqit beradi"
+      - "Oraliq EKUB (gcd): bo'laklar gcd'sidan butun gcd kelib chiqmaydi"
     answer: 0
     explain: "Yig'indi, minimum va gcd assotsiativ amallar: chap va o'ng bo'lak natijalaridan butun natija olinadi. Median bunday emas: ikkita bo'lak medianasi bilishdan butun medianani topib bo'lmaydi (har bir bo'lakning butun tarkibi kerak). Bunday so'rovlar uchun murakkabroq tuzilmalar (merge sort tree, persistent tree) kerak."
   - q: "Lazy propagation bilan oraliqqa qo'shish va yig'indi so'rovi bor. 4 elementli nol massivda add(0, 3, +1), keyin sum(0, 1). Tag'ni bolalarga tushirishni (push) unutsak natija nima bo'ladi?"
     options:
-      - "2: to'g'ri natija"
-      - "4: butun massiv yig'indisi"
-      - "0: ildizdagi lazy tag chap bolaga o'tmagan, chap bolaning yig'indisi eski qiymatda qoladi"
-      - "1"
+      - "2: to'g'ri natija, chunki ildiz yig'indisi yangilangan"
+      - "4: ildizdagi butun massiv yig'indisi qaytib keladi"
+      - "0: tag bolaga o'tmay, chap bola eski qiymatda qoladi"
+      - "1: tag'ning yarmi chap bolaga o'z-o'zidan hisoblanadi"
     answer: 2
     explain: "add(0, 3) oraliqni to'liq qoplagan ildizda to'xtaydi: ildiz yig'indisi 4 bo'ladi va lazy tag qoladi, bolalar yangilanmaydi. Keyin sum(0, 1) chap bolaga tushadi; push qilinmasa chap bola hali 0 deb hisoblaydi va 0 qaytadi. To'g'ri javob 2. Query'dan oldin ham, update'dan oldin ham bolalarga tushirish shart."
   - q: "Massiv o'zgarmaydi va faqat oraliq yig'indi so'rovlari bor (10^6 ta). Qaysi yechim eng mos?"
     options:
-      - "Segment tree: har so'rov O(log n)"
-      - "Prefix sum massivi (12-dars): qurish O(n), har so'rov O(1)"
-      - "Har so'rovda sikl: O(n)"
-      - "Segment tree lazy propagation bilan"
+      - "Segment tree: har bir so'rovga O(log n) da javob beradi"
+      - "Prefix sum massivi: O(n) da quriladi, har so'rov esa O(1) bo'ladi"
+      - "Har so'rovda oraliq bo'ylab oddiy sikl: O(n), xotirasiz"
+      - "Lazy propagation'li segment tree: so'rovlarni kechiktiradi"
     answer: 1
     explain: "Yangilanish yo'q bo'lsa prefix sum eng sodda va tez: so'rov prefix[r + 1] - prefix[l]. Segment tree faqat yangilanish ham bo'lganda kerak. Sikl 10^6 so'rov * O(n) bo'lib sekin, lazy propagation esa oraliqli yangilanish uchun va bu yerda ortiqcha."
   - q: "n ta elementdan segment tree qurish murakkabligi va nega?"
     options:
-      - "O(n log n): har element ildizgacha ko'tariladi"
-      - "O(log n)"
-      - "O(n^2)"
-      - "O(n): 2n - 1 ta tugun, har birini bolalaridan bitta birlashtirish bilan hisoblaymiz"
+      - "O(n log n): har bir elementning qiymati ildizgacha alohida ko'tariladi"
+      - "O(log n): daraxt balandligi log n, har sathda bitta birlashtirish bajariladi"
+      - "O(n^2): har ichki tugun o'z oralig'idagi elementlarni qaytadan qo'shib chiqadi"
+      - "O(n): 2n - 1 ta tugunning har biri bitta birlashtirishda hisoblanadi"
     answer: 3
     explain: "Daraxtda 2n - 1 ta tugun bor (n barg va n - 1 ichki tugun). Rekursiv qurish har tugunga bitta marta kiradi va ichki tugunda bitta combine bajaradi: O(n). O(n log n) bo'lardi, agar elementlarni bittadan update bilan qo'shsak."
 task:

@@ -16,34 +16,34 @@ sources:
 quiz:
   - q: "Kimdir konfiguratsiyaga `172.32.5.9` ni ichki (private) manzil deb yozdi. Bu to'g'rimi?"
     options:
-      - "Ha, 172.0.0.0/8 ning hammasi private"
-      - "Yo'q, RFC 1918 private bloki 172.16.0.0/12, ya'ni 172.16.0.0 dan 172.31.255.255 gacha; 172.32.5.9 ochiq Internet manzili"
-      - "Yo'q, 172 bilan boshlanadigan manzillar faqat link-local uchun"
-      - "Ha, faqat 172.32.0.0/16 private"
+      - "Ha: 172 bilan boshlanadigan butun 172.0.0.0/8 bloki private hisoblanadi"
+      - "Yo'q: private blok 172.16.0.0/12, 172.31.255.255 gacha"
+      - "Yo'q: 172 bilan boshlanadigan manzillar link-local uchun ajratilgan"
+      - "Ha: private blok 172.32.0.0/16, undan oldingi 172 manzillari public"
     answer: 1
     explain: "/12 mask ikkinchi oktetning yuqori 4 bitini tarmoq qismi qiladi: 16 dan 31 gacha 16 ta /16. 172.32.x.x allaqachon undan tashqarida va global manzil. Matn bo'yicha '172.' bilan boshlanishini tekshirish keng tarqalgan xato."
   - q: "Uy router'ining WAN interfeysida `100.64.12.5` manzil ko'rinyapti. Uydan tashqaridan serverga ulanish uchun port forwarding sozlandi, lekin ishlamayapti. Sabab nima?"
     options:
-      - "100.64.12.5 private manzil, shuning uchun port forwarding umuman ishlamaydi"
-      - "Router noto'g'ri mask oldi"
-      - "Provayder IPv6 ishlatyapti"
-      - "100.64.0.0/10 CGNAT uchun ajratilgan: manzil provayderning NAT qurilmasi orqasida, tashqi dunyo uchun ko'rinadigan manzil bu yerda emas, ko'p abonent bitta public manzilni bo'lishadi; forwarding'ni provayder tomonida qilib bo'lmaydi"
+      - "100.64.12.5 uydagi LAN'ning private manzili, shuning uchun forwarding hech qachon ishlamaydi"
+      - "Router WAN'da noto'g'ri mask olgan, shuning uchun kiruvchi paketlar LAN tomonga o'tmayapti"
+      - "Provayder IPv6 ishlatyapti, port forwarding unga qo'llanmaydi"
+      - "Bu CGNAT manzili: public IP esa provayderning NAT qurilmasida turibdi"
     answer: 3
     explain: "RFC 6598 shared address space'i provayderning carrier-grade NAT'i va abonent CPE'si orasidagi link uchun. Public manzil CGN'da, uni abonent boshqarmaydi, shuning uchun kiruvchi ulanishlar CPE'ga yetmaydi. Yechimlar: provayderdan public manzil olish, outbound ulanadigan tunnel/relay (reverse proxy, VPN) yoki IPv6."
   - q: "Server `dmesg` da `IPv4: martian source 192.0.2.2 from 127.0.0.1, on dev eth0` qatorini yozdi (log_martians yoqilgan). Bu nima degani?"
     options:
-      - "Interfeysga manbasi 127.0.0.1 bo'lgan paket keldi; loopback manzil tashqi interfeysda bo'lmasligi kerak, yadro uni martian (mumkin bo'lmagan manba) deb tashladi: spoofing yoki noto'g'ri sozlangan qurilma belgisi"
-      - "Server o'ziga o'zi ulandi, bu normal"
-      - "Router 127.0.0.1 ga marshrut topa olmadi"
-      - "Interfeysda ikki xil MAC bor"
+      - "Tashqi interfeysga 127.0.0.1 manbali paket kelgan va martian deb tashlangan"
+      - "Server o'ziga o'zi ulangan, bunday paket normal holat"
+      - "Router 127.0.0.1 manziliga marshrut topa olmagan va paketni serverga qaytarib yuborgan"
+      - "eth0 da ikkita qurilma bir xil MAC ishlatayotgani uchun manba manzili 127.0.0.1 bo'lib qolgan"
     answer: 0
     explain: "RFC 1122: 127.x.y.z manzillar host'dan tashqariga chiqmasligi kerak, shuning uchun tashqi interfeysdan kelgan 127.0.0.1 manbali paket noto'g'ri. Linux uni jim tashlaydi; log_martians yoqilgan bo'lsa shu qator chiqadi (laboratoriyada xuddi shunday olindi). 'O'ziga o'zi ulandi' holati loopback interfeysida bo'ladi, eth0 da emas."
   - q: "Yangi server yoqildi, `ip addr` da eth0 da `169.254.31.7/16` ko'rinyapti, DHCP manzili yo'q. Bu nimani anglatadi?"
     options:
-      - "Server cloud provayderidan maxsus manzil oldi"
-      - "Server Internet'ga NAT orqali chiqadi"
-      - "DHCP serveridan javob olinmadi, host RFC 3927 bo'yicha o'ziga link-local manzil tanladi; bu manzil bilan faqat shu link'dagi qo'shnilarga yetish mumkin, router orqali emas"
-      - "Interfeys loopback rejimiga o'tdi"
+      - "Cloud provayder serverga ichki xizmatlari uchun maxsus doimiy manzil ajratgan"
+      - "Server Internet'ga provayderning NAT'i orqali chiqishga tayyor manzil olgan"
+      - "DHCP javobi olinmagan: host o'ziga faqat shu link'da ishlaydigan manzil tanlagan"
+      - "Interfeys loopback rejimiga o'tgan va paketlar serverning o'ziga qaytadi"
     answer: 2
     explain: "Link-local 169.254/16 avtomatik tanlanadi (ARP probe orqali band emasligi tekshiriladi) va router uni uzatmaydi. Odatda bu DHCP muammosi alomati: server, relay yoki L2 ulanishni tekshirish kerak (25-dars). Provayder maxsus manzil bermagan, NAT esa bu manzilda ishlamaydi."
   - q: "Bitta mashinada ikki mikroservis ham 8080 portda tinglashi kerak, ikkalasi faqat shu mashinaning o'zi uchun. Qaysi yechim ishlaydi?"
@@ -56,10 +56,10 @@ quiz:
     explain: "Linux'da 127.0.0.0/8 ning hammasi lokal manzil (`ip route show table local` da `local 127.0.0.0/8 dev lo`), shuning uchun har xil 127.x.y.z manzillarda bir xil port tinglash mumkin. 127.0.0.1 faqat eng ko'p ishlatiladigani. 0.0.0.0 'hamma interfeys' degani va loopback bilan cheklamaydi."
   - q: "Perimetr firewall'iga Internet tomondan kelgan paketda manba `10.1.2.3`. Nega bunday paketni tashlash tavsiya qilinadi?"
     options:
-      - "Private manzillar Internet'da ishlamaydi, ularning yo'li yo'q va javob shu tarmoqqa qaytmaydi, shuning uchun bu paket yo spoofing, yo noto'g'ri sozlangan qurilma izi; RFC 1918 bunday manzillar tashkilotlararo link'larda uzatilmasligini aytadi"
-      - "Chunki 10.0.0.0/8 faqat IPv6 uchun"
-      - "Chunki paket juda katta bo'ladi"
-      - "Chunki TTL ishlamaydi"
+      - "Private manba manzili Internet'da yo'naltirilmaydi: bu spoofing yoki noto'g'ri sozlama belgisi"
+      - "10.0.0.0/8 bloki IPv6 uchun ajratilgan, IPv4 paketda bunday manba bo'lishi mumkin emas"
+      - "Private manbali paketlar MTU'dan katta bo'ladi va ichki tarmoqda fragmentatsiya keltiradi"
+      - "Private manbali paketlarda TTL kamaymaydi, shuning uchun ular tarmoqda cheksiz aylanadi"
     answer: 0
     explain: "Private manbadan Internet orqali kelgan paket shubhali: manzil global noyob emas, shuning uchun javob yo'q yoki boshqa joyga ketadi. Bunday filtrlash (bogon/martian filtri) spoofing'dan himoya qiladigan oddiy qatlam. Mashinaning o'z ichki tarmog'idagi 10.x manbalari esa ichki interfeysda normal."
 task:

@@ -20,52 +20,52 @@ sources:
 quiz:
   - q: "Dasturchi `DB_URL` ichidagi parolni kod faylidan olib tashlab, yangi commit yubordi. Parol eski commit'larda qoldi. Qaysi gap to'g'ri?"
     options:
-      - "Muammo hal bo'ldi, chunki joriy kodda parol yo'q"
-      - "Parol hamon sizgan hisoblanadi: tarixga kirishi bor har kim uni o'qiydi, shuning uchun uni rotatsiya qilish kerak"
-      - "Faqat repozitoriyni private qilish kifoya"
-      - "Parolni base64 bilan kodlab qaytarish kifoya"
+      - "Muammo hal bo'ldi: joriy kodda parol yo'q, eski versiya esa ishga tushmaydi"
+      - "Parol hamon sizgan hisoblanadi: uni albatta tezda rotatsiya qilish kerak"
+      - "Repozitoriyni private qilish kifoya: tarix begonalarga butunlay yopiladi"
+      - "Parolni base64 bilan kodlab, yana bitta commit yuborish bilan hal bo'ladi"
     answer: 1
-    explain: "Git tarixi eski versiyalarni saqlaydi. Sizgan secret'ni kodan o'chirish uni bekor qilmaydi; haqiqiy tuzatish rotatsiya va revocation (cheat sheet 2.7)."
+    explain: "Git tarixi eski versiyalarni saqlaydi va tarixga kirishi bor har kim parolni o'qiydi. Sizgan secret'ni koddan o'chirish uni bekor qilmaydi; haqiqiy tuzatish rotatsiya va revocation (cheat sheet 2.7)."
   - q: "Cheat sheet bo'yicha dynamic secrets nima uchun statik credential'dan yaxshi?"
     options:
-      - "Ular hech qachon tugamaydi"
-      - "Ular butun tashkilot uchun bitta umumiy qiymat"
-      - "Ularni dasturchilar yoddan biladi"
-      - "Ilova ishga tushganda yangi credential oladi, qisqa lease muddati bor va kerak bo'lmaganda revoke qilinadi, shuning uchun o'g'irlangan qiymat qisqa vaqt ishlaydi"
+      - "Ularning muddati tugamaydi, shuning uchun rotatsiya qilish kerak bo'lmaydi"
+      - "Butun tashkilot bitta umumiy qiymatni ishlatib, uni markazdan o'zgartiradi"
+      - "Ularni dasturchi qo'lda yaratadi va hech qayerga yozmasdan yodda saqlaydi"
+      - "Qisqa muddatli va revoke qilinadi: o'g'irlangan qiymat uzoq ishlamaydi"
     answer: 3
-    explain: "Dynamic secrets credential qayta ishlatilish yuzasini kamaytiradi: qisqa lease va kerak bo'lmaganda revocation. Ilovani qayta ishga tushirish o'g'irlangan credential'ni o'zi bekor qilmaydi."
+    explain: "Dynamic secrets: ilova ishga tushganda yangi credential oladi, qisqa lease muddati bor va kerak bo'lmaganda revoke qilinadi, bu credential qayta ishlatilish yuzasini kamaytiradi. Ilovani qayta ishga tushirish o'g'irlangan credential'ni o'zi bekor qilmaydi."
   - q: "GitHub Actions'da repozitoriy secretlari haqida qaysi gap manbaga mos?"
     options:
-      - "Repozitoriyga yozish huquqi bor har kim repozitoriydagi barcha secretlarni o'qiy oladi, shuning uchun workflow credential'lari eng kam huquqli bo'lishi kerak"
-      - "Secretlar faqat admin tomonidan o'qiladi"
-      - "Log redaction har qanday o'zgartirilgan qiymatni ham yashiradi"
-      - "Uchinchi tomon action secretlarga kira olmaydi"
+      - "Write huquqi bor har kim barcha repozitoriy secretlarini o'qiy oladi"
+      - "Secret qiymatini workflow'da ham faqat repozitoriy admini o'qiy oladi"
+      - "Log redaction har qanday o'zgartirilgan yoki kodlangan qiymatni ham yashiradi"
+      - "Uchinchi tomon action job'ga berilgan secretlarni hech qanday yo'l bilan ko'rmaydi"
     answer: 0
-    explain: "Secure use sahifasi: write access bor foydalanuvchi barcha repozitoriy secretlarini o'qiy oladi; redaction aniq mos kelishga tayanadi va kafolatlanmaydi; buzilgan action barcha secretlarga ega bo'ladi."
+    explain: "Secure use sahifasi: write access bor foydalanuvchi barcha repozitoriy secretlarini o'qiy oladi, shuning uchun workflow credential'lari eng kam huquqli bo'lishi kerak; redaction aniq mos kelishga tayanadi va kafolatlanmaydi; buzilgan action barcha secretlarga ega bo'ladi."
   - q: "Cheat sheet 3.2 bo'yicha CI/CD'da eng tavsiya etilgan yondashuv qaysi?"
     options:
-      - "Production secretlarini CI o'zgaruvchilariga qo'yish"
-      - "Runtime secretlarini pipeline orqali o'tkazmaslik: ilova platforma identifikatori bilan secretni runtime'da secrets manager'dan o'zi oladi"
-      - "Secretni `.env` faylga yozib image'ga qo'shish"
-      - "Hamma servis uchun bitta umumiy kalit"
+      - "Production secretlarini CI o'zgaruvchilariga yozib qo'yib, deploy paytida uzatish"
+      - "Ilova secretni runtime'da platforma identifikatori orqali o'zi oladi"
+      - "Secretni build paytida `.env` faylga yozib, image ichiga qo'shib yuborish"
+      - "Hamma servis va muhit uchun bitta umumiy kalitni pipeline'da saqlash"
     answer: 1
-    explain: "Eng ma'qul yondashuv: pipeline ilovani platforma identifikatori bilan deploy qiladi, ilova esa secretni runtime'da o'zi oladi. Bu build infratuzilmasini production secretlaridan ajratadi."
+    explain: "Eng ma'qul yondashuv: runtime secretlari pipeline orqali o'tmaydi. Pipeline ilovani platforma identifikatori bilan deploy qiladi, ilova esa secretni runtime'da o'zi oladi. Bu build infratuzilmasini production secretlaridan ajratadi."
   - q: "Quyidagilardan qaysi biri Docker image'ga secret uzatishning noto'g'ri usuli?"
     options:
-      - "Build secret mount"
-      - "SSH mount"
-      - "Runtime'da orchestrator orqali berish"
-      - "Dockerfile'da `ARG` yoki `ENV` bilan berish: u yakuniy image'da qoladi"
+      - "`RUN --mount=type=secret` bilan build secret mount qilish"
+      - "`RUN --mount=type=ssh` orqali build paytida SSH kalitni ulash"
+      - "Konteyner ishga tushganda orchestrator orqali secretni berish"
+      - "`ARG` yoki `ENV` bilan berish: qiymat image'da qolib ketadi"
     answer: 3
     explain: "Docker hujjati: build argument va environment variable secretlar uchun mos emas, chunki yakuniy image'da qoladi. Secret mount va SSH mount ishlatiladi."
   - q: "Secret scanning haqida qaysi gap to'g'ri?"
     options:
-      - "Bitta skaner hammasini topadi, ikkinchisi kerak emas"
-      - "Faqat production repozitoriyda kerak"
-      - "Commit'dan oldin (pre-commit) ham, CI'da ham ishlatiladi; bir nechta vosita natijalarini solishtirish bo'shliqlarni ko'rsatadi; topilgan secret baribir rotatsiya qilinadi"
-      - "Topilgan secret'ni .gitignore'ga qo'shish yetarli"
+      - "Bitta yaxshi skaner hamma secretni topadi, ikkinchi vosita ortiqcha bo'ladi"
+      - "U production repozitoriyda kerak, boshqa joyda skanerlash befoyda"
+      - "Pre-commit va CI'da ishlatiladi; topilgani baribir rotatsiya qilinadi"
+      - "Topilgan secretli faylni `.gitignore` ga qo'shib qo'yish muammoni yopadi"
     answer: 2
-    explain: "Cheat sheet 8.1: developer darajasida pre-commit, bir nechta vosita. Skaner faqat aniqlaydi; sizgan secret'ni bekor qilish uchun rotatsiya va revocation kerak."
+    explain: "Cheat sheet 8.1: developer darajasida pre-commit, bir nechta vosita, natijalarni solishtirish bo'shliqlarni ko'rsatadi. Skaner faqat aniqlaydi; sizgan secret'ni bekor qilish uchun rotatsiya va revocation kerak."
 task:
   title: "Secret skaneri: kod fayllarida sizgan qiymatlarni topish"
   prompt: |

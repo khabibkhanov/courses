@@ -4,10 +4,10 @@
     {
       "q": "Sahifada `<!doctype html>` qatori unutilgan. Nima bo'ladi?",
       "options": [
-        "Brauzer sahifani ko'rsatmaydi va xato chiqaradi",
-        "Brauzer quirks mode ga o'tadi: eski brauzerlarning xatti-harakati taqlid qilinadi va CSS ba'zi joylarda boshqacha ishlaydi",
-        "Faqat `<title>` ko'rinmay qoladi",
-        "Sahifa UTF-8 o'rniga ASCII da o'qiladi"
+        "Brauzer sahifani ko'rsatishdan bosh tortib, HTML parse xatosini chiqaradi",
+        "Brauzer quirks mode'ga o'tadi va CSS ba'zi joylarda boshqacha ishlay boshlaydi",
+        "Sahifa odatdagidek chiziladi, faqat `<title>` matni varaqda ko'rinmaydi",
+        "Sahifa UTF-8 o'rniga ASCII'da o'qilib, maxsus harflar buzilib chiqadi"
       ],
       "answer": 1,
       "why": "Doctype brauzerga standart rejimni yoqishni aytadi. Usiz `document.compatMode` `BackCompat` bo'ladi, ya'ni quirks mode."
@@ -48,10 +48,10 @@
     {
       "q": "Ro'yxatdan o'tish formasida `age` maydoni `type=\"number\" min=\"16\" required` bilan himoyalangan. Server kodi `age` ni tekshirmasdan bazaga yozadi. Bu nega xavfli?",
       "options": [
-        "Xavfli emas: brauzer 16 dan kichik qiymatni yubormaydi",
-        "Faqat eski brauzerlarda xavfli, zamonaviylari validatsiyani majburiy bajaradi",
-        "Xavfli, chunki `type=\"number\"` kasr sonlarni o'tkazib yuboradi, boshqa holatlar esa xavfsiz",
-        "So'rovni curl bilan yoki `novalidate` bilan yuborish mumkin, brauzer tekshiruvi butunlay chetlab o'tiladi"
+        "Xavfli emas: brauzer 16 dan kichik qiymatli formani serverga yubormaydi",
+        "Eski brauzerlarda xavfli, zamonaviylari validatsiyani chetlatishga yo'l qo'ymaydi",
+        "Xavfi kasr sonlarda xolos: `min=\"16\"` qolgan noto'g'ri qiymatlarni to'sadi",
+        "So'rovni curl bilan yuborib, brauzer tekshiruvini chetlab o'tish mumkin"
       ],
       "answer": 3,
       "why": "Brauzer validatsiyasi foydalanuvchi nazoratidagi qulaylik. Server har bir qiymatni qaytadan tekshirishi shart."
@@ -59,10 +59,10 @@
     {
       "q": "`<label for=\"mail\">Email</label><input name=\"mail\" type=\"email\">` - nima noto'g'ri?",
       "options": [
-        "Hech narsa: `for` maydonning `name` iga bog'lanadi",
-        "`for` maydonning `id` siga ishora qiladi, `input` da esa `id=\"mail\"` yo'q, shuning uchun label bog'lanmagan",
-        "`label` maydondan keyin yozilishi kerak",
-        "`type=\"email\"` bilan `label` ishlatib bo'lmaydi"
+        "Xato yo'q: `for` qiymati maydonning `name` atributiga bog'lanadi",
+        "`for` `id` ga ishora qiladi, maydonda esa `id=\"mail\"` yo'q",
+        "`label` maydonga bog'lanishi uchun `input` dan keyin yozilishi kerak",
+        "`type=\"email\"` maydoniga `label` emas, `placeholder` qo'yiladi"
       ],
       "answer": 1,
       "why": "`label for` qiymati `id` bilan solishtiriladi. Bog'lanmagan label ekran o'quvchiga maydon nomini bermaydi va bosilganda maydonni tanlamaydi."
@@ -70,10 +70,10 @@
     {
       "q": "Forma ichida \"Parolni ko'rsatish\" tugmasi `<button>Ko'rsatish</button>` deb yozilgan. Unga bosilganda forma yuborilib ketyapti. Sabab?",
       "options": [
-        "JavaScript xatosi",
-        "Brauzer har qanday tugmani submit deb hisoblaydi va buni o'zgartirib bo'lmaydi",
-        "Forma ichidagi `type` siz `button` sukut bo'yicha `type=\"submit\"`; `type=\"button\"` yozish kerak",
-        "Tugma `form` dan tashqarida bo'lishi kerak"
+        "JavaScript'da xato bor va shu sababli brauzer formani o'zi yuboradi",
+        "Brauzer har qanday tugmani submit deb oladi, buni o'zgartirib bo'lmaydi",
+        "Forma ichida `type` siz `button` sukut bo'yicha submit bo'ladi",
+        "Tugma `form` ichida turibdi; `type` yozilsa ham uni tashqariga chiqarish kerak"
       ],
       "answer": 2,
       "why": "Forma bilan bog'langan `button` ning sukut bo'yicha turi `submit`. Yordamchi tugmalar `type=\"button\"` bo'lishi kerak."
@@ -92,10 +92,10 @@
     {
       "q": "Saytdagi logotip rasmi bosh sahifaga havola ichida yagona element: `<a href=\"/\"><img src=\"logo.png\" alt=\"?\"></a>`. `alt` ga nima yozish to'g'ri?",
       "options": [
-        "Bo'sh `alt=\"\"`, chunki logotip bezak",
-        "\"logo.png\"",
-        "\"Ko'k fondagi oq harfli logotip\"",
-        "\"Bosh sahifa\" - havola qayerga olib borishi"
+        "`alt=\"\"`, chunki logotip rasmi bezak hisoblanadi",
+        "\"logo.png\", ya'ni rasm faylining aniq nomi",
+        "\"Ko'k fondagi oq harfli logotip\" tavsifi",
+        "\"Bosh sahifa\", ya'ni havola manzili"
       ],
       "answer": 3,
       "why": "Havola ichidagi yagona rasmning `alt` i havolaning nomi bo'ladi. Bo'sh `alt` bilan havola nomsiz qoladi."
@@ -103,13 +103,13 @@
     {
       "q": "`<input pattern=\"[0-9]{4}\" value=\"12345\">` maydoni uchun `validity.patternMismatch` qanday?",
       "options": [
-        "false, chunki qiymat ichida 4 ta raqam bor",
-        "true, chunki pattern butun qiymatga mos kelishi kerak (`^` va `$` avtomatik qo'shiladi)",
-        "false, chunki pattern faqat `required` bilan birga ishlaydi",
-        "true, chunki `pattern` faqat harflar uchun"
+        "false, chunki qiymat ichida ketma-ket 4 ta raqam bor",
+        "true, chunki pattern butun qiymatga mos kelishi kerak",
+        "false, chunki pattern `required` bo'lgandagina tekshiriladi",
+        "true, chunki `pattern` raqamlarni emas, harflarni tekshiradi"
       ],
       "answer": 1,
-      "why": "`pattern` qiymatning bir qismini emas, butun qiymatni tekshiradi. 5 ta raqam `[0-9]{4}` ga butunlay mos kelmaydi."
+      "why": "`pattern` qiymatning bir qismini emas, butun qiymatni tekshiradi (`^` va `$` avtomatik qo'shilgandek). 5 ta raqam `[0-9]{4}` ga butunlay mos kelmaydi."
     }
   ]
 }

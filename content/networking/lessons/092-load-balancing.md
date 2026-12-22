@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "10 ta backend'li pool'da balans `hash(klient IP) % 10` bilan qilinadi. Bitta backend health check'dan o'tmay chiqarib tashlandi va endi `% 9` ishlatiladi. Klientlarning qancha qismi boshqa backend'ga o'tadi?"
     options:
-      - "Faqat o'sha backend'ga tegishli 10% klient"
-      - "Deyarli hammasi, chunki 9 ga bo'lgandagi qoldiq 10 ga bo'lgandagi qoldiqqa deyarli hamma kalitda mos kelmaydi (laboratoriyada 90%)"
-      - "Hech kim, chunki hash funksiyasi o'zgarmadi"
-      - "50%: yarmi bir tomonga, yarmi boshqasiga"
+      - "Faqat o'sha backend'ga tegishli 10% klient, qolganlari joyida qoladi"
+      - "Deyarli hammasi: `% 9` va `% 10` qoldiqlari ko'pincha teng emas"
+      - "Hech kim: hash funksiyasi va klient IP o'zgarmagani uchun tanlov saqlanadi"
+      - "Taxminan 50%: juft hash'li klientlar qoladi, toq hash'lilari ko'chadi"
     answer: 1
     explain: "Kalit yangi backend'ga o'tmasligi uchun `h % 10 == h % 9` bo'lishi kerak, bu 10 ta kalitdan faqat bittasida ro'y beradi. Shuning uchun keshi yoki sessiyasi backend'da turgan tizimda bitta backend tushishi deyarli hammaning keshini yo'qotadi. Faqat o'sha backend'ning 10% i ko'chadi degan javob consistent hashing natijasi, `hash % N` uchun emas. Hash funksiyasi o'zgarmagani yetarli emas: modul o'zgardi."
   - q: "DSR (direct server return) rejimidagi load balancer orqali ketayotgan ulanishda `tcpdump` load balancer'da faqat klient paketlarini ko'rsatdi, javob paketlari yo'q. Bu nosozlikmi?"
     options:
-      - "Ha: javoblar yo'qolgan, health check'ni tekshirish kerak"
-      - "Ha: tcpdump faqat kiruvchi paketlarni ushlaydi"
-      - "Yo'q: DSR'da javob backend'dan klientga to'g'ridan-to'g'ri, VIP manzilidan ketadi, load balancer'dan o'tmaydi"
-      - "Yo'q: load balancer javoblarni shifrlab, boshqa interfeysdan yuboradi"
+      - "Ha: javoblar yo'lda yo'qolyapti, backend'larning health check'ini tekshirish kerak"
+      - "Ha: tcpdump kiruvchi paketlarni ko'radi xolos, javoblar tekshirilmay qolyapti"
+      - "Yo'q: DSR rejimida javob paketlari backend'dan klientga to'g'ridan-to'g'ri ketadi"
+      - "Yo'q: load balancer javoblarni shifrlab, boshqa interfeys orqali yuboradi"
     answer: 2
     explain: "DSR'da load balancer faqat so'rovning MAC manzilini almashtirib backend'ga uzatadi; backend VIP manzili o'zida (odatda `lo` da) borligi uchun uni qabul qiladi va javobni shu VIP'dan klientga o'zi yuboradi. Javob trafigi (odatda so'rovdan ancha katta) load balancer'dan o'tmaydi, bu DSR'ning asosiy foydasi. Narxi: load balancer javobni ko'rmaydi, shuning uchun L7 imkoniyatlar yo'q. tcpdump ikkala yo'nalishni ham ushlaydi."
   - q: "L4 load balancer faqat DNAT qiladi (SNAT yo'q). Backend'ning default route'i load balancer'ga emas, boshqa router'ga qaragan. Klient `curl` qilganda nima bo'ladi?"
     options:
-      - "Hammasi ishlaydi: javob istalgan yo'ldan qaytishi mumkin"
-      - "Load balancer javobni ushlab oladi, chunki DNAT jadvali bor"
-      - "Klient avtomatik ravishda backend IP'siga o'tadi"
-      - "Ulanish ochilmaydi: backend javobni klient IP'siga to'g'ridan-to'g'ri yuboradi, manba manzili backend'niki bo'ladi, klient esa VIP bilan gaplashgan, shuning uchun bu paketni o'z ulanishiga tegishli deb hisoblamaydi"
+      - "Hammasi ishlaydi: TCP javobi istalgan yo'ldan va istalgan manzildan qaytishi mumkin"
+      - "Load balancer javobni yo'lda ushlab oladi, chunki DNAT yozuvi conntrack'da turadi"
+      - "Klient javobdagi manzilni ko'rib, ulanishni avtomatik backend IP'siga ko'chiradi"
+      - "Ulanish ochilmaydi: javob VIP'dan emas, to'g'ridan-to'g'ri backend IP'sidan keladi"
     answer: 3
     explain: "NAT rejimida javob albatta DNAT qilgan tugun orqali qaytishi kerak, shunda u manzilni teskari almashtiradi. Aks holda klient `SYN-ACK` ni VIP'dan emas, backend IP'sidan oladi va ulanishga mos kelmaydi. Yechim: backend'ning default gateway'i load balancer bo'lsin, yoki load balancer manbani ham o'zgartirsin (full NAT, backend esa klient IP'sini ko'rmay qoladi), yoki DSR."
   - q: "Mikroservislar orasida gRPC (bitta uzoq HTTP/2 ulanish, ichida ko'p so'rov) L4 load balancer orqali ketadi. Yangi backend qo'shildi, lekin unga deyarli trafik kelmayapti. Sabab?"
     options:
-      - "L4 balans so'rovlarni emas, ulanishlarni taqsimlaydi: mavjud ulanishlar eski backend'larga yopishib turadi, yangi ulanish ochilmaguncha yangi backend yuk olmaydi"
-      - "Yangi backend health check'dan o'tmagan"
-      - "HTTP/2 round robin'ni qo'llab-quvvatlamaydi"
-      - "Load balancer hash ring'ni qayta qurmagan"
+      - "L4 ulanishlarni taqsimlaydi: mavjud ulanishlar eski backend'larda qolaveradi"
+      - "Yangi backend health check'dan o'tmagan, shuning uchun pool'ga qo'shilmagan"
+      - "HTTP/2 round robin bilan ishlamaydi, L4 balanslagich eski tanlovni majbur qiladi"
+      - "Load balancer hash ring'ni qayta qurmagan, uni qo'lda reload qilish kerak"
     answer: 0
     explain: "L4 load balancer HTTP ni ko'rmaydi, u ulanish boshlanishida bitta backend tanlaydi va keyingi hamma paketni unga yuboradi. Multiplexing qilingan ulanishda yuzlab so'rov bitta backend'ga tushadi. Yechim: L7 balans (har so'rov alohida tanlanadi), yoki klientda ulanishni muntazam yangilash (max connection age), yoki client-side balancing. Health check holati bu yerda sabab emas: muammo mavjud ulanishlarda."
   - q: "Ring (hash ring) bilan Maglev jadvali o'rtasida asosiy amaliy farq qaysi?"
     options:
-      - "Maglev kalitlarni ko'chirmaydi, ring ko'chiradi"
-      - "Ring ham, Maglev ham backend'lar orasida mutlaqo teng taqsimlaydi"
-      - "Ring har lookup'da binary search qiladi va virtual nuqtalar ko'p bo'lmasa notekis; Maglev lookup'ni bitta massiv indeksiga aylantiradi va jadvalda backend'lar ulushi deyarli teng (farq 1 uya)"
-      - "Maglev faqat L7 balansda ishlaydi"
+      - "Maglev kalitlarni umuman ko'chirmaydi, ring esa har o'zgarishda 1/N qismini ko'chiradi"
+      - "Ikkalasi ham backend'lar orasida mutlaqo teng taqsimlaydi, farq faqat xotira hajmida"
+      - "Ring lookup'da binary search qiladi, Maglev esa bitta indeks oladi va ulushlari ancha teng"
+      - "Maglev faqat L7 balansda ishlaydi, ring esa faqat L4 ulanishlarini taqsimlay oladi"
     answer: 2
     explain: "Laboratoriyada 65537 uyali Maglev jadvali 10 backend orasida 6553 va 6554 uyaga bo'lindi, ring esa 100 virtual nuqta bilan ham eng yuklangan backend'ga o'rtachadan 15% ko'p yuk berdi (1 nuqtada 3 barobar). Ikkala sxema ham kalitlarning faqat 1/N atrofidagi qismini ko'chiradi, shuning uchun Maglev kalitlarni umuman ko'chirmaydi degan javob noto'g'ri. Maglev'ning narxi: jadvalni qayta qurish (M uya uchun) va ko'chish minimal bo'lishi kafolatlanmagan, faqat kichik."
   - q: "Stateless Maglev (faqat jadval, ulanishlar jadvalsiz) ishlatadigan load balancer'ga yangi backend qo'shildi. Mavjud uzoq TCP ulanishlar bilan nima bo'lishi mumkin?"
     options:
-      - "Hech narsa: jadvalda faqat yangi backend'ning uyalari paydo bo'ladi"
-      - "Jadvalning bir qismi (1/N atrofida) mavjud ulanishlarni boshqa backend'ga yo'naltiradi, yangi backend ularni tanimaydi va `RST` yuboradi"
-      - "Hamma ulanish uziladi, chunki jadval butunlay qayta quriladi"
-      - "Ulanishlar load balancer'da kutib turadi va yangi backend tayyor bo'lgach davom etadi"
+      - "Hech narsa: jadvalda faqat yangi backend uyalari qo'shiladi, eskilari o'zgarmaydi"
+      - "Mavjud ulanishlarning bir qismi boshqa backend'ga tushib qoladi va `RST` oladi"
+      - "Hamma ulanish uziladi, chunki Maglev jadvali noldan butunlay boshqacha quriladi"
+      - "Ulanishlar load balancer'da kutib turadi va jadval tayyor bo'lgach davom etadi"
     answer: 1
     explain: "Jadval o'zgarganda mavjud ulanishning keyingi paketlari boshqa backend'ga tushishi mumkin, u esa bu ulanishni bilmaydi va `RST` yuboradi. Shuning uchun amaliy load balancer'lar yangi ulanishni jadval bilan tanlaydi, keyin 5-tuple bo'yicha ulanishlar jadvalida eslab qoladi: jadval o'zgarishi faqat yangi ulanishlarga ta'sir qiladi. Jadvalda faqat yangi backend uyalari paydo bo'lmaydi: mavjud backend'larning bir qismi ham qayta tayinlanadi. Hamma ulanish uzilmaydi ham: o'zgarish katta emas, 1/N atrofida."
   - q: "Backend'larda xotira keshi bor va bir xil URL doim bir xil backend'ga tushsa hit ratio yuqori bo'ladi. Qaysi `balance` sozlamasi mantiqiy?"
     options:
-      - "`roundrobin`: har so'rov navbatdagi backend'ga"
-      - "`leastconn`: eng kam ulanishli backend'ga"
-      - "`source` hash: klient IP bo'yicha"
-      - "`uri` hash (consistent hash-type bilan): bir xil yo'l bir xil backend'ga, backend qo'shilsa faqat kichik qism ko'chadi"
+      - "`roundrobin`: har so'rov navbatdagi backend'ga, keshlar teng to'ladi"
+      - "`leastconn`: so'rov eng kam ulanishli, ya'ni keshi bo'sh backend'ga"
+      - "`source` hash: bitta klient IP'si doim bir xil backend'ga tushadi"
+      - "`uri` hash (consistent): bir xil yo'l doim bir xil backend'ga tushadi"
     answer: 3
     explain: "Kesh kaliti URL bo'lsa, balans kaliti ham URL bo'lishi kerak. Oddiy (map-based) hash esa pool o'zgarganda deyarli hamma kalitni ko'chiradi va butun kesh bir lahzada sovuq bo'ladi, shuning uchun consistent variant tanlanadi. Round robin va least connections kalit bo'yicha yopishmaydi. `source` esa klient bo'yicha yopishadi, URL bo'yicha emas: bitta klient ko'p URL so'raydi va keshlar takrorlanadi."
 task:

@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "99.9% SLO, 30 kunlik oyna. Monitoring bir soat davomida xato ulushi 1.44% ekanini ko'rsatmoqda. Burn rate qancha va bu holat davom etsa budjet qancha vaqtda tugaydi?"
     options:
-      - "Burn rate 1.44, budjet 30 kunda tugaydi"
-      - "Burn rate 14.4, budjet 2 kun 2 soatda tugaydi; bir soatda budjetning 2% i sarflanadi"
-      - "Burn rate 144, budjet 5 soatda tugaydi"
-      - "Burn rate 0.0144, budjet tugamaydi"
+      - "Burn rate 1.44, chunki xato ulushi 1.44%; budjet 3 haftada tugaydi"
+      - "Burn rate 14.4, budjet taxminan 2 kun 2 soatda tugaydi"
+      - "Burn rate 144, chunki 1.44 / 0.01; budjet 5 soatda tugaydi"
+      - "Burn rate 0.0144, chunki bu ulush; budjet oyna ichida tugamaydi"
     answer: 1
     explain: "Burn rate = 1.44% / 0.1% = 14.4. 30 kun / 14.4 = 2.08 kun = 2 kun 2 soat. Bir soat 720 soatning 1/720 qismi, 14.4 / 720 = 2%. Burn rate 1 bo'lganda budjet aynan oyna oxirida tugaydi, shuning uchun 1.44 ham, 0.0144 ham noto'g'ri o'lchov."
   - q: "Jamoa `5xx ulushi > 1% 5 daqiqa davomida` alert'ini page qilib qo'ydi. Natija: haftada bir necha marta 3-4 daqiqalik blip'lar uchun tunda uyg'otadi, ammo noyabrda ikki hafta davom etgan 0.2% xato oqimini umuman ko'rmadi va budjetning 90% i yonib ketdi. Muammo nimada?"
     options:
-      - "Chegara 1% juda past, uni 5% qilish kerak"
-      - "Alert faqat tunda ishlamayapti"
-      - "`for:` ni 1 soatga cho'zish hamma narsani hal qiladi"
-      - "Alert xato ulushining mutlaq chegarasini o'lchaydi, budjet sarfini emas: qisqa kuchli blip ham, uzoq sekin oqish ham budjetga ta'siriga qarab emas, chegaraga qarab baholanadi. Burn rate bilan budjet sarfiga bog'langan multiwindow alert kerak"
+      - "Chegara 1% juda past: uni 5% ga ko'tarsa, shovqin ham, o'tkazib yuborish ham yo'qoladi"
+      - "Alert 5 daqiqalik oynada kechikadi: oynani 1 daqiqaga tushirsa, sekin oqish ham ko'rinadi"
+      - "`for:` juda qisqa: uni 1 soatga cho'zish blip'larni ham, noyabrdagi oqimni ham to'g'ri ushlaydi"
+      - "Alert budjet sarfini emas, mutlaq xato chegarasini o'lchaydi; burn rate asosidagi alert kerak"
     answer: 3
     explain: "Mutlaq chegara ikki xato qiladi: past burn rate'li uzun oqimni sezmaydi (0.2% < 1%) va budjetga kam ta'sir qiladigan blip uchun page beradi. Chegarani ko'tarish recall'ni yanada yomonlashtiradi. `for: 1h` blip'larni filtrlaydi, lekin 100% uzilishda ham bir soat kutadi va qisqa tiklanishda taymer qaytadan boshlanadi."
   - q: "SRE Workbook tavsiyasi bo'yicha 99.9% SLO uchun page: 1h oyna, 5m qisqa oyna, burn 14.4. Qisqa oynaning vazifasi nima?"
     options:
-      - "Detection'ni tezlashtirish: alert 5 daqiqada yonadi"
-      - "Alert'ni ikkiga bo'lib, ikki marta xabar yuborish"
-      - "Hodisa tugaganidan keyin alert tez o'chishini ta'minlash (reset time): uzun oyna tiklangandan keyin ham 1 soat baland qoladi, qisqa oyna esa bu paytda allaqachon pastga tushgan"
-      - "Prometheus xotirasini tejash"
+      - "Detection'ni tezlashtirish: qisqa oyna tufayli alert 5 daqiqaning o'zida yonadi"
+      - "Zaxira: 1 soatlik qoida hisoblanmay qolsa, alert qisqa oyna bilan yonaveradi"
+      - "Hodisa tugagach alert'ning tezda o'chishini ta'minlash, ya'ni reset time'ni qisqartirish"
+      - "Alert hisobini yengillatish: Prometheus uzun oynani faqat qisqa oyna oshganda hisoblaydi"
     answer: 2
     explain: "Faqat 1 soatlik oyna hodisa tugagandan keyin ham ancha vaqt chegaradan yuqori turadi va alert yonib turaveradi. Uzun VA qisqa oyna sharti qisqa oyna tiklangach alert'ni o'chiradi. Detection uzun oyna bilan belgilanadi, qisqa oyna uni tezlashtirmaydi."
   - q: "Prometheus qoidasi: `slo:sli_error:ratio_rate1h > 0.0144 and slo:sli_error:ratio_rate5m > 0.0144`. Ikkala recording rule `slo_window` label'iga ega (`1h` va `5m`). Alert hech qachon yonmaydi, garchi ikkala qiymat ham chegaradan yuqori. Nega?"
     options:
-      - "`and` operatori default holda hamma label'lar mos kelgan juftliklarni qoldiradi; `slo_window` farq qilgani uchun mos juftlik yo'q. `and ignoring(slo_window)` kerak"
-      - "Recording rule'lar alert'da ishlatilmaydi"
-      - "`and` faqat bir xil nomli metrikalar uchun ishlaydi"
-      - "Ikki oyna uchun alohida alert yozish shart"
+      - "`and` barcha label'lar mosligini talab qiladi, `slo_window` esa farq qilyapti"
+      - "Recording rule natijasini alert ifodasida ishlatib bo'lmaydi, asl so'rov kerak"
+      - "`and` faqat nomi bir xil metrikalarni birlashtiradi, bu yerda nomlar har xil"
+      - "`and` mantiqiy amal emas, ikki shart uchun `&&` operatori yozilishi kerak edi"
     answer: 0
     explain: "Vektor operatorlari (`and`, `or`, `unless`, arifmetika) default holda har ikkala tomonning to'liq label to'plamini solishtiradi. `slo_window=\"1h\"` va `slo_window=\"5m\"` farq qilgani uchun natija bo'sh. `ignoring(slo_window)` yoki `on(slo_service)` kerak. Bu gotcha promtool test bilan ham, laboratoriya modelida ham ko'rinadi."
   - q: "Sekin oqish: 3 kun normal, keyin xato ulushi doimiy 0.2% (99.9% SLO). Qaysi alert uni topadi?"
     options:
-      - "14.4x page (1h/5m)"
-      - "Ticket qoidasi 3d/6h, burn 1: uzun oynadagi o'rtacha xato 0.1% dan oshganda yonadi (budjetning 10% i atrofida sarflanganda)"
-      - "6x page (6h/30m): 0.2% > 0.6% bo'lgani uchun"
-      - "5m > 1% alert'i"
+      - "14.4x page (1h/5m): 0.2% uch kun yig'ilgach uning 1 soatlik chegarasidan oshadi"
+      - "Ticket qoidasi 3d/6h, burn 1: o'rtacha xato 0.1% dan oshganda yonadi"
+      - "6x page (6h/30m): burn rate 2 bo'lgani uchun 6 soat ichida chegaraga yetadi"
+      - "5m > 1% alert'i: qisqa oyna sekin oqishni eng birinchi bo'lib sezadi"
     answer: 1
     explain: "Burn rate 2 (0.2% / 0.1%). Page qoidalari 14.4 va 6 dan past, shuning uchun ularni qanoatlantirmaydi: 0.2% < 1.44% va < 0.6%. 5m > 1% ham yonmaydi. Faqat burn 1 qoidasi (3 kunlik oyna) uzoq davom etgan oqimni ushlaydi va bu page emas, ticket: inson kechasi uyg'otilmaydi."
   - q: "Jamoa error budget policy'siga 'budjet tugasa, yangi funksiya release'lari to'xtatilib barqarorlik ishlariga o'tiladi' deb yozdi. Mahsulot egasi budjet tugagan kuni baribir release'ni talab qilmoqda. Policy hujjatida bunga javob qaerda bo'lishi kerak?"
     options:
-      - "Policy'da bunday holat ko'zda tutilmaydi, qaror kim baland ovozda gapirsa"
-      - "Dasturchi o'zi hal qiladi"
-      - "Policy'da eskalatsiya yo'li (kelishmovchilikni kim hal qiladi) oldindan yozilgan bo'lishi kerak, aks holda policy bajarilmaydi"
-      - "SLO'ni tezda yumshatish kerak"
+      - "Hech qayerda: bunday holat har safar vaziyatga qarab og'zaki muhokama qilinadi"
+      - "Dasturchi ixtiyorida: release egasi xavfni baholab, o'zi yakuniy qaror qiladi"
+      - "Oldindan yozilgan eskalatsiya yo'lida: bunday kelishmovchilikni kim hal qilishi"
+      - "SLO bo'limida: bunday kunda maqsad vaqtincha yumshatilib, budjet tiklanadi"
     answer: 2
     explain: "SRE Workbook policy'da budjet tugagandagi harakatlar bilan birga eskalatsiya yo'li bo'lishini tavsiya qiladi: kelishmovchilikda qaror kimniki ekani oldindan ma'lum bo'lishi kerak. SLO'ni qaror kuni yumshatish budjet g'oyasini yo'qotadi."
 task:

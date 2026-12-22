@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Auditda `ci` namespace'idagi build pod'ida `privileged: true` topildi. Jamoa: \"bu vaqtinchalik build pod, bir necha daqiqa yashaydi\". To'g'ri baho qaysi?"
     options:
-      - "Past risk: qisqa yashaydigan pod'ni hujumchi ulgurib ishlata olmaydi"
-      - "Muddat riskni yo'q qilmaydi: build pod begona kod (dependency, PR) bajaradi va privileged holatda node chegarasi amalda yo'q; topilma yuqori, tuzatish rootless yoki alohida builder"
-      - "Faqat restricted namespace'da muammo, boshqa joyda ruxsat etilgan"
-      - "Topilma emas: privileged faqat Docker'da xavfli, Kubernetes'da emas"
+      - "Past risk: pod bir necha daqiqa yashaydi, hujumchi privileged holatdan foydalanishga ulgurmaydi"
+      - "Yuqori: build pod begona kod bajaradi, privileged esa node chegarasini amalda yo'qotadi"
+      - "Muammo restricted namespace'da bo'lsagina bor, `ci` namespace'ida privileged ruxsat etiladi"
+      - "Topilma emas: privileged bayrog'i Docker'da xavfli, Kubernetes esa konteynerni baribir ajratadi"
     answer: 1
     explain: "Build pod tashqi kodni bajaradigan joy, ya'ni buzilish ehtimoli yuqoriroq. Privileged konteyner himoya mexanizmlarining ko'pini o'chiradi, pod qancha yashashidan qat'i nazar. Qisqa umr aniqlashni ham qiyinlashtiradi."
   - q: "Pod `capabilities.add: [NET_ADMIN]` so'raydi, `privileged` yo'q. Baseline profil nima deydi?"
     options:
-      - "O'tadi: baseline faqat privileged'ni taqiqlaydi"
-      - "O'tadi: NET_ADMIN tarmoq bilan bog'liq, shuning uchun xavfsiz"
-      - "Rad etadi: NET_ADMIN baseline ruxsat bergan qo'shimcha capability ro'yxatida yo'q"
-      - "Faqat restricted rad etadi"
+      - "O'tadi: baseline profili `privileged` ni taqiqlaydi, qo'shimcha capability'larni cheklamaydi"
+      - "O'tadi: `NET_ADMIN` faqat tarmoq sozlamalariga oid, baseline uni xavfsiz deb ruxsat beradi"
+      - "Rad etadi: `NET_ADMIN` baseline ruxsat bergan capability ro'yxatida yo'q"
+      - "Baseline ogohlantirish bilan o'tkazadi, pod'ni esa faqat restricted profili rad etadi"
     answer: 2
     explain: "Baseline `capabilities.add` uchun aniq ro'yxat beradi (CHOWN, NET_BIND_SERVICE, SYS_CHROOT va boshqalar). NET_ADMIN unda yo'q. Restricted yana qattiqroq: `drop: [ALL]` va faqat NET_BIND_SERVICE."
   - q: "Node'dagi log'larni yig'uvchi agent `/var/log` ni `hostPath` bilan `readOnly: true` ulagan. Qaysi xulosa to'g'ri?"
     options:
-      - "Read-only bo'lgani uchun topilma yo'q"
-      - "Har qanday hostPath avtomatik critical"
-      - "Read-only mount privileged bilan bir xil xavf"
-      - "Yozish xavfi yo'q, lekin node va boshqa workload ma'lumotlarini o'qish mumkin; baseline baribir rad etadi, agent alohida istisnoli namespace'da va aniq tor yo'l bilan ruxsat etilishi kerak"
+      - "Read-only mount tufayli topilma yo'q: agent node'da hech narsani o'zgartira olmaydi"
+      - "`hostPath` borligi sabab critical: agentni darhol o'chirib, mount'ni olib tashlash kerak"
+      - "Read-only mount privileged bilan teng xavf: agent orqali node to'liq egallanishi mumkin"
+      - "Yozib bo'lmaydi, lekin o'qish xavfi bor: tor yo'l va alohida istisnoli namespace kerak"
     answer: 3
     explain: "Read-only yozishni yopadi, oshkor bo'lishni yopmaydi: log'larda token va shaxsiy ma'lumot uchraydi. Risk yo'lga bog'liq, shuning uchun topilmada aniq yo'l va uning mazmuni yoziladi."
   - q: "Manifestda `securityContext` umuman yo'q. Bu pod haqida nima deyish mumkin?"
     options:
-      - "Restricted'dan o'tadi: hech narsa so'ralmagan"
-      - "Baseline'dan o'tishi mumkin, lekin restricted'dan o'tmaydi: non-root, drop ALL, allowPrivilegeEscalation va seccomp aniq yozilishi kerak"
-      - "Avtomatik privileged bo'ladi"
-      - "Kubernetes uni ishga tushirmaydi"
+      - "Restricted'dan o'tadi: pod hech qanday xavfli huquq yoki capability so'ramagan"
+      - "Baseline'dan o'tishi mumkin, restricted esa aniq maydonlarni talab qiladi"
+      - "Pod avtomatik privileged bo'ladi, chunki cheklovchi maydonlar ko'rsatilmagan"
+      - "Kubernetes bunday manifestni yaroqsiz deb topadi va pod'ni ishga tushirmaydi"
     answer: 1
     explain: "Baseline default sozlamali pod'ga ruxsat beradi, ya'ni ma'lum xavfli narsalarni so'ramasa yetadi. Restricted esa himoya maydonlarining aniq qiymatini talab qiladi."
   - q: "Hisobotda `pod/ci/ci-build` uchun dalil sifatida nima yozilishi kerak?"
     options:
-      - "Konteynerdan node'ga chiqish qadamlarining to'liq ketma-ketligi, ishonarli bo'lsin"
-      - "Faqat \"pod xavfsiz emas\" degan xulosa"
-      - "Aniq maydonlar (`securityContext.privileged: true`, `hostPath: /var/run/docker.sock`), manifest yoki API javobidan olingan joyi, biznes ta'siri va tuzatish"
-      - "Node'dan ko'chirilgan sirlar, ta'sirni isbotlash uchun"
+      - "Konteynerdan node'ga chiqish qadamlarining to'liq ketma-ketligi, topilma ishonarli bo'lsin"
+      - "\"Pod xavfsiz emas\" degan qisqa xulosa va skaner qo'ygan jiddiylik darajasi, tafsilotsiz"
+      - "Aniq xavfli maydonlar, ular olingan manifest yoki API javobi, ta'sir va tuzatish"
+      - "Ta'sirni isbotlash uchun node'dan ko'chirib olingan sirlar va ularning to'liq qiymatlari"
     answer: 2
     explain: "Konfiguratsiya auditida dalil sozlamaning o'zi. U tekshiriladigan va qayta sinaladigan. Chiqib ketishni namoyish etish yoki sir yig'ish scope va minimal dalil qoidalarini buzadi (8-dars)."
   - q: "Jamoa `pod-security.kubernetes.io/enforce=baseline` label'ini `ci` namespace'iga qo'ydi. Hozir ishlayotgan privileged pod'ga nima bo'ladi?"
     options:
-      - "Ishlashda davom etadi; tekshiruv yangi yaratiladigan pod'larga qo'llanadi, shuning uchun uni qayta yaratish kerak"
-      - "Darhol o'chiriladi"
-      - "Avtomatik ravishda privileged bayrog'i olib tashlanadi"
-      - "Label mavjud pod borligi uchun rad etiladi"
+      - "Ishlashda davom etadi: tekshiruv yangi yaratiladigan pod'larga qo'llanadi"
+      - "Label qo'yilishi bilan admission uni darhol to'xtatib, namespace'dan o'chiradi"
+      - "Kubernetes pod'dan `privileged` bayrog'ini avtomatik olib tashlab, qayta yoqadi"
+      - "Label rad etiladi, chunki namespace'da profilga zid keladigan pod allaqachon bor"
     answer: 0
     explain: "Pod Security Admission yaratish va yangilashda ishlaydi, ishlayotgan pod'ni to'xtatmaydi. `--dry-run=server` bilan label qo'yish buzayotgan pod'larni ogohlantirish sifatida ko'rsatadi (DevOps kursining 116-darsi)."
 task:

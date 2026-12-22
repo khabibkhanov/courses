@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`http_request_duration_seconds` histogram'ida 9 ta bucket chegarasi bor (`le` qiymatlari `+Inf` siz). Label'lar: `route` 20 ta, `method` 4 ta qiymat. Eng yomon holatda bu metrika nechta qator hosil qiladi?"
     options:
-      - "80 ta, chunki 20 x 4"
-      - "720 ta, chunki 20 x 4 x 9"
-      - "960 ta, chunki har kombinatsiya uchun 9 bucket, `+Inf` bucket, `_sum` va `_count`: 20 x 4 x 12"
-      - "12 ta, chunki histogram bitta metrika"
+      - "80 ta, chunki har `route` va `method` juftligiga bitta qator ochiladi: 20 x 4"
+      - "720 ta, chunki har juftlikda faqat 9 bucket qatori bor: 20 x 4 x 9"
+      - "960 ta, chunki 9 bucket, `+Inf`, `_sum` va `_count` bor: 20 x 4 x 12"
+      - "12 ta, chunki histogram bitta metrika: 9 bucket, `+Inf`, `_sum`, `_count`"
     answer: 2
     explain: "Histogram har label kombinatsiyasi uchun bucket'lar soni, bitta `+Inf` bucket, `_sum` va `_count` qatorlarini yaratadi: bucket + 3. Shuning uchun 80 x 12 = 960. Faqat bucket'larni sanash (720) `+Inf`, `_sum` va `_count` ni unutadi. Histogram bitta metrika nomi ostida ko'p qator saqlaydi, bu hisobni kamaytirmaydi."
   - q: "Dasturchi qurilmadagi xatoni topish uchun `http_requests_total` ga `device_id` label'ini qo'shdi (200 000 ta qurilma). Bir hafta o'tib Prometheus xotirasi to'ldi. Qaysi yechim sababni to'g'ri hal qiladi?"
     options:
-      - "Label'ni metrikadan olib tashlab, qurilma bo'yicha tafsilotni log yoki trace'da saqlash; metrikada faqat chegaralangan label'lar qoladi"
-      - "Prometheus'ga ko'proq xotira berish, chunki cardinality muammosi faqat resurs masalasi"
-      - "Retention'ni qisqartirish, shunda eski qatorlar o'chadi va head xotirasi bo'shaydi"
-      - "Scrape interval'ni 15 soniyadan 5 daqiqaga oshirish"
+      - "Label'ni metrikadan olib tashlab, qurilma tafsilotini log yoki trace'da saqlash"
+      - "Prometheus'ga ko'proq xotira berish, chunki bu sof resurs masalasi"
+      - "Retention'ni qisqartirish, shunda head'dagi faol qatorlar o'chib ketadi"
+      - "Scrape interval'ni 5 daqiqaga oshirib, qatorlar sonini kamaytirish"
     answer: 0
     explain: "Xotira va indeks narxi qatorlar soniga bog'liq, namunalar chastotasiga emas. 200 000 qiymatli label har boshqa label bilan ko'payadi. Xotira qo'shish muammoni keyinga suradi, retention head'dagi faol qatorlarni kamaytirmaydi, scrape interval'ni oshirish qatorlar sonini o'zgartirmaydi va rate() aniqligini buzadi. Qurilma bo'yicha tafsilot log yoki trace uchun."
   - q: "Jamoa `metric_relabel_configs` da `action: labeldrop` bilan `user_id` ni olib tashladi. Qatorlar soni 10 000 dan 400 ga tushdi, lekin `sum(rate(...))` 498 so'rov/s o'rniga 15 so'rov/s ko'rsatadi. Nima bo'ldi?"
     options:
-      - "`rate()` yangi label to'plami uchun hisoblanmaydi va doim kichik qiymat beradi"
-      - "Prometheus label'ni olib tashlab qiymatlarni avtomatik qo'shib yuboradi, lekin `sum` ikki marta hisoblaydi"
-      - "Scrape interval noto'g'ri sozlangan"
-      - "Label olib tashlangach bir nechta series bir xil label to'plamiga ega bo'ldi; bir scrape'dagi takror namunalardan faqat bittasi saqlanadi, qolganlari yo'qoladi"
+      - "`rate()` label'lari o'zgargan series uchun eski tarix yo'qligidan bundan buyon doim kichik qiymat beradi"
+      - "Prometheus olib tashlangan label bo'yicha qiymatlarni yig'adi, lekin `sum` ularni noto'g'ri bo'lib hisoblaydi"
+      - "Relabeling vaqtida scrape'lar sekinlashib, so'rovlarning ko'p qismi Prometheus'ga yetib bormay qoldi"
+      - "Bir nechta series bir xil label to'plamiga aylandi va takror namunalardan faqat bittasi saqlanib qolyapti"
     answer: 3
     explain: "`labeldrop` qiymatlarni yig'maydi (aggregatsiya qilmaydi). Har bir (path, status) uchun 25 ta series bitta label to'plamiga aylanadi va bir vaqtdagi takror namunalardan faqat bittasi yoziladi. Natijada counter qiymatlari va rate keskin kamayadi, jimgina. Aggregatsiya kerak bo'lsa ilova yoki recording rule darajasida yig'ing, `labeldrop` esa qiymatlar o'zaro takrorlanmasligiga ishonch bo'lgandagina xavfsiz."
   - q: "Target'ga `sample_limit: 1000` qo'yildi, target esa 10 002 ta namuna chiqaryapti. `up` va yig'ilgan ma'lumotlar qanday bo'ladi?"
     options:
-      - "Birinchi 1000 ta namuna saqlanadi, qolganlari tashlanadi, `up` 1 bo'lib qoladi"
-      - "Butun scrape muvaffaqiyatsiz hisoblanadi: `up` 0, target `sample limit exceeded` xatosi bilan down, ma'lumot yozilmaydi"
-      - "Eng ko'p qatorli metrika o'chiriladi, qolganlari saqlanadi"
-      - "Prometheus limitni avtomatik 10 002 gacha oshiradi"
+      - "Birinchi 1000 namuna saqlanib, ortig'i tashlanadi, `up` 1 qoladi"
+      - "Butun scrape rad etiladi: `up` 0 bo'ladi va hech qanday ma'lumot yozilmaydi"
+      - "Eng ko'p qatorli metrika tashlanib, qolganlari saqlanadi, `up` 1"
+      - "Hamma namuna saqlanadi, `up` 1 qoladi va faqat ogohlantirish yoziladi"
     answer: 1
     explain: "Hujjatga ko'ra limit oshsa butun scrape muvaffaqiyatsiz hisoblanadi, qisman qabul qilish yo'q. Bu laboratoriyadagi real Prometheus 3.17.0 da ham ko'rindi: target down, `lastError` da `sample limit exceeded`, `prometheus_target_scrapes_exceeded_sample_limit_total` oshadi. Bu himoya: bitta buzilgan ilova butun Prometheus'ni to'ldirmaydi, lekin uning barcha metrikalari ko'rinmay qoladi, shuning uchun limit alert bilan birga turishi kerak."
   - q: "`ingest-api` 30 pod'dan iborat, har deploy'da barcha pod'lar almashadi, kuniga 10 deploy. Metrikalarda `pod` label'i bor, har pod 40 qator beradi. 7 kunlik retention'da qancha noyob qator yig'iladi va nega bu muammo?"
     options:
-      - "1 200 ta: faqat hozirgi 30 pod x 40 qator, eski pod'lar hisobga olinmaydi"
-      - "8 400 ta: kuniga 30 x 40 qator, hisob bir kunga"
-      - "84 000 ta (30 x 40 x 10 x 7): har yangi pod yangi series, eski series'lar retention tugaguncha indeksda qoladi (series churn)"
-      - "Hech narsa: pod nomi o'zgarsa Prometheus eski series'ni yangi nomga ko'chiradi"
+      - "1 200 ta: faqat hozirgi 30 pod x 40 qator, o'chgan pod'larniki darhol yo'qoladi"
+      - "8 400 ta: 30 pod x 40 qator x 7 kun, chunki kuniga bitta yangi to'plam"
+      - "84 000 ta: har deploy'da yangi series ochiladi, eskilari indeksda ham qolaveradi"
+      - "1 200 ta: pod nomi o'zgarsa Prometheus eski series'ni yangi nomga o'tkazadi"
     answer: 2
     explain: "Label qiymati o'zgarsa yangi time series bo'ladi. 30 x 40 = 1200 qator har deploy'da yangidan yaratiladi: 10 deploy x 7 kun = 70 marta, jami 84 000 noyob series. Faol qatorlar bir vaqtda 1200 ta bo'lsa ham, churn indeks, compaction va qidiruvni og'irlashtiradi. Prometheus series'larni hech qachon qayta nomlamaydi."
   - q: "Quyidagilardan qaysi biri `http_requests_total` uchun label sifatida eng xavfsiz?"
     options:
-      - "`path` - so'rovning xom URL'i (`/devices/8841/points?since=17`)"
-      - "`route` - route shabloni (`/devices/:id/points`), qiymatlar soni kodda yozilgan route'lar soni bilan chegaralangan"
-      - "`trace_id` - har so'rovni trace bilan bog'lash uchun"
-      - "`error_message` - xato matni, nima sodir bo'lganini ko'rish uchun"
+      - "`path`: so'rovning xom URL'i, chunki route'lar soni oldindan ma'lum"
+      - "`route`: route shabloni, chunki qiymatlar soni koddagi route'lar bilan cheklangan"
+      - "`trace_id`: har so'rov metrikasini trace bilan bog'lash uchun kerak"
+      - "`error_message`: xato matni, chunki xato turlari odatda sanoqli bo'ladi"
     answer: 1
     explain: "Xavfsiz label qiymatlari kod yoki konfiguratsiyada oldindan sanalgan to'plamdan keladi. Route shabloni shunday. Xom URL, trace ID va xato matni so'rov ma'lumotidan keladi va deyarli har so'rovda yangi qiymat beradi: cardinality chegarasiz o'sadi. Ularning o'rni log va trace."
 task:

@@ -10,50 +10,50 @@ sources:
 quiz:
   - q: "`PaymentGateway` interfeysi uchun `AbstractPaymentGatewayFactory`, `PaymentGatewayStrategyResolver` va bitta implementatsiya (`PaymeGateway`) bor. Ikkinchi provayder rejada yo'q. Qaysi smell?"
     options:
-      - "Middle Man"
-      - "Refused Bequest"
-      - "Speculative Generality"
-      - "Insider Trading"
+      - "Middle Man: bo'sh vositachi"
+      - "Refused Bequest: rad etilgan meros"
+      - "Speculative Generality: ortiqcha umumlik"
+      - "Insider Trading: yashirin bog'lanish"
     answer: 2
     explain: "\"Bir kun kerak bo'ladi\" deb qurilgan mexanizm, hozir ishlatilmayotgan bo'lsa, Speculative Generality. Davo: Collapse Hierarchy, Inline Class, Inline Function. Agar mexanizmni faqat testlar ishlatsa, bu ham shu smell belgisi."
   - q: "Klassda yarim metodlar faqat boshqa klassga chaqiruvni uzatadi. Qaysi refaktoring?"
     options:
-      - "Remove Middle Man: mijozlar to'g'ridan-to'g'ri haqiqiy obyekt bilan ishlasin"
-      - "Hide Delegate"
-      - "Extract Superclass"
-      - "Introduce Special Case"
+      - "Remove Middle Man: mijoz haqiqiy obyektni chaqirsin"
+      - "Hide Delegate: delegatni metodlar ortiga yashirish"
+      - "Extract Superclass: umumiy qismni ota klassga"
+      - "Introduce Special Case: maxsus holat uchun klass"
     answer: 0
     explain: "Bu Middle Man. Hide Delegate - uning teskarisi va Message Chains uchun davo. Ikkala refaktoring bir-biriga qarama-qarshi: qaysi tomonga borish delegatsiya miqdoriga bog'liq."
   - q: "`order.getCustomer().getAddress().getCity().getRegionCode()` - qaysi smell va qaysi birinchi qadam?"
     options:
-      - "Data Clumps, Introduce Parameter Object"
-      - "Message Chains, Hide Delegate yoki natijani ishlatadigan kodni Extract Function va Move Function bilan zanjir bo'ylab pastga ko'chirish"
-      - "Middle Man, Remove Middle Man"
-      - "Long Function, Extract Function"
+      - "Data Clumps: Introduce Parameter Object bilan manzil qismlarini yig'ish"
+      - "Message Chains: Hide Delegate yoki kodni zanjir bo'ylab ko'chirish"
+      - "Middle Man: Remove Middle Man bilan oraliqlarni chetlash"
+      - "Long Function: Extract Function bilan bo'g'inlarni ajratish"
     answer: 1
     explain: "Mijoz navigatsiya tuzilmasiga bog'lanib qolgan: oraliq aloqalardan biri o'zgarsa, mijoz ham o'zgaradi. Kitob Hide Delegate'ni va, ko'pincha yaxshiroq variant sifatida, natija bilan nima qilinishini topib, uni chiqarib, zanjir bo'ylab ko'chirishni tavsiya qiladi."
   - q: "Kitob bo'yicha Refused Bequest qachon kuchli smell?"
     options:
-      - "Subklass ota-klassning ba'zi metodlarini ishlatmaganda"
-      - "Ota-klassda ikkitadan ko'p subklass bo'lganda"
-      - "Subklass maydonlarni override qilganda"
-      - "Subklass implementatsiyani qayta ishlatadi, lekin ota-klass interfeysini qo'llab-quvvatlashdan bosh tortganda"
+      - "Subklass ota klassdan meros olgan ba'zi yordamchi metodlarni hech qachon chaqirmaganda"
+      - "Ota klassda ikkitadan ko'p subklass bo'lib, har biri uning faqat bir qismini ishlatganda"
+      - "Subklass ota klass maydonlarini override qilib qayta e'lon qilganda"
+      - "Subklass implementatsiyani ishlatib, ota klass interfeysini rad etganda"
     answer: 3
     explain: "Mualliflar implementatsiyani rad etishni ko'pincha zaif smell deb hisoblaydi. Interfeysni rad etish esa jiddiy: bu LSP buzilishi (54-dars). Bunday holatda ierarxiyani tuzatish emas, Replace Subclass with Delegate yoki Replace Superclass with Delegate bilan merosni olib tashlash kerak."
   - q: "Kitob Comments haqida nima deydi?"
     options:
-      - "Kommentlar har doim smell, ularni o'chirish kerak"
-      - "Kommentlar o'zi yomon emas, lekin ko'pincha yomon kodni yashiruvchi \"dezodorant\" vazifasini bajaradi; avval refaktoring, keyin komment kerakmi ko'ring"
-      - "Har bir funksiyaga komment yozish kerak"
-      - "Kommentlar faqat public API uchun kerak"
+      - "Komment doim smell: uni o'chirib, nomlar bilan almashtirish kerak"
+      - "O'zi yomon emas, lekin ko'pincha yomon kodni yashiradi"
+      - "Har bir funksiyaga komment yozilsa, kodni refaktoring qilish shart emas"
+      - "Komment public API uchun o'rinli, ichki kodda esa u doim ortiqcha"
     answer: 1
     explain: "Mualliflar kommentlarni smell deb atamaydi, balki ular yomon kodni yashirishi mumkinligini aytadi. Nimani bilmasligingiz, nega shunday qilinganini tushuntirish uchun kommentlar foydali (28-29-darslar)."
   - q: "`RouteOptimizer` klassida `tempDistances` va `tempVisited` maydonlari faqat `optimize()` chaqirilganda to'ldiriladi, boshqa paytlarda bo'sh. Qaysi smell va davo?"
     options:
-      - "Temporary Field: Extract Class bilan bu maydonlar va ularni ishlatadigan kodni alohida klassga chiqarish"
-      - "Large Class: Extract Superclass"
-      - "Global Data: Encapsulate Variable"
-      - "Lazy Element: Inline Class"
+      - "Temporary Field: Extract Class bilan alohida klassga chiqarish"
+      - "Large Class: Extract Superclass bilan maydonlarni ota klassga ko'chirish"
+      - "Global Data: Encapsulate Variable bilan maydonlarni getter ortiga olish"
+      - "Lazy Element: Inline Class bilan klassni yo'qotish"
     answer: 0
     explain: "Faqat ba'zi holatlarda qiymatga ega maydonlar Temporary Field. Ularni va ular bilan ishlaydigan kodni (Move Function) alohida klassga chiqarish kerak. Bu ko'pincha Replace Function with Command'ning natijasiga o'xshaydi."
 task:

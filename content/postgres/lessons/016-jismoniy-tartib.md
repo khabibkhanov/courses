@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Indekslangan id ustunining correlation qiymati 0.0002, jadvalning 4% qatorini oladigan range so'rov uchun planner nimani tanlashi mumkin?"
     options:
-      - "Bitmap Heap Scan: indeksdan hamma mos TID'larni yig'ib, ularni heap sahifa tartibida o'qiydi, shunda tasodifiy sakrashlar kamayadi"
-      - "Doim oddiy Index Scan, chunki indeks bor"
-      - "Faqat Index Only Scan"
-      - "Hech narsa: so'rov xato beradi"
+      - "Bitmap Heap Scan: mos TID'larni yig'ib olib, heap'ni sahifa tartibida o'qiydi"
+      - "Oddiy Index Scan: indeks mavjud bo'lsa, correlation reja tanloviga ta'sir qilmaydi"
+      - "Index Only Scan: correlation past bo'lsa, planner heap'ga bormaydigan rejani oladi"
+      - "Reja tuzilmaydi: correlation juda past indeks ishlatilgan so'rov xato beradi"
     answer: 0
     explain: "Correlation nolga yaqin bo'lsa, indeks tartibidagi qatorlar heap bo'ylab sochilgan, oddiy Index Scan har qator uchun tasodifiy sahifaga boradi. Planner bunday hisobda Bitmap Heap Scan (yoki ketma-ket skan) arzonroq deb topadi. Laboratoriyada correlation 1 bo'lgan jadvalda Index Scan, nolga yaqin bo'lganida Bitmap Heap Scan tanlandi va 779 heap sahifasi o'qildi."
   - q: "orders jadvalini id bo'yicha CLUSTER qilmoqchisiz. Quyidagilardan qaysi biri to'g'ri?"
     options:
-      - "Operatsiya jadvalga faqat shared lock qo'yadi, yozuvlar to'xtamaydi"
-      - "Jadval joyida qayta tartiblanadi va qo'shimcha disk joyi kerak emas"
-      - "CLUSTER faqat ma'lumotni nusxalaydi, eski fayl qoladi"
-      - "Jadval va indekslarining yangi nusxasi yoziladi (ularning yig'indisiga teng bo'sh joy kerak) va operatsiya davomida jadvalga ACCESS EXCLUSIVE lock qo'yiladi"
+      - "Operatsiya jadvalga shared lock qo'yadi, shuning uchun yozuvlar to'xtamasdan davom etadi"
+      - "Jadval o'z faylida joyida qayta tartiblanadi, shuning uchun qo'shimcha disk joyi kerak emas"
+      - "CLUSTER jadvalning tartiblangan nusxasini yonida yaratadi, so'rovlar esa eski faylda qoladi"
+      - "Jadval va indekslar yangidan yoziladi (bo'sh joy kerak), jadvalga ACCESS EXCLUSIVE qo'yiladi"
     answer: 3
     explain: "REPACK/CLUSTER jadvalni yangi faylga qayta yozadi: hujjat jadval va barcha indekslar yig'indisiga teng bo'sh joy talab qilishini aytadi. CONCURRENTLY berilmasa ACCESS EXCLUSIVE lock olinadi: o'qish ham, yozish ham to'xtaydi. Laboratoriyada CLUSTER'dan keyin relfilenode o'zgardi (yangi fayl)."
   - q: "50 000 qatorli jadval id bo'yicha CLUSTER qilindi (correlation 1). Keyin unga 20 000 ta tasodifiy tartibda id'li qator qo'shildi va ANALYZE bajarildi. Correlation nima bo'ladi?"
     options:
-      - "1 bo'lib qoladi: CLUSTER tartibni doim saqlaydi"
-      - "Pasayadi (laboratoriyada 0.5 dan pastga tushdi): CLUSTER bir martalik, yangi qatorlar tartib bo'yicha joylanmaydi"
-      - "-1 ga tushadi"
-      - "NULL bo'ladi"
+      - "1 bo'lib qoladi: CLUSTER tartibni keyingi INSERT'larda ham saqlab boradi"
+      - "Pasayadi: CLUSTER bir martalik ish, yangi qatorlar tartib bo'yicha joylanmaydi"
+      - "-1 ga tushadi: tasodifiy qo'shilgan qatorlar tartibni teskari qilib yuboradi"
+      - "NULL bo'ladi: CLUSTER'dan keyingi INSERT correlation statistikasini o'chiradi"
     answer: 1
     explain: "Hujjat: clustering bir martalik operatsiya, keyingi o'zgarishlar tartiblanmaydi, yangi yoki o'zgargan qatorlar tartibga tushishga urinilmaydi. Laboratoriyada 20 000 qator qo'shilgach correlation 1 dan 0.5 dan pastga tushdi. Tartibni saqlash uchun davriy qayta klasterlash yoki fillfactor < 100 (o'zgargan qator shu sahifada qoladi) ishlatiladi."
   - q: "CLUSTER bajarilgandan keyin darhol pg_stats.correlation ko'rildi: qiymat avvalgidek (nolga yaqin) qoldi. Sabab?"
     options:
-      - "CLUSTER ishlamadi"
-      - "Planner statistikasi ANALYZE bilan yangilanadi; CLUSTER o'zi statistikani qayta hisoblamaydi, shuning uchun eski qiymat turibdi"
-      - "correlation faqat har soatda yangilanadi"
-      - "Jadvalda indeks yo'q"
+      - "CLUSTER aslida ishlamagan: correlation 1 ga chiqmagani jadval tartiblanmaganini ko'rsatadi"
+      - "Statistika ANALYZE bilan yangilanadi, CLUSTER esa correlation qiymatini o'zi qayta hisoblamaydi"
+      - "correlation'ni autovacuum launcher soatiga bir marta yangilaydi, shuncha kutish kerak"
+      - "Jadvalda indeks yo'q, correlation esa indeksli ustunlar uchungina qayta hisoblanadi"
     answer: 1
     explain: "Hujjat: planner jadval tartibi haqidagi statistikani saqlaydi, shuning uchun REPACK'dan keyin ANALYZE tavsiya etiladi (REPACK (ANALYZE) opsiyasi ham bor), aks holda planner eski statistikaga qarab yomon reja tanlashi mumkin. Laboratoriyada CLUSTER'dan keyin correlation 0 ga yaqin qoldi, ANALYZE'dan keyin 1 bo'ldi."
   - q: "Tablespace nima uchun kerak?"
     options:
-      - "Jadval qatorlarini tartiblash uchun, CLUSTER kabi"
-      - "Jadvalni tezlashtiruvchi kesh sifatida"
-      - "Ma'lumot fayllari file system'ning qaysi katalogida (qaysi diskda) turishini belgilash uchun: qator tartibiga ta'sir qilmaydi"
-      - "Bitta bazada bir nechta schema yaratish uchun"
+      - "Jadval qatorlarini diskda kerakli tartibda saqlash uchun, CLUSTER'ning doimiy ko'rinishi"
+      - "Tez-tez o'qiladigan jadvallarni xotirada ushlab turadigan alohida kesh sifatida"
+      - "Ma'lumot fayllari qaysi katalogda (qaysi diskda) turishini belgilash uchun"
+      - "Bitta baza ichida obyektlarni nom bo'yicha ajratadigan bir nechta schema yuritish uchun"
     answer: 2
     explain: "Tablespace jadval va indeks fayllarini boshqa katalogga (masalan, tezroq yoki sig'imi katta diskka) joylashtiradi. Qator tartibi, correlation yoki sahifa tuzilishi o'zgarmaydi. Klaster yaratilganda ikkita tablespace tayyor: pg_default (bazalar uchun default) va pg_global (umumiy sistem kataloglari)."
   - q: "PostgreSQL 19 da CLUSTER va VACUUM FULL haqida to'g'ri jumla?"
     options:
-      - "Ikkalasi ham olib tashlangan"
-      - "CLUSTER faqat tablespace'ni o'zgartiradi"
-      - "VACUUM FULL jadvalni tartiblaydi, CLUSTER esa joyni qaytaradi"
-      - "Yangi REPACK buyrug'i ikkalasini birlashtiradi: CLUSTER REPACK ... USING INDEX ga teng, eski buyruqlar moslik uchun qolgan; REPACK (CONCURRENTLY) ACCESS EXCLUSIVE lock'ni faqat oxirgi almashtirishda qisqa muddatga oladi, lekin MVCC-xavfsiz emas"
+      - "Ikkalasi ham PostgreSQL 19 dan olib tashlangan: ularni chaqirish sintaksis xatosi beradi"
+      - "CLUSTER endi indeks bo'yicha tartiblamaydi, u jadvalni boshqa tablespace'ga ko'chiradi"
+      - "VACUUM FULL jadvalni indeks bo'yicha tartiblaydi, CLUSTER esa tartiblamay joyni qaytaradi"
+      - "Yangi REPACK buyrug'i ikkalasini birlashtiradi, eski buyruqlar esa moslik uchun saqlangan"
     answer: 3
     explain: "Release notes: REPACK VACUUM FULL va CLUSTER o'rnini egallaydi, eski buyruqlar moslik uchun saqlangan. CLUSTER hujjati uni 'REPACK ... USING INDEX ga ekvivalent' deb tavsiflaydi. CONCURRENTLY varianti ishning asosiy qismida SHARE UPDATE EXCLUSIVE lock bilan ishlaydi (ACCESS EXCLUSIVE faqat oxirgi almashtirishda), lekin hujjat ogohlantiradi: u MVCC-safe emas (eski snapshot'li tranzaksiya commit'dan keyin jadvalni bo'sh ko'rishi mumkin)."
   - q: "id ustuni uchun correlation -0.98. Bu nimani anglatadi?"
     options:
-      - "Indeks buzilgan"
-      - "Ustunda NULL ko'p"
-      - "Jismoniy tartib mantiqiy tartibga deyarli teskari (masalan, qatorlar kamayish tartibida yozilgan); index scan yaxshi, chunki heap sahifalari ketma-ket, faqat teskari yo'nalishda"
-      - "Statistika hali to'planmagan"
+      - "Indeks buzilgan: manfiy correlation indeks tartibi heap bilan mos emasligini ko'rsatadi"
+      - "Ustunda NULL ko'p: qiymat -1 ga yaqinlashgani sari NULL'lar ulushi ham oshib boradi"
+      - "Jismoniy tartib mantiqiy tartibga deyarli teskari: index scan baribir arzon baholanadi"
+      - "Statistika to'planmagan: manfiy qiymat ANALYZE hali ishlamaganini bildiruvchi belgi"
     answer: 2
     explain: "Correlation -1 dan +1 gacha. Hujjat: qiymat -1 yoki +1 ga yaqin bo'lsa index scan arzonroq baholanadi, chunki tasodifiy diskka murojaat kamayadi. Planner narxni correlation kvadrati orqali hisoblaydi, shuning uchun -0.98 va +0.98 teng. Nolga yaqin qiymat tartibsizlikni bildiradi."
 task:

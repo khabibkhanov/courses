@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Mijoz SOC'i qo'ng'iroq qildi: \"14:32 da `db01` ga ulanish urinishlari ko'rdik, bu sizmi?\" Javob berishni eng tez nima ta'minlaydi?"
     options:
-      - "Pentesterning xotirasi"
-      - "Har amalda vaqt (vaqt zonasi bilan), manba manzil, nishon va amal yozilgan logbook va sinxronlangan soat"
-      - "Yakuniy hisobot, u engagement tugagach yoziladi"
-      - "Skanerning standart sozlamalari"
+      - "Pentesterning xotirasi, chunki amalni o'zi bajargan va darhol ayta oladi"
+      - "Vaqt, manba manzil, nishon va amal yozilgan logbook hamda sinxronlangan soat"
+      - "Engagement tugagach yoziladigan, barcha topilmalar jamlangan yakuniy hisobot"
+      - "Skanerning standart sozlamalari, chunki ular qaysi portlar sinalishini ko'rsatadi"
     answer: 1
     explain: "Savol hozir beriladi va haqiqiy hujumni istisno qilish kerak. Logbook va sinxron soat bilan javob bir necha daqiqada tekshiriladi. Manzil yoki vaqt mos kelmasa, bu hodisa sifatida ko'tariladi."
   - q: "Dalil faylining SHA-256 qiymati yozib qo'yilgan. Bu nimani isbotlaydi?"
     options:
-      - "Fayl mazmuni haqiqatni aks ettirishini"
-      - "Faylni kim yaratganini"
-      - "Fayl hash olingan paytdan beri o'zgarmaganini, agar hash'ning o'zi ishonchli joyda saqlansa"
-      - "Fayl shifrlanganini"
+      - "Fayl mazmuni serverdagi haqiqiy holatni to'liq va to'g'ri aks ettirishini"
+      - "Faylni aynan qaysi shaxs, qaysi qurilmada va qachon yaratganini"
+      - "Hash olingandan beri fayl o'zgarmaganini, hash ishonchli bo'lsa"
+      - "Fayl shifrlanganini va uni faqat kalit egasi o'qiy olishini"
     answer: 2
     explain: "Hash yaxlitlik tekshiruvi. Mualliflikni ham, mazmun to'g'riligini ham isbotlamaydi. Agar hash va fayl bir joyda bo'lsa va kimdir ikkalasini almashtira olsa, tekshiruv foydasiz."
   - q: "Hash zanjiridagi har yozuv oldingi yozuvning hash'ini o'z ichiga oladi. O'rtadagi yozuv o'chirilsa nima bo'ladi?"
     options:
-      - "Keyingi yozuvning `prev` qiymati oldingisining hash'iga mos kelmaydi va uzilish ko'rinadi"
-      - "Hech narsa: hash'lar mustaqil"
-      - "Barcha hash'lar avtomatik qayta hisoblanadi"
-      - "Faqat oxirgi yozuvni o'chirishni aniqlab bo'ladi, o'rtadagini emas"
+      - "Keyingi `prev` qiymati mos kelmay qoladi"
+      - "Hech narsa: har bir yozuvning hash'i mustaqil"
+      - "Keyingi hash'lar o'zi qayta hisoblanib qoladi"
+      - "Uzilish faqat oxirgi yozuv o'chsa ko'rinadi"
     answer: 0
     explain: "Zanjir aloqasi o'chirish va joyini almashtirishni ko'rsatadi. Aksincha, oxiridagi yozuvlarni kesib tashlash zanjirning o'zidan ko'rinmaydi: buning uchun oxirgi hash boshqa joyga (masalan mijozga) yuboriladi."
   - q: "Laptopda oldingi mijozning skan natijalari bor, yangi engagement ertaga boshlanadi. To'g'ri yo'l qaysi?"
     options:
-      - "Yangi papka ochish yetarli"
-      - "Natijalarni keyinroq solishtirish uchun saqlash"
-      - "Shartnomadagi muddat va tartibga ko'ra ma'lumotni yo'q qilish yoki arxivlash, keyin toza muhitdan boshlash"
-      - "Eski natijalarni yangi mijozga namuna sifatida ko'rsatish"
+      - "Yangi papka ochish yetarli: eski natijalar alohida papkada aralashmaydi"
+      - "Natijalarni keyingi mijoz bilan solishtirish uchun laptopda saqlab turish"
+      - "Shartnomaga ko'ra yo'q qilish yoki arxivlab, toza muhitdan boshlash"
+      - "Eski natijalarni yangi mijozga hisobot namunasi sifatida ko'rsatib berish"
     answer: 2
     explain: "PTES sinov mashinasini engagement'lar orasida tozalashni tavsiya qiladi. Aralashgan muhitda bir mijoz ma'lumoti boshqasining hisobotiga tushishi mumkin."
   - q: "Izolyatsiyalangan laboratoriyada zaiflikni takrorlash nega foydali va qachon noto'g'ri xulosa beradi?"
     options:
-      - "Har doim real tizim bilan bir xil natija beradi"
-      - "Production'ga tegmasdan sharoitni tekshirish imkonini beradi, lekin versiya, konfiguratsiya va oraliq qurilmalar farq qilsa natija ko'chmaydi"
-      - "Laboratoriyada ruxsat ham, qayd ham kerak emas, shuning uchun hisobotga kirmaydi"
-      - "Faqat skanerlar uchun kerak"
+      - "Real tizim bilan bir xil natija beradi, chunki zaiflik faqat dastur kodiga bog'liq"
+      - "Production'ga tegmasdan tekshiradi, lekin muhit farq qilsa natija ko'chmaydi"
+      - "Ruxsat va qaydsiz sinash uchun foydali, shuning uchun natijasi hisobotga kiritilmaydi"
+      - "Faqat skanerni sozlashga foydali, qo'lda takrorlangan natija esa noto'g'ri bo'ladi"
     answer: 1
     explain: "Laboratoriya xavfni kamaytiradi, lekin model hech qachon to'liq nusxa emas. Hisobotda natija qayerda olinganini yozing: production'da kuzatilgan va laboratoriyada takrorlangan boshqa darajadagi dalil."
   - q: "Logbook yozuvida xato vaqt yozib qo'ydingiz. Nima qilasiz?"
     options:
-      - "Eski yozuvni o'chirib, to'g'risini yozaman"
-      - "Yozuvni joyida tahrirlayman"
-      - "Hech narsa qilmayman"
-      - "Eski yozuvni qoldirib, unga havola qiluvchi tuzatish yozuvini qo'shaman"
+      - "Eski yozuvni o'chirib, o'rniga to'g'ri vaqtli yangisini yozaman"
+      - "Eski yozuvdagi vaqtni joyida tahrirlab, to'g'ri qiymatni qo'yaman"
+      - "Hech narsa qilmayman, chunki logbook yozuvlariga tegib bo'lmaydi"
+      - "Eskisini qoldirib, unga havola qiluvchi tuzatish yozuvi qo'shaman"
     answer: 3
     explain: "Append-only tartibda tarix yo'qolmaydi: nima, qachon va nega tuzatilgani ko'rinadi. Joyida tahrirlash logbook'ga ishonchni yo'q qiladi."
 task:

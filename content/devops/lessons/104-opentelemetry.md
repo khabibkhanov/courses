@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Gateway Collector 3 ta replica, oldida oddiy Kubernetes Service (round-robin). `tail_sampling` yoqilgan. Xato trace'larning ko'pi baribir saqlanmayapti, saqlanganlari esa kamroq span'li. Sabab?"
     options:
-      - "`decision_wait` juda katta"
-      - "Probabilistic policy xatolarni ham 5% ga tushiradi"
-      - "Bitta trace'ning span'lari turli replikalarga tushyapti: har replika trace'ning faqat bir qismini ko'radi, xato span bo'lmagan replika trace'ni 'oddiy' deb hisoblaydi. Birinchi qatlamda `loadbalancing` exporter (`routing_key: traceID`) bilan trace'ni bitta replikaga yo'naltirish kerak"
-      - "Collector span'larni gRPC orqali qabul qila olmaydi"
+      - "`decision_wait` juda katta, shuning uchun xato span'lar qarordan keyin keladi"
+      - "Probabilistic policy `status_code` policy'dan ustun bo'lib, xatolarni ham tashlaydi"
+      - "Trace span'lari turli replikalarga tushyapti; `loadbalancing` exporter kerak"
+      - "Collector replikalari gRPC span'larning bir qismini yo'qotadi; OTLP/HTTP kerak"
     answer: 2
     explain: "Tail sampling hamma span'larning bitta Collector instansiyasida bo'lishini talab qiladi (processor README'sida MUST). Round-robin buni buzadi. Standart yechim: ikki qatlam, birinchisi trace-id bo'yicha yo'naltiradi, ikkinchisi sampling qiladi. `decision_wait` va probabilistic policy bu simptomni tushuntirmaydi."
   - q: "Real yuklamada 200 so'rovdan 10 tasi xato, 10 tasi sekin edi. SDK'da `parentbased_traceidratio` 0.1 bilan 16 trace saqlandi, shundan 1 tasi xatoli, 0 tasi sekin. Nega?"
     options:
-      - "Qaror trace boshida, so'rov hali bajarilmasdan qabul qilinadi; u xato yoki sekin bo'lishini bilmaydi, shuning uchun xatolar ham boshqalar kabi 10% ehtimol bilan saqlanadi"
-      - "Sampler xatolarni ataylab tashlaydi"
-      - "OTLP exporter xatoli span'larni yubormaydi"
-      - "Xato span'lar 10% dan kam bo'lgani uchun sampler ularni hisobga olmaydi"
+      - "Qaror trace boshida qabul qilinadi: xato yoki sekin bo'lishi hali noma'lum"
+      - "`traceidratio` sampler muvaffaqiyatli trace'larni ustun qo'yib, xatolarni tashlaydi"
+      - "OTLP exporter status'i xato bo'lgan span'larni default holatda yubormaydi"
+      - "Xatolar trafikning 10% idan kam bo'lsa, ratio sampler ularni yaxlitlab tashlaydi"
     answer: 0
     explain: "Head sampling qarori ildiz span ochilganda, natija noma'lum paytda qilinadi, shuning uchun uning kutilgan qamrovi xato ham, sekin ham trace'lar uchun 10% atrofida. Tail sampling'da qaror trace tugagach qilinadi va xato yoki sekin trace'lar to'liq saqlanadi, narxi esa Collector buferi."
   - q: "Gateway Collector'ga sekundiga 5000 yangi trace keladi, `decision_wait` default (30 s), `num_traces` default (50000). Nima kutiladi?"
     options:
-      - "Hammasi yaxshi: 50000 yetarli"
-      - "Collector ishga tushmaydi"
-      - "Sampling probabilistic'ga o'tadi"
-      - "Kerakli bufer 5000 x 30 = 150000 trace, `num_traces` 50000: halqasimon bufer to'lib, eng eski trace'lar qaror qabul qilinmasdan o'chiriladi. `num_traces` ni oshirish (xotira hisobiga) yoki `decision_wait` ni kamaytirish kerak"
+      - "Hammasi joyida: 50000 trace bufer sekundiga 5000 trace uchun yetarli"
+      - "Collector ishga tushmaydi, chunki `num_traces` kerakli hajmdan kichik"
+      - "Bufer to'lgach Collector avtomatik ravishda probabilistic sampling'ga o'tadi"
+      - "150000 trace kerak, bufer to'lib, eng eskilari qaror qilinmay o'chiriladi"
     answer: 3
     explain: "Trace buferda kelgan paytidan `decision_wait` gacha turadi, shuning uchun hajm = tezlik x kutish. Bufer to'lganda eng eski trace qaror qilinmay chiqarib tashlanadi (xato trace'lar ham). Mashqdagi `minNumTraces` shu formula."
   - q: "Jamoa SDK'dan to'g'ridan-to'g'ri backend'ga OTLP yuboryapti. Collector qo'shishning asosiy sababi qaysi (va narxi nima)?"
     options:
-      - "OTLP faqat Collector orqali ishlaydi"
-      - "Sampling, redaction, retry, kalitlar va backend almashtirish ilovadan tashqarida bitta joyda boshqariladi; narxi: yana bir komponentni ishlatish, kuzatish va masshtablash kerak"
-      - "Collector span'larni tezlashtiradi, chunki u xotirada ishlaydi"
-      - "SDK Collector'siz span yubora olmaydi"
+      - "OTLP protokoli faqat Collector orqali ishlaydi; narxi: protokolni ikki marta kodlash"
+      - "Sampling, redaction va backend sozlamasi bir joyda; narxi: yana bir komponent"
+      - "Collector xotirada ishlab ilova so'rovlarini tezlashtiradi; narxi: ko'proq RAM sarfi"
+      - "SDK'da retry va batching yo'q, ularni Collector beradi; narxi: ortiqcha tarmoq hop'i"
     answer: 1
     explain: "SDK to'g'ridan-to'g'ri OTLP yubora oladi va kichik tizimlar uchun bu to'g'ri tanlov. Collector'ning qiymati markazlashtirish: sampling siyosatini, atributlarni tozalashni, backend manzili va kalitlarini 40 ta servisni qayta deploy qilmasdan o'zgartirish. Evaziga u ham production komponent: memory_limiter, monitoring, replika."
   - q: "`curl -X POST localhost:4318/traces -d @spans.json` 404 qaytaradi. OTLP/HTTP bo'yicha nima noto'g'ri?"
     options:
-      - "Yo'l `/v1/traces` bo'lishi va `Content-Type: application/json` (yoki `application/x-protobuf`) berilishi kerak"
-      - "OTLP/HTTP 4317 portida ishlaydi"
-      - "OTLP/HTTP faqat protobuf qabul qiladi, JSON yo'q"
-      - "So'rov GET bo'lishi kerak"
+      - "Yo'l `/v1/traces` bo'lishi va mos `Content-Type` sarlavhasi berilishi kerak"
+      - "OTLP/HTTP 4317 portida ishlaydi, 4318 esa gRPC uchun ajratilgan"
+      - "OTLP/HTTP faqat protobuf qabul qiladi, JSON tana 404 bilan qaytadi"
+      - "So'rov PUT bo'lishi kerak, `/traces` yo'li POST'ni qabul qilmaydi"
     answer: 0
     explain: "Spetsifikatsiya: OTLP/HTTP default porti 4318, trace'lar uchun yo'l `/v1/traces`, POST, tana protobuf yoki JSON-protobuf (Content-Type bilan). 4317 gRPC porti. Darsdagi real misolda laboratoriya JSON'i shu yo'lga POST qilinganda Collector `200 OK` va `partialSuccess: {}` berdi."
   - q: "Tail sampling yoqilgandan keyin backend'dagi 'xato ulushi' trace'lardan hisoblanganda 4%, haqiqiy esa 0.5% chiqdi. Nega, va qanday tuzatiladi?"
     options:
-      - "Backend noto'g'ri hisoblaydi, Collector aybdor emas"
-      - "SDK xatolarni ikki marta sanaydi"
-      - "Collector xato span'larni nusxalaydi"
-      - "Tail sampling xato trace'larni ataylab ko'proq saqlaydi (qiyshaygan tanlama): ulushlarni saqlangan trace'lardan hisoblab bo'lmaydi. RED metrikalarni sampling'dan oldin, masalan `spanmetrics` connector bilan hamma span'lardan hosil qilish kerak"
+      - "Backend trace'larni foizga noto'g'ri o'giradi; Collector'da hech narsani o'zgartirish kerak emas"
+      - "SDK xatoli span'ni ikki marta eksport qiladi; exporter'da retry'ni o'chirib qo'yish kerak"
+      - "Collector tail sampling paytida xato span'larni nusxalaydi; dublikat filtrlash processor'i kerak"
+      - "Xato trace'lar ataylab ko'proq saqlanadi; ulushni sampling'dan oldingi metrikalardan olish kerak"
     answer: 3
     explain: "Siyosat 'hamma xato, 5% qolgani' bo'lsa, saqlangan to'plamda xato ulushi sun'iy ravishda oshgan. SLO va alert uchun ulush metrikadan (hamma trafik bo'yicha) olinadi. `spanmetrics` connector Collector'da span'lardan metrika hosil qiladi va u sampling processor'dan oldin turishi mumkin."
 task:

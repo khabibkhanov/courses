@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Overlay `namePrefix: dev-` ishlatadi va base'dagi Deployment'ga `patches` bilan resurs limitlarini qo'shmoqchi. Patch ichida Deployment nomi qanday yozilishi kerak?"
     options:
-      - "dev-ingest-api, chunki yakuniy nom shu bo'ladi"
-      - "ingest-api: patch'lar namePrefix'dan oldin bajariladi va base'dagi asl nomga qarab target topadi"
-      - "Ikkala nom ham ishlaydi, kustomize ikkalasini qidiradi"
-      - "Nom yozish shart emas, kustomize kind bo'yicha topadi"
+      - "`dev-ingest-api`, chunki patch yakuniy, prefiks qo'shilgan nomni qidiradi"
+      - "`ingest-api`: patch'lar namePrefix'dan oldin, asl nom bo'yicha qo'llanadi"
+      - "Ikkala nom ham ishlaydi: kustomize prefiksli va prefiksiz nomni qidiradi"
+      - "Nomni yozmasa ham bo'ladi: merge patch obyektni kind bo'yicha topib oladi"
     answer: 1
     explain: "kusttarget manba kodida transformer'lar tartibi: avval strategic merge va `patches`, keyin namespace, namePrefix va suffix, labels va hokazo. Patch bajarilayotganda prefiks hali qo'shilmagan, shuning uchun target asl nom bilan topiladi. `dev-ingest-api` yozilsa 'no resource matches' xatosi chiqadi. Kind bo'yicha topish faqat `target` bilan (kind va regex name) mumkin, oddiy strategic merge patch'da nom majburiy."
   - q: "Jamoa ConfigMap'ni qo'lda yozadi va `LOG_LEVEL=debug` ga o'zgartirib `kubectl apply -k` qiladi. ConfigMap yangilandi, lekin `ingest-api` pod'lari eski qiymat bilan ishlayapti. configMapGenerator bu muammoni qanday hal qiladi?"
     options:
-      - "Generator ConfigMap ichidagi qiymatni pod'ning ishlayotgan jarayoniga to'g'ridan-to'g'ri yuboradi"
-      - "Generator har safar Deployment'ni majburan o'chirib qayta yaratadi"
-      - "Generator `kubectl rollout restart` buyrug'ini avtomatik chaqiradi"
-      - "ConfigMap nomiga mazmun hash'i qo'shiladi va Deployment'dagi havola yangi nomga o'zgaradi: pod template o'zgargani uchun rolling update boshlanadi"
+      - "Generator ConfigMap'dagi yangi qiymatni pod'ning ishlayotgan jarayoniga yuboradi"
+      - "Generator har o'zgarishda Deployment'ni majburan o'chirib, qayta yaratadi"
+      - "Generator apply tugagach `kubectl rollout restart` buyrug'ini o'zi chaqiradi"
+      - "Nomga mazmun hash'i qo'shiladi, havola yangilanib, rolling update boshlanadi"
     answer: 3
     explain: "Env o'zgaruvchilar pod ishga tushganda o'qiladi (61-dars). Qo'lda yozilgan ConfigMap nomi o'zgarmasa, Deployment template'i ham o'zgarmaydi va rollout bo'lmaydi. Generator mazmun hash'ini nomga qo'shadi (`ingest-config-hf678c7m2b`) va havolalarni yangilaydi, shu sababli template o'zgaradi va rolling update ishga tushadi. Generator jarayonga hech narsa yubormaydi va Deployment'ni o'chirmaydi."
   - q: "Production overlay'ida `commonLabels: {env: prod}` yozilgan. Mavjud Deployment bor klasterda `kubectl apply -k` qilindi va quyidagi xato chiqdi: `spec.selector: Invalid value ... field is immutable`. Nega?"
     options:
-      - "Eski `commonLabels` selector'larga ham label qo'shadi, Deployment selector'i esa yaratilgandan keyin o'zgarmaydi"
-      - "`env` label nomi Kubernetes'da band"
-      - "Overlay ichida label yozish taqiqlangan, faqat base'da mumkin"
-      - "kubectl'ning kustomize versiyasi eskirgan"
+      - "Eski `commonLabels` selector'ni ham o'zgartiradi, u esa immutable"
+      - "`env` label kaliti Kubernetes'da band va selector'da ishlatib bo'lmaydi"
+      - "Label'ni overlay'da qo'shib bo'lmaydi, u base manifestida yozilishi kerak"
+      - "kubectl ichidagi kustomize eskirgan va `commonLabels`ni noto'g'ri yozadi"
     answer: 0
     explain: "Eski `commonLabels` metadata, pod template va selector'larga bir vaqtda yoziladi. `spec.selector` yaratilgandan keyin o'zgarmaydi, shuning uchun mavjud Deployment'ga yangi label qo'shish rad etiladi. Yangi `labels` maydoni default'da selector'ga tegmaydi (`includeSelectors: false`). Bu darsda real klasterda shu xato olindi. Label nomi band emas va kustomize versiyasi sababchi emas."
   - q: "Yuqori overlay'da JSON 6902 patch `path: /spec/template/spec/containers/1/image` bilan sidecar image'ini almashtiryapti. Boshqa jamoa base'da konteynerlar tartibini o'zgartirdi. Nima bo'ladi?"
     options:
-      - "Kustomize konteyner nomini avtomatik qidiradi va to'g'ri joyni topadi"
-      - "Build xato bilan to'xtaydi, chunki indeks mos kelmaydi"
-      - "Patch indeks bo'yicha ishlaydi: endi boshqa konteynerning image'i jimgina almashadi"
-      - "Patch o'tkazib yuboriladi va ogohlantirish chiqadi"
+      - "Kustomize konteynerni nomidan taniydi va patch'ni to'g'ri joyga o'zi ko'chiradi"
+      - "Build xato bilan to'xtaydi, chunki indeksdagi konteyner nomi mos kelmay qoladi"
+      - "Patch indeks bo'yicha ishlab, boshqa konteyner image'ini jimgina almashtiradi"
+      - "Patch o'tkazib yuboriladi, kustomize esa bu haqda ogohlantirish chiqaradi"
     answer: 2
     explain: "JSON 6902 ro'yxat elementiga faqat indeks bilan murojaat qiladi. Indeks 1 hali mavjud bo'lgani uchun xato chiqmaydi, lekin u endi boshqa konteynerga ishora qiladi. Laboratoriyada shu holat ko'rsatildi. Strategic merge patch esa konteynerlarni `name` kaliti bo'yicha topadi va tartibga bog'liq emas."
   - q: "`kubectl apply -k` bilan ConfigMap generator ishlatilgan overlay'ni 10 marta o'zgartirib apply qildingiz. `kubectl get cm` da nima ko'rinadi va nega?"
     options:
-      - "Faqat oxirgi ConfigMap: apply eskisini o'zi o'chiradi"
-      - "Hamma versiyalar qoladi, chunki apply faqat shu apply'da bor obyektlarni yangilaydi va yangi nomli obyektni yaratadi, eskisini o'chirmaydi (prune alohida kerak)"
-      - "Hech narsa, chunki generator ConfigMap'ni faqat xotirada saqlaydi"
-      - "Faqat oxirgi ikkitasi, Kubernetes ConfigMap tarixini 2 ta bilan cheklaydi"
+      - "Faqat oxirgi ConfigMap: apply eski hash'li obyektlarni o'zi o'chirib boradi"
+      - "Hamma versiyalar qoladi: apply prune'siz eski obyektlarni o'zi o'chirmaydi"
+      - "Hech narsa: generator ConfigMap'ni klasterda emas, build xotirasida saqlaydi"
+      - "Oxirgi ikkitasi: Kubernetes ConfigMap tarixini ikkita versiya bilan cheklaydi"
     answer: 1
     explain: "Hash suffix tufayli har bir mazmun alohida nomli obyekt. `kubectl apply` eskilarini tegmaydi, ular to'planib boradi. Real klasterda `kubectl apply -k --prune -l env=dev` eskisini o'chirdi. GitOps vositalari (80-dars) prune'ni o'zi qiladi. ConfigMap tarixini Kubernetes cheklamaydi."
   - q: "Jamoa uchinchi tomon ochiq manbali dastur uchun (masalan, ingress controller) Kustomize overlay yozmoqchi va uni versiyalab, `helm install` kabi release tarixi bilan boshqarmoqchi. Kustomize nimalarni bermaydi?"
     options:
-      - "Patch qilishni"
-      - "Namespace va label qo'yishni"
-      - "Shablon, shartli bloklar, qiymatlar fayli bilan parametrlash, versiyalangan paket va release tarixi bilan rollback"
-      - "Bir nechta muhit uchun overlay'larni"
+      - "Base manifestlarini o'zgartirmasdan resurs maydonlarini patch qilish imkonini"
+      - "Har muhit uchun namespace, nom prefiksi va umumiy label qo'yish imkoniyatini"
+      - "Shablon va values bilan parametrlash, versiyalangan paket va release tarixini"
+      - "Dev va production kabi bir nechta muhit uchun alohida overlay yozish imkonini"
     answer: 2
     explain: "Kustomize YAML'ni YAML sifatida o'zgartiradi: template tili, `if` va `range`, paket formati va release tarixi yo'q. Rollback uchun git'dagi oldingi commit'ga qaytiladi. Parametrlash, paketlash va release tarixi kerak bo'lsa Helm (78-dars). Patch, namespace, label va overlay Kustomize'ning kuchli tomonlari."
 task:

@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Soat 03:00 da 40 GB jadvalni to'liq o'qiydigan hisobot ketma-ket skan (Seq Scan) bilan ishlaydi, shared_buffers = 8GB. Ertalab OLTP so'rovlar sekinlashmaydi. Buning asosiy sababi nima?"
     options:
-      - "Hisobot indeks orqali ishlaydi va shared buffers'ni ishlatmaydi"
-      - "Hisobot OS keshiga to'g'ridan-to'g'ri yozadi"
-      - "PostgreSQL katta jadvallarni umuman keshlamaydi"
-      - "Katta ketma-ket skan butun shared buffers'ga emas, o'ziga ajratilgan kichik ring buffer'ga sahifa o'qiydi va uni qayta-qayta ishlatadi, shuning uchun boshqa foydali sahifalarni siqib chiqarmaydi"
+      - "Hisobot indeks orqali o'qiydi, indeks sahifalari esa shared buffers'dan tashqarida turadi"
+      - "Hisobot sahifalari shared buffers'ni chetlab, to'g'ridan-to'g'ri OS keshiga o'qiladi"
+      - "PostgreSQL shared_buffers'dan katta jadvalning sahifalarini keshga umuman kiritmaydi"
+      - "Katta Seq Scan kichik ring buffer ishlatib, boshqa sahifalarni siqmaydi"
     answer: 3
     explain: "Jadval shared_buffers'ning to'rtdan biridan katta bo'lsa (bu yerda 2 GB dan), heap skan bulk-read strategiyasini oladi: sahifalar kichik halqa buffer'larida aylanadi. Laboratoriyada 5000 sahifalik jadval ketma-ket o'qilgach keshda atigi 98 sahifa qoldi, 'normal' strategiya bilan o'qiladigan kichik jadval esa to'liq (18 ta) keshga tushdi. Aks holda kecha hisobot butun keshni o'zining bir martalik sahifalari bilan to'ldirardi."
   - q: "shared_buffers = 8GB. Jadval hajmi qanchadan oshganda ketma-ket skan ring (bulk-read) strategiyasini ishlatadi?"
     options:
-      - "256 KB dan"
-      - "1 GB dan"
+      - "256 KB dan (bulk-read ring'ining o'z hajmi)"
+      - "1 GB dan (jadval faylining segment hajmi)"
       - "2 GB dan (shared_buffers ning to'rtdan biri)"
-      - "Hech qachon: ring faqat VACUUM uchun"
+      - "Hech qaysi hajmda: ring VACUUM uchun ajratilgan"
     answer: 2
     explain: "heapam.c: nblocks > NBuffers / 4 bo'lsa strategiya yoqiladi (sinxron skan ham shu shart bilan). 8GB = 1 048 576 buffer, to'rtdan biri 262 144 blok, ya'ni 2 GB. 128MB shared_buffers da chegara 4096 blok (32 MB), laboratoriyada 5000 sahifalik jadval chegaradan oshdi."
   - q: "EXPLAIN (ANALYZE, BUFFERS) 'shared read=5000' ko'rsatdi va so'rov juda tez bajarildi. Bu qanday bo'lishi mumkin?"
     options:
-      - "'read' PostgreSQL kesh'idan o'qish degani"
-      - "'read' shared buffers'da topilmay, fayldan o'qish so'rovi berilganini bildiradi; sahifalar OS page cache'da turgan bo'lsa, bu o'qish yadro keshidan, diskka tegmasdan bajariladi"
-      - "'read' har doim SSD tezligini anglatadi"
-      - "EXPLAIN 'read' ni oldindan taxmin qiladi, haqiqatda o'qimaydi"
+      - "'read' sahifa shared buffers'dan olinganini, ya'ni diskka bormaganini bildiradi"
+      - "Shared buffers'da topilmagan sahifalar OS page cache'dan, diskka tegmasdan o'qilgan"
+      - "'read' SSD'dan o'qishni sanaydi, zamonaviy SSD esa xotira bilan bir xil tezlikda"
+      - "'read' planner'ning oldindan taxmini: EXPLAIN bu sahifalarni amalda o'qimaydi"
     answer: 1
     explain: "PostgreSQL ikkinchi darajadagi keshni (OS page cache) ko'rmaydi: shared buffers'da topilmagan sahifa uchun read() chaqiradi va yadro uni o'z keshidan yoki diskdan beradi. Farqlash uchun track_io_timing (I/O kutish vaqtlari) yoki tizim darajasidagi vositalar kerak. 'hit' esa faqat shared buffers'dagi topilmalarni sanaydi."
   - q: "effective_cache_size = 24GB qilib o'zgartirildi. Bu server xotirasida nima o'zgartiradi?"
     options:
-      - "24 GB shared memory ajratadi"
-      - "OS page cache uchun 24 GB zaxiralaydi"
-      - "Hech narsa ajratmaydi va zaxiralamaydi: faqat planner indeks skan narxini baholashda 'diskli kesh shuncha katta' deb hisoblaydi"
-      - "shared_buffers ni 24 GB ga ko'taradi"
+      - "Server ishga tushganda planner uchun 24 GB qo'shimcha shared memory ajratadi"
+      - "Yadrodan OS page cache uchun 24 GB xotirani oldindan band qilib zaxiralaydi"
+      - "Hech narsa ajratmaydi: bu planner narx bahosi uchun taxmin, xolos"
+      - "shared_buffers chegarasini 24 GB gacha ko'taradi, xotira kerak bo'lganda olinadi"
     answer: 2
     explain: "Hujjat: effective_cache_size faqat taxmin uchun; shared memory hajmiga ta'sir qilmaydi, yadro keshini zaxiralamaydi. Yuqori qiymat indeks skan ehtimolini oshiradi, past qiymat ketma-ket skan ehtimolini. Qiymat shared_buffers va OS keshining PostgreSQL ma'lumotiga tegishli qismi yig'indisiga yaqin bo'lishi kerak (52-dars)."
   - q: "CREATE TABLE copy1 AS SELECT * FROM src bajarildi. Laboratoriyada jadval 4416 sahifa bo'ldi, keshda esa 2048 tasi qoldi va ularning 2032 tasi dirty edi. Bu nimani ko'rsatadi?"
     options:
-      - "Jadvalning qolgan sahifalari yo'qolgan"
-      - "CTAS 16 MB li bulk-write ring ishlatadi (128MB buffer'ning 1/8 qismidan ko'p emas); ring to'lganda eski sahifalar (dirty bo'lsa avval yozilib) siqib chiqarildi, keshda esa ring hajmi qoldi"
-      - "CTAS jadvalni faqat indeks sifatida saqlaydi"
-      - "Dirty sahifalar hech qachon diskka yozilmaydi"
+      - "Qolgan sahifalar yo'qolgan: CTAS keshga sig'magan qismni diskka yozmaydi"
+      - "CTAS kichik bulk-write ring ishlatadi: keshda ring hajmi qoldi"
+      - "CTAS qolgan sahifalarni indeks tuzilmasi sifatida boshqa faylga joylaydi"
+      - "Dirty sahifalar diskka yozilmaydi, shuning uchun keshda ular qolib ketadi"
     answer: 1
     explain: "Ommaviy yozuvlar (COPY IN, CREATE TABLE AS) 16 MB ring ishlatadi, lekin shared_buffers ning 1/8 qismidan ko'p emas: 128MB uchun ikkalasi ham 2048 buffer. Halqadan chiqqan sahifalar avval diskka yozilgan, keshda esa faqat halqaning so'nggi buffer'lari qoladi (ularning ko'pi hali dirty). VACUUM va bulk-read'dan farqli, bu ring WAL flush'lariga ko'proq to'sqinlik qilmasligi uchun kattaroq."
   - q: "Hamma qatorni yangilaydigan katta UPDATE (har sahifa o'zgaradi) ring buffer bilan ishlaganda nima bo'ladi?"
     options:
-      - "Ring tezlikni oshiradi, chunki sahifalar qayta ishlatiladi"
-      - "Ring o'lchamini avtomatik 16 GB ga oshiradi"
-      - "UPDATE ring bilan ishlay olmaydi va xato beradi"
-      - "Halqadagi buffer'lar doim dirty bo'ladi, shuning uchun ring amalda oddiy strategiyaga aylanadi (README)"
+      - "Ring UPDATE'ni keskin tezlashtiradi, chunki bir xil buffer'lar qayta ishlatiladi"
+      - "PostgreSQL ring hajmini avtomatik 16 GB gacha oshirib, hamma dirty sahifani sig'diradi"
+      - "UPDATE ring bilan ishlay olmaydi: halqa to'lishi bilan buyruq xato bilan to'xtaydi"
+      - "Halqadagi buffer'lar doim dirty bo'lib qoladi va ring amalda oddiy strategiyaga aylanadi"
     answer: 3
     explain: "README: dirty bo'lgan va LSN'i yangilangan ring buffer'ini qayta ishlatishdan oldin WAL'ni yozish va flush qilish kerak bo'lardi, shuning uchun bunday buffer halqadan chiqariladi va keyin oddiy clock sweep tanlaydi. Ring faqat o'qiydigan (yoki ko'pi bilan hint bit yozadigan) skanlar uchun yaxshi ishlaydi; hamma sahifani o'zgartiradigan UPDATE/DELETE'da ring samarasiz."
   - q: "Ikki karra keshlash (double buffering) nima?"
     options:
-      - "Bir sahifa ham shared buffers'da, ham OS page cache'da bo'lishi mumkin: bir xil ma'lumot ikki joyda xotira egallaydi, shuning uchun samarali kesh hajmi ikki keshning yig'indisidan kam"
-      - "Har sahifa shared buffers'da ikki marta saqlanadi"
-      - "Har UPDATE ikki marta yoziladi"
-      - "Ikkita PostgreSQL nusxasi bir kesh'ni bo'lishadi"
+      - "Bir sahifa ham shared buffers'da, ham OS page cache'da turishi mumkin"
+      - "Har sahifa shared buffers ichida ikkita nusxada, asosiy va zaxira bo'lib saqlanadi"
+      - "Har UPDATE sahifani ikki marta yozadi: avval eski, keyin yangi qiymat bilan"
+      - "Ikkita PostgreSQL nusxasi bitta umumiy keshni bo'lishib ishlatadigan rejim"
     answer: 0
     explain: "PostgreSQL fayllarga oddiy read()/write() bilan murojaat qiladi, yadro ularni o'z page cache'ida ushlab turadi (to'g'ridan-to'g'ri I/O faqat tadqiqot uchun: debug_io_direct, hujjatga ko'ra hozircha unumdorlikni pasaytiradi). Natijada issiq sahifa ikki joyda bo'lishi mumkin. Bundan foyda ham bor: PostgreSQL qayta ishga tushganda shared buffers bo'shaydi, OS keshi esa saqlanib qoladi."
 task:

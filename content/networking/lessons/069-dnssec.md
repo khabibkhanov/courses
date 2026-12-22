@@ -20,60 +20,60 @@ sources:
 quiz:
   - q: "`example.com` DS yozuvi `com.` zonasida turadi: `57870 13 2 3772C806...`. Bu yozuv zanjirda nima qiladi?"
     options:
-      - "`example.com` ning A yozuvlarini imzolaydi"
-      - "`example.com` zonasining ZSK'sini saqlaydi, resolver uni bevosita ishlatadi"
-      - "Ildiz zonasining trust anchor'ini `com.` ga ko'chiradi"
-      - "Ota zona (`com.`) imzosi bilan himoyalangan holda bola zonaning kalitiga (KSK) hash orqali ishora qiladi: resolver `example.com` DNSKEY'laridan key tag va digest mos keladiganini topsa, shu kalitga ishonadi"
+      - "`example.com` zonasining A yozuvlarini ota zona kaliti bilan bevosita imzolaydi"
+      - "`example.com` ning ZSK ochiq kalitini saqlaydi va resolver uni bevosita ishlatadi"
+      - "Ildiz zonasining trust anchor'ini `com.` orqali `example.com` zonasiga ko'chiradi"
+      - "Ota zona imzosi ostida bola zonaning KSK kalitiga uning hash'i orqali ishora qiladi"
     answer: 3
-    explain: "DS (Delegation Signer) o'zi imzolamaydi va kalit saqlamaydi: u bola DNSKEY'ning tag, algorithm va hash'ini beradi. DS ota zonada joylashgani va ota zona kaliti bilan imzolangani uchun ishonch yuqoridan pastga o'tadi. Birinchi variant RRSIG'ning, ikkinchisi DNSKEY'ning vazifasi, uchinchisi esa mavjud emas: trust anchor ildiz uchun resolver'ga qo'lda beriladi."
+    explain: "DS (Delegation Signer) o'zi imzolamaydi va kalit saqlamaydi: u bola DNSKEY'ning tag, algorithm va hash'ini beradi. DS ota zonada joylashgani va ota zona kaliti bilan imzolangani uchun ishonch yuqoridan pastga o'tadi. Yozuvlarni imzolash RRSIG'ning, ochiq kalitni saqlash DNSKEY'ning vazifasi. Trust anchor'ni ko'chirish degan narsa yo'q: ildiz uchun trust anchor resolver'ga oldindan beriladi."
   - q: "Jamoa DNS hosting provayderini almashtirdi, yangi provayder zonani yangi kalitlar bilan imzoladi, lekin registrar'dagi DS yozuvi eski kalitga qoldi. Validatsiya qiluvchi resolver'lar `SERVFAIL` qaytaradi, `dig +cd` esa to'g'ri A yozuvini beradi. Sabab nima?"
     options:
-      - "Yangi provayderning nom serverlari ishlamayapti"
-      - "Ota zonadagi DS yangi KSK'ga mos kelmaydi: zanjir uziladi va javob bogus bo'ladi. CD biti validatsiyani o'chirgani uchun `+cd` ma'lumotni ko'rsatadi. Yechim: yangi DS'ni qo'yish (yoki o'tish vaqtida eski va yangi kalit DS'larini)"
-      - "Resolver keshi to'lgan"
-      - "DNSSEC faqat IPv6 manzillar uchun ishlaydi"
+      - "Yangi provayderning nom serverlari so'rovlarga javob bermayapti, shuning uchun xato"
+      - "Ota zonadagi DS yangi KSK'ga mos kelmaydi: zanjir uziladi va javob bogus bo'ladi"
+      - "Resolver keshi to'lib qolgan, `+cd` esa keshni chetlab yangi javob olib keladi"
+      - "DNSSEC yangi provayderda faqat AAAA'ni imzolaydi, A yozuvi imzosiz qolib ketgan"
     answer: 1
     explain: "Bu DNSSEC'ning eng ko'p uchraydigan production xatosi. Zona ichida hammasi to'g'ri imzolangan, lekin ishonch zanjiri ota zonadagi DS orqali o'tadi. DS mos kelmasa resolver zonani bogus deb hisoblaydi va SERVFAIL beradi (RFC 4033: bogus ma'lumot uchun RCODE 2). `+cd` (checking disabled) validatsiyani o'chiradi, shuning uchun ma'lumot ko'rinadi, bu tashxis belgisi. Nom serverlari ishlasa `+cd` ham javob bermasdi."
   - q: "Nega DNSSEC mavjud bo'lmagan nom uchun ham imzolangan javob beradi va NSEC yozuvi nimani isbotlaydi?"
     options:
-      - "NSEC zona tartibida ketma-ket ikki nomni va birinchi nomdagi yozuv turlari ro'yxatini beradi. Ularning orasida so'ralgan nom yo'qligini imzolangan holda isbotlaydi; aks holda hujumchi 'yo'q' javobini soxtalashtira olardi"
-      - "NSEC nomni tezroq topish uchun indeks"
-      - "NSEC keshlash muddatini belgilaydi"
-      - "NSEC faqat wildcard yozuvlar uchun kerak"
+      - "NSEC zonadagi qo'shni ikki nom orasida boshqa nom yo'qligini imzolangan holda isbotlaydi"
+      - "NSEC zonadagi nomlarni resolver tezroq topishi uchun tuzilgan imzolangan indeks"
+      - "NSEC mavjud bo'lmagan nom javobi qancha vaqt keshlanishini imzolab belgilaydi"
+      - "NSEC so'ralgan nom wildcard yozuviga ham, zonaga ham tegishli emasligini shifrlaydi"
     answer: 0
     explain: "NXDOMAIN imzosiz bo'lsa, hujumchi mavjud nomni 'yo'q' deb ko'rsata olardi. NSEC zonaning kanonik tartibidagi qo'shni nomlarni beradi va RRSIG bilan himoyalanadi: so'ralgan nom ular orasiga tushsa, u yo'q. Shu ayni vaqtda nomlarni ketma-ket sanash (zone walking) imkonini beradi; NSEC3 (RFC 5155) nomlarni hash qilib buni qiyinlashtiradi. Keshlash muddati SOA'dan keladi (68-dars), indeks esa NSEC'ning vazifasi emas."
   - q: "`example.com` A yozuvining RRSIG'i muddati o'tdi (imzolash skripti ishlamay qolgan). Resolver'lar nima qiladi va monitoring nimani kuzatishi kerak?"
     options:
-      - "Eski imzoni qabul qilaveradi, chunki zona o'zgarmagan"
-      - "Ogohlantirish bilan ma'lumotni beradi, foydalanuvchiga ko'rsatmaydi"
-      - "Validatsiya qiluvchi resolver'lar javobni bogus deb hisoblab SERVFAIL beradi: yozuv bor-yo'qligidan qat'i nazar, domen validatsiya qiluvchi foydalanuvchilar uchun ishlamay qoladi. Imzolarning expiration vaqtini monitoring qilish va muddatdan ancha oldin qayta imzolash kerak"
-      - "Validatsiya qilmaydigan resolver'lar ham SERVFAIL beradi"
+      - "Eski imzoni qabul qilaveradi, chunki zona ma'lumoti o'zgarmagan: nazorat shart emas"
+      - "Ma'lumotni `ad` flag'isiz beraveradi: faqat `ad` ulushini monitoring qilish kifoya"
+      - "SERVFAIL berishadi (bogus); imzo muddatini kuzatib, oldindan qayta imzolash kerak"
+      - "Validatsiya qilmaydigan resolver'lar ham SERVFAIL beradi: A so'rovini kuzatish yetadi"
     answer: 2
     explain: "RFC 4034: RRSIG inception'gacha va expiration'dan keyin autentifikatsiya uchun ishlatilmasligi kerak. Muddat o'tgach validatsiya muvaffaqiyatsiz, javob bogus va SERVFAIL. Validatsiya qilmaydigan resolver'lar imzoga qaramaydi va javob beradi, shuning uchun uzilish ba'zi foydalanuvchilarda ko'rinadi (diagnostika qiyin). Eski imzoni qabul qilish DNSSEC'ni ma'nosiz qilardi."
   - q: "Lokal resolver'ingizdan `dig +dnssec example.com A` javobida `ad` flag'i bor. Bu aynan nimani kafolatlaydi?"
     options:
-      - "Sizdan resolver'gacha bo'lgan yo'l ham shifrlangan va soxtalashtirib bo'lmaydi"
-      - "Resolver javobni validatsiya qilib, uni autentik deb topgan. Resolver'ga ishonsangiz (yoki u bilan aloqa himoyalangan bo'lsa), javobga ham ishonasiz; bu resolver bilan sizning orangizdagi yo'lni himoya qilmaydi"
-      - "Autoritativ server javobni 'authoritative' deb belgilagan"
-      - "Domen egasi DNSSEC'ni yoqqan, lekin tekshiruv o'tganligi noma'lum"
+      - "Sizdan resolver'gacha bo'lgan yo'l shifrlangan va javobni soxtalashtirib bo'lmaydi"
+      - "Resolver javobni validatsiya qilgan; bu u bilan orangizdagi yo'lni himoyalamaydi"
+      - "Javob to'g'ridan-to'g'ri autoritativ serverdan kelgan va u javobga kafolat beradi"
+      - "Domen egasi DNSSEC'ni yoqqan, lekin imzolar tekshirilgan-tekshirilmagani noma'lum"
     answer: 1
     explain: "AD (Authentic Data) biti resolver'ning o'z validatsiyasi natijasi: RFC 4035 uni faqat resolver javobdagi hamma RRset'ni autentik deb hisoblagandagina qo'yishni buyuradi. Stub resolver uni resolver'ga va u bilan bo'lgan aloqaga ishongan holdagina qabul qila oladi. Aloqa shifrlanishi uchun DoT/DoH kerak (70-dars). 'aa' esa alohida flag va autoritativ serverdan kelganini bildiradi."
   - q: "Laboratoriyada example.com DNSKEY'lari key tag 39000 (flags 256) va 57870 (flags 257) chiqdi. DS yozuvi 57870 ga, A yozuvining RRSIG'i 39000 ga ishora qiladi. Bu nimani anglatadi?"
     options:
-      - "KSK (57870) DNSKEY RRset'ini imzolaydi va DS bilan bog'langan; ZSK (39000) zona yozuvlarini (A kabi) imzolaydi. Shu ikki bosqichli tuzilma KSK'ni kam almashtirish (DS yangilash qimmat) va ZSK'ni tez-tez almashtirish imkonini beradi"
-      - "Ikki kalit bir xil vazifani bajaradi va faqat zaxira uchun"
+      - "57870 (KSK) DNSKEY to'plamini, 39000 (ZSK) esa A kabi zona yozuvlarini imzolaydi"
+      - "Ikki kalit bir xil vazifani bajaradi, ikkinchisi faqat zaxira sifatida turadi"
       - "A yozuvi noto'g'ri kalit bilan imzolangan, chunki DS boshqa kalitga ishora qiladi"
-      - "ZSK ota zonada saqlanadi, KSK esa bola zonada"
+      - "39000 (ZSK) ota zonada, 57870 (KSK) esa bola zonada saqlanadi va ularni DS bog'laydi"
     answer: 0
     explain: "Key tag kalitni tez tanlash uchun hash. flags 257 (SEP biti) KSK'ni, 256 ZSK'ni bildiradi. Zanjir: DS -> KSK -> DNSKEY RRSIG, DNSKEY RRset ichidagi ZSK -> A RRSIG. DS faqat KSK'ga ishora qilishi normal: ZSK'ni almashtirish ota zona bilan hech narsa qilishni talab qilmaydi, KSK'ni almashtirish esa DS'ni ham yangilashni talab qiladi. Ikkala kalit ham bola zonaning DNSKEY RRset'ida turadi."
   - q: "Domeningiz DNSSEC bilan imzolangan. Kafedagi Wi-Fi tarmog'idagi kuzatuvchi (hujumchi) nimani qila oladi?"
     options:
-      - "Hech narsa: DNSSEC so'rov va javobni shifrlaydi"
-      - "Javobni ham o'qiy olmaydi, ham o'zgartira olmaydi"
-      - "Qaysi nom so'ralganini va javobni o'qiy oladi (DNSSEC ochiq matnni yashirmaydi), lekin validatsiya qiluvchi resolver soxta javobni imzosi yo'qligi uchun bogus deb rad etadi. Maxfiylik uchun DoT/DoH kerak (70-dars)"
-      - "Javobni o'zgartirishi mumkin, lekin faqat TCP orqali kelgan javoblarni"
+      - "Hech narsa qila olmaydi: DNSSEC so'rovni ham, javobni ham shifrlab yuboradi"
+      - "Nom va javobni o'qiy olmaydi, lekin javobni soxtasiga almashtirib qo'ya oladi"
+      - "Nom va javobni o'qiydi, lekin validatsiya qiluvchi resolver soxtani rad etadi"
+      - "Javobni sezdirmay o'zgartira oladi, chunki DNSSEC faqat TCP javoblarini himoyalaydi"
     answer: 2
-    explain: "DNSSEC imzolaydi, shifrlamaydi: so'rov va javob ochiq matn bo'lib qoladi, kuzatuvchi nomni ko'radi. Soxtalashtirish esa imzo bo'lmagani uchun validatsiyadan o'tmaydi (agar mijozning resolver'i validatsiya qilsa va aloqa resolver bilan himoyalangan bo'lsa). Birinchi va ikkinchi variantlar DNSSEC'ni shifrlash deb xato tushunadi, to'rtinchi variant transport turi bilan chalkashtiradi."
+    explain: "DNSSEC imzolaydi, shifrlamaydi: so'rov va javob ochiq matn bo'lib qoladi, kuzatuvchi nomni ko'radi. Soxtalashtirish esa imzo bo'lmagani uchun validatsiyadan o'tmaydi (agar mijozning resolver'i validatsiya qilsa va u bilan aloqa himoyalangan bo'lsa). Maxfiylik uchun DoT/DoH kerak (70-dars). DNSSEC'ni shifrlash deb tushunish yoki himoyani transport turiga bog'lash xato."
 task:
   title: "DNSSEC ishonch zanjirini tekshirish"
   prompt: |

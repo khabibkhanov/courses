@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Tranzaksiyada `SELECT pg_advisory_lock(10)` bajarildi, keyin tranzaksiya `ROLLBACK` qilindi. Sessiya yopilmagan. Kalit 10 bo'yicha qulf haqida nima to'g'ri?"
     options:
-      - "U rollback bilan bo'shaydi, chunki hamma qulflar tranzaksiya bilan bog'liq"
-      - "U sessiya tugaguncha yoki `pg_advisory_unlock(10)` gacha ushlanadi: session-level lock tranzaksiya semantikasiga bo'ysunmaydi"
-      - "U savepoint'siz bo'lgani uchun avtomatik transaction-level'ga aylanadi va commit'da bo'shaydi"
-      - "Server uni dangling deb belgilab, keyingi checkpoint'da o'chiradi"
+      - "U rollback bilan bo'shaydi, chunki tranzaksiya ichida olingan qulflar u bilan tugaydi"
+      - "U `pg_advisory_unlock(10)` yoki sessiya tugaguncha ushlanib qolaveradi"
+      - "Tranzaksiya ichida olingani uchun u transaction-level'ga aylanib, rollback'da bo'shaydi"
+      - "Server uni egasiz qulf deb belgilab, keyingi checkpoint vaqtida o'chirib tashlaydi"
     answer: 1
     explain: "Hujjat: session-level so'rovlar tranzaksiya semantikasini hurmat qilmaydi, rollback bo'lgan tranzaksiyada olingan qulf ham qoladi, unlock ham tranzaksiya keyin xato bersa ham kuchda. Tranzaksiya darajasidagi variant (`pg_advisory_xact_lock`) esa tranzaksiya oxirida o'zi bo'shaydi. Laboratoriyada shuni ko'rasiz."
   - q: "Sessiya bir xil kalit uchun `pg_advisory_lock(5)` ni ikki marta chaqirdi va bitta `pg_advisory_unlock(5)` chaqirdi. Qulf haqida nima to'g'ri?"
     options:
-      - "Qulf bo'shaydi: unlock barcha so'rovlarni bekor qiladi"
-      - "Ikkinchi `pg_advisory_lock` kutadi, chunki birinchisi ushlab turibdi (o'zi bilan ham to'qnashadi)"
-      - "Ikkinchi `pg_advisory_lock` xato qaytaradi"
-      - "Qulf hali ushlanyapti: bir sessiya bir kalitni bir necha marta olsa, so'rovlar stack bo'ladi va har biriga alohida unlock kerak"
+      - "Qulf bo'shaydi: bitta unlock shu kalitdagi hamma so'rovni bekor qiladi"
+      - "Ikkinchi `pg_advisory_lock` kutib qoladi, chunki sessiya o'z qulfi bilan ham to'qnashadi"
+      - "Ikkinchi `pg_advisory_lock` xato qaytaradi: kalit allaqachon band"
+      - "Qulf hali ushlanyapti: so'rovlar stack bo'ladi va har biriga unlock kerak"
     answer: 3
     explain: "Sessiya o'z qulfi bilan to'qnashmaydi, shuning uchun ikkinchi so'rov darhol beriladi (jarayon o'z LOCALLOCK'ida hisob yuritadi). Shu sababli unlock soni lock soniga teng bo'lishi kerak, aks holda qulf sessiya oxirigacha qoladi. Hujjat shuni aniq aytadi."
   - q: "Ilova PgBouncer'ning transaction pooling rejimi orqali ishlaydi. Singleton job uchun qaysi variant xavfsiz?"
     options:
-      - "Tranzaksiya ichida `pg_advisory_xact_lock(k)`: u tranzaksiya oxirida o'zi bo'shaydi, shuning uchun server ulanishi boshqa mijozga o'tganda ham qulf qolmaydi"
-      - "`pg_advisory_lock(k)` va ish oxirida `pg_advisory_unlock(k)`: session-level qulf hamma rejimda ishlaydi"
-      - "`pg_try_advisory_lock(k)` va tekshirmasdan qoldirish: try variant avtomatik bo'shaydi"
-      - "Hech qaysi variant: advisory lock pooler bilan ishlamaydi"
+      - "`pg_advisory_xact_lock(k)`: u tranzaksiya tugashi bilan o'zi bo'shab qoladi"
+      - "`pg_advisory_lock(k)` va oxirida unlock: session qulfi har rejimda ishlaydi"
+      - "`pg_try_advisory_lock(k)`: try varianti so'rov tugashi bilan o'zi bo'shaydi"
+      - "Hech qaysi variant: pooler ortida advisory lock umuman ishlay olmaydi"
     answer: 0
     explain: "Transaction pooling'da bitta mijozning ketma-ket tranzaksiyalari turli server ulanishiga tushishi mumkin. Session-level qulf ulanishga bog'langan: u noto'g'ri ulanishda qolib ketadi yoki unlock boshqa ulanishdan chaqiriladi. Tranzaksiya darajasidagi qulf tranzaksiya doirasida olinadi va tugaydi, shuning uchun xavfsiz. Try variant faqat kutmaslikni o'zgartiradi, bo'shatishni emas (6- va 93-darslarda pooling)."
   - q: "`SELECT pg_advisory_lock(id) FROM jobs WHERE id > 100 ORDER BY id LIMIT 5` yozildi. Nega bu xavfli?"
     options:
-      - "ORDER BY advisory lock bilan ishlamaydi va xato beradi"
-      - "pg_advisory_lock faqat konstanta argument qabul qiladi"
-      - "Funksiya LIMIT qo'llanishidan oldin ham chaqirilishi mumkin: kutilganidan ko'p qulf olinadi va ular sessiya tugaguncha qolib ketadi"
-      - "LIMIT har doim saralanmagan natija beradi, shuning uchun id'lar tasodifiy bo'ladi"
+      - "ORDER BY bilan advisory lock funksiyasini bir so'rovda ishlatib bo'lmaydi, xato chiqadi"
+      - "pg_advisory_lock ustun qiymatini qabul qilmaydi, hamma qatorga bitta kalit qulflanadi"
+      - "Funksiya LIMIT'dan oldin chaqirilib, ortiqcha qulflar olinishi va qolib ketishi mumkin"
+      - "LIMIT qo'yilgani uchun qulflar so'rov tugashi bilan bo'shaydi va job'lar himoyasiz qoladi"
     answer: 2
     explain: "Hujjat aynan shu tuzoqni keltiradi: LIMIT qo'llanishidan oldin funksiya bajarilishi mumkin, natijada ilova kutmagan qulflar olinadi va ularni bo'shatolmaydi (pg_locks'da ko'rinadi). Xavfsiz shakl: LIMIT'li so'rovni pastki so'rovga olib, qulfni tashqarida chaqirish."
   - q: "`pg_locks` da advisory qator: `classid = 1`, `objid = 705032704`, `objsubid = 1`. Qaysi kalit olingan?"
@@ -51,13 +51,13 @@ quiz:
       - "bigint 5000000000: `(classid::bigint << 32) | objid::bigint`"
       - "Kalit aniqlanmaydi, chunki advisory lock'lar hash qilingan"
     answer: 2
-    explain: "bigint kalit yuqori yarmi classid, quyi yarmi objid ustunlarida ko'rinadi va objsubid 1. Ikkita integer kalitda esa objsubid 2. (1 << 32) + 705032704 = 5000000000. Birinchi variant objsubid = 2 bo'lardi."
+    explain: "bigint kalit yuqori yarmi classid, quyi yarmi objid ustunlarida ko'rinadi va objsubid 1. Ikkita integer kalitda esa objsubid 2. (1 << 32) + 705032704 = 5000000000. (1, 705032704) juft integer kalit bo'lganida objsubid = 2 bo'lardi."
   - q: "`pg_advisory_lock(1, 2)` va `pg_advisory_lock(8589934594)` (bu bigint 2^33 + 2). Ikki sessiya shularni chaqirsa nima bo'ladi? Va umuman advisory lock ma'lumotni himoya qiladimi?"
     options:
-      - "Ikkalasi to'qnashadi, chunki bitta bigint ikki integerga bo'linadi va teng bo'lib chiqadi; ma'lumot esa avtomatik himoyalanadi"
-      - "Ikkalasi to'qnashmaydi: ikki kalit fazosi kesishmaydi; advisory lock esa ma'lumotni himoyalamaydi, faqat ilovalar kelishib foydalansa ishlaydi"
-      - "Ikkala so'rov ham xato beradi: bitta sessiyada ikki xil format aralashtirib bo'lmaydi"
-      - "Ular to'qnashadi va ikkinchisi deadlock xatosi oladi"
+      - "To'qnashadi: bigint ikki integerga bo'linib teng chiqadi; ma'lumot ham himoyalanadi"
+      - "To'qnashmaydi: ikki fazo kesishmaydi; qulf esa ma'lumotni majburan himoya qilmaydi"
+      - "To'qnashmaydi: ikki fazo kesishmaydi; qulf esa kalitsiz yozuvni ham to'xtatadi"
+      - "To'qnashadi: ikkinchisi deadlock xatosini oladi; ma'lumotni esa qulf himoyalamaydi"
     answer: 1
     explain: "Hujjat: ikki 32-bitli kalit va bitta 64-bitli kalit fazolari kesishmaydi (objsubid 2 va 1 bilan farqlanadi). Bundan tashqari qulf 'advisory': tizim uni qo'llashni majburlamaydi, o'sha kalitni so'ramagan kod jadvalga erkin yozadi. Shu sababli hamma kod yo'li bir xil kalit konvensiyasiga amal qilishi kerak."
 task:

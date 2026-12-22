@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "ATT&CK sahifasida data source'lar \"deprecated\" deb belgilangan. Himoyachi nima qilishi kerak?"
     options:
-      - "ATT&CK'dan voz kechishi"
-      - "Qamrovni detection strategy, analytic va data component orqali bog'lashi, eski data source ro'yxatiga yangi ish qurmasligi"
-      - "Hech narsa, data source'lar o'zgarmagan"
-      - "Faqat texnika id'larini o'chirishi"
+      - "ATT&CK'dan voz kechib, qamrovni SIEM vendori bergan qoidalar ro'yxati bilan o'lchashi"
+      - "Detection strategy, analytic va data component orqali bog'lashi kerak"
+      - "Hech narsani o'zgartirmasligi: deprecated belgisi data source mazmuniga ta'sir qilmaydi"
+      - "Data component'larni ham o'chirib, qamrovni texnika id'lari bo'yicha sanashi"
     answer: 1
     explain: "v18 dan data source'lar eskirgan, data component'lar esa aniqlashning muhim bo'lagi bo'lib qoladi va detection strategy ichidagi analytic'lar ularga tayanadi."
   - q: "Qoida yozildi, sinovda test hodisasiga alert berdi. Qaysi holat hali tekshirilmagan?"
     options:
-      - "Sintaksis to'g'riligi"
-      - "Qoida texnika id'siga bog'lanishi"
-      - "Oddiy faoliyatda yolg'on alert berishi va haqiqiy manbadan hodisa SIEM'ga yetib kelishi"
-      - "Qoida nomi"
+      - "Qoida sintaksisi to'g'riligi va uni SIEM xatosiz yuklab ishga tushira olishi"
+      - "Qoidaning tegishli ATT&CK texnika id'siga bog'langani va teglari yozilgani"
+      - "Oddiy faoliyatdagi yolg'on alert va haqiqiy hodisaning SIEM'ga yetib kelishi"
+      - "Qoida nomi va tavsifi SOC'ning ichki nomlash standartiga to'liq mos kelishi"
     answer: 2
     explain: "Ijobiy sinov qoidaning bir holatda ishlashini ko'rsatadi. Sifat uchun oddiy trafik bilan sinov va to'liq yo'l (manba, yetkazish, parser, qoida, navbat) kerak."
   - q: "Qoida tashqi manzildan kelgan har qanday `GetCallerIdentity` ni ushlaydi. CI xizmati tashqi NAT manzilidan shunday chaqiradi. To'g'ri yondashuv?"
     options:
-      - "Ma'lum NAT manzilini egasi va sababi ko'rsatilgan istisnoga kiritish va uni davriy qayta ko'rish"
-      - "Barcha tashqi manzillarni istisno qilish"
-      - "Qoidani o'chirish"
-      - "Alert darajasini critical qilish"
+      - "Ma'lum NAT manzilini egasi va sababi bilan istisnoga kiritib, davriy qayta ko'rish"
+      - "CI kabi holatlar takrorlanmasligi uchun barcha tashqi manzillarni istisno qilish"
+      - "Qoida yolg'on alert bergani uchun uni o'chirib, CloudTrail'ni qo'lda ko'rish"
+      - "Alert darajasini critical qilib, har bir CI chaqiruvini tahlilchiga tekshirtirish"
     answer: 0
     explain: "Tor istisno signalni saqlaydi. Barcha tashqi manzillarni istisno qilish qoidaning ma'nosini yo'qotadi."
   - q: "Sigma qoidasida `status: experimental` nimani bildiradi?"
     options:
-      - "Qoida ishlamaydi"
-      - "Qoida faqat laboratoriyada ishlaydi"
-      - "Qoida bekor qilingan"
-      - "Qoida yolg'on alert yoki shovqin berishi mumkin, lekin qiziqarli hodisalarni ko'rsatishi ham mumkin: production'ga sinovdan keyin"
+      - "Qoida hali sintaksis tekshiruvidan o'tmagan va SIEM'da ishga tushmaydi"
+      - "Qoida laboratoriya uchun yozilgan, production'da ishlatish butunlay taqiqlangan"
+      - "Qoida bekor qilingan va uning o'rniga yangiroq qoida ishlatilishi kerak"
+      - "Qoida yolg'on alert yoki shovqin berishi mumkin, production'ga sinovdan keyin"
     answer: 3
     explain: "Spetsifikatsiya bo'yicha experimental yolg'on natija yoki shovqin berishi mumkin. `stable` production'da ishlatish mumkin, `deprecated` almashtirilgan qoida."
   - q: "`4729` hodisalari DC'da umuman yo'q, garchi a'zo guruhdan chiqarilgan bo'lsa ham. Birinchi tekshiruv?"
     options:
-      - "Qoida darajasi"
-      - "Alert navbati"
-      - "Tegishli advanced audit subkategoriyasi (Security Group Management) yoqilganmi va hodisalar yig'ilyaptimi"
-      - "ATT&CK versiyasi"
+      - "Qoida darajasini tekshirish: past darajadagi hodisalar SIEM'da ko'rsatilmaydi"
+      - "Alert navbatini tekshirish: hodisalar u yerda yopilgan yoki guruhlangan bo'lishi mumkin"
+      - "Security Group Management auditi yoqilganmi va hodisalar SIEM'ga yig'ilyaptimi"
+      - "ATT&CK versiyasini tekshirish: eski versiyada bu hodisa hisobga olinmagan bo'lishi mumkin"
     answer: 2
     explain: "Hodisa audit sozlamasi yoqilmagan joyda yozilmaydi. Qoida va daraja yozilmagan hodisani hosil qila olmaydi."
   - q: "Hisobotda \"ATT&CK qamrovi 90%\" deyilgan. Eng muhim savol qaysi?"
     options:
-      - "90% nimaning ulushi: qaysi texnikalar ro'yxati, qoida borligi yoki sinov o'tgani, qaysi platformalar"
-      - "Qoidalar soni nechta"
-      - "Qaysi SIEM ishlatilgan"
-      - "Hisobot kim tomonidan yozilgan"
+      - "90% nimaning ulushi: qaysi ro'yxat, qanday mezon va qaysi platformalar"
+      - "SIEM'da jami nechta qoida borligi va oxirgi oyda ulardan nechtasi alert bergani"
+      - "Qamrov qaysi SIEM mahsulotida o'lchangani va uning litsenziyasi qanchalik kengligi"
+      - "Hisobotni kim yozgani va u ATT&CK bo'yicha rasmiy sertifikatga ega ekan-emasligi"
     answer: 0
     explain: "Maxraj va o'lchov ta'rifi bo'lmasa foiz ma'nosiz. Qoida borligi aniqlash ishlashini isbotlamaydi."
 task:

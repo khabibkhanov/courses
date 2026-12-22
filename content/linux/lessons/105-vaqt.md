@@ -18,26 +18,26 @@ sources:
 quiz:
   - q: "Servis so'rov timeout'ini `Date.now() - start >= 30000` bilan tekshiradi. So'rov ketayotganda NTP soatni 20 soniya orqaga surdi. Nima bo'ladi?"
     options:
-      - "Timeout 20 soniya erta ishlaydi"
-      - "Hech narsa o'zgarmaydi, Date.now monotonic"
-      - "Timeout 20 soniyaga kechikadi, chunki o'lchangan o'tgan vaqt kamaydi; `process.hrtime` yoki `performance.now` kerak edi"
-      - "Node.js xato tashlaydi"
+      - "Timeout 20 soniya erta ishlaydi: `Date.now() - start` sakrab kattalashadi"
+      - "Hech narsa o'zgarmaydi: `Date.now()` monotonic soatdan o'qiydi, NTP unga tegmaydi"
+      - "Timeout 20 soniyaga kechikadi: o'lchangan o'tgan vaqt ham 20 soniyaga kamayib qoladi"
+      - "NTP katta farqni sakrab emas, sekin tuzatadi deb, timeout aynan 30 soniyada ishlaydi"
     answer: 2
     explain: "`Date.now()` CLOCK_REALTIME ga tayanadi (man clock_gettime: u qo'lda o'zgartirish va NTP tuzatishlari tufayli sakrashi mumkin). Orqaga sakrashda `now - start` kichrayadi, timeout kechikadi (laboratoriyada 30 soniya orqaga surishda 45 soniyalik timeout 75-soniyada ishladi). `process.hrtime` CLOCK_MONOTONIC dan o'qiydi: bu mashinada time namespace tajribasi uni shu soatga bog'ladi."
   - q: "`CLOCK_BOOTTIME` va `CLOCK_MONOTONIC` farqi nima?"
     options:
-      - "BOOTTIME suspend (uyqu) vaqtini ham hisoblaydi, MONOTONIC hisoblamaydi"
-      - "BOOTTIME NTP tuzatishlariga bo'ysunmaydi, MONOTONIC bo'ysunadi"
-      - "BOOTTIME settable, MONOTONIC emas"
-      - "BOOTTIME Epoch'dan hisoblanadi, MONOTONIC boot'dan"
+      - "BOOTTIME suspend vaqtini ham sanaydi, MONOTONIC sanamaydi"
+      - "BOOTTIME NTP tuzatishiga bo'ysunmaydi, MONOTONIC esa bo'ysunadi"
+      - "BOOTTIME qo'lda o'zgartiriladi, MONOTONIC'ni esa o'zgartirib bo'lmaydi"
+      - "BOOTTIME Epoch'dan sanaydi, MONOTONIC esa oxirgi boot'dan sanaydi"
     answer: 0
     explain: "man clock_gettime: BOOTTIME MONOTONIC bilan bir xil, faqat tizim suspend bo'lgan vaqtni ham o'z ichiga oladi. NTP tuzatishlarini hisobga olmaydigan soat CLOCK_MONOTONIC_RAW. Ikkalasi ham settable emas va ikkalasi ham boot'dan sanaydi. Epoch'dan sanaydigani REALTIME."
   - q: "`strace -e trace=clock_gettime` bilan 1000 marta `time.clock_gettime(CLOCK_MONOTONIC)` (libc) va 1000 marta bevosita `syscall(SYS_clock_gettime)` chaqirildi. strace nechta syscall ko'rsatdi?"
     options:
-      - "2000, ikkalasi ham kernelga kiradi"
-      - "0, strace vDSO'ni ko'rmaydi"
-      - "1000, faqat bevosita syscall: libc varianti vDSO orqali kernelga kirmasdan o'qiydi"
-      - "1000, faqat libc varianti"
+      - "2000: ikkala usul ham baribir kernelga kiradi"
+      - "0: strace `clock_gettime` oilasini umuman ko'rmaydi"
+      - "1000: faqat bevosita syscall'lar, libc vDSO'dan o'qiydi"
+      - "1000: libc chaqiruvlari, bevositasi esa vDSO'ga tushadi"
     answer: 2
     explain: "Shu mashinada strace -c 1000 ta clock_gettime ko'rsatdi: bevosita syscall'lar. libc `clock_gettime` x86-64 da vDSO (`__vdso_clock_gettime`, man vdso(7)) orqali kernel xotirasidagi ma'lumotni o'zi o'qiydi, shuning uchun u strace'da ko'rinmaydi. Natija: vaqt so'rash arzon, lekin strace bilan hisoblab bo'lmaydi."
   - q: "t1=1000 (klient yubordi), t2=1040 (server oldi), t3=1045 (server javob berdi), t4=1025 (klient oldi). NTP offset va delay qancha?"
@@ -47,7 +47,7 @@ quiz:
       - "offset 20, delay 30"
       - "offset 15, delay 5"
     answer: 1
-    explain: "offset = ((t2 - t1) + (t3 - t4)) / 2 = (40 + 20) / 2 = 30. delay = (t4 - t1) - (t3 - t2) = 25 - 5 = 20. Birinchi variant faqat bir tomonni hisoblagan, to'rtinchisi serverning o'z vaqtini offset deb olgan."
+    explain: "offset = ((t2 - t1) + (t3 - t4)) / 2 = (40 + 20) / 2 = 30. delay = (t4 - t1) - (t3 - t2) = 25 - 5 = 20. `offset 40, delay 25` javobi faqat bir tomonlama farqlarni olgan, `offset 15, delay 5` esa serverning o'z ishlov vaqtini delay deb olgan."
   - q: "chrony `maxslewrate` default qiymatida (83333.333 ppm, 1/12) soat 5 soniya orqada. Slew bilan tuzatish kamida qancha davom etadi?"
     options:
       - "Bir soniyacha: soat tez tuzatiladi"
@@ -58,18 +58,18 @@ quiz:
     explain: "Slew soatni sakratmaydi, tezligini o'zgartiradi. Maksimal tezlik 1/12 bo'lsa, 5 s ni tuzatish 5 / (1/12) = 60 s oladi. Haqiqiy tuzatish odatda sekinroq (corrtimeratio bilan boshqariladi), shuning uchun bu pastki chegara. Katta offset uchun chrony `makestep` bilan sakratadi."
   - q: "Nega `chrony` default holda soatni sakratmasdan sekin slew qiladi, va `makestep 0.1 3` nimani bildiradi?"
     options:
-      - "Slew REALTIME ni sakratmaydi, shuning uchun timer'lar va log tartibi buzilmaydi. `makestep 0.1 3`: ishga tushgandan keyingi dastlabki 3 ta yangilashda offset 0.1 soniyadan katta bo'lsa soat sakratiladi"
-      - "Slew aniqroq, `makestep 0.1 3` har 3 soniyada soatni 0.1 soniyaga suradi"
-      - "Slew faqat MONOTONIC ga ta'sir qiladi, `makestep` esa REALTIME ga"
-      - "`makestep` hech qachon soatni sakratmaydi"
+      - "Sakrash timer va log'ni buzadi; `makestep` dastlabki 3 yangilashda >0.1 s ni sakratadi"
+      - "Slew soatni aniqroq qiladi; `makestep 0.1 3` har 3 soniyada soatni 0.1 soniyaga suradi"
+      - "Slew faqat MONOTONIC soatni tuzatadi; `makestep` esa REALTIME'ni har 0.1 s da 3 marta"
+      - "Slew root huquqisiz ishlaydi; `makestep 0.1 3` offset 3 s dan oshsa, 0.1 s qadam qiladi"
     answer: 0
-    explain: "chrony.conf hujjati: odatda chronyd soatni tezlashtirib yoki sekinlashtirib asta tuzatadi; makestep threshold va limit beradi: offset threshold'dan katta bo'lsa, lekin faqat chronyd ishga tushganidan beri limit'dan ko'p bo'lmagan yangilashlarda soat sakratiladi. Hujjat misoli: `makestep 0.1 3`. Ko'p dasturlar vaqt faqat oldinga yurishiga tayanadi, shuning uchun sakrash boot'da bo'lgani yaxshi."
+    explain: "chrony.conf hujjati: odatda chronyd soatni tezlashtirib yoki sekinlashtirib asta tuzatadi (slew), shunda REALTIME sakramaydi. `makestep threshold limit`: offset threshold'dan katta bo'lsa, lekin faqat chronyd ishga tushganidan beri birinchi limit ta yangilashda soat sakratiladi. `makestep 0.1 3`: dastlabki 3 yangilashda 0.1 soniyadan katta offset sakratib tuzatiladi. Ko'p dasturlar vaqt faqat oldinga yurishiga tayanadi, shuning uchun sakrash boot'da bo'lgani yaxshi."
   - q: "Ikki serverning JWT tokeni 'iat kelajakda' xatosi bilan rad etilmoqda. Eng ehtimoliy sabab va birinchi tekshiruv?"
     options:
-      - "Redis keshi eskirgan; keshni tozalash"
-      - "Token imzosi buzilgan; kalitni almashtirish"
-      - "Node.js versiyasi eski; yangilash"
-      - "Serverlarning REALTIME soatlari bir-biridan farq qiladi (sinxronizatsiya yo'q yoki buzilgan); har serverda sinxronizatsiya holatini (`chronyc tracking`, `timedatectl`) tekshirish"
+      - "Redis'dagi token keshi eskirgan: kesh tozalanib, TTL'ni qisqartirish kerak"
+      - "Token imzosi buzilgan: imzo kalitini almashtirib, tokenlarni qayta berish kerak"
+      - "Node.js versiyasi eski: JWT kutubxonasi `iat` ni xato o'qiydi, yangilash kerak"
+      - "Server soatlari farq qiladi: har birida `chronyc tracking` ni tekshirish"
     answer: 3
     explain: "Token yaratgan server soati tekshiruvchinikidan oldinda bo'lsa, `iat` tekshiruvchi uchun kelajakda ko'rinadi. Sabab: sinxronizatsiya yo'q yoki offset katta. Tekshiruv: har serverda `chronyc tracking` (System time, Leap status, Reference ID) va kernel holati. Bu mashinada adjtimex TIME_ERROR (5) va STA_UNSYNC qaytardi: u sinxronlanmagan. Chora: soatni sinxronlash, shuningdek tekshiruvda kichik tolerantlik (clock skew) berish."
 task:

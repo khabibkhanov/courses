@@ -18,52 +18,52 @@ sources:
 quiz:
   - q: "Developer `kubectl logs ingest-api-7d9f8c-q8m1z` ni ishga tushiradi va `Error from server (NotFound)` oladi: pod kecha rollout paytida almashtirilgan. Kechagi xatoni qayerdan topish mumkin?"
     options:
-      - "`kubectl logs --previous` yordam beradi, u hamma o'chgan pod'lar loglarini saqlaydi"
-      - "Loglar etcd'da turadi, `kubectl get events` bilan olinadi"
-      - "Faqat node'dagi agent log faylni o'qib, tashqi backend'ga yuborgan bo'lsa: pod o'chganda kubelet uning `/var/log/pods` katalogini ham o'chiradi"
-      - "Docker image ichidagi `/var/log` katalogidan"
+      - "`kubectl logs --previous` bilan, chunki u o'chgan pod'lar loglarini ham saqlaydi"
+      - "`kubectl get events` bilan, chunki konteyner loglari etcd'da event sifatida turadi"
+      - "Agent pod o'chmasdan oldin yuborgan bo'lsa, tashqi log backend'dan topiladi"
+      - "Docker image ichidagi `/var/log` dan, chunki yangi pod shu image'dan ochilgan"
     answer: 2
     explain: "Log fayl node'da pod hayoti bilan bog'liq, pod o'chgach kubelet katalogni ham tozalaydi. `--previous` faqat shu pod ichidagi oldingi (qayta ishga tushgan) konteynerning logini beradi, o'chgan pod'ni emas. etcd'da log yo'q, event'lar esa qisqa va boshqa narsa. Shuning uchun log pipeline kerak: agent faylni pod o'chmasdan oldin markaziy joyga olib chiqadi."
   - q: "Fluent Bit chiqishida bir JSON qator ikkiga bo'linib, `log` maydonida `{\"msg\":\"...` boshi va keyingi qatorda qolgan qismi ko'rindi. Eng ehtimoliy sabab?"
     options:
-      - "Dastur ikki marta log yozgan"
-      - "Qator containerd'ning `max_container_log_line_size` (default 16 KiB) chegarasidan uzun bo'lgan, runtime uni `P` bayroqli bo'laklarga bo'lgan va agent ularni birlashtirmagan"
-      - "Loki qatorni bo'lib yuborgan"
-      - "kubelet log rotatsiyasi qatorni o'rtasidan kesgan"
+      - "Dastur bitta xabarni ikki marta `write` qilgan, agent buni ikki yozuv deb oladi"
+      - "Qator runtime chegarasidan (16 KiB) uzun, agent bo'laklarni birlashtirmagan"
+      - "Loki uzun qatorni ingest paytida ikkiga bo'lib, ikki alohida yozuv qilib saqlagan"
+      - "kubelet log rotatsiyasi faylni qator o'rtasidan kesib, ikki faylga bo'lgan"
     answer: 1
     explain: "CRI formatida `P` qator davom etishini, `F` esa oxiri ekanini bildiradi. `multiline.parser: cri` (yoki o'zingiz yozgan parser) P bo'laklarini F gacha birlashtiradi. Rotatsiya fayl chegarasida bo'ladi, yangi qator o'rtasida emas. Loki agent yuborgan narsani saqlaydi, bo'lmaydi."
   - q: "Jamoa Loki'da `reqId` va `userId` ni label qildi, chunki \"filtr tez ishlasin\". Bir kundan keyin ingester `maximum active stream limit exceeded` qaytara boshladi. Nima bo'ldi?"
     options:
-      - "Har noyob label kombinatsiyasi alohida stream: `reqId` har so'rovga yangi stream yaratdi, stream soni limitdan oshdi (default `max_global_streams_per_user` 5000)"
-      - "Disk to'ldi, chunk'larni siqishni yoqish kerak"
-      - "Label nomlari uzun bo'lgani uchun"
-      - "Agent bir qatorni ikki marta yuborgani uchun"
+      - "Har noyob label to'plami alohida stream: `reqId` stream sonini limitdan oshirdi"
+      - "Ingester diski to'lgan: chunk siqishni yoqsa, stream limiti xatosi yo'qoladi"
+      - "Label qiymatlari juda uzun: `reqId` ni qisqartirsa, stream'lar soni kamayadi"
+      - "Agent har qatorni ikki marta yuborib, stream'lar sonini ikki baravar qilgan"
     answer: 0
     explain: "Loki indekslaydigan narsa faqat label'lar, stream esa label to'plamining har bir noyob kombinatsiyasi. Yuqori cardinality label chunk'larni mayda qiladi, indeksni shishiradi va limitga uradi. `reqId` ni label emas, log satri ichida qoldiring va `| json | reqId=\"...\"` bilan filtrlang. Prometheus'dagi cardinality bilan bir xil mantiq (98-dars)."
   - q: "Ikki variant: (A) Loki, (B) Elasticsearch. Log hajmi kuniga 50 GB, qidiruvlar asosan \"shu servis, oxirgi 1 soat, `timeout` so'zi bor\" ko'rinishida. Qaysi xulosa to'g'ri?"
     options:
-      - "Elasticsearch har doim arzonroq, chunki u hamma so'zni indekslaydi"
-      - "Ikkalasining narxi bir xil, farq faqat sintaksisda"
-      - "Loki qidiruvi tezroq, chunki u hamma matnni indekslaydi"
-      - "Loki saqlash narxida yutadi (faqat label indeks, siqilgan chunk), tanlangan stream va qisqa vaqt oralig'ida brute-force qidiruv yetarli; Elasticsearch to'liq indeks hisobiga tezroq, lekin ancha ko'p disk va xotira talab qiladi"
+      - "Elasticsearch arzonroq: har so'z indekslangani uchun qidiruv kam CPU va kam disk talab qiladi"
+      - "Ikkalasi bir xil narxda: farq faqat so'rov sintaksisida, chunki ikkalasi ham loglarni siqadi"
+      - "Loki ham arzon, ham tezroq: u barcha matnni siqilgan indeksda saqlab, undan qidiradi"
+      - "Loki saqlashda arzon va bunday tor qidiruvga yetadi; Elasticsearch tezroq, lekin qimmat"
     answer: 3
     explain: "Full-text indeks log hajmidan ancha katta bo'lishi mumkin (laboratoriya modelida x1.1 va replika hisobga olingan). Loki'da label selector avval stream'larni toraytiradi, so'ng faqat shu chunk'lar o'qiladi. Tasodifiy so'zni butun arxivdan qidirish esa Elasticsearch'da tez, Loki'da sekin."
   - q: "Fluent Bit chiqishi backend yetib bo'lmagani uchun `failed to flush chunk ... retry in 10 seconds` yozmoqda. Pod'lar yozishda davom etsa, nima bo'ladi?"
     options:
-      - "Agent loglarni darhol tashlab yuboradi, shuning uchun tizim barqaror"
-      - "Kubelet pod'larni to'xtatadi"
-      - "Chunk'lar buffer'da (default xotirada) to'planadi; `mem_buf_limit` bo'lsa input pauza qilinadi, bu vaqtda kubelet rotatsiyasi faylni o'chirsa, o'qilmagan qismlar yo'qoladi. Ishonchlilik uchun `storage.type: filesystem` va katta buffer kerak"
-      - "Backend tiklanganda hamma narsa avtomatik va albatta qayta yuboriladi, yo'qotish bo'lmaydi"
+      - "Agent yuborilmagan chunk'larni darhol tashlaydi, shuning uchun xotira o'smaydi"
+      - "Kubelet agent'dagi backpressure'ni sezib, pod'larning stdout'ga yozishini to'xtatadi"
+      - "Chunk'lar buffer'da to'planadi; limit va log rotatsiyasidan oshsa, loglar yo'qoladi"
+      - "Backend tiklanganda hamma log albatta qayta yuboriladi, yo'qotish bo'lmaydi"
     answer: 2
     explain: "Agent bilan ilova orasida bog'lanish yo'q: ilova stdout'ga yozadi, agent fayldan o'qiydi. Backend uzoq o'chiq tursa, ikki chegara bor: agent buffer'i va diskdagi rotatsiya (10Mi x 5 fayl, default). Qaysi biri avval to'lsa, yo'qotish shu yerda boshlanadi. Yetkazib berish at-least-once, lekin chegaralar ichida."
-  - q: "`{app=\"api\"} |= \"timeout\" | json | status >= 500` so'rovida bosqichlar tartibi muhimmi?"
+  - q: "`{app=\"api\"} |= \"timeout\" | json | status >= 500` so'rovida `|= \"timeout\"` nega `| json` dan oldin turadi?"
     options:
-      - "Yo'q, Loki so'rovni o'zi qayta tartiblaydi"
-      - "Ha: `{app=\"api\"}` label bo'yicha stream'larni tanlaydi (indeks), `|= \"timeout\"` qatorlarni matn bo'yicha filtrlaydi (arzon), `| json` esa qolgan qatorlarni parse qiladi (qimmat). Arzon filtr oldin turishi kerak"
-      - "Yo'q, `| json` har doim birinchi turishi kerak"
-      - "Ha, lekin faqat `status` filtri birinchi bo'lsa tezroq"
+      - "Loki `|= \"timeout\"` ni indeksdan topadi, `| json` esa indeksni butunlay o'chirib qo'yadi"
+      - "Matn filtri arzon: u qatorlarni kamaytiradi, qimmat parse kamroq qatorda ishlaydi"
+      - "`| json` dan keyin qatorning asl matni yo'qoladi, filtr hech narsa topa olmaydi"
+      - "Loki sintaksisi shuni talab qiladi: aks holda so'rov xato bilan rad etiladi"
     answer: 1
-    explain: "Pipeline chapdan o'ngga ishlaydi va har bosqich qatorlarni kamaytiradi. Line filter (`|=`) parse qilishdan arzon, shuning uchun uni `| json` oldiga qo'ying. Selector eng muhim: u indeksdan foydalanadigan yagona bosqich."
+    explain: "Line filter (`|=`) JSON parse qilishdan arzon, shuning uchun qatorlarni avval u kamaytirgani ma'qul. Loki oddiy holatda line filter'ni parse'dan oldinga o'zi ham chiqaradi, lekin qatorni o'zgartiradigan bosqichdan (masalan, `line_format`) keyingi filtrni surmaydi, shuning uchun tartibni o'zingiz to'g'ri yozing. Selector eng muhim: stream'larni indeks bo'yicha u tanlaydi."
 task:
   title: "CRI log qatorlarini birlashtirish"
   prompt: |

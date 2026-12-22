@@ -16,34 +16,34 @@ sources:
 quiz:
   - q: "Node.js servisingiz uchun `ps aux` da VSZ 11 GB, RSS 180 MB ko'rsatmoqda. Konteyner limiti 512 MB, OOMKilled bo'lmayapti. Bu raqamlar haqida to'g'ri xulosa?"
     options:
-      - "Jarayon 11 GB xotira egallagan, limit hisoblanmayotgani xato"
-      - "VSZ - virtual manzillar maydonining umumiy o'lchami (mmap bilan zahiralangan, lekin tegilmagan hududlar ham), jismoniy xotirani RSS ko'rsatadi, limit RSS va page cache'ga nisbatan tekshiriladi"
-      - "RSS faqat stack'ni sanaydi, shuning uchun haqiqiy ishlatish VSZ ga teng"
-      - "VSZ - swap'dagi xotira, shuning uchun u 11 GB"
+      - "Jarayon 11 GB RAM egallagan, 512 MB limit esa bu konteynerda ishlamayapti"
+      - "VSZ virtual manzillar hajmi, jismoniy xotirani esa RSS ko'rsatadi"
+      - "RSS faqat stack sahifalarini sanaydi, haqiqiy RAM sarfi VSZ ga teng"
+      - "VSZ swap'ga chiqarilgan xotira, shuning uchun limitga kirmay 11 GB bo'lgan"
     answer: 1
-    explain: "VSZ (VmSize) barcha VMA'lar yig'indisi: hali birorta sahifasiga tegilmagan mmap hududlari ham unga kiradi. RSS esa hozir RAM'da turgan sahifalar. Birinchi variant virtual va jismoniy xotirani aralashtiradi, uchinchi variant RSS ta'rifini buzadi, to'rtinchisi swap hisobini (VmSwap) VSZ bilan adashtiradi."
+    explain: "VSZ (VmSize) barcha VMA'lar yig'indisi: hali birorta sahifasiga tegilmagan mmap hududlari ham unga kiradi. RSS esa hozir RAM'da turgan sahifalar. 11 GB RAM egallangan degan xulosa virtual va jismoniy xotirani aralashtiradi, RSS faqat stack'ni sanaydi degani RSS ta'rifini buzadi, VSZ swap'dagi xotira degani esa swap hisobini (VmSwap) VSZ bilan adashtiradi."
   - q: "Bir dasturning ikki marta ishga tushirilishida `main` funksiyasining manzili `0x561cdda8b219` va `0x5619b2375219` chiqdi. Oxirgi uch hex raqam bir xil, qolgani har xil. Nega?"
     options:
-      - "Kompilyator har ishga tushirishda qayta kompilyatsiya qiladi"
-      - "Kernel ikki marta turli fizik sahifa bergan, shuning uchun virtual manzil ham o'zgargan"
-      - "ASLR: kernel PIE binary'ning yuklanish manzilini sahifa chegarasi bo'yicha tasodifiy suradi, sahifa ichidagi offset (12 bit) o'zgarmaydi"
-      - "Bu xato: bir dastur har doim bir xil manzilga yuklanishi shart"
+      - "Kompilyator har ishga tushirishda dasturni yangi manzillar bilan quradi"
+      - "Kernel har safar boshqa fizik frame bergani uchun virtual manzil ham o'zgaradi"
+      - "ASLR yuklanish manzilini sahifaga karrali suradi, 12 bit offset qoladi"
+      - "Linker tasodifiy tartib tanlaydi, oxirgi 3 raqam esa funksiya raqami"
     answer: 2
     explain: "Surish 4096 baytga karrali bo'ladi, shuning uchun manzilning pastki 12 biti (0x219) o'zgarmaydi. Fizik sahifa virtual manzilni belgilamaydi, ular alohida (37-dars). Rekompilyatsiya manzillarni emas, kodni o'zgartiradi. `kernel.randomize_va_space=0` yoki `setarch -R` bilan manzillar barqaror bo'ladi."
   - q: "C dasturi cheksiz rekursiya qilib `Segmentation fault` bilan to'xtadi (exit kodi 139). `ulimit -s` 8192. Kernel nima qildi?"
     options:
-      - "Stack hududi 8 MiB chegarasidan keyin o'smaydi: pastdagi tegilmagan manzil VMA'ga kirmaydi va stack o'sish qoidasiga ham to'g'ri kelmaydi, page fault SIGSEGV bilan tugaydi"
-      - "RAM tugagani uchun OOM killer jarayonni o'ldirdi"
-      - "Heap stack bilan to'qnashdi va kernel jarayonni to'xtatdi"
-      - "Protsessor stack'ning to'lganini aniqlab SIGKILL yubordi"
+      - "Stack 8 MiB dan o'smaydi: fault `SIGSEGV` beradi"
+      - "RAM tugab, OOM killer jarayonga `SIGSEGV` yuborgan"
+      - "Stack heap bilan to'qnashib, kernel uni to'xtatgan"
+      - "Protsessor stack to'lganini sezib, `SIGKILL` yuborgan"
     answer: 0
     explain: "Kernel stack VMA'sini RLIMIT_STACK gacha o'stiradi. Undan keyingi murojaat hech qanday VMA'ga tushmaydi va kernel jarayonga SIGSEGV yuboradi (128 + 11 = 139). OOM killer boshqa xabar (`Killed process`) va SIGKILL (137) beradi; heap va stack orasida katta bo'sh joy bor, ular to'qnashmaydi; protsessor stack to'lganini bilmaydi."
   - q: "`/proc/<pid>/maps` da `7f0f6ab46000-7f0f6ab48000 r-xp ... [vdso]` qatori bor. U nima va nega jarayon xaritasida?"
     options:
-      - "Disk uchun virtual qurilma drayveri"
-      - "Jarayonning ikkinchi stack'i"
-      - "libc'ning yuklangan nusxasi"
-      - "Kernel jarayonning address space'iga qo'shgan kichik kutubxona (masalan `clock_gettime` uchun): system call'siz chaqiriladi"
+      - "Disk uchun virtual qurilma drayverining xotirasi"
+      - "Signal handler uchun ajratilgan ikkinchi stack"
+      - "`libc.so.6` ning nomsiz yuklangan ikkinchi nusxasi"
+      - "Kernel qo'shgan kutubxona: syscall'siz chaqiruv"
     answer: 3
     explain: "vDSO kernel tomonidan har jarayon xaritasiga qo'yiladigan kod sahifasi bo'lib, vaqt kabi so'rovlarni kernel'ga o'tmasdan bajaradi (4-dars). Fayl nomi yo'qligi uni oddiy mapping'dan farqlaydi. libc alohida `libc.so.6` nomi bilan ko'rinadi."
   - q: "Quyidagilardan qaysi manzilga murojaat protsessor darajasida darhol xato beradi (page table'ga qaramasdan), canonical qoidasi sababli?"
@@ -56,12 +56,12 @@ quiz:
     explain: "4 darajali page table'da 48 bit ishlatiladi: 47-bit ustidagi barcha bitlar bir xil bo'lishi kerak. `0x0000800000000000` da 47-bit 1, undan yuqorilari 0, shuning uchun u canonical emas va protsessor general protection xatosi beradi. Birinchi manzil user yarmida (stack), ikkinchisi kernel yarmida va canonical (u eski vsyscall sahifasi: maps da `--xp`, ya'ni faqat bajarish ruxsati bilan ko'rinadi), to'rtinchisi oddiy past manzil."
   - q: "Jarayonning `maps` ida `[heap]` hududi 132 kB, lekin kod `malloc` bilan jami 300 MB so'ragan. Eng ehtimolli tushuntirish?"
     options:
-      - "malloc 300 MB ni ham `brk` bilan beradi, `maps` esa noto'g'ri ko'rsatadi"
-      - "Katta bloklar (odatda 128 KiB dan yuqorisi) glibc tomonidan `mmap` bilan olinadi va [heap] emas, nomsiz anonymous hududlarda ko'rinadi"
-      - "300 MB hali ajratilmagan, malloc faqat va'da beradi va maps buni ko'rsatmaydi"
-      - "300 MB swap'ga yozilgan"
+      - "`malloc` 300 MB ni ham `brk` bilan oladi, `maps` esa eski hajmni ko'rsatadi"
+      - "Katta bloklar `mmap` bilan olinib, nomsiz anonymous hududlarda ko'rinadi"
+      - "300 MB hali va'da xolos: tegilmaguncha `maps` da VMA umuman paydo bo'lmaydi"
+      - "300 MB swap'ga chiqarilgan, swap'dagi hududlar esa `maps` da ko'rinmaydi"
     answer: 1
-    explain: "glibc `brk` heap'ni faqat kichik so'rovlar uchun ishlatadi, katta bloklarni `mmap` qiladi (43-darsda batafsil). Natijada ular nomsiz `rw-p` VMA'lar bo'lib `maps` da alohida qatorlarda turadi. `maps` hamma VMA'ni to'g'ri ko'rsatadi. Uchinchi variant ham noto'g'ri: VMA mavjud, faqat sahifalari tegilmaguncha RAM olmaydi."
+    explain: "glibc `brk` heap'ni faqat kichik so'rovlar uchun ishlatadi, katta bloklarni `mmap` qiladi (43-darsda batafsil). Natijada ular nomsiz `rw-p` VMA'lar bo'lib `maps` da alohida qatorlarda turadi. `maps` hamma VMA'ni to'g'ri ko'rsatadi. 300 MB hali va'da xolos degan variant ham noto'g'ri: VMA mavjud, faqat sahifalari tegilmaguncha RAM olmaydi."
 task:
   title: "maps hududlarini turlarga ajratuvchi"
   prompt: |

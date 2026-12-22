@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Jamoa \"refaktoring\" deb nomlangan PR ochdi. Unda servis ichki tuzilishi qayta yozilgan va bir vaqtda API javobidagi `total` maydoni yaxlitlanadigan bo'lgan. Fowler ta'rifi bo'yicha bu nima?"
     options:
-      - "Refaktoring, chunki kod tuzilishi yaxshilangan"
-      - "Refaktoring, chunki o'zgarish kichik"
-      - "Refaktoring va xatti-harakat o'zgarishi aralashgan, ularni alohida qadamlarga ajratish kerak"
-      - "Restructuring emas, chunki testlar o'tadi"
+      - "Refaktoring, chunki asosiy maqsad servisning ichki tuzilishini yaxshilash bo'lgan"
+      - "Refaktoring, chunki yaxlitlash kichik o'zgarish va javob maydonlari nomi saqlangan"
+      - "Aralash o'zgarish: refaktoring va xatti-harakat o'zgarishini ajratish kerak"
+      - "Na refaktoring, na xatti-harakat o'zgarishi: testlar o'tsa, bu shunchaki qayta yozish"
     answer: 2
     explain: "Fowler ta'rifida asosiy shart - kuzatiladigan xatti-harakat o'zgarmasligi. `total` yaxlitlanishi tashqi xatti-harakatni o'zgartiradi, demak bu yangi funksionallik. Ikki shlyapa qoidasi ularni alohida qadamlarda qilishni talab qiladi: avval tuzilma, keyin xatti-harakat."
   - q: "Preparatory refactoring qaysi vaziyatga mos keladi?"
     options:
-      - "Yangi talabni qo'shish kerak, lekin mavjud tuzilma unga mos emas: avval kodni talab oson tushadigan shaklga keltirasiz"
-      - "Sprint oxirida bo'sh vaqt qolganda eski modulni tozalash"
-      - "Kodni o'qib tushunganingizdan keyin nomlarni aniqlashtirish"
-      - "Bir necha oy davom etadigan framework almashtirish"
+      - "Yangi talab tuzilmaga sig'maydi: avval kodni talab oson tushadigan shaklga keltirib olasiz"
+      - "Sprint oxirida bo'sh vaqt qolganda, rejadan tashqari eski bir modulni tozalab qo'yasiz"
+      - "Notanish kodni o'qib tushunganingizdan keyin, tushunganingizni nomlarga ko'chirasiz"
+      - "Framework'ni bir necha oy davomida, feature ishlari bilan birga bosqichlab almashtirasiz"
     answer: 0
-    explain: "Preparatory refactoring yangi o'zgarishdan oldin keladi va aynan shu o'zgarishni osonlashtirish uchun qilinadi. Ikkinchi variant planned refactoring'ga, uchinchisi comprehension refactoring'ga, to'rtinchisi long-term refactoring'ga yaqin."
+    explain: "Preparatory refactoring yangi o'zgarishdan oldin keladi va aynan shu o'zgarishni osonlashtirish uchun qilinadi. Sprint oxirida eski modulni tozalash planned refactoring'ga, o'qib tushungandan keyin nomlarni aniqlashtirish comprehension refactoring'ga, oylab davom etadigan framework almashtirish long-term refactoring'ga yaqin."
   - q: "Fowler maqolasiga ko'ra, agar jamoadagi refaktoringning deyarli hammasi alohida rejalashtirilgan \"refactoring story\"larda bo'lsa, bu nimani bildiradi?"
     options:
-      - "Jamoa intizomli ishlayapti"
-      - "Bu yaxshi belgi, chunki biznes refaktoringni ko'rib turadi"
-      - "Refaktoring faqat shunday qilinishi kerak"
-      - "Bu yomon belgi: refaktoring kundalik ish ichida yetarlicha qilinmayapti"
+      - "Jamoa intizomli: har bir refaktoring rejalangan va baholangan"
+      - "Yaxshi belgi: biznes refaktoring hajmini to'liq ko'rib turadi"
+      - "Norma: refaktoring feature ishidan doim alohida qilinishi kerak"
+      - "Yomon belgi: refaktoring kundalik ish ichida yetarli qilinmayapti"
     answer: 3
     explain: "Fowler planned refactoring'ni zarur deb hisoblaydi, lekin uning ulushi katta bo'lishini smell deb ataydi. Refaktoringning asosiy qismi feature ishi bilan birga, opportunistik ravishda qilinishi kerak."
   - q: "Quyidagilardan qaysi biri refaktoring qilmaslik uchun eng asosli sabab?"
     options:
-      - "Kodda testlar ko'p"
-      - "Kod xunuk, lekin uni hech kim o'zgartirmaydi va uni API sifatida ishlatish yetarli"
-      - "Refaktoring performance'ni har doim yomonlashtiradi"
-      - "Refaktoring vaqtini menejer tasdiqlamagan"
+      - "Kod testlar bilan yaxshi qoplangan, uni o'zgartirishga hojat yo'q"
+      - "Xunuk kodni hech kim o'zgartirmaydi va uni API sifatida ishlatish yetarli"
+      - "Refaktoring kiritadigan mayda funksiyalar performance'ni albatta sezilarli yomonlashtiradi"
+      - "Menejer alohida tasdiqlamagan kodga tegmaslik kerak"
     answer: 1
     explain: "Fowler ta'kidlashicha, xunuk kodni faqat API sifatida ishlatsangiz va ichini tushunishingiz shart bo'lmasa, uni refaktoring qilishdan foyda kam. Refaktoring investitsiya, u kelajakdagi tezlik bilan qaytishi kerak. Performance haqidagi da'vo noto'g'ri: Fowler avval aniq kod, keyin profiling asosida optimizatsiya tavsiya qiladi."
   - q: "Rule of Three nimani aytadi?"
     options:
-      - "Har bir funksiya uchtadan ko'p parametr olmasin"
-      - "Refaktoring uch bosqichda qilinadi: expand, migrate, contract"
-      - "Birinchi marta shunchaki yozasiz, ikkinchisida takrorga chidaysiz, uchinchisida refaktoring qilasiz"
-      - "Har bir PR uchta refaktoring qadamidan oshmasin"
+      - "Uchtadan ko'p parametr olsa, ularni obyektga yig'asiz"
+      - "Refaktoring uch bosqichda: expand, migrate va contract qilinadi"
+      - "Takrorni uchinchi marta uchratganda refaktoring qilasiz"
+      - "PR'da uchtadan ko'p refaktoring qadami bo'lsa, uni bo'lasiz"
     answer: 2
-    explain: "Fowler Don Robertsga nisbat beradigan bu qoida takrorni darhol emas, naqsh aniq bo'lganda olib tashlashni tavsiya qiladi. Expand/migrate/contract esa parallel change (80-dars)."
+    explain: "Fowler Don Robertsga nisbat beradigan qoida: birinchi marta shunchaki yozasiz, ikkinchisida takrorga chidaysiz, uchinchisida refaktoring qilasiz. U takrorni darhol emas, naqsh aniq bo'lganda olib tashlashni tavsiya qiladi. Expand/migrate/contract esa parallel change (80-dars)."
   - q: "Refaktoring paytida test qizarib ketdi. Ikki shlyapa qoidasi bo'yicha nima qilish kerak?"
     options:
-      - "Testni yangi xatti-harakatga moslab o'zgartirish"
-      - "Oxirgi kichik qadamni bekor qilib, yashil holatga qaytish va kichikroq qadam bilan qayta urinish"
-      - "Refaktoringni davom ettirib, oxirida testlarni tuzatish"
-      - "Testni vaqtincha o'chirib qo'yish"
+      - "Testni yangi natijaga moslab o'zgartirib, refaktoringni davom ettirish"
+      - "Oxirgi qadamni bekor qilib, kichikroq qadam bilan qayta urinish"
+      - "Refaktoringni oxirigacha yetkazib, qizil testlarni birga tuzatish"
+      - "Xalaqit berayotgan testni `skip` qilib, PR oxirida qayta yoqish"
     answer: 1
     explain: "Refaktoring shlyapasida testlar doim yashil bo'lishi kerak. Qizil test qadam xatti-harakatni o'zgartirganini bildiradi. Eng arzon yo'l - oxirgi qadamni bekor qilish (git checkout) va kichikroq qadam qo'yish."
 task:

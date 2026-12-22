@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Martin \"null qaytarmang\" qoidasini nima bilan asoslaydi?"
     options:
-      - "null qaytaradigan har bir funksiya chaqiruvchiga tekshiruv yukini yuklaydi, bitta unutilgan tekshiruv esa tizimni nazoratsiz holatga olib keladi"
-      - "null xotirada ko'p joy egallaydi"
-      - "null JSON'ga aylanmaydi"
-      - "null faqat Java'da muammo"
+      - "Har bir chaqiruvchiga tekshiruv yukini beradi, bittasi unutilsa tizim buziladi"
+      - "`null` har bir qaytarilganda xotirada yangi obyekt yaratib, GC'ni band qiladi"
+      - "`null` JSON'ga o'girilganda yo'qolib ketadi va klient maydonni ko'rmay qoladi"
+      - "`null` muammosi Java'ga xos: u yerda uni tip tizimi bilan ifodalab bo'lmaydi"
     answer: 0
     explain: "Martin null qaytarish o'z-o'zimizga ish yaratish ekanini aytadi: har bir chaqiruvchi tekshirishi kerak, va bittasi unutsa NullPointerException (JS'da TypeError) chiqadi. U o'rniga exception, bo'sh to'plam yoki Special Case obyekti taklif qiladi."
   - q: "`function findTrips(driverId): Trip[] | null` - null'ni qaytarishning eng yaxshi alternativasi qaysi?"
     options:
-      - "undefined qaytarish"
-      - "Har doim throw qilish"
-      - "Bo'sh massiv qaytarish: \"sayohat yo'q\" va \"sayohatlar ro'yxati\" bir xil tip bilan ifodalanadi va chaqiruvchi tekshirmasdan iteratsiya qiladi"
-      - "-1 qaytarish"
+      - "`undefined` qaytarish: u `null`dan farqli o'laroq tekshiruvsiz iteratsiya qilinadi"
+      - "Sayohat topilmasa har doim throw qilish: chaqiruvchi `try/catch` bilan hal qiladi"
+      - "Bo'sh massiv qaytarish: chaqiruvchi uni hech qanday tekshiruvsiz iteratsiya qila oladi"
+      - "`-1` qaytarish: maxsus qiymat sayohat yo'qligini `null`dan aniqroq ko'rsatadi"
     answer: 2
     explain: "To'plam qaytaradigan funksiyalar uchun bo'sh to'plam tabiiy Special Case. `for...of`, `map`, `length` bo'sh massivda to'g'ri ishlaydi. undefined qaytarish null bilan bir xil muammo."
   - q: "`tsconfig`da `strict: true` yoqilgan. Qaysi sozlama unga KIRMAYDI va alohida yoqilishi kerak?"
@@ -38,26 +38,26 @@ quiz:
     explain: "`noUncheckedIndexedAccess` (indeks orqali olingan qiymatga `| undefined` qo'shadi) va `exactOptionalPropertyTypes` `strict` oilasiga kirmaydi va alohida yoqiladi. strictNullChecks, noImplicitAny va strictPropertyInitialization esa strict'ning bir qismi."
   - q: "Special Case (Null Object) qachon foydali?"
     options:
-      - "\"Yo'q\" holati uchun ko'p chaqiruvchilar bir xil standart xatti-harakatni takrorlaganda (masalan, noma'lum mijoz uchun \"Mehmon\" nomi va 0 chegirma)"
-      - "Har qanday null o'rniga"
-      - "Faqat DB qatorlari uchun"
-      - "Xato holatlarni yashirish uchun"
+      - "Ko'p chaqiruvchi \"yo'q\" holati uchun bir xil standart xatti-harakatni qayta-qayta yozganda"
+      - "Kodda `null` uchragan har qanday joyda, chunki u barcha tekshiruvlarni almashtiradi"
+      - "Ma'lumotlar bazasidan qator topilmagan holatlarda, boshqa qatlamlarda esa kerak emas"
+      - "Xato holatlarini chaqiruvchidan yashirib, dastur to'xtamay ishlashi kerak bo'lganda"
     answer: 0
     explain: "Special Case chaqiruvchilardagi takroriy `if (x === null)` tekshiruvlarini bitta obyektga yig'adi. Lekin agar \"yo'q\" holati turli joylarda turlicha qayta ishlansa yoki u xato bo'lsa, Special Case xatoni yashiradi."
   - q: "`exactOptionalPropertyTypes` yoqilganda `type Patch = { note?: string }` uchun `{ note: undefined }` nima bo'ladi?"
     options:
-      - "Ruxsat etiladi, chunki `?` undefined degani"
-      - "Kompilyatsiya xatosi: ixtiyoriy maydon yo'q bo'lishi mumkin, lekin unga ochiq undefined berish mumkin emas (agar tipda `| undefined` yozilmagan bo'lsa)"
-      - "Runtime xatosi"
-      - "Maydon avtomatik o'chiriladi"
+      - "Ruxsat etiladi, chunki `?` belgisi maydon qiymati `undefined` bo'lishini ham bildiradi"
+      - "Kompilyatsiya xatosi: maydon tushirib qoldirilishi mumkin, ochiq `undefined` berilmaydi"
+      - "Runtime xatosi chiqadi, chunki TypeScript maydon qiymatiga tekshiruv kodi qo'shadi"
+      - "Kompilyator `note` maydonini chiqishdan olib tashlaydi va obyekt bo'sh bo'lib qoladi"
     answer: 1
     explain: "Bu sozlama \"maydon yo'q\" va \"maydon bor, qiymati undefined\" ni farqlaydi. PATCH so'rovlarida bu muhim: \"o'zgartirma\" va \"tozala\" ikki xil ma'no."
   - q: "Non-null assertion (`user!.id`) haqida qaysi baho to'g'ri?"
     options:
-      - "U runtime'da null'ni tekshiradi"
-      - "U har doim xavfsiz"
-      - "U kompilyatorga \"menga ishon\" deydi va runtime'da hech narsa qilmaydi; noto'g'ri bo'lsa xato keyinroq va uzoqroq joyda chiqadi"
-      - "U undefined'ni null'ga aylantiradi"
+      - "U runtime'da qiymatni tekshiradi va `null` bo'lsa, darhol xato tashlaydi"
+      - "U xavfsiz, chunki kompilyator qiymat `null` emasligini isbotlab bo'lgan"
+      - "U \"menga ishon\" deydi, runtime'da hech narsa tekshirmaydi: xato keyinroq chiqadi"
+      - "U `undefined` qiymatni `null`ga aylantirib, keyingi tekshiruvni soddalashtiradi"
     answer: 2
     explain: "`!` tip darajasidagi yolg'on bo'lishi mumkin. Uni ishlatish o'rniga toraytirish (narrowing), guard clause yoki xato tashlaydigan yordamchi funksiya (masalan, `getOrThrow`) ishonchliroq."
 task:

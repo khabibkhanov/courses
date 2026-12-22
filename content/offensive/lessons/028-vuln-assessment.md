@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Skaner `db01` dagi PostgreSQL 16.4 uchun CVE-2024-10979 ni ko'rsatdi. Paket versiyasi haqiqatan tuzatilganidan eski, lekin PL/Perl kengaytmasi o'rnatilmagan. Hisobotda eng to'g'ri yozuv qaysi?"
     options:
-      - "Topilma yo'q, chunki shart bajarilmagan: hisobotdan butunlay o'chiriladi"
-      - "Kritik zaiflik tasdiqlandi, zudlik bilan tizimni o'chirish kerak"
-      - "Paket zaif versiyada, lekin advisory sharti hozir bajarilmagan: past shoshilinchlik bilan yangilash, shart va uni qayta tekshirish yoziladi"
-      - "False positive, chunki banner distributiv versiyasini ko'rsatmaydi"
+      - "Topilma yo'q: shart bajarilmagani uchun yozuv hisobotdan butunlay o'chiriladi"
+      - "Kritik zaiflik tasdiqlandi: eski paketning o'zi yetarli, tizim darhol o'chiriladi"
+      - "Paket zaif, shart hozir yo'q: past shoshilinchlik bilan yangilash rejalanadi"
+      - "False positive: banner distributiv versiyasini ko'rsatmagani uchun yozilmaydi"
     answer: 2
-    explain: "Ikki fakt alohida: kod eski (paket zaif) va zaif yo'l hozir mavjud emas (kengaytma yo'q). O'chirib tashlasak, ertaga kengaytma qo'shilganda hech kim eslamaydi. Kritik deb yozish ham dalilga zid."
+    explain: "Ikki fakt alohida: kod eski (paket zaif) va zaif yo'l hozir mavjud emas (kengaytma yo'q). O'chirib tashlasak, ertaga kengaytma qo'shilganda hech kim eslamaydi. Kritik deb yozish ham dalilga zid. Shuning uchun hisobotda shart va uni qayta tekshirish ham yoziladi."
   - q: "Vulnerability assessment bilan pentest o'rtasidagi farqni qaysi gap to'g'ri ifodalaydi?"
     options:
-      - "Assessment keng qamrab zaifliklarni topadi va tasdiqlaydi; pentest tanlangan yo'llarni ekspluatatsiya qilish bilan ta'sirni isbotlashga harakat qiladi"
-      - "Assessment faqat avtomatik skaner, unda qo'lda tahlil yo'q"
-      - "Pentest hamisha barcha zaifliklarni topadi, assessment esa faqat kritiklarini"
-      - "Assessment uchun yozma ruxsat shart emas, chunki zaiflik ishlatilmaydi"
+      - "Assessment keng qamrab zaiflik topadi; pentest ekspluatatsiya bilan ta'sirni isbotlaydi"
+      - "Assessment faqat avtomatik skaner natijasi; pentest esa unga qo'lda qilingan tahlilni qo'shadi"
+      - "Pentest barcha zaifliklarni topib isbotlaydi; assessment esa ulardan faqat kritiklarini sanaydi"
+      - "Assessment'ga yozma ruxsat shart emas, chunki unda zaiflik ishlatilmaydi; pentest'ga esa shart"
     answer: 0
     explain: "NIST SP 800-115 bo'yicha assessment texnikalari topish va tasdiqlashni qamraydi; pentest ekspluatatsiyagacha boradi. Skaner ham tizimga so'rov yuboradi, demak ruxsat har ikkalasida shart."
   - q: "Skan tugadi, hisobotda bitta ham topilma yo'q segment bor. Birinchi savol nima bo'lishi kerak?"
     options:
-      - "Bu segment xavfsiz deb hisobotga qanday yozaman?"
-      - "Skaner shu hostlarga yetib bordimi va qaysi ma'lumotni o'qiy oldi?"
-      - "Skan tezligini oshirsam ko'proq topilarmidi?"
-      - "Boshqa skaner sotib olish kerakmi?"
+      - "Bu segment xavfsiz ekanini hisobotda qanday so'zlar bilan ifodalasam bo'ladi?"
+      - "Skaner shu hostlarga yetib bordimi va nimani o'qiy oldi?"
+      - "Skan tezligini va parallel ulanishlarni oshirsam, ko'proq topilma chiqarmidi?"
+      - "Bu segment uchun boshqa, kuchliroq skaner sotib olish kerak emasmikan?"
     answer: 1
     explain: "Bo'sh natija ikki xil narsani bildiradi: zaiflik yo'q yoki skaner ko'rmadi (firewall, autentifikatsiyasiz, mos plagin yo'q). Qamrov isbotlanmaguncha toza deb yozilmaydi."
   - q: "Mijoz: \"Topilmani tuzatdik\". Assessment jarayonida keyingi qadam nima?"
     options:
-      - "Ticket'ni yopish, chunki mas'ul tasdiqladi"
-      - "Butun tarmoqni yangi engagement sifatida qayta skanerlash"
-      - "Hech narsa: tuzatish mijozning ishi"
-      - "O'sha dalil usuli bilan qayta tekshirish va holat hamda vaqtni yozib qo'yish"
+      - "Ticket'ni yopish, chunki mas'ul tuzatilganini o'zi yozma tasdiqladi"
+      - "Butun tarmoqni yangi engagement sifatida boshidan qayta skanerlash"
+      - "Hech narsa qilmaslik, chunki tuzatishni tekshirish mijozning ishi"
+      - "O'sha dalil usuli bilan qayta tekshirib, holat va vaqtni yozib qo'yish"
     answer: 3
     explain: "SP 800-40r4 ham patch o'rnatilganini va kuchga kirganini tekshirishni talab qiladi. Paket yangilangan, ammo xizmat qayta ishga tushmagan bo'lishi mumkin. Retest aniq topilma bo'yicha, scope doirasida o'tkaziladi."
   - q: "Aktiv inventari nega jarayonning birinchi qadami?"
     options:
-      - "Skaner litsenziyasi host soniga bog'liqligi uchun"
-      - "Bilinmagan aktiv skanerlanmaydi, shuning uchun hisobot qamrovini bilib bo'lmaydi"
-      - "CVE faqat inventardagi mahsulotlarga beriladi"
-      - "Inventar bo'lmasa CVSS hisoblanmaydi"
+      - "Skaner litsenziyasi host soniga bog'liq, avval sonini aniq bilish kerak"
+      - "Bilinmagan aktiv skanerlanmaydi, qamrovni bilib bo'lmaydi"
+      - "CVE faqat tashkilot inventariga kiritilgan mahsulotlarga ajratiladi"
+      - "Inventar bo'lmasa, CVSS Base balini umuman hisoblab bo'lmay qoladi"
     answer: 1
     explain: "Skan faqat berilgan nishonni ko'radi. Inventardan tushib qolgan server hisobotda na zaif, na toza bo'lib chiqmaydi. CVE berilishi va CVSS hisobi inventarga bog'liq emas."
   - q: "SP 800-40r4 bo'yicha zaiflikka javob variantlari qatorida qaysi biri yo'q?"

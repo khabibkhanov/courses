@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Build stage'i `node:22-bookworm-slim`, runtime stage'i `node:22-alpine`. `COPY --from=build` bilan glibc'ga yig'ilgan `node` binari alpine'ga ko'chirildi va `RUN /tmp/node-glibc -v` ishga tushirildi: `/tmp/node-glibc: not found`, exit code 127, lekin `ls /tmp/node-glibc` faylni ko'rsatadi. Sabab nima?"
     options:
-      - "Fayl `COPY` paytida buzilgan, huquqlari yo'q"
-      - "Alpine'da `node` nomli buyruqlarni ishga tushirish taqiqlangan"
-      - "Binar glibc dinamik yuklovchisini (`/lib64/ld-linux-x86-64.so.2`) so'raydi, alpine'da u yo'q (u yerda musl yuklovchisi bor), shuning uchun shell 'not found' deydi, garchi fayl mavjud bo'lsa ham"
-      - "Alpine'da `-v` flagi yo'q"
+      - "Fayl `COPY --from` paytida buzilgan va bajarish (execute) huquqini yo'qotgan"
+      - "Shell `PATH`da `/tmp` yo'qligi uchun to'liq yo'l bilan berilgan binarni topa olmaydi"
+      - "Binar glibc dinamik yuklovchisini so'raydi, alpine'da esa bunday yuklovchi yo'q"
+      - "Binar boshqa CPU arxitekturasiga yig'ilgan: alpine image'lari arm64 uchun chiqadi"
     answer: 2
     explain: "ELF binar ishga tushganda yadro uni yuklovchi (interpreter) orqali ishga tushiradi. Yuklovchi fayl yo'q bo'lsa, `not found` aynan yuklovchi haqida, binar haqida emas. Real tekshiruvda `ls /lib64/ld-linux-x86-64.so.2` alpine'da `No such file or directory` berdi. Shu sababli build va runtime stage'lari bitta libc oilasida bo'lishi kerak (19-dars)."
   - q: "`FROM gcr.io/distroless/nodejs22-debian12:nonroot` bazasida `CMD [\"node\", \"/app.js\"]` yozildi. Konteyner nima qiladi?"
     options:
-      - "Xato: `Error: Cannot find module '/home/nonroot/node'`: distroless'ning ENTRYPOINT'i allaqachon `/nodejs/bin/node`, CMD esa unga argument bo'ladi, ya'ni `node node /app.js`; to'g'ri shakl `CMD [\"/app.js\"]`"
-      - "Normal ishlaydi, chunki `node` PATH'da bor"
-      - "Shell yo'qligi uchun CMD umuman ishlamaydi"
-      - "Docker `node` ni ikki marta ishga tushirib, birinchisini tashlaydi"
+      - "`Cannot find module` xatosi: ENTRYPOINT allaqachon node, ya'ni `node node /app.js`"
+      - "Normal ishlaydi: `CMD` ENTRYPOINT'ni almashtiradi va `node` `PATH`dan topiladi"
+      - "`sh: not found` xatosi: exec form'dagi `CMD` ham distroless'da shell talab qiladi"
+      - "Ilova ikki marta ishga tushadi: biri ENTRYPOINT'dan, ikkinchisi `CMD`dagi `node`dan"
     answer: 0
     explain: "Distroless nodejs image'larining entrypoint'i `[\"/nodejs/bin/node\"]`, ishchi katalog `/home/nonroot` (nonroot tag'ida). Real tajribada `CMD [\"node\", \"/app.js\"]` shu xatoni berdi, `CMD [\"/app.js\"]` esa `salom` chiqardi. Distroless README ham ENTRYPOINT/CMD'ni vector shaklida yozishni talab qiladi, chunki shell yo'q."
   - q: "`docker images` `node:22-alpine` uchun 240 MB ko'rsatadi, `docker history` layer'lari yig'indisi esa 178 MB. Farq qayerdan (containerd image store, shu muhit)?"
     options:
-      - "`docker images` hajmga base image'ni ikki marta qo'shadi"
-      - "Docker bu farqni tasodifiy qo'shadi, ma'nosi yo'q"
-      - "240 MB registry'dan tortiladigan hajm, 178 MB lokal hajm"
-      - "Containerd store'da `docker images` hajmi ochilgan layer'lar (178 MB) va diskdagi siqilgan nusxa (61 MB atrofida) yig'indisi; tarmoq orqali tortiladigan hajm esa siqilgan qismga yaqin"
+      - "`docker images` base image layer'larini alohida va image ichida, ikki marta sanaydi"
+      - "`docker history` `ENV` va `CMD` kabi metadata qadamlarining 62 MB hajmini ko'rsatmaydi"
+      - "240 MB registry'dan tortiladigan hajm, 178 MB esa lokal diskda ochilgani"
+      - "Ochilgan layer'lar va diskda saqlangan siqilgan nusxa birga qo'shib hisoblanadi"
     answer: 3
     explain: "Tekshirildi: `docker image inspect .Size` minus layer'lar yig'indisi 61.5 MB, `docker save | gzip` esa 61.3 MB berdi. Shuning uchun image'larni solishtirganda bir xil ustundan foydalaning (`docker images` yoki layer yig'indisi) va pull vaqti uchun siqilgan hajmni ko'ring."
   - q: "Servis `sharp` kabi glibc uchun tayyor binarlar yuklaydigan paketni ishlatadi, healthcheck `curl` talab qiladi va ba'zan konteynerga kirib tekshirish kerak. Qaysi base image mantiqiy tanlov?"
     options:
       - "`gcr.io/distroless/nodejs22-debian12`: eng kichigi"
-      - "`node:22-bookworm-slim`: glibc (tayyor binarlar ishlaydi), shell va `apt` bor (curl o'rnatish, debug mumkin), `node:22` dan ancha kichik"
-      - "`node:22-alpine`: eng kichik shell'li variant"
-      - "`node:22`: eng ko'p vositali, production uchun ham yaxshi"
+      - "`node:22-bookworm-slim`: glibc, shell, `apt`"
+      - "`node:22-alpine`: shell va `apk` bor, hajmi kichik"
+      - "`node:22`: vositalari eng ko'p, shuning uchun production'ga eng mosi"
     answer: 1
     explain: "Alpine'da (musl) glibc uchun tayyor binarlar ishlamasligi mumkin (docker-node hujjati: Debian uchun yozilgan ilovalar odatda alpine'da ishlamaydi), distroless'da shell va curl yo'q. Slim ikkala talabni qoplaydi va to'liq `node:22` (1.64 GB) dan ancha kichik, ortiqcha paketlarsiz."
   - q: "Nega production Dockerfile'da `FROM node:22-alpine@sha256:2dcba0...` yoziladi, oddiy `FROM node:22-alpine` emas?"
     options:
-      - "Digest pull'ni tezlashtiradi"
-      - "Digest image'ni kichraytiradi"
-      - "Digest alpine uchun majburiy"
-      - "Tag mutable: ertaga `node:22-alpine` boshqa image'ga ishora qilishi mumkin va build takrorlanmaydi. Digest kontent bo'yicha aniqlanadi: har doim aynan bir image; yangilash esa ataylab (masalan, avtomatik PR bilan) qilinadi"
+      - "Digest berilganda pull layer'larni tekshirmay yuklaydi va build tezlashadi"
+      - "Digest bilan tanlangan variant tag'dagidan kichikroq, siqilgan image bo'ladi"
+      - "Alpine tag'lari o'zgaruvchan emas, lekin registry digest'siz pull'ni cheklaydi"
+      - "Tag boshqa image'ga ko'chishi mumkin, digest esa aynan bir image'ni beradi"
     answer: 3
     explain: "Bu muhitda `node:22-alpine` digest'i `sha256:2dcba0...` ga hal bo'ldi va build logida `FROM docker.io/library/node:22-alpine@sha256:2dcba0...` ko'rindi. Digest'ni qotirsangiz xavfsizlik yangilanishlari ham o'z-o'zidan kelmaydi: yangilash jarayonini (avtomatik PR, haftalik rebuild) sozlash kerak."
   - q: "`gcr.io/distroless/nodejs22-debian12` bilan `...:nonroot` o'rtasida real tekshiruv nimani ko'rsatdi?"
     options:
-      - "Ikkalasida ham `uid 0` (root), farqi faqat nomida"
-      - "Standart tag'da jarayon `root` (uid 0) bilan ishlaydi, `:nonroot` da esa `uid 65532` va ishchi katalog `/home/nonroot`; hajm bir xil (204 MB)"
-      - "`:nonroot` kattaroq, chunki unda shell bor"
-      - "`:nonroot` da `node` yo'q"
+      - "Ikkalasi ham `uid 0` bilan ishlaydi, `:nonroot` tag'i nomida farq qiladi"
+      - "Standart tag'da jarayon `uid 0` (root), `:nonroot` da esa `uid 65532` bilan ishlaydi"
+      - "`:nonroot` kattaroq, chunki unda user yaratish uchun shell qo'shilgan"
+      - "Standart tag'da `node` bor, `:nonroot`da esa uni alohida ko'chirish kerak"
     answer: 1
     explain: "Probe natijasi: standart tag `uid 0`, `:nonroot` `uid 65532`, hajm ikkalasida 204 MB. Shell hech birida yo'q: shell kerak bo'lsa `:debug` (busybox) yoki `:debug-nonroot` tag'i ishlatiladi. `:nonroot` ni tanlash `USER` yozishni ham, passwd yozuvi yaratishni ham o'rniga qo'yadi."
 task:

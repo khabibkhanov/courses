@@ -12,58 +12,58 @@ sources:
 quiz:
   - q: "Grafana'da panel kengligi tufayli `$__interval` 30 s, data source'ning Scrape interval sozlamasi 15 s. `$__rate_interval` qanchaga teng bo'ladi?"
     options:
-      - "30 s, chunki `$__interval` ga teng"
-      - "45 s, chunki `$__interval` + scrape interval"
-      - "60 s, chunki `max($__interval + scrape, 4 * scrape)` = max(45 s, 60 s)"
-      - "15 s, chunki scrape interval'ga teng"
+      - "30 s, chunki `$__rate_interval` doim `$__interval` ga teng"
+      - "45 s, chunki `$__interval` + scrape interval = 30 s + 15 s"
+      - "60 s, chunki `max($__interval + scrape, 4 * scrape)` = 60 s"
+      - "15 s, chunki rate oynasi data source scrape interval'iga teng olinadi"
     answer: 2
     explain: "Formula: max($__interval + scrape_interval, 4 * scrape_interval). Birinchi had 30 + 15 = 45 s, ikkinchisi 4 x 15 = 60 s, kattasi 60 s. Ikkinchi had oynada kamida to'rt namuna bo'lishini kafolatlaydi. 45 s faqat birinchi had, 15 s esa oynaga atigi bitta namuna sig'adi va rate() ishlamaydi."
   - q: "Prometheus har 60 s da scrape qiladi, lekin data source'ning Scrape interval sozlamasi default 15 s qolgan. Panel `rate(x[$__rate_interval])` ishlatadi. Kichik panelda grafik bo'sh, kattaroq oynada qiymat bor. Nega?"
     options:
-      - "Grafana scrape interval'ni 15 s deb hisoblab rate oynasini juda kichik tanlaydi; oynaga ikkita namuna sig'masa rate() natija bermaydi. Sozlamani 60 s ga o'zgartirish yoki query'da Min step berish kerak"
-      - "Prometheus panelga ma'lumot yubormayapti, chunki 60 s uzun"
-      - "`$__rate_interval` faqat 15 s scrape bilan ishlaydi"
-      - "Panelda `histogram_quantile` yetishmayapti"
+      - "Grafana interval'ni 15 s deb oynani kichik tanlaydi va unga ikkita namuna sig'maydi"
+      - "Prometheus 60 s oraliqdagi namunalarni eskirgan deb hisoblab, panelga yubormaydi"
+      - "`$__rate_interval` faqat 15 s scrape bilan ishlaydi, boshqa qiymatda bo'sh qaytadi"
+      - "Kichik panelda piksel kam, shuning uchun Grafana nuqtalarni chizmay tashlab ketadi"
     answer: 0
     explain: "Real tekshiruvda ikkita data source (5 s va default 15 s) bir so'rovga turli oyna berdi (20 s va 1 daqiqa). Haqiqiy interval sozlamadan katta bo'lsa oyna ikkita namunani ushlamaydi va rate() bo'sh qaytadi. Laboratoriyada 60 s scrape'da [30s] 0 qator, [2m] 1 qator berdi."
   - q: "Dashboard'dagi xato ulushi grafigi `[30m]` oynasi bilan yig'ilgan. Soat 10:30 da 90 soniya davom etgan 40% xato bo'ldi. Grafik nimani ko'rsatadi?"
     options:
-      - "40% atrofidagi cho'qqi, chunki rate real vaqtda hisoblanadi"
-      - "Xato umuman ko'rinmaydi, chunki 90 s juda qisqa"
-      - "Cho'qqi 40% ning o'rtachasi sifatida 5% ga yaqin ko'rinadi"
-      - "Cho'qqi deyarli yo'qoladi (laboratoriyada 1.3% atrofida), chunki uzun oyna qisqa portlashni 30 daqiqaga yoyib yuboradi; qisqa oyna (1 daqiqa) 40% ni ko'rsatadi"
+      - "40% atrofidagi cho'qqi, chunki rate() har nuqtada o'sha lahzadagi tezlikni ko'rsatadi"
+      - "Xato umuman ko'rinmaydi, chunki rate() oynadan juda qisqa hodisalarni hisobga olmaydi"
+      - "40% li cho'qqi ko'rinadi, faqat u grafikda 30 daqiqaga cho'zilgan tekislik bo'lib turadi"
+      - "Cho'qqi deyarli yo'qoladi: uzun oyna qisqa portlashni 30 daqiqaga yoyadi"
     answer: 3
     explain: "rate() oynadagi o'rtacha tezlikni beradi. 90 s portlash 30 daqiqalik oynada kichik ulush: lab natijasi 1 daqiqada 0.404, 5 daqiqada 0.077, 30 daqiqada 0.013. Shuning uchun alomat panellari `$__rate_interval` bilan ishlaydi (oyna zoom'ga moslashadi), qattiq `[30m]` esa faqat trend uchun."
   - q: "Yangi dashboard uchun eng yaxshi tartib qaysi?"
     options:
-      - "Eng ko'p metrika bor panelni birinchi qo'yish, chunki u eng ko'p ma'lumot beradi"
-      - "Tepada foydalanuvchi alomati (RED: rate, errors, duration, thresholds bilan rangli), pastda resurslar (USE: event loop, CPU, xotira), bir xil vaqt o'qi va birliklar bilan"
-      - "Har resurs uchun alohida dashboard, RED hech qayerda"
-      - "Barcha servislar bitta katta dashboard'da, 80 panel"
+      - "Eng ko'p series'li panellarni tepaga qo'yish, chunki ular eng ko'p ma'lumot beradi"
+      - "Tepada foydalanuvchi alomati (RED), pastda resurslar (USE), bir xil vaqt o'qi va birliklar bilan"
+      - "Har resurs uchun alohida USE dashboard'i, RED panellari esa faqat alert'larda qoladi"
+      - "Barcha servislarni 80 panelli bitta dashboard'ga yig'ish, shunda hech narsa qolib ketmaydi"
     answer: 1
     explain: "Grafana best practices: RED foydalanuvchi tajribasining proksisi, USE esa sabablarni ko'rsatadi; satrlar tartibi ma'lumot oqimiga mos bo'lishi kerak. Odam avval 'yomonmi?' ni ko'radi, keyin 'nega?' ga tushadi. Panellar ko'p bo'lsa hikoya yo'qoladi, alert'dan dashboard'ga havola esa uni darrov to'g'ri joyga olib boradi."
   - q: "Jamoa har yangi servis uchun eski dashboard'ni nusxalab, bir-ikki panelni o'zgartiradi. Ikki yildan keyin 140 dashboard bor. Grafana hujjati bunga qanday nom beradi va nima yordam beradi?"
     options:
-      - "Dashboard drift; faqat Grafana'ni yangilash yordam beradi"
-      - "Provisioning; ko'proq dashboard yaxshi"
-      - "Dashboard sprawl; `job` kabi query variable'lar bitta dashboard'ni ko'p servis uchun qayta ishlatadi, dashboard JSON git'da turadi va ortiqchalari muntazam o'chiriladi"
-      - "Cardinality portlashi; metrikalarni kamaytirish kerak"
+      - "Dashboard drift deyiladi; Grafana'ni yangilab turish nusxalarni avtomatik birlashtiradi"
+      - "Provisioning deyiladi; har servisga alohida JSON nusxasini git'da saqlash yordam beradi"
+      - "Dashboard sprawl; query variable'lar, git'dagi JSON va tozalash yordam beradi"
+      - "Cardinality portlashi; metrikalar sonini kamaytirish dashboard'larni ham kamaytiradi"
     answer: 2
     explain: "Dashboard sprawl - nazoratsiz o'sish: nusxalab bitta narsani o'zgartirish eng oddiy sababi. Variable'lar (`job`, `route`), version control'dagi JSON va davriy tozalash uni cheklaydi. Cardinality (98-dars) metrikalar haqida, dashboard sonini kamaytirmaydi."
   - q: "`$route` variable'i multi-value va Include All yoqilgan. Panelda `route=~\"$route\"`. Variable'da Custom all value `.+` berilgan. Bu nima uchun kerak?"
     options:
-      - "All tanlansa Grafana har route nomini ro'yxat qilib `(a|b|c|...)` qilib yuboradi: ko'p qiymatda so'rov uzun bo'ladi va yangi route paydo bo'lganda eskirishi mumkin; `.+` esa 'hammasi' ni qisqa regex bilan beradi"
-      - "`.+` route nomlarini yashiradi"
-      - "Bu Prometheus'ni tezlashtiradi, chunki indeksni o'tkazib yuboradi"
-      - "Bu sozlama faqat Loki uchun"
+      - "All uzun regex bo'lib ketmasligi uchun: `.+` hammasini qisqa ifodalaydi"
+      - "Route nomlari so'rovda ko'rinib qolmasligi uchun: `.+` ularni yashirib yuboradi"
+      - "Prometheus indeksni chetlab o'tishi uchun: `.+` selektorni umuman o'chirib qo'yadi"
+      - "Label'i bo'sh qatorlar ham All'ga kirishi uchun: `.+` bo'sh qiymatga ham mos keladi"
     answer: 0
     explain: "Default holatda All barcha qiymatlarni regex alternation sifatida kengaytiradi. Custom all value uni `.+` ga almashtiradi: so'rov qisqa, yangi qiymatlar avtomatik kiradi. Kamchilik: `.+` bo'sh label'li qatorlarni qamramaydi. Tezlik haqidagi fikr noto'g'ri, regex selektor baribir indeksdan o'tadi."
   - q: "Qaysi biriga PagerDuty alert'i qo'yish to'g'ri va dashboard unga qanday bog'lanadi?"
     options:
-      - "Event loop utilization 0.8 dan oshganiga: u CPU holatini ko'rsatadi, dashboard'ga havola shart emas"
-      - "Hamma USE panellariga, chunki ular sababni ko'rsatadi"
-      - "Hech narsaga, alert'lar dashboard'dan alohida"
-      - "RED alomatiga (xato ulushi yoki p99 SLO'ni buzishi); alert annotation'ida shu servisning dashboard havolasi (`$job` variable'i bilan) bo'ladi va odam darrov RED, so'ng USE panellariga o'tadi"
+      - "Event loop utilization 0.8 dan oshishiga; dashboard havolasi shart emas, sabab alert'ning o'zida ko'rinadi"
+      - "Barcha USE panellariga, chunki ular sababni ko'rsatadi; har alert o'z resurs panelining havolasini oladi"
+      - "Hech biriga: alert Prometheus'da, dashboard Grafana'da turadi, shuning uchun ularni bir-biriga bog'lab bo'lmaydi"
+      - "RED alomatiga (xato ulushi yoki p99 SLO buzilishi); alert annotation'ida servis dashboard'iga havola ham turadi"
     answer: 3
     explain: "Grafana qo'llanmasiga ko'ra alert alomatga qo'yiladi (RED), sabab (USE) esa diagnostika uchun. Ko'p dashboard alert bilan bog'lanishi kerak: shunda odam 'qaysi dashboard' deb qidirmaydi. Utilization'ga uyg'otuvchi alert foydalanuvchi sezmagan holatda ham uyg'otadi (alert fatigue, 108-dars)."
 task:

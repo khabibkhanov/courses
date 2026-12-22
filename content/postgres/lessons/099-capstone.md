@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Telemetriya jadvali ts bo'yicha partitsiyalangan. Dasturchi PRIMARY KEY (device_id) qo'shmoqchi. Nima bo'ladi va to'g'ri dizayn qaysi?"
     options:
-      - "Ishlaydi: har partition o'z PK'siga ega, global noyoblik avtomatik"
-      - "Xato: noyoblik cheklovi partition key ustunlarini o'z ichiga olishi shart. To'g'risi PRIMARY KEY (device_id, ts): noyoblik har partition ichida, partition key esa kalitda"
-      - "Xato faqat ts ustuni NOT NULL bo'lmasa chiqadi"
-      - "Ishlaydi, lekin faqat birinchi partition uchun"
+      - "Ishlaydi: har partition o'z PK'sini oladi, global noyoblik avtomatik"
+      - "Xato: PK partition key'ni o'z ichiga olishi shart, to'g'risi `(device_id, ts)`"
+      - "Xato faqat `ts` NOT NULL bo'lmasa chiqadi, `ts`ga NOT NULL qo'shish kifoya"
+      - "Ishlaydi, lekin noyoblik faqat birinchi yaratilgan partition'da tekshiriladi"
     answer: 1
     explain: "Hujjat: PRIMARY KEY va UNIQUE partition key'ni to'liq o'z ichiga olishi kerak, chunki indeks har partition ichida alohida. Shuning uchun (device_id, ts) ishlatiladi: bir qurilma bir vaqtda ikki nuqta yubormaydi degan shart ham biznes jihatidan to'g'ri."
   - q: "Laboratoriya ma'lumotida ts ustuni jismoniy tartib bilan bir xil o'sib boradi (korrelyatsiya 1). Nima uchun ts ga btree o'rniga BRIN ma'qul?"
     options:
-      - "BRIN har qanday so'rovni btree'dan tezroq bajaradi"
-      - "BRIN noyoblikni ham ta'minlaydi"
-      - "BRIN har blok diapazoni uchun faqat min/max saqlaydi, shuning uchun indeks juda kichik (laboratoriyada btree'dan ikki baravar kichik, PK'dan o'n baravardan ko'p kichik), tartibli ma'lumotda esa kerakli bloklarni yaxshi tanlaydi"
-      - "BRIN partition pruning o'rnini bosadi"
+      - "BRIN har qanday so'rovda, jumladan bitta qator qidiruvida ham, btree'dan tezroq ishlaydi"
+      - "BRIN btree kabi noyoblikni ta'minlaydi, lekin yozishda indeksni umuman yangilamaydi"
+      - "BRIN blok diapazonlarining min/max'ini saqlaydi: juda kichik va tartibli ustunga mos"
+      - "BRIN partition pruning o'rnini bosadi, shuning uchun partitsiyalash ortiqcha bo'ladi"
     answer: 2
-    explain: "BRIN lossy: u blok diapazonlarini tanlaydi, qatorlarni emas. Foydasi jadval tartibi qiymat bilan korrelyatsiyalangan bo'lganda. Korrelyatsiya buzilsa (masalan, ko'p UPDATE yoki tartibsiz yuklash) diapazonlar keng bo'ladi va BRIN foydasiz. Laboratoriyadagi o'lchamlar shu ma'lumotga xos."
+    explain: "BRIN lossy: u blok diapazonlarini tanlaydi, qatorlarni emas. Foydasi jadval tartibi qiymat bilan korrelyatsiyalangan bo'lganda. Korrelyatsiya buzilsa (masalan, ko'p UPDATE yoki tartibsiz yuklash) diapazonlar keng bo'ladi va BRIN foydasiz. Laboratoriyadagi o'lchamlar shu ma'lumotga xos. Laboratoriyada BRIN ts bo'yicha btree'dan ikki baravar, PK indeksidan esa o'n baravardan ko'p kichik chiqdi."
   - q: "SELECT distinct on (device_id) ... order by device_id, ts desc so'rovi laboratoriyada barcha partition'larni skanerladi. Nima uchun va qanday yaxshilash mumkin?"
     options:
-      - "So'rovda ts bo'yicha shart yo'q, pruning qiladigan narsa yo'q: barcha partition'lar Append ostida o'qiladi. Yechim: ts ga oxirgi oyna shartini qo'shish yoki oxirgi nuqtani alohida kichik jadvalda saqlash"
-      - "enable_partition_pruning o'chiq"
-      - "PRIMARY KEY indeksi buzilgan"
-      - "distinct on partition'langan jadvallarda ishlamaydi"
+      - "`ts` bo'yicha shart yo'q, pruning ishlamaydi: vaqt oynasi yoki latest jadvali kerak"
+      - "`enable_partition_pruning` o'chirilgan: uni yoqsangiz, bitta partition o'qiladi"
+      - "PRIMARY KEY indeksi buzilgan: REINDEX qilinsa, faqat bitta partition o'qiladi"
+      - "`distinct on` partitsiyalangan jadvalda pruning'ni o'chiradi: `group by` kerak"
     answer: 0
     explain: "Pruning faqat partition key bo'yicha shartdan ishlaydi. Shart bo'lmasa planner hamma partition'ni qo'shadi. Real tizimda 'oxirgi pozitsiya' tez-tez so'raladi, shuning uchun oxirgi N soatlik oyna yoki alohida latest jadvali (qurilma boshiga bir qator) ishlatiladi."
   - q: "Retention siyosati: 90 kundan eski nuqtalarni o'chirish. Nima uchun DELETE emas, partition'ni DETACH va DROP qilish kerak?"
     options:
-      - "DELETE ishlamaydi partitsiyalangan jadvalda"
-      - "DROP indekslarni saqlab qoladi"
-      - "DETACH/DROP ma'lumotni bir lahzada olib tashlaydi, dead tuple, bloat va uzoq VACUUM qoldirmaydi; DELETE millionlab qatorni belgilaydi va faqat keyin VACUUM tozalaydi"
-      - "DROP WAL yozmaydi"
+      - "Partitsiyalangan jadvalda DELETE ishlamaydi, shuning uchun qatorlarni faqat DROP o'chiradi"
+      - "DROP eski qatorlarning indekslarini saqlab qoladi, qayta qurish shart bo'lmaydi"
+      - "DETACH/DROP ma'lumotni darhol olib tashlaydi, dead tuple va bloat qoldirmaydi"
+      - "DROP WAL yozmaydi, shuning uchun standby'da eski ma'lumot qolaveradi"
     answer: 2
     explain: "Partition fayllarini o'chirish katalog o'zgarishi va fayl o'chirish, qator-qator ish yo'q. DELETE esa har qatorga xmax yozadi, WAL hosil qiladi va keyin autovacuum ishlashi kerak (29 va 31-darslarda ko'rilgan). DETACH ... CONCURRENTLY esa qulfni qisqartiradi."
   - q: "Laboratoriyada 2026-03-06 00:10 vaqtli qator xato bilan rad etildi: no partition of relation found for row. Production'da bunga qarshi qaysi choralar kerak?"
     options:
-      - "Kelajak partition'larni oldindan (masalan, bir necha kun oldin) yaratib borish, kuzatish va ixtiyoriy ravishda DEFAULT partition qo'yish (u ham ehtiyotkorlik talab qiladi)"
-      - "Hech narsa: PostgreSQL partition'ni o'zi yaratadi"
-      - "ts ustunini NULL qabul qiladigan qilish"
-      - "Jadvalni bitta partition'siz qilish"
+      - "Kelgusi partition'larni oldindan yaratish va kuzatish, ixtiyoriy DEFAULT"
+      - "Hech narsa shart emas: PostgreSQL yetishmagan partition'ni INSERT paytida o'zi yaratadi"
+      - "`ts`ni NULL qabul qiladigan qilib, sig'magan qatorlarning vaqtini NULL yozish"
+      - "Rad etilgan INSERT'larni e'tiborsiz qoldirish: qatorlar keyin partition'ga o'zi tushadi"
     answer: 0
     explain: "Deklarativ partitioning partition'larni avtomatik yaratmaydi. Qurilmalar yuborayotgan nuqta partition'siz davrga tushsa INSERT yiqiladi va ma'lumot yo'qoladi. Partition'lar oldindan yaratilishi (cron yoki pg_partman kabi vosita), kuzatuv esa 'keyingi N kunga partition bormi' tekshiradi."
   - q: "Qator hajmini kamaytirish uchun eng ishonchli va arzon qadam qaysi (laboratoriyadagi o'lchovga ko'ra)?"
     options:
-      - "Barcha ustunlarni text qilish"
-      - "Hamma ustunni NOT NULL'dan chiqarish"
-      - "Faqat double precision ishlatish"
-      - "Ustunlarni bir xil hajmli guruhlarga, kattalari oldinga tartiblash (ts, device_id, lat, lon, speed): align padding kamayadi; laboratoriyada 50 o'rniga 46 bayt"
+      - "Hamma ustunni `text` qilish: matn turi tekislashni talab qilmagani uchun qator ixchamlashadi"
+      - "Ustunlardan NOT NULL'ni olib tashlash: nullable ustunlar diskda kamroq joy oladi"
+      - "Hamma sonli ustunni `double precision` qilish: bir xil tur padding'ni yo'q qiladi"
+      - "Ustunlarni o'lchami bo'yicha, kattalarini oldinga tartiblab, padding'ni kamaytirish"
     answer: 3
-    explain: "10-darsdagi alignment qoidasi: 8 baytli ustun 8 ga tekislanadi. device_id int dan keyin timestamptz kelsa, 4 bayt padding qoladi. Tartibni o'zgartirish bepul va har qatorda tejaydi; 43 milliondan ortiq qatorli sutkalik partitsiyada bu sezilarli."
+    explain: "10-darsdagi alignment qoidasi: 8 baytli ustun 8 ga tekislanadi. device_id int dan keyin timestamptz kelsa, 4 bayt padding qoladi. Tartibni o'zgartirish bepul va har qatorda tejaydi; 43 milliondan ortiq qatorli sutkalik partitsiyada bu sezilarli. Laboratoriyada ts, device_id, lat, lon, speed tartibi qatorni 50 o'rniga 46 baytga tushirdi."
   - q: "Partition'langan jadvalga katta yuklashdan so'ng so'rovlar noto'g'ri reja tanlayapti. Autovacuum bu yerda nima qiladi?"
     options:
-      - "Hamma partition va ota jadvalni ham ANALYZE qiladi"
-      - "Ota (partitsiyalangan) jadvalni ANALYZE qilmaydi: partition'larni qiladi, lekin ota jadval statistikasini qo'lda ANALYZE bilan yig'ish kerak"
-      - "Statistika partitsiyalangan jadvalda umuman yig'ilmaydi"
-      - "ANALYZE faqat superuser uchun ishlaydi"
+      - "Hamma partition'ni va ota jadvalni ham ANALYZE qiladi, qo'lda hech narsa shart emas"
+      - "Partition'larni ANALYZE qiladi, ota jadvalni esa yo'q: uni qo'lda qilish kerak"
+      - "Partitsiyalangan jadvalda statistika umuman yig'ilmaydi, planner qat'iy taxmin ishlatadi"
+      - "Ota jadvalni ANALYZE qiladi, partition'larni esa har biriga qo'lda qilish kerak"
     answer: 1
     explain: "Hujjat: autovacuum partitsiyalangan jadvalning o'ziga ANALYZE ishga tushirmaydi (partition'larni qiladi), ota jadval statistikasi uchun qo'lda ANALYZE kerak. Bu partition'lar bo'yicha agregat va join rejalariga ta'sir qiladi."
 task:

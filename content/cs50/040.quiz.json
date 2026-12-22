@@ -10,10 +10,10 @@
     {
       "q": "`x = 5; y = x; y += 1` dan keyin `x` nimaga teng va nima uchun?",
       "options": [
-        "6, chunki x va y bitta obyektga qaraydi",
-        "6, chunki int mutable",
-        "5, chunki int immutable: `y += 1` yangi 6 obyektini yaratib, faqat y nomini unga bog'laydi",
-        "5, chunki `y = x` doim nusxa oladi"
+        "6, chunki `y = x` dan keyin ikkala nom bitta obyektga qarab qoladi",
+        "6, chunki int mutable va `+=` obyektning o'zini joyida o'zgartiradi",
+        "5, chunki int immutable: `y += 1` y ni yangi obyektga bog'laydi",
+        "5, chunki `y = x` qiymatdan darhol alohida nusxa yaratadi"
       ],
       "answer": 2,
       "why": "int obyektini joyida o'zgartirib bo'lmaydi. `+=` yangi obyekt yaratadi va faqat chap tomondagi nomni qayta bog'laydi; x eski 5 ga qarayveradi."
@@ -21,10 +21,10 @@
     {
       "q": "CPython 3.14 da `int(\"300\") is int(\"300\")` nima qaytaradi va bundan qanday xulosa chiqadi?",
       "options": [
-        "True, chunki qiymatlari teng",
-        "False, chunki 300 keshdan (-5..256) tashqarida; sonlarni doim `==` bilan solishtirish kerak",
-        "True, chunki barcha int lar immortal",
-        "SyntaxError, chunki `is` sonlarga qo'llanmaydi"
+        "True: qiymatlari teng int'lar doim bitta obyekt bo'ladi",
+        "False: 300 soni keshdan (-5..256) tashqarida, `==` kerak",
+        "True: barcha int'lar immortal obyekt, shuning uchun `is` yetarli",
+        "SyntaxError: `is` operatorini sonlarga qo'llab bo'lmaydi"
       ],
       "answer": 1,
       "why": "3.14 da faqat -5..256 oraliqdagi sonlar oldindan yaratilgan. Bu implementatsiya tafsiloti (3.15 da chegara 1024), shuning uchun qiymat uchun `==` ishlatiladi."
@@ -49,28 +49,33 @@
     {
       "q": "Ikki obyekt bir-biriga havola qiladi (`a.other = b; b.other = a`). `del a, b` dan keyin, avtomatik GC o'chirilgan holda, ular bilan nima bo'ladi?",
       "options": [
-        "Ikkalasi tirik qoladi: har birining hisoblagichi kamida 1, ularni faqat cycle collector (`gc.collect()`) bo'shatadi",
-        "Ikkalasi darhol bo'shatiladi, chunki nomlar o'chirildi",
-        "Faqat `a` bo'shatiladi, `b` tirik qoladi",
-        "Interpreter RecursionError chiqaradi"
+        "Ikkalasi tirik qoladi, ularni cycle collector bo'shatadi",
+        "Ikkalasi darhol bo'shatiladi, chunki nomlari o'chirildi",
+        "Faqat `a` bo'shatiladi, `b` esa unga havola sabab qoladi",
+        "Interpreter tsiklni aylanib, RecursionError chiqaradi"
       ],
       "answer": 0,
-      "why": "Reference counting tsiklni ko'rmaydi: har obyektni ikkinchisi ushlab turibdi. Tashqaridan yetib bo'lmaydigan tsiklni faqat gc modulidagi collector topadi."
+      "why": "Reference counting tsiklni ko'rmaydi: har obyektni ikkinchisi ushlab turibdi va hisoblagichi kamida 1. Tashqaridan yetib bo'lmaydigan tsiklni faqat gc modulidagi collector (`gc.collect()`) topib bo'shatadi."
     },
     {
       "q": "Nega CPython'da `None` ning `sys.getrefcount` qiymati milliardlab chiqadi?",
       "options": [
-        "Dastur ichida None ga haqiqatan shuncha havola bor",
-        "Bu xato, getrefcount None uchun ishlamaydi",
-        "None immortal obyekt (PEP 683, 3.12+): hisoblagichi maxsus katta qiymatda turadi va INCREF/DECREF uni o'zgartirmaydi",
-        "None har murojaatda qaytadan yaratiladi"
+        "Interpreter va dastur ichida None ga haqiqatan milliardlab tirik havola bor",
+        "getrefcount None uchun xato ishlaydi va xotiradagi tasodifiy sonni o'qiydi",
+        "None immortal: hisoblagichi katta qiymatda turadi va o'zgarmaydi",
+        "None har murojaatda qaytadan yaratiladi va eski nusxalar hisoblanib qoladi"
       ],
       "answer": 2,
       "why": "Immortal obyektlar hech qachon bo'shatilmaydi va hisoblagichi haqiqiy havolalar sonini bildirmaydi. Aniq son ham versiyaga bog'liq."
     },
     {
       "q": "Oddiy CPython 3.14 (GIL bilan) da 4 ta thread 4 ta mustaqil tarmoq so'rovini bajaradi, har biri 0.5 s javob kutadi. Taxminan qancha vaqt ketadi?",
-      "options": ["2.0 s, chunki GIL hamma narsani ketma-ket qiladi", "0.5 s, chunki kutish paytida GIL bo'shatiladi va kutishlar ustma-ust tushadi", "0.125 s", "8.0 s, chunki GIL'ni uzatish qimmat"],
+      "options": [
+        "2.0 s: GIL so'rov va kutishlarni to'liq ketma-ket qiladi",
+        "0.5 s: kutish paytida GIL bo'shatiladi",
+        "0.125 s: kutish 4 ta thread'ga teng bo'linadi",
+        "8.0 s: GIL'ni thread'lar orasida uzatish qimmat"
+      ],
       "answer": 1,
       "why": "I/O-bound ishda thread kutish paytida Python bytecode bajarmaydi va GIL'ni qo'yib yuboradi. To'rtta 0.5 s lik kutish parallel o'tadi: max = 0.5 s."
     },
@@ -88,10 +93,10 @@
     {
       "q": "Python 3.14 holatiga ko'ra free-threaded build haqida qaysi gap to'g'ri?",
       "options": [
-        "U standart `python3` bo'ldi va GIL butunlay olib tashlandi",
-        "U hali ham faqat eksperimental, rasmiy qo'llab-quvvatlanmaydi",
-        "PEP 779 bo'yicha rasmiy qo'llab-quvvatlanadi, lekin ixtiyoriy; standart build hamon GIL bilan",
-        "U faqat 3.15 da paydo bo'ladi"
+        "U standart `python3` bo'ldi va GIL CPython'dan butunlay olib tashlandi",
+        "U hali eksperimental bo'lib, rasmiy jihatdan qo'llab-quvvatlanmaydi",
+        "Rasmiy qo'llab-quvvatlanadi, lekin ixtiyoriy; standartda GIL qoladi",
+        "U 3.14 da hali yo'q, birinchi marta faqat 3.15 versiyasida paydo bo'ladi"
       ],
       "answer": 2,
       "why": "3.13 da eksperimental edi (I bosqich), 3.14 da PEP 779 bilan rasmiy qo'llab-quvvatlanadigan, lekin ixtiyoriy (II bosqich). Standart qilish (III bosqich) haqida qaror hali yo'q."

@@ -30,42 +30,42 @@ quiz:
   explain: 'Hujjatdagi muammolar bo''limi: path yoki branch filtri tufayli workflow o''tkazib yuborilsa, shu workflow''dagi required check Pending qoladi va merge bloklanadi. Yechim: workflow''ni filtrsiz ishga tushirib, job darajasida shart (`if`) bilan o''tkazib yuborish yoki alohida gate job: job-level `if` bilan skipped bo''lgan job success deb hisoblanadi.'
 - q: Required status check'ning strict rejimi (Require branches to be up to date) loose'dan nimasi bilan farq qiladi?
   options:
-  - Strict'da merge'dan oldin PR branch'i base bilan yangilangan bo'lishi shart, shuning uchun qo'shimcha build'lar kerak bo'ladi
-  - Strict'da check'lar faqat `main` da ishlaydi, loose'da barcha branch'larda
-  - Strict'da check'lar yiqilishi mumkin, loose'da yiqilsa ham merge ruxsat
-  - 'Hech qanday farq yo''q: ikkalasi bir xil nom bilan atalgan'
+  - "Strict'da merge'dan oldin PR branch'i base bilan yangilangan bo'lishi shart"
+  - "Strict'da check'lar faqat `main` da ishlaydi, loose'da esa barcha branch'larda"
+  - "Strict'da yiqilgan check merge'ni to'sadi, loose'da esa u ogohlantirish bo'ladi"
+  - "Strict'da admin ham chetlab o'tolmaydi, loose'da esa admin merge qila oladi"
   answer: 0
   explain: Strict rejim (hujjatda default xulq) PR branch'ini base bilan yangilashni talab qiladi, shuning uchun ko'proq build kerak, lekin base'ga mos kelmaydigan o'zgarishlar merge'dan oldin ushlanadi. Loose'da kamroq build, lekin merge'dan keyin base bilan nomuvofiq yiqilish xavfi bor.
 - q: 'Bitta branch''ga ikkita ruleset taalluqli: biri 1 ta, ikkinchisi 3 ta approval talab qiladi. Natija?'
   options:
-  - Prioritet bo'yicha birinchi ruleset ishlaydi (1 ta approval)
-  - Oxirgi yaratilgan ruleset qolganini bekor qiladi
-  - '3 ta approval kerak: rule''lar aggregatsiya qilinadi va eng qattiq versiya qo''llanadi'
-  - 'Ziddiyat xatosi: ikkala ruleset ham o''chadi'
+  - "1 ta approval: ruleset'lar prioritet bo'yicha saralanib, birinchisi qo'llanadi"
+  - "Oxirgi yaratilgan ruleset'dagi son olinadi, oldingisi bekor bo'ladi"
+  - "3 ta approval: rule'lar birlashtiriladi va eng qattiq talab qo'llanadi"
+  - "4 ta approval: ikkala ruleset talabi qo'shiladi, chunki ikkalasi faol"
   answer: 2
   explain: 'Hujjat: ruleset''ning prioriteti yo''q; bir nechta ruleset bitta branch''ga mos kelsa, rule''lar aggregatsiya qilinadi va bir xil rule har xil yozilgan bo''lsa eng qattiq versiyasi qo''llanadi. Ruleset''lar branch protection bilan ham qatlamlanadi.'
 - q: 'Gate job `needs: [lint, test]` bilan yozilgan, lekin `if` yo''q va faqat `echo ok` bajaradi. `lint` yiqilsa, gate nima bo''ladi va bu merge''ga qanday ta''sir qiladi?'
   options:
-  - Gate yiqiladi va merge to'siladi
-  - 'Gate skipped bo''ladi, skipped esa required check uchun o''tgan hisoblanadi: merge ruxsat bo''lib qoladi'
-  - Gate baribir ishlaydi va success beradi
-  - Gate Pending qoladi va merge to'siladi
+  - "Gate `lint` bilan birga failure bo'ladi va required check merge'ni to'sadi"
+  - "Gate skipped bo'ladi, bu o'tgan sanalib merge ochiq qoladi"
+  - "Gate baribir ishlab `echo ok` bilan success beradi, `needs` faqat tartib beradi"
+  - "Gate Pending holatida qoladi va merge u tugaguncha to'silib turadi"
   answer: 1
   explain: '`needs` dagi job yiqilsa, bog''liq job `if` da status funksiyasi bo''lmasa skipped bo''ladi. Required check uchun skipped o''tgan holat, shuning uchun gate''ga `if: ${{ !cancelled() }}` qo''yib, ichida `needs.*.result` ni tekshirish va yiqilishda `exit 1` kerak. Laboratoriyada `gate (if yo''q)` ustuni aynan skipped.'
 - q: Ikkita workflow faylida ham `test` nomli job bor va `test` required check qilingan. Xavf nima?
   options:
-  - 'Hech qanday xavf: GitHub ularni avtomatik birlashtiradi'
-  - Faqat sekinroq ishlaydi
-  - Ikkala workflow ham ishlamaydi
-  - 'Noaniq check natijalari: bir nomli check''lardan biri o''tmasa ham, ular chalkashib PR merge''ini bloklashi mumkin'
+  - "Xavf yo'q: GitHub bir nomli job'larni bitta check'ga birlashtirib hisoblaydi"
+  - "Faqat CI sekinlashadi: required check ikkala job'ni ketma-ket ishga tushiradi"
+  - "GitHub takroriy job nomini rad etib, ikkala workflow'ni ham ishga tushirmaydi"
+  - "Check natijasi noaniq bo'lib qoladi va PR merge'i kutilmaganda bloklanishi mumkin"
   answer: 3
   explain: 'Hujjat tavsiyasi: required check''lar bilan job nomlari barcha workflow''lar orasida noyob bo''lsin, aks holda natija noaniq bo''lib PR bloklanishi mumkin. Mashqdagi `mergeable` bir nomli check''larning hammasini o''tgan bo''lishini talab qiladi (eng qattiq talqin).'
 - q: Coverage chegarasini (masalan 80%) qanday qilib haqiqiy darvoza qilasiz?
   options:
-  - Coverage foizini PR'ga izoh qilib yozish yetarli
-  - Coverage'ni faqat nightly workflow'da hisoblash
-  - Chegaradan past bo'lsa step non-zero exit bilan tugaydi, job yiqiladi va u required check bo'ladi
-  - '`continue-on-error: true` bilan coverage step''ini yozish'
+  - "Coverage foizini PR'ga izoh qilib yozib, reviewer'ga e'tibor berishni qoldirish"
+  - "Coverage'ni nightly workflow'da hisoblab, pasayishni ertasi kuni ko'rib chiqish"
+  - "Chegaradan past bo'lsa job yiqilsin va o'sha job required check qilib qo'yilsin"
+  - "Coverage step'iga `continue-on-error: true` yozib, natijani hisobotda saqlash"
   answer: 2
   explain: 'Darvoza - majburlovchi tekshiruv: chegara buzilsa step yiqilishi va shu job (yoki uni yig''uvchi gate) required check bo''lishi kerak. Izoh yoki `continue-on-error` signal beradi, lekin merge''ni to''xtatmaydi.'
 task:

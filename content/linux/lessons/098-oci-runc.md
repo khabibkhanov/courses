@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Image'ning 2-qatlamida 100 MB fayl bor, 3-qatlamda esa `rm` bilan o'chirilgan. Image registry'dagi hajmi qanday o'zgaradi?"
     options:
-      - "100 MB kamayadi: o'chirilgan fayl endi saqlanmaydi"
-      - "Kamaymaydi: 2-qatlam blob'i o'zgarmaydi, 3-qatlamda faqat `.wh.` whiteout belgisi bor; fayl rootfs'da ko'rinmaydi, lekin image'da yuklanadi"
-      - "Faqat sha256 o'zgaradi, hajm bir xil"
-      - "Registry avtomatik qatlamlarni birlashtiradi"
+      - "Hajm 100 MB ga kamayadi: o'chirilgan fayl push paytida tashlab yuboriladi"
+      - "Kamaymaydi: 2-qatlam blob'i o'zgarmaydi, 3-qatlamda faqat whiteout belgisi bor"
+      - "Deyarli ikki barobar oshadi: 3-qatlam o'chirilgan faylning nusxasini saqlaydi"
+      - "Kamayadi: registry whiteout'ni ko'rib, 2-qatlam blob'ini qayta yozib chiqadi"
     answer: 1
     explain: "Qatlam o'zgarmas va content-addressable: 2-qatlam blob'i digest bilan aniqlanadi va o'zgarmaydi. O'chirish 3-qatlamda `.wh.` prefiksli bo'sh fayl sifatida yoziladi. Darsdagi tajribada 3-qatlam 144 bayt gzip bo'ldi, 2-qatlam esa 356045 bayt bo'lib qoldi."
   - q: "Manifest'dagi qatlam `digest` qiymati va image config'dagi `diff_ids` elementi bir qatlam uchun nega farq qilishi mumkin?"
     options:
-      - "Ular bir xil bo'lishi shart, farq xato"
-      - "`diff_id` fayl nomi, `digest` esa tarkib hashi"
-      - "`digest` metadata'ni ham o'z ichiga oladi"
-      - "`diff_id` siqilmagan tar hashi, manifest `digest` esa yuklanadigan (masalan gzip bilan siqilgan) blob hashi"
+      - "Ular bir xil bo'lishi shart: farq chiqsa, qatlam yuklashda buzilgan bo'ladi"
+      - "`diff_id` qatlam nomining hashi, `digest` esa uning ichidagi fayllar hashi"
+      - "`digest` qatlam hashiga image config'dagi metadata'ni ham qo'shib hisoblaydi"
+      - "`diff_id` siqilmagan tar hashi, `digest` esa yuklanadigan siqilgan blob hashi"
     answer: 3
     explain: "image spec: DiffID siqilmagan tar arxiv hashi; layer digest manifest'da blob (siqilgan bo'lishi mumkin) hashi. Darsda `gunzip` bilan ochilgan 2-qatlam hashi `diff_ids[1]` ga teng chiqdi, blob nomi (digest) esa boshqa."
   - q: "OCI runtime bundle'ining minimal tarkibi qanday?"
     options:
-      - "`config.json` fayli va uning `root.path` ko'rsatgan rootfs katalogi"
-      - "Faqat tar arxiv"
-      - "`manifest.json` va `index.json`"
-      - "`Dockerfile` va registry manzili"
+      - "`config.json` va `root.path` dagi rootfs"
+      - "Rootfs'ning siqilgan bitta tar arxivi fayli"
+      - "`manifest.json`, `index.json` va `blobs`"
+      - "`Dockerfile` va bazaviy image manzili"
     answer: 0
     explain: "runtime-spec bundle.md: bundle `config.json` (majburiy, bundle ildizida) va `root.path` ko'rsatadigan rootfs'dan iborat. Manifest va index image layout'ga tegishli, ya'ni runc ularni ko'rmaydi: image avval bundle'ga ochilishi kerak."
   - q: "`runc spec` yaratgan `config.json` ni o'zgartirmay ishga tushirdingiz. Konteyner ichida `Seccomp: 0` chiqdi va `unshare` bilan bog'liq cheklov yo'q. Bundan nima xulosa?"
     options:
-      - "Kernel seccomp'ni qo'llab-quvvatlamaydi"
-      - "Runc seccomp'ni har doim o'zi yoqadi, ko'rsatkich xato"
-      - "Default shablon `linux.seccomp` bo'limini o'z ichiga olmaydi: runc o'zi himoya qo'shmaydi, profilni runtime'ni chaqiruvchi (Docker, containerd) beradi"
-      - "Seccomp faqat Kubernetes'da ishlaydi"
+      - "Host kernel'i seccomp'siz yig'ilgan, shuning uchun runc filtrni qo'ya olmagan"
+      - "Runc seccomp'ni ichkarida doim yoqadi, `Seccomp: 0` esa host qiymatini ko'rsatadi"
+      - "Default shablonda seccomp yo'q: profilni runc'ni chaqiruvchi yuqori runtime beradi"
+      - "Seccomp profilini image ichidagi manifest beradi, `runc spec` uni o'qimaydi"
     answer: 2
     explain: "Darsdagi o'lchov: `runc spec` natijasida `linux.seccomp` yo'q va konteynerda `/proc/self/status` `Seccomp: 0` dedi. Himoya qatlamlari (seccomp profili, user namespace, resurs limiti) config.json'ga chaqiruvchi tomonidan yoziladi: yuqori darajali runtime'larning vazifasi aynan shu."
   - q: "Image'ning eng pastki (birinchi) qatlamidagi bitta faylni o'zgartirib, qayta yig'dingiz. Qatlam identifikatorlaridan qaysilari o'zgaradi?"
     options:
-      - "Faqat o'zgargan qatlamning DiffID'i"
-      - "Hech biri, chunki qatlam o'zgarmas"
-      - "Faqat oxirgi qatlamning ChainID'i"
-      - "Birinchi qatlamning DiffID'i va undan yuqoridagi hamma qatlamning ChainID'i; yuqori qatlamlarning DiffID'lari (ularning tar'lari o'zgarmagan) saqlanadi"
+      - "Faqat o'zgargan birinchi qatlamning DiffID'i, ChainID'lar esa saqlanadi"
+      - "Hamma qatlamning DiffID'i ham, ChainID'i ham boshidan boshqacha bo'ladi"
+      - "Faqat eng yuqori qatlamning ChainID'i, chunki u butun image'ni ifodalaydi"
+      - "1-qatlamning DiffID'i va undan boshlab yuqoridagi hamma qatlamlarning ChainID'i"
     answer: 3
     explain: "ChainID(Ln) = H(ChainID(Ln-1) + ' ' + DiffID(Ln)) rekursiv bog'langan, shuning uchun pastki qatlam o'zgarsa yuqoridagilarning ChainID'i ham o'zgaradi. DiffID esa faqat shu qatlamning tar'iga bog'liq. Shu sabab Dockerfile'da kam o'zgaradigan buyruqlarni tepaga qo'yish keshni saqlaydi."
   - q: "`runc state` konteyner holati `created` ni ko'rsatdi. Bu nimani anglatadi?"
     options:
-      - "Konteyner jarayoni foydalanuvchi dasturini ishga tushirgan, lekin hali tugamagan"
-      - "Runtime `create` operatsiyasini tugatdi: namespace'lar va cgroup tayyor, lekin jarayon hali foydalanuvchi dasturini bajarmagan; `start` bilan `running` bo'ladi"
-      - "Konteyner o'chirilgan"
-      - "Image yuklangan, lekin bundle yo'q"
+      - "Foydalanuvchi dasturi ishga tushgan va hozir bajarilmoqda, hali tugamagan"
+      - "Muhit tayyor, lekin dastur hali ishga tushmagan: `start` kutilyapti"
+      - "Dastur ishlab tugagan, konteyner resurslari `delete` qilinishini kutyapti"
+      - "Bundle diskda ochilgan, lekin namespace va cgroup hali yaratilmagan"
     answer: 1
     explain: "runtime-spec holatlari: creating, created, running, stopped. Darsda `runc create` dan keyin holat `created`, `runc start` dan keyin `running`, `runc kill` dan keyin `stopped` bo'ldi; `created` holatida jarayon bor (`pid` majburiy), lekin dastur ishga tushmagan."
   - q: "Ikki xil image bir xil `debian` bazaviy qatlamidan boshlanadi. Registry va host diskida bu qatlam nechta nusxada saqlanadi?"
     options:
-      - "Har image uchun alohida nusxada"
-      - "Ikkita: biri siqilgan, biri siqilmagan"
-      - "Bitta: blob nomi uning digest'i (content-addressable), shuning uchun bir xil tarkib bir xil blob; ikkala image bir xil blob'ga ishora qiladi"
-      - "Bu faqat overlayfs'ga bog'liq, image formatiga emas"
+      - "Har image o'zining alohida nusxasini saqlaydi, chunki ularning manifest'lari boshqa"
+      - "Ikki nusxada: registry'da siqilgan, hostda esa har image uchun yana bittadan"
+      - "Bitta: blob nomi uning digest'i, shuning uchun ikkala manifest unga ishora qiladi"
+      - "Registry'da ikki marta, hostda esa bir marta: overlayfs ularni birlashtiradi"
     answer: 2
     explain: "image layout'da blob'lar `blobs/<alg>/<digest>` ostida tarkib hashi bilan nomlanadi; bir xil tarkib bitta nomga ega. Shuning uchun manifest'lar bir xil qatlamga ishora qilsa, u bir marta saqlanadi va bir marta yuklanadi. Ochilgan rootfs darajasida esa overlayfs (97-dars) umumiylikni ta'minlaydi."
 task:

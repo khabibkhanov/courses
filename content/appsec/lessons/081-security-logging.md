@@ -22,52 +22,52 @@ sources:
 quiz:
   - q: "Ilova login xatosini `INFO login fail user=${username}` shaklida matn sifatida yozadi. Hujumchi foydalanuvchi nomi sifatida `x\\n10:00:01 INFO login ok user=admin` yubordi. Qanday himoya asosiy?"
     options:
-      - "Structured (JSON) formatga o'tish, qiymat hajmini cheklash: JSON seriyalash yangi qator belgisini qochiradi va soxta yozuv paydo bo'lmaydi"
-      - "Log faylini boshqa diskka ko'chirish"
-      - "Foydalanuvchi nomini hech qachon yozmaslik"
-      - "Loglarni faqat ERROR darajasida yozish"
+      - "Structured (JSON) formatga o'tib, foydalanuvchi qiymati hajmini cheklash"
+      - "Loglarni alohida diskka ko'chirish, shunda soxta qator asl logga aralashmaydi"
+      - "Foydalanuvchi nomini logga umuman yozmaslik, loginda ham"
+      - "Faqat ERROR darajasida yozish: soxta `INFO` qatori qabul qilinmaydi"
     answer: 0
-    explain: "Logging Cheat Sheet unstructured matn formatlari CR/LF orqali log injection'ga moyil ekanini, structured format (JSON) ishlatishni va log xabari uchun foydalanuvchi qiymati hajmini cheklashni aytadi."
+    explain: "Logging Cheat Sheet unstructured matn formatlari CR/LF orqali log injection'ga moyil ekanini, structured format (JSON) ishlatishni va log xabari uchun foydalanuvchi qiymati hajmini cheklashni aytadi. JSON seriyalash yangi qator belgisini qochiradi va soxta yozuv paydo bo'lmaydi."
   - q: "Quyidagilardan qaysi biri A09:2025 bo'yicha 'log yetarli emas' belgisi?"
     options:
-      - "Log JSON formatida"
-      - "Loglar markaziy joyga yuboriladi"
-      - "Faqat muvaffaqiyatli loginlar yoziladi, muvaffaqiyatsizlari yozilmaydi"
-      - "Har yozuvda interaksiya identifikatori bor"
+      - "Log yozuvlari oddiy matn emas, JSON formatida saqlanadi"
+      - "Loglar real vaqtda markaziy tizimga yuboriladi"
+      - "Muvaffaqiyatli loginlargina yoziladi, xatolari emas"
+      - "Har bir yozuvda interaksiya identifikatori ham qo'shib boriladi"
     answer: 2
     explain: "A09 'masalan, faqat muvaffaqiyatli loginlarni yozish, urinishlarni emas' ni aniq misol qilib keltiradi. Muvaffaqiyatsiz urinishlar credential stuffing va brute force'ning asosiy ko'rsatkichi."
   - q: "Logga qaysi ma'lumotni to'g'ridan-to'g'ri yozish mumkin emas (maskalash, hash yoki olib tashlash kerak)?"
     options:
-      - "Hodisa turi va natija (success/fail)"
-      - "Vaqt va servis nomi"
-      - "Tenant identifikatori"
-      - "Access token, parol, sessiya identifikatori va ma'lumotlar bazasiga ulanish satri"
+      - "Hodisa turi va uning natijasi (success yoki fail)"
+      - "Hodisa sodir bo'lgan vaqt va uni yozgan servisning to'liq nomi"
+      - "Amal qaysi tenantga tegishli ekani (tenant ID)"
+      - "Access token, parol va sessiya identifikatori"
     answer: 3
     explain: "Logging Cheat Sheet 'Data to exclude' ro'yxatida access token, autentifikatsiya paroli, sessiya identifikatsiyasi qiymatlari, ulanish satrlari, kalitlar va maxfiy shaxsiy ma'lumotlar bor: ularni olib tashlash, maskalash, hash yoki shifrlash kerak."
   - q: "Audit logda har yozuv oldingi yozuvning hash'iga bog'langan (hash zanjiri). Tajovuzkor o'rtadagi bitta yozuvni o'zgartirdi. Nima bo'ladi? Zanjirning cheklovi nima?"
     options:
-      - "Hech narsa aniqlanmaydi"
-      - "Tekshiruv o'zgargan yozuvdan boshlab zanjir uzilganini topadi. Cheklov: oxirgi yozuvlarni o'chirish yoki butun zanjirni qayta hisoblash, agar oxirgi hash tashqarida saqlanmasa, aniqlanmasligi mumkin"
-      - "Zanjir buzilmaslikni kafolatlaydi, hech qanday cheklov yo'q"
-      - "Faqat shifrlash aniqlaydi"
+      - "Aniqlanmaydi: hash faqat yangi yozuvlarni tekshiradi, eskilarini tekshirmaydi"
+      - "Uzilish aniqlanadi; lekin hash tashqarida saqlanmasa, qayta hisoblash sezilmaydi"
+      - "Zanjir o'zgartirishga umuman yo'l qo'ymaydi, shu sabab cheklovi ham yo'q"
+      - "Zanjir o'zgarishni ko'rsatmaydi: buni faqat loglarni shifrlash aniqlay oladi"
     answer: 1
     explain: "Hash zanjiri o'zgartirishni aniqlaydi (tamper detection), lekin o'zi yozishdan himoya qilmaydi. Oxirgi hash'ni alohida joyga (read-only yoki boshqa tizim) nusxalash va yozuv huquqlarini cheklash kerak. Cheat sheet ham read-only nusxa va ruxsatlarni cheklashni aytadi."
   - q: "Ma'lumotlar bazasida hech qachon ishlatilmaydigan 'honeytoken' foydalanuvchi yozuvi yaratildi. Nima uchun foydali?"
     options:
-      - "Ma'lumotlar bazasini tezlashtiradi"
-      - "Foydalanuvchilar sonini oshirib ko'rsatadi"
-      - "Oddiy biznesda ishlatilmagani uchun unga har qanday murojaat shubhali va deyarli noto'g'ri signalsiz alert beradi"
-      - "Shifrlashni almashtiradi"
+      - "Indekslarni oldindan isitib, ma'lumotlar bazasi so'rovlarini tezlashtiradi"
+      - "Hujumchiga foydalanuvchilar sonini oshirib ko'rsatib, uni chalg'itadi"
+      - "Unga har qanday murojaat shubhali bo'lib, deyarli aniq alert beradi"
+      - "Haqiqiy yozuvlarni shifrlash zaruratini yo'qotib, uning o'rnini bosadi"
     answer: 2
     explain: "A09 honeytoken'larni tuzoq sifatida tavsiya qiladi: ular normal faoliyatda ishlatilmaydi, shuning uchun ularga har qanday kirish alert uchun deyarli noto'g'ri musbatsiz log hosil qiladi."
   - q: "Loglar yig'ilyapti, lekin hech kim ularni ko'rmaydi va alert chegarasi yo'q. A09 buni qanday baholaydi?"
     options:
-      - "Muammo yo'q: loglar saqlanyapti"
-      - "Bu A09 bo'yicha kamchilik: alert chegaralari va eskalatsiya jarayonlari bo'lmasa yoki alertlar o'z vaqtida ko'rilmasa, hujum real vaqtda aniqlanmaydi; kategoriya nomiga 'Alerting' aynan shu uchun qo'shilgan"
-      - "Faqat shifrlash kerak"
-      - "Faqat log hajmini kamaytirish kerak"
+      - "Muammo yo'q: loglar saqlanib turibdi, hodisadan keyin ularni bemalol tahlil qilsa bo'ladi"
+      - "Bu kamchilik: alert va eskalatsiya bo'lmasa, hujum o'z vaqtida sezilmaydi"
+      - "Kamchilik faqat loglar shifrlanmaganida: ularni ko'rib chiqish A09'ga umuman kirmaydi"
+      - "Kamchilik log hajmida: yozuvlarni kamaytirsangiz, alert shart bo'lmaydi"
     answer: 1
-    explain: "A09:2025 nomi alerting funksiyasini ta'kidlash uchun o'zgargan va 'chegaralar va eskalatsiya jarayonlari yo'q yoki samarasiz' holatni belgi sifatida sanaydi."
+    explain: "A09:2025 nomi alerting funksiyasini ta'kidlash uchun o'zgargan va 'chegaralar va eskalatsiya jarayonlari yo'q yoki samarasiz' holatni belgi sifatida sanaydi. Alertlar o'z vaqtida ko'rilmasa, hujum real vaqtda aniqlanmaydi."
 task:
   title: "Muvaffaqiyatsiz kirishlar bo'yicha alert"
   prompt: |

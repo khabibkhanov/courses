@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "Binar `RUNPATH` bilan yig'ilgan va shu bilan birga siz `LD_LIBRARY_PATH=/tmp/eski` bergansiz. `/tmp/eski` va RUNPATH katalogida bir nomli kutubxona bor. ld.so qaysini oladi?"
     options:
-      - "RUNPATH'dagisini, chunki u binar ichiga yozilgan"
-      - "`/tmp/eski` dagisini: `LD_LIBRARY_PATH` RUNPATH'dan oldin qidiriladi"
-      - "Ikkalasini ham yuklaydi"
-      - "Xato beradi: bir nomli ikki fayl ruxsat etilmaydi"
+      - "RUNPATH'dagisini, chunki binar ichiga yozilgan yo'l ustun turadi"
+      - "`/tmp/eski` dagisini: u RUNPATH katalogidan oldin qidiriladi"
+      - "Ikkalasini ham yuklaydi va simvollarni ulardan aralash oladi"
+      - "Xato beradi: bir nomli ikki kutubxona topilsa, tanlay olmaydi"
     answer: 1
     explain: "`man ld.so` tartibi: RPATH (RUNPATH yo'q bo'lsa), keyin `LD_LIBRARY_PATH`, keyin RUNPATH, keyin `ld.so.cache`, keyin `/lib` va `/usr/lib`. Shuning uchun environment RUNPATH'ni bosib o'tadi. Eski RPATH esa `LD_LIBRARY_PATH`'dan oldin turadi."
   - q: "`libl25greet.so.1.0` fayliga `-Wl,-soname,libl25greet.so.1` berilgan. Binar'ning `NEEDED` yozuvida qaysi nom saqlanadi va nega?"
     options:
-      - "`libl25greet.so.1.0`: to'liq fayl nomi"
-      - "`libl25greet.so`: kompilyatsiyada `-l` bilan berilgan nom"
-      - "Kutubxonaning absolyut yo'li"
-      - "`libl25greet.so.1`: link vaqtida kutubxonaning SONAME'i yoziladi, shuning uchun ABI mos kelsa `.so.1.1` ga almashtirish binar'ni o'zgartirmaydi"
+      - "`libl25greet.so.1.0`: linker o'qigan haqiqiy faylning to'liq nomi"
+      - "`libl25greet.so`: kompilyatsiyada `-l` bayrog'i orqali topilgan nom"
+      - "`/usr/lib/libl25greet.so.1`: ishga tushishda qidirmaslik uchun to'liq yo'l"
+      - "`libl25greet.so.1`: SONAME yoziladi, mos yangilanish binar'ga tegmaydi"
     answer: 3
     explain: "Real tajribada `readelf -d` da `NEEDED: libl25greet.so.1`, kutubxonada `SONAME: libl25greet.so.1`. `.so.1` symlink'i `.so.1.0` ga ishora qiladi. Mos keluvchi yangi versiya chiqsa symlink o'zgaradi, binar qayta yig'ilmaydi. ABI buzilsa soname'dagi raqam oshiriladi."
   - q: "`LD_PRELOAD=./libl25pid.so ./app` dinamik binar'da `getpid()` 4242 qaytardi, lekin `-static` yig'ilgan nusxada haqiqiy PID chiqdi. Sabab?"
     options:
-      - "Statik binar'da ld.so yo'q va simvollar linker vaqtida mustahkamlangan, shuning uchun preload qilinadigan narsa yo'q"
-      - "Statik binar `LD_PRELOAD` ni xavfsizlik uchun o'chiradi (secure mode)"
-      - "`getpid` faqat dinamik binar'larda mavjud"
-      - "Kernel statik binar'da environment'ni o'tkazmaydi"
+      - "Statik binar'da ld.so yo'q, shuning uchun preload qiladigan hech kim yo'q"
+      - "Statik binar secure mode'da ishlaydi va `LD_PRELOAD` ni o'chiradi"
+      - "Statik binar `getpid()` natijasini kompilyatsiyada saqlab qo'yadi"
+      - "Kernel statik binar'ga `LD_` bilan boshlanadigan o'zgaruvchilarni bermaydi"
     answer: 0
     explain: "`LD_PRELOAD` ni dynamic loader o'qiydi va preload obyektini qidiruv ro'yxatining boshiga qo'yadi. Statik binar'da `PT_INTERP` yo'q, libc kodi faylning o'zida. Real chiqishda statik nusxa haqiqiy PID'ni berdi, dinamik nusxa 4242 ni."
   - q: "Hamkasbingiz noma'lum yuklab olingan binar'da `ldd ./tool` ishga tushirmoqchi. Nima uchun bu xavfli bo'lishi mumkin va xavfsizroq yo'l qaysi?"
     options:
-      - "`ldd` faylni o'chiradi; xavfsiz yo'l `rm`"
-      - "`ldd` kutubxonalarni global o'rnatadi; xavfsiz yo'l `ldconfig -p`"
-      - "Ba'zi `ldd` variantlari binar'ning ELF interpreter'ini ishga tushirib bog'liqliklarni oladi, shuning uchun noma'lum kod bajarilishi mumkin; xavfsizroq: `objdump -p ./tool | grep NEEDED`"
-      - "Xavfi yo'q, `ldd` faqat faylni o'qiydi"
+      - "`ldd` tekshirayotganda binar'ni o'zgartiradi; xavfsizi `strace ./tool`"
+      - "`ldd` kutubxonalarni global cache'ga qo'shadi; xavfsizi `ldconfig -p`"
+      - "`ldd` binar kodini bajarib yuborishi mumkin; xavfsizi `objdump -p`"
+      - "Xavfi yo'q: `ldd` ELF header'ni o'qiydi, xolos; `./tool --help` ham shunday"
     answer: 2
     explain: "`man ldd` 'Security' bo'limi: ba'zi sharoitlarda (masalan interpreter `ld-linux.so` emas bo'lsa) ldd bog'liqlik ma'lumotini olish uchun dasturni bajarishi mumkin. Ishonchsiz binar'da `objdump -p ... | grep NEEDED` tavsiya qilinadi. `readelf -d` ham o'sha ma'lumotni beradi."
   - q: "Bir binar `-Wl,-z,lazy`, ikkinchisi default sozlamada yig'ildi (real mashinada default `BIND_NOW`). `LD_DEBUG=bindings` da `greet` bog'lanishi qayerda ko'rinadi?"
     options:
-      - "Ikkalasida ham `main` dan oldin"
-      - "Ikkalasida ham `main` dan keyin"
-      - "`BIND_NOW` da `main` dan oldin, lazy'da `greet` birinchi chaqirilganda, ya'ni `main` dan keyin"
-      - "Faqat lazy'da bog'lanish bo'ladi, `BIND_NOW` da simvol umuman bog'lanmaydi"
+      - "Ikkalasida ham `main` dan oldin: loader hammasini avval bog'laydi"
+      - "Ikkalasida ham `main` dan keyin: bog'lanish birinchi chaqiruvda bo'ladi"
+      - "`BIND_NOW` da `main` dan oldin, lazy'da birinchi chaqiruv paytida"
+      - "Lazy'da `main` dan oldin, `BIND_NOW` da esa `greet` chaqirilgan paytda"
     answer: 2
     explain: "Real tajribada `l25-bindnow` chiqishida 'binding ... greet' qatori 'main boshlandi' dan OLDIN, `l25-lazy` da esa KEYIN chiqdi. `readelf -d` da birinchisida `BIND_NOW` bayrog'i bor. BIND_NOW ishga tushishni sekinlashtirishi mumkin, lekin yo'qolgan simvol xatosi ishga tushishdayoq chiqadi."
   - q: "Yangi `/opt/myapp/lib` ga `libx.so.2.1` nusxalandi, `LD_LIBRARY_PATH` yo'q, RUNPATH ham yo'q. Dastur hamon `libx.so.2: cannot open shared object file` deydi. Eng to'g'ri tuzatish?"
     options:
-      - "Dasturni `-static` bilan qayta yig'ish yagona yo'l"
-      - "Katalogni `/etc/ld.so.conf.d/` fayliga yozib `ldconfig` ishga tushirish: u cache'ni yangilaydi va soname symlink'ini yasaydi"
-      - "`/etc/ld.so.cache` faylini qo'lda tahrirlash"
-      - "`LD_PRELOAD=/opt/myapp/lib` berish"
+      - "Dasturni `-static` bilan qayta yig'ish: boshqacha yo'l bilan topilmaydi"
+      - "`/etc/ld.so.conf.d/` ga yozib, `ldconfig` ishga tushirish"
+      - "`/etc/ld.so.cache` ni matn muharririda ochib, yangi yo'lni qo'shib qo'yish"
+      - "`LD_PRELOAD=/opt/myapp/lib` berib, loader'ga katalogni ko'rsatish"
     answer: 1
     explain: "`ldconfig` ko'rsatilgan kataloglardagi kutubxonalarni ko'rib, `libx.so.2` symlink'ini yasaydi va `/etc/ld.so.cache` ni yangilaydi (`man ldconfig`). Cache ikkilik fayl, qo'lda tahrirlanmaydi. `LD_PRELOAD` katalog emas, obyekt fayllari ro'yxati. Sinab ko'rish uchun `-C` bilan alohida cache ishlatish mumkin."
   - q: "`dlopen(\"./yoq.so\", RTLD_NOW)` muvaffaqiyatsiz bo'lsa dastur qanday xabardor bo'ladi, va bu oddiy NEEDED kutubxonasi yo'qligidan nimasi bilan farq qiladi?"
     options:
-      - "`NULL` qaytadi, `dlerror()` matn beradi; dastur ishlashda davom etib qaror qila oladi. NEEDED yo'q bo'lsa esa ld.so dasturni `main` ga yetkazmay to'xtatadi (exit 127)"
-      - "Dastur SIGSEGV oladi"
-      - "`dlopen` har doim kutubxonani yaratadi"
-      - "`-1` qaytadi va `errno` ENOENT bo'ladi, dasturni to'xtatmaydi; NEEDED yo'q bo'lsa ham xuddi shunday"
+      - "`NULL` va `dlerror()`; dastur davom etadi, NEEDED yo'qligida esa boshlanmaydi"
+      - "`SIGSEGV` keladi; NEEDED yo'qligida esa dastur `SIGBUS` signali bilan to'xtaydi"
+      - "`NULL` qaytib, dastur darhol to'xtaydi; NEEDED yo'qligida ham xuddi shunday"
+      - "`-1` qaytib, `errno` ENOENT bo'ladi; NEEDED yo'q bo'lsa ham `main` ishlayveradi"
     answer: 0
     explain: "Real tajribada `dlopen xato: ./yoq.so: cannot open shared object file: No such file or directory`, dastur davom etdi (`strace`: `openat ... ENOENT`). NEEDED kutubxonasi topilmasa ld.so `main` dan oldin chiqadi: `error while loading shared libraries`, `exit=127`. Shu sababli plagin tizimlari `dlopen` ishlatadi."
 task:

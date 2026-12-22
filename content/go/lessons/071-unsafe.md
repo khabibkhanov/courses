@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "`key := unsafe.String(&buf[0], len(buf))` bilan olingan satr map kaliti sifatida saqlandi, keyin `buf` keyingi qator bilan qayta yozildi. Nima bo'ladi?"
     options:
-      - "Hech narsa: Go satrlari o'zgarmas, shuning uchun nusxa avtomatik olinadi"
-      - "Kalit buferning o'ziga ishora qiladi; bufer o'zgargach kalit ham o'zgaradi va map qidiruvlari buziladi"
-      - "Compiler xato beradi"
-      - "Runtime darhol panic beradi"
+      - "Hech narsa bo'lmaydi: Go satrlari o'zgarmas, shuning uchun map kalitni o'zi nusxalaydi"
+      - "Kalit buferning o'ziga ishora qiladi: bufer o'zgarsa, kalit o'zgarib, qidiruv buziladi"
+      - "Compiler xato beradi, chunki `unsafe.String` natijasini map kaliti qilib bo'lmaydi"
+      - "Runtime bufer qayta yozilgan zahoti buni aniqlab, `concurrent map writes` bilan to'xtaydi"
     answer: 1
     explain: "unsafe.String nusxa olmaydi: satr buferning baytlariga ishora qiladi. Hujjat baytlar satr yashar ekan o'zgartirilmasligi shartini qo'yadi. Shu shart buzilgach map ichki tuzilmasi (hash va kalit mos kelmay qoladi) noto'g'ri ishlaydi. Panic yoki kompilyatsiya xatosi kafolatlanmagan."
   - q: "Shu mashinada 66 baytli `[]byte` ni `string(b)` bilan o'girish median 44.4 ns va 1 alloc, `unsafe.String` bilan 1.6 ns va 0 alloc berdi. To'g'ri xulosa qaysi?"
     options:
-      - "unsafe har doim 27 baravar tezlashtiradi"
-      - "Alloc kamayishi ns/op ga ta'sir qilmaydi"
-      - "Raqamlar o'lchov xatosi, chunki unsafe sekinroq bo'lishi kerak"
-      - "Nusxa va alloc yo'qolgani uchun bu bitta konvertatsiya arzonlashdi, lekin foyda faqat chaqiruv issiq yo'lda bo'lsa va natija satri bufer o'zgarmaguncha ishlatilsa ma'noli; butun dasturda 27 baravar degani emas"
+      - "`unsafe` har qanday dasturni taxminan 27 baravar tezlashtiradi, uni hamma joyda ishlating"
+      - "Alloc yo'qolishi ns/op ga ta'sir qilmaydi, farq faqat benchmark shovqinidan kelib chiqqan"
+      - "Raqamlar o'lchov xatosi, chunki `unsafe.String` ham aslida baytlarni nusxalashi shart"
+      - "Shu amal arzonlashdi, foyda issiq yo'lda va bufer o'zgarmasagina bor"
     answer: 3
     explain: "Mikrobenchmark faqat shu amalni o'lchaydi. Butun dastur vaqtiga ta'siri profil bilan aniqlanadi (64-dars). Qoidani buzish xavfi esa tezlikdan oldin turadi."
   - q: "`u := uintptr(unsafe.Pointer(p))` yozilib, keyingi satrda `q := (*int32)(unsafe.Pointer(u + 16))` bajarildi. Nega bu unsafe hujjatidagi qoidaga zid?"
     options:
-      - "uintptr oddiy butun son: GC uni ko'rsatkich deb bilmaydi va obyektni ushlab turmaydi; Pointer'dan uintptr'ga va orqaga o'tish arifmetika bilan bitta ifodada bo'lishi shart, `go vet` esa 'possible misuse of unsafe.Pointer' deydi"
-      - "Chunki uintptr 32 bit va manzilga sig'maydi"
-      - "Chunki Pointer'ni uintptr'ga o'tkazish umuman taqiqlangan"
-      - "Aslida qoida buzilmaydi, faqat uslub masalasi"
+      - "`uintptr` GC uchun ko'rsatkich emas: konversiya va arifmetika bitta ifodada bo'lishi kerak"
+      - "`uintptr` 32 bitli tur, shuning uchun 64 bitli manzil unga sig'maydi va yuqori qismi kesiladi"
+      - "`unsafe.Pointer` ni `uintptr` ga o'tkazishning o'zi taqiqlangan, hatto chop etish uchun ham"
+      - "Aslida qoida buzilmaydi: GC `u` ni ham ko'rsatkich deb biladi, `go vet` shunchaki uslubni aytadi"
     answer: 0
     explain: "Hujjat uintptr'ni 'butun son, ko'rsatkich emas' deb ta'riflaydi: obyekt ko'chsa yoki GC uni yig'sa, o'zgaruvchidagi son eskirgan manzil bo'lib qoladi. Pointer'ni uintptr'ga o'tkazish o'zi taqiqlanmagan (masalan, manzilni chop etish uchun)."
   - q: "`struct{ Active bool; Fuel int64; Moving bool }` uchun `unsafe.Sizeof` shu mashinada (linux/amd64) 24 chiqdi. `Fuel`, `Active`, `Moving` tartibida yozilsa nima bo'ladi va nega?"
     options:
-      - "O'zgarmaydi: maydon tartibi o'lchamga ta'sir qilmaydi"
-      - "17 bo'ladi: padding umuman kerak bo'lmaydi"
-      - "16 bo'ladi: int64 8 baytga tekislanishi shart, ikki bool yonma-yon turib, qolgan bo'sh joy oxirgi padding'ga ketadi"
-      - "32 bo'ladi: kompilyator har maydonni 8 baytga kengaytiradi"
+      - "24 ligicha qoladi: Go o'lchamni maydonlar tartibiga bog'liq bo'lmagan holda hisoblaydi"
+      - "10 bo'ladi: `Active` va `Moving` yonma-yon kelgach, padding umuman kerak bo'lmaydi"
+      - "16 bo'ladi: ikki bool yonma-yon turadi va padding faqat struct'ning oxirida qoladi"
+      - "32 bo'ladi: `Fuel` birinchi kelsa, compiler har bir maydonni 8 baytga kengaytiradi"
     answer: 2
     explain: "Hujjat Sizeof struct uchun padding'ni ham o'z ichiga olishini aytadi. Birinchi tartibda bool'dan keyin 7 bayt padding int64 uchun va oxirida yana 7 bayt. Ikkinchisida faqat oxirida 6 bayt. Shu mashinada o'lchandi: 24 va 16."
   - q: "`b := unsafe.Slice(unsafe.StringData(s), len(s))` dan olingan `b` ga `b[0] = 'X'` yozilsa nima kutiladi?"
     options:
-      - "Yangi nusxa yaratiladi va `s` o'zgarmaydi"
-      - "Hujjat bunday baytlarni o'zgartirmaslikni talab qiladi: xatti-harakat noaniq, `s` o'zgarishi, panic yoki xotira buzilishi mumkin"
-      - "Doim muvaffaqiyatli, `s` ham o'zgaradi va bu normal"
-      - "Compile-time xato"
+      - "Yozishdan oldin runtime baytlarning yangi nusxasini yaratadi va `s` o'zgarmay qoladi"
+      - "Bu taqiqlangan: xatti-harakat noaniq, panic yoki xotira buzilishi mumkin"
+      - "Yozuv doim muvaffaqiyatli bo'ladi va `s` ham o'zgaradi, bu hujjatlangan normal holat"
+      - "Compile-time xato bo'ladi, chunki `unsafe.StringData` baytlari faqat o'qish turida"
     answer: 1
     explain: "unsafe.StringData hujjati qaytarilgan baytlarni o'zgartirmaslikni talab qiladi, chunki satrlar o'zgarmas. Literal satrlar ko'pincha faqat o'qish uchun xotirada turadi va yozish jarayonni qulatishi mumkin."
   - q: "Quyidagilardan qaysi biri `unsafe`ni ishlatishga eng yaxshi asos?"
     options:
-      - "Boshqa jamoa a'zosi 'tezroq' dedi"
-      - "Kod chiroyli chiqadi"
-      - "Maqola 30% tezlashish haqida yozgan"
-      - "Profil shu amalni issiq joy deb ko'rsatdi, xavfsiz variant (nusxa, standart kutubxona) o'lchandi va yetmadi, invariant kichik doirada hujjatlangan va testlangan"
+      - "Jamoa a'zosi shu konvertatsiyani `unsafe` bilan yozish odatda ancha tez bo'lishini aytdi"
+      - "Kod qisqaradi va ortiqcha nusxalash qatorlari yo'qolib, o'qilishi ancha yengillashadi"
+      - "Ishonchli maqola aynan shunday usul boshqa loyihada 30% tezlashish berganini yozgan"
+      - "Profil issiq joyni ko'rsatdi, xavfsiz variant yetmadi, invariant hujjatlanib testlandi"
     answer: 3
     explain: "unsafe kompilyator kafolatlarini o'chiradi. Uning qiymati faqat o'lchangan va cheklangan joyda to'laydi. Qolgan sabablar mas'uliyatni oshiradi, foydani isbotlamaydi."
 task:

@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Sinovning ikkinchi kuni ichki Redis serveri parolsiz ochiq ekanini topdingiz. Yakuniy hisobot bir haftadan keyin topshiriladi. To'g'ri yo'l qaysi?"
     options:
-      - "Hisobotga yozib qo'yish: hamma topilma bir vaqtda berilishi kerak"
-      - "RoE'dagi aloqa shaxsiga shu kuni kelishilgan shifrlangan kanal orqali, sirsiz va qisqa xabar berish"
-      - "Redis'ga o'zingiz parol qo'yib, keyin xabar qilish"
-      - "Ta'sirni isbotlash uchun keshdagi ma'lumotni ko'chirib, keyin qo'ng'iroq qilish"
+      - "Yakuniy hisobotga yozib qo'yish: hamma topilma bir vaqtda, to'liq holda berilishi kerak"
+      - "RoE'dagi aloqa shaxsiga shu kuniyoq kelishilgan shifrlangan kanalda sirsiz qisqa xabar berish"
+      - "Xavfni darhol yopish uchun Redis'ga o'zingiz parol qo'yib, keyin mijozga xabar qilish"
+      - "Ta'sirni isbotlash uchun keshdagi ma'lumotni ko'chirib olib, keyin mijozga qo'ng'iroq qilish"
     answer: 1
     explain: "NIST SP 800-115 kritik zaiflik haqida ROE'dagi shaxsni darhol xabardor qilishni talab qiladi. Parol qo'yish mijoz tizimini o'zgartirish (ruxsatsiz bo'lsa 278-4 doirasi) va xizmatni uzishi mumkin. Ma'lumot ko'chirish esa keraksiz va xavfli."
   - q: "Test davomida serverda sizga tegishli bo'lmagan hujumchi izi (noma'lum akkaunt, begona jarayon) ko'rindi. Nima qilasiz?"
     options:
       - "Izni o'zingiz o'rganib, hujumchi qayerdan kirganini aniqlab, hisobotga qo'shasiz"
-      - "Begona akkauntni o'chirib, testni davom ettirasiz"
-      - "Kunlik status yig'ilishini kutasiz"
-      - "Shu tizimlarda sinovni to'xtatib, kelishilgan shaxsga darhol xabar berasiz va mijoz javob jarayonini boshlaydi"
+      - "Begona akkaunt va jarayonni o'chirib tashlab, testni rejadagidek davom ettirasiz"
+      - "Status yig'ilishini kutib, u yerda topilgan izni boshqa yangiliklar qatorida aytasiz"
+      - "Shu tizimlarda sinovni to'xtatib, kelishilgan shaxsga shu zahoti darhol xabar berasiz"
     answer: 3
     explain: "NIST SP 800-115: hujumchi borligi aniqlansa darhol tegishli shaxsga xabar beriladi va hodisaga aloqador tizimlarda sinov to'xtatiladi. O'zingiz tergov qilish yoki o'chirish dalilni buzadi, kutish esa zararni oshiradi."
   - q: "Mijoz SOC'i qo'ng'iroq qiladi: \"cache01'ga so'rov sizdan keldimi?\" Javob nimaga tayanishi kerak?"
@@ -38,18 +38,18 @@ quiz:
     explain: "Deconfliction aniq faktlar bilan qilinadi: vaqt, manba, nishon. Umumiy \"ha\" haqiqiy hujumni ham sinov deb yopib qo'yishi mumkin."
   - q: "Kick-off'da aloqa ro'yxati uchun PTES tavsiya qilgan narsa qaysi?"
     options:
-      - "Faqat bosh direktorning emaili"
-      - "Faqat help desk raqami, u kechasi ishlamasa ham"
-      - "Har ishtirokchi uchun ism, lavozim va ikki xil tezkor aloqa usuli, shuningdek xavfsiz fayl uzatish yo'li"
-      - "Aloqa ma'lumoti hisobot bilan birga yig'iladi"
+      - "Bosh direktorning ish emaili, barcha shoshilinch xabarlar avval unga yuborilishi uchun"
+      - "IT help desk'ning bitta umumiy raqami, u tunda va dam olish kunlari ishlamasa ham"
+      - "Har ishtirokchining ismi, lavozimi, ikki tezkor aloqa usuli va xavfsiz fayl yo'li"
+      - "Aloqa ma'lumoti kick-off'da emas, yakuniy hisobot bilan birga yig'ib olinadi"
     answer: 2
     explain: "PTES favqulodda aloqa ro'yxatida to'liq ism, lavozim va mas'uliyat, 24/7 ikki aloqa usuli va xavfsiz katta hajm uzatish usulini sanaydi. Help desk faqat 24/7 ishlasa aloqa o'rnini bosadi."
   - q: "Debrief'da texnik jamoa bitta topilmani \"bu bizda xatar emas\" deb rad etadi. Eng to'g'ri javob qaysi?"
     options:
-      - "Jiddiylikni kelishuv uchun jimgina pasaytirish"
-      - "Bahslashmasdan yig'ilishni tugatish"
-      - "Topilmani hisobotdan olib tashlash"
-      - "Dalil va shartni ko'rsatib, yangi fakt bo'lsa baholashni qayta ko'rish, aks holda risk egasining yozma qarorini so'rash"
+      - "Kelishuvga erishish uchun topilma jiddiyligini hech kimga aytmasdan bir pog'ona pasaytirish"
+      - "Munosabat buzilmasligi uchun bahslashmasdan yig'ilishni tugatib, mavzuni yopib qo'yish"
+      - "Texnik jamoa tizimni yaxshiroq bilgani uchun topilmani hisobotdan olib tashlash"
+      - "Dalilni ko'rsatib, yangi fakt bo'lsa qayta baholash, bo'lmasa yozma qaror so'rash"
     answer: 3
     explain: "Baho faktga tayanadi: kompensatsion nazorat ko'rsatilsa va tekshirilsa, baho o'zgarishi mumkin. Aks holda mijoz riskni qabul qilishi mumkin, lekin u yozma bo'ladi (90-dars)."
 task:

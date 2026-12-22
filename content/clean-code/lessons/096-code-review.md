@@ -10,10 +10,10 @@ sources:
 quiz:
   - q: "Google standartiga ko'ra reviewer qachon o'zgarishni tasdiqlashi kerak?"
     options:
-      - "Kod mukammal bo'lganda va hech qanday izoh qolmaganda"
-      - "Kamida ikkita reviewer rozi bo'lganda"
-      - "O'zgarish tizimning umumiy code health'ini aniq yaxshilaganda, hatto mukammal bo'lmasa ham"
-      - "Barcha testlar o'tganda"
+      - "Kod mukammal bo'lib, bitta ham mayda izoh qolmagan bo'lganda"
+      - "Kamida ikkita reviewer kodni ko'rib, ikkalasi ham rozi bo'lganda"
+      - "O'zgarish code health'ni aniq yaxshilasa, mukammal bo'lmasa ham"
+      - "Barcha testlar va CI tekshiruvlari muvaffaqiyatli o'tgan bo'lsa"
     answer: 2
     explain: "Standartning asosiy tamoyili: mukammal kod yo'q, faqat yaxshiroq kod bor. Code health'ni yaxshilaydigan o'zgarishni mayda kamchiliklar uchun kunlab ushlab turish jamoani sekinlashtiradi. Testlar o'tishi zarur, lekin yetarli shart emas."
   - q: "Reviewer o'zgaruvchi nomini biroz yaxshiroq qilish mumkinligini ko'rdi, lekin bu muhim emas. Qanday yozish to'g'ri?"
@@ -26,34 +26,34 @@ quiz:
     explain: "Nit: prefiksi muallifga bu majburiy emasligini bildiradi. Sababni qisqa aytish izohni foydali qiladi. \"Bu nom yomon\" sababsiz va shaxsiy tuyuladi, rad etish esa ahamiyatsiz narsa uchun nomutanosib."
   - q: "1800 qatorli PR keldi: yangi feature, 30 faylda nom o'zgartirish va bitta bug fix. Reviewer nima qilishi kerak?"
     options:
-      - "Bir necha kun ajratib, butunini o'qish"
-      - "Faqat testlar o'tganini tekshirib tasdiqlash"
-      - "Tasodifiy fayllarni ko'rib chiqish"
-      - "Muallifdan uni mustaqil kichik o'zgarishlarga bo'lishni so'rash: alohida refaktoring, alohida bug fix, alohida feature"
+      - "Bir necha kun ajratib, 1800 qatorning hammasini bitta o'tishda o'qib chiqish"
+      - "Testlar o'tganini tekshirib tasdiqlash, kamchiliklarni keyingi PR'ga qoldirish"
+      - "Eng katta fayllarni tanlab o'qish va qolganini muallifga ishonib tasdiqlash"
+      - "Muallifdan uni alohida refaktoring, bug fix va feature PR'lariga bo'lishni so'rash"
     answer: 3
     explain: "Google qo'llanmasi kichik CL'larni tavsiya qiladi va refaktoringni feature va bug fix'dan ajratishni so'raydi. Katta CL'da xatolar yashirinadi va review sifati tushadi. Bo'lish imkonsiz bo'lsa, reviewer kamida umumiy dizayn haqida izoh beradi."
   - q: "Muallif va reviewer ikki yondashuv bo'yicha kelisha olmayapti va ikkalasi ham texnik jihatdan to'g'ri. Standart nima deydi?"
     options:
-      - "Reviewer har doim haq"
-      - "Muallif ikkala yondashuv teng darajada to'g'ri ekanini ko'rsatsa, muallifning tanlovi qabul qilinadi"
-      - "Ovoz berish orqali hal qilinadi"
-      - "O'zgarish bekor qilinadi"
+      - "Reviewer'ning fikri ustun, chunki kod sifati uchun u javob beradi"
+      - "Teng to'g'ri bo'lsa, muallifning tanlovi qabul qilinadi"
+      - "Jamoada ovoz berilib, ko'pchilik tanlagan yondashuv qabul qilinadi"
+      - "Kelishuv bo'lmaguncha o'zgarish bekor qilinib, PR yopib qo'yiladi"
     answer: 1
     explain: "Standartga ko'ra dizayn qarorlari shaxsiy did emas, muhandislik tamoyillari bilan baholanadi. Bir nechta yondashuv teng to'g'ri bo'lsa, muallifning afzalligi qabul qilinadi. Murakkab kelishmovchilikda jonli muhokama va keyin eskalatsiya."
   - q: "Reviewer kodni tushunmadi va so'radi. Muallif review tool'da uzun tushuntirish yozdi. Google qo'llanmasi bo'yicha eng yaxshi natija nima?"
     options:
-      - "Tushuntirish yetarli, tasdiqlash mumkin"
-      - "Muallif tushuntirishni wiki'ga ko'chiradi"
-      - "Kod tushunarliroq qilib qayta yoziladi yoki kerak bo'lsa kodga izoh qo'shiladi, chunki review'dagi tushuntirish kelajakdagi o'quvchiga yetib bormaydi"
-      - "Reviewer boshqa reviewer'ni chaqiradi"
+      - "Uzun tushuntirishning o'zi yetarli, endi o'zgarishni tasdiqlasa bo'ladi"
+      - "Muallif tushuntirishni wiki'ga ko'chirib, PR tavsifida havola qoldiradi"
+      - "Kod tushunarliroq qilib qayta yoziladi yoki kodning o'ziga izoh qo'shiladi"
+      - "Uni tushunadigan boshqa reviewer chaqiriladi va u o'zgarishni tasdiqlaydi"
     answer: 2
     explain: "Kodni reviewer tushunmasa, keyingi o'quvchilar ham tushunmaydi. Review tool'dagi javob faqat reviewer'ga yordam beradi. Shuning uchun asosiy yechim - kodni aniqroq qilish."
   - q: "Quyidagi izohlardan qaysi biri Google'ning xushmuomalalik tavsiyasiga eng mos?"
     options:
-      - "\"Nega bu yerda bunaqa qilding? Hech qanday ma'nosi yo'q.\""
-      - "\"Har doim shunday xato qilasan.\""
-      - "\"Men buni boshqacha yozardim.\""
-      - "\"Bu yerda cache qo'shilgani invalidatsiya murakkabligini oshiradi, lekin o'lchovda foyda ko'rinmayapti. Cache'siz variant soddaroq bo'lardi.\""
+      - "\"Nega bunaqa qilding? Bu cache'ning hech qanday ma'nosi yo'q.\""
+      - "\"Sen har doim cache qo'shib, kodni keraksiz murakkab qilasan.\""
+      - "\"Men buni boshqacha yozardim, menga bu variant yoqmadi.\""
+      - "\"Bu cache murakkablik qo'shadi, o'lchovda esa foyda yo'q.\""
     answer: 3
     explain: "Izoh dasturchi haqida emas, kod haqida va sababni tushuntiradi. Birinchi ikkitasi shaxsga qaratilgan, uchinchisi sababsiz did."
 task:

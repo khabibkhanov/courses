@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Clean Code'da Martin klass o'lchamini nima bilan o'lchashni taklif qiladi?"
     options:
-      - "Qatorlar soni bilan"
-      - "Metodlar soni bilan"
-      - "Mas'uliyatlar soni bilan: klass nomini qisqa ta'riflab bo'lmasa yoki unda \"va\", \"yoki\" kabi so'zlar kerak bo'lsa, u katta"
-      - "Maydonlar soni bilan"
+      - "Qatorlar soni bilan: bir ekranga sig'magan klass juda katta"
+      - "Ommaviy metodlar soni bilan: beshtadan ortiq metodi bo'lgan klass juda katta"
+      - "Mas'uliyatlar soni bilan: klassni qisqa ta'riflab bo'lmasa, u juda katta"
+      - "Maydonlar soni bilan: ettitadan ko'p maydonli klass juda katta"
     answer: 2
     explain: "Martin funksiyalarni qatorlar bilan o'lchasa, klasslarni mas'uliyatlar bilan o'lchaydi. Klassni 25 so'z atrofida \"if, and, or, but\" kabi so'zlarsiz ta'riflay olish kerak degan mezonni beradi."
   - q: "`FleetManager` klassida 45 ta metod va 18 ta maydon bor. Har bir metod maydonlarning faqat 2-3 tasini ishlatadi va metodlar maydonlar bo'yicha 4 ta guruhga bo'linadi. Bu nimani anglatadi?"
     options:
-      - "Klass ichida 4 ta yashirin klass bor: cohesion past va Extract Class orqali ajratish tabiiy"
-      - "Klass to'g'ri tuzilgan"
-      - "Metodlarni kichikroq qilish kerak"
-      - "Maydonlarni public qilish kerak"
+      - "Klass ichida 4 ta yashirin klass bor: cohesion past, ularni ajratish tabiiy"
+      - "Klass yaxshi tuzilgan: metodlar maydonlarni bir-biridan mustaqil ishlatadi"
+      - "Muammo metodlar uzunligida: har birini maydaroq metodlarga bo'lish kerak"
+      - "Coupling yuqori: maydonlarni public qilib, metodlarni tashqariga chiqarish"
     answer: 0
     explain: "Martin cohesion'ni metodlar klass o'zgaruvchilaridan qanchalik ko'p foydalanishi bilan bog'laydi. Metodlar maydonlarning alohida guruhlarini ishlatsa, bu guruhlar alohida klass bo'lishni so'raydi. Fowler'ning Large Class smell'i uchun ham shu Extract Class yechimi."
   - q: "Martin va Ousterhout klass o'lchami bo'yicha qanday farq qiladi?"
     options:
-      - "Ular to'liq kelishadi"
-      - "Martin katta klasslarni, Ousterhout kichiklarni afzal ko'radi"
-      - "Ikkalasi ham faqat qatorlar soniga qaraydi"
-      - "Martin kichik, bitta mas'uliyatli klasslarni afzal ko'radi; Ousterhout chuqurlikni asosiy mezon qiladi va ko'plab kichik sayoz klasslar (classitis) ham murakkablik ekanini ta'kidlaydi"
+      - "Ular to'liq kelishadi: ikkalasi ham klass qancha kichik bo'lsa, shuncha yaxshi deydi"
+      - "Martin yirik, chuqur klasslarni, Ousterhout esa ko'plab mayda klasslarni afzal ko'radi"
+      - "Ikkalasi ham faqat qatorlar soniga qaraydi, lekin ruxsat etilgan chegarada kelishmaydi"
+      - "Martin kichik klasslarni, Ousterhout esa chuqurlikni asosiy mezon qiladi"
     answer: 3
     explain: "Bu munozaraning markazi. Martin katta klasslar xavfini, Ousterhout haddan tashqari bo'linish xavfini ko'proq ko'radi. Ikkala mezonni birga ishlatish mumkin: mas'uliyat (kim o'zgartiradi) va chuqurlik (interfeys narxi)."
   - q: "TypeScript'da `class PriceUtils { static vat(x: number) {...} static round(x: number) {...} }` haqida qaysi baho to'g'ri?"
     options:
-      - "Bu yaxshi, chunki hamma narsa klassda bo'lishi kerak"
-      - "Bu klass hech qanday holat yoki nusxa saqlamaydi: u faqat nom fazosi. ES modul va eksport qilingan funksiyalar xuddi shu ishni sodda qiladi va tree-shaking bilan yaxshiroq ishlaydi"
-      - "Static metodlar har doim tezroq"
-      - "Bu Singleton pattern"
+      - "Bu yaxshi uslub, chunki OOP'da har bir funksiya biror klassga tegishli bo'lishi kerak"
+      - "Holatsiz klass faqat nom fazosi: eksport qilingan funksiyalar soddaroq"
+      - "Bu to'g'ri, chunki static metodlar modul funksiyalaridan sezilarli darajada tez ishlaydi"
+      - "Bu Singleton pattern: klassning yagona nusxasi butun dasturga xizmat qilib turadi"
     answer: 1
     explain: "Java'da klass yagona modul birligi, TypeScript'da esa fayl modulning o'zi. Holatsiz static klass faqat nom fazosi vazifasini bajaradi. typescript-eslint'da `no-extraneous-class` qoidasi aynan shuni ushlaydi."
   - q: "God object'ni bo'lishda eng xavfsiz birinchi qadam qaysi?"
     options:
-      - "Uni noldan qayta yozish"
-      - "Har bir metodni alohida klassga chiqarish"
-      - "Mavjud xatti-harakatni testlar bilan qayd qilib, metodlarni maydonlar va o'zgarish sabablari bo'yicha guruhlash, keyin eng aniq guruhni Extract Class bilan kichik qadamlarda ajratish"
-      - "Klassni ikki teng qismga bo'lish"
+      - "Klassni noldan, toza arxitektura bilan qayta yozib, keyin eskisini almashtirish"
+      - "Har bir metodni alohida klassga chiqarib, maydonlarni konstruktor orqali berish"
+      - "Xatti-harakatni testlar bilan qayd qilib, eng aniq guruhni kichik qadamlarda ajratish"
+      - "Klassni metodlarning alifbo tartibi bo'yicha ikkita teng hajmli klassga bo'lish"
     answer: 2
     explain: "Katta klassni noldan qayta yozish xavfli va qimmat. Fowler refaktoringni kichik, xatti-harakatni saqlaydigan qadamlar bilan qilishni tavsiya qiladi. Guruhlash cohesion (maydonlar) va SRP (kim o'zgartiradi) bo'yicha qilinadi."
   - q: "Qaysi holatda klass funksiyalar modulidan yaxshiroq tanlov?"
     options:
-      - "Obyekt invariantni saqlashi kerak bo'lgan o'zgaruvchan holatga ega bo'lsa yoki bir nechta bog'liqlik bilan uzoq yashaydigan nusxa kerak bo'lsa (masalan, NestJS provider)"
-      - "Funksiya 10 qatordan oshsa"
-      - "Har doim, chunki OOP yaxshiroq"
-      - "Hech qachon"
+      - "Obyekt invariantli holat yoki uzoq yashaydigan bog'liqliklarni saqlasa"
+      - "Funksiya 10 qatordan oshib, uni bir nechta yordamchi funksiyaga bo'lish kerak bo'lsa"
+      - "Holatsiz hisoblash bo'lsa ham, chunki OOP kengaytirish uchun doim qulayroq asosdir"
+      - "Hech qachon: closure'lar holat va invariantni TypeScript'da doim yaxshiroq saqlaydi"
     answer: 0
     explain: "Klass holat va invariantni inkapsulyatsiya qilish, bir nechta metod umumiy bog'liqliklarni ulashishi va DI konteyner bilan ishlash uchun foydali. Holatsiz hisoblash uchun funksiyalar sodda."
 task:

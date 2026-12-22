@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "RoE'da exclude ro'yxatiga faqat `mail.avtopark.test` yozilgan, include'da esa `198.51.100.0/24` bor. Pochta serverining manzili 198.51.100.20. Eng to'g'ri xulosa qaysi?"
     options:
-      - "Pochta serveri to'liq himoyalangan: nom chiqarilgan, manzil ham avtomatik chiqadi"
-      - "Manzil bo'yicha kelgan sinov (blok yoki IP nishoni) pochta serveriga tegishi mumkin: exclude'ga nom ham, IP ham yoziladi va mijozdan tasdiqlanadi"
-      - "Include nomdan ustun, shuning uchun pochtani sinash mumkin"
-      - "Bu faqat DNS xatosi, scope'ga aloqasi yo'q"
+      - "Pochta serveri to'liq himoyalangan: nomi chiqarilgani uchun manzili ham avtomatik chiqadi"
+      - "Manzil bo'yicha sinov unga tegishi mumkin: exclude'ga nom ham, IP ham yozib tasdiqlatiladi"
+      - "Include'dagi CIDR exclude'dagi nomdan ustun, shuning uchun pochta serverini sinash mumkin"
+      - "Bu DNS yozuvidagi texnik nomuvofiqlik bo'lib, scope va exclude ro'yxatiga aloqasi yo'q"
     answer: 1
     explain: "Nom va manzil ikki xil identifikator. Skaner CIDR yoki IP bilan ishlaganda nom qoidasi qo'llanmasligi mumkin, laboratoriyada `198.51.100.20` alohida so'ralganda scope'da chiqadi. Mijoz istagi pochtaga tegmaslik, demak ikkalasi yoziladi. Include'ning ustunligi haqidagi variant noto'g'ri: exclude include'dan ustun, gap u nimani qamraganida."
   - q: "Mijoz xatida \"barcha tizimlarimizni tekshiring\" deb yozilgan. Scope uchun eng to'g'ri keyingi qadam?"
     options:
-      - "Topilgan barcha subdomainlarni sinashni boshlash: \"barcha\" degani shu"
-      - "Faqat bosh sahifani sinash, qolganiga ruxsat yo'q deb hisoblash"
-      - "CT loglaridagi nomlarning hammasini scope deb qabul qilish"
-      - "Mijoz aktivlar ro'yxatini egasi bilan yozma beradi, har band egaligi tekshiriladi, uchinchi tomon xizmatlari ajratiladi"
+      - "Razvedkada topilgan barcha subdomainlarni sinashni boshlash: \"barcha tizimlar\" degani shu"
+      - "Faqat bosh sahifani sinab, qolgan hamma narsaga ruxsat berilmagan deb hisoblash"
+      - "CT loglarida chiqqan barcha nomlarni mijozdan so'ramasdan scope deb qabul qilish"
+      - "Aktivlar ro'yxatini yozma olib, har birining egaligini tekshirish"
     answer: 3
     explain: "PTES IP oraliqlari va domenlarni aniq ko'rsatish va ular mijozga tegishliligini tekshirishni talab qiladi. CT loglari va razvedka nomzod beradi, ruxsat bermaydi. Umumiy gap bilan boshlash uchinchi tomon tizimiga tegishga olib keladi."
   - q: "Nima uchun RoE'da testerning barcha manba manzillari sanab yoziladi?"
     options:
-      - "Deconfliction: SOC shubhali faoliyatni ko'rganda uni test yoki haqiqiy hujum deb ajratishi uchun"
-      - "Mijoz testni bloklab qo'yishi uchun"
-      - "Manzillar yozilsa, scope tekshiruvi kerak bo'lmaydi"
-      - "Qonun IP ro'yxatini talab qiladi"
+      - "SOC shubhali faoliyatni test yoki haqiqiy hujum deb ajrata olishi uchun"
+      - "Mijoz test boshlanishi bilan shu manzillarni firewall'da bloklab qo'ya olishi uchun"
+      - "Manzillar yozilgach, har bir nishonni scope bo'yicha tekshirish shart bo'lmasligi uchun"
+      - "Qonun har bir shartnomada testerning IP ro'yxati rasmiy ilova bo'lishini talab qilgani uchun"
     answer: 0
     explain: "Bitta engagement bir nechta manbadan ish olib boradi: tashqi skaner, web proxy, ichki skan hosti. Ro'yxatda bo'lmagan manzil haqiqiy hodisa sifatida ko'riladi. Ro'yxat scope o'rnini bosmaydi, qonun haqida bunday talab darsda keltirilmagan."
   - q: "Mijoz AD qismini sinash uchun oddiy foydalanuvchi huquqidagi sinov akkaunti beradi. Bu yondashuv (assumed breach) nimani yutadi?"
     options:
-      - "Kirish himoyasi ham sinalgan hisoblanadi"
-      - "RoE kerak bo'lmay qoladi"
-      - "Phishing qilmasdan ham \"ichkariga kirgan hujumchi nimaga yeta oladi\" savoliga javob beradi va vaqtni imtiyoz yo'llariga sarflaydi"
-      - "Hisobotda boshlang'ich nuqtani yozmaslik mumkin"
+      - "Perimetr va phishing'ga qarshi kirish himoyasi ham avtomatik sinalgan deb hisoblanadi"
+      - "Akkauntni mijozning o'zi bergani uchun alohida RoE va scope hujjatiga ehtiyoj qolmaydi"
+      - "Ichkaridagi hujumchi nimaga yeta olishini ko'rsatadi va vaqt imtiyoz yo'llariga ketadi"
+      - "Boshlang'ich nuqta kelishilgani uchun uni hisobotda cheklov sifatida yozish shart emas"
     answer: 2
     explain: "Boshlang'ich nuqta berilgani sababli kirish bosqichi sinalmaydi: bu cheklov hisobotga yoziladi. RoE va scope o'z kuchida qoladi."
   - q: "Kick-off'dan keyin test boshlanishidan oldin qaysi holatda ishni boshlamaslik to'g'ri?"
     options:
-      - "Favqulodda aloqa ikki kishidan iborat"
-      - "Vaqt oynasi ish soatlariga to'g'ri kelgan"
-      - "Uchinchi tomon xizmatlari exclude'ga kiritilgan"
-      - "Ruxsat xati og'zaki tasdiqlangan, imzosi ertaga keladi"
+      - "Favqulodda aloqa ro'yxatida ikki kishi yozilgan bo'lsa"
+      - "Vaqt oynasi mijozning ish soatlariga to'g'ri kelgan bo'lsa"
+      - "Uchinchi tomon xizmatlari exclude ro'yxatiga kiritilgan bo'lsa"
+      - "Ruxsat og'zaki berilgan, imzosi ertaga keladigan bo'lsa"
     answer: 3
     explain: "Imzolanmagan ruxsat ruxsat emas (2-dars). Qolgan uch holat to'g'ri tayyorgarlik belgisi."
   - q: "Engagement davomida mijoz xodimi chatda \"yangi mobil API'ni ham ko'rib qo'ying\" deb yozdi. Nima qilasiz?"
     options:
-      - "Xodim mijoz vakili, demak sinaymiz"
-      - "Kelishilgan shaxsdan yozma scope qo'shimchasi olinguncha yangi nishonga tegmaysiz va so'rovni qayd qilasiz"
-      - "Faqat passiv emas, faol skan bilan tanishib chiqasiz"
-      - "So'rovni e'tiborsiz qoldirasiz"
+      - "Xodim mijoz vakili bo'lgani uchun so'rovni ruxsat deb qabul qilib, yangi API'ni sinaysiz"
+      - "Yozma scope qo'shimchasigacha API'ga tegmaysiz va so'rovni qayd qilasiz"
+      - "Yozma hujjatni kutmasdan, API'ni ehtiyotkor faol skan bilan oldindan tanishib chiqasiz"
+      - "So'rovni hech qanday javob va tushuntirishsiz e'tiborsiz qoldirib, ishni davom ettirasiz"
     answer: 1
     explain: "PTES buni scope creep deb ataydi: qo'shimcha nishon yozma o'zgartirish va vakolatli imzo bilan kiradi. So'rovni jimgina rad etish ham noto'g'ri, mijozga tartib tushuntiriladi."
 task:

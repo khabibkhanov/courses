@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Logda bitta manbadan 10 daqiqada 40 ta turli akkauntga bittadan xato kirish ko'rinadi. Hech bir akkaunt bloklanmagan. Bu qaysi toifaga eng mos va nega lockout ishlamadi?"
     options:
-      - "Bitta akkauntga brute force: lockout chegarasi juda yuqori"
-      - "Spraying yoki stuffing: lockout akkaunt bo'yicha sanaydi, har akkauntda esa bitta xato bor"
-      - "Offline cracking: lockout faqat web'da ishlaydi"
-      - "Oddiy xato yozish: chunki bloklanish yo'q"
+      - "Bitta akkauntga brute force: lockout chegarasi juda baland qo'yilgan"
+      - "Spraying yoki stuffing: lockout akkaunt bo'yicha sanaydi, har birida bitta xato"
+      - "Offline cracking: lockout faqat web login'da ishlagani uchun ko'rmagan"
+      - "Oddiy yozish xatolari: hujum bo'lganida akkauntlar albatta bloklanardi"
     answer: 1
     explain: "Lockout hisoblagichi akkauntga bog'liq. Ko'p akkauntga bittadan urinish hech birida chegaraga yetmaydi. Buni manba va vaqt bo'yicha turli akkauntlar sonini sanaydigan qoida ko'radi. Parolni ko'rmasdan spraying bilan stuffing'ni logdan har doim ajratib bo'lmaydi."
   - q: "Quyidagilardan qaysi biri offline hujum?"
     options:
-      - "VPN login sahifasida bitta akkauntga parollar ro'yxatini sinash"
-      - "Sizgan juftliklarni portalga avtomatik yuborish"
-      - "Qo'lga tushgan parol hash bazasidagi qiymatlar ustida o'z kompyuterida taxmin qilish"
-      - "Kerberos pre-authentication orqali bitta parolni ko'p akkauntga tekshirish"
+      - "VPN login sahifasida bitta akkauntga tayyor parollar ro'yxatini sinash"
+      - "Boshqa joydan sizgan login va parol juftliklarini portalga avtomatik yuborish"
+      - "Qo'lga tushgan hash bazasi ustida o'z kompyuterida parol taxmin qilish"
+      - "Kerberos pre-authentication orqali bitta parolni ko'p akkauntda tekshirish"
     answer: 2
     explain: "Offline hujumda har taxmin nishon tizimiga bormaydi, shuning uchun lockout, rate limit va log ishlamaydi. Qolgan uchtasi xizmatga so'rov yuboradi, ya'ni online."
   - q: "Mijoz: \"Bizda 5 ta xatodan keyin bloklanadi, demak parol hujumlaridan himoyalanganmiz\". To'g'ri javob qaysi?"
     options:
-      - "To'g'ri, lockout barcha toifalarni to'xtatadi"
-      - "Noto'g'ri, lockout umuman foydasiz va uni o'chirish kerak"
-      - "Qisman: lockout bitta akkauntga online taxminni sekinlatadi, spraying, stuffing'dagi birinchi urinish va offline cracking'ni to'xtatmaydi, noto'g'ri sozlansa akkauntlarni ataylab bloklash mumkin"
-      - "Faqat web ilovalarga tegishli, AD'da lockout bo'lmaydi"
+      - "To'g'ri: lockout online va offline parol hujumlarining barchasini to'xtatadi"
+      - "Noto'g'ri: lockout hech bir hujumga ta'sir qilmaydi, uni o'chirib qo'ygan ma'qul"
+      - "Qisman: online taxminni sekinlatadi, spraying va cracking'ni to'xtatmaydi"
+      - "Bu faqat web ilovalarga tegishli: AD domenida akkaunt lockout umuman bo'lmaydi"
     answer: 2
     explain: "Har himoya o'z toifasiga ta'sir qiladi. Stuffing'da to'g'ri juftlik birinchi urinishda ishlaydi, offline taxmin esa xizmatga bormaydi. Lockout'ni haddan tashqari past qo'yish xizmatni rad etish vositasiga aylanadi."
   - q: "Stuffing'ga qarshi eng kuchli bitta chora qaysi?"
@@ -46,10 +46,10 @@ quiz:
     explain: "Stuffing'da parol allaqachon to'g'ri, shuning uchun parol qoidalari yordam bermaydi. OWASP cheat sheet MFA'ni eng kuchli himoya deb ataydi, qolganlarini qatlam sifatida tavsiya qiladi. CAPTCHA avtomatlashtirishni sekinlatadi, lekin chetlab o'tiladi."
   - q: "Engagement'da spraying ruxsat etilgan. Lockout chegarasi 5, hisoblagich 30 daqiqada tiklanadi. Xavfsizroq reja qaysi?"
     options:
-      - "Har akkauntga ketma-ket 6 ta parol sinab, keyin kutish"
-      - "Mijozdan siyosatni yozma so'rab, har oynada akkauntga chegaradan ancha kam urinish qilish, foydalanuvchining o'z xatolari uchun zaxira qoldirish va birinchi bloklanishda to'xtash"
-      - "Lockout'ni avval sinov uchun o'chirib qo'yish"
-      - "Faqat administrator akkauntlarini sinash, ular bloklanmaydi"
+      - "Har akkauntga ketma-ket 6 ta parol sinab, keyin 30 daqiqa kutib davom etish"
+      - "Siyosatni so'rab, oynada chegaradan kam urinish, bloklansa to'xtash"
+      - "Sinov boshlanishidan oldin lockout'ni o'chirib, tugagach qayta yoqib qo'yish"
+      - "Faqat administrator akkauntlarini sinash: ular hech qachon bloklanmaydi"
     answer: 1
     explain: "Hisoblagich foydalanuvchining o'z xatolarini ham sanaydi, shuning uchun zaxira kerak. Birinchi bloklanish rejadagi faraz noto'g'riligini bildiradi: to'xtash va mijozga aytish kerak. Lockout'ni o'chirish mijoz himoyasini o'zgartirish, u esa sinov ishi emas."
   - q: "NIST SP 800-63B-4 ning 3.2.2 bo'limi bitta akkauntdagi ketma-ket xato urinishlar haqida nima talab qiladi?"

@@ -16,52 +16,52 @@ sources:
 quiz:
   - q: "`unsafe` blok ichida quyidagi kod nima qiladi?\n\n```rust\nunsafe {\n    let a = &mut fuel;\n    let b = &mut fuel;\n    *a += 1.0;\n    *b += 1.0;\n}\n```"
     options:
-      - "Kompilyatsiya bo'ladi: unsafe ichida borrow checker o'chiriladi"
-      - "Kompilyatsiya bo'lmaydi (E0499): unsafe faqat beshta superkuchni ochadi, reference qoidalari saqlanadi"
-      - "Kompilyatsiya bo'ladi, lekin runtime'da panic chiqadi"
-      - "Faqat ogohlantirish chiqadi"
+      - "Kompilyatsiya bo'ladi: unsafe blok borrow checker'ni o'chiradi"
+      - "E0499: unsafe blok ichida ham reference qoidalari saqlanadi"
+      - "Kompilyatsiya bo'ladi, lekin ikkinchi `&mut` da runtime panic"
+      - "Kompilyatsiya bo'ladi, faqat ikki `&mut` haqida ogohlantiradi"
     answer: 1
     explain: "Book aniq aytadi: unsafe borrow checker'ni va boshqa xavfsizlik tekshiruvlarini o'chirmaydi. Reference'lar unsafe ichida ham tekshiriladi. Unsafe faqat raw pointer dereference, unsafe fn chaqirish, mutable static, unsafe trait va union maydoni kabi beshta amalni ochadi. Ikki &mut ni bir vaqtda olish istasangiz, raw pointer'lar kerak bo'ladi (va javobgarlik sizda)."
   - q: "Quyidagi funksiya haqida qaysi gap to'g'ri?\n\n```rust\npub fn first_byte(data: &[u8]) -> u8 {\n    unsafe { *data.get_unchecked(0) }\n}\n```"
     options:
-      - "U sound: unsafe blok bor, demak muallif xavfni o'z zimmasiga olgan"
-      - "U sound, chunki get_unchecked har doim tekshiradi"
-      - "U unsound: safe funksiya bo'sh slice bilan chaqirilganda safe koddan UB chiqaradi"
-      - "U faqat release rejimida muammo, debug'da har doim to'g'ri ishlaydi"
+      - "U sound: `unsafe` blok bor, demak muallif xavfni o'z zimmasiga olgan"
+      - "U sound, chunki `get_unchecked` chegarani har doim o'zi tekshiradi"
+      - "U unsound: bo'sh slice berilsa, safe koddan UB chiqadi"
+      - "U faqat release'da muammo: debug'da har doim panic bilan himoyalangan"
     answer: 2
     explain: "Soundness: safe kod hech qachon UB keltirib chiqara olmasligi kerak. first_byte safe funksiya, uni bo'sh slice bilan chaqirish uchun hech qanday unsafe kerak emas, shunda get_unchecked(0) shartnomasi buziladi. Tuzatish: Option qaytarish (`data.first().copied()`) yoki funksiyani `unsafe fn` qilib shartni `# Safety` da yozish. Debug'da std'ning ixtiyoriy precondition tekshiruvi panic berishi mumkin, lekin bu kafolat emas."
   - q: "Rust 2024 edition'da quyidagi kod nega xato beradi?\n\n```rust\nstatic mut PACKETS: u32 = 0;\n\nfn main() {\n    unsafe {\n        PACKETS += 1;\n        println!(\"{PACKETS}\");\n    }\n}\n```"
     options:
-      - "static mut ni faqat unsafe fn ichida ishlatish mumkin"
-      - "`PACKETS += 1` ham xato: mutable static'ga yozish taqiqlangan"
-      - "static mut'ning tipi Copy emas"
-      - "println! makrosi `PACKETS` ga shared reference yaratadi va `static_mut_refs` lint'i 2024 da deny: qiymatni nusxalash yoki atomic ishlatish kerak"
+      - "`static mut` ga murojaat faqat `unsafe fn` ichida ruxsat etiladi"
+      - "`PACKETS += 1` xato: mutable static'ga yozish butunlay taqiqlangan"
+      - "`static mut` tipi Copy emas, shuning uchun uni o'qib bo'lmaydi"
+      - "`println!` `static mut` ga reference oladi, lint buni deny qiladi"
     answer: 3
-    explain: "println! argumentga reference oladi. static mut'ga reference yaratish (hatto o'qish uchun ham) mutability XOR aliasing qoidasini global darajada kafolatlashni talab qiladi, shuning uchun 2024 da lint deny. `PACKETS += 1` ruxsat etilgan (reference yaratilmaydi), `let v = PACKETS;` ham nusxa oladi. Yaxshiroq yechim: AtomicU32 yoki Mutex."
+    explain: "println! argumentga reference oladi. static mut'ga reference yaratish (hatto o'qish uchun ham) mutability XOR aliasing qoidasini global darajada kafolatlashni talab qiladi, shuning uchun 2024 da `static_mut_refs` lint'i deny. `PACKETS += 1` ruxsat etilgan (reference yaratilmaydi), `let v = PACKETS;` ham nusxa oladi. Yaxshiroq yechim: AtomicU32 yoki Mutex."
   - q: "`unsafe impl Send for Handle {}` yozganda programmist nima qilmoqda?"
     options:
-      - "Handle ni thread'lar o'rtasida ko'chirish xavfsiz ekanini o'z zimmasiga olib va'da beradi: compiler buni tekshira olmaydi"
-      - "Compiler'ga Send tekshiruvini o'chirishni buyuradi, lekin javobgarlik yo'q"
-      - "Handle ni avtomatik ravishda Mutex ichiga o'raydi"
-      - "Faqat Handle ni heap'da saqlashni ta'minlaydi"
+      - "Thread'lar orasida ko'chirish xavfsizligiga o'zi kafil bo'lyapti"
+      - "Compiler'ning Send tekshiruvini o'chiryapti, javobgarlik esa compiler'da"
+      - "`Handle` ni avtomatik ravishda `Mutex` ichiga o'rashni so'rayapti"
+      - "`Handle` qiymatlari doim heap'da saqlanishini talab qilib qo'ymoqda"
     answer: 0
     explain: "Nomicon: unsafe impl - 'bu implementatsiya trait shartnomasini bajaradi' degan deklaratsiya. Send/Sync marker trait'lari unsafe, chunki compiler ularning to'g'riligini isbotlay olmaydi. Noto'g'ri unsafe impl Send data race'ga olib keladi va bu muallifning xatosi (50-dars)."
   - q: "Edition 2024 da `unsafe fn` ichida unsafe amalni (masalan get_unchecked) alohida `unsafe { }` blokisiz chaqirsangiz nima bo'ladi?"
     options:
-      - "Xato: kod kompilyatsiya bo'lmaydi"
-      - "Hech narsa: unsafe fn tanasi to'liq unsafe kontekst"
-      - "unsafe_op_in_unsafe_fn lint'i ogohlantirish beradi: unsafe fn tanasi endi default'da safe, unsafe amallar aniq blok talab qiladi"
-      - "Kod ishlaydi, lekin faqat debug rejimida"
+      - "Xato chiqadi: blok yozilmagan kod kompilyatsiya bo'lmaydi"
+      - "Hech narsa: unsafe fn tanasi to'liq unsafe kontekst bo'lib qolgan"
+      - "`unsafe_op_in_unsafe_fn` lint'i blok kerakligi haqida ogohlantiradi"
+      - "Kod debug rejimida ishlaydi, release'da esa xato beradi"
     answer: 2
     explain: "Eski modelda `unsafe fn` ikki vazifani bajarardi: chaqiruvchiga shart qo'yish va tanada unsafe amallarga ruxsat berish. Ikkinchi vazifa xavfli deb topildi. 2024 da lint warn-by-default: har bir unsafe amal o'z `unsafe {}` blokida va `// SAFETY:` izohi bilan bo'lishi kerak. Bu xato emas, ogohlantirish."
   - q: "Quyidagilardan qaysi biri unsafe kodning to'g'ri ishlatilishiga misol?"
     options:
-      - "Baytlar `is_ascii()` bilan tekshirilgandan keyin `str::from_utf8_unchecked` chaqirish, tekshiruv va unsafe'ni bitta safe funksiyada yopish"
-      - "Borrow checker bilan kelisha olmaganingiz uchun reference'ni raw pointer orqali 'uzoqroq yashatish'"
-      - "Hamma `Vec` indekslashni tezroq bo'lishi uchun `get_unchecked` ga almashtirish"
-      - "Global hisoblagich uchun `static mut` ni har joydan reference orqali o'qish"
+      - "`is_ascii()` tekshiruvidan keyingina `from_utf8_unchecked` chaqirish"
+      - "Borrow checker to'sganda reference'ni raw pointer bilan uzoq yashatish"
+      - "Tezlik uchun hamma `Vec` indekslashni `get_unchecked` ga almashtirish"
+      - "Global `static mut` hisoblagichni har joydan reference bilan o'qish"
     answer: 0
-    explain: "To'g'ri usul: invariantni tekshirish (ASCII baytlar har doim to'g'ri UTF-8), keyin shartnomasi shu tekshiruv bilan bajarilgan unsafe funksiyani chaqirish va hammasini safe API orqasiga yashirish. Qolgan variantlar tipik anti-pattern'lar: borrow checker'ni aylanib o'tish (lifetime xatosini yashirish), o'lchanmagan 'optimizatsiya', static mut reference."
+    explain: "To'g'ri usul: invariantni tekshirish (ASCII baytlar har doim to'g'ri UTF-8), keyin shartnomasi shu tekshiruv bilan bajarilgan unsafe funksiyani chaqirish va ikkalasini bitta safe API orqasiga yashirish. Qolgan variantlar tipik anti-pattern'lar: borrow checker'ni aylanib o'tish (lifetime xatosini yashirish), o'lchanmagan 'optimizatsiya', static mut reference."
 task:
   title: "Unsound funksiyani sound qiling"
   prompt: |

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`ss -lnt 'sport = :8080'` chiqishida `LISTEN 129 128 0.0.0.0:8080` ko'rinadi. Bu nimani bildiradi?"
     options:
-      - "128 ta ulanish ochiq, 129-si rad etilgan"
-      - "Server 129 ta ulanishga xizmat ko'rsatyapti, chegara 128"
-      - "Accept queue to'lgan: 129 ta tayyor ulanish accept() kutyapti, backlog 128. Ilova ulanishlarni olishga ulgurmayapti"
-      - "SYN queue'da 129 ta yarim ochiq ulanish bor"
+      - "128 ta ulanish ilovada ochiq turibdi, 129-si esa RST bilan rad etilgan"
+      - "Ilova hozir 129 ta ulanishga xizmat qilyapti, ruxsat etilgan chegara 128 ta"
+      - "Accept queue to'lgan: 129 ta tayyor ulanish accept() ni kutib turibdi"
+      - "SYN queue'da 129 ta yarim ochiq ulanish bor, uning chegarasi esa 128"
     answer: 2
     explain: "LISTEN socket'da Recv-Q - accept queue'dagi ulanishlar soni, Send-Q - navbat chegarasi (backlog). Linux navbatni backlog+1 gacha to'ldiradi, shuning uchun 129 va 128 to'lgan navbat belgisi. SYN queue bu ustunlarda ko'rinmaydi, ESTAB ulanishlar soni esa alohida hisoblanadi."
   - q: "Deploy paytida API'ga ulanish vaqtlari 1.0 s, 2.0 s va 3.0 s atrofida to'planib qoldi. Server CPU'si bo'sh, so'rovlarning o'zi tez. Eng ehtimoliy sabab?"
     options:
-      - "DNS cache'ning TTL'i tugagan"
-      - "TLS handshake sekin"
-      - "Load balancer round-robin ishlatyapti"
-      - "Accept queue to'lgan, kernel yangi SYN'larni tashlayapti va mijoz kernel'i ularni 1 soniya oralig'ida qayta yuboryapti"
+      - "DNS cache'dagi TTL tugab, har so'rov resolver javobini soniyalab kutyapti"
+      - "TLS handshake sekin: sertifikat zanjirini tekshirish soniyalab vaqt olyapti"
+      - "Load balancer round-robin bilan so'rovlarni sekin instance'larga yuboryapti"
+      - "Accept queue to'lgan: SYN'lar tashlanib, mijoz ularni qayta yuboryapti"
     answer: 3
     explain: "Aniq 1 soniyaga karrali kechikish SYN qayta yuborish taymerining belgisi: Linux'da birinchi qayta yuborishlar 1 soniya oralig'ida (tcp_syn_linear_timeouts). DNS, TLS yoki balans kechikishlari bunday kvantlangan taqsimot bermaydi. Tasdiqlash: serverda `nstat` da ListenOverflows va ListenDrops o'sishi."
   - q: "Node.js serveri `server.listen(8080)` bilan ishga tushdi (standart backlog 511), `net.core.somaxconn` 128. Accept queue chegarasi qancha?"
     options:
       - "128: backlog somaxconn bilan jim cheklanadi"
-      - "511: ilova qiymati hal qiluvchi"
-      - "639, ya'ni ikkalasining yig'indisi"
-      - "tcp_max_syn_backlog qiymati"
+      - "511: ilova bergan backlog somaxconn'dan ustun"
+      - "639: kernel ikkala qiymatni qo'shib hisoblaydi"
+      - "Chegarani tcp_max_syn_backlog qiymati belgilaydi"
     answer: 0
     explain: "listen(2) hujjatiga ko'ra backlog somaxconn'dan katta bo'lsa jim ravishda shu qiymatga tushiriladi. Xato yoki ogohlantirish yo'q, shuning uchun `ss -lnt` dagi Send-Q ni tekshirish kerak. tcp_max_syn_backlog boshqa navbatga (SYN_RECV) tegishli."
   - q: "Accept queue to'lib ketgan server uchun backlog'ni 65535 qildik (somaxconn ham oshirilgan), lekin ilova accept'ni sekin bajaryapti. Nima o'zgaradi?"
     options:
-      - "Muammo hal bo'ladi, chunki navbat endi to'lmaydi"
-      - "SYN'lar tashlanishi to'xtaydi, lekin navbatdagi ulanishlar uzoq kutadi: kechikish oshadi, mijozlarning o'z timeout'lari tugashi mumkin, ilovaning o'tkazish qobiliyati o'zgarmaydi"
-      - "Server tezroq accept qiladi, chunki kernel navbatni ustuvorlashtiradi"
-      - "Hech narsa o'zgarmaydi, katta backlog e'tiborga olinmaydi"
+      - "Muammo hal bo'ladi: navbat endi to'lmaydi, shuning uchun ulanishlar tezroq qabul qilinadi"
+      - "SYN'lar kamroq tashlanadi, lekin navbatda kutish oshadi, accept tezligi o'zgarmaydi"
+      - "Server tezroq accept qila boshlaydi, chunki kernel uzun navbatni yuqori ustuvorlikda ko'radi"
+      - "Hech narsa o'zgarmaydi: kernel 4096 dan katta backlog qiymatini umuman e'tiborga olmaydi"
     answer: 1
     explain: "Backlog burst'ni yutadi, lekin accept tezligini oshirmaydi. Navbat doimiy o'ssa, ulanish accept bo'lguncha kutadi, mijoz esa o'z timeout'ini allaqachon o'tkazib yuborgan bo'lishi mumkin (ilova eskirgan ulanishni qabul qilib, foydasiz ish qiladi). Sabab ilovada (event loop band, worker yetmaydi): shuni tuzatish kerak."
   - q: "`tcp_abort_on_overflow=1` qo'yildi. Accept queue to'lganda mijozlar nimani ko'radi?"
     options:
-      - "Avvalgidek: SYN qayta yuboriladi va keyinroq ulanadi"
-      - "Kernel avtomatik backlog'ni kattalashtiradi"
-      - "Ulanish rad etiladi (reset) va mijoz xato oladi, qayta yuborish orqali tiklanish yo'q, hujjat buni faqat ishonchli bo'lganda yoqishni tavsiya qiladi"
-      - "Server eng eski ulanishni yopib, yangisini qabul qiladi"
+      - "Avvalgidek: SYN jim tashlanadi, mijoz uni qayta yuborib keyinroq ulanadi"
+      - "Hech narsa sezmaydi: kernel backlog'ni avtomatik ravishda kattalashtiradi"
+      - "Ulanish reset qilinadi: mijoz xato oladi, qayta yuborish bilan tiklanmaydi"
+      - "Server navbatdagi eng eski ulanishni yopib, o'rniga yangisini qabul qiladi"
     answer: 2
     explain: "Standart (0) holatda to'lib ketish portlash natijasi bo'lsa, ulanish qayta urinishlar bilan tiklanadi. 1 bo'lganda kernel ulanishni reset qiladi: burst'larda mijozlar darhol xato oladi. Bu fail-fast kerak bo'lgan tizimlarda ma'noli, lekin odatda load balancer retry siyosati bilan birga o'ylab qo'llanadi."
   - q: "Simulyatorda 20 ta mijoz bir vaqtda `listen(8080, onConn, { backlog: 8 })` ga ulanmoqda: 12 tasi birinchi urinishda sig'madi, lekin `synDrops` 16 chiqdi. Nega 12 emas?"
     options:
-      - "Simulyator xatosi: synDrops mijozlar sonini hisoblaydi"
-      - "synDrops tashlangan har bir SYN paketini sanaydi: 12 ta birinchi SYN, 1 soniyadagi qayta yuborishda yana 4 tasi sig'madi, jami 16"
-      - "Har tashlangan mijoz uchun SYN va SYN-ACK ikki marta sanaladi"
-      - "Router ham 4 ta SYN'ni tashlagan"
+      - "Simulyator xatosi: synDrops aslida rad etilgan mijozlar sonini sanashi kerak edi"
+      - "synDrops har tashlangan SYN'ni sanaydi: qayta yuborishda yana 4 tasi sig'madi"
+      - "Har tashlangan mijozda SYN ham, unga mos SYN-ACK ham sanaladi, 4 tasi yo'lda qolgan"
+      - "Yo'ldagi router ham 4 ta SYN'ni tashlagan va ular umumiy hisobga qo'shib yuborilgan"
     answer: 1
     explain: "Birinchi to'lqinda 8 ta mijoz o'tadi, 12 tasi tashlanadi. 1 soniyadan keyin 12 ta SYN qayta keladi: navbat bo'shagani uchun yana 8 tasi o'tadi, 4 tasi yana tashlanadi (12+4=16). Qolgan 4 tasi 3 soniyada ulanadi. Hisoblagich paketlarni sanaydi, shuning uchun u mijozlar sonidan katta bo'lishi mumkin, xuddi Linux'dagi ListenDrops kabi."
 task:

@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "PostgreSQL replikasi yiqilganda 4 daqiqada 38 ta alert (har pod va har route uchun alohida) keldi va navbatchi telefoniga 38 ta bildirishnoma tushdi. `group_by: ['...']` o'rnatilgan. Nima o'zgartirilishi kerak?"
     options:
-      - "`repeat_interval` ni 24 soatga oshirish"
-      - "`group_wait` ni 0 ga tushirish"
-      - "Alert'larni Prometheus'da `for: 1h` bilan sekinlashtirish"
-      - "`group_by` ni `[alertname, cluster]` kabi chegaralangan ro'yxatga o'zgartirish: bir xil alertname va cluster'dagi alert'lar bitta xabarga yig'iladi, `'...'` esa grouping'ni o'chiradi"
+      - "`repeat_interval` ni 24 soatga oshirish: 38 ta alert bitta eslatmaga yig'iladi"
+      - "`group_wait` ni 0 ga tushirish: alert'lar kutmasdan bir paketda ketadi"
+      - "Prometheus'da `for: 1h` qo'yish: shunda alert'lar soni keskin kamayadi"
+      - "`group_by` ni `[alertname, cluster]` kabi cheklangan ro'yxatga o'zgartirish"
     answer: 3
     explain: "`group_by: ['...']` hamma label'lar bo'yicha guruhlaydi, ya'ni har noyob label to'plami alohida guruh va alohida xabar. Chegaralangan `group_by` bir muammoning ko'p alert'ini bitta xabarga yig'adi. `repeat_interval` faqat o'zgarmagan guruhning qayta xabari uchun, `group_wait` ni 0 qilish xabarlarni ko'paytiradi, `for: 1h` esa hodisani kechiktiradi, soniga ta'sir qilmaydi."
   - q: "Route: `group_wait: 30s`, `group_interval: 5m`, `repeat_interval: 4h`. 00:00 da birinchi alert keldi, 00:01:40 da shu guruhga ikkinchisi qo'shildi. Birinchi xabar qachon va ikkinchi alert haqida xabar qachon ketadi?"
     options:
-      - "00:00:30 da bitta alert bilan, ikkinchisi haqida 00:05:30 da (group_interval, yangi alert qo'shilgan)"
-      - "Ikkalasi ham 00:00:30 da"
-      - "00:00:30 da va ikkinchisi uchun 00:01:40 da darhol"
-      - "00:05:00 da ikkala alert bilan, bitta xabar"
+      - "00:00:30 da birinchi, keyin 00:05:30 da ikkinchi"
+      - "Ikkalasi ham 00:00:30 da, bitta xabarda birga ketadi"
+      - "00:00:30 da birinchisi, ikkinchisi 00:01:40 da darhol"
+      - "00:05:00 da ikkala alert bilan, bitta umumiy xabarda"
     answer: 0
     explain: "Yangi guruh `group_wait` (30s) kutadi, keyin birinchi flush. Keyingi flush'lar `group_interval` (5 daqiqa) oralig'ida: ikkinchi alert shu flush'da 00:05:30 da yuboriladi (yangi alert bo'lgani uchun). `repeat_interval` faqat guruh o'zgarmasa va qayta eslatish kerak bo'lganda ishlaydi."
   - q: "`ingest_queue_depth > 1000` alert'i `for: 2m` bilan. Navbat 5 daqiqa baland, 1 daqiqa pasayadi, yana 7 daqiqa baland. Har yuqorilashda 'firing', har pasayishda 'resolved' xabar keladi, 4 ta xabar. Qaysi sozlama buni bitta hodisaga aylantiradi?"
     options:
-      - "`group_interval` ni qisqartirish"
-      - "`keep_firing_for: 3m`: shartdan keyin ham alert firing'da qoladi va qisqa pasayishda resolved bo'lmaydi"
-      - "`for` ni olib tashlash"
-      - "`repeat_interval` ni qisqartirish"
+      - "`group_interval` ni qisqartirib, o'zgarishlarni tez birlashtirish"
+      - "`keep_firing_for: 3m`: qisqa pasayishda alert firing'da qoladi"
+      - "`for` ni olib tashlab, alert'ni darhol va uzluksiz yondirish"
+      - "`repeat_interval` ni qisqartirib, resolved xabarini bostirish"
     answer: 1
     explain: "`for` alert yonishini kechiktiradi, resolved'ni emas. `keep_firing_for` shart yo'qolgandan keyin ham alert'ni belgilangan vaqt firing holatida ushlab turadi, shuning uchun qisqa tanaffus uni yopmaydi. `for` ni olib tashlash blip'larni ko'paytiradi. `group_interval` va `repeat_interval` flush va eslatma ritmini o'zgartiradi, alert holatini emas."
   - q: "`NodeDown` (node-1) `PodNotReady` alert'larini inhibit qiladi (`equal: [node]`). Navbatchiga tungi 02:00 da 3 ta `PodNotReady` (node-1) xabari keldi va 20 soniyadan keyin `NodeDown`. Nega inhibit birinchi xabarlarda ishlamadi?"
     options:
-      - "`equal` noto'g'ri yozilgan"
-      - "Inhibit faqat severity bir xil bo'lganda ishlaydi"
-      - "Inhibit manba alert Alertmanager'da bo'lgandagina ishlaydi; `PodNotReady` birinchi flush'ga manba kelishidan oldin tushgan va xabar ketgan. Keyingi flush'lardan boshlab ular inhibit qilinadi"
-      - "Inhibit faqat silence bilan birga ishlaydi"
+      - "`equal: [node]` noto'g'ri: `PodNotReady` da `node` label'i bo'lsa ham u `instance` bo'lishi shart"
+      - "Inhibit manba va target bir xil severity'ga ega bo'lgandagina ishlaydi, bu yerda ular farq qiladi"
+      - "`PodNotReady` birinchi flush'i paytida manba `NodeDown` alert'i hali Alertmanager'ga kelmagan edi"
+      - "Inhibit qoidasi faqat silence bilan birga yoqiladi, shuning uchun o'zi xabarni to'xtatmaydi"
     answer: 2
     explain: "Alertmanager flush paytida joriy manba alert'larga qaraydi. Manba hali yo'q bo'lsa, target'lar yuboriladi. `group_wait` ni oshirish bu holatni kamaytiradi (manba kelishiga ulgurish uchun), lekin birinchi xabarni kechiktiradi. Severity va silence'ning inhibit'ga aloqasi yo'q."
   - q: "Rejali migratsiya: 02:00 dan 03:00 gacha `worker` navbat alert'lari kutiladi. Qaysi vosita to'g'ri?"
     options:
-      - "Inhibit rule: `worker` alert'lari ustidan"
-      - "Alert qoidasini Prometheus'dan o'chirish"
-      - "Silence: `alertname=~\"Queue.*\"` matcher bilan 1 soatga, comment va author bilan"
-      - "`repeat_interval` ni 1 soat qilish"
+      - "`worker` alert'larini bostiradigan inhibit rule, chunki u vaqtga bog'lanadi"
+      - "Alert qoidasini Prometheus'dan o'chirib, migratsiyadan keyin qaytarish"
+      - "Silence: mos matcher bilan 1 soatga, comment va author yozib"
+      - "`repeat_interval` ni 1 soat qilish: shunda oraliqda xabar kelmaydi"
     answer: 2
     explain: "Silence vaqtinchalik, aniq oraliqli va comment/author bilan yozilgan, tugagach o'zi bekor bo'ladi. Qoidani o'chirish qayta yoqishni unutish xavfini tug'diradi. Inhibit boshqa alert'ning mavjudligiga bog'liq, vaqtga emas. `repeat_interval` xabarlarni to'xtatmaydi, faqat eslatma chastotasini o'zgartiradi."
   - q: "Jamoa 'node CPU > 85%' alert'ini page qildi. Kecha 3 marta uyg'otdi, foydalanuvchilar hech narsa sezmadi. Prometheus alerting amaliyotiga ko'ra nima qilish kerak?"
     options:
-      - "Chegarani 95% ga ko'tarish"
-      - "Alert'ni foydalanuvchi sezadigan simptomga (xato ulushi, latency, SLO burn rate) almashtirish; CPU diagnostika uchun dashboard'da qoladi"
-      - "Alert'ni Slack'ga yuborish va page'ni saqlash"
-      - "CPU alert'iga `for: 30m` qo'yish"
+      - "Chegarani 95% ga ko'tarib, page'ni faqat haqiqiy to'yinishga qoldirish"
+      - "Foydalanuvchi sezadigan simptomga alert qilish, CPU'ni dashboard'da qoldirish"
+      - "Page'ni saqlab, qo'shimcha ravishda Slack'ga ham yuborib, tarixini yig'ish"
+      - "CPU alert'iga `for: 30m` qo'yib, qisqa sakrashlarni page'dan chiqarib tashlash"
     answer: 1
     explain: "Prometheus hujjati simptomga alert qilishni va faqat harakat kerak bo'lganda page berishni tavsiya qiladi. CPU 85% sababga o'xshaydi va foydalanuvchiga ta'sir qilmasligi mumkin. Chegara yoki `for` ni cho'zish muammoni yashiradi, Slack'ga yuborish ham agar harakat kerak bo'lmasa shovqin."
   - q: "Prometheus'ni yuqori mavjudlik uchun ikkita Alertmanager (klaster) bilan ishlatmoqchisiz. To'g'ri sozlash qaysi?"
     options:
-      - "Ikkala Alertmanager oldiga load balancer qo'yib, bitta manzil berish"
-      - "Faqat birinchisiga yuborish, ikkinchisi zaxira bo'lsin"
-      - "Har Prometheus nusxasiga ikkala Alertmanager'ni ham alohida target sifatida berish: alert'lar hammasiga yuboriladi, klaster ichida deduplication va silence holati replika qilinadi"
-      - "Har Alertmanager'ga alohida Prometheus"
+      - "Ikkala Alertmanager oldiga load balancer qo'yib, Prometheus'ga bitta manzil berish"
+      - "Alert'larni faqat birinchisiga yuborish, ikkinchisi holatni replika qilib zaxirada tursin"
+      - "Har Prometheus'ga ikkala Alertmanager'ni ham alohida target qilib berish"
+      - "Har Alertmanager'ga o'z Prometheus'ini biriktirib, klaster aloqasini o'chirib qo'yish"
     answer: 2
     explain: "Alertmanager hujjati Prometheus'ni barcha Alertmanager nusxalariga yo'naltirishni, load balancer bilan tarqatmaslikni tavsiya qiladi: har nusxa alert'ni mustaqil oladi, klaster esa xabar yuborish holatini va silence'larni replika qilib, takroriy xabarni oldini oladi. Load balancer ba'zi nusxalar alert'ni umuman olmasligiga olib keladi."
 task:

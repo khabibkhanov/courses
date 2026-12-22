@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "0-1 BFS'da 0 vazndagi qirra bo'yicha topilgan tugun deque'ning qaysi tomoniga qo'shiladi va nega?"
     options:
-      - "Oxiriga, chunki hamma tugun navbat bilan qayta ishlanishi kerak"
-      - "Oxiriga, chunki 0 vazn masofani o'zgartirmaydi"
-      - "Boshiga: yangi masofa hozirgi tugun masofasiga teng, ya'ni deque'dagi hammadan kichik yoki teng; shu tartib saqlanishi kerak"
-      - "Qaysi tomonga bo'lsa farqi yo'q"
+      - "Oxiriga: hamma tugun topilgan navbati bo'yicha qayta ishlanishi kerak"
+      - "Oxiriga: 0 vazn masofani o'zgartirmaydi, shoshilish shart emas"
+      - "Boshiga: uning masofasi joriy d ga teng, shunda deque tartibi saqlanadi"
+      - "Farqi yo'q: qaysi tomonga qo'shilsa ham masofa bir xil chiqadi"
     answer: 2
     explain: "Deque'da masofalar kamaymaydigan tartibda va faqat d va d + 1 qiymatlarda turadi. Hozirgi tugun masofasi d bo'lsa, 0-qirra bilan olingan tugun ham d: uni boshiga qo'ysak tartib saqlanadi. Oxiriga qo'ysak, u d + 1 masofali tugunlardan keyin turadi va tartib buziladi; Dijkstra mantiqi ishlamay qoladi."
   - q: "0-1 BFS ning vaqt murakkabligi nega Dijkstra'dan yaxshi (O(V + E) ga qarshi O((V + E) log V))?"
     options:
-      - "Chunki u hamma tugunni faqat bir marta ko'radi"
-      - "Chunki deque'ning boshi va oxiriga qo'shish O(1), heap'ning log V ortiqcha, vazn faqat 0 va 1 bo'lgani uchun tartiblash uchun heap kerak emas"
-      - "Chunki u qirralarni saralab oladi"
-      - "Chunki 0-1 BFS yo'naltirilmagan graflar uchun"
+      - "Chunki u har bir tugunni qat'iy bir marta deque'ga qo'shadi, qayta tushish yo'q"
+      - "Deque'ning ikki uchiga qo'shish O(1), tartib uchun heap'ning log V si kerak emas"
+      - "Chunki u qirralarni oldindan vazni bo'yicha saralab oladi va shu tartibda yuradi"
+      - "Chunki 0-1 BFS yo'naltirilmagan graflar uchun, unda ish ikki barobar kam"
     answer: 1
-    explain: "Dijkstra heap yordamida eng kichik masofali tugunni topadi (log V). 0-1 BFS da faqat ikki xil masofa (d va d + 1) bor, shuning uchun deque o'zi saralangan tartibni saqlaydi va ikki uchiga qo'shish O(1). Tugun deque'ga bir necha marta tushishi mumkin (2 marta gacha), lekin umumiy ish O(V + E) bo'lib qoladi. Birinchi variant noto'liq: tugun ikki marta chiqishi mumkin."
+    explain: "Dijkstra heap yordamida eng kichik masofali tugunni topadi (log V). 0-1 BFS da deque'da faqat ikki xil masofa (d va d + 1) bor, shuning uchun deque o'zi saralangan tartibni saqlaydi va ikki uchiga qo'shish O(1). Tugun deque'ga bir necha marta tushishi mumkin (2 marta gacha), lekin umumiy ish O(V + E) bo'lib qoladi."
   - q: "A* da f(v) = g(v) + h(v). h(v) = 0 desak, algoritm nimaga aylanadi?"
     options:
-      - "Dijkstra algoritmi: f = g, faqat bosib o'tilgan masofa bo'yicha tanlanadi"
-      - "Greedy best-first search"
-      - "DFS"
-      - "BFS, faqat vaznsiz graflarda"
+      - "Dijkstra: tanlov faqat bosib o'tilgan g ga qaraydi"
+      - "Greedy best-first search: tanlov faqat h ga qaraydi"
+      - "DFS: h yo'qolgach, eng chuqur tugun oldin ochiladi"
+      - "BFS: har qanday vaznda qirralar soni bo'yicha yuradi"
     answer: 0
     explain: "h = 0 bo'lganda tanlash g bo'yicha, ya'ni Dijkstra. Greedy best-first f = h (g ni hisobga olmaydi), bu teskari chekka. BFS vaznsiz holda Dijkstra'ning xususiy holi, lekin umumiy javob Dijkstra."
   - q: "Evristika h(v) maqsadgacha haqiqiy masofadan KATTA bo'lishi mumkin (admissible emas). A* ning natijasi haqida nima deyish to'g'ri?"
     options:
-      - "Hamma vaqt optimal yo'l topadi, faqat sekinroq"
-      - "Yo'l topilmaydi"
-      - "Faqat manfiy vaznlarda xato beradi"
-      - "Tezroq ishlaydi, lekin topilgan yo'l optimal bo'lmasligi mumkin (darsdagi misolda 52 o'rniga 64)"
+      - "Har doim optimal yo'l topadi, faqat ko'proq tugun kengaytiradi"
+      - "Yo'l topilmaydi: maqsad tugun heap'da hech qachon navbatga yetib bormaydi"
+      - "Manfiy vaznli graflardagina xato beradi, musbat vaznlarda javob optimal qoladi"
+      - "Tezroq ishlashi mumkin, lekin topilgan yo'l optimal bo'lmay qolishi ham mumkin"
     answer: 3
     explain: "Admissible evristika (haqiqiy masofani oshirib yubormaydigan) optimallik kafolatidir. Oshirib yuborsa algoritm maqsadga 'yaqin ko'rinadigan' tugunlarni ortiqcha afzal ko'radi va optimal yo'lni o'tkazib yuborishi mumkin. Misolda h ni 3 ga ko'paytirganda A* tezroq (120 ta kengaytirish) lekin 64 uzunlikdagi yo'l topdi, optimal 52."
   - q: "To'rt yo'nalishda (yuqori, past, chap, o'ng) harakat qiladigan, har qadam narxi 1 bo'lgan to'rdagi grid uchun Manhattan masofasi |dr| + |dc| qanday evristika?"
     options:
-      - "Admissible emas, chunki devorlar yo'lni uzaytiradi"
-      - "Admissible ham, consistent ham: har qadam h ni eng ko'pi bilan 1 ga o'zgartiradi va hech qachon haqiqiy masofadan katta emas"
-      - "Faqat sakkiz yo'nalishda admissible"
-      - "Consistent emas, chunki diagonal qadamlar bor"
+      - "Admissible emas: devorlar haqiqiy yo'lni Manhattan masofasidan uzaytiradi"
+      - "Admissible ham, consistent ham: bir qadam h ni ko'pi bilan 1 ga o'zgartiradi"
+      - "4 yo'nalishda admissible emas, 8 yo'nalishli gridda esa admissible bo'ladi"
+      - "Admissible, lekin consistent emas: devor yonida h bir qadamda sakrab ketadi"
     answer: 1
     explain: "Devorlar haqiqiy masofani uzaytiradi, evristika esa pastdan chegara bo'lib qoladi: Manhattan masofasi devorsiz minimal qadamlar soni, haqiqiy masofa undan kam bo'lolmaydi. Bir qadam r yoki c ni 1 ga o'zgartiradi, demak h(u) <= 1 + h(v): consistent. Sakkiz yo'nalishda (diagonal ruxsat) Manhattan oshirib yuboradi va admissible emas bo'ladi, shuning uchun u yerda Chebyshev yoki octile kerak."
   - q: "Quyidagilardan qaysi masalada 0-1 BFS to'g'ridan-to'g'ri qo'llanadi?"
     options:
-      - "Grid'da bo'sh katakka o'tish 0, devor katakka o'tish (uni buzish) 1 bo'lganda eng kam buzish soni"
+      - "Grid'da bo'sh katakka o'tish 0, devorni buzish 1 turadi"
       - "Vazni 1 dan 10^9 gacha bo'lgan yo'l tarmog'ida eng qisqa yo'l"
-      - "Manfiy vaznli graf"
-      - "Eng ko'p 3 ta qirrali yo'llar soni"
+      - "Vaznlari -1 va 1 bo'lgan yo'naltirilgan grafda eng qisqa yo'l"
+      - "Ko'pi bilan 3 ta qirrali yo'llar orasidan eng arzonini topish"
     answer: 0
     explain: "Qirra vazni aynan 0 yoki 1 bo'lgan har qanday masala mos: devor buzish, 'bepul' va 'pullik' o'tishlar, yo'nalish o'zgartirish narxi. Katta vaznlar uchun Dijkstra, manfiy uchun Bellman-Ford (59-dars) kerak."
 task:

@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Protobuf'da `string vehicle = 1;` maydoni qiymati \"truck-7\" kodlanganda birinchi bayt `0a` bo'ladi. Nega?"
     options:
-      - "Chunki 0a ASCII bo'yicha \"\\n\" belgisi va xabar boshlanishini bildiradi"
-      - "Chunki tag = (maydon raqami << 3) | wire type = (1 << 3) | 2 = 0x0a; wire type 2 uzunlik-prefiksli (LEN) qiymatni bildiradi"
-      - "Chunki 0a maydon nomining xeshi"
-      - "Chunki 0a qiymat uzunligi (7 emas, 10)"
+      - "0a ASCII'da yangi qator belgisi bo'lib, protobuf'da har bir xabar boshlanishini bildiradi"
+      - "Bu tag: (maydon raqami 1 << 3) | wire type 2 (uzunlik-prefiksli qiymat) = 0x0a"
+      - "0a `vehicle` maydon nomining xeshi, o'quvchi maydonni aynan shu orqali topadi"
+      - "0a qiymat uzunligi: matn va uni yopuvchi baytlar birgalikda 10 baytni egallaydi"
     answer: 1
     explain: "Tag maydon raqami va wire type'ni bitta varint'ga joylaydi. Lokal kodlovchi chiqishi: 0a 07 74 72 75 63 6b 2d 37: tag 0x0a, uzunlik 0x07, keyin 7 bayt matn. Maydon NOMI baytlarda yo'q, faqat raqami bor."
   - q: "Eski servis yangi xabarni o'qiydi, unda eski .proto'da yo'q 15-maydon bor. Protobuf bu holatda nima qiladi va nega bu orqaga moslik uchun muhim?"
     options:
-      - "Xato qaytaradi, chunki sxema mos kelmaydi"
-      - "Butun xabarni tashlab yuboradi"
-      - "Noma'lum maydonni tag'idagi wire type bo'yicha uzunligini bilib o'tkazib yuboradi (yoki saqlab qo'yadi); eski kod ishlashda davom etadi"
-      - "15-maydonni 1-maydonga qo'shib yuboradi"
+      - "Sxema mos kelmagani uchun xato qaytaradi, shuning uchun eski servis avval yangilanadi"
+      - "Butun xabarni tashlab yuboradi, shuning uchun klient uni eski sxemada qayta yuboradi"
+      - "Wire type bo'yicha uzunligini bilib o'tkazib yuboradi, eski kod ishlashda davom etadi"
+      - "15-maydon qiymatini tartib bo'yicha birinchi mos turdagi eski maydonga yozib qo'yadi"
     answer: 2
     explain: "Wire type baytlarning qancha joyni egallashini aytadi (varint, 8 bayt, uzunlik-prefiksli, ...), shuning uchun sxemasiz ham maydonni o'tkazish mumkin. Lokal sinovda eski o'quvchi 15-maydonni skipped ro'yxatiga qo'shib, qolganini to'g'ri o'qidi. Shuning uchun maydon raqamini qayta ishlatmaslik kerak."
   - q: "gRPC javobi HTTP/2 da qanday keladi? Server tomonda ish xato bilan tugasa (masalan DEADLINE_EXCEEDED), HTTP status nima bo'ladi?"
     options:
-      - "HTTP status 504, tanada xato matni"
-      - "HTTP status odatda 200; haqiqiy natija javob tanasidan keyin keladigan trailer'larda: grpc-status va grpc-message"
-      - "HTTP status har doim gRPC status kodiga teng"
-      - "Xato bo'lsa ulanish yopiladi va status umuman yuborilmaydi"
+      - "HTTP status 504 bo'ladi va xato matni javob tanasida JSON ko'rinishida keladi"
+      - "HTTP status odatda 200, natija trailer'dagi `grpc-status` va `grpc-message` da"
+      - "HTTP status gRPC status kodiga teng bo'ladi, `DEADLINE_EXCEEDED` uchun bu 4"
+      - "Server stream'ni RST_STREAM bilan uzadi va hech qanday status umuman yuborilmaydi"
     answer: 1
     explain: "PROTOCOL-HTTP2.md bo'yicha natija trailer'larda (grpc-status, grpc-message, ixtiyoriy grpc-status-details-bin). Lokal h2c sinovda 'muddat tugadi' xatosi http=200 va grpc-status=4 bilan keldi. Shuning uchun faqat HTTP status bo'yicha monitoring qilish gRPC xatolarini ko'rmaydi."
   - q: "`conn, err := grpc.NewClient(\"localhost:50051\", grpc.WithTransportCredentials(insecure.NewCredentials()))` dan keyin `err == nil`. Bu serverga ulanish o'rnatildi degani-mi?"
     options:
-      - "Ha, NewClient ulanishni darhol o'rnatadi va xato bo'lsa err qaytaradi"
-      - "Yo'q: NewClient hech qanday tarmoq I/O qilmaydi va ulanishni birinchi RPC (yoki Connect) paytida lazy o'rnatadi; err faqat opsiyalar noto'g'riligini bildiradi"
-      - "Ha, lekin faqat TLS ishlatilsa"
-      - "Yo'q, NewClient o'rniga doim Dial chaqirish shart"
+      - "Ha: NewClient ulanishni darhol o'rnatadi, server yopiq bo'lsa err qaytaradi"
+      - "Yo'q: NewClient tarmoq I/O qilmaydi, ulanish birinchi RPC (yoki Connect) da ochiladi"
+      - "Ha, lekin TLS bilan: insecure rejimda handshake keyingi RPC'gacha kechiktiriladi"
+      - "Yo'q: ulanishni ochish uchun NewClient'dan keyin albatta Dial chaqirish kerak"
     answer: 1
     explain: "grpc-go hujjati: NewClient I/O qilmaydi, ulanish lazy, Dial/DialContext esa deprecated. Server ishlamayotganini birinchi RPC xatosi (Unavailable) ko'rsatadi. Sog'liqni tekshirish kerak bo'lsa, RPC yoki health-check protokolidan foydalaning."
   - q: "Server `readFrame` da `r.Read(hdr)` bilan 5 baytli kadr sarlavhasini o'qiyapti va xabar uzunligini sarlavhadagi qiymat bo'yicha ajratyapti. Qaysi ikkita muammo bor?"
     options:
-      - "Read to'liq o'qishni kafolatlamaydi (io.ReadFull kerak) va da'vo qilingan uzunlikni limitsiz ishonib, 4 GB gacha xotira ajratish mumkin"
-      - "Muammo yo'q: Read har doim to'liq o'qiydi"
-      - "Faqat endianness noto'g'ri bo'lishi mumkin"
-      - "Faqat flag baytini tekshirmaslik muammo"
+      - "`Read` to'liq o'qishni kafolatlamaydi va uzunlik limitsiz ishonilgan"
+      - "`Read` slice to'lguncha qaytmaydi, muammo timeout va flag tekshiruvi yo'qligida"
+      - "Uzunlik little-endian o'qilishi kerak va sarlavhaga alohida ulanish ochilishi shart"
+      - "Flag bayti tekshirilmagan va uzunlik 2 baytdan oshsa, `int` overflow yuz beradi"
     answer: 0
     explain: "Lokal sinov: iotest.OneByteReader bilan Read bitta bayt qaytardi va xabar bo'sh chiqdi; 4 MiB uzunlik da'vo qilingan holda starter 4 MiB bufer ajratdi. To'g'ri yechim: io.ReadFull va ajratishdan oldin max bilan solishtirish."
   - q: "Servisni to'xtatishda `Server.GracefulStop()` va `Server.Stop()` farqi nima?"
     options:
-      - "Farqi yo'q, ikkalasi ham darhol barcha ulanishlarni uzadi"
-      - "GracefulStop yangi ulanish va RPC'larni qabul qilmaydi, ketayotganlari tugashini kutadi; Stop barcha ulanishlarni yopib, ketayotgan RPC'larni bekor qiladi. Odatda GracefulStop'ni muddat bilan chaqirib, tugamasa Stop qilinadi"
-      - "Stop kutadi, GracefulStop darhol yopadi"
-      - "GracefulStop faqat klient tomonda mavjud"
+      - "Farqi deyarli yo'q: ikkalasi ulanishlarni darhol uzadi, GracefulStop faqat log yozadi"
+      - "GracefulStop faol RPC'lar tugashini kutadi, Stop esa ularni bekor qiladi"
+      - "Stop faol RPC'lar tugashini kutadi, GracefulStop esa ulanishlarni darhol yopib yuboradi"
+      - "GracefulStop klient ulanishlarini yopadi, Stop esa faqat server listener'ini to'xtatadi"
     answer: 1
     explain: "GracefulStop qabul qilishni to'xtatib, faol RPC'larni tugatishni kutadi; ular tugamasa abadiy kutishi mumkin, shuning uchun amalda timer bilan o'raladi va muddat tugasa Stop chaqiriladi (75-darsdagi graceful shutdown g'oyasi bilan bir xil)."
 task:

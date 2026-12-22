@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Backup jarayoni `ps` da `D` holatida qotib qolgan, `kill -9` esa hech narsa o'zgartirmadi. Nima uchun?"
     options:
-      - "SIGKILL faqat root'ga ruxsat etilgan, `kill -9` sudo bilan chaqirilmagan"
-      - "Jarayon uzilmaydigan uyquda (TASK_UNINTERRUPTIBLE): signal navbatga qo'yilgan, lekin kernel kutilayotgan I/O tugamaguncha uni yetkazmaydi"
-      - "SIGKILL zombie jarayonlarga ta'sir qilmaydi, `D` esa zombie belgisi"
-      - "`D` - dastur o'zi signal'larni bloklagan degani"
+      - "`kill -9` uchun root kerak: `sudo` siz SIGKILL kernel tomonidan rad etiladi"
+      - "Jarayon uzilmaydigan uyquda: signal I/O tugagandan keyingina yetkaziladi"
+      - "`D` - zombie belgisi: jarayon o'lib bo'lgan, shuning uchun SIGKILL ta'sir qilmaydi"
+      - "`D` - dastur `sigprocmask` bilan SIGKILL'ni bloklab qo'ygan degani"
     answer: 1
     explain: "D holatida jarayon kernel ichida muhim joyda (masalan sahifa yoki lock ushlab I/O tugashini kutmoqda) va signal bilan uzilmaydi: bu kernel ma'lumot tuzilmalarini yarim holatda qoldirmaslik uchun. Signal kutilayotgan bo'lib turadi va kutish tugagach yetkaziladi. NFS yoki o'lik disk bo'lsa bu juda uzoq davom etishi mumkin. `Z` esa boshqa holat va SIGKILL uni zombie bo'lishdan to'xtata olmaydi, chunki jarayon allaqachon o'lgan."
   - q: "4 yadroli serverda `top` CPU 95% idle ko'rsatadi, lekin load average 14. Qaysi tushuntirish eng ehtimol?"
     options:
-      - "Load average faqat RAM bo'yicha hisoblanadi"
-      - "Hyper-threading load'ni ikki baravar ko'rsatadi"
-      - "Kernel load average'ni har 5 daqiqada yangilaydi, shuning uchun u eskirgan"
-      - "Ko'p jarayon `D` holatida (disk yoki NFS kutayapti): ular CPU ishlatmaydi, lekin load average'ga R bilan birga qo'shiladi"
+      - "Load average RAM bandligidan hisoblanadi: 14 xotira yetishmayotganini bildiradi"
+      - "Hyper-threading har bir task'ni ikki marta sanab, load'ni sun'iy ko'taradi"
+      - "Kernel load'ni 5 daqiqada bir yangilaydi: 14 allaqachon eskirgan qiymat"
+      - "Ko'p task `D` holatida: ular CPU ishlatmaydi, lekin load average'ga qo'shiladi"
     answer: 3
     explain: "Linux load average ishga tayyor (R) va uzilmaydigan uyquda (D) turgan task'larni sanaydi. Shuning uchun disk sekinlashganda CPU bo'sh bo'lsa ham load o'sadi. Tekshirish: `ps -eo pid,stat,wchan:25,comm | awk '$2 ~ /^D/'` va `/proc/<pid>/stack`. Yangilanish oralig'i va hyper-threading bu farqni bermaydi (34-darsda load average batafsil)."
   - q: "Terminalda uzoq buyruq ishlayotganda Ctrl+Z bosildi, jarayon `T` holatiga o'tdi. Uni qanday davom ettirish mumkin?"
     options:
-      - "SIGCONT yuborish (`fg`, `bg` yoki `kill -CONT <pid>`): T holati job control signal'i bilan to'xtatilgan degani"
-      - "Faqat `kill -9`: to'xtatilgan jarayonni davom ettirib bo'lmaydi"
-      - "Faqat qayta boshlash kerak: T - jarayon o'lgan holati"
-      - "Hech narsa qilmaslik kerak, kernel o'zi bir necha soniyadan keyin davom ettiradi"
+      - "SIGCONT yuborish: `fg`, `bg` yoki `kill -CONT <pid>`"
+      - "Faqat `kill -9`: to'xtatilgan jarayon davom ettirilmaydi"
+      - "Qayta ishga tushirish: `T` - jarayon tugaganini bildiradi"
+      - "Kutish kifoya: kernel uni bir necha soniyada o'zi uyg'otadi"
     answer: 0
     explain: "Ctrl+Z terminal drayveri SIGTSTP yuboradi; jarayon T holatiga o'tadi va SIGCONT kelguncha CPU olmaydi. `fg` va `bg` shell tomonidan SIGCONT yuboradi. T o'lim emas, kernel o'zi qaytarmaydi, `kill -9` esa uni o'ldiradi."
   - q: "`ps` da bir nechta `Z` (`<defunct>`) qator bor. Ular haqida to'g'ri gap qaysi?"
     options:
-      - "Ular xotira va CPU'ni to'liq ushlab turadi, `kill -9` bilan tozalanadi"
-      - "Ular ishlayotgan jarayonlar, faqat nomi o'zgargan"
-      - "Ular allaqachon tugagan; faqat PID va exit status yozuvi qolgan va uni ota jarayon `wait()` bilan olishi (yoki ota o'lishi) kerak"
-      - "Ular uzilmaydigan uyquda turibdi"
+      - "Ular xotira va CPU'ni to'liq ushlab turadi, `kill -9` bilan tozalash kerak"
+      - "Ular ishlayotgan jarayonlar: `exec` paytida nomi vaqtincha `<defunct>` bo'ladi"
+      - "Ular tugagan: faqat PID va exit status yozuvi qolgan, ota `wait()` qilishi kerak"
+      - "Ular uzilmaydigan uyquda: I/O tugashi bilan o'zlari ishlashda davom etadi"
     answer: 2
     explain: "Zombie o'lgan jarayon: kodi, xotirasi, fd'lari yo'q, faqat `task_struct`ning kichik qismi va exit status qolgan, ota `wait()` qilmaguncha. `kill -9` yordam bermaydi (o'ldiriladigan narsa yo'q). Ota'ni to'g'ri `wait` qildiring yoki ota'ni to'xtating: u o'lsa zombie PID 1 ga o'tadi va yig'iladi (20-dars)."
   - q: "`ps -eo pid,stat,comm` da servis `Ssl` belgilari bilan turibdi. Bu nimani bildiradi?"
     options:
-      - "S - stopped, s - swap'da, l - locked"
-      - "S - interruptible sleep (hodisa kutmoqda), s - session leader, l - ko'p thread'li"
-      - "Uchala harf ham uyqu turlari: S oddiy, s - chuqur, l - uzoq"
-      - "Jarayon ishlayapti (S - start), shell ichida (s), log yozmoqda (l)"
+      - "S - stopped, s - swap'ga chiqarilgan, l - xotirada qulflangan"
+      - "S - interruptible sleep, s - session leader, l - ko'p thread"
+      - "S - uyqu, s - chuqur uyqu, l - juda uzoq davom etayotgan uyqu"
+      - "S - ishga tushgan, s - shell ichida, l - log faylga yozayotgan"
     answer: 1
     explain: "Birinchi harf asosiy holat, keyingilari qo'shimcha belgilar: `s` - session leader, `l` - `CLONE_THREAD` bilan ko'p thread'li, `<` va `N` - priority, `L` - xotirada qulflangan sahifalar, `+` - foreground process group. Node.js servisning `Ssl` bo'lishi odatiy: uxlayapti (epoll'da hodisa kutmoqda), thread pool bor."
   - q: "`ps` da 'sleep' jarayoni `t` holatida, `/proc/<pid>/status` da `TracerPid: 4812` ko'rinadi. Nima bo'lgan?"
     options:
-      - "Jarayon Ctrl+Z bilan to'xtatilgan"
-      - "Jarayonni OOM killer belgilagan"
-      - "Boshqa jarayon (4812, masalan gdb yoki strace) uni ptrace bilan kuzatmoqda va hozir tracing stop'da"
-      - "Jarayon zombie bo'lib, uni 4812 ota yig'ayapti"
+      - "Jarayon Ctrl+Z bilan to'xtatilgan: 4812 - uni to'xtatib qo'ygan shell'ning PID'i"
+      - "Jarayonni OOM killer belgilab qo'ygan: 4812 - uning navbatdagi qurbonining raqami"
+      - "4812 (masalan gdb yoki strace) uni ptrace orqali to'xtatib turibdi"
+      - "Jarayon zombie bo'lgan: 4812 - uni hozir `wait` qilayotgan ota"
     answer: 2
     explain: "Kichik `t` - debugger yoki tracer to'xtatgan holat (Linux 2.6.33 dan), katta `T` esa job control signal'i bilan to'xtatish. `TracerPid` shu kuzatuvchining PID'i. Debuggerni ajratsangiz (detach) jarayon davom etadi. Production'da `gdb -p` bilan ulanib qo'yib ketilgan jarayon xizmatni qotirib qo'yishi mumkin."
   - q: "`dd oflag=direct` yozayotganda 8 ta namuna olindi: 6 tasida `D`, 2 tasida `R`. Bu natijadan qanday xulosa to'g'ri?"
     options:
-      - "Jarayon vaqtining ko'p qismini disk kutishda o'tkazadi (I/O-bound): holat namunalari vaqt ulushining statistik bahosi"
-      - "Jarayon xatolikka uchragan, chunki D holati faqat nosozlikda bo'ladi"
-      - "Jarayonni 6 marta qayta ishga tushirish kerak"
-      - "Namunalar hech narsani bildirmaydi, faqat `strace` ishonchli"
+      - "Jarayon vaqtining katta qismini disk kutishda o'tkazadi, ya'ni u I/O-bound"
+      - "Jarayon nosoz: `D` holati faqat disk yoki drayver xatosida paydo bo'ladi"
+      - "Jarayon CPU-bound: `D` holati diskdan emas, CPU navbatidan kutishni bildiradi"
+      - "Xulosa chiqmaydi: 8 ta namunadagi holat tasodifiy, vaqt ulushini bermaydi"
     answer: 0
     explain: "Davriy `ps` suratlari jarayon vaqtini qaysi holatda o'tkazayotganining statistik bahosini beradi. D ulushi yuqori bo'lsa jarayon I/O kutadi, R yuqori bo'lsa CPU kerak. D normal holat: sinxron disk yozish aynan shunday ko'rinadi. Faqat uzoq (daqiqalab) D bo'lsa va WCHAN o'zgarmasa muammo."
 task:

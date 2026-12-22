@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Ousterhout ta'rifiga ko'ra, quyidagilardan qaysi biri \"cognitive load\" belgisiga eng aniq misol?"
     options:
-      - "Funksiya 80 qatordan iborat"
-      - "Funksiyani to'g'ri chaqirish uchun dasturchi u global konfiguratsiyadagi uchta bayroqqa bog'liqligini va chaqiruvdan oldin keshni tozalash kerakligini bilishi shart"
-      - "Funksiya O(n log n) vaqtda ishlaydi"
-      - "Funksiya uchta faylda import qilingan"
+      - "Funksiya 80 qatordan iborat bo'lib, barcha qadamlar ichida ketma-ket va ochiq yozib chiqilgan"
+      - "Uni chaqirishdan oldin uchta global bayroqni tekshirish va keshni tozalash zarurligini bilish shart"
+      - "Funksiya O(n log n) vaqtda ishlaydi va katta massivlarda boshqa funksiyalardan sezilarli sekin"
+      - "Funksiya uchta turli faylda import qilingan va har birida bir xil hujjatlangan tarzda ishlatiladi"
     answer: 1
     explain: "Cognitive load - vazifani bajarish uchun dasturchi bilishi va boshida ushlab turishi kerak bo'lgan ma'lumot miqdori. Yashirin bayroqlar va chaqiruv tartibi aynan shunday yuk. Qatorlar soni faqat ba'zan bunga olib keladi, Big-O esa umuman boshqa o'lchov."
   - q: "Jamoa \"kodni qisqartirish\" uchun barcha o'zgaruvchilarni bir-ikki harfli qildi va qatorlar soni 30% kamaydi. O'qish narxi haqida nima deyish mumkin?"
     options:
-      - "O'qish narxi kamaydi, chunki o'qiladigan matn qisqardi"
-      - "O'zgarish yo'q, nomlar faqat kosmetika"
-      - "Faqat yangi dasturchilar uchun narx oshdi, tajribalilar uchun kamaydi"
-      - "Ko'pincha narx oshadi: o'quvchi har bir qisqa nomning ma'nosini kontekstdan tiklab, boshida ushlab turishi kerak"
+      - "O'qish narxi kamaydi, chunki o'qiladigan matn 30% qisqardi va ko'z bir ekranda ko'proq mantiqni qamraydi"
+      - "O'qish narxi o'zgarmadi, chunki nomlar faqat kosmetika, o'quvchi esa kodning tuzilishi va mantig'ini o'qiydi"
+      - "Narx faqat yangi dasturchilar uchun oshdi, tajribalilar uchun esa qisqa nomlar o'qishni ancha tezlashtirdi"
+      - "Ko'pincha narx oshadi: o'quvchi har bir qisqa nomning ma'nosini kontekstdan tiklab, yodida tutishi kerak"
     answer: 3
     explain: "Kognitiv yuk belgilar soni bilan emas, o'quvchi tiklashi va eslab qolishi kerak bo'lgan ma'lumot bilan o'lchanadi. Qisqa, lekin ma'nosiz nomlar bu yukni o'quvchiga o'tkazadi. Kichik scope'dagi `i` kabi istisnolar bor, lekin umumiy qoida shu."
   - q: "Quyidagi holatlardan qaysi biri \"unknown unknowns\" ga misol?"
     options:
-      - "Yangi maydon qo'shilganda uni yana bitta joyda (eksport moduli) yangilash kerakligini kod hech qanday tarzda ko'rsatmaydi va buni faqat production'dagi xato ochib beradi"
-      - "Funksiya nomi juda uzun"
-      - "Dasturchi TypeScript generiklarini yaxshi bilmaydi"
-      - "Testlar sekin ishlaydi"
+      - "Yangi maydonni eksport modulida ham yangilash kerakligini kod hech qanday ko'rsatmaydi"
+      - "Funksiya nomi juda uzun va har safar uni o'qib, nima qilishini eslab qolish uchun vaqt ketadi"
+      - "Dasturchi TypeScript generiklarini yaxshi bilmasligini biladi va ularni o'rganishi kerakligini tushunadi"
+      - "Testlar juda sekin ishlashi ma'lum, lekin jamoa buning aniq sababini hali o'lchab ko'rmagan"
     answer: 0
     explain: "Unknown unknowns - nimani bilmasligingizni ham bilmaysiz. O'zgarish uchun qaysi joylarga tegish kerakligi koddan ko'rinmaydi. Ousterhout buni uchta belgidan eng xavflisi deydi, chunki uni hatto ehtiyotkor dasturchi ham sezmaydi."
   - q: "Nima uchun `strict` TypeScript va aniq tiplar o'qish narxini kamaytiradi, garchi kod qatorlari ko'paysa ham?"
     options:
-      - "Chunki kompilyator kodni tezroq ishlatadi"
-      - "Chunki tiplar linter qoidalarini o'chiradi"
-      - "Chunki tip o'quvchi aks holda chaqiruvchi kod, bazaning sxemasi yoki muallifdan so'rab bilib olishi kerak bo'lgan savollarga javobni shu joyning o'zida beradi"
-      - "Chunki tiplar kodni qisqaroq qiladi"
+      - "Chunki aniq tiplar kompilyatorga runtime'da tezroq ishlaydigan va o'qilishi oson JavaScript yaratishga imkon beradi"
+      - "Chunki tiplar yozilgach ko'p linter qoidalari keraksiz bo'ladi va o'quvchi kamroq ogohlantirishni o'qib chiqadi"
+      - "Chunki tip o'quvchi aks holda boshqa joylardan qidirishi kerak bo'lgan javobni shu yerda beradi"
+      - "Chunki har bir tip uchun runtime tekshiruv avtomatik qo'shiladi va o'quvchi xato holatlarini o'ylamasa ham bo'ladi"
     answer: 2
     explain: "Tip - bu lokal hujjat. U o'quvchini boshqa joylarga sakrashdan qutqaradi va ma'lumot shaklini boshida ushlab turish ehtiyojini kamaytiradi. Runtime tezligiga tiplar ta'sir qilmaydi."
   - q: "Funksiyani 15 ta 3 qatorli yordamchi funksiyaga bo'lgandan keyin jamoa o'qish qiyinlashganidan shikoyat qildi. Eng ehtimolli sabab nima?"
     options:
-      - "Yordamchi funksiyalar yetarlicha qisqa emas"
-      - "Bo'lish o'quvchini ko'p joylarga sakrashga va har bir yordamchining nimaga bog'liqligini bir vaqtda eslab qolishga majbur qildi, ya'ni lokallik yo'qoldi"
-      - "Funksiyalar alfavit tartibida joylashtirilmagan"
-      - "Jamoa clean code'ni bilmaydi"
+      - "Yordamchilar hali ham yetarlicha qisqa emas, ularni bir qatorli funksiyalargacha yana maydalash kerak edi"
+      - "O'quvchi bog'liq mantiqni ko'p joylarga sakrab yig'ishga majbur bo'ldi: lokallik yo'qoldi"
+      - "Yordamchilar alifbo tartibida joylashtirilmagani uchun o'quvchi kerakli funksiyani fayldan topa olmayapti"
+      - "Jamoa clean code tamoyillarini yaxshi o'zlashtirmagan va kichik funksiyalarni o'qishga hali ko'nikmagan"
     answer: 1
     explain: "Bo'lish o'z-o'zidan yukni kamaytirmaydi. Agar yordamchilar bir-biriga chambarchas bog'liq bo'lsa, o'quvchi baribir hammasini bir vaqtda boshida ushlashi kerak, lekin endi ular turli joyda. Bu 20-darsdagi Martin va Ousterhout bahsining markaziy nuqtasi."
 task:

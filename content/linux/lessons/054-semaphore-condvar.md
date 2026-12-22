@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Consumer `pthread_cond_wait(&cv, &m)` ni predicate tekshirmasdan chaqiradi. Producer esa consumer kelishidan oldin `signal` yubordi. Natija?"
     options:
-      - "Signal xotirada saqlanadi va consumer kelganda darhol uyg'onadi"
-      - "Consumer abadiy uxlaydi: condvar signal'ni eslab qolmaydi, kutuvchi bo'lmaganda signal yo'qoladi. Holat o'zgaruvchisini (predicate) tekshirish shart"
-      - "`pthread_cond_wait` xato bilan qaytadi"
-      - "Kernel avtomatik qayta signal yuboradi"
+      - "Signal condvar ichida saqlanib qoladi va consumer kelganda uni darhol uyg'otadi"
+      - "Consumer abadiy uxlashi mumkin: kutuvchi yo'q paytda yuborilgan signal yo'qoladi"
+      - "`pthread_cond_wait` o'tkazib yuborilgan signal'ni sezib, darhol xato kodi qaytaradi"
+      - "Kernel yetkazilmagan signal'ni eslab qolib, consumer kelgach qayta yuboradi"
     answer: 1
     explain: "Condvar'da xotira yo'q: signal faqat o'sha paytda kutayotgan oqimlarni uyg'otadi. Real dastur `timeout 3` bilan 124 kod bilan o'ldirildi va gdb `___pthread_cond_wait`da turgan consumer'ni ko'rsatdi. Semaphore'dan farqi: u hisoblagichda 'eslab qoladi'."
   - q: "Nega `pthread_cond_wait` doim `while (!ready) wait(...)` ichida bo'lishi kerak, `if (!ready)` yetmaydi?"
     options:
-      - "`while` tezroq ishlaydi"
-      - "Kompilyator `if`ni olib tashlaydi"
-      - "Faqat C++'da kerak"
-      - "Uyg'ongan oqim shart hali ham to'g'ri ekaniga kafolat yo'q: POSIX spurious wakeup'ga ruxsat beradi va boshqa oqim shartni uyg'onishdan oldin o'zgartirishi (broadcast, 'o'g'irlangan' signal) mumkin"
+      - "`while` kutishni tezlashtiradi: u `if` ga qaraganda kamroq context switch qiladi"
+      - "Kompilyator `wait` oldidagi `if` ni optimallashtirib olib tashlashi mumkin"
+      - "`if` C'da yetadi, sikl C++ dagi exception'lar sabab uyg'onishlar uchun kerak"
+      - "Uyg'onganda shart kafolatsiz: spurious wakeup bor, boshqa oqim ham o'zgartiradi"
     answer: 3
     explain: "Uyg'onish 'shart bajarildi' degani emas, 'qayta tekshir' degani. Mutex qayta olingandan keyin shart qayta tekshirilishi kerak. Sikl shu uchun. Tezlik, kompilyator va til bilan bog'liq emas."
   - q: "Ikkita consumer bir condvar'da `go` bayrog'ini kutmoqda. Producer `go = 1` qo'yib `pthread_cond_signal` chaqirdi. Laboratoriyada 8 yo'ldan 2 tasi qotib qoldi. Nega va nima qilish kerak?"
     options:
-      - "`signal` faqat bitta kutuvchini uyg'otadi; ikkinchisi abadiy kutadi. Shart hammaga tegishli bo'lsa `broadcast` kerak"
-      - "Mutex yetishmaydi: ikkinchi mutex qo'shish kerak"
-      - "Consumer'lar `while`siz yozilgan"
-      - "Laboratoriya modelining xatosi: real dasturda hammasi uyg'onadi"
+      - "`signal` bitta kutuvchini uyg'otadi; shart hammaga tegishli bo'lsa `broadcast` kerak"
+      - "Bitta mutex yetmaydi: har bir consumer uchun alohida mutex ajratish kerak"
+      - "Consumer'lar `while`siz yozilgan: `signal` kelsa ular shartni qayta tekshirmaydi"
+      - "Bu laboratoriya modelining xatosi: real dasturda `signal` ikkalasini ham uyg'otadi"
     answer: 0
     explain: "Model va real semantika bir xil: `signal` ko'pi bilan bitta kutuvchini uyg'otadi. Ikkala consumer ham kutayotgan yo'llarda ikkinchisi qoladi. Consumer'lar `while` bilan yozilgan edi, mutex ham bor edi. `broadcast` bilan qotgan yo'l 0."
   - q: "Bounded buffer'da producer avval mutex semaphore'ini, keyin `empty` semaphore'ini kutadi (`wait(mtx); wait(empty)`). Consumer ham `wait(mtx); wait(full)`. Buffer to'lganda nima bo'ladi?"
     options:
-      - "Producer navbatni bo'shatib, davom etadi"
-      - "Consumer `empty` semaphore'ini avtomatik oshiradi"
-      - "Producer `empty`ni kutadi va mutex'ni ushlab turadi; consumer mutex'ni ololmaydi va hech qachon `empty`ni to'ldirmaydi: deadlock"
-      - "Hech narsa: semaphore tartibi muhim emas"
+      - "Producer `empty` da uxlaganda mutex avtomatik bo'shaydi va consumer davom etadi"
+      - "Consumer `full` ni olishi bilan `empty` o'zi oshadi va producer uyg'onib ketadi"
+      - "Producer mutex'ni ushlab `empty` ni kutadi, consumer mutex'ni ololmaydi: deadlock"
+      - "Deadlock bo'lmaydi: semaphore'larni qaysi tartibda kutish natijaga ta'sir qilmaydi"
     answer: 2
     explain: "Laboratoriyada 48 yo'ldan 16 tasi qotib qoldi. Kutadigan semaphore'larni (`empty`, `full`) har doim mutex'dan oldin olish kerak: avval 'joy bormi' kutiladi, keyin qisqa critical section uchun mutex olinadi. Kutish paytida lock ushlab turish deadlock tayyorlaydi."
   - q: "Node.js servisingiz 1000 ta mijozga bir vaqtda DB so'rovi yuborib, DB ulanishlari tugab qolmoqda (limit 20). Qaysi sinxronizatsiya mexanizmi mos?"
     options:
-      - "Mutex: so'rovlarni ketma-ket bajarish"
-      - "Hisoblagichli semaphore (sig'imi 20): `acquire` navbatga qo'yadi, `release` keyingisini ishga tushiradi"
-      - "Condition variable: 20 so'rovdan keyin hammani uyg'otish"
-      - "`Atomics.wait` event loop'da"
+      - "Mutex: so'rovlarni bittadan bajarish, shunda ulanish limiti buzilmaydi"
+      - "Sig'imi 20 bo'lgan counting semaphore: ortig'i `release` bo'lguncha navbatda"
+      - "Condition variable: 20 ta so'rov yig'ilgach `broadcast` bilan hammasini uyg'otish"
+      - "Event loop'da `Atomics.wait`: ulanish bo'shaguncha asosiy oqimni kutdirib turish"
     answer: 1
     explain: "Counting semaphore resurs sonini cheklaydi: 20 tagacha parallel, qolgani navbatda. Darsdagi misolda 10 so'rov, limit 3: bir vaqtda eng ko'pi 3, jami 81 ms (4 to'lqin). Mutex 20 emas, 1 ga cheklaydi. `Atomics.wait` event loop'ni bloklaydi."
   - q: "`strace -f -c -e trace=futex` 12 ta element uzatuvchi semaphore'li producer-consumer dasturida atigi 14 ta futex chaqiruvi ko'rsatdi. Bu nimani bildiradi?"
     options:
-      - "Semaphore'lar kernel'dan butunlay mustaqil"
-      - "Har `sem_wait` kernel'ga chiqadi, lekin strace ko'pini yashiradi"
-      - "Dastur noto'g'ri ishlayapti"
-      - "`sem_wait` va `sem_post` hisoblagich bo'lsa user space'da atomik amal bilan o'tadi, kernel'ga (futex) faqat hisoblagich nol bo'lib, kutish yoki uyg'otish kerak bo'lganda chiqiladi"
+      - "Semaphore kernel'dan butunlay mustaqil: kutish ham user space'da spin bilan bo'ladi"
+      - "Har `sem_wait` kernel'ga chiqadi, lekin strace takroriy chaqiruvlarning ko'pini yashiradi"
+      - "Elementlarning bir qismi yo'qolgan: 12 elementga kamida 24 ta futex bo'lishi kerak edi"
+      - "Kernel'ga (futex) faqat kutish yoki uyg'otish kerak bo'lganda chiqiladi"
     answer: 3
     explain: "Linux'da glibc semaphore'i futex ustiga qurilgan: raqobatsiz yoki hisoblagich musbat bo'lganda hammasi user space'da. 14 chaqiruv kutish va uyg'otish paytlari hamda thread'lar tugashini kutish. Semaphore kernel'siz emas, lekin kernel'ga faqat zarur bo'lganda murojaat qiladi."
 task:

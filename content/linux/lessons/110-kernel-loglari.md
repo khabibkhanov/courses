@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "Node.js servisi `exit code 137` bilan to'xtadi, ilova logida esa xato yo'q. Nega ilova hech narsa yozmadi va sababni qayerdan qidirish kerak?"
     options:
-      - "Node.js loglarni faqat `stderr` ga yozadi, shuning uchun `stdout` ni qidirish kerak"
-      - "137 - Node.js'ning ichki xato kodi, `node --trace-exit` bilan qayta ishga tushirish kerak"
-      - "137 = 128 + 9: jarayonni SIGKILL o'ldirgan. SIGKILL'ni ushlab bo'lmaydi va `exit` handler ham ishlamaydi, shuning uchun guvoh faqat kernel: `dmesg` dagi `Killed process` satri"
-      - "Jarayon xotira to'lgani uchun o'zi to'xtagan, `process.memoryUsage()` log'ini qidirish kerak"
+      - "Node xatolarni buferlab qoldirgan: log fayl oxirini `stderr` oqimidan qidirish kerak"
+      - "137 Node'ning ichki fatal xato kodi: `--trace-exit` flag'i bilan qayta ishga tushirish kerak"
+      - "137 = 128 + 9: SIGKILL'ni ushlab bo'lmaydi, shuning uchun uning izini `dmesg` dan qidirish kerak"
+      - "V8 heap to'lib, jarayon jim chiqib ketgan: `process.memoryUsage()` chiqishini log'dan qidirish kerak"
     answer: 2
-    explain: "Chiqish kodi 128 + signal raqami: 137 = 128 + 9 (SIGKILL). SIGKILL va SIGSTOP ushlanmaydi, handler chaqirilmaydi, shuning uchun ilova o'zining o'limini yoza olmaydi. OOM killer yuborgan bo'lsa, kernel ring buffer'da `Killed process PID (nom)` va undan oldingi hisobot qoladi. Birinchi va to'rtinchi variantlar mexanizmni noto'g'ri tushunadi, ikkinchisi to'qima."
+    explain: "Chiqish kodi 128 + signal raqami: 137 = 128 + 9 (SIGKILL). SIGKILL va SIGSTOP ushlanmaydi, handler chaqirilmaydi, shuning uchun ilova o'zining o'limini yoza olmaydi. OOM killer yuborgan bo'lsa, kernel ring buffer'da `Killed process PID (nom)` va undan oldingi hisobot qoladi. 137 Node'ning ichki xato kodi emas, V8 heap to'lishi esa jim emas, `heap out of memory` xabari bilan tugaydi."
   - q: "OOM hisobotidagi `oom-kill:constraint=CONSTRAINT_MEMCG,...,oom_memcg=/l110,task_memcg=/l110,...` satri nimani bildiradi?"
     options:
-      - "OOM butun mashinada emas, `/l110` memory cgroup'ning chegarasi oshgani uchun chaqirilgan va qurbon shu cgroup ichidan tanlangan"
-      - "Mashinada xotira tugagan, `/l110` esa qurbon bo'lgan jarayonning papkasi"
-      - "Kernel NUMA tugunlarida xotira topolmagan (`CONSTRAINT_MEMCG` - NUMA turi)"
-      - "`l110` - disk bo'limi, u to'lib qolgan"
+      - "`/l110` cgroup chegarasi oshgan va qurbon shu cgroup ichidan tanlangan"
+      - "Butun mashinada xotira tugagan, `/l110` esa qurbon dasturi turgan katalog"
+      - "NUMA tugunida xotira tugagan: `MEMCG` kernel'ning tugun siyosati turi"
+      - "`/l110` disk bo'limi to'lgan, shuning uchun swap'ga joy topilmagan"
     answer: 0
     explain: "`CONSTRAINT_MEMCG` memory cgroup chegarasi oshganini bildiradi, `oom_memcg` esa qaysi cgroup chegarasi oshganini. Global holatda `CONSTRAINT_NONE` bo'ladi. Qurbon faqat shu cgroup ichidagi jarayonlar orasidan tanlanadi, tashqi jarayonlar (nginx, postgres) tegilmaydi. NUMA uchun `CONSTRAINT_MEMORY_POLICY` va `CONSTRAINT_CPUSET` bor, disk xotira OOM'iga aloqasiz."
   - q: "Tasks state jadvalida jarayonning `rss` ustuni 18313, sahifa 4 kB. `Killed process` satridagi `anon-rss + file-rss` bilan taqqoslash uchun nechta kB bilan solishtiriladi?"
     options:
-      - "18313 kB, chunki jadval kB'da"
-      - "18313 / 4 = 4578 kB"
-      - "18313 MB, chunki rss megabaytda"
-      - "18313 x 4 = 73252 kB, chunki jadvalning xotira qiymatlari sahifalarda (`memory values in pages`), `Killed process` esa kB'da"
+      - "18313 kB bilan: jadvaldagi hamma xotira ustunlari kB'da beriladi"
+      - "4578 kB bilan: sahifadan kB'ga o'tish uchun 18313 ni 4 ga bo'lish kerak"
+      - "18313 MB bilan: `rss` ustuni jadvalda megabaytda yaxlitlab yoziladi"
+      - "73252 kB bilan: jadvaldagi `rss` 4 kB'lik sahifalarda sanaladi"
     answer: 3
     explain: "Jadval sarlavhasi `Tasks state (memory values in pages)` deb aytadi: rss, rss_anon, rss_file, total_vm sahifalarda. 18313 x 4 = 73252 kB, bu `anon-rss:65140kB` + `file-rss:8112kB` yig'indisiga teng (65140 + 8112 = 73252). `pgtables_bytes` esa baytlarda. Boshqa variantlar birlikni xato qo'yadi."
   - q: "`dmesg -T` ko'rsatgan vaqt (`Tue Dec 15 18:12:39 2026`) nega har doim ishonchli emas?"
     options:
-      - "`-T` vaqti soat kesishmasi (timezone) tufayli har doim 1 soat siljiydi"
-      - "Kernel vaqt tamg'asi boot'dan beri monotonik soniyalar; `dmesg` uni joriy vaqtga aylantiradi, lekin manba suspend/resume'dan keyin yangilanmaydi, shuning uchun aylantirish noaniq bo'lishi mumkin"
-      - "`-T` faqat root uchun ishlaydi va boshqalarga taxminiy vaqt beradi"
-      - "Ring buffer vaqtni faqat kunlarda saqlaydi"
+      - "`-T` UTC vaqtini server timezone'isiz chiqarib, har doim bir necha soatga siljitadi"
+      - "U boot'dan beri soatdan hisoblanadi va suspend/resume'dan keyin siljib qolishi mumkin"
+      - "`-T` root bo'lmaganlarga aniq vaqtni yashirib, taxminiy yaxlitlangan qiymat beradi"
+      - "Ring buffer'da vaqt tamg'asi yo'q: `-T` o'qilgan paytdagi soatni qo'shib chiqaradi"
     answer: 1
     explain: "Ring buffer'da `[ 3682.459069 ]` kabi boot'dan beri sekundlar turadi. man dmesg: `-T` da vaqt manbai suspend/resume'dan keyin yangilanmaydi, tuzatish faqat oxirgi resume'dan keyingi xabarlar uchun ishlaydi. Server'larda suspend kam, lekin VM'ni pauza qilish yoki hibernate bu xatoni beradi. Shuning uchun muhim hodisaning aniq vaqti uchun monotonik raqamni ilova logi bilan solishtiring."
   - q: "`kernel.printk = 4 4 1 7` (birinchi son `console_loglevel`). `warn` (daraja 4) xabari konsolga chiqadimi va `dmesg` ko'radimi?"
     options:
-      - "Konsolga chiqmaydi (faqat 3 va undan kichik, ya'ni `err` va undan jiddiyroq darajalar chiqadi), ammo ring buffer'ga yoziladi va `dmesg` da ko'rinadi"
-      - "Konsolga ham, `dmesg` ga ham chiqmaydi"
-      - "Konsolga chiqadi, lekin `dmesg` ko'rmaydi"
-      - "Faqat `dmesg` ko'radi, agar `dmesg_restrict` 0 bo'lsa"
+      - "Konsolga chiqmaydi, lekin ring buffer'ga yoziladi va `dmesg` ko'radi"
+      - "Konsolga chiqmaydi va ring buffer'ga ham yozilmaydi, `dmesg` ko'rmaydi"
+      - "Konsolga chiqadi, ammo ring buffer'ga yozilmagani uchun `dmesg` ko'rmaydi"
+      - "Konsolga ham chiqadi, `dmesg` ham ko'radi: daraja 4 chegaraga teng"
     answer: 0
     explain: "`console_loglevel` faqat konsolga chiqarishni filtrlaydi: undan yuqori ustuvorlikdagi (kichik raqamli) xabarlar chiqadi. Ring buffer hamma darajani saqlaydi, shuning uchun `dmesg` `warn` va `info` ni ham ko'rsatadi (`-l` bilan siz o'zingiz filtrlaysiz). `dmesg_restrict` bu yerda boshqa masala: oddiy foydalanuvchi o'qiy oladimi (`CAP_SYSLOG`)."
   - q: "`/proc/sys/kernel/tainted` qiymati 4609. Kernel nima uchun tainted?"
     options:
-      - "Faqat bitta sabab: 4609-chi bit"
-      - "Faqat proprietary modul (`P`) yuklangan"
-      - "`G`, `W` va `O`: GPL modul, ogohlantirish va sinov moduli"
-      - "4609 = 1 + 512 + 4096: bit 0 (`P`, proprietary modul), bit 9 (`W`, kernel `WARNING` chiqargan) va bit 12 (`O`, out-of-tree modul)"
+      - "Faqat bitta sabab: qiymat 4609-raqamli taint bayrog'ini bildiradi"
+      - "Faqat proprietary modul (`P`): qolgan raqamlar modulning identifikatori"
+      - "`G`, `W`, `O`: GPL modul yuklangan, warning chiqqan va sinov moduli bor"
+      - "`P`, `W`, `O`: 1 + 512 + 4096, ya'ni 0, 9 va 12-bitlar yoqilgan holat"
     answer: 3
     explain: "Qiymat bitmaska: 4609 = 4096 + 512 + 1. Bitlar 12, 9 va 0 yoqilgan, jadvaldan: `O`, `W`, `P`. Kernel'ning xatolik matnida bu `Tainted: P        W  O` ko'rinishida chiqadi. 0 esa tainted emasligini bildiradi (`Not tainted`). `G` bit 0 o'chiq bo'lsa chiqadigan belgi, sabab emas."
   - q: "Server qotib qoldi: ko'p jarayon `D` (uninterruptible) holatda, SSH ishlayapti. SysRq orqali shu jarayonlar ro'yxatini kernel logiga qanday chiqarish mumkin va nega bu `echo c` yoki `echo b` dan xavfsiz?"
     options:
-      - "`echo b > /proc/sysrq-trigger`: bu bloklangan jarayonlarni ko'rsatadi"
-      - "`echo w > /proc/sysrq-trigger`: bloklangan (uninterruptible) jarayonlarni va ularning stack'ini `dmesg` ga yozadi, mashinaga zarar yetkazmaydi; `c` crash qiladi, `b` esa sync qilmasdan reboot qiladi"
-      - "`echo f > /proc/sysrq-trigger`: bu `D` holatdagi jarayonlarni o'ldiradi"
-      - "SysRq faqat klaviaturadan ishlaydi, `/proc/sysrq-trigger` mavjud emas"
+      - "`echo b`: bloklangan jarayonlarni backtrace bilan ko'rsatib, hech narsani to'xtatmaydi"
+      - "`echo w`: D holatdagilarni stack'i bilan `dmesg` ga yozadi, mashinaga zarar yetkazmaydi"
+      - "`echo f`: D holatdagi jarayonlarni logga yozib, keyin xavfsiz tugatib chiqadi"
+      - "Iloji yo'q: SysRq faqat fizik klaviaturadan ishlaydi, SSH orqali chaqirib bo'lmaydi"
     answer: 1
     explain: "`w` uninterruptible holatdagi tasklarni dump qiladi, `m` xotira, `l` hamma CPU backtrace, `t` hamma tasklar. `c` crash (kdump uchun), `b` darhol reboot, `f` OOM killer'ni chaqiradi. `/proc/sysrq-trigger` ga yozish admin uchun doim ruxsat etilgan, `/proc/sys/kernel/sysrq` esa faqat klaviatura orqali chaqiruvni cheklaydi. Eslatma: bu mashina kernel'ida `CONFIG_MAGIC_SYSRQ` yoqilmagan, shuning uchun u yerda bu fayl yo'q."
 task:

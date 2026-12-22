@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "fibMemo(30) 59 marta chaqirildi, fibNaive(30) esa 2 692 537 marta. Farqning sababi nima?"
     options:
-      - "Memoization rekursiyani siklga almashtirib, chaqiruvlarni yo'q qiladi"
-      - "Har bir n uchun natija bir marta hisoblanadi va saqlanadi, keyingi so'rovlar jadvaldan olinadi"
-      - "Memoization Map ishlatgani uchun har bir chaqiruv O(1) dan tez ishlaydi"
-      - "Memoization faqat juft n lar uchun hisoblaydi"
+      - "Memoization rekursiyani siklga aylantirib, chaqiruvlar zanjirini yo'q qiladi"
+      - "Har bir n uchun natija bir marta hisoblanadi, keyin u jadvaldan olinadi"
+      - "Memoization `Map` tufayli har bir chaqiruvni O(1) dan ham tez bajaradi"
+      - "Memoization juft n larni hisoblab, toqlarini ulardan chiqarib oladi"
     answer: 1
-    explain: "Fibonacci uchun turli holatlar faqat n + 1 ta (0 dan n gacha). Memoization har birini bir marta hisoblaydi, qolgan chaqiruvlar kesh'dan javob qaytaradi: 2n - 1 chaqiruv. Birinchi variant noto'g'ri: memoization rekursiyani saqlab qoladi, siklga o'tish tabulation. Uchinchisi chaqiruv narxi haqida, sonini o'zgartirmaydi."
+    explain: "Fibonacci uchun turli holatlar faqat n + 1 ta (0 dan n gacha). Memoization har birini bir marta hisoblaydi, qolgan chaqiruvlar kesh'dan javob qaytaradi: 2n - 1 chaqiruv. Memoization rekursiyani saqlab qoladi, siklga o'tish esa tabulation. `Map` tezligi chaqiruv narxiga tegishli, chaqiruvlar sonini o'zgartirmaydi."
   - q: "Quyidagilardan qaysi biri DP uchun mos emas, chunki kichik masalalar takrorlanmaydi?"
     options:
-      - "Merge sort: massivni ikkiga bo'lib, har bir yarmini alohida saralash"
-      - "Pascal uchburchagida C(n, k) hisoblash"
-      - "Fibonacci sonini rekursiv formula bilan hisoblash"
-      - "Zinapoyaga chiqish usullari sonini hisoblash"
+      - "Merge sort: har bir yarmini alohida saralash"
+      - "Pascal uchburchagi orqali C(n, k) ni hisoblash"
+      - "Fibonacci sonini rekursiv formula bilan topish"
+      - "Zinapoyaga chiqish usullari sonini hisoblab chiqish"
     answer: 0
     explain: "Merge sort'da chap va o'ng yarmi har xil elementlardan iborat, bir xil kichik masala ikki marta uchramaydi: bu divide and conquer (33-dars), keshlash foyda bermaydi. Qolgan uchala masalada ham F(n) = F(n-1) + F(n-2) kabi o'tishlar bir xil kichik masalalarga qayta-qayta murojaat qiladi."
   - q: "fibMemoMod(200000) RangeError berdi, fibLoopMod(200000) esa javob qaytardi. Nega?"
     options:
-      - "Map 200000 ta kalitni saqlay olmaydi"
-      - "Siklda modul amali bor, rekursiyada yo'q"
-      - "Rekursiya chuqurligi n ga teng: call stack to'ladi; sikl esa stack ishlatmaydi"
-      - "Rekursiv funksiya ikki marta chaqiriladi, shuning uchun vaqt tugaydi"
+      - "`Map` 200000 ta kalitni saqlay olmaydi va sig'im chegarasi oshib ketadi"
+      - "Siklda modul amali har qadamda bajariladi, rekursiyada esa son toshib ketadi"
+      - "Rekursiya chuqurligi n ga teng: call stack to'ladi, sikl stack'ni o'stirmaydi"
+      - "Rekursiv funksiya o'zini ikki marta chaqirgani uchun vaqt limiti tugab qoladi"
     answer: 2
     explain: "Yuqoridan pastga yondashuvda fib(n) fib(n-1) ni, u fib(n-2) ni chaqiradi va hokazo: stack chuqurligi n. 200000 bu muhitda stack chegarasidan oshdi. Tabulation bir xil holatlarni o'sish tartibida sikl bilan to'ldiradi, stack kerak emas. Map muammo emas (kalitlar soni 200000 ga yetishidan oldin stack to'ladi), vaqt esa chiziqli."
   - q: "binomial(n, k) da bitta qator row ishlatilib, ichki sikl j ni o'ngdan chapga (j = min(i, k) dan 1 gacha) yuradi. Chapdan o'ngga yursak nima bo'ladi?"
     options:
-      - "Natija o'zgarmaydi, faqat tartib boshqacha"
-      - "row[j - 1] allaqachon yangi qatorga yangilangan bo'ladi va qo'shish noto'g'ri chiqadi"
-      - "Sikl cheksiz ishlaydi"
-      - "row[0] noto'g'ri bo'ladi"
+      - "Natija o'zgarmaydi: qo'shish kommutativ, tartibning ahamiyati yo'q"
+      - "row[j - 1] allaqachon yangilangan bo'ladi va yig'indi xato chiqadi"
+      - "Sikl cheksiz ishlaydi: j yuqori chegaraga yetib bora olmay qoladi"
+      - "row[0] ustidan yozib yuboriladi va hamma qiymat nolga aylanadi"
     answer: 1
     explain: "Yangi row[j] = eski row[j] + eski row[j-1] bo'lishi kerak. Chapdan o'ngga yursak, row[j-1] ni biz bir qadam oldin yangilab bo'lganmiz, ya'ni eski qiymat o'rniga yangisini qo'shamiz va C(n-1, k-1) o'rniga C(n, k-1) hisobga kiradi. O'ngdan chapga yursak row[j-1] hali eski. Bu 1D DP'da tartib masalasining birinchi namunasi (69-darsda knapsack bilan qaytamiz)."
   - q: "DP yechimining vaqti uchun to'g'ri umumiy formula qaysi?"
     options:
-      - "Holatlar soni ko'paytirilgan har bir holat uchun o'tishlar narxi"
-      - "Faqat holatlar soni, o'tish narxi hisobga olinmaydi"
-      - "Kirish hajmining kvadrati"
-      - "Rekursiya chuqurligi ko'paytirilgan tarmoqlanish soni"
+      - "Holatlar soni * bitta holatdagi o'tishlar narxi"
+      - "Holatlar soni, o'tishlar narxi esa hisobga kirmaydi"
+      - "Kirish hajmining kvadrati, holat qanday bo'lmasin"
+      - "Rekursiya chuqurligi * tarmoqlanishlar soni"
     answer: 0
-    explain: "Har bir holat bir marta hisoblanadi (memoization yoki jadval tufayli), uni hisoblash uchun o'tishlar soniga teng ish qilinadi. Fibonacci: n + 1 holat, har birida 2 ta qo'shiluvchi: O(n). Pascal: n * k holat, har birida bitta qo'shish: O(nk). Oxirgi variant kesh'siz rekursiya daraxti hajmi bahosi: aynan DP shunga qarshi."
+    explain: "Har bir holat bir marta hisoblanadi (memoization yoki jadval tufayli), uni hisoblash uchun o'tishlar soniga teng ish qilinadi. Fibonacci: n + 1 holat, har birida 2 ta qo'shiluvchi: O(n). Pascal: n * k holat, har birida bitta qo'shish: O(nk). Rekursiya chuqurligini tarmoqlanishga ko'paytirish DP vaqtini bermaydi."
   - q: "Quyidagi holatlardan qaysi birida memoization (yuqoridan pastga) tabulation'dan afzal bo'lishi mumkin?"
     options:
-      - "Barcha holatlar albatta kerak bo'ladi va ularning tartibi aniq"
-      - "n = 10^6 va rekursiya chuqurligi n ga teng"
-      - "Faqat oxirgi ikki holat kerak bo'lib, xotira O(1) bo'lishi shart"
-      - "Faqat kichik qismi holatlarga kirish mumkin, to'liq jadvalni to'ldirish esa ko'p ortiqcha ish bo'ladi"
+      - "Barcha holatlar albatta kerak va ularning tartibi aniq bo'lsa"
+      - "n = 10^6 va rekursiya chuqurligi ham n ga teng bo'lsa"
+      - "Oxirgi ikki holat yetarli va xotira O(1) bo'lishi shart bo'lsa"
+      - "Holatlarning kichik qismigagina murojaat qilinadigan bo'lsa"
     answer: 3
     explain: "Memoization faqat javobga olib keladigan holatlarni hisoblaydi, tabulation esa butun jadvalni to'ldiradi. Ba'zi masalalarda holatlarning ko'pi hech qachon kerak bo'lmaydi. Qolgan uchala holat tabulation foydasiga: tartib aniq, chuqurlik katta yoki xotira O(1) kerak (rolling variables)."
 task:

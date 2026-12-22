@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Server 443 portda tinglayapti va 3 ta mijoz ulandi. Server tarafda nechta socket bor va ulanishlarni nima ajratib turadi?"
     options:
-      - "Bitta socket: hamma mijozlar shu socket orqali gaplashadi, ular faqat ma'lumot ichidagi identifikator bilan ajratiladi"
-      - "3 ta socket, har biri alohida local port oladi (443, 444, 445)"
-      - "4 ta socket: bitta listening va 3 ta connected. Hammasining local porti 443, connected socket'larni peer IP va peer port ajratadi"
-      - "3 ta socket, chunki listening socket ulanish o'rnatilgach yopiladi"
+      - "Bitta socket: mijozlar ma'lumot ichidagi identifikator bilan ajratiladi"
+      - "3 ta socket: ularga 443, 444 va 445 local portlari alohida-alohida beriladi"
+      - "4 ta socket: 1 listening va 3 connected, peer IP:port bilan ajraladi"
+      - "3 ta socket: listening socket ulanish o'rnatilgach connected'ga aylanadi"
     answer: 2
     explain: "accept() har ulanish uchun yangi socket qaytaradi, lekin uning local porti o'zgarmaydi. Kernel segmentni 5-tuple (bu yerda manba IP va manba port farq qiladi) bo'yicha topadi. Listening socket ulanishlar tugamagani holda ham ochiq qoladi va yangi SYN'larni qabul qilaveradi. Local portlar har ulanishga alohida berilmaydi: bu mijoz tomonning ishi."
   - q: "Mijoz 192.0.2.10:50000 porti bilan 192.0.2.20:8080 ga ulandi. Xuddi shu manba port bilan yana shu serverning 8080 portiga ulanmoqchi bo'ldi va EADDRNOTAVAIL oldi, 8081 portiga esa muvaffaqiyatli ulandi. Nega?"
     options:
-      - "Ikkinchi urinishda (192.0.2.10, 50000, 192.0.2.20, 8080) to'rtligi band: ulanish shu to'rtlik bilan yagona aniqlanadi. 8081 da manzil port boshqa, shuning uchun to'rtlik boshqa"
-      - "Server bir manba portdan faqat bitta ulanish qabul qiladi, 8081 da esa bu chegara yo'q"
-      - "50000 port ikkinchi marta ishlatilsa kernel uni 60 soniya bloklaydi"
-      - "EADDRNOTAVAIL faqat 8080 porti system port bo'lgani uchun chiqadi"
+      - "8080 bilan to'rtlik band, 8081 da esa manzil port boshqa bo'lgani uchun yangi"
+      - "Server bitta manba portdan bitta ulanish oladi, 8081 da bu chegara qo'yilmagan"
+      - "50000 port qayta ishlatilsa, kernel uni hamma manzil uchun 60 s bloklab qo'yadi"
+      - "EADDRNOTAVAIL 8080 system port bo'lgani uchun chiqadi, 8081 esa oddiy port"
     answer: 0
     explain: "Ulanish (protokol, manba IP, manba port, manzil IP, manzil port) beshligi bilan aniqlanadi va u yagona bo'lishi shart. Bir komponent farq qilsa (manzil port 8081) beshlik boshqa va ulanish ochiladi. 8080 system port emas (1024 dan katta), server esa manba port bo'yicha cheklov qo'ymaydi: cheklov mijoz kernel'ining o'z jadvalida."
   - q: "Bir jarayon 192.0.2.20:8080 da tinglayapti. Boshqa jarayon 0.0.0.0:8080 ga bind qilmoqchi bo'ldi va EADDRINUSE oldi. Nega bu to'qnashuv deb hisoblanadi?"
     options:
-      - "Linux bir portni faqat bitta jarayonga beradi, IP manzildan qat'i nazar"
-      - "0.0.0.0 manzili faqat loopback interfeysni bildiradi, shuning uchun 192.0.2.20 bilan to'qnashadi"
-      - "Ikkinchi jarayon boshqa foydalanuvchi nomidan ishga tushgan"
-      - "Wildcard 0.0.0.0 serverning barcha IPv4 manzillarini qamrab oladi, shu jumladan 192.0.2.20 ni: ikkala socket bir xil (IP, port) ni talab qiladi. Boshqa aniq IP (127.0.0.1) bilan to'qnashuv bo'lmaydi"
+      - "Linux bir port raqamini bitta jarayonga beradi, IP manzildan qat'i nazar"
+      - "0.0.0.0 loopback'ni bildiradi va u 192.0.2.20 socket'i bilan bitta hisoblanadi"
+      - "Ikkinchi jarayon boshqa foydalanuvchiniki, unga bu portga bind taqiqlangan"
+      - "0.0.0.0 barcha IPv4 manzillarni, shu jumladan 192.0.2.20 ni ham qamraydi"
     answer: 3
     explain: "bind to'qnashuvi manzillar qamrovi kesishishiga qarab hal qilinadi. Darsdagi tajribada 127.0.0.1:8080 muvaffaqiyatli bind bo'ldi, 0.0.0.0:8080 va ikkinchi marta 192.0.2.20:8080 esa EADDRINUSE berdi. 0.0.0.0 loopback emas, barcha manzillar ma'nosini bildiradi. Bir nechta jarayon bir portga bind qilishi SO_REUSEPORT bilan mumkin (61-dars)."
   - q: "Ikki pod (10.0.0.11 va 10.0.0.12) NAT orqali bir xil manba port 50000 bilan 203.0.113.10:443 ga ulandi. Server nimani ko'radi va nega ikkala ulanish ishlaydi?"
     options:
-      - "Server ikkala ulanishni bitta deb hisoblaydi va ikkinchisini RST bilan rad etadi"
-      - "NAT har pod uchun manba portni boshqa tashqi portga almashtiradi (61000, 61001), shuning uchun serverdagi 5-tuple'lar farq qiladi"
-      - "NAT ikkinchi pod'ning ulanishini birinchisi yopilguncha kutdiradi"
-      - "Server pod'larning haqiqiy IP manzillarini ko'radi, shuning uchun 5-tuple'lar o'zi farq qiladi"
+      - "Ikkalasini bitta ulanish deb hisoblab, ikkinchisini RST bilan rad etadi"
+      - "NAT tashqi manba portlarni har xil qiladi, 5-tuple'lar farq qiladi"
+      - "NAT ikkinchi pod ulanishini birinchisi yopilguncha kuttirib turadi"
+      - "Server pod'larning ichki IP'larini ko'radi, 5-tuple'lar shundan farqli"
     answer: 1
     explain: "NAPT (23-dars) manba IP va portni almashtiradi: ikkala ulanish ham tashqariga bir xil public IP bilan chiqadi, shuning uchun farq manba portda bo'lishi kerak. Server ichki manzillarni ko'rmaydi. Agar NAT portni almashtirmasa, ikki ulanish serverda bir xil 5-tuple bo'lib, to'qnashardi."
   - q: "Mijoz tinglovchisi yo'q portga ulanmoqchi. TCP'da nima bo'ladi va UDP'da xuddi shu holatda nima?"
     options:
-      - "Ikkala protokolda ham paket jim tashlanadi, mijoz faqat timeout bilan biladi"
-      - "TCP'da server RST yuboradi (mijozda ECONNREFUSED), UDP'da ICMP port unreachable qaytadi"
-      - "TCP'da ICMP port unreachable, UDP'da RST yuboriladi"
-      - "TCP'da ulanish o'rnatiladi va keyin yopiladi, UDP'da hech narsa bo'lmaydi"
+      - "Ikkalasida ham paket jim tashlanadi va mijoz timeout bilan biladi"
+      - "TCP'da RST qaytadi, UDP'da esa ICMP port unreachable"
+      - "TCP'da ICMP port unreachable qaytadi, UDP'da esa RST"
+      - "TCP ulanish ochilib yopiladi, UDP'da hech narsa qaytmaydi"
     answer: 1
     explain: "Yopiq TCP port'ga kelgan SYN'ga kernel RST bilan javob beradi (RFC 9293 3.5.2), mijoz darhol ECONNREFUSED oladi: darsdagi real tajribada shunday bo'ldi. UDP'da ulanish tushunchasi yo'q, shuning uchun kernel ICMP 'port unreachable' yuboradi (37-dars). Jim tashlash firewall'ning DROP qoidasi uchun xos, kernel'ning yopiq port uchun xatti-harakati emas."
   - q: "Mijoz mashinasi bitta server IP:portga (masalan 203.0.113.10:443) bir vaqtda ochishi mumkin bo'lgan ulanishlar soni nima bilan cheklanadi?"
     options:
-      - "Ephemeral port oralig'i hajmi bilan: har ulanish uchun manba port kerak (Linux'da standart 32768-60999, ya'ni 28232 ta), chunki qolgan to'rt komponent o'zgarmaydi"
-      - "Faqat server xotirasi bilan: mijoz tarafda cheklov yo'q"
-      - "Serverning listen backlog'i bilan"
-      - "65535 ta, chunki har port bir marta ishlatiladi"
+      - "Ephemeral port oralig'i bilan: Linux'da default 28232 ta manba port bor"
+      - "Server xotirasi bilan: mijoz tarafda ulanish soniga cheklov yo'q"
+      - "Server listen backlog'i bilan: u ochiq ulanishlar sonini belgilaydi"
+      - "65535 ta port bilan: 1 dan 65535 gacha har biri manba bo'la oladi"
     answer: 0
     explain: "Beshlikning to'rt komponenti (protokol, mijoz IP, server IP, server port) o'zgarmasa, farq faqat manba portda bo'lishi mumkin. Shuning uchun bitta mijoz IP dan bitta server manzilga 28232 ga yaqin ulanish ochiladi (62-darsda batafsil). Boshqa server IP yoki portga ulanishlar esa shu portlarni qayta ishlatadi, shuning uchun umumiy ulanish soni bundan ko'p bo'lishi mumkin. 65535 raqami to'g'ri emas: oraliq kichikroq va 0 port ishlatilmaydi."
 task:

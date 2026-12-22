@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Tester `alfa-disp` bilan `inv-2001` (beta tenantining hisobi) ni so'radi va `200` oldi. Bu topilma uchun eng kuchli dalil nima?"
     options:
-      - "`200` statusining o'zi: boshqa hech narsa kerak emas"
-      - "Javobdagi obyektning egasi (`tenant`) so'rovchinikidan boshqa ekani va obyekt egasining o'z so'rovi bilan solishtirish"
-      - "Javob vaqti boshqa so'rovlardan sekinroq bo'lishi"
-      - "`inv-2001` id'si ketma-ket ko'rinishi"
+      - "`200` statusining o'zi: server rad etmagan, demak boshqa dalil kerak emas"
+      - "Javobdagi `tenant` so'rovchinikidan boshqa, egasi javobi bilan solishtirilgan"
+      - "Javob vaqti boshqa so'rovlardan sezilarli sekin bo'lishi va qayta takrorlanishi"
+      - "`inv-2001` id'sining ketma-ket ko'rinishi: bundan keyingilarini taxmin qilish oson"
     answer: 1
     explain: "`200` hali buzilish emas: javob bo'sh, umumiy yoki so'rovchining o'z obyekti bo'lishi mumkin. Isbot javobda begona egalik belgisi borligi. Ketma-ket id taxminni osonlashtiradi, lekin zaiflikning o'zi egalik tekshiruvining yo'qligi."
   - q: "`dispatcher` roli `GET /api/v1/admin/users` dan `200` oldi. Bu qaysi toifa?"
     options:
-      - "Gorizontal imtiyoz: ikkalasi ham foydalanuvchi"
-      - "Authentication xatosi: token noto'g'ri tekshirilgan"
-      - "Vertikal imtiyoz (BFLA): past rol yuqori rol funksiyasini bajaradi"
-      - "Faqat ma'lumot sizishi, authorization'ga aloqasi yo'q"
+      - "Gorizontal imtiyoz: ikkalasi ham tizimning oddiy foydalanuvchisi"
+      - "Authentication xatosi: server so'rovdagi tokenni noto'g'ri tekshirgan"
+      - "Vertikal imtiyoz (BFLA): past rol yuqori rolning funksiyasini bajaradi"
+      - "Faqat ma'lumot sizishi: bunda authorization tekshiruvining aloqasi yo'q"
     answer: 2
     explain: "Vertikal holatda rol darajasi oshadi: funksiya darajasidagi tekshiruv yo'q. Gorizontal holatda rol bir xil, obyekt boshqa egaga tegishli. Token haqiqiy, ya'ni authentication ishlagan."
   - q: "Sinovda begona obyekt uchun `404`, o'z obyekti uchun `200` qaytdi. Nima deyish to'g'ri?"
     options:
-      - "Bu negativ nazorat: shu endpoint va shu id uchun egalik tekshiruvi ishlayotganini ko'rsatadi, lekin boshqa endpoint'lar haqida hech narsa demaydi"
-      - "Ilovada IDOR yo'q, butun API xavfsiz"
-      - "`404` doim xato, `403` bo'lishi shart"
-      - "Test noto'g'ri: obyekt o'chirilgan"
+      - "Negativ nazorat: shu endpoint va id uchun egalik tekshiruvi ishlayapti"
+      - "Ilovada IDOR yo'q: bitta rad javobi butun API xavfsizligini isbotlab beradi"
+      - "Endpoint xato ishlayapti: begona obyektga faqat `403` qaytarilishi shart"
+      - "Test noto'g'ri o'tgan: `404` obyektning bazadan o'chirilganini bildiradi"
     answer: 0
     explain: "Avtorizatsiya har yo'l va har amalda alohida yoziladi, shuning uchun bitta yaxshi endpoint qolganlarini kafolatlamaydi. `404` obyekt borligini oshkor qilmaslik uchun tanlangan to'g'ri variant bo'lishi mumkin."
   - q: "Mass assignment (`PATCH /api/v1/me` ga `role` yuborish) ni sinashda qaysi tartib to'g'ri?"
     options:
-      - "Mijozning ishlab turgan akkauntida rolni `admin` qilib, shu holatda qoldirish"
-      - "Avval `DELETE` yuborib, keyin yangi akkaunt yaratish"
-      - "Sinamasdan, kod taxminiga tayanib hisobotga yozish"
-      - "Faqat mijoz bergan test akkauntida sinash, o'zgarishni darhol qaytarish va logbook'ga yozish"
+      - "Mijozning ishlab turgan akkauntida rolni `admin` qilib, shunday qoldirish"
+      - "Avval eski akkauntni `DELETE` qilib, keyin `role` bilan yangisini ochish"
+      - "Umuman sinamasdan, kod haqidagi taxminga tayanib hisobotga yozish"
+      - "Berilgan test akkauntida sinab, darhol qaytarish va logbook'ga yozish"
     answer: 3
     explain: "Bu holatni o'zgartiradigan sinov: faqat test akkaunti, kelishilgan doira, qaytarish va qayd. Aks holda tester o'zi axborotni modifikatsiyalagan bo'ladi."
   - q: "UUID ko'rinishidagi obyekt id'lari IDOR muammosini hal qiladimi?"
     options:
-      - "Ha, taxmin qilib bo'lmaydigan id bilan egalik tekshiruvi ortiqcha"
-      - "Ha, faqat `GET` uchun"
-      - "Yo'q: id boshqa joylardan (javoblar, loglar, havolalar) sizishi mumkin, server baribir egalikni tekshirishi shart"
-      - "Yo'q, chunki UUID'lar har doim ketma-ket"
+      - "Ha: id'ni taxmin qilib bo'lmasa, egalik tekshiruvi ortiqcha bo'lib qoladi"
+      - "Ha, `GET` uchun: o'qish so'rovida UUID'ni bilish ruxsat hisoblanadi"
+      - "Yo'q: id boshqa joydan sizishi mumkin, server baribir egalikni tekshiradi"
+      - "Yo'q, chunki UUID'lar ketma-ket beriladi va keyingisini hisoblab bo'ladi"
     answer: 2
     explain: "Taxmin qilinmaydigan id qo'shimcha qatlam, nazorat emas. Authorization Cheat Sheet ruxsatni har so'rovda server tomonda tekshirishni talab qiladi."
   - q: "Himoyachi access log'da IDOR urinishini qaysi belgi bilan ko'rishi mumkin?"
     options:
-      - "Faqat `500` javoblar soni"
-      - "Bitta foydalanuvchining ko'p turli obyekt id'lariga murojaati, ayniqsa `404` va `403` to'lqini yoki begona tenantga tegishli `200` lar"
-      - "Sertifikat muddati"
-      - "DNS so'rovlari soni"
+      - "`500` javoblar soni: IDOR urinishi serverda xato chiqarib boradi"
+      - "Bitta foydalanuvchining juda ko'p turli obyekt id'lariga murojaat qilishi"
+      - "TLS sertifikati muddati va ulanishdagi shifr to'plamining o'zgarishi"
+      - "Shu manbadan kelayotgan DNS so'rovlari sonining keskin ortib ketishi"
     answer: 1
     explain: "IDOR urinishi ko'pincha to'liq qonuniy ko'rinadigan so'rovlardan iborat. Uni obyekt egaligi bilan boyitilgan log va foydalanuvchi bo'yicha turli id'lar soni ko'rsatadi."
 task:

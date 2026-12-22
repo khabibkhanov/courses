@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "GC qo'llanmasiga ko'ra allocation'larni kamaytirish nega GC xarajatini tushiradi?"
     options:
-      - "Chunki GC faqat stack'ni skanerlaydi"
-      - "Chunki kam allocation heap'ni kichik qiladi va GOGC avtomatik oshadi"
-      - "Chunki allocation tezligi GC tsikllari chastotasining asosiy omili, kam allocation kamroq tsikl degani"
-      - "Chunki heap'dagi obyektlar sekinroq o'qiladi"
+      - "GC faqat stack'larni skanerlaydi, kam allocation esa stack hajmini kichraytiradi"
+      - "Kam allocation bo'lsa, runtime GOGC ni avtomatik oshirib, sikllarni siyraklatadi"
+      - "Allocation tezligi GC chastotasining asosiy omili: kam allocation, kam sikl"
+      - "Heap'dagi obyektlar sekinroq o'qiladi va GC xarajati asosan shu o'qishlardan iborat"
     answer: 2
     explain: "Qo'llanma allocation tezligini GC chastotasining asosiy omili va xarajatning kalit ko'rsatkichi deb ataydi. GC stack'ni ham skanerlaydi va GOGC o'z-o'zidan o'zgarmaydi; heap obyektlarining 'sekinroq o'qilishi' esa xarajatning asosiy manbai emas."
   - q: "`CollectAppend(1000)` 12 allocation va 77 800 B sarflaydi, `make([]Point, 0, n)` bilan yozilgan variant esa 1 allocation va 24 576 B. Farq sababi nima?"
     options:
-      - "make GC'ni o'chirib qo'yadi"
-      - "Sig'imsiz append slice o'sganda yangi massiv ajratib, eskisini nusxalaydi; oldindan sig'im berilsa, massiv bir marta ajratiladi"
-      - "append har doim yangi massiv yaratadi, make esa hech qachon"
-      - "Point tipi ko'rsatkich bo'lgani uchun"
+      - "`make` berilgan sig'im uchun GC'ni vaqtincha o'chiradi, `append` esa yoqiq qoldiradi"
+      - "Sig'imsiz slice o'sganda qayta-qayta yangi massiv ajratib, eskisini nusxalaydi"
+      - "`append` har chaqiruvda yangi massiv yaratadi, `make` bilan esa bunday bo'lmaydi"
+      - "`Point` elementlari ko'rsatkich bo'lgani uchun `append` har birini alohida ajratadi"
     answer: 1
     explain: "Boshlang'ich sig'imi nol slice o'sib borganda runtime bir necha marta kattaroq massiv ajratib, ma'lumotni ko'chiradi (B/op shuning uchun 3 baravar katta). Uzunlik oldindan ma'lum bo'lsa, make bilan bir marta ajratish yetadi. append har doim yangi massiv yaratmaydi, faqat sig'im yetmaganda."
   - q: "`WritePooled` ichida `bufPool.Put(buf)` dan keyin ham `buf.Bytes()` natijasi chaqiruvchiga qaytarilsa (saqlansa), nima xavf tug'iladi?"
     options:
-      - "Hech narsa, chunki Put buffer'ni o'chirmaydi"
-      - "Kompilyatsiya xatosi"
-      - "Go bunday kodni avtomatik nusxalaydi"
-      - "Boshqa goroutine pool'dan shu buffer'ni olib Reset qilib yozishi mumkin va qaytarilgan bayt slice'i o'sha vaqtda o'zgarib ketadi (data race va buzilgan ma'lumot)"
+      - "Xavf yo'q, chunki `Put` buffer ichidagi baytlarni o'chirmaydi va ularga tegmaydi"
+      - "Kompilyatsiya xatosi: compiler `Put` dan keyin `buf` ishlatilishini taqiqlaydi"
+      - "Xavf yo'q, chunki `buf.Bytes()` har doim baytlarning mustaqil nusxasini qaytaradi"
+      - "Boshqa goroutine shu buffer'ni olib qayta yozadi va qaytgan baytlar buziladi"
     answer: 3
     explain: "Put'dan keyin buffer boshqa goroutine'ga tegishli bo'lishi mumkin. Pool'dan olingan obyekt ma'lumotini Put'dan oldin iste'mol qiling (yozib bo'ling yoki nusxalang). Shu sababli WritePooled buffer'ni io.Writer'ga Put'dan oldin yozadi."
   - q: "`-gcflags=-m` `make([]byte, 64) does not escape`, lekin `make([]byte, n) escapes to heap` deb yozdi (Go 1.24.7). Nega?"
     options:
-      - "Kompilyatsiya vaqtida o'lchami noma'lum slice'ni compiler stack'ga joylay olmaydi; Go 1.25 release notes bu holatlarning ko'pini stack'ga o'tkazishini yozadi"
-      - "n o'zgaruvchisi int bo'lgani uchun"
-      - "make faqat 64 baytgacha stack'da ishlaydi"
-      - "Chunki funksiya inline qilinmagan"
+      - "Kompilyatsiyada o'lchami noma'lum slice'ni bu versiya stack'ga joylamaydi"
+      - "`n` ning turi int bo'lgani uchun: `uint16` bo'lsa slice stack'da qolardi"
+      - "`make` uzunlik o'zgaruvchi bo'lganda 64 KiB dan katta deb hisoblab ajratadi"
+      - "Funksiya inline qilinmagani uchun: inline bo'lganda har qanday `n` stack'da qoladi"
     answer: 0
     explain: "Lokal tajribada (Go 1.24.7) doimiy o'lchamli slice stack'da, o'zgaruvchan o'lchamlisi heap'da qoldi. Go 1.25 va 1.26 release notes compiler slice backing store'ni ko'proq holatlarda stack'ga joylashini aytadi. Bu yangi versiyalarda natija boshqacha bo'lishi mumkin, shuning uchun o'z toolchain'ingizda -m bilan tekshiring."
   - q: "Qaysi holatda `sync.Pool` mos kelmaydi?"
     options:
-      - "Bir necha goroutine bir xil turdagi vaqtinchalik buffer'larni tez-tez ishlatadigan servis"
-      - "fmt kabi paketning ichki output buffer'lari"
-      - "Yopilishi shart bo'lgan DB ulanishlari: Pool elementni istalgan vaqtda xabarsiz o'chirishi mumkin, shuning uchun Close chaqirilmay qoladi"
-      - "bytes.Buffer'ni qayta ishlatish"
+      - "Bir nechta goroutine bir xil turdagi vaqtinchalik buffer'larni tez-tez ishlatganda"
+      - "`fmt` kabi paketning ichki output buffer'larini chaqiruvlar orasida saqlaganda"
+      - "Yopilishi shart bo'lgan DB ulanishlari: Pool ularni xabarsiz o'chirishi mumkin"
+      - "Qisqa umrli `bytes.Buffer` obyektlarini `Reset` qilib qayta-qayta ishlatganda"
     answer: 2
     explain: "Pool hujjati: element istalgan vaqtda xabarsiz o'chirilishi mumkin. Resurs yopilishi kerak bo'lsa, bu leak'ka olib keladi. Vaqtinchalik, holatsiz buffer'lar uchun esa Pool aynan mo'ljallangan (fmt shunday qiladi)."
   - q: "`newPoint` funksiyasi alohida tahlilda `&Point{...} escapes to heap` dedi, lekin `main` ichiga inline bo'lgan chaqiruv joyida `does not escape`. Nega?"
     options:
-      - "Compiler xato qilgan"
-      - "Inline qilingandan keyin tahlil chaqiruvchi kontekstida bajariladi va ko'rsatkich chaqiruvchidan chiqib ketmaydi, shuning uchun obyekt stack'da qoladi"
-      - "Chunki main funksiyasi har doim stack'ni ishlatadi"
-      - "Chunki Point tipi kichik"
+      - "Compiler xatosi: alohida tahlil va inline qilingan tahlil bir xil natija berishi shart"
+      - "Inline'dan keyin tahlil chaqiruvchida bo'ladi, ko'rsatkich undan chiqmaydi"
+      - "`main` funksiyasi ichida yaratilgan har qanday obyekt doim stack'da qoldiriladi"
+      - "`Point` tipi kichik bo'lgani uchun `main` uni ajratmasdan registrlarda saqlaydi"
     answer: 1
     explain: "Escape analysis inlining bilan o'zaro bog'liq (60-dars). Funksiya inline qilinsa, ko'rsatkichning taqdiri chaqiruv joyiga qarab aniqlanadi. Shu sababli bir xil kod turli joyda turlicha natija beradi, -m chiqishini chaqiruv joyi qatorida o'qing."
   - q: "Telemetriya yozuvlari parsing'ida `strings.Split` har qator uchun slice ajratadi. Optimizatsiyani nimadan boshlaysiz?"
     options:
-      - "Darhol sync.Pool qo'shishdan"
-      - "unsafe bilan nol-nusxali o'tkazishdan"
-      - "Profil (alloc_space) va benchmark bilan bu allocation yuklamaning qanchasini tashkil qilishini aniqlashdan, so'ng oddiy o'zgartirish (Cut yoki LastIndexByte) bilan boshlashdan"
-      - "Barcha funksiyalarni ko'rsatkich qaytaradigan qilishdan"
+      - "Darhol `sync.Pool` qo'shib, `strings.Split` natijasidagi slice'larni qayta ishlatishdan"
+      - "Qatorlarni `unsafe` bilan nol-nusxali bo'lishga o'tkazib, keyin tezlikni o'lchashdan"
+      - "Profil va benchmark bilan uning ulushini aniqlab, so'ng `Cut` kabi oddiy o'zgartirishdan"
+      - "Barcha parsing funksiyalarini ko'rsatkich qaytaradigan qilib, nusxalashni kamaytirishdan"
     answer: 2
     explain: "Avval o'lchaymiz: allocation haqiqatan muammo bo'lsa, eng oddiy tuzatishdan (Split o'rniga Cut/LastIndexByte, oldindan sig'im) boshlanadi. Pool va unsafe murakkablik va xavf qo'shadi, ularni oxirgi bosqichga qoldiring."
 task:

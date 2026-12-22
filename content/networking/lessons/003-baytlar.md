@@ -16,10 +16,10 @@ sources:
 quiz:
   - q: "Binary protokolda server port raqamini 2 baytda yubordi: `1f 90`. Node.js'da `buf.readUInt16LE(0)` natijasi 36895 chiqdi, ilova esa 8080 kutgan edi. Nima noto'g'ri va qanday tuzatiladi?"
     options:
-      - "Server port'ni noto'g'ri yuborgan: u `90 1f` yuborishi kerak edi"
-      - "`readUInt16LE` 16 bitli sonni 15 bitga kesadi, shuning uchun `readUInt32BE` ishlatish kerak"
-      - "Simda network byte order big-endian: yuqori bayt (`1f`) birinchi keladi. Klient little-endian o'qidi, `readUInt16BE(0)` kerak (0x1f90 = 8080)"
-      - "Natija to'g'ri: 36895 va 8080 bir port'ning ikki yozuvi"
+      - "Server port'ni noto'g'ri yubordi: protokolda u little-endian, ya'ni `90 1f` ko'rinishida ketishi kerak edi"
+      - "`readUInt16LE` sonni 15 bitga kesadi, shuning uchun `readUInt32BE` kerak"
+      - "Simda big-endian, klient little-endian o'qidi: `readUInt16BE(0)` kerak (0x1f90 = 8080)"
+      - "Natija to'g'ri: 36895 bilan 8080 bitta port'ning ikki xil yozuvi, ya'ni ishorali va ishorasiz shakli"
     answer: 2
     explain: "0x1f90 = 8080, baytlar big-endian tartibida (`1f 90`) yuborilgan. Little-endian o'qish baytlarni almashtirib 0x901f = 36895 beradi. Server to'g'ri yuborgan: network byte order'da eng yuqori bayt birinchi. Kesish haqidagi variant noto'g'ri (o'qish funksiyasi bitlarni tashlamaydi, tartibni o'zgartiradi), 36895 va 8080 esa turli sonlar."
   - q: "TCP header'ning 13-bayti (flag'lar) `0x12`. Qaysi flag'lar yoqilgan?"
@@ -32,34 +32,34 @@ quiz:
     explain: "0x12 = 0001 0010. Flag bitlari past bitdan: FIN = 0x01, SYN = 0x02, RST = 0x04, PSH = 0x08, ACK = 0x10, URG = 0x20, ECE = 0x40, CWR = 0x80. 0x10 (ACK) va 0x02 (SYN) yoqilgan: bu handshake'dagi SYN-ACK. Faqat SYN 0x02 bo'lardi, SYN va PSH 0x0a, ACK va FIN 0x11."
   - q: "IPv4 header'ning birinchi bayti `0x46`. Header uzunligi necha bayt va bu nimani anglatadi?"
     options:
-      - "46 bayt, chunki bayt qiymati to'g'ridan-to'g'ri uzunlik"
-      - "6 bayt: IHL maydoni bayt hisobida"
-      - "4 bayt: bu IP versiyasi, uzunlik alohida maydonda"
-      - "24 bayt: yuqori 4 bit version (4), quyi 4 bit IHL = 6 ta 4 baytli so'z, ya'ni 20 baytlik asosiy header'dan tashqari 4 bayt options bor"
+      - "46 bayt: birinchi baytning qiymati to'g'ridan-to'g'ri header uzunligini baytlarda ko'rsatadi"
+      - "6 bayt: quyi 4 bitdagi IHL maydoni header uzunligini bevosita bayt hisobida beradi"
+      - "4 bayt: yuqori 4 bit header uzunligi, quyi 4 bit esa IPv6 bilan moslik belgisi"
+      - "24 bayt: IHL = 6 ta 4 baytli so'z, ya'ni 20 baytdan tashqari 4 bayt options bor"
     answer: 3
     explain: "0x46: yuqori nibble 4 (IPv4), quyi nibble 6 (IHL). IHL 4 baytli so'zlarda hisoblanadi: 6 * 4 = 24 bayt, minimum 5 (20 bayt). Demak options mavjud va payload 24-baytdan boshlanadi. IHL'ni bayt deb o'qish payload'ni noto'g'ri joydan parse qilishga olib keladi."
   - q: "JavaScript'da TCP sequence raqamini `(b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3]` bilan yig'dingiz, `82 d2 58 27` baytlari uchun natija -2100144089 chiqdi. Sabab va to'g'ri yechim?"
     options:
-      - "Baytlar noto'g'ri tartibda: little-endian o'qish kerak"
-      - "Bitwise amallar 32 bitli ishorali butun beradi: 0x82 << 24 ishora bitini yoqadi. `>>> 0` ishorasiz songa o'tkazadi (2194823207) yoki `DataView.getUint32` ishlatiladi"
-      - "JavaScript 32 bitli sonlarni umuman saqlay olmaydi, BigInt kerak"
-      - "Sequence raqami har doim manfiy bo'lishi mumkin va bu normal"
+      - "Baytlar tartibi teskari: TCP little-endian yuboradi, `b[3]` ni eng yuqori bayt qilib yig'ish kerak"
+      - "Bitwise amallar ishorali 32 bit beradi: `>>> 0` yoki `DataView.getUint32` ishlatish kerak"
+      - "JavaScript 32 bitli butun sonlarni aniq saqlay olmaydi, shuning uchun hamma amalni `BigInt` bilan bajarish kerak"
+      - "TCP sequence raqami protokolda ishorali son, shuning uchun manfiy natija to'g'ri va uni o'zgartirmaslik kerak"
     answer: 1
     explain: "JavaScript'da `<<`, `|`, `&` operandlarni 32 bitli ishorali butunga aylantiradi: yuqori bit 1 bo'lsa natija manfiy. Baytlar tartibi to'g'ri (big-endian yig'ilgan). Oddiy Number 2^53 gacha aniq, shuning uchun 32 bitli sonlar uchun BigInt shart emas: `>>> 0` yoki `getUint32` yetarli. Sequence raqami 0 dan 2^32 - 1 gacha ishorasiz."
   - q: "IPv4 header'da flags va fragment offset 16 bitli maydon `0x2064`. Nima aytish mumkin?"
     options:
-      - "DF yoqilgan, offset 100 bayt"
-      - "Paket fragment emas: hamma bit nolga teng"
-      - "MF yoqilgan (keyin yana fragment bor), fragment offset 0x64 = 100 birlik, ya'ni 100 * 8 = 800 bayt"
-      - "MF va DF ikkalasi yoqilgan, offset 0x2064"
+      - "DF yoqilgan (paketni bo'lish mumkin emas), fragment offset 0x64, ya'ni 100 bayt"
+      - "Paket fragment emas: 0x2064 dagi bitlar faqat checksum uchun zaxira qilingan"
+      - "MF yoqilgan (yana fragment bor), offset 100 birlik, ya'ni 800 bayt"
+      - "MF ham, DF ham yoqilgan, butun 0x2064 qiymati esa baytlardagi offset"
     answer: 2
     explain: "0x2064 = 0010 0000 0110 0100. Yuqori 3 bit flags: 001 (reserved 0, DF 0, MF 1). Quyi 13 bit: 0 0000 0110 0100 = 100. Offset 8 baytli birliklarda, shuning uchun 800 bayt. DF 0x4000 bo'lardi. Shuning uchun faqat 0x2000 maskasi MF'ni, 0x1fff esa offset'ni ajratadi."
   - q: "Treker longitude'ni int32 sifatida yubordi, baytlari `ff fe 0c c8`, birlik 1e-6 daraja. Server uni `readUInt32BE` bilan o'qib 4294839496 / 1e6 = 4294.8 daraja oldi. Qanday tuzatiladi va haqiqiy qiymat nima?"
     options:
-      - "Treker xato yuboryapti: uzunlik 360 dan oshmasligi kerak"
-      - "Bayt tartibi teskari, little-endian kerak"
-      - "`readFloatBE` ishlatish kerak, chunki daraja kasr son"
-      - "Qiymat two's complement ishorali butun: `readInt32BE` (yoki `DataView.getInt32`) -127800 beradi, ya'ni -0.1278 daraja"
+      - "Treker xato yuboryapti: uzunlik 360 dan oshmaydi, shuning uchun bunday paketlarni tashlash kerak"
+      - "Bayt tartibi teskari: treker little-endian yuborgan, `readUInt32LE` bilan o'qish kerak"
+      - "Daraja kasr son bo'lgani uchun to'rt baytni `readFloatBE` bilan IEEE 754 qilib o'qish kerak"
+      - "Ishorali butun son: `readInt32BE` -127800, ya'ni -0.1278 daraja beradi"
     answer: 3
     explain: "0xfffe0cc8 ishorasiz o'qilsa 4294839496, ishorali o'qilsa 4294839496 - 2^32 = -127800. Baytlar tartibi to'g'ri (big-endian). Koordinata kasr bo'lsa ham treker uni 1e6 ga ko'paytirilgan butun son qilib yuboradi (fixed-point), float emas: float uchun alohida 4 baytli IEEE 754 format kerak va bu baytlar float emas. Uzunlik g'arbiy yarim sharda manfiy bo'ladi."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "compressBuggy('a') natijasi '' (bo'sh), 'aaabcc' uchun esa 'a3b1'. Xato qaysi umumiy turga kiradi va qaysi chekka holat uni ochadi?"
     options:
-      - "Tsikl tugagach oxirgi run yozilmaydi; bitta belgili yoki bitta runli kirish uni ochadi"
-      - "Raqam ikki xonali bo'lganda xato; 12 ta bir xil belgi ochadi"
-      - "Bo'sh satrda xato; faqat '' ochadi"
-      - "Katta kirishda xato; n = 10^6 ochadi"
+      - "Oxirgi run yozilmaydi; bitta runli kirish buni ochadi"
+      - "Ikki xonali son buziladi; 12 ta bir xil belgi ochadi"
+      - "Birinchi run yo'qoladi; har xil belgili kirish ochadi"
+      - "Katta kirishda run kesiladi; n = 10^6 kirish ochadi"
     answer: 0
     explain: "Kod run yakunlanishini keyingi belgi o'zgarganda yozadi, shuning uchun oxirgi run hech qachon yakunlanmaydi. 'a' va 'zzz...' kabi bitta runli kirishlar umuman chiqish bermaydi, 'aaabcc' da oxirgi 'c2' yo'qoladi. Bu off-by-one xatosi: sikl chegarasi oxirgi elementni qayta ishlamaydi. Aynan 'bitta element' va 'oxirgi element' chekka holatlari uni topadi."
   - q: "Funksiya arr ning har bir x elementi uchun arr.includes(target - x) chaqiradi. Intervyuda murakkablikni qanday aytish to'g'ri?"
     options:
-      - "O(n): bitta sikl bor"
-      - "O(n^2): sikl ichida includes yashirin chiziqli qidiruv; Set bilan O(n) ga tushadi"
-      - "O(n log n): includes tez"
-      - "O(1): faqat bitta amal"
+      - "O(n): kodda bitta sikl bor, includes esa oddiy bitta amal"
+      - "O(n^2): includes yashirin chiziqli qidiruv, Set bilan O(n)"
+      - "O(n log n): includes massivda binary search bilan qidiradi"
+      - "O(n): includes massivni ichkarida Set'ga aylantirib qidiradi"
     answer: 1
     explain: "includes massivni boshidan ko'radi, eng yomon holatda n element: n marta chaqirsak O(n^2). Kutubxona chaqiruvi bir qatorli bo'lsa ham narxi ichidagi ishga teng (3-dars, Qoida 5). Set'ga oldindan solish O(n) xotira evaziga o'rtacha O(n) vaqt beradi. Murakkablikni bir qatorlarga emas, yashirin chaqiruvlarga qarab hisoblang."
   - q: "Daraxt masalasida rekursiv yechim yozdingiz. Qaysi chekka kirish stack chuqurligini eng yomon qiladi va qo'shimcha xotira qancha?"
     options:
-      - "Mukammal balansli daraxt: O(n)"
-      - "Bitta tugunli daraxt: O(n)"
-      - "Bo'sh daraxt: O(log n)"
-      - "Juda qiyshaygan (linked list kabi) daraxt: chuqurlik n, stack xotirasi O(n)"
+      - "Mukammal balansli daraxt: chuqurlik n, stack xotirasi O(n)"
+      - "To'liq daraxtning barglar qatlami: stack O(n / 2)"
+      - "Har tugunida ikki bolasi bor daraxt: stack O(n^2)"
+      - "Juda qiyshaygan daraxt: chuqurlik n, stack xotirasi O(n)"
     answer: 3
     explain: "Rekursiyaning qo'shimcha xotirasi chuqurlikka teng. Balansli daraxtda chuqurlik O(log n), qiyshaygan daraxtda n (Handbook corner cases ro'yxatida 'very skewed tree' alohida). Katta n da bu stack overflow yoki iterativ yechim kerakligini bildiradi (32-dars)."
   - q: "Kodni yozib bo'lgach interviewer sizdan nima kutadi (Tech Interview Handbook tavsiyasiga ko'ra)?"
     options:
-      - "Darhol 'tayyor' deyish va savol so'rash"
-      - "Kodni boshqatdan boshqa tilda yozish"
-      - "Hech narsa: interviewer o'zi tekshiradi"
-      - "Kodni xato uchun skanerlash (off-by-one), test misollarini qadam-baqadam yurgizish, chekka holatlar qo'shish va murakkablikni qayta aytish"
+      - "Darhol 'tayyor' deb e'lon qilib, keyingi savolni yoki baholashni kutishingizni"
+      - "Kodni ikkinchi tilda qayta yozib, tillarni bilish darajangizni ko'rsatishingizni"
+      - "Jim o'tirib, interviewer kodni o'zi tekshirib, xatolarni aytishini kutishingizni"
+      - "Xato qidirishingizni, testlarni yurgizishingizni va murakkablikni aytishingizni"
     answer: 3
     explain: "Handbook: kod tugagach 'tayyor' deb e'lon qilmang. Kodni begona odam kabi o'qing, off-by-one qidiring, interviewer bilan chekka holatlar o'ylab, ularni qadam-baqadam yurgizing, refaktoring imkoniyatini ko'ring va murakkablikni qayta ayting. Rubric'ning testlash yo'nalishi (o'zi topib tuzatish, tizimli tekshirish) aynan shunga tayanadi."
   - q: "Bog'langan ro'yxat masalasida 'ro'yxatda sikl bo'lishi mumkinmi?' deb so'rash nega foydali?"
     options:
-      - "Interviewerni ishontirish uchun"
-      - "Odatda javob 'yo'q', shuning uchun sikl holatini kodga qo'shish shart emas va vaqt tejaladi; javob 'ha' bo'lsa yondashuv o'zgaradi"
-      - "Sikl har doim bor"
-      - "Savol rubric'da bor, shuning uchun majburiy"
+      - "Savolning o'zi puxtalik belgisi: javob qanday bo'lmasin, yondashuv o'zgarmaydi"
+      - "Javob 'yo'q' bo'lsa siklni ishlash shart emas, 'ha' bo'lsa yondashuv o'zgaradi"
+      - "Bog'langan ro'yxatda sikl doim bor deb olinadi, savol uni tasdiqlatib oladi"
+      - "Rubric'da aynan shu savol alohida ball turadi, shuning uchun so'ralishi shart"
     answer: 1
     explain: "Handbook'ga ko'ra sikl haqida oldindan so'rash tavsiya etiladi: ko'pincha javob 'yo'q' bo'ladi va uni qayta ishlash shart emas. Agar bor bo'lsa, fast/slow pointer kabi boshqa yondashuv kerak (17-dars). Aniqlashtirish keraksiz kod yozishdan saqlaydi va to'g'ri masalani hal qiladi."
   - q: "Quyidagilardan qaysi biri intervyu kodi uchun eng yaxshi nom tanlovi?"
     options:
-      - "arr, arr2, tmp, x1"
-      - "a, b, c, d"
-      - "multiplesOfThree va runStart (mazmunini ifodalaydi), sikl indekslari uchun i, n"
-      - "theArrayContainingAllTheNumbersThatAreDivisibleByThree"
+      - "arr, arr2, tmp, x1: qisqa nomlar tez yoziladi"
+      - "a, b, c, d: alifbo tartibi o'qishni osonlashtiradi"
+      - "multiplesOfThree, runStart; sikl indekslari uchun i, n"
+      - "theArrayOfAllNumbersDivisibleByThree kabi to'liq nom"
     answer: 2
     explain: "Handbook: o'zgaruvchi nomlari kodni tushuntirishga yordam berishi kerak, ortiqcha qisqa (arr, tmp) ham, haddan tashqari uzun nom ham yomon; i va n kabi an'anaviy nomlar mumkin. Interviewerga kodni tushuntirasiz, shuning uchun nomning o'zi izoh vazifasini bajaradi."
 task:

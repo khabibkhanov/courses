@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Vazifalar ketma-ket bloklarga bo'linadi. blocks(L) greedy usulda limit L bilan kerak bo'ladigan bloklar soni. Qaysi predikat bo'yicha binary search noto'g'ri ishlaydi?"
     options:
-      - "blocks(L) <= k"
-      - "blocks(L) < k + 1"
-      - "blocks(L) === k: L ortganda blocks kamayadi, shuning uchun predikat false, true, false ko'rinishida bo'lishi mumkin"
-      - "L >= max(tasks) va blocks(L) <= k"
+      - "blocks(L) <= k, ya'ni limit L bilan k ta yoki kamroq blok yetadi"
+      - "blocks(L) < k + 1, ya'ni bloklar soni k + 1 dan qat'iy kichik chiqadi"
+      - "blocks(L) === k: L ortganda u false, true, false ko'rinishida bo'lishi mumkin"
+      - "L >= max(tasks) va blocks(L) <= k, ya'ni ikkala shart birga bajariladi"
     answer: 2
-    explain: "L kattalashganda blocks(L) o'smaydi (kamayadi yoki o'zgarmaydi). 'blocks(L) <= k' bir marta false dan true ga o'tadi. 'blocks(L) === k' esa blocks k dan katta bo'lganda false, k ga teng bo'lganda true, k dan kichik bo'lganda yana false: monoton emas. Birinchi va to'rtinchi variant monoton, ikkinchisi birinchisi bilan bir xil."
+    explain: "L kattalashganda blocks(L) o'smaydi (kamayadi yoki o'zgarmaydi). 'blocks(L) <= k' bir marta false dan true ga o'tadi. 'blocks(L) === k' esa blocks k dan katta bo'lganda false, k ga teng bo'lganda true, k dan kichik bo'lganda yana false: monoton emas. 'blocks(L) <= k' va unga max(tasks) sharti qo'shilgan predikat monoton, 'blocks(L) < k + 1' esa 'blocks(L) <= k' ning o'zi."
   - q: "minMaxLoad'da qidiruvni lo = max(tasks) dan boshladik. lo = 0 qilsak va tekshiruvda 'vazifa limitdan katta bo'lsa alohida bloklash' qoidasi bo'lmasa nima xato bo'ladi?"
     options:
-      - "Hech narsa: faqat qadamlar soni bir-ikkiga oshadi"
-      - "Algoritm sekinlashadi: O(n) o'rniga O(n^2)"
-      - "Overflow bo'ladi"
-      - "Limit eng katta vazifadan kichik bo'lsa, greedy bu vazifani o'z blokiga solib yuboradi va limitni buzgan holda 'yetadi' deb hisoblaydi: noto'g'ri kichik javob chiqadi"
+      - "Hech narsa: qidiruv bir-ikki qadam ko'proq ishlab, baribir max(tasks) dan yuqoriga chiqadi"
+      - "Faqat tezlik buziladi: har tekshiruv kichik limitlarda O(n) o'rniga O(n^2) bo'lib qoladi"
+      - "Overflow bo'ladi: lo = 0 dan boshlanganda mid hisobidagi yig'indi 32 bitga sig'may qoladi"
+      - "Greedy limitdan katta vazifani ham o'z blokiga solib, noto'g'ri kichik javob berishi mumkin"
     answer: 3
     explain: "Greedy blokni cur + t > limit bo'lganda yangi bloklaydi, ammo t > limit bo'lsa ham yangi blokka qo'yadi va blok yig'indisi limitdan oshib qoladi. Shuning uchun lo = max(tasks) yoki tekshiruvdagi tushirib bo'lmaydi degan shart majburiy. Boshlang'ich lo qiymati tezlikdan ko'ra to'g'rilik uchun kerak."
   - q: "n = 10^5 ta vazifa, har biri <= 10^9, jami S <= 10^14. Javob bo'yicha binary search va O(n) tekshiruv bilan umumiy murakkablik?"
     options:
-      - "O(n log S): log2(S) = 47 ga yaqin qadam, har birida O(n) tekshiruv"
-      - "O(n * S): har bir mumkin bo'lgan javobni tekshiramiz"
-      - "O(log S): tekshiruv hisobga olinmaydi"
-      - "O(n log n): vazifalarni saralash kerak"
+      - "O(n log S): log2(S) ga yaqin qadam, har qadamda O(n) tekshiruv"
+      - "O(n * S): har bir mumkin bo'lgan limitni navbat bilan tekshiramiz"
+      - "O(log S): javobni ikkiga bo'lish narxi, tekshiruv hisobga kirmaydi"
+      - "O(n log n): vazifalarni saralab, keyin javobni ikkiga bo'lamiz"
     answer: 0
     explain: "Javob oralig'i uzunligi S dan oshmaydi, qadamlar soni log2(S) ga yaqin (10^14 uchun 47). Har qadamda O(n) tekshiruv: 10^5 * 47 = 4.7 * 10^6 operatsiya. O(n * S) chiziqli qidiruv yondashuvi 10^19 ga yaqin ish berardi. Saralash umuman kerak emas, tartib berilgan."
   - q: "k ta routerni nuqtalarga qo'yamiz va eng kichik masofa d ni maksimallashtiramiz. pred(d) = 'masofalar >= d bilan k ta joylash mumkin'. Oxirgi true topiladi. pred(mid) true bo'lganda lo = mid yozilsa, mid qanday hisoblanishi kerak?"
     options:
-      - "mid = lo + floor((hi - lo) / 2), chunki bu har doim ishlaydi"
-      - "mid = lo + ceil((hi - lo) / 2): yuqoriga yaxlitlanadi, aks holda hi = lo + 1 da mid = lo bo'lib sikl to'xtamaydi"
-      - "mid = hi"
-      - "mid = lo"
+      - "lo + floor((hi - lo) / 2): pastga yaxlitlash har qanday yangilashda xavfsiz"
+      - "lo + ceil((hi - lo) / 2): aks holda hi = lo + 1 da sikl to'xtamasligi mumkin"
+      - "mid = hi: eng katta nomzodni tekshirsak, oxirgi true bir qadamda topiladi"
+      - "mid = lo: chap chegaradan boshlasak, lo = mid hech bir true ni o'tkazib yubormaydi"
     answer: 1
     explain: "hi = lo + 1 va pred(lo) true bo'lsin. mid = lo bo'lsa, pred(mid) true bo'lib lo = mid o'zgarmaydi: cheksiz sikl. Yuqoriga yaxlitlansa mid = hi bo'ladi va diapazon albatta qisqaradi (lo = hi yoki hi = mid - 1 = lo). Birinchi true qidirganda pastga yaxlitlash va hi = mid bilan bu muammo yo'q."
   - q: "Haqiqiy sonlar oralig'ida (masalan, ildizni topishda) while (hi - lo > 1e-12) sikli lo = 0, hi = 1e18 bilan cheksiz aylanishi mumkin. Nega?"
     options:
-      - "Chunki ildiz 1e18 dan katta"
-      - "Chunki binary search haqiqiy sonlarda umuman ishlamaydi"
-      - "Chunki 1e9 atrofida qo'shni ikki double orasidagi masofa 1e-7 ga yaqin: hi - lo 1e-12 dan kichik bo'la olmaydi"
-      - "Chunki Number faqat butun sonlarni saqlaydi"
+      - "Chunki ildiz 1e18 dan katta bo'lib chiqsa, lo va hi unga hech qachon yaqinlasha olmaydi"
+      - "Chunki binary search faqat butun indekslarda ishlaydi, haqiqiy sonlarda oraliq qisqarmaydi"
+      - "Chunki katta sonlarda qo'shni double'lar farqi 1e-12 dan ancha katta bo'lib qoladi"
+      - "Chunki Number butun sonlarni saqlaydi, (lo + hi) / 2 esa har safar pastga yaxlitlanadi"
     answer: 2
     explain: "Double'ning nisbiy aniqligi cheklangan: 1e9 atrofida qo'shni sonlar farqi 1.2 * 10^-7 ga yaqin. mid = (lo + hi) / 2 lo yoki hi ga teng chiqib qoladi va oraliq endi qisqarmaydi. Darsdagi tajriba hi - lo = 1.19e-7 da to'xtab qolganini ko'rsatdi. Chora: iteratsiyalar sonini qat'iy belgilash (60-100) yoki nisbiy aniqlik ishlatish."
   - q: "Fayllar ro'yxati a = [5, 9, 4, 12], H = 8 soat. Tezlik s da i-chi fayl ceil(a[i] / s) soat oladi, jami <= H bo'lishi kerak. Eng kichik butun s?"

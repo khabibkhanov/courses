@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "Dockerfile'da `CMD node server.js` (shell form) yozilgan, image Debian asosida. `docker stop` har safar 10 soniya kutib, keyin konteynerni SIGKILL bilan o'ldiradi. Nima bo'lyapti?"
     options:
-      - "Node.js SIGTERM'ni umuman qabul qila olmaydi"
-      - "`docker stop` har doim 10 soniya kutishga majbur"
-      - "Konteynerning PID 1'i `sh -c` bo'lib, node uning bolasi: dash signal'ni bolaga uzatmaydi va o'zi ham SIGTERM'da to'xtamaydi"
-      - "Shell form'da node jarayoni zombie bo'ladi"
+      - "Node.js SIGTERM'ni qabul qila olmaydi: V8 bu signalni ichida yutib yuboradi"
+      - "`docker stop` jarayon holatidan qat'i nazar 10 soniya kutib, SIGKILL yuboradi"
+      - "PID 1 `sh -c` bo'lib qolgan: u SIGTERM'ni bolasi node'ga uzatmaydi"
+      - "Shell form'da node zombie bo'ladi va zombie'ga SIGTERM yetib bormaydi"
     answer: 2
-    explain: "Shell form `/bin/sh -c \"node server.js\"` degani. Bu muhitdagi kabi dash oddiy buyruq uchun vfork + wait qiladi (exec emas), shuning uchun PID 1 shell, node uning bolasi. PID 1 handler'siz signal'ni e'tiborsiz qoldiradi, bolaga uzatmaydi. Yechim: exec form (`CMD [\"node\", \"server.js\"]`), unda node o'zi PID 1 bo'ladi. Node SIGTERM'ni qabul qila oladi (birinchi variant noto'g'ri); 10 soniya `docker stop` ning default kutish muddati, uni majburiy qiladigan narsa shell PID 1 bo'lgani."
+    explain: "Shell form `/bin/sh -c \"node server.js\"` degani. Bu muhitdagi kabi dash oddiy buyruq uchun vfork + wait qiladi (exec emas), shuning uchun PID 1 shell, node uning bolasi. PID 1 handler'siz signal'ni e'tiborsiz qoldiradi, bolaga uzatmaydi. Yechim: exec form (`CMD [\"node\", \"server.js\"]`), unda node o'zi PID 1 bo'ladi. Node SIGTERM'ni qabul qila oladi; 10 soniya `docker stop` ning default kutish muddati, butun muddat kutilishiga sabab esa shell PID 1 bo'lgani."
   - q: "Shell'ni modellaymiz: `ls | wc` uchun ota pipe ochdi, ikkita bola fork qildi, har birida dup2 qildi. `wc` natijani chiqarmay osilib qoldi, `ls` esa tugagan. Qaysi xato?"
     options:
-      - "Ota pipe'ning yozish uchini yopmagan, shuning uchun `wc` o'qishda hech qachon EOF ko'rmaydi"
-      - "`ls` ning chiqishi pipe'ga sig'madi"
-      - "`wc` ning exec'i dup2'dan oldin bajarilgan"
-      - "wait() ni ikki marta chaqirish kerak edi"
+      - "Ota pipe'ning yozish uchini yopmagan, `wc` EOF ko'rmaydi"
+      - "`ls` chiqishi pipe buferiga sig'magan, qolgani `wc` ga yetmagan"
+      - "`wc` da `exec` `dup2` dan oldin chaqirilib, stdin ulanmay qolgan"
+      - "Ota `wait()` ni bir marta chaqirgan, ikkinchi bola yig'ilmagan"
     answer: 0
     explain: "EOF yozuvchilar soni nolga tushganda keladi. Yozish uchining nusxasi ota'da ochiq qolsa, ls tugaganda ham yozuvchi bor deb hisoblanadi. Shu sabab shell fork'dan keyin ikkala uchni yopadi, bolalar ham dup2'dan so'ng asl fd'larni yopadi. wc'ning o'qishi bloklangan holat laboratoriyada ko'rinadi."
   - q: "CI skriptida bosqich `echo $?` bilan 137 chiqardi. Bu nimani bildiradi?"
     options:
-      - "Dastur o'z kodida `exit(137)` chaqirgan, hech qanday signal bo'lmagan"
-      - "Dastur topilmadi"
-      - "Dastur ruxsat yo'qligi sababli ishga tushmadi"
-      - "Bola SIGKILL (9) bilan o'ldirilgan: shell o'lgan jarayon uchun 128 + signal raqamini beradi (masalan OOM killer yoki `kill -9`)"
+      - "Dastur o'zi `exit(137)` chaqirgan: signal bo'lsa `$?` manfiy bo'lardi"
+      - "Dastur topilmagan: shell buni 128 + 9 ko'rinishidagi kod bilan bildiradi"
+      - "Faylda ijro ruxsati yo'q: kernel `exec` ni rad etib, 137 qaytargan"
+      - "Odatda SIGKILL: 128 + 9 (masalan, OOM killer yoki `kill -9`)"
     answer: 3
     explain: "`wait` status'ida signal bilan tugagan bola exit code emas, signal raqamini beradi; shell uni 128 + 9 = 137 qilib ko'rsatadi. Dastur topilmasa 127, ruxsat bo'lmasa 126 chiqadi. Faqat `$?` dan `exit(137)` va SIGKILL farqini ajratib bo'lmaydi, shuning uchun Node'da `exit` hodisasidagi `signal` argumenti kerak."
   - q: "`execve()` dan keyin quyidagilardan qaysi biri o'zgarmaydi?"
     options:
-      - "Address space va ochiq `mmap` hududlari"
-      - "PID, PPID va FD_CLOEXEC bilan belgilanmagan ochiq fd'lar"
-      - "Ro'yxatdan o'tgan signal handler'lar"
-      - "Heap'dagi o'zgaruvchilar"
+      - "Address space va unda ochilgan `mmap` hududlari"
+      - "PID, PPID va FD_CLOEXEC belgilanmagan ochiq fd'lar"
+      - "O'rnatilgan signal handler funksiyalari"
+      - "Heap va global o'zgaruvchilardagi qiymatlar"
     answer: 1
     explain: "exec jarayonni yangidan yaratmaydi: PID va PPID qoladi, ochiq fd'lar (cloexec'dan tashqari) qoladi, shuning uchun shell redirect'ni fork bilan exec orasida sozlaydi. Address space butunlay almashadi, handler funksiyalari yangi kodda yo'q, shuning uchun ular default'ga qaytadi (ignore qilingan signal'lar ignore bo'lib qoladi)."
   - q: "Nega Unix'da yangi dastur ishga tushirish bitta `spawn` chaqiruvi emas, `fork` va `exec` ikki qadamga bo'lingan?"
     options:
-      - "Eski kompyuterlarda xotira yetmaganligi uchun"
-      - "`fork` har doim `exec` dan tezroq bo'lgani uchun"
-      - "Ikki qadam orasida bola kod hali o'zi bo'lgani uchun oddiy system call'lar bilan o'z muhitini (dup2, setpgid, chdir, setuid) sozlab olishi mumkin"
-      - "Faqat debugger ulanishi uchun"
+      - "Eski mashinalarda xotira kam edi, `spawn` esa ikki baravar ko'p joy talab qilardi"
+      - "`fork` doim `exec` dan tez: ajratish sekin qismini keyinga surishga va tezlashtirishga imkon beradi"
+      - "Ikki qadam orasida bola o'z muhitini (dup2, chdir, setuid) sozlay oladi"
+      - "Debugger yangi dastur kodi yuklanishidan oldin bolaga ulanib olishi uchun shunday qilingan"
     answer: 2
     explain: "Ajratish shell'ning kuchi: redirect, pipe, process group, cwd, huquqlarni pasaytirish hammasi bolada oddiy chaqiruvlar bilan, `exec` dan oldin bajariladi. Bitta spawn'da bularning hammasi parametr bo'lishi kerak edi (`posix_spawn` aynan shunday: file actions va attributes). Xotira va tezlik sababi emas."
   - q: "Node.js'da `child.on('exit', (code, signal) => ...)` da `code === null` va `signal === 'SIGSEGV'`. Bu `wait` status'ida nimaga mos keladi?"
     options:
-      - "WIFSIGNALED: bola signal bilan o'lgan (SIGSEGV, ehtimol core dump bilan); WIFEXITED emas"
-      - "WIFEXITED va WEXITSTATUS = 0"
-      - "WIFSTOPPED: bola vaqtincha to'xtatilgan"
-      - "ECHILD: bunday bola yo'q"
+      - "WIFSIGNALED: bola signal (SIGSEGV) bilan o'lgan"
+      - "WIFEXITED: bola normal chiqqan, WEXITSTATUS = 0"
+      - "WIFSTOPPED: bola SIGSEGV bilan vaqtincha to'xtagan"
+      - "`wait` xatosi ECHILD: kutiladigan bola topilmagan"
     answer: 0
     explain: "Node bu ikki maydonni `wait` status'idan oladi: normal tugasa `code` to'ladi va `signal` null, signal bilan o'lsa teskari. SIGSEGV C kengaytmasi yoki native modulning xotira xatosi belgisi. WIFSTOPPED holatida `exit` hodisasi chiqmaydi, ECHILD esa kutish xatosi."
   - q: "Ko'p thread'li C dasturi `fork()` chaqirdi va bolada `malloc()` bilan osilib qoldi. Eng ehtimol sabab?"
     options:
-      - "Bola faqat chaqiruvchi thread'ni oladi; boshqa thread `malloc` lock'ini ushlab turgan paytda fork bo'lgan va bu lock holati bolaga nusxalangan, uni bo'shatadigan thread yo'q"
-      - "`fork` ko'p thread'li dasturda ishlamaydi"
-      - "Bola ota'ning hamma thread'larini oladi, ular o'zaro lock'da turib qoladi"
-      - "malloc fork'dan keyin fd'lar jadvalini kutadi"
+      - "Boshqa thread ushlab turgan `malloc` lock'i bolaga yopiq holatida nusxalanib qolgan"
+      - "`fork` ko'p thread'li dasturda bolaga bo'sh address space beradi, heap yo'qoladi"
+      - "Bola ota'ning hamma thread'larini oladi va ular bitta heap uchun deadlock qiladi"
+      - "`malloc` `fork` dan keyin ota jarayondan xotira ruxsatini kutib bloklanadi"
     answer: 0
     explain: "man fork: bola bitta thread bilan yaratiladi, lekin butun address space, shu jumladan mutex'lar holati nusxalanadi. Boshqa thread'ning lock'i bolada hech qachon bo'shamaydi. Shuning uchun ko'p thread'li dasturda fork'dan keyin exec'gacha faqat async-signal-safe chaqiruvlar mumkin (`malloc` ularga kirmaydi)."
 task:

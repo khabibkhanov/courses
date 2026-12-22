@@ -24,52 +24,52 @@ quiz:
   explain: 'aqu-sz = r/s x r_await + w/s x w_await, kutish soniyada: 2000 x 0.005 + 500 x 0.020 = 10 + 10 = 20 so''rov. Darsdagi o''lchovda ham r/s x r_await + w/s x w_await aqu-sz ga teng chiqdi (9.89 ga 9.89). 5 va 10 faqat bitta tomonni hisoblaydi (o''qish yoki yozish), 2500 esa tezliklar yig''indisi, kutishni ko''paytirmagan.'
 - q: Tasodifiy 4 KB o'qishda QD=1 da `%util` 89.7% va 30221 IOPS, QD=64 da `%util` 98.1% va 314334 IOPS chiqdi. To'g'ri xulosa?
   options:
-  - '%util kamida bitta so''rov bor vaqt ulushi, parallel qurilmada u to''yinishni ko''rsatmaydi: bir xil ''band'' qurilma o''n baravar ko''p ish bajardi; to''yinishni aqu-sz va await o''sishidan IOPS tekis bo''lganda qidirish kerak'
-  - QD=1 da qurilma deyarli to'yingan edi, shuning uchun chuqurlik oshirilganda IOPS ancha o'smasligi kerak edi
-  - '%util 100% ga yetmagani uchun QD=64 o''lchovi noto''g''ri'
-  - '%util ni qurilmaning maksimal IOPS''iga bo''lib sig''imni topish mumkin'
+  - "`%util` faqat bandlik vaqti: parallel diskda u to'yinishni ko'rsatmaydi"
+  - "QD=1 da qurilma deyarli to'yingan edi, IOPS o'sishi esa o'lchov xatosidir"
+  - "`%util` 100% ga yetmagan, demak QD=64 da zaxira atigi 2% IOPS qolgan"
+  - "`%util` ni 100 ga bo'lib, IOPS'ga ko'paytirsa, qurilma sig'imi aniq chiqadi"
   answer: 0
-  explain: '%util = d(io_ticks) / dt: io_ticks maydon 9 (jarayondagi so''rovlar) noldan katta bo''lganda o''sadi, shuning uchun bitta so''rov ham, yuzta ham bir xil 100% ga yaqin beradi. Aylanuvchi bitta diskda bu to''yinish belgisi bo''lardi, SSD va NVMe''da emas. Qolgan variantlar %util ni sig''im ko''rsatkichi deb noto''g''ri talqin qiladi.'
+  explain: "%util = d(io_ticks) / dt: io_ticks maydon 9 (jarayondagi so'rovlar) noldan katta bo'lganda o'sadi, shuning uchun bitta so'rov ham, yuzta ham bir xil 100% ga yaqin beradi. Aylanuvchi bitta diskda bu to'yinish belgisi bo'lardi, SSD va NVMe'da emas: bu yerda bir xil 'band' qurilma o'n baravar ko'p ish bajardi. To'yinishni IOPS tekis bo'lganda aqu-sz va await o'sishidan qidirish kerak."
 - q: QD=64 dan QD=256 ga o'tganda `r/s` 314334 dan 288853 ga tushdi, `r_await` 0.12 dan 0.57 ms ga, `aqu-sz` 39 dan 165 ga o'sdi. Bu nimani bildiradi?
   options:
-  - Qurilma tezlashdi, chunki aqu-sz o'sdi
-  - Disk ishdan chiqayapti, uni darhol almashtirish kerak
-  - 'Fio xato ishlayapti: chuqurlik oshganda IOPS har doim oshishi shart'
-  - 'Saturatsiya: qurilma parallel imkoniyati tugagan, qo''shimcha so''rovlar faqat navbatda kutadi va kechikishni oshiradi, tezlik esa o''smaydi'
+  - "Qurilma tezlashdi: `aqu-sz` o'sgani ko'proq so'rov parallel ketayotganini bildiradi"
+  - "Disk ishdan chiqyapti: `await` besh baravar o'sishi apparat nosozligi belgisi"
+  - "`fio` xato ishlayapti: chuqurlik oshirilganda IOPS albatta o'sishi kerak edi"
+  - "Saturatsiya: qo'shimcha so'rovlar faqat navbatda kutib qoladi, tezlik esa o'smaydi"
   answer: 3
   explain: 'Little qonuni: aqu-sz = IOPS x await. IOPS tekis (yoki biroz kamaygan) bo''lsa va navbat 4 baravar o''ssa, await ham o''sadi: yangi so''rovlar xizmat ko''rmay navbatda turadi. Bu ''tizza'' nuqtasidan keyingi holat; modelda ham IOPS cheklovda to''xtab, kutish N / IOPS bilan o''sadi. Diskning nosozligi haqida bu raqamlar hech narsa demaydi.'
 - q: libaio (chuqurlik 64) yukida `%util` 99.7%, PSI io `some` 0.0%; psync (4 jarayon) yukida `%util` 96.9%, PSI io `some` 58.2%. Qanday xulosa to'g'ri?
   options:
-  - PSI noto'g'ri ishlayapti, chunki qurilma ikkala holatda ham band
-  - PSI vazifalarning I/O sababli to'xtagan vaqtini hisoblaydi, iostat esa qurilma bandligini; ikkalasi turli savolga javob beradi, libaio'da qurilma band bo'lsa ham PSI nol chiqishi mumkin, shuning uchun ikkalasini birga o'qish kerak
-  - PSI faqat psync bilan ishlaydi, boshqa engine'larda o'lchamaydi
-  - '%util past bo''lganda PSI ham past bo''ladi, bu doim shunday'
+  - "PSI xato ko'rsatyapti: `%util` 99.7% bo'lsa, `some` ham yuqori bo'lishi shart"
+  - "PSI vazifalar to'xtab turgan vaqtni, `%util` esa qurilma bandligini o'lchaydi"
+  - "PSI faqat sinxron `read` ni ko'radi, boshqa engine'larda u umuman o'lchamaydi"
+  - "libaio diskni kam yuklagan: PSI nol bo'lishi qurilma bo'sh ekanini isbotlaydi"
   answer: 1
-  explain: 'psi.rst: `some` kamida bir vazifa to''xtagan vaqt ulushi. psync jarayoni har o''qishda bloklanadi (PSI yuqori), libaio jarayoni esa so''rovlarni topshirib natijani kutadi va o''lchovda PSI nolga yaqin qoldi. Aniq mexanizm (io_getevents kutishi iowait deb sanalmasligi) kernel manbasi bilan tekshirilmagan, lekin o''lchov aniq. Shuning uchun PSI nol bo''lsa ham iostat''ni, iostat band bo''lsa ham PSI''ni tekshirish kerak.'
+  explain: "psi.rst: `some` kamida bir vazifa to'xtagan vaqt ulushi, iostat esa qurilma bandligi: ular turli savolga javob beradi. psync jarayoni har o'qishda bloklanadi (PSI yuqori), libaio jarayoni esa so'rovlarni topshirib natijani kutadi va o'lchovda PSI nolga yaqin qoldi. Aniq mexanizm (io_getevents kutishi iowait deb sanalmasligi) kernel manbasi bilan tekshirilmagan, lekin o'lchov aniq. Shuning uchun PSI nol bo'lsa ham iostat'ni, iostat band bo'lsa ham PSI'ni tekshirish kerak."
 - q: Monitoring skripti `/proc/diskstats` ni har 10 soniyada o'qib, ikki suratni ayiradi. Qurilma qayta ulangandan keyin `reads completed` maydoni avvalgisidan kichik chiqdi. Nima qilish kerak?
   options:
-  - Manfiy farqni 0 deb hisoblab, hisobotni davom ettirish
-  - Manfiy farqni mutlaq qiymat sifatida hisoblash
-  - Bu oraliqni o'tkazib yuborish (hisoblagich reset bo'lgan), keyingi surat bilan davom etish
-  - Skriptni to'xtatib, kernelni qayta yuklash
+  - "Manfiy farqni 0 deb hisoblab, shu oraliqni hisobotda nol tezlik qilib yozish"
+  - "Manfiy farqning mutlaq qiymatini olib, uni shu oraliqdagi tezlik deb yozish"
+  - "Bu oraliqni tashlab (hisoblagich reset bo'lgan), keyingisidan davom etish"
+  - "Skriptni to'xtatib, hisoblagichlar tiklanishi uchun kernelni qayta yuklash"
   answer: 2
   explain: 'iostats.rst: maydon 9 dan boshqa hamma hisoblagich monoton o''sadi, lekin yuklanishda, qurilma qayta ulanganda yoki to''lib ketganda nolga qaytadi, shuning uchun suratlarni solishtiruvchi kod reset''ni aniqlashi kerak. Nolga yoki mutlaq qiymatga aylantirish yolg''on tezlik beradi (masalan, mutlaq farq keskin yolg''on o''sish), kernelni qayta yuklash esa kerak emas.'
 - q: 'Ikki yukda `vmstat` ko''rsatdi: libaio (1.3 GB/s o''qish) uchun `b` 0, `wa` 0, `id` 76; psync (4 jarayon, 0.36 GB/s) uchun `b` 3, `wa` 51, `id` 2. Eng to''g''ri talqin?'
   options:
-  - '`wa` ham, `b` ham diskning to''yinganini emas, I/O kutib bloklangan jarayonlar borligini ko''rsatadi: tez asinxron yukda ular nol bo''lib qolishi mumkin'
-  - '`wa` 0 bo''lgani uchun libaio yuki diskni umuman ishlatmagan'
-  - '`wa` 51 bo''lgani uchun disk 51% band'
-  - '`b` ustuni fio''ning o''z jarayonlari sonini beradi, I/O bilan aloqasi yo''q'
+  - "`wa` va `b` bloklangan jarayonlarni ko'rsatadi, disk to'yinishini emas"
+  - "`wa` 0 bo'lgani libaio yuki diskka bormay, page cache'dan o'qiganini bildiradi"
+  - "`wa` 51 bo'lgani psync yukida disk o'z sig'imining 51% ida ishlayotganini bildiradi"
+  - "`b` 3 bo'lgani qurilma navbatida ayni paytda atigi 3 ta so'rov borligini bildiradi"
   answer: 0
   explain: 'man vmstat: `b` I/O tugashini kutib bloklangan jarayonlar soni, `wa` IO kutishga sarflangan vaqt ulushi (protsessor metrikasi). Libaio''da 1.35 GB/s (`bi` 1353912) o''qilsa ham hech kim bloklanmagan, shuning uchun `b` va `wa` nol. psync''da jarayonlar har o''qishda bloklanadi, `wa` 51. Demak `wa` disk yuklanishi o''lchovi emas.'
 - q: '`r_await` blok qatlamidagi qaysi vaqtni o''lchaydi va bundan nima kelib chiqadi?'
   options:
-  - Faqat qurilmaning ichki xizmat vaqtini; shuning uchun u navbat uzunligiga bog'liq emas
-  - Faqat fayl tizimining `read()` chaqiruvi davomiyligini
-  - Yadroning `io_uring_enter` chaqiruvi vaqtini
-  - 'So''rov blk-mq''da ajratilgandan (`blk_mq_alloc_request`) tugagunigacha (`__blk_mq_end_request`) o''tgan vaqtni: navbatda va scheduler''da kutish ham kiradi, shuning uchun navbat uzaysa qurilma o''zgarmasa ham `await` o''sadi'
+  - "Qurilmaning ichki xizmat vaqtini: shuning uchun navbat uzunligiga bog'liq emas"
+  - "`read()` syscall'ining to'liq vaqtini: page cache'dan o'qish ham unga kiradi"
+  - "`io_uring_enter` vaqtini: shuning uchun batch kattalashsa `await` ham o'sadi"
+  - "So'rov ajratilgandan tugaguncha: navbatda kutish ham kiradi, shu sabab o'sadi"
   answer: 3
-  explain: 'iostats.rst maydon 4 ta''rifi: vaqt blk_mq_alloc_request() dan __blk_mq_end_request() gacha o''lchanadi. Shuning uchun await = navbatda kutish + qurilma xizmati; darsdagi chuqurlik jadvalida QD o''sgan sari await 0.03 dan 0.57 ms gacha o''sdi, qurilma esa o''zgarmadi. Birinchi variant xizmat vaqtini navbatsiz deb talqin qiladi, qolganlari boshqa qatlamlar.'
+  explain: "iostats.rst maydon 4 ta'rifi: vaqt blk_mq_alloc_request() dan __blk_mq_end_request() gacha o'lchanadi. Shuning uchun await = navbatda va scheduler'da kutish + qurilma xizmati; darsdagi chuqurlik jadvalida QD o'sgan sari await 0.03 dan 0.57 ms gacha o'sdi, qurilma esa o'zgarmadi. Qurilmaning ichki xizmat vaqti deb talqin qilish navbatni e'tibordan chiqaradi, syscall vaqtlari esa boshqa qatlamlarga tegishli."
 task:
   title: Ikki surat farqidan iostat qatori
   prompt: |

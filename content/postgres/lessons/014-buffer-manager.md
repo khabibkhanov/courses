@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Ikkinchi marta bajarilgan bir xil SELECT count(*) FROM t birinchisidan tez va EXPLAIN (ANALYZE, BUFFERS) da 'shared hit=18' ko'rsatdi, birinchisida esa 'shared read=18' edi. Bu nimani bildiradi?"
     options:
-      - "Ikkinchi so'rovda indeks ishlatilgan"
-      - "Planner ikkinchi marta boshqa reja tanlagan"
-      - "read sahifa shared buffers'da topilmay, diskdan (yoki OS keshidan) o'qilganini, hit esa shared buffers'da tayyor turganini bildiradi"
-      - "hit sahifalar o'zgartirilganini, read esa faqat o'qilganini bildiradi"
+      - "Ikkinchi so'rov indeks orqali bajarilgan: hit indeksdan, read esa jadvaldan olingan sahifa"
+      - "Planner ikkinchi marta keshlangan rejani olgan: hit tayyor reja qayta ishlatilganini sanaydi"
+      - "read: shared buffers'da topilmay o'qilgan sahifa, hit: buffer'da tayyor turgan sahifa"
+      - "hit so'rov o'zgartirgan sahifalarni, read esa o'zgartirmasdan o'qigan sahifalarni bildiradi"
     answer: 2
     explain: "hit: so'ralgan sahifa buffer tag bo'yicha shared buffers hash jadvalidan topildi. read: topilmadi, buffer manager boshqa sahifani siqib chiqarib (yoki bo'sh buffer olib) sahifani fayldan o'qidi; bu fayl o'qish OS page cache'dan ham bo'lishi mumkin (15-dars). Laboratoriyada jadval buffer'dan chiqarilgach birinchi o'tish 18 read, ikkinchisi 18 hit berdi."
   - q: "Buffer'ning usage_count qiymati nimaga xizmat qiladi va chegarasi qancha?"
     options:
-      - "Shu sahifani nechta backend o'qiyotganini sanaydi, chegarasi yo'q"
-      - "Sahifa nechta marta o'zgartirilganini sanaydi, chegarasi 255"
-      - "Sahifaning diskdagi nusxasi nechta ekanini ko'rsatadi"
-      - "Buffer pin qilingan sayin oshadi (eng ko'pi 5), clock sweep uni har o'tishda kamaytiradi; 0 ga yetib pin qilinmagan buffer almashtirishga nomzod bo'ladi"
+      - "Sahifani hozir o'qiyotgan backend'lar sonini sanaydi va yuqori chegarasi yo'q"
+      - "Sahifa necha marta o'zgartirilganini sanaydi, chegarasi 255 ga teng"
+      - "Sahifaning xotira va diskdagi nusxalari sonini ko'rsatadi, chegarasi 2"
+      - "Almashtirish uchun: pin'da oshadi (ko'pi 5), sweep kamaytiradi"
     answer: 3
     explain: "usage_count BM_MAX_USAGE_COUNT = 5 bilan cheklangan. Tez-tez ishlatiladigan sahifa 5 ga yetadi va clock hand'ning bir necha aylanishiga chidaydi, bir marta o'qilgan sahifa esa tez 0 ga tushadi. Laboratoriyada jadvalni birinchi o'qishdan keyin usagecount 1, ikkinchisidan keyin 2, beshinchidan keyin 5 edi va keyingi o'qishlar uni oshirmadi. Pin soni (pinning_backends) alohida hisoblagich."
   - q: "Bitta backend ochiq kursor orqali jadvalni o'qiyapti (FETCH 1 qildi). pg_buffercache'da shu jadvalning ikkita buffer'i pinning_backends = 1 ko'rsatdi. Kursor yopilgach?"
     options:
-      - "Pin'lar yopishdan keyin ham transaction oxirigacha turadi"
-      - "Pin'lar olib tashlanadi: skan sahifa bilan ishlashni tugatgach pin bo'shatiladi, hech narsa transaction chegarasidan o'tmaydi"
-      - "Pin'lar VACUUM ishga tushguncha qoladi"
-      - "Pin'lar abadiy qoladi, buffer'ni faqat qayta ishga tushirish bo'shatadi"
+      - "Pin'lar kursor yopilgandan keyin ham tranzaksiya oxirigacha ushlab turiladi"
+      - "Pin'lar olib tashlanadi: skan sahifa bilan ishlashni tugatgach ularni bo'shatadi"
+      - "Pin'lar shu jadvalda VACUUM ishga tushib, buffer'larni tozalaguncha qoladi"
+      - "Pin'lar buffer'da doimiy qoladi va server qayta ishga tushganda bo'shaydi"
     answer: 1
     explain: "Pin buffer'ni almashtirishdan himoya qiladi: pin'langan buffer boshqa sahifa uchun olinmaydi. README: skan joriy sahifani u bilan ishlab bo'lguncha ushlab turishi mumkin, lekin pin transaction chegarasidan o'tmaydi. Laboratoriyada kursorni yopgandan keyin pin'langan buffer 0 ga tushdi. Shuning uchun uzoq ochiq kursor yoki skan sahifaning cleanup lock'ini (VACUUM va pruning uchun kerak) kechiktirishi mumkin."
   - q: "Backend yangi sahifani o'qimoqchi, clock hand ko'rsatgan buffer dirty, pin'lanmagan va usage_count = 0. Nima bo'ladi?"
     options:
-      - "Backend avval dirty sahifani diskka yozadi (WAL shu sahifaning LSN'igacha yozilgan bo'lishi kerak), keyin buffer'ni yangi sahifaga beradi"
-      - "Backend buffer'ni darhol yangi sahifa bilan ustidan yozadi, o'zgarishlar yo'qoladi"
-      - "Backend dirty buffer'ni o'tkazib yuboradi va hech qachon ishlatmaydi"
-      - "Backend checkpoint tugashini kutadi"
+      - "Backend avval dirty sahifani diskka yozadi (WAL undan oldin), so'ng buffer'ni qayta ishlatadi"
+      - "Backend buffer ustiga yangi sahifani darhol o'qiydi: eski o'zgarishlar WAL'dan keyin tiklanadi"
+      - "Backend dirty buffer'ni o'tkazib yuboradi: uni checkpointer'dan boshqa hech kim yozolmaydi"
+      - "Backend navbatdagi checkpoint tugab, buffer toza bo'lguncha kutib turadi va keyin oladi"
     answer: 0
     explain: "README: tanlangan buffer dirty bo'lsa, uni qayta ishlatishdan oldin yozish kerak. Sahifani diskka yozishdan oldin uning o'zgarishlarini tasvirlovchi WAL yozuvlari diskka tushgan bo'lishi shart (sahifa LSN'i, 8-dars; 73-dars). Backend yozishi sekin yo'l: shu sababli background writer va checkpointer oldindan dirty sahifalarni yozib boradi."
   - q: "Quyidagilardan qaysi biri dirty buffer'ni diskka yozmaydi?"
     options:
-      - "Background writer"
-      - "Checkpointer"
-      - "Backend, almashtirish uchun dirty buffer tanlaganda"
-      - "SELECT'ni bajarayotgan backend har safar o'qigan sahifasini yozadi"
+      - "Background writer: clock hand oldidagi buffer'larni tozalab boradigan fon jarayoni"
+      - "Checkpointer: checkpoint paytida to'plangan buffer'larni tozalaydigan jarayon"
+      - "Almashtirish uchun dirty buffer tanlab, uni bo'shatayotgan oddiy backend"
+      - "Buffer'da tayyor turgan toza sahifani shunchaki o'qiyotgan oddiy SELECT backend'i"
     answer: 3
     explain: "Dirty buffer'larni uch manba yozadi: background writer (clock hand oldida dirty, pin'lanmagan, usage_count = 0 buffer'larni), checkpointer (checkpoint paytida hammasini) va backend (o'zi tanlagan victim dirty bo'lsa). Oddiy o'qish dirty bo'lmagan sahifani yozmaydi; sahifa faqat o'zgartirilgandan keyin dirty bo'ladi. Laboratoriyada bitta UPDATE bitta buffer'ni dirty qildi, CHECKPOINT esa dirty sonini 0 ga tushirdi."
   - q: "Nega buffer'ning content lock'i bilan pin bir narsa emas?"
     options:
-      - "Ular bir xil, faqat nomi boshqa"
-      - "Pin faqat yozish uchun, content lock faqat o'qish uchun"
-      - "Pin buffer'ni almashtirishdan saqlaydi va uzoq ushlanishi mumkin; content lock sahifa ma'lumotiga kirish huquqi, qisqa muddatli (shared/exclusive)"
-      - "Content lock disk fayliga, pin esa xotiraga tegishli"
+      - "Ular aslida bitta mexanizm: pin content lock'ning shared rejimiga berilgan ikkinchi nom"
+      - "Pin sahifani yozishga ruxsat beradi, content lock esa o'qishga ruxsat beradi"
+      - "Pin almashtirishdan saqlaydi, content lock ma'lumotga kirishni boshqaradi"
+      - "Content lock disk faylidagi sahifaga, pin esa xotiradagi sahifaga qo'yiladi"
     answer: 2
     explain: "README: sahifa bilan ishlash uchun avval pin, so'ng kerakli content lock olinadi. Sahifadan tuple o'qish uchun pin va kamida shared lock, tuple qo'shish yoki xmin/xmax o'zgartirish uchun exclusive lock kerak; tuple'ni topgach lock'ni qo'yib yuborib, pin ushlanib qolishi mumkin. Content lock qisqa, pin esa uzun bo'la oladi. PostgreSQL 19 da share-exclusive rejimi qo'shilgan."
   - q: "shared_buffers ni 25% RAM atrofida boshlash tavsiyasi (hujjat) nega 'ko'proq doim yaxshi' emas?"
     options:
-      - "PostgreSQL OS page cache'ga ham tayanadi; hujjat 40% dan ortiq ajratish kam hollarda yaxshiroq ishlashini aytadi, katta shared_buffers esa max_wal_size ni ham oshirishni talab qiladi"
-      - "Ko'p shared_buffers PostgreSQL'ni sekin ishga tushiradigan yagona sabab"
-      - "Katta shared_buffers jadval fayllarini siqib qo'yadi"
-      - "PostgreSQL 40% dan ortiq RAM'ni umuman ishlatolmaydi"
+      - "PostgreSQL OS page cache'ga ham tayanadi va 40% dan ortig'i kam hollarda foyda beradi"
+      - "Katta shared_buffers server ishga tushishini sekinlashtiradi, ish paytida esa zarari yo'q"
+      - "Katta shared_buffers'da autovacuum o'chib qoladi va jadvallar tez shishib boshlaydi"
+      - "PostgreSQL RAM'ning 40% idan ortig'ini ajrata olmaydi: server bunday qiymatda ishga tushmaydi"
     answer: 0
     explain: "Hujjat dedicated server uchun 25% RAM'ni boshlang'ich qiymat deydi, 40% dan ortig'i kamdan-kam yaxshi ishlaydi, chunki OS keshi ham ishtirok etadi (double buffering, 15-dars). Katta shared_buffers ko'proq dirty ma'lumot to'plashi mumkin, shu sabab max_wal_size ham oshiriladi. Bu chegara qat'iy emas va ish yukiga bog'liq: o'lchash kerak (92-dars)."
 task:

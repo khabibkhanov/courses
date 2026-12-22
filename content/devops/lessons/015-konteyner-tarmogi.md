@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Compose'siz ikkita konteyner default `bridge` tarmog'ida ishga tushirildi: `api` va `db`. `api` ichida `ping db` ishlamayapti, lekin `ping 172.17.0.3` ishlayapti. Sabab?"
     options:
-      - "Default bridge konteynerlar orasida ulanishni bloklaydi"
-      - "ICMP default'da o'chirilgan"
-      - "Default bridge'da konteyner nomlarini hal qiladigan ichki DNS yo'q; faqat user-defined bridge'da `127.0.0.11` resolver ishlaydi"
-      - "`db` nomi Docker Hub'da band"
+      - "Default bridge konteynerlar orasidagi nom bilan boshlangan ulanishlarni bloklaydi"
+      - "Default bridge'da `ping` uchun ICMP nom bo'yicha o'chirilgan, IP bo'yicha ochiq"
+      - "Default bridge'da konteyner nomlarini IP'ga aylantirib beradigan ichki DNS yo'q"
+      - "`db` nomi Docker Hub'dagi image bilan to'qnashib, tashqi manzilga hal bo'ladi"
     answer: 2
     explain: "Real o'lchovda default bridge'dagi konteyner host'ning nameserver'larini oldi va `l15-web` uchun NXDOMAIN keldi, user-defined tarmoqda esa ichki resolver 172.21.0.2 ni qaytardi. IP orqali ulanish ishlaydi, chunki ikkalasi bir bridge'da."
   - q: "`docker run -p 8080:3000 ingest-api` host'ning hamma interfeysida 8080 portni ochdi. Bu paketlar qayerda konteynerga yo'naltiriladi?"
     options:
-      - "iptables nat jadvalidagi DNAT qoidasi paketning manzilini konteyner IP:3000 ga o'zgartiradi (qo'shimcha docker-proxy userland proxy ham bo'lishi mumkin)"
-      - "Docker CLI har paketni o'zi ko'chiradi"
-      - "Konteyner host network namespace'iga ko'chiriladi"
-      - "bridge har portni ochiq tashlaydi, qoidalar kerak emas"
+      - "iptables nat jadvalidagi DNAT qoidasi manzilni konteyner IP:3000 ga o'zgartiradi"
+      - "Docker CLI host portini tinglab, har bir paketni konteyner ichiga o'zi ko'chiradi"
+      - "Konteyner host'ning network namespace'iga o'tib, 3000 portni 8080 deb qayta ochadi"
+      - "bridge `-p` berilgan konteynerning har portini ochiq qoldiradi, qoida yozilmaydi"
     answer: 0
     explain: "Docker host'da `-A DOCKER ... -p tcp --dport 18016 -j DNAT --to-destination 172.21.0.3:8080` kabi qoida yozadi (real chiqishda ko'rilgan). Paket konteyner IP'siga yo'naltirilib, FORWARD zanjirida ruxsat etiladi."
   - q: "Konteyner internetdagi serverga so'rov yubordi. Server qaysi manba IP'ni ko'radi?"
     options:
-      - "Konteynerning bridge IP'si (172.x.x.x)"
-      - "Konteynerning MAC manzili"
-      - "Docker daemon'ning loopback manzili"
-      - "Host'ning chiqish interfeysi IP'si: POSTROUTING dagi MASQUERADE konteyner subnet'idan chiqayotgan paketlarning manbasini almashtiradi"
+      - "Konteynerning bridge tarmog'idagi 172.x.x.x IP'sini, NAT qo'llanmaydi"
+      - "Konteyner veth interfeysining MAC manzilidan yasalgan alohida IP'ni"
+      - "Docker daemon'ning loopback manzilini, chunki trafik u orqali proxy qilinadi"
+      - "Host chiqish interfeysining IP'sini: MASQUERADE manbani almashtiradi"
     answer: 3
     explain: "`-A POSTROUTING -s 172.21.0.0/16 ! -o br-... -j MASQUERADE` qoidasi bridge'dan tashqariga chiqadigan paketlar uchun NAT qiladi (Networking kursi, 23-dars). Javob paketlari conntrack orqali konteynerga qaytadi."
   - q: "`l15-net` dagi `l15-web` ga default bridge'dagi konteynerdan `wget -T 2 http://172.21.0.2:8080` qilindi va timeout bo'ldi. Nega?"
     options:
-      - "wget alpine'da ishlamaydi"
-      - "Konteyner IP'si o'zgargan"
-      - "Tarmoqlar orasidagi izolyatsiya: iptables boshqa interfeysdan bridge'ga kirayotgan paketlarni DROP qiladi (publish qilingan portlar bundan mustasno)"
-      - "Default bridge har doim faqat tashqi manzillarga ulanadi"
+      - "Alpine'dagi BusyBox `wget` boshqa subnet'dagi manzilga HTTP so'rov yubora olmaydi"
+      - "Konteyner IP'si qayta berilgan: 172.21.0.2 endi hech bir konteynerga tegishli emas"
+      - "iptables boshqa bridge'dan shu bridge'ga kirayotgan paketlarni DROP qiladi"
+      - "Default bridge konteynerlari tashqi manzilga ulanadi, xususiy IP'ga emas"
     answer: 2
     explain: "Real filter jadvalida `-A DOCKER ! -i br-... -o br-... -j DROP` qoidasi bor: bridge'ga boshqa interfeysdan kiruvchi trafik tashlanadi, publish portlar uchun alohida ACCEPT yoziladi. Ikki tarmoq o'rtasida aloqa kerak bo'lsa konteynerni ikkala tarmoqqa ulang (`docker network connect`)."
   - q: "Host'dagi `veth5a77ced` interfeysining `ifindex` 278, `iflink` 2. Konteyner ichidagi `eth0` da `ifindex=2, iflink=278`. Bu nimani bildiradi?"
     options:
-      - "Ikkala interfeys bir-biriga bog'liq emas, tasodifan raqamlari to'g'ri keldi"
-      - "Bu veth jufti: ikki uchi bir-birining `iflink`'iga ko'rsatadi; host uchi bridge'ga ulangan, konteyner uchi network namespace ichida"
-      - "eth0 bridge'ning o'zi"
-      - "veth faqat host ichida ishlaydi, konteynerga yetmaydi"
+      - "Ikki interfeys bog'liq emas, `ifindex` va `iflink` raqamlari tasodifan mos kelgan"
+      - "Bu veth jufti: bir uchi host bridge'ida, ikkinchisi konteyner ichida"
+      - "Konteynerdagi `eth0` bridge'ning o'zi bo'lib, host'da boshqa nom bilan ko'rinadi"
+      - "veth host namespace'ida ishlaydigan juft, konteynerga esa undan NAT orqali yetiladi"
     answer: 1
     explain: "veth virtual Ethernet kabeli: bir uchiga yozilgan frame ikkinchisidan chiqadi. `iflink` qarshi uchning `ifindex`'ini beradi. Host uchi `master=br-...` bilan bridge'ga ulangan (Networking kursi, 15-dars)."
   - q: "`-p 127.0.0.1:18015:8080` bilan `-p 18016:8080` o'rtasida farq nima?"
     options:
-      - "Farq yo'q, 127.0.0.1 shunchaki izoh"
-      - "Birinchisi faqat host'ning loopback'idan ochiladi, ikkinchisi hamma interfeysda (0.0.0.0) tashqaridan ham ochiq"
-      - "Birinchisi UDP, ikkinchisi TCP"
-      - "Ikkinchisi faqat konteynerlar orasida ishlaydi"
+      - "Farq yo'q: `127.0.0.1` hujjat uchun izoh, ikkala port ham `0.0.0.0`da ochiladi"
+      - "Birinchisi host'ning loopback'ida ochiladi, ikkinchisi esa hamma interfeysda ochiq"
+      - "Birinchisi konteyner ichidagi loopback'ga, ikkinchisi konteyner `eth0`iga yo'naltiriladi"
+      - "Birinchisi tashqaridan ham ochiq, ikkinchisi esa konteynerlar orasida ishlaydi"
     answer: 1
     explain: "Host IP ko'rsatilmasa port 0.0.0.0 da ochiladi. Real chiqishda `docker port` birinchisi uchun 127.0.0.1:18015, ikkinchisi uchun 0.0.0.0:18016 ni ko'rsatdi. Ma'lumotlar bazasi kabi ichki servislarni loopback'ga bog'lang yoki umuman publish qilmang."
 task:

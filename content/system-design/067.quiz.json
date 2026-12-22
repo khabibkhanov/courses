@@ -4,10 +4,10 @@
     {
       "q": "Diskdagi buzilgan sektor baza serverini yiqitdi, lekin replika tufayli foydalanuvchilar hech narsa sezmadi. Bu holatni qanday ta'riflash to'g'ri?",
       "options": [
-        "Tizim failure bo'ldi, chunki server yiqildi",
-        "Komponent failure tizim uchun fault bo'ldi, lekin redundancy uni tizim failure iga aylantirmadi",
-        "Bu error emas, chunki ma'lumot yo'qolmadi",
-        "Bu gray failure, chunki foydalanuvchilar sezmadi"
+        "Tizim failure bo'ldi, chunki ichidagi baza serveri yiqildi",
+        "Komponent failure: tizim uchun fault, failure emas",
+        "Bu fault ham emas, chunki hech qanday ma'lumot yo'qolmadi",
+        "Bu gray failure, chunki foydalanuvchilar uni umuman sezmadi"
       ],
       "answer": 1,
       "why": "Bir darajadagi failure yuqori daraja uchun fault hisoblanadi. Fault tolerance aynan uning tizim failure iga aylanishini to'xtatadi."
@@ -32,10 +32,10 @@
     {
       "q": "Ikki 99% li nusxa parallel ishlaydi, formula 99.99% beradi. Qaysi holatda bu raqam eng ko'p aldaydi?",
       "options": [
-        "Nusxalar turli AZ da joylashgan",
-        "Ikkala nusxa bir xil konfiguratsiya va bir xil deploy pipeline orqali bir vaqtda yangilanadi",
-        "Nusxalar active-active rejimda ishlaydi",
-        "Har bir nusxa butun yuklamani ko'tara oladi"
+        "Nusxalar turli AZ'larda joylashib, alohida quvvat manbasiga ega bo'lganda",
+        "Ikkala nusxa bir xil konfiguratsiya va deploy bilan birga yangilanganda",
+        "Nusxalar active-active rejimda ishlab, trafikni teng bo'lishib olganda",
+        "Har bir nusxa yolg'iz o'zi butun yuklamani ko'tara oladigan bo'lganda"
       ],
       "answer": 1,
       "why": "Formula nosozliklar mustaqil deb faraz qiladi. Umumiy konfiguratsiya va deploy nosozlikni korrelyatsiyali qiladi va ikkala nusxa birga o'chadi."
@@ -61,27 +61,27 @@
     {
       "q": "Cache ishlamasa web serverlar to'g'ridan-to'g'ri bazaga murojaat qiladi. AWS Builders' Library nuqtai nazaridan asosiy xavf nima?",
       "options": [
-        "Bazadagi ma'lumot eskirgan bo'ladi",
-        "Fallback yo'li kamdan-kam ishlaydi va cache'lar birga o'chganda bazaga to'satdan katta yuklama tushib, uni ham yiqitadi",
-        "Cache dan o'qish bazadan sekinroq",
-        "Fallback faqat bitta serverda ishlaydi"
+        "Fallback paytida foydalanuvchilar bazadan eskirgan ma'lumot oladi",
+        "Cache birga o'chsa, sinalmagan yo'l bazani to'satdan yuklab yiqitadi",
+        "Bazadan o'qish sekinroq bo'lgani uchun faqat latency biroz oshadi",
+        "Fallback kodi faqat bitta web serverda ishlab, qolganlari xato beradi"
       ],
       "answer": 1,
       "why": "Fallback eng yomon paytda qo'shimcha yuklama yaratadi va sinovdan o'tmagan bo'ladi. Gabrielson maqolasidagi Amazon uzilishi (maqolaga ko'ra 2001 yil atrofida) aynan shunday bo'lgan."
     },
     {
       "q": "8 ta worker, har bir mijozga tasodifiy 2 tasi beriladi (shuffle sharding). Bitta mijoz o'z ikki worker ini yiqitsa, boshqa mijozlarning qancha ulushi to'liq ishlamay qoladi?",
-      "options": ["25%", "50%", "Taxminan 3.6% (1/28)", "0%"],
+      "options": ["25% (1/4)", "50% (1/2)", "3.6% (1/28)", "0% (hech biri)"],
       "answer": 2,
       "why": "C(8,2) = 28 juftlik. Faqat aynan shu juftlikka ega mijozlar ikkala worker ini yo'qotadi: 1/28."
     },
     {
       "q": "Quyidagilardan qaysi biri yashirin SPOF ning eng tipik misoli?",
       "options": [
-        "Uch AZ da joylashgan stateless servis",
-        "Status sahifa va monitoring tiklanayotgan tizimning o'zi ishlatadigan storage da joylashgan",
-        "Raft klasteridagi 5 ta tugun",
-        "Ikki regionda replikatsiya qilingan object storage"
+        "Uch AZ'ga tarqatilgan stateless servis nusxalari",
+        "Monitoring tiklanayotgan tizimning storage'ida",
+        "Raft klasteridagi 5 ta tugundan bittasi leader bo'lishi",
+        "Ikki regionga replikatsiya qilingan object storage"
       ],
       "answer": 1,
       "why": "Nosozlikni ko'rish va xabar berish vositasi nosozlik bilan birga o'chadi. 2017 yilgi S3 hodisasida AWS Service Health Dashboard aynan shunday S3 ga bog'liq bo'lgan."

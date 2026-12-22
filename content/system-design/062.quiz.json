@@ -4,10 +4,10 @@
     {
       "q": "MapReduce'da worker mashina o'ldi. Uning qaysi task'lari qayta bajariladi?",
       "options": [
-        "Faqat bajarilayotgan task'lar",
-        "Bajarilayotgan va tugallangan map task'lari (chiqishi lokal diskda edi), lekin tugallangan reduce task'lari emas (chiqishi global fayl tizimida)",
-        "Hamma task'lar, shu jumladan boshqa mashinalardagilar",
-        "Hech biri, ish to'xtatiladi"
+        "Faqat o'sha paytda bajarilayotgan task'lar; tugallanganlari saqlanib qolgan",
+        "Bajarilayotganlar va tugallangan map task'lari, tugallangan reduce'lar emas",
+        "Barcha task'lar, shu jumladan boshqa mashinalarda tugallanganlari ham",
+        "Bajarilayotganlar va tugallangan reduce task'lari, tugallangan map'lar emas"
       ],
       "answer": 1,
       "why": "Map chiqishi o'lgan mashinaning lokal diskida yo'qoladi, reduce chiqishi esa replikatsiyalangan GFS'da saqlanib qoladi."
@@ -15,10 +15,10 @@
     {
       "q": "MapReduce maqolasidagi sort sinovida backup tasks o'chirilganda ish vaqti 891 s dan 1 283 s ga oshgan. Bu nimani ko'rsatadi?",
       "options": [
-        "Backup tasks resursni ikki baravar ko'paytiradi",
-        "Bir nechta sekin task (straggler) butun ishni cho'zadi; ularning zaxira nusxasini ishga tushirish vaqtni sezilarli qisqartiradi",
-        "Disk tezligi muhim emas",
-        "Reduce task'lar soni kam bo'lgan"
+        "Backup tasks klaster resursini ikki baravar ko'paytirgani uchun ish tezlashadi",
+        "Sekin task'lar ishni cho'zadi, zaxira nusxalar buni qisqartiradi",
+        "Sort ishida disk tezligi ahamiyatsiz, butun vaqt tarmoqda o'tadi",
+        "Reduce task'lar soni kam bo'lgan, ularni ko'paytirish kifoya edi"
       ],
       "answer": 1,
       "why": "Ish eng sekin task'ni kutadi. Zaxira nusxalar resursni bir necha foizgagina oshiradi, lekin dumni kesadi (44% farq)."
@@ -26,10 +26,10 @@
     {
       "q": "O'rtacha tezlikni hisoblash uchun combiner sifatida reduce funksiyasini (o'rtacha qiymat) to'g'ridan-to'g'ri ishlatish mumkinmi?",
       "options": [
-        "Ha, o'rtacha har doim assotsiativ",
-        "Yo'q: o'rtachalarning o'rtachasi umumiy o'rtacha emas; combiner (yig'indi, son) juftini chiqarishi kerak",
-        "Ha, lekin faqat Spark'da",
-        "Combiner faqat sort uchun ishlatiladi"
+        "Ha, o'rtacha qiymat assotsiativ, shuning uchun istalgancha oraliq hisoblash mumkin",
+        "Yo'q: o'rtachalar o'rtachasi noto'g'ri, combiner (yig'indi, son) chiqarsin",
+        "Ha, chunki framework har combiner natijasini yozuvlar soniga qarab o'zi vaznlaydi",
+        "Yo'q: combiner faqat sort uchun, agregatsiyada u umuman ishlatilmaydi"
       ],
       "answer": 1,
       "why": "Combiner uchun operatsiya assotsiativ va kommutativ bo'lishi kerak. Yig'indi va son shunday, ularni oxirida bo'lish orqali o'rtacha olinadi."
@@ -37,10 +37,10 @@
     {
       "q": "Spark'da filter -> map -> reduceByKey -> map zanjiri. Nechta stage hosil bo'ladi va nega?",
       "options": [
-        "4 ta, har operatorga bitta",
-        "2 ta: reduceByKey wide dependency (shuffle) - stage chegarasi; filter va map narrow, pipeline qilinadi",
-        "1 ta, Spark hammasini birlashtiradi",
-        "3 ta"
+        "4 ta: har bir operator alohida stage bo'lib bajariladi",
+        "2 ta: reduceByKey shuffle talab qiladi, stage chegarasi",
+        "1 ta: Spark butun zanjirni bitta pipeline'ga birlashtiradi",
+        "3 ta: filter va reduceByKey har biri yangi stage ochadi"
       ],
       "answer": 1,
       "why": "Stage chegaralari shuffle'larda. Narrow amallar bitta stage ichida diskka yozmasdan ketma-ket bajariladi."
@@ -48,10 +48,10 @@
     {
       "q": "Spark executor o'ldi va keshlangan RDD partition'i yo'qoldi. Spark uni qanday tiklaydi?",
       "options": [
-        "Replikadan o'qiydi, har RDD 3 nusxada saqlanadi",
-        "Lineage bo'yicha ota-ona partition'lardan qayta hisoblaydi",
-        "Butun ishni boshidan qayta ishga tushiradi",
-        "Tiklab bo'lmaydi, ma'lumot yo'qoladi"
+        "Boshqa nusxadan o'qiydi, chunki har RDD default holatda 3 nusxada bo'ladi",
+        "Lineage bo'yicha uni ota-ona partition'lardan qayta hisoblab chiqadi",
+        "Butun ishni birinchi stage'dan boshlab to'liq qayta ishga tushiradi",
+        "Tiklab bo'lmaydi: keshdagi partition executor bilan birga yo'qoladi"
       ],
       "answer": 1,
       "why": "RDD qanday yaratilganini eslab qoladi. Coarse-grained transformatsiyalar tufayli faqat yo'qolgan partition'ni qayta hisoblash yetarli."
@@ -59,10 +59,10 @@
     {
       "q": "26 milliard GPS nuqta bo'yicha har qurilma-kun probegini hisoblash kerak. groupByKey va reduceByKey farqi nimada?",
       "options": [
-        "Farqi yo'q",
-        "reduceByKey map tomonida oldindan yig'adi va shuffle hajmini tartiblar bilan kamaytiradi; groupByKey barcha qiymatlarni tarmoq orqali yuboradi",
-        "groupByKey tezroq, chunki sodda",
-        "reduceByKey faqat sonlar uchun ishlaydi"
+        "Farqi yo'q: Spark ikkalasini ham bir xil fizik reja bilan bajaradi",
+        "reduceByKey map tomonida oldindan yig'ib, shuffle hajmini kamaytiradi",
+        "groupByKey tezroq: avval map tomonida yig'ib, keyin qiymatlarni uzatadi",
+        "reduceByKey har bir qiymatni tarmoq orqali yuboradi, groupByKey esa yo'q"
       ],
       "answer": 1,
       "why": "Spark hujjatlari agregatsiya uchun reduceByKey yoki aggregateByKey'ni tavsiya qiladi - bu MapReduce combiner'ining analogi."
@@ -70,10 +70,10 @@
     {
       "q": "Milliardlab nuqtadan iborat jadval 20 MB lik mashinalar ma'lumotnomasi bilan join qilinadi. Eng samarali strategiya?",
       "options": [
-        "Sort-merge join, ikkala jadvalni shuffle qilib",
-        "Broadcast hash join: kichik jadval har worker'ga yuboriladi, katta jadval shuffle'siz joyida join qilinadi",
-        "Nested loop join",
-        "Ikkala jadvalni bitta mashinaga yig'ish"
+        "Sort-merge join: ikkala jadvalni ham join kaliti bo'yicha shuffle qilib saralash",
+        "Broadcast hash join: kichik jadval har worker'ga yuboriladi, shuffle bo'lmaydi",
+        "Nested loop join: har bir nuqta uchun ma'lumotnomani boshidan o'qib chiqish",
+        "Ikkala jadvalni bitta kuchli mashinaga yig'ib, o'sha yerda hash join qilish"
       ],
       "answer": 1,
       "why": "Kichik jadvalni tarqatish katta jadvalni shuffle qilishdan ancha arzon. Spark 10 MB dan kichik jadvallarni default holatda avtomatik broadcast qiladi; 20 MB uchun chegarani oshirish yoki hint kerak."
@@ -81,10 +81,10 @@
     {
       "q": "Spark ishida 199 ta task 2 daqiqada tugaydi, bittasi 3 soat ishlaydi. Partition kaliti tenant_id, bitta mijozda 20 000 mashina. Sabab va yechim?",
       "options": [
-        "Sekin mashina; backup task yetarli",
-        "Data skew: bitta kalitga juda ko'p yozuv; yechim - kalitni o'zgartirish (device_id) yoki salting, AQE skew join",
-        "Xotira yetmaydi; executor xotirasini oshirish",
-        "Tarmoq sekin"
+        "Bitta mashina sekin ishlayapti; speculative (backup) task yoqish kifoya",
+        "Data skew: bitta kalitga yozuv ko'p; kalitni almashtirish, salting yoki AQE",
+        "Executor'larga xotira yetmayapti; hammasining xotirasini oshirish kerak",
+        "Shuffle paytida tarmoq sekin; partition sonini kamaytirish kerak"
       ],
       "answer": 1,
       "why": "Sekinlik ma'lumot taqsimotida, mashinada emas, shuning uchun backup task yordam bermaydi. Kalitni bo'laklash kerak."
@@ -92,10 +92,10 @@
     {
       "q": "Batch ishi hisoblangan kunlik agregatlarni PostgreSQL OLTP bazaga har task'dan qator-qator INSERT qiladi. Asosiy muammolar?",
       "options": [
-        "Muammo yo'q",
-        "Minglab parallel yozuv online foydalanuvchilarga ta'sir qiladi, task qayta bajarilsa dublikat yoki qisman natija qoladi",
-        "PostgreSQL INSERT'ni qo'llab-quvvatlamaydi",
-        "Faqat disk joyi muammosi"
+        "Muammo yo'q: har task o'z tranzaksiyasida yozgani uchun natija izchil qoladi",
+        "OLTP foydalanuvchilariga yuklama tushadi, qayta bajarish dublikat qoldiradi",
+        "PostgreSQL bir nechta parallel ulanishdan INSERT qabul qila olmaydi",
+        "Faqat disk joyi muammosi: qatorma-qator yozilgan jadval ko'proq joy oladi"
       ],
       "answer": 1,
       "why": "To'g'ri yo'l - natijani alohida jadval yoki fayllarga yaratish (COPY, bulk) va atomik almashtirish; bu idempotentlik va rollback beradi."

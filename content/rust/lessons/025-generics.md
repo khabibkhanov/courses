@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "`fn largest<T>(items: &[T]) -> Option<&T>` ichida `if item > best` yozilgan. Nima uchun kompilyatsiya bo'lmaydi?"
     options:
-      - "Chunki `T` reference'ga aylanmagan"
-      - "Chunki `Option<&T>` qaytarib bo'lmaydi"
-      - "Chunki `T` hech qanday cheklovsiz tip, `>` operatori esa har tip uchun mavjud emas: `T: PartialOrd` bound kerak (E0369)"
-      - "Chunki generic funksiyalar siklni qo'llamaydi"
+      - "Chunki `T` reference emas, `>` operatori esa faqat `&T` qiymatlarda ishlaydi"
+      - "Chunki `Option<&T>` qaytarib bo'lmaydi: reference'ni `Option` ichiga solish mumkin emas"
+      - "Chunki `T` cheklanmagan: `>` uchun `T: PartialOrd` bound kerak (E0369)"
+      - "Chunki `items` slice, slice elementlarini esa sikl ichida o'zaro taqqoslab bo'lmaydi"
     answer: 2
     explain: "Generic kod `T` haqida faqat bound'larda aytilgan narsani biladi. Bound yo'q bo'lsa, `T` ustida hech qanday operator yoki metod yo'q. Compiler yechimni ham aytadi: `T: PartialOrd`."
   - q: "`largest(&points)` chaqirildi, `Point` esa `PartialOrd`ni implement qilmaydi. Xato qayerda va qaysi turda chiqadi?"
     options:
-      - "`largest` ichida, E0369"
-      - "Chaqiruv joyida E0277: `PartialOrd` bound'i `Point` uchun bajarilmagan; xato 'required by a bound in `largest`' deb funksiya imzosiga ishora qiladi"
-      - "Runtime'da panic"
-      - "Xato yo'q, `Point` struct bo'lgani uchun avtomatik taqqoslanadi"
+      - "`largest` tanasidagi `>` qatorida E0369: `Point`ni taqqoslab bo'lmaydi"
+      - "Chaqiruv joyida E0277: `Point` uchun `PartialOrd` bound'i bajarilmagan"
+      - "Runtime'da panic: `>` chaqirilganda `Point` uchun implementatsiya topilmaydi"
+      - "Xato yo'q: `Point` struct bo'lgani uchun maydonlari bo'yicha avtomatik taqqoslanadi"
     answer: 1
     explain: "Bound funksiya imzosining qismi. Chaqiruvchi uni bajarmasa, xato chaqiruv joyida chiqadi va qaysi bound talab qilinganini ko'rsatadi. Funksiya tanasi bu holatda tekshirilmaydi: u allaqachon `T: PartialOrd` deb yozilgan."
   - q: "`impl Reading<f64> { fn is_hot(&self) -> bool { .. } }` yozilgan. `Reading<&str>` qiymatida `is_hot()` chaqirilsa nima bo'ladi?"
     options:
-      - "Ishlaydi, chunki metod `Reading`ga tegishli"
-      - "Kompilyatsiya xatosi: `is_hot` faqat `Reading<f64>` uchun mavjud, `Reading<&str>`da bunday metod yo'q"
-      - "Runtime'da panic"
-      - "`&str` avtomatik `f64`ga aylanadi"
+      - "Ishlaydi, chunki metod `Reading`ga tegishli va `T`ga bog'liq emas"
+      - "Kompilyatsiya xatosi: `is_hot` faqat `Reading<f64>` instansiyasida bor"
+      - "Runtime'da panic: `is_hot` `&str` qiymatni son bilan solishtira olmaydi"
+      - "`&str` `f64`ga avtomatik parse qilinadi va metod natija qaytaradi"
     answer: 1
     explain: "Aniq tipga yozilgan impl bloki (`impl Reading<f64>`) faqat shu instansiya uchun metod qo'shadi. Umumiy `impl<T> Reading<T>` metodlari esa hamma `T` uchun mavjud."
   - q: "Quyidagilardan qaysi biri `fn log_pair<A: Display, B: Debug + Clone>(a: &A, b: &B)` bilan bir xil ma'noda?"
@@ -46,18 +46,18 @@ quiz:
     explain: "`where` bloki bound'larni imzodan ajratadi, ma'no o'zgarmaydi. `impl Trait` parametrida nomlangan tip yo'q va `Clone` bound'i tushib qolgan; `dyn` esa boshqa mexanizm (dynamic dispatch, 29-dars)."
   - q: "`largest::<f64>` va `largest::<u32>` chaqiruvlari bir dasturda bor. Monomorphization natijasida nima ro'y beradi?"
     options:
-      - "Compiler `largest` funksiyasining ikki alohida nusxasini (har tip uchun) yaratadi va runtime'da tip tekshirilmaydi"
-      - "Bitta nusxa qoladi, tip runtime'da tekshiriladi"
-      - "Funksiya birinchi chaqirilgan tipga qotib qoladi"
-      - "Generic funksiyalar faqat debug rejimda ishlaydi"
+      - "Har tip uchun alohida funksiya nusxasi yaratiladi, runtime'da tip tekshirilmaydi"
+      - "Bitta umumiy nusxa qoladi, qaysi tip kelgani esa runtime'da har chaqiruvda tekshiriladi"
+      - "Nusxa birinchi uchragan tipga qotadi, ikkinchi tipli chaqiruv shu nusxaga `as` bilan o'tadi"
+      - "Alohida nusxalar faqat debug'da yaratiladi, release'da ular runtime tip tekshiruviga almashadi"
     answer: 0
     explain: "Rust generics'i compile vaqtida har instansiya uchun alohida kod yaratadi. Natija: runtime narxi nol (tip bo'yicha tarmoqlanish yo'q), lekin binary hajmi va kompilyatsiya vaqti o'sishi mumkin (30-dars)."
   - q: "`struct Window<const N: usize> { values: [f64; N] }` da `Window<3>` va `Window<5>` haqida to'g'ri gap qaysi?"
     options:
-      - "Ikkalasi bir xil tip"
-      - "Bu sintaksis mavjud emas"
-      - "N faqat runtime'da ma'lum bo'ladi"
-      - "Ular turli tiplar; massiv uzunligi tip ichiga kiradi va compile vaqtida tekshiriladi"
+      - "Ikkalasi bir xil tip: `N` faqat massivning boshlang'ich o'lchami"
+      - "Sintaksis mavjud emas: generic parametr faqat tip bo'lishi mumkin"
+      - "`N` runtime'da aniqlanadi, shuning uchun tiplar farqi tekshirilmaydi"
+      - "Ular turli tiplar: uzunlik tip tarkibiga kiradi va compile'da tekshiriladi"
     answer: 3
     explain: "Const generics (Rust 1.51 dan) qiymatni tip parametri qiladi. `Window<3>` va `Window<5>` bir-biriga tayinlanmaydi, uzunlik mos kelmasligi compile xatosi bo'ladi."
 task:

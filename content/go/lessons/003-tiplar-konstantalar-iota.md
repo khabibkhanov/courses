@@ -36,26 +36,26 @@ quiz:
     explain: "iota ConstSpec indeksi: a=0, b=1 (qiymat string bo'lsa ham indeks oshadi), c=2. d ifodasiz yozilgan, ya'ni oldingi bo'sh bo'lmagan ifoda (iota) matn bo'yicha takrorlanadi va indeks 3 bo'lgani uchun d=3."
   - q: "`x, err := f()` dan keyingi qatorda `y, err := g()` yozildi (ikkalasi bir blokda). Nima bo'ladi?"
     options:
-      - "Kompilyatsiya xatosi: err qayta e'lon qilingan"
-      - "Yangi err o'zgaruvchisi paydo bo'ladi, eskisi yashiriladi"
-      - "y yangi o'zgaruvchi, err esa mavjud o'zgaruvchiga yangi qiymat sifatida yoziladi"
-      - "y va err ikkalasi ham yangidan yaratiladi"
+      - "Kompilyatsiya xatosi: err shu blokda qayta e'lon qilingan"
+      - "Yangi err o'zgaruvchisi paydo bo'lib, eskisini yashiradi"
+      - "y yangi o'zgaruvchi bo'ladi, mavjud err ga esa yangi qiymat yoziladi"
+      - "y ham, err ham yangidan yaratiladi, chunki := doim e'lon qiladi"
     answer: 2
     explain: "Spetsifikatsiya := bir blokda, o'sha tipda e'lon qilingan o'zgaruvchilarni qayta e'lon qilishga ruxsat beradi, agar kamida bitta yangi nomi bor bo'lsa. Qayta e'lon qilish yangi o'zgaruvchi yaratmaydi, mavjudiga qiymat beradi. Shuning uchun f() dan kelgan err yo'qoladi."
   - q: "`var u uint8 = 250; u += 10` va `var b uint8 = 250 + 10` yozuvlari haqida qaysi gap to'g'ri?"
     options:
-      - "Birinchisi 4 beradi (modulo 2^8), ikkinchisi kompilyatsiya xatosi: constant 260 uint8 ga sig'maydi"
-      - "Ikkalasi ham 4 beradi"
-      - "Birinchisi run-time panic beradi, ikkinchisi 4"
-      - "Ikkalasi ham kompilyatsiya xatosi"
+      - "Birinchisi 4 beradi, ikkinchisi kompilyatsiya xatosi: 260 sig'maydi"
+      - "Ikkalasi ham 4 beradi, chunki uint8 amallari doim modulo 2^8 hisoblanadi"
+      - "Birinchisi run-time panic beradi, ikkinchisi esa modulo bo'yicha 4 beradi"
+      - "Ikkalasi ham kompilyatsiya xatosi: 260 uint8 ga sig'maydi"
     answer: 0
     explain: "Unsigned amallar runtime'da modulo 2^n hisoblanadi, panic yo'q. 250 + 10 esa constant ifoda: u aniq 260 deb hisoblanadi va uint8 ga sig'maganligi uchun compile time'da rad etiladi."
   - q: "Avtopark servisida holat enum'i `const (Moving = iota; Idle; Offline)` va qiymatlar bazada raqam sifatida saqlanadi. Keyin kimdir `Idle` dan oldin `Parked` qo'shdi. Eng aniq oqibat?"
     options:
-      - "Kompilyatsiya xatosi, chunki iota qiymatlari o'zgargan"
-      - "Hech narsa o'zgarmaydi: iota qiymatlarni birinchi marta ishlatilgan paytda qotiradi"
-      - "Bazadagi eski yozuvlarning ma'nosi jimgina siljiydi: eski Idle endi Parked bo'lib o'qiladi"
-      - "Faqat yangi qo'shilgan konstanta qiymat oladi, qolganlari saqlanadi"
+      - "Kompilyatsiya xatosi chiqadi, chunki mavjud iota qiymatlari o'zgarib ketgan"
+      - "Hech narsa o'zgarmaydi: iota qiymatlarni birinchi ishlatilgan paytda qotiradi"
+      - "Bazadagi eski Idle yozuvlari endi jimgina Parked deb o'qiladi"
+      - "Faqat Parked yangi raqam oladi, Idle va Offline eski raqamlarida qoladi"
     answer: 2
     explain: "iota faqat tartibga bog'liq: oraga qo'yilgan nom keyingilarning raqamini siljitadi, kompilyator bunga hech narsa demaydi. Saqlanadigan qiymatlar uchun raqamlarni aniq yozing yoki yangi nomlarni faqat oxiriga qo'shing."
 task:

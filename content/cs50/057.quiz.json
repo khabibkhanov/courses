@@ -4,10 +4,10 @@
     {
       "q": "Buyurtma formasi POST bilan qabul qilinib, javobda darhol \"Rahmat\" sahifasi chiziladi. Foydalanuvchi F5 ni bosib, tasdiqlaydi. Nima bo'ladi?",
       "options": [
-        "Brauzer keshdagi sahifani ko'rsatadi, server hech narsa olmaydi",
-        "Brauzer GET /rahmat so'rovini yuboradi",
-        "Brauzer o'sha POST ni qayta yuboradi va buyurtma ikki marta yaratiladi",
-        "Flask takroriy POST ni avtomatik aniqlab rad etadi"
+        "Brauzer keshdagi \"Rahmat\" sahifasini ko'rsatadi, server hech narsa olmaydi",
+        "Brauzer GET /rahmat so'rovini yuboradi va buyurtma qayta yaratilmaydi",
+        "Brauzer o'sha POST'ni qayta yuboradi, buyurtma ikkilanadi",
+        "Flask takroriy POST'ni o'zi aniqlab, ikkinchi buyurtmani rad etadi"
       ],
       "answer": 2,
       "why": "Tarixdagi oxirgi so'rov POST bo'lgani uchun yangilash uni takrorlaydi. Post/Redirect/Get bilan tarixda GET qoladi va bu muammo yo'qoladi."
@@ -15,10 +15,10 @@
     {
       "q": "PRG naqshida muvaffaqiyatli POST dan keyin qaysi status kod eng to'g'ri?",
       "options": [
-        "303 See Other - brauzer Location ga GET bilan boradi",
-        "307 Temporary Redirect",
-        "308 Permanent Redirect",
-        "200 OK va Location header"
+        "303 See Other: brauzer Location manziliga GET so'rov bilan boradi",
+        "307 Temporary Redirect: brauzer Location'ga GET bilan boradi",
+        "308 Permanent Redirect: brauzer Location'ga GET bilan boradi",
+        "200 OK va Location: brauzer yangi manzilga o'zi o'tib ketadi"
       ],
       "answer": 0,
       "why": "303 aniq \"natijani GET bilan ol\" degani. 307 va 308 metodni saqlaydi, ya'ni brauzer yana POST yuboradi; 200 esa yo'naltirmaydi."
@@ -26,10 +26,10 @@
     {
       "q": "Validatsiya xatosida nima uchun forma yo'naltirilmasdan, shu POST javobida qayta chiziladi?",
       "options": [
-        "Yo'naltirish xato statusini qaytara olmaydi",
-        "Yo'naltirishdan keyingi GET so'rov xatolar va kiritilgan qiymatlar haqida hech narsa bilmaydi, ular yo'qoladi",
-        "Brauzer 4xx javobdan keyin yo'naltirishga ruxsat bermaydi",
-        "Flask'da POST dan keyin redirect qilish taqiqlangan"
+        "Redirect javobi 3xx bo'lgani uchun brauzer xato xabarli sahifani umuman ko'rsata olmaydi",
+        "Yo'naltirishdan keyingi GET so'rovda kiritilgan qiymatlar va xato xabarlari yo'qoladi",
+        "Brauzer validatsiyadan o'tmagan POST'dan keyin serverning redirect javobini bajarmaydi",
+        "Flask'da formani tekshirgan view ichidan redirect chaqirish taqiqlangan va xato beradi"
       ],
       "answer": 1,
       "why": "HTTP stateless: yangi GET so'rovda oldingi POST ma'lumoti yo'q. Shuning uchun xatoda forma shu javobda xatolar va qiymatlar bilan chiziladi."
@@ -59,10 +59,10 @@
     {
       "q": "Flask session cookie'si `eyJ1c2VyX2lkIjo0Mn0.aum-AQ.RT2Z...` ko'rinishida. Foydalanuvchi buning ichini qanday ko'ra oladi?",
       "options": [
-        "Ko'ra olmaydi: ma'lumot SECRET_KEY bilan shifrlangan",
-        "Faqat SECRET_KEY ni bilsa ko'ra oladi",
-        "Birinchi qismni base64 dan dekodlab, kalitsiz ko'ra oladi, lekin o'zgartirsa imzo mos kelmaydi",
-        "Faqat server loglari orqali"
+        "Ko'ra olmaydi, chunki ma'lumot SECRET_KEY bilan shifrlab saqlab qo'yilgan",
+        "Faqat serverdagi SECRET_KEY ni qo'lga kiritsa, dekodlab ko'ra oladi",
+        "Birinchi qismni base64'dan dekodlab, hech qanday kalitsiz ko'ra oladi",
+        "Faqat server loglaridan, chunki cookie'da tasodifiy session id turadi"
       ],
       "answer": 2,
       "why": "Flask session faqat imzolangan, shifrlanmagan. Birinchi qism base64url bilan kodlangan JSON; imzo esa o'zgartirishni aniqlaydi."
@@ -70,10 +70,10 @@
     {
       "q": "Production'dagi SECRET_KEY ochiq repozitoriyga tushib qoldi. Eng to'g'ri birinchi qadam qaysi va uning yon ta'siri qanday?",
       "options": [
-        "Repozitoriyni private qilish; foydalanuvchilarga ta'sir yo'q",
-        "Kalitni yangi tasodifiy kalitga almashtirish; barcha mavjud session'lar yaroqsiz bo'lib, hamma tizimdan chiqadi",
-        "SESSION_COOKIE_HTTPONLY ni yoqish; session'lar saqlanadi",
-        "Hech narsa: session shifrlangan bo'lgani uchun kalit muhim emas"
+        "Repozitoriyni private qilish; kalit yopiladi va foydalanuvchilarga ta'sir bo'lmaydi",
+        "Kalitni yangi tasodifiy kalitga almashtirish; hamma tizimdan chiqib ketadi",
+        "SESSION_COOKIE_HTTPONLY ni yoqish; kalit ishlamay qoladi, session'lar saqlanadi",
+        "Hech narsa qilmaslik; session shifrlangani uchun kalitning oshkor bo'lishi muhim emas"
       ],
       "answer": 1,
       "why": "Kalitni bilgan odam istalgan session'ni soxtalashtira oladi. Kalitni almashtirish eski imzolarni bekor qiladi, shuning uchun foydalanuvchilar qayta kirishi kerak bo'ladi."
@@ -81,10 +81,10 @@
     {
       "q": "View `session[\"cart\"][\"olma\"] += 1` qiladi (cart avvaldan session'da bor). Uch marta ketma-ket chaqirilganda keyingi so'rov qaysi qiymatni ko'radi?",
       "options": [
-        "Har safar 1 ga oshgan qiymatni",
-        "Flask xato beradi",
-        "Session butunlay tozalanadi",
-        "O'zgarish saqlanmaydi: keyingi so'rov oldingi saqlangan qiymatni ko'radi"
+        "Har safar 1 ga oshgan qiymatni, chunki Flask ichki dict'ni ham kuzatadi",
+        "Flask xato beradi, chunki session ichidagi dict'ni o'zgartirib bo'lmaydi",
+        "Bo'sh savatni, chunki ichki o'zgarish butun session'ni tozalab yuboradi",
+        "Oldingi saqlangan qiymatni, chunki ichki o'zgarish cookie'ga yozilmaydi"
       ],
       "answer": 3,
       "why": "Flask faqat yuqori darajadagi yozuvni sezadi. Ichki dict joyida o'zgarsa, session.modified False qoladi va cookie yangilanmaydi. session[\"cart\"] = cart yoki session.modified = True kerak."
@@ -92,10 +92,10 @@
     {
       "q": "Qaysi talab server-side session'ni (Flask-Session) tanlashga eng kuchli sabab?",
       "options": [
-        "Administrator istalgan foydalanuvchining session'ini darhol bekor qila olishi kerak",
-        "Ilova bitta serverda ishlaydi va session'da faqat user_id bor",
-        "Qo'shimcha infratuzilmasiz eng sodda yechim kerak",
-        "Session cookie'si HttpOnly bo'lishi kerak"
+        "Administrator istalgan session'ni darhol bekor qila olishi kerakligi",
+        "Ilova bitta serverda ishlashi va session'da faqat user_id saqlanishi",
+        "Qo'shimcha infratuzilma talab qilmaydigan eng sodda yechim zarurligi",
+        "Session cookie'sini JavaScript o'qiy olmasligi (HttpOnly) kerakligi"
       ],
       "answer": 0,
       "why": "Server-side'da ma'lumot omborda, cookie'da faqat id: yozuvni o'chirish session'ni darhol bekor qiladi. Client-side imzolangan cookie esa muddati tugaguncha yaroqli qoladi."

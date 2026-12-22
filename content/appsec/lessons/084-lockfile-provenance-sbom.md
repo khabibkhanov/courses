@@ -20,52 +20,52 @@ sources:
 quiz:
   - q: "Artefakt uchun provenance attestation: digest, builder, repo va commit imzolangan. Deploy faqat imzoni tekshiradi, boshqa siyosat yo'q. Hujumchi o'z fork'ida CI orqali artefakt yig'ib, shu CI'ning haqiqiy imzosini oldi. Deploy nima qiladi?"
     options:
-      - "Rad etadi, chunki imzo noto'g'ri"
-      - "Qabul qiladi, chunki imzo haqiqiy; repo va builder siyosati bo'lmagani uchun imzo bu holatni ajratmaydi"
-      - "Rad etadi, chunki fork'da CI ishlamaydi"
-      - "Faqat commit raqami bo'yicha rad etadi"
+      - "Rad etadi, chunki fork'da olingan imzo kriptografik jihatdan noto'g'ri chiqadi"
+      - "Qabul qiladi: imzo haqiqiy, repo va builder esa siyosat bilan tekshirilmaydi"
+      - "Rad etadi, chunki CI fork'dagi artefaktga attestation umuman bera olmaydi"
+      - "Rad etadi, chunki fork'dagi commit asl repozitoriyda yo'qligini imzo ko'rsatadi"
     answer: 1
     explain: "Imzo 'bu attestation CI'dan kelgan' deydi, 'to'g'ri repodan' demaydi. Siyosat (kutilgan repo, builder) tekshirilmasa, haqiqiy imzo ham yomon manbani o'tkazadi."
   - q: "Attestation'ning `subjectDigest` maydonini deploy tekshirmadi (faqat imzo bor). Hujumchi nima qila oladi?"
     options:
-      - "Hech narsa: imzo artefaktni himoya qiladi"
-      - "Faqat commit raqamini o'zgartira oladi"
-      - "O'zining boshqa artefaktiga boshqa build'ning haqiqiy attestation'ini biriktirishi mumkin"
-      - "Imzoni soxtalashtirishi shart"
+      - "Hech narsa: imzo haqiqiy ekan, artefakt baytlari ham himoyalangan bo'ladi"
+      - "Faqat attestation'dagi commit raqamini o'zgartira oladi, artefaktni emas"
+      - "O'z artefaktiga boshqa build'ning haqiqiy attestation'ini biriktirib qo'yadi"
+      - "Hech narsa qila olmaydi, agar builder imzosini o'zi soxtalashtira olmasa"
     answer: 2
     explain: "Attestation artefaktga digest orqali bog'lanadi. Digest tekshirilmasa, haqiqiy attestation boshqa baytlarga ham 'yopishadi' va imzo hech narsani isbotlamaydi."
   - q: "SBOM va lockfile o'rtasidagi farq qaysi gapda to'g'ri?"
     options:
-      - "SBOM paketning zararli emasligini kafolatlaydi, lockfile esa yo'q"
-      - "SBOM yig'ilgan artefaktdagi komponentlar ro'yxati (nima kirgan), lockfile esa o'rnatish uchun kirish: ikkalasi bir-birini to'ldiradi, lekin SBOM ham zararsizlikni kafolatlamaydi"
-      - "Lockfile faqat production uchun, SBOM faqat dev uchun"
-      - "SBOM lockfile'ni almashtiradi"
+      - "SBOM komponentlar zararsizligini kafolatlaydi, lockfile esa kafolatlamaydi"
+      - "SBOM artefakt ichidagi inventar, lockfile o'rnatish uchun kirish"
+      - "Lockfile production tarkibini, SBOM esa faqat dev bog'liqliklarini yozadi"
+      - "SBOM lockfile'ning o'rnini bosadi: `npm ci` versiyalarni SBOM'dan oladi"
     answer: 1
-    explain: "SBOM inventar: nima kirganini bilish. Zaiflik e'lon bo'lganda 'qaysi servisda bor?' savoliga javob beradi. Zararsizlik haqida hech narsa demaydi."
+    explain: "SBOM inventar: yig'ilgan artefaktga nima kirganini bilish. Lockfile bilan bir-birini to'ldiradi. Zaiflik e'lon bo'lganda 'qaysi servisda bor?' savoliga javob beradi. Zararsizlik haqida hech narsa demaydi."
   - q: "Yangi zaiflik e'lon qilindi: geo-utils@1.3.0. Servislarning SBOM'lari komponentlarni faqat to'g'ridan-to'g'ri bog'liqliklar bilan cheklaydi. Qanday xavf bor?"
     options:
-      - "Xavf yo'q: tranzitiv paketlar ishlatilmaydi"
-      - "SBOM kattalashadi, xolos"
-      - "Tranzitiv bog'liqlik orqali kirgan komponentli servislar ro'yxatdan tushib qoladi"
-      - "Zaiflik avtomatik tuzatiladi"
+      - "Xavf yo'q: tranzitiv paketlar kodi ilovada to'g'ridan-to'g'ri chaqirilmaydi"
+      - "Faqat noqulaylik: SBOM to'ldirilsa kattalashadi, hozirgisi esa yetarli"
+      - "Uni tranzitiv olgan servislar ta'sirlanganlar ro'yxatidan butunlay tushib qoladi"
+      - "Xavf kichik: tranzitiv zaiflik paket yangilanganda o'zi avtomatik tuzaladi"
     answer: 2
     explain: "Ko'p hodisalar tranzitiv paketlar orqali keladi. To'liq inventarsiz 'qaysi servis ta'sirlangan' savoli noto'liq javob oladi va tuzatish qoldirib ketiladi."
   - q: "Nima uchun provenance'ni 'artefakt xavfsiz' deb o'qish xato?"
     options:
-      - "Provenance faqat artefakt qayerdan va qanday yig'ilganini aytadi; manba kodining o'zi zararli bo'lsa, u 'to'g'ri' yig'ilgan zararli artefakt beradi"
-      - "Provenance hech qachon imzolanmaydi"
-      - "Provenance faqat Docker uchun"
-      - "Provenance faqat ochiq kodli loyihalar uchun"
+      - "U artefakt qanday yig'ilganini aytadi, manba zararsizligini emas"
+      - "Provenance imzolanmaydi, uni istalgan odam qo'lda yozib qo'yishi mumkin"
+      - "Provenance faqat Docker image'ga beriladi, npm paketlarga tegishli emas"
+      - "Provenance build'ni emas, faqat paket muallifining shaxsini tasdiqlaydi"
     answer: 0
-    explain: "Provenance yetkazib berish zanjirining halqasini isbotlaydi (kim, qaerda, qaysi manbadan). Manbaning o'zi yomon bo'lsa yoki build qoidasi noto'g'ri bo'lsa, u buni ko'rsatmaydi."
+    explain: "Provenance yetkazib berish zanjirining halqasini isbotlaydi (kim, qayerda, qaysi manbadan). Manbaning o'zi zararli bo'lsa, u 'to'g'ri' yig'ilgan zararli artefakt beradi; build qoidasi noto'g'ri bo'lsa ham provenance buni ko'rsatmaydi."
   - q: "SLSA kabi darajali tizim bilan ishlaganda eng to'g'ri yondashuv qaysi?"
     options:
-      - "Eng yuqori darajani birdaniga talab qilish"
-      - "Darajani jamoa tushunmagan holda ham e'lon qilish"
-      - "Darajalarni e'tiborsiz qoldirish"
-      - "Hozirgi holatni aniqlash, bir daraja yuqorisi uchun aniq nazoratni (masalan, imzolangan provenance) kiritish va siyosatni deploy'da tekshirish"
+      - "Eng yuqori darajani barcha loyihalardan birdaniga majburiy talab qilish"
+      - "Kerakli darajani avval e'lon qilib, nazoratlarni keyinroq o'ylab ko'rish"
+      - "Provenance yaratishning o'zi bilan cheklanib, deploy'da uni tekshirmaslik"
+      - "Bitta keyingi daraja nazoratini qo'shib, deploy'da tekshirish"
     answer: 3
-    explain: "Daraja maqsad emas, yo'l xaritasi: har qadam aniq tekshiriladigan nazorat bilan. Deploy'da tekshirilmagan provenance esa bezak."
+    explain: "Daraja maqsad emas, yo'l xaritasi: hozirgi holatni aniqlab, har qadamda aniq tekshiriladigan nazorat (masalan, imzolangan provenance) kiritiladi. Deploy'da tekshirilmagan provenance esa bezak."
 task:
   title: "SBOM'dan zaiflik ta'siri: tranzitiv bog'liqlik yo'li"
   prompt: |

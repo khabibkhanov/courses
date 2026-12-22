@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Dasturchi 10 000 ta ulanishni bitta thread'da boshqarish uchun hamma socket'ni non-blocking qildi va ularni sikl bilan ketma-ket `recv()` qilib chiqyapti. CPU 100%, lekin ko'p chaqiruv `EAGAIN` qaytaryapti. Muammo nimada?"
     options:
-      - "Non-blocking rejim sekinroq ishlaydi, blocking'ga qaytish kerak"
-      - "`recv()` non-blocking socket'da xato qaytarishi mumkin emas"
-      - "Hamma socket'ni tekshirish kerak, chunki hozir qaysi biri tayyorligini bilishning yo'li yo'q"
-      - "Kernel EAGAIN bilan buferni tozalaydi"
+      - "Non-blocking rejim sekin ishlaydi: har bir socket'ni blocking rejimga qaytarish kerak"
+      - "`recv()` non-blocking socket'da EAGAIN qaytarmasligi kerak, demak socket'lar buzilgan"
+      - "Qaysi socket tayyorligi noma'lum, shuning uchun hammasini bekorga aylanib chiqyapti"
+      - "Kernel har EAGAIN'da buferni tozalaydi va ma'lumotni qayta-qayta kutishga majbur qiladi"
     answer: 2
     explain: "Non-blocking rejim faqat 'tayyor emas, kutmayman' deydi. Qaysi socket tayyorligini bilish uchun I/O multiplexing kerak (select, poll, epoll): thread tayyor socket paydo bo'lguncha uxlaydi va uyg'onganda faqat tayyorlarni ishlaydi. Aks holda band kutish (busy loop) 100% CPU yeydi."
   - q: "Eski kod `select()` ishlatadi. Ulanishlar 1000 dan oshgach yangi ulanishlarda `filedescriptor out of range in select()` xatosi chiqdi. Sabab va yechim?"
     options:
-      - "Descriptor raqami FD_SETSIZE (1024) dan oshgan: fd_set qat'iy o'lchamli. Yechim: poll yoki epoll"
-      - "Kernel bir vaqtda 1024 dan ortiq socket'ga ruxsat bermaydi"
-      - "select() timeout'i tugagan, uni oshirish kerak"
-      - "`somaxconn` ni oshirish kerak"
+      - "fd raqami FD_SETSIZE (1024) dan oshgan; poll yoki epoll ishlatish kerak"
+      - "Kernel bir jarayonga 1024 dan ortiq socket bermaydi; jarayonni bo'lish kerak"
+      - "select() timeout'i 1000 ulanishga yetmayapti; timeout'ni oshirish kerak"
+      - "Listen navbati 1024 da to'lgan; `somaxconn` qiymatini oshirish kerak"
     answer: 0
     explain: "Linux yadrosi descriptor sonini select uchun cheklamaydi, lekin glibc'dagi fd_set 1024 bitli massiv va FD_SETSIZE 1024. Raqami 1023 dan katta descriptor'ni unga qo'yib bo'lmaydi (Python buni ValueError bilan aytadi). Bu `ulimit -n` yoki somaxconn bilan bog'liq emas. poll va epoll bu chegarani bilmaydi."
   - q: "Edge-triggered epoll'da server 10 bayt kelgan socket'dan 4 bayt o'qidi va keyingi `epoll_wait()` ga o'tdi. Boshqa ma'lumot kelmadi. Nima bo'ladi?"
     options:
-      - "epoll_wait() darhol qaytadi: 6 bayt hali o'qilmagan"
-      - "epoll_wait() yangi hodisa kelguncha uxlaydi, 6 bayt o'qilmay qoladi, mijoz javob kutib osilib turadi"
-      - "Kernel 6 baytni avtomatik tashlaydi"
-      - "epoll_wait() EAGAIN qaytaradi"
+      - "epoll_wait() darhol qaytadi, chunki 6 bayt hali o'qilmay buferda turibdi"
+      - "epoll_wait() yangi hodisa kutib uxlaydi, 6 bayt o'qilmay qoladi va mijoz osiladi"
+      - "Kernel o'qilmay qolgan 6 baytni tashlaydi va keyingi ma'lumotni kuta boshlaydi"
+      - "epoll_wait() EAGAIN qaytaradi va socket interest list'dan o'chirib yuboriladi"
     answer: 1
     explain: "ET faqat holat o'zgarganda (yangi ma'lumot kelganda) hodisa beradi. 6 bayt bufer'da qolgan, lekin yangi 'o'zgarish' yo'q. Shuning uchun ET rejimida socket non-blocking bo'lishi va hodisadan keyin read() EAGAIN qaytarguncha o'qilishi kerak. Level-triggered rejimda esa epoll_wait() 6 bayt turganda ham darhol qaytardi."
   - q: "Server 20 000 ta asosan jim turgan ulanishni ushlab turadi, har lahzada ularning bir nechtasi faol. Nega `poll()` va `epoll_wait()` narxi bunchalik farq qiladi?"
     options:
-      - "epoll ko'proq thread ishlatadi"
-      - "poll har chaqiruvda 20 000 ta yozuvni kernel'ga uzatadi va kernel hammasini tekshiradi; epoll esa interest list'ni kernel'da saqlaydi va faqat ready list'ni qaytaradi"
-      - "poll faqat UDP bilan ishlaydi"
-      - "epoll descriptor'larni keshlab, hech qachon tekshirmaydi"
+      - "epoll hodisalarni bir nechta thread'da parallel tekshiradi, poll esa bitta thread'da"
+      - "poll har chaqiruvda 20 000 yozuvni tekshiradi, epoll esa faqat tayyorlarini qaytaradi"
+      - "poll har ulanishga alohida syscall qiladi, epoll ularni bitta paketga birlashtiradi"
+      - "epoll descriptor holatini bir marta keshlaydi va keyin uni umuman tekshirmaydi"
     answer: 1
     explain: "poll'da narx ro'yxat uzunligiga (hamma ulanishga), epoll'da tayyor hodisalar soniga proporsional. Darsdagi o'lchovda 4000 ta socket-pair'da bitta tayyor fd bilan poll ~292 mks, epoll ~0.5 mks oldi. Ikkala chaqiruv ham bitta thread'da ishlaydi, epoll oddiy kesh emas: kernel tayyorlikni hodisalar orqali yangilaydi."
   - q: "Node.js serverining yagona thread'ida bitta so'rov 300 ms sinxron hisoblash (masalan katta JSON.parse) qilmoqda. Shu paytda ulangan boshqa mijozlar nimani ko'radi?"
     options:
-      - "Hech narsa: ular alohida thread'larda xizmat ko'rsatiladi"
-      - "Kernel ularning ulanishlarini uzadi"
-      - "Ularning so'rovlari 300 ms kutadi: ulanish handshake'i kernel tomonidan o'rnatilsa ham, ilova hodisalarni epoll_wait'dan olib ishlay olmaydi"
-      - "Faqat yangi ulanishlar kutadi, mavjudlari ta'sirlanmaydi"
+      - "Hech narsa sezmaydi: har biriga Node alohida thread'da xizmat ko'rsatadi"
+      - "Kernel javobsiz qolgan ulanishlarni 300 ms davomida RST bilan uzib tashlaydi"
+      - "Ularning so'rovlari 300 ms gacha kutadi: event loop hodisalarni olib ishlay olmaydi"
+      - "Yangi ulanishlar kutadi, mavjud ulanishlardagi so'rovlar esa ta'sirlanmaydi"
     answer: 2
     explain: "Event loop bitta thread: handler to'xtamaguncha keyingi epoll_wait() chaqirilmaydi. Mavjud ulanishlardagi so'rovlar ham, yangi ulanishlar ham (ular accept queue'da turadi) kutadi. Shuning uchun event loop handler'lari qisqa bo'lishi yoki og'ir ish worker thread'ga berilishi kerak (59-dars)."
   - q: "Bir nechta worker jarayon bitta listening socket'ni o'zining epoll instance'iga qo'shgan. Yangi ulanish kelganda hammasi uyg'onadi, bittasi accept qiladi, qolganlari bekorga uyg'ongan. Bu muammo va yechim?"
     options:
-      - "Thundering herd; EPOLLEXCLUSIVE (Linux 4.5 dan) bilan kamida bittasi uyg'otiladi, hammasi emas"
-      - "Memory leak; epoll instance'ni qayta yaratish kerak"
-      - "Deadlock; accept() ni blocking qilish kerak"
-      - "Starvation; EPOLLONESHOT bilan hamma worker'lar navbat kutadi"
+      - "Thundering herd; EPOLLEXCLUSIVE bilan hammasi emas, bir qismi uyg'onadi"
+      - "Memory leak; har ulanishdan keyin epoll instance'ni qayta yaratish kerak"
+      - "Deadlock; listening socket'da accept() ni blocking rejimga o'tkazish kerak"
+      - "Starvation; EPOLLONESHOT bilan worker'larni qat'iy navbatga qo'yish kerak"
     answer: 0
     explain: "Bir nechta epoll instance'i bitta fd'ni kuzatganda standart holatda hammasiga hodisa keladi (thundering herd). epoll_ctl hujjatiga ko'ra EPOLLEXCLUSIVE bilan bir yoki bir nechta instance uyg'otiladi, hammasi emas. EPOLLONESHOT esa boshqa vazifa: hodisadan keyin fd'ni o'chirib qo'yadi, qayta yoqmaguncha boshqa hodisa kelmaydi."
 task:

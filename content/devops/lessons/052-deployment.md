@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Production'dagi `ingest-api` pod'larining birida g'alati xatti-harakat bor. Uni trafikdan ajratib, ichiga kirib tekshirmoqchisiz, lekin pod o'chib ketmasin va o'rniga yangisi chiqsin. Eng toza yo'l qaysi?"
     options:
-      - "`kubectl delete pod` qilib, yangi pod'ni kuzatish"
-      - "Deployment'ning `replicas` qiymatini bittaga oshirib, keyin shu pod'ni qo'lda to'xtatish"
-      - "Pod'dan `app=ingest-api` label'ini olib tashlash: ReplicaSet uni release qiladi, o'rniga yangi pod yaratadi, eski pod esa tirik qoladi"
-      - "ReplicaSet'ni `--cascade=foreground` bilan o'chirish"
+      - "`kubectl delete pod` qilib, o'rniga chiqqan yangi pod'ning ichiga kirib tekshirish"
+      - "Deployment `replicas`ini bittaga oshirib, keyin shu pod'ni qo'lda to'xtatib turish"
+      - "Pod'dan `app=ingest-api` label'ini olib tashlash: ReplicaSet uni darhol release qiladi"
+      - "ReplicaSet'ni `--cascade=foreground` bilan o'chirib, pod'ni yakka holda qoldirish"
     answer: 2
     explain: "ReplicaSet faqat selector'ga mos pod'larni sanaydi. Label olib tashlansa pod mos kelmay qoladi, controller uning `ownerReferences` yozuvini olib tashlaydi (release) va yetishmagan replika uchun yangi pod yaratadi. Eski pod endi hech kimniki emas, shuning uchun o'chmaydi. `delete pod` esa pod'ni yo'q qiladi, dalil ham yo'qoladi. `replicas`'ni oshirish pod'ni ajratmaydi."
   - q: "Jamoa `Deployment` manifestida faqat `replicas: 3` ni `5` ga o'zgartirdi. `kubectl get rs` chiqishida nima kutiladi?"
@@ -30,34 +30,34 @@ quiz:
     explain: "`pod-template-hash` faqat pod template'dan hisoblanadi. `replicas` template'ga kirmaydi, shuning uchun hash va ReplicaSet nomi o'zgarmaydi, faqat mavjud ReplicaSet scale qilinadi. Yangi ReplicaSet image, env, resources, label yoki annotation kabi template maydonlari o'zgarganda yaratiladi."
   - q: "Deployment'ni `kubectl delete deployment ingest-api` bilan o'chirdingiz. Pod'lar nega ham o'chdi?"
     options:
-      - "Deployment controller o'chirishdan oldin har pod'ga `SIGTERM` yuboradi"
-      - "Pod'lar Deployment label'iga bog'liq, label yo'qolsa kubelet ularni to'xtatadi"
-      - "`kubectl` har bir pod'ni alohida o'chiradi"
-      - "Deployment, ReplicaSet va Pod `ownerReferences` bilan bog'langan; owner yo'qolgach garbage collector dependent'larni o'chiradi"
+      - "Deployment controller o'chirilishdan oldin har pod'ga o'zi `SIGTERM` yuboradi"
+      - "Pod'lar Deployment label'iga bog'liq: label yo'qolsa kubelet ularni darhol to'xtatadi"
+      - "`kubectl` Deployment'ga tegishli har bir pod'ni API orqali alohida-alohida o'chiradi"
+      - "Garbage collector `ownerReferences` zanjiri bo'yicha dependent'larni o'chiradi"
     answer: 3
     explain: "Egalik `ownerReferences` bilan yoziladi. Default `background` cascade'da owner darhol o'chadi, garbage collector esa owner'i yo'q dependent'larni (avval ReplicaSet, keyin Pod) o'chiradi. `--cascade=orphan` bilan dependent'lar qoladi, faqat `ownerReferences` olib tashlanadi."
   - q: "`kubectl apply` selector'ni `app: ingest` ga o'zgartirgan manifestda `field is immutable` xatosini berdi. Nima qilish kerak?"
     options:
-      - "`--force` bilan apply qilish: API selector'ni almashtiradi"
-      - "Selector `apps/v1` da o'zgarmas. Yangi selector bilan Deployment'ni qayta yaratish kerak (kerak bo'lsa `--cascade=orphan` bilan pod'larni saqlab)"
-      - "Avval `pod-template-hash` label'ini qo'lda o'chirish"
-      - "Deployment'ni `paused` qilib, keyin selector'ni o'zgartirish"
+      - "`--force` bilan apply qilish: API shunda selector'ni joyida almashtiradi"
+      - "Selector o'zgarmas: yangi selector bilan Deployment'ni qayta yaratish kerak"
+      - "Avval pod'lardagi `pod-template-hash` label'ini qo'lda o'chirib, qayta apply qilish"
+      - "Deployment'ni `paused` holatiga o'tkazib, keyin selector'ni o'zgartirish"
     answer: 1
     explain: "`apps/v1` da `spec.selector` yaratilgandan keyin o'zgarmaydi: u ReplicaSet'lar va pod'lar egaligini belgilaydi, o'zgartirsa ular yetim qolardi. Yo'l: Deployment'ni qayta yaratish. Pod'larni o'chirmaslik uchun `--cascade=orphan` ishlatiladi. `--force` ham, `pause` ham immutable tekshiruvini chetlab o'tmaydi."
   - q: "Bitta ReplicaSet 5 ta pod'dan 3 tasiga kamaytirildi. Hamma pod Ready, annotation yo'q, bitta node'da joylashgan. Qaysi pod'lar o'chadi?"
     options:
-      - "Eng eskilari: ular uzoq ishlagan, shuning uchun xotirasi ko'proq"
-      - "Tasodifiy ikkitasi"
-      - "Eng yangi Ready bo'lganlari: tartibda \"yaqinda Ready bo'lgan\" pod \"ko'proq vaqt Ready bo'lgan\"dan oldin o'chadi"
-      - "Alfavit bo'yicha oxirgi ikkitasi"
+      - "Eng eskilari: uzoq ishlagan pod'da xotira ko'p yig'iladi"
+      - "Tasodifiy ikkitasi: hammasi Ready bo'lsa farqi yo'q"
+      - "Eng yangi Ready bo'lgan pod'lar o'chiriladi"
+      - "Nomi alfavit bo'yicha oxirgi turgan ikkitasi"
     answer: 2
     explain: "`ActivePodsWithRanks` tartibida: tayinlanmagan, pending, not ready, past deletion cost, ko'p co-located pod, keyin Ready bo'lganiga qarab: yangiroq Ready bo'lgan oldin o'chadi. Sabab: eski pod bilan trafik va cache allaqachon qizigan. Tasodif yoki nom tartibi ishlatilmaydi (faqat hamma mezon teng bo'lsa UID solishtiriladi)."
   - q: "Deployment'ni HPA boshqaradi (71-dars). GitOps repo'sida esa `replicas: 3` yozilgan va har sinxronizatsiyada qo'llanadi. Nima bo'ladi?"
     options:
-      - "HPA va apply navbat bilan `replicas`ni 3 va hisoblangan qiymatga qaytaradi: pod'lar ketma-ket kamayib, ko'payadi"
-      - "Hech narsa: HPA `replicas`ni faqat ReplicaSet darajasida o'zgartiradi"
-      - "Apply HPA'ni o'chirib qo'yadi"
-      - "Kubernetes ikkinchi yozuvni rad etadi"
+      - "Apply va HPA `replicas` qiymatini navbat bilan qayta yozib, pod sonini tebratadi"
+      - "Hech narsa: HPA `replicas`ni ReplicaSet'da o'zgartiradi, apply Deployment'da"
+      - "Apply birinchi sinxronizatsiyada HPA obyektini o'chirib, `replicas: 3` qoldiradi"
+      - "Kubernetes bitta maydonga ikkinchi yozuvchini ko'rib, apply'ni conflict bilan rad etadi"
     answer: 0
     explain: "`spec.replicas` bitta maydon va ikki yozuvchi bor: apply uni manifestdagi qiymatga qaytaradi, HPA keyingi sikl (15 s) hisoblab qayta o'zgartiradi. Natija: yuk ostida replika bir tebranadi. Yechim: HPA ishlatilsa manifestdan `replicas` maydonini olib tashlash."
 task:

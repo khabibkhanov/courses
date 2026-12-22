@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Kubernetes node'da `cat /proc/<pid>/cgroup` bitta `0::/kubepods.slice/kubepods-burstable.slice/pod1/cri-containerd-abc.scope` qator beradi. Bu qanday cgroup rejimi va xotira chegarasi qayerda?"
     options:
-      - "cgroup v1: har controller alohida ierarxiyada, chegarasi `/sys/fs/cgroup/memory/` ostida"
-      - "Aralash (hybrid) rejim, chegarasi ikki joyda"
-      - "cgroup v2 (yagona ierarxiya): `0::` bitta qatori; chegarasi shu yo'ldagi `memory.max` faylida"
-      - "cgroup ishlatilmaydi, jarayon root cgroup'da"
+      - "cgroup v1: har controller o'z ierarxiyasida, chegara `memory` katalogida"
+      - "Hybrid rejim: `0::` qatori v1, chegara esa ikkala ierarxiyaga yoziladi"
+      - "cgroup v2: yagona ierarxiya, chegara esa shu yo'ldagi `memory.max` faylida"
+      - "cgroup qo'llanmagan: `0::` jarayon root cgroup'da ekanini bildiradi"
     answer: 2
     explain: "v2'da `/proc/<pid>/cgroup` faqat `0::<yo'l>` qatorini beradi, chunki hamma controller bitta daraxtda. Xotira chegarasi `/sys/fs/cgroup/<yo'l>/memory.max`. v1 yoki hybrid rejimda esa har controller uchun `4:memory:/...` kabi alohida qator bo'ladi."
   - q: "Siz `/sys/fs/cgroup/svc` ichida `api` va `worker` bolalarini yaratdingiz va `svc` ga bir jarayonni qo'shdingiz. Endi `echo +memory > /sys/fs/cgroup/svc/cgroup.subtree_control` `Device or resource busy` beradi. Sabab?"
     options:
-      - "Memory controller yadroda yo'q"
-      - "Jarayon `svc` da ishlayotgani sababli `svc` bolalariga domain controller'ni taqsimlay olmaydi (no internal process qoidasi); jarayonlar bolalarga ko'chirilishi kerak"
-      - "Bolalar nomi noto'g'ri"
-      - "`subtree_control` fayli faqat root uchun yoziladi"
+      - "Yadroda memory controller yoqilmagan, shuning uchun uni bolalarga berib bo'lmaydi"
+      - "`svc` da jarayon bor: u holda controller'ni bolalarga taqsimlab bo'lmaydi"
+      - "Bolalar cgroup'lari allaqachon yaratilgan, controller ulardan oldin yoqilishi shart"
+      - "`subtree_control` ga yozishdan oldin `svc` dagi jarayonni freeze qilish kerak"
     answer: 1
     explain: "Root bo'lmagan cgroup o'z jarayonlari bo'lsa, domain controller'larni bolalariga taqsimlay olmaydi: aks holda bolalar ota ichidagi jarayonlar bilan raqobatlashardi. Yechim: jarayonlarni bolalar cgroup'iga ko'chirib, keyin controller'ni yoqish. Controller yo'q bo'lsa xato `ENOENT` bo'lardi."
   - q: "Ikki konteyner bir xil ota cgroup ostida: `api` uchun `cpu.weight=200`, `worker` uchun `cpu.weight=100`. CPU to'liq band bo'lganda taqsimot qanday, `worker` o'chiq (bo'sh) bo'lsa-chi?"
     options:
-      - "Band bo'lganda 2:1 nisbatda; `worker` bo'sh bo'lsa `api` CPU'ning hammasini oladi (work-conserving)"
-      - "`api` 200 ms, `worker` 100 ms qat'iy chegarada, bo'sh vaqt yo'qoladi"
-      - "Doim 2:1, boshqasi band bo'lmasa ham"
-      - "Weight yig'indisi 1000 bo'lishi shart, aks holda yozuv rad etiladi"
+      - "CPU band paytda 2:1, `worker` bo'sh bo'lsa esa `api` CPU'ning hammasini oladi"
+      - "`api` 200 ms, `worker` 100 ms qat'iy chegara oladi, bo'sh vaqt ishlatilmay qoladi"
+      - "Doim 2:1 saqlanadi: `worker` bo'sh bo'lsa ham `api` uchdan ikkidan oshmaydi"
+      - "`api` to'liq ustuvor: `worker` faqat `api` uxlagan paytlarda CPU vaqtini oladi"
     answer: 0
     explain: "Weight - proportional model: faqat faol bolalar ishtirok etadi va ulushlar nisbatiga ko'ra taqsimlanadi, bo'sh resurs yo'qolmaydi. Qat'iy chegara (`cpu.max`) esa boshqa mexanizm: u limit modeli. Weight diapazoni 1-10000, default 100."
   - q: "Pod `cpu.max` `50000 100000` bilan ishga tushgan. Ichida 4 oqimli Node.js worker pool CPU'ni to'liq yuklaydi. Node 100 ms davrida qancha CPU vaqti oladi va nima ko'rinadi?"
     options:
-      - "100 ms davomida 4 yadroda ishlaydi, chunki weight yetarli"
-      - "Doimiy 50% tezlikda silliq sekinlashadi, throttling ko'rinmaydi"
-      - "Ota cgroup hammasini taqsimlaydi, bu fayl hech narsa qilmaydi"
-      - "Davr boshidan 50 ms CPU vaqti (4 yadroda qisqa vaqt) ichida sarflanadi, keyin qolgan davr to'xtatiladi: `cpu.stat` da `nr_throttled` o'sadi va latency'da pog'onalar paydo bo'ladi"
+      - "To'rt yadroda 100 ms to'liq ishlaydi, chunki quota har yadroga alohida beriladi"
+      - "Har oqim doimiy tezlikda silliq sekinlashadi va throttling umuman qayd etilmaydi"
+      - "Bitta yadroga qadaladi va 100 ms davomida to'xtovsiz ishlab, latency tekis qoladi"
+      - "50 ms CPU vaqti tez sarflanib, davr oxirigacha throttle bo'ladi, latency sakraydi"
     answer: 3
     explain: "cpu.max quota ishlatilgan CPU vaqtini sanaydi: 4 oqim parallel ishlasa 50 ms quota 12.5 ms real vaqtda tugaydi, qolgan 87.5 ms cgroup to'xtatiladi. Silliq sekinlashish emas, ketma-ket ishlash va to'xtash. `cpu.stat` dagi `nr_throttled` va `throttled_usec` shuni ko'rsatadi."
   - q: "`ls /sys/fs/cgroup/svc/api` ichida `memory.max` yo'q, lekin `cgroup.procs` bor. `memory` controller yadroda mavjud. Eng ehtimolli sabab?"
     options:
-      - "Controller faylarini ota cgroup boshqaradi: `svc` ning `cgroup.subtree_control` ida `memory` yoqilmagan"
-      - "`api` ni yaratish uchun root huquqi yetishmagan"
-      - "`memory.max` faqat root cgroup'da bo'ladi"
-      - "Fayl keyinroq o'zi paydo bo'ladi"
+      - "`svc` cgroup'ining `cgroup.subtree_control` faylida `memory` hali yoqilmagan"
+      - "`api` cgroup root huquqisiz yaratilgan, shuning uchun unga memory fayli berilmagan"
+      - "`memory.max` faqat root cgroup'da bo'ladi, bolalarda `memory.current` yetarli"
+      - "`memory.*` fayllari `api` ga birinchi jarayon yozilgach kernel tomonidan yaratiladi"
     answer: 0
     explain: "Controller interfeys fayllari bolada ota controller'ni yoqqanda yaratiladi: ular `cgroup.` bilan boshlanmaydigan fayllar ota tomonidan egalik qilinadi. `cgroup.subtree_control` ga `+memory` yozilmaguncha bolada `memory.*` fayllari yo'q. `cgroup.controllers` ham bolada bo'sh bo'ladi."
   - q: "Konteyner ichida `process.constrainedMemory()` 14338265088 (13.4 GiB atrofida), `os.totalmem()` esa 16868548608 qaytardi. Qaysi qiymat ilovaning haqiqiy xotira chegarasi, va nima uchun ikki xil?"
     options:
-      - "`os.totalmem()`: u cgroup'ni hisobga oladi"
-      - "Ikkalasi ham bir xil bo'lishi kerak, farq Node xatosi"
-      - "`constrainedMemory()`: u cgroup chegarasini o'qiydi; `totalmem()` esa `/proc/meminfo` dan host xotirasini oladi, namespace/cgroup uni o'zgartirmaydi"
-      - "`totalmem()` swap bilan, `constrainedMemory()` swap'siz"
+      - "`totalmem()`: u cgroup chegarasini hisobga oladi, ikkinchisi faqat V8 heap'ini"
+      - "Ikkalasi ham chegara: farq faqat o'lchov paytidagi band kesh hajmidan kelib chiqadi"
+      - "`constrainedMemory()`: u cgroup limiti, `totalmem()` esa butun host xotirasi"
+      - "`totalmem()` chegarani swap bilan qo'shib beradi, `constrainedMemory()` swap'siz"
     answer: 2
     explain: "`/proc/meminfo` konteynerda host qiymatini ko'rsatadi (cgroup uni cheklamaydi), shuning uchun `os.totalmem()` chegarani bilmaydi. `process.constrainedMemory()` cgroup'ning limit faylini o'qiydi. Heap hajmini va kesh o'lchamini hisoblaganda shu qiymatni ishlating."
 task:

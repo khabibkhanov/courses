@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Serverda `free -h` 'buff/cache' ustunida 12 GB ko'rsatadi. `echo 3 > /proc/sys/vm/drop_caches` bajarilgandan keyin ham ustun 11 GB'dan pasaymaydi, `/proc/meminfo`da `Shmem` 11 GB atrofida. Nima haqida gap?"
     options:
-      - "Page cache buzilgan, kernel'ni qayta yuklash kerak"
-      - "Fayllar tezroq o'qilishi uchun kernel cache'ni ataylab ushlab turadi"
-      - "Bu RAM'ni tmpfs (yoki shared memory) egallagan: u fayl tizimi nomi bilan ko'rinadigan, lekin diskdagi nusxasi yo'q sahifalar, ularni cache sifatida tashlab bo'lmaydi"
-      - "`drop_caches` faqat root bo'lmagan foydalanuvchining cache'ini tozalaydi"
+      - "Page cache'da xotira sizishi bor: uni faqat reboot qilish bo'shatadi"
+      - "Kernel tez o'qish uchun cache'ni `drop_caches` dan ataylab asrab qoladi"
+      - "RAM'ni tmpfs yoki shared memory egallagan: uni cache kabi tashlab bo'lmaydi"
+      - "`drop_caches` faqat dirty sahifalarni tashlaydi, toza cache esa joyida qoladi"
     answer: 2
-    explain: "tmpfs sahifalari page cache hisobiga kiradi (`Cached` ichida `Shmem` ham bor), lekin ularning diskda nusxasi yo'q, shuning uchun kernel ularni bo'shata olmaydi (swap bo'lmasa). `drop_caches` faqat qayta o'qish mumkin bo'lgan sahifalarni tashlaydi. `df` bilan tmpfs mount'larini ko'ring va ulardagi fayllarni o'chiring."
+    explain: "tmpfs sahifalari page cache hisobiga kiradi (`Cached` ichida `Shmem` ham bor), lekin ularning diskda nusxasi yo'q, shuning uchun kernel ularni bo'shata olmaydi (swap bo'lmasa). `drop_caches` faqat qayta o'qish mumkin bo'lgan toza sahifalarni tashlaydi. `df` bilan tmpfs mount'larini ko'ring va ulardagi fayllarni o'chiring."
   - q: "Pod ichidagi jarayon cgroup limiti 64 MiB bo'lgan konteynerda `/tmp` (tmpfs) ga 100 MiB yozayotganda `Killed` bilan o'ldi. Jarayon o'lgandan keyin ham cgroup'ning `memory.stat` da `shmem` 62 MiB atrofida turibdi. Xotirani qaytarish uchun nima qilish kerak?"
     options:
-      - "tmpfs'dagi fayllarni o'chirish yoki tmpfs'ni unmount qilish: sahifalar jarayonga emas, fayl tizimiga tegishli"
-      - "Hech narsa: kernel o'lgan jarayonning sahifalarini o'zi qaytaradi"
-      - "cgroup limitini oshirish"
-      - "`swapoff -a` ishlatish"
+      - "tmpfs fayllarini o'chirish yoki unmount"
+      - "Hech narsa: kernel sahifalarni o'zi qaytaradi"
+      - "cgroup limitini oshirish: `shmem` shunda bo'shaydi"
+      - "`swapoff -a` qilish: `shmem` sahifalari tashlanadi"
     answer: 0
     explain: "tmpfs sahifalari faylga tegishli va uni yaratgan cgroup'ga hisoblanadi (shmem). Jarayon o'lsa ham fayl turaveradi, demak sahifalar ham. Darsdagi tajribada `dd` OOM kill bo'ldi, lekin `blob` fayli 62 MiB bilan qoldi. Limitni oshirish muammoni yashiradi, `swapoff` esa aksincha kerak bo'lmaydi."
   - q: "`ls -l /proc/meminfo` hajmini 0 bayt ko'rsatadi, lekin `cat /proc/meminfo | wc -c` 1503 chiqaradi. Nega?"
     options:
-      - "`ls` xato hisoblaydi, haqiqiy hajm 1503"
-      - "Fayl sparse (siyrak) va hamma qismi nollardan iborat"
-      - "Fayl keshda turadi va `ls` keshni ko'rmaydi"
-      - "Fayl diskda yo'q: matn har `read` da kernel funksiyasi tomonidan hosil qilinadi, inode'da esa hajm saqlanmaydi"
+      - "`ls` xato sanaydi: haqiqiy hajm inode'da 1503 bayt deb yozilgan"
+      - "Fayl sparse: u diskda blok egallamaydi, shuning uchun `ls` 0 deydi"
+      - "Fayl page cache'da turadi, `ls` esa faqat diskdagi qismini sanaydi"
+      - "Matnni har `read` da kernel hosil qiladi, hajm saqlanmaydi"
     answer: 3
     explain: "procfs fayllarida ma'lumot saqlanmaydi: `read` chaqirilganda kernel o'sha paytdagi holatdan matn quradi (seq_file mexanizmi). Inode'dagi `st_size` 0 qoladi. Shuning uchun `/proc/...` fayllarni faqat oxirigacha `read` qilish kerak, hajmiga tayanib bo'lmaydi (masalan `wc -c`siz `stat`ga ishonish xato)."
   - q: "`/sys/block/vda/queue/scheduler` faylini `cat` qilganda `none [mq-deadline] kyber` chiqadi. Sysfs qoidasiga ko'ra atribut bitta qiymat berishi kerak. Bu fayl haqida qaysi gap to'g'ri?"
     options:
-      - "Bu fayl diskda saqlangan konfiguratsiya, qayta yuklashda saqlanadi"
-      - "Atribut har `read` da kernel'ning `show()` funksiyasi bilan PAGE_SIZE buferga yoziladi; bu fayl ham ruxsat etilgan qiymatlar ro'yxati va tanlanganini bitta satrda beradi, qiymatni almashtirish uchun nom yoziladi"
-      - "Faylga bir nechta qiymat yozib bo'lmaydi, shuning uchun u o'qishga mo'ljallangan"
-      - "`cat` har safar kernel'dan uchta alohida atribut o'qiydi"
+      - "Bu diskda saqlanadigan sozlama fayli: yozilgan qiymat reboot'dan keyin qoladi"
+      - "Qoidaga zid ko'rinsa ham, bu ro'yxat va tanlov: almashtirish uchun nom yoziladi"
+      - "Ko'p qiymat ko'rsatgani uchun u faqat o'qiladi, tanlovni yozib bo'lmaydi"
+      - "`cat` uchta alohida atributni o'qib, ularni bitta satrga birlashtirib beradi"
     answer: 1
     explain: "Sysfs atributi - kernel obyektining `show()` va `store()` funksiyalari. Bufer PAGE_SIZE (x86'da 4096) bo'lgani uchun `stat` o'lchami 4096 ko'rinadi. Qoida 'bitta qiymat yoki bir xil qiymatlar massivi' bo'lib, ro'yxat ko'rinishidagi atributlar ham uchraydi: tanlangan qiymat qavs ichida ko'rsatiladi. Fayl `rw` va yozilganda `store()` ishlaydi, diskda hech narsa saqlanmaydi."
   - q: "Konteyner image'da 2 GB'lik ma'lumotlar bazasi fayli bor (lowerdir). Konteyner ichida jarayon fayl boshiga 1 bayt yozadi. overlay2'da nima bo'ladi va nega bu muammo?"
     options:
-      - "Butun 2 GB fayl upperdir'ga nusxalanadi (copy-up), shundan keyin yozuv upperdir'dagi nusxaga tushadi: birinchi yozuv sekin va yozuv qatlami 2 GB'ga o'sadi"
-      - "Faqat 1 bayt upperdir'ga yoziladi, qolgani lowerdir'da qoladi"
-      - "lowerdir'dagi fayl joyida o'zgaradi va hamma konteynerlarga ko'rinadi"
-      - "Yozuv `EROFS` bilan rad etiladi, chunki lowerdir faqat o'qish uchun"
+      - "Butun 2 GB fayl upperdir'ga copy-up qilinadi: yozuv sekin, qatlam shishadi"
+      - "Faqat o'zgargan blok upperdir'ga yoziladi, qolgan 2 GB lowerdir'dan o'qiladi"
+      - "lowerdir'dagi fayl joyida o'zgaradi va o'zgarish barcha konteynerlarga ko'rinadi"
+      - "Yozuv `EROFS` bilan rad etiladi, chunki lowerdir faqat o'qish uchun ulangan"
     answer: 0
     explain: "overlayfs fayl bo'yicha ishlaydi: yozish uchun ochilgan lower fayl avval to'liq upperdir'ga nusxalanadi (copy_up). Darsdagi tajribada 8 MiB faylga 1 bayt yozish upper'da 8 MiB fayl hosil qildi. lowerdir hech qachon o'zgarmaydi. Katta, tez-tez yoziladigan fayllar (ma'lumotlar bazasi) volume'da bo'lishi kerak. `metacopy` faqat metadata o'zgarishida to'liq nusxani kechiktiradi."
   - q: "Dockerfile'da bir qatlamda 500 MB fayl qo'shildi, keyingi qatlamda `rm` qilindi. Image hajmi nega kichrayamaydi?"
     options:
-      - "Docker o'chirilgan faylni kesh sifatida saqlaydi"
-      - "O'chirish buyrug'i faqat fayl nomini o'zgartiradi"
-      - "Qatlamlar o'zgarmas: `rm` yuqori qatlamda whiteout (belgi) yaratadi, pastki qatlamdagi 500 MB esa joyida qoladi va image bilan birga yuboriladi"
-      - "overlayfs fayllarni arxivlaydi"
+      - "Docker o'chirilgan faylni build cache sifatida image ichida asrab qoladi"
+      - "`rm` faqat nomni o'chiradi, inode konteyner ishga tushguncha qoladi"
+      - "`rm` faqat whiteout yaratadi, 500 MB fayl esa pastki qatlamda qolaveradi"
+      - "overlayfs o'chirilgan faylni siqib arxivlaydi, lekin uni butunlay tashlamaydi"
     answer: 2
     explain: "Pastki qatlam hech qachon o'zgarmaydi. Birlashtirilgan ko'rinishda fayl yo'qoladi, chunki yuqori qatlamda unga mos `0/0` belgili character device (whiteout) turadi. Disk joyi qaytmaydi. Qo'shish va o'chirishni bitta `RUN` qatlamida bajarish yoki multi-stage build ishlatish kerak."
   - q: "Konteyner ichida `rm -r /data && mkdir /data` bajarildi (`/data` image'da to'la bor edi). Yangi `/data` bo'sh ko'rinadi, image'dagi fayllar qaytib chiqmaydi. overlayfs buni qanday ta'minlaydi?"
     options:
-      - "`mkdir` pastki qatlamdagi `/data`ni o'chiradi"
-      - "Har bir eski fayl uchun alohida whiteout yaratiladi, yangi katalog esa ularni ko'rmaydi"
-      - "Katalog nomi o'zgargan, shuning uchun eski nom ko'rinmaydi"
-      - "Yangi katalog upperdir'da opaque deb belgilanadi (`trusted.overlay.opaque=y`) va pastki qatlamdagi shu nomli katalog birlashtirishga qo'shilmaydi"
+      - "`mkdir` yozilishidan oldin pastki qatlamdagi `/data` katalogi butunlay o'chiriladi"
+      - "Har bir eski fayl uchun upperdir'da alohida whiteout yozuvi yaratib qo'yiladi"
+      - "Upper'dagi bo'sh katalog shu nomli lower katalogni o'zicha to'liq yopadi"
+      - "Yangi katalog upperdir'da opaque deb belgilanadi, lower'dagisi qo'shilmaydi"
     answer: 3
     explain: "O'chirilgan va qayta yaratilgan katalog uchun overlayfs upperdir'da katalogga `trusted.overlay.opaque=y` xattr qo'yadi. Opaque katalog bo'lsa lower'dagi shu nomli katalog e'tiborsiz qoldiriladi. Darsdagi tajribada `getfattr` shuni ko'rsatdi. Ichidagi har fayl uchun whiteout kerak emas."
 task:

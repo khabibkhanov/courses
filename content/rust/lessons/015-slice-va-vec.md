@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "`fn o_rtacha(v: &Vec<f64>) -> f64` o'rniga `fn o_rtacha(v: &[f64]) -> f64` yozishning asosiy foydasi nima?"
     options:
-      - "`&[f64]` tezroq ishlaydi, chunki Vec'ni nusxalamaydi"
-      - "Funksiya Vec'ni o'zgartirishi mumkin bo'ladi"
-      - "Chaqiruvchi Vec, massiv va Vec'ning bir qismi (`&v[1..3]`) ni ham uzata oladi; `&Vec<f64>` faqat Vec qabul qiladi"
-      - "`&Vec` kompilyatsiya bo'lmaydi"
+      - "`&[f64]` tezroq ishlaydi, chunki `&Vec<f64>` chaqiruvda butun Vec'ni nusxalaydi"
+      - "Funksiya `&[f64]` orqali Vec'ga yangi element qo'sha oladi, `&Vec<f64>` da esa yo'q"
+      - "Vec'ni ham, massivni ham, `&v[1..3]` kabi bo'lakni ham uzatish imkoni paydo bo'ladi"
+      - "`&Vec<f64>` parametri kompilyatsiya bo'lmaydi, slice esa yagona ruxsat etilgan yo'l"
     answer: 2
     explain: "Ikkala variantda ham nusxalash yo'q. Farq moslashuvchanlikda: `&Vec<f64>` aynan Vec'ni talab qiladi (massiv uchun E0308), `&[f64]` esa Vec, massiv va sub-slice uchun ishlaydi, `&Vec` esa deref coercion bilan avtomatik `&[f64]`ga aylanadi. Qo'shimcha: `&Vec` ham, `&[f64]` ham o'zgartirishga ruxsat bermaydi (`push` yoki element yozish uchun `&mut` kerak), shuning uchun `&Vec` ning qo'shimcha imkoniyati yo'q."
   - q: |
@@ -30,10 +30,10 @@ quiz:
       println!("{birinchi}");
       ```
     options:
-      - "`push` f64 qabul qilmaydi"
-      - "`birinchi` mutable emas"
-      - "`v[0]` panic qiladi"
-      - "E0502: `push` bufer capacity yetmasa uni ko'chiradi; `birinchi` eski, bo'shatilgan joyga qarab qolishi mumkin edi, shuning uchun reference tirik ekan push taqiqlanadi"
+      - "`push` `f64` qiymatni qabul qilmaydi, chunki `v` elementlari tipi aniq yozilmagan"
+      - "`birinchi` mutable emas, shuning uchun Vec o'zgarganda uni yangilab bo'lmaydi"
+      - "`&v[0]` elementni Vec'dan ko'chirib oladi va `push` yaroqsiz Vec'ga tegadi"
+      - "E0502: `push` buferni ko'chirishi mumkin, `birinchi` esa hali undan qarz olgan"
     answer: 3
     explain: "Bu 12-darsdagi qoidaning aynan Vec ko'rinishi: element reference'i butun bufer ustidan shared borrow. `push` `&mut` talab qiladi va bufer kengayishi mumkin. Xabar uchta yorliqni ko'rsatadi: `&v[0]`, `push`, va `birinchi`ning keyingi ishlatilishi."
   - q: |
@@ -47,34 +47,34 @@ quiz:
       println!("{}", nomlar.len());
       ```
     options:
-      - "Kompilyatsiya bo'ladi: sikl nusxa bilan ishlaydi"
-      - "E0382: `for n in nomlar` Vec'ni `into_iter()` orqali iste'mol qiladi (move), sikldan keyin `nomlar` yaroqsiz; `for n in &nomlar` bilan tuzatiladi"
-      - "E0502: sikl va `len` to'qnashadi"
-      - "Run-time panic"
+      - "Kompilyatsiya bo'ladi: `for` Vec'ning nusxasi ustida aylanadi va 2 chiqadi"
+      - "E0382: `for n in nomlar` Vec'ni ko'chiradi, sikldan keyin `nomlar` yaroqsiz"
+      - "E0502: sikl olgan shared borrow `len()` chaqirilganda ham hali tirik"
+      - "Run-time panic: sikl elementlarni olib ketgach `len()` bo'sh joyni o'qiydi"
     answer: 1
     explain: "`for x in v` `v.into_iter()`ni chaqiradi va Vec egaligini oladi: har element qiymat bilan (String) beriladi. Faqat o'qish kerak bo'lsa `for x in &v` (elementlar `&T`), o'zgartirish uchun `for x in &mut v`. Xabarda compiler aynan shuni taklif qiladi."
   - q: "`let mut v = vec![1, 2, 3, 4]; let qism = &mut v[1..3]; let butun = &v; qism[0] = 9;` ni qanday baholaysiz?"
     options:
-      - "Kompilyatsiya bo'ladi: `qism` va `butun` turli elementlarga qaraydi"
-      - "Faqat run-time'da panic"
-      - "E0499"
-      - "E0502: `&mut v[1..3]` butun `v` ustidan mutable borrow, `qism` hali ishlatilmoqda, `&v` bilan to'qnashadi"
+      - "Kompilyatsiya bo'ladi: `qism` 1..3 ni oladi, `butun` faqat o'qiydi"
+      - "Kompilyatsiya bo'ladi, lekin `qism[0] = 9` da run-time panic"
+      - "E0499: `&v` `v` ustidan ikkinchi mutable borrow hosil qiladi"
+      - "E0502: `qism` butun `v`ni &mut qarz olgan va hali ham ishlatilmoqda"
     answer: 3
     explain: "Slice yaratish indeks bo'yicha reference emas, butun Vec'dan borrow: compiler elementlarni alohida kuzatmaydi. Bir Vec'ning ikki qismini bir vaqtda `&mut` olish uchun `split_at_mut` kerak (19-dars)."
   - q: "`let v = vec![String::from(\"x\")]; let birinchi = v[0];` qaysi xatoni beradi?"
     options:
-      - "E0507: indeks bilan Vec ichidan Copy bo'lmagan qiymatni ko'chirib bo'lmaydi (`&v[0]`, `.clone()` yoki `remove`)"
-      - "E0382"
-      - "Xato yo'q"
-      - "E0502"
+      - "E0507: indeks orqali String ko'chirilmaydi"
+      - "E0382: butun `v` Vec'i `birinchi`ga ko'chib ketadi"
+      - "Xato yo'q: `birinchi` element nusxasini avtomatik oladi"
+      - "E0502: indekslash Vec'ni mutable qarz olib qo'yadi"
     answer: 0
     explain: "`v[0]` Vec ichidagi joy; String Copy emas, uni ko'chirish Vec'da 'teshik' qoldirardi. 10-darsdagi E0507. Elementlar Copy (masalan, `f64`) bo'lsa `let x = v[0];` ishlaydi."
   - q: "`v.get(10)` va `v[10]` (v da 3 element bor) farqi nima?"
     options:
-      - "Ikkalasi ham panic qiladi"
-      - "`get(10)` `None` qaytaradi, `v[10]` esa run-time'da panic qiladi"
-      - "`v[10]` `None` qaytaradi, `get(10)` panic qiladi"
-      - "Ikkalasi ham kompilyatsiya xatosi"
+      - "Ikkalasi ham panic qiladi, farqi faqat xato xabarida"
+      - "`get(10)` `None` beradi, `v[10]` panic qiladi"
+      - "`v[10]` `None` qaytaradi, `get(10)` esa panic qiladi"
+      - "Ikkalasi ham indeks sabab kompilyatsiya xatosi beradi"
     answer: 1
     explain: "Indekslash `[]` chegaradan chiqsa panic qiladi (xotiraga noto'g'ri murojaat o'rniga). `get` `Option<&T>` qaytaradi: tashqaridan keladigan indekslar uchun to'g'ri tanlov. Compiler indeksni ko'pincha oldindan tekshira olmaydi, shuning uchun bu run-time xato."
 task:

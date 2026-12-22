@@ -10,10 +10,10 @@
     {
       "q": "clang `warn.c:11:30: warning: format specifies type 'int' but the argument has type 'double' [-Wformat]` chiqardi. Qaysi gap to'g'ri?",
       "options": [
-        "Bajariladigan fayl yaratilmadi, chunki xabar bor",
-        "11-qator, 30-ustun; fayl yaratiladi, lekin printf double ni int deb o'qiydi va bu undefined behavior",
-        "Bu faqat uslub haqidagi eslatma, natijaga ta'sir qilmaydi",
-        "30-qator, 11-ustunda xato bor"
+        "Bajariladigan fayl yaratilmaydi, chunki warning kompilyatsiyani to'xtatadi",
+        "Fayl yaratiladi, lekin printf double ni int deb o'qiydi: bu undefined behavior",
+        "Bu uslub haqidagi eslatma xolos, dastur natijasiga hech qanday ta'sir qilmaydi",
+        "Xato 30-qator, 11-ustunda, printf esa double ni int ga o'zi aylantirib beradi"
       ],
       "answer": 1,
       "why": "Format fayl:qator:ustun. Warning bo'lganda fayl yaratiladi, lekin format va argument tipi mos kelmasligi undefined behavior va ma'nosiz son chiqaradi."
@@ -72,10 +72,10 @@
     {
       "q": "Yuqoridagi `temps[5]` xatosi bor dastur o'z kompyuteringizda oddiy `clang -Wall` bilan kompilyatsiya qilinib, xatosiz ishladi va son chiqardi. To'g'ri xulosa qaysi?",
       "options": [
-        "Chegaradan chiqish undefined behavior; sanitizer'siz u jim o'tishi va tasodifiy qiymat o'qishi mumkin",
-        "Lokal kompyuterda xato yo'q, faqat brauzer muhiti noto'g'ri ishlaydi",
-        "-Wall xato bo'lsa albatta ogohlantirgan bo'lardi",
-        "C massivlari chegarani o'zi tekshiradi, shuning uchun bu xavfsiz"
+        "Chegaradan chiqish UB, u sanitizer'siz jim o'tib ketishi mumkin",
+        "Lokal kompyuterda xato yo'q, brauzer muhiti noto'g'ri ishlaydi",
+        "Xato bo'lganda -Wall uni albatta ogohlantirish bilan ko'rsatardi",
+        "C massiv chegarasini o'zi tekshiradi, shuning uchun bu kod xavfsiz"
       ],
       "answer": 0,
       "why": "C indeksni tekshirmaydi va o'zgaruvchi indeksli xatoni -Wall ko'rmaydi. Undefined behavior to'g'ri ko'ringan natija ham berishi mumkin; sanitizer uni aniq qatorda ushlaydi."

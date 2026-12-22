@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Floyd-Warshall'da d[i][j] = min(d[i][j], d[i][k] + d[k][j]) yangilanishi uchta ichma-ich sikl ichida. Qaysi sikl eng tashqarida bo'lishi shart va nega?"
     options:
-      - "i sikli: har bir manba alohida hisoblanishi kerak"
-      - "j sikli: nishon tugun bo'yicha guruhlash tezroq"
-      - "Tartib farqsiz, uchala o'rin ham to'g'ri natija beradi"
-      - "k sikli: d[i][j] ning ma'nosi 'oraliq tugunlari 0..k bo'lgan eng qisqa yo'l', bu invariant faqat k bo'yicha bosqichma-bosqich kengaytirilganda saqlanadi"
+      - "i sikli: har bir manbaning masofalari alohida to'liq hisoblab olinishi kerak"
+      - "j sikli: nishon tugun bo'yicha guruhlansa, oraliq natijalar qayta ishlatiladi"
+      - "Tartib farqsiz: uchala o'zgaruvchidan istalgani tashqarida bo'lsa ham to'g'ri"
+      - "k sikli: ruxsat etilgan oraliq tugunlar to'plami bosqichma-bosqich kengayadi"
     answer: 3
     explain: "Har bir k da d matritsasi 'oraliq tugunlar {0..k-1} dan' ma'nosida to'liq bo'lishi kerak, aks holda d[i][k] va d[k][j] hali yakuniy bo'lmagan qiymat bilan ishlatiladi. k ichkarida bo'lsa, ba'zi yo'llar (masalan, ketma-ket oraliq tugunlar bo'yicha o'tadiganlar) topilmay qoladi. Tartib farqsiz emas: eng ko'p uchraydigan xato aynan shu."
   - q: "n = 500 tugunli grafda Floyd-Warshall nechta d[i][k] + d[k][j] hisoblaydi va xotirada nima saqlaydi?"
@@ -27,37 +27,37 @@ quiz:
       - "n^3 ta qo'shish va n^3 ta son (har k uchun alohida matritsa)"
       - "n * m * log n ta qo'shish, n ta son"
     answer: 0
-    explain: "Uchta sikl, har biri n marta: n^3 ta qo'shish. Joyida yangilash tufayli bitta n x n matritsa yetadi, ya'ni O(n^2) xotira. Alohida matritsa kerak emas (to'rtinchi variant Dijkstra'ni n marta ishga tushirishga xos)."
+    explain: "Uchta sikl, har biri n marta: n^3 ta qo'shish. Joyida yangilash tufayli bitta n x n matritsa yetadi, ya'ni O(n^2) xotira. Har k uchun alohida matritsa kerak emas. n * m * log n ko'rinishidagi narx esa Dijkstra'ni n marta ishga tushirishga xos."
   - q: "Floyd-Warshall tugagach, d[3][3] = -2. Bu nimani bildiradi?"
     options:
-      - "3-tugun o'zidan o'ziga eng qisqa yo'l -2, bu normal"
-      - "Kod xato: d[i][i] doim 0 bo'lishi kerak"
-      - "3-tugun orqali o'tadigan manfiy sikl bor (3 dan 3 ga qaytib keluvchi yo'l vazni -2)"
-      - "Graf yo'naltirilmagan"
+      - "3-tugundan o'ziga eng qisqa yo'l -2 ekan, bu odatiy va to'g'ri natija"
+      - "Kod xato: d[i][i] har qanday grafda 0 bo'lib qolishi shart"
+      - "3 dan 3 ga qaytadigan vazni manfiy yo'l bor, ya'ni manfiy sikl mavjud ekan"
+      - "Graf yo'naltirilmagan: yo'naltirilgan grafda d[i][i] manfiy bo'lolmaydi"
     answer: 2
-    explain: "Manfiy sikl bo'lmasa d[i][i] = 0 qoladi (bo'sh yo'l). d[i][i] < 0 bo'lsa i tugundan boshlanib i ga qaytadigan vazni manfiy yo'l bor, ya'ni manfiy sikl. Shuning uchun diagonal manfiy sikl aniqlagichi. Birinchi variant eng qisqa yo'l tushunchasi buzilganini yashiradi."
+    explain: "Manfiy sikl bo'lmasa d[i][i] = 0 qoladi (bo'sh yo'l). d[i][i] < 0 bo'lsa i tugundan boshlanib i ga qaytadigan vazni manfiy yo'l bor, ya'ni manfiy sikl. Shuning uchun diagonal manfiy sikl aniqlagichi. Buni oddiy eng qisqa yo'l deb qabul qilish eng qisqa yo'l tushunchasi buzilganini yashiradi."
   - q: "Floyd-Warshall'ni joyida (bitta matritsa) yangilash k-bosqich ichida nega xavfsiz?"
     options:
-      - "Chunki k bosqichda d[i][k] va d[k][j] qiymatlari o'zgarmaydi: d[k][k] = 0 bo'lgani uchun d[i][k] = min(d[i][k], d[i][k] + 0) bir xil qoladi"
-      - "Chunki JavaScript massivlari nusxa sifatida uzatiladi"
-      - "Chunki hamma masofalar manfiy bo'lmagan"
-      - "Aslida xavfsiz emas, lekin xato kichik bo'ladi"
+      - "k-satr va k-ustun o'zgarmaydi, chunki d[k][k] = 0"
+      - "JavaScript massivi o'qilganda nusxasi beriladi"
+      - "Hamma masofa manfiy emas, qiymatlar faqat kamayadi"
+      - "Aslida xavfsiz emas, lekin xato juda kichik chiqadi"
     answer: 0
     explain: "k-satr va k-ustun bosqich davomida o'zgarmaydi (manfiy sikl yo'q bo'lsa d[k][k] = 0), shuning uchun eski va yangi matritsa ayni qiymatlarni o'qiydi. Manfiy bo'lmagan vazn shart emas, manfiy qirralar ham mumkin; muhimi manfiy sikl yo'qligi. Massiv nusxalanmaydi: joyida yangilash aynan bitta massivning o'zgarishi."
   - q: "10^5 tugunli va 3 * 10^5 qirrali siyrak grafda barcha juftliklar masofasi kerak. Floyd-Warshall muammosi nima?"
     options:
-      - "Manfiy qirralarni qabul qilmaydi"
-      - "O(n^3) = 10^15 amal va O(n^2) = 10^10 son xotira: amalga to'g'ri kelmaydi"
-      - "Faqat yo'naltirilmagan graflarda ishlaydi"
-      - "Yo'lni tiklab bo'lmaydi"
+      - "Manfiy qirralarni umuman qabul qilmaydi"
+      - "O(n^3) vaqt va O(n^2) xotira juda katta"
+      - "Yo'naltirilgan grafda noto'g'ri ishlaydi"
+      - "Eng qisqa yo'lning o'zini tiklab bo'lmaydi"
     answer: 1
     explain: "Floyd-Warshall'ning narxi qirralar soniga bog'liq emas, faqat n ga: n^3 va n^2. Katta siyrak grafda har tugundan Dijkstra yoki alohida so'rovlar yaxshiroq. Manfiy qirralar, yo'naltirilgan graf va yo'lni tiklash esa Floyd-Warshall uchun muammo emas."
   - q: "Floyd-Warshall'da INF sifatida 10^9 ni olib, int (32 bit) turida d[i][k] + d[k][j] ni tekshirmasdan qo'shsak, qanday xavf bor?"
     options:
-      - "Hech qanday: 10^9 + 10^9 = 2 * 10^9 hamma joyda sig'adi"
-      - "INF + INF ikki baravar bo'lib, manfiy qirra bilan INF dan kichik qiymat chiqarishi va yo'q yo'lni bor deb ko'rsatishi mumkin; yetib bo'lmaydigan juftlikni oldindan tekshirish kerak"
-      - "Algoritm cheksiz siklga tushadi"
-      - "d[i][i] manfiy bo'lib qoladi"
+      - "Hech qanday xavf yo'q: 10^9 + 10^9 int ichida sig'adi, natija doim to'g'ri"
+      - "Manfiy qirra bilan INF + w < INF bo'lib, soxta yo'l paydo bo'lishi mumkin"
+      - "INF + INF min shartini buzib, algoritmni cheksiz siklga tushirib qo'yadi"
+      - "Yetib bo'lmaydigan juftliklar sababli d[i][i] qiymati manfiy bo'lib qoladi"
     answer: 1
     explain: "INF + manfiy son INF dan kichik bo'ladi, natijada 'yetib bo'lmaydi' juftlik soxta qiymat oladi (INF - 3 kabi). Bundan tashqari 32 bitli turda INF + INF overflow qilishi mumkin (2 * 10^9 < 2^31 - 1 hozircha sig'adi, lekin INF kattaroq bo'lsa yo'q). Yechim: d[i][k] va d[k][j] ikkalasi ham INF emasligini tekshirish. JS'da Infinity bilan bu o'z-o'zidan to'g'ri ishlaydi."
 task:

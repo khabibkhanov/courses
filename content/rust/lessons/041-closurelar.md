@@ -16,26 +16,26 @@ sources:
 quiz:
   - q: "`let consume = move || name;` (name: String) closure'i qaysi traitlarni amalga oshiradi?"
     options:
-      - "Fn, FnMut va FnOnce uchalasini"
-      - "FnMut va FnOnce, chunki move bor"
-      - "Hech qaysini: closure tipi trait amalga oshirmaydi"
-      - "Faqat FnOnce: tana ushlangan qiymatni egalikka olib chiqib ketadi, shuning uchun bir marta chaqirilishi mumkin"
+      - "`Fn`, `FnMut`, `FnOnce`: `name`ni o'zgartirmaydi, faqat qaytaradi"
+      - "`FnMut` va `FnOnce`: `move` bilan ushlangan qiymat o'zgaruvchan"
+      - "`Fn` va `FnOnce`: `move` tufayli qiymat closure ichida qoladi"
+      - "Faqat `FnOnce`: tana `name`ni move qilib chiqaradi"
     answer: 3
     explain: "Qaysi trait amalga oshirilishini closure tanasi qiladi: qiymatni move qilib chiqarsa, faqat FnOnce. `move` kalit so'zi trait'ga emas, faqat qiymat qanday ushlanishiga ta'sir qiladi. Ikkinchi chaqirishda compiler E0382 (use of moved value) beradi."
   - q: "`let add = |x: u32| total += x; add(5);` kompilyatsiya bo'lmaydi (E0596). Eng kichik tuzatish qaysi?"
     options:
-      - "`let add = move |x: u32| total += x;`"
-      - "`let mut add = ...`: closure total'ni &mut sifatida ushlaydi, uni chaqirish &mut self talab qiladi"
-      - "`total` ni `static` qilish"
-      - "`add(5)` o'rniga `add.call(5)` yozish"
+      - "`let add = move |x: u32| total += x;` deb `move` qo'shish"
+      - "`let mut add = ...`: chaqiruv `&mut` talab qiladi"
+      - "`total`ni `static` qilib, uni closure'dan tashqariga chiqarish"
+      - "`add(5)` o'rniga `add.call_mut(5)` deb trait metodini chaqirish"
     answer: 1
     explain: "Closure o'zgaruvchini mutable borrow bilan ushlagani uchun u FnMut bo'ladi, FnMut chaqirish &mut self talab qiladi, demak closure bog'lanishi mut bo'lishi shart. move bilan ham xato qoladi (total Copy bo'lgani uchun nusxa o'zgaradi va tashqi total yangilanmaydi)."
   - q: "`fn make_filter(limit: f32) -> impl Fn(f32) -> bool { |s| s > limit }` nega E0373 beradi va qanday tuzatiladi?"
     options:
-      - "Fn bound noto'g'ri, FnMut kerak"
-      - "impl Fn qaytarish taqiqlangan, Box<dyn Fn> kerak"
-      - "Closure `limit` ga reference ushlaydi, limit esa funksiya tugaganda yo'qoladi; `move |s| s > limit` qiymatni closure ichiga ko'chiradi"
-      - "limit: &f32 bo'lishi kerak"
+      - "`impl Fn` closure ushlagan qiymatni o'qiy olmaydi: `impl FnMut` yozish kerak"
+      - "`impl Fn` closure qaytara olmaydi: natijani `Box<dyn Fn(f32) -> bool>` qilish kerak"
+      - "Closure `limit`ni borrow qiladi, `limit` yo'qoladi; `move` kerak"
+      - "`limit` `&f32` parametr bo'lishi kerak: shunda tana o'zgarmasdan kompilyatsiya bo'ladi"
     answer: 2
     explain: "Closure default bo'yicha eng yengil rejimni (shared borrow) tanlaydi, qaytarilgan closure esa funksiyadan uzoq yashaydi. `move` limit'ni (Copy tip, nusxa) closure ichiga ko'chiradi, shuning uchun osilgan reference yo'q. impl Fn qaytarish ruxsat etilgan."
   - q: "Kutubxona funksiyasi callback'ni aynan bir marta chaqiradi (masalan, ish tugaganda hisobot yuboradi). Parametr uchun qaysi bound eng ko'p closure'ni qabul qiladi?"
@@ -48,18 +48,18 @@ quiz:
     explain: "Har Fn closure FnMut ham, FnOnce ham. FnOnce eng yumshoq talab: u bir marta chaqirishni ta'minlaydi, shuning uchun egalikni olib chiqib ketadigan closure'lar ham o'tadi. Fn eng qattiq talab, uni faqat o'qiydigan closure'lar bajaradi."
   - q: "Rust 2021 va undan keyingi edition'larda `let mut add = |s| fleet.speeds.push(s); println!(\"{}\", fleet.name);` kompilyatsiya bo'ladimi?"
     options:
-      - "Yo'q: closure butun fleet'ni mutable ushlaydi"
-      - "Ha: closure faqat ishlatilgan maydonni (fleet.speeds) ushlaydi, fleet.name erkin qoladi"
-      - "Faqat fleet Copy bo'lsa"
-      - "Faqat println! ni closure'dan oldin yozsangiz"
+      - "Yo'q: `push` uchun closure butun `fleet`ni mutable ushlab turadi"
+      - "Ha: closure faqat `fleet.speeds` maydonini ushlaydi"
+      - "Faqat `Fleet` `Copy` bo'lsa: shunda closure nusxa bilan ishlaydi"
+      - "Faqat `println!` `add` closure'idan oldinga ko'chirilsa"
     answer: 1
     explain: "Edition 2021 dan closure'lar disjoint capture qiladi: faqat ishlatilgan maydon yo'li ushlanadi. Rust 2018 va undan eskida butun o'zgaruvchi ushlanardi va bu kod xato berardi."
   - q: "Quyidagilardan qaysi biri to'g'ri? (closure ichida faqat ushlangan `f32` o'qiladi)"
     options:
-      - "`move` closure har doim FnOnce"
-      - "move closure'ni bir marta chaqirish mumkin"
-      - "`move || x > limit` closure'i Fn va u Copy tip ham bo'lishi mumkin, chunki ushlangan f32 Copy"
-      - "Closure tipi Box<dyn Fn> bilan bir xil"
+      - "`move` closure doim `FnOnce`, chunki qiymat egaligi unga o'tadi"
+      - "`move` closure'ni bir martadan ortiq chaqirib bo'lmaydi"
+      - "`move || x > limit` `Fn` bo'ladi va `Copy` ham bo'la oladi"
+      - "Bunday closure'ning tipi aynan `Box<dyn Fn() -> bool>` hisoblanadi"
     answer: 2
     explain: "move faqat ushlash usulini belgilaydi. Tana qiymatni faqat o'qisa, closure Fn va ushlangan barcha qiymat Copy bo'lsa, closure o'zi ham Copy. Box<dyn Fn> esa heap'dagi trait object (45-dars), closure'ning o'z (anonim) tipi emas."
 task:

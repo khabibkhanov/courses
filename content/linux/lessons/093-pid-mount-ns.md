@@ -16,52 +16,52 @@ sources:
 quiz:
   - q: "Konteynerda Node.js jarayoni `CMD [\"node\", \"server.js\"]` bilan PID 1 bo'lib ishlayapti va kodda `SIGTERM` uchun handler yo'q. `docker stop` 10 soniya kutib, keyin konteynerni o'ldiradi. Nega?"
     options:
-      - "Node.js `SIGTERM` ni qabul qilmaydi, faqat `SIGINT` ni"
-      - "PID namespace init'iga handler o'rnatilmagan signal yetkazilmaydi, shuning uchun `SIGTERM` yutiladi va faqat `SIGKILL` ishlaydi"
-      - "`docker stop` birinchi `SIGKILL` yuboradi, `SIGTERM` esa taymerdan keyin"
-      - "Konteyner ichida signal'lar umuman ishlamaydi"
+      - "Node.js `SIGTERM` signalini qabul qilmaydi, u faqat `SIGINT` ga javob beradi"
+      - "Namespace init'iga handler'siz signal yetkazilmaydi, shuning uchun `SIGTERM` yutiladi"
+      - "`docker stop` avval `SIGKILL` yuboradi, `SIGTERM` esa 10 soniyalik taymerdan keyin"
+      - "Konteyner ichiga tashqaridan yuborilgan signal'lar namespace chegarasidan o'tmaydi"
     answer: 1
     explain: "Namespace init'i uchun kernel handler'siz signal'larni e'tiborsiz qoldiradi (default harakat, masalan terminate, bajarilmaydi). Faqat `SIGKILL` va `SIGSTOP` ancestor namespace'dan majburan yetkaziladi. Yechim: `process.on('SIGTERM', ...)` yozish yoki `docker run --init` (tini) ishlatish. Oddiy jarayon sifatida Node.js `SIGTERM` da default harakat bilan to'xtaydi, PID 1 sifatida esa yo'q."
   - q: "`ps -eo pid,ppid,stat,comm` konteynerda PID 1 `node` va uning bir nechta `Z` holatidagi `sh` bolalarini ko'rsatdi. Muammo qayerda va nima qilish kerak?"
     options:
-      - "Zombie'larni `kill -9` bilan o'ldirish kerak, shundan keyin ular yo'qoladi"
-      - "Zombie'larni hostdagi `systemd` yig'ishi kerak, hosting sozlamasi noto'g'ri"
-      - "Zombie'lar RSS bermaydi, shuning uchun e'tibor kerak emas"
-      - "Orphan bo'lgan jarayonlar namespace init'iga o'tadi, `node` esa `wait()` chaqirmaydi; reaper vazifasini bajaradigan init (tini, `--init`) qo'yish kerak"
+      - "Zombie'larni `kill -9` bilan o'ldirish kerak, shunda jadvaldagi yozuv yo'qoladi"
+      - "Zombie'larni hostdagi `systemd` yig'ishi kerak, demak host sozlamasi noto'g'ri"
+      - "Zombie'lar RSS band qilmaydi va PID olmaydi, shuning uchun hech narsa kerak emas"
+      - "Orphan'lar PID 1 ga o'tadi, `node` esa `wait()` qilmaydi: tini kabi init kerak"
     answer: 3
     explain: "Ota o'lgan bola namespace'ning init'iga reparent bo'ladi, init uning exit status'ini `wait` bilan olmaguncha jarayon zombie bo'lib turadi. Zombie'ni `kill -9` bilan o'ldirib bo'lmaydi: u allaqachon tugagan, faqat exit status'i o'qilishini kutadi. Zombie xotira kam oladi, lekin PID jadvalidagi yozuvni band qiladi: ko'payib ketsa `fork` `EAGAIN` beradi. Tini kabi kichik init faqat shuni (va signal uzatishni) qiladi."
   - q: "Konteyner ichida `ps aux` hostdagi hamma jarayonni ko'rsatdi, lekin `echo $$` 1 qaytardi. Nega bunday bo'lishi mumkin?"
     options:
-      - "`ps` jarayonlar ro'yxatini `/proc` dan o'qiydi; yangi PID namespace'da `/proc` qayta mount qilinmagan, shuning uchun hostning procfs'i ko'rinmoqda"
-      - "Jarayon hali ham host PID namespace'ida; `$$` shell'ning ichki hisobchisi"
-      - "`ps` to'g'ridan-to'g'ri kernel'ning global jadvalini o'qiydi"
-      - "Docker `ps` ni host versiyasiga almashtirgan"
+      - "Yangi PID namespace'da `/proc` qayta mount qilinmagan, host procfs'i ko'rinyapti"
+      - "Jarayon hali ham host PID namespace'ida, `$$` esa shell'ning o'z ichki hisoblagichi"
+      - "`ps` ro'yxatni `/proc` dan emas, kernel'ning global jadvalidan syscall bilan oladi"
+      - "Docker image'dagi `ps` o'rniga hostning `ps` dasturini ulab qo'yadi, u host'ni ko'radi"
     answer: 0
     explain: "`/proc` mount qilinganda procfs mount qiluvchi jarayonning PID namespace'ini eslab qoladi. Mount namespace'ni ajratmay yoki `--mount-proc` ni qo'ymay `unshare --pid` ishlatsangiz, `getpid` yangi raqamni beradi, lekin `ps` eski `/proc` ni o'qiydi. Shu sabab konteyner runtime'i PID va mount namespace'larini birga yaratadi va `/proc` ni yangidan mount qiladi."
   - q: "Mount namespace yaratganingizdan keyin ichida `mount -t tmpfs none /data` qildingiz, lekin hostda ham `/data` ostida tmpfs paydo bo'ldi. Qaysi holat bu natijani beradi?"
     options:
-      - "Ichkarida `unshare --mount` default'i bilan yaratilgan namespace"
-      - "`/data` ning ota mount'i `shared` va namespace `--propagation unchanged` bilan yaratilgan (peer group saqlanib qolgan)"
-      - "Tmpfs doim hostga ko'rinadi"
-      - "Bu faqat root'siz ishlaganda bo'ladi"
+      - "`unshare --mount` default'i bilan yaratilgan va hamma mount private bo'lgan"
+      - "Ota mount `shared` bo'lib, namespace `--propagation unchanged` bilan yaratilgan holat"
+      - "Tmpfs xotirada turgani uchun hamma mount namespace'larda doim birdek ko'rinadi"
+      - "Root'siz user namespace ishlatilgan, u mount'larni to'g'ridan-to'g'ri hostga yozadi"
     answer: 1
     explain: "Shared mount peer group tashkil qiladi: unda yangi mount hamma peer'larga (boshqa namespace'dagi nusxalariga ham) tarqaladi. `unshare` default'da hamma narsani rekursiv private qiladi, shuning uchun bu bo'lmaydi. Docker bind mount'larida `rshared` propagation'ni aynan shu maqsadda (host mount'larini konteynerga tarqatish) tanlash mumkin va u xavfli."
   - q: "Runtime yangi rootfs ga o'tmoqchi: `pivot_root /tmp/rootfs /tmp/rootfs/old` `EINVAL` berdi. `/tmp/rootfs` oddiy katalog, mount nuqtasi emas. Eng kichik tuzatish?"
     options:
-      - "`chroot /tmp/rootfs` ishlatish: u pivot_root bilan bir xil"
-      - "`put_old` ni `/` ga o'zgartirish"
-      - "`/tmp/rootfs` ni o'zining ustiga bind mount qilish (`mount --bind /tmp/rootfs /tmp/rootfs`) va keyin `pivot_root`"
-      - "`pivot_root` ni namespace'dan tashqarida chaqirish"
+      - "`pivot_root` o'rniga `chroot /tmp/rootfs` ishlatish: natija va izolyatsiya bir xil"
+      - "`put_old` sifatida `/tmp/rootfs/old` o'rniga to'g'ridan-to'g'ri `/` ni berish"
+      - "`/tmp/rootfs` ni o'ziga `mount --bind` qilib, avval mount nuqtasiga aylantirib olish"
+      - "`pivot_root` ni yangi mount namespace'dan tashqarida, host tomonida chaqirish"
     answer: 2
     explain: "`new_root` mount nuqtasi bo'lishi shart. Oddiy katalogni o'zining ustiga bind mount qilib mount nuqtasiga aylantirish standart usul. `put_old` `new_root` ichida bo'lishi kerak, `/` bo'la olmaydi. Chroot boshqa mexanizm: u faqat jarayonning root yo'lini o'zgartiradi, eski root mount'i esa kernel'da qoladi va izolyatsiya bermaydi."
   - q: "`pivot_root` dan keyin runtime `umount -l /old` bajaradi. Nega oddiy `umount /old` yetmaydi va `-l` nimani o'zgartiradi?"
     options:
-      - "`-l` fayllarni xavfsiz o'chiradi, oddiy `umount` esa ma'lumotni yo'qotadi"
-      - "Oddiy `umount` ishlaydi, `-l` faqat tezroq"
-      - "Eski root ostida mount'lar ichma-ich turadi va band bo'lishi (cwd, ochiq fd) mumkin; `-l` (lazy) mount'ni nomlar daraxtidan darhol olib tashlaydi va haqiqiy bo'shatishni oxirgi foydalanuvchi ketgach bajaradi"
-      - "`-l` faqat `/proc` uchun kerak"
+      - "`-l` eski root'dagi fayllarni ham o'chiradi, oddiy `umount` esa ularni qoldiradi"
+      - "Oddiy `umount` doim muvaffaqiyatli bo'ladi, `-l` uni faqat tezlashtiradi xolos"
+      - "Band mount'larda `EBUSY` chiqadi, `-l` esa ularni daraxtdan darhol uzadi"
+      - "`-l` band fayllarni ochgan jarayonlarni o'ldirib, keyin mount'ni bo'shatadi"
     answer: 2
-    explain: "Eski root ostida `/proc`, `/sys`, `/dev` kabi ichma-ich mount'lar bo'ladi va ularni oddiy `umount` `EBUSY` bilan rad etishi mumkin. Lazy umount ularni namespace'ning ko'rinishidan olib tashlaydi, shundan keyin yo'l orqali ularga erishib bo'lmaydi. Shu bilan konteyner hostning fayl tizimini ko'rmay qoladi."
+    explain: "Eski root ostida `/proc`, `/sys`, `/dev` kabi ichma-ich mount'lar bo'ladi va ular band bo'lishi mumkin (cwd, ochiq fd), shuning uchun oddiy `umount` `EBUSY` bilan rad etishi mumkin. Lazy umount (`-l`) ularni namespace'ning nomlar daraxtidan darhol olib tashlaydi, haqiqiy bo'shatishni esa oxirgi foydalanuvchi ketgach bajaradi. Shu bilan konteyner hostning fayl tizimini ko'rmay qoladi."
 task:
   title: "pivot_root ning mount jadvalini qayta yozishi"
   prompt: |

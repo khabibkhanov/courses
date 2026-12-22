@@ -16,52 +16,52 @@ sources:
 quiz:
   - q: "Uyingizdagi router ortidagi ilova STUN serverga so'rov yubordi va javobda `203.0.113.1:40000` oldi. Bu manzil nimani bildiradi?"
     options:
-      - "STUN serverning o'z manzili va porti"
-      - "Mijozning NAT'dan tashqarida STUN server ko'rgan manba manzili: shu manzil orqali tashqaridan paket yuborish mumkin bo'lishi mumkin (NAT turiga bog'liq)"
-      - "Mijozning ichki IP manzili, STUN uni shifrlab qaytaradi"
-      - "Ikkala host orasida kelishilgan sessiya kaliti"
+      - "STUN serverning so'rovni qabul qilgan o'z tashqi manzili va porti"
+      - "STUN server ko'rgan, NAT tashqarisidagi manba manzil va port"
+      - "Mijozning ichki IP manzili va porti, STUN uni shifrlab qaytargan"
+      - "Ikkala host orasidagi sessiya uchun STUN ajratgan relay manzili"
     answer: 1
     explain: "STUN serverning yagona ishi: so'rovning manba manzil:portini (NAT o'zgartirgandan keyingisini) javobga yozish. Bu server reflexive manzil. U tashqaridan yetib kelishini kafolatlamaydi: filtering qoidalari va mapping turi (symmetric NAT'da mapping har manzil uchun yangi) buni belgilaydi. Ichki IP javobda yo'q, kalit almashinuvi STUN vazifasi emas."
   - q: "Ikkala peer ham symmetric NAT ortida. STUN orqali o'z srflx manzillarini bilib, signaling orqali almashdilar va bir vaqtda probe yuborishdi, lekin aloqa o'rnatilmadi. Sabab nima?"
     options:
-      - "STUN serveri javobni kechiktirdi"
-      - "UDP hole punching faqat TCP bilan ishlaydi"
-      - "Probe'lar juda tez yuborildi, 1 soniya kutish kerak edi"
-      - "Symmetric NAT har yangi manzil uchun boshqa tashqi port ajratadi: STUN serverga ko'rsatilgan port peer'ga yuborilgan paket uchun ishlatilmaydi, ikkala tomon ham noto'g'ri portga yuboradi"
+      - "STUN serveri javobni kechiktirdi va probe'lar yuborilguncha srflx manzillar eskirib qoldi"
+      - "UDP hole punching ishlamaydi: NAT'da teshik ochish uchun avval TCP ulanishi o'rnatilishi kerak"
+      - "Probe'lar juda tez yuborildi: ikkala NAT mapping yaratishi uchun 1 soniya kutish kerak edi"
+      - "Symmetric NAT har yangi manzilga boshqa tashqi port ajratadi, STUN ko'rgan port peer uchun yaramaydi"
     answer: 3
     explain: "Mapping address-and-port-dependent bo'lganda srflx manzil faqat STUN server bilan aloqa uchun amal qiladi. Peer'ga ketadigan paket yangi mapping oladi, uning porti boshqa tomon uchun noma'lum. Modelda faqat symmetric va symmetric yoki port restricted juftligi yiqildi. Chiqish yo'li: TURN relay. Vaqt sabab emas, STUN kechikishi ham emas."
   - q: "Telefon NAT ortida UDP oqimini qabul qilmoqda. Trafik to'xtab, 40 soniya jim bo'lgandan keyin tashqaridan yuborilgan paketlar yetib kelmay qoldi. Eng ehtimolli sabab va yechim?"
     options:
-      - "NAT binding idle timeout bilan o'chdi (Linux conntrack'da UDP uchun 30 s); har 15-20 s da kichik keepalive paket yuborib mapping'ni yangilash kerak"
-      - "STUN serveri sessiyani yopdi; STUN'ni qayta ishga tushirish kerak"
-      - "UDP paketlari 30 soniyadan keyin tarmoqda eskiradi"
-      - "TURN allocation'ning 600 soniyalik lifetime'i tugadi"
+      - "NAT binding idle timeout bilan o'chgan; har 15-20 soniyada kichik keepalive yuborish kerak"
+      - "STUN serveri jimlik sabab sessiyani yopgan; STUN so'rovini qayta yuborish kifoya qiladi"
+      - "UDP datagram'lar 30 soniyadan keyin tarmoqda eskiradi; ularni tez-tez qayta yuborish kerak"
+      - "TURN allocation'ning 600 soniyalik lifetime'i tugagan; uni Refresh bilan uzaytirish kerak"
     answer: 0
     explain: "NAT jadvalidagi yozuv faqat trafik borida yashaydi. Linux'da `nf_conntrack_udp_timeout` 30 soniya (shu muhitda `sysctl` bilan o'qildi), ikki tomonlama trafik bo'lgan oqim uchun `nf_conntrack_udp_timeout_stream` 120 soniya. Yozuv o'chgach tashqaridan kelgan paketga mos mapping yo'q. TURN lifetime 600 s bo'lsa ham relay ishlatilmagan edi, STUN esa sessiyaga ega emas."
   - q: "ICE'da host nomzod bilan relay nomzod juftligi va srflx bilan srflx juftligidan qaysi biri avval tekshiriladi va nega?"
     options:
-      - "Relay avval: u har doim ishlaydi, shuning uchun tezroq tanlanadi"
-      - "Tekshirish tartibi tasodifiy, priority faqat nomzodni nomlash uchun"
-      - "srflx bilan srflx avval: juft priority'si relay bor juftlikdan ancha yuqori, chunki relay type preference 0 va juft priority'sida kichik qiymat (MIN) hal qiladi"
-      - "Faqat controlled agent tartibni belgilaydi"
+      - "Relay avval: u deyarli har qanday NAT ortidan ishlaydi, shuning uchun priority'si baland"
+      - "Tartib tasodifiy: priority nomzodlarni nomlash uchun, tekshirish navbatiga ta'sir qilmaydi"
+      - "srflx-srflx avval: relay type preference 0, juft priority'sida esa kichik qiymat (MIN) hal qiladi"
+      - "Tartibni controlled agent o'zi tanlaydi: juft priority'si faqat uning qiymatidan olinadi"
     answer: 2
     explain: "Juft priority'si `2^32 * MIN(G, D) + 2 * MAX(G, D) + (G > D ? 1 : 0)`. Relay nomzod priority'si 2^24 dan kichik, shuning uchun MIN uni o'z ichiga olgan har qanday juftlik jadvalning oxirida. Laboratoriyada 9 juftlikdan relay'li oltitasi pastda. Maqsad: ishlasa, arzon va tez yo'lni (to'g'ridan-to'g'ri) tanlash, TURN trafigini server orqali o'tkazmaslik."
   - q: "Dastur STUN javobidagi XOR-MAPPED-ADDRESS portini `0xbd52` deb o'qidi. Magic cookie yuqori 16 biti `0x2112`. Haqiqiy port nechta?"
     options:
-      - "48466, chunki XOR qo'shishga teng"
-      - "40000: port va cookie'ning yuqori 16 biti XOR qilingan, ya'ni 0xbd52 XOR 0x2112 = 0x9c40"
-      - "0xbd52 = 48466, javobdagi qiymat o'zgarmaydi"
-      - "21, chunki cookie'ning quyi baytlari ayriladi"
+      - "48466, chunki port XOR qilinmaydi, cookie faqat manzilga qo'llanadi"
+      - "40000, chunki port cookie'ning yuqori 16 biti bilan XOR qilingan"
+      - "56942, chunki cookie'ning yuqori 16 bitini portga qo'shish kerak"
+      - "39996, chunki cookie'ning yuqori 16 bitini portdan ayirish kerak"
     answer: 1
     explain: "XOR qaytariladigan amal: yana shu qiymat bilan XOR qilsangiz asl port chiqadi, 0x9c40 = 40000. Maqsad: ba'zi NAT va ALG'lar paket ichidagi IP manzilni topib o'zgartirib yuborar edi, XOR qilingan manzil ularga tanish ko'rinmaydi. IPv4 manzil butun cookie bilan, IPv6 esa cookie va transaction ID bilan XOR qilinadi."
   - q: "Mikroservis webhook qabul qiladi va uning serveri NAT ortida (provayder CGNAT). Tashqaridan hech kim ulana olmaydi. STUN va ICE bu muammoni hal qiladimi?"
     options:
-      - "Ha: STUN manzilni ochadi, shuning uchun har qanday mijoz ulana oladi"
-      - "Ha, TURN relay faqat UDP uchun emas, har qanday TCP serverga ham ishlaydi"
-      - "Yo'q: STUN bilan bilingan manzil NAT filtering qoidasiga ko'ra faqat o'zi oldin paket yuborgan manzillarni o'tkazadi; ommaviy server uchun port forwarding, reverse tunnel yoki public IP kerak"
-      - "Ha, agar IPv6 yoqilsa STUN ishlay boshlaydi"
+      - "Ha: STUN server public manzilni ochib beradi, shuning uchun har qanday mijoz unga ulana oladi"
+      - "Ha: TURN relay peer tomonga TCP ham uzatadi, shuning uchun har qanday TCP serverga yaraydi"
+      - "Yo'q: ommaviy server uchun port forwarding, reverse tunnel yoki public IP kerak bo'ladi"
+      - "Ha: IPv6 yoqilsa STUN CGNAT ortidagi IPv4 manzilga ham tashqaridan yo'l ochib beradi"
     answer: 2
-    explain: "NAT traversal ikki tomon bir vaqtda urinadigan peer-to-peer aloqa (WebRTC, o'yin, VoIP) uchun mo'ljallangan. Ixtiyoriy begona mijoz uchun ochiq server NAT ortida bo'la olmaydi. TURN allocation'dan keyin ham peer'ga relay faqat UDP bilan boradi. IPv6'da NAT yo'q (26-darsda), lekin bu STUN'ni 'yoqish' emas, manzillash modelini o'zgartirish."
+    explain: "NAT traversal ikki tomon bir vaqtda urinadigan peer-to-peer aloqa (WebRTC, o'yin, VoIP) uchun mo'ljallangan. Ixtiyoriy begona mijoz uchun ochiq server NAT ortida bo'la olmaydi. TURN ham buni almashtirmaydi: u relay'ni oldindan ruxsat berilgan peer'lar uchun ochadi (asosiy RFC 8656 da UDP bilan). IPv6'da NAT yo'q (26-darsda), lekin bu STUN'ni 'yoqish' emas, manzillash modelini o'zgartirish."
 task:
   title: "STUN javobidan XOR-MAPPED-ADDRESS ni o'qing"
   prompt: |

@@ -12,58 +12,58 @@ sources:
 quiz:
   - q: "TLS 1.3 ulanishini tshark bilan ko'rganingizda serverning Certificate xabari 'application_data' record'i ichida ketayotgani ko'rinadi. Nega?"
     options:
-      - "Certificate katta bo'lgani uchun TLS uni ilova ma'lumoti sifatida yuboradi"
-      - "Server TLS 1.2 ga qaytgan"
-      - "TLS 1.3 himoyalangan har bir record'ning tashqi turini 23 (application_data) qiladi; haqiqiy tur (handshake) shifrlangan TLSInnerPlaintext ichida, middlebox'lar bilan moslik uchun"
-      - "Tshark Certificate'ni tanimaydi"
+      - "Certificate 16 KB dan katta bo'lgani uchun TLS uni ilova ma'lumoti turida yuboradi"
+      - "Server TLS 1.2 ga qaytgan, unda Certificate doim application_data ichida ketadi"
+      - "Himoyalangan record'ning tashqi turi doim 23, haqiqiy turi esa shifrlangan qismda"
+      - "Tshark Certificate turini tanimaydi va noma'lum record'ni application_data deydi"
     answer: 2
     explain: "RFC 8446 5.2: TLSCiphertext.opaque_type har doim 23, haqiqiy tur shifr ochilgandan keyin content'dan keyingi bayt sifatida topiladi. Laboratoriyada seq 0 record tashqarida application_data, ichida handshake (NewSessionTicket) edi. TLS 1.2 ga qaytish bo'lsa, record'lar boshqacha tuzilgan va Certificate ochiq ko'rinardi."
   - q: "Korporativ proxy yoki 'DPI' qurilmasi shifrlangan record'ning 5 baytli header'ida versiyani 0x0303 dan 0x0301 ga o'zgartirib yubordi, ma'lumot (fragment) tegmasdan qoldi. Qabul qiluvchi nima qiladi?"
     options:
-      - "Tag tekshiruvi yiqiladi (bad_record_mac) va ulanish uziladi, chunki header additional_data ichiga kiradi"
-      - "Hech narsa: legacy_record_version e'tiborga olinmaydi"
-      - "Faqat versiyani qayta tuzatadi va davom etadi"
-      - "Record o'tkazib yuboriladi, keyingisi o'qiladi"
+      - "Tag tekshiruvi yiqilib, ulanish uziladi, chunki header additional_data ichiga kiradi"
+      - "Hech narsa: legacy_record_version e'tiborga olinmaydi va ochishda ham qatnashmaydi"
+      - "Versiyani kutilgan 0x0303 qiymatiga o'zi tiklab, tag'ni tekshiradi va davom etadi"
+      - "Shu record'ni jimgina tashlab yuboradi va keyingi record'ni ochishda davom etadi"
     answer: 0
     explain: "Maydonning o'zi e'tiborga olinmaydi (RFC 8446 5.1), lekin additional_data = opaque_type || legacy_record_version || length (5.2): tashqi header AEAD tag'iga kiradi. Laboratoriyada tur 23 dan 22 ga o'zgartirilganda ham tag yiqildi. Qabul qiluvchi o'tkazib yuborib davom eta olmaydi, chunki sequence raqami tartibi buziladi."
   - q: "Client Finished'ni handshake kaliti bilan yubordi, keyin application kaliti bilan uchta HTTP record yubordi. Uchinchi ilova record'i qaysi sequence raqami bilan shifrlangan?"
     options:
-      - "3: raqam ulanish boshidan hamma record'lar bo'yicha o'sadi"
-      - "1: Finished'dan keyin davom etadi"
-      - "0: har record'ga alohida nonce kerak emas"
-      - "2: kalit almashganda sequence nolga qaytadi, ilova kaliti ostidagi birinchi record 0, ikkinchisi 1, uchinchisi 2"
+      - "3: raqam ulanish boshidan barcha record'lar, jumladan handshake bo'yicha o'sadi"
+      - "1: Finished dan keyingi sanoq davom etadi va uch record bitta raqamni oladi"
+      - "0: har HTTP so'rov yangi kalit oladi, shuning uchun raqam doim noldan boshlanadi"
+      - "2: kalit almashganda raqam nolga qaytadi, ya'ni uch record 0, 1, 2 ni oladi"
     answer: 3
     explain: "RFC 8446 5.3: sequence raqami har kalit uchun alohida va kalit o'zgarganda nolga qaytadi; kalit ostidagi birinchi record 0 ishlatadi. Laboratoriyada client Finished seq 0 bilan handshake kaliti ostida, server oqimidagi ilova record'lari esa yana 0 dan boshlandi. Hamma record bo'yicha emas va har record'ga bir xil nonce ham emas: u (iv XOR seq) bilan o'zgaradi."
   - q: "Server 40 KB javobni 16 KB lik record'larga bo'ldi. Tarmoqda paket yo'qolishi ko'p: birinchi record'ning oxirgi TCP segmenti yo'qolib, qayta yuborilmaguncha kelmadi. Ilova shu vaqtda record'ning oldingi qismidagi baytlarni o'qiy oladimi?"
     options:
-      - "Ha: oldingi segmentlar kelgan, TLS ularni darhol ochib beradi"
-      - "Yo'q: AEAD tag'i record oxirida, uni tekshirmasdan ochilgan ma'lumotni berish mumkin emas, shuning uchun butun record to'liq kelishini kutish kerak"
-      - "Ha, lekin faqat ChaCha20 bilan"
-      - "Yo'q: TLS har doim butun javobni kutadi"
+      - "Ha: oldingi segmentlar yetib kelgan, TLS ularni kelishi bilan darhol ochib beradi"
+      - "Yo'q: tag record oxirida turadi, u tekshirilmaguncha ochiq ma'lumot berib bo'lmaydi"
+      - "Ha, lekin faqat ChaCha20'da, chunki u oqim shifri va tag'siz qism-qism ochiladi"
+      - "Yo'q: TLS 40 KB javobning barcha record'lari kelmaguncha ilovaga bayt bermaydi"
     answer: 1
     explain: "Record AEAD birligi: tag oxirida va butun record uchun hisoblanadi, RFC 5116 tag xatosida qisman ochilgan ma'lumotni qaytarishni taqiqlaydi. Shuning uchun 16 KB record to'liq kelmaguncha ilova unga tegishli bayt ko'rmaydi. Kamroq record (masalan s_server -max_send_frag 4096 da 4113 baytli record'lar) yo'qolishda qisman oldinroq ochiladi, lekin har record uchun 22 bayt qo'shimcha ketadi."
   - q: "Ilova HTTP body'si oxirgi bayti 0x00 bo'lgan binary fayl. TLS 1.3 record'ni ochgandan keyin 'oxiridan boshlab birinchi nolmas baytni qidirish' qoidasi bu nol baytni padding deb noto'g'ri kesib tashlaydimi?"
     options:
-      - "Ha, shuning uchun binary ma'lumotni base64 qilish kerak"
-      - "Ha, lekin faqat padding yoqilgan bo'lsa"
-      - "Yo'q: content'dan keyin har doim content type baytini (23 kabi, nolmas) yoziladi, qidirish shu baytda to'xtaydi; nol baytlar content ichida qoladi"
-      - "Yo'q, chunki TLS 1.3 padding'dan umuman foydalanmaydi"
+      - "Ha, shuning uchun binary ma'lumotni yuborishdan oldin base64 qilish kerak bo'ladi"
+      - "Ha, lekin faqat padding yoqilgan bo'lsa, shu sababli binary uchun u o'chiriladi"
+      - "Yo'q: content dan keyin nolmas type bayti bor, qidirish unda to'xtaydi"
+      - "Yo'q, chunki TLS 1.3 record'ida padding yo'q va bunday qidirish bajarilmaydi"
     answer: 2
     explain: "TLSInnerPlaintext = content || type || zeros. Skan oxiridan boshlanib birinchi nolmas baytda (type) to'xtaydi; content'ning oxirgi nol bayti type'dan oldin turadi va saqlanadi. Hammasi nol bo'lsa, qabul qiluvchi unexpected_message bilan uzadi (RFC 8446 5.4). Padding ixtiyoriy, lekin qidirish qoidasi doim bir xil."
   - q: "Mijoz ulanishni TCP FIN bilan yopdi, lekin serverdan oldin close_notify alert kelmadi. Server buni qanday talqin qilishi kerak?"
     options:
-      - "Normal yopilish: FIN va close_notify bir xil"
-      - "Mijoz serverni aldamoqchi"
-      - "Avval yuborilgan ma'lumot yo'qolgan, shuning uchun qayta yuborish kerak"
-      - "Oqim kesilgan bo'lishi mumkin (truncation): close_notify'siz transport yopilishi qabul qiluvchiga barcha yuborilgan ma'lumot yetib kelganini bildirmaydi"
+      - "Normal yopilish: TCP FIN va close_notify bir xil ma'noni bildiradi, biri yetarli"
+      - "Aniq hujum: FIN faqat uchinchi tomondan keladi, barcha olingan ma'lumot yaroqsiz"
+      - "Yuborilgan ma'lumot yo'qolgan: server yangi ulanishda hammasini qayta so'raydi"
+      - "Oqim kesilgan bo'lishi mumkin: hammasi yetib kelgani kafolatlanmaydi"
     answer: 3
     explain: "RFC 8446 6.1: har tomon yozish tomonini yopishdan oldin close_notify yuborishi shart; transport yopilishi close_notify'dan oldin kelsa, qabul qiluvchi hammasi kelganini bilolmaydi. Aks holda hujumchi TCP FIN/RST qo'yib javobni kesib tashlashi mumkin (masalan HTTP javobini Content-Length'siz). Shuning uchun HTTP/1.1 ning Content-Length yoki chunked tugashi tekshiriladi."
   - q: "Laboratoriyadagi ikkinchi blokda client Finished server application kaliti bilan ochilmadi, o'z handshake kaliti bilan ochildi. Bundan qaysi xulosa to'g'ri?"
     options:
-      - "Ikki yo'nalish va ikki faza (handshake, application) uchun alohida traffic secret'lardan alohida key va iv olinadi, shuning uchun yo'nalish yoki faza noto'g'ri bo'lsa tag yiqiladi"
-      - "Server kaliti buzilgan"
-      - "Client bir xil kalitni ikki tomonga ishlatadi, lekin nonce farq qiladi"
-      - "Tag faqat sequence raqamini tekshiradi, kalitni emas"
+      - "Har yo'nalish va fazaning o'z traffic secret'i bor, undan alohida key va iv chiqadi"
+      - "Server kaliti buzilgan, chunki to'g'ri kalit ikkala tomon record'larini ocha oladi"
+      - "Ikki tomon bitta kalitdan foydalanadi, yo'nalishlar faqat nonce bilan farqlanadi"
+      - "Tag faqat sequence raqamini tekshiradi, yiqilishga kalit emas, raqam sabab bo'lgan"
     answer: 0
     explain: "keylog faylida SERVER_HANDSHAKE_TRAFFIC_SECRET, CLIENT_HANDSHAKE_TRAFFIC_SECRET, SERVER_TRAFFIC_SECRET_0 va CLIENT_TRAFFIC_SECRET_0 alohida; har biridan HKDF-Expand-Label bilan key va iv chiqadi. Yo'nalishni yoki fazani adashtirsangiz tag yiqiladi; nonce ham, kalit ham farq qiladi."
 task:

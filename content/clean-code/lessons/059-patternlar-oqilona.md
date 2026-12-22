@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "GoF bo'yicha pattern tavsifining to'rt asosiy elementi qaysi?"
     options:
-      - "Klass, interfeys, metod, maydon"
+      - "Klass, interfeys, metod, ular orasidagi bog'lanish"
       - "Nom, muammo, yechim, oqibatlar (trade-off'lar)"
-      - "Diagramma, kod, test, hujjat"
-      - "Kirish, chiqish, xato, log"
+      - "Diagramma, namuna kod, testlar va yozma hujjat"
+      - "Kontekst, kirish ma'lumoti, chiqish natijasi, log"
     answer: 1
     explain: "GoF patternni nom, u hal qiladigan muammo, yechim (aniq kod emas, shablon) va oqibatlar bilan tavsiflaydi. Oqibatlar qismi ko'pincha unutiladi, lekin u patternni qachon qo'llamaslik kerakligini aytadi."
   - q: "TypeScript'da Strategy pattern'ining eng idiomatik shakli ko'pincha qaysi?"
     options:
       - "Abstrakt `Strategy` klassi va har bir algoritm uchun voris klass"
-      - "Singleton factory"
-      - "Funksiya tipi yoki funksiyalar obyekti: `type PricingRule = (order: Order) => Money`"
-      - "Global o'zgaruvchi"
+      - "Singleton factory, u nomiga qarab kerakli algoritm nusxasini beradi"
+      - "Funksiya tipi: `type PricingRule = (order: Order) => Money` kabi shartnoma"
+      - "Global o'zgaruvchi, unga tanlangan algoritm nomi yozib qo'yiladi"
     answer: 2
     explain: "Funksiyalar birinchi darajali qiymat bo'lgan tillarda holatsiz strategiya - bu shunchaki funksiya. Klass kerak bo'ladi, agar strategiya holat yoki bir nechta bog'liq metodga ega bo'lsa."
   - q: "Jamoa yangi loyihaning birinchi haftasida `NotificationFactory`, `NotificationStrategy`, `AbstractNotificationHandler` va `NotificationObserver` yaratdi. Hozircha bitta email bildirishnomasi bor. Fowler'ning YAGNI maqolasi nuqtai nazaridan bu qanday baholanadi?"
     options:
-      - "To'g'ri, chunki patternlar har doim yaxshi"
-      - "To'g'ri, chunki keyin o'zgartirish qimmat bo'ladi"
-      - "Faqat Observer ortiqcha"
-      - "Bu presumptive moslashuvchanlik: qurish va olib yurish narxi bor, va abstraksiyalar haqiqiy kelajakdagi talabga mos kelmasligi mumkin"
+      - "To'g'ri, chunki GoF patternlarini boshidan qo'llash kodni har doim yaxshilaydi"
+      - "To'g'ri, chunki bu qatlamlarni keyinroq refaktoring bilan qo'shishning iloji bo'lmaydi"
+      - "Faqat Observer ortiqcha, factory va strategy esa bitta kanal uchun ham zarur"
+      - "Presumptive moslashuvchanlik: narxi bor, kelajak talabiga mos kelmasligi mumkin"
     answer: 3
     explain: "Fowler kelajak uchun qurilgan imkoniyatlar va abstraksiyalarning narxini sanaydi va hozirgi kodni tushunishni qiyinlashtiradigan abstraksiyani shubhali deb biladi. Bitta email uchun to'rt qatlam - aynan shunday holat."
   - q: "Adapter va Decorator orasidagi asosiy farq nima?"
     options:
-      - "Adapter interfeysni o'zgartiradi (bir shartnomani boshqasiga moslaydi); Decorator interfeysni saqlab, xatti-harakat qo'shadi"
-      - "Ular bir xil"
-      - "Adapter faqat klasslar uchun, Decorator faqat funksiyalar uchun"
-      - "Decorator interfeysni o'zgartiradi, Adapter saqlaydi"
+      - "Adapter interfeysni o'zgartiradi, Decorator saqlab, xatti-harakat qo'shadi"
+      - "Farqi faqat nomida: ikkalasi ham obyektni o'raydi va interfeysini o'zgartirmaydi"
+      - "Adapter klasslarni meros orqali kengaytiradi, Decorator esa faqat funksiyalarni o'raydi"
+      - "Decorator interfeysni boshqasiga moslaydi, Adapter esa saqlab, xatti-harakat qo'shadi"
     answer: 0
     explain: "GoF ta'rifida Adapter mos kelmaydigan interfeyslarni birga ishlashga imkon beradi. Decorator esa obyektga dinamik ravishda qo'shimcha mas'uliyat beradi va chaqiruvchi uchun bir xil interfeysni saqlaydi."
   - q: "Patternni kiritishning eng ishonchli vaqti qachon?"
     options:
-      - "Loyiha boshida, arxitektura rejasida"
-      - "Kod haqiqatan og'riq bera boshlaganda: takrorlanuvchi switch, o'sib borayotgan if zanjiri, ikkinchi yoki uchinchi implementatsiya paydo bo'lganda, refaktoring orqali"
-      - "Code review'da reviewer so'raganda"
-      - "Hech qachon, patternlar eskirgan"
+      - "Loyiha boshida: patternlar arxitektura rejasida tanlansa, keyin o'zgartirish kerak bo'lmaydi"
+      - "Kod og'riq bera boshlaganda, masalan, takroriy `switch`, refaktoring orqali"
+      - "Code review'da reviewer kelajakda kerak bo'lishi mumkin bo'lgan moslashuvchanlikni so'raganda"
+      - "Hech qachon: funksiyali tillarda patternlar eskirgan va ularga refaktoring qilish ortiqcha"
     answer: 1
     explain: "GoF o'zi ham patternlarni refaktoring uchun maqsad sifatida tavsiflaydi. Kod talab qilganda pattern tomon refaktoring qilish noto'g'ri bashoratga asoslangan oldindan dizayndan arzonroq va aniqroq."
   - q: "NestJS'dagi interceptor (`LoggingInterceptor`) qaysi pattern g'oyasiga eng yaqin?"
     options:
-      - "Singleton"
-      - "Abstract Factory"
-      - "Decorator (yoki chain of responsibility): asosiy handler'ni o'zgartirmasdan uning atrofiga xatti-harakat qo'shadi"
-      - "Adapter"
+      - "Singleton: ilova bo'ylab bitta umumiy logger nusxasini kafolatlaydi"
+      - "Abstract Factory: har bir so'rov uchun handler obyektlari oilasini yaratadi"
+      - "Decorator: handler'ni o'zgartirmay, atrofiga xatti-harakat qo'shadi"
+      - "Adapter: handler interfeysini HTTP qatlami kutgan boshqa shaklga moslaydi"
     answer: 2
     explain: "Interceptor handler chaqiruvidan oldin va keyin kod bajaradi va natijani o'zgartirishi mumkin, handler esa bundan bexabar. Bu Decorator g'oyasi. TypeScript'ning `@Injectable()` kabi sintaktik dekoratorlari esa boshqa narsa: ular metadata qo'shadi."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Bitta HTTP/2 ulanishda uchta javob stream'i parallel kelmoqda. 1-stream'ning bitta segmenti yo'qoldi, 2 va 3-stream'ning segmentlari esa butun yetib keldi. Qabul qiluvchi tomonda nima bo'ladi?"
     options:
-      - "2 va 3-stream'lar darhol ilovaga beriladi, faqat 1-stream kutadi"
-      - "Uchala stream ham qayta yuboriladi"
-      - "TCP teshik to'lguncha (yo'qolgan segment qayta kelguncha) keyingi baytlarni ilovaga bermaydi, shuning uchun 2 va 3-stream ham kutadi"
-      - "HTTP/2 yo'qolgan segmentni o'zi qayta yuboradi, TCP bilmaydi"
+      - "2 va 3-stream darhol ilovaga beriladi, faqat 1-stream yo'qolgan segmentni kutadi"
+      - "Uchala stream'ning barcha ma'lumoti boshidan qayta yuboriladi, keyin ilovaga beriladi"
+      - "TCP teshik to'lguncha keyingi baytlarni bermaydi: 2 va 3-stream ham kutadi"
+      - "HTTP/2 yo'qolgan ma'lumotni o'zi qayta so'raydi, TCP esa yo'qotishni sezmaydi"
     answer: 2
     explain: "TCP baytlar oqimini tartib bilan topshiradi va stream chegaralarini bilmaydi. Teshikdan keyin kelgan baytlar buferda turadi, ilovaga berilmaydi. HTTP/2 stream'lari mantiqiy, ular bitta TCP oqimida tartiblangan, shuning uchun hamma stream kutadi (48-dars: head-of-line blocking)."
   - q: "Modelda (RTT 50 ms) bitta ulanishda uchta stream 101.4 ms da tugadi, 1-stream'ning bir segmenti yo'qolganda hammasi 151 ms da tugadi. Nega aynan 50 ms qo'shildi?"
     options:
-      - "Yo'qolgan segment qayta yetib borishi uchun bir RTT kerak: yo'qotish dup ACK'lar bilan bilinadi, tez retransmit yuboriladi va u keladi"
-      - "Server har stream'dan oldin 50 ms kutadi"
-      - "HPACK jadvali qayta tiklanadi"
-      - "Flow control oynasi nolga tushadi"
+      - "Yo'qotish dup ACK bilan bilinib, qayta yuborilgan segment bir RTT'da yetadi"
+      - "Server yo'qotishdan keyin har bir stream'ni davom ettirishdan oldin 50 ms kutadi"
+      - "HPACK dinamik jadvali yo'qotishdan keyin qayta tiklanadi va bu bir RTT oladi"
+      - "Flow control oynasi nolga tushadi va WINDOW_UPDATE kelguncha bir RTT o'tadi"
     answer: 0
     explain: "Yo'qotish jo'natuvchiga dup ACK bilan qaytib keladi (yo'l bir tomonga 25 ms), qayta yuborilgan segment yana 25 ms yo'l yuradi: qo'shimcha RTT atrofida kechikish. Uchta alohida ulanishda faqat yo'qotilgan ulanish kechikdi (150.6 ms), qolgan ikkitasi 101 ms da tugadi."
   - q: "Server SETTINGS_MAX_CONCURRENT_STREAMS = 100 e'lon qilgan. Mijoz stream ochib darhol RST_STREAM bilan yopayapti va shu zahoti yangisini ochmoqda. Nega bu limit so'rovlar tezligini cheklamaydi?"
     options:
-      - "Limit faqat server push'ga tegadi"
-      - "Reset qilingan stream 'closed' bo'ladi va hisobga kirmaydi (RFC 9113 5.1.2: faqat open va half-closed), shuning uchun slot darhol bo'shaydi; limit vaqt birligidagi so'rovlar sonini emas, bir vaqtdagi ochiq stream'larni cheklaydi"
-      - "RST_STREAM ulanishni uzadi, shuning uchun limit qo'llanmaydi"
-      - "Limit faqat DATA frame'lari soniga tegadi"
+      - "Limit faqat server push stream'lariga tegadi, mijoz ochgan so'rovlarga qo'llanmaydi"
+      - "Reset qilingan stream yopiq va sanalmaydi: limit so'rovlar tezligini cheklay olmaydi"
+      - "RST_STREAM ulanishni uzadi va yangi ulanishda stream hisobi noldan boshlanib ketadi"
+      - "Limit faqat DATA yuborayotgan stream'larni sanaydi, HEADERS bosqichidagisini emas"
     answer: 1
     explain: "MAX_CONCURRENT_STREAMS bir vaqtda ochiq stream'larni cheklaydi, tezlikni emas. Ochib-yopish naqshida ochiq stream soni 1 atrofida qoladi. Agar server har stream uchun backend ishini boshlab bo'lgan bo'lsa, bu ish stream yopilgandan keyin ham davom etadi: shuning uchun himoya reset'ni alohida hisoblashi va backend ishini cheklashi kerak."
   - q: "Operator rapid reset'dan himoya uchun faqat MAX_CONCURRENT_STREAMS'ni 10 ga tushirmoqchi. Eng to'g'ri baho qaysi?"
     options:
-      - "Yetarli: limit qancha kichik bo'lsa shuncha xavfsiz"
-      - "Yetarli, agar TLS yoqilgan bo'lsa"
-      - "Faqat IP bo'yicha bloklash yetarli, ulanish darajasidagi hisob keraksiz"
-      - "Yetarli emas: limit reset oqimini to'xtatmaydi, qonuniy mijozlarni esa sekinlashtiradi. Asosiy chora: ulanish bo'yicha RST_STREAM soni va nisbatini hisoblab, oshganda GOAWAY (ENHANCE_YOUR_CALM) bilan yopish va backend'ga bir vaqtda berilgan ishni cheklash"
+      - "Yetarli: limit qancha kichik bo'lsa, hujumchi vaqt birligida shuncha kam reset qiladi"
+      - "Yetarli, agar TLS yoqilgan bo'lsa: shifr ostida reset oqimini yuborib bo'lmaydi"
+      - "IP bo'yicha bloklash kifoya: ulanish darajasidagi reset hisobi bunda keraksiz"
+      - "Yetarli emas: reset oqimi to'xtamaydi; reset sanog'i va backend cheklovi kerak"
     answer: 3
     explain: "Cloudflare maqolasiga ko'ra limit 64 ga tushirilganda qonuniy mijozlar ulanishlari yopildi (ular SETTINGS'ni kutmay 100 deb hisoblaydi), shuning uchun limit 100 ga o'zgartirildi. RFC 9113 10.5: endpoint xususiyatlar ishlatilishini kuzatishi (SHOULD) va shubhali faollikni ENHANCE_YOUR_CALM bilan yopishi (MAY) mumkin. IP bo'yicha bloklash tarqoq manbalarda yolg'iz yetmaydi va NAT ortidagi qonuniy mijozlarni ham to'sadi."
-  - q: "Reset sonini bo'sagina sanaydigan qo'riqchi (oynada 100 tadan oshsa yopadi) brauzer ishlatuvchilarida muammo chiqarmoqda. Nima uchun va nima qilish kerak?"
+  - q: "Faqat reset sonini sanaydigan qo'riqchi (oynada 100 tadan oshsa yopadi) brauzer ishlatuvchilarida muammo chiqarmoqda. Nima uchun va nima qilish kerak?"
     options:
-      - "Sahifadan chiqib ketayotgan brauzer ko'p stream'ni birdan bekor qiladi, qonuniy faollik ham chegaradan oshishi mumkin: reset sonini yangi stream soniga nisbati va vaqt oynasi bilan baholash kerak, chegara esa kuzatuvdan tanlanadi"
-      - "Brauzer RST_STREAM yubormaydi, muammo boshqa joyda"
-      - "Chegarani 1 ga tushirish kerak"
-      - "Qo'riqchini butunlay o'chirish kerak"
+      - "Brauzer sahifadan chiqqanda ko'p stream bekor qiladi: nisbat bilan baholang"
+      - "Brauzer RST_STREAM yubormaydi, demak bu resetlar faqat hujum: chegarani saqlang"
+      - "Brauzer reset'ni ikki marta yuboradi, shuning uchun chegarani 50 ga tushiring"
+      - "Reset soni ishonchsiz belgi: qo'riqchini o'chirib, stream limitiga tayaning"
     answer: 0
     explain: "RST_STREAM qonuniy hodisa: foydalanuvchi sahifadan chiqsa yoki Stop bosganda stream'lar bekor qilinadi (HAProxy hujjati ham shunday ta'kidlaydi). Faqat son qo'llansa yolg'on ijobiy chiqadi. Nisbat (resetlar / yangi stream'lar) va vaqt oynasi qonuniy ommaviy bekor qilishni hujum oqimidan ajratishga yordam beradi. Aniq chegara o'z trafigingizdagi o'lchovdan olinadi."
   - q: "QUIC'da 1-stream'ning ma'lumoti bo'lgan paket yo'qoldi. Boshqa stream'larning ma'lumoti boshqa paketlarda edi. RFC 9000 13 bo'yicha nima kutiladi?"
     options:
-      - "Barcha stream'lar bloklanadi, xuddi TCP'dagidek"
-      - "Faqat yo'qolgan paketda ma'lumoti bor stream'lar kutadi, qolganlari ilovaga beriladi; lekin bitta paketda bir nechta stream'ning ma'lumoti bo'lsa, ularning hammasi bloklanadi"
-      - "Hech qaysi stream bloklanmaydi, hatto yo'qolgan stream ham"
-      - "Faqat eng kichik raqamli stream bloklanadi"
+      - "Barcha stream'lar bloklanadi: QUIC ham TCP kabi baytlarni bitta tartibda beradi"
+      - "Faqat yo'qolgan paketda ma'lumoti bor stream'lar kutadi, qolganlari beriladi"
+      - "Hech qaysi stream kutmaydi: yo'qolgan stream ham ilovaga teshik bilan beriladi"
+      - "Eng kichik raqamli stream va undan keyin ochilgan barcha stream'lar bloklanadi"
     answer: 1
     explain: "QUIC'da yo'qotishdan tiklash va tartiblash stream bo'yicha ishlaydi. RFC 9000 13: faqat shu paketdagi stream'lar kutadi, lekin bir paketga bir nechta stream sig'dirilsa ularning hammasi kutadi, shuning uchun implementatsiyalar paketga iloji boricha kam stream joylashi tavsiya etiladi. Bu 80-81-darslarda batafsil."
 task:

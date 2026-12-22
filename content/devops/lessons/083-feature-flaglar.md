@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Jamoa yangi `worker` batch yozuvchisini main'ga merge qildi, deploy qildi va flag orqali faqat 5% tenant uchun yoqdi. Ikki soatdan keyin PostgreSQL'da lock'lar ko'paydi. Eng tez va xavfsiz javob nima?"
     options:
-      - "Image'ni oldingi versiyaga rollback qilish, chunki flag faqat test uchun"
-      - "Flag'ni o'chirish (kill switch): kod production'da qoladi, lekin yangi yo'l ishlatilmaydi va yangi image yig'ish, deploy yoki rollout kutish kerak emas"
-      - "Hamma pod'larni qayta ishga tushirish"
-      - "PostgreSQL'ni masshtablash"
+      - "Image'ni oldingi versiyaga rollback qilish, chunki flag production'da yo'lni yopolmaydi"
+      - "Flag'ni o'chirish (kill switch): yangi yo'l yangi deploy'siz to'xtaydi"
+      - "Hamma pod'larni qayta ishga tushirish: shunda lock'lar va yangi yo'l birga yo'qoladi"
+      - "PostgreSQL'ni vertikal masshtablash: kuchliroq serverda lock'lar kamayib ketadi"
     answer: 1
     explain: "Deploy va release ajratilgan: kod allaqachon production'da, qaror esa flag qiymatida. Flag'ni o'chirish provayderning yetkazish vaqti bilan ta'sir qiladi (provayderga bog'liq: soniyalardan minutgacha) va yangi image yig'ish, deploy qilish va rollout kutishni talab qilmaydi. Rollback ham ishlaydi, lekin sekinroq va migratsiyalarga bog'liq."
   - q: "`ops.flags` modelida foizli rollout 10% dan 25% ga o'zgartirildi. Nima kutiladi?"
     options:
-      - "Foydalanuvchilarning yarmi variantini o'zgartiradi, chunki hash qayta hisoblanadi"
-      - "Avval yoqilgan foydalanuvchilar yoqilganicha qoladi, qo'shimcha 15% yoqiladi: bucket doimiy, faqat chegara o'zgaradi"
-      - "Hamma foydalanuvchi qaytadan tasodifiy taqsimlanadi"
-      - "O'zgarish faqat yangi foydalanuvchilarga ta'sir qiladi"
+      - "Foydalanuvchilarning yarmi variantini almashtiradi, chunki hash qayta hisoblanadi"
+      - "Avvalgi 10% yoqilganicha qoladi va ularga qo'shimcha 15% foydalanuvchi qo'shiladi"
+      - "Hamma foydalanuvchi qaytadan tasodifiy taqsimlanib, 25% yangidan tanlab olinadi"
+      - "Mavjud foydalanuvchilar o'zgarmaydi, 25% chegara yangi kelganlarga qo'llanadi"
     answer: 1
     explain: "Bucket hash(flagKey, salt, userKey) dan chiqadi va foydalanuvchi uchun doimiy. 10% bu bucket < 10000, 25% bu bucket < 25000: birinchi to'plam ikkinchisining ichida. Laboratoriyada 10000 foydalanuvchidan o'zgarganlar 1474 ta, ularning birortasi yoqilgandan o'chmagan. Salt yoki flag key o'zgarsa taqsimot butunlay almashadi."
   - q: "`client.getBooleanValue('new-batch-writer', false, { plan: 'pilot' })` chaqirildi, provider esa foizli rollout flag'ini qaytarishi kerak. Context'da `targetingKey` yo'q. Spetsifikatsiya bo'yicha nima bo'lishi mumkin?"
     options:
-      - "Provider tasodifiy foydalanuvchini tanlaydi"
-      - "SDK targetingKey'ni plan'dan oladi"
-      - "Provider `TARGETING_KEY_MISSING` xato kodi bilan javob berishi mumkin va SDK default qiymatni (`false`) qaytaradi, reason `ERROR` bo'ladi"
-      - "Chaqiruv exception tashlaydi va request yiqiladi"
+      - "Provider tasodifiy foydalanuvchi kalitini yaratib, variantni o'shandan hisoblaydi"
+      - "SDK targetingKey o'rniga `plan` atributini avtomatik oladi va bucket hisoblaydi"
+      - "Provider `TARGETING_KEY_MISSING` qaytarishi mumkin, SDK esa `false` beradi"
+      - "Chaqiruv exception tashlaydi va ushlanmasa, butun so'rov xato bilan yiqiladi"
     answer: 2
     explain: "Targeting key fractional evaluation uchun kerak bo'lishi mumkin; yo'q bo'lsa provider TARGETING_KEY_MISSING qaytaradi. Spetsifikatsiya bo'yicha abnormal holatda default qiymat qaytariladi va details'da error code va reason ERROR bo'ladi. Shuning uchun default'ni xavfsiz variantga qo'ying. Laboratoriya modelida ham xuddi shunday."
   - q: "Flag qiymati ConfigMap'da, pod'da esa uchta yo'l bor: (a) ConfigMap volume, (b) shu volume'dan `subPath` bilan bitta fayl, (c) `valueFrom.configMapKeyRef` env o'zgaruvchi. ConfigMap'da qiymat o'zgartirildi, pod qayta ishga tushirilmadi. Nima ko'rinadi?"
     options:
-      - "Uchalasi ham yangilanadi"
-      - "Faqat env o'zgaruvchi yangilanadi"
-      - "Hech biri yangilanmaydi, pod'ni qayta ishga tushirish kerak"
-      - "Faqat (a) volume yangilanadi; `subPath` va env pod qayta ishga tushguncha eski qiymatni ko'rsatadi"
+      - "Uchalasi ham yangilanadi, chunki kubelet ConfigMap'ni muntazam sinxronlaydi"
+      - "Env o'zgaruvchi yangilanadi, ikkala fayl esa eski qiymatda qolib ketadi"
+      - "Hech biri yangilanmaydi: uchala yo'lda ham pod'ni qayta ishga tushirish kerak"
+      - "Faqat (a) volume yangilanadi, `subPath` va env esa eski qiymatda qolaveradi"
     answer: 3
     explain: "Real k3s klasterida o'lchandi: volume ichidagi fayl 44-82 soniyadan keyin yangilandi, `subPath` fayl va env eski qiymatda qoldi (volume yangilangach 70 soniya kutilganda ham). Kubernetes hujjati ham `subPath` mount ConfigMap yangilanishini olmasligini aytadi, env o'zgaruvchilar esa konteyner ishga tushganda o'qiladi."
   - q: "Release toggle uch oy oldin 100% ga chiqarilgan, lekin kodda hali `if (flag)` bor. Qaysi xulosa to'g'ri?"
     options:
-      - "Zarari yo'q, flag kod yo'lini tezlashtiradi"
-      - "Bu toggle debt: ikki kod yo'li saqlanadi va test qilinishi kerak, yangi toggle'lar bilan kombinatsiyalar o'sadi. Release toggle'ni to'liq yoqilgach olib tashlash (kod va flag), toggle yaratilganda olib tashlash vazifasini backlog'ga qo'yish kerak"
-      - "Faqat permissioning toggle'larni o'chirish kerak"
-      - "Flag'ni o'chirib qo'ysa ham bo'ladi, kodga tegmasdan"
+      - "Zarari yo'q: doim rost bo'lgan flag kod yo'lini o'zgartirmaydi va test talab qilmaydi"
+      - "Bu toggle debt: ikki kod yo'li saqlanadi, flag va eski kodni olib tashlash kerak"
+      - "Faqat permissioning toggle'lar qarz bo'ladi, release toggle'ni qoldirsa bo'ladi"
+      - "Flag'ni provider'da o'chirib tashlash kifoya, koddagi `if`ga tegmasa ham bo'ladi"
     answer: 1
     explain: "Fowler: toggle'lar inventory va ular narx keltiradi (kod yo'llari, test). Release toggle odatda bir-ikki hafta yashashi kerak. Eskirgan toggle xavfi: boshqa kishi uni tasodifan o'chiradi va 'eski' yo'l ishga tushadi, bu yo'l esa oylardir sinalmagan."
   - q: "`ingest-api` uchun foizli rollout flag'i `bucketBy` sifatida so'rovning IP manzilidan foydalanadi (tekshiruvdan o'tgan foydalanuvchi kaliti yo'q). Qanday muammo kutiladi?"
     options:
-      - "Hech qanday: IP doimiy"
-      - "Bir klient mobil tarmoqda IP o'zgartirsa, uning variantlari so'rovlar orasida o'zgaradi (flicker), NAT orqasidagi ko'p foydalanuvchi esa bitta bucket'ga tushadi. Barqaror kalit (tenant, device ID) kerak"
-      - "Rollout 100% dan oshib ketadi"
-      - "Hash ishlamaydi, chunki IP satr"
+      - "Muammo yo'q: IP har bir klient uchun doimiy va noyob bo'lib, bucket o'zgarmaydi"
+      - "IP o'zgarsa variant almashadi, NAT ortidagilar esa bitta bucket'ga tushadi"
+      - "Ko'p foydalanuvchi IP almashtirgani sari rollout ulushi 100% dan oshib ketadi"
+      - "Hash satrdan hisoblanmaydi, shuning uchun IP bilan bucket tanlab bo'lmaydi"
     answer: 1
     explain: "Foizli rollout bucket'i kalit doimiy bo'lgandagina sticky. IP barqaror emas va bir necha foydalanuvchini birlashtiradi. Server tomonda tenant yoki device ID, brauzerda cookie'dagi anonim ID ishlatiladi. Aks holda foydalanuvchi bir sahifada yangi, keyingisida eski interfeysni ko'radi."
 task:

@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Nega 32-bitli xid wraparound muammosini keltirib chiqaradi?"
     options:
-      - "Chunki xid 4 milliarddan keyin 0 ga qaytadi va server ishga tushmaydi"
-      - "Chunki xid har restart'da nolga tushadi"
-      - "Chunki 32-bitli son diskka sig'maydi"
-      - "Chunki oddiy xid'lar modulo-2^32 bo'yicha solishtiriladi: har xid uchun ikki milliard eski va ikki milliard yangi xid bor. Qator versiyasi ikki milliarddan ko'p tranzaksiyadan keyin ham mavjud bo'lsa, birdan 'kelajakda' ko'rinib qoladi va ko'rinmay qoladi"
+      - "xid 4 milliarddan keyin 0 ga qaytadi va hisoblagich to'lgani uchun server qayta ishga tushmaydi"
+      - "xid hisoblagichi har restart'da boshiga qaytadi va eski qatorlarning xid'lari takrorlanadi"
+      - "32-bitli xid tuple sarlavhasiga to'liq sig'maydi, shuning uchun yuqori bitlari yo'qoladi"
+      - "xid'lar modulo-2^32 bo'yicha solishtiriladi: juda eski qator versiyasi 'kelajakda' ko'rinib qoladi"
     answer: 3
     explain: "Hujjat: xid doira bo'ylab joylashgan, shuning uchun yaratilgan qator keyingi ikki milliard tranzaksiya davomida 'o'tmishda' ko'rinadi, undan keyin 'kelajakda'. Ma'lumot diskda turaveradi, lekin ko'rinmaydi. Laboratoriyadagi precedes() funksiyasi shu taqqoslashni ko'rsatadi: 4294967290 soni 5 dan oldin keladi."
   - q: "VACUUM FREEZE (yoki oddiy freeze) tuple'ning xmin'iga nima qiladi?"
     options:
-      - "xmin ustuni o'zgarmaydi; infomask'da HEAP_XMIN_COMMITTED va HEAP_XMIN_INVALID bitlari birga qo'yiladi (HEAP_XMIN_FROZEN) va tuple 'hamma uchun o'tmishda' hisoblanadi"
-      - "xmin 2 (FrozenTransactionId) ga almashtiriladi"
-      - "xmin 0 ga tenglashtiriladi"
-      - "Tuple qayta yoziladi va yangi xid oladi"
+      - "xmin o'zgarmaydi, infomask'da `HEAP_XMIN_FROZEN` bitlari qo'yiladi"
+      - "xmin diskda 2 (FrozenTransactionId) qiymatiga almashtirib yoziladi"
+      - "xmin nolga tenglashtiriladi va tekshiruvlar bunday tuple'ni eski deydi"
+      - "Tuple boshqa joyga qayta yoziladi va yangi, muzlatilgan xid oladi"
     answer: 0
     explain: "9.4 dan beri freeze bayroq qo'yadi va xmin asl qiymatini saqlaydi (forensika uchun). Laboratoriyada freeze'dan keyin ham select xmin ni o'zgarishsiz berdi, heap_tuple_infomask_flags esa HEAP_XMIN_FROZEN ni ko'rsatdi. xmin=2 faqat pre-9.4'dan pg_upgrade qilingan bazalarda uchraydi."
   - q: "Jadvalning age(relfrozenxid) 160 million (default sozlamalar). Oddiy VACUUM ishga tushdi. U qanday ishlaydi?"
     options:
-      - "Oddiy rejimda: faqat o'zgargan sahifalarni skanerlaydi, relfrozenxid o'zgarmaydi"
-      - "Hech narsa qilmaydi, chunki 200 millionga yetmagan"
-      - "Aggressive rejimda: 150 million (vacuum_freeze_table_age) dan oshgani uchun all-visible, lekin all-frozen bo'lmagan sahifalarni ham skanerlaydi va relfrozenxid'ni oldinga suradi"
-      - "VACUUM FULL ga aylanadi"
+      - "Oddiy rejimda: o'zgargan sahifalarni skanerlaydi, relfrozenxid esa o'zgarmaydi"
+      - "Freeze qilmaydi, chunki jadval yoshi hali 200 millionlik chegaraga yetmagan"
+      - "Aggressive rejimda: all-frozen bo'lmagan sahifalarni ham skanerlaydi"
+      - "VACUUM FULL rejimiga o'tib, jadvalni to'liq qayta yozadi va hammasini freeze qiladi"
     answer: 2
     explain: "vacuum_freeze_table_age (default 150 million) dan oshgan jadvalda VACUUM aggressive bo'ladi: freeze qilinishi mumkin barcha xid va MXID'larni yig'adi va relfrozenxid ni suradi. 200 million (autovacuum_freeze_max_age) esa majburiy autovacuum chegarasi."
   - q: "autovacuum o'chirilgan (autovacuum = off). Jadvalning age(relfrozenxid) i autovacuum_freeze_max_age ga yetdi. Nima bo'ladi?"
     options:
-      - "Hech narsa: autovacuum o'chiq bo'lsa hech qanday avtomatik vacuum ishlamaydi"
-      - "Autovacuum baribir ishga tushadi: wraparound'dan himoya majburiy vacuum autovacuum o'chiq bo'lsa ham bajariladi"
-      - "Server darhol faqat o'qish rejimiga o'tadi"
-      - "PostgreSQL jadvalni avtomatik DROP qiladi"
+      - "Hech narsa: autovacuum o'chiq bo'lsa, majburiy vacuum ham ishga tushmaydi"
+      - "Autovacuum wraparound'dan himoya uchun majburiy vacuum'ni baribir ishga tushiradi"
+      - "Server shu zahoti faqat o'qish rejimiga o'tadi va qo'lda VACUUM kutadi"
+      - "Keyingi yozuv tranzaksiyasi jadvalni o'zi sinxron ravishda freeze qiladi"
     answer: 1
     explain: "Hujjat (config.sgml va maintenance.sgml): tizim wraparound'ni oldini olish uchun autovacuum jarayonlarini autovacuum o'chiq bo'lsa ham ishga tushiradi. Faqat o'qish rejimi esa 3 million qolgandan keyin boshlanadi."
   - q: "Server 'database is not accepting commands that assign new transaction IDs to avoid wraparound data loss' xatosini beryapti. Hujjat tavsiya qiladigan to'g'ri harakatlar qaysi?"
     options:
-      - "Postmaster'ni to'xtatib, har doim single-user rejimda VACUUM FULL ishga tushirish"
-      - "Hamma jadvallar uchun VACUUM FREEZE ishga tushirish: u hammasini tezroq tuzatadi"
-      - "Jadvallarni o'chirib qayta yaratish"
-      - "Eski prepared tranzaksiyalarni hal qilish, uzoq ochiq tranzaksiyalarni tugatish, eski replication slot'larni o'chirish, so'ng bazada VACUUM (VACUUM FULL ham, VACUUM FREEZE ham emas)"
+      - "Postmaster'ni to'xtatib, single-user rejimda hamma bazada VACUUM FULL ishga tushirish"
+      - "Sabablarni bartaraf etmasdan darhol hamma jadvallarda VACUUM FREEZE ishga tushirish"
+      - "Eng katta jadvallarni dump qilib, o'chirib, qayta yaratish va ma'lumotni yuklash"
+      - "Ufqni ushlayotgan tranzaksiya va slot'larni bartaraf etib, keyin oddiy VACUUM ishlatish"
     answer: 3
     explain: "Hujjat: single-user rejim odatda kerak emas va xavfliroq. VACUUM FULL xid talab qilgani uchun ishlamaydi (superuser rejimida xid sarflaydi), VACUUM FREEZE esa kerakli minimumdan ko'proq ish qiladi. Avval vacuum freeze qilishga to'sqinlik qilayotgan sabablarni (prepared tranzaksiya, uzoq tranzaksiya, slot) olib tashlang."
   - q: "Nega eski replication slot yoki uzoq tranzaksiya wraparound xavfini oshiradi?"
     options:
-      - "Ular xmin ufqini ushlab turadi: VACUUM undan yangiroq xid'larni freeze qila olmaydi va relfrozenxid oldinga siljimaydi, yosh o'sib boradi"
-      - "Ular qo'shimcha xid sarflaydi"
-      - "Ular pg_xact faylini bloklaydi"
-      - "Ular autovacuum jarayonini o'chiradi"
+      - "Ular xmin ufqini ushlab, relfrozenxid'ni siljitmaydi"
+      - "Ular har soniyada qo'shimcha xid sarflab, hisoblagichni tezlatadi"
+      - "Ular `pg_xact` fayllarini qulflab, commit holatini yozdirmaydi"
+      - "Ular autovacuum worker'larini butun bazada to'xtatib qo'yadi"
     answer: 0
     explain: "Freeze faqat hamma tranzaksiya ko'ra oladigan (ufqdan eski) xid'larga qo'llanadi. Uzoq tranzaksiya, prepared tranzaksiya yoki slot ufqni orqada ushlab turadi, shuning uchun hujjat tiklash qadamlarida aynan ularni birinchi navbatda tugatishni aytadi."
   - q: "Katta, faqat INSERT qilinadigan (hech qachon UPDATE/DELETE bo'lmaydigan) jadvalda anti-wraparound autovacuum har safar butun jadvalni skanerlab, I/O'ni yuklaydi. Mantiqli yengillashtirish qaysi?"
     options:
-      - "autovacuum'ni butunlay o'chirish"
-      - "Hamma sozlamalarni nolga tushirish"
-      - "Sahifalarni erta freeze qilish (yuklashdan keyin VACUUM (FREEZE) yoki shu jadval uchun vacuum_freeze_min_age ni kamaytirish): all-frozen sahifalar visibility map orqali keyingi aggressive vacuum'larda o'tkazib yuboriladi"
-      - "autovacuum_freeze_max_age ni jadval uchun kattaroq qilib qo'yish: per-table qiymat global'dan katta bo'lishi mumkin"
+      - "autovacuum'ni butunlay o'chirib qo'yish: INSERT-only jadvalda dead tuple bo'lmaydi, freeze ham shart emas"
+      - "`vacuum_freeze_min_age`'ni juda katta qilish: yosh tuple'lar tegilmasa, keyingi skanerlar yengillashadi"
+      - "Sahifalarni erta freeze qilish: all-frozen sahifalar keyin o'tkazib yuboriladi"
+      - "`autovacuum_freeze_max_age`'ni jadvalda global'dan katta qilish: per-table qiymat ustun turadi"
     answer: 2
     explain: "Hujjat statik jadvallar uchun ikki yo'lni aytadi: autovacuum_freeze_max_age'ni oshirish yoki vacuum_freeze_min_age'ni kamaytirish. Ikkinchisi ma'qul, chunki all-frozen sahifalar keyin o'tkazib yuboriladi. Per-table autovacuum_freeze_max_age global'dan kattasi e'tiborga olinmaydi (faqat kichikroq bo'lishi mumkin)."
 task:

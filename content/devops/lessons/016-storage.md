@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`worker` konteyneri `/data/queue.db` ga yozadi. Image yangilanishi uchun `docker rm -f worker` va yangi `docker run` qilindi, ma'lumot yo'qoldi. Nega?"
     options:
-      - "Ma'lumot image layer'iga yozilgan va yangi image eski layer'ni almashtirgan"
-      - "Fayl konteynerning yozish layer'ida edi; u konteyner bilan birga o'chadi. Doimiy ma'lumot uchun volume (yoki bind mount) kerak"
-      - "Docker `rm -f` volume'larni ham o'chiradi, bu normal"
-      - "Fayl `/data` ichida bo'lgani uchun Docker uni tozalagan"
+      - "Ma'lumot image layer'iga yozilgan va yangi image o'sha eski layer'ni almashtirgan"
+      - "Fayl konteynerning yozish layer'ida edi, u konteyner bilan o'chadi"
+      - "`rm -f` konteyner bilan birga unga ulangan named volume'larni ham o'chirib tashlagan"
+      - "`/data` vaqtinchalik katalog bo'lgani uchun Docker uni har ishga tushirishda tozalaydi"
     answer: 1
     explain: "Konteyner yozishlari image'ning read-only layer'lari ustidagi upper (writable) layer'ga tushadi va `docker rm` bilan yo'qoladi. Real o'lchovda `/data.txt` yangi konteynerda yo'q edi. Volume konteynerdan mustaqil yashaydi."
   - q: "`docker run -v /srv/exports:/exports api` da `/srv/exports` host'da yo'q. `--mount type=bind,source=/srv/exports,target=/exports` bilan esa xato chiqdi. Farq nimada?"
     options:
-      - "`-v` host yo'lini yo'q bo'lsa root'ga tegishli katalog sifatida yaratadi, `--mount` esa yo'q manbada xato beradi"
-      - "`-v` faqat named volume uchun, bind mount uchun ishlamaydi"
-      - "`--mount` eski sintaksis, `-v` yangi"
-      - "Ikkalasi bir xil, xato tasodif"
+      - "`-v` yo'q host yo'lini yaratadi, `--mount` esa xato beradi"
+      - "`-v` named volume uchun, host yo'li berilsa mount qilmaydi"
+      - "`--mount` yo'q yo'lni yaratadi, lekin ruxsatlarni tekshirib to'xtaydi"
+      - "Ikkalasi bir xil, xato host'dagi huquq tufayli chiqqan"
     answer: 0
     explain: "Real o'lchovda `-v /tmp/l16/yoq2:/x` katalogni `root` egaligida yaratdi, `--mount type=bind,source=/tmp/l16/yoq` esa `bind source path does not exist` xatosi bilan to'xtadi. Noto'g'ri yozilgan yo'l `-v` bilan jimgina bo'sh katalog bo'lib qoladi: bu xato yashirinadi."
   - q: "Dev'da `docker run -v $PWD:/app api` qilinganda image ichidagi `/app/node_modules` yo'qolib, `Cannot find module` xatosi chiqdi. Sabab?"
     options:
-      - "npm cache buzilgan"
-      - "Docker bind mount'da faqat `.js` fayllarni ko'rsatadi"
-      - "Bind mount mount nuqtasidagi image kontentini yashiradi: konteyner `/app` da host katalogini ko'radi, image'dagi `/app` esa ko'rinmaydi"
-      - "Image'dagi node_modules `docker run` bilan o'chirilgan"
+      - "npm cache buzilgan: host'dagi cache image ichidagi modullarga mos kelmayapti"
+      - "Bind mount `.js` fayllarni uzatadi, `node_modules` ichidagi binarlarni esa tashlab ketadi"
+      - "Bind mount image'dagi `/app`ni yashiradi: konteyner host katalogini ko'radi"
+      - "`docker run -v` image'dagi `node_modules`ni layer'dan butunlay o'chirib yuboradi"
     answer: 2
     explain: "Mount nuqtasidagi mavjud kontent mount ostida yashirinadi (real o'lchovda bo'sh bind katalogda `ls /seed` 0 ta fayl berdi). Yechim: `node_modules` uchun alohida anonim yoki named volume mount qilish, yoki kodni mount qilmaslik."
   - q: "`--tmpfs /run:size=8m` bilan ishga tushirilgan konteynerda 9 MB yozishga urinildi. Nima bo'ladi?"
     options:
-      - "Docker size'ni avtomatik oshiradi"
-      - "Konteyner OOM bilan o'ladi"
-      - "Ortiqcha ma'lumot diskka yoziladi"
-      - "Yozuv 8 MB da to'xtaydi (`No space left`), tmpfs size bilan cheklangan; ma'lumot konteyner to'xtaganda yo'qoladi"
+      - "Docker yozuv hajmiga qarab `size` limitini avtomatik ravishda 16 MB gacha oshiradi"
+      - "Kernel konteynerning asosiy jarayonini OOM killer bilan darhol o'ldiradi"
+      - "8 MB dan ortiq qismi konteynerning yozish layer'iga, diskka yozib qo'yiladi"
+      - "Yozuv 8 MB da `No space left on device` xatosi bilan to'xtab qoladi"
     answer: 3
     explain: "Real o'lchovda `df` 8.0M, 100% ko'rsatdi va `dd` 8388608 bayt yozdi. tmpfs xotirada yashaydi va konteyner to'xtaganda yo'qoladi; `size` yo'q bo'lsa u host xotirasining yarmigacha o'sishi mumkin (Linux kursi, 71-dars)."
   - q: "Konteyner `postgres` image'idan `-v` siz ishga tushirildi, keyin `docker rm -f` qilindi. Bir necha oy o'tib diskda yuzlab GB `/var/lib/docker/volumes/<64 hex>/_data` to'planib qoldi. Sabab?"
     options:
-      - "Postgres log'lari"
-      - "Image'dagi `VOLUME` instruksiyasi har ishga tushirishda anonim volume yaratadi; `rm -f` (`-v` siz) uni o'chirmaydi"
-      - "Docker image layer'larini dublikat qiladi"
-      - "Bu overlayfs'ning yozish layer'i"
+      - "Postgres WAL va log fayllari konteyner o'chgandan keyin ham o'sishda davom etgan"
+      - "Image'dagi `VOLUME` anonim volume yaratadi, `-v`siz `rm` uni qoldiradi"
+      - "`rm -f` image layer'larini volume katalogiga nusxalab, zaxira sifatida saqlab qo'yadi"
+      - "Bular o'chirilgan konteynerlarning overlayfs yozish layer'lari, ular `_data`da yig'iladi"
     answer: 1
     explain: "Image'da `VOLUME` e'lon qilingan bo'lsa (postgres:18 da `/var/lib/postgresql`) va `-v` berilmasa Docker anonim volume yaratadi. `docker rm` uni qoldiradi (faqat `docker rm -v` yoki `docker run --rm` o'chiradi). Real o'lchovda `com.docker.volume.anonymous` yorlig'li volume `rm -f` dan keyin qoldi."
   - q: "Bind mount qilingan host katalogiga `-u 1000:1000` bilan yozishga urinildi va `Permission denied` chiqdi. Katalog egasi `root`. Nima qilish kerak?"
     options:
-      - "Docker bind mount'da huquqlarni avtomatik moslashtiradi, xato Docker'da"
-      - "Bind mount'ni `ro` qilish kerak"
-      - "Faqat `--privileged` yordam beradi"
-      - "Bind mount host fayl tizimining UID/GID va rejimlarini aynan ko'rsatadi: host'da katalog egasini yoki `--user` ni moslashtirish kerak"
+      - "Docker Engine'ni yangilash: u bind mount huquqlarini konteyner UID'iga moslaydi"
+      - "Bind mount'ga `ro` qo'shish: shunda konteyner egalik tekshiruvisiz ishlay oladi"
+      - "`--privileged` qo'shish: bind mount'ga yozishga ruxsat beradigan boshqa yo'l yo'q"
+      - "Host'da katalog egasini yoki konteynerning `--user` qiymatini bir-biriga moslashtirish"
     answer: 3
     explain: "Bind mount'da konteyner host fayllarini ularning haqiqiy UID/GID bilan ko'radi; konteynerdagi `1000` host'dagi `1000` bilan bir xil. Real o'lchovda `root` egali katalogga 1000 yoza olmadi, root yozgan fayl esa host'da `0 0` bilan qoldi (user namespace remap bo'lmaganda)."
 task:

@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Yangi yoqilgan switch'ning MAC table'i bo'sh. 1-portdagi A host 2-portdagi B'ga unicast frame yubordi (4 portli switch). Switch frame'ni nima qiladi?"
     options:
-      - "Tashlaydi: B'ning manzili jadvalda yo'q, shuning uchun uni yetkazib bo'lmaydi"
-      - "Faqat 2-portga uzatadi, chunki uni administrator sozlagan"
+      - "Frame'ni tashlaydi: B'ning manzili jadvalda yo'qligi uchun uni qayerga yuborishni bilmaydi"
+      - "Faqat 2-portga uzatadi: B'ning porti administrator tomonidan oldindan jadvalga kiritilgan"
       - "A'ning MAC'ini 1-port bilan jadvalga yozadi va frame'ni 1-portdan boshqa hamma portga flood qiladi"
-      - "Hamma portga, shu jumladan 1-portga ham uzatadi"
+      - "A'ni 1-portga yozadi va frame'ni hamma portga, shu jumladan 1-portning o'ziga ham qaytaradi"
     answer: 2
     explain: "Switch avval source MAC'ni o'rganadi (A -> port 1), keyin destination'ni qidiradi. B topilmagani uchun (noma'lum unicast) frame ingress'dan tashqari hamma portga uzatiladi. Frame kelgan portga qaytarilmaydi. Tashlab yuborish yoki oldindan sozlash switch'ning ishlash usuli emas: u o'z-o'zidan o'rganadi."
   - q: "Switch jadvalida B'ning yozuvi 300 soniyadan beri yangilanmagan va aging vaqti 300 s. A hostda B'ning MAC'i ARP cache'da bor, u B'ga ping yubordi. C host (boshqa port) nimani ko'radi?"
     options:
-      - "ICMP echo so'rovini ko'radi, chunki switch noma'lum unicast'ni flood qiladi; B javob bergach switch B'ni qayta o'rganadi va javobni C ko'rmaydi"
-      - "Hech narsa ko'rmaydi: unicast frame faqat B'ga boradi"
-      - "Faqat ARP so'rovini ko'radi, chunki ARP cache bo'lgani uchun ping yuborilmaydi"
-      - "ICMP so'rovi va javobini ham ko'radi"
+      - "ICMP so'rovini ko'radi (noma'lum unicast flood), B qayta o'rganilgach javobni ko'rmaydi"
+      - "Hech narsa ko'rmaydi: unicast eski yozuv bo'yicha faqat B'ga boradi"
+      - "Faqat ARP so'rovini ko'radi: switch yozuvi eskirgani uchun A'ning ARP cache'i ham tozalanadi"
+      - "ICMP so'rovi va javobining ikkalasini ham ko'radi, chunki yozuv tiklangunicha hammasi flood bo'ladi"
     answer: 0
     explain: "Eskirgan yozuv o'chiriladi, shuning uchun destination noma'lum bo'ladi va frame flood qilinadi. B javobni yuborganda uning source MAC'i qayta o'rganiladi, A'ning yozuvi esa yangi, shuning uchun javob unicast bo'ladi. Real Linux bridge'da aynan shu kuzatildi: C faqat birinchi echo so'rovini ko'rdi. ARP cache switch'ning jadvaliga bog'liq emas."
   - q: "Virtual mashina bir hypervisor'dan ikkinchisiga ko'chirildi (MAC o'zgarmadi, port o'zgardi). Birinchi daqiqada trafik unga yetib bormayapti. Nega va nimani tezlashtiradi?"
     options:
-      - "IP manzil o'zgargan; DNS yangilanishini kutish kerak"
-      - "Switch yangi portni bloklagan; STP tugashini kutish kerak"
-      - "ARP cache to'lgan; hostlarni qayta ishga tushirish kerak"
-      - "Switch jadvalida MAC hali eski port bilan bog'liq; mashina yangi portdan frame yuborishi bilan yozuv yangilanadi (shuning uchun migratsiyadan keyin gratuitous ARP yuboriladi)"
+      - "IP manzil ko'chishda o'zgargan, shuning uchun klientlar DNS yozuvi yangilanishini kutmoqda"
+      - "Switch yangi portni bloklagan, trafik esa STP qayta hisoblab bo'lgandan keyingina tiklanadi"
+      - "Hostlarning ARP cache'i to'lib qolgan, uni tozalash uchun hostlarni qayta ishga tushirish kerak"
+      - "Jadvalda MAC eski portda qolgan; mashina yangi portdan frame (gratuitous ARP) yuborsa yangilanadi"
     answer: 3
     explain: "Switch MAC'ni oxirgi frame kelgan portga bog'laydi. Ko'chgan mashina o'zidan frame yubormaguncha yoki yozuv eskirmaguncha trafik eski portga ketaveradi. Gratuitous ARP shu uchun yuboriladi (10-dars): frame'ning o'zi barcha switch'larda yozuvni yangilaydi. IP manzil, ARP cache va STP bu holatda sababchi emas."
   - q: "Ofisda 200 host bitta katta tarmoqda, hamma switch'lar bir-biriga ulangan, router faqat internetga chiqish uchun. ARP so'rovlari va boshqa broadcast'lar hamma hostning CPU'sini ko'taryapti. Eng to'g'ri chora qaysi?"
     options:
-      - "Switch'larni yangisiga almashtirish: tezroq switch broadcast'ni filtrlaydi"
-      - "Tarmoqni bir nechta broadcast domain'ga bo'lish (VLAN va ular orasida router), chunki switch broadcast'ni chegaralamaydi, router chegaralaydi"
-      - "Switch aging vaqtini oshirish"
-      - "Hostlarda ARP cache'ni o'chirish"
+      - "Switch'larni tezroq modelga almashtirish: tezkor switch ortiqcha broadcast'larni o'zi filtrlaydi"
+      - "Broadcast domain'ni bo'lish: bir nechta VLAN va ular orasida routing qiladigan router"
+      - "Switch aging vaqtini oshirish: broadcast'lar soni keskin kamayadi"
+      - "Hostlarda ARP cache'ni o'chirish: ortiqcha so'rovlar to'xtaydi"
     answer: 1
     explain: "Broadcast frame switch'larning hammasi orqali o'tib har hostga yetadi: switch bu domain'ni kengaytiradi, bo'lmaydi. Domain chegarasi router (yoki VLAN, 11-dars) bilan qo'yiladi. Aging faqat unicast jadvaliga ta'sir qiladi. ARP cache'ni o'chirish ARP so'rovlarini ko'paytiradi."
   - q: "Hujumchi bitta portdan soniyasiga minglab turli soxta source MAC'li frame yubordi va switch jadvali to'ldi. Nima o'zgaradi?"
     options:
-      - "Switch o'chib qoladi va hamma trafik to'xtaydi"
-      - "Hujumchining porti avtomatik bloklanadi"
-      - "Yangi MAC'lar uchun joy qolmaydi, shuning uchun ba'zi qonuniy hostlarning unicast trafigi flood qilinadi va boshqa portlardagi hujumchi uni ko'ra oladi"
-      - "Hamma yozuvlar darhol eskiradi va jadval bo'shaydi"
+      - "Switch o'chib qoladi va qayta yoqilguncha trafik to'xtaydi"
+      - "Hujumchi porti har qanday switch'da avtomatik bloklanadi, qolgan hostlarga ta'sir bo'lmaydi"
+      - "Ba'zi qonuniy unicast trafik flood qilinadi va hujumchi uni o'z portida ko'ra oladi"
+      - "Hamma yozuvlar darhol eskiradi va jadval xatosiz qayta to'ladi"
     answer: 2
     explain: "Jadval cheklangan hajmda. Joy qolmasa yoki eski yozuvlar siqib chiqarilsa, destination topilmagan frame'lar noma'lum unicast sifatida flood qilinadi: switch hub'ga o'xshab ishlaydi. Port xavfsizligi (MAC soni chegarasi) shunga qarshi. Switch ko'pincha ishlashda davom etadi, shuning uchun hujum sezilmay qoladi."
   - q: "Laboratoriyada B yozuvini jadvaldan o'chirib A'dan B'ga yana ping yuborilganda switch'ning flood hisoblagichi 1 ga oshdi, C esa bitta frame oldi. Nega ARP so'rovi bo'lmadi?"
     options:
-      - "A'ning ARP cache'ida B bor: u ARP so'ramaydi va unicast frame yuboradi. Switch esa B'ning portini bilmagani uchun uni flood qiladi"
-      - "ARP faqat birinchi pingda ishlaydi, keyin o'chiriladi"
-      - "Switch B uchun ARP javobini o'zi bergan"
-      - "C ARP so'rovini tashlab yuborgan"
+      - "A'da ARP yozuvi bor, unicast yubordi; switch B portini bilmagani uchun flood qildi"
+      - "A'da ARP yozuvi yo'q edi, lekin ARP so'rovi flood hisoblagichiga hech qachon qo'shilmaydi"
+      - "Switch B o'rniga ARP javobini o'zi bergan, keyin javobni hamma portlarga tarqatgan"
+      - "C'ga ARP so'rovi kelgan, lekin u boshqa hostga tegishli bo'lgani uchun tcpdump'da ko'rinmagan"
     answer: 0
     explain: "ARP cache host'da, MAC table switch'da: ular mustaqil. Host B'ning MAC'ini bilgani uchun to'g'ridan-to'g'ri unicast yuboradi, switch esa destination'ni jadvaldan topa olmasdan flood qiladi. Switch ARP javobini o'zi bermaydi. Bu ikki jadvalning farqini ko'rsatadi."
   - q: "Switch'dagi ikki yozuv: 'MAC A -> port 1' va 'MAC A -> port 3' bir necha soniya ichida almashib turibdi. Bu nimani bildiradi va nima qilish kerak?"
     options:
-      - "Switch buzilgan, uni almashtirish kerak"
-      - "A host ikki portda ko'rinyapti: bu L2 loop yoki ikkita qurilma bir xil MAC ishlatayotgan belgisi (MAC flapping). Topologiyani va dublikat MAC'ni tekshirish kerak"
-      - "Bu normal: switch har frame uchun portni almashtiradi"
-      - "A'ning aging vaqti juda qisqa"
+      - "Switch buzilgan: ishlayotgan switch MAC yozuvining portini aging tugamaguncha o'zgartirmaydi"
+      - "MAC flapping: L2 loop yoki bir xil MAC'li ikki qurilma belgisi, tekshirish kerak"
+      - "Bu normal holat: switch yuklamani taqsimlash uchun har bir frame'da portni almashtiradi"
+      - "A yozuvining aging vaqti juda qisqa, shuning uchun uni oshirish bilan muammo yo'qoladi"
     answer: 1
     explain: "Normal holatda MAC bitta portda turadi. Almashib turishi ikki sababdan: tarmoqda loop bor (bir frame ikki yo'l bilan keladi, 12-dars) yoki bitta MAC ikkita qurilmada (masalan klonlangan VM yoki noto'g'ri failover). Aging bunga aloqasi yo'q: yozuv aging'dan ancha oldin yangilanyapti. Switch bu holatda ham to'g'ri ishlaydi, lekin trafik adashadi."
 task:

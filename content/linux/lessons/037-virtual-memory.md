@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Ikkita Node.js jarayoni ishlamoqda. Birining `/proc/<pid>/maps` ida `0x7f0000400000` manzilda `rw-p` hudud bor, ikkinchisida ham xuddi shu manzil. Birinchisi u yerga `111` yozdi. Ikkinchisi o'sha manzildan nimani o'qiydi?"
     options:
-      - "111, chunki manzil bir xil"
-      - "Ikkinchining o'z page table'iga bog'liq: u o'z frame'ini ko'radi, birinchining yozuvi unga ko'rinmaydi"
-      - "SIGSEGV, chunki bir manzilni ikki jarayon ishlata olmaydi"
-      - "Har doim 0, kernel manzilni tozalaydi"
+      - "`111`, chunki virtual manzil ikkalasida bir xil frame'ni bildiradi"
+      - "O'z frame'idagi qiymatni: birinchining yozuvi unga ko'rinmaydi"
+      - "`SIGSEGV`, chunki bir manzilni ikki jarayon birga ishlata olmaydi"
+      - "Doim `0`: kernel boshqa jarayon yozgan manzilni tozalab beradi"
     answer: 1
-    explain: "Virtual manzil faqat o'z address space ichida ma'noga ega. Har jarayonning o'z page table'i bor, bir xil virtual manzil turli (yoki umuman bog'lanmagan) fizik frame'larga tushadi. Birinchi variant virtual manzilni global deb o'ylaydi, uchinchi variant esa ikkala jarayon ham o'z xaritasida bu manzilga ega bo'lishi mumkinligini unutadi. 0 qiymat faqat yangi anonymous sahifa uchun, va u ham o'sha jarayon uchun."
+    explain: "Virtual manzil faqat o'z address space ichida ma'noga ega. Har jarayonning o'z page table'i bor, bir xil virtual manzil turli (yoki umuman bog'lanmagan) fizik frame'larga tushadi. `111` o'qiladi degan javob virtual manzilni global deb o'ylaydi, `SIGSEGV` degan javob esa ikkala jarayon ham o'z xaritasida bu manzilga ega bo'lishi mumkinligini unutadi. 0 qiymat faqat yangi anonymous sahifa uchun, va u ham o'sha jarayon uchun."
   - q: "`mmap` 4 GiB anonymous hudud olgandan keyin `VmSize` 4 GiB ga o'sdi, `VmRSS` deyarli o'zgarmadi. 100 MiB ga `memset` qilingach `VmRSS` ~100 MiB ga chiqdi. Bu nima ko'rsatadi?"
     options:
-      - "mmap xotirani darhol ajratadi, RSS hisobi kechikadi"
-      - "Kernel 4 GiB ni swap'ga yozib qo'ydi"
-      - "mmap faqat manzillar oralig'ini (VMA) rasmiylashtiradi; RAM frame'i birinchi murojaatda, page fault ichida beriladi (demand paging)"
-      - "memset RSS'ni noto'g'ri sanaydi"
+      - "`mmap` RAM'ni darhol ajratadi, `VmRSS` hisobi esa kechikib yangilanadi"
+      - "Kernel 4 GiB ni avval swap'ga yozib, `memset` qilinganda qaytarib o'qiydi"
+      - "`mmap` faqat VMA ochadi, frame birinchi murojaatdagi fault'da beriladi"
+      - "`memset` sahifalarni ikki marta sanatadi, shuning uchun RSS keyin o'sadi"
     answer: 2
     explain: "mmap VMA yaratadi, page table yozuvlari esa bo'sh qoladi. Birinchi yozuvda protsessor page fault beradi va kernel nollangan frame ajratib bog'laydi. Shuning uchun faqat tegilgan sahifalar RSS'ga kiradi. Swap tizimda yo'q edi; mmap'ning o'zi ajratmaydi, RSS esa to'g'ri hisoblanadi."
   - q: "Konteyner 2 GiB RAM bilan ishlaydi. Jarayon `malloc(8 GiB)` chaqirdi va u muvaffaqiyatli qaytdi (overcommit `0` rejimi). Eng to'g'ri izoh?"
     options:
-      - "malloc faqat virtual manzillar oralig'ini beradi; frame'lar tegilganda ajratiladi, haqiqiy yetishmovchilik keyin (page fault paytida) OOM killer bilan oshkor bo'ladi"
-      - "Kernel malloc'ni rad qilishi kerak edi, bu xato"
-      - "Tizim 8 GiB ni haqiqatan ajratdi va swap'ga yozdi"
-      - "Konteyner limiti virtual manzil bo'yicha tekshiriladi, shuning uchun 8 GiB ruxsat etilgan"
+      - "`malloc` virtual oraliq berdi; frame tegilganda ajraladi"
+      - "Bu kernel xatosi: 2 GiB konteynerda `malloc` rad etilishi shart edi"
+      - "Kernel 8 GiB ni to'liq ajratib, sig'magan qismini swap'ga yozib qo'ygan"
+      - "Limit virtual hajmni sanaydi, demak limit 8 GiB ga ruxsat bergan"
     answer: 0
     explain: "Heuristic overcommit (48-dars) faqat ko'rinib turgan absurd so'rovlarni rad qiladi. Frame'lar sahifalar tegilganda ajratiladi, shuning uchun muvaffaqiyatli malloc xotira borligini kafolatlamaydi: yetishmovchilik keyinroq OOM yoki cgroup limiti sifatida chiqadi. cgroup limiti RSS va page cache sahifalarini sanaydi, virtual hajmni emas."
   - q: "`fork()` dan keyin bola jarayon sahifaga yozdi. Real `pagemap` chiqishida yozishdan oldin ota va bola PFN'i bir xil (`0x1ca7ae`), keyin bolada `0x24617f` bo'ldi. Nima bo'ldi?"
     options:
-      - "Bola sahifani boshqa virtual manzilga ko'chirdi"
-      - "Kernel sahifani yozishdan oldin ikki jarayon o'rtasida bitta frame sifatida ulashgan; yozishda bola uchun nusxa olib, uning page table'i yangi frame'ga yo'naltirildi"
-      - "Ota jarayon sahifani boy berdi"
-      - "PFN har o'qishda tasodifiy o'zgaradi"
+      - "Kernel bola sahifasini boshqa virtual manzilga ko'chirib yozdi"
+      - "Yozishda copy-on-write bo'lib, bola sahifasi yangi frame oldi"
+      - "Yozishda ota eski frame'ini yo'qotdi, bola esa undan voz kechdi"
+      - "PFN barqaror emas: `pagemap` har o'qishda uni boshqacha beradi"
     answer: 1
     explain: "Virtual manzil o'zgarmadi (ikkala chiqishda bir xil), faqat uning ostidagi frame o'zgardi. Bu copy-on-write (42-dars): fork nusxa olmaydi, yozish paytida nusxa oladi. Ota o'z frame'ini saqlab qoldi (qiymat 111), PFN tasodifiy emas."
   - q: "Quyidagilardan qaysi biri virtual memory tizimining ASOSIY foydasi emas?"
@@ -54,10 +54,10 @@ quiz:
     explain: "Tarjima har murojaatga qo'shimcha ish qo'shadi, uni TLB yashiradi (39-dars), lekin tezroq qilmaydi. Qolgan uchtasi virtual memory beradigan haqiqiy foydalar: himoya, soddalik va tejamkorlik (lazy allocation, sharing)."
   - q: "Mijoz Node servisi `OOMKilled` bo'ldi, lekin `docker stats` da avvalgi soniyalarda RSS 300 MB (limit 512 MB) edi. Dasturchi: 'virtual memory ko'p edi, shuning uchun'. Tekshirish uchun qaysi o'lchov to'g'ri yo'nalish?"
     options:
-      - "`VmSize` ga qarash: u limitdan katta bo'lsa OOM sababi shu"
-      - "`free` dagi `buff/cache` ni nolga tushirish"
-      - "cgroup `memory.current` va `memory.events` ga, shuningdek jarayonning RSS (RssAnon, RssFile) o'sishiga qarash: limit virtual hajmni emas, haqiqiy sahifalarni sanaydi"
-      - "`vm.swappiness` ni oshirish"
+      - "`VmSize` ga qarash: u limitdan katta bo'lsa, OOM sababi topilgan bo'ladi"
+      - "`free` dagi `buff/cache` ni tozalab, OOM takrorlanishini kuzatib ko'rish"
+      - "`memory.current`, `memory.events` va RSS o'sishini kuzatib borish"
+      - "`vm.swappiness` ni oshirib, virtual xotirani swap'ga sig'dirib ko'rish"
     answer: 2
     explain: "OOM va cgroup limiti jismoniy sahifalar (anonymous va page cache) bo'yicha ishlaydi. VmSize katta bo'lishi odatiy va OOM sababi emas. Keskin sakrash RSS yoki memory.current'da, sampling oralig'ida bo'lgan bo'lishi mumkin. Cache'ni tozalash yoki swappiness bu holatni tuzatmaydi (45 va 47-darslar)."
 task:

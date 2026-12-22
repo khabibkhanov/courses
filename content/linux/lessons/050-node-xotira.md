@@ -2,7 +2,7 @@
 n: 50
 slug: node-xotira
 title: "Node.js xotirasi: V8 heap, RSS va konteyner limiti"
-summary: "Node.js jarayonining xotirasi V8 heap'idan ancha ko'p: heapUsed, heapTotal, external va arrayBuffers, native xotira, kod va kutubxonalar. process.memoryUsage() va v8.getHeapStatistics() maydonlari, --max-old-space-size va --max-old-space-size-percentage nimani cheklashi. Eng muhim farq: heap chegarasiga yetsa V8 o'zi abort qiladi (JavaScript heap out of memory, exit 134), konteyner (cgroup) limitiga yetsa kernel SIGKILL yuboradi (exit 137, OOMKilled). Real mashinada default heap limit cgroup'ga qaramay 8 GB bo'lib qolishi, 128 MB cgroup ichida heap leak va Buffer leak qanday o'lishi, --max-old-space-size 96 dan 112 ga o'tganda 134 dan 137 ga sakrash o'lchanadi. Mashqda o'lim sababini aniqlovchi diagnose() yoziladi."
+summary: "Node.js jarayonining xotirasi V8 heap'idan ancha ko'p: heapUsed, heapTotal, external va arrayBuffers, native xotira, kod va kutubxonalar. process.memoryUsage() va v8.getHeapStatistics() maydonlari, --max-old-space-size va --max-old-space-size-percentage nimani cheklashi. Eng muhim farq: heap chegarasiga yetsa V8 o'zi abort qiladi (JavaScript heap out of memory, exit 134), konteyner (cgroup) limitiga yetsa kernel SIGKILL yuboradi (exit 137, OOMKilled). Real mashinada default heap limit cgroup limitining yarmi atrofida, lekin 259 MB dan past tushmasligi, 128 MB cgroup ichida heap leak va Buffer leak qanday o'lishi, --max-old-space-size 96 dan 112 ga o'tganda 134 dan 137 ga sakrash o'lchanadi. Mashqda o'lim sababini aniqlovchi diagnose() yoziladi."
 duration: 55
 sources:
   - id: node-cli
@@ -14,60 +14,60 @@ sources:
   - id: node-process
     note: "process.memoryUsage() maydonlari (rss, heapTotal, heapUsed, external, arrayBuffers), process.constrainedMemory()"
 quiz:
-  - q: "Node.js servisi Kubernetes'da `memory: 512Mi` limit bilan ishlaydi, hech qanday `--max-old-space-size` berilmagan. Heap leak sabab pod vaqti-vaqti bilan `OOMKilled` (exit 137) bo'ladi, loglarda esa hech qanday JavaScript xatosi yo'q. Nega V8 o'zi xato bermadi?"
+  - q: "Node.js servisi Kubernetes'da `memory: 256Mi` limit bilan ishlaydi, hech qanday `--max-old-space-size` berilmagan. Heap leak sabab pod vaqti-vaqti bilan `OOMKilled` (exit 137) bo'ladi, loglarda esa hech qanday JavaScript xatosi yo'q. Nega V8 o'zi xato bermadi?"
     options:
-      - "V8 xatolarni faqat `--trace-gc` yoqilganda yozadi"
-      - "Node cgroup limitini umuman ko'rmaydi"
-      - "Default heap chegarasi konteyner limitiga moslanmaydi (bu mashinada 64 MB va 256 MB cgroup'da ham heap_size_limit 8 GB atrofida qoldi), shuning uchun cgroup limitiga V8 chegarasidan oldin yetiladi va kernel SIGKILL yuboradi"
-      - "137 kodi V8'ning o'z kodi"
+      - "V8 heap xatosini `--trace-gc` yoqilgandagina loglarga yozib chiqaradi"
+      - "Node cgroup limitini umuman o'qiy olmaydi va host'dagi bo'sh RAM'ni kutadi"
+      - "Kichik limitda default heap chegarasi undan baland: kernel oldin o'ldirdi"
+      - "137 aslida V8'ning heap xatosi kodi, faqat xabar stderr'ga yetib bormaydi"
     answer: 2
-    explain: "Node limitni ko'radi (`process.constrainedMemory()` 64 va 256 MB qaytardi), lekin bu mashinada V8'ning default heap chegarasi shunga moslashmadi: `heap_size_limit` 8195 MB (64M va 256M cgroup'da) va 8240 MB (cgroup'siz) edi. Heap 8 GB gacha o'sishi mumkin, konteyner esa 512 MB da to'xtatiladi: SIGKILL ushlanmaydi, JavaScript kodiga ham, logga ham yetmaydi. 137 = 128 + 9 (SIGKILL), V8 kodi emas."
+    explain: "Node limitni ko'radi (`process.constrainedMemory()` 64 va 256 MB qaytardi), lekin default heap chegarasi kichik limitda undan past tushmaydi: `heap_size_limit` 64, 256 va 512 MB cgroup'da bir xil, 259 MB edi (1 GB'da 524 MB). 256 MB konteynerda heap chegarasiga yetmasdan cgroup limiti tugaydi: SIGKILL ushlanmaydi, JavaScript kodiga ham, logga ham yetmaydi. 137 = 128 + 9 (SIGKILL), V8 kodi emas."
   - q: "Jarayon `FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory` yozib, exit code 134 bilan tugadi. Bu nimani anglatadi?"
     options:
-      - "V8 o'zining heap chegarasiga yetdi va o'zi abort qildi (134 = 128 + 6, SIGABRT); konteyner limiti shart emas"
-      - "Kernel OOM killer jarayonni o'ldirdi"
-      - "Jarayon `SIGTERM` oldi va graceful shutdown tugadi"
-      - "Disk to'ldi"
+      - "V8 o'z heap chegarasiga yetib, o'zi abort qildi (SIGABRT), bu cgroup OOM emas"
+      - "Kernel OOM killer konteyner limiti tugagani uchun jarayonni `SIGKILL` bilan o'ldirdi"
+      - "Jarayon tashqaridan `SIGTERM` oldi va graceful shutdown'ni 134 kodi bilan tugatdi"
+      - "Disk to'ldi: V8 heap'ni diskka bo'shata olmay, jarayonni 134 kodi bilan yopdi"
     answer: 0
     explain: "Bu V8 ning ichki chegarasi (`--max-old-space-size` yoki default). Jarayonni kernel emas, V8 o'zi `abort()` bilan to'xtatadi, shuning uchun stderr'da xabar bor va exit code 134 (SIGABRT). Kernel OOM'i 137 (SIGKILL) beradi va dmesg'da `Memory cgroup out of memory` bo'ladi. Bu mashinada ikkala holat ham o'lchandi."
   - q: "Node'da `Buffer.alloc(100 * 1024 * 1024, 1)` chaqirilgandan keyin `process.memoryUsage()` da nima o'zgaradi?"
     options:
-      - "`heapUsed` 100 MB ga o'sadi"
-      - "Faqat `heapTotal` o'sadi"
-      - "Hech narsa: Buffer'lar xotira olmaydi"
-      - "`external` va `arrayBuffers` (100 MB atrofida) hamda `rss` o'sadi, `heapUsed` deyarli o'zgarmaydi"
+      - "`heapUsed` taxminan 100 MB ga o'sadi, `external` esa deyarli o'zgarmaydi"
+      - "`heapTotal` taxminan 100 MB ga o'sadi, `rss` esa deyarli o'zgarmay qoladi"
+      - "Hech narsa: sahifalar o'qilmaguncha Buffer fizik xotira egallamay turadi"
+      - "`external` va `rss` o'sadi, `heapUsed` deyarli o'zgarmaydi"
     answer: 3
     explain: "Buffer ma'lumoti V8 heap'idan tashqarida, native xotirada turadi. Bu mashinada: `heapUsed` 3.5 dan 4.1 MB ga, `external` 1.2 dan 101.5 MB ga, `arrayBuffers` 0 dan 100 MB ga, `rss` 36 dan 140 MB ga o'zgardi. Shuning uchun `--max-old-space-size` bunday xotirani cheklamaydi."
   - q: "128 MB cgroup ichida `--max-old-space-size=96` bilan heap leak `exit 134` bilan tugadi, `--max-old-space-size=112` bilan esa `exit 137` bilan. Eng to'g'ri xulosa?"
     options:
-      - "112 qiymati noto'g'ri yozilgan"
-      - "Heap chegarasi jarayonning to'liq anonim xotirasini emas, faqat old generation'ni cheklaydi: young generation, native va boshqa xotira ham cgroup limitidan hisoblanadi, shuning uchun heap chegarasi limitdan sezilarli past bo'lishi kerak"
-      - "Chegara bayrog'i 100 dan yuqorida e'tiborga olinmaydi"
-      - "cgroup limiti faqat birinchi ishga tushganda tekshiriladi"
+      - "112 qiymati 128 MB'lik cgroup uchun yaroqsiz, shuning uchun V8 uni e'tiborsiz qoldiradi"
+      - "Bayroq butun jarayon xotirasini cheklamaydi, uni limitdan ancha past qo'ying"
+      - "`--max-old-space-size` 100 dan katta qiymatlarda ishlamaydi va default chegara qaytadi"
+      - "cgroup limiti jarayon ishga tushganda tekshiriladi, keyingi o'sishni esa V8 boshqaradi"
     answer: 1
     explain: "Real o'lchov: 32, 64, 80 va 96 da jarayonni V8 to'xtatdi (134), 112 da esa V8 chegarasiga yetmasdan cgroup limiti tugadi (137, `oom_kill` 1). Ya'ni `--max-old-space-size` jarayon xotirasining bir qismi: unga young generation, native va tashqi xotira qo'shiladi. Shu sababli chegarani konteyner limitidan ancha past qo'yish kerak. Aniq nisbat ilovaga bog'liq, o'lchang."
   - q: "Konteyner limiti 256 MB. `node --max-old-space-size-percentage=50` ishga tushirilganda `heap_size_limit` nechaga yaqin bo'ldi va bu nimani ko'rsatadi?"
     options:
-      - "6885 MB atrofida: foiz host xotirasidan olinadi"
-      - "Hech narsa o'zgarmadi, 8195 MB"
-      - "131 MB: foiz konteynerning cheklangan xotirasidan (256 MB ning yarmi) hisoblanadi"
-      - "256 MB: foiz limitni almashtiradi"
+      - "6885 MB atrofida: foiz konteyner limitidan emas, host'ning mavjud xotirasidan olinadi"
+      - "259 MB atrofida: cgroup ichida bu bayroq e'tiborsiz qoladi va default chegara ishlaydi"
+      - "131 MB atrofida: foiz konteynerning cheklangan xotirasidan, ya'ni 256 MB limitidan olinadi"
+      - "256 MB atrofida: foizdan qat'i nazar heap chegarasi cgroup limitiga tenglashtiriladi"
     answer: 2
     explain: "Bu mashinada: 256M cgroup ichida percentage=50 bilan `heap_size_limit` 131 MB, 75 bilan 195 MB bo'ldi, cgroup'siz percentage=50 bilan esa 6885 MB. Demak bayroq 'available memory' ni cgroup limitidan oladi va konteynerga moslashadigan chegarani beradi. Faqat bu bayroq `node --help` da bor Node 22.23.5 da tekshirildi; boshqa versiyalarda mavjudligini tekshirib ko'ring."
   - q: "Heap'dagi 1 mln obyekt tashlanib, `gc()` chaqirilgach `heapUsed` 98 MB dan 3.7 MB ga tushdi, lekin `rss` 265 dan atigi 242 MB ga tushdi. Sabab nima bo'lishi mumkin?"
     options:
-      - "RSS faqat jarayon o'lganda kamayadi"
-      - "GC xotirani hech qachon bo'shatmaydi"
-      - "RSS faqat `heapUsed` ga teng"
-      - "Heap kichraydi (`heapTotal` 118 dan 38 MB), lekin RSS tarkibida 100 MB'lik Buffer (external) hali tirik va V8 hamma bo'shatilgan sahifalarni darhol OS'ga qaytarmaydi"
+      - "RSS jarayon tugaguncha kamaymaydi, ko'ringan 23 MB farq esa o'lchash xatosi xolos"
+      - "V8'ning `gc()` chaqiruvi obyektlarni belgilaydi, lekin ularning xotirasini bo'shatmaydi"
+      - "RSS asosan `heapUsed` dan iborat, shuning uchun GC shunchaki hali to'liq tugamagan"
+      - "RSS'da tirik Buffer ham bor va V8 bo'sh sahifalarni darhol OS'ga qaytarmasligi mumkin"
     answer: 3
     explain: "RSS = heap + external (Buffer) + native + kod. Tajribada 100 MB'lik Buffer tirik edi, shuning uchun RSS 100 MB'dan pastga tushmadi. Heap'ning o'zi 118 dan 38 MB gacha kichraydi, lekin RSS 23 MB'ga tushdi: sahifalarning hammasi darhol OS'ga qaytmagan ko'rinadi (bu darsda sababni to'liq o'lchamadik). GC'dan keyin RSS pasaymasa ham heap 'bo'shagan' bo'lishi mumkin."
   - q: "Konteyner limiti 128 MB. `--max-old-space-size=64`, lekin kod 16 MB'lik Buffer'larni ushlab turib to'playdi. Jarayon qanday tugaydi?"
     options:
-      - "Exit 137: Buffer'lar heap'dan tashqarida, V8 chegarasi ularni cheklamaydi, shuning uchun cgroup limiti tugab kernel SIGKILL yuboradi"
-      - "Exit 134: V8 'JavaScript heap out of memory' beradi"
-      - "Hech qachon tugamaydi, Buffer'lar swap'ga chiqadi"
-      - "Exit 0"
+      - "Exit 137: Buffer heap'dan tashqarida, shu sabab cgroup limiti tugab SIGKILL keladi"
+      - "Exit 134: Buffer'lar heap chegarasiga kiradi va V8 'heap out of memory' beradi"
+      - "Hech qachon tugamaydi: eski Buffer'lar limitga yetganda swap'ga chiqib turaveradi"
+      - "Exit 0: limitga yetganda `Buffer.alloc` `null` qaytaradi va sikl tinch tugaydi"
     answer: 0
     explain: "Bu mashinada aynan shu tajriba: 112 MB Buffer'ga yetganda `heapUsed` 4 MB edi (64 MB chegaradan uzoq), `external` 113 MB, jarayon exit 137 bilan o'ldi, cgroup `oom_kill` 1 ga oshdi. Heap chegarasi tashqi xotirani nazorat qilmaydi."
 task:
@@ -167,9 +167,9 @@ flowchart TD
 
 Ular bir-biridan mustaqil. Qaysi biri birinchi bo'lishi shu ikki sondan: heap chegarasi va konteyner limiti. Heap chegarasi konteyner limitidan baland bo'lsa yoki xotira heap'dan tashqarida to'planayotgan bo'lsa (Buffer, native), V8 hech qachon o'z xatosini bermaydi, kernel o'ldiradi.
 
-### Default heap chegarasi konteynerga moslashmaydi
+### Default heap chegarasi kichik konteynerga mos emas
 
-Intuitiv kutish: Node cgroup limitini ko'rib, heap'ni shunga moslaydi. Bu mashinada (Node 22.23.5, 16 GB RAM, cgroup v1) buni o'lchadik. Quyida real natijalar bor: Node limitni ko'radi (`constrainedMemory`), lekin default `heap_size_limit` shunga qaramay 8 GB atrofida. Aniq `--max-old-space-size` yoki `--max-old-space-size-percentage` esa konteynerga moslangan chegara beradi. Bu xulosa aynan shu Node versiyasi va cgroup v1 uchun tekshirildi; boshqa muhitda o'z-o'zingiz sinab ko'ring.
+Intuitiv kutish: Node cgroup limitini ko'rib, heap'ni undan past qilib tanlaydi. Bu mashinada (Node 22.24.0, 16 GB RAM, cgroup v1) buni o'lchadik va kutish yarim to'g'ri chiqdi. 1 GB va undan katta limitda default `heap_size_limit` limitning yarmi atrofida. Lekin 64, 256 va 512 MB limitda u bir xil, 259 MB: 64 va 256 MB konteynerda heap chegarasi limitdan baland qoladi. Aniq `--max-old-space-size` yoki `--max-old-space-size-percentage` esa kichik konteynerga ham moslangan chegara beradi. Bu xulosa aynan shu Node versiyasi va cgroup v1 uchun tekshirildi; boshqa muhitda o'z-o'zingiz sinab ko'ring.
 
 ## Chuqurroq: o'lchovlar va cgroup hisobi
 
@@ -279,13 +279,14 @@ const mb = (n) => Math.round(n / 1048576);
 console.log(`constrainedMemory=${mb(process.constrainedMemory())} MB  heap_size_limit=${mb(v8.getHeapStatistics().heap_size_limit)} MB`);
 ```
 
-va bash tsikli (har variant uchun `l50` cgroup'ini 64M, 256M, 2G ga o'rnatadi):
+va bash tsikli (`l50` cgroup'ining limitini 64M dan 2G gacha o'zgartiradi; avval `NODE_OPTIONS` bo'sh ekanini tekshiring):
 
 ```bash
+unset NODE_OPTIONS
 CG=/sys/fs/cgroup/memory/l50
 mkdir $CG
 show() { printf "%-42s" "$1"; shift; ( echo $BASHPID > $CG/cgroup.procs; "$@" ); }
-for lim in 64M 256M 2G; do
+for lim in 64M 256M 512M 1G 2G; do
   echo $lim > $CG/memory.limit_in_bytes
   show "cgroup $lim" node cm.js
 done
@@ -293,23 +294,27 @@ echo 256M > $CG/memory.limit_in_bytes
 show "cgroup 256M, --max-old-space-size=100" node --max-old-space-size=100 cm.js
 show "cgroup 256M, percentage=50" node --max-old-space-size-percentage=50 cm.js
 show "cgroup 256M, percentage=75" node --max-old-space-size-percentage=75 cm.js
+show "cgroup 256M, NODE_OPTIONS (8192)" env NODE_OPTIONS=--max-old-space-size=8192 node cm.js
 printf "%-42s" "cgroup'siz"; node cm.js
 printf "%-42s" "cgroup'siz, percentage=50"; node --max-old-space-size-percentage=50 cm.js
 rmdir $CG
 ```
 
 ```text
-cgroup 64M                                constrainedMemory=64 MB  heap_size_limit=8195 MB
-cgroup 256M                               constrainedMemory=256 MB  heap_size_limit=8195 MB
-cgroup 2G                                 constrainedMemory=2048 MB  heap_size_limit=8216 MB
+cgroup 64M                                constrainedMemory=64 MB  heap_size_limit=259 MB
+cgroup 256M                               constrainedMemory=256 MB  heap_size_limit=259 MB
+cgroup 512M                               constrainedMemory=512 MB  heap_size_limit=259 MB
+cgroup 1G                                 constrainedMemory=1024 MB  heap_size_limit=524 MB
+cgroup 2G                                 constrainedMemory=2048 MB  heap_size_limit=1048 MB
 cgroup 256M, --max-old-space-size=100     constrainedMemory=256 MB  heap_size_limit=103 MB
 cgroup 256M, percentage=50                constrainedMemory=256 MB  heap_size_limit=131 MB
 cgroup 256M, percentage=75                constrainedMemory=256 MB  heap_size_limit=195 MB
-cgroup'siz                                constrainedMemory=13674 MB  heap_size_limit=8240 MB
+cgroup 256M, NODE_OPTIONS (8192)          constrainedMemory=256 MB  heap_size_limit=8195 MB
+cgroup'siz                                constrainedMemory=13674 MB  heap_size_limit=2096 MB
 cgroup'siz, percentage=50                 constrainedMemory=13674 MB  heap_size_limit=6885 MB
 ```
 
-`constrainedMemory` har safar cgroup limitiga teng (64, 256, 2048 MB), cgroup'siz 13674 MB (tashqi cgroup limiti bor ko'rinadi: bu 16 GB RAM'dan kam, sababini o'lchamadik). Lekin `heap_size_limit` cgroup'ga deyarli bog'liq emas: 64 MB va 256 MB limitda ham 8195 MB, 2 GB'da 8216 MB, cgroup'siz 8240 MB. Ya'ni limit 64 MB bo'lsa ham V8 heap'ni 8 GB gacha o'stirishga ruxsat beradi: Node cgroup'dan xabardor, lekin default chegara unga moslashmaydi (bu Node 22.23.5 uchun o'lchandi; kichik farqlar, masalan 8195 va 8216, sababini o'rganmadik). `--max-old-space-size=100` 103 MB chegarani berdi. `--max-old-space-size-percentage=50` 256 MB cgroup'da 131 MB (limitning yarmi atrofida), 75 bilan 195 MB, cgroup'siz esa 6885 MB (13674 MB ning yarmi atrofida) bo'ldi. Foiz variantida `heap_size_limit` konteynerga moslashdi.
+`constrainedMemory` har safar cgroup limitiga teng (64 dan 2048 MB gacha), cgroup'siz 13674 MB (tashqi cgroup limiti bor ko'rinadi: bu 16 GB RAM'dan kam, sababini o'lchamadik). Default `heap_size_limit` 1 GB va 2 GB limitda uning yarmi atrofida (524 va 1048 MB), cgroup'siz 2096 MB. Lekin 64, 256 va 512 MB limitda u bir xil, 259 MB. Ya'ni limit 64 MB bo'lsa ham V8 heap'ni 259 MB gacha o'stirishga ruxsat beradi: Node cgroup'dan xabardor, lekin kichik konteynerda default chegara limitdan past emas (bu Node 22.24.0 uchun o'lchandi). `NODE_OPTIONS` muhitda turgan bo'lsa u default'ni jimgina almashtiradi: `--max-old-space-size=8192` bilan 256 MB konteynerda ham 8195 MB chiqdi, shuning uchun o'lchashdan oldin uni tekshiring. `--max-old-space-size=100` 103 MB chegarani berdi. `--max-old-space-size-percentage=50` 256 MB cgroup'da 131 MB (limitning yarmi atrofida), 75 bilan 195 MB, cgroup'siz esa 6885 MB (13674 MB ning yarmi atrofida) bo'ldi. Foiz variantida `heap_size_limit` konteynerga moslashdi.
 
 ### Real tizim: memoryUsage
 
@@ -409,7 +414,7 @@ Memory cgroup out of memory: Killed process 23830 (node) total-vm:1127408kB, ano
 Memory cgroup out of memory: Killed process 23929 (node) total-vm:1143972kB, anon-rss:129180kB, file-rss:33876kB
 ```
 
-Birinchi tajriba: default chegara (8 GB) cgroup'dan baland, jarayon heap 91 MB va `rss` 136 MB bo'lganda o'ldirildi: `exit=137`, V8 hech narsa yozmadi. Ikkinchisida foiz bayrog'i chegarani cgroup limitiga moslab (yarmi atrofida) V8'ning o'z xatosini berdi: `FATAL ERROR: ... JavaScript heap out of memory`, `exit=134`. Xabar boshi ikki xil bo'lishi mumkin: bu yerda `Ineffective mark-compacts near heap limit Allocation failed`, keyingi jadvalda esa `Reached heap limit Allocation failed` ham ko'rinadi. Uchinchi tajriba: chegara 64 MB, lekin Buffer'lar heap'dan tashqarida: `heapUsed` 4 MB, `external` 113 MB, jarayon `exit=137`. `memory.oom_control` dagi `oom_kill` 2: ikkala 137 hisoblangan, `exit=134` esa kernel OOM'ini chaqirmagan. dmesg'dagi ikki yozuvda qurbonlar `node`, `anon-rss` 125 va 129 MB (limit 128 MB), `file-rss` 37 va 34 MB: kernel fayl sahifalarini qisman qoldirgan.
+Birinchi tajriba: default chegara (259 MB) cgroup'dan baland, jarayon heap 91 MB va `rss` 136 MB bo'lganda o'ldirildi: `exit=137`, V8 hech narsa yozmadi. Ikkinchisida foiz bayrog'i chegarani cgroup limitiga moslab (yarmi atrofida) V8'ning o'z xatosini berdi: `FATAL ERROR: ... JavaScript heap out of memory`, `exit=134`. Xabar boshi ikki xil bo'lishi mumkin: bu yerda `Ineffective mark-compacts near heap limit Allocation failed`, keyingi jadvalda esa `Reached heap limit Allocation failed` ham ko'rinadi. Uchinchi tajriba: chegara 64 MB, lekin Buffer'lar heap'dan tashqarida: `heapUsed` 4 MB, `external` 113 MB, jarayon `exit=137`. `memory.oom_control` dagi `oom_kill` 2: ikkala 137 hisoblangan, `exit=134` esa kernel OOM'ini chaqirmagan. dmesg'dagi ikki yozuvda qurbonlar `node`, `anon-rss` 125 va 129 MB (limit 128 MB), `file-rss` 37 va 34 MB: kernel fayl sahifalarini qisman qoldirgan.
 
 ### Real tizim: --max-old-space-size qiymati va natija
 
@@ -498,7 +503,7 @@ check("134 va heap out of memory -> heap-limit; 0 -> ok; 1 -> other", () => diag
 
 - Node jarayoni xotirasi V8 heap'idan (young va old generation) tashqari `external` va `arrayBuffers` (Buffer), native xotira va binary/kutubxona sahifalaridan iborat. `rss` hammasini yig'adi, `heapUsed` faqat heap.
 - Ikki mustaqil chegara bor: V8 heap chegarasi (`--max-old-space-size`) -> V8 o'zi abort qiladi (`heap out of memory`, exit 134); cgroup limiti -> kernel SIGKILL (exit 137, `OOMKilled`, `oom_kill` hisoblagichi).
-- Bu mashinada (Node 22.23.5, cgroup v1) default `heap_size_limit` konteyner limitiga moslashmadi: 64 MB va 256 MB cgroup'da ham 8195 MB, `constrainedMemory` esa to'g'ri ko'rsatdi. `--max-old-space-size-percentage=50` 256 MB cgroup'da 131 MB berdi.
+- Bu mashinada (Node 22.24.0, cgroup v1) default `heap_size_limit` 1 GB va 2 GB cgroup'da limitning yarmi atrofida, 64, 256 va 512 MB cgroup'da esa bir xil, 259 MB: kichik konteynerda u limitdan baland qoladi. `--max-old-space-size-percentage=50` 256 MB cgroup'da 131 MB berdi.
 - 128 MB cgroup'da heap leak: chegara 32 dan 96 gacha V8 oldin to'xtadi (134), 112 da kernel oldin (137). Buffer leak'ni heap chegarasi umuman to'xtatmaydi: `heapUsed` 4 MB, `external` 113 MB, exit 137.
 - cgroup limitiga fayl sahifalari ham, anonim sahifalar ham kiradi, lekin fayl sahifalari qaytariladi: OOM faqat anonim xotira limitga yetganda (kill yozuvlarida `anon-rss` 125-129 MB).
 - Sozlash qoidasi: heap chegarasini konteyner limitidan ancha past qo'ying, `heapUsed`, `external`, `rss` va `oom_kill` ni birga kuzating, aniq nisbatni o'z yuklamangiz bilan o'lchang.

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Skan `3000/tcp open ppp` ko'rsatdi (versiya aniqlashsiz). Bu nimani bildiradi?"
     options:
-      - "Serverda PPP xizmati ishlayapti"
-      - "`ppp` faqat port raqamiga mos jadvaldagi nom; haqiqiy xizmat probe bilan aniqlanadi"
-      - "Port yopiq"
-      - "Skaner xato qilgan va natijani o'chirish kerak"
+      - "Serverda PPP tunnel xizmati shu portda ishlayapti"
+      - "`ppp` faqat port raqamiga mos jadvaldagi nom, xolos"
+      - "Port yopiq, `ppp` esa oxirgi ishlagan xizmat izi"
+      - "Skaner xato qilgan, qatorni o'chirish kerak"
     answer: 1
     explain: "Jadval nomi taxmin. Laboratoriyada shu portda Node.js (Fastify) ishlaydi. Port ochiqligi fakt, nomi esa emas."
   - q: "`SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.10` satrida `Ubuntu-3ubuntu0.10` qismi nima uchun muhim?"
     options:
-      - "Bu SSH protokol versiyasi"
-      - "Bu server host kaliti"
-      - "Distributiv paket reviziyasi: tuzatishlar backport qilinganini upstream raqamidan emas, shu qismdan tekshirish mumkin"
-      - "Bu foydalanuvchi nomi"
+      - "Bu SSH protokolida kelishilayotgan versiya raqami"
+      - "Bu server host kalitining qisqartirib yozilgan barmoq izi"
+      - "Paket reviziyasi: backport'ni shundan tekshirish mumkin"
+      - "Bu SSH xizmati ishlayotgan foydalanuvchi akkaunti nomi"
     answer: 2
     explain: "RFC 4253 bo'yicha `protoversion` 2.0, `softwareversion` `OpenSSH_8.9p1`, qolgani ixtiyoriy `comments`. Distributiv reviziyasi aynan shu izohda keladi."
   - q: "Web server `Server: nginx` deb javob berdi, versiyasiz. To'g'ri yondashuv?"
     options:
-      - "Eng eski versiya deb hisoblab, barcha CVE'larni topilma qilish"
-      - "Xizmat xavfsiz, chunki versiya yashirilgan"
-      - "Natijani \"nginx yo'q\" deb yozish"
-      - "Mahsulot ma'lum, versiya noma'lum deb yozish va egadan paket versiyasini so'rash"
+      - "Eng eski versiya deb olib, barcha nginx CVE'larini topilma qilish"
+      - "Versiya yashirilgani uchun xizmatni xavfsiz deb belgilab qo'yish"
+      - "Versiyasiz javob dalil emas, natijani \"nginx yo'q\" deb yozish"
+      - "Versiya noma'lum deb yozib, egadan paket versiyasini so'rash"
     answer: 3
     explain: "Yashirilgan versiya na zaiflik, na xavfsizlik isboti. Ruxsatli ishda aniq versiya egadan yoki konfiguratsiya auditidan olinadi."
   - q: "Banner asosida \"zaif versiya\" chiqdi. Hisobotga qo'shishdan oldin nima qilinadi?"
     options:
-      - "Distributiv paketi va backport holati tekshiriladi, topilma tasdiqlanadi yoki \"tasdiqlanmagan\" deb belgilanadi"
-      - "Darhol `critical` qilib yoziladi"
-      - "Ishlaydigan exploit topib sinab ko'riladi"
-      - "Banner yolg'on deb tashlab yuboriladi"
+      - "Paket va backport tekshirilib, topilma tasdiqlanadi yoki shunday belgilanadi"
+      - "Banner yetarli dalil, topilma darhol `critical` darajada yoziladi"
+      - "Ishlaydigan exploit topilib, productionda sinab, ta'siri ko'rsatiladi"
+      - "Banner'ni o'zgartirish mumkin bo'lgani uchun topilma tashlab yuboriladi"
     answer: 0
     explain: "Banner dalil, lekin yakuniy emas. Tasdiqlash ta'sirsiz usulda: paket versiyasi, vendor e'loni, konfiguratsiya sharti (32 va 35-darslar)."
   - q: "Versiya aniqlash port skandan nimasi bilan farq qiladi (himoyachi uchun)?"
     options:
-      - "Hech qanday farqi yo'q"
-      - "U ilovaga to'liq ulanib ma'lumot almashadi, shuning uchun ilova logida ko'proq iz qoladi"
-      - "U passiv va hech narsa yubormaydi"
-      - "U faqat DNS so'rovi"
+      - "Farqi yo'q: ikkalasi ham faqat `SYN` yuborib, javobni o'qiydi"
+      - "Ilovaga to'liq ulanadi, shuning uchun ilova logida ko'proq iz qoladi"
+      - "U passiv: port skanda yig'ilgan javoblarni qayta tahlil qiladi, xolos"
+      - "U xizmatga tegmaydi: versiyani DNS so'rovlari orqali aniqlaydi"
     answer: 1
     explain: "Banner o'qish va probe yuborish tugallangan ulanishni talab qiladi. Web, SSH va pochta loglarida bu so'rovlar ko'rinadi."
   - q: "Ishonch darajasi nima uchun yozib qo'yiladi?"
     options:
-      - "Skaner tezligini oshirish uchun"
-      - "Bu CVSS bahosining boshqa nomi"
-      - "Port jadvalidan taxmin bilan banner'dan o'qilgan versiyani aralashtirib yubormaslik va keyingi tekshiruvni rejalashtirish uchun"
-      - "Faqat UDP portlarga kerak"
+      - "Skaner ishonchli portlarni keyingi safar tezroq tekshirishi uchun"
+      - "Zaiflik jiddiyligini CVSS bahosi o'rnida ko'rsatish uchun"
+      - "Jadval taxminini o'qilgan versiya bilan aralashtirmaslik uchun"
+      - "UDP portdagi javobsizlikni hisobotda alohida ajratish uchun"
     answer: 2
     explain: "Turli dalil turli kuchda. Ishonch zaiflik jiddiyligi emas, aniqlash sifati."
 task:

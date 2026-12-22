@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Nested Loop ichidagi Index Scan qatorida (actual time=0.003..0.003 rows=1.00 loops=500) yozilgan. Bu tugun jami nechta qator chiqargan va vaqt qanday o'qiladi?"
     options:
-      - "1 ta qator va 0.003 ms: loops faqat ma'lumot uchun"
-      - "500 ta qator, jami vaqt 1.5 ms: rows va actual time har loop uchun o'rtacha, loops ga ko'paytiriladi"
-      - "500 ta qator, jami vaqt 0.003 ms: vaqt ko'paytirilmaydi"
-      - "0.003 ta qator har loopda, ya'ni jami 1.5 qator"
+      - "1 ta qator va 0.003 ms: loops ma'lumot uchun yozilgan, songa ta'sir qilmaydi"
+      - "500 ta qator, 1.5 ms: rows va actual time bitta loop uchun o'rtacha qiymat"
+      - "500 ta qator, 0.003 ms: rows ko'paytiriladi, actual time esa jami vaqtdir"
+      - "1.5 ta qator: 0.003 loop vaqtini 500 loop'ga ko'paytirib topiladigan son"
     answer: 1
     explain: "rows va actual time bitta bajarilish (loop) uchun o'rtacha, planning cost'lari bilan solishtirish oson bo'lishi uchun. Jami qatorlar = rows * loops = 500, jami vaqt = actual time * loops = 1.5 ms. Shuning uchun kichik 0.003 ms ko'rinishi aldamchi bo'lishi mumkin: loops katta bo'lsa tugun asosiy vaqt sarfi bo'ladi."
   - q: "Seq Scan (cost=0.00..644.00 rows=150) (actual rows=3000.00 loops=1), Filter: ((id % 10) = 0). Baho 20 marta kam. Birinchi navbatda nima deb o'ylaysiz?"
     options:
-      - "Jadval bloat bo'lgan, VACUUM FULL kerak"
-      - "EXPLAIN ANALYZE xato son chiqargan, haqiqiy qator soni 150"
-      - "work_mem kam, uni oshirish kerak"
-      - "Planner ifoda (id % 10) uchun statistikaga ega emas va default selectivity (0.5%) ishlatgan; ifoda statistikasi yoki indeks kerak"
+      - "Jadval bloat bo'lgan, sahifalar sonini to'g'rilash uchun VACUUM FULL kerak"
+      - "EXPLAIN ANALYZE xato son chiqargan, haqiqiy qator soni baribir 150 ga teng"
+      - "work_mem kam: planner qatorlarni xotiraga sig'adigan miqdorda baholaydi"
+      - "Ifoda (id % 10) uchun statistika yo'q, default selectivity (0.5%) ishlatilgan"
     answer: 3
     explain: "Planner ustun statistikasini id uchun biladi, lekin id % 10 ifodasi uchun yo'q va tenglik uchun default selectivity (0.5%, ya'ni 30000 * 0.005 = 150) ishlatadi. Ifoda bo'yicha indeks yaratilsa yoki ifoda statistikasi (55-dars) qo'shilsa, ANALYZE shu ifodani o'rganadi. Bloat va work_mem rows bahosiga ta'sir qilmaydi."
   - q: "Bir xil so'rov birinchi ishga tushirishda Buffers: shared hit=30 read=2, ikkinchisida shared hit=32 ko'rsatdi. Bu nimani bildiradi?"
     options:
-      - "read keshdan tashqari (diskdan yoki OS keshidan) o'qilgan sahifa; ikkinchi ishga tushirishda ular shared_buffers'da edi, shuning uchun hammasi hit"
-      - "Ikkinchi so'rov 2 ta sahifa kam o'qidi, demak planner yaxshiroq reja topdi"
-      - "read yozilgan sahifalar, hit esa o'qilganlar"
-      - "hit keshda topilmagan, read keshda topilgan sahifalar"
+      - "read keshdan tashqaridan o'qilgan, ikkinchi safar ular shared_buffers'da edi"
+      - "Ikkinchi ishga tushirishda planner 2 sahifa kam o'qiydigan reja topgan"
+      - "read so'rov yozgan sahifalar, ikkinchi safar esa yozish kerak bo'lmagan"
+      - "hit keshda topilmagan, read topilgan bloklar: ikkinchi safar kesh bo'shagan"
     answer: 0
     explain: "Jami 32 blok ikkala holatda ham bir xil: farq ularning qayerdan kelganida. hit shared_buffers'da topilgan blok, read esa uni buffer'ga yuklash kerak bo'lgan blok. Birinchi ishga tushirish keshni isitdi. Buffers sonlari qancha ish bajarilganini ko'rsatadi, ularni solishtirish vaqt o'lchovlaridan ishonchliroq."
   - q: "Production'da sekin UPDATE ni tekshirish uchun EXPLAIN ANALYZE UPDATE orders SET status = 'x' WHERE ... ishga tushirildi. Nima bo'ladi?"
     options:
-      - "Faqat reja ko'rsatiladi, ma'lumot o'zgarmaydi"
-      - "UPDATE bajariladi, lekin EXPLAIN uni avtomatik rollback qiladi"
-      - "UPDATE bajariladi va commit bo'ladi: qatorlar o'zgaradi (xavfsiz sinash uchun BEGIN ... ROLLBACK)"
-      - "Xato chiqadi, EXPLAIN ANALYZE yozuvchi buyruqlarni qabul qilmaydi"
+      - "Faqat reja ko'rsatiladi, qatorlar esa o'zgarmaydi"
+      - "UPDATE bajariladi, EXPLAIN uni o'zi rollback qiladi"
+      - "UPDATE bajariladi va autocommit'da tasdiqlanadi"
+      - "Xato chiqadi: ANALYZE yozuvchi buyruqni olmaydi"
     answer: 2
     explain: "ANALYZE buyruqni haqiqatan bajaradi. EXPLAIN faqat natija qatorlarini tashlaydi, yon ta'sirlarni emas, shuning uchun tranzaksiya autocommit rejimida tasdiqlanadi. BEGIN; EXPLAIN ANALYZE ...; ROLLBACK; usuli o'lchashga imkon beradi va ma'lumotni saqlaydi (lekin qulflar tranzaksiya tugaguncha ushlanadi va dead tuple'lar baribir paydo bo'ladi)."
   - q: "EXPLAIN ANALYZE da Limit tugunining ostidagi Index Scan cost'i rows=10 deydi, actual rows=2.00. Bu baho xatosimi?"
     options:
-      - "Ha, planner qatorlar sonini 5 marta xato baholagan"
-      - "Ha, ANALYZE qilish kerak"
-      - "Yo'q: Limit 2 qatordan keyin so'rashni to'xtatdi, baho esa tugun oxirigacha ishlaganda uchun ko'rsatiladi"
-      - "Yo'q: rows har doim actual rows dan kattaroq bo'ladi"
+      - "Ha: planner qatorlar sonini 5 marta xato baholagan, bu statistika muammosi"
+      - "Ha: statistika eskirgan, ANALYZE qilinsa rows bahosi 2 ga aylanib qoladi"
+      - "Yo'q: Limit skanni erta to'xtatdi, baho esa tugun to'liq bajarilishi uchun"
+      - "Yo'q: rows yuqori chegara, u doim actual rows dan katta qilib olinadi"
     answer: 2
     explain: "Hujjat shu holatni alohida ta'kidlaydi: LIMIT (va merge join) tufayli pastki tugun oxirigacha bajarilmaydi, baho esa to'liq bajarilish uchun. Bu baho xatosi emas. Baho xatosini solishtirishdan oldin tugun to'liq bajarilganini (loops va yuqoridagi Limit/Merge Join yo'qligini) tekshiring."
   - q: "Nested Loop tugunining Buffers: shared hit=639 read=4 qatori ikki bolaning (hit=3 va hit=636 read=4) yig'indisiga teng. Bu qanday qoida?"
     options:
-      - "Tasodif: bolalar va ota alohida hisoblanadi"
-      - "Ota tugun buffer soniga faqat o'z ishini yozadi"
-      - "Buffers faqat eng yuqori tugunda to'g'ri ko'rsatiladi"
-      - "Yuqori tugunning buffer soni uning barcha bolalarinikini o'z ichiga oladi"
+      - "Tasodif: ota va bolalar bloklari bir-biridan mustaqil hisoblanadi"
+      - "Ota tugun o'z ishini yozadi, bu yerda u bolalar ishini takrorlagan"
+      - "Buffers ildiz tugunda jamlanadi, oraliq tugunlarda jamlanmaydi"
+      - "Yuqori tugunning soni barcha bolalarinikini o'z ichiga oladi"
     answer: 3
     explain: "Hujjatga ko'ra yuqori darajadagi tugunning blok soni uning hamma bolalarinikini o'z ichiga oladi (cost kabi). Shuning uchun tugunning o'z hissasini topish uchun ota sonidan bolalarnikini ayirish kerak. Ildiz tugunidagi Buffers butun so'rov sarfi."
   - q: "EXPLAIN ANALYZE da Execution Time 1.0 ms, ilova esa so'rovni 80 ms da oladi. Nima uchun farq bo'lishi mumkin?"
     options:
-      - "EXPLAIN ANALYZE natijani tarmoq orqali yubormaydi va qiymatlarni matnga aylantirmaydi (SERIALIZE bilan o'lchash mumkin), planning va ilova vaqti ham kirmaydi"
-      - "Execution Time faqat birinchi qatorgacha vaqt"
-      - "EXPLAIN ANALYZE doim sekinroq ishlaydi, shuning uchun ilova tezroq bo'lishi kerak edi"
-      - "Execution Time hamma parse va planning vaqtini ham o'z ichiga oladi"
+      - "Natijani matnga aylantirish, tarmoq va planning unga kirmaydi"
+      - "Execution Time birinchi qator chiqquncha o'tgan vaqtni o'lchaydi"
+      - "EXPLAIN ANALYZE natijani keshdan oladi, ilova esa doim diskdan"
+      - "Execution Time parse va planning'ni ham qo'shib hisoblab beradi"
     answer: 0
     explain: "Execution Time rejani bajarish vaqti: parse, rewrite, planning (Planning Time alohida), natijani matn shakliga o'tkazish va tarmoq uzatishni o'z ichiga olmaydi. SERIALIZE TEXT matnga aylantirish vaqtini ham o'lchaydi, tarmoqni esa hech qachon. Katta natija, TOAST qiymatlar yoki uzoq ulanish 80 ms ning asosiy qismi bo'lishi mumkin."
 task:

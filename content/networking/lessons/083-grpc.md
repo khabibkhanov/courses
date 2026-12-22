@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Muvaffaqiyatli unary gRPC chaqiruvida `grpc-status: 0` qayerda keladi?"
     options:
-      - "Birinchi HEADERS frame'ida, `:status` bilan birga"
-      - "Oxirgi DATA frame'ining ichida, xabardan keyin"
-      - "Javob oxiridagi trailers HEADERS frame'ida (END_STREAM bayrog'i bilan)"
-      - "Alohida RST_STREAM frame'ida"
+      - "Birinchi HEADERS frame'ida, `:status 200` bilan birga, xabardan oldin"
+      - "Oxirgi DATA frame'ining ichida, protobuf xabaridan keyingi baytlarda"
+      - "Javob oxiridagi trailers HEADERS frame'ida keladi (END_STREAM bayrog'i bilan)"
+      - "Stream oxirida server yuboradigan alohida RST_STREAM frame'ining kodida"
     answer: 2
     explain: "Javob: HEADERS (`:status 200`, `content-type`), DATA (xabar), so'ng trailers HEADERS frame'i END_STREAM bilan, unda `grpc-status`. Status OK bo'lganda ham trailers'da yuboriladi. Birinchi HEADERS'da status yo'q, chunki server natijani ishlov tugagach biladi; RST_STREAM esa framing buzilganda yoki bekor qilishda ishlatiladi."
   - q: "Serverda `GetPosition` qurilma topilmadi (NOT_FOUND). nginx access log'ida va oddiy HTTP monitoringda bu so'rov qanday ko'rinadi?"
     options:
-      - "HTTP 404, chunki NOT_FOUND shunga mos"
-      - "HTTP 200: xato `grpc-status: 5` trailers'ida, HTTP status esa 200"
-      - "HTTP 500, chunki server xato qaytardi"
-      - "Hech narsa ko'rinmaydi, chunki gRPC log'lanmaydi"
+      - "HTTP 404, chunki NOT_FOUND kodi HTTP'da aynan shunga moslab yuboriladi"
+      - "HTTP 200, xatoning o'zi esa trailers'dagi `grpc-status: 5` da turadi"
+      - "HTTP 500, chunki handler xato qaytardi va bu server xatosi sanaladi"
+      - "Hech qanday status yozilmaydi, chunki xatoda stream RST_STREAM bilan uziladi"
     answer: 1
     explain: "gRPC xatosi HTTP/2 darajasida muvaffaqiyatli javob: `:status 200`, haqiqiy natija `grpc-status`da. Shu sababli HTTP status bo'yicha xato foizi gRPC trafigida deyarli doim 0 ko'rinadi; `grpc-status` bo'yicha taqsimotni alohida o'lchash kerak (proxy yoki servis metrikalarida)."
   - q: "DATA frame'dagi baytlar `00 00 00 01 2c ...` bilan boshlanadi. Bu nima?"
     options:
       - "Siqilmagan xabar, uzunligi 300 bayt (`00 00 01 2c`)"
-      - "Siqilgan xabar, uzunligi 1 bayt"
-      - "HTTP/2 frame header'i: uzunlik 0x000001"
-      - "grpc-status 300"
+      - "Siqilgan xabar, uzunligi 1 bayt, `2c` esa xabarning o'zi"
+      - "HTTP/2 frame header'i: uzunligi 1 bayt, turi `2c` bo'lgan frame"
+      - "`grpc-status` 0 va undan keyin 300 baytli xato tafsiloti"
     answer: 0
     explain: "Birinchi bayt Compressed-Flag (0: siqilmagan), keyingi to'rt bayt big-endian uzunlik: 0x0000012c = 300, undan keyin 300 bayt xabar. DATA frame'larining o'z header'i (9 bayt) bundan oldin, alohida keladi. Xabar bir necha DATA frame'iga bo'linishi yoki bitta frame'da bir nechta xabar bo'lishi mumkin."
   - q: "Mijoz `grpc-timeout: 250m` yubordi. Bu nimani anglatadi va server ichki servisga chaqirganda nima qilishi kerak?"
     options:
-      - "Mutlaq vaqt: soat 02:50 gacha; ichki servisga o'sha qiymatni o'zgartirmay uzatadi"
-      - "250 mikrosekund; ichki servisga ham 250 mikrosekund beradi"
-      - "250 soniya; ichki servisga qiymat berilmaydi"
-      - "Nisbiy muddat 250 millisekund; sarflangan vaqtni ayirib, qolganini ichki chaqiruvga yangi `grpc-timeout` qilib beradi"
+      - "Mutlaq vaqt chegarasi: ichki servisga o'sha qiymatni o'zgartirmay uzatadi"
+      - "250 mikrosekund muddat: ichki servisga ham to'liq 250 mikrosekund beradi"
+      - "250 minut muddat: bu faqat shu hop'ga tegishli, ichki chaqiruvga o'tmaydi"
+      - "Nisbiy 250 ms: ichki chaqiruvga sarflanganini ayirib, qolganini beradi"
     answer: 3
     explain: "Birliklar: H soat, M minut, S soniya, m millisekund, u mikrosekund, n nanosekund; qiymat 8 raqamgacha. `grpc-timeout` nisbiy muddat, shuning uchun har hop o'z sarfini ayirib qolganini uzatadi (deadline tarqalishi), aks holda ichki chaqiruv zanjirning umumiy muddatidan uzoq ishlab ketadi."
   - q: "10 ta gRPC mijoz pod'i 3 ta server pod'iga L4 (TCP) load balancer orqali ulanadi. Bir server pod'i ortiqcha yuklanib qoladi. Eng ehtimolli sabab?"
     options:
-      - "gRPC ulanish ochilganda bitta server tanlanadi, mijozning barcha chaqiruvlari shu HTTP/2 ulanishining stream'lari sifatida o'sha serverga ketadi"
-      - "L4 balanslagich har chaqiruvni alohida ko'radi va tasodifiy tanlaydi"
-      - "gRPC faqat bitta serverga ulana oladi"
-      - "protobuf xabarlari bitta server'ga mo'ljallangan"
+      - "Har mijozning hamma chaqiruvlari bitta ulanishda o'sha bitta serverga ketadi"
+      - "L4 balanslagich har gRPC chaqiruvini alohida ko'rib, tasodifiy pod'ga yuboradi"
+      - "gRPC mijozi L4 balanslagich ortida ro'yxatdagi birinchi pod'gagina ulana oladi"
+      - "protobuf xabarlarining hajmi turlicha, L4 esa ularni hajmiga qarab taqsimlaydi"
     answer: 0
     explain: "L4 balanslagich TCP ulanishini taqsimlaydi, ichidagi HTTP/2 stream'larni ko'rmaydi. RFC 9113 mijoz bitta host uchun bitta ulanish ochishini kutadi, gRPC esa barcha chaqiruvlarni shu ulanishda multiplekslaydi, shuning uchun ulanish tanlangan serverga 'yopishadi'. Yechim: L7 (HTTP/2 tushunadigan) balanslagich yoki mijoz tomonida balanslash."
   - q: "`DEADLINE_EXCEEDED` olgan mijoz to'lovni yaratuvchi chaqiruvni avtomatik qayta yuboradi. Nima uchun bu xavfli?"
     options:
-      - "Xavfli emas: gRPC dublikatlarni o'zi bostiradi"
-      - "Muddat tugagan chaqiruv serverda allaqachon bajarilgan bo'lishi mumkin; gRPC chaqiruvni idempotent deb hisoblamaydi va dublikat bostirmaydi"
-      - "DEADLINE_EXCEEDED faqat mijoz xatosi, serverga hech narsa yetmagan"
-      - "Qayta yuborish har doim yangi HTTP/2 ulanishini talab qiladi"
+      - "Xavfli emas: gRPC stream ID bo'yicha takroriy chaqiruvlarni serverda o'zi bostiradi"
+      - "Chaqiruv serverda bajarilgan bo'lishi mumkin, gRPC esa dublikatlarni bostirmaydi"
+      - "Muddat tugadi degani server hech narsa olmagan, xavf faqat ortiqcha trafikda"
+      - "Qayta yuborish yangi ulanish talab qiladi, eski ulanishdagi to'lov esa yo'qoladi"
     answer: 1
     explain: "Status kodlari hujjati: holatni o'zgartiruvchi operatsiyada serverdan muvaffaqiyatli javob kechikib, muddat tugagandan keyin kelsa ham DEADLINE_EXCEEDED qaytishi mumkin. Protokol hujjati chaqiruvlar aniq belgilanmasa idempotent emas deydi va dublikat bostirish mexanizmi yo'q. Retry faqat idempotent chaqiruvlar yoki idempotency kaliti bilan."
 task:

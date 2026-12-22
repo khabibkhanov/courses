@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Servisingiz har tunda 2-3 daqiqa tinch turgandan keyingi birinchi so'rovda ba'zan 'read ECONNRESET' oladi, req.reusedSocket true, qayta urinsa o'tadi. tcpdump'da klientning so'rov segmentiga serverdan RST qaytgani ko'rinadi. Eng ehtimolli sabab nima?"
     options:
-      - "Server ortiqcha yuklangan va yangi ulanishlarni rad etyapti"
-      - "Pool'dagi bo'sh ulanishni server idle timeout'i tufayli yopgan, klient esa FIN yetib kelmasdan oldin shu ulanishga so'rov yozgan"
-      - "DNS javobi eskirgan va klient noto'g'ri IP ga ulanyapti"
-      - "TCP keepalive probe'lari serverga yetmayapti"
+      - "Server ortiqcha yuklangan va tinch davrdan keyin yangi ulanishlarni rad etyapti"
+      - "Server bo'sh ulanishni yopgan, klient FIN kelmasdan unga so'rov yozgan"
+      - "DNS javobi tunda eskirib qolgan va klient so'rovni noto'g'ri IP'ga yuboryapti"
+      - "TCP keepalive probe'lari serverga yetmay, klient ulanishni o'zi reset qilyapti"
     answer: 1
     explain: "RST faqat yopilgan (yoki mavjud bo'lmagan) socket'ga ma'lumot kelganda qaytadi. reusedSocket true: so'rov pool'dan olingan eski ulanishda ketgan. Yangi ulanishlarni rad etish connect bosqichida ECONNREFUSED beradi, noto'g'ri IP esa umuman boshqa xato. Keepalive probe'lari bu holatda ishtirok etmaydi: ulanish idle'da bo'lgan va server uni ilova darajasida yopgan."
   - q: "Server Keep-Alive tavsiyasi yubormaydi va idle ulanishni 5000 ms dan keyin yopadi. Klient-server RTT 100 ms. Agent'ning timeout qiymati qaysi biri xavfsiz?"
     options:
-      - "5000 ms: ikki tomon teng bo'lsa poyga bo'lmaydi"
-      - "5100 ms: RTT ni qo'shish kerak"
-      - "6000 ms: klient serverdan keyinroq yopsa yaxshi"
-      - "4000 ms: server timeout'idan kamida RTT va zaxira qadar qisqa"
+      - "5000 ms: ikki tomonda timeout teng bo'lsa, poyga yuzaga kelmaydi"
+      - "5100 ms: server timeout'iga bitta RTT qo'shib, kechikishni qoplash"
+      - "6000 ms: klient serverdan keyinroq yopsa, FIN bemalol yetib keladi"
+      - "4000 ms: server timeout'idan RTT va zaxira qadar qisqaroq"
     answer: 3
     explain: "Xavfli oyna server yopishidan RTT oldin boshlanib, FIN klientga yetguncha davom etadi. Klient ulanishni server yopishidan kamida RTT oldin o'zi yopishi kerak, shuning uchun C <= T - RTT va yana zaxira. 5000, 5100 va 6000 hammasi oyna ichiga yoki undan keyinga tushadi: klient server yopgandan keyin ham ulanishni pool'da saqlaydi."
   - q: "Server idle ulanishga FIN yubordi va FIN klientga yetib keldi. Shundan keyin klient Agent orqali yangi so'rov yubordi. Node.js v22.23.5 da nima bo'ladi?"
     options:
-      - "ECONNRESET: FIN kelganini Agent bilmaydi"
-      - "So'rov muvaffaqiyatli o'tadi, chunki TCP half-close ruxsat beradi"
-      - "Agent so'rov yuborilmasdan oldin socket'ni pool'dan chiqarib tashlaydi va yangi ulanish ochadi"
-      - "EPIPE: yopilgan socket'ga yozib bo'lmaydi"
+      - "ECONNRESET: Agent FIN kelganini bilmaydi va so'rovni shu socket'ga yozadi"
+      - "So'rov shu socket'da o'tadi: half-close serverga javob qaytarishga ruxsat beradi"
+      - "Agent bu socket'ni so'rovdan oldin pool'dan chiqarib, yangi ulanish ochadi"
+      - "EPIPE: FIN kelgan socket'ga yozib bo'lmaydi va so'rov darhol xato oladi"
     answer: 2
     explain: "FIN kelgan socket'da o'qish tugaganligi (EOF) kutilayotgan o'qish sifatida ko'rinadi. Agent socket'ni berishdan oldin hasPendingRead tekshiradi va 'zaharlangan' socket'ni yo'q qiladi. Faqat FIN hali yo'lda bo'lgan oyna xavfli. ECONNRESET va EPIPE shu oynada yoki xato ulanishlarda chiqadi."
   - q: "new http.Agent({ keepAlive: true, maxSockets: 2 }) orqali bir vaqtda 6 ta so'rov yuborildi. Server har biriga 100 ms da javob beradi. Nima kuzatiladi?"
     options:
-      - "6 ta TCP ulanish ochiladi, 2 tasi bir vaqtda faol"
-      - "2 ta TCP ulanish, 4 ta so'rov agent.requests navbatida kutadi va ulanishlar qayta ishlatiladi"
-      - "2 ta so'rov bajariladi, qolgan 4 tasi ECONNREFUSED bilan tugaydi"
-      - "6 ta ulanish ochiladi, lekin bo'sh ulanishlar maxFreeSockets bo'yicha yopiladi"
+      - "6 ta TCP ulanish ochiladi, lekin bir vaqtda faqat 2 tasi ma'lumot uzatadi"
+      - "2 ta ulanish ochiladi, 4 ta so'rov navbatda kutib, ularni qayta ishlatadi"
+      - "2 ta so'rov bajariladi, qolgan 4 tasi esa darhol ECONNREFUSED bilan tugaydi"
+      - "6 ta ulanish ochiladi, keyin ortiqchalari maxFreeSockets bo'yicha yopiladi"
     answer: 1
     explain: "maxSockets har origin uchun bir vaqtdagi socket sonini cheklaydi, ortiqcha so'rovlar agent.requests navbatida kutadi va bo'shagan socket'ga o'tadi. Xato bermaydi. Laboratoriyada shunday: 12 so'rov 2 ta ulanishda, umumiy vaqt 600 ms."
   - q: "To'lov provayderiga POST /charges yuborildi, 'socket hang up' (ECONNRESET), req.reusedSocket true. Servis avtomatik qayta yuborishi kerakmi?"
     options:
-      - "Ha, reusedSocket true bo'lsa so'rov serverga yetmagan, doim xavfsiz"
-      - "Yo'q, hech qachon qayta yubormaslik kerak"
-      - "Faqat idempotent bo'lsa (yoki Idempotency-Key bilan): Node so'rov serverga yetganmi yoki yo'qmi bilmaydi, POST o'zi idempotent emas"
-      - "Ha, lekin avval agent.destroy() qilish shart"
+      - "Ha: reusedSocket true bo'lsa, so'rov serverga yetmagan va takrorlash xavfsiz"
+      - "Yo'q: socket hang up so'rov bajarilganini bildiradi, Idempotency-Key ham yordamsiz"
+      - "Faqat idempotent bo'lsa (Idempotency-Key): server so'rovni ko'rgan bo'lishi mumkin"
+      - "Ha, lekin avval agent.destroy() qilib, so'rovni yangi ulanishda yuborish shart"
     answer: 2
     explain: "RFC 9112 9.3.1 qayta urinish shartlarini HTTP semantikasiga (idempotent metodlar) havola qiladi. Poyga holatida odatda server so'rovni ko'rmagan, lekin 'socket hang up' server so'rovni qabul qilib, javob berishdan oldin yopilganda ham chiqadi. POST uchun Idempotency-Key kabi mexanizmsiz qayta yuborish ikki marta to'lovga olib kelishi mumkin."
   - q: "Quyidagilardan qaysi biri to'g'ri? 'new http.Agent()' va 'http.globalAgent' (Node.js v22)"
     options:
-      - "Ikkalasida ham keepAlive true va timeout 5 soniya"
-      - "new http.Agent() da keepAlive false (har so'rovga yangi ulanish), globalAgent da keepAlive true va socket timeout 5000 ms"
-      - "Ikkalasida ham keepAlive false, faqat fetch() ulanishni qayta ishlatadi"
-      - "new http.Agent() da keepAlive true, lekin maxSockets 1"
+      - "Ikkalasida ham keepAlive true va socket timeout bir xil, ya'ni 5000 ms"
+      - "new Agent() da keepAlive false, globalAgent'da esa true va timeout 5000 ms"
+      - "Ikkalasida ham keepAlive false: ulanishni faqat fetch() qayta ishlata oladi"
+      - "new Agent() da keepAlive true, maxSockets 1; globalAgent'da keepAlive false"
     answer: 1
     explain: "Hujjatga ko'ra yangi Agent'da keepAlive default false, maxSockets Infinity. globalAgent esa v19 dan keep-alive yoqilgan va timeout 5 soniya. Shu sababli http.get() ni agent bermasdan chaqirsangiz ulanish qayta ishlatiladi, new http.Agent() ni sozlamasdan ishlatsangiz yo'q."
 task:

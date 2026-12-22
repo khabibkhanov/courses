@@ -12,18 +12,18 @@ sources:
 quiz:
   - q: "Ousterhout bo'yicha interfeys kommenti va implementatsiya kommentining asosiy farqi nima?"
     options:
-      - "Interfeys kommenti uzunroq bo'ladi"
-      - "Interfeys kommenti faqat public metodlarga yoziladi, implementatsiya kommenti esa private'larga"
-      - "Interfeys kommenti modulni ishlatish uchun nima bilish kerakligini aytadi, implementatsiya kommenti esa ichida nima va nega qilinayotganini tushuntiradi"
-      - "Farqi yo'q, ikkalasi ham bir xil"
+      - "Interfeys kommenti doim uzunroq bo'ladi, chunki u butun modulni boshdan-oxir batafsil bayon qiladi"
+      - "Interfeys kommenti public metodlarga, implementatsiya kommenti esa faqat private metodlarga yoziladi"
+      - "Interfeys kommenti ishlatish uchun kerakli narsani, ikkinchisi ichki \"nima va nega\"ni aytadi"
+      - "Interfeys kommenti kod qanday ishlashini, implementatsiya kommenti esa uni kim chaqirishini aytadi"
     answer: 2
     explain: "Interfeys kommenti foydalanuvchi uchun: xatti-harakat, argumentlar, qaytariladigan qiymat, yon ta'sirlar, xatolar, cheklovlar. U implementatsiya detallarini aytmasligi kerak. Implementatsiya kommenti esa kodni o'zgartiradigan odam uchun."
   - q: "Funksiya uchun interfeys kommenti yozmoqchisiz, lekin u juda uzun va chalkash chiqyapti. Ousterhout buni qanday talqin qiladi?"
     options:
-      - "Komment yozish mahoratingiz past"
-      - "Bu interfeys juda murakkab ekanining belgisi: dizaynni soddalashtirish haqida o'ylash kerak"
-      - "Kommentni bir nechta qisqa kommentga bo'lish kerak"
-      - "Kommentsiz qoldirish kerak"
+      - "Komment yozish mahoratingiz sust: texnik yozuvni mashq qilish kerakligining belgisi"
+      - "Bu interfeys haddan tashqari murakkabligining belgisi: dizaynni soddalashtirishni o'ylash kerak"
+      - "Matn shaklida muammo bor: uni har bir parametrga alohida qisqa kommentlarga bo'lish kerak"
+      - "Bu funksiyani so'z bilan ifodalab bo'lmaydi: kommentsiz qoldirib, kodga tayanish kerak"
     answer: 1
     explain: "Ousterhout kommentni dizayn sifatining indikatori deb biladi. Agar oddiy va to'liq interfeys kommentini yozish qiyin bo'lsa, ko'pincha muammo kommentda emas, interfeysda: u juda ko'p narsani ochib beradi yoki aralash mas'uliyatga ega."
   - q: "TSDoc'da parametr hujjati qaysi ko'rinishda yoziladi?"
@@ -36,18 +36,18 @@ quiz:
     explain: "TSDoc'da parametr nomidan keyin defis va tavsif keladi. Tip `{string}` ko'rinishida yozilmaydi, chunki TypeScript'da tip imzoning o'zida bor. `{type}` sintaksisi JS fayllaridagi JSDoc uchun."
   - q: "Quyidagi interfeys kommentida qaysi muammo bor?\n\n```ts\n/**\n * Redis'dagi `fuel:<vehicleId>` kalitini o'qiydi, topilmasa Postgres'dagi\n * fuel_readings jadvalidan oxirgi qatorni oladi.\n */\nexport function getCurrentFuelLevel(vehicleId: string): Promise<number>\n```"
     options:
-      - "U implementatsiya detallarini (Redis kaliti, jadval nomi) ochib beradi, lekin chaqiruvchiga kerakli narsani (birlik, ma'lumot yo'q bo'lsa nima bo'ladi) aytmaydi"
-      - "U juda qisqa"
-      - "U ingliz tilida emas"
-      - "Muammo yo'q, komment to'liq"
+      - "Ichki detallarni (Redis, jadval) ochadi, lekin birlik va ma'lumot yo'q holatini aytmaydi"
+      - "U juda qisqa: Redis TTL qiymati va SQL so'rovining to'liq matni ham yozilishi kerak edi"
+      - "U ingliz tilida emas: public funksiyalarning interfeys kommenti inglizcha yozilishi shart"
+      - "Muammo yo'q: ma'lumot qayerdan olinishi aytilgan, chaqiruvchiga aynan shu kerak bo'ladi"
     answer: 0
     explain: "Interfeys kommenti abstraksiyani tasvirlashi kerak, implementatsiyani emas. Keshlash strategiyasi o'zgarsa, komment yolg'onga aylanadi. Chaqiruvchi esa birlik (litr? foiz?) va ma'lumot yo'q holatini bilishi kerak."
   - q: "Ousterhoutning \"kommentni birinchi yozing\" tavsiyasining asosiy foydasi nima?"
     options:
-      - "Kod tezroq yoziladi, chunki komment shablon vazifasini bajaradi"
-      - "Kommentlar keyinchalik o'chiriladi"
-      - "Komment yozish dizayn vositasiga aylanadi: abstraksiyani so'z bilan aniq ifodalab bo'lmasa, implementatsiyadan oldin buni sezasiz"
-      - "Code review talab qilinmaydi"
+      - "Kod tezroq yoziladi, chunki tayyor komment implementatsiyaga shablon bo'lib xizmat qiladi"
+      - "Kommentlar vaqtinchalik reja bo'lib qoladi va kod tayyor bo'lgach bemalol o'chiriladi"
+      - "Komment dizayn vositasiga aylanadi: yomon abstraksiyani implementatsiyadan oldin sezasiz"
+      - "Code review'ga ehtiyoj qolmaydi, chunki dizayn kommentda oldindan tasdiqlab bo'lingan"
     answer: 2
     explain: "Ousterhout uchun kommentni oldin yozish - bu dizayn bosqichi. Abstraksiya nimaligini yozishga urinish uning yaxshi yoki yomonligini erta ko'rsatadi. Bundan tashqari, kod tugagandan keyin yoziladigan kommentlar ko'pincha umuman yozilmaydi yoki shoshilinch yoziladi."
   - q: "Qaysi TSDoc tegi IDE'da metodni ustidan chizilgan holda ko'rsatadi va eskirganini bildiradi?"

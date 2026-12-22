@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "15 soniyalik scrape. t=100s da [1m] oyna (40, 100] ichida to'rt namuna: 45s=12, 60s=14, 75s=20, 90s=26. increase(x[1m]) 14 emas, 18.67 chiqdi. Nega?"
     options:
-      - "Prometheus har doim natijani 4/3 ga ko'paytiradi"
-      - "Counter reset topilgan va oldingi qiymat qo'shilgan"
-      - "Birinchi va oxirgi namuna oyna chetlariga to'liq tushmagani uchun natija chetlarga cho'ziladi: (45 + 5 + 10) / 45 koeffitsienti (chetlar 1.1 x o'rtacha interval chegarasidan kichik)"
-      - "increase soniyalarni emas, scrape soniga ko'paytiradi"
+      - "Prometheus `increase` natijasini har doim doimiy 4/3 koeffitsientiga ko'paytiradi"
+      - "Counter reset topilgan va reset'dan oldingi qiymat natijaga qo'shib yuborilgan"
+      - "Natija namunalar qamramagan oyna chetlariga ekstrapolyatsiya qilinadi"
+      - "`increase` o'sishni soniyalarga emas, oynadagi scrape'lar soniga ko'paytiradi"
     answer: 2
     explain: "Natija oyna qamrab olmagan qismga (5 soniya boshida, 10 soniya oxirida) shu o'rtacha tezlikda cho'ziladi. Ikkala masofa 1.1 x 15 = 16.5 dan kichik, shuning uchun to'liq cho'zish: 14 x 60 / 45 = 18.67. Koeffitsient doimiy emas, namunalar joylashuviga bog'liq; reset bu yerda yo'q (qiymatlar o'sgan)."
   - q: "Ikki pod, bittasi restart bo'ldi. Dashboard'dagi umumiy tezlik uchun qaysi ifoda to'g'ri?"
     options:
-      - "sum(rate(x_total[1m])): har qatorda rate reset'ni alohida tuzatadi, keyin yig'iladi"
-      - "rate(sum(x_total)[1m:15s]): avval yig'ib, keyin rate"
-      - "sum(x_total): counter qiymatlarining yig'indisi o'zi tezlikni beradi"
-      - "irate(sum(x_total)[1m:15s]): tezroq hisoblaydi"
+      - "`sum(rate(x_total[1m]))`: avval har qatorda `rate`, keyin yig'indi"
+      - "`rate(sum(x_total)[1m:15s])`: avval yig'indi, keyin `rate`"
+      - "`sum(x_total)`: counter'lar yig'indisining o'zi tezlik bo'ladi"
+      - "`irate(sum(x_total)[1m:15s])`: avval yig'indi, keyin `irate`"
     answer: 0
     explain: "Restart bo'lgan pod'ning qiymati pastga tushadi. Avval yig'ilsa, jamlangan qiymat pasayadi va rate buni butun jamlangan counter'ning reset'i deb o'qib natijani oshirib yuboradi (laboratoriyada 2.11 ga qarshi 1.33). sum(x_total) tezlik emas, jami qiymat. Qoida: avval rate, keyin sum."
   - q: "Alert: irate(errors_total[5m]) > 0.1 tez-tez yonib o'chadi, hamma pod'da xatolar sekin o'sadi. Eng to'g'ri chora?"
     options:
-      - "Oynani [5m] dan [30m] ga kattalashtirish; irate shunda silliqlanadi"
-      - "scrape_interval'ni 1 soniyaga tushirish"
-      - "for: 0s qo'yish"
-      - "irate o'rniga rate ishlatish: irate oynadagi faqat oxirgi ikki namunaga qaraydi, shuning uchun oyna kattalashsa ham shovqinli qoladi"
+      - "Oynani `[5m]`dan `[30m]`ga kattalashtirish: shunda `irate` qiymati silliqlanadi"
+      - "`scrape_interval`ni 1 soniyaga tushirish: zich namunada `irate` tebranmaydi"
+      - "Alert'da `for: 0s` qo'yish: shunda qisqa sakrashlar alert'ni o'chirib yoqmaydi"
+      - "`rate` ishlatish: `irate` faqat oxirgi ikki namunaga qaraydi va shovqinli bo'ladi"
     answer: 3
     explain: "irate oynani faqat oxirgi ikki namunani topish uchun ishlatadi, oynani kattalashtirish uni silliqlamaydi. Alert va sekin o'zgaruvchan counter'lar uchun hujjat rate'ni tavsiya qiladi: u butun oyna bo'yicha o'rtacha tezlikni beradi. 1 soniyalik interval faqat shovqin va yukni oshiradi."
   - q: "Prometheus o'zi 10 daqiqa o'chiq turgan paytda target o'ldi (staleness marker yozilmadi). Prometheus qayta yoqilgach, instant query oxirgi namunani qancha vaqt ko'rsatadi?"
     options:
-      - "Abadiy, qiymat o'zgarmaguncha"
-      - "Oxirgi namunadan keyin lookback delta (default 5 daqiqa) davomida, so'ng qator natijadan tushadi"
-      - "Darhol yo'qoladi: Prometheus qayta yoqilganda hamma qatorlar tozalanadi"
-      - "Bir scrape interval davomida"
+      - "Cheksiz: marker yozilmagani uchun oxirgi qiymat yangisi kelguncha turadi"
+      - "Oxirgi namunadan keyin lookback delta (default 5 daqiqa) davomida ko'rsatadi"
+      - "Ko'rsatmaydi: Prometheus qayta yoqilganda eski qatorlarni tozalaydi"
+      - "Oxirgi namunadan keyin bitta `scrape_interval` davomida ko'rsatadi xolos"
     answer: 1
     explain: "Marker bo'lmasa instant selector (t - 5m, t] oynadagi oxirgi namunani oladi; namuna oynadan chiqqach qator yo'qoladi. Laboratoriyada b qatori (oxirgi namuna 45s) t=344 gacha ko'rindi va t=345 da yo'q bo'ldi. Marker bo'lsa qator darhol yo'qoladi."
   - q: "errors_total{code='500'} / requests_total bo'sh qaytadi. Qaysi sabab va qaysi tuzatish to'g'ri?"
     options:
-      - "Prometheus bo'linishni qo'llab-quvvatlamaydi; recording rule kerak"
-      - "Nisbat uchun faqat sum() ishlaydi"
-      - "Qatorlar juftlanmaydi: chapda code label'i bor, o'ngda yo'q. ignoring(code) yoki on(...) bilan juftlash label'larini belgilash va kerak bo'lsa tomonlardan birini sum without (code) bilan jamlash kerak"
-      - "Metrika nomlari bir xil bo'lishi kerak"
+      - "Prometheus ikki vektorni bo'la olmaydi: nisbatni recording rule bilan hisoblash kerak"
+      - "Bo'lish `sum()` ichida ishlaydi: ikkala tomonni `sum by (code)` bilan o'rash kifoya"
+      - "Label'lar juftlanmaydi: `ignoring(code)` yoki `on(...)` va jamlash kerak"
+      - "Ikki metrika nomi har xil: juftlanish uchun `requests_total`ga bir xil nom berish kerak"
     answer: 2
     explain: "Default juftlash barcha label'lar (nomdan tashqari) bir xil bo'lishini talab qiladi. Chapda code=500 bor, o'ngda code yo'q (yoki boshqa qiymat): juft yo'q, natija bo'sh. ignoring(code) va jamlash buni hal qiladi. Nomlar farqli bo'lishi normal: nom juftlashda hisobga olinmaydi."
   - q: "Grafana'da rate(jobs_total[1m]) step=5m bilan chizilgan. 30 soniyalik portlash grafikda ko'rinmadi, lekin loglarda bor. Sabab?"
@@ -120,7 +120,7 @@ task:
   solutionNotes: |
     - Reset'ni qo'shni juftliklarda tekshiring: `samples[i][1] < samples[i - 1][1]` bo'lsa oldingi qiymat qo'shiladi, butun ro'yxat bo'ylab. Faqat birinchi va oxirgi qiymatni solishtirish reset'ni ko'rmaydi.
     - Chegara tekshiruvi qat'iy: `toStart >= 1.1 x avg` bo'lsa `avg / 2`. Chegaraning o'zi ham "uzoq" hisoblanadi. Nolga cheklash chegara qoidasidan keyin ishlaydi va faqat `toStart` ga tegadi.
-    - Bo'lish `sampled` ga, yaʼni birinchi va oxirgi namuna orasidagi vaqtga: oyna uzunligiga emas. `rate` ni olish uchun natijani oyna soniyalariga bo'ling.
+    - Bo'lish `sampled` ga, ya'ni birinchi va oxirgi namuna orasidagi vaqtga: oyna uzunligiga emas. `rate` ni olish uchun natijani oyna soniyalariga bo'ling.
     - Haqiqiy Prometheus'da vaqt millisekundda va manba kodi shu algoritmni `extrapolatedRate` funksiyasida bajaradi. `histogram` va `native histogram` namunalari boshqa yo'lda.
   checklist:
     - "Reset hamma qo'shni juftliklarda tekshiriladi va oldingi qiymat qo'shiladi"

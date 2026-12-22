@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Ofisda 10 Mbit/s kanal orqali zaxira yuklanayotganda `ping` 7 ms dan 94 ms ga chiqdi, kanal esa to'liq band. Darsdagi real tajribaga ko'ra bu nimani anglatadi?"
     options:
-      - "Kanalning bandwidth'i yetishmayapti, uni oshirish kerak"
-      - "Yo'lda paketlar ko'p yo'qolyapti, shuning uchun ping uzayyapti"
-      - "Link'dagi katta navbat to'lgan: paketlar bufer ichida kutyapti, bandwidth esa yetarli edi"
-      - "`ping` ICMP'ni TCP'dan past ustuvorlik bilan yuboradi, shuning uchun u sekinlashadi"
+      - "Kanalning bandwidth'i yetishmayapti: uni oshirsangiz ping yana 7 ms bo'ladi"
+      - "Yo'lda paketlar ko'p yo'qolyapti va qayta yuborishlar tufayli ping uzayyapti"
+      - "Link oldidagi katta navbat to'lgan: paketlar, jumladan ping, buferda kutyapti"
+      - "`ping` ICMP'si TCP'dan past ustuvorlikda yuborilgani uchun sekinlashyapti"
     answer: 2
     explain: "Throughput link tezligi bilan cheklangan va u hamma holatda bir xil, o'sgan narsa kutish: `kechikish = navbatdagi baytlar * 8 / tezlik`. Katta `limit` bilan `ss -ti` da `rtt` 101 ms, `minrtt` esa 0.029 ms edi. Bandwidth oshirilsa yuklash uni ham to'ldiradi. Yo'qolish aksincha kichik buferda ko'proq; ICMP alohida ustuvorlikka ega emas, u oddiy paketlar bilan bir navbatda turadi."
   - q: "Simulyatsiyada navbat 20 paketdan 300 ga oshirilganda throughput 9.6 Mbit/s da qoldi, `srtt` esa 33 ms dan 228 ms ga o'sdi, tashlangan paketlar 26 dan 160 ga o'tdi. Nega katta bufer yo'qolishni kamaytirmadi?"
     options:
-      - "Reno yo'qolishgacha cwnd'ni oshiradi, shuning uchun navbat qancha katta bo'lsa, to'lguncha o'sish shuncha uzoq davom etadi"
-      - "Katta navbat paketlarni sekinroq qayta ishlaydi va ko'proq tashlaydi"
-      - "Simulyator katta navbatda ko'proq tasodifiy yo'qolish qo'shadi"
-      - "Navbat ko'paygani sari link tezligi kamayadi"
+      - "Reno yo'qolishgacha cwnd'ni oshiradi: katta navbat faqat to'lishni kechiktiradi"
+      - "Katta navbat paketlarni sekinroq qayta ishlaydi va shu sababli ko'proq tashlaydi"
+      - "Simulyator katta navbatda paketlarga ko'proq tasodifiy yo'qolish qo'shib boradi"
+      - "Navbat uzaygani sari link tezligi kamayadi va ortiqcha paketlar tashlanadi"
     answer: 0
     explain: "Loss-based congestion control signalni faqat navbat to'lganda oladi. Bufer katta bo'lsa, cwnd uzoqroq o'sadi, kechikish ham shuncha uzoq yig'iladi, yo'qolish esa baribir bir marta sodir bo'ladi. Link tezligi navbatga bog'liq emas, simulyatorda esa tasodifiy yo'qolish ulangan emas."
   - q: "Sojourn time 3 ms va 20 ms orasida tebranadi, lekin har 60 ms da kamida bir paket 5 ms dan past kutish bilan o'tadi. CoDel (TARGET 5 ms, INTERVAL 100 ms) nima qiladi?"
     options:
-      - "Birinchi 20 ms lik paketdayoq tashlay boshlaydi"
-      - "Tashlamaydi: eng kichik sojourn time INTERVAL ichida TARGET dan pastga tushayapti, bu burst, standing queue emas"
-      - "Navbat uzunligi 1 MTU dan katta bo'lgani uchun har 100 ms da bitta paket tashlaydi"
-      - "Faqat ECN paketlarni belgilaydi, boshqalarini tashlaydi"
+      - "Birinchi 20 ms lik paketdayoq tashlay boshlaydi: TARGET oshib ketdi"
+      - "Tashlamaydi: INTERVAL ichida minimum TARGET dan past, bu standing queue emas"
+      - "Navbatda 1 MTU dan ortiq bayt borligi uchun har 100 ms da bir paket tashlaydi"
+      - "ECN paketlarni belgilaydi, qolganlarini esa 5 ms dan oshishi bilan tashlaydi"
     answer: 1
     explain: "CoDel eng kichik (minimum) sojourn time'ga qaraydi va faqat u butun INTERVAL davomida TARGET dan yuqori tursa, tashlashni boshlaydi. Bu burst'larni jazolamaslik uchun. Navbat uzunligi shartiga emas, vaqtga qaraydi; ECN esa tashlash o'rniga belgilash usuli, tashlash qarorini o'zgartirmaydi."
   - q: "`tcpdump` da `Flags [SEW]` bilan boshlanuvchi SYN, javobda `Flags [S.E]` ko'rindi, keyingi data paketlarda `tos 0x2,ECT(0)`. Bu ulanishda nima kelishilgan?"
     options:
-      - "Yo'lda tiqilish bor: router CE belgisini qo'ygan"
-      - "Ulanish ECN'ni ishlatmaydi: faqat `S.E` ECN'dan voz kechishni bildiradi"
-      - "Mijoz ikki marta SYN yuborgan, server esa ikkinchisiga javob bergan"
-      - "Ikkala tomon ECN'ni yoqishga rozi bo'lgan; yuboruvchi data paketlarni ECT(0) bilan yubormoqda, tiqilish belgisi (CE) yo'q"
+      - "Yo'lda tiqilish bor: router CE belgisini qo'ygan va yuboruvchi sekinlashishi kerak"
+      - "Ulanish ECN'ni ishlatmaydi: SYN-ACK'dagi `S.E` serverning ECN'dan voz kechishi"
+      - "Mijoz SYN'ni ikki marta yuborgan, server esa ikkinchi nusxasiga javob qaytargan"
+      - "Ikkala tomon ECN'ga rozi bo'lgan; data ECT(0) bilan ketyapti, CE belgisi yo'q"
     answer: 3
-    explain: "SYN dagi `E` va `W` (`ECE`, `CWR`) bilan mijoz ECN so'raydi, SYN-ACK dagi `E` bilan server rozi bo'ladi. Data paketlardagi `ECT(0)` (ikkilik 10) yuboruvchi ECN-capable ekanini bildiradi; tiqilish bo'lsa bu bitlar `11` (CE) bo'lardi, ya'ni `tos 0x3`. Birinchi variant CE bilan, ikkinchisi ma'noni teskari qilgan."
+    explain: "SYN dagi `E` va `W` (`ECE`, `CWR`) bilan mijoz ECN so'raydi, SYN-ACK dagi `E` bilan server rozi bo'ladi. Data paketlardagi `ECT(0)` (ikkilik 10) yuboruvchi ECN-capable ekanini bildiradi; tiqilish bo'lsa bu bitlar `11` (CE) bo'lardi, ya'ni `tos 0x3`. Shuning uchun CE qo'yilgan degan javob xato, `S.E` ni voz kechish deb o'qish esa ma'noni teskari qiladi."
   - q: "CoDel + ECN rejimida 11 ta paket CE bilan belgilandi va yuboruvchi 11 marta cwnd'ni kamaytirdi, `retransmits` 0. Chegara 30 + ECN rejimida esa 147 ta belgi bo'ldi, lekin kamaytirish atigi 4 marta. Nega?"
     options:
-      - "Yuboruvchi ECE'ni bir oynada (bir RTT ichida) bir marta hisobga oladi, keyingi belgilar shu oyna ichida bo'lgani uchun kamaytirishga olib kelmaydi"
-      - "147 belgining ko'pchiligi yo'qolgan va yuboruvchiga yetmagan"
-      - "Chegara rejimida yuboruvchi ECN'ni o'chirib qo'ygan"
-      - "Belgi soni va kamaytirish soni har doim bir xil bo'lishi kerak, bu simulyator xatosi"
+      - "Yuboruvchi ECE'ga bir RTT'da bir marta javob beradi, zich belgilar bitta kamayish bo'ladi"
+      - "147 ta belgining ko'pchiligi yo'lda yo'qolib, ECE xabari yuboruvchiga yetib bormagan"
+      - "Chegara rejimida yuboruvchi ECN'ni o'chirib, faqat yo'qotishga javob bera boshlagan"
+      - "Belgi va kamaytirish soni aslida teng bo'lishi shart, bu farq simulyator xatosi"
     answer: 0
     explain: "RFC 3168 bo'yicha TCP bir oyna ichidagi bir nechta CE'ga bir marta javob beradi, so'ng CWR yuboradi. CoDel esa belgini kamdan-kam qo'yadi (har INTERVAL/sqrt(count) da), shuning uchun belgi va kamaytirish mos keladi. Belgilar ACK'dagi `ECE` bilan qaytariladi, yo'qolgan belgi hisoblanmaydi (jadvalda `tashlandi` 0)."
   - q: "Bitta host katta fayl yuklayapti, ikkinchisi kichik DNS so'rovlari yuboryapti. Umumiy chiqish link'ida fq_codel bo'lganda DNS so'rovlari yuklashdan kam kechikadi. Asosiy sabab nima?"
     options:
-      - "fq_codel DNS paketlarini port raqami bo'yicha taniydi va ustuvor qiladi"
-      - "fq_codel yuklash oqimining tezligini qat'iy 1 Mbit/s ga cheklaydi"
-      - "Har oqim 5-tuple xeshi bo'yicha o'z navbatiga tushadi; kam ma'lumotli oqim bo'sh (new) navbatda turadi va old navbatlardan oldin xizmat qilinadi"
-      - "DNS UDP bo'lgani uchun fq_codel uni CoDel'dan o'tkazmaydi"
+      - "fq_codel DNS paketlarini 53-port bo'yicha tanib, ularga yuqori ustuvorlik beradi"
+      - "fq_codel katta yuklash oqimining tezligini qat'iy 1 Mbit/s bilan cheklab qo'yadi"
+      - "Har oqim o'z navbatiga tushadi, kam ma'lumotli oqim esa oldinroq xizmatlanadi"
+      - "DNS UDP bo'lgani uchun fq_codel uni CoDel'dan o'tkazmay, to'g'ridan yuboradi"
     answer: 2
     explain: "fq_codel hech narsani port bo'yicha ustuvorlamaydi va tezlikni cheklamaydi: u oqimlarni ajratadi (default 1024 navbat) va yangi paydo bo'lgan navbatlarni (new ro'yxat) old navbatlardan oldin xizmat qiladi. Yuklashning o'z standing queue'si faqat o'z navbatida va o'z CoDel'i bilan boshqariladi."
   - q: "Router'ingizga fq_codel qo'ydingiz, lekin yuklash paytida ping hamon 300 ms. Provayder modemi sizning router'ingizdan oldin 50 Mbit/s tezlikda uzatadi, router esa 1 Gbit/s Ethernet bilan ulangan. Eng ehtimoliy sabab va yechim?"
     options:
-      - "Bottleneck modemda, router'ning chiqishi 1 Gbit/s, shuning uchun fq_codel navbat ko'rmaydi; chiqishni 50 Mbit/s dan biroz pastga shape qilib, navbatni router'ga ko'chirish kerak"
-      - "fq_codel faqat UDP uchun ishlaydi, shuning uchun TCP yuklash ta'sirlanmaydi"
-      - "`net.ipv4.tcp_ecn` ni 0 ga qo'yish kerak"
-      - "`quantum` ni kamaytirish kerak, shunda ping ustuvor bo'ladi"
+      - "Navbat modemda to'planyapti: chiqishni 50 Mbit/s dan sal pastga shape qilish kerak"
+      - "fq_codel faqat UDP oqimlarini boshqaradi: TCP yuklashga alohida AQM o'rnatish kerak"
+      - "ECN bufferbloat'ni kuchaytiryapti, shuning uchun `net.ipv4.tcp_ecn` ni 0 ga qo'yish kerak"
+      - "`quantum` juda katta: uni kamaytirsangiz ping paketlari ustuvor bo'lib ketadi"
     answer: 0
     explain: "AQM navbat to'planadigan joyda ishlaydi. Router 1 Gbit/s uzatadi, modem esa 50 Mbit/s: navbat modemda to'planadi va fq_codel uni ko'rmaydi. Router chiqishini bottleneck tezligidan sal pastga shape qilsa, navbat router'ga ko'chadi va fq_codel ishlay oladi. fq_codel TCP va UDP ikkalasida ishlaydi, ECN sozlamasi va quantum bu muammoni hal qilmaydi."
 task:

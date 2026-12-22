@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Heap sort'ning birinchi bosqichi, massivni max-heap'ga aylantirish, qancha vaqt oladi va nega?"
     options:
-      - "Theta(n log n): n ta element, har birini log n ga tushirish"
-      - "Theta(n^2): har element hamma boshqalar bilan solishtiriladi"
-      - "O(n): sift-down faqat ichki tugunlardan boshlanadi va ko'p tugunlar balandligi kichik, ya'ni ish sum n * h / 2^(h+1) ga teng"
-      - "O(log n): heap bitta o'tishda quriladi"
+      - "Theta(n log n): n ta elementning har biri log n qadam pastga tushadi"
+      - "Theta(n^2): har element heap'dagi barcha boshqa elementlar bilan solishtiriladi"
+      - "O(n): tugunlarning ko'pi past, sift-down ishlari yig'indisi n tartibida"
+      - "O(log n): sift-down'ni faqat ildizdan bir marta pastga bajarish yetarli"
     answer: 2
-    explain: "Barglar (tugunlarning yarmiga yaqini) allaqachon heap, ular uchun ish yo'q. Balandligi h bo'lgan tugunlar ko'pi bilan n / 2^(h+1) ta va har biri sift-down'da ko'pi bilan h qadam qiladi. Yig'indi n * sum h / 2^(h+1) <= n bo'lib, O(n) chiqadi. Birinchi variant ishonarli, lekin yuqori chegara juda qo'pol. Butun heap sort baribir O(n log n): asosiy ish n - 1 marta maksimumni olib, sift-down qilishda."
+    explain: "Barglar (tugunlarning yarmiga yaqini) allaqachon heap, ular uchun ish yo'q, sift-down faqat ichki tugunlardan boshlanadi. Balandligi h bo'lgan tugunlar ko'pi bilan taxminan n / 2^(h+1) ta va har biri sift-down'da ko'pi bilan h qadam qiladi. Yig'indi n * sum h / 2^(h+1) <= n bo'lib, O(n) chiqadi. Theta(n log n) ishonarli ko'rinadi, lekin bu yuqori chegara juda qo'pol. Butun heap sort baribir O(n log n): asosiy ish n - 1 marta maksimumni olib, sift-down qilishda."
   - q: "Heap sort eng yomon holatda ham O(n log n) va joyida, lekin amalda odatda quick sort'dan sekin. Asosiy sabab?"
     options:
-      - "Heap xotirada sakrab o'tadi (indeks 2i + 1, 2i + 2): cache'ga yomon mos, qo'shimcha taqqoslashlar ham ko'p (2 n log2 n atrofida)"
-      - "Heap sort barqaror, quick sort esa emas"
-      - "Heap sort qo'shimcha O(n) xotira ishlatadi"
-      - "Heap sort faqat sonlarni saralaydi"
+      - "Xotirada sakrab o'tadi (cache'ga yomon) va ko'proq taqqoslaydi"
+      - "Heap sort barqarorlikni saqlashga qo'shimcha vaqt sarflaydi"
+      - "Heap sort O(n) qo'shimcha xotira ajratib, unga nusxa ko'chiradi"
+      - "Heap qurish bosqichining o'zi O(n^2) bo'lib, vaqtni yeydi"
     answer: 0
-    explain: "Sift-down elementni ota-ona, bola, nevara bo'ylab pastga tushiradi: indekslar ikki baravar sakraydi va katta massivda cache miss'lar ko'payadi. Bundan tashqari har qadamda ikkita taqqoslash (ikkala bola, keyin ota-ona), shuning uchun taqqoslashlar quick sort'nikidan ko'p. Heap sort barqaror emas va joyida ishlaydi (O(1) qo'shimcha xotira): ikkinchi va uchinchi variant faktik xato."
+    explain: "Sift-down elementni ota-ona, bola, nevara bo'ylab pastga tushiradi (indekslar 2i + 1, 2i + 2): indekslar ikki baravar sakraydi va katta massivda cache miss'lar ko'payadi. Bundan tashqari har qadamda ikkita taqqoslash (ikkala bola, keyin ota-ona), shuning uchun taqqoslashlar (2 n log2 n atrofida) quick sort'nikidan ko'p. Heap sort barqaror emas va joyida ishlaydi (O(1) qo'shimcha xotira), heap qurish esa O(n)."
   - q: "Introsort nega eng yomon holatda ham O(n log n)?"
     options:
-      - "U pivotni har doim median qilib tanlaydi"
-      - "U har doim merge sort ishlatadi"
-      - "U quick sort'ning tasodifiy pivotiga tayanadi"
-      - "Quick sort rekursiya chuqurligi 2 log2 n dan oshsa, shu qismni heap sort bilan tugatadi: chegaragacha daraja boshiga O(n) va qolgan qism O(n log n)"
+      - "Pivotni har qadamda aniq median qilib, teng ikkiga bo'ladi"
+      - "Butun massivni merge sort bilan saralab, buffer'dan foydalanadi"
+      - "Tasodifiy pivot tanlab, yomon bo'linish ehtimolini nolga tushiradi"
+      - "Chuqurlik 2 log2 n dan oshsa, o'sha qismni heap sort bilan tugatadi"
     answer: 3
     explain: "Quick sort chuqurlik chegarasigacha har darajada jami O(n) ish qiladi: 2 log2 n daraja = O(n log n). Chegaradan oshgan qism yomon bo'linish belgisi, uni heap sort'ga beramiz: u eng yomon holatda ham O(m log m). Ikkalasining yig'indisi O(n log n). Tasodifiy pivot kafolat emas (faqat kutilgan vaqt), median topish alohida qimmat. Merge sort ishlatilmaydi: u O(n) xotira talab qiladi."
   - q: "Allaqachon saralangan 1 000 000 elementli massivni TimSort qancha vaqtda saralaydi?"
     options:
-      - "Theta(n log n): TimSort kirish tuzilishini ko'rmaydi"
-      - "O(n): butun massiv bitta tabiiy run, birlashtirish kerak emas, faqat n - 1 ta taqqoslash"
-      - "O(1): massiv saralangani avvaldan ma'lum"
-      - "O(n^2): insertion sort ishlatadi"
+      - "Theta(n log n): TimSort kirishning tayyor tartibini sezmaydi"
+      - "O(n): butun massiv bitta run bo'ladi, birlashtirish kerak bo'lmaydi"
+      - "O(1): massiv saralangani dvigatelga oldindan belgilab qo'yilgan"
+      - "O(n^2): bitta uzun run'da binary insertion sort ishlaydi"
     answer: 1
     explain: "TimSort massivni chapdan o'ngga skanerlaydi va saralangan (yoki qat'iy kamayuvchi, uni teskarilaydi) qismlarni run sifatida ajratadi. Hamma massiv bitta run bo'lsa, birlashtirish yo'q va ish n - 1 taqqoslash. V8 blogi ham aynan shuni aytadi: allaqachon saralangan ketma-ketlik O(n) da saralanadi. O(1) bo'lmaydi: saralanganini bilish uchun hamma elementni ko'rish kerak."
   - q: "TimSort nega faqat qo'shni run'larni birlashtiradi (masalan, A, B, C ketma-ket run'larda A bilan C ni to'g'ridan-to'g'ri emas)?"
     options:
-      - "Cache'ga yaxshi bo'lgani uchun, barqarorlik bunga bog'liq emas"
-      - "Rekursiya talab qilgani uchun"
-      - "Barqarorlik uchun: A va C ni B ni chetlab birlashtirsak, A va C dagi teng element B dagi teng element ustidan o'tib ketadi va nisbiy tartib buziladi"
-      - "Chunki qo'shni bo'lmagan run'larni birlashtirish mumkin emas"
+      - "Cache uchun: barqarorlik birlashtirish tartibiga bog'liq emas"
+      - "Rekursiv tuzilishda faqat bitta ota-onadagi run'lar ko'rinadi"
+      - "Barqarorlik uchun: aks holda teng elementlar tartibi buziladi"
+      - "Qo'shni bo'lmagan run'larni merge qilish texnik jihatdan mumkinmas"
     answer: 2
     explain: "Agar A, B, C uchalasida ham teng kalitli element bo'lsa, boshlang'ich tartib A, B, C. A bilan C ni birlashtirsak, C ning elementi B ning elementidan oldinga o'tadi. Faqat qo'shni run'lar birlashtirilsa (A+B yoki B+C), teng elementlar nisbiy tartibini saqlaydi. Cache foydasi ikkinchi darajali sabab. Mumkin emas deb bo'lmaydi: birlashtirish texnik jihatdan ishlaydi, lekin natija noto'g'ri tartibli bo'lardi."
   - q: "ECMAScript 2019 dan keyin Array.prototype.sort haqida qaysi gap to'g'ri?"
     options:
-      - "Spetsifikatsiya saralash barqaror bo'lishini talab qiladi; qaysi algoritm va qanday murakkablik ekani belgilanmagan (V8'da TimSort)"
-      - "Spetsifikatsiya TimSort ishlatilishini talab qiladi"
-      - "Spetsifikatsiya O(n log n) eng yomon vaqtni kafolatlaydi"
-      - "Saralash hali ham barqaror emas, faqat Chrome'da barqaror"
+      - "Saralash barqaror bo'lishi shart, algoritm esa belgilanmagan"
+      - "Spetsifikatsiya aynan TimSort ishlatilishini talab qiladi"
+      - "Spetsifikatsiya eng yomon holatda O(n log n) ni kafolatlaydi"
+      - "Saralash barqarorligi shart emas, u faqat Chrome'da mavjud"
     answer: 0
     explain: "ECMA-262 saralash tartibi barqaror bo'lishini talab qiladi (teng kalitlarda boshlang'ich tartib saqlanadi) va algoritmni tanlashni dvigatelga qoldiradi; MDN ham vaqt va xotira murakkabligi kafolatlanmasligini yozadi. V8 7.0 (Chrome 70) dan beri TimSort ishlatadi. Boshqa dvigatellar boshqa barqaror algoritm ishlatishi mumkin."
 task:

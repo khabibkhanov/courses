@@ -20,18 +20,18 @@ sources:
 quiz:
   - q: "`parent` 50 ms muddatli kontekst. Siz `context.WithTimeout(parent, time.Hour)` bilan bola yaratdingiz. Bolaning muddati qanday?"
     options:
-      - "1 soat, chunki bola o'z muddatini o'zi belgilaydi"
-      - "50 ms va 1 soatning yig'indisi"
-      - "50 ms: WithDeadline ota muddatidan keyingi muddatni qabul qilmaydi, ota muddati qoladi"
-      - "Kompilyatsiya xatosi"
+      - "1 soat: bola kontekst o'z muddatini otadan mustaqil belgilaydi"
+      - "1 soat 50 ms: bolaning muddati otanikiga qo'shiladi"
+      - "50 ms: bolaning muddati ota muddatidan kech bo'la olmaydi"
+      - "Kompilyatsiya xatosi: bolaga otanikidan uzun muddat berib bo'lmaydi"
     answer: 2
     explain: "WithDeadline hujjati: muddat ota muddatidan kech bo'lsa, natija semantik jihatdan otaning o'zi bilan teng. Shuning uchun bola otadan uzoq yashay olmaydi. Darsdagi misolda `cd.Equal(pd)` true chiqdi."
   - q: "Kodda `ctx, _ := context.WithTimeout(parent, 5*time.Second)` yozilgan. Muammo nima?"
     options:
-      - "cancel funksiyasi tashlab yuborilgan: kontekst muddat tugaguncha yoki ota bekor bo'lguncha resurslarini bo'shatmaydi (context leak); `go vet` lostcancel buni ushlaydi"
-      - "Hech narsa: muddat tugagach kontekst o'zi tozalanadi, cancel kerak emas"
-      - "Kompilyatsiya xatosi: `_` ga yozib bo'lmaydi"
-      - "Kontekst ishlamaydi, chunki cancel chaqirilmagan"
+      - "cancel tashlandi: resurslar muddatgacha yoki ota bekor bo'lguncha band"
+      - "Muammo yo'q: muddati bor kontekstda cancel'ni chaqirish hech qanday foyda bermaydi"
+      - "Kompilyatsiya xatosi: cancel funksiyasini `_` o'zgaruvchiga yozib bo'lmaydi"
+      - "cancel olinmagani uchun 5 soniyalik muddat umuman ishga tushmay qoladi"
     answer: 0
     explain: "Hujjat: kontekstni bekor qilish unga bog'liq resurslarni bo'shatadi, shuning uchun amal tugashi bilan cancel chaqirilishi kerak. Kontekst muddat tugaganda ishlaydi, lekin cancel'siz erta tugagan holatda resurslar muddatgacha ushlanadi. go vet: `the cancel function returned by context.WithTimeout should be called, not discarded, to avoid a context leak`."
   - q: "`ctx, cancel := context.WithCancelCause(parent); cancel(errShutdown)`. `ctx.Err()` va `context.Cause(ctx)` nima qaytaradi?"
@@ -44,26 +44,26 @@ quiz:
     explain: "Err() tarkibi o'zgarmaydi, bekor qilish uchun context.Canceled yoki DeadlineExceeded qaytaradi (eski kod buzilmaydi). Sababni Cause() beradi. Darsdagi misolda aynan shu chiqdi."
   - q: "HTTP handler javob yozadi va oldin `go publish(r.Context(), ...)` bilan fon ishi ishga tushirgan edi. Javobdan keyin nima bo'ladi?"
     options:
-      - "Fon ishi so'rov kontekstidan mustaqil, normal tugaydi"
-      - "ServeHTTP qaytgach server so'rov kontekstini bekor qiladi, fon ishi `context canceled` bilan uziladi; yechim: WithoutCancel va o'z muddati"
-      - "Server fon goroutine tugaguncha javobni ushlab turadi"
-      - "Fon ishi darhol panic qiladi"
+      - "Fon ishi so'rov kontekstidan mustaqil bo'lib, odatdagidek tugaydi"
+      - "ServeHTTP qaytgach server kontekstni bekor qiladi va fon ishi uziladi"
+      - "Server fon goroutine tugaguncha kontekstni ham, javobni ham saqlaydi"
+      - "Javobdan keyin `r.Context()` nil bo'ladi va fon ishi panic qiladi"
     answer: 1
     explain: "Request.Context hujjati: server so'rovlari uchun kontekst mijoz ulanishi yopilganda, so'rov bekor qilinganda (HTTP/2) yoki ServeHTTP qaytganda bekor qilinadi. Darsdagi serverli misolda `r.Context()` `context canceled`, `WithoutCancel` esa nil natija berdi."
   - q: "Qaysi imzo idiomatik va nega?"
     options:
-      - "`func (s *Store) Find(id int, ctx context.Context) (Order, error)`: kontekst oxirida bo'lsin"
-      - "`type Store struct { ctx context.Context }`, har metod `s.ctx` ni ishlatadi"
-      - "`func (s *Store) Find(ctx context.Context, id int) (Order, error)`: ctx birinchi parametr, struct'da saqlanmaydi"
-      - "`var ctx = context.Background()` global o'zgaruvchi"
+      - "`Find(id int, ctx context.Context)`: kontekst ixtiyoriy, shuning uchun oxirida"
+      - "`Store{ctx context.Context}`: metodlar `s.ctx` ni oladi va imzo qisqa bo'ladi"
+      - "`Find(ctx context.Context, id int)`: ctx birinchi parametr, struct'da turmaydi"
+      - "`var ctx = context.Background()`: barcha metodlar bitta global ctx'ni oladi"
     answer: 2
     explain: "Paket hujjati va Code Review Comments: kontekstni struct ichida saqlamang, har bir kerakli funksiyaga birinchi parametr sifatida uzating (odatda nomi ctx). Struct ichidagi ctx so'rovlar o'rtasida ulashiladi, bekor qilish va muddat esa bitta so'rovga tegishli."
   - q: "`context.WithValue` uchun qaysi kalit tipi to'g'ri?"
     options:
-      - "Eksport qilinmagan o'z tipingiz, masalan `type requestIDKey struct{}`"
-      - "Oddiy qator: `\"requestID\"`"
-      - "Butun son: `1`"
-      - "Istalgan `any` qiymat, farqi yo'q"
+      - "Eksport qilinmagan o'z tipingiz: `type requestIDKey struct{}`"
+      - "Oddiy `string` qiymati, masalan `\"requestID\"`: o'qilishi oson"
+      - "Kichik butun son, masalan `1`: solishtirilishi eng arzon kalit"
+      - "Istalgan `any` qiymat: kalit tipi natijaga ta'sir qilmaydi"
     answer: 0
     explain: "Hujjat: kalit comparable bo'lishi va to'qnashuvni oldini olish uchun string yoki boshqa o'rnatilgan tipda bo'lmasligi kerak; foydalanuvchilar o'z kalit tipini e'lon qiladi, ko'pincha `struct{}`. Boshqa paket ham `\"requestID\"` ishlatsa, qiymatlar ustma-ust tushadi."
 task:

@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "CI'da `kubectl apply` bilan deploy qiladigan jamoada kimdir production'da `kubectl scale deploy/web --replicas=8` qildi. Pull modelidagi GitOps agenti bunga qanday munosabat bildiradi?"
     options:
-      - "Hech qanday: agent faqat yangi commit kelganda ishlaydi"
-      - "Agent klasterga yozmaydi, faqat Slack'ga xabar yuboradi"
-      - "Agent klaster ichida Git'dagi holatni klasterdagi holat bilan doimiy solishtiradi: farqni OutOfSync deb ko'rsatadi, `selfHeal` yoqilgan bo'lsa replikani Git'dagi qiymatga qaytaradi"
-      - "Agent faqat CI pipeline qayta ishga tushirilganda drift'ni ko'radi"
+      - "Hech qanday: pull agenti klasterni emas, faqat yangi commit'ni kuzatib turadi"
+      - "Agent klasterga yozmaydi: farq haqida jamoaning Slack kanaliga xabar yuboradi"
+      - "OutOfSync deb ko'rsatadi, `selfHeal` yoqilgan bo'lsa Git'dagi holatga qaytaradi"
+      - "Drift'ni CI pipeline qayta ishga tushirilgandagina ko'rib, replikani qaytaradi"
     answer: 2
     explain: "Push modelida CI faqat o'z ishi paytida klasterga tegadi, shuning uchun drift keyingi deploy'gacha yashaydi. Pull modelida agent klaster ichida doimiy ishlaydi. Darsdagi modelda `selfHeal` o'chiq bo'lsa t=30 da `OutOfSync, lekin avtomatik tuzatilmaydi` chiqdi, yoqilgan bo'lsa replika 8 dan 3 ga qaytdi."
   - q: "Argo CD `Application`da `syncPolicy: { automated: {} }` yozilgan (prune va selfHeal yo'q). Git'da yangi commit bo'ldi va undan keyin kimdir klasterdagi Deployment'ni qo'lda o'zgartirdi. Nima bo'ladi?"
     options:
-      - "Yangi commit avtomatik sync qilinadi, qo'lda o'zgarish esa OutOfSync sifatida ko'rinadi va o'zi qaytarilmaydi (selfHeal default o'chiq)"
-      - "Argo CD qo'lda o'zgarishni darhol qaytaradi, chunki `automated` buni o'z ichiga oladi"
-      - "Argo CD ikkala o'zgarishni ham e'tiborsiz qoldiradi"
-      - "Argo CD Application'ni o'chirib tashlaydi"
+      - "Yangi commit avtomatik sync bo'ladi, qo'lda o'zgarish esa OutOfSync bo'lib qoladi"
+      - "Qo'lda o'zgarish darhol qaytariladi, chunki `automated` selfHeal'ni o'z ichiga oladi"
+      - "Ikkalasi ham qo'llanmaydi: prune va selfHeal'siz avtomatik sync ishlamaydi"
+      - "Qo'lda o'zgarish Git'ga commit bo'lib yoziladi va yangi commit bilan birlashadi"
     answer: 0
     explain: "Argo CD hujjatlariga ko'ra `automated` ichida `prune` va `selfHeal` default o'chiq. Avtomatik sync faqat Git'dagi o'zgarish (yangi commit) uchun ishlaydi, klasterdagi drift'ni qaytarish uchun `selfHeal: true` kerak. Aks holda ilova OutOfSync bo'lib qoladi."
   - q: "Git'dan `configmap.yaml` olib tashlandi va `kubectl apply -k apps/web` (prune'siz) bajarildi. Real klasterda `kubectl get cm -l app.kubernetes.io/managed-by=l80-sync` ni ko'rsatsangiz nima chiqadi?"
     options:
-      - "`No resources found`: apply olib tashlangan fayldagi obyektni o'zi o'chiradi"
-      - "Xato: kustomization'da resurs yo'q"
-      - "ConfigMap `Terminating` holatida"
-      - "`web-config` hali ham bor: apply faqat berilgan obyektlarni qo'llaydi, olib tashlangan obyekt klasterda qoladi, uni faqat prune o'chiradi"
+      - "`No resources found`: apply fayldan olib tashlangan obyektni ham o'chiradi"
+      - "Xato chiqadi: kustomization klasterdagi obyektni resurslar ichidan topa olmaydi"
+      - "ConfigMap ro'yxatda `Terminating` holatida turadi va keyingi sync'da yo'qoladi"
+      - "`web-config` hali ham mavjud: olib tashlangan obyektni faqat prune o'chiradi"
     answer: 3
     explain: "Real natijada `web-config` 14 soniyalik yoshda qoldi, `--prune -l ...` bilan keyingi sync esa `configmap/web-config pruned` chiqardi. Shuning uchun GitOps agentlarida prune alohida sozlama: Argo CD'da `prune` default o'chiq, Flux Kustomization'da `prune` majburiy maydon."
   - q: "Webhook sozlanmagan, Argo CD default sozlamada. Git'ga commit tushgandan keyin Argo CD uni ko'rishi uchun eng ko'pi bilan qancha vaqt o'tishi mumkin?"
     options:
-      - "Bir necha soniya, chunki Argo CD Git'ni doimiy tinglaydi"
-      - "3 daqiqagacha: `timeout.reconciliation` default 120 soniya, ustiga 60 soniyagacha jitter qo'shiladi"
-      - "24 soat"
-      - "Faqat qo'lda `argocd app sync` bilan"
+      - "Bir necha soniya, chunki Argo CD Git repo'ni doimiy ulanish orqali tinglab turadi"
+      - "3 daqiqagacha: 120 soniyalik reconciliation va 60 soniyagacha bo'lgan jitter"
+      - "24 soatgacha: webhook'siz Argo CD repo'ni sutkada bir marta yangilaydi"
+      - "Cheksiz: webhook bo'lmasa, commit qo'lda `argocd app sync` qilinguncha ko'rinmaydi"
     answer: 1
     explain: "Argo CD hujjatlari: reconciliation timeout 120 s va unga 60 s gacha jitter (jami 3 daqiqagacha). Tezroq reaksiya uchun Git provayderidan webhook sozlanadi. Flux'da `GitRepository.spec.interval` majburiy maydon va qiymatini siz tanlaysiz."
   - q: "Kechagi deploy xato chiqdi, sizda GitOps agenti bor va sync avtomatik. To'g'ri rollback qaysi?"
     options:
-      - "`kubectl rollout undo deploy/web`: agent uni ko'rmaydi"
-      - "Argo CD'ni o'chirib, qo'lda `kubectl apply` qilish"
-      - "Klasterdagi Deployment'ni qo'lda tahrirlash"
-      - "Git'da `git revert` bilan yangi commit yaratish: agent uni keyingi sync'da klasterga qo'llaydi va Git tarixi to'g'ri qoladi"
+      - "`kubectl rollout undo deploy/web`: agent bu rollback'ni ko'rmaydi va tegmaydi"
+      - "Argo CD'ni o'chirib turib, eski manifestlarni qo'lda `kubectl apply` qilish"
+      - "Klasterdagi Deployment'ni qo'lda tahrirlab, image'ni oldingisiga qaytarish"
+      - "Git'da `git revert` qilish: agent yangi commit'ni klasterga o'zi qo'llaydi"
     answer: 3
     explain: "Real klasterda `git revert --no-edit HEAD` replikani 3 dan 2 ga qaytardi va o'chirilgan ConfigMap'ni qayta yaratdi. Klasterda qo'lda qilingan rollback Git bilan ziddiyatga tushadi: `selfHeal` yoki keyingi sync uni bosib ketadi. Argo CD'da avtomatik sync yoqiqligida `argocd app rollback` default rad etiladi."
   - q: "Real klasterda kimdir `kubectl annotate deploy/web owner=sre-ali` qildi, bu annotation Git'dagi manifestda yo'q. Keyingi `kubectl apply -k` nima qiladi?"
     options:
-      - "Annotation'ga tegmaydi: faqat Git'da e'lon qilingan maydonlar tenglashtiriladi, `owner` saqlanadi"
-      - "Annotation'ni o'chiradi, chunki Git'da yo'q"
-      - "Deployment'ni to'liq o'chirib qayta yaratadi"
-      - "Xato beradi: begona annotation"
+      - "Annotation'ga tegmaydi: Git'da e'lon qilingan maydonlar tenglashtiriladi"
+      - "Annotation'ni o'chiradi, chunki klaster Git'dagi manifestga aynan tenglanadi"
+      - "Deployment'ni o'chirib qayta yaratadi, shunda Git'dan tashqari maydonlar yo'qoladi"
+      - "Conflict xatosi beradi, chunki boshqa odam qo'shgan annotation'ni yozib bo'lmaydi"
     answer: 0
     explain: "Real natija: sync'dan keyin `replicas=2 owner=sre-ali`. Replika Git'da e'lon qilingani uchun qaytdi, `owner` esa Git'da yo'qligi uchun qoldi. Shuning uchun HPA boshqaradigan `replicas` maydonini Git'da yozmang, aks holda agent va HPA bir-birini qayta-qayta bosib ketadi."
   - q: "Jamoa `Secret` manifestlarini ham Git repo'ga oddiy (shifrlanmagan) yozmoqchi, chunki GitOps'da hamma narsa Git'da bo'lishi kerak. Nima to'g'ri?"
     options:
-      - "Bu to'g'ri: Git private repo bo'lsa yetarli"
-      - "Secret'larni GitOps'dan butunlay chiqarib, qo'lda yaratish kerak"
-      - "Git'da shifrlangan ko'rinish (SOPS, Sealed Secrets) yoki tashqi secret manager havolasi (External Secrets) saqlanadi, ochiq qiymat esa hech qachon: Git tarixi o'chmaydi"
-      - "Secret'ni Base64 qilish yetarli"
+      - "Bu to'g'ri: repo private bo'lsa va kirish cheklansa, ochiq Secret yozsa bo'ladi"
+      - "Secret'larni GitOps'dan butunlay chiqarib, har klasterda qo'lda yaratish kerak"
+      - "Git'da shifrlangan ko'rinish yoki tashqi secret manager'ga havola saqlash kerak"
+      - "Qiymatlarni Base64 qilish yetarli: shunda Git tarixida ochiq sir qolmaydi"
     answer: 2
     explain: "Base64 shifrlash emas, kodlash. Git tarixi o'zgarmas bo'lishi tamoyilning o'zi (versioned and immutable), shuning uchun commit'ga tushgan ochiq sir tarixdan o'chmaydi. Yechimlar 115-darsda: SOPS, External Secrets va Vault."
 task:

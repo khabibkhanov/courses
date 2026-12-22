@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Mijoz xatida `198.51.100.0/24` include, `198.51.100.20` exclude. Siz butun /24 ni bitta skan buyrug'iga bermoqchisiz. Nima to'g'ri?"
     options:
-      - "Include kengroq, demak exclude'ni e'tiborsiz qoldirish mumkin"
-      - "Blokni bo'lib, exclude manzilni chiqarib tashlash yoki vositaga exclude ro'yxatini berish va natijada u manzilga paket ketmaganini tekshirish"
-      - "Exclude manzilni ham skanlab, natijasini hisobotdan o'chirish"
-      - "Faqat past tezlikda skanlasa, exclude manzil ham mumkin"
+      - "Include butun blokni qamraydi, demak undagi exclude'ni e'tiborsiz qoldirsa bo'ladi"
+      - "Exclude manzilni skandan chiqarib, unga paket ketmaganini tekshirish"
+      - "Butun /24 ni skanlab, exclude manzilning natijasini hisobotdan o'chirish"
+      - "Exclude manzilni ham past tezlikda, yukni oshirmasdan skanlash"
     answer: 1
     explain: "Exclude include'dan ustun. Skan qilib keyin natijani o'chirish paket ketganini bekor qilmaydi. NIST RoE shabloni ruxsat etilmagan tizimlarni (exclude list) aniq ko'rsatishni talab qiladi."
   - q: "Test paytida mijozning API serveri javob bermay qoldi. Siz sababni bilmaysiz. RoE bo'yicha birinchi qadam?"
     options:
-      - "Skanni past tezlikda davom ettirib, o'zi tiklanishini kutish"
-      - "Kun oxirida hisobotga yozib qo'yish"
-      - "Darhol barcha faol amallarni to'xtatish, favqulodda kontaktga xabar berish va vaqt bilan amallar ro'yxatini berish"
-      - "Serverni qayta ishga tushirishga urinish"
+      - "Skanni past tezlikda davom ettirib, server o'zi tiklanishini bir muddat kutib, keyin baholash"
+      - "Sababi aniqlanmaguncha ishni davom ettirib, kun oxirida hisobotga voqeani batafsil yozib qo'yish"
+      - "Faol amallarni darhol to'xtatib, favqulodda kontaktga vaqt va amallar ro'yxati bilan xabar berish"
+      - "Mijoz zarar ko'rmasligi uchun serverga kirib, xizmatni o'zingiz qayta ishga tushirishga urinish"
     answer: 2
     explain: "NIST shabloni to'xtatish mezonlarini va salbiy ta'sir holatidagi harakatni oldindan yozishni talab qiladi. Sabab sizniki bo'lmasa ham, to'xtab, logbook bilan xabar berish kerak. Mijoz tizimini o'zingiz tiklashga urinish yangi ruxsatsiz o'zgartirish bo'lishi mumkin."
   - q: "Loyiha o'rtasida mijoz menejeri chatda \"ichki tarmoqni ham ko'rib bering\" deb yozdi. Nima qilasiz?"
     options:
-      - "Yangi nishonni yozma o'zgartirish (xatga qo'shimcha) va muddat, narx bilan tasdiqlatib, keyin boshlaysiz"
-      - "Menejer mijoz vakili, darhol boshlaysiz"
-      - "Kichik ish bo'lsa, hisobotga qo'shib qo'yasiz"
-      - "Rad etasiz va aloqani uzasiz"
+      - "Yangi nishonni yozma qo'shimcha bilan tasdiqlatib, keyin boshlaysiz"
+      - "Menejer mijoz vakili bo'lgani uchun chatdagi so'rov bilan darhol boshlaysiz"
+      - "Ish kichik bo'lsa, bajarib, natijasini hisobotga qo'shib qo'yasiz"
+      - "Scope o'zgarmas bo'lgani uchun so'rovni rad etib, loyihani to'xtatasiz"
     answer: 0
     explain: "Bu scope creep holati: ish kengayadi, ruxsat xati esa eski qoladi. Yozma qo'shimcha imzolanmaguncha yangi nishon scope tashqarisida."
   - q: "Scope va rules of engagement farqi qaysi variantda to'g'ri?"
     options:
-      - "Scope narx, RoE muddat"
-      - "Scope NIST, RoE PTES atamasi"
-      - "Scope faqat IP, RoE faqat domen ro'yxati"
-      - "Scope nima sinalishini, RoE sinov qanday o'tishini belgilaydi"
+      - "Scope ish narxi va hajmini, RoE esa muddat va to'lov tartibini belgilaydi"
+      - "Scope NIST atamasi, RoE esa PTES atamasi bo'lib, ikkalasi bir hujjatni bildiradi"
+      - "Scope faqat IP bloklar ro'yxati, RoE esa faqat ruxsat etilgan domenlar ro'yxati"
+      - "Scope nima sinalishini, RoE esa sinov qanday va qaysi shartda o'tishini belgilaydi"
     answer: 3
     explain: "PTES ikkalasini alohida ishlanadigan jihat sifatida ajratadi: scope nimani, RoE qanday (vaqt, usul, aloqa, to'xtatish) sinashni belgilaydi."
   - q: "Red team'siz oddiy pentestda mijozning avtomatik himoyasi testerning IP'sini bloklab qo'ydi. Buni oldindan qanday hal qilish kerak?"
     options:
-      - "Boshqa IP'dan davom etib, bloklanishdan qochish"
-      - "RoE'da shunning (bloklash) siyosati kelishiladi: maqsad himoyani ham sinash bo'lsa blok qoladi, keng qamrov kerak bo'lsa test manbai vaqtincha ruxsat ro'yxatiga qo'shiladi"
-      - "Har doim blokni o'chirishni talab qilish"
-      - "Blok bo'lsa, loyiha muvaffaqiyatsiz deb yopiladi"
+      - "Boshqa IP'dan davom etib, mijozga aytmasdan bloklanishdan qochib ketish"
+      - "RoE'da bloklash siyosatini maqsadga qarab oldindan kelishish"
+      - "Har qanday loyihada avtomatik himoyani to'liq o'chirishni talab qilish"
+      - "Manba bloklansa, loyihani muvaffaqiyatsiz deb yopishni oldindan kelishish"
     answer: 1
     explain: "PTES Dealing with Shunning: bloklash ba'zan testning maqsadiga mos, ba'zan emas; bu oldindan kelishiladi. O'zboshimchalik bilan boshqa manzildan davom etish RoE'dagi manba ro'yxatini buzadi va aniqlashdan qochishga o'xshaydi."
   - q: "Mijoz \"DoS testini ham qiling, production'da\" dedi. PTES tavsiyasiga mos javob?"
     options:
-      - "Mayli, mijoz egasi"
-      - "Faqat tunda production'da bajarish"
-      - "Availability sinovi kerak bo'lsa, alohida kelishuv bilan production'ga aynan o'xshash non-production muhitda o'tkazish"
-      - "DoS hech qachon muhokama qilinmaydi"
+      - "Rozi bo'lish: tizim egasi mijoz, xavfni o'zi qabul qilgani yetarli"
+      - "Production'da bajarish, lekin foydalanuvchi kam bo'lgan tungi soatlarda"
+      - "Alohida kelishib, production'ga o'xshash non-production muhitda o'tkazish"
+      - "DoS pentestga kirmaydi, shuning uchun uni muhokama ham qilmaslik kerak"
     answer: 2
     explain: "PTES DoS Testing: engagement'dan oldin muhokama qilinadi; availability muhim bo'lsa, stress sinovi production'ga o'xshash alohida muhitda o'tkaziladi."
 task:

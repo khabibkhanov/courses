@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Bir oqimli test dasturi 1 000 000 marta `pthread_mutex_lock/unlock` chaqiradi. `strace -f -c -e trace=futex` faqat 1 ta futex chaqiruvi ko'rsatdi, bu ham lock bilan bog'liq emas. Bu nimani anglatadi?"
     options:
-      - "strace futex'larni yashiradi"
-      - "Har lock'da kernel'ga chiqiladi, lekin strace faqat birinchisini ushlaydi"
-      - "Raqobat yo'q: lock va unlock user space'da bitta atomik buyruq bilan bajariladi, kernel'ga faqat kutish kerak bo'lganda chiqiladi (qolgan 1 chaqiruv oqimni join qilish)"
-      - "glibc mutex'ni spinlock'ga almashtirgan"
+      - "strace user space'dagi futex chaqiruvlarini yashiradi va faqat bittasini ko'rsatib qoladi"
+      - "Har lock'da kernel'ga chiqiladi, lekin strace takrorlangan bir xil chaqiruvni bir marta sanaydi"
+      - "Raqobat yo'q: lock va unlock kernel'ga chiqmay, user space'dagi atomik amal bilan bajariladi"
+      - "glibc bir oqimli dasturda mutex'ni spinlock'ka almashtirib, kernel'da kutishni o'chirgan"
     answer: 2
-    explain: "Futex'ning g'oyasi: uncontended holatda hammasi user space'da (`lock cmpxchg`), kernel faqat uxlash va uyg'otish uchun kerak. Ko'rinadigan bitta `FUTEX_WAIT_BITSET` chaqiruvi `pthread_join` ning thread tugashini kutishi. strace hech narsani yashirmaydi."
+    explain: "Futex'ning g'oyasi: uncontended holatda hammasi user space'da (`lock cmpxchg`), kernel faqat uxlash va uyg'otish uchun kerak. Ko'rinadigan bitta `FUTEX_WAIT_BITSET` chaqiruvi lock bilan bog'liq emas: bu `pthread_join` ning thread tugashini kutishi. strace hech narsani yashirmaydi."
   - q: "`strace` da `futex(0x...060, FUTEX_WAIT_PRIVATE, 2, NULL) = -1 EAGAIN` ko'rindi. Argument `2` nimani bildiradi va nega `EAGAIN`?"
     options:
-      - "`2` - kutayotgan oqimlar soni, `EAGAIN` - kernel xotira yetishmasligi"
-      - "`2` - futex so'zining kutilgan qiymati (qulflangan, kutuvchilar bor). Kernel so'zni qayta o'qiganda u boshqa qiymatga (masalan 0) o'zgargan bo'lsa, uxlamasdan `EAGAIN` qaytaradi"
-      - "`2` - kutish soniyalari"
-      - "`2` - mutex egasining PID'i"
+      - "`2` kutayotgan oqimlar soni, `EAGAIN` esa kernel'da yangi kutuvchiga xotira yetmaganini bildiradi"
+      - "`2` kutilgan qiymat: so'z o'zgarib bo'lgan, kernel uxlatmay `EAGAIN` qaytargan"
+      - "`2` kutish muddati (soniyada), `EAGAIN` esa shu muddat lock bo'shamasdan tugaganini bildiradi"
+      - "`2` mutex egasining thread ID'si, `EAGAIN` esa ega hali lock'ni bo'shatmaganini bildiradi"
     answer: 1
     explain: "`FUTEX_WAIT` atomik compare-and-block: kernel so'z hali kutilgan qiymatda bo'lsagina uxlatadi. Ikkala tekshiruv orasida lock bo'shagan bo'lsa, oqim yo'qolgan uyg'otishni kutib qolmasligi uchun uxlamaydi va qayta urinadi. `EAGAIN` bu xato emas, oddiy hodisa."
   - q: "8 oqim 2 ta yadroga bog'langan (`taskset -c 0,1`) va bitta lock'ni olib turib qisqa vaqtga ushlaydi. Spinlock 202-758 ms, mutex 54-68 ms oldi. Spinlock'ning sekinligining asosiy sababi?"
     options:
-      - "Spinlock'da `lock` prefiksi yo'q"
-      - "Lock'ni ushlab turgan oqim taymer uzilishida preemption qilinadi, kutuvchilar esa o'z vaqt bo'lagini (time slice) bo'sh aylanib sarflaydi va ishni oldinga siljitmaydi"
-      - "Mutex kernel'da bajariladi va shuning uchun tezroq"
-      - "Spinlock faqat bitta yadroda ishlaydi"
+      - "Spinlock'da `lock` prefiksi yo'q, shu sabab oqimlar qayta-qayta urinib vaqt yo'qotadi"
+      - "Lock egasi preemption qilinadi, kutuvchilar esa o'z time slice'ini bo'sh aylanib sarflaydi"
+      - "Mutex butunlay kernel ichida bajariladi, shuning uchun u user space'dagi spin'dan tezroq"
+      - "Spinlock bir nechta yadroda ishlay olmaydi: 8 oqim navbat bilan bitta yadroda bajariladi"
     answer: 1
     explain: "Lock holder preemption: egasi CPU'dan olinsa, lock bo'shamaydi, spinner'lar esa CPU'ni yoqib turadi. Mutex'da kutuvchi uxlaydi va egasiga CPU beradi. Spinlock'da ham `lock` prefiksi bor, mutex user space'da ishlaydi, spinlock bir nechta yadroda ishlay oladi."
   - q: "Nima uchun glibc mutex'ning unlock'ida futex so'zi 0 ga qaytarilganda har safar `FUTEX_WAKE` chaqirilmaydi?"
     options:
-      - "So'z 1 (qulflangan, kutuvchi yo'q) bo'lsa, uyg'otadigan hech kim yo'q: faqat 2 (kutuvchilar bor) holatida wake kerak, shuning uchun uncontended unlock kernel'siz tugaydi"
-      - "Chunki `FUTEX_WAKE` faqat birinchi unlock'da ishlaydi"
-      - "Kernel o'zi uxlayotgan oqimlarni polling qilib uyg'otadi"
-      - "Chunki unlock asinxron"
+      - "So'z 1 bo'lsa kutuvchi yo'q: wake faqat 2 (kutuvchilar bor deb belgilangan) holatida kerak"
+      - "`FUTEX_WAKE` mutex umrida bir marta ishlaydi, keyingi unlock'larda uni chaqirib bo'lmaydi"
+      - "Kernel futex so'zini o'zi davriy tekshirib, 0 ni ko'rsa uxlayotgan oqimni uyg'otadi"
+      - "Unlock asinxron bajariladi va `FUTEX_WAKE` ni keyinroq glibc'ning yordamchi oqimi yuboradi"
     answer: 0
     explain: "Uch holatli so'z: 0 bo'sh, 1 qulflangan va kutuvchi yo'q, 2 qulflangan va kutuvchi bor. Unlock so'zni 0 qiladi va eski qiymat 2 bo'lsagina wake chaqiradi. Ikki holatli variantda har unlock'da system call bo'lardi (laboratoriyadagi birinchi model: 1000 lock uchun 1000 chaqiruv)."
   - q: "Servisingizdagi qisqa critical section 50 ns, lekin lock bir necha oqim orasida kuchli raqobatda. Boshqa yadrodagi oqimni uyg'otish real o'lchovda 10-15 mikrosekund oldi. Qaysi strategiya mantiqli?"
     options:
-      - "Doim darhol uxlash: spin CPU'ni bekorga yoqadi"
-      - "Hech qachon spin qilmaslik, chunki spinlock faqat kernel uchun"
-      - "Doim spin qilish: uyg'otish narxi 10 mikrosekund bo'lsa ham qiymat yo'q"
-      - "Qisqa muddat spin qilib, lock bo'shamasa uxlash (adaptive): kutish 50 ns bo'lsa uyg'otishdan 200 baravar arzon, uzoq bo'lsa CPU yoqilmaydi"
+      - "Darhol uxlash: raqobat kuchli bo'lsa, spin har doim CPU'ni bekorga yoqib sarflaydi"
+      - "Umuman spin qilmaslik: spin qilish faqat kernel kodida ishlaydi, user space'da emas"
+      - "Lock bo'shaguncha spin qilish: uyg'otish 10 mikrosekund, shu sabab uxlash zarar"
+      - "Qisqa muddat spin qilib, lock bo'shamasa uxlash (adaptive mutex usuli)"
     answer: 3
     explain: "Kutish uyg'otish narxidan ancha qisqa bo'lsa spin yutadi, uzun bo'lsa uxlash yutadi. Linux kernel mutex'i ham shunday: avval owner ishlayotgan bo'lsa optimistic spin, keyin sleep. Doim uxlash 50 ns ishga 10 mikrosekund qo'shadi, doim spin esa preemption ostida CPU yoqadi."
   - q: "Node.js worker'larida `Atomics.compareExchange` va `Atomics.wait/notify` bilan o'zingiz lock yozdingiz. `unlock`da `Atomics.notify` har safar chaqirilsa nima o'zgaradi?"
     options:
-      - "Lock noto'g'ri ishlaydi: mutual exclusion buziladi"
-      - "Hech narsa yo'qoladi: `notify` hech qachon ortiqcha bo'lmaydi"
-      - "Lock to'g'ri ishlayveradi, lekin har unlock'da qimmat chaqiruv qo'shiladi; uch holatli so'z (0, 1, 2) buni kerak bo'lgandagina chaqirishga qisqartiradi"
-      - "Faqat deadlock ehtimoli oshadi"
+      - "Lock buziladi: ortiqcha `notify` ikkita worker'ni bir vaqtda critical section'ga kiritadi"
+      - "Hech narsa o'zgarmaydi: kutuvchi bo'lmasa `notify` chaqiruvining narxi aynan nolga teng"
+      - "To'g'ri ishlayveradi, lekin har bir unlock'ga ortiqcha va narxi bor chaqiruv qo'shiladi"
+      - "Deadlock ehtimoli oshadi: ortiqcha `notify` keyingi `Atomics.wait` ni abadiy uxlatadi"
     answer: 2
     explain: "Ortiqcha uyg'otish xavfsiz: kutuvchilar so'zni qayta tekshiradi. Faqat narx oshadi. Uch holatli so'z (Drepper'ning 'Futexes Are Tricky' sxemasi) uncontended yo'lni kernel'siz qoldiradi. Mutual exclusion CAS bilan ta'minlanadi, notify bilan emas."
 task:

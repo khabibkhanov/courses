@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Ousterhoutning TDD'ga asosiy e'tirozi qaysi?"
     options:
-      - "TDD juda ko'p test yozishga majbur qiladi va CI sekinlashadi"
-      - "TDD juda kichik rivojlanish birliklarida ishlashga majbur qiladi va dizayn haqida o'ylashni taktik darajaga tushiradi"
-      - "TDD faqat Java uchun mos"
-      - "Unit testlar umuman keraksiz"
+      - "TDD haddan ko'p test talab qilib, CI pipeline'ni sekinlashtiradi"
+      - "Juda kichik qadamlar dizayn haqida o'ylashni taktik darajaga tushiradi"
+      - "TDD statik tiplarsiz tillarda ishlamaydi, ritmini saqlab bo'lmaydi"
+      - "Unit testlar refaktoringga xalaqit beradi, shuning uchun ularga ehtiyoj yo'q"
     answer: 1
     explain: "Ousterhout unit testlarni qadrlaydi va fearless refactoring ularning asosiy foydasi ekanida Martin bilan kelishadi. Uning e'tirozi TDD ritmiga qaratilgan: juda kichik qadamlar dizaynni o'ylashni chetga suradi va taktik dasturlashga olib keladi."
   - q: "Martin 'TDD dizaynni to'xtatadi' degan e'tirozga qanday javob beradi?"
     options:
-      - "Dizayn keraksiz, testlar uni almashtiradi"
-      - "Dizayn faqat arxitektor ishi"
-      - "TDD'ning refactor bosqichi va kattaroq sikllari dizaynni o'z ichiga oladi, refaktoringni kechiktirish esa TDD adabiyotida qat'iy qoralanadi"
-      - "Ousterhout haq, TDD dizaynni to'xtatadi va bu yaxshi"
+      - "Dizayn keraksiz: yetarli test yozilsa, yaxshi arxitektura o'zi paydo bo'ladi"
+      - "Dizayn TDD'dan tashqarida: uni arxitektor oldindan tugatib beradi"
+      - "TDD'ning refactor bosqichi va kattaroq sikllari dizaynni o'z ichiga oladi"
+      - "E'tiroz to'g'ri: TDD dizaynni to'xtatadi, uni keyinga qoldirish kerak"
     answer: 2
     explain: "Martin TDD'ni bir-birining ichiga joylashgan sikllar deb biladi: refactor bosqichida dizayn tozaligi va mo'ljallangan dizaynga mosligi tekshiriladi. U ikki tomonning kelishmovchiligini 'TDD dizaynni to'xtatadimi' degan savolda deb ochiq aytadi."
   - q: "Munozarada 'bundling' nima?"
     options:
-      - "Ousterhoutning muqobili: bir necha o'n yoki yuz qator kod (metod yoki klass) yozib, keyin darhol unit testlar qo'shish. Dizayn birinchi, testlar ortidan"
-      - "Testlarni bitta faylga yig'ish"
-      - "Kod va testni bitta commit'da yuborish"
-      - "Bir nechta mock'ni bitta obyektga birlashtirish"
+      - "Ousterhout muqobili: avval bir dizayn birligi kodi, darhol ortidan unit testlar"
+      - "Bir modulga tegishli barcha testlarni bitta faylga yig'ish va birga ishga tushirish"
+      - "Kod va uning testini bitta commit ichida yuborish majburiyati haqidagi qoida"
+      - "Bir nechta hamkor mock'larini bitta umumiy test obyektiga birlashtirish usuli"
     answer: 0
     explain: "Atamani Martin taklif qilgan, Ousterhout uni qabul qilgan. Bundling'da test-after yondashuv qisqa oraliqda qo'llanadi: bir dizayn birligi, keyin uning testlari. Martin intizomli dasturchi bu usulda ham samarali ishlashi mumkinligini tan oladi."
   - q: "Ikki muallif qaysi nuqtada kelishadi?"
     options:
-      - "TDD har doim qo'llanishi kerak"
-      - "Unit testlar dokumentatsiyaning eng yaxshi turi"
-      - "Kommentlar keraksiz"
-      - "Unit testlarning asosiy foydasi - qo'rqmasdan refaktoring qilish imkoniyati, va dizayn kodlashdan oldin keladi"
+      - "TDD har qanday loyihada qo'llanishi kerak va bundling uning o'rnini bosa olmaydi"
+      - "Unit testlar kod hujjatlashtirishning eng samarali va kommentdan ustun turidir"
+      - "Toza kodda kommentlar deyarli keraksiz, chunki nomlar va testlar yetarli bo'ladi"
+      - "Unit test refaktoringni qo'rqmas qiladi, dizayn esa koddan oldin keladi"
     answer: 3
     explain: "Ousterhout bu nuqtada to'liq kelishadi va TDD hamda bundling bu foydani taxminan teng beradi degan xulosaga keladi. Testlar dokumentatsiya sifatida esa ular kelishmagan nuqta: Ousterhout kommentlarni samaraliroq deb biladi."
   - q: "Ousterhout kitobida qaysi holatda testni oldin yozishni maqbul deb biladi?"
     options:
-      - "Yangi modul dizayni paytida"
-      - "Bug tuzatishda: avval xatoni takrorlaydigan va yiqiladigan test, keyin tuzatish"
-      - "Hech qachon"
-      - "Faqat UI komponentlar uchun"
+      - "Yangi modul dizayni paytida, chunki test interfeysni aniqlab beradi"
+      - "Bug tuzatishda: avval xatoni takrorlab yiqiladigan test, keyin tuzatish"
+      - "Hech qanday holatda: test har doim dizayn birligi tugagach yoziladi"
+      - "UI komponentlarda, chunki ularning dizayni maketdan oldindan ma'lum"
     answer: 1
     explain: "Bug uchun yiqiladigan test xatoni tushunganingizni isbotlaydi va tuzatish ishlaganini ko'rsatadi. Bu yerda dizayn savoli yo'q, shuning uchun Ousterhoutning taktik dasturlash haqidagi xavotiri ta'sir qilmaydi."
   - q: "Jamoa yangi to'lov provayderi integratsiyasini qilyapti, API hujjati noaniq va bir nechta muqobil dizayn bor. Qaysi yondashuv eng oqilona?"
     options:
-      - "Uch qonun bo'yicha qat'iy TDD, birinchi qatordan"
-      - "Testsiz yozib, keyinroq qo'lda tekshirish"
-      - "Spike bilan API'ni o'rganish, interfeys dizaynini o'ylash va eskizlash, keyin TDD yoki bundling bilan amalga oshirish"
-      - "Faqat e2e testlar yozish"
+      - "Birinchi qatordan qat'iy TDD: dizayn testlardan o'zi chiqadi"
+      - "Testsiz yozib, sandbox'da qo'lda tekshirish va testni keyinga surish"
+      - "Spike bilan o'rganish va dizayn, keyin TDD yoki bundling"
+      - "Faqat e2e testlar: noaniq API'da ichki dizaynga vaqt sarflamaslik"
     answer: 2
     explain: "Ikkala muallif ham dizayn kodlashdan oldin kelishini qabul qiladi. Noma'lumlik yuqori bo'lganda avval o'rganish va dizayn, keyin intizomli test bilan amalga oshirish. Bu bosqichda TDD yoki bundling tanlovi jamoa odatiga bog'liq, testsiz yozish esa refaktoring imkoniyatini yo'qotadi."
 task:

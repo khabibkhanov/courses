@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Node.js supervisor'ining bolasi `ps` da `Z` holatida va supervisor ishlab turibdi. `kill -9 <zombie_pid>` hech narsa o'zgartirmadi. To'g'ri chora qaysi?"
     options:
-      - "Server'ni qayta yuklash kerak, boshqa yo'l yo'q"
-      - "`kill -STOP` yuborib keyin `kill -CONT`"
-      - "PID'ni `pid_max` dan oshirish"
-      - "Supervisor bola uchun `wait` qilishi (yoki `SIGCHLD` ni to'g'ri qayta ishlashi) kerak; yo'q bo'lsa supervisor'ni qayta ishga tushirish, shunda zombie PID 1 ga o'tib yig'iladi"
+      - "Server'ni qayta yuklash: zombie yozuvi kernel'da boshqa yo'l bilan o'chmaydi"
+      - "Zombie'ga `kill -STOP`, keyin `kill -CONT` yuborib, uni uyg'otib tugatish"
+      - "`pid_max` ni oshirish: shunda kernel zombie'ning PID'ini qaytarib oladi"
+      - "Supervisor `wait` qilishi kerak; bo'lmasa supervisor'ni qayta ishga tushirish"
     answer: 3
     explain: "Zombie allaqachon o'lgan: o'ldiriladigan narsa yo'q, faqat PID va exit status yozuvi qolgan. U ota `wait()` qilganda yoki ota o'lib, zombie PID 1 ga o'tganda yo'qoladi. STOP/CONT va `pid_max` ga aloqasi yo'q, qayta yuklash esa ortiqcha."
   - q: "Konteynerda `CMD [\"node\", \"app.js\"]` ishlayapti. Ilova vaqti-vaqti bilan ffmpeg ishga tushiradi, ffmpeg esa yordamchi jarayon qoldirib o'ladi. Hafta oxiriga ps'da yuzlab `<defunct>` bor. Sababi nima?"
     options:
-      - "Node PID 1 bo'lib, orphan bo'lgan jarayonlar unga o'tadi, lekin u o'zi ishga tushirmagan bolalarni `wait` qilmaydi; yechim `docker run --init` yoki ENTRYPOINT'da tini"
-      - "ffmpeg xotira sizdirmoqda"
-      - "Docker zombie'larni ataylab saqlaydi"
-      - "Kernel zombie'larni faqat 7 kundan keyin tozalaydi"
+      - "Orphan'lar PID 1 bo'lgan Node'ga o'tadi, u esa ularni `wait` qilmaydi"
+      - "ffmpeg xotira sizdiradi: bo'shatilmagan sahifalari `<defunct>` bo'lib qoladi"
+      - "Docker loglar uchun zombie yozuvlarini konteyner to'xtaguncha ataylab saqlaydi"
+      - "Kernel orphan zombie'larni darhol emas, haftalik tozalashda yig'adi"
     answer: 0
     explain: "Konteynerda ilovaning o'zi PID 1, orphan'lar shu namespace'ning init'iga o'tadi. libuv faqat o'zi spawn qilgan bolalarni kuzatadi; begona orphan'larni `wait` qiladigan kod yo'q. tini (yoki `--init`) PID 1 bo'lib, hammasini yig'adi. Xotira yoki Docker sozlamasi bunga aloqasiz."
   - q: "Konteyner PID 1'i `sleep 30` (handler'siz). Host'dan `kill -TERM <host_pid>` yuborildi, jarayon tirik qoldi; `kill -KILL` esa uni o'ldirdi. Nima uchun?"
     options:
-      - "`sleep` SIGTERM'ni umuman tushunmaydi"
-      - "Namespace'dagi PID 1 uchun SIGTERM kabi signal'lar, ularga handler o'rnatilmagan bo'lsa, yetkazilmaydi; SIGKILL va SIGSTOP ancestor namespace'dan majburan yetkaziladi"
-      - "Host'dan yuborilgan signal'lar konteynerga hech qachon yetmaydi"
-      - "`kill -TERM` faqat root'ga mos keladi"
+      - "`sleep` SIGTERM'ni tanimaydi: u faqat SIGKILL va SIGINT bilan tugaydi"
+      - "Handler'siz PID 1 ga SIGTERM yetkazilmaydi, SIGKILL esa majburan yetadi"
+      - "Host'dan konteynerga oddiy signallar o'tmaydi, kernel faqat SIGKILL'ni o'tkazadi"
+      - "`kill -TERM` host PID bilan ishlamaydi: namespace ichidagi PID kerak edi"
     answer: 1
     explain: "Kernel namespace init'ini tasodifiy o'ldirilishdan himoya qiladi: handler'siz signal'ning default harakati (jarayonni tugatish) PID 1 uchun bajarilmaydi. SIGKILL va SIGSTOP istisno. Shuning uchun `docker stop` handler'siz PID 1 uchun 10 soniya kutib, SIGKILL yuboradi. tini signal'ni o'zi qabul qilib, bolaga uzatadi."
   - q: "Ota jarayon tirik bolasini qoldirib tugadi. Keyin bola haqida nima to'g'ri?"
     options:
-      - "Kernel bolani ham o'ldiradi"
-      - "Bola darhol zombie bo'ladi"
-      - "Bola ishlashda davom etadi, uning PPID'i eng yaqin subreaper'ga yoki yo'q bo'lsa namespace'ning PID 1'iga o'zgaradi; u tugagach o'sha ota yig'adi"
-      - "Bola ota'sizligi sababli to'xtatiladi (T)"
+      - "Kernel bolani ham SIGKILL bilan o'ldiradi: otasiz jarayon yashay olmaydi"
+      - "Bola darhol zombie bo'ladi va kimdir `wait` qilguncha kod bajarmaydi"
+      - "Bola ishlashda davom etadi, subreaper yoki PID 1 uning yangi otasi bo'ladi"
+      - "Bola `T` holatida to'xtab, yangi ota unga SIGCONT yuborishini kutadi"
     answer: 2
     explain: "Orphan - tirik jarayon; zombie esa tugagan. Orphan reparent qilinadi (kernel'da `find_new_reaper`): avval eng yaqin `PR_SET_CHILD_SUBREAPER` belgilagan ajdod, bo'lmasa PID namespace'ning PID 1'i. Shuning uchun daemon'lar shu yo'ldan ota'sizlanib, init'ga o'tadi."
   - q: "Konteynerning PID 1 jarayoni (PID namespace init'i) kutilmaganda tugadi. Shu namespace'dagi boshqa jarayonlarga nima bo'ladi?"
     options:
-      - "Ular PID 1 yangi jarayonga o'tguncha kutadi"
+      - "Ular yangi PID 1 tayinlanguncha `T` holatida to'xtab kutadi"
       - "Ular host'ning init'iga o'tadi va ishlashda davom etadi"
-      - "Hech narsa bo'lmaydi"
-      - "Kernel hammasiga SIGKILL yuboradi va namespace yo'q bo'ladi"
+      - "Ulardan eng kattasi namespace'ning yangi PID 1'iga aylanadi"
+      - "Kernel hammasiga SIGKILL yuboradi, namespace yo'q bo'ladi"
     answer: 3
     explain: "man pid_namespaces: namespace init'i tugasa, shu namespace'dagi hamma jarayon SIGKILL oladi (kernel'da `zap_pid_ns_processes`). Shuning uchun konteynerda PID 1 tugashi butun konteynerning tugashi. Orphan'lar host init'iga o'tmaydi: ular namespace'dan chiqib keta olmaydi."
   - q: "Supervisor jarayon boshida `prctl(PR_SET_CHILD_SUBREAPER, 1)` chaqirdi. Uning bolasi nevarasini qoldirib tugadi. Nevaraning PPID'i nima?"
     options:
-      - "Doim 1"
-      - "Supervisor'ning PID'i: eng yaqin subreaper orphan'larni oladi"
-      - "0: ota'si yo'q"
-      - "Nevara avtomatik zombie bo'ladi"
+      - "1: orphan jarayon subreaper bo'lsa ham init'ga o'tadi"
+      - "Supervisor'ning PID'i: eng yaqin subreaper u"
+      - "0: otasi o'lgan jarayonning otasi qolmaydi"
+      - "O'lgan bolaning PID'i: PPID o'zgarmaydi"
     answer: 1
     explain: "Subreaper PID 1 o'rniga orphan avlodlarning ota'si bo'ladi, shuning uchun u `wait` qilishi shart. systemd va konteyner runtime'lari shunday ishlatadi, tini `-s` bayrog'i bilan PID 1 bo'lmasa ham zombie yig'a oladi. Dars real tajribasida oddiy ishga tushirishda nevara PPID'i 1 bo'ldi, subreaper bilan esa subreaper'ning PID'i bo'ldi."
   - q: "tini bilan ishlayotgan konteynerga `docker stop` yuborildi: SIGTERM tini'ga keldi, ilova tugadi. Konteyner chiqish kodi 143. Bu nimani anglatadi?"
     options:
-      - "tini xato bilan tugadi"
-      - "Ilova SIGTERM (15) bilan tugagan: tini bola exit holatini qaytaradi, signal bilan o'lgan bo'lsa 128 + 15"
-      - "143 - `docker stop` ning ichki xato kodi"
-      - "Ilova 143 ta so'rov bajargan"
+      - "tini signal olgani uchun o'z ichki xatosi bilan tugagan"
+      - "Ilova SIGTERM bilan tugagan: 128 + 15, tini shuni qaytardi"
+      - "143 - `docker stop` muddati tugaganini bildiradigan kod"
+      - "Ilova SIGKILL olgan: 128 + 15, `docker stop` majburlagan"
     answer: 1
     explain: "tini bolaning tugash holatini o'zining chiqish kodi qiladi; signal bilan o'lgan bo'lsa shell konventsiyasi: 128 + signal. 143 - normal toza to'xtash belgisi (graceful shutdown handler'i bo'lmagan ilovada). Agar 143 sizga xato bo'lib ko'rinsa, tini'ning `-e 143` bayrog'i uni 0 ga o'zgartiradi (Java kabi ilovalarda foydali)."
 task:

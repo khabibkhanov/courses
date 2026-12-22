@@ -14,44 +14,44 @@ sources:
 quiz:
   - q: "`#[derive(Debug, PartialEq, Eq)] struct Reading { value: f64, at: u64 }` kompilyatsiya bo'ladimi?"
     options:
-      - "Ha, hamma derive'lar `f64` uchun ham ishlaydi"
-      - "Ha, lekin `Eq` faqat `at` maydonini hisobga oladi"
-      - "Yo'q: `f64` `Eq`ni implement qilmaydi (NaN o'ziga teng emas), E0277; `PartialEq` yetarli"
-      - "Yo'q: `Debug` bilan `PartialEq` birga derive qilinmaydi"
+      - "Ha: derive'lar `f64` uchun ham `Eq`ni bit-bit taqqoslash bilan yozadi"
+      - "Ha: `Eq` derive `f64` maydonni tashlab, faqat `at`ni hisobga oladi"
+      - "Yo'q: `f64` `Eq`ni implement qilmaydi, chunki NaN o'ziga teng emas (E0277)"
+      - "Yo'q: `Debug` va `PartialEq`ni bitta `derive` ro'yxatida yozib bo'lmaydi"
     answer: 2
     explain: "`Eq` refleksivlikni (a == a har doim) kafolatlaydi. `f64::NAN == f64::NAN` false, shuning uchun `f64` faqat `PartialEq` va `PartialOrd`ni implement qiladi. Maydonlardan birida `f64` bo'lsa, derive(Eq) ishlamaydi."
   - q: "`Plate` uchun `PartialEq::eq` registrni e'tiborsiz qoldiradi (`01A123BC == 01a123bc`). `Hash` qanday yozilsa, `HashSet` to'g'ri ishlaydi?"
     options:
-      - "Matn o'zgartirilmasdan hash qilinadi: `self.0.hash(state)`"
-      - "Har chaqiruvda tasodifiy son qo'shiladi, shunda kolliziya kamayadi"
-      - "`Hash` va `PartialEq` mustaqil, ular mos bo'lishi shart emas"
-      - "Matn kichik harfga o'tkazilib hash qilinadi: teng kalitlar bir xil hash oladi"
+      - "Asl matn hash qilinadi (`self.0.hash(state)`): farqni `eq` hal qiladi"
+      - "Har chaqiruvda tasodifiy son qo'shib hash qilinadi: kolliziya kamayadi"
+      - "Ixtiyoriy yoziladi: `HashSet` tenglikni `eq` bilan tekshiradi, hash mos kelishi shart emas"
+      - "Matn kichik harfga o'tkazib hash qilinadi: teng kalitlar bir xil hash oladi"
     answer: 3
     explain: "Std hujjati `k1 == k2` bo'lsa `hash(k1) == hash(k2)` bo'lishini talab qiladi. Hash registrni hisobga olsa, teng kalitlar turli bucket'ga tushadi va HashSet ularni ikki marta saqlaydi. Teskarisi (bir xil hash => teng) shart emas: kolliziya normal."
   - q: "`println!(\"{}\", p)` da `p: GpsPoint` (faqat `#[derive(Debug)]` bor). Natija?"
     options:
-      - "E0277: `GpsPoint` `Display`ni implement qilmaydi; `{:?}` ishlatish yoki `Display`ni qo'lda yozish kerak"
-      - "Debug formatida chop etadi"
-      - "Runtime'da panic"
-      - "Bo'sh satr chop etadi"
+      - "E0277: `GpsPoint` uchun `Display` yo'q, `{}` formati aynan shuni talab qiladi"
+      - "`{}` `Display` topilmagach, derive qilingan `Debug` formatida chop etadi"
+      - "Kompilyatsiya bo'ladi, lekin `Display` yo'qligi sababli runtime'da panic beradi"
+      - "`Display`ning default implementatsiyasi ishlaydi va bo'sh satr chop etiladi"
     answer: 0
     explain: "`{}` `Display`ni, `{:?}` `Debug`ni talab qiladi. `Display` derive qilinmaydi: foydalanuvchiga ko'rinadigan format dizayn qarori, compiler uni taxmin qilmaydi."
   - q: "`#[derive(PartialEq, PartialOrd)] enum Level { Low, Normal, High }` uchun `Level::Low < Level::High` natijasi nima va nima uchun?"
     options:
-      - "`false`, chunki enum'lar taqqoslanmaydi"
-      - "Kompilyatsiya xatosi: enum'da `PartialOrd` derive qilib bo'lmaydi"
-      - "`true`, chunki variantlar e'lon qilingan tartibda taqqoslanadi (discriminant bo'yicha)"
-      - "`true`, chunki 'Low' alifbo bo'yicha 'High'dan keyin kelmaydi"
+      - "`false`, chunki ma'lumotsiz variantlar o'zaro teng deb hisoblanadi"
+      - "Kompilyatsiya xatosi: enum'ga `PartialOrd` uchun qo'lda `impl` yozish shart"
+      - "`true`, chunki variantlar e'lon qilingan tartibda taqqoslanadi"
+      - "`true`, chunki variant nomlari alifbo bo'yicha taqqoslanib, 'High' katta chiqadi"
     answer: 2
     explain: "Derive qilingan tartib: avval discriminant (e'lon tartibi), keyin variant maydonlari. Struct'larda esa maydonlar e'lon tartibida leksikografik taqqoslanadi."
   - q: "`vec_of_f64.sort()` kompilyatsiya bo'lmaydi. Nima uchun va qanday tuzatiladi?"
     options:
-      - "Chunki `Vec` sort'ni qo'llamaydi; `sorted()` ishlatish kerak"
-      - "Chunki `f64` `Ord`ni implement qilmaydi (NaN); `sort_by(f64::total_cmp)` yoki `sort_by(|a, b| a.partial_cmp(b).unwrap())` ishlatiladi"
-      - "Chunki `f64` `Copy` emas"
-      - "Chunki sort faqat butun sonlar uchun ishlaydi"
+      - "`Vec<f64>`da `sort` metodi yo'q: nusxa qaytaradigan `sorted()` chaqiriladi"
+      - "`f64` `Ord` emas (NaN bor); `sort_by(f64::total_cmp)` bilan saralash kerak"
+      - "`f64` `PartialOrd` ham emas; har elementni `i64`ga o'girib `sort_by_key` chaqiriladi"
+      - "`sort` elementlardan `Hash` talab qiladi; `sort_unstable()` bilan tuzatiladi"
     answer: 1
-    explain: "`sort` `T: Ord` talab qiladi. `f64` faqat `PartialOrd`. `total_cmp` NaN'ni ham jamiki tartibga soladi (NaN oxirida); `partial_cmp(...).unwrap()` NaN uchratilsa panic qiladi."
+    explain: "`sort` `T: Ord` talab qiladi. `f64` faqat `PartialOrd`. `total_cmp` NaN'ga ham aniq o'rin beradi (musbat NaN eng oxirida, manfiy NaN eng boshida); `partial_cmp(...).unwrap()` NaN uchratilsa panic qiladi."
   - q: "`#[derive(Default)] struct Tracker { status: Status, speed: u32, label: String, last_fix: Option<(f64, f64)> }`. `Tracker::default()` nima beradi (`Status`da `#[default] Idle` bor)?"
     options:
       - "Compiler xatosi: `Option` va tuple uchun `Default` yo'q"

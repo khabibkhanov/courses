@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Tirik heap 100 MiB, GC ildizlari (stack va global) hisobga olinmaydigan darajada kichik, `GOGC=100`. Heap maqsadi qancha bo'ladi va `GOGC=200` ga o'tsak nima o'zgaradi?"
     options:
-      - "200 MiB va 400 MiB: maqsad GOGC ga ikki baravar bog'liq"
-      - "200 MiB va 300 MiB: maqsad = tirik heap + tirik heap x GOGC/100"
-      - "100 MiB va 200 MiB: maqsad tirik heap ga teng"
-      - "200 MiB va 200 MiB: GOGC faqat GC chastotasiga ta'sir qiladi"
+      - "200 va 400 MiB, chunki maqsad GOGC qiymatiga to'g'ri proporsional bo'ladi"
+      - "200 va 300 MiB, chunki maqsad = tirik heap + (tirik heap x GOGC / 100) bo'ladi"
+      - "100 va 200 MiB, chunki maqsad = tirik heap x GOGC/100 formulasi bilan topiladi"
+      - "200 va 200 MiB, chunki GOGC maqsadga emas, faqat mark tezligiga ta'sir qiladi"
     answer: 1
     explain: "gc-guide formulasi: maqsad = tirik heap + (tirik heap + ildizlar) x GOGC / 100. GOGC=100 da heap tirik hajmdan ikki baravar kattagacha o'sishi mumkin, GOGC=200 da uch baravargacha. Ildizlar kichik bo'lsa, ular hisobga olinmaydi."
   - q: "Konteyner limiti 512 MiB. Jamoadagi dasturchi `GOMEMLIMIT=512MiB` o'rnatdi va servis baribir OOM-kill bo'ldi. Eng ehtimolli sabab?"
     options:
-      - "GOMEMLIMIT konteyner limitidan katta bo'lishi kerak"
-      - "GOMEMLIMIT faqat GOGC=off bilan ishlaydi"
-      - "GC limitni hisobga olmaydi"
-      - "Limit yumshoq va faqat Go runtime xotirasini hisobga oladi: runtime tashqarisidagi xotira (masalan cgo) va ajratish tezligi tufayli limitdan oshib ketish mumkin; shuning uchun 5-10 foiz zaxira qoldiriladi"
+      - "GOMEMLIMIT konteyner limitidan katta bo'lishi kerak, aks holda runtime uni e'tiborsiz qoldiradi"
+      - "GOMEMLIMIT faqat `GOGC=off` bilan ishlaydi, shuning uchun bu sozlama kuchga kirmagan"
+      - "GC konteyner limitini cgroup'dan o'qiydi va GOMEMLIMIT qiymatini undan ustun qo'ymaydi"
+      - "Limit yumshoq va runtime tashqarisidagi xotirani (masalan cgo) umuman hisobga olmaydi"
     answer: 3
     explain: "gc-guide: memory limit yumshoq, u Go runtime boshqaradigan xotirani sanaydi va uni tegishli foizga ushlab turishga harakat qiladi, lekin kafolat bermaydi. Darsdagi o'lchovda 600 MiB limit bilan maksimal xotira 618 MiB ga yetgan. Shuning uchun konteyner limitiga yaqin qiymat o'rnatmaslik kerak."
   - q: "Tirik heap 120 MiB, `GOMEMLIMIT=100MiB`, `GOGC=off`. Nima bo'ladi?"
     options:
-      - "GC deyarli uzluksiz ishlaydi (thrashing), GC CPU limiter uni cheklaydi, xotira baribir limitdan oshadi, dastur qulamaydi"
-      - "Dastur 'out of memory' xatosi bilan darhol to'xtaydi"
-      - "GC limitni e'tiborsiz qoldiradi va GOGC=off ga ko'ra umuman ishlamaydi"
-      - "Runtime limitni avtomatik 120 MiB ga ko'taradi"
+      - "GC deyarli uzluksiz ishlaydi, limiter uni cheklaydi, xotira esa baribir limitdan oshadi"
+      - "Dastur limitga yetishi bilan `out of memory` xatosida to'xtaydi, chunki GC joy bo'shata olmaydi"
+      - "`GOGC=off` ustun turadi: GC limitni e'tiborsiz qoldiradi va birorta sikl ishga tushirmaydi"
+      - "Runtime limitni tirik heap hajmigacha o'zi ko'taradi va GC odatdagi chastotada ishlaydi"
     answer: 0
     explain: "Darsdagi tajriba (tirik heap 100 MiB bo'lganda, limit 90 MiB): 175-256 GC sikli, GC CPU ulushi 62-68 foiz, ish vaqti 0.6 soniyadan 6-7 soniyagacha o'sdi, `/gc/limiter/last-enabled` noldan katta bo'ldi, dastur tugadi. Limit yumshoq, shuning uchun dastur qulamaydi, lekin juda sekinlashadi."
   - q: "Servisda `GOGC=off` o'rnatilgan, `GOMEMLIMIT` yo'q. Darsdagi tajriba shu rejimda nimani ko'rsatdi?"
     options:
-      - "GC faqat xotira 100 MiB ga yetganda ishlaydi"
-      - "GC 4 MiB dan keyin ishlaydi"
-      - "Hech qanday GC sikli bo'lmadi, 2 GiB axlat to'liq to'planib, xotira 2153 MiB ga chiqdi"
-      - "Xotira doimiy qoladi, chunki allocator axlatni darhol qaytaradi"
+      - "GC xotira standart 100 MiB chegaraga yetganda ishga tushib, axlatni yig'ib turdi"
+      - "GC heap 4 MiB ga yetganda bir marta ishlab, keyin butunlay to'xtab qoldi"
+      - "Birorta ham GC sikli bo'lmadi va xotira 2153 MiB gacha o'sib ketdi"
+      - "Xotira doimiy qoldi, chunki allocator bo'shagan axlatni darhol o'zi qaytarib oldi"
     answer: 2
     explain: "GOGC=off GC'ni heap o'sishi bo'yicha to'xtatadi. Limit bo'lmasa, GC'ni hech narsa ishga tushirmaydi: tajribada 0 sikl, 0.07 soniya va 2153 MiB maksimal xotira. Shuning uchun GOGC=off ni deyarli doim GOMEMLIMIT bilan birga ishlatishadi (yoki umuman ishlatishmaydi)."
   - q: "Production'da joriy GC sozlamalari haqiqatan qo'llanganini qaysi metrikalar bilan tekshirasiz?"
@@ -54,20 +54,20 @@ quiz:
     explain: "Birinchi ikkita metrika runtime'ning joriy GOGC va xotira limiti qiymatlarini beradi (env yoki SetGCPercent / SetMemoryLimit qo'ygan qiymat). Boshqalari natijani ko'rsatadi (tirik heap, sikllar), sozlamani emas. Topshiriqdagi `configure` aynan `/gc/gomemlimit:bytes` dan qaytarib o'qiydi."
   - q: "`GOGC=100, GOMEMLIMIT=250MiB` va `GOGC=off, GOMEMLIMIT=250MiB` rejimlarini darsdagi ish yuklamasida solishtirdik. Natija?"
     options:
-      - "Ikkinchisi tezroq, chunki GOGC=off GC'ni o'chiradi"
-      - "Birinchisi limit sababli 250 MiB dan oshmaydi, ikkinchisi oshadi"
-      - "Ikkalasi ham deyarli bir xil: 19-20 sikl va 44-48 foiz GC CPU, chunki ikkalasida ham maqsadni limit belgilaydi"
-      - "Birinchisida GC umuman ishlamaydi"
+      - "Ikkinchisi ancha tez, chunki `GOGC=off` limit bo'lsa ham GC sikllarini o'chirib qo'yadi"
+      - "Birinchisi 250 MiB dan oshmaydi, ikkinchisi esa oshadi, chunki unda limit hisoblanmaydi"
+      - "Deyarli bir xil: ikkalasida ham 19-20 sikl va 44-48 foiz GC CPU, maqsadni limit belgilagan"
+      - "Birinchisida sikllar ikki baravar ko'p, chunki GOGC va limit maqsadlari qo'shilib ketadi"
     answer: 2
     explain: "Tirik heap 100 MiB bo'lganda GOGC=100 maqsadi 200 MiB bo'lardi, lekin ajratish tezligi yuqori va concurrent mark davomida heap o'sadi; ikkala rejimda sikllar soni 19-20, GC ulushi 44-48 foiz chiqdi. Limit tepaga chegara qo'yadi, GOGC esa chegaradan pastda GC chastotasini belgilaydi."
   - q: "Servis kunduzi 40 MiB, kechqurun batch paytida 400 MiB tirik heap ushlaydi; konteyner 512 MiB. Qaysi sozlama mantiqan eng mos?"
     options:
-      - "`GOGC=off GOMEMLIMIT=100MiB`"
-      - "Faqat `GOGC=off`"
-      - "`GOMEMLIMIT=512MiB` va `GOGC` ni tegmaslik"
-      - "`GOGC=100` saqlanadi va `GOMEMLIMIT` 460 MiB (10 foiz zaxira) o'rnatiladi"
+      - "`GOGC=off` va `GOMEMLIMIT=100MiB`: kunduzi ham, kechqurun ham xotira past ushlab turiladi"
+      - "Faqat `GOGC=off`: batch paytida GC xalaqit bermaydi, kunduzi esa heap baribir kichik"
+      - "`GOMEMLIMIT=512MiB`, `GOGC` o'zgarmaydi: konteynerning butun xotirasi GC'ga beriladi"
+      - "`GOGC=100` saqlanadi, `GOMEMLIMIT` esa 460 MiB (10 foiz zaxira bilan) qilib qo'yiladi"
     answer: 3
-    explain: "Kunduzi GOGC GC chastotasini belgilaydi, kechqurun xotira limitga yaqinlashganda limit GC'ni kuchaytiradi. Limit juda past bo'lsa (birinchi variant) thrashing, limit yo'q bo'lsa (ikkinchi) OOM xavfi, limit konteynerga teng bo'lsa (uchinchi) zaxira yo'q. Tirik heap 400 MiB bo'lganda ham limitga yaqinligini monitoringda kuzating."
+    explain: "Kunduzi GOGC GC chastotasini belgilaydi, kechqurun xotira limitga yaqinlashganda limit GC'ni kuchaytiradi. Limit juda past (100 MiB) bo'lsa thrashing, limit umuman bo'lmasdan GOGC=off qilinsa OOM xavfi, limit konteynerga teng (512 MiB) bo'lsa zaxira yo'q. Tirik heap 400 MiB bo'lganda ham limitga yaqinligini monitoringda kuzating."
 task:
   title: "Konteyner limitidan GC sozlamasini hisoblash"
   prompt: |

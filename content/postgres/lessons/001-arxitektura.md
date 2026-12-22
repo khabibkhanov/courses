@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Mijoz PostgreSQL serveriga ulandi. Ulanish o'rnatilgandan keyin so'rovlarni kim bajaradi?"
     options:
-      - "Postmaster: u barcha so'rovlarni navbat bilan qabul qiladi va bajaradi"
-      - "Postmaster ulanish uchun alohida backend jarayonini fork qiladi; mijoz so'rovlarini shu backend bajaradi, postmaster esa keyingi ulanishlarni kutishda davom etadi"
-      - "Ulanishlar uchun oldindan tayyorlangan jarayonlar puli (thread pool) ishlaydi, jarayon so'rovga biriktiriladi"
-      - "Fon jarayonlaridan biri, masalan WAL writer, sessiyani o'z zimmasiga oladi"
+      - "Postmaster o'zi: hamma ulanish so'rovlarini navbatga qo'yib, bittalab bajaradi"
+      - "Postmaster fork qilgan, shu ulanishga ajratilgan alohida backend jarayoni"
+      - "Thread pool: oldindan tayyorlangan oqimlardan biri har so'rovga alohida biriktiriladi"
+      - "Fon jarayonlaridan biri, masalan WAL writer: u sessiyani o'z zimmasiga oladi"
     answer: 1
     explain: "PostgreSQL 'process per user' modelida ishlaydi: har bir mijoz aynan bitta backend jarayoniga ulanadi, uni postmaster fork qiladi. Postmaster so'rovni o'zi bajarmaydi, u nazoratchi. Server o'zining thread pool'ini ham saqlamaydi (pool kerak bo'lsa, u tashqarida, masalan PgBouncer, 93-darsda). Fon jarayonlari mijoz sessiyasiga xizmat qilmaydi."
   - q: "Production'da bitta backend jarayoni segmentation fault bilan o'ldi. restart_after_crash o'zgartirilmagan. Nima ro'y beradi?"
     options:
-      - "Faqat shu ulanish uziladi: jarayonlar alohida, shuning uchun qolgan sessiyalar ishlayveradi"
-      - "Postmaster ham to'xtaydi va serverni qo'lda ishga tushirish kerak bo'ladi"
-      - "Hech narsa: o'lgan backend avtomatik qayta tug'iladi va sessiya davom etadi"
-      - "Postmaster qolgan jarayonlarni to'xtatadi va serverni qayta initsializatsiya qiladi, shuning uchun hamma ulanishlar uziladi"
+      - "Faqat shu ulanish uziladi: jarayonlar alohida bo'lgani uchun qolgan sessiyalar ishlayveradi"
+      - "Postmaster ham butunlay to'xtaydi: serverni administrator qo'lda qayta ishga tushirishi kerak bo'ladi"
+      - "Hech narsa sezilmaydi: postmaster o'sha backend'ni qayta tug'diradi va sessiya davom etaveradi"
+      - "Postmaster qolgan jarayonlarni to'xtatib, serverni qayta initsializatsiya qiladi: hamma uziladi"
     answer: 3
-    explain: "Jarayonlar alohida, lekin shared memory umumiy. Halok bo'lgan backend umumiy tuzilmalarni yarim o'zgartirgan holatda qoldirgan bo'lishi mumkin, shuning uchun postmaster boshqa jarayonlarni to'xtatib, serverni qayta initsializatsiya qiladi (restart_after_crash default'da on). Birinchi variant intuitiv, lekin shared memory borligini hisobga olmaydi."
+    explain: "Jarayonlar alohida, lekin shared memory umumiy. Halok bo'lgan backend umumiy tuzilmalarni yarim o'zgartirgan holatda qoldirgan bo'lishi mumkin, shuning uchun postmaster boshqa jarayonlarni to'xtatib, serverni qayta initsializatsiya qiladi (restart_after_crash default'da on). 'Faqat shu ulanish uziladi' degan fikr intuitiv, lekin shared memory borligini hisobga olmaydi."
   - q: "Laboratoriyada pg_stat_activity faqat bitta qator qaytardi: backend_type = 'standalone backend'. Checkpointer yoki autovacuum launcher nega ko'rinmaydi?"
     options:
-      - "PGlite PostgreSQL'ni bitta jarayonli standalone backend rejimida ishga tushiradi: postmaster ham, fon jarayonlari ham yo'q"
-      - "Checkpointer va autovacuum launcher faqat superuser'ga ko'rinadi, laboratoriyada esa rol yo'q"
-      - "pg_stat_activity faqat client backend'larni ko'rsatadi, fon jarayonlari boshqa view'da"
-      - "PostgreSQL 19 da checkpointer olib tashlangan, uning ishini backend'lar o'zlari qiladi"
+      - "PGlite bitta jarayonli standalone rejimda ishlaydi: unda postmaster, fon jarayonlari yo'q"
+      - "Checkpointer va autovacuum launcher superuser'ga ko'rinadi, laboratoriya roli esa oddiy"
+      - "pg_stat_activity client backend'larni ko'rsatadi, fon jarayonlari esa boshqa view'da turadi"
+      - "PostgreSQL 19 da checkpointer olib tashlangan: uning ishini backend'lar o'zlari bajaradi"
     answer: 0
     explain: "Real serverda pg_stat_activity fon jarayonlarini ham ko'rsatadi (hujjatdagi backend_type ro'yxatida checkpointer, background writer, walwriter, autovacuum launcher bor). Laboratoriyada ular yo'qligining sababi: PGlite WASM ichida bitta jarayon bo'lib ishlaydi. Superuser sharti esa uydirma, checkpointer 19 da ham bor."
   - q: "Sessiyada SET work_mem = '64MB' bajarildi. Bu qaysi jarayonlarga ta'sir qiladi?"
     options:
-      - "Hamma backend'larga, chunki sozlama shared memory'da saqlanadi"
-      - "Hech qaysisiga, SET faqat server qayta ishga tushirilgandan keyin kuchga kiradi"
-      - "Faqat shu sessiyaning backend jarayoniga: work_mem har backend uchun alohida qiymat, sort va hash operatsiyalari shu chegaragacha lokal xotira oladi"
-      - "Faqat fon jarayonlariga, chunki ular katta xotira ishlatadi"
+      - "Hamma backend'larga: sozlama shared memory'da saqlanadi va barcha sessiya uni o'qiydi"
+      - "Hech qaysisiga: SET qiymati faqat server qayta ishga tushirilgandan keyin kuchga kiradi"
+      - "Faqat shu sessiyaning backend'iga: work_mem har backend uchun alohida amal qiladigan qiymat"
+      - "Faqat fon jarayonlariga: katta sort va hash xotirasini aynan o'shalar ishlatadi"
     answer: 2
     explain: "work_mem contexti user: uni sessiya o'zi o'zgartiradi va qiymat faqat shu backend'da amal qiladi. Aksincha shared_buffers contexti postmaster, uni faqat server ishga tushishida o'qiladi. Muhim oqibat: work_mem chegarasi har operatsiyaga va har backend'ga alohida, shuning uchun ulanishlar soni ko'paysa umumiy xotira sarfi ham ko'payadi."
   - q: "Quyidagi juftliklardan qaysi biri fon jarayonlarining vazifasini to'g'ri tasvirlaydi?"
     options:
-      - "Background writer checkpoint bajaradi; checkpointer WAL buffer'ni diskka yozadi"
-      - "WAL writer dead tuple'larni tozalaydi; autovacuum launcher WAL yozadi"
-      - "Postmaster so'rovlarni bajaradi; backend yangi ulanishlarni qabul qiladi"
-      - "Checkpointer checkpoint bajaradi; background writer iflos sahifalarni kichik porsiyalarda yozadi; WAL writer WAL'ni diskka yozadi; autovacuum launcher autovacuum worker'larni ishga tushiradi"
+      - "Background writer checkpoint bajaradi, checkpointer esa WAL buffer'ni muntazam diskka yozadi"
+      - "WAL writer dead tuple'larni jadvaldan tozalaydi, autovacuum launcher esa WAL'ni diskka yozadi"
+      - "Postmaster mijoz so'rovlarini o'zi bajaradi, backend jarayoni esa yangi ulanishlarni qabul qiladi"
+      - "Checkpointer checkpoint qiladi, WAL writer WAL'ni yozadi, bgwriter esa iflos sahifalarni yozadi"
     answer: 3
-    explain: "Birinchi va ikkinchi variantda vazifalar almashtirib yuborilgan: checkpoint'ni checkpointer bajaradi, WAL'ni WAL writer yozadi, dead tuple'ni VACUUM tozalaydi (uni autovacuum worker ishga tushiradi, launcher esa faqat koordinatsiya qiladi). Uchinchi variantda postmaster va backend rollari almashgan."
+    explain: "Checkpoint'ni checkpointer bajaradi, WAL'ni WAL writer yozadi, background writer iflos sahifalarni kichik porsiyalarda yozadi, dead tuple'ni esa VACUUM tozalaydi (uni autovacuum worker ishga tushiradi, launcher faqat koordinatsiya qiladi). Vazifalarni bu jarayonlar orasida almashtirgan juftliklar noto'g'ri. Postmaster va backend haqidagi juftlikda ham rollar almashgan: ulanishlarni postmaster qabul qiladi, so'rovlarni backend bajaradi."
   - q: "Darsda ikki tranzaksiya bir qatorni bir vaqtda yangilab, ikkinchisi kutib qolishini ko'rsatish kerak. Laboratoriyada buni qanday ifodalaymiz?"
     options:
-      - "Ikkita ```pg run blok yozamiz, brauzer ularni parallel ishga tushiradi"
-      - "Sessiya A / Sessiya B jadvali va oddiy sql bloklar bilan: laboratoriya bitta sessiya, parallel kutishni ko'rsata olmaydi"
-      - "Bitta blokda pg_sleep chaqiramiz: shunda ikkinchi tranzaksiya kutib qoladi"
-      - "BEGIN ni ikki marta ketma-ket yozamiz, bu ikki sessiyani ochadi"
+      - "Ikkita ```pg run blok yozamiz: brauzer ularni parallel ishga tushirib, kutishni ko'rsatadi"
+      - "Sessiya A / Sessiya B jadvali va ishga tushirilmaydigan sql bloklar bilan"
+      - "Bitta blokda pg_sleep chaqiramiz: shu payt ikkinchi tranzaksiya qator lock'ini kutib qoladi"
+      - "BEGIN ni ikki marta ketma-ket yozamiz: bu ikki sessiya ochib, ikkinchisini kuttiradi"
     answer: 1
-    explain: "Laboratoriyada bitta backend va bitta sessiya bor, buyruqlar ketma-ket bajariladi. Bitta sessiya o'zini kuta olmaydi, ikkinchi BEGIN esa shunchaki ogohlantirish beradi. Shuning uchun kurs konkurent holatlarni vaqt bo'yicha jadval (Sessiya A / Sessiya B) va ishga tushirilmaydigan sql bloklar bilan ko'rsatadi, bitta sessiyada ko'rinadigan narsalarni esa (masalan xmax) laboratoriyada."
+    explain: "Laboratoriyada bitta backend va bitta sessiya bor, buyruqlar ketma-ket bajariladi. Bitta sessiya o'zini kuta olmaydi, ikkinchi BEGIN esa shunchaki ogohlantirish beradi. Shuning uchun kurs konkurent holatlarni vaqt bo'yicha jadval ya'ni Sessiya A va Sessiya B ustunlari bilan, hamda ishga tushirilmaydigan sql bloklar bilan ko'rsatadi, bitta sessiyada ko'rinadigan narsalarni esa (masalan xmax) laboratoriyada."
 task:
   title: "Server haqida javob view'si"
   prompt: |

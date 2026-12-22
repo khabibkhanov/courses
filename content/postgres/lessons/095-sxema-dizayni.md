@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Katta jadvalda PRIMARY KEY uuid default gen_random_uuid() (v4). Insert tezligi jadval o'sgani sari pasayadi. Mexanizm qaysi?"
     options:
-      - "UUID 16 bayt bo'lgani uchun har insert 16 baravar sekin"
-      - "PostgreSQL uuid ni matn sifatida saqlaydi va har insertda satr taqqoslaydi"
-      - "Har yangi kalit B-tree'ning tasodifiy leaf sahifasiga tushadi: butun indeks ish to'plamiga kiradi, sahifa bo'linishlari ko'payadi, checkpoint'dan keyin ko'p sahifaga full page image yoziladi (WAL o'sadi)"
-      - "uuid ustunlari uchun autovacuum ishlamaydi"
+      - "UUID 16 bayt bo'lgani uchun har insert int kalitga nisbatan taxminan 16 baravar sekinlashadi"
+      - "PostgreSQL uuid'ni matn deb saqlaydi va har insertda satrlarni taqqoslaydi"
+      - "Tasodifiy kalit indeksning turli leaf sahifalariga tushadi: kesh va WAL yuki o'sadi"
+      - "uuid ustunli jadvalda autovacuum ishlamaydi, shuning uchun indeks shishadi"
     answer: 2
     explain: "Tasodifiy kalit indeksning har joyiga yoziladi: kesh yetishmasa har insert disk o'qishi, ko'p sahifa iflos bo'ladi va checkpoint'dan keyin birinchi o'zgarishda to'liq sahifa WAL'ga yoziladi (74-dars). Monoton kalit esa doim eng o'ng sahifaga tushadi: bir necha 'issiq' sahifa yetarli. 16 baytning o'zi asosiy sabab emas."
   - q: "uuidv7() ning uuidv4() dan asosiy farqi indeks nuqtai nazaridan nima?"
     options:
-      - "Boshidagi 48 bit Unix millisekund vaqt: vaqt bo'yicha o'suvchi tartib, yangi kalitlar indeksning o'ng chetiga tushadi. Narxi: ID ichida yaratilish vaqti bor (uuid_extract_timestamp)"
-      - "uuidv7 bigint kabi 8 bayt joy egallaydi"
-      - "uuidv7 hech qachon takrorlanmasligi matematik isbotlangan"
-      - "uuidv7 faqat bitta serverda ishlaydi"
+      - "Boshida millisekund vaqt bor: yangi kalitlar asosan indeksning o'ng chetiga tushadi"
+      - "uuidv7 `bigint` kabi 8 bayt egallaydi, shuning uchun indeks ikki baravar ixcham"
+      - "uuidv7 takrorlanmasligi matematik isbotlangan, unique tekshiruv shart bo'lmaydi"
+      - "uuidv7 bitta serverdagi sequence'ga tayanadi va tarqoq tizimda ishlamaydi"
     answer: 0
     explain: "RFC 9562 bo'yicha v7 vaqt prefiksiga ega, PostgreSQL hujjati vaqt millisekund aniqlikda va sub-millisekund qismi bilan hisoblanishini aytadi. Hajmi baribir 16 bayt (laboratoriyada pg_column_size 16). Yagonalik ehtimoliy, isbotlangan emas; ID da vaqt ko'rinishi esa maxfiylik trade-off'i."
   - q: "orders jadvalida id int GENERATED ALWAYS AS IDENTITY. Hisoblagich 2147483647 ga yetdi. Nima bo'ladi va nima qilish kerak edi?"
     options:
-      - "Hisoblagich nolga qaytadi va eski qatorlarni ustiga yozadi"
-      - "PostgreSQL ustunni avtomatik bigint ga kengaytiradi"
-      - "Faqat sequence to'xtaydi, jadvalga oddiy INSERT lar ishlaydi"
-      - "Keyingi INSERT xato bilan to'xtaydi (integer yoki sequence chegarasi); tur o'zgartirish butun jadvalni qayta yozadi va qulf talab qiladi (70-dars), shuning uchun bigint ni boshidan tanlash arzonroq"
+      - "Hisoblagich nolga qaytadi va yangi INSERT'lar eski qatorlarni jimgina ustiga yozadi"
+      - "PostgreSQL ustunni avtomatik `bigint`ga kengaytiradi, hech narsa shart emas"
+      - "Faqat sequence to'xtaydi: `id` bermagan INSERT'lar ham ishlayveradi"
+      - "Keyingi INSERT xato beradi: `bigint`ni boshidan tanlash ancha arzon bo'lardi"
     answer: 3
     explain: "int 4 bayt va chegarasi 2147483647 (laboratoriyada integer out of range). Avtomatik kengayish yo'q. ALTER COLUMN TYPE bigint odatda butun jadvalni qayta yozadi; ommaviy jadvalda bu bo'laklab, yangi ustun bilan, ehtiyotkorlik bilan qilinadi. bigint ustuni 8 bayt, farq esa indeks va tuple'da sezilarli emas, ko'p jadvalda yo'q darajada."
   - q: "pg_stats da id ustuni uchun correlation: uuidv7 jadvalida 1.00, uuidv4 jadvalida 0.00. Bu nimani bildiradi?"
     options:
-      - "v4 jadvali buzilgan va REINDEX kerak"
-      - "Ustun qiymatlari tartibi jadval qatorlarining jismoniy tartibi bilan qanchalik mos: v7 da id o'sishi bilan yangi qatorlar jadval oxiriga yoziladi, v4 da bog'liqlik yo'q. Bu diapazon so'rovlari, BRIN va keshdagi lokallikka ta'sir qiladi (16, 46-darslar)"
-      - "v7 ustunida takroriy qiymatlar yo'q degani"
-      - "v4 da indeks ishlatilmaydi"
+      - "v4 jadvali yoki indeksi buzilgan: correlation 0 bo'lsa, darhol REINDEX kerak"
+      - "Qiymat tartibi va jismoniy tartib v7 da mos keladi, v4 da esa umuman bog'liq emas"
+      - "v7 ustunida takroriy qiymat yo'q, v4 ustunida esa takrorlar ko'p uchraydi"
+      - "v4 ustunidagi indeks ishlatilmaydi, chunki correlation 0 uni yaroqsiz qiladi"
     answer: 1
     explain: "correlation qiymatlar tartibi va jismoniy tartib orasidagi statistik bog'liqlik (-1 dan 1 gacha). Vaqt bo'yicha o'suvchi kalit append-only jadvalda 1 ga yaqin: yaqin vaqtdagi qatorlar yaqin sahifalarda. Bu indeks yaroqsizligi yoki takrorlanish haqida emas."
   - q: "Jamoa uuid o'rniga ID'ni text (36 belgi) sifatida saqlayapti. Asosiy kamchilik?"
     options:
-      - "Hech qanday: ikkalasi bir xil joy egallaydi"
-      - "text indekslanmaydi"
-      - "UUID text sifatida katta/kichik harf farqiga sezgir bo'lib qoladi, shundan boshqa kamchilik yo'q"
-      - "Qiymat 16 bayt o'rniga 36 belgi (plus varlena sarlavha) egallaydi: har tuple, indeks kaliti va FK ustuni kattalashadi, taqqoslash sekinroq; uuid turi ham tekshiruv va tartibni beradi"
+      - "Jiddiy kamchilik yo'q: `uuid` va `text` diskda va indeksda bir xil joy egallaydi"
+      - "`text` ustuniga PRIMARY KEY yoki btree indeks qo'yib bo'lmaydi, FK ham ishlamaydi"
+      - "Yagona kamchilik: katta-kichik harf farqlanadi, hajm va tezlikka esa ta'sir qilmaydi"
+      - "36 belgili matn 16 baytli `uuid`dan ko'p joy oladi va indekslarni shishiradi"
     answer: 3
     explain: "uuid turi 16 bayt (laboratoriyada 16), 36 belgili matn esa bir necha baravar katta (qisqa matn sarlavhasi bilan). Kalit hamma FK va indekslarga ko'chadi, shuning uchun farq ko'payadi. uuid kiritishda formatni ham tekshiradi."
   - q: "Ommaviy URL'larda UUIDv7 ishlatish kerakmi? Qaysi ogohlantirish to'g'ri?"
     options:
-      - "v7 ID'ning boshida yaratilish vaqti bor (uuid_extract_timestamp uni oladi): bu maxfiy bo'lsa (masalan, ro'yxatdan o'tish vaqti), ommaviy ID uchun v4 yoki alohida tasodifiy token ishlating; v7 ni autentifikatsiya sirri sifatida ishlatmang"
-      - "v7 ID'ni taxmin qilib bo'lmaydi, shuning uchun u autentifikatsiya tokeni bo'la oladi"
-      - "v7 ommaviy URL'da ishlamaydi"
-      - "v7 faqat bitta jadvalda ishlatiladi"
+      - "v7 yaratilish vaqtini fosh qiladi: bu maxfiy bo'lsa, tashqi ID uchun v4 oling"
+      - "v7 ID'ni taxmin qilib bo'lmaydi, shuning uchun uni autentifikatsiya tokeni qilsa bo'ladi"
+      - "v7 tarkibidagi belgilar URL'da taqiqlangan, shuning uchun uni base64 bilan kodlash shart"
+      - "v7 yagonaligi bitta jadval ichida kafolatlanadi, tashqariga chiqarilsa, takrorlanadi"
     answer: 0
     explain: "uuid_extract_timestamp v7 dan vaqtni qaytaradi, shuning uchun ID yaratilish vaqtini fosh qiladi. Qolgan bitlar tasodifiy (va sub-millisekund qism), lekin ID sir sifatida mo'ljallanmagan. Ichki PK uchun v7, tashqi ko'rinadigan maxfiy token uchun alohida tasodifiy qiymat - keng tarqalgan ajratish."
 task:

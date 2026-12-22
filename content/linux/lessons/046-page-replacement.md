@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Laboratoriyada 1 2 3 4 1 2 5 1 2 3 4 5 ketma-ketligida FIFO 3 ramkada 9, 4 ramkada esa 10 fault berdi. LRU 3 ramkada 10, 4 ramkada 8. Bundan qanday xulosa?"
     options:
-      - "Laboratoriya modeli xato ishlayapti: ramka ko'paysa fault kamayishi kerak"
-      - "LRU har doim FIFO'dan yomon, shuning uchun ishlatilmaydi"
-      - "FIFO'da ramka oshirilsa fault ham oshishi mumkin (Belady anomaliyasi), LRU'da bunday bo'lmaydi"
-      - "10 fault 9 dan yaxshi, chunki 4 ramka 3 ramkadan katta"
+      - "Laboratoriya modeli xato ishlayapti: ramka ko'payganda fault soni kamayishi shart"
+      - "LRU umuman FIFO'dan yomon, chunki 3 ramkada ko'proq fault (10) berib qo'ydi"
+      - "FIFO'da ramka oshsa fault ham oshishi mumkin (Belady), LRU'da esa bunday emas"
+      - "4 ramkada 10 fault 3 ramkadagi 9 dan yaxshiroq, chunki ramka soni kattaroq"
     answer: 2
     explain: "Belady anomaliyasi FIFO'ga xos: eng eski sahifani chiqarish sahifaning qanchalik kerakligiga bog'liq emas, ramka qo'shilganda tartib o'zgarib, foydali sahifalar ertaroq chiqishi mumkin. LRU 'stack' xossasiga ega: katta xotiradagi sahifalar kichigidagilarning ustki to'plami, shuning uchun ramka oshsa faultlar oshmaydi. Model to'g'ri, bu klassik misol."
   - q: "cgroup'da 64 MB limit, `hot` fayl (24 MB) bir marta o'qilib, keyin 256 MB `cold` fayl oqim bilan o'qildi: `hot` keshdan to'liq chiqib ketdi. Agar `hot` ikki marta o'qilsa, u 24 MB to'liq keshda qoldi. Nega?"
     options:
-      - "Ikkinchi o'qishda sahifa referenced bo'lib, inactive ro'yxatdan active ro'yxatga o'tadi va oqim faqat inactive ro'yxatni aylantiradi"
-      - "Ikkinchi o'qishda sahifa swap'ga yoziladi"
-      - "Kernel fayl nomiga qarab `hot` ni himoya qiladi"
-      - "Kernel ikki marta o'qilgan fayl uchun alohida cgroup ajratadi"
+      - "Ikkinchi o'qishda sahifa active ro'yxatga o'tadi, oqim esa inactive'ni aylantiradi"
+      - "Ikkinchi o'qishda sahifa swap'ga ham nusxalanadi va keyin u yerdan qaytarib olinadi"
+      - "Kernel `hot` nomli faylni tez-tez ishlatiladigan deb tanib, reclaim'dan himoya qiladi"
+      - "Kernel ikki marta o'qilgan faylga alohida cgroup ajratib, limitdan tashqarida saqlaydi"
     answer: 0
     explain: "Yangi fayl sahifasi inactive ro'yxatga tushadi. Reclaim inactive ro'yxatning oxiridan oladi, shuning uchun bir marta ko'rilgan oqim sahifalari bir-birini siqib chiqaradi. Ikkinchi murojaat sahifani active ro'yxatga ko'taradi, u oqim tugaguncha tegilmaydi. Natijada active_file = 24 MB. Swap fayl sahifalari uchun ishlatilmaydi, kernel nom bo'yicha qaror qilmaydi."
   - q: "`/proc/meminfo`: `Active(file): 683424 kB`, `Inactive(file): 672276 kB`, `/proc/vmstat` da `pgscan_kswapd 0`, `pgscan_direct 0`. Server sog'lommi?"
     options:
-      - "Yo'q: active va inactive teng bo'lmasa xotira muammosi bor"
-      - "Yo'q: `pgscan` nol bo'lishi reclaim ishlamayotganini bildiradi"
-      - "Yo'q: Inactive(file) kam bo'lishi kerak"
-      - "Ha: kernel hali bo'sh xotirani ajratmoqda, reclaim ishga tushmagan, ro'yxatlar shunchaki keshni saqlayapti"
+      - "Yo'q: active va inactive ro'yxatlar teng bo'lmasa, bu xotira yetishmasligining belgisi"
+      - "Yo'q: `pgscan` qiymatlarining nol bo'lishi reclaim mexanizmi ishdan chiqqanini bildiradi"
+      - "Yo'q: Inactive(file) Active(file) ga bunchalik yaqin, demak kesh tez orada chiqariladi"
+      - "Ha: reclaim hali ishga tushmagan, ro'yxatlar shunchaki keshni saqlayapti"
     answer: 3
     explain: "`pgscan_*` kernel reclaim uchun sahifalarni ko'rib chiqishi hisobi. Nol bo'lsa, hech qachon xotira yetishmagan. Active va Inactive nisbatining o'zi muammo emas. Muammo belgisi: `pgscan_direct` va `allocstall_*` o'sishi, `workingset_refault_*` o'sishi, `kswapd` CPU'ning ko'p qismini olishi."
   - q: "Clock algoritmi (second chance) sahifa murojaatini qanday biladi, har murojaatda OS kodi ishga tushmasa ham?"
     options:
-      - "Har `read` va `write` system call'i sahifani belgilaydi"
-      - "MMU sahifa jadvali yozuvidagi accessed bit'ni o'zi o'rnatadi, OS esa uni vaqti-vaqti bilan o'qiydi va tozalaydi"
-      - "Kernel har murojaatda exception oladi va vaqtni yozadi"
-      - "Dastur o'zi foydalanish jadvalini yangilaydi"
+      - "Har `read` va `write` system call'i ichida kernel tegilgan sahifani belgilab qo'yadi"
+      - "MMU sahifa jadvalidagi accessed bit'ni o'rnatadi, OS uni o'qib tozalaydi"
+      - "Har murojaatda protsessor exception beradi va kernel sahifaga vaqt belgisini yozadi"
+      - "Dastur o'zi qaysi sahifani ishlatgani haqida jadval yuritib, kernel'ga uzatadi"
     answer: 1
     explain: "Sahifa jadvali yozuvida accessed (referenced) bit bor, protsessor sahifaga murojaat qilganda uni apparat darajasida o'rnatadi. OS bit'ni tekshiradi: 1 bo'lsa tozalab sahifani qoldiradi (ikkinchi imkoniyat), 0 bo'lsa chiqaradi. Aniq LRU har murojaatda vaqtni yangilashni talab qilardi, bu hech qanday apparat bilan arzon emas."
   - q: "Node.js servis xotirasi 100% ga yaqin, `vmstat` da `si/so` 0 (swap yo'q), lekin `kswapd0` CPU'da doimiy, `pgscan_direct` va `workingset_refault_file` tez o'sadi, sekin o'qishlar ko'paydi. Bu nima?"
     options:
-      - "Disk buzilgan: tarmoq fayl tizimiga o'tish kerak"
-      - "Jarayon swap'ga yozilmayapti, shuning uchun reclaim ishlamayapti"
-      - "Fayl keshi ishchi to'plamdan kichik: sahifalar chiqarilib darhol qayta o'qilmoqda (thrashing); xotira qo'shish yoki ishchi to'plamni kamaytirish kerak"
-      - "Page cache juda katta: `drop_caches` bilan tozalash kerak"
+      - "Disk sekinlashgan yoki buzilgan: fayllarni tezroq tarmoq fayl tizimiga ko'chirish kerak"
+      - "Swap yo'qligi sabab reclaim umuman ishlay olmayapti: swap qo'shilsa fayl refault'i tugaydi"
+      - "Kesh ishchi to'plamdan kichik (thrashing): xotira qo'shish yoki to'plamni kamaytirish kerak"
+      - "Page cache haddan tashqari katta: uni davriy ravishda `drop_caches` bilan tozalash kerak"
     answer: 2
     explain: "Refault: yaqinda chiqarilgan sahifa yana kerak bo'ldi, demak ishchi to'plam keshga sig'mayapti. Direct reclaim sekinlashadi, `kswapd` ish bilan band. Swap yo'qligi anon sahifalarni chiqarib bo'lmasligini bildiradi, file kesh esa baribir reclaim qilinadi. `drop_caches` muammoni og'irlashtiradi: yana ko'proq sovuq o'qish."
   - q: "Nega OPT (Belady'ning optimal algoritmi) real operatsion tizimda ishlatilmaydi, lekin darsliklarda va laboratoriyada ko'rsatiladi?"
     options:
-      - "U juda sekin ishlaydi, chunki har faultda diskka yozadi"
-      - "Kelajakdagi murojaatlarni bilishni talab qiladi, shuning uchun amalda qurib bo'lmaydi; u boshqa algoritmlarni baholash uchun quyi chegara beradi"
-      - "U faqat bitta ramka bilan ishlaydi"
-      - "U patentlangan"
+      - "U juda sekin ishlaydi, chunki har bir page fault'da tanlangan sahifani diskka yozib, keyin qayta o'qib olishi kerak bo'ladi"
+      - "U kelajakdagi murojaatlarni bilishni talab qiladi, lekin boshqa algoritmlarni baholash uchun quyi chegara beradi"
+      - "U faqat bitta ramkali modelda to'g'ri natija beradi, ko'p ramkada esa Belady anomaliyasiga uchraydi"
+      - "U patent bilan himoyalangan, shu sabab ochiq kodli kernel'larga kiritib bo'lmaydi"
     answer: 1
     explain: "OPT eng uzoq vaqt keyin kerak bo'ladigan sahifani chiqaradi, bu kelajakni bilishni talab qiladi. Eng kam faultni garantiyalaydi, shu sabab FIFO, LRU, Clock natijasi unga nisbatan o'lchanadi (laboratoriyada 9 fault va LRU 12). Ishlash tezligi yoki ramka soni cheklovi uning sababi emas."
 task:

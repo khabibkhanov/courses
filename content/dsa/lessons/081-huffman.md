@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Kodlar: a = 0, b = 01, c = 1. Bu kod prefiks kod bo'ladimi va '01' ni dekodlashda nima bo'ladi?"
     options:
-      - "Bo'ladi: har bir kod har xil, shuning uchun noaniqlik yo'q"
-      - "Bo'lmaydi: a = 0 kodi b = 01 ning prefiksi va '01' ni b deb ham, a keyin c deb ham o'qish mumkin"
-      - "Bo'lmaydi: c = 1 kodi juda qisqa"
-      - "Bo'ladi, chunki 0 va 1 birinchi bit bo'yicha ajratadi"
+      - "Bo'ladi: uchala kod bir-biridan farqli, shuning uchun dekodlashda noaniqlik yo'q"
+      - "Bo'lmaydi: a kodi b ning prefiksi, '01' ni b deb ham, a va c deb ham o'qish mumkin"
+      - "Bo'lmaydi: c = 1 kodi juda qisqa, '01' faqat bitta b belgisi deb o'qiladi"
+      - "Bo'ladi: birinchi bit a va c ni ajratadi, shuning uchun '01' doim a va c"
     answer: 1
     explain: "Prefiks kodda hech bir kod boshqa kodning boshlanishi bo'lmasligi kerak. 0 kodi 01 ning boshlanishi, shuning uchun '01' ikki xil o'qiladi: b yoki a, c. Kodlar farqli bo'lishi yetarli emas: farqli kodlar ham noaniqlik berishi mumkin. Prefiks xossasi kodni daraxt barglariga joylashtirishga teng: barcha kodlar barg, ichki tugunda kod yo'q."
   - q: "Chastotalar 5, 1, 1, 3. Huffman algoritmining birinchi birlashtirishi qaysi tugunlar orasida va yangi tugun vazni qancha?"
@@ -30,10 +30,10 @@ quiz:
     explain: "Har qadamda eng kichik ikkita vazn olinadi: bu 1 va 1, yangi tugun vazni 2. Keyin 2, 3, 5 qoladi: 2 + 3 = 5, keyin 5 + 5 = 10. Narx (ichki tugunlar vaznlari yig'indisi) 2 + 5 + 10 = 17. Eng katta chastotalarni birlashtirish teskari strategiya va narxni oshiradi."
   - q: "Nega Huffman algoritmida eng kichik chastotali ikki belgini birlashtirish xavfsiz (optimal yechimni buzmaydi)?"
     options:
-      - "Chunki ular alifbo tartibida eng oldinda turadi"
-      - "Chunki eng kam uchraydigan belgilar kodi eng qisqa bo'lishi kerak"
-      - "Chunki birlashtirilgan tugun hamisha ildizga yaqin joylashadi"
-      - "Chunki ixtiyoriy optimal daraxtda eng chuqur ikki qo'shni bargni ular bilan almashtirish narxni oshirmaydi: almashtirish farqi (f_a - f_x)(d_x - d_a) <= 0"
+      - "Chunki teng chastotada ular alifbo tartibida birinchi turadi va daraxt tartibi saqlanadi"
+      - "Chunki eng kam uchraydigan belgilar eng qisqa kod olishi kerak, birlashtirish shuni beradi"
+      - "Chunki birlashgan tugun doim ildizga eng yaqin joylashadi va uning kodi qisqa bo'ladi"
+      - "Chunki optimal daraxtda ularni eng chuqur ikki qo'shni barglarga o'tkazish narxni oshirmaydi"
     answer: 3
     explain: "x eng kichik chastotali, a eng chuqur barg bo'lsin. Ularning o'rnini almashtirsak, narx (f_a - f_x)(d_x - d_a) ga o'zgaradi. f_a >= f_x bo'lgani uchun birinchi qavs >= 0, d_a >= d_x bo'lgani uchun ikkinchi qavs <= 0, ko'paytma <= 0: narx oshmaydi. Eng kam uchraydigan belgilar eng uzun kod oladi (chuqur barg), 'eng qisqa' degan javob teskari. Alifbo tartibi bu yerda ahamiyatsiz."
   - q: "Chastotalari [3, 3, 3, 3] bo'lgan to'rt belgi uchun Huffman narxi (jami bit) qancha?"
@@ -46,18 +46,18 @@ quiz:
     explain: "To'rt teng chastotali belgi uchun daraxt to'liq muvozanatli: har belgi 2 bit, narx 12 * 2 = 24. Ichki tugunlar: 3 + 3 = 6, 3 + 3 = 6, 6 + 6 = 12, yig'indi 24. 12 faqat 1 bit uchun bo'lardi (4 belgi uchun yetmaydi), 36 esa 3 bit beradi. 4 ta belgi uchun 2 bitli ota kod ham optimal: Huffman uni topadi."
   - q: "Huffman kodi har bir belgiga butun sonli bit beradi. Belgi ehtimoli 0.99 bo'lgan ikki belgili manba uchun o'rtacha bit/belgi eng kamida qancha va entropiya bilan nisbati?"
     options:
-      - "Eng kamida 1 bit/belgi, entropiya (~0.08 bit) dan ancha katta: butun bit cheklovi"
-      - "0.08 bit/belgi: Huffman entropiyaga yetadi"
-      - "0.5 bit/belgi"
-      - "2 bit/belgi"
+      - "1 bit/belgi: bu entropiyadan (~0.08 bit) ancha kattaroq"
+      - "0.08 bit/belgi: Huffman entropiyaga aniq yetib boradi"
+      - "0.5 bit/belgi: ikki belgiga bitta umumiy bit yetadi"
+      - "1.08 bit/belgi: entropiya ustiga doim 1 bit qo'shiladi"
     answer: 0
     explain: "Ikki belgi uchun Huffman ularga 0 va 1 ni beradi: har bir belgi 1 bit, o'rtacha 1 bit/belgi. Entropiya p = 0.99 uchun -0.99 log2 0.99 - 0.01 log2 0.01 = 0.081 bit atrofida. Shuning uchun Huffman uchun H <= L < H + 1 chegarasi to'g'ri, lekin ehtimollar juda nomutanosib bo'lsa farq nisbatan katta bo'ladi. Bunday hollarda belgilarni guruhlash yoki arifmetik kodlash yaxshiroq."
   - q: "Huffman daraxtini qurishda ikkita eng kichik vazn tengligi (tie) uchraganda qaysini birinchi olishni tanlasak natija qanday o'zgaradi?"
     options:
-      - "Jami narx o'zgarishi mumkin, shuning uchun tie qoidasi isbotning bir qismi"
-      - "Kod so'zlari (va ularning uzunliklari) o'zgarishi mumkin, lekin jami narx o'zgarmaydi, chunki lemma ixtiyoriy eng kichik ikkitalik uchun ishlaydi"
-      - "Daraxt chastotalar tengligida qurilmaydi"
-      - "Faqat chap va o'ng farq qiladi, kod uzunliklari har doim bir xil"
+      - "Jami narx o'zgarishi mumkin, shuning uchun aniq tie-break qoidasi optimallik isbotining bir qismi"
+      - "Kod uzunliklari o'zgarishi mumkin, lekin jami narx o'zgarmaydi: lemma har qanday juftga ishlaydi"
+      - "Daraxt ham, narx ham yagona bo'ladi: teng vaznli tugunlarning qaysi biri olinishi natijaga ta'sir qilmaydi"
+      - "Faqat chap va o'ng shoxlar almashadi, har bir belgining kod uzunligi esa doim bir xil qoladi"
     answer: 1
     explain: "Lemma 'ixtiyoriy ikkita eng kichik chastotali belgi' uchun isbotlangan, shuning uchun har qanday tie-break optimal daraxt beradi va narx bir xil. Lekin daraxt shakli va alohida kod uzunliklari boshqacha bo'lishi mumkin: masalan [1, 1, 2, 2] da 1 + 1 = 2 dan keyin uchta 2 qoladi: ikkitasini birlashtirishning ikki yo'li kod uzunliklari {1, 2, 3, 3} yoki {2, 2, 2, 2} beradi, ikkala holatda narx 12. Chap-o'ng almashishi esa faqat bitlarni invert qiladi."
 task:

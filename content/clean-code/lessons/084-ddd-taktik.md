@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Ikki `Money` obyekti: `{ amount: 50000, currency: \"UZS\" }` va yana bir xuddi shunday obyekt. JavaScript'da `a === b` false qaytaradi. Value object nuqtai nazaridan to'g'ri yondashuv qaysi?"
     options:
-      - "Value object uchun qiymat bo'yicha solishtiradigan `equals` metodini aniqlash"
-      - "Ularga noyob `id` berib, `id` bo'yicha solishtirish"
-      - "`JSON.stringify` natijasini bazaga yozish"
-      - "Obyektlarni mutable qilib, bittasini ikkinchisiga nusxalash"
+      - "Qiymat bo'yicha solishtiradigan `equals` metodini aniqlash"
+      - "Har biriga noyob `id` berib, ularni `id` bo'yicha solishtirish"
+      - "Ikkalasini bazaga yozib, `===` o'rniga qator raqamini solishtirish"
+      - "Obyektlarni mutable qilib, birini ikkinchisiga nusxalab qo'yish"
     answer: 0
     explain: "Fowler JavaScript'da obyekt literallari reference bo'yicha solishtirilishini va value object uchun `equals` aniqlash kerakligini aytadi. `id` berish uni entity'ga aylantiradi."
   - q: "`partyDate` va `retirementDate` bitta mutable `Date` obyektiga ishora qiladi. Birinchisini `setDate()` bilan o'zgartirish ikkinchisini ham o'zgartirdi. Bu qaysi muammo va uni qanday oldini olish mumkin?"
     options:
-      - "Race condition; mutex qo'yish kerak"
-      - "Aliasing xatosi; value object'larni immutable qilish va o'zgarish o'rniga yangi obyekt yaratish"
-      - "Timezone xatosi; UTC ishlatish kerak"
-      - "Memory leak; obyektni o'chirish kerak"
+      - "Race condition xatosi; `Date` atrofida mutex ishlatish kerak"
+      - "Aliasing xatosi; value object'ni immutable qilish kerak"
+      - "Timezone xatosi; ikkala sanani ham UTC'da saqlash kerak"
+      - "Memory leak xatosi; eski `Date` havolasini `null` qilish kerak"
     answer: 1
     explain: "Bu Fowler maqolasidagi klassik aliasing misoli. Immutable value object'larda bunday xato bo'lmaydi: qiymatni o'zgartirish yangi obyekt yaratish demak."
   - q: "`Order` aggregate ichida `OrderLine`lar bor. Boshqa servis `orderLineRepository.updateQuantity(lineId, 5)` chaqiradi. Bu qaysi qoidani buzadi?"
     options:
-      - "Hech qanday, repository'lar istalgan obyekt uchun bo'lishi mumkin"
-      - "Faqat nomlash qoidasini"
-      - "Value object immutability'ni"
-      - "Aggregate'ga tashqaridan faqat ildiz orqali murojaat qilinadi; ichki obyektni chetlab o'zgartirish ildizga invariantlarni (masalan, buyurtma summasi limiti) himoya qilish imkonini bermaydi"
+      - "Hech qaysisini: repository istalgan obyekt, jumladan ichki entity uchun ochiladi"
+      - "Faqat nomlash qoidasini: metod `updateLineQuantity` deb atalishi kerak edi"
+      - "Value object immutability'ni: `OrderLine` miqdori hech qachon o'zgarmasligi kerak"
+      - "Aggregate'ga faqat ildiz orqali murojaat qilinadi, aks holda invariant buziladi"
     answer: 3
     explain: "Fowler: aggregate'dan tashqaridagi havolalar faqat ildizga borishi kerak. Repository ham aggregate bo'yicha bo'ladi: `OrderRepository`, `OrderLineRepository` emas."
   - q: "Bitta tranzaksiyada ham `Order`, ham `Customer` aggregate'larini o'zgartirish kerak bo'lib qoldi (buyurtma va mijozning bonus balansi). Fowler'ning maqolasidagi qoidaga ko'ra nima o'ylash kerak?"
     options:
-      - "Tranzaksiyalar aggregate chegarasini kesib o'tmasligi kerak; chegaralarni qayta ko'rib chiqish yoki ikkinchi o'zgarishni alohida (masalan, hodisa orqali) bajarish"
-      - "Ikkala aggregate'ni bitta katta aggregate'ga birlashtirish har doim to'g'ri"
-      - "Tranzaksiyadan butunlay voz kechish"
-      - "Customer'ni value object qilish"
+      - "Bitta tranzaksiya bitta aggregate: ikkinchi o'zgarishni alohida qilish"
+      - "Ikkala aggregate'ni bitta katta aggregate'ga birlashtirish har doim to'g'ri bo'ladi"
+      - "Tranzaksiyadan butunlay voz kechib, ikkalasini himoyasiz ketma-ket saqlash kerak"
+      - "`Customer`ni `Order` ichidagi value object qilib, balansni buyurtma bilan saqlash"
     answer: 0
     explain: "Maqolada tranzaksiyalar aggregate chegarasidan o'tmasligi aytiladi. Amalda bu chegara tanlovini tekshirish yoki eventual yangilanishni qabul qilish demakdir. Hammasini birlashtirish katta, sekin aggregate beradi."
   - q: "Fleet tizimida `Address` value object bo'lishi kerakmi yoki entity?"
     options:
-      - "Har doim value object"
-      - "Har doim entity"
-      - "Kontekstga bog'liq: oddiy yetkazib berish manzili uchun value object yetarli, lekin manzillar alohida boshqariladigan va havola qilinadigan geokodlash tizimida u entity bo'lishi mumkin"
-      - "Address umuman model qilinmaydi"
+      - "Har doim value object, chunki manzil faqat o'z qiymati bilan aniqlanadi"
+      - "Har doim entity, chunki manzil vaqt o'tib o'zgarishi mumkin va `id` kerak"
+      - "Kontekstga bog'liq: oddiy yetkazishda qiymat, geokodlash tizimida esa entity"
+      - "Model qilinmaydi: manzil har qanday tizimda oddiy `string` bo'lib qolishi kerak"
     answer: 2
     explain: "Fowler aynan pochta manzili misolida buni ko'rsatadi: ko'p tizimlarda u oddiy qiymat, lekin xaritalash tizimida havola qilinadigan obyekt bo'lishi mumkin."
   - q: "Kichik ichki tizimda (5 ta jadval, deyarli qoidasiz CRUD) jamoa har bir jadval uchun aggregate, factory, domain event va repository yozdi. Eng halol baho qaysi?"
     options:
-      - "To'g'ri, DDD har qanday loyihada to'liq qo'llanadi"
-      - "Faqat domain event ortiqcha"
-      - "Muammo yo'q, kod ko'p bo'lsa ham tushunarli"
-      - "Taktik pattern'lar murakkab domen qoidalarini himoya qilish uchun; qoidasiz CRUD'da ular himoya qilinadigan hech narsasiz qatlam qo'shadi"
+      - "To'g'ri: DDD pattern'lari har qanday hajmdagi loyihada to'liq qo'llanadi"
+      - "Faqat domain event ortiqcha, aggregate va factory har qanday CRUD'da kerak"
+      - "Muammo yo'q: kod ko'p bo'lsa ham, har bir jadval bir xil shaklda va tushunarli"
+      - "Qoidasiz CRUD'da bu pattern'lar himoya qilinadigan narsasiz qatlam qo'shadi"
     answer: 3
     explain: "Evans DDD'ni murakkab domenlar uchun taklif qiladi. Invariant yo'q joyda aggregate faqat getter va setter'lar to'plami bo'lib qoladi."
 task:

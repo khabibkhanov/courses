@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`docker pull` chiqishida 4 ta layer'dan uchtasi `Already exists`, bittasi yuklandi. CI'da faqat `server.js` bir qatori o'zgargan edi. Bu nimani anglatadi?"
     options:
-      - "Docker faqat o'zgargan qatorni yuklaydi, layer ichida diff qo'llaydi"
-      - "Layer'lar tarkib xeshi bilan aniqlanadi: o'zgarmagan layer'larning digest'i bir xil, shuning uchun ular allaqachon bor. O'zgargan `COPY` layer'i butunlay yangi blob"
-      - "Registry layer'larni ixtiyoriy tartibda yuboradi"
-      - "Uchta layer boshqa image'dan nusxalangan va xavfli"
+      - "Docker layer ichida qator darajasidagi diff qo'llab, o'zgargan qatorni yuklaydi"
+      - "Digest'i bir xil layer'lar allaqachon bor, o'zgargan `COPY` layer'i yangi blob"
+      - "Registry layer'larni ixtiyoriy tartibda yuborgani uchun uchtasi keyinroq keladi"
+      - "Uchta layer boshqa image'dan olingan, shuning uchun ularning tarkibi eskirgan bo'lishi mumkin"
     answer: 1
     explain: "Layer'lar o'zgarmas va tarkib bo'yicha adreslanadi. Fayl o'zgarsa, shu fayl turgan layer butunlay yangi tar va yangi digest bo'ladi (qatlam ichida qator darajasidagi diff yo'q). O'zgarmagan layer'lar digest'i bir xil bo'lgani uchun qayta yuklanmaydi."
   - q: "Registry'dagi layer blob'ining `sha256sum`'i manifest'dagi digest'ga teng, lekin config'dagi `diff_id` boshqa. Bu xatomi?"
     options:
-      - "Ha, image buzilgan"
-      - "Yo'q, `diff_id` har doim tasodifiy"
-      - "Faqat zstd siqishda shunday, gzip'da ikkalasi teng"
-      - "Yo'q: manifest siqilgan (gzip) baytlarning, `diff_id` esa siqilmagan tar'ning xeshi. Ikkalasi hisoblanadigan baytlar farq qiladi"
+      - "Ha: ikkala qiymat bir xil baytlarning xeshi bo'lishi kerak, demak image buzilgan"
+      - "Yo'q: `diff_id` har build'da tasodifiy beriladigan identifikator, xesh emas"
+      - "Ha: farq zstd siqishda chiqishi mumkin, gzip'da ikkala qiymat teng bo'lishi shart"
+      - "Yo'q: biri siqilgan blob'ning, `diff_id` siqilmagan tar'ning xeshi"
     answer: 3
     explain: "Manifest layer digest'i uzatiladigan baytlarni tekshiradi (siqilgan blob). `diff_id` fayl tizimi tarkibini (siqilmagan tar) belgilaydi. Siqish gzip yoki zstd bo'lishidan va sozlamasidan qat'i nazar, `diff_id` o'zgarmaydi, blob digest'i esa o'zgaradi. Shuning uchun layer identifikatori sifatida `diff_id` ishlatiladi."
   - q: "Dockerfile'da `COPY .env /app/` ketidan `RUN rm /app/.env` bor. Image ishga tushganda `/app/.env` ko'rinmaydi. Xavfsizlik nuqtai nazaridan nima to'g'ri?"
     options:
-      - "Fayl o'chirilgan, xavf yo'q"
-      - "Fayl faqat upper qatlamdan o'chiriladi, layer'lar yaxshi"
-      - "`rm` yangi layer'da whiteout yozadi, `.env` esa oldingi layer'da tar ichida turibdi: image'ni olgan har kim layer blob'ini ochib o'qiy oladi"
-      - "`docker history` uni yashiradi"
+      - "Xavf yo'q: `rm` faylni image'ning barcha qatlamlaridan butunlay o'chirib tashlaydi"
+      - "Xavf yo'q: oldingi layer'lar build'dan keyin birlashtirilib, registry'ga yuborilmaydi"
+      - "`.env` oldingi layer'da qolgan: image'ni olgan har kim uni o'sha layer'dan o'qiy oladi"
+      - "Xavf `docker history`da: fayl mazmuni faqat o'sha buyruq matnida ko'rinib qoladi"
     answer: 2
     explain: "Layer o'zgarmas: keyingi layer oldingisini tahrirlay olmaydi, faqat ustiga whiteout (`.wh.<nom>`) qo'yadi. Birlashtirilgan ko'rinishda fayl yo'q, lekin oldingi layer'ning tar'i hamma baytlari bilan registry'da va har pull qilgan mashinada qoladi. Secret'lar build secret mount (`RUN --mount=type=secret`) yoki multi-stage orqali berilishi kerak."
   - q: "`docker images` chiqishidagi `IMAGE ID` va CI log'idagi `sha256:7cdde3e4...` ikkala qiymat ham image'ni aniqlaydi. Containerd image store ishlatadigan Docker 29'da `IMAGE ID` nimaga teng?"
     options:
-      - "Eng yuqori darajali descriptor'ning (odatda index) digest'iga"
-      - "Eng pastki layer'ning `diff_id`siga"
-      - "Barcha layer digest'larining yig'indisiga"
-      - "Config'dagi `created` vaqtiga"
+      - "Eng yuqori descriptor'ning (index) digest'iga"
+      - "Eng pastdagi layer'ning `diff_id` xeshiga"
+      - "Barcha layer digest'larining umumiy xeshiga"
+      - "Config blob digest'iga, klassik store kabi"
     answer: 0
     explain: "Containerd image store'da image ID image nomi ishora qilayotgan eng yuqori obyektning digest'i: multi-platform index bo'lsa index'niki. Klassik Docker store'da bu config digest'i edi. Bu kuzatuv shu muhitda `docker save` bilan tasdiqlangan: `index.json`dagi digest `docker image inspect` Id'iga teng."
   - q: "Ikki layer'ning `diff_id`lari bir xil, lekin ular turli image'larda turli parent'lar ustida. Containerd ularni bitta snapshot sifatida qayta ishlatadimi?"
     options:
-      - "Ha, `diff_id` bir xil bo'lsa snapshot ham bir xil"
-      - "Yo'q: snapshot nomi `chainID` bo'yicha, u parent zanjiriga bog'liq: `chainID(n) = sha256(chainID(n-1) + \" \" + diff_id(n))`. Parent boshqa bo'lsa snapshot ham alohida"
-      - "Faqat bir xil registry'dan kelganda"
-      - "Snapshot'lar umuman qayta ishlatilmaydi"
+      - "Ha: snapshot nomi `diff_id` bo'lgani uchun bir xil `diff_id` bitta snapshot'ni bildiradi"
+      - "Yo'q: snapshot nomi parent zanjiriga ham bog'liq bo'lgan `chainID` bo'yicha beriladi"
+      - "Ha, lekin ikkala image bir xil registry'dagi bir xil repository'dan tortilgan bo'lsa"
+      - "Yo'q: containerd har image uchun barcha snapshot'larni alohida nusxada ochib saqlaydi"
     answer: 1
     explain: "Layer o'z changeset'ini parent'ning ustida qo'llaydi, natijaviy fayl tizimi parent'ga ham bog'liq. Shuning uchun diskdagi snapshot kaliti chainID: zanjirdagi barcha pastki layer'lar bir xil bo'lsagina qayta ishlatiladi. Pastki layer farq qilsa, ustidagilar bir xil `diff_id`ga ega bo'lsa ham alohida snapshot."
   - q: "Image'dagi `history` ro'yxatida `ENV PORT=3000` va `CMD [...]` yozuvlari `empty_layer: true`. Bu nimani bildiradi?"
     options:
-      - "Ular layer'larni o'chirgan"
-      - "Ular bo'sh layer'lar yaratgan, har biri 1 bayt joy egallaydi"
-      - "Ular faqat config metama'lumotini (Env, Cmd) o'zgartirgan, fayl tizimini emas: layer yaratilmagan va `rootfs.diff_ids`da yo'q"
-      - "Ular keshdan olingan"
+      - "Bu instruksiyalar oldingi layer'lardagi fayllarni o'chirib, natijada bo'sh layer qoldirgan"
+      - "Har biri bo'sh tar layer yaratgan, u `rootfs.diff_ids` ro'yxatiga ham qo'shilgan"
+      - "Ular faqat config metama'lumotini o'zgartirgan, fayl tizimi layer'i yaratilmagan"
+      - "Bu qadamlar build keshidan olingan, shuning uchun ular uchun layer qayta yig'ilmagan"
     answer: 2
     explain: "`ENV`, `CMD`, `WORKDIR` (katalog allaqachon bo'lsa) kabi instruksiyalar config'ni o'zgartiradi, fayl o'zgarishi bo'lmagani uchun layer yo'q. `history` build'ning to'liq hikoyasi, `diff_ids` esa haqiqiy layer'lar ro'yxati, shuning uchun history yozuvlari layer'lardan ko'p bo'lishi mumkin."
 task:

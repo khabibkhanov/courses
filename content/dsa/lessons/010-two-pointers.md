@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Saralangan a massivda left va right ko'rsatkichlari bor, a[left] + a[right] < target. Nega left ni oshirish xavfsiz (a[left] bilan hech qaysi juft to'g'ri javob bo'la olmaydi)?"
     options:
-      - "Chunki a[left] hamma vaqt eng kichik element"
-      - "Chunki yig'indi hamma vaqt target dan oshadi"
-      - "Chunki right ni kamaytirish baribir yig'indini oshiradi"
-      - "Chunki a[left] ni [left+1..right] dagi har qanday element bilan juftlasak yig'indi a[left] + a[right] dan oshmaydi, ya'ni baribir target dan kichik"
+      - "Chunki a[left] butun massivning eng kichik elementi bo'lib qolaveradi"
+      - "Chunki left oshirilsa, yig'indi aynan target ga teng bo'lishi kafolatlanadi"
+      - "Chunki right ni kamaytirish ham yig'indini xuddi shu tarzda oshirgan bo'lar edi"
+      - "Chunki a[left] ning [left+1..right] dagi har bir jufti target dan kichik"
     answer: 3
     explain: "Massiv saralangan, shuning uchun left+1..right oralig'idagi har bir x uchun x <= a[right], demak a[left] + x <= a[left] + a[right] < target. a[left] ga mos juft qolmadi va uni olib tashlash mumkin. Chap tomonda a[left] eng kichik bo'lishi shart emas (undan chapdagilar avval olib tashlangan)."
   - q: "Quyidagi kirishlardan qaysi birida saralangan massiv uchun yozilgan two pointers juft qidirish algoritmi noto'g'ri javob berishi mumkin?"
     options:
-      - "Massiv saralanmagan: [3, 1, 5, 2], target = 6 (juft 1+5 bor)"
-      - "Massivda manfiy sonlar bor: [-3, 0, 2, 5]"
-      - "Massivda bitta element bor"
-      - "Massiv bo'sh"
+      - "Saralanmagan massiv: [3, 1, 5, 2], target = 6"
+      - "Manfiy sonli massiv: [-3, 0, 2, 5, 8, 9], target = 2"
+      - "Bitta elementli massiv: [6], target = 6, juft yo'q"
+      - "Bo'sh massiv: [], target = 6, juft ham yo'q"
     answer: 0
     explain: "Algoritm monotonlikka tayanadi: left ni oshirsak yig'indi kamaymaydi, right ni kamaytirsak oshmaydi. Saralanmagan massivda bu yo'q, shuning uchun chetlashtirish xavfsiz emas: [3, 1, 5, 2] da 3 + 2 = 5 < 6, left oshadi va 1 + 5 juftligi o'tkazib yuboriladi. Manfiy sonlar muammo emas (saralangan bo'lsa), bo'sh va bitta elementli massivda sikl left < right shartida umuman ishlamaydi."
   - q: "Juft qidirishda n elementli saralangan massiv uchun while (left < right) siklining eng ko'p iteratsiyalari soni?"
     options:
-      - "n^2 / 2"
-      - "n log n"
-      - "n - 1: har iteratsiyada left + 1 yoki right - 1, ular orasidagi masofa har safar 1 ga kamayadi"
-      - "log n"
+      - "n^2 / 2: har bir left uchun right butun massivni o'tadi"
+      - "n log n: ko'rsatkichlar har qadamda qolgan yarmini tashlaydi"
+      - "n - 1: har qadamda right - left aniq 1 ga kamayadi"
+      - "log n: saralangan massivda juft binary search kabi topiladi"
     answer: 2
     explain: "Boshida right - left = n - 1 va har iteratsiyada bu ayirma aniq 1 ga kamayadi. Sikl right - left = 0 bo'lganda to'xtaydi, demak ko'pi bilan n - 1 qadam. Darsdagi hisobda n = 4000 uchun 3999 qadam, brute force esa 7 998 000."
   - q: "Joyida takrorlarni olib tashlashda (saralangan massiv) write = 1 dan boshlanadi va read = 1, 2, ... yuradi; qachon a[write] = a[read] yoziladi va write oshadi?"
     options:
-      - "Har safar, read har qanday qiymatda"
-      - "Faqat a[read] !== a[write - 1] bo'lganda: yangi qiymat topilganda"
-      - "Faqat a[read] === a[write - 1] bo'lganda"
-      - "Faqat read juft indeksda bo'lganda"
+      - "Har qadamda: read qanday qiymatda tursa ham, u natijaga yoziladi"
+      - "a[read] !== a[write - 1] bo'lganda, ya'ni yangi qiymat topilganda"
+      - "a[read] === a[write - 1] bo'lganda, ya'ni takror qiymat uchraganda"
+      - "read juft indeksda bo'lganda, chunki takrorlar juft-juft keladi"
     answer: 1
     explain: "write - 1 - natijaga yozilgan oxirgi (eng katta) noyob qiymat. Saralangan massivda takrorlar yonma-yon, shuning uchun a[read] shu qiymatdan farq qilsa yangi noyob qiymat boshlanadi. Teng bo'lsa o'tkazib yuboriladi. Birinchi element hamma vaqt noyob, shuning uchun write = 1 dan boshlanadi."
   - q: "Saralangan [2, 2, 2, 2] da yig'indisi 4 bo'lgan (i < j) indeks juftlarini sanash kerak. Qaysi javob to'g'ri?"
     options:
-      - "1: birinchi topilgan juftdan keyin to'xtash kifoya"
-      - "6: ikki element tengligi holatida m ta teng elementdan m(m - 1)/2 juft chiqadi"
-      - "4: har bir element bitta juft hosil qiladi"
-      - "16: har element har element bilan"
+      - "1: birinchi juft topilgach, qolganlari bir xil bo'lgani uchun to'xtaymiz"
+      - "6: m ta teng elementdan m(m - 1)/2 ta turli indeks jufti chiqadi"
+      - "4: ko'rsatkichlar qadamlab yuradi va har element bitta juft hosil qiladi"
+      - "16: m ta teng elementda har element har biri bilan, ya'ni m^2 juft"
     answer: 1
     explain: "Indekslar bo'yicha juftlar sonini so'rayapmiz: 4 elementdan 2 tasini tanlash C(4, 2) = 6. Tengliklar bo'lganda ko'rsatkichlarni bittadan surib sanash xato (faqat bitta juft topiladi). Ikkala uch bir xil qiymatda turganda butun [left..right] oralig'i m = right - left + 1 element bo'lib, m(m - 1)/2 juft beradi."
   - q: "Ikki saralangan massiv (uzunliklari n va m) ni ikki ko'rsatkich bilan birlashtirish murakkabligi qanday?"
     options:
-      - "O((n + m) log(n + m)): natijani qayta saralash kerak"
-      - "O(n * m)"
-      - "O(n + m): har qadamda ikki ko'rsatkichdan biri bir qadam oldinga siljiydi va hech qachon orqaga qaytmaydi"
-      - "O(min(n, m))"
+      - "O((n + m) log(n + m)): birlashgan natijani qayta saralash shart"
+      - "O(n * m): har element ikkinchi massivning hammasi bilan solishtiriladi"
+      - "O(n + m): har qadamda bitta ko'rsatkich oldinga siljiydi"
+      - "O(min(n, m)): kalta massiv tugagach, algoritm ishi tugaydi"
     answer: 2
     explain: "Har taqqoslashdan keyin kichikroq element natijaga yoziladi va uning ko'rsatkichi oldinga o'tadi. Jami n + m ta element yoziladi, shuning uchun n + m dan ko'p qadam bo'lmaydi. Qayta saralash ham natija beradi, lekin ikkala massiv allaqachon tartiblangan degan ma'lumotni tashlab yuboradi. min(n, m) xato: qolgan dum ham natijaga nusxalanishi kerak."
 task:

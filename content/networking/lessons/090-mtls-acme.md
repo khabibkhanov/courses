@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Passiv kuzatuvchi (tcpdump) mTLS handshake'da mijozning sertifikatini ko'ra oladimi?"
     options:
-      - "Ha, har ikkala TLS versiyasida Certificate xabari ochiq ketadi"
-      - "Yo'q, har ikkala versiyada ham mijoz sertifikati shifrlanadi"
-      - "TLS 1.2 da ha (Certificate va CertificateRequest ochiq), TLS 1.3 da yo'q (ServerHello'dan keyingi handshake xabarlari shifrlangan)"
-      - "Faqat TLS 1.3 da ha, chunki u yangi"
+      - "Ha, ikkala versiyada ham: Certificate xabari kalit kelishuvidan oldin ochiq ketadi"
+      - "Yo'q, ikkala versiyada ham: mijoz sertifikati doim session kaliti bilan shifrlanadi"
+      - "TLS 1.2 da ko'radi (ochiq ketadi), TLS 1.3 da ko'rmaydi (shifrlangan)"
+      - "TLS 1.3 da ko'radi, TLS 1.2 da yo'q: eski versiya uni master secret bilan yopadi"
     answer: 2
     explain: "Darsdagi ushlashda TLS 1.2 da server flight'ida turlar 2, 11, 12, 13, 14, mijoz flight'ida 11 (Certificate), 16, 15 ochiq ko'rindi. TLS 1.3 da ServerHello'dan keyin hamma handshake xabari handshake traffic kalitlari bilan shifrlanadi, shuning uchun tshark faqat ClientHello va ServerHello'ni ko'rsatdi."
   - q: "mTLS server sertifikatsiz mijoz ulanganda TLS 1.3 da openssl s_client avval 'Verification: OK' va ulanish o'rnatilganini ko'rsatdi, keyin alert 116 (certificate required) bilan uzildi. Nega?"
     options:
-      - "TLS 1.3 da mijoz o'z flight'ini tugatib handshake'ni tugagan deb hisoblaydi; serverning mijoz sertifikatiga qarori ma'lumot almashinuvi boshlangach alert bilan keladi"
-      - "Server avval sertifikatni qabul qilib keyin fikrini o'zgartiradi"
-      - "Bu s_client xatosi, haqiqiy mijozlarda bunday bo'lmaydi"
-      - "Alert 116 faqat server sertifikati noto'g'ri bo'lganda yuboriladi"
+      - "Mijoz handshake'ni oldin tugatadi, server qarori esa keyin alert bo'lib keladi"
+      - "Server avval sertifikatsiz mijozni qabul qiladi, keyin timeout bo'yicha rad etadi"
+      - "Bu s_client xatosi: u serverdan kelgan alert'ni handshake tugaguncha o'qimaydi"
+      - "Alert 116 server o'z sertifikatini KeyUpdate vaqtida almashtira olmaganini bildiradi"
     answer: 0
     explain: "TLS 1.3 da mijoz o'z Finished'ini yuborgach serverning yakuniy qarorini kutmaydi, server esa mijoz sertifikatini (yoki yo'qligini) shu paytda baholaydi, shuning uchun alert mijozga keyinroq, birinchi o'qishda keladi. Mijoz kodi 'ulandim' dan keyin ham ulanish uzilishiga tayyor bo'lishi kerak. 116 (certificate_required) - mijoz bo'sh Certificate yuborgani uchun server uzishi mumkin (RFC 8446, 4.4.2)."
   - q: "Node.js serverida requestCert: true va rejectUnauthorized: false qo'yildi. Mijoz boshqa CA'dan sertifikat taqdim etdi. Nima bo'ladi va nima qilish kerak?"
     options:
-      - "Ulanish rad etiladi, qo'shimcha tekshiruv shart emas"
-      - "Ulanish qabul qilinadi, socket.authorized false bo'ladi: kod har so'rovda socket.authorized va sertifikat identifikatorini o'zi tekshirishi shart"
-      - "Ulanish qabul qilinadi va Node sertifikatni ishonchli deb belgilaydi"
-      - "Server avtomatik yangi CA'ni ishonchli ro'yxatga qo'shadi"
+      - "Handshake rad etiladi, chunki requestCert: true noma'lum CA'ni o'zi to'sib qo'yadi"
+      - "Ulanish qabul qilinadi: kod socket.authorized'ni o'zi tekshirishi shart"
+      - "Ulanish qabul bo'ladi va Node sertifikatni ishonchli deb, authorized ni true qiladi"
+      - "Node mijoz CA'sini vaqtincha trust store'ga qo'shib, keyingi so'rovlarda ishonadi"
     answer: 1
     explain: "rejectUnauthorized: false handshake'ni rad etmaydi, qaror ilovaga o'tadi. Darsdagi ishga tushirishda boshqa CA'dan kelgan mijozda authorized false va authorizationError to'ldirilgan, sertifikatsiz mijozda esa getPeerCertificate bo'sh obyekt qaytardi. Production'da odatda rejectUnauthorized: true qo'yiladi va handshake darajasida rad etiladi."
   - q: "ACME http-01: CA qaysi manzildan nima kutadi?"
     options:
-      - "HTTPS 443 da /.well-known/acme-challenge/ ostida CA'ning o'zi bergan sertifikat fayli"
-      - "DNS'da TXT yozuv va HTTP so'rov birgalikda"
-      - "Mijoz CA'ning POST /acme/chall ga yuborgan kaliti"
-      - "HTTP (HTTPS emas) orqali /.well-known/acme-challenge/<token> yo'lida javob tanasi sifatida key authorization: token + '.' + hisob kalitining JWK thumbprint'i (base64url)"
+      - "HTTPS 443 da `/.well-known/acme-challenge/<token>` ostida CA bergan vaqtinchalik sertifikatni"
+      - "HTTP 80 da `/.well-known/acme-challenge/<token>` ostida faqat hisobning ochiq kalitini"
+      - "HTTPS 443 da `/.well-known/acme-challenge/<token>` ostida token'ning SHA-256 hash'ini"
+      - "HTTP 80 da `/.well-known/acme-challenge/<token>` ostida key authorization (token.thumbprint)ni"
     answer: 3
-    explain: "RFC 8555, 8.3: challenge HTTP orqali bajariladi, HTTPS emas (default HTTPS virtual host kutilmagan tenant'ga tegishli bo'lishi mumkin). Javob tanasi ASCII key authorization. Darsda lokal python http.server shu faylni berdi va qiymat openssl bilan qayta hisoblanib mos keldi."
+    explain: "RFC 8555, 8.3: challenge HTTP orqali bajariladi, HTTPS emas (default HTTPS virtual host kutilmagan tenant'ga tegishli bo'lishi mumkin). Javob tanasi ASCII key authorization: token + '.' + hisob kalitining JWK thumbprint'i (base64url). Darsda lokal python http.server shu faylni berdi va qiymat openssl bilan qayta hisoblanib mos keldi."
   - q: "Mijoz order'ga finalize (CSR) yubordi, lekin server xato berdi. Order holati hali 'pending'. Eng ehtimoliy sabab?"
     options:
-      - "Authorization'lar hali valid emas: finalize faqat order 'ready' (barcha authorization valid) bo'lganda mumkin, pending -> processing o'tishi yo'q"
-      - "CSR juda kichik"
-      - "Order 'valid'ga o'tishi uchun mijoz yana bir marta newOrder yuborishi kerak"
-      - "CA sertifikatni allaqachon chiqargan"
+      - "Authorization'lar hali valid emas: finalize uchun order avval 'ready' bo'lishi kerak"
+      - "CSR'dagi kalit juda kichik: server order'ni CSR almashguncha 'pending' tutib turadi"
+      - "Mijoz finalize'dan oldin o'sha identifier'lar uchun newOrder'ni qayta yubormagan"
+      - "CA sertifikatni allaqachon chiqargan, order esa keyin 'valid'ga o'tib ulgurmagan"
     answer: 0
     explain: "RFC 8555, 7.1.6: pending -> ready faqat barcha authorization valid bo'lganda; ready -> processing finalize kelganda; processing -> valid sertifikat chiqqanda. pending -> processing o'tishi yo'q (darsdagi modelda 'NOMUMKIN'). Avval challenge'lar bajarilib tekshirilishi kerak."
   - q: "www.example.org uchun dns-01 challenge'ni bajarish uchun qaysi DNS yozuvi yaratiladi?"
     options:
-      - "www.example.org A yozuvi CA'ning IP manziliga"
-      - "_acme-challenge.example.org CNAME yozuvi token'ga"
-      - "_acme-challenge.www.example.org TXT yozuvi, qiymati key authorization'ning SHA-256 hash'i (base64url)"
-      - "www.example.org TXT yozuvi, qiymati token'ning o'zi"
+      - "`www.example.org` uchun A yozuvi: CA validatsiya serverining IP manziliga"
+      - "`_acme-challenge.example.org` uchun CNAME yozuvi: qiymati token'ning o'zi"
+      - "`_acme-challenge.www.example.org` TXT: key authorization'ning SHA-256'si"
+      - "`www.example.org` uchun TXT yozuvi: qiymati CA bergan token'ning o'zi"
     answer: 2
     explain: "RFC 8555, 8.4: validatsiya nomi identifier oldiga _acme-challenge label'ini qo'shib hosil bo'ladi; TXT qiymati key authorization'ning SHA-256'ining base64url ko'rinishi (http-01 dan farqli, key authorization'ning o'zi emas). Darsda bu qiymat qo'lda yozilgan SHA-256 bilan hisoblandi va openssl natijasi bilan mos keldi."
   - q: "Servis A'ning mijoz sertifikati ichki CA'dan imzolangan va zanjiri to'g'ri. Servis B uni qabul qildi. Boshqa jamoaning servis C ham shu CA'dan sertifikat oladi. B'da yana nima kerak?"
     options:
-      - "Hech narsa: zanjir to'g'ri bo'lsa mijoz ishonchli va hamma narsaga ruxsat"
-      - "Faqat sertifikat muddatini tekshirish"
-      - "Faqat TLS 1.3 yoqish"
-      - "Avtorizatsiya: sertifikatdagi identifikator (SAN yoki boshqa) ruxsat etilgan servislar ro'yxatiga mosligini tekshirish. mTLS autentifikatsiya beradi, kimga nima mumkinligini hal qilmaydi"
+      - "Hech narsa: zanjiri to'g'ri har qanday mijozga barcha amallarga ruxsat beriladi"
+      - "Faqat sertifikat muddatini tekshirish: u muddat ichida bo'lsa, ruxsat ham bor"
+      - "Faqat TLS 1.3 ni majburlash: unda C servisi A nomidan ulanib ololmaydi"
+      - "Avtorizatsiya: sertifikatdagi identifikatorni ruxsat ro'yxatiga solishtirish"
     answer: 3
     explain: "Zanjir va muddat mijozning kimligini tasdiqlaydi (autentifikatsiya). C ham xuddi shunday haqiqiy sertifikatga ega, shuning uchun B alohida qoida bilan qaysi identifikatorlar ruxsat etilganini tekshirishi kerak. Shuningdek sertifikatda mijoz maqsadi (extendedKeyUsage: clientAuth, RFC 5280) bo'lishi lozim."
 task:

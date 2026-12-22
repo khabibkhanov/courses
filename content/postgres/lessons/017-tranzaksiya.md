@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "To'lov servisida tranzaksiya ichida ikkinchi INSERT check constraint'ga tushib xato berdi. Kod xatoni try/catch bilan ushlab, uchinchi INSERT'ni davom ettirdi. Nima bo'ladi?"
     options:
-      - "Uchinchi INSERT bajariladi, chunki xato faqat ikkinchi buyruqqa tegishli"
-      - "Uchinchi INSERT ham xato beradi: current transaction is aborted, commands ignored until end of transaction block. Davom etish uchun ROLLBACK yoki ROLLBACK TO SAVEPOINT kerak"
-      - "PostgreSQL xatoli buyruqni avtomatik qaytarib, tranzaksiyani ochiq qoldiradi"
-      - "Uchinchi INSERT bajariladi, lekin COMMIT paytida butun tranzaksiya rad etiladi"
+      - "Uchinchi INSERT bajariladi, chunki xato ikkinchi buyruqning o'ziga tegishli bo'ladi"
+      - "Uchinchi INSERT ham xato beradi: tranzaksiya aborted holatda, ROLLBACK yoki savepoint kerak"
+      - "PostgreSQL xatoli buyruqni avtomatik qaytarib, tranzaksiyani sog'lom holda ochiq qoldiradi"
+      - "Uchinchi INSERT bajariladi, lekin keyin COMMIT xato berib, butun tranzaksiyani rad etadi"
     answer: 1
     explain: "Xato tranzaksiyani aborted holatga tushiradi (transam README: TBLOCK_ABORT). Bu holatda ROLLBACK, COMMIT (u ROLLBACK sifatida ishlaydi) va ROLLBACK TO qabul qilinadi, qolgani rad etiladi. Avtomatik 'faqat xatoli buyruqni qaytarish' faqat psql'da ON_ERROR_ROLLBACK bilan bo'ladi: u har buyruq oldidan yashirin SAVEPOINT qo'yadi."
   - q: "Katta tranzaksiya millionlab qatorni o'zgartirgan, keyin ROLLBACK berildi. Nega ROLLBACK deyarli bir zumda tugaydi?"
     options:
-      - "PostgreSQL har o'zgarishni oldindan WAL'dan teskari o'qib bekor qiladi, shuning uchun u tez"
-      - "Rollback jadvaldagi hamma qatorni eski nusxasi bilan almashtiradi, lekin bu RAM'da bajariladi"
-      - "ROLLBACK faqat tranzaksiyaning xid'ini pg_xact'da aborted deb belgilaydi; o'zgargan tuple'lar diskda qoladi va ko'rinmaydi, ularni keyin VACUUM tozalaydi"
-      - "Tranzaksiya hamma o'zgarishni xotirada saqlagan edi, COMMIT'gacha diskka hech narsa yozilmagan"
+      - "PostgreSQL o'zgarishlarni WAL'dan teskari o'qib bekor qiladi, WAL esa ketma-ket va tez"
+      - "Rollback hamma qatorni eski nusxasiga almashtiradi, lekin bu ish RAM'da bajariladi"
+      - "Faqat xid pg_xact'da aborted deb belgilanadi, tuple'larni esa keyin VACUUM tozalaydi"
+      - "O'zgarishlar xotirada turgan edi: COMMIT'gacha diskka hech qanday tuple yozilmaydi"
     answer: 2
     explain: "PostgreSQL'da undo log yo'q: yangi tuple versiyalari to'g'ridan-to'g'ri heap'ga yoziladi. Atomicity'ni xid holati beradi: ko'rinish qoidalari aborted xid'ning tuple'larini o'tkazib yuboradi. Narxi: rollback tez, lekin chiqindi (dead tuple) qoladi va VACUUM'ga ish bo'ladi (29-darsda)."
   - q: "Quyidagi ketma-ketlikdan keyin qaysi qatorlar qoladi? BEGIN; INSERT 1; SAVEPOINT a; INSERT 2; SAVEPOINT b; INSERT 3; ROLLBACK TO a; INSERT 4; COMMIT;"
     options:
-      - "1 va 4: ROLLBACK TO a ikkinchi va uchinchi qatorni bekor qiladi, b savepoint esa yo'qoladi"
-      - "1, 2 va 4: faqat savepoint b dan keyingi qator bekor qilinadi"
-      - "1 va 3 va 4: ROLLBACK TO faqat oxirgi savepoint'ga ishlaydi"
-      - "Faqat 4: ROLLBACK TO butun tranzaksiyani bekor qiladi"
+      - "1 va 4: ROLLBACK TO a ikkinchi va uchinchi qatorni birga bekor qiladi"
+      - "1, 2 va 4: ROLLBACK TO a savepoint b dan keyingi qatorni bekor qiladi"
+      - "1, 3 va 4: ROLLBACK TO a savepoint a va b orasidagi qatorni bekor qiladi"
+      - "Faqat 4: ROLLBACK TO a butun tranzaksiyani boshidan bekor qiladi"
     answer: 0
     explain: "ROLLBACK TO a savepoint a dan keyingi hamma o'zgarishni (2 va 3) qaytaradi va a dan keyin ochilgan b ni yo'q qiladi; a o'zi yangi subtransaction sifatida qayta yaratiladi va tranzaksiya davom etadi. INSERT 4 shu qayta yaratilgan a ichida bajariladi."
   - q: "Ilova BEGIN; SELECT * FROM orders; ... ni bajarib, hali hech narsa yozmagan. Shu tranzaksiyada pg_current_xact_id_if_assigned() nima qaytaradi va nega?"
     options:
-      - "Yangi xid, chunki har BEGIN xid oladi"
-      - "Oxirgi commit bo'lgan tranzaksiyaning xid'i"
-      - "0, chunki xid 0 dan boshlanadi va SELECT uni oshirmaydi"
-      - "NULL: xid birinchi yozuvda (INSERT/UPDATE/DELETE) beriladi, faqat o'qiydigan tranzaksiya virtual xid bilan yashaydi"
+      - "Yangi xid: har bir BEGIN darhol global hisoblagichdan raqam oladi"
+      - "Oxirgi commit bo'lgan tranzaksiyaning xid'i: SELECT shu snapshot'da ishlaydi"
+      - "0: xid 0 dan boshlanadi va SELECT uni oshirmaydi, yozuv esa oshiradi"
+      - "NULL: xid birinchi yozuvda beriladi, o'qishda esa yo'q"
     answer: 3
     explain: "Xid global hisoblagichdan lazy beriladi (xact.sgml va transam README). Faqat o'qiydigan tranzaksiya vxid (procNumber/localXID) bilan identifikatsiya qilinadi va xid sarflamaydi. Bu wraparound (27-dars) va pg_locks uchun muhim: o'qish tranzaksiyalari xid'ni yemaydi."
   - q: "Node.js'da ilova BEGIN, UPDATE va COMMIT'ni pool.query() bilan alohida-alohida yubordi. Muammo nima?"
     options:
-      - "Hech narsa: pool bitta tranzaksiya ichida qoladi"
-      - "Pool faqat COMMIT'ni ushlab turadi, BEGIN va UPDATE ishlayveradi"
-      - "pool.query har safar boshqa ulanishdan foydalanishi mumkin, shuning uchun BEGIN bir backend'da, UPDATE boshqasida bajariladi va tranzaksiya yo'q. Bitta client'ni pool.connect() bilan olib, hamma buyruqni shu client'dan yuborish kerak"
-      - "PostgreSQL tranzaksiyani avtomatik ulanishlar orasida bog'laydi"
+      - "Muammo yo'q: pool ketma-ket kelgan buyruqlarni bitta ulanishdagi tranzaksiyada ushlaydi"
+      - "Pool COMMIT kelguncha BEGIN va UPDATE'ni o'zida ushlab turadi, natijada kechikish oshadi"
+      - "pool.query har safar boshqa ulanishni olishi mumkin, hamma buyruqqa esa bitta client kerak"
+      - "PostgreSQL tranzaksiyani ulanishlar orasida o'zi bog'laydi, lekin lock'lar ikki karra olinadi"
     answer: 2
     explain: "Tranzaksiya backend jarayoniga bog'liq (1-dars): har ulanish alohida jarayon. Pool buyruqlarni turli ulanishlarga taqsimlasa, BEGIN bir backend'da ochiq qolib (idle in transaction), UPDATE boshqasida autocommit bilan bajariladi. To'g'ri yo'l: bitta client olib, BEGIN/COMMIT/ROLLBACK'ni shu client'dan yuborish va finally'da release qilish."
   - q: "Import skripti 1 000 000 qatorni PL/pgSQL siklida qayta ishlaydi, har qator uchun BEGIN ... EXCEPTION WHEN others THEN ... END bloki bor. Bu nimaga olib keladi?"
     options:
-      - "Har blok subtransaction ochadi; yozuv bo'lsa har biri alohida xid sarflaydi, ochiq subxid'lar 64 tadan oshsa pg_subtrans'ga qo'shimcha murojaat kerak bo'ladi va xid hisoblagichi tez o'sadi"
-      - "Hech narsaga: EXCEPTION bloki bepul"
-      - "Faqat birinchi qator subtransaction oladi, qolganlari birgalikda"
-      - "Blok tranzaksiyani COMMIT qilib yuboradi, shuning uchun xid sarflanmaydi"
+      - "Har blok subtransaction ochadi: yozuvda xid sarflanadi, hisoblagich tez o'sadi"
+      - "Hech narsaga: EXCEPTION bloki xato chiqmaguncha bepul va subtransaction ochmaydi"
+      - "Birinchi qator subtransaction ochadi, qolgan qatorlar shu bittasini qayta ishlatadi"
+      - "Har blok tranzaksiyani COMMIT qiladi, shuning uchun qo'shimcha xid sarflanmaydi"
     answer: 0
     explain: "PL/pgSQL'ning EXCEPTION bloki xuddi SAVEPOINT kabi subtransaction'dir (xact.sgml). Yozadigan har blok o'z xid'ini oladi, bu 1 000 000 xid sarfi degani (wraparound, 27-dars). Qo'shimcha: ochiq subxid'lar backend uchun 64 tagacha shared memory'da keshlanadi, undan keyin qimmat qidiruv boshlanadi (25-darsda). Qatorlar bo'yicha emas, partiyalar bo'yicha ishlash yaxshiroq."
   - q: "Ilova ikki buyruqni bitta Query xabarida yubordi: 'SAVEPOINT a; INSERT ...; ROLLBACK TO a'. Nima chiqadi?"
     options:
-      - "Hammasi ishlaydi, chunki savepoint har joyda ruxsat etilgan"
-      - "PostgreSQL BEGIN'ni o'zi qo'shib, hammasini oddiy tranzaksiyaga aylantiradi"
-      - "Faqat INSERT bajariladi, savepoint'lar e'tiborsiz qoldiriladi"
-      - "Xato: ko'p buyruqli Query xabari implicit transaction block ichida bajariladi va savepoint unda ruxsat etilmaydi. Avval BEGIN kerak"
+      - "Hammasi ishlaydi: savepoint autocommit rejimida ham ruxsat etilgan buyruqdir"
+      - "PostgreSQL BEGIN va COMMIT'ni o'zi qo'shib, uni oddiy tranzaksiya kabi bajaradi"
+      - "INSERT bajarilib saqlanadi, SAVEPOINT va ROLLBACK TO esa ogohlantirish bilan o'tkaziladi"
+      - "Xato: bunday xabar implicit transaction block, unda savepoint taqiqlangan, BEGIN kerak"
     answer: 3
     explain: "Protokol hujjatiga ko'ra bir nechta buyruqdan iborat Query xabari, agar tashqarida aniq tranzaksiya bloki bo'lmasa, implicit transaction block ichida bajariladi va xabar oxirida avtomatik commit yoki rollback bo'ladi. Savepoint'lar bu blokda taqiqlangan, chunki ular 'birinchi xatoda hammasi qaytadi' xatti-harakati bilan to'qnashadi."
 task:

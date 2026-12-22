@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Quyidagi kod Linux'da kompilyatsiya bo'lmaydi: `error[E0425]: cannot find function 'only_windows' in this scope`.\n\n```rust\n#[cfg(windows)]\nfn only_windows() {}\n\nfn main() {\n    if cfg!(windows) {\n        only_windows();\n    }\n}\n```\nNega?"
     options:
-      - "`cfg!` faqat `build.rs` ichida ishlaydi"
-      - "Kompilyator `if false` shoxini optimizatsiya paytida tashlaydi, lekin funksiyani avval o'chirib yuboradi"
-      - "`only_windows` nomi zahiraga olingan"
-      - "`cfg!(windows)` faqat `false` ga baholanadi, `if` shoxi esa baribir kompilyatsiya qilinadi: funksiya `#[cfg]` bilan olib tashlangan, shuning uchun chaqiruv nomni topa olmaydi. Chaqiruvga ham `#[cfg(windows)]` qo'yish kerak"
+      - "`cfg!` makrosi faqat `build.rs` ichida ishlaydi, oddiy kodda esa u har doim xatoga olib keladi, shuning uchun `if` kompilyatsiya bo'lmaydi"
+      - "Kompilyator `if false` shoxini optimizatsiyada tashlaydi va shu bilan birga `only_windows` funksiyasini ham tekshiruvdan oldin o'chirib yuboradi"
+      - "`only_windows` kabi `windows` so'zi bor nomlar platformaga xos deb zahiraga olingan, shuning uchun name resolution ularni topa olmaydi"
+      - "`cfg!` faqat `false` beradi, shox esa baribir kompilyatsiya qilinadi, `#[cfg]` olib tashlagan funksiya topilmaydi"
     answer: 3
-    explain: "`cfg!(...)` oddiy `true`/`false` literalga aylanadi, kod esa baribir parse va tur tekshiruvidan o'tadi. `#[cfg(...)]` esa itemni manbadan olib tashlaydi. Platformaga xos item'lar uchun `#[cfg]` (yoki `cfg_select!`) ishlatiladi, `cfg!` esa ikkala shox ham har qaysi platformada kompilyatsiya bo'ladigan holatlar uchun."
+    explain: "`cfg!(...)` oddiy `true`/`false` literalga aylanadi, kod esa baribir parse va tur tekshiruvidan o'tadi. `#[cfg(...)]` esa itemni manbadan olib tashlaydi, shuning uchun chaqiruv nomni topa olmaydi: chaqiruvga ham `#[cfg(windows)]` qo'yish kerak. Platformaga xos item'lar uchun `#[cfg]` (yoki `cfg_select!`) ishlatiladi, `cfg!` esa ikkala shox ham har qaysi platformada kompilyatsiya bo'ladigan holatlar uchun."
   - q: "`build.rs` ichida `if cfg!(target_os = \"windows\") { ... }` yozildi va loyiha Linux'da Windows uchun cross-compile qilinmoqda (`--target x86_64-pc-windows-gnu`). Shart nimaga qarab baholanadi?"
     options:
-      - "Host'ga (build.rs ishlayotgan mashinaga), ya'ni Linux: shart `false`. Target'ni bilish uchun `CARGO_CFG_TARGET_OS` muhit o'zgaruvchisini o'qish kerak"
-      - "Target'ga, ya'ni Windows: shart `true`"
-      - "Har doim `false`: `cfg!` build.rs'da ishlamaydi"
-      - "Kompilyatsiya xatosi: `cfg!` build.rs'da taqiqlangan"
+      - "Host'ga, ya'ni Linux'ga: `build.rs` aynan shu mashinada ishlaydi, shart `false` bo'ladi"
+      - "Target'ga, ya'ni Windows'ga: `--target` build.rs'ga ham tatbiq etiladi va shart `true`"
+      - "Hech biriga: `cfg!` build.rs ichida qiymatsiz, shuning uchun u har doim `false` beradi"
+      - "Ikkalasiga: script host va target uchun ikki marta ishga tushib, har xil qiymat oladi"
     answer: 0
-    explain: "build.rs host uchun kompilyatsiya qilinadi va host'da ishlaydi, shuning uchun uning ichidagi `cfg!` va `#[cfg]` host'ni tekshiradi. Cargo Book buni ogohlantirish sifatida beradi va `CARGO_CFG_*` o'zgaruvchilaridan foydalanishni buyuradi. Darsdagi wasm32 build'da aynan shu farq ko'rindi: `host cfg! = linux, target = unknown`."
+    explain: "build.rs host uchun kompilyatsiya qilinadi va host'da ishlaydi, shuning uchun uning ichidagi `cfg!` va `#[cfg]` host'ni tekshiradi. Target'ni bilish uchun `CARGO_CFG_TARGET_OS` muhit o'zgaruvchisini o'qish kerak. Cargo Book buni ogohlantirish sifatida beradi va `CARGO_CFG_*` o'zgaruvchilaridan foydalanishni buyuradi. Darsdagi wasm32 build'da aynan shu farq ko'rindi: `host cfg! = linux, target = unknown`."
   - q: "`build.rs` hech qanday `cargo::rerun-if-...` yo'riqnomasi chop etmasa, Cargo uni qachon qayta ishga tushiradi?"
     options:
-      - "Hech qachon, faqat birinchi build'da"
-      - "Paketdagi har qanday fayl o'zgarganda (konservativ default): shuning uchun odatda kamida bitta `rerun-if-changed` yoki `rerun-if-env-changed` yozish tavsiya etiladi"
-      - "Faqat `build.rs` o'zgarganda"
-      - "Har `cargo run` da, o'zgarish bo'lmasa ham"
+      - "Faqat birinchi build'da: keyin natija keshlanib, `cargo clean` qilinmaguncha qayta ishlamaydi"
+      - "Paketdagi istalgan fayl o'zgarganda qayta ishga tushiradi (konservativ default)"
+      - "Faqat `build.rs` faylining o'zi o'zgarganda, `src/` ichidagi o'zgarishlar unga ta'sir qilmaydi"
+      - "Har bir `cargo build` va `cargo run` da, loyihada hech narsa o'zgarmagan bo'lsa ham"
     answer: 1
     explain: "Cargo Book: default holatda paketdagi har qanday fayl o'zgarsa script qayta ishlaydi; ko'p hollarda bu keraksiz, shuning uchun har build script kamida bitta rerun-if yo'riqnomasini chop etishi tavsiya qilinadi. Faqat build.rs ga bog'liq bo'lsa, `cargo::rerun-if-changed=build.rs` yetarli."
   - q: "Kutubxona muallifi `no_std` nomli feature qo'shmoqchi: yoqilsa `std` ga bog'liq kod o'chadi. Nega bu yomon dizayn va nima tavsiya etiladi?"
     options:
-      - "Feature nomlarida pastki chiziq bo'lmasligi kerak"
-      - "Hech qanday muammo yo'q"
-      - "`no_std` Cargo'da zahiraga olingan nom"
-      - "Cargo feature'larni birlashtiradi (unification): bitta dependency'ni ikki paket turli feature'lar bilan so'rasa, ular birlashtirilib yoqiladi. Shuning uchun feature qo'shimcha funksiya yoqishi kerak, o'chirmasligi: `std` feature (yoqilsa std funksiyalari qo'shiladi) yaratiladi"
+      - "Cargo feature nomida `no_` prefiksiga ruxsat yo'q, shuning uchun `disable-std` deb nomlash kerak"
+      - "Muammo yo'q: feature faqat uni so'ragan paketga ta'sir qiladi, boshqalar uchun `std` qoladi"
+      - "`no_std` faqat crate atributi nomi, Cargo uni feature sifatida o'qisa, `std` ikki marta ulanadi"
+      - "Feature'lar birlashtiriladi, shuning uchun ular o'chirmay qo'shsin: `std` feature yaratilsin"
     answer: 3
-    explain: "Cargo Book: dependency'ning feature'lari uni ishlatuvchi hamma paketlar so'ragan feature'larning birlashmasi. Feature'lar additive bo'lishi kerak: yoqish funksionallikni o'chirmasligi va har qanday kombinatsiya xavfsiz bo'lishi lozim. Cargo Book aynan shu misolni beradi: `no_std` o'rniga `std` feature."
+    explain: "Cargo Book: dependency'ning feature'lari uni ishlatuvchi hamma paketlar so'ragan feature'larning birlashmasi (unification). Feature'lar additive bo'lishi kerak: yoqish funksionallikni o'chirmasligi va har qanday kombinatsiya xavfsiz bo'lishi lozim. Cargo Book aynan shu misolni beradi: `no_std` o'rniga `std` feature."
   - q: "`build.rs` `cargo::rustc-cfg=wide_pointers` chop etadi, kodda esa `#[cfg(wide_pointers)]` ishlatilgan. Kompilyator `unexpected cfg condition name: wide_pointers` ogohlantirishini berdi. Nima yetishmayapti?"
     options:
-      - "Build script `cargo::rustc-check-cfg=cfg(wide_pointers)` ni chop etishi kerak: kompilyator maxsus cfg nomini kutilgan deb bilmaydi (matn xatolarini ushlash uchun)"
-      - "Kodda `#![allow(unexpected_cfgs)]` bo'lmasa, cfg ishlamaydi"
-      - "`Cargo.toml` da `[features] wide_pointers = []`"
-      - "`wide_pointers` nomi `target_` bilan boshlanishi shart"
+      - "Build script `cargo::rustc-check-cfg=cfg(wide_pointers)` qatorini ham chop etishi kerak"
+      - "Kod boshiga `#![allow(unexpected_cfgs)]` qo'shilmaguncha maxsus cfg umuman yoqilmaydi"
+      - "`Cargo.toml` ga `[features]` bo'limida `wide_pointers = []` deb e'lon qilish yetishmaydi"
+      - "Maxsus cfg nomi `target_` bilan boshlanishi kerak, aks holda kompilyator uni tanimaydi"
     answer: 0
-    explain: "`unexpected_cfgs` lint'i noma'lum cfg nomlari va qiymatlarini (masalan, `feature = \"metric\"` kabi matn xatolarini) topadi. Build script'dan keladigan maxsus cfg'lar `cargo::rustc-check-cfg=cfg(nom)` bilan e'lon qilinadi; `cargo::rustc-cfg` va check-cfg'ni yonma-yon yozish tavsiya etiladi."
+    explain: "`unexpected_cfgs` lint'i noma'lum cfg nomlari va qiymatlarini (masalan, `feature = \"metric\"` kabi matn xatolarini) topadi. Build script'dan keladigan maxsus cfg'lar `cargo::rustc-check-cfg=cfg(nom)` bilan kutilgan deb e'lon qilinadi; `cargo::rustc-cfg` va check-cfg'ni yonma-yon yozish tavsiya etiladi."
   - q: "`build.rs` generatsiya qilgan Rust faylini qayerga yozish kerak va asosiy kodga qanday ulanadi?"
     options:
-      - "`src/generated.rs` ga yozib, `mod generated;` bilan ulanadi: Cargo buni ruxsat etadi"
-      - "`/tmp` ga yoziladi, `include_str!` bilan o'qiladi"
-      - "`OUT_DIR` papkasiga yoziladi, `include!(concat!(env!(\"OUT_DIR\"), \"/fayl.rs\"))` bilan ulanadi"
-      - "Hech qaerga yozilmaydi: build.rs faqat environment o'zgaruvchilarini chop etadi"
+      - "`src/generated.rs` ga yozib, `mod generated;` bilan ulanadi: Cargo buni tavsiya qiladi"
+      - "`/tmp` papkasiga yozib, `include_str!` bilan kompilyatsiya paytida kod sifatida o'qiladi"
+      - "`OUT_DIR` ga yozib, `include!(concat!(env!(\"OUT_DIR\"), \"/fayl.rs\"))` bilan ulanadi"
+      - "Fayl yozilmaydi: kod `cargo::rustc-env` bilan chop etiladi va u manbaga qo'shiladi"
     answer: 2
     explain: "Cargo Book: build script natijalarni `OUT_DIR` da saqlaydi va shu papkadan tashqaridagi fayllarni o'zgartirmasligi kerak. Asosiy kod `env!(\"OUT_DIR\")` bilan yo'lni oladi va `include!` bilan generatsiya qilingan kodni ulaydi. OUT_DIR build'lar orasida tozalanmaydi, shuning uchun uni bo'sh deb hisoblamang."
 task:

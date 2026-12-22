@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "A tranzaksiyasi id = 1 qatorni UPDATE qildi va hali commit qilmagan. B (Read Committed) shu qatorni UPDATE qilmoqchi. B nimada kutadi?"
     options:
-      - "Qatorning o'zidagi alohida qulfda: har qator uchun lock jadvalida yozuv bor"
-      - "A tranzaksiyasining transactionid qulfida (B shu xid uchun ShareLock so'raydi, A esa uni ExclusiveLock bilan ushlab turadi); A tugagach B uyg'onadi"
-      - "Hech narsada: B eski versiyani yangilab davom etadi"
-      - "Jadvalning ACCESS EXCLUSIVE qulfida"
+      - "Qatorning alohida qulfida: lock jadvalida har bir o'zgargan qator uchun yozuv turadi"
+      - "A tranzaksiyasining transactionid qulfida: A tugashi bilan B uyg'onadi"
+      - "Hech narsani kutmaydi: B o'zi ko'rgan eski versiyani yangilab davom etadi"
+      - "Jadvalning ACCESS EXCLUSIVE qulfida, uni A UPDATE bilan olib turadi"
     answer: 1
     explain: "Qator darajasidagi qulf tuple sarlavhasidagi xmax'da turadi, lock jadvalida emas (u millionlab qator uchun to'lib ketar edi). Kutish kerak bo'lganda backend xmax'dagi xid uchun transactionid qulfini so'raydi (XactLockTableWait, ShareLock). Tranzaksiya o'z xid'i uchun ExclusiveLock'ni oxirigacha ushlab turadi: laboratoriyadagi pg_locks ko'rsatadi."
   - q: "Website jadvalida hits = 9 va hits = 10 qatorlar. A: UPDATE website SET hits = hits + 1 (commit qilinmagan). B (Read Committed) shu paytda DELETE FROM website WHERE hits = 10 yubordi, A commit qildi. Nima bo'ladi?"
     options:
-      - "B 40001 xatosini oladi"
-      - "10 qiymatli qator o'chadi"
-      - "Ikkala qator ham o'chadi"
-      - "Hech narsa o'chmaydi: B 10 qiymatli qatorni topadi, A commit qilgach uning yangi versiyasi 11 bo'lib qoladi va WHERE qayta tekshiruvdan o'tmaydi; 9 dan hosil bo'lgan 10 esa B snapshot'ida yo'q edi"
+      - "B 40001 xatosini oladi, chunki u topgan qator concurrent o'zgartirilgan"
+      - "Bitta qator o'chadi: B yangi ma'lumotda 9 dan 10 ga aylangan qatorni topadi"
+      - "Ikkala qator ham o'chadi: eski 10 ham, A dan keyingi yangi 10 ham shartga mos keladi"
+      - "Hech narsa o'chmaydi: eski 10 endi 11, yangi 10 esa B snapshot'ida yo'q"
     answer: 3
     explain: "B snapshot'i bo'yicha 9 ham, 10 ham bor. Faqat 10 shartga mos: B uni topadi, A tomonidan o'zgartirilganini ko'rib kutadi, commit'dan keyin yangi versiyani (11) bloklaydi va EvalPlanQual shartni qayta tekshiradi: 11 = 10 yolg'on. 9 dan paydo bo'lgan yangi 10 qiymatli versiya B'ning snapshot'ida yo'q, shuning uchun u topilmaydi. Hujjatda aynan shu misol."
   - q: "Ikki ishchi navbatdan vazifa oladi: UPDATE jobs SET state = 'taken' WHERE id = (SELECT id FROM jobs WHERE state = 'new' ORDER BY id LIMIT 1) RETURNING id. Birinchi ishchi commit qilmasdan, ikkinchisi ham shu so'rovni yubordi. Natija (Read Committed)?"
     options:
-      - "Ikkinchisi keyingi vazifani oladi"
-      - "Ikkinchisi xato oladi"
-      - "Ikkala ishchi bitta vazifani oladi: ikkinchisi kutadi, qayta tekshirishda ichki SELECT natijasi (InitPlan) qayta hisoblanmaydi, WHERE id = 1 yangi versiyada ham to'g'ri va qator yana yangilanadi"
-      - "Ikkinchisi 0 qator oladi, chunki state endi 'taken'"
+      - "Ikkinchisi kutadi, so'ng ichki SELECT qayta ishlab keyingi vazifani oladi"
+      - "Ikkinchisi kutadi, so'ng `could not serialize access` xatosini oladi"
+      - "Ikkalasi bitta vazifani oladi: ichki SELECT natijasi qayta hisoblanmaydi"
+      - "Ikkinchisi 0 qator oladi, chunki qayta tekshiruvda state endi 'taken'"
     answer: 2
     explain: "InitPlan chiqishi ota-estate'dan nusxalanadi va EvalPlanQual uni qayta ishga tushirmaydi (execMain.c). Tashqi WHERE'da faqat id sharti bor, u yangi versiyada ham to'g'ri. Yechim: tashqariga AND state = 'new' qo'shish (u holda ikkinchisi 0 qator oladi va qayta urinadi) yoki ichki so'rovda FOR UPDATE SKIP LOCKED ishlatish (ikkinchisi keyingi vazifani oladi)."
   - q: "A qatorni DELETE qilib commit qildi. B (Read Committed) UPDATE ... WHERE id = 1 qilgan edi va A'ni kutayotgan edi. B uyg'ongach nima bo'ladi?"
     options:
-      - "UPDATE 0 qator o'zgartiradi va xatosiz tugaydi: o'chirilgan qator o'tkazib yuboriladi"
-      - "Xato: could not serialize access due to concurrent delete"
-      - "B qatorni qayta yaratadi"
-      - "B yana kutadi, to'g'rirog'i abadiy"
+      - "UPDATE o'chirilgan qatorni o'tkazib, xatosiz tugaydi"
+      - "`could not serialize access due to concurrent delete` xatosi chiqadi"
+      - "B o'z snapshot'idagi eski versiya asosida qatorni qayta yaratadi"
+      - "B kutishda qoladi, chunki o'chirilgan qator qulfi bo'shamaydi"
     answer: 0
     explain: "nodeModifyTable.c: table_tuple_lock TM_Deleted qaytarsa 'tuple already deleted; nothing to do' va NULL qaytariladi, ya'ni qator o'tkazib yuboriladi. Repeatable Read va Serializable'da esa xuddi shu holat 'could not serialize access due to concurrent delete' xatosi beradi."
   - q: "EvalPlanQual UPDATE ... FROM yoki ko'p jadvalli SELECT FOR UPDATE da qayta tekshirishni qanday bajaradi?"
     options:
-      - "Butun so'rovni qayta rejalashtirib, hamma jadvallarni yangi snapshot bilan qayta o'qiydi"
-      - "Faqat WHERE shartini qayta baholaydi, join'ni emas"
-      - "Hech narsani qayta tekshirmaydi, yangi versiyani ko'r-ko'rona yangilaydi"
-      - "So'rovni qayta ishga tushiradi, lekin scan node'lar faqat joriy tuple'larni qaytaradi: target (yoki FOR UPDATE'dagi) jadval uchun yangilangan versiyani, boshqa jadvallar uchun avval join qilingan o'sha qatorlarni (TID bo'yicha qayta olinadi)"
+      - "Butun so'rovni qayta rejalashtirib, hamma jadvallarni yangi snapshot bilan qaytadan o'qiydi"
+      - "Faqat o'zgargan qatorda WHERE filtrini qayta baholaydi, join shartlari esa tekshirilmaydi"
+      - "Join va WHERE'ni qayta tekshirmaydi: target qatorning yangi versiyasi shundayligicha yangilanadi"
+      - "So'rov qayta ishlaydi, lekin scan node'lar faqat shu join'dagi joriy tuple'larni qaytaradi"
     answer: 3
     explain: "executor README: har o'zgargan tuple uchun so'rov qayta bajariladi, relation scan'lar faqat joriy tuple'larni qaytaradi. UPDATE/DELETE/MERGE'da faqat target jadval qayta olinadi; qulflanmaydigan jadvallar uchun join natijasidagi TID saqlanib qayta olinadi (ValuesScan va FunctionScan uchun butun qator qiymati). Rejalashtirish qayta bajarilmaydi."
   - q: "Read Committed'da SELECT * FROM acc WHERE id = 1 FOR UPDATE qatorni boshqa tranzaksiya yangilab commit qilgunicha kutdi. Mijozga qaysi versiya qaytadi?"
     options:
-      - "Eski versiya: snapshot'da shu bor edi"
-      - "Ikkala versiya"
-      - "Yangi, bloklangan versiya: hujjatga ko'ra FOR UPDATE'da yangilangan qator bloklanadi va mijozga qaytariladi"
-      - "Xato 40001"
+      - "Eski versiya: buyruq snapshot'ida aynan shu versiya ko'ringan edi"
+      - "Ikkala versiya: avval snapshot'dagisi, keyin yangisi qaytadi"
+      - "Yangi versiya: aynan o'sha oxirgi versiya bloklanadi va qaytariladi"
+      - "Hech qaysi: `could not serialize access` (40001) xatosi chiqadi"
     answer: 2
     explain: "nodeLockRows.c Read Committed'da TUPLE_LOCK_FLAG_FIND_LAST_VERSION bilan oxirgi versiyani bloklaydi (Repeatable Read'da bu bayroq qo'yilmaydi va xato chiqadi). Shundan keyin EvalPlanQual qayta tekshiradi va natija o'sha, oxirgi versiyadan olinadi. Shu sababli SELECT ... FOR UPDATE o'qish-yozish mantiqida lost update'ning arzon yechimi."
   - q: "Read Committed mexanizmi nega 'nomuvofiq snapshot' beradi deyiladi?"
     options:
-      - "UPDATE o'zi o'zgartirayotgan qatorlarning yangi versiyasini ko'radi, lekin bu tranzaksiyalarning boshqa qatorlarga ta'sirini (snapshot'da yo'q) ko'rmaydi"
-      - "Chunki snapshot har sekundda yangilanadi"
-      - "Chunki UPDATE hech qachon snapshot ishlatmaydi"
-      - "Chunki EvalPlanQual faqat SELECT'da ishlaydi"
+      - "UPDATE o'zi yangilayotgan qatorlarning yangi versiyasini ko'radi, qolgan qatorlarni esa eski holatda"
+      - "Snapshot buyruq davomida muntazam yangilanadi, shuning uchun turli qatorlar turli paytdan o'qiladi"
+      - "UPDATE umuman snapshot ishlatmaydi va har qatorning eng oxirgi versiyasini to'g'ridan-to'g'ri o'qiydi"
+      - "EvalPlanQual faqat SELECT'da ishlaydi, shuning uchun UPDATE eski versiyalarni yangilab yuboradi"
     answer: 0
     explain: "Hujjat: updating command bir xil qatorlar ustidagi concurrent o'zgarishlarni ko'radi, lekin ularning boshqa qatorlardagi ta'sirini ko'rmaydi. Shu sababli oddiy, aniq qatorga qaratilgan UPDATE (bal = bal + 100 WHERE acctnum = ...) ayni muddao, murakkab qidiruv shartli buyruqlar esa kutilmagan natija beradi."
 task:

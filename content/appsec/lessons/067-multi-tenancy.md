@@ -22,18 +22,18 @@ sources:
 quiz:
   - q: "Platformada hamma jadvalda `tenant_id` ustuni bor va servis qatlami `where tenant_id = ?` qo'shadi. Yangi dasturchi hisobot endpoint'ida shu shartni unutdi. Bu qaysi modelning xos xavfi?"
     options:
-      - "Database-per-tenant: har tenant'ga alohida baza"
-      - "Shared schema (hamma tenant bitta jadvalda): izolyatsiya har so'rovdagi shartga bog'liq, bittasi unutilsa hamma ochiladi"
-      - "Hech qaysi: `tenant_id` ustuni xavfsizlikni kafolatlaydi"
-      - "Schema-per-tenant: schema nomi unutilgan"
+      - "Database-per-tenant: har tenant'ga alohida baza, ulanish noto'g'ri tanlansa hisobot adashadi"
+      - "Shared schema: izolyatsiya har so'rov shartiga bog'liq, unutilsa ma'lumot ochiladi"
+      - "Hech qaysi modelda xavf yo'q: `tenant_id` ustunining o'zi boshqa tenant qatorlarini to'sadi"
+      - "Schema-per-tenant: hamma tenant bitta jadvalda, schema nomi unutilsa qatorlar aralashadi"
     answer: 1
     explain: "Shared schema'da tenant chegarasi ma'lumotlar tarkibida emas, so'rov shartida yashaydi. Bittasi unutilsa kafolat yo'qoladi. Alohida baza modelida chegara fizik, lekin boshqa xarajatlar bor."
   - q: "Tenant ID'si qayerdan olinishi kerak?"
     options:
-      - "`X-Tenant-Id` header'idan, chunki frontend uni yuboradi"
-      - "URL query parametridan, shunda test qilish oson"
-      - "Autentifikatsiya natijasidan (server tomonida tekshirilgan sessiya yoki token), mijoz yuborgan qiymatdan emas"
-      - "So'rov tanasidagi `tenantId` maydonidan"
+      - "`X-Tenant-Id` header'idan: uni foydalanuvchi emas, ilova frontendi qo'yadi"
+      - "URL query parametridan: tenant aniq ko'rinadi va log'da tekshirish oson"
+      - "Autentifikatsiya natijasidan: server tekshirgan sessiya yoki token ichidan"
+      - "So'rov tanasidagi `tenantId`dan: HTTPS uni yo'lda o'zgartirishga qo'ymaydi"
     answer: 2
     explain: "Mijoz yuborgan hamma narsani hujumchi o'zgartiradi. Tenant chegarasi autentifikatsiya natijasi bilan bog'liq ishonchli kontekstdan olinadi. Mijoz tenant tanlashi kerak bo'lsa (bir foydalanuvchi bir necha tenant'da), tanlov server tomonida a'zolik bilan tekshiriladi."
   - q: "Redis keshida hisobot `report:daily` kaliti bilan saqlanadi. Alfa so'rov yuboradi, keyin beta so'rov yuboradi. Nima bo'ladi?"
@@ -46,26 +46,26 @@ quiz:
     explain: "Kesh kalit bo'yicha ishlaydi va kalit umumiy bo'lsa, birinchi to'ldirgan tenant ma'lumoti keyingilarga beriladi. Tenant kalitning ajralmas qismi bo'lishi kerak."
   - q: "Fon vazifasi (queue worker) 'kunlik hisobotni yubor' vazifasini oladi. Worker bazaga tenant filtri bo'lmagan umumiy ulanish bilan murojaat qiladi. Eng yaxshi tuzatish qaysi?"
     options:
-      - "Vazifa payload'iga tenantId qo'yish va worker uni ishlov boshida tenant-scoped kontekstga o'rnatishi; kontekstsiz bazaga kirish rad etiladi"
-      - "Worker'ni faqat tunda ishga tushirish"
-      - "Payload'ga hamma tenant ID'larini yozish"
-      - "Workerga superuser huquq berish"
+      - "Payload'ga `tenantId` qo'shib, worker'da kontekst o'rnatish; kontekstsiz kirishni rad etish"
+      - "Worker'ni faqat tunda, foydalanuvchi so'rovlari kam va ma'lumot o'zgarmaydigan paytda ishga tushirish"
+      - "Payload'ga barcha tenant ID'larini yozib, worker'ni ularning har biri bo'yicha filtrsiz aylantirish"
+      - "Worker ulanishiga superuser huquqi berish, shunda u har bir tenant hisobotini xatosiz yig'a oladi"
     answer: 0
     explain: "HTTP so'rovdagi sessiya worker'da yo'q, shuning uchun tenant kontekstini vazifa bilan birga uzatish va ishlov boshida o'rnatish kerak. Multi-Tenant cheat sheet qo'shimcha shart qo'yadi: payload'dagi tenantId o'zi isbot emas, uni autentifikatsiyalangan producer bog'laydi, consumer esa kontekstni qayta o'rnatib amalni authorize qiladi. Superuser huquq izolyatsiyani butunlay olib tashlaydi; vaqt yoki 'hamma ID' yechim emas."
   - q: "Quyidagi sxemada qanday muammo bor?\n\n```sql\nCREATE TABLE alerts (\n  id int PRIMARY KEY,\n  tenant_id text NOT NULL,\n  vehicle_id int REFERENCES vehicles(id)\n);\n```"
     options:
-      - "`id` ustuni PRIMARY KEY bo'lmasligi kerak"
-      - "Tenant alert'i boshqa tenant'ning mashinasiga bog'lanishi mumkin, chunki FK faqat `id` ga tayanadi, tenant'ga emas"
-      - "`tenant_id` NOT NULL bo'lishi xato"
-      - "Muammo yo'q, FK hamma narsani tekshiradi"
+      - "`id` PRIMARY KEY bo'lgani xato: u tenant'lar bo'yicha takrorlanib, alert'ni bosib yozadi"
+      - "Alert boshqa tenant'ning mashinasiga bog'lanishi mumkin: FK tenant mosligini tekshirmaydi"
+      - "`tenant_id NOT NULL` xato: umumiy alert'lar uchun `NULL` bo'lmasa, izolyatsiya buziladi"
+      - "Muammo yo'q: `REFERENCES` mashinaning tenant'i alert'nikiga tengligini ham tekshiradi"
     answer: 1
     explain: "FK mashina mavjudligini tekshiradi, lekin uning shu tenant'ga tegishliligini emas. Kompozit FK (tenant_id, vehicle_id) -> vehicles(tenant_id, id) tenant bir xilligini bazaning o'zi majburlaydi."
   - q: "Cheat sheet RBAC'ni multi-tenancy uchun qanday baholaydi?"
     options:
-      - "Multi-tenancy uchun eng yaxshi model"
-      - "Noqulay: turli tashkilotlar bir xil resurslardan foydalanganda har mijoz uchun alohida qoidalar to'plami sozlash kerak bo'ladi; ABAC atributlar izchil bo'lsa mos"
-      - "Faqat bitta tenant bo'lsa ishlaydi"
-      - "RBAC va ABAC bir xil"
+      - "Multi-tenancy uchun eng qulay model: rol nomiga tenant qo'shish kifoya"
+      - "Noqulay: tashkilotlar resursni bo'lishsa, har mijozga alohida qoida kerak"
+      - "Faqat bitta tenant'li ilovada ishlaydi: rol boshqa tashkilotga umuman berilmaydi"
+      - "RBAC va ABAC bir xil natija beradi: rol ham atribut, shuning uchun farqi yo'q"
     answer: 1
     explain: "Cheat sheet RBAC'ni turli tashkilot yoki mijozlar bir xil himoyalangan resurslarga kirishi kerak bo'lgan holat uchun noqulay deb baholaydi va ABAC'ni mos deb ko'rsatadi."
 task:

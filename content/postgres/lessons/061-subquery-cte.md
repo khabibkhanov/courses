@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "WITH o AS (SELECT * FROM orders) SELECT * FROM o WHERE customer_id = 77 so'rovida orders.customer_id bo'yicha indeks bor. PostgreSQL 12 va undan keyingi versiyalarda reja qanday bo'ladi?"
     options:
-      - "Avval butun orders materialize qilinadi, keyin CTE Scan ustida filtr ishlaydi"
-      - "CTE har doim alohida optimization fence bo'lib qoladi, shuning uchun indeks ishlatilmaydi"
-      - "CTE bir marta murojaat qilingan, rekursiv emas va yon ta'sirsiz, shuning uchun tashqi so'rovga qo'shiladi va indeks bo'yicha qidiruv ishlatilishi mumkin"
-      - "Planner xatolik beradi, chunki CTE'da filtr ruxsat etilmaydi"
+      - "Avval butun orders materialize qilinadi, filtr esa indekssiz CTE Scan ustida ishlaydi"
+      - "CTE har doim optimization fence bo'lib qoladi, shuning uchun indeks ishlatilmaydi"
+      - "CTE tashqi so'rovga qo'shiladi va customer_id bo'yicha indeks ishlatilishi mumkin"
+      - "Planner CTE'ni alohida rejalaydi, so'ng chiqqan har bir qatorni indeksdan qayta o'qiydi"
     answer: 2
     explain: "Hujjat: yon ta'sirsiz (volatile funksiyasiz) va rekursiv bo'lmagan WITH so'rovi default'da bir marta murojaat qilinganda tashqi so'rovga qo'shiladi, natijada reja SELECT * FROM orders WHERE customer_id = 77 bilan bir xil bo'ladi. 12 dan oldingi versiyalarda CTE doim fence edi."
   - q: "Bir CTE ikki marta ishlatilgan (o a JOIN o b ...), tashqi so'rovda a.id = 5 sharti bor va planner ikkala tomonda CTE Scan ko'rsatdi. Indeksdan foydalanish uchun nima qilish kerak?"
     options:
-      - "CTE'ni NOT MATERIALIZED deb belgilash: shunda u tashqi so'rovga qo'shiladi va shartlar orders skaniga tushadi (har murojaat alohida hisoblanishi mumkin, bu narx)"
-      - "work_mem ni oshirish"
-      - "CTE'ga OFFSET 0 qo'shish"
-      - "enable_seqscan = off qilib doimiy qoldirish"
+      - "CTE'ni NOT MATERIALIZED qilish: shunda a.id = 5 sharti orders skaniga tusha oladi"
+      - "work_mem ni oshirish: materialize bo'lgan CTE xotiraga sig'sa, indeks bo'yicha qidiriladi"
+      - "CTE ichiga OFFSET 0 qo'shish: planner tashqi shartni ichkariga tushiradi"
+      - "enable_seqscan = off qilish: CTE Scan o'rniga orders indeksi ishlatiladi"
     answer: 0
     explain: "Ko'p murojaat qilingan CTE default'da materialize bo'ladi va tashqi shart uning ichiga tushmaydi. NOT MATERIALIZED shartlarni orders skaniga tushiradi. Narx: CTE tanasi har murojaat uchun alohida hisoblanishi mumkin, shuning uchun qimmat yoki volatile funksiyali CTE uchun mos emas. OFFSET 0 fence qo'shadi, aksini qiladi."
   - q: "Subquery'ni tashqi so'rovga qo'shishni (pull-up) qaysi birisi to'xtatadi?"
     options:
-      - "Subquery'da oddiy WHERE sharti va ikki jadvalli JOIN bor"
-      - "Subquery'da faqat jadvaldan tanlash va ustun ifodalari bor"
-      - "Subquery SELECT * FROM jadval ko'rinishida"
-      - "Subquery'da LIMIT yoki OFFSET, GROUP BY, DISTINCT, agregat yoki ORDER BY bor"
+      - "Subquery ichida oddiy WHERE sharti va ikki jadvalli ichki JOIN bo'lishi"
+      - "Subquery jadvaldan tanlab, ustunlar ustida arifmetik ifoda hisoblashi"
+      - "Subquery SELECT * FROM jadval ko'rinishida yozilib, alias olgan bo'lishi"
+      - "Subquery'da LIMIT, OFFSET, GROUP BY, DISTINCT, agregat yoki ORDER BY bo'lishi"
     answer: 3
     explain: "is_simple_subquery agregat, oyna funksiyasi, GROUP BY, HAVING, ORDER BY, DISTINCT, LIMIT/OFFSET, WITH, FOR UPDATE yoki target ro'yxatida volatile funksiya bor subquery'ni pull-up qilmaydi. Oddiy WHERE va JOIN to'sqinlik qilmaydi."
   - q: "WHERE customer_id NOT IN (SELECT customer_id FROM blocked) va WHERE NOT EXISTS (SELECT 1 FROM blocked b WHERE b.customer_id = o.customer_id) mantiqan bir xil ko'rinadi. Planner ularni nega bir xil ishlatmaydi?"
     options:
-      - "NOT IN eskirgan sintaksis, shuning uchun e'tiborsiz qoldiriladi"
-      - "NOT IN ichki ro'yxatda NULL bo'lsa hamma qator uchun NULL (rad) beradi, NOT EXISTS esa bermaydi: semantika boshqa, shuning uchun NOT IN anti join'ga aylantirilmaydi"
-      - "NOT EXISTS har doim sekinroq"
-      - "Ikkalasi ham bir xil anti join'ga aylanadi"
+      - "NOT IN eskirgan sintaksis, planner uni optimallashtirmay qator-baqator bajaradi"
+      - "NOT IN ro'yxatda NULL bo'lsa hammasini rad etadi, shuning uchun anti join emas"
+      - "NOT EXISTS korrelyatsiyali bo'lgani uchun har qatorda qayta bajariladigan SubPlan bo'ladi"
+      - "Farq yo'q: planner ikkala yozuvni ham aynan bir xil Hash Anti Join rejasiga aylantiradi"
     answer: 1
     explain: "pull_up_sublinks ANY (IN) va EXISTS sublink'larini va ularning NOT EXISTS shaklini semi/anti join'ga aylantiradi, lekin NOT IN ni emas: NULL qiymatlar tufayli NOT IN natijasi boshqacha. Natijada NOT IN odatda hashed SubPlan bilan ishlaydi va qiymatlar katta bo'lsa sekin yoki xotira talab qiladi."
   - q: "from_collapse_limit = 1 qo'yilganda nima o'zgaradi?"
     options:
-      - "CTE'lar materialize bo'lishni to'xtatadi"
-      - "Planner IN va EXISTS ni semi join'ga aylantirmaydi"
-      - "Hamma subquery'lar yo'q bo'ladi"
-      - "Subquery'lar tashqi so'rovga qo'shilmaydi (yuqoridagi FROM ro'yxati bir elementdan oshmasligi sharti bajarilmagani uchun), shuning uchun subquery alohida rejalanadi va join tartibi cheklanadi"
+      - "CTE'lar materialize bo'lishni to'xtatadi va tashqi so'rovga qo'shib yuboriladi"
+      - "Planner IN va EXISTS sublink'larini semi join qilmay, SubPlan bilan bajaradi"
+      - "Hamma subquery'lar avval vaqtinchalik jadvalga yozilib, keyin ANALYZE qilinadi"
+      - "Subquery FROM ro'yxati tashqisiga qo'shilmaydi, join tartibi cheklanadi"
     answer: 3
-    explain: "from_collapse_limit: subquery tashqi so'rovga faqat natijaviy FROM ro'yxati shu sondan oshmasa qo'shiladi (default 8). 1 da pull-up ishlamaydi va subquery o'zi alohida rejalanadi. join_collapse_limit esa explicit JOIN tartibini boshqaradi (58-darsda). CTE materializatsiyasi va sublink aylantirish bu sozlamaga bog'liq emas."
+    explain: "from_collapse_limit: subquery'ning FROM ro'yxati tashqi ro'yxatga faqat natija shu sondan oshmasa qo'shiladi (default 8). 1 da ro'yxatlar birlashmaydi: subquery ichidagi jadvallar avval o'zaro birlashtiriladi, natija esa tashqi join'ga yagona blok bo'lib kiradi. join_collapse_limit esa explicit JOIN tartibini boshqaradi (58-darsda). CTE materializatsiyasi va sublink aylantirish bu sozlamaga bog'liq emas."
   - q: "Katta jadvalda hisobot view'ida WITH ... AS (SELECT ... FROM big) ikki marta ishlatilgan va tashqi so'rov doim bitta qatorni filtrlaydi. Qaysi o'zgartirish eng mantiqiy?"
     options:
-      - "CTE tanasi yengil va deterministik bo'lsa NOT MATERIALIZED qo'yish; tanasi qimmat funksiyalar yoki agregat hisoblasa, aksincha MATERIALIZED qoldirish"
-      - "Har doim NOT MATERIALIZED, chunki u tezroq"
-      - "CTE o'rniga har safar vaqtinchalik jadval yaratish"
-      - "ANALYZE ishlatish CTE'ni qo'shib yuboradi"
+      - "Tanasi yengil va deterministik bo'lsa NOT MATERIALIZED, qimmat bo'lsa MATERIALIZED"
+      - "Har qanday holatda NOT MATERIALIZED qo'yish, chunki filtrni ichkariga tushirish tezroq"
+      - "CTE o'rniga har safar vaqtinchalik jadval yaratish: unga tashqi shart o'zi tushadi"
+      - "big jadvalida ANALYZE ishlatish: yangi statistika CTE'ni so'rovga qo'shib yuboradi"
     answer: 0
     explain: "NOT MATERIALIZED shartlarni CTE ichiga tushiradi, lekin CTE tanasi har murojaat uchun qayta hisoblanishi mumkin. Hujjat misoli: qimmat funksiya bir marta chaqirilishi uchun materialize kerak. Qaror CTE tanasi narxi va tashqi shartning selektivligiga bog'liq."
 task:

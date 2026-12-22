@@ -22,12 +22,12 @@ quiz:
     explain: "Spetsifikatsiya: hali yetib borilmagan yozuv o'chirilsa, unga mos qiymat berilmaydi. Yangi qo'shilgan yozuv esa berilishi ham, o'tkazib yuborilishi ham mumkin. Iteratsiya paytida bitta goroutine ichida o'zgartirish ruxsat etilgan; boshqa goroutine'dan o'zgartirish esa data race."
   - q: "type Stat struct{ N int }; m := map[string]Stat{\"a\": {1}}. m[\"a\"].N++ kompilyatsiya bo'lmaydi. Qaysi yechim to'g'ri?"
     options:
-      - "m[\"a\"].N = m[\"a\"].N + 1 ga o'zgartirish"
-      - "&m[\"a\"] orqali pointer olish"
-      - "Map'ni sync.Map'ga almashtirish"
-      - "Qiymatni olib (s := m[\"a\"]), o'zgartirib, qayta yozish (m[\"a\"] = s) yoki map[string]*Stat ishlatish"
+      - "Amalni yoyib yozish: m[\"a\"].N = m[\"a\"].N + 1 shaklida alohida tayinlash"
+      - "p := &m[\"a\"] bilan element manzilini olib, p.N++ orqali o'zgartirish"
+      - "map'ni sync.Map ga almashtirib, N maydonini joyida oshirish"
+      - "s := m[\"a\"] nusxasini o'zgartirib, m[\"a\"] = s deb qayta yozish"
     answer: 3
-    explain: "Map elementi addresslanmaydi (spetsifikatsiyada map indeks ifodasi addressable emas), shuning uchun struct maydonini bevosita o'zgartirib bo'lmaydi. Birinchi va ikkinchi variant ham xuddi shu sababli kompilyatsiya bo'lmaydi. Nusxa-o'zgartir-qayta yoz yoki pointer qiymat ishlatiladi."
+    explain: "Map elementi addresslanmaydi (spetsifikatsiyada map indeks ifodasi addressable emas), shuning uchun struct maydonini bevosita o'zgartirib bo'lmaydi. `m[\"a\"].N = m[\"a\"].N + 1` va `&m[\"a\"]` ham xuddi shu sababli kompilyatsiya bo'lmaydi. Nusxa-o'zgartir-qayta yoz yoki pointer qiymat (map[string]*Stat) ishlatiladi."
   - q: "var m map[string]int bo'lsin. Qaysi gap to'g'ri?"
     options:
       - "Ikkala amal ham panic beradi: m[\"x\"] va m[\"x\"] = 1"
@@ -38,10 +38,10 @@ quiz:
     explain: "Nil map o'qish uchun bo'sh map kabi ishlaydi (zero value va ok=false, len 0, range 0 marta). Faqat yozish mumkin emas: 'assignment to entry in nil map' panic."
   - q: "Go 1.24 release notes map haqida nima deydi?"
     options:
-      - "Map implementatsiyasi Swiss Table asosida yangilandi; uni GOEXPERIMENT=noswissmap bilan build vaqtida o'chirish mumkin"
-      - "Map endi tartiblangan: iteratsiya kalit tartibida bo'ladi"
-      - "Map concurrency-safe bo'ldi, mutex kerak emas"
-      - "Map GODEBUG=swissmap=0 bilan ishga tushirishda o'chiriladi"
+      - "Swiss Table asosidagi yangi map; GOEXPERIMENT=noswissmap bilan o'chirsa bo'ladi"
+      - "Map endi tartiblangan: range iteratsiyasi kalitlarni doim o'sish tartibida qaytaradi"
+      - "Map concurrency-safe bo'ldi: parallel yozishda mutex endi talab qilinmaydi"
+      - "Yangi map GODEBUG=swissmap=0 bilan dastur ishga tushganda o'chiriladi"
     answer: 0
     explain: "Release notes: runtime'dagi yaxshilanishlar qatorida Swiss Tables asosidagi yangi map implementatsiyasi bor, va GOEXPERIMENT=noswissmap build vaqtida uni o'chiradi. Iteratsiya tartibi va concurrency kafolatlari o'zgarmadi."
   - q: "Servis 1M yozuvli map'ni to'ldirib, keyin hamma yozuvni delete qildi. Heap o'lchovi o'zgarmadi. Xotirani qaytarish uchun nima qilish kerak?"

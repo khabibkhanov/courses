@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Go 1.24 da `func (l List[E]) Map[F any](f func(E) F) List[F]` yozilsa nima bo'ladi?"
     options:
-      - "Ishlaydi: `F` metod darajasida e'lon qilinadi"
-      - "Run-time panic"
-      - "Ogohlantirish bilan kompilyatsiya qilinadi"
+      - "Kompilyatsiya o'tadi: `F` faqat shu metod darajasida e'lon qilinib, chaqiruvda aniqlanadi"
+      - "Run-time panic: `F` tipi chaqiruv paytida aniqlanmay qoladi"
+      - "Kompilyatsiya bo'ladi, faqat eskirgan sintaksis haqida ogohlantiradi"
       - "Kompilyatsiya xatosi: `syntax error: method must have no type parameters`"
     answer: 3
     explain: "Go 1.24.7 da aynan shu sintaksis xatosi chiqadi (darsdagi tajriba). Metod faqat receiver tipining type parameter'laridan foydalana oladi. Go 1.27 release notes bu cheklovni olib tashlaganini bildiradi."
   - q: "Go 1.27 release notes generic metodlar haqida nimani aytadi?"
     options:
-      - "Metod e'loni o'z type parameter'larini e'lon qila oladi; interface metodlari esa type parameter e'lon qila olmaydi va generic metod bilan implement qilinmaydi"
-      - "Generic metodlar faqat interface'larda ruxsat etilgan"
-      - "Generic metodlar faqat standart kutubxonada ishlatiladi"
-      - "Generic metodlar Go 1.18 dan beri bor, 1.27 faqat tezlashtirdi"
+      - "Metod o'z type parameter'iga ega bo'ladi, interface metodi esa bo'lmaydi"
+      - "Generic metodlar interface ichida e'lon qilinadi, struct tiplarida esa taqiqlanadi"
+      - "Generic metodlar standart kutubxonaga ajratilgan, foydalanuvchi kodi yoza olmaydi"
+      - "Generic metodlar Go 1.18 dan beri bor, 1.27 esa faqat ularni tezroq qildi"
     answer: 0
     explain: "Release notes: 'a method declaration may declare its own type parameters', va 'methods of interfaces may not declare type parameters nor can interface methods be implemented by generic methods'."
   - q: "Nega generic metod interface metodini implement qila olmaydi deb yozilgan (Go 1.27 notes)?"
     options:
-      - "Generic metodlar sekin ishlaydi"
-      - "Release notes sababni keltirmaydi, faqat cheklovni qayd etadi; dars sababni da'vo qilmaydi"
-      - "Generic metodlar pointer receiver bilan ishlamaydi"
-      - "Interface'lar generics'dan oldin paydo bo'lgan"
+      - "Notes sababni aytadi: generic metod interface orqali juda sekin ishlaydi"
+      - "Release notes sababni keltirmaydi, faqat cheklovni qayd etadi"
+      - "Notes'ga ko'ra ular pointer receiver bilan ishlamaydi"
+      - "Notes'ga ko'ra interface'lar generics'dan oldin paydo bo'lgan"
     answer: 1
     explain: "Hujjatda cheklov bayon qilingan, sabab yozilmagan. Amaliy xulosa: dinamik dispatch kerak bo'lsa (interface orqali chaqiruv), metodning type parameter'siz variantini yozing."
   - q: "Qaysi biri Go 1.27 release notes'da generic metodga misol sifatida keltirilgan?"
     options:
-      - "`slices.Map`"
+      - "`slices.Map[E, F any]([]E, func(E) F) []F` (`slices`)"
       - "`(*Rand) N[Int intType](Int) Int` (`math/rand/v2`)"
-      - "`(*Builder) Add[T any](T)` (`strings`)"
-      - "`(*Mutex) With[T any](func() T) T` (`sync`)"
+      - "`(*Builder) Add[T any](T) *Builder` metodi (`strings`)"
+      - "`(*Mutex) With[T any](func() T) T` metodi (`sync`)"
     answer: 1
     explain: "Notes: `math/rand/v2` endi (*Rand) N[Int intType](Int) Int generic metodini ham e'lon qiladi, avval faqat `N[Int intType](Int) Int` generic funksiyasi bor edi. Boshqa variantlar notes'da yo'q."
   - q: "Go 1.24 da `List[E]` ustida `E` dan boshqa tipga o'giradigan operatsiya (map) ni tip xavfsiz yozishning yo'li?"
     options:
-      - "`List[E]` metodiga `any` parametr berish"
-      - "Metodni `interface{}` qaytaradigan qilish"
-      - "Paket darajasidagi generic funksiya: `Apply[E, F any](l List[E], f func(E) F) List[F]`"
-      - "Reflection bilan `F` ni aniqlash"
+      - "`List[E]` metodiga `func(E) any` parametr berib, `List[any]` qaytarish: tip saqlanadi"
+      - "Metodni `interface{}` qaytaradigan qilish, kompilyator tipni o'zi aniqlab beradi"
+      - "Paket darajasidagi `Apply[E, F any](l List[E], f func(E) F) List[F]`"
+      - "Metod ichida reflection bilan `F` ni aniqlash, bu ham compile-time tip xavfsiz"
     answer: 2
     explain: "Metod yangi type parameter kiritolmagani uchun operatsiya funksiya bo'ladi. `any` yoki reflection variantlari tip xavfsizligini yo'qotadi: noto'g'ri tip faqat run-time'da panic beradi."
   - q: "Go 1.27 haqidagi bu dars nima uchun hisobotda 'kompilyatsiya qilinmagan' deb belgilangan?"
     options:
-      - "Kod xato"
-      - "Kursdagi tekshiruv toolchain'i Go 1.24.7: Go 1.27 xususiyati unda kompilyatsiya qilinmaydi, shuning uchun 1.27 sintaksisi va natijasi lokal ishga tushirilmagan"
-      - "Generic metodlar hali spetsifikatsiyaga kirmagan"
-      - "Go 1.27 mavjud emas"
+      - "Darsdagi 1.27 kodida ataylab sintaksis xatosi qoldirilgan, shu sababli u ishga tushmaydi"
+      - "Tekshiruv toolchain'i Go 1.24.7, u 1.27 sintaksisini kompilyatsiya qilmaydi"
+      - "Generic metodlar hali Go spetsifikatsiyasiga kirmagan, faqat proposal bosqichida turibdi"
+      - "Go 1.27 hali mavjud emas, darsdagi ma'lumotlar rasmiy bo'lmagan mish-mishlarga tayanadi"
     answer: 1
     explain: "Go 1.27 kodi lokal toolchain'da (Go 1.24.7) kompilyatsiya bo'lmaydi. Darsdagi chiqishlar faqat Go 1.24 da ishga tushirilgan kodlardan olingan; 1.27 haqidagi da'volar faqat rasmiy release notes'ga tayanadi."
 task:

@@ -4,10 +4,10 @@
     {
       "q": "Do'kon xaridorlarni xarid tarixiga ko'ra guruhlarga ajratmoqchi, lekin qanday guruhlar borligini oldindan bilmaydi va hech qanday label yo'q. Bu qaysi turdagi vazifa?",
       "options": [
-        "Supervised classification",
-        "Supervised regression",
+        "Supervised classification (tasniflash)",
+        "Supervised regression (son bashorati)",
         "Unsupervised learning (clustering)",
-        "Reinforcement learning"
+        "Reinforcement learning (mukofot bilan)"
       ],
       "answer": 2,
       "why": "Label yo'q, maqsad ma'lumotdagi tuzilmani (guruhlarni) topish - bu unsupervised learning. Supervised uchun har misolda to'g'ri javob kerak."
@@ -15,10 +15,10 @@
     {
       "q": "k-NN da k = 1 bilan train aniqligi 1,00, test aniqligi 0,60; k = 15 da train 0,77, test 0,90. Bu nimani ko'rsatadi?",
       "options": [
-        "k = 1 eng yaxshi, chunki train aniqligi eng yuqori",
-        "k = 1 shovqinni yodlab overfitting qiladi; k = 15 yaxshiroq umumlashtiradi",
-        "k = 15 underfitting qiladi, chunki train aniqligi pasaygan",
-        "Test to'plami noto'g'ri tanlangan, chunki natijalar teskari"
+        "k = 1 eng yaxshi, chunki u o'qitish ma'lumotida 1,00 aniqlikka erishadi",
+        "k = 1 shovqinni yodlab overfit qiladi, k = 15 umumlashtiradi",
+        "k = 15 underfitting qiladi, chunki train aniqligi 0,77 gacha pasaygan",
+        "Test to'plami noto'g'ri tanlangan, chunki train va test tartibi teskari"
       ],
       "answer": 1,
       "why": "k = 1 da har train nuqtasi o'zining eng yaqin qo'shnisi, shuning uchun train'da 100%. Yangi ma'lumotdagi pastroq natija overfitting belgisi; baho test ma'lumotida qilinadi."
@@ -37,10 +37,10 @@
     {
       "q": "Gradient descent bilan o'qitishda loss har qadamda kattalashib, parametrlar ishorasini almashtirib o'smoqda. Eng ehtimoliy sabab va yechim?",
       "options": [
-        "Learning rate juda katta: minimum ustidan sakrab o'tilmoqda, uni kamaytirish kerak",
-        "Learning rate juda kichik: uni oshirish kerak",
-        "Ma'lumot juda ko'p: test qismini kattalashtirish kerak",
-        "Model underfitting qilmoqda: qatlam qo'shish kerak"
+        "Learning rate juda katta, shuning uchun minimum ustidan sakrab o'tilyapti",
+        "Learning rate juda kichik, qadamlar minimumga yetib bormayapti",
+        "Train ma'lumoti juda ko'p, gradientlar yig'ilib portlab ketyapti",
+        "Model underfitting qilyapti, unga yana bitta qatlam qo'shish kerak"
       ],
       "answer": 0,
       "why": "Darsdagi α = 0,2 holati: har qadam qarama-qarshi tomonga kattaroq sakraydi va loss portlaydi (divergence). Kichikroq α kerak."
@@ -48,10 +48,10 @@
     {
       "q": "Nega bitta perceptron XOR ni o'rgana olmaydi?",
       "options": [
-        "Perceptron faqat butun sonlar bilan ishlaydi",
-        "Learning rate juda kichik bo'lgani uchun, ko'proq epoxa kerak",
-        "XOR da 1 lar va 0 lar kvadratning qarama-qarshi burchaklarida; ularni bitta to'g'ri chiziq ajrata olmaydi",
-        "XOR uchun ikkitadan ko'p kirish kerak"
+        "Perceptron butun sonli kirishlar bilan ishlaydi, XOR esa kasr og'irlik talab qiladi",
+        "Learning rate kichik bo'lgani uchun o'rganishga ancha ko'p epoxa kerak bo'ladi",
+        "XOR sinflarini bitta to'g'ri chiziq bilan ikki tomonga ajratib bo'lmaydi",
+        "XOR ni ifodalash uchun perceptronga ikkitadan ko'p kirish berish kerak bo'ladi"
       ],
       "answer": 2,
       "why": "Perceptron qaror chegarasi - to'g'ri chiziq. XOR chiziqli ajralmaydi, shuning uchun hech qanday epoxa soni yordam bermaydi; yashirin qatlam kerak."
@@ -59,10 +59,10 @@
     {
       "q": "Neyron tarmoqning barcha qatlamlarida aktivatsiya funksiyasi o'rniga identik funksiya f(z) = z ishlatildi. Natija?",
       "options": [
-        "Tarmoq tezroq o'rganadi, chunki hosila doim 1",
-        "Tarmoq har qanday chuqurlikda ham bitta chiziqli modelga teng bo'ladi va XOR ni o'rgana olmaydi",
-        "Tarmoq faqat regression qila oladi, lekin XOR ni o'rganadi",
-        "Backpropagation ishlamaydi, chunki hosila 0"
+        "Tarmoq tezroq o'rganadi, chunki hosila doim 1 bo'lib, XOR ham yechiladi",
+        "Tarmoq bitta chiziqli modelga teng bo'lib qoladi va XOR ni o'rgana olmaydi",
+        "Tarmoq faqat regression qila oladi, lekin XOR ni baribir o'rganadi",
+        "Backpropagation to'xtaydi, chunki identik funksiyaning hosilasi 0 ga teng"
       ],
       "answer": 1,
       "why": "Chiziqli funksiyalar kompozitsiyasi yana chiziqli. Nochiziqli aktivatsiya (ReLU, sigmoid) bo'lmasa, qatlamlar foyda bermaydi."
@@ -81,10 +81,10 @@
     {
       "q": "Backpropagation'ning asosiy g'oyasi qaysi?",
       "options": [
-        "Og'irliklarni tasodifiy o'zgartirib, loss kamaygan variantni saqlash",
-        "Kirishdan chiqishga hisoblab, bashorat olish",
-        "Eng yaqin o'qitish misolining label'ini nusxalash",
-        "Chiqishdan kirishga qarab zanjir qoidasi bilan har bir og'irlik bo'yicha loss gradientini qatlamma-qatlam hisoblash"
+        "Og'irliklarni tasodifiy o'zgartirib, loss kamaygan variantni saqlab qolish",
+        "Kirishdan chiqishga qarab qatlamma-qatlam hisoblab, yakuniy bashoratni olish",
+        "Yangi kirishga eng yaqin o'qitish misolini topib, uning label'ini nusxalash",
+        "Chiqishdan kirishga zanjir qoidasi bilan gradientlarni qatlamlab hisoblash"
       ],
       "answer": 3,
       "why": "Forward pass bashorat beradi; backpropagation esa xatoni orqaga tarqatib, zanjir qoidasi bilan gradientlarni samarali hisoblaydi, keyin gradient descent og'irliklarni yangilaydi."
@@ -103,10 +103,10 @@
     {
       "q": "Firibgarlik tranzaksiyalari 0,5% ni tashkil qiladi. Model har doim \"firibgarlik emas\" deydi. Qaysi gap to'g'ri?",
       "options": [
-        "Accuracy 0,5%, shuning uchun model yomonligi darhol ko'rinadi",
-        "Recall 1,0, chunki model hech qachon xato signal bermaydi",
-        "Precision 1,0, chunki FP = 0",
-        "Accuracy 99,5%, lekin recall 0: model bitta ham firibgarlikni topmaydi"
+        "Accuracy 0,5% chiqadi, shuning uchun model yomonligi darhol ko'rinadi",
+        "Recall 1,0 bo'ladi, chunki model biror marta ham yolg'on signal bermaydi",
+        "Precision 1,0 bo'ladi, chunki FP = 0 va model xato ogohlantirmaydi",
+        "Accuracy 99,5%, lekin recall 0: bironta ham firibgarlik topilmaydi"
       ],
       "answer": 3,
       "why": "Notekis sinflarda accuracy aldaydi: 99,5% to'g'ri, lekin TP = 0, shuning uchun recall = 0. Precision esa aniqlanmagan (0 / 0)."

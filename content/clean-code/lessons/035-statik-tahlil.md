@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "To'rtta case'li `switch` va ichma-ich ikki sikl ichidagi `if` va label'li `continue` bor funksiya. Sonar white paper'ga ko'ra ikkalasining cyclomatic complexity'si 4. Cognitive complexity nimani ko'rsatadi?"
     options:
-      - "Ikkalasi ham 4"
-      - "switch'li funksiya murakkabroq"
-      - "switch'li funksiya 1, ichma-ich sikllisi 7: ikkinchisini tushunish ancha qiyinligini aks ettiradi"
-      - "Cognitive complexity sikllarni hisoblamaydi"
+      - "Ikkalasi ham 4: tarmoqlar va yo'llar soni bir xil, demak qiyinligi ham teng"
+      - "switch'li funksiya murakkabroq: har bir `case` uchun alohida ball qo'shiladi"
+      - "switch'liniki 1, sikllisiniki 7: ikkinchisini tushunish ancha qiyin"
+      - "Ikkalasi ham 1: sikl va `continue` hisoblanmaydi, faqat shartlar sanaladi"
     answer: 2
     explain: "White paper'dagi getWords (switch) 1 ball oladi, chunki butun switch bir marta hisoblanadi. sumOfPrimes 7 oladi: tashqi for +1, ichki for +2 (nesting), if +3, label'li continue +1. Cyclomatic ularni teng ko'radi, inson esa yo'q."
   - q: "Cognitive complexity qoidalariga ko'ra quyidagilardan qaysi biri ball QO'SHMAYDI?"
     options:
-      - "Ichma-ich if"
-      - "Optional chaining va null-coalescing kabi qisqartmalar, hamda kodni nomlangan metodga ajratish"
-      - "catch bloki"
-      - "Aralash && va || ketma-ketligi"
+      - "Ichma-ich `if`: u tashqi shart ichida turgani uchun nesting bilan hisoblanmaydi"
+      - "Optional chaining kabi qisqartmalar va mantiqni nomlangan metodga ajratish"
+      - "`catch` bloki: u xato yo'li bo'lib, asosiy oqimni o'qishga ta'sir qilmaydi"
+      - "Aralash `&&` va `||` ketma-ketligi: u bitta shart ifodasi hisoblanadi"
     answer: 1
     explain: "Birinchi qoida: ko'p ifodani bittaga qisqartiradigan tuzilmalar e'tiborsiz qoldiriladi. Metod e'loni ham ball qo'shmaydi, shuning uchun mantiqni nomlangan funksiyaga ajratish rag'batlanadi. Ichma-ich if nesting jarimasi oladi, catch va mantiqiy operator ketma-ketliklari ham ball qo'shadi."
   - q: "Jamoa CI'da \"cognitive complexity > 15 bo'lsa, build yiqilsin\" qoidasini kiritdi. Bir oydan keyin funksiyalar ko'plab mayda yordamchilarga bo'linib ketdi, lekin kodni tushunish osonlashmadi. Bu qaysi hodisa?"
     options:
-      - "Goodhart qonuni: o'lchov maqsadga aylanganda u yaxshi o'lchov bo'lishdan to'xtaydi"
-      - "Metrika noto'g'ri sozlangan, chegara 10 bo'lishi kerak edi"
-      - "Bu kutilgan natija, kod endi toza"
-      - "Cognitive complexity TypeScript'da ishlamaydi"
+      - "Goodhart qonuni: o'lchov maqsadga aylansa, u yaxshi o'lchov bo'lmay qoladi"
+      - "Noto'g'ri sozlash: chegara 15 emas, 10 bo'lganda kod tushunarli bo'lar edi"
+      - "Kutilgan yaxshi natija: funksiyalar maydalashdi, demak kod endi toza bo'ldi"
+      - "Vosita cheklovi: cognitive complexity TypeScript kodini noto'g'ri o'lchaydi"
     answer: 0
     explain: "Metrika bitta funksiya ichidagi oqimni o'lchaydi. Uni chetlab o'tish uchun mantiqni sayoz funksiyalarga bo'lish ball'ni pasaytiradi, lekin umumiy murakkablik (sakrashlar, kontekst) oshishi mumkin. Shuning uchun metrika review uchun signal, avtomatik hakam emas."
   - q: "NestJS loyihasida `vehicles` moduli `billing` modulining ichki `billing.repository.ts` faylini to'g'ridan-to'g'ri import qilmoqda. Buni qaysi vosita eng yaxshi ushlaydi?"
     options:
-      - "Cognitive complexity metrikasi"
-      - "Prettier"
-      - "Test coverage"
-      - "dependency-cruiser'dagi forbidden qoidasi: boshqa modulning ichki fayllariga import taqiqlanadi"
+      - "Cognitive complexity metrikasi: u modullar orasidagi ortiqcha bog'liqlikni sanaydi"
+      - "Prettier: u import yo'llarini tekshirib, ichki fayllarga murojaatni rad etadi"
+      - "Test coverage: chegarani buzgan import qoplanmagan qator sifatida ko'rinadi"
+      - "dependency-cruiser'ning forbidden qoidasi: begona modul ichiga import taqiqlanadi"
     answer: 3
     explain: "Complexity metrikalari funksiya ichini ko'radi, modullar orasidagi bog'liqlikni emas. dependency-cruiser import grafini tekshiradi va path/pathNot bilan arxitektura chegaralarini qoida sifatida ifodalashga imkon beradi."
   - q: "McCabe cyclomatic complexity'ni nima uchun foydali deb taklif qilgan?"
     options:
-      - "Kodning o'qilishini aniq o'lchash uchun"
-      - "Mustaqil yo'llar sonini, demak to'liq test qilish uchun kerakli minimal holatlar sonini va modul murakkabligini baholash uchun"
-      - "Kod ishlash tezligini bashorat qilish uchun"
-      - "Qatorlar sonini almashtirish uchun"
+      - "Kodning inson uchun o'qilish qiyinligini va ichma-ichlik chuqurligini aniq o'lchash"
+      - "Mustaqil yo'llar sonini, ya'ni test holatlari hajmi va modul murakkabligini baholash"
+      - "Boshqaruv oqimi grafidagi yo'llar orqali kodning ishlash tezligini bashorat qilish"
+      - "Qatorlar sonini aniqroq metrikaga almashtirib, dasturchi unumdorligini o'lchash"
     answer: 1
     explain: "McCabe metrikasi graf nazariyasiga asoslangan: boshqaruv oqimi grafidagi chiziqli mustaqil yo'llar soni. U test holatlari soni bilan bog'liq va modullarni bo'lish uchun yuqori chegara sifatida taklif qilingan. O'qilishni o'lchash Sonar metrikasining maqsadi."
 task:

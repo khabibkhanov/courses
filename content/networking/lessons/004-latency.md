@@ -18,34 +18,34 @@ sources:
 quiz:
   - q: "Ofis kanalini 100 Mbit/s dan 1 Gbit/s ga oshirdingiz. 200 baytli so'rov va 2 KB javobli API chaqiruvi Toshkentdan Frankfurtdagi serverga deyarli bir xil vaqt oldi. Nega?"
     options:
-      - "Gigabit kanalni provayder sekinlashtiradi"
-      - "Kichik xabar uchun transmission delay allaqachon millisekundning bir necha o'ndan biri, bandwidth oshirish uni yana kamaytirdi, lekin umumiy vaqtning asosiy qismi propagation va navbatlar"
-      - "Gigabit kanalda paketlar qayta yuboriladi, shuning uchun kechikish oshadi"
-      - "Kechikish faqat server tezligiga bog'liq, tarmoq unga ta'sir qilmaydi"
+      - "Provayder gigabit kanalda kichik paketlarni ataylab sekinlashtiradi"
+      - "Transmission delay allaqachon juda kichik edi; vaqtning asosiy qismi propagation va navbatlar"
+      - "Gigabit kanalda paketlar ko'proq yo'qolib qayta yuboriladi va bu bandwidth'dan olingan foydani yo'qotadi"
+      - "API vaqti deyarli butunlay server tezligiga bog'liq: tarmoq kechikishi bunday chaqiruvga ta'sir qilmaydi"
     answer: 1
     explain: "2 KB javob 100 Mbit/s da 0.16 ms atrofida, 1 Gbit/s da 0.016 ms uzatiladi: farq o'ndan bir millisekund, RTT esa o'nlab millisekund (masofa tufayli) va handshake'lar bir necha RTT oladi. Bandwidth faqat katta hajmli uzatishda hal qiluvchi. Provayder cheklovi, qayta yuborish va 'faqat server' variantlari ma'lumotga mos kelmaydi: tarmoq kechikishi propagation va navbatlardan yig'iladi."
   - q: "Server va klient orasida 1 Gbit/s link, RTT 40 ms. Window scaling yo'q (oyna 65535 bayt), yo'qolish yo'q. Bitta TCP ulanishining maksimal throughput'i qancha?"
     options:
-      - "13.1 Mbit/s: oyna har RTT'da bir marta yuboriladi, 65535 * 8 / 0.04 s"
-      - "1 Gbit/s: link tezligi chegara"
-      - "524 Mbit/s: oyna 8 ga bo'linadi"
-      - "65.5 Mbit/s: oyna bayt emas, bit hisobida"
+      - "13.1 Mbit/s: har RTT'da ko'pi bilan bir oyna, 65535 * 8 / 0.04 s"
+      - "1 Gbit/s: yo'qolish bo'lmagani uchun TCP butun link'ni egallaydi"
+      - "524 Mbit/s: soniyada 1000 ta oyna ketadi, 65535 * 8 * 1000"
+      - "1.6 Mbit/s: oyna bit hisobida olinadi, 65535 / 0.04 s"
     answer: 0
     explain: "Yuboruvchi oynaning hammasini yuborib bo'lgach, birinchi baytning ACK'ini RTT davomida kutadi. Throughput = oyna / RTT = 65535 * 8 / 0.04 = 13.1 Mbit/s, link tezligidan qat'i nazar. BDP bu yerda 5 MB, oyna esa uning 1.3% i. Yechim: window scaling (RFC 7323) va yetarli qabul buferi. Boshqa variantlar oyna/RTT formulasini noto'g'ri qo'llaydi."
   - q: "10 Mbit/s link'da 1250 baytli paketlar tasodifiy (Poisson) oraliq bilan keladi. Yuklama 50% dan 95% gacha oshganda o'rtacha navbat kechikishi (M/D/1 formulasi, ρ / (2 (1 - ρ)) ms) qanday o'zgaradi?"
     options:
-      - "2 baravar atrofida oshadi, yuklama bilan chiziqli"
-      - "Deyarli o'zgarmaydi: link hali to'lmagan"
-      - "0.5 ms dan 9.5 ms gacha, ya'ni 19 baravar: yuklama 100% ga yaqinlashganda kechikish keskin o'sadi"
-      - "Faqat 100% dan oshganda o'sadi"
+      - "2 baravar atrofida oshadi: navbat kechikishi yuklamaga chiziqli bog'liq bo'ladi"
+      - "Deyarli o'zgarmaydi: link hali to'lmagan, shuning uchun navbat hosil bo'lmaydi"
+      - "0.5 ms dan 9.5 ms gacha, ya'ni 19 baravar: 100% ga yaqinlashganda keskin o'sadi"
+      - "100% gacha 0.5 ms da turadi va faqat yuklama link sig'imidan oshganda o'sadi"
     answer: 2
     explain: "ρ = 0.5 da 0.5 / (2 * 0.5) = 0.5 ms, ρ = 0.95 da 0.95 / (2 * 0.05) = 9.5 ms. Navbat kechikishi 1 / (1 - ρ) ga o'xshab o'sadi, shuning uchun chiziqli o'ylash noto'g'ri: link hali to'lmagan bo'lsa ham yuklama 90% dan oshganda kechikish va p99 tez yomonlashadi. Laboratoriyada ham 0.47 va 9.08 ms o'lchandi. 100% dan oshganda esa navbat chegarasiz o'sadi (yoki to'lib paket tashlanadi)."
   - q: "Mijozdan serverga `ping` natijasi: minimum 3.1 ms, o'rtacha 28 ms, maksimum 90 ms. Bu qiymatlar nimani ko'rsatadi?"
     options:
-      - "Server ba'zida sekin ishlaydi, tarmoq bilan bog'liq emas"
-      - "Minimum yo'lning tayanch kechikishi (propagation va transmission), undan yuqori qismi yo'ldagi navbatlar: yuklamaga qarab o'zgaruvchan queuing delay"
-      - "Maksimum - to'g'ri RTT, minimum esa o'lchash xatosi"
-      - "Hamma qiymat teng ishonchli, o'rtachasini olish kifoya"
+      - "Server ilovasi ba'zida sekin ishlaydi: farq `ping` so'rovini ilova qayta ishlash vaqtidan kelgan"
+      - "Minimum yo'lning tayanch kechikishi, undan yuqorisi asosan yuklamaga qarab o'zgaradigan queuing delay"
+      - "Maksimum yo'lning haqiqiy RTT'si, past qiymatlar esa kesh sababli yuz bergan o'lchash xatosi"
+      - "Tebranish propagation delay o'zgarishidan: signal tezligi har bir `ping` paketida boshqacha"
     answer: 1
     explain: "Propagation va transmission berilgan yo'l va paket o'lchami uchun deyarli doimiy, shuning uchun minimum RTT yo'lning 'asosi'. Undan yuqoridagi tebranish asosan queuing delay (va host'dagi kutish). ping serverning ilova kodini ishga tushirmaydi (ICMP echo kernel'da javob beradi), shuning uchun u tarmoq va OS'ni o'lchaydi. O'rtacha qiymat tebranishni yashiradi: p99 va maksimumni ham ko'ring."
   - q: "Servis o'rtacha 50 ms'da javob beradi va sekundiga 2000 so'rov qabul qiladi. Barqaror holatda o'rtacha nechta so'rov bir vaqtda ishlov berilmoqda (Little qonuni: L = λ * W)?"
@@ -58,12 +58,12 @@ quiz:
     explain: "L = λ * W = 2000 * 0.05 = 100 parallel so'rov. Bu bandwidth-delay product'ning ilova darajasidagi o'xshashi: 'yo'ldagi' narsa miqdori = tezlik * kechikish. Amaliy xulosa: ulanish puli yoki worker soni kamida shu darajada bo'lishi kerak, latency 50 dan 200 ms ga oshsa, xuddi shu RPS uchun parallel so'rovlar 400 ga chiqadi. Boshqa variantlarda birlik almashtirilgan."
   - q: "Simulyatorda 20 Mbit/s va RTT 100 ms bo'lgan yo'lda qabul buferini BDP (250 000 bayt) dan 4 baravar katta (1 000 000 bayt) qildik. Nima bo'ldi?"
     options:
-      - "Throughput 4 baravar oshdi"
-      - "Throughput 2 baravar oshdi, RTT o'zgarmadi"
-      - "Throughput o'zgarmadi (19.47 Mbit/s: link to'liq band edi), ortiqcha ma'lumot bottleneck navbatida turib RTT 102 ms dan 376 ms gacha oshdi"
-      - "Paketlar yo'qola boshladi va throughput tushdi"
+      - "Throughput qariyb 4 baravar oshdi, chunki yuboruvchi har RTT'da 4 baravar ko'p ma'lumot o'tkazdi"
+      - "Throughput 2 baravar oshdi, RTT esa o'zgarmadi, chunki ortiqcha ma'lumot link'ning o'zida joylashdi"
+      - "Throughput o'zgarmadi, ortiqchasi navbatda turib RTT 102 ms dan 376 ms ga chiqdi"
+      - "Paketlar ommaviy yo'qola boshladi va throughput tushdi, chunki qabul buferi BDP'dan oshib ketdi"
     answer: 2
-    explain: "BDP o'lchamli oyna link'ni allaqachon to'ldiradi. Undan ortiq oyna yo'lga yangi sig'im qo'shmaydi, faqat bottleneck navbatida kutayotgan ma'lumotni ko'paytiradi: navbat 56 paketdan 517 gacha o'sdi va srtt 3.7 baravar oshdi. Bu bufferbloat (53-dars). Navbat cheklanmagan bo'lsa yo'qolish ham yo'q edi, shuning uchun to'rtinchi variant bu tajribaga mos emas."
+    explain: "BDP o'lchamli oyna link'ni allaqachon to'ldiradi. Undan ortiq oyna yo'lga yangi sig'im qo'shmaydi, faqat bottleneck navbatida kutayotgan ma'lumotni ko'paytiradi: navbat 56 paketdan 517 gacha o'sdi va srtt 3.7 baravar oshdi. Bu bufferbloat (53-dars). Navbat cheklanmagan bo'lsa yo'qolish ham yo'q edi, shuning uchun paket yo'qolishi haqidagi taxmin bu tajribaga mos emas."
 task:
   title: "Latency byudjeti va BDP kalkulyatori"
   prompt: |

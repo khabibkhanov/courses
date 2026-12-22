@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Trait'dagi `describe` metodi default tanaga ega. `impl Sensor for FuelSensor { fn name(..) {..} fn read(..) {..} }` yozilganda `describe` haqida nima to'g'ri?"
     options:
-      - "Kompilyatsiya xatosi: har bir metod implement qilinishi shart"
-      - "`describe` FuelSensor uchun mavjud emas, uni alohida yozish kerak"
-      - "`describe` default tana bilan ishlaydi; istasangiz, o'zingizning tanangiz bilan override qilish mumkin"
-      - "`describe` faqat `dyn Sensor` orqali chaqiriladi"
+      - "Kompilyatsiya xatosi: `impl` blokida har bir metod yozilishi shart"
+      - "`describe` FuelSensor uchun mavjud emas, uni `impl`da yozish kerak"
+      - "`describe` default tana bilan ishlaydi, override mumkin"
+      - "`describe` default bo'lgani uchun faqat `dyn Sensor` orqali chaqiriladi"
     answer: 2
     explain: "Default metod trait'ning o'zida yoziladi. Implement qiluvchi tip uni o'zgartirmasa, shu tana ishlaydi. Default tana trait'ning boshqa metodlarini (`self.name()`, `self.read()`) chaqirishi mumkin."
   - q: "`impl Sensor for FuelSensor` ichida trait'dagi `name` metodi yozilmasa nima bo'ladi?"
     options:
-      - "E0046: not all trait items implemented, missing `name`"
-      - "Default qiymat ishlatiladi: bo'sh satr"
-      - "Dastur ishlaydi, `name` chaqirilganda panic bo'ladi"
-      - "Faqat ogohlantirish chiqadi"
+      - "E0046 xatosi: trait'ning `name` metodi yetishmayapti"
+      - "Default qiymat ishlatiladi: `name` bo'sh satr qaytaradi"
+      - "Dastur quriladi, `name` chaqirilganda panic bo'ladi"
+      - "Ogohlantirish chiqadi, `name` chaqirig'i o'tkazib yuboriladi"
     answer: 0
     explain: "Default tanasi bo'lmagan (required) metodlarning hammasi implement qilinishi shart. Compiler yetishmayotgan metod nomini va trait'dagi e'lon joyini ko'rsatadi."
   - q: "`let gps = GpsSensor { .. }; gps.read();` xato berdi: `no method named read found for struct GpsSensor`. `Sensor` trait'i va `read` metodi mavjud. Sabab?"
     options:
-      - "`read` metodi `pub` emas"
-      - "`GpsSensor` uchun `impl Sensor for GpsSensor` yozilmagan; trait'ni implement qilmagan tipda uning metodi mavjud emas"
-      - "`gps` mutable emas"
-      - "Metod nomi std'dagi `Read` bilan to'qnashadi"
+      - "`impl`dagi `read` metodi `pub` deb e'lon qilinmagani uchun tashqaridan ko'rinmaydi"
+      - "`GpsSensor` uchun `impl Sensor for GpsSensor` yozilmagan, shuning uchun metod yo'q"
+      - "`gps` mutable emas, sensorni o'qiydigan metod esa `let mut` binding talab qiladi"
+      - "`read` nomi std'dagi `Read` trait'i bilan to'qnashadi va kompilyator uni yashiradi"
     answer: 1
     explain: "Trait metodlari faqat shu trait'ni implement qilgan tiplarda mavjud. Xabardagi `items from traits can only be used if the trait is implemented and in scope` aynan shuni aytadi (ikkinchi shart: trait ko'rinish doirasida bo'lishi kerak)."
   - q: "Ikki trait (`Billing`, `Telemetry`) ikkalasida ham `fn id(&self)` bor va `Vehicle` ikkalasini implement qiladi. `v.id()` nima beradi?"
     options:
-      - "`Billing` birinchi e'lon qilingani uchun uning `id`si chaqiriladi"
-      - "Ikkala natija ham ketma-ket qaytariladi"
-      - "E0034: noaniqlik; `Billing::id(&v)` yoki `<Vehicle as Telemetry>::id(&v)` kabi yozish kerak"
-      - "Oxirgi implement qilingan `Telemetry` ishlaydi"
+      - "`impl` bloki birinchi yozilgan `Billing` trait'ining `id`si chaqiriladi"
+      - "Ikkala `id` ham ketma-ket chaqirilib, natijalari birga qaytariladi"
+      - "E0034 noaniqlik xatosi: `Billing::id(&v)` kabi aniq shaklda yozish kerak"
+      - "Eng oxirida implement qilingan `Telemetry` trait'ining `id`si ishlaydi"
     answer: 2
     explain: "Rust noaniq holatda tanlamaydi: E0034 xatosi beradi va ikki variant uchun tuzatishni ko'rsatadi. Fully qualified sintaksis (`<Tip as Trait>::metod`) aynan shu uchun mavjud."
   - q: "`trait Alarm: Sensor { fn threshold(&self) -> f64; fn is_alert(&self) -> bool { self.read() > self.threshold() } }`. `self.read()` shu yerda nima uchun ishlaydi?"
     options:
-      - "Chunki `read` Alarm'ga ham tegishli"
-      - "Chunki `Alarm: Sensor` supertrait: Alarm'ni implement qilgan har bir tip Sensor'ni ham implement qilgan bo'lishi shart, shuning uchun Sensor metodlari kafolatlangan"
-      - "Chunki default metodlar hamma trait metodlarini ko'ra oladi"
-      - "Bu kod kompilyatsiya bo'lmaydi"
+      - "`read` `Alarm` trait'ining o'zida yashirin e'lon qilingan metod hisoblanadi"
+      - "Supertrait: `Alarm`ni implement qilgan tip `Sensor`ni ham implement qilgan"
+      - "Default metod tipda mavjud har qanday trait metodini bound'siz chaqira oladi"
+      - "Default tana kompilyatsiyada tekshirilmaydi, `read` run-time'da qidiriladi"
     answer: 1
     explain: "Supertrait talabi (`Alarm: Sensor`) `Alarm` implement qilingan har qanday tip uchun `Sensor` ham implement qilinganini kafolatlaydi, shu sababli default tana `Sensor` metodlarini chaqira oladi. Supertrait'siz bu chaqiruv E0599 bo'lardi."
   - q: "TypeScript interface'i va Rust trait'i orasidagi asosiy farq qaysi?"
     options:
-      - "Farq yo'q, ikkalasi ham strukturaviy (shakli mos bo'lsa yetarli)"
-      - "Rust trait'ida metodlar uchun default tana bo'lishi mumkin emas"
-      - "TypeScript interface'i runtime'da mavjud bo'ladi, Rust trait'i yo'q"
-      - "Rust'da tip trait'ni `impl Trait for Tip` bilan ochiq e'lon qilishi shart (nominal), va trait'ni keyinroq mavjud tipga ham implement qilish mumkin"
+      - "Farq yo'q: ikkalasi strukturaviy, ya'ni tipning shakli mos bo'lsa kifoya"
+      - "Rust trait'ida default tana bo'lmaydi: har bir metodni tip o'zi yozadi"
+      - "TypeScript interface'i runtime'da qoladi, Rust trait'i esa o'chib ketadi"
+      - "Rust'da moslik nominal: tip trait'ni `impl Trait for Tip` bilan ochiq e'lon qiladi"
     answer: 3
     explain: "Rust trait implementatsiyasi ochiq (nominal) va alohida yoziladi. Shakli mos bo'lishi kifoya emas. Default tana mumkin, TypeScript interface'i esa kompilyatsiyadan keyin o'chib ketadi."
 task:

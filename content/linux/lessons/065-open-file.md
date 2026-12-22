@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Skriptda `cmd 2>&1 > out.txt` yozilgan. `cmd` xato xabarini stderr'ga chiqaradi. Xabar qayerga tushadi?"
     options:
-      - "`out.txt` ga: `2>&1` stderr'ni stdout bilan bir joyga qo'yadi"
-      - "Hech qayerga, ikkala oqim ham yopiladi"
-      - "Terminalga (yoki shell'ning stderr'i qayerga ulangan bo'lsa o'sha joyga): `2>&1` bajarilgan paytda stdout hali terminal edi, `out.txt` ga faqat stdout o'tadi"
-      - "`out.txt` ga, lekin stdout bilan aralash tartibda"
+      - "`out.txt` ga: `2>&1` stderr'ni stdout bilan birga faylga ergashtirib boradi"
+      - "Hech qayerga: `2>&1` va `>` birga kelsa, shell ikkala oqimni ham yopib qo'yadi"
+      - "Terminalga: `2>&1` paytida stdout hali terminal edi, faylga faqat stdout o'tadi"
+      - "`out.txt` ga, lekin ikki oqim alohida offset bilan bir-birining ustiga yozadi"
     answer: 2
     explain: "Redirect'lar chapdan o'ngga bajariladi. Avval `dup2(1, 2)`: fd 2 stdout'ning o'sha paytdagi description'iga (terminal) ko'rsatadi. Keyin `dup2(fd_of_out_txt, 1)` faqat fd 1 ni almashtiradi, fd 2 esa terminalda qoladi. Fayl uchun to'g'ri tartib `> out.txt 2>&1`. Darsdagi strace buni dup2 qatorlari tartibida ko'rsatadi."
   - q: "Ikki worker jarayoni har biri `/var/log/app.log` ni alohida `open(path, O_WRONLY)` bilan ochib, 20 000 tadan 16 baytlik satr yozdi. Fayl 320 000 bayt, kutilgan esa 640 000. Sabab?"
     options:
-      - "Har `open` o'z description'ini va offset'ini 0 dan boshlaydi: ikkala jarayon bir xil joylarni qayta yozdi"
-      - "Disk to'lgan, yarmi `ENOSPC` bilan yozilmay qoldi"
-      - "`write` har safar 8 bayt yozadi"
-      - "Kernel ikkinchi jarayonning yozuvlarini tashlab yuboradi"
+      - "Har `open` o'z offset'ini 0 dan boshlaydi: jarayonlar bir-birining ustiga yozdi"
+      - "Disk to'lib qolgan: yozuvlarning yarmi `ENOSPC` bilan jimgina yo'qolib ketgan"
+      - "Har bir `write` chaqiruvi 16 baytning faqat 8 baytini yozib, qolganini tashlagan"
+      - "Kernel bitta faylga ikkinchi jarayonning parallel yozuvlarini tashlab yuborgan"
     answer: 0
     explain: "Alohida `open` yangi open file description yaratadi va uning offset'i 0 dan boshlanadi. Ikkala jarayon bir xil 320 000 baytlik oraliqni yozadi, shuning uchun fayl yarim hajmda va satrlar aralash. Yechim: `O_APPEND` (har `write` oldidan offset atomik ravishda fayl oxiriga qo'yiladi) yoki fork'dan oldin ochilgan umumiy description. `ENOSPC` xato qaytargan bo'lardi, kernel esa hech narsani tashlamaydi."
   - q: "Ota jarayon fd 3 ni ochib, `fork()` qildi. Bola fd 3 dan 4 bayt o'qidi (`ABCD`). Ota ham fd 3 dan 4 bayt o'qiganda nima oladi?"
     options:
-      - "`ABCD`: har jarayon o'z offset'iga ega"
-      - "`EFGH`: fork fd'ni nusxalaydi, lekin ikkala fd bitta open file description'ga ko'rsatadi va offset umumiy"
-      - "Xato: bola o'qigandan keyin ota uchun fd yopiladi"
-      - "Bo'sh satr, chunki fayl bola tomonidan tugatilgan"
+      - "`ABCD`: `fork` har jarayonga alohida offset beradi, ota faylni boshidan o'qiydi"
+      - "`EFGH`: ikkala fd bitta open file description'ga ko'rsatadi, offset umumiy"
+      - "`EBADF` xatosi: bola o'qigandan keyin kernel otadagi fd'ni yopib qo'yadi"
+      - "Bo'sh satr: bola birinchi o'qishdayoq faylni oxirigacha tugatib qo'ygan"
     answer: 1
     explain: "`fork()` fd jadvalini nusxalaydi, lekin description'larni emas: ikkala jadval bir xil obyektga ko'rsatadi. Offset description'da turadi, shuning uchun bola surgan offsetdan ota davom etadi. Shu sababli ota-bola umumiy log ochiq bo'lsa, yozuvlar bir-birini bosmaydi. Har jarayon o'z offset'ini xohlasa, ularning har biri `open` ni o'zi chaqirishi kerak."
   - q: "`bash` da `exec 3< data.txt; read -N 6 x <&3` dan keyin `cat <&3` faylni 7-baytdan chiqaradi, `cat /proc/$$/fd/3` esa boshidan. Nega?"
     options:
-      - "`/proc` fayllari doim boshidan o'qiladi"
-      - "`<&3` dup2 qiladi va description'ni bo'lishadi (offset 6 dan davom), `/proc/PID/fd/3` esa yo'l bo'yicha yangi `open`: yangi description, offset 0"
-      - "`cat` argument sifatida yo'l berilganda keshni tozalaydi"
-      - "`read -N` offset'ni o'zgartirmaydi, `<&3` esa o'zgartiradi"
+      - "`/proc` ichidagi har qanday fayl offset'ni e'tiborsiz qoldirib, boshidan o'qiladi"
+      - "`<&3` offset'ni bo'lishadi, `/proc` yo'li esa faylni offset 0 bilan yangidan ochadi"
+      - "`cat` ga yo'l argument qilib berilsa, u avval `lseek` bilan offset'ni 0 ga qaytaradi"
+      - "`read -N` offset'ni surmaydi, 7-baytdan chiqishiga `<&3` ning o'zi sabab bo'ladi"
     answer: 1
     explain: "`/proc/PID/fd/N` magic link: uni ochish yo'l orqali yangi `open` chaqiradi va yangi open file description yaratadi (faylning o'zi bir xil, offset alohida). `<&3` esa fd 3 ni stdin ga `dup2` qiladi va description umumiy qoladi. `read -N 6` offset'ni 6 ga surgan edi (fdinfo `pos: 6`)."
   - q: "Node.js servisi `EMFILE: too many open files` bilan yiqildi. `ls /proc/PID/fd | wc -l` 1020, `ulimit -n` 1024. Eng to'g'ri birinchi qadam?"
     options:
-      - "`fs.file-max` ni oshirish"
-      - "Servisni 4 marta ko'proq jarayonga bo'lish"
-      - "`/proc/PID/fd` ning mazmuniga qarab nima oqayotganini topish (yopilmagan fayl, socket, pipe) va `LimitNOFILE` ni faqat shundan keyin oshirish"
-      - "Kernel'ni qayta ishga tushirish"
+      - "`fs.file-max` ni oshirish: `EMFILE` tizim bo'yicha fayl jadvali to'lganini bildiradi"
+      - "Servisni 4 ta jarayonga bo'lish: har jarayonga yukning chorak qismi to'g'ri keladi"
+      - "`/proc/PID/fd` dan nima oqayotganini topish, limitni faqat shundan keyin oshirish"
+      - "Kernel'ni qayta yuklash: yopilgan fd'lar kernel jadvalida osilib qolgan bo'lishi mumkin"
     answer: 2
     explain: "`EMFILE` jarayonning `RLIMIT_NOFILE` chegarasi (per-process) tugagani, tizim chegarasi (`fs.file-max`, xato `ENFILE`) emas. 1020 ga yaqin fd odatda oqish belgisi: avval `ls -l /proc/PID/fd | sort | uniq -c` bilan qaysi turdagi fd ko'payayotganini ko'ring. Faqat chegarani oshirish oqishni yashiradi. Node.js'ning o'zi ham boshida o'nlab fd (epoll, pipe, eventfd) ushlab turadi."
   - q: "Parent jarayon `fcntl(fd, F_SETFL, O_NONBLOCK)` chaqirdi, keyin fd'ni `dup()` qildi va `fork()` qildi. Qaysi fd'lar non-blocking bo'ladi?"
     options:
-      - "Faqat asl fd"
-      - "Faqat bolaning nusxalari"
-      - "Faqat yangi `dup` qilingan fd"
-      - "Hammasi: `O_NONBLOCK` status flag'i open file description'da turadi, shuning uchun uni bo'lishgan barcha fd'lar (ota va bolada) ta'sirlanadi; `FD_CLOEXEC` esa har fd'ning o'zida"
+      - "Faqat asl fd: `dup` va `fork` yaratgan nusxalar flag'siz, blocking holatda boshlanadi"
+      - "Faqat boladagi nusxalar: `fork` flag'ni ko'chiradi, otadagisi esa o'zgarmay qoladi"
+      - "Faqat `dup` bergan yangi fd: flag aynan nusxa olish paytida kuchga kiradi"
+      - "Hammasi: `O_NONBLOCK` umumiy open file description'da turadi, fd'da emas"
     answer: 3
     explain: "File status flag'lar (`O_APPEND`, `O_NONBLOCK`) description'ga tegishli va `dup`/`fork` orqali bo'lishiladi. Shu sababli terminalga ulangan umumiy stdout'ni non-blocking qilgan dastur shell va boshqa dasturlarni buzishi mumkin. `FD_CLOEXEC` (`dup(2)`) esa fd yozuvining flag'i: `dup` nusxasida o'chirilgan holda boshlanadi."
 task:

@@ -22,18 +22,18 @@ quiz:
     explain: "`?` Err holatida `return Err(From::from(e))`ga aylanadi: xato qaytish tipidagi xatoga From orqali konvertatsiya qilinadi va funksiya shu zahoti tugaydi. Ok holatida ifoda ichidagi qiymatga teng bo'ladi."
   - q: "Funksiya `fn load(line: &str) -> Result<u32, String>` ichida `line.parse::<u32>()?` yozildi. Natija?"
     options:
-      - "Kompilyatsiya bo'ladi, `ParseIntError` avtomatik `String`ga aylanadi"
-      - "E0277: `String: From<ParseIntError>` yo'q, shuning uchun `?` xatoni konvertatsiya qila olmaydi"
-      - "Kompilyatsiya bo'ladi, lekin run vaqtida panic bo'ladi"
-      - "E0308: `?` faqat `Option` bilan ishlaydi"
+      - "Kompilyatsiya bo'ladi: `?` `ParseIntError`ni `Display` orqali `String`ga o'giradi"
+      - "E0277: `String: From<ParseIntError>` implementatsiyasi yo'q"
+      - "Kompilyatsiya bo'ladi, lekin xato satrda `?` `unwrap` kabi run vaqtida panic beradi"
+      - "E0308: `?` faqat `Option`da ishlaydi, `Result` uchun `match` yozish shart"
     answer: 1
     explain: "`?` xatoni `From` orqali konvertatsiya qiladi, lekin `String`ning `From<ParseIntError>` implementatsiyasi yo'q. Yechim: `.map_err(|e| e.to_string())?` yoki o'z xato tipiga `From<ParseIntError>` yozish."
   - q: "`fn main() { let n: u32 = \"5\".parse()?; }` nima uchun kompilyatsiya bo'lmaydi?"
     options:
-      - "`?` ni faqat `main` dan tashqarida ishlatish mumkin"
-      - "`\"5\"` literal'i `String` emas"
-      - "`main` `()` qaytaradi: `?` esa funksiya `Result` yoki `Option` (yoki shunga o'xshash tip) qaytarganda ishlaydi"
-      - "`u32` tipi `?` bilan ishlamaydi"
+      - "`?` `main` ichida taqiqlangan: u faqat boshqa funksiyalarda ishlatilishi mumkin"
+      - "`\"5\"` literal'i `String` emas: `parse` faqat egalik qilinadigan satrda mavjud"
+      - "`main` `()` qaytaradi, `?` esa `Result` yoki `Option` kabi qaytish tipini talab qiladi"
+      - "`u32` uchun `?` ishlamaydi: u faqat `Error` implement qilgan qiymatni ochadi"
     answer: 2
     explain: "`?` xatoni funksiyadan qaytarishi kerak, shuning uchun funksiya qaytish tipi mos bo'lishi shart. E0277 aynan shuni aytadi. Yechim: `fn main() -> Result<(), Box<dyn Error>>`."
   - q: "Qaysi ifoda `Option<u32>`ni `Result<u32, &str>`ga to'g'ri aylantiradi?"
@@ -46,18 +46,18 @@ quiz:
     explain: "`ok_or` `Some(v)`ni `Ok(v)`ga, `None`ni `Err(berilgan qiymat)`ga aylantiradi. `map_err` Result'da ishlaydi, `ok()` esa teskari yo'nalishda (Result -> Option). `unwrap_or` Option'ni ochadi va tip mos kelmaydi."
   - q: "`vec![\"1\", \"2\", \"x\", \"y\"].into_iter().map(|s| s.parse::<u32>()).collect::<Result<Vec<_>, _>>()` nima qaytaradi?"
     options:
-      - "`Ok([1, 2])`: buzuq elementlar tashlab yuboriladi"
-      - "`Err` bilan faqat birinchi uchragan xato (`\"x\"` uchun), qolganlar tekshirilmaydi"
-      - "`Err` bilan ikkala xato (x va y uchun) ro'yxat shaklida"
-      - "Kompilyatsiya xatosi: `collect` Result bilan ishlamaydi"
+      - "`Ok([1, 2])`: `collect` buzuq elementlarni tashlab, yaroqlilarini yig'adi"
+      - "Birinchi xatoning `Err`i (`\"x\"` uchun), keyingi elementlar ko'rib chiqilmaydi"
+      - "`Err` ichida ikkala xato (`\"x\"` va `\"y\"`) `Vec` ko'rinishida yig'ilib qaytadi"
+      - "Kompilyatsiya xatosi: `collect` `Result<Vec<_>, _>` tipini yig'a olmaydi"
     answer: 1
     explain: "`Result<Vec<T>, E>` uchun FromIterator birinchi `Err`da to'xtaydi va uni qaytaradi. Bu `?` bilan bir xil qisqa tutashuv (short-circuit) xatti-harakati. Hamma xatolarni yig'ish kerak bo'lsa, oddiy sikl yoki `partition` ishlatiladi."
   - q: "`fn first_even(v: &[u32]) -> Option<u32> { let first = v.first()?; if first % 2 == 0 { Some(*first) } else { None } }` da `?` nima qiladi?"
     options:
-      - "Bo'sh slice'da `None` qaytaradi, aks holda `first`ga element reference'ini beradi"
-      - "Bo'sh slice'da panic qiladi"
-      - "Bo'sh slice'da `Err(None)` qaytaradi"
-      - "`first` ni `u32`ga aylantiradi"
+      - "Bo'sh slice'da `None` qaytaradi, aks holda element ref'ini beradi"
+      - "Bo'sh slice'da panic qiladi, aks holda element ref'ini beradi"
+      - "Bo'sh slice'da `first`ga 0 beradi va `if` tekshiruvi davom etadi"
+      - "`Option<&u32>`ni `u32`ga nusxalaydi, bo'sh slice esa `Err` bo'ladi"
     answer: 0
     explain: "Option ustidagi `?` `None`da funksiyadan `None` qaytaradi, `Some(x)`da `x`ni beradi. Bu yerda `x` `&u32` (reference), shuning uchun keyin `*first` yozilgan. Funksiya qaytish tipi `Option` bo'lgani uchun u ishlaydi."
 task:

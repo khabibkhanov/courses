@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Merge jarayonida chap qism [2, 4] va o'ng qism [1, 3, 5] (ikkalasi saralangan). O'ng qismdan 1 olinganda chap qismda hali 2 ta element (i = mid - 2 pozitsiyada) qolgan. Inversiyalar hisobiga nima qo'shiladi?"
     options:
-      - "1: faqat shu juftlik"
-      - "0: inversiyalar faqat chap va o'ng qismning ichida sanaladi"
-      - "2: chap qismda qolgan har bir element (2 va 4) 1 dan katta va undan oldin turibdi"
-      - "3: o'ng qismning uzunligi"
+      - "1: faqat hozir solishtirilayotgan (2, 1) juftligi inversiya bo'ladi"
+      - "0: inversiyalar chap va o'ng qismning ichida, rekursiyada sanaladi"
+      - "2: chap qismda qolgan 2 va 4 ning har biri 1 bilan inversiya"
+      - "3: o'ng qismning uzunligi, chunki 1 ulardan oldinga o'tib ketadi"
     answer: 2
     explain: "Chap qism saralangan, shuning uchun o'ng qismdan olinayotgan element chapda qolgan hamma elementlardan kichik (aniqrog'i, ulardan qat'iy kichik, agar taqqoslash <= bilan bo'lsa). Har biri 1 bilan inversiya hosil qiladi: (2, 1) va (4, 1). Qo'shiladigan son mid - i, ya'ni chapda qolganlar soni. Chap-o'ng juftliklar rekursiv chaqiruvlarda emas, aynan birlashtirish qadamida sanaladi."
   - q: "Merge ichida chap elementni olish sharti a[i] <= a[j] o'rniga a[i] < a[j] qilib yozildi. [2, 2] massivi uchun natija qanday bo'ladi?"
     options:
-      - "1: teng elementlar juftligi inversiya deb noto'g'ri sanaladi, chunki tenglikda o'ng element birinchi olinadi"
-      - "0: o'zgarish yo'q"
-      - "2: ikkala element ham sanaladi"
-      - "Xato beradi: tengliklarda merge to'xtamaydi"
+      - "1: tenglikda o'ng element olinib, juftlik inversiya deb sanaladi"
+      - "0: o'zgarish yo'q, chunki teng elementlar hech qachon sanalmaydi"
+      - "2: ikkala element ham inversiya sifatida hisobga qo'shilib ketadi"
+      - "Xato: tenglikda ikkala ko'rsatkich ham surilmay, sikl to'xtamaydi"
     answer: 0
     explain: "Inversiya qat'iy: i < j va a[i] > a[j]. [2, 2] da inversiya yo'q. a[i] < a[j] sharti tenglikda yolg'on bo'ladi, shuning uchun o'ng 2 birinchi olinadi va chapda qolgan 1 ta element sanaladi: natija 1. To'g'ri shart a[i] <= a[j]: tenglikda chap element oldin olinadi va hech narsa qo'shilmaydi."
   - q: "Eng yaqin juftlikda strip tekshiruvi har bir nuqtani y bo'yicha keyingi nuqtalar bilan taqqoslaydi. Nega har nuqta uchun ko'pi bilan 7 ta taqqoslash yetadi?"
     options:
-      - "Chunki strip'da jami 7 ta nuqta bo'ladi"
-      - "Chunki har bir yarmida faqat 3 ta nuqta qoladi"
-      - "Chunki y bo'yicha saralash 7 ta nuqtadan keyin tartibni buzadi"
-      - "Chunki p ning yuqorisidagi delta x 2 delta to'g'ri to'rtburchakda, har biri delta/2 tomonli 8 ta kvadratning har birida ko'pi bilan 1 nuqta sig'adi (har yarmida nuqtalar orasi >= delta)"
+      - "Chunki algoritm kafolatiga ko'ra butun strip ichida ko'pi bilan 8 ta nuqta qoladi"
+      - "Chunki strip'dagi har bir nuqtaning y qiymati oldingisidan delta ga farq qiladi"
+      - "Chunki y bo'yicha tartibda 7 tadan uzoqdagi nuqtaning x farqi delta dan katta bo'ladi"
+      - "Chunki delta x 2 delta to'rtburchakdagi 8 ta kichik kvadratga bittadan nuqta sig'adi"
     answer: 3
     explain: "Strip kengligi 2 delta, p dan yuqoriga delta balandlikdagi to'rtburchak 8 ta delta/2 tomonli kvadratga bo'linadi. Kvadrat diagonali delta/sqrt(2) < delta, bir yarmida esa nuqtalar orasi kamida delta, shuning uchun kvadratda ko'pi bilan bitta nuqta. Jami p bilan birga 8 tadan ko'p emas, ya'ni p dan keyin 7 tadan ortiq emas. Strip'dagi nuqtalar soni 7 bilan cheklanmagan, cheklangan narsa har bir nuqta uchun ko'riladigan qo'shnilar soni."
   - q: "Eng yaqin juftlik algoritmida har rekursiya darajasida strip'ni y bo'yicha qaytadan sort qilish o'rniga merge bilan y-tartibni saqlash nega muhim?"
     options:
-      - "Sort JavaScript'da barqaror emas"
-      - "Merge natijasi aniqroq bo'ladi"
-      - "Merge ishlatmasdan strip'ni topib bo'lmaydi"
-      - "Har darajada O(n log n) sort jami O(n log^2 n) beradi; merge har darajada O(n) bo'lib, jami O(n log n) qoladi"
+      - "JavaScript'dagi sort stabil emas, shuning uchun y-tartib har darajada buzilib ketadi"
+      - "Sort y koordinatalarni satr qilib solishtiradi, merge esa aniqroq natija beradi"
+      - "Merge ishlatmasdan strip nuqtalarini umuman ajratib bo'lmaydi, javob xato chiqadi"
+      - "Har darajada sort jami O(n log^2 n) beradi, merge bilan esa u O(n log n) bo'lib qoladi"
     answer: 3
     explain: "T(n) = 2T(n/2) + O(n log n) yechimi O(n log^2 n). Chap va o'ng yarmi allaqachon y bo'yicha saralangan bo'lgani uchun ularni O(n) da birlashtirish mumkin: T(n) = 2T(n/2) + O(n) = O(n log n). Strip'ni sort bilan ham topsa bo'ladi (to'g'ri javob chiqadi), farq faqat tezlikda."
   - q: "Nuqtalar ro'yxatida 1000 ta nuqtaning hammasi bir xil x = 5 da yotadi. Bo'lish mid = (lo + hi) >> 1 indeks bo'yicha qilingan. Nima bo'ladi?"
     options:
-      - "Ro'yxat har doim teng ikkiga bo'linadi va algoritm to'g'ri ishlaydi; nuqtalar x qiymati bo'yicha emas, indeks bo'yicha bo'linadi"
-      - "Cheksiz rekursiya: bir xil x ni ikkiga bo'lib bo'lmaydi"
-      - "Algoritm 0 qaytaradi"
-      - "Strip bo'sh bo'ladi va javob noto'g'ri chiqadi"
+      - "Indeks bo'yicha ro'yxat teng bo'linaveradi va algoritm to'g'ri ishlaydi"
+      - "Cheksiz rekursiya: bir xil x li nuqtalarni ikki yarimga bo'lib bo'lmaydi"
+      - "Algoritm 0 qaytaradi: x farqi nol bo'lgani uchun eng yaqin masofa ham nol"
+      - "Strip bo'sh qoladi: nuqtalar o'rta chiziqda yotgani uchun javob xato chiqadi"
     answer: 0
     explain: "Indeks bo'yicha bo'lishda rekursiya chuqurligi har doim log n, x qiymatlari takrorlansa ham. Qiymat bo'yicha bo'lish (x < 5 chap, x >= 5 o'ng) bu holatda bir tomonni bo'sh qoldirib, rekursiyani to'xtatmaydi. Bu holatda strip tekshiruvi: (x - midX)^2 = 0 < best, hamma nuqta strip'ga tushadi, lekin har biri faqat 7 ta qo'shni bilan solishtiriladi va y bo'yicha tartib to'g'ri javobni topadi."
   - q: "n = 100 000 uzunlikdagi teskari saralangan massivda inversiyalar soni hisoblanadi. Natija Int32Array yoki `| 0` bilan saqlansa nima bo'ladi?"
     options:
-      - "Hech narsa: natija 2^31 dan kichik"
-      - "n(n-1)/2 = 4 999 950 000 > 2^31 - 1, shuning uchun natija 32-bitga sig'maydi va noto'g'ri (manfiy yoki qisqargan) chiqadi"
-      - "Faqat n log n ta inversiya bo'ladi, shuning uchun sig'adi"
-      - "JavaScript avtomatik BigInt'ga o'tadi"
+      - "Hech narsa bo'lmaydi: inversiyalar soni 2^31 - 1 dan kichik bo'lib qoladi"
+      - "Son n(n-1)/2 = 4 999 950 000 bo'lib 32 bitga sig'maydi: natija noto'g'ri"
+      - "Sig'adi: merge sort bilan sanalganda inversiyalar n log n tadan oshmaydi"
+      - "JavaScript 32 bitdan oshgan qiymatni o'zi BigInt'ga o'tkazib, aniq saqlaydi"
     answer: 1
     explain: "Teskari saralangan massivda har bir juft inversiya: n(n-1)/2 = 4 999 950 000, bu 2^31 - 1 = 2 147 483 647 dan katta. Oddiy Number (double) 2^53 gacha butun sonlarni aniq saqlaydi va yetarli, lekin `| 0`, Int32Array va 32-bit bitwise amallar qiymatni qisqartiradi (37-darsda batafsil). Inversiyalar soni n log n emas, eng yomon holatda kvadratik. JavaScript Number'ni BigInt'ga o'zi aylantirmaydi."
 task:

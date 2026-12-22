@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Interaktiv shell'da `sleep 100 | sleep 200 &` ishga tushirildi. Ikkala `sleep` haqida nima to'g'ri?"
     options:
-      - "Ular shell bilan bir process group'da"
-      - "Ikkalasi alohida process group'da, har birining o'z lideri bor"
-      - "Ikkalasi shell'dan farqli bitta process group'da va shu guruhning lideri birinchi `sleep`; session esa shell bilan umumiy"
-      - "Ikkalasi yangi session'da"
+      - "Ikkalasi ham interaktiv shell bilan bitta process group'da"
+      - "Har biri alohida process group'da va o'z guruhining lideri"
+      - "Ikkalasi bitta yangi process group'da, session esa shell'niki"
+      - "Ikkalasi yangi session'da, birinchi `sleep` session lideri"
     answer: 2
     explain: "man credentials: shell har buyruq yoki pipeline uchun yangi process group yaratadi, guruh ichida PGID = lider PID. Real tajribada ikki `sleep` PGID 21294 (birinchisining PID'i), SID esa shell'ning 21293 qoldi. Yangi session faqat `setsid` bilan ochiladi."
   - q: "Foreground'da ishlayotgan pipeline'da Ctrl+C bosildi. Signal kimga yetadi?"
     options:
-      - "Faqat pipeline'ning birinchi jarayoniga"
-      - "Terminalning foreground process group'idagi hamma jarayonga; fon guruhlar omon qoladi"
-      - "Session'dagi hamma jarayonga, fon job'larga ham"
-      - "Faqat shell'ga, u o'zi bolalarni o'ldiradi"
+      - "Pipeline'ning birinchi jarayoniga, qolganlari SIGPIPE oladi"
+      - "Foreground process group'dagi hamma jarayonga"
+      - "Session'dagi hamma jarayonga, shu jumladan fon job'larga"
+      - "Shell'ga, u esa pipeline jarayonlarini o'zi o'ldiradi"
     answer: 1
     explain: "man credentials: interrupt tugmasi bosilsa, signal foreground job'dagi jarayonlarga yuboriladi. Modelda ham `kill(-pgid, SIGINT)` guruhning ikkala a'zosini o'ldirdi, shell guruhidagi fon `cmd-bg` esa tirik qoldi."
   - q: "Fon jarayon `cat` terminaldan o'qishga urindi. `ps` da uning holati nima bo'ladi va nima uchun?"
     options:
-      - "`R`: u o'qishni davom ettiradi"
-      - "`Z`: kernel uni o'ldiradi"
-      - "`D`: terminal sekin"
-      - "`T`: foreground bo'lmagani uchun kernel guruhiga SIGTTIN yuboradi va u to'xtaydi"
+      - "`R`: fon job ham terminaldan foreground bilan navbatlashib o'qiydi"
+      - "`Z`: kernel ruxsatsiz o'qigan jarayonni SIGKILL bilan o'ldiradi"
+      - "`D`: terminal bo'shashini uzilmaydigan uyquda kutib turadi"
+      - "`T`: kernel fon guruhga SIGTTIN yuboradi va u to'xtaydi"
     answer: 3
     explain: "Terminaldan faqat foreground job o'qiy oladi; fon job o'qisa, uning guruhiga SIGTTIN keladi va u to'xtatiladi (man credentials). Real tajribada `cat` holati `T`, WCHAN `do_signal_stop`, TPGID boshqa guruhning raqami edi."
   - q: "SSH ulanishi uzildi, `node server.js &` bilan ishga tushirilgan servis tugadi. Eng to'g'ri tushuntirish qaysi?"
     options:
-      - "Terminal yopilganda kernel session leader'ga SIGHUP yuboradi; shell guruhlarga uni tarqatadi va SIGHUP'ning default harakati jarayonni tugatadi"
-      - "Node.js SSH bilan birga o'ladi, chunki tarmoq socket'lari umumiy"
-      - "Fon jarayonlar hech qachon SIGHUP olmaydi, sabab faqat OOM killer"
-      - "Kernel session'dagi hamma jarayonni SIGKILL bilan o'ldiradi"
+      - "Terminal yopilgach SIGHUP tarqaladi, uning default harakati tugatish"
+      - "Node.js SSH tarmoq socket'ini meros olgan, socket yopilgach event loop tugaydi"
+      - "Fon jarayonga SIGHUP bormaydi: uni xotira bo'shatayotgan OOM killer o'ldirgan"
+      - "Kernel uzilgan session'dagi hamma jarayonga ushlab bo'lmas SIGKILL yuboradi"
     answer: 0
     explain: "signal(7): SIGHUP - controlling terminal'da hangup yoki controlling jarayon o'limi, default harakati Term. Tajribada pty'ning master tomoni yopilganda session lideri `sleep` signal 1 bilan o'ldi, SIGHUP'ni e'tiborsiz qoldirgani esa tirik qoldi (`nohup` shuni qiladi). Yechimlar: `nohup`, `setsid`, tmux yoki systemd."
   - q: "`setsid` chaqirgan jarayon `ps` da qanday ko'rinadi?"
     options:
-      - "TT ustuni `?`, SID va PGID uning o'z PID'iga teng, STAT'da `s` belgisi"
-      - "SID eski qoladi, faqat PGID o'zgaradi"
-      - "TT ustunida yangi `pts` raqami"
-      - "PPID 1 ga o'zgaradi"
+      - "TT `?`, SID va PGID o'z PID'iga teng, STAT'da `s` belgisi"
+      - "SID eskicha qoladi, faqat PGID o'z PID'iga teng bo'ladi"
+      - "TT'da yangi `pts` raqami, SID esa o'sha `pts` niki"
+      - "PPID 1 bo'ladi, SID va PGID esa eskicha qoladi"
     answer: 0
     explain: "man setsid: yangi session'ning ID'si chaqiruvchi PID'iga teng, u yangi guruhning ham lideri va yangi session'ning controlling terminal'i yo'q. Real tajribada `setsid -f sleep` qatorida PID=PGID=SID=14224 va TT `?`, STAT `Ss`. PPID 1 bo'lgani `-f` (fork) ning natijasi, `setsid`ning emas."
   - q: "Daemon yaratishda `setsid` dan keyin yana bir marta `fork` qilinadi (double fork). Ikkinchi fork nima uchun kerak?"
     options:
-      - "Ikkinchi fork PID raqamini kichraytiradi"
-      - "Zombie yaratish uchun"
-      - "Daemon session lideri bo'lib qolmasligi uchun: lider bo'lmagan jarayon terminalni tasodifan qayta controlling terminal qilib ololmaydi"
-      - "Chunki bitta fork'dan keyin `setsid` ishlamaydi"
+      - "Daemon PID'i kichikroq va barqaror bo'lishi uchun"
+      - "Oraliq zombie yaratib, init'ni daemon'dan xabardor qilish uchun"
+      - "Daemon session lideri bo'lmasin, shunda terminalni qayta ololmaydi"
+      - "Bitta `fork` dan keyin `setsid` ishlamaydi: lider bola kerak"
     answer: 2
     explain: "man credentials: controlling terminal session lideri terminal ochganda o'rnatiladi (`O_NOCTTY` berilmasa). `setsid` chaqirgan jarayon lider bo'ladi; uning bolasi esa lider emas (modelda `sid != pid`), shuning uchun terminalni tasodifan olmaydi. `setsid` aksincha, guruh lideri bo'lmagan jarayonda ishlaydi, bu uchun birinchi fork kerak."
 task:

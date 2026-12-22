@@ -28,34 +28,34 @@ quiz:
     explain: "SDP: barqarorlik yo'nalishida bog'lan. Komponentning I'si u bog'lanadigan komponentlarning I'sidan katta bo'lishi kerak. Barqaror paket (0.2) beqaror paketga (0.8) bog'lansa, beqaror paketning har bir o'zgarishi barqarorini ham silkitadi."
   - q: "`pricing` paketi juda barqaror (I = 0.05), lekin unda faqat konkret klasslar bor (A = 0). Main sequence nuqtai nazaridan u qayerda va nima uchun bu muammo?"
     options:
-      - "Zone of uselessness'da; uni o'chirish kerak"
-      - "Main sequence ustida; hammasi yaxshi"
-      - "Zone of pain'da; ko'p narsa unga bog'liq, lekin uni kengaytirib bo'lmaydi, shuning uchun har qanday o'zgarish qimmat"
-      - "Bu metrikalar faqat Java uchun"
+      - "Zone of uselessness'da: unga hech kim bog'liq emas, shuning uchun uni o'chirish kerak"
+      - "Main sequence ustida: barqaror paket konkret bo'lishi kerak, demak hammasi joyida"
+      - "Zone of pain'da: ko'p narsa unga bog'liq, lekin uni kengaytirib bo'lmaydi"
+      - "Main sequence ustida emas, lekin I kichik bo'lgani uchun o'zgartirish deyarli bepul"
     answer: 2
     explain: "(0, 0) atrofi - zone of pain: barqaror va konkret. Agar u tez-tez o'zgarishi kerak bo'lsa, og'riq katta. Martin barqaror, lekin kam o'zgaradigan narsalar (masalan, standart kutubxona) bu zonada zararsiz bo'lishi mumkinligini ham aytadi."
   - q: "`orders` paketi `billing`ga, `billing` `notifications`ga, `notifications` esa `orders`ning bitta tipiga bog'liq. ADP'ga ko'ra bu siklni qanday buzish mumkin?"
     options:
-      - "Uchala paketni bitta paketga birlashtirish yagona yo'l"
-      - "Siklni e'tiborsiz qoldirish, chunki TypeScript uni qo'llab-quvvatlaydi"
-      - "Tiplarni `any` qilish"
-      - "Dependency Inversion qo'llash (interfeysni bog'liq tomonga ko'chirish) yoki umumiy narsani yangi alohida komponentga chiqarish"
+      - "Uchala paketni bitta paketga birlashtirish, chunki siklni buzadigan yagona yo'l shu"
+      - "Siklni qoldirish, chunki TypeScript faqat tip import'lari orqali siklni qo'llaydi"
+      - "`orders`dan olinadigan tipni `any` qilish va shu bilan bog'liqlikni yashirish"
+      - "Interfeys bilan yo'nalishni teskari qilish yoki umumiy qismni ajratib chiqarish"
     answer: 3
     explain: "Martin siklni buzishning ikki usulini beradi: DIP yordamida bog'liqlik yo'nalishini teskari qilish yoki ikkala tomon bog'liq bo'lgan narsani yangi komponentga chiqarish."
   - q: "Common Reuse Principle nimani maslahat beradi?"
     options:
-      - "Komponent foydalanuvchilarini ular ishlatmaydigan narsalarga bog'liq qilmang: birga qayta ishlatiladigan klasslar birga, birga ishlatilmaydiganlari alohida bo'lsin"
-      - "Bir xil sabab va bir vaqtda o'zgaradigan klasslarni birga yig'ing"
-      - "Har bir klass alohida paketda bo'lsin"
-      - "Barcha umumiy kodni `utils` paketiga qo'ying"
+      - "Birga qayta ishlatilmaydigan klasslarni bitta komponentga yig'mang"
+      - "Bir sabab bilan va bir vaqtda o'zgaradigan klasslarni birga yig'ing"
+      - "Har bir klassni alohida paketga qo'yib, alohida versiyalab boring"
+      - "Barcha umumiy kodni bitta `utils` paketiga yig'ib, birga ulashing"
     answer: 0
-    explain: "Ikkinchi variant - CCP. CRP ISP'ning komponent darajasidagi ko'rinishi: kerak bo'lmagan narsaga bog'liqlik ortiqcha qayta build va qayta deploy degani."
+    explain: "Bir sabab bilan va bir vaqtda o'zgaradigan klasslarni birga yig'ish CCP tamoyili. CRP ISP'ning komponent darajasidagi ko'rinishi: kerak bo'lmagan narsaga bog'liqlik ortiqcha qayta build va qayta deploy degani."
   - q: "dependency-cruiser'ning `moreUnstable` sharti qanday ishlatiladi?"
     options:
-      - "Faqat aylanma bog'liqliklarni topish uchun"
-      - "`to: { moreUnstable: true }` bilan modul o'zidan beqarorroq modulga bog'langan holatlarni ushlab, SDP buzilishini xabar qilish uchun"
-      - "Paket hajmini o'lchash uchun"
-      - "Test coverage'ni hisoblash uchun"
+      - "`circular: true` o'rniga aylanma bog'liqliklarning o'zini topish uchun"
+      - "O'zidan beqarorroq modulga bog'lanishni, ya'ni SDP buzilishini ushlash uchun"
+      - "Papkadagi fayllar soni va paket hajmi chegaradan oshganini xabar qilish uchun"
+      - "Test coverage'i past, shu sababli beqaror hisoblangan modullarni topish uchun"
     answer: 1
     explain: "Hujjatga ko'ra `moreUnstable: true` bog'liqlik o'zini chaqirgan moduldan yuqoriroq instability'ga ega bo'lganda mos keladi va aynan SDP tekshiruvi uchun mo'ljallangan. `scope: folder` bilan papka darajasida ham ishlaydi."
 task:

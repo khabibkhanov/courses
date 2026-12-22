@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Injection testini rejalashtirishda birinchi savol qaysi?"
     options:
-      - "Eng uzun payload ro'yxati qayerdan olinadi"
-      - "Bu parametr qiymati server tomonda qaysi interpretatorga (SQL, shell, LDAP, template, HTTP so'rovi) yetib boradi"
-      - "WAF qaysi versiyada"
-      - "Parametr nomi `id` bilan tugaydimi"
+      - "Eng uzun payload ro'yxatini qayerdan olib, qancha so'rov yuborish kerak"
+      - "Parametr qiymati server tomonda qaysi interpretatorga (SQL, shell) yetib boradi"
+      - "Ilova oldida turgan WAF qaysi mahsulot va uning qaysi versiyasida"
+      - "Parametr nomi `id` bilan tugaydimi yoki URL ichida ko'rinib turadimi"
     answer: 1
     explain: "CWE-74 ta'rifi ma'lumot keyingi komponentda boshqacha talqin qilinishi haqida. Qaysi komponent ekanini bilmasdan test tanlab bo'lmaydi va natijani o'qib bo'lmaydi."
   - q: "`q=gps` uchun `200`, `q` ichida bitta apostrof bilan `500 syntax error`, yana `q=gps` uchun `200`. Hisobotda nima deyiladi?"
     options:
-      - "Ma'lumotlar bazasi o'g'irlandi"
-      - "Bu faqat validatsiya xatosi, topilma emas"
-      - "Server ishlamayapti, test noto'g'ri"
-      - "SQL injection ko'rsatkichi: apostrof so'rov sintaksisini buzadi; tasdiqlash uchun kod ko'rigi yoki mijoz bilan kelishilgan qo'shimcha sinov kerak"
+      - "Ma'lumotlar bazasi o'g'irlangan: `500 syntax error` buni isbotlab beradi"
+      - "Faqat validatsiya xatosi: ma'lumot olinmagani uchun topilma hisoblanmaydi"
+      - "Server nosoz: `500` javobi test muhiti noto'g'ri sozlanganini bildiradi"
+      - "SQL injection ko'rsatkichi: tasdiqlash uchun qo'shimcha tekshiruv kerak"
     answer: 3
     explain: "Differensial natija sintaksisga ta'sir qilishni ko'rsatadi, lekin ma'lumot olinmagan. Ko'rsatkichni ishonchli topilma qilish kodda string birlashtirish borligini ko'rish bilan bo'ladi."
   - q: "Bazaviy so'rovning o'zi `500` qaytarayotgan endpoint'da probe ham `500` qaytardi. To'g'ri xulosa?"
     options:
-      - "Zaiflik tasdiqlandi"
-      - "Zaiflik yo'q"
+      - "Zaiflik tasdiqlandi: probe yuborilganda endpoint `500` xato qaytardi"
+      - "Zaiflik yo'q: probe javobi bazaviy javobdan hech qanday farq qilmadi"
       - "Xulosa yo'q: avval endpoint normal ishlaydigan holatni topish kerak"
-      - "Probe'ni ko'proq marta yuborish kerak"
+      - "Probe'ni yana ko'p marta yuborish kerak: farq oxiri albatta ko'rinadi"
     answer: 2
     explain: "Solishtirish uchun sog'lom bazaviy javob shart. Buzilgan endpoint'da har kirish bir xil xato beradi va signal yo'q."
   - q: "Laboratoriyada 500 javobida stack trace va SQL matni chiqdi. Bu qanday qayd etiladi?"
     options:
-      - "Alohida topilma (`WSTG-ERRH-02`): ichki tuzilma oshkor bo'ladi va injection'ni tuzatish uni tuzatmaydi"
-      - "Injection topilmasining bir qismi sifatida yashiriladi"
-      - "Faqat izoh, chunki `500` normal holat"
-      - "Scope'dan tashqari"
+      - "Alohida topilma (`WSTG-ERRH-02`): ichki tuzilma oshkor bo'ladi"
+      - "Injection topilmasining bir qismi: so'rov parametrlansa, o'zi yopiladi"
+      - "Topilma emas, izoh: `500` javobida tafsilot chiqishi normal holat"
+      - "Scope'dan tashqari: xato sahifasi ilovaga emas, web serverga tegishli"
     answer: 0
     explain: "Xato tafsilotini mijozga qaytarish mustaqil kamchilik. Parametrlangan so'rov injection'ni yopadi, boshqa xatolar esa hali ham stack ko'rsatadi."
   - q: "Qaysi tuzatish injection'ning ildiz sababiga qaratilgan?"
     options:
-      - "Apostrofni bloklaydigan WAF qoidasi"
-      - "Xato xabarini o'chirish"
-      - "Ma'lumot va buyruqni ajratadigan xavfsiz API: parametrlangan so'rov, argument massivi bilan jarayon chaqirish"
-      - "Faqat frontend'da validatsiya"
+      - "Apostrof va boshqa maxsus belgilarni bloklaydigan WAF qoidasini qo'shish"
+      - "Xato xabarini o'chirib, hujumchiga SQL tafsiloti ko'rinmasligini ta'minlash"
+      - "Ma'lumotni buyruqdan ajratadigan API: parametrlangan so'rov, argument massivi"
+      - "Frontend'da validatsiya qo'shib, xavfli belgilarni formada kiritishga yo'l qo'ymaslik"
     answer: 2
     explain: "WAF va xato yashirish belgini yashiradi. Injection Prevention Cheat Sheet'ning yadrosi: xavfsiz API, undan keyin kontekstga mos escaping va validatsiya qo'shimcha qatlam."
   - q: "Qaysi holatda injection sinovini to'xtatib, mijoz bilan gaplashish kerak?"
     options:
-      - "Probe `400` qaytarsa"
-      - "Kirish nuqtasi yozuvlarni o'zgartiradigan yoki xabar yuboradigan amalga ulangan bo'lsa va sinov muhitida emas bo'lsa"
-      - "Javob vaqti 50 ms bo'lsa"
-      - "Parametr hujjatda yozilgan bo'lsa"
+      - "Probe'ga server `400` qaytarib, kirishni validatsiyada rad etsa"
+      - "Kirish sinov muhitidan tashqarida ma'lumotni o'zgartiradigan amalga ulangan bo'lsa"
+      - "Bazaviy so'rovga javob vaqti atigi 50 ms bo'lib, ketma-ket yuborilganda ham barqaror qolsa"
+      - "Sinalayotgan parametr API hujjatida turi va formati bilan yozilgan bo'lsa"
     answer: 1
     explain: "`UPDATE` yoki `DELETE` qiladigan so'rovda hatto sinov kirishi ham ko'p qatorga ta'sir qilishi mumkin. Bunday nuqta staging'da yoki kelishilgan sharoitda sinaladi."
 task:

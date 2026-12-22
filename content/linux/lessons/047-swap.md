@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Serverda 8 GB swap bor. `vmstat 1` da `si` va `so` ustunlari uzoq vaqt minglab, CPU asosan `id` (bo'sh) va `wa`, load average yuqori, API javoblari soniyalar oladi. Nima bo'layotgan bo'lishi mumkin?"
     options:
-      - "Swap yetarli emas, uni 16 GB ga oshirish muammoni hal qiladi"
-      - "Disk tezligi yaxshi, shuning uchun swap foydali ishlayapti"
-      - "`vm.swappiness` ni 200 ga ko'tarish kerak, shunda swap ko'proq ishlaydi"
-      - "Thrashing: ishchi to'plam RAM'dan katta, sahifalar swap'ga chiqib darhol qayta o'qilmoqda; yechim xotira talabini kamaytirish yoki RAM qo'shish"
+      - "Swap yetarli emas: uni 16 GB ga oshirsangiz sahifalar almashinuvi to'xtab, kechikish yo'qoladi"
+      - "`si`/`so` katta bo'lsa swap foydali ishlayapti, sekinlik esa disk emas, dastur kodidan"
+      - "`vm.swappiness` ni 200 ga ko'tarish kerak: swap faolroq ishlasa RAM tezroq bo'shaydi"
+      - "Thrashing: ishchi to'plam RAM'ga sig'mayapti; xotira talabini kamaytirish yoki RAM qo'shish"
     answer: 3
     explain: "Doimiy yuqori `si` va `so` swap-in va swap-out bir vaqtda ketayotganini bildiradi: jarayonlar kerakli sahifalarni disk'dan kutib turibdi (load yuqori, CPU esa bo'sh). Ko'proq swap muammoni cho'zadi, swappiness'ni oshirish esa ko'proq anonim sahifani chiqaradi. Swap bu yerda foydali ish qilmayapti, u shunchaki disk tezligida ishlayapti."
   - q: "Muhandis `vm.swappiness=0` qo'ydi va 'swap endi ishlamaydi' deb hisobladi. Hujjatga ko'ra to'g'rimi?"
     options:
-      - "Yo'q: 0 da kernel swap'ni boshlamaydi, ammo bo'sh va fayl sahifalari zone'ning high watermark'idan kam bo'lsa baribir swap qiladi"
-      - "Ha: 0 swap'ni to'liq o'chiradi"
-      - "Yo'q: 0 hamma sahifani majburan swap'ga yozadi"
-      - "Ha: 0 faqat cgroup'larda ishlaydi"
+      - "Yo'q: 0 da ham fayl va bo'sh sahifalar juda kamayib ketsa, kernel baribir swap qilaveradi"
+      - "Ha: 0 qiymati swap'ni butunlay o'chiradi, natijasi `swapoff` bilan bir xil bo'ladi"
+      - "Yo'q: 0 aksincha kernel'ni anonim sahifalarni imkon qadar ko'p swap'ga yozishga undaydi"
+      - "Ha: lekin 0 qiymati cgroup ichidagi jarayonlarga ta'sir qiladi, host'ga ta'sir qilmaydi"
     answer: 0
     explain: "Hujjat: 0 da kernel bo'sh va file sahifalari soni zone'ning high watermark'idan kam bo'lmaguncha swap'ni boshlamaydi. Bu qattiq taqiq emas. Swap'ni haqiqatan o'chirish uchun `swapoff` (yoki cgroup'da `memory.swap.max=0`). Qiymat 0 dan 200 gacha nisbiy I/O narxi (swap va fayl tizimi), 60 default."
   - q: "Mashinada zram yoki zswap'dan birini tanlash kerak. Qaysi ta'rif to'g'ri?"
     options:
-      - "Ikkalasi bir xil narsa, nomi turlicha"
-      - "zswap alohida blok qurilma, zram esa swap qurilma oldidagi kesh"
-      - "zram RAM'dagi siqilgan blok qurilma bo'lib swap sifatida ishlatiladi; zswap esa haqiqiy swap qurilma oldidagi siqilgan kesh va to'lganda sahifalarni shu qurilmaga yozadi"
-      - "zram diskka yozadi, zswap faqat RAM'da qoladi"
+      - "Ikkalasi aslida bitta mexanizm: zswap bu zram'ning yangi kernel'lardagi nomi, sozlamasi ham bir xil"
+      - "zswap RAM'dagi alohida blok qurilma, zram esa haqiqiy swap qurilma oldida turadigan siqilgan kesh"
+      - "zram RAM'dagi siqilgan blok qurilma; zswap esa haqiqiy swap qurilma oldida turadigan siqilgan kesh"
+      - "zram siqilgan sahifalarni diskka yozadi, zswap esa ularni RAM'da saqlaydi va diskka mutlaqo chiqarmaydi"
     answer: 2
     explain: "zram `/dev/zram<id>` degan blok qurilma: unga yozilgan sahifalar siqilib xotiraning o'zida saqlanadi, uni swap sifatida `swapon` qilish mumkin. zswap esa swap-out jarayoniga ulanadi: sahifani siqib RAM pool'ga qo'yadi, pool to'lsa LRU bo'yicha eskilarini backing swap qurilmaga yozadi, shuning uchun uning uchun swap qurilmasi kerak."
   - q: "`/proc/<pid>/status` da `VmRSS: 56336 kB`, `RssAnon: 48076 kB`, `VmSwap: 53368 kB`. Jarayonning haqiqiy anonim xotira hajmi qancha?"
     options:
-      - "48 MB: RssAnon hammasi"
-      - "99 MB atrofida: RssAnon + VmSwap, chunki swap'dagi sahifalar ham jarayonniki"
-      - "53 MB: faqat VmSwap"
-      - "56 MB: VmRSS jami xotira"
+      - "48 MB atrofida: `RssAnon` jarayonning barcha anonim sahifalarini o'z ichiga oladi"
+      - "99 MiB atrofida: `RssAnon` + `VmSwap`, chunki swap'dagi sahifalar ham jarayonniki"
+      - "53 MB atrofida: anonim xotira swap'ga chiqqach, faqat `VmSwap` da hisoblanadi"
+      - "56 MB atrofida: `VmRSS` swap'dagi sahifalarni ham qo'shgan jami xotiradir"
     answer: 1
     explain: "`VmRSS` faqat RAM'dagi sahifalarni sanaydi. Swap'ga chiqarilgan anonim sahifalar RSS'dan tushadi, lekin jarayon hali ularga egalik qiladi: ularning hajmi `VmSwap` da. Jami anon = 48076 + 53368 = 101444 kB, ya'ni 99 MiB atrofida (bu mashinadagi tajriba: 96 MiB massiv va interpreter xotirasi). Faqat RSS'ga qarasangiz jarayon haqiqatdan kichik ko'rinadi."
   - q: "Swap'ga chiqarilgan sahifaga jarayon murojaat qildi. Kernel'da nima bo'ladi?"
     options:
-      - "SIGSEGV: sahifa yo'q"
-      - "Sahifa jadvalida present bit 0 va swap yozuvi turibdi: page fault bo'ladi, kernel sahifani swap'dan o'qiydi (major fault) va jarayonni davom ettiradi"
-      - "Kernel hech narsa qilmaydi, ma'lumot RAM'da qoladi"
-      - "Jarayon bloklanadi va OOM killer o'ldiradi"
+      - "SIGSEGV yuboriladi, chunki swap'ga chiqqan sahifa jarayon manzil maydonidan o'chirilgan"
+      - "Major page fault: kernel sahifani swap'dan o'qib, jarayonni davom ettiradi"
+      - "Fault bo'lmaydi: MMU sahifani swap qurilmadan to'g'ridan-to'g'ri, kernel'siz o'qiydi"
+      - "Jarayon bloklanadi va swap'dan o'qish o'rniga OOM killer uni o'ldiradi"
     answer: 1
     explain: "Swap-out paytida sahifa jadvali yozuvi 'present emas' qilinadi va unda sahifa swap'dagi qayerda ekani saqlanadi. Murojaat page fault beradi (40-dars), kernel sahifani o'qib qaytaradi. Bu disk I/O talab qilgani uchun major fault. Shu sabab `majflt` swap-in sonini ham ko'rsatadi. SIGSEGV va OOM bu holatda sodir bo'lmaydi."
   - q: "Swap hech qachon to'lmaydigan serverda ham u foydali bo'lishi mumkin. Qaysi sabab to'g'ri?"
     options:
-      - "Swap diskni tezlashtiradi"
-      - "Kernel xotirani RAM'dan kattaroq ko'rsatadi"
-      - "Swap'siz kernel hech qachon OOM qilmaydi"
-      - "Hech ishlatilmagan anonim sahifalar (init'da ajratilib tegilmagan heap) swap'ga chiqib, RAM'ni page cache uchun bo'shatadi"
+      - "Swap yoqilsa kernel disk navbatini qayta tashkil qilib, fayl o'qishlarini tezlashtiradi"
+      - "Swap dasturlarga RAM'dan katta xotira beradi, page cache'ga esa ta'siri bo'lmaydi"
+      - "Swap'siz kernel OOM killer'ni ishlata olmaydi va tizim shunchaki qotib qoladi"
+      - "Sovuq anonim sahifalar swap'ga chiqib, RAM'ni page cache uchun bo'shatadi"
     answer: 3
     explain: "Anonim sahifaning fayldagi nusxasi yo'q, shuning uchun swap'siz uni RAM'dan chiqarib bo'lmaydi va u reclaim'ga yaramaydi. Swap bo'lsa kernel sovuq anon sahifalarni chiqarib, ularning joyini foydali page cache'ga beradi. Swap OOM'ni yo'qotmaydi, faqat kechiktiradi, diskni tezlashtirmaydi."
 task:

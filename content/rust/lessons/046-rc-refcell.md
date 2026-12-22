@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`let a = Rc::new(Vehicle { .. }); let b = Rc::clone(&a); b.odometer += 50;` nega kompilyatsiya bo'lmaydi?"
     options:
-      - "Rc::clone qiymatni chuqur nusxalaydi, shuning uchun b'ning o'zgarishi a'ga ta'sir qilmaydi"
-      - "odometer maydoni private"
-      - "b mut emas"
-      - "Rc<T> faqat T ga shared (&) kirishni beradi: DerefMut amalga oshirilmagan. Ko'p egali qiymatni o'zgartirish aliasing qoidasini buzardi, shuning uchun E0594"
+      - "`Rc::clone` chuqur nusxa beradi va nusxa o'zgarmas deb belgilanadi (E0594)"
+      - "`odometer` private, `Rc` orqali private maydonga faqat o'qish mumkin"
+      - "`b` `mut` emas: `let mut b` deb yozilsa, shu qator kompilyatsiya bo'ladi"
+      - "`Rc<T>`da `DerefMut` yo'q: u faqat shared kirish beradi (E0594)"
     answer: 3
     explain: "Rc ko'p egaga ruxsat beradi, demak qiymatga &mut berish mumkin emas (bir vaqtda ko'p & va &mut taqiqlangan). Compiler 'trait DerefMut is required to modify through a dereference, but it is not implemented for Rc<Vehicle>' deydi. O'zgartirish kerak bo'lsa ichiga RefCell/Cell qo'yiladi."
   - q: "`Rc::clone(&a)` nima qiladi?"
     options:
-      - "Ichidagi qiymatni chuqur klonlaydi"
-      - "Heap'dagi qiymatni klonlamaydi: faqat strong count'ni bittaga oshiradi va yangi pointer qaytaradi (O(1), ichki ma'lumot nusxalanmaydi)"
-      - "Qiymatni yangi thread'ga yuboradi"
-      - "Weak reference yaratadi"
+      - "Ichidagi qiymatni chuqur klonlab, mustaqil yangi `Rc` qaytaradi"
+      - "Qiymatni klonlamaydi: faqat strong count'ni oshirib, yangi pointer qaytaradi"
+      - "Count'ni atomic oshirib, qiymatni boshqa thread'ga yuborishga tayyorlaydi"
+      - "Count'ni o'zgartirmaydigan `Weak` havola yaratib, uni `Rc` sifatida beradi"
     answer: 1
     explain: "Rc::clone faqat hisoblagichni oshiradi va bir xil heap blokiga ishora qiluvchi yangi Rc beradi. Qiymat oxirgi Rc drop bo'lganda (count 0) bo'shatiladi. Shu sababli `Rc::clone(&a)` yozish deyarli bepul, va `a.clone()` dan farqli o'laroq 'bu arzon pointer nusxasi' ekanini ko'rsatadi."
   - q: "Quyidagi kod nima qiladi? `let log = RefCell::new(vec![1]); let w = log.borrow_mut(); println!(\"{}\", log.borrow().len());`"
     options:
-      - "Kompilyatsiya xatosi E0502"
-      - "1 chop etadi"
-      - "Kompilyatsiya bo'ladi, lekin run-time'da panic: faol RefMut borligida borrow() chaqirilgan (RefCell already mutably borrowed)"
-      - "Cheksiz kutadi (deadlock)"
+      - "Kompilyatsiya xatosi E0502: `log` allaqachon mutable borrow qilingan"
+      - "1 chop etadi: o'qish uchun `borrow()` yozuvchiga xalaqit bermaydi"
+      - "Run vaqtida panic: `RefCell` allaqachon mutably borrowed"
+      - "`w` bo'shashini kutib qoladi: `RefCell` ichida deadlock bo'ladi"
     answer: 2
     explain: "RefCell borrow qoidalarini compile vaqtida emas, run-time'da tekshiradi. Bir vaqtda faqat bitta borrow_mut yoki ko'p borrow ruxsat. Qoida buzilsa panic (bu mashinada: 'RefCell already mutably borrowed'). Panic o'rniga Result kerak bo'lsa try_borrow/try_borrow_mut ishlatiladi. Deadlock emas: bitta thread'da kutish yo'q."
   - q: "Qaysi vaziyatda Cell<T> (RefCell o'rniga) mos?"
     options:
-      - "Qiymat Copy (masalan u32 hisoblagich), faqat get/set kerak, reference berilmaydi; Cell hech qanday run-time borrow tekshiruvi qilmaydi"
-      - "Qiymat String, ichiga reference olish kerak"
-      - "Qiymat thread'lar orasida bo'lishiladi"
-      - "Qiymat Drop'ga ega"
+      - "Qiymat `Copy` va faqat get/set kerak: borrow tekshiruvi yo'q"
+      - "Qiymat `String` yoki `Vec` va ichiga reference olish kerak"
+      - "Qiymat thread'lar orasida bo'lishilib, o'zgartirilishi kerak"
+      - "Qiymat `Drop`ga ega va o'zgarishlar run vaqtida kuzatiladi"
     answer: 0
     explain: "Cell qiymatni ichidan reference bermasdan almashtiradi (get nusxa oladi, set yangisini qo'yadi), shuning uchun borrow tekshiruvi kerak emas. Reference kerak bo'lgan (String, Vec) holatda RefCell. Ikkalasi ham Sync emas: thread'lar orasida emas."
   - q: "Nega `Rc<T>` thread'ga yuborib bo'lmaydi (thread::spawn E0277)?"
     options:
-      - "Rc juda katta"
-      - "Rc strong count'ni atomic bo'lmagan oddiy qo'shish bilan o'zgartiradi; ikki thread bir vaqtda clone/drop qilsa data race bo'ladi. Shuning uchun Rc: !Send, ko'p thread uchun Arc (51-dars)"
-      - "Rc 'static emas"
-      - "thread::spawn faqat Vec qabul qiladi"
+      - "`Rc` ko'rsatgan blok spawn qilgan thread'ning stack'ida turadi"
+      - "`Rc` count'i atomic emas, data race xavfi bor: u `!Send`"
+      - "`Rc<T>` hech qachon `'static` bo'la olmaydi, `spawn` esa uni so'raydi"
+      - "`Rc` faqat shared kirish beradi, `spawn` esa `&mut` talab qiladi"
     answer: 1
     explain: "Rc hisoblagichi atomic emas, shuning uchun u sekin emas, lekin thread-safe ham emas. Compiler Send trait orqali buni taqiqlaydi: `Rc<i32>` cannot be sent between threads safely. Thread'lar orasida bo'lishish uchun Arc (atomic count), o'zgartirish uchun Arc<Mutex<T>> (51-dars)."
   - q: "`let mut mine = Rc::clone(&route); Rc::make_mut(&mut mine).push(x);` (route ham shu Rc'ni ushlab turibdi) natijasi?"
     options:
-      - "panic: Rc umumiy bo'lsa make_mut ishlamaydi"
-      - "route ham o'zgaradi, chunki bir xil qiymat"
-      - "mine uchun ichki qiymat klonlanadi (clone-on-write), push yangi nusxaga qo'shiladi; route eski holatda qoladi; ikki Rc endi boshqa-boshqa heap blokka ishora qiladi"
-      - "Kompilyatsiya bo'lmaydi"
+      - "Run vaqtida panic: `make_mut` umumiy (count > 1) `Rc`da ishlamaydi"
+      - "`route` ham o'zgaradi: ikkalasi bitta qiymatga ishora qilgani uchun `push` umumiy"
+      - "`mine` uchun qiymat klonlanadi (clone-on-write), `route` esa eski holida qoladi"
+      - "Kompilyatsiya xatosi: `Rc` ichidagi qiymatga `&mut` olishning iloji yo'q"
     answer: 2
     explain: "make_mut: agar boshqa strong Rc bo'lsa ichki qiymatni klonlaydi (T: Clone talab qiladi) va yangi blokka o'tadi, yagona egasi bo'lsa joyida beradi. Natijada route o'zgarmaydi (clone-on-write), ptr_eq false, count 1/1."
 task:

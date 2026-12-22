@@ -16,34 +16,34 @@ sources:
 quiz:
   - q: "Array va head indeksi bilan yozilgan navbatda dequeue faqat head++ qiladi (element joyida qoladi). Uzoq ishlaganda qanday muammo chiqadi?"
     options:
-      - "dequeue O(n) bo'lib qoladi"
-      - "Navbat noto'g'ri tartibda qaytaradi"
-      - "Chiqarib bo'lingan elementlar massivda qoladi: xotira bo'shamaydi va ob'ektlar axlat yig'uvchi tomonidan tozalanmaydi; elementni undefined qilish va ba'zan massivni qisqartirish kerak"
-      - "Hech qanday muammo yo'q: head++ yetarli"
+      - "dequeue asta-sekin O(n) bo'lib, head bilan birga sekinlashadi"
+      - "Elementlar tartibi buziladi: head eski qiymatlarni qayta beradi"
+      - "Chiqarilgan elementlar massivda qoladi va xotira bo'shamaydi"
+      - "Muammo yo'q: head o'tgan elementlarni GC o'zi yig'ib oladi"
     answer: 2
-    explain: "head++ dequeue ni O(1) qiladi, lekin massivning boshi bo'sh joy bo'lib qoladi va u saqlagan havolalar tirik qoladi. Dequeue paytida joyni undefined qiling va head massivning yarmidan oshganda qolgan qismni yangi massivga ko'chiring (yoki circular buffer ishlating). Tartib buzilmaydi."
+    explain: "head++ dequeue ni O(1) qiladi, lekin massivning boshi bo'sh joy bo'lib qoladi va u saqlagan havolalar tirik qoladi, ya'ni GC (axlat yig'uvchi) ob'ektlarni tozalamaydi. Dequeue paytida joyni undefined qiling va head massivning yarmidan oshganda qolgan qismni yangi massivga ko'chiring (yoki circular buffer ishlating). Tartib buzilmaydi."
   - q: "Sig'imi 4 bo'lgan circular buffer'da head = 2, size = 3. Keyingi enqueue elementni qaysi indeksga yozadi?"
     options:
-      - "1: (head + size) % capacity = (2 + 3) % 4"
-      - "5"
-      - "3"
-      - "2"
+      - "1: (head + size) % capacity = 5 % 4"
+      - "5: head + size, ya'ni 2 + 3 katak"
+      - "3: size % capacity = 3 % 4 katak"
+      - "2: head % capacity = 2 % 4 katak"
     answer: 0
     explain: "Elementlar 2, 3, 0 indekslarda (aylanib o'tgan). Keyingi bo'sh joy (head + size) % capacity = 5 % 4 = 1. Indeks 5 massiv chegarasidan tashqarida, 3 va 2 esa band joylar."
   - q: "Circular buffer'da faqat head va tail indekslari saqlansa (size yo'q), qaysi holat noaniq bo'lib qoladi?"
     options:
-      - "Buferning birinchi elementi"
-      - "Buferning sig'imi"
-      - "Hech narsa noaniq emas"
-      - "Bo'sh bufer va to'la bufer: ikkala holatda ham head === tail bo'lishi mumkin"
+      - "Buferda bitta element qolgan holat va ikkita element holati"
+      - "Sig'imi 2 ning darajasi bo'lgan va bo'lmagan bufer holati"
+      - "Hech qanday holat: head va tail hamma narsani aniqlaydi"
+      - "Bo'sh va to'la bufer: ikkalasida ham head === tail"
     answer: 3
     explain: "To'la buferda tail aylanib head'ga yetadi (head === tail), bo'sh buferda ham boshida head === tail. Ikkalasini farqlash uchun size hisoblagichi saqlanadi yoki bitta joy doim bo'sh qoldiriladi. Bu qadam chekka holatlarning eng ko'p xato beradigan joyi."
   - q: "Ikki stackdan qurilgan navbatda dequeue chiqish stacki bo'sh bo'lganda barcha elementlarni kirish stackidan ko'chiradi. Nega dequeue baribir amortizatsiyalangan O(1)?"
     options:
-      - "Ko'chirish tez bajariladi, shuning uchun hisobga olinmaydi"
-      - "Har bir element kirish stackidan chiqish stackiga faqat bir marta ko'chadi: n ta enqueue va n ta dequeue jami O(n) ko'chirish beradi"
-      - "Ko'chirish faqat bir marta bajariladi"
-      - "Dequeue aslida O(n), amortizatsiya hech narsani o'zgartirmaydi"
+      - "Ko'chirish oddiy amal bo'lgani uchun uning narxi umuman hisobga olinmaydi"
+      - "Har element chiqish stackiga umrida ko'pi bilan bir marta ko'chadi"
+      - "Ko'chirish navbatning butun umri davomida atigi bir marta sodir bo'ladi"
+      - "Aslida amortizatsiyalangan O(n): har dequeue hamma elementni ko'chiradi"
     answer: 1
     explain: "Bitta dequeue O(n) bo'lishi mumkin, lekin ko'chirilgan element chiqish stackidan boshqa kirish stackiga qaytmaydi. Har bir element ko'pi bilan bir marta ko'chiriladi va bir marta chiqariladi, jami ish operatsiyalar soniga mutanosib: amortizatsiyalangan O(1) (5-dars)."
   - q: "Qaysi deque realizatsiyasida pushFront, pushBack, popFront va popBack hammasi O(1) (amortizatsiyalangan yoki aniq)?"
@@ -56,10 +56,10 @@ quiz:
     explain: "Circular buffer ikkala uchda indeksni aylantiradi (to'lganda o'sish amortizatsiyalangan O(1)). Doubly list'da prev bor, shuning uchun ikkala uchdan o'chirish O(1). Singly list'da popBack oxirgidan oldingi tugunni topishni talab qiladi: O(n), tail pointer buni hal qilmaydi (16-dars). unshift va shift massivning ichidagi elementlarni suradi."
   - q: "Grafda boshlang'ich tugundan har bir tugungacha eng kam qadamlar sonini topish uchun tugunlar qanday tartibda ishlanishi kerak va qaysi tuzilma shuni beradi?"
     options:
-      - "Eng oxirgi topilgani birinchi: stack"
-      - "Topilish tartibida: avval yaqinroq tugunlar, keyin uzoqroqlari; bu FIFO, ya'ni queue"
-      - "Qiymat bo'yicha saralangan tartibda: saralangan massiv"
-      - "Tartibning ahamiyati yo'q"
+      - "Eng oxirgi topilgani birinchi ishlanadi: buni stack beradi"
+      - "Topilish tartibida, yaqinlari avval: bu FIFO, ya'ni queue tartibi"
+      - "Tugun qiymati bo'yicha o'sishda: buni saralangan massiv beradi"
+      - "Istalgan tartibda: visited Set masofani o'zi to'g'ri beradi"
     answer: 1
     explain: "Yaqin tugunlar birinchi topiladi va birinchi ishlanishi kerak, shunda har bir tugun masofa tartibida navbatga tushadi. Bu BFS (53-dars). Stack esa chuqurlikka ketadi (DFS) va eng qisqa yo'lni kafolatlamaydi."
 task:

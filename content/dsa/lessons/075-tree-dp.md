@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Eng og'ir mustaqil to'plam masalasida har bir tugun uchun nega ikkita qiymat (take va skip) saqlaymiz?"
     options:
-      - "Chunki daraxtda har tugunning ikkita bolasi bor"
-      - "Chunki xotira ikki baravar tez ishlaydi"
-      - "Ota tugunning qarori bolaga ta'sir qiladi: ota olinsa bola olinmaydi, olinmasa bola ikki holatdan yaxshisini tanlaydi, shuning uchun bola javobi ikki xil shartda kerak"
-      - "Chunki ikkinchi qiymat faqat javobni tekshirish uchun ishlatiladi"
+      - "Daraxtda har tugunning ikki bolasi bor, har biriga bitta qiymat"
+      - "Ikki qiymat bilan memoization kesh'i ikki baravar tezroq ishlaydi"
+      - "Bolaning olinishi otaning qaroriga bog'liq, shuning uchun ikki holat"
+      - "Ikkinchi qiymat birinchisining to'g'riligini tekshirishga ishlatiladi"
     answer: 2
     explain: "Ota va bola o'rtasidagi yagona bog'liqlik: ikkalasini birga olib bo'lmaydi. Shuning uchun qism daraxt javobi 'ildiz olingan' va 'ildiz olinmagan' deb ikkiga bo'linadi. Bolalar soni (ikkita yoki ko'p) bunga aloqador emas, ixtiyoriy daraxt uchun ham shu ikki holat yetadi. Holatga shu qaror qo'shilmasa, otaga kerakli ma'lumot yetishmaydi."
   - q: "Eng og'ir mustaqil to'plam uchun greedy (qiymati eng katta tugundan boshlab, qo'shni olinmagan bo'lsa olish) usuli nega xato beradi?"
     options:
-      - "Qiymati katta tugun bir nechta kichik, lekin yig'indisi katta bo'lgan qo'shnilarni bloklab qo'yishi mumkin (markazi 10, barglari 6, 6, 6 bo'lgan yulduzda greedy 10, optimal 18)"
-      - "Greedy O(n^2) vaqt oladi"
-      - "Greedy faqat zanjirsimon daraxtlarda ishlaydi"
-      - "Greedy ildizni hisobga olmaydi"
+      - "Katta qiymatli tugun jami og'irroq qo'shnilarni to'sadi"
+      - "Greedy tugunlarni saralash sababli O(n^2) vaqt olib, ulgurmay qoladi"
+      - "Greedy zanjirsimon daraxtlardagina qo'shnilik shartini tekshira oladi"
+      - "Greedy ildizni hisobga olmaydi, ildiz esa javobga doim kirishi kerak"
     answer: 0
     explain: "Lokal eng yaxshi tanlov (eng katta qiymat) keyingi tanlovlarni cheklaydi. Yulduzda markaz olinsa, hamma barglar bloklanadi, yig'indi 10; barglarni olsak 18. DP har tugunda ikkala variantni ham saqlab, qaror eng oxirida qabul qilinishini ta'minlaydi."
   - q: "n = 200000 tugunli zanjirsimon daraxtda rekursiv DFS bilan DP qilsak nima bo'ladi va nima qilish kerak?"
     options:
-      - "Hammasi ishlaydi, JavaScript stack cheksiz"
-      - "O(n^2) vaqt ketadi, memoization bilan tuzatiladi"
-      - "Javob noto'g'ri chiqadi, chunki rekursiv va iterativ DP har xil natija beradi"
-      - "Call stack chegarasidan oshib RangeError chiqadi: ota-bola tartibini oldindan yig'ib (preorder), teskari tartibda yuruvchi iterativ DP yozish kerak"
+      - "Hammasi ishlaydi: JavaScript'da call stack xotira yetguncha o'saveradi"
+      - "O(n^2) vaqt ketadi: rekursiyaga memoization qo'shib tuzatish kerak"
+      - "Javob xato chiqadi: rekursiv va iterativ DP zanjirda farqli ishlaydi"
+      - "RangeError chiqadi: preorder yig'ib, teskari yuruvchi sikl yozish kerak"
     answer: 3
     explain: "Rekursiya chuqurligi daraxt balandligiga teng, zanjirda n. JavaScript dvigatellarida stack odatda o'n mingga yaqin kadr bilan cheklangan, shuning uchun 200000 chuqurlikda RangeError chiqadi. Preorder ro'yxatini teskari yurish bolalarni ota oldidan ko'rishni kafolatlaydi (post-order o'rniga), natija esa rekursiv versiya bilan bir xil bo'ladi."
   - q: "Rerooting formulasi ans[c] = ans[v] - size[c] + (n - size[c]) (v - c ning otasi, ans - qolgan tugunlargacha masofalar yig'indisi) nimani anglatadi?"
     options:
-      - "c ning qism daraxtidagi size[c] ta tugun v dan c ga o'tganda 1 ga yaqinlashadi, qolgan n - size[c] tasi 1 ga uzoqlashadi"
-      - "Hamma tugunlar c ga size[c] ga yaqinlashadi"
-      - "c ning bolalari soni ayiriladi"
-      - "Formula faqat zanjirda to'g'ri"
+      - "size[c] ta tugun 1 ga yaqinlashadi, qolganlari 1 ga uzoqlashadi"
+      - "Hamma tugunlar c ga o'tganda size[c] qadamga yaqinlashib qoladi"
+      - "c ning bolalari soni ayirilib, qolgan barcha tugunlar soni qo'shiladi"
+      - "Masofalar yig'indisi faqat zanjirda shunday o'zgaradi, daraxtda emas"
     answer: 0
     explain: "Ildizni v dan uning bolasi c ga ko'chirsak, c qism daraxtidagi size[c] ta tugungacha masofa 1 ga kamayadi (-size[c]), qolgan n - size[c] ta tugungacha 1 ga ortadi (+(n - size[c])). Shu sababli barcha tugunlar uchun javob ikki o'tishda O(n) da topiladi, har biri uchun alohida BFS esa O(n^2)."
   - q: "Eng og'ir mustaqil to'plamda vaqt murakkabligi nega O(n), garchi har bir tugun uchun bolalar bo'yicha sikl bor?"
     options:
-      - "Chunki bolalar soni doim 2 dan oshmaydi"
-      - "Chunki sikl ichidagi amal O(1) emas"
-      - "Chunki memoization hamma narsani tezlashtiradi"
-      - "Chunki har bir tugun faqat bitta otaning bolalar siklida ko'riladi: sikllar yig'indisi n - 1 (yoylar soni)"
+      - "Har bir tugunning bolalari soni ko'pi bilan 2 ta bo'lib qoladi"
+      - "Sikl ichidagi amal O(1) emas, lekin u o'rtacha hisobda sezilmaydi"
+      - "Memoization bolalar siklini birinchi martadan keyin o'tkazib yuboradi"
+      - "Bolalar sikllarining umumiy uzunligi n - 1 ga, yoylar soniga teng"
     answer: 3
     explain: "Bolalar bo'yicha sikllar uzunliklarining yig'indisi hamma tugunlarning bolalar sonlari yig'indisiga teng, ya'ni n - 1 ta yoy. Bitta tugunda ko'p bola bo'lishi mumkin, lekin hammasi birgalikda n - 1. Daraxtda bolalar soni cheklanmagan, shuning uchun 'doim 2' to'g'ri emas."
   - q: "Daraxt knapsack'ida dp[v][j] ('v qism daraxtidan j ta tugun tanlash') bolalar bilan birlashtirilganda jami vaqt nega O(n^2)?"
     options:
-      - "Chunki j ning maksimumi n"
-      - "Chunki birlashtirish size[a] * size[b] amal oladi va har bir tugunlar juftligi ularning eng kichik umumiy ajdodida roppa-rosa bir marta birlashtiriladi: juftliklar soni O(n^2)"
-      - "Chunki daraxt balansli"
-      - "Chunki dp jadvali n x n"
+      - "j ko'pi bilan n bo'ladi va har tugunda j bo'yicha bitta sikl yuradi"
+      - "Har bir tugun juftligi ko'pi bilan bir marta, umumiy ajdodida ko'riladi"
+      - "Daraxt balansli bo'lib, har birlashtirishda o'lcham ikki baravar oshadi"
+      - "dp jadvali n x n bo'lib, har bir katagi O(1) vaqtda to'ldirib chiqiladi"
     answer: 1
     explain: "Ikki qism daraxtni birlashtirish uchun o'lchamlar ko'paytmasi amal kerak: bu birinchi qism daraxtdan ikkinchisigacha har bir tugun juftligini bir marta ko'rish demak. Har bir juftlik faqat o'z ajdodida ko'riladi, shuning uchun yig'indi n ta tugundan tanlangan juftliklar sonidan oshmaydi. j bo'yicha cheklov size ga qirqilishi shart, aks holda O(n^3) bo'lib ketadi."
 task:

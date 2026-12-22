@@ -20,50 +20,50 @@ sources:
 quiz:
   - q: "C dasturi `syscall(SYS_write, 99, buf, 6)` ni chaqirdi (99 - ochilmagan file descriptor). Raw kernel qaytishi va glibc `syscall()` funksiyasining natijasi qanday?"
     options:
-      - "Kernel `-1` qaytaradi va `errno` ni o'zi o'rnatadi, glibc hech narsa qilmaydi"
-      - "Kernel `0` qaytaradi, xato faqat `errno` da bo'ladi"
-      - "Kernel `rax` da `-9` (`-EBADF`) qaytaradi; glibc buni `-1` ga va `errno = EBADF` ga aylantiradi"
-      - "Kernel `SIGSEGV` yuboradi"
+      - "Kernel `-1` qaytaradi va user space'dagi `errno` ni o'zi yozadi, glibc qiymatni o'zgartirmaydi"
+      - "Kernel `0` qaytaradi va xatoni faqat `errno` ga yozadi, glibc esa shunga qarab `-1` beradi"
+      - "Kernel `-9` (`-EBADF`) qaytaradi, glibc esa uni `-1` qiymat va `errno = EBADF` ga aylantiradi"
+      - "Kernel jarayonga `SIGSEGV` yuboradi, glibc signalni ushlab, `-1` va `errno = EBADF` qaytaradi"
     answer: 2
     explain: "System call'ning o'zi (raw) xatoni manfiy son, `-errno`, sifatida `rax` da beradi (`-4095..-1` oralig'i xato hisoblanadi). `errno` o'zgaruvchisi va `-1` qaytish qiymati - user space kutubxonasining qulayligi: wrapper manfiy qiymatni musbatga o'girib `errno` ga yozadi. Bu darsdagi C misolida ham raw natija `-9` bo'ldi."
   - q: "Node.js dasturi siklda `Date.now()` ni 1 000 000 marta chaqirdi. `strace -c -f` natijasida `clock_gettime` qatori umuman yo'q. Nima uchun?"
     options:
-      - "Bu chaqiruvlar vDSO orqali user space'da bajarildi: kernel'ga o'tish bo'lmadi, shuning uchun strace ularni ko'rmaydi"
-      - "Node.js vaqtni kernel'dan so'ramaydi, o'zi hisoblaydi"
-      - "strace faqat birinchi 1000 chaqiruvni yozadi"
-      - "Vaqt faqat `futex` orqali olinadi"
+      - "Chaqiruvlar vDSO orqali user space'da bajarilgan: kernel'ga o'tilmagani uchun strace ko'rmaydi"
+      - "Node.js vaqtni kernel'dan so'ramaydi: ishga tushgandagi vaqtga CPU sikllarini qo'shib boradi"
+      - "strace bir xil chaqiruvlarni filtrlaydi: `-c` jadvalida millionlab takrorlar yashirib qo'yiladi"
+      - "Node.js'da vaqt `futex` orqali olinadi, shuning uchun jadvalda faqat `futex` qatori ko'payadi"
     answer: 0
     explain: "vDSO kernel xaritalagan kichik kutubxona bo'lib, vaqt ma'lumotini jarayon o'qiy oladigan xotirada saqlaydi: `clock_gettime` oddiy funksiya chaqiruvi va bir necha xotira o'qishiga aylanadi. vdso(7) ham, o'lchovimiz ham buni tasdiqlaydi: vDSO funksiyalari strace va seccomp'ga ko'rinmaydi. Natijada Node.js'da 1M `Date.now()` jami 727 ta system call bilan tugadi (ishga tushish va thread'lar), ularning birortasi `clock_gettime` emas."
   - q: "Production serveriga `strace -p <pid>` ulanganingizdan keyin servis kutilmaganda deyarli to'xtab qoldi. Nega va nima qilish kerak?"
     options:
-      - "strace jarayonni to'xtatmaydi, sabab ilovaning o'zida"
-      - "Hamma `strace` buyruqlari kernel'ni qayta ishga tushiradi"
-      - "strace log faylni diskka yozgani uchun disk to'ladi, shuning uchun faqat `-o /dev/null` ishlating"
-      - "strace `ptrace` bilan har system call'da jarayonni kirishda va chiqishda to'xtatib, tracer'ga o'tadi: o'lchovda 2M chaqiruv 0.2 s o'rniga 37 s oldi. Qisqa vaqtga, `-e trace=` filtri bilan ishlating yoki `perf trace`/`bpftrace` kabi arzonroq vositani tanlang"
+      - "strace jarayonga ta'sir qilmaydi, sabab ilovaning o'zida: uzib, ilova loglarini tekshirish kerak"
+      - "strace kernel'ning hamma jarayonlarini kuzatadi: `-p` o'rniga `-f` bilan ulanish kerak edi"
+      - "strace logni sinxron yozgani uchun sekinlashtiradi: chiqishni `-o /dev/null` ga yo'naltirish kifoya"
+      - "`ptrace` har syscall'da jarayonni to'xtatadi: qisqa, filtr bilan yoki `perf trace` ishlating"
     answer: 3
-    explain: "Har chaqiruvda ikkita to'xtash (kirish va chiqish) va tracer jarayoniga context switch bor; chaqiruv ko'p servisda sekinlashish katta bo'ladi. Natijani faylga yozish bunga sezilarli ta'sir qilmaydi. Muammo ptrace mexanizmining o'zida, shuning uchun filtr yoki boshqa vosita kerak (perf, eBPF: 13-modul)."
+    explain: "`strace` `ptrace` mexanizmidan foydalanadi: har system call'da jarayon kirishda va chiqishda to'xtaydi va tracer'ga context switch bo'ladi. O'lchovda 2M chaqiruv 0.2 s o'rniga 37 s oldi. Natijani faylga yozish bunga sezilarli ta'sir qilmaydi. Shuning uchun qisqa vaqtga, `-e trace=` filtri bilan ishlating yoki `perf trace`, `bpftrace` kabi arzonroq vositani tanlang (13-modul)."
   - q: "Konteynerdagi dastur logida `Function not implemented` (`ENOSYS`) va `strace` da `syscall_0x1b3(...) = -1 ENOSYS` ko'rindi. Bu nimani anglatadi?"
     options:
-      - "Dastur o'zida bo'lmagan funksiyani chaqirgan, kernel bilan aloqasi yo'q"
-      - "Jarayon kernel tanimaydigan raqamli system call'ni chaqirdi: kernel yoki konteyner filtri (seccomp) bu chaqiruvni amalga oshirmagan, masalan yangi syscall eski kernel'da"
-      - "Jarayonga ruxsat yo'q (permission denied)"
-      - "Fayl topilmadi"
+      - "Dastur o'z kutubxonasida yo'q funksiyani chaqirgan: bu linker xatosi, kernel bilan aloqasi yo'q"
+      - "Kernel yoki seccomp filtri bu raqamdagi system call'ni tanimaydi yoki amalga oshirmagan"
+      - "Jarayonda bu system call uchun huquq yo'q: `ENOSYS` permission denied'ning boshqa nomi"
+      - "Chaqiruvga berilgan yo'ldagi fayl topilmadi: `strace` nomni bilmagani uchun raqam yozadi"
     answer: 1
     explain: "Kernel noma'lum raqam uchun `-ENOSYS` qaytaradi (kernel hujjatidagi dispatch shabloni ham natijani shu qiymatdan boshlaydi). `strace` chaqiruv nomini bilmasa `syscall_0xNNN` deb yozadi. Ruxsat yo'qligi `EPERM`/`EACCES`, fayl yo'qligi `ENOENT` bo'lardi. Yangi syscall (`clone3`, `io_uring_*`) eski host kernel'da yoki cheklovchi konteyner profilida shunday ko'rinadi."
   - q: "x86-64 da system call argumentlari qaysi registrlarda uzatiladi va nega 4-argument `rcx` emas, `r10`da?"
     options:
-      - "`rdi, rsi, rdx, rcx, r8, r9`, chunki kernel ham oddiy C chaqiruv konvensiyasidan foydalanadi"
-      - "Hamma argument stack'da uzatiladi"
-      - "`rdi, rsi, rdx, r10, r8, r9`: `syscall` instruksiyasining o'zi `rcx` ga qaytish manzilini, `r11` ga flag'larni yozadi, shuning uchun to'rtinchi argument `r10` ga o'tkazilgan"
-      - "`rax, rbx, rcx, rdx, rsi, rdi`: eski 32-bit tartib"
+      - "`rdi, rsi, rdx, rcx, r8, r9`: kernel ham oddiy C funksiya chaqiruvi konvensiyasini qo'llaydi"
+      - "Hammasi stack'da: `rcx` va `r10` faqat stack ko'rsatkichini saqlash uchun ishlatiladi, xolos"
+      - "`rdi, rsi, rdx, r10, r8, r9`: `syscall` instruksiyasi `rcx` ga qaytish manzilini yozib yuboradi"
+      - "`rax, rbx, rcx, rdx, rsi, rdi`: `rcx` band emas, `r10` esa system call raqami uchun ajratilgan"
     answer: 2
     explain: "man syscall(2) x86-64 uchun `rdi rsi rdx r10 r8 r9` jadvalini beradi (`rax` - raqam va natija). `syscall` instruksiyasi `rcx` va `r11` ni buzadi (ABI qo'llanmasi A.2), shuning uchun oddiy funksiya konvensiyasidagi `rcx` o'rniga `r10` ishlatiladi; glibc wrapper `rcx` ni `r10` ga ko'chiradi. Eski 32-bit `int $0x80` boshqa registrlardan (`ebx, ecx, edx...`) foydalanadi."
   - q: "`strace -c` jadvalida `futex` vaqtning 74% ini, `epoll_pwait` 18% ini egallagan. Servis sekin deb o'ylaysizmi?"
     options:
-      - "Ha: `futex` va `epoll_pwait` bottleneck, ularni optimallashtirish kerak"
-      - "Bu `seconds` ustuni chaqiruv ichida o'tgan, ko'pincha kutish (bloklanish) vaqtini ham o'z ichiga oladi: bo'sh turgan thread'lar `futex` va `epoll_pwait` da uxlaydi, bu CPU ishi emas. Avval chaqiruv ichida CPU yoki kutish ekanini ajrating"
-      - "Bu jadval faqat xatolarni hisoblaydi"
-      - "74% degani 74% CPU yuklanishi"
+      - "Ha: `futex` va `epoll_pwait` CPU'ning 92% ini yeyapti, birinchi navbatda shularni optimallashtirish kerak"
+      - "Xulosa erta: bu vaqt asosan kutish bo'lishi mumkin, CPU ishi ekanini alohida tekshirish kerak"
+      - "Xulosa erta: jadval faqat xato bilan tugagan chaqiruvlar vaqtini yig'adi, muvaffaqiyatlisini emas"
+      - "Ha: 74% `futex` degani CPU 74% yuklangan va thread'lar lock uchun aylanib (spin) turibdi"
     answer: 1
     explain: "`strace -c` chaqiruv ichida o'tgan vaqtni yig'adi, jumladan kutishni. Node.js'da ishchi thread'lar `futex` da, event loop `epoll_pwait` da tinch kutadi: bu yuqori foiz sog'lom ishlashning belgisi bo'lishi mumkin. Real qiymatni `strace -c -w` (wall clock) bilan va CPU vaqtini `pidstat`, `perf` bilan solishtiring."
 task:

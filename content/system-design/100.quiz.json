@@ -22,10 +22,10 @@
     {
       "q": "URL frontier dagi back queue larning asosiy vazifasi nima?",
       "options": [
-        "URL larni prioritet bo'yicha saralash",
-        "Har biri bitta host URL larini saqlab, heap orqali host ga murojaatlar orasidagi pauzani ta'minlash",
-        "Ko'rilgan URL larni dedup qilish",
-        "DNS natijalarini keshlash"
+        "URL larni prioritet bo'yicha saralab, muhimlarini avval yuklash",
+        "Har biri bitta host ni tutib, so'rovlar orasidagi pauzani saqlash",
+        "Ko'rilgan URL larni eslab, bir manzilni qayta yuklamaslikni ta'minlash",
+        "Host larning DNS javoblarini keshlab, resolver yukini kamaytirish"
       ],
       "answer": 1,
       "why": "Front queue lar prioritet, back queue lar politeness uchun."
@@ -49,17 +49,22 @@
     },
     {
       "q": "Ikki sahifa faqat reklama bloki va sana bilan farq qiladi. Qaysi usul ularni takror deb topadi?",
-      "options": ["SHA-256 checksum", "URL normalizatsiya", "Simhash va kichik Hamming masofasi", "Bloom filter"],
+      "options": [
+        "Sahifalarning SHA-256 checksum ini solishtirish",
+        "URL larni normalizatsiya qilib solishtirish",
+        "Simhash va kichik Hamming masofasini qo'llash",
+        "URL larni Bloom filter orqali tekshirib chiqish"
+      ],
       "answer": 2,
       "why": "Checksum bir bayt farqda ham boshqa; simhash o'xshash sahifalarga bir necha bitda farqlanadigan fingerprint beradi."
     },
     {
       "q": "Taqsimlangan frontier ni qanday shardlash politeness ni eng oddiy qiladi?",
       "options": [
-        "URL hash i bo'yicha",
-        "Host bo'yicha - har host faqat bitta frontier tugunida",
-        "Tasodifiy",
-        "Prioritet bo'yicha"
+        "URL hash i bo'yicha: bir host sahifalari tugunlarga teng tarqaladi",
+        "Host bo'yicha: har bir host bitta frontier tugunida turadi",
+        "Tasodifiy: yuk tekislanadi va har tugun pauzani o'zi hisoblaydi",
+        "Prioritet bo'yicha: har daraja alohida frontier tuguniga beriladi"
       ],
       "answer": 1,
       "why": "Host bitta tugunda bo'lsa, pauza va bir vaqtdagi ulanish cheklovi lokal tekshiriladi, taqsimlangan lock kerak emas."
@@ -73,10 +78,10 @@
     {
       "q": "Nega xom sahifalar har biri alohida obyekt emas, katta WARC fayllarda saqlanadi?",
       "options": [
-        "WARC siqilmaydi",
-        "Milliardlab kichik obyekt so'rov narxi va metadata yukini oshiradi; katta fayllar object storage uchun samarali",
-        "Object storage kichik fayllarni qabul qilmaydi",
-        "WARC shifrlangan"
+        "WARC sahifalarni siqmasdan saqlaydi, shu bois parse qilish tezlashadi",
+        "Milliardlab kichik obyekt so'rov narxi va metadata yukini oshiradi",
+        "Object storage 1 MB dan kichik fayllarni qabul qilmaydi, birlashtirish shart",
+        "WARC sahifalarni shifrlaydi, alohida obyektni esa himoyalab bo'lmaydi"
       ],
       "answer": 1,
       "why": "Object storage katta ketma-ket obyektlar bilan arzon va tez ishlaydi; per-request narx va listing kichik obyektlarda qimmat."

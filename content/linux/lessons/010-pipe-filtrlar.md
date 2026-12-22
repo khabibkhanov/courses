@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "CI skriptida `set -o pipefail` yoqilgan va `yes | head -1` buyrug'i `141` bilan tugadi. Nima bo'ldi?"
     options:
-      - "`head` xato bilan chiqdi, chunki bir qator o'qiy olmadi"
-      - "`yes` xotira tugagani uchun o'ldirildi"
-      - "`head` bitta satrni o'qib chiqib ketdi, `yes` esa yopilgan pipe'ga yozganda SIGPIPE (13) oldi va 128 + 13 = 141 bilan tugadi; pipefail buni xato deb hisobladi"
-      - "Pipe to'lib ketdi va kernel jarayonni to'xtatdi"
+      - "`head` bir qatordan keyin EOF kutib xato bilan chiqdi, pipefail shu kodni ko'rsatdi"
+      - "`yes` cheksiz chiqishi bilan xotirani tugatdi va OOM killer uni o'ldirdi: kodi 141"
+      - "`head` chiqib ketgach `yes` SIGPIPE (13) oldi, pipefail esa 141 kodni ko'rsatib berdi"
+      - "Pipe buferi to'lib ketgani uchun kernel `yes` ni SIGTERM bilan to'xtatdi: 128 + 13"
     answer: 2
     explain: "O'quvchisi qolmagan pipe'ga yozuv SIGPIPE beradi, default harakat jarayonni tugatish. Shell signal bilan o'lgan jarayon kodini 128 + signal raqami deb beradi. Odatda pipeline kodi oxirgi buyruqniki (head - 0), pipefail esa noldan farqli eng o'ngdagi kodni qaytaradi. Bu yerda xato yo'q, faqat kutilgan yon ta'sir."
   - q: "`ls *.txt | xargs rm` ikki xabar chiqardi: `rm: cannot remove 'my'` va `rm: cannot remove 'report.txt'`, o'chirishi kerak bo'lgan fayl `my report.txt` edi. Sabab va to'g'ri yo'l?"
     options:
-      - "xargs kirishni bo'shliq va qator oxirida bo'ladi; nomlarni NUL bilan ajrating: `find . -maxdepth 1 -name '*.txt' -print0 | xargs -0 rm`"
-      - "`rm` bo'shliqli nomlarni o'chirmaydi; `rm -f` ishlatish kerak"
-      - "xargs faqat bitta argument beradi; `-P` qo'shish kerak"
-      - "Fayl nomida bo'shliq bo'lishi mumkin emas, nomni o'zgartirish kerak"
+      - "xargs nomni bo'shliqdan ham bo'ladi: `find . -name '*.txt' -print0 | xargs -0 rm`"
+      - "`rm` bo'shliqli nomni ocholmaydi: `ls *.txt | xargs rm -f` bilan majburlash kerak"
+      - "xargs hamma nomni bitta argument qiladi: `ls *.txt | xargs -P 4 rm` kerak"
+      - "`ls` nomlarni qo'shtirnoqsiz beradi: `ls -l *.txt | xargs rm` ishlatish kerak"
     answer: 0
     explain: "xargs kirishni blank (bo'shliq, tab) va yangi qator bo'yicha ajratadi, shuning uchun `my report.txt` ikki argument bo'ladi. `find -print0` va `xargs -0` NUL bayt bilan ajratadi: fayl nomida NUL bo'la olmaydi, shuning uchun ishonchli. `-P` parallellik uchun, ajratishga aloqasi yo'q."
   - q: "`tail -f access.log | grep ' 500 ' | cut -d' ' -f1` uzoq vaqt hech narsa chiqarmaydi, keyin birdan ko'p satr chiqadi. Yechim?"
     options:
-      - "`cut` ni `awk` ga almashtirish"
-      - "`tail -f` o'rniga `tail -F`"
-      - "Pipe hajmini oshirish uchun `ulimit -p`"
-      - "`grep --line-buffered`: grep chiqishi pipe'ga ulanganda blok bo'yicha buferlanadi, har satrni darhol yuborish uchun satr buferiga o'tkazish kerak"
+      - "`cut` chiqishni fayl oxirigacha ushlaydi: uni `awk '{print $1}'` ga almashtirish"
+      - "`tail -f` aylantirilgan faylni yo'qotyapti: uning o'rniga `tail -F` ishlatish"
+      - "Pipe buferi juda kichik: `ulimit -p` bilan uning hajmini kattalashtirish"
+      - "`grep --line-buffered`: grep har satrni buferda ushlamay darhol yuboradi"
     answer: 3
     explain: "Dastur stdout'i terminal bo'lsa satr bo'yicha, pipe yoki fayl bo'lsa katta blok (odatda 4096 bayt) bilan buferlanadi. Zanjir o'rtasidagi grep bufer to'lmaguncha yozmaydi. `--line-buffered` (yoki `stdbuf -oL`) buni almashtiradi. `tail -F` fayl aylantirilganda kuzatishni davom ettiradi, buferlashga aloqasi yo'q."
   - q: "Deploy skriptida `build.sh | tee build.log` bor. `build.sh` xato bilan tugasa ham skript `0` bilan davom etadi. Nega va qanday tuzatiladi?"
     options:
-      - "`tee` har doim xatoni yutadi, uni olib tashlash kerak"
-      - "Pipeline kodi sukut bo'yicha oxirgi buyruqniki (`tee`); `set -o pipefail` yoki `${PIPESTATUS[0]}` bilan birinchi buyruq kodini olish kerak"
-      - "Bash faqat birinchi buyruq kodini qaytaradi, skript to'g'ri"
-      - "`build.sh` xato kodini pipe orqali yuboradi, `tee` esa uni o'qiydi"
+      - "`tee` faylga yozayotib xato kodini 0 ga almashtiradi: uni olib tashlash kerak"
+      - "Pipeline kodi oxirgi buyruqniki (`tee`): `set -o pipefail` kerak"
+      - "`|` chap tomonni subshell'da ishlatadi va uning kodini butunlay yo'qotadi"
+      - "`build.sh` xatoni stderr'ga yozadi: `2>&1` qo'shilsa kod ham saqlanadi"
     answer: 1
     explain: "Pipe faqat stdout baytlarini uzatadi, chiqish kodini emas. Standart qoida: pipeline holati oxirgi buyruqniki. `pipefail` noldan farqli oxirgi kodni qaytaradi, `PIPESTATUS` esa hamma kodlar massivi (13-darsda ham ko'ramiz)."
   - q: "Ishlab chiqaruvchi jarayon 1 GB ma'lumotni pipe'ga yozmoqda, iste'molchi esa har soniyada 1 KB o'qiydi. Operativ xotira sarfi qanday bo'ladi?"
     options:
-      - "Kernel hamma ma'lumotni xotirada saqlaydi, sarf 1 GB'ga yetadi"
-      - "Ma'lumot avtomatik diskka yoziladi"
-      - "Pipe bufer to'lgach (Linux'da 65536 bayt) yozuvchi `write` ichida bloklanadi; iste'molchi o'qigan sari davom etadi, sarf cheklangan"
-      - "Ortiqcha ma'lumot tashlab yuboriladi"
+      - "Kernel o'qilmagan ma'lumotning hammasini RAM'da saqlaydi, sarf 1 GB gacha o'sadi"
+      - "Bufer to'lgach kernel ortiqcha ma'lumotni vaqtinchalik diskka yozib turadi"
+      - "Bufer (65536 bayt) to'lgach yozuvchi bloklanadi, xotira sarfi cheklangan"
+      - "Bufer to'lgach eng eski baytlar tashlab yuboriladi, yozuvchi to'xtamay ishlaydi"
     answer: 2
     explain: "Pipe cheklangan buferga ega va bu tabiiy backpressure (orqaga bosim) beradi: sekin iste'molchi tez yozuvchini to'xtatadi. Ma'lumot hech qachon yo'qolmaydi va diskka yozilmaydi. Fayl oraliq saqlash esa butun ma'lumotni diskda ushlaydi."
   - q: "Log fayldan ko'p uchraydigan IP'larni topmoqchisiz. `cut -d' ' -f1 access.log | uniq -c | sort -rn | head` natijasi soxta ko'rinadi: bir IP bir necha marta, son 1-2. Nima noto'g'ri?"
     options:
-      - "`cut` maydonni noto'g'ri kesadi"
-      - "`sort -rn` faqat 10 qatorni ko'radi"
-      - "`head` oxirgi qatorlarni oladi"
-      - "`uniq` faqat ketma-ket (qo'shni) takrorlarni birlashtiradi; oldin `sort` bilan bir xil IP'larni yonma-yon keltirish kerak"
+      - "`cut` bo'sh joyni ajratgich sifatida ko'rmaydi va IP'ni noto'g'ri joydan kesadi"
+      - "`sort -rn` faqat birinchi 10 qatorni saralaydi, qolganlari tartibsiz qoladi"
+      - "`head` eng katta emas, oxirgi qatorlarni oladi: `tail` bilan almashtirish kerak"
+      - "`uniq` faqat ketma-ket kelgan qo'shni takrorlarni birlashtiradi: undan oldin `sort` kerak"
     answer: 3
     explain: "`uniq` xotirada hamma qatorni saqlamaydi: faqat oldingi qator bilan solishtiradi. Shuning uchun `sort | uniq -c` juftligi klassik. Darsdagi modelda `uniq -c` ni saralanmagan kirishda sinab ko'rdik: bir IP to'rt marta alohida (har safar 1) sanaldi."
 task:

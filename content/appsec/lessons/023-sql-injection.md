@@ -24,42 +24,42 @@ quiz:
     explain: "Natija to'g'ridan-to'g'ri qaytmaydi, ma'lumot ikki holatli javob (topildi yoki yo'q) orqali bitma-bit chiqariladi: bu boolean-based blind. UNION natijani javobga qo'shadi; out-of-band boshqa kanal (masalan, DNS) ishlatadi; ikkinchi tartibli hujum saqlangan qiymat orqali keyinroq ishga tushadi."
   - q: "`pool.query('SELECT * FROM vehicles WHERE plate = $1', [plate])` nega `plate = \"x' OR '1'='1\"` bilan ishlamaydi?"
     options:
-      - "Drayver apostrofni o'chirib tashlaydi"
-      - "Qiymat so'rov matnidan alohida uzatiladi va faqat qiymat sifatida ishlatiladi, SQL sintaksisi sifatida o'qilmaydi"
-      - "PostgreSQL `OR` kalit so'zini bloklaydi"
-      - "Drayver qiymatni hash'laydi"
+      - "Drayver qiymatdagi apostroflarni so'rov ketishidan oldin o'chiradi"
+      - "Qiymat so'rov matnidan alohida boradi va SQL deb o'qilmaydi"
+      - "PostgreSQL qiymat ichidagi `OR` so'zini bloklaydi"
+      - "Drayver qiymatni hash'lab, so'rov matniga qo'yadi"
     answer: 1
     explain: "So'rov matni (struktura) va qiymatlar alohida kanalda boradi. Server strukturani avval tahlil qiladi, qiymat esa tayyor tuzilmaga faqat ma'lumot sifatida joylashadi. Drayver apostrofni o'chirmaydi va hash qilmaydi; kalit so'zlar bloklanmaydi."
   - q: "Mijoz `sort=lastSeen` yuboradi va kod `ORDER BY ${sort}` yasaydi. Qaysi tuzatish yetarli?"
     options:
-      - "`ORDER BY $1` va `[sort]` parametri"
-      - "`sort` ichidagi `'` belgilarini olib tashlash"
-      - "`sort` ni ruxsat etilgan nomlar xaritasi orqali ustun nomiga aylantirish, noma'lum qiymat uchun standart ustun"
-      - "`sort` ni `toLowerCase()` qilish"
+      - "`ORDER BY $1` yozib, `[sort]` ni parametr sifatida uzatish"
+      - "`sort` qiymatidagi barcha `'` va `\"` belgilarini olib tashlash"
+      - "`sort` ni allow-list xaritasi orqali ustunga aylantirish"
+      - "`sort` ni `toLowerCase()` qilib, probellarini olib tashlash"
     answer: 2
     explain: "Ustun nomi parametr bo'la olmaydi: `ORDER BY $1` doimiy qiymat bo'yicha tartiblaydi yoki xato beradi. Apostrofni olib tashlash va lowercase identifikator kontekstida hech narsani yopmaydi. Allow-list nomni kodda yozilgan qiymatlardan tanlaydi."
   - q: "Saqlangan protsedura (stored procedure) ichida `EXECUTE 'SELECT ... WHERE name = ''' || p_name || ''''` yozilgan. Ilova protseduraga parametr bilan murojaat qiladi. Xavfsizmi?"
     options:
-      - "Xavfsiz: ilova parametr ishlatyapti"
-      - "Xavfsiz: saqlangan protsedura har doim xavfsiz"
-      - "Xavfsiz emas: protsedura ichida SQL yana matn qo'shish bilan yig'ilgan, injection bazaning ichida yuz beradi"
-      - "Faqat hujumchi bazaga to'g'ridan-to'g'ri ulansa xavfli"
+      - "Xavfsiz: ilova parametr ishlatgani uchun qiymat SQL'ga aylanmaydi"
+      - "Xavfsiz: saqlangan protsedura kodi oldindan kompilyatsiyalangan"
+      - "Xavfsiz emas: protsedura ichida SQL matn qo'shib yig'ilgan"
+      - "Xavf hujumchi bazaga bevosita ulangan holdagina paydo bo'ladi"
     answer: 2
     explain: "Chegara protsedura ichida: dinamik SQL matni parametr qiymati bilan yig'ilgan. Ilovadagi parametr faqat protseduraga qiymat uzatadi, protsedura ichidagi konkatenatsiyani tuzatmaydi. Protsedura ichida ham parametrlangan dinamik SQL (`USING`) ishlatilishi kerak."
   - q: "Foydalanuvchi ism sifatida `a%` kiritdi va qidiruv `LIKE $1 || '%'` bilan parametrlangan. Natija ko'p ma'lumot qaytardi. Bu SQL injection'mi?"
     options:
-      - "Ha: parametr ishlamadi"
-      - "Yo'q va muammo ham yo'q: LIKE to'g'ri ishlaydi"
-      - "Yo'q: bu SQL sintaksisini o'zgartirmaydi, lekin LIKE wildcard'lari qiymatda ma'noga ega; maqsadga qarab `%` va `_` ni escape qilish kerak"
-      - "Ha: `%` SQL kalit so'zi"
+      - "Ha: parametr ishlamadi va qiymat SQL matniga qo'shilib ketdi"
+      - "Yo'q, muammo ham yo'q: parametr `%` belgisini oddiy matn qiladi"
+      - "Yo'q: SQL o'zgarmaydi, lekin `%` va `_` wildcard bo'lib qoladi"
+      - "Ha: `%` SQL kalit so'zi bo'lgani uchun so'rov strukturasini o'zgartiradi"
     answer: 2
     explain: "Parametr SQL strukturasini himoya qildi, lekin LIKE operatori qiymat ichidagi `%` va `_` ni o'zi talqin qiladi. Bu injection emas, ammo kutilmagan keng qidiruv va resurs sarfiga olib kelishi mumkin. Kerak bo'lsa wildcard'lar escape qilinadi."
   - q: "Ilova bazaga DDL huquqli (CREATE/DROP) rol bilan ulanadi. Parametrlangan so'rovlar bor, faqat bitta eski endpoint'da konkatenatsiya qolgan. Minimal huquq bu yerda nima beradi?"
     options:
-      - "Hujum o'tgan taqdirda zararni cheklaydi (jadvalni o'chirish yoki sxemani o'zgartirish imkoni bo'lmaydi), lekin ma'lumotni o'qishni to'xtatmaydi"
-      - "Konkatenatsiyani to'liq xavfsiz qiladi"
-      - "Hujumni to'xtatadi"
-      - "Hech narsa: huquq SQL injection'ga ta'sir qilmaydi"
+      - "Zararni cheklaydi (DROP bo'lmaydi), lekin o'qishni to'xtatmaydi"
+      - "Konkatenatsiyani xavfsiz qiladi: rol so'rovni tekshiradi"
+      - "Hujumni to'xtatadi: DDL huquqisiz injection ishlamaydi"
+      - "Hech narsa bermaydi: rol huquqi injection'ga ta'sir qilmaydi"
     answer: 0
     explain: "Minimal huquq zarar kattaligini kamaytiradi: oddiy rol DROP qila olmaydi. Lekin SELECT huquqi bo'lsa, injection orqali ma'lumot baribir o'qiladi. Asosiy chora konkatenatsiyani bartaraf etish."
 task:

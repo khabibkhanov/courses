@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Python'da yozilgan test server (socket.socket(), bind, listen, SO_REUSEADDR berilmagan) bir mijozga xizmat qilib, o'zi birinchi yopdi va darhol qayta ishga tushirildi: 'Address already in use'. ss'da shu portda TIME-WAIT yozuvi bor. Nega xuddi shunday Node.js serveri bu xatoni bermaydi?"
     options:
-      - "Node.js server TIME-WAIT holatini kutib turadi va bind'ni qayta urinadi"
-      - "Node.js portni tasodifiy tanlaydi"
-      - "Linux faqat Python socket'lari uchun TIME-WAIT'ni saqlaydi"
-      - "Node.js (libuv) har tinglovchi socket'ga SO_REUSEADDR qo'yadi, TIME-WAIT yozuvi bind'ga to'sqinlik qilmaydi"
+      - "Node.js server TIME-WAIT tugashini ichkarida kutib, bind'ni qayta urinadi"
+      - "Node.js har ishga tushganda bo'sh portni o'zi tanlaydi, shuning uchun to'qnashmaydi"
+      - "Linux TIME-WAIT yozuvlarini blocking socket'lar uchun saqlaydi, Node'niki esa emas"
+      - "Node.js (libuv) har bir tinglovchi socket'ga SO_REUSEADDR ni o'zi avtomatik qo'yadi"
     answer: 3
     explain: "Linux'da TIME-WAIT yozuvi o'z socket'ining reuse bayrog'ini saqlaydi; yangi bind ruxsat berilishi uchun ikkala tomon ham SO_REUSEADDR qo'ygan bo'lishi kerak (socket(7)). Node hujjati barcha net.Socket'larda SO_REUSEADDR yoqilganini aytadi, shuning uchun qayta listen darhol o'tadi. Node kutmaydi va qayta urinmaydi, port ham tasodifiy emas."
   - q: "Ikki jarayon bir portda tinglamoqchi. Ikkalasi ham SO_REUSEADDR qo'ygan, ikkinchisining bind/listen'i EADDRINUSE qaytardi. Nima yetishmaydi?"
@@ -30,34 +30,34 @@ quiz:
     explain: "SO_REUSEADDR faol LISTEN socket bilan to'qnashuvni ruxsat etmaydi. Bir portda bir nechta tinglovchi uchun SO_REUSEPORT kerak: u har socket'da (birinchisida ham) bind'dan oldin o'rnatiladi va jarayonlar bir xil effective UID bilan ishlashi shart. Shundan so'ng yadro kelgan ulanishlarni tinglovchilar orasida taqsimlaydi."
   - q: "3 ta listener reusePort bilan bir portda, 300 ta ulanish keldi: 104, 106 va 90. Nega teng (100/100/100) emas?"
     options:
-      - "Yadro har ulanish uchun 4-tuple hash bo'yicha listener tanlaydi: round-robin emas, shuning uchun taqsimot taxminiy tekis, aniq teng emas"
-      - "Uchinchi listener sekinroq ishlagani uchun yadro unga kamroq beradi"
-      - "Node.js ulanishlarni o'zi qayta taqsimlaydi va ba'zilarini yo'qotadi"
-      - "Yadro avval birinchi listener to'lguncha unga yuboradi"
+      - "Yadro listener'ni 4-tuple hash bilan tanlaydi, round-robin emas"
+      - "Uchinchi listener sekinroq ishlagani uchun yadro unga kamroq bergan"
+      - "Node.js ulanishlarni o'zi qayta taqsimlab, ba'zilarini kechiktirgan"
+      - "Yadro avval birinchi listener navbati to'lguncha unga yuborib turgan"
     answer: 0
     explain: "Hash natijasi ulanishning manba porti va manzillariga bog'liq, shuning uchun har ulanish mustaqil tanlanadi. Yadro listener'ning yuklanishini hisobga olmaydi (BPF dastur bilan o'zgartirish mumkin). Yig'indi 300: ulanish yo'qolmagan."
   - q: "Server 5000 bayt yozib, SO_LINGER (l_onoff=1, l_linger=0) bilan close() qildi. Klient o'qiganda nima ko'radi va server tomonda TIME_WAIT bo'ladimi?"
     options:
-      - "FIN, keyin EOF; server tomonda TIME_WAIT bo'ladi"
-      - "RST: klient ConnectionResetError oladi, server tomonda TIME_WAIT qolmaydi"
-      - "close() 0 soniya bloklanadi, keyin odatdagi yopish"
-      - "Hech narsa bo'lmaydi, chunki l_linger=0 parametrni o'chiradi"
+      - "FIN, keyin 5000 bayt va EOF; server tomonda odatdagi TIME_WAIT bo'ladi"
+      - "RST: klient ConnectionResetError oladi, serverda TIME_WAIT qolmaydi"
+      - "close() ma'lumot ketguncha bloklanadi, keyin FIN bilan odatdagi yopish"
+      - "l_linger=0 linger'ni o'chiradi: close() fonda yuboradi, TIME_WAIT qoladi"
     answer: 1
     explain: "l_onoff=1 va l_linger=0 close()'ni abort'ga aylantiradi: FIN o'rniga RST ketadi, yuborilmagan ma'lumot tashlanadi. Shu mashinada tcpdump faqat Flags [R.] ni ko'rsatdi, ss'da TIME_WAIT yo'q. RFC 9293 reset yuborgan tomon TIME-WAIT'ga o'tishini tavsiya etadi, lekin Linux o'lchovda bunday qilmadi."
   - q: "Klient javobni sekin o'qiydi, serverning yuborish buferi to'la. Server blocking socket'da SO_LINGER (1, 2) qo'yib close() chaqirdi. Nima kuzatiladi?"
     options:
-      - "close() darhol qaytadi, ma'lumot fonda yuboriladi"
-      - "close() ma'lumot yuborilguncha cheksiz bloklanadi"
-      - "close() 2 soniya atrofida bloklanadi va timeout tugagach qaytadi; ma'lumot hali yuborilmagan bo'lishi mumkin"
-      - "close() EBADF qaytaradi"
+      - "close() darhol qaytadi, kernel esa qolgan ma'lumotni fonda yuborib tugatadi"
+      - "close() buferdagi hamma ma'lumot yetkazilmaguncha cheksiz bloklanib turadi"
+      - "close() taxminan 2 soniya bloklanadi, ma'lumot yuborilmagan qolishi mumkin"
+      - "close() buferni to'la ko'rib, darhol EBADF xatosini qaytaradi va RST yuboradi"
     answer: 2
     explain: "socket(7): linger yoqilganda close navbatdagi ma'lumot yuborilguncha yoki timeout'gacha qaytmaydi. Shu mashinada o'lchandi: close() 2.03 s bloklandi. Undan keyin socket orphan sifatida FIN-WAIT-1 holatida qoldi va Send-Q'da 3.8 MB ma'lumot turardi (persist timer): ya'ni timeout ma'lumotni bekor qilmadi. Aniq xatti-harakat OS ga bog'liq, shuning uchun bu o'lchovga tayanib ishonchlilik kafolati qurmang."
   - q: "Kubernetes pod'ining SIGTERM handler'i faol ulanishlarga javob yozib, so'ng process.exit() qiladi. Ba'zi klientlar javobning oxirini olmay ECONNRESET oladi. Qaysi yondashuv sababga mos?"
     options:
-      - "reusePort yoqish: yangi ulanishlar boshqa listener'ga o'tadi va eskilari tugaydi"
-      - "SO_REUSEADDR ni o'chirish"
-      - "socket.end() qilib, klient yopguncha (yoki timeout) kutish, keyin destroy; resetAndDestroy faqat zarur bo'lganda"
-      - "SO_LINGER (1, 0) qo'yish: shunda ma'lumot albatta yetib boradi"
+      - "reusePort yoqish: yangi listener ochilib, eski ulanishlar javobni oxirigacha oladi"
+      - "SO_REUSEADDR ni o'chirish: port bo'shamaguncha jarayon javobni yuborib tugatadi"
+      - "socket.end() qilib, klient yopishini (yoki timeout'ni) kutish, keyin chiqish"
+      - "SO_LINGER (1, 0) qo'yish: close() ma'lumot yetib borguncha kutib turadigan bo'ladi"
     answer: 2
     explain: "Kutilmagan RST klientning o'qilmagan buferini tashlashi mumkin (RFC 9112 9.6 aynan shu TCP reset muammosini tasvirlaydi). To'g'ri usul: yozishni tugatib half-close (FIN) qilish va klient yopishini kutish. SO_LINGER (1, 0) aksincha, RST yuboradi va yuborilmagan ma'lumotni tashlaydi. reusePort va SO_REUSEADDR portni egallashga tegishli, ulanishning yopilish tartibiga emas."
 task:

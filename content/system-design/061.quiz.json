@@ -4,21 +4,21 @@
     {
       "q": "UUIDv7 ning RFC 9562 bo'yicha tuzilishi qaysi?",
       "options": [
-        "122 bit tasodif va 6 bit versiya/variant",
-        "48 bit Unix millisekund vaqt, 4 bit versiya, 12 bit rand_a, 2 bit variant, 62 bit rand_b",
-        "41 bit vaqt, 10 bit mashina, 12 bit ketma-ketlik",
-        "60 bit vaqt (100 ns) va 48 bit MAC manzil"
+        "122 bit kriptografik tasodifiy qiymat, qolgan 6 bit versiya va variant",
+        "48 bit ms vaqt, 4 bit versiya, 12 bit rand_a, 2 bit variant, 62 bit rand_b",
+        "Ishora biti, 41 bit ms vaqt, 10 bit mashina ID va 12 bit ketma-ketlik raqami",
+        "60 bit vaqt (100 ns birlikda), versiya, variant, clock sequence va 48 bit MAC"
       ],
       "answer": 1,
-      "why": "Vaqt eng katta bitlarda bo'lgani uchun UUIDv7 taxminan vaqt bo'yicha tartiblanadi. Uchinchi variant Snowflake, to'rtinchisi UUIDv1."
+      "why": "Vaqt eng katta bitlarda bo'lgani uchun UUIDv7 taxminan vaqt bo'yicha tartiblanadi. 41 bit vaqt va mashina ID'li tuzilish Snowflake, 60 bit vaqt va MAC manzilli tuzilish esa UUIDv1."
     },
     {
       "q": "Cybertec sinovida UUIDv4 indeksi bo'yicha COUNT taxminan 2 baravar sekin, UUIDv7 esa deyarli bigint tezligida. Asosiy sabab nima?",
       "options": [
-        "UUID 16 bayt, bigint 8 bayt",
-        "UUIDv4 tasodifiy bo'lgani uchun ma'lumot locality'si yo'q va juda ko'p buffer murojaati kerak bo'ladi",
-        "UUIDv7 siqilgan holda saqlanadi",
-        "PostgreSQL UUIDv4 ni qo'llab-quvvatlamaydi"
+        "UUID 16 bayt, bigint 8 bayt: indeks hajmi ikki baravar kattalashadi",
+        "UUIDv4 tasodifiy: locality yo'qligi sabab buffer murojaati juda ko'p",
+        "UUIDv7 indeksi siqib saqlanadi, shuning uchun u ancha kichik bo'ladi",
+        "PostgreSQL UUIDv4'ni matn sifatida saqlab, sekin taqqoslaydi"
       ],
       "answer": 1,
       "why": "UUIDv4 va UUIDv7 indekslari bir xil hajmda (301 MB), lekin UUIDv4 ~8.5 million buffer hit talab qilgan. Muammo hajmda emas, tasodifiylikda."
@@ -38,10 +38,10 @@
     {
       "q": "Node.js API Snowflake ID'ni JSON'da son sifatida qaytaradi: 1830472948573462528. Brauzerdagi JS klient nimani ko'radi?",
       "options": [
-        "Aynan shu sonni",
-        "Xato, JSON.parse ishlamaydi",
-        "Yaxlitlangan boshqa sonni, chunki Number faqat 2^53 - 1 gacha butun sonlarni aniq ifodalaydi",
-        "Satrni"
+        "Aynan shu sonni, chunki JSON sonlari istalgan aniqlikda o'qiladi",
+        "Xatoni: `JSON.parse` 2^53 dan katta sonni o'qiy olmaydi",
+        "Yaxlitlangan boshqa sonni, chunki Number aniqligi yetmaydi",
+        "Aniq qiymatli BigInt'ni, chunki `JSON.parse` turni o'zi tanlaydi"
       ],
       "answer": 2,
       "why": "2^53 - 1 ≈ 9 x 10^15, bu ID undan katta. JSON.parse jimgina yaxlitlaydi. Discord shu sababli snowflake'larni satr sifatida beradi."
@@ -49,10 +49,10 @@
     {
       "q": "Snowflake generatori ishlayotgan serverda NTP soatni 200 ms orqaga surdi. Generator hech narsa qilmasa, qanday xavf bor?",
       "options": [
-        "Xavf yo'q, ketma-ketlik maydoni himoya qiladi",
-        "Oldin berilgan millisekund qayta kelib, bir xil worker va ketma-ketlik bilan takroriy ID yaratilishi mumkin",
-        "ID'lar manfiy bo'lib qoladi",
-        "Faqat tartib biroz buziladi"
+        "Xavf yo'q: ketma-ketlik maydoni soat o'zgarishidan himoya qiladi",
+        "Avvalgi millisekund qaytib kelib, takroriy ID yaratilishi mumkin",
+        "Vaqt maydoni ishora bitiga toshib, ID'lar manfiy bo'lib qoladi",
+        "Faqat tartib biroz buziladi, noyoblik worker ID tufayli saqlanadi"
       ],
       "answer": 1,
       "why": "Vaqt + worker + ketma-ketlik kombinatsiyasi takrorlanishi mumkin. Generator soat orqaga ketganini aniqlab, kutishi yoki rad etishi kerak."
@@ -60,10 +60,10 @@
     {
       "q": "Stream processor at-least-once bilan ishlaydi va qayta ishlashda bir xil yoqilg'i to'kib olish hodisasini ikki marta chiqarishi mumkin. Qaysi ID strategiyasi dublikat ogohlantirishni oldini olishga yordam beradi?",
       "options": [
-        "Har safar yangi UUIDv4",
-        "Har safar yangi UUIDv7",
-        "Deterministik ID, masalan device_id + event_type + start_time asosidagi UUIDv5",
-        "bigserial"
+        "Har chiqarishda yangi tasodifiy UUIDv4 yaratib, hodisaga biriktirish",
+        "Har chiqarishda vaqt bo'yicha tartiblanadigan yangi UUIDv7 yaratish",
+        "`device_id`, `event_type`, `start_time`'dan deterministik UUIDv5 ID yasab olish",
+        "Hodisani `bigserial` PK bilan yozib, har insertga navbatdagi raqamni berish"
       ],
       "answer": 2,
       "why": "Bir xil kirish ma'lumotidan bir xil ID chiqadi, shuning uchun qayta ishlangan hodisa unique cheklov yoki upsert bilan dublikat sifatida aniqlanadi."
@@ -71,10 +71,10 @@
     {
       "q": "Kuniga 864 million GPS nuqta saqlanadi. Har nuqtaga UUID PK qo'shish faqat ID ustuni uchun kuniga qancha joy oladi va muqobil nima?",
       "options": [
-        "~1.4 GB; muqobil yo'q",
-        "~13.8 GB; muqobil - tabiiy kalit (device_id, recorded_at), u dublikatni ham aniqlaydi",
-        "~138 GB; muqobil - Snowflake",
-        "~13.8 MB; ahamiyatsiz"
+        "~1.4 GB; time-series'da bundan boshqa muqobil yo'q",
+        "~13.8 GB; tabiiy kalit (device_id, recorded_at)",
+        "~138 GB; muqobil sifatida 8 baytlik Snowflake ID",
+        "~13.8 MB; hajm arzimas, muqobil izlash shart emas"
       ],
       "answer": 1,
       "why": "864 x 10^6 x 16 B ≈ 13.8 GB. Time-series uchun tabiiy kalit ham joy tejaydi, ham treker qayta yuborgan nuqtalarni deduplikatsiya qiladi."
@@ -82,10 +82,10 @@
     {
       "q": "UUIDv7 ID'lari ikki turli serverda yaratilgan. A serverda B dan keyinroq yaratilgan ID B nikidan kichik chiqdi. Bu mumkinmi?",
       "options": [
-        "Yo'q, UUIDv7 qat'iy global tartib kafolatlaydi",
-        "Ha: monotonlik faqat bitta generator ichida; serverlar orasida soat farqi va bir millisekund ichidagi tasodif tartibni buzishi mumkin",
-        "Faqat UUIDv4 da mumkin",
-        "Faqat kabisa soniyasida mumkin"
+        "Yo'q: UUIDv7 barcha serverlar orasida qat'iy global tartibni kafolatlaydi",
+        "Ha: monotonlik faqat bitta generator ichida, serverlar soati esa farqli",
+        "Yo'q: farqli serverlarda bunday bo'lishi faqat tasodifiy UUIDv4'ga xos",
+        "Faqat kabisa soniyasida, boshqa paytda vaqt qismi tartibni aniq saqlaydi"
       ],
       "answer": 1,
       "why": "UUIDv7 taxminan vaqt tartibini beradi. Qat'iy global tartib uchun bitta sequence yoki log offset kerak."
@@ -93,10 +93,10 @@
     {
       "q": "Parolni tiklash havolasi uchun token sifatida nima ishlatish to'g'ri?",
       "options": [
-        "UUIDv7, chunki u noyob",
-        "Snowflake ID",
-        "Kamida 128 bit to'liq kriptografik tasodifiy qiymat (masalan 32 bayt), bazada hash ko'rinishida saqlanadi",
-        "Foydalanuvchi ID va vaqt birikmasi"
+        "UUIDv7: u noyob va vaqt bo'yicha tartiblangani uchun bazada tez topiladi",
+        "Snowflake ID: u qisqa, noyob va havola ichida yozishga qulay",
+        "128+ bit kriptografik tasodifiy qiymat, bazada hash'i saqlanadi",
+        "Foydalanuvchi ID va joriy vaqt birikmasining base64 kodlangan ko'rinishi"
       ],
       "answer": 2,
       "why": "UUIDv7 ning bir qismi vaqt, Snowflake esa deyarli to'liq bashorat qilinadi. Maxfiy token to'liq tasodifiy bo'lishi va hash bilan saqlanishi kerak."

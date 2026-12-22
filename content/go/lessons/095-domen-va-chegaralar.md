@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "JSON so'rovda `{}` kelganda DTO'dagi `Liters float64` maydoni 0 bo'ladi, `{\"liters\": 0}` kelganda ham 0. Maydon yo'qligini 0 qiymatdan ajratish uchun nima qilinadi?"
     options:
-      - "Maydonni `*float64` qilib e'lon qilish va nil'ni 'yuborilmagan' deb talqin qilish"
-      - "Maydonga `json:\"liters,omitempty\"` tegi qo'shish"
-      - "Dekoderga `DisallowUnknownFields` o'rnatish"
-      - "Qiymatni string sifatida qabul qilib, keyin parse qilish"
+      - "Maydonni `*float64` qilib, nil'ni 'yuborilmagan' deb olish"
+      - "Maydonga `json:\"liters,omitempty\"` tegini qo'shib qo'yish"
+      - "Dekoderda `DisallowUnknownFields` rejimini yoqib qo'yish"
+      - "Maydonni `string` qilib, keyin `strconv` bilan songa o'girish"
     answer: 0
     explain: "Ko'rsatkich nil bo'lsa maydon kelmagan, nil bo'lmasa qiymat kelgan (nol bo'lsa ham). `omitempty` faqat encode paytida ta'sir qiladi, `DisallowUnknownFields` noma'lum kalitlarni rad etadi, lekin yo'q maydonni ajratmaydi. String yo'li ishlaydi, lekin keraksiz murakkab."
   - q: "`json.Unmarshal` ma'lumotni `map[string]any` ichiga o'qiganda `{\"odometer\": 9007199254740993}` qiymati qanday bo'ladi?"
     options:
-      - "int64 sifatida aniq saqlanadi"
-      - "string sifatida saqlanadi"
-      - "Xato qaytariladi, chunki son juda katta"
-      - "float64 bo'ladi va oxirgi raqam yo'qoladi (9.007199254740992e+15)"
+      - "`int64` bo'ladi va qiymat oxirgi raqamigacha aniq saqlanadi"
+      - "`json.Number` bo'ladi va asl matn o'zgarishsiz saqlanadi"
+      - "`Unmarshal` xato qaytaradi, chunki son 2^53 dan katta"
+      - "`float64` bo'ladi va oxirgi raqam aniqligi yo'qoladi"
     answer: 3
     explain: "any ichiga o'qilgan JSON sonlari float64 bo'ladi va 2^53 dan katta butun sonlar aniqligini yo'qotadi. Tuzatish: aniq int64 maydonli struct yoki Decoder.UseNumber. Dars namunasida uchala variant ham ishga tushirilgan."
   - q: "Servis `fmt.Errorf(\"%w: %w\", ErrDuplicate, pgErr)` qaytardi. Handler `errors.Is(err, ErrDuplicate)` va `errors.As(err, &pe)` ni tekshirsa nima bo'ladi?"
@@ -40,26 +40,26 @@ quiz:
     explain: "Go 1.20 dan fmt.Errorf bir nechta %w ni qabul qiladi va natija ikkala xatoni ham o'raydi; errors.Is va errors.As ikkalasini ham topadi. Shuning uchun domen xatosini saqlab, asl sababni logga yo'qotmasdan olib o'tish mumkin."
   - q: "Handler ichki xatoda mijozga `err.Error()` matnini yozdi: `record broken-1: pg: 08006 connection failure`. Bunda asosiy muammo nima?"
     options:
-      - "Xabar ingliz tilida yozilgan"
-      - "Ichki tuzilma (baza turi, xato kodi) tashqariga sizadi va hujumchiga ma'lumot beradi; mijozga umumiy xabar, logga to'liq sabab berilishi kerak"
-      - "HTTP 500 status faqat JSON bilan qaytariladi"
-      - "Xabarda ikki nuqta ishlatilgan"
+      - "Xato matni ingliz tilida, mijoz uni foydalanuvchiga ko'rsata olmaydi"
+      - "Ichki tafsilot (baza turi, xato kodi) tashqariga sizib chiqadi"
+      - "Matnda request id yo'q, shuning uchun mijoz so'rovni qayta yubora olmaydi"
+      - "`err.Error()` goroutine'lar uchun xavfsiz emas va data race beradi"
     answer: 1
     explain: "Pastki qatlam xabarlari tashqi shartnomaning bir qismi emas: ular tuzilmani oshkor qiladi va o'zgarganda mijozlarni buzadi. Chegara ichki xatoni log qiladi (request id bilan), mijozga esa barqaror, umumiy xabar qaytaradi."
   - q: "Quyidagi kod xatoni qanday tasniflaydi: `if strings.Contains(err.Error(), \"duplicate\") { return 409 }`. Nima uchun bu yomon?"
     options:
-      - "strings.Contains Go'da xato matni bilan ishlamaydi"
-      - "Hech qanday kamchiligi yo'q, bu eng tez yo'l"
-      - "Xabar matni shartnoma emas: drayver yoki til o'zgarsa, o'ralgan xabarda matn boshqacha bo'lsa tasnif jimgina buziladi; errors.Is/As tipga tayanadi"
-      - "Faqat nil xatolarda panic beradi"
+      - "`strings.Contains` `%w` bilan o'ralgan xatoning ichki sababini ko'rmaydi"
+      - "Kamchiligi yo'q: matn tekshiruvi `errors.Is` kabi ishonchli va tez"
+      - "Xato matni shartnoma emas: matn o'zgarsa, tasnif jimgina buzilib qoladi"
+      - "`err.Error()` har chaqiruvda yangi satr ochib, 409 ni sekinlashtiradi"
     answer: 2
     explain: "Matn bo'yicha tasniflash mo'rt: xabarni tahrirlash yoki drayverni yangilash 409 ni 500 ga aylantiradi, va buni kompilyator ham, test ham ko'pincha tutmaydi. Sentinel yoki typed xatolar bilan errors.Is/As o'ralgan zanjirda ham ishonchli ishlaydi."
   - q: "`NewLiters(v float64) (Liters, error)` konstruktori nima uchun foydali, `Liters` esa `type Liters float64`?"
     options:
-      - "Kompilyator Liters ga manfiy son tayinlashni taqiqlaydi"
-      - "Liters qiymatini yaratish yagona yo'l orqali o'tadi va servis ichida qiymat allaqachon tekshirilgan deb hisoblanishi mumkin (aniq tip faqat konvensiya bilan himoyalangan)"
-      - "Konstruktor runtime'da tezroq ishlaydi"
-      - "Go bunday tipni avtomatik JSON'ga aylantira olmaydi"
+      - "Kompilyator `Liters` tipiga manfiy konstanta yoki qiymat berishni taqiqlaydi"
+      - "Tekshiruv bir joyda: servis ichida qiymat tekshirilgan deb olinadi"
+      - "`Liters(v)` konversiyasi endi avtomatik ravishda shu konstruktorni chaqiradi"
+      - "Konstruktorsiz `Liters` tipini `encoding/json` dekod qila olmaydi"
     answer: 1
     explain: "Go'da `Liters(-5)` konversiyasi baribir kompilyatsiya bo'ladi: tip faqat nomlangan chegara, kompilyator diapazonni tekshirmaydi. Himoya konvensiyaga tayanadi: paketdan tashqarida qiymat konstruktor orqali yaratiladi (maydonlar yashirin bo'lsa, struct'da bu majburiy ham bo'ladi). Foyda - tekshiruv bir joyda."
 task:

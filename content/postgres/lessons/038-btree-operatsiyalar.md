@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Indeksda id ustuni bo'yicha WHERE id BETWEEN 1000 AND 2000 so'rovi bajarilmoqda. Scan 1000 qiymatli leaf sahifada boshlandi, keyin nima ro'y beradi?"
     options:
-      - "Har keyingi qiymat uchun qidiruv root'dan qaytadan boshlanadi"
-      - "Scan leaf sahifadagi barcha mos TID'larni bir marta nusxalaydi va sahifa tugagach right-link bo'yicha keyingi leaf'ga o'tadi, yuqori darajalarga qaytmaydi"
-      - "Scan butun leaf darajasini boshidan oxirigacha o'qiydi"
-      - "Scan har safar ota sahifadan keyingi downlink'ni oladi"
+      - "Har keyingi qiymat uchun qidiruv root'dan qaytadan boshlanib, leaf'gacha tushadi"
+      - "Sahifadagi TID'larni nusxalab, right-link bo'ylab keyingi leaf'larga o'tadi"
+      - "Scan leaf darajasini eng chap sahifadan oxirigacha o'qib, shartni filtrlaydi"
+      - "Har leaf tugagach ota sahifaga qaytib, undan keyingi downlink'ni oladi"
     answer: 1
     explain: "Daraxtdan pastga tushish faqat boshlang'ich nuqtani topish uchun. Undan keyin scan faqat leaf darajasida, right-link zanjiri bo'ylab yuradi (orqaga scan uchun left-link). Har sahifada mos elementlar bir martada backend xotirasiga nusxalanadi va sahifa qulfi bo'shatiladi, shu tufayli qulf qisqa ushlanadi."
   - q: "Ketma-ket o'suvchi kalitli (identity, timestamp) indeks 90% zichlikda, tasodifiy kalitli (UUID v4, md5) ikkinchi indeks laboratoriyada 70% atrofida chiqdi. Nega?"
     options:
-      - "Tasodifiy kalitlar uzunroq, shuning uchun har sahifaga kamroq sig'adi"
-      - "Ketma-ket indeks VACUUM bilan avtomatik zichlanadi"
-      - "UUID v4 indeksida fillfactor 70 qo'llanadi"
-      - "Ketma-ket kalit doim eng o'ngdagi sahifa bo'linishiga olib keladi, PostgreSQL bunday bo'lishda chap sahifani fillfactor (90) gacha to'ldirib qoldiradi; tasodifiy kalit sahifalar o'rtasida bo'linadi va bo'lish teng bo'ladi"
+      - "Tasodifiy kalitlar ancha uzunroq, shuning uchun har sahifaga kamroq yozuv sig'adi"
+      - "Ketma-ket kalitli indeksni autovacuum yozuvlarni ko'chirib, muntazam zichlab turadi"
+      - "UUID v4 kabi tasodifiy kalitli indeksga PostgreSQL avtomatik fillfactor 70 qo'llaydi"
+      - "O'ng chetdagi split chapni 90% to'la qoldiradi, o'rtadagi split esa teng bo'ladi"
     answer: 3
     explain: "Eng o'ngdagi sahifa split'ida chap yarmini fillfactor gacha to'ldirib qoldirish maxsus holat, shu tufayli o'suvchi kalitlar zich sahifalar beradi. Tasodifiy joyga tushgan insert sahifani bo'lganda yarmi bo'sh qoladi va keyingi insertlar uni to'ldirguncha yana bo'linadi. Laboratoriyada ikkala indeksda kalit uzunligi bir xil (32 belgi), shuning uchun tasodifiy kalitlar uzunroq degan javob rad etiladi. Fillfactor parametri ikkala indeksda default."
   - q: "20000 qatorli jadvalning 15000 tasi o'chirildi, VACUUM bajarildi. Indeks fayli hajmi o'zgarmadi, bt_multi_page_stats'da 40 ta 'd' sahifa. Nega fayl kichraymadi va bu sahifalar bilan nima bo'ladi?"
     options:
-      - "Bo'sh leaf sahifalar daraxtdan olib tashlanadi (deleted), lekin fayl yangi sahifalar uchun joyni saqlaydi: ular free space map orqali keyinroq, boshqa tranzaksiyalar eski snapshotlardan o'tib bo'lgach, qayta ishlatiladi"
-      - "VACUUM indeks fayliga tegmaydi, 'd' sahifalar shikastlangan"
-      - "VACUUM sahifalarni birlashtiradi, shuning uchun hajm saqlanadi"
-      - "Fayl faqat server qayta ishga tushirilganda kichrayadi"
+      - "Sahifalar daraxtdan chiqarilgan, fayl joyi esa keyin FSM orqali qayta ishlatiladi"
+      - "VACUUM indeks fayliga tegmaydi: 'd' sahifalar shikastlangan va REINDEX talab qiladi"
+      - "VACUUM yarim bo'sh sahifalarni birlashtirib, 'd' sahifalarga ko'chiradi, hajm saqlanadi"
+      - "'d' sahifalar fayldan server qayta ishga tushganda kesiladi, ungacha band turadi"
     answer: 0
     explain: "VACUUM faqat butunlay bo'sh sahifani daraxtdan chiqaradi (half-dead, keyin deleted). Qisman to'lgan sahifalarni birlashtirmaydi. Deleted sahifa darhol ishlatilmaydi, chunki unga hali qidiruv yo'l olgan bo'lishi mumkin: u keyin FSM'ga o'tadi va split uchun qayta ishlatiladi. Fayl o'zi kichrayishi uchun REINDEX kerak. Laboratoriyada qayta insertdan keyin fayl 57 dan 58 sahifagacha o'sdi."
   - q: "Leaf sahifa to'lib, yangi element sig'madi. PostgreSQL 14 va undan keyingi btree'da split'dan oldin qaysi tartibda urinib ko'riladi?"
     options:
-      - "Avval split, split'dan keyin o'chirish"
-      - "Avval deduplication, keyin hech narsa"
-      - "Avval LP_DEAD bilan belgilangan yozuvlarni o'chirish (simple deletion), yordam bermasa bottom-up deletion yoki deduplication, hammasi yordam bermasa page split"
-      - "Avval VACUUM chaqiriladi, so'ng split"
+      - "Avval page split, keyin bo'shagan ikki sahifada LP_DEAD yozuvlarni o'chirish"
+      - "Avval deduplication, u joy ochmasa boshqa urinishlarsiz darhol page split"
+      - "Avval simple deletion, keyin bottom-up yoki dedup, oxirida page split"
+      - "Avval shu indeksga sinxron VACUUM chaqiriladi, u joy ochmasa page split"
     answer: 2
     explain: "README: har doim avval simple deletion ko'riladi, keyin (kontekstga qarab) bottom-up deletion yoki deduplication, va faqat ular joy ochmasa sahifa bo'linadi. VACUUM bu jarayonga qo'shilmaydi: u alohida, keyinroq ishlaydi. Tafsilotlar 39-darsda."
   - q: "Leaf sahifa bo'lindi, lekin server ota sahifaga downlink yozilishidan oldin qulab tushdi. Qayta ishga tushgandan keyin indeks haqida nima to'g'ri?"
     options:
-      - "Yangi o'ng sahifa qidiruvlar uchun baribir topiladi (chap qo'shnisining right-link'i bo'yicha); chap sahifada INCOMPLETE_SPLIT bayrog'i qoladi va yetishmayotgan downlink keyingi insert paytida yaratiladi"
-      - "Indeks yaroqsiz, uni REINDEX qilish shart"
-      - "O'ng sahifadagi yozuvlar yo'qoladi, WAL ularni tiklamaydi"
-      - "Server ishga tushmaydi, chunki split yarim qolgan"
+      - "Yangi sahifa right-link orqali topiladi, downlink keyingi insert'da qo'shiladi"
+      - "Indeks yaroqsiz deb belgilanadi va undan foydalanishdan oldin REINDEX qilish shart"
+      - "O'ng sahifaga ko'chgan yozuvlar yo'qoladi, chunki WAL tugamagan split'ni tiklamaydi"
+      - "Recovery yarim qolgan split'ni orqaga qaytarib, ikki sahifani bittaga birlashtiradi"
     answer: 0
     explain: "Split ikki atomik WAL yozuvi: leaf darajasidagi o'zgarish va ota sahifadagi downlink. Ular orasidagi uzilishdan keyin indeks mantiqan to'g'ri qoladi: Lehman-Yao right-link yo'li sahifani topadi. Chap sahifadagi INCOMPLETE_SPLIT bayrog'i ishni tugatish kerakligini bildiradi; insert uni yo'lida topib tugatadi (qidiruvlar tegmaydi, standby'da yozib bo'lmaydi)."
   - q: "Katta jadvalda ketma-ket (identity) kalitli indeks bor va juda ko'p INSERT keladi. B-tree'ning 'fastpath' optimizatsiyasi bu indeksda nima qiladi?"
     options:
-      - "Qidiruvlarni yo'naltiradigan keshni yangilaydi"
-      - "Hamma sahifalarni bir martada bo'ladi"
-      - "Backend oxirgi insert qilgan eng o'ngdagi leaf sahifaning blok raqamini eslab qoladi va keyingi insertda daraxtni root'dan yurmasdan to'g'ridan-to'g'ri shu sahifani sinab ko'radi; bu faqat daraxt yetarlicha baland (fast root darajasi kamida 2) bo'lganda yoqiladi"
-      - "UNIQUE tekshiruvini o'tkazib yuboradi"
+      - "Qidiruvlar uchun root va internal sahifalarni keshlab, pastga tushishni yo'naltiradi"
+      - "Oldindan bir necha bo'sh sahifa ajratib, keyingi split'larni bir martada bajaradi"
+      - "Eng o'ng leaf'ni eslab qolib, mos insert'ni root'siz to'g'ridan shu yerga qo'yadi"
+      - "Yangi kalit eng kattasi ekanini bilgani uchun UNIQUE tekshiruvini o'tkazib yuboradi"
     answer: 2
     explain: "Fastpath (nbtinsert.c, BTREE_FASTPATH_MIN_LEVEL = 2) ketma-ket o'suvchi kalitlarda daraxtni root'dan yurishni tejaydi: backend eng o'ngdagi leaf'ni keshlab oladi va u hamon eng o'ngdagi hamda yangi kalit shu yerga tegishli bo'lsa to'g'ridan-to'g'ri qo'yadi. Kichik indekslarda yoqilmaydi. Planner bilan aloqasi yo'q: bu btree kodi ichidagi optimizatsiya."
   - q: "EXPLAIN'da `Index Scan Backward` ko'rindi (ORDER BY id DESC LIMIT 10). Bu qanday ishlaydi?"
     options:
-      - "Indeks alohida teskari tartibda qurilgan bo'lishi kerak"
-      - "Scan eng o'ngdagi leaf'dan boshlanadi va chap qo'shni (left-link) bo'ylab orqaga yuradi; btree har sahifada chap havolani saqlagani uchun bu qo'shimcha indeks talab qilmaydi"
-      - "Executor natijani xotirada teskari aylantiradi"
-      - "PostgreSQL har doim ORDER BY DESC uchun Seq Scan va Sort ishlatadi"
+      - "Bunday reja uchun indeks alohida DESC tartibda qurilgan bo'lishi shart"
+      - "O'ng chetdagi leaf'dan boshlab, left-link bo'ylab orqaga qarab yuradi"
+      - "Indeks oldinga o'qiladi, executor esa natijani xotirada teskari aylantiradi"
+      - "Har keyingi kichik qiymat uchun root'dan qaytadan qidiruv boshlanadi"
     answer: 1
     explain: "B-tree har darajani ikki tomonlama bog'langan ro'yxat sifatida saqlaydi, shuning uchun scan ikkala yo'nalishda ham ishlaydi (backward_scan xossasi). ORDER BY ... DESC LIMIT uchun alohida DESC indeks shart emas. Orqaga yurishda split'ga duch kelish murakkabroq (README: chap sahifa bo'linib ketgan bo'lishi mumkin), lekin buni indeks kodi hal qiladi."
 task:

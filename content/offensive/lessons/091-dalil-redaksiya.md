@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Skrinshotda telefon raqami ustidan yarim shaffof marker chizildi. Nega bu yetarli emas?"
     options:
-      - "Marker rangi noto'g'ri"
-      - "Ostidagi piksellar saqlanib qoladi va kontrast o'zgartirilsa o'qilishi mumkin; qiymat to'liq yopilib, rasm yagona qatlamga aylantirilishi kerak"
-      - "Telefon raqami shaxsiy ma'lumot emas"
-      - "Skrinshotga umuman tegib bo'lmaydi"
+      - "Marker rangi noto'g'ri tanlangan: yarim shaffof qora rang raqamni butunlay yo'qotadi"
+      - "Piksellar saqlanib qoladi: qiymatni to'liq yopib, rasmni bitta qatlam qilish kerak"
+      - "Telefon raqami shaxsiy ma'lumot emas, shuning uchun uni yopishning o'ziga hojat yo'q"
+      - "Skrinshot dalil bo'lgani uchun unga umuman tegib bo'lmaydi, raqam ochiq qolishi kerak"
     answer: 1
     explain: "Yarim shaffof belgi ma'lumotni o'chirmaydi. To'liq bo'yab yopish va qatlamlarsiz yangi fayl eksport qilish kerak, keyin natijani tekshirish."
   - q: "Ismlar `[MIJOZ-1]`, `[MIJOZ-2]` bilan almashtirildi va moslik jadvali alohida saqlanadi. NIST SP 800-122 tushunchasida bu nima?"
     options:
-      - "Anonimlashtirilgan ma'lumot"
-      - "Ma'lumot endi hech qanday himoya talab qilmaydi"
-      - "Shifrlangan ma'lumot"
-      - "Qayta identifikatsiya imkoni qolgan de-identifikatsiya; anonimlashtirilgan deyish uchun bog'lovchi kod qolmasligi kerak"
+      - "To'liq anonimlashtirilgan ma'lumot: ismlar matnda yo'q, demak egasini aniqlab bo'lmaydi"
+      - "Shaxsga doir bo'lmagan ma'lumot: u endi hech qanday himoya choralarini talab qilmaydi"
+      - "Shifrlangan ma'lumot: belgilar kalit vazifasini bajaradi, jadval esa shifr algoritmidir"
+      - "De-identifikatsiya: qayta bog'lash imkoni qolgan, shuning uchun anonim emas"
     answer: 3
     explain: "NIST bo'yicha anonymized - de-identified va qayta bog'lash kodi yoki boshqa aloqasi qolmagan ma'lumot. Moslik jadvali bor ekan, jadvalning o'zi sezgir."
   - q: "Telefon raqami o'rniga uning SHA-256 hash'i yozildi. Asosiy zaiflik qaysi?"
     options:
-      - "Telefon raqamlari makoni kichik: barcha nomzodlarni hashlab, qiymatni tiklash mumkin"
-      - "SHA-256 teskarilanadigan shifr"
-      - "Hash juda uzun"
-      - "Hech qanday zaiflik yo'q"
+      - "Raqamlar makoni kichik: nomzodlarni hashlab, qiymatni tiklash mumkin"
+      - "SHA-256 teskarilanadigan shifr, uni kalitsiz ochib olish oson"
+      - "Hash juda uzun bo'lib, hisobotdagi jadvalni o'qishga xalaqit beradi"
+      - "Zaiflik yo'q: SHA-256 bir tomonlama, qiymatni tiklab bo'lmaydi"
     answer: 0
     explain: "Kam entropiyali qiymatning hash'i pseudonim emas: nomzodlarni sinab topiladi. Kalitli HMAC yoki tasodifiy belgi kerak, kalit esa alohida saqlanadi."
   - q: "`pt.report.redact` dan o'tgan matnda haydovchining ismi qoldi. To'g'ri xulosa qaysi?"
     options:
-      - "Ism sir emas"
-      - "Regex'ga asoslangan redaktor faqat o'zi biladigan naqshlarni tutadi; dalilni ruxsat ro'yxati asosida tuzib, qo'lda ham ko'rib chiqish kerak"
-      - "Redaktorni ikki marta ishga tushirish yetadi"
-      - "Hisobotni ingliz tiliga o'girish kerak"
+      - "Ism maxfiy ma'lumot hisoblanmaydi, shuning uchun redaktor uni ataylab qoldirib ketgan"
+      - "Regex redaktori tanish naqshlarni tutadi: ruxsat ro'yxati va qo'lda ko'rish ham kerak"
+      - "Redaktorni ikkinchi marta ishga tushirish kifoya, birinchi o'tishda hammasini tutmaydi"
+      - "Matnni ingliz tiliga o'girish kerak, shunda regex ismlarni ham to'liq taniydigan bo'ladi"
     answer: 1
     explain: "Ism, guvohnoma raqami yoki koordinata umumiy naqshga ega emas. Taqiq ro'yxati hech qachon to'liq bo'lmaydi; faqat kerakli maydonlarni olish ishonchliroq."
   - q: "Asl (redaksiyalanmagan) javob faylini nima qilish to'g'ri, agar u retest yoki nizo uchun kerak bo'lsa?"
     options:
-      - "Hisobot ilovasiga qo'shish"
-      - "Pentester shaxsiy pochtasida saqlash"
-      - "Kelishilgan shifrlangan omborda, cheklangan kirish va muddat bilan saqlash; hisobotga faqat redaksiyalangan nusxa va zarur bo'lsa hash kiradi"
-      - "Darhol o'chirib, hisobotda saqlanganini yozish"
+      - "Faylni hisobot ilovasiga qo'shib, mijozning barcha qabul qiluvchilari ko'ra olishini ta'minlash"
+      - "Faylni nizo chiqishi ehtimoliga qarshi pentesterning shaxsiy pochtasida muddatsiz saqlash"
+      - "Shifrlangan omborda, cheklangan kirish va aniq saqlash muddati bilan tutish"
+      - "Faylni darhol o'chirib tashlab, hisobotda u xavfsiz joyda saqlanayotgan deb yozib qo'yish"
     answer: 2
-    explain: "Asl dalil zarur bo'lsa, u alohida himoyalanadi va shartnomadagi muddatda yo'q qilinadi. Zarur bo'lmasa, umuman yig'ilmaydi."
+    explain: "Asl dalil zarur bo'lsa, u alohida himoyalanadi va shartnomadagi muddatda yo'q qilinadi. Zarur bo'lmasa, umuman yig'ilmaydi. Hisobotga faqat redaksiyalangan nusxa kiradi."
   - q: "PDF hisobotda parol ustiga qora to'rtburchak chizildi. Qabul qiluvchi nimani qila olishi mumkin?"
     options:
-      - "Hech narsa: qora to'rtburchak matnni o'chiradi"
-      - "Faqat chop etganda ko'radi"
-      - "Faqat rasm sifatida ko'radi"
-      - "Matn qatlami qolgani uchun uni belgilab nusxalashi yoki qidirib topishi mumkin"
+      - "Hech narsa qila olmaydi: qora to'rtburchak ostidagi matnni fayldan butunlay o'chiradi"
+      - "Faqat hujjatni chop etgandagina to'rtburchak ostidagi qiymatni ko'ra oladi"
+      - "Faqat PDF faylining parolini buzgandan keyingina chizilgan shaklni olib tashlay oladi"
+      - "Matn qatlami qolgani uchun qiymatni belgilab nusxalashi yoki topishi mumkin"
     answer: 3
     explain: "Shakl chizish matnni fayldan olib tashlamaydi. Qiymat manbadan o'chirilishi va eksportdan keyin fayl matn qidiruvi bilan tekshirilishi kerak."
 task:

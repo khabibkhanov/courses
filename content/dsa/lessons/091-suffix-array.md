@@ -22,26 +22,26 @@ quiz:
     explain: "Suffix'lar: 0 banana, 1 anana, 2 nana, 3 ana, 4 na, 5 a. Tartib: a (5), ana (3), anana (1), banana (0), na (4), nana (2). Qisqa satr o'zining davomidan oldin turadi (a < ana), 'banana' esa 'b' bilan boshlangani uchun 'a...' lardan keyin va 'n...' lardan oldin keladi."
   - q: "Nega P naqshining matndagi barcha uchrashlari suffix array'da ketma-ket joylashadi?"
     options:
-      - "Chunki har uchrash shu pozitsiyadan boshlanuvchi suffix'ning prefiksi P ga teng; leksikografik tartibda bir xil prefiksli satrlar yonma-yon turadi (P dan kichik va P dan katta suffix'lar orasida)"
-      - "Chunki suffix array indekslar bo'yicha tartiblangan"
-      - "Chunki barcha uchrashlar bir-biridan P uzunligicha uzoqlikda"
-      - "Chunki ular bir xil uzunlikdagi suffix'lar"
+      - "Har uchrash P bilan boshlanuvchi suffix: bir xil prefikslilar yonma-yon turadi"
+      - "Suffix array boshlanish indekslari bo'yicha tartiblangani uchun uchrashlar ketma-ket"
+      - "Barcha uchrashlar bir-biridan P uzunligicha masofada bo'lgani uchun ular yonma-yon"
+      - "P ni o'z ichiga olgan suffix'lar bir xil uzunlikda bo'lib, tartibda birga turadi"
     answer: 0
     explain: "Agar ikkita suffix ikkalasi P bilan boshlansa, ularning orasidagi har qanday suffix ham P bilan boshlanadi (tartib birinchi belgilar bo'yicha). Shuning uchun barcha mos suffix'lar bitta uzluksiz bo'lak hosil qiladi va uning chegaralarini binary search topadi. Uchrashlarning uzunliklari yoki orasidagi masofa bunga ta'sir qilmaydi."
   - q: "Prefix doubling ikkinchi kalit sifatida i + len >= n bo'lganda -1 oladi. Nega?"
     options:
-      - "-1 massiv chegarasidan chiqmaslik uchun qo'yiladi, qiymatning ahamiyati yo'q"
-      - "Chunki oxirgi suffix'larning ranki 0"
-      - "Chunki -1 sort funksiyasini tezlashtiradi"
-      - "Suffix tugagan bo'lsa, u boshqa suffix'lardan (bir xil boshlanishda) kichik hisoblanishi kerak: 'a' < 'ab'. -1 hamma haqiqiy rank'lardan kichik"
+      - "Massiv chegarasidan chiqmaslik uchun xolos: o'rniga istalgan boshqa son ham bo'ladi"
+      - "Oxirgi suffix'larning ranki 0 bo'lgani uchun -1 ularni o'zaro teng qilib qo'yadi"
+      - "Manfiy kalit sort funksiyasiga bunday juftliklarni taqqoslamay o'tish imkonini beradi"
+      - "Tugagan suffix kichikroq turishi kerak ('a' < 'ab'), -1 har qanday rank'dan kichik"
     answer: 3
     explain: "Leksikografik tartibda satr o'zining davomidan oldin turadi. Teng boshlanishli ikki suffix'dan qisqasi (o'zini tugatgani) kichik. Ikkinchi kalitga eng kichik qiymatni berish aynan shuni ta'minlaydi. 0 olinsa u haqiqiy rank 0 bilan adashadi va tartib buziladi."
   - q: "n = 200000 uzunlikdagi satr uchun prefix doubling nechta davr (round) bajaradi va nega?"
     options:
-      - "n ta: har davrda bitta suffix tartiblanadi"
-      - "2 ta: birinchi va ikkinchi belgilar yetarli"
-      - "ceil(log2 n) tartibida, ya'ni ~ 18 ta: har davrda tartiblangan prefiks uzunligi ikki baravar oshadi (1, 2, 4, ...) va n ga yetganda hamma suffix farqlanadi"
-      - "n / 2 ta"
+      - "n ta: har davrda bitta suffix o'z yakuniy o'rniga qo'yiladi"
+      - "2 ta: birinchi davr rank beradi, ikkinchisi tenglikni yechadi"
+      - "~18 ta (ceil(log2 n)): prefiks har davrda ikkilanadi"
+      - "~450 ta (sqrt(n)): har davrda prefiks sqrt(n) belgiga uzayadi"
     answer: 2
     explain: "Davr k dan keyin suffix'lar 2^k belgilik prefikslari bo'yicha tartiblangan. 2^k >= n bo'lganda prefikslar butun suffix'ga teng va hammasi farqli. n = 200000 uchun 2^18 = 262144 >= n, demak ko'pi bilan 18 davr (ko'pincha oldinroq to'xtaydi, rank'lar hammasi farqli bo'lganda)."
   - q: "s = \"abab\" ning turli (takrorlanmaydigan) substring'lari soni nechta? (suffix array: [2, 0, 3, 1], LCP: [0, 2, 0, 1])"
@@ -51,13 +51,13 @@ quiz:
       - "7: 10 - (0 + 2 + 0 + 1)"
       - "8: 10 - 2"
     answer: 2
-    explain: "Har suffix o'z prefikslarini beradi: jami n(n + 1)/2 = 10 ta substring (takrorlar bilan). Tartibda qo'shni suffix bilan umumiy LCP uzunlikdagi prefikslar avval sanalgan, shuning uchun ularni ayiramiz: 10 - 3 = 7: a, b, ab, ba, aba, bab, abab. Birinchi variant takrorlarni hisobga olmaydi."
+    explain: "Har suffix o'z prefikslarini beradi: jami n(n + 1)/2 = 10 ta substring (takrorlar bilan). Tartibda qo'shni suffix bilan umumiy LCP uzunlikdagi prefikslar avval sanalgan, shuning uchun ularni ayiramiz: 10 - 3 = 7: a, b, ab, ba, aba, bab, abab. n(n + 1)/2 ning o'zini javob deb olish takrorlarni hisobga olmaydi."
   - q: "10^6 belgili o'zgarmas matnda 10^5 ta turli naqsh so'rovi kelmoqda. Qaysi yondashuv mantiqiy?"
     options:
-      - "Har so'rovga KMP: umumiy O(10^5 * 10^6)"
-      - "Har so'rovga naive qidiruv: u eng kichik xotira ishlatadi, shuning uchun yaxshi"
-      - "Har so'rovga xesh bilan oynalarni solishtirish: tekshiruvsiz ishonchli"
-      - "Matnni bir marta qayta ishlab suffix array qurish (O(n log^2 n) yoki tezroq), keyin har so'rovni O(m log n) da javoblash"
+      - "Har so'rovda KMP: naqshni qayta ishlab, butun matnni O(n + m) da bir marta o'qish"
+      - "Har so'rovda naive qidiruv: qo'shimcha xotira ketmagani uchun u eng tejamli yechim"
+      - "Har so'rovda oynalar xeshini solishtirish: matnni tekshiruvsiz O(1) da javoblaydi"
+      - "Suffix array'ni bir marta qurib, keyin har so'rovga O(m log n) da javob berish"
     answer: 3
     explain: "Matn o'zgarmas va so'rovlar ko'p bo'lsa, narx bir marta to'lanadi va so'rovlar ikkita logarifmik qadamga tushadi. KMP va naive har so'rovda butun matnni o'qiydi (~ 10^11 amal). Xesh variantida har so'rov baribir O(n) va ehtimoliy. Suffix array faqat n ta son saqlaydi."
 task:

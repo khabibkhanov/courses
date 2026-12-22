@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Klasterda `gpu=true:NoSchedule` taint'li node bor. DaemonSet (log agent) template'ida toleration yo'q. Bu node'da agent pod bo'ladimi?"
     options:
-      - "Ha, DaemonSet har doim barcha node'larda pod yaratadi, taint'ni e'tiborsiz qoldiradi"
-      - "Ha, chunki DaemonSet pod'lari `nodeName` ni o'zi qo'yadi va scheduler'dan o'tmaydi"
-      - "Yo'q: DaemonSet'ga avtomatik qo'shiladigan toleration'lar faqat node holati taint'lari uchun (`not-ready`, `unreachable`, `disk-pressure` va hokazo). Maxsus `gpu` taint'i uchun toleration'ni o'zingiz yozasiz"
-      - "Yo'q, DaemonSet taint'li node'larga hech qachon pod yarata olmaydi, hatto toleration bilan ham"
+      - "Ha: DaemonSet har node'da pod yaratadi va taint'larni e'tiborsiz qoldiradi"
+      - "Ha: DaemonSet pod'larga `nodeName`ni o'zi qo'yib, scheduler'ni chetlab o'tadi"
+      - "Yo'q: avtomatik toleration'lar node holati taint'larigagina qo'shiladi"
+      - "Yo'q: DaemonSet taint'li node'ga toleration yozilgan taqdirda ham pod qo'ymaydi"
     answer: 2
-    explain: "DaemonSet controller har node uchun pod yaratadi va unga `metadata.name` bo'yicha node affinity qo'yadi, keyin default scheduler uni joylaydi, shuning uchun taint filtri ishlaydi. Faqat `node.kubernetes.io/*` holat taint'lari uchun toleration'lar avtomatik qo'shiladi. Birinchi javob noto'g'ri (taint e'tiborsiz qoldirilmaydi), ikkinchisi eskirgan modelga tegishli, to'rtinchisi noto'g'ri: toleration qo'shsangiz pod yaratiladi."
+    explain: "DaemonSet controller har node uchun pod yaratadi va unga `metadata.name` bo'yicha node affinity qo'yadi, keyin default scheduler uni joylaydi, shuning uchun taint filtri ishlaydi. Avtomatik toleration'lar faqat `node.kubernetes.io/*` holat taint'lari (`not-ready`, `unreachable`, `disk-pressure` va hokazo) uchun qo'shiladi, maxsus `gpu` taint'i uchun toleration'ni o'zingiz yozasiz. DaemonSet taint'ni e'tiborsiz qoldiradi degani noto'g'ri, `nodeName`ni o'zi qo'yadi degani eskirgan modelga tegishli, toleration bilan ham pod yaratolmaydi degani ham noto'g'ri: toleration qo'shsangiz pod yaratiladi."
   - q: "Job: `backoffLimit: 2`, `restartPolicy: Never`, har urinish xato bilan tugaydi. Nima kuzatiladi?"
     options:
-      - "3 ta pod yaratiladi (birinchisi + 2 qayta urinish), qayta urinishlar orasida 10 s, keyin 20 s kutiladi. Job `Failed`, sabab `BackoffLimitExceeded`"
-      - "2 ta pod yaratiladi va Job darhol `Failed` bo'ladi, kutish yo'q"
-      - "Pod cheksiz qayta yaratiladi, `backoffLimit` faqat ogohlantirish"
-      - "1 ta pod yaratiladi, container uni ichida 2 marta qayta ishga tushadi"
+      - "3 ta pod: 10 s va 20 s kutish bilan, keyin Job `Failed` bo'ladi"
+      - "2 ta pod: ikkalasi kutishsiz yaratiladi, keyin Job `Failed` bo'ladi"
+      - "Cheksiz pod: `backoffLimit` ogohlantirish hodisasini yozadi xolos"
+      - "1 ta pod: konteyner uning ichida 2 marta qayta ishga tushadi"
     answer: 0
     explain: "`restartPolicy: Never` da har xato yangi pod beradi: 1 + backoffLimit. Qayta urinishlar eksponensial kutish bilan (10 s, 20 s, 40 s, ... ko'pi bilan 10 daqiqa). Limitga yetganda Job `Failed` bo'ladi. Container ichida qayta ishga tushish `OnFailure` ga xos, `Never` ga emas."
   - q: "CronJob har 5 daqiqada, `concurrencyPolicy: Forbid`, bitta ish 7 daqiqa davom etadi. 10:05 da boshlangan ish ketayotganda 10:10 tick keldi. Nima bo'ladi?"
     options:
-      - "10:10 da ikkinchi Job parallel boshlanadi"
-      - "Ishlayotgan Job o'chiriladi va yangisi boshlanadi"
-      - "Tick umuman yo'qoladi va keyingi Job faqat 10:15 da boshlanadi"
-      - "Tick o'tkazib yuboriladi (`JobAlreadyActive` hodisasi). Birinchi Job tugagach (10:12) controller o'tkazib yuborilgan 10:10 jadvalini ko'rib, uni kechikib boshlaydi, agar `startingDeadlineSeconds` ruxsat bersa (yo'q bo'lsa, ruxsat)"
+      - "10:10 da ikkinchi Job boshlanib, birinchisi bilan parallel ishlaydi"
+      - "Ishlayotgan Job to'xtatilib o'chiriladi va 10:10 da yangisi boshlanadi"
+      - "10:10 tick butunlay yo'qoladi va navbatdagi Job 10:15 da boshlanadi"
+      - "Tick o'tkaziladi, 10:12 dan keyin esa 10:10 ishi kechikib boshlanadi"
     answer: 3
-    explain: "Forbid yangisini boshlamaydi, lekin o'tkazib yuborilgan jadvalni 'unutmaydi': ish tugagach eng so'nggi o'tkazib yuborilgan vaqt uchun Job yaratiladi (real k3s'da `hisobot-29956560` shunday boshlandi). Birinchi javob `Allow` ga, ikkinchisi `Replace` ga tegishli. Uchinchisi noto'g'ri, chunki `startingDeadlineSeconds` bo'lmasa, kechikib boshlash cheklanmagan."
+    explain: "Forbid ish ketayotganda yangisini boshlamaydi (`JobAlreadyActive` hodisasi), lekin o'tkazib yuborilgan jadvalni 'unutmaydi': birinchi Job tugagach (10:12) eng so'nggi o'tkazib yuborilgan vaqt uchun Job yaratiladi, agar `startingDeadlineSeconds` ruxsat bersa (real k3s'da `hisobot-29956560` shunday boshlandi). Parallel boshlash `Allow` ga, ishlayotgan Job'ni almashtirish `Replace` ga tegishli. Tick butunlay yo'qoladi degani noto'g'ri, chunki `startingDeadlineSeconds` bo'lmasa, kechikib boshlash cheklanmagan."
   - q: "Job template'ida `restartPolicy: Always` yozildi. Natija?"
     options:
-      - "Job ishlaydi, pod cheksiz qayta ishga tushadi"
-      - "API server rad etadi: Job uchun faqat `Never` yoki `OnFailure` ruxsat etiladi"
-      - "Job `Always` ni `OnFailure` ga o'zgartirib ishlaydi"
-      - "Faqat CronJob ichidagina rad etiladi, oddiy Job'da ishlaydi"
+      - "Job ishlayveradi: konteyner har tugaganda shu pod ichida qayta ishga tushadi"
+      - "API server manifestni rad etadi: Job uchun `Never` yoki `OnFailure` kerak"
+      - "Job controller `Always`ni `OnFailure`ga o'zgartirib, manifestni qabul qiladi"
+      - "Oddiy Job qabul qiladi, CronJob template'ida esa API server uni rad etadi"
     answer: 1
     explain: "`Always` doimiy ishlaydigan jarayon (Deployment) uchun; Job tugashi kerak, shuning uchun validation `Always` ni rad etadi. `Never`: har xatoda yangi pod. `OnFailure`: xuddi shu pod ichida container qayta ishga tushadi (`backoffLimit` restart'larni sanaydi)."
-  - q: "CronJob 20 daqiqaga `suspend: true` qilindi, keyin `false`. `startingDeadlineSeconds: 120`, jadval har 5 daqiqada. Qaytarilgan zahoti nima bo'ladi?"
+  - q: "CronJob 20 daqiqaga `suspend: true` qilindi, keyin oxirgi jadval vaqtidan 3 daqiqa o'tganda `false`. `startingDeadlineSeconds: 120`, jadval har 5 daqiqada. Qaytarilgan zahoti nima bo'ladi?"
     options:
-      - "4 ta o'tkazib yuborilgan jadval uchun 4 ta Job yaratiladi"
-      - "Hech qanday Job yaratilmaydi, controller `MissSchedule` hodisasini yozadi: eng so'nggi jadval vaqti deadline (120 s) dan eski. Keyingi jadval tick'ida Job yana boshlanadi"
-      - "Faqat eng birinchi o'tkazib yuborilgan jadval uchun Job yaratiladi"
-      - "CronJob avtomatik o'chiriladi"
+      - "O'tkazib yuborilgan 4 ta jadvalning har biri uchun bittadan, jami 4 ta Job yaratiladi"
+      - "Job yaratilmaydi (`MissSchedule` hodisasi), keyingi tick'da esa yana boshlanadi"
+      - "Eng birinchi o'tkazib yuborilgan jadval uchun bitta kechikkan Job yaratiladi"
+      - "Controller CronJob'ni buzilgan deb hisoblab, uni klasterdan avtomatik o'chirib tashlaydi"
     answer: 1
     explain: "Controller hech qachon barcha o'tkazib yuborilganlarni to'ldirmaydi: eng ko'pi bilan eng so'nggi jadval vaqti uchun bitta Job. Deadline o'tgan bo'lsa, u ham o'tkazib yuboriladi (laboratoriyada `MissSchedule`). Deadline bo'lmasa, o'sha bitta so'nggi Job kechikib boshlanadi."
   - q: "Indexed Job: `completions: 4`, `parallelism: 2`. Har pod o'z qismini qanday biladi?"
     options:
-      - "Pod nomidan: `etl-<random>` ni parse qiladi"
-      - "Pod'lar o'zaro so'rab, bo'sh raqamni tanlaydi"
-      - "Job controller har podga alohida ConfigMap beradi"
-      - "Har pod `JOB_COMPLETION_INDEX` muhit o'zgaruvchisini (0..3) va `batch.kubernetes.io/job-completion-index` annotation'ini oladi; pod nomi ham indeksni o'z ichiga oladi (`etl-2-...`)"
+      - "Pod nomining `etl-<random>` ko'rinishidagi tasodifiy qismini parse qilib oladi"
+      - "Pod'lar bir-biri bilan API orqali kelishib, hali band bo'lmagan raqamni tanlaydi"
+      - "Job controller har pod'ga qism raqami yozilgan alohida ConfigMap ulab beradi"
+      - "Har pod `JOB_COMPLETION_INDEX` muhit o'zgaruvchisidan o'z raqamini (0..3) o'qib biladi"
     answer: 3
     explain: "Indexed rejimida har indeks aynan bir marta muvaffaqiyatli tugashi kerak; indeks env orqali beriladi (real k3s'da `etl-2` pod'i `index=2` chiqardi). Pod nomining tasodifiy qismi ma'lumot tashimaydi, pod'lar o'zaro kelishmaydi, ConfigMap ishlatilmaydi."
 task:

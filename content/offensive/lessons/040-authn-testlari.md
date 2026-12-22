@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Login javobida mavjud email uchun \"Parol noto'g'ri\", mavjud bo'lmagan uchun \"Foydalanuvchi topilmadi\" chiqadi. Status ikkalasida `401`. Baho qanday?"
     options:
-      - "Muammo yo'q, chunki status bir xil"
-      - "Kritik: parol oshkor bo'ldi"
-      - "Akkaunt enumeratsiyasi (WSTG-IDNT-04): javob tanasi akkaunt borligini bildiradi"
-      - "Faqat foydalanish qulayligi masalasi, hisobotga yozilmaydi"
+      - "Muammo yo'q: status ikkalasida bir xil `401`, matn farqi ahamiyatsiz"
+      - "Kritik topilma: javob foydalanuvchining parolini amalda oshkor qiladi"
+      - "Akkaunt enumeratsiyasi: javob tanasi akkaunt borligini bildiradi"
+      - "Faqat foydalanish qulayligi masalasi, xavfsizlik hisobotiga yozilmaydi"
     answer: 2
     explain: "Farq status'da emas, tanada: mavjud email'lar ro'yxatini tuzish mumkin. Bu parolni bermaydi, shuning uchun odatda past jiddiylik, lekin hisobotga yoziladi va rate limit yo'qligi bilan birga kuchayadi."
   - q: "Test akkauntida 8 ta noto'g'ri urinish hammasi `401` qaytardi, keyin to'g'ri parol bilan kirildi. Qanday yozasiz?"
     options:
-      - "\"8 urinishda cheklov kuzatilmadi\": son, akkaunt va manba ko'rsatiladi; umuman cheklov yo'q deb da'vo qilinmaydi"
-      - "\"Rate limit umuman yo'q\""
-      - "\"Rate limit bor, chunki server javob berdi\""
-      - "Topilma yo'q: 8 kam"
+      - "\"8 urinishda cheklov kuzatilmadi\": son, akkaunt va manba ko'rsatiladi"
+      - "\"Rate limit umuman yo'q\": 8 urinish o'tgani buni to'liq isbotlab beradi"
+      - "\"Rate limit bor\": server har bir urinishga javob qaytargani shuni ko'rsatadi"
+      - "Hech narsa yozilmaydi: 8 ta urinish xulosa chiqarish uchun juda kam"
     answer: 0
     explain: "Dalil faqat sinalgan chegarani ko'rsatadi. Cheklov 20-urinishda yoqilishi mumkin. Lekin 8 ta urinish hech qanday kechikishsiz o'tgani mijoz siyosati bilan solishtiriladigan fakt."
   - q: "Nega lockout testi ko'pincha rejaning oxiriga qo'yiladi va faqat o'z test akkauntida qilinadi?"
     options:
-      - "Chunki u eng oson test"
-      - "Chunki akkaunt bloklanishi mumkin va boshqa testlar to'xtaydi; begona akkauntni bloklash esa xizmatga zarar"
-      - "Chunki WSTG authentication'ni oxirgi toifa deb belgilagan"
-      - "Chunki lockout faqat kechasi ishlaydi"
+      - "Chunki u eng oson test va boshqa testlardan vaqt qolsa bajariladi"
+      - "Akkaunt bloklanib testlar to'xtaydi, begonani bloklash esa zarar"
+      - "Chunki WSTG authentication toifasini eng oxirgi bajariladigan deb belgilagan"
+      - "Chunki lockout hisoblagichi ish soatlaridan tashqarida, faqat kechasi ishlaydi"
     answer: 1
     explain: "WSTG-ATHN-03 bloklashga rozi bo'lgan akkaunt kerakligini va bitta akkaunt bo'lsa testni oxirida bajarishni aytadi. Real foydalanuvchini bloklash xizmatni buzishdir."
   - q: "NIST SP 800-63B-4 ga ko'ra qaysi parol siyosati to'g'ri?"
     options:
-      - "Har 90 kunda almashtirish va katta harf, raqam, belgi majburiy"
-      - "Kamida 6 belgi va maxsus belgi"
-      - "Uzunlik ko'pi bilan 16 belgi"
-      - "Bir faktorli parol kamida 15 belgi, tarkib qoidasi va davriy almashtirish talab qilinmaydi, ma'lum parollar blocklist bilan rad etiladi"
+      - "Har 90 kunda almashtirish va katta harf, raqam, belgi talab qilish"
+      - "Kamida 6 belgi, ulardan bittasi albatta maxsus belgi bo'lishi shart"
+      - "Uzunlik ko'pi bilan 16 belgi, undan uzun parollar rad etilishi kerak"
+      - "Bir faktorli parol kamida 15 belgi, tarkib qoidasisiz, blocklist bilan"
     answer: 3
     explain: "800-63B-4 tarkib qoidalarini va sababsiz davriy almashtirishni taqiqlaydi (SHALL NOT), MFA tarkibidagi parolga kamida 8 belgi ruxsat beradi va kamida 64 belgigacha qabul qilishni tavsiya etadi."
   - q: "`/api/v1` sessiya talab qiladi, `/api/v0/vehicles` esa sessiyasiz `200` qaytaradi. Qaysi test va xulosa?"
     options:
-      - "WSTG-ATHN-07: parol siyosati kuchsiz"
-      - "WSTG-ATHN-04 (autentifikatsiya sxemasini chetlab o'tish): eski kanal himoyasiz, inventar muammosi ham"
-      - "Topilma emas, v0 hujjatda yo'q"
-      - "Faqat WSTG-INFO: ma'lumot yig'ish natijasi"
+      - "WSTG-ATHN-07: eski kanalda parol siyosati kuchsiz, shuni yozish kerak"
+      - "WSTG-ATHN-04: autentifikatsiya chetlab o'tilgan, inventar muammosi ham"
+      - "Topilma emas: `v0` hujjatda yo'q, demak uni hech kim bilmaydi va topmaydi"
+      - "Faqat WSTG-INFO: eski yo'l topilgani ma'lumot yig'ish natijasi sanaladi"
     answer: 1
     explain: "Autentifikatsiya barcha kirish yo'llarida majburiy bo'lishi kerak. Hujjatda yo'qligi himoya emas. Ma'lumot boshqa tenantlarniki bo'lgani uchun ta'sir yuqori."
   - q: "Himoyachi 1 daqiqada bitta manbadan 8 xil akkauntga bittadan muvaffaqiyatsiz login ko'rdi. Akkaunt bo'yicha limit nega buni ushlamaydi?"
     options:
-      - "Har akkauntga atigi bitta urinish tushadi; manba va akkauntlar soni bo'yicha alohida signal kerak"
-      - "Chunki `401` log'ga yozilmaydi"
-      - "Chunki bu muvaffaqiyatsiz urinish emas"
-      - "Akkaunt limiti buni ham albatta ushlaydi"
+      - "Har akkauntga bitta urinish tushadi, manba bo'yicha alohida signal kerak"
+      - "`401` javoblar log'ga yozilmaydi, shuning uchun limit ularni sanay olmaydi"
+      - "Bitta urinish muvaffaqiyatsiz hisoblanmaydi, sanoq ikkinchisidan boshlanadi"
+      - "Akkaunt limiti buni ham ushlaydi: u manbadagi jami urinishni sanaydi"
     answer: 0
     explain: "Bu spraying naqshi: akkaunt bo'yicha hisob past qoladi. Qoida manba (yoki parol urinishlari umumiy oqimi) bo'yicha noyob akkauntlar sonini ham sanashi kerak (51-dars)."
 task:

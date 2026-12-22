@@ -22,42 +22,42 @@ quiz:
     explain: "DETACH PARTITION va DROP TABLE partition'ni butun bo'lib olib tashlaydi: o'lik qator ham, VACUUM yuki ham yo'q. Katta DELETE esa millionlab o'lik qator va bloat qoldiradi (29-dars). TRUNCATE orders hamma partition'ni tozalaydi."
   - q: "Default partition bor jadvalga yangi oylik partition ATTACH qilinmoqda, lekin default'da shu oyga tegishli qatorlar bor. Nima bo'ladi?"
     options:
-      - "ATTACH xato bilan tugaydi: default partition yangi partition qatorlarini saqlay olmaydi"
-      - "Qatorlar avtomatik ko'chadi"
-      - "Qatorlar default'da qoladi va dublikat bo'ladi"
-      - "ATTACH jimgina o'tadi"
+      - "ATTACH xato beradi: default'da yangi chegaraga tushadigan qator bor"
+      - "Qatorlar ATTACH vaqtida default'dan yangi partition'ga avtomatik ko'chadi"
+      - "Qatorlar default'da qoladi va yangisida takrorlanadi"
+      - "ATTACH o'tadi, keyingi so'rovlar ikkala joyni birga o'qiydi"
     answer: 0
     explain: "Yangi partition qo'shilganda default partition'ning chegarasi torayadi, shuning uchun PostgreSQL default'da yangi chegaraga tushadigan qator yo'qligini tekshiradi va topsa 'updated partition constraint for default partition would be violated' xatosini beradi. Avval qatorlarni yangi jadvalga ko'chirib default'dan o'chirish kerak."
   - q: "DETACH PARTITION ... CONCURRENTLY haqida qaysi gap to'g'ri?"
     options:
-      - "Tranzaksiya blokida ishlaydi"
-      - "Default partition bo'lgan jadvalda ishlaydi"
-      - "Ikki tranzaksiya bilan kamaytirilgan qulf ishlatadi va tranzaksiya blokida hamda default partition bor jadvalda ruxsat etilmaydi"
-      - "Ma'lumotni o'chiradi"
+      - "Tranzaksiya blokida ishlaydi va xato bo'lsa, ROLLBACK bilan to'liq qaytadi"
+      - "Default partition'li jadvalda ishlaydi, chunki kuchli qulf umuman olinmaydi"
+      - "Tranzaksiya blokida va default partition'li jadvalda ishlatib bo'lmaydi"
+      - "Partition'ni ajratadi va undagi hamma ma'lumotni bazadan darhol o'chiradi"
     answer: 2
     explain: "Hujjatga ko'ra CONCURRENTLY ichida ikki tranzaksiya ishlatadi, birinchisida SHARE UPDATE EXCLUSIVE olinadi, parent'dan foydalanayotgan tranzaksiyalar kutiladi, ikkinchisida detach tugallanadi. Tranzaksiya blokida va default partition bor jadvalda ruxsat yo'q; to'xtatilgan bo'lsa FINALIZE bilan tugatiladi."
   - q: "Partitioned jadvalda CREATE INDEX ... ON ONLY parent (v) ni bajargandan keyin parent indeks qanday holatda bo'ladi?"
     options:
-      - "Darhol valid va ishlatiladi"
-      - "Invalid (indisvalid = false): hamma partition indekslari ALTER INDEX ... ATTACH PARTITION bilan biriktirilgunicha"
-      - "Indeks avtomatik hamma partition'da yaratiladi"
-      - "Indeks yaratilmaydi, xato beradi"
+      - "Darhol valid: planner uni hamma partition'da ishlata boshlaydi"
+      - "Invalid: hamma partition indekslari biriktirilgunicha"
+      - "Valid: indeks hamma partition'larda avtomatik yaratiladi"
+      - "Yaratilmaydi: partitioned jadvalda ON ONLY xato beradi"
     answer: 1
     explain: "ON ONLY faqat parent'da indeks yaratadi va u invalid bo'ladi. Har partition'da indeks (odatda CONCURRENTLY) yaratilib parent indeksga biriktiriladi; oxirgisi biriktirilganda parent indeks valid bo'ladi. Bu katta jadvalda yozuvlarni bloklamasdan indeks qo'shishning yo'li."
   - q: "enable_partitionwise_join yoqilganda reja qanday o'zgaradi?"
     options:
-      - "Partition'lar birlashtirilib bitta jadval bo'ladi"
-      - "Pruning o'chiriladi"
-      - "Parallel ishlash majburlanadi"
-      - "Ikki bir xil bo'lingan jadvalning mos partition'lari bir-biri bilan alohida join qilinadi, natijalar Append bilan yig'iladi"
+      - "Partition'lar vaqtincha bitta jadvalga birlashtirilib, keyin join qilinadi"
+      - "Pruning o'chadi va har partition ikkinchi jadvalning hammasi bilan join bo'ladi"
+      - "Har partition uchun majburiy ravishda alohida parallel worker ochiladi"
+      - "Mos partition juftliklari alohida join qilinib, Append bilan yig'iladi"
     answer: 3
     explain: "Partition-wise join partition kalitlari bo'yicha va bir xil chegaralar bilan bo'lingan jadvallarni juft-juft join qiladi: Append ostida har partition juftligi uchun alohida join. Sozlama default o'chiq, chunki rejalashtirish xarajati ortadi."
   - q: "Hujjatga ko'ra ATTACH PARTITION vaqtida yangi jadvalni to'liq skanerlashdan qanday qochiladi?"
     options:
-      - "Jadvalga oldindan partition chegarasiga mos CHECK cheklovi qo'yiladi"
-      - "ANALYZE ishga tushiriladi"
-      - "Jadval UNLOGGED qilinadi"
-      - "Indekslar o'chiriladi"
+      - "Partition chegarasiga mos CHECK cheklovi oldindan qo'yiladi"
+      - "ATTACH'dan oldin jadvalda ANALYZE ishga tushirib, statistika yig'iladi"
+      - "Jadval vaqtincha UNLOGGED qilinib, keyin qaytariladi"
+      - "Jadvaldagi hamma indekslar oldindan o'chirib tashlanadi"
     answer: 0
     explain: "Attach vaqtida PostgreSQL jadvalning hamma qatori partition chegarasiga mosligini skanerlab tekshiradi. Jadvalda tegishli CHECK cheklovi bo'lsa, skaner o'tkazib yuboriladi. Attach'dan keyin ortiqcha cheklovni olib tashlash tavsiya etiladi."
 task:

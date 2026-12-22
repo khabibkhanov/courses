@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Node.js'da bir host'ning ikkita port'iga ulanish urinishi: 8080 da `ECONNREFUSED` 2 ms da keldi, 8081 da esa hech narsa kelmadi va ilova 3 soniyadan keyin timeout berdi. Eng ehtimoliy farq nima?"
     options:
-      - "8080 da server o'chiq, 8081 da yoqiq, lekin sekin"
-      - "8081 da DNS xatosi bo'ldi"
-      - "8080 da host RST (yoki ICMP port unreachable) qaytardi, 8081 da firewall paketni jim tashladi (DROP)"
-      - "Ikkalasida ham tarmoq yo'qolishi bo'ldi, faqat vaqt farqli"
+      - "8080 da server o'chiq, 8081 da esa yoqilgan, lekin juda sekin ishlab javobni kechiktiryapti"
+      - "8080 ulanishi tez ketgan, 8081 da esa DNS so'rovi javobsiz qolib timeout bergan"
+      - "8080 da host RST (yoki ICMP xatosi) qaytardi, 8081 da esa firewall SYN paketni jim tashladi"
+      - "Ikkala port'da ham paketlar yo'qolgan, faqat kernel 8080 uchun xatoni ertaroq bergan"
     answer: 2
     explain: "Tezkor `ECONNREFUSED` host yetib bordi va aktiv ravishda rad etdi degani. Jim timeout paketga hech qanday javob yo'qligini bildiradi: odatda firewall DROP yoki paket yo'qolishi. DNS xatosi ulanishdan oldin, port'ga bog'liq emas. Tarmoq yo'qolishi bir host'ning ikki port'ida bunday doimiy farq bermaydi."
   - q: "`a` host'ga ICMP type 3 code 3 xabari keldi, iqtibosda UDP 192.0.2.10:40000 -> 198.51.100.20:9999. `a` da nima bo'ladi?"
     options:
-      - "Local port 40000 bo'lgan, 198.51.100.20:9999 ga `connect()` qilingan UDP socket keyingi `recv` yoki `send` da `ECONNREFUSED` oladi"
-      - "Yadro barcha UDP socket'larni yopadi"
-      - "Xabar e'tiborsiz qoldiriladi, chunki ICMP port'larni bilmaydi"
-      - "198.51.100.20 uchun route keshiga MTU yoziladi"
+      - "Shu `connect()` qilingan UDP socket keyingi amalda `ECONNREFUSED` xatosini oladi"
+      - "Yadro host'dagi barcha UDP socket'larni yopadi va ilovalar ularni qayta ochadi"
+      - "Xabar e'tiborsiz qoldiriladi: ICMP'da port yo'qligi uchun socket topib bo'lmaydi"
+      - "198.51.100.20 uchun route keshiga yangi path MTU yoziladi va datagram qayta ketadi"
     answer: 0
     explain: "Iqtibosdagi manzillar va port'lar yadroga xatoni aniq socket'ga bog'lashga imkon beradi; connect() qilingan UDP socket uchun bu ECONNREFUSED. Boshqa socket'lar ta'sirlanmaydi. MTU yozuvi faqat code 4 uchun. ICMP o'zi port'ga ega emas, lekin iqtibos port'larni olib yuradi."
   - q: "Yopiq UDP port'ga 1 soniyada 50 ta datagram yuborildi, faqat 6 ta ICMP port unreachable qaytdi. Server'dagi `nstat` `IcmpOutRateLimitHost 44` ko'rsatadi. Bu nimani anglatadi?"
     options:
-      - "Tarmoq 44 ta datagram'ni yo'qotgan"
-      - "Server 44 ta datagram'ni qabul qilgan va ularga javob bergan"
-      - "Router 44 ta ICMP xabarini filtrlagan"
-      - "Server ICMP generatori 44 ta xabarni tezlik cheklovi tufayli yubormadi; javob yo'qligi paket yo'qolishi emas"
+      - "Tarmoq yo'lda 44 ta datagram'ni yo'qotgan, shuning uchun server ularga javob bermagan"
+      - "Server javoblarni ilovaga bergan, ICMP kerak bo'lmagan"
+      - "Yo'ldagi router 44 ta ICMP xabarini filtrlagan va `nstat` ularni host'da sanagan"
+      - "Server 44 ta ICMP javobni tezlik cheklovi sababli yubormagan"
     answer: 3
     explain: "`IcmpOutRateLimitHost` aynan host darajasidagi cheklov tufayli tashlangan javoblar sonini sanaydi (50 - 6 = 44). Datagram'lar serverga yetib kelgan. Bu traceroute'da ham muhim: javobsiz hop har doim yo'qolish emas."
   - q: "Echo request'ning ICMP checksum'i `0xa48c`, unga javob (echo reply, boshqa hammasi bir xil) `0xac8c`. Farq nega aynan `0x0800`?"
     options:
-      - "Javobda TTL kamaygan"
-      - "Faqat `type` maydoni 8 dan 0 ga o'zgardi; one's complement yig'indisida bu `0x0800` ga farq beradi"
-      - "Javobda manba va manzil almashgan, shuning uchun pseudo-header o'zgargan"
-      - "Router checksum'ni qayta hisoblagan"
+      - "Javobning TTL'i kamaygan va TTL ICMP checksum'ining yuqori baytiga kiradi"
+      - "`type` maydoni 8 dan 0 ga o'zgardi: one's complement'da farq `0x0800`"
+      - "Manba va manzil almashgan, shuning uchun pseudo-header yig'indisi boshqacha bo'lgan"
+      - "Router `code` maydoniga 8 yozib, checksum'ni qayta hisoblab javobni uzatgan"
     answer: 1
     explain: "ICMP checksum faqat ICMP xabarini qamraydi (IP header va pseudo-header yo'q), TTL esa IP header'da. Type maydoni 16 bitli so'zning yuqori baytida: 0x0800 dan 0x0000 ga tushish checksum'ni 0x0800 ga oshiradi. Router ICMP xabariga tegmaydi."
   - q: "Ichki mikroservis firewall'ida port uchun `DROP` o'rniga `reject with icmp type admin-prohibited` qo'yildi. Mijoz tomonda nima o'zgaradi?"
     options:
-      - "Hech narsa, ikkalasi ham bir xil timeout beradi"
-      - "Mijoz endi `ECONNREFUSED` oladi, chunki RST qaytadi"
-      - "Mijoz millisekundlarda `EHOSTUNREACH` oladi va tez failover qila oladi, o'rniga tashqaridan port ko'rinadigan bo'lib qoladi"
-      - "Ulanish muvaffaqiyatli bo'ladi, lekin paketlar sekinlashadi"
+      - "Hech narsa o'zgarmaydi: `DROP` kabi mijoz ulanish timeout'ini kutib qoladi"
+      - "Mijoz darhol `ECONNREFUSED` oladi, chunki firewall unga TCP RST qaytaradi"
+      - "Mijoz darhol `EHOSTUNREACH` oladi, lekin host borligi bilinib qoladi"
+      - "Ulanish o'rnatiladi, lekin ICMP ogohlantirishi sababli paketlar sekinlashtiriladi"
     answer: 2
     explain: "Admin-prohibited ICMP (code 13) Linux'da `EHOSTUNREACH` ga aylanadi va darhol keladi. `ECONNREFUSED` uchun `reject with tcp reset` yoki yopiq port kerak. DROP timeout beradi. Narxi: qoida borligi va host mavjudligi tashqariga bilinadi."
   - q: "Quyidagi hodisalardan qaysi biri uchun router ICMP xato xabari yubormasligi kerak (RFC 1812 4.3.2.7)?"
     options:
-      - "Birinchisidan keyingi fragment (nolga teng bo'lmagan offset) uzatib bo'lmaydigan bo'lib qoldi"
-      - "Unicast TCP paketining TTL'i router'da nolga tushdi"
-      - "UDP paket manzili uchun marshrut yo'q"
-      - "DF o'rnatilgan paket chiqish link'iga sig'madi"
+      - "Birinchi bo'lmagan fragment (offset > 0) uzatilmay qoldi"
+      - "Unicast TCP paketining TTL qiymati routerda nolga tushib qoldi"
+      - "Unicast UDP paketining manziliga router'da mos marshrut topilmadi"
+      - "DF biti yoqilgan unicast paket chiqish link'ining MTU'siga sig'madi"
     answer: 0
     explain: "RFC 1812 birinchisidan boshqa fragment'ga javoban xato yuborishni taqiqlaydi (transport header yo'q, xato manbasini aniqlab bo'lmaydi). Qolgan uch holat oddiy unicast paket uchun: TTL exceeded, net unreachable va fragmentation needed xabarlari yuboriladi."
 task:

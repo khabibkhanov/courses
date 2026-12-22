@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Node.js bitta thread'da ishlaydi. Quyidagi kodda race condition bo'lishi mumkinmi? `const v = await repo.find(id); if (v.status === \"available\") { await repo.update(id, { status: \"reserved\" }); }`"
     options:
-      - "Yo'q, chunki JavaScript bitta thread'da ishlaydi"
-      - "Faqat worker_threads ishlatilsa"
-      - "Ha: birinchi await'dan keyin event loop boshqa so'rovni ishlatadi, ikkala so'rov ham `available`ni ko'rib, ikkalasi ham rezerv qilishi mumkin"
-      - "Faqat bitta so'rov bir vaqtda kelsa"
+      - "Yo'q, chunki JavaScript bitta thread'da va so'rovlar qat'iy navbat bilan tugaydi"
+      - "Faqat `worker_threads` ishlatilib, xotira umumiy bo'lgan holatda bo'ladi"
+      - "Ha: birinchi `await` orasida boshqa so'rov ham `available`ni ko'rishi mumkin"
+      - "Yo'q, chunki `await` funksiya tugaguncha event loop'ni to'liq bloklab turadi"
     answer: 2
     explain: "Bitta thread sinxron kod bo'laklarining atomikligini kafolatlaydi, lekin await nuqtalari orasida emas. Check va act orasidagi har bir await - interleaving nuqtasi. Bundan tashqari, production'da odatda bir nechta process bor."
   - q: "Ikki instance'li NestJS ilovasida mashinani faqat bir marta rezerv qilishni kafolatlashning eng ishonchli yo'li qaysi?"
     options:
-      - "Process ichidagi mutex (`Map<string, Promise>`)"
-      - "Bazada atomik shartli yangilash: `UPDATE vehicles SET status='reserved' WHERE id=$1 AND status='available'` va o'zgargan qatorlar sonini tekshirish"
-      - "`setTimeout` bilan kechiktirish"
-      - "Frontend'da tugmani o'chirish"
+      - "Har bir instansiyada process ichidagi mutex (`Map<string, Promise>`) tutish"
+      - "Bazada atomik shartli `UPDATE` qilib, o'zgargan qatorlar sonini tekshirish"
+      - "Ikkinchi instansiya so'rovlarini `setTimeout` bilan biroz kechiktirib bajarish"
+      - "Frontend'da rezerv tugmasini birinchi bosishdan keyin o'chirib qo'yish"
     answer: 1
     explain: "Process ichidagi lock faqat o'sha process uchun ishlaydi. Shartli UPDATE tekshirish va o'zgartirishni bitta atomik operatsiyaga birlashtiradi va bazaning o'zi uni ketma-ketlashtiradi."
   - q: "Mijoz to'lov so'rovini yubordi, tarmoq uzildi va klient bir xil `Idempotency-Key` bilan qayta yubordi. Birinchi so'rov hali tugamagan. Server nima qilishi kerak?"
     options:
-      - "Ikkinchi so'rovni ham bajarish"
-      - "Kalitni o'chirib, qaytadan boshlash"
-      - "Birinchi so'rov natijasini kutmasdan 200 qaytarish"
-      - "Kalit 'jarayonda' holatida ekanini aniqlab, ikkinchi so'rovni bajarmasdan konflikt (masalan, 409) qaytarish va klientga keyinroq qayta urinishni aytish"
+      - "Ikkinchi so'rovni ham bajarib, keyin ortiqcha to'lovni qaytarib berish"
+      - "Eski kalitni o'chirib, to'lovni yangi so'rov bo'yicha qaytadan boshlash"
+      - "Birinchi so'rov natijasini kutmasdan 200 va muvaffaqiyat javobini qaytarish"
+      - "Kalit 'jarayonda' ekanini aniqlab, bajarmasdan 409 kabi konflikt qaytarish"
     answer: 3
     explain: "Idempotency store uch holatni farqlashi kerak: yangi, jarayonda va tugagan. 'Jarayonda' holatida ikkinchi bajarish aynan oldini olmoqchi bo'lgan takroriy to'lov. Tugagan bo'lsa, saqlangan natija qaytariladi."
   - q: "Bir xil `Idempotency-Key` bilan, lekin boshqa `amount` qiymati bilan so'rov keldi. Eng to'g'ri xatti-harakat qaysi?"
     options:
-      - "So'rov tanasi kalitga mos kelmasligini aniqlab, uni rad etish (masalan, 422)"
-      - "Yangi summa bilan qayta to'lov qilish"
-      - "Eski natijani jimgina qaytarish"
-      - "Kalitni e'tiborsiz qoldirish"
+      - "So'rov tanasi shu kalitga mos emasligini aniqlab, uni 422 kabi xato bilan rad etish"
+      - "Yangi summani mijozning tuzatishi deb qabul qilib, shu kalit bilan qayta to'lov qilish"
+      - "Kalit tanish bo'lgani uchun eski to'lov natijasini jimgina qaytarib yuborish"
+      - "Kalitni e'tiborsiz qoldirib, so'rovni butunlay yangi to'lov sifatida bajarish"
     answer: 0
     explain: "Kalit bilan birga so'rov fingerprint'i (masalan, tananing hash'i) saqlanadi. Mos kelmasa, bu klient xatosi: eski natijani qaytarish ham, yangi to'lov ham noto'g'ri bo'ladi."
   - q: "Martin \"Clean Code\"ning concurrency bobida qaysi himoya tamoyilini taklif qiladi?"
     options:
-      - "Har bir funksiyaga lock qo'yish"
-      - "Concurrency bilan bog'liq kodni boshqa koddan alohida saqlash va umumiy (shared) ma'lumot doirasini imkon qadar cheklash"
-      - "Concurrency har doim performance'ni oshiradi, shuning uchun uni hamma joyda ishlatish"
-      - "Concurrency xatolarini testda tasodifiy deb e'tiborsiz qoldirish"
+      - "Har bir funksiyaga lock qo'yib, barcha ma'lumotni har ehtimolga himoyalash"
+      - "Concurrency kodini alohida saqlab, shared ma'lumotni cheklash"
+      - "Concurrency performance'ni doim oshiradi, shuning uchun uni keng qo'llash"
+      - "Bir martalik concurrency xatolarini testdagi tasodif deb hisoblab o'tkazish"
     answer: 1
     explain: "Martin concurrency kodiga SRP'ni qo'llashni, umumiy ma'lumotni cheklashni va ma'lumot nusxalaridan foydalanishni tavsiya qiladi. U 'concurrency doim tezlashtiradi' kabi fikrlarni afsona deb ataydi va bir martalik xatolarni e'tiborsiz qoldirmaslikni maslahat beradi."
   - q: "Foydalanuvchi qidiruv maydoniga tez yozmoqda va har bir harf uchun `fetch` yuboriladi. Eski javoblar yangilaridan keyin kelib, natijani buzmoqda. Toza yechim qaysi?"
     options:
-      - "Javoblarni vaqt bo'yicha saralash"
-      - "`setTimeout(…, 0)` qo'shish"
-      - "Har bir yangi so'rovda oldingi `AbortController`ni `abort()` qilish va faqat oxirgi signal bilan yuborilgan so'rov natijasini qabul qilish"
-      - "So'rovlarni ketma-ket bajarish uchun hammasini await qilish"
+      - "Har bir javobni kelgan vaqti bo'yicha saralab, eng oxirida kelganini ko'rsatish"
+      - "Har bir `fetch`ni `setTimeout(…, 0)` ichiga olib, chaqiruvlar tartibini saqlash"
+      - "Oldingi so'rovni `AbortController` bilan bekor qilib, faqat oxirgisini qabul qilish"
+      - "Har bir harfdagi so'rovni oldingisi tugaguncha `await` qilib, navbat bilan yuborish"
     answer: 2
     explain: "Bu ham race condition: javoblar tartibi kafolatlanmagan. AbortController eski so'rovni bekor qiladi va resursni bo'shatadi. Ketma-ket bajarish UX'ni sekinlashtiradi va muammoni hal qilmaydi."
 task:

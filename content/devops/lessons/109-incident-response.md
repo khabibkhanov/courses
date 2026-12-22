@@ -24,42 +24,42 @@ quiz:
     explain: "TTA = ack - page = 02:24 - 02:19 = 5 daqiqa. 12 daqiqa TTD (aniqlash vaqti), 45 daqiqa TTM (mitigation), 1 soat 33 daqiqa TTR. Har biri boshqa jarayonning yaxshi yoki yomon ekanini ko'rsatadi: TTD monitoring sifatini, TTA on-call tizimini, TTM tayyorgarlik va rollback imkonini."
   - q: "Incident'ning 20-daqiqasida uchta muhandis bir vaqtda `worker`ni qayta ishga tushirdi, biri esa konfiguratsiyani o'zgartirdi. Xatolar aralashib ketdi va kim nima qilgani noma'lum. SRE kitobi tamoyiliga ko'ra nima yetishmadi?"
     options:
-      - "Ko'proq muhandis chaqirish kerak edi"
-      - "Aniq rollar: faqat Operations lead tizimni o'zgartiradi, Incident Commander ishni taqsimlaydi va jonli hujjatda yozib boriladi"
-      - "Dashboard'ni tez yangilash"
-      - "Hamma bir-biriga telefon qilishi kerak edi"
+      - "Odam soni: restart va konfiguratsiyani parallel tekshirish uchun ko'proq muhandis kerak edi"
+      - "Aniq rollar: tizimni faqat Operations lead o'zgartiradi, IC ishni taqsimlab muvofiqlashtiradi"
+      - "Tezroq yangilanadigan dashboard: shunda har kim boshqalar o'zgarishining ta'sirini ko'rardi"
+      - "Umumiy huquq: har muhandis o'z taxminini darhol production'da sinashi, keyin aytishi kerak edi"
     answer: 1
     explain: "SRE kitobi incident paytida tizimni faqat Operations guruhi o'zgartirishini, Incident Command umumiy rasm va ish taqsimotiga javob berishini va jonli incident hujjati bo'lishini aytadi. Parallel o'zgarishlar sababni yashiradi va tiklashni qiyinlashtiradi. Ko'proq odam rollar bo'lmasa chalkashlikni oshiradi."
   - q: "Jamoa 8 kishi, bir hafta primary on-call. Bir haftalik tarixda: 30 page, ulardan 7 tasida harakat kerak bo'ldi. SRE kitobi bo'yicha qaysi xulosa to'g'ri?"
     options:
-      - "Yuklama normal: 30 page / 7 kun = kuniga 4, odatiy"
-      - "Page'lar ko'p, aksariyati harakat talab qilmagan: alert'larni simptomga bog'lab kamaytirish kerak, aks holda charchash (burnout) va alert'ga ishonmaslik boshlanadi"
-      - "Faqat jamoani kengaytirish kerak"
-      - "Page'larni email'ga o'tkazish yetarli, tahlil shart emas"
+      - "Yuklama normal: kuniga 4 ga yaqin page on-call uchun odatiy hol"
+      - "Page'lar ko'pi shovqin: ularni simptomga bog'lab kamaytirish kerak"
+      - "Asosiy muammo jamoa kichikligida: odam qo'shilsa, shovqin o'zi hal bo'ladi"
+      - "Page'larni email'ga o'tkazish yetarli, alert'larni tahlil qilish shart emas"
     answer: 1
     explain: "Kitob page'lar harakat talab qiladigan va SLO'ga tahdid soladigan simptomga bog'langan bo'lishi, alert va incident nisbati 1:1 ga yaqin bo'lishi kerakligini aytadi. 23 ta keraksiz page navbatchi tunini va diqqatini yeydi. Jamoani kengaytirish yuklamani bo'ladi, lekin shovqin sababini yo'qotmaydi. Email'ga o'tkazish page ahamiyatini yo'qotadi, lekin mantiqni hal qilmaydi."
   - q: "Escalation policy: primary (5 daqiqa kutish), secondary (5 daqiqa), manager (10 daqiqa). Primary uxlab qoldi, secondary page'dan 2 daqiqada ack qildi. Page boshlanganidan qancha vaqt o'tib birinchi ack bo'ladi?"
     options:
-      - "2 daqiqa"
-      - "7 daqiqa: secondary 5 daqiqa (primary kutish) o'tgach pagelanadi va 2 daqiqada ack qiladi"
-      - "10 daqiqa"
-      - "12 daqiqa"
+      - "2 daqiqa, chunki secondary 2 daqiqada ack qildi"
+      - "7 daqiqa: 5 daqiqa kutish va 2 daqiqa"
+      - "10 daqiqa: ikkala kutish vaqti 5 + 5"
+      - "12 daqiqa: kutish 5 + 5 va 2 daqiqa"
     answer: 1
     explain: "Secondary primary uchun belgilangan 5 daqiqa tugagach pagelanadi, o'z 2 daqiqasi unga qo'shiladi: 5 + 2 = 7. 2 daqiqa secondary'ni darhol pagelagan bo'lardi (parallel chaqiruv). 10 va 12 daqiqa manager darajasi yoki noto'g'ri hisob. Kutish vaqtlari kamayishi TTA'ni kamaytiradi, lekin yolg'on page'lar ko'payadi."
   - q: "30 ta incident'ning o'rtacha tiklanish vaqti (MTTR) 35 daqiqa, median 15 daqiqa. Ikkita incident 4 va 7 soat davom etgan. Rahbar 'MTTR 35 dan 20 gacha tushsin' maqsadini qo'ymoqchi. Nima xato?"
     options:
-      - "Hech narsa: MTTR eng yaxshi ko'rsatkich"
-      - "O'rtacha og'ir dumli taqsimotda ikkita uzoq incident bilan siljiydi, ko'pchilik incident 15 daqiqadan tezroq. Median va yuqori percentile (p90) bilan ko'rsatish va uzoq incident'larni alohida tahlil qilish to'g'ri; maqsadga aylantirilsa, ko'rsatkich o'ynaladi"
-      - "Median har doim o'rtachadan yomon"
-      - "Incident sonini kamaytirish MTTR'ni oshiradi"
+      - "Hech narsa: o'rtacha barcha incident'larni hisobga olgani uchun eng adolatli maqsad"
+      - "Og'ir dumli taqsimotda o'rtacha aldaydi: median va p90 ga qarab, dumni alohida ko'rish"
+      - "Median'ni maqsad qilish kerak, chunki u har doim o'rtachadan katta va qattiqroq"
+      - "MTTR emas, incident sonini kamaytirish kerak: shunda o'rtacha o'zi 20 ga tushadi"
     answer: 1
     explain: "Incident davomiyligi ko'pincha o'ng tomonga cho'zilgan: bir nechta uzoq hodisa o'rtachani sezilarli ko'taradi. Median tipik holatni, p90 yomon holatni ko'rsatadi. dora.dev ham tiklanishni o'rtacha emas, median bilan beradi va metrikani maqsadga aylantirishdan ogohlantiradi (1-dars)."
   - q: "Ertalab 04:30 da incident'ning 3-soatida Incident Commander charchagan. Jamoa nima qilishi kerak?"
     options:
-      - "IC hamma narsani oxirigacha o'zi bajarsin, chunki u eng yaxshi biladi"
-      - "Hujjatni o'chirib, yangidan boshlash"
-      - "Incident'ni vaqtincha yopish"
-      - "Aniq jonli handoff: yangi IC tayinlanadi, eski IC yangi IC tasdiqlaguncha qoladi va vaziyatni jonli hujjat bo'yicha topshiradi"
+      - "IC oxirigacha qolishi kerak, chunki incident kontekstini faqat u to'liq biladi"
+      - "Yangi IC eski hujjatni yopib, chalkashmaslik uchun incident'ni yangidan boshlashi"
+      - "IC dam olguncha incident'ni vaqtincha yopib, ertalab yana qayta ochish kerak"
+      - "Aniq jonli handoff qilish: yangi IC tayinlanib, uni tasdiqlagach eski IC ketadi"
     answer: 3
     explain: "SRE kitobi aniq va jonli topshirishni talab qiladi: komandirlik yangi odamga ochiq e'lon qilinadi va eski komandir yangisi tasdiqlagunga qadar ketmaydi. Jonli hujjat topshirishni yengillashtiradi. Charchagan IC'ni ushlab turish xato qarorlarga olib keladi, incident'ni yopish muammoni hal qilmaydi."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Quyidagi kod nechta marta heap'da yangi joy so'raydi (Rust 1.100.1 da, joriy implementatsiya bo'yicha)? `let mut v = Vec::with_capacity(100); for i in 0..100 { v.push(i as u32); }`"
     options:
-      - "100 marta: har push yangi joy so'raydi"
-      - "Ikki marta: with_capacity va birinchi push alohida"
-      - "Bir marta: with_capacity(100) aynan 100 element uchun joy so'raydi va push'lar uni to'ldiradi"
-      - "Hech qancha: kichik Vec stack'da saqlanadi"
+      - "100 marta: har bir `push` yangi element uchun joy so'raydi"
+      - "Ikki marta: `with_capacity`da va birinchi `push`da yana bir"
+      - "Bir marta: `with_capacity(100)`da, `push`lar shu joyni to'ldiradi"
+      - "Hech qancha: elementlari kam bo'lgan `Vec` stack'da turadi va heap so'ramaydi"
     answer: 2
     explain: "with_capacity(n) kafolat bo'yicha aynan n element uchun allocation so'raydi va len capacity'ga yetmaguncha push qayta allocate qilmaydi. Vec hech qachon 'small optimization' qilmaydi: elementlar doim heap'da, stack'da faqat uch so'zlik Vec o'zi turadi."
   - q: "Vec<u8> va Vec<[u8; 1000]> uchun size_of qiymatlari qanday?"
     options:
       - "Ikkalasi ham 24 bayt (64-bit platformada)"
-      - "Birinchisi 24, ikkinchisi 24000 bayt"
-      - "Birinchisi 8, ikkinchisi 1000 bayt"
-      - "Elementlar soniga qarab o'zgaradi"
+      - "`Vec<u8>` 24 bayt, `Vec<[u8; 1000]>` esa 1016 bayt"
+      - "`Vec<u8>` 8 bayt, `Vec<[u8; 1000]>` esa 8000 bayt"
+      - "Ikkalasida ham elementlar soniga qarab o'sib boradi"
     answer: 0
     explain: "Vec o'zi faqat pointer, capacity va len (uchta so'z) saqlaydi. Elementlar heap'da. Shuning uchun Vec<T> o'lchami T ga ham, elementlar soniga ham bog'liq emas. Hujjat maydonlar tartibini kafolatlamaydi, lekin uch so'zlik tuzilma shu."
   - q: "`let first = &v[0]; v.push(1.0); println!(\"{first}\");` nega kompilyatsiya bo'lmaydi?"
     options:
-      - "push elementni nusxalaydi, shuning uchun first eskirgan bo'ladi"
-      - "[0] indekslash faqat Copy bo'lmagan tiplarda taqiqlangan"
-      - "println! v ni move qiladi"
-      - "first immutable reference, push esa &mut v talab qiladi; push realloc qilsa first osilib qolardi, shuning uchun borrow checker E0502 beradi"
+      - "`push` avval `v[0]`ni yangi buferga move qiladi, `first` esa move qilingan qiymat"
+      - "`&v[0]` `Copy` bo'lmagan qiymat talab qiladi, `f64` uchun esa reference olinmaydi"
+      - "`println!` `first`ni move qiladi, `push` esa move qilingan `v`ni ishlata olmaydi"
+      - "`first` borrow'i hali tirik, `push` esa `&mut v` so'raydi: E0502"
     answer: 3
     explain: "Realloc elementlarni boshqa manzilga ko'chiradi, eski reference noto'g'ri joyga qaraydi. C++'da bu iterator invalidation va UB. Rust buni compile vaqtida E0502 bilan to'xtatadi: &v[0] yashar ekan, &mut v olib bo'lmaydi."
   - q: "100 ta element qo'shilgan Vec'ga `clear()` chaqirildi. Keyin nima to'g'ri?"
     options:
-      - "len 0 bo'ladi va xotira heap'ga qaytariladi, capacity 0 bo'ladi"
-      - "len 0 bo'ladi, capacity o'zgarmaydi: bufer saqlanadi va qayta ishlatiladi"
-      - "len o'zgarmaydi, elementlar nol bilan to'ldiriladi"
-      - "clear faqat String'da bor, Vec'da yo'q"
+      - "`len` 0 bo'ladi va bufer heap'ga qaytariladi, `capacity` ham 0 bo'ladi"
+      - "`len` 0 bo'ladi, `capacity` o'zgarmaydi: bufer saqlanib, qayta ishlatiladi"
+      - "`len` 100 qoladi, elementlar o'rniga default qiymatlar yoziladi"
+      - "`len` 0 bo'ladi, elementlar esa `Vec` o'zi drop bo'lguncha drop qilinmaydi"
     answer: 1
     explain: "Hujjat: Vec hech qachon o'zi kichraymaydi, hatto bo'sh bo'lsa ham. clear va truncate faqat len'ni kamaytiradi (elementlarni drop qiladi). Xotirani qaytarish uchun shrink_to_fit yoki shrink_to chaqiriladi."
   - q: "Sizda 10 000 ta buyurtma bor va tartib muhim emas. Ro'yxat o'rtasidan bitta elementni olib tashlash uchun qaysi biri eng arzon?"
     options:
-      - "v.remove(i): barcha keyingi elementlarni suradi, O(n)"
-      - "v.drain(i..=i): har doim O(1)"
-      - "v.swap_remove(i): oxirgi elementni o'rniga qo'yadi, O(1), tartib buziladi"
-      - "v.retain(|_| false): faqat bitta elementni olib tashlaydi"
+      - "`v.remove(i)`: keyingilarni suradi, lekin buni O(1) da bajaradi"
+      - "`v.drain(i..=i)`: qolganlarni surmaydi, shuning uchun O(1)"
+      - "`v.swap_remove(i)`: o'rniga oxirgisini qo'yadi, O(1), tartib buziladi"
+      - "`v.retain(..)`: faqat `i`-elementga tegadi va shu yerda to'xtaydi"
     answer: 2
     explain: "remove i dan keyingi hamma elementni bir joyga suradi. swap_remove oxirgi elementni bo'sh joyga ko'chiradi, shuning uchun O(1), lekin tartibni o'zgartiradi. drain ham qolgan elementlarni suradi. retain butun Vec'ni aylanib chiqadi va predicate false qaytargan hammasini olib tashlaydi."
   - q: "Hujjat Vec o'sishi haqida nimani kafolatlaydi?"
     options:
-      - "Capacity har safar aniq ikki baravar oshadi"
-      - "push amortizatsiyalangan O(1) va vec![...], vec![x; n], with_capacity(n) aynan n uchun joy so'raydi; aniq o'sish strategiyasi kafolatlanmagan"
-      - "Boshlang'ich capacity doim 4"
-      - "reserve(n) aynan n ta joy qo'shadi"
+      - "`Vec` to'lganda capacity har safar aniq ikki baravar oshirilishi kafolatlanadi"
+      - "`push` amortizatsiyalangan O(1); aniq o'sish strategiyasi kafolatlanmaydi"
+      - "Bo'sh `Vec`ga birinchi `push` qilinganda capacity aniq 4 bo'lishi kafolatlanadi"
+      - "`reserve(n)` capacity'ni aniq `len + n` qiladi, ortiqcha joy so'ramaydi"
     answer: 1
     explain: "Ikki baravarlash va boshlang'ich 4 joriy implementatsiya (1.100.1 manba kodida ko'rinadi), hujjat esa 'hech qanday aniq strategiya kafolatlanmaydi' deydi. reserve(n) kamida n ta bo'sh joy ta'minlaydi, ortig'ini ham berishi mumkin; aniq n uchun reserve_exact bor, lekin u ham ortiqcha berishi mumkin."
 task:

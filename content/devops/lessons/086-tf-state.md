@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Ali laptopida `terraform apply` qildi va 12 resurs yaratildi. Vali repository'ni klon qilib `terraform plan` ishga tushirdi: \"Plan: 12 to add\". Nega?"
     options:
-      - "Vali'ning Terraform versiyasi eski"
-      - "AWS provider xato ishlayapti"
-      - "Konfiguratsiya Ali'nikidan farq qiladi"
-      - "State fayl Ali'ning laptopida qoldi: Vali'ning state'i bo'sh, shuning uchun Terraform resurslarni hali yaratilmagan deb hisoblaydi (apply qilsa dublikatlar yoki \"already exists\" xatolari)"
+      - "Vali'ning Terraform versiyasi eskiroq va mavjud resurslarni taniy olmaydi"
+      - "AWS provider bulutdagi resurslarni nomi bo'yicha qidirishda xato qilyapti"
+      - "Vali klon qilgan konfiguratsiya Ali apply qilganidan albatta farq qiladi"
+      - "State Ali'ning laptopida qoldi, Vali'da u bo'sh: hammasi yangi deb olinadi"
     answer: 3
     explain: "Terraform konfiguratsiya manzilini (`aws_vpc.main`) real obyekt ID'siga state orqali bog'laydi. State bo'lmasa, bulutni nom bo'yicha qidirmaydi. Yechim: ikkalasi ham bitta remote backend'dan foydalanadi (S3 + locking)."
   - q: "`terraform plan` S3 backend'da \"Error acquiring the state lock ... StatusCode: 412 ... PreconditionFailed\", Lock Info'da `Who: ali@laptop`, `Operation: OperationTypeApply` chiqdi. To'g'ri harakat qaysi?"
     options:
-      - "Darhol `terraform force-unlock <ID>` va davom etish"
-      - "Ali bilan bog'lanib apply tugaganini yoki jarayon haqiqatan o'lganini aniqlash; shundan keyingina force-unlock. Kutish uchun `-lock-timeout`"
-      - "`-lock=false` bilan ishlatish, plan o'qiydi, zarari yo'q"
-      - "`.tflock` faylini va state'ni o'chirib qayta boshlash"
+      - "Darhol `terraform force-unlock <ID>` qilib, o'z plan'ingizni davom ettirish"
+      - "Ali'ning apply'i tugagani yoki o'lganini aniqlab, shundan keyingina qulfni ochish"
+      - "`-lock=false` bilan ishlatish: plan faqat o'qiydi, shuning uchun zarari yo'q"
+      - "`.tflock` faylini state bilan birga o'chirib, plan'ni eng boshidan ishga tushirish"
     answer: 1
     explain: "Qulf bir vaqtda ikki yozuvchi state'ni buzishidan saqlaydi. Force-unlock faqat qulf egasi jarayon yo'q ekani aniq bo'lgandagina xavfsiz (CI yiqilgan), aks holda ikki apply parallel ketadi. `-lock=false` va faylni o'chirish xavfli: ikkinchisi state'ni yo'qotadi."
   - q: "Katta konfiguratsiyada plan 12 daqiqa ketdi, shuning uchun jamoa hamma joyda `-refresh=false` qo'ydi. Asosiy xavf nima?"
     options:
-      - "Drift ko'rinmaydi: Terraform bulutni qayta o'qimaydi va konsolda o'zgartirilgan yoki o'chirilgan resurslarni state'dagi eski qiymatlar bo'yicha \"o'zgarishsiz\" deb hisoblaydi"
-      - "Plan baribir tezlashmaydi"
-      - "State fayli o'chib ketadi"
-      - "Provider'lar qayta yuklanadi"
+      - "Drift ko'rinmaydi: plan state'dagi eski qiymatlarga tayanib hisoblanadi"
+      - "Plan baribir tezlashmaydi, chunki vaqtning asosiy qismi graf qurishga ketadi"
+      - "State fayli har plan'da noldan yozilib, eski resurs yozuvlari o'chib ketadi"
+      - "Provider plugin'lari har safar registry'dan qaytadan yuklab olinadi"
     answer: 0
     explain: "Refresh state'ni haqiqiy holat bilan yangilaydi. Uni o'chirsangiz plan state'ga tayanadi, shuning uchun drift ko'rinmaydi (laboratoriyada `refresh: false` bilan \"No changes\" chiqdi). Sekin plan'ni state'larni bo'lib yoki `-target` o'rniga to'g'ri strukturaga o'tib hal qiling."
   - q: "Kimdir `terraform state rm aws_instance.ingest` bajardi va keyin `terraform apply` qildi. Nima bo'ladi?"
     options:
-      - "Instance o'chiriladi, chunki state'dan olib tashlandi"
-      - "Apply xato beradi: resurs state'da yo'q"
-      - "Real instance ishlashda qoladi, lekin Terraform uni bilmaydi; konfiguratsiyada bor, shuning uchun plan yangi instance yaratadi va eskisi yetim qoladi"
-      - "Instance qayta yaratiladi, eskisi avtomatik o'chiriladi"
+      - "Instance o'chiriladi, chunki state'dan chiqarilgan resurs apply'da destroy qilinadi"
+      - "Apply xato beradi: konfiguratsiyada bor resurs state ichida topilmagani uchun to'xtaydi"
+      - "Eski instance qoladi, Terraform esa yangisini yaratadi: eskisi yetim qoladi"
+      - "Instance qayta yaratiladi va eskisi shu apply'da avtomatik o'chiriladi"
     answer: 2
     explain: "`state rm` faqat state yozuvini olib tashlaydi, bulutga tegmaydi. Terraform yangi instance yaratadi (dublikat, ortiqcha xarajat). State'dan olib tashlash resursni Terraform'ga bermaslik uchun, o'chirish uchun emas; qayta olish uchun `import` kerak (89-dars)."
   - q: "Konfiguratsiyada `password = var.db_password` (`sensitive = true`) bor. `terraform plan` chiqishida `(sensitive value)` ko'rinadi. Parolni qayerdan topish mumkin?"
     options:
-      - "Hech qayerdan, sensitive qiymat shifrlanadi"
-      - "State faylida ochiq matn bilan, shuning uchun state'ga kirishni cheklash, backend'ni shifrlash va state'ni git'ga qo'ymaslik kerak"
-      - "Faqat plan faylida"
-      - "Faqat `terraform output`da"
+      - "Hech qayerdan: sensitive qiymat state'ga shifrlangan holda yoziladi"
+      - "State faylidan: u yerda ochiq matnda turadi, state'ni himoyalash shart"
+      - "Plan faylidan: state'ga sensitive qiymatlarning hash'i yoziladi xolos"
+      - "`terraform output`dan: har bir sensitive o'zgaruvchi output bo'ladi"
     answer: 1
     explain: "`sensitive` faqat CLI chiqishida yashiradi. State'da qiymat ochiq yoziladi (88-dars real misolida `s3cret` state faylida topildi). Shuning uchun state bucket'iga kirish minimal bo'lishi, shifrlash yoqilishi va state hech qachon git'ga tushmasligi kerak."
   - q: "State faylida `lineage` va `serial` maydonlari bor. Ular nimaga kerak?"
     options:
-      - "`lineage` - state'ning noyob \"hayot chizig'i\" ID'si, `serial` - har o'zgarishda oshadigan raqam; ular eskirgan yoki boshqa state'ni adashib yozib yuborishdan saqlaydi"
-      - "`lineage` provider versiyasi, `serial` Terraform versiyasi"
-      - "Ikkalasi ham faqat ma'lumot uchun, hech narsa tekshirmaydi"
-      - "`serial` resurslar soni, `lineage` modul chuqurligi"
+      - "`lineage` state'ning noyob ID'si, `serial` o'zgarishlar raqami: xato yozishdan himoya"
+      - "`lineage` provider versiyasi, `serial` esa Terraform versiyasi: mos kelmaslikdan himoya"
+      - "Ikkalasi ham ma'lumot uchun yoziladi, state yozilayotganda ularni hech kim tekshirmaydi"
+      - "`serial` state'dagi resurslar soni, `lineage` esa modullarning ichma-ich chuqurligi"
     answer: 0
     explain: "Real Terraform 1.17.3 da 3 resurs yaratilgach `serial` 4 bo'ldi, bitta resurs yangilangach 6: har yozuvda oshadi. `terraform state push` boshqa lineage'li yoki eski serial'li state'ni `-force` siz rad etadi: lineage boshqa konfiguratsiyaning state'ini, serial eski nusxani yangisi ustiga yozishdan himoya qiladi."
 task:

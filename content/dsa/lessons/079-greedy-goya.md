@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Vazifalar bitta ishchida ketma-ket bajariladi. a (4 daqiqa) keyin b (1 daqiqa) tartibida turibdi, ikkalasi s vaqtida boshlanadi. Ularni b, a tartibiga almashtirsak, barcha vazifalarning tugash vaqtlari yig'indisi qanday o'zgaradi?"
     options:
-      - "3 ga kamayadi: faqat a va b ning tugash vaqti o'zgaradi, qolgan vazifalarniki o'z joyida qoladi"
-      - "5 ga kamayadi, chunki keyingi hamma vazifalar ham erta boshlanadi"
-      - "O'zgarmaydi: umumiy ish vaqti 5 daqiqa bo'lib qoladi"
-      - "3 ga ortadi: qisqa vazifa keyinga o'tadi"
+      - "3 ga kamayadi: faqat a va b ning tugash vaqti o'zgaradi"
+      - "5 ga kamayadi: keyingi barcha vazifalar ham erta boshlanadi"
+      - "O'zgarmaydi: ikkalasining ish vaqti 5 daqiqa qoladi"
+      - "3 ga ortadi: uzun vazifa a endi 1 daqiqa kechroq tugaydi"
     answer: 0
     explain: "Almashtirishdan oldin: a s + 4 da, b s + 5 da tugaydi, yig'indi 2s + 9. Keyin: b s + 1 da, a s + 5 da tugaydi, yig'indi 2s + 6. Farq 3 = t_a - t_b. Blokning umumiy davomiyligi o'zgarmagani uchun undan keyingi vazifalarning tugash vaqti ham o'zgarmaydi, shuning uchun 5 ga kamayish noto'g'ri. Yig'indi 'umumiy ish vaqti'ga emas, har bir vazifaning tugash momentiga bog'liq."
   - q: "Vaznli variant: (time = 3, weight = 1) va (time = 4, weight = 100) vazifalari bor, maqsad weight * tugash vaqti yig'indisini kamaytirish. To'g'ri tartib va sabab?"
@@ -30,34 +30,34 @@ quiz:
     explain: "(4, 100) birinchi: 100 * 4 + 1 * 7 = 407. (3, 1) birinchi: 1 * 3 + 100 * 7 = 703. Almashtirish formulasiga ko'ra a birinchi bo'lishi uchun t_a / w_a <= t_b / w_b bo'lishi kerak: 4 / 100 = 0.04 va 3 / 1 = 3. Faqat davomiylik bo'yicha tartiblash vaznni e'tiborsiz qoldiradi va aynan shu misolda yomon natija beradi."
   - q: "Tangalar {1, 5, 12}, summa 15. Greedy (har safar eng katta sig'adigan tanga) nechta tanga beradi va optimal nechta?"
     options:
-      - "Greedy 3 ta (5 + 5 + 5), optimal ham 3 ta"
-      - "Greedy 2 ta, optimal 3 ta"
-      - "Greedy 3 ta, optimal 4 ta"
-      - "Greedy 4 ta (12 + 1 + 1 + 1), optimal 3 ta (5 + 5 + 5)"
+      - "Greedy 3 ta (5 + 5 + 5), optimal ham shu 3 ta"
+      - "Greedy 2 ta (12 + 1), optimal esa 3 ta bo'ladi"
+      - "Greedy 3 ta (12 + 1 + 1), optimal ham 3 ta"
+      - "Greedy 4 ta (12+1+1+1), optimal 3 ta (5+5+5)"
     answer: 3
     explain: "Greedy avval 12 ni oladi, qolgan 3 ni uchta 1 bilan to'ldiradi: 4 ta tanga. Optimal 5 + 5 + 5. Bu tanga to'plamida 'eng kattasini olish' tanlovi exchange argument'dan o'tmaydi: 12 ni olgan yechimni 5 lik tangalar bilan almashtirish mumkin va natija yaxshiroq bo'ladi. Tangalar {1, 5, 10, 25} bo'lsa greedy to'g'ri ishlaydi, shuning uchun to'plamning o'zi muhim."
   - q: "Exchange argument'ning qaysi qadami greedy algoritmning optimal ekanini isbotlaydi?"
     options:
-      - "100 ta tasodifiy kirishda greedy javobi brute force bilan mos kelishi"
-      - "Ixtiyoriy optimal yechim greedy tanlovdan farq qilsa, uni narxi yomonlashmaydigan almashtirish bilan greedy'ga yaqinlashtirish va jarayon tugashini ko'rsatish"
-      - "Greedy algoritmning O(n log n) da ishlashini ko'rsatish"
-      - "Greedy tanlov kichik misolda qo'lda tekshirilganini ko'rsatish"
+      - "100 ta tasodifiy kirishda greedy javobi brute force javobi bilan bir xil chiqishini ko'rsatish"
+      - "Istalgan optimal yechimni narxni yomonlashtirmay greedy'ga aylantirishni ko'rsatish"
+      - "Greedy algoritm barcha to'liq variantlarni ko'rishdan tezroq, O(n log n) da ishlashini ko'rsatish"
+      - "Har qadamdagi greedy tanlov shu paytdagi eng foydali variant ekanini kichik misolda ko'rsatish"
     answer: 1
     explain: "Isbot barcha optimal yechimlar uchun ishlashi kerak: istalgan optimal yechimni qadam-baqadam greedy yechimga aylantiramiz, har qadamda narx oshmaydi. Tasodifiy testlar va qo'lda tekshirish gipotezani sinaydi, lekin isbotlamaydi (testlar qarshi misolni o'tkazib yuborishi mumkin). Vaqt murakkabligi to'g'rilik haqida hech narsa demaydi."
   - q: "Nega tartiblash komparatorida a.time / a.weight - b.time / b.weight o'rniga a.time * b.weight - b.time * a.weight yoziladi?"
     options:
-      - "Ko'paytirish bo'lishdan tezroq, shuning uchun saralash tezlashadi"
-      - "Bo'lish JavaScript'da butun songa aylanib ketadi"
-      - "weight = 0 bo'lsa bo'lish Infinity va NaN beradi, ko'paytirish esa butun sonlarda aniq va tartibni to'g'ri saqlaydi"
-      - "Ikkala variant bir xil ishlaydi, farq faqat uslubda"
+      - "Ko'paytirish bo'lishdan ancha tez, shuning uchun saralash asimptotik jihatdan tezlashadi"
+      - "JavaScript'da bo'lish natijasi butun songa kesilgani uchun yaqin nisbatlar teng chiqadi"
+      - "weight = 0 da bo'lish Infinity va NaN berishi mumkin, ko'paytirish esa tartibni saqlaydi"
+      - "Ikkala variant har qanday kirishda bir xil ishlaydi, farq faqat kod yozish uslubida"
     answer: 2
     explain: "t_a / w_a <= t_b / w_b tengsizligini ikkala tomonni w_a * w_b ga ko'paytirib t_a * w_b <= t_b * w_a ko'rinishiga keltirish mumkin. Bu butun sonlarda aniq (qiymatlar 2^53 dan kichik bo'lsa) va nolga bo'lishni keltirib chiqarmaydi. Bo'lishda w = 0 bo'lsa Infinity - Infinity = NaN chiqib, komparator nomuvofiq bo'lib qoladi. Tezlik sababi emas: ikkala variantda ham n log n taqqoslash bor."
   - q: "0/1 knapsack: sig'im 10, buyumlar A (og'irligi 6, qiymati 12), B (5, 9), C (5, 9). Qiymat/og'irlik nisbati bo'yicha greedy A ni oladi. Natija va sabab?"
     options:
-      - "A, keyin B: 21, chunki sig'im yetadi"
-      - "Faqat A: 12, optimal esa B + C = 18. Buyumni bo'laklab bo'lmagani uchun A ni B bilan almashtirish qolgan sig'imni bo'sh qoldiradi va isbot buziladi"
-      - "A + C = 21, chunki nisbat bir xil"
-      - "Greedy 18 ni topadi, chunki nisbat tartibi to'g'ri"
+      - "A va B olinadi: jami 21, chunki sig'im ikkalasiga yetadi va greedy optimal bo'ladi"
+      - "Faqat A: 12, optimal B + C = 18; buyum bo'linmagani uchun isbot buziladi"
+      - "A va C olinadi: jami 21, chunki B va C nisbati teng va greedy ikkinchisini tanlaydi"
+      - "Greedy B + C = 18 ni topadi, chunki nisbat bo'yicha tartib 0/1 variantda ham optimal"
     answer: 1
     explain: "A dan keyin sig'imda 4 qoladi, B va C ga (5 dan) yetmaydi: jami 12. B + C esa 10 ga to'liq sig'adi va 18 beradi. Bo'laklanadigan (fractional) knapsack'da A ni olib, qolgan 4 birlikka B dan 4/5 qismni olish mumkin va nisbat bo'yicha greedy optimal bo'ladi. 0/1 variantda almashtirish butun buyum bilan qilinadi, shuning uchun 69-darsdagi dinamik dasturlash kerak. A + B og'irligi 11 > 10, sig'maydi."
 task:

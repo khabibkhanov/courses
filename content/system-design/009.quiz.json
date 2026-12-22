@@ -15,10 +15,10 @@
     {
       "q": "Dispetcher dashboard i serverdan joylashuv va alertlarni oladi, filtrlarni esa kamdan-kam o'zgartiradi. Qaysi tanlov eng oddiy va yetarli?",
       "options": [
-        "WebSocket, chunki u har doim eng tez",
-        "SSE (HTTP/2 ustida) server - klient oqim uchun, filtrlar oddiy HTTP so'rovlar bilan",
-        "MQTT brauzerda to'g'ridan-to'g'ri TCP orqali",
-        "Har 100 ms da short polling"
+        "WebSocket: ikki tomonlama kanal bo'lgani uchun har qanday oqimda eng tez va sodda",
+        "SSE (HTTP/2 ustida) server oqimi uchun, filtrlar uchun esa oddiy HTTP so'rovlarining o'zi",
+        "MQTT: brauzer brokerga to'g'ridan-to'g'ri TCP socket ochib, topic larga obuna bo'ladi",
+        "Har 100 ms da short polling: filtr ham, yangi alert ham bitta so'rovda hal bo'ladi"
       ],
       "answer": 1,
       "why": "Oqim asosan bir tomonlama. SSE avtomatik qayta ulanish va Last-Event-ID ni tayyor beradi va oddiy HTTP infratuzilmasi bilan ishlaydi."
@@ -26,10 +26,10 @@
     {
       "q": "HTTP/1.1 orqali ishlaydigan dashboard da foydalanuvchi 7-tabni ochganda SSE oqimi boshlanmayapti. Sababi?",
       "options": [
-        "Server ulanishlar limitiga yetgan",
-        "Brauzer HTTP/1.1 da bitta domenga barcha tablar bo'yicha 6 ta ulanish bilan cheklangan",
-        "SSE faqat bitta tabda ishlaydi",
-        "EventSource 6 tadan ortiq hodisa turini qo'llab-quvvatlamaydi"
+        "Server bir vaqtda ochiq tura oladigan umumiy ulanishlar limitiga yetib qolgan",
+        "HTTP/1.1 da brauzer bir domenga (barcha tablarda) 6 tagacha ulanadi",
+        "SSE oqimi bir domen uchun faqat bitta, birinchi ochilgan tabda ishlaydi",
+        "EventSource bitta sahifada 6 tadan ortiq hodisa turini qo'llab-quvvatlamaydi"
       ],
       "answer": 1,
       "why": "MDN ga ko'ra cheklov brauzer va domen bo'yicha 6 ta. HTTP/2 da oqimlar bitta ulanishdagi stream lar."
@@ -37,10 +37,10 @@
     {
       "q": "MQTT da treker QoS 1 bilan publish qiladi, ingest worker esa QoS 1 bilan obuna. Worker xabarni bazaga yozdi, lekin PUBACK yuborishdan oldin quladi. Nima bo'ladi?",
       "options": [
-        "Xabar yo'qoladi",
-        "Broker xabarni qayta yetkazadi va bazada dublikat paydo bo'lishi mumkin; yozish idempotent bo'lishi kerak",
-        "QoS 1 dublikatlarni avtomatik yo'q qiladi",
-        "Treker xabarni qayta yuboradi va broker uni rad etadi"
+        "Xabar yo'qoladi: broker uni worker ga topshirgan zahoti o'zida o'chirib yuboradi",
+        "Broker xabarni qayta yetkazadi va dublikat chiqadi: yozish idempotent bo'lsin",
+        "QoS 1 takror yetkazishni message ID bo'yicha o'zi aniqlab, dublikatni yo'q qiladi",
+        "Treker xabarni qayta publish qiladi, broker esa uni takror deb topib rad etadi"
       ],
       "answer": 1,
       "why": "QoS 1 - at least once. Dublikatni ilova darajasida, masalan treker ID + ketma-ketlik raqami bo'yicha, aniqlash kerak."
@@ -48,10 +48,10 @@
     {
       "q": "MQTT klientining Keep Alive qiymati 60 s. Klient 60 s davomida hech narsa yubormasa nima qiladi va server qachon ulanishni yopadi?",
       "options": [
-        "Klient hech narsa qilmaydi, server 60 s da yopadi",
-        "Klient PINGREQ yuboradi; server 90 s (1.5 x Keep Alive) davomida hech narsa olmasa yopadi",
-        "Server 120 s dan keyin yopadi",
-        "Klient ulanishni o'zi yopib, qayta ochadi"
+        "Klient hech narsa yubormaydi, server 60 s to'lishi bilan ulanishni yopadi",
+        "Klient PINGREQ yuboradi; server 90 s (1.5x) jimlikdan keyin yopadi",
+        "Klient PINGRESP yuboradi; server 120 s (2x) jimlikdan keyin yopadi",
+        "Klient ulanishni o'zi yopib qayta ochadi; server eskisini darhol o'chiradi"
       ],
       "answer": 1,
       "why": "MQTT 5 spetsifikatsiyasi: klient interval ichida PINGREQ yuboradi, server 1.5 x Keep Alive davomida hech narsa olmasa ulanishni yopadi."
@@ -65,10 +65,10 @@
     {
       "q": "Treker elektr ta'minotini yo'qotib, DISCONNECT yubormasdan yo'qoldi. Dispetcher 'oflayn' holatini qanday biladi?",
       "options": [
-        "Treker oflayn bo'lishdan oldin xabar yuboradi",
-        "Broker treker CONNECT da bergan will message ni keep alive muddati o'tgach publish qiladi",
-        "Retained message avtomatik o'chiriladi",
-        "Faqat short polling bilan"
+        "Treker o'chishidan sal oldin brokerga o'zi oflayn xabarini yuborishga ulguradi",
+        "Keep alive o'tgach broker treker CONNECT da bergan will message ni publish qiladi",
+        "Ulanish uzilishi bilan broker treker holatidagi retained message ni o'zi o'chiradi",
+        "Broker buni sezmaydi: dispetcher har bir trekerni short polling bilan tekshiradi"
       ],
       "answer": 1,
       "why": "Will message aynan to'g'ri DISCONNECT siz yo'qolish holati uchun; keep alive uzilishni aniqlaydi."
@@ -76,10 +76,10 @@
     {
       "q": "Gateway ning yangi versiyasi deploy qilinganda 100 000 WebSocket klient bir vaqtda qayta ulanib, autentifikatsiya servisini yiqitdi. Eng to'g'ri chora qaysi?",
       "options": [
-        "Autentifikatsiya servisini 10 baravar kattalashtirish",
-        "Graceful drain (ulanishlarni asta-sekin yopish) va klientda jitter li eksponensial backoff",
-        "WebSocket o'rniga short polling",
-        "Deploy ni tunda qilish"
+        "Autentifikatsiya servisini doimiy ravishda 10 baravar kattalashtirib qo'yish",
+        "Server tomonda graceful drain va klientda jitter li eksponensial backoff",
+        "WebSocket dan voz kechib, barcha klientlarni har soniyalik short polling ga o'tkazish",
+        "Deploy ni tunda qilish va klientlarni uzilgan zahoti darhol qayta ulash"
       ],
       "answer": 1,
       "why": "Muammo - sinxronlashgan qayta ulanish. Uni vaqt bo'yicha yoyish kerak: server tomonda drain, klient tomonda tasodifiy kechikish."
@@ -87,10 +87,10 @@
     {
       "q": "WebSocket klientdan serverga yuboriladigan frame lar nega masklanadi?",
       "options": [
-        "Shifrlash uchun, TLS o'rniga",
-        "Siqish uchun",
-        "Zararli skript simdagi baytlarni nazorat qilib, oraliq proksilarni chalg'itishining oldini olish uchun",
-        "Server frame larni tartiblashi uchun"
+        "Ma'lumotni yo'lda shifrlash uchun, shu tufayli TLS ishlatish shart bo'lmaydi",
+        "Payload ni siqish uchun: XOR dan keyin takrorlanuvchi baytlar ixchamroq bo'ladi",
+        "Zararli skript simdagi baytlarni tanlab, proksilarni chalg'itmasligi uchun",
+        "Server turli klientlardan kelgan frame larni to'g'ri tartibda yig'ishi uchun"
       ],
       "answer": 2,
       "why": "RFC 6455 (5.3 va 10.3 bo'limlar): mask kaliti har frame da yangi va oldindan aytib bo'lmaydigan, shuning uchun skript simdagi baytlarni tanlab, Upgrade ni tushunmaydigan proksida cache poisoning qila olmaydi. Bu shifrlash emas."

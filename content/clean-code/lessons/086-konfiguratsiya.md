@@ -22,42 +22,42 @@ quiz:
     explain: "12-factor config'ni deploy'lar orasida o'zgarishi ehtimoli bor narsa deb ta'riflaydi. Ilovaning ichki ulanishi (route'lar, modullar) deploy'ga qarab o'zgarmaydi, shuning uchun u kodda qoladi."
   - q: "`z.coerce.boolean()` bilan `FEATURE_FUEL_ALERTS=false` env qiymati parse qilindi. Natija nima bo'ladi va nima uchun?"
     options:
-      - "`false`, chunki zod satrni tushunadi"
-      - "Validatsiya xatosi"
-      - "`undefined`"
-      - "`true`, chunki coerce `Boolean(input)` qiladi va bo'sh bo'lmagan har qanday satr truthy; env bayroqlari uchun `z.stringbool()` kerak"
+      - "`false`, chunki coerce `\"false\"` satrini tanib, boolean'ga o'giradi"
+      - "Validatsiya xatosi, chunki coerce boolean'ga satr qabul qilmaydi"
+      - "`undefined`, chunki tanilmagan env satri tashlab yuboriladi"
+      - "`true`, chunki bo'sh bo'lmagan har qanday satr truthy bo'ladi"
     answer: 3
     explain: "Bu klassik tuzoq. `Boolean(\"false\")` true. Zod 4'dagi `z.stringbool()` \"true\"/\"false\", \"1\"/\"0\", \"yes\"/\"no\", \"on\"/\"off\" kabi satrlarni to'g'ri parse qiladi."
   - q: "Kod bo'ylab 40 ta joyda `process.env.X` o'qiladi. Ulardan biri `Number(process.env.GPS_BATCH)` va env'da qiymat yo'q. Asosiy muammo qaysi?"
     options:
-      - "Xato ilova start bo'lganda emas, shu kod birinchi marta ishlaganda (ehtimol tunda, production'da) va `NaN` sifatida jimgina paydo bo'ladi"
-      - "`process.env` sekin ishlaydi"
-      - "TypeScript `process.env`ni qo'llab-quvvatlamaydi"
-      - "Muammo yo'q, `Number(undefined)` 0 qaytaradi"
+      - "Xato start'da emas, kod birinchi ishlaganda `NaN` bo'lib, jimgina paydo bo'ladi"
+      - "`process.env` har o'qishda sekin ishlaydi va 40 joyda bu performance'ni tushiradi"
+      - "TypeScript `process.env` tipini bilmaydi va loyiha kompilyatsiyada xato beradi"
+      - "Muammo yo'q: `Number(undefined)` 0 qaytaradi va kod standart qiymat bilan ishlaydi"
     answer: 0
     explain: "`Number(undefined)` NaN beradi, va NaN bilan ishlaydigan kod ko'pincha xato bermaydi, noto'g'ri natija beradi. Start paytidagi bitta validatsiya bu xatoni deploy vaqtiga ko'chiradi."
   - q: "12-factor nega config'ni `development`, `staging`, `production` kabi nomlangan guruhlarga yig'ishni tanqid qiladi?"
     options:
-      - "Chunki bu nomlar standart emas"
-      - "Chunki har bir yangi deploy yangi guruh talab qiladi va bu kombinatorik portlashga olib keladi; har bir env o'zgaruvchisi mustaqil, ortogonal sozlama bo'lishi kerak"
-      - "Chunki production'da faqat bitta muhit bo'ladi"
-      - "Chunki env o'zgaruvchilari guruhlarni qo'llab-quvvatlamaydi"
+      - "Chunki `staging` kabi nomlar standart emas va har bir jamoada boshqacha ataladi"
+      - "Chunki deploy ko'paygan sari guruhlar portlab ketadi; har sozlama mustaqil bo'lsin"
+      - "Chunki ilovada bitta muhit, ya'ni production bo'lishi va qolganlari o'chirilishi kerak"
+      - "Chunki env o'zgaruvchilarini OS darajasida guruhlarga ajratib bo'lmaydi"
     answer: 1
     explain: "Maqola nomlangan muhitlar toza masshtablanmasligini aytadi. `if (env === \"staging\")` kabi shartlar kodga tarqaladi; o'rniga har bir xatti-harakatni alohida sozlama boshqarsin."
   - q: "Domen klassi `TariffCalculator` konstruktorida `ConfigService`ni inject qilib, `this.config.get(\"PRO_RATE\")` o'qiydi. Yaxshiroq yechim qaysi?"
     options:
-      - "`process.env.PRO_RATE`ni to'g'ridan-to'g'ri o'qish"
-      - "Har bir chaqiruvda config faylni qayta o'qish"
-      - "Kalkulyatorga faqat kerakli qiymatlarni (`proRatePerKm: number`) konstruktor orqali berish, config'ni o'qish va validatsiya qilishni chegarada qoldirish"
-      - "Qiymatni kodga hardcode qilish"
+      - "`ConfigService` o'rniga `process.env.PRO_RATE`ni to'g'ridan-to'g'ri o'qish"
+      - "Har bir hisobda config faylni qayta o'qib, eng yangi qiymatni olib turish"
+      - "Kalkulyatorga faqat kerakli `proRatePerKm` qiymatini konstruktordan berish"
+      - "`PRO_RATE` qiymatini domen klassi ichiga o'zgarmas sifatida hardcode qilish"
     answer: 2
     explain: "Domen kodi config manbasini bilmasligi kerak. U tiplangan qiymat oladi, shunda testda oddiy son bilan yaratiladi va config kalit nomi o'zgarsa, domen o'zgarmaydi."
   - q: "Qaysi holatda `.default()` qo'yish xavfli?"
     options:
-      - "`PORT` uchun 3000"
-      - "`DATABASE_URL` uchun `postgres://localhost:5432/dev`, chunki production'da o'zgaruvchi unutilsa, ilova xato bermasdan noto'g'ri bazaga ulanishga urinadi yoki dev ma'lumotlari bilan ishlaydi"
-      - "`LOG_LEVEL` uchun `info`"
-      - "`GPS_INGEST_BATCH_SIZE` uchun 500"
+      - "`PORT` uchun 3000 qo'yish, chunki production'da port boshqacha bo'lishi mumkin"
+      - "`DATABASE_URL` uchun `postgres://localhost:5432/dev` manzilini default qilib qo'yish"
+      - "`LOG_LEVEL` uchun `info` qo'yish, chunki daraja har bir muhitda farq qiladi"
+      - "`GPS_INGEST_BATCH_SIZE` uchun 500 qo'yish, chunki yuklama har joyda har xil"
     answer: 1
     explain: "Default xavfsiz va har qanday muhitda to'g'ri bo'lgan qiymatlar uchun. Muhitga xos manzil va secret'lar uchun default qo'yish validatsiyaning maqsadini yo'qotadi."
 task:

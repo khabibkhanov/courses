@@ -15,21 +15,21 @@
     {
       "q": "Dastur argumentsiz (`./greet`) ishga tushirildi va `argc` tekshirilmasdan `printf(\"%s\", argv[1])` bajarildi. Nima bo'ladi?",
       "options": [
-        "Bo'sh satr chiqadi",
-        "argv[1] = argv[argc] = NULL; uni %s bilan o'qish undefined behavior",
-        "argv[1] dastur nomini qaytaradi",
-        "Kompilyator buni oldindan xato deb topadi"
+        "Bo'sh satr chiqadi, chunki berilmagan argument \"\" bo'ladi",
+        "argv[1] NULL bo'ladi, uni %s bilan o'qish esa undefined behavior",
+        "Dastur nomi chiqadi, chunki argument yo'qda argv[1] uni saqlaydi",
+        "Kompilyator argumentsiz ishga tushirishni oldindan xato deydi"
       ],
       "answer": 1,
-      "why": "argc = 1, standart bo'yicha argv[argc] null pointer. NULL ni satr sifatida o'qish UB: brauzer muhiti uni to'xtatadi, Linux da ko'pincha segfault."
+      "why": "argc = 1, standart bo'yicha argv[argc], ya'ni bu yerda argv[1], null pointer. NULL ni %s bilan o'qish UB, natija kafolatlanmaydi: masalan, Linux da glibc ko'pincha (null) deb chiqaradi, boshqa muhitda dastur yiqilishi mumkin."
     },
     {
       "q": "Foydalanuvchi `./pay abc` yozdi va dastur `int n = atoi(argv[1]);` qiladi. Qaysi gap to'g'ri?",
       "options": [
-        "atoi -1 qaytaradi va errno ni o'rnatadi",
-        "Dastur crash bo'ladi",
-        "n = 0, va bu natijani ./pay 0 dan farqlab bo'lmaydi",
-        "atoi xatoni stderr ga yozadi"
+        "atoi -1 qaytaradi va errno ni EINVAL qilib o'rnatadi",
+        "Dastur crash bo'ladi, chunki harflar songa aylanmaydi",
+        "n = 0 bo'ladi, buni ./pay 0 dan farqlab bo'lmaydi",
+        "atoi stderr ga xato yozib, dasturni darhol to'xtatadi"
       ],
       "answer": 2,
       "why": "atoi aylantira olmasa 0 qaytaradi va hech qanday xato belgisi bermaydi. strtol esa end == s orqali raqam o'qilmaganini ko'rsatadi."
@@ -37,10 +37,10 @@
     {
       "q": "`errno = 0; long v = strtol(\"12abc\", &end, 10);` dan keyin holat qanday?",
       "options": [
-        "v = 0, errno = ERANGE",
-        "v = 12, errno = 0, *end == '\\0'",
-        "v = 0, end == s",
-        "v = 12, errno = 0, end \"abc\" ning boshiga qaraydi"
+        "v = 0, errno = ERANGE, chunki satr to'liq son emas",
+        "v = 12, errno = 0 va *end == '\\0', ya'ni hammasi o'qildi",
+        "v = 0 va end == s, chunki satrda harflar aralashgan",
+        "v = 12, errno = 0, end esa \"abc\" boshiga qaragan bo'ladi"
       ],
       "answer": 3,
       "why": "strtol raqamlarni o'qib 'a' da to'xtaydi. Diapazon xatosi yo'q, shuning uchun errno 0; xato faqat *end != '\\0' tekshiruvida ko'rinadi."
@@ -65,10 +65,10 @@
     {
       "q": "Dastur usage xabarini `printf` bilan chiqaradi va foydalanuvchi `./report > out.txt` yozdi. Nima muammo?",
       "options": [
-        "Hech qanday: printf avtomatik stderr ga yozadi",
-        "Dastur kompilyatsiya bo'lmaydi",
-        "Xabar ekranda ikki marta chiqadi",
-        "Xabar ekranda ko'rinmaydi va out.txt ichiga ma'lumot bilan aralashib tushadi"
+        "Muammo yo'q: printf usage xabarini avtomatik stderr ga yozadi",
+        "`>` belgisi borligi uchun dastur argv ni noto'g'ri deb to'xtaydi",
+        "Xabar ham ekranda, ham out.txt ichida ikki marta paydo bo'ladi",
+        "Xabar ekranda ko'rinmaydi, out.txt ichiga ma'lumot bilan tushadi"
       ],
       "answer": 3,
       "why": "> faqat stdout ni yo'naltiradi. Xatolar fprintf(stderr, ...) bilan yozilsa, ekranda qoladi va fayl toza bo'ladi."
@@ -76,10 +76,10 @@
     {
       "q": "`parse_or_exit` funksiyasi ichida `exit(2)` chaqirildi. `main` dagi keyingi qatorlar bilan nima bo'ladi?",
       "options": [
-        "Boshqaruv main ga qaytadi va dastur davom etadi",
-        "Faqat joriy sikl iteratsiyasi o'tkazib yuboriladi",
-        "Butun dastur shu yerda 2 status bilan tugaydi, main dagi qolgan kod bajarilmaydi",
-        "exit faqat main ichida ishlaydi, bu yerda kompilyatsiya xatosi"
+        "Boshqaruv main ga qaytib, dastur keyingi qatorlardan davom etadi",
+        "Faqat joriy sikl iteratsiyasi tashlanib, main davom etib ketadi",
+        "Butun dastur 2 status bilan tugaydi, qolgan kod bajarilmaydi",
+        "exit faqat main ichida ruxsat etilgani uchun kompilyatsiya to'xtaydi"
       ],
       "answer": 2,
       "why": "return faqat joriy funksiyadan chiqadi, exit esa qayerdan chaqirilmasin, dasturni tugatadi (oqimlarni yopib, atexit funksiyalarini chaqirib)."
@@ -87,10 +87,10 @@
     {
       "q": "Brauzer muhitida (long 32 bit) `strtol(\"3000000000\", &end, 10)` va x86-64 Linux da (long 64 bit) xuddi shu chaqiruv. Natijani int ga saqlash uchun qanday tekshiruv ikkala platformada ham xatoni ushlaydi?",
       "options": [
-        "Faqat errno == ERANGE",
-        "errno == ERANGE yoki v < INT_MIN yoki v > INT_MAX",
-        "Faqat *end != '\\0'",
-        "Faqat end == s"
+        "errno == ERANGE tekshiruvining o'zi yetarli bo'ladi",
+        "errno == ERANGE yoki v int chegarasidan tashqarida",
+        "*end != '\\0' tekshiruvining o'zi yetarli bo'ladi",
+        "end == s tekshiruvining o'zi yetarli bo'ladi"
       ],
       "answer": 1,
       "why": "wasm32 da ERANGE bo'ladi, x86-64 da esa 3 000 000 000 long ga sig'adi va errno 0, lekin int dan katta. Ikkala tekshiruv birga kerak."

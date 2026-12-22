@@ -33,10 +33,10 @@
     {
       "q": "Substitution dasturida kalit tekshiruvidan takror tekshiruvi olib tashlandi va `QQERTYUIOPASDFGHJKLZXCVBNM` kaliti qabul qilindi. Asosiy muammo nima?",
       "options": [
-        "Dastur massiv chegarasidan chiqadi",
-        "Hech qanday muammo yo'q, faqat bitta harf takrorlangan",
-        "A va B ikkalasi `Q` ga shifrlanadi, ciphertext dagi `Q` ni qaysi biriga qaytarishni bilib bo'lmaydi",
-        "Kalit uzunligi 26 dan farq qiladi"
+        "Dastur kalitni o'qishda massiv chegarasidan chiqib ketadi",
+        "Muammo yo'q: bitta harfning takrorlanishi shifrga ta'sir qilmaydi",
+        "A va B ikkalasi `Q` bo'ladi, deshifrlash bir qiymatli bo'lmaydi",
+        "Kalit uzunligi 26 dan farq qilib, ayrim harflar shifrlanmay qoladi"
       ],
       "answer": 2,
       "why": "Shifr o'zaro bir qiymatli bo'lishi kerak: D(K, E(K, P)) = P. Takror bo'lsa, ikki turli harf bitta harfga tushadi va deshifrlash imkonsiz."
@@ -44,13 +44,13 @@
     {
       "q": "Substitution shifrida 26! ≈ 4 x 10^26 ta kalit bor. Nega u baribir xavfsiz emas?",
       "options": [
-        "Har bir plaintext harfi doim bir xil ciphertext harfiga aylanadi, shuning uchun harflar chastotasi saqlanadi va chastota tahlili kalitni harfma-harf ochadi",
-        "Zamonaviy kompyuter 4 x 10^26 kalitni bir necha soniyada sinaydi",
-        "Kalit 26 harfdan iborat bo'lgani uchun uni taxmin qilish oson",
-        "Substitution aslida Caesar bilan bir xil, kalitlari 26 ta"
+        "Harflar chastotasi saqlanadi va chastota tahlili kalitni harfma-harf ochadi",
+        "Zamonaviy kompyuter 4 x 10^26 ta kalitni bir necha soniyada sinab chiqadi",
+        "Kalit bor-yo'g'i 26 harfdan iborat bo'lgani uchun uni taxmin qilish juda oson",
+        "Substitution aslida Caesar ning o'zi, haqiqiy kalitlar soni atigi 26 ta"
       ],
       "answer": 0,
-      "why": "Brute force haqiqatan imkonsiz (10^9 kalit/s da ~1.28 x 10^10 yil), lekin chastota tahlili hamma kalitni sinamaydi: eng ko'p harflardan boshlab mosliklar topiladi."
+      "why": "Har bir plaintext harfi doim bir xil ciphertext harfiga aylanadi. Brute force haqiqatan imkonsiz (10^9 kalit/s da ~1.28 x 10^10 yil), lekin chastota tahlili hamma kalitni sinamaydi: eng ko'p harflardan boshlab mosliklar topiladi."
     },
     {
       "q": "Uzun o'zbekcha matn Caesar bilan shifrlangan, ciphertext da eng ko'p uchraydigan harf `h`. Eng ehtimolli kalit qaysi?",
@@ -61,9 +61,9 @@
     {
       "q": "Vigenere kaliti uzunligi L = 4 ekani aniqlandi. Shundan keyin hujumchi nima qiladi?",
       "options": [
-        "26^4 ta kalitning hammasini sinaydi, boshqa yo'l yo'q",
-        "Harflarni 4 ta ustunga ajratadi; har bir ustun oddiy Caesar, uni chastota tahlili bilan alohida ochadi",
-        "Kalit uzunligi deshifrlash uchun yetarli, kalitning o'zi kerak emas",
+        "Faqat 26^4 ta kalitni to'liq sinaydi, boshqa yo'li qolmaydi",
+        "Har 4-harfli ustunni alohida Caesar sifatida ochadi",
+        "Kalitni qidirmaydi: uzunlikning o'zi deshifrlashga yetadi",
         "Matnni substitution deb faraz qilib, 26! kalitni sinaydi"
       ],
       "answer": 1,
@@ -72,10 +72,10 @@
     {
       "q": "Kerckhoffs tamoyiliga ko'ra shifr tizimi qachon to'g'ri loyihalangan hisoblanadi?",
       "options": [
-        "Algoritm sir saqlansa va faqat ishonchli odamlarga ma'lum bo'lsa",
-        "Kalitlar soni 2^64 dan katta bo'lsa",
-        "Hujumchi algoritmni to'liq bilsa ham, kalitsiz plaintext ni ocha olmasa",
-        "Ciphertext uzunligi plaintext dan farq qilsa"
+        "Algoritm sir saqlanib, faqat ishonchli odamlarga ma'lum bo'lsa",
+        "Mumkin bo'lgan kalitlar soni 2^64 dan katta qilib tanlangan bo'lsa",
+        "Algoritm ma'lum bo'lsa ham, kalitsiz matn ochilmasa",
+        "Ciphertext uzunligi plaintext uzunligidan sezilarli farq qilsa"
       ],
       "answer": 2,
       "why": "Xavfsizlik faqat kalit maxfiyligiga tayanishi kerak: Shannon iborasida 'dushman tizimni biladi'. Kalitlar soni ko'p bo'lishi yetarli emas (substitution misoli)."
@@ -83,10 +83,10 @@
     {
       "q": "Caesar kaliti `./caesar 99999999999999999999` kabi juda uzun satr bo'lishi mumkin. Qaysi o'qish usuli to'g'ri va xavfsiz?",
       "options": [
-        "`int k = atoi(argv[1]) % 26;`",
-        "Raqamma-raqam o'qib, har qadamda `k = (k * 10 + raqam) % 26`",
-        "`int k = argv[1][0] - '0';` - faqat birinchi raqam",
-        "`int k = strlen(argv[1]) % 26;`"
+        "`atoi(argv[1]) % 26` bilan avval butun sonni o'qib olish",
+        "Raqamma-raqam o'qib, har qadamda `(k * 10 + raqam) % 26`",
+        "`argv[1][0] - '0'` bilan faqat birinchi raqamni olish",
+        "`strlen(argv[1]) % 26` bilan satr uzunligidan kalit olish"
       ],
       "answer": 1,
       "why": "Har qadamda mod olinsa, oraliq qiymat 25 x 10 + 9 = 259 dan oshmaydi va natija kalit mod 26 ga teng. atoi esa int ga sig'maydigan satrda undefined behavior beradi."

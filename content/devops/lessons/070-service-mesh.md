@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Namespace'ga `istio-injection=enabled` label'i qo'yildi. Mavjud `ingest-api` pod'lari hech o'zgarmadi, sidecar yo'q. Nega va nima qilish kerak?"
     options:
-      - "Label ishlamaydi, har pod'ga qo'lda proxy konteyner yozish kerak"
-      - "Istio sidecar'ni faqat DaemonSet pod'lariga qo'shadi"
-      - "Sidecar bir necha daqiqadan keyin o'zi paydo bo'ladi"
-      - "Sidecar admission webhook orqali pod yaratilganda qo'shiladi: mavjud pod'lar qayta yaratilishi kerak (masalan, `kubectl rollout restart`)"
+      - "Label ishlamagan: har Deployment'ga proxy konteynerni qo'lda yozish kerak bo'ladi"
+      - "Istio sidecar'ni DaemonSet pod'lariga qo'shadi: ilovani DaemonSet qilish kerak"
+      - "Sidecar mavjud pod'ga bir necha daqiqada qo'shiladi: kutib turish kifoya"
+      - "Sidecar webhook orqali pod yaratilganda qo'shiladi: mavjud pod'larni qayta yaratish kerak"
     answer: 3
     explain: "Injection mutating admission webhook orqali pod yaratilish vaqtida bajariladi, shuning uchun faqat yangi pod'lar proxy oladi. Rollout restart pod'larni qayta yaratadi. Ambient rejimda `istio.io/dataplane-mode=ambient` label'i qo'yilganda restart kerak emas, chunki proxy pod ichida emas, node'dagi ztunnel'da."
   - q: "Ambient mesh'da namespace `istio.io/dataplane-mode=ambient` bilan belgilangan, waypoint yo'q. Qaysi imkoniyat ISHLAYDI?"
     options:
-      - "mTLS, shifrlangan tashish va `principals` bo'yicha L4 authorization (ztunnel yetarli)"
-      - "HTTP yo'li bo'yicha `AuthorizationPolicy` (`paths`)"
-      - "HTTPRoute bilan trafikni 90/10 bo'lish"
-      - "HTTP header bo'yicha retry"
+      - "mTLS hamda `principals` bo'yicha L4 authorization"
+      - "HTTP yo'li (`paths`) bo'yicha `AuthorizationPolicy`"
+      - "HTTPRoute orqali trafikni 90/10 nisbatda bo'lish"
+      - "HTTP header'ga qarab retry qilishni sozlash"
     answer: 0
     explain: "ztunnel L3/L4 darajasida ishlaydi: mTLS, autentifikatsiya, L4 authorization va telemetriya. HTTP yo'li, route'lar va retry kabi L7 imkoniyatlar waypoint proxy (Envoy) qo'shilgandan keyin mavjud bo'ladi, shunda uning Gateway'i `istio-waypoint` sinfidan yaratiladi va workload'lar `istio.io/use-waypoint` label'i bilan unga yo'naltiriladi."
   - q: "Ambient'da ztunnel'ga yo'naltirilgan `DENY` siyosati faqat `to.operation.methods: [\"DELETE\"]` dan iborat. Waypoint yo'q. `DELETE` so'rovi nima bo'ladi?"
     options:
-      - "Rad etiladi, chunki DENY har doim ishlaydi"
-      - "Ztunnel butun siyosatni xato deb hisoblab, hamma trafikni rad etadi"
-      - "O'tadi: ztunnel `methods` ni (L7) baholay olmaydi va qoidani o'tkazib yuboradi, shuning uchun hech qachon mos kelmaydi"
-      - "Siyosat waypoint'ni avtomatik o'rnatadi"
+      - "Rad etiladi: DENY waypoint'siz ham ztunnel'da ijro etiladi"
+      - "Rad etiladi: ztunnel siyosatni xato deb, hamma trafikni bloklaydi"
+      - "O'tadi: ztunnel L7 darajasidagi `methods` qoidasini baholay olmaydi"
+      - "O'tadi: DENY waypoint'ni avtomatik o'rnatguncha kutib turadi"
     answer: 2
     explain: "Istio hujjati: faqat L7 atributli DENY ztunnel'da o'tkazib yuboriladi va hech narsani bloklamaydi. Xavfli joyi: siyosat yozilgan, lekin ijro etilmayapti. Yechim: waypoint'ga biriktirish yoki siyosatni L4 atributlarga (principals, namespaces, ports) asoslash. ALLOW'da esa o'xshash qoida o'tkazib yuborilib, trafik rad etiladi."
   - q: "Ambient namespace'da default-deny ingress `NetworkPolicy` qo'yildi va ilova portiga ruxsat berildi. Mesh trafigi uzildi. Nega?"
     options:
-      - "NetworkPolicy mesh bilan umuman ishlamaydi"
-      - "Ambient trafikni pod'lar orasida 15008 portda HBONE tunneli orqali yuboradi, NetworkPolicy esa node'da ijro etiladi: 15008 uchun ham ruxsat kerak"
-      - "mTLS NetworkPolicy'ni o'chirib qo'yadi"
-      - "ztunnel NetworkPolicy'ni chetlab o'tadi, shuning uchun muammo boshqa joyda"
+      - "NetworkPolicy ambient mesh bilan mos emas, uni o'chirib tashlash kerak"
+      - "Trafik 15008 portdagi HBONE orqali keladi, unga ruxsat yo'q"
+      - "mTLS sabab NetworkPolicy manba pod label'ini o'qiy olmay, hammasini rad etadi"
+      - "ztunnel NetworkPolicy'ni chetlab o'tadi, demak uzilish boshqa sababdan"
     answer: 1
     explain: "Hujjat: ambient NetworkPolicy'ni hech qachon chetlab o'tmaydi. Tunnellangan trafik maqsad pod'ga 15008 portga keladi va ztunnel uni asl portga yo'naltiradi. NetworkPolicy tashqarida bo'lgani uchun faqat ilova portiga ruxsat yetmaydi. 15008 ga ham ingress qoidasi qo'shing."
   - q: "`PeerAuthentication` namespace uchun `STRICT`, shu namespace'dagi `legacy-importer` workload'iga esa selector bilan `DISABLE`, mesh-wide policy yo'q. `legacy-importer` va boshqa pod'lar uchun amaldagi rejim?"
     options:
-      - "`legacy-importer` uchun `DISABLE` (eng tor scope), qolgan pod'lar uchun `STRICT`"
-      - "Hammasi `STRICT`, chunki STRICT har doim ustun"
-      - "Hammasi `DISABLE`, chunki oxirgi yaratilgan siyosat yutadi"
-      - "Siyosatlar ziddiyatga kirib, rejim `PERMISSIVE` bo'ladi"
+      - "`legacy-importer`da `DISABLE`, qolgan pod'larda esa `STRICT`"
+      - "Hammasida `STRICT`: qattiqroq rejim torroq siyosatdan ustun"
+      - "Hammasida `DISABLE`: keyinroq yaratilgan siyosat ustun keladi"
+      - "Hammasida `PERMISSIVE`: ziddiyatli siyosatlar default'ga qaytadi"
     answer: 0
     explain: "Istio eng tor mos siyosatni qo'llaydi: workload-specific, keyin namespace-wide, keyin mesh-wide. `legacy-importer` o'z siyosatini oladi (DISABLE), boshqalar namespace siyosatini (STRICT). Yaratilish tartibi faqat bir scope'dagi bir nechta siyosat orasida hal qiladi (eskisi yutadi)."
   - q: "Nega service mesh'dagi identifikator NetworkPolicy'dagi label selector'dan kuchliroq autentifikatsiya beradi?"
     options:
-      - "Label'lar mesh'da shifrlanadi"
-      - "Mesh pod IP'larini o'zgartirmaydi"
-      - "NetworkPolicy faqat TCP'ni tushunadi"
-      - "Mesh pod'ga ServiceAccount'ga bog'langan sertifikat beradi va har ulanishda mTLS bilan tekshiradi: identifikatsiya kriptografik, label yoki IP'ga tayanmaydi"
+      - "Mesh pod label'larini shifrlab saqlaydi, shuning uchun ularni soxtalashtirib bo'lmaydi"
+      - "Mesh pod IP'larini o'zgartirmaydi, shuning uchun manzil ishonchli identifikator bo'ladi"
+      - "NetworkPolicy TCP'ni tushunadi, mesh esa HTTP'ni ham, shuning uchun manba aniqlanadi"
+      - "ServiceAccount'ga bog'langan sertifikat har ulanishda mTLS bilan tekshiriladi"
     answer: 3
     explain: "NetworkPolicy pod label'lari va IP'lariga tayanadi: label'ni o'zgartirish huquqi bor foydalanuvchi pod'ni boshqa selector'ga ko'chira oladi. Mesh'da identifikator pod'ning ServiceAccount'iga bog'langan, mesh CA imzolagan sertifikat. Uni soxtalashtirish uchun CA yoki ServiceAccount'ga kirish kerak. TCP/UDP farqi sabab emas."
   - q: "Jamoada 3 ta servis, hammasi bitta namespace'da, faqat tashqi trafikni TLS bilan Ingress'da tugatish va oddiy retry kerak. Mesh haqida qaror?"
     options:
-      - "Albatta Istio ambient o'rnatish: mesh doim yaxshi"
-      - "Mesh kerak emas ehtimoli yuqori: Ingress TLS, `NetworkPolicy` va klient kutubxonasidagi retry yetadi, mesh esa control plane, proxy resurslari va yangi nosozlik turlarini qo'shadi"
-      - "Faqat sidecar rejimi, ambient kichik klasterga mos emas"
-      - "Mesh'siz mTLS umuman mumkin emas"
+      - "Istio ambient o'rnatish: sidecar'siz mesh'ning resurs va operatsion yuki nolga teng"
+      - "Mesh kerak emas: Ingress'dagi TLS, `NetworkPolicy` va klient kutubxonasi retry'i yetadi"
+      - "Sidecar rejimini o'rnatish: ambient kichik klaster uchun mo'ljallanmagan"
+      - "Istio o'rnatish: mesh'siz servislar orasida mTLS qilib bo'lmaydi"
     answer: 1
     explain: "Mesh qiymati servislar ko'p, tillar xilma-xil, mTLS va uniform policy markazdan kerak bo'lganda ortadi. Kichik tizimda u operatsion yuk va resurs sarfini oshiradi. Ingress TLS, NetworkPolicy va kutubxona darajasidagi retry kerakli ishlarni qoplaydi. Mesh'siz mTLS mumkin (kutubxona yoki cert-manager bilan), faqat ko'proq qo'lda ish."
 task:

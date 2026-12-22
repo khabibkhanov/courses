@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "JSON.parse('{\"id\":9007199254740993}').id nega 9007199254740992 qaytaradi?"
     options:
-      - "JSON.parse katta sonlarni noto'g'ri o'qiydi, shuning uchun xato bor"
-      - "Id maydoni har doim string bo'lishi shart, aks holda JSON.parse uni o'zgartiradi"
-      - "9007199254740993 = 2^53 + 1: u double'da aniq ifodalanmaydi, shuning uchun eng yaqin ifodalanadigan songa yaxlitlanadi"
-      - "Parse avtomatik ravishda BigInt'ga o'tadi va qiymatni qirqadi"
+      - "JSON.parse 16 xonadan uzun sonlarni matndek o'qib, oxirgi raqamini kesadi"
+      - "JSON'da id string bo'lishi shart, aks holda JSON.parse uni ataylab o'zgartiradi"
+      - "2^53 + 1 double'da ifodalanmaydi va eng yaqin ifodalanadigan songa yaxlitlanadi"
+      - "JSON.parse avtomatik BigInt yaratadi va uni chiqarishda qiymatni bittaga kesadi"
     answer: 2
     explain: "JSON'da son, JavaScript'da esa Number turiga o'qiladi: 64 bitli double. 2^53 dan boshlab double'lar orasidagi oraliq 2 ga teng, shuning uchun toq son 2^53 + 1 ifodalanmaydi va juft qo'shniga yaxlitlanadi. Xato JSON.parse'da emas, Number turining cheklovida. Parse hech qachon BigInt qaytarmaydi. To'g'ri yo'l: katta id'larni server tomondan string sifatida yuborish."
   - q: "0.1 + 0.2 === 0.3 nega false?"
     options:
-      - "0.1 va 0.2 ikkilik tizimda cheksiz kasr: ikkalasi yaxlitlab saqlanadi, yig'indi yana yaxlitlanadi va 0.3 ning yaxlitlangan qiymatidan bir bit farq qiladi"
-      - "JavaScript'da qo'shish operatori kasrlar uchun noto'g'ri yozilgan"
-      - "Chunki 0.3 aslida 0.30000000000000004 ga teng"
-      - "Faqat eski brauzerlarda shunday, zamonaviy dvigatellarda true"
+      - "0.1 va 0.2 ikkilikda cheksiz kasr: yaxlitlangan yig'indi 0.3 dan farq qiladi"
+      - "JavaScript'da kasr sonlar uchun qo'shish operatori noto'g'ri amalga oshirilgan"
+      - "0.3 adabiy qiymati 0.30000000000000004 deb saqlanadi, yig'indi esa aniq 0.3"
+      - "=== operatori kasr sonlarni havola bo'yicha taqqoslaydi, qiymatlar esa teng"
     answer: 0
     explain: "IEEE 754 binary64 standartida 0.1 ham, 0.2 ham, 0.3 ham aniq saqlanmaydi: har biri eng yaqin ifodalanadigan songa yaxlitlanadi. Yig'indining yaxlitlangan natijasi 0.30000000000000004, 0.3 ning o'zi esa 0.299999999999999989... kabi qiymat. Bu til xatosi emas, ikkilik kasr xossasi: standartga amal qiladigan har bir dvigatelda va boshqa tillardagi double'larda ham shunday."
   - q: "Nega |a - b| < Number.EPSILON har doim yaxshi taqqoslash emas?"
     options:
-      - "EPSILON faqat butun sonlar uchun belgilangan"
-      - "EPSILON manfiy sonlarda ishlamaydi"
-      - "Hech qanday sabab yo'q, bu eng to'g'ri usul"
-      - "EPSILON = 2^-52 faqat 1 yaqinidagi sonlar orasidagi oraliq; sonlar kattalashsa oraliq ham kattalashadi (millionlar atrofida ~10^-10), farq har doim EPSILON dan katta bo'ladi"
+      - "Chunki EPSILON butun sonlar uchun belgilangan va kasr farqlarini sezmaydi"
+      - "Chunki EPSILON musbat son, manfiy a va b ni taqqoslashda u ishlamay qoladi"
+      - "Bu doim to'g'ri usul: yaxlitlash xatosi istalgan sonda EPSILON dan kichik"
+      - "Chunki EPSILON 1 yaqinidagi oraliq, katta sonlarda oraliq kattaroq bo'ladi"
     answer: 3
     explain: "Suzuvchi nuqtada oraliq songa mutanosib: 1 yaqinida 2^-52, 1000 yaqinida ~10^-13, 10^6 yaqinida ~10^-10. Shu sababli katta qiymatlarda ikki yaqin son EPSILON dan ko'p farq qiladi. Nisbiy xato bilan taqqoslang: |a - b| <= tol * max(1, |a|, |b|). EPSILON ning ishorasi va butunligi bilan aloqasi yo'q."
   - q: "Quyidagilardan qaysi biri TypeError beradi?"
@@ -54,10 +54,10 @@ quiz:
     explain: "BigInt bo'lishi nolga qarab qirqiladi: -7n / 2n = -3n (floor emas, -4n bo'lmaydi). Qoldiq ishorasi bo'linuvchi ishorasiga teng: -7n % 3n = -1n, chunki -7 = (-2) * 3 + (-1). Number'dagi % ham xuddi shunday: -7 % 3 = -1. Natijani doim [0, m) oralig'iga keltirish uchun ((a % m) + m) % m yozing. -3.5 BigInt'da bo'lishi mumkin emas, kasr qismi tashlab yuboriladi."
   - q: "a va b xavfsiz butun sonlar. a * b hisoblandi va Number.isSafeInteger(a * b) true chiqdi. Natija aniqmi?"
     options:
-      - "Ha: agar haqiqiy ko'paytma 2^53 yoki undan katta bo'lsa, yaxlitlangan natija ham 2^53 dan kichik bo'lolmaydi; demak true bo'lsa haqiqiy ko'paytma ham xavfsiz va aniq"
-      - "Yo'q: isSafeInteger faqat son butun ekanini tekshiradi, aniqligini emas"
-      - "Faqat a va b musbat bo'lganda"
-      - "Faqat ko'paytma 1000 dan kichik bo'lsa"
+      - "Ha: haqiqiy ko'paytma xavfsiz chegaradan oshganida isSafeInteger false berardi"
+      - "Yo'q: isSafeInteger son butunligini tekshiradi, u aniq ekanini kafolatlamaydi"
+      - "Faqat a va b musbat bo'lsa: manfiy ko'paytmalar chegaradan pastga yaxlitlanadi"
+      - "Faqat a va b 2^26 dan kichik bo'lsa, aks holda true yolg'on bo'lishi mumkin"
     answer: 0
     explain: "Yaxlitlash monoton: haqiqiy ko'paytma m >= 2^53 bo'lsa, double natijasi ham >= 2^53 (2^53 o'zi aniq ifodalanadi), isSafeInteger esa false beradi. Demak true chiqsa m <= 2^53 - 1, bu oraliqda har bir butun son aniq saqlanadi. Manfiy tomon uchun ham xuddi shunday (-(2^53 - 1) gacha). Shu sababli safeMul tekshiruvi to'g'ri; a yoki b xavfsiz bo'lmasa bu mulohaza ishlamaydi."
 task:

@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Nomzod masalani eshitib, bir og'iz so'z demay 20 daqiqada to'g'ri kod yozdi, lekin birorta test misolini ishlatmadi va 'tayyor' dedi. Rubric'ning qaysi yo'nalishlari zaif qoladi?"
     options:
-      - "Faqat texnik malaka: kod to'g'ri bo'lsa, boshqa yo'nalishlar ahamiyatsiz"
-      - "Faqat masala yechish: yechim topildi, demak qolgan yo'nalishlar to'liq"
-      - "Muloqot va testlash: yondashuv aytilmagan, kod tekshirilmagan; interviewer fikrlash jarayonini ko'rmadi"
-      - "Hech qaysi: to'g'ri javob hamma yo'nalishni qoplaydi"
+      - "Faqat texnik malaka: kod ishlatib ko'rilmagani sababli u to'g'ri deb baholanmaydi"
+      - "Faqat masala yechish: yondashuv og'zaki aytilmagani uchun yechim hisobga olinmaydi"
+      - "Muloqot va testlash: fikrlash jarayoni ko'rinmadi, kod misollarda tekshirilmadi"
+      - "Hech qaysi: 20 daqiqada yozilgan to'g'ri kod to'rtala yo'nalishni ham qoplaydi"
     answer: 2
     explain: "Rubric to'rt yo'nalishni alohida baholaydi. Jim kodlash muloqot signalini bermaydi (aniqlashtiruvchi savol, yondashuvni aytish, kod davomida izoh). Test misollari bilan tekshirmaslik va 'tayyor' deb e'lon qilish testlash signalining yo'qligi. To'g'ri javob texnik malaka va qisman masala yechishni qoplaydi, xolos."
   - q: "ids = [2, 1, 3, 1, 2] da 'birinchi takrorlangan id'ni topish so'ralgan. Ikki talqin: (a) qiymati keyin yana uchraydigan eng chap element, (b) ikkinchi marta uchrashi eng erta bo'lgan qiymat. Natijalar?"
@@ -30,26 +30,26 @@ quiz:
     explain: "(a) chapdan boshlab har bir elementni qolgan qismda qidiradi: 2 keyin indeks 4 da yana uchraydi, shuning uchun 2. (b) massivni bir marta o'tadi: ikkinchi marta ko'rilgan birinchi qiymat 1 (indeks 3), 2 esa indeks 4 da. Shartni aniqlashtirmasdan kod yozish noto'g'ri masalani yechishga olib keladi."
   - q: "Bitta phone screen raundida interviewer nomzodga 'leaning hire' ham bermadi. Tech Interview Handbook tavsifiga ko'ra odatda nima bo'ladi?"
     options:
-      - "Nomzod keyingi raundlarga o'tadi, chunki baho faqat oxirida hisoblanadi"
-      - "Nomzod to'liq intervyu siklidan o'tkazilmaydi; aniq signal olinmagan bo'lsa, qo'shimcha phone screen bo'lishi mumkin"
-      - "Nomzod avtomatik ravishda boshqa jamoaga yo'naltiriladi"
-      - "Boshqa interviewerlar bahoni bekor qiladi"
+      - "Nomzod keyingi raundlarga o'tadi, chunki yakuniy baho barcha raundlardan so'ng qo'yiladi"
+      - "To'liq siklga o'tmaydi; signal noaniq bo'lsa, qo'shimcha phone screen bo'lishi mumkin"
+      - "Nomzod avtomatik ravishda boshqa jamoaga yo'naltirilib, o'sha yerda to'liq siklga kiradi"
+      - "To'liq sikl baribir o'tkaziladi va boshqa interviewerlar bu bahoni muhokamada bekor qiladi"
     answer: 1
     explain: "Phone screen raundida odatda bitta interviewer bo'ladi, shuning uchun 'pass' ekvivalenti (leaning hire va undan yuqori) olinmasa, to'liq siklga o'tilmaydi. Aniq signal chiqmagan bo'lsa, qo'shimcha phone screen taklif qilinishi mumkin. To'liq siklda esa aralash natijalar muhokama qilinadi, bu boshqa bosqich."
   - q: "indexOf bilan har bir elementni qolgan qismda qidiruvchi yechim va Set bilan bir o'tishda ishlaydigan yechim takrorsiz n = 4000 elementli massivda mos ravishda necha taqqoslash/tekshiruv qiladi?"
     options:
-      - "7 998 000 taqqoslash va 4000 tekshiruv: birinchisi kvadratik, ikkinchisi chiziqli"
-      - "Ikkalasi ham 4000 qadam atrofida"
-      - "4000 va 7 998 000: Set yechimi ko'proq ishlaydi"
-      - "16 000 000 va 4000"
+      - "7 998 000 va 4000: birinchisi kvadratik"
+      - "4000 va 4000: ikkalasi ham chiziqli"
+      - "4000 va 7 998 000: Set ko'proq ish qiladi"
+      - "16 000 000 va 4000: birinchisi n * n qadam"
     answer: 0
     explain: "Takror yo'q bo'lsa indexOf yechimi i-qadamda n - i - 1 ta element ko'radi: (n-1) + (n-2) + ... + 0 = n(n-1)/2 = 7 998 000. Set yechimi har elementga bitta has va bitta add qiladi, jami 4000 ta o'tish. Darsdagi hisoblagich aynan shu sonlarni chiqardi."
   - q: "Interviewda vaqt tugab, siz regex o'rniga split bilan chala yechim yozdingiz. Qaysi xatti-harakat yaxshiroq signal beradi?"
     options:
-      - "Indamay qoldirish: interviewer o'zi payqamaydi"
-      - "Kodni 'ideal' deb e'lon qilish"
-      - "Hamma narsani boshidan qayta yozishga urinish"
-      - "Qisqartirilgan joyni ovoz chiqarib aytish va cheklovsiz sharoitda nima qilishni tushuntirish"
+      - "Indamay qoldirish: interviewer sezmasa, chala joy bahoga ta'sir qilmaydi"
+      - "Kodni ideal deb taqdim etish: ishonch bilan gapirish kuchli signal beradi"
+      - "Hammasini boshidan yozishga urinish: chala kod umuman hisobga olinmaydi"
+      - "Qisqartirilgan joyni aytib, vaqt bo'lsa nima qilishingizni tushuntirish"
     answer: 3
     explain: "Tech Interview Handbook tavsiyasi: yo'lni qisqartirsangiz, buni ovoz chiqarib ayting va vaqt cheklovi bo'lmasa nima qilishingizni tushuntiring. Bu texnik malaka va muloqot signallarini beradi. Indamaslik yoki chala kodni mukammal deyish interviewerga xato haqida ogohlantirmaydi, boshidan yozish esa vaqtni yeydi."
   - q: "Bir kompaniyaning rasmiy sahifasida structured interviewing tasvirlangan. Uning asosiy g'oyasi nima?"

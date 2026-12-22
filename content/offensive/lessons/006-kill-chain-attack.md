@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Hisobotda \"hujumchi bir nechta akkauntga bitta keng tarqalgan parolni sinadi\" deb yozilgan. ATT&CK tilida bu qaysi daraja: taktika, texnika yoki protsedura?"
     options:
-      - "Taktika, chunki bu hujumchining maqsadini bildiradi"
-      - "Kill chain bosqichi, ATT&CK'da mos keladigani yo'q"
-      - "Sub-technique (T1110.003 Password Spraying) ning tavsifi; aniq vosita, akkauntlar ro'yxati va vaqt esa protsedura"
-      - "Mitigation, chunki parol siyosatiga tegishli"
+      - "Taktika: bitta parolni ko'p akkauntga sinash hujumchining pirovard maqsadini bildiradi"
+      - "Kill chain bosqichi: ATT&CK'da bunday parol hujumiga mos keladigan yozuv mavjud emas"
+      - "Sub-technique (T1110.003) tavsifi; aniq vosita, akkauntlar va vaqt esa protsedura bo'ladi"
+      - "Mitigation: hujum keng tarqalgan parolga tayangani uchun bu parol siyosatiga tegishli band"
     answer: 2
     explain: "Taktika (Credential Access) maqsad, ya'ni nima uchun. Texnika va sub-technique usul, ya'ni qanday. Protsedura shu usulning aniq bajarilishi: kim, qaysi vosita, qaysi akkauntlar, qaysi oraliqda. Mitigation esa himoya chorasi, hujumchi xatti-harakati emas."
   - q: "Qamrov xaritasida T1078 Valid Accounts faqat Initial Access ustuniga qo'yilgan. Bu nima uchun noto'liq?"
     options:
-      - "T1078 v20.1 da to'rtta taktikaga bog'langan: Initial Access, Persistence, Privilege Escalation va Stealth"
-      - "T1078 faqat sub-technique'lar orqali yoziladi"
-      - "T1078 Kill Chain texnikasi, ATT&CK'niki emas"
-      - "Valid Accounts eskirgan id"
+      - "T1078 v20.1 da to'rt taktikaga bog'langan, Initial Access ulardan biri"
+      - "T1078 faqat sub-technique'lari orqali yozilishi kerak, asosiy id ishlatilmaydi"
+      - "T1078 aslida Kill Chain bosqichi, shuning uchun ATT&CK ustuniga qo'yilmaydi"
+      - "T1078 bekor qilingan eski id, uni xaritada yangi texnikaga almashtirish kerak"
     answer: 0
     explain: "Bitta texnika turli maqsadlarga xizmat qiladi: o'g'irlangan hisob bilan kirish, qolib ketish, yuqori huquq olish va oddiy foydalanuvchi kabi ko'rinish. Aniqlash qoidasi birinchi kirishni qamrasa, qolgan uch holatni qamrashi shart emas."
   - q: "SOC rahbari \"matritsada 80 foiz katak yashil, demak himoyamiz 80 foiz\" deydi. Eng to'g'ri javob qaysi?"
     options:
-      - "To'g'ri, ATT&CK to'liq hujumlar ro'yxati"
-      - "Noto'g'ri: faqat taktikalar sonini hisoblash kerak"
-      - "Noto'g'ri: yashil katak faqat bitta protseduraga qoida borligini ko'rsatishi mumkin; boshqa protseduralar, log manbalari va qoidaning ishlashi tekshirilmagan"
-      - "To'g'ri, agar har katakda kamida bitta qoida bo'lsa"
+      - "To'g'ri: ATT&CK barcha hujumlarning to'liq ro'yxati, katak ulushi himoya ulushidir"
+      - "Noto'g'ri: himoya foizi kataklar bo'yicha emas, qamralgan taktikalar soni bo'yicha hisoblanadi"
+      - "Yashil katak faqat bitta protseduraga qoida borligini ko'rsatishi mumkin"
+      - "To'g'ri, agar yashil kataklarda kamida bitta aniqlash qoidasi bo'lsa"
     answer: 2
     explain: "Texnika ko'p protsedurani o'z ichiga oladi. Qoida bittasini ko'rsa, qolganini ko'rishi noma'lum. Manba yig'ilmasa, yozilgan qoida ham hech qachon ishlamaydi. ATT&CK ochiq hisobotlarga tayanadi va to'liq ekanini da'vo qilmaydi."
   - q: "Laboratoriyada T1071.004 `missed`, DNS logi yig'ilgach `logged` bo'ldi. Keyingi ish nima?"
     options:
-      - "Hech narsa: log bor, demak aniqlandi"
-      - "Shu hodisalar uchun aniqlash qoidasi yozish va uni emulyatsiya bilan qayta sinash"
-      - "DNS logini o'chirish, chunki alert bermadi"
-      - "Texnikani matritsadan olib tashlash"
+      - "Hech narsa: hodisa logga tushgan, demak texnika aniqlandi"
+      - "Aniqlash qoidasi yozib, uni emulyatsiya bilan qayta sinash"
+      - "DNS logini o'chirish, chunki u hali hech qanday alert bermadi"
+      - "Texnikani matritsadan olib tashlash, chunki u endi qamralgan"
     answer: 1
     explain: "`logged` dalil bor, lekin hech kim xabar olmaydi degani. Qoida yozilib, o'sha protsedura qayta bajarilgach `detected` bo'lishi kerak. Qoidani sinamasdan yashil deb belgilash qog'ozdagi qamrov."
   - q: "Eski hisobotda `T1562.001` turibdi. Laboratoriya v20.1 ga nima deydi va siz nima qilasiz?"
     options:
-      - "Id xato yozilgan, hisobot yaroqsiz"
-      - "Eski id o'zgarmaydi, ATT&CK id'lari abadiy"
-      - "T1562.001 endi Privilege Escalation texnikasi"
-      - "Id bekor qilinib T1685 ga o'tgan; yangi hisobotda T1685 va versiyani yozasiz, eski hisobot bilan solishtirishda moslik jadvalidan foydalanasiz"
+      - "Id xato yozilgan deydi: eski hisobotni yaroqsiz deb topib, texnikani xaritadan chiqarasiz"
+      - "Id o'zgarmagan deydi: ATT&CK id'lari doimiy, shuning uchun yangi hisobotda ham uni yozasiz"
+      - "T1562.001 endi Privilege Escalation ostida deydi: uni o'sha ustunga ko'chirib qo'yasiz"
+      - "Id bekor qilinib T1685 ga o'tgan: yangi hisobotda T1685 va versiyani yozasiz"
     answer: 3
     explain: "ATT&CK versiyalari orasida texnikalar bekor qilinadi va ko'chiriladi. Shuning uchun har xaritada versiya yozilishi shart, aks holda ikki hisobotdagi qamrovni solishtirib bo'lmaydi."
   - q: "Kill chain modelining himoyachi uchun asosiy fikri qaysi?"
     options:
-      - "Hujumchi har bosqichdan o'tishi kerak, shuning uchun bitta samarali chora ham zanjirni uzishi mumkin"
-      - "Himoya faqat Exploitation bosqichida foydali"
-      - "Har hujum yetti bosqichni aynan shu tartibda va to'liq takrorlaydi"
-      - "Reconnaissance'ni to'xtatmaguncha boshqa chora ma'nosiz"
+      - "Bitta samarali chora ham zanjirni uzib, hujumni to'xtatishi mumkin"
+      - "Himoya asosan Exploitation bosqichida foyda beradi, qolgani kuzatuv xolos"
+      - "Har bir hujum yetti bosqichni aynan shu tartibda va to'liq takrorlaydi"
+      - "Reconnaissance to'xtatilmasa, keyingi bosqichlardagi choralar ma'nosiz"
     answer: 0
     explain: "Hutchins va hammualliflar zanjirni uzish imkoniyati har bosqichda borligini ta'kidlaydi. Ammo model malware yetkazishga asoslangan: o'g'irlangan parol yoki cloud kaliti bilan kirishda ba'zi bosqichlar umuman bo'lmaydi."
 task:

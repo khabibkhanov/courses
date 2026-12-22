@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Node.js jarayoni ustida `strace` ishlatdingiz va `write(1, \"salom\\n\", 6) = 6` qatorini ko'rdingiz. Bu qatorda aynan nima sodir bo'ldi?"
     options:
-      - "Node.js 1-raqamli faylni 6 marta yozdi"
-      - "libuv terminalga 6 bayt chiqarib, kernel'ga faqat xabar berdi"
-      - "Jarayon kernel'dan 1-raqamli file descriptor'ga 6 bayt yozishni so'radi va kernel 6 bayt yozilganini qaytardi"
-      - "Kernel jarayondan 6 bayt o'qidi va uni 1-raqamli jarayonga uzatdi"
+      - "Node.js 1-raqamli faylga ketma-ket 6 marta yozdi va har safar muvaffaqiyatli tugatdi"
+      - "libuv terminalga 6 baytni o'zi chiqardi, kernel'ga esa bu haqda faqat xabar berdi"
+      - "Jarayon fd 1 ga 6 bayt yozishni so'radi, kernel 6 bayt yozilganini qaytardi"
+      - "Kernel jarayonning xotirasidan 6 bayt o'qidi va ularni PID'i 1 bo'lgan jarayonga uzatdi"
     answer: 2
     explain: "`write(fd, buf, count)` - system call: birinchi argument file descriptor (1 - stdout), oxirgi argument so'ralgan bayt soni, `= 6` esa kernel qaytargan haqiqatda yozilgan bayt soni. Terminalga chiqarishni libuv emas, kernel bajaradi, jarayon esa faqat so'raydi. 1-raqam PID emas, file descriptor."
   - q: "Darsdagi `dd` o'lchovida 4 MiB `bs=1` bilan ko'chirilganda `sys` vaqti 0.475 s, `bs=4096` bilan esa deyarli nol bo'ldi. Ikkala holatda ham ma'lumot bir xil. Nega farq shunchalik katta?"
     options:
-      - "`bs=1` da 4 million marta read va 4 million marta write system call bajariladi, har biri user mode va kernel mode orasida o'tishni talab qiladi; `bs=4096` da ular 1024 martadan"
-      - "`bs=1` da disk sekin ishlaydi, chunki bir baytlik yozuvlar fizik diskka tushadi"
-      - "Kernel katta bloklarni parallel yadrolarda ko'chiradi"
-      - "`bs=4096` da `dd` system call ishlatmaydi, ma'lumotni to'g'ridan-to'g'ri xotirada nusxalaydi"
+      - "`bs=1` da read va write 4 milliondan chaqiriladi, `bs=4096` da esa 1024 martadan"
+      - "`bs=1` da disk sekin ishlaydi, chunki har bir baytlik yozuv fizik diskka alohida tushadi"
+      - "`bs=4096` da kernel katta bloklarni bir nechta yadroga bo'lib, parallel ravishda ko'chiradi"
+      - "`bs=4096` da `dd` system call ishlatmaydi: xotira ichida nusxalaydi"
     answer: 0
     explain: "`/dev/zero` va `/dev/null` disk emas, shuning uchun vaqt ma'lumot hajmiga emas, system call soniga bog'liq. Har chaqiruv rejim o'tishi va kernel'ning kirish-chiqish kodini talab qiladi. Katta blok chaqiruvlar sonini 4096 marta kamaytiradi. `dd` har ikki holatda ham `read` va `write` ishlatadi."
   - q: "`ps -eo pid,ppid,comm` chiqishida `kthreadd` (PID 2) va uning bolalari `kworker/...`, `ksoftirqd/0` ko'rinadi. Ular haqida qaysi gap to'g'ri?"
     options:
-      - "Bu oddiy user space dasturlari, faqat nomi `k` bilan boshlanadi"
-      - "Bu foydalanuvchi ishga tushirgan fon xizmatlari, ularni `kill -9` bilan o'chirish mumkin"
-      - "Bu jarayonlar emas, faqat hisoblagichlar, `ps` ularni ko'rsatish uchun yaratadi"
-      - "Bular kernel thread'lari: kernel o'zi yaratgan, user address space'i yo'q va to'liq kernel mode'da ishlaydi, ota-onasi `kthreadd`"
+      - "Bu oddiy user space dasturlari: nomidagi `k` ular kernel bilan ishlashini bildiradi, xolos"
+      - "Bu foydalanuvchi ishga tushirgan fon xizmatlari: root ularni `kill -9` bilan o'chira oladi"
+      - "Bular jarayon emas, kernel hisoblagichlari: `ps` ko'rsatish uchun ularga PID o'ylab topadi"
+      - "Bular kernel thread'lari: user address space'i yo'q, kernel mode'da ishlaydi"
     answer: 3
     explain: "Kernel thread'lar fon ishlarni (workqueue, softirq, RCU) bajarish uchun kernel ichida yaratiladi, `ps` ularni qavs ichida (`[kthreadd]`) ko'rsatadi, PPID 2. Ularda foydalanuvchi dasturining xotirasi yo'q. Ularni foydalanuvchi o'chira olmaydi va ular oddiy dastur emas."
   - q: "Node.js dasturi `fs.readFileSync('/var/log/app.log')` chaqirdi. Diskdan baytlarni haqiqatda kim o'qiydi?"
     options:
-      - "V8 dvigateli, chunki JavaScript kodini u bajaradi"
-      - "Kernel: Node.js va libc faqat `openat`, `read` kabi system call'lar orqali so'raydi, fayl tizimi va disk drayveri kernel ichida"
-      - "libuv, chunki u fayl kirish-chiqishining barcha qismini o'zi amalga oshiradi"
-      - "Shell, chunki jarayonni u ishga tushirgan"
+      - "V8 dvigateli: JavaScript kodini u bajaradi, demak diskdan baytlarni ham o'zi o'qiydi"
+      - "Kernel: Node.js va libc undan `openat`, `read` kabi system call'lar orqali so'raydi"
+      - "libuv: u fayl kirish-chiqishini thread pool'da o'zi amalga oshiradi, kernel'siz"
+      - "Shell: jarayonni u ishga tushirgani uchun fayllarni ham jarayon nomidan u o'qiydi"
     answer: 1
     explain: "User space kodi (V8, libuv, libc) qurilmaga to'g'ridan-to'g'ri murojaat qila olmaydi: protsessor bunga ruxsat bermaydi. Fayl tizimi, page cache va disk drayveri kernel'da. Ilova faqat system call chaqiradi. libuv thread pool ishlatsa ham, o'sha thread'lar ham oxirida `read` system call'ini chaqiradi."
   - q: "Laboratoriya logida `open(\"/nope\", \"r\") = -1 ENOENT`, real `strace` da esa o'xshash chaqiruv `openat(AT_FDCWD, ...)` ko'rinadi. Bu farq haqida to'g'ri xulosa qaysi?"
     options:
-      - "Model xato ishlaydi, real Linux'da `open` system call'i yo'q"
-      - "Ikkalasi bir xil, farq faqat ranglarda"
-      - "Model o'quv uchun soddalashtirilgan: real Linux'da zamonaviy glibc `open()` ni `openat` system call'i orqali bajaradi, `-1 ENOENT` xato konvensiyasi esa bir xil"
-      - "`ENOENT` faqat modelda mavjud, real kernel boshqa kod qaytaradi"
+      - "Model xato ishlagan: real Linux'da `open` nomli system call umuman mavjud emas, xolos"
+      - "Ikkalasi turli xatti-harakat: `openat` relativ yo'l talab qiladi, `open` esa absolyut yo'l"
+      - "Model soddalashtirilgan: real Linux'da glibc `open()` ni `openat` system call bilan bajaradi"
+      - "`ENOENT` modelning o'z belgisi: real kernel mavjud bo'lmagan fayl uchun boshqa kod beradi"
     answer: 2
     explain: "Model system call nomlarini soddalashtirgan (`open`, `fork`, `exit`), real x86-64 jadvalida ular `openat`, `clone`, `exit_group` kabi ko'rinadi (darsdagi `os.syscalls`). Xatolik qoidasi (qaytish qiymati -1, sabab `errno`'da) haqiqiy Linux bilan bir xil. Modelni real natija deb qabul qilmang."
   - q: "Linux monolit kernel: fayl tizimlari, tarmoq steki va drayverlar bitta kernel address space'ida ishlaydi. Bundan nima kelib chiqadi?"
     options:
-      - "Drayverdagi xato faqat o'sha drayverni ishdan chiqaradi, qolgani ishlayveradi"
-      - "Kernel kodidagi xato (masalan, noto'g'ri ko'rsatkich) butun tizimni to'xtatishi mumkin, user space dasturidagi xato esa odatda faqat o'sha jarayonni o'ldiradi"
-      - "Kernel kodi har doim sandbox ichida ishlaydi, shuning uchun xato xavfsiz"
-      - "User space dasturlari ham kernel address space'iga erkin yozishi mumkin"
+      - "Drayverdagi xato faqat o'sha drayverni ishdan chiqaradi, kernel'ning qolgan qismi ishlayveradi"
+      - "Kernel'dagi xato butun tizimni to'xtatishi mumkin, jarayonniki esa odatda faqat o'zini"
+      - "Kernel kodi drayverlar bilan birga sandbox ichida ishlaydi, shuning uchun uning xatosi xavfsiz"
+      - "User space dasturlari ham o'sha address space'da bo'lgani uchun kernel xotirasiga erkin yozadi"
     answer: 1
-    explain: "Kernel mode'da hech qanday ichki to'siq yo'q: kernel kodi barcha xotiraga murojaat qila oladi, shuning uchun uning xatosi tizim darajasidagi buzilishga olib boradi (`kernel panic`). User space xatosi esa protsessor tomonidan ushlanadi va kernel faqat o'sha jarayonga signal yuboradi. Kernel xotirasi user kodidan yopiq, shuning uchun oxirgi variant ham noto'g'ri."
+    explain: "Kernel mode'da hech qanday ichki to'siq yo'q: kernel kodi barcha xotiraga murojaat qila oladi, shuning uchun uning xatosi tizim darajasidagi buzilishga olib boradi (`kernel panic`). User space xatosi (masalan, noto'g'ri ko'rsatkich) esa protsessor tomonidan ushlanadi va kernel faqat o'sha jarayonga signal yuboradi. Kernel xotirasi user kodidan yopiq, shuning uchun user space dasturlari unga erkin yozadi degan fikr ham noto'g'ri."
 task:
   title: "Chunk bilan yozuvchi dastur"
   prompt: |

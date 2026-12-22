@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Tranzaksiya ichida SAVEPOINT a; SAVEPOINT b; qilindi, hali hech narsa yozilmadi (faqat SELECT). Subtransaction'lar xid oladimi?"
     options:
-      - "Ha, har SAVEPOINT darhol yangi xid oladi, shuning uchun xid tez tugaydi"
-      - "Yo'q: xid faqat yozish kerak bo'lganda beriladi; o'qiydigan subtransaction xid olmaydi. Birinchi yozuvda subtransaction xid oladi va undan oldin ota xid'lar ham beriladi"
-      - "Faqat eng ichki subtransaction (b) xid oladi, ota'lar olmaydi"
-      - "Faqat top-level tranzaksiya xid oladi, subtransaction'lar hech qachon xid olmaydi"
+      - "Ha, har SAVEPOINT darhol yangi xid oladi, shuning uchun savepoint'li kodda xid tez tugaydi"
+      - "Yo'q: xid birinchi yozuvda beriladi va undan oldin ota tranzaksiyalarga ham xid ajratiladi"
+      - "Faqat eng ichki subtransaction (b) darhol xid oladi, ota'lari esa xid'siz qolaveradi"
+      - "Faqat top-level tranzaksiya xid oladi, subtransaction'lar yozganda ham uning xid'ini ishlatadi"
     answer: 1
     explain: "Hujjat va README: xid faqat kerak bo'lganda beriladi; bola uchun xid kerak bo'lsa, avval ota'ga beriladi (ota xid har doim bolanikidan kichik). Laboratoriyada savepoint'dan keyin pg_current_xact_id_if_assigned() NULL qaytardi. Subtransaction'lar xid oladi: ular pg_subtrans'da ota bilan bog'lanadi."
   - q: "Bir tranzaksiyada 100 marta 'BEGIN INSERT ... EXCEPTION WHEN unique_violation THEN NULL END' bloki bajarildi va hammasi muvaffaqiyatli INSERT qildi. Bu serverga nima qildi?"
     options:
-      - "Hech narsa: EXCEPTION bloki faqat xato bo'lganda subtransaction yaratadi"
-      - "Faqat bitta xid sarfladi, chunki hammasi bitta tranzaksiya ichida"
-      - "100 ta subtransaction yaratdi va 100 ta qo'shimcha xid sarfladi; ular top-level tranzaksiya tugaguncha 'ishlayotgan' ko'rinadi, shuning uchun 64 ta kesh to'lib, snapshot suboverflowed bo'lishi mumkin"
+      - "Deyarli hech narsa: EXCEPTION bloki subtransaction'ni xato bo'lgandagina yaratadi"
+      - "Bitta xid sarfladi, chunki bloklarning hammasi bitta tranzaksiya ichida ishlaydi"
+      - "100 ta subtransaction va 100 ta xid sarfladi, 64 talik kesh to'lishi mumkin"
       - "100 ta alohida commit qildi, shuning uchun WAL'ga 100 ta commit yozuvi tushdi"
     answer: 2
     explain: "EXCEPTION'li blok kirishda subtransaction ochadi (xato bo'lmasa ham) va yozuv xid talab qiladi. Laboratoriyada 100 iteratsiya 100 ta xid sarfladi. Muvaffaqiyatli (release qilingan) subtransaction xid'i PGPROC keshidan ketmaydi, faqat bekor qilinganlariniki ketadi, shuning uchun 64 dan oshgach overflow bo'ladi. Commit faqat bitta."
   - q: "SAVEPOINT s; INSERT ...; RELEASE SAVEPOINT s; bajarildi, tranzaksiya hali ochiq. Boshqa sessiya INSERT qilingan qatorni ko'radimi?"
     options:
-      - "Yo'q: RELEASE faqat subtransaction'ni ota'ga qo'shadi, ma'lumot top-level tranzaksiya commit qilgandagina ko'rinadi (pg_xact'da u ota commit qilgunicha in-progress)"
-      - "Ha, RELEASE subtransaction'ni commit qiladi va qator darhol hammaga ko'rinadi"
-      - "Faqat READ COMMITTED sessiyalar ko'radi"
-      - "Ha, lekin faqat xid keshi to'lmagan bo'lsa"
+      - "Yo'q: qator top-level tranzaksiya commit qilgandagina ko'rinadi"
+      - "Ha: RELEASE subtransaction'ni commit qiladi va qator darhol ko'rinadi"
+      - "Ha, lekin buni faqat READ COMMITTED darajasidagi sessiyalar ko'radi"
+      - "Ha, lekin backend'ning subxid keshi overflow bo'lmagan holatdagina"
     answer: 0
     explain: "Subtransaction'ning taqdiri ota'ga bog'liq: u commit qilingan hisoblanadi, agar ota ham commit qilsa. pg_xact'da bunday subtransaction ota tugamaguncha in-progress ko'rinadi (laboratoriyada pg_xact_status 'in progress' berdi). RELEASE yangi darajadagi ko'rinishni o'zgartirmaydi."
   - q: "Sessiya A: SAVEPOINT s; SELECT * FROM inv WHERE id = 1 FOR UPDATE; ROLLBACK TO s. Hali A tranzaksiyasi ochiq. Sessiya B shu qatorni yangilamoqchi. Nima bo'ladi?"
     options:
       - "B A tranzaksiyasi tugaguncha kutadi, chunki qulf top-level tranzaksiyaga tegishli"
-      - "B darhol deadlock oladi"
-      - "B xato oladi: 'could not obtain lock on row'"
-      - "B kutmaydi: qator qulfi shu subtransaction'ga tegishli edi va ROLLBACK TO uni bo'shatdi, shuning uchun B davom etadi"
+      - "B deadlock xatosini oladi, chunki bekor qilingan subtransaction qulfi osilib qoladi"
+      - "B `could not obtain lock on row` xatosini oladi, chunki qulf belgisi xmax'da qolgan"
+      - "B kutmaydi: qulf shu subtransaction'niki edi va ROLLBACK TO uni bo'shatdi"
     answer: 3
     explain: "README.tuplock: har qulf uni olgan subtransaction'ga bog'langan, shuning uchun bekor qilingan subtransaction qulfni bo'shatadi va boshqa tranzaksiyalar top-level tugashini kutmasdan davom eta oladi."
   - q: "Tranzaksiya ichida 80 ta subtransaction yozuv qildi va hammasi RELEASE qilindi. Concurrent boshqa sessiyalarning so'rovlari sekinlashdi, wait event'larda SubtransSLRU ko'p. Sabab nima?"
     options:
-      - "80 ta qator qulfi lock table'ni to'ldirdi"
-      - "Backend'ning subxid keshi (64 ta) to'ldi va overflow bo'ldi: yangi snapshot'lar suboverflowed bo'ladi va ko'rinish tekshiruvi har xid uchun pg_subtrans'dan top-level xid'ni qidiradi, bu SLRU'da raqobat yaratadi"
-      - "pg_xact hajmi oshib ketdi, shuning uchun checkpoint sekinlashdi"
-      - "autovacuum subtransaction'larni to'xtatdi"
+      - "80 ta qator qulfi lock table'ni to'ldirdi va boshqalar bo'sh slot kutmoqda"
+      - "64 talik subxid keshi to'ldi: tekshiruvlar `pg_subtrans`'ga murojaat qilmoqda"
+      - "`pg_xact` hajmi oshib ketdi va commit holatini o'qish checkpoint'ni sekinlashtirdi"
+      - "autovacuum RELEASE qilingan subtransaction'larni tozalab, SLRU'ni band qilmoqda"
     answer: 1
     explain: "PGPROC 64 tagacha subxid saqlaydi; ortig'i overflow belgisini qo'yadi. Overflow bo'lgan backend bo'lsa, snapshot'lar subxip massivini to'liq saqlay olmaydi va XidInMVCCSnapshot xid'ni pg_subtrans orqali top-level'ga aylantirishga majbur. Shu yo'l uchun SLRU'ga kirish kerak: SubtransSLRU va SubtransBuffer wait event'lari. Hammaga ta'sir qiladi, chunki bitta overflow qilgan backend global snapshot'ni o'zgartiradi."
   - q: "pg_subtrans nimani saqlaydi va u nega crash'dan keyin tiklanishi shart emas?"
     options:
-      - "Har subxid uchun bevosita ota xid'ni (top-level xid'lar uchun yozuv yo'q); u faqat hozir ochiq tranzaksiyalar uchun kerak, crash'da ular hammasi bekor, shuning uchun uni tiklashga hojat yo'q"
-      - "Har subxid uchun top-level tranzaksiyaning xid'ini; u commit holatini ham saqlaydi, shuning uchun tiklanishi shart"
-      - "Savepoint nomlarini va ularning tartibini; crash'dan keyin foydalanuvchi ularni qayta yaratadi"
-      - "Subtransaction'ning commit holatini; pg_xact faqat top-level uchun"
+      - "Har subxid'ning bevosita ota xid'ini; bu ma'lumot faqat hozir ochiq tranzaksiyalarga kerak"
+      - "Har subxid'ning commit holatini ham; `pg_xact` uni saqlamagani uchun WAL'dan qayta quradi"
+      - "Savepoint nomlari va tartibini; crash'dan keyin klient ularni o'zi qayta yaratadi"
+      - "Subtransaction'ning commit holatini; restart'da hamma ochiq xid commit sanaladi"
     answer: 0
     explain: "subtrans.c: pg_subtrans pg_xact'ga o'xshash, lekin faqat bevosita ota xid'ni saqlaydi va faqat ochiq tranzaksiyalar uchun kerak, shuning uchun WAL va crash-safety talab qilinmaydi (startup'da joriy sahifa nolga to'ldiriladi). Commit holati pg_xact'da. Top-level'ga yetish uchun zanjir bo'ylab ota'larni kuzatish kerak."
 task:

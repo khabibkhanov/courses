@@ -4,10 +4,10 @@
     {
       "q": "Fan-out on write modelida qaysi operatsiya qimmat bo'ladi?",
       "options": [
-        "Lentani o'qish",
+        "Lentani o'qish: barcha obunalar postlari yig'ilib, qayta saralanadi",
         "Post yozish: har bir obunachining lentasiga yozuv qo'shish kerak",
-        "Post matnini saqlash",
-        "Obunalar ro'yxatini o'qish"
+        "Post matnini saqlash: matn har bir obunachi uchun qayta yoziladi",
+        "Obunalar ro'yxatini o'qish: har so'rovda butun graf aylanib chiqiladi"
       ],
       "answer": 1,
       "why": "Push modelida ish yozish paytiga ko'chiriladi: obunachilar soniga proporsional yozuvlar. O'qish esa bitta kalitdan."
@@ -26,10 +26,10 @@
     {
       "q": "Twitter timeline'larida (2013) nega faqat tvit ID lari saqlangan?",
       "options": [
-        "Redis matn saqlay olmaydi",
-        "Xotira tejash va tahrir/o'chirishda minglab nusxani yangilamaslik uchun; to'liq tvit o'qishda hydrate qilinadi",
-        "ID lar shifrlash uchun",
-        "Tvitlar o'zgarmas bo'lgani uchun"
+        "Redis list ichida matn saqlay olmaydi, faqat butun sonlarni oladi",
+        "Xotirani tejash va tahrirda ko'plab nusxani yangilamaslik uchun",
+        "ID tvit matnini shifrlab turadi, shuning uchun matn cache'ga qo'yilmaydi",
+        "Tvit o'zgarmaydi va o'chmaydi, shu bois matnni nusxalashning foydasi yo'q"
       ],
       "answer": 1,
       "why": "ID 8 bayt, to'liq post esa kilobaytlar. Kontentning yagona manbai post bazasi bo'lib qoladi."
@@ -37,10 +37,10 @@
     {
       "q": "Gibrid modelda o'qish paytida lenta qanday yig'iladi?",
       "options": [
-        "Faqat tayyor lenta cache'idan",
-        "Tayyor lenta (oddiy mualliflar push qilingan) va obuna bo'lingan celebrity'larning oxirgi postlari birlashtiriladi",
-        "Faqat barcha obunalardan pull",
-        "Faqat ranking modeli tanlagan postlar"
+        "Faqat tayyor lenta cache'idan, chunki celebrity postlari ham oldindan push qilingan",
+        "Tayyor lenta va obuna bo'lingan celebrity'larning oxirgi postlari birlashtiriladi",
+        "Barcha obunalardan pull qilinadi, push qilingan cache faqat zaxira uchun turadi",
+        "Faqat ranking modeli tanlagan postlardan, obunalar ro'yxati bunda ishlatilmaydi"
       ],
       "answer": 1,
       "why": "Celebrity postlari fan-out qilinmaydi, shuning uchun o'qishda qo'shiladi. Ular kam va issiq cache'da bo'ladi."
@@ -48,10 +48,10 @@
     {
       "q": "Lentaga yangi postlar tepadan qo'shilib turadi. Nega offset pagination o'rniga cursor ishlatiladi?",
       "options": [
-        "Cursor kamroq xotira oladi",
-        "Offset siljiydi: ikkinchi sahifada dublikat yoki o'tkazib yuborilgan postlar chiqadi; cursor 'shu ID dan eskiroq' deb barqaror",
-        "Offset Redis da ishlamaydi",
-        "Cursor tezroq saralaydi"
+        "Cursor serverda kamroq xotira oladi, chunki sahifa raqamini saqlash shart emas",
+        "Offset siljib, dublikat yoki tushib qolgan post beradi; cursor aniq ID dan davom etadi",
+        "Offset pagination Redis list larida ishlamaydi, cursor esa u yerda qo'llanadi",
+        "Cursor lentani o'qish paytida qayta saralaydi va yangi postlarni ikkinchi sahifaga qo'shadi"
       ],
       "answer": 1,
       "why": "Yangi elementlar qo'shilganda offset asosidagi sahifalar suriladi. Cursor aniq pozitsiyaga bog'langan."
@@ -59,10 +59,10 @@
     {
       "q": "Post o'chirildi, lekin uning ID si 50 000 ta lentada bor. Eng amaliy yechim qaysi?",
       "options": [
-        "Barcha 50 000 lentani sinxron yangilash",
-        "Hydration paytida o'chirilgan postni filtrlash (tombstone), lentalarni fon jarayonda asta-sekin tozalash",
-        "Postni o'chirishga ruxsat bermaslik",
-        "Barcha lenta cache'ini tozalash"
+        "O'chirish so'rovi ichida 50 000 lentani sinxron yangilab chiqish",
+        "O'qishda tombstone bo'yicha filtrlash va lentalarni fonda asta tozalash",
+        "Postni o'chirishni taqiqlab, muallifga faqat matnini bo'shatishni berish",
+        "Barcha foydalanuvchilar lenta cache'ini tozalab, noldan qayta qurish"
       ],
       "answer": 1,
       "why": "Fan-out - optimizatsiya, haqiqat manbai emas. O'qishda filtrlash darhol to'g'ri natija beradi."
@@ -92,10 +92,10 @@
     {
       "q": "Avtopark platformasining hodisalar lentasida 'obuna' - bu ruxsat (filial, mashinalar), o'qishlar kam, mashina boshqa menejerga tez-tez o'tkaziladi. Qaysi model mos?",
       "options": [
-        "Sof fan-out on write",
-        "Tarix uchun fan-out on read (ruxsat o'qishda tekshiriladi), jonli yangilanishlar faqat ochiq sessiyalarga push",
-        "Faqat kunlik email",
-        "Har bir foydalanuvchi uchun alohida jadval"
+        "Sof fan-out on write: hodisa ruxsati bor har bir menejer lentasiga yoziladi",
+        "Tarixga fan-out on read (ruxsat o'qishda tekshiriladi), ochiq sessiyalarga jonli push",
+        "Faqat kunlik email: ruxsat yuborishda tekshiriladi, ilovada lenta bo'lmaydi",
+        "Har menejerga alohida jadval: mashina o'tganda tarix jadvallararo ko'chiriladi"
       ],
       "answer": 1,
       "why": "O'qishlar kam va ruxsat o'zgaruvchan bo'lsa, push qimmat va noto'g'ri bo'lishi mumkin. Onlayn sessiyalarga push esa jonlilikni beradi."
@@ -103,10 +103,10 @@
     {
       "q": "Twitter 'For You' lentasida (2023) asosiy hisoblash narxi qayerda?",
       "options": [
-        "Fan-out on write",
-        "Nomzodlarni (1 500 ta) ML model bilan baholash va aralashtirish",
-        "Redis o'qish",
-        "CDN"
+        "Fan-out on write da: har tvit barcha obunachilar lentasiga nusxalanadi",
+        "Nomzodlarni ML model bilan baholash, ya'ni ranking bosqichida",
+        "Redis dan o'qishda: har so'rovda millionlab tvit matni o'qib olinadi",
+        "CDN da: har bir shaxsiy lenta javobi edge serverda alohida cache qilinadi"
       ],
       "answer": 1,
       "why": "Algoritmik lentada fan-out faqat nomzod manbalaridan biri. Blogga ko'ra bitta bajarilish 220 CPU-soniya oladi, asosan ranking."

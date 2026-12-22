@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Passiv razvedkadan keyin `old-staging.avtopark.test` nomi CT logida bor, lekin DNS'da yozuvi yo'q. Uni aktivlar ro'yxatida qanday yozasiz?"
     options:
-      - "Ro'yxatdan o'chirasiz: DNS'da yo'q bo'lsa mavjud emas"
-      - "Scope'ga kiritilgan deb port skanlaysiz"
-      - "Alohida holat bilan qoldirasiz: nom tarixda bor, hozir yechilmaydi, egasi mijozdan so'raladi"
-      - "Uchinchi tomon deb belgilaysiz"
+      - "DNS'da yozuvi yo'q nom mavjud emas, shuning uchun uni ro'yxatdan butunlay o'chirasiz"
+      - "Nom CT logida va mijoz domenida, demak scope'da deb hisoblab, portlarini skanlaysiz"
+      - "Alohida holat bilan: tarixda bor, hozir yechilmaydi, egasi mijozdan so'raladi"
+      - "Hozir yechilmayotgan nom bo'lgani uchun uni uchinchi tomon xizmati deb belgilaysiz"
     answer: 2
     explain: "CT logi sertifikat berilgan paytni ko'rsatadi, hozirgi holatni emas. Nom unutilgan tizim yoki o'chirilgan muhit belgisi bo'lishi mumkin. Skanlash uchun manzil yo'q, uchinchi tomon ekaniga dalil ham yo'q."
   - q: "Tashqi skan paytida `dev-panel` host discovery'da javob bermadi, lekin mijoz ro'yxatida bor. Nima qilasiz?"
     options:
-      - "Ro'yxatdagi nishonlarni discovery'siz skan qilasiz va hisobotga discovery cheklovini yozasiz"
-      - "O'lik deb qoldirasiz"
-      - "Tezlikni RoE chegarasidan oshirasiz"
-      - "Butun /24 ni eng agressiv rejimda qayta skanlaysiz"
+      - "Ro'yxatdagi nishonlarni discovery'siz skan qilib, discovery cheklovini hisobotga yozasiz"
+      - "Discovery'ga javob bermagani uchun `dev-panel` ni o'chiq host deb belgilab, ro'yxatda qoldirasiz"
+      - "Javob olish uchun skan tezligini RoE'da kelishilgan chegaradan vaqtincha oshirasiz"
+      - "Butun /24 tarmog'ini eng agressiv rejimda va barcha portlar bilan qaytadan skanlaysiz"
     answer: 0
     explain: "Discovery javob bermasligi host yo'qligini isbotlamaydi (21-dars). Ma'lum ro'yxat bo'yicha skan false negative'ni yopadi. Tezlikni oshirish RoE'ni buzadi va muammoni hal qilmaydi."
   - q: "Ochiq repo tarixida cloud access key topildi. Capstone RoE'siga ko'ra to'g'ri harakat qaysi?"
     options:
-      - "Kalit bilan akkauntni o'rganib, ta'sirini ko'rsatish"
-      - "Kalitni ishlatmasdan mijozga shu kuni xabar berish, dalilda niqoblab yozish, bekor qilishni so'rash"
-      - "Hisobot tugashini kutish"
-      - "Repo egasiga ochiq issue ochish"
+      - "Ta'sirni ko'rsatish uchun kalit bilan akkauntga kirib, undagi resurslarni o'rganish"
+      - "Kalitni ishlatmasdan, shu kuni niqoblangan dalil bilan xabar berib, bekor qildirish"
+      - "Kalit haqida alohida xabar bermasdan, uni yakuniy hisobot topshirilgunicha saqlash"
+      - "Repo egasi tez ko'rishi uchun kalit joylashuvini ko'rsatib, ochiq issue yaratish"
     answer: 1
     explain: "Kalit topilishi topilma, uni ishlatish esa alohida ruxsat talab qiladigan yangi amal. RoE audit uchun o'qish huquqidagi identifikatsiya beradi. Ochiq issue sirni yanada tarqatadi."
   - q: "Ichki skan natijasida `cache01` da 6379 port ochiq, `db01` da 5432 filtered. To'g'ri talqin qaysi?"
     options:
-      - "`db01` da PostgreSQL yo'q"
-      - "Ikkala xizmat ham internetdan ochiq"
-      - "filtered va closed bir xil"
-      - "`cache01` dagi ochiqlik shu skan pozitsiyasidan ko'rinadi; `db01` dagi filtered esa firewall javob bermaganini bildiradi, xizmat boshqa pozitsiyadan ochiq bo'lishi mumkin"
+      - "`db01` da PostgreSQL o'rnatilmagan, `cache01` da esa Redis internetga ochib qo'yilgan"
+      - "`cache01` dagi 6379 ham, `db01` dagi 5432 ham internetdan istalgan kishiga ochiq turibdi"
+      - "`filtered` va `closed` bir xil ma'noda: `db01` shu portda ulanishni faol rad etgan"
+      - "Holat shu pozitsiyaga xos: `filtered` javob yo'qligi, xizmat yo'qligining isboti emas"
     answer: 3
     explain: "Port holati skan pozitsiyasiga nisbiy (18-dars). Filtered javob yo'qligini bildiradi, xizmat bor-yo'qligini emas. Ichki skan internet haqida hech narsa demaydi."
   - q: "Aziz Karimov so'raydi: \"10:00 da 203.0.113.50 dan kelgan port skan sizmisiz?\" Javobni nima bilan tasdiqlaysiz?"
     options:
       - "Logbook'dagi vaqt, nishon va amal yozuvi hamda RoE'dagi manba ro'yxati bilan"
-      - "Xotirangiz bilan"
-      - "Faqat manzil ro'yxati bilan"
-      - "Skanni qayta ishga tushirib"
+      - "Jamoa a'zolarining o'sha paytda nima qilganini eslab aytgan so'zlari bilan"
+      - "Manzil RoE ro'yxatida borligi bilan, vaqt va nishonni solishtirmasdan"
+      - "Xuddi shu skanni qayta ishga tushirib, SOC yana alert olishini ko'rsatib"
     answer: 0
     explain: "Manzil to'g'ri bo'lishi yetarli emas: vaqt va nishon ham logbook bilan mos kelishi kerak. Qayta skan dalil emas va ortiqcha trafik yaratadi."
   - q: "Qamrov jadvalida \"sinalmadi\" qatori nega majburiy?"
     options:
-      - "Hisobotni uzaytirish uchun"
-      - "Faqat auditor talab qilganda kerak"
-      - "Mijoz topilmasizlikni xavfsizlik deb o'qimasligi va qolgan riskni bilishi uchun"
-      - "Skaner xatosini yashirish uchun"
+      - "Hisobot hajmini oshirib, bajarilgan ish ko'lami kattaroq ko'rinishini ta'minlash uchun"
+      - "Bu qator faqat tashqi auditor alohida talab qilgan engagement'lardagina kerak bo'ladi"
+      - "Mijoz topilma yo'qligini xavfsizlik deb o'qimasligi va qolgan riskni bilishi uchun"
+      - "Skaner xato qilgan yoki javob olmagan aktivlarni topilmalar ro'yxatidan chetlatish uchun"
     answer: 2
     explain: "Sinalmagan aktivda topilma yo'qligi hech narsani isbotlamaydi. Sabab (scope tashqari, egasi noma'lum, vaqt yetmadi) yozilsa, mijoz keyingi qadamni tanlay oladi."
 task:

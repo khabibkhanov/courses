@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Worker pool'ga navbat sig'imi 0 (buferlanmagan kanal) berildi. Producer `Submit` chaqirganda nima bo'ladi?"
     options:
-      - "Ish darhol navbatga tushadi va producer davom etadi"
-      - "Producer biror worker bo'shab ishni olguncha kutadi: bu backpressure"
-      - "Ish tashlab yuboriladi"
-      - "Panic bo'ladi"
+      - "Ish ichki navbatga yoziladi va producer kutmasdan darhol davom etadi"
+      - "Producer biror worker ishni qabul qilguncha kutadi: bu backpressure"
+      - "Hamma worker band bo'lsa, ish jimgina tashlab yuboriladi"
+      - "Sig'imi 0 bo'lgan kanalga yozilgani uchun panic bo'ladi"
     answer: 1
     explain: "Buferlanmagan kanalga yuborish qabul qiluvchi tayyor bo'lguncha bloklanadi. Hamma worker band bo'lsa producer kutadi, ya'ni tezlik avtomatik moslashadi."
   - q: "Nega `for _, it := range items { go handle(it) }` worker pool emas?"
     options:
-      - "Chunki `go` kalit so'zi faqat bir marta ishlatiladi"
-      - "Chunki `handle` qaytarish qiymatiga ega emas"
-      - "Chunki range tsikli goroutine'ni kutmaydi"
-      - "Chunki goroutine soni elementlar soniga teng va hech narsa bir vaqtdagi ishni cheklamaydi"
+      - "Chunki `go` kalit so'zi tsikl ichida faqat bitta goroutine ochadi"
+      - "Chunki `handle` natija qaytarmaydi va natijalar kanali yo'q"
+      - "Chunki `range` tsikli o'zi ochgan goroutine'larni kutib o'tirmaydi"
+      - "Chunki bir vaqtdagi ishlar soni hech narsa bilan cheklanmagan"
     answer: 3
     explain: "Bu chegarasiz fan-out: har element uchun goroutine. Dars topshirig'ida 200 elementda bir vaqtdagi ishlar soni cheklanmagan: qayta tekshirganda bu qiymat har ishga tushirishda boshqacha chiqdi (0 dan 179 gacha). Pool ishchilar sonini oldindan belgilaydi."
   - q: "Navbat to'la bo'lganda `TrySubmit` `ErrFull` qaytaradi va ishni rad etadi. Bu qaysi strategiya?"
     options:
-      - "Load shedding: ortiqcha ishni rad etib, tizimni himoya qilish"
-      - "Backpressure: producer'ni kutdirish"
-      - "Graceful shutdown"
-      - "Fan-in"
+      - "Load shedding: ortiqcha ishni rad etib, tizimni himoyalash"
+      - "Backpressure: joy bo'shaguncha producer'ni kutdirib turish"
+      - "Graceful shutdown: qabul qilingan ishlarni tugatib to'xtash"
+      - "Fan-in: bir necha manbadagi ishlarni bitta kanalga yig'ish"
     answer: 0
     explain: "Kutdirish o'rniga ishni darhol rad etish load shedding deyiladi. Chaqiruvchi buni 429 yoki 503 kabi javobga aylantirishi yoki keyinroq qayta urinishi mumkin."
   - q: "Pool'ni to'xtatishda `close(p.jobs)` chaqirilgach boshqa goroutine `Submit` qilsa nima bo'ladi?"
     options:
-      - "Ish jimgina e'tiborsiz qoladi"
-      - "Ish navbatning oxiriga tushadi"
-      - "Yopilgan kanalga yuborish panic keltiradi"
-      - "Submit false qaytaradi"
+      - "Ish jimgina e'tiborsiz qoldiriladi"
+      - "Ish navbat oxiriga qo'shilib bajariladi"
+      - "Yopilgan kanalga yuborish panic beradi"
+      - "Submit bloklanmasdan `false` qaytaradi"
     answer: 2
     explain: "Go spetsifikatsiyasiga ko'ra yopilgan kanalga yuborish panic qiladi (42-dars). Shuning uchun Shutdown faqat barcha submit qiluvchilar tugagandan keyin chaqiriladi."
   - q: "Token bucket'da burst=2 va interval=20ms. Limiter hozirgina yaratildi. 6 ta `Wait` chaqirig'i kamida qancha vaqt oladi?"
     options:
-      - "Deyarli nol vaqt: hamma chaqiruv darhol o'tadi"
-      - "Kamida 120 ms: har chaqiruv uchun interval"
-      - "Aynan 20 ms"
-      - "Kamida 80 ms: dastlabki 2 token tayyor, qolgan 4 tasi uchun 4 interval"
+      - "Deyarli nol: limiter yangi bo'lgani uchun 6 ta chaqiruv ham darhol o'tadi"
+      - "Kamida 120 ms: har bir chaqiruv o'zining to'liq 20 ms intervalini kutadi"
+      - "Kamida 20 ms: ikkinchi intervalda qolgan 4 ta token birdan beriladi"
+      - "Kamida 80 ms: 2 token tayyor, qolgan 4 tasiga 4 interval kerak"
     answer: 3
     explain: "Chelak burst bilan to'la boshlanadi, shuning uchun birinchi ikkita chaqiruv kutmaydi. Qolgan to'rttasi har 20 ms da bitta token oladi. Dars misolida aynan shu 80 ms chegarasi tekshirilgan."
   - q: "Rate limiter'da `Wait(ctx)` nega `ctx` qabul qiladi?"
     options:
-      - "Token'lar sonini ctx belgilaydi"
-      - "Kutayotgan chaqiruvchi so'rov bekor bo'lganda yoki muddat tugaganda token kutishni to'xtata olishi uchun"
-      - "Tezroq ishlashi uchun"
-      - "Ctx limiter'ni to'xtatadi"
+      - "Bitta `Wait` chaqiruvi nechta token olishini ctx qiymati belgilashi uchun"
+      - "So'rov bekor bo'lsa yoki muddati o'tsa, kutish to'xtashi uchun"
+      - "Kontekst orqali token'lar tezroq to'ldirilib, kutish qisqarishi uchun"
+      - "Ctx bekor qilinganda limiter butunlay to'xtab, boshqalar ham chiqishi uchun"
     answer: 1
     explain: "Token kutish bloklovchi amal. Ctx bo'lmasa mijoz uzilgan so'rov ham token kutib turadi va goroutine band qoladi. select ichida ctx.Done() ni kutish uni bekor qilinadigan qiladi."
 task:

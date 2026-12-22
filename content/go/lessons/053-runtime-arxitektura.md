@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "GOMAXPROCS=4 bilan ishlayotgan servisda 10 ta goroutine bloklovchi system call ichida turibdi. Runtime hujjatlariga ko'ra nima to'g'ri?"
     options:
-      - "Yangi P'lar yaratiladi, chunki har bir bloklangan goroutine uchun P kerak"
-      - "Servis to'xtab qoladi, chunki 4 dan ortiq goroutine bir vaqtda syscall'da tura olmaydi"
-      - "P'lar soni baribir aynan 4 ta; system call'dagi thread'lar GOMAXPROCS chegarasiga kirmaydi, shuning uchun M'lar 4 dan ko'p bo'lishi mumkin"
-      - "System call tugamaguncha boshqa goroutine'lar ishlamaydi"
+      - "Har bir bloklangan goroutine uchun runtime vaqtincha yangi P yaratadi"
+      - "Servis to'xtab qoladi: syscall'da bir vaqtda 4 tadan ortiq goroutine turmaydi"
+      - "P'lar 4 ta qoladi, syscall'dagi M'lar esa bu chegaraga kirmaydi"
+      - "Qolgan goroutine'lar birorta system call tugab, M bo'shashini kutib turadi"
     answer: 2
     explain: "Hujjat: aynan GOMAXPROCS ta P bor, system call'da bloklangan thread'lar soni cheklanmagan va ular GOMAXPROCS chegarasiga hisoblanmaydi. M system call'ga kirganda P'sini bo'sh P'lar to'plamiga qaytaradi, shuning uchun qolgan goroutine'lar ishlashda davom etadi."
   - q: "Quyidagilardan qaysi resurs soni runtime tomonidan aynan GOMAXPROCS ga teng qilib saqlanadi?"
     options:
-      - "G - goroutine obyektlari"
-      - "P - Go kodini bajarish uchun kerak bo'lgan resurslar (scheduler va allocator holati)"
-      - "M - OS thread'lar"
-      - "Hech biri, uchalasi ham dinamik"
+      - "G: goroutine obyektlari soni GOMAXPROCS'dan oshmaydi"
+      - "P: Go kodini bajarish uchun kerak bo'ladigan resurs"
+      - "M: runtime yaratadigan operatsion tizim thread'lari"
+      - "Hech biri: G, M va P sonlari yuklamaga qarab o'zgaradi"
     answer: 1
     explain: "runtime/HACKING.md: aynan GOMAXPROCS ta P bor. G soni dastur xohlagancha, M ham istalgancha bo'lishi mumkin, chunki istalgancha thread system call'da bloklanishi mumkin."
   - q: "GOMAXPROCS=2 da 5000 goroutine bir kanaldan `<-block` bilan kutmoqda. Thread'lar yaratilishi haqida nima kutish kerak?"
     options:
-      - "Har goroutine uchun bitta thread yaratiladi, ya'ni 5000 thread"
-      - "Har P uchun 2500 thread yaratiladi"
-      - "Thread'lar soni goroutine soniga teng, lekin ular uxlaydi"
-      - "Deyarli o'zgarmaydi: channel'da bloklangan goroutine park qilinadi va M band qilmaydi"
+      - "Har goroutine uchun bittadan, ya'ni taxminan 5000 ta thread yaratiladi"
+      - "Har P o'z navbati uchun taxminan 2500 tadan thread yaratib oladi"
+      - "Thread'lar goroutine soniga tenglashadi, lekin deyarli hammasi uxlaydi"
+      - "Deyarli o'zgarmaydi: goroutine park bo'ladi va M'ni band qilmaydi"
     answer: 3
     explain: "Channel operatsiyasida goroutine'ni runtime gopark bilan 'waiting' holatiga o'tkazadi va M boshqa goroutine'ni bajarishda davom etadi. Darsdagi tajribada 5000 ta shunday goroutine'dan keyin thread yozuvlari soni 0 ga ortdi."
   - q: "Goroutine dump'ida `goroutine 21 [syscall]:` qatori ko'rindi. Bu qatordan nima xulosa qilish mumkin?"
     options:
-      - "Goroutine system call ichida; uning M'i bloklangan, P esa boshqa M'ga berilishi mumkin"
-      - "Goroutine yangi thread yaratayotir"
-      - "Goroutine P kutmoqda, chunki P'lar tugagan"
-      - "Goroutine panic bilan to'xtagan"
+      - "U system call ichida: M bloklangan, P boshqa M'ga o'tishi mumkin"
+      - "U yangi OS thread yaratish uchun runtime'ga system call so'rovi yuborgan"
+      - "U ishga tayyor, lekin barcha P'lar band bo'lgani uchun navbat kutmoqda"
+      - "U system call'dan qaytgan xato tufayli panic bo'lib, to'xtab qolgan"
     answer: 0
     explain: "Qavs ichidagi so'z goroutine holati. [syscall] - goroutine system call'da. HACKING.md bo'yicha system call'ga kirgan M o'z P'sini bo'sh P'lar to'plamiga qaytaradi. P kutayotgan goroutine'lar esa runnable holatida bo'ladi, panic esa dump'da alohida ko'rinadi."
   - q: "Go nima uchun goroutine'ga ID bermaydi va `go` ifodasidan handle qaytarmaydi?"
     options:
-      - "Texnik jihatdan imkonsiz, chunki goroutine'lar thread'larda yashaydi"
-      - "ID xotirani juda ko'p sarflaydi"
-      - "Goroutine'lar anonim ishchilar: nomlangan goroutine'ga bog'langan modellar kutubxonalarga cheklov qo'yadi va kodni 'maxsus thread'ga moslashtirishga majbur qiladi"
-      - "ID'lar faqat GOMAXPROCS=1 da mavjud"
+      - "Texnik imkonsiz: goroutine thread'lar orasida ko'chib yuradi va ID ololmaydi"
+      - "Har goroutine'da ID saqlash uning xotira sarfini keskin oshirib yuboradi"
+      - "Goroutine anonim ishchi: nomlilik kodni 'maxsus thread'ga bog'lab qo'yadi"
+      - "ID faqat bitta P bilan noyob bo'ladi, GOMAXPROCS>1 da esa takrorlanadi"
     answer: 2
     explain: "Go FAQ shu sababni keltiradi: nomlangan goroutine maxsus bo'lib qoladi va butun hisoblashni unga bog'lashga vasvasa tug'diradi. Maxsus goroutine kerak bo'lsa, channel orqali muloqot qilinadi."
   - q: "M'ning 'g0' (system) stack'i haqida qaysi gap HACKING.md ga mos?"
     options:
-      - "Foydalanuvchi kodi shu stack'da ishlaydi va u 2 KB dan boshlab o'sadi"
-      - "U o'sa olmaydi, runtime va cgo kodini bajarishga yetarli kattalikda, undagi kod preemption qilinmaydi va GC uni skanerlamaydi"
-      - "U har goroutine uchun alohida yaratiladi"
-      - "U faqat Windows'da mavjud"
+      - "Foydalanuvchi kodi shu stack'da ishlaydi va u 2 KB dan boshlab o'sib boradi"
+      - "U o'sa olmaydi; undagi kod preemption qilinmaydi va GC uni skanerlamaydi"
+      - "U har goroutine uchun alohida yaratiladi va goroutine tugagach bo'shaydi"
+      - "U faqat Windows'da bor, boshqa tizimlarda runtime user stack'ni ishlatadi"
     answer: 1
     explain: "HACKING.md: system va signal stack'lar o'sa olmaydi, lekin runtime va cgo kodini bajarish uchun yetarli (sof Go binary'da 8K). System stack'dagi kod implicit non-preemptible va GC system stack'larni skanerlamaydi. Foydalanuvchi kodi esa kichik boshlanib o'sadigan user stack'da ishlaydi."
 task:

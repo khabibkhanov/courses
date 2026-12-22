@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "IP datagram'ning umumiy uzunligi 3980 bayt (20 bayt header + 3960 bayt ma'lumot), `DF=0`. U 1500 MTU'li link'dan o'tishi kerak. Router nima qiladi?"
     options:
-      - "Ikki fragment yuboradi: birinchisida 1500 bayt, ikkinchisida qolgani; offset maydonlari 0 va 1500"
-      - "Uch fragment yuboradi: ma'lumot 1480, 1480 va 1000 bayt; Fragment Offset maydonlari 0, 185 va 370; MF birinchi ikkitasida yoqilgan"
-      - "Uch fragment yuboradi: har birida 1500 bayt ma'lumot; offset 0, 1500 va 3000"
-      - "Paketni tashlaydi va yuboruvchiga ICMP code 4 qaytaradi"
+      - "Ikki fragment: birinchisida 1500 bayt ma'lumot, ikkinchisida qolgani; offset 0 va 1500"
+      - "Uch fragment: ma'lumot 1480, 1480 va 1000 bayt; Fragment Offset 0, 185, 370"
+      - "Uch fragment: har birida 1500 bayt ma'lumot; Fragment Offset 0, 1500 va 3000"
+      - "Paketni tashlaydi va ICMP type 3 code 4 qaytaradi"
     answer: 1
-    explain: "Har fragmentga (1500 - 20) = 1480 bayt ma'lumot sig'adi, bu 8 ga karrali. Offset 8 baytlik birlikda: 1480 / 8 = 185, 2960 / 8 = 370. Oxirgi fragmentda 3960 - 2960 = 1000 bayt va MF=0. Birinchi variantda fragment 1500 bayt ma'lumot bilan header'ga sig'maydi va offset baytda yozilgan (noto'g'ri). Uchinchi variantda ham baytlar va header unutilgan. To'rtinchi variant faqat DF=1 uchun to'g'ri."
+    explain: "Har fragmentga (1500 - 20) = 1480 bayt ma'lumot sig'adi, bu 8 ga karrali. Offset 8 baytlik birlikda: 1480 / 8 = 185, 2960 / 8 = 370. Oxirgi fragmentda 3960 - 2960 = 1000 bayt va MF=0. Har fragmentga 1500 bayt ma'lumot joylab bo'lmaydi, chunki header ham 1500 baytga kiradi, offset esa baytda emas, 8 baytlik birlikda yoziladi. Paketni tashlab ICMP code 4 qaytarish faqat DF=1 uchun to'g'ri."
   - q: "`curl` ulanadi, TLS handshake tugaydi, 700 baytlik javoblar kelyapti, lekin 50 KB javob qotib qolyapti. Serverdagi `tcpdump` bir xil `seq` oralig'idagi 1448 baytli segment 0.2, 0.4, 0.8 soniyalarda qayta yuborilayotganini ko'rsatadi. Eng ehtimoliy sabab nima?"
     options:
-      - "Server TCP window'i to'lgan, shuning uchun u yuborishni to'xtatgan"
-      - "Mijoz tarafida DNS keshi eskirgan"
-      - "Yo'lda yo'qolish ehtimoli yuqori, shuning uchun tasodifiy segment'lar tashlanmoqda"
-      - "Yo'ldagi link MTU'si 1500 dan kichik va ICMP code 4 xabari yuboruvchiga yetmayapti (PMTUD black hole)"
+      - "Mijozning TCP qabul window'i to'lgan, shuning uchun server o'sha segmentni qayta yuborib turibdi"
+      - "DNS keshi eskirgan, katta javob yangi nom so'rovini kutyapti"
+      - "Yo'lda yo'qolish ehtimoli yuqori va tasodifiy segmentlar, jumladan shu segment ham, tashlanadi"
+      - "Link MTU'si 1500 dan kichik va ICMP code 4 yetmayapti (PMTUD black hole)"
     answer: 3
     explain: "Bir xil o'lchamli bir xil segment'ning aynan o'zi qayta yo'qolishi va kichik javoblarning o'tishi o'lcham bilan bog'liq muammoni bildiradi. Window to'lsa, qayta yuborish emas, to'xtash bo'lardi. DNS handshake'dan oldin hal bo'ladi. Tasodifiy yo'qolishda kichik segment'lar ham vaqti-vaqti bilan yo'qolardi va qayta yuborilgan segment o'tib ketardi."
   - q: "Chekka router'da `tcp option maxseg size set rt mtu` (MSS clamping) qoidasi yoqildi va katta yuklashlar ishlay boshladi. Bu qoida aynan nima qiladi?"
     options:
-      - "Kelayotgan SYN paketdagi MSS option'ini route MTU'sidan 40 bayt kichik qiymatga almashtiradi, shunda uchlar baribir katta segment yubormaydi"
-      - "ICMP code 4 xabarlarini qayta tiklaydi va ularni yuboruvchiga yetkazadi"
-      - "Katta paketlarni router'ning o'zida bo'laklaydi, `DF` bitini e'tiborsiz qoldirib"
-      - "Barcha UDP datagram'larni ham kichik o'lchamga keltiradi"
+      - "O'tayotgan SYN paketdagi MSS option'ini route MTU'sidan 40 bayt kichik qiymatga tushiradi"
+      - "Yo'qolgan ICMP code 4 xabarlarini router'ning o'zi yaratib, yuboruvchiga qayta yetkazadi"
+      - "`DF` bitini e'tiborsiz qoldirib, katta TCP paketlarini router'ning o'zida bo'laklaydi"
+      - "Har bir TCP va UDP datagram'ini route MTU'siga sig'adigan o'lchamgacha qisqartiradi"
     answer: 0
     explain: "Clamping PMTUD'ni tuzatmaydi, uni aylanib o'tadi: ikki tomon yo'l MTU'siga sig'adigan MSS'ni handshake paytida oladi. U faqat TCP SYN'larga ta'sir qiladi, shuning uchun UDP (va tunnel ichidagi UDP) bu qoidadan foyda ko'rmaydi. Router DF'li paketni bo'lmaydi va ICMP'ni tiklay olmaydi."
   - q: "Firewall faqat `Fragment Offset > 0` bo'lgan fragment'ni ko'ryapti. U bu paket haqida nimani bila oladi?"
     options:
-      - "Manba va manzil portlarini, chunki ular IP header'da"
+      - "Manba va manzil port'larini, chunki port'lar har bir fragmentning IP header'ida takrorlanadi"
       - "TCP flag'larini, ya'ni ulanish yangi yoki mavjudligini"
-      - "Faqat IP manzillar, protokol raqami va `Identification`; port'lar yo'q, chunki transport header faqat birinchi fragmentda"
-      - "Hech narsani: fragment'lar shifrlanadi"
+      - "IP manzillar, protokol va `Identification`'ni; port'larni esa bila olmaydi"
+      - "Hech narsani: keyingi fragment'larning header'i birinchi fragment kaliti bilan shifrlanadi"
     answer: 2
     explain: "Port'lar va TCP flag'lari transport header'da, u faqat Fragment Offset 0 bo'lgan paketda. Keyingi fragment'larda ma'lumotning davomi, shuning uchun port bo'yicha qoida ularga qo'llanmaydi. Shu sababli firewall'lar fragment'larni yig'adi yoki tashlaydi. Fragment'lar shifrlanmaydi."
   - q: "`tcp_mtu_probing=1` o'rnatilgan server black hole'ga tushgan ulanishni bir necha soniyadan keyin tiklab oldi, holbuki ICMP hali ham tashlanayapti. Bu qanday ishlaydi?"
     options:
-      - "Linux ICMP xabarlarini boshqa yo'ldan qayta so'raydi"
-      - "TCP qayta yuborishlar ketma-ket muvaffaqiyatsiz bo'lishidan black hole'ni sezadi va kichikroq MSS bilan sinaydi; ACK kelsa shu o'lchamni saqlaydi"
-      - "Server `DF` bitini o'chirib, router'dan fragmentation so'raydi"
-      - "Kernel yo'l MTU'sini route keshidan olib, ICMP kerak bo'lmaydi"
+      - "Linux ICMP'ni boshqa yo'ldan so'rab, MTU'ni bilib oladi"
+      - "Qayta yuborishlar o'tmagach, TCP kichikroq MSS bilan sinab, o'tganini saqlab qoladi"
+      - "Server `DF` bitini o'chiradi va yo'ldagi router'dan paketlarni bo'laklashni so'raydi"
+      - "Kernel yo'l MTU'sini route keshidan oladi, u ICMP'siz ham avtomatik to'ldirilib turadi"
     answer: 1
     explain: "Packetization layer PMTUD ICMP'ga tayanmaydi: TCP o'zi probe qiladi va qaysi o'lcham tasdiqlanishini kuzatadi. Narxi - qotib turgan bir necha soniya (RTO backoff). `DF` o'zgartirilmaydi, ICMP boshqa yo'ldan so'ralmaydi, route keshi esa aynan ICMP kelmaganda bo'sh qoladi."
   - q: "`ping -M do -s 1372 198.51.100.20` javob beradi, `-s 1373` esa `ping: local error: message too long` yoki timeout beradi. Yo'l MTU'si qancha?"

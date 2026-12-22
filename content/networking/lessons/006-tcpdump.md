@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Ushlash paytida `tcpdump -i v6a -s 34 -w x.pcap 'udp port 9000'` ishga tushirildi, ikki UDP paket o'tdi. Natija: 'packets received by filter' 2, 'packets captured' 0, fayl 24 bayt. Nima qilish kerak?"
     options:
-      - "Interfeys noto'g'ri tanlangan, `-i any` kerak"
-      - "UDP paketlar pcap formatida saqlanmaydi"
-      - "Faylga yozish uchun `-U` majburiy"
-      - "Snaplen'ni kamida 42 (14 Ethernet + 20 IPv4 + 8 UDP) qilib qayta ushlash: 34 bayt UDP header'igacha yetmaydi, portga qarab tanlaydigan filtr esa shu baytlarni ko'rishi kerak"
+      - "Interfeys noto'g'ri tanlangan: paketlar boshqa interfeysdan o'tgan, shuning uchun `-i any` kerak"
+      - "UDP paketlari pcap formatida saqlanmaydi: ularni yozish uchun pcapng formatiga o'tish kerak"
+      - "Faylga yozishda `-U` majburiy, aks holda ushlangan paketlar buferda qolib, hisobga kirmaydi"
+      - "Snaplen'ni kamida 42 qilib qayta ushlash kerak: filtr portni o'qishi uchun UDP header'i ham sig'sin"
     answer: 3
     explain: "Bu muhitda -s 34 bilan filtr mos paketni ushlamadi (0 captured), -s 42 bilan ikkala paket yozildi. Snaplen'ni filtr o'qiydigan header'larni qamrab oladigan qilib tanlang. Interfeys to'g'ri edi (filtr 2 paket ko'rgan), UDP pcap'da saqlanadi, -U esa faqat chiqishni bufer qilmaslik uchun."
   - q: "pcap faylining birinchi to'rt bayti `d4 c3 b2 a1`. Bu nimani anglatadi?"
     options:
-      - "Fayl pcapng formatida"
-      - "Fayl big-endian mashinada, nanosekund aniqlikda yozilgan"
-      - "Fayl little-endian mashinada yozilgan, vaqt mikrosekundda: magic 0xa1b2c3d4 yozuvchining bayt tartibida saqlangan, shuning uchun baytlar teskari ko'rinadi"
-      - "Fayl buzilgan, to'g'ri magic faqat a1 b2 c3 d4 bo'ladi"
+      - "Fayl pcapng formatida: pcapng aynan shu to'rt bayt bilan boshlanadi"
+      - "Fayl big-endian mashinada nanosekund aniqlikda yozilgan, shuning uchun magic baytlari teskari"
+      - "Fayl little-endian mashinada, mikrosekund aniqlikdagi vaqt bilan yozilgan (magic 0xa1b2c3d4)"
+      - "Fayl buzilgan: to'g'ri pcap magic'i har qanday mashinada a1 b2 c3 d4 tartibida yozilishi shart"
     answer: 2
-    explain: "Magic yozuvchi mashinaning bayt tartibida yoziladi: little-endian yozuvchida 0xa1b2c3d4 baytlari d4 c3 b2 a1 bo'ladi, o'quvchi shu bilan qolgan maydonlarni qaysi tartibda o'qishni biladi. Nanosekund variantida magic 0xa1b23c4d. pcapng boshqa format (u 0a 0d 0d 0a bilan boshlanadi), shuning uchun birinchi va to'rtinchi variantlar noto'g'ri."
+    explain: "Magic yozuvchi mashinaning bayt tartibida yoziladi: little-endian yozuvchida 0xa1b2c3d4 baytlari d4 c3 b2 a1 bo'ladi, o'quvchi shu bilan qolgan maydonlarni qaysi tartibda o'qishni biladi. Nanosekund variantida magic 0xa1b23c4d. pcapng boshqa format (u 0a 0d 0d 0a bilan boshlanadi), shuning uchun faylni pcapng yoki buzilgan deyish noto'g'ri."
   - q: "Faylda paketning `incl_len` 42, `orig_len` 71. IPv4 header'idagi Total Length 57. Qaysi xulosa to'g'ri?"
     options:
-      - "Paket tarmoqda 42 bayt edi, qolgan 29 bayt shovqin"
-      - "Fayl buzilgan: incl_len va orig_len teng bo'lishi shart"
-      - "Paket tarmoqda 71 bayt (14 Ethernet + 57 IP) edi, snaplen 42 bo'lgani uchun faylga faqat 42 bayt yozilgan; UDP payload saqlanmagan"
-      - "Total Length 57 header xatosi, haqiqiy uzunlik 42"
+      - "Paket tarmoqda 42 bayt edi, qolgan 29 bayt esa liniyadagi shovqin"
+      - "Fayl buzilgan: pcap formatida incl_len va orig_len har bir paket uchun teng bo'lishi shart"
+      - "Paket tarmoqda 71 bayt edi, snaplen 42 bo'lgani uchun faylga UDP payload yozilmagan"
+      - "Total Length 57 xato: paketning haqiqiy uzunligi incl_len'dagi 42 bayt"
     answer: 2
     explain: "orig_len paketning tarmoqdagi uzunligi, incl_len faylga yozilgani. 14 + 57 = 71 mos keladi, 42 baytga esa faqat Ethernet (14), IPv4 (20) va UDP (8) header'lari sig'adi, payload yo'q. Ikki uzunlik snaplen paketdan kichik bo'lsa farq qiladi, bu normal."
   - q: "Ishlab turgan production serverda siz `tcpdump -i eth0 -w all.pcap` ni filtrsiz, snaplen'ni default holda ishga tushirdingiz va bir soatga qoldirdingiz. Asosiy xavflar qaysilar?"
     options:
-      - "Disk tez to'lishi, ko'p trafikda kernel buferi yetmay paketlar tushib qolishi (dropped by kernel), faylda parollar va tokenlar bo'lgani uchun maxfiylik xavfi"
-      - "Faqat disk to'lishi: boshqa muammo yo'q"
-      - "Tarmoq kartasi o'chadi"
-      - "tcpdump trafikni sekinlashtiradi, chunki har paketni qayta yuboradi"
+      - "Disk to'lishi, paketlarning tushib qolishi va fayldagi parol-tokenlar oshkor bo'lishi"
+      - "Yagona jiddiy xavf disk to'lishi: tcpdump paket yo'qotmaydi va faylda maxfiy ma'lumot qolmaydi"
+      - "Tarmoq kartasi o'chadi: promiscuous rejimda u uzoq ishlay olmaydi"
+      - "Trafik sezilarli sekinlashadi, chunki tcpdump har bir paketni ushlab, keyin qayta yuboradi"
     answer: 0
-    explain: "tcpdump paketlarni nusxa qilib oladi, trafikni o'zgartirmaydi va qayta yubormaydi. Lekin yozish tezligi trafikka bog'liq: disk to'ladi, buferdan sekin o'qilsa kernel tashlaydi. Filtr, snaplen, -G/-C/-W bilan aylantirish va faylni himoyalash kerak. Ikkinchi variant maxfiylik va drop xavfini tashlab ketadi."
+    explain: "tcpdump paketlarni nusxa qilib oladi, trafikni o'zgartirmaydi va qayta yubormaydi. Lekin yozish tezligi trafikka bog'liq: disk to'ladi, buferdan sekin o'qilsa kernel tashlaydi. Filtr, snaplen, -G/-C/-W bilan aylantirish va faylni himoyalash kerak. Faqat disk to'lishini aytish maxfiylik va drop xavfini tashlab ketadi."
   - q: "Wireshark/tshark'da `tcp.port == 8080` va tcpdump'da `tcp port 8080` bir xil ko'rinadi. Qaysi gap farqni to'g'ri aytadi?"
     options:
-      - "Ikkalasi ham bir xil sintaksis va bir xil vaqtda ishlaydi"
-      - "tcpdump ifodasi capture filter (pcap-filter): paketlar ushlanishdan oldin tanlanadi; Wireshark'dagi display filter paket allaqachon ushlangandan keyin ko'rsatishni cheklaydi va boshqa sintaksisga ega"
-      - "Capture filter Wireshark ichida mavjud emas"
-      - "Display filter ham kernelda ishlaydi, shuning uchun tezroq"
+      - "Ikkalasining sintaksisi bir xil va ikkalasi ham paketlar ushlanayotgan vaqtda qo'llanadi"
+      - "tcpdump'niki ushlash paytida tanlaydi, display filter esa ushlangandan keyin saralaydi"
+      - "Wireshark capture filter'ni umuman qo'llamaydi, u ushlangan hamma paketni faylga yozadi"
+      - "Display filter ham kernel ichida BPF sifatida ishlaydi, shuning uchun capture filter'dan tezroq"
     answer: 1
-    explain: "Capture filter (pcap-filter, BPF) ushlash vaqtida ishlaydi va nima faylga tushishini belgilaydi. Display filter faylda mavjud paketlarni ko'rsatadi, ularni ushlashdan oldin kesmaydi. Wireshark capture filter'ni ham qo'llab-quvvatlaydi (tshark -f), shuning uchun uchinchi variant noto'g'ri."
+    explain: "Capture filter (pcap-filter, BPF) ushlash vaqtida ishlaydi va nima faylga tushishini belgilaydi. Display filter faylda mavjud paketlarni ko'rsatadi, ularni ushlashdan oldin kesmaydi. Wireshark capture filter'ni ham qo'llab-quvvatlaydi (tshark -f), shuning uchun Wireshark'da capture filter yo'q degan fikr noto'g'ri."
   - q: "Ushlangan faylda SYN paketni ko'rsatish uchun to'g'ri tcpdump ifodasi qaysi?"
     options:
       - "tcp[tcpflags] & tcp-syn != 0"
-      - "tcp syn"
-      - "tcp[0] == syn"
-      - "port syn"
+      - "tcp syn and not tcp ack"
+      - "tcp.flags.syn == 1 && tcp"
+      - "tcp[flags] == 'SYN' != 0"
     answer: 0
     explain: "pcap-filter TCP bayroqlariga tcp[tcpflags] orqali murojaat qilishga va tcp-syn kabi nomlarga ruxsat beradi. Natijada SYN va SYN-ACK paketlar chiqadi (ikkalasida ham SYN biti bor). Boshqa ifodalar pcap-filter sintaksisida mavjud emas."
 task:

@@ -16,10 +16,10 @@ sources:
 quiz:
   - q: "Nginx'ning 4 ta worker'i bor, har birining `VmRSS` qiymati 55 MB, jami 220 MB. Lekin `free` hammasi uchun atigi 70 MB atrofida `used` ko'rsatadi. Qarama-qarshilik qayerdan?"
     options:
-      - "`free` noto'g'ri ishlaydi, chunki u faqat kernel xotirasini sanaydi"
-      - "RSS har jarayon uchun uning sahifa jadvalidagi RAM sahifalarini to'liq sanaydi, shuning uchun umumiy sahifalar (kutubxonalar, COW, shared mapping) har worker'da qayta hisoblanadi"
-      - "Worker'larning RSS'ining katta qismi swap'da"
-      - "RSS virtual xotirani ko'rsatadi, `free` esa fizik xotirani"
+      - "`free` kam ko'rsatadi, chunki u kernel xotirasini sanaydi, jarayonlarnikini emas"
+      - "Umumiy sahifalar (kutubxonalar, COW) har bir worker'ning RSS'ida qayta sanaladi"
+      - "Worker'lar RSS'ining katta qismi swap'da turibdi, `free` esa uni `used` ga qo'shmaydi"
+      - "RSS virtual xotira hajmini ko'rsatadi, `free` esa band bo'lgan fizik xotirani"
     answer: 1
     explain: "RSS fizik sahifalarni sanaydi (virtual emas), lekin har jarayon uchun alohida. fork'dan keyin worker'lar bir xil kod, kutubxona va hali yozilmagan (COW) sahifalarni umumiy ishlatadi, ularning har biri hamma worker'ning RSS'iga to'liq kiradi. Shuning uchun RSS yig'indisi haqiqiy bandlikdan katta bo'ladi. PSS umumiy sahifani sharerlar soniga bo'lib sanaydi va yig'indisi haqiqatga yaqin. Swap RSS'dan chiqariladi, shunda RSS kamayadi, ko'paymaydi."
   - q: "procps-ng 4.0.4 da `free -k` ning `total` 16000, `free` 2000, `buff/cache` 10000, `available` 11000 (shartli kB). `used` ustuni nimaga teng?"
@@ -32,10 +32,10 @@ quiz:
     explain: "Bu mashinada tekshirildi: `free` ning `used` ustuni `MemTotal - MemAvailable` ga teng (kB gacha aniq). Eski procps versiyalarida `used = total - free - buffers - cache` deb hisoblangan (bu mashinada tekshirilmagan), bu raqamlar bilan 4000 chiqardi. Yangi hisob `available` ga asoslangan, shuning uchun kernel 'qaytarib bo'lmaydigan' deb hisoblagan qismni ham used'ga qo'shadi."
   - q: "Nima uchun `MemAvailable` odatda `MemFree + Buffers + Cached + SReclaimable` yig'indisidan KICHIK?"
     options:
-      - "Kernel baho berayotganda tizim ishlashi uchun kerak page cache'ning bir qismini va zone'larning low watermark'ini ayiradi, hamda reclaim qilinadigan slab'ning hammasi ham qaytarilmasligini hisobga oladi"
-      - "MemAvailable faqat anonim xotirani sanaydi"
-      - "MemAvailable swap'ni ham ayirib tashlaydi"
-      - "Farq o'lchash xatosi, kernel ularni teng deb hisoblaydi"
+      - "Kernel page cache'ning bir qismi va low watermark'lar kerakligini hisobga olib ayiradi"
+      - "MemAvailable anonim xotirani sanaydi, page cache va slab esa unga umuman kirmaydi"
+      - "MemAvailable swap'ga chiqarilgan sahifalar hajmini ham bo'sh xotiradan ayirib tashlaydi"
+      - "Farq o'lchash xatosi: maydonlar har xil paytda yangilanadi, aslida ular teng bo'lishi kerak"
     answer: 0
     explain: "Kernel hujjati: MemAvailable MemFree, SReclaimable, file LRU ro'yxatlari hajmi va har zone'dagi low watermark'lardan hisoblangan baho. Baho ba'zi page cache tizimga kerakligini va slab'ning hammasi qaytarilmasligini hisobga oladi. Ikki o'lchovda ham farq 320 MB atrofida chiqdi: 324948 kB (namuna matnida) va 328544 kB (bu mashinada real o'lchov)."
   - q: "Jarayonning 1000 sahifasi faqat o'ziga tegishli, yana 1000 sahifa u bilan boshqa bitta jarayon o'rtasida umumiy. Uning PSS'i necha sahifa?"
@@ -48,18 +48,18 @@ quiz:
     explain: "Hujjatdagi aynan shu misol: har umumiy sahifa uni ishlatayotgan jarayonlar soniga bo'linadi. 1000 + 1000 / 2 = 1500. RSS esa 2000 bo'lardi (har sahifa to'liq), USS (faqat shaxsiy qism) 1000."
   - q: "Python'da 16 MiB `mmap.mmap(-1, 16 << 20, flags=MAP_SHARED | MAP_ANONYMOUS)` yaratilib hamma sahifasiga yozildi. `/proc/<pid>/status` da qaysi maydon o'sadi?"
     options:
-      - "`RssAnon`, chunki mapping anonim"
-      - "`RssFile`, chunki mapping umumiy"
-      - "`VmSwap`"
-      - "`RssShmem`: umumiy anonim mapping kernel'da shmem (tmpfs) sifatida hisoblanadi"
+      - "`RssAnon`, chunki mapping'ning orqasida diskdagi fayl yo'q, u anonim"
+      - "`RssFile`, chunki `MAP_SHARED` mapping'lar fayl sahifasi deb sanaladi"
+      - "`VmSwap`, chunki shared mapping avval swap'da joy band qilib qo'yadi"
+      - "`RssShmem`: shared anonim mapping shmem sifatida hisoblanadi"
     answer: 3
     explain: "Hujjat: RssShmem SysV shm, tmpfs mapping va shared anonymous mapping'larni o'z ichiga oladi. Bu mashinada tajriba: 32 MiB oddiy bytearray `RssAnon`'ni, 16 MiB shared mmap esa `RssShmem`'ni (16384 kB) oshirdi. Shuning uchun RssAnon'ga qarab 'heap o'lchami' deb o'ylash shared xotirani o'tkazib yuboradi."
   - q: "Monitoring 'MemFree 5% dan kam bo'lsa alert' qoidasi qo'ydi va tez-tez yolg'on signal beradi. Eng to'g'ri tuzatish?"
     options:
-      - "Alert chegarasini 1% ga tushirish"
-      - "`MemAvailable` (yoki bosim, PSI) asosida alert qilish: page cache kernel tomonidan ataylab bo'sh xotirani to'ldiradi va qaytarilishi mumkin"
-      - "Page cache'ni har soatda `drop_caches` bilan tozalash"
-      - "RAM qo'shish"
+      - "Alert chegarasini 1% ga tushirish: shunda signal faqat xavfli holatda keladi"
+      - "`MemAvailable` (yoki PSI) bo'yicha alert: page cache qaytarilishi mumkin"
+      - "Page cache'ni har soatda `drop_caches` bilan tozalab, `MemFree` ni yuqori saqlash"
+      - "Serverga RAM qo'shish: `MemFree` kichik bo'lishi xotira yetmayotganini bildiradi"
     answer: 1
     explain: "MemFree odatda kichik bo'lishi normal: kernel bo'sh RAM'ni page cache bilan to'ldiradi (45-dars), kerak bo'lsa qaytaradi. MemAvailable aynan shu qaytariladigan qismni hisobga olgan baho. drop_caches zararli (keyin disk o'qish ko'payadi), RAM qo'shish esa sabab emas. Bu mashinada o'lchovda MemFree 12.5 GB, MemAvailable 14.5 GB, jami 16.4 GB edi."
 task:

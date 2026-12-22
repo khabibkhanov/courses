@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Katalogda `compose.yaml` va `compose.override.yaml` bor. `docker compose up -d` (bayroqsiz) qaysi konfiguratsiyani ishga tushiradi?"
     options:
-      - "Faqat `compose.yaml`: override faqat `-f` bilan yoqiladi"
-      - "Faqat `compose.override.yaml`, chunki u keyingi fayl"
-      - "Ikkalasini birlashtirib: `compose.yaml` asos, `compose.override.yaml` ustiga qo'yiladi"
-      - "Compose xato beradi: ikki fayl bo'lsa `-f` majburiy"
+      - "Faqat `compose.yaml`: override fayli `-f` bilan ko'rsatilgandagina yuklanadi"
+      - "Faqat `compose.override.yaml`: u keyingi fayl sifatida asosiyni almashtiradi"
+      - "Ikkalasini birlashtirib: `compose.yaml` asos, override uning ustiga qo'yiladi"
+      - "Compose xato beradi: ikkita fayl bo'lsa qaysi biri kerakligini `-f` bilan aytish shart"
     answer: 2
     explain: "`-f` bo'lmasa Compose joriy katalog (va ota kataloglar) bo'yicha `compose.yaml` va ixtiyoriy `compose.override.yaml` ni qidiradi va birlashtiradi. Shuning uchun dev'ga xos narsalar (host port, bind mount, debug) override'da turadi va dasturchi hech narsa yozmaydi."
   - q: "CI skriptida `docker compose -f compose.yaml -f compose.ci.yaml up -d` ishlatilyapti. Dev sozlamalari (`compose.override.yaml` dagi `ports`, bind mount) CI'ga ham ta'sir qiladimi?"
     options:
-      - "Yo'q: `-f` berilganda avtomatik `compose.override.yaml` yuklanmaydi, faqat ko'rsatilgan fayllar olinadi"
-      - "Ha: `compose.override.yaml` har doim oxirida qo'shiladi"
-      - "Ha, lekin faqat `ports` va `volumes` bo'limlari"
-      - "Faqat `COMPOSE_FILE` o'zgaruvchisi o'rnatilgan bo'lsa"
+      - "Yo'q: `-f` berilganda `compose.override.yaml` avtomatik yuklanmaydi"
+      - "Ha: `compose.override.yaml` ro'yxat oxiriga o'zi qo'shilib ishlaydi"
+      - "Ha, lekin undan faqat `ports` va `volumes` bo'limlari olinadi"
+      - "Faqat `COMPOSE_FILE` o'rnatilmagan bo'lsa, u holda override qo'shiladi"
     answer: 0
     explain: "Aniq `-f` ro'yxati avtomatik qidiruvni o'chiradi. Aynan shu CI uchun foydali: dev uchun yozilgan override CI'ga tushmaydi. Fayl tartibi muhim: keyingi fayl oldingisini bosadi."
   - q: "Dev override'da `ingest-api` uchun `ports: [\"127.0.0.1:3028:3000\"]` bor. CI uchun bu portni olib tashlamoqchisiz (runner'da port band bo'lishi mumkin). `compose.ci.yaml` ga `ports: []` yozdingiz, lekin `docker compose config` portni hamon ko'rsatadi. Nima qilish kerak?"
     options:
-      - "`ports: null` yozish yetadi"
-      - "`ports: !reset []`: ro'yxatlar merge'da qo'shiladi, shuning uchun bo'sh ro'yxat hech narsani o'zgartirmaydi, `!reset` esa qiymatni tozalaydi"
-      - "`docker compose down` qilib qayta `up` qilish kerak"
-      - "Portni `compose.yaml` dan o'chirish kerak, override orqali olib bo'lmaydi"
+      - "`ports: null` yozish: bo'sh qiymat asosiy fayldagi ro'yxatni o'chiradi"
+      - "`ports: !reset []` yozish: oddiy `[]` merge'da hech narsani o'chirmaydi"
+      - "Stekni `docker compose down` qilib, `ports: []` bilan qaytadan `up` qilish"
+      - "Portni asosiy fayldan o'chirish: override'dagi portni boshqa fayl olib tashlay olmaydi"
     answer: 1
     explain: "Sequence merge qoidasi: override ro'yxati oldingisiga qo'shiladi. Bo'sh ro'yxat qo'shiladigan hech narsa bermaydi. `!reset` tegi qiymatni tur bo'yicha default'ga (bo'sh ro'yxat yoki `null`) qaytaradi. Ro'yxatni butunlay boshqasiga almashtirish kerak bo'lsa `!override` ishlatiladi. Real `docker compose config` shu natijani ko'rsatadi (laboratoriya modeli esa bu teglarni e'tiborsiz qoldiradi)."
   - q: "`psql` servisida `profiles: [tools]` bor. `docker compose up -d` uni ishga tushirmaydi, lekin `docker compose run --rm psql -c \"select 1\"` `--profile` yozmasdan ishladi. Nega?"
     options:
-      - "`run` profillarni umuman hisobga olmaydi"
-      - "`psql` image'i `postgres` bilan bir xil, shuning uchun profil kerak emas"
-      - "Profil faqat `up` uchun, `run` uchun ishlamaydi"
-      - "Buyruq satrida aniq nomlangan servisning profili avtomatik yoqiladi (va uning `depends_on` bog'liqliklari ham ishga tushadi)"
+      - "`run --rm` bir martalik konteyner ochgani uchun profil filtri unga qo'llanmaydi"
+      - "`psql` va `db` bir xil image ishlatgani uchun `psql` profili e'tiborsiz qoladi"
+      - "`compose.yaml` dagi `tools` profili `run` buyrug'i uchun default faol sanaladi"
+      - "Buyruqda nomi aniq ko'rsatilgan servisning profili o'sha chaqiruvda avtomatik yoqiladi"
     answer: 3
     explain: "Profili bor servis `up` da o'z-o'zidan ishga tushmaydi, lekin uni nomi bilan chaqirsangiz (`run`, `up psql`) Compose profilni o'zi yoqadi. Shu sababli bir martalik asboblar (psql, migratsiya, seed) profil ichiga qo'yiladi. Shu servis bog'liq bo'lgan boshqa profilli servis esa bu qoidaga kirmaydi."
   - q: "`develop.watch` da `./src` uchun `sync`, `package.json` uchun `rebuild` yozilgan. Nega `package.json` o'zgarganda `sync` yetarli emas?"
     options:
-      - "`sync` faqat `.js` fayllarni nusxalaydi"
-      - "`sync` bir vaqtda faqat bitta faylni qo'llab-quvvatlaydi"
-      - "Fayl konteynerga nusxalansa ham `node_modules` image qatlamida o'rnatilgan: bog'liqliklar o'zgarishi uchun image qayta yig'ilishi kerak"
-      - "`rebuild` tezroq ishlaydi"
+      - "`sync` faqat `.js` va `.ts` kabi manba fayllarni nusxalaydi, JSON'ni o'tkazib yuboradi"
+      - "`sync` `./src` qoidasiga band, bitta servisda ikkinchi `sync` yo'li ishlamaydi"
+      - "`node_modules` image build'ida o'rnatiladi, yangi paket uchun qayta build kerak"
+      - "`rebuild` shunchaki tezroq ishlaydi, `sync` bilan ham paketlar o'zi o'rnatilardi"
     answer: 2
     explain: "`sync` faqat faylni nusxalaydi. Yangi paket `npm ci` natijasi sifatida image qatlamida paydo bo'ladi, shuning uchun `package.json` o'zgarsa `rebuild` (xuddi `up --build`) kerak: yangi image yig'iladi va konteyner qayta yaratiladi. Build cache'dan foydalanish uchun Dockerfile'da `COPY package*.json` ni kod nusxasidan oldin qo'yish muhim (18-dars)."
   - q: "`sync+restart` qoidasi konfiguratsiya o'zgarganda konteynerni qayta ishga tushirdi, lekin bu 11.3 soniya oldi. `init: true` qo'shilgach 1.7 soniya bo'ldi. Sabab nima?"
     options:
-      - "`init: true` image'ni qayta yig'adi"
-      - "Docker restart'ni parallel bajaradi"
-      - "Node.js sekin yopiladi, `init` esa uni tezlashtiradi"
-      - "Node.js PID 1 bo'lganda SIGTERM'ni qayta ishlamaydi (PID 1 uchun default amal yo'q), shuning uchun Docker 10 soniya kutib SIGKILL yuboradi; `init` (tini) signalni uzatadi va Node standart tarzda to'xtaydi"
+      - "`init: true` image'ni ixchamroq qayta yig'adi, shu sabab konteyner tezroq o'chadi"
+      - "`init: true` Compose'ga eski va yangi konteynerni parallel almashtirishga ruxsat beradi"
+      - "Node.js ochiq ulanishlarni 10 soniya yopadi, tini esa ularni darhol majburan uzadi"
+      - "PID 1 bo'lgan Node SIGTERM'da to'xtamaydi, `init` signalni yetkazadi"
     answer: 3
     explain: "Linux kernel PID 1 jarayoniga o'zi o'rnatgan handler'i bo'lmagan signalni yubormaydi (14 va 22-darslar). Node'da SIGTERM handler'i yo'q. Natijada `docker stop` standart 10 soniyalik timeout'ni to'liq kutadi. `init: true` Docker'ning tini'sini PID 1 qiladi: u SIGTERM'ni Node'ga uzatadi, Node default amal bilan darhol chiqadi."
 task:

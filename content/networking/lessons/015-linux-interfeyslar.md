@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Pod ichida `ip -br link` quyidagini ko'rsatdi: `eth0@if191  UP ...`. Host'da esa `191: veth3a2f@if190 ...` interfeysi bor. `@if191` nimani bildiradi?"
     options:
-      - "Interfeysning IP manzili 191"
-      - "Bu interfeysning juftligi (peer) boshqa namespace'da joylashgan va uning ifindex'i 191: nomini ko'rsatib bo'lmagani uchun ifindex yoziladi"
-      - "eth0 191 marta qayta ishga tushgan"
-      - "VLAN ID 191"
+      - "Interfeys IP manzilining oxirgi oktetini, ya'ni subnet ichidagi 191-host raqamini"
+      - "Peer interfeys boshqa namespace'da joylashgan va uning ifindex'i 191"
+      - "eth0 interfeysi pod ishga tushgandan beri 191 marta qayta ko'tarilganini"
+      - "Interfeys 191 raqamli VLAN'ga tegli ekanini, ya'ni frame'lar VID 191 bilan ketishini"
     answer: 1
     explain: "veth juftligining ikki uchi turli namespace'da bo'lsa, `ip` peer'ning nomini ko'rsata olmaydi (u boshqa namespace'da), shuning uchun `@if<ifindex>` yozadi. Host'dagi `191:` shu interfeysning ifindex'i, ya'ni pod'ning `eth0`'i va host'dagi `veth...` bir juft. `ethtool -S` esa peer_ifindex'ni ko'rsatadi: bu pod interfeysini host tomonda topishning bevosita usuli."
   - q: "Bridge'ga ulangan ikkita namespace bir-biriga ping qila oladi. Bridge'da IP manzil yo'q va `l15br0` hech narsa routing qilmaydi. Ping qanday ishlayapti?"
     options:
-      - "Bridge har bir paketni IP bo'yicha routing qiladi"
-      - "Namespace'lar loopback orqali gaplashadi"
-      - "Namespace'lar bir xil subnet'da: ARP so'rovi bridge'ga kelib flood qilinadi, bridge MAC'larni o'rganadi va frame'larni MAC bo'yicha L2 da uzatadi; routing kerak emas"
-      - "Ping faqat default gateway orqali ishlaydi"
+      - "Bridge har paketni IP manzili bo'yicha routing qiladi, buning uchun unga IP kerak emas"
+      - "Namespace'lar bir kernel'da bo'lgani uchun paketlar host loopback'i orqali o'tadi"
+      - "Ular bitta subnet'da: ARP so'rovi flood qilinadi, keyin bridge frame'larni MAC bo'yicha uzatadi"
+      - "Ping host'ning default gateway'iga boradi va u paketni ikkinchi namespace'ga qaytaradi"
     answer: 2
     explain: "Bridge - virtual switch (L2 qurilma). U IP'ga qaramaydi, faqat Ethernet frame'ning destination MAC'iga. Ikkala host bir subnet'da bo'lgani uchun to'g'ridan-to'g'ri ARP bilan MAC topadi, bridge fdb jadvaliga har MAC'ni qaysi port'dan kelganini yozadi (9-dars). Host'ning o'zi bu segmentga chiqishi uchun bridge'ga IP berish kerak."
   - q: "`ip link set veth0 down` buyrug'idan keyin boshqa namespace'dagi peer `eth0` da `NO-CARRIER` paydo bo'ldi, lekin `eth0` ni hech kim o'chirmagan. Nega?"
     options:
-      - "veth juftligida bir uchi down bo'lsa, juftning link holati ham down bo'ladi: kabelning bir uchi uzilsa, ikkinchisi ham signal sezmaydi"
-      - "Bu xato: veth uchlari bir-biriga bog'liq emas"
-      - "Namespace o'chirildi"
-      - "Kernel driver'i qayta yuklandi"
+      - "veth juftining bir uchi down qilinsa, ikkinchi uchida ham carrier yo'qoladi: link umumiy"
+      - "veth uchlari mustaqil, shuning uchun bu `ip` utilitasining ko'rsatishdagi xatosi"
+      - "`down` buyrug'i peer joylashgan namespace'ni o'chiradi va eth0 aloqasiz qoladi"
+      - "`down` buyrug'idan keyin kernel veth drayverini qayta yuklaydi va peer vaqtincha kutadi"
     answer: 0
     explain: "veth(4) hujjati: uchlardan biri down bo'lsa, juftning link holati down. Peer'da bayroq `LOWER_UP` (carrier bor) o'rniga `NO-CARRIER` chiqadi va u administrativ `UP` bo'lib qolsa ham operatsion holati DOWN bo'ladi. Laboratoriyada aynan shu ko'rindi. Bu mexanizm orqali pod ichidagi interfeys host tomondagi veth'ning holatini kuzatadi."
   - q: "Namespace'da yangi veth uchini `ip link set ... netns` bilan ko'chirgandan keyin u `ip link` da yo'qoldi. Sabab?"
     options:
-      - "Interfeys o'chib ketdi"
-      - "Interfeys asl namespace'dan olib tashlandi va endi faqat yangi namespace'ning `ip link` ro'yxatida ko'rinadi: har namespace o'z interfeyslar to'plamiga ega"
-      - "Bu faqat root foydalanuvchi uchun yashirin"
-      - "Interfeys MAC'ini yo'qotdi"
+      - "Ko'chirish paytida interfeys butunlay o'chirildi va uni qaytadan yaratish kerak bo'ladi"
+      - "U endi faqat yangi namespace'da ko'rinadi: har namespace'ning interfeyslar to'plami alohida"
+      - "U joyida qoldi, lekin boshqa namespace'ga berilgani uchun faqat root'dan yashirilgan"
+      - "Interfeys ko'chishda MAC manzilini yo'qotdi va MAC'siz qurilma ro'yxatda ko'rsatilmaydi"
     answer: 1
     explain: "Network namespace interfeyslar, routing jadvali, firewall qoidalari, port'lar va /proc/net'ni izolyatsiya qiladi (network_namespaces(7)). Interfeys bir vaqtda faqat bitta namespace'da bo'ladi, shuning uchun uni ko'chirgach `ip netns exec <ns> ip link` bilan ko'rish kerak."
   - q: "`bridge link` chiqishida port holati `blocking` ko'rsatilgan. Bu holatda nima?"
     options:
-      - "Port'ga frame kelmaydi va port jismonan o'chgan"
-      - "Port faqat chiquvchi trafikni o'tkazadi"
-      - "Port faqat IPv6 uchun yopilgan"
-      - "Port faqat BPDU'larni eshitadi va loop'ni oldini olish uchun ma'lumot frame'larini uzatmaydi (STP, 12-dars)"
+      - "Port'ga kabel ulanmagan va u orqali hech qanday frame kelmaydi ham, ketmaydi ham"
+      - "Port ma'lumot frame'larini faqat chiqaradi, kiruvchilarini esa loop bo'lmasin deb tashlaydi"
+      - "Port faqat IPv6 trafik uchun yopilgan, IPv4 va ARP frame'lari esa odatdagidek o'tadi"
+      - "Port BPDU'larni eshitadi, lekin loop bo'lmasligi uchun ma'lumot frame'larini uzatmaydi (STP)"
     answer: 3
     explain: "Bridge port holatlari: disabled, blocking, listening, learning, forwarding. Blocking port BPDU tinglaydi, lekin ma'lumot uzatmaydi va MAC'larni o'rganmaydi. STP o'chirilgan bridge'da portlar to'g'ridan-to'g'ri forwarding holatida turadi."
   - q: "Host'dagi bridge'ning MAC'i `0a:3d:4f:ac:b9:2f`, laboratoriyada u `l15vb` port'ining MAC'i bilan bir xil bo'lib chiqdi. Nega?"
     options:
-      - "Bridge o'z MAC'ini port'lar orasidagi eng kichigidan oladi (qo'lda belgilanmagan bo'lsa), shuning uchun port qo'shilsa bridge MAC'i o'zgarishi mumkin va MAC'ni qo'lda qotirish tavsiya etiladi"
-      - "Bridge'ning o'z MAC'i yo'q, shuning uchun doim oxirgi qo'shilgan port MAC'ini oladi"
-      - "Bridge MAC'i har safar tasodifiy"
-      - "Bu xato va bridge MAC'i doim 00:00:00:00:00:00"
+      - "MAC qo'lda berilmagan bo'lsa, bridge uni port MAC'larining eng kichigidan oladi"
+      - "Bridge'da o'z MAC'i yo'q, u oxirgi port MAC'ini oladi"
+      - "Bridge MAC'i tasodifiy, bu yerda tasodifan mos tushgan"
+      - "Kernel xatosi: bridge MAC'i 00:00:00:00:00:00 bo'lishi shart va portdan mustaqil turadi"
     answer: 0
     explain: "12-darsdagi STP laboratoriyasida ham bridge MAC'i port qo'shilganda o'zgardi (ae:ed:... dan 3a:cc:... ga). Bu bridge ID'ga va ARP keshlariga ta'sir qiladi: host IP'si bridge'da bo'lsa, uning MAC'i o'zgarishi tarmoqning qolgan qismida eski ARP yozuvlarini yaroqsiz qiladi."
   - q: "Namespace ichida `ip route` faqat `10.15.0.0/24 dev eth0 ... scope link` ni ko'rsatadi. Namespace'dan tashqaridagi `192.0.2.10` ga ping nega ishlamaydi?"
     options:
-      - "Ping ICMP'ni faqat default gateway orqali yuboradi"
-      - "Bridge boshqa subnet'ni bloklaydi"
-      - "Namespace'da faqat shu subnet uchun route bor, `192.0.2.10` uchun na connected route na default route bor: 'Network is unreachable'; route'ni va gateway'ni o'zingiz qo'shishingiz kerak (28-darsda batafsil)"
-      - "veth faqat 10.0.0.0/8 bilan ishlaydi"
+      - "`ping` ICMP'ni doim default gateway orqali yuboradi, gateway esa hali javob bermayapti"
+      - "Bridge boshqa subnet'ga ketayotgan frame'larni L2 darajasida ataylab bloklab qo'yadi"
+      - "`192.0.2.10` uchun na connected route, na default route bor"
+      - "veth faqat private manzillarga paket yubora oladi"
     answer: 2
     explain: "Yangi namespace'da faqat o'zi ulangan subnet uchun connected route paydo bo'ladi. Boshqa manzil uchun default route yo'q, shuning uchun yadro paketni yubormaydi. Bridge'ga IP berilgan bo'lsa (u host'ning L3 interfeysi), namespace'ga `ip route add default via <bridge IP>` qo'shiladi, host esa forwarding va NAT qilishi kerak (23-darsda batafsil)."
 task:

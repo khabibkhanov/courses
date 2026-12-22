@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "'Massivning barcha qism to'plamlarini ko'rib chiqing', n <= 20. Qaysi texnika va nega?"
     options:
-      - "Sliding window: qism to'plam ketma-ket keladi"
-      - "Binary search: javob monoton"
-      - "Backtracking yoki bitmask: 2^20 ~ 10^6 holat sanab chiqishga sig'adi"
-      - "Dijkstra: eng qisqa yo'l kerak"
+      - "Sliding window: har qism to'plam massivning ketma-ket bo'lagi bo'lib keladi"
+      - "Binary search: qism to'plamlar ustida javob monoton bo'lgani uchun ishlaydi"
+      - "Backtracking yoki bitmask: 2^20 ~ 10^6 holatni sanashga ulgursa bo'ladi"
+      - "Dijkstra: har qism to'plam graf tuguni bo'lib, eng qisqa yo'l bilan topiladi"
     answer: 2
     explain: "n <= 20 eksponensial yechim belgisi: 2^20 = 1 048 576 ta qism to'plamni sanab chiqish mumkin (34 va 38-darslar). Sliding window faqat ketma-ket qism massivlarga mos (qism to'plam ixtiyoriy elementlardan). Binary search monoton javob so'raydi, Dijkstra esa graf va vaznlarni."
   - q: "Massivda manfiy sonlar bor, yig'indisi aynan k bo'lgan qism massivlar sonini topish kerak. Nega ikki pointerli sliding window ishlamaydi va nima mos?"
     options:
-      - "Oyna kengayganda yig'indi doim oshmaydi, shuning uchun chap pointerni qachon siljitishni bilmaymiz; prefix sum va hash map mos"
-      - "Sliding window faqat butun sonlar bilan ishlamaydi"
-      - "Hash map faqat musbat sonlar uchun"
-      - "Hamma massivlar uchun sliding window to'g'ri, xato kodda"
+      - "Yig'indi monoton emas, chapni qachon surish noma'lum; prefix sum + map"
+      - "Sliding window manfiy sonlarni qo'sha olmaydi; avval saralab, keyin oyna yuritish"
+      - "Oyna ishlamaydi, chunki k manfiy bo'lishi mumkin; prefix massivda binary search"
+      - "Oyna har qanday massivda ishlaydi, faqat chap pointerni k ga qarab surish kerak"
     answer: 0
     explain: "Sliding window oynani kengaytirganda yig'indi monoton oshishiga tayanadi (musbat sonlar). Manfiy son bo'lsa, yig'indi kamayishi mumkin va oynani qisqartirish qarori noto'g'ri. prefix[j] - prefix[i] = k ni hash map bilan sanash (12 va 15-darslar) monotonlikni talab qilmaydi."
   - q: "'Eng katta yukni minimal qiling' (minimize the maximum) turidagi masala ko'rinishi. Qaysi texnika birinchi navbatda sinab ko'riladi va uning sharti nima?"
     options:
-      - "Segment tree; sharti: oraliq so'rovlar"
-      - "Trie; sharti: satrlar"
-      - "Union-find; sharti: guruhlar birlashadi"
-      - "Javob bo'yicha binary search; sharti: 'javob x uchun mumkin' xossasi monoton (x mumkin bo'lsa, undan kattasi ham mumkin)"
+      - "Segment tree; sharti: ko'p oraliq so'rovlari va yangilanishlar bo'lishi"
+      - "Trie; sharti: kirish umumiy prefiksga ega satrlardan iborat bo'lishi"
+      - "Union-find; sharti: elementlar guruhlarga birlashib, ajralmasligi"
+      - "Javob bo'yicha binary search; sharti: mumkinlik xossasi monoton"
     answer: 3
     explain: "'Maksimumni minimallashtirish' va 'minimumni maksimallashtirish' javobning monotonligiga ishora: mumkinlik tekshiruvi (yes/no) oson bo'lsa, javob bo'yicha binary search (29-dars). Shart: mumkinlik monoton bo'lishi, aks holda ikkiga bo'lish noto'g'ri tomonni tashlaydi."
   - q: "n = 100 000 va vaqt 1 soniya. Sizning g'oyangiz ichma-ich ikki sikl (n^2). Nima qilasiz?"
     options:
-      - "Davom etaman: 10^10 sodda amal soniyaga sig'adi"
-      - "Boshqa g'oya qidiraman: n^2 = 10^10 bo'lib, 10^8 amal/soniya qoidasidan 100 marta ko'p; n log n yoki n kerak"
-      - "Faqat tilni almashtiraman"
-      - "n ni kamaytirish uchun kirishni kesaman"
+      - "Davom etaman: 10^10 ta sodda amal bir soniyaga bemalol sig'adi"
+      - "Boshqa g'oya izlayman: 10^10 amal chegaradan 100 marta ko'p"
+      - "Tezroq tilga o'taman: C++ ga o'tish 100 baravar farqni yopadi"
+      - "Kirishni qisqartiraman: n ning bir qismini ko'rib chiqish yetarli"
     answer: 1
     explain: "n^2 = 10^10, o'quv qoidasidagi soniyaga 10^8 sodda amaldan 100 baravar ko'p. n log n ~ 1.7 * 10^6 va n = 10^5 esa sig'adi. Chegara g'oyani almashtirish kerakligini aytadi: sort, hash, two pointers, heap kabi texnikalar. Tilni almashtirish 100 baravar farqni yopmaydi."
   - q: "Grid'da A nuqtadan B nuqtaga minimal qadamlar soni so'ralgan, har bir qadam bir xil narx. Qaysi texnika?"
     options:
-      - "Dijkstra: har doim eng qisqa yo'l uchun"
-      - "DFS: chuqurroq yurish tezroq"
-      - "BFS: vaznsiz graf, har bir qadam bir xil narx"
-      - "Bellman-Ford: manfiy sikllar bor"
+      - "Dijkstra: eng qisqa yo'l uchun doim heap kerak"
+      - "DFS: maqsadga chuqur yurib tezroq yetib boradi"
+      - "BFS: vaznsiz graf, har qadamning narxi bir xil"
+      - "Bellman-Ford: grid'da sikllar ko'p bo'ladi"
     answer: 2
     explain: "Barcha qirralar bir xil narxli bo'lsa, BFS qatlam-qatlam kengayadi va birinchi uchragan masofa eng qisqa (53 va 55-darslar). Dijkstra ishlaydi, lekin ortiqcha (heap kerak). DFS eng qisqa yo'lni kafolatlamaydi. Bellman-Ford manfiy vaznlar uchun."
   - q: "'Eng ko'p uchraydigan k ta so'zni toping'. Belgilarni qaysi tartibda qo'llaysiz?"
     options:
-      - "Avval hash map (sanash), so'ng heap yoki saralash (top-k)"
-      - "Avval trie, so'ng DP"
-      - "Avval binary search, so'ng union-find"
-      - "Faqat backtracking: hamma kombinatsiyalarni sinash"
+      - "Avval hash map bilan sanash, keyin top-k"
+      - "Avval trie qurish, keyin DP bilan tanlash"
+      - "Avval binary search, keyin union-find"
+      - "Backtracking bilan barcha k likni sinash"
     answer: 0
     explain: "'Eng ko'p uchraydigan' sanashni bildiradi (hash map, 15-dars), 'k ta eng...' top-k belgisi (heap, 48-dars, yoki saralash). Handbook ham hash map'ni eng ko'p uchraydigan tuzilma sifatida birinchi sinashni tavsiya qiladi. Backtracking bu yerda 'barcha kombinatsiyalar' belgisi bo'lmagani uchun ortiqcha."
 task:

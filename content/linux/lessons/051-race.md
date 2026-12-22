@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Ikki oqim bir vaqtda `counter++` bajaradi, ikkalasi ham 1 000 000 marta. Yakuniy qiymat 2 000 000 emas, 1 100 000 atrofida. Eng aniq sabab qaysi?"
     options:
-      - "Yadro ba'zi yozuvlarni tashlab yuboradi, chunki bir vaqtda yozuv taqiqlangan"
-      - "`counter++` bitta bo'linmas amal emas: load, add, store. Ikki oqim bir xil eski qiymatni o'qib, bir xil natijani yozsa, bitta yangilanish yo'qoladi"
-      - "Oqimlar bir-birining stack'ini buzadi"
-      - "Hisoblagich `long` bo'lgani uchun 32 bitda to'lib ketadi"
+      - "Yadro bir vaqtda kelgan ikki yozuvdan bittasini taqiqlab, uni jimgina tashlab yuboradi"
+      - "`counter++` bo'linmas emas (load, add, store): bir xil eski qiymat o'qilib, yangilanish yo'qoladi"
+      - "Oqimlar bir-birining stack'ini buzib, `counter` qiymatini tasodifiy ravishda qaytarib qo'yadi"
+      - "Hisoblagich `long` turida bo'lgani uchun 32 bitdan oshganda to'lib, noldan boshlanadi"
     answer: 1
     explain: "x86-64'da `long` 64 bit, to'lish yo'q. Yadro yozuvlarni tashlamaydi: har store bajariladi, lekin ikkinchi oqim birinchining natijasini bilmasdan o'z eski-qiymat+1 ni ustiga yozadi. Stack har oqimda alohida va bu natijaga aloqasi yo'q."
   - q: "Xuddi shu dastur `gcc -O1` bilan yig'ilganda hisoblagich aynan 1 000 000 chiqdi. `taskset -c 0` bilan esa -O0 ham 2 000 000 berdi. Bu nimani bildiradi?"
     options:
-      - "Dastur -O1 da to'g'ri, chunki kompilyator race'ni tuzatadi"
-      - "`taskset` mutex qo'shadi"
-      - "Race yo'qolmagan: -O1 kompilyator `counter`ni registrda saqladi va oxirida bir marta yozdi, bitta CPU'da esa oqimlar kamdan-kam bir-birini oldingi qadam o'rtasida uzadi. Natija tasodifga bog'liq, xatoni yashiradi"
-      - "Ikkala holat ham dasturdagi bag'ni isbotlaydi"
+      - "Dastur -O1 da to'g'ri bo'ldi, chunki kompilyator race'ni aniqlab, o'zi tuzatib beradi"
+      - "`taskset` bitta CPU'ga bog'lab, `counter` atrofiga amalda mutex qo'yadi"
+      - "Race yo'qolmagan: kompilyator optimizatsiyasi va bitta CPU xatoni shunchaki yashiradi"
+      - "Bag kompilyatorning -O0 rejimida: unda `counter++` atayin uch buyruqqa bo'linadi"
     answer: 2
     explain: "Data race C standartida undefined behavior: kompilyator oqim yagona deb hisoblab optimallashtiradi. Bitta CPU'da oqim faqat taymer uzilishida almashadi va 3 ta buyruqli oynaga kamdan-kam tushadi. Natijaning 'to'g'ri' chiqishi dasturning to'g'riligini bildirmaydi."
   - q: "Node.js servisida `const cur = balance; await db.query(...); balance = cur - n;` kodi bor. Node bitta oqimda ishlaydi, lekin ikki parallel so'rovda balans noto'g'ri chiqdi. Nega?"
     options:
-      - "`await` joyida event loop boshqa so'rovga o'tadi va u o'sha eski `balance`ni o'qiydi: bu bitta oqimda ham race condition (read-modify-write orasida boshqa kod ishlaydi)"
-      - "Node.js ichida yashirin ikkinchi oqim bor va u `balance`ga yozadi"
-      - "`await` ichidagi promise ikki marta bajariladi"
-      - "V8 o'zgaruvchilarni keshlab, yangi qiymatni ko'rmaydi"
+      - "`await` paytida boshqa so'rov o'sha eski `balance` ni o'qiydi: bitta oqimda ham race bo'ladi"
+      - "Node.js ichida yashirin ikkinchi JavaScript oqimi bor va u `balance` ga parallel yozadi"
+      - "Parallel so'rovlarda `await` kutgan promise ikki marta bajarilib, `n` ikki bor ayiriladi"
+      - "V8 `balance` ni registrda keshlab qo'yadi va boshqa so'rov yozgan qiymatni ko'rmaydi"
     answer: 0
     explain: "Race uchun thread shart emas, kerak bo'lgani: o'qish va yozish orasida boshqa kod ishlay olishi. `await` aynan shunday nuqta. Yechim: o'qishni va yozishni bitta tranzaktsiyada (`UPDATE ... SET balance = balance - $1 WHERE balance >= $1`) yoki ketma-ket navbatda bajarish."
   - q: "Laboratoriyada `balance >= 80` tekshiruvi va `balance - 80` yozuvi alohida load va store bo'lgan ikki oqim 100 ni 20 ga tushirdi, lekin ikkalasi ham `true` qaytardi. Nima yetishmaydi?"
     options:
-      - "Tekshiruv va yozuv bitta critical section ichida, ya'ni bitta lock ostida bo'lishi kerak"
-      - "Faqat `store`ni atomik qilish yetadi"
-      - "Oqimlar sonini bittaga tushirish kerak"
-      - "`balance`ni `volatile` qilish kerak"
+      - "Tekshiruv va yozuv bitta lock ostidagi critical section'da bo'lishi kerak"
+      - "Faqat `store`ni atomik qilish kerak, shunda eskirgan tekshiruvning zarari qolmaydi"
+      - "Oqimlarni bittaga tushirish kerak, chunki bitta balansni ikki oqim o'zgartira olmaydi"
+      - "`balance`ni `volatile` qilish kerak, shunda har o'qish boshqa oqim yozuvini ko'radi"
     answer: 0
     explain: "Bu check-then-act: shartni tekshirish natijasi yozuv paytigacha eskirishi mumkin. Alohida atomik store yordam bermaydi, chunki muammo yozuvda emas, tekshiruv bilan yozuv orasidagi oraliqda. `volatile` C'da sinxronizatsiya emas."
   - q: "Hisoblagichni uch usul bilan tuzatish mumkin: mutex, `atomic_fetch_add`, har oqimga alohida hisoblagich va oxirida yig'ish. Qaysi biri yadrolar soni oshganda eng yaxshi masshtablanadi?"
     options:
-      - "Mutex, chunki u eng xavfsiz"
-      - "Atomic, chunki u lock-free va shuning uchun doim eng tez"
-      - "Hammasi bir xil: ularning tezligi faqat kod hajmiga bog'liq"
-      - "Har oqimga alohida hisoblagich: umumiy cache line'ga tegmaydi, sinxronizatsiya faqat oxirgi yig'ishda"
+      - "Mutex: yadrolar ko'paysa kutuvchilar uxlaydi, shu sabab tezlik yadro soniga qarab o'sadi"
+      - "Atomic: u lock-free bo'lgani uchun yadrolar bitta o'zgaruvchiga xalaqitsiz yoza oladi"
+      - "Uchchalasi bir xil: tezlik sinxronizatsiya usuliga emas, qo'shishlar soniga bog'liq"
+      - "Har oqimga alohida hisoblagich: umumiy cache line'ga tegmaydi, oxirida yig'iladi"
     answer: 3
     explain: "Atomic ham bitta cache line'ni yadrolar o'rtasida ko'chirib turadi (52-dars), mutex esa qo'shimcha kutish qo'shadi. Ma'lumotni bo'lishmaslik sinxronizatsiyani yo'qotadi, shuning uchun u masshtablanadi (Perfbook, Counting bobi)."
   - q: "ThreadSanitizer `Write of size 8 ... Previous read of size 8 ...` ogohlantirishini berdi, lekin dasturning natijasi to'g'ri chiqdi. Nima qilish kerak?"
     options:
-      - "Ogohlantirishni e'tiborsiz qoldirish: natija to'g'ri"
-      - "Race'ni tuzatish: sinxronizatsiyasiz bir vaqtdagi yozuv va o'qish undefined behavior, kompilyator yoki boshqa CPU'da natija o'zgaradi"
-      - "Dasturni bitta yadroga bog'lash (`taskset`)"
-      - "TSan'ni o'chirib, -O2 bilan qayta yig'ish"
+      - "Ogohlantirishni e'tiborsiz qoldirish: natija to'g'ri chiqdi, demak bu TSan'ning yolg'on signali"
+      - "Race'ni sinxronizatsiya bilan tuzatish: bu undefined behavior, natija keyin o'zgarishi mumkin"
+      - "Dasturni `taskset` bilan bitta yadroga bog'lash: parallel bo'lmasa race butunlay yo'qoladi"
+      - "TSan'siz, -O2 bilan qayta yig'ish: ogohlantirish TSan qo'shgan instrumentatsiyadan chiqadi"
     answer: 1
     explain: "TSan natijaga emas, sinxronizatsiya yo'qligiga qaraydi (happens-before tahlili). 'Hozir to'g'ri chiqdi' hech narsani kafolatlamaydi: boshqa kompilyator, boshqa CPU yoki yuklama bilan natija o'zgaradi. `taskset` xatoni yashiradi, tuzatmaydi."
 task:

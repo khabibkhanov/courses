@@ -16,10 +16,10 @@ sources:
 quiz:
 - q: Test piramidasiga ko'ra suite'ni qanday tuzish kerak?
   options:
-  - Teng miqdorda unit, integration va e2e testlar, chunki hammasi bir xil muhim
-  - Asosan e2e testlar, chunki ular foydalanuvchi ko'rgan holatni tekshiradi
-  - Ko'p tez unit testlar, ularga nisbatan ozroq integration testlar va juda kam end-to-end testlar
-  - 'Faqat integration testlar: unit testlar implementatsiyaga bog''lanib qoladi'
+  - "Unit, integration va e2e testlarni teng miqdorda yozib, bir xil ahamiyat berish"
+  - "Asosan e2e testlar yozish, chunki ular foydalanuvchi ko'radigan holatni tekshiradi"
+  - "Ko'p sonli tez unit test, ozroq integration test va juda kam sonli end-to-end test"
+  - "Asosan integration testlar yozish, unit testlar kodga bog'lanib qolgani uchun"
   answer: 2
   explain: Amaliy piramida bo'yicha pastki qavat (unit) eng ko'p va tez, yuqoriga chiqqan sari testlar sekinroq va beqarorroq, shuning uchun kam bo'ladi. Yuqori darajadagi test xato topsa va pastda yiqilgan test bo'lmasa, avval pastki darajada test yozib, xatoni pastga surish tavsiya qilinadi.
 - q: 'Job `container:` ichida ishlaydi va `services: { redis: ... }` bor. Dastur Redis''ga qanday ulanadi?'
@@ -32,26 +32,26 @@ quiz:
   explain: 'Hujjat: job va service''lar bir user-defined bridge tarmog''ida bo''ladi, service hostname''i avtomatik label nomiga teng (`redis`) va barcha portlar o''sha tarmoq ichida ochiq. `localhost:port` va `ports` mapping job to''g''ridan-to''g''ri runner''da ishlaganda kerak.'
 - q: 'Job to''g''ridan-to''g''ri runner''da ishlaydi, workflow''da `ports: [''5432'']` (faqat konteyner porti) yozilgan. Host portini qayerdan bilasiz?'
   options:
-  - 'Doim 5432: konteyner porti host portiga teng bo''ladi'
-  - '`services.postgres.host` kontekstidan'
-  - Runner tasodifiy portni tanlaydi va uni log'dan qo'lda o'qish kerak
-  - Host porti tasodifiy tanlanadi va `job.services.postgres.ports['5432']` kontekstida beriladi
+  - "Doim 5432: runner'da host porti konteyner portiga teng qilib ochiladi"
+  - "`services.postgres.host` kontekstidan, u host nomi bilan portni ham beradi"
+  - "Host porti tasodifiy va hech bir kontekstda yo'q, uni log'dan qo'lda o'qiladi"
+  - "Host porti tasodifiy bo'lib, `job.services.postgres.ports['5432']` da beriladi"
   answer: 3
   explain: 'Hujjat: faqat konteyner porti ko''rsatilsa, host porti tasodifiy bo''sh port bo''ladi va uni `job.services.<label>.ports[<konteyner porti>]` konteksti beradi. Aniq port kerak bo''lsa `5432:5432` shaklida yozing.'
 - q: Qaysi ta'rif flaky testga to'g'ri keladi?
   options:
-  - 'Doim yiqiladigan test: kod xato'
-  - Bir xil kod (commit) ustida ba'zan o'tadigan, ba'zan yiqiladigan test
-  - Boshqa testlarga qaraganda uzoq ishlaydigan test
-  - Faqat nightly workflow'da ishlaydigan test
+  - "Har ishga tushganda yiqiladigan va koddagi aniq xatoni ko'rsatadigan test"
+  - "Bir xil commit'da ba'zan o'tadigan, ba'zan yiqiladigan test"
+  - "Boshqalarga qaraganda juda uzoq ishlab, CI'ni sekinlashtiradigan test"
+  - "Faqat nightly workflow'da ishlab, PR tekshiruvlariga qo'shilmagan test"
   answer: 1
   explain: 'Flaky test kod o''zgarmasa ham natijasi o''zgaradi: Google maqolasi aynan shu ta''rifga tayanadi: bir xil kod ustidagi o''tish va yiqilish aralashuvi flakiness belgisi. Doim yiqiladigan test shunchaki buzilgan; sekin test esa tezlik muammosi, flaky emas.'
 - q: Suite 5 ta parallel shard'dan iborat, har shard tasodifiy sabab bilan 5% ehtimol bilan yiqiladi. Run'ning qizil bo'lish ehtimoli necha foiz (butun songa yaxlitlab)?
   options:
-  - '5%: ehtimol shard soniga bog''liq emas'
-  - '1%: yiqilishlar bir-birini kamaytiradi'
-  - '23%: 1 - 0.95^5, ehtimollar qo''shilib boradi'
-  - '25%: 5 ni 5% ga ko''paytirish'
+  - "5%: run ehtimoli bitta shard'niki bilan bir xil bo'ladi"
+  - "1%: beshta shard'da 5% teng taqsimlanib, 1% dan tushadi"
+  - "23%: 1 - 0.95^5, ya'ni kamida bitta shard yiqilishi ehtimoli"
+  - "77%: 0.95^5, ya'ni run'da kamida bitta shard yiqilishi ehtimoli"
   answer: 2
   explain: 'Run faqat hamma shard o''tsagina yashil: yashil ehtimol 0.95^5 = 0.774, ya''ni qizil 22.6%. Laboratoriyadagi o''lchov (22.5%) shuni tasdiqlaydi. Shuning uchun kichik flakiness ham katta suite''da tez-tez qizil run beradi.'
 - q: '`integration` job''i yiqilganda log''larni artifact qilib saqlamoqchisiz. Qaysi step to''g''ri ishlaydi?'
@@ -64,10 +64,10 @@ quiz:
   explain: Status funksiyasi yozilmasa avtomatik `success()` qo'shiladi va oldingi step yiqilgan bo'lsa step skipped bo'ladi. `failure()` yoki `!cancelled()` yozish kerak. Laboratoriyada yashil run'da step `skipped`, yiqilgan run'da `success` ko'rinadi.
 - q: Jamoa flaky testlarni faqat avtomatik retry (3 urinish) bilan yashirdi. Asosiy oqibat?
   options:
-  - 'Hech qanday salbiy oqibat yo''q: run''lar yashil bo''ladi'
-  - Suite tezlashadi, chunki retry parallel ishlaydi
-  - Flaky testlar yo'qoladi, chunki retry sababni tuzatadi
-  - 'Muammo ko''rinmay qoladi: CI sekinlashadi va narxi oshadi, haqiqiy regressiya flaky bilan aralashib ketadi; flaky testni aniqlab karantinga olish kerak'
+  - "Salbiy oqibat yo'q: uchinchi urinishgacha o'tgan test kod to'g'riligini isbotlaydi"
+  - "Suite tezlashadi, chunki retry urinishlari alohida runner'larda parallel boshlanadi"
+  - "Flaky testlar asta yo'qoladi, chunki qayta urinish ularning holatini tozalab boradi"
+  - "Muammo yashirinadi: CI sekinlashadi va haqiqiy regressiya flaky'ga aralashib ketadi"
   answer: 3
   explain: 'Retry belgini yashiradi, sababni emas: har urinish runner vaqti va pul. Google maqolasi ham qayta ishga tushirish va flaky testlarni ajratib kuzatishni birga tavsiya qiladi. Flaky''ni aniqlash (mashqdagi classify) va karantin/tuzatish jarayoni kerak.'
 task:

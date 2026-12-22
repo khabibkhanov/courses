@@ -10,10 +10,10 @@
     {
       "q": "Flat-file da 'Algoritmlar' kursining yagona o'quvchisi chiqib ketdi va uning qatori o'chirildi. Natijada kurs va uning o'qituvchisi haqidagi ma'lumot ham yo'qoldi. Bu qanday ataladi va relational yechim nima?",
       "options": [
-        "Insert anomaly; kursni boshqa CSV ga ko'chirish",
-        "Lost update; faylni qulflash",
-        "Delete anomaly; kurslarni alohida jadvalda saqlash, yozilishlar jadvali esa unga kalit orqali murojaat qilishi",
-        "Update anomaly; UPDATE buyrug'ini ishlatish"
+        "Insert anomaly; kurslarni yozilishlardan ajratib, boshqa CSV faylga ko'chirish",
+        "Lost update; faylni yozishdan oldin qulflab, o'zgarishlarni navbat bilan saqlash",
+        "Delete anomaly; kurslarni alohida jadvalga chiqarib, kalit orqali bog'lash",
+        "Update anomaly; qatorni o'chirish o'rniga UPDATE bilan o'qituvchini yangilash"
       ],
       "answer": 2,
       "why": "Yozilishni o'chirish boshqa faktni (kurs va o'qituvchi) ham o'chirdi. Kurslar alohida jadvalda bo'lsa, enrollments dan qator o'chirilganda kurs saqlanib qoladi."
@@ -38,10 +38,10 @@
     {
       "q": "`csv.DictReader` bilan o'qilgan qatorda `row[\"year\"] == 2026` sharti hech qachon True bo'lmayapti. Nima uchun?",
       "options": [
-        "DictReader sarlavha qatorini o'tkazib yubormaydi",
-        "Yil float sifatida o'qiladi",
-        "CSV da tiplar yo'q: qiymat '2026' satri, u int 2026 ga teng emas",
-        "DictReader sonli ustunlarni o'qimaydi"
+        "DictReader sarlavha qatorini ham ma'lumot deb o'qib, shartni buzadi",
+        "DictReader yilni float qilib o'qiydi, u esa int'ga teng chiqmaydi",
+        "Qiymat '2026' satri bo'lib keladi va u int 2026 ga teng emas",
+        "DictReader sonli ustunlarni o'tkazib, `row` ga qo'shmaydi"
       ],
       "answer": 2,
       "why": "CSV - matn, csv moduli hamma maydonni str qaytaradi. Solishtirishdan oldin int() bilan aylantirish kerak."
@@ -71,10 +71,10 @@
     {
       "q": "`DELETE FROM enrollments;` buyrug'i bajarildi. Nima bo'ladi?",
       "options": [
-        "Faqat oxirgi qator o'chadi",
-        "SQLite tasdiq so'raydi",
-        "Sintaksis xatosi: WHERE majburiy",
-        "Jadvaldagi barcha qatorlar o'chadi, jadvalning o'zi (sxemasi) qoladi"
+        "Jadvalga oxirgi qo'shilgan qator o'chadi, qolganlari esa saqlanib qoladi",
+        "SQLite WHERE yo'qligini sezib, avval tasdiqlashni so'raydi",
+        "Sintaksis xatosi chiqadi, chunki DELETE da WHERE majburiy",
+        "Barcha qatorlar o'chadi, jadvalning sxemasi esa saqlanib qoladi"
       ],
       "answer": 3,
       "why": "WHERE bo'lmasa, shart barcha qatorlarga mos keladi. Jadvalni o'zi bilan o'chirish uchun boshqa buyruq (DROP TABLE) kerak."
@@ -82,10 +82,10 @@
     {
       "q": "Qaysi gap SQLite haqida to'g'ri?",
       "options": [
-        "U alohida server jarayoni sifatida ishlaydi va dastur unga TCP orqali ulanadi",
-        "Butun baza bitta faylda, server yo'q; bir vaqtda ko'p o'quvchi, lekin istalgan paytda bitta yozuvchi",
-        "Har jadval alohida CSV faylda saqlanadi",
-        "Bir vaqtda cheksiz yozuvchini qo'llab-quvvatlaydi"
+        "U alohida server jarayoni bo'lib, dastur unga TCP orqali ulanadi",
+        "Server yo'q, baza bitta faylda, bir paytda bitta yozuvchi",
+        "Har jadval alohida CSV faylda saqlanib, so'rovda birlashtiriladi",
+        "U bitta bazaga cheksiz sonli parallel yozuvchini qo'llab-quvvatlaydi"
       ],
       "answer": 1,
       "why": "SQLite dastur ichiga ulanadigan kutubxona, bazani bitta disk faylda saqlaydi. Rasmiy hujjatga ko'ra o'quvchilar soni cheklanmagan, yozuvchi esa bir vaqtda bitta."

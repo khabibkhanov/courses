@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Serializable daraja Repeatable Read'dan nimasi bilan farq qiladi?"
     options:
-      - "Har buyruq uchun yangi snapshot oladi, shuning uchun eng yangi ma'lumotni ko'radi"
-      - "Qatorlarni o'qishda ularni FOR SHARE bilan qulflaydi, shuning uchun yozuvchilar kutadi"
-      - "Xuddi shu snapshot isolation, lekin concurrent tranzaksiyalar orasidagi xavfli rw-dependency'larni bloklamasdan kuzatadi va anomaliya xavfi bo'lsa tranzaksiyalardan birini 40001 bilan bekor qiladi"
-      - "Tranzaksiyalarni ketma-ket bajaradi: bir vaqtda faqat bitta serializable tranzaksiya ishlaydi"
+      - "Har buyruq uchun yangi snapshot oladi va uni commit paytida o'qilgan qatorlar bilan solishtiradi"
+      - "O'qilgan qatorlarni FOR SHARE kabi qulflaydi, shuning uchun concurrent yozuvchilar kutib turadi"
+      - "Snapshot isolation ustiga rw-dependency'larni bloklamasdan kuzatadi va xavf bo'lsa 40001 qaytaradi"
+      - "Tranzaksiyalarni navbat bilan bajaradi: bir vaqtda faqat bitta serializable tranzaksiya ishlaydi"
     answer: 2
     explain: "Hujjat: Serializable Repeatable Read bilan bir xil ishlaydi, faqat qo'shimcha kuzatuv bor va bu kuzatuv bloklash qo'shmaydi. Snapshot butun tranzaksiya uchun bitta. Ketma-ket bajarish ham, qator qulflari ham SSI'da yo'q: bu S2PL yondashuvi, PostgreSQL uni ishlatmaydi."
   - q: "pg_locks'da bir tranzaksiya uchun mode = 'SIReadLock' bo'lgan bir necha qator ko'rindi. Bu nimani bildiradi?"
     options:
-      - "Boshqa tranzaksiyalar shu qatorlarni o'zgartira olmaydi: ular yozishdan bloklangan"
-      - "Tranzaksiya shu ob'ektlarni o'qigan; bu 'qulf' hech narsani bloklamaydi va deadlock'ka sabab bo'lmaydi, faqat keyingi yozuv bilan rw-conflict'ni aniqlash uchun belgi bo'lib turadi"
-      - "Tranzaksiya shu qatorlarni yozgan va commit kutmoqda"
-      - "Jadval darajasidagi SHARE qulfi olingan, DDL kutadi"
+      - "Boshqa tranzaksiyalar shu ob'ektlarni o'zgartira olmaydi: ular yozishdan bloklangan"
+      - "Tranzaksiya ularni o'qigan; bu belgi bloklamaydi, faqat rw-conflict'ni aniqlaydi"
+      - "Tranzaksiya shu ob'ektlarni yozgan va qulflarni commit tugaguncha ushlab turibdi"
+      - "Tranzaksiya jadvalda SHARE qulfini olgan, shuning uchun DDL buyruqlari kutadi"
     answer: 1
     explain: "SIREAD predicate lock'lar blok qilmaydi, ular 'bayroq'ga o'xshaydi: kim nimani o'qiganini eslab qoladi. Boshqa tranzaksiya yozganda tizim shu belgilarga qarab rw-conflict'ni qayd qiladi. Shuning uchun ular deadlock'da qatnashmaydi. Yozish va DDL bloklari oddiy qulflarda."
   - q: "Uchta concurrent tranzaksiya: T1 -rw-> T2 -rw-> T3 (T2 pivot). T3 hali commit qilmagan, T1 va T2 ishlayapti. Tizim nima qiladi?"
     options:
-      - "Hech kimni bekor qilmaydi: PostgreSQL xavfli tuzilmada faqat Tout (T3) boshqalardan oldin commit qilgandagina tranzaksiyani bekor qiladi"
-      - "Darhol T2 ni bekor qiladi, chunki pivot har doim aybdor"
-      - "Darhol T1 ni bekor qiladi, chunki u birinchi o'qigan"
-      - "Uchalasini ham bekor qiladi, xavfsizlik uchun"
+      - "Hozircha hech kimni bekor qilmaydi: T3 boshqalardan oldin commit qilmagan"
+      - "Darhol T2 ni bekor qiladi, chunki pivot aniqlanishi bilanoq anomaliya muqarrar"
+      - "Darhol T1 ni bekor qiladi, chunki rw zanjirini aynan uning o'qishi boshlagan"
+      - "Uchalasini ham bekor qiladi, chunki qaysi biri sikl yopishini oldindan bilmaydi"
     answer: 0
     explain: "Anomaliya sikli bo'lishi uchun Tout hammadan oldin commit qilishi kerak (Fekete teoremasi). README: Tout Tpivot va Tin dan oldin commit qilgandagina rollback qilinadi. Bu optimallashtirish false positive'larni kamaytiradi va qayta urinish xuddi shu to'qnashuvga tushmasligiga yordam beradi: hech kim bekor qilinmaguncha biror ishtirokchi commit qilgan bo'ladi."
   - q: "Serializable tranzaksiyada reja Seq Scan tanlaganda xatolar soni oshdi. Nega?"
     options:
-      - "Seq Scan har sahifani qulflaydi, shuning uchun lock table to'lib ketadi"
-      - "Serializable'da seq scan taqiqlangan, shuning uchun planner xato qaytaradi"
-      - "Seq Scan snapshot'ni yangilaydi, bu esa conflict'larni ko'paytiradi"
-      - "Seq Scan butun jadvalga relation darajasidagi SIReadLock oladi, shuning uchun jadvaldagi har qanday concurrent yozuv rw-conflict beradi va false positive ko'payadi. Index scan aniqroq (tuple, index sahifa) lock oladi"
+      - "Seq Scan o'qigan har qatorni alohida qulflaydi va lock table to'lib, xato qaytaradi"
+      - "Serializable'da seq scan predicate lock ololmaydi, shuning uchun bunday reja xato beradi"
+      - "Seq Scan har sahifada snapshot'ni yangilaydi, bu esa concurrent conflict'larni ko'paytiradi"
+      - "Seq Scan butun jadvalga SIReadLock oladi, har concurrent yozuv rw-conflict beradi"
     answer: 3
     explain: "README: table scan butun relation'ni qulflaydi; hujjat tavsiyasi: index scan'ni rag'batlantirish (random_page_cost kamaytirish, cpu_tuple_cost oshirish). Laboratoriyada indeksi yo'q ustun bo'yicha so'rov 'relation' qulfini berdi, id bo'yicha so'rov esa tuple va index sahifa qulflarini. Lock table to'lishi alohida masala: u promotion bilan hal qilinadi."
   - q: "Hisobot tranzaksiyasi SERIALIZABLE READ ONLY DEFERRABLE bilan ochildi. Nima kutiladi?"
     options:
-      - "U anomaliyaga uchramasligi kafolatlangan snapshot olinguncha kutadi; shundan keyin predicate lock olmaydi va hech qachon 40001 olmaydi. Serializable'ning Repeatable Read'dan farqli ravishda bloklaydigan yagona holati shu"
-      - "U hech qanday xavfsizlikka ega emas, chunki READ ONLY SSI'dan tashqarida"
-      - "Hech narsa kutilmaydi: DEFERRABLE faqat READ WRITE tranzaksiyalarda ma'noga ega"
-      - "U boshqa tranzaksiyalarni bloklaydi, chunki butun jadvalni qulflaydi"
+      - "Xavfsiz snapshot olinguncha kutadi, keyin predicate lock'siz va 40001 xavfisiz ishlaydi"
+      - "Kutmaydi va hech qanday himoya olmaydi, chunki READ ONLY tranzaksiya SSI'dan tashqarida"
+      - "Kutmaydi: DEFERRABLE faqat constraint'larga ta'sir qiladi va o'qishda ma'noga ega emas"
+      - "Boshqa yozuvchilarni bloklaydi, chunki o'qiladigan jadvallarni boshida qulflab oladi"
     answer: 0
     explain: "Hujjat: bu yagona holat, Serializable tranzaksiya bloklanadi, Repeatable Read esa yo'q. Evaziga hisobot SSI qoidalaridan ozod: o'qilgan ma'lumot o'qilgan zahoti haqiqiy deb hisoblanadi va retry kerak emas. Oddiy READ ONLY Serializable tranzaksiya ham ko'pincha lock olmaydi (laboratoriyada 0), lekin deferrable kafolati yo'q."
   - q: "Ilovada ko'p tranzaksiya SERIALIZABLE, lekin bitta eski modul Read Committed'da yozadi. Biznes qoidasi SSI'ga ishonib yozilgan. Nima bo'ladi?"
     options:
-      - "SSI Read Committed tranzaksiyani ham kuzatadi va xavfli bo'lsa bekor qiladi"
-      - "Read Committed tranzaksiya SSI kuzatuvidan tashqarida: u SIREAD lock olmaydi va rw-conflict'larda qatnashmaydi, shuning uchun qoida buzilishi mumkin. Qoida uchun hamma tegishli tranzaksiyalar Serializable bo'lishi kerak"
-      - "PostgreSQL bunday aralashmaga ruxsat bermaydi va xato beradi"
-      - "Read Committed tranzaksiya avtomatik Serializable'ga ko'tariladi"
+      - "SSI Read Committed tranzaksiyaning yozuvlarini ham kuzatadi va xavf bo'lsa uni bekor qiladi"
+      - "U SSI kuzatuvidan tashqarida qoladi, shuning uchun biznes qoidasi buzilishi mumkin"
+      - "PostgreSQL bunday aralashmaga ruxsat bermaydi va Read Committed yozuvida xato qaytaradi"
+      - "Read Committed tranzaksiya shu jadvalga yozishi bilan avtomatik Serializable'ga ko'tariladi"
     answer: 1
     explain: "README: SSI faqat SERIALIZABLE tranzaksiyalarga ta'sir qiladi; qoidani SSI bilan ta'minlamoqchi bo'lsangiz hammasi shu darajada bo'lishi kerak va default qilib qo'yish tavsiya etiladi. Hujjat triggerlarda daraja tekshiruvini ham maslahat beradi."
   - q: "Serializable tranzaksiya 40001 oldi, lekin keyin tahlil qilinsa serial tartib mavjud edi, ya'ni anomaliya bo'lmas edi. Bu xato (bug) mi?"
     options:
-      - "Ha, SSI faqat haqiqiy anomaliyada xato berishi kerak"
-      - "Ha, bu xotira yetishmasligi belgisi: max_pred_locks_per_transaction oshirilsa hal bo'ladi, boshqa sabab yo'q"
-      - "Yo'q, bu faqat hot standby'da bo'ladi"
-      - "Yo'q: SSI false positive beradi. U har bir xavfli tuzilma haqiqiy siklda emasligini va lock granularity qo'pol bo'lishini qabul qiladi; anomaliyaga hech qachon yo'l qo'ymaydi, lekin ba'zan keraksiz bekor qiladi"
+      - "Ha: SSI aniq sikl tekshiruvi qiladi va faqat haqiqiy anomaliyada xato berishi shart"
+      - "Ha: bu xotira yetishmasligi belgisi va `max_pred_locks_per_transaction` oshirilsa yo'qoladi"
+      - "Yo'q, lekin bunday keraksiz xato faqat hot standby'dagi so'rovlarda uchrashi mumkin"
+      - "Yo'q: SSI'da false positive bo'lishi mumkin, lekin anomaliya o'tkazib yuborilmaydi"
     answer: 3
     explain: "README: SSI ba'zi false positive beradi (haqiqiy anomaliya bo'lmasa ham bekor qiladi) va hech qachon anomaliyaga yo'l qo'ymaydi. Sabablar: xavfli tuzilma har doim sikl emas va page/relation darajasidagi qo'pol lock'lar. Lock'lar page'ga yoki relation'ga ko'tarilsa false positive ko'payadi, shuning uchun max_pred_locks_* oshirish yordam berishi mumkin, lekin yagona sabab emas."
 task:

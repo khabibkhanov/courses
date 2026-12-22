@@ -22,42 +22,42 @@ quiz:
     explain: "`HttpTokens=required` bo'lganda token'siz yoki muddati o'tgan token bilan so'rov 401 oladi."
   - q: "SSRF'ga qarshi IMDSv2 nega yordam beradi?"
     options:
-      - "Chunki metadata manzili o'zgaradi"
-      - "Chunki metadata shifrlanadi"
-      - "Chunki role kalitlari o'chiriladi"
-      - "Chunki token olish uchun PUT va maxsus header kerak, ko'p SSRF esa faqat oddiy GET'ni boshqaradi va PUT X-Forwarded-For bilan rad etiladi"
+      - "IMDSv2 da metadata manzili o'zgaradi va eski manzilga yuborilgan SSRF so'rovi yetib bormaydi"
+      - "IMDSv2 javoblari shifrlanadi, SSRF orqali olingan matnni hujumchi o'qiy olmaydi"
+      - "IMDSv2 da role kalitlari metadata xizmatidan olib tashlanadi va SSRF bo'sh javob oladi"
+      - "Token uchun PUT va maxsus header kerak, ko'p SSRF zaifligi esa faqat oddiy GET yubora oladi"
     answer: 3
     explain: "Bu chuqur himoya, SSRF'ni tuzatmaydi: ilova kodi to'liq HTTP so'rov yasay oladigan bo'lsa, token olishi mumkin. SSRF ilova darajasida ham yopiladi (AppSec 28-darsi)."
   - q: "Instance'da konteyner ishlaydi (bridge tarmog'i), hop limit 1. Konteyner token olmoqchi. Nima bo'ladi?"
     options:
-      - "Javob konteynerga yetib bormaydi, chunki qo'shimcha tarmoq sakrashi bor va PUT javobining hop limit'i 1"
-      - "Token oladi, chunki konteyner instance ichida"
-      - "401 qaytadi"
-      - "Token cheksiz muddatli bo'ladi"
+      - "Javob konteynerga yetib bormaydi: bridge qo'shimcha sakrash, hop limit esa 1"
+      - "Token oladi: konteyner instance ichida ishlagani uchun hop limit unga qo'llanmaydi"
+      - "401 qaytadi: IMDS konteynerdan kelgan PUT so'rovini `User-Agent` bo'yicha rad etadi"
+      - "Token oladi, lekin bridge tufayli uning muddati 1 soniya bo'lib, darhol eskiradi"
     answer: 0
     explain: "PUT javobining hop limit'i IP darajasida: bridge orqali konteyner yana bir hop. Shuning uchun konteynerlarga metadata kerak bo'lmasa 1 qoldiriladi, kerak bo'lsa ongli ravishda oshiriladi."
   - q: "IMDSv1 so'rovlarini qayerdan izlash kerak?"
     options:
-      - "CloudTrail'dagi IMDS yozuvlaridan"
-      - "IAM credential report'dan"
-      - "CloudWatch'dagi `MetadataNoToken` metrikasidan va instance ichidagi host telemetriyasidan"
-      - "Security group loglaridan"
+      - "CloudTrail'dagi IMDS'ga yuborilgan har bir `GET` so'rovining yozuvlaridan"
+      - "IAM credential report'dagi role kalitlarining oxirgi ishlatilgan sanasidan"
+      - "`MetadataNoToken` metrikasidan hamda instance ichidagi host telemetriyasidan"
+      - "Security group va VPC Flow Logs'dagi metadata manziliga ketgan paketlardan"
     answer: 2
     explain: "IMDS so'rovlari instance ichida qoladi va CloudTrail'ga yozilmaydi. `MetadataNoToken` IMDSv1 chaqiruvlari sonini ko'rsatadi; keyin o'g'irlangan kalit ishlatilsa, u CloudTrail'da ko'rinadi."
   - q: "GuardDuty `InstanceCredentialExfiltration.OutsideAWS` topilmasi nimani bildiradi?"
     options:
-      - "Instance'da eskirgan paket bor"
-      - "IMDSv2 yoqilmagan"
-      - "Role o'chirilgan"
-      - "Instance uchun yaratilgan vaqtinchalik kalit AWS'dan tashqaridagi host'da API uchun ishlatilgan"
+      - "Instance'dagi eskirgan paketga tashqi tarmoqdan ulanishga urinish qayd etilgan"
+      - "Instance'da IMDSv2 talabi yoqilmagan va metadata tashqi tarmoqdan ochiq turibdi"
+      - "Instance'ga biriktirilgan role o'chirilgan, lekin ilova hali o'shani so'rayapti"
+      - "Instance'ning vaqtinchalik kaliti AWS'dan tashqaridagi host'da ishlatilgan"
     answer: 3
     explain: "Bu kalit ko'chirilganiga kuchli ishora. Qonuniy sabab (tarmoq egress'i lokal gateway orqali) bo'lsa, suppression qoidasi yoziladi."
   - q: "Instance role kalitlari sizgani shubhasi bor. Eng to'g'ri javob?"
     options:
-      - "Role sessiyalarini bekor qilish (eski tokenlarga Deny), manbasini tuzatish va CloudTrail'da shu role harakatlarini tekshirish"
-      - "Kalit muddati tugashini kutish"
-      - "Faqat instance'ni qayta ishga tushirish"
-      - "IAM user parolini almashtirish"
+      - "Role sessiyalarini bekor qilish, sizish manbasini tuzatish va CloudTrail'ni tekshirish"
+      - "Vaqtinchalik kalit o'zi eskiradi: muddati tugashini kutib, keyin CloudTrail'ni ko'rish"
+      - "Instance'ni qayta ishga tushirish: shunda avval berilgan barcha tokenlar yaroqsiz bo'ladi"
+      - "Akkauntdagi IAM user parollarini almashtirish: role kalitlari o'sha parolga bog'langan"
     answer: 0
     explain: "Vaqtinchalik kalit muddati tugagunga qadar ishlaydi; `aws:TokenIssueTime` sharti bilan oldingi sessiyalarni rad etish mumkin. Sabab (masalan SSRF) tuzatilmasa, yangi kalit ham sizadi."
 task:

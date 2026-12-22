@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Bir ulanishda mijoz tomonda `ss -tin` Send-Q = 88328 va `rwnd_limited:1416ms(100.0%)` ko'rsatadi, server tomonda Recv-Q = 6344. Paket yo'qolishi yo'q. Muammo qayerda?"
     options:
-      - "Link sig'imi yetmayapti, router navbati to'lgan"
-      - "Mijozning congestion window'i kichik, slow start davom etyapti"
-      - "Server TCP stack'i paketlarni checksum xatosi tufayli tashlayapti"
-      - "Server ilovasi socket'dan o'qimayapti: buferi to'lgan, qabul oynasi 0, yuboruvchi kutyapti"
+      - "Link sig'imi yetmayapti: router navbati to'lgan va yuboruvchi kutyapti"
+      - "Mijozning congestion window'i kichik: ulanish hali slow start'da o'syapti"
+      - "Server TCP stack'i paketlarni checksum xatosi tufayli tashlab yuboryapti"
+      - "Server ilovasi socket'dan yetarli o'qimayapti: qabul oynasi yuboruvchini to'xtatyapti"
     answer: 3
     explain: "Recv-Q serverning kernel buferidagi ilova hali o'qimagan baytlar, `rwnd_limited` esa yuboruvchi vaqtining qancha qismi qabul oynasi tufayli to'xtaganini aytadi. Bu flow control: yuboruvchi sekin emas, qabul qiluvchi ilova sekin. Yo'qolish bo'lmagani uchun router navbati yoki checksum sababi emas; cwnd cheklasa `rwnd_limited` emas, boshqa ko'rsatkich o'sardi."
   - q: "Mijoz va server orasida link 1 Gbit/s, RTT 80 ms, qabul oynasi 64000 bayt (window scaling yo'q). Bitta ulanishning yuqori chegarasi qancha?"
     options:
-      - "6.4 Mbit/s atrofida: har RTT'da ko'pi bilan oyna hajmicha bayt yuboriladi (64000 * 8 / 0.08)"
-      - "1 Gbit/s, chunki link shuncha o'tkazadi"
-      - "64 Mbit/s: oyna bayt emas, kilobayt hisoblanadi"
-      - "Chegara yo'q, cwnd o'sib oynadan oshadi"
+      - "6.4 Mbit/s atrofida: har RTT'da ko'pi bilan bir oyna bayt"
+      - "1 Gbit/s atrofida: chegarani link tezligi belgilaydi, oyna emas"
+      - "64 Mbit/s atrofida: oyna bayt emas, kilobitlarda hisoblanadi"
+      - "Chegara yo'q: cwnd o'sib, qabul oynasidan oshib yuboraveradi"
     answer: 0
     explain: "Yuboruvchi tasdiqlanmagan bayt miqdorini min(cwnd, rwnd) dan oshirmaydi. Oyna 64000 bayt bo'lsa, har RTT'da shuncha bayt yuboriladi: 64000 * 8 bit / 0.08 s = 6.4 Mbit/s. Link tezligi bu yerda ahamiyatsiz. cwnd oynadan oshib ketishi mumkin, lekin yuborish ikkisining kichigi bilan cheklanadi."
   - q: "Qabul buferi 8000 bayt, mss 1000, oyna 0 e'lon qilingan. Ilova 300 bayt o'qidi. SWS himoyasi bor qabul qiluvchi qanday oyna e'lon qiladi?"
     options:
-      - "300 bayt: bo'sh joy qancha bo'lsa, shuncha"
-      - "8000 bayt: bufer to'liq bo'shaydi"
-      - "0: bo'sh joy min(8000 / 2, 1000) = 1000 baytga yetmaguncha oyna kengaytirilmaydi"
-      - "1 bayt: window probe uchun"
+      - "300 bayt: qancha joy bo'shagan bo'lsa, shuncha e'lon qilinadi"
+      - "8000 bayt: ilova o'qiy boshlasa, bufer bo'sh hisoblanadi"
+      - "0: bo'sh joy 1000 baytga yetmaguncha oyna kengaytirilmaydi"
+      - "1 bayt: yuboruvchining window probe yuborishi uchun joy ochiladi"
     answer: 2
     explain: "RFC 9293 3.8.6.2.2: oyna o'ng chegarasi bo'sh joy min(Fr * bufer, MSS) ga o'smaguncha joyida turadi (Fr tavsiyasi 1/2). Aks holda yuboruvchi 300 baytlik mayda segmentlar yuboradi va har segment 40+ bayt header olib yuradi (silly window syndrome). 8000 bayt noto'g'ri: ilova hamma narsani o'qimadi."
   - q: "Qabul oynasi 0 bo'lgan paytda yuboruvchi nega vaqti-vaqti bilan probe segment yuborishda davom etadi?"
     options:
-      - "Probe qabul qiluvchining buferini bo'shatadi"
-      - "Probe NAT jadvalidagi yozuvni yangilash uchun, TCP'ga aloqasi yo'q"
-      - "Yuboruvchi RTO tugaganini sezib, oynani o'zi oshiradi"
-      - "Oyna ochilgani haqidagi ACK yo'qolishi mumkin; ACK'lar o'zi tasdiqlanmaydi, probe bo'lmasa ikki tomon abadiy kutib qolardi"
+      - "Probe qabul qiluvchining to'lgan buferini bo'shatib, ilovani o'qishga majbur qiladi"
+      - "Probe NAT yozuvini yangilash uchun ketadi, TCP oqim boshqaruviga aloqasi yo'q"
+      - "Yuboruvchi har probe bilan qabul oynasini o'zi bosqichma-bosqich oshirib boradi"
+      - "Window update ACK'i yo'qolsa, probe'siz ikki tomon abadiy kutardi"
     answer: 3
     explain: "Window update oddiy ACK, u yo'qolsa yuboruvchi oyna ochilganini bilmaydi, qabul qiluvchi esa yangi ma'lumot kutadi: deadlock. RFC 9293 3.8.6.1 zero window probing'ni majburiy qiladi (birinchisi bir RTO'dan keyin, intervallar eksponensial o'sadi). Probe buferni bo'shatmaydi va oynani yuboruvchi o'zi o'zgartira olmaydi."
   - q: "Tarmoq jamoasi katta fayl uzatiladigan, RTT 150 ms bo'lgan qabul serverida ilova kodida `SO_RCVBUF` ni 64 KiB ga qo'ydi. Natija?"
     options:
-      - "Hech narsa o'zgarmaydi: kernel qiymatni e'tiborsiz qoldiradi"
-      - "Autotuning o'chadi, oyna bufer bilan cheklanadi va bitta ulanish tezligi bufer / RTT atrofida qoladi"
-      - "Window scaling o'chadi, lekin throughput oshadi"
-      - "Faqat yuborish tomoni sekinlashadi"
+      - "Hech narsa o'zgarmaydi: autotuning yoqiq, shuning uchun kernel qiymatni rad etadi"
+      - "Autotuning o'chadi va bitta ulanish tezligi taxminan bufer / RTT bilan cheklanadi"
+      - "Window scaling o'chadi, lekin kichik bufer tufayli throughput baribir oshadi"
+      - "Faqat yuborish tomoni sekinlashadi, qabul tezligi avvalgidek qolaveradi"
     answer: 1
     explain: "ip-sysctl hujjati: `setsockopt` bilan `SO_RCVBUF` o'rnatish qabul buferi autotuning'ini o'chiradi. Qo'lda berilgan kichik qiymat oynani cheklaydi: 64 KiB / 0.15 s = 3.5 Mbit/s atrofida. Odatda kernel autotuning'iga ishonish yaxshiroq."
   - q: "Tcpdump'da `ack 4001, win 0` ko'rinadi. Bu nimani anglatadi?"
     options:
-      - "4001-baytgacha hammasi qabul qilindi, lekin hozir bufer to'la: yangi bayt yubormang (probe'dan tashqari)"
-      - "4001-segment yo'qolgan, qayta yuboring"
-      - "Ulanish yopilmoqda"
-      - "Qabul qiluvchi 4001 bayt buferga ega"
+      - "4001-baytgacha hammasi olingan, lekin bufer to'la: hozircha yubormang"
+      - "4001-raqamli segment yo'qolgan, uni darhol qayta yuborish kerak"
+      - "Ulanish yopilmoqda: qabul qiluvchi 4001-baytdan keyin FIN kutyapti"
+      - "Qabul qiluvchining umumiy buferi 4001 bayt, oyna esa hali o'lchanmagan"
     answer: 0
     explain: "ACK raqami keyingi kutilayotgan bayt ketma-ketligi (cumulative ACK): 4000 baytgacha olingan. `win 0` oyna to'lganini bildiradi. Yo'qolish dup ACK bilan (bir xil ack, win o'zgarmagan) ko'rinadi, yopilish FIN bilan; bufer hajmi `win` bilan bir narsa emas, `win` hozirgi bo'sh joy."
 task:

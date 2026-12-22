@@ -23,9 +23,9 @@ quiz:
   - q: "Spetsifikatsiya (Size and alignment guarantees) quyidagilardan qaysi birini kafolatlaydi?"
     options:
       - "int tipi 8 bayt, chunki zamonaviy mashinalar 64-bitli"
-      - "Struct hajmi maydonlar hajmlari yig'indisiga teng"
-      - "uint32 va float32 4 bayt, float64 8 bayt; struct alignment'i maydonlar alignment'larining eng kattasi (kamida 1)"
-      - "string header 16 bayt"
+      - "Struct hajmi maydonlari hajmlarining aniq yig'indisiga teng"
+      - "float64 8 bayt; struct alignment'i maydonlarnikining eng kattasi"
+      - "string header 16 bayt: 8 bayt pointer va 8 bayt uzunlik"
     answer: 2
     explain: "Spetsifikatsiya faqat aniq o'lchamli sonli tiplar hajmini va minimal alignment qoidalarini kafolatlaydi. int, uintptr, string va slice hajmi platformaga bog'liq (biz 386 da string 8, slice 12 bayt oldik) va struct hajmi padding tufayli yig'indidan katta bo'lishi mumkin."
   - q: "type U struct { A uint8; B int64; C uint8; D int32 } amd64 da 24 bayt. Maydonlarni qayta tartiblab erishish mumkin bo'lgan eng kichik hajm qancha?"
@@ -38,26 +38,26 @@ quiz:
     explain: "Maydonlar yig'indisi 1 + 8 + 1 + 4 = 14 bayt. Struct hajmi 8 ga karrali bo'lishi kerak (alignment 8), shuning uchun eng kichigi 16. Tartib B, D, A, C: B@0, D@8, A@12, C@13, oxirida 2 bayt padding."
   - q: "Go 1.24.7 / amd64 da type M struct { ID uint64; _ struct{} } hajmi 16 chiqdi, M{} ning boshiga qo'yilsa 8. Nima uchun?"
     options:
-      - "Bo'sh struct har doim 8 bayt egallaydi"
-      - "Blank maydon (_) har doim 8 bayt padding qo'shadi"
-      - "Spetsifikatsiya shunday talab qiladi"
-      - "Kompilyator oxirgi nol o'lchamli maydon manzili struct chegarasidan tashqariga chiqmasligi uchun padding qo'shadi (gc implementatsiyasi); boshiga qo'yilsa kerak emas"
+      - "Bo'sh struct 8 bayt egallaydi, struct boshida esa kompilyator uni butunlay o'chirib tashlaydi"
+      - "Blank (_) maydon o'qilmagani uchun gc unga doim 8 bayt ajratadi, boshida bu qoida yo'q"
+      - "Spetsifikatsiya har struct oxiridagi bo'sh maydonga 8 bayt talab qiladi"
+      - "gc oxirgi nol o'lchamli maydon manzili struct ichida qolishi uchun padding qo'shadi"
     answer: 3
     explain: "Spetsifikatsiya nol o'lchamli maydonlarning joylashuvi haqida bunday qoida bermaydi; bu gc toolchain'ning implementatsiya tafsiloti, shuning uchun bunga dastur mantiqini bog'lamang. Amalda esa nol o'lchamli maydonni struct oxiriga qo'ymang."
   - q: "GOARCH=386 da quyidagi struct bor: type C struct { Flag bool; Hits int64; Total atomic.Int64 }. Atomic operatsiyalar haqida qaysi gap to'g'ri?"
     options:
-      - "atomic.Int64 tipi 64-bit alignment'ni o'zi ta'minlaydi; Hits ga atomic.AddInt64 qo'llash esa chaqiruvchining alignment javobgarligida"
-      - "Ikkalasi ham avtomatik moslanadi, chunki Go struct'ni to'g'ri tekislaydi"
-      - "386 da 64-bitli atomic operatsiyalar umuman mavjud emas"
-      - "Hits ham, Total ham xavfsiz, faqat Flag bool bo'lgani uchun muammo"
+      - "atomic.Int64 o'zi 64-bit tekislanadi, Hits uchun esa bu chaqiruvchi zimmasida"
+      - "Ikkalasi ham avtomatik tekislanadi, chunki Go int64 ni doim 8 baytga qo'yadi"
+      - "386 32-bitli bo'lgani uchun unda 64-bitli atomic operatsiyalar mavjud emas"
+      - "Hits ham, Total ham xavfsiz; muammo faqat oldin turgan Flag bool maydonida"
     answer: 0
     explain: "sync/atomic hujjati: ARM, 386 va 32-bitli MIPS da oddiy 64-bitli so'zlarni primitive funksiyalar bilan atomik ishlatishda alignment'ni chaqiruvchi ta'minlashi kerak; Int64 va Uint64 tiplari avtomatik moslanadi. Biz 386 da Hits ofseti 4 (align 4), Total ofseti 16 (align 8) ekanini ko'rdik."
   - q: "Jamoa tarmoq protokoli uchun struct'ni unsafe.Pointer orqali baytlarga o'girib yubormoqchi. Asosiy xavf nima?"
     options:
-      - "unsafe struct'ni o'qiy olmaydi"
-      - "Struct qiymat bo'lgani uchun nusxalanadi"
-      - "Joylashuv (padding, alignment, maydon hajmlari, endianness) platforma va toolchain'ga bog'liq va Go 1 kafolati doirasidan tashqarida; protokol uchun encoding/binary yoki aniq kodlash kerak"
-      - "Padding baytlari har doim nol bo'lmasligi mumkin, lekin boshqa muammo yo'q"
+      - "unsafe.Pointer struct maydonlarini o'qiy olmaydi, shuning uchun baytlar bo'sh chiqadi"
+      - "Struct qiymat bo'lgani uchun unsafe har yuborishda uni nusxalaydi va tezlik tushadi"
+      - "Joylashuv va endianness platformaga bog'liq; formatni aniq kodlash kerak"
+      - "Padding baytlari nol bo'lmasligi mumkin, ammo maydonlar joylashuvi hamma joyda bir xil"
     answer: 2
     explain: "Joylashuv implementatsiya va platformaga bog'liq (386 va amd64 da bir xil struct turli hajmda), unsafe esa compatibility kafolatidan tashqarida (1-dars). Padding baytlarida ham ixtiyoriy qiymat bo'lishi mumkin. Tashqi format uchun maydonlarni aniq kodlang."
 task:

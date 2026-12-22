@@ -4,10 +4,10 @@
     {
       "q": "Quyidagilardan qaysi biri API gateway'ga TEGISHLI EMAS?",
       "options": [
-        "TLS termination va JWT imzosini tekshirish",
-        "Tenant bo'yicha rate limiting",
-        "Premium tenant mashinasi 3 kundan ko'p oflayn bo'lsa, maxsus ogohlantirish yaratish qoidasi",
-        "URL yo'li bo'yicha servisga routing"
+        "TLS termination qilish va kiruvchi JWT imzosini tekshirish",
+        "Har bir tenant bo'yicha so'rovlarga rate limiting qo'llash",
+        "3 kundan ko'p oflayn mashina uchun ogohlantirish",
+        "URL yo'liga qarab so'rovni tegishli servisga yo'naltirish"
       ],
       "answer": 2,
       "why": "Bu domen qoidasi va servisda yashashi kerak. Biznes logika bilan to'lgan gateway ESB'ga aylanib, hamma jamoaning to'sig'i bo'ladi."
@@ -20,17 +20,22 @@
     },
     {
       "q": "Gateway mavjudligi 99.99%, orqadagi servis 99.9%. Foydalanuvchi ko'radigan mavjudlik taxminan qancha?",
-      "options": ["99.99%", "99.9%", "Taxminan 99.89%", "99.999%"],
+      "options": [
+        "Taxminan 99.99%: gateway yuqoriroq",
+        "Taxminan 99.9%: eng zaifi hal qiladi",
+        "Taxminan 99.89%: ikkalasi ko'paytiriladi",
+        "Taxminan 99.999%: ikki qatlam himoyasi"
+      ],
       "answer": 2,
-      "why": "0.9999 x 0.999 ≈ 0.9989. Gateway ketma-ket qo'shilgan komponent, shuning uchun u backend'dan ishonchliroq bo'lishi kerak."
+      "why": "0.9999 x 0.999 ≈ 0.9989. Gateway ketma-ket qo'shilgan komponent bo'lgani uchun mavjudliklar ko'paytiriladi, shuning uchun u backend'dan ishonchliroq bo'lishi kerak."
     },
     {
       "q": "BFF odatda kim tomonidan yuritiladi va nega?",
       "options": [
-        "Markaziy platforma jamoasi, standartlash uchun",
-        "O'sha klient UI'sini quradigan jamoa, shunda UI va API birga o'zgaradi va boshqa jamoani kutmaydi",
-        "Ma'lumotlar bazasi jamoasi",
-        "Xavfsizlik jamoasi"
+        "Markaziy platforma jamoasi, chunki barcha klientlar uchun yagona standart kerak",
+        "O'sha klient UI'sini quradigan jamoa, chunki shunda UI va API birga, tez o'zgaradi",
+        "Ma'lumotlar bazasi jamoasi, chunki BFF asosan ma'lumotni yig'ish va birlashtirish bilan band",
+        "Xavfsizlik jamoasi, chunki autentifikatsiya va token'lar aynan BFF orqali o'tadi"
       ],
       "answer": 1,
       "why": "BFF'ning asosiy foydasi - frontend jamoasining avtonomiyasi. Markaziy jamoa egaligi umumiy gateway muammosini qaytaradi."
@@ -38,10 +43,10 @@
     {
       "q": "BFF bir nechta servisdan ma'lumot yig'adi. Video servis vaqti-vaqti bilan javob bermaydi. Eng to'g'ri yondashuv?",
       "options": [
-        "Promise.all ishlatish va xato bo'lsa 500 qaytarish",
-        "Promise.allSettled va timeout bilan, video qismini 'unavailable' deb qisman javob qaytarish",
-        "Video servisni cheksiz kutish",
-        "Har safar 5 marta retry qilish"
+        "`Promise.all` bilan yig'ib, bitta qism xato bersa ham butun so'rovga 500 qaytarish",
+        "`Promise.allSettled` va timeout bilan, videosiz bo'lsa ham qisman javob qaytarish",
+        "Ekran to'liq bo'lishi uchun video servis javobini timeout qo'ymasdan kutish",
+        "Video servisga javob kelguncha har so'rovda darhol ketma-ket 5 martadan retry qilish"
       ],
       "answer": 1,
       "why": "Graceful degradation: bitta ixtiyoriy qism xatosi butun ekranni yiqitmasligi kerak. Timeout byudjetni himoya qiladi."
@@ -49,10 +54,10 @@
     {
       "q": "Gateway timeout'i 5 s, backend timeout'i 10 s. Backend so'rovni 7 soniyada muvaffaqiyatli tugatdi. Nima bo'ladi?",
       "options": [
-        "Klient muvaffaqiyatli javob oladi",
-        "Klient xato oladi, ehtimol retry qiladi, backend esa ishni allaqachon bajargan - dublikat xavfi",
-        "Gateway backend'ni avtomatik bekor qiladi va hech narsa o'zgarmaydi",
-        "Backend ham 5 soniyada to'xtaydi"
+        "Klient muvaffaqiyatli javob oladi, chunki gateway backend tugashini kutadi",
+        "Klient xato oladi, ish esa bajarilgan: retry dublikat qiladi",
+        "Gateway ulanishni uzishi bilan backend'dagi ish avtomatik rollback bo'lib, iz qolmaydi",
+        "Backend ham gateway timeout'iga moslashib, 5 soniyada ishni to'xtatadi"
       ],
       "answer": 1,
       "why": "Ichki timeout'lar tashqi timeout'dan qisqa bo'lishi kerak. Aks holda ish bajariladi, lekin natija yo'qoladi va retry dublikat hosil qiladi."
@@ -60,10 +65,10 @@
     {
       "q": "Haydovchilar 200 MB video yuklashi kerak. AWS API Gateway (REST) ishlatilmoqda. Qanday dizayn to'g'ri?",
       "options": [
-        "Faylni API Gateway orqali bir so'rovda yuborish",
-        "Gateway timeout'ini oshirish",
-        "Gateway faqat pre-signed URL beradi, fayl to'g'ridan-to'g'ri object storage'ga yuklanadi",
-        "Faylni base64 qilib JSON ichida yuborish"
+        "Faylni API Gateway orqali bitta multipart so'rovda backend'ga yuborish",
+        "Gateway'ning integration timeout'ini oshirib, faylni u orqali o'tkazish",
+        "Gateway faqat pre-signed URL beradi, fayl to'g'ri object storage'ga boradi",
+        "Faylni base64 qilib, JSON body ichida API Gateway orqali Lambda'ga yuborish"
       ],
       "answer": 2,
       "why": "API Gateway payload chegarasi 10 MB va o'zgartirilmaydi. Katta fayllar gateway'ni chetlab o'tishi kerak."
@@ -71,10 +76,10 @@
     {
       "q": "Service mesh va API gateway'ning asosiy farqi qaysi?",
       "options": [
-        "Mesh tashqi (north-south), gateway ichki (east-west) trafik uchun",
-        "Gateway tashqi kirish (north-south), mesh servislararo ichki (east-west) trafik uchun",
-        "Ular bir xil narsa",
-        "Gateway faqat gRPC uchun"
+        "Mesh tashqi (north-south), gateway esa ichki (east-west) trafikni boshqaradi",
+        "Gateway tashqi (north-south), mesh esa servislararo (east-west) trafik uchun",
+        "Ikkalasi bir xil vazifani bajaradi, farqi faqat proxy'ning qaysi vendor'dan olinganida",
+        "Gateway HTTP klientlar uchun, mesh esa faqat asinxron Kafka xabarlari uchun"
       ],
       "answer": 1,
       "why": "Gateway tashqi klientlar uchun yagona kirish nuqtasi, mesh esa servislar orasidagi aloqani (mTLS, retry, telemetriya) boshqaradi."
@@ -82,10 +87,10 @@
     {
       "q": "Netflix Zuul 1 dan Zuul 2 ga (blocking dan non-blocking ga) o'tishda asosiy foyda nima bo'lgan?",
       "options": [
-        "Barcha klasterlarda CPU ikki baravar kamaygan",
-        "Ko'p sonli doimiy ulanishlarni arzon ushlab turish (connection scaling); CPU-intensive klasterlarda sezilarli samaradorlik o'sishi bo'lmagan",
-        "Kod soddalashgan va debug osonlashgan",
-        "Latency nolga tushgan"
+        "Barcha klasterlarda, jumladan CPU-bound'larda ham, CPU sarfi taxminan ikki baravar kamaygan",
+        "Ko'p sonli doimiy ulanishlarni arzon ushlab turish, ya'ni connection scaling",
+        "Callback'larga o'tish tufayli kod soddalashib, debug qilish ancha osonlashgani",
+        "Blocking thread'lar yo'qolgani uchun backend latency deyarli nolga tushgani"
       ],
       "answer": 1,
       "why": "Non-blocking ulanishlar soni muammosini yechadi. Netflix CPU-bound klasterlarda deyarli farq ko'rmagan, debug esa qiyinlashgan."
@@ -93,13 +98,13 @@
     {
       "q": "GPS trekerlar TCP binary protokol bilan ulanadi. Ularni HTTP API gateway orqali o'tkazish kerakmi?",
       "options": [
-        "Ha, barcha trafik gateway orqali o'tishi shart",
-        "Yo'q: alohida L4 load balancer orqali ingest servisga; HTTP gateway bu protokol uchun emas va qo'shimcha hop hamda SPOF qo'shadi",
-        "Ha, lekin faqat BFF orqali",
-        "Trekerlarni to'g'ridan-to'g'ri bazaga ulash kerak"
+        "Ha, tizimga kiradigan barcha trafik, protokolidan qat'i nazar, gateway'dan o'tadi",
+        "Yo'q: ular alohida L4 load balancer orqali ingest servisga ulanishi kerak",
+        "Ha, lekin trekerlar uchun HTTP gateway ortida alohida BFF ochish kerak bo'ladi",
+        "Yo'q: trekerlar gateway va ingest servissiz, to'g'ridan-to'g'ri bazaga yozsin"
       ],
       "answer": 1,
-      "why": "Gateway HTTP klientlar uchun. Telemetriya ingest - boshqa protokol va eng yuqori ishonchlilik talabi, unga minimal yo'l kerak."
+      "why": "Gateway HTTP klientlar uchun. Telemetriya ingest boshqa protokol va eng yuqori ishonchlilik talabiga ega, unga minimal yo'l kerak; HTTP gateway bu yerda qo'shimcha hop va SPOF qo'shadi."
     }
   ]
 }

@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Foydalanuvchi TOTP kodini bir marta muvaffaqiyatli kiritdi. Hujumchi kodni yelkadan ko'rib, 10 soniyadan keyin xuddi shu kodni yuboradi. Server kod hali oynada ekanini tekshiradi, xolos. Natija?"
     options:
-      - "Rad etiladi: TOTP bir martalik"
-      - "Rad etiladi, chunki hujumchi parolni bilmaydi"
-      - "Qabul qilinadi: kod hali amal qilish oynasida va server ishlatilganini eslab qolmaydi"
-      - "Qabul qilinadi, lekin faqat 30 soniya ichida bo'lsa"
+      - "Rad etiladi: TOTP algoritmi har bir kodni o'z-o'zidan bir martalik qiladi"
+      - "Rad etiladi: hujumchi kodni ko'rgan, lekin u boshqa qurilmadan yuborilmoqda"
+      - "Qabul qilinadi: kod hali oynada, server ishlatilganini eslamaydi"
+      - "Qabul qilinadi, lekin faqat o'sha 30 soniyalik qadamda: oyna undan uzaymaydi"
     answer: 2
     explain: "TOTP kodining o'zi bir martalik emas, u vaqt oynasida amal qiladi. RFC 6238 muvaffaqiyatli tekshirilgan OTP'ning ikkinchi urinishini rad etishni talab qiladi: buning uchun oxirgi ishlatilgan qadamni saqlash kerak. Hujumchi parolni allaqachon bilishi mumkin (u ham sizib chiqqan bo'lishi mumkin), oyna esa 30 soniya bilan cheklanmaydi: kengaytirilgan oynada kod yana ham uzoq yashaydi."
   - q: "Server TOTP kodini joriy qadam va undan bitta oldingi/keyingi qadam bilan tekshiradi. Nega oyna kengaytirilmaydi (masalan, ±10 qadam)?"
     options:
-      - "Kengroq oynada bir vaqtda ko'p kod yaroqli; hujumchining taxmin qilish va o'g'irlangan kodni ishlatish imkoniyati oshadi"
-      - "Kengroq oyna serverni sekinlashtiradi"
-      - "Kengroq oyna HMAC'ni buzadi"
-      - "Standart faqat ±10 ga ruxsat bermaydi"
+      - "Keng oynada ko'proq kod yaroqli: taxmin va o'g'irlangan kod xavfi oshadi"
+      - "Keng oynada server har so'rovda ko'p HMAC hisoblaydi va sezilarli sekinlashadi"
+      - "Keng oynada bir xil secret ko'p ishlatilib, HMAC natijasidan kalit oshkor bo'ladi"
+      - "RFC 6238 ±10 qadamni protokol darajasida taqiqlaydi va bunday kod hisoblanmaydi"
     answer: 0
     explain: "6 xonali kod uchun taxmin qilish ehtimoli yaroqli kodlar soniga proporsional oshadi, o'g'irlangan kod ham uzoq amal qiladi. RFC 6238 tarmoq kechikishi uchun ko'pi bilan bir qadamni tavsiya qiladi; bundan ortig'i xavfni oshiradi, texnik cheklov esa emas."
   - q: "Platforma ikkinchi faktor sifatida SMS orqali kod yuboradi. NIST SP 800-63-4 bu haqda nima deydi?"
     options:
-      - "SMS taqiqlangan"
-      - "SMS barcha AAL uchun eng xavfsiz usul"
-      - "SMS faqat AAL3 uchun mos"
-      - "PSTN orqali tasdiqlash cheklangan (restricted) authenticator: foydalanish uchun tashkilot riskni baholab qabul qilishi va tegishli xavflarni yumshatishi kerak"
+      - "SMS to'liq taqiqlangan authenticator: tashkilot uni hech qaysi AAL darajasida ishlata olmaydi"
+      - "SMS barcha AAL darajalari uchun eng xavfsiz usul: kod foydalanuvchining o'z raqamiga boradi"
+      - "SMS faqat AAL3 uchun mos: operator raqam egasini tekshirgani sababli u phishing-resistant"
+      - "PSTN orqali tasdiqlash cheklangan (restricted) authenticator: riskni baholab qabul qilish kerak"
     answer: 3
     explain: "Standart PSTN orqali out-of-band tasdiqlashni yagona cheklangan authenticator sifatida belgilaydi. U taqiqlanmagan, lekin riskni baholash va qabul qilish talab qilinadi; xavf vaqt o'tishi bilan ortishi mumkinligi ham aytilgan."
   - q: "Hujumchi parolni bilib, qurbonga tunda 30 ta push-tasdiq yubordi; qurbon uxlab qolgan telefonni to'xtatish uchun 'Tasdiqlash' ni bosdi. Qaysi chora aynan shu hujumga qaratilgan?"
     options:
-      - "Parolni uzunroq qilish"
-      - "Push yuborish tezligi va umumiy sonini cheklash hamda tasdiqlash uchun kontekstga bog'liq (masalan, ekrandagi kodni kiritish) amal talab qilish"
-      - "Push matnini kattalashtirish"
-      - "Pushni SMS bilan almashtirish"
+      - "Parolni uzaytirish: hujumchi uzun parolni bila olmaydi va push umuman yuborilmaydi"
+      - "Push yuborish tezligi va umumiy sonini cheklash, tasdiqda ekrandagi kodni kiritishni talab etish"
+      - "Push matni va tugmalarini kattalashtirish, shunda uyqudagi odam 'Rad etish' tugmasini adashmay topadi"
+      - "Pushni SMS kodiga almashtirish: SMS'ni ketma-ket yuborib foydalanuvchini charchatib bo'lmaydi"
     answer: 1
     explain: "NIST push yuboradigan verifier'lar yuborish tezligi yoki soniga oqilona chek qo'yishini tavsiya qiladi (SHOULD). Kodni kiritishni talab qilish foydalanuvchini 'ko'r-ko'rona' bosishdan to'xtatadi: bu muallifning dizayn tavsiyasi. Parol uzunligi bu hujumga ta'sir qilmaydi, SMS esa o'zi cheklangan authenticator."
   - q: "TOTP secret'ini bazada qanday saqlash kerak?"
     options:
-      - "Argon2id bilan hash qilib, parol kabi"
-      - "Ochiq matnda, chunki 6 xonali kod baribir qisqa"
-      - "Qaytariladigan shifrlash bilan (kalit bazadan alohida), chunki server har tekshiruvda kodni hisoblashi kerak"
-      - "Saqlamaslik, faqat mijozda tursin"
+      - "Argon2id bilan hash qilib: server kiritilgan kodni parol kabi shu hash bilan solishtiradi"
+      - "Ochiq matnda: 6 xonali kod har 30 soniyada o'zgaradi, secret sizsa ham foydasiz"
+      - "Alohida kalit bilan qaytariladigan shifrlash, chunki server kodni hisoblashi uchun secret kerak"
+      - "Serverda saqlamasdan, faqat mijozda: server har kodni foydalanuvchi ID'sidan qayta hisoblaydi"
     answer: 2
     explain: "Server TOTP'ni tekshirish uchun secret'ning o'zi bilan HMAC hisoblashi shart, shuning uchun hash qilib bo'lmaydi. Secret sizsa, hujumchi cheksiz kod yarata oladi: uni shifrlab, kalitni alohida saqlang (50-dars). Mijozda saqlansa, server tekshira olmaydi."
   - q: "Hujumchi soxta kirish sahifasi qurdi; foydalanuvchi parol va TOTP kodini unga kiritadi, hujumchi ularni darhol haqiqiy saytga uzatadi. Nega TOTP bu hujumni to'xtatmaydi?"
     options:
-      - "TOTP kodi tashqi saytga bog'lanmagan: uni kimga kiritilayotgani tekshirilmaydi, shu sababli real vaqtda uzatish ishlaydi"
-      - "TOTP kodi juda qisqa"
-      - "Hujumchi secret'ni biladi"
-      - "TOTP faqat bir marta ishlaydi"
+      - "Kod saytga bog'lanmagan: qayerga kiritilgani tekshirilmaydi, real vaqtda uzatish ishlaydi"
+      - "TOTP kodi 6 xonali, hujumchining soxta sahifasi uni oldindan taxmin qilib topa oladi"
+      - "Soxta sahifa TOTP secret'ining o'zini kod ichidan ajratib olib, keyin kod yaratadi"
+      - "TOTP kodi bir marta emas, cheksiz ishlaydi, hujumchi uni istalgan kunda ishlatadi"
     answer: 0
     explain: "TOTP phishing-resistant emas: kod origin'ga bog'lanmagan, foydalanuvchi uni soxta saytga o'zi beradi. Bir martalik bo'lishi yordam bermaydi, chunki hujumchi uni darhol ishlatadi. Origin'ga bog'langan usul passkey (57-dars)."
 task:

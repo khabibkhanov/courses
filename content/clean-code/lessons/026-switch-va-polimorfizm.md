@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "Martinning switch haqidagi asosiy e'tirozi nima?"
     options:
-      - "switch sekin ishlaydi"
-      - "Bir xil tip bo'yicha switch ko'p joyda takrorlanadi va yangi tip qo'shilganda hammasini topib o'zgartirish kerak"
-      - "switch TypeScript'da ishlamaydi"
-      - "switch'da break unutiladi"
+      - "`switch` uzun `if/else` zanjiridan ham sekin ishlaydi va katta union'da sezilarli bo'ladi"
+      - "Bir tip bo'yicha `switch` ko'p joyda takrorlanib, yangi tipda hammasini o'zgartirish kerak"
+      - "`switch` TypeScript'da union tiplarni toraytira olmaydi, shuning uchun tip xavfsizligi yo'qoladi"
+      - "`switch`'da `break` unutilsa, keyingi `case` ham bajarilib, topilishi qiyin xato chiqadi"
     answer: 1
     explain: "Martin switch'ni butunlay taqiqlamaydi: u bir marta, polimorf obyektlarni yaratish uchun, abstract factory ichida qolishini qabul qiladi. Asosiy muammo takrorlanish va har yangi tipda ko'p joyni o'zgartirish."
   - q: "Quyidagi kodda `assertNever(x)` chaqiruvi qanday vazifani bajaradi?\n\n```ts\nswitch (event.kind) {\n  case \"refuel\": ...\n  case \"drain\": ...\n  default: return assertNever(event);\n}\n```"
     options:
-      - "Runtime'da barcha holatlarni loglaydi"
-      - "Switch'ni tezlashtiradi"
-      - "Union'ga yangi variant qo'shilib, u case'da ko'rib chiqilmasa, kompilyatsiya xatosi beradi, chunki event `never`ga toraymaydi"
-      - "Default holatni null qaytaradi"
+      - "Runtime'da barcha `case` lardan o'tgan hodisalarni ketma-ket logga yozib boradi"
+      - "JavaScript engine'ga variantlar to'liqligini bildirib, `switch`ni optimallashtiradi"
+      - "Union'ga yangi variant qo'shilib, `case` yozilmasa, kompilyatsiya xatosini chiqaradi"
+      - "Noma'lum hodisa kelganda uni jimgina `null` sifatida qaytarib, xatoni yutib yuboradi"
     answer: 2
     explain: "Barcha variantlar ko'rib chiqilganda default tarmoqda event tipi never bo'ladi. Yangi variant qo'shilsa, u never emas va uni `never` parametrga uzatish tip xatosi. Bu exhaustiveness tekshiruvi; u runtime'da ham kutilmagan qiymatda xato tashlaydi."
   - q: "Expression problem nuqtai nazaridan discriminated union va klass ierarxiyasi qanday farqlanadi?"
@@ -40,26 +40,26 @@ quiz:
     explain: "Union bilan yangi funksiya bitta joyda yoziladi va mavjud tiplarga tegmaydi, lekin yangi variant barcha switch'larni o'zgartiradi (kompilyator ularni ko'rsatadi). Ierarxiyada aksincha. Martin ham obyektlar va ma'lumot strukturalari ziddiyatida shu trade-off'ni tasvirlaydi."
   - q: "Qaysi holatda lookup jadval (`Record<Kind, Value>`) switch yoki polimorfizmdan yaxshiroq?"
     options:
-      - "Har bir holat murakkab, ko'p qadamli mantiqqa ega bo'lsa"
-      - "Holatlar runtime'da plaginlar orqali qo'shilsa"
-      - "Har bir holat uchun turli dependency'lar inject qilinishi kerak bo'lsa"
-      - "Har bir holat faqat qiymat yoki konfiguratsiya bilan farq qilsa (tarif, label, rang, limit)"
+      - "Har bir holat murakkab, ko'p qadamli va o'ziga xos mantiqqa ega bo'lsa"
+      - "Yangi holatlar runtime'da plaginlar orqali qo'shilib, o'z xatti-harakatini olib kelsa"
+      - "Har bir holatga turli dependency'lar inject qilinib, alohida sinash kerak bo'lsa"
+      - "Holatlar faqat qiymat yoki konfiguratsiya bilan farq qilsa (tarif, label, limit)"
     answer: 3
     explain: "Holatlar faqat ma'lumot bilan farq qilsa, jadval eng sodda: mantiq yo'q, faqat moslik. `Record<Kind, ...>` tipi barcha kalitlar mavjudligini ham tekshiradi. Murakkab xatti-harakat yoki dependency'lar uchun polimorfizm mos."
   - q: "Kodda `vehicle.type` bo'yicha bitta switch bor va u faqat bir joyda ishlatiladi. Uni Replace Conditional with Polymorphism bilan klass ierarxiyasiga aylantirish kerakmi?"
     options:
-      - "Ha, switch har doim code smell"
-      - "Ha, chunki Martin barcha switch'larni taqiqlaydi"
-      - "Odatda yo'q: bitta, takrorlanmagan switch o'qilishi oson va ierarxiya faqat qo'shimcha fayllar va sakrashlar qo'shadi"
-      - "Faqat case'lar 2 tadan ko'p bo'lsa"
+      - "Ha: har qanday `switch` code smell, uni ko'rgan zahoti polimorfizmga aylantirish kerak"
+      - "Ha: Martin barcha `switch` larni, jumladan factory ichidagisini ham, taqiqlaydi"
+      - "Odatda yo'q: takrorlanmagan `switch` sodda, ierarxiya faqat sakrash qo'shadi"
+      - "`case` lar ikkitadan ko'p bo'lsa ha, ikkita va undan kam bo'lsa esa kerak emas"
     answer: 2
     explain: "Fowler smell sifatida takrorlanadigan switch'larni (Repeated Switches) ko'rsatadi. Bitta switch bitta joyda bo'lsa, polimorfizmning asosiy foydasi (bitta o'zgarish nuqtasi) allaqachon mavjud."
   - q: "Discriminated union'da tegning (`kind` maydoni) roli nima?"
     options:
-      - "U runtime'da tipni o'zgartiradi"
-      - "U literal tipga ega umumiy maydon bo'lib, TypeScript uni tekshirib union'ni aniq variantga toraytiradi (narrowing)"
-      - "U faqat JSON serializatsiya uchun kerak"
-      - "U klasslar o'rtasida meros yaratadi"
+      - "U runtime'da obyektning tipini o'zgartirib, uni boshqa variantga aylantirib beradi"
+      - "U literal tipli umumiy maydon: TypeScript shu orqali union'ni aniq variantga toraytiradi"
+      - "U faqat JSON'ga serializatsiya qilishda kerak, tip tekshiruvida hech qanday rol o'ynamaydi"
+      - "U variantlar klasslari o'rtasida meros yaratib, umumiy metodlarni bazadan uzatadi"
     answer: 1
     explain: "Har bir variantda bir xil nomli, lekin turli literal qiymatli maydon bo'lgani uchun `if (e.kind === \"drain\")` dan keyin TypeScript aynan drain variantining maydonlarini ochadi. Bu union bilan xavfsiz ishlashning asosi."
 task:

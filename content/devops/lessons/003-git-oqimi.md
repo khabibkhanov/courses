@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Production'da PR #12 merge commit bilan qo'shilgan (`git merge --no-ff`) va u buzilish keltirdi. Jamoa `git revert HEAD` ishga tushirdi va git `is a merge but no -m option was given` xatosini berdi. Nega?"
     options:
-      - "Revert faqat squash commit'lar uchun ishlaydi"
-      - "Merge commit'ning ikki otasi bor: git qaysi tomonni \"asosiy chiziq\" deb olishni bilmaydi, `-m 1` asosiy branch otasini ko'rsatadi va feature'ning o'zgarishlari qaytariladi"
-      - "Merge commit allaqachon push qilingan, push qilingan commit'ni qaytarib bo'lmaydi"
-      - "`revert` faqat oxirgi commit'ga qo'llanadi, HEAD merge bo'lsa ishlamaydi"
+      - "Revert squash yoki rebase commit'lari uchun ishlaydi, merge commit'ni qaytarib bo'lmaydi"
+      - "Merge commit'ning ikki otasi bor: `-m` bilan asosiy chiziq otasini ko'rsatish kerak"
+      - "Merge commit allaqachon push qilingan, push qilingan commit'ni `revert` qila olmaydi"
+      - "`revert HEAD` ishlashi uchun avval merge qilingan feature branch'ni o'chirish kerak"
     answer: 1
     explain: "Oddiy commit'ning bitta otasi bor, qaytarish aniq. Merge commit'da ikkita ota (asosiy chiziq va qo'shilgan branch), shuning uchun `-m 1` bilan asosiy chiziq tanlanadi. Squash esa bitta otali oddiy commit, shuning uchun `git revert HEAD` darhol ishlaydi. Push qilingan commit'ni revert bilan qaytarish mumkin (yangi commit yaratadi, tarixni yozmaydi)."
   - q: "Jamoa PR'larni squash bilan qo'shadi. Dasturchi o'sha branch'da ishlashni davom ettirib yangi PR ochdi. PR'da avval squash qilingan commit'lar yana ko'rinyapti va konfliktlar chiqyapti. Sabab nima?"
     options:
-      - "Bu GitHub'dagi xato, git squash'ni eslab qolishi kerak"
-      - "Squash o'rniga rebase merge ishlatilganda ham xuddi shu holat takrorlanmasdi, shuning uchun muammo faqat PR sozlamalarida"
-      - "PR'da `.gitignore` noto'g'ri, shu sababli eski fayllar ko'rinadi"
-      - "Squash commit asl commit'lar bilan ota-bola aloqasida emas: branch'dagi eski commit'lar main'ning ajdodi bo'lmagani uchun git ularni hali qo'shilmagan deb ko'radi va o'zgarishlarni yana qo'shishga urinadi"
+      - "Bu GitHub'dagi xato: git squash qilingan commit'larni eslab qolib, o'tkazib yuborishi kerak"
+      - "Rebase merge'da bu takrorlanmasdi, shuning uchun sabab PR'ning squash sozlamasining o'zida"
+      - "`.gitignore` noto'g'ri sozlangan, shu sababli eski fayllar PR'da yana o'zgarish bo'lib ko'rinadi"
+      - "Squash yangi commit yaratadi, eski commit'larni git qo'shilmagan deb biladi"
     answer: 3
     explain: "Squash asl commit'larni emas, ularning yig'indisini bitta yangi commit sifatida qo'shadi. Eski commit'lar main tarixida yo'q, shuning uchun git ularni yangi deb hisoblaydi (GitHub hujjatlarida shu kamchilik sanab o'tilgan). Rebase merge'da ham commit'lar yangi SHA bilan qayta yoziladi va bunday branch'da xuddi shu dublikat va konflikt chiqadi. To'g'ri odat: squash'dan keyin branch'ni o'chirib, yangi ishni main'dan boshlash."
   - q: "Trunk-based development'da to'liq bo'lmagan feature (tugashiga 2 hafta bor) har kuni main'ga qo'shilishi kerak. Qanday qilib main'ni buzmasdan?"
     options:
-      - "Yangi kod feature flag orqasida o'chiq holda main'ga qo'shiladi: deploy qilinadi, lekin foydalanuvchiga ko'rinmaydi"
-      - "Feature uchun uzoq yashaydigan branch ochiladi va tayyor bo'lganda qo'shiladi"
-      - "Main'ga faqat tayyor feature'lar qo'shiladi, qolgani lokalda saqlanadi"
-      - "Feature'ni commit qilmasdan stash'da saqlash"
+      - "Yangi kodni feature flag orqasida o'chiq holda main'ga qo'shib, har kuni deploy qilaverish bilan"
+      - "Feature uchun 2 haftalik branch ochilib, tayyor bo'lganda main'ga bir martada qo'shiladi"
+      - "Main'ga tayyor qismlar qo'shiladi, qolgan commit'lar tugaguncha lokalda push qilinmay turadi"
+      - "Tugallanmagan o'zgarishlar commit qilinmasdan, feature bitguncha `git stash`da saqlanadi"
     answer: 0
     explain: "Deploy va release ajratiladi: kod main'da va production'da turadi, lekin flag o'chiq (83-darsda). Uzoq branch yoki lokal saqlash integratsiyani kechiktiradi, aynan trunk-based yo'qotmoqchi bo'lgan holat: konflikt va yirik partiya xavfi."
   - q: "Laboratoriyadagi jadvalda integratsiya har 20 kunda bo'lganda merge boshiga 8.67 ta konfliktli fayl, har kuni bo'lganda 0.33 ta chiqdi. Bu nimani ko'rsatadi va modelning qaysi cheklovi bor?"
     options:
-      - "Ko'p integratsiya ko'proq konflikt beradi, shuning uchun kam integratsiya yaxshi"
-      - "Konflikt soni tasodifiy va oralig'ga bog'liq emas"
-      - "Branch'lar qanchalik uzoq ajralib tursa, main'da shunchalik ko'p fayl o'zgaradi va ularning bir qismi branch'da ham o'zgaradi: har merge'dagi konflikt hajmi oshadi. Model konfliktni butun fayl darajasida sanaydi, real git satr darajasida aniqlaydi, shuning uchun real konflikt kamroq bo'ladi, lekin tendensiya saqlanadi"
-      - "Faqat issiq fayllar (lockfile, routes) konflikt beradi, oralig' ahamiyatsiz"
+      - "Tez-tez integratsiya jami merge sonini oshirib, konfliktni ko'paytiradi; model merge sonini sanamaydi"
+      - "Konflikt soni fayllar tasodifiga bog'liq, oraliqqa emas; model juda kam merge'ni o'lchaydi"
+      - "Oraliq uzaysa, har merge'dagi konflikt o'sadi; model konfliktni butun fayl darajasida sanaydi"
+      - "Konfliktni issiq fayllar (lockfile, routes) beradi, oraliq ahamiyatsiz; model ularni hisoblamaydi"
     answer: 2
-    explain: "Divergensiya vaqt bilan o'sadi: maks. orqada qolish ham 6 commit'dan 81 commit'gacha ko'tarildi. Birinchi variant o'lchovni teskari o'qiydi (merge soni emas, har merge'dagi konflikt hajmi muhim). Issiq fayllar konfliktni oshiradi, lekin oralig' o'sishi bilan boshqa fayllar ham qo'shiladi."
+    explain: "Divergensiya vaqt bilan o'sadi: maks. orqada qolish ham 6 commit'dan 81 commit'gacha ko'tarildi. Ko'p integratsiya konfliktni ko'paytiradi degan fikr o'lchovni teskari o'qiydi (merge soni emas, har merge'dagi konflikt hajmi muhim). Issiq fayllar konfliktni oshiradi, lekin oraliq o'sishi bilan boshqa fayllar ham qo'shiladi. Modelning cheklovi: u konfliktni butun fayl darajasida sanaydi, real git satr darajasida aniqlaydi, shuning uchun real konflikt kamroq bo'ladi, lekin tendensiya saqlanadi."
   - q: "Jamoa \"rebase and merge\"ni yoqdi: tarix chiziqli, merge commit yo'q. Dasturchi Ali o'z branch'ini PR branch'ining oxirgi commit'idan boshlagan edi. PR merge bo'lgach Ali o'z branch'ini main'ga rebase qilmoqchi bo'lganda nima kutiladi?"
     options:
-      - "Hech narsa: rebase commit'larning SHA'sini saqlaydi"
-      - "Rebase and merge commit'larni main'ga yangi SHA bilan qayta yozadi (asl SHA'lar main'da yo'q), Ali branch'idagi eski nusxalar dublikat sifatida ko'rinadi va konflikt chiqishi mumkin; Ali o'z branch'ini yangi main'ga rebase qilib, eski commit'larni tashlashi kerak"
-      - "GitHub Ali'ning branch'ini avtomatik yangilaydi"
-      - "Ali PR'ni yopib, qayta ochishi kerak"
+      - "Hech narsa: rebase and merge commit'larning asl SHA'sini saqlagani uchun dublikat bo'lmaydi"
+      - "Commit'lar yangi SHA oladi: Ali'ning eski nusxalari dublikat va konflikt berishi mumkin"
+      - "GitHub Ali'ning branch'ini yangi main ustiga avtomatik rebase qilib, eski commit'larni tashlaydi"
+      - "Ali'ning branch'i yaroqsiz bo'ladi: git uni main'ga umuman rebase qilishga ruxsat bermaydi"
     answer: 1
-    explain: "Rebase commit'larni boshqa ota ustiga ko'chiradi va ular yangi SHA oladi. Eski SHA'lar main'ning ajdodi emas, shuning uchun ularga tayangan branch'lar squash'dagi kabi dublikat va konflikt oladi. GitHub boshqa odamning branch'ini o'zgartirmaydi. Shu sababli rebase'ni boshqalar tayangan branch'larda ehtiyotkorlik bilan ishlating."
+    explain: "Rebase commit'larni boshqa ota ustiga ko'chiradi va ular yangi SHA oladi. Eski SHA'lar main'ning ajdodi emas, shuning uchun ularga tayangan branch'lar squash'dagi kabi dublikat va konflikt oladi. Ali o'z branch'ini yangi main'ga rebase qilib, eski commit'larni tashlashi kerak. GitHub boshqa odamning branch'ini o'zgartirmaydi. Shu sababli rebase'ni boshqalar tayangan branch'larda ehtiyotkorlik bilan ishlating."
   - q: "Jamoa GitFlow'dan foydalanadi: `develop`, `release/*`, ikki haftalik release sikli. 1-darsdagi modelga qarab, bu usul DORA metrikalariga qanday ta'sir qiladi?"
     options:
-      - "Katta partiya: o'zgarish release'ni kutib lead time'ni uzaytiradi, deploy'da o'zgarishlar ko'p bo'lgani uchun change fail rate va tiklash vaqti ham oshadi"
-      - "Hech qanday ta'sir yo'q, branch nomlari metrikaga kirmaydi"
-      - "Lead time qisqaradi, chunki release branch barqarorlashadi"
-      - "Faqat deployment frequency tushadi, qolganlari o'zgarmaydi"
+      - "Katta partiya: lead time uzayadi, change fail rate va tiklash vaqti ham oshib ketadi"
+      - "Ta'sir yo'q: DORA deploy'larni o'lchaydi, branch oqimining tanlovi esa ularga kirmaydi"
+      - "Lead time qisqaradi, chunki release branch barqarorlashib, deploy'ni tezroq qiladi"
+      - "Deployment frequency tushadi, lead time va change fail rate esa o'zgarmay qolaveradi"
     answer: 0
     explain: "Release sikli partiya hajmini belgilaydi, branch nomi emas. Ikki haftalik partiyada o'zgarishlar ko'p (1-darsdagi 40 o'zgarish va 70% atrofidagi xato ehtimoli), lead time medianasi bir haftaga yaqin bo'ladi va xato topilganda nomzodlar ko'p. GitFlow muallifi ham uzluksiz yetkaziladigan veb-ilovalar uchun sodda oqim mosligini keyinroq eslatgan."
   - q: "Main'da merge commit strategiyasi bor. `git log --first-parent --oneline` nimani ko'rsatadi?"
     options:
-      - "Faqat eng birinchi commit'ni"
-      - "Barcha branch'larning commit'larini vaqt tartibida"
-      - "Faqat konfliktli commit'larni"
-      - "Main chizig'i: har merge commit (bitta PR) va to'g'ridan-to'g'ri qo'shilgan commit'lar; PR ichidagi alohida commit'lar yashiriladi"
+      - "Repository tarixidagi eng birinchi commit'dan boshlab birinchi ota zanjirini"
+      - "Barcha branch'larning commit'larini merge commit'larsiz, bitta vaqt tartibidagi ro'yxatda"
+      - "Merge paytida konflikt chiqib, qo'lda hal qilingan merge commit'larning ro'yxatini"
+      - "Main chizig'ini: PR merge commit'lari va to'g'ridan-to'g'ri qo'shilgan commit'larni"
     answer: 3
     explain: "`--first-parent` har merge'da faqat birinchi otaga (asosiy chiziqqa) ergashadi, shuning uchun main tarixi PR darajasidagi qisqa ro'yxat bo'ladi. Real chiqishda 5 commit o'rniga 3 qator ko'rindi. Bu merge commit'ning afzalligi: PR chegarasi saqlanadi va uni butunlay qaytarish mumkin."
 task:

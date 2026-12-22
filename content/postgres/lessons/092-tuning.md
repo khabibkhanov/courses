@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Jamoa OOM'dan keyin ham tavsiya o'qib, work_mem ni 4MB dan 64MB ga oshirdi, max_connections = 200. Bir hafta o'tib server yana xotira tugashi bilan o'ldi. Eng aniq izoh qaysi?"
     options:
-      - "64MB juda katta, 32MB ga tushirilsa muammo hal bo'ladi"
-      - "work_mem faqat sort uchun, hash join uchun maintenance_work_mem ishlatiladi"
-      - "work_mem serverning umumiy chegarasi, 64MB hammasiga bo'linadi va OOM bo'lishi mumkin emas"
-      - "work_mem har sort yoki hash operatsiyasi va har backend uchun alohida chegara (hash uchun hash_mem_multiplier bilan ko'paytiriladi); murakkab so'rov bir nechta operatsiya ishlatadi va 200 ta sessiya parallel ishlasa, jami ulush bir necha yuz foizdan oshishi mumkin"
+      - "64MB juda katta qiymat: 32MB ga tushirilsa, OOM xavfi butunlay yo'qoladi"
+      - "`work_mem` faqat sort uchun, hash join esa xotirani `maintenance_work_mem`dan oladi"
+      - "`work_mem` butun server uchun umumiy limit, shuning uchun OOM'ga OS keshi sabab bo'lgan"
+      - "`work_mem` har operatsiya va har backend uchun: jami sarf ko'p marta oshishi mumkin"
     answer: 3
     explain: "work_mem umumiy limit emas, har operatsiya uchun. Hash operatsiyalar work_mem * hash_mem_multiplier (default 2.0) gacha oladi, parallel worker'lar esa o'z ulushlarini oladi. Shuning uchun xavfsiz yo'l: global qiymatni kichik tutib, kerakli rol yoki tranzaksiya uchun SET LOCAL qilish. Faqat kamaytirish muammoning sababini (ulanishlar soni, so'rovlar tuzilishi) hal qilmaydi."
   - q: "effective_cache_size ni 4GB dan 32GB ga oshirdingiz. Bu serverning xotira sarfiga qanday ta'sir qiladi?"
     options:
-      - "Hech qanday: u shared memory ajratmaydi va OS keshni zaxiralamaydi, faqat planner indeks skanining narxini baholashda disk kesh hajmini taxmin qiladi; yuqori qiymat indeks skanini ko'proq tanlatadi"
-      - "PostgreSQL shared memory'ni 32GB gacha oshiradi"
-      - "OS page cache 32GB ga majburlanadi"
-      - "Server restart talab qiladi va undan keyin buffer'lar 32GB bo'ladi"
+      - "Ajratmaydi: bu faqat planner uchun kesh hajmi taxmini"
+      - "PostgreSQL shared memory hajmi asta-sekin 32GB gacha o'sib boradi"
+      - "OS page cache uchun 32GB xotira majburan zaxiralab qo'yiladi"
+      - "Restart'dan keyin shared buffer'lar 32GB bo'ladi"
     answer: 0
     explain: "effective_cache_size faqat baholash parametri: ajratilgan xotira emas, planner uchun taxmin. Contexti user, ya'ni sessiyada o'zgartirib EXPLAIN bilan sinash mumkin. Haqiqiy keshni shared_buffers (restart bilan) va OS belgilaydi."
   - q: "ALTER ROLE app_reports SET work_mem = '64MB' bajarildi. Ilova superuser bilan ulanib, SET ROLE app_reports qildi va SHOW work_mem 4MB chiqardi. Nega?"
     options:
-      - "ALTER ROLE faqat reload'dan keyin ishlaydi"
-      - "Rol bo'yicha sozlamalar faqat shu rol bilan login qilinganda qo'llanadi; SET ROLE ularni qayta ishlamaydi"
-      - "work_mem rol darajasida sozlanmaydi, faqat baza darajasida"
-      - "SET ROLE sessiya parametrlarini avtomatik tiklaydi"
+      - "ALTER ROLE sozlamasi faqat konfiguratsiya reload qilingandan keyin ishlay boshlaydi"
+      - "Rol sozlamalari login paytida qo'llanadi, SET ROLE ularni ishga solmaydi"
+      - "`work_mem` rol darajasida sozlanmaydi, uni faqat baza yoki server darajasida berish mumkin"
+      - "SET ROLE har safar sessiya parametrlarini server default qiymatiga tiklab yuboradi"
     answer: 1
     explain: "Hujjatga ko'ra rol sozlamalari login paytida qo'llanadi, SET ROLE va SET SESSION AUTHORIZATION ularni o'tkazmaydi. Pooler orqali ishlaganda bu muhim: ulanish boshqa rol bilan ochilgan bo'lsa, ALTER ROLE SET ishlamaydi (93-darsda). Laboratoriyada aynan shu 4MB ko'rinadi."
   - q: "random_page_cost ni 4.0 dan 1.1 ga tushirganda EXPLAIN Bitmap Heap Scan o'rniga Index Scan ko'rsatdi va cost kamaydi. Bundan nima xulosa to'g'ri?"
     options:
-      - "Index Scan endi albatta tezroq ishlaydi"
-      - "Planner xatosi tuzatildi, eski reja noto'g'ri edi"
-      - "Planner Index Scan ni arzonroq baholadi, chunki tasodifiy sahifa o'qish narxi kamaydi; real tezlikni EXPLAIN ANALYZE bilan o'lchash kerak, qiymat esa saqlash turi va keshlanishga mos bo'lishi kerak"
-      - "Statistika yangilandi, shuning uchun reja o'zgardi"
+      - "Index Scan endi albatta tezroq: cost pastroq bo'lsa, vaqt ham kamayadi"
+      - "Planner'dagi xato tuzatildi: eski Bitmap Heap Scan rejasi noto'g'ri edi"
+      - "Planner tasodifiy o'qishni arzonroq baholadi, tezlikni EXPLAIN ANALYZE ko'rsatadi"
+      - "Parametr o'zgargach statistika yangilandi, shuning uchun reja almashdi"
     answer: 2
     explain: "Cost - model, vaqt emas. random_page_cost o'zgarsa, reja tanlovi o'zgaradi, lekin tezlik haqiqiy ma'lumot va keshga bog'liq. Hujjat qiymatni saqlash turiga qarab tanlashni aytadi: ma'lumot to'liq keshda yoki tez SSD bo'lsa pasaytirish asosli. Tekshirish - EXPLAIN ANALYZE va 52-dars."
   - q: "10 million qatorli jadvalda autovacuum default sozlamalar bilan (threshold 50, scale factor 0.2) qachon ishga tushadi va nima qilish mumkin?"
     options:
-      - "Qariyb 2 million o'lik tuple yig'ilganda (50 + 0.2 * 10 million); jadval uchun scale factor ni ALTER TABLE ... SET (autovacuum_vacuum_scale_factor = 0.01) bilan kamaytirish mumkin, bu reload talab qilmaydi"
-      - "Har 50 qator o'zgarganda; hech narsa qilish shart emas"
-      - "Faqat 100 million tuple yig'ilganda"
-      - "Faqat qo'lda VACUUM bajarilganda"
+      - "Qariyb 2 million dead tuple'da; jadvalning scale factor'ini kamaytirish mumkin"
+      - "Har 50 ta qator o'zgarganda; threshold kichikligi uchun hech narsa qilish shart emas"
+      - "Faqat 100 million dead tuple yig'ilganda; server restart bilan o'zgartiriladi"
+      - "Faqat qo'lda VACUUM berilganda; katta jadvalda autovacuum ishlamaydi"
     answer: 0
     explain: "Formula: min(autovacuum_vacuum_max_threshold, threshold + scale_factor * reltuples). 10 million qator uchun 2000050 (max_threshold 100 million dan kichik). Katta jadvalda bu juda ko'p dead tuple, shuning uchun storage parametr bilan jadvalga xos qiymat berish odatiy. Laboratoriyadagi mashq aynan shu formulani hisoblaydi."
   - q: "Production'da pg_stat_checkpointer.num_requested ulushi doim yuqori va WAL yozish tezligi katta. Qaysi o'zgarish birinchi navbatda mantiqli va nimaga olib keladi?"
     options:
-      - "checkpoint_timeout ni 5 sekundga tushirish: checkpoint'lar tez-tez bo'lib I/O silliqlashadi"
-      - "fsync ni o'chirish: checkpoint kutilmaydi"
-      - "max_wal_size ni oshirish (reload yetadi): checkpoint'lar WAL hajmi bilan emas, vaqt bilan boshlanadi; narxi - crash'dan keyin tiklash uzoqroq davom etishi"
-      - "shared_buffers ni kamaytirish: shunda checkpoint kam sahifa yozadi"
+      - "`checkpoint_timeout`ni 30 sekundga tushirish: checkpoint'lar tez-tez bo'lib, I/O silliqlashadi"
+      - "`fsync`ni o'chirish: checkpoint diskni kutmaydi va WAL yozish tezligi pasayadi"
+      - "`max_wal_size`ni oshirish: requested checkpoint kamayadi, recovery uzayadi"
+      - "`shared_buffers`ni kamaytirish: checkpoint'lar soni keskin kamayadi"
     answer: 2
     explain: "Requested checkpoint'lar WAL max_wal_size ga yaqinlashganda boshlanadi. Chegarani ko'tarish ularni timeout'ga o'tkazadi, lekin hujjatga ko'ra tiklash vaqti ortadi. checkpoint_timeout ni kamaytirish checkpoint'larni ko'paytiradi va full page image'lar hisobiga WAL hajmini oshiradi. fsync ni o'chirish ma'lumot yo'qotish xavfi (77-darsda). shared_buffers ni kamaytirish asosiy sababni hal qilmaydi."
 task:

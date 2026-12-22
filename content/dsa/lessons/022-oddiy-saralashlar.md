@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Insertion sort k ta inversiyaga ega n elementli massivni saralaydi. Taqqoslashlar va ko'chirishlar umumiy soni qanday o'sadi?"
     options:
-      - "Theta(n^2), inversiyalar soniga qaramasdan"
-      - "Theta(n + k): har bir ko'chirish aynan bitta inversiyani tuzatadi, qolgani har element uchun bittadan taqqoslash"
-      - "Theta(k log n), chunki o'rni binary search bilan topiladi"
-      - "Theta(n log n), chunki har element uchun o'rin qidiriladi"
+      - "Theta(n^2): inversiyalar soni qancha bo'lishidan qat'i nazar"
+      - "Theta(n + k): har ko'chirish bitta inversiyani tuzatadi"
+      - "Theta(k log n): har inversiya o'rni binary search bilan topiladi"
+      - "Theta(n log n): har element uchun o'rin alohida qidirib topiladi"
     answer: 1
-    explain: "Ichki sikldagi har bir ko'chirish x ni bitta kattaroq elementdan o'tkazadi: bu aynan bitta (kattaroq, x) inversiyani yo'qotadi va yangisini yaratmaydi. Demak ko'chirishlar jami k ta. Har element uchun bitta to'xtatuvchi taqqoslash qo'shiladi: n - 1 ta. Shuning uchun deyarli saralangan (k kichik) kirishda O(n). Birinchi variant eng yomon holatni umumlashtiradi, uchinchisi binary insertion sort'ga tegishli (u ko'chirishlarni kamaytirmaydi)."
+    explain: "Ichki sikldagi har bir ko'chirish x ni bitta kattaroq elementdan o'tkazadi: bu aynan bitta (kattaroq, x) inversiyani yo'qotadi va yangisini yaratmaydi. Demak ko'chirishlar jami k ta. Har element uchun bitta to'xtatuvchi taqqoslash qo'shiladi: n - 1 ta. Shuning uchun deyarli saralangan (k kichik) kirishda O(n). Theta(n^2) degan javob eng yomon holatni umumlashtiradi, binary search esa boshqa algoritmga, binary insertion sort'ga tegishli (u ko'chirishlarni kamaytirmaydi)."
   - q: "Yozuvlarni xotiraga yozish juda qimmat bo'lgan holat (masalan, flesh-xotira) uchun qaysi sodda algoritm eng kam yozuv qiladi?"
     options:
-      - "Bubble sort"
-      - "Insertion sort"
-      - "Merge sort"
+      - "Bubble sort: faqat qo'shni elementlarni almashtiradi"
+      - "Insertion sort: elementni bittalab o'z joyiga suradi"
+      - "Merge sort: jami n log n ta yozuv bilan cheklanadi"
       - "Selection sort: ko'pi bilan n - 1 ta almashtirish"
     answer: 3
     explain: "Selection sort har qadamda bitta almashtirish qiladi (eng kichigini o'z o'rniga), jami ko'pi bilan n - 1 ta, taqqoslashlar esa har doim n(n-1)/2. Bubble va insertion sort'da yozuvlar soni inversiyalar soniga teng: kvadratik bo'lishi mumkin. Merge sort n log n ta yozuv qiladi va qo'shimcha massivga ham yozadi."
   - q: "Selection sort [B1, B2, A] massivini saralaydi (B1 va B2 kalitlari teng, A kichikroq). Natija qanday bo'ladi va nega?"
     options:
-      - "[A, B2, B1]: birinchi almashtirishda A boshiga o'tadi, B1 esa oxirga uloqtiriladi va B2 dan keyin qoladi"
-      - "[A, B1, B2]: selection sort barqaror"
-      - "[B1, B2, A]: o'zgarmaydi"
-      - "[A, B1, B2] faqat bubble sort'da, selection'da natija tasodifiy"
+      - "[A, B2, B1]: almashtirish B1 ni B2 dan keyinga o'tkazadi"
+      - "[A, B1, B2]: selection sort teng elementlar tartibini saqlaydi"
+      - "[B1, B2, A]: teng kalitlar sabab hech narsa almashtirilmaydi"
+      - "[A, B1, B2] yoki [A, B2, B1]: har ishga tushishda tasodifiy"
     answer: 0
     explain: "i = 0 da minimum A (indeks 2), u B1 bilan almashadi: [A, B2, B1]. Keyingi qadamlarda o'zgarish yo'q. B1 va B2 o'rin almashdi, demak selection sort barqaror emas: almashtirish uzoq masofaga sakraydi va teng elementni boshqa teng element ustidan o'tkazadi. Natija tasodifiy emas, aniq."
   - q: "Bubble sort [2, 3, 4, 5, 6, 1] ni saralaydi (erta to'xtash bilan). Nechta o'tishda almashtirish bo'ladi?"
     options:
-      - "1 ta: katta elementlar allaqachon o'z joyida"
-      - "3 ta: yarim massiv yetadi"
-      - "5 ta: 1 har o'tishda faqat bitta o'rin chapga siljiydi"
-      - "6 ta: har element uchun bittadan"
+      - "1 ta: katta elementlar joyida, faqat 1 bir yo'la boshiga o'tadi"
+      - "3 ta: har o'tishda 1 ikki o'rin chapga siljib boradi"
+      - "5 ta: 1 har o'tishda atigi bitta o'rin chapga siljiydi"
+      - "6 ta: har bir element uchun alohida bitta o'tish kerak"
     answer: 2
     explain: "Bubble sort'da katta element bir o'tishda butun massiv bo'ylab o'ngga uchib boradi, kichik element esa faqat bitta o'rin chapga siljiydi (har o'tishda bir marta qo'shni bilan almashadi). 1 beshinchi o'rindan boshiga yetishi uchun 5 o'tish kerak, shuning uchun taqqoslashlar 5 + 4 + 3 + 2 + 1 = 15 ta. Insertion sort bu kirishda 9 ta taqqoslash qiladi. Bu 'toshbaqa' muammosi."
   - q: "n = 100 ta turli element tasodifiy tartibda. Inversiyalar soni o'rtacha qancha?"
     options:
-      - "100 * log2(100) = 664"
-      - "100 * 99 / 4 = 2475: har bir juftlik 1/2 ehtimol bilan inversiya"
-      - "100 * 99 / 2 = 4950: hamma juftlik inversiya"
-      - "100"
+      - "100 * log2(100), taxminan 664: saralash darajalari soni"
+      - "100 * 99 / 4 = 2475: juftlik 1/2 ehtimol bilan inversiya"
+      - "100 * 99 / 2 = 4950: har juftlik inversiya hisoblanadi"
+      - "100 / 2 = 50: elementlarning yarmi o'z joyida turmaydi"
     answer: 1
     explain: "Har bir (i, j) juftligi uchun a[i] > a[j] va a[i] < a[j] teng ehtimolli (turli elementlar, tasodifiy tartib), shuning uchun inversiya bo'lish ehtimoli 1/2. Juftliklar C(100, 2) = 4950, kutilgani 4950 / 2 = 2475. 4950 faqat teskari saralangan massivda. Demak tasodifiy kirishda insertion sort eng yomon holatning yarmiga yaqinini bajaradi, lekin baribir kvadratik."
   - q: "Insertion sort ichki siklidagi shart `a[j] > x` o'rniga `a[j] >= x` yozildi. Nima o'zgaradi?"
     options:
-      - "Natija hamon saralangan, lekin algoritm barqaror emas bo'lib qoladi va teng elementlar ortiqcha ko'chiriladi"
-      - "Algoritm cheksiz siklga tushadi"
-      - "Hech narsa: ikkala shart ekvivalent"
-      - "Natija saralanmagan bo'lib qoladi"
+      - "Natija saralangan, lekin barqarorlik yo'qoladi va ko'chirish ortadi"
+      - "Teng elementlar uchraganda ichki sikl cheksiz aylanib qoladi"
+      - "Hech narsa: teng elementlarni surish natijaga ham, tartibga ham ta'sir qilmaydi"
+      - "Teng elementlar bo'lsa, natija noto'g'ri tartibda qoladi"
     answer: 0
     explain: "`>=` bilan x teng elementlarni ham ortiga qoldirib o'tadi: x endi teng elementlarning oldiga tushadi va ularning nisbiy tartibi teskari bo'ladi. Saralanganlik buzilmaydi (teng elementlar baribir yonma-yon), sikl ham tugaydi, lekin barqarorlik yo'qoladi va ko'chirishlar soni inversiyalardan ko'p bo'ladi. Aynan shu xato mashqning starter'ida."
 task:

@@ -22,42 +22,42 @@ quiz:
     explain: "std'dagi umumiy implementatsiya `impl<T, U: From<T>> Into<U> for T` bepul `Into` beradi. Teskari yo'nalish (`Fahrenheit` -> `Celsius`) alohida `From<Fahrenheit> for Celsius`ni talab qiladi."
   - q: "`let wide = speed.into();` (speed: u16) nima uchun kompilyatsiya bo'lmaydi?"
     options:
-      - "Chunki `u16` `Into`ni implement qilmaydi"
-      - "Chunki `into()` faqat struct'lar bilan ishlaydi"
-      - "Chunki `wide` mutable emas"
-      - "Chunki maqsad tip noma'lum: `u16` ko'p tipga `Into` bo'la oladi (E0283), `let wide: u32 = ...` kerak"
+      - "Chunki `u16` uchun `Into` yozilmagan, avval `From`ni qo'lda implement qilish kerak"
+      - "Chunki `into()` faqat o'z struct'laringizda ishlaydi, primitivlarga `as` kerak"
+      - "Chunki `wide` `mut` emas, `into()` esa natijani o'zgaruvchiga keyin yozadi"
+      - "Chunki maqsad tip noma'lum (E0283): `let wide: u32` deb yozish kerak"
     answer: 3
     explain: "`into` hosil bo'ladigan tipni o'zi tanlay olmaydi. Tip annotatsiyasi (`let wide: u32`), turbofish (`u32::from(speed)`) yoki funksiya parametri maqsad tipni aniqlaydi."
   - q: "`300i32 as u8` va `u8::try_from(300i32)` farqi nima?"
     options:
-      - "Ikkalasi ham xato beradi"
-      - "`as` jimgina qirqadi (natija 44), `try_from` esa `Err` qaytaradi"
-      - "`as` `Err` qaytaradi, `try_from` jimgina qirqadi"
-      - "Farq yo'q"
+      - "Ikkalasi ham 300 `u8`ga sig'magani uchun kompilyatsiya xatosi beradi"
+      - "`as` jimgina qirqadi (44), `try_from` esa `Err` qaytaradi"
+      - "`as` debug'da panic beradi, `try_from` esa qiymatni jimgina 255 ga tenglaydi"
+      - "Farqi yo'q: ikkalasi ham qiymatni `u8` chegarasi 255 gacha qisqartiradi"
     answer: 1
     explain: "`as` ma'lumot yo'qotishi mumkin va hech narsa demaydi. `TryFrom` torayish sodir bo'lganini `Result` bilan bildiradi: xato holatini chaqiruvchi hal qiladi."
   - q: "`fn count_chars<S: AsRef<str>>(s: S)` qaysi argumentlarni qabul qiladi?"
     options:
-      - "Faqat `&str`"
-      - "`&str`, `String` va `&String` (ularning hammasi `AsRef<str>`ni implement qiladi)"
-      - "Faqat `String`"
-      - "Faqat `char` massivlari"
+      - "Faqat `&str`: `String` berilsa, chaqiruvchi avval `as_str()` yozishi shart"
+      - "`&str`, `String` va `&String`: uchalasi ham `AsRef<str>`ni implement qiladi"
+      - "Faqat `String`: `AsRef` egalikni talab qilgani uchun reference o'tmaydi"
+      - "`char`, `[char]` va `u8`: matnni tashkil qiluvchi barcha element tiplari"
     answer: 1
     explain: "`AsRef<str>` arzon reference konversiyasi: `&str`, `String`, `&String` va boshqa tiplar `as_ref()` orqali `&str` bera oladi. Funksiya egalikni olmasligi kerak bo'lsa, bu API'ni qulaylashtiradi."
   - q: "`HashMap<String, f64>`da `map.get(\"01A123BC\")` ishlaydi. Nega `get` `&str` qabul qila oladi, `AsRef` emas?"
     options:
-      - "`get` `K: Borrow<Q>` talab qiladi, `String: Borrow<str>` bor, va `Borrow` qo'shimcha shartni (Eq, Ord, Hash bir xil natija berishi) kafolatlaydi, `AsRef` buni kafolatlamaydi"
-      - "`get` hamma tipni qabul qiladi"
-      - "Chunki `&str` avtomatik `String`ga aylanadi"
-      - "Chunki `HashMap` ichida satrlar `&str` sifatida saqlanadi"
+      - "`get` `K: Borrow<Q>` so'raydi: `Borrow` bir xil Eq va Hash'ni va'da qiladi"
+      - "`get` istalgan tipni qabul qiladi va qidirishda kalitlarni matnga aylantirib solishtiradi"
+      - "Chunki `&str` avtomatik `String`ga aylanadi: `get` ichida yangi nusxa ajratiladi"
+      - "Chunki `HashMap<String, _>` kalitlarni ichkarida `&str` sifatida saqlaydi"
     answer: 0
     explain: "Kalit bilan qidiriladigan qiymat bir xil hash va tenglik natijasini berishi shart. `Borrow` shu shartni hujjatlaydi: `String` va `str`ning Eq/Ord/Hash'i bir xil. `AsRef`da bunday kafolat yo'q."
   - q: "Quyidagilardan qaysi biri `TryFrom<i32> for Speed` implementatsiyasi uchun to'g'ri ta'rif?"
     options:
-      - "`fn try_from(raw: i32) -> Speed`"
-      - "`fn try_from(raw: i32) -> Option<Speed>`"
-      - "`fn try_from(raw: i32) -> Result<Self, Self::Error>`, bunda `type Error` e'lon qilinadi"
-      - "`fn try_from(raw: i32) -> Result<Speed, String>` va `type Error` kerak emas"
+      - "`fn try_from(raw: i32) -> Speed`, xato holatda esa `panic!` chaqiriladi"
+      - "`fn try_from(raw: i32) -> Option<Speed>`, xato o'rniga `None` qaytariladi"
+      - "`fn try_from(raw: i32) -> Result<Self, Self::Error>`, `type Error` bilan"
+      - "`fn try_from(raw: i32) -> Result<Speed, String>`, `type Error` yozish shart emas"
     answer: 2
     explain: "TryFrom'da associated type `Error` bor va metod `Result<Self, Self::Error>` qaytaradi. Associated type'larni 28-darsda batafsil ko'ramiz."
 task:

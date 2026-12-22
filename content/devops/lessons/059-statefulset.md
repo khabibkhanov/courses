@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "`kubectl delete pod pg-1` dan keyin StatefulSet yangi pod yaratdi. Nima o'zgaradi va nima saqlanadi?"
     options:
-      - "Pod nomi yangi tasodifiy suffiks oladi, PVC qayta yaratiladi, ma'lumot yo'qoladi"
-      - "Hech narsa o'zgarmaydi, hatto pod IP ham"
-      - "Nom `pg-1`, PVC `data-pg-1` va DNS `pg-1.pg` saqlanadi. Pod'ning UID va IP manzili yangi bo'ladi, yangi pod xuddi shu PVC'ni ulaydi"
-      - "Pod boshqa ordinal oladi (`pg-3`), chunki `pg-1` band"
+      - "Nom yangi tasodifiy suffiks oladi va PVC qayta yaratilib, ma'lumot yo'qoladi"
+      - "Hech narsa o'zgarmaydi: pod'ning UID va IP manzili ham eski holida qoladi"
+      - "Nom, PVC va DNS saqlanadi, pod'ning UID hamda IP manzili esa yangi bo'ladi"
+      - "Pod keyingi bo'sh ordinalni (`pg-3`) olib, `data-pg-1` PVC'siga ulanadi"
     answer: 2
     explain: "Identifikator ordinal indeksga bog'langan: nom, DNS yozuvi va PVC saqlanadi. Pod esa yangi obyekt: uning UID'si va IP'si boshqa. Shuning uchun mijoz IP emas, `pg-1.pg` DNS nomi orqali ulanishi kerak."
   - q: "StatefulSet 3 replikadan 1 ga kichraytirildi (default sozlamalar). `data-pg-1` va `data-pg-2` PVC'lariga nima bo'ladi?"
     options:
-      - "Saqlanadi (`persistentVolumeClaimRetentionPolicy.whenScaled: Retain` default). Keyin replika oshirilsa `pg-1` eski ma'lumotni qaytarib oladi"
-      - "O'chiriladi, chunki pod yo'q"
-      - "Saqlanadi, lekin faqat 5 daqiqa"
-      - "Boshqa pod'larga qayta ulanadi"
+      - "Saqlanadi: `whenScaled` default holatda `Retain` qiymatini oladi"
+      - "O'chiriladi: pod yo'q bo'lsa, unga tegishli PVC ham olib tashlanadi"
+      - "5 daqiqagina saqlanadi, keyin controller ularni o'zi o'chiradi"
+      - "`pg-0` pod'iga ulanadi va u ma'lumotni o'ziga ko'chirib oladi"
     answer: 0
     explain: "Default Retain: PVC'lar ma'lumot yo'qolmasligi uchun qoldiriladi. Retention policy `whenScaled: Delete` bo'lsa kichraytirishda PVC ham o'chadi (real k3s'da shunday ko'rsatildi). Hech qanday 5 daqiqalik taymer yo'q."
   - q: "`podManagementPolicy: OrderedReady` (default). `pg-1` hech qachon Ready bo'lmaydi (readiness probe xato). `pg-2` ga nima bo'ladi?"
     options:
-      - "`pg-2` parallel yaratiladi, probe faqat `pg-1` ga tegishli"
-      - "`pg-1` 30 soniyadan keyin o'chiriladi va qayta yaratiladi"
-      - "StatefulSet probe'ni e'tiborsiz qoldiradi, Running yetarli"
-      - "`pg-2` yaratilmaydi: keyingi pod oldingisi Running va Ready bo'lgunicha kutadi. Shu sababli bitta buzuq pod butun ishga tushishni to'xtatadi"
+      - "`pg-2` parallel yaratiladi: xato probe faqat `pg-1`ning o'z trafigiga ta'sir qiladi"
+      - "`pg-1` 30 soniyadan keyin qayta yaratiladi, so'ng `pg-2` navbati kelib ishga tushadi"
+      - "`pg-2` yaratiladi: StatefulSet uchun `pg-1` `Running` bo'lishining o'zi yetarli"
+      - "`pg-2` yaratilmaydi: ketma-ketlik bo'yicha u avval `pg-1` Ready holatiga o'tishini kutib turadi"
     answer: 3
     explain: "OrderedReady kafolati: `i` ordinalli pod yaratilishidan oldin `0..i-1` hammasi Running va Ready. Bu ma'lumotlar bazasi klasterlarida (birlamchi oldin, replikalar keyin) kerak, lekin buzilgan pod'ni tuzatmaguncha davom etmaydi. Mustaqil pod'lar uchun `Parallel`."
   - q: "5 replikali StatefulSet, `updateStrategy.rollingUpdate.partition: 3`. Template o'zgartirildi. Qaysi pod'lar yangilanadi?"
     options:
-      - "`pg-0`, `pg-1`, `pg-2` (birinchi 3 ta)"
-      - "`pg-3` va `pg-4` (ordinal >= partition), teskari tartibda: avval `pg-4`, keyin `pg-3`"
-      - "Hech qaysi, partition rollout'ni to'liq o'chiradi"
-      - "Hammasi, partition faqat tezlikka ta'sir qiladi"
+      - "`pg-0`, `pg-1`, `pg-2`: partition birinchi uchta pod'ni belgilaydi"
+      - "`pg-3` va `pg-4` yangilanadi: avval `pg-4`, undan keyingina `pg-3`"
+      - "Hech qaysi: partition berilsa rollout butunlay to'xtatib turiladi"
+      - "Hammasi: partition bir vaqtda nechtadan pod yangilanishini belgilaydi"
     answer: 1
     explain: "`partition` - yangilanadigan eng kichik ordinal: `ordinal >= partition` yangi revision oladi, pastroqlari eski revision'da qoladi (hatto pod qayta yaratilsa ham). Yangilash eng katta ordinaldan boshlanadi. Canary uchun partition'ni replika soniga yaqin qilib, asta-sekin pasaytiring."
   - q: "Nega StatefulSet uchun odatda `clusterIP: None` (headless) Service kerak?"
     options:
-      - "Headless Service load balancing'ni tezlashtiradi"
-      - "Boshqa Service turlari StatefulSet bilan ishlamaydi"
-      - "Headless Service DNS'da har pod uchun alohida yozuv beradi (`pg-0.pg.<ns>.svc`), shuning uchun mijoz aniq bir ordinalga (masalan, birlamchi `pg-0`) ulanishi mumkin; oddiy ClusterIP esa bitta virtual IP orqali tasodifiy pod'ga yo'naltiradi"
-      - "Faqat PVC'lar uchun kerak"
+      - "Headless Service proxy'ni chetlab o'tib, ma'lumotlar bazasi uchun load balancing'ni tezlatadi"
+      - "ClusterIP yoki NodePort Service bo'lsa, StatefulSet controller pod yaratishdan bosh tortadi"
+      - "DNS'da har pod'ga alohida yozuv beradi, shuning uchun mijoz aniq bir ordinalga ulanadi"
+      - "Headless Service PVC'larni ordinalga bog'lab, pod qaytganda o'sha diskni ulab beradi"
     answer: 2
     explain: "`spec.serviceName` pod'larning DNS nomlarini beradi. Headless Service'da `pg` ning o'zi barcha pod IP'larini qaytaradi, `pg-N.pg` esa bittasini. Oddiy Service ham qo'shimcha qilib yaratilishi mumkin (o'qish trafigi uchun), lekin identifikator uchun headless kerak."
   - q: "Node'ning tarmog'i uzildi, unda `pg-0` bor. StatefulSet nima qiladi?"
     options:
-      - "Darhol boshqa node'da `pg-0` ni yaratadi, chunki Deployment kabi"
-      - "Eski pod'ning to'xtaganiga ishonch hosil bo'lmaguncha yangisini yaratmaydi (at-most-one): pod `Terminating` yoki `Unknown` holatda turadi, node qaytsa yoki node obyekti o'chirilsa/force delete qilinsa davom etadi"
-      - "PVC'ni o'chirib, ma'lumotsiz yangi `pg-0` yaratadi"
-      - "StatefulSet'ni Deployment'ga aylantiradi"
+      - "Deployment kabi darhol boshqa node'da yangi `pg-0` pod'ini yaratib ishga tushiradi"
+      - "Eski `pg-0` pod'i to'xtaganiga ishonch hosil bo'lmaguncha yangisini yaratmaydi"
+      - "`data-pg-0` PVC'sini o'chirib, boshqa node'da bo'sh diskli yangi `pg-0` yaratadi"
+      - "`pg-1`ni `pg-0` deb qayta nomlab, birlamchi vazifasini o'sha pod'ga o'tkazadi"
     answer: 1
     explain: "StatefulSet ikki pod bir xil identifikator va bir xil PVC bilan bir vaqtda ishlamasligini kafolatlaydi (ma'lumot buzilishining oldi). Shuning uchun node holati noma'lum bo'lsa, u kutadi. Qo'lda `--force --grace-period=0` bilan o'chirish faqat node haqiqatan o'chganiga ishonch bo'lsa xavfsiz."
 task:

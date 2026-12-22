@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`readings: [f64; 3]`, `let p = readings.as_ptr();`. Qaysi ifoda Rust qoidalariga ko'ra to'g'ri (UB emas) va nima uchun?"
     options:
-      - "`*p.add(3)`: indeks 3 massivdan keyingi birinchi element, o'qish mumkin"
-      - "`p.add(4)`: pointer faqat dereference qilinganda tekshiriladi, arifmetika erkin"
-      - "`p.add(3)` (faqat pointer olish, dereference yo'q): massiv oxiridan keyingi manzilga ruxsat, lekin `*p.add(3)` va `p.add(4)` UB"
+      - "`*p.add(3)`: massivdan keyingi birinchi elementni o'qish mumkin"
+      - "`p.add(4)`: pointer faqat dereference paytida tekshiriladi"
+      - "`p.add(3)` dereference'siz: one-past-end manzilga ruxsat bor"
       - "`*p.sub(1)`: massivdan oldingi element, doim 0.0 bo'ladi"
     answer: 2
     explain: "In-bounds qoidasi: pointer arifmetikasi natijasi o'sha allocation ichida yoki uning oxiridan keyingi manzilda (one-past-end) bo'lishi shart. one-past-end pointer olish mumkin, lekin uni dereference qilish UB. p.add(4) esa arifmetikaning o'zi UB, hatto dereference qilinmasa ham (Miri: 'in-bounds pointer arithmetic failed'). p.sub(1) ham allocation'dan tashqarida."
   - q: "`let mut slot = MaybeUninit::<Fix>::uninit();` va `read_fix(raw, slot.as_mut_ptr())` funksiyasi muvaffaqiyatda `true`, xatoda `false` qaytaradi va faqat muvaffaqiyatda `slot` ga yozadi. Qaysi kod to'g'ri?"
     options:
-      - "`if read_fix(...) { let fix = unsafe { slot.assume_init() }; ... }`: assume_init faqat to'liq yozilgandan keyin"
-      - "`let fix = unsafe { slot.assume_init() };` natijadan qat'i nazar"
-      - "`let fix: Fix = unsafe { std::mem::zeroed() };` va keyin read_fix chaqirish, assume_init shart emas"
-      - "`MaybeUninit::uninit().assume_init()` ni argument sifatida berish"
+      - "`if read_fix(..)` ichidagina `slot.assume_init()` qilish"
+      - "`read_fix` natijasidan qat'i nazar `assume_init()` qilish"
+      - "Avval `mem::zeroed()` qilib, `assume_init` siz o'qish"
+      - "`uninit().assume_init()` ni argument qilib berish"
     answer: 0
-    explain: "MaybeUninit<T> initsializatsiya qilinmagan baytlarni saqlashga ruxsat beradi, lekin assume_init chaqirilgan paytda qiymat T uchun yaroqli bo'lishi shart. Funksiya faqat true bo'lganda yozgani uchun assume_init faqat shu tarmoqda xavfsiz. Birinchi variantda false holatida initsializatsiya qilinmagan qiymat 'yaratiladi' (UB). zeroed har qanday T uchun yaroqli emas va bu yerda keraksiz."
+    explain: "MaybeUninit<T> initsializatsiya qilinmagan baytlarni saqlashga ruxsat beradi, lekin assume_init chaqirilgan paytda qiymat T uchun yaroqli bo'lishi shart. Funksiya faqat true bo'lganda yozgani uchun assume_init faqat shu tarmoqda xavfsiz. Natijadan qat'i nazar assume_init qilinsa, false holatida initsializatsiya qilinmagan qiymat 'yaratiladi' (UB). zeroed har qanday T uchun yaroqli emas va bu yerda keraksiz."
   - q: "Quyidagi kod kompilyatsiya bo'ladimi?\n\n```rust\nlet fuel = 31.5_f32;\nlet p = &raw const fuel;\nprintln!(\"{}\", *p);\n```"
     options:
-      - "Ha: pointer'ni olish ham, o'qish ham safe"
-      - "Ha, lekin ogohlantirish bilan"
-      - "Yo'q, `&raw const` faqat static'larga qo'llanadi"
-      - "Yo'q (E0133): raw pointer dereference unsafe blok talab qiladi, pointer'ni yaratish esa safe"
+      - "Ha: pointer'ni olish ham, `*p` orqali o'qish ham safe amal"
+      - "Ha, lekin raw pointer'dan o'qilgani uchun ogohlantirish beradi"
+      - "Yo'q: `&raw const` faqat static'larga qo'llanadi, lokalga emas"
+      - "Yo'q (E0133): raw pointer'ni dereference qilish unsafe blok talab qiladi"
     answer: 3
-    explain: "Raw pointer yaratish (as_ptr, &raw const, as-cast) safe, chunki yaratish hech qanday xotiraga tegmaydi. Dereference esa beshta superkuchdan biri va unsafe blok talab qiladi. &raw const har qanday place'ga qo'llanadi (Rust 1.82 dan)."
+    explain: "Raw pointer yaratish (as_ptr, &raw const, as-cast) safe, chunki yaratish hech qanday xotiraga tegmaydi. Dereference esa beshta superkuchdan biri va unsafe blok talab qiladi (E0133). &raw const har qanday place'ga qo'llanadi (Rust 1.82 dan)."
   - q: "`let flag: bool = unsafe { std::mem::transmute(3_u8) };` kodidagi muammo nima?"
     options:
-      - "Muammo yo'q: bool 1 bayt, u8 ham 1 bayt, transmute o'lchamlar teng bo'lsa har doim to'g'ri"
-      - "bool faqat 0 va 1 qiymatlarini oladi, 3 yaroqsiz qiymat va uni yaratishning o'zi UB, hatto flag keyin ishlatilmasa ham"
-      - "Muammo faqat `if flag {}` da, chunki shartda tekshiruv bor"
-      - "transmute u8 dan bool'ga faqat debug rejimida taqiqlangan"
+      - "Muammo yo'q: o'lchamlar teng (1 bayt), shuning uchun transmute to'g'ri"
+      - "bool faqat 0 yoki 1 bo'ladi: 3 dan bool yaratishning o'zi UB, ishlatilmasa ham"
+      - "Muammo faqat `flag` keyin `if` shartida tekshirilsagina yuzaga keladi"
+      - "u8 dan bool'ga transmute debug'da panic beradi, release'da esa ishlaydi"
     answer: 1
     explain: "Reference'dagi 'invalid values' ro'yxati: bool 0 yoki 1 bo'lishi shart. Qiymat 'hosil bo'lgan' paytda (assignment, uzatish) UB sodir bo'ladi, ishlatish shart emas. Miri: 'constructing invalid value of type bool: encountered 0x03'. Teng o'lcham transmute'ning faqat birinchi sharti."
   - q: "Nega initsializatsiya qilinmagan xotira (`MaybeUninit<String>` ichida) ga `*slot_ptr = value` emas, `slot_ptr.write(value)` yoziladi?"
     options:
-      - "write tezroq, aks holda farq yo'q"
-      - "`*ptr = value` faqat Copy tiplar uchun ishlaydi"
-      - "`*ptr = value` eski qiymatni drop qiladi: initsializatsiya qilinmagan String'ni drop qilish UB. write esa eskisini o'qimaydi va drop qilmaydi"
-      - "write pointer'ni avtomatik null qiladi"
+      - "`write` shunchaki tezroq ishlaydi, natija va xavfsizlikda esa hech qanday farq yo'q"
+      - "`*ptr = value` faqat Copy tiplarda ishlaydi, String esa Copy emas, kompilyator rad etadi"
+      - "`*ptr = value` eski qiymatni drop qiladi, uninit String'ni drop qilish esa UB"
+      - "`write` yozgandan keyin pointer'ni null qiladi, bu ikkinchi marta yozishning oldini oladi"
     answer: 2
-    explain: "Oddiy assignment eski qiymatni destruktor bilan yo'q qiladi. Initsializatsiya qilinmagan baytlarda String destruktori tasodifiy pointer'ni free qiladi. ptr.write va MaybeUninit::write eski qiymatga tegmaydi, shuning uchun uninit xotiraga birinchi yozish aynan shu bilan bajariladi."
+    explain: "Oddiy assignment eski qiymatni destruktor bilan yo'q qiladi. Initsializatsiya qilinmagan baytlarda String destruktori tasodifiy pointer'ni free qiladi. ptr.write va MaybeUninit::write eski qiymatni o'qimaydi va drop qilmaydi, shuning uchun uninit xotiraga birinchi yozish aynan shu bilan bajariladi."
   - q: "Rust 1.84 da barqarorlashgan strict provenance API (`addr`, `with_addr`, `map_addr`) nimani hal qiladi?"
     options:
-      - "Pointer manzilini o'zgartirishda (masalan past bitlarni teg sifatida ishlatishda) pointer'ning provenance'i (qaysi allocation'ga huquqi borligi) saqlanishini aniq ifodalaydi"
-      - "Pointer'ni integerga aylantirish va qaytarishni (`as usize as *const T`) tezlashtiradi"
-      - "Raw pointer'larni safe qiladi, endi unsafe kerak emas"
-      - "Pointer'larning alignment'ini avtomatik tuzatadi"
+      - "Manzilni o'zgartirganda (masalan past bitlarga teg yozganda) provenance'ni saqlaydi"
+      - "Pointer'ni integerga aylantirib qaytarishni (`as usize as *const T`) optimizatsiyasiz tezlashtiradi"
+      - "Raw pointer dereference'ni safe qiladi: provenance compile vaqtida tekshiriladi"
+      - "Manzil o'zgartirilganda pointer'ning alignment'ini tip talabiga avtomatik moslab beradi"
     answer: 0
     explain: "Pointer = manzil + provenance. Integerga aylantirib qaytarish provenance'ni yo'qotadi yoki 'expose' qiladi, bu optimizatsiya va Miri'ni cheklaydi. map_addr/with_addr manzilni o'zgartiradi, provenance'ni esa boshqa pointer'dan oladi. Dereference baribir unsafe, alignment esa o'zingiz javobgarsiz."
 task:

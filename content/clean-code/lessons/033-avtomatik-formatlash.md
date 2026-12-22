@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Prettier jamoasi nega yangi formatlash opsiyalarini qabul qilmaydi?"
     options:
-      - "Texnik jihatdan opsiya qo'shish imkonsiz"
-      - "Ko'p opsiyalar Prettier'ning asosiy maqsadini buzadi: uslub haqidagi bahslar shunchaki \"qaysi opsiyani tanlaymiz\" bahsiga aylanadi"
-      - "Opsiyalar formatlashni sekinlashtiradi"
-      - "Opsiyalar faqat pullik versiyada"
+      - "Prettier parseri yangi opsiyani texnik jihatdan qabul qila olmaydigan qilib qurilgan"
+      - "Ko'p opsiyalar asosiy maqsadni buzadi: uslub bahsi opsiya tanlash bahsiga aylanib qoladi"
+      - "Har bir yangi opsiya formatlashni sezilarli sekinlashtirib, CI vaqtini oshirib yuboradi"
+      - "Qo'shimcha opsiyalar pullik versiya uchun ajratilgan, bepul versiya esa muzlatilgan"
     answer: 1
     explain: "Option Philosophy sahifasida opsiyalar ro'yxati muzlatilgani aytiladi. Asosiy sabab - bikeshedding: har bir opsiya jamoa ichida mayda bahs uchun yangi mavzu. Faqat texnik zarur opsiyalar (moslik uchun) istisno bo'lishi mumkin."
   - q: "Prettier quyidagilardan qaysi birini qilmaydi?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Rationale sahifasiga ko'ra Prettier faqat kodni chop etadi, uni transformatsiya qilmaydi: import'lar, kalitlar yoki klass a'zolarini saralamaydi, ixtiyoriy qavslarni qo'shmaydi yoki olib tashlamaydi. Import tartibi uchun alohida lint qoidasi yoki plagin kerak."
   - q: "Prettier hujjati `eslint-plugin-prettier` (Prettier'ni ESLint qoidasi sifatida ishga tushirish) haqida nima deydi?"
     options:
-      - "Bu yagona tavsiya etilgan usul"
-      - "U majburiy"
-      - "Umuman tavsiya etilmaydi: muharrirda ko'p qizil chiziq paydo bo'ladi, sekinroq va qo'shimcha murakkablik qatlami. Buning o'rniga eslint-config-prettier va Prettier'ni alohida ishga tushirish"
-      - "U faqat TypeScript uchun"
+      - "Bu yagona tavsiya etilgan usul: barcha muammolar muharrirda bitta joyda, birga ko'rinadi"
+      - "Bu majburiy: usiz ESLint va Prettier qoidalari albatta bir-biri bilan to'qnashadi"
+      - "Tavsiya etilmaydi: u sekinroq va ortiqcha qatlam; ikkalasini alohida ishga tushirish kerak"
+      - "U TypeScript loyihalari uchun kerak, JavaScript'da esa Prettier alohida ishga tushadi"
     answer: 2
     explain: "Integrating with Linters sahifasida Prettier'ni linter ichida ishga tushiruvchi plaginlar umuman tavsiya etilmasligi aytiladi. Tavsiya: `eslint-config-prettier` bilan to'qnashuvchi qoidalarni o'chirish va `prettier --check .` ni alohida ishga tushirish."
   - q: "Prettier'ning `printWidth` opsiyasi qanday ishlaydi?"
     options:
-      - "Bu qat'iy chegara: undan uzun qator bo'lsa xato beradi"
-      - "Bu yo'riqnoma: Prettier qatorlarni shu uzunlikka sig'dirishga harakat qiladi, lekin uzun satrlar, regex va identifikatorlar kabi hollarda undan oshishi mumkin"
-      - "Bu faqat kommentlarga ta'sir qiladi"
-      - "Bu faqat Markdown fayllari uchun"
+      - "Bu qat'iy chegara: undan uzun qator qolsa, `prettier --write` xato bilan to'xtaydi"
+      - "Bu yo'riqnoma: Prettier shunga intiladi, lekin uzun satr kabi hollarda oshishi mumkin"
+      - "Bu kommentlarga ta'sir qiladi: Prettier uzun kommentlarni shu kenglikda qatorlarga bo'ladi"
+      - "Bu Markdown uchun: kod fayllarida qator uzunligini `.editorconfig` belgilab beradi"
     answer: 1
     explain: "Rationale sahifasi `printWidth`ni qat'iy chegara emas, yo'riqnoma deb ta'riflaydi. Prettier satr literallarini bo'lmaydi, shuning uchun ular chegaradan oshishi mumkin."
   - q: "Jamoada Prettier joriy qilindi va eski kodni formatlash 900 ta faylga tegdi. `git blame` endi hamma qatorni shu commit'ga ko'rsatadi. Eng yaxshi yechim?"
     options:
-      - "Formatlash commit'ini `.git-blame-ignore-revs` fayliga qo'shish va `blame.ignoreRevsFile` sozlamasini yoqish"
-      - "Prettier'ni o'chirish"
-      - "Har bir faylni alohida commit'da formatlash"
-      - "git blame ishlatmaslik"
+      - "Formatlash commit'ini `.git-blame-ignore-revs`ga qo'shib, `blame.ignoreRevsFile`ni sozlash"
+      - "Formatlash commit'ini revert qilib, Prettier'ni yangi yoziladigan fayllarga ham qo'llamaslik"
+      - "900 ta faylning har birini alohida commit'da formatlab, blame tarixini maydalab chiqish"
+      - "Muallifni aniqlashda `git blame`dan voz kechib, faqat pull request tarixiga tayanish"
     answer: 0
     explain: "Git `--ignore-revs-file` va `blame.ignoreRevsFile` orqali ko'rsatilgan commit'larni blame'dan chiqaradi, GitHub ham `.git-blame-ignore-revs` faylini hisobga oladi. Shuning uchun katta formatlash alohida commit'da qilinadi va shu faylga qo'shiladi."
   - q: "Martin \"jamoa qoidalari\" haqida nima deydi?"
     options:
-      - "Har bir dasturchi o'z uslubida yozishi kerak"
-      - "Eng tajribali dasturchining uslubi qabul qilinadi"
-      - "Uslub muhim emas"
-      - "Jamoa bitta formatlash uslubiga kelishishi va hamma unga amal qilishi kerak: kod bazasi bitta odam yozgandek ko'rinishi kerak"
+      - "Har bir dasturchi o'ziga qulay uslubda yozsin, review'da uslub muhokama qilinmasin"
+      - "Eng tajribali dasturchining uslubi o'z-o'zidan butun jamoa uchun qoida bo'lib qoladi"
+      - "Uslub ikkinchi darajali: kod ishlasa, fayllar har xil formatlangani muammo emas"
+      - "Jamoa bitta formatlash uslubiga kelishsin: kod bazasi bitta odam yozgandek ko'rinsin"
     answer: 3
     explain: "Martin formatlash bobida jamoa qoidalarining shaxsiy afzalliklardan ustunligini ta'kidlaydi. Bir xil uslub o'quvchiga har bir faylda yangi qoidalarga moslashmaslik imkonini beradi. Prettier aynan shu kelishuvni avtomatlashtiradi."
 task:

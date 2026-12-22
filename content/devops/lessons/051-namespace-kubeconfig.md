@@ -12,58 +12,58 @@ sources:
 quiz:
   - q: "`team-a` namespace'idagi pod `wget http://api.team-b` qildi va javob oldi. Namespace'larni to'siq deb o'ylagan jamoa nimani noto'g'ri tushungan?"
     options:
-      - "Hech narsa: namespace'lar orasida trafik default'da bloklanadi, bu xato"
-      - "Namespace nom doirasini beradi, tarmoq izolyatsiyasini emas: default'da har pod har Service'ga yeta oladi. To'siq uchun NetworkPolicy (67-dars) kerak"
-      - "Namespace'lar faqat `kubectl` uchun mavjud, API server ularni bilmaydi"
-      - "`api.team-b` DNS xatosi, aslida bu so'rov `team-a`dagi `api`ga ketgan"
+      - "Namespace'lar orasidagi trafik default'da bloklanadi, bu javob esa klaster xatosi"
+      - "Namespace nom doirasini beradi, tarmoq izolyatsiyasini emas (NetworkPolicy kerak)"
+      - "Namespace'lar faqat `kubectl` filtri, API server obyektlarni ularga ajratmaydi"
+      - "`api.team-b` DNS'da topilmaydi, aslida so'rov `team-a`dagi `api`ga ketgan"
     answer: 1
     explain: "Real klasterda `l51a`dagi pod `api.l51b`ga yetdi. Klaster DNS search ro'yxati `api.team-b`ni `api.team-b.svc.cluster.local`ga yoyadi. Izolyatsiya NetworkPolicy, RBAC va ResourceQuota kabi alohida mexanizmlar bilan qo'shiladi, namespace ularni beradigan hudud."
   - q: "`kubectl get deployment` hech narsa ko'rsatmayapti, lekin siz Deployment'ni kecha apply qilgansiz. Birinchi qaysi tekshiruv?"
     options:
-      - "etcd'ni tekshirish"
-      - "`kubectl rollout restart`"
-      - "Klasterni qayta ishga tushirish"
-      - "`kubectl config view --minify` bilan joriy context'ning namespace'ini ko'rish va `kubectl get deployment -A` bilan hamma namespace'ni qidirish"
+      - "etcd'ga to'g'ridan-to'g'ri ulanib, Deployment yozuvi saqlanganini tekshirish"
+      - "`kubectl rollout restart` bilan Deployment'ni qayta ishga tushirib ko'rish"
+      - "Klaster node'larini qayta ishga tushirib, ro'yxatni yana bir so'rab ko'rish"
+      - "Context'dagi namespace'ni ko'rish va `get deployment -A` bilan qidirish"
     answer: 3
     explain: "Namespace'li obyektlar uchun `-n` berilmasa kubectl joriy context'dagi namespace'ni (yo'q bo'lsa `default`) ishlatadi. Obyekt boshqa namespace'da bo'lishi eng ko'p uchraydigan sabab. Boshqa variantlar obyekt borligini taxmin qilib davo qiladi."
   - q: "`l51b` namespace'ini o'chirdingiz va u `Terminating` holatida uzoq turibdi. Qaysi gap to'g'ri?"
     options:
-      - "Namespace'ning `spec.finalizers: [kubernetes]` qiymati o'chirishni to'xtatib turadi, namespace controller ichidagi hamma obyektni o'chirgach finalizer olib tashlanadi. Qotib qolgan bo'lsa, ichida o'chmayotgan obyekt (o'zining finalizer'i bilan) bor"
-      - "`Terminating` namespace'ning normal holati, u hech qachon o'chmaydi"
-      - "Namespace faqat `kubectl delete --force` bilan o'chadi"
-      - "Namespace'ni o'chirish uchun avval `kube-system`ni o'chirish kerak"
+      - "Controller ichidagi obyektlarni o'chirib bo'lmaguncha finalizer namespace'ni ushlaydi"
+      - "`Terminating` normal yakuniy holat: namespace ro'yxatda qolaveradi va o'zi o'chib ketmaydi"
+      - "Namespace faqat `kubectl delete --force` bilan o'chadi, oddiy delete uni belgilab qo'yadi xolos"
+      - "Namespace controller ishlashi uchun avval `kube-system`ni o'chirib yuborish kerak"
     answer: 0
     explain: "Real klasterda `kubectl get namespace l51b -o jsonpath='{.spec.finalizers}'` `[\"kubernetes\"]`ni ko'rsatdi va 20 soniyadan keyin namespace yo'qoldi. Qotib qolganda sabab ichidagi obyektlar va ularning finalizer'larida, `--force` namespace uchun yordam bermaydi."
   - q: "`KUBECONFIG=a.conf:b.conf` va ikkala faylda ham `admin` nomli user bor (a'da client sertifikat, b'da token). kubectl qaysi credential'ni ishlatadi?"
     options:
-      - "Ikkalasini birga: sertifikat va token"
-      - "Oxirgi fayl (b.conf) yutadi"
-      - "Birinchi fayl (a.conf) yutadi va `admin` yozuvi to'liq shu fayldan olinadi, b.conf'dagisi butunlay tashlanadi (maydonlar aralashmaydi)"
-      - "Xato: dublikat nom taqiqlangan"
+      - "Ikkalasi birga: a.conf sertifikati va b.conf token'i bitta umumiy `admin` yozuviga qo'shiladi"
+      - "Oxirgi fayl yutadi: b.conf'dagi `admin` yozuvi a.conf'dagisining ustiga yoziladi"
+      - "Birinchi fayl (a.conf) yutadi: `admin` yozuvi to'liq shu fayldan olinadi, aralashmaydi"
+      - "Hech biri: kubectl ikkala faylda bir xil user nomini ko'rib, xato xabari bilan to'xtaydi"
     answer: 2
     explain: "Hujjat qoidasi: har qiymat yoki map kaliti uchun birinchi o'rnatgan fayl yutadi va qiymat o'zgartirilmaydi, ikkinchi fayldagi mos kelmaydigan maydonlar ham tashlanadi. Shuning uchun fayl tartibi muhim. Bir xil `prod` cluster nomi turli server bilan boshqa fayldan kelsa ham, birinchisi qoladi."
   - q: "Qaysi obyekt turlari klaster darajasida (namespace'siz)?"
     options:
-      - "Deployment, Service, ConfigMap"
-      - "Pod, Secret, Job"
-      - "Faqat Namespace'ning o'zi"
-      - "Node, PersistentVolume, Namespace, StorageClass"
+      - "Deployment, Service, ConfigMap, ReplicaSet"
+      - "Pod, Secret, Job, PersistentVolumeClaim"
+      - "Namespace, ResourceQuota, Role, RoleBinding"
+      - "Node, PersistentVolume, Namespace"
     answer: 3
     explain: "Real klasterda `kubectl api-resources --namespaced=false` shu turlarni beradi (40 ta tur, CRD va admission policy'lar bilan). Ishchi yuklar (Pod, Deployment, Service, ConfigMap, Secret) namespace'li, jami 47 tur. PersistentVolumeClaim namespace'li, PersistentVolume esa yo'q."
   - q: "`dev.conf` kubeconfig'idagi context `namespace: l51a` bilan sozlangan. Foydalanuvchi `kubectl get pods -n kube-system` qildi va `Forbidden` oldi. Nima to'xtatdi?"
     options:
-      - "Context'dagi `namespace` maydoni: u boshqa namespace'larni yopadi"
-      - "Foydalanuvchi (ServiceAccount) RBAC ruxsatlari: rol faqat `l51a`da pod'larni o'qishga ruxsat beradi. Context'dagi namespace faqat default tanlov, `-n` bilan almashtiriladi"
-      - "kubectl `-n` bayrog'ini e'tiborsiz qoldiradi"
-      - "k3s kube-system'ni hamma uchun yopadi"
+      - "Context'dagi `namespace` maydoni foydalanuvchiga boshqa namespace'larni yopadi"
+      - "RBAC ruxsatlari: rol pod'larni o'qishga faqat `l51a`da ruxsat beradi"
+      - "kubectl context'da namespace bo'lsa, `-n` bayrog'ini e'tiborsiz qoldiradi"
+      - "k3s `kube-system` namespace'ini hamma foydalanuvchiga default yopib qo'yadi"
     answer: 1
     explain: "Xabarda `User \"system:serviceaccount:l51a:dev\" cannot list resource \"pods\" ... in the namespace \"kube-system\"` yozilgan: qaror autorizatsiyadan (RBAC, 116-dars), kubeconfig'dan emas. Context'ning namespace'i qulaylik uchun, xavfsizlik chegarasi emas."
   - q: "`kubectl --context staging-dev get pods` va birinchi faylda `current-context: prod-admin` bor. Qaysi context ishlatiladi va nega bu muhim?"
     options:
-      - "`prod-admin`: `current-context` bayroqdan ustun"
-      - "`staging-dev`: `--context` bayrog'i `current-context`dan ustun. Shuning uchun `kubectl delete` kabi buyruqlarda bayroqni yoki `current-context`ni aniq tekshirish xavfsizlik odati"
-      - "Ikkala context'ga ketadi"
-      - "Xato, `--context` faqat `config` buyruqlarida ishlaydi"
+      - "`prod-admin`: fayldagi `current-context` buyruq qatoridagi har qanday bayroqdan ustun"
+      - "`staging-dev`: `--context` bayrog'i faylda yozilgan `current-context`dan ustun"
+      - "Ikkalasi: buyruq avval `staging-dev`ga, keyin `prod-admin`ga yuboriladi"
+      - "Hech biri: `--context` bayrog'i faqat `kubectl config` buyruqlarida ishlaydi"
     answer: 1
     explain: "Hujjat tartibi: avval `--context` bayrog'i, keyin birlashtirilgan fayllardagi `current-context`. Noto'g'ri klasterga `delete` yuborish keng tarqalgan xato, `kubectl config current-context` va prompt'da context ko'rsatish buni kamaytiradi."
 task:

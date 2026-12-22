@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Javobda `Content-Length: 25` bor, lekin server yozish paytida xatoga uchrab faqat 10 bayt yubordi va ulanishni ochiq qoldirdi. Klient nima qiladi?"
     options:
-      - "10 baytni javob deb qabul qiladi: Content-Length e'tiborga olinmaydi"
-      - "Darhol xato beradi, chunki baytlar soni mos emas"
-      - "Qolgan 15 baytni kutadi (body to'liq emas): javob tugamaguncha ilova osilib qoladi yoki timeout oladi"
-      - "Ulanishni o'zi yopadi va javobni to'liq deb hisoblaydi"
+      - "10 baytni to'liq javob deb oladi: Content-Length maslahat xarakterida bo'ladi"
+      - "Darhol xato beradi, chunki birinchi paketdagi baytlar 25 ta emas"
+      - "Qolgan 15 baytni kutadi: osilib qoladi yoki timeout oladi"
+      - "Ulanishni o'zi yopadi va kelgan 10 baytni to'liq javob deb hisoblaydi"
     answer: 2
     explain: "Content-Length body'ning aniq uzunligi: qabul qiluvchi shuncha bayt kelguncha kutadi. Ulanish yopilmasa, klient qolgan baytlarni kutadi (idle timeout yoki ilova timeout'i gacha). Ulanish yopilsa, klient javobni to'liq emas deb hisoblashi kerak. Shuning uchun uzunlik oldindan noma'lum bo'lsa chunked ishlatiladi."
   - q: "`Transfer-Encoding: chunked` va `Content-Length: 5` birga kelgan so'rovni qat'iy server qanday qayta ishlaydi?"
     options:
-      - "Content-Length bo'yicha o'qiydi, chunked'ni e'tiborsiz qoldiradi"
-      - "Ikkala usulda ham o'qib, kattasini tanlaydi"
-      - "Uzunlikni ikkala usulda ham aniqlay oladi, shuning uchun muammo yo'q"
-      - "So'rovni rad etadi (400) yoki faqat Transfer-Encoding bo'yicha o'qiydi, har holda javobdan keyin ulanishni yopadi; oraliq tugun esa Content-Length'ni olib tashlashi kerak"
+      - "Content-Length bo'yicha 5 bayt o'qiydi, chunked'ni e'tiborsiz qoldirib davom etadi"
+      - "Ikkala usulda ham o'qib, kattaroq uzunlik chiqqanini tanlaydi va ulanishni saqlaydi"
+      - "Ikkalasidan bir xil uzunlik chiqadi, shuning uchun so'rovni odatdagidek bajaradi"
+      - "400 bilan rad etadi yoki faqat chunked bo'yicha o'qib, ulanishni yopadi"
     answer: 3
     explain: "RFC 9112 6.3: Transfer-Encoding Content-Length'dan ustun, lekin bunday xabar shubhali, server uni rad etishi mumkin va ulanishni yopishi shart. Ikki tugun bu xabarni turlicha o'qisa, ular xabar chegarasi haqida kelisha olmaydi, bu request smuggling'ning asosi. Darsdagi Node.js server aynan 400 qaytardi."
   - q: "Chunked tanada `1A\\r\\n` + 26 bayt ma'lumot + `\\r\\n` keldi. Chunk-size nima va u necha bayt?"
     options:
-      - "O'nlik 1 va 'A' belgisi qo'shimcha"
-      - "O'n oltilik (hex) son: 0x1A = 26 bayt ma'lumot"
-      - "Sakkizlik son: 1A noto'g'ri, xato"
-      - "O'nlik 1A = 'bir A', ya'ni ikki bayt"
+      - "O'nlik 1 soni va 'A' belgisi: chunk 1 bayt, 'A' esa kengaytma"
+      - "O'n oltilik (hex) son: 0x1A, ya'ni 26 bayt ma'lumot"
+      - "Sakkizlik son bo'lishi kerak, 1A noto'g'ri: xato"
+      - "O'nlik yozuv: 1 va A (10) qo'shilib, 11 bayt"
     answer: 1
     explain: "chunk-size har doim o'n oltilik raqamlar (HEXDIG, katta-kichik harf farqsiz). 1A = 26. Shuning uchun decoder parseInt(x, 16) ishlatishi va boshqa belgi kelsa xato berishi kerak. Chunk-data uzunligi shu son bilan aniqlanadi, ichida CRLF bo'lsa ham."
   - q: "Chunked javobning oxirida `0\\r\\nX-Rows: 5\\r\\n\\r\\n` keldi. `X-Rows` nima va unga ishonish mumkinmi?"
     options:
-      - "Trailer maydoni: body'dan keyin yuborilgan metadata (masalan yakuniy hisob). Barcha oraliq tugunlar uni saqlab o'tkazishi kafolatlanmagan, shuning uchun asosiy mantiq unga bog'lanmasligi kerak"
-      - "Oddiy header, u javob boshida bo'lishi kerak edi, xato"
-      - "Chunk extension: har chunk uchun majburiy parametr"
-      - "Oxirgi chunk'ning ma'lumoti"
+      - "Trailer maydoni: oraliq tugunlar tashlab yuborishi mumkin, mantiqni bog'lamang"
+      - "Javob boshida kelishi kerak bo'lgan oddiy header: joyi noto'g'ri, server xatosi"
+      - "Chunk extension: har chunk bilan birga yuborilishi majburiy bo'lgan parametr"
+      - "Oxirgi chunk'ning ma'lumoti: u body'ning bir qismi sifatida o'qilishi shart"
     answer: 0
     explain: "Chunked tugagandan keyin (0 uzunlikli last-chunk) trailer-section kelishi mumkin: header'ga o'xshash qatorlar, bo'sh qator bilan tugaydi. Ularni faqat ruxsat etilgan maydonlar uchun yuborish mumkin va oraliq tugunlar ularni tashlab yuborishi mumkin. Chunk extension esa chunk-size'dan keyin ';' bilan yoziladi."
   - q: "Backend dasturchi so'rovni qo'lda `split('\\n')` bilan parse qilmoqchi. Nima uchun bu production uchun xavfli?"
     options:
-      - "HTTP matnli, shuning uchun qo'lda parse qilish eng tez va xavfsiz"
-      - "split sekin ishlaydi"
-      - "Bare LF, header nomidan oldingi bo'sh joy, takrorlangan Content-Length va chunked kabi chegara holatlarni qat'iy rad etish kerak; bitta tugun yumshoq, boshqasi qat'iy bo'lsa, ular xabar chegarasini turlicha ko'radi"
-      - "Faqat HTTPS'da xavfli"
+      - "HTTP matnli protokol, shuning uchun qo'lda parse qilish eng tez va xavfsiz yo'l"
+      - "`split` katta so'rovda sekin ishlaydi: xavf faqat unumdorlikda, ma'noda emas"
+      - "Chegara holatlari qat'iy rad etilmasa, ikki tugun xabar chegarasini turlicha ko'radi"
+      - "Faqat HTTPS'da xavfli: shifr ochilgach qatorlar `\\r\\n` bo'lmay qolishi mumkin"
     answer: 2
     explain: "Parsing xatolari odatda ikki tugunning kelishmovchiligi sifatida zaiflik bo'ladi: bittasi bo'sh joyni, bare LF'ni yoki ikkinchi Content-Length'ni qabul qiladi, ikkinchisi rad etadi. Shuning uchun tayyor, qat'iy parser (llhttp kabi) ishlating va noaniq xabarni rad eting. HTTPS bu muammoni hal qilmaydi: u tashiladigan baytlarni shifrlaydi, ularning ma'nosini emas."
   - q: "API ko'p MB'lik eksportni oldindan hajmini bilmay, qator-qator yuboradi. Gateway esa `411 Length Required` qaytaradi. Nima bo'ldi va nima qilish mumkin?"
     options:
-      - "Server HTTP/1.0 ishlatmoqda, HTTP/2 ga o'tish shart"
-      - "Gateway chunked so'rovni qo'llamaydi (yoki so'rov body'sini to'liq buferlamoqchi): eksport javob bo'lsa bu muammo emas, so'rov bo'lsa Content-Length bilan yuborish yoki gateway'ni sozlash kerak"
-      - "Chunked noto'g'ri formatlangan"
-      - "Content-Length ni 0 qilib qo'yish kerak"
+      - "Server HTTP/1.0 ishlatyapti: muammoni faqat HTTP/2 ga o'tish bilan hal qilsa bo'ladi"
+      - "Gateway chunked so'rov body'sini qabul qilmaydi: Content-Length yoki sozlama kerak"
+      - "Chunked javob noto'g'ri formatlangan: gateway oxirgi nol uzunlikli chunk'ni topmagan"
+      - "Chunked bilan birga `Content-Length: 0` qo'shish kerak, shunda gateway qabul qiladi"
     answer: 1
     explain: "Ba'zi gateway'lar chunked so'rov body'sini qabul qilmaydi yoki oldindan uzunlikni talab qiladi; RFC 9112 6.3 ham uzunlik oldindan ma'lum bo'lsa Content-Length ishlatishni tavsiya qiladi. Javobni chunked yuborish alohida masala: u oqimli yuborishga imkon beradi va bunday cheklovga ega emas (gateway uni buferlashi mumkin, lekin 411 qaytarmaydi)."
 task:

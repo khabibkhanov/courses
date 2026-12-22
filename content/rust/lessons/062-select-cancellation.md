@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "`tokio::select!` ikkita branch'ni kutyapti. Birinchisi tugadi. Ikkinchi branch'ning future'iga nima bo'ladi?"
     options:
-      - "U fonda ishlashda davom etadi, natijasi tashlab yuboriladi"
-      - "U to'xtatilib turiladi va keyingi select! chaqiruvida davom ettiriladi"
-      - "U drop qilinadi: yarim yo'lda to'xtaydi, `Drop` ishlaydi, lekin keyingi await'dan keyingi kod bajarilmaydi"
-      - "select! uni spawn qilib, alohida task'da tugatadi"
+      - "U fonda ishlashda davom etadi, natijasi esa tashlab yuboriladi"
+      - "U muzlatib qo'yiladi va keyingi `select!` chaqiruvida davom etadi"
+      - "U drop qilinadi, to'xtagan await'dan keyin davom etmaydi"
+      - "`select!` uni alohida task'ga spawn qilib, oxirigacha yetkazadi"
     answer: 2
     explain: "select! hamma branch'ni bitta task ichida bir vaqtda poll qiladi. Birinchi tugaganda qolganlari drop qilinadi: ularning lokal o'zgaruvchilarining Drop'i ishlaydi, lekin to'xtagan `.await`dan keyingi kod hech qachon bajarilmaydi. Fonda davom etish faqat `tokio::spawn` qilingan task'larda bo'ladi."
   - q: "`timeout(Duration::from_secs(1), socket.write_all(&katta_xabar)).await` `Err(Elapsed)` qaytardi. Socket haqida nima aytish mumkin?"
     options:
-      - "Hech narsa yozilmagan: write_all atomik"
-      - "Xabar to'liq yozilgan, faqat tasdiq kech keldi"
-      - "Xabarning noma'lum qismi yozilgan bo'lishi mumkin: write_all cancel-safe emas, socket'ni protokol uchun ishonchsiz deb hisoblash kerak"
-      - "Tokio xatoni qaytarib, avtomatik qayta yozadi"
+      - "Hech narsa yozilmagan: `write_all` atomik, yo hammasi, yo hech narsa"
+      - "Xabar to'liq yozilgan, faqat qabul qilganlik tasdig'i kechikib qolgan"
+      - "Noma'lum qismi yozilgan bo'lishi mumkin: socket'ga ishonib bo'lmaydi"
+      - "Qolgan qismi buferda saqlanib, tokio uni keyingi yozishda o'zi yuboradi"
     answer: 2
     explain: "timeout elapsed bo'lganda ichki future drop qilinadi. write_all tsiklda ko'p marta yozadi, drop paytida bir qismi allaqachon socket'ga ketgan bo'lishi mumkin. Hujjat write_all'ni cancel-safe emas deb belgilaydi. Odatda bunday socket yopiladi va ulanish qayta ochiladi."
   - q: |
@@ -41,34 +41,34 @@ quiz:
       ```
       Xabarlar har 40 ms da keladi.
     options:
-      - "Har 100 ms da, xabarlardan mustaqil"
-      - "Hech qachon xabarlar kelib turguncha: har aylanishda yangi `sleep` yaratiladi va xabar kelganda eskisi drop bo'lib, hisob noldan boshlanadi"
-      - "Faqat birinchi xabardan oldin"
-      - "Kompilyatsiya bo'lmaydi: select! ichida sleep ishlatib bo'lmaydi"
+      - "Har 100 ms'da: `sleep` xabarlardan mustaqil ravishda sanab boradi"
+      - "Xabarlar kelib turguncha chiqmaydi: `sleep` har safar yangilanadi"
+      - "Faqat birinchi xabardan oldin, keyin `sleep` branch'i o'chib qoladi"
+      - "Kompilyatsiya bo'lmaydi: `select!` ichida `sleep` ishlatib bo'lmaydi"
     answer: 1
     explain: "`sleep(...)` ifodasi select! har ishga tushganda qayta baholanadi. Xabar kelsa, rx.recv() branch'i yutadi, sleep future'i drop bo'ladi va keyingi aylanishda yangisi yaratiladi. 40 ms < 100 ms bo'lgani uchun u hech qachon tugamaydi. Yechim: `interval` yoki pin qilingan sleep'ni tsikldan tashqarida saqlash."
   - q: "`select!` tsiklida `read_exact` ni ishlatish nega xavfli?"
     options:
-      - "read_exact panic qiladi"
-      - "Boshqa branch yutsa, read_exact future'i drop bo'ladi va allaqachon o'qilgan baytlar yo'qoladi: cancel-safe emas"
-      - "read_exact faqat current_thread runtime'da ishlaydi"
-      - "read_exact Send emas"
+      - "Boshqa branch yutib chiqsa, `read_exact` drop paytida panic qiladi"
+      - "Boshqa branch yutsa, qisman o'qilgan baytlar yo'qoladi: cancel-safe emas"
+      - "`read_exact` `select!` ichida faqat `current_thread` runtime'da ishlaydi"
+      - "`read_exact` future'i Send emas, `select!` esa Send future talab qiladi"
     answer: 1
     explain: "read_exact buferni to'ldirish uchun bir necha marta o'qishi mumkin. Bekor qilinsa, qisman o'qilgan baytlar future ichida qoladi va u bilan yo'qoladi. Hujjatda read va read_buf cancel-safe, read_exact, read_to_end va write_all esa yo'q. Yechim: bufer holatini future'dan tashqarida saqlash."
   - q: "`let mut ish = async { ... }; tokio::select! { v = &mut ish => ..., _ = sleep(..) => ... }` nega E0277 beradi va tuzatish nima?"
     options:
-      - "`async` blok Unpin emas, `&mut` orqali poll qilish uchun uni pin qilish kerak: `tokio::pin!(ish)` yoki `std::pin::pin!`"
-      - "sleep va async blok bir xil tipda bo'lishi kerak"
-      - "`ish` `Send` emas, uni `Arc`ga o'rash kerak"
-      - "select! ichida `&mut` ishlatish taqiqlangan, har doim future qiymatini bering"
+      - "`async` blok Unpin emas: uni `tokio::pin!` bilan pin qilish kerak bo'ladi"
+      - "`sleep` va async blok bir xil `Output` tipida bo'lishi kerak"
+      - "`ish` Send emas, uni `Arc` ichiga o'rab `select!` ga berish kerak"
+      - "`select!` da `&mut` taqiqlangan, future'ni qiymat bilan bering"
     answer: 0
     explain: "Future'ni `&mut ish` bilan qayta-qayta poll qilish uchun `&mut F: Future` bo'lishi kerak, bu esa `F: Unpin` talab qiladi. async blok va async fn'dan chiqqan future'lar o'z ichiga reference olishi mumkin, shuning uchun Unpin emas (64-dars). `pin!` future'ni stack'da joyidan qimirlamaydigan qiladi. `&mut` ishlatish taqiqlanmagan: tsikl davomida bitta future'ni davom ettirishning to'g'ri yo'li shu."
   - q: "Quyidagi holatlardan qaysi birida `timeout` ni ichki future bekor qilinishi xavfli bo'lgan operatsiyaga qo'llash eng katta moliyaviy xavf tug'diradi?"
     options:
-      - "Kesh'dan qiymat o'qish"
-      - "`mpsc::Receiver::recv`"
-      - "Mijoz ping'ini kutish"
-      - "To'lov provayderiga \"pul yechish\" so'rovini yuborib javob kutish"
+      - "Keshdan qiymat o'qib, natijani kutib turish"
+      - "`mpsc::Receiver::recv` orqali yangi xabar kutish"
+      - "Mijozdan navbatdagi ping kelishini kutish"
+      - "To'lovga \"pul yechish\" so'rovi javobini kutish"
     answer: 3
     explain: "Elapsed bo'lganda ichki future drop bo'ladi, lekin so'rov allaqachon tashqi tizimga yetgan va bajarilgan bo'lishi mumkin: timeout natijasini 'amal bajarilmadi' deb o'qib bo'lmaydi. Bunday amallar idempotency key bilan qayta so'ralishi va holat alohida tekshirilishi kerak. Qolgan uch operatsiya bekor qilinsa yo'qotadigan ma'lumot yo'q (recv cancel-safe)."
 task:

@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Jamoa 'kelasi hafta production'da tasodifiy pod'larni o'chirib ko'ramiz' dedi. Principles of Chaos nuqtai nazaridan birinchi qadam nima bo'lishi kerak?"
     options:
-      - "Eng muhim servisni tanlab, darhol o'chirish"
-      - "Tizimning normal holatini o'lchanadigan chiqish bilan (masalan, xato ulushi va p99) belgilash va shu holat saqlanadi degan gipoteza yozish"
-      - "Hamma pod'lar uchun PodDisruptionBudget qo'yish"
-      - "Chaos Mesh'ni o'rnatish va Dashboard'dan tajriba yaratish"
+      - "Eng muhim servisning bitta pod'ini o'chirib, nima sinishini kuzatish"
+      - "Steady state'ni o'lchanadigan chiqishda belgilab, gipoteza yozish"
+      - "Hamma servisga PodDisruptionBudget qo'yib, o'chirishdan himoyalash"
+      - "Chaos Mesh o'rnatib, Dashboard'da birinchi tajribani yaratish"
     answer: 1
     explain: "Chaos engineering tajriba: avval steady state (throughput, xato ulushi, latency persentillari) o'lchanadi, so'ng 'bu hodisa paytida ham saqlanadi' gipotezasi yoziladi. Asbob (Chaos Mesh) keyin keladi, tajribasiz o'chirish esa shunchaki sindirish. PDB voluntary eviction'dan himoya qiladi, majburan o'chirishdan emas."
   - q: "Laboratoriyada 3 replika, 200 rps (har replika 100 rps ko'taradi), bitta pod o'ldirildi. Xato 0%, lekin steady state buzildi. Sabab nima va nima qilish kerak?"
     options:
-      - "Retry'lar noto'g'ri sozlangan; retry sonini oshirish kerak"
-      - "Pod'lar orasida yuk teng bo'linmayapti; Service'ni almashtirish kerak"
-      - "Chaos eksperimenti xato; xatosiz tajriba steady state'ni buzmaydi"
-      - "Qolgan 2 replikaning sig'imi 200 rps yukka teng, rho 1 ga yaqin, navbat o'sdi va p99 chegaradan oshdi; N+1 uchun replika qo'shish kerak"
+      - "Retry'lar kam sozlangan: retry sonini oshirib, sekin so'rovlarni qayta yuborish"
+      - "Service yukni teng taqsimlamayapti: boshqa turdagi Service'ga almashtirish kerak"
+      - "Tajriba noto'g'ri o'lchangan: xato 0% bo'lsa steady state buzilmagan hisoblanadi"
+      - "2 replika sig'imi 200 rps yukka teng bo'lib, p99 buzildi; replika qo'shish kerak"
     answer: 3
     explain: "Steady state'da p99 < 500 ms ham bor edi. 2 replika x 100 rps = 200 rps, yuk esa 200: navbat hockey stick qismiga kirdi (111-dars) va p99 518 ms bo'ldi. 4 replika bilan qolgan 3 tasi 300 rps ko'taradi va gipoteza saqlanadi."
   - q: "Laboratoriyada +300 ms latency kiritish (timeout 1 s, retry 2, navbat chegarasi yo'q) tajribasi tugaganidan keyin ham throughput nol bo'lib qoldi. Pod o'ldirish esa bunday qilmadi. Nega?"
     options:
-      - "Sekin javob worker'ni uzoq band qiladi, sig'im keskin tushadi, navbat o'sadi, timeout'lar retry hosil qiladi va tizim hodisa tugaganidan keyin ham o'zini tiklay olmaydi; queueLimit bilan tiklandi"
-      - "Latency kiritish pod'larni doimiy buzadi"
-      - "Chaos tajribasi tugamagan, davom etyapti"
-      - "Pod o'ldirishda Kubernetes qayta yaratadi, latency'da esa bu mexanizm yo'q"
+      - "Sekin javob worker'larni band qilib, navbat va retry o'z-o'zini kuchaytiradi"
+      - "Latency kiritish pod'larning jarayonini buzadi va ular qayta ishga tushmay qoladi"
+      - "Latency tajribasi aslida tugamagan: kechikish Chaos Mesh o'chirilguncha qoladi"
+      - "Kubernetes o'lgan pod'ni tiklaydi, sekin pod'ni ham restart qilishi kerak edi"
     answer: 0
     explain: "Bog'liq servis sekinlashsa har so'rov uzoqroq worker'ni ushlab turadi. Sig'im pasayadi, kutish o'sadi, mijoz timeout bilan retry yuboradi va navbat behuda ish bilan to'ladi. Hodisa to'xtasa ham kirish tezligi sig'imdan yuqori qoladi. queueLimit ortiqchani rad etadi va 60-soniyada tizim tiklandi. Pod o'ldirish sig'imni kamaytiradi, lekin so'rovlarni sekinlashtirmaydi."
   - q: "PodChaos manifestida `action: pod-failure`, `mode: one` bor, lekin `duration` yozilmagan. Chaos Mesh hujjatiga ko'ra nima bo'ladi?"
     options:
-      - "Tajriba bir soniya ishlaydi va o'chadi"
-      - "Manifest rad etiladi, chunki duration majburiy"
-      - "Nosozlik tajriba to'xtatilguncha yoki o'chirilguncha faol qoladi"
-      - "Pod bir marta qayta ishga tushadi"
+      - "Nosozlik bir marta kiritilib, default 30 soniyadan keyin o'zi o'chadi"
+      - "Manifest rad etiladi, chunki `pod-failure` uchun `duration` majburiy maydon"
+      - "Nosozlik tajriba to'xtatilguncha yoki o'chirilguncha faol bo'lib turaveradi"
+      - "Pod bir marta qayta ishga tushadi va tajriba shu bilan tugagan hisoblanadi"
     answer: 2
     explain: "Hujjat: pod-failure uchun duration'ni tushirib qoldirsangiz, fault siz to'xtatmaguningizcha yoki tajribani o'chirmaguningizcha faol turadi. Shuning uchun xavfsizlik uchun har doim duration yozing va abort yo'lini biling."
   - q: "Production'da birinchi marta chaos tajribasi o'tkaziladi. Qaysi reja blast radius'ni to'g'ri cheklaydi?"
     options:
-      - "Barcha namespace'lar, `mode: all`, duration yo'q, kechasi"
-      - "Bitta servisning bitta pod'i (`mode: one`), aniq label selector, 30 soniyalik duration, steady state metrikalari kuzatilib, buzilsa to'xtatiladi"
-      - "Faqat staging'da o'tkazib, production'da hech qachon qilmaslik"
-      - "Hamma jamoaga xabar bermasdan tajriba o'tkazish, haqiqiy reaksiyani ko'rish uchun"
+      - "Barcha namespace'lar, `mode: all`, duration'siz, trafik kam bo'lgan kechada"
+      - "Bitta pod, aniq selector, qisqa duration, steady state kuzatuvi va to'xtatish"
+      - "Faqat staging'da o'tkazish, chunki production'dagi har qanday tajriba incident"
+      - "Hech kimni ogohlantirmay o'tkazish, chunki shunda haqiqiy reaksiya ko'rinadi"
     answer: 1
     explain: "Principles of Chaos blast radius'ni minimal tutishni talab qiladi: tor selector, kichik mode, qisqa duration va kuzatuv. Staging production trafigini takrorlamaydi (tamoyil production'da sinashni tavsiya qiladi), jamoani ogohlantirmaslik esa xavfsizlik emas. Hammasini birdan o'chirish tajriba emas, incident."
   - q: "Real k3s'da 3 replikali Deployment'dan bitta pod majburan o'chirildi (`--grace-period=0 --force`), mijoz 400 so'rovdan 0 tasini yo'qotdi. Avvalgi urinishda 1 ta yo'qotgan edi. Xulosa qaysi?"
     options:
-      - "Tizim mukammal, tajriba tugadi"
-      - "Birinchi natija xato edi, e'tiborsiz qoldirish kerak"
-      - "Gipoteza amalda saqlanadi, lekin xato oynasi bor va u tasodifiy: tajribani takrorlash va avtomatlash, yo'qotishni SLO bilan solishtirish kerak"
-      - "Replika sonini 1 ga tushirish mumkin"
+      - "Tizim yo'qotishsiz ishlashi isbotlandi: tajribani yopib, boshqasiga o'tish kerak"
+      - "Birinchi urinishdagi yo'qotish o'lchash xatosi, uni natijadan chiqarib tashlash kerak"
+      - "Xato oynasi bor va tasodifiy: tajribani takrorlab, natijani SLO bilan solishtirish kerak"
+      - "Yo'qotish nol chiqqani uchun replikalar sonini endi bemalol 1 ga tushirish mumkin"
     answer: 2
     explain: "Endpoint o'zgarishi tarqalguncha qisqa oyna bor: undagi so'rovlarning ba'zilari o'lgan pod'ga yetadi. Bir tajriba isbot emas, shuning uchun tajribalar takrorlanadi va avtomatlashtiriladi. Yo'qotish kichik, lekin nolga teng deb bo'lmaydi: u SLO budjetidan qancha yeyishini hisoblang (107-dars)."
 task:

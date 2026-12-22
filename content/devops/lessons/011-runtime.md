@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Node'da `ps` konteyner jarayonining ota jarayoni (PPID) `containerd-shim`, shim'ning o'zining PPID'i esa 1 ekanini ko'rsatdi. containerd'ni yangilash uchun qayta ishga tushirsangiz konteynerlar nima bo'ladi?"
     options:
-      - "Konteynerlar ishlashda davom etadi: ularni shim ushlab turadi (ota jarayon containerd emas), containerd qayta ishga tushgach ularga qayta ulanadi"
-      - "Hammasi to'xtaydi, chunki containerd ularning ota jarayoni"
-      - "Konteynerlar qayta ishga tushadi, lekin ma'lumot yo'qoladi"
-      - "Faqat Kubernetes node'ida shunday bo'ladi, Docker'da emas"
+      - "Ishlashda davom etadi: ularni shim ushlab turadi, containerd qayta ulanadi"
+      - "Hammasi to'xtaydi: containerd ularning ota jarayoni bo'lib, o'zi bilan o'ldiradi"
+      - "Shim ularni qayta ishga tushiradi, shunda yoziladigan qatlamdagi ma'lumot yo'qoladi"
+      - "Kubernetes pod'lari tirik qoladi, Docker konteynerlari esa containerd bilan birga o'ladi"
     answer: 0
     explain: "Shim daemon'ga aylantirilgan va PID 1 ostiga o'tgan, konteyner jarayoni uning farzandi. containerd o'chib yonsa ham shim va konteyner tirik qoladi, ularning stdio'si va chiqish holati shim'da. Dockerd'ni qayta ishga tushirish esa alohida masala: `live-restore` o'chiq bo'lsa Docker konteynerlarni to'xtatadi."
   - q: "`kubectl get node -o wide` ustunida `CONTAINER-RUNTIME` qiymati `containerd://2.3.7-k3s1`. Dasturchi node'ga kirib `docker ps` yozdi: bo'sh yoki 'command not found'. Bu muammomi?"
     options:
-      - "Ha, node buzilgan, Docker ishlayotgan bo'lishi kerak"
-      - "Ha, Docker o'rnatilmagan, shuning uchun image'lar tortilmaydi"
-      - "Yo'q: kubelet CRI orqali to'g'ridan-to'g'ri containerd bilan gaplashadi, Docker daemon kerak emas (Kubernetes 1.24'dan dockershim olib tashlangan). Konteynerlarni `crictl ps` yoki `ctr` bilan ko'rish kerak"
-      - "Yo'q, lekin `docker` buyrug'i faqat root bilan ishlaydi"
+      - "Ha: node'da Docker daemon ishlashi shart, usiz pod'lardagi konteynerlar tirik qolmaydi"
+      - "Ha: Docker bo'lmagani uchun containerd Docker formatidagi image'larni torta olmaydi"
+      - "Yo'q: kubelet containerd bilan CRI orqali gaplashadi, `crictl ps` ishlating"
+      - "Yo'q: `docker ps` containerd konteynerlarini `sudo` bilan ishga tushirilsa ko'rsatadi"
     answer: 2
     explain: "Kubernetes runtime bilan CRI (gRPC) orqali gaplashadi. Docker o'zi containerd ustiga qurilgan, lekin kubelet uni oraliq qatlam sifatida ishlatmaydi. Node'dagi konteynerlar containerd'ning `k8s.io` namespace'ida, Docker esa `moby` namespace'ini ko'radi: ular bir-birining konteynerlarini ko'rmaydi."
   - q: "`runc` bilan konteyner `create` qilindi, `ps` jarayon nomini `runc:[2:INIT]` ko'rsatdi. Keyin `start` qilindi va nom `sleep`ga o'zgardi, PID bir xil. Bu nimani anglatadi?"
     options:
-      - "`start` yangi jarayon yaratdi va eskisini o'chirdi"
-      - "`runc` konteynerni emulyatsiya qiladi"
-      - "Ikkita konteyner bir PID'ni bo'lishmoqda"
-      - "`create` namespace, mount va cgroup'larni sozlab, `runc init` jarayonini kutish holatida qoldirdi, `start` esa uni foydalanuvchi buyrug'iga `exec` qildi: PID o'zgarmaydi, dastur ichkaridan almashadi"
+      - "`start` yangi `sleep` jarayonini yaratib, unga o'chirilgan init'ning PID raqamini bergan"
+      - "`runc` kutish holatida dasturni emulyatsiya qiladi, `start` esa emulyatsiyani o'chiradi"
+      - "`create` va `start` ikki konteyner yaratadi va ular bitta PID'ni navbat bilan ishlatadi"
+      - "`create` muhitni tayyorlaydi, `start` init jarayonini buyruqqa `exec` qiladi"
     answer: 3
     explain: "OCI lifecycle ikki bosqichga bo'lingan: `create` hamma izolyatsiyani yaratadi, lekin foydalanuvchi dasturini ishga tushirmaydi (`created`), `start` shu jarayonni `exec` bilan kerakli buyruqqa aylantiradi (`running`). Bu ajratish runtime'larga `create`dan keyin, `start`dan oldin tarmoq va hook'lar sozlash imkonini beradi (Kubernetes CNI aynan shunday ishlaydi)."
   - q: "`runc delete` ishlab turgan konteyner uchun `cannot delete container ... that is not stopped: running` xatosini berdi. Qanday to'g'ri harakat qilinadi?"
     options:
-      - "`runc delete` ni qayta-qayta urinish"
-      - "Avval `runc kill <id> KILL` (yoki TERM) bilan to'xtatish, holat `stopped` bo'lgach `delete`; shoshilinch holatda `delete -f`"
-      - "Konteyner bundle katalogini qo'lda o'chirish"
-      - "Hosting'ni qayta ishga tushirish"
+      - "`runc delete` buyrug'ini jarayon o'zi tugaguncha qayta-qayta urinib ko'rish"
+      - "Avval `runc kill` bilan to'xtatib, keyin `delete` (yoki `delete -f`)"
+      - "Konteynerning bundle katalogini qo'lda o'chirib, `runc` holatni o'zi tozalashini kutish"
+      - "Avval `runc pause` bilan muzlatib, holat `paused` bo'lgach oddiy `delete` berish"
     answer: 1
     explain: "OCI qoidasi: o'chirish faqat to'xtatilgan (yoki hali ishga tushmagan) konteynerga ruxsat. `kill` signal yuboradi, jarayon tugagach holat `stopped`. `delete -f` signal yuborib kutadi va o'chiradi. Katalogni qo'lda o'chirish runtime holatini (`--root` ostida) yetim qoldiradi."
   - q: "containerd'da `ctr -n moby containers ls` Docker'ning konteynerlarini ko'rsatadi, `ctr -n k8s.io containers ls` Kubernetes'nikini. Bu 'namespace'lar nima?"
     options:
-      - "Linux namespace'lar (pid, mnt, net) shu nomlar bilan"
-      - "Kubernetes namespace'lari: `default`, `kube-system`"
-      - "containerd ichidagi mantiqiy bo'limlar: ular bir daemon'ni bir nechta mijoz (Docker, kubelet) orasida ajratadi, konteyner, image va snapshot'larni bir-biridan yashiradi. Linux namespace emas"
-      - "Registry'dagi repo prefikslari"
+      - "Linux namespace'lari (pid, mnt, net) to'plamiga shu nomlar berib qo'yilgan"
+      - "Kubernetes namespace'lari, `default` va `kube-system` kabi klaster obyektlari"
+      - "containerd ichida mijozlarning resurslarini ajratadigan mantiqiy bo'limlar"
+      - "Registry'dagi repository prefikslari bo'lib, image qayerdan tortilganini bildiradi"
     answer: 2
     explain: "Bu nomlar bir xil, lekin ular ikki xil tushuncha. containerd namespace'i resurslarni (container, image, snapshot, content) mijozlar bo'yicha guruhlaydi. Bir namespace'da tortilgan image boshqasida ko'rinmaydi: `ctr` bilan default namespace'ga tortilgan image Kubernetes'ga tegishli emas."
   - q: "k3s node'ida `config.toml`da `SystemdCgroup = false`. Kubelet esa systemd cgroup driver bilan sozlangan. Nima kutiladi?"
     options:
-      - "Hech narsa, ikkalasi ham cgroup'ni boshqaradi"
-      - "Kubelet va runtime bir xil cgroup driver ishlatishi kerak: nomuvofiqlik pod'lar yaratilmasligi yoki resurs hisobi buzilishiga olib keladi"
-      - "Faqat log'lar ko'payadi"
-      - "Runtime kubelet sozlamasini o'zi o'qib moslashadi"
+      - "Muammo yo'q: kubelet va runtime cgroup'larni mustaqil boshqaradi, driver farqi sezilmaydi"
+      - "Driver'lar mos emas: pod'lar yaratilmasligi yoki resurs hisobi buzilishi mumkin bo'ladi"
+      - "Limitlar qo'llanmaydi, lekin pod'lar normal ishlaydi va log'ga ogohlantirish yoziladi"
+      - "Runtime kubelet sozlamasini CRI orqali o'qib, systemd driver'ga o'zi moslashib oladi"
     answer: 1
     explain: "Kubernetes hujjatiga ko'ra kubelet va container runtime bir xil cgroup driver'ni (`cgroupfs` yoki `systemd`) ishlatishi kerak. `SystemdCgroup = false` runc'ning cgroupfs driver'ini yoqadi. Qo'lda o'rnatilgan klasterda bu tekshiriladigan klassik xato manbai."
 task:

@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Workflow'dagi qadam `env: DB_URL: ${{ secrets.DB_URL }}` bilan ishlaydi. Fork'dan kelgan PR'da bu qadam nega ko'pincha qulaydi?"
     options:
-      - "Fork'dagi muallif secret nomini o'zgartirgan bo'ladi"
-      - "Fork'dan ishga tushganda `GITHUB_TOKEN`dan boshqa secret'lar runner'ga berilmaydi, ifoda bo'sh satrga aylanadi va ulanish bo'lmaydi"
-      - "Fork PR'lar umuman workflow ishga tushira olmaydi"
-      - "Secret'lar faqat `push` eventida ishlaydi"
+      - "Fork muallifi o'z repo'sida `DB_URL` secret nomini yoki qiymatini o'zgartirgan"
+      - "Fork PR'ga secret berilmaydi: `DB_URL` bo'sh satr bo'lib qoladi va ulanish bo'lmaydi"
+      - "Fork'dan ochilgan PR'lar workflow'ni umuman ishga tushira olmaydi, job boshlanmaydi"
+      - "Secret'lar `push` event'iga bog'langan, `pull_request` da ular hech kimga berilmaydi"
     answer: 1
-    explain: "Hujjatga ko'ra fork'dan trigger bo'lganda `GITHUB_TOKEN`dan tashqari secret'lar berilmaydi, sozlanmagan secret esa bo'sh satr beradi. Bu xavfsizlik chorasi: fork muallifi workflow kodini o'zgartirib secret'ni o'qiy olmasligi kerak. Workflow fork PR'da ishga tushadi, shuning uchun 3-variant noto'g'ri; event turi (`push`) secret mavjudligini belgilamaydi."
+    explain: "Hujjatga ko'ra fork'dan trigger bo'lganda `GITHUB_TOKEN`dan tashqari secret'lar berilmaydi, sozlanmagan secret esa bo'sh satr beradi. Bu xavfsizlik chorasi: fork muallifi workflow kodini o'zgartirib secret'ni o'qiy olmasligi kerak. Workflow fork PR'da ishga tushadi, shuning uchun \"fork PR'lar workflow ishga tushira olmaydi\" degan fikr noto'g'ri; event turi (`push`) secret mavjudligini belgilamaydi."
   - q: "Jamoa AWS kalitini secret qilib saqlaydi va logda `***` ko'rib xotirjam. Ish jarayonida kimdir kalitni base64 qilib `echo` qildi. Logda nima ko'rinadi va nega?"
     options:
-      - "`***`, chunki runner kalitning har qanday shaklini taniydi"
-      - "Hech narsa, chunki `echo` secret bilan ishlamaydi"
-      - "Workflow darhol to'xtatiladi"
-      - "Base64 satr niqoblanmaydi: redaksiya aynan secret qiymatining o'ziga mos kelishga tayanadi, o'zgartirilgan shakl ro'yxatdan o'tkazilmasa chiqib ketadi"
+      - "`***`: runner secret'ning istalgan o'zgartirilgan shaklini ham o'zi taniy oladi"
+      - "Bo'sh qator: secret `echo` argumentiga berilsa, runner butun qatorni o'chiradi"
+      - "Kalit ochiq chiqmaydi: runner sizishni sezib, qadamni to'xtatadi va log'ni o'chiradi"
+      - "Base64 satr niqoblanmay qolishi mumkin: o'zgartirilgan shakl redaksiyasi kafolatsiz"
     answer: 3
-    explain: "Hujjatda yozilganidek, secret turli yo'llar bilan o'zgartirilishi mumkin, shuning uchun avtomatik redaksiya kafolat emas; o'zgartirilgan qiymat (base64, URL-encoding) alohida `::add-mask::` bilan ro'yxatdan o'tkazilishi kerak. Laboratoriyada ham o'girilgan parol niqoblanmay chiqdi. Runner shakllarni 'taniy olmaydi', u ro'yxatdagi satrlarni qidiradi."
+    explain: "Hujjatga ko'ra secret turli yo'llar bilan o'zgartirilishi mumkin, shuning uchun avtomatik redaksiya kafolat emas. Runner ayrim kodlangan shakllarni (jumladan base64) ham qidiradi, lekin kodlanayotgan matnga qator oxiri qo'shilsa ham (`echo` bilan `base64`ga uzatish) natija ro'yxatdagi satrga to'liq mos kelmay, ochiq chiqishi mumkin. Hosil qilingan qiymatni `::add-mask::` bilan ro'yxatdan o'tkazing."
   - q: "AWS rolining trust policy'sida faqat `aud` sharti bor, `sub` sharti yo'q. Nima xavf tug'diradi?"
     options:
-      - "Xavf yo'q, chunki token imzolangan"
-      - "Token qisqa muddatli bo'lgani uchun hech narsa qila olmaydi"
-      - "GitHub'dagi istalgan tashkilotning istalgan workflow'i shu rolni olishi mumkin, chunki `aud` hammada bir xil"
-      - "Faqat `main` branch'dagi workflow'lar rolni ola oladi"
+      - "Xavf yo'q: token GitHub tomonidan imzolangan, AWS begona tokenni imzodan taniydi"
+      - "Xavf arzimas: token qisqa muddatli bo'lgani uchun begona workflow ulgurmaydi"
+      - "Istalgan tashkilotdagi istalgan repo'ning workflow'i ham shu rolni ola olishi mumkin"
+      - "`sub` yo'q bo'lsa AWS faqat `main` branch tokenini qabul qilib, boshqasini rad etadi"
     answer: 2
     explain: "Token GitHub tomonidan imzolanadi va imzo to'g'ri bo'ladi, lekin uni kim olganini cheklaydigan shart `sub` (repo, branch yoki environment) va boshqa claim'larda. Hujjat ham kamida bitta shart belgilash kerakligini ta'kidlaydi. Qisqa muddat zararni cheklaydi, lekin ruxsat berilgan muddat ichida rol to'liq ishlaydi."
   - q: "Workflow `aws-actions/configure-aws-credentials` bilan `role-to-assume` beradi, lekin job `permissions: { contents: read }` bilan ishlaydi va qadam xato beradi. Nima yetishmaydi?"
     options:
       - "Repository secret `AWS_ACCESS_KEY_ID`"
-      - "`id-token: write` ruxsati: usiz job OIDC token so'ray olmaydi"
-      - "`contents: write`"
-      - "Self-hosted runner"
+      - "Job'da `id-token: write` ruxsati"
+      - "Job'da `contents: write` ruxsati"
+      - "OIDC ishlaydigan self-hosted runner"
     answer: 1
-    explain: "OIDC token so'rash `id-token: write` ruxsatini talab qiladi (u faqat token olishga ruxsat beradi, boshqa resursga yozish huquqini bermaydi). `contents: read` token so'rashni qamrab olmaydi. Statik kalit (1-variant) kerak emas, aynan shuni OIDC almashtiradi."
+    explain: "OIDC token so'rash `id-token: write` ruxsatini talab qiladi (u faqat token olishga ruxsat beradi, boshqa resursga yozish huquqini bermaydi). `contents: read` token so'rashni qamrab olmaydi. Statik `AWS_ACCESS_KEY_ID` secret'i kerak emas, aynan shuni OIDC almashtiradi."
   - q: "Workflow'da `run: echo \"${{ github.event.pull_request.title }}\"` bor. Muallif PR sarlavhasiga qo'shtirnoq va `;` bilan boshqa buyruq yozdi. Nega bu ishlaydi va qanday tuzatiladi?"
     options:
-      - "Ifoda shell ishga tushishidan oldin matn sifatida skriptga almashtiriladi, sarlavha kod bo'lib qoladi; tuzatish: qiymatni `env:` orqali oraliq o'zgaruvchiga berish va skriptda `\"$TITLE\"` ishlatish"
-      - "Shell sarlavhani avtomatik ekranlaydi, shuning uchun bu ishlamaydi"
-      - "Tuzatish: sarlavhani `toJSON` bilan o'rash yetarli va xavfsiz"
-      - "Tuzatish: runner'ni self-hosted'ga o'tkazish"
+      - "Ifoda shell ishga tushishidan oldin skriptga matn bo'lib qo'yiladi; `env:` orqali bering"
+      - "Shell sarlavhani avtomatik ekranlaydi, qo'shimcha buyruq bajarilmaydi va tuzatish shart emas"
+      - "Ifoda qo'shtirnoqsiz o'qiladi; `${{ toJSON(...) }}` bilan o'rash to'liq xavfsiz qiladi"
+      - "Hosted runner ifodani kod deb bajaradi; self-hosted runner'ga o'tilsa muammo yo'qoladi"
     answer: 0
     explain: "`${{ }}` ifodasi runner skriptni yaratishdan oldin hisoblanadi va natija skript matniga to'g'ridan-to'g'ri qo'yiladi, shuning uchun qiymatdagi `\"; ...` shell sintaksisiga aylanadi. `env:` orqali berilsa qiymat xotirada o'zgaruvchi bo'lib turadi va skript matniga aralashmaydi. Runner turi bu mexanizmga ta'sir qilmaydi."
   - q: "Nega `pull_request_target` bilan PR'ning `head.sha` kodini checkout qilib, testlarni ishga tushirish xavfli?"
     options:
-      - "Testlar sekin ishlaydi"
-      - "Checkout `head.sha` bilan ishlamaydi"
-      - "Bu trigger asosiy branch kontekstida, secret'lar va yozish huquqi bilan ishlaydi, fork kodi esa shu huquqlar bilan ishga tushadi (pwn request)"
-      - "GitHub bunday workflow'ni ishga tushirmaydi"
+      - "Fork'dan olingan testlar kesh'siz sekin ishlab, repo'ning daqiqa limitini tugatadi"
+      - "Bu trigger'da checkout `head.sha` ni ololmaydi va base branch kodi aldamchi yashil bo'ladi"
+      - "Fork kodi base repo'ning secret'lari va yozish huquqi bor muhitda ishga tushib qoladi"
+      - "GitHub bunday run'ni maintainer tasdiqlamaguncha ushlab, PR navbatini to'xtatib qo'yadi"
     answer: 2
     explain: "`pull_request_target` privileged kontekstda: base repo'ning secret'lari va yozish huquqi bor. Untrusted PR kodini shu kontekstda ishga tushirish fork muallifiga ularni beradi. Bu workflow sekinligi yoki checkout imkoniyati bilan bog'liq emas. Xavfsiz yo'l: `pull_request` (secret'siz) bilan sinash, privileged qismni alohida va untrusted kodni ishga tushirmaydigan qilish."
   - q: "Production deploy secret'larini himoyalashning qaysi usuli job faqat inson tasdig'idan keyin secret'ga kira olishini ta'minlaydi?"
     options:
-      - "Secret'ni repository darajasida saqlash va branch protection yoqish"
-      - "Secret nomini yashirin qilish"
-      - "Organization secret'iga barcha repo'larni ruxsat berish"
-      - "Secret'ni environment'ga qo'yish va environment'da required reviewers belgilash"
+      - "Secret'ni repository darajasida saqlab, `main` ga branch protection yoqish"
+      - "Secret nomini tushunarsiz qilib, uni workflow'da boshqa `env` nomi bilan berish"
+      - "Organization secret'i qilib, unga barcha repository'larga ruxsat berish"
+      - "Secret'ni required reviewers belgilangan environment ichiga joylashtirish"
     answer: 3
     explain: "Environment secret'larini job faqat reviewer tasdiqlagandan keyin oladi (secure-use bo'limi). Repository secret'iga write huquqi bor har kim workflow orqali kira oladi, branch protection bunga to'siq emas. Nomni yashirish himoya emas, organization miqyosida ruxsat berish esa doirani kengaytiradi."
 task:
@@ -156,7 +156,7 @@ Actions secret'i nomlangan shifrlangan qiymat. Uni uch darajada yaratish mumkin:
 
 Runner log'ga chiqayotgan qatorlarni secret qiymatlari ro'yxati bilan solishtiradi va mos kelganini `***` ga almashtiradi. Hujjat ochiq aytadi: secret turli yo'llar bilan o'zgartirilishi mumkin, shuning uchun avtomatik redaksiya kafolat emas. Amaliy oqibatlar:
 
-- O'zgartirilgan shakl (base64, URL-encoding, JWT ichiga o'ralgan qiymat) alohida niqoblanmaydi. Hosil qilingan qiymatni `::add-mask::QIYMAT` bilan ro'yxatdan o'tkazing.
+- O'zgartirilgan shaklning (base64, URL-encoding, JWT ichiga o'ralgan qiymat) niqoblanishiga ishonmang: runner ba'zi oddiy kodlashlarni taniydi, lekin hammasini emas. Hosil qilingan qiymatni `::add-mask::QIYMAT` bilan ro'yxatdan o'tkazing.
 - JSON, XML yoki YAML blobini bitta secret qilmang: ichidagi qiymat to'liq moslikka tushmay qolishi mumkin. Har sirni alohida secret qiling.
 - Redaksiya runner'da bajariladi, shuning uchun u faqat job ichida ishlatilgan secret'larni biladi. Agar secret log'ga niqobsiz chiqib ketsa, log'ni o'chirish va secret'ni almashtirish kerak.
 - Buyruq qatori argumenti sifatida berilgan secret boshqa jarayonlarga `ps` orqali ko'rinadi. Muhit o'zgaruvchisi yoki stdin afzal.

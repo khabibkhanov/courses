@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "PR'da faqat bazaning `identifier` nomi o'zgargan. Plan: `# aws_db_instance.main must be replaced`, `identifier = \"app\" -> \"app-db\" # forces replacement`, `Plan: 1 to add, 0 to change, 1 to destroy`. Hech qanday lifecycle sozlamasi yo'q. `apply` nima qiladi?"
     options:
-      - "Bazaning nomini joyida o'zgartiradi, ma'lumotlar saqlanadi"
-      - "Faqat yangi bo'sh baza yaratadi, eskisiga tegmaydi"
-      - "Avval eski bazani o'chiradi, keyin yangisini yaratadi: ma'lumotlar yo'qoladi (snapshot bo'lmasa)"
-      - "Xato beradi, chunki baza almashtirilmaydi"
+      - "Bazaning identifikatorini joyida o'zgartiradi, ma'lumotlar saqlanib qoladi"
+      - "Yangi bo'sh baza yaratadi, eskisini esa state'dan chiqarib, bulutda qoldiradi"
+      - "Eski bazani o'chirib, yangisini yaratadi: snapshot'siz ma'lumotlar yo'qoladi"
+      - "Xato beradi: stateful resursni lifecycle sozlamasisiz almashtirib bo'lmaydi"
     answer: 2
     explain: "`forces replacement` provider sxemasida atribut o'zgartirib bo'lmaydigan (ForceNew) ekanini bildiradi. Standart tartib: destroy, keyin create (`-/+`). Stateful resursda bu ma'lumot yo'qotadi, shuning uchun plan'ni review'da o'qish shart. Himoya: `prevent_destroy` (89-dars), snapshot va deletion protection."
   - q: "Ikki plan'da bir xil resurs uchun `-/+ destroy and then create replacement` va `+/- create replacement and then destroy` belgilari chiqdi. Farq nimada?"
     options:
-      - "Ikkinchisida resurs `create_before_destroy` bilan almashtiriladi: yangi obyekt avval yaratiladi, bog'liqlar unga o'tkaziladi, keyin eskisi o'chiriladi"
-      - "Birinchisi tezroq ishlaydi, ikkinchisi sekinroq"
-      - "Ikkinchisi faqat data source uchun"
-      - "Birinchisi state'ni o'zgartiradi, ikkinchisi o'zgartirmaydi"
+      - "Ikkinchisi `create_before_destroy`: avval yaratib, keyin o'chiradi"
+      - "Birinchisida parallel ishlash bor, ikkinchisida esa qadamlar ketma-ket boradi"
+      - "Ikkinchisi data source'lar uchun, birinchisi oddiy resurslar uchun chiqadi"
+      - "Birinchisi resursni joyida yangilaydi, ikkinchisi esa uni qayta yaratadi"
     answer: 0
     explain: "`-/+` standart tartib (avval o'chirish): resurs qisqa vaqt yo'q bo'ladi. `+/-` `create_before_destroy` bilan: eski obyekt yangi tayyor bo'lgunicha turadi va state'da deposed obyekt sifatida qoladi. Narxi: bir vaqtda ikkala obyekt mavjud, unikal nomlar to'qnashadi."
   - q: "`resource \"aws_subnet\" \"s\" { count = length(aws_vpc.main.id) ... }` konfiguratsiyasida yangi VPC bilan plan \"Invalid count argument ... depends on resource attributes that cannot be determined until apply\" xatosini berdi. Sabab?"
     options:
-      - "`length` funksiyasi satrlarga ishlamaydi"
-      - "VPC yaratilmaguncha `id` bo'sh satr bo'ladi va count 0 chiqadi"
-      - "Terraform bir vaqtda ikki resursni rejalashtira olmaydi"
-      - "`count` va `for_each` qiymati plan paytida ma'lum bo'lishi kerak (instance'lar soni va manzillari plan'ning o'zida aniqlanadi), `aws_vpc.main.id` esa faqat apply'dan keyin ma'lum"
+      - "`length` satr uzunligini hisoblay olmaydi, shuning uchun `count` qiymatsiz qoladi"
+      - "VPC yaratilmaguncha `id` bo'sh satr bo'ladi, `count` esa 0 chiqib xato beradi"
+      - "Terraform bog'liq ikki resursni bitta plan ichida rejalashtira olmaydi"
+      - "`count` plan paytida ma'lum bo'lishi shart, `id` esa apply'dan keyingina chiqadi"
     answer: 3
     explain: "Plan har instance'ning manzilini (`aws_subnet.s[0]`) oldindan chiqarishi kerak. Noma'lum qiymat instance sonini aniqlab bermaydi. Yechim: count'ni oldindan ma'lum qiymatga (o'zgaruvchi, ro'yxat uzunligi) bog'lang. Mavjud bo'lmagan resursga bog'liq bo'lsa, ikki bosqichli apply (`-target`) faqat vaqtinchalik chora."
   - q: "Konfiguratsiyada `db` (30 s) va unga bog'liq 20 ta bir xil resurs (har biri 30 s) bor, `-parallelism` default. Grafdan hisoblang: apply necha soniya ketadi?"
     options:
-      - "30 s: hamma narsa parallel"
-      - "90 s: avval db (30 s), keyin 20 ta resurs 10 tadan ikki to'lqinda (60 s)"
-      - "630 s: hammasi ketma-ket"
-      - "60 s: db parallel ishlaydi, ikkita to'lqin"
+      - "30 s: hammasi birga parallel ishlaydi"
+      - "90 s: db, keyin 10 tadan ikki to'lqin"
+      - "630 s: hammasi ketma-ket bajariladi"
+      - "60 s: db va ikkita to'lqin parallel"
     answer: 1
     explain: "`db` birinchi, chunki hammasi unga bog'liq. Keyin 20 ta resurs bir vaqtda 10 tadan (default parallelism) ishlaydi: 20 / 10 = 2 to'lqin x 30 s. Jami 30 + 60 = 90 s. `-parallelism=20` bilan 60 s bo'lardi, lekin provider API'si throttling bersa, ko'tarish teskari ta'sir qiladi."
   - q: "`aws_instance.api` almashtirilganda (replace) unga havola qilgan `aws_route53_record.api` (`records = [aws_instance.api.private_ip]`) plan'da `~ ... -> (known after apply)` bilan joyida yangilanadi. Nega record almashtirilmaydi, lekin yangilanadi?"
     options:
-      - "Record'ning yangi qiymati instance yaratilgandan keyingina ma'lum: plan uni noma'lum deb belgilaydi va record'ni instance'dan keyin yangilaydi, almashtirilishi shart emas, chunki `records` joyida o'zgaradi"
-      - "Terraform xato qildi, record o'zgarmasligi kerak edi"
-      - "Record doim instance bilan birga o'chadi va qayta yaratiladi"
-      - "Bu faqat `-target` rejimida bo'ladi"
+      - "Yangi IP instance yaratilgandan keyin ma'lum bo'ladi, `records` esa joyida o'zgaradi"
+      - "Terraform xato qilyapti: record matni o'zgarmagani uchun unga tegmasligi kerak edi"
+      - "Record instance bilan birga o'chib qayta yaratiladi, `~` belgisi shuni bildiradi"
+      - "Bu `-target` rejimidagi holat: to'liq apply'da record umuman o'zgarmay qoladi"
     answer: 0
     explain: "Noma'lum qiymat bog'liq resurslarga tarqaladi: ifoda baholanmaydi, atribut `(known after apply)` bo'ladi. Almashtirish yoki yangilash provider sxemasiga bog'liq (`records` ForceNew emas). Real Terraform 1.17.3 da `terraform_data.alias` shu xatti-harakatni ko'rsatdi."
   - q: "Production'dagi instance qo'lda buzilgan, lekin konfiguratsiya o'zgarmagan. Uni qayta yaratish uchun qaysi yo'l tavsiya etiladi va nega?"
     options:
-      - "`terraform taint` va keyin `apply`: state darhol o'zgaradi"
-      - "State'ni qo'lda tahrirlash"
-      - "Instance'ni konsolda o'chirish va `apply` qilish"
-      - "`terraform apply -replace=aws_instance.ingest`: almashtirish plan'da ko'rinadi, review qilinadi va state o'zgarishi tasdiqdan keyin bo'ladi"
+      - "`terraform taint`, keyin `apply`: belgi state'ga darhol yoziladi va tez ishlaydi"
+      - "State'dan instance yozuvini qo'lda o'chirish: keyingi `apply` uni yangidan yaratadi"
+      - "Instance'ni konsolda o'chirib, keyin `apply` qilish: Terraform yo'qlikni sezadi"
+      - "`apply -replace=...`: almashtirish plan'da ko'rinadi va tasdiqdan keyingina bo'ladi"
     answer: 3
     explain: "`-replace` (Terraform 0.15.2 dan) taint'ning o'rnini bosadi: almashtirish plan'ning bir qismi, real Terraform'da `# ... will be replaced, as requested` deb ko'rinadi. `taint` state'ni darhol o'zgartiradi, plan bilan tasdiqlanmaydi. Qo'lda state tahriri yoki konsol o'zgarishi drift va xatolik manbai."
   - q: "`aws_instance.worker` va `aws_iam_role_policy_attachment.worker` orasida havola yo'q. Instance ishga tushganda ilova S3'ga murojaat qiladi va ba'zan 403 oladi, apply esa muvaffaqiyatli. Eng ehtimoliy sabab va yechim?"
     options:
-      - "Terraform provider xatosi, versiyani yangilash kerak"
-      - "AWS S3 sekin ishlaydi, `sleep` qo'shish kerak"
-      - "Graf'da qirra yo'q, shuning uchun ikkalasi parallel yaratiladi va instance policy biriktirilmasdan boshlanadi; yashirin bog'liqlikni `depends_on` bilan ko'rsatish kerak"
-      - "Role va instance bir xil nomda bo'lishi kerak"
+      - "AWS provider'da xato bor va policy kech biriktiriladi: provider versiyasini yangilash"
+      - "AWS S3 so'rovlarga sekin javob beradi: instance'dan oldin `sleep` qo'shib kutish"
+      - "Graf'da qirra yo'q va ikkalasi parallel yaratiladi: `depends_on` bilan bog'lash lozim"
+      - "Role va instance nomlari har xil bo'lgani uchun AWS ularni bog'lamaydi: nomni tenglash"
     answer: 2
     explain: "Terraform bog'liqlikni faqat havoladan biladi. Dasturiy bog'liqlik (ilova ishga tushganda policy kerak) grafda ko'rinmasa, bajarish tartibi kafolatlanmaydi. `depends_on = [aws_iam_role_policy_attachment.worker]` qirra qo'shadi. Narxi: ifodalar noma'lum bo'lib qolishi mumkin va plan sekinlashadi, shuning uchun faqat zarur joyda."
 task:

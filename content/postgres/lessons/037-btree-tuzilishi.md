@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Qidiruv root'dan internal sahifaga tushdi, shu orada boshqa sessiya o'sha internal sahifani bo'ldi va izlanayotgan kalit endi yangi o'ng sahifaga tushdi. Qidiruv buni qanday bilib oladi?"
     options:
-      - "Qidiruv butun daraxtga qulf qo'ygani uchun bu hech qachon sodir bo'lmaydi"
-      - "Har sahifa yuqori chegarasini (high key) saqlaydi: kalit high key'dan katta bo'lsa, sahifa bo'linganini bilib, right-link orqali o'ngga o'tadi"
-      - "Qidiruv qayta root'dan boshlanadi, chunki split paytida root o'zgaradi"
-      - "Bo'lingan sahifa o'zini 'o'chirilgan' deb belgilaydi va qidiruv xato qaytaradi"
+      - "Qidiruv yo'lidagi butun daraxt qulflangani uchun bunday split sodir bo'la olmaydi"
+      - "Kalit sahifaning high key'idan katta ekanini ko'rib, right-link orqali o'ng qo'shniga o'tadi"
+      - "Meta sahifadagi split hisoblagichi o'zgarganini ko'rib, root'dan qaytadan boshlaydi"
+      - "Bo'lingan sahifa 'o'chirilgan' deb belgilanadi va qidiruv xato olib qayta yuboriladi"
     answer: 1
     explain: "Lehman-Yao tuzilmasining mohiyati shu: right-link va high key tufayli qidiruv bir vaqtdagi split'ni payqab, o'ngga siljib davom etadi, daraxtga umumiy qulf kerak emas. Qayta boshlash ham, xato ham kerak emas; umumiy qulf haqidagi javob esa noto'g'ri, PostgreSQL faqat bitta sahifani o'zgarishdan himoya qiladigan qisqa sahifa qulflarini ishlatadi."
   - q: "bt_page_stats root sahifa uchun btpo_level = 2 ni qaytardi. Daraxt necha sahifa darajasidan iborat va bu raqam qanday sanaladi?"
     options:
-      - "Ikki daraja: root va leaf"
-      - "Ikki daraja, chunki meta sahifa ham hisobga olinmaydi"
-      - "Uch daraja, lekin sanash root'dan boshlanadi: root = 0"
-      - "Uch daraja: leaf'da btpo_level = 0, keyin 1 (internal), root'da 2"
+      - "Ikki daraja: btpo_level = 2 sahifa darajalarining umumiy sonini bildiradi"
+      - "Ikki daraja: root va leaf, meta sahifa esa darajalar hisobiga kirmaydi"
+      - "Uch daraja: sanash root'da 0 dan boshlanib, leaf tomon 2 gacha boradi"
+      - "Uch daraja: leaf'da btpo_level 0, internal sahifada 1, root'da esa 2 bo'ladi"
     answer: 3
     explain: "btpo_level leaf sahifalarda nolga teng va yuqoriga o'sadi, shuning uchun root bo'linganda boshqa sahifalarni qayta raqamlash shart emas (README shunday sababni aytadi). Level 2 = leaf, bitta internal daraja va root: uch daraja. Qidiruv shuncha sahifani o'qiydi, heap sahifasi esa qo'shimcha."
   - q: "Internal sahifaning birinchi (ikkinchi, agar high key bo'lsa) elementida kalit bo'sh, uzunligi 8 bayt. Bu nimani bildiradi?"
     options:
-      - "Sahifa shikastlangan"
-      - "Bu element NULL kalit uchun ajratilgan"
-      - "Bu minus infinity pivot: yagona downlink bor, kalit yo'q, ya'ni bu bola sahifa shu sahifa oralig'ining eng chap qismini egallaydi va pastki chegarasi yo'q"
-      - "Bu high key, u har doim bo'sh bo'ladi"
+      - "Sahifa shikastlangan: kaliti bo'sh element btree'da bo'lishi mumkin emas"
+      - "Bu element NULL kalitlarga olib boradigan maxsus ajratilgan downlink"
+      - "Bu minus infinity pivot: eng chap bolaga kalitsiz downlink"
+      - "Bu high key: internal sahifada u kalitsiz, bo'sh element bo'lib turadi"
     answer: 2
     explain: "Internal sahifada downlink'lar bir tadan ko'p, kalitlar esa bittaga kam: birinchi downlink uchun pastki chegara yo'q (minus infinity), shuning uchun kalit saqlanmaydi. Laboratoriyada root'ning 1-elementi (3,0) itemlen 8, kalitsiz. High key sahifaning yuqori chegarasi va u to'liq kalitga ega bo'lishi mumkin; NULL bilan aloqasi yo'q."
   - q: "Bir xil 30000 qatorga ikkita indeks qurildi: (token, id) va (id, token), token - 32 belgili md5. Birinchisida 3 daraja, ikkinchisida 2 daraja chiqdi. Sabab nima?"
     options:
-      - "(id, token) da suffix truncation token'ni pivot'lardan olib tashlaydi (pivot 16 bayt), (token, id) da esa token pivotni ajratib turuvchi birinchi ustun, u olib tashlanmaydi (pivot 48 bayt), shuning uchun internal sahifalarga kamroq downlink sig'adi"
-      - "Birinchi indeksda yozuvlar ko'p"
-      - "Ikkinchi indeks ustida id unique bo'lgani uchun u kichikroq"
-      - "Planner ikkinchi indeksni kichik qilib quradi"
+      - "(id, token) da suffix truncation token'ni pivot'lardan olib tashlaydi"
+      - "(token, id) indeksida leaf yozuvlari soni token takrorlangani uchun ancha ko'p"
+      - "id unique bo'lgani uchun (id, token) indeksi leaf'da token'ni umuman saqlamaydi"
+      - "CREATE INDEX id bo'yicha saralangan ikkinchi indeksni fillfactor 100 bilan zich quradi"
     answer: 0
     explain: "Suffix truncation faqat butun ustunni olib tashlay oladi va faqat birinchi farqlovchi ustundan keyingilarini. id ajratib turadigan indeksda token pivotga kirmaydi, pivot kichik, fan-out katta, root sahifa 215 downlink'ni sig'diradi. token birinchi bo'lganda har pivotda uzun kalit, shuning uchun root bo'linib uchinchi daraja paydo bo'ladi. Qatorlar soni ikkalasida bir xil."
   - q: "Hech qachon bo'linmagan, bitta leaf sahifadan iborat (u ham root) indeksda bt_page_items nechanchi itemoffset'dan boshlab haqiqiy yozuvlarni ko'rsatadi?"
     options:
-      - "1 dan: eng o'ngdagi sahifada high key yo'q (u cheksiz deb qabul qilinadi), shuning uchun bitta sahifali indeksda yozuvlar birinchi elementdan boshlanadi"
-      - "2 dan: 1-element doim high key"
-      - "0 dan, itemoffset nolga asoslangan"
-      - "3 dan: 1-element meta, 2-element high key"
+      - "1 dan: eng o'ngdagi sahifada high key bo'lmaydi"
+      - "2 dan: 1-element har sahifada high key bo'ladi"
+      - "0 dan: itemoffset massiv kabi noldan sanaladi"
+      - "3 dan: 1-element meta, 2-element esa high key"
     answer: 0
     explain: "High key faqat o'ng qo'shnisi bor sahifada bo'ladi: u shu sahifaga kiradigan kalitlarning yuqori chegarasi. Eng o'ngdagi sahifada yuqori chegara ichki jihatdan musbat cheksizlik, uni saqlash shart emas. Meta sahifa alohida (0-blok), uning elementlari yo'q. itemoffset 1 dan boshlanadi (PostgreSQL'da sahifa elementlari 1 dan sanaladi)."
   - q: "Nega PostgreSQL B-tree'da barcha kalitlar daraja ichida noyob deb hisoblanadi, bir xil qiymatli ikkita qator bo'lsa ham?"
     options:
-      - "Chunki B-tree faqat UNIQUE indekslar uchun ishlaydi"
-      - "Chunki dublikat kalitlar yozilmaydi, ikkinchisi rad etiladi"
-      - "Chunki yozuvlar tartibida heap TID oxirgi, yashirin kalit ustuni sifatida ishtirok etadi: mantiqiy dublikatlar TID bo'yicha saralanadi"
-      - "Chunki dublikatlar doim bitta sahifaga sig'adi"
+      - "Chunki btree tuzilmasi UNIQUE indekslar uchun qurilgan, qolganlari uni taqlid qiladi"
+      - "Chunki dublikat kalit indeksga ikkinchi marta yozilmaydi, birinchi yozuv kifoya qiladi"
+      - "Chunki heap TID yashirin oxirgi kalit ustuni sifatida tartibda qatnashadi"
+      - "Chunki bir xil qiymatli dublikatlarning hammasi doim bitta leaf sahifaga joylashtiriladi"
     answer: 2
     explain: "Lehman-Yao subtree oralig'i qat'iy tengsizlik bilan tasvirlanadi, shuning uchun daraja ichida kalitlar noyob bo'lishi kerak. PostgreSQL bunga heap TID'ni tiebreaker qilib erishadi. Dublikatlar rad etilmaydi (UNIQUE bo'lmasa), va ular bir necha sahifaga ham tarqalishi mumkin, shuning uchun dublikatlar doim bitta sahifaga sig'adi degan javob ham noto'g'ri."
   - q: "docs_body_idx indeksiga 2896 baytlik ustun qiymati qo'shilganda xato chiqdi: 'index row size 2896 exceeds btree version 4 maximum 2704'. Nega shunday chegara bor va nima qilish kerak?"
     options:
-      - "Chegara max_index_row_size parametri bilan boshqariladi, uni oshirish kerak"
-      - "Algoritm har sahifada kamida uchta element (high key va ikkita ma'lumot) turishini talab qiladi, shuning uchun bitta element sahifaning 1/3 qismidan oshmasligi kerak; uzun matn uchun hash (md5) ifodasiga yoki full-text indeksga o'ting"
-      - "Faqat texnik cheklov: kelajak versiyada olib tashlanadi, hozircha VACUUM FULL yordam beradi"
-      - "Xato TOAST ishlamayotganini bildiradi"
+      - "Chegarani `max_index_row_size` parametri boshqaradi: uni oshirib, indeksni qayta qurish kerak"
+      - "Sahifaga kamida uch element sig'ishi shart: hash ifodasi yoki full-text indeks ishlating"
+      - "Bu indeks bloat'i oqibati: VACUUM FULL sahifalarni zichlagach, katta qiymat ham sig'adi"
+      - "Xato TOAST ishlamayotganini bildiradi: ustunni EXTERNAL qilib, indeksni qayta qurish kerak"
     answer: 1
     explain: "README ko'rsatadi: algoritm kamida uchta element (high key va ikkita ma'lumot elementi) sig'ishini taxmin qiladi; katta element ba'zan ishlab, keyinroq boshqa element qo'shilganda yiqilishi mumkin edi. Parametr yo'q, VACUUM FULL yordam bermaydi. TOAST siqish kalitga ham qo'llanadi, lekin 2896 baytga siqilmaydigan qiymat chegaradan oshdi (xatoning HINT'i hash ifodasi va full-text indeksni tavsiya qiladi)."
 task:

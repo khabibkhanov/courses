@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Naiv DSU: union(a, b) = parent[find(a)] = find(b). union(0,1), union(1,2), ..., union(n-2,n-1) ketma-ketligidan keyin find(0) nechta qadam bosadi?"
     options:
-      - "1: 0 to'g'ridan-to'g'ri ildizga ulangan"
-      - "log2 n"
-      - "n - 1: daraxt zanjirga aylangan, 0 eng chetda"
-      - "n / 2"
+      - "1: 0 to'g'ridan-to'g'ri oxirgi ildizga ulangan"
+      - "log2 n: daraxt har union'da ikkiga bo'linadi"
+      - "n - 1: daraxt zanjir, 0 eng chetda turadi"
+      - "n / 2: ildizlar navbat bilan ikki tomonga"
     answer: 2
     explain: "union(0,1): 0 ning ildizi 1 ga ulanadi; union(1,2): 1 ning ildizi 2 ga ulanadi, va hokazo. Natija zanjir 0 -> 1 -> 2 -> ... -> n-1, find(0) n - 1 qadam. Ildizlarni tartibsiz ulash daraxtni cheksiz chuqurlashtiradi. Union by size bu holatda balandlikni 1 da ushlab turardi."
   - q: "Union by size bilan 10^6 elementli DSU da eng chuqur daraxt balandligi (qirralar soni) ko'pi bilan nechta bo'lishi mumkin?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Tugunning chuqurligi faqat uning ildizi kattaroq daraxt ostiga tushganda 1 ga oshadi va shunda daraxt hajmi kamida ikki baravar bo'ladi. Hajm n dan oshmagani uchun chuqurlik ko'pi bilan log2 n marta oshadi. 19 aynan shu: 2^19 = 524 288 <= 10^6 < 2^20. Teskari Ackermann balandlik emas, amortizatsiyalangan vaqt bahosi (path compression bilan)."
   - q: "Yo'nalishsiz grafning qirralarini ketma-ket DSU ga qo'shayotganda union(u, v) false qaytardi (ya'ni u va v allaqachon bir to'plamda). Bu nimani bildiradi?"
     options:
-      - "Xato yuz berdi: qirrani qayta kiritish kerak"
-      - "Bu qirra qo'shilishi bilan sikl hosil bo'ladi: u va v orasida allaqachon yo'l bor edi"
-      - "Graf bog'langan bo'lib qoldi"
-      - "u yoki v ning ildizi o'zgardi"
+      - "Xato yuz berdi: union'ni bekor qilib, qirrani qayta kiritish kerak"
+      - "Qirra sikl hosil qiladi: u va v orasida yo'l allaqachon bor"
+      - "Graf to'liq bog'langan bo'ldi: endi hamma tugunlar bitta to'plamda"
+      - "u yoki v ning ildizi almashdi, lekin to'plamlar soni 1 ga kamaydi"
     answer: 1
     explain: "Bir to'plamda bo'lish = qirralar orqali yo'l borligi. Yangi qirra shu ikki tugunni yana ulaydi: sikl yopiladi. Kruskal (62-dars) aynan shu qoida bilan sikl hosil qiladigan qirralarni tashlab ketadi. Graf bog'langanligi komponentlar soni 1 bo'lganda aniqlanadi, bitta false bilan emas."
   - q: "find(x) da path compression (yoki path halving) qo'llandi. Keyin nima o'zgaradi?"
     options:
-      - "x ning to'plami boshqa to'plamga o'tadi"
-      - "Ildiz o'zgaradi, chunki x yuqoriga ko'tariladi"
-      - "Hech narsa: faqat qidiruv natijasi qaytariladi"
-      - "x va uning yo'lidagi tugunlar ildizga yaqinroq (ota-onasi ko'tarilgan) bo'ladi; to'plamlar tarkibi va ildiz o'zgarmaydi, keyingi find lar qisqaradi"
+      - "x o'z to'plamidan ajralib, ildizi qisqaroq bo'lgan boshqa to'plamga o'tadi"
+      - "To'plamning ildizi o'zgaradi: x yuqoriga ko'tarilib, yangi ildiz bo'ladi"
+      - "Hech narsa o'zgarmaydi: find faqat o'qiydi va ildizning raqamini qaytaradi"
+      - "Yo'ldagi tugunlar ildizga yaqinlashadi, to'plamlar o'zgarmaydi"
     answer: 3
     explain: "Compression faqat ichki tuzilmani tekislaydi: bir to'plamdagi hamma tugunlar shu to'plamda qoladi, ildiz o'sha-o'sha. Foyda keyingi so'rovlarda: tugunlar ildizga to'g'ridan-to'g'ri ulanadi. Shuning uchun natija mantig'i buzilmasdan amortizatsiyalangan narx tushadi."
   - q: "Quyidagi amallardan qaysi birini oddiy DSU samarali qo'llab-quvvatlamaydi?"
     options:
-      - "Ikki to'plamni birlashtirish"
-      - "Ikki element bir to'plamdami"
-      - "Qirrani o'chirib, komponent ikkiga bo'linishini kuzatish"
-      - "Komponentlar sonini ushlab turish"
+      - "Ikkita to'plamni bittaga birlashtirish amalini"
+      - "Ikki element bir to'plamda ekanini tekshirishni"
+      - "Qirrani o'chirib, komponent bo'linishini kuzatish"
+      - "Komponentlar sonini o'zgarishlarda ushlab turishni"
     answer: 2
     explain: "DSU faqat birlashtirishni biladi: ota-ona ko'rsatkichlari tugunlarni komponent ichida qaysi qirra birlashtirganini eslamaydi, shuning uchun o'chirishni bekor qilib bo'lmaydi. O'chirishlar oldindan ma'lum bo'lsa, vaqtni teskari aylantirib (oxirgi holatdan boshlab qo'shib borish) yechiladi. Qolgan uchta amal DSU ning asosiy imkoniyati."
   - q: "Quick-find: har tugun uchun komponent raqami massivda; find - bitta o'qish, union - bir komponent raqamini boshqasiga almashtirish (butun massiv bo'ylab). n - 1 ta ketma-ket union ning jami narxi?"
     options:
       - "Theta(n^2) eng yomon holatda: har union O(n)"
-      - "Theta(n log n)"
-      - "Theta(n)"
-      - "O(1) har union"
+      - "Theta(n log n): har element log n marta yoziladi"
+      - "Theta(n): har union bitta raqamni almashtiradi"
+      - "O(n): har union O(1), chunki find bitta o'qish"
     answer: 0
     explain: "Almashtirish massivdagi n ta (yoki to'plam hajmicha) yozuvni o'zgartiradi. n - 1 ta union jami n^2 tartibida yozish: dars boshidagi tajribada n = 4000 da 8 million yozuv. Daraxt ko'rinishidagi DSU union ni ildizlarni bog'lashgacha, ya'ni bitta yozuvgacha tushiradi."
 task:

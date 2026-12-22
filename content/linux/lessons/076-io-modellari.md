@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "Node.js server'ining `strace -f` chiqishida `epoll_pwait(15, [], 1024, 200, NULL, 8) = 0` qatori bor. Bu qator nimani bildiradi?"
     options:
-      - "Server 200 ta hodisani qayta ishladi, 0 tasi xato bilan tugadi"
-      - "epoll 15 ta fd'ni kuzatmoqda va 200 tasi tayyor emas"
-      - "Loop 200 ms gacha uxlashga tayyor edi (eng yaqin timer shuncha vaqtdan keyin), hech qaysi fd tayyor bo'lmadi va 200 ms o'tib qaytdi"
-      - "Chaqiruv xato bilan tugadi, chunki qaytish qiymati 0"
+      - "200 ta hodisa qayta ishlandi va ularning birortasi ham xato bilan tugamadi"
+      - "epoll 15 ta fd'ni kuzatmoqda, 200 tasi esa hali tayyor holatga kelmagan"
+      - "200 ms gacha kutdi, hech bir fd tayyor bo'lmadi va timeout bilan qaytdi"
+      - "Chaqiruv xato bilan tugadi: 0 qaytish qiymati `errno` o'rnatilganini bildiradi"
     answer: 2
     explain: "To'rtinchi argument (200) - timeout (ms), libuv uni eng yaqin timer'dan hisoblaydi (`setTimeout`). Ikkinchi argumentdagi `[]` - tayyor fd'lar ro'yxati, bo'sh. Qaytish qiymati tayyor fd'lar soni, 0 - timeout tugadi. Birinchi argument - epoll instance'ining o'z fd raqami (15), kuzatilayotgan fd'lar soni emas."
   - q: "`fs.readFile` chaqirilganda strace'da `openat`, `statx`, `read`, `close` turli thread'larda ko'rinadi va har biridan keyin eventfd'ga `write(19, ...)` bo'ladi. Nega fayl I/O socket kabi epoll bilan qilinmaydi?"
     options:
-      - "Regular file doim tayyor hisoblanadi va epoll uni qabul qilmaydi (`EPERM`), shuning uchun libuv bloklovchi chaqiruvlarni threadpool'da bajaradi va loop'ni eventfd bilan uyg'otadi"
-      - "Fayl I/O socket I/O'dan sekin, shuning uchun alohida thread kerak"
-      - "Node.js epoll'ni faqat socket'lar uchun ishlatishni tanlagan, kernel esa fayllarni ham qabul qiladi"
-      - "Disk I/O'da kernel doim `O_NONBLOCK` ni e'tiborga olib, `EAGAIN` qaytaradi"
+      - "Regular file doim tayyor, epoll uni olmaydi: ish threadpool'da bajariladi"
+      - "Fayl I/O socket'dan sekin, shuning uchun unga alohida thread ajratiladi"
+      - "Kernel fayllarni epoll'ga oladi, lekin Node.js uni socket'larga qoldirgan"
+      - "Disk o'qishda `O_NONBLOCK` `EAGAIN` beradi, libuv esa uni thread'da kutadi"
     answer: 0
-    explain: "`epoll_ctl` regular file uchun `EPERM` qaytaradi, `poll` esa uni har doim tayyor deydi, ya'ni 'tayyorlik' haqidagi savol fayl uchun ma'nosiz. `open(2)` ga ko'ra `O_NONBLOCK` regular file'larga ta'sir qilmaydi, shuning uchun to'rtinchi variant noto'g'ri. Ikkinchi va uchinchi variantlar sababni noto'g'ri ko'rsatadi: gap tezlikda emas, interfeys qobiliyatida."
+    explain: "`epoll_ctl` regular file uchun `EPERM` qaytaradi, `poll` esa uni har doim tayyor deydi, ya'ni 'tayyorlik' haqidagi savol fayl uchun ma'nosiz. Shuning uchun libuv bloklovchi chaqiruvlarni threadpool'da bajaradi va loop'ni eventfd bilan uyg'otadi. `open(2)` ga ko'ra `O_NONBLOCK` regular file'larga ta'sir qilmaydi, demak disk o'qishda `EAGAIN` kutish noto'g'ri. Sababni tezlikka yoki Node.js tanloviga bog'lash ham noto'g'ri: gap interfeys qobiliyatida."
   - q: "Server `select()` ishlatadi. 1500 ta ulanish ochilganda, yangi ulanishlar uchun xatti-harakat noaniq bo'lib qoladi (xotira buzilishi yoki xato). Sabab nima?"
     options:
-      - "select() bir chaqiruvda ko'pi bilan 1024 ta hodisa qaytaradi"
-      - "Kernel select() uchun `RLIMIT_NOFILE` ni 1024 qilib qo'yadi"
-      - "select() faqat TCP socket'lar bilan ishlaydi"
-      - "`fd_set` glibc'da 1024 bitli, `FD_SET` esa raqami 1024 va undan katta fd uchun noaniq xatti-harakat beradi; muhimi ulanishlar soni emas, fd raqami"
+      - "`select()` bir chaqiruvda ko'pi bilan 1024 ta hodisani qaytara oladi, xolos"
+      - "Kernel `select()` ishlatgan jarayonga `RLIMIT_NOFILE` ni 1024 qilib qo'yadi"
+      - "`select()` faqat TCP listen socket'lar uchun, 1024 esa uning backlog chegarasi"
+      - "`fd_set` 1024 bitli: raqami 1024 va undan katta fd'da `FD_SET` xulqi noaniq"
     answer: 3
     explain: "Chegara `FD_SETSIZE` (1024) fd raqamiga qo'yilgan: raqami 1024 dan katta bo'lgan har qanday fd (masalan 3 ta ulanish bor, lekin fd 1100) muammo beradi. Kernel'ning o'zi cheklov qo'ymaydi, cheklov glibc'ning `fd_set` turida. `poll` va `epoll` fd raqamiga bog'liq emas."
   - q: "Non-blocking socket'lar bilan yozilgan loop: `while (true) { for (const fd of fds) read(fd) }`. Trafik deyarli yo'q, lekin `top` da bu jarayon 100% CPU yeydi. Eng to'g'ri tuzatish?"
     options:
-      - "Har read'dan oldin `sleep(1)` qo'yish: shunda kechikish nolga yaqin qoladi"
-      - "Sikl o'rniga epoll_wait chaqirib, tayyor fd bo'lmaguncha kernel'da uxlash (timeout bilan), faqat tayyor fd'larni o'qish"
-      - "Socket'larni yana blocking rejimga o'tkazish va har biriga thread ochish shart"
-      - "O'qish buferini kattalashtirish"
+      - "Har `read` oldidan `sleep(1)` qo'yish: CPU bo'shaydi, kechikish esa qolmaydi"
+      - "`epoll_wait` da uxlab turib, faqat tayyor bo'lgan fd'larni o'qish"
+      - "Socket'larni blocking qilib, har biriga thread ochish shart: boshqa yo'l yo'q"
+      - "O'qish buferini kattalashtirish: har `read` ko'p olib, sikl kamroq aylanadi"
     answer: 1
     explain: "Band sikl har aylanishda hammasi `EAGAIN` bo'lgan syscall'lar bilan CPU'ni yoqadi. `sleep` CPU'ni kamaytiradi, lekin kechikishni uyqu davriga teng qiladi. Multiplexing aynan shu uchun: kernel jarayonni uxlatadi va birinchi tayyor bo'lgan fd'da uyg'otadi. Thread-per-connection ishlaydi, lekin 'shart' emas, buferni kattalashtirish esa muammoga tegmaydi."
   - q: "10 000 ta ulanishdan har lahzada 5 tasida ma'lumot bor. `poll()` va `epoll_wait()` ning har chaqiruvdagi kernel ishi haqida to'g'ri gap qaysi?"
     options:
-      - "Ikkalasida ham bir xil: ikkalasi 10 000 ta fd'ni tekshiradi"
-      - "epoll sekinroq, chunki interest list'ni saqlaydi"
-      - "poll har chaqiruvda butun massivni (10 000 fd) ko'rib chiqadi, epoll esa tayyor ro'yxatdagi (5) elementlarni qaytaradi"
-      - "poll tezroq, chunki massivni nusxalash kerak emas"
+      - "Ikkalasida bir xil: har chaqiruvda 10 000 ta fd'ning hammasi tekshiriladi"
+      - "epoll sekinroq: har chaqiruvda saqlangan 10 000 lik ro'yxatini aylanadi"
+      - "poll hammasini (10 000) ko'radi, epoll esa tayyorlarni (5) qaytaradi"
+      - "poll tezroq: massiv user space'da turgani uchun kernel uni ko'rib chiqmaydi"
     answer: 2
     explain: "Dars o'lchovida `poll` vaqti fd soniga chiziqli o'sdi (4000 fd'da 24 mikrosekund), `epoll_wait` esa 0.16 mikrosekundda qoldi. Sababi: poll har safar hamma fd'ning holatini so'raydi va massivni user space'dan o'qiydi; epoll kuzatuvlar ro'yxatini kernel'da saqlaydi va tayyor bo'lganlarini alohida ro'yxatga qo'shib boradi."
   - q: "Developer soket'ni `O_NONBLOCK` bilan ochgani kabi, 8 GB fayl uchun ham `open(path, O_RDONLY | O_NONBLOCK)` qilib, `read()` event loop'ni bloklamaydi deb o'ylaydi. Real holat qanday?"
     options:
-      - "Fayl uchun `read()` xuddi socket kabi `EAGAIN` qaytaradi"
-      - "Flag regular file'larga ta'sir qilmaydi: ma'lumot page cache'da yo'q bo'lsa `read()` baribir diskni kutib thread'ni uxlatadi"
-      - "Kernel faylni avtomatik background thread'ga topshiradi"
-      - "`open` xato bilan tugaydi: regular file uchun `O_NONBLOCK` taqiqlangan"
+      - "Fayl uchun `read()` socket kabi `EAGAIN` qaytaradi va loop keyin qayta uradi"
+      - "Flag regular file'ga ta'sir qilmaydi: cache'da yo'q bo'lsa thread uxlab kutadi"
+      - "Kernel `O_NONBLOCK` ni ko'rib, o'qishni o'zining background thread'iga beradi"
+      - "`open` `EINVAL` bilan tugaydi: regular file uchun `O_NONBLOCK` taqiqlangan"
     answer: 1
-    explain: "`open(2)` hujjatida aytilgan: regular file va block device'larda bu flag ta'sirsiz, disk faoliyati kerak bo'lsa I/O qisqa vaqtga bloklanadi. Shuning uchun fayl I/O uchun threadpool (libuv) yoki io_uring (78-dars) kerak. Birinchi va uchinchi variant mavjud bo'lmagan xatti-harakat, to'rtinchi variantdagi xato ham yo'q."
+    explain: "`open(2)` hujjatida aytilgan: regular file va block device'larda bu flag ta'sirsiz, disk faoliyati kerak bo'lsa I/O qisqa vaqtga bloklanadi. Shuning uchun fayl I/O uchun threadpool (libuv) yoki io_uring (78-dars) kerak. Fayl uchun `EAGAIN` kutish yoki kernel o'qishni o'zi background thread'ga beradi deyish mavjud bo'lmagan xatti-harakat, `open` ham bu flag sababli xato bermaydi."
   - q: "Node.js ilovasida `UV_THREADPOOL_SIZE` default (4) va bir vaqtda 6 ta `fs.readFile` (har biri bir necha ms) hamda 4 ta `crypto.pbkdf2` (har biri 80 ms atrofida) boshlandi. Event loop va HTTP javoblari haqida nima to'g'ri?"
     options:
-      - "Event loop 80 ms ga bloklanadi, chunki pbkdf2 asosiy thread'da hisoblanadi"
-      - "Threadpool hajmi cheksiz kengayadi, shuning uchun hammasi bir vaqtda bajariladi"
-      - "pbkdf2 chaqiruvlari o'zi kutadi, fs chaqiruvlari esa alohida pool'da"
-      - "Loop bloklanmaydi, lekin 4 ta worker band bo'lgani uchun fayl operatsiyalari navbatda turadi va `readFile` 80 ms atrofida kechikishi mumkin"
+      - "Loop har `pbkdf2` da 80 ms bloklanadi: hash asosiy thread'da hisoblanadi"
+      - "Pool yuk oshsa o'zi kengayadi, shuning uchun 10 ta ish birga bajariladi"
+      - "`pbkdf2` alohida crypto pool'da ketadi, shuning uchun `readFile` kechikmaydi"
+      - "Loop bloklanmaydi, lekin `readFile` band pool navbatida kechikishi mumkin"
     answer: 3
     explain: "libuv fayl operatsiyalari, `getaddrinfo` va crypto ishlarini bitta umumiy pool'da (default 4 thread) bajaradi. Loop thread'i bloklanmaydi, lekin pool to'lsa navbat paydo bo'ladi: tez fayl operatsiyalari og'ir crypto ishining orqasida kutadi. Alohida pool'lar yo'q, hajm esa `UV_THREADPOOL_SIZE` bilan belgilanadi (maksimum 1024)."
 task:

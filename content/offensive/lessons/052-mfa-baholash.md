@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Mijoz: \"hamma xodimda MFA bor, demak parol o'g'irlansa ham xavf yo'q\". Baholovchi birinchi bo'lib nimani aniqlaydi?"
     options:
-      - "Parol siyosatidagi minimal uzunlikni"
-      - "Qaysi MFA usuli ishlatilishini, qaysi kirish yo'llari MFA talab qilmasligini va ro'yxatdan o'tkazish hamda tiklash jarayonini"
-      - "Faqat MFA ilovasining versiyasini"
-      - "Hech narsani: MFA bor bo'lsa topilma yo'q"
+      - "Parol siyosatidagi minimal uzunlik va parolni almashtirish muddatini"
+      - "MFA usuli, MFA'siz yo'llar, ro'yxatga olish va tiklash tartibini"
+      - "Xodimlar telefonidagi authenticator ilovasining versiyasini va yangilanishini"
+      - "Hech narsani: hamma xodimda MFA bo'lsa, bu yo'nalishda topilma bo'lmaydi"
     answer: 1
     explain: "Xavf usulning turiga, chetda qolgan protokol va akkauntlarga hamda qo'shish va tiklash yo'liga bog'liq. Zaif tiklash jarayoni kuchli faktorni ham bekor qiladi."
   - q: "Qaysi usul NIST SP 800-63B-4 bo'yicha phishing'ga chidamli?"
     options:
-      - "TOTP ilovasi, chunki kod har 30 soniyada o'zgaradi"
-      - "Raqam kiritishli push, chunki foydalanuvchi diqqat qiladi"
-      - "SMS kod, chunki telefon foydalanuvchida"
-      - "FIDO2/WebAuthn kaliti, chunki javob kalit ro'yxatdan o'tgan domenga bog'langan"
+      - "TOTP ilovasi: kod har 30 soniyada o'zgargani uchun uni uzatib bo'lmaydi"
+      - "Raqam kiritishli push: foydalanuvchi raqamni ko'rib, soxta saytni darhol sezadi"
+      - "SMS kod: u faqat foydalanuvchining o'z telefoniga kelgani uchun uzatilmaydi"
+      - "FIDO2/WebAuthn kaliti: javob u ro'yxatdan o'tgan domenga qat'iy bog'langan"
     answer: 3
     explain: "Phishing'ga chidamlilik foydalanuvchi hushyorligiga tayanmasligi kerak. Qo'lda kiritiladigan kod (TOTP, SMS) va push vositachi saytga berilishi yoki shoshib tasdiqlanishi mumkin; FIDO2 kaliti soxta domenga javob bermaydi."
   - q: "VPN logida: parol to'g'ri, lekin ikkinchi faktor o'tmagan, manba odatdagidan boshqa. Bu nima uchun muhim?"
     options:
-      - "Parol boshqa odamga ma'lum bo'lishi mumkinligining kuchli belgisi: parolni almashtirish va manbani tekshirish kerak"
-      - "Muhim emas, MFA kirishni to'xtatdi"
-      - "Faqat foydalanuvchi telefonini yo'qotganini bildiradi"
-      - "Bu TOTP soati noto'g'riligidan boshqa narsa emas"
+      - "Parol begona qo'lda bo'lishi mumkin: uni almashtirib, manbani tekshirish kerak"
+      - "Muhim emas: MFA kirishni to'xtatgani uchun parol hali ham xavfsiz hisoblanadi"
+      - "Foydalanuvchi telefonini yo'qotgan: faqat ikkinchi faktor qurilmasini yangilash kerak"
+      - "Bu TOTP soati noto'g'riligi: telefon vaqtini sinxronlash bilan masala yopiladi"
     answer: 0
     explain: "Ikkinchi faktor o'z ishini qildi, lekin birinchi faktor buzilgan. Parolni tashlab qo'yish qolgan MFA'siz yo'llarni ochiq qoldiradi."
   - q: "Foydalanuvchi 10 daqiqada 7 ta push so'rovini rad etdi, 8-sini tasdiqladi. SOC nima qiladi?"
     options:
-      - "Tasdiqlangan, demak foydalanuvchi o'zi kirgan"
-      - "Faqat rad etilganlarni hisobga oladi"
-      - "Akkaunt buzilgan deb faraz qiladi: sessiyalarni bekor qiladi, parolni almashtiradi va foydalanuvchi bilan boshqa kanal orqali tasdiqlaydi"
-      - "Push'ni o'chirib, faqat parolga qaytadi"
+      - "Tasdiqlangan push foydalanuvchi o'zi kirganini isbotlaydi, rad etishlar esa tasodifiy bosilgan"
+      - "Rad etilgan 7 ta so'rovni qayd etadi, 8-sessiya esa MFA'dan o'tgani uchun ochiq qoldiriladi"
+      - "Akkauntni buzilgan deb sanaydi: sessiyalarni bekor qiladi, parolni almashtiradi, egasi bilan tasdiqlaydi"
+      - "Push'ni o'chirib, vaqtincha faqat parolga qaytadi: so'rovlar oqimi to'xtasa, xavf ham yo'qoladi"
     answer: 2
     explain: "Rad etishlardan keyin tasdiq push charchog'i (T1621) belgisi. Sessiya allaqachon berilgan bo'lishi mumkin, shuning uchun faqat parolni almashtirish yetmaydi."
   - q: "TOTP kodi muvaffaqiyatli ishlatildi va o'sha 30 soniya ichida yana yuborildi. To'g'ri server xatti-harakati qaysi?"
     options:
-      - "Rad etiladi: bitta OTP amal qilish muddatida faqat bir marta qabul qilinadi"
-      - "Qabul qilinadi, chunki vaqt oynasi hali ochiq"
-      - "Faqat o'sha IP'dan bo'lsa qabul qilinadi"
-      - "Akkaunt darhol o'chiriladi"
+      - "Rad etiladi: bitta OTP kodi faqat bir marta qabul qilinadi"
+      - "Qabul qilinadi, chunki 30 soniyalik vaqt oynasi hali ochiq"
+      - "Birinchi so'rov bilan bir xil IP'dan kelsa qabul qilinadi"
+      - "Akkaunt darhol o'chiriladi, chunki kod ikki marta keldi"
     answer: 0
     explain: "RFC 6238 va NIST ikkalasi takroriy qabulni taqiqlaydi: aks holda ko'rib yoki ushlab qolingan kod shu oynada qayta ishlatiladi."
   - q: "Admin akkaunti FIDO2 kalitiga o'tdi, lekin zaxira usul sifatida SMS kod qoldirilgan. Baholash xulosasi qaysi?"
     options:
-      - "Akkaunt phishing'ga chidamli, chunki kalit bor"
-      - "SMS zaxira hech qachon ishlatilmaydi"
-      - "Zaxira usul eng zaif bo'g'in: akkaunt amalda SMS darajasida himoyalangan, chunki kirishda uni tanlash mumkin"
-      - "Topilma faqat telefon raqami oshkor bo'lsa yoziladi"
+      - "Akkaunt phishing'ga chidamli: asosiy usul FIDO2 kalit, zaxira usul baholanmaydi"
+      - "Xavf yo'q: SMS zaxira faqat kalit yo'qolganda ishlaydi, hujumchi uni tanlay olmaydi"
+      - "Akkaunt SMS darajasida himoyalangan: kirishda shu usulni tanlash mumkin"
+      - "Topilma faqat adminning telefon raqami ochiq manbalarda oshkor bo'lgan bo'lsa yoziladi"
     answer: 2
     explain: "Akkaunt himoyasi qabul qilinadigan eng zaif usul bilan o'lchanadi. Zaxira yo'llarini ham inventarga kiriting."
 task:

@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Cluster Autoscaler node qo'shish qarorini nimaga qarab qiladi?"
     options:
-      - "Node'lardagi haqiqiy CPU sarfi 80% dan oshganiga qarab"
-      - "Pod'lar soni node'ga sig'adigan maksimumga yetganiga qarab"
-      - "Scheduler pod'ni joylashtira olmagan (Unschedulable, Pending) va yangi node qo'shilsa joylashadigan bo'lsa"
-      - "HPA maxReplicas'ga yetgan bo'lsa"
+      - "Node'lardagi haqiqiy CPU sarfi 80% dan oshib ketganiga qarab"
+      - "Node'dagi pod'lar soni `maxPods` chegarasiga yetganiga qarab"
+      - "Pending pod yangi node qo'shilsa unga joylasha olishiga qarab qiladi"
+      - "HPA `maxReplicas`ga yetib, yuk hali yuqoriligiga qarab"
     answer: 2
     explain: "Autoscaler Pending va Unschedulable pod'larni kuzatadi va node group'dagi shablon node'ga qo'yib simulyatsiya qiladi: shunda pod joylashsa, node qo'shadi. Haqiqiy CPU sarfi yoki HPA holati trigger emas. Pod joylashtirishga to'sqinlik qiladigan boshqa sabab (nodeSelector, taint) ham shablon node bilan tekshiriladi."
   - q: "Node'ning request'lar bo'yicha yuklanishi 30%, lekin pod'lar haqiqatda node'ning CPU'sini 90% ishlatyapti. Cluster Autoscaler scale-down'da qaysi sonni ishlatadi?"
     options:
-      - "Haqiqiy sarfni (90%), shuning uchun node'ni olib tashlamaydi"
-      - "Request'larning allocatable'ga nisbatini (30%), shuning uchun node nomzod hisoblanadi"
-      - "Limit'lar yig'indisini"
-      - "Faqat pod'lar sonini"
+      - "Haqiqiy CPU sarfini (90%), shuning uchun node olib tashlanmaydi"
+      - "Request / allocatable nisbatini (30%): node nomzod bo'ladi"
+      - "Limit'lar yig'indisi / allocatable nisbatini hisobga oladi"
+      - "Pod'lar soni / `maxPods` nisbatini yuklanish deb oladi"
     answer: 1
     explain: "Cluster Autoscaler utilization'ni request'lar yig'indisi / allocatable deb hisoblaydi va haqiqiy sarfni ko'rmaydi. Shuning uchun request'lar kam qo'yilgan va haqiqiy yuk yuqori bo'lsa, node 'kam ishlatilgan' ko'rinadi va pod'lar boshqa node'larga ko'chirilishi mumkin. Request'larning to'g'riligi (72-dars) bu qaror uchun ham muhim."
   - q: "Node'ning request utilization'i 40%, uning pod'lari boshqa node'larga sig'adi va hech narsa to'sqinlik qilmaydi. Default'larda Cluster Autoscaler uni qachon olib tashlaydi?"
     options:
-      - "Darhol, chunki 40% < 50%"
-      - "Keyingi 10 soniyalik siklda"
-      - "1 daqiqadan keyin"
-      - "Node `scale-down-unneeded-time` (default 10 daqiqa) davomida shu holatda tursa, va undan oldin scale-up'dan keyingi kutish (default 10 daqiqa) tugagan bo'lsa"
+      - "Darhol: 40% default 50% chegaradan past bo'lishi bilan"
+      - "Keyingi 10 soniyalik skanerlash siklida, kutish oynasisiz"
+      - "1 daqiqadan keyin: bu default `scale-down-unneeded-time`"
+      - "10 daqiqa keraksiz turib, scale-up kutishi ham o'tsa"
     answer: 3
     explain: "Scale-down ataylab sekin: node avval 'keraksiz' deb belgilanadi va 10 daqiqa shunday turishi kerak, scale-up'dan keyin esa yana 10 daqiqa scale-down baholanmaydi. Maqsad ishning tebranishidan va yangi qo'shilgan node'ni zudlik bilan olib tashlashdan saqlanish. Laboratoriya modelida birinchi scale-down yuk tushgandan 10 daqiqadan ko'proq keyin bo'ldi."
   - q: "Quyidagilardan qaysi biri Cluster Autoscaler'ning node'ni olib tashlashiga to'sqinlik qiladi?"
     options:
-      - "Node'da controller'siz (bevosita yaratilgan) pod bor: uni qayta yaratadigan hech kim yo'q"
-      - "Node'da DaemonSet pod'i bor"
-      - "Node'da replikasi ko'p Deployment pod'i bor"
-      - "Node 10 daqiqadan uzoq ishlayapti"
+      - "Node'da controller'siz, bevosita yaratilgan pod ishlab turibdi"
+      - "Node'da DaemonSet pod'i bor va uni boshqa node'ga ko'chirib bo'lmaydi"
+      - "Node'da replikasi ko'p, PDB'siz oddiy Deployment pod'i ishlab turibdi"
+      - "Node 10 daqiqadan uzoq ishlagan va endi doimiy deb hisoblanadi"
     answer: 0
     explain: "Controller'siz pod (yoki local storage, `safe-to-evict: false` annotatsiyasi, cheklovchi PDB, boshqa node'ga sig'maydigan pod) node'ni ushlab turadi, chunki evict qilingan pod qaytib yaratilmaydi. DaemonSet pod'lari ko'chirilmaydi va to'sqinlik qilmaydi, oddiy Deployment pod'lari esa boshqa node'larga ko'chadi."
   - q: "Karpenter va Cluster Autoscaler'ning asosiy farqi nimada?"
     options:
-      - "Karpenter faqat node'lar qo'shadi, olib tashlamaydi"
-      - "Karpenter faqat spot instance'lar bilan ishlaydi"
-      - "Cluster Autoscaler node group'larning (bir xil shablonli node'lar) o'lchamini o'zgartiradi, Karpenter esa node group'siz, pending pod'larga qarab mos instance'ni to'g'ridan-to'g'ri yaratadi va bin packing qiladi"
-      - "Karpenter pod'larning haqiqiy CPU sarfi bo'yicha ishlaydi"
+      - "Karpenter yangi node'lar qo'shadi, lekin ortiqchalarini o'zi olib tashlamaydi"
+      - "Karpenter spot instance'lar uchun yaratilgan va on-demand node ochmaydi"
+      - "Autoscaler node group'ni o'zgartiradi, Karpenter instance yaratadi"
+      - "Karpenter pod request'lariga emas, ularning haqiqiy CPU sarfiga qarab ishlaydi"
     answer: 2
     explain: "Karpenter NodePool'dagi cheklovlar (requirements) ichida pod'lar to'plamiga mos instance turini tanlaydi va NodeClaim orqali launch qiladi, shuningdek consolidation bilan node'larni almashtiradi yoki olib tashlaydi. Cluster Autoscaler esa oldindan belgilangan node group'ni kattalashtiradi. Ikkalasi ham pod'larning request'lariga qaraydi, haqiqiy sarfga emas."
   - q: "NodePool'da `disruption.budgets` berilmagan (default `nodes: \"10%\"`). 10 ta node bor. Bir vaqtda nechta node ixtiyoriy (voluntary) disruption'ga uchraydi?"
@@ -62,10 +62,10 @@ quiz:
     explain: "Default budget NodePool'dagi node'larning 10% ini bir vaqtda disruption'ga ruxsat beradi: 10 node uchun 1 ta. Bu consolidation, drift va expiration kabi ixtiyoriy sabablar uchun. Shuning uchun katta NodePool'da consolidation to'lqinlarida klaster birdan yarmini yo'qotmaydi."
   - q: "HPA scale-up qilganda yangi pod'lar node qo'shilishini 2-3 daqiqa kutib Pending turadi va birinchi to'lqin so'rovlari xato oladi. Qaysi usul bu kechikishni kamaytiradi?"
     options:
-      - "Cluster Autoscaler'ning scan-interval'ini 1 soatga oshirish"
-      - "scale-down-utilization-threshold'ni 0 ga tushirish"
-      - "Pod'larning request'ini nolga tushirish"
-      - "Past priority'li (masalan -10) 'pause' pod'lar bilan oldindan sig'im band qilish (overprovisioning): haqiqiy pod'lar ularni preempt qiladi, pause pod'lar esa yangi node'ni qo'shtiradi"
+      - "Cluster Autoscaler'ning scan-interval qiymatini 1 soatga oshirish: u node'larni oldindan yig'adi"
+      - "scale-down-utilization-threshold'ni 0 ga tushirish: node'lar tezroq qo'shila boshlaydi"
+      - "Pod'larning request'ini nolga tushirish: scheduler ularni node kutmasdan joylab yuboraveradi"
+      - "Past priority'li 'pause' pod'lar bilan oldindan sig'im band qilish (overprovisioning)"
     answer: 3
     explain: "Overprovisioning Cluster Autoscaler FAQ'dagi usul: bo'sh joy pause pod'lar bilan band, haqiqiy pod kelganda ularni siqib chiqaradi va darhol ishga tushadi, siqilgan pod'lar esa Pending bo'lib node qo'shilishini boshlaydi. Scan interval'ni oshirish yoki threshold'ni nolga tushirish kechikishni kamaytirmaydi, nol request esa scheduler'ni chalg'itadi."
 task:

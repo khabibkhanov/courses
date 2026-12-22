@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "Audit paytida konfiguratsiyada 32 ta hex belgili qiymat topildi. Uni NT hash deb yozishdan oldin nima kerak?"
     options:
-      - "Hech narsa, 32 hex doim NT hash"
-      - "Manbani aniqlash: qayerdan olingani va qaysi dastur yozgani, chunki MD5 va MD4 ham shu ko'rinishda"
-      - "Uzunligini yana sanash, chunki SHA-1 ham 32 belgili"
-      - "Uni internetdagi qidiruv xizmatiga qo'yib ko'rish"
+      - "Hech narsa: 32 ta hex belgi NT hash formatining yagona va aniq belgisi"
+      - "Manbani aniqlash kerak: MD5 va MD4 ham xuddi shunday ko'rinishda bo'ladi"
+      - "Uzunligini qayta sanash: SHA-1 ham 32 belgili, ikkisini adashtirish mumkin"
+      - "Internetdagi qidiruv xizmatiga qo'yib, qaysi turdagi hash ekanini bilish"
     answer: 1
     explain: "32 hex - 128 bit, bunga NT, MD5 va MD4 mos keladi. SHA-1 40 belgili. Mijoz sirini tashqi xizmatga yuborish esa sizdirish bo'ladi."
   - q: "Ikki foydalanuvchining bazadagi qiymati bir xil. Bundan qaysi xulosa chiqadi?"
     options:
-      - "Ikkalasining paroli bir xil va sxema tuzsiz (yoki tuz umumiy)"
-      - "Hash funksiyasi buzilgan"
-      - "Akkauntlar bitta odamniki"
-      - "Baza shifrlangan, tuz shart emas"
+      - "Ikkalasining paroli bir xil va sxemada tuz yo'q yoki u umumiy"
+      - "Hash funksiyasi buzilgan: ikki xil parol bir qiymatga tushib qolgan"
+      - "Ikkala akkaunt bitta odamniki: hash foydalanuvchiga bog'lab hisoblanadi"
+      - "Har akkauntda alohida tuz bor, lekin ikkalasining paroli bir xil"
     answer: 0
     explain: "Har akkauntga alohida tasodifiy tuz bo'lsa, bir xil parol ham turli qiymat beradi. Bir xil qiymat amalda bir xil parol va umumiy yoki yo'q tuz degani."
   - q: "Tuz nimani qilmaydi?"
@@ -40,26 +40,26 @@ quiz:
     explain: "Tuz sir emas va hash bilan birga saqlanadi. Bitta akkauntga qaratilgan taxmin narxi o'zgarmaydi: uni work factor oshiradi."
   - q: "OWASP Password Storage Cheat Sheet yangi tizim uchun birinchi bo'lib qaysi variantni tavsiya qiladi?"
     options:
-      - "SHA-256 va tasodifiy tuz"
-      - "MD5 ni 1000 marta takrorlash"
-      - "Parolni AES bilan shifrlash"
-      - "Argon2id (masalan 19 MiB, t=2, p=1)"
+      - "SHA-256 va har xil tasodifiy tuz"
+      - "MD5 ni tuz bilan 1000 marta hashlash"
+      - "Parolni AES bilan shifrlab saqlash"
+      - "Argon2id (19 MiB, t=2, p=1)"
     answer: 3
     explain: "Argon2id xotira talab qiladi va parallel apparatda taxminni qimmatlashtiradi. SHA-256 tez, shuning uchun parol saqlashga yaramaydi. Shifrlash kalit bilan orqaga qaytadi."
   - q: "PBKDF2-HMAC-SHA256 bilan 1000 iteratsiya ishlatilayotgan portal topildi. Eng to'g'ri tavsiya qaysi?"
     options:
-      - "Sxema PBKDF2, demak yetarli"
-      - "Iteratsiyani OWASP tavsiyasiga (SHA-256 uchun 600000) yoki Argon2id'ga ko'tarish va foydalanuvchi keyingi kirganda qayta hash qilish"
-      - "Tuzni olib tashlash"
-      - "Hamma parolni ochiq ko'rinishda o'qib, qayta hash qilish"
+      - "Sxema PBKDF2 bo'lgani uchun yetarli, iteratsiya soni uncha muhim emas"
+      - "Iteratsiyani 600000 ga yoki Argon2id'ga ko'tarib, kirishda qayta hash qilish"
+      - "Tuzni olib tashlash: hisoblash tezlashadi va iteratsiyani oshirish osonlashadi"
+      - "Bazadagi parollarni ochiq ko'rinishda o'qib, hammasini bir kechada qayta hashlash"
     answer: 1
     explain: "PBKDF2 sekinligi iteratsiya soniga bog'liq. Parol ochiq saqlanmaydi, shuning uchun migratsiya kirish paytida (yoki eski hash ustiga qatlam qo'yib) qilinadi."
   - q: "Active Directory'dagi NT hash sxemasini tuzli qilib o'zgartirib bo'lmaydi. Himoya nimaga tayanadi?"
     options:
-      - "Uzun parol va blocklist, domain controller va zaxira nusxalarni Tier 0 sifatida himoyalash, MFA"
-      - "Hech narsaga, AD'da parol himoyasi yo'q"
-      - "Parolni har hafta almashtirish"
-      - "NT hash'ni jurnalga yozib, o'zgarishini kuzatish"
+      - "Uzun parol va blocklist, domain controller'ni Tier 0 deb himoyalash, MFA"
+      - "Hech narsaga: AD'da tuz yo'qligi uchun parollarni himoyalashning imkoni yo'q"
+      - "Parolni har hafta almashtirishga: shunda o'g'irlangan hash darhol eskirib qoladi"
+      - "NT hash'ni jurnalga yozib borishga: qiymat o'zgarsa, o'g'irlik darhol ko'rinadi"
     answer: 0
     explain: "Format protokollarga bog'langan. Shuning uchun hash'ning o'g'irlanmasligi va ochilsa ham qiyin bo'lishi muhim. Tez-tez almashtirish parollarni zaiflashtiradi (49-dars)."
 task:

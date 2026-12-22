@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Tranzaksiya ichida UPDATE bajardingiz, shu tranzaksiyaning o'zida pg_stat_user_tables.n_tup_upd ni o'qidingiz va qiymat oshmaganini ko'rdingiz. Nima uchun?"
     options:
-      - "UPDATE hali commit bo'lmagan, shuning uchun PostgreSQL uni hisoblagichga qo'shmaydi"
-      - "n_tup_upd faqat autovacuum ishlagandan keyin yangilanadi"
-      - "Jarayon hisoblagichlarni lokal yig'ib, idle bo'lishdan oldin shared memory'ga yozadi, o'qilgan qiymatlar esa tranzaksiya oxirigacha keshlanadi; joriy tranzaksiyaning o'z hisoblagichlari pg_stat_xact_user_tables da ko'rinadi"
-      - "track_counts o'chirilgan, shuning uchun UPDATE hisoblanmaydi"
+      - "UPDATE hali commit bo'lmagan, PostgreSQL esa rollback bo'lishi mumkin qatorlarni sanamaydi"
+      - "`n_tup_upd` faqat autovacuum jadvalni qayta ishlagandan keyin yangilanadi"
+      - "Hisoblagichlar idle'dan oldin yoziladi, o'qilganlari tranzaksiya ichida keshlanadi"
+      - "`track_counts` default'da o'chiq, shuning uchun UPDATE'lar hisoblanmaydi"
     answer: 2
     explain: "Kumulyativ statistika kechikib tushadi: backend o'z hisoblagichlarini lokal yig'adi va tranzaksiya tugab jarayon idle bo'lishdan oldin umumiy xotiraga yozadi (kamida bir PGSTAT_MIN_INTERVAL oralig'ida). stats_fetch_consistency default'da cache, shuning uchun bir tranzaksiya ichida qiymat o'zgarmaydi. Commit bo'lmaganlik sabab emas: hisoblagichlar rollback qilingan qatorlarni ham sanaydi. pg_stat_xact_* view'lari esa shu tranzaksiyaning hozirgi hisoblagichlarini ko'rsatadi."
   - q: "pg_stat_user_tables da bir jadval uchun n_dead_tup katta, last_autovacuum esa bir hafta oldin, autovacuum yoqilgan. Birinchi navbatda nimani tekshirasiz?"
     options:
-      - "pg_stat_activity da juda eski xact_start yoki backend_xmin bilan ochiq tranzaksiya: u dead tuple'larni tozalashga to'sqinlik qiladi"
-      - "shared_buffers kichikligi: dead tuple buffer'ga sig'masa vacuum ishlamaydi"
-      - "track_io_timing o'chiqligi: shuning uchun vacuum I/O vaqtini ko'rmaydi"
-      - "pg_stat_io.hits: hit kam bo'lsa autovacuum to'xtaydi"
+      - "Eski `xact_start` yoki `backend_xmin` bilan ochiq turgan tranzaksiya"
+      - "`shared_buffers` kichikligi: dead tuple buffer'ga sig'masa, vacuum ishlamaydi"
+      - "`track_io_timing` o'chiqligi: I/O vaqtisiz vacuum ishni boshlamaydi"
+      - "`pg_stat_io`dagi hits: hit kam bo'lsa, autovacuum to'xtab qoladi"
     answer: 0
     explain: "Autovacuum ishlasa ham, eng eski faol snapshot'dan keyin o'lgan tuple'larni olib tashlay olmaydi. Shuning uchun n_dead_tup o'sadi va tozalanmaydi. Uzun tranzaksiya, idle in transaction sessiya yoki to'xtab qolgan replication slot (28-darsda) odatiy sabab. Boshqa variantlar vacuum'ning ishlashiga bog'liq emas."
   - q: "pg_stat_checkpointer da num_requested num_timed dan ancha katta. Bu nimani bildiradi va nimani ko'rish kerak?"
     options:
-      - "Checkpointer kam ishlayapti, checkpoint_timeout ni kamaytirish kerak"
-      - "Disk sekin: buffers_written ni kamaytirish uchun bgwriter_delay ni oshirish kerak"
-      - "Statistika buzilgan: num_requested faqat qo'lda CHECKPOINT buyrug'ini sanaydi"
-      - "Checkpoint'lar vaqt bo'yicha emas, WAL hajmi (max_wal_size) yetib kelgani uchun boshlanyapti; max_wal_size va WAL yozish tezligini ko'rish kerak (75-darsda)"
+      - "Checkpointer kam ishlayapti: `checkpoint_timeout`ni kamaytirib, uni tezlashtirish kerak"
+      - "Disk sekin: `buffers_written` kamayishi uchun `bgwriter_delay`ni oshirish kerak"
+      - "`num_requested` faqat qo'lda berilgan CHECKPOINT'ni sanaydi: kim berganini ko'ring"
+      - "Checkpoint'lar asosan WAL hajmi sabab boshlanmoqda: `max_wal_size`ni ko'rish kerak"
     answer: 3
     explain: "num_timed rejalashtirilgan (checkpoint_timeout), num_requested esa so'ralgan checkpoint'lar soni: WAL hajmi max_wal_size ga yaqinlashganda, CHECKPOINT buyrug'i yoki boshqa sabab bilan. Requested ustun bo'lsa, odatda WAL tez yoziladi va max_wal_size kichik. Qo'lda CHECKPOINT ham requested hisoblanadi, lekin ommaviy ko'payish sababi odatda WAL hajmi."
   - q: "Grafana'da xact_commit grafigi bir lahzada nolga tushib, keyin yana o'sa boshladi. Server qayta ishga tushirilganini aytishmadi. Eng mumkin bo'lgan izoh?"
     options:
-      - "Ma'lumotlar bazasi o'zgartirildi (ALTER DATABASE), hisoblagich yangilandi"
-      - "Statistika reset bo'lgan: pg_stat_reset() chaqirilgan yoki server toza bo'lmagan to'xtashdan (crash, immediate shutdown, PITR) qayta ishga tushgan"
-      - "xact_commit 32 bitli va to'lib ketgan"
-      - "autovacuum hisoblagichlarni tozalagan"
+      - "`ALTER DATABASE` bajarilgan: baza sozlamasi o'zgarsa, hisoblagich nolga qaytadi"
+      - "Statistika reset bo'lgan: `pg_stat_reset()` yoki crash'dan keyingi recovery"
+      - "`xact_commit` 32 bitli hisoblagich bo'lib, to'lib ketib noldan boshlagan"
+      - "autovacuum jadvallarni tozalaganda hisoblagichlarni ham nolga tushirgan"
     answer: 1
     explain: "Kumulyativ hisoblagichlar faqat toza o'chirishda diskka saqlanadi. Crash, immediate shutdown, base backup'dan yoki PITR bilan boshlashda hammasi nolga qaytadi; pg_stat_reset() ham shuni qiladi. Shuning uchun monitoring qiymatni emas, deltani oladi va kamayishni reset deb qabul qiladi. Counter bigint, to'lib ketmaydi; autovacuum ularni tozalamaydi."
   - q: "pg_stat_activity da 40 ta sessiyaning wait_event_type = 'Lock'. Muammoni topishning eng to'g'ri yo'li qaysi?"
     options:
-      - "max_connections ni oshirish"
-      - "Hamma sessiyani pg_terminate_backend bilan o'ldirish"
-      - "pg_blocking_pids(pid) bilan har kutayotgan sessiyaning bloklovchisini topib, bloklovchi tranzaksiya nima qilayotganini (state, xact_start, query) ko'rish"
-      - "pg_stat_user_tables.seq_scan ni tekshirish"
+      - "`max_connections`ni oshirish: yangi sessiyalar qulf kutayotganlarni chetlab o'tadi"
+      - "Kutayotgan hamma sessiyani `pg_terminate_backend` bilan o'ldirib, navbatni tozalash"
+      - "`pg_blocking_pids(pid)` bilan bloklovchini topib, uning holatini ko'rish"
+      - "`pg_stat_user_tables.seq_scan`ni tekshirib, qulfga sabab bo'lgan indeksni qo'shish"
     answer: 2
     explain: "Lock kutishda sessiyalar ro'yxati sababni emas, oqibatni ko'rsatadi. Sabab - bloklovchi tranzaksiya, ko'pincha idle in transaction yoki sekin DDL. pg_blocking_pids() uni topadi, pg_stat_activity da esa uning holati ko'rinadi (70-darsda DDL qulf navbati). Limitni ko'tarish yoki hammani o'ldirish sababni yo'qotmaydi."
   - q: "pg_stat_user_indexes da idx_scan = 0 bo'lgan indeksni darhol DROP qilish xavfsizmi?"
     options:
-      - "Yo'q: indeks unique yoki PRIMARY KEY constraint'ni ta'minlashi, statistika yaqinda reset bo'lgan bo'lishi yoki indeks faqat replikada yoki kam uchraydigan hisobotlarda ishlatilishi mumkin"
-      - "Ha: nol skan indeks hech qachon kerak emasligini isbotlaydi"
-      - "Ha, lekin faqat indeks bloat bo'lsa"
-      - "Yo'q, chunki idx_scan hisoblagichi faqat index-only scan'larni sanaydi"
+      - "Yo'q: avval constraint, statistika reset'i va replikalarni tekshiring"
+      - "Ha: nol skan indeks statistika yig'ilgan davrdan qat'i nazar keraksizligini isbotlaydi"
+      - "Ha, agar indeks bloat bo'lsa: bloat va nol skan birga kelsa, hech qanday xavf qolmaydi"
+      - "Yo'q, chunki `idx_scan` faqat index-only scan'larni sanaydi, oddiylarini esa sanamaydi"
     answer: 0
     explain: "idx_scan statistika boshlangandan beri skanlarni sanaydi. Reset yoki crash undan keyin nol beradi; replikadagi skanlar asosiy serverda hisoblanmaydi; unique indeks skan qilinmasa ham insert'larda yagonalikni tekshiradi. Shuning uchun nol skan nomzod, hukm emas: constraint'larni chiqarib, statistika yoshini (stats_reset) tekshiring."
 task:

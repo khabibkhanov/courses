@@ -16,34 +16,34 @@ sources:
 quiz:
   - q: "pg_hba.conf da birinchi qator `host all all 10.20.0.0/16 trust`, ikkinchisi `host all all 10.20.10.0/24 reject`. `10.20.10.5` dan ulanish nima bo'ladi?"
     options:
-      - "Rad etiladi, chunki aniqroq qoida ustun"
-      - "Parol so'raladi"
-      - "Parolsiz qabul qilinadi, chunki birinchi mos kelgan qator ishlaydi"
-      - "Ikkala qator birga baholanadi va rad etiladi"
+      - "Rad etiladi, chunki torroq /24 qoida kengroq /16 dan ustun"
+      - "Parol so'raladi, chunki ikki qoida zid bo'lsa default ishlaydi"
+      - "Parolsiz qabul qilinadi: birinchi mos kelgan qator ishlaydi"
+      - "Ikkala qator birga baholanib, `reject` sabab ulanish rad etiladi"
     answer: 2
     explain: "PostgreSQL qatorlarni tartib bilan tekshiradi va birinchi mos kelganini qo'llaydi, keyingisiga tushmaydi. Aniqlik ustunligi yo'q, tartib hal qiladi."
   - q: "Redis parolsiz, barcha interfeyslarga bog'langan va default konfiguratsiyada. Protected mode nima qiladi va nega bunga tayanib bo'lmaydi?"
     options:
-      - "Faqat loopback'ka javob beradi; lekin administrator uni o'chirib qo'yishi yoki sozlamani o'zgartirishi mumkin, shuning uchun firewall va ACL baribir kerak"
-      - "Parol avtomatik yaratadi"
-      - "Trafikni shifrlaydi"
-      - "Barcha buyruqlarni o'chiradi"
+      - "Faqat loopback'ka javob beradi, lekin uni o'chirib qo'yish mumkin"
+      - "Tasodifiy parol yaratadi, lekin u konfiguratsiya faylida ochiq turadi"
+      - "Tarmoq trafigini shifrlaydi, lekin mijoz sertifikatini tekshirmaydi"
+      - "Barcha buyruqlarni bloklaydi, lekin restart'dan keyin o'chib qoladi"
     answer: 0
     explain: "Redis hujjatiga ko'ra protected mode default sozlama va parolsiz holatda faqat loopback mijozlariga javob beradi. Bu xavfsizlik tarmog'i, lekin o'chirilishi mumkin: asosiy himoya tarmoq cheklovi va autentifikatsiya."
   - q: "Laboratoriyada `db01:5432` ofisdan `filtered`, DMZ'dan `open`. Bu nimani bildiradi?"
     options:
-      - "Skaner xato qildi"
-      - "Baza o'chirilgan"
-      - "Ofisdan yopiq bo'lgani uchun baza xavfsiz"
-      - "Yetib borish manbaga bog'liq: DMZ'dagi host buzilsa bazaga yo'l bor, shuning uchun DMZ'dan kirish aynan kerakli ilova host'lariga cheklanganmi tekshiriladi"
+      - "Skaner xato qilgan: bitta port ikki joydan bir xil ko'rinishi shart"
+      - "Baza ofisdan so'rov kelganda o'chib, DMZ'dan so'rov kelganda yonadi"
+      - "Ofisdan `filtered` bo'lgani uchun baza har qanday manbadan himoyalangan"
+      - "Yo'l manbaga bog'liq: DMZ'dan kirish kerakli host'largami, tekshiriladi"
     answer: 3
     explain: "Skan natijasi doim qaysi joylashuvdan qilinganiga bog'liq. DMZ internetga eng yaqin zona, undan bazaga kirish juda muhim yo'l."
   - q: "PostgreSQL'ga internetdan `open` va TLS majburiy (`hostssl`, `scram-sha-256`). Eng to'g'ri baho?"
     options:
-      - "Muammo yo'q: shifrlash va parol bor"
-      - "Baribir topilma: baza internetga ochiq bo'lishi uchun asos kam, parol urinishlari va server zaifliklari uchun yuza ochiq"
-      - "Critical: parolsiz"
-      - "Topilma emas, chunki port 5432 standart"
+      - "Muammo yo'q: TLS va `scram-sha-256` bor, internetga ochiqlik zararsiz"
+      - "Baribir topilma: bazani internetga ochishga asos kam, hujum yuzasi bor"
+      - "Critical: baza internetdan parolsiz va shifrlanmagan ulanishni qabul qiladi"
+      - "Topilma emas, chunki 5432 PostgreSQL uchun ajratilgan standart port"
     answer: 1
     explain: "Autentifikatsiya va TLS ta'sirni kamaytiradi, ekspozitsiyani olib tashlamaydi. Tavsiya: tarmoq darajasida yopish. Og'irlik autentifikatsiyasiz holatdan pastroq."
   - q: "Tashqi ma'lumot bazasini tasdiqlashda pentester nima qilmasligi kerak?"
@@ -56,10 +56,10 @@ quiz:
     explain: "Ta'sirni isbotlash uchun shaxsga doir ma'lumot olinmaydi. Dalil sifatida ulanish javobi, versiya yoki sozlama yetarli. Ko'chirilgan ma'lumot yangi xavf va huquqiy muammo."
   - q: "Redis uchun `requirepass` qo'yildi. Qaysi qo'shimcha chora eng katta foyda beradi?"
     options:
-      - "Portni 6380 ga o'tkazish"
-      - "Foydalanuvchi bo'yicha ACL bilan buyruq va kalitlarni cheklash, tarmoqni faqat ilova host'lariga ochish"
-      - "Parolni log'ga yozib qo'yish"
-      - "Protected mode'ni o'chirish"
+      - "Portni 6380 ga o'tkazish: skanerlar standart portni topa olmay qoladi"
+      - "ACL bilan buyruq va kalitlarni cheklash, tarmoqni ilova host'lariga ochish"
+      - "Parolni ilova log'iga yozib borish: kim qachon AUTH qilgani keyin ko'rinib turadi"
+      - "Protected mode'ni o'chirish: parol borligida u faqat ilovaga xalaqit beradi"
     answer: 1
     explain: "`requirepass` hamma mijoz uchun bitta parol va AUTH shifrlanmaydi. ACL eng kam huquq beradi, tarmoq cheklovi esa parol sizsa ham kirishni to'sadi."
 task:

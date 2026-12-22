@@ -16,10 +16,10 @@
     {
       "q": "Bitta TCP segmenti ichidagi foydali ma'lumot 1460 bayt. 14 600 bayt yuborilganda yo'lda 3-segment yo'qoldi. Nima bo'ladi?",
       "options": [
-        "Qabul qiluvchi 3-segmentsiz faylni oladi, ilova xatoni o'zi topishi kerak",
-        "Butun ulanish uziladi va handshake qaytadan boshlanadi",
-        "Jo'natuvchi bu ma'lumot uchun tasdiq olmaydi va uni qayta yuboradi, ilova esa baytlarni to'g'ri tartibda oladi",
-        "Router yo'qolgan segmentni o'z xotirasidan tiklaydi"
+        "Qabul qiluvchi 3-segmentsiz faylni oladi, xatoni ilova o'zi topadi",
+        "Butun ulanish uziladi va handshake boshidan qaytadan bajariladi",
+        "Jo'natuvchi ACK olmaydi va o'sha ma'lumotni yana qayta yuboradi",
+        "Yo'ldagi router yo'qolgan segmentni xotirasidan qayta tiklaydi"
       ],
       "answer": 2,
       "why": "TCP tasdiq (ACK) va taymer bilan yo'qotishni payqaydi va qayta yuboradi; tartib raqamlari bo'yicha ilovaga baytlar to'g'ri tartibda beriladi."
@@ -33,10 +33,10 @@
     {
       "q": "Onlayn video qo'ng'iroq ilovasi ovozni UDP orqali yuboradi. Buning eng to'g'ri sababi qaysi?",
       "options": [
-        "Kechikib kelgan ovoz bo'lagi endi foydasiz, uni kutib qayta yuborishdan ko'ra tashlab ketish yaxshi",
-        "UDP paketlari hech qachon yo'qolmaydi",
-        "UDP ma'lumotni avtomatik shifrlaydi",
-        "TCP ovozli ma'lumotni uzata olmaydi"
+        "Kechikkan ovoz bo'lagi foydasiz: uni qayta kutishdan tashlab ketish yaxshi",
+        "UDP paketlari yo'lda yo'qolmaydi, shuning uchun qayta yuborish kerak emas",
+        "UDP ovozni avtomatik shifrlaydi, TCP esa uni ochiq holda uzatib yuboradi",
+        "TCP baytlar oqimi bilan ishlagani uchun ovozli ma'lumotni uzata olmaydi"
       ],
       "answer": 0,
       "why": "UDP handshake va qayta yuborishsiz ishlaydi. Real vaqt ovozida kechikish yo'qotishdan yomonroq, shuning uchun kafolatsiz, lekin tez protokol tanlanadi."
@@ -50,10 +50,10 @@
     {
       "q": "Rekursiv resolverning keshi bo'sh. U `docs.example.org` ni topish uchun qaysi tartibda so'raydi?",
       "options": [
-        "Authoritative server, keyin TLD, keyin root",
-        "Faqat root server, u hamma nomlarni biladi",
-        "TLD server, keyin root, keyin authoritative",
-        "Root server, keyin .org TLD server, keyin example.org authoritative server"
+        "Authoritative server, keyin .org TLD server, oxirida root server",
+        "Root server'ning o'zi, chunki u barcha domen nomlarini biladi",
+        ".org TLD server, keyin root server, oxirida authoritative server",
+        "Avval root server, keyin .org TLD, oxirida authoritative server"
       ],
       "answer": 3,
       "why": "DNS ierarxik: root faqat TLD serverlarini, TLD esa domenning authoritative serverlarini biladi; yakuniy javobni authoritative server beradi."
@@ -61,10 +61,10 @@
     {
       "q": "Uydagi ikki kompyuter (`192.168.1.10` va `192.168.1.11`) bir vaqtda bitta serverga ulanmoqda, uyda esa bitta public IP bor. Server javobi to'g'ri kompyuterga qanday yetib boradi?",
       "options": [
-        "Server ikkala kompyuterning private manzilini ko'radi va to'g'ridan-to'g'ri javob beradi",
-        "Router NAT jadvalida har bir ulanish uchun tashqi port va ichki manzil:port mosligini saqlaydi va javobni shu bo'yicha qaytaradi",
-        "Javob ikkala kompyuterga yuboriladi, keraksizi tashlanadi",
-        "DNS qaysi kompyuterga yuborishni aytadi"
+        "Server ikkala kompyuterning private manzilini ko'rib, to'g'ridan-to'g'ri javob beradi",
+        "Router NAT jadvalidagi tashqi port va ichki manzil:port mosligiga qaraydi",
+        "Router javobni ikkala kompyuterga yuboradi va keraksiz nusxasi tashlab yuboriladi",
+        "Router har javob kelganda DNS'dan qaysi ichki kompyuterga yuborishni so'raydi"
       ],
       "answer": 1,
       "why": "NAT chiquvchi paketda private manzil va portni public manzil va bo'sh portga almashtiradi va bu moslikni eslab, javobni ichkaridagi to'g'ri qurilmaga qaytaradi."
@@ -72,10 +72,10 @@
     {
       "q": "Nima uchun port raqami 65 535 dan katta bo'la olmaydi?",
       "options": [
-        "IANA shuncha port ro'yxatga olgan",
-        "Operatsion tizim ko'proq dasturni ishga tushira olmaydi",
-        "TCP va UDP sarlavhalarida port uchun 16 bit ajratilgan: 2^16 - 1 = 65 535",
-        "IPv4 manzil 32 bit bo'lgani uchun portga yarmi qoladi"
+        "IANA ro'yxatga olgan xizmatlar soni aynan 65 535 ta bilan cheklangan",
+        "Operatsion tizim bundan ko'p tarmoq dasturini bir vaqtda ishlata olmaydi",
+        "TCP va UDP sarlavhasida port uchun 16 bit ajratilgan: 2^16 - 1 = 65 535",
+        "IPv4 manzil 32 bit bo'lgani uchun port raqamiga uning yarmi qoldirilgan"
       ],
       "answer": 2,
       "why": "Port maydoni 16 bitli unsigned son: 0 dan 2^16 - 1 = 65 535 gacha."

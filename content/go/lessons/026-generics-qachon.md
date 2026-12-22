@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "`func ReadSome(r io.Reader) ([]byte, error)` ni `func ReadSome[T io.Reader](r T) ([]byte, error)` ga o'zgartirish haqida Go jamoasining maqolasi nima deydi?"
     options:
-      - "O'zgartirish kerak: generics tezroq ishlaydi"
-      - "O'zgartirish kerak, chunki bu tip xavfsizlikni oshiradi"
-      - "O'zgartirmang: qiymat ustida faqat metod chaqirilsa interface tipi yetarli, yozish va o'qish osonroq, bajarilish vaqti esa ehtimol bir xil"
-      - "Faqat `T` `io.ReadCloser` bo'lsa o'zgartirish kerak"
+      - "O'zgartiring: generic versiya interface'li variantdan doim tezroq ishlaydi"
+      - "O'zgartiring: type parameter `r` uchun tip xavfsizligini sezilarli oshiradi"
+      - "O'zgartirmang: faqat metod chaqirilsa, interface tipi yetarli"
+      - "Chaqiruvchilar `io.ReadCloser` bersagina o'zgartirishga arziydi"
     answer: 2
     explain: "Maqola: agar qiymat bilan qiladigan yagona ish metod chaqirish bo'lsa, interface tipi ishlating, type parameter emas. Go 1.18 implementatsiyasi type parameter qiymatlarini ko'p hollarda interface qiymatlariga o'xshash ko'rgani uchun tezlik sababli almashtirish ma'nosiz."
   - q: "Quyidagilardan qaysi biri generic funksiya uchun eng yaxshi nomzod?"
@@ -27,45 +27,45 @@ quiz:
       - "`encoding/json` kabi har bir tip uchun boshqacha kodlanadigan funksiya"
       - "Qiymatning faqat `String()` metodini chaqiradigan funksiya"
     answer: 0
-    explain: "Map kalitlarini yig'ish kodi key va value tiplariga umuman bog'liq emas va bir xil: shu sababli type parameter mos. Ikkinchi variantda implementatsiyalar farq qiladi (interface), uchinchisida har bir tip uchun kodlash boshqacha va metodsiz tiplar ham kerak (reflection), to'rtinchisida faqat metod chaqiriladi (interface)."
+    explain: "Map kalitlarini yig'ish kodi key va value tiplariga umuman bog'liq emas va bir xil: shu sababli type parameter mos. `Read` qiladigan funksiyada implementatsiyalar farq qiladi (interface), `encoding/json` kabi kodlashda har bir tip boshqacha ishlanadi va metodsiz tiplar ham kerak (reflection), `String()` holatida esa faqat metod chaqiriladi (interface)."
   - q: "`Tree[T]` uchun taqqoslashni elementning `Compare` metodini talab qiladigan constraint orqali emas, konstruktorga berilgan `cmp func(T, T) int` orqali qilish tavsiya qilinadi. Sabab?"
     options:
-      - "Metod orqali taqqoslash sekinroq"
-      - "Constraint'li metod `int` kabi oddiy tiplar uchun foydalanuvchini o'z tipini yozishga majbur qiladi; metodni funksiyaga aylantirish oson, tipga metod qo'shish esa qiyin"
-      - "Funksiya parametri `go vet` bilan tekshiriladi"
-      - "Constraint'da metod yozib bo'lmaydi"
+      - "Constraint'dagi metod orqali taqqoslash doim indirect chaqiruv bo'lib, sezilarli sekinroq ishlaydi"
+      - "Metod talab qilinsa, `int` kabi tiplar uchun foydalanuvchi o'z tipini yozishi kerak"
+      - "`cmp` funksiyasini `go vet` tekshiradi, constraint'dagi metodni esa tekshirmaydi"
+      - "Constraint'ga metod yozib bo'lmaydi, unda faqat tip term'lari ruxsat etiladi"
     answer: 1
     explain: "Maqola: `int` uchun metod yo'q, shuning uchun metod talab qilinsa foydalanuvchi o'z tipini e'lon qilib metod yozishi kerak. Funksiya berilsa, istalgan tip uchun yozish oson, va metod bor tipda `ElementType.Compare` metod ifodasi funksiya vazifasini bajaradi."
   - q: "Darsdagi o'lchovda (Go 1.24.7, linux/amd64, 2 vCPU Xeon 2.1 GHz) `[]Sizer` bilan `TotalGeneric[T Sizer]` chaqirilishi `TotalIface(xs []Sizer)` ga nisbatan qanday chiqdi va bu nimani anglatadi?"
     options:
-      - "Generic versiya ikki baravar tez; shuning uchun hamma joyda ishlatish kerak"
-      - "Farq yo'q; ikkalasi aynan bir xil"
-      - "Generic versiya 1.6-1.9 baravar sekin (3.0-3.2 mikrosekundga qarshi 1.8 mikrosekund atrofida); type parameter tezlik uchun kafolat emas"
-      - "Generic versiya xotira ajratadi"
+      - "Generic versiya ikki baravar tez chiqdi, demak uni hamma joyda ishlatish kerak"
+      - "Farq chiqmadi: ikkalasi aynan bir xil kodga aylanadi"
+      - "Generic 1.6-1.9 baravar sekin chiqdi: type parameter tezlik kafolati emas"
+      - "Generic versiya har chaqiruvda xotira ajratib, sekinlashdi"
     answer: 2
     explain: "Chiqishda `BenchmarkGenericIface` 3026-3245 ns/op, `BenchmarkIface` 1755-1898 ns/op, ajratmalar ikkalasida ham 0 B/op. Bu faqat shu mashinada, shu Go versiyasida, shu mikrobenchmark uchun; maqola ham type parameter odatda interface'dan tezroq emasligini aytadi. Tezlik uchun almashtirmang, o'lchang."
   - q: "`func Names(xs []Namer) []string` mavjud, chaqiruvchida esa `gs []Gps`. `Names(gs)` nima beradi va qanday generic yechim bor?"
     options:
-      - "Kompilyatsiya bo'ladi, chunki `Gps` `Namer`ni implement qiladi"
-      - "Run-time panic"
-      - "Kompilyatsiya bo'ladi, lekin slice nusxalanadi"
-      - "Kompilyatsiya xatosi (`[]Gps` ni `[]Namer` deb uzatib bo'lmaydi); `Names[T Namer](xs []T)` bu konversiya siklini kerak qilmaydi"
+      - "Kompilyatsiya bo'ladi, chunki `Gps` `Namer` ni implement qiladi"
+      - "Run-time panic; `Names(xs []any)` yozib, ichida assertion qilish kerak"
+      - "Kompilyatsiya bo'ladi, lekin slice yashirincha nusxalanadi"
+      - "Kompilyatsiya xatosi; `Names[T Namer](xs []T)` konversiya siklisiz ishlaydi"
     answer: 3
     explain: "Slice tiplari invariant: `[]Gps` va `[]Namer` har xil tip va xotira tuzilishi ham farq qiladi. Bu yerda type parameter haqiqiy ish bajaradi, shuning uchun maqolaning 'interface bilan almashtir' qoidasi yakka qiymat uchun, slice uchun esa generic ko'pincha qulayroq."
   - q: "`func Total[T Reading](xs []T) float64 { ... x.Fuel ... }` (Reading - maydonlari bor struct tiplar uchun constraint) kompilyatsiya xatosi beradi. Eng to'g'ri yechim qaysi?"
     options:
       - "Constraint'ga struct maydonini yozish: `interface{ Fuel float64 }`"
-      - "`T` ni `any` qilish va `x.Fuel`ni `reflect` bilan olish"
-      - "Maydon o'rniga constraint'ga `FuelLevel() float64` metodi qo'shish yoki funksiya parametri sifatida accessor (`func(T) float64`) berish"
-      - "Hech qanday yechim yo'q: generics bunday holatni qo'llab-quvvatlamaydi"
+      - "`T` ni `any` qilib, `x.Fuel` qiymatini `reflect` orqali nomi bilan olish"
+      - "Constraint'ga `FuelLevel()` metodi yoki `func(T) float64` accessor qo'shish"
+      - "Yechim yo'q: generics struct tiplari bilan ishlashni qo'llab-quvvatlamaydi"
     answer: 2
     explain: "Type parameter orqali struct maydoniga kirish mumkin emas (`x.Fuel undefined (type T has no field or method Fuel)`), constraint'ga maydon yozib bo'lmaydi. Metod yoki accessor funksiya aniq, tip xavfsiz va reflection'siz yechim. Reflection (30-dars) ortiqcha murakkab va sekin."
   - q: "Jamoa har bir entity uchun `Repository[T any]` generic interface va uning `GenericRepository[T]` implementatsiyasini yozdi; bitta entity uchun SQL boshqacha, qolganlari uchun bir xil. Qaysi baho mos?"
     options:
-      - "To'g'ri: bir xil kod yagona generic bo'lishi kerak, farq esa ichida `switch any(x).(type)` bilan hal qilinadi"
-      - "Abstraksiya muddatidan oldin yaratilgan: generic faqat haqiqatan bir xil kod bo'lgan qismga (masalan, `scan`/`Keys` kabi yordamchilar) qo'llanadi, farqli xatti-harakat esa iste'molchi tomonidagi kichik interface orqali beriladi"
-      - "To'g'ri, lekin interface'ni nomsiz qilish kerak"
-      - "Generic repository doim yomon, hech qachon ishlatmaslik kerak"
+      - "To'g'ri: bitta generic qoldirib, farqni ichida `switch any(x).(type)` bilan ajratish kerak"
+      - "Erta abstraksiya: generic bir xil kodga, farqli xatti-harakat interface'ga"
+      - "To'g'ri, faqat `Repository[T]` interface'ini nomsiz (anonymous) qilib yozish kerak"
+      - "Noto'g'ri: generic repository Go'da yaroqsiz, yordamchi kodda ham generics kerak emas"
     answer: 1
     explain: "Maqola: metod implementatsiyalari farq qilsa interface ishlating, type parameter emas; bir xil kodni ko'p marta yozish zaruratini sezmaguningizcha type parameter'dan qochish tavsiyasi. 100 Go Mistakes #9 ham muddatidan oldin type parameter ishlatmaslikni aytadi. Mutlaq taqiq ham noto'g'ri: yordamchilar uchun generics foydali."
 task:

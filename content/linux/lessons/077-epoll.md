@@ -16,60 +16,60 @@ sources:
 quiz:
   - q: "Server `EPOLLET` bilan ishlaydi. Mijoz 2 KB yubordi, handler `read(fd, buf, 1024)` ni bir marta chaqirdi. Mijoz javob kutmoqda, server esa `epoll_wait` da uxlab yotibdi. Nega?"
     options:
-      - "Kernel qolgan 1 KB uchun hodisani 1 soniyadan keyin takrorlaydi"
-      - "ET rejimida hodisa fd holati o'zgarganda keladi; buferda qolgan 1 KB yangi o'zgarish emas, shuning uchun handler `EAGAIN` kelguncha o'qishi kerak edi"
-      - "`read` fd'ni epoll'dan avtomatik o'chirib qo'ygan"
-      - "ET faqat bitta chaqiruvda 1 KB gacha ma'lumot beradi, qolganini ikkinchi epoll instance oladi"
+      - "Kernel qolgan 1 KB uchun hodisani taymer bilan keyinroq takrorlashi kerak edi"
+      - "ET'da hodisa holat o'zgarganda keladi: `EAGAIN` gacha o'qish kerak edi"
+      - "Birinchi `read` dan so'ng fd epoll ro'yxatidan avtomatik o'chirilgan"
+      - "ET bir hodisaga 1 KB beradi: qolgani mijozning keyingi ulanishida keladi"
     answer: 1
     explain: "man epoll aynan shu stsenariyni keltiradi: ET'da `epoll_wait` osilib qoladi, chunki hodisa yozuv paytida bir marta berilgan va iste'mol qilingan. Laboratoriya va real o'lchovda ham ET hodisa bermadi, LT esa berdi. Kernel hech qanday taymer bilan hodisani takrorlamaydi, `read` fd'ni ro'yxatdan chiqarmaydi, ikkinchi instance tushunchasi bu yerda yo'q."
   - q: "Node.js `fs.readFile` ni bajarganda worker thread eventfd'ga `write(19, \"\\1\\0\\0\\0\\0\\0\\0\\0\", 8)` yozadi. To'rt worker bir-birining ketidan shunday yozdi, loop band edi. Loop eventfd'dan bitta `read` qilsa (`EFD_SEMAPHORE`siz) nima oladi va bundan qanday xulosa?"
     options:
-      - "1: har yozuv alohida o'qilishi kerak, shuning uchun loop yana 3 marta uyg'onadi"
-      - "Hech narsa: eventfd faqat birinchi yozuvni eslab qoladi"
-      - "4 baytli ma'lumot: har worker o'z natijasini yozadi"
-      - "4 (sanagich qo'shilgan va nolga tushgan); bitta uyg'onish to'rt tugallanishni bildirishi mumkin, shuning uchun callback navbatdagi hamma tayyor ishni qayta ishlashi kerak"
+      - "1: har `write` alohida o'qiladi, demak loop yana uch marta uyg'onishi kerak"
+      - "1: eventfd faqat birinchi yozuvni eslaydi, qolgan uchtasi tashlab yuboriladi"
+      - "8: `read` yozilgan baytlar sonini beradi, demak har safar bitta ish tugagan"
+      - "4: bitta uyg'onishda tayyor ishlarning hammasini qayta ishlash kerak"
     answer: 3
     explain: "eventfd - 64 bitli sanagich: `write` qo'shadi, oddiy `read` yig'indini qaytarib, sanagichni nolga tushiradi (real o'lchovda 3 va 4 yozildi, `read` 7 berdi). Shu sabab uyg'onishlar qo'shilib ketadi. `EFD_SEMAPHORE` bilan har `read` 1 qaytaradi va sanagichni 1 ga kamaytiradi, ya'ni uyg'onishlar soni yozuvlar soniga teng bo'ladi."
   - q: "10 ms intervalli `timerfd` asosida ishlaydigan loop 55 ms davomida band bo'ldi. Keyin `read(tfd)` nechani qaytaradi va bu nimani anglatadi?"
     options:
-      - "5: o'tkazib yuborilgan muddatlar soni; callback bir marta chaqiriladi, tick'lar yo'qolmaydi, lekin ular vaqtida ishlanmagan"
-      - "1: faqat oxirgi tick qoladi, qolganlari bekor bo'ladi"
-      - "5 ta alohida hodisa: loop beshta `epoll_wait` ni ketma-ket oladi"
-      - "`EAGAIN`: band loop timerfd'ni o'qiy olmaydi"
+      - "5: o'tkazib yuborilgan tick'lar soni, callback bir marta chaqiriladi"
+      - "1: faqat oxirgi tick saqlanadi, oldingilari sanalmasdan bekor qilinadi"
+      - "5: bular navbatdagi alohida hodisalar, loop `epoll_wait` dan 5 marta oladi"
+      - "`EAGAIN`: band paytda o'tgan muddatlar kuyadi va keyingi tick kutiladi"
     answer: 0
     explain: "`read(timerfd)` oxirgi o'qishdan beri o'tgan muddat tugashlari sonini qaytaradi (real o'lchovda 55 ms uxlagandan keyin 5). Tick'lar navbatga ketma-ket tushmaydi, bitta sanagichga qo'shiladi. Natijada ilova qancha tick o'tkazib yuborganini biladi, lekin ularni qayta 'o'ynash' kerak yoki yo'qligini o'zi hal qiladi."
   - q: "To'rt thread bitta epoll instance'da `epoll_wait` qiladi va bir socket'ga ketma-ket ikki paket keldi: ikkala thread ham shu socket'ni bir vaqtda qayta ishlab, javoblar aralashib ketdi. Eng to'g'ri tuzatish?"
     options:
-      - "Hamma thread'lar uchun `EPOLLET` ni yoqish"
-      - "`maxevents` ni 1 qilish"
-      - "Socket'ni `EPOLLONESHOT` bilan ro'yxatga qo'yish va qayta ishlash tugagach `EPOLL_CTL_MOD` bilan qayta yoqish"
-      - "`epoll_wait` o'rniga `select` ishlatish"
+      - "Socket uchun `EPOLLET` yoqish: shunda ikkinchi paketga hodisa umuman kelmaydi"
+      - "`maxevents` ni 1 qilish: bitta fd'ni bir vaqtda faqat bitta thread oladi"
+      - "`EPOLLONESHOT` qo'yib, ish tugagach uni `EPOLL_CTL_MOD` bilan qayta yoqish"
+      - "`select` ga o'tish: u tayyor fd'ni faqat bitta kutayotgan thread'ga beradi"
     answer: 2
     explain: "`EPOLLONESHOT` hodisa berilgandan keyin fd'ni o'chirib qo'yadi (modelda va real o'lchovda 2-yozuv hodisa bermadi), `EPOLL_CTL_MOD` esa uni qayta yoqadi. Shunda bir vaqtda faqat bitta thread shu socket bilan ishlaydi. ET yoki `maxevents` buni kafolatlamaydi, `select` esa bu muammoni hal qilmaydi."
   - q: "8 ta worker jarayonning har biri o'z epoll instance'ida umumiy tinglovchi socket'ni kuzatadi. Bitta yangi ulanish kelganda hammasi uyg'onadi (o'lchovda 8 tadan 8 tasi). Siz `EPOLLEXCLUSIVE` qo'shmoqchisiz. Mavjud ro'yxatga olingan fd uchun `epoll_ctl(EPOLL_CTL_MOD, fd, EPOLLIN|EPOLLEXCLUSIVE)` chaqirsangiz nima bo'ladi?"
     options:
-      - "Hammasi bir zumda eksklyuziv rejimga o'tadi"
-      - "`EPOLL_CTL_MOD` xato beradi: `EPOLLEXCLUSIVE` faqat `EPOLL_CTL_ADD` da o'rnatiladi, shuning uchun fd'ni avval `EPOLL_CTL_DEL` bilan olib, so'ng yangi flag bilan qo'shish kerak"
-      - "Chaqiruv muvaffaqiyatli, lekin flag e'tiborsiz qoladi"
-      - "Kernel fd'ni boshqa epoll instance'ga ko'chiradi"
+      - "Darhol eksklyuziv rejim yoqiladi: keyingi ulanishda bitta worker uyg'onadi"
+      - "`MOD` xato beradi: avval `DEL`, so'ng yangi flag bilan `ADD` qilish kerak"
+      - "Chaqiruv 0 qaytaradi, lekin flag jimgina e'tiborsiz qoladi"
+      - "Flag faqat keyingi `fork` dan so'ng ochilgan instance'larda kuchga kiradi"
     answer: 1
     explain: "epoll_ctl(2) hujjati: `EPOLLEXCLUSIVE` faqat `EPOLL_CTL_ADD` bilan ishlatiladi, `MOD` xato beradi. Shuningdek u bilan faqat `EPOLLIN`, `EPOLLOUT`, `EPOLLET`, `EPOLLWAKEUP` (va doim keladigan `EPOLLERR`, `EPOLLHUP`) birga berilishi mumkin, boshqalari `EINVAL`. O'lchovda eksklyuzivsiz 8 ta, eksklyuziv bilan 1 ta jarayon uyg'ondi."
   - q: "Servis parent jarayonda socket'ni epoll'ga qo'shgan, keyin `fork()` qilgan. Parent `close(fd)` chaqirdi va `EPOLL_CTL_DEL` chaqirmadi, lekin epoll shu fd uchun hodisa berishda davom etmoqda. Sabab?"
     options:
-      - "epoll kaliti fd raqami va open file description juftligi; bola jarayon hali o'sha open file description'ga havola ushlab turibdi, shuning uchun `close` uni epoll ro'yxatidan chiqarmaydi"
-      - "Kernel'dagi xato: `close` har doim epoll yozuvini o'chirishi kerak"
-      - "Parent `close`dan keyin fd raqami qayta ishlatilgan, shuning uchun hodisalar boshqa fd'ga tegishli"
-      - "`EPOLLET` yoqilgan bo'lsa, `close` ta'sir qilmaydi"
+      - "Bola o'sha open file description'ni ushlab turibdi: epoll yozuvi qoladi"
+      - "Bu kernel xatosi: `close` har qanday holatda epoll yozuvini o'chirishi shart"
+      - "Parent'da shu fd raqami qayta ishlatilgan: hodisalar yangi faylga tegishli"
+      - "`EPOLLET` li yozuvni `close` o'chirmaydi: u faqat level rejimda ishlaydi"
     answer: 0
     explain: "man epoll Q&A: fd yopilganda epoll'dan chiqariladi, lekin faqat shu open file description'ning hamma nusxalari (dup, fork) yopilganda. Bola jarayon nusxani ushlab tursa, parent'ning `epoll_wait`'i hodisalarni olishda davom etadi. Shuning uchun `close`dan oldin `EPOLL_CTL_DEL` chaqirish kerak. Fd raqami qayta ishlatilsa, bu boshqa muammo; `EPOLLET` bu qoidaga aloqasiz."
   - q: "Node.js jarayonining `/proc/PID/fdinfo/15` (epoll fd) ichida `tfd: 21 events: 19 data: 15` qatori bor. Hex `19` = `EPOLLIN|EPOLLERR|EPOLLHUP`. Bu qatordan nima xulosa qilish mumkin?"
     options:
-      - "Socket 21 edge-triggered rejimda ro'yxatga olingan"
-      - "Socket 21 faqat yozishga (`EPOLLOUT`) kuzatilyapti"
-      - "Socket 21 level-triggered: `EPOLLET` biti (0x80000000) yo'q; `EPOLLERR` va `EPOLLHUP` ni kernel o'zi qo'shadi, ilova faqat `EPOLLIN` so'ragan. `data: 15` esa hex bo'lib, 21 ga teng"
-      - "Socket 21 ikkita epoll instance'da turibdi"
+      - "Socket 21 edge-triggered: `19` ichidagi 1 raqami `EPOLLET` yoqilganini bildiradi"
+      - "Socket 21 faqat yozishga kuzatilyapti: `19` ning asosiy biti `EPOLLOUT` dir"
+      - "Level-triggered: `EPOLLET` biti yo'q, `ERR` va `HUP` ni kernel qo'shgan"
+      - "`data: 15` 15-fd ekanini bildiradi: socket 21 ikkinchi epoll'ga ham ulangan"
     answer: 2
-    explain: "`fdinfo`dagi `events` maydoni hex: 0x19 = 0x1 (EPOLLIN) + 0x8 (EPOLLERR) + 0x10 (EPOLLHUP). ET biti 0x80000000 bo'lsa son `80000019` ko'rinardi. `epoll_ctl` hamma yozuvga `EPOLLERR|EPOLLHUP` ni o'zi qo'shadi (kernel manba kodi). `data` ham hex: 0x15 = 21, ya'ni fd raqamining o'zi."
+    explain: "`fdinfo`dagi `events` maydoni hex: 0x19 = 0x1 (EPOLLIN) + 0x8 (EPOLLERR) + 0x10 (EPOLLHUP). ET biti 0x80000000 bo'lsa son `80000019` ko'rinardi. `epoll_ctl` hamma yozuvga `EPOLLERR|EPOLLHUP` ni o'zi qo'shadi (kernel manba kodi), ilova faqat `EPOLLIN` so'ragan. `data` ham hex: 0x15 = 21, ya'ni fd raqamining o'zi."
 task:
   title: "ET uchun drain: budget bilan o'qish"
   prompt: |

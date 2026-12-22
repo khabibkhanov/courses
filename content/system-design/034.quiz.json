@@ -4,10 +4,10 @@
     {
       "q": "Servisda HTTP so'rov davomiyligi `Date.now()` farqi bilan o'lchanadi va ba'zan manfiy qiymat chiqadi. Asosiy sabab va yechim qaysi?",
       "options": [
-        "CPU juda tez - nanosekundli taymer kerak",
-        "Wall-clock NTP yoki leap second tufayli orqaga sakragan - davomiylikni monotonic soat bilan o'lchash kerak",
-        "Node.js event loop bloklangan - worker thread kerak",
-        "Vaqt zonasi noto'g'ri - UTC ga o'tish kerak"
+        "CPU juda tez, millisekund yetmaydi: nanosekundli taymer kerak",
+        "Wall-clock NTP sabab orqaga sakragan: monotonic soat ishlatish kerak",
+        "Event loop bloklanib, vaqt noto'g'ri yoziladi: worker thread kerak",
+        "Vaqt zonasi almashib qolgan: barcha o'lchovni UTC ga o'tkazish kerak"
       ],
       "answer": 1,
       "why": "Time-of-day soat sakrashi mumkin. Davomiylik uchun faqat oldinga yuradigan monotonic soat (performance.now, process.hrtime) ishlatiladi."
@@ -27,10 +27,10 @@
     {
       "q": "Ikki hodisa uchun Lamport vaqtlari L(a) = 3 va L(b) = 7. Nima deyish mumkin?",
       "options": [
-        "a albatta b dan oldin bo'lgan (a → b)",
-        "b a dan oldin bo'lgan",
-        "b → a emas; lekin a → b yoki a va b concurrent bo'lishi mumkin",
-        "a va b albatta concurrent"
+        "a albatta b dan oldin bo'lgan, ya'ni a → b",
+        "b a dan oldin bo'lgan, ya'ni b → a",
+        "b → a emas; a → b yoki concurrent",
+        "a va b albatta concurrent, ya'ni a ∥ b"
       ],
       "answer": 2,
       "why": "Lamport clock faqat a → b dan L(a) < L(b) ni kafolatlaydi. Teskarisi to'g'ri emas, shuning uchun concurrency'ni aniqlab bo'lmaydi. Lekin L(b) > L(a) bo'lgani uchun b → a bo'lishi mumkin emas."
@@ -44,10 +44,10 @@
     {
       "q": "A tugun soati B dan 30 ms oldinda. Klient A orqali x=1 yozdi, keyin uni o'qib, B orqali x=2 yozdi (10 ms keyin). Baza wall-clock LWW ishlatadi. Natija qanday?",
       "options": [
-        "x = 2, chunki u keyin yozilgan",
-        "x = 1 bo'lishi mumkin - sababiy jihatdan keyingi yozuv jimgina yo'qoladi",
-        "Baza konflikt xatosi qaytaradi",
-        "Ikkala qiymat ham siblings sifatida saqlanadi"
+        "x = 2 bo'ladi, chunki u real vaqtda keyin yozilgan",
+        "x = 1 qolishi mumkin: keyingi yozuv jimgina yo'qoladi",
+        "Baza konflikt xatosini qaytarib, x = 2 ni rad etadi",
+        "Ikkala qiymat ham sibling sifatida saqlanib qoladi"
       ],
       "answer": 1,
       "why": "B dagi vaqt belgisi A nikidan kichik bo'lib chiqadi va LWW eski qiymatni tanlaydi. Wall-clock LWW soat farqi ichidagi tartibni kafolatlamaydi."
@@ -61,10 +61,10 @@
     {
       "q": "Spanner'da TrueTime noaniqligi ε o'rtacha 4 ms dan 20 ms ga oshdi. Nima bo'ladi?",
       "options": [
-        "External consistency buziladi",
-        "Tranzaksiyalar tartibi tasodifiy bo'lib qoladi",
-        "To'g'rilik saqlanadi, lekin commit wait uzayib, yozish latency'si oshadi",
-        "Spanner avtomatik ravishda LWW ga o'tadi"
+        "External consistency buziladi: vaqt belgilari chalkashadi",
+        "Tranzaksiyalar tartibi tasodifiy bo'lib, snapshot'lar buziladi",
+        "To'g'rilik saqlanadi, commit wait uzayib yozish latency'si oshadi",
+        "Spanner vaqtincha LWW'ga o'tib, latency'ni o'zgarishsiz saqlaydi"
       ],
       "answer": 2,
       "why": "Commit wait kamida 2ε kutadi. ε katta bo'lsa kutish uzayadi, lekin vaqt belgilari tartibi kafolati saqlanadi."
@@ -72,10 +72,10 @@
     {
       "q": "CockroachDB'da max-offset 500 ms. Tugun soati klasterning ko'pchiligidan 450 ms farq qila boshladi. Nima bo'ladi?",
       "options": [
-        "Hech narsa, chegara 500 ms",
-        "Tugun o'zini o'chiradi, chunki farq max-offset'ning 80% idan (400 ms) oshdi",
-        "Tugun avtomatik soatini to'g'rilaydi va ishlashda davom etadi",
-        "Klaster LWW rejimiga o'tadi"
+        "Hech narsa bo'lmaydi: 450 ms hali 500 ms chegaradan past",
+        "Tugun o'zini o'chiradi: farq max-offset'ning 80% idan oshdi",
+        "Tugun soatini klasterga qarab avtomatik to'g'rilab, ishlashda davom etadi",
+        "Klaster shu tugun uchun wall-clock LWW rejimiga o'tib, yozishda davom etadi"
       ],
       "answer": 1,
       "why": "Consistency soat taxminiga tayangani uchun, taxmin buzilish xavfi bo'lganda tugun to'xtashni afzal ko'radi."
@@ -83,10 +83,10 @@
     {
       "q": "Oflayn ishlaydigan mobil ilova va veb-panel bir yozuvni tahrirlaydi. Concurrent o'zgarishlarni aniqlash uchun eng mos mexanizm qaysi?",
       "options": [
-        "Wall-clock vaqt belgisi va LWW",
-        "Lamport clock",
-        "HLC",
-        "Version vector (replikalar yoki qurilmalar bo'yicha)"
+        "Wall-clock vaqt belgisi va LWW: eng kech vaqtli yozuv tanlanadi",
+        "Lamport clock: kattaroq hisoblagichli yozuv keyingi deb olinadi",
+        "Hybrid Logical Clock (HLC): fizik vaqtga mantiqiy hisoblagich qo'shiladi",
+        "Version vector: har qurilma yoki replika uchun hisoblagich"
       ],
       "answer": 3,
       "why": "Faqat vector clock oilasi concurrency'ni aniqlaydi. Lamport va HLC umumiy tartib beradi, lekin concurrent yozuvlarni ajratmaydi."

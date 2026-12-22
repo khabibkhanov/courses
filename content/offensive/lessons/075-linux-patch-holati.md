@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "`ssh` banner'i `OpenSSH_9.6p1 Ubuntu-3ubuntu13.5` ko'rsatyapti. CVE-2024-6387 ni eski upstream versiyasiga qarab `zaif` deb yozish to'g'rimi?"
     options:
-      - "Ha, 9.6p1 eski versiya"
-      - "Ha, banner paket versiyasidan ishonchliroq"
-      - "Yo'q: distributiv tuzatishni backport qiladi, USN bo'yicha 24.04 da 1:9.6p1-3ubuntu13.3 dan boshlab tuzatilgan"
-      - "Yo'q, chunki SSH zaif bo'lmaydi"
+      - "Ha: 9.6p1 upstream bo'yicha zaif oraliqda, distributiv raqami buni o'zgartirmaydi"
+      - "Ha: banner ishlayotgan jarayondan kelgani uchun paket versiyasidan ishonchliroq"
+      - "Yo'q: distributiv backport qiladi, 24.04 da 1:9.6p1-3ubuntu13.3 dan tuzatilgan"
+      - "Yo'q: bu CVE Ubuntu paketlariga umuman ta'sir qilmaydi, banner'ni tekshirish shart emas"
     answer: 2
     explain: "Upstream raqami o'zgarmaydi, tuzatish distributiv revision'ida keladi. 13.5 > 13.3, demak bu paket tuzatilgan. Banner asosidagi hukm false positive beradi."
   - q: "`dpkg` yangi kernel o'rnatilganini ko'rsatadi, `uname -r` esa eski versiyani. Audit xulosasi?"
     options:
-      - "Tuzatilgan, chunki paket o'rnatilgan"
-      - "Hali kuchga kirmagan: qayta yuklash (yoki Livepatch qamrovini tasdiqlash) kerak"
-      - "`uname` xato ko'rsatyapti"
-      - "Faqat keyingi oyda tekshirish kerak"
+      - "Tuzatilgan: paket diskda o'rnatilgan, kernel esa darhol yangilanadi"
+      - "Hali kuchga kirmagan: qayta yuklash yoki tasdiqlangan Livepatch kerak"
+      - "`uname -r` keshlangan eski qiymatni ko'rsatyapti, `dpkg` ga ishonish kerak"
+      - "Paket buzuq o'rnatilgan: uni o'chirib, eski kernelda qolish kerak"
     answer: 1
     explain: "Diskdagi paket va xotirada ishlayotgan kernel alohida narsalar. Qayta yuklanmaguncha eski kod ishlaydi. Xuddi shunday, yangilangan kutubxonani eski jarayonlar restart'gacha ushlab turadi."
   - q: "Ombor `nodejs` uchun yangilanish taklif qilmayapti. Bu nimani anglatadi?"
     options:
-      - "Paket xavfsiz va qo'llab-quvvatlanadi"
-      - "Faqat shu omborda yangiroq versiya yo'q; paket qaysi komponentda ekanini va upstream qo'llab-quvvatlashini alohida tekshirish kerak"
-      - "Paket zaif"
-      - "Server yangilanishni rad etgan"
+      - "Paket xavfsiz va to'liq qo'llab-quvvatlanadi, aks holda ombor yangilash taklif qilardi"
+      - "Omborda yangiroq versiya yo'q xolos; komponent va upstream qo'llovi alohida tekshiriladi"
+      - "Paket zaifligi tasdiqlangan: ombor uni tuzatishdan bosh tortganini shu bilan bildiradi"
+      - "Server yangilanishni rad etgan: `apt` sozlamasida paket majburan ushlab turilgan bo'ladi"
     answer: 1
     explain: "Ubuntu LTS standart xavfsizlik ta'minoti Main omboridagi paketlarga beriladi. 24.04 da `nodejs` Universe'da. Node.js 18 upstream qo'llab-quvvatlashi 2025-04-30 da tugagan. 'Yangilanish yo'q' xavfsizlik dalili emas."
   - q: "Ubuntu CVE sahifasida paket holati `deferred` yozilgan. Bu nima degani?"
     options:
-      - "Paket ta'sirlanmagan"
-      - "Tuzatish o'rnatilgan"
-      - "Paket ta'sirlangan, tuzatish kechiktirilgan: risk javobi va kompensatsion nazorat kerak"
-      - "CVE bekor qilingan"
+      - "Paket ta'sirlanmagan: CVE shu Ubuntu versiyasiga tegishli emas"
+      - "Tuzatish chiqqan va serverda avtomatik o'rnatilishi navbatda turibdi"
+      - "Paket ta'sirlangan, tuzatish kechiktirilgan: risk javobi kerak"
+      - "CVE bekor qilingan: vendor uni zaiflik emas deb qayta baholagan"
     answer: 2
     explain: "Deferred holatda zaiflik bor, lekin tuzatish keyinga qoldirilgan. Hisobotda bu ochiq risk: nazorat, muddat va egasi yoziladi (34-dars)."
   - q: "Auditda paket versiyasi zaif chiqdi, lekin pentester uni ekspluatatsiya qilmadi. Hisobotda qanday yoziladi?"
     options:
-      - "Topilma yozilmaydi, chunki isbot yo'q"
-      - "`Root olindi` deb"
-      - "Aniqlash usuli (paket versiyasi), manba (vendor e'loni) va sinalmagani bilan"
-      - "Faqat CVSS ball"
+      - "Topilma yozilmaydi: ekspluatatsiya bo'lmasa, zaiflik borligi isbotlanmagan"
+      - "\"Root olindi\" deb yoziladi: versiya zaif bo'lsa, natija kafolatlangan"
+      - "Aniqlash usuli (paket versiyasi), vendor e'loni va sinalmagani ochiq yoziladi"
+      - "Versiya va usulsiz, faqat CVSS balli va CVE raqami bilan qisqa yoziladi"
     answer: 2
     explain: "Kernel va sudo kabi komponentlarda ekspluatatsiya sinovi xavfli va ko'pincha keraksiz. Versiyaga asoslangan topilma to'g'ri, faqat dalil turi ochiq yoziladi."
 task:

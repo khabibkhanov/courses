@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "`ClusterRole` `deployer` (Deployment'larni `patch` qilish) `RoleBinding` orqali `staging` namespace'ida `ci` ServiceAccount'iga bog'langan. `ci` `prod` namespace'ida Deployment'ni `patch` qila oladimi?"
     options:
-      - "Ha: ClusterRole klaster bo'ylab amal qiladi"
-      - "Ha, agar `prod`da ham `RoleBinding` bo'lmasa lekin ClusterRole mavjud bo'lsa"
-      - "Yo'q: RoleBinding ClusterRole'ning huquqlarini faqat o'z namespace'iga (`staging`) cheklaydi"
-      - "Yo'q: ServiceAccount boshqa namespace'dagi resursga umuman kira olmaydi"
+      - "Ha: ClusterRole klaster bo'ylab amal qiladi, binding turi buni o'zgartirmaydi"
+      - "Ha: `prod` da taqiqlovchi RoleBinding yo'q bo'lsa, ClusterRole huquqi o'tadi"
+      - "Yo'q: RoleBinding huquqni o'z namespace'i (`staging`) bilan cheklaydi"
+      - "Yo'q: ServiceAccount o'zidan boshqa namespace'dagi resursga hech qachon kira olmaydi"
     answer: 2
     explain: "RoleBinding qaysi rolga bog'lanishidan qat'i nazar, ruxsatni o'z namespace'iga cheklaydi: ClusterRole shu yerda qayta ishlatiladigan qoidalar to'plami xolos. Klaster bo'ylab ruxsat uchun `ClusterRoleBinding` kerak. ServiceAccount boshqa namespace'ga kira oladi, agar o'sha yerda yoki klaster darajasida binding bo'lsa."
   - q: "Namespace'ga `pod-security.kubernetes.io/enforce=restricted` label'i qo'yildi. Namespace'da allaqachon ishlayotgan root pod bor edi. Nima bo'ladi?"
     options:
-      - "Pod ishlashda davom etadi; label faqat yangi pod'lar uchun tekshiriladi, label qo'yilganda esa ogohlantirish chiqadi"
-      - "Pod darhol o'chiriladi (evict)"
-      - "Pod `Pending` holatiga o'tadi"
-      - "Label qo'yilmaydi: API server mavjud pod'lar sababli rad etadi"
+      - "Pod ishlashda davom etadi; tekshiruv faqat yangi pod'larga qo'llanadi"
+      - "Admission controller pod'ni darhol evict qiladi va qayta yaratishga ruxsat bermaydi"
+      - "Pod `Pending` holatiga o'tib, securityContext tuzatilguncha kutadi"
+      - "API server mavjud root pod sababli label qo'yish so'rovini rad etadi"
     answer: 0
     explain: "Pod Security Admission pod yaratilganda ishlaydi, mavjud pod'larni to'xtatmaydi. `kubectl label` esa (ayniqsa `--dry-run=server` bilan) buzilishlar ro'yxatini ogohlantirish sifatida beradi: shu yo'l bilan enforce'ni xavfsiz joriy qilasiz."
   - q: "`restricted` namespace'da Deployment `kubectl apply` qilindi: buyruq `deployment.apps/api created` deb javob berdi, lekin `READY 0/1`. Sabab va qayerdan ko'rish kerak?"
     options:
-      - "Image tortilmayapti; `kubectl describe pod` bilan ko'rish kerak"
-      - "Deployment controller xato; `kube-controller-manager` log'iga qarash kerak"
-      - "Scheduler resurs topolmayapti; `Pending` pod bor"
-      - "Enforce workload obyektiga emas, hosil bo'ladigan pod'ga qo'llanadi: ReplicaSet pod yarata olmayapti. Sabab `kubectl get events` dagi `FailedCreate` xabarida (`violates PodSecurity`)"
+      - "Image tortilmayapti: `kubectl describe pod` dagi `ImagePullBackOff` ko'rsatadi"
+      - "Deployment controller to'xtagan: `kube-controller-manager` log'ida ko'rinadi"
+      - "Scheduler joy topolmayapti: `Pending` pod'ning event'larida ko'rinadi"
+      - "Pod'lar rad etilyapti: sabab ReplicaSet'ning `FailedCreate` event'ida ko'rinadi"
     answer: 3
     explain: "Hujjat: audit va warn workload resource'larga ham qo'llanadi (apply paytida `Warning` chiqadi), enforce esa faqat pod'ga. Shuning uchun Deployment yaratiladi, pod'lar esa yaratilmaydi va `kubectl get pods` bo'sh: xabar ReplicaSet event'larida."
   - q: "Pod'ning manifestida `serviceAccountName` yo'q va namespace'da hech qanday RoleBinding yo'q. Pod ichida `/var/run/secrets/kubernetes.io/serviceaccount/token` bor. Bu qanday xavf va qanday kamaytiriladi?"
     options:
-      - "Xavf yo'q: `default` ServiceAccount'ning huquqlari yo'q va token baribir foydasiz"
-      - "Pod ichidagi jarayon token bilan API'ga murojaat qila oladi (hech bo'lmasa `system:authenticated` huquqlari bilan). Pod API'ga murojaat qilmasa `automountServiceAccountToken: false` qiling va har ilova uchun alohida minimal ServiceAccount yarating"
-      - "Token faqat node ichida ishlaydi, tashqaridan emas"
-      - "Token Secret ichida abadiy turadi va uni faqat klaster admini o'chira oladi"
+      - "Xavf yo'q: `default` SA huquqsiz bo'lgani uchun tokenni API umuman qabul qilmaydi"
+      - "Jarayon token bilan API'ga murojaat qila oladi; kerak bo'lmasa token'ni ulamaslik"
+      - "Token faqat node ichida ishlaydi: node'dan tashqariga chiqishni NetworkPolicy bilan yopish"
+      - "Token Secret'da abadiy saqlanadi: uni klaster admini har deploy'dan keyin o'chirishi kerak"
     answer: 1
     explain: "Token bound (qisqa muddatli, pod'ga bog'langan) va default SA'da odatda huquq yo'q, lekin ilova buzilsa hujumchi u bilan API'ni so'raydi va binding qo'shilsa avtomatik kengayadi. Kerak bo'lmasa tokenni umuman ulamang. Legacy abadiy Secret token'lar 1.24 dan beri avtomatik yaratilmaydi."
   - q: "Loyihadagi jamoa CI uchun ServiceAccount'ga `edit` ClusterRole'ni RoleBinding bilan berdi: \"faqat deploy qilish uchun\". Laboratoriyadagi real tajriba bu haqda nimani ko'rsatdi?"
     options:
-      - "`edit` ham pod yarata oladi, ham namespace'dagi Secret'larni o'qiy oladi (`get secrets`: yes); CI uchun kerakli verb'larni alohida Role bilan berish kerak"
+      - "`edit` pod yarata oladi va Secret'larni ham o'qiydi"
       - "`edit` faqat Deployment'larni o'zgartira oladi"
       - "`edit` boshqa namespace'larga ham ruxsat beradi"
-      - "`edit` hech qanday Secret ruxsati bermaydi"
+      - "`edit` yozadi, lekin Secret'larni o'qiy olmaydi"
     answer: 0
     explain: "Tajribada `builder` SA `get secrets`, `create pods` va `create pods/exec` uchun `yes`, `rolebindings` uchun `no` oldi: `edit` RBAC obyektlarini o'zgartira olmaydi, lekin Secret'ni o'qish va pod yaratish ruxsati ko'p narsaga yetadi. Tayyor rol qulay, lekin odatda kerakdan ko'p beradi: faqat `deployments` ustida `get`, `patch` yetsa, o'sha Role'ni yozing."
   - q: "`kubectl --token=$T get secrets` buyrug'i admin sertifikati bor kubeconfig bilan, cheklangan ServiceAccount token'i bilan ishlatildi, natija: Secret'lar ro'yxati chiqdi. Nima uchun?"
     options:
-      - "Token noto'g'ri yaratilgan, ServiceAccount'ning ruxsati bor"
-      - "kubectl token'ni umuman e'tiborsiz qoldiradi"
-      - "RBAC ServiceAccount token'larini tekshirmaydi"
-      - "kubeconfig'dagi klient sertifikati ustun keldi: so'rov token bilan emas, `system:admin` sifatida ketdi (`kubectl auth whoami` buni ko'rsatadi)"
+      - "Token noto'g'ri yaratilgan, shuning uchun u admin huquqini meros qilib olgan"
+      - "kubectl `--token` flag'ini kubeconfig bo'lsa sintaksis xatosisiz har doim tashlaydi"
+      - "RBAC ServiceAccount token'i bilan kelgan so'rovlarda Secret ruxsatini tekshirmaydi"
+      - "Klient sertifikati ustun keldi: so'rov token o'rniga `system:admin` sifatida ketdi"
     answer: 3
     explain: "Laboratoriyada `kubectl --token=... auth whoami` `system:admin` ni qaytardi. Rol sinash uchun faqat token (sertifikatsiz) saqlangan alohida kubeconfig ishlating yoki `--as` va `kubectl auth can-i` ishlating. Aks holda \"RBAC ishlayapti\" degan xulosa soxta bo'ladi."
   - q: "`restricted` profil `NET_BIND_SERVICE` dan boshqa hamma capability'ni taqiqlaydi. Pod `capabilities: { drop: [\"ALL\"] }` qo'ymagan, hech narsa qo'shmagan. U `restricted` dan o'tadimi?"
     options:
-      - "O'tadi: hech narsa qo'shilmagan, demak xavfsiz"
-      - "O'tadi, agar `runAsNonRoot` bor bo'lsa"
-      - "O'tmaydi: restricted konteyner `drop: [\"ALL\"]` ni aniq belgilashini talab qiladi (`unrestricted capabilities` xabari)"
-      - "Faqat `warn` rejimida o'tadi"
+      - "O'tadi: hech narsa qo'shilmagani capability'lar yo'qligini bildiradi"
+      - "O'tadi: `runAsNonRoot` bo'lsa, `drop` ro'yxati talab qilinmaydi"
+      - "O'tmaydi: konteynerda `capabilities.drop: [\"ALL\"]` aniq yozilishi shart"
+      - "Faqat `warn` rejimida o'tadi, `audit` rejimida rad etiladi"
     answer: 2
     explain: "Restricted talabi: `capabilities.drop` ichida `ALL` bo'lishi shart. Runtime'ning default capability'lari (bu klasterda 14 ta) hech narsa qo'shmasangiz ham beriladi, shuning uchun bo'sh qoldirish yetarli emas. Laboratoriya va real klasterdagi xabar bir xil."
 task:

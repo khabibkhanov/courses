@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Katalog tuzilishi `repo/Dockerfile`, `repo/config/app.json`, `repo/service/` (ichida `package.json`). Siz `repo/service` ichidan `docker build -f ../Dockerfile .` ishga tushirdingiz va Dockerfile'da `COPY ../config/app.json /app/` bor. Natija qanday va nega?"
     options:
-      - "Ishlaydi: Docker Dockerfile joylashgan katalogdan nisbiy yo'l qidiradi"
-      - "Ishlaydi, lekin faqat `--privileged` bilan"
-      - "Xato: `COPY` manbalari build context ichida bo'ladi, context esa `.` ya'ni `repo/service`; undan tashqaridagi fayl builder'ga yuborilmaydi"
-      - "Xato faqat Windows'da chiqadi, Linux'da `..` ruxsat etilgan"
+      - "Ishlaydi: Docker yo'lni Dockerfile joylashgan katalogdan nisbiy hisoblaydi"
+      - "Ishlaydi: BuildKit `..` yo'lini ko'rib, ota katalogni context'ga o'zi qo'shadi"
+      - "Xato: `repo/service` context'idan tashqaridagi fayl builder'ga yuborilmaydi"
+      - "Xato: `-f` bilan context tashqarisidagi Dockerfile'ni ko'rsatib bo'lmaydi"
     answer: 2
     explain: "Context - `docker build` oxirgi argumenti (bu yerda `.`), Dockerfile joyi emas. Builder'ga faqat context yuboriladi, shuning uchun `..` orqali tashqariga chiqib bo'lmaydi. Yechim: build'ni `repo` ildizidan `docker build -f service/Dockerfile .` bilan ishga tushirish yoki `--build-context` bilan nomlangan ikkinchi context berish."
   - q: "`.dockerignore` da `*.log` yozilgan, lekin `logs/ingest.log` baribir image'ga tushdi. Sabab nima?"
     options:
-      - "`*` qiymati yo'l ajratgich `/` dan o'tmaydi, shuning uchun naqsh faqat context ildizidagi `*.log` fayllarni oladi; hamma joydagisi uchun `**/*.log` kerak"
-      - "`.dockerignore` faqat katalog nomlari bilan ishlaydi, fayl naqshlari bilan emas"
-      - "Log fayllar hamisha image'ga tushadi, ularni olib tashlab bo'lmaydi"
-      - "`.dockerignore` faqat `docker build` ni tezlashtiradi, image tarkibiga ta'sir qilmaydi"
+      - "Naqshdagi `*` `/` dan o'tmaydi: hamma katalog uchun `**/*.log` kerak"
+      - "`.dockerignore` katalog nomlarini tushunadi, fayl naqshlarini emas"
+      - "Naqsh `!*.log` ko'rinishida yozilmasa, fayl istisno qilinmaydi"
+      - "`.dockerignore` build'ni tezlashtiradi, image tarkibiga ta'sir qilmaydi"
     answer: 0
     explain: "Moslashtirish Go `filepath.Match` qoidalari bo'yicha ishlaydi: `*` va `?` `/` ni qamramaydi. `**` esa Docker qo'shgan maxsus belgi: istalgan sondagi katalog. Darsdagi real build'da `*.log` bilan 5 MB lik `logs/ingest.log` context'ga tushdi, `**/*.log` bilan tushmadi."
   - q: "Dockerfile'da `COPY . .` bor, context'da `.env` fayli (DATABASE_URL va parol) bor, `.dockerignore` yo'q. Keyingi qatorda `RUN rm /app/.env` qo'shsangiz nima bo'ladi?"
     options:
-      - "Hammasi to'g'ri: fayl image'dan yo'qoladi va hech kim o'qiy olmaydi"
-      - "`rm` xato beradi, chunki `COPY` fayllari faqat o'qish uchun"
-      - "Fayl faqat build cache'da qoladi, image'da emas"
-      - "Fayl image'ga `COPY` layer'ida yozilgan; `RUN rm` yangi layer'da faqat whiteout qo'shadi, eski layer'ni tortib olgan har kim `.env` ni o'qiy oladi"
+      - "Fayl image'dan butunlay yo'qoladi va image'ni tortgan hech kim o'qiy olmaydi"
+      - "`rm` xato beradi, chunki `COPY` bilan kelgan fayllar keyingi qadamda read-only"
+      - "Fayl build cache'da qoladi, registry'ga yuborilgan layer'larga esa tushmaydi"
+      - "`.env` `COPY` layer'ida qoladi va uni image'ni olgan har kim o'qiy oladi"
     answer: 3
     explain: "Layer'lar o'zgarmas (10-darsda overlayfs va whiteout). `rm` faqat birlashtirilgan ko'rinishdan yashiradi, `COPY` layer'idagi baytlar registry'da ham, `docker save` tarida ham saqlanadi. To'g'ri yechim: `.env` ni `.dockerignore` bilan context'ga umuman kiritmaslik, sirni build vaqtida secret mount bilan berish (20-dars)."
   - q: "Dockerfile oxirida `CMD node src/server.js || echo \"server exited\"` (shell form) yozilgan, ilova SIGTERM'ni to'g'ri ushlaydi. Nega `docker stop` 10 soniya kutib 137 bilan tugatadi?"
     options:
-      - "Node.js SIGTERM'ni umuman qo'llab-quvvatlamaydi"
-      - "Shell form `/bin/sh -c ...` bilan ishga tushadi: PID 1 shell bo'lib qoladi, signal ilovaga yetib bormaydi, 10 soniyadan keyin SIGKILL keladi"
-      - "`docker stop` faqat `ENTRYPOINT` bilan ishlaydi"
-      - "Shell form image'ni 10 soniyaga sekinlashtiradi"
+      - "Node.js shell ostida `process.on('SIGTERM')` handler'ini ro'yxatga ololmaydi"
+      - "Shell form'da PID 1 shell bo'lib qoladi va SIGTERM node jarayoniga yetib bormaydi"
+      - "`docker stop` signalni exec form'dagi `ENTRYPOINT`ga yuboradi, `CMD`ga esa yubormaydi"
+      - "`||` sababli shell node tugashini kutadi va o'zi SIGTERM'ni node'ga kechikib uzatadi"
     answer: 1
     explain: "Shell form'da buyruq `/bin/sh -c` ichida ishga tushadi. Shell ko'pincha oxirgi oddiy buyruqni `exec` qiladi, lekin `||`, `;` yoki pipe bo'lsa shell PID 1 bo'lib qoladi va SIGTERM'ni node'ga uzatmaydi (14-dars). Real tekshiruvda `docker stop` 10.15 soniya olib 137 berdi. Exec form (`CMD [\"node\", \"src/server.js\"]`) node'ni to'g'ridan-to'g'ri PID 1 qiladi."
   - q: "`EXPOSE 3000` yozilgan image'ni `docker run l17-api` bilan ishga tushirdingiz va brauzerdan `localhost:3000` ochilmadi. Nega?"
     options:
-      - "`EXPOSE` portni xost'ga ochadi, lekin brauzer keshi eskirgan"
-      - "`EXPOSE` faqat hujjat va image config'idagi metadata; xost portini `-p 3000:3000` (yoki `-P`) bilan ochish kerak"
-      - "`EXPOSE` faqat UDP portlar uchun"
-      - "`EXPOSE` ni `docker run` o'zgartirib bo'lmaydi"
+      - "`EXPOSE` portni xost'da ochadi, lekin u tasodifiy portga ulanadi, 3000 ga emas"
+      - "`EXPOSE` image metadata'si xolos: xost portini `-p 3000:3000` bilan publish qilish kerak"
+      - "`EXPOSE` TCP uchun `/tcp` qo'shimchasini talab qiladi, aks holda ochmaydi"
+      - "`EXPOSE` ishlashi uchun `docker run`ga `--network bridge` ham berish kerak"
     answer: 1
     explain: "`EXPOSE` ilova qaysi portda tinglashini bildiradi va `ExposedPorts` config maydoniga yoziladi, ammo hech narsani publish qilmaydi (15-darsda port publish va NAT). Layer ham hosil qilmaydi: `docker history` da 0B."
   - q: "Dockerfile boshida `ARG NODE=22-alpine`, keyin `FROM node:${NODE}`, keyin `RUN echo \"v=$NODE\" > /v`. Fayl ichida nima bo'ladi?"
     options:
-      - "`v=22-alpine`, chunki ARG butun Dockerfile bo'ylab ko'rinadi"
-      - "Build xato bilan to'xtaydi"
-      - "`v=` (bo'sh): `FROM` dan oldingi ARG faqat `FROM` satrida ko'rinadi, stage ichida qayta `ARG NODE` e'lon qilish kerak"
-      - "`v=node`"
+      - "`v=22-alpine`, chunki `ARG` qiymati butun Dockerfile bo'ylab ko'rinadi"
+      - "Build xato bilan to'xtaydi: `$NODE` stage ichida e'lon qilinmagan"
+      - "`v=` (bo'sh): `FROM` oldidagi `ARG` stage ichida avtomatik ko'rinmaydi"
+      - "`v=node:22-alpine`, chunki `FROM` qiymati `$NODE`ga yoziladi"
     answer: 2
     explain: "Birinchi `FROM` dan oldingi ARG global hisoblanadi, lekin faqat `FROM` argumentlarida ishlatiladi. Stage ichida ko'rinishi uchun `FROM` dan keyin `ARG NODE` ni qayta yozish kerak. Laboratoriya modeli buni aynan shunday ko'rsatadi."
 task:

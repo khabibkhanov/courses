@@ -22,42 +22,42 @@ quiz:
     explain: "Deadline davomiylik emas, mutlaq vaqt nuqtasi va u barcha kutilayotgan hamda kelgusi I/O ga tegadi. Idle timeout kerak bo'lsa, har Read'dan oldin deadline qayta o'rnatiladi. Ulanish o'zi yopilmaydi, xato ham io.EOF emas, os.ErrDeadlineExceeded'ni o'z ichiga oladi."
   - q: "Quyidagilardan qaysi biri Read timeout'ini peer ulanishni yopganidan ishonchli ajratadi?"
     options:
-      - "err == io.EOF bo'lsa timeout, aks holda peer yopgan"
-      - "strings.Contains(err.Error(), \"timeout\")"
-      - "errors.Is(err, os.ErrDeadlineExceeded) timeout bo'lsa true, peer toza yopganda esa Read io.EOF qaytaradi"
-      - "err == nil && n == 0 bo'lsa timeout"
+      - "`err == io.EOF` bo'lsa timeout, boshqa har qanday xato bo'lsa peer ulanishni yopgan"
+      - "`strings.Contains(err.Error(), \"timeout\")` true bo'lsa timeout, aks holda peer yopgan"
+      - "`errors.Is(err, os.ErrDeadlineExceeded)` timeout, toza yopilishda esa `io.EOF`"
+      - "`err == nil && n == 0` bo'lsa timeout, xato qaytsa esa har doim peer ulanishni yopgan"
     answer: 2
     explain: "Hujjat deadline xatosi os.ErrDeadlineExceeded'ni o'rab olishini va errors.Is bilan tekshirilishini aytadi. Peer ulanishni toza yopsa, Read io.EOF qaytaradi. Matn bo'yicha qidirish mo'rt, n == 0 va nil xato esa Read kontraktida kutilmaydi."
   - q: "Server 2000 ta bo'sh turgan ulanishni qabul qildi, har biri alohida goroutine'da Read'da bloklangan. Lokal o'lchovda (Go 1.24, Linux, GOMAXPROCS=2) nima kuzatildi?"
     options:
-      - "2000 ga yaqin OS thread, chunki har bir bloklangan Read thread talab qiladi"
-      - "2002 goroutine, lekin OS thread soni 5-6 atrofida qoldi: bloklangan goroutine netpoller'da park qilinadi"
-      - "Goroutine soni 2 qoldi, chunki runtime ulanishlarni bitta goroutine'ga birlashtiradi"
-      - "Server GOMAXPROCS ortishini kutib, ulanishlarni qabul qilishni to'xtatdi"
+      - "2000 ga yaqin OS thread ochildi, chunki har bir bloklangan `Read` alohida thread talab qiladi"
+      - "2002 goroutine, thread esa 5-6 atrofida: bloklanganlar netpoller'da park qilinadi"
+      - "Goroutine soni 2 ga yaqin qoldi, chunki runtime bo'sh ulanishlarni bitta goroutine'ga jamlaydi"
+      - "Server `GOMAXPROCS=2` sababli ikkita ulanishni o'qib, qolganlarini qabul qilishni to'xtatdi"
     answer: 1
     explain: "Socket'lar non-blocking rejimda, Read EAGAIN qaytarganda goroutine park qilinadi va fayl deskriptori epoll/kqueue/IOCP orqali kuzatiladi. Thread band bo'lmaydi. Shuning uchun blocking uslubidagi kod ko'p ulanishda ishlaydi."
   - q: "Mijoz mashinasi elektr uzilishi sababli yo'qoldi, FIN yoki RST kelmadi. Serverda deadline yo'q, TCP keep-alive default holatda. Nima kutiladi?"
     options:
-      - "Read darhol xato qaytaradi, chunki TCP uzilishni biladi"
-      - "Read abadiy bloklanadi, keep-alive bu holatda hech narsa qilmaydi"
-      - "Keep-alive probe'lar javobsiz qolgach (Go default konstantalari bilan 150 soniya atrofida) Read xato bilan tugaydi; deadline esa buni tezroq va kafolatli qiladi"
-      - "Go runtime ulanishni o'zi 30 soniyadan keyin yopadi"
+      - "`Read` darhol xato qaytaradi, chunki kernel peer quvvatsiz qolganini shu zahoti biladi"
+      - "`Read` abadiy bloklanadi, chunki default holatda TCP keep-alive probe yubormaydi"
+      - "Probe'lar javobsiz qolgach, taxminan 150 soniyada `Read` xato bilan tugaydi"
+      - "Go runtime jim turgan ulanishni 30 soniyadan keyin o'zi yopadi va `Read` `io.EOF` beradi"
     answer: 2
     explain: "TCP peer yo'qolganini faqat paket almashinuvi orqali biladi. Go 1.24 manba kodidagi default'lar: idle 15 s, interval 15 s, count 9, ya'ni 15 + 9*15 = 150 s. Ilova darajasidagi deadline bundan tezroq va nazorat ostida, shuning uchun keep-alive deadline o'rnini bosmaydi."
   - q: "bufio.Scanner bilan qator o'qiyotgan serverda `sc.Buffer(make([]byte, 0, 512), 512)` o'rnatilgan. Klient 1000 baytli qator yubordi. Natija?"
     options:
-      - "Scan false qaytaradi, sc.Err() bufio.ErrTooLong, ya'ni \"token too long\" bo'ladi"
-      - "Scanner qatorni 512 baytga qirqib qaytaradi"
-      - "Scanner buferni avtomatik kattalashtiradi, chunki max faqat tavsiya"
-      - "Scan panic qiladi"
+      - "`Scan` false qaytaradi va `sc.Err()` `bufio.ErrTooLong` beradi"
+      - "`Scan` qatorni 512 baytga qirqib qaytaradi, qolgani tashlanadi"
+      - "Scanner buferni o'zi kattalashtiradi, chunki max faqat tavsiya"
+      - "`Scan` panic qiladi, chunki token bufer chegarasidan chiqib ketadi"
     answer: 0
     explain: "Buffer'ning ikkinchi argumenti token uchun qat'iy maksimum. Undan uzun qator Scan'ni to'xtatadi va sc.Err() ErrTooLong qaytaradi. Aynan shu xususiyat bitta klient butun xotirani to'ldirib yuborishining oldini oladi."
   - q: "Accept sikli `for { conn, err := ln.Accept(); if err != nil { return } ... }` ko'rinishida. Production'da bu nimasi bilan xavfli?"
     options:
-      - "Accept hech qachon xato qaytarmaydi, shuning uchun tekshiruv ortiqcha"
-      - "Har qanday xato (masalan fayl deskriptorlari tugashi) butun serverni to'xtatadi; net.ErrClosed'ni alohida ajratib, qolgan xatolarda qisqa kutib qayta urinish kerak"
-      - "Accept sikli alohida goroutine'da bo'lmasa deadlock bo'ladi"
-      - "Accept faqat bitta ulanishdan keyin ishlaydi"
+      - "`Accept` amalda xato qaytarmaydi, shuning uchun tekshiruv ortiqcha va sikl hech qachon tugamaydi"
+      - "Vaqtinchalik xato (masalan fayl deskriptorlari tugashi) ham butun serverni to'xtatib qo'yadi"
+      - "`Accept` sikli alohida goroutine'da bo'lmagani uchun birinchi ulanishdayoq deadlock bo'ladi"
+      - "Xatoda `return` o'rniga `continue` darhol qo'yilishi kerak, kutishsiz qayta urinish xavfsiz"
     answer: 1
     explain: "Listener yopilganda Accept net.ErrClosed qaytaradi, bu normal chiqish. Lekin vaqtinchalik xatolar (masalan EMFILE) uchun serverni o'ldirish noto'g'ri: kutib qayta urinish kerak. net/http serveri ham shunday qiladi."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Pod `MODE` env o'zgaruvchisini ConfigMap'dan (`configMapKeyRef`) oladi. ConfigMap'dagi `mode` qiymati `blue` dan `green` ga o'zgartirildi. Ishlayotgan pod'da `echo $MODE` nima chiqaradi?"
     options:
-      - "`green`, kubelet env'ni darhol yangilaydi"
-      - "`blue`: env o'zgaruvchilar konteyner ishga tushganda bir marta o'qiladi. `green` ko'rish uchun konteyner qayta yaratilishi kerak (masalan, rollout)"
-      - "Bo'sh qiymat, chunki manba o'zgargan"
-      - "Pod avtomatik qayta ishga tushadi va `green` chiqaradi"
+      - "`green`: kubelet env o'zgaruvchisini yangilaydi"
+      - "`blue`: env o'zgaruvchi konteyner ishga tushganda bir marta o'qiladi"
+      - "Bo'sh qiymat: manba o'zgargach havola uziladi"
+      - "`green`: pod avtomatik restart bo'lib, yangi qiymat oladi"
     answer: 1
     explain: "Env konteyner jarayoni boshlanganda hosil bo'ladi va keyin o'zgarmaydi (real k3s'da `env=blue` yangilanishdan keyin ham saqlandi). Pod'ni ConfigMap o'zgarishi qayta ishga tushirmaydi: bu Deployment'ning ishi emas, uni siz chaqirasiz (`rollout restart` yoki template'ni o'zgartirish)."
   - q: "ConfigMap volume sifatida `/etc/cfg` ga ulangan (subPath yo'q). ConfigMap o'zgartirildi. Fayl pod ichida qachon yangilanadi?"
     options:
-      - "Hech qachon, volume faqat pod yaratilganda to'ldiriladi"
-      - "Aynan o'zgartirish paytida, bir zumda"
-      - "Faqat `kubectl rollout restart` dan keyin"
-      - "O'zgartirishdan bir necha o'n soniya yoki daqiqa keyin (kubelet sinxronlash davri va kesh kechikishi); real k3s'da 61 soniya. Dastur faylni qayta o'qishi (yoki signal bilan reload qilishi) kerak, o'zi esa avtomatik bilmaydi"
+      - "Yangilanmaydi: volume pod yaratilganda bir marta to'ldiriladi"
+      - "Shu zahoti: API yozuvi bilan bir vaqtda fayl ham almashadi"
+      - "`kubectl rollout restart` bilan yangi pod yaratilgandan keyingina"
+      - "Kubelet navbatdagi sinxronlashidan keyin, o'nlab soniya kechikib yangilanadi"
     answer: 3
-    explain: "Volume'ni kubelet eventual-consistent yangilaydi: fayl atomik almashadi, lekin kechikish bilan. Dastur o'zgarishni sezishi uchun qayta o'qishi shart (nginx uchun `nginx -s reload`). Birinchi javob env'ga, uchinchisi subPath'ga tegishli."
+    explain: "Volume'ni kubelet eventual-consistent yangilaydi: fayl atomik almashadi, lekin kubelet sinxronlash davri va kesh kechikishi tufayli bir necha o'n soniya yoki daqiqa keyin (real k3s'da 61 soniya). Dastur o'zgarishni sezishi uchun faylni qayta o'qishi shart (nginx uchun `nginx -s reload`). Faqat pod yaratilganda to'ldiriladi yoki restart kerak degan fikrlar env va `subPath` xatti-harakatiga tegishli, subPath'siz volume'ga emas."
   - q: "`kubectl get secret db -o jsonpath='{.data.password}'` natijasi `czNjcjN0`. Bu nima?"
     options:
-      - "Base64 kodlangan qiymat (`s3cr3t`), shifr emas: `get secret` ruxsati bor har kim uni bir buyruq bilan oddiy matnga aylantiradi. Himoya RBAC va etcd'ni shifrlash (encryption at rest) hisobiga, base64 hisobiga emas"
-      - "AES bilan shifrlangan qiymat, faqat kalit bilan ochiladi"
-      - "Hash: asl qiymatni tiklab bo'lmaydi"
-      - "Secret'ni faqat pod ochadi, API foydalanuvchisi ochmaydi"
+      - "Base64 kodlangan qiymat: bu shifr emas, oson ochiladi"
+      - "AES bilan shifrlangan qiymat: klaster kalitisiz ochilmaydi"
+      - "Parolning hash'i: undan asl qiymatni qayta tiklab bo'lmaydi"
+      - "Pod'ga mo'ljallangan token: uni API foydalanuvchisi ocha olmaydi"
     answer: 0
     explain: "Secret'dagi base64 ikkilik ma'lumotni JSON/YAML'da tashish uchun, himoya uchun emas (`base64 -d` bilan `s3cr3t` chiqdi). Haqiqiy himoya: RBAC'ni cheklash, etcd'da encryption at rest va tashqi secret menejerlar."
   - q: "ConfigMap `immutable: true` bilan yaratildi. Keyin `data.v` ni o'zgartirishga urinildi. Natija va to'g'ri yo'l?"
     options:
-      - "O'zgarish qabul qilinadi, lekin pod'larga yetmaydi"
-      - "O'zgarish qabul qilinadi va pod'lar qayta ishga tushadi"
-      - "API `field is immutable when immutable is set` xatosi bilan rad etadi. O'zgartirish uchun yangi nomli ConfigMap (masalan, `app-config-v2`) yaratib, Deployment'dagi havolani almashtirasiz: bu oddiy rolling update"
-      - "Faqat `kubectl edit` orqali ruxsat etiladi"
+      - "O'zgarish qabul qilinadi, lekin ishlayotgan pod'larga yetkazilmaydi"
+      - "O'zgarish qabul qilinadi va Deployment pod'larni qayta ishga tushiradi"
+      - "API rad etadi: yangi nomli ConfigMap yaratib, unga o'tasiz"
+      - "`apply` rad etiladi, o'zgartirishga `kubectl edit` orqali ruxsat bor"
     answer: 2
     explain: "`immutable` ni olib tashlab ham bo'lmaydi: o'chirib, qayta yaratish kerak. Shu cheklov foyda beradi: kubelet bunday obyektni kuzatmaydi (API serverga yuk kamayadi), tasodifiy o'zgarish esa butun klasterni buzmaydi. Versiyalangan nom + rolling update (53-dars) config o'zgarishini xavfsiz ommaga yetkazadi."
   - q: "Deployment ConfigMap'ni `envFrom` bilan oladi. ConfigMap yangilandi, lekin pod'lar eski qiymatda. Eng ishonchli, izlanadigan usul qaysi?"
     options:
-      - "Deployment ConfigMap o'zgarishini o'zi kuzatib, pod'larni almashtiradi, kutish kifoya"
-      - "Pod'larni `kubectl delete pod` bilan qo'lda o'chirish, har safar"
-      - "ConfigMap'ni yana bir bor `apply` qilish"
-      - "Pod template'ini o'zgartirish: template annotation'iga config hash'i yozish, yoki ConfigMap nomini versiyalash. Template o'zgargani uchun Deployment rolling update qiladi va tarixda revision qoladi (tezkor yo'l: `kubectl rollout restart`)"
+      - "Deployment ConfigMap o'zgarishini o'zi kuzatib, pod'larni almashtiradi, biroz kutish kifoya"
+      - "Har o'zgarishdan keyin pod'larni `kubectl delete pod` bilan birma-bir qo'lda o'chirish"
+      - "ConfigMap'ni yana bir bor `apply` qilib, kubelet env qiymatlarini yangilashiga turtki berish"
+      - "Template'ga config hash'i yoki versiyali ConfigMap nomini yozib, rolling update qildirish"
     answer: 3
     explain: "Deployment faqat o'z template'ini kuzatadi. Config o'zgarishi template'da ko'rinmasa, rollout bo'lmaydi. Hash annotation (Helm/Kustomize ko'pincha o'zi qo'shadi) yoki versiyalangan nom o'zgarishni template'ga olib kiradi. Qo'lda pod o'chirish ishlaydi, lekin kuzatib bo'lmaydi va PDB/rollout strategiyasini aylanib o'tadi."
   - q: "ConfigMap kaliti `subPath` bilan bitta faylga ulangan (`mountPath: /etc/mode.txt, subPath: mode`). ConfigMap yangilandi. Fayl?"
     options:
-      - "Oddiy volume kabi, kechikish bilan yangilanadi"
-      - "Yangilanmaydi: subPath bilan ulangan fayl pod qayta yaratilmaguncha eski qiymatda qoladi (real k3s'da `sub=blue` 5 daqiqadan keyin ham saqlandi). Yangilanish kerak bo'lsa, butun katalogni ulang"
-      - "Darhol yangilanadi, chunki fayl alohida"
-      - "Fayl o'chib ketadi"
+      - "Oddiy volume kabi kubelet sinxronlashidan keyin kechikib yangilanadi"
+      - "Yangilanmaydi: pod qayta yaratilguncha eski qiymat qoladi"
+      - "Darhol yangilanadi: alohida fayl symlink almashinuvini kutmaydi"
+      - "Fayl o'chib ketadi: subPath eski katalogga ishora qilib qoladi"
     answer: 1
     explain: "Volume yangilanishi katalog ichidagi symlink'ni almashtirish orqali ishlaydi. `subPath` esa to'g'ridan-to'g'ri fayl yoki katalogni ulaydi va shu almashinuvni ko'rmaydi. Shuning uchun live reload kerak bo'lsa, `subPath` dan qoching."
 task:

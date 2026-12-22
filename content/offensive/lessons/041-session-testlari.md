@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "Ketma-ket uchta login uchta token berdi: `s-00004101`, `s-00004103`, `s-00004106`. Baho?"
     options:
-      - "Raqamlar ketma-ket 1 ga oshmagani uchun xavfsiz"
-      - "Kichik musbat qadamlar bilan o'suvchi qism: identifikator tasodifiy emas, oldindan aytish mumkinligi xavfi bor"
-      - "Uchta namunadan hech narsa aytib bo'lmaydi, shuning uchun hisobotga yozilmaydi"
-      - "Token uzunligi yetarli, demak entropiya yetarli"
+      - "Xavfsiz: raqamlar aynan 1 ga oshmagani uchun keyingisini topib bo'lmaydi"
+      - "O'suvchi qism: identifikator tasodifiy emas, oldindan aytish xavfi bor"
+      - "Uchta namunadan hech narsa aytib bo'lmaydi, hisobotga ham yozilmaydi"
+      - "Token uzunligi yetarli, demak uning entropiyasi ham yetarli bo'ladi"
     answer: 1
     explain: "Monoton o'suvchi sonli qism tuzilmani ko'rsatadi. Uzunlik entropiya emas. Kam namunada \"tuzilma ko'rinmadi\" deyish tasodifiylik isboti bo'lmaydi, lekin ko'ringan tuzilma aniq dalil."
   - q: "`Set-Cookie: sid=...; Path=/; HttpOnly` da nima yetishmaydi va nima uchun?"
     options:
-      - "Secure (cookie faqat xavfsiz kanalda yuborilsin) va SameSite (cross-site so'rovlarda cheklansin)"
-      - "HttpOnly, chunki u yo'q"
-      - "Domain, chunki usiz cookie ishlamaydi"
-      - "Expires, chunki usiz cookie hech qachon o'chmaydi"
+      - "`Secure` (faqat xavfsiz kanalda) va `SameSite` (cross-site cheklovi)"
+      - "`HttpOnly`: usiz cookie'ni sahifadagi JavaScript o'qib olishi mumkin"
+      - "`Domain`: usiz brauzer cookie'ni o'zini bergan host'ga ham qaytarib yubormaydi"
+      - "`Expires`: usiz cookie brauzerda muddatsiz saqlanadi va hech o'chmaydi"
     answer: 0
     explain: "HttpOnly bor. Secure bo'lmasa brauzer cookie'ni shifrlanmagan so'rovda ham yuborishi mumkin. Domain'siz cookie faqat o'sha host'ga ketadi, bu yaxshi; Expires'siz cookie brauzer sessiyasi cookie'si bo'ladi."
   - q: "Logout'dan keyin brauzer cookie'ni o'chirdi, lekin saqlab qolingan token bilan `GET /api/v1/me` `200` qaytardi. Xulosa?"
     options:
-      - "Muammo yo'q, foydalanuvchida endi token yo'q"
-      - "Brauzer xatosi"
-      - "Server sessiyani bekor qilmaydi (WSTG-SESS-06): token nusxasi bor kishi ishlatishda davom etadi"
-      - "Token muddati tugaguncha shunday bo'lishi me'yor"
+      - "Muammo yo'q: brauzer cookie'ni o'chirgan, foydalanuvchida token qolmagan"
+      - "Brauzer xatosi: logout paytida cookie serverga o'chirish so'rovini yubormagan"
+      - "Server sessiyani bekor qilmaydi: token nusxasi ishlashda davom etadi"
+      - "Me'yoriy holat: token o'z muddati tugaguncha amal qilishi kutiladi"
     answer: 2
     explain: "Logout server tomonda holatni bekor qilishi kerak (ASVS 7.4.1). Cookie'ni klientda o'chirish nusxa olingan token'ga ta'sir qilmaydi. Self-contained token uchun ham bekor qilish mexanizmi kerak."
   - q: "Session fixation'ni tekshirishda asosiy kuzatuv nima?"
     options:
-      - "Login paytida parol uzunligi"
-      - "Cookie nomi"
-      - "Login sahifasi HTTPS'da ochilishi"
-      - "Login'dan oldingi identifikator login'dan keyin ham o'sha bo'lib qoladimi"
+      - "Login paytida yuborilgan parol uzunligi va uning murakkabligi"
+      - "Sessiya cookie'sining nomi qaysi framework'ni oshkor qilayotgani"
+      - "Login sahifasining o'zi HTTPS orqali ochilishi yoki ochilmasligi"
+      - "Login'dan oldingi identifikator login'dan keyin ham o'sha qoladimi"
     answer: 3
     explain: "Autentifikatsiya privilege darajasini o'zgartiradi, shuning uchun yangi identifikator berilishi va eskisi bekor qilinishi kerak (ASVS 7.2.4). O'sha qolsa, oldindan ma'lum qilingan ID autentifikatsiyalangan bo'lib qoladi."
   - q: "API JWT qabul qiladi. Qaysi tekshiruv RFC 8725 ruhiga mos?"
     options:
-      - "Server `alg` header'idagi algoritmni ishonib qabul qilsin"
-      - "Server kutilgan algoritmlar ro'yxatini o'zi belgilaydi, `iss` va `aud` ni tekshiradi"
-      - "Token base64 bilan kodlangani uchun maxfiy, tekshiruv shart emas"
-      - "Faqat `exp` yetarli"
+      - "Server token `alg` header'ida ko'rsatilgan istalgan algoritmni qabul qiladi"
+      - "Server algoritmlar ro'yxatini o'zi belgilab, `iss` va `aud` ni tekshiradi"
+      - "Token base64 bilan kodlangani uchun maxfiy, imzoni tekshirish shart emas"
+      - "Server `exp` ni tekshirsa kifoya, `iss` va `aud` ni tekshirish shart emas"
     answer: 1
     explain: "Algoritm tekshiruvi, issuer va audience validatsiyasi RFC 8725 3-bo'limida. JWT kodlangan, shifrlanmagan: imzo yaxlitlik beradi, maxfiylik bermaydi (AppSec 59-dars)."
 task:

@@ -16,60 +16,60 @@ sources:
 quiz:
   - q: "Nega eBPF dasturi kernel'ni osib qo'ya olmaydi yoki ixtiyoriy xotirani o'qiy olmaydi?"
     options:
-      - "Dastur har safar `ptrace` orqali kuzatiladi"
-      - "Kernel uni bajarishdan oldin verifier bilan tekshiradi: cheksiz sikl, noto'g'ri xotira kirishi, tekshirilmagan ko'rsatkichlar bo'lsa yuklash rad etiladi; bajarilish cheklangan"
-      - "eBPF faqat user space'da ishlaydi, kernel'ga tegmaydi"
-      - "eBPF dasturlarini faqat Linux kernel dasturchilari yoza oladi"
+      - "Kernel har eBPF dasturini `ptrace` orqali qadam-baqadam kuzatib, xatoda to'xtatadi"
+      - "Verifier yuklashdan oldin xotira va sikllarni tekshirib, xavflisini rad etadi"
+      - "eBPF user space'dagi sandbox'da ishlaydi va kernel xotirasiga umuman tegmaydi"
+      - "Dasturni yuklash uchun kernel'ga ishonchli dasturchining imzosi talab qilinadi"
     answer: 1
-    explain: "`BPF_PROG_LOAD` paytida verifier barcha yo'llarni tahlil qiladi: sikllar chegaralangan bo'lishi, xotira kirishi tekshirilgan bo'lishi, registrlarning turlari izchil bo'lishi kerak. Faqat shundan keyin JIT va ulanish. Birinchi variant mexanizmni almashtiradi, uchinchisi noto'g'ri (dastur kernel ichida ishlaydi), to'rtinchisi asossiz."
+    explain: "`BPF_PROG_LOAD` paytida verifier barcha yo'llarni tahlil qiladi: sikllar chegaralangan bo'lishi, xotira kirishi tekshirilgan bo'lishi, registrlarning turlari izchil bo'lishi kerak. Faqat shundan keyin JIT va ulanish. Himoya `ptrace` kuzatuvi yoki muallif imzosiga asoslanmaydi, dastur esa user space'da emas, kernel ichida ishlaydi."
   - q: "`@bytes = hist(args->ret)` natijasida `[8K, 16K)` qatori 101 ni ko'rsatdi. Bu nima degani?"
     options:
-      - "101 ta `read` chaqiruvi 8 KB dan 16 KB gacha (16 KB ni o'z ichiga olmagan) bayt qaytargan"
-      - "Jami 101 KB o'qilgan"
-      - "101 ta chaqiruv 8 yoki 16 soniya davom etgan"
-      - "8 va 16 ta jarayon 101 marta o'qigan"
+      - "101 ta `read` 8 KB dan 16 KB gacha (16 KB kirmaydi) qaytargan"
+      - "Shu oraliqda jami 101 KB ma'lumot o'qilgan, `read` soni noma'lum"
+      - "101 ta `read` chaqiruvining har biri 8 dan 16 ms gacha davom etgan"
+      - "8 KB va 16 KB so'ragan jarayonlar jami 101 marta `read` qilgan"
     answer: 0
     explain: "`hist()` qiymatlarni 2 ning darajalari bo'yicha bucket'larga taqsimlaydi: `[8K, 16K)` - 8192 dan 16383 gacha qiymatlar, son esa shu oraliqqa tushgan hodisalar soni. Qiymat o'lchovi hist argumentidan keladi (bu yerda qaytarilgan baytlar), vaqt emas, jarayon soni ham emas."
   - q: "`bpftrace` skriptida `tracepoint:syscalls:sys_exit_openat /comm == \"python3\" && args->ret < 0/ { @fail[args->ret] = count(); }` natijasida `@fail[-2]: 100` chiqdi, ammo siz ishga tushirgan skript atigi 7 marta ochishga urindi. Nega?"
     options:
-      - "`bpftrace` noto'g'ri sanaydi"
-      - "Kernel har xatoni 10 marta qaytaradi"
-      - "`comm` shu nomli hamma jarayonni (boshqa foydalanuvchilarning ham) tutadi: o'z jarayoningizni `pid == $1` bilan ajratish kerak"
-      - "`-2` ning o'zi 100 ga teng"
+      - "`bpftrace` yuk ostida namuna olib, sonni taxminan ko'paytirib ko'rsatadi"
+      - "Python har `open` ni kernel ichida o'n martadan ortiq qayta urinib ko'radi"
+      - "`comm` shu nomli hamma jarayonni tutadi: `pid` bo'yicha ajratish kerak"
+      - "Map oldingi ishga tushirishlardan kernelda qolib, sonlar ustiga qo'shilgan"
     answer: 2
     explain: "tracepoint tizim bo'ylab ishlaydi va `comm` faqat 15 belgili jarayon nomi. Bir mashinada bir nechta `python3` bo'lsa, hammasi sanaladi. `pid == $1` bilan filtrlaganda natija aniq 7 ta `-2` (ENOENT) va 3 ta `-20` (ENOTDIR) bo'ldi. Boshqa variantlar sanash mexanizmini noto'g'ri tushunadi."
   - q: "Stress ostida run queue latency gistogrammasida asosiy cho'qqi `[8K, 16K)` mikrosoniyada (8-16 ms). USE nuqtai nazaridan bu nimani bildiradi?"
     options:
-      - "Disk 8-16 ms javob beradi"
-      - "Tarmoq paketlari 8-16 ms kechikyapti"
-      - "Xotira sahifalari 8-16 ms ga swap'ga yozilyapti"
-      - "Tayyor thread'lar CPU'ni olishdan oldin 8-16 ms navbatda kutgan: CPU saturation'ning to'g'ridan-to'g'ri o'lchovi"
+      - "Disk so'rovlari 8-16 ms da bajarilyapti: I/O saturation o'lchovi"
+      - "Thread'lar CPU'da har safar 8-16 ms ishlayapti: utilization o'lchovi"
+      - "Sahifalar 8-16 ms davomida swap'dan o'qilyapti: xotira saturation'i"
+      - "Tayyor thread'lar CPU'ni olguncha 8-16 ms navbat kutgan: CPU saturation"
     answer: 3
     explain: "Skript thread'ning uyg'onishi (yoki preemption) dan boshlab `sched_switch` orqali CPU'ni olishigacha vaqtni o'lchaydi: bu aynan run queue kutishi. Tinch holatda deyarli hamma qiymat 1 ms dan past, yuk ostida asosiy massa 8-16 ms ga siljiydi. Disk, tarmoq va swap boshqa tracepoint'larda o'lchanadi."
   - q: "`bpftrace -e 'kprobe:vfs_read {...}'` bu muhitda `open(/sys/kernel/tracing/kprobe_events): No such file or directory` xatosi berdi, `tracepoint:syscalls:sys_enter_read` esa ishladi. Nima uchun va nima qilish kerak?"
     options:
-      - "Kernel'da kprobe hodisalari (`kprobe_events`) mavjud emas; tracepoint'lar (statik, kernel'da oldindan belgilangan) ishlaydi, shuning uchun skriptni tracepoint'larga o'tkazish kerak"
-      - "bpftrace eski, yangilash kerak"
-      - "Foydalanuvchi root emas"
-      - "`vfs_read` mavjud emas"
+      - "`kprobe_events` bu kernel'da yo'q: skriptni tracepoint'larga o'tkazish kerak"
+      - "bpftrace eski va `vfs_read` imzosini tanimaydi: yangi versiyani o'rnatish kerak"
+      - "Foydalanuvchida `CAP_SYS_ADMIN` yo'q: kprobe uchun `sudo` bilan qayta ishga tushirish"
+      - "`vfs_read` kernel'da mavjud emas: kprobe'ni `sys_read` funksiyasiga ko'chirish kerak"
     answer: 0
     explain: "kprobe istalgan kernel funksiyasiga dinamik ulanadi va tracefs'dagi `kprobe_events` ni talab qiladi; bu kernel'da u yo'q. Tracepoint'lar esa kodda oldindan joylashtirilgan statik nuqtalar va ishladi. Bu holatda root ekani isbot qilingan, versiya masalasi emas, `vfs_read` esa umuman mavjud funksiya."
   - q: "`/proc/sys/kernel/unprivileged_bpf_disabled` qiymati 2. Oddiy foydalanuvchi (root emas, capability yo'q) `bpftrace` ni ishga tushirsa nima bo'ladi?"
     options:
-      - "Ishlaydi, chunki tracepoint xavfsiz"
-      - "`bpf()` chaqiruvi `EPERM` bilan rad etiladi: `CAP_BPF` (tracing uchun `CAP_PERFMON` ham) yoki root kerak"
-      - "Faqat 2 ta skript ishlatishga ruxsat beriladi"
-      - "Dastur ishlaydi, lekin faqat o'z jarayonlarini ko'radi"
+      - "Ishlaydi: tracepoint faqat o'qiydi, shuning uchun verifier ruxsat beradi"
+      - "`bpf()` `EPERM` qaytaradi: `CAP_BPF` va `CAP_PERFMON` yoki root kerak"
+      - "Yuklanadi, lekin har foydalanuvchiga 2 ta dasturdan ortiq ruxsat bermaydi"
+      - "Ishlaydi, lekin faqat shu foydalanuvchining o'z jarayonlaridagi hodisalarni ko'radi"
     answer: 1
     explain: "2 qiymati unprivileged `bpf()` chaqiruvlarini o'chiradi (admin keyinroq o'zgartirishi mumkin). Shuning uchun `BPF_PROG_LOAD` `CAP_BPF` yoki `CAP_SYS_ADMIN` talab qiladi, tracing uchun odatda `CAP_PERFMON` ham. Boshqa variantlar bunday filtr yo'qligini ko'rsatadi."
   - q: "Klassik BPF (tcpdump filtri, seccomp) va eBPF o'rtasida qaysi farq to'g'ri?"
     options:
-      - "Klassik BPF 64-bit registrlardan foydalanadi, eBPF 32-bit"
-      - "Klassik BPF'da map va helper funksiyalar bor, eBPF'da yo'q"
-      - "Ikkalasi bir xil, faqat nomi boshqa"
-      - "eBPF'da registrlar 64-bit va ko'proq (R0-R10), map'lar va helper funksiyalar bor, JIT bilan native kodga birma-bir aylanadi; klassik BPF'da faqat A va X registrlari va paket/ma'lumot ustida filtr bor"
+      - "Klassik BPF 64-bit registrlarda ishlaydi, eBPF esa 32-bit registrlarga o'tgan"
+      - "Klassik BPF'da map va helper'lar bor, eBPF esa ularni soddalik uchun olib tashlagan"
+      - "Ikkalasi bitta narsa: eBPF faqat klassik BPF'ning kengaytirilmagan yangi nomi"
+      - "eBPF'da 64-bit registrlar, map va helper'lar bor; klassik BPF'da A va X bilan filtr"
     answer: 3
-    explain: "eBPF klassik BPF'ning kengaytmasi: 64-bit registrlar, map'lar (kernel va user space o'rtasida umumiy ma'lumot), helper'lar, bir nechta program turi. Klassik BPF 2 ta 32-bit registr (A, X) bilan ishlaydi. Birinchi va ikkinchi variantlar teskari."
+    explain: "eBPF klassik BPF'ning kengaytmasi: 64-bit registrlar (R0-R10), map'lar (kernel va user space o'rtasida umumiy ma'lumot), helper'lar, bir nechta program turi va native kodga JIT. Klassik BPF 2 ta 32-bit registr (A, X) bilan paket yoki ma'lumot ustida filtrlaydi. Map va helper'larni klassik BPF'ga yoki 32-bit registrlarni eBPF'ga berish farqni teskari qiladi."
 task:
   title: "bpftrace hist() bucket'lari"
   prompt: |

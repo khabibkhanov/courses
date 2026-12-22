@@ -24,60 +24,60 @@ sources:
 quiz:
   - q: "Mijoz sizdan 'SOC 2 hisobotingiz bormi' deb so'radi. Bu savol aslida nimani so'raydi?"
     options:
-      - "Dasturingiz xatosiz ekanini"
-      - "Kodingiz ochiq manbami"
-      - "Sizda ISO sertifikati bor-yo'qligini"
-      - "Mustaqil auditor xizmat ko'rsatuvchi tashkilotdagi nazoratlarni (xavfsizlik, mavjudlik, qayta ishlash yaxlitligi, maxfiylik, privacy mezonlari doirasida) tekshirib hisobot berganmi"
+      - "Dasturingizda xato va zaiflik yo'qligi mustaqil tekshirilib kafolatlanganmi"
+      - "Kodingiz ochiqmi va uni istalgan auditor o'zi ko'rib chiqa oladimi"
+      - "Sizda ISO 27001 sertifikati bormi, chunki SOC 2 uning boshqa nomi"
+      - "Mustaqil auditor tashkilotingiz nazoratlarini tekshirib, hisobot berganmi yoki yo'qmi"
     answer: 3
     explain: "AICPA sahifasi SOC 2 ni xizmat ko'rsatuvchi tashkilotdagi nazoratlarni Security, Availability, Processing Integrity, Confidentiality yoki Privacy bo'yicha tekshirish sifatida tasvirlaydi. Bu mustaqil auditorning hisoboti; dasturning xatosizligi haqida emas."
   - q: "PCI DSS qaysi tashkilotlarga tegishli, PCI SSC sahifasiga ko'ra?"
     options:
-      - "Faqat banklarga"
-      - "Kartochka egasi ma'lumotini yoki sezgir autentifikatsiya ma'lumotini saqlaydigan, qayta ishlaydigan yoki uzatadigan yoki cardholder data environment xavfsizligiga ta'sir qila oladigan barcha tashkilotlarga"
-      - "Faqat onlayn do'konlarga"
-      - "Faqat Qo'shma Shtatlardagi kompaniyalarga"
+      - "Faqat bank litsenziyasiga ega bo'lgan karta emitenti va ekvayer tashkilotlariga xos"
+      - "Karta ma'lumotiga ishlov beruvchi yoki CDE xavfsizligiga ta'sir qiluvchilarga"
+      - "Faqat karta raqamini o'z bazasida saqlab qoladigan onlayn do'kon va savdogarlarga"
+      - "Faqat Qo'shma Shtatlarda ro'yxatdan o'tib, karta qabul qiladigan kompaniyalarga xos"
     answer: 1
-    explain: "Sahifa auditoriyani shunday belgilaydi va savdogarlar, qayta ishlovchilar, ekvayerlar, emitentlar va xizmat ko'rsatuvchilarni kiritadi. Platformangiz kartani qayta ishlamasa ham, CDE xavfsizligiga ta'sir qilsa, kirishi mumkin: shu sababli qamrovni (scope) kamaytirish muhim."
+    explain: "PCI SSC sahifasiga ko'ra PCI DSS kartochka egasi ma'lumotini yoki sezgir autentifikatsiya ma'lumotini saqlaydigan, qayta ishlaydigan yoki uzatadigan, yoxud cardholder data environment xavfsizligiga ta'sir qila oladigan tashkilotlarga mo'ljallangan: savdogarlar, qayta ishlovchilar, ekvayerlar, emitentlar va xizmat ko'rsatuvchilar. Shu sababli qamrovni (scope) kamaytirish muhim."
   - q: "Compliance hisobotida 'MFA hamma admin uchun yoqilgan: implemented' deb yozilgan, haqiqiy konfiguratsiyada 5 adminning 3 tasida MFA bor. Bu nimani ko'rsatadi?"
     options:
-      - "Declared (e'lon qilingan) holat bilan haqiqiy holat orasidagi og'ish (drift); nazorat dalil bilan tasdiqlanmasa, hisobot ishonchsiz"
-      - "Hamma narsa yaxshi: nazorat mavjud"
-      - "MFA kerak emas"
-      - "Auditor xato qilgan"
+      - "E'lon qilingan va haqiqiy holat orasida og'ish (drift) paydo bo'lganini"
+      - "Nazorat mavjud: qisman yoqilgan MFA ham `implemented` sanaladi"
+      - "MFA bu tizimga keraksiz: adminlarning bir qismi usiz ham bemalol ishlay olyapti"
+      - "Auditor xato sanagan: hisobotdagi status konfiguratsiyadan ustun turadi"
     answer: 0
-    explain: "Qo'lda to'ldirilgan status haqiqiy holatni ko'rsatmaydi. Nazorat o'lchanadigan predikat va dalil bilan tekshirilishi kerak, aks holda hisobot o'zini aldaydi."
+    explain: "Qo'lda to'ldirilgan status haqiqiy holatni ko'rsatmaydi: e'lon qilingan holat bilan haqiqiy holat orasida og'ish (drift) bor. Nazorat o'lchanadigan predikat va dalil bilan tekshirilishi kerak, aks holda hisobot ishonchsiz."
   - q: "Quyidagilardan qaysi biri 'compliance = xavfsizlik' degan xulosaning xatosini to'g'ri aytadi?"
     options:
-      - "Compliance hech qachon xavfsizlikka foyda bermaydi"
-      - "Compliance faqat qog'oz ish, texnik talab yo'q"
-      - "Ramka minimal bazaviy talablar va dalil jarayonini beradi; u sizning o'ziga xos riskingizni (masalan, tenant izolyatsiyasi mantig'i yoki biznes logika nuqsonlari) to'liq qoplamaydi, shuning uchun muvofiqlik bo'lgan tizim ham buzilishi mumkin"
-      - "Faqat sertifikatli tizimlar xavfsiz"
+      - "Compliance xavfsizlikka hech qanday foyda bermaydigan, sof qog'oz ishi xolos"
+      - "Compliance'da texnik talab yo'q, shuning uchun u kodga tegishli emas"
+      - "Ramka bazaviy minimumni beradi, o'zingizga xos riskni to'liq qoplamaydi"
+      - "Xato faqat sertifikatsiz tizimlarda: sertifikat olgan tizim buzilmaydi"
     answer: 2
-    explain: "PCI DSS sahifasi o'zini 'baseline' (bazaviy) talablar deb ataydi. Baza yetarli bo'lishi shart emas. Foyda ham bor (strukturani beradi), lekin ramka sizning kodingizdagi har nuqsonni oldindan ko'rmaydi."
+    explain: "PCI DSS sahifasi o'zini 'baseline' (bazaviy) talablar deb ataydi. Baza yetarli bo'lishi shart emas: ramka tuzilma va dalil jarayonini beradi, lekin tenant izolyatsiyasi mantig'i yoki biznes logika nuqsonlarini oldindan ko'rmaydi, shuning uchun muvofiq tizim ham buzilishi mumkin."
   - q: "'Bir nazorat, ko'p ramka' yondashuvi nimani anglatadi?"
     options:
-      - "Har ramka uchun alohida nazorat yaratish"
-      - "Bitta texnik nazoratni (masalan admin MFA) bir marta joriy qilib, uning dalilini bir nechta ramka talabiga xaritalash"
-      - "Hamma ramkani bir sertifikatga birlashtirish"
-      - "Nazoratlarni umuman yozmaslik"
+      - "Har bir ramka uchun alohida nazorat yaratib, dalilni ham alohida yig'ish"
+      - "Bitta texnik nazorat va uning dalilini bir nechta ramka talabiga xaritalash"
+      - "Hamma ramka o'rniga bitta umumiy sertifikat olib, qolganini bekor qilish"
+      - "Bitta ramkani bajarib, qolganlarini tekshirmasdan bajarilgan deb hisoblash"
     answer: 1
     explain: "Ramkalar qisman ustma-ust tushadi. Nazorat va dalilni bir marta qurib, uni har ramkaning tegishli talabiga bog'lash takroriy ishni kamaytiradi. Xaritalash to'g'riligini har ramka matni bilan tekshirish kerak."
   - q: "Istisno (exception) ro'yxatida 'eski kutubxonani yangilamaymiz' degan yozuv muddatsiz turibdi. Muammo nimada?"
     options:
-      - "Muammo yo'q"
-      - "Istisno faqat auditorga ko'rsatiladi"
-      - "Istisnolar taqiqlangan"
-      - "Muddatsiz istisno vaqtinchalik qarorni doimiy qiladi; istisnoning egasi, sababi, kompensatsiya nazorati va tugash sanasi bo'lishi va muddati o'tganda nazorat 'yiqilgan' hisoblanishi kerak"
+      - "Muammo yo'q: istisno yozib qo'yilgani uchun undagi risk allaqachon yopilgan sanaladi"
+      - "Muammo faqat yozuvni auditorga ko'rsatishda: ichki ro'yxatda qolsa bo'ldi"
+      - "Istisno umuman taqiqlangan: har qanday ramka darhol yangilashni talab qiladi"
+      - "Muddatsiz istisno vaqtinchalik qarorni nazoratsiz, doimiy qarorga aylantiradi"
     answer: 3
-    explain: "Muddatsiz istisno sezdirmay riskni qabul qilishdir. Muddat, egasi va kompensatsiya nazorati bilan u boshqariladigan qarorga aylanadi."
+    explain: "Muddatsiz istisno sezdirmay riskni qabul qilishdir. Istisnoning egasi, sababi, kompensatsiya nazorati va tugash sanasi bo'lishi kerak; muddati o'tganda nazorat 'yiqilgan' hisoblanadi. Shunda u boshqariladigan qarorga aylanadi."
   - q: "SOC 2 Trust Services Criteria 2027 uchun yangilanish loyihasi (exposure draft) e'lon qilingani nimani anglatadi?"
     options:
-      - "Bu hali taklif: AICPA tasdiqlansa, u 2027-yil 31-dekabrda yoki undan keyin boshlangan engagement'larga qo'llanadi; amaldagi mezonlar o'zgarmagan, shuning uchun reja versiyani yozib qo'yishi va loyihani kuzatishi kerak"
-      - "Mezonlar allaqachon o'zgargan va majburiy"
-      - "SOC 2 bekor qilingan"
-      - "Faqat Privacy toifasi qoladi"
+      - "Bu hali taklif: amaldagi mezonlar o'zgarmagan, loyihani kuzatib borish kerak"
+      - "Yangi mezonlar allaqachon kuchda va joriy auditlar uchun ham majburiy"
+      - "SOC 2 bekor qilinmoqda va 2027-yilda boshqa ramka bilan almashtiriladi"
+      - "Yangi mezonlarda faqat Privacy toifasi qoladi, qolganlari olib tashlanadi"
     answer: 0
-    explain: "Exposure draft taklif hujjati: AICPA yangiligiga ko'ra izoh muddati 2027-yil 15-yanvar, tasdiqlansa mezonlar 2027-yil 31-dekabrdan boshlangan engagement'larga qo'llanadi va erta qo'llash mumkin. Ramkalar o'zgarib turadi: muvofiqlik rejasi versiyani yozib qo'yishi kerak."
+    explain: "Exposure draft taklif hujjati: AICPA yangiligiga ko'ra izoh muddati 2027-yil 15-yanvar, tasdiqlansa mezonlar 2027-yil 31-dekabrda yoki undan keyin boshlangan engagement'larga qo'llanadi va erta qo'llash mumkin. Ramkalar o'zgarib turadi: muvofiqlik rejasi versiyani yozib qo'yishi kerak."
 task:
   title: "Declared holat va haqiqiy holat: drift hisoboti"
   prompt: |

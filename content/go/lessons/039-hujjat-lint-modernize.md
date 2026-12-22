@@ -28,42 +28,42 @@ quiz:
     explain: "Doc comment qoidasi: paket izohining birinchi jumlasi `Package ` bilan boshlanadi (buyruqlar uchun dastur nomi bilan). Darsdagi topshiriqdagi Lint aynan shuni tekshiradi."
   - q: "Doc izohda `*` belgisi bilan yozilgan ro'yxat bor va `gofmt -l` faylni ro'yxatga oldi. `gofmt -w` nima qiladi?"
     options:
-      - "Hech narsa, gofmt izohlarga tegmaydi"
-      - "Izohni o'chiradi"
-      - "Ro'yxatni abzasga aylantiradi"
-      - "Doc izohni kanonik shaklga keltiradi: ro'yxat belgisi `-` bo'ladi, chekinish me'yorlanadi"
+      - "Hech narsa qilmaydi: gofmt izoh matniga umuman tegmaydi"
+      - "`*` li ro'yxat qatorlarini doc izohdan olib tashlaydi"
+      - "Ro'yxat qatorlarini bitta oddiy abzasga birlashtiradi"
+      - "Doc izohni kanonik qiladi: ro'yxat belgisi `-` bo'ladi"
     answer: 3
     explain: "gofmt doc izoh elementlarini (ro'yxat, kod bloki, sarlavha) kanonik formatga keltiradi. Darsda `//   * manfiy...` qatori `//   - manfiy...` ga o'zgardi (gofmt -d)."
   - q: "`func report(c Counter, ...)` bunda Counter ichida `sync.Mutex` bor. Kod kompilyatsiya bo'ladi. `go vet` nima deydi?"
     options:
-      - "Hech narsa, vet faqat sintaksis tekshiradi"
-      - "`report passes lock by value: ... contains sync.Mutex` va chaqiruv joyida `call of report copies lock value`"
-      - "Faqat `unused parameter` ogohlantirishi"
-      - "Data race topadi"
+      - "Hech narsa demaydi: vet faqat sintaksisni qayta tekshiradi"
+      - "`passes lock by value` va `call ... copies lock value` xatolarini"
+      - "Faqat `Counter` parametri ishlatilishi haqida `unused parameter`"
+      - "Data race topilganini va ikki goroutine'ning stack trace'ini"
     answer: 1
     explain: "vet'ning copylocks tekshiruvi lock'ni qiymat bo'yicha uzatishni topadi. Darsdagi tajribada ikkala xabar ham chiqdi. Bu race detector emas: u statik tekshiruv, kompilyatsiya o'tgan kodning shubhali konstruksiyalarini topadi."
   - q: "Go 1.26 da `go fix -diff ./...` nima qiladi?"
     options:
-      - "Barcha fayllarni darhol qayta yozadi"
-      - "Yangi go versiyasini go.mod ga yozadi"
-      - "Tuzatishlarni qo'llamaydi, unified diff sifatida chop etadi va diff bo'sh bo'lmasa noldan farqli kod bilan chiqadi"
-      - "Faqat gofmt ishlatadi"
+      - "Fayllarni joyida qayta yozadi va o'zgarishlar ro'yxatini chop etadi"
+      - "go.mod'dagi `go` qatorini yangi versiyaga o'zgartiradigan diff chiqaradi"
+      - "Qo'llamasdan diff chiqaradi; diff bo'sh bo'lmasa, chiqish kodi nolmas"
+      - "gofmt formatlash farqlarinigina diff qiladi va doim 0 kodi bilan chiqadi"
     answer: 2
     explain: "cmd/go hujjati: -diff bo'lsa har fix qo'llanmaydi, patch unified diff ko'rinishida chop etiladi va diff bo'sh bo'lmasa chiqish kodi noldan farqli. Bu CI'da 'kod zamonaviymi' tekshiruvi uchun qulay."
   - q: "`//go:fix inline` direktivasi nima uchun va qayerga yoziladi?"
     options:
-      - "Funksiyani kompilyatorda inline qilishga majburlaydi (optimallashtirish)"
-      - "Funksiyani testdan chiqaradi"
-      - "Fayl yuklanishini tezlashtiradi"
-      - "Eski funksiya e'lonining doc izohi oxiriga yoziladi; `go fix` shu funksiyaga har chaqiruvni tanasi bilan almashtirib, mijozlarning API'ni ko'chirishini avtomatlashtiradi"
+      - "Kompilyatorni funksiyani albatta inline qilishga majburlash uchun, tanasi ichiga"
+      - "Funksiyani test coverage hisobidan chiqarish uchun, `_test.go` fayl boshiga"
+      - "Paket build keshini tezlashtirish uchun, `package` qatoridan oldin"
+      - "`go fix` eski API chaqiruvlarini almashtirishi uchun, funksiya doc izohiga"
     answer: 3
     explain: "Go 1.26 release notes: source-level inliner foydalanuvchilarga o'z API migratsiyalarini `//go:fix inline` direktivalari bilan avtomatlashtirish imkonini beradi. Bu kompilyator optimizatsiyasi emas, kod o'zgartirish vositasi. Misolni Go blogi ham shu tarzda ko'rsatadi."
   - q: "Go 1.26 toolchain bilan yangi modulda `go mod init` ishlatildi. go.mod da qaysi `go` qatori bo'ladi?"
     options:
-      - "`go 1.25.0`: Go 1.N toolchain `go 1.(N-1).0` yozadi"
+      - "`go 1.25.0`"
       - "`go 1.26.0`"
       - "`go 1.24.0`"
-      - "Qator yozilmaydi"
+      - "`go` yozilmaydi"
     answer: 0
     explain: "Release notes: toolchain 1.N.X `go 1.(N-1).0` yozadi; Go 1.26 va uning minor relizlari `go 1.25.0` yozadi (nomzod relizlar `go 1.24.0`). Maqsad: hozirda qo'llab-quvvatlanadigan Go versiyalari bilan mos modullarni rag'batlantirish. Nazorat uchun `go get go@version`."
 task:

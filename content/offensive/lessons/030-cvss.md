@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Hisobotda `CVSS 9.2` yozilgan, vektor yo'q. Asosiy kamchilik nima?"
     options:
-      - "9.2 noto'g'ri, chunki CVSS 4.0 maksimumi 9"
-      - "Qaysi versiya va metrika guruhlari bilan hisoblangani noma'lum, tekshirib yoki taqqoslab bo'lmaydi"
-      - "CVSS ball faqat rang bilan beriladi"
-      - "Vektor faqat 3.1 uchun kerak"
+      - "9.2 noto'g'ri qiymat, chunki CVSS 4.0 shkalasida maksimal ball 9 ga teng"
+      - "Qaysi versiya va metrikalar bilan hisoblangani noma'lum, tekshirib bo'lmaydi"
+      - "CVSS natijasi raqam bilan emas, faqat Critical kabi daraja bilan beriladi"
+      - "Jiddiy kamchilik yo'q: vektor faqat 3.1 ballari uchun talab qilinadi, 4.0 da emas"
     answer: 1
     explain: "3.1 va 4.0 ballari bir xil shkalada bo'lsa ham boshqacha hisoblanadi. Vektor va versiya (4.0 da nomenklatura, masalan CVSS-BT) bo'lmasa, raqam izohsiz."
   - q: "CVSS-B 9.8 bo'lgan zaiflik ichki, izolyatsiyalangan laboratoriya serverida. To'g'ri talqin?"
     options:
-      - "Xavf 9.8, hozir tuzatilsin"
-      - "Ball 0 bo'ladi, chunki server ichki"
-      - "Base jiddiylikni bildiradi; muhitdagi xavf uchun Environmental, tahdid ma'lumoti va aktiv qiymati kerak"
-      - "CVSS ichki serverlarga qo'llanmaydi"
+      - "Xavf 9.8 ga teng: Base ball xavfning o'zi, shu sabab hozir tuzatish shart"
+      - "Ball 0 ga tushadi: internetdan ko'rinmaydigan serverda zaiflik xavf tug'dirmaydi"
+      - "Base jiddiylik; xavf uchun muhit, tahdid va aktiv qiymati kerak"
+      - "CVSS ichki serverlarga qo'llanmaydi, u faqat internetga ochiq tizimlar uchun"
     answer: 2
     explain: "FIRST hujjati CVSS-B xavfni o'lchamasligini va yakka o'zi xavf bahosiga ishlatilmasligi kerakligini ta'kidlaydi. Muhit metrikalari ballni o'zgartirishi mumkin, lekin avtomatik nolga tushirmaydi."
   - q: "3.1 da Scope Changed nimani bildiradi?"
     options:
-      - "Zaif komponentdagi ta'sir boshqa xavfsizlik chegarasidagi resurslarga o'tadi"
-      - "Zaiflik scope'dan tashqaridagi hostda"
-      - "Mijoz scope'ni o'zgartirgan"
-      - "Hujum faqat tarmoqdan mumkin"
+      - "Ta'sir zaif komponentdan boshqa xavfsizlik chegarasiga o'tadi"
+      - "Zaiflik kelishilgan engagement scope'idan tashqaridagi hostda topilgan"
+      - "Mijoz test davomida scope'ni o'zgartirgan va ball shunga qarab qayta hisoblangan"
+      - "Hujum tarmoq orqali bajariladi, lokal kirish talab etilmaydi"
     answer: 0
     explain: "CVSS'dagi Scope engagement scope'i emas. Changed bo'lsa formulada Impact boshqacha hisoblanadi, umumiy ko'paytuvchi 1.08 qo'llanadi va PR vaznlari o'zgaradi."
   - q: "4.0 da `AT:P` qachon qo'yiladi?"
     options:
-      - "Hujumchi parol bilishi kerak bo'lganda"
-      - "Hujumdan foydalanuvchi fayl ochishi kerak bo'lganda"
-      - "Zaiflik faqat patch qilinmagan versiyada bo'lganda"
-      - "Ekspluatatsiya uchun tizimning joylashuvi yoki ishlash holatiga bog'liq tashqi shart kerak bo'lganda"
+      - "Hujumchi exploit'ni ishga tushirishdan oldin parol bilan kirishi kerak bo'lganda"
+      - "Hujum ishlashi uchun foydalanuvchi yuborilgan faylni ochishi kerak bo'lganda"
+      - "Zaiflik faqat hali patch o'rnatilmagan eski versiyada mavjud bo'lib qolganda"
+      - "Tizim joylashuvi yoki ishlash holatiga bog'liq tashqi shart talab qilinganda"
     answer: 3
     explain: "AT (Attack Requirements) himoya mexanizmi emas, ishlash sharoitidan kelib chiqqan shartlar. Parol PR ga, foydalanuvchi ishtiroki UI ga tegishli."
   - q: "`E` metrikasi berilmasa (X), 4.0 hisobida nima bo'ladi?"
     options:
-      - "Ball nolga tushadi"
-      - "Eng yomon qiymat (Attacked) deb olinadi, ya'ni ball pasaymaydi"
-      - "PoC bor deb olinadi"
-      - "Ball hisoblanmaydi"
+      - "Ball nolga tushadi, chunki tahdid ma'lumoti kiritilmagan"
+      - "Eng yomon qiymat (Attacked) olinadi, ya'ni ball pasaymaydi"
+      - "Proof-of-Concept bor deb olinadi va ball biroz pasayadi"
+      - "Ball hisoblanmaydi, chunki `E` majburiy metrika sanaladi"
     answer: 1
     explain: "Threat ma'lumoti yo'q bo'lsa, 4.0 eng yomon holatni faraz qiladi. Ballni pasaytirish uchun dalil kerak."
   - q: "Ikki manba bitta CVE ga 9.3 va 7.8 ball berdi. Nima qilasiz?"
     options:
-      - "Yuqorisini olib, boshqasini o'chiraman"
-      - "O'rtacha 8.55 ni yozaman"
-      - "Vektorlarni solishtirib, farq qaysi metrikada ekanini topaman va tanlov sababini yozaman"
-      - "CVSS ishonchsiz, ball yozmayman"
+      - "Yuqorisini olaman va boshqasini o'chiraman: xavfsizlikda kattasi ishonchliroq"
+      - "Ikkalasining o'rtachasi 8.55 ni yozaman: shunda har ikki manba hisobga olinadi"
+      - "Vektorlarni solishtirib, farqni topaman va tanlov sababini yozaman"
+      - "Ball yozmayman: manbalar kelishmagan bo'lsa, CVSS'ga ishonib bo'lmaydi"
     answer: 2
     explain: "Ballar o'rtacha qilinmaydi. Farq metrikalarda ko'rinadi; muhitga mos vektor tanlanadi va qaysi manbadan olingani yoziladi."
 task:

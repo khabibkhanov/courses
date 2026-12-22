@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Sig'im 10, buyumlar (og'irlik, qiymat): (6, 30), (5, 24), (5, 24). Qiymat/og'irlik nisbati bo'yicha greedy nima beradi va nega?"
     options:
-      - "48: eng yaxshi nisbatli ikkita buyumni oladi"
-      - "30: eng yaxshi nisbatli buyumni (6, 30) olgach qolgan sig'im 4 va qolgan buyumlar sig'maydi, optimal esa 24 + 24 = 48"
-      - "54: hamma buyumni oladi"
-      - "24: eng kichik og'irlikni oladi"
+      - "48: nisbati eng yaxshi ikkita buyum olinib, sig'im to'ladi"
+      - "30: (6, 30) olingach qolgan 4 birlikka hech narsa sig'maydi"
+      - "54: nisbatlar yaqin, greedy (6, 30) va (5, 24) ni birga oladi"
+      - "24: greedy avval eng yengil buyumni olib, shunda to'xtaydi"
     answer: 1
-    explain: "Nisbatlar: 5, 4.8, 4.8. Greedy 5 nisbatli buyumni oladi, 4 birlik qoladi, ikkita 5 og'irlikli buyum sig'maydi: 30. Optimal yechim ikkita 5 og'irlikli buyum: 48. Buyumni bo'lib bo'lmasa, mahalliy yaxshi tanlov sig'imni isrof qilishi mumkin. Hamma buyum yig'indi og'irligi 16 > 10, shuning uchun uchinchi variant mumkin emas."
+    explain: "Nisbatlar: 5, 4.8, 4.8. Greedy 5 nisbatli buyumni oladi, 4 birlik qoladi, ikkita 5 og'irlikli buyum sig'maydi: 30. Optimal yechim ikkita 5 og'irlikli buyum: 48. Buyumni bo'lib bo'lmasa, mahalliy yaxshi tanlov sig'imni isrof qilishi mumkin. (6, 30) va (5, 24) birga 11 og'irlik beradi, bu 10 dan katta, shuning uchun 54 olib bo'lmaydi."
   - q: "Jadvalda dp[3][4] = 30 (buyumlar (2,12), (1,10), (3,20), sig'im 4). Bu qiymat qaysi ikki variantdan kattasi?"
     options:
-      - "dp[2][4] va dp[3][3] + 20"
-      - "dp[2][4] va dp[2][3] + 12"
-      - "dp[3][3] va dp[3][4 - 20]"
-      - "dp[2][4] = 22 va dp[2][4 - 3] + 20 = dp[2][1] + 20 = 30"
+      - "dp[2][4] va dp[3][3] + 20: o'z qatoridan"
+      - "dp[2][4] va dp[2][3] + 12: 1-buyum qayta"
+      - "dp[3][3] va dp[3][0] + 20: ikkovi 3-qator"
+      - "dp[2][4] = 22 va dp[2][1] + 20 = 30"
     answer: 3
     explain: "3-buyum (og'irlik 3, qiymat 20): olmasak dp[2][4] = 22, olsak sig'imdan 3 ayiramiz: dp[2][1] + 20 = 10 + 20 = 30. Katta 30. Buyumni olganda qator oldingi (i - 1) qator bo'lishi shart: bir xil buyumni ikki marta olmaslik uchun. dp[3][...] ga murojaat buyumni qayta olishni anglatardi."
   - q: "1D massivda (dp[w]) 0/1 knapsack uchun sig'im bo'yicha ichki sikl w ni chapdan o'ngga yuritsa nima bo'ladi?"
     options:
-      - "Buyum bir necha marta ishlatilishi mumkin bo'lib qoladi: dp[w - weight] allaqachon shu buyum bilan yangilangan"
-      - "Natija o'zgarmaydi, faqat tartib boshqacha"
-      - "Sikl cheksiz ishlaydi"
-      - "dp[0] noto'g'ri bo'ladi"
+      - "Bitta buyum bir necha marta ishlatilib ketishi mumkin"
+      - "Natija o'zgarmaydi, chunki har bir w baribir bir marta ko'riladi"
+      - "Sikl cheksiz ishlaydi, chunki w - weight qayta-qayta oshib boradi"
+      - "dp[0] ustidan yoziladi va hamma sig'imlar noto'g'ri boshlanadi"
     answer: 0
     explain: "Chapdan o'ngga yursak dp[w - weight] shu buyum qo'shilgan yangi qiymat bo'lib bo'lgan bo'ladi. Misol: bitta (3, 10) buyum, sig'im 9: to'g'ri javob 10, xato sikl 30 beradi (buyum uch marta). Bu aynan 70-darsdagi unbounded knapsack. O'ngdan chapga yursak dp[w - weight] hali oldingi qator qiymatida."
   - q: "n = 100 buyum, sig'im W = 10^9. O(n * W) DP haqida to'g'ri xulosa qaysi?"
     options:
-      - "O(n * W) polinomial, shuning uchun tez ishlaydi"
-      - "n = 100 kichik, shuning uchun muammo yo'q"
-      - "Vaqt W qiymatiga chiziqli, ya'ni W ning yozuv uzunligiga (bitlar soniga) nisbatan eksponensial: 10^11 amal va ulkan xotira kerak, bu DP yaramaydi"
-      - "W bo'yicha binary search qo'llab O(n log W) ga tushirish mumkin"
+      - "O(n * W) polinomial, shuning uchun har qanday W da tez ishlaydi"
+      - "n = 100 kichik: vaqtni buyumlar soni belgilaydi, muammo bo'lmaydi"
+      - "Vaqt W ga proporsional: 10^11 amal va ulkan xotira, bu DP yaramaydi"
+      - "W bo'yicha binary search qo'llab, vaqtni O(n log W) ga tushirsa bo'ladi"
     answer: 2
     explain: "Bu psevdopolinomial murakkablik (3-dars): W ni yozish uchun log W bit kerak, algoritm esa W ga proporsional. 100 * 10^9 = 10^11 amal va W + 1 uzunlikdagi massiv amalda mumkin emas. Binary search DP jadvalining o'lchamini kamaytirmaydi. Bunday kirishlarda boshqa yondashuv kerak (masalan, qiymatlar kichik bo'lsa, qiymat bo'yicha DP)."
   - q: "Aniq sig'imni to'ldiruvchi variantda (rukzak to'liq to'lishi shart) 1D massiv qanday boshlanadi?"
     options:
-      - "Hamma kataklar 0"
-      - "dp[0] = 0, qolganlari -Infinity (yoki yetib bo'lmaydigan belgi)"
-      - "Hamma kataklar Infinity"
-      - "dp[W] = 0, qolganlari -Infinity"
+      - "Hamma katak 0: bo'sh rukzak har qanday w ni to'ldiradi"
+      - "dp[0] = 0, qolganlari -Infinity (hali yetib bo'lmaydi)"
+      - "Hamma katak Infinity, dp[0] ham: max uni kamaytiradi"
+      - "dp[W] = 0, qolganlari -Infinity: to'ldirish W dan boshlanadi"
     answer: 1
     explain: "'Ko'pi bilan w' ta'rifida hamma kataklar 0 bilan boshlanadi: hech narsa olmaslik ham ruxsat. 'Aniq w' ta'rifida faqat bo'sh rukzak (w = 0) yetib boriladigan holat, shuning uchun dp[0] = 0 va qolgan sig'imlar hali yetib bo'lmaydi (-Infinity). Javob dp[W], agar -Infinity bo'lsa to'liq to'ldirish mumkin emas."
   - q: "[1, 1, 4] massivini yig'indilari teng ikki qismga bo'lish mumkinmi, va uni jami yig'indi juft ekanligini tekshirish bilan hal qilish yetadimi?"
     options:
-      - "Mumkin, juft yig'indi yetarli"
-      - "Mumkin emas, chunki yig'indi toq"
-      - "Mumkin emas: yig'indi 6 juft, lekin 3 hosil qiluvchi qism to'plam yo'q; juftlik zarur, yetarli emas"
-      - "Mumkin: 1 + 1 + 4 = 6 va 6 / 2 = 3"
+      - "Mumkin: jami yig'indi juft bo'lsa, shuning o'zi yetarli"
+      - "Mumkin emas: jami yig'indi toq, buni darhol ko'rish mumkin"
+      - "Mumkin emas: 6 juft bo'lsa ham, 3 beradigan qism to'plam yo'q"
+      - "Mumkin: 1 + 1 + 4 = 6 va 6 / 2 = 3, demak ikki qism teng"
     answer: 2
     explain: "Yig'indi 6 juft, target = 3. Qism to'plamlar yig'indisi: 0, 1, 2, 4, 5, 6: 3 yo'q. Juftlik zarur shart: toq bo'lsa darhol mumkin emas. Yetarli emas: qolgan ishni subset sum DP bajaradi. Starterdagi 'juft bo'lsa true' aynan shu xatoni qiladi."
 task:

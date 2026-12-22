@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Node.js jarayoni `while (true) {}` siklga kirdi. Boshqa jarayonlar va ssh ishlashda davom etmoqda. Kernel CPU'ni qanday qaytarib oladi?"
     options:
-      - "Node.js'ning o'zi vaqti-vaqti bilan CPU'ni kernel'ga beradi (cooperative)"
-      - "Kernel faqat jarayon system call chaqirganda boshqaruvni oladi"
-      - "Har jarayonga alohida fizik yadro ajratilgan"
-      - "Timer interrupt'i davriy ravishda protsessorni kernel mode'ga o'tkazadi va scheduler jarayonni to'xtatib boshqasini tanlashi mumkin"
+      - "Node.js'ning o'zi vaqti-vaqti bilan CPU'ni kernel'ga qaytaradi, chunki V8 cooperative ishlaydi"
+      - "Kernel jarayon system call chaqirishini kutadi: sikldagi JavaScript vaqti-vaqti bilan chaqiradi"
+      - "Har jarayonga alohida fizik yadro ajratiladi, shuning uchun sikl boshqalarga xalaqit bermaydi"
+      - "Timer interrupt'i CPU'ni kernel'ga o'tkazadi va scheduler boshqa jarayonni tanlay oladi"
     answer: 3
     explain: "Sikl ichida system call yo'q, shuning uchun jarayon o'zi kernel'ga o'tmaydi. Lekin apparat timer'i har tick'da (bu kernel'da `CONFIG_HZ=250`, ya'ni 4 ms) interrupt beradi, protsessor kernel handler'iga o'tadi va scheduler preempt qilishi mumkin. Hamkorlikka tayanadigan tizim (cooperative) bitta jarayon bilan butunlay muzlab qolar edi."
   - q: "Kubernetes'da pod `Exit Code: 139` bilan qayta ishga tushdi. Bu kod haqida to'g'ri xulosa qaysi?"
     options:
-      - "Xotira limiti oshgani uchun OOM killer o'ldirdi (SIGKILL)"
-      - "Jarayon SIGSEGV (11) signalidan o'ldi: 128 + 11 = 139. Odatda yaroqsiz xotira murojaati (CPU exception), keyin kernel signal yubordi"
-      - "Ilova o'zi `process.exit(139)` chaqirgan, signal bo'lishi shart emas"
-      - "Docker daemon konteynerni to'xtatgan"
+      - "Xotira limiti oshgani uchun OOM killer jarayonni SIGKILL bilan o'ldirgan: 128 + 11 = 139"
+      - "Jarayon SIGSEGV (11) signalidan o'lgan: 128 + 11 = 139, odatda yaroqsiz xotira"
+      - "Ilova o'zi `process.exit(139)` chaqirgan: 128 dan katta kodlar signalga aloqador bo'lmaydi"
+      - "Docker daemon konteynerni `docker stop` bilan to'xtatgan: SIGTERM (11) uchun 128 + 11 = 139"
     answer: 1
-    explain: "Shell va konteyner runtime'lari signalli o'limni 128 + signal raqami bilan ko'rsatadi: SIGSEGV 11, demak 139; SIGKILL 9, demak 137 (OOM killer odatda shunday ko'rinadi). Birinchi variant 137 ga to'g'ri keladi. Aniq sabab (yaroqsiz manzil, stack overflow, native addon xatosi) core dump yoki `strace` bilan aniqlanadi."
+    explain: "Shell va konteyner runtime'lari signalli o'limni 128 + signal raqami bilan ko'rsatadi: SIGSEGV 11, demak 139; SIGKILL 9, demak 137. OOM killer SIGKILL yuboradi, shuning uchun u odatda 139 emas, 137 bo'lib ko'rinadi. Aniq sabab (yaroqsiz manzil, stack overflow, native addon xatosi) core dump yoki `strace` bilan aniqlanadi."
   - q: "Quyidagilardan qaysi biri jarayon bajarayotgan instruksiyadan kelib chiqmaydi, ya'ni asinxron?"
     options:
-      - "Nolga bo'lish (divide error)"
-      - "`write` system call'i uchun `syscall` instruksiyasi"
-      - "Tarmoq kartasiga paket kelgani uchun beriladigan interrupt"
+      - "Nolga bo'lish instruksiyasidan kelib chiqadigan divide error"
+      - "`write` uchun bajariladigan `syscall` instruksiyasining o'zi"
+      - "Tarmoq kartasiga paket kelganda beriladigan interrupt"
       - "Mavjud bo'lmagan manzilga murojaatdagi page fault"
     answer: 2
     explain: "System call va exception jarayonning o'zi bajarayotgan instruksiya natijasi (sinxron): instruksiyani almashtirsangiz, hodisa ham yo'qoladi. Interrupt tashqi hodisa (qurilma, timer, boshqa yadro): u istalgan instruksiya orasida kelishi mumkin va hozir ishlayotgan jarayonga aloqasi bo'lmasligi mumkin."
   - q: "Dastur `0x7f...` manziliga murojaat qildi, sahifa hali fizik xotiraga bog'lanmagan. Natijada page fault bo'ldi va dastur ishlashda davom etdi. Bu qanday mumkin?"
     options:
-      - "Page fault - exception, lekin har doim xato emas: manzil jarayonning yaroqli xotira sohasiga kirsa kernel sahifani bog'laydi (demand paging, copy-on-write) va instruksiyani qayta bajartiradi; faqat yaroqsiz manzil SIGSEGV beradi"
-      - "Page fault hech qachon dastur ishlashiga ta'sir qilmaydi, kernel uni e'tiborsiz qoldiradi"
-      - "Kernel har page fault'da jarayonni o'ldiradi, davom etish mumkin emas"
-      - "Page fault faqat user mode'da bo'ladi va kernel mode'da bo'lmaydi"
+      - "Page fault doim ham xato emas: manzil yaroqli bo'lsa, kernel sahifani bog'lab davom ettiradi"
+      - "Page fault dasturga ta'sir qilmaydi: kernel uni e'tiborsiz qoldirib, instruksiyani o'tkazib yuboradi"
+      - "Kernel page fault'da SIGSEGV yuboradi, dastur esa uni o'zi ushlab, sahifani o'zi bog'lab oladi"
+      - "Page fault'ni protsessor o'zi hal qiladi: sahifani bog'laydi va kernel'ga umuman o'tish bo'lmaydi"
     answer: 0
     explain: "Exception - protsessorning kernel'dan yordam so'rashi. Kernel manzilni jarayonning xotira sohalari bilan solishtiradi: soha yaroqli bo'lsa sahifani yaratib bog'laydi va ko'rsatma qayta bajariladi (dastur sezmaydi), yaroqsiz bo'lsa SIGSEGV yuboradi. Kernel mode'da ham page fault bo'ladi (masalan, user buferiga nusxalashda). 40-darsda batafsil."
   - q: "Ikki snapshot orasida (2 soniya) CPU1 uchun `/proc/interrupts` dagi `LOC` ustuni 506 ga oshdi. `CONFIG_HZ=250`. Bu nimani bildiradi?"
     options:
-      - "CPU1 da 506 ta disk operatsiyasi bo'ldi"
-      - "Tarmoq kartasi 253 paket/s oldi"
-      - "Jarayon 506 ta system call chaqirdi"
-      - "Local timer interrupt (scheduling tick) CPU1 da 250/s atrofida keldi: bu band yadroda kutiladigan tezlik"
+      - "CPU1 da 506 ta disk operatsiyasi tugagan: `LOC` lokal disk interrupt'larini sanaydi"
+      - "Tarmoq kartasi CPU1 ga sekundiga 253 ta paket yetkazgan: `LOC` local network interrupt'i"
+      - "Jarayon CPU1 da sekundiga 253 ta system call chaqirgan: har biri `LOC` ga bitta qo'shiladi"
+      - "Local timer interrupt CPU1 da 250/s atrofida kelgan: bu band yadro uchun kutilgan tezlik"
     answer: 3
     explain: "`LOC` - local timer interrupts, har yadroning o'z timer'i. 506 / 2 s = 253/s, `HZ=250` ga mos. Disk va tarmoq interrupt'lari alohida qatorlarda (masalan `virtio...`). System call'lar `/proc/interrupts` da ko'rinmaydi: ular interrupt emas."
   - q: "`vmstat 1` da `in` 3664 va `cs` 5657. Bu ustunlar haqida to'g'ri gap qaysi?"
     options:
-      - "`in` - sekundiga kirish-chiqish operatsiyalari, `cs` - kesh o'qishlari"
-      - "`in` - o'sha soniyadagi interrupt'lar soni (timer'ni ham o'z ichiga oladi), `cs` - context switch'lar soni; user mode'dan kernel'ga o'tish va qaytish o'z-o'zidan context switch emas"
-      - "`in` va `cs` bir xil narsa, faqat nomi boshqa"
-      - "`cs` - system call'lar soni, `in` - signal'lar soni"
+      - "`in` - sekundiga kirish operatsiyalari soni, `cs` - kesh'dan o'qishlar soni, ikkalasi I/O ko'rsatkichi"
+      - "`in` - interrupt'lar (timer ham), `cs` - context switch'lar; oddiy mode switch `cs` ga kirmaydi"
+      - "`in` va `cs` bir hodisani ikki tomondan sanaydi: har bir interrupt albatta bitta context switch"
+      - "`cs` - system call'lar soni: har bir kernel mode'ga o'tish bitta context switch deb hisoblanadi"
     answer: 1
     explain: "`in` - interrupts per second, `cs` - context switches per second (`man vmstat`). Mode switch (user -> kernel -> yana o'sha jarayon) context switch'dan arzonroq va u hisoblanmaydi; context switch esa kernel boshqa jarayonga o'tganda sanaladi (33-dars)."
 task:

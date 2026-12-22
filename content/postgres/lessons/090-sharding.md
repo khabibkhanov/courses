@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Mijozlar (tenant) bo'yicha sharding qilingan tizimda so'rovda tenant_id bor. So'rov qanday bajariladi?"
     options:
-      - "Hamma shard'ga yuboriladi, natijalar birlashtiriladi"
-      - "Shard kaliti ma'lum bo'lgani uchun so'rov bitta shard'ga yo'naltiriladi"
-      - "So'rov rad etiladi"
-      - "So'rov coordinator'da to'liq bajariladi"
+      - "So'rov hamma shard'ga yuboriladi va natijalar router'da birlashtirib qaytariladi"
+      - "Shard kaliti ma'lum, shuning uchun so'rov bitta shard'ga yo'naltiriladi"
+      - "So'rov rad etiladi, chunki shard kaliti bo'yicha filtrlash butunlay taqiqlangan"
+      - "So'rov coordinator'ning o'zida bajarilib, shard'lar o'qilmaydi"
     answer: 1
     explain: "Shard kaliti (tenant_id) shard'ni belgilaydi. Kalit so'rovda bo'lsa router bitta shard'ni tanlaydi. Kalitsiz so'rov (fan-out) hamma shard'ga yuboriladi. Laboratoriyada hash-partition bilan shu farqni EXPLAIN'da ko'ramiz."
   - q: "postgres_fdw orqali ikki foreign server'ga yozuvchi lokal tranzaksiya COMMIT qilinadi. Hujjat bo'yicha nima kafolatlanadi?"
     options:
-      - "Ikki fazali commit: ikkala server atomik commit qiladi"
-      - "Hech narsa: ikkala remote avtomatik rollback bo'ladi"
-      - "Remote tranzaksiyalar lokal tranzaksiya commit bo'lganda ketma-ket commit qilinadi; ikki fazali commit (PREPARE) qo'llab-quvvatlanmaydi, shuning uchun nosozlik yarim commit'ga olib kelishi mumkin"
-      - "Faqat birinchi server commit qilinadi"
+      - "Ikki fazali commit ishlaydi: ikkala server o'zgarishni atomik commit qiladi"
+      - "Bitta serverda xato chiqsa, ikkinchisidagi commit avtomatik qaytariladi"
+      - "Remote commit'lar ketma-ket bajariladi, 2PC yo'q: yarim commit mumkin"
+      - "Faqat birinchi server commit qiladi, ikkinchisi esa rad etiladi"
     answer: 2
     explain: "Hujjat ochiq aytadi: postgres_fdw remote tranzaksiyani two-phase commit uchun tayyorlashni qo'llab-quvvatlamaydi. Remote tranzaksiyalar lokal commit/abort paytida tugatiladi. Agar bitta remote commit qilib, ikkinchisida xato bo'lsa, ma'lumot nomuvofiq qolishi mumkin. Cross-shard atomiklik uchun ilova yoki boshqa mexanizm kerak."
   - q: "Quyidagi qaysi holat sharding uchun yomon shard kaliti?"
@@ -38,26 +38,26 @@ quiz:
     explain: "Vaqt bo'yicha range shard'da hamma yangi yozuv bitta (oxirgi) shard'ga tushadi: hotspot. Yaxshi kalit tekis taqsimlaydi va so'rovlarda tez-tez uchraydi. UUID tekis taqsimlaydi, lekin kalit bo'yicha so'rov bo'lmasa har so'rov fan-out bo'ladi; bu ham yomon, lekin vaqt kaliti kabi yozuvni bitta joyga to'plamaydi."
   - q: "Citus kabi tizimda reference jadval nima?"
     options:
-      - "Hamma node'da to'liq nusxasi bor kichik jadval (masalan, mamlakatlar ro'yxati): distributed jadval bilan join lokal bajarilishi uchun"
-      - "Faqat coordinator'da saqlanadigan jadval"
-      - "Hash bo'yicha bo'lingan katta jadval"
-      - "Arxiv jadvali"
+      - "Hamma node'da to'liq nusxasi bor jadval: join lokal bajariladi"
+      - "Faqat coordinator'da saqlanadigan va join'da ishlatilmaydigan jadval"
+      - "Hash bo'yicha shard'larga bo'lingan, join'ning asosiy katta jadvali"
+      - "Eski qatorlar ko'chiriladigan, faqat o'qiladigan arxiv jadvali"
     answer: 0
     explain: "Reference jadval hamma worker'ga to'liq nusxalanadi, shuning uchun u distributed jadval bilan join qilinganda shard'lar orasida ma'lumot almashinuvi kerak emas. Bu Citus'ning umumiy g'oyasi; aniq amalga oshirish tafsilotlari Citus hujjatida."
   - q: "postgres_fdw'da foreign table ustida WHERE shartli SELECT bajariladi. Remote server nima oladi?"
     options:
-      - "Har doim to'liq jadval so'rovi, filtr lokal bajariladi"
-      - "Shart remote'ga yuboriladi, agar u built-in turlar, IMMUTABLE operator va funksiyalardan iborat bo'lsa; yuborilgan so'rovni EXPLAIN VERBOSE ko'rsatadi"
-      - "Hech qachon shart yuborilmaydi"
-      - "Faqat INSERT yuboriladi"
+      - "To'liq jadval so'rovini: WHERE sharti doim lokal serverda qo'llanadi"
+      - "Shartni ham, agar u built-in va IMMUTABLE elementlardan iborat bo'lsa"
+      - "Har qanday shartni, jumladan VOLATILE funksiyalarni ham o'zgarishsiz oladi"
+      - "SELECT emas, butun jadvalni ko'chiruvchi COPY buyrug'ini oladi"
     answer: 1
     explain: "postgres_fdw xavfsiz deb hisoblangan shartlarni (built-in turlar, immutable operator va funksiyalar) remote serverga yuboradi. Qolgan filtr lokal bajariladi va ko'proq qator tarmoq orqali keladi. Haqiqiy remote so'rovni EXPLAIN VERBOSE'dagi Remote SQL ko'rsatadi."
   - q: "Hash bo'yicha 4 shard'ga bo'lingan jadvalga yangi 5-shard qo'shish kerak. Asosiy qiyinchilik nima?"
     options:
-      - "Hech qanday: yangi shard bo'sh holda qo'shiladi"
-      - "PostgreSQL buni avtomatik qiladi"
-      - "Faqat indekslarni qayta qurish kerak"
-      - "Hash natijasi modulus bo'yicha hisoblangani uchun modulus o'zgarsa ko'p qatorning shard'i o'zgaradi va ma'lumotni qayta taqsimlash (resharding) kerak"
+      - "Qiyinchilik yo'q: yangi shard bo'sh qo'shiladi, eski qatorlar joyida topiladi"
+      - "PostgreSQL qatorlarni o'zi qayta taqsimlaydi, faqat yozuv sekinlashadi"
+      - "Qatorlar joyida qoladi, faqat indekslarni qayta qurish kerak"
+      - "Modulus o'zgarsa ko'p qatorning shard'i o'zgaradi: resharding kerak"
     answer: 3
     explain: "Oddiy hash modulus sxemasida shard soni o'zgarsa qatorlarning katta qismi boshqa shard'ga tushadi. Shuning uchun resharding qimmat va rejalashtirilishi kerak; ko'pgina tizimlar boshidan ko'proq mantiqiy shard yaratib ularni node'lar orasida ko'chiradi (rebalancing)."
 task:

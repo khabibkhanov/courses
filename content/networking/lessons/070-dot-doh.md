@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "Ofis Wi-Fi'sida barcha xodimlar DNS so'rovini UDP 53 orqali yuboradi. Router egasi (yoki yo'ldagi har qanday qurilma) bu trafikda nimani ko'ra oladi?"
     options:
-      - "Faqat so'rov yuborgan IP manzilni, nomlar esa shifrlangan bo'ladi"
-      - "Har so'rovdagi QNAME va turini, javobdagi manzillarni; DNS xabari ochiq matn, shuning uchun HTTPS ishlatilgan sayt uchun ham nom oshkor bo'ladi"
-      - "Faqat javob xabarini, so'rov esa UDP bo'lgani uchun ushlanmaydi"
-      - "Faqat NXDOMAIN javoblarini"
+      - "So'rov yuborgan IP manzilni, nomlar esa DNS xabarida shifrlangan bo'ladi"
+      - "So'rovdagi nom va turni, javobdagi manzillarni ham: DNS xabari ochiq matn"
+      - "Faqat javob xabarini: so'rov UDP'da ulanishsiz ketgani uchun uni ushlab bo'lmaydi"
+      - "HTTPS saytlar nomi yashirin qoladi: faqat HTTP saytlarning nomlari ko'rinadi"
     answer: 1
     explain: "Klassik DNS'da hech narsa shifrlanmaydi: so'rov va javob UDP 53 da to'liq o'qiladi (darsdagi ushlashda api.example.com tshark'da o'qildi). TLS sahifa mazmunini yashiradi, lekin nom avval DNS orqali ochiq ketgan bo'ladi. UDP bo'lishi ushlashga to'sqinlik qilmaydi."
   - q: "Darsdagi DoT ushlashida DNS so'rovining nomi baytlar ichida topilmadi, lekin kuzatuvchi baribir bir narsani ishonch bilan aytishi mumkin. Qaysi?"
     options:
-      - "Qaysi nom so'ralgani, chunki TLS 1.3 faqat javobni shifrlaydi"
-      - "Hech narsa: DoT trafigi oddiy HTTPS'dan farq qilmaydi"
-      - "Mijoz 853 portidagi serverga TLS ulanishi ochgani, ulanish vaqti va xabarlar o'lchami; ya'ni DNS ishlatilayotganini, lekin nomni emas"
-      - "Resolver javobida qaysi IP qaytganini"
+      - "So'ralgan nomni, chunki TLS 1.3 faqat javobni shifrlaydi, so'rov nomi ochiq ketadi"
+      - "Hech narsani: DoT trafigini oddiy HTTPS ulanishlaridan ajratib bo'lmaydi"
+      - "853-portga TLS ulanishi borligini, vaqti va o'lchamini, lekin so'ralgan nomni emas"
+      - "Resolver javobida qaysi IP manzil qaytganini, chunki javob qismi ochiq qoladi"
     answer: 2
     explain: "Port 853 DoT uchun ajratilgan, shuning uchun DNS trafigi ekani ko'rinib turadi; mazmun esa TLS ichida. O'lcham va vaqt orqali ma'lumot sizishi mumkin (RFC 7858 8-bo'lim, padding RFC 7830). DoH esa 443 da boshqa HTTPS bilan aralashadi, shuning uchun u bilan solishtirganda DoT'ni ajratish oson."
   - q: "DoH GET so'rovlarida mijoz DNS ID'ni 0 qilib yuborishi nega tavsiya etiladi?"
     options:
-      - "ID=0 bo'lsa server so'rovni tezroq qayta ishlaydi"
-      - "GET URL'ning ichida base64url'dagi xabar bor, ID ham URL'ga kiradi: har so'rovda tasodifiy ID bo'lsa bir xil savol har safar boshqa URL bo'ladi va HTTP kesh ishlamaydi"
-      - "HTTP/2 stream raqami ID vazifasini bajaradi, DNS ID'ga hojat yo'q va u xavfsizlik uchun nol qilinadi"
-      - "ID=0 DNSSEC validatsiyasi uchun shart"
+      - "ID=0 bo'lsa server so'rovni holat saqlamay qayta ishlaydi va javobni tezlashtiradi"
+      - "ID URL'ga kiradi: tasodifiy bo'lsa, URL har safar boshqa bo'lib, kesh ishlamaydi"
+      - "HTTP/2 stream raqami DNS ID'ni almashtiradi va tasodifiy ID unga zid keladi"
+      - "ID=0 DNSSEC validatsiyasi uchun shart, aks holda imzo tekshiruvidan o'tmaydi"
     answer: 1
     explain: "Kesh kaliti URL: bir xil savol bir xil URL bo'lishi kerak. HTTPS ichida ID'ni taxmin qilib soxta javob yuborish mumkin emas (TLS himoya qiladi), shuning uchun UDP'dagidek tasodifiy ID kerak emas. Tezlikka va DNSSEC'ga ID'ning aloqasi yo'q; stream raqami esa HTTP qatlamining o'z mexanizmi."
   - q: "Mijoz DoT'ni 'opportunistic' profilda sozlagan. Resolver sertifikati tekshiruvdan o'tmadi (yoki 853 port yopiq). Nima bo'lishi mumkin va bu nimani anglatadi?"
     options:
-      - "Mijoz baribir ulanadi yoki oddiy UDP 53 ga qaytadi; shuning uchun faol hujumchi (yoki oddiy port bloklash) shifrlashni o'chira oladi va profil faqat passiv kuzatuvdan himoya qiladi"
-      - "Mijoz ulanishni uzadi va DNS ishlamay qoladi, chunki TLS xatosi har doim fatal"
-      - "Resolver sertifikatini avtomatik yangilaydi"
-      - "Mijoz so'rovni DoH orqali qayta yuboradi"
+      - "Baribir ulanishi yoki UDP 53 ga qaytishi mumkin: hujumchi shifrlashni o'chira oladi"
+      - "Ulanishni uzadi va DNS ishlamay qoladi, chunki har qanday TLS xatosi fatal sanaladi"
+      - "Resolver'dan yangi sertifikat so'raydi va u kelmaguncha so'rovlarni navbatda ushlaydi"
+      - "So'rovni DoH orqali qayta yuboradi: fallback faqat boshqa shifrlangan kanalga bo'ladi"
     answer: 0
     explain: "Opportunistic profilda maqsad 'imkon bo'lsa shifrlash': autentifikatsiya majburiy emas va fallback ruxsat etiladi. Strict profil (RFC 8310) shifrlangan va autentifikatsiyalangan ulanishni talab qiladi, uni bajarib bo'lmasa so'rov yuborilmaydi: narxi - resolver ishlamasa DNS ham ishlamaydi."
   - q: "DoT/DoH yoqildi. Qaysi bayonot to'g'ri?"
     options:
-      - "Endi hech kim qaysi nomlar so'ralganini bilmaydi"
-      - "Faqat stub va recursive resolver orasidagi bo'lak himoyalanadi; recursive resolver hamma so'rovni ko'radi, autoritativ serverlar esa resolver IP manzilini va (minimisatsiya bo'lmasa) to'liq nomni ko'radi"
+      - "Endi hech kim, resolver operatori ham, qaysi nomlar so'ralganini bila olmaydi"
+      - "Faqat stub va resolver orasi himoyalanadi; resolver so'rovlarni ko'radi"
       - "Resolver va autoritativ serverlar orasidagi bo'lak ham avtomatik shifrlanadi"
       - "DoH javoblarni DNSSEC kabi imzolaydi, shuning uchun keshni zaharlab bo'lmaydi"
     answer: 1
     explain: "DoT/DoH stub va recursive orasidagi oxirgi bo'lakni himoyalaydi. Resolver operatori hamma narsani ko'radi, shuning uchun kimga ishonish muhim. Resolver -> autoritativ bo'lak bu darsdagi mexanizmlar bilan shifrlanmaydi. Transport himoyasi javob mazmunining imzosi emas (RFC 8484 xavfsizlik bo'limi: DNSSEC alohida)."
   - q: "Resolver a.b.example.org. ni QNAME minimisation bilan hal qilmoqda va hozir example.org. zonasi serveriga so'rov yuboryapti. Serverga qaysi nom boradi?"
     options:
-      - "a.b.example.org., chunki autoritativ serverga to'liq nom kerak"
-      - "org., chunki minimisatsiya faqat TLD'ni yuboradi"
-      - "example.org., chunki zona nomining o'zi so'raladi"
-      - "b.example.org.: zonadan bitta label ortiq; server uni o'zida kesim yo'qligini aytsa, keyingi qadamda to'liq nom yuboriladi"
+      - "a.b.example.org.: autoritativ serverga doim to'liq nom yuboriladi"
+      - "org.: minimisatsiyada har bir serverga faqat TLD label'i yuboriladi"
+      - "example.org.: serverga faqat o'z zonasining nomi yuborilib, referral so'raladi"
+      - "b.example.org.: zonadan bitta label ortiq nom; to'liq nom so'nggi qadamda"
     answer: 3
     explain: "RFC 9156 algoritmi har serverga zonasidan bitta label ortiq nom yuboradi. Root'ga org., org serveriga example.org., example.org serveriga b.example.org. boradi; faqat oxirgi qadamda to'liq nom va asl tur ketadi. Shu tufayli root va TLD serverlari to'liq nomni ko'rmaydi."
   - q: "Production'da DoH'ni brauzer ichida yoqish korporativ tarmoqda qanday muammo berishi mumkin?"
     options:
-      - "DoH UDP ishlatgani uchun firewall uni o'tkazmaydi"
-      - "Brauzer tizim resolver'ini chetlab, o'zining DoH serveriga boradi: ichki nomlar (split-horizon, Kubernetes service nomlari) hal bo'lmaydi va tarmoqdagi DNS siyosati va monitoring ishlamay qoladi"
-      - "DoH faqat IPv6 bilan ishlaydi"
-      - "DoH javoblari 512 baytdan oshmaydi"
+      - "DoH UDP 443 dan boshqa yo'l bilmaydi, firewall esa uni o'tkazmay, DNS to'xtaydi"
+      - "Tizim resolver'i chetlanadi: ichki nomlar va tarmoq DNS siyosati ishlamay qoladi"
+      - "DoH resolver'lari faqat IPv6 manzil qaytaradi, IPv4 ichki servislar ochilmaydi"
+      - "DoH javobi 512 baytdan oshmaydi, korporativ zonadagi katta javoblar qirqiladi"
     answer: 1
     explain: "DoH 443 da oddiy HTTPS kabi ketadi va ilova darajasida sozlanadi, shuning uchun tizim yoki tarmoq resolver'idan mustaqil qaror qabul qiladi. Ichki zonalarni faqat ichki resolver biladi. Qolgan variantlar noto'g'ri: DoH TCP ustidagi HTTPS, javob hajmi HTTP orqali cheklanmaydi."
 task:

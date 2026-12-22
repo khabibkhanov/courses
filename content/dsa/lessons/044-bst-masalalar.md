@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "isValid(node) faqat node.left.key < node.key < node.right.key ni (va bolalar uchun xuddi shu tekshiruvni rekursiv) tekshiradi. Qaysi daraxt uchun xato 'true' beradi?"
     options:
-      - "Ildiz 5, chap bolasi 9"
-      - "Ildiz 5, o'ng bolasi 8, 8 ning chap bolasi 4"
-      - "Faqat bitta tugundan iborat daraxt"
-      - "Ildiz 5, chap bolasi 3, o'ng bolasi 8"
+      - "Ildiz 5, chap bolasi 9: chap bola otadan katta bo'lgan hol"
+      - "Ildiz 5, o'ng bolasi 8, 8 ning chap bolasi 4 bo'lgan daraxt"
+      - "Faqat bitta tugundan iborat, bolalari umuman yo'q daraxt"
+      - "Ildiz 5, chap bolasi 3, o'ng bolasi 8 bo'lgan oddiy daraxt"
     answer: 1
     explain: "8 ning chap bolasi 4: 4 < 8 mahalliy shart bajarilgan, lekin 4 ildiz 5 ning o'ng qism daraxtida, demak 5 dan katta bo'lishi kerak edi. BST xossasi butun qism daraxt haqida: ajdodlarning cheklovlari pastga uzatilishi kerak. Birinchi daraxtda 9 > 5 mahalliy shartning o'zida topiladi."
   - q: "Chegaralar bilan validatsiyada (lo, hi) oraliq beriladi. Tugun 8 uchun oraliq (5, null) (null = cheklov yo'q). Uning chap bolasi qaysi oraliq bilan tekshiriladi?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Chap bola 8 dan kichik bo'lishi kerak (yuqori chegara 8), ildiz 5 ning o'ng qism daraxtida bo'lgani uchun 5 dan katta bo'lishi kerak (quyi chegara 5 saqlanadi). Otaning o'z oralig'i bir tomondan qisqaradi, ikkinchi chegara o'zgarmay uzatiladi."
   - q: "BST'dan k-chi eng kichik kalitni iterativ inorder bilan, k-chi chiqarishda to'xtab topamiz. Vaqt murakkabligi?"
     options:
-      - "O(h + k): eng kichikka tushish uchun h, keyin k ta chiqarish"
-      - "O(n) doim, chunki inorder butun daraxtni ko'radi"
-      - "O(log k)"
-      - "O(k log n) har bir kalit uchun yangi qidiruv"
+      - "O(h + k): h qadam tushib, k ta olamiz"
+      - "O(n): inorder doim butun daraxtni ko'radi"
+      - "O(log k): k har qadamda ikkiga bo'linadi"
+      - "O(k log n): har kalitga yangi qidiruv kerak"
     answer: 0
     explain: "Stack'ni to'ldirish chapga h qadam, keyin har bir chiqarish va o'ngga o'tish jami k ta tugunga xizmat qiladi (har tugun ko'pi bilan bir marta kirib bir marta chiqadi, k tadan keyin to'xtaymiz). k kichik bo'lsa tez, k = n bo'lsa O(n). Darsdagi tajribada n = 100 000, k = 10 uchun 21 ta tugun ko'rildi, hamma tugunni massivga yig'ish esa 100 000."
   - q: "Har tugunda qism daraxt o'lchami (size) saqlanadi. Tugunning chap qism daraxti o'lchami 3, k = 5. Qayerdan davom etamiz?"
     options:
-      - "Chap qism daraxtda, k = 5 bilan"
-      - "Javob shu tugun"
-      - "O'ng qism daraxtda, k = 1 bilan (5 - 3 - 1)"
-      - "O'ng qism daraxtda, k = 5 bilan"
+      - "Chap qism daraxtda, k = 5 ni o'zgartirmay turib"
+      - "Hech qayerga: javob aynan shu tugunning o'zi"
+      - "O'ng qism daraxtda, k = 1 bilan (5 - 3 - 1 = 1)"
+      - "O'ng qism daraxtda, k = 2 bilan (5 - 3)"
     answer: 2
     explain: "Chap qism daraxtda 3 ta kalit bor, ular kichik. Tugunning o'zi 4-kalit. 5-kalit o'ng qism daraxtdagi 1-kalit: k - size(left) - 1 = 1. Javob shu tugun bo'lishi uchun k = size(left) + 1 bo'lishi kerak edi. Bu usul har so'rovda ildizdan bitta yo'l bo'ylab ketadi: O(h)."
   - q: "BST'da p < q uchun LCA qidirilmoqda, joriy tugun kaliti c. Qaysi holatda c LCA bo'ladi?"
     options:
-      - "q < c bo'lsa"
-      - "p <= c <= q bo'lsa: p va q turli tomonda (yoki biri c ning o'zi)"
-      - "c < p bo'lsa"
-      - "Faqat c = p yoki c = q bo'lsa"
+      - "q < c bo'lsa: p va q dan c kattaroq"
+      - "p <= c <= q bo'lsa: shu yerda ajraladi"
+      - "c < p bo'lsa: p va q dan c kichikroq"
+      - "c = p yoki c = q bo'lgandagina, xolos"
     answer: 1
     explain: "q < c bo'lsa ikkalasi ham chap qism daraxtda, chapga tushamiz; c < p bo'lsa ikkalasi o'ng qism daraxtda, o'ngga tushamiz. Qolgan holatda p <= c <= q: ular turli tomonga ajraladi (yoki biri c ning o'zi), shuning uchun c ularning eng pastki umumiy ajdodi. Faqat p yoki q bilan teng bo'lish ajdod holatini qamraydi, lekin ajralish holatini emas."
   - q: "Nega oddiy binary tree'da (BST emas) LCA O(h) emas, O(n) vaqt oladi?"
     options:
-      - "Chunki oddiy daraxtda LCA mavjud emas"
-      - "Chunki rekursiya sekin"
-      - "Tartib yo'qligi sababli p yoki q qaysi qism daraxtda ekanini bilmaymiz, hamma tugunni ko'rishimiz mumkin"
-      - "Chunki oddiy daraxt balandligi doim n"
+      - "Chunki tartibsiz daraxtda ikki tugunning LCA'si har doim ham mavjud emas"
+      - "Chunki rekursiya oddiy daraxtda BST'dagiga qaraganda ancha sekin bajariladi"
+      - "Tartib yo'qligi uchun p va q qayerdaligini bilmay, hammasini ko'ramiz"
+      - "Chunki oddiy binary daraxtning balandligi ta'rifiga ko'ra doim n ga teng"
     answer: 2
     explain: "BST'da kalit taqqoslashi p va q ning qaysi tomonda ekanini aytadi va ikkinchi tomon butunlay tashlanadi. Oddiy daraxtda bunday yo'riqnoma yo'q: tugunlarni topish uchun ikkala qism daraxtni ham aylanish kerak, ya'ni O(n) postorder. Ko'p so'rovli holatda esa alohida tayyorlash (Euler tour, binary lifting) kerak."
 task:

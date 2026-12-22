@@ -14,28 +14,28 @@ sources:
 quiz:
   - q: "Stress-testda tasodifiy massivlar uzunligini 1-8 va qiymatlarni -5..5 oralig'ida generatsiya qilamiz (1000000 emas). Asosiy sabab nima?"
     options:
-      - "Kichik kirishda brute force tez, takrorlar va chegara holatlari tez-tez uchraydi, topilgan qarshi misol esa qo'lda tahlil qilish uchun qisqa bo'ladi"
-      - "Katta kirishlar kompyuterda ishlamaydi"
-      - "Tasodifiy generator katta sonlarni yarata olmaydi"
-      - "Kichik kirishlarda xato bo'lmaydi, shuning uchun test tez o'tadi"
+      - "Brute force tez, chekka holatlar ko'p uchraydi, qarshi misol qisqa chiqadi"
+      - "Katta kirishlarda fast algoritm xotiraga sig'may, qulab tushadi"
+      - "Tasodifiy generator katta sonlar oralig'ida bir tekis taqsimot bera olmaydi"
+      - "Kichik kirishlarda xato kam uchraydi, shu sabab testlar tez va toza o'tadi"
     answer: 0
     explain: "Xatolarning aksari kichik kirishda ham ko'rinadi (bitta element, bir xil qiymatlar, manfiylar). Kichik qiymat oralig'i takrorlar va chegara holatlarini ehtimolini oshiradi, brute force O(n^2) yoki O(2^n) bo'lsa ham tez ishlaydi, topilgan qarshi misol esa o'qiladigan darajada kichik. Katta kirish tezlikni tekshirish uchun (3-darsdagi ikkilantirish tajribasi), to'g'rilik uchun emas."
   - q: "Stress-test 'fast' va 'brute' javoblari farq qilganini ko'rsatdi. Birinchi navbatda nima qilish kerak?"
     options:
-      - "fast ni darhol o'zgartirish: brute force sodda, demak to'g'ri"
-      - "Qarshi misolni qisqartirib, uni qo'lda yeching: kim to'g'ri ekanini aniqlang. Xato brute force'da ham bo'lishi mumkin"
-      - "Testni o'chirish"
-      - "Tasodifiy generatorning seed'ini o'zgartirish"
+      - "fast'ni darhol o'zgartirish: brute force sodda bo'lgani uchun u to'g'ri"
+      - "Misolni qisqartirib, qo'lda yechib, kim to'g'riligini aniqlash"
+      - "Bu testni to'plamdan o'chirish: bitta farq tasodifiy bo'lishi mumkin"
+      - "Generator seed'ini o'zgartirib, farq yana takrorlanishini kutib turish"
     answer: 1
-    explain: "Brute force ham kod, unda ham xato bo'lishi mumkin (spetsifikatsiyani noto'g'ri tushunish, bo'sh kirish, off-by-one). Farq chiqsa, eng kichik qarshi misolni qo'lda hisoblab, qaysi biri spetsifikatsiyaga mos ekanini aniqlang. Seed'ni o'zgartirish xatoni yashiradi, o'chirish esa uni yo'qotmaydi."
+    explain: "Brute force ham kod, unda ham xato bo'lishi mumkin (spetsifikatsiyani noto'g'ri tushunish, bo'sh kirish, off-by-one). Farq chiqsa, eng kichik qarshi misolni qo'lda hisoblab, qaysi biri spetsifikatsiyaga mos ekanini aniqlang. Seed'ni o'zgartirish xatoni yashiradi, testni o'chirish esa xatoni yo'qotmaydi."
   - q: "[10, 9, 1].sort() JavaScript'da qanday natija beradi va nega?"
     options:
-      - "[1, 9, 10]: sort sonlarni qiymat bo'yicha saralaydi"
-      - "[10, 9, 1]: sort hech narsa qilmaydi"
-      - "[9, 10, 1]"
-      - "[1, 10, 9]: comparator berilmaganda elementlar satrga aylantirilib UTF-16 tartibida solishtiriladi"
+      - "[1, 9, 10]: sort sonlarni turiga qarab qiymat bo'yicha saralaydi"
+      - "[10, 9, 1]: comparator berilmasa, sort massivni o'zgartirmaydi"
+      - "[9, 10, 1]: elementlar satr uzunligi bo'yicha taqqoslanadi"
+      - "[1, 10, 9]: elementlar satrga aylantirib solishtiriladi"
     answer: 3
-    explain: "MDN ko'rsatganidek, comparator bo'lmasa elementlar satrga aylantiriladi va satr sifatida solishtiriladi: '1' < '10' < '9'. Shuning uchun [1, 10, 9]. Kichik bir xil xonali sonlar bilan test o'tadi, ko'p xonali sonlar aralashganda yiqiladi. Property tekshiruvi (natija o'sish tartibida va tarkib saqlangan) buni tutadi; a - b comparatorini yozish kerak."
+    explain: "MDN ko'rsatganidek, comparator bo'lmasa elementlar satrga aylantiriladi va UTF-16 code unit tartibida solishtiriladi: '1' < '10' < '9'. Shuning uchun [1, 10, 9]. Kichik bir xil xonali sonlar bilan test o'tadi, ko'p xonali sonlar aralashganda yiqiladi. Property tekshiruvi (natija o'sish tartibida va tarkib saqlangan) buni tutadi; a - b comparatorini yozish kerak."
   - q: "-2 dan 2 gacha 5 ta qiymatdan iborat, uzunligi 0 dan 3 gacha (bo'sh massivni qo'shib) bo'lgan barcha massivlar nechta?"
     options:
       - "125"
@@ -51,15 +51,15 @@ quiz:
       - "[], [5], [5, 5], [1, 1, 2], [1, 2, 2], [3, 3, 3, 3], [-1, -1, 0]"
       - "Faqat bitta o'rtacha misol"
     answer: 2
-    explain: "Dublikatlar ustida ishlaydigan funksiyada xatolar chegarada: bo'sh, bitta element, butun massiv bir xil, dublikat boshida yoki oxirida, manfiy sonlar. Birinchi variant dublikat yo'q holatni tekshirmaydi, kattalik esa to'g'rilikni emas, tezlikni sinaydi. Edge case'lar tizimli tanlanadi: o'lcham chegaralari (0, 1, 2), takrorlar, belgi, tartib."
+    explain: "Dublikatlar ustida ishlaydigan funksiyada xatolar chegarada: bo'sh, bitta element, butun massiv bir xil, dublikat boshida yoki oxirida, manfiy sonlar. [1, 2, 3], [4, 5, 6], [7, 8, 9] to'plami dublikat bor holatni umuman tekshirmaydi, 100000 ta tasodifiy son esa kattalik bilan to'g'rilikni emas, tezlikni sinaydi. Edge case'lar tizimli tanlanadi: o'lcham chegaralari (0, 1, 2), takrorlar, belgi, tartib."
   - q: "Stress-test 100000 marta o'tdi. Qaysi xulosa to'g'ri?"
     options:
-      - "Algoritm isbotlandi"
-      - "Test ko'rilgan kirishlar sinfida xato topmadi; xatosiz bo'lishi isbotlanmadi (isbot uchun 7-darsdagi invariant va induksiya kerak)"
-      - "Kod barcha kirishlarda to'g'ri"
-      - "Brute force endi kerak emas"
+      - "Algoritm isbotlandi: 100000 ta test barcha muhim holatni qamraydi"
+      - "Ko'rilgan kirishlarda xato topilmadi, lekin to'g'rilik isbotlanmadi"
+      - "Kod barcha kirishlarda to'g'ri, chunki fast va brute bir xil javob berdi"
+      - "Brute force endi kerak emas: fast o'zgarsa ham natija ishonchli qoladi"
     answer: 1
-    explain: "Test faqat ko'rilgan kirishlar bo'yicha kafolat beradi: generator ko'rmagan sinfdagi xatoni (masalan, uzunligi 20 dan katta massivda paydo bo'ladigan overflow) topmaydi. Isbot to'g'rilikni barcha kirishlar uchun beradi, test esa isbotdagi xatoni (noto'g'ri invariant) tutadi. Ikkalasi bir-birini to'ldiradi."
+    explain: "Test faqat ko'rilgan kirishlar bo'yicha kafolat beradi: generator ko'rmagan sinfdagi xatoni (masalan, uzunligi 20 dan katta massivda paydo bo'ladigan overflow) topmaydi. Isbot (7-darsdagi invariant va induksiya) to'g'rilikni barcha kirishlar uchun beradi, test esa isbotdagi xatoni (noto'g'ri invariant) tutadi. Ikkalasi bir-birini to'ldiradi."
 task:
   title: "Stress-test: qarshi misol qidiruvchi"
   prompt: |

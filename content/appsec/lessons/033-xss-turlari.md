@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Qidiruv sahifasi `?q=` qiymatini javob HTML'iga kodlamasdan qo'yadi. Hujumchi yuborgan havolani ochgan boshqa foydalanuvchi akkauntida skript ishlaydi. Bu qaysi tur?"
     options:
-      - "Stored XSS: payload bazada saqlanadi"
-      - "Reflected XSS: payload so'rovdan to'g'ridan-to'g'ri javobga qaytadi"
-      - "DOM-based XSS: server umuman qatnashmaydi"
-      - "CSRF: so'rov foydalanuvchi nomidan yuboriladi"
+      - "Stored XSS: payload server bazasida saqlanib, keyin boshqalarga ko'rsatiladi"
+      - "Reflected XSS: payload so'rovdan javobga to'g'ridan-to'g'ri qaytadi"
+      - "DOM-based XSS: zaiflik klient kodida, server javobi payload'ni ko'rmaydi"
+      - "CSRF: hujumchi havolasi so'rovni foydalanuvchi nomidan yuborishga majbur qiladi"
     answer: 1
     explain: "Payload so'rov parametrida keladi va server uni shu javobning o'zida qaytaradi: bu reflected. Stored bo'lsa, payload avval saqlanib, keyin boshqalarga ko'rsatiladi. DOM-based'da zaiflik klient kodida, CSRF esa umuman boshqa hujum."
   - q: "Dispetcher haydovchi izohlarini ko'radi. Haydovchi izohga `<img src=x onerror=...>` yozdi, u bazada saqlandi va dispetcher sahifasini ochganda ishladi. Nima uchun bu odatda reflected'dan xavfliroq?"
     options:
-      - "Payload har safar yangi havola yuborishni talab qiladi"
-      - "Stored payload faqat hujumchining o'z brauzerida ishlaydi"
-      - "Qurbon hujumchi havolasini bosishi shart emas: oddiy sahifani ochishning o'zi yetadi"
-      - "Stored XSS CSP bilan to'sib bo'lmaydi"
+      - "Payload har bir qurbon uchun hujumchidan yangi maxsus havola yuborishni talab qiladi"
+      - "Stored payload hujumchining o'z brauzerida ham ishlaydi, shuning uchun iz qoldirmaydi"
+      - "Qurbon havola bosishi shart emas: oddiy sahifani ochishning o'zi yetadi"
+      - "Stored XSS'ga CSP ta'sir qilmaydi, chunki payload serverning o'z bazasidan keladi"
     answer: 2
     explain: "Stored'da qurbon maxsus havolani bosmaydi, shunchaki zararlangan ma'lumot ko'rsatilgan sahifani ochadi va ko'pincha yuqori huquqli (dispetcher, admin) foydalanuvchi bo'ladi. Boshqa variantlar noto'g'ri: payload bir marta yoziladi, qurbonlarning brauzerida ishlaydi va CSP chuqur himoya sifatida stored'ga ham qo'llanadi."
   - q: "Klient kodi: `el.innerHTML = new URLSearchParams(location.search).get('name')`. Server javobida payload hech qayerda ko'rinmaydi. Zaiflik turi va sink nima?"
     options:
-      - "Reflected; sink - server shabloni"
-      - "Stored; sink - URLSearchParams"
-      - "Bu zaiflik emas, chunki server javobi toza"
-      - "DOM-based; source - location.search, sink - innerHTML"
+      - "Reflected; sink: server shabloni, chunki `name` URL orqali serverga boradi"
+      - "Stored; sink: `URLSearchParams`, u qiymatni brauzerda saqlab qoladi"
+      - "Zaiflik yo'q: javobda payload ko'rinmasa, skript ishlay olmaydi"
+      - "DOM-based; source: `location.search`, sink: `el.innerHTML` yozuvi"
     answer: 3
     explain: "Ma'lumot brauzer ichida URL'dan (source) o'qilib, to'g'ridan-to'g'ri HTML sifatida talqin qiluvchi sink'ga (innerHTML) yoziladi. Server javobini tekshirish bu zaiflikni topmaydi, chunki payload hech qachon serverga HTML sifatida yetmaydi."
   - q: "Jamoa XSS'ni `<script>` so'zini kirishdan o'chirib tuzatmoqchi. Qaysi hujum bunday filtrni baribir o'tadi?"
@@ -46,10 +46,10 @@ quiz:
     explain: "HTML'da kod bajaruvchi joylar ko'p: voqea atributlari (onerror, onload), javascript: URL'lar va boshqalar. Qora ro'yxat bir shaklni o'chiradi, boshqasi qoladi. Himoya kiritishni emas, chiqishni kontekst bo'yicha kodlashda."
   - q: "Reflected XSS tuzatishi sifatida kirish maydonida `<` va `>` belgilari rad etildi (validatsiya). Nega bu yetarli emas?"
     options:
-      - "Validatsiya umuman ishlamaydi"
-      - "Brauzer `<` belgisini baribir qabul qiladi"
-      - "Qiymat atribut ichida (`value=\"...\"`) chiqsa, `<` va `>` siz ham tirnoqdan chiqib `onfocus=` qo'shish mumkin"
-      - "Faqat POST so'rovlar xavfli"
+      - "Validatsiya klientda ham, serverda ham XSS'ga qarshi hech qanday foyda bermaydi"
+      - "Brauzer rad etilgan `<` belgisini javob HTML'iga o'zi qaytadan qo'shib qo'yadi"
+      - "Atribut ichida `<` va `>` siz ham tirnoqdan chiqib, `onfocus=` qo'shsa bo'ladi"
+      - "Reflected XSS POST so'rov bilan keladi, GET kiritishini tekshirish esa befoyda"
     answer: 2
     explain: "Xavfli belgilar to'plami chiqish kontekstiga bog'liq: atribut ichida tirnoq yetarli. Kirish validatsiyasi foydali qo'shimcha qatlam, lekin asosiy tuzatish chiqish nuqtasida kontekstga mos kodlash (34-dars)."
   - q: "Platformada haydovchi ismi HTML sahifaga, JSON API javobiga va Excel eksportiga chiqadi. Qaysi yondashuv to'g'ri?"

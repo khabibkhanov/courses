@@ -14,20 +14,20 @@ sources:
 quiz:
   - q: "f(n) = 5n^2 + 3n log n + 100 funksiyasi uchun qaysi gap to'g'ri?"
     options:
-      - "Theta(n log n), chunki logarifm bor"
-      - "Theta(n^2): yetakchi had 5n^2, koeffitsient va kichik hadlar tashlanadi"
-      - "Theta(n^3), chunki uchta had bor"
-      - "Faqat O(n^2) deyish mumkin, Theta aytib bo'lmaydi"
+      - "Theta(n log n): logarifmli had bo'lgani uchun u o'sishni belgilaydi"
+      - "Theta(n^2): yetakchi had 5n^2, qolgan hadlar tashlanadi"
+      - "Theta(n^3): uchta had bor, ularning darajalari o'zaro qo'shiladi"
+      - "O(n^2) deyish mumkin, lekin kichik hadlar sabab Theta aytib bo'lmaydi"
     answer: 1
     explain: "Katta n da 5n^2 qolgan hadlardan ustun: 3n log n va 100 n^2 ga nisbatan cheksiz kichik. 5n^2 <= f(n) <= 108 n^2 kabi chegaralar n >= 1 dan boshlab bajariladi (3n log n <= 3n^2 va 100 <= 100n^2), shuning uchun f = Theta(n^2). Theta aytib bo'ladi, chunki pastdan ham, yuqoridan ham n^2 ga mos."
   - q: "Chiziqli qidiruv (massivda qiymatni boshidan izlash) uchun qaysi gap to'g'ri?"
     options:
-      - "Big-O har doim eng yomon holatni bildiradi, shuning uchun eng yaxshi holatni Big-O bilan tasvirlab bo'lmaydi"
-      - "Algoritm hamma kirishlarda Theta(n)"
-      - "Algoritm Omega(n), chunki har doim butun massivni ko'radi"
-      - "Eng yaxshi holat (birinchi element) Theta(1), eng yomon holat Theta(n): umumiy vaqt O(n) va Omega(1), lekin bitta Theta bilan tasvirlanmaydi"
+      - "Big-O eng yomon holatni bildiradi, shuning uchun eng yaxshi holatni u bilan yozib bo'lmaydi"
+      - "Algoritm hamma kirishlarda Theta(n): massiv uzunligi n, demak bajariladigan ish ham n"
+      - "Algoritm Omega(n), chunki qiymatni topish uchun massivning hamma elementini ko'rish kerak"
+      - "Eng yaxshi holat Theta(1), eng yomon Theta(n): umumiy vaqtni bitta Theta tasvirlamaydi"
     answer: 3
-    explain: "Qaysi holat (best, worst, average) va qaysi chegara (O, Omega, Theta) ikki alohida tanlov. Har bir holat uchun o'z funksiyasi bor va uni Theta bilan aniq tasvirlash mumkin. Butun algoritm uchun faqat O(n) yuqori va Omega(1) quyi chegara to'g'ri, ikkalasi mos kelmaydi. Birinchi variant O'ni 'eng yomon holat' bilan adashtiradi, uchinchisi esa qidiruv erta to'xtashi mumkinligini unutadi."
+    explain: "Qaysi holat (best, worst, average) va qaysi chegara (O, Omega, Theta) ikki alohida tanlov. Har bir holat uchun o'z funksiyasi bor va uni Theta bilan aniq tasvirlash mumkin: birinchi element bo'lsa Theta(1), eng yomon holatda Theta(n). Butun algoritm uchun faqat O(n) yuqori va Omega(1) quyi chegara to'g'ri, ikkalasi mos kelmaydi. 'Big-O eng yomon holatni bildiradi' degan gap O ni holat bilan adashtiradi, 'Omega(n)' degan gap esa qidiruv erta to'xtashi mumkinligini unutadi."
   - q: "f(n) = 2n^2 + 5n funksiyasi uchun f = O(n^2) ekanini isbotlovchi (c, n0) juftligi qaysi?"
     options:
       - "c = 2, n0 = 100"
@@ -38,26 +38,26 @@ quiz:
     explain: "2n^2 + 5n <= 3n^2 shart 5n <= n^2, ya'ni n >= 5 ga teng. n = 4 da f = 52, 3n^2 = 48: tengsizlik buzilgan, shuning uchun (3, 4) yaramaydi. c = 2 hech qanday n0 da ishlamaydi (5n musbat), c = 1 ham (2n^2 > n^2)."
   - q: "Quyidagilardan qaysi biri noto'g'ri?"
     options:
-      - "n = O(n^2)"
-      - "3n + 7 = Theta(n)"
-      - "log2 n = Theta(log10 n)"
-      - "Agar f = O(g) bo'lsa, g = O(f) ham bo'ladi"
+      - "n = O(n^2), chunki O yuqori chegara aniq bo'lishini talab qilmaydi"
+      - "3n + 7 = Theta(n), chunki o'zgarmas had va koeffitsient tashlanadi"
+      - "log2 n = Theta(log10 n), chunki asoslar o'zgarmas ko'paytuvchiga farq qiladi"
+      - "Agar f = O(g) bo'lsa, g = O(f) ham bo'ladi, chunki O ikki tomonlama munosabat"
     answer: 3
     explain: "O simmetrik emas: n = O(n^2), lekin n^2 = O(n) emas. Simmetriya faqat Theta uchun bor. Qolgan uch gap to'g'ri: n <= n^2 (n >= 1), 3n + 7 uchun c1 = 3, c2 = 10, n0 = 1, logarifm asoslari bir-biridan faqat o'zgarmas ko'paytuvchiga farq qiladi (log2 n = log2(10) * log10 n)."
   - q: "n^100 = O(2^n) to'g'ri. Bundan amalda qanday xulosa chiqadi?"
     options:
-      - "n^100 algoritmi 2^n algoritmidan har doim sekinroq"
-      - "Asimptotik munosabat 2^n ning n^100 dan oshishi qaysi n dan boshlanishini aytmaydi: 2^n < n^100 bo'lgan n lar ming atrofigacha davom etadi"
-      - "2^n algoritmi hamma amaliy kirishlarda tezroq"
-      - "n^100 va 2^n bir xil o'sish tartibiga ega"
+      - "n^100 algoritmi 2^n algoritmidan istalgan n da sekinroq ishlaydi"
+      - "Bu yozuv 2^n qaysi n dan boshlab n^100 dan oshishini aytmaydi: u juda katta bo'lishi mumkin"
+      - "2^n algoritmi hamma amaliy kirishlarda tezroq ishlaydi, chunki n^100 = O(2^n) o'rinli"
+      - "n^100 va 2^n bir xil o'sish tartibiga ega, chunki ulardan biri ikkinchisining O sinfiga kiradi"
     answer: 1
-    explain: "Big-O faqat yetarlicha katta n uchun gapiradi. Bu juftlikda 2^n > n^100 tengsizlik faqat n = 997 dan boshlanadi (BigInt bilan tekshirilgan). Shuning uchun asimptotikani n chegaralangan holatda ko'r-ko'rona qo'llash xato. Birinchi va uchinchi variant aynan shu xatoga tayanadi, to'rtinchisi esa O bilan Theta'ni aralashtiradi."
+    explain: "Big-O faqat yetarlicha katta n uchun gapiradi. Bu juftlikda 2^n > n^100 tengsizlik faqat n = 997 dan boshlanadi (BigInt bilan tekshirilgan), n = 2 dan 996 gacha esa 2^n kichikroq bo'ladi. Shuning uchun asimptotikani n chegaralangan holatda ko'r-ko'rona qo'llash xato. 'n^100 istalgan n da sekinroq' va '2^n hamma amaliy kirishlarda tezroq' degan gaplar aynan shu xatoga tayanadi, 'bir xil o'sish tartibi' esa O bilan Theta'ni aralashtiradi."
   - q: "A algoritmi 100n qadam, B algoritmi n^2 qadam qiladi. Qaysi n da A doim B dan tez bo'ladi?"
     options:
       - "n > 100: n = 100 da teng, undan keyin n^2 > 100n"
-      - "n > 10"
-      - "n > 1000"
-      - "Hech qachon: B ning konstantasi kichikroq"
+      - "n > 10: kesishish 100 ning ildizida bo'ladi"
+      - "n > 1000: 100 ni yana 10 ga ko'paytiramiz"
+      - "Hech qachon: B ning konstantasi 1, A niki esa 100 ga teng"
     answer: 0
     explain: "n^2 > 100n tengsizlik n > 100 ga teng. n = 100 da ikkalasi 10 000 qadam, n = 200 da A 20 000, B 40 000. Konstanta 100 katta ko'rinadi, lekin kvadratik o'sish baribir uni quvib o'tadi. Aynan shuning uchun asimptotikada konstantalar tashlanadi: u 'yetarlicha katta n' uchun qaror beradi."
 task:

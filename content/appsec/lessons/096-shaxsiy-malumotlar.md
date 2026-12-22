@@ -30,52 +30,52 @@ sources:
 quiz:
 - q: Platformada haydovchining ismi, telefon raqami va uning boshqargan mashinasining GPS izi saqlanadi. O'RQ-547 4-moddasidagi ta'rifga ko'ra bu 'shaxsga doir ma'lumotlar'mi?
   options:
-  - Ha, agar ma'lumot muayyan jismoniy shaxsga taalluqli bo'lsa yoki uni identifikatsiya qilish imkonini bersa; haydovchiga bog'langan iz shunday bo'lishi mumkin
-  - 'Yo''q: GPS izi mashinaga tegishli, odamga emas'
-  - Faqat pasport raqami shaxsga doir ma'lumot
-  - Faqat qog'ozdagi ma'lumot
+  - "Ha, agar u shaxsga taalluqli bo'lsa yoki uni identifikatsiya qilishga imkon bersa"
+  - "Yo'q: GPS izi mashinaning harakati, u odamga emas, texnikaga tegishli"
+  - "Yo'q: faqat pasport raqami va JShShIR shaxsga doir ma'lumot sanaladi"
+  - "Yo'q: qonun faqat qog'oz hujjatda qayd etilgan ma'lumotga tatbiq etiladi"
   answer: 0
   explain: 'Ta''rif keng: muayyan jismoniy shaxsga taalluqli yoki uni identifikatsiya qilish imkonini beradigan axborot, elektron, qog''oz yoki boshqa moddiy jismda qayd etilgan. Haydovchiga bog''langan GPS izi shu ta''rifga tushishi mumkin.'
 - q: Foydalanuvchi ma'lumotlarini 'xizmatni ko'rsatish' maqsadida yig'ib, keyin marketing uchun ishlatishga qaror qildingiz. O'RQ-547 19-moddasiga ko'ra nima kerak?
   options:
-  - Hech narsa, ma'lumot allaqachon sizda
-  - Faqat saytga e'lon qo'yish
-  - Ishlov berish maqsadi o'zgargan taqdirda subyektning o'zgargan maqsadga muvofiq roziligini olish kerak
-  - Faqat ma'lumotni shifrlash
+  - "Hech narsa: ma'lumot qonuniy yig'ilgan va allaqachon sizning bazangizda"
+  - "Saytga e'lon qo'yish kifoya: sukut saqlash rozilik sanaladi"
+  - "O'zgargan maqsadga muvofiq subyektdan yangi rozilik olish kerak"
+  - "Ma'lumotni shifrlash kifoya: shifrlanganiga maqsad talabi qo'llanmaydi"
   answer: 2
   explain: '19-modda: maqsad yig''ish chog''ida bildirilgan maqsadlarga mos bo''lishi kerak va maqsad o''zgarsa, o''zgargan maqsad uchun rozilik olinadi. Shifrlash maqsad cheklovini almashtirmaydi.'
 - q: Dispetcher hisoboti API javobida har haydovchi uchun pasport raqami va manzil ham qaytadi, frontend esa ularni ko'rsatmaydi. Jamoa 'muammo yo'q, ekranda ko'rinmaydi' demoqda. Nima to'g'ri?
   options:
-  - 'Muammo yo''q: ma''lumot foydalanuvchiga ko''rinmaydi'
-  - 'Muammo bor: javobdagi ortiqcha maydon 10 va 19-moddalardagi zarur va yetarli hajm talabiga zid; har maqsad uchun ruxsat etilgan maydonlar ro''yxati (default-deny) bilan faqat shular qaytariladi'
-  - Pasportni base64 bilan yozish yetarli
-  - Hisobotni faqat adminlarga ochish yetarli
+  - "Muammo yo'q: frontend ko'rsatmagan maydon oddiy foydalanuvchiga umuman yetib bormaydi"
+  - "Muammo bor: javobda faqat maqsadga zarur bo'lgan maydonlar qaytishi kerak"
+  - "Muammo pasportning ochiqligida: uni base64 bilan yozib yuborish yetarli"
+  - "Muammo ruxsatda: hisobotni adminlarga cheklab, maydonlarni qoldirish yetarli"
   answer: 1
-  explain: Frontend'da yashirish ma'lumotni API javobidan olib tashlamaydi (brauzer tarmoq oynasida ko'rinadi). Allowlist yondashuvda yangi maydon avtomatik hech qaysi maqsadga kirmaydi. Base64 shifrlash emas, rolni cheklash esa hajm talabini almashtirmaydi.
+  explain: "Frontend'da yashirish ma'lumotni API javobidan olib tashlamaydi (brauzer tarmoq oynasida ko'rinadi). Javobdagi ortiqcha maydon 10 va 19-moddalardagi zarur va yetarli hajm talabiga zid. Har maqsad uchun ruxsat etilgan maydonlar ro'yxati (default-deny) bilan faqat shular qaytariladi. Base64 shifrlash emas, rolni cheklash esa hajm talabini almashtirmaydi."
 - q: Avtopark platformasi DMS kamera orqali haydovchi yuzini tanib oladi va yozuvlarni arzon chet el bulutida saqlamoqchi. 27-1-modda bo'yicha nima to'g'ri?
   options:
-  - Chet elda saqlash mumkin, chunki platforma telekommunikatsiya operatori emas
-  - Faqat davlat organlari biometrik ma'lumotni saqlay oladi
-  - Chet el bulutiga o'tish uchun uch shartdan biri bajarilishi yetarli
-  - Biometrik ma'lumot O'zbekiston hududida saqlanishi shart (yuz identifikatsiyasi shu toifaga tushishi mumkin - kursning talqini), shuning uchun bu yozuvlarni chet el bulutiga qo'ymaslik kerak
+  - "Chet elda saqlasa bo'ladi: platforma telekommunikatsiya operatori emas"
+  - "Saqlab bo'lmaydi: biometriyani faqat davlat organlari yig'a oladi"
+  - "Chet el bulutiga qo'yishga uch shartdan bittasi bajarilsa yetarli"
+  - "Biometrik ma'lumot O'zbekiston hududida saqlanishi shart"
   answer: 3
-  explain: '27-1: jismoniy shaxslarning biometrik va genetik ma''lumotlari O''zbekiston hududida saqlanishi SHART. Uch shartdan biri faqat qolgan ma''lumotlar uchun chet elda saqlashga yo''l ochadi. Telekommunikatsiya bandi alohida toifa, biometrik band unga bog''liq emas.'
+  explain: "27-1: jismoniy shaxslarning biometrik va genetik ma'lumotlari O'zbekiston hududida saqlanishi SHART; yuz identifikatsiyasi shu toifaga tushishi mumkin (kursning talqini). Uch shartdan biri faqat qolgan ma'lumotlar uchun chet elda saqlashga yo'l ochadi. Telekommunikatsiya bandi alohida toifa, biometrik band unga bog'liq emas."
 - q: 'Retention job''ni yozdingiz: muddati o''tgan yozuvlarda haydovchi ismi ''X'' ga almashtiriladi, ID va telefon qoladi. Job''ni egasizlantirish deb hisoblash mumkinmi (16-modda)?'
   options:
-  - 'Yo''q: egasizlantirishdan keyin ma''lumotning muayyan subyektga tegishliligini aniqlash imkoni qolmasligi kerak, ID va telefon orqali shaxs tiklanadi'
-  - Ha, ism ko'rinmasa yetarli
-  - Ha, agar jadval nomi o'zgartirilsa
-  - Ha, agar yozuv arxivga ko'chirilsa
+  - "Yo'q: qolgan ID va telefon orqali shaxsni hali ham aniqlash mumkin"
+  - "Ha: ism almashtirilgach, qolgan maydonlar hech kimni ko'rsatmaydi"
+  - "Ha, agar jadval nomi ham anonim nomga o'zgartirilsa"
+  - "Ha, agar bu yozuvlar arxiv bazasiga ko'chirilsa"
   answer: 0
-  explain: 16-moddaga ko'ra egasizlantirish harakatlari natijasida ma'lumotning muayyan subyektga tegishliligini aniqlash imkoni qolmaydi. ID yoki telefon qolsa, shaxs qayta tiklanadi (re-identification). Arxivga ko'chirish yoki jadval nomini o'zgartirish ma'lumotni o'zgartirmaydi.
+  explain: "16-moddaga ko'ra egasizlantirishdan keyin ma'lumotning muayyan subyektga tegishliligini aniqlash imkoni qolmasligi kerak. ID yoki telefon qolsa, shaxs qayta tiklanadi (re-identification). Arxivga ko'chirish yoki jadval nomini o'zgartirish ma'lumotni o'zgartirmaydi."
 - q: Kompaniyangiz kiberxavfsizlik subyekti ta'rifiga kiradi va ma'lumot sizib chiqishi hodisasi aniqlandi. Jamoadan biri 'loglarni tozalab tashlaymiz, hech kim bilmaydi' deydi. O'RQ-764 16-moddasi nima talab qiladi?
   options:
-  - Barcha loglarni o'chirish
-  - Hodisa va kiberjinoyatlar haqida vakolatli organni xabardor qilish, raqamli izlar yo'qolishiga yo'l qo'ymaslik va tahlil uchun ma'lumotni saqlash
-  - Faqat mijozlarga xat yuborish
-  - Hodisa haqida hech kimga bildirmaslik
+  - "Hujum izlari tarqalmasligi uchun serverdagi barcha loglarni darhol o'chirib tashlash"
+  - "Vakolatli organni xabardor qilish va raqamli izlarni yo'qotmay saqlab qolish"
+  - "Faqat mijozlarga xat yuborish: davlat organiga xabar talab etilmaydi"
+  - "Ichki tahlil tugab, aybdor aniqlanmaguncha hodisani hech kimga bildirmaslik"
   answer: 1
-  explain: '16-modda aynan shuni sanaydi: vakolatli organni xabardor qilish, raqamli izlarni saqlash va tahlil uchun ma''lumotlarni doimiy saqlash. Loglarni o''chirish raqamli izlarni yo''qotadi. Xabar berish muddati matnda ko''rsatilmagan; kompaniyangiz subyekt ta''rifiga kirishi alohida aniqlanadi (95-darsdagi dalil saqlash tamoyili shu bilan mos).'
+  explain: "16-modda vakolatli organni hodisa va kiberjinoyatlar haqida xabardor qilish, raqamli izlar yo'qolishiga yo'l qo'ymaslik va tahlil uchun ma'lumotlarni saqlashni talab qiladi. Loglarni o'chirish raqamli izlarni yo'qotadi. Xabar berish muddati matnda ko'rsatilmagan; kompaniyangiz subyekt ta'rifiga kirishi alohida aniqlanadi (95-darsdagi dalil saqlash tamoyili shu bilan mos)."
 task:
   title: "Maqsad bo'yicha proyeksiya: ortiqcha shaxsiy ma'lumotni qaytarmaslik"
   prompt: |

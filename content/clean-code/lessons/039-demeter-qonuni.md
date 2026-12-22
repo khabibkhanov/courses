@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Demeter qonuniga ko'ra, `C` klassining `f` metodi qaysi obyektlarning metodlarini chaqirishi mumkin?"
     options:
-      - "Istalgan obyektning, agar u import qilingan bo'lsa"
-      - "Faqat `C` ning o'zi, `f` yaratgan obyekt, `f` ga argument sifatida berilgan obyekt va `C` ning instance maydonidagi obyekt"
-      - "Faqat statik metodlarni"
-      - "Faqat `C` ning ota klassi metodlarini"
+      - "Import qilingan har qanday modul obyektining, chunki bog'liqlik ochiq e'lon qilingan"
+      - "`C`ning, `f` yaratgan, argument bo'lgan va `C` maydonidagi obyektlarning"
+      - "Yuqoridagi obyektlarning va ularning metodlari qaytargan barcha yangi obyektlarning"
+      - "`C` va uning ota klasslarining, argument va maydondagi obyektlarniki esa taqiqlanadi"
     answer: 1
     explain: "Bu Martin keltirgan klassik ro'yxat. Asosiy cheklov shundaki, ruxsat etilgan obyektlardan qaytgan obyektlarning metodlarini chaqirish (\"begonalar bilan gaplashish\") qoidani buzadi."
   - q: "`report.rows.map(r => r.total).filter(Boolean).join(',')` - bu Demeter qonunini buzadimi?"
     options:
-      - "Ha, chunki zanjirda uchtadan ortiq nuqta bor"
-      - "Ha, chunki massiv metodlari begona obyekt"
-      - "Yo'q, chunki bu standart kutubxona ustidagi transformatsiya: har qadam bir xil turdagi qiymat qaytaradi va hech kimning ichki tuzilishi ochilmaydi"
-      - "Faqat `map` dan keyin `filter` kelsa buzadi"
+      - "Ha, buzadi: zanjirda uchtadan ortiq nuqta bor, qonun esa nuqtalar sonini cheklaydi"
+      - "Ha, buzadi: `map` yangi massiv qaytaradi va u shu metod uchun begona obyekt bo'ladi"
+      - "Yo'q: standart transformatsiya, begona obyekt tuzilishi ochilmaydi"
+      - "Ha, buzadi: `r.total` orqali qator maydonini o'qish Demeter bo'yicha har doim taqiqlangan"
     answer: 2
     explain: "Qonun nuqtalarni sanash emas. Zanjir muammosi - boshqa obyektlarning ichki navigatsiyasiga bog'lanish. Massiv yoki builder ustidagi fluent zanjirlar kam o'zgaradigan, ochiq API'ga tayanadi. Pragmatic Programmer mualliflari ham kam o'zgaradigan narsalar uchun istisno qiladi."
   - q: "Fowler Tell, Don't Ask haqida qanday pozitsiyada?"
     options:
-      - "Uni har doim qo'llash kerak deb hisoblaydi"
-      - "Uni o'zi asosiy qoida sifatida ishlatmaydi, ma'lumot va xatti-harakatni birga joylashtirishga intiladi va barcha query metodlarini yo'q qilishga urinishni tanqid qiladi"
-      - "Uni butunlay zararli deb hisoblaydi"
-      - "Uni faqat funksional dasturlash uchun tavsiya qiladi"
+      - "Uni asosiy dizayn qoidasi deb biladi va barcha getter va query'larni yo'qotishni tavsiya qiladi"
+      - "O'zi ishlatmaydi: xulq va ma'lumotni yaqinlashtiradi, query'larni yo'qotishni tanqid qiladi"
+      - "Uni butunlay zararli deb biladi va ma'lumotni xatti-harakatdan ajratishni tavsiya qiladi"
+      - "Uni funksional dasturlash tamoyili deb biladi, OO kodda qo'llashni tavsiya qilmaydi"
     answer: 1
     explain: "Fowler o'zi bu tamoyilni ishlatmasligini aytadi. U co-location (ma'lumot va xatti-harakat birga) g'oyasiga tayanadi va getter'larni yo'q qilishga harakat qiladigan \"GetterEradicator\"larni tanqid qiladi: ba'zan query oddiyroq."
   - q: "Quyidagi koddan qaysi refaktoring Tell, Don't Ask ruhiga eng mos? `if (account.getBalance() >= amount) { account.setBalance(account.getBalance() - amount) }`"
     options:
-      - "`account.getBalance()` ni o'zgaruvchiga olish"
-      - "`setBalance` ni `updateBalance` deb qayta nomlash"
-      - "Balansni global o'zgaruvchiga olish"
-      - "`account.withdraw(amount)` metodini yaratish va tekshiruvni uning ichiga ko'chirish"
+      - "`account.getBalance()` natijasini o'zgaruvchiga olib, ikki joyda ishlatish"
+      - "`setBalance` metodini `updateBalance` deb, niyatni aniqroq qilib nomlash"
+      - "Balansni global o'zgaruvchiga olib, getter va setter'dan butunlay qutulish"
+      - "`account.withdraw(amount)` yaratib, tekshiruvni uning ichiga ko'chirish"
     answer: 3
     explain: "Tekshiruv va o'zgarish balansning invariantiga tegishli, ular `Account` ichida bo'lishi kerak. Aks holda har bir chaqiruvchi tekshiruvni takrorlaydi va biri uni unutadi."
   - q: "Martinning fikricha, `ctxt.options.scratchDir.absolutePath` zanjiri qachon Demeter qonunini buzmaydi?"
     options:
-      - "Agar `ctxt`, `options`, `scratchDir` xatti-harakati yo'q oddiy ma'lumot strukturalari bo'lsa"
-      - "Agar bu kod test ichida bo'lsa"
-      - "Agar zanjir bitta qatorda yozilgan bo'lsa"
-      - "Hech qachon, bu har doim buzilish"
+      - "`ctxt`, `options`, `scratchDir` xulqsiz oddiy ma'lumot strukturalari bo'lsa"
+      - "Zanjir test kodida ishlatilsa, chunki testlarga bu qonun tatbiq etilmaydi"
+      - "Zanjir bitta ifodada yozilib, oraliq o'zgaruvchilarga bo'lib olinmagan bo'lsa"
+      - "Hech qachon: nuqtalar ketma-ketligi obyekt yoki struktura bo'lsa ham buzilish"
     answer: 0
     explain: "Martin qonun obyektlar uchun ekanini aytadi: ma'lumot strukturalari ichki tuzilishini ochiq beradi, shuning uchun ularning maydonlari bo'ylab yurish tabiiy. Muammo obyekt va struktura aralashib ketganda paydo bo'ladi."
   - q: "Demeter qonunini mexanik qo'llashning eng ko'p uchraydigan salbiy oqibati qaysi?"
     options:
-      - "Kod tezroq ishlaydi"
-      - "Testlar soni kamayadi"
-      - "Klasslar zanjirni yashirish uchun ko'plab delegatsiya metodlari bilan to'lib, sayoz \"middle man\"larga aylanadi"
-      - "TypeScript kompilyatsiyasi buziladi"
+      - "Kod sezilarli sekinlashadi, chunki JavaScript engine o'tkazgich metodni inline qilolmaydi"
+      - "Testlar soni kamayadi, chunki yashirilgan zanjirlarni alohida tekshirib bo'lmay qoladi"
+      - "Klasslar delegatsiya metodlariga to'lib, sayoz \"middle man\"larga aylanadi"
+      - "TypeScript chuqur zanjir tiplarini yo'qotib, qaytgan qiymatlar `any` bo'lib qoladi"
     answer: 2
     explain: "`order.getCustomerAddressCityName()` kabi o'nlab o'tkazgich metodlar interfeysni kengaytiradi, lekin chuqurlik bermaydi. Fowler buni \"Middle Man\" smell deb ataydi (74-dars). To'g'ri yechim odatda o'tkazgich emas, xatti-harakatni ko'chirish."
 task:

@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`GET /search?q=<lab-marker>` javobida `<lab-marker>` HTML ichida o'zgarishsiz ko'rindi. To'g'ri xulosa?"
     options:
-      - "Saqlangan XSS tasdiqlandi"
-      - "Zaiflik yo'q, chunki skript ishlamadi"
-      - "Marker kodlanmasdan aks etadi: reflected XSS ko'rsatkichi; kontekst va himoya (CSP) baholanadi, skript bajarilishi model yoki testda isbotlanmagan"
-      - "Bu CORS muammosi"
+      - "Saqlangan XSS tasdiqlandi: marker server bazasiga yozilib, sahifaga qaytdi"
+      - "Zaiflik yo'q: skript ishga tushmagani uchun aks etishning ahamiyati yo'q"
+      - "Reflected XSS ko'rsatkichi: marker kodlanmagan, bajarilishi isbotlanmagan"
+      - "CORS muammosi: boshqa origin bu HTML javobni o'qiy olishini ko'rsatadi"
     answer: 2
     explain: "Kodlanmagan aks etish kirish HTML parser'iga yetishini ko'rsatadi. Ta'sir kontekstga, CSP va brauzer xulqiga bog'liq. Marker saqlanmagan, ya'ni stored emas."
   - q: "CSRF uchun quyidagi shartlardan qaysi biri hal qiluvchi?"
     options:
-      - "API `Authorization: Bearer` header'ini talab qiladi va uni faqat o'z JavaScript'i qo'shadi"
-      - "Brauzer kredensialni (cookie) avtomatik qo'shadi va server so'rov qaysi origin'dan kelganini yoki CSRF token'ni tekshirmaydi"
-      - "Javobda `Server` header bor"
-      - "So'rov HTTPS orqali ketadi"
+      - "API `Authorization: Bearer` header'ini talab qiladi, uni o'z JavaScript'i qo'shadi"
+      - "Brauzer cookie'ni o'zi qo'shadi, server origin yoki CSRF token'ni tekshirmaydi"
+      - "Javobdagi `Server` header'i web server nomi va versiyasini oshkor qilib turadi"
+      - "So'rov HTTPS orqali ketadi, shuning uchun server uni ishonchli deb qabul qiladi"
     answer: 1
     explain: "CSRF brauzer avtomatik qo'shadigan kredensialga tayanadi. Begona sahifa Bearer header'ini qo'sha olmaydi. HTTPS CSRF'ni to'xtatmaydi."
   - q: "Javobda `Access-Control-Allow-Origin: https://boshqa.example.test` va `Access-Control-Allow-Credentials: true` bor, bu origin allowlist'da yo'q. Nima bu degani?"
     options:
-      - "Begona sahifa kirgan foydalanuvchining javobini o'qiy oladi (cookie yuborilsa)"
-      - "Hech narsa: CORS server himoyasi"
-      - "Faqat preflight ishlaydi"
-      - "Javob brauzerda har doim bloklanadi"
+      - "Begona sahifa foydalanuvchining cookie bilan olingan javobini o'qiy oladi"
+      - "Xavfi yo'q: CORS serverni himoya qiladi va begona origin so'rovini o'tkazmaydi"
+      - "Begona origin faqat preflight yubora oladi, asosiy javobni ko'rmaydi"
+      - "Credentials `true` bo'lgani uchun brauzer javobni har doim bloklaydi"
     answer: 0
     explain: "CORS brauzerga javobni o'qishga ruxsat beradigan mexanizm. Istalgan origin'ni aks ettirish va kredensialga ruxsat berish birgalikda xavfli."
   - q: "CORS sozlamasi yopiq bo'lsa, CSRF ham yopiqmi?"
     options:
-      - "Ha, CORS so'rov yuborilishini to'xtatadi"
-      - "Ha, agar `Vary: Origin` bo'lsa"
-      - "Faqat `GET` uchun"
-      - "Yo'q: CORS javobni o'qishni cheklaydi; oddiy forma so'rovi serverga baribir boradi va holatni o'zgartirishi mumkin"
+      - "Ha: CORS begona origin'dan so'rov yuborilishining o'zini to'xtatadi"
+      - "Ha: `Vary: Origin` bo'lsa, server begona origin so'rovini bajarmaydi"
+      - "`GET` uchun yo'q, `POST` uchun ha: CORS begona forma yuborilishini bloklaydi"
+      - "Yo'q: CORS o'qishni cheklaydi, oddiy forma so'rovi serverga baribir boradi"
     answer: 3
     explain: "Preflight talab qilinmaydigan so'rov serverda bajariladi, brauzer faqat javobni yashiradi. CSRF uchun alohida himoya kerak."
   - q: "`Fetch` standartiga ko'ra preflight (`OPTIONS`) so'rovi haqida qaysi fikr to'g'ri?"
     options:
-      - "Unga cookie doim qo'shiladi"
-      - "Unga kredensial qo'shilmaydi; server preflight'ni autentifikatsiyasiz baholashi kerak"
-      - "U faqat `GET` uchun yuboriladi"
-      - "U CSRF token'ini o'z ichiga oladi"
+      - "Unga brauzer cookie'ni doim qo'shadi, server sessiyani shunda tekshiradi"
+      - "Unga kredensial qo'shilmaydi, server uni autentifikatsiyasiz baholaydi"
+      - "U faqat `GET` so'rovidan oldin yuboriladi, `PUT` va `DELETE` uchun emas"
+      - "U CSRF token'ini olib boradi, server esa shu token orqali origin'ni taniydi"
     answer: 1
     explain: "Fetch Standard preflight kredensial olib yurmasligini aytadi. Autentifikatsiya talab qiladigan preflight handler'i haqiqiy so'rovni buzadi."
   - q: "Retestda reflected XSS tuzatilganini qanday tekshirasiz?"
     options:
-      - "Faqat `alert` so'zini filtrlash bor-yo'qligini ko'rasiz"
-      - "WAF o'rnatilganini tasdiqlaysiz"
-      - "O'sha marker javobda shu kontekst uchun kodlangan holda ko'rinishini va boshqa aks etish nuqtalarini tekshirasiz"
-      - "Sahifani bir marta ochib ko'rasiz"
+      - "Javobda `alert` so'zini filtrlaydigan yangi tekshiruv qo'shilganini ko'raman"
+      - "Ilova oldiga WAF o'rnatilib, qoidalari yoqilganini tasdiqlayman"
+      - "Marker kontekstga mos kodlanganini va boshqa joylarni tekshiraman"
+      - "Sahifani bir marta ochib, ko'rinishi avvalgidek ekanini tekshiraman"
     answer: 2
     explain: "Tuzatish kontekstga mos encoding. So'z filtrlash ildiz sababni yopmaydi."
 task:

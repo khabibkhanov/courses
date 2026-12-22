@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "64 yozuvli TLB va 4 KiB sahifalar bilan jarayon 512 MiB ni tasodifiy tartibda o'qiydi. TLB hit rate qanday bo'ladi va nega?"
     options:
-      - "Yuqori: TLB har doim 90% dan oshadi, chunki u kesh"
-      - "Juda past: TLB reach 64 x 4 KiB = 256 KiB, working set 512 MiB, tasodifiy murojaat deyarli har safar miss beradi"
-      - "Nolga teng: TLB tasodifiy murojaatlarni umuman keshlamaydi"
-      - "Hit rate faqat RAM hajmiga bog'liq"
+      - "Yuqori: TLB ham kesh, hit rate har qanday holda 90% dan oshadi"
+      - "Juda past: TLB reach atigi 256 KiB, working set esa 512 MiB"
+      - "Aynan 0: tasodifiy o'qilgan sahifalarni TLB keshlamaydi"
+      - "RAM'ga bog'liq: RAM yetsa, hamma tarjima TLB'da qoladi"
     answer: 1
     explain: "Kesh samarali bo'lishi uchun locality kerak. Qamrov (reach) 256 KiB, working set 2048 baravar katta, tasodifiy murojaat uchun hit ehtimoli reach / working set atrofida bo'ladi. U nol emas (kichik ehtimol bilan hit bo'ladi) va RAM hajmiga bog'liq emas. Huge page reach'ni 512 baravar oshiradi."
   - q: "THP yoqilgan (`enabled = madvise`) tizimda Node.js servisi hech qachon `madvise(MADV_HUGEPAGE)` chaqirmaydi. Uning heap'i THP oladimi?"
     options:
-      - "Ha: kernel hamma anonymous xotirani avtomatik 2 MiB bloklarga aylantiradi"
-      - "Ha, lekin faqat swap yoqilgan bo'lsa"
-      - "Yo'q: `madvise` rejimida THP faqat `MADV_HUGEPAGE` bilan belgilangan hududlarga beriladi; boshqa hududlar oddiy 4 KiB sahifalarda qoladi"
-      - "Yo'q: THP faqat kernel xotirasi uchun"
+      - "Ha: kernel har qanday anonymous xotirani avtomatik 2 MiB bloklarga o'giradi"
+      - "Ha, lekin swap yoqilgan bo'lsa: `khugepaged` sahifalarni swap orqali yig'adi"
+      - "Yo'q: `madvise` rejimida THP faqat `MADV_HUGEPAGE` qilingan hududga beriladi"
+      - "Yo'q: THP kernel xotirasi uchun, user jarayon heap'iga umuman berilmaydi"
     answer: 2
     explain: "`enabled` ning uchta qiymati: `always` (hamma mos hudud), `madvise` (faqat so'ragan hudud), `never`. Bu mashinada default `madvise`. THP anonymous va shmem uchun ishlaydi, kernel xotirasi uchun emas. Swap THP rejimiga ta'sir qilmaydi."
   - q: "512 MiB xotirani to'ldirishda `perf stat` 4 KiB sahifa bilan 131138, THP bilan 322 ta page-fault ko'rsatdi. Nega THP bilan to'ldirish tezroq (0.098 s ga qarshi 0.190 s)?"
     options:
-      - "Har 2 MiB ga bitta fault (512 baravar kamroq kernelga kirish-chiqish va jadval yozuvlari), shuningdek jadval yurishlari kamayadi"
-      - "THP xotirani nolga to'ldirmaydi"
-      - "THP RAM o'rniga disk ishlatadi"
-      - "Protsessor THP sahifalarga tezroq yozadi, chunki ular fizik jihatdan boshqacha"
+      - "Har 2 MiB ga bitta fault bo'ladi: kernelga kirishlar keskin kamayadi"
+      - "THP sahifalari nollanmaydi, shuning uchun to'ldirish qisqaradi"
+      - "THP xotirani diskdan bitta katta blok qilib oldindan o'qiydi"
+      - "Protsessor huge page ichiga baytlarni tezroq yo'l bilan yozadi"
     answer: 0
     explain: "512 MiB / 2 MiB = 256 ta fault (yana ~66 ta dasturning o'zi), 4 KiB bilan 131072 ta. Har fault kernelga o'tish va yozuv o'rnatish. Nollash baribir bajariladi (kernel 2 MiB ni nollaydi), shuning uchun yutuq fault sonining kamayishidan. Disk ishtirok etmaydi, fizik jihatdan farq yo'q."
   - q: "`fork()` dan keyin ota jarayon THP bilan qoplangan hududning bitta baytiga yozdi. Bu kernelda (6.18) real o'lchovda nima kuzatildi?"
     options:
-      - "Hech narsa: huge sahifalar copy-on-write'dan ozod"
-      - "Fork'dan keyin THP butun jarayon uchun o'chadi"
-      - "Kernel butun 2 MiB ni nusxalaydi va jarayon xotirasi 2 MiB ga o'sadi"
-      - "Kernel ulashilgan 2 MiB sahifani PTE darajasiga bo'ladi (split) va faqat 4 KiB nusxa oladi; shu hudud huge sahifa bo'lib qolmaydi (`AnonHugePages` kamayadi), birinchi yozuv esa oddiy 4 KiB copy-on-write'dan qimmatroq"
+      - "Hech narsa: huge sahifalar copy-on-write'dan ozod, ota to'g'ridan-to'g'ri yozadi"
+      - "Fork'dan keyin THP butun ota jarayon uchun o'chib, hamma hudud 4 KiB bo'ladi"
+      - "Kernel 2 MiB ni to'liq nusxalab, ota xotirasi birdaniga 2 MiB ga o'sadi"
+      - "Huge sahifa PTE darajasiga bo'linib (split), 4 KiB nusxa olinadi"
     answer: 3
     explain: "Ulashilgan huge sahifaga yozuv fault beradi, kernel PMD yozuvini bo'ladi va oddiy 4 KiB sahifa kabi nusxa oladi (42-darsda o'lchanadi: AnonHugePages 100 ta tegilgan 2 MiB hududga 204800 kB ga kamaydi). Yutuq: kam nusxa. Narx: huge sahifa yo'qoladi va yozuv sekinroq. Fork'dan keyin THP o'chib qolmaydi, qolgan hududlar huge bo'lib turadi."
   - q: "PostgreSQL'da `shared_buffers = 32GB`, 400 ta backend. THP emas, aynan hugetlbfs (`huge_pages = on`) tavsiya etilishining asosiy sababi?"
     options:
-      - "hugetlbfs sahifalari swap'ga chiqadi va tezroq tiklanadi"
-      - "Oldindan ajratilgan pool kafolatlangan (compaction'ga bog'liq emas), swap'ga tushmaydi va 2 MiB sahifalar page table hajmini 512 baravar kamaytiradi"
-      - "hugetlbfs TLB'ni butunlay o'chiradi"
-      - "THP shared memory bilan umuman ishlamaydi"
+      - "hugetlbfs sahifalari swap'ga 2 MiB bo'lib chiqadi va tez tiklanadi"
+      - "Pool oldindan ajratilgan, swap'lanmaydi, jadval kichrayadi"
+      - "hugetlbfs tarjimani TLB'siz bajaradi, shuning uchun miss bo'lmaydi"
+      - "THP shared memory'ni qo'llamaydi, `shared_buffers` ga umuman ulanmaydi"
     answer: 1
     explain: "hugetlbfs pool'i boshdan ajratiladi, bo'laklanish tufayli ajratish muvaffaqiyatsiz bo'lishi mumkin emas (pool to'lmasa, ishga tushish xato bilan tugaydi), sahifalar swap'lanmaydi. 2 MiB sahifa bilan 400 backend uchun jadval hajmi 4 KiB'dagiga nisbatan 512 baravar kichik. THP shmem bilan ishlay oladi, lekin kafolat bermaydi."
   - q: "`/proc/vmstat` da `thp_fault_fallback` tez o'sib bormoqda, `AnonHugePages` esa kutilganidan kichik. Bu nimani bildiradi?"
     options:
-      - "THP o'chirilgan"
-      - "Dastur ko'p swap ishlatmoqda"
-      - "Kernel 2 MiB sahifa so'ragan, lekin uzluksiz bo'sh 2 MiB blok topa olmagan (xotira bo'laklangan) va oddiy 4 KiB sahifaga qaytgan"
-      - "TLB to'lgan"
+      - "THP `never` rejimiga o'tgan, kernel urinishni hisoblab qo'ymoqda"
+      - "Dastur sahifalari swap'ga chiqib, qaytishda 4 KiB bo'lib kelmoqda"
+      - "2 MiB uzluksiz blok topilmay, 4 KiB sahifaga qaytilyapti"
+      - "TLB to'lib qolgan, kernel unga sig'maydigan huge page'ni rad etmoqda"
     answer: 2
     explain: "Fallback - THP urinishi bo'ldi, lekin hozir mos bo'sh blok yo'q (yoki hududning tekislanishi mos emas). Sabab odatda bo'laklangan xotira (`defrag` sozlamasi compaction qanchalik tirishishini belgilaydi). THP o'chirilgan bo'lsa urinish ham bo'lmasdi (`thp_fault_alloc` ham o'smaydi)."
 task:

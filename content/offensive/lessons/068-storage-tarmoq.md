@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Bucket policy `Principal: \"*\"` bilan `s3:GetObject`ga ruxsat beradi, sharti `aws:SecureTransport = true`. Bu kirishni kimga cheklaydi?"
     options:
-      - "Faqat akkaunt a'zolariga"
-      - "Hech kimga: shart faqat TLS talab qiladi, kimligini cheklamaydi"
-      - "Faqat VPC ichidagilarga"
-      - "Faqat MFA'li user'larga"
+      - "AWS akkaunti a'zolariga: TLS ulanishda IAM identity tekshiriladi"
+      - "Hech kimga: shart faqat TLS talab qiladi, kim ekanini tekshirmaydi"
+      - "VPC ichidagilarga: `SecureTransport` ichki tarmoqni bildiradi"
+      - "MFA'li user'larga: xavfsiz transport ikkinchi faktorni ham so'raydi"
     answer: 1
     explain: "Shart so'rov qanday yuborilganini tekshiradi, kim yuborganini emas. HTTPS bilan istalgan kishi o'qiydi."
   - q: "Akkaunt darajasida Block Public Access yoqilgan, bitta bucket'da esa o'chiq. Bucket policy ochiq. Natija?"
     options:
-      - "Bucket ochiq, chunki bucket sozlamasi ustun"
-      - "Faqat egasi uchun 403"
-      - "Policy o'chiriladi"
+      - "Bucket ochiq qoladi, chunki bucket darajasidagi sozlama akkauntnikidan ustun turadi"
+      - "Bucket egasining o'zi ham 403 oladi, chunki ikki sozlama bir-biriga zid kelib qolgan"
+      - "S3 ochiq bucket policy'ni avtomatik o'chirib, bucket sozlamasini ham yoqib qo'yadi"
       - "Ochiq kirish bloklanadi: S3 eng cheklovchi kombinatsiyani qo'llaydi"
     answer: 3
     explain: "S3 akkaunt, organization, access point va bucket sozlamalaridan eng cheklovchisini qo'llaydi. BPA policy'ni o'zgartirmaydi, uni kuchsizlantiradi."
   - q: "Security group'da `0.0.0.0/0` dan 443 va 22 portlar ochiq. Auditor nima deydi?"
     options:
-      - "Ikkalasi ham kritik"
-      - "Ikkalasi ham normal, chunki security group stateful"
-      - "443 web xizmat uchun kutilgan bo'lishi mumkin; 22 boshqaruv porti butun internetga ochiq va cheklanishi kerak"
-      - "22 xavfsiz, chunki SSH shifrlangan"
+      - "Ikkalasi ham kritik: internetdan kiruvchi har qanday port umuman yopilishi shart"
+      - "Ikkalasi ham normal: security group stateful bo'lgani uchun begona ulanish o'tmaydi"
+      - "443 web uchun kutilgan bo'lishi mumkin, 22 boshqaruv porti esa cheklanishi kerak"
+      - "443 ni cheklash kerak, 22 esa xavfsiz: SSH ulanishi boshidan oxirigacha shifrlangan"
     answer: 2
     explain: "Baholash xizmatning vazifasiga bog'liq. Boshqaruv xizmati VPN bloki bilan cheklanadi yoki Session Manager kabi kiruvchi portsiz usul ishlatiladi."
   - q: "Pentester ochiq zaxira bucket'ini topdi. Ta'sirsiz tasdiqlash uchun nima yetarli?"
     options:
-      - "Imzosiz list so'rovi muvaffaqiyatli bo'lgani va obyekt nomlari (mazmunisiz), mijozga darhol xabar"
-      - "Barcha fayllarni yuklab olish"
-      - "Bitta faylni ochib, mijozlar ro'yxatini tekshirish"
-      - "Bucket'ga test fayl yozish"
+      - "Imzosiz list muvaffaqiyati va obyekt nomlari, mijozga darhol xabar"
+      - "Barcha fayllarni yuklab olib, sizgan ma'lumot hajmini aniq hisoblab berish"
+      - "Bitta faylni ochib, unda haqiqiy mijozlar ma'lumoti borligini tekshirish"
+      - "Bucket'ga kichik test fayl yozib, keyin uni o'chirib, ruxsatni isbotlash"
     answer: 0
     explain: "Obyekt mazmunini o'qish shart emas: ruxsat borligi isbotlangan. Yozish holatni o'zgartiradi. Shaxsiy ma'lumot bo'lishi mumkin, shuning uchun minimal dalil."
   - q: "CloudTrail trail management event'larni yozadi, data event'lar esa o'chiq. Zaxira bucket'dan obyekt kim tomonidan o'qilganini ko'rasizmi?"
     options:
-      - "Ha, hamma narsa yoziladi"
-      - "Faqat muvaffaqiyatsiz urinishlar ko'rinadi"
-      - "Faqat root harakatlari"
-      - "Yo'q: `GetObject` data event, sukut bo'yicha yozilmaydi va Event history'da ham yo'q"
+      - "Ha: trail yoqilgan bo'lsa, `GetObject` ham management event sifatida yoziladi"
+      - "Qisman: muvaffaqiyatsiz o'qish urinishlari ko'rinadi, muvaffaqiyatlilari yo'q"
+      - "Yo'q, lekin Event history'da `GetObject` yozuvlari 90 kun davomida saqlanadi"
+      - "Yo'q: `GetObject` data event bo'lib, u sukut bo'yicha trail'ga umuman yozilmaydi"
     answer: 3
     explain: "Nozik bucket'lar uchun data event'lar alohida yoqiladi. Aks holda sizish bo'lganini aniqlash va hajmini o'lchash qiyin."
   - q: "`BlockPublicPolicy` nimani qiladi?"
     options:
-      - "Mavjud barcha ochiq policy'larni o'chiradi"
-      - "Ochiq kirish beradigan yangi bucket policy yozilishini rad etadi, mavjud policy'ni o'zgartirmaydi"
-      - "Faqat ACL'larni e'tiborsiz qoldiradi"
-      - "Bucket'ni shifrlaydi"
+      - "Mavjud barcha ochiq bucket policy'larni o'chirib, bucket'larni private qiladi"
+      - "Ochiq kirish beradigan yangi policy'ni rad etadi, mavjud policy'ga tegmaydi"
+      - "Ochiq ACL'larni e'tiborsiz qoldiradi, bucket policy'ga esa ta'sir qilmaydi"
+      - "Ochiq policy'li bucket'dagi yangi va eski obyektlarni avtomatik shifrlaydi"
     answer: 1
     explain: "Mavjud ochiq policy ta'sirini cheklash uchun `RestrictPublicBuckets` kerak; ACL uchun `IgnorePublicAcls`. Tavsiya to'rtalasini yoqish."
 task:

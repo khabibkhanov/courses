@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Production'da bitta ma'lumotlar markazi chiqish link'i 100% band, lekin foydali ma'lumot (goodput) link tezligining uchdan biridan kam. Link'dagi paketlarning ko'pi qabul qiluvchiga allaqachon yetgan ma'lumotning nusxalari. Bu holatning nomi va sababi qaysi?"
     options:
-      - "Bufferbloat: navbat juda katta, shuning uchun hamma paket kech keladi"
-      - "Congestion collapse: kechikkan yoki yo'qolgan paketlar qayta yuboriladi, nusxalar link sig'imini egallaydi va foydali ish kamayadi"
-      - "Head-of-line blocking: bitta paket yo'qolgani uchun qolganlari ilovaga berilmaydi"
-      - "Flow control: qabul qiluvchi oynasi nolga tushgan"
+      - "Bufferbloat: navbat juda katta, shuning uchun hamma paket kech yetib boradi"
+      - "Congestion collapse: qayta yuborilgan nusxalar link sig'imini egallaydi"
+      - "Head-of-line blocking: bitta paket yo'qolib, qolganlari ilovaga berilmaydi"
+      - "Flow control: qabul qiluvchi oynasi nolga tushib, yuboruvchi probe yuboryapti"
     answer: 1
     explain: "RFC 896 tasvirlagan holat: yo'lda kechikayotgan paketlarning timeout bo'lishi qayta yuborishga olib keladi, nusxalar navbatni yanada uzaytiradi va tashlanadigan paketlar ko'payadi. Link band, lekin foydali ish oz. Bufferbloat kechikishni oshiradi, goodput'ni emas; HOL blocking ilovaga berishni to'xtatadi, link'ni to'ldirmaydi; flow control esa yuboruvchini qabul qiluvchi buferi bilan cheklaydi, tarmoq bilan emas."
   - q: "Ikki oqim umumiy link'ni 100 birlik sig'imda bo'lishadi, hozir x1 = 10 va x2 = 60. Har round'da yig'indi sig'imdan oshmasa ikkalasi +1 qo'shadi, oshsa ikkalasi ham 2 marta kamayadi. Farq |x1 - x2| qanday o'zgaradi?"
     options:
-      - "Additive qadam farqni o'zgartirmaydi, har multiplicative kamayish uni yarmiga tushiradi: farq nolga intiladi"
-      - "Har ikki qadam farqni oshiradi, chunki katta oqim tezroq o'sadi"
-      - "Farq o'zgarmaydi: ikkala qadam ham ikki oqimga bir xil ta'sir qiladi"
-      - "Additive qadam farqni kamaytiradi, multiplicative qadam oshiradi"
+      - "+1 farqni saqlaydi, har 2 marta kamayish uni yarmiga tushiradi: farq nolga intiladi"
+      - "Har ikkala qadam ham farqni oshiradi, chunki katta oqim har doim tezroq o'sib boradi"
+      - "Farq o'zgarmaydi: ikkala qadam ikki oqimga bir xil ta'sir qilgani uchun u saqlanadi"
+      - "+1 qadam farqni kamaytiradi, 2 marta kamayish esa uni yana avvalgiga qaytaradi"
     answer: 0
     explain: "Bir xil son qo'shish ayirmani saqlaydi, ikkala qiymatni bir xil songa ko'paytirish esa ayirmani shu songa ko'paytiradi. Ko'paytuvchi 0.5 bo'lgani uchun farq har kamayishda yarmiga tushadi. Shuning uchun AIMD adolatga yaqinlashadi, AIAD farqni saqlaydi, MIMD esa nisbatni saqlaydi."
   - q: "Laboratoriyada ikkinchi oqim birinchisidan 1.5 s keyin boshlandi, bir necha sekundda ikkalasi ham bir-biriga yaqin ulush oldi. Bu qanday yuz berdi?"
     options:
-      - "Router ikkinchi oqimga ustuvorlik berdi"
-      - "Birinchi oqim ikkinchisi kelganda o'z cwnd'ini o'zi kamaytirdi, chunki unga signal yuborildi"
-      - "Har yo'qotishda katta cwnd ko'proq kamayadi (yarmi), har RTT da ikkalasi bir xil +1 segment qo'shadi: farq har yo'qotishda qisqaradi"
-      - "TCP har ulanishga link sig'imining teng ulushini oldindan ajratadi"
+      - "Router yangi kelgan ikkinchi oqimga ustuvorlik berib, uning ulushini oshirdi"
+      - "Birinchi oqim ikkinchisi haqida signal olib, o'z cwnd'ini oldindan yarmiga tushirdi"
+      - "Har yo'qotishda katta cwnd ko'proq kamaydi, o'sish esa ikkalasida bir xil edi"
+      - "TCP har bir ulanishga link sig'imining teng ulushini handshake'da ajratadi"
     answer: 2
     explain: "Router faqat navbat to'lganda paket tashlaydi, oqimlar haqida bilmaydi. Yo'qotishda har bir yuboruvchi o'z cwnd'ini yarmiga tushiradi: katta oqim mutlaq qiymatda ko'proq yo'qotadi. O'sishda esa ikkalasi har RTT da 1 segmentdan qo'shadi. Natijada ikki oqim cwnd'lari orasidagi farq kamayib boradi. Hech kim oldindan ulush ajratmaydi."
   - q: "Ilova bitta serverga 8 ta parallel TCP ulanish ochdi, boshqa mijoz esa bitta ulanish ochgan. Ikkalasi bir xil tiqilgan link'dan o'tadi. Link sig'imi qanday taqsimlanishi kutiladi?"
     options:
-      - "Teng: ikki mijozga 50% dan, chunki AIMD mijozlarni adolatli bo'ladi"
-      - "Birinchi mijoz 8/9 ulush oladi: AIMD ulanishlar orasida adolatli, mijozlar orasida emas"
-      - "Bitta ulanishli mijoz hammasini oladi, chunki uning cwnd'i kattaroq o'sadi"
-      - "Hech biri hech narsa olmaydi, chunki 9 ta oqim collapse keltiradi"
+      - "Teng, 50% dan: AIMD har mijozga bir xil ulush beradi"
+      - "8 ulanishli mijoz 8/9 oladi: adolat ulanishlar orasida"
+      - "Bitta ulanishli mijoz ko'p oladi: cwnd'i tezroq o'sadi"
+      - "Link deyarli bo'sh qoladi: 9 ta oqim collapse keltiradi"
     answer: 1
     explain: "TCP adolati har oqim bo'yicha, mijoz yoki ilova bo'yicha emas. Bir xil RTT va yo'qolish sharoitida 9 oqim teng bo'linadi, 8 tasi bir mijozniki bo'lgani uchun u 8/9 ni oladi. Shu sababli parallel ulanishlar soni (brauzerdagi 6 ta ulanish, katta pool) adolatni buzish vositasi bo'lib qoladi. Collapse AIMD ishlatuvchi oqimlarda yuz bermaydi."
   - q: "Laboratoriyada ko'r yuboruvchilar soni 2 dan 8 ga oshganda link baribir to'la edi, lekin noyob (qabul qiluvchiga yetgan yangi) baytlar ulushi 85% dan 33% gacha tushdi. Nima o'zgardi?"
     options:
-      - "Umumiy oyna (oqimlar soni x 100 segment) navbatdan ancha kattalashdi: tashlashlar ko'paydi va RTO'dan keyin har oqim butun oynasini qayta yubordi, navbat nusxalar bilan to'ldi"
-      - "Link tezligi oqimlar soniga qarab pasaydi"
-      - "Router 8 oqimda har paketni ikki marta jo'natadi"
-      - "2 oqim UDP kabi, 8 oqim esa TCP kabi ishlaydi"
+      - "Umumiy oyna navbatdan ancha oshdi: ko'p tashlandi va nusxalar qayta yuborildi"
+      - "Oqimlar soni ko'paygani sari link tezligi pasaydi, chunki har biriga kamroq joy tegdi"
+      - "Router 8 ta oqimda har bir paketni ikki marta jo'natib, navbatni nusxaga to'ldirdi"
+      - "2 oqimda flow control ishlagan, 8 oqimda esa qabul oynasi umuman hisobga olinmagan"
     answer: 0
     explain: "Tashlash va qayta yuborish hajmi umumiy oynaning navbatdan qanchalik kattaligiga bog'liq. Kam oqimda tashlashlar oz, RTO takrorlari kam. Ko'p oqimda hamma RTO'dan keyin oynasini qayta yuboradi (modelda go-back-N) va navbatni nusxalar to'ldiradi. Link tezligi va router xatti-harakati o'zgarmaydi, hamma oqim TCP."
   - q: "Backend servisingiz to'lov provayderiga so'rov yuboradi, timeout 1 s, xato bo'lsa darhol 3 marta qayta urinadi. Provayder sekinlashganda nima bo'ladi va AIMD g'oyasi bu yerda nimani o'rgatadi?"
     options:
-      - "Qayta urinishlar yuklamani kamaytiradi, chunki xato olgan mijoz kamroq so'rov yuboradi"
-      - "Timeout'ni 10 marta oshirsa muammo hal bo'ladi, backoff kerak emas"
-      - "Muammo faqat TCP darajasida, ilova qayta urinishi unga ta'sir qilmaydi"
-      - "Qayta urinishlar sekinlashgan servisga yuklamani oshiradi (ilova darajasidagi collapse); signal kelganda tezlikni kamaytirish kerak: exponential backoff, jitter, retry budget"
+      - "Qayta urinishlar yuklamani kamaytiradi: xato olgan mijoz keyingi so'rovni sekin yuboradi"
+      - "Timeout'ni 10 marta oshirish muammoni to'liq hal qiladi, backoff esa kerak bo'lmaydi"
+      - "Muammo faqat TCP darajasida: AIMD yuklamani o'zi tartiblaydi, urinishlar ta'sirsiz"
+      - "Darhol qayta urinish yuklamani oshiradi; signalda sekinlash kerak: backoff, jitter"
     answer: 3
     explain: "Sekin servisga darhol qayta urinish yuklamani 4 martagacha oshiradi: RFC 896 mexanizmining ilova darajasidagi nusxasi. Yechim ham shu g'oya: signal (timeout, 5xx) kelganda tezlikni kamaytirish (backoff, jitter, retry budget, circuit breaker). Timeout'ni oshirish ochiq so'rovlar va navbatni ko'paytirishi mumkin."
   - q: "Ikki oqim bir link'da, RTT'lari 20 ms va 100 ms. Ikkalasi ham Reno. Uzoq muddatda qaysi biri ko'proq ulush oladi va nega?"
     options:
-      - "100 ms oqim: uning cwnd'i kattaroq o'sadi"
-      - "Teng: AIMD RTT'ga bog'liq emas"
-      - "20 ms oqim: har RTT da +1 segment qo'shadi, qisqa RTT sekundiga ko'p RTT degani, shuning uchun u tezroq o'sadi va ko'proq oladi"
-      - "100 ms oqim, chunki uzoq RTT'da yo'qotish kamroq bo'ladi"
+      - "100 ms oqim: har RTT'da uzoqroq vaqt bo'lgani uchun cwnd'i kattaroq o'sadi"
+      - "Teng ulush: AIMD har yo'qotishda yarmiga tushiradi, shuning uchun RTT ahamiyatsiz"
+      - "20 ms oqim: +1 segment har RTT'da qo'shiladi, demak u sekundiga tezroq o'sadi"
+      - "100 ms oqim: uzoq RTT'da u kamroq yo'qotadi va cwnd'ini saqlab qoladi"
     answer: 2
     explain: "Additive increase 'har RTT da 1 segment' bo'lgani uchun sekundiga o'sish tezligi 1/RTT ga proporsional. Qisqa RTT oqimi tezroq tiklanadi va ko'proq oladi. Bu AIMD'ning ma'lum kamchiligi: adolat faqat bir xil RTT uchun. CUBIC o'sishni vaqtga bog'laydi (51-dars)."
 task:

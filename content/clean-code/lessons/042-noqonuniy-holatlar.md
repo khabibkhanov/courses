@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Alexis King ta'rifiga ko'ra, validatsiya va parse qilish o'rtasidagi asosiy farq nima?"
     options:
-      - "Parse qilish tezroq"
-      - "Validatsiya faqat frontend'da, parse faqat backend'da"
-      - "Parse qilish faqat JSON uchun"
-      - "Validatsiya tekshiradi va hech narsa qaytarmaydi (bilim yo'qoladi), parse qilish esa xuddi shu tekshiruvni qilib, bilimni saqlaydigan aniqroq tip qaytaradi"
+      - "Parse qilish validatsiyadan tezroq, chunki ma'lumot ustidan bir marta o'tiladi"
+      - "Validatsiya frontend'da foydalanuvchi uchun, parse esa backend'da server uchun bajariladi"
+      - "Parse qilish JSON matnini obyektga aylantiradi, validatsiya esa boshqa formatlar uchun"
+      - "Validatsiya tekshiruv bilimini yo'qotadi, parse esa uni aniqroq tipda saqlab qaytaradi"
     answer: 3
     explain: "Validator tekshiruv natijasini tashlab yuboradi, shuning uchun keyingi kod uni yana tekshirishga majbur. Parser natijani tipga yozadi: `NonEmpty<T>` olgan funksiya ro'yxat bo'sh emasligini qayta tekshirmaydi."
   - q: "\"Shotgun parsing\" nima?"
     options:
-      - "JSON'ni bir necha marta parse qilish"
-      - "Parallel parse qilish"
-      - "Kirish ma'lumotini tekshirish kod bo'ylab, ishlov berish bilan aralash tarqalib ketgan antipattern; noto'g'ri qism to'g'ri qismlar allaqachon ishlatilgandan keyin topilishi mumkin"
-      - "Regex bilan parse qilish"
+      - "Bitta JSON matnini servisning har bir qatlamida qaytadan parse qiladigan antipattern"
+      - "Katta kirish faylini bir nechta oqimda parallel bo'laklab parse qilish usuli"
+      - "Tekshiruv ishlov bilan aralashib, kod bo'ylab tarqalib ketgan antipattern"
+      - "Bitta ulkan regex bilan butun kirishni birdaniga parse qilishga urinish uslubi"
     answer: 2
     explain: "King bu atamani LangSec tadqiqotlaridan oladi. Xavf: ma'lumotning bir qismi bo'yicha amal bajarilgandan keyin boshqa qismi noto'g'ri ekani topiladi va orqaga qaytarish qiyin yoki imkonsiz."
   - q: "Quyidagi tipdagi asosiy muammo nima? `type Payment = { status: \"pending\" | \"paid\" | \"failed\"; paidAt?: Date; failureReason?: string }`"
     options:
-      - "status string bo'lishi kerak"
-      - "Date o'rniga number kerak"
-      - "Muammo yo'q"
-      - "Tip `status: \"paid\"` va `paidAt` yo'q yoki `status: \"pending\"` va `failureReason` bor kabi noqonuniy kombinatsiyalarni ifodalashga yo'l qo'yadi"
+      - "`status` literal union o'rniga `string` bo'lishi kerak, aks holda yangi holat qo'shilmaydi"
+      - "`paidAt` uchun `Date` emas, `number` kerak: aks holda tipni JSON'da saqlab bo'lmaydi"
+      - "Jiddiy muammo yo'q: ixtiyoriy maydonlar har bir holatni moslashuvchan ifodalaydi"
+      - "Tip noqonuniy kombinatsiyaga yo'l qo'yadi: masalan, \"paid\" holatda `paidAt` yo'q"
     answer: 3
     explain: "Ixtiyoriy maydonlar 2 x 2 x 3 = 12 kombinatsiya beradi, ulardan faqat 3 tasi ma'noli. Discriminated union har holat uchun faqat uning maydonlarini beradi va qolganlarini tipda imkonsiz qiladi."
   - q: "King \"burden of proof\"ni qayerga surishni tavsiya qiladi?"
     options:
-      - "Yuqoriga, tizim chegarasiga yoki ma'lumot birinchi kerak bo'lgan joyga, lekin undan ham yuqoriga emas"
-      - "Iloji boricha pastga, ma'lumot ishlatiladigan har bir funksiyaga"
-      - "Ma'lumotlar bazasiga"
-      - "Testlarga"
+      - "Yuqoriga, tizim chegarasi yoki birinchi kerak joyga, lekin undan yuqoriga emas"
+      - "Iloji boricha pastga, ya'ni ma'lumotni ishlatadigan har bir funksiyaning ichiga"
+      - "Ma'lumotlar bazasiga, ya'ni barcha tekshiruvlarni constraint'larga topshirishga"
+      - "Testlarga, ya'ni noto'g'ri ma'lumot holatlarini unit testlar bilan ushlashga"
     answer: 0
     explain: "Ma'lumotni iloji boricha erta aniq shaklga keltiring, shunda ichki kod faqat yaroqli tiplar bilan ishlaydi. \"Undan ham yuqoriga emas\" qismi muhim: hali ma'lum bo'lmagan narsani juda erta talab qilish ham xato."
   - q: "Zod'da `schema.safeParse(input)` qanday natija qaytaradi?"
     options:
-      - "Har doim parse qilingan qiymatni yoki throw qiladi"
-      - "`{ success: true, data }` yoki `{ success: false, error }` ko'rinishidagi discriminated union"
-      - "boolean"
-      - "Promise"
+      - "Parse qilingan qiymatni qaytaradi, xato bo'lsa esa `ZodError` tashlaydi"
+      - "`{ success: true, data }` yoki `{ success: false, error }` ko'rinishidagi obyektni"
+      - "`true` yoki `false` qaytaradi, `data`ni esa alohida chaqiruv bilan olinadi"
+      - "Har doim Promise qaytaradi, natijani `await` bilan kutib olish kerak bo'ladi"
     answer: 1
     explain: "`safeParse` throw qilmaydi va natijani `success` maydoni bo'yicha ajratiladigan union sifatida qaytaradi. `parse` esa xato bo'lsa throw qiladi. Ikkalasi ham muvaffaqiyatda tiplangan `data` beradi."
   - q: "Qaysi holatda invariantni tipda to'liq ifodalashga urinish ortiqcha?"
     options:
-      - "To'lov holatlari uchun"
-      - "Invariant murakkab (masalan, \"bron sanalari boshqa bronlar bilan kesishmasin\") va uni tipda ifodalash kodni tushunarsiz qiladi; bunda smart constructor va izoh yetarli"
-      - "API kirishini tekshirishda"
-      - "Bo'sh bo'lmagan massiv uchun"
+      - "To'lov holatlarida: union turlari paid va pending farqini ortiqcha murakkablashtiradi"
+      - "Invariant murakkab bo'lib (bronlar kesishmasin), tipda kodni tushunarsiz qilsa"
+      - "API kirishini tekshirishda: chegarada `any` qoldirib, ichkarida tekshirish yetarli"
+      - "Bo'sh bo'lmagan massivda: `NonEmpty` kabi tip hech qanday foydali kafolat bermaydi"
     answer: 1
     explain: "Kingning o'zi maqola oxirida bu ideallar ekanini, ba'zi invariantlarni to'liq kodlash mehnatga arzimasligini va izoh bilan hujjatlash yetarli bo'lishi mumkinligini aytadi. DB bilan bog'liq invariantlar ko'pincha faqat runtime'da tekshiriladi."
 task:

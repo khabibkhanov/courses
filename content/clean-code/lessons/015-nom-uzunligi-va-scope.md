@@ -22,42 +22,42 @@ quiz:
     explain: "Nom uzunligi scope'ga mos bo'lishi kerak. Ikki qatorli callback'da `v` va kontekst (`vehicles.map`) yetarli. Eksport qilinadigan funksiya va modul darajasidagi qiymat esa keng scope'ga ega va qisqa nom bilan qimmatga tushadi."
   - q: "`Address` klassi ichida `state`, `city`, `street` maydonlari bor. Ularni `addrState`, `addrCity` deb qayta nomlash kerakmi?"
     options:
-      - "Ha, bu kontekst qo'shadi"
-      - "Yo'q: klass nomi kontekstni beradi. `addr` prefiksi faqat kontekst yo'q joyda (masalan, alohida lokal o'zgaruvchilarda) mantiqli"
-      - "Ha, chunki `state` React'dagi state bilan to'qnashadi"
-      - "Yo'q, chunki prefikslar har doim taqiqlangan"
+      - "Ha: `addr` prefiksi maydonlar aynan manzilga tegishli ekanini ko'rsatib, zarur kontekstni qo'shadi"
+      - "Yo'q: klass nomi kontekstni beradi, `addr` prefiksi faqat kontekst yo'q joyda mantiqli"
+      - "Ha: aks holda `state` maydoni React'dagi state bilan to'qnashib, chalkashlik keltiradi"
+      - "Yo'q: nomga har qanday prefiks qo'shish Martin qoidalarida istisnosiz taqiqlangan"
     answer: 1
     explain: "Martin `addrState` kabi prefiksni kontekst yo'q holatda (bir funksiyada ko'p alohida o'zgaruvchi) oxirgi chora deb ko'radi. Eng yaxshi kontekst - klass yoki tip. Klass ichida prefiks ortiqcha takror."
   - q: "Loyihadagi barcha klasslar `Iqx` prefiksi bilan boshlanadi: `IqxVehicle`, `IqxDriver`, `IqxTrip`. Martin buni qanday baholaydi?"
     options:
-      - "Yaxshi amaliyot, chunki nom to'qnashuvi bo'lmaydi"
-      - "Faqat katta loyihalarda zarur"
-      - "Keraksiz kontekst: IDE avtoto'ldirishda har safar prefiksni yozish kerak, barcha nomlar bir xil boshlanadi va farq oxiriga suriladi"
-      - "TypeScript buni talab qiladi"
+      - "Yaxshi amaliyot: umumiy prefiks ilova klasslarini kutubxona klasslari bilan nom to'qnashuvidan saqlaydi"
+      - "Faqat katta loyihada zarur: fayllar ko'payganda prefiks klass qaysi ilovaga tegishli ekanini eslatib turadi"
+      - "Keraksiz kontekst: barcha nomlar bir xil boshlanib, farq oxiriga suriladi va avtoto'ldirish qiyinlashadi"
+      - "TypeScript'ning global scope'i tufayli zarur: modullarda bir xil nomli klasslar prefikssiz kompilyatsiya bo'lmaydi"
     answer: 2
     explain: "Martin \"Gas Station Deluxe\" misolida ilova nomini har bir klassga qo'shishni keraksiz kontekst deb ataydi. Modul tizimi va import yo'llari nom to'qnashuvini allaqachon hal qiladi."
   - q: "Ousterhout va Go jamiyatining qisqa nomlar haqidagi qarashlarini to'g'ri ifodalovchi gap qaysi?"
     options:
-      - "Ousterhout qisqa nomlarni har doim afzal ko'radi"
-      - "Ousterhout e'lon va ishlatish orasidagi masofa katta bo'lsa nom uzunroq bo'lishi kerak degan qoidaga qo'shiladi, lekin qisqa nomlar o'qilishi osonligi haqidagi da'voga to'liq qo'shilmaydi: asosiy mezon aniqlik"
-      - "Go jamiyati uzun nomlarni talab qiladi"
-      - "Ikki tomon ham nom uzunligi ahamiyatsiz deydi"
+      - "Ousterhout scope va e'londan ishlatishgacha masofadan qat'i nazar qisqa nomlarni afzal ko'radi"
+      - "Ousterhout uzoq masofa uzunroq nom talab qilishiga qo'shiladi, lekin asosiy mezon aniqlik deydi"
+      - "Go jamiyati aniqlik uchun kichik scope'dagi o'zgaruvchilarga ham uzun, to'liq nomlarni talab qiladi"
+      - "Ikki tomon ham nom uzunligi ahamiyatsiz, chunki IDE har qanday nomni to'ldirib beradi deydi"
     answer: 1
     explain: "Bu munozarada asosiy mezon aniqlik. Qisqa nom kichik scope'da yetarlicha aniq bo'lishi mumkin, lekin `buf` yoki `n` kabi nomlar keng scope'da noaniqlik yaratadi."
   - q: "McConnell `revenueTotal`, `revenueAverage` kabi nomlarni `totalRevenue`, `averageRevenue` dan afzal ko'rishining sababi nima?"
     options:
-      - "Ingliz grammatikasi shuni talab qiladi"
-      - "Qisqaroq bo'lgani uchun"
-      - "TypeScript bunga majbur qiladi"
-      - "Asosiy so'z (revenue) birinchi turadi, bog'liq o'zgaruvchilar avtoto'ldirish va ro'yxatda yonma-yon tushadi va izchil naqsh hosil bo'ladi"
+      - "Ingliz grammatikasida aniqlanayotgan ot odatda aniqlovchidan oldin kelishi shart bo'lgani uchun"
+      - "Nom qisqaroq chiqadi va uzun qatorlar formatlovchi tomonidan kamroq bo'linib ketadi"
+      - "TypeScript avtoto'ldirishi nomlarni faqat birinchi so'z bo'yicha topishga imkon bergani uchun"
+      - "Asosiy so'z birinchi tursa, bog'liq nomlar ro'yxatda yonma-yon tushadi"
     answer: 3
     explain: "McConnell hisoblangan qiymat qo'shimchalarini (Total, Max, Average) oxiriga qo'yishni tavsiya qiladi, chunki eng muhim qism nom boshida bo'ladi va izchillik oshadi. U ham bu qoida ingliz tilida tabiiy ko'rinmasligini tan oladi va `num` kabi istisnolarni muhokama qiladi."
   - q: "Funksiya uzunligi 120 qator va unda `data`, `res`, `tmp`, `item` o'zgaruvchilari bor. Eng to'g'ri birinchi qadam nima?"
     options:
-      - "Barcha nomlarni uch-to'rt so'zli nomlarga almashtirish"
-      - "Funksiyani kichikroq bo'laklarga bo'lishni o'ylab ko'rish: keng scope uzun nom talab qiladi, scope'ni kichraytirish esa qisqa nomlarni yana aniq qiladi"
-      - "Kommentlar qo'shish"
-      - "Hech narsa qilmaslik, chunki kod ishlaydi"
+      - "Barcha nomlarni darhol uch-to'rt so'zli tavsiflovchi nomlarga almashtirib, funksiyani shundayligicha qoldirish"
+      - "Funksiyani bo'lishni o'ylab ko'rish: scope kichraysa, qisqa nomlar ham aniq bo'ladi"
+      - "Har bir o'zgaruvchi e'loni ustiga u nimani saqlashini tushuntiradigan qisqa komment yozib chiqish"
+      - "Kod ishlayotgani va testlardan o'tayotgani uchun nomlarga umuman tegmasdan, keyingi vazifaga o'tish"
     answer: 1
     explain: "Nom uzunligi va scope bir-biriga bog'liq. Ba'zan nomlarni uzaytirish to'g'ri, lekin ko'pincha haqiqiy muammo - scope juda keng. Ikkala yechimni ham ko'rib chiqing."
 task:

@@ -31,42 +31,42 @@ quiz:
       }
       ```
     options:
-      - "Kompilyatsiya xatosi: async fn ichida Runtime yaratib bo'lmaydi"
-      - "Kompilyatsiya bo'ladi, \"salom\" chop etiladi: ichki runtime alohida thread'da ishlaydi"
-      - "Kompilyatsiya bo'ladi, \"salom\" chop etiladi, lekin dastur osilib qoladi"
-      - "Kompilyatsiya bo'ladi, runtime vaqtida panic: Cannot start a runtime from within a runtime"
+      - "Kompilyatsiya xatosi: async fn ichida ikkinchi Runtime yaratib bo'lmaydi"
+      - "\"salom\" chiqadi: ichki runtime o'z alohida thread'larida bemalol ishlaydi"
+      - "\"salom\" chiqadi, lekin keyin ikki runtime bir-birini kutib, dastur osiladi"
+      - "Kompilyatsiya bo'ladi, panic: Cannot start a runtime from within a runtime"
     answer: 3
-    explain: "Compiler bu kodni tekshirmaydi: blocking chaqiruvlarni async kontekstdan taqiqlash runtime tekshiruvi. block_on joriy thread'ni bloklaydi, lekin u thread runtime tasklarini boshqarish bilan band, shuning uchun tokio panic bilan to'xtatadi. To'g'ri yo'l: async kodda `.await`, sinxron kutubxonani esa spawn_blocking ichida chaqirish."
+    explain: "Compiler bu kodni qabul qiladi: blocking chaqiruvlarni async kontekstdan taqiqlash runtime tekshiruvi. block_on joriy thread'ni bloklaydi, lekin u thread runtime tasklarini boshqarish bilan band, shuning uchun tokio panic bilan to'xtatadi. To'g'ri yo'l: async kodda `.await`, sinxron kutubxonani esa spawn_blocking ichida chaqirish."
   - q: "`#[tokio::main]` ichida `tokio::spawn(async { sleep(50ms).await; println!(\"A\"); });` yozilib, main darhol `println!(\"main tugadi\")` bilan tugaydi. Nima chop etiladi?"
     options:
-      - "main tugadi, keyin A: runtime hamma task tugashini kutadi"
-      - "A, keyin main tugadi"
-      - "Faqat main tugadi: main qaytganda runtime yopiladi va tugamagan task'lar tashlab yuboriladi"
-      - "Kompilyatsiya xatosi: spawn qilingan task JoinHandle'siz qoldirilmaydi"
+      - "main tugadi, keyin A: runtime barcha task'lar tugashini kutib turadi"
+      - "A, keyin main tugadi: `spawn` task'ni darhol joriy thread'da bajaradi"
+      - "Faqat main tugadi: runtime yopilib, tugamagan task'ni tashlab yuboradi"
+      - "Kompilyatsiya xatosi: `JoinHandle`ni ishlatmasdan qoldirib bo'lmaydi"
     answer: 2
     explain: "Spawn qilingan task detach qilingan (JoinHandle tashlansa ham ishlayveradi), lekin runtime'dan uzoqroq yashamaydi. main tugaganda runtime drop bo'ladi va Pending task'lar bekor qilinadi. Natijani kutish kerak bo'lsa, JoinHandle yoki JoinSet (60-dars) await qilinadi."
   - q: "Qo'lda `Builder::new_multi_thread().build()` yaratilgan runtime'da `tokio::time::sleep(...)` panic qildi: `timers are disabled`. Sabab nima?"
     options:
-      - "Qo'lda qurilganda resurs driver'lari default o'chiq: `enable_time()` yoki `enable_all()` chaqirilmagan"
-      - "sleep faqat current_thread runtime'da ishlaydi"
-      - "Worker thread soni 1 dan ko'p bo'lishi kerak"
-      - "sleep'ni tokio::spawn ichida chaqirish shart"
+      - "Builder'da `enable_time()` yoki `enable_all()` chaqirilmagan"
+      - "`sleep` faqat `current_thread` turidagi runtime'da ishlay oladi"
+      - "`worker_threads` soni timer uchun kamida 2 ta qilib berilmagan"
+      - "`sleep` `tokio::spawn` qilingan task ichida chaqirilishi shart"
     answer: 0
-    explain: "Hujjatga ko'ra qo'lda sozlangan runtime'da hech qanday resurs driver'i default yoqilmagan: I/O uchun enable_io, timer uchun enable_time, ikkalasi uchun enable_all. #[tokio::main] makrosi enable_all'ni o'zi chaqiradi, shuning uchun u bilan bu xato chiqmaydi."
+    explain: "Hujjatga ko'ra qo'lda sozlangan runtime'da hech qanday resurs driver'i default yoqilmagan: I/O uchun enable_io, timer uchun enable_time, ikkalasi uchun enable_all chaqiriladi. #[tokio::main] makrosi enable_all'ni o'zi chaqiradi, shuning uchun u bilan bu xato chiqmaydi."
   - q: "Multi-thread runtime'da bitta worker'ning navbati bo'sh, boshqasiniki to'la. Tokio hujjatiga ko'ra nima bo'ladi?"
     options:
-      - "To'la navbatdagi hamma task'lar bo'sh worker'ga ko'chiriladi"
-      - "Bo'sh worker boshqa worker'ning local navbatidan task'larning yarmini o'ziga ko'chiradi (work stealing)"
-      - "Bo'sh worker uxlaydi va faqat o'z task'lari kelishini kutadi"
-      - "Runtime yangi worker thread yaratadi"
+      - "To'la navbatdagi barcha task'lar birdaniga bo'sh worker'ga ko'chirib o'tkaziladi"
+      - "Bo'sh worker boshqa local navbatdagi task'larning yarmini o'ziga oladi"
+      - "Bo'sh worker uxlaydi va faqat o'z navbatiga task kelishini kutadi"
+      - "Runtime yukni yengillatish uchun yangi worker thread yaratib beradi"
     answer: 1
     explain: "Multi-thread scheduler har worker uchun local navbat va umumiy global navbat saqlaydi. Navbatlar bo'sh bo'lsa worker boshqa worker'ning local navbatidan yarmini o'ziga oladi. Worker soni startda belgilanadi va o'zgarmaydi: yangi worker yaratilmaydi."
   - q: "`Builder::new_current_thread().build()` bilan runtime yaratildi va `rt.spawn(...)` chaqirildi, lekin hech qachon `rt.block_on(...)` chaqirilmadi. Spawn qilingan task nima qiladi?"
     options:
-      - "Alohida worker thread'da ishlaydi"
-      - "main thread'da darhol ishlaydi"
-      - "Runtime drop bo'lganda ishlaydi"
-      - "Hech qachon ishlamaydi: current_thread runtime o'z worker'ini ochmaydi, uni thread faqat block_on ichida boshqaradi"
+      - "Runtime o'zi ochgan alohida worker thread'da darhol ishlay boshlaydi"
+      - "`spawn` chaqirilgan zahoti main thread'da oxirigacha bajariladi"
+      - "Runtime drop bo'layotgan paytda qolgan task'lar oxirigacha bajariladi"
+      - "Hech qachon ishlamaydi: uni faqat `block_on` ichidagi thread yuritadi"
     answer: 3
     explain: "Hujjat: current-thread runtime hech qanday worker thread yaratmaydi, task'larni faqat siz `Runtime::block_on` orqali thread berganingizda bajaradi. Multi-thread runtime esa o'z worker'lari tufayli doim ishlab turadi. `Handle::block_on` ham runtime'ni ishga tushirmaydi."
 task:

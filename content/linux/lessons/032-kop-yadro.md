@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Nega Linux har CPU uchun alohida runqueue ishlatadi (yagona global navbat o'rniga)?"
     options:
-      - "Global navbat kernel'da amalga oshirib bo'lmaydi"
-      - "Global navbat lock uchun raqobat tug'diradi va task'ni har safar boshqa CPU'ga tushirib cache'ni buzadi; per-CPU navbatda shu muammo yo'q, lekin nomutanosiblikni balans bartaraf qilishi kerak"
-      - "Har CPU'da boshqa scheduler algoritmi ishlashi uchun"
-      - "Vruntime faqat per-CPU navbatlarda ma'noga ega bo'lgani uchun, boshqa sabab yo'q"
+      - "Global navbatni kernel'da bir nechta CPU uchun amalga oshirib bo'lmaydi"
+      - "Lock raqobatini kamaytirish va task cache'ini saqlab qolish uchun"
+      - "Har CPU'ning navbatida boshqacha scheduler algoritmini ishlatish uchun"
+      - "Vruntime faqat per-CPU navbatda hisoblanadi, boshqa asosiy sabab yo'q"
     answer: 1
     explain: "OSTEP: yagona navbat (SQMS) sodda, lekin lock raqobati va cache affinity yo'qligi miqyoslanmaydi; ko'p navbat (MQMS) miqyoslanadi, lekin yuk nomutanosibligi yuzaga keladi va uni migratsiya bilan tuzatish kerak. Linux ikkinchi yo'lni tanlagan. Vruntime'ning runqueue'ga xosligi natija, sabab emas."
   - q: "Kernel task'ni boshqa CPU'ga qaysi holatlarda ko'chirishi mumkin?"
     options:
-      - "Faqat foydalanuvchi taskset ishga tushirganda"
-      - "Faqat task blokdan chiqqanda"
-      - "Faqat NUMA mashinalarida"
-      - "Fork/exec/wakeup paytida joylashtirishda, bo'shagan CPU 'newidle' balansda va tick'dan chaqiriladigan davriy balansda"
+      - "Faqat administrator `taskset` bilan affinity maskasini o'zgartirganda"
+      - "Faqat task blokdan uyg'onganda, ishlashga tayyor turgani ko'chirilmaydi"
+      - "Faqat NUMA mashinalarida, chunki bitta node'da balans o'chirilgan bo'ladi"
+      - "Fork/exec/wakeup'da, newidle balansda va tick'dan davriy balans paytida"
     answer: 3
     explain: "k-sched-domains: sched_balance_trigger() har CPU'da sched_tick() orqali davriy ishlaydi va SCHED_SOFTIRQ ko'taradi; softirq ichida sched_balance_domains() sched_balance_rq() ni chaqiradi. Bundan tashqari, bo'shayotgan CPU sched_balance_newidle() bilan tortib oladi va fork/exec/wakeup'da select_task_rq CPU tanlaydi (sd_init: SD_BALANCE_FORK va SD_BALANCE_EXEC yoqilgan)."
   - q: "taskset -c 3 bilan 6 ta bir xil hisoblash jarayoni bitta CPU'ga mixlandi. Erkin holat bilan solishtirganda wall time qanday o'zgardi (darsdagi o'lchov)?"
     options:
-      - "2.8 s dan 10.7 s gacha: hamma ishchi bitta yadroni bo'lishdi, balans ularni ko'chira olmaydi"
-      - "O'zgarmadi: scheduler baribir ko'chiradi"
-      - "Tezlashdi: cache affinity yaxshilandi"
-      - "6 baravar tezlashdi"
+      - "2.8 s dan 10.7 s ga: hammasi bitta yadroni bo'lishdi"
+      - "Deyarli 2.8 s: scheduler ularni baribir boshqa yadrolarga oldi"
+      - "2.8 s dan 2 s ga: cache affinity sababli ish tezlashdi"
+      - "2.8 s dan 0.5 s ga: almashishlar kamayib, 6 baravar tezlashdi"
     answer: 0
     explain: "Erkin: 2.8 s (6 * 1.7 s CPU / 4 yadro = 2.55 s atrofida), CPU 3 ga mixlangan: 10.7 s (6 * 1.7 = 10.2 s atrofida), ya'ni deyarli ketma-ket. Affinity maskasidan tashqariga kernel task'ni ko'chirmaydi. Cache affinity foydasi bor, lekin 4 yadro o'rniga 1 yadroda ishlashning narxini qoplamaydi."
   - q: "Laboratoriyada 8 task CPU 0 da boshlandi, 4 CPU. Balans oralig'i 50 ms bo'lganda makespan 370, 2 ms bo'lganda 206 ms (ideal 200). Nima uchun?"
     options:
-      - "Katta interval balansni aniqroq qiladi"
-      - "Balans har intervalda faqat bitta task ko'chiradi, shuning uchun interval katta bo'lsa CPU'lar uzoq bo'sh turadi"
-      - "Kichik interval task'larni sekinlashtiradi"
-      - "Interval makespan'ga ta'sir qilmaydi, farq tasodif"
+      - "Katta interval balansni aniqroq qiladi, lekin har qadam uzoqroq davom etadi"
+      - "Har intervalda bitta task ko'chadi, shuning uchun CPU'lar uzoq bo'sh turadi"
+      - "Kichik intervalda task'lar sekinroq ishlaydi, lekin navbat tezroq aylanadi"
+      - "Interval makespan'ga ta'sir qilmaydi: farq tasodifiy shovqindan kelib chiqqan"
     answer: 1
     explain: "Modelda har balans qadami eng yuklangan CPU'dan eng bo'shiga bitta task ko'chiradi (farq kamida 2 bo'lsa). 8 task uchun 7 ta ko'chirish kerak: 50 ms intervalda oxirgisi 350 ms da ko'chadi, shuning uchun makespan 370. Real kernel'da interval domain o'lchamiga bog'liq (min_interval = sd_weight ms) va band CPU uchun 16 baravar uzoq (busy_factor)."
   - q: "mpstat -P ALL 2 1 CPU 1 va CPU 2 ga mixlangan ikki hog bilan: natija qanday bo'ldi?"
     options:
-      - "Hamma CPU 50%"
-      - "Hamma CPU %idle = 0"
-      - "CPU 0 100%, qolganlari bo'sh"
-      - "CPU 1 va 2 deyarli 100% %usr, qolgan ikkitasi band emas (boshqa jarayonlar tufayli kichik %usr)"
+      - "To'rttala CPU taxminan 50% %usr: balans hog'larni aylantirib turdi"
+      - "To'rttala CPU'da `%idle` 0: ikki hog hamma yadroni to'ldirdi"
+      - "CPU 0 da 100% %usr, qolgan uchta CPU esa butunlay bo'sh turdi"
+      - "CPU 1 va 2 deyarli 100% %usr, qolgan ikkita CPU esa band emas"
     answer: 3
     explain: "Darsdagi chiqishda CPU 1: 99.50 %usr, CPU 2: 100.00 %usr, CPU 0 va 3 esa 11.68 va 16.42 %usr (mashinadagi boshqa jarayonlar). Mixlangan task'lar yadroni 100% band qiladi, boshqa yadrolar bo'sh qoladi: shuning uchun per-CPU ko'rsatkich umumiy 'all' dan ko'proq ma'lumot beradi."
   - q: "Bu mashinada numactl -H '1 nodes' deydi, /proc/sys/kernel/numa_balancing esa 0. Bundan nima kelib chiqadi?"
     options:
-      - "Mashinada NUMA effekti kuchli, balansni yoqish kerak"
-      - "Kernel NUMA'ni qo'llab-quvvatlamaydi"
-      - "Bitta node: xotira hamma yadro uchun bir xil uzoqlikda, NUMA balancing sozlash mazmunsiz"
-      - "numactl noto'g'ri ishlayapti"
+      - "NUMA effekti kuchli, lekin balans o'chiq: uni sysctl orqali yoqish shart"
+      - "Kernel NUMA'siz yig'ilgan, shuning uchun sysctl qiymati 0 bo'lib turibdi"
+      - "Bitta node: xotira hamma yadroga bir xil uzoqlikda, sozlashdan foyda yo'q"
+      - "`numactl` noto'g'ri sanayapti: 0 qiymat node'lar aniqlanmaganini bildiradi"
     answer: 2
     explain: "lscpu ham 'NUMA node(s): 1' ko'rsatadi, node distances jadvalida faqat 10 (o'zi). Kernel config'da CONFIG_NUMA=y va CONFIG_NUMA_BALANCING=y bor, ya'ni qo'llab-quvvatlanadi, lekin sysctl 0. NUMA effektlarini (remote access ustiga jarima) bu mashinada o'lchab bo'lmaydi: ko'p node'li fizik server kerak."
   - q: "Kernel task_hot() qoidasi bo'yicha qanday task'ni balans paytida ko'chirishdan qochadi?"
     options:
-      - "So'nggi ~0.5 ms ichida ishlagan (sysctl_sched_migration_cost = 500000 ns) task'ni: uning cache'i hali issiq"
-      - "Eng uzun ishlagan task'ni"
-      - "Eng kichik nice'li task'ni"
-      - "Faqat real-time task'ni"
+      - "So'nggi ~0.5 ms ichida ishlagan, cache'i issiq task'ni"
+      - "CPU'da jami eng uzoq vaqt ishlagan eski task'ni"
+      - "nice qiymati eng kichik, ya'ni og'irligi katta task'ni"
+      - "Real-time siyosatda ishlayotgan yuqori priority task'ni"
     answer: 0
     explain: "fair.c (v6.18) task_hot: agar task so'nggi sysctl_sched_migration_cost (standart 500000 ns) ichida ishlagan bo'lsa cache-hot hisoblanadi va davriy balans uni ko'chirishga urinmaydi, balans qayta-qayta muvaffaqiyatsiz bo'lsagina (cache_nice_tries) ko'chiradi. SMT sibling'lar cache'ni bo'lishgani uchun ular orasida task_hot doim 0."
 task:

@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Skan ichki `10.20.10.10` da 445 portni ochiq ko'rsatdi. Bu hisobotga topilma sifatida yozilsinmi?"
     options:
-      - "Ha, 445 har doim critical"
-      - "O'zi emas: domain controller'da SMB kutiladi; topilma signing talab qilinmasligi, eski dialekt yoki keraksiz ulashuv kabi aniq kamchilik bo'ladi"
-      - "Yo'q, ichki portlar topilma bo'lmaydi"
-      - "Ha, chunki port ochiq bo'lsa exploit bor"
+      - "Ha, 445 porti ochiq chiqsa, har doim critical topilma yoziladi"
+      - "O'zi emas: topilma uchun aniq kamchilik yoki ortiqcha ochiqlik kerak"
+      - "Yo'q, ichki tarmoqdagi portlar hisobotda topilma bo'la olmaydi"
+      - "Ha, chunki port ochiq bo'lsa, unga mos ishlaydigan exploit albatta mavjud"
     answer: 1
     explain: "Ochiq port ekspozitsiya faktidir. Topilma talab qilingan funksiyaga mos kelmaydigan yoki himoyasiz sozlamani dalil bilan ko'rsatadi. Lekin ortiqcha ochiqlik (masalan ofisning har kompyuteridan yetib borish) alohida segmentatsiya topilmasi bo'lishi mumkin."
   - q: "SSH banner'i `OpenSSH_8.9p1 Ubuntu-3ubuntu0.10`. Autentifikatsiyasiz nima deyish mumkin?"
     options:
-      - "Server albatta zaif, chunki versiya eski"
-      - "Server xavfsiz, chunki Ubuntu"
-      - "Banner dalil emas, umuman yozilmaydi"
-      - "Dastur va paket reviziyasi haqida ishora bor; zaiflik holati paket versiyasi va advisory bilan tasdiqlanadi"
+      - "Server albatta zaif, chunki 8.9p1 upstream'da eskirgan versiya hisoblanadi"
+      - "Server xavfsiz, chunki Ubuntu barcha tuzatishlarni o'zi avtomatik qo'llaydi"
+      - "Banner dalil emas, shuning uchun undagi ma'lumot hisobotga umuman yozilmaydi"
+      - "Paket haqida ishora bor; zaiflik advisory bilan tasdiqlanadi"
     answer: 3
     explain: "RFC 4253 bo'yicha identifikatsiya satri kalit almashishdan oldin yuboriladi, shuning uchun uni har kim o'qiydi. Distributivlar tuzatishni backport qiladi (1-dars), shuning uchun versiya raqami yetarli emas."
   - q: "SNMP v2c community `public` bilan javob beradi. Eng to'g'ri tavsiya?"
     options:
-      - "Community nomini `public2` ga o'zgartirish"
-      - "SNMPv2c ni o'chirib, SNMPv3 USM (autentifikatsiya va maxfiylik) ga o'tish, kirishni monitoring serveri manziliga cheklash"
-      - "Portni 1161 ga ko'chirish"
-      - "Hech narsa: faqat o'qish"
+      - "Community nomini taxmin qilish qiyinroq `public2` ga o'zgartirish"
+      - "SNMPv3 USM'ga o'tish va kirishni faqat monitoring serveriga cheklash"
+      - "Xizmatni 161 o'rniga kamroq skanerlanadigan 1161 portiga ko'chirish"
+      - "Hech narsa: `public` odatda faqat o'qishga ruxsat beradi, xavf yo'q"
     answer: 1
     explain: "v2c community ochiq matnda ketadi va parol vazifasini yomon bajaradi. USM xabar yaxlitligi va shifrlashni beradi (RFC 3414). Port ko'chirish yoki nom o'zgartirish asosiy kamchilikni qoldiradi. O'qish ham tarmoq va tizim haqida ko'p ma'lumot beradi."
   - q: "Domain controller zona transferini istalgan mijozga beradi. Nega bu topilma?"
     options:
-      - "DNS umuman TCP ishlatmasligi kerak"
-      - "AXFR zonadagi barcha nomlar, SRV yozuvlari va manzillarni bir so'rovda beradi; faqat ikkilamchi serverlarga ruxsat bo'lishi kerak"
-      - "AXFR yozuvlarni o'chiradi"
-      - "Bu faqat ichki tarmoqda bo'lgani uchun xavfsiz"
+      - "DNS umuman TCP ishlatmasligi kerak, AXFR esa TCP orqali boradi"
+      - "AXFR butun zona xaritasini beradi, faqat ikkilamchi serverlarga kerak"
+      - "AXFR so'ragan mijoz zonadagi yozuvlarni o'zgartirib yoki o'chira oladi"
+      - "Topilma emas: ichki tarmoqdagi qurilmalarga zona ochiq bo'lishi xavfsiz"
     answer: 1
     explain: "RFC 5936 AXFR ni muayyan mijozlarga cheklash imkonini beradi (IP ro'yxati, TSIG). Ichki tarmoqdagi har qanday qurilma to'liq xaritani olishi razvedkani yengillashtiradi."
   - q: "RDP (3389) internetdan ochiq topilsa birinchi tavsiya qaysi?"
     options:
-      - "Portni 3390 ga almashtirish"
-      - "Parolni uzunroq qilish"
-      - "Internetdan yopish, VPN yoki shlyuz orqali MFA bilan kirish"
-      - "Faqat log yozishni yoqish"
+      - "Portni 3389 dan kamroq tekshiriladigan portga almashtirish"
+      - "Parolni uzunroq va murakkabroq qilib, RDP'ni internetda ochiq qoldirish"
+      - "Internetdan yopib, VPN yoki shlyuz orqali MFA bilan kirish"
+      - "Kirish urinishlari uchun log yozishni yoqib, portni ochiq qoldirish"
     answer: 2
     explain: "Boshqaruv xizmati internetga ochiq bo'lishi uchun sabab deyarli yo'q. Port almashtirish skan bilan topiladi, parol uzunligi va log asosiy ekspozitsiyani o'zgartirmaydi."
   - q: "SMB signing talab qilinmasa asosiy xavf nima?"
     options:
-      - "O'rtadagi tomon xabarlarni o'zgartirishi yoki autentifikatsiyani boshqa serverga uzatishi (relay) mumkin"
-      - "Fayllar siqilmaydi"
-      - "Kerberos ishlamaydi"
-      - "Parollar muddati tugamaydi"
+      - "Xabarni o'zgartirish yoki relay qilish mumkin"
+      - "Fayllar siqilmay, tarmoqqa ortiqcha yuk tushadi"
+      - "Domendagi Kerberos autentifikatsiyasi ishlamaydi"
+      - "Akkaunt parollarining muddati tugamay qoladi"
     answer: 0
     explain: "Signing har xabarga sessiya kaliti bilan imzo qo'yadi, Microsoft hujjati buni o'zgartirish va relay'ga qarshi himoya deb ta'riflaydi. Siqish, Kerberos va parol muddati bunga aloqasi yo'q."
 task:

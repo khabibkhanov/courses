@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Lokal Administrators a'zosi UAC yoqilgan hostda Notepad ochdi. Jarayon qaysi token bilan ishlaydi?"
     options:
-      - "Filtrlangan standart token: administrativ privilege va SID'lar olib tashlangan"
-      - "To'liq administrator tokeni, chunki akkaunt administrator"
-      - "Token umuman berilmaydi, ruxsat fayl bo'yicha hisoblanadi"
-      - "LocalSystem tokeni"
+      - "Filtrlangan standart token: admin privilege'lari olib tashlangan"
+      - "To'liq administrator tokeni, chunki akkaunt Administrators guruhiga a'zo"
+      - "Token berilmaydi: Notepad'ning ruxsati ochilayotgan fayl ACL'idan hisoblanadi"
+      - "LocalSystem tokeni, chunki lokal administrator jarayonlari tizim nomidan yuradi"
     answer: 0
     explain: "Admin Approval Mode'da administrator kirganda ikki token oladi. Oddiy dasturlar standart token bilan ishlaydi, administrator tokeni faqat ko'tarilish tasdiqlangandan keyin ishlatiladi."
   - q: "Mijoz \"UAC yoqilgan, shuning uchun administrator sifatida kundalik ishlash xavfsiz\" deydi. To'g'ri javob qaysi?"
     options:
-      - "To'g'ri, UAC xavfsizlik chegarasi"
-      - "To'g'ri, agar so'rov secure desktop'da bo'lsa"
-      - "Noto'g'ri: Microsoft UAC'ni xavfsizlik chegarasi deb hisoblamaydi; kundalik ish uchun alohida oddiy akkaunt kerak"
-      - "Noto'g'ri, chunki UAC faqat o'rnatuvchilarga ta'sir qiladi"
+      - "To'g'ri: UAC xavfsizlik chegarasi, u admin jarayonlarini to'liq ajratib turadi"
+      - "To'g'ri, agar ko'tarilish so'rovi secure desktop'da chiqadigan qilib sozlangan bo'lsa"
+      - "Noto'g'ri: UAC xavfsizlik chegarasi emas, kundalik ishga alohida oddiy akkaunt kerak"
+      - "Noto'g'ri, chunki UAC o'rnatuvchilarni nazorat qiladi, boshqa dasturlarga tegmaydi"
     answer: 2
     explain: "Microsoft xizmat ko'rsatish mezonlarida UAC himoyani chuqurlashtiruvchi xususiyat, chegara emas. Asosiy himoya administrator huquqisiz ishlashdir."
   - q: "`HKLM` da `AlwaysInstallElevated=1`, `HKCU` da qiymat yo'q. Topilma qanday?"
     options:
-      - "Kritik: bitta kalit yetarli"
-      - "Siyosat shu holatda to'liq kuchda emas; lekin uni o'chirish va nega yoqilganini aniqlash tavsiya qilinadi"
-      - "Topilma yo'q, HKLM hech narsaga ta'sir qilmaydi"
-      - "Faqat domen administratoriga xavfli"
+      - "Kritik: `HKLM` qiymatining o'zi har qanday MSI paketini SYSTEM huquqida ishga tushiradi"
+      - "Siyosat hozir kuchda emas, lekin qiymatni o'chirib, nega yoqilganini aniqlash kerak"
+      - "Topilma yo'q: `HKLM` dagi qiymat o'rnatishlarga umuman ta'sir qilmaydigan qoldiq"
+      - "Xavf domen administratorlariga tegishli, chunki MSI siyosati GPO orqali ishlaydi"
     answer: 1
     explain: "Microsoft hujjati ikkala kalitda ham 1 bo'lishi kerakligini aytadi. Yarim holat hozir ishlamaydi, ammo ikkinchi qiymat qo'shilsa ishlaydi, shuning uchun gigiena topilmasi."
   - q: "`4688` hodisasida `TokenElevationType` `%%1936` va subject oddiy xodim akkaunti. Bu nimadan darak beradi?"
     options:
-      - "Jarayon cheklangan token bilan ishga tushgan"
-      - "Jarayon secure desktop'da ishga tushgan"
-      - "Hodisa faqat servislar uchun"
-      - "To'liq token: odatda bu akkaunt uchun UAC o'chirilgan yoki o'rnatilgan Administrator; tekshirish kerak"
+      - "Jarayon filtrlangan cheklangan token bilan ishga tushgan, bu kutilgan oddiy holat"
+      - "Jarayon secure desktop'da, ya'ni UAC so'rovi chiqqan alohida ish stolida ishga tushgan"
+      - "Bu qiymat servis akkauntlariga xos belgi, shuning uchun xodim akkauntida ahamiyati yo'q"
+      - "To'liq token: UAC o'chiq yoki o'rnatilgan Administrator bo'lishi mumkin, tekshirish kerak"
     answer: 3
     explain: "1-tur to'liq token. Microsoft real foydalanuvchida shu qiymatni kuzatishni tavsiya qiladi. Cheklangan token %%1938, Run as administrator bilan ko'tarilgani %%1937."
   - q: "`SeDebugPrivilege` `CORP\\IT Helpdesk` guruhiga berilgan. Nega bu jiddiy?"
     options:
-      - "Huquq boshqa akkaunt jarayonlarining xotirasiga, shu jumladan tizim jarayonlariga kirish imkonini beradi"
-      - "Huquq faqat dasturchilar uchun va ta'siri yo'q"
-      - "Huquq guruhga domen parollarini o'zgartirish huquqini beradi"
-      - "Huquq faqat loglarni o'qish uchun"
+      - "U boshqa akkauntlar va tizim jarayonlari xotirasiga kirish imkonini beradi"
+      - "U dasturchilarga mo'ljallangan diagnostika huquqi, helpdesk uchun real ta'siri yo'q"
+      - "U guruhga istalgan domen foydalanuvchisining parolini tiklash huquqini to'g'ridan-to'g'ri beradi"
+      - "U xavfsizlik jurnalini o'qish va tozalash huquqi, jarayonlarga esa tegib bo'lmaydi"
     answer: 0
     explain: "Microsoft bu huquqni boshqa akkauntga tegishli jarayonni nosozlik uchun ko'rish va xotirasini o'zgartirish huquqi sifatida ta'riflaydi va faqat administratorlarda qoldirishni tavsiya qiladi."
   - q: "Auditda `SeImpersonatePrivilege` `LOCAL SERVICE` va `NETWORK SERVICE` da ko'rindi. Eng to'g'ri xulosa?"
     options:
-      - "Kritik topilma, darhol olib tashlash kerak"
-      - "Bu standart tayinlov; e'tibor shu akkauntlarda qaysi servislar va ilovalar ishlashiga va ro'yxatga kim qo'shilganiga qaratiladi"
-      - "Huquqning ahamiyati yo'q"
-      - "Faqat domen controllerda ahamiyatli"
+      - "Kritik topilma: bu huquqni servis akkauntlaridan darhol olib tashlab, keyin qayta audit qilish kerak"
+      - "Bu standart tayinlov: shu akkauntlardagi servislar va qo'shimcha a'zolar tekshiriladi"
+      - "Ahamiyati yo'q: bu akkauntlar cheklangan, shuning uchun huquqni suiiste'mol qilib bo'lmaydi"
+      - "Bu huquq domain controller'da xavfli, oddiy a'zo serverda esa ko'rib chiqilmaydi"
     answer: 1
     explain: "Servis akkauntlarida bu huquq kutilgan holat. Uni ko'r-ko'rona olib tashlash servislarni buzadi; ro'yxatdagi kutilmagan akkauntlar topilma bo'ladi."
 task:

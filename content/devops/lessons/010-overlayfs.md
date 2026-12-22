@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`docker ps -s` konteyner uchun `size=4.1kB (virtual 59MB)` ko'rsatdi. Konteyner ichida `chmod 600 /data/big.bin` (50 MB fayl image'dan) bajarildi va chiqish `size=50MB (virtual 109MB)` bo'ldi. Fayl mazmuni o'zgarmagan. Nega hajm oshdi?"
     options:
-      - "`chmod` faylni shifrlaydi"
-      - "overlayfs metadata o'zgartirish uchun ham faylni lower'dan upper'ga to'liq ko'chiradi (copy-up), shuning uchun yoziladigan qatlam 50 MB oshdi"
-      - "Docker `chmod` natijasini log'ga yozadi"
-      - "Size ustuni vaqtinchalik buferni ham sanaydi"
+      - "`chmod` faylning eski va yangi ruxsatlarini saqlash uchun ikkinchi lower qatlam yaratadi"
+      - "Copy-up: metadata o'zgarganda ham overlayfs butun faylni upper qatlamga ko'chiradi"
+      - "Docker `chmod` amalini konteyner log'iga fayl mazmuni bilan birga yozib qo'yadi"
+      - "Size ustuni fayl o'qilganda page cache'ga tushgan baytlarni ham qo'shib sanaydi"
     answer: 1
     explain: "Lower qatlam o'qiladigan. Faylga yozish, ochish (write rejimida) yoki metadata o'zgartirish (chmod, chown) uni birinchi marta upper'ga ko'chiradi. Ko'chirish butun fayl bo'yicha: bir bayt o'zgarsa ham 50 MB. Keyingi o'zgarishlar upper'dagi nusxada, qayta ko'chirish yo'q."
   - q: "Dockerfile'da `RUN npm ci` 300 MB `node_modules` yaratdi, keyingi `RUN rm -rf node_modules/.cache` 80 MB fayllarni o'chirdi. Image hajmi nega 80 MB kamaymadi?"
     options:
-      - "`rm` image'ga qo'llanmaydi"
-      - "Docker kamayishni keyingi build'da hisoblaydi"
-      - "Hajm faqat `docker image prune`dan keyin kamayadi"
-      - "O'chirish yangi layer'da whiteout yozuvi qo'shadi, asl fayllar oldingi layer'da qoladi va image'ga kiradi. O'chirish va yaratish bitta `RUN` ichida bo'lishi kerak"
+      - "`rm` build vaqtida vaqtinchalik konteynerda ishlaydi va image'ga ta'sir qilmaydi"
+      - "Docker bo'shagan joyni keyingi build'da eski layer'ni qayta yozganda hisobga oladi"
+      - "Hajm `docker image prune` o'chirilgan fayllarni layer'dan tozalagandan keyin kamayadi"
+      - "Yangi layer whiteout qo'shadi, asl fayllar oldingi layer'da qoladi"
     answer: 3
     explain: "Layer'lar o'zgarmas. Keyingi layer oldingisidan fayl olib tashlay olmaydi, faqat ustiga whiteout qo'yadi: birlashtirilgan ko'rinishda fayl yo'q, lekin pastki layer'dagi baytlar pull qilinadi va saqlanadi. Vaqtinchalik fayllarni yaratgan `RUN` ichida o'chirish yoki multi-stage ishlatish kerak."
   - q: "Konteyner ichida upperdir'da `etc/motd` nomli fayl `ls -l`da `c--------- 0, 0` ko'rinadi. Bu nima?"
     options:
-      - "Whiteout: 0/0 device raqamli character device. Overlayfs shu nomni pastki qatlamlardan yashiradi, ya'ni `/etc/motd` o'chirilgan"
-      - "Buzilgan fayl"
-      - "Konteyner terminali"
-      - "Ruxsatlari yopilgan maxfiy fayl"
+      - "Whiteout: overlayfs pastdagi `/etc/motd`ni yashiradi"
+      - "Copy-up yarmida uzilgan fayl: upper'da uning bo'sh qobig'i qolgan"
+      - "Konteynerning terminal qurilmasi: `docker exec` shu nomda yaratadi"
+      - "Ruxsatlari yopilgan maxfiy fayl: Docker uni konteynerdan yashiradi"
     answer: 0
     explain: "Overlayfs o'chirishni upper qatlamda 0/0 character device sifatida belgilaydi (docs.kernel.org/filesystems/overlayfs). Merged ko'rinishda nom yo'q, lower qatlamdagi fayl esa o'zgarmagan. Tar layer'larida (OCI) xuddi shu belgi `.wh.<nom>` fayli bilan ifodalanadi."
   - q: "Konteyner `/home` katalogini `rm -rf /home && mkdir /home` bilan qayta yaratdi va ichiga fayl yozdi. Pastki layer'dagi `/home` ichidagi eski fayllar endi ko'rinmaydi. Overlayfs buni qanday ta'minlaydi?"
     options:
-      - "Har eski faylga alohida whiteout qo'yadi"
-      - "Eski fayllarni diskdan o'chiradi"
-      - "Upper'dagi yangi `/home` katalogini opaque deb belgilaydi (`trusted.overlay.opaque=y`): pastki qatlamlardagi shu nomli katalog tarkibi merge qilinmaydi"
-      - "Katalogni lower'da qayta nomlaydi"
+      - "Upper'da pastki `/home`dagi har bir eski fayl uchun alohida whiteout yozuvi qo'yadi"
+      - "Eski fayllarni lower qatlamning diskidagi nusxasidan bevosita o'chirib tashlaydi"
+      - "Yangi `/home`ni opaque deb belgilaydi: pastdagi tarkib qo'shilmaydi"
+      - "Lower qatlamdagi `/home`ni yashirin nomga o'zgartirib, upper'dagisini o'rniga qo'yadi"
     answer: 2
     explain: "Merged katalog odatda upper va lower tarkibini birlashtiradi. Opaque xattr bu birlashtirishni to'xtatadi: faqat upper tarkibi ko'rinadi. `docker diff` esa bunda `C /home` va yangi fayl uchun `A /home/a` ko'rsatadi."
   - q: "50 MB fayl image'da bor, konteyner `chmod 600` qilib keyin faylni `rm` qildi. `docker ps -s` oxirida qancha upper hajmi ko'rsatadi va nega?"
     options:
-      - "50 MB, chunki copy-up qilingan nusxa qoladi"
-      - "100 MB: nusxa va whiteout"
-      - "Deyarli nol (bir necha kB): `rm` upper'dagi nusxani o'chiradi va faqat whiteout (hajmsiz yozuv) qoladi, pastki layer'dagi asl fayl esa image'da turadi"
-      - "Hech qachon kamaymaydi"
+      - "50 MB: `chmod`da upper'ga ko'chirilgan nusxa `rm`dan keyin ham diskda saqlanib turadi"
+      - "100 MB atrofida: upper'da ko'chirilgan nusxa va xuddi shu kattalikdagi whiteout turadi"
+      - "Deyarli nol: `rm` upper'dagi nusxani o'chiradi va faqat hajmsiz whiteout yozuvi qoladi"
+      - "109 MB: yoziladigan qatlam bir marta oshgach, konteyner o'chguncha hajmi kamaymaydi"
     answer: 2
     explain: "Upper'ga ko'chirilgan nusxa oddiy fayl: uni o'chirish joyni bo'shatadi. Pastki qatlamdagi asl nomni yashirish uchun whiteout yoziladi (kattaligi 0). Real o'lchovda size 4.1kB, 50MB, keyin 12.3kB bo'ldi, virtual esa 59MB'ga qaytdi."
   - q: "Konteynerda PostgreSQL ma'lumot katalogini volume'siz, konteynerning yoziladigan qatlamida saqlash nega yomon fikr?"
     options:
-      - "Overlayfs PostgreSQL'ni qo'llamaydi"
-      - "Konteyner o'chirilganda yoziladigan qatlam ham yo'qoladi, katta fayllarda birinchi o'zgarish butun faylni copy-up qiladi, overlay qatlami qo'shimcha narx qo'shadi. Doimiy va yozuvi ko'p ma'lumot volume'da bo'lishi kerak"
-      - "Volume'lar ma'lumotni siqadi"
-      - "Faqat Docker Desktop'da muammo"
+      - "Overlayfs PostgreSQL talab qiladigan `fsync` va fayl lock'larini umuman qo'llamaydi"
+      - "Ma'lumot konteyner bilan birga yo'qoladi, copy-up va overlay qo'shimcha narx qo'shadi"
+      - "Yoziladigan qatlam RAM'da saqlanadi, shuning uchun konteyner restart bo'lsa baza tozalanadi"
+      - "Bu Docker Desktop'dagi muammo: Linux server'da yoziladigan qatlam doimiy hisoblanadi"
     answer: 1
     explain: "Yoziladigan qatlam konteyner hayoti bilan bog'liq: `docker rm` bilan yo'qoladi. Katta ma'lumot fayllarida copy-up katta xarajat. Volume (bind mount yoki named volume) overlay'dan tashqarida to'g'ridan-to'g'ri fayl tizimiga yozadi (16-dars)."
 task:

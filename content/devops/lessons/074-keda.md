@@ -12,18 +12,18 @@ sources:
 quiz:
   - q: "Deployment'ni 0 replicadan 1 ga kim oshiradi va nega HPA buni o'zi qila olmaydi?"
     options:
-      - "HPA, chunki minReplicas: 0 hammaga ruxsat"
-      - "KEDA operatori: 0 pod bo'lganda HPA metrikani hisoblay olmaydi (pod yo'q), shuning uchun faollikni KEDA tekshiradi va 0 <-> 1 ni boshqaradi, 1 <-> N ni HPA'ga topshiradi"
-      - "Scheduler, Pending pod'lar asosida"
-      - "kubelet, node tayyor bo'lganda"
+      - "HPA, chunki `minReplicas: 0` berilsa u pod'siz ham CPU metrikasini hisoblay oladi"
+      - "KEDA operatori: 0 pod bo'lganda HPA metrika ololmaydi, faollikni KEDA tekshiradi"
+      - "Scheduler: u Pending pod'larni ko'rib, replica sonini 0 dan 1 ga o'zi ko'taradi"
+      - "kubelet: node tayyor bo'lgach, u Deployment'ning birinchi pod'ini o'zi ochadi"
     answer: 1
     explain: "HPA'ning an'anaviy metrikalari pod'lardan keladi, pod bo'lmasa metrika yo'q. HPAScaleToZero faqat Object va External metrikalar bilan mumkin, KEDA esa bu oraliqni o'z operatorida boshqaradi: activation (0 <-> 1) KEDA'da, scaling (1 <-> N) KEDA yaratgan HPA'da."
   - q: "ScaledObject'da `cooldownPeriod: 300` berilgan. U nimani bildiradi?"
     options:
       - "HPA'ning scale-down stabilizatsiya oynasini 300 soniyaga o'zgartiradi"
-      - "Har scale-up'dan keyin 300 soniya kutadi"
-      - "Pod ishga tushishidan keyin 300 soniya tayyor emas hisoblanadi"
-      - "Oxirgi faol trigger'dan keyin 1 dan 0 gacha tushirishdan oldin kutish vaqti: u faqat 1 -> 0 uchun, 1 -> N HPA'ning ishi"
+      - "Har scale-up'dan keyin keyingi scale-up'gacha 300 soniya kutishni belgilaydi"
+      - "Pod ishga tushgach, 300 soniya davomida tayyor emas deb hisoblanishini bildiradi"
+      - "Oxirgi faol trigger'dan keyin 1 dan 0 ga tushirishdan oldingi kutish vaqti"
     answer: 3
     explain: "cooldownPeriod faqat 0 ga tushishni kechiktiradi (default 300 soniya). 1 dan N gacha oraliqda scale-down HPA'ning behavior va stabilizatsiya oynasiga bo'ysunadi, ularni `advanced.horizontalPodAutoscalerConfig.behavior` orqali sozlaysiz."
   - q: "Redis scaler `listLength: \"20\"` bilan sozlangan, hozir 2 replica va ro'yxatda 400 element bor (per-pod 200, tolerance'dan tashqari). HPA umumiy nechta replica talab qiladi?"
@@ -36,34 +36,34 @@ quiz:
     explain: "External metrika AverageValue bilan: pod boshiga o'rtacha qiymat target'dan tolerance'dan ko'p farq qilsa, replica soni ceil(jami / target) = ceil(400/20) = 20. Haqiqiy o'sish esa scale-up policy'lari bilan cheklanadi (har 15 soniyada max(+4 pod, +100%)), shuning uchun 20 ga bir necha qadamda yetadi."
   - q: "Redis ishlamay qoldi, KEDA metrikani ketma-ket olaolmayapti. ScaledObject'da `fallback: { failureThreshold: 3, replicas: 6 }`. Nima bo'ladi?"
     options:
-      - "Deployment 0 ga tushadi"
-      - "KEDA ScaledObject'ni o'chiradi"
-      - "Ketma-ket 3 ta muvaffaqiyatsiz o'qishdan keyin KEDA replica soni 6 deb belgilaydi va metrika qaytguncha shu qiymatni ushlaydi (default behavior static)"
-      - "HPA eng so'nggi qiymat bilan ishlashda davom etadi"
+      - "Metrika yo'qligi 'navbat bo'sh' deb olinadi va Deployment darhol 0 ga tushadi"
+      - "KEDA ishlamayotgan ScaledObject'ni o'chiradi va replica soni o'zgarmay qoladi"
+      - "3 ta ketma-ket xatodan so'ng KEDA replica sonini 6 qilib ushlab turadi"
+      - "HPA eng so'nggi olingan metrika qiymati bilan scale qilishda davom etadi"
     answer: 2
     explain: "fallback metrika olinmaganda xavfsiz replica soni beradi: failureThreshold ketma-ket xato, so'ng `replicas`. Usiz HPA ScalingActive False holatiga tushadi va o'zgartirmaydi. Behavior `static` (default) berilgan replicas'ga o'tadi, `currentReplicas` esa joriy sonni ushlab turadi."
   - q: "Queue metrikasi uchun HPA'da nega `Utilization` emas, `AverageValue` target ishlatiladi?"
     options:
-      - "Utilization faqat xotira uchun"
-      - "Navbat uzunligi pod'ning request'iga nisbatan foiz emas, mutlaq qiymat: pod boshiga o'rtacha element soni (AverageValue)"
-      - "AverageValue tezroq hisoblanadi"
-      - "Utilization External metrikalarda taqiqlangan, chunki KEDA yo'q"
+      - "Utilization faqat xotira metrikasida ishlaydi, navbat esa xotiraga kirmaydi"
+      - "Navbat uzunligi request'ga nisbatan foiz emas, pod boshiga mutlaq elementlar soni"
+      - "AverageValue tezroq hisoblanadi, chunki HPA pod'larning request'ini o'qiydi"
+      - "Utilization navbat sig'imiga nisbatan foiz bo'ladi, KEDA esa bu sig'imni bilmaydi"
     answer: 1
     explain: "Utilization = sarf / request, bu faqat Resource metrikalarga ma'noli. External metrika (navbat uzunligi) pod'ning resursi emas: target 'pod boshiga 20 element' ko'rinishida beriladi va HPA jami / target bilan hisoblaydi. Shuning uchun CPU request'lari bu yerda umuman ishlamaydi."
   - q: "Texnik ishlar uchun consumer'ni vaqtincha 0 replicada ushlab, KEDA scale qilmasligini xohlaysiz. Qaysi biri to'g'ri?"
     options:
-      - "ScaledObject'da `autoscaling.keda.sh/paused-replicas: \"0\"` annotatsiyasi: KEDA workload'ni 0 ga tushiradi va autoscaling'ni to'xtatib turadi"
-      - "Deployment'ni qo'lda `kubectl scale --replicas=0` qilish: KEDA aralashmaydi"
-      - "HPA'ni alohida o'chirish: keda-hpa-... ni delete qilish yetarli"
-      - "cooldownPeriod'ni 0 ga qo'yish"
+      - "ScaledObject'ga `autoscaling.keda.sh/paused-replicas: \"0\"` annotatsiyasini qo'yish"
+      - "Deployment'ni qo'lda `kubectl scale --replicas=0` qilish: KEDA bunga aralashmaydi"
+      - "KEDA yaratgan `keda-hpa-...` HPA'sini delete qilish: shunda scale butunlay to'xtaydi"
+      - "ScaledObject'da `cooldownPeriod: 0` qo'yish: consumer darhol 0 ga tushib, shunda qoladi"
     answer: 0
     explain: "Hujjatdagi pause annotatsiyasi shu uchun: `paused-replicas` workload'ni ko'rsatilgan songa keltiradi va autoscaling to'xtaydi (`paused` esa joriy sonni qotiradi). Qo'lda scale qilsangiz KEDA keyingi siklda uni boshqacha qiladi. KEDA yaratgan HPA'ni qo'lda o'chirish ham tiklanadi (u ScaledObject'ning bolasi)."
   - q: "Namespace'da KEDA yaratgan `keda-hpa-consumer` HPA'si bor. Jamoa a'zosi shu Deployment uchun alohida CPU HPA'si ham yaratdi. Nima xavfli?"
     options:
-      - "Hech narsa: ikkita HPA bir-birini kuchaytiradi"
-      - "Faqat CPU HPA ishlaydi, KEDA'niki o'chadi"
-      - "KEDA ikkala HPA'ni avtomatik birlashtiradi"
-      - "Bitta workload'ni ikkita HPA boshqaradi: ular har siklda scale subresource'ga qarama-qarshi qiymat yozadi va replica soni tebranadi"
+      - "Hech narsa: ikkita HPA bir-birini kuchaytiradi va scale-up shunchaki tezroq bo'ladi"
+      - "CPU HPA ustun bo'ladi, KEDA'niki esa avtomatik o'chirilib, navbat metrikasi yo'qoladi"
+      - "KEDA ikkala HPA'ni avtomatik birlashtiradi va metrikalardan eng kattasini oladi"
+      - "Ikkala HPA bitta workload'ga qarama-qarshi qiymatlar yozadi va replica tebranadi"
     answer: 3
     explain: "Bitta Deployment uchun faqat bitta HPA bo'lishi kerak. Bir nechta metrika kerak bo'lsa, ularni KEDA'ning bitta ScaledObject'idagi triggers ro'yxatiga qo'shing: HPA bir nechta metrikadan eng kattasini oladi. Ikki mustaqil HPA bir-birining qarorini bekor qiladi."
 task:

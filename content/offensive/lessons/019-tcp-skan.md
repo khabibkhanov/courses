@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Connect skan bilan SYN skanning asosiy texnik farqi nima?"
     options:
-      - "Connect UDP ishlatadi, SYN esa TCP"
-      - "Connect operatsion tizimdan to'liq ulanish so'raydi; SYN skan `SYN, ACK` olgach ulanishni tugatmasdan `RST` yuboradi"
-      - "SYN skan hech qanday paket yubormaydi"
-      - "Connect faqat yopiq portlarni topadi"
+      - "Connect skan UDP datagrammalarini, SYN skan esa TCP segmentlarini yuboradi"
+      - "Connect to'liq ulanadi, SYN skan esa `SYN, ACK` olgach `RST` yuboradi"
+      - "SYN skan paket yubormay, faqat tarmoqdagi mavjud `SYN` larni kuzatadi"
+      - "Connect faqat yopiq portlarni, SYN skan esa faqat ochiqlarini aniqlaydi"
     answer: 1
     explain: "Connect skan oddiy dasturlar ishlatadigan `connect` chaqiruvi bilan ishlaydi va handshake tugaydi. SYN skan xom paket yuboradi (odatda administrator huquqi kerak) va yarim ochiq holatda to'xtatadi."
   - q: "Ilova jamoasi \"SYN skan bizning web logimizda ko'rinmadi, demak iz qolmagan\" deydi. To'g'ri javob qaysi?"
     options:
-      - "Ha, SYN skan ko'rinmas"
-      - "Web log buzilgan"
-      - "Ulanish tugamagani uchun ilova uni ko'rmaydi, lekin firewall, IDS va oqim loglari paketni yozadi"
-      - "SYN skan faqat UDP loglarida ko'rinadi"
+      - "Ha, handshake tugamagani uchun SYN skan hech qaysi logda ko'rinmaydi"
+      - "Web log buzilgan: to'g'ri sozlanganda u har bir `SYN` paketini yozadi"
+      - "Ilova ko'rmaydi, lekin firewall, IDS va oqim loglari paketni yozadi"
+      - "SYN skan izi faqat UDP trafigini yozadigan loglarda paydo bo'ladi"
     answer: 2
     explain: "Ilova faqat qabul qilingan (tugallangan) ulanishni ko'radi. Tarmoq qatlami sensorlari esa har `SYN` ni ko'radi. Iz boshqa joyda, yo'q emas."
   - q: "FIN probe Linux serverda javobsiz, Windows serverda `RST` qaytardi. Ikkala portda ham listener bor. Xulosa?"
     options:
-      - "Windows portlari yopiq"
-      - "Linux porti yopiq"
-      - "Ikkalasi ham filtrlangan"
-      - "FIN natijasi stek xatti-harakatiga bog'liq: Linux'da `open|filtered`, Windows holatdan qat'i nazar `RST` yuboradi va noto'g'ri `closed` ko'rinadi"
+      - "Windows'da `RST` qaytgani uchun u yerda listener aslida ishlamayapti"
+      - "Linux porti yopiq: yopiq port FIN paketiga umuman javob qaytarmaydi"
+      - "Ikkalasi filtrlangan: FIN probe'ni oradagi firewall har doim to'sib qo'yadi"
+      - "Natija stekka bog'liq: Windows port holatidan qat'i nazar `RST` yuboradi"
     answer: 3
     explain: "Nmap hujjati Windows va ba'zi boshqa tizimlar bu probe'larga har doim `RST` yuborishini aytadi. Shuning uchun natija SYN probe bilan tekshirilmasa, false negative bo'ladi."
   - q: "IDS `anomalous-tcp-flags` alert'i berdi: manbadan bayroqsiz (NULL) TCP segmentlari kelgan. Nega bu bitta paketdayoq shubhali?"
     options:
-      - "Normal TCP ulanishida bayroqsiz segment bo'lmaydi, shuning uchun port sonini kutish shart emas"
-      - "Chunki NULL segment serverni o'chiradi"
-      - "Chunki u UDP paketi"
-      - "Chunki faqat Windows uni yuboradi"
+      - "Normal TCP ulanishida bayroqsiz segment bo'lmaydi"
+      - "NULL segment serverni darhol ishdan chiqara oladi"
+      - "Bayroqsiz segment aslida yashirilgan UDP paketidir"
+      - "Bunday segmentni faqat Windows hostlari yubora oladi"
     answer: 0
     explain: "Qoida hajmga emas, shaklga qaraydi. Past tezlikda yuborilgan bitta g'ayrioddiy paket ham ajralib turadi, shu sabab \"yashirin\" deb atalgan turlar zamonaviy sensor uchun aslida oson belgi."
   - q: "Mijoz productiondagi buxgalteriya xizmatini sinashga ruxsat berdi, lekin \"loglarni bulg'atmang va xizmatni bezovta qilmang\" dedi. Qaysi yondashuv to'g'ri?"
     options:
-      - "Xmas skan ishlatish, chunki u ko'rinmaydi"
-      - "Izdan qochishga urinmasdan, kelishilgan tor port ro'yxati va past tezlikda oddiy probe yuborib, manba va vaqtni mijozga oldindan aytish"
-      - "Skan qilib, hisobotda eslatmaslik"
-      - "Hamma 65535 portni maksimal tezlikda skanerlash, tez tugaydi"
+      - "Xmas skan ishlatish, chunki g'ayrioddiy bayroqli paketlar logga tushmaydi"
+      - "Kelishilgan tor port ro'yxati, past tezlik, manba va vaqtni oldindan aytish"
+      - "Odatdagidek skan qilib, loglarga tushgan izlarni hisobotda eslatmaslik"
+      - "Hamma 65535 portni maksimal tezlikda skanerlab, bezovtalikni qisqa qilish"
     answer: 1
     explain: "Ruxsatli baholashda maqsad yashirinish emas. Yumshoq ta'sir tor qamrov va past tezlik bilan beriladi, iz esa oldindan ma'lum qilinadi."
   - q: "Qaysi probe portda xizmat bor-yo'qligini umuman aytmaydi?"

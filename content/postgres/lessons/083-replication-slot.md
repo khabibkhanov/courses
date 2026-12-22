@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Standby'ni slotsiz ishlatayotgan edingiz, u ikki kunga o'chdi va qayta yoqilganda kerakli WAL topilmadi. Slot buni qanday hal qiladi?"
     options:
-      - "Slot WAL'ni standby serverida nusxalab saqlaydi"
-      - "Slot primary'ga restart_lsn'ni eslatadi: primary shu LSN'dan keyingi WAL'ni consumer olguncha o'chirmaydi"
-      - "Slot standby'ni avtomatik yangi base backup'dan qayta quradi"
-      - "Slot WAL'ni siqib, kichik hajmda saqlaydi"
+      - "Slot WAL segmentlarini standby serverida nusxalab, o'sha yerda saqlab turadi"
+      - "Primary `restart_lsn`'ni eslab, shu joydan keyingi WAL'ni consumer olguncha o'chirmaydi"
+      - "Slot standby'ni orqada qolganda avtomatik yangi base backup'dan qayta quradi"
+      - "Slot eski WAL'ni siqib, `max_wal_size` ichida yo'qotishsiz saqlab boradi"
     answer: 1
     explain: "Slot primary'dagi kichik persistent yozuv: unda consumer olishi kerak bo'lgan eng eski joy (restart_lsn) turadi, checkpoint shu joydan keyingi WAL'ni o'chirmaydi. Standby serverida hech narsa saqlanmaydi, qayta qurish ham avtomatik emas. Narx: standby qaytmasa WAL to'planaveradi."
   - q: "Birovning standby'i o'chirilgan, lekin uning slot'i primary'da qolib ketgan. max_slot_wal_keep_size = -1, idle_replication_slot_timeout = 0. Bir necha kundan keyin nima kutiladi?"
     options:
-      - "Primary slot'ni o'zi o'chiradi, chunki u faol emas"
-      - "Hech narsa, chunki faol bo'lmagan slot resurs ushlamaydi"
-      - "Faqat log ogohlantirishi chiqadi"
-      - "pg_wal to'lib boradi, chunki cheklov yo'q; disk to'lsa primary yozuvni to'xtatishi mumkin"
+      - "Primary faol bo'lmagan slot'ni bir necha kundan keyin o'zi o'chiradi"
+      - "Hech narsa bo'lmaydi, chunki faol bo'lmagan slot resurs ushlamaydi"
+      - "Faqat log'ga ogohlantirish yoziladi, eski WAL esa o'chirilaveradi"
+      - "pg_wal cheklovsiz to'lib boradi va primary to'xtashi mumkin"
     answer: 3
-    explain: "Ikkala himoya sozlamasi default holatida (-1 va 0) slot cheksiz WAL ushlab turadi. Disk to'lsa primary WAL yozolmay qoladi. Himoya: max_slot_wal_keep_size, idle_replication_slot_timeout va monitoring. Birinchi va ikkinchi variantlar noto'g'ri, chunki slot faolsizligidan qat'i nazar ushlab turadi."
+    explain: "Ikkala himoya sozlamasi default holatida (-1 va 0) slot cheksiz WAL ushlab turadi. Disk to'lsa primary WAL yozolmay qoladi. Himoya: max_slot_wal_keep_size, idle_replication_slot_timeout va monitoring. Slot o'zi o'chmaydi va faolsizligidan qat'i nazar WAL'ni ushlab turadi."
   - q: "pg_replication_slots'da ikki slot bor: biri wal_status = 'unreserved', ikkinchisi 'lost'. Farq nima?"
     options:
-      - "unreserved: slot kerakli WAL'ni endi ushlamaydi va ba'zisi keyingi checkpoint'da o'chiriladi, lekin hali tiklanishi mumkin; lost: slot yaroqsiz"
-      - "Ikkalasi bir xil, faqat nomi boshqa"
-      - "unreserved: slot band, lost: slot bo'sh"
-      - "unreserved: logical slot, lost: physical slot"
+      - "unreserved hali tiklanishi mumkin, lost holatidagi slot esa butunlay yaroqsiz"
+      - "Ikkalasi ham yaroqsiz slot, faqat PostgreSQL versiyasiga qarab nomi boshqa"
+      - "unreserved: slot hozir consumer bilan band, lost: slot bo'sh turibdi"
+      - "unreserved: bu logical slot, lost: bu consumer'i uzilgan physical slot"
     answer: 0
     explain: "Hujjatga ko'ra unreserved holat odatda max_slot_wal_keep_size manfiy bo'lmaganda uchraydi va reserved yoki extended'ga qaytishi mumkin. lost esa slot butunlay yaroqsiz degani, uni ishlatib bo'lmaydi va qayta yaratish kerak. Holat slot turi yoki bandligi haqida emas, kerakli WAL mavjudligi haqida."
   - q: "Logical slot'li klasterda jadvallar bloat bo'ldi va VACUUM dead tuple'larni tozalamayapti. Slot'ning qaysi ustuni bunga ishora qilishi mumkin?"
     options:
-      - "confirmed_flush_lsn bo'sh bo'lgani"
-      - "catalog_xmin (va xmin) eski: slot shu tranzaksiyadan keyin o'chirilgan qator versiyalarini VACUUM olib tashlashiga yo'l qo'ymaydi"
-      - "plugin ustuni noto'g'ri"
-      - "two_phase true bo'lgani"
+      - "`confirmed_flush_lsn` bo'sh: shu sababli VACUUM butun jadvalni o'tkazib yuboradi"
+      - "`catalog_xmin` (yoki `xmin`) eski: VACUUM yangiroq dead qatorlarni o'chirmaydi"
+      - "`plugin` ustuni noto'g'ri: decoding plugin'i VACUUM'ni to'g'ridan-to'g'ri qulflaydi"
+      - "`two_phase` true: bunday slot mavjud bo'lsa, autovacuum umuman ishlamaydi"
     answer: 1
     explain: "Slot WAL'dan tashqari xmin va catalog_xmin orqali VACUUM'ni ham cheklaydi: katalog qatorlari decoding uchun kerak bo'lishi mumkin. Hujjat ekstremal holatda wraparound'ni oldini olish uchun server to'xtashi mumkinligini ham yozadi (27-dars). Qolgan ustunlar bu holatga aloqasiz."
   - q: "Logical slot'dan o'qiyotgan consumer'ning primary'si crash bo'lib qayta ishga tushdi. Slot'ning confirmed_flush_lsn pozitsiyasi haqida nima to'g'ri?"
     options:
-      - "Pozitsiya har commit'da diskka yoziladi, shuning uchun hech qachon qaytmaydi"
-      - "Slot crash'dan keyin o'chiriladi"
-      - "Pozitsiya faqat checkpoint'da diskka yoziladi, shuning uchun crash'dan keyin slot ilgariroq LSN'ga qaytishi va oxirgi o'zgarishlar qayta yuborilishi mumkin; consumer takrorni bardosh bilan qabul qilishi kerak"
-      - "Slot crash'dan keyin to'liq qayta decoding qiladi"
+      - "Pozitsiya har commit'da diskka yoziladi, shuning uchun u hech qachon orqaga qaytmaydi"
+      - "Slot crash'dan keyin o'chiriladi, shuning uchun consumer uni qaytadan yaratishi kerak"
+      - "Pozitsiya checkpoint'da saqlanadi: oxirgi o'zgarishlar qayta yuborilishi mumkin"
+      - "Slot crash'dan keyin mavjud hamma WAL'ni boshidan to'liq qayta decoding qiladi"
     answer: 2
     explain: "Hujjatga ko'ra slot crash-safe (yo'qolmaydi), lekin joriy pozitsiya checkpoint'da saqlanadi. Shuning uchun at-least-once yetkazish: consumer so'nggi ko'rgan LSN'ni o'zi eslab, takror kelgan o'zgarishni o'tkazib yuborishi kerak (replication origin shu uchun)."
   - q: "Primary'da wal_level = replica. PostgreSQL 19'da birinchi logical slot yaratildi. effective_wal_level nima bo'ladi?"
     options:
-      - "O'zgarmaydi, logical slot yaratish uchun wal_level'ni logical qilib restart kerak"
-      - "minimal bo'ladi"
-      - "logical bo'ladi: tizim avtomatik logical decoding uchun kerakli ma'lumotni WAL'ga yoza boshlaydi, oxirgi logical slot o'chirilganda esa qaytib replica'ga tushadi"
-      - "Slot yaratish xato bilan tugaydi"
+      - "replica bo'lib qoladi: logical slot uchun `wal_level`'ni o'zgartirib, restart kerak"
+      - "minimal bo'ladi: kerakli ma'lumotni slot o'zi saqlagani uchun WAL qisqaradi"
+      - "logical bo'ladi: birinchi slot uni ko'taradi, oxirgisi o'chirilsa, replica'ga qaytadi"
+      - "Bo'sh qoladi: `wal_level` logical bo'lmagani uchun slot yaratish xato beradi"
     answer: 2
     explain: "19'dan boshlab wal_level = replica bo'lsa, birinchi logical slot effective_wal_level'ni logical'ga ko'taradi va oxirgi slot o'chirilsa pasaytiradi (pasaytirish checkpointer tomonidan asinxron). Laboratoriyada slot yaratilgach effective_wal_level logical bo'lishini ko'rasiz. Restart faqat wal_level'ning o'zini o'zgartirish uchun kerak."
 task:

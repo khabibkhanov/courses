@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Quyidagi kodga qaysi refaktoring birinchi navbatda mos? `if (isBlocked) return 0; if (balance < 0) return 0; if (!contract) return 0; return calc();`"
     options:
-      - "Decompose Conditional"
-      - "Replace Conditional with Polymorphism"
-      - "Consolidate Conditional Expression: bir xil natija beradigan shartlarni bitta nomlangan tekshiruvga birlashtirish"
-      - "Introduce Assertion"
+      - "Decompose Conditional: har bir shartni alohida funksiyaga ajratish"
+      - "Replace Conditional with Polymorphism: har bir holatga alohida klass"
+      - "Consolidate Conditional Expression: bir xil natijali shartlarni birlashtirish"
+      - "Introduce Assertion: har bir shartni kodda ochiq farazga aylantirish"
     answer: 2
     explain: "Bir nechta shart bir xil natijaga olib kelsa va ular birgalikda bitta tekshiruvni ifodalasa, ularni `if (isNotBillable()) return 0;` ga birlashtirish mumkin. Lekin faqat ular haqiqatan bitta tushuncha bo'lsa: mustaqil tekshiruvlarni birlashtirish ma'noni yashiradi."
   - q: "Replace Nested Conditional with Guard Clauses'ning asosiy g'oyasi nima?"
     options:
-      - "Har bir funksiyada faqat bitta return bo'lishi kerak"
-      - "Shartlar ikki turdagi bo'ladi: ikkala tarmoq ham normal xatti-harakat (if/else) yoki biri g'ayrioddiy holat; g'ayrioddiy holatni erta qaytish bilan ajratish asosiy yo'lni ochiq qiladi"
-      - "Barcha shartlarni switch'ga aylantirish"
-      - "Ichma-ich if'larni ternary operatorlarga aylantirish"
+      - "Har bir funksiyada faqat bitta kirish va bitta `return` bo'lishi kerak"
+      - "G'ayrioddiy holatni erta qaytish bilan ajratib, asosiy yo'lni ochiq qilish"
+      - "Barcha ichma-ich shartlarni bitta `switch`ga aylantirib, tarmoqlarni tekislash"
+      - "Ichma-ich `if`larni ternary operatorlarga aylantirib, kodni qisqartirish"
     answer: 1
     explain: "Fowler ikki turdagi shartni farqlaydi. if/else ikkala tarmoq teng og'irlikka ega ekanini bildiradi, guard clause esa \"bu odatiy holat emas, chiqib ketamiz\" deydi. Fowler \"bitta kirish, bitta chiqish\" qoidasini foydali deb hisoblamaydi."
   - q: "Kod bazasida 14 joyda `if (customer === null) name = 'Mehmon'` va shunga o'xshash tekshiruvlar bor. Qaysi refaktoring?"
     options:
-      - "Introduce Special Case: \"noma'lum mijoz\" holati uchun maxsus obyekt"
-      - "Introduce Assertion"
-      - "Remove Flag Argument"
-      - "Decompose Conditional"
+      - "Introduce Special Case: noma'lum mijoz uchun maxsus obyekt"
+      - "Introduce Assertion: har bir joyda `customer` borligini faraz qilish"
+      - "Remove Flag Argument: mehmon va mijoz uchun alohida funksiyalar ochish"
+      - "Decompose Conditional: har joydagi shartni alohida funksiyaga chiqarish"
     answer: 0
     explain: "Ko'p mijozlar bir xil maxsus qiymatni tekshirib, bir xil reaksiya qilsa, Introduce Special Case bu xatti-harakatni bitta obyektga yig'adi. 1-nashrda u Introduce Null Object deb atalgan, 2-nashrda kengroq: null'dan tashqari har qanday maxsus holat uchun."
   - q: "Introduce Assertion haqida qaysi gap to'g'ri?"
     options:
-      - "Assertion foydalanuvchi kiritgan ma'lumotni tekshirish uchun"
-      - "Assertion'lar production'da o'chirilishi kerak"
-      - "Assertion biznes xatolarini qaytarish uchun"
-      - "Assertion dastur xatti-harakatini o'zgartirmasligi kerak: u hech qachon yolg'on bo'lmasligi kerak bo'lgan, aks holda dasturchi xatosini bildiradigan farazni ochiq yozadi"
+      - "Assertion foydalanuvchi kiritgan noto'g'ri ma'lumotni tekshirish va rad etish uchun yoziladi"
+      - "Assertion production'da o'chirilishi shart, chunki dastur to'g'riligi unga tayanadi"
+      - "Assertion kutilgan biznes xatolarini chaqiruvchiga qaytarish uchun ishlatiladigan vosita"
+      - "Assertion xatti-harakatni o'zgartirmay, doim rost bo'ladigan farazni yozib qo'yadi"
     answer: 3
     explain: "Fowler assertion'ni dastur to'g'ri bo'lsa doim rost bo'ladigan farazlar uchun ishlatadi. U tashqi kirishni validatsiya qilish uchun emas. Assertion o'chirilsa ham dastur bir xil ishlashi kerak, shuning uchun uni qo'shish refaktoring."
   - q: "Tarif hisobida `switch (plan.kind)` faqat bitta funksiyada bor va yangi tarif yiliga bir marta qo'shiladi. Replace Conditional with Polymorphism'ni qo'llash kerakmi?"
     options:
-      - "Ha, har qanday switch polimorfizmga aylantirilishi kerak"
-      - "Ha, chunki bu SOLID talabi"
-      - "Shart emas: bitta joydagi aniq switch ko'pincha eng o'qiladigan yechim; polimorfizm bir xil shart bir necha joyda takrorlanganda yoki tarmoqlar murakkab bo'lganda foyda beradi"
-      - "Yo'q, polimorfizm har doim sekinroq"
+      - "Ha, har qanday `switch` takrorlanmasa ham polimorfizmga aylantirilishi kerak"
+      - "Ha, chunki SOLID bo'yicha `switch` ishlatilgan har bir funksiya OCP'ni buzadi"
+      - "Shart emas: bitta joydagi aniq `switch` ko'pincha eng o'qiladigan yechim bo'ladi"
+      - "Yo'q, chunki virtual chaqiruvlar tufayli polimorfizm sezilarli sekinroq ishlaydi"
     answer: 2
     explain: "Repeated Switches smell'i (73-dars) takror haqida. Fowler ham polimorfizmni har bir shart uchun emas, takrorlangan switch'lar yoki asosiy holat va uning variantlari bo'lganda tavsiya qiladi."
   - q: "`function render(order: Order, isPreview: boolean)` ichida `isPreview` bo'yicha uch joyda tarmoq bor. Chaqiruvchilar doim literal `true`/`false` uzatadi. Qaysi refaktoring?"
     options:
-      - "Introduce Special Case"
-      - "Remove Flag Argument: `renderPreview(order)` va `renderFinal(order)` kabi aniq funksiyalar"
-      - "Consolidate Conditional Expression"
-      - "Introduce Assertion"
+      - "Introduce Special Case: preview uchun maxsus `Order` obyekti"
+      - "Remove Flag Argument: `renderPreview` va `renderFinal`ga bo'lish"
+      - "Consolidate Conditional Expression: uch `isPreview` shartini yig'ish"
+      - "Introduce Assertion: `isPreview`ni funksiya boshida tekshirish"
     answer: 1
     explain: "Flag argument chaqiruv joyida ma'no bermaydi (`render(order, true)`) va funksiya ichida tarmoqlanishni ko'paytiradi. Chaqiruvchilar literal uzatsa, Remove Flag Argument eng aniq yo'l. Agar flag ma'lumot oqimidan kelsa (masalan, foydalanuvchi sozlamasi), uni saqlash oqilona bo'lishi mumkin."
 task:

@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Host'da 8 mantiqiy CPU, konteynerning cgroup CPU limiti 2.5 (`cpu.max` = `250000 100000`). Go 1.25 toolchain, go.mod'da `go 1.25`, GOMAXPROCS muhit o'zgaruvchisi yo'q. Release notes va runtime hujjatiga ko'ra default GOMAXPROCS nima?"
     options:
-      - "8, chunki Go cgroup'ni ko'rmaydi"
-      - "2, chunki kasr qismi tashlab yuboriladi"
-      - "3, chunki limit butun son bo'lmasa yuqoriga yaxlitlanadi"
-      - "2.5, chunki GOMAXPROCS kasr son qabul qiladi"
+      - "8: runtime cgroup limitini ko'rmaydi va host CPU sonini oladi"
+      - "2: limitning kasr qismi tashlab yuborilib, pastga yaxlitlanadi"
+      - "3: limit butun son bo'lmasa, runtime uni yuqoriga yaxlitlaydi"
+      - "2.5: GOMAXPROCS konteynerda kasr qiymatni qabul qiladi"
     answer: 2
     explain: "Hujjat: CPU throughput limiti butun bo'lmasa, runtime uni keyingi butun songa yaxlitlaydi. Limit 2.5 -> 3, bu 8 dan kichik. GOMAXPROCS esa doim butun son."
   - q: "Xuddi shu konteyner va Go 1.25 toolchain, lekin go.mod'da `go 1.24` yozilgan. Default GOMAXPROCS?"
     options:
-      - "8: language version 1.24 va undan eskilar uchun containermaxprocs=0 default, ya'ni cgroup limiti hisobga olinmaydi"
-      - "3: toolchain versiyasi hal qiladi, go.mod emas"
-      - "2: eski go qatori minimal qiymatni beradi"
-      - "Dastur kompilyatsiya bo'lmaydi"
+      - "8: go.mod'da 1.24 va eski bo'lsa, cgroup limiti hisobga olinmaydi"
+      - "3: xatti-harakatni toolchain versiyasi hal qiladi, go.mod qatori emas"
+      - "2: eski `go` qatorida runtime minimal mumkin bo'lgan qiymatni tanlaydi"
+      - "Build bo'lmaydi: 1.25 toolchain `go 1.24` yozilgan modulni rad etadi"
     answer: 0
     explain: "runtime hujjati: containermaxprocs=0 va updatemaxprocs=0 language version 1.24 va undan eskilar uchun default. Toolchain'ni yangilab go.mod'dagi go qatorini ko'tarmasangiz, yangi xatti-harakat yoqilmaydi (1-darsdagi GODEBUG qoidasi)."
   - q: "Kubernetes manifestida pod uchun faqat CPU requests berilgan (limit yo'q), cgroup CPU bandwidth limiti o'rnatilmagan. Go 1.25 default GOMAXPROCS'ni qanday tanlaydi?"
     options:
-      - "Requests qiymatiga qarab"
-      - "Har doim 2"
-      - "Har doim 1"
-      - "Mantiqiy CPU'lar va CPU affinity bo'yicha; release notes: runtime 'CPU requests' variantini hisobga olmaydi"
+      - "CPU requests qiymatini limit o'rnida oladi va yuqoriga yaxlitlaydi"
+      - "Limit ko'rinmagani uchun konteynerlarga xos standart 2 ni tanlaydi"
+      - "Limit paydo bo'lguncha xavfsizlik uchun 1 ni tanlab ishlaydi"
+      - "Mantiqiy CPU soni va affinity bo'yicha: requests hisobga olinmaydi"
     answer: 3
     explain: "Go 1.25 release notes: cgroup CPU bandwidth limiti 'CPU limit'ga mos keladi, 'CPU requests' esa hisobga olinmaydi. Limit bo'lmasa, default mantiqiy CPU soni va affinity mask'dan keladi."
   - q: "Konteyner limiti 1 CPU, host'da 16 mantiqiy CPU, Go 1.25 va yangi go.mod. Runtime hujjati bo'yicha default GOMAXPROCS?"
     options:
-      - "1"
-      - "2: runtime mantiqiy CPU soni 2 dan kam bo'lmasa, GOMAXPROCS'ni 2 dan kam qilmaydi"
-      - "16"
-      - "0, ya'ni parallellik o'chiriladi"
+      - "1: default har doim konteynerning CPU limitiga aynan teng bo'ladi"
+      - "2: cgroup limiti GOMAXPROCS'ni 2 dan pastga tushirmaydi"
+      - "16: 2 dan kichik limit e'tiborsiz qolib, mantiqiy CPU soni olinadi"
+      - "0: limit juda kichik bo'lgani uchun parallel bajarish o'chiriladi"
     answer: 1
     explain: "Hujjat: odatda minimum olinadi, lekin mantiqiy CPU soni yoki affinity mask 2 dan kam bo'lmasa, GOMAXPROCS 2 dan kam qilinmaydi. Shu sabab 1 CPU limitli konteynerda ham 2 chiqadi va throttling to'liq yo'qolmasligi mumkin."
   - q: "Sandbox tajribasi: 1 CPU quota, 2 vCPU, Go 1.24, ikkita CPU-bound goroutine. GOMAXPROCS=2 da 51 davrdan 46-50 tasida throttling bo'ldi, p99 ping 68 ms; GOMAXPROCS=1 da throttling deyarli yo'q, p99 38.7 ms; fon ishi ikkalasida ~395-410 ming blok. Bu nimani ko'rsatadi?"
     options:
-      - "GOMAXPROCS=1 doim tezroq ishlaydi"
-      - "Throttling faqat xotira bilan bog'liq"
-      - "Quota'dan ko'p thread bir vaqtda ishlasa, quota davr boshida tugaydi va butun jarayon davr oxirigacha to'xtatiladi: jami ish deyarli o'zgarmaydi, lekin kechikish o'sadi"
-      - "Go cgroup fayllarini o'qiy olmagani uchun dastur xato natija beradi"
+      - "GOMAXPROCS=1 har qanday servis va yuklamada doim tezroq ishlaydi"
+      - "Throttling CPU'dan emas, ikkinchi thread oladigan qo'shimcha xotiradan"
+      - "Ortiqcha thread quota'ni erta tugatadi: ish o'sha, kechikish o'sadi"
+      - "Go cgroup fayllarini o'qiy olmagani uchun o'lchov natijasi xato chiqqan"
     answer: 2
     explain: "Ikkala holatda ham jami ish quota bilan cheklangan (deyarli bir xil), lekin ko'p thread quota'ni tezroq sarflab, davrning qolgan qismida to'xtatiladi; shu to'xtashlar tail latency'ni oshiradi. 'Har doim tezroq' deyish noto'g'ri: bu faqat shu sharoitdagi o'lchov."
   - q: "Go 1.25 da servis kodi ishga tushganda `runtime.GOMAXPROCS(4)` chaqirdi. Konteyner limiti keyinroq oshirildi. Nima bo'ladi va qanday qaytariladi?"
     options:
-      - "Runtime limitni kuzatib GOMAXPROCS'ni avtomatik oshiradi"
-      - "Qo'lda chaqiruv avtomatik yangilanishni o'chiradi; default va yangilanishni `runtime.SetDefaultGOMAXPROCS()` qaytaradi"
-      - "Dastur panic qiladi"
-      - "GOMAXPROCS(4) e'tiborsiz qoldiriladi"
+      - "Runtime cgroup limitini kuzatishda davom etib, GOMAXPROCS'ni o'zi oshiradi"
+      - "Avtomatik yangilanish o'chadi; uni `runtime.SetDefaultGOMAXPROCS()` qaytaradi"
+      - "Yangilanish o'chadi; uni faqat `runtime.GOMAXPROCS(0)` chaqirib qaytarish mumkin"
+      - "Qo'lda qo'yilgan 4 yangi limitgacha amal qiladi, keyin default o'zi tiklanadi"
     answer: 1
     explain: "Release notes va runtime hujjati: muhit o'zgaruvchisi yoki runtime.GOMAXPROCS chaqiruvi avtomatik yangilanishni o'chiradi. SetDefaultGOMAXPROCS esa defaultni va avtomatik yangilanishni qayta yoqadi."
 task:

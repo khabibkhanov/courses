@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`ps` chiqishida servis `deploy` nomi bilan ko'rinadi, lekin konteyner ichidagi `/etc/passwd` da bunday yozuv yo'q. Kernel buni qanday hal qiladi?"
     options:
-      - "Kernel jarayonni 'noma'lum' deb belgilab, ishlashini to'xtatadi"
-      - "Kernel nom saqlamaydi: jarayonda faqat raqamli UID bor, nomni `ps` kabi dasturlar NSS orqali topadi, topilmasa raqamni o'zini ko'rsatadi"
-      - "Kernel `/etc/passwd` dan nomni o'qiydi va topilmasa jarayonni root deb hisoblaydi"
-      - "Nom jarayon yaratilganda `fork()` natijasiga yoziladi"
+      - "Kernel jarayonni 'noma'lum' deb belgilab, unga fayl ochishni taqiqlab qo'yadi"
+      - "Jarayonda faqat UID bor: nomni `ps` topadi, topilmasa raqam chiqadi"
+      - "Kernel nomni host'ning `/etc/passwd` idan olib, konteynerga o'zi uzatadi"
+      - "Nom `fork()` paytida jarayonga yozilgan va fayl o'chirilsa ham saqlanib qoladi"
     answer: 1
     explain: "Ruxsat tekshiruvi butunlay raqamlarga asoslangan: jarayon credential'larida UID/GID, inode'da ham UID/GID turadi. Nom faqat foydalanuvchi uchun qulaylik bo'lib, user space'da (NSS: `getpwuid`) hal qilinadi. Yozuv topilmasa `ls -l` va `ps` raqamni chop etadi, bu ishlashga ta'sir qilmaydi."
   - q: "`/etc/passwd` ning ikkinchi maydonida `x`, `/etc/shadow` da esa `l83app:!:20802:0:99999:7:::` turibdi. Bu foydalanuvchi haqida nima deyish to'g'ri?"
     options:
-      - "Parol `x` harfi, hisob esa bloklangan"
-      - "Parol yo'q, hisobga parolsiz kirish mumkin"
-      - "Parol xeshi shadow'da saqlanadi (`x` shuni bildiradi), `!` esa parol o'rnatilmagan va parol bilan kirish mumkin emasligini bildiradi"
-      - "`!` parol muddati tugaganini bildiradi"
+      - "Parol `x` harfidan iborat, `!` esa hisob butunlay o'chirilganini bildiradi"
+      - "Parol o'rnatilmagan, shuning uchun hisobga parolsiz kirish mumkin bo'ladi"
+      - "Xesh shadow'da turadi, `!` esa parol bilan kirib bo'lmasligini bildiradi"
+      - "Xesh shadow'da turadi, `!` esa parolning amal qilish muddati tugaganini bildiradi"
     answer: 2
     explain: "`x` 'xesh alohida faylda' degani, `!` yoki `*` shadow'dagi parol maydonida har qanday xeshga mos kelmaydigan qiymat: parol bilan autentifikatsiya o'tmaydi (kalit yoki boshqa usul bilan kirish mumkin). Parolsiz kirish uchun maydon bo'sh bo'lishi kerak, muddat tugashi esa boshqa maydonlarda (kunlar bilan) beriladi."
   - q: "Jarayon `Uid: 30033 0 0 0` ko'rsatdi (`/proc/<pid>/status`). Ustunlar real, effective, saved set, filesystem tartibida. Bu jarayon fayl ochishda kim sifatida tekshiriladi va nega?"
     options:
-      - "30033 sifatida: real UID har doim hal qiladi"
-      - "0 (root) sifatida: fayl ruxsati filesystem UID bo'yicha tekshiriladi, u effective UID bilan birga 0 ga o'tgan"
-      - "Ikkala UID ham kerak: kernel ikki marta tekshiradi"
-      - "Saqlangan UID bo'yicha, chunki u eng oxirgi o'rnatilgan"
+      - "30033 sifatida: fayl ruxsati hamisha real UID bo'yicha tekshiriladi"
+      - "0 sifatida: tekshiruv effective bilan 0 bo'lgan filesystem UID'da"
+      - "Ikkalasi sifatida: kernel avval 30033 ni, keyin 0 ni talab qiladi"
+      - "0 sifatida: tekshiruv faylni ochishda saved set UID'ga tayanadi"
     answer: 1
     explain: "Fayl tizimi tekshiruvi FSUID, FSGID va supplementary group'larga tayanadi. Effective UID o'zgarganda kernel filesystem UID'ni avtomatik shunga tenglaydi, shuning uchun setuid-root dasturda fayllar root huquqi bilan ochiladi. Real UID esa 'kim ishga tushirdi' ma'lumoti va signal yuborish ruxsatlarida ishtirok etadi."
   - q: "Foydalanuvchi `l83ops` guruhiga `usermod -aG` bilan qo'shildi, lekin ochiq SSH sessiyasida `id` yangi guruhni ko'rsatmaydi va fayl ochilmaydi. Nima uchun va nima qilish kerak?"
     options:
-      - "Supplementary group'lar jarayon yaratilganda (login'da) credential'ga nusxalanadi; mavjud jarayonlar eskisini saqlaydi, shuning uchun qayta login (yoki `newgrp`/yangi sessiya) kerak"
-      - "Kernel guruh ro'yxatini har 24 soatda yangilaydi, kutish kerak"
-      - "Guruh a'zoligi `/etc/group` ga yozilmagan, buyruq xato bergan"
-      - "Guruh qo'shish faqat reboot'dan keyin ishlaydi"
+      - "Guruhlar login paytida credential'ga nusxalanadi: tizimga qaytadan kirish kerak"
+      - "Kernel guruh ro'yxatini vaqti-vaqti bilan yangilaydi: biroz kutish kerak"
+      - "`/etc/group` ga yozilmagan: `-aG` faqat shadow'ni o'zgartiradi, `-G` kerak"
+      - "Yangi guruhlar kernelga faqat boot'da yuklanadi: serverni reboot qilish kerak"
     answer: 0
     explain: "Guruh ro'yxati login paytida o'rnatilib, `fork()` orqali bolalarga meros qoladi. Fayl o'zgargani ochiq sessiyaga ta'sir qilmaydi. Shuning uchun systemd servis yoki uzoq yashovchi jarayon uchun guruh qo'shilgach servisni qayta ishga tushirish kerak. Reboot shart emas."
   - q: "Node.js servis `nobody` (UID 65534) sifatida ishlaydi, `/var/lib/app` esa UID 1000 ga tegishli, rejimi `0750`. Servis o'qiy oladimi?"
     options:
-      - "Ha, chunki `nobody` hamma fayllarni o'qiy oladi"
-      - "Ha, chunki katalogda x biti bor"
-      - "Yo'q: UID 65534 egasi ham, guruh a'zosi ham emas, shuning uchun 'other' bitlari (`0`) qo'llanadi"
-      - "Faqat servis root bo'lsa"
+      - "Ha: `nobody` tizim hisobi bo'lib, ruxsatidan qat'i nazar o'qiy oladi"
+      - "Ha: katalog rejimida `x` biti bor, u har qanday UID'ga kirish beradi"
+      - "Yo'q: u ega ham, guruh a'zosi ham emas, 'other' bitlari esa `0`"
+      - "Ha: `65534` 1000 dan katta, shuning uchun unga group bitlari tegadi"
     answer: 2
     explain: "Tekshiruv tartibi: egasi bo'lsa owner bitlari, bo'lmasa guruh a'zosi bo'lsa group bitlari, aks holda other. `nobody` hech qanday maxsus huquqqa ega emas, u shunchaki ishlatilmaydigan UID. `0750` da other uchun hech narsa yo'q."
   - q: "`useradd` bilan yangi hisob yaratganda `/etc/subuid` ga `l83app:100000:65536` yozuvi tushdi. Bu nimaga kerak?"
     options:
-      - "Foydalanuvchining parol xeshini saqlaydi"
-      - "Disk kvotasini bildiradi"
-      - "Foydalanuvchining maksimal jarayonlar sonini bildiradi"
-      - "Foydalanuvchi ishlata oladigan qo'shimcha UID diapazoni: user namespace'da rootless konteyner uchun UID xaritalash (94-darsda)"
+      - "Parol xeshini saqlash uchun: shadow o'rniga 65536 baytli alohida joy"
+      - "Disk kvotasi uchun: 100000 ta inode va 65536 ta blok chegarasi beriladi"
+      - "Jarayonlar limiti uchun: PID 100000 dan boshlab 65536 tagacha jarayon"
+      - "User namespace uchun qo'shimcha UID diapazoni: rootless konteynerlarga kerak"
     answer: 3
     explain: "`/etc/subuid` va `/etc/subgid` foydalanuvchiga 100000 dan boshlanuvchi 65536 ta UID/GID ajratadi. Rootless Docker/Podman user namespace ichida shu diapazonni 0..65535 ga xaritalaydi. Parol xeshi shadow'da, kvota va limitlar boshqa mexanizmlarda."
 task:

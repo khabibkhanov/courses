@@ -32,18 +32,18 @@ quiz:
     explain: "Yopiq kanaldan qabul qilish xavfsiz: zero value va ok=false. Qolgan uchtasi run-time panic: send on closed channel, close of nil channel, close of closed channel. Bu xabarlarni dars misolida ko'rsatdik."
   - q: "select ichida ikkala kanalda ham qiymat tayyor. Qaysi shox bajariladi?"
     options:
-      - "Tayyor shoxlar orasidan bir xil ehtimol bilan psevdo-tasodifiy tanlanadi"
-      - "Manba kodda birinchi yozilgani"
-      - "Oxirgi yozilgani"
-      - "Qaysi kanal oldin yaratilgan bo'lsa, o'sha"
+      - "Tayyor shoxlardan biri psevdo-tasodifiy, teng ehtimol bilan tanlanadi"
+      - "Manba kodda birinchi yozilgan tayyor shox tanlanadi, qolgani kutadi"
+      - "Manba kodda oxirgi yozilgan tayyor shox oldingilaridan ustun keladi"
+      - "Qaysi kanal dasturda oldinroq yaratilgan bo'lsa, o'sha shox tanlanadi"
     answer: 0
     explain: "Spetsifikatsiya: bir nechta aloqa davom eta olsa, bittasi bir tekis psevdo-tasodifiy tanlanadi. Tartibga tayanadigan kod noto'g'ri. Tartib kerak bo'lsa, ustuvor kanalni alohida select'da avval tekshiring."
   - q: "select tsiklida `a = nil` qilib qo'yilsa nima o'zgaradi?"
     options:
-      - "select panic qiladi, chunki nil kanal yaroqsiz"
-      - "Shu shox default sifatida ishlaydi"
-      - "a ga yuborish yoki undan qabul qilish hech qachon davom eta olmaydi, shuning uchun select bu shoxni tanlamaydi"
-      - "select butun tsiklni to'xtatadi"
+      - "select panic qiladi, chunki `nil` kanalli shox yaroqsiz hisoblanadi"
+      - "Bu shox `default` kabi ishlab, boshqalari tayyor bo'lmasa bajariladi"
+      - "Bu shoxdagi amal endi hech qachon tayyor bo'lmaydi va select uni tanlamaydi"
+      - "select shu shoxda bloklanib, butun tsiklni abadiy to'xtatib qo'yadi"
     answer: 2
     explain: "nil kanalda aloqa hech qachon tayyor bo'lmaydi, shu sabab shox amalda o'chadi. Bu usul yopilgan kanalni qayta-qayta o'qib CPU yeyishning oldini oladi. Panic emas, default ham emas."
   - q: "Yozuvchi goroutine `a = \"hello\"` deb yozib, keyin `<-c` bajaradi. Asosiy goroutine `c <- 0` qiladi va keyin a ni o'qiydi. Kanal qaysi holatda a ning ko'rinishini kafolatlaydi?"
@@ -56,10 +56,10 @@ quiz:
     explain: "Xotira modeli: buferlanmagan kanalda qabul qilish tegishli yuborishning tugashidan oldin sodir bo'ladi. Buferi 1 bo'lsa bu kafolat yo'q: yuborish qabul qilinishini kutmasdan tugaydi va o'qish eski qiymatni ko'rishi mumkin."
   - q: "Uchta producer goroutine bitta kanalga yozadi, bitta consumer `range` bilan o'qiydi. Kanalni kim yopishi kerak?"
     options:
-      - "Har bir producer o'zi tugaganda"
-      - "Consumer, hammasini o'qib bo'lgach"
-      - "Alohida goroutine: u WaitGroup orqali barcha producer'lar tugashini kutib, keyin close qiladi"
-      - "Birinchi tugagan producer"
+      - "Har bir producer o'z ishini tugatganda kanalni o'zi yopishi kerak"
+      - "Consumer `range` tsiklida hamma qiymatni o'qib bo'lgach yopishi kerak"
+      - "WaitGroup bilan barcha producer'ni kutadigan alohida goroutine"
+      - "Ishini birinchi bo'lib tugatgan producer hamma uchun yopishi kerak"
     answer: 2
     explain: "Kanalni yuboruvchi tomon yopadi va faqat bir marta. Bir nechta producer bo'lsa ularning birortasi yopsa, qolganlari yopiq kanalga yuborib panic qiladi. Shu sabab tugashni kutib yopuvchi alohida goroutine qo'yiladi."
 task:

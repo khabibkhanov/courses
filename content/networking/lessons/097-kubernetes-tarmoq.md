@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Pod'dan Service'ning ClusterIP'siga (10.97.0.10:80) ulanishda pod ichida tcpdump paketni `10.97.0.10.80` ga ketayotganini ko'rsatadi, backend pod'da esa xuddi shu oqimning paketlari (bir xil sequence raqamlari) `10.97.2.3.8080` ga kelayotgani ko'rinadi. Manzil qayerda va kim tomonidan almashtirildi?"
     options:
-      - "kube-proxy jarayoni paketni o'qib, backend'ga qayta yubordi"
-      - "Pod'dagi ilova ikkita ulanish ochdi: biri ClusterIP'ga, biri backend'ga"
-      - "Service'ning o'zi alohida host bo'lib, paketni uzatadi"
-      - "Node'ning netfilter qoidalari prerouting'da manzilni DNAT qildi; kube-proxy faqat shu qoidalarni yozadi, paketga o'zi tegmaydi"
+      - "kube-proxy jarayoni paketni userspace'da o'qib, backend pod'ga qaytadan yuborgan"
+      - "Pod'dagi ilova ikkita TCP ulanish ochgan: biri ClusterIP'ga, biri backend'ga"
+      - "Service alohida virtual host bo'lib, paketni qabul qilib, backend'ga uzatgan"
+      - "Node'da netfilter DNAT qilgan, qoidalarni esa kube-proxy yozgan"
     answer: 3
     explain: "iptables va nftables rejimlarida kube-proxy ma'lumot tekisligida emas, u faqat Service va EndpointSlice o'zgarishlariga qarab netfilter qoidalarini dasturlaydi. Paketni kernel DNAT qiladi, ClusterIP va backend manzillari bitta conntrack yozuvida original va reply tuple sifatida turadi. Shuning uchun ikkala tomondagi sequence raqamlari bir xil: bu bitta TCP oqimi, ikkita ulanish emas."
   - q: "`ping my-service` (ClusterIP) 'Destination Net Unreachable' qaytaradi, lekin `curl my-service:80` ishlaydi. Bu nimani bildiradi?"
     options:
-      - "Service buzilgan, endpoint yo'q"
-      - "ClusterIP virtual: u hech bir interfeysga tegishli emas, node'dagi qoida faqat Service'ning TCP portiga mos paketni DNAT qiladi. ICMP echo hech qaysi qoidaga mos kelmaydi va oddiy routing'ga tushadi"
-      - "Pod'lar ICMP'ni tarmoq darajasida ushlab qoladi"
-      - "ping faqat tashqi manzillar uchun ishlaydi"
+      - "Service buzilgan: endpoint'lari yo'q, curl esa keshlangan javobni ko'rsatyapti"
+      - "ClusterIP virtual: DNAT qoidasi TCP portga mos keladi, ICMP'ga esa mos kelmaydi"
+      - "Backend pod'lar ICMP echo'ni bloklaydi va 'Net Unreachable' javobini qaytaradi"
+      - "ping klaster ichki DNS nomlarini hal qilmaydi, u tashqi manzillar uchun ishlaydi"
     answer: 1
     explain: "Laboratoriyada ClusterIP node interfeyslarida yo'q va node'ning routing jadvalida ham u uchun yo'l yo'q: DNAT qoidasi esa faqat `tcp dport 80` ga mos keladi. Shuning uchun TCP ishlaydi, ping 'net unreachable' beradi. Service'ni tekshirish uchun ping emas, `curl` yoki `nc` ni portga qarating."
   - q: "Rollout paytida Service'ning endpoint'laridan biri ro'yxatdan olib tashlandi. Mijozning keep-alive ulanishi o'sha pod'ga ketishda davom etadi. Nega?"
     options:
-      - "Conntrack yozuvi oqimning tanlangan endpoint'ini eslab qoladi: qoida o'zgarishi faqat yangi ulanishlarga ta'sir qiladi, mavjud oqim yozuv timeout'iga qadar (yoki ulanish yopilguncha) eski pod'ga ketaveradi"
-      - "kube-proxy ulanishlarni kuzatib, har paketda yangi endpoint tanlaydi"
-      - "DNS keshi eski pod IP'sini qaytaryapti"
-      - "Service endpoint o'chirilganda ham 30 soniya ishlaydi, shunday kafolat bor"
+      - "Conntrack oqimning endpoint'ini eslaydi: o'zgarish yangi ulanishlargagina ta'sir qiladi"
+      - "kube-proxy ulanishni kuzatib, har paketda endpoint'ni qayta tanlaydi, lekin kechikadi"
+      - "Mijozning DNS keshi eski pod IP'sini qaytaryapti, TTL tugagach trafik yangisiga o'tadi"
+      - "Kubernetes o'chirilgan endpoint'ga yangi ulanishlarni ham 30 soniya davomida yuboradi"
     answer: 0
     explain: "Laboratoriyada ochiq ulanish qoidalar o'zgargandan keyin ham o'sha pod'ga javob oldi, yangi ulanishlar esa faqat qolgan endpoint'ga tushdi. Shu sababli pod to'xtashidan oldin ulanishlarni to'g'ri yopish (graceful shutdown, readiness o'chishi va preStop kechikishi) kerak. DNS bu yerda ishtirok etmaydi: mijoz ClusterIP bilan ulangan."
   - q: "Pod o'zining Service'iga ulanyapti va kube-proxy tanlagan endpoint aynan shu pod'ning o'zi bo'lsa, ulanish timeout bo'ladi (o'zi uchun, hairpin). Bir node'dagi boshqa pod'ga tanlansa ishlaydi. Nima yetishmayapti?"
@@ -46,18 +46,18 @@ quiz:
     explain: "Paket manbasi ham, manzili ham bir xil pod bo'lib qoladi: pod uni 'o'zimdan o'zimga' deb tashlaydi yoki javob noto'g'ri manzildan keladi. Qo'shni pod holatida esa javob yo'li bridge/conntrack orqali o'tishi kerak. Laboratoriyada `br_netfilter` yoqilgan va masquerade'siz 12 urinishdan 6 tasi (o'ziga tushganlari) timeout bo'ldi; `br_netfilter` o'chiq bo'lganda `ct status dnat` bilan bir xil subnet'ga masquerade qo'shilgach hammasi ishladi. Sessiya affinity va NodePort bunga aloqasiz."
   - q: "Klasterda 5000 Service bor va kube-proxy iptables rejimida ishlaydi. Node'da Service qoidalari ketma-ket zanjir bo'lib turadi. Nega katta klasterlarda nftables rejimi yoki eBPF afzal sanaladi?"
     options:
-      - "iptables paketlarni shifrlaydi, nftables esa yo'q"
-      - "iptables zanjiri qoidalarni ketma-ket tekshiradi: paket Service'ga mos kelguncha qoidalar soni Service soniga bog'liq (modelda o'rtacha 2500 tekshiruv), map yoki eBPF map esa bitta xesh qidiruv bilan javob beradi"
-      - "iptables faqat UDP uchun ishlaydi"
-      - "nftables conntrack'siz ishlaydi"
+      - "iptables har paketni userspace'ga chiqaradi, nftables va eBPF esa kernel'da qoladi"
+      - "iptables qoidalarni ketma-ket tekshiradi, map'da esa bitta xesh qidiruv yetadi"
+      - "iptables DNAT'ni UDP uchungina qila oladi, TCP Service'lar proksi orqali ketadi"
+      - "nftables va eBPF conntrack'siz ishlaydi, shuning uchun Service soni ta'sir qilmaydi"
     answer: 1
     explain: "Modelimizda 5000 Service uchun iptables'da o'rtacha 2500 atrofida, eng yomon holatda 5005 qoida tekshiruvi, map qidiruvida esa bitta. Bu qoidalar sonini sanash, vaqt o'lchovi emas; real tezlik kernel versiyasi va qoida tuzilishiga bog'liq. Shuningdek qoidalarni yangilash ham katta zanjirda qimmat. nftables va eBPF baribir conntrack'dan foydalanishi yoki o'z xarita mexanizmini ishlatishi mumkin."
   - q: "Runtime CNI plugin'ni chaqirganda plugin'ga qanday ma'lumot beriladi va natijani qanday qaytaradi?"
     options:
-      - "HTTP so'rov bilan, natija JSON javobda"
-      - "Konfiguratsiya JSON'i stdin orqali, amal va container ma'lumotlari `CNI_COMMAND`, `CNI_CONTAINERID`, `CNI_NETNS`, `CNI_IFNAME` muhit o'zgaruvchilari orqali; muvaffaqiyatli ADD natijasi (interfaces, ips, routes) stdout'ga JSON bo'lib chiqariladi"
-      - "Buyruq qatori argumentlari bilan, natija chiqish kodida"
-      - "Plugin kubelet bilan gRPC orqali gaplashadi"
+      - "HTTP so'rov bilan beriladi, natija esa HTTP javobining JSON tanasida qaytadi"
+      - "Config stdin'dan, amal `CNI_*` o'zgaruvchilardan; natija stdout'ga JSON"
+      - "Hammasi buyruq qatori argumentlarida beriladi, natija chiqish kodida qaytadi"
+      - "Plugin doimiy daemon bo'lib, kubelet bilan gRPC orqali so'rov va javob almashadi"
     answer: 1
     explain: "CNI spetsifikatsiyasi plugin'ni oddiy bajariluvchi fayl sifatida tasvirlaydi: operatsiya `CNI_COMMAND` (ADD, DEL, CHECK, GC, VERSION) orqali beriladi, konfiguratsiya stdin'dan o'qiladi, natija stdout'ga yoziladi. Laboratoriyadagi kichik plugin ham shu shartnoma bo'yicha ishlaydi. HTTP, gRPC va argumentlar bu shartnomaga kirmaydi."
 task:

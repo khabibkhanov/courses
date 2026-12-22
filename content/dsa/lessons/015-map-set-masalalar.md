@@ -22,44 +22,44 @@ quiz:
     explain: "Agar element avval map'ga yozilsa, keyingi get unga o'zini topadi: 3 + 3 = 6 bo'lgani uchun [3, 5] da i = 0 da juft o'zi bilan hosil bo'ladi. To'g'ri tartib: avval complement'ni qidirish, keyin joriy elementni yozish. Shunda map faqat i dan oldingi elementlarni saqlaydi va har bir indeks faqat bir marta ishlatiladi."
   - q: "Anagramlarni guruhlash uchun kalit sifatida satrning harflar yig'indisi (kodlar yig'indisi) ishlatilsa nima bo'ladi?"
     options:
-      - "Faqat katta n da sekinlashadi, natija to'g'ri"
-      - "Anagramlar turli guruhga tushadi"
-      - "Anagram bo'lmagan so'zlar ham bir guruhga tushishi mumkin (masalan, 'ad' va 'bc': 97 + 100 = 98 + 99)"
-      - "Hech narsa o'zgarmaydi: yig'indi tartibga bog'liq emas"
+      - "Natija to'g'ri, lekin katta n da yig'indini hisoblash sekinlashadi"
+      - "Ayrim anagramlar harf tartibi sabab turli guruhlarga tushib qoladi"
+      - "Anagram bo'lmagan so'zlar ham bir guruhga tushadi: 'ad' va 'bc'"
+      - "Hech narsa: yig'indi tartibga bog'liq emas va har so'zga noyob"
     answer: 2
-    explain: "Kalit anagramlar uchun bir xil bo'lishi va anagram bo'lmaganlar uchun har xil bo'lishi kerak. Kodlar yig'indisi birinchisini bajaradi, ikkinchisini bajarmaydi: 'ad' va 'bc' ning yig'indisi 197. To'g'ri kalitlar: harflari saralangan satr yoki 26 ta harf soni (counts) ro'yxati."
+    explain: "Kalit anagramlar uchun bir xil bo'lishi va anagram bo'lmaganlar uchun har xil bo'lishi kerak. Kodlar yig'indisi birinchisini bajaradi, ikkinchisini bajarmaydi: 'ad' va 'bc' ning yig'indisi 197 (97 + 100 = 98 + 99). To'g'ri kalitlar: harflari saralangan satr yoki 26 ta harf soni (counts) ro'yxati."
   - q: "const m = new Map<number[], string>(); m.set([1, 2], 'a'); m.get([1, 2]) nima qaytaradi va nega?"
     options:
-      - "'a': qiymatlar bir xil"
-      - "'a', chunki JavaScript massivlarni elementlari bo'yicha solishtiradi"
-      - "Xato tashlaydi: massiv kalit bo'la olmaydi"
-      - "undefined: obyekt kalitlar havola bo'yicha solishtiriladi, ikkinchi [1, 2] boshqa obyekt"
+      - "'a': ikkala massivning elementlari va tartibi bir xil"
+      - "'a': Map massiv kalitni avval satrga aylantirib saqlaydi"
+      - "Xato tashlaydi: massiv o'zgaruvchan, u kalit bo'la olmaydi"
+      - "undefined: ikkinchi [1, 2] boshqa obyekt, havola mos emas"
     answer: 3
     explain: "Map SameValueZero bilan ishlaydi: obyektlar uchun bu havola tengligi. Ikkita alohida massiv literal ikki xil obyekt. Juft yoki massivni kalit qilish kerak bo'lsa, uni satrga aylantiring, masalan `${a},${b}`. Ajratgichsiz yozilsa (1 va 11 ni '111' qilib) turli juftlar to'qnashadi."
   - q: "countSubarraysWithSum da freq map boshida {0: 1} bilan boshlanadi. Bu yozuv nima uchun kerak?"
     options:
-      - "Boshidan boshlanuvchi qism massivlarni sanash uchun: prefix - k = 0 bo'lganda 'bo'sh prefiks' mos kelishi kerak"
-      - "Massiv bo'sh bo'lsa xato chiqmasligi uchun"
-      - "Nol sonlar ko'p bo'lganda tezlashtirish uchun"
-      - "Kod chiroyli ko'rinishi uchun, natijaga ta'sir qilmaydi"
+      - "Boshidan boshlanuvchi qismlar sanalishi uchun (bo'sh prefiks)"
+      - "Massiv bo'sh bo'lganda freq.get xato tashlamasligi uchun"
+      - "Massivda nollar ko'p bo'lsa, ortiqcha hisobni kamaytirish uchun"
+      - "Kod o'qilishi uchun: natijaga hech bir kirishda ta'sir qilmaydi"
     answer: 0
     explain: "Qism massiv i dan j gacha bo'lsa, uning yig'indisi prefix[j] - prefix[i] ga teng, bu yerda i = 0 uchun prefix[0] = 0 (bo'sh prefiks). Agar 0 ni map'ga solmasak, masalan [2, 1], k = 3 da butun massiv sanalmaydi: prefix = 3, kerakli 3 - 3 = 0 topilmaydi. Bu eng ko'p uchraydigan xato."
   - q: "n = 100 000 elementli massivda har bir element uchun ikkinchi massivdan (m = 100 000) 'bor-yo'qligini' includes bilan tekshiriladi. Qaysi o'zgartirish asimptotikani eng ko'p yaxshilaydi?"
     options:
-      - "Ikkinchi massivni bir marta Set'ga solish, keyin har bir element uchun has chaqirish: O(n + m)"
-      - "includes o'rniga indexOf ishlatish"
-      - "Birinchi massivni saralash"
-      - "Ikkala massivni ham reverse qilish"
+      - "Ikkinchi massivni bir marta Set'ga solib, has chaqirish"
+      - "includes o'rniga tezroq ishlaydigan indexOf'ni ishlatish"
+      - "Birinchi massivni saralab, includes'ni o'zgarishsiz qoldirish"
+      - "Ikkala massivni ham reverse qilib, oxiridan qidirish"
     answer: 0
     explain: "includes va indexOf ikkalasi chiziqli qidiradi, ularning farqi konstantada: umumiy O(n * m), ya'ni 10^10 amal. Set qurish O(m), har bir has o'rtacha O(1), jami O(n + m). Birinchi massivni saralash yoki reverse qilish ichki qidiruv narxiga ta'sir qilmaydi."
   - q: "Massivda yig'indisi k bo'lgan qism massivlar soni so'ralgan va sonlar manfiy bo'lishi mumkin. Nega two pointers (10-dars) bu yerda ishlamaydi, Map bilan prefix usuli esa ishlaydi?"
     options:
-      - "Two pointers faqat saralangan massivda ishlaydi, Map esa har qanday massivda"
-      - "Ikkala usul ham manfiy sonlarda ishlaydi"
-      - "Manfiy sonlar bo'lsa oynani kengaytirish yig'indini kamaytirishi mumkin, shuning uchun siljish qoidasi (yig'indi katta bo'lsa chapni suramiz) buziladi; prefix usuli monotonlikka tayanmaydi"
-      - "Map manfiy sonlarni ichida musbatga aylantiradi"
+      - "Two pointers faqat saralangan massivda ishlaydi, Map esa massivni o'zi saralaydi"
+      - "Aslida two pointers ham manfiy sonlarda to'g'ri ishlaydi, faqat sekinroq bo'ladi"
+      - "Manfiy sonlarda oyna yig'indisi monoton emas, prefix usuli esa bunga tayanmaydi"
+      - "Map kalit sifatida manfiy yig'indini musbatga aylantirib, monotonlikni tiklaydi"
     answer: 2
-    explain: "Two pointers va sliding window oyna yig'indisi o'ng chegara o'sganda o'smaydigan emas, o'sadigan bo'lishiga tayanadi. Manfiy sonlar bilan bu buziladi. Prefix usuli esa faqat prefix[j] - prefix[i] = k tenglamasiga tayanadi va har bir j uchun mos i'larning sonini freq map'dan oladi."
+    explain: "Two pointers va sliding window oyna yig'indisi o'ng chegara o'sganda kamaymasligiga tayanadi. Manfiy sonlar bilan bu buziladi: kengaytirish yig'indini kamaytirishi mumkin, shuning uchun siljish qoidasi (yig'indi katta bo'lsa chapni suramiz) ishlamaydi. Prefix usuli esa faqat prefix[j] - prefix[i] = k tenglamasiga tayanadi va har bir j uchun mos i'larning sonini freq map'dan oladi."
 task:
   title: "Yig'indisi k bo'lgan qism massivlar soni"
   prompt: |

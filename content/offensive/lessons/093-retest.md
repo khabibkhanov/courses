@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Dasturchi \"tuzatdim\" deb yozdi, lekin o'zgarish havolasi ham, qayta tekshiruv ham yo'q. Retest jadvalida qaysi holat to'g'ri?"
     options:
-      - "fixed: dasturchi o'zi kodni eng yaxshi biladi"
-      - "not-tested: da'vo dalil emas, tekshirilmaguncha yopilmaydi"
-      - "not-fixed: dalil yo'q bo'lsa, demak zaiflik bor"
-      - "risk-accepted: tekshirishga vaqt yo'q"
+      - "fixed: kodni dasturchi eng yaxshi biladi, uning yozma xabari yetarli dalil"
+      - "not-tested: da'vo hali dalil emas, qayta tekshirilmaguncha topilma yopilmaydi"
+      - "not-fixed: dalil yuborilmagan bo'lsa, demak zaiflik hali bor"
+      - "risk-accepted: qayta tekshirishga vaqt yo'q, mijoz xavfni olgan"
     answer: 1
     explain: "Tekshiruvsiz da'vo na yopilganini, na ochiqligini isbotlaydi. not-fixed faqat zaiflik haqiqatan kuzatilganda yoziladi, risk-accepted esa risk egasining yozma qarori."
   - q: "Retestda asl topilmani tekshirish uchun qaysi yondashuv to'g'ri?"
     options:
-      - "Skanerning boshqa profilini ishlatish, shunda yangi narsa ham chiqadi"
-      - "Faqat versiya raqamini solishtirish"
-      - "Mijoz yuborgan skrinshotni hisobotga qo'shish"
-      - "Asl sinovni bir xil pozitsiya, akkaunt, shart va usul bilan takrorlash, keyin variantlarni qarash"
+      - "Skanerning boshqa profilini ishga tushirish, shunda yangi zaifliklar ham birga chiqadi"
+      - "Paketning hozirgi versiya raqamini hisobotda yozilgan eski versiya bilan solishtirish"
+      - "Mijoz tuzatishdan keyin yuborgan skrinshotni dalil sifatida retest hisobotiga qo'shish"
+      - "Asl sinovni bir xil shart va usulda takrorlab, keyin variantlarni qarash"
     answer: 3
     explain: "NIST SP 800-115: tuzatishni tasdiqlash uchun asl sinovning aynan nusxasi kerak. Boshqa usul zaiflik yo'qligini emas, sizning sinovingiz uni ko'rmaganini ko'rsatishi mumkin."
   - q: "Zaiflik 10 ta serverda topilgan edi. Retestda 9 tasida yo'q, bittasida bor. Holat nima?"
@@ -38,26 +38,26 @@ quiz:
     explain: "Id o'zgarmaydi, ta'sirlangan aktivlar alohida belgilanadi (89-dars). Yopilgan deyish qolgan serverni unutishga olib keladi."
   - q: "Retest vaqtida vosita topilma id'larini qaytadan raqamladi: avvalgi SUID-01 endi boshqa faylga ishora qiladi. Nega bu xavfli va yechim nima?"
     options:
-      - "Id bilan solishtirish boshqa muammoni yopilgan yoki ochiq deb ko'rsatadi; aktiv va sarlavha kabi barqaror kalit bilan solishtirish kerak"
-      - "Xavfli emas, id faqat tartib raqami"
-      - "Yechim: retestda id ustunini o'chirib tashlash"
-      - "Yechim: skaner natijasini umuman ishlatmaslik"
+      - "Id bo'yicha solishtirish holatni adashtiradi: barqaror kalit bilan solishtirish kerak"
+      - "Xavfli emas: id tartib raqami, shuning uchun yangi raqam eski topilmani avtomatik almashtiradi"
+      - "Yechim: retest jadvalidan id ustunini olib tashlab, topilmalarni tartib bo'yicha solishtirish"
+      - "Yechim: skaner natijalaridan butunlay voz kechib, retestni xotiradagi ro'yxat bo'yicha o'tkazish"
     answer: 0
     explain: "Skaner har ishga tushishda raqam berishi mumkin. Hisobotdagi id o'zgarmaydi, moslashtirish esa topilmaning mazmuniy belgisi (aktiv, joy, tekshiruv turi) bo'yicha qilinadi."
   - q: "Retest paytida mijoz yangi ochilgan subdomainni ham tekshirishni so'raydi. Nima qilasiz?"
     options:
-      - "Tekshirasiz, retest ham o'sha mijozniki"
-      - "Faqat passiv emas, to'liq skan qilasiz"
-      - "Rad etasiz va boshqa hech narsa demaysiz"
-      - "Retest ko'lami asl topilmalar ekanini aytib, yangi aktiv uchun yozma qo'shimcha va scope kelishuvini so'raysiz"
+      - "Tekshirasiz: retest o'sha mijoz uchun, demak dastlabki ruxsat yangi subdomainga ham o'tadi"
+      - "Faqat passiv kuzatuv bilan cheklanmay, to'liq skan qilib, natijani retest hisobotiga ham qo'shasiz"
+      - "So'rovni hech qanday izoh va muqobil taklifsiz rad etib, retestni jimgina davom ettirasiz"
+      - "Retest asl topilmalar doirasida: yangi aktiv uchun yozma qo'shimcha va scope kelishuvini so'raysiz"
     answer: 3
     explain: "Retest ruxsati cheklangan. Yangi nishon yangi ruxsat talab qiladi (3-dars)."
   - q: "`risk-accepted` holati `fixed` dan nimasi bilan farq qiladi?"
     options:
-      - "Zaiflik mavjud bo'lib qoladi; risk egasi asos, kompensatsion nazorat va qayta ko'rish sanasi bilan qabul qilgan"
-      - "Farqi yo'q, ikkalasi ham ochiq ro'yxatdan chiqadi"
-      - "U faqat past darajali topilmalarga qo'llanadi"
-      - "Uni pentester o'z qarori bilan qo'yadi"
+      - "Zaiflik qoladi: risk egasi uni asoslab, yozma ravishda qabul qilgan"
+      - "Farqi yo'q: ikkala holatda ham zaiflik yopilgan va ochiq ro'yxatdan chiqariladi"
+      - "U past darajali topilmalarda ishlatiladi va ularni tuzatilgan deb hisoblaydi"
+      - "Uni pentester tuzatish qiyinligini ko'rib, o'z qarori bilan hisobotga qo'yadi"
     answer: 0
     explain: "Qabul qilingan risk tuzatish emas. Uni pentester emas, risk egasi yozma qabul qiladi (90-dars)."
 task:

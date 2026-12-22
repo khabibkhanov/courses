@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Ikki mijoz `balance = 100` ni o'qidi. A ilovada 100 + 50 hisoblab `UPDATE accounts SET balance = 150` yubordi, B esa 100 + 30 hisoblab `SET balance = 130` yubordi. Qaysi o'zgartirish READ COMMITTED da lost update'ni yo'q qiladi?"
     options:
-      - "Ikkala UPDATE'ni `BEGIN ... COMMIT` ga o'rash: tranzaksiya o'z-o'zidan himoya qiladi"
-      - "O'qishdan oldin `SET TRANSACTION READ ONLY` qo'yish"
-      - "`balance` ustuniga indeks qo'yish"
-      - "Qiymatni ilovada emas, bazada hisoblash: `UPDATE accounts SET balance = balance + 50` (va `+ 30`): ikkinchi yangilovchi birinchisini kutadi va yangilangan qiymatdan davom etadi"
+      - "Ikkala UPDATE'ni `BEGIN ... COMMIT` ga o'rash: tranzaksiya qiymatni o'zi himoyalaydi"
+      - "Har UPDATE oldidan `SET TRANSACTION READ ONLY` qo'yib, o'qilgan qiymatni muzlatish"
+      - "`balance` ustuniga unique indeks qo'yish: ikkinchi yozuv to'qnashib, rad etiladi"
+      - "`SET balance = balance + 50` (va `+ 30`): hisobni bazaning o'zida bajarish"
     answer: 3
     explain: "Oddiy tranzaksiya READ COMMITTED da buni hal qilmaydi: SELECT va UPDATE orasida boshqa tranzaksiya qatorni o'zgartira oladi. Atomik ifodada esa qator qulflanganda UPDATE yangilangan versiyani oladi va ifodani qayta hisoblaydi (22-dars), shuning uchun 100 + 50 + 30 = 180 chiqadi."
   - q: "REPEATABLE READ tranzaksiyasida mijoz balansni o'qidi, hisobladi va `UPDATE` qildi. O'rtada boshqa tranzaksiya shu qatorni yangilab commit qilgan edi. Nima bo'ladi?"
     options:
-      - "UPDATE jimgina yangi qiymat ustiga yozadi, lost update bo'ladi"
-      - "UPDATE `could not serialize access due to concurrent update` (40001) xatosi bilan tugaydi; ilova butun tranzaksiyani qayta bajaradi"
-      - "UPDATE yangilangan qatorni o'tkazib yuboradi va 0 qator o'zgartiradi"
-      - "Deadlock xatosi (40P01)"
+      - "UPDATE yangi commit qilingan qiymat ustiga jimgina yozadi va lost update bo'ladi"
+      - "UPDATE 40001 serialization xatosi bilan tugaydi va tranzaksiyani qayta bajarish kerak"
+      - "UPDATE yangilangan qatorni jimgina o'tkazib yuborib, 0 qator o'zgartiradi"
+      - "UPDATE 40P01 deadlock xatosi bilan tugaydi va boshqa tranzaksiya bekor bo'ladi"
     answer: 1
     explain: "Hujjat: REPEATABLE READ tranzaksiyasi o'z snapshot'idan keyin boshqalar o'zgartirgan qatorni o'zgartira olmaydi, shuning uchun xato beradi va ilova qayta urinishi kerak. Shu bilan PostgreSQL'da REPEATABLE READ lost update'ni xato orqali oldini oladi."
   - q: "`UPDATE docs SET body = $1, version = version + 1 WHERE id = $2 AND version = $3` 0 qator o'zgartirdi. Bu nimani bildiradi va nima qilish kerak?"
     options:
-      - "Mijoz o'qiganidan beri qator o'zgargan (yoki o'chirilgan): konflikt. Ilova yangi holatni qayta o'qib, foydalanuvchiga ko'rsatadi yoki qayta urinadi"
-      - "Server xatosi: buyruqni o'sha holicha qayta yuborish kerak"
-      - "Qator qulflangan: bir necha soniya kutib davom etish kerak"
-      - "Hech narsa: 0 qator doim muvaffaqiyat"
+      - "Konflikt: qator o'zgargan yoki o'chirilgan, uni qayta o'qib urinish kerak"
+      - "Server xatosi: tranzaksiya buzilgan, shu UPDATE'ni o'sha holicha qayta yuborish kerak"
+      - "Qator qulflangan: biroz kutib, shu version bilan davom etish kerak"
+      - "Muvaffaqiyat: yangi body eskisiga teng, shuning uchun yozilmagan"
     answer: 0
     explain: "Versiya tekshiruvi compare-and-set vazifasini bajaradi: faqat o'qilgan versiya hali joriy bo'lsa yozadi. 0 qator konflikt belgisi (qator o'zgargan yoki o'chirilgan). Bu xato emas, shuning uchun ilova rows affected ni tekshirishi shart, aks holda lost update jim qoladi."
   - q: "Qaysi holatda pessimistik yondashuv (`SELECT ... FOR UPDATE`) optimistikdan (version ustuni) afzal?"
     options:
-      - "Foydalanuvchi forma ochib 10 daqiqa o'ylab, keyin saqlaydi"
-      - "Qator deyarli hech qachon parallel o'zgartirilmaydi"
-      - "Bitta qatorga ko'p parallel yozuvchi keladi, konflikt tez-tez va qayta urinish qimmat (masalan, tashqi servisni chaqirish bor), qulfni ushlab turish esa qisqa"
-      - "Mijoz va server orasida HTTP bor"
+      - "Foydalanuvchi formani ochib 10 daqiqa o'ylaydi va shundan keyingina saqlaydi"
+      - "Qator deyarli hech qachon parallel o'zgartirilmaydi va ko'proq o'qiladi"
+      - "Bitta qatorga yozuvchi ko'p, qayta urinish qimmat, qulf qisqa"
+      - "Mijoz va server HTTP orqali gaplashadi, so'rovlar orasida holat saqlanmaydi"
     answer: 2
     explain: "Qulf konfliktni darhol navbatga aylantiradi, urinishlar bekor ketmaydi. Optimistik yondashuv konflikt kam bo'lganda yaxshi: qulfsiz o'qiydi va faqat yozishda tekshiradi. Forma uzoq ochiq bo'lsa, qulfni shuncha ushlab bo'lmaydi (tranzaksiya ochiq qoladi, 28-dars), shuning uchun u yerda optimistik tanlanadi."
   - q: "READ COMMITTED da A va B bir vaqtda `UPDATE docs SET ..., version = version + 1 WHERE id = 1 AND version = 5` yubordi. Ikkinchi UPDATE bilan nima bo'ladi?"
     options:
-      - "Ikkalasi ham muvaffaqiyatli: har biri o'z snapshot'ida version = 5 ni ko'radi"
-      - "Ikkinchisi birinchi tranzaksiya tugashini kutadi; birinchisi commit qilgach WHERE yangilangan versiyada qayta tekshiriladi (version endi 6), shart mos kelmaydi va 0 qator o'zgaradi"
-      - "Ikkinchisi darhol 40001 xatosi oladi"
-      - "Ikkinchisi version = 6 ga qayta yoziladi va muvaffaqiyatli bo'ladi"
+      - "Ikkalasi muvaffaqiyatli: har biri o'z snapshot'ida version = 5 ni ko'rib yozadi"
+      - "Kutadi, birinchisining commit'idan so'ng WHERE qayta tekshirilib, 0 qator o'zgaradi"
+      - "Darhol 40001 xatosini oladi: qatorni boshqa tranzaksiya band qilib turibdi"
+      - "Kutadi, so'ng version = 6 ustiga o'z qiymatini yozib muvaffaqiyatli bo'ladi"
     answer: 1
     explain: "mvcc.sgml: Read Committed da ikkinchi yangilovchi kutadi, birinchisi commit qilsa qidiruv sharti yangilangan versiyada qayta baholanadi (EvalPlanQual, 22-dars). Shart endi mos kelmagani uchun qator o'tkazib yuboriladi. Aynan shu version tekshiruvini xavfsiz qiladi."
   - q: "Veb forma ma'lumotni 10 daqiqadan keyin saqlaydi. Nega bu yerda `SELECT ... FOR UPDATE` ni forma ochilganda boshlash yomon g'oya, version ustuni esa mos?"
     options:
-      - "FOR UPDATE faqat bitta ustunni qulflaydi"
-      - "Version ustuni qatorlarni tezroq o'qitadi"
-      - "FOR UPDATE web'da ishlamaydi, chunki HTTP stateless"
-      - "Qulf 10 daqiqa ushlab turilardi: tranzaksiya ochiq qoladi (`idle in transaction`), boshqa yozuvchilar kutadi va vakuum to'xtaydi; version esa hech narsani ushlab turmaydi va faqat saqlash paytida tekshiriladi"
+      - "FOR UPDATE qatorning bitta ustunini qulflaydi, forma esa bir nechtasini saqlaydi"
+      - "Version ustuni qatorni indekssiz topadi, shuning uchun forma ancha tez ochiladi"
+      - "HTTP stateless bo'lgani uchun web so'rovida FOR UPDATE buyrug'i xato qaytaradi"
+      - "Qulf va tranzaksiya 10 daqiqa ochiq qoladi; version esa hech narsani ushlamaydi"
     answer: 3
     explain: "Qator qulfi tranzaksiya oxirigacha ushlanadi (66-dars). Foydalanuvchi o'ylash vaqtini qulf ostida o'tkazish ulanish va qulfni band qiladi. Optimistik naqsh o'qish va yozishni ikki alohida qisqa tranzaksiyaga ajratadi, ular orasidagi o'zgarishni esa version aniqlaydi."
 task:

@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`/srv/app` katalogi `drwx--x--x`, egasi `deploy`. Boshqa foydalanuvchi `cat /srv/app/config.json` qilsa (fayl `-rw-r--r--`), `ls /srv/app` esa nima bo'ladi?"
     options:
-      - "Ikkalasi ham ishlaydi: fayl ochiq bo'lgani uchun katalog ham ochiladi"
-      - "Ikkalasi ham `Permission denied`: katalogda `r` yo'q"
-      - "`cat` ishlaydi (katalogda `x` bor, fayl nomi ma'lum), `ls` esa `Permission denied` (ro'yxatni o'qish uchun `r` kerak)"
-      - "`ls` ishlaydi, `cat` ishlamaydi"
+      - "Ikkalasi ham ishlaydi: fayl hammaga ochiq, `x` esa ro'yxatni ham beradi"
+      - "Ikkalasi ham `Permission denied`: katalogda `r` bo'lmasa, kirib bo'lmaydi"
+      - "`cat` ishlaydi (`x` bor), `ls` esa `Permission denied` (`r` huquqi yo'q)"
+      - "`ls` ishlaydi, `cat` esa `Permission denied`: `x` faqat ro'yxatni ochadi"
     answer: 2
     explain: "Katalogda `x` ichiga nom bo'yicha kirishga, `r` esa nomlar ro'yxatini o'qishga ruxsat beradi. Bu ikki huquq mustaqil: `0701` da `cat` ishlaydi, `ls` yo'q; `0704` da teskarisi. Fayl o'zining bitlarini yana alohida tekshiradi."
   - q: "Umumiy `/srv/share` katalogida (rejimi `0777`) foydalanuvchi `a` fayl yaratdi, foydalanuvchi `b` uni `rm` bilan o'chira oldi. Muammo nimada va qanday tuzatiladi?"
     options:
-      - "Fayl o'chirish uchun fayl'ning o'zida `w` kerak, shuning uchun `b` da bu bit bo'lgan"
-      - "O'chirish katalogdagi `w`+`x` huquqiga bog'liq, faylning ruxsatiga emas; katalogga sticky bit (`chmod +t`, `1777`) qo'yilsa faqat fayl egasi, katalog egasi yoki root o'chira oladi"
-      - "`rm` ni taqiqlash uchun faylga `chattr +i` qo'yish kerak, boshqa yo'li yo'q"
-      - "Katalogni `setuid` qilish kerak"
+      - "O'chirish faylning `w` bitiga bog'liq: `umask 022` qilinsa, muammo yopiladi"
+      - "O'chirish katalogdagi `w`+`x` ga bog'liq: sticky bit (`1777`) kerak"
+      - "O'chirishni to'sish uchun har faylga `chattr +i` kerak, boshqa yo'l yo'q"
+      - "Katalogda setuid yo'q: `chmod u+s` qilinsa, faqat fayl egasi o'chira oladi"
     answer: 1
     explain: "Fayl nomini o'chirish katalog yozuvini o'zgartirish demak, shu sabab ruxsat katalogdagi `w` va `x` bo'yicha tekshiriladi. `/tmp` aynan `1777`: hamma yoza oladi, lekin begonaning faylini o'chirib bo'lmaydi. `chattr +i` ham to'sadi, lekin hammaga umumiy katalogning yechimi emas. Katalogda setuid bitining ma'nosi yo'q."
   - q: "Yangi fayl `open(path, O_CREAT, 0666)` bilan yaratilganda `umask` `027`. Natijaviy rejim qanday, va bu umask nima uchun tanlanadi?"
     options:
-      - "`0640`: egaga rw, guruhga r, boshqalarga hech narsa; fayllar default'da begonalarga yopiq bo'lishi uchun"
-      - "`0666`: umask faqat kataloglarga ta'sir qiladi"
-      - "`0751`: umask rejimga qo'shiladi"
-      - "`0027`: umask to'g'ridan-to'g'ri rejim bo'ladi"
+      - "`0640`: guruh faqat o'qiydi, begonalarga fayllar default'da yopiq bo'ladi"
+      - "`0666`: `umask` faqat yangi kataloglarga ta'sir qiladi, fayllarga emas"
+      - "`0693`: `umask` rejimga qo'shiladi va fayl ochiqroq bo'lib yaratiladi"
+      - "`0027`: `umask` qiymatining o'zi to'g'ridan-to'g'ri fayl rejimi bo'ladi"
     answer: 0
     explain: "Rejim = so'ralgan rejim va `~umask`: `0666 & ~027 = 0640`. umask bitlarni faqat o'chiradi, hech qachon qo'shmaydi. Kataloglar uchun asos `0777`, shuning uchun u `0750` bo'ladi. `027` ko'p guruhli muhitda begonalarni yopib, guruhga o'qishni qoldiradi."
   - q: "Dastur `/usr/local/bin/backup` `root` egali va `chmod u+s` qilingan, lekin `#!/bin/sh` skripti. Oddiy foydalanuvchi uni ishga tushirganda `id -u` 1000 chiqmoqda. Nega?"
     options:
-      - "Skript `sh` ni chaqiradi va `sh` o'z huquqini tashlaydi"
-      - "`u+s` faqat `chmod 4755` shaklida ishlaydi"
-      - "Linux kernel interpretator orqali ishga tushadigan skriptlarda setuid bitini e'tiborsiz qoldiradi (xavfsizlik sababli); setuid faqat ELF dasturlar uchun ishlaydi"
-      - "Fayl tizimi `ext4` setuid'ni qo'llamaydi"
+      - "`/bin/sh` har qanday skriptni ishga tushirishdan oldin PATH'ni tozalaydi, xolos"
+      - "`u+s` belgisi yetarli emas: kernel faqat `chmod 4755` shaklidagi bitni ko'radi"
+      - "Kernel `#!` skriptlarida setuid bitini xavfsizlik uchun e'tiborsiz qoldiradi"
+      - "ext4 default `nosuid` bilan ulanadi va setuid bitini umuman qo'llamaydi"
     answer: 2
     explain: "Skriptda kernel setuid'ni qo'llamaydi, chunki interpretator va skript ochilishi orasida poyga holati (race) yaratib, hujumchi boshqa skriptni almashtirishi mumkin edi. Ishda yechim: ELF dastur, `sudo` bilan aniq buyruq (87-dars) yoki capability (86-dars). `chmod u+s` va `4755` bir narsa."
   - q: "`ls -l` da `-rwSr--r--` ko'rinadi. Bu nimani bildiradi va nima qilish kerak?"
     options:
-      - "setuid biti yoqilgan va owner `x` bitiga ega: odatiy setuid dastur"
-      - "setuid biti yoqilgan, lekin owner'da `x` yo'q, shuning uchun u hech narsa qilmaydi: odatda xato; bitni olib tashlash yoki `x` qo'shish kerak"
-      - "sticky bit yoqilgan"
-      - "fayl himoyalangan va o'chirib bo'lmaydi"
+      - "setuid va owner `x` yoqilgan: odatiy setuid dastur, o'zgartirish shart emas"
+      - "setuid bor, lekin `x` yo'q: bit ishlamaydi, olib tashlash yoki `x` qo'shish kerak"
+      - "Sticky bit yoqilgan: faylni faqat egasi o'chiradi, bu umumiy kataloglar uchun"
+      - "Fayl immutable qilingan: o'zgartirish uchun avval `chattr -i` bajarish kerak"
     answer: 1
     explain: "Katta `S` setuid o'rnatilgan, lekin ijro biti yo'qligini bildiradi (kichik `s` esa ikkalasi bor). Bunday fayl ishga tushmaydi, demak bit samarasiz, ko'pincha `chmod u+s` dan keyin `x` unutilgan yoki fayl yozilganda `x` olingan. Sticky `t`/`T` boshqa pozitsiyada (oxirgi belgi)."
   - q: "Loyiha katalogi `/srv/proj` `l84g` guruhiga tegishli, rejimi `2775`. Guruh a'zosi `a` (asosiy guruhi `a`, `umask 002`) ichida fayl yaratdi. Faylning guruhi va rejimi nima bo'ladi?"
     options:
-      - "Guruh `a`, rejim `0664`"
-      - "Guruh `l84g`, rejim `2664`"
-      - "Yaratib bo'lmaydi: setgid katalogda faqat root fayl yaratadi"
-      - "Guruh `l84g` (katalogdan meros), rejim `0664`; setgid katalog yangi fayllarga katalog guruhini beradi"
+      - "Guruh `a`, rejim `0664`: setgid faqat dasturni ishga tushirishda ishlaydi"
+      - "Guruh `l84g`, rejim `2664`: faylga ham katalogning setgid biti meros o'tadi"
+      - "Yaratib bo'lmaydi: setgid katalogda yangi faylni faqat root ochishi mumkin"
+      - "Guruh `l84g` (katalogdan meros), rejim `0664`: buni setgid biti ta'minlaydi"
     answer: 3
     explain: "Katalogda setgid yoqilgan bo'lsa, yangi fayl va kataloglarning guruhi jarayonning guruhi emas, katalogning guruhi bo'ladi. Yangi kataloglarga setgid biti ham o'tadi (zanjir davom etadi), oddiy fayllarda esa bit qo'yilmaydi. Rejim yaratuvchi umask'idan: `0666 & ~002 = 0664`. Guruh a'zolari yozishi uchun `umask 002` ham kerak."
 task:

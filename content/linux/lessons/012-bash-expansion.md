@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Skriptda `DIR=\"\"` bo'sh qoldi (konfig o'qilmadi), keyin `rm -rf $DIR/*` bajarildi. Nima bo'ladi?"
     options:
-      - "Hech narsa: bo'sh o'zgaruvchi buyruqni bekor qiladi"
-      - "bash `DIR` aniqlanmaganini bilib xato beradi"
-      - "Qo'shtirnoqsiz `$DIR/*` so'zi `/*` ga aylanadi va glob ildiz katalogning hamma yozuvlariga kengayadi: rm ularning hammasini o'chirishga urinadi. Himoya: `\"${DIR:?}\"/*` va qo'shtirnoq"
-      - "Faqat joriy katalogdagi fayllar o'chadi"
+      - "Hech narsa: bo'sh o'zgaruvchi qatnashgan so'z tashlanadi va `rm` argumentsiz qoladi"
+      - "bash bo'sh `DIR` ni aniqlanmagan deb topib, buyruqni xato bilan to'xtatadi"
+      - "`$DIR/*` `/*` ga aylanadi va `rm` ildizdagi hamma narsani o'chirmoqchi bo'ladi"
+      - "Glob bo'sh yo'lni joriy katalog deb oladi: faqat shu katalogdagi fayllar o'chadi"
     answer: 2
     explain: "Bo'sh o'zgaruvchi `$DIR/*` da hech narsaga kengayadi, qolgan `/*` esa ildiz katalogdagi hamma narsaga mos keladi. Bu darsning real tajribasida `set -- $DIR/*` 26 ta so'z berdi, birinchisi `/bin`. `${DIR:?xabar}` o'zgaruvchi bo'sh bo'lsa skriptni to'xtatadi."
   - q: "`u=\"\"` bo'lganda `[ $u = y ]` nega `[: =: unary operator expected` xatosini beradi?"
     options:
-      - "`=` operatori `[` da ishlamaydi"
-      - "Bo'sh `$u` qo'shtirnoqsiz so'zga aylanmaydi (word splitting uni olib tashlaydi), `[` ga faqat `=` va `y` yetib boradi: bir operand yetishmaydi. `\"$u\"` bo'sh so'zni saqlab qoladi"
-      - "`y` o'zgaruvchi bo'lishi kerak edi"
-      - "`[` buyrug'i faqat sonlarni solishtiradi"
+      - "`=` operatori `[` ichida ishlamaydi: satrlar uchun `==` yozilishi shart"
+      - "Bo'sh `$u` yo'qoladi va `[` ga faqat `=` hamda `y` yetib boradi"
+      - "`y` qo'shtirnoqsiz, `[` uni aniqlanmagan o'zgaruvchi deb qidiradi"
+      - "Bo'sh `$u` ni `[` son 0 deb oladi, `=` esa sonlarni solishtira olmaydi"
     answer: 1
     explain: "Word splitting bo'sh qiymatdan nol ta so'z hosil qiladi, shuning uchun `[` uchta emas ikkita argument oladi. `[ \"$u\" = y ]` to'g'ri ishlaydi (chiqish kodi 1, xatosiz). `[[ $u = y ]]` kalit so'zi word splitting qilmaydi."
   - q: "`n=3; echo {1..$n}` nima chop etadi va nega?"
     options:
-      - "`1 2 3`"
-      - "`1..3`"
-      - "Xato beradi"
-      - "`{1..3}`: brace expansion parametr kengaytmasidan oldin bajariladi va `{1..$n}` hali son oralig'i emas, shuning uchun u keyingi bosqichda `$n` almashtirilgach matn bo'lib qoladi"
+      - "`1 2 3`: bash avval `$n` ni 3 ga almashtiradi, keyin oraliqni ochadi"
+      - "`1..3`: `$n` almashtiriladi, jingalak qavslar esa olib tashlanadi"
+      - "Xato: brace expansion ichida o'zgaruvchi yozish sintaksisda taqiqlangan"
+      - "`{1..3}`: brace expansion `$n` almashtirilishidan oldin bajariladi"
     answer: 3
     explain: "Kengaytma tartibi: brace, tilde, parametr, buyruq va arifmetik, word splitting, pathname, quote removal. Brace expansion `$n` dan oldin ishlaydi. Bu mashinada `echo {1..$n}` aynan `{1..3}` berdi, `eval echo {1..$n}` esa `1 2 3`."
   - q: "`f \"a b\" c` funksiyasi ichida qaysi shakl argumentlarni aynan ikki so'z (`a b` va `c`) sifatida uzatadi?"
     options:
-      - "`\"$@\"`: har argument alohida va ichki bo'shliqlari saqlangan holda"
-      - "`$*`"
-      - "`$@` qo'shtirnoqsiz"
-      - "`\"$*\"`"
+      - "`\"$@\"`, qo'shtirnoq ichidagi @"
+      - "`$*`, ya'ni qo'shtirnoqsiz yulduzcha shakli"
+      - "`$@`, qo'shtirnoqsiz @"
+      - "`\"$*\"`, qo'shtirnoqli *"
     answer: 0
     explain: "`\"$@\"` har argumentni alohida so'z qiladi (`<a b><c>`). `\"$*\"` hammasini bitta so'zga yopishtiradi (`<a b c>`), qo'shtirnoqsiz `$*` va `$@` esa qayta bo'linib uchta so'z beradi (`<a><b><c>`)."
   - q: "`IFS=:` bo'lganda `w=\"a::b:\"; printf '<%s>' $w` nechta maydon beradi?"
     options:
-      - "Bitta: `<a::b:>`"
-      - "To'rt: `<a><><b><>`"
-      - "Ikkita: `<a><b>`, chunki ketma-ket ajratgichlar birlashadi"
-      - "Uchta: `<a><><b>`. Bo'shliq bo'lmagan IFS belgisi har biri chegara, oxirgi ajratgich esa bo'sh maydon qo'shmaydi"
+      - "Bitta: `<a::b:>`, chunki IFS qo'shtirnoqsiz `$w` ga ta'sir qilmaydi"
+      - "To'rtta: `<a><><b><>`, chunki oxirgi `:` ham bo'sh maydon ochadi"
+      - "Ikkita: `<a><b>`, chunki ketma-ket kelgan `:` lar birlashib ketadi"
+      - "Uchta: `<a><><b>`, chunki oxirgi `:` qo'shimcha bo'sh maydon bermaydi"
     answer: 3
     explain: "IFS bo'shliq belgilari (probel, tab, yangi qator) ketma-ket kelsa birlashadi, boshqa belgilar esa birlashmaydi: `a::b:` da ikki `:` orasida bo'sh maydon bor. Oxiridagi bitta ajratgich qo'shimcha bo'sh maydon bermaydi. Real bash ham `<a><><b>` berdi."
   - q: "`echo '$HOME' \"$HOME\" \\$HOME` ni qaysi tavsif to'g'ri ifodalaydi?"
     options:
-      - "Uchalasi ham bir xil: `/root`"
-      - "Bitta tirnoq ichida hech narsa kengaymaydi (`$HOME` matn), qo'sh tirnoq `$` ni kengaytiradi lekin word splitting va glob'ni o'chiradi, teskari chiziq esa keyingi belgini qochiradi"
-      - "Bitta tirnoq o'zgaruvchini kengaytiradi, qo'sh tirnoq esa yo'q"
-      - "Faqat qo'sh tirnoq `$` bilan ishlaydi, qolgan ikkitasi xato beradi"
+      - "Uchalasi ham `/root` beradi: tirnoq va `\\` faqat bo'shliqlarga ta'sir qiladi, `$` ga emas"
+      - "`'...'` hech narsani kengaytirmaydi, `\"...\"` `$` ni kengaytiradi, `\\` belgini qochiradi"
+      - "`'...'` `$` ni kengaytiradi, `\"...\"` va `\\` esa matnni o'zgarishsiz holicha qoldiradi"
+      - "`\"$HOME\"` kengayadi, `'$HOME'` va `\\$HOME` esa yopilmagan o'zgaruvchi sifatida xato beradi"
     answer: 1
     explain: "Quoting kengaytmalarni bosqichma-bosqich o'chiradi: bitta tirnoq hammasini, qo'sh tirnoq esa `$`, backtick va `\\` dan tashqari hammasini. Shu sababli `\"$v\"` bitta so'z qoladi, `$v` esa bo'linadi."
 task:

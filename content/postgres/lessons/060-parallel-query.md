@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "EXPLAIN'da 'Workers Planned: 4', EXPLAIN ANALYZE'da esa 'Workers Launched: 1' chiqdi. Natija to'g'rimi va nega shunday bo'lishi mumkin?"
     options:
-      - "Natija noto'g'ri: planner 4 ta worker va'da qilgan, 1 ta ishga tushsa so'rov xato bilan tugashi kerak"
-      - "To'g'ri: worker'lar umumiy cheklangan pool'dan olinadi (max_parallel_workers va max_worker_processes), shu paytda band bo'lsa so'rov kamroq worker bilan yoki umuman worker'siz, leader'ning o'zi bilan ishlaydi"
-      - "Planner ikkinchi marta rejalashtirgan va 1 ta worker tanlagan"
-      - "Worker'lar soni faqat parallel_leader_participation bilan belgilanadi"
+      - "Noto'g'ri: 4 ta worker rejalangan, ular to'liq ishga tushmasa so'rov xato bilan tugashi shart edi"
+      - "To'g'ri: worker'lar cheklangan umumiy pool'dan olinadi, u band bo'lsa kamrog'i ishga tushadi"
+      - "To'g'ri: planner ijro oldidan so'rovni qayta rejalashtirib, bitta worker arzonroq deb tanlagan"
+      - "Noto'g'ri: ishga tushmagan 3 worker'ning qatorlari natijadan tushib qoladi, qayta yuborish kerak"
     answer: 1
     explain: "Hujjat aniq aytadi: parallel query rejalangandan kamroq, hatto nol worker bilan ishlashi mumkin: bunda leader Gather ostidagi qismni o'zi bajaradi. Natija baribir to'g'ri. Shu sababli Workers Planned va Workers Launched farqi monitoring signali (qarang: 'Production'da')."
   - q: "Quyidagi so'rovlardan qaysi biri parallel plan olishi mumkin emas?"
     options:
-      - "SELECT count(*) FROM orders WHERE total > 100"
-      - "SELECT ... GROUP BY customer_id, bunda agregatda DISTINCT yo'q"
-      - "CREATE TABLE report AS SELECT ... (ichki SELECT katta jadvalni o'qiydi)"
-      - "WITH moved AS (DELETE FROM orders WHERE ... RETURNING *) SELECT count(*) FROM moved"
+      - "SELECT count(*) FROM orders WHERE total > 100 AND status = 'paid'"
+      - "SELECT customer_id, count(*) FROM orders WHERE total > 0 GROUP BY customer_id"
+      - "CREATE TABLE report AS SELECT * FROM orders WHERE total > 100 AND id > 0"
+      - "WITH d AS (DELETE FROM orders RETURNING *) SELECT count(*) FROM d"
     answer: 3
     explain: "Ma'lumot yozadigan yoki qatorlarni qulflaydigan so'rov, shu jumladan CTE ichidagi DELETE, parallel plan olmaydi. Istisno: CREATE TABLE AS, SELECT INTO, CREATE MATERIALIZED VIEW va REFRESH MATERIALIZED VIEW ichidagi SELECT qismi parallel bo'lishi mumkin. Oddiy agregat va guruhlash parallel bo'la oladi."
   - q: "Katta jadvalda WHERE normalize_phone(phone) = $1 so'rovi Parallel Seq Scan o'rniga oddiy Seq Scan bilan ishlayapti, normalize_phone esa o'zingiz yozgan plpgsql funksiya. Birinchi tekshiriladigan narsa nima?"
     options:
-      - "Funksiya PARALLEL SAFE deb belgilanganmi: foydalanuvchi funksiyalari default'da PARALLEL UNSAFE, bunday funksiya so'rovda bo'lsa parallel plan butunlay yo'qoladi (funksiya haqiqatan xavfsiz bo'lsagina belgilang)"
-      - "max_connections yetarlimi"
-      - "jit yoqilganmi"
-      - "Funksiyani SQL'ga o'zgartirish parallel'ni majburan yoqadi"
+      - "Funksiya PARALLEL SAFE deb belgilanganmi: default PARALLEL UNSAFE parallel rejani bekor qiladi"
+      - "max_connections yetarlimi: har bir parallel worker klient ulanishlari hisobidan bitta slot oladi"
+      - "jit yoqilganmi: LLVM kompilyatsiyasisiz plpgsql funksiyali filtrni worker'lar bajara olmaydi"
+      - "Funksiya LANGUAGE sql ga o'tkazilganmi: SQL tilidagi funksiya parallel rejani majburan yoqadi"
     answer: 0
     explain: "Planner funksiya tanasini tahlil qilmaydi, shuning uchun belgilanmagan funksiya parallel unsafe hisoblanadi. Belgilash mas'uliyati sizda: funksiya yozmasligi, tranzaksiya holatini o'zgartirmasligi, sequence'ga tegmasligi va vaqtinchalik jadvallarni o'qimasligi kerak. Plpgsql'ni SQL'ga o'zgartirish o'z-o'zidan parallel'ni yoqmaydi; oddiy SQL funksiya inline bo'lsa, ichidagi ifoda o'zi baholanadi, bu boshqa hodisa."
   - q: "Parallel plan 4 worker bilan ishlamoqda, work_mem = 64MB. Gather ostidagi qismda Hash Join (Parallel Hash emas) bor. Xotira sarfi haqida eng to'g'ri gap qaysi?"
     options:
-      - "Jami 64MB: work_mem butun parallel so'rov uchun bo'linadi"
-      - "Xotira worker'lar o'rtasida teng bo'linadi, shuning uchun har biriga 16MB"
-      - "Resurs chegaralari har worker'ga alohida qo'llanadi: 4 worker + leader bo'lsa hash operatsiyasi 5 marta work_mem * hash_mem_multiplier gacha olishi mumkin, oddiy Hash Join'da esa har biri o'z nusxasini quradi"
-      - "Worker'lar faqat shared_buffers bilan ishlaydi, work_mem ishlatmaydi"
+      - "Jami chegara 64MB: work_mem butun parallel so'rov uchun bitta umumiy byudjet sifatida bo'linadi"
+      - "work_mem jarayonlarga teng bo'linadi: 4 worker ishlasa har biriga 16MB tegadi"
+      - "Chegara har jarayonga alohida: leader bilan 5 jarayon hash jadvalning o'z nusxasini quradi"
+      - "Worker'lar work_mem ishlatmaydi: hash jadvalni leader shared_buffers ichida bir marta quradi"
     answer: 2
     explain: "Hujjat: work_mem kabi limitlar har worker'ga alohida, 4 worker ishlatgan so'rov bir worker'siz so'rovdan 5 baravargacha ko'p resurs olishi mumkin. Parallel bo'lmagan Hash Join'da inner tomon har jarayonda to'liq bajariladi va bir xil hash jadval qurilgan bo'ladi (Parallel Hash esa jadvalni birgalikda quradi)."
   - q: "Ikki jadval joined, GROUP BY bo'yicha millionlab guruh hosil bo'ladi, planner parallel agregatsiya tanlamadi. Sabab nima bo'lishi mumkin?"
     options:
-      - "Parallel agregatsiya faqat count va sum bilan ishlaydi"
-      - "Har worker o'z guruhlari bo'yicha partial natija beradi, Finalize Aggregate esa leader'da hamma partial'larni qayta birlashtiradi; guruhlar soni kirish qatorlariga yaqin bo'lsa leader hamma qatorni qayta ko'radi va foyda qolmaydi, planner buni narxda hisobga oladi"
-      - "Planner parallel agregatsiyani faqat tartiblangan kirishda tanlaydi"
-      - "GROUP BY parallel plan bilan umuman mos kelmaydi"
+      - "Parallel agregatsiya count va sum bilan ishlaydi, boshqa agregat bo'lsa reja tanlanmaydi"
+      - "Finalize Aggregate leader'da deyarli hamma qatorni qayta birlashtiradi, shuning uchun foyda yo'q"
+      - "Parallel agregatsiya faqat tartiblangan kirishni qabul qiladi, hash bilan bosqichlarga bo'linmaydi"
+      - "GROUP BY va JOIN birga kelgan so'rovda agregatsiyani worker'larga bo'lish umuman mumkin emas"
     answer: 1
     explain: "Parallel agregatsiya ikki bosqichli: Partial Aggregate (worker'larda) va Finalize Aggregate (leader'da). Guruhlar ko'p bo'lsa Finalize qadami deyarli hamma qatorni qayta ishlaydi. Tanlovda DISTINCT yoki ORDER BY bor agregatlar va GROUPING SETS ham parallel emas, lekin oddiy count, sum, avg bilan ishlaydi."
   - q: "Jadval 100MB, sozlamalar default (min_parallel_table_scan_size = 8MB, max_parallel_workers_per_gather = 2, jadvalda parallel_workers reloption yo'q). Parallel seq scan uchun planner nechta worker so'raydi?"
     options:
-      - "1: parallel scan har doim bitta worker bilan"
-      - "4: jadval hajmi 8MB dan 12 baravar katta"
-      - "3: 100MB, 8MB dan 8MB, 24MB, 72MB chegaralarini oshadi, shuning uchun 3 worker, cheklov hisobga olinmaydi"
-      - "2: hajm formulasi 3 worker ko'rsatadi (8MB, 24MB, 72MB chegaralari oshildi), lekin max_parallel_workers_per_gather = 2 bilan cheklanadi"
+      - "1: parallel seq scan jadval hajmidan qat'i nazar bitta worker so'raydi"
+      - "4: 100MB 8MB dan 12 baravar katta, har 3 baravarga bittadan qo'shiladi"
+      - "3: 8MB, 24MB va 72MB chegaralari oshildi, per_gather cheklovi ta'sirsiz"
+      - "2: formula 3 beradi, lekin per_gather = 2 bilan cheklanadi"
     answer: 3
     explain: "compute_parallel_worker: jadval hajmi min_parallel_table_scan_size dan oshsa 1 worker, har 3 baravar oshganda yana bittadan (8MB dan 1, 24MB dan 2, 72MB dan 3 worker), natija max_parallel_workers_per_gather bilan qirqiladi. 100MB uchun formula 3 beradi, default'da yuqori chegara 2. Ya'ni sozlamani oshirmaguncha 2 ta."
   - q: "Production'da parallel plan ko'p, lekin pg_stat_database.parallel_workers_launched parallel_workers_to_launch dan ancha past. Qaysi xulosa mantiqiy?"
     options:
-      - "Sozlama to'g'ri: planner doim ko'proq so'raydi"
-      - "parallel_tuple_cost juda past"
-      - "Worker pool yetishmayapti: max_parallel_workers yoki max_worker_processes band (boshqa so'rovlar yoki replikatsiya worker'lari bilan bo'lishilgan) bo'lishi mumkin; yoki so'rovlar kamroq worker bilan ishlab, rejalangan tezlikni bermayapti. Pool'ni kengaytirish yoki per-gather chegarasini kamaytirish mumkin"
-      - "Faqat leader'da xato bor"
+      - "Sozlama to'g'ri: planner doim zaxira bilan ko'proq so'raydi, shuning uchun bu farq odatiy holat"
+      - "parallel_tuple_cost juda past: shu sabab worker'lar rejalanadi, lekin ijroda ishga tushirilmaydi"
+      - "Worker pool yetishmayapti: so'rovlar rejalanganidan kamroq worker bilan ishlayapti"
+      - "Leader jarayonida xato bor: u rejalangan worker'larning bir qismini o'zi ataylab ishga tushirmaydi"
     answer: 2
     explain: "Planned va launched orasidagi farq worker'lar yetishmayotganining belgisi. Hujjat tavsiyasi: yoki max_worker_processes va max_parallel_workers ni oshiring, yoki max_parallel_workers_per_gather ni kamaytiring, shunda planner kamroq so'raydi. parallel_tuple_cost rejani tanlashga ta'sir qiladi, ishga tushishga emas."
 task:

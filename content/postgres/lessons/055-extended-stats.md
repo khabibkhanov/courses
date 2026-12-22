@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "places jadvalida zip ustuni city ni to'liq aniqlaydi. WHERE city = 'c3' AND zip = 1012 uchun statistika obyektisiz planner 13 qator kutdi, haqiqatda 250. Sababi nima?"
     options:
-      - "Statistika eskirgan"
-      - "Planner ikki shartni mustaqil deb ko'paytirdi: ikkinchi shart birinchisini aslida toraytirmaydi"
-      - "city ustunida indeks yo'q"
-      - "work_mem yetishmadi"
+      - "Statistika eskirgan: ANALYZE'dan so'ng alohida statistikaning o'zi 250 beradi"
+      - "Planner ikki shartni mustaqil deb hisoblab, selectivity'larini ko'paytirdi"
+      - "city ustunida indeks yo'q, shuning uchun planner qatorlarni kam baholadi"
+      - "work_mem yetmagani uchun planner natijani kichikroq qilib hisoblab qo'ydi"
     answer: 1
     explain: "Oddiy statistika ustun bo'yicha alohida: city uchun 1/20, zip uchun 1/80, ko'paytma 1/1600, ya'ni 12.5 (rows=13). Haqiqatda zip city ni aniqlagani uchun faqat zip sharti ahamiyatli va natija 250. Bu mustaqillik farazining xatosi, baho kam."
   - q: "CREATE STATISTICS ... (dependencies) ON city, zip FROM places buyrug'idan keyin bahoni nima o'zgartiradi?"
     options:
-      - "Buyruqning o'zi statistikani hisoblab beradi"
-      - "Faqat keyingi autovacuum"
-      - "Hech narsa: dependencies faqat planner flag'i"
-      - "ANALYZE obyektni to'ldiradi (CREATE o'zi faqat katalog yozuvi), shundan keyin baho 250 ga yaqinlashadi"
+      - "CREATE STATISTICS'ning o'zi jadvalni o'qib, statistikani darhol hisoblaydi"
+      - "Keyingi autovacuum: qo'lda ANALYZE bu obyektni to'ldirmay o'tib ketadi"
+      - "Hech narsa: dependencies planner uchun flag, u ma'lumot yig'ishni talab qilmaydi"
+      - "ANALYZE: CREATE katalog yozuvini ochadi, ma'lumotni esa ANALYZE yig'adi"
     answer: 3
     explain: "Hujjatga ko'ra CREATE STATISTICS faqat katalogda yozuv yaratadi, ma'lumotni ANALYZE (qo'lda yoki avtomatik) yig'adi. Shuning uchun buyruqdan keyin darhol ANALYZE chaqirish kerak: laboratoriyada shundan keyingina baho 13 dan 250 ga o'zgardi."
   - q: "city = 'c3' AND zip = 1040 so'rovi (zip 1040 boshqa shaharga tegishli, haqiqiy natija 0 qator) uchun dependencies statistikasi qancha baho beradi va nega?"
     options:
-      - "250: dependencies shartlarni mos va ortiqcha deb oladi, mos kelmasligini bilmaydi"
-      - "0: statistika kombinatsiya yo'qligini biladi"
-      - "20000: statistika o'chadi"
-      - "13: statistika ishlamaydi"
+      - "250: dependencies qiymatlar juftining mos emasligini bilmaydi"
+      - "0: dependencies bunday juftlik yo'qligini biladi va shuni oladi"
+      - "20000: mos kelmagan juftlikda planner ikkala filtrni tashlaydi"
+      - "13: mos kelmagan juftlikda dependencies qo'llanmay, ko'paytiriladi"
     answer: 0
     explain: "Dependencies faqat dependency darajasini saqlaydi, qiymatlar juftini emas. Hujjat: planner shartlarni mos deb hisoblaydi, mos bo'lmasa to'g'ri baho nol bo'ladi, lekin bu hisobga olinmaydi. Qiymat kombinatsiyalarini mcv statistikasi biladi: unda shu so'rov rows=1 berdi."
   - q: "GROUP BY city, zip uchun planner 1600 guruh kutdi (20 * 80), haqiqatda 80. Qaysi statistika turi bu bahoni tuzatadi?"
@@ -46,26 +46,26 @@ quiz:
     explain: "GROUP BY va DISTINCT uchun ustunlar birlashmasining noyob qiymatlari soni kerak, buni ndistinct statistikasi saqlaydi (laboratoriyada n_distinct = 80, rows=80). Dependencies faqat WHERE dagi tenglik bahosiga ta'sir qiladi, target esa ustunlarning o'z statistikasini aniqlashtiradi, kombinatsiyani emas."
   - q: "WHERE city = 'c3' AND zip < 1014 so'rovi uchun dependencies bahoni tuzatmadi (rows=175, haqiqatda 500), mcv statistikasi esa tuzatdi (rows=500). Nima uchun?"
     options:
-      - "Dependencies range shartlar uchun juda sekin"
-      - "mcv har doim dependencies dan aniq"
-      - "dependencies faqat o'zgarmas bilan tenglik va IN uchun ishlaydi, mcv esa tengsizlik, AND, OR va NOT ni ham qo'llaydi"
-      - "zip < 1014 shartida indeks ishlatiladi"
+      - "dependencies diapazon shartida juda sekin, shuning uchun uni o'tkazib yuboradi"
+      - "mcv istalgan shartda dependencies'dan aniq, chunki u butun jadvalni o'qiydi"
+      - "dependencies faqat tenglik va IN uchun, mcv esa tengsizlikni ham qo'llay oladi"
+      - "zip < 1014 indeks ishlatgani uchun dependencies statistikasi e'tiborga olinmagan"
     answer: 2
     explain: "Hujjat va README: dependencies tenglik (va IN) uchun, mcv esa tenglik va tengsizlik shartlari, AND/OR/NOT uchun. Shuning uchun range shart bor joyda mcv foydali. Narxi: mcv ro'yxati qiymatlarni saqlaydi, ko'proq joy va ANALYZE vaqti talab qiladi."
   - q: "abs(amount - 500) < 10 uchun default baho 6667 (1/3) edi. Quyidagilardan qaysi biri bahoni 372 ga tushirdi?"
     options:
-      - "CREATE STATISTICS stock_abs ON (abs(amount - 500)) FROM stock va ANALYZE: ifoda statistikasi"
-      - "SET enable_seqscan = off"
-      - "random_page_cost ni kamaytirish"
-      - "amount ustunining targetini oshirish"
+      - "Ifoda statistikasi: ON (abs(amount - 500)) obyekti va ANALYZE"
+      - "SET enable_seqscan = off: planner bahoni indeks orqali qayta hisoblaydi"
+      - "random_page_cost'ni kamaytirish: indeks yo'li aniqroq baho beradi"
+      - "amount ustunining statistics target'ini oshirib, ANALYZE qilish"
     answer: 0
     explain: "Ifoda statistikasi ifoda qiymatlari uchun alohida MCV va histogram yig'adi, shuning uchun default o'rniga haqiqiy taqsimot ishlatiladi (rows=372, haqiqiy 380). Oddiy ustun statistikasini oshirish ifodaga ta'sir qilmaydi, cost parametrlari esa baho emas, narxni o'zgartiradi."
   - q: "Production'da 40 ta jadvalning hamma ustun juftlari uchun statistika obyekti yaratish g'oyasi nega yomon?"
     options:
-      - "Postgres bir jadvalda faqat bitta obyektni qo'llaydi"
-      - "Ular jadvalni qulflab qo'yadi"
-      - "Statistika obyektlari faqat superuser ko'rinadi"
-      - "Bu har ANALYZE va rejalash vaqtini oshiradi, ko'p kombinatsiyalar esa foydasiz: faqat haqiqatan bog'liq va so'rovlarda birga uchraydigan ustunlar uchun yaratish kerak"
+      - "Postgres bir jadvalda bitta statistika obyektini qo'llaydi, qolganlari xato beradi"
+      - "Har bir obyekt jadvalga lock qo'yib turadi va yozuvlarni doimiy ravishda bloklaydi"
+      - "Statistika obyektlari superuser'ga ko'rinadi, ilova planner'i ulardan foydalanmaydi"
+      - "ANALYZE va rejalash qimmatlashadi, keraksiz kombinatsiyalar esa hech qanday foyda bermaydi"
     answer: 3
     explain: "Hujjat dependencies, ndistinct va mcv'ni faqat aslida bog'liq yoki birga ishlatiladigan ustunlar uchun yaratishni maslahat beradi: qolgan hollarda ANALYZE va rejalash vaqti bekorga ketadi. Umumiy chegara: obyektda eng ko'pi bilan 8 ta ustun yoki ifoda."
 task:

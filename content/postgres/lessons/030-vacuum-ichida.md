@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "VACUUM dead tuple'ning line pointer'ini darhol LP_UNUSED qilmaydi, avval LP_DEAD qoldiradi, indekslarni tozalaydi, keyin LP_UNUSED qiladi. Sababi nima?"
     options:
-      - "Indekslarni tozalash tezroq, shuning uchun u birinchi bajariladi"
-      - "LP_DEAD indekslarni almashtiradi, shuning uchun alohida yozuv kerak emas"
-      - "Indeks yozuvlari hali shu line pointer'ga ishora qilib turadi; uya erta qayta ishlatilsa, indeks begona qatorga ko'rsatib qoladi"
-      - "Operatsion tizim uyani bo'shatishni faqat ikkinchi o'tishda qabul qiladi"
+      - "Indekslarni tozalash heap'ga qaraganda ancha arzon, shuning uchun u birinchi bajariladi"
+      - "LP_DEAD uya indeks yozuvining o'rnini bosadi, shuning uchun unga alohida o'tish kerak"
+      - "Indeks yozuvlari hali shu uyaga ishora qiladi: erta band qilinsa, begona qatorni ko'rsatadi"
+      - "Operatsion tizim sahifadagi uyani bo'shatishni faqat ikkinchi o'tishda qabul qiladi"
     answer: 2
     explain: "Indeks yozuvi (TID) heap sahifasi va line pointer raqamini saqlaydi. Heap'dagi uya bo'shatilib yangi tuple bilan to'ldirilsa, eski indeks yozuvi noto'g'ri qatorni ko'rsatadi. Shuning uchun tartib: heap'da LP_DEAD, indekslardan yozuvlarni olib tashlash, so'ng LP_UNUSED."
   - q: "Jadvalda 2500 ta qator o'chirildi va VACUUM (INDEX_CLEANUP OFF) ishladi. Heap sahifalarida nima qoladi?"
     options:
-      - "Tuple ma'lumotlari tozalangan, lekin line pointer'lar LP_DEAD holatida turibdi: indeks tozalanmagani uchun uyalar bo'shatilmagan"
-      - "Hech narsa o'zgarmaydi: INDEX_CLEANUP OFF butun VACUUM'ni o'chiradi"
-      - "Line pointer'lar LP_UNUSED bo'ladi, faqat indekslar tozalanmaydi"
-      - "Dead tuple'lar to'liq saqlanadi, chunki pruning faqat indeks tozalangandan keyin ishlaydi"
+      - "Tuple ma'lumotlari tozalangan, line pointer'lar esa LP_DEAD bo'lib turibdi"
+      - "Hech narsa o'zgarmaydi: `INDEX_CLEANUP OFF` butun VACUUM ishini o'chirib qo'yadi"
+      - "Line pointer'lar LP_UNUSED bo'ladi, indekslardagi yozuvlar esa osilib qoladi"
+      - "Dead tuple'lar to'liq saqlanadi, chunki pruning indeks tozalanishidan keyin ishlaydi"
     answer: 0
     explain: "Heap skani (pruning) ishlaydi: tuple ma'lumoti joyi bo'shaydi, lekin line pointer LP_DEAD bo'lib qoladi, chunki indeks vacuum va heap vacuum o'tkazib yuborilgan. Laboratoriyada aynan shu: LP_DEAD soni 2500. Keyingi oddiy VACUUM ularni LP_UNUSED qiladi."
   - q: "5000 qatorli jadvalda bitta qator o'chirildi va VACUUM ishladi. Keyin pageinspect LP_DEAD uyani ko'rsatdi va u LP_UNUSED bo'lmadi. Nega?"
     options:
-      - "VACUUM xatoga uchradi"
-      - "Pruning har doim kamida bitta LP_DEAD qoldiradi"
-      - "Qator tranzaksiyasi hali commit bo'lmagan"
-      - "Index bypass optimizatsiyasi: LP_DEAD bor sahifalar soni jadval sahifalarining 2% idan kam, shuning uchun indekslar va heap vacuum o'tkazib yuborildi"
+      - "VACUUM index bosqichida xatoga uchrab, heap'ni ikkinchi marta o'qishga ulgurmagan"
+      - "Pruning har sahifada kamida bitta LP_DEAD uyani keyingi versiya uchun zaxira qoldiradi"
+      - "DELETE qilgan tranzaksiya hali commit bo'lmagan, shuning uchun uya bo'shatilmaydi"
+      - "Index bypass: LP_DEAD'li sahifalar 2% dan kam, index va heap vacuum o'tkazib yuborildi"
     answer: 3
     explain: "Dead item'lar juda kam bo'lsa VACUUM ularni nol deb hisoblaydi: indeks vacuum va heap vacuum o'tkazib yuboriladi, faqat indeks cleanup bajariladi. Shartlar: LP_DEAD bor sahifalar soni jadval sahifalari sonining 2% idan kam va TID store 32 MB dan oshmagan. LP_DEAD keyingi, kattaroq vacuum'da tozalanadi."
   - q: "pg_stat_progress_vacuum'da index_vacuum_count = 7 va 'vacuuming indexes' bilan 'scanning heap' navbatma-navbat almashmoqda. Bu nimani bildiradi va nimani o'zgartirish kerak?"
     options:
-      - "Jadvalda 7 ta indeks bor; ulardan keraksizlarini o'chirish kerak"
-      - "Dead item'larni saqlash xotirasi (maintenance_work_mem yoki autovacuum_work_mem) har safar to'lib, har to'lishda barcha indekslar qayta skanerlangan; xotirani oshirish kerak"
-      - "VACUUM xato bilan qayta ishga tushmoqda"
-      - "Parallel vacuum 7 ta worker ishlatmoqda"
+      - "Jadvalda 7 ta indeks bor va ular navbat bilan tozalanmoqda: keraksizlarini o'chirish kerak"
+      - "Dead TID xotirasi qayta-qayta to'lyapti: maintenance yoki autovacuum work_mem'ni oshiring"
+      - "VACUUM xato tufayli 7 marta boshidan ishga tushgan: logni tekshirib, xatoni tuzatish kerak"
+      - "Parallel vacuum 7 ta worker bilan ishlayapti: max_parallel_maintenance_workers'ni kamaytiring"
     answer: 1
     explain: "index_vacuum_count tugallangan indeks tozalash davralari soni. Dead TID'lar xotiraga sig'masa, VACUUM heap skanini to'xtatib barcha indekslarni to'liq skanerlaydi, heap'da uyalarni bo'shatadi va skanni davom ettiradi. Har davra butun indekslarni o'qishni anglatadi, shuning uchun ko'p davra qimmat. Chora: xotirani oshirish va vacuum'ni tez-tez ishlatish."
   - q: "Quyidagi fazalardan qaysi biri qisqa muddatga bo'lsa ham jadvaldagi oddiy SELECT'larni ham bloklashi mumkin?"
     options:
-      - "scanning heap"
-      - "vacuuming indexes"
-      - "truncating heap: oxiridagi bo'sh sahifalarni kesish uchun ACCESS EXCLUSIVE qulf kerak"
-      - "performing final cleanup"
+      - "scanning heap: sahifalarni o'qiyotib ularga SELECT kirishini yopadi"
+      - "vacuuming indexes: indeks tozalanayotganda o'qishni to'xtatib turadi"
+      - "truncating heap: bo'sh oxirini kesish uchun ACCESS EXCLUSIVE qulf oladi"
+      - "performing final cleanup: statistikani yozishda jadvalni qulflaydi"
     answer: 2
     explain: "Plain VACUUM SHARE UPDATE EXCLUSIVE qulf bilan ishlaydi va SELECT, INSERT, UPDATE, DELETE'ni to'smaydi. Faqat truncate fazasi fayl oxirini kesish uchun qisqa vaqt ACCESS EXCLUSIVE qulf oladi. Qulfni darhol olib bo'lmasa, VACUUM kutib turmaydi va ma'lum urinishlardan keyin kesishdan voz kechadi."
   - q: "Non-aggressive VACUUM katta jadvalning 90% sahifalarini ko'rmay o'tib ketdi. Nega bu xavfsiz?"
     options:
-      - "Visibility map'da bu sahifalar all-visible deb belgilangan: ularda tozalanadigan dead tuple yo'q, oddiy VACUUM ularni o'tkazib yuborishi mumkin"
-      - "VACUUM har doim jadvalning faqat birinchi 10% ini ko'radi"
-      - "Qolgan sahifalarni autovacuum_naptime'dan keyin boshqa jarayon ko'radi"
-      - "Bu xavfsiz emas: DISABLE_PAGE_SKIPPING ni doim yoqish kerak"
+      - "Ular visibility map'da all-visible: bu sahifalarda tozalanadigan dead tuple yo'q"
+      - "VACUUM bir ishga tushganda jadval sahifalarining dastlabki 10% qismini ko'radi"
+      - "Qolgan sahifalarni autovacuum_naptime o'tgach boshqa worker albatta ko'rib chiqadi"
+      - "Bu xavfsiz emas: to'g'ri natija uchun DISABLE_PAGE_SKIPPING yoqilishi shart"
     answer: 0
     explain: "All-visible bit sahifadagi hamma tuple hamma uchun ko'rinishini bildiradi: dead tuple yo'q. Non-aggressive VACUUM bunday sahifalarni (hech bo'lmaganda 32 ta ketma-ket bo'lsa) o'tkazib yuboradi. Aggressive VACUUM ham all-frozen bo'lmaganlarini ko'radi (32-dars). DISABLE_PAGE_SKIPPING faqat visibility map shubhali bo'lganda ishlatiladi."
 task:

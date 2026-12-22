@@ -10,50 +10,50 @@ sources:
 quiz:
   - q: "Quti tizimida masala 4-qutida (30 kunlik interval) turibdi va nomzod uni yana to'g'ri yechdi. Interval massivi [1, 3, 7, 14, 30] bo'lsa, applyResult da quti qanday yangilanadi?"
     options:
-      - "quti 5 ga o'tadi va INTERVALS[5] = undefined bo'lib, kun NaN bo'ladi"
-      - "quti 0 ga qaytadi"
-      - "quti 4 da qoladi: Math.min(box + 1, INTERVALS.length - 1) yuqori chegarani kesadi"
-      - "quti 3 ga tushadi"
+      - "quti 5 ga o'tadi: INTERVALS[5] yo'q, kun NaN bo'ladi"
+      - "quti 0 ga qaytadi: tsikl eng kichik intervaldan boshlanadi"
+      - "quti 4 da qoladi: Math.min yuqori chegarani kesadi"
+      - "quti 3 ga tushadi: karta takrorlash uchun pastga qaytadi"
     answer: 2
     explain: "Eng yuqori qutidan keyin yana yuqoriga chiqish yo'q: Math.min bilan kesamiz, interval 30 kun bo'lib qoladi. Kesmasak INTERVALS[5] undefined bo'lib, lastDay + undefined = NaN: masala hech qachon 'due' bo'lmaydi (NaN <= today yolg'on). To'g'ri javob bo'lmagan variantlar: 0 ga qaytish faqat xato holatida, 3 ga tushish tizimda yo'q."
   - q: "Kursning tayyorgarlik rejasida 60% bajarilganda nima qilish tavsiya etiladi va nega?"
     options:
-      - "Mock intervyularni boshlash: reja oxirigacha kutmaslik, kamchiliklarni o'z vaqtida ko'rish uchun"
-      - "Hamma mavzuni qaytadan o'qish"
-      - "Yangi mavzu o'rganishni to'xtatish va faqat qiyin masalalar yechish"
-      - "Hech narsa: mock intervyu faqat reja tugagandan keyin kerak"
+      - "Mock intervyularni boshlash: kamchiliklar o'z vaqtida ko'rinsin"
+      - "O'tilgan mavzularni qayta o'qish: qolgan 40% ga asos bo'lsin"
+      - "Yangi mavzuni to'xtatib, faqat qiyin masalalar yechishga o'tish"
+      - "Hech narsani o'zgartirmaslik: mock faqat reja oxirida kerak"
     answer: 0
     explain: "Tech Interview Handbook mock coding intervyularni rejaning 60% bajarilgan nuqtasida jadvalga qo'yishni tavsiya qiladi. Sabab: intervyu alohida ko'nikma (ovoz chiqarib fikrlash, vaqt, aniqlashtirish), uni masalalardan alohida mashq qilish kerak, va natija qolgan haftalar rejasini to'g'rilaydi. Boshqa variantlar bu mantiqqa zid."
   - q: "Vaqtingiz bir oy. Handbook'dagi yondashuvlardan qaysi biri bu holatga ko'proq mos va nega?"
     options:
-      - "Depth-first: bitta mavzuni to'liq tugatmasdan keyingisiga o'tmaslik, chunki bir oyda hamma mavzuga ulgurib bo'lmaydi"
-      - "Faqat eng qiyin masalalar"
-      - "Breadth-first: avval hamma mavzuni ko'rib chiqib, so'ng turli mavzularda masalalar yechish; chunki oldingi mavzularni unutmaslik muhim"
-      - "Tasodifiy masalalar yechish"
+      - "Depth-first: har mavzuni to'liq tugatib o'tish, chunki bir oyda hammasiga ulgurilmaydi"
+      - "Faqat qiyin masalalar: ular oson mavzularni ham yo'l-yo'lakay qamrab, vaqtni tejaydi"
+      - "Breadth-first: avval barcha mavzularni ko'rib, so'ng aralash mashq qilish; unutilmaydi"
+      - "Tasodifiy masalalar: intervyuda savol tasodifiy bo'lgani uchun tayyorgarlik ham shunday"
     answer: 2
     explain: "Handbook breadth-first yondashuvni bir oycha vaqti bor nomzodga tavsiya qiladi: hamma mavzuni ko'rib chiqib, keyin turli mavzularda mashq qilish. Depth-first esa vaqt juda kam bo'lsa, faqat yuqori ustuvor mavzularni chuqur o'rganish uchun. Tasodifiy yechish tizimsiz; faqat qiyin masalalar poydevorsiz ishlamaydi."
   - q: "dueCards(cards, today) n ta karta uchun qanday murakkablikka ega va nega?"
     options:
-      - "O(n^2): har bir kartani boshqalari bilan solishtiradi"
-      - "O(n): har bir kartani bir marta ko'rish yetarli"
-      - "O(log n): binary search"
-      - "O(n log n): bir marta o'tish O(n), muddati kelganlarni saralash O(d log d), d <= n"
+      - "O(n^2): har bir kartaning muddati qolgan kartalar bilan taqqoslanadi"
+      - "O(n): filtrlashda har bir karta bir marta ko'riladi, boshqa ish yo'q"
+      - "O(log n): muddati kelgan kartalar chegarasi binary search bilan topiladi"
+      - "O(n log n): o'tish O(n), muddati kelganlarni saralash O(d log d)"
     answer: 3
     explain: "Filtrlash chiziqli, saralash esa kelgan (due) kartalar d ta bo'lsa O(d log d). Eng yomon holat d = n: O(n log n). Faqat O(n) bo'lishi uchun tartiblash kerak emas, lekin 'eng ko'p kechikkanlar birinchi' talabi saralashni majbur qiladi. Ichma-ich taqqoslash kerak emas, binary search tartiblanmagan kirishda ishlamaydi."
   - q: "Nomzod 3 oyda har kuni 3 soat masala yechadi, lekin xatolarini yozib bormaydi va masalalarni qayta ko'rmaydi. Handbook'dagi qaysi xavfni bu kuchaytiradi?"
     options:
-      - "Mock intervyuda juda tez gapirish"
-      - "Ko'p masala yechilgani bilan to'g'ri yondashuvni o'zlashtirmaslik va yechilgan masalalarni eslab qolmaslik"
-      - "Til noto'g'ri tanlanishi"
-      - "Vaqtni ortiqcha ajratish"
+      - "Mock intervyuda yechimni tushuntirmay, juda tez gapirib yuborish xavfi"
+      - "Yondashuvni o'zlashtirmaslik va masalalarni unutib qo'yish xavfi"
+      - "Intervyu uchun dasturlash tilini noto'g'ri tanlab, vaqt yo'qotish xavfi"
+      - "Tayyorgarlikka keragidan ortiq vaqt ajratib, charchab to'xtab qolish xavfi"
     answer: 1
     explain: "Handbook buni ochiq aytadi: kuniga ko'p soat bilan 30 daqiqalik masalalar yechsangiz ham, to'g'ri yondashuvni o'zlashtirmasligingiz va yechgan masalalaringizni eslab qolmasligingiz mumkin. Davosi: tizimli reja, mavzuni o'rganib darhol mashq qilish, qayta ko'rish va xatolar jurnali. Qolgan variantlar bu mantiqqa mos emas."
   - q: "Xatolar jurnalida har bir xato uchun sabab toifasi (masalan, g'oyani topolmadim, implementatsiya xatosi, edge case, murakkablik) yozish nega foydali?"
     options:
-      - "Jurnal chiroyli ko'rinadi"
-      - "Interviewer jurnalni ko'radi"
-      - "Masalani qayta yechishga hojat qolmaydi"
-      - "Takrorlanuvchi zaif joyni ko'rsatadi: masalan, ko'p xato 'edge case' bo'lsa, mashq tartibini o'zgartirish kerak (yozgandan keyin test qilish odatini mashq qilish)"
+      - "Jurnal tartibli ko'rinadi va yechilgan masalalar sonini ko'rsatib, motivatsiya beradi"
+      - "Interviewer jurnalni ko'rib, nomzodning tayyorgarlik hajmini baholashi mumkin bo'ladi"
+      - "Toifasi yozilgan masalani qayta yechishga hojat qolmaydi, sababni o'qish kifoya qiladi"
+      - "Takrorlanuvchi zaif joyni ko'rsatadi va mashq rejasini shunga qarab o'zgartirasiz"
     answer: 3
     explain: "Toifalar xatolar taqsimotini ko'rsatadi, va bu rejani o'zgartirish uchun signal: g'oyani topolmaslik ko'p bo'lsa, 94-dars (naqshlar) va mavzu darslariga qaytish; implementatsiya ko'p bo'lsa, kodni qo'lda trace qilish; edge case ko'p bo'lsa, 96-dars ro'yxatidan foydalanish. Jurnal masalani qayta yechishni almashtirmaydi, uni to'ldiradi."
 task:

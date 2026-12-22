@@ -24,42 +24,42 @@ quiz:
     explain: "Hujumchi sahifasi boshqa sayt, shuning uchun brauzer cross-site qo'yadi. `none` foydalanuvchi bevosita boshlagan so'rovlar uchun (manzil satri, xatcho'p). Header'ni sahifa skripti o'zgartira olmaydi, chunki Sec- bilan boshlanadigan header'lar taqiqlangan (forbidden) ro'yxatida."
   - q: "Sizning resource isolation policy'ingiz `Sec-Fetch-Site: cross-site` + `GET` + `Sec-Fetch-Mode: navigate` + `Sec-Fetch-Dest: document` so'rovga nima qiladi?"
     options:
-      - "Rad etadi: cross-site hammasi taqiqlanadi"
-      - "Ruxsat beradi: boshqa saytdagi havola orqali kirish oddiy foydalanuvchi oqimi"
-      - "Faqat nonce bo'lsa ruxsat beradi"
-      - "Ruxsat beradi, lekin cookie'ni olib tashlaydi"
+      - "Rad etadi: `cross-site` belgisi bor har qanday so'rov taqiqlanadi"
+      - "Ruxsat beradi: havola orqali kirish oddiy foydalanuvchi oqimi"
+      - "Nonce talab qiladi: nonce'siz cross-site navigatsiya rad etiladi"
+      - "Ruxsat beradi, lekin javobdan oldin cookie'ni olib tashlaydi"
     answer: 1
     explain: "Foydalanuvchi boshqa saytdagi havolani bosib kelishi kerak, shuning uchun xavfsiz metodli yuqori darajali navigatsiya ruxsat etiladi. Qolgan cross-site so'rovlar (POST, fetch, subresurs) rad etiladi. Bu GET orqali yon ta'sir bo'lmasligi sharti bilan to'g'ri."
   - q: "Hujumchi `curl` bilan `Sec-Fetch-Site: same-origin` header'ini qo'lda yozib yuboradi. Resource isolation policy uni to'xtatadimi?"
     options:
-      - "Ha: Sec-Fetch header'larini hech kim yoza olmaydi"
-      - "Yo'q va bu muammo emas: policy brauzerdagi foydalanuvchini boshqa saytdan himoya qiladi; brauzer bo'lmagan mijoz uchun autentifikatsiya va avtorizatsiya kerak"
-      - "Ha: server curl'ni taniydi"
-      - "Yo'q va bu policy'ning zaifligi"
+      - "Ha: `Sec-Fetch-*` header'larini brauzerdan boshqa hech bir mijoz yoza olmaydi"
+      - "Yo'q, lekin bu muammo emas: policy brauzer foydalanuvchisini himoya qiladi"
+      - "Ha: server `curl` ni `User-Agent` orqali tanib, so'rovni rad etadi"
+      - "Yo'q, va bu policy'ning jiddiy zaifligi: uni ishlatishdan foyda yo'q"
     answer: 1
     explain: "Taqiq faqat brauzerdagi sahifa kodiga tegishli. `curl` istalgan header yuboradi, lekin unda qurbonning cookie'si yo'q. Policy CSRF kabi 'brauzerni qurol qilish' hujumlariga qarshi; server autentifikatsiyasining o'rnini bosmaydi."
   - q: "`Cross-Origin-Embedder-Policy: require-corp` o'rnatilgan sahifa boshqa originning rasmini `<img src>` bilan yuklamoqchi, rasm serveri CORP header'i bermaydi. Natija?"
     options:
-      - "Rasm yuklanadi: img har doim ruxsat"
-      - "Brauzer CORS so'raydi"
-      - "Rasm bloklanadi, chunki resurs embed qilinishiga ochiq rozilik bermagan"
-      - "Sahifa umuman yuklanmaydi"
+      - "Rasm yuklanadi: `<img>` kabi passiv resurs COEP doirasiga kirmaydi"
+      - "Brauzer CORS preflight yuborib, javobini kutadi"
+      - "Rasm bloklanadi: resurs embed qilinishiga rozilik bermagan"
+      - "Sahifaning o'zi to'liq bloklanib, xato ko'rsatiladi"
     answer: 2
     explain: "require-corp: cross-origin no-cors resurs faqat o'z CORP header'i bilan ruxsat bergan bo'lsagina yuklanadi. CORS bilan (crossorigin atributi va CORS header'lari) yuklangan resurslar ham ruxsat. Sahifa o'zi yuklanadi, faqat shu resurs bloklanadi."
   - q: "`Cross-Origin-Opener-Policy: same-origin` nima uchun kerak?"
     options:
-      - "Boshqa origin'dagi oynalar (masalan, window.open bilan ochgan yoki sizni ochgan) bilan umumiy browsing context group'dan ajratadi, shu bilan window obyekti orqali aloqani to'sadi"
-      - "Cookie'ni cross-site yuborishni taqiqlaydi"
-      - "Skriptlarni nonce bilan cheklaydi"
-      - "Faqat HTTPS'ni majburlaydi"
+      - "Boshqa origin oynalarini alohida browsing context group'ga ajratadi"
+      - "Session cookie'ning boshqa saytdan kelgan so'rovga qo'shilishini taqiqlaydi"
+      - "Sahifadagi skriptlarni har javobda yangilanadigan nonce bilan cheklaydi"
+      - "Sahifaga HTTPS'dan boshqa protokol bilan kirishni majburan yopadi"
     answer: 0
     explain: "COOP hujjatni boshqa origin'dagi hujjatlar bilan bir browsing context group'ga tushishdan saqlaydi. Cross-origin izolyatsiya (SharedArrayBuffer kabi imkoniyatlar uchun) COOP va COEP'ning birga qo'yilishini talab qiladi. Boshqa variantlar boshqa mexanizmlar."
   - q: "Nega CORP: same-origin 'xavfli' resurslarga qo'yiladi, garchi SOP skriptga cross-origin javobni o'qishga ruxsat bermasa ham?"
     options:
-      - "SOP no-cors rasm va skript so'rovlarini umuman yubormaydi"
-      - "Chunki CORP serverni o'zi himoya qiladi"
-      - "Chunki Spectre kabi tarmoq hujumlari faqat HTTPda bo'ladi"
-      - "Chunki resurs baytlari embedder jarayoni xotirasiga tushsa, apparat darajasidagi yon kanal hujumlari ularni o'qishi mumkin; CORP javobni tarmoq xatosiga aylantirib bunga yo'l qo'ymaydi"
+      - "SOP no-cors rasm va skript so'rovlarini yubormaydi, CORP esa yuborishni ochadi"
+      - "CORP so'rovni serverga yetmay to'xtatib, CSRF hujumining oldini oladi"
+      - "Spectre kabi hujum HTTP trafikida bo'ladi, CORP esa uni shifrlab beradi"
+      - "Spectre kabi yon kanal embedder xotirasiga tushgan baytlarni o'qishi mumkin"
     answer: 3
     explain: "MDN: Spectre kabi spekulyativ ijroni ishlatuvchi hujumlar javob baytlari embedder xotirasiga kirsa ma'lumot oshkor qilishi mumkin. CORP javobni brauzer xotirasiga yuklashdan oldin bloklaydi. So'rov esa baribir yuboriladi, shuning uchun CORP CSRF himoyasi emas."
 task:

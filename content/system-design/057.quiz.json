@@ -37,10 +37,10 @@
     {
       "q": "Orders'ning 3 pod'i Billing'ning 10 pod'iga Kubernetes ClusterIP orqali gRPC bilan ulanadi. Nima kuzatiladi?",
       "options": [
-        "Yuklama 10 pod'ga teng taqsimlanadi",
-        "Har bir orders pod'i bitta HTTP/2 ulanish ushlab turgani uchun yuklama asosan 3 ta billing pod'iga tushadi",
-        "gRPC ClusterIP orqali umuman ishlamaydi",
-        "kube-proxy har bir RPC'ni alohida balanslaydi"
+        "Yuklama 10 ta pod'ga teng taqsimlanadi, chunki ClusterIP ulanishlarni balanslaydi",
+        "Har pod bitta uzoq ulanish tutgani uchun yuklama asosan 3 ta pod'ga tushadi",
+        "gRPC HTTP/2 ishlatgani sababli ClusterIP orqali umuman ulanib bo'lmaydi va so'rovlar xato beradi",
+        "kube-proxy bitta ulanish ichidagi har bir RPC'ni alohida pod'ga balanslaydi"
       ],
       "answer": 1,
       "why": "ClusterIP L4 da ulanish bo'yicha balanslaydi. HTTP/2 ko'p RPC'ni bitta uzoq ulanishda multiplex qiladi, shuning uchun L7 proxy yoki client-side balancing kerak."
@@ -48,10 +48,10 @@
     {
       "q": "Readiness probe bazaga ulanishni tekshiradi. Baza 10 soniya sekinlashdi. Nima bo'ladi?",
       "options": [
-        "Faqat bitta pod trafikdan chiqadi",
-        "Barcha pod'lar bir vaqtda not ready bo'lib, servis butunlay trafikdan chiqadi",
-        "Pod'lar qayta ishga tushiriladi va muammo hal bo'ladi",
-        "Hech narsa bo'lmaydi"
+        "Baza so'rovi eng ko'p kutgan bitta pod trafikdan chiqadi, qolganlari ishlaydi",
+        "Barcha pod'lar birga not ready bo'lib, servis butunlay trafiksiz qoladi",
+        "Kubelet pod'larni qayta ishga tushiradi va shu bilan muammo hal bo'ladi",
+        "Hech narsa bo'lmaydi: readiness faqat pod ishga tushayotganda tekshiriladi"
       ],
       "answer": 1,
       "why": "Umumiy downstream hamma pod'ga bir xil ta'sir qiladi. Readiness pod'ning o'zi tayyorligini tekshirishi kerak, tashqi bog'liqliklarni emas."
@@ -59,10 +59,10 @@
     {
       "q": "Servis bazaga buyurtmani yozadi, keyin alohida chaqiruv bilan Kafka'ga OrderCreated yuboradi. Asosiy xavf nima?",
       "options": [
-        "Kafka juda sekin",
-        "Ikkinchi qadam muvaffaqiyatsiz bo'lsa yoki process o'rtada o'lsa, baza va event'lar mos kelmaydi (dual-write)",
-        "Event'lar tartibi buziladi",
-        "Baza tranzaksiyasi uzoq davom etadi"
+        "Kafka'ga yuborish sekin bo'lgani uchun buyurtma so'rovining latency'si oshib ketadi",
+        "Ikkinchi qadam bajarilmay qolsa, baza va event'lar mos kelmaydi (dual-write)",
+        "Turli partition'larga tushgan OrderCreated event'larining tartibi buzilishi",
+        "Kafka javobini kutguncha baza tranzaksiyasi ochiq qolib, lock'lar uzoq ushlanadi"
       ],
       "answer": 1,
       "why": "Ikki tizimga atomik yozish yo'q. Transactional outbox yoki CDC bu muammoni hal qiladi."
@@ -70,10 +70,10 @@
     {
       "q": "Command va event farqi qaysi?",
       "options": [
-        "Command Kafka'da, event RabbitMQ'da yuboriladi",
-        "Command 'buni qil' - bitta qabul qiluvchi rad etishi mumkin; event 'bu bo'ldi' - o'tgan fakt, ko'p iste'molchi",
-        "Farqi faqat nomida",
-        "Event har doim javob talab qiladi"
+        "Command navbat (RabbitMQ) orqali, event esa log (Kafka) orqali yuborilishi bilan farqlanadi",
+        "Command: 'buni qil', uni rad etish mumkin; event: 'bu bo'ldi', o'tgan fakt",
+        "Farqi faqat nomlashda: ikkalasi ham bir xil semantikaga ega oddiy xabar",
+        "Command: o'tgan fakt, ko'p iste'molchi; event: bitta qabul qiluvchiga 'buni qil'"
       ],
       "answer": 1,
       "why": "Semantik farq: command niyatni bildiradi va rad etilishi mumkin, event esa bo'lib o'tgan faktni e'lon qiladi."
@@ -81,10 +81,10 @@
     {
       "q": "Consul DNS interfeysida default TTL 0 bo'lishining sababi nima?",
       "options": [
-        "DNS serverni tezlashtirish uchun",
-        "Klientlar o'chgan yoki nosoz instance manzilini cache'da ushlab qolmasligi uchun",
-        "TTL 0 DNS standartida majburiy",
-        "Bu xavfsizlik talabi"
+        "DNS server cache yuritmasligi hisobiga so'rovlarga tezroq javob qaytarishi uchun",
+        "Klientlar o'chgan yoki nosoz instance manzilini cache'da saqlab qolmasligi uchun",
+        "DNS standarti SRV va A yozuvlari uchun TTL 0 bo'lishini majburiy qilgani uchun",
+        "Cache'langan javoblarni soxtalashtirish (DNS spoofing) hujumidan himoya uchun"
       ],
       "answer": 1,
       "why": "Discovery'da ma'lumot tez o'zgaradi. Cache'lash eski manzillarga murojaatga olib keladi, shuning uchun default holatda u o'chirilgan."
@@ -92,10 +92,10 @@
     {
       "q": "Treker nuqtalarini qabul qiluvchi ingest servis IMEI qaysi tenantga tegishli ekanini bilishi kerak. Eng chidamli yechim qaysi?",
       "options": [
-        "Har nuqta uchun monolit API'ga sinxron so'rov",
-        "Monolit qurilma o'zgarishlarini event sifatida chiqaradi, ingest ularni lokal xotirada ushlab turadi (event-carried state transfer)",
-        "Ingest monolitning bazasiga to'g'ridan-to'g'ri SELECT qiladi",
-        "Tenantni trekerdan so'rash"
+        "Har bir nuqta kelganda monolit API'dan sinxron HTTP so'rov bilan tenantni aniqlash",
+        "Monolit chiqargan qurilma event'laridan ingest ichida lokal nusxa saqlash",
+        "Ingest monolit bazasiga ulanib, har nuqta uchun to'g'ridan-to'g'ri SELECT qilishi",
+        "Har bir treker o'z paketida yuborgan tenant ID'ga tekshirmasdan ishonish"
       ],
       "answer": 1,
       "why": "Lokal nusxa temporal coupling'ni yo'qotadi: monolit deploy yoki nosozligida ham ingest ishlaydi. 100 000 qurilma ma'lumoti bir necha MB."

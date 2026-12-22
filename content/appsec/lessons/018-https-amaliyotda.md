@@ -32,50 +32,50 @@ sources:
 quiz:
   - q: "Mijoz kodida `process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'` o'rnatilgan, chunki test serverining sertifikati o'z-o'zidan imzolangan. Production'da shu qoldi. Nima bo'ladi?"
     options:
-      - "Hech narsa: shifrlash saqlanadi, shuning uchun xavfsiz"
-      - "Sertifikat tekshiruvi o'chadi: tarmoqdagi hujumchi o'zining sertifikati bilan serverni almashtirib trafikni ko'rishi va o'zgartirishi mumkin"
-      - "Faqat sekinlashadi"
-      - "Node.js bu o'zgaruvchini e'tiborsiz qoldiradi"
+      - "Hech narsa: shifrlash saqlanib qoladi, demak trafikni begona o'qiy olmaydi"
+      - "Tekshiruv o'chadi: hujumchi o'z sertifikati bilan server bo'lib oladi"
+      - "Ulanish sekinlashadi: har so'rovda sertifikat qayta-qayta tekshiriladi"
+      - "Node.js production rejimida bu o'zgaruvchini o'qimay qo'yadi"
     answer: 1
     explain: "Node.js hujjati: qiymat '0' bo'lsa sertifikat validatsiyasi o'chadi, bu TLS va HTTPS'ni xavfsiz qilmaydi va ishlatish qat'iy tavsiya etilmaydi. Shifrlash bor, lekin kim bilan gaplashayotganingiz tekshirilmaydi, shuning uchun o'rtadagi hujumchi ham 'server' bo'la oladi."
   - q: "Sertifikat tekshiruvining uchta sharti qaysi?"
     options:
-      - "Ishonchli CA zanjiri, amal qilish muddati, host nomi sertifikatdagi nomga mos"
-      - "Faqat CA zanjiri va kalit uzunligi"
-      - "Host nomi va IP manzil mosligi"
-      - "Faqat muddat va imzo algoritmi nomi"
+      - "Ishonchli CA zanjiri, amal muddati va host nomi mosligi"
+      - "CA zanjiri, kalit uzunligi va serverning ochiq port raqami"
+      - "Host nomi, server IP manzili va DNS yozuvining o'zaro mosligi"
+      - "Amal muddati, imzo algoritmi nomi va sertifikat fayli hajmi"
     answer: 0
     explain: "Brauzer va Node.js zanjirni ishonchli ildizgacha tekshiradi, muddatni (notBefore/notAfter) va hostni subjectAltName'dagi nomlar bilan solishtiradi. Birini o'tkazib yuborish boshqa domen uchun berilgan to'g'ri sertifikat bilan o'rtadagi hujumni mumkin qiladi."
   - q: "`*.fleet.example` wildcard sertifikat qaysi hostga mos kelishi kerak?"
     options:
-      - "fleet.example va a.b.fleet.example"
-      - "Faqat a.b.fleet.example"
-      - "Hamma subdomen, har qanday chuqurlikda"
-      - "app.fleet.example (bitta yorliq), lekin fleet.example yoki a.b.fleet.example emas"
+      - "`fleet.example`: yulduzcha yorliqsiz apex nomni ham qoplaydi"
+      - "`a.b.fleet.example`: yulduzcha kamida ikki yorliq talab qiladi"
+      - "Istalgan chuqurlikdagi subdomen: nuqtalar ham qoplanadi"
+      - "`app.fleet.example`: wildcard bitta yorliqqa mos keladi"
     answer: 3
     explain: "Wildcard odatda faqat eng chap yorliqni almashtiradi: bitta yorliq. Apex domen (fleet.example) va ko'p yorliqli nomlar mos emas. Bu RFC 9525 (Service Identity in TLS, 2023-yil noyabr, RFC 6125 ni almashtirgan) 6.3-bo'limi qoidasi: wildcard faqat eng chap yorliqning to'liq mazmuni bo'lishi va bitta yorliqqa mos kelishi mumkin; soddalashtirilgan 'endsWith' tekshiruvi uni buzadi."
   - q: "HTTPS sahifa `<script src=\"http://cdn.fleet.example/lib.js\">` yuklamoqchi. Brauzer nima qiladi (MDN bo'yicha)?"
     options:
-      - "Sahifani HTTP'ga o'tkazadi"
-      - "Skriptni bloklaydi: skript upgradable emas, blockable mixed content"
-      - "Skriptni https'ga avtomatik yangilaydi"
-      - "Ogohlantirish ko'rsatadi va yuklaydi"
+      - "Sahifaning o'zini HTTP'ga tushirib, skriptni yuklaydi"
+      - "Skriptni bloklaydi: bu blockable mixed content"
+      - "Skript manzilini https'ga avtomatik yangilab yuklaydi"
+      - "Konsolda ogohlantirib, baribir yuklaydi"
     answer: 1
     explain: "Brauzerlar rasm, video va audio so'rovlarini https'ga avtomatik yangilaydi, qolgan resurs turlarini (skript, stylesheet, iframe, fetch) bloklaydi. Skriptni yuklash sahifani butunlay o'zgartirishga imkon berardi."
   - q: "Server TLS 1.0 va TLS 1.1 ni 'eski mijozlar uchun' yoqib qo'ygan. OWASP TLS Cheat Sheet nima deydi?"
     options:
-      - "Ruxsat etiladi, agar 1.3 ham yoqilgan bo'lsa"
-      - "Faqat TLS 1.0 yoqilishi mumkin"
-      - "Ular rasman eskirgan (RFC 8996) va o'chirilishi kerak; eski mijoz zarur bo'lsa, ularni alohida endpoint'da ajrating"
-      - "Bu faqat PCI DSS talabi, xavfsizlik uchun ahamiyatsiz"
+      - "TLS 1.3 ham yoqilgan bo'lsa, ruxsat etiladi"
+      - "TLS 1.0 qoladi, TLS 1.1 esa o'chiriladi"
+      - "Ular eskirgan (RFC 8996) va o'chirilishi kerak"
+      - "Bu PCI DSS talabi, xavfsizlikka aloqasi yo'q"
     answer: 2
     explain: "Cheat sheet TLS 1.3 ni standart qilishni, 1.2 ni moslik uchun qoldirishni, 1.0 va 1.1 ni o'chirishni aytadi; eski mijoz biznes talabi bo'lsa, ularni sezgir ma'lumotsiz alohida endpoint'da ushlash tavsiya etiladi."
   - q: "Nima uchun `Secure` cookie atributi server faqat HTTPS'da tinglasa ham kerak?"
     options:
-      - "Kerak emas: server HTTP'ni tinglamasa cookie yuborilmaydi"
-      - "Cookie hajmini kamaytiradi"
-      - "Hujumchi foydalanuvchini soxta HTTP serverga yo'naltirib, brauzer cookie'ni ochiq yuborishiga erishishi mumkin"
-      - "Faqat eski brauzerlar uchun"
+      - "Kerak emas: HTTP port yopiq bo'lsa, cookie tarmoqqa chiqmaydi"
+      - "U cookie'ni siqib, TLS orqali uzatiladigan hajmni kamaytiradi"
+      - "Soxta HTTP server cookie'ni ochiq holda olib qolishi mumkin"
+      - "Eski brauzerlar HSTS'ni bilmagani uchun kerak, yangilarida ortiqcha"
     answer: 2
     explain: "OWASP cheat sheet: faol o'rtadagi hujumchi foydalanuvchini HTTP orqali soxta serverga olib borsa, Secure bo'lmagan cookie ochiq yuboriladi, server HTTP'ni tinglamasa ham. Secure brauzerga cookie'ni faqat HTTPS bilan yuborishni buyuradi."
 task:

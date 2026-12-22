@@ -18,34 +18,34 @@ sources:
 quiz:
   - q: "Internetdan `db01` ning 5432 porti `filtered` chiqdi. Qaysi xulosa to'g'ri?"
     options:
-      - "Serverda PostgreSQL o'rnatilmagan"
-      - "Shu pozitsiyadan, shu vaqtda probe'ga javob kelmadi yoki filtr xabari keldi; port ochiqligi noma'lum va boshqa joydan boshqacha ko'rinishi mumkin"
-      - "Port yopiq, demak hisobotga \"xavfsiz\" deb yoziladi"
-      - "Server o'chirilgan"
+      - "PostgreSQL bu serverda o'rnatilmagan"
+      - "Port ochiq yoki yopiqligi hozircha noma'lum"
+      - "Port yopiq, hisobotga \"xavfsiz\" deb yoziladi"
+      - "Server butunlay o'chirilgan, shu sabab javob yo'q"
     answer: 1
     explain: "`filtered` probe portga yetib borganini aniqlab bo'lmaganini bildiradi. Xizmat bor-yo'qligi haqida hech narsa demaydi. Laboratoriyada xuddi shu port DMZ'dan `open`. Server o'chiq bo'lishi ham mumkin, lekin bu natijadan buni ajratib bo'lmaydi."
   - q: "TCP SYN yuborildi, javob `RST, ACK` bo'ldi. Bu nimani isbotlaydi?"
     options:
-      - "Firewall ulanishni rad etdi, host o'chiq"
-      - "Portda xizmat bor, lekin parol so'rayapti"
-      - "Probe hostga yetib bordi va javob oldik, lekin bu portda tinglayotgan dastur yo'q"
-      - "Port `filtered`, chunki handshake tugamadi"
+      - "Firewall ulanishni rad etdi va host o'chirilganini bildirdi"
+      - "Portda xizmat bor, lekin u avval autentifikatsiya so'rayapti"
+      - "Javob keldi, lekin bu portda hech qanday dastur tinglamayapti"
+      - "Port `filtered`, chunki TCP handshake oxirigacha tugamadi"
     answer: 2
     explain: "RFC 9293 bo'yicha mavjud bo'lmagan ulanishga kelgan RST'siz segmentga RST qaytariladi. Demak yo'l ochiq, host tirik, lekin portda listener yo'q: bu `closed`. Oraliq firewall ham RST yuborishi mumkin, shuning uchun xulosa \"kimdir rad etdi\" darajasida ehtiyot bilan o'qiladi."
   - q: "`www` serverining 22 portiga SYN yuborilganda ICMP type 3 code 13 keldi. Bu `javob yo'q` holatidan nimasi bilan farq qiladi?"
     options:
-      - "Filtr borligini ochiq aytadi (REJECT), skaner kutib o'tirmaydi; holat baribir `filtered`"
-      - "Port `closed`, chunki javob keldi"
-      - "Port `open`, chunki router javob berdi"
-      - "Bu TCP xatosi, natija hisobga olinmaydi"
+      - "Filtr borligini ochiq aytadi (REJECT), holat `filtered`"
+      - "Javob kelgani uchun port `closed`, ya'ni unda tinglovchi dastur yo'q"
+      - "Router javob bergani uchun port `open` deb hisoblanadi"
+      - "Bu TCP darajasidagi xato, shuning uchun probe natijasi hisobga olinmaydi"
     answer: 0
     explain: "Code 13 \"administrative filtering\" degani: paketni router yoki firewall to'sgan, portdagi xizmat javob bermagan. Har qanday javob `closed` emas: `closed` uchun nishonning o'zidan RST kerak."
   - q: "Ofisdan `db01:5432` ga ACK probe RST qaytardi (`unfiltered`), SYN probe esa javobsiz (`filtered`). Eng yaxshi izoh qaysi?"
     options:
-      - "PostgreSQL ikki xil sozlangan"
-      - "Skaner xato qilgan, chunki bitta port ikki holatda bo'lolmaydi"
-      - "Port ochiq va ACK orqali ulanish mumkin"
-      - "Oradagi qoida holatsiz: faqat yangi ulanish (SYN) paketini to'sadi, ACK bayrog'li paketni o'tkazadi"
+      - "PostgreSQL ikki xil sozlangan: yangi va eski ulanishga turlicha javob beradi"
+      - "Skaner xato qilgan: bitta port ikki xil probe'ga ikki holat ko'rsata olmaydi"
+      - "Port ochiq: RST qaytgani uchun ACK orqali bazaga ulanib, so'rov yuborish mumkin"
+      - "Oradagi qoida holatsiz: SYN'ni to'sadi, ACK bayroqli paketni o'tkazadi"
     answer: 3
     explain: "`unfiltered` faqat ACK paketi yetib borishini aytadi, ochiq yoki yopiqligini emas. SYN to'silib ACK o'tishi holatsiz ACL belgisi. Holatli firewall ulanishga tegishli bo'lmagan ACK'ni ham tashlaydi."
   - q: "Mijozga 3306 port bo'yicha `javob yo'q` natijasi chiqdi. Skaner paketni bir marta emas, qayta yuboradi. Nega?"
@@ -58,12 +58,12 @@ quiz:
     explain: "Sukut ikki narsadan bo'lishi mumkin: filtr yoki yo'qolgan paket. Qayta yuborish ikkinchisini kamaytiradi va shu sabab DROP qiluvchi firewall skanni sekinlashtiradi."
   - q: "Hisobotda qaysi yozuv eng to'g'ri?"
     options:
-      - "`db01` 5432 porti yopiq"
-      - "Tarmoq xavfsiz, chunki internetdan hech narsa ko'rinmadi"
-      - "2026-03-02, manba 203.0.113.50: `dev-panel` 22/tcp `open` (SYN/ACK). Boshqa pozitsiyalardan tekshirilmagan"
-      - "22-port zaif"
+      - "`db01` serverining 5432 porti yopiq ekani skan bilan aniqlandi"
+      - "Tarmoq xavfsiz, chunki internetdan qilingan skanda hech narsa ko'rinmadi"
+      - "2026-03-02, 203.0.113.50: `dev-panel` 22/tcp `open` (SYN/ACK)"
+      - "`dev-panel` ning 22-porti zaif, chunki skanda undan `open` javobi olindi"
     answer: 2
-    explain: "Holat kuzatuv: sana, manba, protokol va javob bilan yoziladi. Ochiq port o'zi zaiflik emas; u tekshirilishi kerak bo'lgan hujum yuzasi."
+    explain: "Holat kuzatuv: sana, manba, protokol va javob bilan yoziladi, boshqa pozitsiyalardan tekshirilmagani ham qayd etiladi. Ochiq port o'zi zaiflik emas; u tekshirilishi kerak bo'lgan hujum yuzasi."
 task:
   title: "Javobdan port holatini chiqarish"
   prompt: |

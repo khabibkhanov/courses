@@ -21,45 +21,45 @@ quiz:
       - "2^48 bayt, ya'ni manzillar maydonining o'zicha"
       - "Faqat ishlatilgan sahifalar soniga proporsional, ya'ni katta emas"
     answer: 1
-    explain: "48 - 12 = 36 bit sahifa raqami, ya'ni 2^36 yozuv, har biri 8 bayt: 512 GiB. Bir tekis massiv hamma yozuvni oldindan talab qiladi, ishlatilmaganlarini ham. Ko'p darajali daraxt faqat band hududlar uchun pastki jadvallarni yaratadi, shu bilan to'rtinchi variantga erishadi."
+    explain: "48 - 12 = 36 bit sahifa raqami, ya'ni 2^36 yozuv, har biri 8 bayt: 512 GiB. Bir tekis massiv hamma yozuvni oldindan talab qiladi, ishlatilmaganlarini ham. Ko'p darajali daraxt faqat band hududlar uchun pastki jadvallarni yaratadi, shu bilan xotira sarfi faqat ishlatilgan sahifalarga proporsional bo'ladi."
   - q: "`0x00007f12_3456_7890` manzilni 4 darajali jadvalda ajratishda eng pastki 12 bit (`0x890`) qayerga ketadi?"
     options:
-      - "PGD indeksi sifatida ishlatiladi"
-      - "PTE indeksi sifatida ishlatiladi"
-      - "Offset: tarjimada o'zgarmaydi va frame boshiga qo'shiladi"
-      - "TLB tegi sifatida saqlanadi va jadvalda ishlatilmaydi"
+      - "PGD jadvalidagi yozuvni tanlovchi indeks bo'ladi"
+      - "PTE jadvalidagi yozuvni tanlovchi indeks bo'ladi"
+      - "Offset bo'lib, frame boshiga o'zgarishsiz qo'shiladi"
+      - "TLB tegi bo'lib, fizik manzil tuzishda qatnashmaydi"
     answer: 2
     explain: "4 KiB sahifa ichidagi 4096 ta bayt o'rnini 12 bit belgilaydi. Qolgan 36 bit to'rtta 9-bitli indeksga bo'linadi (PGD, PUD, PMD, PTE). Offset frame boshiga qo'shilib fizik manzilni beradi."
   - q: "Bo'sh jarayon 1 GiB mmap qildi va tegmadi: `VmPTE` 48 kB. Keyin 512 ta sahifaga ketma-ket tegdi: 56 kB (+8 kB). Yana 512 ta sahifaga har 2 MiB da bittadan tegdi: 2100 kB (+2044 kB). Nega ikkinchi holatda jadval 255 barobar ko'p o'sdi?"
     options:
-      - "Ikkinchi holatda page fault'lar sekinroq, shuning uchun kernel ko'proq jadval ajratadi"
-      - "Har 2 MiB lik hudud o'zining PTE jadvaliga (4 KiB) muhtoj; ketma-ket 512 sahifa bitta (yoki ikkita) jadvalga sig'adi, tarqoq 512 sahifa 512 ta jadval talab qiladi"
-      - "Tarqoq murojaat RSS'ni oshiradi, VmPTE esa RSS'ning ko'rinishi"
-      - "Kernel tarqoq sahifalar uchun 2 MiB huge page ishlatadi"
+      - "Tarqoq murojaatda fault sekinroq, shuning uchun kernel ko'proq jadval ochadi"
+      - "Har 2 MiB hududga alohida 4 KiB PTE jadvali kerak: jami 512 ta jadval"
+      - "Tarqoq murojaat RSS'ni 255 barobar oshiradi, `VmPTE` esa shuni aks ettiradi"
+      - "Kernel tarqoq sahifalarga 2 MiB huge page beradi, ular `VmPTE` ga yoziladi"
     answer: 1
     explain: "Bitta PTE jadvali 512 yozuv (2 MiB) qamraydi va 4 KiB turadi. 512 ta alohida 2 MiB hudud 512 jadval, ya'ni 2 MiB page table beradi, ko'rilgan 2044 kB shunga mos. RSS ikkala holatda 2 MiB ga o'sdi. Huge page testda `MADV_NOHUGEPAGE` bilan o'chirilgan edi."
   - q: "PTE da `present` biti 0. Protsessor bu yozuvga murojaat qilganda nima bo'ladi va kernel yozuvning qolgan bitlarini qanday ishlatadi?"
     options:
-      - "Page fault; qolgan bitlarni protsessor e'tiborsiz qoldiradi, kernel ularni o'zi xohlagan ma'lumot (masalan swap'dagi o'rin) uchun ishlatadi"
-      - "Protsessor 0 qiymatni qaytaradi"
-      - "Protsessor jarayonni darhol SIGKILL bilan o'ldiradi"
-      - "Murojaat tezlashadi, chunki TLB'ga yozuv kiritiladi"
+      - "Page fault; qolgan bitlarda kernel swap'dagi o'rinni saqlay oladi"
+      - "Protsessor o'sha manzildan 0 o'qiydi va bitlarni o'zgartirmaydi"
+      - "Protsessor o'zi qolgan bitlardan swap o'rnini o'qib, diskka boradi"
+      - "Page fault; qolgan bitlarda protsessor frame raqamini saqlaydi"
     answer: 0
     explain: "present = 0 bo'lsa protsessor yozuvning boshqa bitlarini ko'rmaydi va page fault chiqaradi. Kernel esa ularda sahifa swap'da turgan joyni (swap entry) saqlaydi, shu tufayli fault paytida qayerdan o'qishni biladi (47-dars)."
   - q: "Ikki jarayon bir xil 2 GiB lik shared memory mapping'ini ishlatadi va ikkalasi ham uni to'liq tegib chiqdi. Page table xotirasi bo'yicha to'g'ri xulosa?"
     options:
-      - "Jadvallar ham ulashiladi, shuning uchun qo'shimcha xotira yo'q"
-      - "Shared memory uchun page table kerak emas, chunki u RAM'da"
-      - "Page table faqat birinchi jarayonda bo'ladi"
-      - "Frame'lar bitta, lekin har jarayonning o'z page table'i bor: har biri o'z jadvallari uchun xotira sarflaydi (4 KiB sahifalarda 2 GiB uchun 4 MiB)"
+      - "Jadvallar ham frame'lar bilan ulashiladi, qo'shimcha xotira ketmaydi"
+      - "Shared memory doim RAM'da turadi, unga page table kerak bo'lmaydi"
+      - "Jadval mapping'ni birinchi ochgan jarayonda bo'ladi, xolos"
+      - "Frame'lar umumiy, lekin har jarayonning jadvali alohida (4 MiB)"
     answer: 3
     explain: "Frame'lar umumiy, lekin tarjima qoidalari (PTE'lar) jarayon bo'yicha. 2 GiB / 4 KiB = 524288 sahifa x 8 bayt = 4 MiB jadval har jarayon uchun. PostgreSQL kabi ko'p backend va katta shared_buffers'li tizimlarda shuning uchun huge page tavsiya etiladi (39-dars)."
   - q: "Nega 5 darajali paging yoqilgan tizimda ham dastur odatda 47 bitdan baland manzilni ko'rmaydi?"
     options:
-      - "5 darajali paging faqat kernel uchun"
-      - "Protsessor yuqori bitlarni e'tiborsiz qoladi"
-      - "Kernel ataylab, mavjud dasturlarni (masalan yuqori bitlarda ma'lumot saqlovchi JIT) buzmaslik uchun 47 bitdan yuqorisini faqat dastur hint bergandagina beradi"
-      - "5 daraja hozircha hech qaysi protsessorda yo'q"
+      - "5 darajali paging kernel manzillarini kengaytiradi, user'nikini emas"
+      - "Protsessor user rejimda 47 bitdan baland bitlarni e'tiborsiz qoldiradi"
+      - "Eski dasturlarni buzmaslik uchun baland manzil faqat hint bilan beriladi"
+      - "5 darajali paging'ni qo'llaydigan protsessor hali sotuvga chiqmagan"
     answer: 2
     explain: "Hujjat bo'yicha 56 bitli user manzili mumkin, lekin kompatibillik uchun default 47 bitda qolinadi: yuqoriroq manzil `mmap` ga shu hududdan hint berilganda ajratiladi. Boshqa variantlar bu qoidaga mos kelmaydi."
 task:

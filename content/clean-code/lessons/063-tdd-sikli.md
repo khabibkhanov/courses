@@ -12,26 +12,26 @@ sources:
 quiz:
   - q: "Red bosqichida test yiqilishi kerak. Nega testni birinchi marta ishga tushirib, uning yiqilganini ko'rish muhim?"
     options:
-      - "Chunki yiqilgan test coverage'ni oshiradi"
-      - "Chunki test haqiqatan ham kerakli xatti-harakatni tekshirayotganini va doim o'tib ketmasligini isbotlaydi"
-      - "Chunki CI faqat yiqilgan testlarni ko'radi"
-      - "Chunki Martin qonunlari shuni talab qiladi, boshqa sababi yo'q"
+      - "Chunki yiqilish coverage vositasiga tekshiriladigan qatorlarni bildiradi"
+      - "Chunki bu test xatti-harakatni haqiqatan tekshirayotganini isbotlaydi"
+      - "Chunki CI oldin yiqilgan testlarnigina regressiyaga qo'shadi"
+      - "Chunki bu marosim xolos, test sifati haqida hech narsa demaydi"
     answer: 1
     explain: "Hech qachon yiqilmagan test hech narsani isbotlamaydi: u noto'g'ri narsani tekshirishi yoki umuman ishga tushmasligi mumkin (masalan, await unutilgan). Red bosqichi testning o'zini tekshiradi."
   - q: "Green bosqichida `return 1_890_000;` deb qat'iy qiymat qaytarish Beck bo'yicha qaysi pattern va u nima uchun qilinadi?"
     options:
-      - "Fake It: tezda yashil holatga o'tish, keyin konstantani asta-sekin umumiy kodga almashtirish"
-      - "Triangulate: ikki misol orqali umumlashtirish"
-      - "Obvious Implementation: to'g'ri kodni darhol yozish"
-      - "Bu xato, TDD'da hech qachon konstanta qaytarilmaydi"
+      - "Fake It: avval yashil holat, keyin konstantani umumiy kodga almashtirish"
+      - "Triangulate: bir nechta misol talab qilgachgina umumlashtirish"
+      - "Obvious Implementation: aniq yechimni birdaniga yozib qo'yish"
+      - "Bu pattern emas, xato: TDD'da Green bosqichida konstanta qaytarish qat'iy taqiqlangan"
     answer: 0
     explain: "Fake It - Beckning green bar patternlaridan biri. U ishonch past bo'lganda qadamni kichraytiradi: avval yashil, keyin refactor bosqichida takrorni (test va koddagi bir xil raqamni) yo'qotish orqali umumlashtirish. Ishonch yuqori bo'lsa, Obvious Implementation ishlatiladi."
   - q: "Martinning 'As the tests get more specific, the code gets more generic' qoidasi nimani anglatadi?"
     options:
-      - "Testlar soni ortgan sari kod ko'proq if-else oladi"
-      - "Kod har bir test uchun alohida tarmoq qo'shishi kerak"
-      - "Har yangi test kodni har bir alohida holatni emas, umumiy qoidani amalga oshirishga undashi kerak. Kod yozilmagan testlardan ham o'tmasa, u juda spetsifik"
-      - "Testlar umumiy, kod esa spetsifik bo'lishi kerak"
+      - "Testlar soni ortgan sari kodga har bir yangi holat uchun yana bir `if` qo'shilib boradi"
+      - "Testlar aniqlashgan sari kodda har bir test uchun alohida tarmoq va metod paydo bo'ladi"
+      - "Yangi testlar kodni alohida holatlarga emas, umumiy qoidaga undashi kerak"
+      - "Testlar iloji boricha umumiy yozilib, kod esa aniq kirish qiymatlariga moslashishi kerak"
     answer: 2
     explain: "Agar har yangi test uchun koddagi yangi `if (days === 7)` qo'shilsa, kod testlarni 'yodlayapti'. Martin bu holatni to'xtab qolish belgisi deb biladi va testlarni sekinroq aniqlashtirib, kodni tezroq umumlashtirishni maslahat beradi."
   - q: "Refactor bosqichida nima qilish mumkin emas?"
@@ -44,18 +44,18 @@ quiz:
     explain: "Refactor bosqichida testlar yashil qoladi va xatti-harakat o'zgarmaydi. Yangi xatti-harakat yangi qizil test bilan boshlanadi. Test kodi ham bu bosqichda tozalanishi mumkin va kerak."
   - q: "Beckning Test List patterni nima uchun kerak?"
     options:
-      - "CI'da qaysi testlar ishga tushishini belgilash uchun"
-      - "Hozir o'ylab turgan, lekin hali yozilmagan test g'oyalarini qog'ozga tushirib, diqqatni bitta qadamga qaratish uchun"
-      - "Har bir test uchun ticket ochish uchun"
-      - "Coverage hisobotini yaratish uchun"
+      - "CI'da testlar qaysi tartibda ishga tushishini belgilash uchun"
+      - "Yozilmagan test g'oyalarini yozib qo'yib, bitta qadamga diqqat qilish uchun"
+      - "Barcha testlarni kod yozishdan oldin birdaniga yozib chiqib, keyin yashillash uchun"
+      - "Har bir test holati uchun alohida ticket ochish uchun"
     answer: 1
     explain: "Test ro'yxati yangi g'oyalar (chegaraviy holatlar, xato holatlari) paydo bo'lganda ularni yo'qotmasdan, hozirgi bitta testga diqqatni saqlashga yordam beradi. Ro'yxat ish davomida o'zgaradi."
   - q: "Martin TDD'ning eng katta siklini (taxminan soatlik) nima bilan bog'laydi?"
     options:
-      - "Arxitektura chegaralari: to'xtab, tizimni butunligicha ko'rish va keyingi soatdagi ishning qaysi chegara tomonida bo'lishini aniqlash"
-      - "Kodni production'ga deploy qilish"
-      - "Code review o'tkazish"
-      - "Coverage hisobotini tekshirish"
+      - "Arxitektura chegaralari: to'xtab, tizimni butunligicha ko'rib chiqish"
+      - "Production deploy: har soatda to'plangan o'zgarishlarni yetkazib berish"
+      - "Code review: har soatda yozilgan kodni hamkasbga ko'rsatib olish"
+      - "Coverage: har soatda qamrovni o'lchab, testsiz qatorlarga test qo'shish"
     answer: 0
     explain: "Cycles of TDD maqolasida eng tashqi sikl - chegaralar. Bu sikl kichik sikllardagi detalli ishni arxitektura bilan moslashtirib turadi. Deploy va review TDD sikllari tarkibiga kirmaydi."
 task:

@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Ko'p thread'li dasturda `getpid()` har thread'da bir xil, `gettid()` esa turlicha chiqdi. Nima uchun?"
     options:
-      - "`getpid()` thread guruhining raqamini (TGID) qaytaradi, `gettid()` esa har task'ning o'z raqamini"
-      - "Kernel har thread uchun alohida jarayon yaratadi va PID'larini yashiradi"
-      - "`gettid()` faqat main thread uchun to'g'ri ishlaydi"
-      - "Ikkalasi ham bir xil bo'lishi kerak, bu xato"
+      - "`getpid()` guruh raqamini (TGID), `gettid()` esa task'ning o'z raqamini beradi"
+      - "Kernel har thread'ni alohida jarayon qilib, `getpid()` da uning PID'ini yashiradi"
+      - "`gettid()` main thread'dan boshqa thread'larda tasodifiy vaqtinchalik raqam beradi"
+      - "Bu xato: bitta jarayon ichida ikkala chaqiruv ham bir xil raqam berishi kerak"
     answer: 0
     explain: "Kernel'da har thread o'z `task_struct`iga ega va o'z TID'i bor. `getpid()` guruh boshlig'ining raqamini, ya'ni TGID'ni qaytaradi. Main thread uchun TID = TGID. Dars tajribasida `getpid=27300`, thread'ning `gettid=27301` chiqdi."
   - q: "Thread yaratish uchun glibc `clone3` ga qaysi flag'lar to'plamini beradi?"
     options:
-      - "Faqat `SIGCHLD`: bu `fork` bilan bir xil"
-      - "`CLONE_NEWPID|CLONE_NEWNS`"
-      - "Hech qanday flag: kernel o'zi hal qiladi"
-      - "`CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD` va boshqalar: address space, fd jadvali va signal handler'lar ulashiladi"
+      - "Faqat `SIGCHLD`: thread ham `fork` kabi flag'siz nusxa sifatida ochiladi"
+      - "`CLONE_NEWPID|CLONE_NEWNS`: thread'ga yangi PID va mount namespace beriladi"
+      - "`CLONE_VFORK|SIGCHLD`: ota thread tugaguncha to'xtab turadi"
+      - "`CLONE_VM|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD` va boshqa ulashish flag'lari"
     answer: 3
     explain: "`strace` real chaqiruvni ko'rsatdi: `CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|...` va `exit_signal=0`. `fork` esa ulashishsiz nusxa oladi va tugaganda ota'ga `SIGCHLD` yuboradi. `CLONE_NEW*` namespace flag'lari (92-93-darslar) thread bilan aloqasiz."
   - q: "Node.js servisida `fs.readFile` odatda 1-2 ms, lekin to'rtta og'ir `crypto.pbkdf2` ishlayotgan paytda 770 ms kutdi. Sabab nima?"
     options:
-      - "Disk sekinlashdi"
-      - "`readFile` event loop'da bajariladi, `pbkdf2` loop'ni to'xtatdi"
-      - "To'rtta `pbkdf2` libuv threadpool'ning hamma 4 ta worker'ini band qildi, `readFile` navbatda qoldi"
-      - "Node.js bir vaqtda faqat bitta async amalni bajaradi"
+      - "Disk `pbkdf2` paytida CPU bandligi sabab sekin javob bergan"
+      - "`pbkdf2` event loop'da hisoblanib, `readFile` callback'ini to'sgan"
+      - "`pbkdf2` lar libuv pool'ining 4 ta worker'ini ham band qilgan"
+      - "Node.js async amallarni bittadan bajaradi, `readFile` navbat kutgan"
     answer: 2
     explain: "Default pool 4 thread. `pbkdf2` ham, `fs.readFile` ham shu pool'dan o'tadi, shuning uchun beshinchi ish worker bo'shashini kutadi. Event loop'ning o'zi band emas: `net.connect` shu paytda 2 ms oldi. Yechim: og'ir ishni alohida `worker_threads`'ga yoki `UV_THREADPOOL_SIZE`ni oshirish (CPU yadrolari chegarasida)."
   - q: "Ikki thread bitta `n` hisoblagichiga `load`, keyin `store(v+1)` qiladi. Modelda 6 ta interleaving'dan nechtasi `n = 1` beradi va nega bu yomon?"
     options:
-      - "Hech biri: har amal atomik"
-      - "Hammasi 6 tasi"
-      - "2 tasi, lekin ular xavfsiz"
-      - "4 tasi: ikkala thread eski qiymatni o'qib, bir-birining yozuvini yo'qotadi (lost update)"
+      - "Hech biri: `load` va `store` atomik, demak natija doim `n = 2`"
+      - "6 tasining hammasi: `+1` atomik emas, demak parallel yozuv doim yo'qoladi"
+      - "2 tasi, lekin zararsiz: yo'qolgan qiymat keyingi `load` da tiklanadi"
+      - "4 tasi: ikkala thread eski qiymatni o'qib, bittasining yozuvi yo'qoladi"
     answer: 3
     explain: "`load` va `store` orasida ikkinchi thread kirsa, ikkalasi bir xil `v` ni ko'radi va ikkita `+1` dan bittasi yo'qoladi. Modelda 2 jadval `n = 2`, 4 tasi `n = 1` berdi. `add` (atomik fetch_add) yoki mutex bilan hamma jadvalda `n = 2`."
   - q: "Ikki thread ikkita mutex'ni qarama-qarshi tartibda (A,B va B,A) oladi. Modelda nima chiqdi va uni qanday oldini olish mumkin?"
     options:
-      - "Interleaving'ning bittasida ikkalasi bir-birini abadiy kutadi (deadlock); hamma thread mutex'larni bir xil tartibda olsa, deadlock yo'qoladi"
-      - "Hech qachon deadlock bo'lmaydi: kernel mutex'larni o'zi tartiblaydi"
-      - "Deadlock har doim bo'ladi, oldini olib bo'lmaydi"
-      - "Faqat bitta thread ishlaydi, ikkinchisi darhol o'ladi"
+      - "Bitta interleaving'da deadlock; bir xil lock tartibi uni yo'qotadi"
+      - "Deadlock chiqmadi: kernel mutex'larni manzil bo'yicha o'zi tartiblaydi"
+      - "Hamma interleaving'da deadlock; lock tartibi bunga yordam bermaydi"
+      - "Ikkinchi thread `EDEADLK` olib o'ladi; qayta urinish sikli uni yo'qotadi"
     answer: 0
     explain: "6 ta jadvaldan bittasida (`[0,1]`) thread 1 A'ni, thread 2 B'ni oladi va har biri ikkinchisini kutadi. Ikkalasi ham A, keyin B'ni olsa, hech qaysi jadval deadlock bermadi. Qoida: mutex'lar uchun global tartib belgilang."
   - q: "Bitta thread `SIGSEGV` bilan qulasa, ko'p thread'li jarayonga nima bo'ladi?"
     options:
-      - "Faqat shu thread tugaydi, qolganlar ishlaydi"
-      - "Signal'ning default harakati butun jarayonni tugatadi: handler'lar va signal dispositions jarayon darajasida"
-      - "Kernel yangi thread yaratib o'rniga qo'yadi"
-      - "Jarayon `T` holatga o'tib kutadi"
+      - "Faqat shu thread tugaydi, qolgan thread'lar ishlashda davom etadi"
+      - "Butun jarayon tugaydi: signal disposition jarayon darajasida"
+      - "Kernel qulagan thread o'rniga o'sha joydan yangisini yaratadi"
+      - "Jarayon `T` holatiga o'tib, debugger ulanishini kutib turadi"
     answer: 1
     explain: "man pthreads: signal dispositions jarayon bo'yicha umumiy. Handler'siz o'ldiruvchi signal butun thread guruhini tugatadi. Shuning uchun thread'dagi xato (masalan, noto'g'ri pointer) butun servisni o'chiradi, jarayonlar orasidagi izolyatsiya esa bu yerda yo'q."
   - q: "`ps -L` natijasida `NLWP` ustuni 4 chiqdi. Bu nima?"
     options:
-      - "Jarayonning farzand soni"
-      - "Jarayonning nice qiymati"
-      - "Jarayondagi thread (lightweight process) soni"
-      - "Jarayon ochgan fd'lar soni"
+      - "Jarayonning tirik farzand jarayonlari soni"
+      - "Jarayonning scheduler'dagi nice qiymati"
+      - "Jarayondagi thread'lar (LWP) umumiy soni"
+      - "Jarayon hozir ochib turgan fd'lar soni"
     answer: 2
     explain: "NLWP - number of lightweight processes, ya'ni thread'lar soni. Dars namunasida bitta main va uchta worker, jami 4. `/proc/PID/status` dagi `Threads:` qatori ham shu sonni beradi."
 task:

@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Image 1 GB, bir host'da shu image'dan 50 ta konteyner ishlayapti. Diskda nima band bo'ladi?"
     options:
-      - "50 GB: har konteyner image nusxasini oladi"
-      - "1 GB va hech narsa qo'shilmaydi: konteynerlar yozmaydi"
-      - "Bitta 1 GB lower qatlam hamma uchun umumiy (faqat o'qish) va har konteynerning o'z upper katalogida faqat u o'zgartirgan fayllar"
-      - "50 GB, lekin kernel dublikatlarni avtomatik siqadi"
+      - "50 GB: har konteyner ishga tushganda image'ning to'liq nusxasini upper'ga oladi"
+      - "Aniq 1 GB: konteynerlar yozgan hamma o'zgarish RAM'da qoladi, diskka tushmaydi"
+      - "1 GB umumiy lower va har konteyner upper'ida o'z o'zgarishlari"
+      - "1 GB lower va har konteynerda u o'qigan fayllarning upper'dagi nusxalari"
     answer: 2
     explain: "overlayfs lowerdir qatlamlarini o'zgartirmaydi: ular bir necha konteyner orasida umumiy. Har konteyner yozgan yoki o'chirgan narsa uning upperdir'ida qoladi (yangi fayl, copy-up qilingan fayl, whiteout). Disk sarfi = bir marta image + har konteynerning o'zgarishlari."
   - q: "Konteyner ichida image'dan kelgan `/bin/rm` fayli `rm /bin/rm` bilan o'chirildi. upperdir'da nima paydo bo'ladi va lowerdir'da-chi?"
     options:
-      - "upperdir'da `/bin/rm` nomli whiteout: 0/0 raqamli character device; lowerdir'dagi fayl o'zgarmaydi, lekin merged'da ko'rinmaydi"
-      - "upperdir'da bo'sh fayl; lowerdir'dagi fayl haqiqatan o'chiriladi"
-      - "Hech narsa: lowerdir read-only bo'lgani uchun rm xato qaytaradi"
-      - "lowerdir'dagi fayl o'chiriladi va upperdir'ga zaxira nusxa qo'yiladi"
+      - "upper'da whiteout (0/0 device) paydo bo'ladi, lower'dagi fayl o'zgarmaydi"
+      - "upper'da bo'sh oddiy fayl paydo bo'ladi, lower'dagi asl fayl esa o'chiriladi"
+      - "Hech narsa o'zgarmaydi: lower read-only, shuning uchun `rm` `EROFS` qaytaradi"
+      - "lower'dagi fayl o'chiriladi, upper'ga esa tiklash uchun uning nusxasi qo'yiladi"
     answer: 0
     explain: "Darsdagi tajribada `stat` upper'dagi `bin/rm` ni `character special file` deb ko'rsatdi, lower'dagi fayl esa joyida. Whiteout yuqori qatlamda bir xil nomli quyi qatlam yozuvini yashiradi. Shuning uchun image'dan fayl o'chirish image hajmini kamaytirmaydi."
   - q: "`pivot_root . old` buyrug'i `EINVAL` bilan yiqiladi, `.` esa overlay mount qilingan katalog emas, oddiy papka. Eng ehtimoliy sabab va chora?"
     options:
-      - "Overlay faqat `chroot` bilan ishlaydi"
-      - "`put_old` nomi `old` bo'lmasligi kerak"
-      - "`pivot_root` faqat root foydalanuvchida ishlamaydi"
-      - "`new_root` mount point bo'lishi shart; oddiy katalog bo'lsa, o'zini o'ziga `mount --bind` qilib mount point'ga aylantirish kerak"
+      - "`pivot_root` faqat overlay ustida ishlaydi, shuning uchun `chroot` ga o'tish kerak"
+      - "`put_old` katalogi `old` deb nomlanmasligi kerak, boshqa nom tanlash lozim"
+      - "`pivot_root` root'ga ham taqiqlangan, avval `--map-root-user` bilan kirish kerak"
+      - "`new_root` mount point emas: uni o'ziga `mount --bind` qilish kerak"
     answer: 3
     explain: "pivot_root(2) talablaridan biri: new_root mount point bo'lishi kerak va hujjat uni bind mount bilan o'zini o'ziga mount qilib tuzatishni aytadi. Overlay mount o'zi mount point beradi, shuning uchun darsdagi skriptda alohida bind kerak bo'lmadi."
   - q: "`unshare --pid /bin/sh` yangi shell ochdi, lekin `echo $$` PID 1 ko'rsatmadi. `--fork` qo'shilganda esa shell 1 raqamini oldi. Nega?"
     options:
-      - "`--fork` PID'ni qo'lda 1 ga o'rnatadi"
-      - "`unshare` o'zi yangi PID namespace'ga o'tmaydi: yangi namespace uning keyingi bolalari uchun; `--fork` buyruqni bola jarayon sifatida ishga tushiradi va shu bola namespace'da birinchi bo'ladi (PID 1)"
-      - "`--fork` kernel'da yangi PID namespace yaratadi, `--pid` esa faqat belgilaydi"
-      - "PID 1 faqat `--mount-proc` bilan beriladi"
+      - "`--fork` kernel'dan yangi shell uchun PID raqamini majburan 1 qilib berishni so'raydi"
+      - "Yangi PID namespace faqat bolalarga tegishli, `--fork` esa aynan o'sha bolani yaratadi"
+      - "`--fork` PID namespace'ni yaratadi, `--pid` esa uni faqat keyinga belgilab qo'yadi"
+      - "PID 1 ni `--mount-proc` beradi, `--fork` esa yangi `/proc` ni ko'rishga yordam qiladi"
     answer: 1
     explain: "unshare(1) hujjati `--pid` bilan `--fork` ni birga ishlatishni tushuntiradi: namespace yaratgan jarayonning o'zi emas, uning bolalari yangi PID namespace'ga tushadi, birinchi bola esa PID 1. `--mount-proc` esa faqat yangi /proc ni mount qiladi."
   - q: "Skriptda `echo $$ > cgroup.procs` qatori `unshare` dan oldin bajariladi. Bu tartib nimaga xizmat qiladi?"
     options:
-      - "Kernel cgroup'ni faqat namespace yaratilishidan oldin qabul qiladi"
-      - "cgroup'ga qo'shilgan jarayonning hamma avlodlari (unshare, ichidagi shell, `sleep`'lar) o'sha cgroup'da qoladi; shuning uchun `pids.max` konteyner ichidagi hamma fork'ni cheklaydi"
-      - "unshare cgroup'ni o'chirib yuboradi, shuning uchun uni oldin yaratish kerak"
-      - "Bu faqat chiroyli tartib uchun, ta'siri yo'q"
+      - "Kernel jarayonni cgroup'ga faqat namespace yaratilishidan oldin qo'shishga ruxsat beradi"
+      - "Avlodlar cgroup'ni meros qiladi, limit ichkaridagi hamma fork'ga tushadi"
+      - "`unshare` yangi PID namespace ochganda cgroup'ni o'chiradi, shuning uchun oldin yoziladi"
+      - "Tartibning ta'siri yo'q: `unshare` bolalari baribir root cgroup'dan boshlab hisoblanadi"
     answer: 1
     explain: "Bola jarayon ota-ona cgroup'ini meros qiladi, namespace almashtirish cgroup a'zoligini o'zgartirmaydi. Darsdagi real tajribada `pids.max=8` bo'lganda 12 ta `sleep` fork'i `Cannot fork` bilan to'xtadi va `pids.events` da `max` hisoblagichi o'sdi."
   - q: "Ikki overlay mount bitta `upperdir` va `workdir` ni birga ishlatsa nima bo'ladi?"
     options:
-      - "Ikkalasi tez ishlaydi: kesh umumiy bo'ladi"
-      - "Kernel ikkinchi mount'ni rad etadi"
-      - "Xatti-harakat aniqlanmagan (undefined): kernel hujjati upper va work yo'llarini bir vaqtda bir nechta overlay'ga berishni taqiqlaydi"
-      - "Faqat o'qish rejimida ishlaydi"
+      - "Ikkalasi ham tezlashadi: page cache va inode'lar umumiy ishlatiladi"
+      - "Kernel ikkinchi mount'ni har doim `EBUSY` bilan rad etib, himoya qiladi"
+      - "Xatti-harakat undefined: kernel hujjati bunday ulashishni taqiqlaydi"
+      - "Ikkinchi mount avtomatik read-only bo'lib, birinchisiga xalal bermaydi"
     answer: 2
     explain: "overlayfs hujjati: upper layer va/yoki workdir boshqa overlay mount'da ishlatilayotgan bo'lsa, xatti-harakat aniqlanmagan. Kernel ikkinchi mount'ni har doim rad etmaydi (bu mashinada 6.18 mount'ni qabul qilib, `dmesg` ga ogohlantirish yozdi). Shuning uchun har konteynerga o'z upper va work katalogi beriladi, lower qatlamlar esa umumiy bo'la oladi."
   - q: "Qo'lda yasalgan konteynerda ichkaridagi `root` uchun host'ga nisbatan qanday xavf bor?"
     options:
-      - "Xavf yo'q: pivot_root hamma narsani ajratadi"
-      - "Ichkaridagi root host'dagi root bilan bir xil UID 0: user namespace ishlatilmagan, shuning uchun u faqat ko'rinish va resurs bo'yicha ajratilgan, imtiyoz bo'yicha emas; capability, seccomp va maskalangan /proc yo'q"
-      - "Ichkaridagi root har doim UID 65534 bo'ladi"
-      - "Xavf faqat tarmoqda: fayl tizimi to'liq himoyalangan"
+      - "Xavf yo'q: `pivot_root` va mount namespace host'ga boradigan yo'lni butunlay yopadi"
+      - "Ichki root host'dagi UID 0: bu yerda user namespace ham, seccomp filtri ham yo'q"
+      - "Ichki root host'da UID 65534 bo'lib ko'rinadi, lekin fayllarni o'qiy oladi"
+      - "Xavf faqat tarmoqda: fayl va qurilmalarni namespace'lar to'liq himoyalaydi"
     answer: 1
     explain: "Darsdagi konteyner mount, PID, UTS, IPC va net namespace'lardan foydalandi, lekin user namespace, capability tushirish, seccomp va /proc maskalash yo'q. Shuning uchun u o'quv modeli: production'da runc yoki podman kabi runtime'lar bu qatlamlarni qo'shadi (98-dars). user namespace uchun 94-darsga qarang."
 task:

@@ -30,34 +30,34 @@ quiz:
     explain: "ResponseWriter interface'ida Flush metodi yo'q, u faqat konkret tipdagi ixtiyoriy interface. Struct o'ralganda bu interface yashirinadi. ResponseController Unwrap() metodini topsa, asl writer'ga o'tadi; yo'q bo'lsa ErrNotSupported qaytadi. Yechim: wrapper'ga Unwrap qo'shish."
   - q: "Status kodni yozib boruvchi wrapper faqat `WriteHeader`ni override qiladi. Handler `fmt.Fprint(w, \"ok\")` yozdi, WriteHeader chaqirmadi. Wrapper qaysi statusni ko'radi va nega?"
     options:
-      - "200: wrapper uni avtomatik bilib oladi"
-      - "500: yozish xatosi sifatida"
-      - "Wrapper statusni umuman o'qiy olmaydi, bu texnik jihatdan mumkin emas"
-      - "0 (hech narsa): birinchi Write implicit 200 yuboradi, lekin wrapper WriteHeader'ni ko'rmaydi; Write ichida ham status belgilash kerak"
+      - "200: wrapper ichidagi `ResponseWriter` statusni unga avtomatik ravishda uzatadi"
+      - "500: `WriteHeader` chaqirilmasdan yozish server tomonidan xato deb belgilanadi"
+      - "200: birinchi `Write` wrapper'ning override qilingan `WriteHeader` ini chaqiradi"
+      - "0: birinchi `Write` implicit 200 yuboradi, lekin wrapper uni ko'rmaydi"
     answer: 3
     explain: "Lokal sinovda status 0 chiqdi. Birinchi Write sarlavhani 200 bilan yuboradi, ya'ni WriteHeader'ni wrapper ustidan chaqirmaydi. Shuning uchun Write'da status hali belgilanmagan bo'lsa, uni 200 deb yozib qo'yish kerak."
   - q: "Handler ichida nil map'ga yozilib panic bo'ldi, recover middleware yo'q. net/http serveri nima qiladi?"
     options:
-      - "Butun jarayon to'xtaydi"
-      - "Panic'ni so'rov bilan cheklangan deb hisoblab qaytaradi, stack trace'ni server xato logiga yozadi va ulanishni yopadi (yoki HTTP/2 da RST_STREAM yuboradi); klient 500 olmaydi"
-      - "Server 500 va JSON xato matni yuboradi"
-      - "Panic keyingi so'rovga o'tadi"
+      - "Butun jarayon to'xtaydi, chunki handler'dagi panic'ni server o'zi ushlamaydi"
+      - "Panic'ni server ushlaydi, log yozadi va ulanishni yopadi; klient 500 olmaydi"
+      - "Server panic'ni ushlab, klientga 500 va JSON ko'rinishidagi xato matnini yuboradi"
+      - "Panic shu ulanishda saqlanib, undagi keyingi so'rov handler'iga uzatib yuboriladi"
     answer: 1
     explain: "Handler hujjati: server panic'ni faqat shu so'rovga tegishli deb oladi, recover qiladi, log yozadi va ulanishni yopadi. Klient yarim javob yoki uzilgan ulanish ko'radi. Shuning uchun ko'pchilik servislar recover middleware qo'yadi: 500 va strukturalangan xato qaytarish, metrika va request ID bilan log uchun. http.ErrAbortHandler esa kutilgan abort uchun, log yozilmaydi."
   - q: "Quyidagilardan qaysi qiymat `context.WithValue` orqali uzatish uchun mos?"
     options:
-      - "Ma'lumotlar bazasi pool'i, chunki har handler'ga kerak"
-      - "Funksiyaning ixtiyoriy parametri (masalan sahifa o'lchami)"
-      - "Request ID va autentifikatsiya qilingan foydalanuvchi identifikatori"
-      - "Logger sozlamalari va konfiguratsiya"
+      - "Ma'lumotlar bazasi pool'i, chunki u deyarli har bir handler'ga kerak bo'ladi"
+      - "Funksiyaning ixtiyoriy parametri, masalan ro'yxat uchun sahifa o'lchami qiymati"
+      - "Request ID va autentifikatsiyadan o'tgan foydalanuvchi identifikatori"
+      - "Logger va servis konfiguratsiyasi, chunki ular so'rov davomida o'zgarmaydi"
     answer: 2
     explain: "context hujjati qiymatlarni faqat protsess va API chegaralaridan o'tadigan request doirasidagi ma'lumot uchun belgilaydi, ixtiyoriy parametrlar uchun emas. Bog'liqliklar (DB, logger, config) struct maydoni sifatida konstruktorda beriladi: bu tiplangan va testlanadigan."
   - q: "Handler javobni yozib bo'ldi va qaytdi, lekin ichida ishga tushirilgan goroutine keyinroq `w.Write(...)` chaqirmoqda. Bu nima?"
     options:
-      - "Noto'g'ri: ServeHTTP qaytgach ResponseWriter va Request.Body'dan foydalanish yaroqsiz; bunday ish alohida mexanizm (navbat/worker) va o'z context'i bilan qilinadi"
-      - "To'g'ri, goroutine yozishni davom ettira oladi"
-      - "To'g'ri, agar goroutine WaitGroup bilan kutilsa"
-      - "Faqat HTTP/2 da ruxsat etiladi"
+      - "Noto'g'ri: `ServeHTTP` qaytgach `ResponseWriter` yaroqsiz, bunga worker kerak"
+      - "To'g'ri: ulanish keep-alive bo'lsa, goroutine javobga yozishni davom ettira oladi"
+      - "To'g'ri, agar goroutine global `WaitGroup` bilan server to'xtashida kutib olinsa"
+      - "Faqat HTTP/2 da ruxsat etilgan, chunki u yerda har so'rov alohida stream bo'ladi"
     answer: 0
     explain: "Handler hujjati: ServeHTTP qaytgach ResponseWriter'dan foydalanish yoki Request.Body'dan o'qish yaroqsiz. Shuningdek r.Context() ham handler qaytganda bekor bo'ladi. Fon ishi uchun natijani saqlab, mijozga keyin boshqa yo'l bilan (polling, webhook) xabar beriladi."
 task:

@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "O'zgaruvchan oynada tashqi for (right) va ichida while (shart buzilgan) left++ sikli bor. Nega umumiy murakkablik O(n^2) emas, O(n)?"
     options:
-      - "Chunki ichki while hamma vaqt bir marta ishlaydi"
-      - "left ham right kabi faqat oldinga siljiydi va n dan oshmaydi: har indeks oynaga bir marta kiradi va bir marta chiqadi, jami ko'pi bilan 2n qadam"
-      - "Chunki ichki while ning iteratsiyalari soni log n"
-      - "Chunki oyna hamma vaqt k elementdan iborat"
+      - "Chunki ichki while har bir right uchun ko'pi bilan bir marta ishlaydi"
+      - "left faqat oldinga siljiydi, shuning uchun jami qadam 2n dan oshmaydi"
+      - "Chunki ichki while oynani yarmiga qisqartiradi va log n qadam qiladi"
+      - "Chunki oyna hajmi doimiy k, ichki while esa ko'pi bilan k qadam"
     answer: 1
     explain: "Ichki while har iteratsiyada left ni 1 ga oshiradi, left esa hech qachon kamaymaydi va n dan oshmaydi. Demak ichki siklning jami iteratsiyalari (barcha right bo'yicha) n dan oshmaydi. Bu 3-darsdagi 'bog'liq ichki chegara' holatidan farq qiladi: iteratsiyalar umumiy byudjetdan olinadi."
   - q: "Massivda manfiy sonlar bo'lishi mumkin. 'Yig'indisi kamida S bo'lgan eng qisqa uzluksiz qism' uchun o'zgaruvchan oyna nega to'g'ri ishlamaydi?"
     options:
-      - "Chunki manfiy sonlar yig'indini hisoblashni sekinlashtiradi"
-      - "Chunki oyna hajmi doimiy bo'lishi kerak"
-      - "Chunki Map manfiy kalitlarni qabul qilmaydi"
-      - "Chunki right oshganda yig'indi har doim oshmaydi, left oshganda kamaymaydi: shart monoton emas, oynani qisqartirish mumkin bo'lgan holatni o'tkazib yuboramiz"
+      - "Chunki manfiy sonlarni qo'shishda yig'indi aniqligi yo'qolib boradi"
+      - "Chunki manfiy sonlarda oyna hajmini oldindan doimiy qilib olish kerak"
+      - "Chunki manfiy yig'indini Map kalitiga aylantirishda to'qnashuv bo'ladi"
+      - "Chunki yig'indi monoton emas: oynani kengaytirish uni kamaytirishi mumkin"
     answer: 3
     explain: "Texnika monotonlikka tayanadi: oynani kengaytirish yig'indini oshiradi va qisqartirish kamaytiradi. Manfiy son qo'shsak yig'indi kamayadi, chetdan manfiy son olib tashlasak oshadi: 'yig'indi >= S' bo'lganda left ni surish javobni yaxshilash o'rniga yo'qotishi mumkin. Bunday holda prefix sum va deque yoki hash kerak (12 va 20 darslar)."
   - q: "left = 2, right = 5 bo'lsa oyna [left, right] (ikkala uch ham kiradi) nechta elementdan iborat?"
@@ -38,10 +38,10 @@ quiz:
     explain: "Ikkala uch kiritilganda uzunlik right - left + 1 = 5 - 2 + 1 = 4 (indekslar 2, 3, 4, 5). right - left = 3 qiymati bitta kam: bu 'chetlar orasidagi masofa', element soni emas. Oyna chegaralarini yarim ochiq [left, right) qilsangiz, uzunlik right - left bo'ladi."
   - q: "Massivda aniq k ta turli qiymatli uzluksiz qismlar sonini topish kerak. Qaysi yo'l to'g'ri?"
     options:
-      - "Bitta oyna: turli qiymatlar soni k ga teng bo'lganda sanash"
-      - "Har bir oynaning uzunligini qo'shish"
-      - "atMost(k) - atMost(k - 1): ko'pi bilan k ta turli bo'lganlardan ko'pi bilan k - 1 ta bo'lganlarni ayiramiz; atMost da har right uchun right - left + 1 qo'shiladi"
-      - "O(n^2) brute force yagona yo'l"
+      - "Bitta oyna: turli qiymatlar soni k ga yetgan har right uchun 1 qo'shiladi"
+      - "Bitta oyna: turlilar k dan oshsa left suriladi, uzunliklar qo'shiladi"
+      - "atMost(k) - atMost(k - 1), atMost har right da oyna uzunligini qo'shadi"
+      - "Faqat O(n^2) brute force: aniq k shartini oyna bilan ifodalab bo'lmaydi"
     answer: 2
     explain: "'Aniq k' sharti ichki oynaga o'tganda saqlanmaydi: to'g'ri oynani qisqartirsak turlilar soni k dan kamayib, oyna shartni buzadi, shuning uchun bitta siljuvchi oyna yetmaydi. 'Ko'pi bilan k' esa monoton: har bir right uchun mos left lar oralig'i bor va ular right - left + 1 ta qism beradi. Ayirma aynan k ta turlini qoldiradi."
   - q: "Qat'iy o'lchamli oyna (o'lcham k) da windowSum ni yangilash: right = i ga o'tganda qaysi element oynadan chiqadi?"
@@ -54,12 +54,12 @@ quiz:
     explain: "i - 1 da oyna [i - k, i - 1], i ga o'tganda [i - k + 1, i]. Demak a[i] qo'shiladi va a[i - k] chiqadi. a[i - k + 1] hali oynada qoladi. Dastlabki k elementdan keyin (i >= k) yangilash boshlanadi."
   - q: "Eng uzun oyna shablonida (shart buzilganda left oshiriladi) javobni qachon yangilash kerak?"
     options:
-      - "Shart tiklanguncha while tugaganidan keyin, oyna to'g'ri bo'lganida: best = max(best, right - left + 1)"
-      - "Har bir right da while dan oldin, oyna hali buzilgan bo'lsa ham"
-      - "Faqat massiv tugaganda bir marta"
-      - "Faqat left oshgan har safar"
+      - "while tugagach, ya'ni oyna yana to'g'ri bo'lganda"
+      - "while'dan oldin, oyna shartni hali buzib turganda ham"
+      - "Massiv tugagach bir marta, oxirgi oyna uzunligi bo'yicha"
+      - "while ichida, har left oshganda, shart hali tiklanmasdan"
     answer: 0
-    explain: "while tugagach oyna shartni qanoatlantiradi, uning uzunligi nomzod javob. while dan oldin yangilasak buzilgan oynaning uzunligini yozib qo'yamiz va javob oshib ketadi. Eng qisqa oyna shablonida esa teskari: shart bajarilgan paytda (while ichida) yangilaymiz, keyin qisqartiramiz."
+    explain: "while tugagach oyna shartni qanoatlantiradi (to'g'ri oyna), uning uzunligi nomzod javob: best = max(best, right - left + 1). while dan oldin yangilasak buzilgan oynaning uzunligini yozib qo'yamiz va javob oshib ketadi. Eng qisqa oyna shablonida esa teskari: shart bajarilgan paytda (while ichida) yangilaymiz, keyin qisqartiramiz."
 task:
   title: "Ko'pi bilan k ta turli belgili eng uzun qism"
   prompt: |

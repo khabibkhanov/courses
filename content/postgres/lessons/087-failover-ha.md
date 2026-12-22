@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Primary'ga tarmoq orqali ulanib bo'lmayapti, lekin u ishlayapti va mijozlarning bir qismi unga yozayapti. Avtomatik vosita standby'ni primary qilib ko'tardi. Bu holat qanday ataladi va nima xavfli?"
     options:
-      - "Switchover: kutilgan holat, xavf yo'q"
-      - "Replication lag: faqat ma'lumot kechikadi"
-      - "Vacuum conflict: standby so'rovlari bekor bo'ladi"
-      - "Split-brain: ikki server o'zini primary deb biladi, ikki xil yozuv tarixi paydo bo'lib ma'lumot yo'qotilishiga olib keladi"
+      - "Switchover: rejalashtirilgan va kutilgan o'tkazish, unda xavf yo'q"
+      - "Replication lag: ma'lumot biroz kechikadi, lekin hech narsa yo'qolmaydi"
+      - "Recovery conflict: yangi primary'dagi eski standby so'rovlari bekor bo'ladi"
+      - "Split-brain: ikki primary ikki xil yozuv tarixini yaratadi"
     answer: 3
     explain: "Ikki primary bir vaqtda yozuv qabul qilsa, ikki bo'linadigan tarix hosil bo'ladi va keyin ularni birlashtirib bo'lmaydi. Himoya: eski primary'ni ishonchli to'xtatish (fencing, STONITH) va faqat bitta primary'ni tan olish (DCS'dagi leader lock, witness)."
   - q: "Failover paytida nomzod standby'ni tanlashda birinchi mezon qaysi?"
     options:
-      - "Eng ko'p CPU'ga ega server"
-      - "Eng ilg'or WAL pozitsiyasi (eng katta qabul qilingan va flush qilingan LSN), teng bo'lsa sinxron holat va priority"
-      - "Ro'yxatdagi birinchi standby, LSN'dan qat'i nazar"
-      - "Eng oxirgi qo'shilgan standby"
+      - "Eng ko'p CPU va RAM'ga ega server: u yukni yaxshiroq ko'taradi"
+      - "Eng ilg'or WAL pozitsiyasi: eng katta flush qilingan LSN"
+      - "Ro'yxatdagi birinchi standby, uning LSN'i ortda bo'lsa ham"
+      - "Eng oxirgi qo'shilgan standby: uning base backup'i eng yangi"
     answer: 1
     explain: "Standby qancha WAL olgan bo'lsa, promote'dan keyin shuncha tranzaksiya saqlanadi. Eng ilg'or LSN'li standby'ni tanlash yo'qotishni kamaytiradi; sinxron standby'ning LSN'i kafolatlangan commit'larni qamrab oladi. Boshqa standby'lar keyin yangi primary'ga qayta ulanadi."
   - q: "Eski primary tiklandi va uning WAL'ida yangi primary'da yo'q yozuvlar bor (timeline'lar ajralgan). Uni standby sifatida qaytarish uchun hujjat nimani taklif qiladi?"
     options:
-      - "pg_rewind: timeline'lar ajralgan nuqtani topib, faqat o'zgargan bloklarni yangi primary'dan nusxalaydi (wal_log_hints yoki data checksums kerak)"
-      - "Shunchaki recovery.signal yaratib ishga tushirish"
-      - "pg_dump bilan nusxa olish"
-      - "Hech narsa: eski primary avtomatik moslashadi"
+      - "`pg_rewind`: ajralgan nuqtadan keyin o'zgargan bloklarni yangi primary'dan oladi"
+      - "Shunchaki `standby.signal` yaratib ishga tushirish: ortiqcha WAL o'zi bekor bo'ladi"
+      - "`pg_dump` bilan yangi primary'dan dump olib, eski klaster ustiga yuklash"
+      - "Hech narsa: eski primary ulanganda yangi timeline'ga avtomatik moslashadi"
     answer: 0
     explain: "pg_rewind ajralish nuqtasini timeline tarixidan topadi va butun klasterni qayta nusxalash o'rniga faqat o'zgargan bloklarni oladi. Talab: target serverda wal_log_hints yoqilgan yoki data checksums yoqilgan (default), full_page_writes yoqilgan. Bo'lmasa standby'ni noldan qayta yaratish kerak."
   - q: "Mijoz ilovasi libpq bilan ulanadi: host=a,b,c target_session_attrs=read-write. Failover'dan keyin bu nimani beradi?"
     options:
-      - "Har doim birinchi host'ga ulanadi"
-      - "Faqat standby'larga ulanadi"
-      - "Ro'yxatdagi hostlarni ketma-ket sinaydi va yozuv qabul qiladigan (hot standby bo'lmagan) birinchi serverga ulanadi"
-      - "Ulanmaydi: bu parametr faqat replikatsiya uchun"
+      - "Doim ro'yxatdagi birinchi host'ga ulanadi va u primary bo'lmasa, xato qaytaradi"
+      - "Faqat standby'larni tanlaydi, chunki o'qish yukini shu tarzda taqsimlaydi"
+      - "Hostlarni tartib bilan sinab, yozuv qabul qiladigan birinchi serverga ulanadi"
+      - "Ulanmaydi: bu parametr replikatsiya ulanishlari uchungina mo'ljallangan"
     answer: 2
     explain: "read-write rejimi serverning hot standby emasligini va default_transaction_read_only o'chiqligini talab qiladi. Libpq hostlarni tartib bilan sinaydi, shuning uchun failover'dan keyin ilova avtomatik yangi primary'ni topadi (DNS yoki VIP o'zgartirishsiz)."
   - q: "Patroni kabi vositalarda ikki server bir vaqtda primary bo'lib qolmasligining asosiy g'oyasi qaysi?"
     options:
-      - "Primary rolini taqsimlangan kelishuv tizimidagi (DCS) muddatli leader kaliti belgilaydi; kalitni yangilay olmagan primary o'zini pasaytiradi"
-      - "Standby'lar primary'ga har soniya ping yuboradi, javob bo'lmasa ko'tariladi"
-      - "Hamma serverlar bir vaqtda yozuv qabul qiladi"
-      - "DNS yozuvi qo'lda o'zgartiriladi"
+      - "Primary'ni DCS'dagi muddatli leader kaliti belgilaydi, usiz node pasayadi"
+      - "Standby'lar primary'ga har soniya ping yuboradi va javob kelmasa darhol ko'tariladi"
+      - "Hamma server yozuv qabul qiladi, ziddiyatlar esa keyin timestamp bo'yicha hal bo'ladi"
+      - "Operator primary almashganini kuzatib, DNS yozuvini har safar qo'lda o'zgartiradi"
     answer: 0
     explain: "G'oya: faqat DCS'da leader kalitini ushlab turgan node primary bo'lishi mumkin; kalit muddatli (TTL) va yangilab turilishi kerak. DCS bilan aloqani yo'qotgan primary o'zini standby rejimiga o'tkazadi. Bu Patroni haqidagi umumiy tavsif; aniq parametrlar vositaning hujjatida."
   - q: "Switchover va failover o'rtasidagi asosiy farq nima?"
     options:
-      - "Farq yo'q, ikkalasi bir xil"
-      - "Switchover avtomatik, failover qo'lda"
-      - "Switchover rejalashtirilgan: avval primary toza to'xtatiladi va standby WAL'ni to'liq oladi, yo'qotishsiz; failover primary yiqilganda bajariladi va ma'lumot yo'qolishi mumkin"
-      - "Switchover faqat logical replikatsiyada bo'ladi"
+      - "Farq yo'q: ikkalasi ham bitta standby'ni promote qiladigan aynan bir xil amal"
+      - "Switchover monitoring tomonidan avtomatik, failover esa doim qo'lda bajariladi"
+      - "Switchover rejalashtirilgan, failover esa primary yiqilganda bajariladi"
+      - "Switchover logical replikatsiyada, failover esa fizik replikatsiyada bo'ladi"
     answer: 2
     explain: "Rejalashtirilgan o'tkazishda primary toza to'xtaydi, standby barcha WAL'ni oladi va yo'qotish bo'lmaydi. Failover'da primary kutilmaganda yo'qoladi: asinxron replikatsiyada standby'ga yetmagan commit'lar yo'qoladi; sinxron replikatsiya (84-dars) buni kamaytiradi."
 task:

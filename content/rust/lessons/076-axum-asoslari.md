@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Express'dan ko'chirilgan kodda `.route(\"/devices/:id\", get(get_device))` yozilgan. axum 0.8 bilan nima bo'ladi?"
     options:
-      - "`:id` oddiy capture sifatida ishlaydi, axum ikkala sintaksisni qo'llaydi"
-      - "Kompilyatsiya xatosi, chunki yo'l satri compile-time'da tekshiriladi"
-      - "Router yaratilayotganda panic: `Path segments must not start with ':'`; capture `{id}` shaklida yoziladi"
-      - "Marshrut ishlaydi, lekin `Path` extractor id'ni bo'sh qaytaradi"
+      - "`:id` capture bo'lib ishlayveradi: axum ikkala sintaksisni ham qo'llaydi"
+      - "Kompilyatsiya xatosi: yo'l satri `route` makrosida compile-time'da tekshirib chiqiladi"
+      - "`route` chaqirilganda panic bo'ladi: capture endi `{id}` shaklida yozilishi kerak"
+      - "`:id` literal segment deb olinadi, shuning uchun `/devices/7` so'rovi 404 qaytaradi"
     answer: 2
-    explain: "Yo'l satri runtime'da, `route` chaqirilganda tekshiriladi. axum 0.8 `:id` sintaksisini olib tashladi va noto'g'ri yozuvni panic bilan rad etadi: xato dastur ishga tushishdayoq, birinchi so'rovdan oldin chiqadi."
+    explain: "Yo'l satri runtime'da, `route` chaqirilganda tekshiriladi. axum 0.8 `:id` sintaksisini olib tashladi va noto'g'ri yozuvni panic bilan rad etadi (`Path segments must not start with ':'`): xato dastur ishga tushishdayoq, birinchi so'rovdan oldin chiqadi."
   - q: "`async fn create(Json(r): Json<NewReading>, headers: HeaderMap)` handler'i kompilyatsiya bo'lmaydi. Sabab nima?"
     options:
-      - "`HeaderMap` extractor emas, uni `State` ichida olish kerak"
-      - "Handler'da ikkitadan ortiq argument bo'lishi mumkin emas"
-      - "Handler `Result` qaytarishi shart"
-      - "`Json` so'rov body'sini iste'mol qiladi (`FromRequest`), shuning uchun u faqat oxirgi argument bo'la oladi; `HeaderMap` esa `FromRequestParts`"
+      - "`HeaderMap` extractor emas, sarlavhalarni handler'da `State` ichidan olish kerak bo'ladi"
+      - "axum handler'ida body bilan birga faqat bitta argument bo'lishi mumkin, ikkinchisi ortiqcha"
+      - "`Json` qatnashgan handler `Result` qaytarishi shart, chunki parse xatosi bo'lishi mumkin"
+      - "`Json` body'ni iste'mol qiladi, shuning uchun faqat oxirgi argument bo'la oladi"
     answer: 3
-    explain: "Body bir marta o'qiladi. axum bu qoidani tiplar bilan majburlaydi: oxirgidan oldingi argumentlar `FromRequestParts` bo'lishi kerak, oxirgisi `FromRequest` bo'lishi mumkin. Argumentlar tartibini almashtirish xatoni tuzatadi. 16 tagacha argument ruxsat etiladi."
+    explain: "Body bir marta o'qiladi. axum bu qoidani tiplar bilan majburlaydi: oxirgidan oldingi argumentlar `FromRequestParts` bo'lishi kerak (`HeaderMap` shunday), oxirgisi `FromRequest` bo'lishi mumkin (`Json` shunday). Argumentlar tartibini almashtirish xatoni tuzatadi. 16 tagacha argument ruxsat etiladi."
   - q: "`async fn get_device(Path(id): Path<u32>)` va so'rov `GET /devices/abc`. Nima sodir bo'ladi?"
     options:
-      - "Handler chaqirilmaydi: `Path` rejection'i darhol `400 Bad Request` javobini qaytaradi"
-      - "Handler `id = 0` bilan chaqiriladi"
-      - "Handler chaqiriladi va `id` parse xatosi tufayli panic qiladi"
-      - "`404 Not Found`, chunki marshrut mos kelmadi"
+      - "Handler chaqirilmaydi: `Path` rejection'i `400 Bad Request` qaytaradi"
+      - "Handler `id = 0` bilan chaqiriladi, chunki `u32` default qiymati olinadi"
+      - "Handler ishga tushadi va `id` parse xatosi tufayli task panic qiladi"
+      - "`404 Not Found` qaytadi, chunki `abc` uchun marshrut mos kelmaydi"
     answer: 0
     explain: "Marshrut mos keladi (`{id}` istalgan segmentni oladi), shuning uchun 404 emas. Extractor `u32` ga o'girishda muvaffaqiyatsiz bo'lsa, handler tanasi umuman ishga tushmaydi va extractor'ning rejection'i javobga aylanadi."
   - q: "Telemetriya `POST /readings` ga uchta turdagi noto'g'ri so'rov keldi: (1) Content-Type yo'q, (2) body `{\"deviceId\":7,` (to'liq emas), (3) body to'g'ri JSON, lekin `speedKmh` maydoni yo'q. `Json<NewReading>` qaysi statuslarni qaytaradi?"
@@ -46,18 +46,18 @@ quiz:
     explain: "Content-Type yo'q: 415 Unsupported Media Type. Sintaksis xato (JSON tugamagan): 400. Sintaksis to'g'ri, lekin tipga mos emas (maydon yo'q, tur noto'g'ri): 422 Unprocessable Entity. Aynan shu uch holat curl bilan sinab ko'rildi."
   - q: "`Router::new().route(\"/a\", get(h1)).route(\"/a\", post(h2))` va `Router::new().route(\"/a\", get(h1)).route(\"/a\", get(h2))` haqida qaysi gap to'g'ri?"
     options:
-      - "Ikkalasi ham panic qiladi: bitta yo'lga faqat bitta `route` chaqiruvi mumkin"
-      - "Birinchisi ishlaydi (metodlar qo'shiladi), ikkinchisi panic qiladi: `Overlapping method route`"
-      - "Ikkalasi ham ishlaydi, oxirgi handler oldingisini almashtiradi"
-      - "Birinchisi panic qiladi, chunki `get` va `post` aralash bo'lmaydi"
+      - "Ikkalasi ham panic qiladi: bitta yo'lga `route` faqat bir marta chaqiriladi"
+      - "Birinchisi metodlarni birlashtiradi, ikkinchisi esa `Overlapping method route` panic beradi"
+      - "Ikkalasi ham ishlaydi: keyingi `route` oldingi handler'ni jimgina almashtiradi"
+      - "Birinchisi panic qiladi: `get` va `post` bitta `MethodRouter` da turolmaydi"
     answer: 1
-    explain: "Bir xil yo'l uchun turli HTTP metodlar bitta `MethodRouter`ga birlashadi. Bir xil yo'l va bir xil metodni ikki marta ro'yxatdan o'tkazish xatosi startup'da panic bilan chiqadi, jimgina almashtirish yo'q."
+    explain: "Bir xil yo'l uchun turli HTTP metodlar bitta `MethodRouter`ga birlashadi. Bir xil yo'l va bir xil metodni ikki marta ro'yxatdan o'tkazish xatosi startup'da panic bilan chiqadi (`Overlapping method route`), jimgina almashtirish yo'q."
   - q: "Nega model kodidagi `Handler<T>` trait'ida qo'shimcha `T` (va axum'da `M`) tip parametri bor?"
     options:
-      - "Handler qaytaradigan tipni belgilash uchun"
-      - "Turli argumentlar soni uchun yozilgan `impl<F> Handler for F` blanket implementatsiyalari bir-biri bilan to'qnashmasligi uchun: har bir impl o'z `T` ga ega va coherence qoidalari buzilmaydi"
-      - "Runtime'da handler'ni tanib olish uchun"
-      - "Async handler va sinxron handler'ni ajratish uchun"
+      - "`T` handler qaytaradigan javob tipini bildiradi va uni `IntoResponse` ga bog'laydi"
+      - "Turli arity'dagi blanket impl'lar bir-biri bilan to'qnashmasligi (coherence) uchun"
+      - "`T` runtime'da `TypeId` orqali qaysi handler chaqirilishini tanib olish uchun saqlanadi"
+      - "`T` async va sinxron handler'larni ajratib, ularni turli thread pool'ga yo'naltirish uchun"
     answer: 1
     explain: "Kompilyator bitta tip bir nechta `Fn(A)`, `Fn(A, B)` trait'larini birga amalga oshirishi mumkinligini hisobga olib, `impl<F: Fn(A)> Handler for F` va `impl<F: Fn(A, B)> Handler for F` ni overlap deb hisoblaydi. Trait'ga `T` qo'shilsa, impl'lar turli `Handler<T1>`, `Handler<T2>` bo'ladi va to'qnashuv yo'qoladi. `M` esa `FromRequestParts` va `FromRequest` blanket impl'larini ajratadi."
 task:

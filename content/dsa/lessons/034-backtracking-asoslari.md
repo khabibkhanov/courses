@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Subset'larni generatsiya qiluvchi kodda result.push(path) yozildi (path.slice() emas). Tugagach result qanday ko'rinadi?"
     options:
-      - "Hamma subset'lar to'g'ri, faqat xotira ko'proq ketadi"
-      - "result ichida bitta va o'sha path massivining 2^n ta havolasi bor; oxirida path bo'sh bo'lgani uchun hammasi bo'sh massiv ko'rinadi"
-      - "Faqat birinchi subset saqlanadi"
-      - "Xato beradi: massivni push qilib bo'lmaydi"
+      - "Hamma subset'lar to'g'ri ko'rinadi, faqat xotira sarfi biroz ko'proq bo'ladi"
+      - "2^n ta element bir xil path'ga havola, shuning uchun hammasi [] ko'rinadi"
+      - "Faqat birinchi subset saqlanadi, chunki qayta push qilish e'tiborga olinmaydi"
+      - "Har element to'liq massiv bo'lib ko'rinadi, chunki oxirgi holat saqlanib qoladi"
     answer: 1
     explain: "JavaScript'da massiv havola orqali uzatiladi. path butun jarayonda bitta obyekt bo'lib, push/pop bilan o'zgaradi. result.push(path) uning nusxasini emas, o'zini qo'shadi. Rekursiya tugaganda path bo'sh, shuning uchun result ning har elementi [] ko'rinadi. Nusxa (path.slice() yoki [...path]) javob qo'shilgan paytdagi holatni qotiradi."
   - q: "n = 4 elementli massivning barcha permutatsiyalarini used[] massivi bilan generatsiya qilganda daraxtda jami nechta tugun (rekursiv chaqiruv) bo'ladi?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Daraxtning k-darajasida n * (n-1) * ... * (n-k+1) ta tugun bor: 1 (ildiz), 4, 12, 24, 24. Yig'indi 65. 24 faqat barglar soni. 4^4 = 256 used[] ishlatilmasa (har pozitsiyaga ixtiyoriy element) chiqardi. Darsdagi hisobda n = 4 uchun 65, n = 5 uchun 326, n = 6 uchun 1957 chaqiruv. Tugunlar soni barglarning O(1) karrasi (e ga yaqin)."
   - q: "Subset'larni 'include/exclude' qaror daraxti bilan generatsiya qilishda n = 20 elementli massiv uchun bargdagi javoblar soni va umumiy ish qancha?"
     options:
-      - "2^20 = 1 048 576 ta javob; har birini nusxalash O(n), jami O(n * 2^n)"
-      - "20 ta javob, O(20) ish"
-      - "20! ta javob"
-      - "2^20 ta javob, jami ish O(2^n) chunki nusxalash bepul"
+      - "2^20 ta javob; har biri nusxalanadi, jami O(n * 2^n) ish"
+      - "20 ta javob: har element bitta bargni beradi, jami O(n) ish"
+      - "20! ta javob: barglar soni tartiblar soniga teng, O(n!) ish"
+      - "2^20 ta javob; nusxalash bepul bo'lgani uchun jami O(2^n)"
     answer: 0
     explain: "Har element uchun ikki qaror (olamiz yoki olmaymiz) mustaqil: 2^n barg. Har bargda path.slice() uzunligi o'rtacha n/2 ga teng nusxa yaratadi, shuning uchun jami O(n * 2^n). Nusxalash bepul emas. 20! (2.4 * 10^18) permutatsiyalar soni. Chiqish hajmi o'zi n * 2^(n-1) elementga teng, shuning uchun bundan tezroq bo'lishi mumkin emas."
   - q: "Permutatsiya kodida path.pop() ni chaqirdik, lekin used[i] = false qatorini unutdik. Nima bo'ladi?"
     options:
-      - "Hech narsa: used[] faqat tezlashtirish uchun"
-      - "Faqat oxirgi permutatsiya noto'g'ri chiqadi"
-      - "Cheksiz rekursiya"
-      - "Birinchi permutatsiyadan keyin elementlar band deb qoladi: boshqa tartiblar topilmaydi, natija juda kam"
+      - "Hech narsa bo'lmaydi: used[] massivi faqat tezlashtirish uchun saqlanadi"
+      - "Faqat oxirgi permutatsiya noto'g'ri chiqadi, qolganlarining hammasi joyida"
+      - "Cheksiz rekursiya bo'ladi, chunki path hech qachon n uzunlikka yetib bormaydi"
+      - "Elementlar band bo'lib qoladi va birinchisidan keyingi tartiblar topilmaydi"
     answer: 3
     explain: "used[i] element hozirgi yo'lda bor-yo'qligini bildiradi. Qaytishda uni tiklamasak, o'sha element keyingi shoxlarda ham band qoladi: birinchi to'liq permutatsiyadan keyin hamma used[] true bo'lib qoladi va qolgan shoxlar bo'sh qaytadi. Backtracking invarianti: chaqiruvdan qaytganda holat chaqiruvdan oldingi holatga teng bo'lishi shart. Cheksiz rekursiya bo'lmaydi: path.length har chaqiruvda ortadi."
   - q: "Subset'larning 'har pozitsiyadan keyingisini tanlash' (for i = start; ...) variantida result'ga nusxa qaysi paytda qo'shiladi, include/exclude variantidan farqi nima?"
     options:
-      - "Faqat barglarda; bu variantda barglar yo'q"
-      - "Har chaqiruvda, kirishda: chunki har qismiy yo'l ham subset; daraxtdagi har tugun javob"
-      - "Faqat path.length === n bo'lganda"
-      - "Faqat oxirgi chaqiruvda"
+      - "Faqat barglarda (i === n): include/exclude'dan farqi sikl ishlatilishida xolos"
+      - "Har chaqiruvga kirishda: har bir qismiy yo'lning o'zi ham alohida subset bo'ladi"
+      - "Faqat path.length === n bo'lganda, include/exclude esa har tugunda qo'shadi"
+      - "Faqat oxirgi chaqiruvda: undagi path qolgan barcha subset'larni qamraydi"
     answer: 1
     explain: "for i = start variantida har bir tugun bitta subset (path) ni ifodalaydi, shuning uchun javob tugunga kirganda qo'shiladi va daraxtda 2^n tugun bor. Include/exclude variantida esa javob faqat barglarda (i === n) qo'shiladi, daraxtda 2^(n+1) - 1 tugun bor. Ikki variant bir xil to'plamni boshqa tartibda beradi."
   - q: "n = 10 elementdan permutatsiya generatsiyasi 1 soniya olsa, n = 12 uchun qancha vaqt kutish kerak?"
     options:
-      - "1.2 soniya: n ikkiga oshdi"
-      - "2 soniya"
-      - "132 soniya atrofida: 12!/10! = 132 marta ko'p"
-      - "100 soniya atrofida: n^2"
+      - "1.2 soniya atrofida: n atigi ikkiga, ya'ni 20% ga oshdi"
+      - "4 soniya atrofida: har bir yangi element vaqtni 2 marta oshiradi"
+      - "132 soniya atrofida, chunki 12!/10! = 132 marta ko'proq ish"
+      - "1.44 soniya atrofida: vaqt n^2 ga mutanosib ravishda o'sadi"
     answer: 2
     explain: "Permutatsiyalar soni n!: 10! = 3 628 800, 12! = 479 001 600, nisbat 12 * 11 = 132. Ish bargdagi nusxalash va tugunlar soniga mutanosib, shuning uchun 132 marta o'sadi. Faktorial o'sish n = 12 da juda tez: backtracking yordamida ham n 10-12 dan oshgan to'liq permutatsiya generatsiyasi amaliy emas, buning o'rniga qidiruvni kesish (35-dars) kerak."
 task:

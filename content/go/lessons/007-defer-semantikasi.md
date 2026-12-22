@@ -40,26 +40,26 @@ quiz:
     explain: "return avval result ni 6 ga o'rnatadi, keyin deferred funksiya ishlaydi va result ni 42 ga ko'paytiradi. Spetsifikatsiyaning o'z misoli: f 42 qaytaradi."
   - q: "t := Trip{Km: 10}; defer t.Summary() (value receiver); defer t.SummaryPtr() (pointer receiver); t.Km = 250. Funksiya tugaganda Summary va SummaryPtr nimani ko'rsatadi?"
     options:
-      - "Ikkalasi ham 250"
-      - "Ikkalasi ham 10"
-      - "Summary 250, SummaryPtr 10"
-      - "Summary 10 (receiver nusxasi defer paytida olingan), SummaryPtr 250 (pointer defer paytida olingan, qiymat keyin o'qiladi)"
+      - "Ikkalasi ham 250, chunki deferred chaqiruvlar t ni funksiya oxirida o'qiydi"
+      - "Ikkalasi ham 10, chunki receiver ham, uning maydonlari ham defer paytida qotadi"
+      - "Summary 250, SummaryPtr 10: pointer eski qiymatni saqlaydi"
+      - "Summary 10 (nusxa defer paytida olingan), SummaryPtr 250 (pointer orqali)"
     answer: 3
     explain: "Deferred chaqiruvda receiver ham argument kabi defer paytida baholanadi. Value receiver uchun bu t ning nusxasi (Km=10), pointer receiver uchun &t, uning orqali o'qiyotganda esa joriy qiymat (250) ko'rinadi. Bu 100 Go Mistakes #47 mavzusi."
   - q: "Deferred funksiya ichida `r := helper()` yozilgan, helper esa `return recover()`. Panic paytida r nima bo'ladi?"
     options:
-      - "Panic qiymati, chunki recover deferred funksiya doirasida chaqirilgan"
-      - "nil: recover deferred funksiyaning o'zi tomonidan to'g'ridan-to'g'ri chaqirilmagan, panic davom etadi"
-      - "Run-time panic: recover faqat main'da ishlaydi"
-      - "Kompilyatsiya xatosi: recover'ni boshqa funksiyaga o'tkazib bo'lmaydi"
+      - "Panic qiymati, chunki recover deferred funksiya ishlayotgan paytda chaqirilgan"
+      - "nil: recover'ni deferred funksiyaning o'zi chaqirmagan, panic davom etadi"
+      - "Run-time panic: recover'ni yordamchi funksiyadan chaqirish taqiqlangan"
+      - "Kompilyatsiya xatosi: recover'ni boshqa funksiyaga chiqarib bo'lmaydi"
     answer: 1
     explain: "Spetsifikatsiya: recover natijasi nil, agar u deferred funksiya tomonidan to'g'ridan-to'g'ri chaqirilmagan bo'lsa. helper() ichidagi recover deferred funksiyaning o'zi emas. Biz sandbox'da shuni sinadik: panic tashqi recover'gacha davom etdi."
   - q: "processAll tsikl ichida `c := open(id); defer c.Close()` yozadi, 1000 ta id bor. Eng aniq muammo?"
     options:
-      - "Hamma ulanish funksiya oxirigacha ochiq qoladi: Close tsikl iteratsiyasi oxirida emas, funksiya tugaganda chaqiriladi"
-      - "Close hech qachon chaqirilmaydi"
-      - "Faqat oxirgi ulanish yopiladi"
-      - "Kompilyatsiya xatosi: defer tsikl ichida taqiqlangan"
+      - "Ulanishlar funksiya tugaguncha ochiq qoladi, iteratsiya oxirida yopilmaydi"
+      - "Close chaqirilmaydi, chunki c har iteratsiyada yangidan e'lon qilinib yo'qoladi"
+      - "Faqat oxirgisi yopiladi: yangi defer oldingisining o'rnini oladi"
+      - "Kompilyatsiya xatosi: tsikl tanasida defer yozish taqiqlangan"
     answer: 0
     explain: "defer funksiya tugaganda ishlaydi, iteratsiya oxirida emas. 1000 ta ulanish bir vaqtda ochiq turadi, hammasi LIFO tartibida oxirida yopiladi. Yechim: tanani alohida funksiyaga chiqarish (100 Go Mistakes #35)."
 task:

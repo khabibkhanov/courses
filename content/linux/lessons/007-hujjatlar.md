@@ -20,58 +20,58 @@ sources:
 quiz:
   - q: "`ls -l /proc/meminfo` hajmi 0 ko'rsatadi, lekin `cat /proc/meminfo` 54 qator, 1503 bayt matn chiqaradi (`wc -l -c`). Nega?"
     options:
-      - "Fayl buzilgan, `fsck` kerak"
-      - "Fayl siqilgan va `ls` uni noto'g'ri o'qiydi"
-      - "`cat` fayl hajmini o'zi o'ylab topadi"
-      - "Fayl diskda emas: u pseudo-filesystem'da, kernel matnni `read` vaqtida hosil qiladi, shuning uchun inode'dagi hajm 0 va haqiqiy hajm faqat o'qilgach ma'lum"
+      - "Fayl tizimida inode buzilgan: hajm yozuvi yo'qolgan, `fsck` ishga tushirish kerak"
+      - "Fayl diskda siqib saqlanadi: `ls` siqilgan hajmni, `cat` esa ochilganini ko'rsatadi"
+      - "Kernel faylni har 1 soniyada tozalaydi: `ls` aynan bo'sh paytiga to'g'ri kelib qolgan"
+      - "Bu pseudo-filesystem: kernel matnni `read` paytida yasab beradi, inode'dagi hajm 0"
     answer: 3
     explain: "proc(5) `/proc` ni pseudo-filesystem deb ataydi: kernel ma'lumotlariga fayl interfeysi. `stat -f -c %T /proc` bu mashinada `proc` turini beradi. `read(2)` kernel funksiyasini chaqiradi va u joriy holatni matnga yozadi. Shu sabab `stat` hajmi 0, `wc -c` esa o'qilgan baytlarni sanaydi (bu o'lchovda 1503; qiymat har o'qishda o'zgarishi mumkin)."
   - q: "Monitoring skripti `/proc/<pid>/stat` ni `split(' ')` bilan bo'ladi va `Web Content` nomli jarayonda noto'g'ri `utime` oladi. Nima uchun va qanday tuzatiladi?"
     options:
-      - "`comm` maydoni qavs ichida va ichida bo'sh joy yoki qavs bo'lishi mumkin; maydonlarni oxirgi `)` dan keyin boshlab bo'lish kerak"
-      - "`stat` fayli tab bilan ajratilgan, shuning uchun bo'sh joy emas, `\\t` bo'yicha bo'lish kerak"
-      - "`utime` faqat root'ga ko'rinadi"
-      - "Kernel `comm` ni tasodifiy o'zgartiradi, shu sabab fayl yaroqsiz"
+      - "`comm` qavs ichida va unda bo'sh joy bo'lishi mumkin: maydonlarni oxirgi `)` dan keyin bo'lish kerak"
+      - "`stat` maydonlari tab bilan ajratilgan: bo'sh joy o'rniga `\\t` bo'yicha bo'lish kerak"
+      - "`utime` faqat root'ga ko'rsatiladi: skriptni `sudo` bilan ishga tushirish kerak"
+      - "Kernel `comm` ni 16 baytga to'ldiradi: qatorni bo'shliqsiz, pozitsiya bo'yicha kesish kerak"
     answer: 0
     explain: "proc_pid_stat(5): ikkinchi maydon `comm` qavs ichida, 16 baytgacha qisqartiriladi va ichida bo'sh joy yoki `)` bo'lishi mumkin (jarayon o'z nomini o'zgartira oladi). Qolgan maydonlar bo'sh joy bilan ajratilgan, shuning uchun to'g'ri yo'l: birinchi `(` va oxirgi `)` orasini `comm` deb olib, qolganini `)` dan keyin boshlab bo'lish. Mashq aynan shuni talab qiladi."
   - q: "`echo 7 > /sys/class/net/lo/ifindex` root sifatida `Permission denied` berdi. Sabab nima?"
     options:
-      - "Root `/sys` ga yoza olmaydi"
-      - "`/sys` doim faqat o'qish uchun mount qilingan"
-      - "`ifindex` atributi faqat o'qish uchun (`-r--r--r--`): kernel unga yozish usulini (`store`) bermagan va sysfs fayli ruxsat bitlariga muvofiq ochiladi"
-      - "Tarmoq o'chiq"
+      - "Kernel sysfs'da root'ning yozishini ham taqiqlaydi: buning uchun `netlink` kerak"
+      - "`/sys` xavfsizlik uchun `ro` mount qilinadi: avval `rw` qilib qayta mount qilish kerak"
+      - "`ifindex` da `store` usuli yo'q: atribut faqat o'qiladi (`-r--r--r--`)"
+      - "`lo` interfeysi ishlab turibdi: indeksni o'zgartirishdan oldin uni `down` qilish kerak"
     answer: 2
     explain: "k-sysfs: atribut kernel obyektining fayl ko'rinishi; o'qish `show()` metodiga, yozish `store()` metodiga yo'naltiriladi. `ifindex` da `store` yo'q, shuning uchun fayl `-r--r--r--` va yozish rad etiladi. Yozish mumkin atributlar (masalan `mtu`: `-rw-r--r--`) boshqacha. `/sys` o'zi `rw` mount qilingan (bu mashinada `mount` shuni ko'rsatadi)."
   - q: "Ilova tarmoq interfeysining MTU sini `/sys/devices/pci0000:00/0000:00:0a.0/virtio9/net/eth0/mtu` yo'li bilan o'qiydi. Bu nega xavfli?"
     options:
-      - "`mtu` fayli hech qachon mavjud emas"
-      - "Devpath (PCI manzil, `virtio9`) kernel va uskunaga bog'liq ichki tuzilma: boshqa mashina yoki kernel'da boshqacha bo'ladi. Barqaror yo'l: `/sys/class/net/eth0/mtu` (symlink devpath'ga olib boradi) yoki `netlink`/`ip link`"
-      - "`/sys` dan o'qish uchun root kerak"
-      - "Yo'l juda uzun"
+      - "`mtu` atributi devpath ostida bo'lmaydi: u faqat `/proc/net` ichida e'lon qilinadi"
+      - "Devpath mashina va kernel'ga xos, barqaror yo'l esa `/sys/class/net/eth0/mtu` yoki `ip link`"
+      - "`/sys/devices` ni o'qish root talab qiladi: oddiy ilova `/proc` orqali o'qishi kerak"
+      - "Uzun yo'l har safar symlink'larni yechishga majbur qiladi va ilovani sezilarli sekinlatadi"
     answer: 1
     explain: "k-sysfs-rules: qurilma yo'li (devpath) o'sha paytdagi kernel yo'li, ichki driver-core tuzilmasi barqaror deb hisoblanmaydi; sinflash (`/sys/class`, `/sys/bus`, `/sys/block`) esa `/sys/devices` ga symlink'lar ro'yxati. Laboratoriyadagi `eth0` ning haqiqiy devpath'i `pci0000:00/0000:00:0a.0/virtio9/...` bu mashinaga xos; boshqa mashinada boshqacha."
   - q: "Terminalda `man kill` kill(1) ni (jarayonga signal yuboradigan buyruq) ochdi, siz esa C funksiyasi hujjatini qidiryapsiz. Nima qilasiz?"
     options:
-      - "`man 2 kill`: 2-bo'lim system call'lar sahifalarini beradi; bo'lim raqamini aniq ko'rsatish kerak"
-      - "`man -k kill`, chunki `man` bo'limlarni tanlay olmaydi"
-      - "`kill` ni bosh harflar bilan yozish (`man KILL`)"
-      - "Hech narsa, bitta nom bitta sahifa"
+      - "`man 2 kill`: system call'lar bo'limidagi sahifani bo'lim raqami bilan aniq ochaman"
+      - "`man -k kill`: bu buyruq `kill` ning C funksiyasi sahifasini o'zi ochib beradi"
+      - "`man KILL`: bosh harfli nom system call sahifasini buyruqnikidan ajratadi"
+      - "`man kill` dagi sahifaning o'zi yetarli: bitta nom uchun bitta sahifa bo'ladi"
     answer: 0
     explain: "man-pages(7): 1 - foydalanuvchi buyruqlari, 2 - system call'lar, 3 - kutubxona funksiyalari, 4 - maxsus fayllar, 5 - fayl formatlari, 7 - umumiy sharhlar, 8 - tizim boshqaruvi. Bir nom bir necha bo'limda bo'la oladi: bu mashinadagi sahifalarda `kill` ham 1-bo'limda (procps-ng), ham 2-bo'limda (Linux man-pages). Oddiy `man kill` odatda birinchi topilganini ochadi; kerak bo'limni `man 2 kill` yoki `man 7 signal` kabi yozing."
   - q: "Kernel `Documentation/ABI` da interfeys `testing/` ostida turibdi. Skriptingiz unga tayansa bo'ladimi?"
     options:
-      - "Yo'q, `testing/` faqat tajribaviy, hech qachon ishlatilmaydi"
-      - "Ha, u `stable/` bilan bir xil va hech qachon o'zgarmaydi"
-      - "Faqat root'ga ruxsat berilgan"
-      - "Ha, lekin ehtiyotkorlik bilan: README bo'yicha bunday interfeys barqaror deb hisoblanadi va uni buzmaslikka harakat qilinadi (jiddiy xato yoki xavfsizlik muammosi bo'lmasa), ammo yangi imkoniyat qo'shilishi mumkin; kerak bo'lsa hujjatga o'z nomingizni yozib qo'ying"
+      - "Yo'q: `testing/` dagi interfeys tajribaviy, keyingi release'da ogohlantirishsiz o'zgaradi"
+      - "Ha: u `stable/` bilan bir xil kafolatga ega, hech qachon o'zgartirilmaydi va kengaytirilmaydi"
+      - "Yo'q: `testing/` olib tashlanadigan interfeyslar ro'yxati, o'rniga `stable/` kerak"
+      - "Ha, ehtiyot bo'lib: u barqaror hisoblanadi, lekin yangi imkoniyat qo'shilishi mumkin"
     answer: 3
     explain: "ABI/README to'rt darajani tasvirlaydi: `stable/` (kamida 2 yil kafolat, masalan system call'lar), `testing/` (barqaror deb hisoblanadi, yangi imkoniyat qo'shilishi mumkin, o'zgarish bo'lsa e'lon qilinadi), `obsolete/` (olib tashlanadi), `removed/`. sysfs qoidalari esa umumiy ichki tuzilma barqaror emasligini ogohlantiradi, shuning uchun hujjatlangan atribut nomlariga tayaning, yo'llarga emas."
   - q: "`ps -p 1` va `free -k` buyruqlari ma'lumotni qayerdan oladi (real `strace` natijasi bo'yicha)?"
     options:
-      - "Maxsus system call'lar `getproc` va `getmem` dan"
-      - "`/proc` fayllarini oddiy `openat` + `read` bilan o'qiydi: `ps` `/proc/1/stat` va `/proc/<pid>/status` ni, `free` esa `/proc/meminfo` ni"
-      - "Disk keshidagi `/var/lib/ps` fayldan"
-      - "Tarmoqdagi monitoring serveridan"
+      - "Maxsus `getproc` va `getmem` system call'laridan: kernel tayyor jadvalni qaytaradi"
+      - "`/proc` fayllaridan: oddiy `openat` + `read` (`/proc/1/stat`, `/proc/meminfo`)"
+      - "`/var/lib/ps` dagi fayldan: fon xizmati uni har soniyada jarayon ma'lumoti bilan yangilaydi"
+      - "`/sys` dagi qurilma fayllaridan: `ioctl` orqali jarayon va xotira jadvali so'raladi"
     answer: 1
     explain: "Linux'da `ps`, `top`, `free`, `uptime` kabi asboblarning ko'pi `/proc` ni o'qiydigan oddiy dasturlar: alohida system call yo'q. Shu sabab ularning chiqishini o'zingiz ham ko'ra olasiz (`cat /proc/meminfo`) va o'zingizning monitoring skriptingizni yoza olasiz. strace `ps -p 1` ning `/proc/1/stat` ni, `free` ning `/proc/meminfo` ni ochganini ko'rsatdi."
 task:

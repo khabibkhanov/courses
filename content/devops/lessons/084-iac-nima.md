@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Wiki'dagi o'rnatish skripti `mkdir data` va `echo \"queue=telemetry\" >> data/app.conf` dan iborat. Uni ketma-ket uch marta ishga tushirdingiz: ikkinchi va uchinchi marta `mkdir` xato berdi, lekin `app.conf` da uchta bir xil qator paydo bo'ldi. Muammoning ildizi nimada?"
     options:
-      - "Bash `echo` buyrug'i faylga ikki marta yozadi"
-      - "Skript sekin ishlaydi, shuning uchun buyruqlar bir-biriga to'qnashadi"
-      - "Skript joriy holatni tekshirmaydi: u qadamlarni aytadi, natijani emas, shuning uchun takror ishga tushirish natijani o'zgartiradi (idempotent emas)"
-      - "`mkdir` o'rniga `touch` ishlatish kerak edi"
+      - "Bash `echo` buyrug'i qayta ishga tushirishda faylga qatorni ikki martadan yozib qo'yadi"
+      - "Skript sekin ishlaydi, shuning uchun ketma-ket ishga tushirishlar bir-biriga to'qnashadi"
+      - "Skript joriy holatni tekshirmasdan qadamlarni takrorlayveradi, ya'ni u idempotent emas"
+      - "`mkdir` o'rniga `touch` yozilmagani uchun skript katalog xatosidan keyin qayta yozadi"
     answer: 2
     explain: "Idempotent amalda f(f(x)) = f(x): takror ishga tushirish natijani o'zgartirmaydi. Bu skript har ishga tushganda `>>` bilan qator qo'shadi, katalog bor-yo'qligini tekshirmaydi. Tuzatish: `mkdir -p` va qator bor-yo'qligini tekshirib yozish (yoki holatni tavsiflovchi vosita). Tezlik va `echo` ning o'zi sabab emas."
   - q: "Konfiguratsiyada `aws_instance.ingest` bitta, state'da ham shu instance bor, haqiqiy bulutda ham mavjud. `terraform apply` ketma-ket ikki marta ishga tushsa nima bo'ladi?"
     options:
-      - "Ikkala marta ham \"No changes\": Terraform kerakli va haqiqiy holatni solishtiradi va farq yo'q"
-      - "Ikkinchi apply yana bitta instance yaratadi, chunki apply har safar yaratadi"
-      - "Ikkinchi apply instance'ni o'chirib qayta yaratadi"
-      - "Ikkinchi apply xato beradi: resurs allaqachon mavjud"
+      - "Ikkala safar ham \"No changes\": kerakli va haqiqiy holat o'rtasida farq topilmaydi"
+      - "Ikkinchi apply yana bitta instance yaratadi, chunki apply bloklarni bajaradi"
+      - "Ikkinchi apply instance'ni o'chirib, konfiguratsiyadan qaytadan yaratadi"
+      - "Ikkinchi apply xato beradi, chunki bunday resurs bulutda allaqachon mavjud"
     answer: 0
     explain: "Deklarativ vosita buyruqni emas, kerakli holatni bajaradi: config, state va haqiqiy holat solishtiriladi, farq bo'lmasa hech narsa qilinmaydi. Imperativ skript `create instance` ni har safar yangi instance bilan tugatadi (laboratoriyada ko'rdik)."
   - q: "Kimdir konsolda production instance'dan `Role = ingest` tag'ini o'chirdi. Konfiguratsiyada bu tag bor. `terraform plan` nima ko'rsatadi va `apply` nima qiladi?"
     options:
-      - "Plan \"No changes\" ko'rsatadi, chunki Terraform tag'larni tekshirmaydi"
-      - "Plan xato beradi: state buzilgan"
-      - "Apply konfiguratsiyani konsoldagi holatga moslab o'zgartiradi"
-      - "Plan tashqi o'zgarishni (drift) ko'rsatadi, apply esa tag'ni konfiguratsiya bo'yicha qaytaradi"
+      - "\"No changes\": Terraform tag'larni metama'lumot deb bilib, solishtirmaydi"
+      - "Plan xato beradi: state bilan bulut farq qilgani uchun state buzilgan sanaladi"
+      - "Plan farqni ko'rsatib, apply konfiguratsiyani konsoldagi holatga moslaydi"
+      - "Plan drift'ni ko'rsatadi, apply tag'ni konfiguratsiyadan qaytaradi"
     answer: 3
     explain: "Terraform kerakli holat manbai sifatida konfiguratsiyani oladi. Refresh haqiqiy holatni o'qiydi, farq `~ update in-place` bo'lib chiqadi va apply uni tuzatadi. Konsoldagi o'zgarish saqlanishi kerak bo'lsa, uni konfiguratsiyaga yozish kerak."
   - q: "`aws_instance` da faqat `ami` o'zgartirildi va plan `-/+ must be replaced` dedi, `instance_type` o'zgarganda esa `~ update in-place` edi. Nega?"
     options:
-      - "Terraform tasodifan shunday tanlaydi"
-      - "Provider sxemasida ba'zi atributlarni mavjud obyektda o'zgartirib bo'lmaydi (yangi obyekt yaratish kerak); bu immutable yondashuvning resurs darajasidagi ko'rinishi"
-      - "`ami` kattaroq o'zgarish, shuning uchun Terraform ehtiyot bo'lib o'chiradi"
-      - "Bu faqat modeldagi cheklov, real bulutda har o'zgarish joyida bajariladi"
+      - "Terraform har o'zgarish hajmini baholab, kattalarida ehtiyot uchun qayta yaratadi"
+      - "Provider sxemasida ayrim atributlarni mavjud obyektda o'zgartirishning iloji bo'lmaydi"
+      - "`ami` satr, `instance_type` esa ro'yxatdan tanlanadi, satr o'zgarsa qayta yaratiladi"
+      - "Bu modeldagi cheklov: real bulutda har qanday atribut o'zgarishi joyida bajariladi"
     answer: 1
     explain: "Qaysi atributni joyida o'zgartirish mumkinligini provider belgilaydi (bulut API'si imkoniyati). Image almashtirib bo'lmaydigan atribut bo'lsa, yangi obyekt yaratilib eskisi o'chiriladi: mutable serverga SSH qilib yangilash o'rniga immutable yondashuv. Real AWS provider'da ham `ami` o'zgarishi instance'ni almashtiradi."
   - q: "Kechasi CI'da `terraform plan -detailed-exitcode` ishga tushadi va exit kod 2 bilan tugadi. Bu nimani anglatadi?"
     options:
-      - "Plan muvaffaqiyatli hisoblandi va konfiguratsiya bilan haqiqiy holat o'rtasida farq bor (drift yoki qo'llanmagan o'zgarish)"
-      - "Plan xato bilan tugadi, konfiguratsiyada sintaksis xatosi bor"
-      - "Hamma narsa joyida, 2 muvaffaqiyat kodi"
-      - "State qulfi band bo'lgani uchun plan boshlanmadi"
+      - "Plan muvaffaqiyatli va farq bor: drift yoki qo'llanmagan o'zgarish"
+      - "Plan xato bilan tugadi: konfiguratsiya yoki provider'da muammo bor"
+      - "Hamma narsa joyida: 2 kodi o'zgarishsiz muvaffaqiyatni bildiradi"
+      - "State qulfi band bo'lgani uchun plan hisoblanmasdan to'xtab qoldi"
     answer: 0
     explain: "`-detailed-exitcode`: 0 - o'zgarish yo'q, 1 - xato, 2 - o'zgarishlar bor (real Terraform 1.17.3 da shu tartibda tekshirildi). Kechalik drift detection shu kodga tayanadi: 2 bo'lsa jamoaga xabar ketadi."
   - q: "Qaysi vazifa uchun Terraform kabi deklarativ vosita yomon tanlov?"
     options:
-      - "Yangi region uchun VPC, subnet va xavfsizlik guruhlarini yaratish"
-      - "Staging va production'dagi bir xil tarmoq topologiyasini saqlash"
-      - "Instance tipini kod review orqali o'zgartirish"
-      - "Bir martalik ma'lumotlar migratsiyasi: jadvaldagi 40 million qatorni yangi formatga o'tkazish"
+      - "Yangi region uchun VPC, subnet va security group'larni noldan yaratish"
+      - "Staging va production'da bir xil tarmoq topologiyasini doimiy saqlash"
+      - "Instance tipini code review orqali o'zgartirib, tarixini Git'da saqlash"
+      - "Jadvaldagi 40 million qatorni bir marta yangi formatga o'tkazish"
     answer: 3
     explain: "Migratsiya holat emas, tartiblangan qadamlar ketma-ketligi (imperativ, bir martalik, qaytarib bo'lmaydi). Deklarativ vosita uzoq yashaydigan resurslarning kerakli holatini tavsiflashga mos. Migratsiyalar 41-darsda ko'rilgan."
 task:

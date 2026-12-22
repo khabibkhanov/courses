@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Jadvalda dead tuple'lar to'planib bormoqda, autovacuum ishlayapti va jadvalni muntazam VACUUM qilayapti, lekin n_dead_tup kamaymayapti. Eng ehtimolli sabab?"
     options:
-      - "autovacuum_naptime juda katta"
-      - "Eski snapshot (uzoq tranzaksiya, replikadan hot_standby_feedback, replication slot yoki prepared tranzaksiya) tozalash gorizontini ushlab turibdi: VACUUM dead tuple'larni hali ko'rinishi mumkin deb hisoblaydi"
-      - "Dead tuple'lar faqat ANALYZE bilan o'chadi"
-      - "autovacuum_max_workers ni oshirish kerak, shunda dead tuple'lar o'chadi"
+      - "autovacuum_naptime juda katta, shuning uchun har o'tish dead tuple'lardan orqada qoladi"
+      - "Eski snapshot, slot yoki prepared tranzaksiya tozalash gorizontini orqada ushlab turibdi"
+      - "Oddiy VACUUM dead tuple'ni faqat belgilaydi, ular ANALYZE bajarilgandagina o'chadi"
+      - "autovacuum_max_workers kichik, shuning uchun bitta worker topilgan tuple'ni o'chira olmaydi"
     answer: 1
     explain: "VACUUM faqat hamma snapshot'lar uchun ko'rinmas bo'lgan versiyalarni o'chiradi. Eng eski xmin gorizontini ushlab turuvchi manbalar: uzoq transaction, replikaning hot_standby_feedback'i, replication slot'ning xmin'i va prepared transaction. Worker sonini oshirish bu holatni o'zgartirmaydi: tozalash ishi bajariladi, lekin hech narsa o'chirilmaydi."
   - q: "Default'lar bilan (vacuum_cost_limit 200, autovacuum_vacuum_cost_delay 2ms, page_dirty 20) bitta autovacuum worker nazariy jihatdan sekundiga ko'pi bilan nechta sahifani 'dirty' qila oladi?"
@@ -25,39 +25,39 @@ quiz:
       - "200 ta"
       - "500 ta"
       - "50 000 ta"
-      - "5000 ta: sekundiga 500 ta sleep, har safar 200 cost, dirty sahifa 20 cost, ya'ni 100 000 / 20"
+      - "5000 ta"
     answer: 3
     explain: "Delay 2 ms, ya'ni sekundiga 500 ta tsikl. Har tsiklda 200 cost sarflanadi: 500 * 200 = 100 000 cost/s. Dirty sahifa 20 cost turadi, demak 5000 sahifa/s, 8 KB sahifada bu 39 MB/s ga yaqin. Miss (2) uchun 50 000 sahifa/s, hit (1) uchun 100 000. Katta jadvalda bu tez emas."
   - q: "autovacuum_vacuum_cost_limit = -1 va vacuum_cost_limit = 200. 3 ta worker bir vaqtda ishlayapti. Har worker qancha cost limit oladi?"
     options:
-      - "Limit worker'lar orasida proporsional taqsimlanadi: yig'indi 200 dan oshmaydi, shuning uchun har biri 67 ga yaqin"
-      - "Har worker 200 oladi"
-      - "Har worker 600 oladi"
-      - "Worker'larda cost limit yo'q"
+      - "Limit bo'linadi: har bir worker'ga 67 ga yaqin tegadi"
+      - "Har worker to'liq 200 oladi, yig'indi esa 600 ga yetib boradi"
+      - "Har worker 600 oladi, chunki limit worker soniga ko'paytiriladi"
+      - "-1 bo'lgani uchun worker'larda cost limit umuman qo'llanmaydi"
     answer: 0
     explain: "Hujjat: qiymat ishlayotgan worker'lar orasida taqsimlanadi, shunda hammaning limiti yig'indisi oshmaydi. Shuning uchun worker sonini oshirish umumiy tezlikni oshirmaydi, faqat parallel ishlashni beradi. Jadval darajasida o'zining cost parametrlari berilgan jadval taqsimotga qatnashmaydi."
   - q: "Katta (100 GB) jadvalda bitta VACUUM juda sekin tugayapti, indekslari ko'p. Qaysi sozlash va opsiya aniq yordam beradi?"
     options:
-      - "autovacuum_naptime ni 1 soniyaga tushirish"
-      - "vacuum_cost_page_hit ni 0 qilish"
-      - "VACUUM (PARALLEL n) va maintenance_work_mem: indekslarni parallel tozalash, TID store'ni kattaroq qilib indeks o'tishlarini kamaytirish (19 da autovacuum uchun ham autovacuum_max_parallel_workers)"
-      - "fillfactor ni 100 qilish"
+      - "autovacuum_naptime'ni 1 soniyaga tushirib, vacuum'ni tez-tez uyg'otish"
+      - "`vacuum_cost_page_hit`'ni 0 qilib, indeks o'qishlarini to'xtatish"
+      - "`VACUUM (PARALLEL n)` va `maintenance_work_mem`'ni oshirish"
+      - "Fillfactor'ni 100 qilib, joriy VACUUM o'qiydigan hajmni kamaytirish"
     answer: 2
     explain: "Indekslarni tozalash VACUUM'ning katta qismi. PARALLEL opsiyasi indekslarni alohida worker'larda qayta ishlaydi (kamida ikkita indeks kerak). Katta TID store dead tuple'larni bir o'tishda sig'dirib, indekslarni bir necha marta o'qishdan saqlaydi. 19 da autovacuum_max_parallel_workers bilan parallel autovacuum mumkin, default 0."
   - q: "Faqat INSERT qilinadigan katta log jadvalida avvalgi PostgreSQL'larda autovacuum kam ishga tushardi va bir kuni ulkan aggressive vacuum kelardi. Hozir bunga qarshi qaysi mexanizm bor?"
     options:
-      - "Insert threshold va insert scale factor: faqat INSERT bo'lgan jadval ham unfrozen sahifalar to'planganda vacuum olib, tuple'larni oldindan freeze qiladi"
-      - "Hech narsa: INSERT'li jadvalga VACUUM kerak emas"
-      - "Server jadvalni avtomatik partition qiladi"
-      - "ANALYZE avtomatik freeze qiladi"
+      - "Insert threshold bo'yicha vacuum: unfrozen sahifalar to'planganda tuple'lar oldindan freeze qilinadi"
+      - "Bunday mexanizm yo'q: INSERT-only jadvalda dead tuple bo'lmagani uchun vacuum shart emas"
+      - "Server katta log jadvalini avtomatik partition qiladi va har qismini alohida freeze qiladi"
+      - "Autoanalyze jadval statistikasini yig'ayotganda sahifalardagi tuple'larni freeze qiladi"
     answer: 0
     explain: "autovacuum_vacuum_insert_threshold va insert_scale_factor (31-dars) insert-only jadvalni vaqtida VACUUM'ga olib keladi. VACUUM esa sahifalarni all-visible va (imkon bo'lsa) all-frozen qiladi, bu index-only scan va keyingi aggressive vacuum ishini kamaytiradi (32-dars)."
   - q: "Kichik, lekin sekundiga yuzlab marta yangilanadigan queue jadvali (hajmi bir necha MB). Qaysi yondashuv to'g'ri?"
     options:
-      - "Global autovacuum_naptime ni 1 soniya qilish va hamma jadvalga bir xil agressiv sozlama berish"
-      - "Faqat shu jadval uchun scale_factor ni 0 ga yaqin, threshold ni kichik va cost_delay ni 0 yoki juda kichik qilib, tez-tez qisqa vacuum olish; uzoq tranzaksiyalarni oldini olish"
-      - "Autovacuum'ni o'chirib, haftada bir marta VACUUM FULL qilish"
-      - "fillfactor ni 10 qilish"
+      - "Global `autovacuum_naptime`'ni 1 soniya qilib, hamma jadvalga bir xil agressiv sozlama berish"
+      - "Shu jadvalga past scale_factor, threshold va cost_delay berish, uzoq tranzaksiyalarni yo'qotish"
+      - "Shu jadvalda autovacuum'ni o'chirib, bloat'ni haftada bir marta VACUUM FULL bilan yig'ishtirish"
+      - "Shu jadval fillfactor'ini 10 qilish: HOT dead tuple'larni hal qiladi, vacuum sozlash shart emas"
     answer: 1
     explain: "Queue jadvalda qiyinchilik hajmda emas, tozalash chastotasida: dead tuple tez to'planadi. Jadval darajasidagi sozlamalar (scale_factor 0 yoki juda kichik, threshold bir necha ming, cost_delay 0) vacuum'ni tez-tez va tez bajaradi. Eng muhimi uzoq tranzaksiyalar yo'qligi: ular gorizontni ushlab, hamma sozlamani befoyda qiladi."
 task:

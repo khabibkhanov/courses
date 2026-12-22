@@ -16,10 +16,10 @@
     {
       "q": "Bitta C dasturi 64-bitli Linux da sizeof(long) uchun 8, brauzerdagi muharrirda esa 4 chiqardi. Buning sababi nima?",
       "options": [
-        "Brauzerdagi kompilyator C standartini buzadi",
-        "Brauzerda optimizatsiya o'chirilgan",
-        "long ning o'lchami brauzer xotirasiga qarab dinamik tanlanadi",
-        "Platformalar turli data model ishlatadi: Linux x86-64 da LP64, wasm32 da ILP32"
+        "Brauzerdagi kompilyator C standartidagi long talabini buzib yuboradi",
+        "Brauzerda optimizatsiya o'chirilgani uchun long qisqartirib kompilyatsiya qilinadi",
+        "long o'lchami dastur ishlayotganda bo'sh xotira miqdoriga qarab dinamik tanlanadi",
+        "Platformalar data model i turlicha: Linux x86-64 da LP64, wasm32 da ILP32"
       ],
       "answer": 3,
       "why": "Standart long uchun faqat kamida 32 bitni kafolatlaydi. Aniq o'lcham data model ga bog'liq: LP64 da 64 bit, ILP32 (wasm32) da 32 bit. Ikkalasi ham standartga mos."
@@ -45,21 +45,21 @@
     {
       "q": "FLT_EPSILON nimani bildiradi va float uchun u qanday hisoblanadi?",
       "options": [
-        "1.0 bilan undan keyingi eng yaqin float orasidagi farq: 2⁻²³, chunki kasr maydoni 23 bit",
-        "Eng kichik musbat float: 2⁻¹²⁶",
-        "Har qanday ikki qo'shni float orasidagi doimiy masofa: 2⁻²⁴",
-        "float ga sig'adigan ma'noli o'nlik raqamlar soni: 7"
+        "1.0 va undan keyingi float orasidagi farq, ya'ni 2⁻²³",
+        "Eng kichik musbat normal float qiymati bo'lib, u 2⁻¹²⁶ ga teng",
+        "Istalgan ikki qo'shni float orasidagi doimiy masofa, ya'ni 2⁻²⁴",
+        "float ga aniq sig'adigan ma'noli o'nlik raqamlar soni, ya'ni 7"
       ],
       "answer": 0,
-      "why": "1.0 dan keyingi float mantissaning oxirgi bitini o'zgartiradi: 1 + 2⁻²³. Qo'shni float lar orasidagi masofa doimiy emas, son kattalashgani sari oshadi."
+      "why": "1.0 dan keyingi float mantissaning oxirgi bitini o'zgartiradi (kasr maydoni 23 bit): 1 + 2⁻²³. Qo'shni float lar orasidagi masofa doimiy emas, son kattalashgani sari oshadi."
     },
     {
       "q": "16 777 217 butun sonini float o'zgaruvchiga yozsak nima bo'ladi?",
       "options": [
-        "Aniq saqlanadi, chunki float 3.4·10³⁸ gacha sonlarni saqlaydi",
-        "Dastur overflow bilan to'xtaydi",
-        "Eng yaqin ifodalanadigan qiymatga yaxlitlanadi, chunki 2²⁴ dan keyin qo'shni float lar orasidagi masofa 2",
-        "Manfiy songa aylanadi"
+        "Aniq saqlanadi, chunki float 3.4·10³⁸ gacha har qanday butun sonni saqlaydi",
+        "Dastur overflow xatosi bilan to'xtaydi, chunki float da atigi 24 bit aniqlik bor",
+        "Eng yaqin float ga yaxlitlanadi, chunki 2²⁴ dan keyin qadam 2 ga teng",
+        "Manfiy songa aylanib qoladi, chunki qiymat 24 bitdan oshib, ishora bitiga o'tadi"
       ],
       "answer": 2,
       "why": "float aniqligi 24 bit. 2²⁴ = 16 777 216 dan keyin faqat juft sonlar ifodalanadi, toq 16 777 217 yaqin qo'shniga yaxlitlanadi. Katta diapazon katta aniqlikni anglatmaydi."
@@ -73,13 +73,13 @@
     {
       "q": "Rasm fayli baytlarini 0 ... 255 qiymatlar sifatida qayta ishlamoqchisiz. Nega oddiy char o'rniga unsigned char tavsiya qilinadi?",
       "options": [
-        "Oddiy char ning signedness i implementation ga bog'liq va x86-64 hamda wasm32 da u signed, ya'ni 200 qiymat -56 bo'lib o'qiladi",
-        "unsigned char 2 bayt, shuning uchun ko'proq qiymat sig'adi",
-        "Oddiy char faqat ASCII harflarni saqlay oladi",
-        "unsigned char tezroq ishlaydi"
+        "`char` signed bo'lishi mumkin, unda 200 qiymati -56 sifatida o'qilib qolishi mumkin",
+        "`unsigned char` 2 bayt joy oladi, shuning uchun unga 255 gacha qiymat sig'adi",
+        "Oddiy `char` standart bo'yicha 0 dan 127 gacha ASCII belgilarni saqlaydi xolos",
+        "`unsigned char` bilan protsessor baytlarni ancha tezroq qayta ishlaydi"
       ],
       "answer": 0,
-      "why": "sizeof(char) doim 1, lekin oddiy char signed yoki unsigned ekanini platforma tanlaydi. Signed bo'lsa 128 dan katta baytlar manfiy son sifatida o'qiladi."
+      "why": "sizeof(char) doim 1, lekin oddiy char signed yoki unsigned ekanini platforma tanlaydi (x86-64 va wasm32 da signed). Signed bo'lsa 127 dan katta baytlar manfiy son sifatida o'qiladi."
     }
   ]
 }

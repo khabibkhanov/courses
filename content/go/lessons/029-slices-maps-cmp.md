@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`slices.SortFunc(rs, func(a, b Reading) int { if a.Fuel <= b.Fuel { return -1 }; return 1 })`. Bu taqqoslash funksiyasi bilan nima noto'g'ri?"
     options:
-      - "Hech narsa: `-1` va `1` yetarli"
-      - "Teng elementlar uchun ham `-1` qaytaradi: `cmp` strict weak ordering bo'lishi va teng/solishtirib bo'lmaydigan elementlar uchun `0` qaytarishi kerak; aks holda natija noto'g'ri bo'lishi mumkin"
-      - "`int` qaytarish mumkin emas, `bool` kerak"
-      - "`SortFunc` faqat `cmp.Ordered` tiplar bilan ishlaydi"
+      - "Hech narsa: saralash uchun `-1` va `1` yetarli, chunki tenglik natijaga ta'sir qilmaydi"
+      - "Teng elementlarda ham `-1` qaytadi: `0` yo'q, strict weak ordering buziladi"
+      - "`cmp` funksiyasi `int` emas, `bool` qaytarishi kerak, xuddi `sort.Slice` dagi `less` kabi"
+      - "`SortFunc` faqat `cmp.Ordered` tiplar bilan ishlaydi, `Reading` mos emas"
     answer: 1
     explain: "Hujjat: `cmp(a, b)` a < b bo'lsa manfiy, a > b bo'lsa musbat, a == b yoki taqqoslanmaydigan bo'lsa nol qaytarishi va strict weak ordering bo'lishi kerak. `<=` bilan `-1` qaytarish `a == b` holatida ham `cmp(a,b) < 0` va `cmp(b,a) < 0` beradi, ya'ni tartib shartlari buziladi."
   - q: "`raw := []string{\"a\",\"a\",\"b\",\"a\",\"a\"}; c := slices.Compact(raw)`. `c` va `raw` nima bo'ladi (Go 1.24.7)?"
     options:
-      - "`c = [a b a]`, `raw` o'zgarmaydi"
-      - "`c = [a b]`, `raw` o'zgarmaydi"
-      - "`c = [a b]`, `raw = [a b]`"
-      - "`c = [a b a]`; `raw` ham o'zgaradi: `[a b a \"\" \"\"]` (oxirgi elementlar nolga tenglanadi)"
+      - "`c = [a b a]`, `raw = [a a b a a]` qoladi"
+      - "`c = [a b]`, `raw = [a a b a a]` qoladi"
+      - "`c = [a b]`, `raw = [a b \"\" \"\" \"\"]`"
+      - "`c = [a b a]`, `raw = [a b a \"\" \"\"]`"
     answer: 3
     explain: "`Compact` faqat yonma-yon takrorlarni olib tashlaydi (uchinchi `a` birinchi `a` bilan yonma-yon emas) va asl slice'ni o'zgartiradi; hujjat: yangi uzunlik va asl uzunlik oralig'idagi elementlar nolga tenglanadi. Asl ma'lumot kerak bo'lsa avval `slices.Clone`."
   - q: "`cmp.Compare(math.NaN(), 1)` va `cmp.Compare(math.NaN(), math.NaN())` natijasi?"
     options:
-      - "`-1` va `0`: NaN har qanday NaN bo'lmagan qiymatdan kichik hisoblanadi va NaN'ga teng"
-      - "`0` va `0`"
-      - "`1` va `1`"
-      - "Panic: NaN solishtirib bo'lmaydi"
+      - "`-1` va `0`: NaN oddiy sondan kichik, NaN'ga esa teng"
+      - "`0` va `0`: NaN istalgan qiymatga teng deb olinadi"
+      - "`1` va `1`: NaN istalgan qiymatdan katta deb olinadi"
+      - "Panic: NaN qiymatlarni solishtirib bo'lmaydi"
     answer: 0
     explain: "`cmp` hujjati: floating-point uchun NaN har qanday NaN bo'lmagan qiymatdan kichik, NaN NaN'ga teng, -0.0 esa 0.0'ga teng. Shu sababli `slices.Sort` NaN'larni boshiga qo'yadi. Oddiy `<` operatori esa NaN bilan doim `false` beradi."
   - q: "`slices.Max([]float64{1, math.NaN(), 3})` nima qaytaradi?"
     options:
-      - "`3`"
-      - "`1`"
-      - "`NaN`: floating-point uchun `Max` NaN'ni tarqatadi (har qanday NaN natijani NaN qiladi)"
-      - "Panic"
+      - "`3`: `Max` NaN'ni o'tkazib yuborib, eng katta sonni oladi"
+      - "`1`: NaN'ga yetgach, `Max` qidirishni shu yerda to'xtatadi"
+      - "`NaN`: `Max` har qanday NaN'ni natijaga tarqatadi"
+      - "Panic: NaN bilan `Max` ishlamaydi"
     answer: 2
     explain: "Hujjat: `Max` bo'sh slice'da panic beradi, floating-point uchun esa NaN'larni propagate qiladi: xohlagan NaN natijani NaN qiladi. Oddiy sikl `if x > max` NaN'ni jimgina o'tkazib yuborar edi, shuning uchun bu xatti-harakat farqini bilish kerak."
   - q: "Go 1.24 da `keys := maps.Keys(m); sort.Strings(keys)` yozildi. Natija?"
     options:
-      - "Ishlaydi: `maps.Keys` kalitlar slice'ini qaytaradi"
-      - "Ishlaydi, lekin tartib kafolatlanmaydi"
-      - "Kompilyatsiya xatosi: `maps.Keys` Go 1.23 dan `iter.Seq[K]` qaytaradi, `[]string` emas; `slices.Sorted(maps.Keys(m))` kerak"
-      - "Run-time panic"
+      - "Ishlaydi: `maps.Keys` kalitlar slice'ini qaytaradi va `sort.Strings` uni joyida saralaydi"
+      - "Ishlaydi, lekin saralangan tartib `m` da saqlanib qolmaydi"
+      - "Kompilyatsiya xatosi: `maps.Keys` `iter.Seq[K]` qaytaradi, slice emas"
+      - "Run-time panic: `sort.Strings` iterator'ni yoya olmaydi"
     answer: 2
     explain: "Standart `maps.Keys` Go 1.23 da iterator qaytaradigan qilib kiritilgan (api/go1.23.txt). `sort.Strings` `[]string` kutadi. To'g'ri yozuv: `slices.Sorted(maps.Keys(m))`. Eski `golang.org/x/exp/maps` versiyasi slice qaytarar edi, shuning uchun eski kod ko'chirilganda shu xato uchraydi."
   - q: "`ids := []string{\"T-1\",\"T-2\",\"T-5\",\"T-9\"}`. `slices.BinarySearch(ids, \"T-4\")` nima qaytaradi?"
     options:
-      - "`-1, false`"
-      - "`0, false`"
-      - "`2, false`: topilmadi, lekin saralash tartibida `T-4` turishi kerak bo'lgan pozitsiya"
-      - "`2, true`"
+      - "`-1, false`: topilmagan element uchun manfiy indeks"
+      - "`0, false`: topilmasa indeks zero value bo'lib qoladi"
+      - "`2, false`: `T-4` turishi kerak bo'lgan joy"
+      - "`2, true`: eng yaqin element topildi"
     answer: 2
     explain: "Hujjat: `BinarySearch` target topilgan eng kichik indeksni yoki saralash tartibida turishi kerak bo'lgan pozitsiyani qaytaradi, va topildi-topilmadi `bool`i bilan. `-1` qaytarmaydi. Slice o'sish tartibida saralangan bo'lishi shart; saralanmagan slice'da natija ma'nosiz."
 task:

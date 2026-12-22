@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "Dastur 10000 ta 1000 baytlik blok oldi (RSS 11740 kB), so'ng 9999 tasini free qildi, lekin oxirgisi tirik qoldi. RSS 11740 kB bo'lib qolaveradi. `malloc_trim(0)` dan keyin esa 1908 kB. Nega free RSS'ni tushirmadi?"
     options:
-      - "free() bloklarni allocator'ning bo'sh ro'yxatiga qaytaradi, yadroga emas; heap tepasida tirik blok turgani uchun brk'ni qisqartirib bo'lmaydi. malloc_trim ichki bo'sh sahifalarni madvise(MADV_DONTNEED) bilan qaytaradi"
-      - "Yadro RSS'ni faqat jarayon tugaganda yangilaydi"
-      - "Dastur xotira oqizgan (leak), shuning uchun RSS tushmaydi"
-      - "malloc_trim bloklarni ma'lumotlarini nollaydi, shuning uchun RSS tushadi"
+      - "`free()` blokni allocator'ga qaytaradi, tepadagi tirik blok `brk` ni to'sadi"
+      - "Yadro RSS hisobini kechiktiradi va uni keyingi system call paytida yangilaydi"
+      - "9999 ta blok aslida bo'shamagan: oxirgi tirik blok ularni leak qilib turibdi"
+      - "`malloc_trim` tirik blokni heap boshiga ko'chirib, qolgan qismni kesib tashlaydi"
     answer: 0
     explain: "free() yadro chaqiruvi emas, u blokni allocator'ning bo'sh ro'yxatiga qo'yadi (mallinfo2'da fordblks 10123248 bayt bo'sh, uordblks 14352 band). brk faqat tepadagi bo'sh qismni qaytara oladi, tepada esa tirik blok turibdi. `strace` malloc_trim(0) da `madvise(..., 10067968, MADV_DONTNEED)` ni ko'rsatdi: sahifalar qaytdi, manzil esa heap'ga tegishli bo'lib qoldi."
   - q: "`strace` da `malloc(131000)` faqat `brk` chaqirdi, `malloc(200000)` esa `mmap(NULL, 200704, ...)` chaqirdi. Nega aynan 200704 bayt va nega har xil yo'l?"
     options:
-      - "Yadro har doim 200000 ni 200704 ga yaxlitlaydi, malloc'dan qat'i nazar"
-      - "131000 qattiq diskka yoziladi, 200000 esa RAM'da qoladi"
-      - "200000 bayt boshlang'ich threshold (128 KiB = 131072) dan katta, shuning uchun alohida mmap; uzunlik 200000 + 16 bayt sarlavha, sahifaga (4096) yaxlitlanib 49 sahifa, ya'ni 200704"
-      - "131000 ni kichik deb hisoblanadi, chunki malloc faqat 100000 bayt gacha brk ishlatadi"
+      - "Kernel 200000 ni har doim o'zicha yaxlitlaydi, `malloc` yo'l tanlamaydi"
+      - "131000 baytli blok diskdagi swap'ga, 200000 baytlisi esa RAM'ga ajratiladi"
+      - "128 KiB dan katta: `mmap`, sarlavha bilan 49 sahifa bo'ladi"
+      - "`brk` 100000 baytgacha ishlaydi, 131000 esa keshdan olingani uchun istisno"
     answer: 2
     explain: "Chegara 131072 bayt: 131000 undan kichik, shuning uchun heap'dan beriladi (brk bilan heap kengaydi). 200000 + 16 = 200016 bayt, 4096 ga bo'lganda 48.8, ya'ni 49 sahifa = 200704 bayt. Qaytgan pointer mmap manzilidan 0x10 (16) bayt keyin: malloc(200000)=0x7fcd840aa010, mmap esa 0x7fcd840aa000."
   - q: "`malloc(1 MiB)` birinchi marta mmap qildi, `free` esa munmap qildi. Ikkinchi `malloc(1 MiB)` brk bilan heap'dan berildi, uchinchisida hech qanday syscall bo'lmadi. Nima o'zgardi?"
     options:
-      - "Yadro mmap'ni o'chirib qo'ydi"
-      - "malloc ikkinchi chaqiruvda heap'ga o'tishni tasodifiy tanlaydi"
-      - "RLIMIT_DATA tugadi"
-      - "Dinamik threshold: mmap qilingan blok free qilinganda glibc threshold'ni shu blok o'lchamiga ko'taradi (va trim threshold'ni uning ikki baravariga), keyingi shunday so'rovlar heap'dan beriladi"
+      - "Kernel bir marta `munmap` qilgan jarayonga qayta `mmap` bermaydi"
+      - "glibc har ikkinchi katta so'rovni navbat bilan heap'dan beradi"
+      - "`RLIMIT_DATA` tugagani uchun allocator `mmap` yo'lidan butunlay voz kechgan"
+      - "`free` dan keyin dinamik mmap threshold blok o'lchamiga ko'tarilgan"
     answer: 3
     explain: "mallopt(3): threshold'dan katta va DEFAULT_MMAP_THRESHOLD_MAX'dan kichik (64 bitda 4*1024*1024*sizeof(long)) blok free qilinsa, threshold yuqoriga suriladi, trim threshold esa uning ikki baravariga. Uchinchi so'rov heap'da qolgan bo'sh joydan berildi, shuning uchun syscall chiqmadi. M_MMAP_THRESHOLD yoki boshqa tegishli parametr qo'lda berilsa, bu moslashuv o'chadi."
   - q: "Heap'da 5000 ta 1000 baytlik teshik bor (jami 5 MB bo'sh). Dastur 40 ta 100000 baytlik blok so'radi: heap yana 3.98 MB o'sdi, bo'sh joy esa deyarli kamaymadi (5.09 MB dan 5.06 MB ga). Bu nima?"
     options:
-      - "Tashqi fragmentation: bo'sh joy yetarli, lekin bo'laklarga bo'lingan, hech bir teshik 100000 baytga sig'maydi, shuning uchun allocator heap'ni kengaytirdi"
-      - "Ichki fragmentation: har blok sarlavhasi 100000 bayt"
-      - "Xotira oqishi: free qilingan teshiklar yadroga qaytib ketgan"
-      - "Page cache heap'ni to'ldirgan"
+      - "Tashqi fragmentation: hech bir teshikka 100000 bayt sig'maydi"
+      - "Ichki fragmentation: har blokning sarlavhasi teshikni to'ldiradi"
+      - "Xotira oqishi: `free` qilingan teshiklar qayta ishlatib bo'lmaydi"
+      - "Teshiklar allaqachon yadroga qaytgan, `fordblks` eski qiymatda"
     answer: 0
     explain: "Jami bo'sh 5089888 bayt, lekin bo'sh bloklarning aksariyati 1008 baytlik teshik, tepada esa bor-yo'g'i 51312 bayt qoldiq (boshlang'ich fordblks). 100000 baytlik so'rov uchun hech biri yetmaydi, teshiklar yonma-yon emas (orasida tirik bloklar), coalescing ularni birlashtira olmaydi. Natija: arena 10137600 dan 14118912 bayt gacha o'sdi (3981312 bayt), bo'sh 5064928 bayt bo'lib qoldi."
   - q: "40 thread malloc qildi. malloc_info 32 arena ko'rsatdi (mashinada 4 CPU), VmSize 2362164 kB, VmRSS esa 2264 kB. `MALLOC_ARENA_MAX=1` bilan VmSize 330548 kB. Qaysi xulosa to'g'ri?"
     options:
-      - "RSS 2.3 GB, chunki VmSize xotira sarfini aniq ko'rsatadi"
-      - "Arena'lar sonini cheklash faqat tezlikni oshiradi, xotiraga ta'sir qilmaydi"
-      - "Har arena 64 MiB manzil maydonini oldindan zahiralaydi (VmSize o'sadi), jismoniy xotira (RSS) esa faqat tegilgan sahifalar uchun; haqiqiy xavf shundaki, bir arena'da bo'shagan xotira boshqa thread'ga ketmaydi, ko'p arena esa ko'proq RSS beradi"
-      - "Arena'lar faqat thread soni 32 dan oshganda yaratiladi"
+      - "RSS ham aslida 2.3 GB: `VmRSS` thread arena'larini sanamaydi"
+      - "Arena soni faqat lock raqobatiga ta'sir qiladi, `VmSize` ga emas"
+      - "Arena'lar manzil zahiralaydi: `VmSize` katta, RSS tegilgan sahifalar"
+      - "Har arena 64 MiB RAM'ni darhol band qiladi, `VmRSS` esa kechikib o'sadi"
     answer: 2
     explain: "Maps'da thread arena'si 64 MiB chegarasiga tekislangan hudud: boshida kichik rw-p qismi (0x21000), qolgani ---p (zahira). VmSize shuning uchun katta, RSS esa kichik. MALLOC_ARENA_MAX=1 VmSize'ni 2362164 dan 330548 kB gacha tushirdi, lekin barcha thread'lar bitta mutex uchun bahslashadi. Konteyner limiti va RSS uchun muhimi: har arena o'z bo'sh ro'yxatini ushlab turadi."
   - q: "Servisda `mallinfo2` ko'rsatdi: uordblks 800 MB, fordblks 3 GB, RSS 3.9 GB. Dastur xotirasi oqayotganga o'xshaydi. Birinchi navbatda nima to'g'ri?"
     options:
-      - "Darhol `vm.overcommit_memory` ni 0 ga qaytarish"
-      - "Bu oqish emas: 3 GB allocator ichida bo'sh turibdi (fragmentation yoki trim bo'lmagan heap). malloc_trim(0), arena'lar sonini cheklash yoki boshqa allocator bilan sinab ko'rish kerak, band hajm (800 MB) esa kuzatiladi"
-      - "uordblks'ni oshirish uchun ko'proq RAM qo'shish"
-      - "Konteyner limitini 4 GB dan oshirish: muammo hal bo'ladi"
+      - "`vm.overcommit_memory` ni 0 ga qaytarish: 3 GB shu sozlamadan kelyapti"
+      - "Oqish emas: 3 GB allocator ichida bo'sh; trim yoki arena limitini sinang"
+      - "Aniq oqish: `fordblks` yo'qotilgan bloklar, koddan yetishmayotgan `free` ni toping"
+      - "Limitni 4 GB dan oshirish: `fordblks` kesh, u bosimda o'zi kernelga qaytadi"
     answer: 1
     explain: "uordblks - dastur ushlab turgan band bloklar, fordblks - allocator ichidagi bo'sh bloklar (yadroga qaytarilmagan). Haqiqiy oqishda uordblks o'sadi. Bu yerda band 800 MB, bo'sh 3 GB: bu fragmentation/qaytarilmagan xotira. Real o'lchovda (10000 blok) malloc_trim(0) RSS'ni 11736 dan 1904 kB ga tushirdi."
   - q: "Laboratoriya modelida `os.mem.Heap` next fit bilan 300 ta so'rovdan keyin heap'ni 36864 baytga kengaytirdi, first va best fit esa 0 ga. Nega next fit kengaydi?"
     options:
-      - "Next fit har safar eng kichik mos teshikni qidiradi, shuning uchun u sekin"
-      - "Next fit oxirgi ajratilgan joydan qidirishni davom ettiradi va oldingi teshiklarni o'tkazib yuboradi; teshiklar to'planib, ishlatilmay qoladi va heap kengayadi"
-      - "Next fit coalescing qilmaydi"
-      - "Next fit mmap ishlatadi"
+      - "U har safar eng katta teshikni tanlab, katta bo'shliqlarni maydalab yuboradi"
+      - "U qidiruvni oxirgi joydan boshlab, oldingi teshiklarni o'tkazadi"
+      - "U qo'shni bo'sh bloklarni birlashtirmaydi, shuning uchun teshiklar mayda qoladi"
+      - "U har so'rovni `mmap` bilan olib, bo'shagan heap teshiklaridan foydalanmaydi"
     answer: 1
     explain: "Next fit qidiruvni oxirgi ajratilgan blokdan keyingi joydan boshlaydi (modelda `nextAt`), shuning uchun heap boshidagi bo'sh teshiklar kech ishlatiladi. Shu sinovda u heap'ni 36864 bayt kengaytirdi, first va best esa mavjud teshiklarga sig'dirdi. Coalescing hamma siyosatda bir xil ishlaydi, mmap esa faqat 128 KiB dan katta so'rovlarda."
 task:

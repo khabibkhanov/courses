@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Javob xabari header'i `cb bd 84 00 00 01 00 02 00 00 00 03` bilan boshlanadi. Bu javobda nima bor?"
     options:
-      - "Javob emas, so'rov: QR bayrog'i 0"
-      - "Javob (QR=1) authoritative serverdan (AA=1), rekursiya so'ralmagan (RD=0); 1 ta question, 2 ta answer, 0 ta authority, 3 ta additional yozuvi"
-      - "Truncated javob (TC=1), chunki ikkinchi bayt 0x84"
-      - "Javob rekursiv resolverdan: RA=1, 2 ta authority yozuvi bor"
+      - "Bu javob emas, so'rov: QR bayrog'i 0, sanagichlar esa so'ralgan yozuvlar soni"
+      - "AA=1, RD=0 javob: 1 question, 2 answer, 0 authority, 3 additional"
+      - "Truncated javob (TC=1, buni 0x84 ko'rsatadi): 1 question, 2 answer, 3 additional"
+      - "Rekursiv resolver javobi (RA=1): 1 question, 0 answer, 2 authority, 3 additional"
     answer: 1
     explain: "Ikkinchi so'z 0x8400: 1000 0100 0000 0000. Eng yuqori bit QR=1 (javob), AA biti (1 << 10) yoqilgan, RD (1 << 8) va RA (1 << 7) nol, RCODE=0. 0x84 ni 'TC' deb o'qish xato: TC biti 1 << 9 (0x0200). Sanagichlar 0001, 0002, 0000, 0003: ya'ni question 1, answer 2, authority 0, additional 3."
   - q: "Javobdagi RR nomi o'rnida `c0 0c` ikki bayti turibdi. U nimani anglatadi?"
     options:
-      - "12 baytli nom: 0x0c uzunlik, 0xc0 birinchi harf"
-      - "Nom bu RR'da yo'q, nom oldingi RR'dan olinadi"
-      - "Xabar siqilgan: qolgan ma'lumot zlib bilan o'ralgan"
-      - "Siqish ko'rsatkichi: yuqori ikki bit 11, qolgan 14 bit xabar boshidan 12 bayt offset; nom o'sha joydan o'qiladi"
+      - "12 baytli label: 0x0c uning uzunligi, 0xc0 esa nomning birinchi belgisi hisoblanadi"
+      - "Nom bu RR'da tushirib qoldirilgan va u to'g'ridan-to'g'ri oldingi RR'dan olinadi"
+      - "Xabarning qolgan qismi zlib bilan siqilgan, 0x0c esa siqish darajasini bildiradi"
+      - "Siqish ko'rsatkichi: nom xabar boshidan 12-bayt offset'idagi joydan o'qib olinadi"
     answer: 3
     explain: "Label uzunligi baytining yuqori ikki biti 11 bo'lsa, bu uzunlik emas, ko'rsatkich: 0xc00c = 11 | 00 0000 0000 1100, offset 12 (header'dan keyingi birinchi bayt, odatda question nomi). Nom uzunligi 63 dan oshmaydi, shuning uchun 0xc0 uzunlik bo'la olmaydi. 'Oldingi RR'dan olinadi' degan qoida yo'q: ko'rsatkich aniq offset beradi. DNS xabarida umumiy siqish yo'q, faqat nomlar siqiladi."
   - q: "Servis `dig +noedns` bilan 700 baytlik TXT javobni so'radi: javobda `tc` bayrog'i yoqilgan, answer bo'sh. Nega va nima qilish kerak?"
     options:
-      - "EDNS yo'q: UDP javobi 512 baytdan oshmasligi kerak, server uni qisqartirib TC qo'ydi; klient TCP (53-port) bilan qayta so'rashi kerak, shuning uchun firewall'da tcp/53 ochiq bo'lishi shart"
-      - "Server xato qildi: TC faqat DNSSEC javoblarida bo'ladi"
-      - "TXT yozuvi qo'llab-quvvatlanmaydi: TC shuni bildiradi"
-      - "Javob yo'qolgan: TC 'timeout' degani, so'rovni qayta yuborish kifoya"
+      - "EDNS'siz UDP javobi 512 baytdan oshmaydi: klient TCP'da qayta so'rasin, tcp/53 ochiq bo'lsin"
+      - "Server xatosi: TC faqat DNSSEC javoblarida qo'yiladi, DNSSEC'ni o'chirish kerak"
+      - "Bu server TXT yozuvini UDP'da bermaydi: o'rniga boshqa yozuv turini so'rash kerak"
+      - "Javob yo'lda yo'qolgan: TC timeout'ni bildiradi, UDP'da qayta so'rash kifoya"
     answer: 0
     explain: "RFC 1035 4.2.1: UDP xabari 512 baytdan oshmaydi, oshsa TC qo'yiladi va klient TCP'da qayta so'raydi (4.2.2: har xabar 2 baytli uzunlik bilan boshlanadi). EDNS'da OPT yozuvi katta chegara e'lon qiladi (6.2.5 4096 ni boshlang'ich nuqta sifatida tilga oladi), lekin yo'lda katta UDP paketlar tushib qolsa, baribir TCP'ga qaytish kerak. TC xato emas va timeout emas: bu 'to'liq javob sig'madi' signali."
   - q: "Xabar uzunligi 20000 bayt. Nomlar siqilganda, 15000-offsetdagi nomga ko'rsatkich bera olamizmi?"
     options:
-      - "Ha: ko'rsatkich 16 bit, har qanday offset bo'ladi"
-      - "Yo'q, faqat header'dagi nomga ko'rsatish mumkin"
-      - "Yo'q: ko'rsatkichda offset uchun 14 bit bor, ya'ni 16383 gacha; undan keyingi nomlar uchun ko'rsatkich yasab bo'lmaydi, ular to'liq yoziladi"
-      - "Ha, lekin faqat TCP'da, UDP'da xabar 512 bayt"
+      - "Ha: ko'rsatkichning 16 biti to'liq offset, shuning uchun 65535 gacha yetadi"
+      - "Yo'q: ko'rsatkich faqat question bo'limidagi birinchi nomga ko'rsata oladi"
+      - "Yo'q: ko'rsatkichda offset uchun 14 bit bor, ko'pi bilan 16383 gacha yetadi"
+      - "Ha, lekin faqat TCP'da, chunki UDP xabarida offset 512 baytdan oshmaydi"
     answer: 2
     explain: "Ko'rsatkich 2 bayt, yuqori 2 bit '11' belgisi, qolgan 14 bit offset: eng ko'pi 16383. Katta (masalan TCP orqali zona uzatish) xabarlarda 16383 dan keyingi nomlar siqilmaydi. 'Faqat header'dagi nomga' degan cheklov yo'q: ko'rsatkich xabarning istalgan oldingi nomiga (RDATA ichidagiga ham) ko'rsata oladi. Offset TCP'da ham 14 bit."
   - q: "Parser'ingiz nomni o'qiyotib offset 40 da `c0 28` ni uchratdi (ya'ni offset 40 ga ko'rsatadi). Nima qilish kerak?"
     options:
-      - "Ko'rsatkichga ergashish: bu normal holat"
-      - "Rad etish: ko'rsatkich o'z joyini (yoki undan keyingi joyni) ko'rsatyapti; RFC siqishni 'oldingi nom' uchun belgilaydi va aylanma ko'rsatkich parser'ni cheksiz aylantiradi (tashqaridan kelgan xabar uchun DoS)"
-      - "Offset 40 dan boshlab nom uzunligini 63 bilan cheklab o'qish"
-      - "Ko'rsatkichni e'tiborsiz qoldirib, nomni shu joyda tugatish"
+      - "Ko'rsatkichga ergashish: offset 40 xabar ichida, demak bu odatiy siqish holati"
+      - "Rad etish: ko'rsatkich o'ziga qaytyapti, ergashilsa cheksiz sikl bo'ladi"
+      - "Offset 40 dan boshlab nomni 63 bayt bilan cheklab, oddiy label sifatida o'qish"
+      - "Ko'rsatkichni e'tiborsiz qoldirib, shu joygacha o'qilgan nomni to'liq deb olish"
     answer: 1
     explain: "RFC 1035 4.1.4 ko'rsatkich oldingi nomga ko'rsatishini aytadi. O'zini ko'rsatuvchi yoki orqaga qaytadigan zanjir aylana hosil qiladi: ishonchsiz tarmoqdan kelgan xabarni parse qilayotgan dastur uchun bu cheksiz sikl. Yo'l: ko'rsatkich joriy pozitsiyadan qat'iy kichik offsetga ko'rsatishini talab qilish yoki ko'rilgan offsetlarni eslab qolish. Ko'r-ko'rona ergashish xavfli, e'tiborsiz qoldirish esa noto'g'ri nom beradi."
   - q: "NS yozuvining RDLENGTH qiymati 6, RDATA baytlari `03 6e 73 31 c0 0c`. RDLENGTH nega 6, 16 emas (`ns1.example.com.` to'liq yozilsa 17 bayt bo'lardi)?"
     options:
-      - "RDLENGTH nomning haqiqiy (ochilgan) uzunligini emas, xabardagi siqilgan baytlar sonini ko'rsatadi: 1+3 baytli 'ns1' va 2 baytli ko'rsatkich"
-      - "RDLENGTH faqat birinchi label uzunligini sanaydi"
-      - "Server xato hisoblagan: parser ochilgan uzunlikni hisoblab to'g'rilashi kerak"
-      - "RDLENGTH nom uchun ishlatilmaydi, parser nolinchi baytgacha o'qiydi"
+      - "RDLENGTH xabardagi siqilgan baytlarni sanaydi: 4 baytli 'ns1' va 2 baytli ko'rsatkich"
+      - "RDLENGTH birinchi label va uning uzunlik baytini sanaydi, ko'rsatkich kirmaydi"
+      - "Server xato hisoblagan: parser ochilgan uzunlikni o'zi hisoblab, tuzatishi kerak"
+      - "RDLENGTH nomli RDATA'da e'tiborga olinmaydi: parser nolinchi baytgacha o'qiydi"
     answer: 0
     explain: "RFC 1035 4.1.4: RDATA ichidagi nom siqilgan bo'lsa, RDLENGTH xabardagi (siqilgan) baytlarni sanaydi. Natija 4 + 2 = 6. Shuning uchun RDATA ni boshqa xabarga ko'chirish yoki alohida saqlash mumkin emas: ichidagi ko'rsatkich faqat shu xabarning offsetlariga tegishli. Parser RDATA oxirini RDLENGTH bo'yicha topadi, nolinchi baytga qarab emas."
   - q: "AAAA so'rovi 56 bayt, javobi 72 bayt (1 ta AAAA yozuvi + OPT). Javobdagi answer RR necha bayt?"
     options:
-      - "16: faqat manzil"
-      - "34: nom 17 + 4 + 4 + 2 + 16 - 9"
-      - "28: nom ko'rsatkichi 2, tur 2, class 2, TTL 4, RDLENGTH 2, manzil 16"
-      - "44: nom to'liq yozilgan (17) + 10 + 16"
+      - "16 bayt: answer RR faqat manzildan iborat"
+      - "34 bayt: nom 17, sobit maydonlar 10, manzil 16, minus 9"
+      - "28 bayt: nom ko'rsatkichi 2, sobit maydonlar 10, IPv6 manzil 16"
+      - "43 bayt: nom to'liq (17), maydonlar 10, manzil 16"
     answer: 2
     explain: "Header 12, question 21 (nom 17 + tur va class 4) = 33 bayt. OPT yozuvi 11 bayt (nom 1, tur 2, class 2, TTL 4, RDLENGTH 2, RDATA yo'q). Qolgan 72 - 33 - 11 = 28 bayt answer RR: ko'rsatkich 2 + 10 baytli sobit qism (tur, class, TTL, RDLENGTH) + 16 baytli IPv6 manzil. Nom to'liq yozilganida RR 17 + 10 + 16 = 43 bayt bo'lardi: siqish 15 bayt tejaydi."
 task:

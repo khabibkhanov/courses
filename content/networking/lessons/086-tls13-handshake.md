@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Mijoz ClientHello'da faqat x25519 uchun key_share yubordi (supported_groups da x25519 va secp256r1 bor). Server faqat secp256r1 ni qabul qiladi. Handshake qanday davom etadi?"
     options:
-      - "Server shunchaki secp256r1 ni tanlab, ServerHello'da o'zi key_share beradi"
-      - "Server HelloRetryRequest yuboradi (random maxsus qiymatda, key_share da faqat guruh kodi), mijoz secp256r1 uchun yangi key_share bilan ikkinchi ClientHello yuboradi: handshake bir RTT uzayadi"
-      - "Ulanish darhol uziladi: guruh mos kelmadi"
-      - "Server TLS 1.2 ga tushadi"
+      - "Server o'zi secp256r1 ni tanlab, shu guruhdagi key_share'ni ServerHello'da beradi"
+      - "HelloRetryRequest keladi, mijoz secp256r1 key_share'li yangi ClientHello beradi"
+      - "Ulanish darhol handshake_failure bilan uziladi: key_share'dagi guruh mos kelmadi"
+      - "Server TLS 1.2 ga tushib, secp256r1 ni ServerKeyExchange xabarida e'lon qiladi"
     answer: 1
     explain: "Laboratoriyadagi hrr capture aynan shu: server HelloRetryRequest (random cf21ad74...), mijoz ikkinchi ClientHello'da secp256r1 uchun 65 baytli key_share yubordi. Server o'zi guruh tanlab ServerHello yubora olmaydi, chunki DH uchun mijozning ochiq qiymati kerak. Ulanish uzilmaydi (supported_groups da umumiy guruh bor) va TLS 1.2 ga tushish ham kerak emas."
   - q: "ServerHello'da legacy_version = 0x0303 (TLS 1.2). Server aslida qaysi versiyani tanladi va buni qayerdan bilasiz?"
     options:
-      - "TLS 1.2: legacy_version ni o'zgartirish mumkin emas"
-      - "Versiya faqat Certificate xabarida ko'rsatiladi"
-      - "TLS 1.3 emas: ServerHello versiyani ko'rsatmaydi"
-      - "supported_versions kengaytmasidan: ServerHello'da u 0x0304 (TLS 1.3) ni tanlaydi; legacy_version har doim 0x0303 qoladi (moslik uchun)"
+      - "TLS 1.2: ServerHello'dagi legacy_version yakuniy tanlangan versiyani ko'rsatadi"
+      - "Versiya faqat Certificate xabaridagi sertifikat kengaytmasidan ma'lum bo'ladi"
+      - "Versiya cipher suite'dan bilinadi, ServerHello'da versiya uchun boshqa maydon yo'q"
+      - "supported_versions kengaytmasidan: ServerHello'da unda 0x0304 (TLS 1.3) turadi"
     answer: 3
     explain: "Laboratoriyadagi ServerHello'da legacy_version TLS 1.2, supported_versions esa TLS 1.3. RFC 8446 4.1.3: barcha TLS 1.3 ServerHello xabarlari supported_versions ni o'z ichiga olishi shart. Eski maydon qoldirilgan, chunki eski server va middlebox'lar yangi qiymatdan buzilardi."
   - q: "Wi-Fi tarmog'ida pasiv kuzatuvchi TLS 1.3 ulanishini tcpdump bilan yozdi (kalitsiz). Nimani o'qiy oladi?"
     options:
-      - "ClientHello va ServerHello: SNI, ALPN, cipher suite'lar, guruhlar va ochiq key_share qiymatlari; sertifikat, uning imzosi va ilova ma'lumoti shifrlangan"
-      - "Faqat IP manzillar va portlar"
-      - "Hamma narsa, shu jumladan sertifikat"
-      - "Hech narsa, chunki ClientHello ham shifrlangan"
+      - "ClientHello va ServerHello'ni: SNI, cipher, key_share; sertifikat esa shifrlangan"
+      - "Faqat IP manzillar va portlar: TLS 1.3 da birinchi xabardan boshlab hammasi yopiq"
+      - "ClientHello, ServerHello va sertifikat; faqat ilova ma'lumotining o'zi shifrlangan"
+      - "Faqat ServerHello: ClientHello'dagi SNI serverning ochiq kaliti bilan shifrlangan"
     answer: 0
     explain: "ClientHello va ServerHello ochiq: kalit hali kelishilmagan. Shu jumladan SNI ham (ECH bo'lmasa, 88-dars). Kalit ServerHello'dagi key_share dan keyin hosil bo'ladi, shuning uchun EncryptedExtensions, Certificate, CertificateVerify va Finished handshake traffic kaliti ostida. TLS 1.2 da Certificate ochiq edi."
   - q: "TLS 1.3 da TCP handshake'dan keyin birinchi HTTP so'rov qaysi paytda yuborilishi mumkin va u TLS 1.2 ga nisbatan nima tejaydi?"
     options:
-      - "ClientHello yuborilgandan keyin darhol, TLS 1.2 bilan farqi yo'q"
-      - "Server Finished'idan keyin, lekin TLS 1.2 bilan aynan bir xil"
-      - "Mijoz serverning birinchi flight'ini olgach, o'z Finished'i bilan birga so'rovni yuboradi: TLS 1.3 handshake bitta RTT, TLS 1.2 ikkita RTT oladi (mijoz ochiq qiymatini birinchi xabarda yuboradi, server bitta flight'da hamma narsani beradi)"
-      - "0-RTT bilan har doim ClientHello ichida"
+      - "ClientHello bilan birga darhol; bu borada TLS 1.2 bilan hech qanday farq yo'q"
+      - "Server Finished'idan keyin; kutish vaqti TLS 1.2 dagi bilan aynan bir xil bo'ladi"
+      - "Server flight'idan keyin, Finished bilan; TLS 1.2 ga nisbatan 1 RTT tejaydi"
+      - "Har qanday ulanishda 0-RTT bilan ClientHello yonida; 2 RTT to'liq tejaladi"
     answer: 2
     explain: "Laboratoriya modelida RTT 50 ms bo'lganda: TCP 50 ms, TLS 1.3 da javob 150 ms da (TCP + 1 RTT TLS + 1 RTT so'rov), TLS 1.2 da 200 ms da. 0-RTT faqat tiklangan sessiyada (89-dars) va har doim emas. Real ushlashda TLS 1.2 da client ClientKeyExchange yuborishi uchun serverning birinchi javobini kutishi kerak edi."
   - q: "Brauzer ClientHello'sida cipher suite ro'yxatida 0xDADA, kengaytmalar orasida 0x0A0A va supported_versions ichida 0x1A1A bor. Bu nima va server nima qilishi kerak?"
     options:
-      - "Zararli kod belgisi: server ulanishni rad etishi kerak"
-      - "Yangi standart cipher suite'lar: server ularni tanlashi mumkin"
-      - "Brauzer xatosi: server shikoyat qilib ulanishni uzadi"
-      - "GREASE qiymatlari (RFC 8701): server ularni e'tiborsiz qoldirishi kerak; ular noma'lum qiymatlarni noto'g'ri rad etadigan implementatsiyalarni oldindan aniqlash uchun"
+      - "Zararli kod belgisi: server bunday noma'lum qiymatlarni ko'rsa, ulanishni rad etadi"
+      - "Yangi standart cipher suite va kengaytmalar: server ularni tanlab ishlatishi mumkin"
+      - "Brauzer xotirasidagi buzilish: server decode_error alert yuborib ulanishni uzadi"
+      - "GREASE qiymatlari (RFC 8701): server ularni xatosiz e'tiborsiz qoldirishi kerak"
     answer: 3
     explain: "GREASE qiymatlari 0x?A?A shaklida (0x0A0A, 0x1A1A, ..., 0xDADA, 0xEAEA, 0xFAFA) rezerv qilingan. Mijoz ularni tasodifiy qo'shadi; to'g'ri server ularni o'tkazib yuboradi. Noma'lum qiymatda yiqiladigan server tez topiladi va kelajakdagi yangi qiymatlarni joriy qilish yo'li to'smaydi. net.tls ularni 'GREASE' deb ko'rsatadi."
   - q: "Mijoz TLS 1.3 ni qo'llaydi, ammo olingan ServerHello'da supported_versions TLS 1.2 ni ko'rsatadi va random ning oxirgi 8 bayti 44 4F 57 4E 47 52 44 01. Mijoz nima qilishi kerak?"
     options:
-      - "TLS 1.2 bilan davom etadi: server shunday tanladi"
-      - "Handshake'ni illegal_parameter alert bilan to'xtatadi: bu belgi TLS 1.3 qo'llaydigan server TLS 1.2 ni tanlaganini bildiradi, ya'ni oraliqdagi hujumchi mijozni pastga tushirgan bo'lishi mumkin"
-      - "ServerHello'ni e'tiborsiz qoldirib qayta yuboradi"
-      - "Faqat log yozadi"
+      - "TLS 1.2 bilan davom etadi: supported_versions serverning qonuniy tanlovini bildiradi"
+      - "illegal_parameter alert bilan to'xtatadi: bu majburan downgrade qilingani belgisi"
+      - "ServerHello'ni e'tiborsiz qoldirib, o'sha ClientHello'ni qayta yuboradi va kutadi"
+      - "Ogohlantirish log'ga yozib, TLS 1.3 kalitlari bilan handshake'ni davom ettiradi"
     answer: 1
     explain: "RFC 8446 4.1.3: TLS 1.3 server TLS 1.2 ni tanlasa, random oxirini 'DOWNGRD' + 01 qilib qo'yadi. TLS 1.3 qo'llaydigan mijoz TLS 1.2 ServerHello'sida bu qiymatni ko'rsa abort qiladi (illegal_parameter). Mijoz o'zi TLS 1.3 ni qo'llamasa, belgi uning uchun ma'noga ega emas. Mashqda bu belgini aniqlaysiz."
   - q: "ServerHello'dan keyin keladigan Finished xabari nimani isbotlaydi?"
     options:
-      - "Server sertifikati ishonchli CA tomonidan imzolanganini"
-      - "Ikki tomon handshake'ning butun transcript'ini bir xil ko'rgani va bir xil kalitlarga ega ekanini: Finished transcript hash'ining HMAC'i (finished_key bilan)"
-      - "Ilova ma'lumoti hali yuborilmaganini"
-      - "Sessiya ticket'i yaratilganini"
+      - "Server sertifikati ishonchli CA tomonidan imzolangani va muddati o'tmaganini"
+      - "Ikki tomon bir xil transcript'ni ko'rgani va bir xil kalitlarga ega ekanini"
+      - "Server sertifikatdagi maxfiy kalitga ega ekanini transcript ustidan imzo bilan"
+      - "Server yangi session ticket yaratgani va keyingi resumption mumkin ekanini"
     answer: 1
     explain: "Finished = HMAC(finished_key, transcript hash), finished_key HKDF-Expand-Label(traffic_secret, 'finished') dan olinadi. Biror xabar o'zgartirilgan bo'lsa (masalan cipher suite ro'yxatidan kuchli bittasi olib tashlansa), hash'lar farq qiladi va Finished tekshiruvi yiqiladi. Sertifikatning ishonchliligi esa zanjir tekshiruvi (87-dars), shaxsni isbotlashni CertificateVerify imzosi bajaradi."
 task:

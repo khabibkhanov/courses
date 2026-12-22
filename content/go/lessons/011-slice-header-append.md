@@ -22,26 +22,26 @@ quiz:
     explain: "len(a)=3, cap(a)=5, shuning uchun ikkala append ham yangi massiv ajratmaydi va a ning massivida 3-indeksga yozadi. Ikkinchi append birinchisining qiymatini ustidan yozadi, b va c esa bir xil massivga qaraydi. Natija: 2 2."
   - q: "Chaqiruvchida s := make([]int, 1, 1). Quyidagi funksiya chaqirilgandan keyin chaqiruvchida s[0] nimaga teng?\n\nfunc f(s []int) {\n    s = append(s, 1)\n    s[0] = 9\n}"
     options:
-      - "9, chunki slice reference tipi"
-      - "9, va len(s) ham 2 bo'ladi"
-      - "0: append yangi massiv ajratdi, s[0] = 9 shu yangi massivga yozildi"
-      - "Panic, chunki cap yetmaydi"
+      - "9, chunki slice reference tipi va funksiya asl massivga yozadi"
+      - "9, chunki append chaqiruvchidagi len(s) qiymatini ham 2 qiladi"
+      - "0: append yangi massiv ajratdi, 9 o'sha yerga yozildi"
+      - "Panic, chunki cap 1 ga teng va append uchun joy yetmaydi"
     answer: 2
     explain: "Funksiya slice header'ning nusxasini oladi. cap=1 bo'lgani uchun append yangi massiv ajratadi va lokal s endi o'sha massivga qaraydi. s[0] = 9 yangi massivni o'zgartiradi, chaqiruvchining massivi va header'i (len=1) o'zgarishsiz qoladi."
   - q: "var a []int va b := []int{} haqida qaysi gap to'g'ri?"
     options:
-      - "len ikkalasida 0, append ikkalasida ishlaydi, lekin faqat a == nil rost"
-      - "b nil, a esa bo'sh slice"
-      - "a ga append qilib bo'lmaydi, chunki massivi yo'q"
-      - "len(a) panic beradi"
+      - "len ikkalasida 0, append ishlaydi, faqat a == nil rost"
+      - "b == nil rost bo'ladi, a esa nil bo'lmagan bo'sh slice hisoblanadi"
+      - "a ga append qilib bo'lmaydi, chunki uning ortida massiv yo'q"
+      - "len(a) panic beradi, chunki a uchun hali massiv ajratilmagan"
     answer: 0
     explain: "Nil slice - header'ning zero value'si (pointer nil, len=0, cap=0). Unga append qilish to'liq ishlaydi: append yangi massiv ajratadi. Bo'sh slice nil emas, lekin len va cap ikkalasida 0 bo'lishi mumkin."
   - q: "Telemetriya servisida bir kishi append orqali cap o'sishini o'lchadi: Go 1.24 / amd64 da 512 dan keyin 848 chiqdi. U 'append har doim 1.25x o'stiradi' deb qoida yozmoqchi. Nima noto'g'ri?"
     options:
-      - "Hech narsa, 848 / 512 = 1.65, demak qoida 1.65x"
-      - "Spetsifikatsiya 2x o'sishni kafolatlaydi"
-      - "append hech qachon cap'ni o'zgartirmaydi"
-      - "Spetsifikatsiya faqat 'yetarlicha katta yangi massiv' deydi; o'sish qoidasi va yaxlitlash implementatsiya tafsiloti bo'lib, versiyalar orasida o'zgarishi mumkin"
+      - "Hech narsa: 848 / 512 = 1.65, ya'ni haqiqiy koeffitsiyent 1.25x emas, 1.65x ekan"
+      - "Spetsifikatsiya 512 gacha ham, undan keyin ham 2x o'sishni kafolatlaydi"
+      - "append cap'ni o'zi o'stirmaydi, uni faqat make yoki slices.Grow belgilaydi"
+      - "Spetsifikatsiya o'sish qoidasini belgilamaydi, u implementatsiya tafsiloti"
     answer: 3
     explain: "Spetsifikatsiya o'sish koeffitsiyentini belgilamaydi. Kuzatilgan cap'ga qurilgan mantiq (masalan, 'ikki marta oshganda realloc bo'ladi') toolchain yangilanganda buzilishi mumkin. Aniq cap kerak bo'lsa, make yoki slices.Grow bilan o'zingiz belgilang."
   - q: "s := []int{1, 2, 3, 4, 5}; t := s[1:3]. len(t) va cap(t) nechta?"
@@ -54,10 +54,10 @@ quiz:
     explain: "t ning pointer'i s[1] ga qaraydi. len = 3-1 = 2. cap = massivning t boshidan oxirigacha bo'lgan qismi = 5-1 = 4. Shuning uchun t[:4] ruxsat etiladi va s[1:5] ni ko'rsatadi."
   - q: "Window.Push value receiver bilan yozilgan va ichida w.vals = append(w.vals, v) bor. Push chaqirilgandan keyin oyna bo'sh qolmoqda. Sababi nima?"
     options:
-      - "append doim yangi slice qaytaradi va uni e'tiborsiz qoldirish kerak"
-      - "Go struct maydonlariga append qilishni taqiqlaydi"
-      - "Value receiver Window nusxasini oladi; nusxadagi vals header'i o'zgaradi, original esa o'zgarishsiz"
-      - "limit maydoni 0 bo'lgani uchun append ishlamaydi"
+      - "append slice'ni joyida o'zgartiradi, natijani w.vals ga qayta yozish uni bekor qiladi"
+      - "append struct maydonidagi slice'ni o'stira olmaydi, avval lokal o'zgaruvchi kerak"
+      - "Value receiver nusxa oladi: append nusxadagi vals header'ini o'zgartiradi"
+      - "limit maydoni 0: append slice'ni shu maydon bilan cheklaydi va element qo'shmaydi"
     answer: 2
     explain: "Receiver ham oddiy parametr: struct nusxalanadi, ichidagi slice header ham nusxalanadi. append header'ni (yangi len, ehtimol yangi pointer) o'zgartiradi va bu o'zgarish nusxada qoladi. Pointer receiver kerak."
 task:

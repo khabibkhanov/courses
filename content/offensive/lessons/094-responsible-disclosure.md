@@ -18,10 +18,10 @@ sources:
 quiz:
   - q: "ISO/IEC 29147 va 30111 o'rtasidagi bo'linish qanday?"
     options:
-      - "29147 pentest usullari, 30111 risk reytingi"
-      - "29147 xabarni qabul qilish va oshkor qilish tomoni, 30111 ichki tekshirish va tuzatish jarayoni"
-      - "29147 faqat bug bounty to'lovlari, 30111 faqat davlat organlari"
-      - "Ikkalasi bitta standartning eski va yangi versiyasi"
+      - "29147 pentest o'tkazish usullari haqida, 30111 esa risk reytingi va ball berish haqida"
+      - "29147 xabarni qabul qilish va oshkor qilish, 30111 ichki tekshirish va tuzatish haqida"
+      - "29147 bug bounty to'lovlari tartibi, 30111 esa davlat organlariga xabar berish haqida"
+      - "Bitta standartning eski va yangi nashri: 30111 chiqqach, 29147 o'z kuchini yo'qotgan"
     answer: 1
     explain: "29147 matnining o'zi tekshirish va tuzatish ishlab chiqishni vulnerability handling deb ataydi va uni 30111 ga qoldiradi."
   - q: "security.txt faylida qaysi ikki maydon majburiy (RFC 9116)?"
@@ -34,34 +34,34 @@ quiz:
     explain: "RFC 9116 `Contact` va `Expires` ni majburiy qiladi; `Expires` bir martagina keladi."
   - q: "Kompaniya xabaringizga 60 kun javob bermadi. Siz o'qigan xalqaro siyosatlardan birida 90 kunlik muddat bor. O'zbekistonda nima qilish to'g'ri?"
     options:
-      - "Muddat o'tgani uchun to'liq tafsilotni darhol e'lon qilish"
-      - "Faqat ijtimoiy tarmoqda kompaniya nomini aytish"
-      - "Oshkor qilmaslik: O'RQ-764 24-moddasi himoya choralari ko'rilgandan keyin subyekt ruxsatini nazarda tutadi; yozma aloqani davom ettirib, yurist bilan maslahatlashish"
-      - "Zaiflikni o'zingiz ishlatib, jiddiyligini isbotlash"
+      - "90 kunlik xalqaro muddat o'tmaguncha kutib, keyin to'liq texnik tafsilotni e'lon qilish"
+      - "Tafsilot bermasdan, ijtimoiy tarmoqda kompaniya nomini aytib, ochiq bosim o'tkazish"
+      - "Oshkor qilmaslik: yozma aloqani davom ettirib, yurist bilan ham maslahatlashish"
+      - "Zaiflikni o'zingiz ishlatib, jiddiyligini isbotlaydigan dalilni kompaniyaga qayta yuborish"
     answer: 2
     explain: "Project Zero muddati o'sha jamoaning siyosati, O'zbekiston qonuni emas. Ruxsatsiz e'lon 24-moddaga zid kelishi mumkin (kurs talqini)."
   - q: "Bug bounty dasturida doira `*.avtopark.test`. Siz `status.avtopark.test` da xatolik ko'rdingiz va u uchinchi tomon SaaS'ga CNAME qiladi. Nima qilasiz?"
     options:
-      - "Passiv kuzatuvdan nariga o'tmaysiz va dastur egasiga xabar berib, doirani aniqlaysiz"
-      - "Sinovni davom ettirasiz: nom doirada"
-      - "SaaS provayderini ruxsatsiz skan qilasiz"
-      - "Subdomainni o'zingizga olib, isbot qilasiz"
+      - "Passiv kuzatuvdan nariga o'tmay, dastur egasiga xabar berib, doirani aniqlaysiz"
+      - "Sinovni davom ettirasiz: `*.avtopark.test` shabloni bu nomni to'liq qamrab oladi"
+      - "CNAME ko'rsatgan SaaS provayderini zaiflikni tasdiqlash uchun ruxsatsiz skan qilasiz"
+      - "Subdomainni o'z nomingizga olib, egallash mumkinligini amalda isbotlab berasiz"
     answer: 0
     explain: "Nom mijozniki bo'lsa ham tizim provayderniki. Dastur egasi uchinchi tomon nomidan ruxsat bera olmaydi (3-dars)."
   - q: "Boshlang'ich xabarga nima qo'shilmasligi kerak?"
     options:
-      - "Zaiflikni takrorlash uchun yetarli tafsilot"
-      - "Ta'sir tavsifi"
-      - "Mijozlarning real ismi va telefon raqamlari tushirilgan jadval"
-      - "Aloqa usuli va shifrlash taklifi"
+      - "Zaiflikni takrorlab ko'rish uchun yetarli bo'lgan qadamlar"
+      - "Zaiflikning ehtimoliy ta'siri haqidagi qisqa va aniq tavsif"
+      - "Mijozlarning real ism va telefon raqamlari tushirilgan jadval"
+      - "Bog'lanish usuli va yozishmani shifrlash bo'yicha taklif"
     answer: 2
     explain: "OWASP hisobotdan oldin shaxsga doir ma'lumotni yashirishni aytadi; real yozuvni ko'chirish 278-2 doirasiga ham olib kelishi mumkin."
   - q: "Tadqiqotchi tafsilot berishdan oldin pul talab qildi. Tashkilot uchun oqilona qadam qaysi?"
     options:
-      - "Vositachi bug bounty platformasi orqali oshkor qilishni taklif qilish va xabarni hodisa sifatida ham baholash"
-      - "Darhol to'lash, savol bermasdan"
-      - "Tadqiqotchiga javob bermasdan, hech narsani tekshirmaslik"
-      - "Qarshi hujum bilan javob berish"
+      - "Vositachi bug bounty platformasini taklif qilib, xabarni hodisa deb ham baholash"
+      - "Tafsilot yo'qolib ketmasligi uchun so'ralgan summani savol bermasdan darhol to'lash"
+      - "Pul so'ralgani firibgarlik belgisi deb, javob bermaslik va xabarni hech tekshirmaslik"
+      - "Tadqiqotchining infratuzilmasini aniqlab, unga qarshi hujum bilan javob berib, to'xtatish"
     answer: 0
     explain: "OWASP bunday talablar ko'pincha firibgarlik bo'lishini va vositachi platforma himoya berishini aytadi. Xabarni butunlay e'tiborsiz qoldirish ham xavfli."
 task:

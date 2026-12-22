@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Pino'da logger darajasi `info` qilib o'rnatilgan. Qaysi metodlar chiqish beradi?"
     options:
-      - "Faqat `info`"
+      - "`info` metodining o'zi"
       - "`trace`, `debug` va `info`"
-      - "Barcha metodlar"
-      - "`info` (30), `warn` (40), `error` (50) va `fatal` (60)"
+      - "Barcha oltita daraja"
+      - "`info` va yuqorisi"
     answer: 3
     explain: "Pino'da darajalar raqamli: trace 10, debug 20, info 30, warn 40, error 50, fatal 60. O'rnatilgan darajadan past raqamli metodlar o'chiriladi."
   - q: "Quyidagi log qatorlaridan qaysi biri eng toza?"
     options:
-      - "`logger.info(`Vehicle ${id} fuel ${fuel}% driver ${driverId}`)`"
+      - "`logger.info(`Vehicle ${id} fuel level is too low: ${fuel}%, driver: ${driverId}`)`"
       - "`logger.info({ vehicleId: id, fuelPercent: fuel, driverId }, \"fuel level low\")`"
-      - "`console.log(\"fuel low\", id, fuel, driverId)`"
-      - "`logger.info(JSON.stringify({ id, fuel, driverId }))`"
+      - "`console.log(\"fuel level is too low for vehicle:\", id, fuel, \"driver id:\", driverId)`"
+      - "`logger.info(\"fuel level is too low: \" + JSON.stringify({ id, fuel, driverId }))`"
     answer: 1
     explain: "Strukturali maydonlar log tizimida filtrlanadi va agregatsiya qilinadi (`fuelPercent < 10`), xabar esa barqaror qoladi va bir xil hodisalarni guruhlash oson. Interpolyatsiya qilingan satr har safar boshqacha bo'ladi va uni parse qilish kerak."
   - q: "Payme webhook'i vaqtinchalik 503 qaytardi va kod 3 marta qayta urinib, to'rtinchisida muvaffaqiyatli bo'ldi. Qayta urinishlar qaysi darajada log qilinishi kerak?"
     options:
-      - "`warn` - kutilmagan, lekin tizim o'zi bartaraf qilgan holat; agar barcha urinishlar muvaffaqiyatsiz bo'lsa, `error`"
-      - "`fatal`"
-      - "`error`, chunki 503 xato"
-      - "Umuman log qilmaslik"
+      - "`warn`: kutilmagan holat bo'ldi, lekin tizim uni o'zi bartaraf qildi"
+      - "`fatal`: tashqi provayder javob bermasa, ilova ishlay olmaydi"
+      - "`error`: har bir 503 javobi alert chiqaradigan xato hisoblanadi"
+      - "Umuman log qilinmaydi: so'rov oxirida muvaffaqiyatli bo'ldi"
     answer: 0
     explain: "`error` odatda inson e'tibori kerak bo'lgan holat uchun. Muvaffaqiyatli tugagan retry `error` bo'lsa, alert'lar shovqinga aylanadi. `fatal` Pino'da jarayon to'xtashidan oldingi oxirgi xabar uchun va destination'ni sinxron flush qiladi."
   - q: "Xuddi bitta xato uchun log'da beshta `error` qatori bor: repository, service, controller, exception filter va global handler har biri uni log qilgan. Qaysi qoida buzilgan?"
     options:
-      - "Log darajalari noto'g'ri tanlangan"
-      - "Redact sozlanmagan"
-      - "Xato bir joyda, uni boshqaradigan (handle qiladigan) chegarada log qilinishi kerak; oraliq qatlamlar kontekst qo'shib (`cause`) qayta otadi"
-      - "Pino emas, Winston ishlatish kerak edi"
+      - "Log darajalari noto'g'ri: beshalasi ham `error` emas, `fatal` bo'lishi kerak edi"
+      - "`redact` sozlanmagan: bitta xatoning ma'lumoti beshta qatlamdan oqib chiqyapti"
+      - "Xato uni handle qiladigan chegaraning o'zida, bir martagina log qilinishi kerak"
+      - "Pino noto'g'ri tanlov: Winston bitta xatoni o'zi avtomatik birlashtirib yozadi"
     answer: 2
     explain: "'Log and rethrow' anti-pattern'i bir hodisani bir necha marta, har xil kontekst bilan yozadi va incident paytida chalkashtiradi. Xato `cause` bilan o'raladi va bir marta, oxirgi chegarada log qilinadi (45, 46-darslar)."
   - q: "Pino'da `redact` opsiyasining to'g'ri ishlatilishi qaysi?"
     options:
-      - "Foydalanuvchi so'rovidagi `redactFields` parametri bo'yicha yo'llarni dinamik belgilash"
-      - "`redact: { paths: [\"req.headers.authorization\", \"*.password\", \"card.number\"], censor: \"[REDACTED]\" }` - yo'llar kodda qat'iy belgilanadi"
-      - "Har bir log chaqiruvida maxfiy maydonlarni qo'lda o'chirish"
-      - "Redact faqat production'da kerak emas"
+      - "So'rovdagi `redactFields` parametri bo'yicha yashiriladigan yo'llarni dinamik tanlash"
+      - "`redact` ichida `req.headers.authorization` kabi yo'llarni kodda qat'iy belgilash"
+      - "Har bir log chaqiruvidan oldin maxfiy maydonlarni obyektdan qo'lda o'chirib chiqish"
+      - "`redact`ni faqat development'da yoqish, production loglari yopiq bo'lgani uchun"
     answer: 1
     explain: "Pino hujjati redact yo'llarini foydalanuvchi kiritishi bilan belgilashni qat'iy taqiqlaydi. Yo'llar konfiguratsiyada qat'iy bo'ladi, `censor` default'i `[Redacted]`."
   - q: "Nima uchun `logger.info(req.body)` yozish xavfli?"
     options:
-      - "Chunki `req.body` har doim bo'sh"
-      - "Chunki Pino obyektlarni log qila olmaydi"
-      - "Chunki bu sekin"
-      - "Chunki mergingObject'ning kalitlari log qatorining yuqori darajasiga yoziladi: tashqi ma'lumot `level`, `time`, `msg` kabi maydonlarni bosib yozishi va maxfiy ma'lumot oqib chiqishi mumkin"
+      - "Chunki `req.body` log yozilgunga qadar stream bo'lib, undan bo'sh obyekt chiqadi"
+      - "Chunki Pino ichma-ich obyektlarni log qila olmaydi va serializatsiyada xato beradi"
+      - "Chunki katta obyektni serializatsiya qilish sekin, boshqa xavfi esa deyarli yo'q"
+      - "Chunki tashqi kalitlar log maydonini bosib, maxfiy ma'lumot oqadi"
     answer: 3
     explain: "Pino hujjati tashqi obyektni to'g'ridan-to'g'ri mergingObject sifatida bermaslikni va kerak bo'lsa uni ilova boshqaradigan kalit ostiga qo'yishni maslahat beradi. Umuman olganda, ishonchsiz ma'lumotni log qilmaslik afzal."
 task:

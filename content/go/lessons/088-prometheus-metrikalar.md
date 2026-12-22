@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Servis uchun `http_requests_total` hisoblagichi bor va process qayta ishga tushdi. Prometheus grafigida nima ko'rinadi va qanday so'rov bilan to'g'ri o'qiladi?"
     options:
-      - "Counter nolga tushadi (reset); trend uchun `rate()` yoki `increase()` ishlatiladi, ular reset'ni hisobga oladi"
-      - "Qiymat uzilishsiz o'sishda davom etadi; `sum()` yetarli"
-      - "Counter eski qiymatni disk'dan tiklaydi"
-      - "Prometheus metrikani o'chiradi va qayta yaratadi"
+      - "Counter nolga qaytadi; `rate()` yoki `increase()` reset'ni hisobga oladi"
+      - "Qiymat uzilishsiz o'sishda davom etadi; `sum()` bilan o'qish yetarli"
+      - "Client counter'ni diskdan tiklaydi; xom qiymatni grafikka qo'yish kifoya"
+      - "Grafikda manfiy sakrash qoladi; uni `delta()` bilan o'qib tuzatish kerak"
     answer: 0
     explain: "Counter faqat o'sadi va faqat process xotirasida yashaydi. Qayta ishga tushganda nolga qaytadi. Prometheus funksiyalari rate/increase reset'ni aniqlab, uni to'g'rilaydi. Shuning uchun counter'ning xom qiymati hech qachon grafikka qo'yilmaydi."
   - q: "HTTP middleware'da `route` yorlig'i `r.URL.Path` dan olindi (`/devices/T-101`, `/devices/T-102`, ...). Nima bo'ladi?"
     options:
-      - "Hech narsa: label qiymatlari bepul"
-      - "Faqat 404 javoblar uchun muammo bo'ladi"
-      - "Prometheus bir xil prefikslarni avtomatik birlashtiradi"
-      - "Har yangi qurilma yangi time series hosil qiladi; seriyalar soni cheksiz o'sib, xotira va Prometheus narxi portlaydi"
+      - "Muammo yo'q: label qiymati shunchaki satr, seriya soni o'zgarmaydi"
+      - "Muammo 404 javoblarda bo'ladi: mavjud yo'llar bitta seriyaga tushadi"
+      - "Prometheus umumiy prefiksli yo'llarni o'zi bitta seriyaga birlashtiradi"
+      - "Har yangi qurilma yangi time series ochib, xotira cheksiz o'sadi"
     answer: 3
     explain: "Har noyob label kombinatsiyasi alohida time series. Cheksiz qiymatli label (user id, device id, xom yo'l) kardinallik portlashiga olib keladi, masalan, 1000 qurilma va 50 begona yo'l 1050 ta `route` qiymati beradi (bu hisob, o'lchov emas), namuna (`r.Pattern`) bilan esa qurilmalar sonidan qat'i nazar bitta qiymat qoladi. Qurilma bo'yicha tahlil kerak bo'lsa, log yoki trace ishlating."
   - q: "Histogram `le` bucket'lari kumulyativmi?"
     options:
-      - "Yo'q, har bucket faqat o'z oralig'idagi kuzatuvlar sonini beradi"
-      - "Ha, `le=\"0.1\"` bucket'i qiymati 0.1 dan kichik yoki teng barcha kuzatuvlarni o'z ichiga oladi; `+Inf` bucket'i `_count` ga teng"
-      - "Faqat Summary kumulyativ"
-      - "Bu client sozlamasiga bog'liq"
+      - "Yo'q, har bucket faqat o'z oralig'iga tushgan kuzatuvlarni sanaydi"
+      - "Ha, har bucket o'z chegarasidan kichik yoki teng hamma kuzatuvni sanaydi"
+      - "Yo'q, kumulyativ hisob Summary kvantillarida bo'ladi, histogramda emas"
+      - "Bu client sozlamasiga bog'liq: default'da har bucket alohida sanaladi"
     answer: 1
     explain: "Prometheus matn formatida bucket'lar kumulyativ (less than or equal). Bizning mini-registrda ichki hisoblagich har oraliq uchun alohida, chiqarishda esa yig'ib yoziladi. +Inf bucket jami kuzatuvlar soniga teng, _count bilan bir xil."
   - q: "Latency uchun histogram bucket'lari jamoa tomonidan `prometheus.DefBuckets` bilan qoldirildi, lekin sizning API'ingiz odatda 1-3 millisekundda javob beradi. Qanday xavf bor?"
     options:
-      - "Xavf yo'q, DefBuckets universal"
-      - "Histogram umuman ishlamaydi"
-      - "Hamma kuzatuvlar eng pastki bucket'ga tushadi, kvantil bahosi (histogram_quantile) bucket chegarasiga yaxlitlangani uchun juda qo'pol bo'ladi"
-      - "Kardinallik oshadi"
+      - "Xavf yo'q: DefBuckets istalgan latency diapazoniga moslashadi"
+      - "5 ms dan tez kuzatuvlar hech bir bucket'ga yozilmay, yo'qoladi"
+      - "Hammasi quyi bucket'ga tushib, kvantil bahosi qo'pol bo'ladi"
+      - "Kichik qiymatlar uchun yangi seriyalar ochilib, kardinallik oshadi"
     answer: 2
     explain: "DefBuckets 5 ms dan 10 s gacha umumiy diapazon uchun. Hamma kuzatuv 5 ms dan past bo'lsa, ular bitta bucket'da, kvantil esa bucket ichida interpolyatsiya qilingani uchun ma'nosiz. Bucket'larni o'z latency taqsimotingizga moslang."
   - q: "`runtime/metrics` dagi `/sched/goroutines:goroutines` metrikasi qanday turdagi qiymat beradi va nima uchun gauge deb hisoblanadi?"
     options:
-      - "Uint64; Description.Cumulative=false, ya'ni qiymat oshishi ham, kamayishi ham mumkin"
-      - "Float64Histogram, chunki goroutine'lar taqsimlanadi"
-      - "Uint64; Cumulative=true, ya'ni faqat o'sadi"
-      - "String, goroutine nomlari ro'yxati"
+      - "Uint64; Cumulative=false, qiymat oshishi ham, kamayishi ham mumkin"
+      - "Float64Histogram, chunki goroutine'lar holat bo'yicha taqsimlanadi"
+      - "Uint64; Cumulative=true, qiymat o'sib boradi va `rate` bilan o'qiladi"
+      - "Float64; Cumulative=false, chunki bu oxirgi soniyadagi o'rtacha son"
     answer: 0
     explain: "Tekshirdik: bu metrika uint64, Cumulative=false (goroutine yaratilishi va tugashi bilan o'zgaradi). Cumulative=true bo'lganlar (masalan, /sched/latencies:seconds) faqat o'sadi va ular uchun rate hisoblanadi."
   - q: "/metrics endpoint'ini asosiy ommaviy portda (8080) ochish va mijoz trafigi bilan aralashtirish nega tavsiya qilinmaydi?"
     options:
-      - "Prometheus faqat 9090 portga ulana oladi"
-      - "Go bitta process'da ikki handler'ni qo'llab-quvvatlamaydi"
-      - "/metrics ko'p CPU sarflaydi"
-      - "Metrikalar ichki tafsilot (route, versiya, resurs holati) oshkor qiladi va tashqaridan ochiq bo'lmasligi kerak; ichki port yoki tarmoq cheklovi xavfsizroq"
+      - "Prometheus metrikalarni 9090 portdan boshqa portdan scrape qila olmaydi"
+      - "Go bitta portda `/metrics` va API handler'larini birga ishlata olmaydi"
+      - "`/metrics` juda ko'p CPU sarflab, mijoz so'rovlarini bloklab qo'yadi"
+      - "Metrikalar ichki tafsilotni oshkor qiladi, tashqariga ochiq bo'lmasin"
     answer: 3
     explain: "Metrika endpoint'i autentifikatsiyasiz bo'ladi va servisning ichki tuzilishini ko'rsatadi. Odatda alohida ichki portda yoki tarmoq/ingress qoidalari bilan yopiq holda xizmat qilinadi. Prometheus istalgan portdan o'qiy oladi va Go bir process ichida bir nechta server ishlata oladi, shuning uchun bu cheklovlar yo'q."
 task:

@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "orders jadvalida (id PRIMARY KEY, status va updated_at indekssiz, customer_id indeksli). Qaysi UPDATE HOT bo'la oladi (sahifada joy yetarli deb hisoblang)?"
     options:
-      - "UPDATE orders SET customer_id = 7 WHERE id = 1"
-      - "Hech qaysi: HOT faqat INSERT'da ishlaydi"
+      - "UPDATE orders SET status = 'paid', customer_id = 7 WHERE id = 1"
+      - "Hech qaysi biri: HOT optimizatsiyasi INSERT uchun, UPDATE'ga emas"
       - "UPDATE orders SET status = 'paid', updated_at = now() WHERE id = 1"
-      - "UPDATE orders SET id = id + 1000000 WHERE id = 1"
+      - "UPDATE orders SET status = 'new', id = id + 1000000 WHERE id = 1"
     answer: 2
     explain: "HOT uchun o'zgargan ustunlarning birortasi birorta indeksda qatnashmasligi va yangi versiya uchun eski qator sahifasida joy bo'lishi kerak. status va updated_at hech qaysi indeksda yo'q. customer_id va id indekslangan: ularni o'zgartirish yangi indeks yozuvini talab qiladi, shuning uchun HOT emas."
   - q: "100 fillfactor bilan yaratilgan jadvalga 1000 qator yozildi, keyin ALTER TABLE ... SET (fillfactor = 70) bajarildi va har 5-qator yangilandi. Natija?"
     options:
-      - "Deyarli hech bir UPDATE HOT bo'lmaydi: mavjud sahifalar allaqachon to'la, yangi fillfactor ularni qayta joylashtirmaydi (jadvalni qayta yozish kerak)"
-      - "Hammasi HOT bo'ladi, chunki ALTER darhol har sahifadan 30% bo'shatadi"
-      - "ALTER xato beradi, jadvalda ma'lumot bor"
-      - "Faqat indekslangan ustunlar yangilansa HOT bo'ladi"
+      - "HOT deyarli bo'lmaydi: mavjud sahifalar to'la, ulardagi qatorlar qayta joylashtirilmaydi"
+      - "Hamma UPDATE HOT bo'ladi: ALTER darhol har bir sahifada 30% joy bo'shatib qo'yadi"
+      - "ALTER xato beradi: ma'lumoti bor jadvalning fillfactor qiymatini o'zgartirib bo'lmaydi"
+      - "Indekslangan ustun yangilangandagina HOT bo'ladi, chunki fillfactor indeksga joy ochadi"
     answer: 0
     explain: "Fillfactor INSERT'da sahifani qanchagacha to'ldirishni belgilaydi, mavjud sahifalarni o'zgartirmaydi. Hujjat ham saqlash parametrini o'zgartirgach kerakli ta'sir uchun jadvalni qayta yozish kerak bo'lishi mumkinligini aytadi. Laboratoriyada ALTER'dan keyin 200 UPDATE'dan faqat 3 tasi HOT bo'ldi (to'la sahifalarda joy yo'q), fillfactor 70 bilan yaratilgan jadvalda esa 200 tasi ham HOT edi."
   - q: "pg_stat_all_tables da n_tup_upd = 200, n_tup_hot_upd = 0, n_tup_newpage_upd = 200. Bu nimani bildiradi?"
     options:
-      - "Hamma UPDATE HOT bo'lgan"
-      - "Jadvalda UPDATE bo'lmagan"
-      - "Hamma yangi versiya eski qator sahifasiga sig'agan, lekin indeks sabab HOT bo'lmagan"
-      - "Hamma yangi versiya boshqa sahifaga tushgan: eski sahifada joy yetmagan, shuning uchun HOT ham bo'lmagan"
+      - "Hamma UPDATE HOT bo'lgan: har yangi versiya alohida yangi HOT sahifasiga yozilgan"
+      - "Jadvalda haqiqiy UPDATE bo'lmagan: 200 ta yangi sahifa INSERT hisobiga ochilgan"
+      - "Yangi versiyalar eski sahifaga sig'gan, lekin indeks tufayli HOT bo'lmagan"
+      - "Yangi versiyalarning hammasi boshqa sahifaga tushgan: eski sahifada joy yetmagan"
     answer: 3
     explain: "n_tup_newpage_upd yangi versiya yangi heap sahifasiga tushgan yangilashlarni sanaydi va hujjatga ko'ra ular doim non-HOT. Bu fillfactor 100 jadvalning odatiy belgisi: sahifalar to'la, joy yo'q. Indeks sabab HOT bo'lmagan, lekin yangi versiya o'sha sahifada qolgan yangilashlar n_tup_upd'da bor, n_tup_hot_upd va n_tup_newpage_upd'da yo'q."
   - q: "HOT chain'da 1-line pointer'dan 6-ga, undan 7-ga ulangan. Indeks qaysi line pointer'ga ishora qiladi va VACUUM (yoki pruning) dan keyin 1-pointer nima bo'ladi?"
     options:
-      - "Indeks oxirgi versiyaga ishora qiladi, 1-pointer o'chadi"
-      - "Indeks doim eng birinchi (ildiz) line pointer'ga ishora qiladi; tuple'i tozalangach u redirect bo'lib, tirik versiyaga yo'naltiradi"
-      - "Indeks har versiya uchun alohida yozuv saqlaydi"
-      - "Indeks yangilanadi va endi 7-pointer'ga ishora qiladi"
+      - "Indeks eng oxirgi versiyaga ishora qiladi, 1-pointer esa tozalangach LP_UNUSED bo'ladi"
+      - "Indeks ildiz pointer'ga ishora qiladi, u redirect bo'lib tirik versiyaga yo'naltiradi"
+      - "Indeks har versiyaga alohida yozuv saqlaydi, 1-pointer esa yozuvi bilan birga o'chadi"
+      - "Indeks UPDATE paytida 7-pointer'ga qayta yo'naltiriladi, 1-pointer esa bo'shatiladi"
     answer: 1
     explain: "HOT versiyalarida indeks yozuvi yo'q: indeks ildiz line pointer'ga ishora qiladi va skan chain bo'ylab HEAP_HOT_UPDATED belgisi bilan ketadi. Ildiz tuple'i ko'rinmay qolganda pointer o'chirib bo'lmaydi (indeks unga bog'liq), shuning uchun u redirect bo'ladi. Laboratoriyada 1-pointer lp_flags = 2 bo'ldi va tirik versiya 8-pointer'ga yo'naltirdi."
   - q: "Hech qachon UPDATE/DELETE qilinmaydigan, faqat INSERT bo'ladigan log jadvali uchun fillfactor qanday tanlanadi?"
     options:
-      - "30: ko'proq joy doim yaxshi"
-      - "50, chunki HOT har jadvalga kerak"
-      - "10, eng kichik qiymat eng xavfsiz"
-      - "100 (default): hech narsa yangilanmasa joy zaxiralashning foydasi yo'q, faqat jadval kattalashadi"
+      - "30: sahifada bo'sh joy qancha ko'p bo'lsa, keyingi INSERT'lar shuncha tez bajariladi"
+      - "50: HOT har qanday jadvalga kerak, shuning uchun sahifaning yarmi zaxirada turishi lozim"
+      - "10: eng kichik qiymat eng xavfsiz, chunki sahifada lock to'qnashuvi kamayadi"
+      - "100 (default): yangilanmaydigan jadvalda zaxira joyning hech qanday foydasi yo'q"
     answer: 3
     explain: "Hujjat: yozuvlari hech qachon yangilanmaydigan jadval uchun to'liq to'ldirish eng yaxshi. Past fillfactor sahifalarda joyni behuda band qiladi: laboratoriyada 1000 qator 100 da 18 sahifa, 70 da 25 sahifa oldi. Ortiqcha sahifa skan, keshdagi joy va zaxira hajmini oshiradi."
   - q: "id PRIMARY KEY va b indekslangan jadvalda UPDATE s SET b = b (qiymat o'zgarmaydi) bajarildi, sahifada joy yetarli. HOT bo'ladimi?"
     options:
-      - "Yo'q: indekslangan ustun UPDATE ro'yxatida ko'rinsa, doim non-HOT"
-      - "Ha: PostgreSQL eski va yangi qiymatni bitma-bit solishtiradi; o'zgarmagan bo'lsa indeks yozuvi kerak emas"
-      - "Faqat b PRIMARY KEY bo'lsa"
-      - "Faqat fillfactor 100 bo'lsa"
+      - "Yo'q: indekslangan ustun SET ro'yxatida ko'rinsa, UPDATE non-HOT bo'ladi"
+      - "Ha: qiymat bitma-bit o'zgarmagan, yangi indeks yozuvi kerak emas"
+      - "Faqat `b` PRIMARY KEY tarkibida bo'lsa HOT bo'ladi, oddiy indeksda bo'lmaydi"
+      - "Faqat fillfactor 100 bo'lsa HOT bo'ladi, chunki versiya joyida yoziladi"
     answer: 1
     explain: "README.HOT: o'zgargan ustunlar bajarilish paytida eski va yangi qiymatning binary ko'rinishini solishtirib aniqlanadi. Laboratoriyada indekslangan b ustuni bir xil qiymatga yangilangan 200 UPDATE ham HOT bo'ldi, qiymat o'zgargan 200 tasi esa bo'lmadi. Shuning uchun ORM'ning 'hamma ustunni qayta yozadigan' UPDATE'i ham o'zgarmagan ustunlar uchun HOT'ni buzmaydi."
   - q: "Bitta qatorni 2000 marta alohida tranzaksiyada yangiladik va VACUUM ishlatmadik. Indekssiz yangilangan ustunli jadval 1 sahifada qoldi, yangilangan ustuniga indeks qo'yilgan jadval esa 7 sahifaga o'sdi. Nega?"
     options:
-      - "Indeksli jadvalda UPDATE sekinroq, shuning uchun ko'proq sahifa kerak"
-      - "Ikkala jadval ham 1 sahifada qolishi kerak edi; farq tasodif"
-      - "HOT versiyalarini sahifa ichidagi pruning to'liq tozalaydi (line pointer'lari ham qayta ishlatiladi); non-HOT versiyalarning line pointer'iga indeks yozuvi ishora qiladi, uni VACUUM indeksni tozalamaguncha bo'shatib bo'lmaydi"
-      - "Indekssiz jadvalda eski versiyalar umuman saqlanmaydi"
+      - "Indeksli jadvalda UPDATE sekinroq bajariladi, shu vaqt ichida ko'proq yangi sahifa ochiladi"
+      - "Indekssiz jadvalda UPDATE qatorni joyida qayta yozadi, shuning uchun eski versiya paydo bo'lmaydi"
+      - "HOT versiyalarini sahifa pruning'i to'liq tozalaydi, non-HOT line pointer'lari VACUUM'ni kutadi"
+      - "Indeksli jadvalda har UPDATE indeks nusxasini heap fayliga yozadi va u 6 sahifani egallaydi"
     answer: 2
     explain: "HOT'da oraliq versiyalar normal ish paytida (hatto SELECT paytida) butunlay olib tashlanadi va line pointer'lar qayta ishlatiladi. Non-HOT versiyalarda indeks yozuvlari bor, shuning uchun sahifa ichidagi tozalash tuple'larni olib tashlasa ham line pointer'larni bo'shatolmaydi. Natijada sahifalar o'lik line pointer'lar bilan to'ladi (sahifada 291 tagacha; 2000 / 291 = 6,9 bo'lib, 7 sahifaga mos keladi) va VACUUM kutiladi. Laboratoriyada hot_t 1 sahifa, cold_t 7 sahifa bo'ldi."
 task:

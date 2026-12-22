@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Cache kaliti metod + yo'l. Ilova havolani `X-Forwarded-Host` dan quradi, header cache kalitiga kirmaydi (unkeyed). Hujumchi bitta so'rov yuboradi. Natija?"
     options:
-      - "Cache hujumchi so'rovi uchun saqlaydi, boshqa foydalanuvchilarga ta'sir qilmaydi"
-      - "Cache so'rovni rad etadi"
-      - "Hujumchining qiymati bilan yaratilgan javob cache'ga tushadi va keyingi foydalanuvchilarga beriladi"
-      - "Brauzer javobni bloklaydi"
+      - "Javob hujumchining o'z so'rovi uchun saqlanadi, boshqalarga ta'sir qilmaydi"
+      - "Cache noma'lum header'ni ko'rib, bu so'rov javobini saqlamaydi"
+      - "Hujumchi qiymati kirgan javob cache'lanib, boshqalarga ham beriladi"
+      - "Brauzer begona domenli havolani sezib, javobni bloklaydi"
     answer: 2
     explain: "Unkeyed input javobni o'zgartiradi, lekin kalitni emas. Shuning uchun poisoned javob umumiy kalit ostida saqlanadi va barcha foydalanuvchilarga beriladi. Tuzatish: javob unkeyed ma'lumotga bog'liq bo'lmasin."
   - q: "Foydalanuvchiga xos sahifani (profil) umumiy CDN keshlamasligi uchun MDN nima tavsiya qiladi?"
@@ -30,34 +30,34 @@ quiz:
     explain: "MDN: cookie bilan shaxsiy kontentni qayta ishlatmaslik uchun Vary'da cookie ko'rsatish o'rniga Cache-Control: private belgilang. `public` aksincha, umumiy keshlashga ruxsat beradi. Vary: User-Agent katta xilma-xillik tufayli kesh samaradorligini yo'qotadi."
   - q: "CDN `.css` bilan tugaydigan har yo'lni statik deb keshlaydi. Origin esa `/account/profile/me.css` ni `/account/profile` deb o'qib, kirgan foydalanuvchining profilini qaytaradi. Qurbon shu havolani ochdi. Keyin nima bo'ladi?"
     options:
-      - "Hech narsa: cookie bor so'rovlar hech qachon keshlanmaydi"
-      - "CDN javobni Content-Type bo'yicha rad etadi"
-      - "Hujumchi faqat o'z profilini ko'radi"
-      - "Qurbonning shaxsiy profili shu yo'l kaliti ostida keshga tushadi va hujumchi o'sha havolani cookie'siz so'rab oladi"
+      - "Hech narsa: CDN cookie yuborilgan so'rovning javobini keshlay olmaydi"
+      - "CDN `Content-Type` HTML ekanini ko'rib, javobni rad etadi"
+      - "Hujumchi havolani so'rasa, o'zining profilini ko'radi"
+      - "Uning profili keshga tushadi va hujumchi o'sha havola bilan oladi"
     answer: 3
     explain: "Bu cache deception: kesh qaroriga javobning o'zi emas, yo'l kengaytmasi ta'sir qiladi, origin esa ortiqcha yo'l qismini e'tiborsiz qoldiradi. Qoida cookie'ni hisobga olmasa, shaxsiy javob umumiy kalitga tushadi."
   - q: "Kesh qoidasi: yo'l `/assets/` bilan boshlansa statik deb saqlanadi (xom yo'l bo'yicha). Origin esa `%2f` ni ochib, `..` ni hisoblaydi. Qurbon `/assets/..%2faccount/profile` havolasini ochdi. Nimaga olib keladi?"
     options:
-      - "Kesh uni statik deb saqlaydi, origin esa shaxsiy sahifani beradi: shaxsiy javob umumiy kalit ostida qoladi"
-      - "Kesh yo'lni normalizatsiya qilib, rad etadi"
-      - "Origin 404 qaytaradi, shuning uchun xavf yo'q"
-      - "Faqat HTTPS'da muammo bo'ladi"
+      - "Shaxsiy javob statik deb keshlanib, umumiy kalitda qoladi"
+      - "Kesh yo'lni origin kabi normalizatsiya qiladi va so'rovni saqlamaydi"
+      - "Origin `%2f` ni ochmay 404 qaytaradi, shuning uchun xavf yo'q"
+      - "Muammo HTTPS'siz saytda chiqadi: TLS kesh kalitini himoya qiladi"
     answer: 0
     explain: "Kesh va origin yo'lni turlicha o'qiydi (parser differential). Brauzer literal `..` ni yuborishdan oldin o'zi normalizatsiya qiladi, kodlangan `%2f` ni esa tegmaydi, shuning uchun qurbon orqali ishlaydigan variant kodlangan shaklda. Qoida xom yo'lga, origin normalizatsiya qilingan yo'lga qaraydi, shuning uchun tekshirilgan narsa va bajarilgan narsa farq qiladi. Tuzatish: kesh ham origin bilan bir xil normalizatsiya qiladi yoki qarorni javob header'lariga asoslaydi."
   - q: "Zararli javob allaqachon keshga tushgan. Ilovani tuzatib, endi javobga `Cache-Control: no-store` qo'shdingiz. Keshdagi zararli nusxa nima bo'ladi?"
     options:
-      - "Darhol o'chadi"
-      - "Qoladi: no-store yangi javob saqlanishini to'sadi, eskisini o'chirmaydi; keshni purge qilish kerak"
-      - "Brauzerlar uni e'tiborsiz qoldiradi"
-      - "Faqat Vary qo'shilsa o'chadi"
+      - "Darhol o'chadi: kesh yangi header'ni ko'rib bekor qiladi"
+      - "Qoladi: no-store eski nusxani o'chirmaydi, purge kerak"
+      - "Brauzerlar uni `no-store` sababli e'tiborga olmaydi"
+      - "Javobga `Vary` qo'shilgandagina u o'chib ketadi"
     answer: 1
     explain: "no-store javob saqlanishini to'sadi, lekin shu URL uchun allaqachon saqlangan eski javobni o'chirmaydi. Tuzatishdan keyin CDN keshini purge qilish ham jarayonga kiradi."
   - q: "Javobda `Cache-Control` yo'q, lekin `Last-Modified` bor. Umumiy kesh nima qilishi mumkin (MDN)?"
     options:
-      - "Hech qachon saqlamaydi"
-      - "Faqat HTTPS bo'lsa saqlaydi"
-      - "Javobni baribir saqlab, taxminiy muddat bilan qayta ishlatishi mumkin (heuristik keshlash)"
-      - "Har safar origin'dan qayta so'raydi"
+      - "`Cache-Control` yo'q javobni umumiy kesh saqlamaydi"
+      - "Javobni HTTPS bo'lsagina bir yil saqlab turadi"
+      - "Javobni saqlab, taxminiy muddat bilan qayta ishlatishi mumkin"
+      - "Har so'rovda origin'dan `If-Modified-Since` bilan qayta tekshirishi shart"
     answer: 2
     explain: "MDN: Cache-Control berilmasa ham javoblar ma'lum shartlarda saqlanadi va qayta ishlatiladi (heuristik keshlash). Shuning uchun shaxsiy javobga ham aniq Cache-Control yozish kerak."
 task:

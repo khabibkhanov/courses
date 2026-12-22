@@ -10,10 +10,10 @@
     {
       "q": "10 ta pod har biri o'z p99 latency sini summary sifatida beradi. Servis bo'yicha p99 ni qanday olish to'g'ri?",
       "options": [
-        "10 ta p99 ning o'rtachasini olish",
-        "10 ta p99 ning maksimumini olish",
-        "Summary bilan buni to'g'ri qilib bo'lmaydi; histogram bucket'larini yig'ib, keyin quantile hisoblash kerak",
-        "Eng ko'p trafik olgan pod ning p99 ini olish"
+        "10 ta pod ning p99 qiymatlarini olib, ularning oddiy o'rtachasini hisoblash",
+        "10 ta pod ning p99 qiymatlaridan eng kattasini servis p99 i deb olish",
+        "Summary bilan to'g'ri qilib bo'lmaydi: histogram bucket'larini yig'ib hisoblash kerak",
+        "Eng ko'p trafik olgan pod ning p99 qiymatini butun servisniki deb qabul qilish"
       ],
       "answer": 2,
       "why": "Prometheus hujjatiga ko'ra summary quantile'larini agregatsiya qilish statistik ma'nosiz. Histogram'lar instance'lar bo'yicha yig'iladi."
@@ -21,10 +21,10 @@
     {
       "q": "Dasturchi `vehicle_id` ni (30 000 mashina) request latency metrikasiga label sifatida qo'shmoqchi. Eng yaxshi alternativa qaysi?",
       "options": [
-        "Label sifatida qo'shish, Prometheus buni ko'taradi",
-        "vehicle_id ni span atributi va strukturalangan log maydoni qilish; metrikada past cardinality label'lar qoldirish",
-        "Har bir mashina uchun alohida Prometheus",
-        "Metrikani butunlay o'chirish"
+        "Label sifatida qo'shish: Prometheus 30 000 qiymatni series sonisiz indekslaydi",
+        "Uni span atributi va log maydoni qilish, metrikada past cardinality qoldirish",
+        "Har bir mashina uchun alohida Prometheus instance ko'tarib, label ni saqlash",
+        "Latency metrikasini butunlay o'chirib, mashina bo'yicha tahlildan voz kechish"
       ],
       "answer": 1,
       "why": "Yuqori cardinality o'lchovlar trace va log uchun; metrika series soni label kombinatsiyalari bilan ko'payadi."
@@ -32,10 +32,10 @@
     {
       "q": "`traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01` da `00f067aa0ba902b7` nima?",
       "options": [
-        "Trace ID",
+        "Trace ID: butun so'rov zanjirini birlashtiradi",
         "Chaqiruvchi span ID si (parent-id)",
-        "Sampling foizi",
-        "Vendor ma'lumoti"
+        "Sampling foizi: saqlash ehtimoli",
+        "Vendor ma'lumoti (tracestate)"
       ],
       "answer": 1,
       "why": "Format: version-traceid(32 hex)-parentid(16 hex)-flags. Oxirgi 01 sampled flag."
@@ -43,10 +43,10 @@
     {
       "q": "Barcha xatoli trace'larni saqlash kafolati kerak. Qaysi sampling buni beradi?",
       "options": [
-        "SDK dagi 1% head sampling",
-        "Trace tugagach qaror qiladigan tail sampling",
-        "Trace ID ratio sampling",
-        "Hech qanday sampling buni bermaydi"
+        "SDK dagi 1% head sampling: xatoli so'rovlar o'zi ajratiladi",
+        "Trace tugagach xato borligini ko'rib qaror qiladigan tail sampling",
+        "Trace ID ratio sampling: xatoli trace ID lar doim tanlanadi",
+        "Sampling buni bera olmaydi, chunki qaror trace boshida olinadi"
       ],
       "answer": 1,
       "why": "Head sampling qarorni trace boshida qiladi va xato bo'lishini bilmaydi. Tail sampling butun trace ni ko'rib qaror qiladi."
@@ -54,10 +54,10 @@
     {
       "q": "Collector gateway ning 3 ta replikasi tail sampling qiladi, oldida oddiy round-robin load balancer. Nima muammo?",
       "options": [
-        "Muammo yo'q",
-        "Bitta trace ning span'lari turli replikalarga tushadi va hech biri butun trace ni ko'rmaydi; traceID bo'yicha marshrutlash kerak",
-        "Round-robin juda sekin",
-        "Tail sampling faqat bitta replika bilan ishlaydi"
+        "Muammo yo'q: replikalar span larni o'zaro almashib, trace ni yig'ib oladi",
+        "Bitta trace span lari turli replikalarga tushadi; traceID bo'yicha yo'naltirish kerak",
+        "Round-robin juda sekin: span lar navbatda kutib, tail sampling kechikadi",
+        "Tail sampling ko'p replikada ishlamaydi, shuning uchun gateway bitta bo'lsin"
       ],
       "answer": 1,
       "why": "OTel hujjati load-balancing exporter ni routing_key: traceID bilan ishlatib, trace span'larini bitta Collector ga yig'ishni tavsiya qiladi."
@@ -65,10 +65,10 @@
     {
       "q": "SLO uchun xato darajasini 1% head sampling qilingan trace'lardan hisoblash nima uchun yomon?",
       "options": [
-        "Hech qanday muammo yo'q",
-        "Kam hodisalarda statistik shovqin katta va sampling siyosati o'zgarsa SLI buziladi; SLI barcha so'rovlar bo'yicha metrikadan hisoblanishi kerak",
-        "Trace'larda status yo'q",
-        "Trace'lar faqat latency ni o'lchaydi"
+        "Muammo yo'q: 1% namuna kam uchraydigan xatolarni ham aniq ko'rsatadi",
+        "Kam hodisada shovqin katta, sampling o'zgarsa SLI buziladi; metrikadan hisoblang",
+        "Trace larda status maydoni yo'q, shuning uchun xatoni muvaffaqiyatdan ajratib bo'lmaydi",
+        "Trace lar faqat latency ni o'lchaydi, xato darajasi esa loglardan olinishi shart"
       ],
       "answer": 1,
       "why": "Metrikalar arzon va barcha so'rovni qamraydi; sampling qilingan ma'lumot SLI uchun ishonchsiz manba."
@@ -76,10 +76,10 @@
     {
       "q": "OpenTelemetry HTTP semantic conventions bo'yicha `GET /vehicles/12345` server span ining nomi qanday bo'lishi kerak?",
       "options": [
-        "GET /vehicles/12345",
-        "GET /vehicles/:id (http.route bo'yicha)",
-        "vehicles",
-        "HTTP 200"
+        "`GET /vehicles/12345` (so'ralgan URL yo'li)",
+        "`GET /vehicles/:id` (`http.route`)",
+        "`vehicles` (resurs nomi, method siz)",
+        "`HTTP GET 200` (method va status kodi)"
       ],
       "answer": 1,
       "why": "Span nomi {method} {http.route}; URI yo'lining o'zi cardinality sababli ishlatilmaydi."
@@ -87,10 +87,10 @@
     {
       "q": "Node.js servisida OTel eksport navbati to'lib qoldi (Collector javob bermayapti). To'g'ri xatti-harakat qaysi?",
       "options": [
-        "So'rovlarni Collector tiklanguncha bloklash",
-        "Telemetriyani tashlash va so'rovlarni normal xizmat qilishda davom etish",
-        "Servisni restart qilish",
-        "Telemetriyani sinxron diskka yozish"
+        "Collector tiklanguncha yangi so'rovlarni bloklab, telemetriyani saqlab qolish",
+        "Telemetriyani tashlab, so'rovlarga normal xizmat ko'rsatishda davom etish",
+        "Navbatni bo'shatish uchun servisni avtomatik ravishda restart qilib yuborish",
+        "Har bir so'rov ichida telemetriyani sinxron ravishda diskka yozib borish"
       ],
       "answer": 1,
       "why": "Telemetriya pipeline ilovani hech qachon bloklamasligi kerak; aks holda observability incident sababchisiga aylanadi."

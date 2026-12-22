@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "Yuboruvchi qatori: `cwnd:39 unacked:39 snd_wnd:1763328 rtt:36.759/3.825 minrtt:0.033 delivery_rate 9570912bps`, link 10 Mbit/s. Ulanishni nima cheklaydi?"
     options:
-      - "Qabul qiluvchi oynasi, chunki `snd_wnd` bor"
-      - "Ilova yetarli ma'lumot bermayapti"
-      - "Tarmoq: yo'ldagi paketlar `cwnd` ga teng, `snd_wnd` esa juda katta; link to'lgan va `rtt` navbat hisobiga o'sgan"
-      - "Yuborish buferi (`tcp_wmem`) kichik"
+      - "Qabul qiluvchi oynasi: `snd_wnd` chiqqani yuboruvchi oynaga qotganini bildiradi"
+      - "Ilova: u yetarli ma'lumot bermayapti, shuning uchun `unacked` kichik qolgan"
+      - "Tarmoq: yo'ldagi paketlar `cwnd` ga teng, link to'lgan va navbat `rtt` ni oshirgan"
+      - "Yuborish buferi: `tcp_wmem` kichik bo'lgani uchun `cwnd` bundan o'sa olmayapti"
     answer: 2
     explain: "`unacked` `cwnd` ga teng: yuboruvchi congestion control ruxsat bergancha yubormoqda. `snd_wnd` 1.7 MB, `unacked * mss` esa 56 KB: qabul qiluvchi cheklamayapti. `app_limited` belgisi yo'q va `notsent` katta: ilova ham cheklamayapti. `delivery_rate` link tezligiga yaqin."
   - q: "Ilova qabul qiluvchi socket'ida `setsockopt(SO_RCVBUF)` chaqirdi. `tcp_rmem` ning maksimumini 32 MiB ga ko'tardik. Bu socket uchun nima o'zgaradi?"
     options:
-      - "Hech narsa: shu socket uchun autotuning o'chgan, `tcp_rmem` maksimumi e'tiborga olinmaydi; bufer so'ralgan qiymatga (kernel ikkiga ko'paytiradi, `rmem_max` bilan cheklangan) bog'liq"
-      - "Bufer avtomatik 32 MiB gacha o'sadi"
-      - "Kernel `SO_RCVBUF` ni e'tiborsiz qoldiradi"
-      - "Window Scale o'chadi"
+      - "Hech narsa: autotuning o'chgan, `tcp_rmem` maksimumi qo'llanmaydi"
+      - "Bufer yuklama ostida avtomatik ravishda 32 MiB gacha o'sa boshlaydi"
+      - "Kernel `SO_RCVBUF` qiymatini bekor qilib, autotuning'ni qayta yoqadi"
+      - "Window Scale o'chadi va oyna 65535 baytdan katta bo'la olmay qoladi"
     answer: 0
     explain: "Kernel hujjati: `SO_RCVBUF` bilan sozlash socket'ning avtomatik sozlanishini o'chiradi va bu holda `tcp_rmem` ning maksimumi e'tiborga olinmaydi. `socket(7)`: kernel qiymatni ikkiga ko'paytiradi va `rmem_max` bilan cheklaydi."
   - q: "`send 12290215bps` va `delivery_rate 9570912bps` bir ulanishda. Linkning tezligi 10 Mbit/s. Qaysi son tezlikning o'lchovi va nega ikkinchisi katta?"
     options:
-      - "`send` o'lchov; `delivery_rate` hisob"
-      - "Ikkalasi ham o'lchov, farq o'lchov xatosi"
-      - "`delivery_rate` link tezligidan oshmasligi kerak, `send` esa kichik bo'lishi kerak: bu xato"
-      - "`delivery_rate` o'lchov; `send` esa `cwnd * mss * 8 / rtt` hisobi va rtt navbat hisobiga oshgani uchun link tezligidan katta chiqdi"
+      - "`send` o'lchov, `delivery_rate` esa hisob: navbat tufayli hisob past chiqqan"
+      - "Ikkalasi ham o'lchov: farq ikki xil taymerning oddiy o'lchov xatosidan kelib chiqqan"
+      - "Ikkalasi ham hisob: `send` katta, chunki unga qayta yuborilgan baytlar qo'shilgan"
+      - "`delivery_rate` o'lchov; `send` esa `cwnd * mss * 8 / rtt` formulasidan chiqqan hisob"
     answer: 3
     explain: "`send` = `39 * 1448 * 8 / 0.036759` = 12.29 Mbit/s: bu `cwnd` va rtt dan hisoblangan baho. Kernel hujjati ham pacing uchun `cwnd * mss / srtt` ni shunday ta'riflaydi. `delivery_rate` esa haqiqatda yetkazilgan tezlikni o'lchaydi."
   - q: "Qatorda `cwnd:15 unacked:6 mss:1448 snd_wnd:8688 rwnd_limited:2984ms(100.0%)`. Nima qilish kerak?"
     options:
-      - "Yuboruvchi tomonda congestion control'ni BBR'ga almashtirish"
-      - "Qabul qiluvchi tomonda `SO_RCVBUF` ni olib tashlash yoki o'lchangan BDP asosida kattalashtirish va `tcp_rmem` maksimumini tekshirish"
-      - "`tcp_slow_start_after_idle` ni 0 ga qo'yish"
-      - "Link tezligini oshirish"
+      - "Yuboruvchi tomonda congestion control'ni BBR'ga almashtirib, `cwnd` ni tezroq o'stirish"
+      - "Qabul tomonida `SO_RCVBUF` ni olib tashlash yoki BDP bo'yicha kattalashtirish"
+      - "Yuboruvchida `tcp_slow_start_after_idle` ni 0 qilib, `cwnd` ni saqlab qolish"
+      - "Link tezligini oshirish, chunki ulanish barcha vaqt tarmoq sig'imiga tiralib turibdi"
     answer: 1
     explain: "`6 * 1448 = 8688 = snd_wnd`: yo'ldagi baytlar qabul qiluvchi oynasiga teng, `cwnd` esa to'lmagan. Ulanish barcha vaqt oynaga qotgan. Cheklash qabul qiluvchi tomonda, shuning uchun sozlama ham shu yerda."
   - q: "`rtt:36.759/3.825` va `minrtt:0.033` farqi nimani bildiradi?"
     options:
-      - "Yo'lning fizik uzunligi 36 ms ekanini"
-      - "Jitter 3.8 ms ekanini"
-      - "Yuklama paytida yo'lda 36 ms atrofida standing queue turganini, minimal RTT esa navbatsiz yo'lni"
-      - "`minrtt` o'lchov xatosi"
+      - "Yo'lning fizik uzunligi 36 ms, `minrtt` esa faqat handshake vaqtini bildiradi"
+      - "Jitter 3.8 ms, `minrtt` bilan farq esa shu jitter'ning to'plangan qiymati"
+      - "Yuklama paytida 36 ms atrofida standing queue turgan, `minrtt` esa navbatsiz"
+      - "`minrtt` o'lchov xatosi: RTT 33 mikrosekund bo'lishi amalda mumkin emas"
     answer: 2
     explain: "`minrtt` kernel kuzatgan eng kichik RTT (navbatsiz yo'l), `rtt` esa joriy o'rtacha. Farq navbatdagi kutish: 60 000 baytlik `tbf` navbati 10 Mbit/s da eng ko'pi bilan 48 ms qo'shadi, o'lchangan 37 ms shunga mos (53-dars)."
   - q: "Konteynerda `tcp_rmem` maksimumi 33554432, `rmem_max` esa 4194304. Bu zid emasmi?"
     options:
-      - "Zid emas: `rmem_max` faqat `SO_RCVBUF` bilan so'ralgan buferni cheklaydi, autotuning esa `tcp_rmem` ning maksimumigacha o'sadi"
-      - "Zid: kernel kichigini oladi"
-      - "Zid: `rmem_max` `tcp_rmem` ni o'zgartiradi"
-      - "Zid: ikkala sozlama bir narsa"
+      - "Zid emas: `rmem_max` faqat `SO_RCVBUF` so'rovini, autotuning'ni esa `tcp_rmem` cheklaydi"
+      - "Zid: kernel ikkalasidan kichigini oladi, shuning uchun autotuning 4 MiB da to'xtaydi"
+      - "Zid: `rmem_max` keyin o'qiladi va `tcp_rmem` maksimumini o'z qiymatiga tushiradi"
+      - "Zid: ikkisi bitta sozlamaning ikki nomi, oxirgi yozilgan qiymat amal qiladi"
     answer: 0
     explain: "`tcp_rmem` ning maksimumi avtomatik sozlanadigan buferlar uchun, `rmem_max` va `wmem_max` esa `SO_RCVBUF` va `SO_SNDBUF` bilan so'raladigan qiymatlar uchun (`tcp(7)`). Ular turli yo'llarni cheklaydi."
   - q: "`net.ipv4.tcp_ecn = 2` (standart). Bu nimani anglatadi?"
     options:
-      - "ECN o'chiq: ulanishlar ECN ishlatmaydi"
-      - "Kiruvchi ulanishlarda so'ralsa ECN qabul qilinadi, chiquvchi ulanishlarda ECN so'ralmaydi"
-      - "ECN doim so'raladi va talab qilinadi"
-      - "Faqat CE belgilangan paketlar o'tkaziladi"
+      - "ECN butunlay o'chiq: kiruvchida ham, chiquvchida ham ishlatilmaydi"
+      - "Kiruvchida so'ralsa ECN qabul qilinadi, chiquvchida esa so'ralmaydi"
+      - "ECN chiquvchida so'raladi, kiruvchida so'ralsa esa rad etiladi"
+      - "Ikkala yo'nalishda ham ECN so'raladi va peer'dan talab qilinadi"
     answer: 1
     explain: "`tcp(7)` bo'yicha `0` o'chiq, `1` kiruvchida qabul qiladi va chiquvchida so'raydi, `2` esa kiruvchida qabul qiladi, lekin chiquvchida so'ramaydi (Linux 2.6.31 dan standart). ECN o'zi 53-darsda."
 task:

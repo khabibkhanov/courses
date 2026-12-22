@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Nima uchun pprof endpoint'lari public portda emas, alohida admin portda (127.0.0.1) ochilgan?"
     options:
-      - "pprof public portda ishlamaydi"
-      - "Profil va metrikalar ichki ma'lumot beradi va resurs sarflaydi; ularni tashqariga ochish xavfli, admin port esa tarmoq darajasida yopiladi"
-      - "Admin portda pprof tezroq ishlaydi"
-      - "net/http/pprof faqat 127.0.0.1 da ishlaydi"
+      - "`net/http` public portda pprof handler'larini ulashga ruxsat bermaydi"
+      - "Ular ichki ma'lumot beradi va resurs sarflaydi: tashqariga ochilmasin"
+      - "Admin portda profil yig'ish runtime ichida ancha tezroq bajariladi"
+      - "`net/http/pprof` paketi 127.0.0.1 manzilidan boshqasida ishlamaydi"
     answer: 1
     explain: "Profillar dastur ichki tuzilmasini ko'rsatadi, `/debug/pprof/profile` esa sekundlar davomida CPU yuklaydi. Lokal sinovda admin portda /debug/pprof/cmdline 200, public portda 404 bo'ldi. pprof o'zi portga bog'liq emas: qaysi mux'ga ulansangiz, o'sha yerda ishlaydi."
   - q: "Servis SIGTERM oldi. Quyidagi tartiblardan qaysi biri to'g'ri?"
     options:
-      - "Serverni darhol Close qilish, keyin readiness'ni o'chirish"
-      - "Faqat Shutdown chaqirish, readiness'ga tegmaslik"
-      - "Readiness'ni 503 ga o'tkazish, load balancer trafikni olib tashlashi uchun drain kutish, keyin Shutdown bilan ishlayotgan so'rovlarni tugatish"
-      - "os.Exit(0) chaqirish"
+      - "Darhol `Close` chaqirish, so'ng readiness'ni o'chirib, drain kutish"
+      - "`Shutdown` chaqirish, readiness esa process chiqquncha 200 qaytaradi"
+      - "Readiness'ni 503 qilish, drain kutish, so'ng `Shutdown` bilan tugatish"
+      - "Readiness'ni 503 qilib, shu zahoti `os.Exit(0)` bilan chiqish"
     answer: 2
     explain: "Readiness o'zgarmasa, load balancer yangi so'rovlarni yuborishda davom etadi va ular to'xtayotgan serverga tushadi. Close ishlayotgan so'rovlarni uzadi: topshiriqda uzoq so'rov `xato` bilan tugadi, Shutdown bilan `200 tugadi`. os.Exit deferred funksiyalarni o'tkazib yuboradi."
   - q: "`Timeout` middleware `r.WithContext(ctx)` bilan so'rov nusxasini yaratadi. Bu access log'dagi `route` maydoniga qanday ta'sir qildi va qanday hal qilindi?"
     options:
-      - "Ta'sir qilmadi"
-      - "Tashqi qatlam o'z so'rovida `r.Pattern` ni bo'sh ko'rdi (mux nusxaga yozadi); `RouteCapture` mux atrofida turib tanlangan marshrutni statusWriter'ga yozadi"
-      - "Route doim 404 bo'ldi; mux almashtirildi"
-      - "Log yozilmadi; Observe olib tashlandi"
+      - "Ta'sir qilmadi: nusxadagi `r.Pattern` asl so'rovga o'zi ko'chadi"
+      - "`r.Pattern` bo'sh ko'rindi; `RouteCapture` uni uzatib berdi"
+      - "Route doim 404 bo'ldi; `ServeMux` boshqa router'ga almashtirildi"
+      - "Access log yozilmadi; `Observe` middleware zanjirdan olib tashlandi"
     answer: 1
     explain: "Birinchi variantda access log'da route bo'sh edi: mux `Request.Pattern` (Go 1.23 dan) ni ichki nusxada o'rnatadi. RouteCapture mux'ni o'rab, uning so'rovidagi qiymatni statusWriter'ga uzatadi, Observe esa uni log qiladi."
   - q: "`config.Load(getenv func(string) string)` nega `os.Getenv` ni to'g'ridan-to'g'ri chaqirmaydi?"
     options:
-      - "os.Getenv sekin"
-      - "Funksiya paketlar ichida chaqirilmasligi kerak"
-      - "Go muhit o'zgaruvchilarini faqat main'da o'qishga ruxsat beradi"
-      - "Getenv'ni parametr qilish sinovga global holatsiz xaritadan sozlama berish imkonini beradi; noto'g'ri qiymatlar `errors.Join` bilan hammasi birdan qaytariladi"
+      - "`os.Getenv` har chaqiruvda syscall qilib, ishga tushishni sekinlatadi"
+      - "`os.Getenv` `main` paketidan tashqarida bo'sh satr qaytaradi"
+      - "`Getenv` funksiyasi qiymatlarni o'qishda avtomatik tekshirib beradi"
+      - "Sinovda global muhit o'rniga oddiy xaritadan sozlama bera olish uchun"
     answer: 3
     explain: "Bog'liqlikni parametr qilish (94-dars) sinovni deterministik qiladi: `t.Setenv` yoki global holat kerak emas. Joriy xato ro'yxati foydalanuvchiga bir ishga tushirishda hamma muammoni ko'rsatadi."
   - q: "CI'da `govulncheck ./...` (vuln-mgmt) nimani ko'rsatadi?"
     options:
-      - "Bog'liqliklardagi barcha CVE'larni, ishlatilishidan qat'i nazar"
-      - "Faqat go.mod'dagi eski versiyalarni"
-      - "Zaiflik kodingizdan haqiqatan chaqirilishi mumkin bo'lgan funksiyalarda bo'lsa, shuni ko'rsatadi; bu shovqinni kamaytiradi"
-      - "Faqat standart kutubxona zaifliklarini"
+      - "Bog'liqliklardagi barcha CVE'larni, chaqirilishidan qat'i nazar"
+      - "go.mod'dagi yangiroq versiyasi chiqqan eskirgan modullarni"
+      - "Kodingiz chaqiradigan zaif funksiyalarga tegishli zaifliklarni"
+      - "Standart kutubxonaga tegishli zaifliklarni, tashqi modullarsiz"
     answer: 2
     explain: "govulncheck Go zaifliklar bazasini kodingizning chaqiruv grafiga qarshi tekshiradi va ta'sir qiladigan zaifliklarni ajratadi (90-dars). Shu darsda asbob sandbox'da yuklanmagani uchun ishga tushirilmagan: CI konfiguratsiyasi faqat matn sifatida berilgan."
   - q: "`ReadyDrain >= ShutdownTimeout` konfiguratsiyasi nega xato hisoblanadi?"
     options:
-      - "Shutdown'ga vaqt qolmaydi: umumiy to'xtash vaqtidan drain ayirilgach qoldiq nol yoki manfiy bo'ladi va ishlayotgan so'rovlar tugatilmaydi"
-      - "Go bu qiymatlarni solishtirishga ruxsat bermaydi"
-      - "Drain doim 5 soniya bo'lishi shart"
-      - "Bu xato emas, faqat ogohlantirish"
+      - "Drain umumiy muddatni yeb, Shutdown'ga vaqt qolmaydi"
+      - "Go ikki `time.Duration` ni bevosita solishtira olmaydi"
+      - "Drain qiymati 5 soniyadan oshsa, probe uni qabul qilmaydi"
+      - "Aslida xato emas: Shutdown o'z timeout'ini to'liq oladi"
     answer: 0
     explain: "app.Run Shutdown kontekstini `ShutdownTimeout - ReadyDrain` bilan yaratadi. Drain umumiy vaqtni yeb qo'ysa, kontekst darhol tugaydi. Shuning uchun config.Load buni boshlanishda tekshiradi (fail-fast)."
 task:

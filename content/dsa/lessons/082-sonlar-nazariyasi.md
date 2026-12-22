@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Nega gcd(a, b) = gcd(b, a mod b) (a >= b > 0)?"
     options:
-      - "Chunki a mod b doim a dan kichik, shuning uchun hisob tezlashadi"
-      - "a va b ning har bir umumiy bo'luvchisi a - q * b = a mod b ni ham bo'ladi, va aksincha b va a mod b ning umumiy bo'luvchisi a = q * b + (a mod b) ni bo'ladi: umumiy bo'luvchilar to'plami bir xil"
-      - "Chunki b har doim a ning bo'luvchisi"
-      - "Bu faqat a va b tub sonlar bo'lganda to'g'ri"
+      - "Chunki a mod b doim b dan kichik bo'ladi, sonlar kichraygani uchun gcd o'zgarmay qoladi"
+      - "(a, b) va (b, a mod b) juftliklarining umumiy bo'luvchilari to'plami aynan bir xil"
+      - "Chunki a mod b doim a ning bo'luvchisi bo'ladi, shuning uchun gcd shu qoldiqqa o'tadi"
+      - "Tenglik a va b o'zaro tub bo'lgandagina o'rinli, chunki shunda gcd o'zgarmay qoladi"
     answer: 1
     explain: "d | a va d | b bo'lsa, d | (a - q * b), ya'ni d | (a mod b). Teskari yo'nalishda d | b va d | (a mod b) bo'lsa, d | (q * b + a mod b) = a. Umumiy bo'luvchilar to'plami bir xil, shuning uchun eng kattalari ham bir xil. Tezlashish bu tenglikning sababi emas, uning natijasi. b har doim a ning bo'luvchisi emas (aks holda gcd = b bo'lardi). Tub sonlar sharti yo'q."
   - q: "Evklid algoritmining qadamlari soni qaysi kirishlarda eng ko'p bo'ladi va nega logarifmik?"
     options:
-      - "Ikkita tub sonda; chunki tub sonlar bo'linmaydi"
-      - "Katta sonlarda; chunki qadamlar soni sonning qiymatiga chiziqli"
-      - "Ikkala son teng bo'lganda"
-      - "Ketma-ket Fibonachchi sonlarida; har ikki qadamda katta son kamida ikki baravar kamayadi (a mod b <= a / 2), shuning uchun qadamlar soni O(log min(a, b))"
+      - "Ikkita tub sonda: ular bo'linmaydi, shuning uchun qadamlar soni sqrt(a) tartibida bo'ladi"
+      - "Juda katta sonlarda: har qadamda b ga kamayadi, qadamlar soni a qiymatiga chiziqli"
+      - "Ikkala son teng bo'lganda: qoldiqlar sekin kamayadi, har qadamda atigi bittaga"
+      - "Ketma-ket Fibonachchi sonlarida: har ikki qadamda katta son kamida yarmiga kamayadi"
     answer: 3
     explain: "a >= b bo'lsin. b <= a / 2 bo'lsa a mod b < b <= a / 2; b > a / 2 bo'lsa a mod b = a - b < a / 2. Demak har qadamdan keyin juftlikning birinchi soni (a) keyingi qadamda yarmidan kam. Ketma-ket Fibonachchi sonlari eng sekin kamayadi (qoldiq doim keyingi Fibonachchi). Teng sonlarda bitta qadam, tub sonlarda esa ko'p qadam shart emas. Qiymatga chiziqli qadamlar sonlar katta bo'lganda ham o'sishi 'logarifmik' degan isbot bilan zid."
   - q: "JavaScript'da MOD = 1e9 + 7 uchun (a * b) % MOD ni a = b = 999999999 bilan hisoblasak nima bo'ladi?"
     options:
-      - "Ko'paytma 10^18 ga yaqin, Number 2^53 dan katta butun sonlarni aniq saqlamaydi: natija xato bo'lishi mumkin va hech qanday xato xabari yo'q"
-      - "RangeError: son juda katta"
-      - "Natija to'g'ri chiqadi, chunki % operatori aniq bo'linishni qiladi"
-      - "NaN qaytadi"
+      - "Ko'paytma 2^53 dan katta: natija xato xabarisiz noto'g'ri bo'ladi"
+      - "RangeError otiladi: ko'paytma Number.MAX_SAFE_INTEGER chegarasidan katta bo'lib ketadi"
+      - "Natija aniq chiqadi, chunki % operatori oraliq ko'paytmani yaxlitlamasdan bo'ladi"
+      - "NaN qaytadi, chunki 2^53 dan katta qiymat Number turida umuman ifodalanmaydi"
     answer: 0
     explain: "Number IEEE 754 double: 2^53 gacha butun sonlar aniq. 999999999^2 ~ 10^18 > 2^53 ~ 9 * 10^15, ko'paytma yaxlitlanadi va % yaxlitlangan sondan olinadi: natija 64 (to'g'ri) emas. Hech qanday istisno yoki ogohlantirish yo'q: xato jimgina keladi. RangeError va NaN bu holatda chiqmaydi. Yechim: ko'paytirishni BigInt bilan qilish (yoki sonni bo'laklarga bo'lish)."
   - q: "JavaScript'da (-7) % 5 nima beradi va 0..4 oralig'idagi qoldiqni qanday olamiz?"
@@ -46,18 +46,18 @@ quiz:
     explain: "JavaScript'da % qoldig'i bo'linuvchining (x) ishorasini oladi: -7 = 5 * (-1) + (-2), qoldiq -2. Matematik 'mod' esa 0..m-1 oralig'ida: -7 = 5 * (-2) + 3, 3. Formula ((x % m) + m) % m: x % m (-m, m) oralig'ida, m qo'shish uni (0, 2m) ga o'tkazadi, yana % m 0..m-1. Math.abs 2 beradi va noto'g'ri: 3 va 2 bir xil sinfda emas."
   - q: "Modul 10 bo'lsa, 4 ning teskarisi (4 * x = 1 mod 10) mavjudmi?"
     options:
-      - "Ha: 4^8 mod 10 Fermat bo'yicha"
-      - "Ha: x = 3 (4 * 3 = 12 = 2 mod 10, 12 tekshiruvdan o'tadi)"
-      - "Yo'q: chunki 4 juft son, juft sonlarning teskarisi umuman yo'q"
-      - "Yo'q: gcd(4, 10) = 2 != 1. Teskari element faqat gcd(a, m) = 1 bo'lganda mavjud; Fermat esa m tub bo'lishini talab qiladi"
+      - "Ha: Fermat teoremasi bo'yicha teskarisi 4^8 mod 10 ga teng"
+      - "Ha: x = 3, chunki 4 * 3 = 12 va 12 ni 10 ga bo'lish mumkin"
+      - "Yo'q: 4 juft son, juft sonlarning hech qaysi modulda teskarisi yo'q"
+      - "Yo'q: gcd(4, 10) = 2, teskari element faqat gcd = 1 da bor"
     answer: 3
     explain: "4 * x doim juft, 10 ga bo'lganda qoldiq ham juft bo'ladi, 1 bo'la olmaydi. Umumiy qoida: a * x = 1 (mod m) yechimi faqat gcd(a, m) = 1 bo'lganda bor (kengaytirilgan Evklid x, y topadi: a * x + m * y = 1). Fermat teoremasi m tub bo'lgandagina ishlaydi (10 tub emas). 'Juft sonlarning teskarisi yo'q' degan javob noto'g'ri: modul toq bo'lsa juft sonning teskarisi bor, masalan 2 * 4 = 8 = 1 mod 7."
   - q: "Binary exponentiation'da exp = 13 (ikkilikda 1101) uchun nechta kvadratga ko'tarish va ko'paytirish bajariladi (natijaga qo'shiladigan ko'paytirishlar bilan)?"
     options:
-      - "13 ta ko'paytirish"
-      - "4 ta kvadratga ko'tarish va 3 ta ko'paytirish (1101 da uchta 1, birinchi qadamda natija 1 ga ko'paytiriladi)"
-      - "4 ta kvadratga ko'tarish va 4 ta ko'paytirish: har bitda natija ko'paytiriladi"
-      - "2 ta ko'paytirish: faqat yuqori bitlar"
+      - "13 ta ko'paytirish: base natijaga ketma-ket 13 marta ko'paytiriladi"
+      - "4 ta kvadratga ko'tarish va 3 ta ko'paytirish (uchta 1 bit)"
+      - "4 ta kvadratga ko'tarish va 4 ta ko'paytirish (har bitda bitta)"
+      - "3 ta kvadratga ko'tarish va 2 ta ko'paytirish (faqat yuqori bitlar)"
     answer: 1
     explain: "13 = 1101 (ikkilik): 4 ta bit, 1 bo'lgan bitlar 3 ta. Kod har iteratsiyada base ni kvadratga ko'taradi (4 marta) va bit 1 bo'lsa result ni base ga ko'paytiradi (3 marta). Jami 7 ta amal, 13 emas. 'Har bitda ko'paytiriladi' noto'g'ri: bit 0 bo'lsa faqat base kvadratga ko'tariladi. Umumiy qoida: bitlar soni log2(exp) + 1 ga teng, ko'pi bilan 2 log2(exp) ta ko'paytirish."
 task:

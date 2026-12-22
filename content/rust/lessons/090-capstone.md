@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`POST /v1/readings` 500 ta o'lchovli batch oladi. Navbatga ularni `for r in batch { tx.try_send(r) }` bilan bittalab solish o'rniga `try_reserve_many(500)` ishlatilgan. Asosiy sabab nima?"
     options:
-      - "`try_send` async emas, shuning uchun sekin"
-      - "`try_reserve_many` butun batch uchun joyni oldindan band qiladi: yo hammasi qabul qilinadi (202), yo hech biri (503). Bittalab solishda navbat o'rtada to'lsa, batch'ning bir qismi qabul qilinib qolgan, qolgani rad etilgan bo'lardi va klient nimani qayta yuborishni bilmasdi"
-      - "`try_reserve_many` navbat sig'imini oshiradi"
-      - "Chunki `Reading` `Copy` emas"
+      - "`try_send` sinxron bo'lgani uchun 500 marta chaqirilsa, runtime thread'i bloklanadi"
+      - "Butun batch uchun joy oldindan band bo'ladi: yo hammasi qabul qilinadi, yo hech biri"
+      - "`try_reserve_many` navbat to'lganda sig'imni vaqtincha 500 taga oshirib, joy ochib beradi"
+      - "`Reading` `Copy` emas, `try_send` esa sikl ichida faqat `Copy` qiymatlarni qabul qiladi"
     answer: 1
     explain: "Backpressure faqat aniq bo'lsa foydali: klient 503 olsa, butun batch'ni qayta yuboradi. Qisman qabul qilish 'qaysi 237 tasi o'tdi?' degan savolni tug'diradi. Kodimiz permit'larni avval oladi, keyin `permit.send(r)` bilan yuboradi: bu bosqichda to'lish xavfi yo'q. Baribir ikkilangan yozuvlardan himoya uchun bazada `ON CONFLICT DO NOTHING` bor (52-dars: channel va backpressure)."
   - q: "Navbat to'lganda servis 503 va `Retry-After: 1` qaytaradi. Navbatni cheksiz (`unbounded`) qilib, hamma so'rovga 202 berish nima uchun yomon?"
     options:
-      - "Cheksiz navbat Rust'da mavjud emas"
-      - "202 status kodi faqat 503 bilan birga ishlatiladi"
-      - "Baza sekinlashsa yoki to'xtasa, navbat cheksiz o'sadi, xotira tugaydi va servis OOM bilan butunlay o'ladi; chegaralangan navbat esa muammoni klientga bildirib, servisni tirik saqlaydi"
-      - "Cheksiz navbat har doim sekinroq ishlaydi"
+      - "`unbounded` kanalni axum handler'ida ishlatib bo'lmaydi, chunki u async emas"
+      - "202 javobi yozuv bazaga tushganini bildiradi, navbat bilan uni qaytarib bo'lmaydi"
+      - "Baza sekinlashsa, navbat cheksiz o'sib, servis OOM bilan o'ladi va ma'lumotlar yo'qoladi"
+      - "`unbounded` kanal har yozuvda lock oladi, shuning uchun yuk ostida sekinlashib qoladi"
     answer: 2
     explain: "Navbatning chegarasi yuk ostida servisning xatti-harakatini belgilaydi: chegarasiz variantda xotira tugaguncha 'hammasi yaxshi' ko'rinadi, keyin hamma narsa yo'qoladi (jumladan navbatdagi, 202 olgan o'lchovlar). 503 + Retry-After klientga sekinlashishni aytadi. Bu 52- va 66-darslardagi backpressure g'oyasining servis darajasidagi ko'rinishi."
   - q: "Jadvalda `PRIMARY KEY (device_id, ts_ms)` va yozishda `ON CONFLICT (device_id, ts_ms) DO NOTHING` bor. Bu nimaga kerak?"
     options:
-      - "Yozishni tezlashtirish uchun indeks yaratadi, boshqa vazifasi yo'q"
-      - "Klient 503 yoki tarmoq uzilishidan keyin batch'ni qayta yuborsa, bir xil o'lchov ikki marta yozilmaydi: yozish idempotent bo'ladi"
-      - "Eski o'lchovlarni yangilari bilan almashtiradi"
-      - "Noto'g'ri `device_id`larni rad etadi"
+      - "Faqat indeks yaratib yozishni tezlashtiradi, dublikatlarga hech qanday aloqasi yo'q"
+      - "Qayta yuborilgan batch o'lchovlarni ikki marta yozmaydi: yozish idempotent bo'lib qoladi"
+      - "Takror kelgan o'lchovda eski qator yangi qiymatlar bilan almashtirilishini ta'minlaydi"
+      - "Jadvalda ro'yxatdan o'tmagan `device_id` li o'lchovlarni bazaning o'zi rad etadi"
     answer: 1
     explain: "Qayta yuborish (retry) at-least-once yetkazish degani: dublikat muqarrar. Tabiiy kalit (qurilma + vaqt tamg'asi) va DO NOTHING yozishni idempotent qiladi. Almashtirish (`DO UPDATE`) boshqa semantika, bu yerda kerak emas. `device_id` ni rad etish esa `validate()` ishi."
   - q: "`main`da `axum::serve(...).with_graceful_shutdown(...).await?` dan keyin `writer.await?` va `pool.close().await` chaqiriladi. `writer.await` olib tashlansa nima bo'lishi mumkin?"
     options:
-      - "Hech narsa: writer baribir proses tugashidan oldin hammasini yozib ulguradi"
-      - "Kompilyator xato beradi"
-      - "Servis SIGTERM'ni qabul qilmay qo'yadi"
-      - "`main` tugaydi, proses chiqadi va navbatda turgan, klient 202 olgan, lekin hali bazaga yozilmagan o'lchovlar yo'qoladi"
+      - "Hech narsa: runtime `main` dan chiqishda barcha task'lar tugashini o'zi kutadi"
+      - "`pool.close()` writer task'ini kutgani uchun navbat baribir to'liq yozib bo'lingach yopiladi"
+      - "`serve` tugamay qoladi: writer kutilmasa, `Sender` drop bo'lmaydi va servis osiladi"
+      - "Proses chiqib ketib, navbatdagi 202 olgan, hali yozilmagan o'lchovlar yo'qolishi mumkin"
     answer: 3
     explain: "Tokio task'i `main` qaytishi bilan runtime bilan birga o'ladi. `serve` tugagach router (va undagi `Sender`) drop bo'ladi, writer navbat bo'shaguncha o'qib `recv_many` 0 qaytaradi va oxirgi flush'ni qilib chiqadi. `writer.await` shu tugashni kutadi. 89-darsdagi shutdown ketma-ketligi aynan shu."
   - q: "Writer `select!` ichida `recv_many` va `tick.tick()` ni birga kutadi. Interval (`tick`) tarmog'i olib tashlansa, qanday muammo paydo bo'ladi?"
     options:
-      - "Buffer faqat `batch_size` ga yetganda yoziladi: trafik kam bo'lsa, oxirgi elementlar yangi o'lchov kelguncha bazaga tushmaydi (cheksiz kechikish)"
-      - "Writer CPU'ni 100% band qiladi"
-      - "Navbat to'lib qoladi"
-      - "Hech narsa o'zgarmaydi"
+      - "Buffer `batch_size` ga yetguncha kutadi: kam trafikda yozuv kechikadi"
+      - "`recv_many` bo'sh navbatda darhol qaytib, writer CPU'ni 100% band qiladi"
+      - "Writer o'qishni to'xtatadi: `tick` bo'lmasa `select!` `recv_many` ni poll qilmaydi"
+      - "Sezilarli o'zgarish yo'q: `recv_many` o'zi 200 ms dan keyin qaytadi"
     answer: 0
     explain: "Batch ikki shart bilan yopiladi: hajm yoki yosh. Faqat hajm bo'lsa, 499 ta element 500-chisi kelguncha kutadi. Interval 'yosh' shartini ta'minlaydi (200 ms). Topshiriqdagi `Batcher` aynan shu mantiqning sof (vaqtni argument qilib oluvchi) ko'rinishi. `recv_many` cancel-safe, shuning uchun `select!` da tick g'olib chiqsa ham o'lchov yo'qolmaydi (62-dars)."
   - q: "Auth middleware `route_layer` bilan faqat `/v1/...` yo'llariga ulangan, `/healthz` va `/metrics` ochiq. Middleware `Json` extractor'dan oldin ishlaydi. Bu tartib nima uchun muhim?"
     options:
-      - "Chunki `Json` faqat auth'dan keyin kompilyatsiya bo'ladi"
-      - "Kalitsiz klient serverni katta JSON'ni o'qish va parse qilishga majburlay olmaydi: ish avtorizatsiyadan keyin boshlanadi. Probe'lar (`/healthz`, `/readyz`) esa kalitsiz ishlashi kerak"
-      - "Middleware tezroq bo'lgani uchun"
-      - "Tartibning ahamiyati yo'q"
+      - "`Json` extractor'i auth middleware'dan oldin turgan kodda umuman kompilyatsiya bo'lmaydi"
+      - "Kalitsiz klient serverni katta JSON'ni o'qib, parse qilishga majburlay olmaydi"
+      - "Auth JSON ichidagi `device_id` ni tekshiradi, shuning uchun u parse'dan oldin turadi"
+      - "Tartibning xavfsizlikka aloqasi yo'q: axum body'ni baribir middleware'dan oldin o'qiydi"
     answer: 1
     explain: "Handler'ning extractor'lari middleware'dan keyin ishlaydi (78-dars). Shuning uchun begona klient so'rovning tanasini parse qildira olmaydi. Orkestrator probe'lari esa API kalitini bilmaydi, shuning uchun ular himoyalangan guruhdan tashqarida. `ct_eq` esa kalitni solishtirishda vaqt farqidan sirni chiqarmaslikka urinish: bu yerda qo'lda yozilgan va ishonchli kutubxona o'rnini bosmaydi."
 task:

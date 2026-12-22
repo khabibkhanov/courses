@@ -19,45 +19,45 @@ quiz:
       - "Kubelet preStop tugashini kutadi va grace period'ni 20 soniyaga uzaytiradi"
       - "preStop va SIGTERM bir vaqtda yuboriladi, shuning uchun ilova 15 soniyada chiqadi"
     answer: 1
-    explain: "Grace period pod o'chirish so'rovi bilan boshlanadi va preStop hamda to'xtatish uchun umumiy hisoblanadi. SIGTERM faqat preStop tugagach yuboriladi (20-soniya), qolgan 10 soniya ilova uchun yetmaydi va SIGKILL (exit 137) keladi. Birinchi variant grace period hisobini noto'g'ri boshlaydi, uchinchisi mavjud bo'lmagan uzaytirishni nazarda tutadi, to'rtinchisi esa tartibni buzadi: preStop SIGTERM'dan oldin tugashi shart."
+    explain: "Grace period pod o'chirish so'rovi bilan boshlanadi va preStop hamda to'xtatish uchun umumiy hisoblanadi. SIGTERM preStop tugagach yuboriladi (20-soniya), qolgan 10 soniya ilova uchun yetmaydi va SIGKILL (exit 137) keladi. Grace period SIGTERM'dan keyingina hisoblanadi degan fikr uning boshlanishini noto'g'ri oladi, kubelet muddatni 20 soniyaga uzaytiradi degani mavjud bo'lmagan xatti-harakat, preStop va SIGTERM bir vaqtda yuboriladi degani esa tartibni buzadi: preStop SIGTERM'dan oldin tugashi kerak."
   - q: "Rollout paytida preStop'siz Deployment'da bir necha soniya 502 va `connection refused` ko'rinadi. Asosiy sabab qaysi?"
     options:
-      - "Yangi pod'lar hali tayyor emas, shuning uchun Service ularni tanlay olmaydi"
-      - "SIGTERM'ni ilova e'tiborsiz qoldiradi va kubelet shu paytda trafikni to'xtata olmaydi"
-      - "Rolling update eski pod'ni yangisi Ready bo'lmasdan o'chiradi"
-      - "Pod'ni o'chirish ikki parallel jarayon: kubelet SIGTERM yuboradi, endpoint'ni yangilash va kube-proxy qoidalari esa bir necha soniya kechikadi. Shu oraliqda trafik allaqachon yopilgan ilovaga ketadi"
+      - "Yangi pod'lar hali tayyor emas, shuning uchun Service ularni tanlay olmay qoladi"
+      - "Ilova SIGTERM'ni e'tiborsiz qoldiradi va kubelet bu paytda trafikni to'xtata olmaydi"
+      - "Rolling update eski pod'ni yangisi Ready bo'lishini kutmasdan o'chirib yuboradi"
+      - "SIGTERM va endpoint yangilanishi parallel: trafik yopilgan ilovaga ham borib qoladi"
     answer: 3
     explain: "Kubelet va EndpointSlice controller pod'ning deletionTimestamp'ini bir vaqtda ko'radi. Ilova SIGTERM'dan keyin tinglashni to'xtatsa, endpoint'ni o'chirish tarmoqqa yetib borguncha (EndpointSlice, kube-proxy, load balancer) so'rovlar xatoga tushadi. preStop sleep SIGTERM'ni shu kechikishdan keyinga suradi. Rolling update yangi pod Ready bo'lmaguncha eskisini o'chirmaydi (53-dars), shuning uchun boshqa variantlar sababni noto'g'ri ko'rsatadi."
   - q: "Konteyner `command: [\"sh\", \"-c\", \"node server.js\"]` bilan ishga tushadi. Ilovada SIGTERM handler bor, lekin pod har safar to'liq 30 soniya `Terminating` turadi va exit kodi 137. Nega?"
     options:
-      - "PID 1 `sh`, u SIGTERM'ni `node`'ga yetkazmaydi: node handler'iga signal kelmaydi va grace period tugagach SIGKILL keladi. Yechim `exec node server.js`, to'g'ridan-to'g'ri `command: [\"node\", ...]` yoki tini kabi init"
-      - "Node.js SIGTERM'ni umuman qo'llab-quvvatlamaydi, faqat SIGINT'ni"
-      - "terminationGracePeriodSeconds minimal qiymati 30, undan kam bo'lmaydi"
-      - "kubelet Node.js jarayonlariga SIGTERM yubormaydi, faqat SIGKILL"
+      - "PID 1 bo'lgan `sh` kelgan SIGTERM signalini `node` jarayoniga uzatmay ushlab qoladi"
+      - "Node.js SIGTERM'ni qo'llab-quvvatlamaydi, handler SIGINT uchun yozilishi kerak"
+      - "`terminationGracePeriodSeconds` kamida 30 bo'ladi, pod undan oldin yo'qolmaydi"
+      - "kubelet Node.js konteyneriga SIGTERM yubormasdan, to'g'ridan-to'g'ri SIGKILL yuboradi"
     answer: 0
     explain: "Shell PID 1 bo'lib, o'zida SIGTERM handler yo'q: signal handler'siz PID 1'ga yetib kelmaydi (kernel qoidasi, Linux kursining 59-darsi), shell uni farzandga uzatmaydi. Real klasterda to'g'ridan-to'g'ri `node` pod'i 1 soniyada, `sh -c` orqali ishga tushgani 11 soniyada (10 grace + 1) yo'qoldi. Node.js SIGTERM'ni qo'llab-quvvatlaydi, minimal grace period 30 emas, kubelet esa avval SIGTERM yuboradi."
   - q: "Pod `Terminating` holatida, preStop sleep ishlayapti, readiness probe hali o'tmoqda. EndpointSlice'dagi shu pod endpoint'ining shartlari qanday?"
     options:
-      - "`ready: true`, `serving: true`, `terminating: false`: endpoint o'zgarmaydi, chunki pod hali ishlayapti"
-      - "`ready: false`, `serving: false`, `terminating: true`: endpoint to'liq yo'q qilinadi"
-      - "`ready: false`, `serving: true`, `terminating: true`: endpoint ro'yxatda qoladi, lekin odatdagi trafik uchun ishlatilmaydi"
-      - "Endpoint EndpointSlice'dan darhol o'chiriladi va shartlarni ko'rib bo'lmaydi"
+      - "`ready: true`, `serving: true`, `terminating: false`: pod hali ishlayapti"
+      - "`ready: false`, `serving: false`, `terminating: true`: trafik qabul qilmaydi"
+      - "`ready: false`, `serving: true`, `terminating: true`: endpoint saqlanadi"
+      - "Endpoint EndpointSlice'dan darhol o'chiriladi, shartlari qolmaydi"
     answer: 2
     explain: "Terminating pod'ning endpoint'i darhol o'chirilmaydi: `terminating: true` bo'ladi, `ready` esa orqaga moslik uchun har doim `false`. `serving` pod'ning Ready shartini aks ettiradi, shuning uchun probe o'tayotgan pod uchun `true`. Real k3s klasterida aynan shu uch qiymat ko'rindi. Service proxy'lari terminating endpoint'ni odatda e'tiborsiz qoldiradi, ammo hamma endpoint terminating bo'lsa, serving bo'lganlariga trafik yuborishi mumkin."
   - q: "Pod'da `terminationGracePeriodSeconds: 10`, preStop esa `exec` bilan `sleep 12`. Ilova SIGTERM'dan keyin 1 soniyada chiqadi. Kubelet shu holatni qanday boshqaradi?"
     options:
-      - "preStop 12 soniya ishlaydi, keyin SIGTERM va ilova toza chiqadi: grace period preStop uchun hisobga olinmaydi"
-      - "10 soniyada preStop kutish tugaydi, kubelet SIGTERM yuboradi va qolgan vaqt 0 bo'lgani uchun 2 soniyalik minimum beradi. Ilova 1 soniyada chiqsa ham, jami muddat 10 + 2 = 12 soniyadan oshmaydi"
-      - "Pod API'da yaratilmaydi, chunki preStop grace period'dan uzun bo'lolmaydi"
-      - "SIGKILL darhol 10-soniyada keladi, 2 soniyalik minimum faqat probe'lar uchun"
+      - "preStop to'liq 12 soniya ishlaydi, keyin SIGTERM keladi: grace period preStop'ni hisoblamaydi"
+      - "10-soniyada preStop kutishi to'xtatilib, SIGTERM yuboriladi va 2 soniyalik minimum beriladi"
+      - "Pod API'da yaratilmaydi: `exec` preStop grace period'dan uzun bo'lsa, validatsiya rad etadi"
+      - "SIGKILL darhol 10-soniyada keladi: 2 soniyalik minimum probe'larga tegishli, preStop'ga emas"
     answer: 1
-    explain: "`killContainer` preStop'ni grace period bilan cheklaydi, qolgan vaqtni hisoblaydi va u 2 soniyadan kam bo'lsa, 2 ga ko'taradi (`minimumGracePeriodInSeconds`). Shuning uchun SIGTERM 10-soniyada, SIGKILL esa eng kechi 12-soniyada keladi. Uchinchi variant `sleep` action uchun to'g'ri (API uni grace period'dan uzun bo'lsa rad etadi), lekin `exec` hook'ni tekshirmaydi: u ishga tushadi. Birinchi va to'rtinchi variantlar manbaga zid."
+    explain: "`killContainer` preStop'ni grace period bilan cheklaydi, qolgan vaqtni hisoblaydi va u 2 soniyadan kam bo'lsa, 2 ga ko'taradi (`minimumGracePeriodInSeconds`). Shuning uchun SIGTERM 10-soniyada, SIGKILL esa eng kechi 12-soniyada keladi: ilova 1 soniyada chiqsa ham, jami muddat 10 + 2 = 12 soniyadan oshmaydi. API grace period'dan uzun `sleep` action'ni rad etadi, lekin `exec` hook'ni tekshirmaydi: u ishga tushadi. preStop grace period'ga kirmaydi yoki SIGKILL minimumsiz 10-soniyada keladi degan fikrlar kubelet manbasiga zid."
   - q: "Servis `SIGTERM` olgach darhol `server.close()` chaqiradi va keyin chiqadi, lekin preStop'i yo'q. Ba'zi mijozlarda hamon 'connection reset' ko'rinadi. Eng to'g'ri tuzatish qaysi?"
     options:
-      - "terminationGracePeriodSeconds'ni 300 ga oshirish"
-      - "readinessProbe'ni o'chirib tashlash"
-      - "SIGTERM'ni e'tiborsiz qoldirish va faqat SIGKILL'ga ishonish"
-      - "Pod endpoint'dan chiqquncha kutish uchun preStop sleep (yoki ilova ichida SIGTERM'dan keyingi pauza) qo'shish, keyin `server.close()` va keep-alive ulanishlarni yopish"
+      - "`terminationGracePeriodSeconds`ni 300 ga oshirib, ilovaga chiqishdan oldin vaqt berish"
+      - "`readinessProbe`ni olib tashlab, to'xtayotgan pod'ni ham Ready holatida ushlab turish"
+      - "SIGTERM'ni e'tiborsiz qoldirib, so'rovlar tugashi uchun SIGKILL'gacha ishlab turish"
+      - "preStop sleep bilan endpoint yangilanishini kutib, keyin ulanishlarni yopish"
     answer: 3
     explain: "Muammo kechikish: SIGTERM'dan keyin ham yangi so'rovlar kelaveradi, chunki endpoint yangilanishi hali tarqalmagan. Kutish (preStop sleep) va keyin graceful close shu oraliqni yopadi. Grace period'ni oshirish kutishni o'zi qo'shmaydi, ilova baribir darhol yopadi. Readiness'ni olib tashlash holatni yomonlashtiradi, SIGTERM'ni e'tiborsiz qoldirish esa har o'chirishni SIGKILL'ga aylantiradi."
 task:

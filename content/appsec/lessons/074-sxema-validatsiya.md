@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Kiruvchi JSON'da `{\"vehicleId\":\"v1\",\"fuel\":55,\"tenantId\":\"beta\"}` bor, sxemada `tenantId` yo'q. Eng xavfsiz xatti-harakat qaysi?"
     options:
-      - "Noma'lum maydonni jimgina tashlab yuborib, so'rovni qabul qilish"
-      - "Maydonni qabul qilib, keyin bazada tekshirish"
-      - "Maydonni logga yozib, baribir saqlash"
-      - "So'rovni 400 bilan rad etish; tenant esa faqat autentifikatsiya kontekstidan olinadi"
+      - "Noma'lum `tenantId`ni jimgina tashlab yuborib, so'rovni qabul qilish"
+      - "`tenantId`ni qabul qilib, keyin bazada shunday tenant borligini tekshirish"
+      - "`tenantId`ni logga yozib qo'yib, qolgan maydonlar bilan birga saqlash"
+      - "400 bilan rad etish; tenant esa faqat autentifikatsiyadan olinadi"
     answer: 3
     explain: "Noma'lum maydon odatda xato yoki hujum belgisi. Rad etish buni ko'rinadigan qiladi. Tashlab yuborish ham bu maydonni ishlatmaydi, ammo kod keyin maydonni qo'shsa, ehtiyotsizlik bilan ochilib qoladi. Tenant hech qachon kiruvchi tanadan olinmaydi."
   - q: "`Number(\"1e9\")` va `Number(\"\")` mos ravishda nima qaytaradi va bundan qanday xulosa kelib chiqadi?"
     options:
-      - "1000000000 va 0: `Number()` bilan o'girishdan keyin ham tur va diapazon alohida tekshirilishi shart"
-      - "NaN va NaN: `Number()` har doim xavfsiz"
-      - "1000000000 va NaN: bo'sh satr rad etiladi"
-      - "NaN va 0: ilmiy yozuv qo'llab-quvvatlanmaydi"
+      - "1000000000 va 0: `Number()`dan keyin ham tur va diapazon alohida tekshirilishi shart"
+      - "NaN va NaN: `Number()` noto'g'ri satrni o'zi to'sadi, tekshiruv shart emas"
+      - "1000000000 va NaN: bo'sh satr o'zi rad bo'ladi, diapazon yetarli"
+      - "NaN va 0: ilmiy yozuv o'girilmaydi, faqat bo'sh satrni tekshirish kerak"
     answer: 0
     explain: "`Number(\"1e9\")` 1000000000, `Number(\"\")` esa 0. Ikkalasi ham xatosiz o'tadi, shuning uchun o'girishning o'zi validatsiya emas: kirish turi (number yoki satr) va qiymat diapazoni alohida tekshiriladi."
   - q: "Nega `/'|--|;/` kabi 'xavfli belgilar' ro'yxati (denylist) bilan SQL injection'dan himoyalanish ishonchsiz?"
     options:
-      - "Regex sekin ishlaydi"
-      - "Hujumchi har doim yangi belgi topadi, shu bilan birga ro'yxat legitim kirishni (masalan, O'tkir ismini) rad etadi; haqiqiy himoya parametrlangan so'rov"
-      - "Denylist faqat JavaScript'da ishlamaydi"
-      - "SQL injection faqat raqam maydonlarida bo'ladi"
+      - "Regex tekshiruvi sekin ishlaydi va katta kirishlarda so'rovni kechiktirib yuboradi"
+      - "Belgilar ro'yxati chetlab o'tiladi, legitim kirish rad etiladi; himoya parametrlash"
+      - "Denylist faqat serverdagi JavaScript'da ishlamaydi, SQL darajasida esa ishonchli"
+      - "SQL injection faqat raqam maydonlarida bo'ladi, belgilar ro'yxati esa matnni tekshiradi"
     answer: 1
     explain: "Cheat sheet yondashuvi: nima qabul qilinishini belgilash va undan tashqarisini rad etish, zararli satrlarni tanishga urinmaslik. Apostrof bloklansa, legitim ismlar rad etiladi, so'rov esa baribir xavfsiz bo'lmaydi. SQL uchun himoya parametrlash (23-dars)."
   - q: "`limit` parametri tekshirildi: butun son va 1..100. Lekin `GET /vehicles/:id` da `id` uchun faqat 'bo'sh emas' tekshiriladi. Qaysi xavf qoladi?"
     options:
-      - "Hech qaysi, chunki `limit` tekshirilgan"
-      - "Validatsiya ID formatini tekshirsa ham, ID'ning shu foydalanuvchiga tegishli ekanini tekshirmaydi: bu alohida avtorizatsiya"
-      - "Faqat Content-Type xavfi"
-      - "ID ni parametrlash kerak emas"
+      - "Hech qaysi: `limit` 1..100 bo'lgani uchun so'rov begona yozuvlarni ham qaytara olmaydi"
+      - "Egalik tekshirilmagan: to'g'ri formatdagi ID unga ruxsat borligini anglatmaydi"
+      - "Faqat `Content-Type` xavfi: `GET` so'rovida tana turi e'lon qilinmagani uchun"
+      - "SQL injection: bo'sh bo'lmagan `id` uchun parametrlangan so'rov ham himoya bermaydi"
     answer: 1
     explain: "To'g'ri formatdagi ID bu ID ga ruxsat degani emas. Cheat sheet ham buni alohida ta'kidlaydi: valid hisob identifikatori ushbu hisobga kirish huquqini bermaydi. Egalik tekshiruvi 64-darsning mavzusi."
   - q: "Massiv maydon `points: [[lat, lon], ...]` uchun qaysi validatsiya to'liq hisoblanadi?"
     options:
-      - "Har element turini tekshirish, elementlar soniga chegara qo'ymasdan"
-      - "Faqat `Array.isArray` tekshiruvi"
-      - "Elementlar soniga chegara (masalan, eng ko'pi 500) va har elementni (ichki massivlarni ham) tekshirish"
-      - "Faqat tana hajmini tekshirish"
+      - "Har bir elementning turini tekshirish, elementlar soniga chegara qo'ymasdan"
+      - "Faqat `Array.isArray` bilan `points` massiv ekanini tekshirib, qabul qilish"
+      - "Elementlar soniga chegara va har elementni, ichki massivni ham tekshirish"
+      - "Faqat so'rov tanasining umumiy hajmiga chegara qo'yish, elementlarni o'qimaslik"
     answer: 2
     explain: "Cheat sheet massiv uchun eng kam va eng ko'p elementlar soni hamda har element, ichki obyektlar bilan birga, tekshirilishini aytadi. API4 ham massiv elementlari soniga chegarani tavsiya qiladi. Chegarasiz massiv resurs sarfini cheklamaydi."
   - q: "Fastify yoki Zod kabi kutubxona turni 'qulaylik uchun' o'zgartirsa (`\"55\"` ni `55` ga), bu nega xavfsizlik nuqtai nazaridan sinab ko'rilishi kerak?"
     options:
-      - "Chunki o'zgartirish ilovani sekinlashtiradi"
-      - "Chunki o'zgartirish JSON'ni buzadi"
-      - "Chunki kutubxonalar tur o'zgartirmaydi"
-      - "Chunki o'zgartirilgan qiymat kiruvchi qiymatdan farq qiladi va chegara tekshiruvlari, imzo yoki kesh kalitlari kutilmagan ishlashi mumkin; kerak bo'lmasa o'girishni o'chiring"
+      - "O'girish har bir so'rovda ortiqcha hisoblash qo'shib, ilovani DoS'ga ochiq qiladi"
+      - "O'girish JSON matnining tuzilishini buzib, parser'da kutilmagan xatolar beradi"
+      - "Kutubxonalar turni aslida o'zgartirmaydi, sinov faqat xato xabarining matnini tekshiradi"
+      - "Qiymat o'zgaradi: chegara, imzo va kesh mantig'i buzilishi mumkin"
     answer: 3
     explain: "Coercion qabul qilinadigan kirishlar to'plamini kengaytiradi: kod `\"55\"` ni ham, `55` ni ham ko'radi. NestJS hujjatiga ko'ra, auto-transformation yoqilganda `ValidationPipe` path va query parametrlarini e'lon qilingan turga o'giradi, coercing sxema (`z.coerce.number()`) ham xuddi shunday. Qat'iy sxema API shartnomangizni aniq qiladi."
 task:

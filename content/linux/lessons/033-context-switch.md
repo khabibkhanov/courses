@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "Darsdagi o'lchovda ikkita hog bitta CPU'ga mixlangan, pidstat -w har biri uchun cswch/s = 0.00 va nvcswch/s = 125.00 ko'rsatdi. Bu nimani bildiradi?"
     options:
-      - "Hog'lar I/O kutayotgan edi"
-      - "Hog'lar sleep() chaqirgan"
-      - "Hog'lar hech qachon bloklanmaydi, ularni tick (HZ=250) siqib chiqaradi: ikki hog uchun jami 250 almashish/s, har biriga 125"
-      - "Ikkala hog bir vaqtda ishlayapti"
+      - "Hog'lar har 4 ms da I/O kutib, CPU'ni o'z ixtiyori bilan bergan"
+      - "Hog'lar har soniyada 125 marta `sleep()` chaqirib bloklangan"
+      - "Hog'lar bloklanmaydi, ularni tick (HZ=250) siqib chiqaradi"
+      - "Hog'lar bitta CPU'da parallel ishlab, umuman almashmagan"
     answer: 2
     explain: "cswch/s - voluntary (task o'zi blok bo'ldi), nvcswch/s - involuntary (scheduler siqib chiqardi). Hog bloklanmaydi, shuning uchun voluntary 0. Tick har 4 ms da (HZ=250) slice tugaganini ko'radi va task'ni almashtiradi: 250 / 2 = 125 har biriga. Bu 31-darsdagi o'lchovga mos: slice 0.1 ms bo'lsa ham almashish tick bilan cheklangan."
   - q: "Pipe ping-pong bitta CPU'da 2.3 mikrosekund/aylanish, ikki turli CPU orasida 28.7 dan 34.7 gacha chiqdi (va rescheduling IPI soni 47-63 dan 21712-41992 ga sakradi). Sabab nima?"
     options:
-      - "Boshqa CPU'dagi task uyg'onishi uchun bo'sh CPU'ni IPI bilan uyg'otish kerak: bu (ayniqsa virtual mashinada) bir necha o'n marta qimmatroq, bitta CPU'da esa wakeup shunchaki navbatga qo'yiladi"
-      - "Boshqa CPU sekinroq ishlaydi"
-      - "Pipe boshqa CPU'larda ishlamaydi"
-      - "Python boshqa CPU'da sekinroq"
+      - "Boshqa CPU'dagi task'ni uyg'otish uchun IPI kerak, bu ancha qimmat"
+      - "Ikkinchi CPU'ning takt chastotasi past, shuning uchun u sekinroq ishlaydi"
+      - "Pipe buferi har aylanishda diskka yozilib, boshqa CPU'dan qayta o'qiladi"
+      - "Python GIL'i ikki jarayonni turli CPU'larda navbat bilan qulflab turadi"
     answer: 0
     explain: "RES (Rescheduling interrupts) /proc/interrupts da IPI'ni sanaydi: bitta CPU'da +47, ikki CPU'da +41992. Bo'sh CPU'ni uyg'otish (IPI, hypervisor orqali HLT'dan chiqish) bu o'lchovda har almashishga 14-17 mikrosekund qo'shdi, bitta CPU'da esa 1.1 mikrosekund atrofida (pipe chaqiruvlari bilan). Dastur bir xil, farq faqat uyg'otish yo'lida."
   - q: "Softirq va workqueue haqida qaysi gap to'g'ri?"
     options:
-      - "Ikkalasi ham hardirq kontekstida ishlaydi"
-      - "Workqueue handler'i interrupt kontekstida ishlaydi va uxlay olmaydi"
-      - "Softirq doim kworker thread'da ishlaydi"
-      - "Workqueue handler'i kworker thread'ida (process context) ishlaydi va uxlay oladi; softirq esa interrupt chiqishida ishlaydi va uxlay olmaydi (juda ko'p bo'lsa ksoftirqd'ga o'tadi)"
+      - "Ikkalasi ham hardirq kontekstida ishlaydi va uxlay olmaydi"
+      - "Workqueue interrupt kontekstida ishlaydi, softirq esa uxlay oladi"
+      - "Softirq doim kworker thread'ida ishlaydi va uxlay oladi"
+      - "Workqueue kworker'da ishlab uxlay oladi, softirq uxlay olmaydi"
     answer: 3
     explain: "k-workqueue: work item mustaqil worker thread (kworker) kontekstida bajariladi, shuning uchun u process kontekstida: uxlashi, lock olishi mumkin. Softirq hardirq tugagach yoki ksoftirqd/N'da ishlaydi va uxlay olmaydi. kernel/softirq.c (v6.18): softirq 10 marta qayta ishlansa yoki 2 ms o'tsa ksoftirqd uyg'otiladi."
   - q: "Bu mashinada uname -v 'PREEMPT_DYNAMIC' deydi, config'da CONFIG_PREEMPT_NONE=y, cmdline'da preempt= yo'q. PREEMPT_NONE rejimi nimani anglatadi?"
     options:
-      - "User-mode kod ham preempt qilinmaydi"
-      - "Kernel-mode kod faqat aniq nuqtalarda (cond_resched()) preempt qilinadi, user-mode kod esa istalgan paytda siqib chiqarilishi mumkin"
-      - "Hech qanday preemption yo'q, scheduler faqat task bloklanganda ishlaydi"
-      - "Faqat real-time task'lar preempt qilinadi"
+      - "User-mode kod ham o'z ixtiyori bilan CPU bermaguncha siqilmaydi"
+      - "Kernel-mode kod aniq nuqtalarda, user-mode istalgan payt siqiladi"
+      - "Preemption butunlay yo'q: scheduler task bloklangandagina ishlaydi"
+      - "Faqat real-time task'lar boshqalarni siqa oladi, qolganlari yo'q"
     answer: 1
     explain: "kernel-parameters: 'none - Limited to cond_resched() calls'. Bu faqat kernel ichidagi uzoq yo'llarga tegishli. User-mode kodni tick va wakeup preemption har doim siqib chiqaradi (pidstat'dagi nvcswch/s shuning uchun bor). Runtime rejim debugfs'dagi sched/preempt faylida, u bu mashinada ulanmagan, shuning uchun biz faqat build standartini bilamiz."
   - q: "Laboratoriyada bulk (30 ms ishi bor, arrival 0) ishlayotganda t=5 da urgent (1 ms, eng yuqori priority) keldi. fifo da urgent 25 ms kutdi, prio da 0. Nima uchun?"
     options:
-      - "fifo da urgent'ning priority'si past"
-      - "prio siyosati ishni tezroq bajaradi"
-      - "fifo da preemption yo'q: bulk tugaguncha (t=30) urgent kutadi, 30 - 5 = 25 ms; prio uyg'onishda hozirgini siqib chiqaradi"
-      - "fifo da urgent bulk bilan teng bo'linadi"
+      - "fifo urgent'ning priority raqamini past deb, oxiriga qo'yadi"
+      - "prio bulk'ning ishini tez bajarib, CPU'ni erta bo'shatadi"
+      - "fifo'da preemption yo'q: urgent bulk tugaguncha kutib turadi"
+      - "fifo CPU'ni ikkalasiga teng bo'lib, ikkalasini sekinlatadi"
     answer: 2
     explain: "fifo non-preemptive: uzoq kernel yo'li (30 ms) preempt qilinmaydigan modelga o'xshaydi. prio uyg'onish paytida solishtiradi va bulk'ni siqib chiqaradi: urgent 0 ms kutadi va t=6 da tugaydi; bulk 1 marta siqilib 31 da tugaydi. rr q=4 oralig'ida: urgent tick'gacha 3 ms kutdi. Real kernel'da farq PREEMPT_NONE (cond_resched'gacha) va PREEMPT/FULL o'rtasida."
   - q: "vmstat'da cs = 898172/s va sy = 17% ko'rindi (ping-pong ishlayotganda), bo'sh mashinada cs 222-229/s edi. To'g'ri xulosa?"
     options:
-      - "cs yuqori bo'lsa darhol nosozlik: kernel'ni yangilash kerak"
-      - "cs o'zi nosozlik emas: kim chiqarayotganini pidstat -w bilan toping; bu yerda bitta ping-pong jarayoni 227 mingdan ortiq voluntary va 215 ming involuntary almashish/s bergan"
-      - "cs faqat disk bilan bog'liq"
-      - "sy doim cs ga teng"
+      - "cs yuqoriligining o'zi nosozlik: kernel'ni yangilash yoki qayta yuklash kerak"
+      - "cs o'zi nosozlik emas: manbasini `pidstat -w` bilan toping"
+      - "cs disk interrupt'laridan keladi: avval `iostat` bilan diskni tekshiring"
+      - "sy 17% past ko'rsatkich, demak cs sanog'i xato: `vmstat` ga ishonmang"
     answer: 1
     explain: "Yuqori cs faqat belgi. Manbani topish uchun pidstat -w -p <pid> (cswch/s, nvcswch/s) va tarkibi (voluntary: bloklanish, involuntary: preemption). Bu o'lchovda bitta ping-pong jarayoni 227421 voluntary va 215132 involuntary almashish/s hosil qildi va bir yadroni to'liq band qildi, 'sy' ulushi 17-20%. 900 ming almashish * 1.1 mikrosekund bir CPU-soniya/soniya atrofida."
   - q: "Laboratoriyada ping-pong'da har ish 5 mikrosekund, switchCost 1 mikrosekund bo'lsa foydali ulush 0.83, 12 mikrosekund bo'lsa 0.30. Amaliy xulosa?"
     options:
-      - "Switch narxi ahamiyatsiz"
-      - "Ishni kichik bo'laklarga bo'lish yaxshiroq"
-      - "Task'larni ko'proq CPU'ga tarqatish kerak"
-      - "Har uyg'otishda ishni to'plab (batching) kattaroq bo'lakda bajarish, ya'ni uyg'onishlar sonini kamaytirish va bitta CPU'da ushlab turish narxni ulushga nisbatan kichraytiradi"
+      - "Switch narxi ahamiyatsiz: 0.30 faqat model yaxlitlashidan kelib chiqqan"
+      - "Ishni yanada kichik bo'laklarga bo'lib, tez-tez uyg'otish foydaliroq"
+      - "Task'larni ko'proq CPU'ga tarqatish: har uyg'otish shunda arzonlashadi"
+      - "Ishni to'plab, uyg'onishlar sonini kamaytirish va bitta CPU'da ushlash"
     answer: 3
     explain: "Foydali ish 5 mikrosekundga teng bo'lganda har almashishning 12 mikrosekundlik narxi 70% ni yeydi. Narxni ish miqdoriga nisbatan kamaytirishning ikki yo'li bor: har uyg'onishda ko'proq ish qilish (batching, vectored I/O) va uyg'otish yo'lini arzonlashtirish (bir CPU'ga mixlash, busy-polling). Bu bir CPU'da 1.1 va ikki CPU'da 14-17 mikrosekund o'lchoviga mos."
 task:

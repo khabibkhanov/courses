@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "`async function isTokenValid(token: string): Promise<boolean>` funksiyasi token muddatini 30 daqiqaga uzaytiradi. Bu qanday muammo?"
     options:
-      - "Funksiya async bo'lmasligi kerak"
-      - "Nomi so'roq va'da qiladi, lekin yashirin holat o'zgarishi bor; uni tekshirish uchun chaqirgan har kim bilmasdan sessiyani uzaytiradi"
-      - "Boolean qaytarish noto'g'ri, Result qaytarish kerak"
-      - "Token string emas, branded tip bo'lishi kerak"
+      - "`async` funksiya boolean predikat bo'lolmaydi, chunki chaqiruvchi `await`siz har doim `true` oladi"
+      - "So'roqqa o'xshagan nom ortida yashirin holat o'zgarishi bor: tokenni tekshirgan har kim sessiyani uzaytiradi"
+      - "Muddatni uzaytirish mumkin bo'lmay qolsa sababini bildirish uchun `boolean` emas, `Result` qaytarish kerak"
+      - "`token` oddiy `string` bo'lgani uchun boshqa satr adashib uzatilishi mumkin, branded tip kerak"
     answer: 1
     explain: "Bu Martinning checkPassword misolining aynan o'zi: nom so'roqni bildiradi, side effect esa yashirin. Monitoring, testlar yoki admin panel token holatini tekshirganda sessiya kutilmaganda uzayadi. Boshqa variantlar ikkinchi darajali masalalar."
   - q: "Fowler'ga ko'ra CQS qoidasining asosiy amaliy qiymati nimada?"
     options:
-      - "Kod tezroq ishlaydi"
-      - "Kompilyator xatolarni avtomatik topadi"
-      - "Qaysi metodlar holatni o'zgartiradi va qaysilari o'zgartirmasligini bilsangiz, so'roqlarni xavotirsiz, istalgan joyda va istalgancha chaqirish mumkin"
-      - "Barcha metodlar void qaytaradi"
+      - "Holatni o'zgartirmaydigan so'roqlar alohida bo'lgani uchun kompilyator ularni keshlab, kodni tezlashtiradi"
+      - "Buyruq va so'roq ajratilgani uchun tip tizimi holat bilan bog'liq mantiqiy xatolarni o'zi topib beradi"
+      - "Qaysi metod holatni o'zgartirishi ma'lum bo'lib, so'roqlarni istagancha, xavotirsiz chaqirish mumkin"
+      - "Barcha metodlar `void` qaytargani uchun natijani chaqiruvchiga uzatish bilan bog'liq xatolar yo'qoladi"
     answer: 2
     explain: "Fowler qiymatni ikki guruhni farqlay olishda ko'radi: side effect'siz so'roqlarni erkin ishlatish, tartibini o'zgartirish va qayta chaqirish mumkin. Qolgan variantlar CQS bermaydigan narsalar."
   - q: "Stack'ning `pop()` metodi haqida Fowler qanday pozitsiyada?"
     options:
-      - "U CQS'ni buzadi, lekin foydali bo'lgani uchun Fowler bu yerda qoidani buzishga tayyor"
-      - "U CQS'ni buzmaydi, chunki qiymat qaytaradi"
-      - "Uni har doim `peek` va `remove`ga bo'lish shart"
-      - "Fowler stack ishlatmaslikni tavsiya qiladi"
+      - "U CQS'ni buzadi, lekin foydali bo'lgani uchun Fowler bunga tayyor"
+      - "U CQS'ni buzmaydi, chunki qiymat qaytaradigan har qanday metod so'roq"
+      - "U buzilish bo'lgani uchun har doim `peek` va `remove` ga bo'linishi shart"
+      - "U CQS'ni buzgani uchun Fowler stack o'rniga massiv ishlatishni aytadi"
     answer: 0
     explain: "Fowler pop'ni holatni o'zgartiradigan so'roq deb tan oladi va Meyer undan qochish mumkinligini aytadi. Lekin Fowler uning foydaliligi uchun qoidani buzishga tayyorligini yozadi. Bu CQS'ni dogma emas, tamoyil sifatida qo'llashning namunasi."
   - q: "Martin \"temporal coupling\" deganda nimani nazarda tutadi?"
     options:
-      - "Ikkita funksiya bir vaqtda parallel bajarilishi"
-      - "Funksiya faqat ma'lum bir vaqt oralig'ida ishlashi"
-      - "Kodning sana va vaqt bilan ishlashi"
-      - "Funksiyani faqat ma'lum tartibda yoki ma'lum holatda chaqirish xavfsiz bo'lishi, va bu shart nomda ko'rinmasligi"
+      - "Ikki funksiya parallel bajarilganda umumiy holatni bir vaqtda o'zgartirib, race condition berishi"
+      - "Funksiya faqat ma'lum vaqt oralig'ida, masalan ish soatlarida chaqirilganda to'g'ri ishlashi"
+      - "Kodning joriy sana va vaqtni o'zi o'qishi va shu sababli testlarda turlicha natija berishi"
+      - "Faqat ma'lum tartib yoki holatda chaqirish xavfsizligi va bu shartning nomda ko'rinmasligi"
     answer: 3
     explain: "checkPassword sessiyani initsializatsiya qilgani uchun uni faqat sessiyani yo'qotish xavfsiz bo'lgan paytda chaqirish mumkin. Bu tartib sharti yashirin. Martin kamida uni nomga chiqarishni (checkPasswordAndInitializeSession) taklif qiladi."
   - q: "Qaysi funksiya CQS nuqtai nazaridan eng kam muammoli?"

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Mijoz so'raydi: \"pentester S3 bucket'dan qaysi obyektlarni o'qiganini CloudTrail'dan ko'ring\". Trail'da data event'lar yoqilmagan. To'g'ri javob qaysi?"
     options:
-      - "Event history'da 90 kun davomida hammasi bor"
-      - "Obyekt darajasidagi amallar yozilmagan; bu jurnaldan javob chiqmaydi, buni topilma sifatida yozib, o'z log'imiz bilan solishtiramiz"
-      - "Yozuv yo'qligi obyekt o'qilmaganini isbotlaydi"
-      - "management event sifatida GetObject baribir yoziladi"
+      - "Event history'da 90 kun davomida hamma o'qilgan obyektlar ro'yxati saqlanadi"
+      - "Obyekt amallari yozilmagan: buni topilma qilib, o'z log'imiz bilan solishtiramiz"
+      - "Trail'da yozuv yo'qligi pentester birorta ham obyektni o'qimaganini isbotlaydi"
+      - "Trail yoqilgan bo'lsa, `GetObject` management event sifatida baribir yoziladi"
     answer: 1
     explain: "Trail va event data store'lar default holatda data event'larni yozmaydi, Event history esa faqat management event'lar. Yozuv yo'qligi hech narsa bo'lmaganini isbotlamaydi: bu ko'rinmaslik topilmasi."
   - q: "CloudTrail'da bitta identity'dan qisqa vaqtda `iam`, `ec2`, `cloudtrail` bo'yicha bir nechta `AccessDenied` bor. Eng to'g'ri talqin?"
     options:
-      - "Hujum aniq isbotlangan, akkauntni o'chirish kerak"
-      - "Shovqin: rad etilgan so'rovlar zararsiz"
-      - "Huquqlar chegarasini sinayotgan naqsh: enumeratsiya gumoni, egasi, manba IP va o'zgarish oynasi bilan tekshiriladi"
-      - "CloudTrail xato yozgan"
+      - "Hujum aniq isbotlangan: bu identity'ni darhol o'chirib, insidentni e'lon qilish kerak"
+      - "Oddiy shovqin: rad etilgan so'rovlar hech narsani o'zgartirmagani uchun e'tibor shart emas"
+      - "Huquq chegarasini sinash gumoni: egasi, manba IP va o'zgarish oynasi bilan tekshiriladi"
+      - "CloudTrail xatosi: bitta identity bir vaqtda bir necha servisga murojaat qila olmaydi"
     answer: 2
     explain: "Turli servislardagi ketma-ket rad javoblari odatiy ilovaga xos emas. Lekin CI yangilanishi yoki noto'g'ri policy ham shunday ko'rinishi mumkin, shuning uchun bu signal, hukm emas."
   - q: "`eventTime` `2026-03-02T04:00:00Z`, mijoz jamoasi esa hodisani Toshkent vaqti bilan 09:00 da ko'rdik, deydi. Qanday tushuntirasiz?"
     options:
-      - "Bir xil payt: CloudTrail UTC'da yozadi, Toshkent UTC+5"
-      - "Ikki alohida hodisa"
-      - "CloudTrail besh soat kechikib yozadi"
-      - "Jurnal soxtalashtirilgan"
+      - "Bir xil payt: CloudTrail UTC'da, Toshkent UTC+5"
+      - "Ikki xil hodisa: oralarida besh soatlik farq bor"
+      - "CloudTrail yozuvni besh soat kechiktirib qayd etadi"
+      - "Jurnal soxta: vaqt mijoz ko'rganiga mos kelmayapti"
     answer: 0
     explain: "eventTime UTC'da. Timeline va hisobotda vaqt zonasi aniq yoziladi, aks holda o'z harakatingizni begonaniki bilan adashtirasiz."
   - q: "Kubernetes API serveri `--audit-policy-file` siz ishga tushirilgan. Bu haqda nima deyish mumkin?"
     options:
-      - "Default siyosat hamma narsani Metadata darajasida yozadi"
-      - "Faqat o'zgartiruvchi so'rovlar yoziladi"
-      - "Faqat rad etilganlar yoziladi"
-      - "Audit event'lar umuman yozilmaydi: bu jiddiy kuzatuv bo'shlig'i"
+      - "Sukut siyosati barcha so'rovlarni `Metadata` darajasida yozib boradi"
+      - "Sukut bo'yicha faqat klaster holatini o'zgartiradigan so'rovlar yoziladi"
+      - "Sukut bo'yicha faqat rad etilgan va xato bilan tugagan so'rovlar yoziladi"
+      - "Audit event'lar umuman yozilmaydi: bu jiddiy kuzatuv bo'shlig'i hisoblanadi"
     answer: 3
     explain: "Hujjat: flag berilmasa hodisalar yozilmaydi. Boshqariladigan klasterlarda audit provayder sozlamasi bilan yoqiladi, uni ham alohida tekshiring."
   - q: "Audit policy'da birinchi qoida `secrets` uchun `RequestResponse`. Nima uchun bu yomon tavsiya?"
     options:
-      - "RequestResponse Secret'larga qo'llanmaydi"
-      - "Secret qiymatlari audit log'ga yoziladi va log yangi sir manbasiga aylanadi; Secret'lar uchun Metadata yetarli"
-      - "Qoidalar tartibi ahamiyatsiz"
-      - "Metadata kimligini yozmaydi, shuning uchun boshqa yo'l yo'q"
+      - "`RequestResponse` darajasi Secret'larga qo'llanmaydi, qoida shunchaki e'tiborsiz qoladi"
+      - "Secret qiymatlari audit log'ga tushib, log'ning o'zi yangi sir manbasiga aylanadi"
+      - "Qoidalar tartibi ahamiyatsiz, shuning uchun uni birinchi qilib qo'yishdan foyda yo'q"
+      - "Bu daraja so'rov tanasini yozadi, lekin kim yuborganini va qachonligini yozmaydi"
     answer: 1
     explain: "Metadata foydalanuvchi, vaqt, resurs va verb'ni beradi, so'rov va javob tanasisiz. Javobi bilan yozilgan Secret jurnaldan o'qiladi."
   - q: "Pentest paytida ko'rilgan `AccessDenied` yozuvlarining bir qismi sizniki emas, boshqa IP'dan. Nima qilasiz?"
     options:
-      - "Aloqa rejasidagi kontaktga darhol xabar berasiz va o'z harakatlaringiz jurnalini solishtirish uchun yuborasiz"
-      - "Engagement oxirida hisobotda eslatasiz"
-      - "O'sha IP'ni o'zingiz skanerlab ko'rasiz"
-      - "Jurnaldan shu yozuvlarni o'chirasiz"
+      - "Aloqa rejasidagi kontaktga darhol xabar berib, o'z harakat jurnalingizni ham yuborasiz"
+      - "Ishni davom ettirib, begona yozuvlarni engagement oxiridagi hisobotda eslatasiz"
+      - "Avval o'sha IP'ni o'zingiz skanerlab, kimligini aniqlagach mijozga xabar berasiz"
+      - "Natijalarni chalkashtirmaslik uchun o'sha begona yozuvlarni jurnaldan o'chirasiz"
     answer: 0
     explain: "Bu real insident belgisi bo'lishi mumkin: kutmasdan xabar beriladi (3-darsdagi deconfliction). Begona IP scope'da emas, jurnalga esa hech qachon tegilmaydi."
 task:

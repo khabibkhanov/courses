@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "1-asosli Fenwick tree'da tree[12] qaysi elementlarning yig'indisini saqlaydi?"
     options:
-      - "a[1] dan a[12] gacha"
-      - "Faqat a[12]"
-      - "a[9] dan a[12] gacha: lowbit(12) = 4, oxirgi 4 ta element"
-      - "a[8] dan a[12] gacha"
+      - "a[1] dan a[12] gacha: to'liq prefix"
+      - "Faqat a[12]: juft indeks o'zini saqlaydi"
+      - "a[9] dan a[12] gacha: lowbit(12) = 4"
+      - "a[8] dan a[12] gacha: 8 dan keyingi blok"
     answer: 2
     explain: "12 = 1100 (ikkilik), eng quyi o'rnatilgan bit 4, shuning uchun tree[12] oxirgi 4 ta elementni, ya'ni a[9..12] ni yig'adi. a[8] ni qo'shsak 5 element bo'lardi. a[1..12] to'liq prefix, uni bir nechta tugundan yig'amiz: tree[12] + tree[8]."
   - q: "prefix(13) hisoblanganda qaysi tugunlar qo'shiladi?"
@@ -38,26 +38,26 @@ quiz:
     explain: "Yangilashda i += lowbit(i): 5 -> 6 (5 + 1), 6 -> 8 (6 + 2), 8 -> 16 (8 + 8), 16 -> 32 > n to'xtaydi. Bular a[5] ni o'z ichiga olgan tugunlar. Pastga (4, 2, 1) yurish so'rovga xos: yangilash ota-onalarga, so'rov yig'iladigan bo'laklarga boradi."
   - q: "Nega Fenwick oraliq yig'indisini prefix(r) - prefix(l - 1) bilan oladi, minimumni esa shu usul bilan olib bo'lmaydi?"
     options:
-      - "Fenwick faqat musbat sonlar bilan ishlaydi"
-      - "Yig'indini ayirish mumkin (teskari amal bor), minimumni prefix(r) va prefix(l - 1) dan tiklab bo'lmaydi: min'ning teskarisi yo'q"
-      - "Minimum uchun daraxt balandligi katta"
-      - "Fenwick oraliq so'rovlarni umuman qo'llamaydi"
+      - "Fenwick'da minimum faqat musbat sonlar uchun to'g'ri saqlanadi"
+      - "Yig'indida ayirish bor, min'da esa teskari amal yo'q"
+      - "Minimum uchun daraxt balandligi log n dan ancha katta bo'ladi"
+      - "Fenwick yig'indida ham faqat prefix so'rovini bera oladi"
     answer: 1
     explain: "Prefix minimumi ikkita prefix qiymatidan [l, r] minimumini bermaydi: chap qismning ta'siri ayirib olinmaydi. Shu sababli Fenwick amali teskarisi bor (yig'indi, XOR) amallar uchun. Minimum va maksimum uchun segment tree (50-dars) yoki sparse table kerak. Fenwick manfiy sonlar bilan ham yaxshi ishlaydi."
   - q: "Fenwick tree 0-asosli indekslar bilan, `i += i & -i` yangilash sikli bilan yozilgan, update(0, v) chaqirildi. Nima bo'ladi?"
     options:
-      - "Birinchi elementga to'g'ri qo'shiladi"
-      - "Xato: 0 indeks mavjud emas, istisno tashlanadi"
-      - "i = 0 da lowbit(0) = 0, i o'zgarmaydi: cheksiz sikl"
-      - "Hamma elementga qo'shiladi"
+      - "update birinchi elementga to'g'ri qo'shiladi va sikl odatdagidek tugaydi"
+      - "0 indeks mavjud emasligi uchun RangeError tashlanadi"
+      - "lowbit(0) = 0 bo'lib, i o'zgarmaydi va sikl cheksiz aylanadi"
+      - "v massivning hamma elementiga bir martadan qo'shiladi"
     answer: 2
     explain: "0 & -0 = 0, shuning uchun i += 0 indeksni siljitmaydi va sikl `i <= n` sharti bilan hech qachon to'xtamaydi. Shu sababli lowbit bilan ishlaydigan Fenwick 1-asosli indekslanadi (yoki tashqi indeks +1 qilinadi). cp-algorithms 0-asosli variantda boshqa formula (i & (i + 1)) ishlatadi."
   - q: "n ta elementli massivdan Fenwick tree qurishning ikki usuli: (A) n marta add(i, a[i]), (B) har i uchun tree[i] += a[i] va tree[i + lowbit(i)] += tree[i]. Murakkabligi?"
     options:
-      - "Ikkalasi O(n log n)"
-      - "(A) O(n), (B) O(n log n)"
-      - "Ikkalasi O(n)"
-      - "(A) O(n log n), (B) O(n): har tugun o'z ota-onasiga bir marta uzatiladi"
+      - "Ikkalasi O(n log n): har element log n ta tugunga qo'shiladi"
+      - "(A) O(n), (B) O(n log n): lowbit har qadamda qayta hisoblanadi"
+      - "Ikkalasi O(n): add amortizatsiyada o'rtacha O(1) qadam qiladi"
+      - "(A) O(n log n), (B) O(n): har tugun otasiga bir marta uzatiladi"
     answer: 3
     explain: "(A) har bir add O(log n), jami O(n log n). (B) da har bir tugunning to'liq yig'indisi tayyor bo'lgach, u faqat bitta ota-onaga (i + lowbit(i)) qo'shiladi: n ta O(1) amal. Bu heap'dagi heapify O(n) ga o'xshash g'oya (47-dars): har tugun o'z qismini bir marta yuqoriga uzatadi."
 task:

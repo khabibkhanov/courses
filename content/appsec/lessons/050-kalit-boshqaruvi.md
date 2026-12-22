@@ -22,50 +22,50 @@ sources:
 quiz:
   - q: "Hamma maydon bitta kalit bilan shifrlangan, kalit konfiguratsiya fayliga yozilgan va repozitoriy bilan birga yuriydi. Hujumchi bazaning zaxira nusxasini va repozitoriyga o'qish huquqini oldi. Nima bo'ladi?"
     options:
-      - "Hech narsa: ma'lumot shifrlangan"
-      - "Faqat bitta maydon ochiladi"
-      - "Kalit va shifrmatn birga hujumchida: butun ma'lumot ochiladi"
-      - "Faqat yangi yozuvlar ochiladi"
+      - "Hech narsa: zaxira nusxadagi ma'lumot shifrlangan, ochib bo'lmaydi"
+      - "Faqat eng oxirgi shifrlangan bitta maydon ochiladi, qolgani yopiq"
+      - "Kalit ham, shifrmatn ham hujumchida: bazadagi butun ma'lumot ochiladi"
+      - "Faqat zaxiradan keyin yoziladigan yangi yozuvlarni ocha oladi"
     answer: 2
     explain: "Shifrlash kalitni himoya qilishga o'tkazilgan xolos. Cryptographic Storage cheat sheet kalitlarni ma'lumotdan ajratishni va kodga qattiq yozmaslikni, A04 esa kalitlarning repozitoriyga tushishini alohida xavf deb sanaydi."
   - q: "Envelope encryption'da DEK va KEK vazifasi qanday?"
     options:
-      - "DEK ma'lumotni shifrlaydi, KEK esa DEK'ni shifrlaydi; shifrlangan DEK ma'lumot bilan birga saqlanadi, KEK alohida joyda"
-      - "KEK ma'lumotni shifrlaydi, DEK imzo qo'yadi"
-      - "Ikkalasi ham ma'lumotni shifrlaydi"
-      - "DEK parol, KEK token"
+      - "DEK ma'lumotni, KEK esa DEK'ni shifrlaydi"
+      - "KEK ma'lumotni shifrlaydi, DEK unga imzo qo'yadi"
+      - "Ikkalasi ham ma'lumotni ketma-ket ikki marta shifrlaydi"
+      - "DEK foydalanuvchi paroli, KEK esa sessiya tokeni"
     answer: 0
     explain: "Cryptographic Storage cheat sheet: DEK ma'lumotni, KEK DEK'ni shifrlaydi; KEK DEK'dan alohida saqlanishi shart, shifrlangan DEK ma'lumot bilan birga turishi mumkin."
   - q: "KEK yangi versiyaga almashtirildi va barcha saqlangan DEK'lar yangi KEK ostida qayta o'raldi (re-wrap). Bu amal haqida qaysi gap to'g'ri?"
     options:
-      - "Ma'lumotning o'zi yangi kalit bilan qayta shifrlandi"
-      - "DEK'lar o'zgarmadi: ularning cryptoperiod va foydalanish limitlari qayta boshlanmaydi; DEK'ni almashtirish ma'lumotni qayta shifrlashni talab qiladi"
-      - "DEK'lar avtomatik yangi tasodifiy qiymat oldi"
-      - "Eski KEK'ni darhol o'chirib, DEK'larni qayta o'rash shart emas"
+      - "Ma'lumotlarning o'zi ham yangi kalit bilan qaytadan shifrlandi"
+      - "DEK'lar o'zgarmadi: ularning cryptoperiod va limitlari tiklanmaydi"
+      - "DEK'larning har biri avtomatik ravishda yangi tasodifiy qiymat oldi"
+      - "Eski KEK'ni o'chirishdan oldin DEK'larni qayta o'rash shart emas edi"
     answer: 1
-    explain: "Key Management cheat sheet: re-wrap DEK'larni o'zgartirmaydi va ularning cryptoperiod va usage limitlarini tiklamaydi; KEK'ni yo'q qilishdan oldin barcha DEK'lar yangi KEK ostida qayta o'ralishi kerak."
+    explain: "Key Management cheat sheet: re-wrap DEK'larni o'zgartirmaydi va ularning cryptoperiod va usage limitlarini tiklamaydi; DEK'ni almashtirish ma'lumotni qayta shifrlashni talab qiladi. KEK'ni yo'q qilishdan oldin barcha DEK'lar yangi KEK ostida qayta o'ralishi kerak."
   - q: "Hujumchi KEK'ni o'g'irlagani aniq. Ilovada barcha DEK'lar shu KEK bilan o'ralgan va o'ralgan DEK'lar bazada. Faqat KEK'ni almashtirib re-wrap qilish yetarlimi?"
     options:
-      - "Ha, yangi KEK yetarli"
-      - "Hech narsa qilish shart emas"
-      - "Faqat parollarni o'zgartirish yetadi"
-      - "Yo'q: hujumchi eski KEK bilan o'ralgan DEK nusxalarini ochgan bo'lishi mumkin, shuning uchun DEK'lar ham almashtirilib, ma'lumot qayta shifrlanishi kerak"
+      - "Ha: eski KEK bekor qilingach, o'g'irlangan nusxalar ham ochilmaydi"
+      - "Alohida chora kerak emas: DEK'lar o'ralgan holda saqlangani uchun xavfsiz"
+      - "Foydalanuvchi parollarini almashtirish kifoya, kalitlarga tegmasa bo'ladi"
+      - "Yo'q: DEK'lar ham almashtirilib, ma'lumot qayta shifrlanishi kerak"
     answer: 3
     explain: "Hujumchi o'ralgan DEK'larning nusxasini olgan bo'lsa, eski KEK uni ochadi, DEK esa ma'lumotni ochadi. Compromise holatida re-wrap yetmaydi: yangi DEK'lar bilan qayta shifrlash kerak (Key Compromise and Recovery)."
   - q: "Servis AES-GCM bilan, tasodifiy 96 bitli nonce'lar bilan bitta DEK ostida juda ko'p yozuvni shifrlayapti. Key Management cheat sheet bo'yicha nimani rejalashtirish kerak?"
     options:
-      - "DEK'ni abadiy ishlatish"
-      - "Kalit ostidagi operatsiyalar sonini cheklash (misol: 2^32), shuning uchun usage asosida rotatsiya yoki yangi DEK"
-      - "Nonce'ni qisqartirish"
-      - "Faqat KEK'ni o'zgartirish"
+      - "Bitta DEK'ni muddatsiz ishlatish: tasodifiy nonce yetarli himoya"
+      - "DEK ostidagi operatsiyalar sonini cheklab, yangi DEK'ga o'tish"
+      - "Nonce'ni 64 bitga qisqartirib, DEK ishlatilish muddatini uzaytirish"
+      - "Faqat KEK'ni almashtirish: re-wrap DEK limitini qaytadan boshlaydi"
     answer: 1
-    explain: "Rotatsiya faqat kalendar bilan emas, foydalanish hajmi bilan ham belgilanadi. KEK re-wrap bu limitni tiklamaydi, shuning uchun DEK'lar kichik bo'lib (masalan har yozuv uchun alohida) ishlatiladi."
+    explain: "Key Management cheat sheet kalit ostidagi operatsiyalar sonini cheklashni aytadi (misol: 2^32), ya'ni rotatsiya faqat kalendar bilan emas, foydalanish hajmi bilan ham belgilanadi. KEK re-wrap bu limitni tiklamaydi, shuning uchun DEK'lar kichik bo'lib (masalan har yozuv uchun alohida) ishlatiladi."
   - q: "ASVS 5.0.0 13.3.3 (Level 3) nimani talab qiladi?"
     options:
-      - "Kalitlarni environment o'zgaruvchisida saqlash"
-      - "Kalitlarni ilova xotirasida hamma joyda ochiq ushlash"
-      - "Barcha kriptografik operatsiyalar izolyatsiyalangan xavfsizlik moduli (vault yoki HSM) ichida bajarilishi, kalit material modul tashqarisiga chiqmasligi"
-      - "Kalitlarni repozitoriyga shifrlab qo'yish"
+      - "Kalitlarni environment o'zgaruvchisida saqlab, ishga tushishda o'qib olish"
+      - "Kalitlarni tezlik uchun ilova xotirasida ochiq holda doimiy ushlab turish"
+      - "Kripto amallar modul (vault/HSM) ichida bajarilib, kalit chiqmasligi"
+      - "Kalitlarni parol bilan shifrlab, kod bilan bir repozitoriyga joylashtirish"
     answer: 2
     explain: "13.3.3 kalit materialni izolyatsiyalangan modulda (vault yoki HSM) boshqarishni va undan tashqariga chiqarmaslikni talab qiladi; 13.3.1 esa secretlar kodda va artefaktlarda bo'lmasligini."
 task:

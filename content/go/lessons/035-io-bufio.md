@@ -16,34 +16,34 @@ sources:
 quiz:
   - q: "Custom Reader oxirgi chaqiruvda `n=3, err=io.EOF` qaytardi. `n, err := r.Read(buf); if err != nil { break }; use(buf[:n])` tsikli nima qiladi?"
     options:
-      - "Oxirgi 3 baytni ham ishlatadi, chunki EOF faqat keyingi chaqiruvda keladi"
-      - "Oxirgi 3 bayt tashlab yuboriladi: n > 0 bo'lsa ham avval bayt ishlanishi, keyin xato tekshirilishi kerak"
-      - "panic bo'ladi, chunki EOF bilan n > 0 qaytarish mumkin emas"
-      - "Tsikl cheksiz davom etadi"
+      - "Oxirgi 3 baytni ham ishlatadi, chunki EOF faqat keyingi Read'da ko'rinadi"
+      - "Oxirgi 3 bayt ishlatilmay tashlab yuboriladi: xato ma'lumotdan oldin tekshirilgan"
+      - "panic bo'ladi, chunki Read bir vaqtda n > 0 va io.EOF qaytarishi mumkin emas"
+      - "Tsikl cheksiz davom etadi, chunki n > 0 bo'lganda EOF xato deb sanalmaydi"
     answer: 1
     explain: "Read shartnomasi n > 0 bilan err != nil qaytarishga ruxsat beradi, shuning uchun n baytni avval ishlatish, keyin xatoni ko'rish kerak. Darsdagi `wrongLoop` shu sababli `gps:55.7558,37.6` ni qaytardi, `rightLoop` esa to'liq satrni."
   - q: "Mijoz 100 KiB uzunlikdagi bitta qator yubordi. `sc := bufio.NewScanner(r); for sc.Scan() {...}` tsikli tugadi, `sc.Err()` tekshirilmadi. Nima bo'ladi?"
     options:
-      - "Scanner qatorni bo'laklarga bo'lib qaytaradi"
-      - "Dastur panic qiladi"
-      - "Qator Text()da qisqartirilgan holda keladi"
-      - "Scan() false qaytaradi, o'qish shu yerda to'xtaydi va xato faqat sc.Err()da (bufio.ErrTooLong); tekshirilmasa qolgan ma'lumot jimgina yo'qoladi"
+      - "Scanner uzun qatorni 64 KiB lik bo'laklarga bo'lib, ketma-ket qaytaradi"
+      - "Buferga sig'magan qator sababli Scan() chaqiruvi dasturni panic qildiradi"
+      - "Qator Text() da dastlabki 64 KiB gacha qisqartirilgan holda keladi"
+      - "Scan() false qaytaradi, xato faqat sc.Err() da qoladi va ko'rinmaydi"
     answer: 3
     explain: "Standart chegara MaxScanTokenSize = 64 KiB. Chegaradan oshgan token Scan'ni tugatadi va Err() bufio.Scanner: token too long qaytaradi. Err() chaqirilmasa, tsikl oddiy EOF kabi tugagandek ko'rinadi. Chora: Buffer() bilan chegarani ko'tarish yoki bufio.Reader."
   - q: "`w := bufio.NewWriter(file)` bilan 1000 ta kichik yozuv yozdingiz, `Flush()` chaqirmadingiz va dastur normal tugadi. Natija?"
     options:
-      - "Buferda qolgan oxirgi qism faylga yozilmaydi: bufio.Writer o'zi yopilganda yuvmaydi"
-      - "Hammasi yozildi, chunki dastur tugaganda runtime buferlarni yuvadi"
-      - "Faylga hech narsa yozilmaydi"
-      - "Har yozuv darhol yuviladi, shuning uchun farq yo'q"
+      - "Buferda qolgan oxirgi qism faylga yozilmaydi: uni hech kim yuvmaydi"
+      - "Hammasi yoziladi: dastur normal tugaganda runtime buferlarni yuvadi"
+      - "Faylga hech narsa yozilmaydi: Flush'siz bufer diskka umuman chiqmaydi"
+      - "Kichik yozuvlar buferlanmay darhol yuviladi, shuning uchun farq yo'q"
     answer: 0
     explain: "bufio.Writer ma'lumotni ichki buferda ushlaydi (standart 4096 bayt). Darsdagi misolda Flush'dan oldin 2 ta Write (8192 bayt) o'tdi, qolgan 2808 bayt buferda turardi. Runtime bufio.Writer'ni yuvmaydi, Flush'ni va uning xatosini chaqiruvchi o'zi boshqaradi."
   - q: "HTTP so'rov tanasini `io.ReadAll(r.Body)` bilan to'liq xotiraga o'qish nega xavfli, va eng sodda himoya qaysi?"
     options:
-      - "ReadAll xato qaytarmaydi; himoya: ReadAll o'rniga Scanner"
-      - "ReadAll faqat 64 KiB o'qiydi; himoya: Buffer()"
-      - "Hajm cheklanmagan: mijoz katta tana yuborib xotirani to'ldiradi. Himoya: io.LimitReader(r, limit+1) bilan o'qib, limitdan oshganini xato deb hisoblash"
-      - "ReadAll goroutine'ni bloklaydi; himoya: ReadAll'ni alohida goroutine'da chaqirish"
+      - "ReadAll EOF'dan boshqa xatoni ham yutib yuboradi; himoya: tanani Scanner bilan o'qish"
+      - "ReadAll 64 KiB dan ortig'ini jimgina kesadi; himoya: kattaroq Buffer() berish"
+      - "Hajm cheklanmagan; himoya: io.LimitReader(r, limit+1) va uzunlikni tekshirish"
+      - "ReadAll goroutine'ni bloklaydi; himoya: uni alohida goroutine'da chaqirish"
     answer: 2
     explain: "io.ReadAll EOF'gacha o'qiydi, hajm cheklovi yo'q. LimitReader n baytdan keyin EOF beradi; limit+1 bayt o'qib, uzunlik limitdan oshganini tekshirish oshib ketishni oddiy tugashdan ajratadi (darsdagi readLimited)."
   - q: "`io.ReadFull(r, buf)` 8 baytlik buferga faqat 3 bayt topdi va oqim tugadi. Qaytgan xato?"
@@ -56,10 +56,10 @@ quiz:
     explain: "ReadFull: hech bayt o'qilmasa EOF, qisman o'qilib oqim tugasa ErrUnexpectedEOF. Shu farq protokolda 'xabar yo'q' va 'xabar uzilgan' holatlarini ajratish imkonini beradi. Darsdagi tajribada qisqa kirish uchun `unexpected EOF`, bo'sh kirish uchun `EOF` chiqdi."
   - q: "Funksiya `func CountEmpty(filename string) (int, error)` bo'lsa, 100 Go Mistakes #46 nimani tavsiya qiladi?"
     options:
-      - "Fayl nomi o'rniga os.File qabul qilish"
-      - "io.Reader qabul qilish: manba fayl, satr, HTTP tanasi bo'lishi mumkin, test esa fayl yaratmasdan strings.NewReader bilan yoziladi"
-      - "Fayl nomini global o'zgaruvchiga saqlash"
-      - "Hech narsa, fayl nomi qabul qilish normal"
+      - "Fayl nomi o'rniga ochilgan `*os.File` ni parametr qilib qabul qilishni"
+      - "`io.Reader` qabul qilishni: manba istalgan bo'ladi va test osonlashadi"
+      - "Fayl nomini paket darajasidagi global o'zgaruvchida saqlab, o'shandan o'qishni"
+      - "O'zgartirmaslikni: fayl nomini qabul qilish eng sodda va qulay imzo"
     answer: 1
     explain: "#46: funksiya io.Reader qabul qilsa, qayta ishlatish va test osonlashadi; fayl nomini qabul qilish ko'p holda code smell (os.Open kabi maxsus funksiyalar bundan mustasno). *os.File qabul qilish esa Reader'dan torroq: faqat fayl bo'ladi."
 task:

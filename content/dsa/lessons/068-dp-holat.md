@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Devorlarni uchta rangda bo'yash masalasida (qo'shni devorlar farqli rangda) dp[i] = birinchi i ta devorni bo'yashning eng kam narxi deb holat tanlasak, nima yetishmaydi?"
     options:
-      - "Devor raqami i yetarli, holat to'g'ri"
-      - "Rang narxlari"
-      - "Oxirgi devor qaysi rangda bo'yalgani: keyingi devor rangi shunga bog'liq"
-      - "Devorlar umumiy soni n"
+      - "Hech narsa: devor raqami i holatni to'liq belgilab beradi"
+      - "Har bir devorni har bir rangga bo'yashning alohida narxlari"
+      - "Oxirgi devor rangi: keyingi devorning rangi shunga bog'liq"
+      - "Devorlarning umumiy soni n: usiz o'tishni yozib bo'lmaydi"
     answer: 2
     explain: "Keyingi devorni bo'yash narxi va ruxsat etilgan ranglar oxirgi devor rangiga bog'liq, dp[i] esa bu axborotni yo'qotadi: eng arzon bo'yash oxirgi devorni ruxsat etilmagan rangda qoldirishi mumkin. Shuning uchun holat (i, oxirgi rang). Ranglar narxi massivning o'zida bor, n esa chegaradir, ikkalasi ham holatga kiritilmaydi."
   - q: "countNoTriple da holat (i, oxirgi ketma-ket birlar soni 0..2). Holatlar soni va vaqt murakkabligi qancha?"
     options:
-      - "3 * (n + 1) holat, har birida O(1) o'tish: O(n)"
-      - "2^n holat: O(2^n)"
-      - "n^2 holat: O(n^2)"
-      - "3 holat, O(1)"
+      - "3 * (n + 1) ta holat, o'tish O(1): O(n)"
+      - "2^n ta holat, har biri bitta satr: O(2^n)"
+      - "n^2 ta holat, uzunlik va birlar: O(n^2)"
+      - "3 ta holat, n ga bog'liq bo'lmagan: O(1)"
     answer: 0
     explain: "i = 0..n va har bir i uchun uchta qiymat: 3(n + 1) holat. O'tishda har biri oldingi qatorning bir-ikkita katagidan hisoblanadi, ya'ni O(1). Jami O(n); n = 40 uchun 43 844 049 029 usul sanaldi, brute force esa 2^40 satrni ko'rib chiqishi kerak edi. 2^n holat noto'g'ri tanlangan (butun satr saqlanadigan) holatga to'g'ri kelardi."
   - q: "Quyidagilardan qaysi biri 'uchta ketma-ket bir bo'lmagan satrlar soni' uchun kam, lekin yetarli holat?"
     options:
-      - "Faqat i (uzunlik)"
-      - "i va oxiridagi ketma-ket birlar soni (0, 1 yoki 2)"
-      - "i va satrdagi birlarning umumiy soni"
-      - "i va butun satrning o'zi"
+      - "Faqat i (uzunlik): oxirgi belgilar ahamiyatsiz"
+      - "i va oxiridagi ketma-ket birlar soni (0, 1, 2)"
+      - "i va satrdagi birlarning umumiy soni (0 dan i gacha)"
+      - "i va butun satr: usiz keyingi belgini tanlab bo'lmaydi"
     answer: 1
     explain: "Keyingi belgini qo'shish mumkinmi, faqat oxirgi ikki belgiga bog'liq: ketma-ket birlar soni shuni aytadi. Faqat i yetmaydi (1 qo'shish mumkin yoki mumkin emasligini bilmaymiz). Birlar umumiy soni ketma-ketlikni ko'rsatmaydi. Butun satr yetarli, lekin 2^n holat beradi, kerak emas."
   - q: "best[i][j] = max(best[i-1][j], best[i-2][j-1] + v). Qaysi to'ldirish tartibi noto'g'ri?"
@@ -46,18 +46,18 @@ quiz:
     explain: "Har bir katak i - 1 va i - 2 qatordagi kataklarga bog'liq, ya'ni kichikroq i ga. Shuning uchun i o'sish tartibida bo'lishi shart: i kamayganda kerakli kataklar hali to'ldirilmagan bo'ladi. Ichki sikl yo'nalishi (j) va ikki sikl o'rni almashishi muhim emas, chunki bog'liqlik faqat i bo'yicha."
   - q: "Holat 'tanlangan elementlar soni aniq j ta' deb ta'riflansa, ko'pi bilan k ta tanlash masalasining javobi qayerda?"
     options:
-      - "best[n][j] ning barcha j = 0..k bo'yicha maksimumida"
-      - "best[n][k] da"
-      - "best[n][0] da"
-      - "best[0][k] da"
+      - "best[n][j] ning j = 0..k bo'yicha eng kattasida"
+      - "best[n][k] da: ko'p element doim ko'p foyda"
+      - "best[n][0] da: natijalar shu ustunga yig'iladi"
+      - "best[0][k] da: jadval oxiridan to'lib boradi"
     answer: 0
     explain: "'Aniq j ta' ta'rifida best[n][k] faqat k ta tanlangan holatni beradi, k dan kam tanlash (masalan, manfiy qiymatlar tufayli) undan yaxshiroq bo'lishi mumkin. 'Ko'pi bilan j ta' ta'rifida javob best[n][k]. Bu javob joyi holat ta'rifidan kelib chiqishining yana bir namunasi."
   - q: "Nega holatga i ning o'zidan tashqari butun satrni (yoki tanlovlar tarixini) kiritish yomon?"
     options:
-      - "Kod yozish qiyinlashadi, ammo vaqt o'zgarmaydi"
-      - "Natija noto'g'ri chiqadi"
-      - "Rekursiya cheksiz bo'lib qoladi"
-      - "Holatlar soni eksponensial bo'ladi va takrorlanuvchi kichik masalalar bir-biriga o'xshashligini yo'qotadi: DP brute force'ga aylanadi"
+      - "Kod murakkablashadi, ammo holatlar soni va ish vaqti o'zgarmaydi"
+      - "Natija noto'g'ri chiqadi, chunki tarix o'tish formulasini buzadi"
+      - "Rekursiya cheksiz bo'lib qoladi, chunki holat hech qachon takrorlanmaydi"
+      - "Holatlar eksponensial ko'payib, DP brute force'ga aylanadi"
     answer: 3
     explain: "Tarixning har bir turli qiymati alohida holat bo'lib qoladi, shuning uchun bir xil kelajakli turli tarixlar birlashtirilmaydi. Natija to'g'ri bo'lishi mumkin, lekin 2^n tartibidagi holat va vaqt. Yaxshi holat tarixning faqat kelajakka ta'sir qiladigan qismini saqlaydi."
 task:

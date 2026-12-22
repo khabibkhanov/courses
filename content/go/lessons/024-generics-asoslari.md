@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "`func Zero[T any]() T { var z T; return z }` va chaqiruv `x := Zero()`. Natija?"
     options:
-      - "`nil` qaytadi"
-      - "Kompilyatsiya xatosi: `T` ni argumentlardan ham, natija tipidan ham aniqlab bo'lmaydi (`cannot infer T`)"
-      - "Kompilyator `any` tanlaydi va `x` nil interface bo'ladi"
-      - "Run-time panic"
+      - "`nil` qaytadi, chunki `T` berilmasa zero value `nil` bo'ladi"
+      - "Kompilyatsiya xatosi: `T` ni aniqlab bo'lmaydi (`cannot infer T`)"
+      - "Kompilyator `T` uchun `any` tanlaydi va `x` nil interface qiymati bo'ladi"
+      - "Run-time panic: `T` tipi chaqiruv paytida noma'lum qoladi"
     answer: 1
     explain: "Type inference funksiya argumentlari (va constraint) asosida ishlaydi; qaytish qiymatining tipi (`x := ...`) inference manbai emas. Argumentsiz funksiyada `T` aniqlanmaydi, chaqiruv `Zero[int]()` bo'lishi kerak."
   - q: "`type Number interface{ int | float64 }`, `type Liters float64`, `func Sum[T Number](xs []T) T`. `Sum([]Liters{1, 2})` nima beradi?"
     options:
-      - "Ishlaydi: `Liters` ning asosiy tipi `float64`"
-      - "Run-time panic"
-      - "Ishlaydi, lekin natija `float64`ga o'tadi"
-      - "Kompilyatsiya xatosi: `Liters does not satisfy Number (possibly missing ~ for float64 in Number)`; `~float64` yozish kerak"
+      - "Ishlaydi: `Liters` ning asosiy tipi `float64`, constraint uchun shuning o'zi yetadi"
+      - "Run-time panic: `Liters` qiymatlarini `float64` kabi qo'shib bo'lmaydi"
+      - "Ishlaydi, lekin natija tipi `Liters` emas, `float64` ga o'tib ketadi"
+      - "Kompilyatsiya xatosi: `~float64` siz `Liters` constraint'ni qondirmaydi"
     answer: 3
     explain: "Constraint'dagi `float64` faqat aynan `float64` tipini bildiradi. Asosiy (underlying) tipi `float64` bo'lgan barcha nomli tiplarni qabul qilish uchun `~float64` yoziladi. Kompilyator xabarida 'possibly missing ~' maslahati chiqadi."
   - q: "Generic funksiya `func Index[K comparable, V any](xs []V, key func(V) K) map[K]V`. Qaysi chaqiruv kompilyatsiya xatosi beradi?"
@@ -40,26 +40,26 @@ quiz:
     explain: "Slice taqqoslanadigan (comparable) tip emas, shuning uchun `[]string` `K` ning constraint'ini qanoatlantirmaydi (`[]string does not satisfy comparable`). Qolgan kalit tiplari (string, int va asosiy tipi string bo'lgan `UserID`) taqqoslanadigan."
   - q: "`type Stack[T any] struct{ items []T }`. `var s Stack` nima beradi?"
     options:
-      - "`Stack[any]` ga teng nol qiymat"
-      - "Kompilyatsiya xatosi: generic tipni instantiation'siz ishlatib bo'lmaydi"
-      - "Kompilyator `T` ni keyingi `Push` chaqiruvidan aniqlaydi"
-      - "Ishlaydi, lekin `Push` chaqirib bo'lmaydi"
+      - "`s` `Stack[any]` tipidagi nol qiymat bo'lib e'lon qilinadi"
+      - "Kompilyatsiya xatosi: generic tip instantiation'siz ishlatilmaydi"
+      - "Kompilyator `T` ni keyingi `Push` chaqiruvidan aniqlab oladi"
+      - "Kompilyatsiya bo'ladi, lekin `s` da `Push` chaqirib bo'lmaydi"
     answer: 1
     explain: "Generic tip ishlatilishi uchun type argument bilan instantiate qilinadi (`Stack[int]`). Tip uchun inference faqat ayrim kontekstlarda funksiya chaqiruvi orqali ishlaydi, o'zgaruvchi e'lonida emas. Xato: `cannot use generic type Stack[T any] without instantiation`."
   - q: "`func Max[T cmp.Ordered](a, b T) T` va chaqiruv `Max(3, 2.5)`. Natija?"
     options:
-      - "Kompilyatsiya xatosi: `int` va `float64` aralash"
-      - "Ikkala argument `float64` deb olinadi, natija `3` (`float64` tipida)"
-      - "Natija `3` va tipi `int`"
-      - "Run-time panic: `3` va `2.5` solishtirib bo'lmaydi"
+      - "Kompilyatsiya xatosi: `T` ga `int` va `float64` birga sig'maydi"
+      - "Ikkalasi `float64` deb olinadi, natija `3` (`float64`)"
+      - "Natija `3` va tipi `int`: birinchi argument hal qiladi"
+      - "Run-time panic: `3` va `2.5` ni solishtirib bo'lmaydi"
     answer: 1
     explain: "Ikkala argument ham tipsiz (untyped) konstanta. Spetsifikatsiya: har xil turdagi tipsiz konstantalar aralashsa, natija ro'yxatdagi (int, rune, float, complex) keyingi tur bo'yicha olinadi, ya'ni `float64`. Aralash tipsiz konstanta `int` va `string` (`Max(1, \"a\")`) esa mos kelmaydi va xato beradi. Bu xatti-harakat Go 1.21 inference yaxshilanishlariga tegishli."
   - q: "`func (s *Stack[T]) Map[U any](f func(T) U) []U` Go 1.24 da qanday natija beradi?"
     options:
-      - "Ishlaydi, `U` metod ichida yangi type parameter bo'ladi"
-      - "Kompilyatsiya xatosi: metod type parameter e'lon qila olmaydi (`method must have no type parameters`)"
-      - "Faqat `go vet` ogohlantiradi"
-      - "Ishlaydi, agar `U` `any` bo'lsa"
+      - "Ishlaydi: `U` faqat shu metod uchun yangi type parameter bo'lib, chaqiruvda aniqlanadi"
+      - "Kompilyatsiya xatosi: metod o'z type parameter'ini e'lon qila olmaydi"
+      - "Kompilyatsiya bo'ladi, faqat `go vet` metoddagi type parameter haqida ogohlantiradi"
+      - "Ishlaydi, lekin faqat `U` constraint'i `any` bo'lsa"
     answer: 1
     explain: "Go 1.24 da metod faqat receiver'dan kelgan type parameter'larni ishlata oladi, o'zining type parameter'ini e'lon qila olmaydi. Bu cheklov Go 1.27 da olib tashlangan (27-dars); shu darsda tekshirilgan 1.24 kompilyatori sintaksis xatosi beradi."
 task:

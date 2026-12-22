@@ -12,58 +12,58 @@ sources:
 quiz:
   - q: "`kubectl get pod worker` STATUS ustunida `CrashLoopBackOff` ko'rsatyapti. Pod'ning `status.phase` qiymati qanday bo'ladi?"
     options:
-      - "`Failed`, chunki konteyner qulagan"
-      - "`CrashLoopBackOff`, bu phase nomi"
-      - "`Running`: restartPolicy `Always` bo'lganda pod phase'i qulayotgan konteynerlar bilan ham Running, `CrashLoopBackOff` esa konteyner `waiting.reason`i, kubectl uni STATUS'ga chiqaradi"
-      - "`Unknown`"
+      - "`Failed`, chunki konteyner qulagan va pod hozir ishlamayapti"
+      - "`CrashLoopBackOff`, chunki STATUS ustuni pod phase'ini ko'rsatadi"
+      - "`Running`, `CrashLoopBackOff` esa `waiting.reason` qiymati"
+      - "`Pending`, chunki konteyner hozir `waiting` holatida turibdi"
     answer: 2
     explain: "Phase besh qiymatdan biri va u ataylab qo'pol xulosa. `CrashLoopBackOff`, `ErrImagePull`, `Init:0/1` kabi so'zlar phase emas, konteyner holatidagi sabablar va kubectl ularni STATUS'da yig'adi. Real klasterda `crash` pod'i 8 marta restart bo'lib ham phase `Running` edi."
   - q: "Pod `restartPolicy: Always` bilan, konteyner `exit 0` bilan tugadi. Nima bo'ladi?"
     options:
-      - "Kubelet konteynerni qayta ishga tushiradi (backoff bilan), chunki `Always` chiqish kodiga qaramaydi; pod phase'i Running bo'lib qoladi"
-      - "Pod `Succeeded` fazasiga o'tadi va tugaydi"
-      - "Pod o'chiriladi"
-      - "Konteyner qayta ishga tushmaydi, chunki muvaffaqiyatli tugagan"
+      - "Konteyner backoff bilan qayta ishga tushadi, phase esa `Running` qoladi"
+      - "Pod `Succeeded` fazasiga o'tadi, chunki konteyner 0 kodi bilan muvaffaqiyatli tugagan"
+      - "Pod o'chiriladi va uning o'rniga controller darhol yangi pod yaratib qo'yadi"
+      - "Konteyner qayta ishga tushmaydi, chunki `Always` faqat xatoda ishlaydi"
     answer: 0
     explain: "`Always` konteyner har qanday tugaganda qayta ishga tushiradi. Shu sababli Deployment pod'lari faqat `Always` ruxsat etadi, batch ish uchun Job (`OnFailure` yoki `Never`). Modelda `Always` + exit 0 jadvalda STATUS `Completed` ko'rinadi, lekin phase `Running` va restartlar o'sib boradi."
   - q: "Job pod'i `restartPolicy: Never` bilan, konteyner `exit 3` qaytardi. Pod'ning phase'i va konteyner holati qanday bo'ladi?"
     options:
-      - "`Running`, kubelet qayta urinadi"
-      - "`Succeeded`, chunki konteyner tugagan"
-      - "`Pending`"
-      - "`Failed`; konteyner `terminated` (`reason: Error`, `exitCode: 3`) va qayta ishga tushirilmaydi"
+      - "`Running`; konteyner `waiting` holatida, kubelet uni qayta urinadi"
+      - "`Succeeded`; konteyner `terminated` (`reason: Completed`, `exitCode: 3`) holatida"
+      - "`Pending`; konteyner `waiting` holatida, Job yangi urinishni kutadi"
+      - "`Failed`; konteyner `terminated` holatida (`reason: Error`, `exitCode: 3`)"
     answer: 3
     explain: "Real klasterda `failed` pod'i `Failed` fazasida, `Error exit=3` bilan qoldi, restart soni 0. `OnFailure`da esa xuddi shu chiqish kodi restartga olib keladi (real `onfail` pod'i 3 marta restart bo'ldi va phase `Running`)."
   - q: "Pod `ErrImagePull` ko'rsatyapti, `READY 0/1`. Phase qanday va nega?"
     options:
-      - "`Failed`: image yo'q"
-      - "`Pending`: konteynerlardan biri hali ishga tushirilmagan (image olinmagan), phase'ning ta'rifi shu"
-      - "`Running`: pod node'ga biriktirilgan"
-      - "`Unknown`"
+      - "`Failed`: image topilmadi, demak pod muvaffaqiyatsiz tugagan"
+      - "`Pending`: konteyner image'i olinmagani uchun hali ishga tushmagan"
+      - "`Running`: pod node'ga biriktirilgan, phase shuni bildiradi"
+      - "`Unknown`: kubelet image holatini API serverga yetkaza olmayapti"
     answer: 1
     explain: "Pending: pod qabul qilingan, lekin bir yoki bir nechta konteyner hali tayyor emas (jadvalga biriktirilishi va image olish vaqti shunga kiradi). Real klasterda `ghost` pod'i shu holatda turdi. Sababni `kubectl describe pod` Events bo'limidan va `containerStatuses[].state.waiting.message`dan o'qiladi."
   - q: "Konteyner 11 daqiqa barqaror ishladi, keyin qulab tushdi (oldin 6 marta tez-tez qulagan edi). Kubelet qayta ishga tushirish kechikishini qanday tanlaydi?"
     options:
-      - "300 soniya: backoff hech qachon kamaymaydi"
-      - "Kechikish yana 10 soniyadan boshlanmaydi: u 600 soniyadan keyin cheksizga o'sadi"
-      - "Hujjatga ko'ra konteyner 10 daqiqa muammosiz ishlagach backoff taymeri nolga tushadi, shuning uchun restart yangi seriya sifatida (birinchi restart kechiktirilmasdan) bo'ladi"
-      - "Pod'ni o'chiradi"
+      - "300 soniya kutadi: bir marta o'sgan backoff pod umrida kamaymaydi"
+      - "Kechikish yana ikki baravar ortadi va 600 soniyadan keyin ham o'sishda davom etadi"
+      - "10 daqiqa muammosiz ishlagani uchun backoff hisobi qaytadan noldan boshlanadi"
+      - "Kubelet restart'ni to'xtatib, pod'ni o'chiradi: 6 marta qulash limitdan oshgan"
     answer: 2
     explain: "Backoff taymeri 10 daqiqalik muammosiz ishlashdan keyin reset qilinadi. Bu to'planib qolgan 300 soniyalik kutish uzoq ishlagan, keyin bir marta qulagan konteynerga yopishib qolmasligi uchun. Maksimum 300 soniya, lekin u doim emas."
   - q: "Pod `Pending`, `PodScheduled=False`, sababi `Unschedulable`, xabar: `0/1 nodes are available: 1 Insufficient cpu`. Qaysi gap to'g'ri?"
     options:
-      - "Scheduler pod'ni hech bir node'ga qo'ya olmayapti: pod'ning CPU request'i node'da bo'sh joydan ko'p. Konteynerlar umuman ishga tushmagan, shuning uchun image yoki kod bilan bog'liq emas"
-      - "Kubelet konteynerni ishga tushira olmayapti"
-      - "Konteyner CPU limit'iga urildi"
-      - "Image katta, pull uzoq"
+      - "Pod'ning CPU request'i node'dagi bo'sh joydan katta, joy topilmadi"
+      - "Kubelet node'da CPU yetmagani uchun konteynerni ishga tushira olmayapti"
+      - "Konteyner ishga tushgach CPU limit'iga urildi va shu sabab to'xtatib turildi"
+      - "Image juda katta: node'ning CPU'si band bo'lgani uchun pull uzoq davom etyapti"
     answer: 0
     explain: "`PodScheduled` condition'i scheduler natijasini beradi. `False` va `Unschedulable` bo'lsa pod node'ga biriktirilmagan, kubelet hali ishtirok etmagan. CPU request'ni kamaytirish yoki node qo'shish kerak (57-dars). Limit va pull boshqa bosqichlarga tegishli."
   - q: "Konteyner har 2 soniyada qulaydi. Real klasterda ketma-ket ishga tushishlar orasidagi vaqt 1, 14, 28, 59, 90, 170 soniya bo'ldi. Nominal backoff (10, 20, 40, 80, 160) bilan taqqoslab nima deyish mumkin?"
     options:
-      - "Backoff buzilgan, chunki qiymatlar aniq 10, 20, 40 emas"
-      - "Hujjat xato"
-      - "Kubelet har restartni nominal kechikishdan keyingi pod sync'iga yaxlitlaydi (sync xatosidan keyin pod navbatga 10 soniya va 50% jitter bilan qaytadi), shuning uchun real oraliq nominaldan bir necha soniya katta, lekin tartibi ikki baravar o'sish"
-      - "Har konteyner o'zining tasodifiy backoff'ini tanlaydi"
+      - "Backoff buzilgan: kubelet oraliqlarni aniq 10, 20, 40, 80, 160 soniya qilishi shart"
+      - "Hujjat xato: real kechikish har safar oldingisidan uch baravar o'sib boradi"
+      - "Restart nominal vaqtdan keyingi pod sync'ida bo'ladi, shuning uchun biroz kechroq"
+      - "Har konteyner o'ziga tasodifiy backoff tanlaydi, nominal qiymat rol o'ynamaydi"
     answer: 2
     explain: "Birinchi restart darhol (1 s), keyingilari 10, 20, 40, 80, 160 soniya nominal bilan. Kubelet manba kodida sync xatosidan keyin pod worker 10 soniya va 0.5 jitter bilan navbatga qaytadi, shuning uchun restart nominal vaqtdan keyingi birinchi sync'da bo'ladi. Oraliqlar 4 dan 19 soniyagacha nominaldan katta chiqdi."
 task:

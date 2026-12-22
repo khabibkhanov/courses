@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Kechasi 02:30 da ishlaydigan `OnCalendar=*-*-* 02:30:00` timer'li server 01:00 da o'chib, 09:00 da yoqildi. Hisobot ishlamadi. Nima yetishmaydi?"
     options:
-      - "`AccuracySec=1us`"
-      - "`Persistent=true`: u to'xtab turgan paytda o'tkazib yuborilgan ishga tushishni timer faollashganda darhol bajaradi"
-      - "`RandomizedDelaySec=0`"
-      - "`OnBootSec=1min`, chunki `OnCalendar` reboot'dan keyin ishlamaydi"
+      - "`AccuracySec=1us`: aniq vaqt berilsa, o'tib ketgan 02:30 ham darhol bajariladi"
+      - "`Persistent=true`: o'tkazib yuborilgan ishni timer yonganda bajaradi"
+      - "`RandomizedDelaySec=0`: tasodifiy kechikish o'chmasa, o'tgan ishga tushish yo'qoladi"
+      - "`OnBootSec=1min`: `OnCalendar` reboot'dan keyin umuman hisoblanmay qoladi"
     answer: 1
     explain: "man systemd.timer: `Persistent=true` bo'lsa, servis oxirgi ishga tushgan vaqt diskda saqlanadi va timer faollashganda, u to'xtab turgan paytda kamida bir marta ishga tushishi kerak bo'lgan bo'lsa, servis darhol ishga tushiriladi. Default false. Bu faqat `OnCalendar=` timer'lariga ta'sir qiladi. `AccuracySec` va `RandomizedDelaySec` vaqtni sal siljitadi, o'tkazib yuborilganni qaytarmaydi."
   - q: "Cron satri `0 0 13 * 5` qachon ishlaydi?"
     options:
-      - "Faqat 13-sana juma kuniga to'g'ri kelganda"
-      - "Faqat har oyning 13-sanasida, hafta-kuni hisobga olinmaydi"
-      - "Faqat juma kunlari"
-      - "Har oyning 13-sanasida VA har juma kuni (ikki shartdan biri bajarilsa yetarli)"
+      - "Faqat 13-sana aynan juma kuniga to'g'ri kelgan oylarda bir marta"
+      - "Har oyning 13-sanasida, oxirgi `5` maydoni esa oy raqamini bildiradi"
+      - "Har juma kuni, `13` esa soat 13:00 ni, ya'ni ishga tushish vaqtini bildiradi"
+      - "Har oyning 13-sanasida va har juma kuni: ikki shartdan biri yetarli"
     answer: 3
     explain: "POSIX crontab: kun-oy va hafta-kuni ikkalasi ham `*` emas bo'lsa, ulardan HAR QAYSI biriga mos kun tanlanadi (YOKI). systemd'da esa `Fri *-*-13` kun-oy va hafta-kuni shartlarini VA bilan birlashtiradi: faqat juma kuniga to'g'ri kelgan 13-sana. Shu mashinada `systemd-analyze calendar` 2026-12-01 dan keyingi birinchi mosligi 2027-08-13 deb chiqdi."
   - q: "Timer har 5 daqiqada elapse bo'ladi, lekin xizmat 12 daqiqa ishlaydi. Oldingi ishga tushish hali tugamagan bo'lsa nima bo'ladi (man systemd.timer)?"
     options:
-      - "Ishlab turgan unit qayta ishga tushirilmaydi, u shunchaki ishlashda davom etadi: ustma-ust nusxa yaratilmaydi"
-      - "systemd eski jarayonni SIGKILL bilan to'xtatib, yangisini ishga tushiradi"
-      - "Har elapse uchun servisning yangi nusxasi parallel ishga tushadi"
-      - "Timer o'chiriladi va unit `failed` holatiga o'tadi"
+      - "Unit qayta ishga tushirilmaydi, ishlab turgani esa davom etaveradi"
+      - "systemd eski jarayonni SIGKILL qilib, o'rniga yangisini boshlaydi"
+      - "Har elapse uchun servisning yana bir parallel nusxasi ochiladi"
+      - "Timer o'chiriladi va servis unit'i `failed` holatiga o'tkaziladi"
     answer: 0
     explain: "man systemd.timer: unit timer elapse bo'lganda allaqachon faol bo'lsa, u qayta ishga tushirilmaydi va shunchaki ishlashda qoladi; yangi nusxa ochish tushunchasi yo'q. Cron esa har safar yangi jarayon ochadi va uzoq ish ustma-ust tushadi (Node.js `setInterval` ham xuddi shunday: shu mashinadagi tajribada 10 ta ishga tushish orasida bir vaqtda 3 ta ish ishlagan)."
   - q: "'Boot'dan 5 daqiqa keyin birinchi marta, so'ng har 1 soatda' ishlaydigan monotonic timer qaysi?"
@@ -46,26 +46,26 @@ quiz:
     explain: "man systemd.timer: `OnBootSec=` mashina yoqilgandan, `OnUnitActiveSec=` timer ishga tushiradigan unit oxirgi marta faollashgandan boshlab hisoblaydi; ikkalasini birlashtirib muntazam interval olinadi. `OnActiveSec=` timer'ning o'zi faollashgan paytdan hisoblanadi, boot'dan emas. `OnCalendar` esa devor soatiga bog'liq, monotonic emas."
   - q: "`systemd-analyze verify report.timer` xatosiz tugadi (chiqish kodi 0), lekin `Unit=` da ko'rsatilgan servis fayli umuman yo'q. Bu nimani anglatadi?"
     options:
-      - "Servis avtomatik yaratiladi"
-      - "Hammasi to'g'ri: verify yo'q unit'ni albatta xato deb belgilaydi"
-      - "Timer ishga tushganda xato bo'ladi, shuning uchun `Unit=` ni ko'rsatmaslik kerak"
-      - "verify bu holatni tutmaydi (shu mashinada o'lchandi): timer'ning nishon unit'i borligini alohida tekshirish kerak, masalan `systemctl list-timers` ustunlari va birinchi ishga tushishdan keyingi holat"
+      - "Yetishmayotgan servis faylini systemd timer nomidan avtomatik yaratib beradi"
+      - "Demak hammasi joyida: verify yo'q nishon unit'ni albatta xato deb belgilagan bo'lardi"
+      - "`Unit=` qatorini verify o'qimaydi, shuning uchun uni yozmaslik xavfsizroq bo'ladi"
+      - "verify bu xatoni tutmaydi: nishon unit borligini alohida tekshirib ko'rish kerak"
     answer: 3
     explain: "Shu mashinada `Unit=l104-missing.service` ko'rsatilgan timer'da `systemd-analyze verify` jim tugadi va chiqish kodi 0 bo'ldi, imlo xatosi yoki noto'g'ri `OnCalendar` bo'lgan timer'da esa 'Refusing' bilan kod 1. Ya'ni verify sintaksisni tekshiradi, nishon servisning mavjudligini emas. Servis fayli unit-path'da ekanini alohida tekshiring."
   - q: "`AccuracySec` default qiymati 1min. Bu amalda nimani bildiradi?"
     options:
-      - "Timer aynan belgilangan soniyada ishlaydi, 1min faqat log uchun"
-      - "Timer belgilangan vaqtdan keyin 1 daqiqagacha oynada, host uchun tasodifiy lekin barqaror joyda elapse bo'lishi mumkin; aniqroq kerak bo'lsa `AccuracySec=1us`"
-      - "Timer har daqiqada tekshiriladi va xizmat har daqiqada ishga tushadi"
-      - "Timer 1 daqiqadan oldin ishga tushishi mumkin"
+      - "Timer aynan belgilangan soniyada ishlaydi, 1min esa log'dagi yaxlitlash qadami"
+      - "Elapse 1 daqiqagacha bo'lgan oynada surilib qolishi mumkin; aniqlik uchun `1us`"
+      - "systemd timer'larni daqiqada bir tekshiradi va servisni har daqiqada ishga tushiradi"
+      - "Timer belgilangan vaqtdan 1 daqiqagacha oldin yoki keyin ishlaydi"
     answer: 1
     explain: "man systemd.timer: timer belgilangan vaqtdan boshlanib AccuracySec= dan keyin tugaydigan oynada elapse bo'ladi, oyna ichidagi o'rin host uchun tasodifiy, lekin barqaror va barcha lokal timer'lar o'rtasida sinxronlangan: CPU'ni ortiqcha uyg'otmaslik uchun. Eng yuqori aniqlik uchun 1us. Oldin ishga tushmaydi, oynada kechikadi."
   - q: "Uchta replikada ishlayotgan Node.js servisida `node-cron` bilan har tun 02:30 hisobot yig'iladi. Eng to'g'ri muammo tahlili qaysi?"
     options:
-      - "Har replika o'z jarayonida timer ishlatadi: uch marta bajariladi, jarayon 02:30 da qayta ishga tushayotgan bo'lsa o'tkazib yuboriladi va hech kim yo'qotilganini bilmaydi. Davriy ishni jarayondan tashqariga (timer yoki orkestrator CronJob) chiqarish va bitta ijrochi/lock kafolatlash kerak"
-      - "Cron ifodasi noto'g'ri, hamma replika bir xil vaqtda emas ishga tushadi"
-      - "Faqat `setInterval` ishlatish kifoya"
-      - "journald uch marta yozilgan logni bitta qilib birlashtiradi"
+      - "Ish uch marta bajariladi, restart'da esa yo'qoladi: uni jarayondan tashqariga chiqarish"
+      - "Cron ifodasi noto'g'ri: shu sabab replikalar 02:30 da emas, turli paytda ishlaydi"
+      - "`node-cron` o'rniga `setInterval` qo'yilsa, replikalar bir-birini o'zi kutadi"
+      - "Muammo log'da: journald uch yozuvni birlashtirmaydi, hisobot esa bir marta yig'iladi"
     answer: 0
     explain: "Jarayon ichidagi rejalashtiruvchi jarayon bilan birga yashaydi: replikalar soni kabi ko'p nusxa, restart paytida o'tkazib yuborilgan ish (Persistent kabi mexanizm yo'q) va ko'rinmaslik. Timer unit alohida rejalashtiruvchi, `Type=oneshot` servis esa bitta nusxa; bir nechta host bo'lsa, hostlar orasida ham bitta ijrochi (lock yoki orkestrator) kerak."
 task:

@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Linux mijozi bitta 100 baytli segmentni yubordi, javob yo'q. Segment shu `seq` bilan 0.21, 0.43, 0.83 va 1.66 soniya oraliqlarda qayta yuborildi. Bu qanday mexanizm?"
     options:
-      - "Fast retransmit: har uchta dup ACK'dan keyin qayta yuboriladi"
-      - "RTO taymeri tugashi va exponential backoff: har safar taymer ikki baravar uzaytiriladi"
-      - "Nagle algoritmi mayda segmentni to'plab turadi"
-      - "Congestion control oynani kamaytirib, yuborishni sekinlashtiradi"
+      - "Fast retransmit: har uchta dup ACK kelganda segment qayta yuboriladi"
+      - "RTO tugashi va exponential backoff: taymer ikkilanadi"
+      - "Nagle algoritmi: mayda segment to'planguncha ushlab, keyin yuboriladi"
+      - "Congestion control: oyna kichraygan sari yuborish oralig'i uzayadi"
     answer: 1
     explain: "Oraliqlar har safar ikki baravar o'sadi: bu RTO taymeri va RFC 6298 5.5 dagi backoff. Fast retransmit dup ACK talab qiladi, bu yerda esa umuman ACK yo'q. Nagle yangi mayda ma'lumotni ushlab turadi, qayta yuborishni emas. Congestion control `cwnd` ni kamaytiradi, lekin qayta yuborish vaqtini ikki baravarlash taymerning ishi."
   - q: "Segment qayta yuborildi va undan keyin ACK keldi. Nega Karn algoritmi bu ACK'dan RTT o'lchashni taqiqlaydi?"
     options:
-      - "Qayta yuborilgan segmentning ACK'i har doim yo'qoladi"
-      - "Qayta yuborishda checksum o'zgaradi"
-      - "Karn qayta yuborishda RTO'ni doim 1 soniyaga qaytaradi"
-      - "ACK birinchi yuborishnimi yoki qayta yuborishnimi tasdiqlayotgani noma'lum, shuning uchun o'lchov RTT'ni noto'g'ri yo'naltirishi mumkin"
+      - "Qayta yuborilgan segmentning ACK'i kechikadi va har doim RTO'dan katta chiqadi"
+      - "Qayta yuborishda checksum o'zgaradi va ACK eski segmentga mos kelmay qoladi"
+      - "Karn qayta yuborishda RTO'ni 1 soniyaga qaytaradi, o'lchov kerak bo'lmaydi"
+      - "ACK qaysi yuborishni tasdiqlayotgani noma'lum, o'lchov xato bo'ladi"
     answer: 3
     explain: "Ikki yuborish bitta ACK bilan tasdiqlanadi, qaysi biriga tegishli ekani ko'rinmaydi: ACK birinchisiga tegishli bo'lsa o'lchov juda katta, ikkinchisiga tegishli bo'lsa juda kichik chiqadi. Timestamps option yoqilgan bo'lsa, `TSecr` ACK qaysi yuborishga tegishli ekanini aytadi va qoida yumshaydi. Checksum bunga aloqador emas, RTO esa 1 soniyaga qaytmaydi."
   - q: "10 ta segment yuborildi, 3-segment yo'qoldi, qolganlari yetib bordi. Yuboruvchi qachon uni qayta yuboradi (SACK va tail loss probe'dan tashqari klassik mexanizm)?"
@@ -38,10 +38,10 @@ quiz:
     explain: "RFC 5681 3.2: uchta dup ACK fast retransmit'ni ishga tushiradi. Bitta yoki ikkita dup ACK tarmoq paketlarni qayta tartiblagani bo'lishi mumkin. TCP'da alohida NAK xabari yo'q: qabul qiluvchi faqat takror ACK yuboradi. RTO esa dup ACK yetarli bo'lmagan holatlarda ishlaydi."
   - q: "REST javobi 3 segment: oxirgisi yo'qoldi. Nega bu yo'qolish o'rtadagisidan ko'ra ancha qimmat?"
     options:
-      - "Oxirgi segment doim qayta yuborilmaydi"
-      - "Qabul qiluvchi oxirgi segmentni ACK qilmaydi"
-      - "Undan keyin segment yo'q, dup ACK hosil bo'lmaydi: faqat RTO (yoki Linux'da tail loss probe) yordam beradi"
-      - "Router oxirgi segmentni ustuvor tashlaydi"
+      - "Oqimning oxirgi segmenti PSH bilan ketadi, shuning uchun qayta yuborilmaydi"
+      - "Qabul qiluvchi oxirgi segmentni delayed ACK sababli umuman tasdiqlamaydi"
+      - "Undan keyin segment yo'q, dup ACK kelmaydi: RTO yoki tail loss probe kutiladi"
+      - "Router oqimning oxirgi segmentini navbatdan birinchi bo'lib tashlab yuboradi"
     answer: 2
     explain: "Fast retransmit uchun teshikdan keyin kamida uch segment kerak. Oqim oxirida ularning o'zi yo'q, shuning uchun taymer kutiladi: lokal tarmoqda ham minimal RTO 200 ms. Linux'da TLP (`tcp_early_retrans`) bu kutishni qisqartiradi. Oxirgi segment oddiy qayta yuboriladi va ACK qilinadi; router uni ajratib tashlamaydi."
   - q: "`SRTT = 100 ms`, `RTTVAR = 20 ms`, yangi o'lchov `R' = 140 ms`, minimal RTO 200 ms. Yangilangandan keyin RTO nechchi?"
@@ -54,10 +54,10 @@ quiz:
     explain: "Avval `RTTVAR` (eski `SRTT` bilan): 0.75 * 20 + 0.25 * |100 - 140| = 25; keyin `SRTT` = 0.875 * 100 + 0.125 * 140 = 105; RTO = 105 + 4 * 25 = 205 ms. RFC minimal 1 s ni tavsiya qiladi (SHOULD), lekin Linux 200 ms ishlatadi. RTO o'lchovning ikki baravari emas."
   - q: "Provayder serveri javob bermay qoldi, klientda timeout o'rnatilmagan. Linux defaultlari bilan ulanish `ETIMEDOUT` bilan qachon tugaydi?"
     options:
-      - "30 soniyadan keyin, kernel `tcp_syn_retries` bo'yicha"
-      - "Darhol, chunki TCP o'lik serverni sezadi"
-      - "Hech qachon, retransmission cheksiz"
-      - "15 daqiqadan ko'proq (`tcp_retries2` = 15: hujjatda 924.6 soniya, bu pastki chegara)"
+      - "30 soniyadan keyin: `tcp_syn_retries` urinishlari tugaydi"
+      - "Darhol: TCP o'lik serverni sezib, ilovaga xato qaytaradi"
+      - "Hech qachon: retransmission cheksiz davom etaveradi"
+      - "Kamida 15 daqiqadan keyin, `tcp_retries2` = 15 tugagach"
     answer: 3
     explain: "`tcp_syn_retries` faqat ulanish o'rnatilayotganda ishlaydi. O'rnatilgan ulanishda RTO qayta yuborishlar `tcp_retries2` marta davom etadi va backoff tufayli 15 daqiqadan oshadi. TCP serverning o'lganini sezmaydi: u faqat ACK kelmayotganini ko'radi. Cheksiz emas, lekin ilova timeout'i yoki `TCP_USER_TIMEOUT` ancha tezroq tugatadi."
 task:

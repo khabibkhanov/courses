@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "R1 va R2 qo'shni, ikkalasi ham tarmoq xaritasi (LSDB) bir xil. R1-R2 link'i orqali ketuvchi yo'l uzilganda link state nega count-to-infinity'ga tushmaydi?"
     options:
-      - "Link state router'lari narxni 16 bilan cheklaydi"
-      - "OSPF Hello paketlari loop'ni aniqlaydi"
-      - "Router'lar bir-biriga hisoblangan natija emas, link'larning o'zini (LSA) yuboradi va har router natijani butun xaritadan o'zi hisoblaydi, shuning uchun eskirgan 'natijaga' ishonib bir-birini aldash yo'q"
-      - "Link state uzilishdan keyin 180 soniya kutadi"
+      - "Link state router'lari yo'l narxini 16 bilan cheklaydi va sanashni to'xtatadi"
+      - "OSPF Hello paketlari tarmoqdagi loop'ni darhol aniqlab, yo'lni o'chiradi"
+      - "Har router LSA'lardan olingan xaritada yo'lni o'zi hisoblaydi"
+      - "Link state uzilishdan keyin 180 soniya kutib, eski yo'llarni tashlaydi"
     answer: 2
     explain: "Count-to-infinity distance vector'ning qo'shnining hisoblangan narxiga ishonishidan keladi. Link state'da boshlang'ich ma'lumot tarqatiladi, natijani har kim mustaqil hisoblaydi. 16 chegarasi va 180 soniya RIP xususiyatlari, Hello esa qo'shnini aniqlaydi, loop'ni emas."
   - q: "Ikki router bir Ethernet segmentida, lekin OSPF qo'shniligi Full'ga chiqmayapti. Ulardan birida dead interval 40, ikkinchisida 120. Nima sabab?"
     options:
-      - "Hello va dead interval umumiy tarmoqdagi hamma router'larda bir xil bo'lishi kerak; mos kelmasa adjacency hosil bo'lmaydi"
-      - "OSPF faqat 40 soniyalik dead interval bilan ishlaydi"
-      - "Dead interval ikki baravar farq qilsa avtomatik o'rtachaga keltiriladi"
-      - "Sabab faqat router ID'larning bir xilligi"
+      - "Hello va dead interval segmentdagi router'larda bir xil bo'lishi shart"
+      - "OSPF segmentda 40 soniyalik dead interval'dan boshqa qiymatni qabul qilmaydi"
+      - "Dead interval ikki baravardan ko'p farq qilsa, o'rtacha qiymat hisoblanmaydi"
+      - "Router ID'lar bir xil bo'lib qolgan: dead interval farqi qo'shnilikka ta'sir qilmaydi"
     answer: 0
     explain: "RFC 2328 (Appendix C) shu qiymatlar bir xil bo'lishini talab qiladi, ular Hello'da e'lon qilinadi va mos kelmasa paket qabul qilinmaydi. Qiymatlar o'zgartirilishi mumkin, o'rtacha olinmaydi va router ID har router'da noyob bo'lishi kerak."
   - q: "Magistral tarmoqda 1 Gbit/s, 10 Gbit/s va 100 Mbit/s link'lar bor, `auto-cost reference-bandwidth` default (100 Mbit/s). Nima bo'ladi?"
     options:
-      - "10 Gbit/s link'ga narx 0 beriladi"
-      - "Sekin link'lar avtomatik e'tiborsiz qoldiriladi"
-      - "OSPF narxni faqat hop sonidan hisoblaydi"
-      - "Uchala link ham narx 1 oladi: OSPF ularni teng hisoblaydi va trafikni tezlikka qaramay bo'lishi mumkin; reference bandwidth'ni oshirish kerak (hamma router'da bir xil)"
+      - "10 Gbit/s link narxi 0 bo'lib qoladi va OSPF bunday link'ni SPF'dan chiqaradi"
+      - "100 Mbit/s link juda sekin deb belgilanadi va OSPF uni avtomatik e'tiborsiz qoldiradi"
+      - "Default holatda OSPF narxni hop sonidan hisoblaydi, tezlik farqi ta'sir qilmaydi"
+      - "Uchala link ham narx 1 oladi va OSPF ularni tezlik farqiga qaramay teng deb hisoblaydi"
     answer: 3
     explain: "100 Mbit/s va undan tez link'lar narx 1 ga tushadi, farq yo'qoladi. Reference bandwidth'ni oshirib ajratib olinadi, lekin u butun domenda bir xil bo'lishi shart. Narx 0 bo'lmaydi, sekin link'lar tashlanmaydi, narx hop soni emas."
   - q: "Router sequence raqami 12 bo'lgan R5 LSA'sini LSDB'da saqlayapti. Unga sequence raqami 11 bo'lgan R5 LSA'si keldi. Nima qiladi?"
     options:
-      - "Eskisi bilan almashtiradi va qayta tarqatadi"
-      - "Uni eski nusxa deb tashlaydi: faqat katta sequence raqamli yangi nusxa LSDB'ni yangilaydi va qayta tarqatiladi"
-      - "Ikkalasini ham saqlab, SPF'ni ikki marta ishlatadi"
-      - "Yuboruvchini qo'shnilar ro'yxatidan o'chiradi"
+      - "Kech kelganini yangi deb, 12 o'rniga yozadi va qayta tarqatadi"
+      - "Eski nusxa deb, LSDB'dagi 12-raqamli LSA'ni o'zgartirmay saqlaydi"
+      - "Ikkalasini ham saqlab, SPF'ni har biri uchun alohida ishlatadi"
+      - "Yuboruvchini nosoz deb, qo'shnilar ro'yxatidan darhol o'chiradi"
     answer: 1
     explain: "Sequence raqami LSA nusxalarining yangiligini ko'rsatadi: eski yoki takroriy nusxa tashlanadi (laboratoriyadagi flooding shu qoida bilan tugaydi, aks holda xabarlar cheksiz aylanardi). Almashtirish faqat yangisi uchun, SPF esa LSDB o'zgarganda bir marta hisoblanadi."
   - q: "Bitta Ethernet segmentida 10 ta OSPF router bor. Designated Router nima uchun kerak?"
     options:
-      - "DR hamma router'dan tezroq SPF hisoblaydi va natijani yuboradi"
-      - "DR yagona router bo'lib marshrutlarni jadvalga yozadi"
-      - "Hamma 10 router o'zaro to'liq adjacency qilsa 45 ta bo'ladi; DR bilan har router faqat DR va BDR bilan adjacency qiladi, LSA'lar DR orqali tarqaladi"
-      - "DR uzilgan link'larni qayta ulaydi"
+      - "DR boshqalardan tezroq SPF hisoblab, tayyor marshrutlarni hammaga yuboradi"
+      - "DR segmentdagi yagona router bo'lib, marshrutlarni jadvalga o'zi yozadi"
+      - "Adjacency'lar sonini kamaytiradi: router'lar DR va BDR bilan bog'lanadi"
+      - "DR uzilgan link'larni kuzatib, ularni zaxira yo'l orqali qayta ulab beradi"
     answer: 2
     explain: "N(N-1)/2 adjacency va ularning ustidagi flooding trafigi segment kattalashgan sari tez o'sadi. DR/BDR bu sonni kamaytiradi. Har router SPF'ni o'zi hisoblaydi, marshrutlarni o'zi o'rnatadi, DR link'lar bilan ish qilmaydi."
   - q: "Dijkstra'ning har qadamida qaysi tugun 'tugallandi' deb belgilanadi?"
     options:
-      - "Hali tugallanmagan tugunlar ichida eng kichik tentative narxlisi: uning narxi endi yaxshilanmaydi (manfiy bo'lmagan narxlarda)"
-      - "Ildizning eng ko'p qo'shnisi bor tugun"
-      - "Alifbo bo'yicha keyingi tugun"
-      - "Ildizga eng ko'p hop uzoqlikdagi tugun"
+      - "Tugallanmagan tugunlar ichida eng kichik tentative narxlisi"
+      - "Tugallanmagan tugunlar ichida eng ko'p qo'shnisi borligi"
+      - "Tugallanmagan tugunlar ichida alifbo bo'yicha navbatdagisi"
+      - "Tugallanmagan tugunlar ichida ildizdan eng ko'p hop uzoqdagisi"
     answer: 0
     explain: "Manfiy bo'lmagan narxlarda eng kichik tentative narxli tugunga boshqa tugallanmagan tugun orqali arzonroq yo'l topilmaydi, shuning uchun uning narxi qat'iy. Qo'shnilar soni, nom va hop soni bu qarorga ta'sir qilmaydi (nom faqat teng narxda tie-break uchun)."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Konteyner ichida `ps` Node.js jarayonini PID 1 deb ko'rsatadi, host'da esa `ps` uni 18734 deb ko'rsatadi. `/proc/18734/status` da qaysi qator buni tushuntiradi va bu nimani bildiradi?"
     options:
-      - "`PPid: 1`: jarayon host init'ining bolasi, shuning uchun ichkarida ham 1"
-      - "`Tgid: 18734`: thread guruhi raqami konteynerda qayta nomlanadi"
-      - "`NSpid: 18734 1`: bitta jarayonning ikkita PID namespace'dagi raqamlari, tashqaridagisi birinchi"
-      - "`FDSize: 64`: konteyner ichida PID jadvali alohida nusxalanadi"
+      - "`PPid: 1`: jarayon host init'ining bolasi, shuning uchun konteynerda ham 1"
+      - "`Tgid: 18734`: konteyner runtime'i thread guruhini ichkarida 1 deb nomlaydi"
+      - "`NSpid: 18734 1`: bitta jarayonning ikki PID namespace'dagi raqami"
+      - "`NStgid: 1 18734`: ikkita jarayon bor, ichki PID 1 tashqisini boshqaradi"
     answer: 2
     explain: "`NSpid` jarayonning har bir ichma-ich PID namespace'dagi raqamini tashqaridan ichkariga qarab sanaydi. Bu ikki jarayon emas, bitta `task_struct`ga ikki xil nom. `PPid` va `Tgid` ham boshqa narsani bildiradi, `FDSize` esa fd jadvali hajmi."
   - q: "Monitoring skripti servis PID'ni faylga yozib qo'ygan. Bir hafta o'tib `kill $(cat service.pid)` serverdagi butunlay boshqa jarayonni o'ldirdi. Nima bo'lgan?"
     options:
-      - "Kernel PID'larni hech qachon qayta ishlatmaydi, demak fayl buzilgan"
-      - "Servis o'lgan, PID raqami `pid_max` ga yetib aylanib o'tgandan keyin yangi jarayonga berilgan"
-      - "`kill` doim thread guruhining boshqa a'zosini tanlaydi"
-      - "PID faqat boot paytida beriladi va `exec` dan keyin o'zgaradi"
+      - "Kernel PID'ni qayta ishlatmaydi: demak `service.pid` fayli diskda buzilgan"
+      - "Servis o'lgan, uning bo'shagan PID raqami keyinroq yangi jarayonga berilgan"
+      - "`kill` PID'ni thread guruhi deb olib, guruhning boshqa a'zosini tanlagan"
+      - "Servis `exec` qilgach yangi PID olgan, eski raqam esa darhol boshqaga o'tgan"
     answer: 1
     explain: "PID - 1 dan `pid_max` gacha aylanuvchi hisoblagich, bo'shagan raqam keyingi aylanishda qayta beriladi. Shuning uchun PID'ni fayl sifatida ishonchli identifikator deb bo'lmaydi: supervisor (systemd, Kubernetes) bola bilan bog'liq holda ishlashi, yoki `stat` dagi `starttime` bilan birga tekshirish kerak. `exec` PID'ni o'zgartirmaydi."
   - q: "`status` da `Uid: 1000 0 0 0` ko'rinyapti. Bu jarayon haqida nima to'g'ri?"
     options:
-      - "Real UID 1000, effective va saved UID 0: setuid-root dasturi ishga tushirilgan, fayl ruxsatlari esa root sifatida tekshiriladi"
-      - "Hamma to'rt qiymat bir foydalanuvchini bildirgani uchun jarayon oddiy 1000 foydalanuvchi sifatida ishlaydi"
-      - "Jarayon hozir 1000 ta fayl ochgan, qolgan uchtasi hisoblagich"
-      - "Bu qator faqat konteynerda chiqadi va host'da 0 deb o'qiladi"
+      - "Real UID 1000, effective va saved UID 0: setuid-root holati"
+      - "Effective UID 1000, qolgan uchtasi 0: jarayon root huquqidan voz kechgan"
+      - "Jarayon 1000 ta fayl ochgan, qolgan uchta nol esa xato hisoblagichlari"
+      - "Konteyner ichida UID 1000, host'da esa 0, 0, 0 bo'lib ko'rinadigan jarayon"
     answer: 0
-    explain: "To'rt qiymat: real, effective, saved set-user-ID va filesystem UID. Linux fayl ruxsatlarini filesystem UID (odatda effective bilan teng) bo'yicha tekshiradi, shuning uchun bu jarayon fayllarga root kabi kiradi, egasi esa 1000 foydalanuvchi. Variant 1 qiymatlarni raqam hisoblagich deb adashadi."
+    explain: "To'rt qiymat: real, effective, saved set-user-ID va filesystem UID. Linux fayl ruxsatlarini filesystem UID (odatda effective bilan teng) bo'yicha tekshiradi, shuning uchun bu jarayon fayllarga root kabi kiradi, egasi esa 1000 foydalanuvchi. Bu raqamlar UID qiymatlari, ochilgan fayllar hisoblagichi emas."
   - q: "`pgrep -x my-company-api-server` hech narsa topmaydi, lekin jarayon ishlayapti va `ps` uni ko'rsatadi. Eng ehtimol sabab?"
     options:
-      - "`pgrep` faqat o'z foydalanuvchisining jarayonlarini ko'radi"
-      - "Jarayon zombie holatida"
-      - "`comm` (`task_struct` ichidagi `comm[16]`) 15 belgigacha qisqartiriladi, `-x` esa shu qisqargan nom bilan solishtiradi"
-      - "`-x` faqat PID raqamini qabul qiladi"
+      - "`pgrep` boshqa foydalanuvchilarning jarayonlarini root huquqisiz ko'rsatmaydi"
+      - "Jarayon zombie holatida: `ps` uni ko'rsatadi, `pgrep` esa o'tkazib yuboradi"
+      - "`comm` nomi 15 belgigacha qisqargan, `-x` esa aynan shu nom bilan solishtiradi"
+      - "`-x` naqshni jarayonning to'liq `cmdline` matni bilan, argumentlari bilan birga solishtiradi"
     answer: 2
     explain: "Jarayon nomi (`comm`) 16 baytlik massiv, oxirgi bayt nol, shuning uchun 15 belgi. To'liq nom `cmdline` da bor, uni `pgrep -f` qidiradi. Zombie jarayon ham `pgrep` da ko'rinadi, `-x` esa nom bo'yicha aniq moslik, PID emas."
   - q: "Bir xil `/usr/bin/node` dasturidan to'rtta worker ishga tushirildi. Ular haqida qaysi gap to'g'ri?"
     options:
-      - "To'rttasi bitta jarayon, chunki dastur bitta fayl"
-      - "To'rttasining heap'i umumiy, chunki ular bir dasturdan chiqqan"
-      - "Birinchi worker'ning fd jadvali qolganlarida ham ko'rinadi"
-      - "To'rtta alohida jarayon: har birida o'z PID, address space va fd jadvali bor; faqat dastur kodi sahifalari fizik xotirada umumiy bo'lishi mumkin"
+      - "To'rttasi bitta jarayonning thread'lari: dastur fayli bitta bo'lsa PID ham bitta"
+      - "To'rtta jarayon, lekin heap'i umumiy, chunki bitta dasturdan ishga tushgan"
+      - "To'rtta jarayon, birinchisi ochgan har bir fd qolganlarida ham paydo bo'ladi"
+      - "To'rtta alohida jarayon: har birining o'z PID, address space va fd jadvali bor"
     answer: 3
     explain: "Dastur - diskdagi fayl, jarayon - uning ishlayotgan nusxasi. Har jarayon o'z `task_struct`i va address space'iga ega, heap va fd jadvali alohida. Faqat faylga bog'langan read-only sahifalar (kod) page cache orqali fizik xotirada bir nusxa bo'lishi mumkin; bu virtual xotira darslarida (37-dars)."
   - q: "Thread'li servisning `/proc/4521/status` da `Threads: 12`, `/proc/4521/task` da 12 ta katalog bor. Servis ichida istalgan thread `getpid()` chaqirsa nima qaytadi?"
     options:
-      - "Har thread o'z noyob raqamini oladi, 12 xil qiymat"
-      - "Hamma thread'da 4521 (TGID), noyob raqam esa `gettid()` bilan olinadi"
-      - "Faqat asosiy thread 4521 oladi, qolganlari -1 qaytaradi"
-      - "Thread'lar PID olmaydi, ular `task_struct` ham emas"
+      - "Har bir thread o'zining noyob raqamini oladi: 12 xil qiymat qaytadi"
+      - "Hamma thread'da 4521 (TGID) qaytadi, noyob raqamni esa `gettid()` beradi"
+      - "Faqat asosiy thread 4521 oladi, qolgan 11 tasida `getpid()` -1 qaytaradi"
+      - "Har biri `PPid` ni oladi: thread uchun `getpid()` yaratuvchini ko'rsatadi"
     answer: 1
     explain: "Linux'da har thread alohida `task_struct` va alohida TID oladi, lekin bitta thread guruhi umumiy TGID'ga ega, `getpid()` aynan TGID qaytaradi. `ps` va `top` odatda TGID bilan ko'rsatadi, `ps -L` yoki `/proc/<pid>/task` har bir thread'ni ochadi (21-darsda batafsil)."
 task:

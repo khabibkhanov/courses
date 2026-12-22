@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Yangi serverda postgresql.conf'ga archive_mode = on va archive_command yozildi, pg_ctl reload bajarildi. pg_stat_archiver'da archived_count nolda turibdi. Eng ehtimoliy sabab?"
     options:
-      - "archive_command faqat superuser sessiyasida o'qiladi"
-      - "Arxiv faqat checkpoint'dan keyin ishlay boshlaydi"
-      - "archive_mode faqat server ishga tushganda o'qiladi: restart kerak (wal_level ham minimal bo'lmasligi shart)"
-      - "archive_mode = on faqat standby'da ma'noga ega"
+      - "archive_command superuser sessiyasida o'qiladi, oddiy reload unga ta'sir qilmaydi"
+      - "Arxivlash birinchi checkpoint'dan keyin boshlanadi, shungacha hisoblagich nolda"
+      - "archive_mode faqat server ishga tushganda o'qiladi, shuning uchun restart kerak"
+      - "archive_mode = on standby uchun, primary'da esa `always` qiymati talab etiladi"
     answer: 2
     explain: "Hujjat: archive_mode faqat server ishga tushganda o'rnatiladi, shuning uchun reload yetmaydi. archive_command esa reload bilan o'zgaradi, lekin u faqat archive_mode ishga tushishda yoqilgan bo'lsa ishlatiladi. Shuningdek archive_mode wal_level = minimal bilan yoqilmaydi. Arxivlash faqat to'lgan segment uchun chaqiriladi, checkpoint kutilmaydi."
   - q: "archive_command = 'cp %p /mnt/archive/%f || true' yozilgan. Disk to'lib, cp xato qaytaradi. Server nima qiladi va oqibati qanday?"
     options:
-      - "Server arxivlashni to'xtatadi va pg_wal'ni o'chirmaydi: shuning uchun xavfsiz"
-      - "Buyruq 0 qaytargani uchun server segmentni arxivlangan deb hisoblab o'chiradi yoki qayta ishlatadi: arxiv zanjiri buziladi, PITR mumkin bo'lmay qoladi"
-      - "Server xato logiga yozadi va segmentni qayta-qayta nusxalaydi"
-      - "Server PANIC bilan to'xtaydi"
+      - "Server arxivlashni to'xtatib, pg_wal'ni o'chirmaydi, demak bu xavfsiz"
+      - "Segment arxivlangan deb hisoblanadi: arxivda teshik qolib, PITR buziladi"
+      - "Server xatoni logga yozib, o'sha segmentni qayta-qayta nusxalaydi"
+      - "Server PANIC bilan to'xtaydi va disk bo'shatilmaguncha qayta ishga tushmaydi"
     answer: 1
     explain: "Hujjat: buyruq faqat muvaffaqiyatda nol qaytarishi kerak. Nol olgach server segmentni arxivlangan deb hisoblab o'chiradi yoki qayta ishlatadi. '|| true' xatoni yashiradi, natijada arxivda teshik qoladi va keyingi barcha WAL'ni PITR uchun ishlatib bo'lmaydi. Nolga teng bo'lmagan natijada esa server xuddi shu faylni davriy qayta urinadi."
   - q: "Soat 14:05 da ishlab chiqaruvchi jadvalni tasodifan DROP qildi, siz 14:00 da backup olgansiz. PITR uchun to'g'ri tanlov?"
     options:
-      - "recovery_target_time = '14:05' va recovery_target_inclusive = on"
-      - "recovery_target = 'immediate'"
-      - "recovery_target_timeline = 'current'"
-      - "recovery_target_time ni DROP'dan sal oldingi vaqtga qo'ying (recovery_target_action = pause bilan ko'rib chiqing), maqsad vaqti base backup tugagandan keyin bo'lishi shart"
+      - "recovery_target_time = '14:05' va recovery_target_inclusive = on qo'yish"
+      - "recovery_target = 'immediate' qo'yish: DROP'dan salgina oldin to'xtaydi"
+      - "recovery_target_timeline = 'current' qo'yish: DROP chetlab o'tiladi"
+      - "recovery_target_time'ni DROP'dan sal oldingi vaqtga qo'yib tiklash kerak"
     answer: 3
     explain: "Maqsad DROP'dan oldin bo'lishi kerak, aks holda DROP ham qayta o'ynaladi. Default recovery_target_action = pause: maqsadga yetgach server to'xtab turadi va siz ma'lumotni tekshirib ko'rasiz, to'g'ri bo'lsa pg_wal_replay_resume() yoki promote. Maqsad nuqta base backup tugashidan keyin bo'lishi shart. 'immediate' esa backup tugagan nuqtada to'xtatadi, timeline esa boshqa narsa."
   - q: "PITR tugagach server yangi timeline (masalan 2) ni boshladi. WAL fayl nomi 000000020000000000000007 ko'rinishida. Timeline'ning vazifasi nima?"
     options:
-      - "Tiklashdan keyin yozilgan WAL ni asl tarixdan ajratadi, shunda oldingi tarmoqdagi segmentlar ustidan yozilmaydi va keyinroq boshqa nuqtaga qaytish mumkin"
-      - "Timeline faqat standby'larni ajratish uchun, PITR'ga aloqasi yo'q"
-      - "Timeline 16MB segmentlarni bir-biriga bog'laydi"
-      - "Timeline backup'ning shifrlash kaliti"
+      - "Yangi tarix WAL'ini asl tarixdan ajratib, ustiga yozilishdan saqlaydi"
+      - "Standby'larni bir-biridan ajratish uchun xizmat qiladi, PITR'ga aloqasi yo'q"
+      - "16MB lik WAL segmentlarini bir-biriga zanjir qilib, tartibini saqlab turadi"
+      - "Base backup va arxiv segmentlarini shifrlash kalitining versiyasini bildiradi"
     answer: 0
     explain: "Arxiv tiklash tugaganda yangi timeline yaratiladi, uning ID'si WAL fayl nomining boshida. Shuning uchun yangi tarixning fayllari eski tarixnikini ezmaydi va siz bir nechta nuqtani ketma-ket sinab ko'ra olasiz. Har yangi timeline uchun history fayli yoziladi va arxivlanadi (hujjatga ko'ra uni abadiy saqlash arzon)."
   - q: "Kam yuklamali serverda soatiga bitta segment ham to'lmaydi. Arxivdagi yangiliklar 3 soat orqada. Nima qilish mumkin va uning narxi?"
     options:
-      - "wal_level ni logical qilish: arxiv tezlashadi"
-      - "fsync ni o'chirish: WAL tezroq tugallanadi"
-      - "archive_timeout ni 1 daqiqa atrofida qo'yish: server har shu vaqtda segmentni majburan almashtiradi, lekin har bunday segment baribir to'liq 16MB hajmda arxivlanadi"
-      - "archive_timeout = 1 sekund qo'yish: bepul va xavfsiz"
+      - "wal_level = logical qilish: arxivga segment o'rniga har bir o'zgarish yuboriladi"
+      - "fsync = off qilish: segmentlar tez to'lib arxivga ketadi, narxi buzilish xavfi"
+      - "archive_timeout ni ~1 daqiqa qilish; narxi: har safar to'liq 16MB arxivlanadi"
+      - "archive_timeout = 1s: yopilgan segment kichik bo'ladi, qo'shimcha narx yo'q"
     answer: 2
     explain: "Arxiv faqat to'lgan segment uchun chaqiriladi, shuning uchun kam trafikda kechikish katta. archive_timeout segmentni majburan almashtiradi. Hujjat: erta yopilgan segment ham to'liq uzunlikda bo'ladi, shuning uchun juda qisqa timeout arxivni shishiradi. Daqiqa atrofida tavsiya etiladi, tezroq kerak bo'lsa streaming replikatsiya o'ylang."
   - q: "pg_stat_archiver'da failed_count tez o'smoqda, last_failed_wal bor. pg_wal diski to'lib boryapti. Eng muhim xavf nima?"
     options:
-      - "Hech narsa: arxiv sekin bo'lsa ham normal ishlash davom etadi"
-      - "pg_wal to'lib ketsa PostgreSQL PANIC bilan to'xtaydi (commit qilingan ma'lumot yo'qolmaydi, lekin baza disk bo'shatilgunga qadar o'chiq turadi)"
-      - "Server avtomatik archive_mode = off ga o'tadi"
-      - "Server eski segmentlarni arxivlanmasdan o'chiradi va ishlashda davom etadi"
+      - "Jiddiy xavf yo'q: arxiv orqada qolsa ham server odatdagidek ishlayveradi"
+      - "Disk to'lsa, server PANIC bilan to'xtaydi va joy ochilguncha ishlamaydi"
+      - "Server avtomatik ravishda archive_mode = off holatiga o'tib, ishlayveradi"
+      - "Server eski segmentlarni arxivlamasdan o'chirib, ishlashda davom etadi"
     answer: 1
     explain: "Arxivlanmagan segmentlar pg_wal'da to'planadi. Hujjat: pg_wal joylashgan fayl tizimi to'lsa, PostgreSQL PANIC bilan to'xtaydi: commit qilingan tranzaksiyalar yo'qolmaydi, lekin baza joy bo'shatilgunga qadar ishlamaydi. Shuning uchun pg_stat_archiver va pg_wal hajmini kuzatish shart."
 task:

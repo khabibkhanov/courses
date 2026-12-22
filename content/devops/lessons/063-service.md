@@ -16,58 +16,58 @@ sources:
 quiz:
   - q: "`ingest-api` Service'ining ClusterIP'siga pod'dan `ping` qilinsa javob kelmaydi, lekin `curl http://ingest-api` ishlaydi. Service buzilganmi?"
     options:
-      - "Ha: Service'da endpoint yo'q, shuning uchun ping o'tmayapti"
-      - "Yo'q: ClusterIP hech qaysi interfeysga biriktirilmagan, kube-proxy faqat shu manzil va port (TCP/UDP) uchun DNAT qoidalarini yozadi, ICMP echo'ga javob beradigan hech kim yo'q"
-      - "Ha: NetworkPolicy ICMP'ni to'sgan"
-      - "Yo'q: ping faqat NodePort Service'larda ishlaydi"
+      - "Ha: Service'da endpoint yo'q, shuning uchun ICMP so'rovi javobsiz qoladi"
+      - "Yo'q: ClusterIP virtual manzil, kube-proxy qoidalari faqat belgilangan port trafigini tutadi"
+      - "Ha: kube-proxy ping uchun DNAT qoidasini yozmay qolgan, uni qayta ishga tushirish kerak"
+      - "Yo'q: `ping` NodePort va LoadBalancer turidagi Service'larda ishlaydi xolos"
     answer: 1
     explain: "Service IP virtual: node'da uni tutadigan interfeys yo'q, iptables esa `-d <ClusterIP> -p tcp --dport 80` kabi qoidalar bilan faqat belgilangan protokol va port trafigini DNAT qiladi. Shuning uchun ping javobsiz, `curl` ishlaydi. Endpoint yo'q bo'lsa `curl` ham xato berar edi, NetworkPolicy esa bu simptomning sababi emas."
   - q: "Service'da 3 endpoint bor, iptables zanjirida ehtimolliklar 0.333, 0.5 va shartsiz oxirgi qoida. Nega ikkinchi qoidada 0.333 emas, 0.5?"
     options:
-      - "kube-proxy ikkinchi endpoint'ga ko'proq trafik berishni xohlaydi"
-      - "Bu xato, ehtimolliklar teng bo'lishi kerak"
-      - "Ehtimollik `ready` endpoint'lar soniga qarab tasodifiy tanlanadi"
-      - "Qoidalar ketma-ket tekshiriladi: birinchisi 1/3 ga tushmasa, qolgan ikkitadan biri 1/2 ehtimol bilan tanlanadi. Natijada har endpoint 1/3 ni oladi"
+      - "kube-proxy ikkinchi endpoint'ga atayin biroz ko'proq trafik beradi"
+      - "Bu kube-proxy xatosi: uchala qoidada ehtimollik 0.333 bo'lishi kerak"
+      - "0.5 ehtimollik `ready` endpoint'lardan biri band bo'lganda paydo bo'ladi"
+      - "Qolgan ikki endpoint'dan biri 1/2 bilan tanlanadi: har biriga 1/3"
     answer: 3
     explain: "Birinchi endpoint 1/3 oladi. Qolgan 2/3 ikkinchi qoidaga o'tadi va uning yarmi (1/3) ikkinchi endpoint'ga ketadi, qolgan 1/3 shartsiz uchinchiga. Umumiy taqsimot teng. Umumiy qoida: i-qoida (0 dan) uchun `1/(n - i)`, oxirgisi shartsiz."
   - q: "Rolling update paytida (readiness probe'lar yaxshi, `maxUnavailable: 0`) har o'chadigan pod uchun bir soniya atrofida `ECONNREFUSED` yoki `ECONNRESET` xatolar ko'rinadi. Eng to'g'ri tuzatish?"
     options:
-      - "Container'ga `preStop` sleep (masalan 5 s) qo'shish: pod endpoint ro'yxatidan chiqib, kube-proxy qoidalari yangilanishigacha SIGTERM kechiksin"
-      - "Service'ga `sessionAffinity: ClientIP` qo'yish"
-      - "kube-proxy'ni nftables rejimiga o'tkazish"
-      - "`readinessProbe` davrini kamaytirish"
+      - "`preStop` sleep qo'shib, SIGTERM'ni qoidalar yangilanguncha surish"
+      - "`sessionAffinity: ClientIP` qo'yib, mijozlarni bitta pod'ga bog'lab qo'yish"
+      - "kube-proxy'ni nftables rejimiga o'tkazib, qoida yozish race'ini yo'qotish"
+      - "`readinessProbe` davrini kamaytirib, o'chayotgan pod'ni tezroq aniqlash"
     answer: 0
     explain: "Pod o'chirilganda kubelet SIGTERM yuboradi va EndpointSlice controller endpoint'ni `terminating` deb belgilaydi, lekin node'lardagi kube-proxy buni biroz kechroq ko'radi: shu oraliqda yangi ulanishlar allaqachon yopilayotgan pod'ga tushadi. preStop sleep shu oraliqni yopadi. Affinity va rejim o'zgartirish bu race'ni yo'qotmaydi, probe davri esa o'chirishga ta'sir qilmaydi."
   - q: "Ingress controller (bitta pod) orqasidagi Service'da `sessionAffinity: ClientIP` yoqilgan. Barcha foydalanuvchilar trafigi bitta `ingest-api` pod'iga tushmoqda. Sabab?"
     options:
-      - "ClientIP affinity faqat bitta pod bilan ishlaydi"
-      - "kube-proxy affinity uchun cookie ishlatadi va cookie yo'q"
-      - "Service'ga kelayotgan barcha ulanishlarning manba IP'si bitta: ingress controller pod'ining IP'si. `recent` moduli shu IP bo'yicha yagona endpoint'ni eslab qoladi"
-      - "`timeoutSeconds` 10800 bo'lgani uchun"
+      - "ClientIP affinity bitta endpoint'li Service uchun mo'ljallangan"
+      - "kube-proxy affinity uchun cookie ishlatadi, ingress uni o'chiradi"
+      - "Hamma ulanishning manba IP'si bitta: ingress controller pod'i"
+      - "`timeoutSeconds` 10800 bo'lgani uchun balansirovka o'chadi"
     answer: 2
     explain: "Affinity manba IP bo'yicha ishlaydi (L4). Proxy, NAT yoki ingress ortida barcha mijozlar bitta IP bo'lib ko'rinadi. Cookie asosidagi sticky session L7 proxy'ning (ingress, Gateway) ishi, kube-proxy cookie bilmaydi. Timeout faqat yozuv qancha vaqt eslab qolinishini belgilaydi."
   - q: "`kubectl get endpointslices` da `ingest-api` uchun `ENDPOINTS` ustuni `<unset>`, `curl` esa `connection refused` beradi. Pod'lar `Running`. Birinchi tekshiruv?"
     options:
-      - "kube-proxy'ni qayta ishga tushirish"
-      - "Service `spec.selector` va pod label'lari mosligini tekshirish: `kubectl get pods --show-labels`"
-      - "CoreDNS jurnalini ko'rish"
-      - "Node'ning `iptables` paketini yangilash"
+      - "kube-proxy'ni qayta ishga tushirib, iptables qoidalarini yangidan yozdirish"
+      - "Service `selector`i pod label'lariga mosligini solishtirib tekshirish"
+      - "CoreDNS jurnalidan `ingest-api` nomi hal bo'layotganini tekshirish"
+      - "Node'dagi `iptables` paketini yangilab, eski REJECT qoidasini o'chirish"
     answer: 1
     explain: "Pod label'lari selector'ga mos kelmasa EndpointSlice bo'sh qoladi (`<unset>`), kube-proxy esa bunday Service uchun `has no endpoints` REJECT qoidasi yozadi. Mos pod bor, lekin tayyor bo'lmasa, endpoint ro'yxatda turadi va `ready: false` bo'ladi, shuning uchun `<unset>` aynan selector xatosini ko'rsatadi. DNS bu yerda ishtirok etmaydi."
   - q: "gRPC mijozi bitta uzoq yashovchi HTTP/2 ulanishi bilan ClusterIP'ga ulangan. `ingest-api` 3 dan 6 replikaga kengaytirildi, lekin yangi pod'lar trafik olmayapti. Nega?"
     options:
-      - "EndpointSlice yangi pod'larni qo'shishga ulgurmagan"
-      - "kube-proxy faqat birinchi 3 endpoint'ni ishlatadi"
-      - "Yangi pod'larda readiness probe yo'q"
-      - "Endpoint tanlash ulanish ochilganda bir marta bajariladi (DNAT va conntrack yozuvi); bitta ulanish ichidagi barcha so'rovlar bir pod'ga boraveradi"
+      - "EndpointSlice controller yangi pod'larni ro'yxatga qo'shishga hali ulgurmagan"
+      - "kube-proxy Service ochilganda ko'rgan dastlabki 3 endpoint'ni ishlataveradi"
+      - "Yangi pod'larda readiness probe yo'q, shuning uchun ular trafikdan chetda"
+      - "Endpoint ulanish ochilganda bir marta tanlanadi, so'rovlar o'sha pod'ga boraveradi"
     answer: 3
     explain: "Service balansirovkasi L4 va ulanish darajasida. Mavjud ulanish conntrack yozuvi bilan eski endpoint'ga bog'langan, qaysi biri bo'lishidan qat'i nazar. Yechim: mijozda bir nechta ulanish (client-side balancing, headless Service va DNS), L7 proxy yoki service mesh. Boshqa variantlarning birortasi shartda ko'rsatilmagan."
   - q: "10 000 ta Service'li klasterda nftables rejimi iptables rejimidan tezroq qoida yozadi va paketni tezroq yo'naltiradi. Asosiy sabab?"
     options:
-      - "nftables dispatch uchun verdict map (xesh jadvali) ishlatadi: Service'ni topish deyarli bir qadam, iptables esa KUBE-SERVICES qoidalarini ketma-ket tekshiradi"
-      - "nftables paketlarni user space'da qayta ishlaydi"
-      - "nftables conntrack'dan foydalanmaydi"
-      - "nftables har Service uchun alohida kernel modulini yuklaydi"
+      - "nftables verdict map (xesh jadval) ishlatadi: kerakli Service bir qadamda topiladi"
+      - "nftables paketlarni user space'da parallel oqimlar bilan qayta ishlaydi"
+      - "nftables conntrack'siz ishlaydi: DNAT har paket uchun qayta hisoblanadi"
+      - "nftables har Service uchun alohida kernel moduli yuklab, navbatni bo'ladi"
     answer: 0
     explain: "iptables zanjiri chiziqli ro'yxat: qoidalar ko'paygan sari paket ko'proq qoidadan o'tadi va katta zanjirni yangilash qimmat. nftables'da bitta `vmap` qidiruvi `(manzil, protokol, port)` kalitiga mos Service zanjirini beradi (KEP dizaynida O(1)). Conntrack va DNAT ikkala rejimda ham ishlatiladi, user space proxy esa eski `userspace` rejimiga xos edi."
 task:

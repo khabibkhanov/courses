@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Container ichidagi Node.js `fetch('http://localhost:5432')` ECONNREFUSED qaytaradi, Postgres esa host'da ishlayapti va host'dan `psql -h localhost` ulanadi. Sabab nima?"
     options:
-      - "Postgres container'lardan kelgan ulanishlarni rad etadi"
-      - "Container'da DNS 'localhost' ni hal qila olmaydi"
-      - "Container o'zining network namespace'ida ishlaydi: uning `localhost` i container'ning o'z loopback interfeysi, host'ning loopback'i emas. Postgres'ga host'ning bridge manzili (yoki servis nomi) orqali ulanish kerak"
-      - "Docker 5432 portini blokladi"
+      - "Postgres standart holatda container'lardan kelgan ulanishlarni port darajasida rad etadi"
+      - "Container ichida 'localhost' nomini DNS hal qila olmaydi, shuning uchun so'rov ketmaydi"
+      - "Container'ning `localhost` i o'z network namespace'idagi loopback'ni bildiradi, host'nikini emas"
+      - "Docker xavfsizlik uchun container'dan 5432 portiga chiqishni standart holda bloklaydi"
     answer: 2
     explain: "Network namespace interfeyslar, routing jadvali, firewall qoidalari va port raqamlarini alohida qiladi (man network_namespaces(7)). Shuning uchun container ichidagi 127.0.0.1 host'dagi jarayonlarga yetmaydi, u yerda hech kim 5432 ni tinglamayapti va kernel RST qaytaradi (ECONNREFUSED). DNS 'localhost' ni oddiy hosts yozuvidan oladi, muammo nomda emas, manzilning qaysi namespace'ga tegishliligida."
   - q: "Ikkita container ikkalasi ham 80 portda tinglaydi va xatosiz ishlayapti. `EADDRINUSE` nega chiqmadi?"
     options:
-      - "Port raqamlari network namespace bo'yicha alohida: har namespace'ning o'z socket jadvali bor, shuning uchun 10.96.0.2:80 va 10.96.0.3:80 bir-biriga xalaqit bermaydi"
-      - "Docker 80 portni avtomatik 8080 ga o'zgartiradi"
-      - "Ikkinchi container tinglamaydi, uni birinchisi proksi qiladi"
-      - "TCP bir port ustida ikki jarayonga ruxsat beradi (SO_REUSEPORT har doim yoqilgan)"
+      - "Port raqamlari har network namespace'da alohida, socket jadvallari ham ajratilgan"
+      - "Docker ikkinchi container'ning 80 portini yashirincha boshqa raqamga o'zgartiradi"
+      - "Ikkinchi container aslida tinglamaydi: uning ulanishlarini birinchisi proksi qiladi"
+      - "TCP'da SO_REUSEPORT har doim yoqilgani uchun ikki jarayon bitta portni bo'lishadi"
     answer: 0
     explain: "Port socket jadvalining bir qismi va jadval namespace'ga tegishli. Laboratoriyada host namespace'i va container namespace'i bir vaqtda 80 portni ochdi. Port to'qnashuvi faqat host'dan tashqariga publish qilganda paydo bo'ladi: tashqi 8080 portni faqat bitta container'ga DNAT qilish mumkin. SO_REUSEPORT bu yerda hech narsa qilmaydi (61-dars)."
   - q: "Container'dan tashqi serverga ping ketyapti, lekin javob kelmayapti. Tashqi server tomonida tcpdump so'rovlarni `10.96.0.2 > 192.0.2.80` ko'rsatadi, javob yuborilmaydi. Nima yetishmayapti?"
     options:
-      - "Container'da default gateway yo'q"
-      - "Host'da `ip_forward` o'chiq"
-      - "Tashqi server ICMP'ni bloklagan"
-      - "Host chiqishda manbani almashtirmayapti (masquerade/SNAT yo'q): tashqi server private manzilga javobni qaytarolmaydi, chunki unda 10.96.0.0/24 ga yo'l yo'q"
+      - "Container'da default gateway yo'q, shuning uchun so'rov host'dan nariga o'tmayapti"
+      - "Host'da `ip_forward` o'chiq, shuning uchun javob paketi tashqariga chiqa olmayapti"
+      - "Tashqi server ICMP echo'ni bloklagan, shuning uchun tcpdump'da javob ko'rinmaydi"
+      - "Masquerade (SNAT) yo'q: server private manzilga javob qaytarolmaydi"
     answer: 3
     explain: "So'rov tashqi serverga yetib kelgan, demak gateway va forwarding ishlayapti. Server esa javobni 10.96.0.2 ga yuborishi kerak, lekin bu private manzil unga ko'rinmaydi (yo'l yo'q, yoki yo'l bor bo'lsa ham qo'shni tarmoq uni qabul qilmaydi). Masquerade manbani host'ning tashqi manziliga almashtiradi, javob host'ga qaytadi va conntrack uni container'ga o'giradi (95-dars)."
   - q: "`-p 8080:80` kabi publish qilingan portga tashqaridan so'rov keldi. Bizning qo'lda qurilgan laboratoriyada container'dagi server logida klient manzili qanday ko'rindi va nega?"
     options:
-      - "Host'ning bridge manzili, chunki publish masquerade qiladi"
-      - "Asl klient manzili (192.0.2.80): prerouting'dagi DNAT faqat manzil va portni almashtiradi, manbaga tegmaydi; javob conntrack orqali qaytadi"
-      - "Doim 127.0.0.1"
-      - "Manzil ko'rinmaydi, chunki container namespace'i alohida"
+      - "Host'ning bridge manzili: publish qilingan trafik doim masquerade qilinadi"
+      - "Asl klient manzili: DNAT manbaga tegmaydi, javob esa conntrack orqali qaytadi"
+      - "127.0.0.1: publish qilingan portga kelgan so'rovni host'dagi loopback uzatadi"
+      - "Container'ning o'z manzili: namespace chegarasida manba qabul qiluvchiga almashadi"
     answer: 1
     explain: "DNAT manzil va portni o'zgartiradi (10.96.0.1 emas, tashqi interfeysning 8080 porti -> 10.96.0.2:80), manba manzil esa o'zgarmaydi. Shuning uchun server haqiqiy klientni ko'radi. Ba'zi sozlamalarda (hairpin yoki host'ning o'zidan kirish) qo'shimcha masquerade yoki proksi jarayon qo'shiladi va klient IP'si yo'qoladi: shunday paytda ilovada `X-Forwarded-For` kerak bo'ladi (93-dars)."
   - q: "Bir bridge'ga ulangan ikki container orasidagi trafik host'dagi `forward` hook'iga firewall qoidalari uchun tushadimi?"
     options:
-      - "Doim tushadi, bridge router vazifasini bajaradi"
-      - "Hech qachon tushmaydi, bridge faqat L2"
-      - "Faqat `net.bridge.bridge-nf-call-iptables=1` (br_netfilter) bo'lsa: shunda bridge'dan o'tayotgan IP paketlar ip/inet family'dagi forward zanjirlarini ham chaqiradi, 0 bo'lsa chaqirmaydi"
-      - "Faqat bridge'ga IP berilgan bo'lsa"
+      - "Doim tushadi: bridge router kabi ishlab, har paketni IP stack'dan o'tkazadi"
+      - "Hech qachon tushmaydi: bridge L2 qurilma, IP qoidalari unga yeta olmaydi"
+      - "Faqat `bridge-nf-call-iptables=1` (br_netfilter) bo'lsa tushadi, 0 bo'lsa tushmaydi"
+      - "Bridge'ga IP manzil berilsa tushadi, manzilsiz bridge'da esa qoidalar chetlanadi"
     answer: 2
     explain: "Bridge Ethernet frame'ni L2'da uzatadi, IP stack'ni chaqirmaydi. br_netfilter modullari IP paketlarni netfilter'ga ham ko'rsatadi. Laboratoriyada sysctl 1 bo'lganda bitta curl'dan 12 paket sanaldi, 0 qilingach hisoblagich o'smadi. Kubernetes va Docker qoidalari shu sozlamaga tayanadi (97-dars), shuning uchun u o'chirilsa Service va NetworkPolicy ba'zan jim ishlamay qoladi."
   - q: "`ip netns del c1` bajarilganda c1 ichidagi veth uchi bilan birga bridge'dagi narigi uchi ham nega yo'qoladi?"
     options:
-      - "Namespace o'chganda uning ichidagi veth qurilmasi yo'q qilinadi va juft qurilmaning ikkinchi uchi ham o'chadi; bridge port'i shu bilan yo'qoladi"
-      - "Bridge har 30 soniyada eski port'larni tozalaydi"
-      - "ip netns del barcha interfeyslarni host namespace'iga qaytaradi"
-      - "Narigi uch qoladi, lekin DOWN holatida"
+      - "Namespace bilan veth uchi o'chadi va juftlikning narigi uchi ham yo'q bo'ladi"
+      - "Bridge javob bermayotgan port'larni davriy tekshirib, o'zi o'chirib tashlaydi"
+      - "`ip netns del` avval barcha interfeyslarni host'ga qaytaradi, keyin o'chiradi"
+      - "Narigi uch aslida o'chmaydi: u DOWN holatida yashirinib, ro'yxatda qolmaydi"
     answer: 0
     explain: "veth(4) va network_namespaces(7) bo'yicha namespace bo'shatilganda unda turgan veth qurilmalari yo'q qilinadi; juftlikning bir uchi yo'qolsa ikkinchisi ham qoladigan ma'noga ega emas. Fizik interfeyslar esa boshlang'ich namespace'ga qaytadi. Bu container to'xtaganda host'da chiqindi interfeys qolmasligining sababi."
 task:

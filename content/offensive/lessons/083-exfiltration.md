@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "ATT&CK `TA0010` nimani tasvirlaydi?"
     options:
-      - "Ma'lumotni shifrlab, to'lov talab qilish"
-      - "Raqib ma'lumotni tarmoqdan o'g'irlab chiqarishga urinishi"
-      - "Parol taxmin qilish"
-      - "Zaiflik skani"
+      - "Raqib ma'lumotni shifrlab, kirishni tiklash uchun to'lov talab qilishga urinishi"
+      - "Raqib ma'lumotni nishon tarmog'idan o'g'irlab, tashqariga olib chiqishga urinishi"
+      - "Raqib ichki ma'lumotlarga kirish uchun akkaunt parollarini taxmin qilishga urinishi"
+      - "Raqib tarmoqdagi zaif xizmatlarni topish uchun hostlarni skan qilishga urinishi"
     answer: 1
     explain: "Exfiltration ma'lumotni tashqariga olib chiqish. Shifrlab zarar yetkazish Impact taktikasiga kiradi."
   - q: "DLP qamrovi qaysi uch holatni nazarda tutadi?"
     options:
-      - "Faqat email, chat va USB"
-      - "Faqat shifrlangan, ochiq va o'chirilgan"
-      - "Faqat bulut, server va telefon"
+      - "Email, chat ilovasi va USB qurilmasi orqali chiqayotgan ma'lumot"
+      - "Shifrlangan, ochiq matndagi va o'chirib tashlangan ma'lumot"
+      - "Bulut xizmati, server va mobil telefonda turgan ma'lumot"
       - "Ishlatilayotgan, harakatdagi va saqlanayotgan ma'lumot"
     answer: 3
     explain: "NIST glossariysi (CNSSI 4009) ta'rifi data in use, in motion va at rest ni nomlaydi. Kanallar (email, USB) shu holatlarning misollari."
   - q: "`app01` dan tashqi manzilga bir kechada 750 MB `fw` allow yozuvi bor. Qoida yo'q. Emulyatsiya natijasi qanday va nima qilinadi?"
     options:
-      - "`logged`: hodisa bor, mos alert yo'q; hajm va manzil bo'yicha qoida yozish kerak"
-      - "`missed`, chunki firewall manbasi yig'ilmaydi"
-      - "`detected`, chunki 443 port"
-      - "Hech narsa, chunki ruxsat berilgan"
+      - "`logged`: hodisa bor, alert yo'q; hajm va manzil bo'yicha qoida kerak"
+      - "`missed`: firewall yozuvi aniqlash manbasi sanalmaydi, avval uni yig'ish kerak"
+      - "`detected`: firewall trafikni 443-portda qayd etgan, qo'shimcha ish talab qilinmaydi"
+      - "Baholanmaydi: firewall trafikka ruxsat bergan, demak bu kutilgan va xavfsiz oqimdir"
     answer: 0
     explain: "Manba yig'ilgan, lekin signal yo'q. `allow` yozuvi ruxsat berilganini, xavfsiz ekanini emas, bildiradi."
   - q: "Pentest'da DLP'ni sinash uchun eng to'g'ri ma'lumot qaysi?"
     options:
-      - "Mijozlar jadvalining haqiqiy nusxasi"
-      - "Xodimlarning real telefonlari"
+      - "Mijozlar jadvalining haqiqiy nusxasi, chunki DLP'ni real ma'lumot bilan sinash aniqroq"
+      - "Xodimlarning real telefon raqamlari ro'yxati, chunki u kichik va tez yuboriladi"
       - "Sun'iy, shaklan o'xshash, belgilangan test yozuvlari va kelishilgan manzil"
-      - "Har qanday fayl, mazmuni muhim emas"
+      - "Istalgan tasodifiy fayl, chunki DLP mazmunni emas, faqat yuborish kanalini tekshiradi"
     answer: 2
     explain: "Sun'iy yozuv nazoratni sinaydi va sizish yaratmaydi. Haqiqiy ma'lumot tester tizimiga tushsa, yangi xavf va huquqiy yuk paydo bo'ladi. Mazmunning ahamiyati bor: DLP uni tekshiradi."
   - q: "Faqat hajm chegarasi bo'lgan qoidaning asosiy zaifligi nima?"
     options:
-      - "U shifrlangan trafikni butunlay o'qiydi"
-      - "Kichik, uzoq davom etadigan yoki ruxsat etilgan xizmat orqali chiqish chegaradan o'tmasligi mumkin"
-      - "U hech qachon ishlamaydi"
-      - "U faqat DNS'da ishlaydi"
+      - "U shifrlangan trafik mazmunini o'qib chiqishga majbur va shu sabab juda sekinlashadi"
+      - "Kichik yoki uzoq vaqtga cho'zilgan chiqish chegaradan o'tmay, sezilmay qolishi mumkin"
+      - "U katta hajmli yuklashlarda ham alert bera olmaydi, chunki hajm signal emas"
+      - "U DNS so'rovlari hajmini o'lchaydi, HTTPS orqali chiqishni esa ko'rmaydi"
     answer: 1
     explain: "Hajm - bitta signal. Manzil obro'si, uzoq oynadagi yig'indi, ma'lumot manbasiga kirish va identifikatsiya bilan birga ishlatiladi."
   - q: "Tergovda tashqi manzilga katta trafik topildi. Ma'lumot chiqqanmi degan savolga eng halol javob?"
     options:
-      - "Ha, hajm katta"
-      - "Yo'q, port 443"
-      - "Javob berib bo'lmaydi, chunki shifrlangan"
-      - "Trafik chiqqani tasdiqlangan; mazmun va kim nima olgani proxy, ilova va fayl kirish loglari bilan tekshirilmoqda"
+      - "Ha, ma'lumot o'g'irlangan: tashqi manzilga ketgan bunday katta hajm buning yetarli isboti"
+      - "Yo'q, ma'lumot chiqmagan: trafik 443-portdan o'tgan va firewall qoidalariga mos"
+      - "Javob berib bo'lmaydi va tekshirishning ham foydasi yo'q, chunki trafik shifrlangan"
+      - "Trafik chiqqani tasdiqlangan, mazmuni proxy, ilova va fayl loglari bilan tekshirilmoqda"
     answer: 3
     explain: "Aniqlangan fakt va taxmin ajratiladi. Shifrlangan trafik mazmunsiz bo'lsa ham, manba tomondagi loglar qaysi obyektlar o'qilganini ko'rsatishi mumkin."
 task:

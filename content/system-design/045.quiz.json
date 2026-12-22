@@ -15,10 +15,10 @@
     {
       "q": "TripCompleted hodisasini billing, analitika va notification servislari olishi kerak, har bir servisning esa 3 tadan instansi bor. To'g'ri model qaysi?",
       "options": [
-        "Sinxron HTTP chaqiruvlar, chunki 3 ta servis kam",
-        "Har bir instansga alohida navbat, jami 9 ta navbat",
-        "Bitta navbat, 9 ta competing consumer",
-        "Pub/sub orqali har bir servisga bitta nusxa, servis ichida competing consumers"
+        "Sinxron HTTP chaqiruvlar, chunki 3 ta servisni bevosita chaqirish kifoya",
+        "Har bir instansga alohida navbat, jami 9 ta navbatga bir xil nusxa",
+        "Bitta umumiy navbat va unga ulangan 9 ta competing consumer",
+        "Pub/sub: har servisga bitta nusxa, servis ichida competing consumers"
       ],
       "answer": 3,
       "why": "Har bir servis hodisani bir marta olishi kerak (pub/sub), servis ichidagi instanslar esa ishni bo'lishishi kerak (competing consumers). Bitta umumiy navbatda har bir xabar faqat bitta servisga borardi."
@@ -48,10 +48,10 @@
     {
       "q": "Broker exactly-once delivery va'da qiladi. Consumer natijani PostgreSQL ga yozadi. Nima qilish kerak?",
       "options": [
-        "Consumer'ni baribir idempotent qilish yoki offset'ni natija bilan bitta DB tranzaksiyasida saqlash",
-        "Hech narsa, broker kafolat beradi",
-        "Auto-ack ni yoqish",
-        "Prefetch ni 1 ga qo'yish"
+        "Consumer'ni idempotent qilish yoki offset'ni natija bilan atomik saqlash",
+        "Hech narsa qilmaslik: broker kafolati bazaga yozishni ham o'z ichiga oladi",
+        "Auto-ack'ni yoqish: xabar olinishi bilan tasdiqlansa, qayta yetkazilmaydi",
+        "Prefetch'ni 1 ga qo'yish: xabarlar bittalab kelsa, dublikat bo'lmaydi"
       ],
       "answer": 0,
       "why": "Brokerning exactly-once kafolati tashqi bazaga yozishni qamrab olmaydi. End-to-end to'g'rilikni faqat ilova idempotency yoki atomik commit bilan ta'minlaydi."
@@ -59,10 +59,10 @@
     {
       "q": "Bitta navbatda 10 ta competing consumer ishlaydi. Bitta mashinaning GPS nuqtalari tartib bilan qayta ishlanishi kerak. Eng yaxshi yechim qaysi?",
       "options": [
-        "Prefetch ni oshirish",
-        "Consumer'lar sonini 1 ga tushirish",
-        "Har bir xabarga timestamp qo'shib, consumer'da sort qilish",
-        "Xabarlarni vehicle_id kaliti bo'yicha partition yoki message group ga yo'naltirish"
+        "Prefetch'ni oshirib, har bir consumer'ga ko'proq xabar berib qo'yish",
+        "Butun navbat uchun consumer'lar sonini bittagacha tushirib qo'yish",
+        "Xabarlarga timestamp qo'shib, har bir consumer ichida sort qilish",
+        "vehicle_id bo'yicha partition yoki message group ajratish"
       ],
       "answer": 3,
       "why": "Tartib faqat bitta mashina ichida kerak. Kalit bo'yicha guruhlash tartibni saqlaydi va turli mashinalarni parallel qayta ishlashga imkon beradi."
@@ -70,10 +70,10 @@
     {
       "q": "Push modelda broker consumer'ni bosib qo'ymasligi uchun RabbitMQ'da asosiy mexanizm qaysi?",
       "options": [
-        "Long polling",
-        "Exclusive queue",
-        "Prefetch (basic.qos) - ack qilinmagan xabarlar chegarasi",
-        "Message TTL"
+        "Long polling, ya'ni broker javobini consumer kutishi",
+        "Exclusive queue, ya'ni navbatga bitta ulanishga ruxsat",
+        "Prefetch (basic.qos): ack qilinmaganlar chegarasi",
+        "Message TTL, ya'ni eskirgan xabarlarni o'chirib borish"
       ],
       "answer": 2,
       "why": "Prefetch consumer'da bir vaqtda ack qilinmagan xabarlar sonini cheklaydi. Long polling pull modelga tegishli."
@@ -81,10 +81,10 @@
     {
       "q": "MQTT QoS 2 ishlatilsa, broker dan keyingi servis xabarni bazaga yozishda qulasa nima bo'ladi?",
       "options": [
-        "QoS 2 buni ham kafolatlaydi, xabar aniq bir marta yoziladi",
-        "QoS 2 faqat mijoz va broker orasidagi bitta hop uchun kafolat, keyingi qadamni ilova o'zi ta'minlashi kerak",
-        "Broker avtomatik ravishda tranzaksiyani orqaga qaytaradi",
-        "Xabar MQTT tomonidan qayta yuboriladi"
+        "QoS 2 butun zanjirni qamraydi, xabar bazaga aniq bir marta yoziladi",
+        "QoS 2 faqat mijoz-broker hop'i uchun; qolganini ilova ta'minlaydi",
+        "Broker servis xatosini sezib, butun tranzaksiyani orqaga qaytaradi",
+        "Publisher PUBCOMP olmagani uchun xabarni o'zi qaytadan yuboradi"
       ],
       "answer": 1,
       "why": "MQTT QoS bitta protokol hopi doirasida ishlaydi. End-to-end kafolat ilova darajasida kerak."
@@ -103,10 +103,10 @@
     {
       "q": "SQS standard navbati haqida qaysi gap to'g'ri?",
       "options": [
-        "Faqat bitta consumer ulanishi mumkin",
-        "Qat'iy FIFO tartib va exactly-once kafolatlaydi",
-        "At-most-once yetkazadi, lekin tartib qat'iy",
-        "At-least-once yetkazadi, tartib best-effort, dublikat bo'lishi mumkin"
+        "Navbatga bir vaqtda faqat bitta consumer ulanishi mumkin",
+        "Qat'iy FIFO tartib va exactly-once yetkazishni kafolatlaydi",
+        "At-most-once yetkazadi, lekin tartibni qat'iy saqlab turadi",
+        "At-least-once, tartib best-effort, dublikat bo'lishi mumkin"
       ],
       "answer": 3,
       "why": "AWS hujjatiga ko'ra standard navbat at-least-once va best-effort ordering beradi, ilova dublikat va tartibsizlikka chidamli bo'lishi kerak."

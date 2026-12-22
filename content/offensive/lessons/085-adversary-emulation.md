@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Emulyatsiya rejasi uchun texnikalarni tanlashda eng asosli mezon qaysi?"
     options:
-      - "ATT&CK'dagi barcha texnikalarni ketma-ket bajarish"
-      - "Tashkilotga tegishli tahdid gipotezasi, muhim aktivlar va mavjud jurnallar: kichik, aniq va takrorlanadigan ro'yxat"
-      - "Vositada eng oson ishga tushadigan texnikalar"
-      - "Faqat qoidasi bor texnikalar, natija yaxshi chiqishi uchun"
+      - "ATT&CK matritsasidagi barcha texnikalarni tartib bilan birma-bir to'liq bajarib chiqish"
+      - "Tahdid gipotezasi, muhim aktivlar va jurnallarga mos kichik aniq ro'yxat"
+      - "Tanlangan vositada tayyor va eng oson ishga tushadigan texnikalarni yig'ib olish"
+      - "Natija yaxshi chiqishi uchun SOC'da allaqachon aniqlash qoidasi bor texnikalarni olish"
     answer: 1
     explain: "Reja savolga javob berishi kerak: shu tashkilot uchun ehtimoliy yo'lda nimani ko'ramiz. Hammasini bajarish resurs va xavf jihatdan ma'nosiz, faqat qoidasi borlarini tanlash bo'shliqlarni yashiradi."
   - q: "Band natijasi `logged`. Bu nimani anglatadi?"
     options:
-      - "Texnika bloklandi"
-      - "Alert chiqdi va tekshirildi"
-      - "Hodisa yig'ilgan manbada bor, lekin mos qoida alert bermadi: ish qoida va jarayonda"
-      - "Manba umuman yig'ilmaydi"
+      - "Texnika himoya vositasi tomonidan bloklandi va bu hodisa jurnalda qayd etildi"
+      - "Alert chiqdi, SOC uni ko'rib chiqdi va natijasini jurnalda yozib qoldirdi"
+      - "Hodisa yig'ilgan manbada bor, lekin mos alert yo'q: ish qoida va jarayonda"
+      - "Manba umuman yig'ilmaydi: avval jurnalni SIEM'ga ulash kerak bo'ladi"
     answer: 2
     explain: "`logged` ma'lumot borligini, lekin hech kim xabar olmaganini bildiradi. Yig'ilmaydigan manba `missed` bo'ladi, bloklanish esa alohida natija va u laboratoriya modelida yo'q."
   - q: "Laboratoriyada `lab.purple.emulate()` default engagement'da rad etiladi. Nega bu to'g'ri dizayn?"
     options:
-      - "Emulyatsiya mijoz tizimida hodisa va ba'zan holat o'zgarishi yaratadi, shuning uchun RoE'da alohida ruxsat bo'lishi kerak"
-      - "Chunki emulyatsiya faqat cloud'da ishlaydi"
-      - "Chunki laboratoriya xatosi"
-      - "Chunki default engagement'da scope yo'q"
+      - "Emulyatsiya hodisa va holat o'zgarishi yaratadi: alohida ruxsat kerak"
+      - "Emulyatsiya bulut muhitida ishlaydi, default engagement esa lokal hostga tegishli"
+      - "Bu laboratoriyadagi xato: pentest ruxsati emulyatsiyani ham avtomatik qamrab oladi"
+      - "Default engagement'da scope yo'q, shuning uchun unda passiv tekshiruv ham taqiqlanadi"
     answer: 0
     explain: "Pentest ruxsati avtomatik ravishda akkaunt yaratish yoki katta hajmda test ma'lumoti yuborishga ruxsat bermaydi. Bu bandlar alohida kelishiladi."
   - q: "Mijoz SOC'iga emulyatsiya vaqti va test hostlari oldindan aytilishi qachon to'g'ri?"
     options:
-      - "Hech qachon, aks holda natija soxta"
-      - "Faqat hisobotdan keyin"
-      - "Faqat rahbar so'rasa, SOC'ga aytilmaydi"
-      - "Purple team'da odatda ha: maqsad birga ko'rish va tuzatish; yashirin sinov esa alohida kelishilgan red team uslubi"
+      - "Hech qachon to'g'ri emas: oldindan aytilsa natijalar soxta bo'ladi"
+      - "Faqat mijoz rahbari so'rasa aytiladi, SOC istalgan holatda bilmasligi shart"
+      - "Faqat mashq tugab, hisobot topshirilgandan keyin vaqt va hostlar ochiladi"
+      - "Purple team'da odatda to'g'ri: maqsad birga ko'rib, birga tuzatish"
     answer: 3
     explain: "Purple team hamkorlikda ishlaydi, shuning uchun vaqt va test belgilari ochiq. Yashirinlik talab qilinsa, buni kim bilishi (control team) va to'xtatish tartibi RoE'da yoziladi."
   - q: "Rejaga \"to'xtatish sharti\" nima uchun kerak?"
     options:
-      - "Mijoz hisobotni kechiktirishi uchun"
-      - "Faqat red team'da kerak"
-      - "Production ta'siri, kutilmagan tizimga chiqish yoki haqiqiy hodisa belgisi paydo bo'lsa, kim va qanday qilib mashqni to'xtatishi oldindan belgilanishi uchun"
-      - "Natija yaxshi bo'lsa tugatish uchun"
+      - "Mijoz hisobotni qabul qilishni o'ziga qulay muddatgacha kechiktira olishi uchun"
+      - "Faqat red team'ga kerak: purple team mashqida production'ga ta'sir bo'lishi mumkin emas"
+      - "Xavf belgisi chiqsa, mashqni kim va qanday to'xtatishi oldindan ma'lum bo'lishi uchun"
+      - "Kutilgan natijalar olingach, qolgan texnikalarni bajarmasdan mashqni erta tugatish uchun"
     answer: 2
     explain: "To'xtatish sharti va aloqa zanjiri xavfni cheklaydi. Haqiqiy hujum belgisi chiqsa, mashq to'xtaydi va incident response boshlanadi (deconfliction)."
   - q: "Micro emulation plan full plan'dan nimasi bilan farq qiladi?"
     options:
-      - "U faqat bulut uchun"
-      - "Micro plan'da ruxsat kerak emas"
-      - "Micro plan hisobot bermaydi"
-      - "Micro plan bitta raqib harakati sifatida uchraydigan kichik texnikalar to'plamiga qaratilgan, full plan esa bitta raqibni boshidan oxirigacha taqlid qiladi"
+      - "Micro plan bulut muhitiga mo'ljallangan, full plan esa faqat ichki tarmoqdagi hostlarni qamraydi"
+      - "Micro plan kichik bo'lgani uchun ruxsat talab qilmaydi, full plan esa yozma ruxsat bilan yuradi"
+      - "Micro plan natijasi hisobotga kirmaydi, full plan esa har bir qadamni rasmiy hujjatlashtiradi"
+      - "Micro plan kichik texnikalar to'plamini sinaydi, full plan esa bitta raqibni to'liq taqlid qiladi"
     answer: 3
     explain: "CTID kutubxonasi ikkalasini shunday ajratadi. Micro plan tez takrorlanadi va aniq qoidani sinashga qulay; ruxsat ikkalasida ham kerak."
 task:

@@ -12,58 +12,58 @@ sources:
 quiz:
   - q: "`ingest-api` kodida `const db = process.env.NODE_ENV === 'production' ? 'postgres://prod-db/app' : 'postgres://localhost/app'` yozilgan. Twelve-Factor III bo'yicha asosiy kamchilik nima?"
     options:
-      - "Ternary operator o'qishga qiyin, `switch` ishlatish kerak"
-      - "`NODE_ENV` faqat `production` yoki `development` bo'lishi mumkin"
-      - "Deploy'ga qarab o'zgaradigan qiymat (resource handle) kodga yozilgan: yangi deploy (staging, preview) uchun kodni o'zgartirib qayta build qilish kerak, va prod manzili repository'da turibdi"
-      - "Postgres URL formati noto'g'ri"
+      - "Ternary operator o'qishga qiyin: muhit ko'paysa `switch` yoki obyekt-xarita bilan yozish kerak"
+      - "`NODE_ENV` `production` yoki `development`dan boshqa qiymat qabul qilmaydi, staging ishlamaydi"
+      - "Deploy'ga qarab o'zgaradigan qiymat (baza manzili) kodga yozib qo'yilgan"
+      - "Postgres URL formati noto'g'ri: port ko'rsatilmagani uchun ulanish satrini o'qib bo'lmaydi"
     answer: 2
     explain: "Config deploy'dan deploy'ga o'zgaradigan hamma narsa (backing service manzillari, credential'lar, hostname). Uni kodga yozish config va kodni ajratish qoidasini buzadi: staging uchun yangi qiymat yangi build talab qiladi, prod manzili va (ko'pincha) parollar commit tarixiga tushadi. Litmus test: repository istalgan daqiqada ochiq qilinsa credential sizib chiqmasligi kerak."
   - q: "`ingest-api` 3 nusxada ishlaydi, session'lar har nusxaning xotirasidagi `Map`da. Foydalanuvchi vaqti-vaqti bilan \"tizimga kiring\" sahifasiga tushadi. Nima sodir bo'layapti va to'g'ri tuzatish qaysi?"
     options:
-      - "So'rov boshqa nusxaga tushadi va u session'ni ko'rmaydi; session'ni umumiy backing service'ga (Redis) olish kerak"
-      - "Session muddati juda qisqa; TTL'ni oshirish kerak"
-      - "Load balancer buzilgan; nusxalar sonini bittaga tushirish kerak"
-      - "Node.js xotirani yo'qotadi; `--max-old-space-size` ni oshirish kerak"
+      - "So'rov boshqa nusxaga tushadi; session'ni umumiy backing service'ga (Redis) olish kerak"
+      - "Session muddati juda qisqa bo'lib tugab qolyapti; `Map`dagi yozuvlarning TTL'ini oshirish kerak"
+      - "Load balancer so'rovlarni noto'g'ri tarqatyapti; nusxalar sonini bittaga tushirish kerak"
+      - "Node.js xotira to'lganda `Map`ni tozalab yuboradi; `--max-old-space-size` ni oshirish kerak"
     answer: 0
     explain: "Process'lar share-nothing: bir nusxada saqlangan holatni boshqasi ko'rmaydi, deploy yoki crash'da esa o'ladi. Sticky session ham xuddi shu muammoning yarim yechimi (twelve-factor uni noto'g'ri deb hisoblaydi). Bitta nusxaga tushirish masshtablashni yo'qotadi, xotira sozlamalari esa bunga aloqasi yo'q."
   - q: "Konteyner ichida Node.js `server.js` (SIGTERM handler yo'q) PID 1 sifatida ishlayapti. `docker stop` 10 soniya kutdi va exit kodi 137 bo'ldi. Nima uchun?"
     options:
-      - "Docker `stop` har doim 10 soniya kutadi"
-      - "Node.js SIGTERM'ni umuman qabul qilmaydi"
-      - "137 xotira yetishmagani (OOM) belgisi, stop bilan aloqasi yo'q"
-      - "PID 1 uchun kernel signal'ning default harakatini (jarayonni tugatish) qo'llamaydi; handler yo'q bo'lgani uchun SIGTERM e'tiborsiz qoldi va Docker 10 soniyadan keyin SIGKILL (128 + 9 = 137) yubordi"
+      - "Docker `stop` handler bor-yo'qligidan qat'i nazar 10 soniya kutib, keyin SIGKILL yuboradi"
+      - "Node.js runtime SIGTERM signalini qabul qila olmaydi, unga faqat SIGINT yuborish mumkin"
+      - "137 konteyner xotirasi yetmaganini (OOM) bildiradi, shuning uchun `stop` bilan aloqasi yo'q"
+      - "PID 1 da handler'siz SIGTERM e'tiborsiz qoladi va 10 soniyadan keyin SIGKILL (137) keladi"
     answer: 3
     explain: "Handler o'rnatgan servis darhol yopiladi va 0 bilan chiqadi (laboratoriya va real chiqishda ko'rindi). Handler'siz PID 1 signal'ni yutadi, grace period tugagach SIGKILL keladi. Docker handler bor bo'lsa kutmaydi. Exit kod 137 SIGKILL degani, OOM ham 137 beradi, lekin bu yerda sabab grace period (Linux kursining 93-darsi)."
   - q: "`ingest-api` loglarni `/var/log/ingest/app.log` fayliga o'zi yozadi va fayllarni aylantirish (rotation) uchun kod yozilgan. Twelve-Factor XI nimani tavsiya qiladi?"
     options:
-      - "Fayl hajmini cheklash uchun log kutubxonasini almashtirish"
-      - "Process hodisalarni unbuffered holda `stdout`ga yozadi; yig'ish, marshrutlash va saqlashni muhit (Docker, Kubernetes, log agent) hal qiladi"
-      - "Loglarni to'g'ridan-to'g'ri ilova ichidan log indekslash tizimiga HTTP bilan yuborish"
-      - "Loglarni faqat xato bo'lganda yozish"
+      - "Log kutubxonasini almashtirib, fayl hajmi va rotation chegarasini ilovada aniqroq sozlash"
+      - "Process loglarni `stdout`ga unbuffered yozadi; ularni yig'ish va saqlashni muhit hal qiladi"
+      - "Loglarni to'g'ridan-to'g'ri ilova ichidan log indekslash tizimiga HTTP orqali yuborib turish"
+      - "Loglarni faqat xato bo'lganda faylga yozib, rotation'ga bo'lgan ehtiyojni kamaytirish"
     answer: 1
     explain: "Ilova o'z chiqish oqimining marshrutiga yoki saqlanishiga aralashmaydi: bu muhit vazifasi. Faylga yozish konteynerda writable layer'ni to'ldiradi va nusxalar orasida loglarni yig'ishni qiyinlashtiradi. Ilovadan to'g'ridan-to'g'ri tashqi tizimga yuborish ilovani log tizimiga bog'laydi va tarmoq uzilsa loglar yo'qoladi."
   - q: "Production'da faqat `DATABASE_URL` o'zgardi (baza yangi hostga ko'chdi). Build/release/run bo'yicha nima qilinadi?"
     options:
-      - "Konteynerga kirib, fayldagi qiymatni qo'lda tuzatish"
-      - "Image'ni qayta build qilish, chunki config image ichida"
-      - "Yangi release yaratiladi: o'sha build + yangi config; release o'zgarmas, eskisi rollback uchun qoladi; keyin run bosqichi yangi release bilan process'larni qayta ishga tushiradi"
-      - "Hech narsa, ilova yangi qiymatni o'zi aniqlaydi"
+      - "Ishlab turgan konteynerga kirib, config faylidagi qiymatni qo'lda tuzatib, restart qilish"
+      - "Image'ni yangi qiymat bilan qayta build qilish, chunki config release paytida image ichida"
+      - "O'sha build + yangi config'dan yangi release yaratilib, ishga tushiriladi"
+      - "Hech narsa qilinmaydi: ishlab turgan process'lar o'zgargan env qiymatini o'zi o'qib oladi"
     answer: 2
     explain: "Release = build + config. Config o'zgarsa yangi release (yangi ID bilan) chiqadi, kod va artifact esa o'sha qoladi, shu sababli qayta build kerak emas. Release'ni joyida tahrirlash uni o'zgarmas deb olgan modelni buzadi va rollback'ni imkonsiz qiladi."
   - q: "`ops.docker.Engine` modelida `sigterm-yoq` servisini to'xtatish 10 soniya, `sigterm-bor` esa 2 soniya oldi (`shutdownSeconds: 2`). Servis jamoasi rolling update paytida har nusxa uchun kutish vaqtini qisqartirmoqchi. Nima qilish kerak?"
     options:
-      - "Servisga SIGTERM handler qo'shish: yangi ulanish qabul qilishni to'xtatib, joriy so'rovlarni tugatib, chiqish"
-      - "Stop timeout'ni 1 soniyaga tushirish"
-      - "`kill -9` bilan to'xtatish"
-      - "Handler'siz qoldirish, chunki 10 soniya hamma uchun yetarli"
+      - "Servisga SIGTERM handler qo'shish: yangi ulanishni to'xtatib, joriy so'rovlarni tugatib chiqish"
+      - "Stop timeout'ni 1 soniyaga tushirish: Docker SIGKILL'ni ertaroq yuborib, kutishni qisqartiradi"
+      - "Rolling update skriptida nusxalarni darhol `kill -9` bilan to'xtatib, kutishni yo'q qilish"
+      - "Handler'siz qoldirish: 10 soniyalik grace period joriy so'rovlar tugashiga kafolat beradi"
     answer: 0
     explain: "Disposability: SIGTERM kelganda yangi so'rovlarni qabul qilishni to'xtatish, joriy so'rovlarni tugatish va chiqish. Timeout'ni qisqartirish yoki SIGKILL joriy so'rovlarni uzadi (foydalanuvchi xato ko'radi). Handler'siz 10 soniya kutish deploy'ni sekinlashtiradi va har safar so'rovlarni uzadi."
   - q: "Migratsiyani `ingest-api` image'idan boshqa, \"admin\" image'idan ishga tushirish va prod DB parolini dasturchi noutbukida saqlash taklif qilindi. Twelve-Factor XII nima deydi?"
     options:
-      - "Bu to'g'ri: admin vazifalar alohida bo'lishi kerak"
-      - "Bir martalik admin process ilova bilan bir xil codebase, bir xil build va bir xil config bilan, bir xil muhitda ishga tushadi (masalan, o'sha image'dan bir martalik Job)"
-      - "Migratsiyalarni ilova ishga tushganda har safar qo'lda tekshirish kerak"
-      - "Admin vazifalar uchun alohida repository ochish kerak"
+      - "Bu to'g'ri: admin vazifalar ilovadan alohida image va alohida config bilan ishlashi kerak"
+      - "Admin process ilova bilan bir xil build va config bilan, o'sha muhitda ishga tushadi"
+      - "Migratsiyani ilova process'i har safar ishga tushganda o'zi bajarishi shart, alohida emas"
+      - "Migratsiyalar uchun alohida repository ochib, uni ilovadan mustaqil versiyalash kerak"
     answer: 1
     explain: "Admin kod ilova kodi bilan birga yetkaziladi, shunda sxema va kod sinxron qoladi. Boshqa image yoki noutbukdagi nusxa versiyalar farqiga va credential tarqalishiga olib keladi. Kubernetes'da bu odatda o'sha image'dan Job (60-darsda Job, 79-darsda Helm hook, 41-darsda migratsiya strategiyasi)."
 task:

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`tx.send(reading)` chaqirilgandan keyin `reading.sensor` ni o'qimoqchisiz. Nima bo'ladi?"
     options:
-      - "Ishlaydi: send nusxa yuboradi"
-      - "Ishlaydi, lekin qiymat o'zgarishi mumkin"
-      - "Kompilyatsiya xatosi E0382: send qiymatning egaligini kanalga ko'chiradi, shuning uchun u endi sizniki emas"
-      - "Runtime panic"
+      - "Ishlaydi: send qiymatning nusxasini yuboradi, asli sizda qoladi"
+      - "Ishlaydi, lekin qabul qiluvchi o'zgartirsa, qiymat o'zgarib ko'rinadi"
+      - "Kompilyatsiya xatosi E0382: send egalikni kanalga ko'chirib yuboradi"
+      - "Runtime panic: yuborilgan qiymatga murojaat kanal tomonidan bloklanadi"
     answer: 2
     explain: "send(t: T) qiymatni egalik bilan oladi (move). Qabul qiluvchi thread uni olgach, yuboruvchi ishlata olmaydi: shu sababli kanal orqali uzatilgan ma'lumotda data race bo'lmaydi. Nusxa kerak bo'lsa, oldin clone() qiling."
   - q: "Kod: `let (tx, rx) = mpsc::channel(); for i in 0..3 { let tx = tx.clone(); thread::spawn(move || tx.send(i).unwrap()); } for v in rx { println!(\"{v}\"); }` Nima uchun dastur uch qiymatni chop etgach tugamaydi?"
     options:
-      - "rx faqat bitta qiymat qabul qiladi"
-      - "Asl `tx` main'da tirik: kanal yopilmaydi va rx iteratori yangi xabarni abadiy kutadi; `drop(tx)` kerak"
-      - "thread'lar join qilinmagan"
-      - "for sikli kanalda ishlamaydi, faqat rx.iter()"
+      - "rx iteratori clone qilingan har bir tx'dan cheksiz qiymat kutadi"
+      - "Asl `tx` main'da hali tirik: kanal yopilmaydi va rx xabar kutaveradi"
+      - "Thread'lar join qilinmagani uchun kanal ularni hali ishlayapti deb biladi"
+      - "`for` sikli Receiver bilan ishlamaydi, faqat `rx.iter()` tugay oladi"
     answer: 1
-    explain: "Receiver iteratori barcha Sender'lar drop bo'lgandagina tugaydi. Clone'lar thread'larda drop bo'ladi, lekin asl tx main'da qoladi. Eng ko'p uchraydigan xato: asl yuboruvchini tashlashni unutish. Join esa bu holatda kerak emas, `for v in rx` ham ishlaydi (IntoIterator bor)."
+    explain: "Receiver iteratori barcha Sender'lar drop bo'lgandagina tugaydi. Clone'lar thread'larda drop bo'ladi, lekin asl tx main'da qoladi, shuning uchun `drop(tx)` kerak. Eng ko'p uchraydigan xato: asl yuboruvchini tashlashni unutish. Join esa bu holatda kerak emas, `for v in rx` ham ishlaydi (IntoIterator bor)."
   - q: "`mpsc::sync_channel(2)` da uchta `try_send` ketma-ket chaqirilsa (hech kim o'qimaydi) natija qanday?"
     options:
-      - "Ok, Ok, Err(Full(qiymat)): bufer 2 ta element sig'diradi, uchinchisi qaytariladi"
-      - "Ok, Ok, Ok: kanal avtomatik kengayadi"
-      - "Uchinchi chaqiruv thread'ni bloklaydi"
-      - "Err, Err, Err"
+      - "Ok, Ok, Err(Full(qiymat)): bufer 2 ta xabarlik, uchinchisi qaytariladi"
+      - "Ok, Ok, Ok: bufer to'lsa kanal o'zi kengayib, xabarni qabul qiladi"
+      - "Ok, Ok, so'ng uchinchi chaqiruv joy bo'shaguncha thread'ni bloklaydi"
+      - "Err, Err, Err: o'quvchi kutib turmagani uchun hech biri yozilmaydi"
     answer: 0
     explain: "sync_channel(n) n ta xabarlik bufer ajratadi. try_send hech qachon bloklamaydi: bufer to'la bo'lsa TrySendError::Full(qiymat) qaytaradi (qiymat yo'qolmaydi). Bloklaydigan variant send(), u bufer bo'shashini kutadi."
   - q: "Servisda tezkor producer va sekin consumer bor. Qaysi kanal turi xotira o'sishining oldini oladi va nega?"
     options:
-      - "channel(): u cheksiz bufer beradi, shuning uchun producer hech qachon to'xtamaydi"
-      - "sync_channel(bound): bufer to'lganda send producer'ni bloklaydi, shu orqali tezlik consumer tezligiga moslashadi (backpressure)"
-      - "Ikkalasi bir xil"
-      - "Faqat Arc<Mutex<VecDeque>>"
+      - "channel(): uning buferi to'lganda producer avtomatik ravishda to'xtab turadi"
+      - "sync_channel(bound): bufer to'lsa producer bloklanadi (backpressure)"
+      - "Ikkalasi bir xil: har qanday std kanali xotirani o'zi chegaralab boradi"
+      - "Faqat Arc<Mutex<VecDeque>>: std kanallari producer'ni sekinlashtira olmaydi"
     answer: 1
     explain: "channel() cheksiz bufer: consumer orqada qolsa, navbat xotirani yeb ketadi. sync_channel chegaralangan bufer bilan producer'ni sekinlashtiradi (backpressure). Arc<Mutex<VecDeque>> ham mumkin, lekin kutish va uyg'otishni o'zingiz yozishingiz kerak (54-dars)."
   - q: "`rx.recv()` qachon `Err(RecvError)` qaytaradi?"
     options:
-      - "Kanal bo'sh bo'lganda"
-      - "Timeout tugaganda"
-      - "Yuborilgan qiymat noto'g'ri tipda bo'lganda"
-      - "Barcha Sender'lar drop qilingan va bufer bo'sh bo'lganda"
+      - "Kanal ayni paytda bo'sh bo'lib, hali xabar yuborilmaganda"
+      - "Belgilangan timeout tugab, shu vaqtda xabar kelmaganda"
+      - "Yuborilgan qiymat tipi Receiver kutgan tipga mos kelmaganda"
+      - "Barcha Sender'lar drop bo'lib, bufer bo'shaganda"
     answer: 3
     explain: "recv() bo'sh kanalda bloklanadi (Err emas). Faqat kanal yopilgan (hamma Sender tashlangan) va xabar qolmagan bo'lsagina Err(RecvError). Timeout recv_timeout()ga tegishli, tip kompilyatsiyada tekshiriladi. Shu xususiyat tufayli `for msg in rx` tabiiy tugaydi."
   - q: "Nima uchun std'dagi `Receiver<T>` ni bir nechta worker orasida bo'lishish uchun `Arc<Mutex<Receiver<T>>>` kerak?"
     options:
-      - "Receiver Clone emas (bitta iste'molchi) va Sync emas, shuning uchun uni bir nechta thread orasida bo'lish uchun Mutex bilan sinxronlash kerak"
-      - "Receiver Send emas"
-      - "Mutex xabarlarni tezlashtiradi"
-      - "Arc xabarlarni nusxalaydi"
+      - "Receiver Clone ham, Sync ham emas, shuning uchun ulashishga Mutex kerak"
+      - "Receiver Send emas, Arc va Mutex uni thread'ga ko'chirishga imkon beradi"
+      - "Mutex xabarlarni navbatga tizib, worker'larga tezroq yetkazib beradi"
+      - "Arc har bir xabarni nusxalab, hamma worker'ga bittadan yetkazadi"
     answer: 0
     explain: "mpsc 'multi-producer, single-consumer': Sender clone qilinadi, Receiver yo'q va u Sync emas. Bir nechta worker bir xil navbatdan ish olishi uchun Receiver Mutex ichiga qo'yiladi. Receiver Send (bitta thread'ga ko'chirish mumkin), shuning uchun 'Send emas' noto'g'ri. Mutex xabarlarni tezlashtirmaydi."
 task:

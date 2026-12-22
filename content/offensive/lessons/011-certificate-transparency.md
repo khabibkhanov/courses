@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "CT loglarining asosiy maqsadi nima?"
     options:
-      - "Noto'g'ri berilgan sertifikatlarni domen egalari va boshqalar ko'ra olishi"
-      - "Noto'g'ri sertifikat berilishini oldindan to'sib qo'yish"
-      - "Server private key'larini zaxiralash"
-      - "Sertifikat ichidagi nomlarni yashirish"
+      - "Noto'g'ri berilgan sertifikatlarni domen egalari ko'ra olishi"
+      - "Noto'g'ri sertifikat berilishini CA imzolashidan oldin to'sish"
+      - "Server private key'lari yo'qolganda tiklash uchun zaxiralash"
+      - "Sertifikatdagi ichki nomlarni begona ko'zlardan yashirish"
     answer: 0
     explain: "RFC 9162 kirishida log noto'g'ri berishning oldini olmasligi, lekin uni aniqlash imkonini berishi aytiladi. Kalitlar logga tushmaydi, nomlar esa aksincha ochiq bo'ladi."
   - q: "CT'da `old-staging.avtopark.test` uchun sertifikat bor, muddati o'tgan. Qaysi xulosa to'g'ri?"
     options:
-      - "Server hozir ishlayapti"
-      - "Server albatta o'chirilgan"
-      - "Nom qachondir ishlatilgan; hozirgi holatini alohida tekshirish kerak"
-      - "Sertifikat bekor qilingan (revoked)"
+      - "Server hozir ham ishlayapti va eskirgan sertifikatni beryapti"
+      - "Muddat o'tgani uchun server allaqachon o'chirilgan"
+      - "Nom qachondir ishlatilgan; hozirgi holatini tekshirish kerak"
+      - "Sertifikat CA tomonidan muddatidan oldin bekor qilingan (revoked)"
     answer: 2
     explain: "Log tarixiy yozuv. Muddat o'tishi server o'chirilganini ham, ishlayotganini ham isbotlamaydi: server eski sertifikat bilan turishi yoki yangisini olmagan bo'lishi mumkin. Muddati o'tish bilan bekor qilish boshqa narsa."
   - q: "Sertifikat SAN'ida faqat `*.avtopark.test` bor. Qaysi nom shu sertifikat bilan qoplanadi?"
@@ -40,18 +40,18 @@ quiz:
     explain: "Wildcard faqat eng chapdagi bitta to'liq label o'rnini bosadi (RFC 9525). Apex va ikki labelli nom qoplanmaydi."
   - q: "`mon01.srv.avtopark.test` nomi ommaviy CT logida chiqdi. Eng to'g'ri tavsiya qaysi?"
     options:
-      - "Logdan yozuvni o'chirishni so'rash"
-      - "Sertifikatni bekor qilish: shunda nom logdan yo'qoladi"
-      - "Server nomini o'zgartirmasdan qoldirish, bu muammo emas"
-      - "Ichki xizmatlar uchun ichki CA ishlatish va nom ochiq bo'lib qolganini hisobga olib serverga kirish himoyasini tekshirish"
+      - "Log operatoridan yozuvni o'chirishni so'rash, shunda nom yana yashirin bo'ladi"
+      - "Sertifikatni bekor qilish: shunda nom barcha ommaviy loglardan ham o'chib ketadi"
+      - "Hech narsa qilmaslik: nom oshkor bo'lishi server himoyasiga aloqador emas"
+      - "Ichki CA'ga o'tish va nom ochiqligini hisobga olib, kirish himoyasini tekshirish"
     answer: 3
     explain: "Log append-only: yozuv o'chmaydi, bekor qilish ham uni olib tashlamaydi. Kelajakda takrorlanmasligi uchun ichki CA, hozir esa nom ma'lum deb hisoblab himoya tekshiriladi."
   - q: "SOC CT monitoringida o'z domeni uchun noma'lum CA bergan sertifikatni ko'rdi. Birinchi qadam?"
     options:
-      - "Hech narsa: CT shunchaki arxiv"
-      - "Sertifikat kim tomonidan so'ralganini ichki egalari bilan tekshirish, tushuntirib bo'lmasa CA'ga murojaat va bekor qilishni so'rash hamda hodisa sifatida tekshirish"
-      - "Domenni o'chirish"
-      - "Barcha CA'larni bloklash"
+      - "Hech narsa qilmaslik: CT faqat arxiv, undagi yangi yozuv xavf belgisi emas"
+      - "Kim so'raganini tekshirish; tushuntirilmasa, bekor qilishni so'rash"
+      - "Domenni vaqtincha o'chirib, noma'lum sertifikatning muddati tugashini kutish"
+      - "Brauzer va serverlarda shu domen uchun barcha CA'larni darhol bloklash"
     answer: 1
     explain: "CT aynan shunday holatni ko'rsatish uchun. Ko'pincha sabab ichki jamoa yoki SaaS provayderi, lekin tushuntirilmasa domen boshqaruvi buzilgan bo'lishi mumkin."
 task:

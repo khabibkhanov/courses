@@ -18,34 +18,34 @@ sources:
 quiz:
   - q: "RDAP'da `203.0.113.64/27` bloki StatusHost provayderiga tegishli, `status.avtopark.test` shu blokdagi IP'ga ketadi. Skan qila olasizmi?"
     options:
-      - "Ha, chunki nom mijoz domenida"
-      - "Yo'q: server provayder blokida, mijozning ruxsati yetmaydi; provayderning ruxsati yoki uning e'lon qilingan qoidalari kerak"
-      - "Ha, agar faqat 443-port bo'lsa"
-      - "Ha, agar IP hujjatlar uchun ajratilgan blokda bo'lsa"
+      - "Ha, chunki `status` nomi mijoz domenida va u mijoz xizmatiga ulangan"
+      - "Yo'q: provayderning ruxsati yoki e'lon qilingan qoidasi kerak"
+      - "Ha, agar faqat ochiq turgan 443-port past tezlikda tekshirib ko'rilsa"
+      - "Ha, chunki bu IP real internetda emas, hujjatlar uchun ajratilgan blokda"
     answer: 1
     explain: "Egalik nom bo'yicha emas, infratuzilma bo'yicha. Port soni ruxsat talabini o'zgartirmaydi."
   - q: "PTR so'rovi `198.51.100.20` uchun `mail.avtopark.test` qaytardi. Bu nimani isbotlaydi?"
     options:
-      - "IP huquqiy jihatdan mijozga tegishli"
-      - "Server Postfix ishlatadi"
-      - "Faqat IP blok egasi shu nomni PTR sifatida yozganini; egalikni RDAP, mijoz tasdig'i va shartnoma bilan tekshirish kerak"
-      - "IP'da boshqa hech qanday domen yo'q"
+      - "IP huquqiy jihatdan mijozga tegishli va uni skanerlash mumkinligini"
+      - "Server mijozning Postfix asosidagi asosiy pochta serveri ekanini"
+      - "Faqat IP zonasini boshqaruvchi shu nomni PTR sifatida yozib qo'yganini"
+      - "Bu IP'da `mail.avtopark.test` dan boshqa hech qanday domen yo'qligini"
     answer: 2
     explain: "PTR ni IP zonasini boshqaruvchi yozadi, u eskirgan yoki umumiy bo'lishi mumkin. Dasturiy ta'minot va boshqa domenlar haqida PTR hech narsa demaydi."
   - q: "Hisobotda `AS64512` uchrasa, real internet haqida nima deyish mumkin?"
     options:
-      - "Bu xususiy foydalanish uchun ajratilgan ASN, u global marshrutlashda tashkilotni noyob aniqlamaydi"
-      - "Bu RIPE NCC'ning o'z ASN'i"
-      - "Bu CDN ASN'i"
-      - "Bu IPv6 manzil"
+      - "Xususiy foydalanish ASN'i: u tashkilotni aniqlamaydi"
+      - "Bu RIPE NCC'ning o'z tarmog'i uchun ajratib qo'ygan ASN'i"
+      - "Bu yirik CDN provayderlari uchun umumiy ajratilgan ASN"
+      - "IPv6 manzil bloklari uchun ishlatiladigan maxsus belgi"
     answer: 0
     explain: "RFC 6996 64512-65534 va 4200000000-4294967294 diapazonlarini xususiy foydalanishga ajratgan. Laboratoriyada aynan shu sabab ishlatilgan."
   - q: "Mijoz saytining IP'si CDN provayderiga tegishli. Qaysi xulosa to'g'ri?"
     options:
-      - "CDN IP'sini skan qilsangiz mijoz serverini tekshirasiz"
-      - "Sayt xavfsiz, chunki CDN bor"
-      - "CDN IP'si origin server IP'si"
-      - "Bu IP ko'p mijozga xizmat qiladi; unga port skan provayderni tekshirish bo'ladi, mijoz origin'i esa alohida aniqlanib scope'ga kiritiladi"
+      - "CDN IP'sini skan qilsangiz, so'rov o'tib, mijoz serveri tekshiriladi"
+      - "Sayt CDN orqasida bo'lgani uchun origin serverni sinash shart emas"
+      - "CDN IP'si origin IP'sining o'zi, chunki sayt nomi shunga ketadi"
+      - "IP umumiy: uni skanlash provayderni sinash bo'ladi, origin alohida"
     answer: 3
     explain: "CDN chekka serveri umumiy. Mijoz aktivi - origin va CDN'dagi uning konfiguratsiyasi."
   - q: "Ro'yxatga olish ma'lumoti uchun 2025-yil 28-yanvardan gTLD'larda aniq manba qaysi?"

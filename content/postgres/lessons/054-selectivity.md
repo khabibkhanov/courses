@@ -14,58 +14,58 @@ sources:
 quiz:
   - q: "orders jadvalida 20000 qator, status = 'open' uchun MCV chastotasi 0.35. Planner nechta qator kutadi?"
     options:
-      - "7000: selectivity 0.35 ga teng, rows = 0.35 * 20000"
-      - "35: chastota foizga aylantiriladi"
-      - "20000 / n_distinct"
-      - "Har doim 1"
+      - "7000: selectivity 0.35, rows = 0.35 * 20000"
+      - "35: chastota foizga aylantirib olinadi"
+      - "20000 / n_distinct: o'rtacha ulush olinadi"
+      - "6667: tenglik uchun default 1/3 olinadi"
     answer: 0
     explain: "MCV'dagi qiymat uchun selectivity chastotaning o'zi: 0.35, demak rows = 0.35 * 20000 = 7000. n_distinct'ga bo'lish faqat MCV'da bo'lmagan qiymatlar uchun ishlatiladi. Laboratoriyada 'open' uchun rows=7000 chiqdi va haqiqiy son ham 7000."
   - q: "status = 'x' qiymati MCV ro'yxatida yo'q. null_frac = 0.2, MCV chastotalari yig'indisi 0.72, n_distinct = 228, MCV'da 100 ta qiymat. Selectivity qanday hisoblanadi?"
     options:
-      - "0.2 / 228"
-      - "(1 - 0.72) / 228"
+      - "(1 - 0.2) * 0.72 / (228 - 100)"
+      - "(1 - 0.72) / (228 - 100)"
       - "(1 - 0.2 - 0.72) / (228 - 100)"
-      - "0.72 / 100"
+      - "(1 - 0.2 - 0.72) / 228"
     answer: 2
     explain: "MCV'da bo'lmagan qiymat uchun qolgan ulush (NULL va MCV chiqarib tashlangan: 1 - 0.2 - 0.72 = 0.08) qolgan noyob qiymatlar soniga (228 - 100 = 128) teng bo'linadi. null_frac ni unutish yoki hamma noyob qiymatlarga bo'lish noto'g'ri baho beradi."
   - q: "stock jadvalida region va warehouse ustunlari doim teng (region = warehouse). Har biri 10 xil qiymat, 20000 qator. WHERE region = 3 AND warehouse = 3 uchun planner nechta qator kutadi va haqiqatda nechta?"
     options:
-      - "2000 kutadi, haqiqatda 200"
-      - "200 kutadi, haqiqatda 2000: ikkala shart mustaqil deb ko'paytirildi (0.1 * 0.1)"
-      - "2000 kutadi, haqiqatda 2000"
-      - "20000 kutadi, haqiqatda 2000"
+      - "2000 kutadi, haqiqatda 200: planner ikkinchi shartni e'tiborsiz qoldirdi"
+      - "200 kutadi, haqiqatda 2000: shartlar mustaqil deb ko'paytirildi"
+      - "2000 kutadi, haqiqatda 2000: planner ustunlar tengligini statistikadan biladi"
+      - "4000 kutadi, haqiqatda 2000: ikki shartning selectivity'lari qo'shib olindi"
     answer: 1
     explain: "AND uchun planner selectivity'larni ko'paytiradi: 0.1 * 0.1 = 0.01, ya'ni 200 qator. Ustunlar bog'liq bo'lgani uchun ikkinchi shart birinchisini hech qanday toraytirmaydi va haqiqiy son 2000. Bu mustaqillik farazining klassik xatosi; yechim extended statistics (55-dars)."
   - q: "Quyidagi shart uchun planner nega 20000 qatorning uchdan birini (6667) kutdi: WHERE abs(amount - 500) < 10, haqiqatda 380 qator?"
     options:
-      - "abs funksiyasi indeks talab qiladi"
-      - "amount ustunida statistika yo'q"
-      - "Planner funksiyani bajarib ko'radi"
-      - "Ifoda ustida statistika yo'q, shuning uchun '<' operatori uchun default selectivity (1/3) ishlatiladi"
+      - "abs funksiyasi indeks talab qiladi, indekssiz uchdan bir olinadi"
+      - "amount ustunida statistika yo'q, chunki unga ANALYZE yetib bormagan"
+      - "Planner funksiyani tanlamada bajarib ko'rib, 1/3 natija olgan"
+      - "Ifoda statistikasi yo'q, '<' uchun default 1/3 ishlatiladi"
     answer: 3
     explain: "Ustun statistikasi ifodaning qiymatlarini tasvirlamaydi: abs(amount - 500) uchun MCV ham, histogram ham yo'q. Shuning uchun oprrest funksiyasi qattiq kodlangan default'ga qaytadi: tengsizlik uchun 1/3 (20000 / 3 = 6667). Yechim: ifodaga indeks yoki extended statistics (ifoda statistikasi), 55-dars."
   - q: "orders (20000 qator, customer_id uchun n_distinct = 1000) va customers (1000 qator, id noyob) join qilinadi: o.customer_id = c.id. Planner join'dan nechta qator kutadi?"
     options:
-      - "1000"
-      - "20000 * 1000 = 20 million"
-      - "20000: 20000 * 1000 * (1 / max(1000, 1000))"
-      - "1"
+      - "1000: kichik jadvaldagi qatorlar soni"
+      - "20 million: 20000 * 1000 (dekart)"
+      - "20000: 20000 * 1000 / max(1000, 1000)"
+      - "1: 20000 * 1000 / (20000 * 1000)"
     answer: 2
     explain: "Join selectivity tenglik uchun 1 / max(n_distinct1, n_distinct2) = 1/1000. Qatorlar soni: 20000 * 1000 * 0.001 = 20000. Har buyurtmaga aynan bitta mijoz mos keladi, demak natija buyurtmalar soniga teng, bu foreign key bog'lanishiga mos."
   - q: "Reja eski bo'lmasa ham, pastki tugunda baho 100 marta xato bo'lsa, yuqoridagi join tugunlari uchun nima kutiladi?"
     options:
-      - "Xato yuqoriga qarab o'zgarmaydi"
-      - "Xato yuqoriga uzatiladi va ko'pincha kattalashadi: noto'g'ri qator soni keyingi join'da yana ko'paytiriladi"
-      - "Xato kamayadi, chunki join qatorlarni filtrlaydi"
-      - "Planner xatoni o'zi tuzatadi"
+      - "Xato yuqoriga o'zgarmasdan o'tadi va 100 marta bo'lib qolaveradi"
+      - "Xato yuqoriga uzatiladi va keyingi join'larda ko'pincha yanada kattalashadi"
+      - "Xato kamayadi, chunki har bir join qatorlarning bir qismini filtrlaydi"
+      - "Planner bajarish vaqtida haqiqiy sonni ko'rib, yuqorini o'zi tuzatadi"
     answer: 1
     explain: "Join bahosi kirish qatorlar sonlariga ko'paytma sifatida bog'liq, shuning uchun pastdagi 100 baravar xato yuqoriga uzatiladi, bir necha xato ko'payishi mumkin. Shu sababli birinchi navbatda eng pastdagi xato tugunni topish kerak (51-dars)."
   - q: "EXPLAIN ANALYZE da tugun rows=1 (kutilgan) va actual rows=50000 ko'rsatdi. Birinchi tekshirish nima bo'lishi kerak?"
     options:
-      - "Shartdagi ustunlar bog'liqmi, shart ifodami yoki statistika eskirganmi: pg_stats va oxirgi ANALYZE ni ko'rish"
-      - "work_mem ni oshirish"
-      - "random_page_cost ni kamaytirish"
-      - "Jadvalni VACUUM FULL qilish"
+      - "Bog'liq ustunlar, ifoda yoki eskirgan statistika bor-yo'qligini"
+      - "work_mem yetarlimi: uni oshirib, qator bahosi tuzalishini kutish"
+      - "random_page_cost'ni kamaytirib, baho to'g'rilanishini ko'rish"
+      - "Jadvalni VACUUM FULL qilib, bloat bahoni buzayotganini bilish"
     answer: 0
     explain: "Baho xatosi cost parametrlari yoki xotira sozlamasi bilan emas, statistika va selectivity bilan bog'liq. Sabablar: bog'liq ustunlar (AND), ifoda (default selectivity), eskirgan ANALYZE yoki MCV'ga sig'magan qiymat. Parametrlarni tuzatish xato bahoni yashiradi, ildizni emas."
 task:

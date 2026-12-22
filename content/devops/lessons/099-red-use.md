@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "Jamoa ikki narsani kuzatmoqchi: (1) `ingest-api` ning HTTP endpoint'lari, (2) `ingest-api` ishlatadigan PostgreSQL connection pool. Qaysi metod qayerga mos?"
     options:
-      - "Ikkalasiga RED, chunki hamma narsa so'rov bilan ishlaydi"
-      - "Ikkalasiga USE, chunki hamma narsa resurs"
-      - "(1) uchun RED: rate, errors, duration; (2) uchun USE: pool'dagi band ulanishlar ulushi (utilization), ulanish kutayotgan so'rovlar (saturation), ulanish xatolari (errors)"
-      - "(1) uchun USE, (2) uchun RED"
+      - "Ikkalasiga RED: endpoint ham, pool ham so'rovlarga xizmat qiladi, shuning uchun rate, errors, duration yetarli"
+      - "Ikkalasiga USE: endpoint ham, pool ham CPU sarflaydigan resurs, demak utilization, saturation, errors o'lchanadi"
+      - "Endpoint'larga RED (rate, errors, duration), pool'ga esa USE (utilization, saturation, errors), chunki pool resurs"
+      - "Endpoint'larga USE (utilization, saturation, errors), pool'ga RED (rate, errors, duration), chunki pool so'rov oladi"
     answer: 2
     explain: "RED servis tashqaridan qanday ko'rinishini (foydalanuvchi tajribasi) o'lchaydi, USE esa resursning ichki holatini (nima cheklayapti). Pool - resurs: uning saturation'i navbatdagi kutish bilan o'lchanadi. Ikkala metod bir-birini to'ldiradi: RED 'foydalanuvchi og'riyaptimi', USE 'sabab qayerda'."
   - q: "Servis xatolarining ko'p qismi bazaga ulanolmasdan darhol 500 qaytaradi (2 ms). Xatolar ulushi 2% dan 40% ga o'sdi, lekin dashboard'dagi o'rtacha latency kamaydi. Nega va nima qilish kerak?"
     options:
-      - "Tez xatolar o'rtachani tushiradi; latency'ni status bo'yicha ajratib (muvaffaqiyatli va xato so'rovlar alohida) o'lchash kerak, xato ulushi esa alohida signal"
-      - "Bu normal: o'rtacha latency kamaysa servis yaxshilangan"
-      - "Prometheus histogram xato so'rovlarni o'lchamaydi"
-      - "Latency faqat 2xx so'rovlar uchun ma'noga ega, xatolarni hisobga olmaslik kerak"
+      - "Tez xatolar o'rtachani tushiradi; latency'ni status bo'yicha ajratib, xato ulushini alohida kuzatish kerak"
+      - "Bu normal holat: o'rtacha latency kamaygani servis tezlashganini bildiradi, xato ulushini esa baza jamoasi alohida kuzatishi kerak"
+      - "Prometheus histogram xato bilan tugagan so'rovlarni o'lchamaydi, shuning uchun 500'lar uchun alohida summary metrika qo'shish kerak"
+      - "Latency faqat 2xx so'rovlar uchun ma'noga ega: xato so'rovlar latency'sini yig'ishni to'xtatib, faqat ularning sonini sanash kerak"
     answer: 0
     explain: "SRE kitobi xato so'rovlar latency'sini alohida kuzatishni tavsiya qiladi: tez 500 muvaffaqiyatli so'rovlar sekinlashganini yashirishi mumkin. Shuning uchun histogram'da `status` label'i bor va p99 uchun `status!~\"5..\"` ajratiladi. Xatolar ulushi esa o'z navbatida errors signali: ikkalasiga alohida qarang."
   - q: "`POST /devices/:id/points` handler'i 10 ms kutadi, kodi o'zgarmagan. Lekin bir soatdan beri uning p50'si 15 ms dan 63 ms ga, o'tkazuvchanligi 1633 dan 36 so'rov/s'ga tushdi, xatolar yo'q. Eng ehtimol sabab va uni tasdiqlaydigan metrika?"
     options:
-      - "Baza sekinlashgan: `pg_stat_activity` ni qarang"
-      - "Pod'lar yetmaydi: HPA'ni oshiring, boshqa narsa tekshirish shart emas"
-      - "Tarmoq paketlari yo'qolmoqda: `node_network_receive_drop_total`"
-      - "Boshqa kod event loop'ni band qilyapti; `nodejs_eventloop_utilization` 1 ga yaqin va `nodejs_eventloop_lag_p99_seconds` o'sgan bo'lsa tasdiqlanadi"
+      - "Baza sekinlashib, so'rovlar ulanish kutyapti; `pg_stat_activity` dagi faol so'rovlar bilan tasdiqlanadi"
+      - "Pod'lar yetmay, CPU limit'ga urilyapti; HPA'ni oshirish bilan boshqa tekshiruvsiz hal bo'ladi"
+      - "Tarmoqda paketlar yo'qolib, qayta yuborilyapti; `node_network_receive_drop_total` bilan tasdiqlanadi"
+      - "Boshqa kod event loop'ni band qilyapti; event loop utilization va lag metrikalari o'sgani buni tasdiqlaydi"
     answer: 3
     explain: "Node.js'da JavaScript bitta oqimda bajariladi. Biror route 80 ms davomida CPU ishi qilsa, loop shu vaqtda boshqa so'rovlarni qabul qila olmaydi: ularning latency'si o'sadi, o'tkazuvchanlik tushadi, xato esa bo'lmaydi. Aynan shu laboratoriya natijasi. Pod qo'shish yengillashtiradi, lekin sababni (bloklovchi kod) tuzatmaydi."
   - q: "Pod 1 CPU limit bilan ishlayapti. `rate(process_cpu_seconds_total[5m])` 0.9 ni ko'rsatadi, node'da 4 yadro bor. Bu qanday o'qiladi?"
     options:
-      - "Node'ning 4 yadrosidan 22.5% ishlatilgan, ortiq resurs bor"
-      - "Jarayon sekundiga 0.9 CPU-soniya sarflayapti, ya'ni 1 yadroli limitning 90% i: utilization yuqori, saturation (throttling) ni ham tekshirish kerak"
-      - "CPU bo'yicha muammo yo'q, chunki qiymat 1 dan kichik"
-      - "Bu qiymat so'rovlar soni, CPU emas"
+      - "Node'ning 4 yadrosidan taxminan 22% band, demak pod'da hali katta zaxira bor"
+      - "Limit'ning taxminan 90% i ishlatilyapti, throttling'ni ham tekshirish kerak"
+      - "Qiymat 1 dan kichik, demak limit'ga yetilmagan va CPU bo'yicha tekshiradigan narsa yo'q"
+      - "Jarayonda sekundiga o'rtacha 0.9 ta so'rov CPU navbatida kutyapti, bu past yuklama"
     answer: 1
     explain: "`process_cpu_seconds_total` jarayon sarflagan CPU-soniyalar counter'i; uning rate'i jarayon o'rtacha nechta yadro ishlatayotganini beradi (0.9 yadro). Pod limit'iga nisbat 90% (56-darsda limit va throttling). Node'ning umumiy yadrolariga nisbat bu pod uchun ahamiyatsiz, chunki limit uni 1 yadro bilan cheklaydi."
   - q: "Ilovada `http_requests_total` counter'i va `http_request_duration_seconds` histogram'i bor, ikkalasi bir xil label'lar bilan. RED'ning Rate va Errors uchun alohida counter kerakmi?"
     options:
-      - "Ha, histogram'da so'rovlar soni saqlanmaydi"
-      - "Yo'q: histogram'ning `_count` qatori so'rovlar sonini beradi, shuning uchun bitta histogram Rate, Errors (status label'i bilan) va Duration'ni qoplaydi"
-      - "Yo'q, lekin faqat summary ishlatilsa"
-      - "Ha, chunki `_count` faqat xatosiz so'rovlarni sanaydi"
+      - "Ha, chunki histogram faqat davomiyliklar taqsimotini saqlaydi, so'rovlar sonini emas"
+      - "Yo'q: histogram'ning `_count` qatori so'rovlar sonini status bo'yicha ham beradi"
+      - "Yo'q, lekin buning uchun histogram o'rniga summary ishlatish kerak, chunki `_count` faqat unda bor"
+      - "Ha, chunki histogram'ning `_count` qatori faqat xatosiz tugagan so'rovlarni sanaydi"
     answer: 1
     explain: "Histogram har kuzatuvda `_count` ni bittaga oshiradi, `status` label'i bo'lsa xato ulushi ham shundan hisoblanadi. Alohida counter ortiqcha qatorlar va ikki joyda yangilash xatosi manbai. Cheklov: bucket'lar soni qatorlarni ko'paytiradi (98-dars), shuning uchun label'larni (route, method, status) kam tuting."
   - q: "Servis CPU'si 70% da, lekin p99 latency allaqachon SLO'dan oshgan. SRE kitobining saturation haqidagi fikriga ko'ra buni qanday tushuntirish mumkin?"
     options:
-      - "Prometheus noto'g'ri o'lchayapti"
-      - "Metrika xato: 70% ishlatilish latency'ga ta'sir qilmaydi"
-      - "Ko'p tizim 100% utilization'ga yetmasdan oldin sekinlashadi, chunki so'rovlar navbat hosil qila boshlaydi; shuning uchun utilization emas, saturation (navbat, lag) o'lchanadi"
-      - "70% hali kam, latency faqat 100% dan keyin o'sadi"
+      - "Prometheus CPU'ni kech o'lchaydi, shuning uchun haqiqiy ishlatilish aslida 100% ga yetgan bo'ladi"
+      - "70% ishlatilish latency'ga ta'sir qilolmaydi, demak latency metrikasining o'zi noto'g'ri yig'ilgan"
+      - "Tizimlar 100% ga yetmasdan sekinlashadi: navbat hosil bo'ladi, shuning uchun saturation o'lchanadi"
+      - "CPU'da navbat faqat 100% dan keyin paydo bo'ladi, demak sabab albatta tashqi servisda"
     answer: 2
     explain: "Navbat nazariyasi: ishlatilish oshgan sari kutish vaqti chiziqli emas, keskin o'sadi. SRE kitobi ham ko'p tizim to'liq yuklanishdan oldin degradatsiya qilishini ta'kidlaydi. Saturation signali (event loop lag, navbat uzunligi, in-flight so'rovlar) utilization'dan oldin ogohlantiradi."
   - q: "`nodejs_eventloop_lag_p99_seconds` o'lchanayotgan ilovada minimal lag doim 0.0096 s atrofida, loop bo'sh paytda ham. Bu nimani anglatadi?"
     options:
-      - "Ilovada doimiy 10 ms bloklovchi kod bor"
-      - "Prometheus scrape interval'i 10 ms"
-      - "Node.js'ning GC pauzalari doim 10 ms"
-      - "Bu o'lchash aniqligi: loop kechikishi `monitorEventLoopDelay` bilan 10 ms resolution'da namunalanadi, shuning uchun bo'sh loop ham shu qiymatni ko'rsatadi; ahamiyatli bo'lgani undan ancha yuqori qiymatlar"
+      - "Ilovada doimiy ravishda taxminan 10 ms bloklaydigan kod bor va uni topib olib tashlash kerak"
+      - "Prometheus har scrape'da loop'ni taxminan 10 ms to'xtatib turadi, shu vaqt metrikaga tushadi"
+      - "Node.js GC pauzalari doim kamida 10 ms davom etadi, shuning uchun p99 undan pastga tushmaydi"
+      - "Bu o'lchash resolution'i (10 ms): bo'sh loop ham shu qiymatni ko'rsatadi, muammo emas"
     answer: 3
     explain: "prom-client event loop kechikishini perf_hooks.monitorEventLoopDelay bilan oladi, resolution default 10 ms (`eventLoopMonitoringPrecision`). Namuna taymeri 10 ms ga qo'yilgani uchun bo'sh loopda ham shu qiymat atrofida chiqadi. Real signal: p99 ning 100-300 ms ga o'sishi, bu laboratoriyada 0.3 s gacha ko'rindi."
 task:

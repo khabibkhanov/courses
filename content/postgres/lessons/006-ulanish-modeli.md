@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Nega PostgreSQL har klient ulanishi uchun alohida OS jarayoni (backend) ochadi va buning asosiy narxi nima?"
     options:
-      - "Sessiya holati diskda saqlanadi va har so'rovda yuklanadi; narxi: har so'rovdan keyin qo'shimcha disk o'qish"
-      - "Postmaster har ulanishga fork bilan yangi backend ochadi: sessiya o'z xotira maydonida yashaydi, umumiy holat shared memory'da; narxi: har ulanish jarayon, lokal xotira va ProcArray hamda qulf jadvalidagi o'rinni egallaydi, shuning uchun max_connections cheklangan"
-      - "Chunki backend har so'rovdan keyin yo'q bo'lib, keyingi so'rovga yangi jarayon ochiladi; narxi: har so'rovda fork"
-      - "Postmaster so'rovlarni o'zi bajaradi, backend faqat natijani yuboradi; narxi: postmaster bitta yadroga bog'langan"
+      - "Sessiya holati diskda saqlanib, har so'rovda yuklanadi; narxi: har so'rovga qo'shimcha disk o'qish"
+      - "Sessiya o'z jarayon xotirasida yashaydi; narxi: har ulanish xotira va slot egallaydi"
+      - "Backend so'rovdan keyin tugab, keyingisiga yangisi ochiladi; narxi: har bir so'rovda fork xarajati"
+      - "Postmaster so'rovni o'zi bajarib, backend natijani uzatadi; narxi: postmaster bitta yadroga bog'liq"
     answer: 1
     explain: "Backend sessiya davomida yashaydi: klient ulanishni yopmaguncha (yoki uzmaguncha) o'sha jarayon unga xizmat qiladi. Fork oddiy va mustaqil xotira beradi, lekin jarayon, lokal kesh'lar va shared memory'dagi o'rin (ProcArray, MaxBackends bo'yicha o'lchangan qulf jadvali) har ulanishga to'lanadi. Hujjat ham xotira tanqisligida max_connections ni kamaytirib, tashqi pooler ishlatishni tavsiya qiladi."
   - q: "Ilova transaction rejimidagi pooler orqali ishlaydi. Klient 1 `SET statement_timeout = '1s'` buyrug'ini autocommit'da bajardi, keyin klient 2 shu pooler orqali `SHOW statement_timeout` so'radi va `1s` ni ko'rdi. Nega?"
     options:
-      - "PostgreSQL SET qiymatini barcha sessiyalarga tarqatadi"
-      - "Klient 2 superuser bo'lgani uchun"
-      - "Pooler PostgreSQL'ning statement_timeout parametrini global qiladi"
-      - "SET sessiya (backend) holati: u server ulanishiga yopishadi. Transaction pooler bu ulanishni tranzaksiyalar orasida boshqa klientga beradi va uni tozalamasa, holat 'sizib o'tadi'"
+      - "PostgreSQL SET qiymatini shared memory orqali boshqa hamma ochiq sessiyalarga ham tarqatadi"
+      - "Klient 2 superuser bo'lib ulangan, superuser esa boshqa sessiyalarning sozlamalarini meros oladi"
+      - "Pooler SET buyrug'ini ushlab, uni `ALTER SYSTEM` kabi butun server uchun global qiymatga aylantiradi"
+      - "SET qiymati shu server backend'ida qolgan, pooler esa o'sha ulanishni klient 2 ga bergan"
     answer: 3
     explain: "SET faqat joriy backend'ga ta'sir qiladi. Transaction pooling'da klient va server ulanishi o'rtasida bog'lanish faqat tranzaksiya davomida bo'ladi, shuning uchun sessiya holatiga tayanish xavfli: bir klientning qiymati ikkinchisiga o'tishi yoki yo'qolishi mumkin. Xavfsiz yo'l: SET LOCAL bilan tranzaksiya ichida o'rnatish yoki qiymatni rolga yoki bazaga ALTER ROLE / ALTER DATABASE bilan berish (7-darsda)."
   - q: "Kengaytirilgan so'rov protokolida klient Parse, Bind, Execute yubordi va Sync bilan tugatdi. Server siklni qaysi xabar bilan yopadi va u klientga nimani bildiradi?"
@@ -38,34 +38,34 @@ quiz:
     explain: "Hujjatga ko'ra ReadyForQuery backend yangi so'rov sikli uchun tayyor bo'lganda yuboriladi va bir bayt holat belgisini olib yuradi: I (bo'sh, tranzaksiya yo'q), T (tranzaksiya blokida), E (xatolik bo'lgan blokda). CommandComplete esa har bajarilgan buyruq uchun alohida keladi, BackendKeyData faqat ulanish boshida va bekor qilish (cancel) uchun, ParameterStatus esa parametr o'zgargandagina."
   - q: "`max_connections = 100`, `superuser_reserved_connections = 3`, `reserved_connections = 0`. Oddiy (superuser bo'lmagan va pg_use_reserved_connections roli yo'q) rollar bir vaqtda nechta ulanish ocha oladi?"
     options:
-      - "100: zaxira slotlar oddiy rollarga ham ochiq"
-      - "103: zaxira slotlar max_connections ustiga qo'shiladi"
-      - "97: zaxira slotlar oddiy rollar uchun yopiladi, ular max_connections dan ajratib qo'yilgan"
-      - "3: faqat zaxira slotlar oddiy rollar uchun"
+      - "100: zaxira slotlar bo'sh tursa, oddiy rollar ham ulardan foydalana oladi"
+      - "103: uchta zaxira slot max_connections ustiga alohida qo'shib beriladi"
+      - "97: zaxira slotlar max_connections ichidan ajratilgan"
+      - "3: superuser_reserved_connections oddiy rollar ulushini belgilaydi"
     answer: 2
     explain: "Hujjatga ko'ra faol ulanishlar soni max_connections - superuser_reserved_connections ga yetganda yangi ulanishlar faqat superuser'larga ruxsat etiladi. reserved_connections ham xuddi shunday, lekin pg_use_reserved_connections roli uchun. Umumiy ulanishlar soni max_connections dan oshmaydi. Shuning uchun ilova ulanish byudjeti 97, 100 emas (autovacuum va fon worker'lar bu hisobga kirmaydi: ularga alohida slotlar ajratilgan)."
   - q: "`prepare q(int) as select $1 + 1`, keyin `discard all`, keyin `execute q(1)` xato berdi: prepared statement 'q' does not exist. Bu transaction pooling uchun qanday saboq beradi?"
     options:
-      - "DISCARD ALL faqat tranzaksiya ichida ishlaydi va statement'ni o'chiradi, shuning uchun pooler hech narsaga ta'sir qilmaydi"
-      - "Prepared statement sessiya (backend) ichida yashaydi va boshqa sessiyalarga ko'rinmaydi. Pooler klientni boshqa server ulanishiga o'tkazsa, u yerda statement yo'q; pooler uni qayta yaratmasa, ilova xato oladi"
-      - "Prepared statement faqat bitta so'rovga yashaydi, shuning uchun u hech qachon ishlatilmaydi"
-      - "Statement'ni PostgreSQL global keshda saqlaydi va faqat DISCARD ALL uni o'chiradi"
+      - "DISCARD ALL tranzaksiya ichidagi obyektlarga tegadi, shuning uchun pooler buni sezmaydi"
+      - "Prepared statement bitta backend ichida yashaydi: boshqa server ulanishida u yo'q bo'ladi"
+      - "Prepared statement bitta so'rovgacha yashaydi, shuning uchun uni pooler bilan ishlatib bo'lmaydi"
+      - "PostgreSQL statement'ni global keshda saqlaydi: DISCARD ALL uni hamma sessiyadan o'chiradi"
     answer: 1
     explain: "Hujjatga ko'ra prepared statement va portal faqat sessiya ichida mavjud, sessiyalar bo'yicha ulashilmaydi. DISCARD ALL sessiyani boshlang'ich holatga qaytaradi (DEALLOCATE ALL, RESET ALL, CLOSE ALL, UNLISTEN, advisory lock'larni bo'shatish, temp jadvallarni o'chirish). Pooler server ulanishini tozalagani yoki klientni boshqa ulanishga o'tkazgani prepared statement'larga tayangan ilovani buzadi; pooler yechimlari 93-darsda."
   - q: "Transaction rejimidagi pooler 20 ta server ulanishi bilan 500 ta klientga qanday xizmat qila oladi?"
     options:
-      - "Server ulanishi klientga faqat tranzaksiya davomida beriladi; klientlar ko'p vaqt kutadi yoki ilova ichida ish qiladi, shuning uchun bir vaqtda faol tranzaksiyalar soni 500 dan ancha kam"
-      - "Pooler so'rovlar natijasini keshlaydi va ma'lumotlar bazasiga murojaat qilmaydi"
-      - "Pooler PostgreSQL ichida thread'lar ochadi va ular bitta backend'ga ulanadi"
-      - "20 ta ulanish yetarli bo'lishi uchun pooler har klientning so'rovlarini bitta yirik so'rovga birlashtiradi"
+      - "Server ulanishi klientga tranzaksiya davomida beriladi, faol tranzaksiyalar esa oz"
+      - "Pooler so'rov natijalarini keshlaydi, shuning uchun ko'p klient so'rovi bazaga umuman yetmaydi"
+      - "Pooler PostgreSQL ichida 500 ta thread ochib, ularni 20 ta umumiy backend ustida aylantiradi"
+      - "Pooler bir necha klientning so'rovlarini bitta yirik so'rovga birlashtirib, bazaga yuboradi"
     answer: 0
     explain: "Foydali ish faqat tranzaksiya ichida bajariladi. Ko'p klient so'rovlar orasida ilova kodida yoki tarmoqda bo'ladi, shu paytda server ulanishi bo'sh turishi o'rniga boshqa klientga beriladi. Natija: PostgreSQL'da oz backend va ProcArray'da oz o'rin. Cheklov: 'idle in transaction' klient server ulanishini band qiladi (28-darsda), shuning uchun tranzaksiyani qisqa ushlash zarur."
   - q: "Ulanish byudjetini hisoblashda qaysi xato eng ko'p uchraydi?"
     options:
-      - "max_connections ni superuser_reserved_connections ga qo'shish"
-      - "Pool hajmini max_connections ning o'ziga teng qilib qo'yish: ilovalar sonidan qat'i nazar xavfsiz"
-      - "Autovacuum worker'lar sonini ham ilova ulanishlariga qo'shib, byudjetni ikki baravar kamaytirish"
-      - "Faqat bitta ilova nusxasi (instance) pool hajmini hisoblash va nusxalar sonini unutish: 8 nusxa x 10 ulanish = 80, 10 emas"
+      - "max_connections ustiga superuser_reserved_connections slotlarini qo'shib hisoblash"
+      - "Pool hajmini max_connections ga teng qo'yish: ilova nusxalari sonidan qat'i nazar xavfsiz"
+      - "Autovacuum worker'larni ham ilova ulanishi deb sanab, byudjetni ikki baravar kamaytirish"
+      - "Bitta instance pool'ini hisoblab, nusxalar sonini unutish: 8 nusxa x 10 ulanish = 80"
     answer: 3
     explain: "Ilova ulanishlari instansiyalar soni x pool hajmi ko'rinishida ko'payadi; rolling deploy paytida eski va yangi nusxa bir vaqtda ishlaydi, shuning uchun byudjetda zaxira kerak. Darsdagi mashq aynan shu hisobni qiladi: foydalanish mumkin bo'lgan slotlar (max_connections minus zaxira slotlar) va so'ralgan ulanishlar (instance x pool_size)."
 task:

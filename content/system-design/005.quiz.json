@@ -16,10 +16,10 @@
     {
       "q": "Servis boshqa servisga har bir so'rov uchun yangi TCP ulanish ochib, o'zi yopadi. Yuklama oshganda 'cannot assign requested address' xatolari paydo bo'ldi. Sababi?",
       "options": [
-        "Server tomonda xotira tugagan",
-        "Klient tomonda TIME-WAIT soketlari to'planib, ephemeral portlar tugagan",
-        "DNS ishlamayapti",
-        "Congestion control yo'qolishni aniqlagan"
+        "Server tomonda xotira tugagan, shuning uchun u yangi ulanishlarni qabul qilmaydi",
+        "Klientda TIME-WAIT soketlar to'planib, ephemeral portlar tugagan",
+        "Server nomini aniqlaydigan DNS yuklama ostida javob bermay qolgan",
+        "Congestion control paket yo'qolishini aniqlab, yangi ulanishlarni to'xtatgan"
       ],
       "answer": 1,
       "why": "Yopishni boshlagan tomon TIME-WAIT da qoladi. Ko'p qisqa ulanishlar portlarni band qiladi. Yechim - connection pool va keep-alive."
@@ -27,10 +27,10 @@
     {
       "q": "Treker TCP orqali nuqtani yubordi va TCP ACK oldi, shundan keyin nuqtani buferdan o'chirdi. Server ilovasi parse qilishdan oldin qulagan. Nima bo'ladi?",
       "options": [
-        "Nuqta saqlangan, chunki TCP ACK kelgan",
-        "Nuqta yo'qoladi: TCP ACK faqat server yadrosi olganini bildiradi, ilova saqlaganini emas",
-        "TCP avtomatik qayta yuboradi",
-        "Server qayta ishga tushganda yadro buferdan tiklaydi"
+        "Nuqta saqlangan: TCP ACK server ilovasi uni qabul qilib yozganini bildiradi",
+        "Nuqta yo'qoladi: TCP ACK yadro olganini bildiradi, ilova saqlaganini emas",
+        "Nuqta saqlanadi: TCP o'qilmagan ma'lumotni treker dan o'zi qayta yuboradi",
+        "Nuqta saqlanadi: server qayta turganda yadro uni eski buferdan tiklaydi"
       ],
       "answer": 1,
       "why": "End-to-end kafolat uchun ilova darajasidagi tasdiq kerak: nuqta navbat yoki bazaga yozilgandan keyin."
@@ -38,10 +38,10 @@
     {
       "q": "HTTP/2 da 20 ta so'rov bitta TCP ulanishda multiplekslangan. Bitta paket yo'qoldi. Nima bo'ladi?",
       "options": [
-        "Faqat o'sha paket tegishli so'rov kechikadi",
-        "Qayta yuborilguncha barcha oqimlar kutadi, chunki TCP tartibli yetkazadi (head-of-line blocking)",
-        "Ulanish uziladi",
-        "Hech narsa, HTTP/2 yo'qolishni o'zi tuzatadi"
+        "Faqat yo'qolgan paket tegishli so'rov kechikadi, qolgan 19 tasi davom etadi",
+        "Barcha oqimlar qayta yuborishni kutib qoladi: TCP da head-of-line blocking",
+        "Ulanish uziladi va 20 ta so'rovning hammasini yangi ulanishda qaytarish kerak",
+        "Hech narsa: HTTP/2 freym qatlami yo'qolgan paketni TCP siz o'zi tiklaydi"
       ],
       "answer": 1,
       "why": "TCP bayt oqimida bo'shliq bo'lsa, keyingi ma'lumot ilovaga berilmaydi. QUIC buni har bir oqim uchun alohida tartib bilan hal qiladi."
@@ -49,10 +49,10 @@
     {
       "q": "Flow control va congestion control ning farqi qaysi?",
       "options": [
-        "Ular bir xil mexanizm",
-        "Flow control qabul qiluvchi buferini himoya qiladi (rwnd), congestion control tarmoqni himoya qiladi (cwnd)",
-        "Flow control faqat UDP da, congestion control faqat TCP da",
-        "Congestion control qabul qiluvchi tomonidan boshqariladi"
+        "Ular bir mexanizmning ikki nomi: ikkalasi ham bitta umumiy oynani boshqaradi",
+        "Flow control qabul qiluvchini (rwnd), congestion control tarmoqni (cwnd) asraydi",
+        "Flow control tarmoqni (cwnd), congestion control esa qabul qiluvchini (rwnd) asraydi",
+        "Congestion oynasini qabul qiluvchi o'zi hisoblab, har bir ACK ichida e'lon qiladi"
       ],
       "answer": 1,
       "why": "Yuborilgan, lekin tasdiqlanmagan ma'lumot min(rwnd, cwnd) bilan cheklanadi."
@@ -60,10 +60,10 @@
     {
       "q": "BBR ning yo'qolishga asoslangan algoritmlardan (Reno, CUBIC) asosiy farqi nima?",
       "options": [
-        "BBR paket yo'qolishini e'tiborsiz qoldiradi va cheksiz tezlikda yuboradi",
-        "BBR bottleneck bandwidth va minimal RTT ni o'lchab, router buferlarini to'ldirmasdan tezlikni tanlaydi",
-        "BBR faqat UDP uchun",
-        "BBR handshake ni olib tashlaydi"
+        "BBR paket yo'qolishini butunlay e'tiborsiz qoldirib, cheklovsiz tezlikda yuboradi",
+        "BBR bottleneck bandwidth va minimal RTT ni o'lchab, buferni to'ldirmaslikka intiladi",
+        "BBR yo'qolishni kutmaydi, har bir ACK da oynani router buferi to'lguncha ikkilantiradi",
+        "BBR UDP ustida ishlaydi va tasdiqsiz yuborgani uchun yo'qolishga sezgir emas"
       ],
       "answer": 1,
       "why": "Yo'qolishga asoslangan algoritmlar bufer to'lguncha tezlashadi va navbat hosil qiladi; BBR tarmoq modelini o'lchab, navbatni kichik ushlaydi."
@@ -71,10 +71,10 @@
     {
       "q": "TCP Fast Open bilan SYN ichida qaysi so'rovni yuborish xavfli?",
       "options": [
-        "GET /status",
-        "TLS ClientHello",
-        "Idempotentlik himoyasisiz POST /payments",
-        "DNS so'rovi"
+        "Server holatini o'qiydigan GET /status so'rovi",
+        "TLS sessiyasini boshlovchi ClientHello xabari",
+        "Idempotentlik himoyasisiz POST /payments so'rovi",
+        "Domen nomini so'raydigan oddiy DNS so'rovi"
       ],
       "answer": 2,
       "why": "SYN dagi ma'lumot kamdan-kam hollarda ikki marta yetkazilishi mumkin. RFC 7413 idempotent bo'lmagan so'rovlarni SYN da yubormaslikni talab qiladi."
@@ -82,10 +82,10 @@
     {
       "q": "Mobil operator NAT i bo'sh TCP ulanishni 5 daqiqada unutadi. Linux TCP keepalive standart taymeri 2 soat. Treker uchun eng to'g'ri yechim qaysi?",
       "options": [
-        "Hech narsa qilmaslik, TCP o'zi hal qiladi",
-        "Ilova darajasida NAT timeout dan qisqaroq heartbeat yuborish va server tomonda jim ulanishlarni aniqlash",
-        "UDP ga o'tish NAT muammosini to'liq hal qiladi",
-        "Har bir nuqta uchun yangi ulanish ochish"
+        "Hech narsa qilmaslik: TCP uzilgan NAT binding ni o'zi sezib, uni qayta tiklaydi",
+        "NAT timeout dan qisqa heartbeat yuborish va serverda jim ulanishni aniqlash",
+        "UDP ga o'tish: u ulanishsiz bo'lgani uchun NAT muammosi butunlay yo'qoladi",
+        "Har bir nuqta uchun yangi TCP ulanish ochib, ma'lumot yuborilgach darhol yopish"
       ],
       "answer": 1,
       "why": "Heartbeat NAT binding ni yangilab turadi va server o'lik ulanishlarni tez aniqlaydi. UDP da NAT binding odatda yanada tez eskiradi."
@@ -93,10 +93,10 @@
     {
       "q": "Joylashuvni real vaqtda xaritada ko'rsatish uchun UDP ni tanlashning eng kuchli argumenti qaysi?",
       "options": [
-        "UDP TCP dan har doim tezroq va ishonchliroq",
-        "Eskirgan joylashuvni kutish keraksiz: yo'qolgan paketni qayta yuborish va HOL blocking o'rniga keyingi yangi nuqtani ishlatish mumkin",
-        "UDP congestion control ni avtomatik qiladi",
-        "UDP NAT dan yaxshiroq o'tadi"
+        "UDP har qanday sharoitda TCP dan tezroq va paketlarni ishonchliroq yetkazadi",
+        "Eski nuqtani kutish shart emas: HOL blocking siz keyingi yangi nuqta ishlatiladi",
+        "UDP congestion control ni o'zi bajaradi, ilova tezlikni nazorat qilishi shart emas",
+        "UDP mobil NAT dan TCP ga qaraganda osonroq o'tadi va binding uzoqroq saqlanadi"
       ],
       "answer": 1,
       "why": "Real vaqt ma'lumotida yangi nuqta eskisini almashtiradi. Lekin har bir o'qish muhim bo'lgan ma'lumot (masalan, yoqilg'i) uchun ilova ishonchlilikni o'zi qilishi kerak bo'ladi."
