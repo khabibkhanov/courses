@@ -185,7 +185,7 @@ NIST SP 800-86 qabul qiluvchi tashuvchi toza va manbadan sig'imliroq bo'lishini 
 
 ### Cloud va virtual muhit
 
-Zamonaviy infratuzilmada ko'p "disk" jismoniy emas. VM uchun hypervisor yoki provayder snapshot'i olinadi, keyin undan alohida, ajratilgan tahlil muhitida disk yaratiladi. Bu yerda ham qoidalar o'zgarmaydi: snapshot identifikatori va vaqti yoziladi, unga kirish cheklanadi, tahlil nusxada bo'ladi. Farqi shundaki, write blocker o'rnini ruxsatlar bosadi: snapshot'ni o'zgartirish yoki o'chirish huquqi ko'pchilikda bo'lmasligi kerak. Xotira esa snapshot'ga odatda kirmaydi, shuning uchun uni alohida rejalang.
+Zamonaviy infratuzilmada ko'p "disk" jismoniy emas. VM uchun hypervisor yoki provayder snapshot'i olinadi, keyin undan alohida, ajratilgan tahlil muhitida disk yaratiladi. Bu yerda ham qoidalar o'zgarmaydi: snapshot identifikatori va vaqti yoziladi, unga kirish cheklanadi, tahlil nusxada bo'ladi. Farqi shundaki, write blocker o'rnini ruxsatlar bosadi: snapshot'ni o'zgartirish yoki o'chirish huquqi ko'pchilikda bo'lmasligi kerak. Cloud disk snapshot'iga xotira kirmaydi (ayrim hypervisor'lar VM xotirasini ham saqlay oladi), shuning uchun uni alohida rejalang.
 
 ### Natijani o'qish
 
@@ -315,7 +315,7 @@ check("kesilgan nusxa", () => { const r = run(d2.slice(0, 3000), [{ name: "boshi
 
 **"Hash mos" degan xulosani kengaytirmang.** Image asl diskka mosligini ko'rsatadi, disk ichidagi vaqtlar va loglar rostligini emas.
 
-**Ortiqcha yig'ish.** Hodisaga aloqasiz xodim shaxsiy fayllari bo'lgan butun diskni saqlash muddat va kirish cheklovisiz saqlanmasin (20-dars).
+**Ortiqcha yig'ish.** Hodisaga aloqasi yo'q shaxsiy fayllar ham tushgan to'liq disk nusxasi muddatsiz va kirish cheklovisiz saqlanmasin (20-dars).
 
 ## Amalda nima qilish kerak
 

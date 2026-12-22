@@ -184,7 +184,7 @@ Navbat tartibi ham muhim: r3 resurs cheklangani uchun hodisalarni kelish tartibi
 Alert: A1, 03:07 mahalliy, www
 Ko'rilgan: deploy uchun 203.0.113.20 dan parol qabul qilingan
 Tekshirilgan: auth.log, shu manba bo'yicha barcha yozuvlar, aktiv reyestri
-Qaror: true positive, eskalatsiya 03:19 (egasi javob bermadi)
+Qaror: true positive, eskalatsiya 03:19 (egasi boshqa kanal orqali rad etdi)
 Ochiq savol: kirishdan keyin qanday buyruqlar bajarilgan
 ```
 
@@ -255,7 +255,7 @@ A3: xabarda 'invalid user' bor, ya'ni 'akkaunt buzilgan'
 
 A1 da bitta tashqi manbadan 141 yozuv va bitta muvaffaqiyat. A2 da to'rt mahalliy `sudo`, manba IP yo'q, birinchisi crown jewel `db01` da. A3 da uch urinish, birorta muvaffaqiyat yo'q. E'tibor bering: A2 ning aktivi eng muhim, lekin bu uni eng xavfli qilmaydi. Muhimlik navbat tartibiga ta'sir qiladi, hukmga emas.
 
-Endi savollarga javob berildi deb olamiz. A2 da egasi rejali deploy'ni tasdiqladi, A1 da tasdiqlay olmadi:
+Endi savollarga javob berildi deb olamiz. A2 da egasi rejali deploy'ni tasdiqladi, A1 da egasi bu kirish o'ziniki emasligini aytdi:
 
 ```soc run
 const cases = [

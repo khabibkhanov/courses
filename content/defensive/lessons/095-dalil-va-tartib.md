@@ -329,7 +329,7 @@ check("bo'sh jurnal", () => auditCustody([]).length === 0);
 
 **Hash'ni ishonch o'rniga qo'ymang.** Hujumchi log manbasida yozuvni yig'ishdan oldin o'zgartirgan bo'lsa, hash uni "toza" tamg'alaydi. Manbani boshqa mustaqil manba bilan solishtiring.
 
-**O'zingizga vakolat bermagan tizimni yig'mang.** Xodimning shaxsiy telefoni, provayder serveri yoki mijoz tizimi - boshqa egalik va boshqa huquqiy tartib. Yurist va rahbariyatdan yozma ruxsat oling.
+**Vakolatingiz bo'lmagan tizimdan dalil yig'mang.** Xodimning shaxsiy telefoni, provayder serveri yoki mijoz tizimi - boshqa egalik va boshqa huquqiy tartib. Yurist va rahbariyatdan yozma ruxsat oling.
 
 **Custody jurnalini "keyin to'ldiramiz" demang.** Xotiradan tiklangan yozuv kuchsiz. Uzilish bo'lsa, eski yozuvni tahrirlamay, sababini yangi yozuv bilan qo'shing.
 

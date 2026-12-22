@@ -138,6 +138,12 @@ Yangi kalit yana `app01` dagi faylga yozilmasin. Sir qayerda turishini shu bosqi
 
 Uchta fayl, bitta yoqilgan service va root huquqiga ega bo'lgan sessiya. Ajratish yangi ulanishni kesadi, lekin service ishlab turaveradi. Root bo'lgan sessiyadan keyin "topilgan uchta faylni o'chirdik" degan tozalash ishonch bermaydi: ko'rmagan narsangizni o'chira olmaysiz. Shuning uchun tartib: dalil (xotira, disk, loglar), keyin toza image'dan qayta qurish. `authorized_keys` faylida qonuniy deploy kaliti ham bo'lishi kerak, chunki `mon01` dan `publickey` kirishlar ishlaydi; uni ko'r-ko'rona o'chirmang.
 
+### Bir vaqtda yoki ketma-ket
+
+Containment amallarini birin-ketin, orasida soatlab tanaffus bilan bajarish hujumchiga qolgan yo'llarni ishlatish imkonini beradi. Shuning uchun bog'langan amallar bitta oynada, oldindan kelishilgan ro'yxat bo'yicha qilinadi: `app01` ajratiladi, `deploy` ning parol bilan kirishi yopiladi, `www` dan `app01:22` yo'li to'siladi, begona cloud kaliti Inactive qilinadi. Ro'yxatda har qatorning bajaruvchisi, tasdiqlovchisi va tekshiruvi bo'ladi. Muhokama buzilgan bo'lishi mumkin bo'lgan serverlar va akkauntlardan tashqaridagi kanalda olib boriladi (83-dars).
+
+`deploy` akkauntini butunlay o'chirish ham variant, lekin u rejali deploy'ni to'xtatadi: hodisa paytida ham 4-mart kuni `mon01` dan deploy va xizmat restarti bo'lgan. Bu restart qonuniy ko'rinsa ham, hisobotda qayd etiladi: persistence yozilgan hostda xizmat qayta ishga tushgan. Qarorni platforma jamoasi bilan qabul qiling: deploy'ni vaqtincha muzlatish ko'pincha akkauntni o'chirishdan arzon.
+
 ## Misol: qarorni tekshirish
 
 > **Ta'lim maqsadida.** Buzilgan server, persistence yozuvlari va sizgan cloud kaliti bu yerda sintetik ma'lumot sifatida berilgan. Bunday amalni ruxsatsiz bajarish Jinoyat kodeksining 278-2 (Kompyuter axborotidan ruxsatsiz foydalanish) yoki 278-4 (Kompyuter axborotini modifikatsiyalashtirish) moddasi doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
@@ -198,7 +204,7 @@ const plan = soc.ir.recovery([
 for (const s of plan) console.log(`${s.id.padEnd(15)} ${s.start}-${s.end} soat, RTO ${s.rto}: ${s.met ? "yetadi" : "YETMAYDI"}`);
 
 const b = soc.ir.cleanBackup([{ at: "2026-03-02T01:00:00Z", verified: true }, { at: "2026-03-03T01:00:00Z", verified: false }, { at: "2026-03-04T01:00:00Z", verified: true }], "2026-03-03T22:06:32Z", "2026-03-05T10:00:00Z");
-console.log("toza nusxa:", b);
+console.log("toza nusxa:", b?.at, "| yo'qotiladigan oraliq (soat):", b?.lossHours);
 ```
 
 ```text
@@ -215,7 +221,7 @@ cloud-kalitlar  0-2 soat, RTO 4: yetadi
 ci              2-4 soat, RTO 8: yetadi
 app01           4-10 soat, RTO 8: YETMAYDI
 www             10-13 soat, RTO 24: yetadi
-toza nusxa: { at: '2026-03-02T01:00:00Z', lossHours: 81 }
+toza nusxa: 2026-03-02T01:00:00Z | yo'qotiladigan oraliq (soat): 81
 ```
 
 Birinchi satr shoshilinch tartibning xatosini ko'rsatadi: deaktivatsiyadan oldin CloudTrail yozuvlarini saqlamaslik va yaratilgan narsalarni aniqlamasdan tozalash. Playbook tasdiq talab qiladigan qadamda kutadi: `deactivate` va `cleanup` avtomatik bajarilmaydi (93-dars).
@@ -246,7 +252,7 @@ check("capstone ehtiyojlari yopiladi", () => covers(cheapest(all), all));
 check("dalil yo'qotadigan yoki qaytmas amal yo'q", () => cheapest(all).length > 0 && cheapest(all).every((i) => act(i).lost.length === 0 && act(i).reversible));
 check("faqat login uchun eng yengil amal", () => cheapest(["login"]).length === 1 && total(cheapest(["login"])) === 1);
 check("kalit va sessiya birga", () => covers(cheapest(["key", "session"]), ["key", "session"]) && total(cheapest(["key", "session"])) === 3);
-check("yopib bo'lmaydigan ehtiyojga bo'sh javob", () => cheapest(["encryption" as Need, "session", "key", "persistence"]).length === 0);
+check("uch amal yetmasa bo'sh javob", () => cheapest(["encryption" as Need, "session", "key", "persistence", "login"]).length === 0);
 ```
 
 To'g'ri javobni o'qing: u `suspend-vm` ni tanlaydi, chunki persistence'ni yopadigan, dalilni saqlaydigan va qaytarsa bo'ladigan yagona amal shu. Lekin u `app01` xizmatini to'xtatadi. Model narxi bilan biznes narxi bir emas, shuning uchun natija tavsiya, buyruq emas.
@@ -264,6 +270,16 @@ kuzatuv: 14 kun davomida 115-darsdagi yangi qoidalar faol, kunlik ko'rib chiqish
 ```
 
 14 kun tashkilot tanlaydigan qiymat.
+
+### Qarorni yozib qoldiring
+
+Containment qarori keyin albatta muhokama qilinadi: "nega ajratdingiz" yoki "nega kutdingiz". Shuning uchun har qaror bir necha satr bilan yoziladi: qaysi faktlarga tayanildi, qanday variantlar ko'rildi, nega shunisi tanlandi, kim tasdiqladi va qaysi belgida qayta ko'riladi. Masalan: "CI uzilishi qabul qilindi, chunki begona manzildan chaqiruvlar o'sha kalit bilan qilingan; yangi kalit CI'da sinovdan o'tgach yopiladi". Bunday yozuv qarorni natijaga qarab emas, o'sha paytdagi ma'lumotga qarab baholash imkonini beradi (94-dars).
+
+### Containment'dan keyin kuzatuv
+
+Amal bajarilgani uning ishlaganini bildirmaydi. Containment'dan keyin kamida shu savollar loglardan tekshiriladi: `203.0.113.20` va `203.0.113.50` dan yangi urinishlar rad etilyaptimi; `deploy` uchun parol bilan kirish qayta paydo bo'ldimi; `zaxira-admin` yoki boshqa identity yangi manzildan chaqiruv qilyaptimi; ajratilgan `app01` dan tashqi ulanish urinishlari bormi. Yangi belgi chiqsa, scoping qayta ochiladi: bu muvaffaqiyatsizlik emas, iterativ jarayonning davomi (85-dars). Bloklangan manzillarga tayanib qolmang, chunki manzil oson almashadi; akkaunt va xatti-harakat bo'yicha kuzatuv uzoqroq ishlaydi.
+
+Kuzatuv muddati va mas'uli ham hodisa kartasiga yoziladi. Smena almashganda ochiq tekshiruvlar og'zaki emas, ro'yxat bilan topshiriladi (6-dars).
 
 ## Qachon qo'llamaslik kerak
 

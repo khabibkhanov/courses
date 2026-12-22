@@ -33,11 +33,11 @@ quiz:
   - q: "Faylning access time bir oy oldingi. Fayl shu oy o'qilmaganini bildiradimi?"
     options:
       - "Ha, atime har o'qishda yangilanadi"
-      - "Yo'q: relatime, noatime yoki NTFS kechikishi sabab atime yangilanmasligi mumkin"
+      - "Yo'q: noatime, NTFS'da o'chirilgan last access yoki vaqtning o'zgartirilgani sabab o'qish atime'da ko'rinmasligi mumkin"
       - "Ha, lekin faqat Linux'da"
       - "Yo'q, atime umuman ishlamaydi"
     answer: 1
-    explain: "Linux'da default relatime, ayrim tizimlarda noatime; NTFS access time yangilanishini kechiktiradi. atime 'o'qilmagan' ni isbotlamaydi."
+    explain: "noatime bilan mount qilingan tizimda yoki last access o'chirilgan NTFS'da o'qish iz qoldirmaydi, atime'ni o'zgartirish ham mumkin. relatime bir kundan eski atime'ni keyingi o'qishda yangilaydi, shuning uchun avval siyosat tekshiriladi. atime yakka o'zi 'o'qilmagan' ni isbotlamaydi."
   - q: "Ikki fayl nanosekundda ham bir xil vaqt bilan. Keyingi to'g'ri qadam?"
     options:
       - "Ikkalasini zararli deb o'chirish"
@@ -61,7 +61,7 @@ quiz:
       - "Yo'q: crtime/btime stat() da qaytmaydi, statx yoki forensik vosita kerak, ba'zi fayl tizimlarida esa umuman yo'q"
       - "Yo'q, ext4 hech qanday vaqt saqlamaydi"
     answer: 2
-    explain: "man inode(7): btime stat tuzilmasida yo'q, statx da bor; ko'p Linux fayl tizimida qo'llanmaydi. ctime status o'zgarishi, yaratilish emas."
+    explain: "man inode(7): btime stat tuzilmasida yo'q, statx da bor; ayrim fayl tizimlari uni saqlamaydi. ctime status o'zgarishi, yaratilish emas."
 task:
   title: "Vaqt belgilarini baholang"
   prompt: |
@@ -132,15 +132,15 @@ Fayl tizimida bir faylda bir nechta vaqt bor. Forensik amaliyotda ular **MACB** 
 | `st_mtime` | Mazmun o'zgarganda (masalan yozish, `truncate`) | Egasi yoki mode o'zgarishi buni yangilamaydi |
 | `st_ctime` | Yozish yoki inode ma'lumoti (egasi, guruh, link soni, mode) o'zgarganda | "Yaratilgan" emas |
 | `st_atime` | O'qilganda | `noatime`, `relatime` va boshqa sozlamalar cheklaydi |
-| `btime` | Fayl yaratilganda, keyin o'zgarmaydi | `stat()` qaytarmaydi, `statx` kerak; ko'p fayl tizimida yo'q |
+| `btime` | Fayl yaratilganda, keyin o'zgarmaydi | `stat()` qaytarmaydi, `statx` kerak; ayrim fayl tizimlarida yo'q |
 
 ext4 inode'da yaratilish vaqti (`crtime`) va o'chirilish vaqti (`dtime`) ham bor; `crtime` oddiy `stat()` da ko'rinmaydi. Qo'shimcha maydonlar nanosekund aniqlik beradi (man sahifasi ext4 uchun 2.6.23 yadrodan).
 
-`mount(8)` bo'yicha yadro 2.6.30 dan beri default `relatime`: access time faqat oldingisi mtime yoki ctime'dan eski bo'lsa yangilanadi. `noatime` esa umuman yangilamaydi. Shuning uchun atime "o'qilmagan" degan xulosaga asos bo'lmaydi.
+`mount(8)` bo'yicha yadro 2.6.30 dan beri default `relatime`: access time oldingisi mtime yoki ctime'dan yangi bo'lmasa yoki bir kundan eski bo'lsa yangilanadi. Demak bir kun ichidagi takroriy o'qishlar ko'rinmasligi mumkin. `noatime` esa umuman yangilamaydi. Shuning uchun atime yakka o'zi "o'qilmagan" degan xulosaga asos bo'lmaydi.
 
 ### NTFS
 
-Windows vaqtlari **FILETIME** ko'rinishida: 1601-01-01 UTC dan 100 nanosekundlik birliklar soni. NTFS ularni UTC'da saqlaydi, FAT esa mahalliy vaqtda va aniqligi pastroq (yaratilish 10 ms, yozish 2 soniya, access faqat kun). NTFS access time yangilanishini bir soatgacha kechiktirishi mumkin.
+Windows vaqtlari **FILETIME** ko'rinishida: 1601-01-01 UTC dan 100 nanosekundlik birliklar soni. NTFS ularni UTC'da saqlaydi, FAT esa mahalliy vaqtda va aniqligi pastroq (yaratilish 10 ms, yozish 2 soniya, access faqat kun). NTFS access time yangilanishini bir soatgacha kechiktirishi mumkin, `NtfsDisableLastAccessUpdate` sozlamasi bilan esa bu yangilanish o'chirilgan bo'lishi ham mumkin.
 
 NTFS'ning MFT yozuvida vaqt ikki joyda turadi: `$STANDARD_INFORMATION` (`$SI`) va `$FILE_NAME` (`$FN`). Explorer va oddiy vositalar `$SI` ni ko'rsatadi.
 

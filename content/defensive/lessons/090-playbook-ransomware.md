@@ -30,11 +30,11 @@ quiz:
     explain: "Buzilish shifrlashdan ancha oldin boshlanadi. Keyingi nusxadan olingan tizim hujumchi qoldirgan narsani qaytarishi mumkin."
   - q: "Rahbar: \"To'lasak tez tiklanamiz\". SOC tahlilchisining javobi?"
     options:
-      - "Ha, to'lov kalitni kafolatlaydi"
       - "Bu SOC qarori emas; CISA to'lovni tavsiya qilmaydi, u ochishni ham, ma'lumot chiqmasligini ham kafolatlamaydi. Qaror rahbariyat va legalda, SOC fakt beradi"
+      - "Ha, to'lov kalitni kafolatlaydi"
       - "SOC to'lovni o'zi amalga oshiradi"
       - "Javob bermaslik kerak"
-    answer: 1
+    answer: 0
     explain: "Tahlilchining hissasi: qamrov, zaxira holati, dalil. To'lov huquqiy va sanksiya xavfiga ega rahbariyat qarori."
   - q: "Tiklash tartibida domen kontroller va ma'lumotlar bazasi birinchi bo'lishining sababi?"
     options:
@@ -47,10 +47,10 @@ quiz:
   - q: "Hamma shifrlangan hostni tikladingiz, lekin kirish yo'li topilmagan. Nima qilasiz?"
     options:
       - "Xizmatlarni ochib, keyin qaraysiz"
-      - "Kirish yo'li va persistence topilmaguncha tarmoqqa qaytarishni ehtiyot bilan, segmentda va kuchaytirilgan kuzatuv bilan cheklaysiz"
       - "Antivirus yangilansa yetarli"
+      - "Kirish yo'li va persistence topilmaguncha tarmoqqa qaytarishni ehtiyot bilan, segmentda va kuchaytirilgan kuzatuv bilan cheklaysiz"
       - "Parolni o'zgartirmaslik ham mumkin"
-    answer: 1
+    answer: 2
     explain: "Ildiz sabab yopilmasa, tiklangan muhit yana buziladi. Tiklash va tergov parallel, lekin ochish mezoni bor."
 task:
   title: "Tiklash nuqtasini tanlash"
@@ -177,6 +177,14 @@ Kuzatuvda yana belgi chiqsa, bu eski hodisaning davomi: karta qayta ochiladi, qa
 
 CISA va hamkor tashkilotlar to'lovni tavsiya qilmaydi: u ma'lumot ochilishini ham, tizimlar xavfsiz bo'lishini ham, ma'lumot e'lon qilinmasligini ham kafolatlamaydi va AQSh sanksiyalari kontekstida huquqiy xavf tug'dirishi mumkin. Bu SOC tahlilchisining qarori emas. SOC beradigani: nima shifrlangani, zaxiradan nima tiklanadi va qancha vaqt oladi, ma'lumot chiqqaniga dalil bormi. Qaror rahbariyat va legalda, O'zbekistondagi majburiyatlar 2-darsdagi jadvalda.
 
+### Shifrlangan ma'lumot va tashqi yordam
+
+Shifrlangan disk va fayllarni, to'lov xatini va hujumchi qoldirgan yozuvlarni o'chirmang: ular oilani aniqlash, tahlil va keyinchalik ehtimoliy tiklash vositasi uchun kerak bo'lishi mumkin. Shifrlash tizimining dalil nusxasini saqlab, ustida emas, alohida muhitda ishlang. Tashqi mutaxassis yoki huquq-tartibot organi jalb qilinsa, ularga beriladigan narsalar ro'yxati (namuna, loglar, timeline, qilingan amallar) oldindan tayyorlanadi va kim bergani yoziladi.
+
+Zararli dastur namunasini umumiy ommaviy xizmatga yuklash hodisani oshkor qilishi mumkin (60-darsdagi sandbox maxfiyligi). Bu qaror ham incident commander va legal bilan.
+
+Tahlilchilar charchoqini hisobga oling. Ransomware javobi ko'p kun davom etadi: smenalar, dam olish va topshirish rejasi birinchi kundan tuziladi, aks holda uchinchi kechada eng qimmat xatolar qilinadi.
+
 ## Misol: birinchi belgidan tiklash jadvaligacha
 
 > **Ta'lim maqsadida.** Ransomware shifrlashi va u bilan bog'liq yon harakat bu yerda faqat himoyachi ko'radigan sintetik log sifatida berilgan. Bunday amalni bajarish Jinoyat kodeksining 278-4-moddasi (Kompyuter axborotini modifikatsiyalashtirish) va 278-6-moddasi (Zarar keltiruvchi dasturlar) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
@@ -258,6 +266,10 @@ check("tekshirilmagan nusxa rad etiladi", () => pickBackup([B("2026-03-02T01:00:
 check("tartibsiz ro'yxatda ham eng yangi toza", () => pickBackup([B("2026-03-02T10:00:00Z"), B("2026-03-02T19:00:00Z"), B("2026-02-27T01:00:00Z")], limit) === "2026-03-02T19:00:00Z");
 check("teng vaqt ham toza emas", () => pickBackup([B(limit)], limit) === null);
 ```
+
+### Birinchi soatdagi tipik xatolar
+
+Amalda tiklashni eng ko'p qiyinlashtiradigan narsa hujumchi emas, shoshilgan javob. Buzilgan hostga domen administratori bilan kirib tekshirish imtiyozli credentialni xavf ostida qoldiradi: tergov uchun alohida, cheklangan akkaunt tayyor bo'lsin. Zaxira serverini "tezroq tiklash uchun" buzilgan tarmoqqa ulash nusxani ham yo'qotishi mumkin. Shifrlangan hostni qayta o'rnatib yuborish kirish yo'li haqidagi yagona dalilni o'chiradi. Jamoaning hammasi bitta ishga yopishib, qolgan subnetlarni hech kim kuzatmasligi ham uchraydi: incident commander rollarni ochiq taqsimlaydi, kim tarqalishni kuzatishi, kim zaxira bilan ishlashi va kim yozuv yuritishi aytiladi.
 
 ## Qachon qo'llamaslik kerak
 

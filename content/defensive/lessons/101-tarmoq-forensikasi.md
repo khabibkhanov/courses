@@ -212,7 +212,7 @@ flowchart LR
 
 ## Misol: yuklangan narsani tiklash
 
-> **Ta'lim maqsadida.** Phishing yuklab olish izi bu yerda faqat himoyachi ko'radigan sintetik paketlar sifatida berilgan. Trafik yozuvi parol va shaxsiy xabarni o'z ichiga olishi mumkin: uni faqat tizim egasi bergan vakolat va zarur hajm doirasida yozing va o'qing (O'RQ-547, 10 va 19-moddalar, kurs talqini). Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Phishing yuklab olish izi bu yerda sintetik paketlar sifatida berilgan; trafikni faqat vakolat doirasida yozing (O'RQ-547, 10 va 19-moddalar). Uni ruxsatsiz o'qish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 ### Ikki obyekt bitta ulanishda
 

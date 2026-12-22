@@ -30,19 +30,19 @@ quiz:
     explain: "Keng ta'sirli amal ko'pincha noto'g'ri qoida yoki noto'g'ri ma'lumot belgisi. Chegara odamni aralashtiradi."
   - q: "Qaysi amalni to'liq avtomatlashtirish eng xavfsiz?"
     options:
-      - "Serverni qayta o'rnatish"
       - "Alert'ga geolokatsiya, aktiv egasi va oldingi alertlarni qo'shish (enrichment)"
+      - "Serverni qayta o'rnatish"
       - "Rahbar akkauntini o'chirish"
       - "Zaxira nusxalarini o'chirish"
-    answer: 1
+    answer: 0
     explain: "Enrichment faqat o'qiydi va qaytarib bo'ladigan. Qolganlari ta'sirli yoki qaytmas."
   - q: "Playbook avtomatik ravishda IP'ni bloklaydi. Bloklangan IP ofisning NAT manzili bo'lib chiqdi. Nima yetishmagan?"
     options:
       - "Tezroq bloklash"
-      - "Istisno ro'yxati va aktiv konteksti tekshiruvi, hamda muddatli bloklash va qaytarish yo'li"
-      - "Ko'proq IP bloklash"
       - "Hech narsa"
-    answer: 1
+      - "Ko'proq IP bloklash"
+      - "Istisno ro'yxati va aktiv konteksti tekshiruvi, hamda muddatli bloklash va qaytarish yo'li"
+    answer: 3
     explain: "Avtomatika amaldan oldin kontekstni tekshirishi, amal muddatli va qaytariladigan bo'lishi kerak."
   - q: "Playbook qadami muvaffaqiyatsiz tugadi. Keyingi qadamlar haqida to'g'ri yondashuv?"
     options:
@@ -142,7 +142,7 @@ Playbook dasturiy kod: versiyalanadi, ko'rib chiqiladi, sinov muhitida `dry-run`
 
 ### Standartlar
 
-**CACAO** (Collaborative Automated Course of Action Operations) 2.0 - OASIS Committee Specification: playbook'ni mashina o'qiydigan shaklda yozish. Workflow qadam turlari orasida `action`, `parallel`, shartli va takroriy qadamlar bor, qadam muvaffaqiyatsizligi uchun alohida yo'l (`on_failure`) ko'rsatiladi. **OpenC2** esa bitta himoya buyrug'ini vosita ishlab chiqaruvchidan mustaqil ifodalaydi: majburiy `Action` va `Target`, ixtiyoriy argumentlar va `Actuator` (buyruqni bajaruvchi), zarur bo'lsa buyruq identifikatori. CACAO oqimni, OpenC2 bitta amalni tasvirlaydi. Mahsulotingiz ularni qo'llashini tekshiring: qo'llamasa ham, tuzilma savollari (qaysi amal, qaysi nishon, muddat, javob) foydali.
+**CACAO** (Collaborative Automated Course of Action Operations) 2.0 - OASIS Committee Specification: playbook'ni mashina o'qiydigan shaklda yozish. Workflow qadam turlari orasida parallel, shartli va takroriy qadamlar hamda boshqa playbook'ni chaqirish bor, qadam muvaffaqiyatsizligi uchun alohida yo'l (`on_failure`) ko'rsatiladi. **OpenC2** esa bitta himoya buyrug'ini vosita ishlab chiqaruvchidan mustaqil ifodalaydi: majburiy `Action` va `Target`, ixtiyoriy argumentlar va `Actuator` (buyruqni bajaruvchi), zarur bo'lsa buyruq identifikatori. CACAO oqimni, OpenC2 bitta amalni tasvirlaydi. Mahsulotingiz ularni qo'llashini tekshiring: qo'llamasa ham, tuzilma savollari (qaysi amal, qaysi nishon, muddat, javob) foydali.
 
 ### Avtomatlashtirishga nimadan boshlash
 
@@ -152,7 +152,7 @@ Foydani faqat tejalgan daqiqalar bilan o'lchamang. Bitta avtomatlashtirilgan qad
 
 ### Kirish ma'lumotiga ishonch
 
-Playbook ko'pincha tashqi ma'lumotga tayanadi: xat mavzusi, fayl nomi, foydalanuvchi nomi, URL. Bularni hujumchi yozishi mumkin. Shuning uchun qiymatni buyruq satriga yoki so'rovga qo'shib yubormang, ruxsat etilgan format bo'yicha tekshiring, va "nishon" sifatida faqat o'z reyestringizda bor obyektni qabul qiling. Aks holda avtomatika begona buyruqni sizning huquqingiz bilan bajaradigan vositaga aylanadi. Shu sabab LLM yordamchisi bilan triage qilinganda ham (108-dars) amal chiqarish qoidasi alohida va odam nazoratida qoladi.
+Playbook ko'pincha tashqi ma'lumotga tayanadi: xat mavzusi, fayl nomi, foydalanuvchi nomi, URL. Bularni hujumchi yozishi mumkin. Shuning uchun qiymatni buyruq satriga yoki so'rovga qo'shib yubormang, ruxsat etilgan format bo'yicha tekshiring, va "nishon" sifatida faqat o'z reyestringizda bor obyektni qabul qiling. Aks holda avtomatika begona buyruqni sizning huquqingiz bilan bajaradigan vositaga aylanadi. Shu sabab LLM yordamchisi bilan triage qilinganda ham (109-dars) amal chiqarish qoidasi alohida va odam nazoratida qoladi.
 
 Xuddi shunday, avtomatik boyitish natijasi eskirgan bo'lishi mumkin: aktiv egasi almashgan, DHCP manzili boshqa qurilmaga o'tgan. Tasdiq oynasida ma'lumotning qachon olinganini ko'rsating.
 
@@ -229,6 +229,25 @@ check("muhim aktiv tasdiq", () => gate({ ...base, criticality: "critical" }) ===
 check("nishonlar chegarasi", () => gate({ ...base, targets: 5 }) === "auto" && gate({ ...base, targets: 6 }) === "approval");
 check("past ishonch tasdiq", () => gate({ ...base, confidence: "low" }) === "approval");
 ```
+
+### Playbook'ni ko'rib chiqishda savollar
+
+Yangi avtomatik qadamni qabul qilishdan oldin kod ko'rigiga o'xshash ko'rik o'tkaziladi. Savollar ro'yxati qisqa va har biriga yozma javob beriladi:
+
+1. Qadam ikki marta ishlasa natija o'zgaradimi?
+2. Yarim yo'lda to'xtasa, tizim qaysi holatda qoladi va buni kim ko'radi?
+3. Noto'g'ri nishon berilsa, eng yomon oqibat nima?
+4. Qaytarish amali bormi va u sinalganmi?
+5. Qadam qaysi huquq bilan ishlaydi, shu huquq boshqa nimaga yetadi?
+6. API javob bermasa yoki limitga urilsa, qancha kutadi va qachon odamni chaqiradi?
+
+Sinov uchun yaxshi usul - `dry-run`: playbook haqiqiy alertlarda ishlaydi, lekin amalni bajarmay, "nima qilgan bo'lardim" deb yozadi. Bir necha hafta natija tahlilchi qarori bilan solishtiriladi. Farqlar qoida yoki darvozaning kamchiligini ko'rsatadi. Mos kelish yetarli bo'lgandan keyin avval eng kichik nishon guruhida yoqiladi, keyin kengaytiriladi. Bosqichma-bosqich joylashtirish oddiy dasturiy ta'minotdagidek: xato kichik guruhda ko'rinadi.
+
+Avtomatik yopish alohida ehtiyot talab qiladi. Alertni mashina yopsa, noto'g'ri yopilgan hodisani hech kim ko'rmaydi. Shuning uchun avtomatik yopilganlarning tasodifiy namunasini odam muntazam tekshiradi va topilgan xatolar qoidaga qaytariladi. Yopish sababi har holatda yozuvda qoladi, shunda keyin qaysi qoida nechta alertni yopganini sanash mumkin.
+
+### Misol: dispetcher akkaunti
+
+Muammodagi holatni darvoza bilan qayta ko'ring. Qoida shubhali kirishni ko'rdi, ishonch past (VPN manzili o'zgargan bo'lishi mumkin), nishonlar ko'p va ular orasida ish vaqtidagi dispetcherlar bor. Bunday kirish bilan akkaunt o'chirish tasdiqsiz o'tmasligi kerak. Avtomatika o'rniga quyidagini qiladi: kirishlarni boyitadi, egasidan boshqa kanal orqali tasdiq so'raydi, bir nechta nishon bir vaqtda chiqsa bitta umumiy alert ochadi va sababni (provayder manzili o'zgarishi) tekshirishni taklif qiladi. Ko'p o'xshash alert birga kelishi hujum belgisi ham, muhit o'zgarishi belgisi ham bo'lishi mumkin, va buni farqlash odam ishi.
 
 ## Qachon qo'llamaslik kerak
 

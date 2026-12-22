@@ -197,7 +197,7 @@ Kod qo'yish uchun tahlilchi ketma-ket uch savolni beradi. Birinchi savol manbaga
 
 Jadvaldagi harf va raqamlar misol, standartning o'zi ularni qarorga bog'lamaydi. Har tashkilot o'z "kod bo'yicha harakat" jadvalini yozadi va uni yiliga bir marta FP tajribasi bo'yicha tekshiradi.
 
-Baho o'zgaradi. Bugun F6 bo'lgan xabar ertaga hamkor tasdig'i bilan C2 ga aylanishi, B2 xabar esa manba o'zi tuzatgach 5 ga tushishi mumkin. Shuning uchun baho yozuvida tarix saqlanadi: kim, qachon, nega o'zgartirdi. Eski bahoni o'chirib yangisini yozsangiz, qaror nega qabul qilinganini keyin tiklab bo'lmaydi.
+Baho o'zgaradi. Bugun F6 bo'lgan xabar ertaga hamkor tasdig'i bilan C2 bahosiga (C manba, 2 ma'lumot) ko'tarilishi, B2 xabar esa manba o'zi tuzatgach 5 ga tushishi mumkin. Shuning uchun baho yozuvida tarix saqlanadi: kim, qachon, nega o'zgartirdi. Eski bahoni o'chirib yangisini yozsangiz, qaror nega qabul qilinganini keyin tiklab bo'lmaydi.
 
 ### TLP amalda uchraydigan savollar
 

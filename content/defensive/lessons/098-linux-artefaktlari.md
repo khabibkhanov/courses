@@ -150,6 +150,8 @@ Man sahifasi ikki ogohlantirish beradi: format mashinaga bog'liq va boshqa foyda
 
 `lastlog` har foydalanuvchining oxirgi kirishini saqlaydi. `lastlog(8)` uni sparse fayl deb ta'riflaydi va aylantirmaslikni aytadi: katta UID'lar bo'lsa `ls -l` haqiqiy hajmdan ancha katta son ko'rsatadi.
 
+Distributiv versiyasini ham tekshiring. Bu formatlar 2038-yil muammosiga ega, shuning uchun Debian 13 `last`, `lastb` va `lastlog` buyruqlarini olib tashlagan: o'rniga alohida o'rnatiladigan `wtmpdb` va `lastlog2` paketlari taklif qilinadi. Bunday serverda klassik fayl yo'qligi yoki eskirib qolgani o'zi shubhali belgi emas, login tarixi journal va markaziy logdan olinadi.
+
 ### Shell tarixi
 
 Bash tarixni default `~/.bash_history` da saqlaydi (`HISTFILE`). Muhim nozikliklar:

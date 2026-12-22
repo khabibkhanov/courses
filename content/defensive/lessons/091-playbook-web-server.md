@@ -261,6 +261,16 @@ check("boshqa kengaytma hisobga olinmaydi", () => suspects([R("/a.png", 200, "19
 check("yo'llar saralangan", () => suspects([R("/z.php", 200, "192.0.2.1"), R("/b.php", 201, "192.0.2.1")], good).map((x) => x.path).join() === "/b.php,/z.php");
 ```
 
+### Hodisa kartasiga nima yoziladi
+
+Web server hodisasida karta keyingi odam uchun to'liq bo'lsin: birinchi ko'rilgan so'rov vaqti va manbasi, topilgan fayllarning yo'li va hash'i, bola process'lar ro'yxati, qaysi sirlar almashtirildi va qaysilari hali yo'q, kirish yo'li aniqlanganmi yoki gipotezami, qayta deploy qilingan image versiyasi. "Kirish yo'li aniqlanmadi" ham to'liq natija, faqat u kuzatuv muddatini uzaytiradi va xizmat egasiga qabul qilinadigan qoldiq xavf sifatida aytiladi. Alert qoidasi shu hodisadan yaxshilansa (masalan yangi bola process turi), o'zgarish detection backlog'iga kiradi va test namunasi bilan saqlanadi (35-dars).
+
+Yana bir savol kartaga kiradi: bu server orqali mijoz ma'lumoti o'qilishi mumkinmidi. Javob "ha" yoki "aniqlab bo'lmaydi" bo'lsa, 88-darsdagi xabar berish qarori ochiladi va kim qaror qilgani qayd etiladi.
+
+### Server egasi bilan ishlash
+
+Containment qarorini SOC yolg'iz qabul qilmaydi. Ilova egasi xizmat to'xtashining narxini, muqobil yo'lni (zaxira nusxa, texnik ishlar sahifasi, yozishni o'chirib o'qishni qoldirish) va qaysi integratsiyalar uzilishini biladi. Unga dalil aniq ko'rsatiladi: qaysi so'rov, qaysi process, qaysi vaqtda. "Diagnostika qilayotgandir" degan taxmin esa tekshiriladigan savolga aylantiriladi: kim, qaysi akkauntdan, qaysi o'zgarish so'rovi bo'yicha? Tasdiqlangan javob bo'lmasa, faollik ruxsatsiz deb ko'riladi va bu qaror kartaga yoziladi.
+
 ## Qachon qo'llamaslik kerak
 
 **Har bola processga playbook ishga tushirmang.** Ba'zi ilovalar rasm yoki hujjat qayta ishlash uchun tashqi utilita chaqiradi. Ota, bola va argumentni baseline bilan solishtiring va ilova egasidan so'rang.

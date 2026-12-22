@@ -338,7 +338,7 @@ Jadvaldagi har qator qoida o'zgarganda qayta yurgiziladi. Sinov namunalari sifat
 
 ## Qachon qo'llamaslik kerak
 
-**Xatti-harakatni fayl qoidasi bilan almashtirmang.** Diskda faylsiz ishlaydigan yoki qonuniy vositalardan foydalanadigan faoliyatni YARA ko'rmaydi; bu jarayon va log qoidalari ishi (15-dars).
+**Xatti-harakatni fayl qoidasi bilan almashtirmang.** Diskda fayl qoldirmaydigan yoki qonuniy vositalardan foydalanadigan faoliyatni YARA ko'rmaydi; bu jarayon va log qoidalari ishi (15-dars).
 
 **Siqilgan, shifrlangan yoki o'ralgan tarkibga umid qilmang.** Qoida faqat o'ziga berilgan baytlarni ko'radi. Arxiv ichini yoki xotirani ko'rish uchun vosita va jarayon qo'llab-quvvatlashi kerak.
 

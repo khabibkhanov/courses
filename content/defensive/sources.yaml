@@ -1626,7 +1626,7 @@ swgde-reports:
   author: "SWGDE"
   year: 2018
   kind: docs
-  url: https://www.swgde.org/documents/published-complete-listing/
+  url: https://www.swgde.org/wp-content/uploads/2023/11/2018-11-20-SWGDE-Requirements-for-Report-Writin.pdf
 cisa-bod-26-04:
   title: "BOD 26-04: Prioritizing Security Updates Based on Risk"
   author: "CISA"
@@ -1885,3 +1885,15 @@ ms-app-consent-policies:
   year: 2026
   kind: docs
   url: https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-app-consent-policies
+sigmahq-filters-docs:
+  title: "Sigma Filters"
+  author: "SigmaHQ"
+  year: 2026
+  kind: docs
+  url: https://github.com/SigmaHQ/sigmahq.github.io/blob/main/docs/meta/filters.md
+pysigma-filters:
+  title: "pySigma: sigma/filters.py"
+  author: "SigmaHQ"
+  year: 2026
+  kind: docs
+  url: https://github.com/SigmaHQ/pySigma/blob/main/sigma/filters.py

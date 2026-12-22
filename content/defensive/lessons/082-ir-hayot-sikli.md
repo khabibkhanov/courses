@@ -128,7 +128,7 @@ task:
 
 ## Muammo
 
-Seshanba tongida Avtopark MChJ'ning `www` serverida tashqaridan parol bilan kirilgani aniqlandi. Jamoa "IR jarayoni bor" deydi: devorda to'rt katakli doira osilgan, Preparation, Detection and Analysis, Containment Eradication and Recovery, Post-Incident Activity. Tushga yaqin manba bloklandi va kartaga "containment bajarildi" deb yozildi. Bir soatdan keyin serverda begona SSH kaliti topildi. Doiraga qarasak, endi qayerdamiz: orqaga qaytdikmi yoki jarayon buzildimi?
+Seshanba tongida Avtopark MChJ'ning `www` serverida tashqaridan parol bilan kirilgani aniqlandi. Jamoa "IR jarayoni bor" deydi: devorda to'rt katakli doira osilgan, Preparation, Detection and Analysis, Containment Eradication and Recovery, Post-Incident Activity. Yarim soatcha ichida manba bloklandi va kartaga "containment bajarildi" deb yozildi. Bir soatdan keyin serverda begona SSH kaliti topildi. Doiraga qarasak, endi qayerdamiz: orqaga qaytdikmi yoki jarayon buzildimi?
 
 Ikkinchi savol bundan muhimroq. Tergov uch hafta davom etsa, birinchi kuni ko'rilgan kamchilik (SSH'da parol bilan kirish yoqiq) qachon tuzatiladi: uch haftadan keyingi "saboqlar" majlisidami? Modelni chiziq yoki doira deb o'ylash shu xatoga olib keladi.
 

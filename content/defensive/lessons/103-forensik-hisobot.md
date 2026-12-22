@@ -258,7 +258,7 @@ Shaxs va niyat haqidagi gaplar ayniqsa xavfli: log akkauntni ko'rsatadi, klaviat
 
 ## Misol: hisobotni tekshirish
 
-> **Ta'lim maqsadida.** Parol tanlash va kirish izi bu yerda faqat himoyachi ko'radigan sintetik log sifatida berilgan; hisobot xodim akkaunti haqidagi shaxsga doir ma'lumotni o'z ichiga olishi mumkin, uni faqat vakolat va zarur hajm doirasida yozing (O'RQ-547, 10 va 19-moddalar, kurs talqini). Ruxsatsiz kirish Jinoyat kodeksining 278-2-moddasi doirasiga tushishi mumkin. Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Parol tanlash izi bu yerda sintetik log sifatida berilgan; hisobotdagi akkaunt ma'lumoti faqat vakolat doirasida yoziladi (O'RQ-547, 10 va 19-moddalar). Ruxsatsiz kirish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 ### Avtomatik tekshiruv nimani ushlaydi
 

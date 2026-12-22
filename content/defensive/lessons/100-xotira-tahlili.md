@@ -223,7 +223,7 @@ Volatility 3 Linux uchun ham `linux.pslist`, `linux.pstree`, `linux.bash` va `li
 
 ## Misol: kichik xotira modeli
 
-> **Ta'lim maqsadida.** Process injection va zararli process izlari bu yerda faqat himoyachi ko'radigan sintetik model sifatida berilgan; xotira nusxasi parol va shaxsiy xabarni ham saqlaydi, uni faqat vakolat va zarur hajm doirasida oling (O'RQ-547, 10 va 19-moddalar, kurs talqini). Zararli dastur ishlatish Jinoyat kodeksining 278-6-moddasi doirasiga tushishi mumkin. Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Process injection izi bu yerda sintetik model sifatida berilgan; xotira parol va xatni saqlaydi, uni faqat vakolat doirasida oling (O'RQ-547, 10 va 19-moddalar). Zararli dastur ishlatish Jinoyat kodeksining 278-6-moddasi (Zarar keltiruvchi dasturlar) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 `soc.forensics.memory()` real dump emas: to'rtta ro'yxatdan iborat o'quv modeli (`pslist`, `psscan`, `connections`, `regions`), stansiya `ws-122` (10.20.10.122). Real vosita natijalarida yuzlab process va minglab sohalar bo'ladi.
 

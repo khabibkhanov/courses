@@ -128,7 +128,7 @@ flowchart LR
   M -- "bog'lanish" --> A["attack-pattern"]
 ```
 
-Umumiy xususiyatlar: `type`, `spec_version` (`2.1`), `id` (`indicator--UUID` shaklida), `created`, `modified`. Ixtiyoriylar: `created_by_ref`, `revoked`, `labels`, `confidence`, `lang`, `external_references`, `object_marking_refs`. Indicator uchun qo'shimcha majburiy: `pattern`, `pattern_type`, `valid_from`; `valid_until`, `name`, `indicator_types`, `kill_chain_phases` ixtiyoriy. `valid_until` yozilmasa, spetsifikatsiya bo'yicha indikator yaroqliligiga yuqori vaqt chegarasi qo'yilmagan; bu "abadiy to'g'ri" degani emas, muddatni iste'molchi o'zi boshqaradi (74-dars).
+SDO va SRO uchun majburiy umumiy xususiyatlar: `type`, `spec_version` (`2.1`), `id` (`indicator--UUID` shaklida), `created`, `modified` (SCO'da `created` va `modified` yo'q). Ixtiyoriylar: `created_by_ref`, `revoked`, `labels`, `confidence`, `lang`, `external_references`, `object_marking_refs`. Indicator uchun qo'shimcha majburiy: `pattern`, `pattern_type`, `valid_from`; `valid_until`, `name`, `indicator_types`, `kill_chain_phases` ixtiyoriy. `valid_until` yozilmasa, spetsifikatsiya bo'yicha indikator yaroqliligiga yuqori vaqt chegarasi qo'yilmagan; bu "abadiy to'g'ri" degani emas, muddatni iste'molchi o'zi boshqaradi (74-dars).
 
 **Relationship** obyekti `relationship_type`, `source_ref`, `target_ref` bilan bog'lanishni ifodalaydi. Indicator uchun `indicates` munosabati belgilangan: indikator attack-pattern, campaign, infrastructure, intrusion-set, malware, threat-actor yoki tool dalilini aniqlay oladi. Dalil bilvosita ham bo'lishi mumkin. Ro'yxatdan tashqari `related-to` yoki o'z nomingizni ishlatish mumkin, lekin boshqa tomon uni tushunmasligi mumkin.
 
@@ -158,7 +158,7 @@ Server bir yoki bir nechta **API Root** beradi, har birida **Collection** lar (o
 
 Sahifalash qoidalari: natijalar collection'ga qo'shilgan vaqt bo'yicha o'sish tartibida; server o'z chegarasi yoki `limit` bo'yicha qisqartirishi mumkin; yana bo'lsa `more` true bo'ladi va mijoz `next` ni asl so'rov parametrlari bilan birga qaytaradi. `next` mijoz uchun opaque qiymat. Filtrlar: `added_after`, `limit`, `next`, `match[id]`, `match[type]`, `match[version]`, `match[spec_version]`. `X-TAXII-Date-Added-Last` sarlavhasi keyingi sinxronlashni qayerdan boshlashni ko'rsatadi.
 
-Ikki vaqtni adashtirmang: `added_after` obyekt serverga qo'shilgan vaqt bo'yicha ishlaydi, `modified` esa yaratuvchining versiya vaqti. Kechikib yuklangan eski versiya ham sinxronlashda keladi.
+Ikki vaqtni adashtirmang: `added_after` obyekt serverga qo'shilgan vaqt bo'yicha ishlaydi, `modified` esa yaratuvchining versiya vaqti. `match[version]` berilmasa, server har obyektning faqat eng yangi versiyasini qaytaradi; eski versiyalar kerak bo'lsa `match[version]=all` so'raladi. Bir obyekt bir necha manbadan yoki fayldan kelganda eski versiya baribir uchraydi, shuning uchun mijoz versiyani o'zi ham tekshiradi.
 
 ```bash
 curl -s -H "Accept: application/taxii+json;version=2.1" \

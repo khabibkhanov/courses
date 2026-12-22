@@ -173,6 +173,10 @@ Yangi parol va MFA ro'yxatga olish ham ishonchli kanal orqali beriladi. Yordam s
 
 Playbook qog'ozda to'g'ri bo'lib, amalda sekin bo'lishi mumkin. Har ishga tushishda uch vaqtni yozing: alert'dan `disable` gacha, `disable` dan barcha sessiyalar rad etilguncha va `enable` gacha. Ikkinchi raqam odatda eng kam o'lchanadigani: u bekor qilish buyrug'i bajarilgan vaqt emas, eski sessiyadan oxirgi muvaffaqiyatli so'rov vaqti. Uni log'dan o'qing. Qayta ochilgan hodisalar soni ham ko'rsatkich: `enable` dan keyin yana begona faollik chiqsa, qaysi qadam qoldiqni ko'rmaganini tahlil qiling va playbook'ga qo'shing (94-dars). Qadam muvaffaqiyati "bajarildi" tugmasi bilan emas, natija so'rovi bilan tasdiqlanadi: qoidalar ro'yxati bo'sh, ilova ruxsati yo'q, yangi MFA usuli egasiniki.
 
+### Bir nechta akkaunt birga buzilganda
+
+Phishing yoki spraying odatda bitta odam bilan to'xtamaydi. Bir nechta akkaunt ta'sirlansa, ularni bitta ro'yxatda yuriting: akkaunt, birinchi begona kirish, qaysi qadam bajarilgan, kim tasdiqlagan. Ustuvorlik imtiyoz va ta'sir bo'yicha: administrator va to'lov bilan ishlaydigan akkaunt oldin. Ommaviy parol almashtirishni e'lon qilishdan oldin yordam stoli va foydalanuvchilarga ko'rsatma tayyor bo'lsin, aks holda soxta "parolingizni yangilang" xati aynan shu shovqinda muvaffaqiyat qozonadi. Ommaviy amal blast radius cheklovi ostida, tasdiq bilan bajariladi (93-dars).
+
 ## Misol: BEC izidan tozalash ro'yxati
 
 > **Ta'lim maqsadida.** Sessiya o'g'irlash va pochta qoidasi yaratish bu yerda faqat himoyachi ko'radigan sintetik log sifatida berilgan. Bunday amalni ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) va 278-4-moddasi (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.

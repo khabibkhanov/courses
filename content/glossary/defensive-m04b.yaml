@@ -1,0 +1,100 @@
+- term: Tuning
+  aliases: []
+  uz: "Detection qoidasini muhitga moslash: mantiqni aniqlashtirish, chegarani o'zgartirish, kontekst qo'shish yoki ma'lum zararsiz faoliyatni chiqarib tashlash."
+  course: defensive
+  lesson: 36
+- term: istisno
+  aliases: ["exception"]
+  uz: "Qoida natijasidan ma'lum shartga tushadigan hodisalarni chiqarib tashlash; egasi, sababi va muddati yoziladi."
+  course: defensive
+  lesson: 36
+- term: ko'r nuqta
+  aliases: ["blind spot"]
+  uz: "Himoyachi ko'rmaydigan faoliyat: yig'ilmagan ma'lumot, qoidaning chegarasi yoki istisno yashirgan qism."
+  course: defensive
+  lesson: 36
+- term: Sigma filter
+  aliases: []
+  uz: "Sigma qoidasini o'zgartirmasdan unga qo'shimcha shart qo'llaydigan alohida hujjat; pySigma shartni qoida shartiga AND bilan qo'shadi."
+  course: defensive
+  lesson: 36
+- term: suppression
+  aliases: ["bostirish"]
+  uz: "Bir xil kalitli takroriy alertni belgilangan muddat davomida yaratmaslik yoki yubormaslik; hodisalar o'chirilmaydi."
+  course: defensive
+  lesson: 37
+- term: cooldown
+  aliases: []
+  uz: "Alert chiqqandan keyin shu kalit uchun vaqtincha yangi xabar bermaslik davri."
+  course: defensive
+  lesson: 37
+- term: inhibition
+  aliases: []
+  uz: "Alertmanager'da boshqa, kengroq alert faol bo'lganda unga bog'liq alertlarni yubormaslik."
+  course: defensive
+  lesson: 37
+- term: risk-based alerting
+  aliases: ["RBA", "risk asosida alerting"]
+  uz: "Zaif signallarni alohida alert qilmay, obyekt bo'yicha yig'ib, chegaraga yetganda bitta alert chiqarish usuli."
+  course: defensive
+  lesson: 38
+- term: risk obyekti
+  aliases: []
+  uz: "Risk signallarining bali yoziladigan narsa: akkaunt, host yoki boshqa subyekt."
+  course: defensive
+  lesson: 38
+- term: yarim yemirilish
+  aliases: ["half-life"]
+  uz: "Signal bali ikki baravar kamayadigan vaqt; risk yig'indisida eski signallarning ta'sirini pasaytiradi."
+  course: defensive
+  lesson: 38
+- term: ATT&CK Navigator
+  aliases: []
+  uz: "ATT&CK matritsasi ustida qamrov yoki boshqa belgilarni JSON qatlam (layer) ko'rinishida chizadigan vosita."
+  course: defensive
+  lesson: 39
+- term: DeTT&CT
+  aliases: []
+  uz: "Rabobank CDC vositasi: data source sifati, visibility va detection qamrovini alohida baholash va ko'rsatish uchun."
+  course: defensive
+  lesson: 39
+- term: visibility
+  aliases: []
+  uz: "DeTT&CT'da hujum texnikasi izini ko'rish uchun yetarli va sifatli ma'lumot manbasi bor-yo'qligini bildiruvchi baho."
+  course: defensive
+  lesson: 39
+- term: deception
+  aliases: ["aldov"]
+  uz: "Hujumchini aniqlash uchun soxta, lekin ishonarli nishonlar qo'yib, ularga tegishni kuzatish usuli."
+  course: defensive
+  lesson: 40
+- term: honeytoken
+  aliases: []
+  uz: "Hech bir qonuniy ishga kerak bo'lmagan soxta ma'lumot (kalit, URL, hujjat, DNS nomi); ishlatilsa alert beradi."
+  course: defensive
+  lesson: 40
+- term: canary akkaunt
+  aliases: []
+  uz: "Huquqsiz va ishlatilmaydigan tuzoq akkaunt; unga har qanday kirish urinishi signal."
+  course: defensive
+  lesson: 40
+- term: honeypot
+  aliases: ["tuzoq xizmat"]
+  uz: "Buzg'unchilarni jalb qiladigan qilib yaratilgan tizim yoki tizim resursi (NIST lug'ati ta'rifi)."
+  course: defensive
+  lesson: 40
+- term: YARA
+  aliases: []
+  uz: "Fayl yoki xotira tarkibidagi matn va bayt naqshlari bo'yicha qoida yozib, mos keladiganlarni topadigan vosita va qoida tili."
+  course: defensive
+  lesson: 41
+- term: fullword
+  aliases: []
+  uz: "YARA string modifikatori: mos kelgan joyning atrofida harf yoki raqam bo'lmasligini talab qiladi."
+  course: defensive
+  lesson: 41
+- term: toza korpus
+  aliases: ["goodware"]
+  uz: "Qoidaning yolg'on mosliklarini o'lchash uchun ishlatiladigan, zararsiz ekani ma'lum fayllar to'plami."
+  course: defensive
+  lesson: 41

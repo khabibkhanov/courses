@@ -207,6 +207,10 @@ MAI hodisalari haqidagi axborot cheklangan (30-modda), zaiflik haqidagi axborot 
 
 Containment tugagani hodisa tugagani emas. `RC.CO` bo'yicha tiklanish holati ham yetkaziladi: qaysi xizmat qaytdi, qaysi biri hali cheklangan, foydalanuvchidan nima talab qilinadi. Yakuniy xabar to'rt narsani yopadi: nima bo'lgani (tasdiqlangan doirada), kimga qanday ta'sir qilgani, nima tuzatilgani va qoldiq xavf yoki kuzatuv davri. "Hodisa to'liq bartaraf etildi" deyishdan oldin 87-darsdagi qaytish mezoni bajarilganini tekshiring. Ildiz sabab hali tahlil qilinayotgan bo'lsa, shuni yozing va natijani qachon e'lon qilishingizni ayting. Ichki tafsilotlar 94-darsdagi tahlil hujjatida qoladi, tashqi xabarga ko'chirilmaydi.
 
+### Qisqa shablonning skeleti
+
+Yaxshi shablon bo'sh joylari bilan keladi, shunda tungi smenada gap tuzilmaydi, faqat fakt qo'yiladi. Ichki yangilanish uchun bir xil tartib yetadi: holat (tekshirilmoqda, cheklandi, tiklanmoqda), oxirgi yangilanishdan beri nima o'zgardi, hozir nimani bilamiz, nimani bilmaymiz, kimdan qanday qaror kutilyapti, keyingi yangilanish qachon. Rahbar har safar bir joydan bir narsani topadi va oldingi xabar bilan solishtira oladi. Smena almashganda shu oxirgi xabar topshirishning birinchi sahifasi bo'ladi (6-dars).
+
 ## Misol: xabar loyihasini tekshirish
 
 `soc.ir.checkNotice` xabar loyihasining shaklini tekshiradi: bo'limlar, taxmin so'zlari, mutlaq da'vo va tashqi xabardagi ichki identifikatorlar. Bu modelning qisqa ro'yxati, u matnning rostligini bilmaydi.

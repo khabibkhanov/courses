@@ -155,6 +155,20 @@ Uchinchi holat ham bor: fakt yetmaydi. Manba jim bo'lsa yoki egasi javob bermasa
 
 Scoping seed obyektdan (manzil, akkaunt, host) boshlanadi va har raundda yangi obyektlar qo'shadi. Filtrsiz rejimda begona faoliyat hodisaga yopishadi: monitoring serveri, xizmat akkauntlari. Filtr bilan rejim toza, lekin u faqat siz shubhali deb bilgan belgilarni kengaytiradi. Ikkalasi ham kerak: filtr asosiy zanjirni beradi, keyin har topilgan host va akkaunt vaqt oynasida qo'lda ko'riladi.
 
+### Vaqt chegarasi va yozuv
+
+Har alertga birinchi qarashda cheklangan vaqt beriladi (84-darsda 15 daqiqalik o'quv qiymati). Muddat tugaganda hukm chiqmasa, alert "false positive" bo'lib qolmaydi: ko'rilgan faktlar va ochiq savol bilan keyingi darajaga o'tadi. Yozuvda uch narsa albatta bo'ladi: qaysi xom so'rov bajarildi, nima topildi va nima topilmadi. A4 uchun namuna:
+
+```text
+Alert: A4, katta uzatma fs01 -> mon01
+Tekshirildi: flow, 1 GB dan katta barcha uzatmalar, uch kun
+Topildi: har kuni 21:00Z da bir xil hajm va port 22
+Topilmadi: uzatilgan fayllar ro'yxati (flow mazmunni ko'rsatmaydi)
+Kerak: platforma jamoasidan reja tasdig'i
+```
+
+Bunday yozuv ertaga boshqa tahlilchi ochganda tekshiruvni takrorlamasdan davom ettirishga imkon beradi.
+
 ## Misol: yettita alert
 
 > **Ta'lim maqsadida.** SSH orqali parol tanlash, server ichiga o'tish va cloud kalitidan foydalanish bu yerda faqat himoyachi ko'radigan sintetik log sifatida berilgan. Bunday amalni ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin; akkaunt va pochta yozuvlarini faqat vakolat va zarur hajmda ko'ring (O'RQ-547, 10 va 19-moddalar, kurs talqini). Batafsil: 2-dars.

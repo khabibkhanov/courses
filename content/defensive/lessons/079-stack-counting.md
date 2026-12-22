@@ -220,7 +220,7 @@ Bitta ustun hukm bermaydi: ichki yangilovchi ham foydalanuvchi katalogida ishlay
 
 > **Ta'lim maqsadida.** Lateral movement va niqoblanish bu yerda sintetik endpoint yozuvi sifatida berilgan; ruxsatsiz bajarilsa, 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) yoki 278-6-moddasi (Zarar keltiruvchi dasturlar) doirasiga tushishi mumkin (kurs talqini). Endpoint ma'lumotini faqat vakolat doirasida yig'ing. Batafsil: 2-dars.
 
-Laboratoriya kunlari ssenariy hodisalarini bersa ham, umumiy shovqin juda bir xil. Shuning uchun har blokda ikki qo'shimcha holat qo'shiladi: oltita ish stansiyasida foydalanuvchi katalogidan ishlaydigan ichki yangilovchi (zararsiz, har safar yangi sessiya GUID) va `ws-112` dagi Temp katalogidan ishga tushgan `svchost.exe` (faqat iz sifatida).
+Laboratoriya kunlari ssenariy hodisalarini bersa ham, umumiy shovqin juda bir xil. Shuning uchun dastlabki uch blokda ikki qo'shimcha holat qo'shiladi: oltita ish stansiyasida foydalanuvchi katalogidan ishlaydigan ichki yangilovchi (zararsiz, har safar yangi sessiya GUID) va `ws-112` dagi Temp katalogidan ishga tushgan `svchost.exe` (faqat iz sifatida).
 
 ### Nom bo'yicha
 

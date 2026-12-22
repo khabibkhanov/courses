@@ -32,19 +32,19 @@ quiz:
     explain: "Deny faqat ko'rsatilgan vaqtdan oldin berilgan sessiyalarga qo'llanadi. Kalit ochiq qolsa, hujumchi yangisini oladi."
   - q: "Nega kalitni darhol o'chirmay, avval `Inactive` qilinadi?"
     options:
-      - "O'chirib bo'lmaydi"
       - "`Inactive` qaytarilishi mumkin: biror qonuniy ilova to'xtasa, tiklash va tekshirish imkoni qoladi"
+      - "O'chirib bo'lmaydi"
       - "`Inactive` kalit ishlayveradi"
       - "Log'dan o'chirilmasligi uchun"
-    answer: 1
+    answer: 0
     explain: "AWS ham eski kalitni darhol o'chirmaslikni tavsiya qiladi. Buzilgan kalitda kutish uzoq bo'lmaydi, lekin qaytish yo'li bor."
   - q: "CloudTrail'da `userIdentity.accessKeyId` `ASIA` bilan boshlanadi. Bu nimani bildiradi?"
     options:
       - "Uzoq muddatli IAM foydalanuvchi kaliti"
       - "Root kaliti"
-      - "Vaqtinchalik (STS) credential: qayerdan olinganini sessiya konteksti va oldingi AssumeRole yoki GetSessionToken hodisalaridan topish kerak"
       - "Kalit sizgan"
-    answer: 2
+      - "Vaqtinchalik (STS) credential: qayerdan olinganini sessiya konteksti va oldingi AssumeRole yoki GetSessionToken hodisalaridan topish kerak"
+    answer: 3
     explain: "AKIA uzoq muddatli, ASIA vaqtinchalik. Prefiksning o'zi sizganlikni ko'rsatmaydi."
   - q: "Playbook'da `newkeys` qadami nimaga kerak?"
     options:
@@ -167,7 +167,7 @@ Birinchisi: **kim imzoladi**. `userIdentity.type` va `accessKeyId` birga qaralad
 
 Ikkinchisi: **qayerdan**. `sourceIPAddress` va `userAgent` rasmiy CI manzillari va vositalari bilan solishtiriladi. Ikkalasi ham o'zgarishi mumkin, shuning uchun ular yakka dalil emas: vaqt, amal ketma-ketligi va natija birga baholanadi.
 
-Uchinchisi: **natija**. `errorCode` bor chaqiruv muvaffaqiyatsiz: u hujumchi nima qilmoqchi bo'lganini ko'rsatadi, lekin nima qilganini emas. Muvaffaqiyatli chaqiruvlar o'zgarish kiritgani ham alohida ro'yxatga olinadi (`readOnly` maydoni yordam beradi). Ko'p `AccessDenied` - ruxsatlarni sinash belgisi (69-dars).
+Uchinchisi: **natija**. `errorCode` bor chaqiruv muvaffaqiyatsiz: u hujumchi nima qilmoqchi bo'lganini ko'rsatadi, lekin nima qilganini emas. Muvaffaqiyatli chaqiruvlar ichida o'zgarish kiritganlari alohida ro'yxatga olinadi. Ko'p `AccessDenied` - ruxsatlarni sinash belgisi (69-dars).
 
 ### Narx va xabardorlik
 
@@ -265,6 +265,25 @@ check("boshqa kalit qo'shilmaydi", () => keyInventory(set, "K2").created.join() 
 check("o'qishlar sanaladi", () => keyInventory(set, "K1").reads === 1);
 check("laboratoriya izi", () => { const ds = soc.day({ date: "2026-03-03", seed: 5, scenarios: ["cloud-key"] }); const x = keyInventory(ds.of("cloudtrail").filter((e) => ds.malicious(e)), "AKIAIOSFODNN7EXAMPLE"); return x.reads === 60 && x.created.join() === "zaxira-admin" && x.sources.join() === "203.0.113.50"; });
 ```
+
+### Tozalash va qaytish mezoni
+
+`cleanup` eng ehtiyotli qadam. Hujumchi yaratgan resursni o'chirishdan oldin uning konfiguratsiyasi va loglarini saqlang: instance uchun disk snapshot, funksiya uchun kodi va sozlamasi, foydalanuvchi uchun biriktirilgan siyosatlar ro'yxati. O'chirilgandan keyin bu savollarga javob yo'q. Qaysi resurs hujumchiniki, qaysi biri jamoaniki ekanini teg, yaratgan kalit va vaqt birga ko'rsatadi; bittasi yetmaydi.
+
+Hodisani yopishdan oldingi tekshiruv ro'yxati:
+
+- eski kalit o'chirilgan, yangisi xavfsiz joyda va ilovalar ishlayapti;
+- hujumchi yaratgan barcha identifikatorlar ro'yxati yopilgan, har biri uchun dalil saqlangan;
+- rol ishonch siyosatlarida begona hisob yo'q;
+- `AWSRevokeOlderSessions` va vaqtinchalik `Deny` siyosatlari ko'rib chiqilgan, keraksizlari olib tashlangan;
+- sizish manbasi topilgan va yopilgan, yoki "aniqlanmadi" deb yozilgan;
+- shu kalit bo'yicha alert kuzatuv davrida saqlanadi: o'chirilgan kalitdan urinish ham signal.
+
+Oxirgi band foydali: `Inactive` kalit bilan kelgan so'rov hujumchi hali ham sinayotganini va qaysi manzildan sinayotganini ko'rsatadi.
+
+### Bir misolda qarorlar ketma-ketligi
+
+Laboratoriya izidagi holatni boshidan oxirigacha o'qing. 16:00 da noma'lum manzildan kim ekanini tekshirish chaqiruvi: buning o'zi zaif signal. 16:02 da yangi access key yaratildi: endi kutishga asos yo'q, chaqiruvlar eksport qilinadi va sizgan kalit `Inactive` qilinadi. Keyin `zaxira-admin` kalitlari ro'yxati olinadi, chunki hujumchining ikkinchi eshigi shu. U ham yopiladi va uning chaqiruvlari alohida inventar qilinadi. Shundan so'ng rol sessiyalari, o'qilgan obyektlar ro'yxati va ularda shaxsga doir ma'lumot bor-yo'qligi. Oxirida kalit qayerdan chiqqani: CI logi, repozitoriy yoki noutbuk. Har qadamning vaqti kartada turadi, shunda keyin "kalit yopilguncha qancha o'tdi" degan savolga aniq javob beriladi.
 
 ## Qachon qo'llamaslik kerak
 

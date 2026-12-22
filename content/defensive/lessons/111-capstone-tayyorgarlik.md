@@ -156,6 +156,20 @@ Capstone'ni boshlashdan oldin yozib qo'yiladiganlar (83-dars):
 - log saqlash muddati: dalil o'chib ketmasligi uchun tegishli oraliq ushlab qolinadi (20-dars);
 - kim containment amalini tasdiqlaydi va kim uni bajaradi.
 
+### Bo'shliq yozuvi qanday ko'rinadi
+
+Topilgan har bo'shliq bir qatorlik "yo'q" emas, qaror qabul qilsa bo'ladigan yozuv bo'lsin. Unda to'rt narsa bor: qaysi savol javobsiz qoladi, qaysi aktivda, hozir uni qisman nima qoplaydi va kim, qachongacha yopadi. Masalan:
+
+```text
+Savol: dc01'da qaysi process ishga tushgan?
+Aktiv: dc01 (critical)
+Qisman qoplaydi: Windows Security logi (auditga kiritilgan turlar)
+Qoplamaydi: fayl, registry va tarmoq tafsilotlari
+Egasi: IT, muddat: keyingi o'zgarish oynasi
+```
+
+"Qisman qoplaydi" satri halollik uchun kerak. Manba yo'qligi to'liq ko'rlikni ham, to'liq xavfsizlikni ham bildirmaydi. Saqlash muddatini ham shu yerda yozing: hodisa uch hafta oldin boshlangan bo'lsa va logning issiq qatlami ikki hafta saqlansa, savol javobsiz qoladi, arxivdan tiklash esa vaqt oladi (20-dars).
+
 ## Misol: nimani ko'ra olamiz
 
 > **Ta'lim maqsadida.** Bu yerda server, login va cloud yozuvlarining inventari sintetik loglarda ko'rsatiladi; real tizimda bunday yozuvlar shaxsga doir ma'lumotni o'z ichiga olishi mumkin. Ularni faqat tizim egasi bergan vakolat, e'lon qilingan maqsad va zarur hajm doirasida yig'ing (O'RQ-547, 10 va 19-moddalar, kurs talqini). Batafsil: 2-dars.

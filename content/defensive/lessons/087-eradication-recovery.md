@@ -186,7 +186,7 @@ Bu jadval o'quv mezoni, standart talab emas: yakuniy qaror dalil va tizim egasi 
 
 ### Ochiq qolgan xavf
 
-Eradication oxirida ko'pincha javobsiz savollar qoladi: kirish yo'li aniq emas, ma'lumot chiqqan-chiqmagani noma'lum, eski loglar o'chib ketgan. Ularni yashirmang. Har biri uchun nima noma'lum, nega aniqlab bo'lmadi, qaysi qo'shimcha nazorat qo'yildi va qayta ko'rish sanasi yoziladi. Xavfni qabul qilish rahbar ishi, tahlilchi uni tushunarli qilib beradi. Bu yozuv 90-darsdagi xulosalar va lessons learned uchun ham xom ashyo bo'ladi.
+Eradication oxirida ko'pincha javobsiz savollar qoladi: kirish yo'li aniq emas, ma'lumot chiqqan-chiqmagani noma'lum, eski loglar o'chib ketgan. Ularni yashirmang. Har biri uchun nima noma'lum, nega aniqlab bo'lmadi, qaysi qo'shimcha nazorat qo'yildi va qayta ko'rish sanasi yoziladi. Xavfni qabul qilish rahbar ishi, tahlilchi uni tushunarli qilib beradi. Bu yozuv 94-darsdagi xulosalar va lessons learned uchun ham xom ashyo bo'ladi.
 
 ### Xizmatni cheklov bilan qaytarish
 

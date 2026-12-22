@@ -162,6 +162,19 @@ Tergovda eng ko'p uchraydigan xato birinchi hikoyaga mos yozuvlarni yig'ish. Tes
 
 "Kirildi" va "ma'lumot olindi" ikki xil da'vo. CloudTrail yozuvida chaqiruv, identity, manba manzili va so'rov parametrlari bor: modelda 60 ta `GetObject` `avtopark-hisobotlar` bucket'iga qaratilgan va xato kodisiz. Bu 60 obyekt o'qishga so'ralib, rad etilmaganini ko'rsatadi. Obyektlar ichida nima borligi, unda shaxsga doir ma'lumot bormi, degan savolga log javob bermaydi: bucket egasi obyekt kalitlari ro'yxatini tekshiradi. Shu javobdan xabar berish qarori va 115-darsdagi hisobotning "ta'sir" bo'limi chiqadi.
 
+### Noma'lumni qaysi artefakt yopadi
+
+Loglar tugagan joyda host artefaktlari boshlanadi. Har noma'lum savolga javob berishi mumkin bo'lgan manbani oldindan yozing, shunda containment paytida uni yo'qotib qo'ymaysiz.
+
+| Noma'lum | Nima javob berishi mumkin | Cheklov |
+|---|---|---|
+| `www` da kirishdan keyin nima bajarilgan | shell tarixi, `journal`, disk image | tarix o'chirilishi yoki yozilmasligi mumkin (98-dars) |
+| Persistence fayllari ichida nima bor | disk image, fayl vaqt belgilari | mazmun tahlili izolyatsiyada (60, 97-darslar) |
+| `net-helper` ishga tushgach nima qilgan | xotira nusxasi, process va ulanishlar | o'chirilgan hostda xotira yo'q (100-dars) |
+| Sessiyada qaysi buyruqlar `root` bilan bajarilgan | `auditd` execve yozuvlari | faqat qoida yoqilgan bo'lsa |
+
+Bu jadval tergovni cheksiz qilish uchun emas. Qaysi savolning javobi qarorni o'zgartirsa (masalan yana bir host buzilganmi), o'shanisi birinchi tekshiriladi.
+
 ## Misol: to'liq zanjir
 
 > **Ta'lim maqsadida.** Parol tanlash, ichki hostga o'tish, persistence yozuvlari va cloud kalitidan foydalanish izi bu yerda sintetik log sifatida berilgan. Bunday amallarni ruxsatsiz bajarish Jinoyat kodeksining 278-2 (Kompyuter axborotidan ruxsatsiz foydalanish) va 278-4 (Kompyuter axborotini modifikatsiyalashtirish) moddalari doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.

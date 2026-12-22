@@ -11,6 +11,8 @@ sources:
     note: "Tahlil texnikalari: taxminlarni tekshirish, manba sifatini tekshirish, muqobil tushuntirishlar va ishonch darajasini ko'rsatish"
   - id: attack-groups
     note: "Group tushunchasi: jamiyatda umumiy nom bilan kuzatiladigan faoliyat klasteri, nomlar to'liq mos kelmasligi, sahifadagi texnikalar faqat ochiq manbalardagi qism"
+  - id: first-cti-curriculum
+    note: "CTI'ga kirish: strategic, operational, tactical va technical turlari (MWR va NCSC hisobotidan)"
 quiz:
   - q: "Rahbariyat 'tahdidlar haqida ma'lumot bering' deb so'radi. TI ishini nimadan boshlash kerak?"
     options:
@@ -122,7 +124,7 @@ Amaliy farq shunda: `203.0.113.45` manzili ma'lumot. "Shu manzil ish haqi mavzus
 
 ### Kim o'qiydi: darajalar
 
-Darajalar iste'molchi va qaror muddati bo'yicha ajratiladi. NIST SP 800-150 bu nomlarni kategoriya sifatida belgilamaydi; FIRST CTI SIG o'quv rejasi MWR va NCSC hisobotidan to'rt turni keltiradi (strategic, operational, tactical, technical). Kurs nomidagi uch daraja shu taqsimotning qisqargan ko'rinishi: "technical" (IOC va forensik belgilar) bizda taktik daraja ichida yuradi. Ba'zi manbalar bu chegaralarni boshqacha chizadi, shuning uchun jamoa o'z ta'rifini yozib qo'yadi.
+Darajalar iste'molchi va qaror muddati bo'yicha ajratiladi. NIST SP 800-150 bu nomlarni kategoriya sifatida belgilamaydi; FIRST CTI SIG o'quv rejasi MWR va NCSC hisobotidan to'rt turni keltiradi (strategic, operational, tactical, technical). Dars nomidagi uch daraja shu taqsimotning qisqargan ko'rinishi: "technical" (IOC va forensik belgilar) bizda taktik daraja ichida yuradi. Ba'zi manbalar bu chegaralarni boshqacha chizadi, shuning uchun jamoa o'z ta'rifini yozib qo'yadi.
 
 | Daraja | Kim uchun | Qaysi qaror | Muddat | Mahsulot namunasi |
 |---|---|---|---|---|

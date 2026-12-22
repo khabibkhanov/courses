@@ -30,19 +30,19 @@ quiz:
     explain: "Egasi, muddati, o'lchovi va aniq tizim o'zgarishi bor. Qolganlari bajarilganini hech kim tekshira olmaydi."
   - q: "Nega bitta \"ildiz sabab\" o'rniga bir nechta contributing factor yoziladi?"
     options:
-      - "Hujjat uzun ko'rinishi uchun"
       - "Hodisa odatda bir necha sharoitning birikmasidan chiqadi: faqat bittasi tuzatilsa, qolganlari boshqa yo'l bilan qaytaradi"
+      - "Hujjat uzun ko'rinishi uchun"
       - "Sabab hech qachon topilmaydi"
       - "Qonun talab qiladi"
-    answer: 1
+    answer: 0
     explain: "Parol, MFA sozlamasi, alert kechikishi va playbook bo'shlig'i birga ishladi. Har biriga alohida chora va himoya qatlami."
   - q: "Tiklash hali davom etmoqda, lekin bitta muhim kamchilik ko'rindi: log manbasi o'chiq edi. Nima qilasiz?"
     options:
       - "Postmortem'gacha kutasiz"
-      - "Saboqni darhol egasiga yetkazib tuzatishni boshlaysiz; hujjatga keyin ham kiradi"
-      - "Unutasiz"
       - "Faqat rahbarga aytasiz"
-    answer: 1
+      - "Unutasiz"
+      - "Saboqni darhol egasiga yetkazib tuzatishni boshlaysiz; hujjatga keyin ham kiradi"
+    answer: 3
     explain: "NIST SP 800-61r3 saboqlarni tiklash tugashini kutmasdan ulashishni ta'kidlaydi: keyingi hujum postmortem'ni kutmaydi."
   - q: "Postmortem'dan 3 oy o'tdi, choralarning yarmi bajarilmagan. Bu nimani bildiradi?"
     options:
@@ -153,6 +153,31 @@ SP 800-61r3 saboqlarni CSF 2.0 ning Identify funksiyasidagi takomillashtirish (`
 
 Postmortem tafsilotlari (zaif joy, login, loglar) ichki va cheklangan hujjat. Tashqariga uning xulosasi 88-darsdagi qoidalar bilan chiqadi. Shaxsga doir ma'lumot kerakli doirada yoziladi.
 
+### Yig'ilishni qanday o'tkazish
+
+Yig'ilishdan oldin egasi loyihani tayyorlab yuboradi: faktlar va timeline yig'ilishda emas, undan oldin tekshiriladi. Yig'ilishning o'zi savollarga sarflanadi: qayerda ikkilandik, qaysi ma'lumot kech keldi, qaysi qadam kutilganidan boshqacha ishladi, yana shunday bo'lsa nimani birinchi ko'rgimiz kelardi. Moderator hodisada qatnashmagan odam bo'lsa yaxshi: u "nega" savollarini tabiiy beradi va bahsni shaxsga o'tishidan saqlaydi. Ishtirokchilarga oldindan aytiladi: maqsad baho qo'yish emas.
+
+Ayblovsiz til mashqi foydali. "Administrator qoidani noto'g'ri yozdi" o'rniga "qoida sinovsiz ishlab chiqarishga o'tdi, chunki ko'rib chiqish qadami yo'q edi". Ikkinchi jumla tuzatiladigan narsani ko'rsatadi. Ism kerak bo'lsa rol bilan yozing ("navbatchi L1"), qaror kimniki ekani esa harakatning o'zidan ko'rinadi.
+
+### Deyarli yuz bergan hodisalar
+
+Zarar bo'lmagan, lekin omad bilan to'xtagan holatlar (near miss) arzon saboq manbai. Spraying muvaffaqiyatsiz tugagan, shifrlash boshlanmasdan alarm chalingan, noto'g'ri host ajratilishiga bir qadam qolgan holat qisqa shaklda yoziladi. Ularni yig'ib oyda bir ko'rish takrorlanayotgan naqshni ochadi: bitta log manbasi doim kechikadi, bitta playbook qadami doim qo'lda to'ldiriladi.
+
+### Choralarni ulash
+
+Har chora qaysi contributing factor'ni yopishini ko'rsatsin. Omil yonida chora bo'lmasa, uni yo qabul qiling, yo ortiqcha deb o'chiring. Chora yonida omil bo'lmasa, u hodisadan emas, eski istakdan kelgan.
+
+| Contributing factor | Chora turi | Tekshiruv |
+|---|---|---|
+| Push MFA raqam so'ramaydi | to'sadigan sozlama | sozlama eksporti va sinov kirishi |
+| Alert 47 daqiqa navbatda | navbat va severity qoidasi | oylik MTTA p90 |
+| Playbook'da pochta qoidasi yo'q | playbook qadami | tabletop mashqida o'tkazish |
+| Pochta audit logi qisqa saqlanadi | retention | eski yozuvni so'rab ko'rish |
+
+### Saboqni boshqalarga yetkazish
+
+Tahlil bitta papkada qolsa, foydasi ishtirokchilar bilan tugaydi. Qisqa xulosa (nima bo'ldi, nima o'zgardi, sizga nima tegishli) kengroq jamoaga yuboriladi, tafsilot esa kirishi cheklangan joyda qoladi. Hodisalarni bir xil teglar bilan saqlang (kirish yo'li, yetishmagan manba, playbook), shunda yarim yildan keyin "qaysi sharoit eng ko'p takrorlandi" degan savolga javob beriladi. Bu javob zaiflik rejasi (104-dars) va detection backlog ustuvorligiga (31-dars) kiradi. Yangi xodimlar uchun tanlangan postmortem'lar o'qitish materiali bo'lib ham xizmat qiladi.
+
 ## Misol: choralar, vaqtlar, bo'shliqlar
 
 `soc.ir.checkActions` chora yozuvining shaklini tekshiradi.
@@ -232,6 +257,18 @@ check("teng bo'lsa birinchisi", () => longestGap([E("10:00", "x"), E("10:10", "y
 check("kam yozuvda null", () => longestGap([E("10:00", "x")]) === null && longestGap([]) === null);
 check("boshqa ma'lumot", () => longestGap([E("08:00", "p"), E("08:05", "q"), E("11:05", "r")]).to === "r");
 ```
+
+### Timeline'ni yig'ish
+
+Postmortem timeline'i uchta manbadan tuziladi: loglardagi vaqtlar, hodisa paytida yuritilgan jurnal va chat yozuvlari, odamlarning eslashi. Ular teng emas. Log vaqtlari aniq, lekin soat og'ishi va vaqt mintaqasi tekshirilgan bo'lishi kerak (10-dars). Jurnal qaror sababini beradi. Xotira eng zaifi: uni log bilan tasdiqlang yoki "eslashga ko'ra" deb belgilang. Har qatorda hodisaning o'zi va jamoa uni qachon ko'rgani alohida tursa, aniqlash va javob kechikishi ko'rinadi.
+
+Ta'sir bo'limida ham xuddi shunday aniqlik kerak. "Xizmat bir oz ishlamadi" o'rniga qaysi xizmat, qancha vaqt, nechta foydalanuvchi va qaysi ma'lumot; o'lchab bo'lmagan qismi "noma'lum, chunki shu log yo'q" deb yoziladi. Bunday qator o'zi chora manbai.
+
+Oxirida ikki savol bering: nima bizni qutqardi va u keyingi safar ham ishlaydimi; agar hodisa tunda, ta'til kuni yoki asosiy mutaxassis yo'qligida bo'lganida nima boshqacha kechar edi. Bu javoblar ko'pincha asosiy choralardan qimmatroq: ular hali yuz bermagan nosozlikni ko'rsatadi.
+
+### Misol: akkaunt hodisasi tahlili
+
+Muammodagi holatni yozib ko'raylik. Timeline: kirish, alert, 47 daqiqadan keyin triage, undan keyin akkauntni o'chirish. Contributing factor'lar: push tasdiqlash raqam so'ramaydi; kechki smenada navbatda shu payt boshqa ko'p alert bor edi (buni jurnaldan tekshirish kerak); alert matni muvaffaqiyatli kirishni urinishdan ajratmaydi; playbook pochta qoidasini tilga olmaydi. Choralar shu to'rttasiga mos: MFA sozlamasi (IT), "seriyadan keyingi muvaffaqiyat" uchun alohida yuqori severity (detection muhandisi), alert matniga sessiya va qurilma maydoni (SIEM egasi), playbook'ga `mailrules` qadami (IR egasi). Har biriga muddat va tekshiruv yoziladi. "Tahlilchi tezroq bo'lsin" degan band ro'yxatga kirmaydi.
 
 ## Qachon qo'llamaslik kerak
 

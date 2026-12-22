@@ -11,6 +11,10 @@ sources:
     note: "falsepositives, status va level maydonlari, filter hujjatlari haqidagi Sigma Filters bo'limi"
   - id: mitre-11-strategies
     note: "SOC strategiyalari doirasi: aniqlash sifati jamoa ishining bir qismi (1-darsdagi 11 strategiya ro'yxati)"
+  - id: sigmahq-filters-docs
+    note: "istisno uchun `not selection` yozilishi"
+  - id: pysigma-filters
+    note: "filtr sharti qoida shartiga AND bilan qo'shilishi"
 quiz:
   - q: "Katta hajm qoidasiga `host: fs01` istisnosi qo'shildi: yolg'on alert 7 dan 0 ga tushdi, haqiqiy alertlar soni o'zgarmadi. Nimani aytish mumkin?"
     options:
@@ -55,10 +59,10 @@ quiz:
   - q: "`blindSpot` natijasida `hiddenMalicious` bo'sh. Bu nimani isbotlaydi?"
     options:
       - "Istisno hech qachon hujumni yashirmaydi"
-      - "Faqat tekshirilgan ma'lumotdagi ma'lum hujum hodisalari yashirilmaganini"
       - "Qoida to'liq"
+      - "Faqat tekshirilgan ma'lumotdagi ma'lum hujum hodisalari yashirilmaganini"
       - "Muddat kerak emas"
-    answer: 1
+    answer: 2
     explain: "O'lchov qo'lingizdagi ma'lumot bilan chegaralanadi. Ma'lumotda bo'lmagan hujum shakli uchun sinov hodisasini o'zingiz yozasiz."
 task:
   title: "Tor istisno"

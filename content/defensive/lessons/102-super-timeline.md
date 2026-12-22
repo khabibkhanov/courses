@@ -10,7 +10,7 @@ sources:
   - id: timesketch
     note: "Hamkorlikda timeline tahlili; JSONL/CSV importida message, datetime, timestamp_desc majburiy"
   - id: nist-800-86
-    note: "Turli manbalardan yig'ilgan voqealarni bog'lash va vaqt tartibi"
+    note: "6.4.3 bo'lim: tarmoq ma'lumotini boshqa manbalar bilan bog'lab hodisani to'liqroq tiklash"
   - id: rfc-3339
     note: "Ofsetli vaqt formati; bir xil shakldagi qatorlarni matn sifatida saralash sharti; -00:00 ma'nosi"
 quiz:
@@ -226,7 +226,7 @@ Ikki hodisa orasidagi farq og'ish noaniqligidan kichik bo'lsa, qaysi biri oldin 
 
 ## Misol: phishing zanjiri
 
-> **Ta'lim maqsadida.** Phishing va stansiyada ishga tushgan dastur izlari bu yerda faqat himoyachi ko'radigan sintetik log sifatida berilgan; ular xodim harakatini ko'rsatadi, shuning uchun faqat vakolat doirasida yig'iladi (O'RQ-547, 10 va 19-moddalar, kurs talqini). Ruxsatsiz o'qish Jinoyat kodeksining 278-2-moddasi doirasiga tushishi mumkin. Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Phishing izi bu yerda sintetik log sifatida berilgan; xodim harakati faqat vakolat doirasida yig'iladi (O'RQ-547, 10 va 19-moddalar). Ruxsatsiz o'qish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
 
 ### Tuzatishdan oldin va keyin
 
