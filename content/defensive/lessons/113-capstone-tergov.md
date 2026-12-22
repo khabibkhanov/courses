@@ -229,7 +229,7 @@ for (const r of out) console.log(`${r.t} | ${r.src.padEnd(10)} | ${r.host.padEnd
 03-04 16:03:20 | cloudtrail | -     | GetObject (x60)
 ```
 
-Zanjir uch qismdan iborat: 3-mart kechasi serverlar, 22:52 da tashqi manzilga ulanish va 17 soatdan keyin cloud. Oradagi bo'shliq muhim: monitoring signali faqat cloud qismida kelgani uchun, shu bilan cheklangan tahlilchi serverlardagi birinchi qismni umuman qidirmasligi mumkin edi. `www` va `app01` dagi voqealar orasida esa bor-yo'g'i 14 daqiqa.
+Zanjir uch qismdan iborat: 3-mart kechasi serverlar, 22:52 da tashqi manzilga ulanish va 17 soatdan keyin cloud. Oradagi bo'shliq muhim: tergovga turtki cloud signali bo'lgan, shu bilan cheklangan tahlilchi serverlardagi birinchi qismni umuman qidirmasligi mumkin edi. `www` va `app01` dagi voqealar orasida esa bor-yo'g'i 14 daqiqa.
 
 ```mermaid
 flowchart LR

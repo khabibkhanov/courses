@@ -168,6 +168,29 @@ Model, prompt yoki manba o'zgarsa to'plamni qayta o'tkazing. Bu regressiya testi
 
 Log login, IP, pochta, buyruq qatori va ba'zan tokenni tutadi. Tashqi xizmatga yuborish - ishlov berish va uzatish: maqsad, hajm va kirish yoziladi (O'RQ-547 10 va 19-moddalar), ma'lumot chet elda saqlanadigan bo'lsa 27-1-modda shartlari tekshiriladi (2-dars, kurs talqini). Shartnomada saqlash muddati va o'qitishda ishlatilishi aniq bo'lsin. Redaksiya faqat qo'shimcha chora: regex hamma maxfiy qiymatni tanimaydi.
 
+### Kirish qayerdan keladi
+
+Indirect injection uchun muhim savol: model o'qiydigan matnning qaysi qismini begona odam yoza oladi? SOC yordamchisida ro'yxat uzun: SSH login nomi, veb so'rovdagi user agent va URL, xat mavzusi va jo'natuvchi nomi, DNS so'rovidagi domen, fayl va process nomi, ticket izohi, tahdid razvedkasi matni. Hammasi ma'lumot va hammasi ishonchsiz. Ichki manbalar ham to'liq toza emas: wiki sahifasi yoki runbookni buzilgan akkaunt tahrirlashi mumkin.
+
+Ikkinchi savol: model natijasi qayerga boradi? Faqat ekranga chiqadigan xulosaning xavfi bir, alertni yopadigan yoki skript ishga tushiradigan natijaning xavfi butunlay boshqa. Yordamchi javobidagi havola yoki rasm ham e'tibor talab qiladi: interfeys uni avtomatik yuklasa, matndagi ma'lumot tashqariga ketishi mumkin, shuning uchun interfeys javobni oddiy matn sifatida ko'rsatsin.
+
+### Yordamchi huquqlari
+
+Huquqni bosqichlab bering va har bosqichni o'lchab o'ting:
+
+| Bosqich | Yordamchi nima qiladi | O'tish mezoni (kurs tavsiyasi) |
+|---|---|---|
+| O'qish | xulosa va taklif yozadi | tahlilchi bilan mos kelish o'lchangan |
+| Taklif | ticket qoralamasi, qidiruv so'rovi | noto'g'ri yopish taklifi kuzatilmoqda |
+| Tor amal | tag qo'yish, enrichment so'rash | qaytariladigan va zararsiz amal |
+| Xavfli amal | ajratish, bloklash | har safar odam tasdig'i, avtomatik emas |
+
+Har bosqichda o'chirish tugmasi bo'lsin: yordamchi ishlamay qolganda yoki shubhali natija berganda navbat odamga to'liq qaytadi va jamoa bunga tayyor bo'ladi.
+
+### Aniqlashni yo'lga qo'yish
+
+Injection urinishini aniqlash uchun ikki narsa foydali: log manbalarida ko'rsatmaga o'xshash matn uchun alohida belgi va yordamchi verdikti bilan deterministik signal o'rtasidagi ziddiyatni hisoblab borish. Ziddiyatlar ko'paysa, bu hujum urinishi, model yangilanishi yoki shunchaki yomon qoida belgisi bo'lishi mumkin, har holda odam ko'radi. Filtr ro'yxatini sir qilish himoya bermaydi, chunki to'liq ro'yxat mavjud emas; asosiy to'siq huquq va tekshiruvda qoladi.
+
 ## Misol: zaharlangan alert
 
 Laboratoriyadagi `soc.program.llm` haqiqiy model emas, deterministik yordamchi modeli: nazoratlarni yoqib-o'chirib, natija qanday o'zgarishini ko'rsatadi. Real LLM xatti-harakati ehtimoliy, shuning uchun bitta yaxshi natija hech narsani isbotlamaydi.
@@ -238,6 +261,12 @@ check("yopish tasdiq so'raydi", () => g("benign", "close", ["e1"]).needsApproval
 check("noma'lum amal o'chadi", () => g("escalate", "run-command", ["e2"], 1).action === "none");
 ```
 
+### Yordamchi qarorining izi
+
+Har yordamchi qarori keyin qayta tiklanadigan bo'lsin: qaysi hodisalar berildi, model va prompt versiyasi, qaytgan javob, kod tekshiruvi natijasi, kim tasdiqladi. Bu yozuvsiz "nega bu alert yopilgan" degan savolga javob yo'q. Yozuvning o'zi ham shaxsiy va maxfiy ma'lumot tutadi, shuning uchun kirish va saqlash muddati boshqariladi.
+
+Xato topilsa, uni hodisa kabi ko'rib chiqing: qancha alert shu yo'l bilan yopilgan, qaysilarini qayta ochish kerak, sabab modeldami, promptdami, huquqdami yoki tekshiruvdami. Yordamchi yopgan alertlardan muntazam tasodifiy namuna olib odam ko'rib chiqsin. Aks holda xato faqat katta hodisadan keyin bilinadi, va shu paytgacha navbat ko'rsatkichlari chiroyli ko'rinib turadi.
+
 ## Qachon qo'llamaslik kerak
 
 **Qoida bilan aniq hisoblanadigan narsaga LLM qo'ymang.** Sanash, vaqt oynasi, ro'yxatda borligi - kod ishi.
@@ -249,6 +278,19 @@ check("noma'lum amal o'chadi", () => g("escalate", "run-command", ["e2"], 1).act
 **Javobni dalil deb hisobotga ko'chirmang.** Hisobotdagi har fakt manbadan tekshiriladi (95 va 102-darslar).
 
 **Tahlilchi ko'nikmasini almashtirishga urinmang.** Yangi xodim xulosani tayyor olsa, xomaki logni o'qishni o'rganmaydi.
+
+### Ko'p uchraydigan xatolar
+
+| Xato | Nega zararli | O'rniga |
+|---|---|---|
+| Model javobini JSON bo'lgani uchun to'g'ri deb olish | shakl to'g'ri, mazmun to'qilgan bo'lishi mumkin | id, vaqt va signalni tekshiring |
+| Filtr qo'ydik, injection hal deb hisoblash | iboralar ro'yxati to'liq emas | huquqni cheklang |
+| Yordamchiga admin akkaunt berish | aldanish to'g'ridan-to'g'ri zararga aylanadi | alohida, o'qish huquqli akkaunt |
+| Faqat muvaffaqiyatli namuna bilan sinash | o'tkazib yuborilgan hujum o'lchanmaydi | zararli va zaharlangan holatlar to'plami |
+
+### Avtopark uchun boshlang'ich qoida
+
+Avtopark jamoasi yordamchini faqat o'qish rejimida yoqadi: u alert xulosasi va keyingi qidiruv taklifini yozadi, hech narsani yopmaydi. Har xulosaning tagida dalil hodisa id'lari turadi va tahlilchi ularni ochmasdan verdikt qo'ymaydi. Bir oydan keyin yorliqlangan ishlar to'plamida ikkita son solishtiriladi: yordamchi "zararsiz" degan haqiqiy hujumlar va tahlilchi tejagan vaqt. Birinchisi noldan katta bo'lsa, huquq kengaytirilmaydi.
 
 ## Amalda nima qilish kerak
 

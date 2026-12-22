@@ -8,6 +8,7 @@
   course: defensive
   lesson: 57
 - term: baseline muhri
+  aliases: [muhr]
   uz: "Baseline o'zgartirilmaganini tekshirish uchun maxfiy kalit bilan hisoblangan HMAC yoki raqamli imzo; kalit kuzatilayotgan hostda saqlanmaydi."
   course: defensive
   lesson: 57

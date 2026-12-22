@@ -1668,7 +1668,7 @@ nccoe-backup:
   author: "NIST NCCoE"
   year: 2020
   kind: docs
-  url: https://www.nccoe.nist.gov/publication/protecting-data-ransomware-and-other-data-loss-events
+  url: https://www.nccoe.nist.gov/sites/default/files/legacy-files/msp-protecting-data-extended.pdf
 ctid-emulation:
   title: "Adversary Emulation Library"
   author: "MITRE Center for Threat-Informed Defense"

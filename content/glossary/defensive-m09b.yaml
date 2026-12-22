@@ -18,10 +18,6 @@
   uz: "Hujumchi akkauntning paroli, sessiyasi yoki tokeni bilan ishlay olgan holat. Javob parol bilan cheklanmaydi: sessiya, MFA, ilova ruxsati va pochta sozlamasi ham yopiladi."
   course: defensive
   lesson: 89
-- term: OAuth consent
-  uz: "Foydalanuvchi yoki administrator ilovaga o'z nomidan ma'lumotga kirishga bergan ruxsat. Parol almashtirish uni o'z-o'zidan bekor qilmasligi mumkin."
-  course: defensive
-  lesson: 89
 - term: tozalash ro'yxati
   uz: "Dalildan chiqarilgan, yopilishi kerak bo'lgan sessiya, qoida, yo'naltirish va boshqa qoldiqlar ro'yxati."
   course: defensive
@@ -35,7 +31,7 @@
   course: defensive
   lesson: 90
 - term: tiklash ustuvorligi
-  aliases: [tiklash tartibi]
+  aliases: [tiklash tartibi, tiklash jadvali]
   uz: "Qaysi xizmat qaysi tartibda qaytishi: avval bog'liqlik, keyin biznes muhimligi. Hodisadan oldin kelishiladi."
   course: defensive
   lesson: 90

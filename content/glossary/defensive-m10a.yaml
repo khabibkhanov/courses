@@ -10,7 +10,7 @@
 - term: message digest
   uz: "Ma'lumotdan hisoblanadigan qisqa hash qiymat. Ikki paytdagi qiymat mosligi baytlar o'zgarmaganini ko'rsatadi, mazmun rostligini emas."
   course: defensive
-  lesson: 95
+  lesson: 96
 - term: disk image
   aliases: [bit stream imaging]
   uz: "Saqlash tashuvchisining bit ma-bit nusxasi: fayllardan tashqari bo'sh joy va o'chirilgan qoldiqlarni ham oladi."

@@ -31,11 +31,6 @@
   uz: "Ulanishlar orasidagi intervalning tarqalishi. Kurs modelida MAD ning medianaga nisbati."
   course: defensive
   lesson: 48
-- term: MAD
-  aliases: ["median absolute deviation"]
-  uz: "Qiymatlarning medianadan absolyut farqlari medianasi. Chetdagi qiymatlarga standart og'ishdan chidamliroq tarqalish o'lchovi."
-  course: defensive
-  lesson: 48
 - term: exfiltration
   aliases: ["Exfiltration'ni"]
   uz: "Ma'lumotni tashkilot nazoratidan tashqariga olib chiqish. ATT&CK'da TA0010 taktikasi."

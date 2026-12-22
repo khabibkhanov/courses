@@ -189,7 +189,7 @@ Kursda har aktiv bitta holatga tushadi, ustuvorlik tartibi shunday:
 | outdated | Versiya eski | Yangilash siyosati bormagan |
 | healthy | Hammasi joyida | |
 
-Bundan tashqari **rejim** bor: `block` rejimida agent harakatni o'zi to'xtata oladi, `detect` rejimida faqat xabar beradi. Sog'lom, lekin `detect` rejimidagi host alert beradi, ammo tunda hech kim qaramasa zarar davom etadi.
+Bundan tashqari **rejim** bor: `block` rejimida agent harakatni o'zi to'xtata oladi, detect rejimida faqat xabar beradi. Sog'lom, lekin `detect` rejimidagi host alert beradi, ammo tunda hech kim qaramasa zarar davom etadi.
 
 ### Cheklovlar
 

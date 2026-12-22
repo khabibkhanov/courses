@@ -280,6 +280,12 @@ check("patch qo'yilgan", () => { const r = vulnPlan({ ...base, patched: true }, 
 check("yopiq tizimga kompensatsiya shart emas", () => vulnPlan({ ...base, exposed: false }, "2026-03-04").compensate === false);
 ```
 
+### Yopilganini isbotlash va istisno
+
+Zaiflik "yangilandi" degan xabar bilan yopilmaydi. Yopish dalili: qayta skan yoki versiya tekshiruvi, xizmat haqiqatan yangi versiyada qayta ishga tushgani va kerak bo'lsa kompromat izlari tekshirilgani. Eski kutubxona diskda qolib, process uni xotirada ushlab turgan bo'lishi mumkin, shuning uchun paket yangilangani yetarli emas.
+
+Yangilab bo'lmaydigan holat ham bo'ladi: sotuvchi tuzatish chiqarmagan, ilova eski versiyaga bog'liq. Unda istisno yoziladi: qaysi zaiflik, qaysi host, nega, qanday vaqtinchalik choralar (kirishni cheklash, xizmatni o'chirish, qo'shimcha aniqlash qoidasi), kim tasdiqlagan va qachon qayta ko'riladi. Muddatsiz istisno yo'qolgan xavf emas, unutilgan xavfdir. SOC bunday hostlarga kuchaytirilgan monitoring qo'yadi va alert kartasida zaiflikni ko'rsatadi, shunda tahlilchi shubhali harakatni boshqacha baholaydi.
+
 ## Qachon qo'llamaslik kerak
 
 **Jadvalni ko'r-ko'rona ko'chirmang.** BOD 26-04 federal idoralar sharoitiga yozilgan. 3 kunlik muddatni bajara olmaydigan jamoa uni e'lon qilsa, birinchi oydayoq hamma satr kechikadi va jadval e'tiborsiz qoladi. Avval o'z imkoniyatingizni o'lchang: oxirgi chorakda patch mediana necha kun olgan.
@@ -291,6 +297,16 @@ check("yopiq tizimga kompensatsiya shart emas", () => vulnPlan({ ...base, expose
 **Kompensatsion qoidani patch o'rniga qo'ymang.** Aniqlash hujumni to'xtatmaydi va faqat o'zi kutgan yo'lni ko'radi.
 
 **Zaiflikni isbotlash uchun o'zingiz sinamang.** Ishlab turgan tizimga ekspluatatsiya urinishini ruxsatsiz yuborish himoya ishi emas. Tekshirish versiya, konfiguratsiya va ishlab chiqaruvchi ko'rsatmasi bo'yicha, sinov esa yozma ruxsat bilan (Offensive kursi).
+
+### Ko'p uchraydigan xatolar
+
+| Xato | Nega zararli | O'rniga |
+|---|---|---|
+| Faqat CVSS bali bo'yicha tartiblash | ekspluatatsiya va aktiv o'rni ko'rinmaydi, navbat "kritik"lar bilan to'ladi | KEV, ekspozitsiya va ta'sirni birga o'qing |
+| Skaner topgan narsani to'liq ro'yxat deb bilish | skaner ko'rmagan host va dastur navbatga tushmaydi | aktiv inventarini manbalar bilan solishtiring |
+| Yangilashni IT ga tashlab, yopilganini tekshirmaslik | muddat qog'ozda bajarilgan, host ochiq qoladi | qayta tekshiruv va dalilni talab qiling |
+| Ekspluatatsiya bo'lgan hostni faqat yangilash | hujumchi qoldirgan narsa o'chmaydi | avval kompromat baholash, keyin yangilash |
+| Har CVE ga alohida ticket | egalar ko'mib tashlanadi | bir tuzatish yopadigan zaifliklarni guruhlang |
 
 ## Amalda nima qilish kerak
 

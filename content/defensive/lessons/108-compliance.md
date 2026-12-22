@@ -171,6 +171,24 @@ Log 12 oy saqlanishi mumkin, lekin kerakli maydon yozilmayotgan bo'lsa tergovda 
 
 Qonun majburiyatlari alohida qatlam. O'zbekistondagi shaxsga doir ma'lumot va kiberxavfsizlik normalari 2-darsda; xalqaro standart sertifikati ularni bajarilgan qilmaydi.
 
+### Auditdan oldin o'zini tekshirish
+
+Auditor odatda namuna tanlaydi: bir nechta sana, alert, hodisa va akkaunt. Siz ham shunday qiling. Masalan o'tgan choraklardan uchta tasodifiy kun oling va har biri uchun savol bering: o'sha kuni qaysi manbalar kelgan, alertlarni kim ko'rgan, eng jiddiy alert bilan nima bo'lgan, qaror qayerda yozilgan. Javobni ikki daqiqada topa olmasangiz, bo'shliq aniq bo'ldi.
+
+Topilgan bo'shliq uchun yozuv qisqa bo'lsin: talab, nima yo'q, xavf, vaqtinchalik chora, egasi, muddat. Bu **remediation reja**, yashirilgan kamchilikdan ancha yaxshi ko'rinadi va ishni kuzatishga imkon beradi.
+
+### Doirani to'g'ri chizish
+
+Muvofiqlik ishining yarmi doira. PCI DSS uchun karta ma'lumoti qayerdan o'tadi, qayerda saqlanadi va unga qaysi tizimlar ta'sir qila oladi, degan savolga diagramma kerak. SOC vositalarining o'zi ham doiraga tushishi mumkin: SIEM kritik tizim loglarini oladi, unga kirgan odam ko'p narsani ko'radi. Shuning uchun SIEM akkauntlari, MFA va o'z loglari ham nazoratda bo'ladi.
+
+Qamrovdan tashqaridagi tizimni unutmang: hujum ko'pincha kuchsiz, "doirada emas" deb qoldirilgan joydan boshlanadi. SOC monitoringi audit doirasidan kengroq bo'lishi mumkin va bo'lishi kerak.
+
+### Bir ish, ko'p talab
+
+Uch standart uchun uch alohida jarayon yozmang. Bitta yaxshi alert kartasi va smena jurnali bir vaqtda bir nechta talabga dalil bo'ladi. Buni **kontrol xaritasi** bilan boshqaring: har nazorat bir marta tasvirlanadi, keyin qaysi talablarga javob berishi belgilanadi. Ichki nazorat nomi sizniki bo'lsin (masalan "audit log saqlash"), standart raqamlari unga bog'lanadigan ustun. Standart yangilanganda faqat bog'lanish o'zgaradi, jarayon emas.
+
+Xaritada har qator uchun egasi va tekshiruv chastotasi bo'lsin. Egasiz dalil bir yildan keyin yo'qoladi, chunki uni yig'adigan odam ketadi yoki tizim almashadi.
+
 ## Misol: dalil xaritasi
 
 Laboratoriyadagi `soc.program.compliance` dalil nomlarini talablar bilan moslaydi. Undagi ro'yxat va raqamlar o'quv modeli, shuning uchun ISO va SOC 2 qatorlarida raqamni kesib tashlab, faqat mavzuni chiqaramiz.
@@ -253,6 +271,12 @@ check("doiradan tashqari tekshirilmaydi", () => retention([s("e", "2026-06-01", 
 check("yosh manbada teshik", () => retention([s("f", "2026-03-01", "2026-03-01", "2026-01-01")], t)[0]?.problem === "total");
 ```
 
+### Auditor bilan ishlash
+
+Audit suhbatida qisqa va aniq javob bering, bilmaganingizni o'ylab topmang: "tekshirib yuboraman" to'g'ri javob. So'ralgan dalilni bering, ortig'ini emas: butun log bazasini eksport qilish keraksiz shaxsiy ma'lumotni tashqariga chiqaradi. Dalil fayllarini kim, qachon, qaysi so'rov bilan olganini yozing va hash bilan saqlang (95-dars), shunda keyin o'zgarmagani ko'rsatiladi.
+
+Tekshiruvdan keyin ham ish tugamaydi. Sertifikat yoki hisobot ma'lum davr va doiraga tegishli. Yangi xizmat ulanganda, SIEM almashganda yoki provayder o'zgarganda dalil xaritasini yangilang. Shunday o'zgarishlar ko'pincha log manbasini jim qoldiradi, va buni keyingi auditda emas, heartbeat alerti bilan shu kuni bilish kerak.
+
 ## Qachon qo'llamaslik kerak
 
 **Standartni xavfsizlik rejasi o'rniga qo'ymang.** Ro'yxat minimal talab. Ustuvorlik o'z xavfingizdan chiqadi (3 va 4-darslar).
@@ -264,6 +288,19 @@ check("yosh manbada teshik", () => retention([s("f", "2026-03-01", "2026-03-01",
 **Sertifikat bilan savolni yopmang.** Mijozga yoki rahbarga doira, davr va istisnolarni ham ayting.
 
 **Buyruq va skrinshotni qo'lda yig'ishga tayanmang.** Audit oldidan bir haftalik yig'ish keyingi yili takrorlanadi; dalilni jarayonning o'zida hosil qiling.
+
+### Ko'p uchraydigan xatolar
+
+| Xato | Nega zararli | O'rniga |
+|---|---|---|
+| Audit oldidan bir haftada dalil yozish | davr bo'yicha dalil yo'q, soxtalashtirish xavfi | jarayonda avtomatik qoldiring |
+| Sertifikatni "xavfsizmiz" deb aytish | doira va davrdan tashqarisi ko'rinmaydi | cheklov bilan ayting |
+| Retention sozlamasiga qarab, eski yozuvni tekshirmaslik | sozlama bor, ma'lumot yo'q | eski sanani qidirib ko'ring |
+| Bir standart uchun alohida jarayon | takroriy ish va ziddiyat | kontrol xaritasi |
+
+### Kichik misol: bitta savolga javob zanjiri
+
+Auditor 12-iyun kuni uchun `db01` kirishlarini so'raydi. Javob zanjiri: o'sha kunning audit yozuvlari arxivdan ochiladi; manba heartbeat'i o'sha kuni uzilmaganini ko'rsatadi; shu kundagi alertlar ro'yxati va har birining qarori ticket tizimidan chiqadi; kunlik ko'rib chiqish yozuvi mas'ul ismi bilan ilova qilinadi. Zanjirda biror halqa uzilgan bo'lsa, uni oldindan bilish va sababini aytish mumkin. Uzilishni auditor topgani esa har doim yomonroq ko'rinadi.
 
 ## Amalda nima qilish kerak
 

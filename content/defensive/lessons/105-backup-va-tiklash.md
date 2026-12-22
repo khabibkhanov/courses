@@ -173,6 +173,23 @@ Tayyorgarlik: qaror, toza muhit ko'tarish, akkaunt va kalitlarni olish. Tekshiru
 | Tizim testi | xizmat alohida muhitda ko'tariladi va so'rovga javob beradi | tiklash tartibi va bog'liqliklar to'g'ri |
 | Mashq | jamoa hodisa sharoitida vaqt bilan tiklaydi | RTO haqiqiyligi, odamlar va kontaktlar |
 
+### Zaxira tizimining o'zi nishon
+
+Zaxira serveri, uning konsoli va saqlash joyi eng muhim aktivlar ro'yxatiga kiradi: u yerda hamma ma'lumotning nusxasi va uni o'chirish huquqi bor. Uni himoya qilish oddiy server himoyasidan qattiqroq bo'ladi (kurs tavsiyasi):
+
+- konsolga kirish faqat alohida akkaunt va MFA bilan, boshqaruv tarmog'idan;
+- o'chirish va saqlash muddatini qisqartirish huquqi kundalik ishdan ajratilgan;
+- zaxira agenti ulanadigan port va akkauntlar ro'yxati aniq;
+- zaxira tizimining o'z loglari markazga, o'zi o'zgartira olmaydigan joyga ketadi.
+
+SOC uchun shu yerdan bir nechta kuzatiladigan hodisa chiqadi: saqlash siyosati o'zgardi, nusxalar ommaviy o'chirildi, ish o'chirib qo'yildi, hajm keskin kamaydi yoki keskin o'sdi. Oxirgisi shifrlanish belgisi bo'lishi mumkin, chunki shifrlangan ma'lumot siqilmaydi va farq nusxasi kattalashadi. Bu signal emas, tekshirish uchun savol: katta import yoki ko'chirish ham xuddi shunday ko'rinadi.
+
+### Tiklash tartibi va qaytish qarori
+
+Tiklash rejasi xizmatlar ro'yxati emas, bog'liqlik grafi. Ilova bazasiz, baza nom xizmatisiz, hammasi identifikatsiyasiz ishlamaydi. Reja uch narsani yozadi: tartib, har bosqichning tekshiruv mezoni va keyingisiga o'tish qarorini kim beradi. Mezon o'lchanadigan bo'lsin: "baza ishlayapti" emas, "oxirgi buyurtma raqami egasi aytgan qiymatga mos va ilova sinov so'rovini bajaradi".
+
+Toza muhit ham shart. Tiklangan server eski, buzilgan tarmoqqa ulanib, o'g'irlangan parol bilan kutib olinsa, hodisa takrorlanadi. Shuning uchun ulashdan oldin: kirish yo'li yopilgan, parollar va kalitlar almashtirilgan, qo'shilgan monitoring yoqilgan. Nusxadagi persistence ham qaytib kelishi mumkin, shu sababli tiklangan hostni avval izolyatsiyada tekshiring.
+
 ## Misol: Avtopark nusxalari
 
 Avval hozirgi holatni 3-2-1 bo'yicha tekshiramiz.
@@ -294,6 +311,12 @@ check("o'zgaruvchan nusxa olinmaydi", () => pickBackup([v("2026-04-11T02:00:00Z"
 check("chegaradagi nusxa olinmaydi", () => pickBackup([v("2026-04-11T02:00:00Z")], "2026-04-11T02:00:00Z", "2026-04-12T02:00:00Z") === null);
 ```
 
+### Natijani rahbariyatga aytish
+
+Hisob chiqqanda rahbar texnik tafsilot emas, qaror so'raydi. Javobni uch raqam bilan bering: qaytish vaqti (bitta oqim yoki parallel), yo'qoladigan ma'lumot davri va bu raqamlar qaysi farazga tayanadi. Masalan: "tergov bo'yicha toza nusxa 1-mart kechasi olingan, ikki kundan ortiq yozuv yo'qoladi, uni buyurtma ilovasi va bank ko'chirmasidan qisman qayta yig'ish mumkin; bunga alohida odam va vaqt kerak". Variantlar va ularning xavfi aytiladi, tanlov xizmat egasida qoladi.
+
+Raqam va'da emas. Buzilish vaqti tergov davomida o'zgarsa, nusxa tanlovi ham o'zgaradi, shuning uchun har yangilanishda "hozircha" deb va qachon qayta aytishingizni yozing (89-darsdagi aloqa ritmi).
+
 ## Qachon qo'llamaslik kerak
 
 **Replika zaxira emas.** Replika o'chirish va shifrlashni ham sinxron ko'chiradi. U RTO uchun yaxshi, o'tmishga qaytish uchun yaramaydi. Snapshot ham o'sha platforma va akkauntda tursa, umumiy nuqta saqlanib qoladi.
@@ -305,6 +328,16 @@ check("chegaradagi nusxa olinmaydi", () => pickBackup([v("2026-04-11T02:00:00Z")
 **Tiklashga shoshmang.** Shifrlangan serverni darhol ustidan yozsangiz dalil yo'qoladi (95 va 96-darslar). Avval nima saqlanishini hal qiling.
 
 **Nusxa bor deb containment'ni kechiktirmang.** Zaxira ma'lumotni qaytaradi, o'g'irlangan ma'lumotni qaytarmaydi.
+
+### Ko'p uchraydigan xatolar
+
+| Xato | Nega zararli | O'rniga |
+|---|---|---|
+| Faqat muvaffaqiyat xabariga ishonish | ish tugadi, lekin fayl o'qilmasligi yoki kerakli baza kirmagan bo'lishi mumkin | tiklab, ilova javobini tekshiring |
+| Zaxira akkaunti va kalitini o'sha tizimda saqlash | shifrlash bilan kalit ham yo'qoladi | oflayn, alohida nusxa |
+| Saqlash muddatini hujumchining ichkarida turish vaqtidan qisqa qo'yish | toza nusxa qolmaydi | bir necha haftalik va oylik nuqtalar |
+| Tiklash vaqtini tarmoq tezligidan hisoblash | haqiqiy tezlik ko'pincha past | o'lchangan qiymatni yozing |
+| Hodisada birinchi nomzod nusxani ulash | persistence ham qaytadi | alohida muhitda tekshirib ulang |
 
 ## Amalda nima qilish kerak
 

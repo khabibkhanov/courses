@@ -24,6 +24,7 @@
   course: defensive
   lesson: 32
 - term: value modifier
+  aliases: [modifier]
   uz: "Sigma'da maydon nomiga quvur belgisi bilan qo'shilib, qiymat qanday solishtirilishini o'zgartiradigan ko'rsatma, masalan contains yoki endswith."
   course: defensive
   lesson: 32

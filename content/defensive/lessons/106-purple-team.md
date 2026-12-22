@@ -146,6 +146,22 @@ Birinchi uzilgan bo'g'in bo'shliq turini beradi. **Telemetriya** bo'shlig'i host
 
 Bir marta o'tgan sinov doim o'tmaydi: agent yangilanadi, maydon nomi o'zgaradi, istisno qo'shiladi, manba o'chadi. Shuning uchun har tuzatilgan bo'shliqdan **regressiya namunasi** qoladi (35-dars) va ikki darajada takrorlanadi. Arzon daraja: saqlangan hodisalarni qoidadan o'tkazish (har o'zgarishda). Qimmat daraja: hostda nazoratli qayta bajarish (chorakda yoki agent, parser yangilanganda), chunki faqat u telemetriya va yig'ishni ham tekshiradi.
 
+### Sinov jurnali
+
+Sinovning eng arzon va eng ko'p unutiladigan qismi aniq jurnal. Har amal uchun kamida: boshlanish va tugash vaqti (UTC), host, akkaunt, manba manzili, texnika identifikatori, kutilgan log manbasi va kutilgan alert. Jurnalsiz "alert kelmadi" degan xulosa shubhali: amal umuman bajarilmagan, boshqa hostda bajarilgan yoki vaqt farqi sabab qidiruv oynasidan tashqarida qolgan bo'lishi mumkin. Soat sinxronligi shu yerda ham muhim (10-dars).
+
+Kutilgan natijani sinovdan **oldin** yozing. Keyin yozilgan "bu baribir ko'rinmasligi kerak edi" degan izoh bo'shliqni yo'qqa chiqaradi. Kutilgan va kuzatilgan ikki alohida ustun bo'lsin.
+
+### Uchrashuv tartibi
+
+Purple mashq qisqa sikllar bilan boradi: bitta qadam bajariladi, ikki tomon birga qidiradi, uzilish joyi nomlanadi, tuzatish egasi yoziladi, keyingisiga o'tiladi. Tuzatishni o'sha zahoti qilish mumkin bo'lsa qiling va qadamni qayta bajaring. Katta tuzatish (yangi manba, parser) uchun ticket ochiladi.
+
+Natijani ayblov sifatida ishlatmang: bo'shliq topish mashqning maqsadi. Kimningdir qoidasi ishlamadi degan xulosa odamlarni keyingi safar xavfsiz, ya'ni oson qadamlarni tanlashga undaydi (94-darsdagi blameless tamoyil). Hisobotda raqamlar faraz va chegaralari bilan beriladi: nechta texnika tanlandi, nima uchun aynan shular, nimalar qamralmadi.
+
+### Texnikani tanlash
+
+Ro'yxatdagi hamma texnikani sinab bo'lmaydi. Tanlov uch savoldan chiqadi: tahdid modelingizda qaysi aktyor va yo'l bor (3 va 73-darslar), qaysi aktivga tegadi va qaysi aniqlash yangi yoki yaqinda o'zgargan. Allaqachon har hafta haqiqiy alert beradigan qoidani sinashdan ko'ra, hech qachon ishlamagan jim qoidani sinash ko'proq ma'lumot beradi.
+
 ## Misol: sinov natijasini qadamlarga yoyish
 
 > **Ta'lim maqsadida.** Phishing xati, endpoint persistence va web shell izlari bu yerda faqat himoyachi ko'radigan sintetik log sifatida berilgan. Bunday amalni ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) va 278-4-moddasi (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
@@ -238,6 +254,14 @@ check("to'liq yo'l o'tgan", () => gap(s(true, true, true, true)) === "passed");
 check("yozilmagan hodisa uchun eski alert hisobga olinmaydi", () => gap(s(false, true, true, true)) === "telemetry");
 ```
 
+### Sinov va javob: odamlarni ham o'lchash
+
+Alert chiqishi yarim yo'l. Sinovning ikkinchi qismida navbatchi alertni qanday ochganini, qaysi savolni berganini, runbook qayerda yordam bermaganini kuzating. Ko'p uchraydigan bo'shliqlar: alert matnida host egasi yo'q, keyingi qidiruv uchun so'rov tayyor emas, hostni ajratish huquqi kimdaligi noma'lum, tunda aloqa ro'yxati eskirgan. Ularning hech biri qoida bilan yopilmaydi, hammasi runbook, ruxsat va aloqa ishi.
+
+Javob vaqtini o'lchashda boshlanish nuqtasini oldindan kelishing: hodisa bajarilgan paytmi, alert chiqqan paytmi yoki navbatchi ochgan paytmi. Har xil nuqta bilan o'lchangan ikki sinovni solishtirib bo'lmaydi. Natijani keyingi sinovda shu ta'rif bilan takrorlang va faqat o'zgarishni ko'rsating, bitta yaxshi natijani "tizim tayyor" deb e'lon qilmang.
+
+Oxirida tozalashni tasdiqlang: yaratilgan akkaunt, fayl, rejalashtirilgan vazifa va vaqtincha istisnolar olib tashlandi, buni kim tekshirgani yozildi.
+
 ## Qachon qo'llamaslik kerak
 
 **Asos yo'q bo'lsa sinov erta.** Loglar yig'ilmagan, navbatni hech kim o'qimaydigan muhitda sinov bitta narsani aytadi: hech narsa ko'rinmaydi. Buni inventar ham aytadi, arzonroq.
@@ -249,6 +273,20 @@ check("yozilmagan hodisa uchun eski alert hisobga olinmaydi", () => gap(s(false,
 **Ball musobaqasiga aylantirmang.** "90% qamrov" texnikalar ro'yxatidan tanlangan namunalarga bog'liq. Bitta texnikaning boshqa bajarilish yo'li sinalmagan qoladi.
 
 **Sinov uchun istisno qoldirmang.** Shovqinni kamaytirish uchun sinov manzilini allowlist'ga qo'yish va unutish doimiy ko'r nuqta ochadi: har istisnoda egasi va tugash sanasi bo'lsin.
+
+### Ko'p uchraydigan xatolar
+
+| Xato | Nega zararli | O'rniga |
+|---|---|---|
+| Sinovni faqat alert chiqqaniga qarab baholash | telemetriya, yig'ish va javob bo'shliqlari yashirinadi | qadam matritsasi |
+| Sinov vaqtida qoidani yashirincha yozib, "o'tdi" deyish | umumiylik tekshirilmaydi | tuzatishdan keyin o'zgartirilgan sharoitda qayta bajaring |
+| Faqat ommabop texnikalarni tanlash | o'z xavfingiz qoplanmaydi | tahdid modelidan tanlang |
+| Sinovdan keyin tozalamaslik | sinov akkaunti va istisno haqiqiy eshikka aylanadi | tozalash ro'yxati va tekshiruvchi |
+| Natijani odamlarni baholashga ishlatish | jamoa oson sinov tanlaydi | bo'shliqni tizim xatosi deb yozing |
+
+### Avtopark uchun birinchi mashq qanday ko'rinadi
+
+Birinchi urinish kichik bo'lsin. Maqsad: "`ws` stansiyasida Office ilovasidan skript interpretatori ishga tushsa, o'n besh daqiqada navbatchi alertni ko'radi". Doira: bitta sinov stansiyasi va sinov akkaunti, ish kuni kunduzi, tizim egasining yozma ruxsati. Kutilgan dalil: process yaratilishi hodisasi, markazda parse qilingan yozuv, bitta nomlangan qoida alerti va ticket. Muvaffaqiyat mezoni shu to'rt narsaning hammasi. Birortasi yo'q bo'lsa mashq muvaffaqiyatsiz emas, u aniq bo'shliqni topgan bo'ladi.
 
 ## Amalda nima qilish kerak
 
