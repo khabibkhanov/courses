@@ -1034,11 +1034,11 @@ attack-t1490:
   kind: web
   url: https://attack.mitre.org/techniques/T1490/
 nist-ir-8374:
-  title: "NIST IR 8374, Ransomware Risk Management: A Cybersecurity Framework Profile"
+  title: "NIST IR 8374 Rev. 1, Ransomware Risk Management: A Cybersecurity Framework 2.0 Community Profile"
   author: "NIST"
-  year: 2022
+  year: 2026
   kind: spec
-  url: https://csrc.nist.gov/pubs/ir/8374/final
+  url: https://csrc.nist.gov/pubs/ir/8374/r1/final
 attack-t1110:
   title: "T1110 Brute Force"
   author: "The MITRE Corporation"
@@ -1284,7 +1284,7 @@ ms-oauth-consent:
   author: "Microsoft"
   year: 2026
   kind: docs
-  url: https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-app-consent
+  url: https://learn.microsoft.com/en-us/security/operations/incident-response-playbook-app-consent
 cisa-scuba:
   title: "Secure Cloud Business Applications (SCuBA) Project"
   author: "CISA"
@@ -1747,3 +1747,99 @@ comptia-cysa:
   year: 2026
   kind: web
   url: https://www.comptia.org/en-us/certifications/cybersecurity-analyst/
+man-cron:
+  title: "cron(8)"
+  author: "Linux man-pages"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/cron.8.html
+man-ld-so:
+  title: "ld.so(8)"
+  author: "Linux man-pages"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/ld.so.8.html
+man-dpkg:
+  title: "dpkg(1)"
+  author: "Linux man-pages"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/dpkg.1.html
+man-systemctl:
+  title: "systemctl(1)"
+  author: "Linux man-pages"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/systemctl.1.html
+man-journal-fields:
+  title: "systemd.journal-fields(7)"
+  author: "Linux man-pages"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/systemd.journal-fields.7.html
+ms-cmdline-audit:
+  title: "Command line process auditing"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/command-line-process-auditing
+ms-run-keys:
+  title: "Run and RunOnce Registry Keys"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys
+bind-arm:
+  title: "BIND 9 Administrator Reference Manual"
+  author: "ISC"
+  year: 2026
+  kind: docs
+  url: https://bind9.readthedocs.io/en/stable/reference.html
+zeek-conn-script:
+  title: "Zeek: base/protocols/conn/main.zeek"
+  author: "The Zeek Project"
+  year: 2026
+  kind: docs
+  url: https://github.com/zeek/zeek/blob/master/scripts/base/protocols/conn/main.zeek
+nginx-realip:
+  title: "Module ngx_http_realip_module"
+  author: "nginx"
+  year: 2026
+  kind: docs
+  url: https://nginx.org/en/docs/http/ngx_http_realip_module.html
+rfc-7239:
+  title: "RFC 7239: Forwarded HTTP Extension"
+  author: "IETF"
+  year: 2014
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7239
+iam-identifiers:
+  title: "IAM identifiers"
+  author: "AWS"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html
+rfc-8301:
+  title: "RFC 8301: Cryptographic Algorithm and Key Usage Update to DKIM"
+  author: "IETF"
+  year: 2018
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc8301
+rfc-9990:
+  title: "RFC 9990: DMARC Aggregate Reporting"
+  author: "IETF"
+  year: 2026
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9990
+linux-sysctl-docs:
+  title: "Documentation for /proc/sys/"
+  author: "The Linux Kernel documentation"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/sysctl/index.html
+first-cti-curriculum:
+  title: "CTI SIG Curriculum: Introduction to CTI"
+  author: "FIRST"
+  year: 2026
+  kind: web
+  url: https://www.first.org/global/sigs/cti/curriculum/cti-introduction

@@ -1,0 +1,293 @@
+---
+n: 96
+slug: disk-image
+title: "Disk image va triage to'plami: nusxalash, write blocker va hash"
+summary: "Bit-for-bit disk image va logical nusxa nimani beradi, write blocker nima uchun kerak, image'ni hash va blok hash'lari bilan qanday tekshirish. Laboratoriyada buzilgan va kesilgan nusxada qaysi bloklar ishonchli ekanini aniqlaysiz va triage to'plami bilan to'liq image narxini solishtirasiz."
+duration: 45
+sources:
+  - id: nist-800-86
+    note: "Logical backup va bit stream imaging farqi, write blocker, nusxani message digest bilan tekshirish, asl tashuvchini saqlab nusxa ustida ishlash"
+  - id: nist-cftt
+    note: "Forensik vositalarni (disk imaging, write block) sinash dasturi"
+  - id: nist-fips-180-4
+    note: "SHA-2 oilasidagi hash algoritmlari; digest xabar o'zgarganini aniqlash uchun"
+  - id: swgde
+    note: "Yig'ish bo'yicha amaliy hujjatlar to'plami; dars umumiy yo'nalish sifatida tayanadi"
+quiz:
+  - q: "Fayllarni oddiy nusxalab olgan tahlilchi o'chirilgan faylni topolmadi. Sabab nima?"
+    options:
+      - "Hash noto'g'ri hisoblangan"
+      - "Logical nusxa faqat fayl tizimidagi mavjud fayllarni oladi; o'chirilgan fayl qoldiqlari va bo'sh joy kirmaydi"
+      - "Write blocker yoqilmagan"
+      - "Disk shifrlangan bo'lishi shart"
+    answer: 1
+    explain: "NIST 800-86: logical backup katalog va fayllarni nusxalaydi, o'chirilgan fayllar va slack space'ni emas. Bit stream image bit ma-bit hamma narsani oladi."
+  - q: "Image olingandan keyin umumiy SHA-256 mos kelmadi, lekin blok hash'larida faqat bitta blok farq qiladi. Eng to'g'ri harakat?"
+    options:
+      - "Image'ni butunlay toza deb hisoblash: bitta blok muhim emas"
+      - "Umumiy hash'ni yangisiga almashtirib qo'yish"
+      - "Qolgan bloklarni ham tashlab yuborish"
+      - "Farqni hujjatlashtirish, imkon bo'lsa qayta olish; shu blokka tegadigan natijalarni ishonchsiz deb belgilash"
+    answer: 3
+    explain: "Blok hash'i zararni lokalizatsiya qiladi: qolgan ma'lumot ishlatilishi mumkin, ammo farq yashirilmaydi. Manifestni 'tuzatish' dalilni soxtalashtirishdir."
+  - q: "Write blocker nima qiladi va nimani kafolatlamaydi?"
+    options:
+      - "Kompyuterning tashuvchiga yozishini to'sadi; OS keshidagi o'zgarishlar va ishlab turgan tizimning o'zi yozishi boshqa masala"
+      - "Image'ni shifrlaydi"
+      - "Diskdagi zararli dasturni o'chiradi"
+      - "Hash hisoblashning o'rnini bosadi"
+    answer: 0
+    explain: "800-86 ta'rifi: saqlash tashuvchisiga yozishni to'sadigan apparat yoki dasturiy vosita. MAC vaqtlari OS keshida o'zgargan ko'rinishi mumkinligi ham o'sha hujjatda aytilgan. Nusxa to'g'riligini baribir hash bilan tekshirasiz."
+  - q: "Severity past, 2 TB disk, hozir kerakli javob faqat oxirgi kirishlar. Nima maqsadga muvofiq?"
+    options:
+      - "Har doim to'liq image, boshqa yo'l yo'q"
+      - "Hech narsa yig'masdan hostni o'chirish"
+      - "Maqsadli triage to'plami (loglar, konfiguratsiya, artefaktlar), cheklovi yozilgan va to'liq image kerak bo'lsa keyin olinadi"
+      - "Faqat tizim vaqtini yozib olish"
+    answer: 2
+    explain: "To'liq image vaqt va joy talab qiladi. Triage to'plami tezroq, lekin unga kirmagan narsa (o'chirilgan fayllar) yo'qolishi mumkin, shuning uchun cheklov yoziladi."
+  - q: "Tahlil qayerda bajarilishi kerak?"
+    options:
+      - "Asl diskda, shunda hech narsa farq qilmaydi"
+      - "Tasdiqlangan ishchi nusxada; asl tashuvchi va birinchi nusxa o'zgarmas saqlanadi"
+      - "Faqat ishlab turgan serverda"
+      - "Ishonchli xodimning shaxsiy kompyuterida"
+    answer: 1
+    explain: "800-86 tahlilni nusxa ustida olib borishni va asl tashuvchi saqlanishini tavsiya qiladi: nusxa buzilsa, undan qayta yaratiladi."
+  - q: "Nusxa hajmi manifestdagidan kichik. Bu nimani anglatadi?"
+    options:
+      - "Disk siqilgan, demak hammasi joyida"
+      - "Hash algoritmi noto'g'ri"
+      - "Nusxa to'liq emas: kesilgan yoki yetishmayotgan qism bor, o'sha bloklar tekshiruvdan o'tmaydi"
+      - "Write blocker ma'lumotni qisqartirgan"
+    answer: 2
+    explain: "Hajm mosligi alohida tekshiriladi. Kesilgan image'ning oxirgi bloklari yetishmaydi va ularga tegishli xulosalar qilinmaydi."
+task:
+  title: "Buzilgan image'da qaysi dalil ishonchli"
+  prompt: |
+    `reliability(items, manifest, copy)` funksiyasini yozing. `items` - `{ name, offset, length }` ro'yxati (baytlarda). `manifest` - `soc.forensics.acquire` natijasi, `copy` - tekshirilayotgan nusxa. Har item uchun `"ishonchli"` yoki `"buzilgan"` qaytaring: item egallagan bloklarning birortasi ham hash tekshiruvidan o'tmasa yoki nusxada yetishmasa, u buzilgan.
+
+    Ko'mak: `soc.forensics.verifyImage(copy, manifest).bad` buzilgan blok raqamlarini beradi. Blok raqami 0 dan boshlanadi.
+  lang: ts
+  starter: |
+    type Item = { name: string; offset: number; length: number };
+    type Manifest = ReturnType<typeof soc.forensics.acquire>;
+
+    function reliability(items: Item[], manifest: Manifest, copy: Uint8Array): Record<string, string> {
+      // TODO: verifyImage natijasidagi buzilgan bloklarni item oralig'i bilan solishtiring
+      return Object.fromEntries(items.map((it) => [it.name, "ishonchli"]));
+    }
+
+    const disk = soc.forensics.sampleDisk(5, 16, 512);
+    const manifest = soc.forensics.acquire(disk);
+    const copy = disk.slice();
+    copy[1100] ^= 1;
+    const items = [
+      { name: "auth.log", offset: 0, length: 900 },
+      { name: "shell-tarix", offset: 1024, length: 400 },
+      { name: "arxiv", offset: 4000, length: 1000 },
+    ];
+    console.log(reliability(items, manifest, copy));
+  solution: |
+    type Item = { name: string; offset: number; length: number };
+    type Manifest = ReturnType<typeof soc.forensics.acquire>;
+
+    function reliability(items: Item[], manifest: Manifest, copy: Uint8Array): Record<string, string> {
+      const bad = soc.forensics.verifyImage(copy, manifest).bad;
+      const out: Record<string, string> = {};
+      for (const it of items) {
+        const first = Math.floor(it.offset / manifest.blockSize);
+        const last = Math.floor((it.offset + it.length - 1) / manifest.blockSize);
+        out[it.name] = bad.some((b) => b >= first && b <= last) ? "buzilgan" : "ishonchli";
+      }
+      return out;
+    }
+
+    const disk = soc.forensics.sampleDisk(5, 16, 512);
+    const manifest = soc.forensics.acquire(disk);
+    const copy = disk.slice();
+    copy[1100] ^= 1;
+    const items = [
+      { name: "auth.log", offset: 0, length: 900 },
+      { name: "shell-tarix", offset: 1024, length: 400 },
+      { name: "arxiv", offset: 4000, length: 1000 },
+    ];
+    console.log(reliability(items, manifest, copy));
+  solutionNotes: |
+    - Item bir nechta blokni egallashi mumkin: birinchi va oxirgi blok raqamini hisoblang.
+    - Oxirgi bayt `offset + length - 1`: chegarada bitta blok ortiqcha olinmasin.
+    - Kesilgan nusxada `verifyImage` yetishmayotgan bloklarni ham `bad` ga qo'shadi.
+    - "Ishonchli" faqat baytlar manifestga mosligini bildiradi, mazmun rostligini emas.
+  checklist:
+    - "buzilgan blokka tegadigan item belgilanadi"
+    - "blok chegarasida tugaydigan item keyingi blokni olmaydi"
+    - "kesilgan nusxada oxirgi itemlar buzilgan chiqadi"
+    - "toza nusxada hammasi ishonchli"
+---
+
+## Muammo
+
+Avtopark MChJ'da xodimning ish stansiyasi phishing hodisasiga tushgan. Administrator "nusxasini oldim" deydi: u `Documents` papkasini tashqi diskka ko'chirgan. Bir hafta o'tib savol paydo bo'ladi: vaqtinchalik papkadagi arxiv o'chirilgan edi, uni tiklab bo'ladimi? Yo'q, chunki o'chirilgan fayl va bo'sh joydagi qoldiq ko'chirishga kirmagan, asl disk esa qayta o'rnatilib bo'lingan.
+
+Ikkinchi holat: to'liq image olingan, lekin uni ochganda hash mos kelmaydi. Jamoa nima qilishni bilmaydi: hamma narsani tashlaymizmi yoki e'tibor bermaymizmi? Ikkalasi ham noto'g'ri javob.
+
+## Asosiy g'oya
+
+### Ikki xil nusxa
+
+NIST SP 800-86 ikki usulni farqlaydi:
+
+| Usul | Nima oladi | Nimani olmaydi | Narxi |
+|---|---|---|---|
+| Logical backup | Fayl tizimidagi katalog va fayllar | O'chirilgan fayllar, slack space'dagi qoldiqlar | Kam joy, tez |
+| Bit stream imaging (disk image) | Tashuvchining bit ma-bit nusxasi, bo'sh va slack joy bilan | Xotira va diskda hech qachon bo'lmagan ma'lumot | Ko'p joy va vaqt |
+
+Agar dalil intizomiy yoki sud jarayonida kerak bo'lishi mumkin bo'lsa, hujjat bit stream image olishni, asl tashuvchini belgilab xavfsiz saqlashni va barcha keyingi tahlilni nusxada bajarishni tavsiya qiladi. Image yaratish qadamlari yozib boriladi, shunda boshqa tahlilchi xuddi shu nusxani qayta olishi mumkin.
+
+### Write blocker
+
+Diskni kompyuterga ulaganingizda operatsion tizim unga yozishi mumkin: mount, jurnal, access time. **Write blocker** - kompyuterning ulangan saqlash tashuvchisiga yozishini to'sadigan apparat yoki dasturiy vosita. 800-86 shuni ham eslatadi: blocker tashuvchidagi vaqtlarni himoya qiladi, lekin OS ularni xotirada o'zgargan holda ko'rsatishi mumkin.
+
+Vositaga "ishonaman" demang, sinang. NIST'ning CFTT dasturi (Computer Forensics Tool Testing) disk imaging va write block vositalarini sinaydi. Lekin natija muayyan versiya uchun: o'z jamoangizdagi qurilma va versiyani ma'lum sinov diskida tekshiring.
+
+Ishlab turgan server diskini o'chirmasdan olsangiz, blocker yordam bermaydi: tizim o'zi yozmoqda. Bunday nusxa "live" deb belgilanadi va ichida nomuvofiqlik bo'lishi mumkin.
+
+## Chuqurroq: tekshiruv, qisman buzilish va triage to'plami
+
+### Umumiy hash va blok hash'i
+
+Olingan image uchun message digest hisoblanadi va asl bilan solishtiriladi. 800-86 MD5 va SHA-1 ni ko'p ishlatiladigan sifatida sanaydi (hujjat 2006-yilgi); hozir yangi ishda SHA-256 (FIPS 180-4) oqilona tanlov.
+
+Bitta umumiy hash "hammasi mos yoki mos emas" deydi. **Blok hash'lari** (piecewise hashing) esa farq qaysi qismda ekanini ko'rsatadi. Bitta yomon sektor yoki uzilgan uzatish bo'lsa, qolgan 99 foizdan voz kechish shart emas: buzilgan bloklar hisobotda aytiladi va ularga tegadigan xulosalar ishonchsiz deb belgilanadi.
+
+### Sparse va siqish
+
+Katta diskning ko'p qismi nol bloklar bo'ladi. Forensik formatlar ularni ixcham saqlashi mumkin. Tekshiruv baribir mantiqiy to'liq tarkib bo'yicha bo'ladi: ixchamlashtirilgan fayl hash'i emas, ochilgan baytlar hash'i solishtiriladi.
+
+### Triage to'plami
+
+**Triage to'plami** - to'liq image o'rniga savolga javob beradigan tanlab yig'ilgan fayllar: log, konfiguratsiya, persistence joylari, artefaktlar. U tez va kichik, lekin chegarasi aniq: tanlanmagan narsa yo'q. Qaysi savolga javob berishini va nimani qamramaganini yozib qo'ying. Severity yuqori va ildiz sabab noma'lum bo'lsa, to'liq image olish asosliroq.
+
+## Misol: image tekshiruvi
+
+> **Ta'lim maqsadida.** Phishing hodisasidan keyingi disk dalili bu yerda sintetik baytlar. Begona kompyuter axborotini ruxsatsiz nusxalash Jinoyat kodeksining 278-2-moddasiga tushishi mumkin (kurs talqini); diskda shaxsga doir ma'lumot bor, nusxani faqat vakolat doirasida oling (O'RQ-547, 10-modda, kurs talqini). Batafsil: 2-dars.
+
+`soc.forensics.sampleDisk` 16 blokli zararsiz "disk" yasaydi. Manifest olamiz, keyin bir bayti o'zgargan va kesilgan nusxani tekshiramiz.
+
+```soc run
+const F = soc.forensics;
+const disk = F.sampleDisk(1, 16, 512);
+const man = F.acquire(disk);
+console.log(`hajm: ${man.size}, blok: ${man.blockSize}, sha256: ${man.sha256.slice(0, 16)}...`);
+const flipped = disk.slice();
+flipped[1030] ^= 1;
+for (const [nom, copy] of [["toza", disk.slice()], ["1 bit o'zgargan", flipped], ["kesilgan", disk.slice(0, 7000)]] as const) {
+  const r = F.verifyImage(copy, man);
+  console.log(`${nom.padEnd(16)} match=${r.match} hajm=${r.sizeMatch} buzilgan=[${r.bad}] ${r.intact}/${r.total}`);
+}
+const s = F.sparse(disk);
+console.log(`sparse: ${s.stored} bayt saqlanadi, ${s.saved} tejaladi, ${s.extents.length} bo'lak`);
+```
+
+```text
+hajm: 8192, blok: 512, sha256: 04174fdd651d9de7...
+toza             match=true hajm=true buzilgan=[] 16/16
+1 bit o'zgargan  match=false hajm=true buzilgan=[2] 15/16
+kesilgan         match=false hajm=false buzilgan=[13,14,15] 13/16
+sparse: 6656 bayt saqlanadi, 1536 tejaladi, 4 bo'lak
+```
+
+Bitta bit umumiy hash'ni butunlay boshqa qiladi, blok ro'yxati esa faqat 2-blokni ko'rsatadi. Kesilgan nusxada oxirgi bloklar (yetishmaydigan va qisman) buzilgan deb chiqadi.
+
+Endi logical nusxa nimani yo'qotishini modeldagi fayl tizimida ko'ramiz va to'liq image narxini hisoblaymiz. Tezlik va hajm parametr: haqiqiy qiymat qurilma va interfeysga bog'liq.
+
+```soc run
+const F = soc.forensics;
+const v = F.volume();
+const logical = v.files.filter((f) => !f.deleted);
+console.log(`hamma fayl yozuvi: ${v.files.length}, logical nusxada: ${logical.length}`);
+for (const f of v.files.filter((x) => x.deleted)) {
+  const r = F.recover(v, f.path);
+  console.log(`o'chirilgan: ${f.path.split("/").pop()} -> ${r.status} (qayta egallangan klaster: [${r.reused}])`);
+}
+const mbps = 200;
+for (const [nom, gb] of [["to'liq image 512 GB", 512], ["triage to'plami 3 GB", 3]] as const) {
+  console.log(`${nom}: ${((gb * 1000) / mbps / 60).toFixed(1)} daqiqa (${mbps} MB/s)`);
+}
+```
+
+```text
+hamma fayl yozuvi: 7, logical nusxada: 5
+o'chirilgan: royxat.txt -> to'liq (qayta egallangan klaster: [])
+o'chirilgan: arxiv.tmp -> qisman (qayta egallangan klaster: [9])
+to'liq image 512 GB: 42.7 daqiqa (200 MB/s)
+triage to'plami 3 GB: 0.3 daqiqa (200 MB/s)
+```
+
+Logical nusxada ikkita o'chirilgan fayl umuman yo'q. Bit stream image'da ulardan biri to'liq, ikkinchisi qisman tiklanadi: klasterlaridan biri keyin boshqa faylga berilgan. Demak "o'chirildi" hali "yo'qoldi" degani emas, ammo vaqt o'tgan sari imkon kamayadi. Model fayl tizimi soddalashtirilgan: real NTFS va ext4 da tiklash ancha murakkab, SSD'da esa TRIM tufayli ma'lumot qaytmasligi mumkin.
+
+### Mashq: buzilgan image'da qaysi dalil ishonchli
+
+Image'da bir necha dalil fayli turli manzillarda yotadi. Qaysilari hali ishonchli ekanini blok raqamlaridan aniqlang.
+
+```soc run
+type Item = { name: string; offset: number; length: number };
+type Manifest = ReturnType<typeof soc.forensics.acquire>;
+
+function reliability(items: Item[], manifest: Manifest, copy: Uint8Array): Record<string, string> {
+  // TODO: verifyImage natijasidagi buzilgan bloklarni item oralig'i bilan solishtiring
+  return Object.fromEntries(items.map((it) => [it.name, "ishonchli"]));
+}
+
+const disk = soc.forensics.sampleDisk(5, 16, 512);
+const manifest = soc.forensics.acquire(disk);
+const copy = disk.slice();
+copy[1100] ^= 1;
+const items = [
+  { name: "auth.log", offset: 0, length: 900 },
+  { name: "shell-tarix", offset: 1024, length: 400 },
+  { name: "arxiv", offset: 4000, length: 1000 },
+];
+console.log(reliability(items, manifest, copy));
+```
+
+```soc test
+const d2 = soc.forensics.sampleDisk(9, 8, 512);
+const m2 = soc.forensics.acquire(d2);
+const run = (c: Uint8Array, its: { name: string; offset: number; length: number }[]) => reliability(its, m2, c);
+const flip = (at: number) => { const c = d2.slice(); c[at] ^= 1; return c; };
+check("misolda faqat shell-tarix buzilgan", () => { const r = reliability(items, manifest, copy); return r["shell-tarix"] === "buzilgan" && r["auth.log"] === "ishonchli" && r["arxiv"] === "ishonchli"; });
+check("toza nusxa", () => run(d2.slice(), [{ name: "a", offset: 0, length: 4096 }]).a === "ishonchli");
+check("blok chegarasida tugaydi", () => run(flip(512), [{ name: "a", offset: 0, length: 512 }, { name: "b", offset: 512, length: 1 }]).a === "ishonchli");
+check("bir necha blokli item", () => run(flip(2000), [{ name: "a", offset: 0, length: 3000 }]).a === "buzilgan");
+check("kesilgan nusxa", () => { const r = run(d2.slice(0, 3000), [{ name: "boshi", offset: 0, length: 100 }, { name: "oxiri", offset: 3500, length: 100 }]); return r.boshi === "ishonchli" && r.oxiri === "buzilgan"; });
+```
+
+## Qachon qo'llamaslik kerak
+
+**Cloud VM va konteyner uchun "diskni sug'urib olish" yo'q.** Snapshot yoki provayder mexanizmi ishlatiladi va nima olinganini (xotira yo'q, efemer disk yo'qolgan) yozish kerak.
+
+**Shifrlangan disk image'i kalitsiz foydasiz.** Ishlab turgan, ochiq tizimdan kerakli ma'lumotni kalit ochiq paytida olish qarori oldindan rejada bo'lsin.
+
+**Image shoshilinch containment'ni to'xtatmasin.** Soatlab nusxalash davomida hujumchi boshqa hostlarda ishlayotgan bo'lsa, avval ajratish kerak (86-dars).
+
+**"Hash mos" degan xulosani kengaytirmang.** Image asl diskka mosligini ko'rsatadi, disk ichidagi vaqtlar va loglar rostligini emas.
+
+**Ortiqcha yig'ish.** Hodisaga aloqasiz xodim shaxsiy fayllari bo'lgan butun diskni saqlash muddat va kirish cheklovisiz saqlanmasin (20-dars).
+
+## Amalda nima qilish kerak
+
+- Qaysi hodisa darajasida to'liq image, qaysisida triage to'plami olinishini oldindan yozing;
+- blocker va imaging vositasining versiyasini sinov diskida tekshiring va natijani saqlang;
+- har image uchun umumiy SHA-256 va blok hash'i manifestini yarating, manifestni alohida joyda saqlang;
+- asl tashuvchi va birinchi nusxani o'zgarmas omborga qo'ying, ishni ikkinchi nusxada bajaring;
+- hisobotda usul (live yoki o'chirilgan, logical yoki bit stream) va buzilgan bloklarni ko'rsating;
+- xotira kerak bo'lsa, diskdan oldin oling (95-dars).
+
+## Xulosa
+
+- Logical nusxa mavjud fayllarni, bit stream image o'chirilgan qoldiq va bo'sh joyni ham oladi.
+- Write blocker tashuvchiga yozishni to'sadi; u hash tekshiruvini almashtirmaydi va live tizimga yordam bermaydi.
+- Umumiy hash farqni bildiradi, blok hash'i uning joyini ko'rsatadi: buzilishni yashirmang, cheklab yozing.
+- Triage to'plami tez, lekin qamrovi cheklangan; cheklov yoziladi.
+- Keyingi dars diskdagi vaqt belgilarini o'qishni o'rgatadi.

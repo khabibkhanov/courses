@@ -1,0 +1,67 @@
+- term: business email compromise
+  aliases: [BEC]
+  uz: "Qonuniy yoki unga o'xshatilgan biznes pochtasi orqali tashkilotni ruxsatsiz to'lov qilishga undaydigan firibgarlik. Zararli fayl bo'lmasligi mumkin."
+  course: defensive
+  lesson: 68
+- term: inbox qoidasi
+  uz: "Pochta qutisida kelgan xatlarni avtomatik ko'chiradigan, o'chiradigan yoki yo'naltiradigan sozlama. Buzilgan akkauntda javob xatlarini egasidan yashirish uchun qo'yilishi mumkin."
+  course: defensive
+  lesson: 68
+- term: tashqi yo'naltirish
+  uz: "Pochta qutisiga kelgan xatlarning nusxasini yoki o'zini tashkilot domenidan tashqaridagi manzilga avtomatik yuborish sozlamasi. Parol almashtirilgandan keyin ham saqlanib qolishi mumkin."
+  course: defensive
+  lesson: 68
+- term: GuardDuty
+  aliases: [Amazon GuardDuty]
+  uz: "CloudTrail va boshqa AWS manbalaridan tahdid belgilarini qidirib finding chiqaradigan xizmat."
+  course: defensive
+  lesson: 69
+- term: rad to'lqini
+  aliases: ["AccessDenied to'lqini"]
+  uz: "Qisqa vaqtda bitta identity yoki kalitdan ko'p ruxsat rad javobi kelishi. Ruxsatlarni paypaslash yoki buzilgan avtomatizatsiya belgisi bo'lishi mumkin."
+  course: defensive
+  lesson: 69
+- term: InstanceCredentialExfiltration
+  uz: "EC2 instansiyasi uchun berilgan vaqtinchalik credential uning tashqarisida ishlatilganini bildiradigan GuardDuty finding turlari guruhi."
+  course: defensive
+  lesson: 69
+- term: CSPM
+  aliases: [cloud security posture management]
+  uz: "Cloud resurslari sozlamasini muntazam tekshirib, xavfli holatni topish va tuzatishni tashkil qilish amaliyoti."
+  course: defensive
+  lesson: 70
+- term: Block Public Access
+  aliases: [S3 Block Public Access]
+  uz: "S3'da ommaviy kirishni cheklaydigan to'rt sozlama. Access point, bucket, account va organization darajasida qo'llanadi."
+  course: defensive
+  lesson: 70
+- term: AWS Config
+  uz: "AWS resurslari konfiguratsiyasi va uning tarixini yozib, qoidalar bo'yicha mos yoki mos emas deb baholaydigan xizmat."
+  course: defensive
+  lesson: 70
+- term: Falco
+  uz: "Linux yadrosi syscall'larini qoidalar bilan kuzatib, konteyner va hostdagi shubhali xulqni xabar qiladigan ochiq manbali runtime xavfsizlik vositasi."
+  course: defensive
+  lesson: 71
+- term: Pod Security Standards
+  uz: "Kubernetes pod sozlamalari uchun Privileged, Baseline va Restricted profillari. Admission darajasida majburiy qilinishi mumkin."
+  course: defensive
+  lesson: 71
+- term: pods/exec
+  uz: "Ishlayotgan konteyner ichida buyruq bajarishga imkon beradigan Kubernetes API subresursi. Audit unga so'rovni yozadi."
+  course: defensive
+  lesson: 71
+- term: consent
+  aliases: [OAuth consent]
+  uz: "Foydalanuvchi yoki adminning ilovaga so'ralgan ruxsatlarni berishi. Shundan keyin ilova parolsiz, token bilan ishlaydi."
+  course: defensive
+  lesson: 72
+- term: offline_access
+  uz: "Ilovaga refresh token orqali foydalanuvchi qatnashmasdan kirishni davom ettirish imkonini beradigan scope."
+  course: defensive
+  lesson: 72
+- term: delegated ruxsat
+  aliases: [delegated permission]
+  uz: "Ilova kirgan foydalanuvchi nomidan ishlatadigan ruxsat. Application ruxsati esa foydalanuvchisiz ishlaydi."
+  course: defensive
+  lesson: 72

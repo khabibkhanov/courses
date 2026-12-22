@@ -218,7 +218,7 @@ Bitta ustun hukm bermaydi: ichki yangilovchi ham foydalanuvchi katalogida ishlay
 
 ## Misol: uch kunlik jarayon hodisalari
 
-> **Ta'lim maqsadida.** Phishing, lateral movement va nom bilan niqoblanish bu yerda faqat himoyachi ko'radigan sintetik endpoint yozuvi sifatida berilgan. Bunday amallar ruxsatsiz bajarilsa, Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) yoki 278-6-moddasi (Zarar keltiruvchi dasturlar) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Lateral movement va niqoblanish bu yerda sintetik endpoint yozuvi sifatida berilgan; ruxsatsiz bajarilsa, 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) yoki 278-6-moddasi (Zarar keltiruvchi dasturlar) doirasiga tushishi mumkin (kurs talqini). Endpoint ma'lumotini faqat vakolat doirasida yig'ing. Batafsil: 2-dars.
 
 Laboratoriya kunlari ssenariy hodisalarini bersa ham, umumiy shovqin juda bir xil. Shuning uchun har blokda ikki qo'shimcha holat qo'shiladi: oltita ish stansiyasida foydalanuvchi katalogidan ishlaydigan ichki yangilovchi (zararsiz, har safar yangi sessiya GUID) va `ws-112` dagi Temp katalogidan ishga tushgan `svchost.exe` (faqat iz sifatida).
 

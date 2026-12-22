@@ -24,9 +24,9 @@ quiz:
     options:
       - "Past darajani tanlab, keyin ko'tarasiz"
       - "Darajani qo'ymasdan majlis chaqirasiz"
-      - "Yuqori darajani tanlaysiz va keyingi tahlilda qayta ko'rasiz"
       - "Alert qoidasidagi yorliqni ko'chirasiz"
-    answer: 2
+      - "Yuqori darajani tanlaysiz va keyingi tahlilda qayta ko'rasiz"
+    answer: 3
     explain: "Hujjat hodisa paytida darajani bahslashmaslikni, yuqorisini olib keyin postmortem'da ko'rib chiqishni maslahat beradi."
   - q: "Scoping paytida DNS serveri `dc01` hamma ish stansiyalari bilan bog'liq ko'rinadi. To'g'ri yondashuv qaysi?"
     options:
@@ -157,6 +157,10 @@ Laboratoriyadagi `soc.ir.severity` uchta kirishli o'quv matritsasi: ta'sir (1-4)
 
 PagerDuty o'z hujjatida SEV-1 dan SEV-5 gacha tavsif beradi: SEV-1 ommaviy xabar va rahbariyat bilan aloqani talab qiladigan kritik holat, SEV-3 dan yuqorisi "major incident" hisoblanadi va to'liq javob jarayonini ishga tushiradi. Ikki daraja orasida ikkilanilsa, yuqorisi olinadi va bahs keyinga qoldiriladi. Bu bir kompaniyaning mahsulot nosozliklari uchun tili. O'z tashkilotingizda har darajaga o'lchanadigan mezon va u ishga tushiradigan harakat yoziladi: kim uyg'otiladi, qancha vaqtda, kim xabar oladi.
 
+### Ta'sirni uch tomondan so'rash
+
+Ta'sirni bitta son bilan baholashdan oldin uchta alohida savol bering. Funksional ta'sir: qaysi xizmat hozir ishlamayapti yoki ishonib bo'lmaydi (dispetcherlik, `api`, pochta)? Ma'lumotga ta'sir: maxfiylik, yaxlitlik yoki shaxsga doir ma'lumotga tegilganmi, tegilgan bo'lishi mumkinmi? Tiklanish: toza nusxa bormi va qancha vaqt kerak? Uchta javob har xil tomonga tortishi mumkin: ma'lumot o'g'irlanishida xizmat to'liq ishlayveradi, severity esa baribir yuqori. Ma'lumot savoliga "bilmaymiz" javobi berilsa, uni past deb emas, tekshiriladigan ochiq savol deb yozing, chunki xabar berish majburiyati ham shunga bog'liq (2 va 88-darslar).
+
 ### NCISS: og'irlikli ball
 
 CISA NCISS sakkiz toifada savol beradi: Functional Impact, Observed Activity, Location of Observed Activity, Actor Characterization, Information Impact, Recoverability, Cross-Sector Dependency va Potential Impact. Har javob bali toifa og'irligiga ko'paytiriladi va natija 0-100 oralig'iga keltiriladi:
@@ -198,6 +202,25 @@ Domain controller, DNS serveri, NAT manzili va fayl serveri deyarli hamma bilan 
 
 Ikkalasining ham narxi bor. Umumiy obyekt rostdan buzilgan bo'lsa, chegara uni yashiradi. Filtr tor bo'lsa, hali shubhali deb tanilmagan hodisa qoladi. Demak filtr va chegara tahlil faraziga aylanadi va hisobotda yoziladi.
 
+### Seed va vaqt oynasi
+
+Scoping sifati boshlang'ich izga bog'liq. Juda keng seed (umumiy cloud manzili, mashhur domen) begona faoliyatni tortadi, juda tor seed (bitta fayl hash'i) esa boshqa nusxani ko'rmaydi. Shuning uchun har xil turdagi bir nechta seed ishlating va har biridan chiqqan natijani solishtiring. Vaqt oynasi ham faraz: birinchi alertdan boshlab qarasangiz, undan oldingi kirish yo'li qolib ketadi. Oynani orqaga, log saqlanadigan chegaragacha kengaytiring va qayerda tugaganini yozing (20-21 darslardagi retention masalasi).
+
+### Ro'yxat emas, holat
+
+Topilgan obyektlarni bitta "zararlangan" ro'yxatiga qo'shmang. Har biriga holat bering:
+
+| Holat | Ma'nosi | Misol |
+|---|---|---|
+| Tasdiqlangan | kompromatga bevosita dalil bor | `ws-117` da shubhali process va tashqi ulanish |
+| Gumon | bog'lanish bor, dalil yetarli emas | xat olgan, bosgani noma'lum |
+| Tekshirilgan, iz topilmadi | qaysi manba va oraliqda qaralgani yozilgan | DNS logida domen so'ralmagan |
+| Tekshirib bo'lmaydi | telemetriya yo'q | agentsiz host |
+
+Uchinchi va to'rtinchi qatorni aralashtirmang. Containment va eradication ro'yxati birinchi ikki holatdan tuziladi, to'rtinchisi esa alohida xavf sifatida rahbariyatga aytiladi.
+
+Scoping bir martalik ish emas. Har yangi artefakt (yangi manzil, yangi akkaunt, yangi fayl nomi) yangi seed bo'ladi. Siklni yangi narsa chiqmaguncha va ochiq gumonlar tekshirilguncha davom ettiring, lekin har raund natijasini vaqti bilan yozing: keyin "bu hostni qachon bilgan edik" degan savol albatta beriladi.
+
 ## Misol: bitta domendan boshlab
 
 > **Ta'lim maqsadida.** Phishing xati ortidan endpoint kompromati izi bu yerda sintetik log sifatida berilgan. Bunday amalni ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin; pochta va brauzer yozuvlarini faqat vakolat va zarur hajmda ko'ring (O'RQ-547, 10 va 19-moddalar, kurs talqini). Batafsil: 2-dars.
@@ -227,7 +250,7 @@ filtrsiz: 92 hodisa, 2 obyekt, 3 ta umumiy obyekt
 
 Birinchi raundda domendan `ws-117`, akkaunt, tashqi manzil va `dc01` chiqdi. `dc01` bu yerda faqat DNS so'rovini qabul qilgani uchun ro'yxatga tushgan: mexanik bog'lanish buzilgan degani emas. Ikkinchi raundda pochta serveri va xat yuboruvchi manzil qo'shildi, uchinchisida yana uch qabul qiluvchi. Ular xatni **olgan**, bosgani hali isbotlanmagan: keyingi tekshiruv ularning DNS va proxy yozuvlari.
 
-Oxirgi satr filtrsiz variantni ko'rsatadi: hamma hodisa hisobga olinsa, obyektlar umumiy deb to'xtatiladi va zanjir deyarli yurmaydi. Ko'p hodisa topilgani (seed'ning yaqin qo'shnilari bo'yicha) ko'lam bilinganini bildirmaydi.
+Oxirgi satr filtrsiz variantni ko'rsatadi. Domen va tashqi IP topildi, lekin `ws-117`, `dc01` va xodim akkaunti umumiy deb to'xtatildi: oddiy ish trafigi hisobga olinganda hatto zararlangan ish stansiyasining qo'shnilari ham chegaradan (modelda 15) oshib ketadi. Natijada 92 hodisa topiladi, ammo pochta serveri, yuboruvchi va boshqa qabul qiluvchilar ko'rinmay qoladi. Hodisa soni katta bo'lishi qamrov to'liqligini bildirmaydi. `skipped` ro'yxatida `ws-117` turgani tahlilchiga aniq vazifa: uni qo'lda, shubhali hodisalarini ajratib ko'ring.
 
 ### Og'irlikni baholash
 
@@ -257,7 +280,7 @@ ta'sir 3, aktiv critical, faol yo'q -> SEV2
 ta'sir 4, aktiv critical, faol ha -> SEV1
 ```
 
-Ball 37.5, model darajasi `medium`. Daraja chegaralari modelniki, CISA'niki emas. Matritsada esa aktiv muhimligi va faollik natijani keskin o'zgartiradi: bir xil ta'sir 2 aktivda hodisa davom etayotgani sababli SEV3 dan SEV2 ga ko'tarildi. Scoping'da `db01` yoki `dc01` ga aloqador dalil chiqsa, daraja qayta hisoblanadi. Severity bir marta qo'yiladigan yorliq emas.
+Ball 37.5, model darajasi `medium`. Daraja chegaralari modelniki, CISA'niki emas. Matritsada esa aktiv muhimligi va faollik natijani keskin o'zgartiradi: ta'sir 2 va aktiv `high` bo'lgan ikki qatorda faqat faollik farqi SEV3 ni SEV2 ga ko'tardi. Eslatma: ikki usulning natijasi (ball va SEV) bir-biriga avtomatik o'tmaydi. Qaysi biri navbat tartibini va kimni uyg'otishni belgilashini tashkilot bitta qilib tanlaydi, aks holda ikki tahlilchi ikki xil tilda gapiradi. Scoping'da `db01` yoki `dc01` ga aloqador dalil chiqsa, daraja qayta hisoblanadi. Severity bir marta qo'yiladigan yorliq emas.
 
 ### Mashq: iterativ scoping
 
@@ -293,6 +316,19 @@ check("umumiy server orqali begona akkauntlar qo'shilmaydi", () => !r().found.in
 check("chegara katta bo'lsa server ham kiradi", () => expand(logs, ["domain:bad.test"], 10).found.includes("user:b.aliyev"));
 check("teskari tartibdagi zanjir ham to'liq yuradi", () => expand([{ id: "a", keys: ["h:3", "h:4"] }, { id: "b", keys: ["h:2", "h:3"] }, { id: "c", keys: ["h:1", "h:2"] }], ["h:1"], 5).found.join() === "h:1,h:2,h:3,h:4");
 ```
+
+### Ko'lam bayonoti
+
+Scoping natijasi ro'yxat emas, tasdiqlanadigan bayonot bo'lishi kerak. Rahbar va keyingi smena uchun to'rt qatorli shakl yetadi:
+
+| Qator | Nima yoziladi |
+|---|---|
+| Tasdiqlangan | dalil bilan bog'langan host, akkaunt va manzillar, har biri uchun dalil turi |
+| Gumon | bog'lanish bor, lekin zarar izi hali yo'q obyektlar |
+| Tekshirilmagan | logi yo'q, saqlash muddati o'tgan yoki `skipped` ro'yxatida qolgan joylar |
+| Vaqt oralig'i | birinchi va oxirgi ma'lum iz hamda qaysi davr qidirilgani |
+
+Uchinchi qator eng ko'p tushib qoladi va eng qimmati. "Boshqa hostlarda topilmadi" jumlasi log yig'ilmagan hostlar uchun hech narsani anglatmaydi. Shuning uchun har salbiy natijaga qaysi manba va qaysi davr qidirilgani qo'shiladi. Yangi dalil chiqsa bayonot yangilanadi, eski versiyasi esa kartada qoladi: qaysi qaror o'sha paytdagi qanday bilimga tayanganini keyin tushunish mumkin bo'ladi.
 
 ## Qachon qo'llamaslik kerak
 

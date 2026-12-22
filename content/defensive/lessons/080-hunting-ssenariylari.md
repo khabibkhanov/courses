@@ -182,7 +182,7 @@ DNS uchun to'rt o'lchov birga o'qiladi. **Noyob nom soni** ota domen ostida nech
 
 ## Misol: uch ov
 
-> **Ta'lim maqsadida.** Parol hujumi, lateral movement va DNS tunnel bu yerda faqat himoyachi ko'radigan sintetik loglar sifatida berilgan. Bunday amalni ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Xodim kirish loglari shaxsga doir ma'lumot, ularni belgilangan maqsad doirasida ko'ring. Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Parol hujumi, lateral movement va DNS tunnel faqat sintetik log sifatida berilgan; ruxsatsiz bajarish Jinoyat kodeksining 278-2-moddasi (Kompyuter axborotidan ruxsatsiz foydalanish) doirasiga tushishi mumkin (kurs talqini). Xodim kirish loglarini faqat vakolat va belgilangan maqsad doirasida ko'ring. Batafsil: 2-dars.
 
 ### Ov 1: noodatiy kirish
 
@@ -251,6 +251,7 @@ const fresh = H.newPairs(flows.filter((e) => e.t < cut), flows.filter((e) => e.t
 for (const x of fresh) console.log("yangi:", x.value);
 const rows = flows.map((e) => ({ src: e.src, dst: e.dst, soat: e.time.slice(0, 13), davr: e.t < cut ? "oldin" : "keyin" }));
 soc.table(soc.q(rows, "stats dc(dst) as manzil by davr, src, soat | sort -manzil | head 3"));
+soc.table(soc.q(rows, "stats dc(dst) as manzil by davr, src, soat | stats max(manzil) as eng_kop by davr"));
 ```
 
 ```text
@@ -263,9 +264,13 @@ yangi: 10.20.10.103 -> 10.20.10.115
  keyin | 10.20.10.103 | 2026-03-04T20 | 5
  keyin | 10.20.10.101 | 2026-03-04T06 | 1
  keyin | 10.20.10.101 | 2026-03-04T08 | 1
+ davr  | eng_kop
+-------+---------
+ keyin | 5
+ oldin | 1
 ```
 
-`ws-103` (IT administrator ish stansiyasi) to'rtta yangi ish stansiyasiga SMB ochdi. Lekin `ws-103` dan `fs01` (`10.20.10.20`) ga ulanish ro'yxatda yo'q: administrator fayl serveriga oldin ham ulangan, shuning uchun u "tanish". Fan-out jadvali bo'shliqni yopadi: bir soatda `ws-103` beshta turli manzilga ulandi, baseline davrida esa hech bir host soatiga bir manzildan oshmagan. Beshinchi manzil aynan fayl serveri.
+`ws-103` (IT administrator ish stansiyasi) to'rtta yangi ish stansiyasiga SMB ochdi. Lekin `ws-103` dan `fs01` (`10.20.10.20`) ga ulanish ro'yxatda yo'q: administrator fayl serveriga oldin ham ulangan, shuning uchun u "tanish". Fan-out jadvali bo'shliqni yopadi: bir soatda `ws-103` beshta turli manzilga ulandi, baseline davrida esa shu portlarda hech bir host soatiga bir manzildan oshmagan. Beshinchi manzil aynan fayl serveri.
 
 Tasdiqlash uchun Windows yozuvlari kerak: shu vaqtda o'sha hostlarda `4624` (`LogonType` 3) va `4697` (servis o'rnatish) bor-yo'qligi, `a.karimov` o'sha kuni ishlagan-ishlamaganligi. Administratorning o'z ishi ham shunday ko'rinishi mumkin, farqni o'zgarish ticketi va egasi bilan suhbat hal qiladi.
 

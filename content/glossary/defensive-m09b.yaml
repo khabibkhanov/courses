@@ -1,0 +1,41 @@
+- term: incident notification
+  uz: "Hodisa ta'sir qilgan mijoz, xodim, hamkor yoki regulyatorni rasmiy xabardor qilish. NIST SP 800-61r3 uni muvofiqlashtirish va ommaviy aloqadan alohida tur deb ajratadi."
+  course: defensive
+  lesson: 88
+- term: yangilanish ritmi
+  uz: "Hodisa davomida tomonlarga necha daqiqada bir xabar berilishi haqidagi oldindan kelishuv. Yangilik bo'lmasa ham va'da qilingan vaqtda xabar yuboriladi."
+  course: defensive
+  lesson: 88
+- term: holding statement
+  uz: "Faktlar hali kam paytda yuboriladigan qisqa dastlabki xabar: hodisa tekshirilayotgani va keyingi xabar vaqti. Shabloni oldindan tasdiqlanadi."
+  course: defensive
+  lesson: 88
+- term: stakeholder xaritasi
+  uz: "Hodisada kimga kim, qaysi kanal bilan, qaysi holatda va kimning tasdig'i bilan xabar berishi yozilgan jadval."
+  course: defensive
+  lesson: 88
+- term: akkaunt kompromati
+  uz: "Hujumchi akkauntning paroli, sessiyasi yoki tokeni bilan ishlay olgan holat. Javob parol bilan cheklanmaydi: sessiya, MFA, ilova ruxsati va pochta sozlamasi ham yopiladi."
+  course: defensive
+  lesson: 89
+- term: OAuth consent
+  uz: "Foydalanuvchi yoki administrator ilovaga o'z nomidan ma'lumotga kirishga bergan ruxsat. Parol almashtirish uni o'z-o'zidan bekor qilmasligi mumkin."
+  course: defensive
+  lesson: 89
+- term: tozalash ro'yxati
+  uz: "Dalildan chiqarilgan, yopilishi kerak bo'lgan sessiya, qoida, yo'naltirish va boshqa qoldiqlar ro'yxati."
+  course: defensive
+  lesson: 89
+- term: oxirgi toza nusxa
+  uz: "Buzilishning birinchi belgisidan oldin olingan, tiklash sinovidan o'tgan va hujumchi yetolmaydigan eng yangi zaxira nusxa."
+  course: defensive
+  lesson: 90
+- term: toza tiklash muhiti
+  uz: "Buzilgan tarmoqdan ajratilgan, faqat tekshirilgan tizimlar kiritiladigan segment, unda xizmatlar qayta quriladi."
+  course: defensive
+  lesson: 90
+- term: tiklash ustuvorligi
+  aliases: [tiklash tartibi]
+  uz: "Qaysi xizmat qaysi tartibda qaytishi: avval bog'liqlik, keyin biznes muhimligi. Hodisadan oldin kelishiladi."
+  course: defensive
+  lesson: 90

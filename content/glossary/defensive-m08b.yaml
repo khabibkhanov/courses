@@ -1,0 +1,60 @@
+- term: "threat hunting"
+  aliases: ["proaktiv ov"]
+  uz: "Alert kutmasdan, mavjud himoyadan o'tib ketgan tahdidni gipoteza yoki ma'lumot asosida faol va takrorlanuvchi qidirish."
+  course: defensive
+  lesson: 78
+- term: "hunting loop"
+  aliases: ["ov sikli"]
+  uz: "Sqrrl tasvirlagan to'rt qadam: gipoteza, vosita va texnikalar bilan tekshirish, yangi naqsh va TTP'ni aniqlash, tahlilni avtomatlashtirish."
+  course: defensive
+  lesson: 78
+- term: "TTP asosidagi ov"
+  aliases: ["TTP-based hunting"]
+  uz: "MITRE usuli: vosita yoki hash emas, hujumchi xulqini tavsiflab, kerakli ma'lumotni aniqlash va shu xulq uchun analytic yozib qidirish."
+  course: defensive
+  lesson: 78
+- term: "least frequency of occurrence"
+  aliases: ["eng kam uchrash tahlili"]
+  uz: "Qiymatlarni sanab eng kam uchraganidan tekshirish. Kamlik tekshirish navbatini beradi, zararni isbotlamaydi."
+  course: defensive
+  lesson: 79
+- term: "baseline ovi"
+  aliases: ["baseline hunting"]
+  uz: "Avval ma'lumot manbasining odatiy taqsimotini o'rganib, keyin chetlanishlarni tekshiradigan ov turi."
+  course: defensive
+  lesson: 79
+- term: "masquerading"
+  aliases: ["niqoblanish"]
+  uz: "Fayl, servis yoki vazifaning nomi yoki joyini qonuniysiga o'xshatish (ATT&CK T1036)."
+  course: defensive
+  lesson: 79
+- term: "fan-out"
+  aliases: ["manzillar tarqalishi"]
+  uz: "Bir manbaning qisqa vaqt oynasida ulangan turli manzillari soni; ichki harakatni ko'rsatadigan o'lchovlardan biri."
+  course: defensive
+  lesson: 80
+- term: "yashirin kanal"
+  aliases: ["covert channel"]
+  uz: "Oddiy protokol, masalan DNS, ichiga ma'lumot yoki buyruq joylab tashqi server bilan muloqot qilish."
+  course: defensive
+  lesson: 80
+- term: "log talabi"
+  aliases: ["logging requirement"]
+  uz: "Ov yoki hodisa ko'rsatgan bo'shliqni yopish uchun manba, maydonlar, egasi, muddati va tekshiruv mezoni yozilgan talab."
+  course: defensive
+  lesson: 81
+- term: "ov backlog'i"
+  aliases: ["hunt backlog"]
+  uz: "Keyin o'tkaziladigan ov g'oyalarining xulq, joy, ma'lumot va ustuvorlik yozilgan navbati."
+  course: defensive
+  lesson: 81
+- term: "yangilik ovi"
+  aliases: ["new pair hunting"]
+  uz: "Oldingi davrda umuman bo'lmagan qiymat birikmalarini, masalan foydalanuvchi va mamlakat yoki manba va manzilni, qidiradigan ov."
+  course: defensive
+  lesson: 80
+- term: "hunt hisoboti"
+  aliases: ["hunt report"]
+  uz: "Ovning gipotezasi, doirasi, so'rovlari, natijasi, cheklovlari va egali keyingi qadamlari yozilgan hujjat."
+  course: defensive
+  lesson: 81

@@ -199,6 +199,25 @@ Hodisa e'lon qilingandan keyingi ish asosan quyidagi kategoriyalarda yuradi:
 
 `RS.MA-03` dagi bitta tavsiya alohida e'tiborga loyiq: javob strategiyasi tez tiklash bilan hujumchini kuzatish yoki chuqurroq tergov qilish orasidagi muvozanat bilan tanlanadi. Har tanlovning narxi bor, bunga 86-darsda qaytamiz.
 
+### Ikki chegara: e'lon qilish va tiklashni boshlash
+
+Uzluksiz model ikki qaror nuqtasini aniq ajratadi, chunki doira chizmasida ular ko'rinmas edi. Birinchisi hodisani **e'lon qilish**: `DE.AE-08` salbiy hodisalar belgilangan mezonga mos kelganda incident e'lon qilinishini kutadi. Ikkinchisi **tiklashni boshlash**: `RS.MA-05` tiklash boshlanishi uchun mezonlar qo'llanishini va tiklash amallari keltiradigan uzilishni ham hisobga olishni tavsiya qiladi. Ikkala mezon ham oldindan yoziladi.
+
+Avtopark uchun o'quv misoli:
+
+| Qaror | Mezon namunasi | Kim qaror qiladi |
+|---|---|---|
+| Incident e'lon qilish | tasdiqlanmagan muvaffaqiyatli kirish yoki crown jewel'da ruxsatsiz o'zgarish | navbatchi tahlilchi, incident lead tasdiqlaydi |
+| Tiklashni boshlash | yangi iz chiqmay qoldi, kirish yo'li aniqlandi, toza manba bor | incident lead va tizim egasi |
+
+Mezonsiz jamoada ikkala qaror ham eng baland ovozli odamniki bo'lib qoladi: biri har alertni incident deydi, boshqasi serverni tergovdan oldin qayta o'rnatadi.
+
+### Saboq qayerdan keladi va qayerga boradi
+
+`ID.IM` to'rt natijadan iborat va har biri boshqa manbani ko'rsatadi: baholashlar (`ID.IM-01`), mashq va sinovlar (`ID.IM-02`), jarayonlarni bajarishning o'zi (`ID.IM-03`) va rejalarni yuritib yaxshilash (`ID.IM-04`). `ID.IM-03` eslatmasi yaxshilanish javob dasturining o'ziga (reja, siyosat, protsedura) ham, boshqa xavf boshqaruvi ishlariga ham tegishi mumkinligini aytadi. Masalan hozirgi himoya to'smayotgan yoki aniqlash vositasi ko'rsatmayotgan usul topilsa, bu detection backlog'iga ish (31-dars).
+
+Katta hodisadan keyingi "lessons learned" majlisi yo'qolgani yo'q: hujjat tiklash tugayotganda bunday majlis o'tkazishni foydali deb biladi. O'zgargani shuki, u yagona kanal emas. Majlisning o'tkazilish usuli 94-darsda.
+
 ### Kim qatnashadi
 
 r2 davrida javobni asosan maxsus jamoa bajargan. r3 ko'p ichki va tashqi tomonni sanaydi: rahbariyat (katta ta'sirli qarorlar, masalan muhim xizmatni to'xtatish), incident handlerlar (tekshirish, dalil yig'ish, zararni cheklash), texnik mutaxassislar, huquqshunos, jamoatchilik bilan aloqa, HR, jismoniy xavfsizlik, aktiv egalari va uchinchi tomonlar (MSSP, cloud yoki internet provayder). Provayderga topshirilgan ish bilan javobgarlikning bir qismi ko'chadi, shuning uchun kim nimaga vakolatli ekani shartnomada yoziladi. 6-darsdagi incident lead shu odamlarni bitta holat atrofida yig'adi.

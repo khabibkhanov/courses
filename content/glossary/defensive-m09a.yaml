@@ -1,0 +1,119 @@
+- term: incident response
+  aliases: ["hodisaga javob"]
+  uz: "Kiberhodisani tayyorlanishdan tiklash va xulosagacha boshqarish faoliyati. 800-61r3 uni CSF 2.0 funksiyalari ichida ko'radi."
+  course: defensive
+  lesson: 82
+
+- term: e'lon qilish mezoni
+  aliases: []
+  uz: "Qaysi holatda hodisa rasman ochilishi va javob jarayoni ishga tushishini oldindan belgilaydigan shart."
+  course: defensive
+  lesson: 82
+
+- term: tabletop
+  aliases: []
+  uz: "Jamoa amalda tizimga tegmasdan, ssenariy bo'yicha qarorlarni muhokama qiladigan mashq."
+  course: defensive
+  lesson: 83
+
+- term: functional exercise
+  aliases: []
+  uz: "Qatnashchilar o'z rolidagi amallarni simulyatsiya qilingan operatsion muhitda bajarib ko'radigan mashq."
+  course: defensive
+  lesson: 83
+
+- term: out-of-band
+  aliases: []
+  uz: "Buzilgan bo'lishi mumkin bo'lgan asosiy tizimlarga bog'liq bo'lmagan alohida aloqa yoki boshqaruv kanali."
+  course: defensive
+  lesson: 83
+
+- term: inject
+  aliases: []
+  uz: "Mashq davomida qatnashchilarga beriladigan yangi ma'lumot yoki voqea, qarorni sinash uchun."
+  course: defensive
+  lesson: 83
+
+- term: triage
+  aliases: []
+  uz: "Alert yoki hodisa nomzodini qisqa vaqtda baholab, yopish, tergov yoki eskalatsiya qarorini chiqarish."
+  course: defensive
+  lesson: 84
+
+- term: time box
+  aliases: []
+  uz: "Bir ishga oldindan ajratilgan vaqt chegarasi; tugaganda qaror yoki eskalatsiya talab qilinadi."
+  course: defensive
+  lesson: 84
+
+- term: false negative
+  aliases: []
+  uz: "Haqiqiy zararli faoliyat uchun alert chiqmasligi yoki u zararsiz deb yopilishi."
+  course: defensive
+  lesson: 84
+
+- term: scoping
+  aliases: []
+  uz: "Hodisa qaysi host, akkaunt, ma'lumot va vaqt oralig'ini qamraganini dalil asosida aniqlash va kengaytirib borish."
+  course: defensive
+  lesson: 85
+
+- term: NCISS
+  aliases: []
+  uz: "CISA'ning hodisa ustuvorligini bir necha kategoriya bo'yicha vaznli ball bilan baholash tizimi."
+  course: defensive
+  lesson: 85
+
+- term: containment
+  aliases: []
+  uz: "Hodisaning kengayishini va qo'shimcha zararni to'xtatadigan amallar; sababni yo'qotmaydi."
+  course: defensive
+  lesson: 86
+
+- term: blast radius
+  aliases: []
+  uz: "Bir obyekt yoki amal ta'sir qiladigan foydalanuvchi, host va xizmatlar doirasi."
+  course: defensive
+  lesson: 86
+
+- term: eradication
+  aliases: []
+  uz: "Persistence, kirish yo'llari va hodisa oqibatlarini bartaraf etish."
+  course: defensive
+  lesson: 87
+
+- term: ildiz sabab
+  aliases: []
+  uz: "Hodisaga imkon bergan, tuzatilsa takrorlanishining oldini oladigan asosiy yoki tizimli sabab."
+  course: defensive
+  lesson: 87
+
+- term: RTO
+  aliases: []
+  uz: "Xizmat to'xtagandan keyin qancha vaqtda tiklanishi kerakligi haqidagi biznes maqsadi."
+  course: defensive
+  lesson: 87
+
+- term: qaytish mezoni
+  aliases: []
+  uz: "Tiklangan tizim ishlab chiqarishga qaytishidan oldin bajarilishi shart bo'lgan tekshiruvlar ro'yxati."
+  course: defensive
+  lesson: 87
+
+- term: eskalatsiya
+  aliases: []
+  uz: "Qaror yoki resurs talab qiladigan holatni belgilangan mezon bo'yicha yuqoriroq darajadagi mas'ulga o'tkazish."
+  course: defensive
+  lesson: 82
+
+- term: severity
+  aliases: []
+  uz: "Hodisaning jiddiylik darajasi; javob tezligi va kim jalb qilinishini belgilash uchun tashkilot tuzgan shkala."
+  course: defensive
+  lesson: 85
+
+- term: volatile dalil
+  aliases: []
+  uz: "Xotira, ochiq ulanishlar va ishlab turgan process kabi, tizim o'chirilganda yo'qoladigan dalil."
+  course: defensive
+  lesson: 86

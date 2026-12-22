@@ -305,6 +305,24 @@ check("boshqa host zaxira manziliga yuborsa alert", () => alert(chiqish("ws-118"
 check("haftalik ma'lumotda hujum yashirilmaydi", () => soc.detect.blindSpot(soc.detect.except(rule, { name: "z", where: istisno(), reason: "r", owner: "o" }), day).hiddenMalicious.length === 0);
 ```
 
+### Tuning yozuvi: kim keyin o'qiydi
+
+Istisno olti oydan keyin savol tug'diradi: "nega fs01 bu qoidadan chiqarilgan?" O'sha paytda uni yozgan odam boshqa vazifada bo'lishi mumkin. Shuning uchun har o'zgarish qisqa, lekin to'liq yozuv bilan yursin. Avtoparkdagi holat uchun u shunday ko'rinadi:
+
+| Maydon | Qiymat |
+|---|---|
+| Qoida | Katta hajm chiqishi |
+| Kuzatuv | 7 kunda 7 yolg'on alert, hammasi `fs01` dan `10.20.20.40:22` ga |
+| Tasdiq | fayl serveri egasi bilan: tungi zaxira jadvali |
+| O'zgarish | uch maydonli istisno: host, manzil, port |
+| Qoldiq xavf | shu manzil va port orqali chiqarilgan ma'lumot bu qoidada ko'rinmaydi |
+| Qoplovchi nazorat | zaxira serverida kirish va hajm kuzatuvi |
+| Egasi va muddat | a.karimov, 2026-06-01 |
+
+"Qoldiq xavf" va "qoplovchi nazorat" qatorlari eng ko'p tushirib qoldiriladi, holbuki rahbar yoki auditorga aynan shular kerak. Qoplovchi nazorat yo'q bo'lsa, buni ham ochiq yozing: "yo'q, xavf qabul qilindi" degan yozuv bo'sh katakdan halolroq, va uni kim qabul qilgani ko'rinadi.
+
+Yozuv muddati kelganda uch savol beriladi. Shu faoliyat hali ham bormi (istisno hech narsani filtrlamayotgan bo'lsa, o'chiring)? U hali ham shu shaklda keladimi (hajm yoki manzil o'zgarganmi)? Qoidani o'zini yaxshilab, istisnosiz qilish imkoni paydo bo'ldimi? Uch javob ham yozuvga qo'shiladi.
+
 ## Qachon qo'llamaslik kerak
 
 **Sababi noma'lum FP'ni istisno qilmang.** "Nima ekanini bilmaymiz, lekin har kuni keladi" degan faoliyat - tergov qilinadigan narsa. Uzoq davom etayotgan haqiqiy buzilish ham aynan shunday ko'rinadi.

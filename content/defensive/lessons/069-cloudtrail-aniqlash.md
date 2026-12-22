@@ -147,11 +147,11 @@ Har qoida yozuvida kalit egasi, begona qiymat va keyingi qadam turishi kerak, ak
 
 ### Profil: odatiylik ma'lumotdan olinadi
 
-Har kalit uchun manzillar, regionlar, amallar va `userAgent` to'plami tarixdan yig'iladi. Yangi qiymat alert emas, chetlanish belgisi. Profil uchta savolga javob talab qiladi: tarix qancha kunlik, u davrda hujum bo'lgan-bo'lmagan va kim uni yangilaydi (28-darsdagi baseline muammosi). `userAgent` mijoz tomonidan yoziladi, shuning uchun uni yordamchi belgi deb oling.
+Har kalit uchun manzillar, regionlar, amallar va `userAgent` to'plami tarixdan yig'iladi. Yangi qiymat alert emas, chetlanish belgisi. Profil uchta savolga javob talab qiladi: tarix qancha kunlik, u davrda hujum bo'lgan-bo'lmagan va kim uni yangilaydi (29-darsdagi baseline muammosi). `userAgent` mijoz tomonidan yoziladi, shuning uchun uni yordamchi belgi deb oling.
 
 ### Region konteksti
 
-`awsRegion` kompaniya ishlatmaydigan regionni ko'rsatsa, bu arzon va kuchli signal. Lekin ehtiyot bo'ling: ayrim global xizmatlarning yozuvlari kutilmagan regionda chiqadi, STS chaqiruvlari esa amal bajarilgan regionda yoziladi. Shuning uchun trail barcha regionlarni qamrashi kerak (multi-region), aks holda ishlatilmaydigan region eng ko'rinmas joy bo'ladi.
+`awsRegion` kompaniya ishlatmaydigan regionni ko'rsatsa, bu arzon va kuchli signal. Lekin ehtiyot bo'ling: ayrim global xizmatlarning yozuvlari kutilmagan regionda chiqadi. Masalan STS'ning global endpoint'iga so'rov yozuvi `us-east-1` ga, regional endpoint'ga so'rov esa o'sha regionga yoziladi. Shuning uchun trail barcha regionlarni qamrashi kerak (multi-region), aks holda ishlatilmaydigan region eng ko'rinmas joy bo'ladi.
 
 ## Chuqurroq: GuardDuty, ketma-ketlik va cheklash
 
@@ -203,6 +203,20 @@ aws iam update-access-key --user-name ci-deployer --access-key-id AKIAIOSFODNN7E
 ```
 
 Avval `Inactive`, o'chirish keyinroq: qaytarib yoqish mumkin va kalit identifikatori tergovda kerak. Yangi yaratilgan kalitlar va foydalanuvchilar alohida cheklanadi. Ikki nozik joy: `GetSessionToken` yoki `GetFederationToken` orqali oldin olingan vaqtinchalik credential kalit o'chirilgandan keyin ham ishlaydi, buning uchun IAM user'ga deny policy qo'yiladi; rol sessiyalari esa rol uchun "Revoke active sessions" bilan bekor qilinadi, bu shu rolning barcha eski sessiyalarini uzadi. `lookup-events` management event tarixiga tayanadi, data event uchun trail yozuvlari kerak. To'liq playbook 92-darsda.
+
+### Kechikish va yo'qotishni hisobga olish
+
+CloudTrail yozuvi amal bilan bir vaqtda qo'lingizda bo'lmaydi: AWS hujjatiga ko'ra yozuv o'rtacha besh daqiqacha kechikib yetkaziladi va bu vaqt kafolatlanmagan, SIEM'ga yig'ish esa yana qo'shadi. Qoida oynasini yozuvning o'z vaqti (`eventTime`) bo'yicha hisoblang, SIEM'ga kelgan vaqt bo'yicha emas. Kech kelgan yozuvlar ham qayta baholanishi uchun rejalashtirilgan qidiruv oldingi oynani biroz qamrab olsin (30-darsdagi kechikish muammosi).
+
+Javob tezligini shu bilan o'lchang: amal bajarilgandan alert chiqquncha necha daqiqa o'tadi? Sinov akkauntida zararsiz amal bajaring, masalan vaqtinchalik tag qo'shing, va zanjirning har bosqichida vaqtni yozib boring. Alert o'n besh daqiqada kelsa, avtomatik cheklashsiz hujumning birinchi bosqichi allaqachon tugagan bo'lishi mumkin. Shu raqam oldini olish nazoratiga sarmoya kiritish uchun eng ishonarli dalil.
+
+### Oldini olish aniqlashni yengillashtiradi
+
+Har cheklov qoidani aniqroq qiladi. Uzoq muddatli kalit o'rniga rol ishlatilsa, "kalit paydo bo'ldi" signalining o'zi g'ayrioddiy bo'ladi. CI roli faqat deploy uchun kerakli amallarni bajara olsa, identity o'zgarishi rad etiladi va rad yozuvi signalga aylanadi. Policy'da manba tarmog'ini cheklash mumkin bo'lgan joyda begona manzildan chaqiruv ishlamaydi. Ishlatilmaydigan regionlarni organization darajasida yopish u yerdagi har urinishni ko'rinadigan qiladi. Bu choralar qoida soni emas, shovqin miqdorini o'zgartiradi: tor muhitda g'ayrioddiy narsa kam va aniq.
+
+Cheklovni yoqishdan oldin tarixdagi haqiqiy chaqiruvlar bilan solishtiring, aks holda ish jarayonini to'xtatib qo'yasiz va jamoa cheklovni aylanib o'tish yo'lini so'raydi.
+
+Har qoida yonida yana bir narsa yozilsin: u ishlaganda kimga qo'ng'iroq qilinadi. Cloud akkauntining egasi topilmaguncha o'tgan har daqiqa chaqiruvchi foydasiga.
 
 ## Misol: bitta CI kaliti
 

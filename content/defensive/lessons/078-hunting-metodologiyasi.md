@@ -216,7 +216,7 @@ Faqat "nechta hujum topildi" bilan o'lchash zararli: yaxshi himoyalangan muhitda
 
 ## Misol: persistence gipotezasi
 
-> **Ta'lim maqsadida.** Linux persistence bu yerda faqat himoyachi ko'radigan sintetik audit yozuvi sifatida berilgan. Bunday yozuvni ruxsatsiz qoldirish Jinoyat kodeksining 278-4-moddasi (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). Batafsil: 2-dars.
+> **Ta'lim maqsadida.** Linux persistence bu yerda faqat sintetik audit yozuvi sifatida berilgan; uni ruxsatsiz qoldirish Jinoyat kodeksining 278-4-moddasi (Kompyuter axborotini modifikatsiyalashtirish) doirasiga tushishi mumkin (kurs talqini). Audit yozuvidagi akkaunt ma'lumotini faqat berilgan vakolat doirasida ko'ring. Batafsil: 2-dars.
 
 ### Gipotezani tekshirish
 

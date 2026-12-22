@@ -24,9 +24,9 @@ quiz:
     options:
       - "Kechgacha kutiladi, keyin false positive deb yopiladi"
       - "Ruxsat bor deb faraz qilib yopiladi"
-      - "Alert yopilmaydi: noma'lum holat yoziladi va eskalatsiya mezoni bo'yicha ko'tariladi"
       - "Akkaunt o'chirib tashlanadi"
-    answer: 2
+      - "Alert yopilmaydi: noma'lum holat yoziladi va eskalatsiya mezoni bo'yicha ko'tariladi"
+    answer: 3
     explain: "Javob yo'qligi ruxsat dalili emas. Muhim aktivda muvaffaqiyatli va tasdiqlanmagan kirish kutib turmaydi. O'chirish esa qaytmas va dalilni yo'qotadi."
   - q: "`Failed password for invalid user ubuntu` satrini ko'rib \"ubuntu akkaunti buzilgan\" degan qoida chiqdi. Nima noto'g'ri?"
     options:
@@ -39,10 +39,10 @@ quiz:
   - q: "Navbatda 40 ta past alert va crown jewel'da bitta yangi alert bor. 800-61r3 ga mos tartib qaysi?"
     options:
       - "Eng eskisidan boshlash"
-      - "Xavf omillari bo'yicha crown jewel'dagini birinchi ko'rish"
       - "Hammasini bir vaqtda ochish"
       - "Past alertlarni tekshirmasdan o'chirish"
-    answer: 1
+      - "Xavf omillari bo'yicha crown jewel'dagini birinchi ko'rish"
+    answer: 3
     explain: "Hujjat birinchi kelganga birinchi xizmat qilmaslikni tavsiya qiladi. Past alertlar ko'rib chiqilmay o'chirilmaydi, ular navbatda qoladi."
   - q: "Nega yopish sababi majburiy maydon bo'lishi kerak?"
     options:
@@ -189,6 +189,30 @@ Ochiq savol: kirishdan keyin qanday buyruqlar bajarilgan
 ```
 
 Ko'rilgan fakt, qaror va noma'lum joy alohida yoziladi (8-dars). Yopish sababi ham shu yozuvning bir qismi: "shovqin" sabab emas, "monitoring serveri har kuni shu vaqtda tekshiradi, egasi tasdiqlagan" sabab.
+
+### Bog'liq alertlar va takrorlar
+
+Oltinchi savol, shu obyektda boshqa alertlar bormi, ko'pincha hukmni o'zgartiradi. Yakka holda "yangi manbadan kirish" zaif signal; shu akkauntda bir soat oldin parol urinishlari, keyin yangi pochta qoidasi bo'lsa, bu bitta hikoya (28-dars). Shuning uchun navbatdagi kartada obyekt bo'yicha oxirgi alertlar ko'rinsin. Takrorlanadigan bir xil alertlarni bittadan yopish o'rniga guruhlang va sababini bir marta hal qiling (37-dars), lekin guruhdan tashqariga chiqadigan bittasini ajrata oladigan bo'ling: yuzta bir xil skan orasidagi bitta muvaffaqiyatli kirish aynan shunday yo'qoladi.
+
+### Har qoidaga kichik yo'riqnoma
+
+Sakkiz umumiy savol har qoida uchun aniq ko'rsatmaga aylantiriladi. Laboratoriyadagi uch qoida uchun namuna:
+
+| Qoida | Qaysi xom yozuv | Kimdan tasdiq | Eskalatsiya sharti |
+|---|---|---|---|
+| Xatolardan keyin kirish | `auth.log`: qabul qilingan va rad etilgan satrlar | akkaunt yoki tizim egasi, boshqa kanalda | tashqi manba va egasi tasdiqlamadi |
+| `deploy` sudo | `sudo` satri, deploy chiptasi va vaqti | platforma jamoasi | buyruq deploy tartibiga kirmaydi |
+| `invalid user` | shu manbaning hamma yozuvi | kerak emas | birorta muvaffaqiyat paydo bo'lsa |
+
+Yo'riqnoma tahlilchining malakasi o'rnini bosmaydi, u yangi tahlilchiga nimadan boshlashni va kimni uyg'otishni beradi. Qoidaning egasi uni qoida bilan bir joyda yuritadi: qoida o'zgarsa, yo'riqnoma ham o'zgaradi. Bir necha marta "bu alertda nima qilishni bilmadim" degan yozuv chiqsa, bu tahlilchi emas, qoida hujjati kamchiligi.
+
+### Uchinchi tomon signali
+
+Mijoz "sizning serveringizdan bizga hujum kelyapti" desa yoki hamkor shubhali xat haqida yozsa, unda qoida ham, xom hodisa ham tayyor emas. Triage teskari yuradi: xabardagi vaqt (mintaqasi bilan), manzil va belgini oling, o'z logingizdan moslikni qidiring va topilmasa nega topilmaganini yozing: hodisa bo'lmaganmi yoki shu manba yig'ilmaydimi. r3 bunday xabarlarni jiddiy qabul qiladigan mexanizm bo'lishini tavsiya qiladi. Jo'natuvchiga qabul qilinganini tasdiqlang, lekin tekshirilmagan narsani aytmang.
+
+### Triage nimani ko'rmaydi
+
+Triage alert bergan qoida ko'rgan narsadan boshlanadi, shuning uchun uchta ko'r joyi bor. Birinchisi: qoida ko'rmagan qadamlar, masalan kirishdan keyingi buyruqlar boshqa manbada yotadi va uni kimdir ochmasa, ko'rinmaydi. Ikkinchisi: manbaning o'zi jim bo'lsa, "boshqa yozuv yo'q" javobi tinchlik emas; avval manba sog'lom ekanini tekshiring (30-dars). Uchinchisi: ruxsat tasdig'i noto'g'ri odamdan olinishi mumkin. Tizim egasi emas, shunchaki shu jamoadagi kimdir "ha, bizniki bo'lsa kerak" desa, bu tasdiq emas. Tasdiqda kim, qachon, qaysi chipta va qaysi vaqt oralig'i uchun aytgani yozilsin.
 
 ## Misol: uch alert
 

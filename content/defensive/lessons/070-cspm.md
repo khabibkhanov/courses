@@ -134,7 +134,7 @@ Uchalasi birga kerak. DevOps kursidagi IaC tekshiruvi kamchilikni kodda ushlaydi
 
 Yaxshi posture qoidasi to'rt narsani aniq aytadi: qaysi resurs turi, qaysi holat noto'g'ri, nega va nima qilinadi. "Xavfsiz emas" degan qoida ishlamaydi. Misol uchun "`sg` ichida 80 va 443 dan boshqa port `0.0.0.0/0` yoki `::/0` uchun ochiq" tekshiriladigan shart. IPv6 ko'rinishini unutish odatiy xato: IPv4 bo'yicha yopiq guruh IPv6 bo'yicha ochiq qolishi mumkin.
 
-Qoida natijasining to'rt holati bo'lsin: mos, mos emas, xato va qo'llanmaydi. Ruxsat yetishmasligi tufayli tekshirilmay qolgan resurs "mos" ko'rinmasligi kerak. Qoidaning o'zi ham kod: sinov inventarida u kamchilikni topishi va toza resursda jim turishi test bilan isbotlanadi (36-darsdagi yondashuv).
+Qoida natijasining to'rt holati bo'lsin: mos, mos emas, xato va qo'llanmaydi. Ruxsat yetishmasligi tufayli tekshirilmay qolgan resurs "mos" ko'rinmasligi kerak. Qoidaning o'zi ham kod: sinov inventarida u kamchilikni topishi va toza resursda jim turishi test bilan isbotlanadi (35-darsdagi yondashuv).
 
 ### S3 Block Public Access
 
@@ -181,6 +181,31 @@ AWS Config tuzatish amallarini Systems Manager Automation hujjatlari orqali qo'l
 5. Tuzatishning o'zi ham CloudTrail'da yozuv qoldiradi: uni hujumchi harakati deb o'qimaslik uchun tuzatish rolini alohida belgilang.
 
 Avtomatika sozlamani tuzatadi, hodisani emas. Kim o'chirgani va oraliqda nima bo'lgani alohida tergov.
+
+### Istisnolarni boshqarish
+
+Har muhitda ataylab "noto'g'ri" turgan narsalar bor: ommaviy statik sayt, sherik uchun ochiq port, eski tizimga qoldirilgan kalit. Ularni qoidani o'chirib hal qilmang. Istisno alohida yozuv bo'ladi va unda quyidagilar turadi:
+
+| Maydon | Nima uchun |
+|---|---|
+| resurs identifikatori | istisno butun turga emas, bitta resursga |
+| qoida | boshqa kamchiliklar ko'rinib tursin |
+| biznes sababi | keyin kim so'rasa, javob bor |
+| egasi | javobgar odam |
+| muddati | muddat tugasa topilma qaytadi |
+| o'rnini bosuvchi nazorat | masalan kirish loglari va IP cheklovi |
+
+Teg orqali istisno (`public: true` kabi) qulay, lekin tegni resursni o'zgartira oladigan har kim qo'ya oladi. Shuning uchun tegga ishonsangiz, tegni qo'shishning o'zi ham kuzatilsin va ro'yxatdagi tasdiqlangan istisnolar bilan solishtirilsin. Aks holda teg qoidani jimgina o'chirish usuliga aylanadi.
+
+### Jamoa bilan ishlash
+
+Topilmani tuzatadigan odam odatda SOC emas, resurs egasi. Unga yuboriladigan xabar bir o'qishda tushunilsin: qaysi resurs, nima ochiq, qanday oqibat mumkin, qaysi qadam va qaysi muddat. "Security Hub'da qizil bor" degan xabar ishlamaydi. Tayyor IaC parchasi yoki runbook havolasi qo'shilsa, tuzatish tezlashadi. Bir xil topilma ko'p jamoada takrorlansa, muammo odamlarda emas, shablonda: umumiy modulni tuzating va yaratish paytidagi tekshiruvni qo'shing.
+
+Haftalik ko'rib chiqishda uch savol yetadi: qaysi kritik topilma muddatidan o'tdi, qaysi biri yopilib qayta ochildi va qaysi akkaunt umuman hisobot bermayapti. Qolgan raqamlar shu uch savoldan keyin.
+
+### Kutilgan holatni qayerdan olamiz
+
+Drift degan so'z taqqoslanadigan etalon bo'lgandagina ma'noga ega. Etalon uch joydan keladi: IaC shabloni, tasdiqlangan bazaviy sozlama va change yozuvi. Uchalasi bir-biriga zid bo'lsa, avval shu ziddiyatni hal qiling. Qo'lda qilingan favqulodda o'zgarish qonuniy bo'lishi mumkin, lekin u belgilangan muddatda kodga qaytarilmasa, keyingi deploy uni bekor qiladi va nosozlik qaytadi. Shuning uchun favqulodda o'zgarish tartibida "kodga qachon kiritiladi" savoliga javob majburiy bo'lsin, SOC esa shunday o'zgarishlarni oldindan biladigan kanalga ega bo'lsin.
 
 ## Misol: inventar va drift
 

@@ -175,6 +175,37 @@ CISA Tabletop Exercise Packages (CTEP) tayyor, moslashtiriladigan paketlar berad
 
 Yaxshi tabletop'da **inject** bor: mashq davomida fasilitator beradigan yangi ma'lumot ("zaxira serveri ham domenga ulangan ekan"). Inject jamoani rejadagi taxminlarni tekshirishga majbur qiladi. `ID.IM-02` mashq va sinovlarni, jumladan yetkazib beruvchilar bilan birga o'tkazilganlarini, takomillashish manbai deb ko'radi va ularga yuqori ustuvorlik beradi.
 
+### Rejaning bir betlik skeleti
+
+Quyidagi shakl o'quv namunasi: har qatorga aniq qiymat yoziladi, "kerak bo'lganda" degan javob bo'shliq hisoblanadi.
+
+```text
+1. E'lon qilish mezoni: ...
+2. Navbatchi kim va unga qanday yetiladi: ...
+3. Incident lead va zaxirasi: ...
+4. Muvofiqlashtirish kanali (asosiy va mustaqil): ...
+5. So'roqsiz bajariladigan amallar: hostni EDR orqali ajratish, ...
+6. Tasdiq talab qiladigan amallar va kim tasdiqlaydi: ...
+7. Dalil qayerga saqlanadi va kim ko'radi: ...
+8. Xabar berish majburiyatlari va egasi: ...
+9. Playbook'lar joyi (mustaqil nusxa bilan): ...
+10. Keyingi mashq sanasi va reja egasi: ...
+```
+
+Beshinchi va oltinchi qatorlar eng ko'p bahs tug'diradi, shuning uchun ular tinch paytda hal qilinadi. Masalan "tahlilchi ish stansiyasini o'zi ajrata oladi, `dc01` yoki `db01` ni ajratish uchun incident lead va tizim egasi kerak" degan qoida tunda bir necha daqiqani tejaydi va 86-darsdagi qarorga tayyor chegara beradi.
+
+### Mashqni qanday tuzish
+
+Foydali tabletop oldindan yozilgan to'rt narsaga tayanadi: maqsad (nimani tekshiramiz), ssenariy, injectlar va muhokama savollari. Maqsad tor bo'lsin: "ransomware'ga tayyormizmi" emas, "zaxira tizimini ajratish qarorini kim qabul qiladi va qancha vaqtda". Scribe har javobni yozadi, oxirida esa mashqdan keyingi qisqa hisobot (after action report) chiqadi: nima ishladi, nima ishlamadi, qaysi taxmin noto'g'ri chiqdi, kim nimani qachongacha tuzatadi.
+
+Qatnashchilarni texnik jamoa bilan cheklamang. Rahbar, huquqshunos va aloqa mas'uli xonada bo'lmasa, ularga oid savollarga kimdir ularning o'rniga javob beradi va mashq aynan shu taxminlarni yashiradi.
+
+### Tayyorgarlikning texnik yarmi
+
+Reja odamlar haqida, lekin javob imkoniyati texnik tayyorgarlikka tayanadi. Mashqdan oldin quyidagilarni tekshirish mumkin. Kerakli loglar yig'ilyaptimi va qancha saqlanadi: saqlash muddati tergov boshlanishigacha tugasa, reja yordam bermaydi. EDR orqali ajratish amali haqiqatan ishlaydimi va kimda huquqi bor: buni bitta sinov ish stansiyasida, egasi bilan kelishib ko'rish mumkin. Zaxiradan tiklash sinalganmi: `PR.DS-11` zaxira nusxalar yaratilishi, himoyalanishi va **sinalishi** kerakligini natija sifatida yozadi. Break-glass akkaunt (64-dars) saqlanadigan joy asosiy identity tizimiga bog'liq emasmi.
+
+Har biriga javob "ha, falon sanada tekshirilgan" bo'lishi kerak. "Ha, bo'lsa kerak" degan javob mashqda eng foydali topilmalardan biri.
+
 ## Misol: rejani tekshirish va mashq tahlili
 
 > **Ta'lim maqsadida.** Ransomware izi va jamoaning shaxsiy aloqa ma'lumotlari bu yerda sintetik o'quv modeli sifatida berilgan. Zararli dasturni ishlatish Jinoyat kodeksining 278-6-moddasi (Zarar keltiruvchi dasturlar) doirasiga tushishi mumkin, haqiqiy kontaktlarni esa faqat zarur hajmda saqlang (O'RQ-547, 10 va 19-moddalar, kurs talqini). Batafsil: 2-dars.
