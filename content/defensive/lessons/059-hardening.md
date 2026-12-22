@@ -150,7 +150,21 @@ flowchart LR
   D -->|"yo'q yoki muddati o'tgan"| F["Tuzatish yoki yangi qaror"]
 ```
 
+### Avval nima ishlayotganini biling
+
+Hardening parametrdan emas, inventardan boshlanadi. Har server uchun to'rt ro'yxat kerak: tinglayotgan portlar, yoqilgan xizmatlar, login qila oladigan akkauntlar va o'rnatilgan paketlar. Har qatorga "nega kerak" javobi yoziladi. Javobi yo'q qator olib tashlashga nomzod.
+
+```bash
+ss -tulpn
+systemctl list-unit-files --state=enabled
+getent passwd | awk -F: '$7 !~ /(nologin|false)$/ {print $1, $7}'
+```
+
+O'chirishda ham tartib bor: avval xizmatni to'xtatib (`systemctl disable --now`) bir muddat kuzatish, hech kim shikoyat qilmasa paketni olib tashlash. Shunday qilsangiz, kutilmagan bog'liqlik qaytarib bo'lmaydigan holatda emas, qayta yoqsa bo'ladigan holatda chiqadi. NIST SP 800-123 serverni imkon qadar bitta vazifaga bag'ishlashni ham tavsiya qiladi: bir mashinada web server, baza va fayl ulashish tursa, birining teshigi hammasiga yo'l.
+
 ## Chuqurroq: sysctl, systemd va istisnolar
+
+Quyidagi uch mexanizm bir-birini almashtirmaydi. Kernel parametri butun hostga ta'sir qiladi, unit direktivasi bitta xizmatga, istisno tartibi esa ikkalasi ustidan boshqaruv qatlami. Tahlilchi uchun amaliy savol har safar bir xil: shu process buzilsa, u nimaga yeta oladi. Javobni unit fayli, akkaunt ruxsatlari va tarmoq qoidalari birga beradi. Konteynerlarda o'sha savol boshqa vositalar bilan hal qilinadi (Kubernetes `securityContext`, 72-dars), kernel parametrlari esa tugun darajasida qoladi.
 
 ### Kernel parametrlari
 
@@ -206,9 +220,30 @@ Har qo'shilgan direktiva xizmatni buzishi mumkin. Tartib: bittadan qo'shish, sta
 systemd-analyze security avtopark-api.service
 ```
 
+### Akkaunt va ruxsatlar
+
+Sandboxing'dan oldin eng oddiy cheklov: har xizmatning o'z akkaunti, shu akkaunt faqat o'z fayllarini o'qiydi va faqat o'z ma'lumot papkasiga yozadi. Ilova binari va sozlamasi xizmat akkaunti **yoza olmaydigan** bo'lsin: aks holda ilovadagi bitta zaiflik kodni almashtirishga yetadi va 57-darsdagi FIM buni faqat keyin ko'rsatadi. Deploy qiluvchi akkaunt bilan ishga tushiruvchi akkaunt ham ajratiladi. SSH tomonida ikkita sozlama eng ko'p drift beradi: `PasswordAuthentication` va `PermitRootLogin` (Linux kursi). Ularni drift nazoratining birinchi qatoriga qo'ying.
+
+Foydalanuvchi tarafida ham xuddi shu tamoyil: kundalik akkaunt administrator emas, imtiyoz kerak bo'lganda `sudo` orqali aniq buyruqqa beriladi va logga tushadi. Imtiyozli akkauntlarni kuzatish 64-65 darslarda.
+
 ### Istisno
 
 Istisno to'g'ri yozilganda nazorat, yozilmaganda teshik. Har istisnoga kalit, sabab, egasi va tugash sanasi kerak. Muddati o'tgan istisno o'z-o'zidan yopilmaydi, u **yana farqqa aylanadi** va kimdir qayta tasdiqlashi kerak.
+
+### Tarqatish tartibi
+
+Sozlamani butun parkka birdaniga qo'ymang. Amalda ishlaydigan ketma-ketlik:
+
+1. Bitta sinov hostida qo'llang va ilovaning asosiy yo'llarini (login, hisobot, zaxira nusxa, monitoring agenti) tekshiring.
+2. Bir xil roldagi kichik guruhga tarqating, xato loglarini bir-ikki kun kuzating.
+3. Qolganiga tarqating va shu holatni yangi baseline deb yozing.
+4. Qaytarish buyrug'ini yoki avvalgi konfiguratsiya versiyasini tayyor tuting.
+
+Monitoring va zaxira agentlari alohida e'tibor talab qiladi: qat'iy `kernel.yama.ptrace_scope` yoki yopilgan fayl tizimi ularning ishini jim to'xtatib qo'yishi mumkin. Jim qolgan agent esa yangi ko'r nuqta (52-dars).
+
+### O'lchov
+
+"Server mustahkamlangan" degan gap o'lchanmasa, xotira bo'lib qoladi. Foydali ko'rsatkichlar: baseline bilan tekshirilgan serverlar ulushi (maxraj aktivlar ro'yxati), ochiq drift soni va eng eskisining yoshi, muddati o'tgan istisnolar soni, o'qib bo'lmagan hostlar soni. Foiz bitta o'zi yolg'on xotirjamlik beradi: 95 foiz moslik ichida aynan internetga ochiq serverdagi parolli SSH bo'lishi mumkin. Shuning uchun muhim bandlar alohida ko'rsatiladi.
 
 ### Aniqlash bilan bog'lanishi
 
@@ -316,6 +351,20 @@ check("o'qilmagan kalit measure", () => { const c = { ...all }; delete c["kernel
 check("20 kundan keyin tugaydigan istisno soon", () => report({ ...all, "net.ipv4.ip_forward": 1 }, [ex("net.ipv4.ip_forward", "2026-03-23")], "2026-03-03").soon.join() === "net.ipv4.ip_forward");
 check("uzoq muddatli istisno soon emas", () => report({ ...all, "net.ipv4.ip_forward": 1 }, [ex("net.ipv4.ip_forward", "2026-12-01")], "2026-03-03").soon.length === 0);
 ```
+
+### Hisobot satri
+
+Topilgan farq tiketga shunday yoziladi (o'quv misoli):
+
+```text
+Host: db01, rol: ma'lumotlar bazasi
+Farq: fs.suid_dumpable = 2 (kutilgan 0)
+Istisno: nosozlik izlash, 2026-01-01 da tugagan, egasi javob bermagan
+Ta'sir: imtiyozli processlar core dump qilishi mumkin, unda maxfiy ma'lumot bo'lishi mumkin
+Qaror: 0 ga qaytarish rejalandi, sinov oynasi belgilandi
+```
+
+Yozuvda qaror bilan birga sabab ham qoladi. Keyingi tekshiruvda hech kim "bu nega shunday edi" deb qayta tergov boshlamaydi.
 
 ## Qachon qo'llamaslik kerak
 

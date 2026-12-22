@@ -1,0 +1,91 @@
+- term: SNI
+  aliases: ["server_name"]
+  uz: "ClientHello'dagi server_name kengaytmasi: mijoz qaysi nomga ulanmoqchi ekanini aytadi. ECH bo'lmasa tarmoqda ochiq ko'rinadi va uni mijoz o'zi yozadi."
+  course: defensive
+  lesson: 47
+- term: JA3
+  uz: "TLS ClientHello maydonlaridan tartibi bilan tuziladigan satrning MD5 hash'i. Mijozning TLS stekini tasvirlaydi, dasturni aniq belgilamaydi."
+  course: defensive
+  lesson: 47
+- term: JA4
+  aliases: ["JA4+"]
+  uz: "ClientHello'ning uch bo'lakli barmoq izi: umumiy belgilar, saralangan shifrlar va saralangan kengaytmalar hash'i."
+  course: defensive
+  lesson: 47
+- term: ECH
+  aliases: ["Encrypted Client Hello"]
+  uz: "TLS'da haqiqiy server nomini va boshqa nozik ClientHello maydonlarini shifrlash mexanizmi (RFC 9849)."
+  course: defensive
+  lesson: 47
+- term: GREASE
+  aliases: ["GREASE ECH"]
+  uz: "Mijozlar ataylab qo'shadigan zaxiralangan yoki tasodifiy TLS qiymatlari. Serverlar noma'lum qiymatlarga chidamli qolishi uchun (RFC 8701)."
+  course: defensive
+  lesson: 47
+- term: beaconing
+  aliases: ["Beaconing'ni"]
+  uz: "Bitta mijozdan bitta manzilga vaqt va hajmi bir-biriga yaqin takroriy ulanishlar. Boshqaruv kanali ham, zararsiz telemetriya ham shunday ko'rinadi."
+  course: defensive
+  lesson: 48
+- term: jitter
+  uz: "Ulanishlar orasidagi intervalning tarqalishi. Kurs modelida MAD ning medianaga nisbati."
+  course: defensive
+  lesson: 48
+- term: MAD
+  aliases: ["median absolute deviation"]
+  uz: "Qiymatlarning medianadan absolyut farqlari medianasi. Chetdagi qiymatlarga standart og'ishdan chidamliroq tarqalish o'lchovi."
+  course: defensive
+  lesson: 48
+- term: exfiltration
+  aliases: ["Exfiltration'ni"]
+  uz: "Ma'lumotni tashkilot nazoratidan tashqariga olib chiqish. ATT&CK'da TA0010 taktikasi."
+  course: defensive
+  lesson: 49
+- term: DLP
+  aliases: ["data loss prevention", "DLP'ni"]
+  uz: "Ishlatilayotgan, harakatdagi va saqlanayotgan ma'lumotni aniqlash, kuzatish va ruxsatsiz chiqishidan himoyalash nazorati."
+  course: defensive
+  lesson: 49
+- term: Exfiltration Over Web Service
+  aliases: ["T1567"]
+  uz: "Ma'lumotni mavjud tashqi veb xizmat, masalan bulut saqlash, orqali chiqarish (ATT&CK T1567)."
+  course: defensive
+  lesson: 49
+- term: lateral movement
+  aliases: ["Lateral movement'ni"]
+  uz: "Hujumchining tarmoq ichida bir tizimdan boshqasiga o'tishi, ko'pincha qonuniy masofaviy xizmatlar va akkauntlar bilan."
+  course: defensive
+  lesson: 50
+- term: fanout
+  uz: "Grafda bitta manbadan nechta turli nishonga ulanish chiqqani. Keskin o'sishi tarqalish belgisi bo'lishi mumkin."
+  course: defensive
+  lesson: 50
+- term: jump server
+  aliases: ["boshqaruv hosti"]
+  uz: "Ma'muriy kirishlar faqat shu orqali bajariladigan maxsus host. Undan tashqaridagi admin ulanishlarini aniqlashni osonlashtiradi."
+  course: defensive
+  lesson: 50
+- term: DDoS
+  aliases: ["Distributed Denial of Service"]
+  uz: "Ko'p manbadan trafik yoki so'rov yuborib xizmatni ishlamaydigan holga keltirish."
+  course: defensive
+  lesson: 51
+- term: SYN cookie
+  uz: "SYN flood'ga qarshi usul: server yarim ochiq ulanish uchun holat saqlamay, ma'lumotni SYN-ACK sequence raqamiga kodlaydi."
+  course: defensive
+  lesson: 51
+- term: token bucket
+  aliases: ["Token bucket"]
+  uz: "Cheklash modeli: chelakka sekundiga rate token to'ladi, sig'imi burst. Token bo'lmasa so'rov cheklanadi."
+  course: defensive
+  lesson: 51
+- term: WAF
+  aliases: ["Web Application Firewall", "WAF'ni"]
+  uz: "HTTP so'rov va javoblarni qoidalar bilan tekshiradigan himoya qatlami. Ilova mantiqidagi zaiflikni tuzatmaydi."
+  course: defensive
+  lesson: 51
+- term: paranoia level
+  aliases: ["Paranoia level"]
+  uz: "OWASP CRS'da qancha qat'iy qoidalar yoqilishini belgilaydigan daraja. Yuqorisi ko'proq tutadi va ko'proq false positive beradi."
+  course: defensive
+  lesson: 51

@@ -179,6 +179,24 @@ Yana bir nozik joy: ECH konfiguratsiyasi bo'lmagan mijozga ham RFC 9849 tasodifi
 
 ECH himoyachiga nima qiladi: SNI bo'yicha filtr va qoidalar tashqi nomnigina ko'radi. Javob variantlari: resolver darajasida siyosat (protective DNS, `HTTPS` yozuvlarini boshqarish), host telemetriyasi (EDR jarayon va URL'ni biladi), korporativ qurilmalarda brauzer siyosati yoki TLS'ni yakunlaydigan proxy. Har biri o'z shartlari va narxiga ega.
 
+### Ko'rinishni qayerdan olish
+
+Bitta savolga javob beradigan manba tanlash shifr bilan ishlashning asosiy ko'nikmasi:
+
+| Savol | Passiv sensor | Boshqa manba |
+|---|---|---|
+| Qaysi nomga ulanildi | SNI (ECH bo'lmasa) | DNS resolver logi, proxy, EDR |
+| Server kim ekanini kim tasdiqladi | sertifikat faqat TLS 1.2 va undan eskida | TLS'ni yakunlaydigan proxy yoki load balancer logi |
+| Qaysi URL so'raldi | ko'rinmaydi | proxy (shifrni ochsa), server access logi, EDR |
+| Qaysi dastur ulandi | JA4 bo'yicha taxmin | EDR, Sysmon yoki auditd jarayon yozuvi |
+| Qancha ma'lumot ketdi | baytlar va record hajmlari | ilova auditi: qaysi fayl yoki obyekt |
+
+O'z serverlaringiz uchun vaziyat ancha yaxshi: TLS sizda yakunlanadi, demak server logi URL, holat kodi va foydalanuvchini beradi (16-dars). Qiyin holat - ichki mijozning tashqi xizmatga ulanishi. U yerda passiv metadata faqat yo'nalishni ko'rsatadi va javob host tomonda qidiriladi.
+
+### Bitta tekshiruv misoli
+
+Muammodagi holatga qaytamiz: `ws-101` har daqiqada tashqi IP'ga kichik TLS ulanishi ochyapti. Tartib quyidagicha. Avval `ssl.log`: SNI bormi, versiya, `established`. Keyin DNS: shu IP qaysi nom so'rovining javobi edi. So'ng tarix: shu host va boshqa hostlar bu nom va JA4 bilan oldin ulanganmi. Undan keyin jarayon: EDR ulanishni ochgan dasturni va uning imzosini aytadi. Faqat shundan keyin qaror: tanish agent bo'lsa inventarga yoziladi; noma'lum jarayon bo'lsa host tekshiruvga o'tadi. Har qadamda "bilmaymiz" degan javob ham natija, va u qaysi telemetriya yetishmayotganini ko'rsatadi.
+
 ## Misol: ClientHello'dan barmoq izi
 
 > **Ta'lim maqsadida.** Bu yerda TLS handshake metadata'si sintetik baytlardan olinadi. Real SNI va barmoq izi loglari xodim qaysi xizmatlarga ulanganini ko'rsatadi: ularni faqat tizim egasi bergan vakolat, e'lon qilingan maqsad va zarur hajm doirasida yig'ing (O'RQ-547, 10 va 19-moddalar, kurs talqini). Batafsil: 2-dars.

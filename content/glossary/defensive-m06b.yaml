@@ -40,3 +40,29 @@
   uz: "Unit faylidagi direktivalar bilan xizmat processining fayl tizimi, imtiyoz va syscall imkoniyatlarini cheklash."
   course: defensive
   lesson: 59
+- term: statik tahlil
+  uz: "Faylni ishga tushirmasdan hash, tuzilma, satrlar va sarlavha bo'yicha ko'rish."
+  course: defensive
+  lesson: 60
+- term: magic number
+  aliases: [magic baytlar]
+  uz: "Fayl boshidagi formatni bildiruvchi xos baytlar; kengaytmaga qaramasdan haqiqiy turni aniqlashda ishlatiladi."
+  course: defensive
+  lesson: 60
+- term: Certificate Table
+  uz: "PE faylda raqamli imzo ma'lumoti joylashuvini ko'rsatuvchi jadval; borligi imzo to'g'riligini isbotlamaydi."
+  course: defensive
+  lesson: 60
+- term: ransomware
+  uz: "Ma'lumotni shifrlab yoki boshqacha qulflab, tiklash evaziga to'lov talab qiladigan hujum; ko'pincha ma'lumotni oshkor qilish tahdidi ham qo'shiladi."
+  course: defensive
+  lesson: 61
+- term: canary fayl
+  uz: "Oddiy ishda tegilmaydigan joyga qo'yilgan soxta fayl; unga amal bo'lishi erta ogohlantirish beradi, o'zi himoya qilmaydi."
+  course: defensive
+  lesson: 61
+- term: o'zgarmas nusxa
+  aliases: [immutable]
+  uz: "Belgilangan muddat davomida o'zgartirib yoki o'chirib bo'lmaydigan zaxira nusxa."
+  course: defensive
+  lesson: 61
