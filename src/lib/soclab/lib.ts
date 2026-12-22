@@ -614,8 +614,9 @@ export const soc = (() => {
     function udp(events: Ev[], o: { capacity: number; queue?: number; loss?: number; seed?: number }) {
       if (!(o.capacity > 0)) fail("logs.udp", "capacity musbat bo'lishi kerak");
       const r = rng(o.seed ?? 1), room = o.queue ?? 0, received: Ev[] = [], lost: Ev[] = [];
-      let queued = 0, last = events[0]?.t ?? 0;
-      for (const e of [...events].sort((a, b) => a.t - b.t)) {
+      const sorted = [...events].sort((a, b) => a.t - b.t);
+      let queued = 0, last = sorted[0]?.t ?? 0;
+      for (const e of sorted) {
         queued = Math.max(0, queued - (e.t - last) * o.capacity);
         last = e.t;
         if (r.chance(o.loss ?? 0) || queued + 1 > room + 1) lost.push(e);
@@ -674,7 +675,7 @@ export const soc = (() => {
       ["bearer", /\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{8,}/g, (m) => `${m[1]} ***`],
       ["jwt", /\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*/g, () => "***jwt***"],
       ["aws-key", /\b(AKIA|ASIA)[0-9A-Z]{16}\b/g, (m) => `${m[1]}***${m[0].slice(-4)}`],
-      ["password", /\b(password|passwd|pwd|parol|token|secret|api[_-]?key|client_secret)("?\s*[=:]\s*)("[^"]*"|[^\s&,;"}]+)/gi, (m) => `${m[1]}${m[2]}${m[3].startsWith('"') ? '"***"' : "***"}`],
+      ["password", /\b([\w-]{0,40}(?:password|passwd|pwd|parol|token|secret|api[_-]?key))("?\s*[=:]\s*)("[^"]*"|[^\s&,;"}]+)/gi, (m) => `${m[1]}${m[2]}${m[3].startsWith('"') ? '"***"' : "***"}`],
       ["card", /\b\d(?:[ -]?\d){12,18}\b/g, (m) => { const d = m[0].replace(/\D/g, ""); return luhn(d) ? `****${d.slice(-4)}` : m[0]; }],
     ];
     /**
@@ -927,9 +928,12 @@ export const soc = (() => {
       if (!(o.outEps >= 0 && o.buffer >= 0 && o.seconds > 0 && o.seconds <= 86_400)) fail("logs.simulate", "outEps, buffer >= 0 va seconds 1..86400 bo'lishi kerak");
       const r = rng(o.seed ?? 1), batch = o.batch ?? 100;
       const q: { at: number; n: number }[] = [], waiting: { at: number; n: number }[] = [];
-      let head = 0, whead = 0, size = 0, received = 0, delivered = 0, lost = 0, duplicates = 0, maxQueue = 0, maxDelay = 0, delaySum = 0;
+      let head = 0, whead = 0, size = 0, received = 0, delivered = 0, lost = 0, duplicates = 0, maxQueue = 0, maxDelay = 0, delaySum = 0, carry = 0;
       for (let s = 0; s < o.seconds; s++) {
-        const n = Math.max(0, Math.round(typeof o.inEps === "number" ? o.inEps : o.inEps(s)));
+        // Kasr tezlik (masalan 0.4/s) yo'qolmasin: qoldiq keyingi soniyaga o'tadi.
+        carry += Math.max(0, typeof o.inEps === "number" ? o.inEps : o.inEps(s));
+        const n = Math.max(0, Math.round(carry));
+        carry -= n;
         received += n;
         if (n) waiting.push({ at: s, n });
         const down = (o.outages ?? []).some(([a, b]) => s >= a && s < b);
@@ -1879,7 +1883,7 @@ export const soc = (() => {
         }
         case "linux": {
           const msg = s("message") ?? "", f: Row = { "process.name": s("program"), "process.pid": d.pid || undefined, message: msg };
-          const ssh = /^(Accepted|Failed) (\S+) for (?:invalid user )?(\S+) from (\S+) port (\d+)/.exec(msg);
+          const ssh = /^(Accepted|Failed) (\S+) for (?:invalid user )?(.*) from (\S+) port (\d+) ssh2(?::.*)?$/.exec(msg);
           if (ssh) return { cat: ["authentication"], type: ["start"], ok: ssh[1] === "Accepted", action: "ssh-login", ocsf: 3002, f: { ...f, "user.name": ssh[3], "source.ip": ssh[4], "source.port": Number(ssh[5]) } };
           const sudo = /^\s*(\S+) : .*?USER=(\S+) ; COMMAND=(.*)$/.exec(msg);
           if (d.program === "sudo" && sudo) return { cat: ["process"], type: ["start"], action: "sudo", ocsf: 1007, f: { ...f, "user.name": sudo[1], "user.effective.name": sudo[2], "process.command_line": sudo[3] } };
@@ -3354,8 +3358,9 @@ export const soc = (() => {
       for (const a of ans) {
         const d = new Writer();
         if (a.type === "A") d.bytes(ipBytes(a.data));
-        else if (a.type === "TXT") d.u8(a.data.length).ascii(a.data);
-        else dnsName(d, a.data);
+        else if (a.type === "TXT") for (let i = 0; i === 0 || i < a.data.length; i += 255) { const part = a.data.slice(i, i + 255); d.u8(part.length).ascii(part); }
+        else if (a.type === "CNAME" || a.type === "NS" || a.type === "PTR") dnsName(d, a.data);
+        else fail("net.dns.build", `javobda faqat A, TXT, CNAME, NS va PTR quriladi: ${a.type}`);
         w.u16(0xc00c).u16(codeOf(QTYPES, a.type)).u16(1).u32(a.ttl ?? 300).u16(d.length).bytes(d.toBytes());
       }
       return w.toBytes();
@@ -3393,7 +3398,7 @@ export const soc = (() => {
           const ttl = r.u32(), len = r.u16(), end = r.offset + len;
           let data: string;
           if (type === 1) data = Array.from(r.take(4)).join(".");
-          else if (type === 16) data = r.ascii(r.u8());
+          else if (type === 16) { data = ""; while (r.offset < end) data += r.ascii(r.u8()); }
           else if (type === 5 || type === 2 || type === 12) data = name();
           else data = toHex(r.take(len), "");
           r.seek(end);
@@ -3519,7 +3524,10 @@ export const soc = (() => {
         const headers: Record<string, string> = {};
         for (const h of rest) { const c = h.indexOf(":"); if (c > 0) headers[h.slice(0, c).toLowerCase()] = h.slice(c + 1).trim(); }
         const from = head + 4;
-        const cl = headers["content-length"] === undefined ? (req ? 0 : text.length - from) : Number(headers["content-length"]);
+        const declared = headers["content-length"], status = Number(res?.[1]);
+        if (declared !== undefined && !/^\d+$/.test(declared)) break;
+        // 1xx, 204 va 304 javobida tana bo'lmaydi (RFC 9112, 6.3).
+        const cl = res && (status < 200 || status === 204 || status === 304) ? 0 : declared === undefined ? (req ? 0 : text.length - from) : Number(declared);
         const end = Math.min(text.length, from + cl);
         out.push({ kind: req ? "request" : "response", ...(req ? { method: req[1], uri: req[2] } : { status: Number(res![1]) }), headers, body: b.slice(from, end), complete: end - from === cl, start: at, end });
         at = end;
@@ -3944,12 +3952,13 @@ export const soc = (() => {
       // Tartib: vaqt, keyin Suricata action-order (pass, drop, reject, alert).
       const ORDER = ["pass", "drop", "reject", "alert"];
       hits.sort((a, b) => a.t - b.t || ORDER.indexOf(a.action) - ORDER.indexOf(b.action) || a.sid - b.sid);
-      const passed = new Set(hits.filter((h) => h.action === "pass").map((h) => h.uid));
+      const passed = new Set<string>(); // pass flow'ning faqat keyingi mosliklariga ta'sir qiladi
       const counters = new Map<string, { from: number; n: number }>();
       const alerts: Alert[] = [];
       const blocked = new Map<string, number>();
       for (const { rule, ...h } of hits) {
-        if (passed.has(h.uid)) continue;
+        if (h.action === "pass") passed.add(h.uid);
+        if (passed.has(h.uid) || h.t > (blocked.get(h.uid) ?? Infinity)) continue;
         if (o.mode === "ips" && (h.action === "drop" || h.action === "reject") && !blocked.has(h.uid)) blocked.set(h.uid, h.t);
         const th = rule.threshold;
         if (th) {
@@ -4057,7 +4066,7 @@ export const soc = (() => {
       const s = asc(xs), median = quantile(s, 0.5), q1 = quantile(s, 0.25), q3 = quantile(s, 0.75);
       return { median: r3(median), mad: r3(quantile(asc(s.map((x) => Math.abs(x - median))), 0.5)), skew: q3 === q1 ? 0 : r3((q1 + q3 - 2 * median) / (q3 - q1)) };
     }
-    const flowOf = (e: Ev) => ({ src: e.src ?? "-", dst: e.dst ?? "-", port: Number(e.data.id_resp_p), out: Number(e.data.orig_bytes), in: Number(e.data.resp_bytes), t: e.t });
+    const flowOf = (e: Ev) => ({ src: e.src ?? "-", dst: e.dst ?? "-", port: Number(e.data.id_resp_p), proto: String(e.data.proto ?? "tcp"), out: Number(e.data.orig_bytes ?? 0), in: Number(e.data.resp_bytes ?? 0), t: e.t });
     const flowEvents = (events: Ev[]) => events.filter((e) => e.source === "flow").map(flowOf);
     function byPair<T extends { src: string; dst: string }>(xs: T[], extra: (x: T) => string | number = () => "") {
       const m = new Map<string, T[]>();
@@ -4174,7 +4183,13 @@ export const soc = (() => {
       };
       /** Hech qachon birinchi bo'lib ishlamaydigan (oldingi qoidalar soyasida qolgan) qoidalar indekslari. */
       const shadowed = () => {
-        const ips = [...ASSETS.map((a) => a.ip), OUTSIDE];
+        // Qoidalardagi har IP va CIDR oralig'ining boshi va oxiridan keyingi manzil: har xil natija beradigan har oraliqdan bitta vakil.
+        const edges = rules.flatMap((r) => [r.from, r.to]).filter((x) => /^[\d./]+$/.test(x)).flatMap((x) => {
+          const [ip, bits = "32"] = x.split("/"), size = 2 ** (32 - Number(bits));
+          const start = Math.floor(pt.ip.toInt(ip) / size) * size;
+          return [start, start + size].filter((n) => n < 2 ** 32).map((n) => pt.ip.fromInt(n) as string);
+        });
+        const ips = [...new Set([...ASSETS.map((a) => a.ip), OUTSIDE, ...edges])];
         const ports = [...new Set(rules.flatMap((r) => (r.port === undefined || r.port === "any" ? [] : [r.port].flat()))), 65000];
         const some = new Set<number>(), wins = new Set<number>();
         for (const a of ips) for (const b of ips) for (const p of ports) for (const proto of ["tcp", "udp"]) {
@@ -4185,7 +4200,7 @@ export const soc = (() => {
         return [...some].filter((i) => !wins.has(i)).sort((a, b) => a - b);
       };
       /** Mavjud flow hodisalarini siyosatdan o'tkazadi: joriy etishdan OLDIN nima uzilishini ko'rish uchun. */
-      const audit = (events: Ev[]) => byPair(flowEvents(events), (f) => f.port).map((g) => ({ src: g[0].src, dst: g[0].dst, port: g[0].port, flows: g.length, ...check(g[0].src, g[0].dst, g[0].port) })).filter((x) => x.action === "deny").sort((a, b) => b.flows - a.flows);
+      const audit = (events: Ev[]) => byPair(flowEvents(events), (f) => `${f.port}/${f.proto}`).map((g) => ({ src: g[0].src, dst: g[0].dst, port: g[0].port, proto: g[0].proto, flows: g.length, ...check(g[0].src, g[0].dst, g[0].port, g[0].proto) })).filter((x) => x.action === "deny").sort((a, b) => b.flows - a.flows);
       return { check, matrix, reach, shadowed, audit };
     }
 
@@ -4234,7 +4249,8 @@ export const soc = (() => {
     type WafReq = { method: string; path: string; userAgent?: string; body?: string };
     type WafRule = { id: number; msg: string; severity: "CRITICAL" | "ERROR" | "WARNING" | "NOTICE"; test(r: WafReq): boolean };
     const SEVERITY = { CRITICAL: 5, ERROR: 4, WARNING: 3, NOTICE: 2 };
-    const decoded = (s: string) => { try { return decodeURIComponent(s.replace(/\+/g, " ")); } catch { return s; } };
+    /** Buzuq "%" o'z holicha qoladi, qolgan %XX baytlar baribir ochiladi: aks holda bitta "%" filtrni chetlab o'tardi. */
+    const decoded = (s: string) => s.replace(/\+/g, " ").replace(/(?:%[0-9a-f]{2})+/gi, (x) => new TextDecoder().decode(Uint8Array.from(x.slice(1).split("%"), (h) => parseInt(h, 16))));
     const text = (r: WafReq) => `${decoded(r.path)} ${decoded(r.body ?? "")}`.toLowerCase();
     /** O'quv qoidalari (raqamlari bizniki, CRS qoidalari EMAS): ataylab sodda, false positive ko'rinsin. */
     const WAF_RULES: WafRule[] = [
@@ -4546,6 +4562,7 @@ export const soc = (() => {
           return [{ t: e.t, host: e.host ?? "-", kind, path, technique, ev: e.id }];
         };
         if (e.source === "sysmon" && (id === 12 || id === 13 || id === 14) && /\\currentversion\\run(once)?\\/i.test(str(d.TargetObject))) return hit("run-key", str(d.TargetObject));
+        if (e.source === "sysmon" && (id === 12 || id === 13 || id === 14) && /\\services\\[^\\]+(\\imagepath|\\parameters\\servicedll)?$/i.test(str(d.TargetObject))) return hit("service", str(d.TargetObject));
         if (e.source === "sysmon" && (id === 19 || id === 20 || id === 21)) return hit("wmi", str(d.Name) || str(d.Consumer));
         if (e.source === "windows" && (id === 4697 || id === 7045)) return hit("service", str(d.ServiceFileName) || str(d.ImagePath));
         if (e.source === "windows" && id === 4698) return hit("task", str(d.TaskName));
@@ -4571,7 +4588,7 @@ export const soc = (() => {
     type Indicator = { id: string; re: RegExp; why: string; technique: string };
     // Aniqlash belgilari (qidiruv naqshi). Manba: ATT&CK T1218, T1059.001, T1027, T1490, T1105.
     const INDICATORS: Indicator[] = [
-      { id: "encoded-command", re: /(powershell|pwsh)\S*\s.*\s-(e|ec|en|enc|enco\w*)\s/i, why: "kodlangan buyruq: matni ko'rinmaydi", technique: "T1027.010" },
+      { id: "encoded-command", re: /(powershell|pwsh)\S*(\s.*)?\s-(e|ec|en|enc|enco\w*)\s/i, why: "kodlangan buyruq: matni ko'rinmaydi", technique: "T1027.010" },
       { id: "hidden-window", re: /\s-w(indowstyle)?\s+hidden/i, why: "oynasiz ishga tushirish", technique: "T1564.003" },
       { id: "no-profile", re: /(powershell|pwsh).*\s-nop(rofile)?\b/i, why: "profilsiz (admin skriptlarida ham uchraydi)", technique: "T1059.001" },
       { id: "download", re: /(downloadstring|downloadfile|invoke-webrequest|\biwr\b|certutil.*-urlcache|bitsadmin.*\/transfer|\b(curl|wget)\b.*https?:)/i, why: "buyruq satridan yuklab olish", technique: "T1105" },
@@ -4804,8 +4821,8 @@ export const soc = (() => {
       ["RestrictSUIDSGID", /^(yes|true)$/i, "SUID/SGID fayl yaratilmaydi"],
       ["RestrictNamespaces", /^(yes|true)$/i, "namespace yaratilmaydi"],
       ["CapabilityBoundingSet", /^(?!~)(?!.*CAP_SYS_ADMIN).*$/, "faqat kerakli capability'lar (bo'sh - hech biri)"],
-      ["SystemCallFilter", /@system-service/, "syscall ro'yxati cheklangan"],
-      ["RestrictAddressFamilies", /AF_/, "socket turlari cheklangan"],
+      ["SystemCallFilter", /^(?!~).*@system-service/, "syscall ro'yxati cheklangan"],
+      ["RestrictAddressFamilies", /^(none$|(?!~).*AF_)/, "socket turlari cheklangan"],
       ["MemoryDenyWriteExecute", /^(yes|true)$/i, "bir vaqtda yoziladigan va bajariladigan xotira yo'q"],
       ["LockPersonality", /^(yes|true)$/i, "personality o'zgarmaydi"],
     ];
@@ -5017,12 +5034,16 @@ export const soc = (() => {
       const high = entropyBlocks(b, 1024).filter((x) => x.size >= 512 && x.entropy >= 7.2).length;
       if (high) notes.push(`${high} ta blok yuqori entropiyali (siqilgan yoki shifrlangan bo'lishi mumkin)`);
       let header: ReturnType<typeof readPe> | ReturnType<typeof readElf> | null = null;
-      if (type === "pe") {
-        const h = readPe(b);
-        header = h;
-        if (!h.signed) notes.push("imzo jadvali yo'q");
-        if (h.sections.some((s) => s.flags.includes("W") && s.flags.includes("X"))) notes.push("yoziladigan va bajariladigan section");
-      } else if (type === "elf") header = readElf(b);
+      try {
+        if (type === "pe") {
+          const h = readPe(b);
+          header = h;
+          if (!h.signed) notes.push("imzo jadvali yo'q");
+          if (h.sections.some((s) => s.flags.includes("W") && s.flags.includes("X"))) notes.push("yoziladigan va bajariladigan section");
+        } else if (type === "elf") header = readElf(b);
+      } catch (e) {
+        notes.push(`sarlavha o'qilmadi: ${(e as Error).message}`);
+      }
       return {
         name, size: b.length, type, md5: pt.hash.md5(b), sha1: pt.hash.sha1(b), sha256: pt.hash.sha256(b), entropy: entropy(b),
         urls: found(/https?:\/\/[^\s"'<>]+/g), ips: found(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g), paths: found(/(?:[A-Za-z]+\\[\w\\ .]+|\/(?:etc|tmp|var|usr|opt|home)\/[\w./-]+)/g), header, notes,
@@ -5157,7 +5178,7 @@ export const soc = (() => {
         } else if (e.source === "windows" && (e.data.EventID === 4624 || e.data.EventID === 4625)) {
           ok = e.data.EventID === 4624;
         } else if (e.source === "linux" && e.data.program === "sshd") {
-          const m = /^(Failed|Accepted) \S+ for (?:invalid user )?(\S+) from (\S+)/.exec(str(e, "data.message"));
+          const m = /^(Failed|Accepted) \S+ for (?:invalid user )?(.*) from (\S+) port \d+ ssh2(?::.*)?$/.exec(str(e, "data.message"));
           if (m) [ok, user, src] = [m[1] === "Accepted", m[2], m[3]];
         }
         if (ok !== undefined && user && src) out.push({ id: e.id, t: e.t, user, src, ok, via, known: !!userOf(user) });
@@ -5837,7 +5858,7 @@ export const soc = (() => {
     // ---------------------------------------------------------------- phishing triage
     /**
      * Received zanjiri xronologik tartibda (eng eski birinchi). trusted - shu hop bizning serverda yozilgan
-     * (yuqoridan uzluksiz); undan pastdagi satrlarni yuboruvchi o'zi yozgan bo'lishi mumkin.
+     * (yuqoridan uzluksiz, tashqi IP'dan qabul qilgan birinchi hopgacha); undan pastdagi satrlarni yuboruvchi o'zi yozgan bo'lishi mumkin.
      */
     function received(raw: string, ourDomain = "avtopark.test") {
       const hops = parseMessage(raw).all("received").map((v) => {
@@ -5846,7 +5867,11 @@ export const soc = (() => {
         return { from: /\bfrom\s+(\S+)/.exec(info)?.[1] ?? null, ip: /\[(?:IPv6:)?([0-9a-fA-F.:]+)\]/.exec(info)?.[1] ?? null, by: /\bby\s+(\S+)/.exec(info)?.[1] ?? null, with: /\bwith\s+(\S+)/.exec(info)?.[1] ?? null, t: Number.isNaN(t) ? null : t };
       });
       let inside = true;
-      const marked = hops.map((h) => ({ ...h, trusted: (inside = inside && !!h.by && (h.by === ourDomain || h.by.endsWith(`.${ourDomain}`))) }));
+      const marked = hops.map((h) => {
+        const trusted = inside && !!h.by && (h.by === ourDomain || h.by.endsWith(`.${ourDomain}`));
+        inside = trusted && (h.ip === null || /^10\./.test(h.ip));
+        return { ...h, trusted };
+      });
       return marked.reverse().map((h, i, a) => ({ ...h, delay: i && h.t !== null && a[i - 1].t !== null ? h.t - a[i - 1].t! : null }));
     }
 
@@ -6119,8 +6144,8 @@ export const soc = (() => {
         if (api === "PutBucketPublicAccessBlock") c.publicAccessBlock = p.PublicAccessBlockConfiguration ?? {};
         else if (api === "DeleteBucketPublicAccessBlock") c.publicAccessBlock = {};
         else if (api === "PutBucketPolicy") c.publicPolicy = !!p.publicPolicy;
-        else if (api === "AuthorizeSecurityGroupIngress") c.ingress = [...(c.ingress as Ingress[]), { port: p.port!, cidr: p.cidr! }];
-        else if (api === "RevokeSecurityGroupIngress") c.ingress = (c.ingress as Ingress[]).filter((i) => i.port !== p.port || i.cidr !== p.cidr);
+        else if (api === "AuthorizeSecurityGroupIngress") c.ingress = [...((c.ingress ?? []) as Ingress[]), { port: p.port!, cidr: p.cidr! }];
+        else if (api === "RevokeSecurityGroupIngress") c.ingress = ((c.ingress ?? []) as Ingress[]).filter((i) => i.port !== p.port || i.cidr !== p.cidr);
         else if (api === "StopLogging" || api === "StartLogging") c.isLogging = api === "StartLogging";
         else continue;
         changes.push({ event: e.id, t: e.t, by: who(e), api, resource: r.name });
@@ -6274,8 +6299,9 @@ export const soc = (() => {
         const type = classify(raw);
         if (type) { const value = normalize(raw); out.set(`${type} ${value}`, { type, value }); }
       };
-      for (const token of refang(text).split(/[\s"'<>()[\]{},;|=\\]+/)) {
-        const t = token.replace(/^[.:!?]+|[.:!?]+$/g, "");
+      // Avval butun URL ("=" va "&" bilan), keyin qolgan so'zlar.
+      for (const token of refang(text).match(/https?:\/\/[^\s"'<>[\]{},;|\\]+|(?:(?!https?:\/\/)[^\s"'<>()[\]{},;|=\\])+/gi) ?? []) {
+        const t = token.replace(/^[.:!?]+|[.:!?)]+$/g, "");
         if (!t) continue;
         const url = /https?:\/\/.+/i.exec(t)?.[0];
         if (url) { add(url); add(url.replace(/^https?:\/\//i, "").split(/[/?#:]/)[0]); continue; }
@@ -6348,17 +6374,18 @@ export const soc = (() => {
     type Hit = { event: Ev; ioc: Ioc; field: string };
     /** Hodisalarni IOC ro'yxatiga solishtiradi. Domen IOC'si subdomenga ham mos; hodisa + IOC juftligi bir marta chiqadi. */
     function match(events: Ev[], iocs: Ioc[]): Hit[] {
-      const exact = new Map(iocs.map((i) => [i.value, i]));
+      const exact = new Map<string, Ioc[]>();
+      for (const i of iocs) exact.set(i.value, [...(exact.get(i.value) ?? []), i]);
       const domains = iocs.filter((i) => i.type === "domain");
       const cache = new Map<string, Ioc[]>();
       const find = (s: string) => {
         let r = cache.get(s);
         if (!r) {
-          r = [];
+          r = [...(exact.get(normalize(s)) ?? [])];
           for (const x of extract(s)) {
-            const hit = exact.get(x.value);
-            if (hit) r.push(hit);
-            if (x.type === "domain") r.push(...domains.filter((d) => d !== hit && under(x.value, d.value)));
+            const same = exact.get(x.value) ?? [];
+            r.push(...same);
+            if (x.type === "domain") r.push(...domains.filter((d) => !same.includes(d) && under(x.value, d.value)));
           }
           cache.set(s, r);
         }
@@ -6942,7 +6969,7 @@ export const soc = (() => {
         .replace(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi, "<email>")
         .replace(/\b(10(\.\d{1,3}){3}|192\.168(\.\d{1,3}){2}|172\.(1[6-9]|2\d|3[01])(\.\d{1,3}){2})\b/g, "<ichki-ip>")
         .replace(/\b(AKIA|ASIA)[A-Z0-9]{16}\b/g, "<kalit-id>")
-        .replace(/\b(password|passwd|token|secret)=\S+/gi, "$1=<yashirildi>");
+        .replace(/\b([\w-]{0,40}(?:password|passwd|token|secret))=\S+/gi, "$1=<yashirildi>");
     /**
      * Deterministik signallar (model matniga bog'liq emas): 5 va undan ko'p muvaffaqiyatsiz kirishdan keyin shu
      * manbadan muvaffaqiyat, kodlangan PowerShell, soya nusxalarni o'chirish.
