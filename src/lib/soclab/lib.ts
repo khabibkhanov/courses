@@ -480,7 +480,7 @@ export const soc = (() => {
 
   /** Maydonni yo'l bo'yicha o'qiydi: avval hodisaning o'zi, keyin data. "data.x", "userIdentity.userName" ham ishlaydi. */
   function field(e: Ev, path: string): unknown {
-    const walk = (o: unknown, ks: string[]): unknown => ks.reduce<unknown>((a, k) => (a && typeof a === "object" ? (a as Record<string, unknown>)[k] : undefined), o);
+    const walk = (o: unknown, ks: string[]): unknown => ks.reduce<unknown>((a, k) => (a && typeof a === "object" && Object.hasOwn(a, k) ? (a as Record<string, unknown>)[k] : undefined), o);
     const ks = path.split(".");
     const top = walk(e, ks);
     return top !== undefined ? top : walk(e.data, ks);
@@ -1167,11 +1167,11 @@ export const soc = (() => {
     const OP = /!=|<=|>=|==|=|<|>/y;
     // Kalit so'zlar: ortidan bo'shliq, qavs, "|" yoki so'rov oxiri kelishi kerak.
     const AND = /and(?=[\s(|]|$)/iy, OR = /or(?=[\s(|]|$)/iy, NOT = /not(?=[\s(|]|$)/iy;
-    /** \" \' \\ \* qochirishlari; boshqa teskari chiziq o'z holicha qoladi (Windows yo'li uchun). */
-    const decode = (raw: string) => raw.replace(/\\(["'\\*])/g, "$1");
-    /** "*" bor bo'lsa regexp (\* - oddiy yulduzcha). */
+    /** \" \' \\ qochirishlari; boshqa teskari chiziq o'z holicha qoladi (Windows yo'li uchun). */
+    const decode = (raw: string) => raw.replace(/\\(["'\\])/g, "$1");
+    /** "*" bor bo'lsa regexp. "*" doim wildcard (C:\Temp\* yo'lida ham); oddiy yulduzcha kerak bo'lsa where match(). */
     function wildcard(raw: string, whole: boolean): RegExp | null {
-      const parts: string[] = raw.match(/\\["'\\*]|\*|[\s\S]/g) ?? [];
+      const parts: string[] = raw.match(/\\["'\\]|[\s\S]/g) ?? [];
       if (!parts.includes("*")) return null;
       const body = parts.map((p) => (p === "*" ? "[\\s\\S]*" : escRe(p.length === 2 ? p[1] : p))).join("");
       return new RegExp(whole ? `^(?:${body})$` : body, "i");
@@ -1982,12 +1982,15 @@ export const soc = (() => {
      * So'rovda: enrich.country, enrich.criticality, enrich.ti.
      */
     function enrich(events: Ev[], o: { leases?: Lease[]; ti?: Indicator[] } = {}): (Ev & { enrich: Row })[] {
+      // Geo va aktiv qidiruvi IP bo'yicha keshlanadi (bir xil manzil minglab hodisada takrorlanadi).
+      const cache = <T>(f: (k: string) => T) => { const m = new Map<string, T>(); return (k: string) => { if (!m.has(k)) m.set(k, f(k)); return m.get(k)!; }; };
+      const geoOf = cache(geo), assetOf = cache(asset), userBy = cache(userOf);
       return events.map((e) => {
         const lease = e.src ? leaseAt(o.leases ?? [], e.src, e.t) : undefined;
-        const at = (ip?: string) => (ip ? (leaseAt(o.leases ?? [], ip, e.t)?.host ?? asset(ip)?.name) : undefined);
+        const at = (ip?: string) => (ip ? (leaseAt(o.leases ?? [], ip, e.t)?.host ?? assetOf(ip)?.name) : undefined);
         const name = e.host ?? at(e.src);
-        const a = name ? asset(name) : undefined, u = e.user ? userOf(e.user) : undefined;
-        const external = [e.src, e.dst].find((ip) => ip && geo(ip)), g = external ? geo(external) : undefined;
+        const a = name ? assetOf(name) : undefined, u = e.user ? userBy(e.user) : undefined;
+        const external = [e.src, e.dst].find((ip) => ip && geoOf(ip)), g = external ? geoOf(external) : undefined;
         const hits = tiHits(e, o.ti ?? []);
         const x: Row = {
           host: name, asset_role: a?.role, criticality: a?.criticality, owner: a?.owner,
@@ -5132,12 +5135,15 @@ export const soc = (() => {
 
     // ---------------------------------------------------------------- login hujumlari
     type Attempt = { id: string; t: number; user: string; src: string; ok: boolean; via: string; known: boolean };
-    /** Turli manbalardagi kirish urinishlarini (idp, windows 4624/4625, sshd) bitta shaklga keltiradi. */
+    /**
+     * Turli manbalardagi parol bilan kirish urinishlarini (idp, windows 4624/4625, sshd) bitta shaklga keltiradi.
+     * MFA rad javoblari kirmaydi: u yerda parol allaqachon to'g'ri, ular pushFatigue da ko'riladi.
+     */
     function attempts(events: Ev[]): Attempt[] {
       const out: Attempt[] = [];
       for (const e of events) {
         let user = e.user, src = e.src, ok: boolean | undefined, via: string = e.source;
-        if (e.source === "idp" && str(e, "data.event") === "signin") {
+        if (e.source === "idp" && str(e, "data.event") === "signin" && e.data.reason !== "mfa-denied") {
           ok = e.data.result === "success";
           via = `idp:${str(e, "data.app")}`;
         } else if (e.source === "windows" && (e.data.EventID === 4624 || e.data.EventID === 4625)) {
@@ -5345,6 +5351,7 @@ export const soc = (() => {
     type Zone = Record<string, { TXT?: string[]; A?: string[]; AAAA?: string[]; MX?: string[]; PTR?: string[]; servfail?: boolean }>;
     type RR = "TXT" | "A" | "AAAA" | "MX" | "PTR";
     const norm = (n: string) => n.toLowerCase().replace(/\.$/, "");
+    /** Model DNS so'rovi: ok (bo'sh bo'lishi mumkin), nxdomain yoki servfail. */
     function lookup(zone: Zone, name: string, type: RR): { status: "ok" | "nxdomain" | "servfail"; data: string[] } {
       const n = norm(name), node = zone[n];
       if (node?.servfail) return { status: "servfail", data: [] };
@@ -5381,7 +5388,7 @@ export const soc = (() => {
     // ---------------------------------------------------------------- SPF (RFC 7208)
     type SpfResult = "none" | "neutral" | "pass" | "fail" | "softfail" | "temperror" | "permerror";
     const QUAL: Record<string, SpfResult> = { "+": "pass", "-": "fail", "~": "softfail", "?": "neutral" };
-    type Term = { q: string; mech: string; domain?: string; net?: number[]; len4: number; len6: number };
+    type Term = { text: string; q: string; mech: string; domain?: string; net?: number[]; len4: number; len6: number };
     class Halt extends Error {
       constructor(public result: SpfResult, reason: string) { super(reason); }
     }
@@ -5402,10 +5409,9 @@ export const soc = (() => {
         const mech = m[2].toLowerCase(), isNet = mech === "ip4" || mech === "ip6";
         const rest = (isNet ? /^:([^/]+)(?:\/(\d+))?$/ : /^(?::([^/]+))?(?:\/(\d+))?(?:\/\/(\d+))?$/).exec(m[3]) ?? bad(t);
         const [, arg, four, six] = rest;
-        const term: Term = { q: m[1] ?? "+", mech, len4: 32, len6: 128 };
+        const term: Term = { text: t, q: m[1] ?? "+", mech, len4: 32, len6: 128 };
         if (isNet) {
           const net = ipBytes(arg), max = mech === "ip4" ? 32 : 128;
-          // ip6 da "::ffff:" shakli IPv4 deb o'qiladi va model uni ip6 sifatida qabul qilmaydi.
           if (!net || (mech === "ip4") !== (net.length === 4) || Number(four ?? max) > max) bad(t);
           term.net = net!;
           term.len4 = term.len6 = Number(four ?? max);
@@ -5476,7 +5482,7 @@ export const soc = (() => {
               ok = inner === "pass";
             }
           }
-          const shown = `${d}: ${t.q}${t.mech}${t.domain ? `:${t.domain}` : ""}${t.net ? `:${t.net.length === 4 ? t.net.join(".") : "..."}/${t.len4}` : ""}`;
+          const shown = `${d}: ${t.text}`;
           trace.push(`${shown} -> ${ok ? "mos" : "mos emas"}`);
           if (ok) { matched = shown; return QUAL[t.q]; }
         }
@@ -5625,7 +5631,7 @@ export const soc = (() => {
     /** Xabardagi har bir DKIM-Signature ni tekshiradi (rsa-sha256; ed25519 modelda yo'q). Imzo yo'q bo'lsa bo'sh ro'yxat. */
     function dkimVerify(raw: string, zone: Zone): DkimResult[] {
       const msg = parseMessage(raw);
-      return msg.headers.filter((h) => h.name.toLowerCase() === "dkim-signature").map((sig): DkimResult => {
+      const one = (sig: Header): DkimResult => {
         const t = parseTags(sig.value);
         const base = { domain: norm(t.d ?? ""), selector: t.s ?? "", bodyHashOk: null as boolean | null, unsignedBytes: 0 };
         const done = (result: DkimResult["result"], reason: string): DkimResult => ({ ...base, result, reason });
@@ -5650,6 +5656,9 @@ export const soc = (() => {
         if (!base.bodyHashOk) return done("fail", "body hash mos emas: matn yo'lda o'zgargan");
         const ok = modpow(big(unb64(t.b)), e, n) === emsa(headerHash(msg.headers, sig, names, hc as Canon), Math.ceil(bits / 8));
         return done(ok ? "pass" : "fail", ok ? "imzo to'g'ri" : "imzo mos emas: imzolangan header o'zgargan yoki kalit boshqa");
+      };
+      return msg.headers.filter((h) => h.name.toLowerCase() === "dkim-signature").map((sig): DkimResult => {
+        try { return one(sig); } catch (e) { return { result: "permerror", domain: "", selector: "", reason: `imzo yoki kalit o'qilmadi: ${(e as Error).message}`, bodyHashOk: null, unsignedBytes: 0 }; }
       });
     }
 
@@ -5692,6 +5701,7 @@ export const soc = (() => {
       }
       return records.length ? records[records.length - 1].name : start;
     }
+    /** Domenning Organizational Domain'i (tree walk orqali, PSL'siz). */
     const orgDomain = (domain: string, zone: Zone) => orgFrom(norm(domain), treeWalk(domain, zone).records);
 
     type DmarcInput = { from: string; spf?: { result: string; domain: string }; dkim?: { result: string; domain: string }[] };
