@@ -1448,11 +1448,11 @@ nist-800-86:
   kind: spec
   url: https://csrc.nist.gov/pubs/sp/800/86/final
 aws-ir-guide:
-  title: "AWS Security Incident Response User Guide"
+  title: "AWS Security Incident Response Guide"
   author: "Amazon Web Services"
-  year: 2026
+  year: 2023
   kind: docs
-  url: https://docs.aws.amazon.com/security-ir/latest/userguide/security-incident-response-guide.html
+  url: https://docs.aws.amazon.com/whitepapers/latest/aws-security-incident-response-guide/aws-security-incident-response-guide.html
 aws-revoke-sessions:
   title: "Revoke IAM role temporary security credentials"
   author: "Amazon Web Services"
@@ -1909,3 +1909,15 @@ debian-13-notes:
   year: 2025
   kind: docs
   url: https://www.debian.org/releases/trixie/release-notes/issues.html
+k8s-security-context:
+  title: "Configure a Security Context for a Pod or Container"
+  author: "Kubernetes"
+  year: 2026
+  kind: docs
+  url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+cisa-aa24-242a:
+  title: "#StopRansomware: RansomHub Ransomware (AA24-242A)"
+  author: "CISA, FBI, MS-ISAC, HHS"
+  year: 2024
+  kind: docs
+  url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-242a

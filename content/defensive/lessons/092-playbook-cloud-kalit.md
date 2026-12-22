@@ -6,7 +6,7 @@ summary: "Sizgan uzoq muddatli access key uchun tartib: chaqiruvlarni saqlash, k
 duration: 50
 sources:
   - id: aws-ir-guide
-    note: "Cloud hodisasiga javob bo'yicha AWS qo'llanmasi: tayyorgarlik va javob bosqichlari"
+    note: "AWS muhitida hodisaga javob berish asoslari: tushunchalar, tayyorgarlik va foydali imkoniyatlar (umumiy ko'rinish)"
   - id: aws-revoke-sessions
     note: "Rol sessiyalarini vaqt bo'yicha bekor qilish: aws:TokenIssueTime, AWSRevokeOlderSessions, cheklovlar"
   - id: aws-cloudtrail-userid
@@ -201,7 +201,7 @@ console.log("yangi kalit kimga:", k.data.requestParameters.userName);
 yangi kalit kimga: zaxira-admin
 ```
 
-Tartib aniq: kim ekanini tekshirish, keng ro'yxatlash, yangi kalit, ommaviy o'qish. Yangi kalit `zaxira-admin` uchun yaratilgan: asosiy kalitni yopish bu kalitga ta'sir qilmaydi. Modelda yangi kalitning identifikatori hodisada yo'q, shuning uchun IAM'dan `list-access-keys` bilan olinadi.
+Tartib aniq: kim ekanini tekshirish, keng ro'yxatlash, yangi kalit, ommaviy o'qish. Yangi kalit `zaxira-admin` uchun yaratilgan: asosiy kalitni yopish bu kalitga ta'sir qilmaydi. Real CloudTrail'da muvaffaqiyatli `CreateAccessKey` hodisasining `responseElements` maydonida yangi kalitning identifikatori bo'ladi (maxfiy qismi emas): keyingi qidiruvni shu qiymatdan boshlang. Laboratoriya hodisasida `responseElements` yo'q, shuning uchun bu yerda identifikatorni IAM'dan `list-access-keys` bilan olish kerak bo'lardi.
 
 Endi sessiyalar. Kichik model: rad etish sharti "sessiya bekor qilish vaqtidan oldin berilgan".
 
@@ -289,7 +289,7 @@ Laboratoriya izidagi holatni boshidan oxirigacha o'qing. 16:00 da noma'lum manzi
 
 **Tasdiqlanmagan shubhada ishlab turgan production kalitini o'chirmang.** Avval manbani tekshiring: rasmiy CI manzili o'zgargan bo'lishi mumkin. Ammo noma'lum manzildan yangi kalit yaratish kuzatilsa, kutish oqlanmaydi.
 
-**Faqat kalitga qarama.** Rol, ishonch siyosati, instance profile va tashqi hisobga berilgan ruxsatlar ham persistence bo'lishi mumkin.
+**Faqat kalitga qaramang.** Rol, ishonch siyosati, instance profile va tashqi hisobga berilgan ruxsatlar ham persistence bo'lishi mumkin.
 
 **Katta `Deny` siyosatini ko'r qo'ymang.** U monitoring va tiklash rollariga ham tegishi mumkin. Avval qaysi ilovalar to'xtashini ko'ring va javobchi rol ishlab turganiga ishonch hosil qiling.
 

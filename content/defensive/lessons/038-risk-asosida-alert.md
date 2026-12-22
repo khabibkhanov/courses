@@ -152,7 +152,7 @@ Bu misol ikki narsani ko'rsatadi. Chegara qaysi kombinatsiya "yetarli" ekanini b
 
 ## Chuqurroq: so'nish, xilma-xillik va cheklov
 
-**So'nish.** Ko'p tizimlar "oxirgi N soatdagi yig'indi" ko'rinishidagi oynani ishlatadi (RBA hujjatida tayyor 7 kunlik qoida tilga olinadi). Laboratoriya boshqa usulni modellaydi: har ball vaqt o'tishi bilan yarim yemirilish bo'yicha kamayadi. `R(t) = sum ball_i * 0.5^((t - t_i) / halfLife)`. Oynadan farqi: signal chegarada birdan yo'qolmaydi, asta-sekin zaiflashadi.
+**So'nish.** Ko'p tizimlar "oxirgi N soatdagi yig'indi" ko'rinishidagi oynani ishlatadi (masalan 24 soat yoki 7 kun). Laboratoriya boshqa usulni modellaydi: har ball vaqt o'tishi bilan yarim yemirilish bo'yicha kamayadi. `R(t) = sum ball_i * 0.5^((t - t_i) / halfLife)`. Oynadan farqi: signal chegarada birdan yo'qolmaydi, asta-sekin zaiflashadi.
 
 **Xilma-xillik.** Bitta qoida o'n marta ishlashi bilan uch xil bosqichdagi uch qoida ishlashi teng emas. Shuning uchun shartga "kamida N xil qoida" yoki "kamida N xil ATT&CK taktikasi" qo'shiladi. Taktika (hujumchi maqsadi) texnikadan yuqori daraja: uch xil taktika signali zanjirga o'xshaydi, bitta taktikadagi uch texnika esa bir urinishning turli ko'rinishi bo'lishi mumkin. RBA hujjatidagi meta-scoring misollari ham turli manba turlari va taktikalar sonini alohida hisoblaydi.
 

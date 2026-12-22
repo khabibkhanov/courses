@@ -105,7 +105,7 @@ task:
 
 ## Muammo
 
-Bulut monitoringi Avtopark MChJ'ning akkauntida notanish access key yaratilganini aytdi. Bu signal capstone'ning boshlanishi: keyingi besh darsda siz bitta hodisani navbatdan yakuniy hisobotgacha olib borasiz. Birinchi vasvasa - darhol loglarni qidirishga tushish. Ikki soatdan keyin esa ma'lum bo'ladi: web serverda process telemetriyasi yig'ilmagan, cloud obyektlarini o'qish yozilmagan, monitoring serveridan esa umuman hodisa kelmayapti. "Iz topmadim" degan javob "hujumchi u yerda bo'lmagan" deb eshitiladi va hisobot noto'g'ri chiqadi.
+Bulut monitoringi Avtopark MChJ'ning akkauntida notanish access key yaratilganini aytdi. Bu signal capstone'ning boshlanishi: shu darsdan boshlab besh darsda siz bitta hodisani navbatdan yakuniy hisobotgacha olib borasiz. Birinchi vasvasa - darhol loglarni qidirishga tushish. Ikki soatdan keyin esa ma'lum bo'ladi: web serverda process telemetriyasi juda kam, cloud'da obyekt o'qish yozilishini hech kim tekshirmagan, monitoring serveridan esa umuman hodisa kelmayapti. "Iz topmadim" degan javob "hujumchi u yerda bo'lmagan" deb eshitiladi va hisobot noto'g'ri chiqadi.
 
 Tayyorgarlik savoli sodda: qaysi log qayerdan keladi, qaysi savolga javob bera oladi va qaysi qoidalar sinab ko'rilgan? Bu darsda hodisaning o'ziga tegmaymiz. Faqat asbob va ko'rinish chegarasini o'lchaymiz.
 

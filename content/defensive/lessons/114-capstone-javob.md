@@ -104,7 +104,7 @@ task:
 
 ## Muammo
 
-Timeline tayyor. Soat 16:20 da kimdir aytadi: "`app01` ni o'chiring, kalitni o'chiring, parollarni almashtiring, tamom". Har uchalasi mantiqli eshitiladi. Lekin `app01` avtopark mashinalaridan telemetriya qabul qiladi, `ci-deployer` kaliti bilan hozir ham qonuniy CI ishlayapti, o'chirilgan hostning xotirasi esa qaytmaydi. Shoshilinch va noto'g'ri tartibdagi javob hodisadan qimmatga tushishi yoki hujumchiga boshqa yo'ldan qaytish imkonini qoldirishi mumkin.
+Timeline tayyor. Muhokamada kimdir aytadi: "`app01` ni o'chiring, kalitni o'chiring, parollarni almashtiring, tamom". Har uchalasi mantiqli eshitiladi. Lekin `app01` avtopark mashinalaridan telemetriya qabul qiladi, `ci-deployer` kaliti bilan hozir ham qonuniy CI ishlayapti, o'chirilgan hostning xotirasi esa qaytmaydi. Shoshilinch va noto'g'ri tartibdagi javob hodisadan qimmatga tushishi yoki hujumchiga boshqa yo'ldan qaytish imkonini qoldirishi mumkin.
 
 Bu darsda to'rt savol hal qilinadi: nimani darhol to'xtatamiz, qanday narxda, qaysi tartibda tozalaymiz va qachon "tiklandi" deymiz.
 
@@ -140,7 +140,7 @@ Uchta fayl, bitta yoqilgan service va root huquqiga ega bo'lgan sessiya. Ajratis
 
 ### Bir vaqtda yoki ketma-ket
 
-Containment amallarini birin-ketin, orasida soatlab tanaffus bilan bajarish hujumchiga qolgan yo'llarni ishlatish imkonini beradi. Shuning uchun bog'langan amallar bitta containment to'plami sifatida, bitta oynada, oldindan kelishilgan ro'yxat bo'yicha qilinadi: `app01` ajratiladi, `deploy` ning parol bilan kirishi yopiladi, `www` dan `app01:22` yo'li to'siladi, begona cloud kaliti Inactive qilinadi. Ro'yxatda har qatorning bajaruvchisi, tasdiqlovchisi va tekshiruvi bo'ladi. Muhokama buzilgan bo'lishi mumkin bo'lgan serverlar va akkauntlardan tashqaridagi kanalda olib boriladi (83-dars).
+Containment amallarini birin-ketin, orasida soatlab tanaffus bilan bajarish hujumchiga qolgan yo'llarni ishlatish imkonini beradi. Shuning uchun bog'langan amallar bitta containment to'plami sifatida, bitta oynada, oldindan kelishilgan ro'yxat bo'yicha qilinadi: `app01` ajratiladi, `deploy` ning parol bilan kirishi yopiladi, `www` dan `app01:22` yo'li to'siladi, `ci-deployer` ning sizgan kaliti va `zaxira-admin` uchun yaratilgan kalit Inactive qilinadi. Ro'yxatda har qatorning bajaruvchisi, tasdiqlovchisi va tekshiruvi bo'ladi. Muhokama buzilgan bo'lishi mumkin bo'lgan serverlar va akkauntlardan tashqaridagi kanalda olib boriladi (83-dars).
 
 `deploy` akkauntini butunlay o'chirish ham variant, lekin u rejali deploy'ni to'xtatadi: hodisa paytida ham 4-mart kuni `mon01` dan deploy va xizmat restarti bo'lgan. Bu restart qonuniy ko'rinsa ham, hisobotda qayd etiladi: persistence yozilgan hostda xizmat qayta ishga tushgan. Qarorni platforma jamoasi bilan qabul qiling: deploy'ni vaqtincha muzlatish ko'pincha akkauntni o'chirishdan arzon.
 
@@ -180,7 +180,7 @@ B: o'chirib qo'yish: qolgan [persistence] | uzilish 3 | yo'qoladi [xotira,tarmoq
 C: ajratish: qolgan [persistence] | uzilish 2 | yo'qoladi []
 ```
 
-Birinchi ikki satr bir narsani ko'rsatadi: ofis NAT'dan `ci-runner` qonuniy chaqiruvlari hodisadan keyin ham davom etgan. Kalit umumiy. `blastRadius` esa faqat `www` ni ko'rsatdi, chunki funksiya `dst` maydoni bor yozuvlarga qaraydi: `mon01` dan SSH kirishlari `sshd` satrida va ro'yxatga kirmagan. Vosita javobini aktiv egasi bilan tekshiring.
+Birinchi ikki satr bir narsani ko'rsatadi: ofis NAT'dan `ci-runner` qonuniy chaqiruvlari hodisadan keyin ham davom etgan. Kalit umumiy. (O'quv to'plami oldindan yozilgan: containment qaroringiz undagi 5-mart satrlarini o'zgartirmaydi.) `blastRadius` esa faqat `www` ni ko'rsatdi, chunki funksiya `dst` maydoni bor yozuvlarga qaraydi: `mon01` dan SSH kirishlari `sshd` satrida va ro'yxatga kirmagan. Ko'ringan yagona `www` ulanishi esa hujum izining o'zi, qonuniy bog'liqlik emas. Avtopark mashinalaridan keladigan telemetriya ham bu ro'yxatda yo'q. Bo'sh yoki qisqa ro'yxat "hech kim ta'sirlanmaydi" degani emas. Vosita javobini aktiv egasi bilan tekshiring.
 
 Variantlar: bloklash uchta ehtiyojni ochiq qoldiradi. O'chirish ko'p narsani yopadi, lekin volatile dalilni yo'qotadi. Ajratish dalilni saqlaydi, persistence esa keyingi bosqichga qoladi. Modeldagi `uzilish` bali o'quv bahosi; real qarorda telemetriya qancha vaqt to'xtashini `app01` egasi aytadi.
 
@@ -226,7 +226,7 @@ toza nusxa: 2026-03-02T01:00:00Z | yo'qotiladigan oraliq (soat): 81
 
 Birinchi satr shoshilinch tartibning xatosini ko'rsatadi: deaktivatsiyadan oldin CloudTrail yozuvlarini saqlamaslik va yaratilgan narsalarni aniqlamasdan tozalash. Playbook tasdiq talab qiladigan qadamda kutadi: `deactivate` va `cleanup` avtomatik bajarilmaydi (93-dars).
 
-Jadval esa noqulay haqiqatni aytadi: ketma-ket bog'liqlik bilan `app01` 10-soatda tayyor bo'ladi, RTO 8 soat. Sonlar o'quv uchun berilgan, lekin savol real: tayyor toza image bilan qurish vaqtini qisqartirish, bog'liqlikni o'zgartirish yoki rahbariyatdan kechikishni ochiq qabul qildirish kerak. Zaxirada 3-martdagi nusxa tekshirilmagan, 4-martdagisi buzilishdan keyin olingan. Qolgani 2-mart nusxasi va 81 soatlik oraliq (105-dars).
+Jadval esa noqulay haqiqatni aytadi: ketma-ket bog'liqlik bilan `app01` 10-soatda tayyor bo'ladi, RTO 8 soat. Sonlar o'quv uchun berilgan, lekin savol real: tayyor toza image bilan qurish vaqtini qisqartirish, bog'liqlikni o'zgartirish yoki rahbariyatdan kechikishni ochiq qabul qildirish kerak. Zaxirada 3-martdagi nusxa tekshirilmagan, 4-martdagisi buzilishdan keyin olingan. Qolgani 2-mart nusxasi va 81 soatlik oraliq (tiklash vaqti 5-mart 10:00 UTC deb olingan). Amalda avval 3-mart nusxasini tekshirib ko'ring: u tekshiruvdan o'tsa, oraliq 57 soatga qisqaradi (105-dars).
 
 ### Mashq: eng yengil to'plam
 
@@ -287,7 +287,7 @@ Avtomatik containment'ni muhim hostda tasdiqsiz ishga tushirmang: yolg'on signal
 
 Hujumchi hali faol bo'lib, ko'rinishi to'liq emas bo'lsa, bitta yo'lni yopib qolganini ochiq qoldirish uni ogohlantiradi. Lekin ma'lumot o'qilayotgan yoki yangi kalit yaratilayotgan bo'lsa, kutish qimmatroq.
 
-Tiklashni "tizim yonyapti" degan holatning o'zi bilan yakunlamang. Ildiz sabab yopilmagan bo'lsa, toza image ham o'sha yo'ldan qayta buziladi.
+Tiklashni "tizim yonyapti" degan holatning o'zi bilan yakunlamang. Ildiz sabab yopilmagan bo'lsa, toza image ham o'sha yo'ldan qayta buziladi. NIST SP 800-184 ildiz sababni containment va tiklashni rejalash uchun muhim deb biladi, lekin uni to'liq topish har doim ham mumkin emasligini aytadi: topilmagan qismini cheklov sifatida yozing va kuzatuvni kuchaytiring.
 
 Zaxiradan tiklash hodisa oqibatini doim hal qilmaydi: o'qilgan ma'lumotni qaytarib olib bo'lmaydi.
 

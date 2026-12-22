@@ -111,7 +111,7 @@ Avtomatlashtirishga mos tartib:
 |---|---|---|
 | O'qish | geo, aktiv egasi, oldingi alertlar, hash qidiruvi | avtomatik |
 | Yozuv, lekin zarari kichik | chipta ochish, izoh, egasiga xabar | avtomatik |
-| Qaytariladigan, lekin sezilarli | host ajratish, sessiyani bekor qilish, akkauntni o'chirish | tasdiq bilan |
+| Qaytariladigan, lekin sezilarli | host ajratish, akkauntni vaqtincha o'chirish | tasdiq bilan |
 | Qaytmas | o'chirish, qayta o'rnatish, ma'lumotni yo'q qilish | odam bajaradi |
 
 Birinchi ikki toifa vaqtni eng ko'p qaytaradi va xavfi kichik. Uchinchisi ham avtomatlashtiriladi, lekin tugma odamda.

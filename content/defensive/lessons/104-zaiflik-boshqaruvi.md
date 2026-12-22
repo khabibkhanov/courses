@@ -144,7 +144,7 @@ Inventarsiz bularning hech biri ishlamaydi: nimangiz borligini bilmasangiz, qays
 - **CVE va CVSS.** CVE zaiflik identifikatori. CVSS bazaviy balli zaiflikning texnik xususiyatlarini 0-10 shkalada baholaydi. U sizning muhitingizni va hozirgi hujum faolligini bilmaydi.
 - **KEV.** CISA'ning Known Exploited Vulnerabilities katalogi. Kiritish uchun CVE ID, faol ekspluatatsiya dalili va aniq chora (masalan, ishlab chiqaruvchi yangilanishi) kerak. Bu "bo'lishi mumkin" emas, "bo'lyapti" ro'yxati.
 - **EPSS.** FIRST'ning modeli: zaiflik bo'yicha keyingi 30 kunda ekspluatatsiya faoliyati kuzatilishi ehtimolini 0 dan 1 gacha baholaydi. Bu prognoz, KEV esa kuzatilgan fakt. EPSS past bo'lgan zaiflik ham KEV'ga tushishi mumkin.
-- **SSVC.** Stakeholder-Specific Vulnerability Categorization: ball o'rniga qaror daraxti. CISA varianti ekspluatatsiya holati (yo'q, PoC, faol), avtomatlashtirilishi, texnik ta'sir (qisman yoki to'liq) va missiyaga ta'sirdan to'rt natijaning birini chiqaradi.
+- **SSVC.** Stakeholder-Specific Vulnerability Categorization: ball o'rniga qaror daraxti. CISA varianti ekspluatatsiya holati (yo'q, PoC, faol), avtomatlashtirilishi, texnik ta'sir (qisman yoki to'liq), missiyada tutgan o'rni (mission prevalence) va jamoat farovonligiga ta'sir (public well-being impact) asosida to'rt natijaning birini chiqaradi; laboratoriya oxirgi ikkisini bitta `mission` qiymatiga birlashtiradi.
 
 | SSVC natijasi | Ma'nosi |
 |---|---|

@@ -11,6 +11,8 @@ sources:
     note: "Web Shell: ta'rif va aniqlash strategiyasi (web katalogda kutilmagan fayl va web server process'idan bola process)"
   - id: nist-800-86
     note: "Dalil yig'ishda o'zgaruvchan ma'lumot ustunligi va yaxlitlikni hujjatlash"
+  - id: k8s-security-context
+    note: "readOnlyRootFilesystem: container ildiz fayl tizimi faqat o'qish uchun"
 quiz:
   - q: "Yuklash katalogida kutilmagan `.php` fayl topildi. Birinchi harakat?"
     options:
@@ -192,7 +194,7 @@ web runtime bolalari:
 23:05:35 www-data /usr/bin/ps
 ```
 
-Uch bosqich ketma-ket ko'rinadi: yuklash so'rovi, yangi yo'lga takroriy `POST` va har so'rovdan millisekundlar keyin web runtime'ning bolasi. Vaqtlar soatlar sinxron bo'lsagina ishonchli (10-dars). Skanerlash (404 to'lqini) bu ro'yxatga kirmaydi.
+Uch bosqich ketma-ket ko'rinadi: yuklash so'rovi, yangi yo'lga takroriy `POST` va har so'rov bilan bir soniyada web runtime'ning yangi bola process'i. Vaqtlar soatlar sinxron bo'lsagina ishonchli (10-dars). Skanerlash (404 to'lqini) bu ro'yxatga kirmaydi.
 
 Endi diskdagi holat. `soc.host.snapshot` va `compare` baseline bilan farqni ko'rsatadi. Fayllar mazmuni sun'iy belgi.
 
@@ -279,7 +281,7 @@ Containment qarorini SOC yolg'iz qabul qilmaydi. Ilova egasi xizmat to'xtashinin
 
 **Konteyner va serverless'da boshqacha.** Konteynerni o'chirish dalilni ham o'chiradi: avval image, fayl tizimi farqi va loglarni saqlang.
 
-**Toza image bor deb taxmin qilmang.** Image'ni o'zi buzilgan pipeline yoki eskirgan bog'liqlikdan bo'lsa, qayta deploy muammoni qaytaradi.
+**Toza image bor deb taxmin qilmang.** Image'ning o'zi buzilgan pipeline'dan chiqqan yoki eskirgan bog'liqlik bilan yig'ilgan bo'lsa, qayta deploy muammoni qaytaradi.
 
 **Faqat web logga tayanmang.** So'rov tanasi va shifrlangan trafik ko'rinmaydi; process va fayl manbasi shart.
 

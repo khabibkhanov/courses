@@ -115,7 +115,7 @@ task:
 
 ## Muammo
 
-Dushanba kuni SIEM navbatida yetti alert turibdi. Ular orasida yuzlab xato parol, besh daqiqalik davriy trafik, administratorning PowerShell buyruqlari, 38 GB lik uzatma, serverdagi yangi systemd fayli va cloud akkauntdagi rad etilgan so'rovlar bor. Qoidalarning sarlavhalari bir-biridan qo'rqinchli.
+4-mart, chorshanba kuni kechqurun SIEM navbatida yetti alert turibdi. Ular orasida yuzlab xato parol, besh daqiqalik davriy trafik, administratorning PowerShell buyruqlari, 38 GB lik uzatma, serverdagi yangi systemd fayli va cloud akkauntdagi rad etilgan so'rovlar bor. Qoidalarning sarlavhalari bir-biridan qo'rqinchli.
 
 Ikki yo'l xato. Birinchisi yuqoridan boshlab bittama-bitta yopib borish: birinchi alert eng ko'p vaqt oladi va oxirgisiga tunda yetasiz. Ikkinchisi eng qo'rqinchli sarlavhaga sakrash: keyin qolgan oltitasi ichidan shu hodisaning davomi topilmay qoladi. Bu darsda har alertga bir xil savollar beriladi (84-dars), keyin tasdiqlanganlaridan bitta hodisaning chegarasi chiziladi (85-dars).
 
@@ -247,7 +247,7 @@ O'qish:
 - A1: xato urinishlar haqiqiy, lekin qoida nomidagi muvaffaqiyatli kirish yo'q. False positive. Alohida topilma: SSH internetga ochiq va skan qilinmoqda.
 - A2: bir xil hajmli ulanish olti ish stansiyasida bor va DNS nomi telemetriya xizmatiga o'xshaydi. Bu gipoteza. Ruxsatni dasturiy ta'minot egasi tasdiqlaydi; mashqda tasdiqlangan deb olamiz (benign true positive).
 - A3: inventarizatsiya skripti va ko'rish buyruqlari, ota process `explorer.exe`, akkaunt administratorniki. A2 kabi egasi tasdig'i bilan benign.
-- A4: uzatma uch kun ketma-ket bir xil vaqtda. Rejali ishga o'xshaydi, egasi tasdiqlashi kerak (benign true positive).
+- A4: uzatma uch kun ketma-ket bir xil vaqtda (o'quv to'plami 5-mart oxirigacha yozilgan; real navbatda siz oldingi kunlar tarixini ko'rasiz). Rejali ishga o'xshaydi, egasi tasdiqlashi kerak (benign true positive).
 - A5: 140 xato, keyin o'sha manzildan `deploy` kirgan. Bu o'tib ketmaydi.
 - A6 va A7: `app01` dagi persistence fayllari va notanish manzildan cloud chaqiruvlari. Ruxsat yo'q, egasi tasdiqlamagan.
 

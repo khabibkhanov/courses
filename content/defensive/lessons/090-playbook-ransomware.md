@@ -6,11 +6,13 @@ summary: "Ransomware hodisasining birinchi soati: tarmoqdan ajratish, zaxirani h
 duration: 55
 sources:
   - id: cisa-stopransomware
-    note: "#StopRansomware Guide: ajratish, o'chirish faqat ajratib bo'lmasa, xotira va disk namunasi, out-of-band aloqa, to'lovni tavsiya qilmaslik, offline zaxiradan ustuvorlik bilan tiklash"
+    note: "#StopRansomware Guide: ajratish, o'chirish faqat ajratib bo'lmasa, xotira va disk namunasi, out-of-band aloqa, offline zaxiradan ustuvorlik bilan tiklash"
   - id: nist-ir-8374
     note: "NIST IR 8374 Rev. 1 (2026-yil iyun): CSF 2.0 Community Profile; zaxirani alohida saqlash va kontaktlar"
   - id: nist-800-184
     note: "Tiklanishni rejalashtirish: bog'liqliklar va tiklash ustuvorligi"
+  - id: cisa-aa24-242a
+    note: "to'lov rag'batlantirilmasligi va fayllar qaytishi kafolatlanmasligi"
 quiz:
   - q: "Fayl serverida shifrlash davom etmoqda. EDR orqali tarmoqdan ajratish mumkin. Eng to'g'ri birinchi harakat?"
     options:
@@ -30,7 +32,7 @@ quiz:
     explain: "Buzilish shifrlashdan ancha oldin boshlanadi. Keyingi nusxadan olingan tizim hujumchi qoldirgan narsani qaytarishi mumkin."
   - q: "Rahbar: \"To'lasak tez tiklanamiz\". SOC tahlilchisining javobi?"
     options:
-      - "Bu SOC qarori emas; CISA to'lovni tavsiya qilmaydi, u ochishni ham, ma'lumot chiqmasligini ham kafolatlamaydi. Qaror rahbariyat va legalda, SOC fakt beradi"
+      - "Bu SOC qarori emas; CISA to'lovni rag'batlantirmaydi: u fayllar qaytishini kafolatlamaydi. Qaror rahbariyat va legalda, SOC fakt beradi"
       - "Ha, to'lov kalitni kafolatlaydi"
       - "SOC to'lovni o'zi amalga oshiradi"
       - "Javob bermaslik kerak"
@@ -102,7 +104,7 @@ task:
 
 Dushanba kuni 20:15 da `fs01` da fayllar `.qulf` kengaytmasi bilan ko'payib boradi. Tungi smenada bitta tahlilchi bor. Server egasi uxlayapti, zaxira administratori javob bermayapti, chatda kimdir "hammasini o'chiring" deb yozadi. O'n daqiqada qabul qilinadigan qarorlar (nima ajratiladi, nima o'chirilmaydi, kimga qo'ng'iroq) ertangi tiklash imkoniyatini belgilaydi.
 
-61-darsda ransomware'ning erta signallari va to'xtatish tezligi bor edi. Bu dars bosqichdan keyingisini yozadi: **hodisa tasdiqlandi, endi nima qilinadi va qaysi tartibda**.
+61-darsda ransomware'ning erta signallari va to'xtatish tezligi bor edi. Bu dars undan keyingi bosqich haqida: **hodisa tasdiqlandi, endi nima qilinadi va qaysi tartibda**.
 
 ## Asosiy g'oya
 
@@ -147,7 +149,7 @@ Ildiz sabab topilmasa, tiklash vaqtinchalik. Imtiyozli akkauntlar, xizmat akkaun
 
 ### Toza qayta qurish
 
-Shifrlangan tizimni "tozalash" ishonchli emas. Toza image'dan qayta quriladi, tarmoqning **toza tiklash muhiti** segmentida, faqat tekshirilgan tizimlar kiritiladi. CISA tiklash paytida toza tizimni qayta zararlamaslikni alohida eslatadi. NIST SP 800-184 tiklanishni oldindan rejalashtirishda tizimlar orasidagi bog'liqlik va ustuvorlikni belgilashni talab qiladi: ustuvorlik ro'yxati hodisa paytida tuzilmaydi.
+Shifrlangan tizimni "tozalash" ishonchli emas. Toza image'dan qayta quriladi, tarmoqning **toza tiklash muhiti** segmentida, faqat tekshirilgan tizimlar kiritiladi. CISA tiklash paytida toza tizimni qayta zararlamaslikni alohida eslatadi. NIST SP 800-184 tiklanishni oldindan rejalashtirishda tizimlar orasidagi bog'liqlik va ustuvorlikni belgilashni tavsiya qiladi: ustuvorlik ro'yxati hodisa paytida tuzilmaydi.
 
 ### Birinchi soatda yozib boriladigan narsa
 
@@ -175,15 +177,15 @@ Kuzatuvda yana belgi chiqsa, bu eski hodisaning davomi: karta qayta ochiladi, qa
 
 ### To'lov masalasi
 
-CISA va hamkor tashkilotlar to'lovni tavsiya qilmaydi: u ma'lumot ochilishini ham, tizimlar xavfsiz bo'lishini ham, ma'lumot e'lon qilinmasligini ham kafolatlamaydi va AQSh sanksiyalari kontekstida huquqiy xavf tug'dirishi mumkin. Bu SOC tahlilchisining qarori emas. SOC beradigani: nima shifrlangani, zaxiradan nima tiklanadi va qancha vaqt oladi, ma'lumot chiqqaniga dalil bormi. Qaror rahbariyat va legalda, O'zbekistondagi majburiyatlar 2-darsdagi jadvalda.
+CISA va hamkor tashkilotlar ransomware haqidagi ogohlantirishlarida to'lovni rag'batlantirmaydi: to'lov fayllar qaytishini kafolatlamaydi va hujumchilarni yangi hujumlarga undashi mumkin. O'g'irlangan ma'lumot e'lon qilinmasligiga ham kafolat yo'q, to'lovning o'zi esa huquqiy xavf (masalan, sanksiya cheklovlari) tug'dirishi mumkin. Bu SOC tahlilchisining qarori emas. SOC beradigani: nima shifrlangani, zaxiradan nima tiklanadi va qancha vaqt oladi, ma'lumot chiqqaniga dalil bormi. Qaror rahbariyat va legalda, O'zbekistondagi majburiyatlar 2-darsdagi jadvalda.
 
 ### Shifrlangan ma'lumot va tashqi yordam
 
-Shifrlangan disk va fayllarni, to'lov xatini va hujumchi qoldirgan yozuvlarni o'chirmang: ular oilani aniqlash, tahlil va keyinchalik ehtimoliy tiklash vositasi uchun kerak bo'lishi mumkin. Shifrlash tizimining dalil nusxasini saqlab, ustida emas, alohida muhitda ishlang. Tashqi mutaxassis yoki huquq-tartibot organi jalb qilinsa, ularga beriladigan narsalar ro'yxati (namuna, loglar, timeline, qilingan amallar) oldindan tayyorlanadi va kim bergani yoziladi.
+Shifrlangan disk va fayllarni, to'lov xatini va hujumchi qoldirgan yozuvlarni o'chirmang: ular oilani aniqlash, tahlil va keyinchalik ehtimoliy tiklash vositasi uchun kerak bo'lishi mumkin. Shifrlangan tizimning dalil nusxasini saqlang va asl nusxa ustida emas, alohida muhitda ishlang. Tashqi mutaxassis yoki huquq-tartibot organi jalb qilinsa, ularga beriladigan narsalar ro'yxati (namuna, loglar, timeline, qilingan amallar) oldindan tayyorlanadi va kim bergani yoziladi.
 
 Zararli dastur namunasini umumiy ommaviy xizmatga yuklash hodisani oshkor qilishi mumkin (60-darsdagi sandbox maxfiyligi). Bu qaror ham incident commander va legal bilan.
 
-Tahlilchilar charchoqini hisobga oling. Ransomware javobi ko'p kun davom etadi: smenalar, dam olish va topshirish rejasi birinchi kundan tuziladi, aks holda uchinchi kechada eng qimmat xatolar qilinadi.
+Tahlilchilar charchog'ini hisobga oling. Ransomware javobi ko'p kun davom etadi: smenalar, dam olish va topshirish rejasi birinchi kundan tuziladi, aks holda uchinchi kechada eng qimmat xatolar qilinadi.
 
 ## Misol: birinchi belgidan tiklash jadvaligacha
 

@@ -145,10 +145,10 @@ Hisobotda ishlagan va ishlamagan narsa ikkalasi yoziladi. Ishlagani: mavjud uch 
 
 ```text
 Holat: hodisa chegaralangan, tiklash davom etmoqda (2026-03-05 14:00 UTC)
-Nima bo'ldi: 3-mart kechasi internetga ochiq server akkauntiga parol topib kirilgan,
+Nima bo'ldi: 3-mart 22:06 UTC da internetga ochiq server akkauntiga parol topib kirilgan,
   ichki serverga o'tilgan; 4-martda cloud akkauntda 60 ta hisobot fayli o'qilgan
 Noma'lum: fayllarda shaxsga doir ma'lumot bormi; kalit qaysi yo'l bilan chiqqani
-Qilingani: server ajratilgan, begona kalitlar Inactive qilingan
+Qilingani: server ajratilgan, sizgan va begona cloud kalitlari Inactive qilingan
 So'ralayotgan qaror: toza qurish uchun 2 soatlik qo'shimcha uzilishni qabul qilish
 Keyingi yangilanish: 2026-03-05 18:00 UTC
 ```
@@ -200,7 +200,7 @@ DMZ'dan serverlarga SSH      hodisada: 1 (03-03T22:20) | 15 oddiy kunda: 0
 Cloud kalit fayli o'qildi    hodisada: 1 (03-03T22:50) | 15 oddiy kunda: 0
 ```
 
-Uchalasi hodisada ishladi va oddiy kunlarda jim. Parol qoidasi 22:06 da, ya'ni birinchi muvaffaqiyatli kirish paytida signal beradi; 140 urinishni kutmaydi. Lekin jimlik haqida ehtiyot bo'ling: generator bu kunlarda parol bilan `deploy` kirishini yoki kalit fayli o'qilishini umuman yaratmaydi. Real tizimda `aws` vositasi kalit faylini har ishlaganda o'qiydi, shuning uchun uchinchi qoida `exe` yoki `auid` bo'yicha toraytiriladi, aks holda shovqin beradi. Ikkinchi qoida segmentatsiya yopilgandan keyin ham qoladi: u endi qoidaning buzilgan urinishini ko'radi.
+Uchalasi hodisada ishladi va oddiy kunlarda jim. Parol qoidasi 22:06 da, ya'ni birinchi muvaffaqiyatli kirish paytida signal beradi; 140 urinishni kutmaydi. Lekin jimlik haqida ehtiyot bo'ling: generator bu kunlarda parol bilan `deploy` kirishini yoki kalit fayli o'qilishini umuman yaratmaydi. Real tizimda `aws` vositasi kalit faylini har ishlaganda o'qiydi, shuning uchun uchinchi qoida `exe` yoki `auid` bo'yicha toraytiriladi, aks holda shovqin beradi. Ikkinchi qoida segmentatsiya yopilgandan keyin ham qoladi: u endi firewall qoidasi noto'g'ri o'zgartirilganini yoki chetlab o'tilganini ko'rsatadi.
 
 Har qoida uchun ADS hujjati yoziladi (31-dars): maqsad, texnik kontekst, ko'r nuqta, false positive, tekshirish usuli va javob tartibi. Qoida va uning ijobiy hamda salbiy testi bitta repozitoriyga kiradi (35-dars). Keyin u nazoratli sinov bilan tasdiqlanadi (106-dars).
 
@@ -252,7 +252,7 @@ Uchta tekshiruv uch xil kamchilik topdi. Texnik hisobotda cheklov yo'q va taxmin
 | `deploy` uchun hostga alohida kalit, root huquqini toraytirish | platforma | 2026-03-20 | `sudo -l` ro'yxati |
 | Serverdagi uzoq muddatli cloud kalitini vaqtinchalik rol bilan almashtirish | cloud | 2026-03-31 | serverlarda `credentials` fayli yo'q |
 | Uch qoidani ADS va testlar bilan ishga tushirish | SOC | 2026-03-16 | CI test natijasi, smena javob tartibi |
-| `dc01` da process telemetriyasi, `mon01` loglarini yig'ish | SOC | 2026-03-31 | inventar skripti bo'sh bo'shliq qaytaradi |
+| `dc01` da process telemetriyasi, `mon01` loglarini yig'ish | SOC | 2026-03-31 | `gaps` funksiyasi shu hostlar uchun bo'sh ro'yxat qaytaradi |
 
 Oxirgi satr 111-darsning natijasi. Muddat va egalar o'quv misoli.
 

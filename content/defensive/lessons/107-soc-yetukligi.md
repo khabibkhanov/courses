@@ -105,7 +105,7 @@ task:
 
 ## Muammo
 
-Avtopark rahbariyati "bizda 24/7 SOC bo'lsin" deb qaror qiladi va ikki tahlilchi yollaydi. Uch oydan keyin manzara shunday: tunda telefon navbatchida, navbatchi uxlamaydi, navbatda yuzlab yopilmagan alert, bittasi ishdan ketish arizasini yozgan. Vosita bor, qoidalar bor, etishmagani odam soati va ularni to'g'ri taqsimlash.
+Avtopark rahbariyati "bizda 24/7 SOC bo'lsin" deb qaror qiladi va ikki tahlilchi yollaydi. Uch oydan keyin manzara shunday: tunda telefon navbatchida, navbatchi uxlamaydi, navbatda yuzlab yopilmagan alert, bittasi ishdan ketish arizasini yozgan. Vosita bor, qoidalar bor, yetishmagani odam soati va ularni to'g'ri taqsimlash.
 
 SOC yetukligi vosita sonida emas. U savolga javob: va'da qilingan ishni shu odamlar bilan, charchamasdan va takrorlanadigan sifatda bajara olamizmi?
 

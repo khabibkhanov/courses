@@ -8,7 +8,7 @@ sources:
   - id: nist-800-86
     note: "Bir nechta manbani korrelyatsiya qilish va hisobotda muqobil izohlarni ko'rib chiqish talabi"
   - id: attack
-    note: "Texnika id va nomlari (v20.1): T1110.001, T1078, T1021.004, T1053.003, T1098.004, T1543.002, T1552.001, T1078.004, T1087.004, T1580, T1098.001, T1530, T1048.002"
+    note: "Texnika id va nomlari (v20.1): T1110.001, T1078.003, T1021.004, T1053.003, T1098.004, T1543.002, T1552.001, T1078.004, T1087.004, T1580, T1098.001, T1530, T1048.002"
   - id: plaso
     note: "Ko'p manbali vaqt yozuvlarini bitta super timeline'ga birlashtirish g'oyasi (102-dars)"
   - id: nist-61r3
@@ -229,7 +229,7 @@ for (const r of out) console.log(`${r.t} | ${r.src.padEnd(10)} | ${r.host.padEnd
 03-04 16:03:20 | cloudtrail | -     | GetObject (x60)
 ```
 
-Zanjir uch qismdan iborat: 3-mart kechasi serverlar, 22:52 da tashqi manzilga ulanish va 17 soatdan keyin cloud. Oradagi bo'shliq muhim: kimdir monitoring signalini faqat ikkinchi qismda ko'rgan bo'lsa, birinchi qismni qidirish o'ylamasdan tashlab yuborilardi. `www` va `app01` dagi voqealar orasida esa bor-yo'g'i 14 daqiqa.
+Zanjir uch qismdan iborat: 3-mart kechasi serverlar, 22:52 da tashqi manzilga ulanish va 17 soatdan keyin cloud. Oradagi bo'shliq muhim: monitoring signali faqat cloud qismida kelgani uchun, shu bilan cheklangan tahlilchi serverlardagi birinchi qismni umuman qidirmasligi mumkin edi. `www` va `app01` dagi voqealar orasida esa bor-yo'g'i 14 daqiqa.
 
 ```mermaid
 flowchart LR
@@ -287,7 +287,7 @@ Oxirgi satr o'n ikki savolli kalit bilan solishtirdi. Real tergovda bunday kalit
 | Kuzatilgan fakt | Texnika |
 |---|---|
 | Bir akkauntga 140 xato parol | `T1110.001` Password Guessing |
-| Topilgan akkaunt bilan kirish | `T1078` Valid Accounts (aniqrog'i local akkaunt) |
+| Topilgan akkaunt bilan kirish | `T1078.003` Local Accounts |
 | `www` dan `app01` ga SSH | `T1021.004` SSH |
 | `cron.d` fayli | `T1053.003` Cron |
 | `authorized_keys` fayli | `T1098.004` SSH Authorized Keys |
@@ -299,7 +299,7 @@ Oxirgi satr o'n ikki savolli kalit bilan solishtirdi. Real tergovda bunday kalit
 | `CreateAccessKey` | `T1098.001` Additional Cloud Credentials |
 | 60 ta `GetObject` | `T1530` Data from Cloud Storage |
 
-4200 baytlik ulanishni laboratoriya `T1041` deb belgilagan, lekin bu texnika mavjud C2 kanali orqali chiqarishni anglatadi, bunday kanal yozuvlarda yo'q. Shuning uchun hisobotda "shifrlangan ulanish, mazmuni noma'lum; kalit chiqarilgan bo'lishi mumkin" deb yozing. Xuddi shu ehtiyotkorlik razvedka chaqiruvlariga ham tegishli: bitta texnikaga hammasini sig'dirmang.
+4200 baytlik ulanishni laboratoriya `T1041` deb belgilagan, lekin bu texnika mavjud C2 kanali orqali chiqarishni anglatadi, bunday kanal yozuvlarda ko'rinmaydi. `net-helper` xizmati C2 agenti bo'lishi ham mumkin edi, lekin flow yozuvi ulanishni qaysi process ochganini aytmaydi. Keyinroq kalit shu ulanishda chiqqani va C2 kanali bo'lmagani tasdiqlansa, mosroq nomzod `T1048.002` (Exfiltration Over Asymmetric Encrypted Non-C2 Protocol) bo'ladi. Hozir esa chiqarishning o'zi taxmin, shuning uchun hisobotda "shifrlangan ulanish, mazmuni noma'lum; kalit chiqarilgan bo'lishi mumkin" deb yozing. Xuddi shu ehtiyotkorlik razvedka chaqiruvlariga ham tegishli: bitta texnikaga hammasini sig'dirmang.
 
 ### Mashq: chetlanishni topish
 
@@ -350,7 +350,7 @@ Tergov paytida xodim akkauntining ortiqcha yozuvlarini ochmang: kerakli oyna va 
 - Ishlatilgan loglarning nusxasini hash bilan saqlang va kim olganini yozing (95-dars).
 - Har "nega" javobiga aniq nazorat va egasini biriktiring.
 - Javob berilmagan savollarni alohida ro'yxat qiling: qaysi manba yoki artefakt javob bera olardi (masalan `app01` disk image'i).
-- `zaxira-admin` uchun yaratilgan kalit ishlatilganmi, shuni hodisa yopilguncha kuzating. Model oralig'ida bunday foydalanish ko'rinmaydi, bu kelajakda bo'lmaydi degani emas.
+- `zaxira-admin` uchun yaratilgan kalit ishlatilganmi, shuni hodisa yopilguncha kuzating. Model oralig'ida bunday foydalanish ko'rinmaydi, bu kelajakda bo'lmaydi degani emas. Real CloudTrail'da `CreateAccessKey` yozuvining `responseElements` qismida yangi kalitning `accessKeyId` qiymati bo'ladi va shu id bo'yicha qidiriladi; laboratoriya hodisasida bu maydon yo'q, faqat `requestParameters` dagi foydalanuvchi nomi bor.
 
 ## Xulosa
 

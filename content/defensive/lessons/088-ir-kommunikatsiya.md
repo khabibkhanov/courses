@@ -117,7 +117,7 @@ task:
 
 ## Muammo
 
-Seshanba kuni 18:13 da Avtopark SOC'i Nilufar Yusupova akkauntiga push so'rovlari seriyasidan keyin kirilganini ko'radi. 18:30 da direktor chatda so'raydi: "Nima bo'ldi?". 18:35 da dispetcher xizmati boshlig'i mijoz savoliga o'zicha javob beradi: "hech narsa sizmagan". 19:00 da texnik kanalda uch xil versiya yuribdi. Ertalab ma'lum bo'ladiki, akkauntdan pochta qoidasi yaratilgan va "hech narsa sizmagan" degan gapni qaytarib olish kerak.
+Seshanba kuni 18:13 da Avtopark SOC'i Nilufar Yusupova akkauntiga push so'rovlari seriyasidan keyin begona kirish bo'lganini ko'radi. 18:30 da direktor chatda so'raydi: "Nima bo'ldi?". 18:35 da dispetcher xizmati boshlig'i mijoz savoliga o'zicha javob beradi: "hech narsa sizmagan". 19:00 da texnik kanalda uch xil versiya yuribdi. Ertalab ma'lum bo'ladiki, akkauntdan pochta qoidasi yaratilgan va "hech narsa sizmagan" degan gapni qaytarib olish kerak.
 
 Texnik javob to'g'ri borayotgan bo'lsa ham, noto'g'ri yoki kechikkan xabar alohida zarar keltiradi: rahbar noto'g'ri qaror qiladi, mijoz ishonchini yo'qotadi, qonuniy xabar muddati o'tadi, hujumchi esa sizning rejangizni o'qiydi. Kommunikatsiya hodisa javobining bir qismi: unga egasi, shabloni, ritmi va tekshiruvi kerak.
 
