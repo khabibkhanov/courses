@@ -1,6 +1,6 @@
 slug: defensive
 title: Defensive security (SOC)
-subtitle: Himoya va hodisalarga javob - log va SIEM'dan detection engineering, threat hunting, incident response va forensika'gacha - 115 darslik kurs
+subtitle: Himoya va hodisalarga javob - log va SIEM'dan detection engineering, threat hunting, incident response va forensikagacha - 115 darslik kurs
 description: >-
   Backend dasturchi, DevOps muhandis va boshlovchi SOC analitik uchun himoya kursi: SOC jarayonlari va metrikalari, O'zbekiston
   qonunchiligi, NIST CSF 2.0, log manbalari (syslog, auditd, Windows Event Log, Sysmon, CloudTrail), SIEM va qidiruv tili,
