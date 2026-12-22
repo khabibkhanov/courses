@@ -22,12 +22,12 @@ quiz:
     explain: "Faktor sanalganda mexanizm soni emas, toifa soni hisoblanadi. Parol ham, maxfiy savol javobi ham bilim toifasiga kiradi, ya'ni bu bitta faktor. Ikkinchi faktor boshqa toifadan bo'lishi kerak: egalik (qurilma, kalit) yoki o'ziga xoslik."
   - q: "Backend har so'rovda 'x-user-id' sarlavhasidan foydalanuvchini aniqlaydi. Qaysi holatda bu xavfsiz bo'ladi?"
     options:
-      - "Hech qachon: sarlavha ishonchli bo'lishi mumkin emas"
-      - "Agar sarlavha nomi uzun va tasodifiy bo'lsa"
-      - "Faqat sarlavhani ilovaga kelishidan oldin ishonchli proxy qo'ysa va mijozdan kelgan nusxasini o'chirsa, ilovaga to'g'ridan-to'g'ri kirish yopiq bo'lsa"
-      - "Agar sarlavha HTTPS orqali kelsa"
+      - "Bunday holat yo'q: HTTP sarlavhasi hech qanday sharoitda identity manbai bo'la olmaydi"
+      - "Sarlavha nomi uzun va tasodifiy bo'lib, uni mijozlarga umuman oshkor qilmasa"
+      - "Ishonchli proxy uni qo'ysa, mijoznikini o'chirsa, chetlab o'tib bo'lmasa"
+      - "So'rov HTTPS orqali kelsa, chunki sarlavhani yo'lda hech kim o'zgartira olmaydi"
     answer: 2
-    explain: "Sarlavha ishonchli bo'lishi uchun uni faqat tekshirilgan komponent qo'yishi, mijozdan kelgan nusxasi o'chirilishi va ilovaga proxy'ni aylanib o'tib kirish yo'li yopiq bo'lishi shart. To'g'ri javob (uchinchi variant) shu uch shartni birga aytadi. 'Hech qachon' varianti haddan tashqari qat'iy: gateway modelida bu qonuniy dizayn. Nom uzunligi sirni almashtirmaydi, HTTPS esa sarlavhani kim qo'yganini hal qilmaydi."
+    explain: "Sarlavha ishonchli bo'lishi uchun uni ilovaga kelishidan oldin faqat tekshirilgan komponent (ishonchli proxy) qo'yishi, mijozdan kelgan nusxasi o'chirilishi va ilovaga proxy'ni aylanib o'tib kirish yo'li yopiq bo'lishi shart. 'Bunday holat yo'q' degan javob haddan tashqari qat'iy: gateway modelida bu qonuniy dizayn. Nom uzunligi sirni almashtirmaydi, HTTPS esa sarlavhani kim qo'yganini hal qilmaydi."
   - q: "Ilova AAL2 darajasini maqsad qilgan. Qaysi yechim NIST SP 800-63-4 talabiga mos kelmaydi?"
     options:
       - "Parol va TOTP ilovasi"
@@ -38,28 +38,28 @@ quiz:
     explain: "AAL2 da ikki alohida faktorning isboti talab qilinadi. Uzun parol ham bitta faktor (bilim). Parol va TOTP ikki toifa; passkey esa kriptografik kalitga egalikni lokal tasdiq bilan birlashtiradi."
   - q: "Foydalanuvchi sessiyasi ochiq turibdi. Admin 'barcha haydovchilar ro'yxatini CSV'ga eksport qilish' tugmasini bosdi. Qaysi dizayn authentication modeliga eng mos?"
     options:
-      - "Sessiya mavjud bo'lsa ruxsat berish, chunki foydalanuvchi allaqachon kirgan"
-      - "Har bosishda parolni qayta so'rash"
-      - "Eksportni umuman o'chirib qo'yish"
-      - "Sessiyadagi AAL va autentifikatsiya vaqtini tekshirish, yetarli bo'lmasa qayta (step-up) tasdiqlashni so'rash"
+      - "Sessiya mavjud bo'lsa ruxsat berish: foydalanuvchi allaqachon kirgan"
+      - "Har bir tugma bosilganda, amal turidan qat'i nazar, parolni qayta so'rash"
+      - "Eksport funksiyasini hamma uchun o'chirib, ro'yxatni ekranda ko'rsatish"
+      - "AAL va kirish vaqtini tekshirib, kerak bo'lsa step-up tasdiq so'rash"
     answer: 3
     explain: "Step-up: nozik amal uchun sessiya ichidagi ishonch darajasi va yangiligi tekshiriladi. Har amalda parol so'rash foydalanuvchini charchatadi va xavfsizlikni oshirmaydi, sessiyaning o'zigagina ishonish esa o'g'irlangan sessiyaga bevosita yo'l ochadi."
   - q: "Kirish formasi mavjud bo'lmagan email uchun 'Foydalanuvchi topilmadi', noto'g'ri parol uchun 'Parol xato' deydi. Bu qaysi muammo?"
     options:
-      - "Foydalanuvchilar ro'yxatini aniqlash (enumeration): hujumchi qaysi email'lar ro'yxatdan o'tganini biladi"
-      - "SQL injection"
-      - "CSRF"
-      - "Hech qanday: aniq xabar foydalanuvchiga qulay"
+      - "Foydalanuvchi enumeration: javob farqidan hujumchi qaysi email ro'yxatda borligini biladi"
+      - "SQL injection: aniq xato xabari hujumchi kiritgan email SQL so'roviga qo'shilayotganini bildiradi"
+      - "CSRF: boshqa sayt shu forma orqali foydalanuvchi nomidan yashirin kirish so'rovini yuboradi"
+      - "Hech qanday: aniq xabar foydalanuvchiga xatosini tez topib tuzatishga yordam beradi"
     answer: 0
     explain: "Ikki xil javob akkaunt mavjudligini oshkor qiladi. Cheat sheet kirish, parolni tiklash va ro'yxatdan o'tishda bir xil umumiy javob (matn va HTTP javobi) qaytarishni talab qiladi. Qulaylik uchun xavfsizlikni yo'qotish kerak emas."
   - q: "Ikki xodim bir xil telefon raqamiga SMS qabul qiladi va ikkalasi ham parol kiritadi. Tizim buni 'ikki faktorli' deb hisoblaydi. Bu da'vo nimaga zid?"
     options:
-      - "SMS kodi hech qachon faktor emas"
-      - "Parol bilimga, SMS qurilmaga egalikka tegishli ekani to'g'ri; muammo faktor sonida emas, balki faktorni egasiga bog'lashda: umumiy telefon egalik isbotini yo'qqa chiqaradi"
-      - "Ikkita faktor yetarli emas, uchta kerak"
-      - "Telefon raqami bilim toifasiga kiradi"
+      - "SMS kodi faktor emas: u telefonda saqlanmaydi, server yaratgan vaqtinchalik ikkinchi parol"
+      - "Umumiy telefon egalik isbotini yo'qqa chiqaradi, chunki faktor yakka egasiga bog'lanmagan"
+      - "Ikkita faktor yetarli emas: umumiy qurilma ishlatilganda uchinchi, biometrik faktor majburiy bo'ladi"
+      - "Telefon raqami bilim toifasiga kiradi: xodimlar uni yodda saqlaydi, demak ikkala faktor ham bilim"
     answer: 1
-    explain: "Toifalar bo'yicha sanash to'g'ri, lekin faktor akkauntga yakka egalik qilganda ma'noga ega. Umumiy qabul qiluvchi telefon egalik faktorini yo'q qiladi. Birinchi variant noto'g'ri: NIST SP 800-63-4 da PSTN orqali out-of-band yetkazish (SMS, ovozli qo'ng'iroq) cheklangan (restricted) authenticator, lekin egalik faktori sifatida taqiqlanmagan. Uchinchi variant ham asossiz: AAL2 uchun ikki alohida faktor yetarli. Telefon raqami esa bilim emas, egalik kanali."
+    explain: "Toifalar bo'yicha sanash to'g'ri, lekin faktor akkauntga yakka egalik qilganda ma'noga ega. Umumiy qabul qiluvchi telefon egalik faktorini yo'q qiladi. 'SMS kodi faktor emas' degan fikr noto'g'ri: NIST SP 800-63-4 da PSTN orqali out-of-band yetkazish (SMS, ovozli qo'ng'iroq) cheklangan (restricted) authenticator, lekin egalik faktori sifatida taqiqlanmagan. Uchinchi faktorni majburiy deyish ham asossiz: AAL2 uchun ikki alohida faktor yetarli. Telefon raqami esa bilim emas, egalik kanali."
 task:
   title: "Faktorlarni toifa bo'yicha sanash va step-up tekshiruvi"
   prompt: |

@@ -1,0 +1,80 @@
+- term: spanning tree
+  aliases: [STP, Spanning Tree Protocol]
+  uz: "L2 tarmoqdagi halqali topologiyadan loop'siz daraxt qoldiradigan protokol: ortiqcha link'lardagi port'lar blocking holatiga o'tkazilib, frame loop'i va broadcast storm oldi olinadi. Link uzilsa, blocking port yoqiladi."
+  course: networking
+  lesson: 12
+- term: BPDU
+  aliases: [BPDU'lar, Bridge Protocol Data Unit]
+  uz: "Bridge'lar spanning tree'ni hisoblash uchun almashadigan xabar. Ichida root ID, root'gacha narx, yuboruvchi bridge ID va port ID bor; root bridge uni har hello time'da (default 2 s) yuboradi."
+  course: networking
+  lesson: 12
+- term: root bridge
+  aliases: []
+  uz: "Spanning tree'ning ildizi: eng kichik bridge ID'li (avval priority, teng bo'lsa MAC) bridge. Barcha bridge'lar root'gacha eng arzon yo'lni hisoblaydi."
+  course: networking
+  lesson: 12
+- term: root port
+  aliases: [root port'i]
+  uz: "Root bo'lmagan bridge'da root'ga eng arzon yo'lning birinchi port'i. Har bridge'da bittadan bo'ladi va forwarding holatida ishlaydi."
+  course: networking
+  lesson: 12
+- term: designated port
+  aliases: [designated port'i]
+  uz: "Har segmentda (link'da) root'ga eng yaqin bridge'ning port'i: segmentdagi frame'lar shu port orqali uzatiladi. Root ham, designated ham bo'lmagan port blocking holatiga tushadi."
+  course: networking
+  lesson: 12
+- term: bridge ID
+  aliases: [bridge ID'si]
+  uz: "Bridge'ning spanning tree'dagi identifikatori: 2 bayt priority va 6 bayt MAC. Kichigi yaxshi, root'ni shu hal qiladi. Linux bridge MAC'ni port'lardan eng kichigidan oladi, shuning uchun port qo'shilganda bridge ID o'zgarishi mumkin."
+  course: networking
+  lesson: 12
+- term: broadcast storm
+  aliases: [storm]
+  uz: "L2 halqada broadcast frame to'xtovsiz aylanib, link va switch CPU'sini to'ldirishi. Ethernet frame'da TTL yo'qligi va switch flooding'i sabab bo'ladi."
+  course: networking
+  lesson: 12
+- term: RSTP
+  aliases: [Rapid Spanning Tree, Rapid STP]
+  uz: "Spanning tree'ning tez versiyasi: port'lar o'zaro kelishuv (proposal/agreement) bilan forwarding'ga o'tadi, klassik STP'ning 30-50 soniyalik timer kutishisiz."
+  course: networking
+  lesson: 12
+- term: CSMA/CA
+  aliases: [carrier sense multiple access with collision avoidance]
+  uz: "Wi-Fi'ning umumiy efirdan foydalanish usuli: uzatishdan oldin efirni tinglash, tasodifiy backoff kutish, har unicast frame'dan keyin ACK. To'qnashuvni aniqlab bo'lmagani uchun uning oldi olinadi."
+  course: networking
+  lesson: 13
+- term: contention window
+  aliases: []
+  uz: "Backoff tasodifiy tanlanadigan oraliqning yuqori chegarasi. Har muvaffaqiyatsiz uzatishda ikki barobar oshadi (eng ko'pi bilan CWmax), muvaffaqiyatdan keyin boshlang'ich qiymatga qaytadi."
+  course: networking
+  lesson: 13
+- term: hidden node
+  aliases: [hidden node muammosi, hidden terminal]
+  uz: "Ikki mijoz AP'ni eshitadi, lekin bir-birini eshitmaydi: carrier sense ularni to'xtatmaydi, ular bir vaqtda uzatib AP'da to'qnashadi. RTS/CTS shu holatda yordam beradi."
+  course: networking
+  lesson: 13
+- term: airtime
+  aliases: [efir vaqti]
+  uz: "Wi-Fi'da frame efirni band qiladigan vaqt (bit / tezlik). Resurs shu vaqt, shuning uchun sekin tezlikdagi mijoz kanalning ko'p qismini egallab, boshqalarning tezligini tushiradi."
+  course: networking
+  lesson: 13
+- term: access point
+  aliases: [AP, AP'lar]
+  uz: "Wi-Fi mijozlarini tarmoqqa ulaydigan qurilma: bir kanalda ishlaydi, mijozlar bilan efirni CSMA/CA orqali bo'lishadi va ularni odatda Ethernet tarmog'iga ulaydi."
+  course: networking
+  lesson: 13
+- term: MTU
+  aliases: [maximum transmission unit, MTU'si, MTU'ni]
+  uz: "Link bir frame'da ko'tara oladigan eng katta payload. Ethernet'da 1500 bayt; tunnel va qo'shimcha header'lar ilova uchun qoladigan joyni kamaytiradi."
+  course: networking
+  lesson: 14
+- term: jumbo frame
+  aliases: [jumbo]
+  uz: "1500 baytdan katta MTU'li frame (odatda 9000). Per-frame overhead va CPU yukini kamaytiradi, lekin butun L2 domenda bir xil MTU talab qiladi: kichik MTU'li qurilma uni jim tashlaydi."
+  course: networking
+  lesson: 14
+- term: ifindex
+  aliases: [interface index]
+  uz: "Namespace ichida interfeysga berilgan raqam. veth juftligining boshqa namespace'dagi uchi nomi o'rniga `@if<ifindex>` bilan ko'rsatiladi."
+  course: networking
+  lesson: 15

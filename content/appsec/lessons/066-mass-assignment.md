@@ -26,50 +26,50 @@ sources:
 quiz:
   - q: "Dispetcher `PATCH /vehicles/7` ga `{ \"name\": \"Isuzu\", \"tenantId\": \"beta\" }` yubordi. Server `Object.assign(vehicle, body)` qiladi va saqlaydi. Eng aniq nom va ildiz sababi qaysi?"
     options:
-      - "SQL injection: body bazaga yuborilgan"
-      - "BOLA: mashina ID'si almashtirilgan"
-      - "Mass assignment (API3): mijoz kiritishi to'g'ridan-to'g'ri obyekt xossalariga bog'langan, xossa darajasida authorization yo'q"
-      - "CSRF: so'rov boshqa saytdan yuborilgan"
+      - "SQL injection: `body` qiymatlari tekshirilmasdan SQL so'rovi matniga qo'shib yuborilgan"
+      - "BOLA: dispetcher mashina ID'sini almashtirib, begona obyektga kirish huquqini olgan"
+      - "Mass assignment (API3): mijoz kiritmasi obyekt xossalariga tekshiruvsiz bog'langan"
+      - "CSRF: `PATCH` so'rovi boshqa saytdan dispetcher sessiyasi bilan yashirincha yuborilgan"
     answer: 2
     explain: "Mashina ID'si to'g'ri, ya'ni obyektga kirish ruxsatli. Muammo ichki xossaga (`tenantId`) yozish huquqi tekshirilmagani. API3 sahifasi aynan shu holatni (2019 yilgi 'Mass Assignment') o'z ichiga oladi."
   - q: "API3:2023 nima uchun ikki eski kategoriyani birlashtirdi?"
     options:
-      - "Ikkalasi ham faqat GraphQL'ga tegishli"
-      - "Ikkalasi ham SQL injection turlari"
-      - "Ikkalasi ham faqat parollarga oid"
-      - "Ikkalasining ildizi bitta: obyekt xossasi darajasida authorization yo'q yoki noto'g'ri, bu ma'lumot sizishi yoki ruxsatsiz o'zgartirishga olib keladi"
+      - "Ikkalasi ham GraphQL'ga xos: mijoz so'rovda maydonlarni o'zi tanlashidan kelib chiqadi"
+      - "Ikkalasi ham SQL injection turi: tekshirilmagan maydon nomi so'rov matniga qo'shiladi"
+      - "Ikkalasi ham maxfiy ma'lumotga oid: parol hash'lari javobda ham, so'rovda ham aylanadi"
+      - "Ildizi bitta: obyektning xossasi darajasidagi authorization yo'q yoki noto'g'ri"
     answer: 3
     explain: "API Security Top 10 2023 release notes kategoriya 2019 yilgi Excessive Data Exposure va Mass Assignment'ni birlashtirishini va asosiy sabab sifatida xossa darajasidagi authorization yo'qligini ko'rsatadi. Qolgan variantlar manbada yo'q."
   - q: "Quyidagi DTO yondashuvlaridan qaysi biri mass assignment'ni to'g'ri to'sadi?"
     options:
-      - "Mijoz yuborgan hamma maydonni qabul qilib, so'ng `tenantId`ni qo'lda o'chirish (denylist)"
-      - "Har rol uchun ruxsat etilgan yozish maydonlari ro'yxati (allowlist) va ro'yxatda yo'q maydon kelsa so'rovni rad etish"
-      - "Frontend formada ichki maydonlarni ko'rsatmaslik"
-      - "Maydon nomlarini murakkablashtirish"
+      - "Mijoz yuborgan hamma maydonni qabul qilib, so'ng `tenantId`ni qo'lda o'chirish"
+      - "Har rolga yozish mumkin maydonlar allowlist'i, boshqasini rad etish"
+      - "Frontend formada ichki maydonlarni ko'rsatmaslik va ularni `readonly` qilish"
+      - "Ichki maydonlarga taxmin qilib bo'lmaydigan uzun va tasodifiy nomlar berish"
     answer: 1
     explain: "Allowlist ro'yxatda bo'lmagan hamma narsani rad etadi, yangi ichki maydon qo'shilsa ham avtomatik himoyalangan bo'ladi. Denylist yangi maydonni unutadi, frontend yashirishi va nomni murakkablashtirish nazorat emas."
   - q: "Endpoint mashinani `return vehicle` bilan qaytaradi (butun ORM obyekti). Obyektda `deviceKey` va `internalCost` maydonlari bor. API3 sahifasining tavsiyasi nima?"
     options:
-      - "Maydonlarni frontendda yashirish"
-      - "`to_json()` kabi umumiy metodlardan qochib, qaytariladigan xossalarni aniq tanlash va javob sxemasini majburlash"
-      - "Maydon nomlarini qisqartirish"
-      - "Hech narsa qilmaslik, chunki foydalanuvchi obyektning egasi"
+      - "Ichki maydonlarni frontendda yashirish: API to'liq obyekt qaytarsa ham, UI ko'rsatmaydi"
+      - "Umumiy serializatsiyadan qochib, qaytariladigan xossalarni aniq tanlash va sxema bilan tekshirish"
+      - "Maydon nomlarini qisqartirish: `deviceKey` o'rniga ma'nosi tushunarsiz nom hujumchini chalg'itadi"
+      - "Hech narsa qilmaslik: foydalanuvchi obyektning egasi, demak barcha xossalarini ko'rishga haqli"
     answer: 1
     explain: "Sahifa umumiy serializatsiya metodlaridan qochib, faqat kerakli xossalarni tanlab qaytarishni va sxema asosida javobni tekshirishni tavsiya qiladi. Obyektga kirish huquqi uning har xossasini ko'rish huquqini bildirmaydi."
   - q: "JSON schema validatsiyasida `properties` ro'yxatida faqat `name` va `alertThreshold` bor, `additionalProperties` sozlanmagan. Mijoz qo'shimcha `tenantId` yuboradi. Cheat sheet nuqtai nazaridan nima bo'ladi?"
     options:
-      - "Ro'yxatda bo'lmagani uchun avtomatik rad etiladi"
-      - "Validatsiya ishlamaydi, xato tashlaydi"
-      - "Faqat `name` bilan ishlaydi, boshqasi parser tomonidan o'chiriladi"
-      - "Qo'shimcha maydon schema bo'yicha o'tib ketadi, chunki xossani ro'yxatga yozish uni majburiy qilmaydi ham, noma'lum maydonlarni rad ham etmaydi"
+      - "Ro'yxatda yo'qligi uchun avtomatik rad etiladi: `properties` yopiq ro'yxat hisoblanadi"
+      - "Validator schema'ni yaroqsiz deb topadi: `additionalProperties` yozilishi majburiy kalit"
+      - "Validator `tenantId`ni obyektdan o'chirib, faqat ro'yxatdagi maydonlarni uzatadi"
+      - "Qo'shimcha maydon o'tib ketadi: `properties` o'zi noma'lum maydonlarni rad etmaydi"
     answer: 3
     explain: "Cheat sheet buni aniq yozadi: faqat xossani ro'yxatlash uni talab qilmaydi va noma'lum maydonlarni rad etmaydi, additional properties'ni aniq sozlash kerak. Shuning uchun schema bor deb ishonib o'tirmang."
   - q: "Admin `plan` maydonini o'zgartira oladi, dispetcher esa yo'q. Bu qoida qaysi darajaga tegishli?"
     options:
-      - "Xossa darajasi (BOPLA): bir xil obyektning ba'zi maydonlari rolga qarab yoziladi"
-      - "Obyekt darajasi (BOLA): mashina kimniki"
-      - "Funksiya darajasi (BFLA): endpoint kimga ochiq"
-      - "Transport darajasi: TLS"
+      - "Xossa darajasi (BOPLA): obyektning ayrim maydonlarini yozish huquqi rolga qarab beriladi"
+      - "Obyekt darajasi (BOLA): aynan shu mashina qaysi foydalanuvchiga tegishli ekani"
+      - "Funksiya darajasi (BFLA): butun yangilash endpoint'i qaysi rollarga ochiqligi"
+      - "Transport darajasi: `plan` maydoni mijozdan serverga TLS orqali himoyalab uzatilishi"
     answer: 0
     explain: "Ikkala rol ham bir obyektga va bir endpoint'ga kira oladi; farq obyektning ayrim xossalarini o'zgartirish huquqida. Bu aynan property-level authorization."
 task:

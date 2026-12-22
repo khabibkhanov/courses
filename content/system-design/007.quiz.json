@@ -48,10 +48,10 @@
     {
       "q": "gRPC servislari L4 load balancer ortida. Backend lardan biri boshqalardan 5 baravar ko'p yuklama olmoqda. Eng ehtimoliy sabab?",
       "options": [
-        "Bitta uzoq HTTP/2 ulanishda ko'p so'rov ketadi; L4 LB ulanishlarni taqsimlaydi, so'rovlarni emas",
-        "gRPC UDP ishlatadi, shuning uchun L4 LB paketlarni notekis taqsimlaydi",
-        "TLS handshake lar backend lar orasida notekis taqsimlanadi",
-        "HPACK siqish jadvali backend lar orasida notekis ishlaydi"
+        "Uzoq HTTP/2 ulanishda so'rov ko'p; L4 LB so'rovni emas, ulanishni bo'ladi",
+        "gRPC aslida UDP ustida ishlaydi, shuning uchun L4 LB paketlarni notekis taqsimlaydi",
+        "TLS handshake lar bitta backend ga to'planib, uning CPU sini boshqalardan ko'p band qiladi",
+        "HPACK siqish jadvali bitta backend da to'lib, so'rovlarni o'sha serverga bog'lab qo'yadi"
       ],
       "answer": 0,
       "why": "Ulanishlar soni teng bo'lsa ham, har biridagi so'rovlar soni turlicha. L7 yoki klient tomonida balanslash kerak."
@@ -59,10 +59,10 @@
     {
       "q": "Nega HTTP/3 HPACK o'rniga QPACK ishlatadi?",
       "options": [
-        "QPACK sarlavhalarni HPACK dan yaxshiroq siqadi, shuning uchun almashtirilgan",
-        "HPACK patent bilan himoyalangan va ochiq standartga kirmaydi",
-        "HPACK qat'iy tartibga tayanadi, QUIC esa stream lar orasida tartibni kafolatlamaydi, shuning uchun HOL qaytardi",
-        "QPACK sarlavhalarni shifrlashni o'z ichiga oladi, HPACK esa shifrlamaydi"
+        "QPACK sarlavhalarni HPACK dan ancha kuchli siqadi, almashtirishning asosiy sababi shu",
+        "HPACK patent bilan himoyalangan, shuning uchun uni yangi ochiq standartga kiritib bo'lmaydi",
+        "HPACK qat'iy tartibga tayanadi, QUIC stream lar aro tartib bermaydi: HOL qaytib kelardi",
+        "QPACK sarlavhalarni o'zi shifrlaydi, HPACK esa QUIC ichida ularni ochiq holda yuborardi"
       ],
       "answer": 2,
       "why": "QPACK jadval yangilanishlarini alohida stream larda yuboradi, shuning uchun bitta stream dagi yo'qolish boshqalarni bloklamaydi."
@@ -70,10 +70,10 @@
     {
       "q": "HTTP/2 Rapid Reset (CVE-2023-44487) hujumi qanday ishlagan?",
       "options": [
-        "Juda katta sarlavhalar yuborib, HPACK jadvalini to'ldirish orqali",
-        "TLS handshake ni to'xtatib, serverda yarim ochiq ulanishlarni to'plash orqali",
-        "Server push orqali serverga ko'p keraksiz resurs yuborishga majburlash orqali",
-        "Stream ochib, darhol RST_STREAM bilan bekor qilish: bekor stream concurrency limitidan joy bo'shatadi"
+        "Juda katta sarlavhalar yuborib, serverdagi HPACK jadvalini xotira tugaguncha to'ldirish",
+        "TLS handshake ni yarmida to'xtatib, serverda yarim ochiq ulanishlarni ko'plab to'plash",
+        "Server push ni suiiste'mol qilib, serverni ko'p keraksiz resurs yuborishga majburlash",
+        "Stream ochib darhol RST_STREAM yuborish: concurrency limiti yana bo'shayveradi"
       ],
       "answer": 3,
       "why": "Klient uchun arzon, server uchun qimmat operatsiya. Cloudflare ~20 000 mashinali botnetdan ~201 mln so'rov/s qayd etgan."
@@ -81,10 +81,10 @@
     {
       "q": "Dispetcher veb-ilovasi HTTP/2 ga o'tkazildi, lekin statik fayllar hali 4 ta subdomen (domain sharding) bo'ylab tarqatilgan. Bu haqda nima deyish mumkin?",
       "options": [
-        "Sharding ortiqcha DNS resolve, handshake va slow start qo'shadi va multiplexing afzalligini yo'qotadi",
-        "To'g'ri, sharding HTTP/2 da ham parallel ulanishlarni ko'paytirib tezlikni oshiradi",
-        "Sharding faqat HTTP/3 da zararli, HTTP/2 da esa foydali",
-        "Ta'siri yo'q, chunki brauzer subdomenlarni baribir bitta ulanishga birlashtiradi"
+        "Sharding ortiqcha DNS, handshake va slow start qo'shib, multiplexing foydasini kamaytiradi",
+        "Bu to'g'ri: sharding HTTP/2 da ham parallel ulanishlarni ko'paytirib, yuklashni tezlashtiradi",
+        "Sharding faqat HTTP/3 da zararli, HTTP/2 da esa TCP cheklovi tufayli hamon foydali bo'ladi",
+        "Ta'siri yo'q, chunki brauzer har qanday subdomenlarni baribir bitta ulanishga birlashtiradi"
       ],
       "answer": 0,
       "why": "Sharding HTTP/1.1 ning 6 ulanish cheklovini aylanib o'tish uchun edi; HTTP/2 da bitta ulanish va multiplexing yaxshiroq."

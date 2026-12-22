@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "axum handler testida nega `TcpListener` ochib, `reqwest` bilan so'rov yuborish shart emas?"
     options:
-      - "Chunki handler'lar faqat sinxron ishlaydi"
-      - "Chunki test uchun axum alohida port ajratadi"
-      - "Chunki `reqwest` testda ishlamaydi"
-      - "Chunki `Router` o'zi `tower::Service`: `app.oneshot(Request)` so'rovni to'g'ridan-to'g'ri xizmatga beradi va `Response` qaytaradi; tarmoq, port va server task'i kerak emas"
+      - "Chunki handler'lar testda sinxron chaqiriladi va HTTP so'rov kerak emas"
+      - "Chunki `#[tokio::test]` axum uchun yashirin port ochib, `Router`ni o'zi o'sha yerga ulaydi"
+      - "Chunki `reqwest` test runtime'ida ishlamaydi, axum esa o'zining ichki mijozini beradi"
+      - "Chunki `Router` o'zi `tower::Service`: `oneshot` so'rovni to'g'ridan-to'g'ri beradi"
     answer: 3
     explain: "`Router` `Service<Request>`ni amalga oshiradi (78-dars). `ServiceExt::oneshot` uni bir marta chaqiradi. Bu tez, portlar to'qnashmaydi va test parallel ishlaydi. TCP orqali to'liq test faqat transport qatlamini (TLS, keep-alive) tekshirmoqchi bo'lsangiz kerak."
   - q: "Trait'da `async fn count(&self) -> ...` yozilgan, generik handler `State<Arc<R>>` bilan `get(count::<R>)` ga berildi va `Handler<_, _>` bajarilmagani haqidagi xato chiqdi. Sabab va tuzatish?"
     options:
-      - "Trait'dagi `async fn` qaytargan future `Send` ekanligi noma'lum, axum esa `Send` future talab qiladi. Tuzatish: trait'da `fn count(&self) -> impl Future<Output = ...> + Send;` deb yozish (implementatsiyada `async fn` qoladi)"
-      - "`async fn` trait'da umuman ishlamaydi; `Box<dyn Future>` shart"
-      - "`State` generik bo'la olmaydi"
-      - "Faqat `#[axum::debug_handler]` qo'shish kerak, boshqa narsa emas"
+      - "Future `Send` ekani noma'lum: trait'da `impl Future<..> + Send` deb e'lon qilish"
+      - "`async fn` trait'da hali barqaror emas: `Box<dyn Future>` qaytarish shart"
+      - "`State<Arc<R>>` generik tipli bo'la olmaydi: handler'ni aniq repo tipiga bog'lab yozish kerak"
+      - "`R` `Clone` emas: trait'ga `Clone` supertrait qo'shilsa, `State<Arc<R>>` handler bo'ladi"
     answer: 0
-    explain: "Generik kontekstda kompilyator `R::count()` future'i `Send` ekanini bilmaydi. `+ Send` ni trait'da va'da qilish uni hal qiladi. `debug_handler` xabarni aniqroq qiladi, lekin muammoni tuzatmaydi."
+    explain: "Generik kontekstda kompilyator `R::count()` future'i `Send` ekanini bilmaydi, axum esa `Send` future talab qiladi. Trait'da `fn count(&self) -> impl Future<Output = ...> + Send;` deb yozilsa, muammo hal bo'ladi (implementatsiyada `async fn` qoladi). `debug_handler` xabarni aniqroq qiladi, lekin muammoni tuzatmaydi."
   - q: "`#[sqlx::test(migrations = \"migrations/r080\")] async fn t(pool: PgPool)` har ishga tushganda nima bo'ladi?"
     options:
-      - "Mavjud ishlab chiqish bazasiga ulanadi va oxirida jadvallarni tozalaydi"
-      - "Hamma testlar bitta umumiy test bazasidan foydalanadi, lekin tranzaksiya ichida"
-      - "Test uchun yangi vaqtinchalik baza yaratiladi, migratsiyalar qo'llanadi va unga ulangan `PgPool` beriladi; test muvaffaqiyatli tugasa baza o'chiriladi"
-      - "Faqat xotiradagi SQLite ishlatiladi"
+      - "Mavjud development bazasiga ulanadi va test tugagach jadvallarni tozalab qo'yadi"
+      - "Barcha testlar bitta umumiy test bazasini oladi, har biri alohida tranzaksiyada"
+      - "Yangi vaqtinchalik baza yaratilib, migratsiyalar qo'llanadi va `PgPool` beriladi"
+      - "Xotirada vaqtinchalik SQLite ochilib, migratsiyalar unga qo'llanadi va pool beriladi"
     answer: 2
-    explain: "Hujjat: har annotatsiyalangan funksiya uchun yangi test bazasi yaratiladi, testlar bir-biridan izolyatsiyalangan. `DATABASE_URL` baza yaratish va o'chirish huquqli foydalanuvchini ko'rsatishi kerak."
+    explain: "Hujjat: har annotatsiyalangan funksiya uchun yangi test bazasi yaratiladi, testlar bir-biridan izolyatsiyalangan; test muvaffaqiyatli tugasa baza o'chiriladi. `DATABASE_URL` baza yaratish va o'chirish huquqli foydalanuvchini ko'rsatishi kerak."
   - q: "`#[sqlx::test]` testi `panic` bilan yiqildi. Test bazasi nima bo'ladi va nega?"
     options:
-      - "Darhol o'chiriladi, hech narsa qolmaydi"
-      - "Joyida qoladi: yiqilgan test bazasi debug uchun saqlanadi, keyingi `#[sqlx::test]` binary ishga tushganda eski test bazalari o'chiriladi"
-      - "Production bazaga ko'chiriladi"
-      - "Faqat `--nocapture` bilan saqlanadi"
+      - "Darhol o'chiriladi: panic paytida pool `Drop` bo'lib, bazani ham birga tozalaydi"
+      - "Debug uchun joyida qoladi, keyingi ishga tushishda esa eski test bazalari tozalanadi"
+      - "Bazadagi o'zgarishlar rollback qilinadi, bo'sh baza esa keyingi testga qayta beriladi"
+      - "Faqat `--nocapture` bilan ishga tushirilgan bo'lsa saqlanadi, aks holda o'chiriladi"
     answer: 1
     explain: "Hujjat: muvaffaqiyatli testlarda baza avtomatik tozalanadi, yiqilganlarda esa debug qulayligi uchun joyida qoladi (panic har doim yiqilish hisoblanadi, `#[should_panic]` ham). Disk to'lmasligi uchun eski test bazalari keyingi ishga tushishda o'chiriladi."
   - q: "`let app = app(repo); post(app.clone(), ..).await; post(app, ..).await;` kodida nega `clone()` kerak?"
     options:
-      - "`oneshot` `self` ni iste'mol qiladi (egalikni oladi); bir xil ilovaga ikkinchi so'rov uchun `Router`ning arzon nusxasi kerak. Nusxalar bir xil `State`ni (`Arc` orqali) ulashadi"
-      - "`clone()` bo'lmasa so'rov yuborilmaydi"
-      - "`Router` har so'rovdan keyin yo'qoladi"
-      - "`clone()` bazani nusxalaydi"
+      - "`oneshot` `self`ni iste'mol qiladi, ikkinchi so'rovga `Router` nusxasi kerak"
+      - "`oneshot` `&mut self` oladi va birinchi future tugaguncha qarzni qo'yib yubormaydi"
+      - "Har so'rov `State`ni o'zgartiradi, `clone()` esa toza holatli yangi `Router` beradi"
+      - "`Router` `Send` emas, shuning uchun har `.await` oldidan nusxa olish shart"
     answer: 0
-    explain: "`ServiceExt::oneshot(self, req)` xizmatni iste'mol qiladi. `Router` arzon `Clone`, holat esa `Arc` ichida: shuning uchun birinchi so'rovdagi o'zgarish (qurilma band bo'ldi) ikkinchisida ko'rinadi va `409` chiqadi."
+    explain: "`ServiceExt::oneshot(self, req)` xizmatni iste'mol qiladi. `Router` arzon `Clone`, holat esa `Arc` ichida va nusxalar uni ulashadi: shuning uchun birinchi so'rovdagi o'zgarish (qurilma band bo'ldi) ikkinchisida ko'rinadi va `409` chiqadi."
   - q: "Jamoa umumiy `dev` bazasiga ulanadigan ikkita `#[tokio::test]` yozdi, ikkalasi bir xil unique davr raqamini qo'shadi. Nima bo'ladi va yechim qaysi?"
     options:
-      - "Hamma narsa to'g'ri ishlaydi, chunki testlar tartib bilan bajariladi"
-      - "Baza avtomatik tozalanadi"
-      - "Testlar bir-biriga va oldingi ishga tushirishlarga bog'liq bo'lib qoladi: birinchisi o'tadi, ikkinchisi unique buzilishi bilan yiqiladi, keyingi ishga tushirishda ikkalasi ham yiqiladi. Yechim: har test uchun alohida baza (`#[sqlx::test]`) yoki har test o'z ma'lumotini yaratib/tozalab, unikal qiymatlar ishlatish"
-      - "Faqat `--release` rejimida yiqiladi"
+      - "Ikkalasi o'tadi: testlar fayldagi tartib bilan bitta-bittalab bajarilgani uchun to'qnashmaydi"
+      - "Ikkalasi o'tadi: `#[tokio::test]` har test tugagach bazadagi o'zgarishlarni rollback qiladi"
+      - "Testlar unique buzilishi bilan bir-biriga bog'lanib qoladi: har testga alohida baza kerak"
+      - "Faqat `--test-threads=1` yetarli: ketma-ket ishlasa, ikkala test har safar muvaffaqiyatli o'tadi"
     answer: 2
-    explain: "Demoda aynan shu bo'ldi: `b_second_test` `23505` bilan yiqildi, ikkinchi ishga tushirishda `a_first_test` ham yiqildi, chunki qator bazada qolgan edi. Umumiy holat testlarni tartibga va oldingi ishga tushirishlarga bog'laydi (flaky)."
+    explain: "Demoda aynan shu bo'ldi: `b_second_test` `23505` bilan yiqildi, ikkinchi ishga tushirishda `a_first_test` ham yiqildi, chunki qator bazada qolgan edi. Umumiy holat testlarni tartibga va oldingi ishga tushirishlarga bog'laydi (flaky). Yechim: har test uchun alohida baza (`#[sqlx::test]`) yoki har test o'z ma'lumotini yaratib/tozalab, unikal qiymatlar ishlatishi."
 task:
   title: "Fake repository bilan service testlari"
   prompt: |

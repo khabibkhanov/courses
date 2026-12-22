@@ -24,50 +24,50 @@ sources:
 quiz:
   - q: "Checkout so'rovi `{sku, qty, price}` yuboradi, server esa `total = price * qty` hisoblaydi. Cheat sheet bu yerda nimani talab qiladi?"
     options:
-      - "Server faqat mahsulot identifikatori va miqdorni qabul qiladi, narxni o'z bazasidan topib qayta hisoblaydi"
-      - "Narx maydonini shifrlash"
-      - "Narxni JavaScript bilan klientda tekshirish"
-      - "Narxni cookie'ga ko'chirish"
+      - "Faqat identifikator va miqdorni olib, narxni bazadan topish"
+      - "Mijozdan kelgan `price` maydonini shifrlab, serverda ochib ishlatish"
+      - "Narxni yuborishdan oldin klientdagi JavaScript bilan tekshirib olish"
+      - "Narxni yashirin maydondan imzosiz cookie'ga ko'chirib, o'shandan olish"
     answer: 0
     explain: "Cheat sheet: narx, subtotal, soliq yoki total mijozdan qabul qilinmaydi. Mijoz holati kirish ma'lumoti, haqiqat emas."
   - q: "Ko'p bosqichli buyurtma oqimida joriy bosqich yashirin forma maydonida (`step=paid`) turadi. Nima noto'g'ri?"
     options:
-      - "Hech narsa, forma maydoni yetarli"
-      - "Maydon juda uzun"
-      - "Bu yerda bosqich mijoz tomonida, uni mijoz xohlagan qiymatga o'zgartira oladi; holat serverda, mijoz yoza olmaydigan joyda saqlanishi kerak"
-      - "Faqat HTTPS bo'lmasa muammo bo'ladi"
+      - "Hech narsa: yashirin maydonni foydalanuvchi ko'rmaydi, demak o'zgartirmaydi"
+      - "Maydon qiymati matn: `paid` o'rniga raqamli kod ishlatilsa, muammo yo'qoladi"
+      - "Bosqichni mijoz o'zgartira oladi: holat serverda saqlanishi kerak"
+      - "Muammo faqat HTTPS bo'lmaganda: shifrlangan kanalda forma maydoni o'zgarmas bo'ladi"
     answer: 2
     explain: "Cheat sheet: joriy bosqichni yashirin maydon yoki mijoz o'qiy oladigan cookie'da saqlash majburlash emas. Holat serverda saqlanadi va har o'tish joriy holatga qarab tekshiriladi."
   - q: "Kupon `WELCOME10` har akkaunt uchun bir martalik. Server uni ishlatilganini xotiradagi o'zgaruvchida belgilaydi va ilova qayta ishga tushganda belgi yo'qoladi. Hujjatlarga ko'ra qanday yaxshilash kerak?"
     options:
-      - "Kupon nomini murakkablashtirish"
-      - "Foydalanishni doimiy xotirada (baza) yozib, takrorni rad etish; WSTG kuponni bazada yaroqsiz qilish yoki backend/DB darajasida hisoblagich qo'yishni aytadi"
-      - "Kupon kodini faqat ertalab ko'rsatish"
-      - "Klientda tugmani o'chirib qo'yish"
+      - "Kupon nomini tasodifiy qilib, taxmin qilishni qiyinlashtirish"
+      - "Foydalanishni bazaga doimiy yozib, takroriy urinishni rad etish"
+      - "Kuponni faqat kunning cheklangan soatlarida faol qilib, oynani toraytirish"
+      - "Kupon ishlatilgach, klientdagi 'Qo'llash' tugmasini o'chirib, cookie'ga yozish"
     answer: 1
     explain: "WSTG-BUSL-05 remediation va cheat sheet bir martalik amallarni doimiy xotirada belgilashni tavsiya qiladi; takror urinish xato hisoblanadi."
   - q: "Kinoteatr misolida (Top 10 A06) guruh bron chegarasi o'n besh kishi, undan ko'p bo'lsa depozit kerak. Hujumchi nima qiladi?"
     options:
-      - "SQL injection"
-      - "Parolni taxmin qiladi"
-      - "Server kodiga kiradi"
-      - "Oqimni threat model qilib, bir necha so'rovda olti yuz o'rin yoki barcha kinoteatrni bron qilishga urinadi; mantiq cheklovi yetishmaydi"
+      - "Bron maydoniga SQL injection qilib, depozit ustunidagi shartni o'chirib tashlaydi"
+      - "Guruh yetakchisining parolini taxmin qilib, uning nomidan depozitsiz bron qiladi"
+      - "Kinoteatr serveriga kirib, o'n besh kishilik chegara yozilgan kodni o'zgartiradi"
+      - "Oqimni o'rganib, bir necha so'rov bilan yuzlab o'rinni depozitsiz bron qilishga urinadi"
     answer: 3
     explain: "Top 10 stsenariysi: hujumchi oqimni threat model qiladi va biznes mantig'idagi bo'shliqdan foydalanib, keng bron qiladi. Zaiflik kodning xatosi emas, qoidaning yo'qligi."
   - q: "`qty` maydoni tekshiruvdan `typeof qty === 'number'` bilan o'tadi, `-3` ham o'tadi va total manfiy chiqadi. ASVS 2.2.1 yondashuviga ko'ra to'g'ri tuzatish qaysi?"
     options:
-      - "Manfiy qiymatni Math.abs bilan musbatga aylantirish"
-      - "Biznes kutilmasi bo'yicha pozitiv (allow list) tekshiruv: butun son va oraliq (masalan 1 dan 10 gacha), undan tashqari rad"
-      - "Faqat klientda `min=1` qo'yish"
-      - "Total manfiy bo'lsa, 0 ga tenglash"
+      - "Manfiy qiymatni `Math.abs` bilan musbatga aylantirib, hisobni davom ettirish"
+      - "Allow list: `qty` butun son va ruxsat etilgan oraliqda bo'lmasa, rad etish"
+      - "Klientdagi inputga `min=1` va `step=1` qo'yib, manfiy sonni kiritishga yo'l qo'ymaslik"
+      - "Total manfiy chiqsa, uni 0 ga tenglab, buyurtmani odatdagidek qabul qilish"
     answer: 1
     explain: "ASVS 2.2.1: kiritish biznes kutilmalariga qarshi tekshiriladi, ruxsat etilgan qiymatlar, andoza va oraliqlar bo'yicha pozitiv tekshiruv afzal. Math.abs hujumchining niyatini jimgina o'zgartiradi, klient tekshiruvi esa xavfsizlik nazorati emas (ASVS 2.2.2)."
   - q: "Nega oddiy scanner business logic zaifliklarini ko'pincha topa olmaydi?"
     options:
-      - "Scanner HTTP bilmaydi"
-      - "Ular faqat klientda ishlaydi"
-      - "Bu zaifliklar texnik imzoga ega emas: har kirish tekshirilgan, hech qanday texnik qoida buzilmagan, lekin biznes qoidasi buzilgan, buni bilish uchun ilovaning maqsadi kerak"
-      - "Scanner'lar faqat parollarni tekshiradi"
+      - "Scanner sessiyani saqlay olmaydi, shuning uchun kirishdan keyingi sahifalarni ko'rmaydi"
+      - "Bunday zaifliklar faqat klient kodida bo'ladi, scanner esa faqat serverni tekshiradi"
+      - "Texnik imzo yo'q: buzilgan biznes qoidasini bilish uchun ilova maqsadini tushunish kerak"
+      - "Scanner faqat ma'lum CVE va zaif kutubxonalarni qidiradi, so'rov yuborib sinamaydi"
     answer: 2
     explain: "Cheat sheet: scanner'lar ilovaning biznes qoidalarini bilmaydi, shuning uchun tozalangan scanner hisoboti qoidalar bajarilayotganini isbotlamaydi. Ular biznes jarayoni bo'yicha ko'rib chiqish va sinov bilan to'ldiriladi."
 task:

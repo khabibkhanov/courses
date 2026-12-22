@@ -20,50 +20,50 @@ sources:
 quiz:
   - q: "Webhook handler `req.body` (parse qilingan JSON) ni qayta `JSON.stringify` qilib, uning ustida HMAC hisoblaydi va header bilan solishtiradi. Qaysi muammo bor?"
     options:
-      - "Muammo yo'q, JSON serializatsiya har doim bir xil"
-      - "HMAC faqat Base64 bilan ishlaydi"
-      - "Imzo hisoblash sekin"
-      - "Qayta serializatsiya baytlarni o'zgartirishi mumkin (bo'sh joy, kalitlar tartibi, sonlar); imzo jo'natuvchi yuborgan xom tana ustida tekshirilishi kerak"
+      - "Muammo yo'q: JSON serializatsiyasi bir xil obyekt uchun baytma-bayt asl tanani tiklaydi"
+      - "HMAC JSON matni ustida ishlamaydi: tana avval Base64'ga o'girilgan bo'lishi shart"
+      - "Imzo hisoblash sekinlashadi: katta tana ikki marta parse va serializatsiya qilinadi"
+      - "Baytlar o'zgarishi mumkin: imzo jo'natuvchi yuborgan xom tana ustida tekshirilishi kerak"
     answer: 3
     explain: "Imzo aniq baytlar uchun hisoblangan. Parse va qayta serializatsiya baytlarni boshqacha qilishi mumkin: imzo yaroqli xabarni rad etadi yoki, yomoni, boshqa talqin qilinadigan tanani qabul qiladi. Xom tanani saqlab, avval imzoni tekshirib, keyin parse qiling."
   - q: "HMAC imzosi to'g'ri, lekin xabarda vaqt belgisi yo'q. Hujumchi tarmoqdan yoki logdan yaroqli xabarni nusxalab, bir hafta keyin qayta yubordi. Nima bo'ladi?"
     options:
-      - "Rad etiladi, chunki imzo eskirgan"
-      - "Qabul qilinadi: imzo hamon to'g'ri, replay'dan faqat vaqt belgisi va idempotency himoya qiladi"
-      - "Qabul qilinmaydi, chunki HMAC bir marta ishlatiladi"
-      - "Faqat HTTPS bo'lmasa qabul qilinadi"
+      - "Rad etiladi: HMAC imzosi yaratilganidan keyin ma'lum muddatda o'zi eskiradi"
+      - "Qabul qilinadi: imzo hamon to'g'ri, HMAC xabar qachon yuborilganini tekshirmaydi"
+      - "Rad etiladi: bir xil HMAC qiymati algoritm darajasida bir martagina yaroqli"
+      - "Rad etiladi: HTTPS sessiya kaliti o'zgargani uchun eski imzo mos kelmaydi"
     answer: 1
     explain: "HMAC yaxlitlikni va jo'natuvchini tasdiqlaydi, lekin xabar qachon yuborilganini emas. Vaqt belgisi imzoga kiritilib, qabul oynasi bilan tekshirilsa, eski xabar rad etiladi; event ID bo'yicha idempotency esa oyna ichidagi takrorni to'xtatadi."
   - q: "Webhook imzosini `computed === received` bilan taqqoslash nima uchun tavsiya etilmaydi?"
     options:
-      - "Satr taqqoslash JavaScript'da ishlamaydi"
-      - "Hex satr katta-kichik harfga sezgir"
-      - "Oddiy taqqoslash birinchi farqli belgida to'xtashi mumkin va javob vaqti imzo haqida ma'lumot sizdirishi (timing side channel); doimiy vaqtli taqqoslash (Node'da `crypto.timingSafeEqual`) ishlatiladi"
-      - "Bu to'g'ri usul"
+      - "Satrlarni `===` bilan taqqoslash uzun hex qiymatlarda noto'g'ri natija qaytaradi"
+      - "Hex satrlar katta-kichik harfga sezgir, shuning uchun to'g'ri imzo ham rad bo'ladi"
+      - "Javob vaqti imzo haqida ma'lumot sizdirishi mumkin; `crypto.timingSafeEqual` kerak"
+      - "Taqqoslash imzoni xotirada ochiq qoldiradi, shuning uchun uni avval hash qilish kerak"
     answer: 2
     explain: "Taqqoslash qancha belgi mos kelgani vaqtga ta'sir qilsa, hujumchi vaqtni o'lchab imzoni belgilab-belgilab topishga urinishi mumkin. Doimiy vaqtli taqqoslash buni yopadi. Node hujjatiga ko'ra `timingSafeEqual` timing ma'lumoti sizdirmaydi, lekin ikkala bufer uzunligi teng bo'lishi shart, shuning uchun uzunlikni oldin tekshiring."
   - q: "Provayder xuddi shu event'ni ikki marta yubordi (birinchi javob timeout bo'ldi). Handler ikkala marta ham hisobga 1000 qo'shdi. To'g'ri tuzatish qaysi?"
     options:
-      - "Provayderdan qayta yubormaslikni so'rash"
-      - "Event ID ni yozib, yozuv va biznes effektini bitta tranzaksiyada, ID ustida unique constraint bilan bajarish"
-      - "Faqat xotiradagi Set'da ID saqlash"
-      - "Har event'dan keyin 5 soniya kutish"
+      - "Provayderdan timeout bo'lganda event'ni qayta yubormaslikni so'rash"
+      - "Event ID'ga unique constraint qo'yib, effekt bilan bir tranzaksiyada yozish"
+      - "Qayta ishlangan event ID'larini jarayon xotirasidagi `Set`da saqlash"
+      - "Har event'dan keyin 5 soniya kutib, shu oraliqdagi takrorlarni tashlash"
     answer: 1
     explain: "Yetkazib berish odatda 'kamida bir marta' (at-least-once) bo'ladi, takror normal holat. Unique constraint va effektni bir tranzaksiyaga qo'yish ko'p instance va qayta ishga tushishlarda ham to'g'ri ishlaydi; xotiradagi Set restart'da yo'qoladi."
   - q: "Quyidagi qaysi qaror webhook endpoint'i uchun eng mos?"
     options:
-      - "Imzo to'g'ri bo'lsa, tananing maydonlarini tekshirmasdan ishlatish"
-      - "Imzoni tekshirib, tezda 2xx qaytarib, og'ir ishni navbatga qo'yish; tananing turi va maydonlarini sxema bilan tekshirish"
-      - "Imzoni keyinroq, navbatdagi ishchi tekshirsin"
-      - "Barcha webhook'larni IP allowlist bilan almashtirish"
+      - "Imzo to'g'ri bo'lsa, tana maydonlarini tekshirmasdan ishlatish"
+      - "Imzoni tekshirib, tez 2xx qaytarish, ishni navbatga qo'yish"
+      - "Darhol 2xx qaytarib, xom xabarni navbatga qo'yish va imzoni keyin worker'da tekshirish"
+      - "Imzo tekshiruvini IP allowlist bilan almashtirib, ro'yxatdagi manbadan hammasini qabul qilish"
     answer: 1
     explain: "Imzo manbani tasdiqlaydi, lekin tana tuzilmasi noto'g'ri bo'lishi mumkin (provayder xatosi, versiya o'zgarishi); sxema tekshiruvi kerak (74-dars). Imzoni navbatdan oldin tekshirish soxta xabar navbatni to'ldirishini oldini oladi. IP allowlist qo'shimcha qatlam, imzo o'rnini bosmaydi."
   - q: "Imzo kaliti (secret) kod repozitoriyasiga commit qilingan va bir yildan beri o'zgarmagan. Bu qaysi xavfni oshiradi va nima qilinadi?"
     options:
-      - "Sirni bilgan har kim to'g'ri imzolangan soxta xabar yasay oladi; sirni secrets manager'ga ko'chirish, aylantirish (rotatsiya) va rotatsiya vaqtida eski va yangi kalitni vaqtincha birga qabul qilish kerak"
-      - "Hech narsa: imzo kaliti ommaviy"
-      - "Faqat log hajmi oshadi"
-      - "Faqat HTTPS buziladi"
+      - "Soxta xabar imzolash mumkin; kalitni secrets manager'da aylantirish kerak"
+      - "Xavf yo'q: HMAC kaliti ochiq kalit kabi, u bilan faqat imzoni tekshirish mumkin, yasash emas"
+      - "Faqat tekshiruv loglari hajmi oshadi; kodda kalitni Base64 bilan kodlab qo'yish kifoya"
+      - "HTTPS shifrlashi buziladi; server sertifikatini yangilab, kalitni joyida qoldirish kerak"
     answer: 0
     explain: "HMAC simmetrik: sirni bilgan jo'natuvchi ham, soxta jo'natuvchi ham bir xil imzo yasaydi. Sirni repozitoriyda saqlash va hech qachon almashtirmaslik risk. Rotatsiya paytida downtime bo'lmasligi uchun ikkala kalitni qisqa muddat qabul qilish odatiy usul (51-dars)."
 task:

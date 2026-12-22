@@ -16,10 +16,10 @@ sources:
 quiz:
   - q: "pg_hba.conf'da birinchi yozuv `host all all 10.0.0.0/8 trust`, ikkinchisi `hostssl all all 0.0.0.0/0 scram-sha-256`. 10.x manzildan SSL bilan, noto'g'ri parol bilan ulanish natijasi?"
     options:
-      - "Rad etiladi, chunki ikkinchi yozuv parol so'raydi"
-      - "Birinchi yozuv mos kelgani uchun trust ishlaydi va parol tekshirilmaydi"
-      - "Ikkala yozuv ham tekshiriladi, parol xato bo'lgani uchun rad"
-      - "Server xato beradi"
+      - "Rad etiladi: ikkinchi yozuv SSL ulanishdan `scram-sha-256` parolini talab qiladi"
+      - "Birinchi mos yozuv ishlaydi: `trust` kiritilgan parolni umuman tekshirmaydi"
+      - "Ikkala yozuv ham tekshirilib, xato parol tufayli ulanish rad etiladi"
+      - "Server xato beradi: bitta manzilga mos ikkita yozuv bo'lishi taqiqlanadi"
     answer: 1
     explain: "Hujjat: birinchi mos yozuv ishlatiladi, fall-through yoki zaxira yo'q. Birinchi yozuv mos kelsa va u trust bo'lsa, keyingisiga o'tilmaydi, parol so'ralmaydi."
   - q: "Hech bir pg_hba.conf yozuvi ulanishga mos kelmasa nima bo'ladi?"
@@ -32,36 +32,36 @@ quiz:
     explain: "PostgreSQL hujjati aniq: agar hech bir yozuv mos kelmasa, kirish rad etiladi. Bu deny by default."
   - q: "PostgreSQL hujjatiga ko'ra `scram-sha-256` haqida qaysi gap to'g'ri?"
     options:
-      - "Parol ochiq matnda yuboriladi"
-      - "Eng zaif usul"
-      - "Faqat local ulanishlar uchun"
-      - "Mavjud usullarning eng xavfsizi, parol sniffing'ning oldini oluvchi challenge-response sxemasi; lekin eski klient kutubxonalari qo'llamasligi mumkin"
+      - "Parolni tarmoqda ochiq matnda yuboradi, shu sabab TLS'siz ishlatib bo'lmaydi"
+      - "Eng zaif parol usuli: `md5` undan ancha kuchliroq challenge-response beradi"
+      - "Faqat `local` ulanishlarda ishlaydi, TCP ulanishda uni qo'llab bo'lmaydi"
+      - "Sniffing'ga chidamli challenge-response, eng xavfsiz parol usuli sanaladi"
     answer: 3
-    explain: "Hujjat: SCRAM-SHA-256 challenge-response, untrusted ulanishlarda parol sniffing'ning oldini oladi, parolni serverda xeshlangan holda saqlaydi, va eski klient kutubxonalari uni qo'llamaydi."
+    explain: "Hujjat: SCRAM-SHA-256 mavjud parol usullarining eng xavfsizi, challenge-response sxemasi: untrusted ulanishlarda parol sniffing'ning oldini oladi va parolni serverda xeshlangan holda saqlaydi. Eski klient kutubxonalari uni qo'llamasligi mumkin."
   - q: "Redis protected mode nima qiladi?"
     options:
-      - "Barcha buyruqlarni shifrlaydi"
-      - "Default konfiguratsiyada (barcha interfeys, parolsiz) ishga tushganda faqat loopback'dan kelgan so'rovlarga javob beradi, qolganlarga xato qaytaradi"
-      - "FLUSHALL'ni o'chiradi"
-      - "Faqat Redis 6 da mavjud"
+      - "Barcha buyruq va javoblarni tarmoqda TLS bilan majburan shifrlaydi"
+      - "Standart, parolsiz holatda faqat loopback'dan kelgan so'rovlarga javob beradi"
+      - "`FLUSHALL` va `CONFIG` kabi xavfli buyruqlarni hamma uchun o'chiradi"
+      - "Parolsiz bo'lsa ham hamma interfeysga javob berib, faqat logga yozadi"
     answer: 1
-    explain: "Hujjat: 3.2.0 versiyasidan boshlab, default konfiguratsiya (barcha interfeysga bog'langan) va parolsiz holatda Redis protected mode'ga o'tadi va faqat loopback'dan javob beradi. Administrator uni o'chirishi ham mumkin."
+    explain: "Hujjat: 3.2.0 versiyasidan boshlab, default konfiguratsiya (barcha interfeysga bog'langan) va parolsiz holatda Redis protected mode'ga o'tadi va faqat loopback'dan javob beradi, qolganlarga xato qaytaradi. Administrator uni o'chirishi ham mumkin."
   - q: "Redis hujjatiga ko'ra autentifikatsiyaning tavsiya etilgan usuli qaysi?"
     options:
-      - "Hamma klientlar uchun bitta requirepass"
-      - "rename-command"
-      - "Access Control Lists (Redis 6 dan): nomli foydalanuvchilar va nozik huquqlar"
-      - "Parolsiz, faqat firewall"
+      - "Hamma klientlar uchun bitta umumiy `requirepass` paroli"
+      - "`rename-command` orqali xavfli buyruqlar nomini yashirish"
+      - "ACL (Redis 6 dan): nomli foydalanuvchi va huquqlar"
+      - "Autentifikatsiyasiz ishlatib, himoyani faqat firewall'ga qoldirish"
     answer: 2
     explain: "Hujjat ACL'ni tavsiya etilgan usul deydi; requirepass eski usul va bitta parol hamma klientga umumiy. rename-command esa eskirgan va ACL qoidalari bilan almashtirilishi tavsiya etiladi."
   - q: "Redis'da klient CONFIG buyrug'ini ishlata olsa, hujjat qanday xavfni ko'rsatadi?"
     options:
-      - "Klient ishchi katalog va dump fayl nomini o'zgartirib, RDB fayllarni ixtiyoriy yo'lga yozishi mumkin, bu tizimni buzishga olib kelishi mumkin"
-      - "Hech qanday xavf yo'q"
-      - "Faqat xotira ko'payadi"
-      - "Faqat log yoziladi"
+      - "RDB faylni ixtiyoriy yo'lga yozdirib, pirovardida tizimni buzib olishi mumkin"
+      - "Jiddiy xavf yo'q: `CONFIG` sozlamalarni faqat o'qishga imkon beradi"
+      - "Eng ko'pi xotira limitini o'zgartirib, serverni sekinlashtirishi mumkin"
+      - "Eng ko'pi log darajasini o'zgartirib, diskni yozuvlarga to'ldirishi mumkin"
     answer: 0
-    explain: "Hujjat: CONFIG orqali ishchi katalog va dump fayl nomini o'zgartirish RDB'ni ixtiyoriy yo'llarga yozishga imkon beradi va Redis foydalanuvchisi nomidan kod bajarilishiga olib kelishi mumkin. Shuning uchun Redis root bo'lmagan foydalanuvchida ishlashi va CONFIG ACL bilan yopilishi kerak."
+    explain: "Hujjat: CONFIG orqali klient ishchi katalog va dump fayl nomini o'zgartirib, RDB fayllarni ixtiyoriy yo'llarga yozishi mumkin va bu Redis foydalanuvchisi nomidan kod bajarilishiga olib kelishi mumkin. Shuning uchun Redis root bo'lmagan foydalanuvchida ishlashi va CONFIG ACL bilan yopilishi kerak."
 task:
   title: "pg_hba.conf mantiqi"
   prompt: |

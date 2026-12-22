@@ -4,10 +4,10 @@
     {
       "q": "WSGI ilova nima?",
       "options": [
-        "HTTP so'rovlarni portda tinglaydigan server dasturi",
-        "environ dict'i va start_response funksiyasini qabul qilib, javob tanasini baytlar ketma-ketligi sifatida qaytaradigan callable",
-        "Flask shablonlarini HTML ga aylantiradigan modul",
-        "Brauzer va server orasidagi yangi tarmoq protokoli"
+        "HTTP so'rovlarni portda tinglab, ularni ilovaga uzatadigan server dasturi",
+        "environ va start_response qabul qilib, javobni baytlar qilib beradigan callable",
+        "Flask shablonlarini tayyor HTML'ga aylantirib beradigan standart kutubxona moduli",
+        "Brauzer bilan web server o'rtasida HTTP o'rnida ishlaydigan tarmoq protokoli"
       ],
       "answer": 1,
       "why": "PEP 3333 ga ko'ra ilova - ikki argumentli callable. Server environ ni so'rovdan to'ldiradi, ilova start_response bilan status va headerlarni beradi va tanani qaytaradi."
@@ -15,10 +15,10 @@
     {
       "q": "Route `@app.route(\"/users/<int:user_id>\")`. `/users/-5` so'ralganda nima bo'ladi?",
       "options": [
-        "View funksiya user_id = -5 bilan chaqiriladi",
-        "View funksiya user_id = \"-5\" satri bilan chaqiriladi",
-        "Converter mos kelmaydi, view chaqirilmaydi va boshqa route bo'lmasa 404 qaytadi",
-        "Flask 400 Bad Request qaytaradi"
+        "View funksiya chaqiriladi va user_id butun son -5 bo'ladi",
+        "View funksiya chaqiriladi va user_id satr \"-5\" bo'ladi",
+        "View chaqirilmaydi, boshqa mos route bo'lmasa 404 qaytadi",
+        "Flask manfiy qiymatni sezib, 400 Bad Request qaytaradi"
       ],
       "answer": 2,
       "why": "int converter standart holatda faqat musbat butun sonlarni qabul qiladi. Mos kelmagan yo'l uchun route tanlanmaydi, natijada 404."
@@ -37,10 +37,10 @@
     {
       "q": "Route faqat `methods=[\"GET\"]` bilan e'lon qilingan, forma esa `method=\"post\"` bilan yuboriladi. Brauzer qanday javob oladi?",
       "options": [
-        "200, lekin request.form bo'sh",
-        "400 Bad Request",
-        "404 Not Found",
-        "405 Method Not Allowed va Allow headerida ruxsat berilgan metodlar"
+        "200 OK, lekin view ichida request.form bo'sh bo'ladi",
+        "400 Bad Request, chunki forma ma'lumoti kutilmagan",
+        "404 Not Found, chunki POST uchun mos route topilmaydi",
+        "405 Method Not Allowed va `Allow` headeri keladi"
       ],
       "answer": 3,
       "why": "Yo'l mos keladi, metod esa ro'yxatda yo'q. Flask 405 qaytaradi va Allow headerida GET, HEAD, OPTIONS ni sanaydi."
@@ -48,10 +48,10 @@
     {
       "q": "`GET /search?page=abc` so'rovida `request.args.get(\"page\", 1, type=int)` nimani qaytaradi?",
       "options": [
-        "ValueError otiladi va 500 javob qaytadi",
-        "1 - aylantirib bo'lmagani uchun standart qiymat",
-        "\"abc\" satri",
-        "None"
+        "ValueError view'ga o'tadi va 500 javob qaytadi",
+        "1: aylantirib bo'lmagani uchun standart qiymat qaytadi",
+        "\"abc\" satri, chunki aylantirilmagan qiymat o'zi qaytadi",
+        "None, chunki aylantirishdagi xato standartni bekor qiladi"
       ],
       "answer": 1,
       "why": "get ning type parametri qiymatni aylantirishga urinadi, ValueError bo'lsa standart qiymatni qaytaradi. Shuning uchun view'da qo'shimcha try/except kerak emas."
@@ -59,9 +59,9 @@
     {
       "q": "View funksiya `return \"yaratildi\", 201, {\"Location\": \"/books/3\"}` qaytaradi. Javob qanday bo'ladi?",
       "options": [
-        "Status 200, tanada tuple'ning matn ko'rinishi",
-        "Status 302, /books/3 ga yo'naltirish",
-        "Status 201, tana \"yaratildi\", Location: /books/3 headeri bilan",
+        "Status 200, tanada butun tuple'ning matn ko'rinishi",
+        "Status 302 va brauzer /books/3 ga yo'naltiriladi",
+        "Status 201, tana \"yaratildi\" va Location headeri",
         "TypeError, chunki view faqat satr qaytara oladi"
       ],
       "answer": 2,
@@ -70,10 +70,10 @@
     {
       "q": "Nima uchun `\"/books/\" + str(book_id)` o'rniga `url_for(\"book\", book_id=book_id)` yozish afzal?",
       "options": [
-        "url_for route yo'li o'zgarsa ham to'g'ri URL beradi va maxsus belgilarni kodlaydi",
-        "url_for so'rovni tezroq bajaradi",
-        "url_for avtomatik 404 tekshiruvini qiladi",
-        "Qo'lda yozilgan URL Flask'da ishlamaydi"
+        "url_for route yo'li o'zgarsa ham URL'ni to'g'ri yasaydi va maxsus belgilarni kodlaydi",
+        "url_for havolani oldindan hisoblab qo'ygani uchun so'rov sezilarli tezroq bajariladi",
+        "url_for bazada shunday id borligini tekshirib, yo'q bo'lsa avtomatik 404 qaytaradi",
+        "Qo'lda yig'ilgan URL'ni Flask route'ga moslay olmaydi va doim 404 xatosi bilan javob beradi"
       ],
       "answer": 0,
       "why": "url_for endpoint nomi va argumentlardan url_map bo'yicha URL yasaydi. Yo'l bir joyda (route'da) o'zgartiriladi, hamma havolalar avtomatik yangilanadi."
@@ -81,10 +81,10 @@
     {
       "q": "Shablon `<p>{{ name }}</p>` render_template_string bilan chiziladi, name = \"<b>Ali</b>\". Javobda nima chiqadi?",
       "options": [
-        "<p><b>Ali</b></p> va Ali qalin ko'rinadi",
-        "<p>Ali</p> - teglar olib tashlanadi",
-        "Jinja xato beradi",
-        "<p>&lt;b&gt;Ali&lt;/b&gt;</p> va brauzer teglarni matn sifatida ko'rsatadi"
+        "<p><b>Ali</b></p> chiqadi va brauzerda Ali qalin ko'rinadi",
+        "<p>Ali</p> chiqadi, chunki Jinja teglarni olib tashlaydi",
+        "Jinja xato beradi, chunki qiymatda HTML teglari bo'lishi mumkin emas",
+        "<p>&lt;b&gt;Ali&lt;/b&gt;</p>, teglar matn bo'lib ko'rinadi"
       ],
       "answer": 3,
       "why": "render_template_string da autoescaping barcha satrlar uchun yoqilgan: < va > entity'ga almashtiriladi. Teglar o'chirilmaydi, balki xavfsiz matnga aylanadi."
@@ -92,10 +92,10 @@
     {
       "q": "Bola shablon `{% extends \"layout.html\" %}` bilan boshlanadi va `{% block main %}` dan tashqarida `<p>Izoh</p>` yozilgan. Bu paragraf natijada chiqadimi?",
       "options": [
-        "Ha, sahifa boshida",
-        "Yo'q: bola shablonda faqat bloklar ichidagi matn ishlatiladi, tuzilmani ota shablon belgilaydi",
-        "Ha, sahifa oxirida",
-        "Jinja sintaksis xatosi beradi"
+        "Ha, sahifa boshida: u ota shablondan oldin chiqariladi",
+        "Yo'q: bolada faqat bloklar ichi ishlatiladi",
+        "Ha, sahifa oxirida: u ota shablondan keyin qo'shiladi",
+        "Jinja blokdan tashqaridagi matn uchun sintaksis xatosi beradi"
       ],
       "answer": 1,
       "why": "extends bo'lgan shablonda ota shablon chiziladi va bola faqat bloklarni almashtiradi. Bloklardan tashqaridagi matn tashlab yuboriladi."
@@ -103,10 +103,10 @@
     {
       "q": "Jamoa a'zosi production serverni `flask run --debug` bilan ishga tushirmoqchi: \"Xatolarni brauzerda ko'rish qulay\". Asosiy e'tiroz qaysi?",
       "options": [
-        "Debug rejimida sahifalar sekinroq chiziladi",
-        "Debug rejimida Jinja autoescaping o'chadi",
-        "Interaktiv debugger brauzerdan ixtiyoriy Python kodini bajarishga imkon beradi, bu serverni to'liq egallash xavfi",
-        "Debug rejimida 404 sahifalari ishlamaydi"
+        "Debug rejimida har bir so'rovda kod qayta yuklanib, sayt sekinlashadi",
+        "Debug rejimida Jinja autoescaping o'chadi va sahifada XSS xavfi paydo bo'ladi",
+        "Debugger brauzerdan turib ixtiyoriy Python kodini bajarishga imkon beradi",
+        "Debug rejimida maxsus 404 sahifalari ishlamaydi va foydalanuvchi traceback ko'radi"
       ],
       "answer": 2,
       "why": "Flask hujjati ogohlantiradi: debugger PIN bilan himoyalangan bo'lsa ham, ixtiyoriy kod bajarish imkoniyati jiddiy xavf. Development server va debugger productionda ishlatilmaydi."

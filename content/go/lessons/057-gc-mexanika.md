@@ -19,47 +19,47 @@ quiz:
       - "Qayta yozilayotgan eski qiymat (`shade(*slot)`) belgilanadi, ya'ni obyekt kulrang bo'ladi va yo'qolmaydi"
       - "Barrier goroutine'ni to'xtatib, stack'ini qayta skanerlaydi"
     answer: 2
-    explain: "mbarrier.go pseudokodi: `shade(*slot)` eski qiymatni belgilaydi. Yuasa tipidagi bu qism obyektni heap'dan stack'ka 'yashirib' ko'chirish yo'lini yopadi. Birinchi variant barrier'ning bir yarmini unutadi. GC mark fazasini qayta boshlamaydi: izohga ko'ra stack bir marta skanerlanadi va qayta skanerlanmaydi."
+    explain: "mbarrier.go pseudokodi: `shade(*slot)` eski qiymatni belgilaydi. Yuasa tipidagi bu qism obyektni heap'dan stack'ka 'yashirib' ko'chirish yo'lini yopadi. Barrier faqat yangi qiymatni belgilaydi degan fikr uning bir yarmini unutadi. GC mark fazasini qayta boshlamaydi: izohga ko'ra stack bir marta skanerlanadi va qayta skanerlanmaydi."
   - q: "Kodda `t.ID = 7` (int maydon) va `t.Last = p` (ko'rsatkich maydoni) bor. Compiler chiqargan assembly'da (Go 1.24.7, amd64) nima farq qiladi?"
     options:
-      - "Ko'rsatkichni yozishdan oldin `runtime.writeBarrier` bayrog'i tekshiriladi va yoqilgan bo'lsa `runtime.gcWriteBarrier2` chaqiriladi; int yozish oddiy `MOVQ`"
-      - "Ikkalasida ham bir xil write barrier bor, chunki compiler turni hisobga olmaydi"
-      - "Int yozishda barrier bor, ko'rsatkichda yo'q"
-      - "Ikkalasida ham barrier yo'q: barrier faqat runtime paketining ichida ishlaydi"
+      - "Ko'rsatkich oldidan `runtime.writeBarrier` tekshiriladi, int esa oddiy `MOVQ`"
+      - "Ikkalasida ham bir xil write barrier chiqadi, chunki compiler maydon turini hisobga olmaydi"
+      - "Int yozishda barrier chaqiriladi, ko'rsatkich esa oddiy `MOVQ`, chunki GC uni keyin o'zi topadi"
+      - "Ikkalasida ham barrier chiqmaydi, chunki barrier faqat runtime paketining ichki kodida ishlaydi"
     answer: 0
     explain: "Darsdagi tajribada setID faqat `MOVQ BX, (AX)` ga aylandi, setLast esa `CMPL runtime.writeBarrier(SB), $0` va `CALL runtime.gcWriteBarrier2` oladi. Barrier faqat heap'ga ko'rsatkich yozishda kerak; mark fazasi tugaganda bayroq o'chiq va narx bitta tekshiruvga tushadi."
   - q: "Servis ichida GC fazasi davomida goroutine'lar sekinlashdi, `/cpu/classes/gc/mark/assist:cpu-seconds` esa katta. Bu nimani anglatadi?"
     options:
-      - "Fon GC worker'lari ishlamayapti, shuning uchun GC to'xtab qolgan"
-      - "GC to'xtash (STW) vaqti 100 ms dan oshgan"
-      - "Heap'ga ajratayotgan goroutine'larning o'zi mark ishining bir qismini bajarmoqda: ajratish tezligi fon worker'lar ulgura oladigan tezlikdan yuqori"
-      - "Write barrier o'chirilgan"
+      - "Fon GC worker'lari ishlamay qolgan, shuning uchun mark fazasi oldinga siljimay turibdi"
+      - "Mark boshidagi va oxiridagi STW to'xtashlari cho'zilib, goroutine'lar kutib qolmoqda"
+      - "Ajratayotgan goroutine'larning o'zlari mark ishining bir qismini bajarishmoqda"
+      - "Write barrier o'chirilgan, shuning uchun goroutine'lar heap'ni qayta skanerlamoqda"
     answer: 2
     explain: "mutator assist: mark paytida ko'p ajratayotgan goroutine ajratish hajmiga mutanosib mark ishi bajarishga majbur qilinadi. Fon worker'lar uchun maqsad CPU'ning 25 foizi (gcBackgroundUtilization), qolganini assist to'ldiradi. Assist STW emas: goroutine to'xtamaydi, balki o'z CPU vaqtini GC'ga sarflaydi. Darsdagi tajribada assist umumiy CPU'ning 43-44 foizini oldi."
   - q: "`runtime.GC()` ni 10 marta chaqirdingiz va `/sched/pauses/total/gc:seconds` gistogrammasidagi hisoblagich 20 ga o'sdi. Nega aynan 20?"
     options:
-      - "Gistogramma har siklni ikki marta sanaydi: boshida va oxirida"
-      - "GC har sikl uchun ikkita goroutine ishga tushiradi"
-      - "Tasodif: har bir sikl uchun to'xtashlar soni har xil"
-      - "Har sikl ikkita stop-the-world to'xtashga ega: sweep termination va mark termination; mark fazasining o'zi dastur bilan parallel"
+      - "Gistogramma har bir to'xtashni ikki marta sanaydi: uning boshlanishida va tugashida"
+      - "Har bir majburiy sikl ichida `runtime.GC()` yana bitta to'liq GC siklini ishga tushiradi"
+      - "Har siklda mark va sweep fazalari butunlay STW ostida bajariladi, ya'ni ikkita uzun to'xtash"
+      - "Har siklda ikkita STW to'xtash bor: sweep termination va mark termination bosqichlari"
     answer: 3
     explain: "mgc.go izohi: 1-qadam (sweep termination) va 3-qadam (mark termination) STW. Mark (2-qadam) va sweep (4-qadam) dastur bilan birga ishlaydi. Tajribada 10 majburiy sikl aynan 20 to'xtash berdi. Gistogrammada hisoblagich emas, paketlar (bucket) bor, shuning uchun jami to'xtashlar sonini olish uchun Counts yig'iladi."
   - q: "Quyidagi gctrace qatoridan nimani to'g'ri o'qish mumkin? `gc 6 @0.261s 32%: 0.081+89+0.20 ms clock, 0.16+109/42/0+0.41 ms cpu, 163->193->125 MB, 192 MB goal, 0 MB stacks, 0 MB globals, 2 P`"
     options:
-      - "GC 163 MB dan 125 MB gacha tozalagan, 193 MB goal"
-      - "GC boshlanganda heap 163 MB, tugaganda 193 MB, tirik qismi 125 MB edi; mark davomida 109 ms CPU vaqti assist'ga ketgan"
-      - "Dastur boshlanganidan beri vaqtning 32 foizi GC'da o'tgan; 89 ms davomida butun dastur to'xtab turgan"
-      - "125 MB - bu keyingi GC maqsadi"
+      - "GC heap'ni 163 MB dan 125 MB gacha tozalagan, 193 MB esa keyingi siklning goal qiymati"
+      - "Heap GC boshida 163 MB, oxirida 193 MB, tirik qismi 125 MB; assist'ga esa 109 ms CPU ketgan"
+      - "Vaqtning 32 foizi GC'da o'tgan; 89 ms davomida butun dastur STW holatida to'xtab turgan"
+      - "Heap 163 MB dan 193 MB gacha o'sgan, 125 MB esa keyingi GC ishga tushadigan goal qiymati"
     answer: 1
-    explain: "pkg runtime hujjati: #->#-># - heap GC boshida, oxirida va tirik hajm; cpu maydonida mark/scan assist/background/idle ga bo'lingan. 109 ms - assist. Birinchi variant maydonlarni chalkashtiradi. Uchinchisida 32 foiz to'g'ri, lekin 89 ms - concurrent mark'ning devor vaqti, STW emas (STW - birinchi va uchinchi son). To'rtinchisida goal - 192 MB."
+    explain: "pkg runtime hujjati: #->#-># - heap GC boshida, oxirida va tirik hajm; cpu maydoni mark/scan assist/background/idle ga bo'lingan, 109 ms - assist. 163 MB dan 125 MB gacha 'tozalash' degan o'qish maydonlarni chalkashtiradi. 32 foiz o'qishi to'g'ri, lekin 89 ms concurrent mark'ning devor vaqti, STW emas (STW - birinchi va uchinchi son). goal esa 192 MB, 125 MB yoki 193 MB emas."
   - q: "Nega scheduler va allocator kodida write barrier taqiqlangan, buning uchun `//go:nowritebarrierrec` direktivasi bor?"
     options:
-      - "Barrier sekin bo'lgani uchun faqat optimizatsiya maqsadida"
-      - "Barrier faqat unsafe.Pointer bilan ishlaydi"
-      - "Barrier faol P talab qiladi, scheduler kodi esa ko'pincha P siz ishlaydi; direktiva compiler'ga shunday funksiyada barrier chiqarilsa xato berishni buyuradi"
-      - "Direktiva faqat test uchun"
+      - "Barrier sekin ishlaydi, shuning uchun bu kodda u tezlik uchun olib tashlanadi"
+      - "Barrier faqat `unsafe.Pointer` yozuvlarida ishlaydi, bu kodda esa ular ko'p"
+      - "Barrier faol P talab qiladi, scheduler kodi esa ko'pincha P siz ishlayveradi"
+      - "Barrier stack'ni o'stirishi mumkin, direktiva esa uni jimgina o'chirib qo'yadi"
     answer: 2
-    explain: "HACKING.md: write barrier faol P talab qiladi (`getg().m.p != nil`), scheduler kodi esa ko'pincha P siz ishlaydi; `go:nowritebarrierrec` chaqiruvlar zanjiri bo'ylab barrier bor-yo'qligini tekshiradi. Direktiva barrier chiqarilishini to'xtatmaydi, faqat tasdiqlaydi. Birinchi variant (tezlik) hujjatdagi sabab emas; direktiva unsafe.Pointer bilan bog'liq emas va test uchun ham emas."
+    explain: "HACKING.md: write barrier faol P talab qiladi (`getg().m.p != nil`), scheduler kodi esa ko'pincha P siz ishlaydi; `go:nowritebarrierrec` chaqiruvlar zanjiri bo'ylab barrier bor-yo'qligini tekshiradi va topilsa compiler xato beradi. Direktiva barrier chiqarilishini to'xtatmaydi, faqat tasdiqlaydi. Tezlik hujjatdagi sabab emas; barrier faqat unsafe.Pointer bilan bog'liq ham emas."
 task:
   title: "GC oynasini o'lchaydigan yordamchi"
   prompt: |

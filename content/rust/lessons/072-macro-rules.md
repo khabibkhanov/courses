@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Quyidagi makros berilgan:\n\n```rust\nmacro_rules! square {\n    ($x:expr) => {\n        $x * $x\n    };\n}\n```\n`square!(1 + 2)` ning qiymati nima?"
     options:
-      - "Kompilyatsiya xatosi: `+` belgisi fragment ichida bo'lishi mumkin emas"
-      - "5: matn almashtiriladi va `1 + 2 * 1 + 2` bo'ladi"
-      - "9: `$x:expr` to'liq ifoda sifatida saqlanadi, ya'ni `(1 + 2) * (1 + 2)` kabi guruhlanadi"
-      - "3: makros faqat birinchi tokenni oladi"
+      - "Kompilyatsiya xatosi: `expr` fragment'iga `+` qatnashgan ifoda berib bo'lmaydi"
+      - "5: makros matnni almashtiradi va natijada `1 + 2 * 1 + 2` hisoblanadi"
+      - "9: `$x:expr` bir butun ifoda bo'lib qoladi, ya'ni `(1 + 2) * (1 + 2)` kabi"
+      - "3: `$x:expr` faqat birinchi tokenni (`1`) oladi, `+ 2` tashlab yuboriladi"
     answer: 2
     explain: "Rust makrosi matn emas, token daraxti bilan ishlaydi: `expr` fragmenti parse qilingan ifoda sifatida bir butun qoladi. C preprocessor'ida `#define SQ(x) x*x` shu chaqiruvda 5 beradi; Rust'da bu muammo yo'q va 9 chiqadi."
   - q: "`with_default_speed!(speed * 2.0)` kompilyatsiya bo'lmadi: `cannot find value 'speed' in this scope`. Makros ichida `let speed = 60.0;` yozilgan edi. Sabab va to'g'ri yechim qaysi?"
     options:
-      - "`#[macro_use]` yetishmayapti"
-      - "Makros ichida `let` ishlatib bo'lmaydi; `const` ishlatish kerak"
-      - "Nom `speed` so'z sifatida band; boshqa nom tanlash kerak"
-      - "Hygiene: makros ichida e'lon qilingan lokal o'zgaruvchi chaqiruvchi koddan ko'rinmaydi. Yechim: nomni makrosga argument (`$speed:ident`) sifatida berish"
+      - "`#[macro_use]` yetishmaydi: usiz makros ichidagi nomlar tashqariga eksport qilinmaydi"
+      - "Makros ichida `let` ishlamaydi, qiymat chaqiruvchiga ko'rinishi uchun `const` kerak"
+      - "`speed` makroslar uchun band so'z, ichki va tashqi nomni boshqacha tanlash kerak"
+      - "Hygiene: ichki `let` chaqiruvchiga ko'rinmaydi; yechim: nomni `$speed:ident` qilib berish"
     answer: 3
-    explain: "macro_rules! hygiene'i lokal o'zgaruvchi va label'larni ta'rif joyidan izlaydi, shuning uchun makros ichidagi `speed` va chaqiruvchi koddagi `speed` turli narsalar. Chaqiruvchi nomni o'zi bersa (`$speed:ident`), u chaqiruvchi tomonidan keladi va ikkala joyda ham bir xil ko'rinadi."
+    explain: "macro_rules! hygiene'i lokal o'zgaruvchi va label'larni ta'rif joyidan izlaydi, shuning uchun makros ichida e'lon qilingan `speed` va chaqiruvchi koddagi `speed` turli narsalar. Chaqiruvchi nomni o'zi bersa (`$speed:ident`), u chaqiruvchi tomonidan keladi va ikkala joyda ham bir xil ko'rinadi."
   - q: "Makrosda ikki qoida bor: avval `($e:expr)`, keyin `($name:ident +)`. `add_or_name!(speed +)` chaqirilsa nima bo'ladi?"
     options:
-      - "Kompilyatsiya xatosi `expected expression, found end of macro arguments`: `expr` parseri `speed +` ni o'qishni boshlagach, xato qilganda orqaga qaytmaydi va keyingi qoidani sinamaydi"
-      - "Ikkinchi qoida mos keladi va ishlaydi"
-      - "Ikkala qoida ham ishlaydi va ikki marta kengayadi"
-      - "Kompilyator `+` ni tashlab yuboradi va birinchi qoidani qo'llaydi"
+      - "Xato: `expr` parseri o'qishni boshlagach, orqaga qaytib keyingi qoidani sinamaydi"
+      - "Birinchi qoida mos kelmagani uchun makros orqaga qaytadi va ikkinchi qoida muvaffaqiyatli ishlaydi"
+      - "Ikkala qoida ham qisman mos keladi, shuning uchun makros ikki marta, ketma-ket kengaytiriladi"
+      - "`expr` parseri oxiridagi ortiqcha `+` belgisini tashlab yuboradi va birinchi qoida qo'llanadi"
     answer: 0
-    explain: "Fragment parseri token iste'mol qilishni boshlagach, to'xtay olmaydi va orqaga qaytmaydi (tlborm). Shuning uchun aniqroq va tor qoidalarni oldin, `$e:expr` kabi hamma narsani yutadigan qoidalarni oxirida yozing."
+    explain: "Fragment parseri token iste'mol qilishni boshlagach, to'xtay olmaydi va orqaga qaytmaydi (tlborm): `expected expression, found end of macro arguments` xatosi chiqadi. Shuning uchun aniqroq va tor qoidalarni oldin, `$e:expr` kabi hamma narsani yutadigan qoidalarni oxirida yozing."
   - q: "Nega `($value:expr $unit:ty) => { ... }` matcher'i kompilyatsiya xatosi beradi?"
     options:
-      - "`ty` fragment'i faqat funksiya imzosida ishlatiladi"
-      - "`expr` fragment'idan keyin faqat `=>`, `,` yoki `;` kelishi mumkin (follow-set qoidasi); `expr` va `ty` o'rtasiga vergul qo'yish kerak"
-      - "Metavariable nomlari bir xil harfdan boshlanmasligi kerak"
-      - "Bir matcher'da ikkita fragment bo'lishi mumkin emas"
+      - "`ty` fragment'i faqat funksiya imzosida ishlaydi, macro_rules matcher'ida uni yozib bo'lmaydi"
+      - "Follow-set qoidasi: `expr` dan keyin faqat `=>`, `,` yoki `;` kelishi mumkin"
+      - "`$value` va `$unit` orasida takrorlash `$(...)*` bo'lmagani uchun matcher to'liq hisoblanmaydi"
+      - "Bitta matcher'da ikki xil turdagi fragment specifier'ni birga ishlatishga til ruxsat bermaydi"
     answer: 1
-    explain: "Reference: `expr` va `stmt` faqat `=>`, `,` yoki `;` bilan davom etishi mumkin. Bu cheklov kelajakdagi sintaksis o'zgarishlari bilan mavjud makroslar buzilmasligi uchun; real xato: `$value:expr is followed by $unit:ty, which is not allowed for expr fragments`."
+    explain: "Reference: `expr` va `stmt` faqat `=>`, `,` yoki `;` bilan davom etishi mumkin, shuning uchun `expr` va `ty` o'rtasiga vergul qo'yish kerak. Bu cheklov kelajakdagi sintaksis o'zgarishlari bilan mavjud makroslar buzilmasligi uchun; real xato: `$value:expr is followed by $unit:ty, which is not allowed for expr fragments`."
   - q: "Quyidagi makros chaqiruvi `example!(const { 1 + 1 })` Rust 2021 da \"ikkinchi qoida\", 2024 da \"birinchi qoida\" chiqaradi (birinchi qoida `$e:expr`, ikkinchisi `const $e:expr`). Sabab nima?"
     options:
-      - "2024 da makros qoidalari teskari tartibda tekshiriladi"
-      - "Kompilyator versiyasi har xil, edition bilan bog'liq emas"
-      - "`const` kalit so'zi 2024 da olib tashlangan"
-      - "2024 edition'da `expr` fragment'i `const { ... }` bloki va `_` ifodasini ham qabul qiladi; eski xulq `expr_2021` bilan saqlanadi"
+      - "2024 edition'da makros qoidalari teskari tartibda, ya'ni oxirgisidan boshlab tekshiriladi"
+      - "Edition'ning aloqasi yo'q: farq kompilyatorning turli versiyasi ishlatilganidan kelib chiqqan"
+      - "2024 da `const` literal token bo'lib mos kelmay qoldi, shuning uchun ikkinchi qoida o'chadi"
+      - "2024 da `expr` fragment'i `const { ... }` blokini va `_` ni ham qabul qiladi"
     answer: 3
-    explain: "Reference: 2024 dan oldin `expr` yuqori darajada UnderscoreExpression va ConstBlockExpression ni qabul qilmasdi. Mavjud makroslarni buzmaslik uchun `expr_2021` fragment specifier'i qoldirilgan."
+    explain: "Reference: 2024 dan oldin `expr` yuqori darajada UnderscoreExpression va ConstBlockExpression ni qabul qilmasdi. Mavjud makroslarni buzmaslik uchun eski xulq `expr_2021` fragment specifier'ida saqlab qolingan."
   - q: "Fayl boshida `fn main() { println!(\"{}\", twice!(21)); }` va faylning pastida `macro_rules! twice { ... }` yozilgan. Natija?"
     options:
-      - "Ishlaydi: Rust funksiya kabi makrosni ham keyinroq e'lon qilishga ruxsat beradi"
-      - "Xato `cannot find macro 'twice' in this scope`: `macro_rules!` textual scope'ga ega va faqat ta'rifdan keyingi kod makrosni ko'radi"
-      - "Ogohlantirish beradi, lekin kompilyatsiya bo'ladi"
-      - "Ishlaydi, lekin faqat `#[macro_export]` bilan"
+      - "Ishlaydi: funksiyalar kabi makroslarni ham faylning istalgan joyida e'lon qilsa bo'ladi"
+      - "Xato: `macro_rules!` textual scope'ga ega, shuning uchun uni faqat ta'rifdan keyingi kod ko'radi"
+      - "Ogohlantirish beradi, lekin kompilyator makrosni oldindan yig'ib, dasturni baribir ishga tushiradi"
+      - "Xato; makrosni joyida qoldirib, `pub macro_rules!` deb yozilsa, `twice!(21)` ishlay boshlaydi"
     answer: 1
-    explain: "Textual scope `let` ga o'xshash: makros ta'rifdan keyin, o'z modulining oxirigacha ko'rinadi. Shuning uchun makroslarni fayl yoki modul boshida e'lon qiling. Modullar orasida esa `#[macro_use]` yoki `#[macro_export]` va path orqali chaqirish ishlatiladi."
+    explain: "Textual scope `let` ga o'xshash: makros ta'rifdan keyin, o'z modulining oxirigacha ko'rinadi (aks holda `cannot find macro 'twice' in this scope`). Shuning uchun makroslarni fayl yoki modul boshida e'lon qiling. Modullar orasida esa `#[macro_use]` yoki `#[macro_export]` va path orqali chaqirish ishlatiladi."
 task:
   title: "string_vec! va count! makroslarini yozing"
   prompt: |

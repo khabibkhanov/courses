@@ -1,0 +1,65 @@
+- term: IDPS
+  aliases: [intrusion detection and prevention system]
+  uz: "Tarmoq yoki host hodisalarini kuzatib, tajovuz belgilarini aniqlaydigan va ba'zan to'sadigan tizim (NIST SP 800-94). Signature, anomaly va protokol tahliliga tayanadi."
+  course: offensive
+  lesson: 23
+- term: signature-based
+  uz: "Kuzatilgan hodisani ma'lum tahdid naqshi bilan solishtiradigan aniqlash usuli. Ma'lum narsani yaxshi ushlaydi, yangi variantni o'tkazib yuborishi mumkin."
+  course: offensive
+  lesson: 23
+- term: timing shabloni
+  aliases: [timing shablonlari, Timing shablonlari]
+  uz: "Skaner tezligi va probe'lar orasidagi kutishni bitta nom bilan belgilaydigan tayyor sozlama (Nmap'da T0 dan T5 gacha)."
+  course: offensive
+  lesson: 23
+- term: TLS inventarizatsiyasi
+  aliases: [TLS inventari]
+  uz: "Barcha TLS endpoint'lari bo'yicha protokol versiyalari, shifr to'plamlari, sertifikat, muddat va egasi ro'yxati."
+  course: offensive
+  lesson: 24
+- term: Subject Alternative Name
+  uz: "Sertifikat qaysi nomlar va manzillar uchun berilganini ko'rsatadigan SAN kengaytmasi. Mijoz so'ralgan nomni shu ro'yxatdan tekshiradi."
+  course: offensive
+  lesson: 24
+- term: RSA key transport
+  uz: "Sessiya sirini server ochiq RSA kaliti bilan shifrlab yuborish usuli. Forward secrecy bermaydi, TLS 1.3 da olib tashlangan."
+  course: offensive
+  lesson: 24
+- term: SMB signing
+  uz: "SMB xabarlariga sessiya kaliti bilan imzo qo'yish. Yo'lda o'zgartirish va relay'ga qarshi himoya."
+  course: offensive
+  lesson: 25
+- term: community string
+  uz: "SNMPv1 va v2c da kirishni ajratadigan, ochiq matnda uzatiladigan satr. public eng ko'p uchraydigan default."
+  course: offensive
+  lesson: 25
+- term: User-based Security Model
+  aliases: [USM]
+  uz: "SNMPv3 ning foydalanuvchiga asoslangan xavfsizlik modeli (RFC 3414): xabar yaxlitligi, autentifikatsiya va ixtiyoriy shifrlash."
+  course: offensive
+  lesson: 25
+- term: pg_hba.conf
+  uz: "PostgreSQL'da kim, qaysi manzildan, qaysi database'ga va qaysi usul bilan ulana olishini belgilaydigan fayl. Birinchi mos kelgan qator ishlaydi."
+  course: offensive
+  lesson: 26
+- term: protected mode
+  uz: "Redis default sozlama va parolsiz ishga tushganda faqat loopback mijozlariga javob beradigan himoya holati."
+  course: offensive
+  lesson: 26
+- term: CWE-306
+  uz: "Kritik funksionallik uchun autentifikatsiya yo'qligi zaifligi sinfi."
+  course: offensive
+  lesson: 26
+- term: dual-stack
+  aliases: [Ikki stekli, ikki stekli]
+  uz: "Host yoki tarmoqda IPv4 va IPv6 ning bir vaqtda ishlashi. Har manzil oilasi alohida hujum yuzasi."
+  course: offensive
+  lesson: 27
+- term: EUI-64
+  uz: "Interfeysning MAC manzilidan IPv6 identifikator yasash usuli. Bashoratli bo'lgani uchun manzilni topishni yengillashtiradi."
+  course: offensive
+  lesson: 27
+- term: Router Advertisement
+  uz: "Router o'zi va prefiks haqida e'lon qiladigan ICMPv6 xabari (turi 134). Soxtasi segmentdagi yo'lni buzishi mumkin."
+  course: offensive
+  lesson: 27

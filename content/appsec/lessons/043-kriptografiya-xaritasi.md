@@ -16,10 +16,10 @@ sources:
 quiz:
   - q: "Jamoa mijoz tokenini 'shifrlash' uchun maxfiy so'zni takrorlab XOR qiladigan o'z funksiyasini yozdi. Hujumchi o'zining qonuniy tokenini va uning formatini biladi. Nima uchun bu sxema sinadi?"
     options:
-      - "XOR sekin ishlaydi, shuning uchun tokenlar eskirib qoladi"
-      - "Hujumchi serverning xotirasini o'qishi shart"
-      - "Base64 kodlash tokenni qisqartirib yuboradi"
-      - "Ma'lum ochiq matn va shifrmatndan kalit oqimi tiklanadi va istalgan matn uchun token yasash mumkin"
+      - "XOR amali sekin, shuning uchun tokenni urinib topishga vaqt yetadi"
+      - "XOR natijasini faqat server xotirasidagi kalitni o'qigan hujumchi buza oladi"
+      - "Base64 kodlash tokendagi takrorlarni ochib, uni qisqartirib yuboradi"
+      - "Ochiq matn va shifrmatndan kalit tiklanib, istalgan matnga token yasaladi"
     answer: 3
     explain: "Shifrmatn XOR ochiq matn kalit oqimini beradi; kalit qisqa va takrorlanadi, shuning uchun hujumchi uni to'liq tiklaydi. Tezlik, base64 va xotira bilan bog'liq emas: zaiflik sxemaning o'zida."
   - q: "Quyidagi talablardan qaysi biri uchun AEAD (masalan AES-GCM) to'g'ri primitive?"
@@ -32,36 +32,36 @@ quiz:
     explain: "Maxfiylik va yaxlitlikni birga beradigan primitive AEAD. Parol uchun sekin parol hash funksiyasi, shifrlashsiz yaxlitlik uchun MAC (HMAC), tasodifiy qiymat uchun CSPRNG kerak."
   - q: "Kod ichida `createHash(\"md5\").update(password).digest(\"hex\")` bor. ASVS 5.0 Appendix C bo'yicha bu qanday baholanadi?"
     options:
-      - "Approved: MD5 tez va ishonchli"
-      - "Legacy: faqat eski tizimlar bilan moslik uchun ruxsat etiladi"
-      - "Disallowed: MD5 hech qanday kriptografik maqsadda ishlatilmaydi, parol uchun esa parol hash funksiyasi kerak"
-      - "Faqat salt qo'shilsa approved bo'ladi"
+      - "Approved: MD5 tez va natijasi qaytarilmaydi, parol uchun yaraydi"
+      - "Legacy: eski tizimlar bilan moslik uchun hali ruxsat etiladi"
+      - "Disallowed: MD5 hech qanday kriptografik maqsadda ishlatilmaydi"
+      - "Shartli approved: har parolga alohida salt qo'shilsa, yetarli"
     answer: 2
     explain: "ASVS MD5ni disallowed deb belgilaydi (V11.4.1). Salt MD5 ni parol hash funksiyasiga aylantirmaydi: parol uchun Argon2id, scrypt, bcrypt yoki PBKDF2 kabi sekin funksiya kerak (V11.4.2)."
   - q: "Jamoa AES-GCM ishlatadi va 'kriptografiya tayyor' deb hisoblaydi. Kalit repozitoriyga commit qilingan. Qaysi xulosa to'g'ri?"
     options:
-      - "Kalit oshkor bo'lgani uchun shifrlash maxfiylik bermaydi: kriptografik nazorat algoritm va kalit boshqaruvidan iborat"
-      - "Algoritm to'g'ri tanlangan, shuning uchun xavf yo'q"
-      - "GCM kalit oshkor bo'lsa ham yaxlitlikni saqlaydi"
-      - "Faqat kalit uzunligi 256 bit bo'lsa muammo yo'q"
+      - "Kalit oshkor, demak shifrlash maxfiylik bermaydi"
+      - "Algoritm to'g'ri tanlangan, shuning uchun real xavf yo'q"
+      - "GCM kalit oshkor bo'lsa ham yaxlitlikni saqlab qoladi"
+      - "Kalit 256 bit bo'lsa, repozitoriyda tursa ham muammo yo'q"
     answer: 0
-    explain: "Kalitni bilgan kishi ma'lumotni ochadi va yangisini yasaydi. OWASP A04 kalitlarning repozitoriyga tushishini alohida tekshiriladigan nuqta sifatida sanaydi. Uzunlik oshkor kalitni tuzatmaydi."
+    explain: "Kalitni bilgan kishi ma'lumotni ochadi va yangisini yasaydi: kriptografik nazorat algoritm va kalit boshqaruvidan iborat. OWASP A04 kalitlarning repozitoriyga tushishini alohida tekshiriladigan nuqta sifatida sanaydi. Uzunlik oshkor kalitni tuzatmaydi."
   - q: "ASVS 11.2.2 'crypto agility' talabi amaliyotda nimani anglatadi?"
     options:
-      - "Har deploy'da algoritmni tasodifiy almashtirish"
-      - "Bir vaqtda uch xil algoritm ishlatish"
-      - "Algoritm, kalit uzunligi va parametrlarni kodni qayta yozmay almashtira olish, kalitlarni almashtirib ma'lumotni qayta shifrlay olish"
-      - "Faqat eng yangi, hali sinalmagan algoritmlarni tanlash"
+      - "Har deploy'da algoritmni ro'yxatdan tasodifiy tanlab almashtirib turish"
+      - "Har bir yozuvni bir vaqtda uch xil algoritm bilan ketma-ket shifrlash"
+      - "Algoritm va kalitlarni kodni qayta yozmasdan almashtira olish imkoni"
+      - "Doim eng yangi e'lon qilingan, hali sinalmagan algoritmni tanlash"
     answer: 2
-    explain: "Agility - almashtirish imkoniyati: primitive bitta joyda, shifrmatn versiya belgisi bilan saqlanadi. Tasodifiy almashtirish ham, sinalmagan algoritm ham xavfsizlikni oshirmaydi."
+    explain: "Agility almashtirish imkoniyatini anglatadi: algoritm, kalit uzunligi va parametrlar almashtiriladi, kalitlar yangilanib, ma'lumot qayta shifrlanadi. Buning uchun primitive bitta joyda turadi va shifrmatn versiya belgisi bilan saqlanadi. Tasodifiy almashtirish ham, sinalmagan algoritm ham xavfsizlikni oshirmaydi."
   - q: "Telemetriya eksporti uchun kalit: `const seed = Date.now(); const key = hash(String(seed))`. Nima uchun bu kalit yaroqsiz?"
     options:
-      - "Hash funksiyasi kalit uchun ishlatilmaydi"
-      - "Date.now() millisekund bo'yicha sanaladigan kichik oraliqdan qiymat beradi, hujumchi urinib topadi; kalit CSPRNG'dan kelishi kerak"
-      - "Date.now() faqat brauzerda ishlaydi"
-      - "Kalit uzunligi doim 32 bit chiqadi"
+      - "Hash natijasi kalit bo'la olmaydi: undan shifrlash kalitini olish taqiqlangan"
+      - "Vaqt qiymatini taxmin qilish mumkin, kalit esa CSPRNG'dan kelishi kerak"
+      - "`Date.now()` serverda bir xil qiymat qaytaradi, shuning uchun kalit takrorlanadi"
+      - "`Date.now()` 32 bitli son, shuning uchun kalit ham 32 bit chiqadi"
     answer: 1
-    explain: "Vaqt taxmin qilinadigan qiymat: kalit makoni amalda sanashga yetadigan darajada kichik. OWASP A04 past entropiyali yoki bashorat qilinadigan manbalarni (CWE-331, CWE-338) alohida zaiflik sifatida sanaydi. Kalit CSPRNG'dan olinadi (49-dars)."
+    explain: "Date.now() millisekund bo'yicha sanaladigan kichik oraliqdan qiymat beradi, hujumchi urinib topadi. OWASP A04 past entropiyali yoki bashorat qilinadigan manbalarni (CWE-331, CWE-338) alohida zaiflik sifatida sanaydi. Kalit CSPRNG'dan olinadi (49-dars)."
 task:
   title: "Kriptografik inventar: approved, legacy, disallowed"
   prompt: |

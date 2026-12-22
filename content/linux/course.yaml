@@ -1,0 +1,190 @@
+slug: linux
+title: Linux va operatsion tizimlar
+subtitle: Jarayon, scheduler, virtual xotira, fayl tizimi va konteyner ostidagi kernel mexanizmlarigacha - 112 darslik kurs
+description: >-
+  Backend dasturchi uchun Linux va operatsion tizimlar kursi: shell va buyruq qatori, jarayonlar (fork, exec, wait, zombie,
+  thread), CPU scheduling (round robin, MLFQ, CFS, EEVDF, cgroup throttling), virtual xotira (page table, TLB, page fault,
+  mmap, copy-on-write, malloc, page cache, OOM killer), sinxronizatsiya (race, atomic, futex, deadlock), signal va IPC, fayl
+  tizimlari (inode, VFS, ext4, journaling, fsync), I/O (epoll, io_uring), xavfsizlik (permission, capabilities, seccomp),
+  konteynerlar ostidagi namespace va cgroup'lar, systemd, performance va debugging (strace, perf, eBPF). Har darsda brauzerning
+  o'zida laboratoriya: kernel, scheduler, xotira va fayl tizimining deterministik modellarida mexanizmni o'z ko'zingiz bilan
+  ko'rasiz, haqiqiy ELF va /proc fayllarini bayt-bayt o'qiysiz. Asosiy manbalar: Linux kernel hujjatlari, man-pages,
+  Arpaci-Dusseau "Operating Systems: Three Easy Pieces", Kerrisk "The Linux Programming Interface", Gregg "Systems Performance".
+audience: "Linux serverga SSH qilgan, docker run va kubectl ishlatgan, Node.js (yoki boshqa til) bilan backend yozgan, lekin jarayon, xotira, fayl tizimi va konteyner ostida nima bo'layotganini tizimli o'rganmagan dasturchilar uchun. CS50 kursining xotira va C darslaridan keyingi chuqurlashuv."
+order: 10
+color: "#B45309"
+category: asoslar
+level: orta
+format: clean-code
+passScore: 1
+library:
+  - { title: "Operating Systems: Three Easy Pieces", by: "Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau", href: "https://pages.cs.wisc.edu/~remzi/OSTEP/" }
+  - { title: "The Linux Programming Interface", by: "Michael Kerrisk", href: "https://man7.org/tlpi/" }
+  - { title: "Systems Performance, 2nd Edition", by: "Brendan Gregg", href: "https://www.brendangregg.com/systems-performance-2nd-edition-book.html" }
+  - { title: "Linux man-pages", by: "Michael Kerrisk va boshqalar", href: "https://man7.org/linux/man-pages/" }
+  - { title: "The Linux Kernel documentation", by: "The Linux kernel development community", href: "https://docs.kernel.org/" }
+modules:
+  - n: 1
+    title: "Asoslar va laboratoriya"
+    goal: "OS nima, kernel va user space, CPU rejimlari, system call, boot, terminal va hujjatlar"
+    lessons:
+      - { n: 1, slug: os-nima, title: "Kurs, laboratoriya va operatsion tizim nima: kernel va user space", sources: [ostep, tlpi, love-lkd] }
+      - { n: 2, slug: linux-tuzilishi, title: "Linux tuzilishi: kernel, distributiv, GNU va versiyalar", sources: [k-howto, k-process, love-lkd] }
+      - { n: 3, slug: cpu-rejimlari, title: "CPU rejimlari: user mode, kernel mode, interrupt va exception", sources: [intel-sdm, k-entry, k-irq, ostep] }
+      - { n: 4, slug: system-call, title: "System call: syscall instruktsiyasi, vDSO va strace", sources: [man-syscall, man-syscalls, man-vdso, strace-man, k-syscall-table] }
+      - { n: 5, slug: boot, title: "Boot jarayoni: UEFI, bootloader, kernel, initramfs va PID 1", sources: [man-boot, man-bootup, k-initramfs, k-x86-boot, uefi-spec] }
+      - { n: 6, slug: terminal, title: "Terminal, TTY, PTY va shell buyruqni qanday bajaradi", sources: [man-pty, tlpi, bash-manual] }
+      - { n: 7, slug: hujjatlar, title: "Hujjatlar va interfeyslar: man bo'limlari, /proc, /sys", sources: [man-man-pages, man-proc, k-sysfs, k-sysfs-rules] }
+  - n: 2
+    title: "Shell va buyruq qatori"
+    goal: "Fayl ierarxiyasi, fd va redirect, pipe va filtrlar, bash skriptlar, job control va paketlar"
+    lessons:
+      - { n: 8, slug: fhs, title: "Fayl ierarxiyasi (FHS) va \"hamma narsa fayl\"", sources: [fhs, man-hier, k-devices] }
+      - { n: 9, slug: fd-redirect, title: "File descriptor, stdin/stdout/stderr va redirect", sources: [man-open, man-dup, bash-manual, tlpi] }
+      - { n: 10, slug: pipe-filtrlar, title: "Pipe va filtrlar: grep, sort, uniq, cut, xargs", sources: [gnu-grep, coreutils, findutils, man-pipe7] }
+      - { n: 11, slug: sed-awk, title: "sed va awk", sources: [gnu-sed, gawk, posix] }
+      - { n: 12, slug: bash-expansion, title: "Bash: o'zgaruvchilar, quoting va expansion tartibi", sources: [bash-manual, posix] }
+      - { n: 13, slug: bash-skript, title: "Bash skript: exit code, shartlar, sikl, funksiya va set -euo pipefail", sources: [bash-manual, posix] }
+      - { n: 14, slug: environment, title: "Environment, PATH va shell start fayllari", sources: [man-environ, man-execve, bash-manual] }
+      - { n: 15, slug: job-control, title: "Job control: fg, bg, nohup va tmux", sources: [bash-manual, man-setpgid, tmux-man, tlpi] }
+      - { n: 16, slug: paketlar, title: "Paketlar: apt, dpkg, repository va dependency", sources: [debian-apt, debian-dpkg, debian-handbook] }
+  - n: 3
+    title: "Jarayonlar"
+    goal: "Jarayon modeli: fork/exec/wait, holatlar, zombie, thread, session, /proc, ELF, dinamik linking va limitlar"
+    lessons:
+      - { n: 17, slug: jarayon, title: "Jarayon nima: task_struct, PID va address space", sources: [ostep, love-lkd, man-credentials] }
+      - { n: 18, slug: fork-exec-wait, title: "fork, exec va wait", sources: [man-fork, man-execve, man-wait, man-posix-spawn, ostep] }
+      - { n: 19, slug: holatlar, title: "Jarayon holatlari: R, S, D, Z, T; ps va top", sources: [man-ps, man-top, man-proc-pid-stat, k-proc] }
+      - { n: 20, slug: zombie-orphan, title: "Zombie, orphan va PID 1 (konteynerda tini)", sources: [man-wait, man-pid-namespaces, tini, man-prctl] }
+      - { n: 21, slug: threadlar, title: "Thread'lar: clone, NPTL va Node.js libuv threadpool", sources: [man-clone, man-pthreads, libuv-threadpool, libuv-design] }
+      - { n: 22, slug: session, title: "Session, process group va controlling terminal", sources: [man-setsid, man-setpgid, man-credentials, tlpi] }
+      - { n: 23, slug: proc-pid, title: "/proc/<pid>: jarayonni ichidan ko'rish", sources: [man-proc, man-proc-pid-status, man-proc-pid-maps, k-proc] }
+      - { n: 24, slug: elf, title: "ELF format va dastur yuklanishi", sources: [man-elf, elf-spec, x86-64-abi, man-execve] }
+      - { n: 25, slug: dinamik-linking, title: "Dinamik linking: ld.so, shared library va LD_PRELOAD", sources: [man-ld-so, man-ldd, man-ldconfig, drepper-dso, man-dlopen] }
+      - { n: 26, slug: rlimit, title: "Resource limitlar: ulimit, RLIMIT_NOFILE va EMFILE", sources: [man-getrlimit, man-prlimit, limits-conf, man-systemd-exec] }
+  - n: 4
+    title: "CPU scheduling"
+    goal: "Scheduler qanday qaror qiladi: klassik algoritmlar, CFS va EEVDF, ko'p yadro, context switch, metrikalar va cgroup throttling"
+    lessons:
+      - { n: 27, slug: scheduling-metrikalar, title: "Scheduling maqsadlari va metrikalar: FIFO va SJF", sources: [ostep, man-sched] }
+      - { n: 28, slug: rr-mlfq, title: "Round robin, time slice va MLFQ", sources: [ostep, man-sched] }
+      - { n: 29, slug: nice-priority, title: "nice, priority va real-time siyosatlar", sources: [man-sched, man-chrt, k-sched-nice, k-sched-rt, k-sched-deadline] }
+      - { n: 30, slug: cfs, title: "CFS: vruntime va red-black tree", sources: [k-cfs, k-sched-core, love-lkd] }
+      - { n: 31, slug: eevdf, title: "EEVDF: Linux'ning hozirgi scheduler'i", sources: [k-eevdf, eevdf-paper, k-sched-fair, man-sched-setattr] }
+      - { n: 32, slug: kop-yadro, title: "Ko'p yadro: load balancing, affinity va NUMA", sources: [k-sched-domains, man-sched-setaffinity, man-taskset, ostep] }
+      - { n: 33, slug: context-switch, title: "Context switch, interrupt, softirq va preemption", sources: [love-lkd, k-irq, k-workqueue, gregg-sysperf] }
+      - { n: 34, slug: load-average, title: "Load average va CPU metrikalari: us, sy, wa, si, st", sources: [man-proc-loadavg, man-uptime, man-vmstat, k-psi, gregg-sysperf] }
+      - { n: 35, slug: cpu-cgroup, title: "CPU cgroup va throttling: cpu.max va Kubernetes limitlari", sources: [k-cgroup-v2, k-sched-bwc, k8s-resources] }
+  - n: 5
+    title: "Xotira"
+    goal: "Virtual memory: address space, page table, TLB, page fault, mmap, COW, malloc, kernel allocator, page cache, replacement, swap, OOM va metrikalar"
+    lessons:
+      - { n: 36, slug: address-space, title: "Address space: text, data, heap, stack va mmap hududlari", sources: [man-proc-pid-maps, k-x86-64-mm, ostep, k-process-addrs] }
+      - { n: 37, slug: virtual-memory, title: "Virtual memory: page, frame va nega kerak", sources: [ostep, k-mm-concepts, drepper-memory] }
+      - { n: 38, slug: page-table, title: "Page table: x86-64 da ko'p darajali tarjima", sources: [k-page-tables, intel-sdm, k-5level, ostep] }
+      - { n: 39, slug: tlb-huge-pages, title: "TLB va huge pages (THP)", sources: [k-thp, k-hugetlb, drepper-memory, ostep] }
+      - { n: 40, slug: page-fault, title: "Page fault: demand paging, minor va major", sources: [k-mm-concepts, man-proc-pid-stat, ostep, man-getrlimit] }
+      - { n: 41, slug: mmap, title: "mmap: file-backed va anonymous xotira", sources: [man-mmap, man-madvise, tlpi] }
+      - { n: 42, slug: copy-on-write, title: "Copy-on-write va fork narxi", sources: [man-fork, man-vfork, man-posix-spawn, ostep] }
+      - { n: 43, slug: malloc, title: "malloc ichida: brk, mmap, arena va fragmentation", sources: [glibc-malloc, man-malloc, man-mallopt, man-brk, ostep] }
+      - { n: 44, slug: buddy-slab, title: "Kernel allocator: buddy va slab", sources: [k-memory-allocation, k-physical-memory, man-slabtop, love-lkd] }
+      - { n: 45, slug: page-cache, title: "Page cache, dirty page va writeback", sources: [k-page-cache, k-sysctl-vm, man-proc-meminfo] }
+      - { n: 46, slug: page-replacement, title: "Page replacement: LRU, Clock, Linux LRU ro'yxatlari va MGLRU", sources: [ostep, k-mglru, k-mm-concepts] }
+      - { n: 47, slug: swap, title: "Swap, zram va swappiness", sources: [k-sysctl-vm, k-zram, k-zswap, man-swapon] }
+      - { n: 48, slug: oom, title: "Overcommit va OOM killer", sources: [k-overcommit, k-oom-kill, man-proc, k-sysctl-vm] }
+      - { n: 49, slug: xotira-metrikalari, title: "Xotira metrikalari: RSS, PSS, /proc/meminfo va \"available\"", sources: [man-proc-meminfo, man-free, man-proc-pid-status, k-proc] }
+      - { n: 50, slug: node-xotira, title: "Node.js xotirasi: V8 heap, RSS va konteyner limiti", sources: [node-cli, v8-gc, k-cgroup-v2, node-process] }
+  - n: 6
+    title: "Sinxronizatsiya"
+    goal: "Parallel kod to'g'riligi: race, atomic va memory ordering, mutex va futex, condition variable, deadlock, RCU"
+    lessons:
+      - { n: 51, slug: race, title: "Race condition va critical section", sources: [ostep, perfbook] }
+      - { n: 52, slug: atomic-memory-ordering, title: "Atomic operatsiyalar, cache coherence, memory ordering va false sharing", sources: [k-memory-barriers, x86-tso, perfbook, drepper-memory] }
+      - { n: 53, slug: mutex-futex, title: "Mutex, spinlock va futex", sources: [man-futex, man-futex7, k-mutex, k-locktypes, ostep] }
+      - { n: 54, slug: semaphore-condvar, title: "Semaphore va condition variable", sources: [ostep, man-sem-overview, man-pthreads] }
+      - { n: 55, slug: deadlock, title: "Deadlock: shartlar, aniqlash va oldini olish", sources: [coffman-deadlock, ostep, k-lockdep] }
+      - { n: 56, slug: rwlock-rcu, title: "Reader-writer lock, RCU va priority inversion", sources: [k-rcu, k-rt-mutex, perfbook] }
+  - n: 7
+    title: "Signal va IPC"
+    goal: "Signal'lar, graceful shutdown va jarayonlararo aloqa: pipe, Unix socket, shared memory"
+    lessons:
+      - { n: 57, slug: signal, title: "Signal: turlar va default harakat", sources: [man-signal, man-kill, posix] }
+      - { n: 58, slug: signal-handling, title: "Signal handling: handler, mask, async-signal-safe va signalfd", sources: [man-sigaction, man-signal-safety, man-signalfd, man-sigprocmask] }
+      - { n: 59, slug: graceful-shutdown, title: "Graceful shutdown: SIGTERM, Node.js va Kubernetes", sources: [node-process, k8s-pod-lifecycle, man-systemd-kill, tini] }
+      - { n: 60, slug: pipe-fifo, title: "Pipe va FIFO ichida: buffer va SIGPIPE", sources: [man-pipe7, man-pipe, man-fifo, man-fcntl] }
+      - { n: 61, slug: unix-socket, title: "Unix domain socket va file descriptor uzatish", sources: [man-unix, man-cmsg, man-socketpair] }
+      - { n: 62, slug: shared-memory, title: "Shared memory va POSIX semaphore", sources: [man-shm-overview, man-shm-open, man-sem-overview, man-memfd] }
+  - n: 8
+    title: "Fayl tizimlari"
+    goal: "Inode va directory, VFS, fd jadvali, block device, ext4, journaling va fsync, CoW fayl tizimlari, mount, locking va kuzatish"
+    lessons:
+      - { n: 63, slug: inode-link, title: "Fayl, inode va directory entry; hard va symbolic link", sources: [man-inode, man-link, man-symlink7, ostep] }
+      - { n: 64, slug: vfs, title: "VFS: superblock, inode, dentry va file obyektlari", sources: [k-vfs, k-path-lookup, love-lkd] }
+      - { n: 65, slug: open-file, title: "fd jadvali, open file description va offset", sources: [man-open, man-dup, man-lseek, tlpi] }
+      - { n: 66, slug: block-device, title: "Block device, partition va sector", sources: [man-lsblk, man-fdisk, man-blkid, k-devices] }
+      - { n: 67, slug: ext4, title: "ext4: block group, extent va inode jadvali", sources: [k-ext4, k-ext4-overview, ext4-wiki] }
+      - { n: 68, slug: journaling, title: "Journaling va crash consistency", sources: [ostep, k-ext4-journal, pillai-alice] }
+      - { n: 69, slug: fsync, title: "fsync, rename va atomik yozish", sources: [man-fsync, man-rename, pillai-alice] }
+      - { n: 70, slug: cow-fs, title: "Copy-on-write fayl tizimlari: btrfs va ZFS", sources: [k-btrfs, btrfs-docs, zfs-docs, ostep] }
+      - { n: 71, slug: maxsus-fs, title: "Maxsus fayl tizimlari: tmpfs, procfs, sysfs va overlayfs", sources: [k-tmpfs, k-proc, k-sysfs, k-overlayfs] }
+      - { n: 72, slug: mount, title: "Mount, bind mount va mount propagation", sources: [man-mount8, man-mount2, k-sharedsubtree, man-mount-namespaces, man-findmnt] }
+      - { n: 73, slug: file-locking, title: "File locking: flock va fcntl", sources: [man-flock, man-fcntl, man-flock1, man-lslocks] }
+      - { n: 74, slug: inotify, title: "inotify va fanotify", sources: [man-inotify, man-fanotify, k-inotify] }
+      - { n: 75, slug: disk-tolishi, title: "Disk to'lishi: inode tugashi, o'chirilgan lekin ochiq fayl va lsof", sources: [man-unlink, lsof, man-proc, coreutils] }
+  - n: 9
+    title: "I/O"
+    goal: "I/O modellari, epoll va io_uring, block layer, direct I/O va zero-copy, metrikalar va qurilmalar"
+    lessons:
+      - { n: 76, slug: io-modellari, title: "I/O modellari: blocking, non-blocking, multiplexing va async", sources: [man-select, man-poll, man-epoll, tlpi, libuv-design] }
+      - { n: 77, slug: epoll, title: "epoll ichida: level va edge triggered, eventfd va timerfd", sources: [man-epoll, man-epoll-wait, man-eventfd, man-timerfd] }
+      - { n: 78, slug: io-uring, title: "io_uring", sources: [io-uring-pdf, liburing] }
+      - { n: 79, slug: block-layer, title: "Block layer: I/O scheduler, blk-mq va NVMe", sources: [k-blk-mq, k-switching-sched, gregg-sysperf] }
+      - { n: 80, slug: direct-io-zero-copy, title: "Direct I/O, readahead va zero-copy (sendfile, splice)", sources: [man-open, man-sendfile, man-splice, man-madvise] }
+      - { n: 81, slug: io-metrikalari, title: "I/O metrikalari: iostat, await, util va PSI", sources: [k-psi, gregg-sysperf, man-vmstat, k-proc] }
+      - { n: 82, slug: qurilmalar, title: "Qurilmalar va drayverlar: /dev, udev va kernel modullar", sources: [k-driver-model, udev-man, k-devices, k-module-signing] }
+  - n: 10
+    title: "Foydalanuvchilar va xavfsizlik"
+    goal: "User va group, permission bitlari, ACL, capabilities, sudo, SSH, MAC, seccomp va kernel himoyalari"
+    lessons:
+      - { n: 83, slug: user-group, title: "User, group, UID/GID, /etc/passwd va shadow", sources: [passwd-man, shadow-man, man-credentials, k-credentials] }
+      - { n: 84, slug: permission, title: "Permission bitlari, umask, setuid, setgid va sticky", sources: [man-chmod, man-umask, man-inode, man-path-resolution] }
+      - { n: 85, slug: acl-xattr, title: "ACL va extended attributes", sources: [acl-man, man-xattr] }
+      - { n: 86, slug: capabilities, title: "Capabilities", sources: [man-capabilities, man-capget, k-no-new-privs] }
+      - { n: 87, slug: sudo-pam, title: "sudo va PAM", sources: [sudoers, linux-pam] }
+      - { n: 88, slug: ssh, title: "SSH: kalitlar, agent va sshd sozlash", sources: [openssh-ssh, openssh-sshd-config, openssh-agent] }
+      - { n: 89, slug: selinux-apparmor, title: "MAC: SELinux va AppArmor", sources: [k-lsm, k-selinux, k-apparmor, k-landlock] }
+      - { n: 90, slug: seccomp, title: "seccomp va syscall filtrlash", sources: [man-seccomp, k-seccomp, k-filter, k-no-new-privs] }
+      - { n: 91, slug: kernel-himoyalari, title: "Kernel himoyalari: ASLR, NX, stack canary va KASLR", sources: [k-self-protection, k-sysctl-kernel, gcc-instrumentation, k-pti] }
+  - n: 11
+    title: "Konteynerlar ostida"
+    goal: "Namespace va cgroup'lar, rootless, qo'lda konteyner, OCI va runc, Kubernetes resurslari, virtualizatsiya"
+    lessons:
+      - { n: 92, slug: namespaces, title: "Namespace'lar: umumiy ko'rinish va unshare", sources: [man-namespaces, man-unshare1, man-unshare2, man-lsns, kerrisk-namespaces] }
+      - { n: 93, slug: pid-mount-ns, title: "PID va mount namespace, pivot_root", sources: [man-pid-namespaces, man-mount-namespaces, man-pivot-root, man-nsenter] }
+      - { n: 94, slug: user-ns, title: "User namespace va rootless konteyner", sources: [man-user-namespaces, man-capabilities, man-credentials] }
+      - { n: 95, slug: cgroups-v2, title: "cgroups v2: ierarxiya va controller'lar", sources: [k-cgroup-v2, man-cgroups, man-systemd-cgls] }
+      - { n: 96, slug: memory-cgroup, title: "Memory cgroup: memory.max, memory.high va konteynerdagi OOM", sources: [k-cgroup-v2, k-psi, k8s-resources, man-systemd-oomd] }
+      - { n: 97, slug: qolda-konteyner, title: "Konteynerni qo'lda yasash: namespace, cgroup va overlayfs", sources: [man-unshare1, k-overlayfs, k-cgroup-v2, man-pivot-root] }
+      - { n: 98, slug: oci-runc, title: "OCI, runc va image qatlamlari", sources: [oci-runtime, oci-image, runc] }
+      - { n: 99, slug: kubernetes-resurslar, title: "Kubernetes resurslari Linux'da: requests, limits va QoS", sources: [k8s-resources, k8s-qos, k-cgroup-v2, k-sched-bwc] }
+      - { n: 100, slug: virtualizatsiya, title: "Virtualizatsiya: KVM, hypervisor, Firecracker va gVisor", sources: [k-kvm, firecracker, gvisor, intel-sdm] }
+  - n: 12
+    title: "systemd va tizim xizmatlari"
+    goal: "Unit va dependency, service yozish va sandboxing, journald, timer'lar va vaqt"
+    lessons:
+      - { n: 101, slug: systemd, title: "systemd: unit, target va dependency", sources: [man-systemd, man-systemd-unit, man-systemd-special, man-systemctl] }
+      - { n: 102, slug: service, title: "Service yozish: restart, limitlar va sandboxing", sources: [man-systemd-service, man-systemd-exec, man-systemd-resource-control, man-systemd-analyze] }
+      - { n: 103, slug: journald, title: "journald va loglar", sources: [man-systemd-journald, man-journalctl, man-journald-conf] }
+      - { n: 104, slug: timer-cron, title: "Timer va cron", sources: [man-systemd-timer, man-systemd-run, man-systemd-service] }
+      - { n: 105, slug: vaqt, title: "Vaqt: REALTIME va MONOTONIC soatlar, NTP va chrony", sources: [man-clock-gettime, man-time, k-timekeeping, chrony, rfc5905] }
+  - n: 13
+    title: "Performance va debugging"
+    goal: "Metodologiya, strace, perf va flame graph, eBPF, kernel loglari, sysctl va capstone"
+    lessons:
+      - { n: 106, slug: use-method, title: "Metodologiya: USE method va birinchi 60 soniya", sources: [use-method, netflix-60s, gregg-sysperf] }
+      - { n: 107, slug: strace, title: "strace bilan syscall darajasida debugging", sources: [strace-man, man-ptrace, man-errno] }
+      - { n: 108, slug: perf, title: "perf va flame graph", sources: [k-perf-tool, perf-wiki, flame-graphs, man-perf-event-open, k-perf-security] }
+      - { n: 109, slug: ebpf, title: "eBPF va bpftrace", sources: [k-bpf, bpftrace, gregg-bpf, man-bpf] }
+      - { n: 110, slug: kernel-loglari, title: "Kernel loglari: dmesg, OOM va panic xabarlarini o'qish", sources: [man-dmesg, k-bug-hunting, k-tainted, k-oom-kill, k-sysrq] }
+      - { n: 111, slug: sysctl, title: "sysctl: server uchun muhim parametrlar", sources: [man-sysctl, k-sysctl-vm, k-sysctl-kernel, k-sysctl-fs] }
+      - { n: 112, slug: capstone, title: "Capstone: sekin va xotirasi o'sayotgan Node.js servisni Linux asboblari bilan tahlil qilish", sources: [gregg-sysperf, use-method, node-cli, k-psi] }

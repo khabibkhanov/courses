@@ -1,0 +1,70 @@
+- term: connection pool
+  aliases: [pool]
+  uz: "Klient tomonda oldindan ochilgan va qayta ishlatiladigan ulanishlar to'plami. Node.js'da http.Agent shunday pool: band ulanishlar (sockets), bo'sh ulanishlar (freeSockets) va maxSockets to'lganda navbatda kutayotgan so'rovlar (requests). Pool yangi handshake va TIME_WAIT xarajatini kamaytiradi."
+  course: networking
+  lesson: 60
+- term: socket hang up
+  aliases: []
+  uz: "Node.js'ning HTTP klientdagi xato matni (kodi ECONNRESET): so'rov yuborilgan, lekin server javob yubormasdan ulanishni FIN bilan yopgan. RST olinsa matn boshqa: read ECONNRESET. Keep-alive ulanishda server idle timeout'i klientnikidan qisqa bo'lganda tez-tez uchraydi."
+  course: networking
+  lesson: 60
+- term: ECONNRESET
+  aliases: []
+  uz: "Connection reset by peer: peer ulanishni RST bilan majburan uzdi (FIN bilan tartibli yopish emas). Ochiq o'qish yoki kutilayotgan amal shu xatoni oladi, keyingi yozuv esa EPIPE oladi. RST yo'ldagi ma'lumotdan ustun, shuning uchun qabul qilinmagan ma'lumot yo'qolishi mumkin."
+  course: networking
+  lesson: 60
+- term: SO_REUSEADDR
+  aliases: []
+  uz: "Socket parametri: bind() paytida manzil band deb rad etilishini yumshatadi. Linux'da TIME_WAIT dagi eski ulanishlar port band qilgan bo'lsa ham server qayta ishga tushganda xuddi shu portga bind qila oladi, lekin faol tinglovchi bor port uchun ruxsat bermaydi."
+  course: networking
+  lesson: 61
+- term: SO_REUSEPORT
+  aliases: []
+  uz: "Socket parametri (Linux 3.9 dan): bir nechta socket (hammasi bind() dan oldin yoqilgan, bir xil effective UID) bitta manzil va portga tinglashi mumkin, kernel kiruvchi ulanishlarni ular o'rtasida taqsimlaydi. Node.js'da listen({ reusePort: true })."
+  course: networking
+  lesson: 61
+- term: SO_LINGER
+  aliases: []
+  uz: "Socket parametri: close() yoqilgan bo'lsa yozilmagan ma'lumot yuborilgunga yoki timeout tugaguncha bloklanadi. l_linger = 0 bo'lsa yopish FIN o'rniga RST yuboradi: TIME_WAIT qolmaydi, lekin peer ECONNRESET oladi va yuborilmagan ma'lumot tashlanadi."
+  course: networking
+  lesson: 61
+- term: 4-tuple
+  aliases: []
+  uz: "TCP ulanishini aniqlaydigan to'rt qiymat: mahalliy IP, mahalliy port, masofaviy IP va masofaviy port. Mahalliy port faqat shu masofaviy manzil uchun noyob bo'lishi kerak, shu sababli ephemeral port tugashi manzil bo'yicha hisoblanadi."
+  course: networking
+  lesson: 62
+- term: EADDRNOTAVAIL
+  aliases: []
+  uz: "Node.js'da connect EADDRNOTAVAIL ip:port - Local (0.0.0.0:0): kernel chiqish ulanishi uchun bo'sh mahalliy port topa olmadi. Odatda bitta masofaviy manzilga ulanish tezligi portlar soni / TIME_WAIT muddatidan oshgan va SYN umuman yuborilmagan."
+  course: networking
+  lesson: 62
+- term: tcp_tw_reuse
+  aliases: []
+  uz: "Linux sysctl: chiqish ulanishi uchun TIME_WAIT dagi 4-tuple'ni qayta ishlatishga ruxsat. 0 o'chiq, 1 global, 2 faqat loopback (default 2). Xavfsizligi TCP timestamp'larga tayanadi, hujjat mutaxassis maslahatisiz o'zgartirmaslikni aytadi."
+  course: networking
+  lesson: 62
+- term: ECONNREFUSED
+  aliases: []
+  uz: "connect() xatosi: manzil javob berdi, lekin shu portda tinglovchi yo'q. Paket darajasida SYN'ga RST+ACK ([R.]) qaytadi, xato bir RTT ichida (0.0 s) chiqadi. Ilova qulagan, port noto'g'ri yoki firewall RST yuborayotganini bildiradi."
+  course: networking
+  lesson: 63
+- term: ETIMEDOUT
+  aliases: []
+  uz: "Connection timed out: javob umuman kelmadi. connect() da bir xil seq bilan qayta yuborilgan SYN'lar zanjiri javobsiz tugaydi (tcp_syn_retries, default 6 da yakuniy timeout 131 soniya). O'rnatilgan ulanishda tcp_retries2 yoki TCP_USER_TIMEOUT tugaganda chiqadi."
+  course: networking
+  lesson: 63
+- term: EPIPE
+  aliases: []
+  uz: "Broken pipe: yopilgan yoki RST olgan ulanishga yozuv. Birinchi yozuv xato bermasligi mumkin (ma'lumot kernel buferiga topshiriladi), RST qaytgach keyingi write EPIPE oladi. Linux'da odatda SIGPIPE ham yuboriladi (MSG_NOSIGNAL bo'lmasa), Node.js'da error hodisasi."
+  course: networking
+  lesson: 63
+- term: EHOSTUNREACH
+  aliases: []
+  uz: "Host is unreachable: yo'ldagi router ICMP destination unreachable (host unreachable) qaytardi. SYN ketadi va javob darhol keladi. Muammo qabul qiluvchi ilovada emas, marshrutizatsiya yoki firewall qoidalarida."
+  course: networking
+  lesson: 63
+- term: ENETUNREACH
+  aliases: []
+  uz: "Network is unreachable: kernel marshrut jadvalida manzilga yo'l topmadi (masalan, default route yo'q), shuning uchun hech qanday paket yuborilmaydi va xato 0.0 soniyada chiqadi."
+  course: networking
+  lesson: 63

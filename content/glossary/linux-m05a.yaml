@@ -1,0 +1,130 @@
+- term: VMA
+  aliases: [VMA'lar, virtual memory area]
+  uz: "Jarayon address space'idagi bir butun hudud (boshi, oxiri, ruxsatlari, qaysi fayl yoki anonim xotira ekani) uchun kernel yozuvi. /proc/<pid>/maps har qatori bitta VMA."
+  course: linux
+  lesson: 36
+- term: ASLR
+  aliases: [address space layout randomization]
+  uz: "Har ishga tushirishda stack, heap, mmap hududi va kutubxonalar manzillarini tasodifiy surish. Hujumchi aniq manzilni oldindan bilmasligi uchun kerak."
+  course: linux
+  lesson: 36
+- term: bss
+  aliases: []
+  uz: "Boshlang'ich qiymati nol bo'lgan global va static o'zgaruvchilar hududi. Faylda joy egallamaydi, jarayon boshlanganda nollangan sahifalar bilan beriladi."
+  course: linux
+  lesson: 36
+- term: frame
+  aliases: [frame'lar, page frame, fizik frame]
+  uz: "Jismoniy xotiraning sahifa o'lchamidagi (4 KiB) bo'lagi. Virtual sahifa page table orqali frame'ga bog'lanadi."
+  course: linux
+  lesson: 37
+- term: MMU
+  aliases: [memory management unit]
+  uz: "Protsessor ichidagi qurilma: har xotira murojaatida virtual manzilni page table va TLB yordamida jismoniy manzilga o'giradi va ruxsatlarni tekshiradi."
+  course: linux
+  lesson: 37
+- term: demand paging
+  aliases: [talab bo'yicha sahifalash]
+  uz: "Sahifa jismoniy xotiraga birinchi murojaatda, page fault vaqtida keltirilishi. mmap yoki malloc hajm so'rasa ham xotira darhol ajratilmaydi."
+  course: linux
+  lesson: 37
+- term: page table
+  aliases: [page table'lar, sahifa jadvali]
+  uz: "Virtual sahifa raqamini jismoniy frame raqamiga va ruxsat bitlariga o'giruvchi, har jarayon uchun kernel yuritadigan ko'p darajali jadval. Faqat ishlatilgan hududlar uchun jadval sahifalari yaratiladi."
+  course: linux
+  lesson: 38
+- term: PTE
+  aliases: [PTE'lar, page table entry]
+  uz: "Page table'dagi bitta yozuv: frame raqami va present, yozish, user, accessed, dirty kabi bitlar."
+  course: linux
+  lesson: 38
+- term: page table walk
+  aliases: [table walk]
+  uz: "TLB'da topilmagan manzil uchun MMU'ning page table darajalarini birin-ketin o'qishi. Har daraja bitta xotira murojaati, shuning uchun TLB miss qimmat."
+  course: linux
+  lesson: 38
+- term: TLB
+  aliases: [TLB miss, TLB hit, translation lookaside buffer]
+  uz: "Protsessor ichidagi, so'nggi virtual-jismoniy tarjimalarni saqlovchi kichik tez kesh. Hit bo'lsa page table o'qilmaydi."
+  course: linux
+  lesson: 39
+- term: huge page
+  aliases: [huge page'lar, katta sahifa]
+  uz: "Oddiy 4 KiB o'rniga 2 MiB (x86-64) sahifa. Bitta TLB yozuvi ko'proq xotirani qoplaydi, page table kichrayadi, lekin xotira ajratish qiyinlashadi."
+  course: linux
+  lesson: 39
+- term: THP
+  aliases: [transparent huge page, transparent huge pages]
+  uz: "Transparent Huge Pages: kernel mos hududlarga huge sahifalarni dasturdan sezdirmay beradi. /sys/kernel/mm/transparent_hugepage/enabled bilan boshqariladi (always, madvise, never)."
+  course: linux
+  lesson: 39
+- term: page fault
+  aliases: [page fault'lar, sahifa xatosi]
+  uz: "Jarayon sahifaga murojaat qilganda u jismoniy xotiraga bog'lanmagan yoki ruxsat yetmasa protsessor beradigan exception. Kernel sahifani topib (yoki yaratib) bog'laydi va ko'rsatmani qayta bajaradi, yoki SIGSEGV yuboradi."
+  course: linux
+  lesson: 40
+- term: minor fault
+  aliases: [minor fault'lar, minflt]
+  uz: "Diskka bormay hal qilingan page fault: sahifa xotirada bor (page cache, nollangan yangi sahifa, COW). Narxi mikrosoniya tartibida."
+  course: linux
+  lesson: 40
+- term: major fault
+  aliases: [major fault'lar, majflt]
+  uz: "Hal qilish uchun diskdan (fayl yoki swap) o'qish kerak bo'lgan page fault. Millisekund tartibida kechikish beradi."
+  course: linux
+  lesson: 40
+- term: mmap
+  aliases: [mmap'lar]
+  uz: "Fayl yoki anonim xotirani jarayon address space'iga xaritalovchi system call. Sahifalar birinchi murojaatda page fault bilan keladi."
+  course: linux
+  lesson: 41
+- term: file-backed
+  aliases: [file-backed mapping]
+  uz: "Fayl bilan bog'langan mapping: sahifalar page cache orqali fayldan keladi. Kutubxona kodi va mmap qilingan fayllar shunday."
+  course: linux
+  lesson: 41
+- term: private mapping
+  aliases: [private mapping'lar, MAP_PRIVATE]
+  uz: "Yozuvlari boshqa jarayonlarga ko'rinmaydigan mapping. Yozilgan sahifa copy-on-write bilan jarayonning shaxsiy nusxasiga aylanadi."
+  course: linux
+  lesson: 41
+- term: madvise
+  aliases: [madvise'lar]
+  uz: "Kernel'ga xaritalangan hudud qanday ishlatilishini aytuvchi system call (MADV_DONTNEED, MADV_FREE, MADV_HUGEPAGE kabi maslahatlar)."
+  course: linux
+  lesson: 41
+- term: Private_Dirty
+  aliases: [Shared_Dirty]
+  uz: "/proc/<pid>/smaps va smaps_rollup maydoni: Private_Dirty faqat shu jarayonga tegishli yozilgan sahifalar, Shared_Dirty esa boshqa jarayonlar bilan ulashilgan yozilgan sahifalar. fork'dan keyin COW'ni shular ko'rsatadi."
+  course: linux
+  lesson: 42
+- term: COW fault
+  aliases: [COW fault'lar]
+  uz: "Ulashilgan, yozishdan himoyalangan sahifaga yozuv natijasidagi page fault: kernel yangi frame ajratib sahifani nusxalaydi va yozuvchining PTE'sini unga bog'laydi."
+  course: linux
+  lesson: 42
+- term: vfork
+  aliases: [vfork'lar]
+  uz: "fork'ning engil varianti: bola ota address space'ining o'zida ishlaydi, ota bola exec yoki _exit qilguncha to'xtaydi. Bola faqat shularni chaqirishi kerak."
+  course: linux
+  lesson: 42
+- term: arena
+  aliases: [arena'lar, malloc arena]
+  uz: "glibc malloc'ning mustaqil xotira hovuzi: o'z bo'sh ro'yxatlari va mutexi bor. Ko'p thread'li dasturda har thread uchun alohida arena yaratiladi."
+  course: linux
+  lesson: 43
+- term: chunk
+  aliases: [chunk'lar]
+  uz: "Allocator ichidagi blok: kichik sarlavha (o'lcham) va dastur ma'lumoti. Dasturga berilgan baytlar chunk'dan sarlavhaga ketgan qismicha kam."
+  course: linux
+  lesson: 43
+- term: program break
+  aliases: [break, brk]
+  uz: "Heap hududining oxiri. brk() va sbrk() system call'lari uni suradi, malloc kichik so'rovlar uchun shu orqali xotira oladi."
+  course: linux
+  lesson: 43
+- term: best fit
+  aliases: [first fit, next fit]
+  uz: "Bo'sh blok tanlash siyosati: sig'adigan eng kichik blokni oladi. First fit birinchi mosni, next fit oxirgi joydan davom etib mosni oladi."
+  course: linux
+  lesson: 43

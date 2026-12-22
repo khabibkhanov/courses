@@ -4,10 +4,10 @@
     {
       "q": "Hash funksiya `hash(s) = s[0] + (vaqt soniyalarda)` ko'rinishida yozildi. Asosiy muammo nima?",
       "options": [
-        "Juda sekin ishlaydi",
-        "Deterministik emas: qo'shilgan kalit keyinroq boshqa bucket'da qidiriladi va topilmaydi",
-        "Faqat 26 ta bucket ishlatadi",
-        "Muammo yo'q, tasodiflik taqsimotni yaxshilaydi"
+        "Har chaqiruvda tizim vaqtini o'qigani uchun hash juda sekin ishlaydi",
+        "Deterministik emas: kalit keyinroq boshqa bucket'dan qidiriladi",
+        "s[0] tufayli jadvalda faqat 26 ta bucket ishlatiladi",
+        "Muammo yo'q: vaqt bergan tasodiflik taqsimotni yaxshilaydi"
       ],
       "answer": 1,
       "why": "Bir xil kalit har doim bir xil indeks berishi shart. Vaqtga bog'liq hash qo'shish va qidirish paytida turli bucket'ni ko'rsatadi."
@@ -37,10 +37,10 @@
     {
       "q": "Jadval 8 dan 16 bucket'ga kattalashtirildi. Nega elementlarni eski bucket raqamlarida qoldirib bo'lmaydi?",
       "options": [
-        "Eski bucket'lar xotiradan o'chirilgan",
-        "Indeks hash mod m bo'yicha hisoblanadi; m o'zgargach, kalit boshqa bucket'da qidiriladi, shuning uchun har element qayta hashlanadi",
-        "Yangi bucket'lar bo'sh qolsa, xotira isrof bo'ladi",
-        "Faqat open addressing'da qayta hashlash kerak"
+        "Jadval kattalashganda eski bucket'lardagi zanjirlar xotiradan o'chib ketadi",
+        "Indeks hash mod m: m o'zgarsa, kalit boshqa bucket'dan qidiriladi",
+        "Aks holda yangi 8 ta bucket bo'sh qolib, ajratilgan xotira isrof bo'ladi",
+        "Qayta joylash faqat open addressing'da kerak, chaining'da indeks o'zgarmaydi"
       ],
       "answer": 1,
       "why": "Masalan hash = 13: 13 mod 8 = 5, lekin 13 mod 16 = 13. Qayta joylanmasa, qidiruv 13-bucket'ga qaraydi va kalitni topmaydi."
@@ -48,10 +48,10 @@
     {
       "q": "Jadval load factor 0.75 dan oshganda ikki baravar kattalashadi. n ta qo'shishda qayta hashlashdagi jami ko'chirishlar qanday o'sadi?",
       "options": [
-        "O(n log n): har resize n ta elementni ko'chiradi",
-        "O(n^2)",
-        "O(n): ko'chirishlar geometrik qator, yig'indisi 2n dan oshmaydi, ya'ni har qo'shishga amortized O(1)",
-        "O(1): resize hech narsa ko'chirmaydi"
+        "O(n log n): har resize hamma n ta elementni qayta ko'chirib chiqadi",
+        "O(n^2): har qo'shishda oldingi elementlar qayta hashlanib boradi",
+        "O(n): ko'chirishlar geometrik qator bo'lib, jami 2n dan oshmaydi",
+        "O(1): resize zanjirlarni ulaydi va elementlarni qayta hashlamaydi"
       ],
       "answer": 2,
       "why": "Har resize oldingisidan ikki baravar ko'p ko'chiradi; 4 + 7 + 13 + ... + 769 = 1542 < 2 · 1000. Umumiy narx chiziqli."
@@ -70,10 +70,10 @@
     {
       "q": "Linear probing jadvalida klaster ichidagi kalitni o'chirish uchun katakni shunchaki bo'sh qilib qo'yish nimaga olib keladi?",
       "options": [
-        "Klasterdan keyingi kalitlarni qidirish shu bo'shliqda to'xtaydi va ular \"yo'q\" deb topiladi",
-        "Hech narsa, jadval to'g'ri ishlayveradi",
-        "Load factor oshadi",
-        "Hash funksiya o'zgaradi"
+        "Qidiruv bo'shliqda to'xtaydi va keyingi kalitlar \"yo'q\" bo'lib chiqadi",
+        "Hech narsa: qidiruv bo'sh katakdan sakrab o'tib, klasterni davom ettiradi",
+        "Load factor keskin oshadi va jadval darhol kattalashtirishni talab qiladi",
+        "Hash funksiya o'zgaradi va qolgan kalitlar boshqa katakka tushib qoladi"
       ],
       "answer": 0,
       "why": "Qidiruv birinchi bo'sh katakda to'xtaydi. Shuning uchun o'chirilgan katak tombstone bilan belgilanadi yoki klaster qayta joylanadi."
@@ -81,10 +81,10 @@
     {
       "q": "Kalitlarni alifbo tartibida chiqarish va berilgan oraliqdagi kalitlarni topish tez-tez kerak. Qaysi tuzilma eng kam mos keladi?",
       "options": [
-        "Hash table: kalitlar bucket'lar bo'ylab tartibsiz sochilgan",
-        "Muvozanatli BST",
-        "Saralangan massiv",
-        "Trie"
+        "Hash table: kalitlar bucket'larda tartibsiz sochilgan",
+        "Muvozanatli BST: kalitlar daraxt bo'ylab tarqalgan",
+        "Saralangan massiv: oraliqni topishga O(n) kerak",
+        "Trie: kalitlar harflarga bo'linib, tartib yo'qoladi"
       ],
       "answer": 0,
       "why": "Hash table tartibni saqlamaydi: tartibda chiqarish uchun hamma kalitni saralash kerak. BST (in-order), saralangan massiv va trie (alifbo pre-order) tartibni tabiiy beradi."
@@ -92,21 +92,21 @@
     {
       "q": "Tashqaridan kelgan kalitlar saqlanadigan hash table'ga hujumchi ataylab bitta bucket'ga tushadigan 100 000 kalit yubordi (separate chaining, takror tekshiruvi bilan). Qo'shishlarning jami narxi taxminan qancha va nima himoya qiladi?",
       "options": [
-        "O(n): har qo'shish O(1) bo'lib qoladi; himoya kerak emas",
-        "O(n log n); himoya - bucket'lar sonini ikki baravar oshirish",
-        "O(n log n); himoya - hash natijasini 2 ga bo'lish",
-        "O(n²) ≈ n²/2 taqqoslash; himoya - tuzlangan (keyed) hash, masalan SipHash, chunki hujumchi seed'ni bilmaydi"
+        "O(n): zanjir uzaysa ham har qo'shish O(1) qoladi; himoya kerak emas",
+        "O(n log n); himoya: bucket'lar sonini vaqtida ikki baravar oshirib borish",
+        "O(n log n); himoya: hash natijasini indeks olishdan oldin 2 ga bo'lish",
+        "O(n²), taxminan n²/2 taqqoslash; himoya: tuzlangan hash, ya'ni SipHash"
       ],
       "answer": 3,
-      "why": "Hamma kalit bitta zanjirda: 1 + 2 + ... + n = n(n + 1)/2 ≈ 5 · 10⁹. Resize zanjirni bo'lmaydi (hamma kalit baribir bir indeksga tushadi). Tasodifiy seed bilan hashlash bucket'ni oldindan aytib bo'lmaydigan qiladi: Python 3.4 dan SipHash ishlatadi."
+      "why": "Hamma kalit bitta zanjirda: 1 + 2 + ... + n = n(n + 1)/2 ≈ 5 · 10⁹. Resize zanjirni bo'lmaydi (hamma kalit baribir bir indeksga tushadi). Tasodifiy seed bilan hashlash (keyed hash) bucket'ni oldindan aytib bo'lmaydigan qiladi, chunki hujumchi seed'ni bilmaydi: Python 3.4 dan SipHash ishlatadi."
     },
     {
       "q": "Kalitlar 0, 8, 16, 24, ... va `hash(x) = x`. Qaysi bucket soni eng yomon taqsimot beradi?",
       "options": [
-        "m = 7",
-        "m = 11",
-        "m = 8: hamma kalit 0-bucket'ga tushadi",
-        "m = 13"
+        "m = 7: tub son kichik bo'lgani uchun kalitlar to'planadi",
+        "m = 11: 8 qadam bilan bucket'larning yarmi bo'sh qoladi",
+        "m = 8: barcha kalitlar faqat 0-bucket'ga tushib qoladi",
+        "m = 13: 8 va 13 orasidagi farq tufayli kalitlar to'qnashadi"
       ],
       "answer": 2,
       "why": "x mod 8 = 0 hamma 8 ga karrali kalit uchun, quyi 3 bit nol. Tub m (7, 11, 13) da qadam 8 bucket'lar bo'ylab aylanib yuradi va taqsimot deyarli bir tekis."

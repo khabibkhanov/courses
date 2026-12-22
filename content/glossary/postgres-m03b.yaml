@@ -1,0 +1,75 @@
+- term: serialization failure
+  aliases: ["could not serialize access", "40001"]
+  uz: "Repeatable Read va Serializable darajalarida PostgreSQL tranzaksiyani to'xtatib qaytaradigan xato (SQLSTATE 40001): snapshot'dan keyin boshqa tranzaksiya o'sha qatorni o'zgartirgan yoki xavfli bog'liqlik topilgan. Davosi: butun tranzaksiyani qayta bajarish."
+  course: postgres
+  lesson: 23
+- term: snapshot isolation
+  aliases: []
+  uz: "Tranzaksiya butun umri davomida bitta snapshot'ni ko'radigan izolyatsiya modeli. PostgreSQL'ning Repeatable Read darajasi shu model: dirty read, non-repeatable read va phantom'ni bermaydi, lekin write skew mumkin."
+  course: postgres
+  lesson: 23
+- term: write skew
+  aliases: []
+  uz: "Ikki tranzaksiya bir xil qatorni emas, har biri boshqa-boshqa qatorni o'zgartiradi (shartni esa ikkalasi ham eski holat bo'yicha tekshirgan), natijada birgalikda invariantni buzadigan anomaliya (masalan, ikkala navbatchi shifokor ketib qolishi). Snapshot isolation'da yuz beradi, Serializable'da to'xtatiladi."
+  course: postgres
+  lesson: 23
+- term: SSI
+  aliases: ["Serializable Snapshot Isolation"]
+  uz: "PostgreSQL'ning Serializable darajasi: snapshot isolation ustiga tranzaksiyalar orasidagi o'qish-yozish bog'liqliklarini kuzatadi va xavfli tuzilma topilsa, bittasini 40001 bilan to'xtatadi. O'qish yozishni bloklamaydi."
+  course: postgres
+  lesson: 24
+- term: predicate lock
+  aliases: ["SIReadLock"]
+  uz: "SSI o'qigan ma'lumotni belgilaydigan bloklamaydigan kuzatuv yozuvi (pg_locks'da SIReadLock). U tuple, sahifa yoki butun relation darajasida bo'ladi va kerak bo'lsa kattaroq darajaga ko'tariladi (promotion)."
+  course: postgres
+  lesson: 24
+- term: rw-conflict
+  aliases: ["rw-dependency"]
+  uz: "Bir tranzaksiya o'qigan ma'lumotni boshqasi (o'qiganning snapshot'idan keyin) yozishidan hosil bo'ladigan bog'liqlik. Ketma-ket ikki rw-conflict va pivot tranzaksiya SSI'ning 'xavfli tuzilma'sini beradi."
+  course: postgres
+  lesson: 24
+- term: subtransaction
+  aliases: []
+  uz: "Tranzaksiya ichidagi ichki tranzaksiya: SAVEPOINT yoki PL/pgSQL EXCEPTION bloki ochadi. Yozuv qilsa o'z xid'ini oladi, taqdiri esa ota tranzaksiyaga bog'liq."
+  course: postgres
+  lesson: 25
+- term: pg_subtrans
+  aliases: []
+  uz: "Subtransaction xid'ini bevosita ota xid'iga bog'laydigan SLRU. Faqat ochiq tranzaksiyalar uchun kerak, shuning uchun crash-safe emas. Ko'rinish tekshiruvi subxid keshi overflow bo'lganda shu yerga tushadi."
+  course: postgres
+  lesson: 25
+- term: suboverflowed
+  aliases: ["subxid overflow"]
+  uz: "Snapshot'ning bayrog'i: biror backend 64 tadan ortiq ochiq subxid yaratgani uchun ularning to'liq ro'yxati snapshot'da yo'q. Shundan keyin ko'rinish tekshiruvi har xid uchun pg_subtrans'ga murojaat qiladi."
+  course: postgres
+  lesson: 25
+- term: MultiXact
+  aliases: ["MultiXactId"]
+  uz: "Tuple'ning xmax maydoniga bir nechta tranzaksiya qulfini sig'dirish uchun ishlatiladigan identifikator: a'zolar (xid va qulf kuchi) pg_multixact'ning offsets va members SLRU'larida saqlanadi. VACUUM eski MultiXact'larni freeze paytida tozalaydi."
+  course: postgres
+  lesson: 26
+- term: relminmxid
+  aliases: ["datminmxid"]
+  uz: "Jadvaldagi (pg_class) va bazadagi (pg_database) eng eski hali kerak bo'lishi mumkin MultiXactId. mxid_age() bilan yoshi o'lchanadi; autovacuum_multixact_freeze_max_age'dan oshsa, majburiy vacuum ishga tushadi."
+  course: postgres
+  lesson: 26
+- term: wraparound
+  aliases: ["transaction ID wraparound", "xid wraparound"]
+  uz: "32-bitli xid hisoblagichi aylanib, eski qatorlar 'kelajakda' ko'rinib qolishi xavfi. Oddiy xid'lar modulo-2^32 bo'yicha solishtiriladi, shuning uchun har qator ikki milliard tranzaksiyadan oldin freeze qilinishi kerak."
+  course: postgres
+  lesson: 27
+- term: relfrozenxid
+  aliases: ["datfrozenxid"]
+  uz: "Jadvalda (pg_class) va bazada (pg_database) hali freeze qilinmagan eng eski xid. age() bilan yoshi o'lchanadi va wraparound'ga qancha qolganini ko'rsatadi."
+  course: postgres
+  lesson: 27
+- term: idle in transaction
+  aliases: ["idle in transaction (aborted)"]
+  uz: "pg_stat_activity holati: tranzaksiya ochiq, lekin klient so'rov yubormayapti. Qulflar, xid va snapshot behuda ushlanadi va vacuum'ni to'xtatishi mumkin. Aborted varianti: xato bo'lgan, lekin ROLLBACK berilmagan tranzaksiya."
+  course: postgres
+  lesson: 28
+- term: transaction_timeout
+  aliases: ["idle_in_transaction_session_timeout"]
+  uz: "Tranzaksiyaning umrini cheklaydigan sozlama (default 0, o'chiq). Yaqin turdosh idle_in_transaction_session_timeout faqat tranzaksiyada jim turgan sessiyani uzadi."
+  course: postgres
+  lesson: 28

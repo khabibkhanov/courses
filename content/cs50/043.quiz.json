@@ -70,13 +70,13 @@
     {
       "q": "`SELECT genre, MAX(price), title FROM books GROUP BY genre` SQLite'da texnik janr uchun qaysi `title` ni qaytaradi?",
       "options": [
-        "Jadvalda birinchi uchraganini: Algoritmlar sirlari",
-        "Eng qimmat kitobniki: Raqamli dunyo (bitta MAX bo'lgani uchun SQLite shunday kafolatlaydi)",
-        "Alifbo bo'yicha birinchisini: Algoritmlar sirlari",
-        "Xato qaytaradi, chunki title guruhlanmagan"
+        "Guruhda birinchi uchraganini: Algoritmlar sirlari nomini",
+        "Eng qimmat kitobnikini, ya'ni Raqamli dunyo nomini qaytaradi",
+        "Alifboda birinchi turganini: Algoritmlar sirlari nomini",
+        "Hech birini: guruhlanmagan title ustuni xato beradi"
       ],
       "answer": 1,
-      "why": "title - bare column. SQLite hujjatida bitta MIN() yoki MAX() bo'lsa, bare column o'sha qatordan olinishi aytilgan. Boshqa bazalarda bu so'rov xato."
+      "why": "title - bare column. SQLite hujjatida so'rovda bitta MIN() yoki MAX() bo'lsa, bare column o'sha qatordan olinishi aytilgan, shuning uchun eng qimmat kitobning nomi qaytadi. Boshqa bazalarda bu so'rov xato."
     },
     {
       "q": "`SELECT genre, COUNT(*) OVER (PARTITION BY genre) FROM books` (16 qator, 5 janr) nechta qator qaytaradi?",
@@ -92,10 +92,10 @@
     {
       "q": "Nega `SELECT price * 2 AS d FROM books ORDER BY d` ishlaydi, `SELECT price * 2 AS d FROM books WHERE d > 100` esa standart SQL'da (masalan, PostgreSQL'da) xato?",
       "options": [
-        "Alias faqat bitta harfli bo'lsa WHERE da ishlamaydi",
-        "WHERE da faqat indekslangan ustunlar ishlatiladi",
-        "Mantiqiy tartibda WHERE SELECT dan oldin, ORDER BY esa keyin bajariladi, alias SELECT qadamida paydo bo'ladi",
-        "ORDER BY so'rovning birinchi qadami"
+        "Alias bitta harfli bo'lsa, WHERE uni ustundan ajrata olmaydi",
+        "WHERE da indekslangan ustunlar ishlatiladi, hisoblangan qiymatlar esa emas",
+        "WHERE mantiqan SELECT dan oldin, ORDER BY esa undan keyin bajariladi",
+        "ORDER BY so'rovning birinchi qadami bo'lgani uchun alias unga tayyor bo'ladi"
       ],
       "answer": 2,
       "why": "FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT. WHERE ishlayotganda alias hali yo'q. SQLite bu yerda yumshoq, lekin bunday kod ko'chirilmaydi."

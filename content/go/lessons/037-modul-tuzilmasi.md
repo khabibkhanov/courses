@@ -26,42 +26,42 @@ quiz:
     explain: "internal qoidasi modul chegarasida emas, import yo'li bo'yicha tekshiriladi: import faqat `example.com/fleet` yo'li bilan boshlanadigan paketlarda bo'lishi mumkin. Darsdagi tajribada aynan shu xato chiqdi, replace buni o'zgartirmadi."
   - q: "`x.com/m/a/internal/d` paketi `x.com/m/a/internal/b/internal/c` ni import qilmoqchi. Natija?"
     options:
-      - "Ruxsat yo'q: oxirgi `internal` ning ota yo'li `x.com/m/a/internal/b`, d esa uning daraxtida emas"
-      - "Ruxsat bor: d ham `a/internal` ichida"
-      - "Ruxsat bor, chunki ikkalasi bir modulda"
-      - "Kompilyator faqat birinchi `internal` ni tekshiradi, shuning uchun ruxsat bor"
+      - "Ruxsat yo'q: d `x.com/m/a/internal/b` daraxtida emas"
+      - "Ruxsat bor: d ham `a/internal` daraxti ichida yotadi"
+      - "Ruxsat bor: ikkala paket bitta modulga tegishli"
+      - "Ruxsat bor: faqat birinchi `internal` tekshiriladi"
     answer: 0
     explain: "Tajriba: `use of internal package ... not allowed`. Qoida oxirgi `internal` elementiga qarab ishlaydi: importer ota yo'l (`x.com/m/a/internal/b`) daraxtida bo'lishi kerak. Birinchi `internal` ga qarab yozilgan oddiy `strings.Index` tekshiruvi shu holatda noto'g'ri `true` beradi."
   - q: "Repo ham kutubxona paketini, ham ikkita bajariladigan dasturni beradi. Rasmiy qo'llanma dasturlarni qayerga qo'yishni tavsiya qiladi?"
     options:
-      - "Ildiz papkaga, barcha `main.go` birgalikda"
-      - "`pkg/` papkasiga"
-      - "`internal/` ichiga, shunda ular import qilinmaydi"
-      - "`cmd/` ichiga, har dastur o'z katalogida (`cmd/prog1`, `cmd/prog2`); o'rnatish: `go install .../cmd/prog1@latest`"
+      - "Ildiz papkaga: ikkala `main.go` kutubxona fayllari yonida birga tursin"
+      - "`pkg/` ostiga: har bir dastur `pkg/prog1`, `pkg/prog2` kabi katalogda"
+      - "`internal/` ostiga: shunda dasturlarni boshqa modullar o'rnata olmaydi"
+      - "`cmd/` ostiga, har dastur o'z katalogida: `cmd/prog1`, `cmd/prog2`"
     answer: 3
     explain: "Qo'llanma: aralash repoda (paket + dastur) barcha buyruqlarni `cmd` ostiga qo'yish juda foydali. Bir katalogda bitta `package main`, shuning uchun har dastur o'z katalogida bo'ladi. `pkg/` qo'llanmada tilga olinmaydi."
   - q: "Boshqa modul `import _ \"example.com/fleet/cmd/fleetd\"` yozdi (fleetd `package main`). Natija?"
     options:
-      - "Ishlaydi, `main` funksiyasi chaqirilmaydi"
-      - "`import ... is a program, not an importable package`"
-      - "Faqat `init` funksiyalari ishlaydi"
-      - "internal xatosi"
+      - "Kompilyatsiya bo'ladi: `main` chaqirilmaydi, faqat paket yuklanadi"
+      - "Kompilyatsiya xatosi: import `is a program, not an importable package`"
+      - "Kompilyatsiya bo'ladi: blank import faqat `init` funksiyalarini ishlatadi"
+      - "Kompilyatsiya xatosi: `use of internal package ... not allowed`"
     answer: 1
     explain: "`package main` import qilinmaydi: kompilyator `is a program, not an importable package` beradi (tajriba). Shuning uchun qayta ishlatiladigan kod `main` ga emas, alohida paketga chiqariladi, `cmd/*` esa yupqa qoladi."
   - q: "Loyihada `pkg/` papkasi ochish haqida qaysi gap aniq va tekshirilgan?"
     options:
-      - "Rasmiy qo'llanma har loyihada `pkg/` ni majburiy deydi"
-      - "Qo'llanmaning tavsiya etilgan tuzilmalarida `pkg/` yo'q: eksport qilinadigan paketlar ildizda yoki oddiy nomli katalogda, ichki kod `internal/` da. `pkg/` ixtiyoriy jamoa konvensiyasi"
-      - "Go kompilyatori `pkg/` ni maxsus qayta ishlaydi"
-      - "`pkg/` ichidagi paketlar avtomatik internal bo'ladi"
+      - "Rasmiy qo'llanma eksport paketli har loyihada `pkg/` talab qiladi"
+      - "Rasmiy tuzilmalarda `pkg/` yo'q: bu ixtiyoriy jamoa konvensiyasi"
+      - "Go kompilyatori `pkg/` katalogini import yo'lida maxsus ishlaydi"
+      - "`pkg/` paketlari `internal/` kabi tashqi modullardan yopiq bo'ladi"
     answer: 1
     explain: "go.dev/doc/modules/layout tuzilmalarida `internal/` va `cmd/` bor, `pkg/` yo'q. GOPATH davridagi `pkg/` esa o'rnatilgan paket obyektlari katalogi edi, loyiha ichidagi `pkg/` bilan aloqasi yo'q. Loyihada `pkg/` ishlatish qarori jamoa konvensiyasi."
   - q: "`orders` paketi `payments` ni, `payments` esa `orders` ni import qiladi. Nima bo'ladi va to'g'ri chora?"
     options:
-      - "Ishlaydi, Go sikllarni qo'llab-quvvatlaydi"
-      - "Faqat test paytida xato"
-      - "`import cycle not allowed`: umumiy qismni uchinchi paketga ajrating yoki bog'liqlikni interfeys orqali teskari qiling"
-      - "Runtime'da deadlock"
+      - "Ishlaydi: Go o'zaro import qiladigan ikki paketni birga kompilyatsiya qiladi"
+      - "Faqat testda xato beradi: oddiy build'da siklga ruxsat bor, chorasi mock"
+      - "`import cycle not allowed`: umumiy qismni ajrating yoki interfeys kiriting"
+      - "Runtime'da deadlock: paketlarning `init` funksiyalari bir-birini kutib qoladi"
     answer: 2
     explain: "Go import sikliga kompilyatsiya vaqtida ruxsat bermaydi (tajriba: `import cycle not allowed`). Chora: umumiy tiplarni alohida paketga chiqarish yoki iste'molchi tomonda kichik interfeys e'lon qilib bog'liqlik yo'nalishini o'zgartirish (36-dars)."
 task:

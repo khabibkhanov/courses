@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "`reflect.ValueOf(d).FieldByName(\"Fuel\").SetFloat(10)` bu yerda `d` `Device` struct (pointer emas). Natija?"
     options:
-      - "`Fuel` 10 bo'ladi"
-      - "Panic: `reflect.Value.SetFloat using unaddressable value`, chunki `ValueOf(d)` nusxa oladi va qiymat settable emas"
-      - "Kompilyatsiya xatosi"
-      - "`SetFloat` jimgina hech narsa qilmaydi"
+      - "`Fuel` 10 bo'ladi, chunki maydon eksport qilingan"
+      - "Panic: `ValueOf(d)` nusxa oladi, qiymat settable emas"
+      - "Kompilyatsiya xatosi: `d` pointer bo'lishi shart"
+      - "`SetFloat` jimgina hech narsa qilmay qaytadi"
     answer: 1
     explain: "Uchinchi qonun: o'zgartirish uchun qiymat settable bo'lishi kerak. Struct nusxasidan olingan `Value` addressable emas. `ValueOf(&d).Elem()` orqali olingan `Value` settable. Darsdagi tajribada aynan shu panic xabari chiqadi."
   - q: "Nega `ValueOf(&d).Elem().FieldByName(\"secret\").SetString(\"y\")` panic beradi (`secret` eksport qilinmagan maydon)?"
     options:
-      - "`SetString` faqat int maydonlar uchun"
-      - "`d` nil"
-      - "`secret` string emas"
-      - "Eksport qilinmagan maydondan olingan `Value` o'zgartirilmaydi: `reflect.Value.SetString using value obtained using unexported field`"
+      - "Panic: `SetString` faqat int Kind'li maydonlar uchun mo'ljallangan metoddir"
+      - "Panic: `d` nil bo'lgani uchun `Elem()` yaroqsiz `Value` qaytarib yuboradi"
+      - "Panic: `secret` maydonining tipi `string` emas"
+      - "Panic: eksport qilinmagan maydondan olingan `Value` o'zgartirilmaydi"
     answer: 3
     explain: "Paket chegarasi reflection orqali ham saqlanadi. Eksport qilinmagan maydondan `Interface()` bilan qiymat olish va uni yozish mumkin emas; `CanInterface()` `false` qaytaradi (`String()`, `Float()` kabi metodlar bilan primitiv qiymatni o'qish texnik jihatdan ishlaydi, lekin bu chegarani aylanib o'tadi). Shuning uchun umumiy kod oldin `IsExported()` yoki `CanSet()` ni tekshirishi kerak."
   - q: "`reflect.ValueOf(\"gps\").Int()` nima qiladi?"
     options:
       - "Panic: `call of reflect.Value.Int on string Value`"
-      - "`0` qaytaradi"
-      - "Satrni son sifatida o'qishga urinadi"
-      - "Kompilyatsiya xatosi"
+      - "`0` qaytaradi: Kind mos kelmasa metod zero value beradi"
+      - "Satrni `strconv` kabi o'qib, songa o'girishga urinadi"
+      - "Kompilyatsiya xatosi: `Int` metodi `string` uchun yo'q"
     answer: 0
     explain: "`Value` metodlari Kind'ga mos chaqirilishi shart. Noto'g'ri Kind run-time panic'i beradi. Oldin `Kind()` yoki `CanInt()`/`CanFloat()` kabi tekshiruv yoziladi."
   - q: "Darsdagi o'lchovda (Go 1.24.7, bitta mashina) maydonni `FieldByName(\"Fuel\")` bilan topib yozish, `Field(index)` bilan yozish va to'g'ridan-to'g'ri `d.Fuel += 1` solishtirildi. Qaysi xulosa o'lchovga mos?"
     options:
-      - "Reflection har doim 1000 baravar sekin"
-      - "Reflection to'g'ridan-to'g'ri yozishdan arzon"
-      - "Nom bo'yicha qidirish (`FieldByName`) indeks bo'yicha murojaatdan ancha qimmat; ikkalasi to'g'ridan-to'g'ri yozishdan sekin"
-      - "Hamma variant bir xil tezlikda"
+      - "Reflection har doim kamida 1000 baravar sekin, shuning uchun uni ishlatib bo'lmaydi"
+      - "Reflection to'g'ridan-to'g'ri yozishdan arzonroq chiqdi"
+      - "`FieldByName` ancha qimmat, ikkala reflection usuli to'g'ri yozishdan sekin"
+      - "Uchalasi bir xil chiqdi: kompilyator reflection'ni inline qiladi"
     answer: 2
     explain: "Natijalar: to'g'ridan-to'g'ri 2.6-4.0 ns/op, `FieldByName` 52-63 ns/op, `Field(idx)` 6.1-7.8 ns/op. Uchala variantda ham allocation yo'q. Bu mikrobenchmark; raqamlar mashinaga bog'liq, tartib farqi esa muhim: nomni topish asosiy xarajat."
   - q: "`reflect.DeepEqual([]int(nil), []int{})` natijasi?"
     options:
-      - "`true`"
-      - "`false`: nil slice va bo'sh (nil bo'lmagan) slice deep equal emas"
-      - "Panic"
-      - "Kompilyatsiya xatosi"
+      - "`true`: ikkalasining ham uzunligi 0, elementlari yo'q"
+      - "`false`: nil va bo'sh slice deep equal emas"
+      - "Panic: `DeepEqual` nil slice ichiga kira olmaydi"
+      - "Kompilyatsiya xatosi: slice'lar mos emas"
     answer: 1
     explain: "Hujjat: nil va bo'sh nil bo'lmagan slice'lar DeepEqual bo'yicha teng emas (xuddi shunday map'lar uchun). Darsdagi tajribada `true false` chiqadi: birinchisi bir xil map'lar, ikkinchisi nil va bo'sh slice."
   - q: "Go 1.26 release notes `reflect` uchun nimani qo'shdi?"
     options:
-      - "`reflect.TypeFor`"
-      - "`reflect.TypeAssert`"
-      - "`Type.Fields`, `Type.Methods`, `Type.Ins`, `Type.Outs`, `Value.Fields`, `Value.Methods` iterator metodlari"
-      - "Generic `reflect.Map`"
+      - "Generic `reflect.TypeFor[T]()` funksiyasi, u `Type` ni hech qanday qiymatsiz qaytaradi"
+      - "`reflect.TypeAssert[T]`: `Value` dan `Interface()` chaqirmasdan tipli qiymat olish"
+      - "`Type` va `Value` ga iterator metodlari (`Fields`, `Methods` va boshqalar)"
+      - "Generic `reflect.Map[K, V]` tipi va unga oid metodlar"
     answer: 2
     explain: "Notes: yangi metodlar tipning maydonlari, metodlari, kirish va chiqish parametrlari uchun iteratorlarni qaytaradi; `Value.Fields`/`Methods` har iteratsiyada tip ma'lumotini va qiymatni beradi. `TypeFor` Go 1.22 da, `TypeAssert` Go 1.25 da kelgan."
 task:

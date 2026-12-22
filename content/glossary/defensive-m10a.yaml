@@ -1,0 +1,63 @@
+- term: volatility tartibi
+  aliases: [order of volatility]
+  uz: "Dalilni eng tez yo'qoladigan manbadan (registr, xotira, ulanishlar) barqaroriga qarab yig'ish tartibi (RFC 3227)."
+  course: defensive
+  lesson: 95
+- term: chain of custody
+  uz: "Dalil qayerda, qachon va kim tomonidan yig'ilgani, kim ushlagani va qanday topshirilganining uzluksiz yozuvi."
+  course: defensive
+  lesson: 95
+- term: message digest
+  uz: "Ma'lumotdan hisoblanadigan qisqa hash qiymat. Ikki paytdagi qiymat mosligi baytlar o'zgarmaganini ko'rsatadi, mazmun rostligini emas."
+  course: defensive
+  lesson: 96
+- term: disk image
+  aliases: [bit stream imaging]
+  uz: "Saqlash tashuvchisining bit ma-bit nusxasi: fayllardan tashqari bo'sh joy va o'chirilgan qoldiqlarni ham oladi."
+  course: defensive
+  lesson: 96
+- term: write blocker
+  uz: "Kompyuterning ulangan saqlash tashuvchisiga yozishini to'sadigan apparat yoki dasturiy vosita."
+  course: defensive
+  lesson: 96
+- term: triage to'plami
+  uz: "To'liq image o'rniga savolga javob beradigan tanlab yig'ilgan loglar, konfiguratsiya va artefaktlar. Qamrovi cheklangan va bu yozib qo'yiladi."
+  course: defensive
+  lesson: 96
+- term: MACB
+  uz: "Fayl vaqtlarining qisqartmasi: mazmun o'zgarishi (M), o'qish (A), metadata o'zgarishi (C) va yaratilish (B)."
+  course: defensive
+  lesson: 97
+- term: timestomping
+  uz: "Fayl vaqt belgilarini o'zgartirib, uni boshqa fayllarga o'xshatish (ATT&CK T1070.006). Himoyachi buni manbalar ziddiyatidan qidiradi."
+  course: defensive
+  lesson: 97
+- term: FILETIME
+  uz: "Windows vaqt qiymati: 1601-01-01 UTC dan boshlab 100 nanosekundlik birliklar soni."
+  course: defensive
+  lesson: 97
+- term: wtmp
+  uz: "Linux'da login, logout va yuklanish yozuvlari saqlanadigan ikkilik fayl."
+  course: defensive
+  lesson: 98
+- term: lastlog
+  uz: "Har foydalanuvchining oxirgi kirishini saqlaydigan sparse fayl; to'liq tarix emas."
+  course: defensive
+  lesson: 98
+- term: shell tarixi
+  aliases: [bash tarixi]
+  uz: "Shell saqlaydigan buyruqlar ro'yxati. Foydalanuvchi nazoratida va sozlamaga bog'liq, shuning uchun yakka dalil emas."
+  course: defensive
+  lesson: 98
+- term: Prefetch
+  uz: "Windows dastur ishga tushishini tezlashtirish uchun yaratadigan fayllar; ishga tushirish soni va vaqtlarini saqlaydi."
+  course: defensive
+  lesson: 99
+- term: Amcache
+  uz: "Windows'da dasturlar haqidagi inventar yozuvlari saqlanadigan registry formatidagi fayl. Bajarilganlikni yakka o'zi isbotlamaydi."
+  course: defensive
+  lesson: 99
+- term: SRUM
+  uz: "Windows'ning ilova bo'yicha tarmoq va resurs sarfini saqlaydigan bazasi; manzil va mazmunni bermaydi."
+  course: defensive
+  lesson: 99

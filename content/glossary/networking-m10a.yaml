@@ -1,0 +1,160 @@
+- term: AEAD
+  aliases: [authenticated encryption]
+  uz: "Bir amalda ham shifrlaydigan, ham yaxlitlikni tekshiradigan shifr turi. Natija shifrmatn va authentication tag; tag mos kelmasa ochilgan ma'lumot umuman qaytarilmaydi."
+  course: networking
+  lesson: 84
+- term: nonce
+  aliases: [nonce'lar]
+  uz: "Bir kalit bilan har shifrlashda bir marta ishlatiladigan qiymat. AEAD'da bir kalit va nonce juftligini ikki xabar uchun takrorlash maxfiylikni ham, tag xavfsizligini ham buzadi."
+  course: networking
+  lesson: 84
+- term: authentication tag
+  aliases: [tag]
+  uz: "AEAD shifrlash oxirida hosil bo'ladigan qisqa nazorat qiymati (ChaCha20-Poly1305'da 16 bayt). Shifrmatn yoki qo'shimcha ma'lumot bir bit o'zgarsa, tag mos kelmaydi."
+  course: networking
+  lesson: 84
+- term: Diffie-Hellman
+  aliases: [DH]
+  uz: "Ikki tomon ochiq kanal orqali faqat ochiq qiymatlarni almashib, umumiy maxfiy qiymatni hosil qilish usuli. Tinglovchi ochiq qiymatlarni ko'radi, lekin maxfiy sonlarsiz natijani hisoblay olmaydi."
+  course: networking
+  lesson: 84
+- term: X25519
+  aliases: []
+  uz: "Curve25519 egri chizig'idagi Diffie-Hellman funksiyasi. Maxfiy kalit ham, ochiq kalit ham 32 bayt; TLS 1.3'da eng ko'p ishlatiladigan key_share guruhi."
+  course: networking
+  lesson: 84
+- term: forward secrecy
+  aliases: [perfect forward secrecy]
+  uz: "Server'ning uzoq muddatli kaliti keyinroq o'g'irlansa ham, oldingi sessiyalarni ochib bo'lmaslik xususiyati. Har sessiyada vaqtinchalik (ephemeral) Diffie-Hellman kalitlari ishlatilgani uchun ta'minlanadi."
+  course: networking
+  lesson: 84
+- term: HKDF
+  aliases: []
+  uz: "Bitta maxfiy qiymatdan bir nechta mustaqil kalit hosil qiluvchi funksiya (extract va expand bosqichlari). TLS 1.3 barcha traffic kalitlarini HKDF orqali chiqaradi."
+  course: networking
+  lesson: 84
+- term: raqamli imzo
+  aliases: [digital signature]
+  uz: "Maxfiy kalit egasi xabarga qo'yadigan, ochiq kalit bilan tekshiriladigan qiymat. Xabar kimdan kelganini va o'zgarmaganini isbotlaydi; ma'lumotni yashirmaydi."
+  course: networking
+  lesson: 84
+- term: discrete logarithm
+  aliases: [diskret logarifm]
+  uz: "g^a mod p qiymatidan a ni topish masalasi. Katta p uchun amaliy usul yo'q, kichik p uchun esa qo'pol kuch bilan tez yechiladi; Diffie-Hellman xavfsizligi shunga tayanadi."
+  course: networking
+  lesson: 84
+- term: record layer
+  aliases: [record protocol]
+  uz: "TLS'ning ma'lumotni record'larga bo'lib, har birini 5 baytli header bilan yuboradigan quyi qatlami. TLS 1.3'da record'lar AEAD bilan himoyalanadi."
+  course: networking
+  lesson: 85
+- term: TLSInnerPlaintext
+  aliases: []
+  uz: "TLS 1.3'da shifrlanadigan ichki struktura: ma'lumot, uning haqiqiy turi bayti va ixtiyoriy nol padding. Tashqi header'da tur doim 23 ko'rinadi, haqiqiy tur yashirin qoladi."
+  course: networking
+  lesson: 85
+- term: close_notify
+  aliases: []
+  uz: "TLS ulanishini tartibli yopish uchun yuboriladigan alert. Uni qabul qilmasdan TCP uzilsa, ma'lumot kesilgan (truncation) bo'lishi mumkin."
+  course: networking
+  lesson: 85
+- term: KeyUpdate
+  aliases: []
+  uz: "TLS 1.3'da ulanishni uzmasdan traffic kalitlarini yangilash uchun handshake xabari. Yangi kalitdan keyin record sequence number noldan boshlanadi."
+  course: networking
+  lesson: 85
+- term: traffic secret
+  aliases: [traffic secret'lar]
+  uz: "Handshake va ilova ma'lumotlari uchun alohida hosil qilinadigan maxfiy qiymat. Undan HKDF orqali record kaliti va iv chiqariladi."
+  course: networking
+  lesson: 85
+- term: SSLKEYLOGFILE
+  aliases: [keylog]
+  uz: "Brauzer yoki kutubxona sessiya maxfiy qiymatlarini yozadigan fayl (muhit o'zgaruvchisi bilan beriladi). Wireshark yoki tshark shu fayl bilan TLS trafigini ochib ko'rsatadi; faqat sinov uchun."
+  course: networking
+  lesson: 85
+- term: ClientHello
+  aliases: []
+  uz: "TLS handshake'ni boshlaydigan birinchi xabar: client qo'llaydigan cipher suite'lar, guruhlar, kengaytmalar va key_share ro'yxati."
+  course: networking
+  lesson: 86
+- term: ServerHello
+  aliases: []
+  uz: "Server'ning ClientHello'ga javobi: tanlangan cipher suite, versiya va server'ning key_share qiymati. Undan keyingi handshake xabarlari shifrlangan."
+  course: networking
+  lesson: 86
+- term: HelloRetryRequest
+  aliases: [HRR]
+  uz: "Server ClientHello'dagi key_share guruhlarini qabul qilmasa, yangi ClientHello so'rab yuboradigan maxsus ServerHello. Bir qo'shimcha RTT qo'shadi."
+  course: networking
+  lesson: 86
+- term: key_share
+  aliases: [key_share kengaytmasi]
+  uz: "ClientHello va ServerHello ichidagi kengaytma: tanlangan guruh (masalan X25519) va ochiq Diffie-Hellman qiymati. Shu sababli kalit kelishuvi birinchi RTT'dayoq bo'ladi."
+  course: networking
+  lesson: 86
+- term: cipher suite
+  aliases: [cipher suite'lar]
+  uz: "TLS 1.3'da record'ni himoyalaydigan AEAD algoritmi va HKDF uchun hash'ni nomlaydigan juftlik (masalan TLS_AES_128_GCM_SHA256)."
+  course: networking
+  lesson: 86
+- term: GREASE
+  aliases: []
+  uz: "Client ro'yxatlariga ataylab qo'shiladigan zaxira qiymatlar (0x0A0A kabi). Server'lar noma'lum qiymatlarni to'g'ri e'tiborsiz qoldirishini muntazam tekshirib turadi."
+  course: networking
+  lesson: 86
+- term: CertificateVerify
+  aliases: []
+  uz: "Server handshake transkripti ustidan o'z maxfiy kaliti bilan qo'ygan imzosini yuboradigan xabar. Sertifikat egasi kalitga haqiqatan ega ekanini isbotlaydi."
+  course: networking
+  lesson: 86
+- term: transcript hash
+  aliases: []
+  uz: "Handshake xabarlarining shu paytgacha hash'i. Kalitlar va imzolar unga bog'lanadi, shuning uchun xabarlardan birini o'zgartirish keyingi tekshiruvlarni buzadi."
+  course: networking
+  lesson: 86
+- term: EncryptedExtensions
+  aliases: []
+  uz: "TLS 1.3'da server yuboradigan birinchi shifrlangan handshake xabari: sertifikat bilan bog'liq bo'lmagan kengaytmalar shu yerda keladi."
+  course: networking
+  lesson: 86
+- term: X.509
+  aliases: [X509]
+  uz: "Sertifikat formati: subject, issuer, ochiq kalit, amal qilish muddati va kengaytmalar, issuer imzosi bilan. TLS server haqiqiyligi shu sertifikatlar bilan tekshiriladi."
+  course: networking
+  lesson: 87
+- term: trust store
+  aliases: [root store]
+  uz: "Tizim yoki brauzer ishonadigan root sertifikatlar ro'yxati. Zanjir shu ro'yxatdagi sertifikatlardan biriga yetib borsagina tekshiruv muvaffaqiyatli bo'ladi."
+  course: networking
+  lesson: 87
+- term: intermediate CA
+  aliases: [intermediate sertifikat]
+  uz: "Root CA tomonidan imzolangan va leaf sertifikatlarni imzolaydigan CA. Root kalitini kundalik ishdan olib qo'yish imkonini beradi."
+  course: networking
+  lesson: 87
+- term: root CA
+  aliases: [root sertifikat]
+  uz: "Zanjirning yuqori nuqtasi: o'zi imzolagan (self-signed) sertifikat, unga ishonish trust store'da qo'lda belgilanadi."
+  course: networking
+  lesson: 87
+- term: subjectAltName
+  aliases: [SAN]
+  uz: "Sertifikat qaysi DNS nomlari yoki IP manzillarga tegishli ekanini ko'rsatadigan kengaytma. Host nomi aynan shu ro'yxatga qarab tekshiriladi, CN'ga qarab emas."
+  course: networking
+  lesson: 87
+- term: wildcard
+  aliases: [wildcard sertifikat]
+  uz: "Nomning chap tomondagi butun label'i o'rnida * turgan sertifikat nomi (*.example.com). U faqat bitta label'ga mos keladi, ya'ni a.b.example.com ga mos kelmaydi."
+  course: networking
+  lesson: 87
+- term: pathlen
+  aliases: [pathLenConstraint]
+  uz: "basicConstraints ichidagi chegara: bu CA ostida ketma-ket nechta intermediate CA bo'lishi mumkin. Chegaradan oshgan zanjir rad etiladi."
+  course: networking
+  lesson: 87
+- term: DER
+  aliases: []
+  uz: "Sertifikatlar yoziladigan ikkilik kodlash: har maydon tur, uzunlik, qiymat (TLV) ko'rinishida. PEM esa DER'ning base64 ko'rinishi."
+  course: networking
+  lesson: 87

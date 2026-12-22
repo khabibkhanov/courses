@@ -16,10 +16,10 @@
     {
       "q": "Shortener click statistikasini ko'rsatishi va phishing havolani darhol bloklay olishi kerak. Qaysi redirect kodi mos?",
       "options": [
-        "301, chunki server yuklamasi kamroq",
-        "302, chunki standart bo'yicha brauzerda cache lanmaydi va har bir click serverga keladi",
-        "200 va JavaScript redirect",
-        "304 Not Modified"
+        "301, chunki brauzer uni cache qiladi va server yuklamasi ancha kamayadi",
+        "302, chunki u odatda brauzerda cache lanmaydi va har bir click serverga keladi",
+        "200 va JavaScript redirect, chunki usiz click larni sanab bo'lmaydi",
+        "304 Not Modified, chunki brauzer har safar manzilni serverdan so'raydi"
       ],
       "answer": 1,
       "why": "301 brauzerda cache lanib, keyingi click lar serverga kelmasligi mumkin - analitika va bloklash yo'qoladi."
@@ -27,10 +27,10 @@
     {
       "q": "Counter asosidagi kodlarning asosiy xavfsizlik muammosi va uning yechimi qaysi?",
       "options": [
-        "To'qnashuv; yechim - hash",
-        "Ketma-ket kodlar taxmin qilinadi va sanab chiqiladi; yechim - base62 dan oldin teskari aylanadigan aralashtirish",
-        "Kodlar juda uzun; yechim - base64",
-        "Counter juda sekin; yechim - UUID"
+        "To'qnashuv: bitta kod ikki URL ga tushadi; yechim: kodni uzun URL hash'idan olish",
+        "Kodlarni taxmin qilib sanab chiqish mumkin; yechim: teskari aylanadigan aralashtirish",
+        "Kodlar tez uzayib ketadi; yechim: base62 o'rniga base64 alifbosiga o'tib, belgini tejash",
+        "Counter sekin va bottleneck bo'ladi; yechim: tasodifiy UUID ni to'liq kod qilib berish"
       ],
       "answer": 1,
       "why": "Biyektiv aralashtirish noyoblikni saqlaydi, lekin natijani tasodifiy ko'rsatadi."
@@ -38,10 +38,10 @@
     {
       "q": "Counter diapazonlari (har instance 10 000 lik blok oladi) yondashuvida instance o'lsa nima bo'ladi?",
       "options": [
-        "Kodlar takrorlanadi",
-        "Blokning ishlatilmagan qismi yo'qoladi, lekin noyoblik buzilmaydi",
-        "Butun tizim to'xtaydi",
-        "Barcha instance lar qayta sinxronlanishi kerak"
+        "Kodlar takrorlanadi, chunki yangi instance o'sha blokni boshidan oladi",
+        "Blokning ishlatilmagan qismi yo'qoladi, lekin kodlar noyobligi buzilmay qoladi",
+        "Butun tizim to'xtaydi, chunki keyingi blok eskisi tugamaguncha berilmaydi",
+        "Barcha instance lar to'xtab, bloklarni o'zaro qayta taqsimlashi kerak bo'ladi"
       ],
       "answer": 1,
       "why": "Blok faqat bitta instance ga berilgan; ishlatilmagan raqamlar shunchaki tashlanadi, 3.5 trillionlik maydonda bu ahamiyatsiz."
@@ -49,10 +49,10 @@
     {
       "q": "Bitta viral havola sekundiga 50 000 marta ochilmoqda va bitta Redis shardi chegaraga yetdi. Eng to'g'ri birinchi chora?",
       "options": [
-        "Redis ni kattaroq mashinaga ko'chirish",
-        "Redirect servis ichida qisqa TTL li lokal in-process cache qo'shish",
-        "Havolani o'chirish",
-        "Bazaga to'g'ridan-to'g'ri o'qishga o'tish"
+        "Redis ni kattaroq mashinaga ko'chirib, ko'p yadroga yukni bo'lish",
+        "Redirect servisga qisqa TTL li lokal in-process cache qo'shish",
+        "Viral havolani vaqtincha o'chirib, trafik pasaygach qayta yoqish",
+        "Bu kalitni Redis siz to'g'ridan-to'g'ri bazadan o'qishga o'tkazish"
       ],
       "answer": 1,
       "why": "Lokal cache bitta kalitga Redis so'rovlarini instance soniga va TTL ga bog'liq kichik songa tushiradi."
@@ -60,23 +60,33 @@
     {
       "q": "Analitika bazasi (ClickHouse) sekinlashdi. To'g'ri dizaynda redirect latency siga nima bo'ladi?",
       "options": [
-        "Redirect ham sekinlashadi",
-        "Ta'sir qilmaydi, chunki click hodisalari Kafka orqali asinxron yuboriladi",
-        "Redirect to'xtaydi",
-        "Redirect 301 ga o'tadi"
+        "Redirect ham sekinlashadi, chunki javob click yozuvini kutib turadi",
+        "Ta'sir qilmaydi: click hodisalari Kafka orqali asinxron yuboriladi",
+        "Redirect to'xtaydi, chunki servis click sonini ClickHouse dan o'qiydi",
+        "Redirect 301 ga o'tib, keyingi click larni brauzer cache'idan beradi"
       ],
       "answer": 1,
       "why": "Redirect va analitika yo'llari ajratilgan; analitika sekinlashishi faqat statistika kechikishiga olib keladi."
     },
     {
       "q": "Botlar mavjud bo'lmagan tasodifiy kodlar bilan skanerlamoqda va har so'rov bazaga tushmoqda. Qaysi chora?",
-      "options": ["Negative cache - topilmadi natijasini qisqa muddat cache lash", "Cache TTL ni oshirish", "301 ga o'tish", "Kod uzunligini qisqartirish"],
+      "options": [
+        "Negative cache: \"topilmadi\" natijasini qisqa muddat cache'da saqlash",
+        "Mavjud kodlarning TTL ini oshirish, shunda ular bazaga kamroq boradi",
+        "Redirect'ni 301 ga o'tkazish, shunda botlar javobni brauzerda saqlaydi",
+        "Yangi kodlarni qisqartirish, shunda tasodifiy taxminlar cache'ga tushadi"
+      ],
       "answer": 0,
       "why": "Mavjud bo'lmagan kalitlar oddiy cache-aside da har doim miss beradi; negative cache bu yuklamani yutadi."
     },
     {
       "q": "Kod partition key bo'lib, kodlar ketma-ket counter dan keladi. Qaysi partitioning sxemasi hot partition yaratadi?",
-      "options": ["Hash partitioning", "Range partitioning kod bo'yicha", "Consistent hashing", "Virtual node lar bilan hash"],
+      "options": [
+        "Hash partitioning: ketma-ket kodlarning hash'i bitta shardga tushadi",
+        "Range partitioning: kod qiymati oralig'i bo'yicha shardlarga bo'lish",
+        "Consistent hashing: yangi kodlar halqada doim oxirgi tugunga tushadi",
+        "Virtual node li hash: har vnode ketma-ket kodlar blokini oladi"
+      ],
       "answer": 1,
       "why": "Range partitioning da ketma-ket yangi kalitlar hammasi oxirgi diapazonga, ya'ni bitta shardga tushadi."
     },

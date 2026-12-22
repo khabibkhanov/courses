@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Ilova roliga `storage:*` huquqi va `*` resurs berildi, 'har ehtimolga qarshi'. Bu qaysi tamoyilga zid?"
     options:
-      - "Defense in depth"
-      - "Fail open"
-      - "Least privilege (deny by default): ruxsat faqat kerakli amal va resurs uchun beriladi"
-      - "Separation of concerns"
+      - "Defense in depth: himoya bir nechta mustaqil qatlamdan iborat bo'lishi kerak"
+      - "Fail closed: xato yuz berganda tizim ruxsat bermaslik tomonga yiqilishi kerak"
+      - "Least privilege (deny by default): faqat kerakli amal va resursga ruxsat beriladi"
+      - "Separation of duties: muhim amalni bir kishining o'zi bajara olmasligi kerak"
     answer: 2
     explain: "A01:2025 least privilege'ni deny by default deb ataydi: ommaviy resurslardan tashqari, ruxsat aniq kerakli imkoniyat, rol yoki foydalanuvchi uchun beriladi. Keng wildcard buning aksi."
   - q: "OWASP Secure Cloud Architecture Cheat Sheet ilovaning storage'ga kirishi uchun qaysi yo'lni tavsiya qiladi?"
     options:
-      - "Kodga doimiy access key yozish"
-      - "Public bucket yaratish"
-      - "Hamma pod'ga bitta umumiy kalit berish"
-      - "Workload identity yoki federated role orqali qisqa muddatli credential olish, doimiy kalit o'rniga"
+      - "Doimiy access key yaratib, uni maxfiy private repodagi kodga yozib qo'yish"
+      - "Bucket'ni public qilib, ilovaga hech qanday kalit kerak bo'lmasligini ta'minlash"
+      - "Hamma pod'larga bitta umumiy kalit berib, uni markazlashgan holda boshqarish"
+      - "Workload identity yoki federated role orqali qisqa muddatli credential olish"
     answer: 3
     explain: "Cheat sheet: servisni workload identity yoki federated role bilan autentifikatsiya qiling va qisqa muddatli credential oling, doimiy kalitni joylashtirmang; huquqni kerakli storage amallari va resurslari bilan cheklang."
   - q: "Signed URL haqida cheat sheet nimani ogohlantiradi?"
     options:
-      - "URL'ni bilgan har kim resursga anonim kira oladi; muddat va sezgirlik e'tiborga olinadi"
-      - "Signed URL hech qachon ishlamaydi"
-      - "Signed URL faqat shifrlangan fayllar uchun"
-      - "Signed URL IAM'dan xavfsizroq, shuning uchun sezgir ma'lumot uchun eng yaxshi"
+      - "URL'ni bilgan har qanday kishi muddati ichida resursga anonim kira oladi"
+      - "URL faqat uni yaratgan foydalanuvchining sessiyasi bilan ochiladi"
+      - "URL faqat bir marta ishlaydi, shuning uchun muddat qo'yish shart emas"
+      - "Sezgir ma'lumot uchun eng yaxshi usul, chunki u IAM'dan xavfsizroq"
     answer: 0
     explain: "Cheat sheet: URL berilsa istalgan kishi anonim kiradi, muddatni o'ylash kerak, va usul faqat juda sezgir bo'lmagan foydalanuvchi ma'lumoti uchun tavsiya etiladi."
   - q: "Public object storage haqida cheat sheet nima deydi?"
     options:
-      - "Eng yaxshi usul"
-      - "Faqat ommaviy, sezgir bo'lmagan resurslar uchun; unda biroz vaqt turgan ma'lumot ham ommaga oshkor bo'lgan deb hisoblanadi"
-      - "Faqat kichik fayllar uchun"
-      - "Xavfsiz, chunki URL topish qiyin"
+      - "Eng yaxshi usul: ilova serveri ortiqcha yukdan qutuladi va fayllar ancha tez beriladi"
+      - "Faqat ommaviy va sezgir bo'lmagan resurslar uchun ishlatsa bo'ladi, xolos"
+      - "Qisqa vaqt turgan sezgir fayl xavfsiz: o'chirilsa, oshkor sanalmaydi"
+      - "Xavfsiz, chunki tasodifiy fayl nomli URL'ni topib bo'lmaydi"
     answer: 1
-    explain: "Public storage tavsiya etilmaydi: ichidagi ma'lumot istalgan muddat turgan bo'lsa ham ommaga oshkor bo'lgan deb qaraladi, va u hujumchiga qo'shimcha razvedka beradi."
+    explain: "Public storage sezgir ma'lumot uchun tavsiya etilmaydi: ichida istalgancha qisqa vaqt turgan ma'lumot ham ommaga oshkor bo'lgan deb qaraladi, va u hujumchiga qo'shimcha razvedka beradi."
   - q: "PaaS yoki SaaS ishlatilsa ham, sizning zimmangizda nima qoladi?"
     options:
-      - "Hech narsa: hammasi provayderniki"
-      - "Faqat jismoniy server"
-      - "Provayder zimmasida bo'lmagan qatlamlar: masalan o'z ma'lumotlaringiz, kirish sozlamalari va ilova konfiguratsiyasi"
-      - "Faqat to'lov"
+      - "Hech narsa: PaaS va SaaS'da xavfsizlikning barchasi provayder zimmasida"
+      - "Jismoniy server va data center xavfsizligi, qolgani provayderda"
+      - "Ma'lumotlaringiz, kirish huquqlari va ilovangiz konfiguratsiyasi"
+      - "Faqat to'lovni nazorat qilish: ruxsatlarni provayder o'zi to'g'ri sozlaydi"
     answer: 2
     explain: "Shared responsibility modelida provayder qanchalik ko'p qatlamni boshqarsa, sizning mas'uliyatingiz shuncha kamayadi, lekin to'liq yo'qolmaydi. Ruxsatlar va ma'lumotlar sizniki bo'lib qoladi (A02:2025: noto'g'ri sozlangan bulut ruxsatlari)."
   - q: "Hujumchi static (muddatsiz) kalitni o'g'irladi. Qisqa muddatli credential bilan taqqoslaganda asosiy farq?"
     options:
-      - "Farq yo'q"
-      - "Temp credential kuchliroq huquq beradi"
-      - "Static kalit tezroq ishlaydi"
-      - "Static kalit hujumchida muddatsiz ishlaydi, temp credential esa TTL tugagach o'zi yaroqsiz bo'ladi"
+      - "Farq yo'q: o'g'irlangan har qanday kalit qo'lda bekor qilinmaguncha ishlayveradi"
+      - "Temp credential kuchliroq huquq beradi, shu sabab u o'g'irlansa xavfliroq"
+      - "Static kalit tezroq ishlaydi: temp kalit har so'rovda qayta tasdiqlanadi"
+      - "Static kalit muddatsiz ishlaydi, temp esa TTL tugagach o'zi yaroqsiz bo'ladi"
     answer: 3
     explain: "Qisqa muddatli credential o'g'irlansa ham tezda amal qilmay qoladi. Static kalit rotatsiya qilinmaguncha (yoki bekor qilinmaguncha) ishlaydi; shuning uchun zarar oynasi keskin farq qiladi."
 task:

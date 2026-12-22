@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "DIP, DI va IoC konteyner o'rtasidagi to'g'ri munosabat qaysi?"
     options:
-      - "Uchalasi bir narsa"
-      - "DIP - bog'liqlik yo'nalishi haqidagi tamoyil; DI - bog'liqlikni tashqaridan berish texnikasi; konteyner - DI'ni avtomatlashtiradigan vosita"
-      - "DI - tamoyil, DIP - framework"
-      - "IoC konteynersiz DIP mumkin emas"
+      - "Uchalasi bir tushunchaning nomi: bog'liqlikni konteynerdan olish"
+      - "DIP: yo'nalish tamoyili; DI: tashqaridan berish; konteyner: avtomatlashtirish"
+      - "DI: yo'nalish tamoyili; DIP: uni amalga oshiradigan framework; konteyner: DI'ning boshqa nomi"
+      - "DIP faqat DI, DI esa faqat IoC konteyner orqali qilinishi mumkin"
     answer: 1
     explain: "DIP'ni konteynersiz, oddiy konstruktor argumentlari bilan bajarish mumkin. DI esa DIP'siz ham ishlatilishi mumkin (konkret klassni injekt qilish). Konteyner faqat obyektlar grafini yig'ishni avtomatlashtiradi."
   - q: "NestJS'da `constructor(private readonly repo: VehicleRepository)` va `VehicleRepository` - `interface`. Bootstrap'da nima bo'ladi?"
     options:
-      - "Nest avtomatik ravishda interfeysni amalga oshiradigan klassni topadi"
-      - "Hammasi ishlaydi, chunki TypeScript interfeysni biladi"
-      - "Nest bog'liqlikni resolve qila olmaydi: interfeys kompilyatsiyada o'chiriladi va runtime'da token sifatida mavjud emas"
-      - "Nest yangi bo'sh obyekt yaratadi"
+      - "Nest interfeysni amalga oshiradigan klassni providers ro'yxatidan o'zi topib beradi"
+      - "Hammasi ishlaydi, chunki `emitDecoratorMetadata` interfeys nomini token qilib saqlaydi"
+      - "Nest bog'liqlikni resolve qila olmaydi: interfeys runtime'da mavjud emas"
+      - "Nest xato bermaydi va `repo` o'rniga interfeys shaklidagi bo'sh obyekt yaratib beradi"
     answer: 2
     explain: "NestJS hujjatida aytilganidek, Nest konstruktor parametrini TypeScript emit qilgan metadata orqali resolve qiladi va tip runtime'da mavjud bo'lishi, ya'ni klass bo'lishi kerak. Interfeys uchun string/Symbol token va `@Inject()` yoki abstrakt klass kerak."
   - q: "Clean Architecture'da DIP'ning \"inversion\" so'zi nimani anglatadi?"
     options:
-      - "Manba kod bog'liqligi nazorat oqimiga teskari yo'nalishda: yuqori darajali qoida past darajali modulni chaqiradi, lekin unga emas, abstraksiyaga bog'liq va past darajali modul o'sha abstraksiyani amalga oshiradi"
-      - "Klasslar ierarxiyasini teskari qilish"
-      - "Testlarni koddan oldin yozish"
-      - "Ma'lumotlar bazasini UI'dan oldin loyihalash"
+      - "Manba kod bog'liqligi nazorat oqimiga teskari: quyi modul abstraksiyaga bog'liq"
+      - "Klass ierarxiyasi ag'dariladi: abstrakt ota klass voris klassga bog'liq"
+      - "Nazorat oqimi teskari bo'ladi: DB adapteri biznes qoidalarini o'zi chaqirib turadi"
+      - "Loyihalash tartibi ag'dariladi: avval baza, keyin UI chiziladi"
     answer: 0
     explain: "Nazorat oqimi: biznes qoidasi -> repository -> DB. Manba bog'liqligi: biznes qoidasi -> port (abstraksiya) <- DB adapter. Bog'liqlik o'qi nazorat oqimiga qarshi burilgan, shuning uchun \"inversion\"."
   - q: "Kim abstraksiyaga (port interfeysiga) egalik qilishi kerak?"
     options:
-      - "Infratuzilma moduli (masalan, `PrismaModule`)"
-      - "Umumiy `interfaces/` papkasi"
-      - "Har bir implementatsiya o'z interfeysini e'lon qiladi"
-      - "Uni ishlatadigan yuqori darajali modul: interfeys mijoz ehtiyojini ifodalaydi va mijoz bilan birga yashaydi"
+      - "Infratuzilma moduli (masalan, `PrismaModule`), chunki amalga oshirishni u biladi"
+      - "Umumiy `interfaces/` papkasi, chunki barcha modullar uni bir joydan import qiladi"
+      - "Har bir implementatsiya, chunki u o'zi taklif qiladigan metodlarni e'lon qiladi"
+      - "Uni ishlatadigan yuqori darajali modul: interfeys mijoz ehtiyojini aytadi"
     answer: 3
     explain: "Agar interfeys infratuzilma modulida bo'lsa, domen modul baribir infratuzilmaga bog'liq va inversiya bo'lmadi. Port mijoz tilida, mijoz modulida e'lon qilinadi, adapter esa uni import qiladi."
   - q: "Qaysi holatda konkret klassni to'g'ridan-to'g'ri injekt qilish (abstraksiyasiz) oqilona?"
     options:
-      - "Hech qachon"
-      - "Bog'liqlik barqaror, bitta implementatsiyaga ega, testda almashtirish shart emas yoki uni konteyner orqali osongina almashtirish mumkin (masalan, sof hisoblash servisi yoki `ConfigService`)"
-      - "Faqat Java'da"
-      - "Faqat bog'liqlik tashqi tarmoq servisi bo'lsa"
+      - "Hech qachon, chunki DIP har bir bog'liqlik uchun abstraksiya talab qiladi"
+      - "Bog'liqlik barqaror, implementatsiyasi bitta va testda almashtirish muammo emas"
+      - "Loyiha Java'da yozilganda, chunki u yerda klass va interfeys bir xil ishlaydi"
+      - "Bog'liqlik tashqi API bo'lsa, chunki uning xatti-harakatini o'zgartira olmaymiz"
     answer: 1
     explain: "Martin ham barqaror konkret narsalarga (masalan, standart kutubxonaga) bog'lanishni muammo deb bilmaydi. DIP o'zgaruvchan, xavfli konkret narsalar (DB, tashqi API, framework) uchun muhim. NestJS'da `overrideProvider` testda konkret klassni ham almashtira oladi."
   - q: "`useFactory` qachon `useClass`dan yaxshiroq?"
     options:
-      - "Har doim"
-      - "Hech qachon"
-      - "Implementatsiyani tanlash yoki yaratish runtime ma'lumotiga (config, boshqa provider) bog'liq bo'lsa, masalan, muhitga qarab S3 yoki lokal disk"
-      - "Klassda konstruktor bo'lmasa"
+      - "Har doim, chunki factory yozish DI konteynersiz ham testlashni osonlashtiradi"
+      - "Klassning o'z bog'liqliklari bo'lsa, chunki `useClass` ularni inject qila olmaydi"
+      - "Implementatsiyani tanlash yoki yaratish runtime ma'lumotiga bog'liq bo'lsa, masalan config"
+      - "Klassda konstruktor bo'lmasa, chunki `useClass` bunday klass nusxasini yaratmaydi"
     answer: 2
-    explain: "`useFactory` `inject` ro'yxatidagi provider'larni argument sifatida oladi va qaysi obyektni qaytarishni kod bilan hal qiladi. `useClass` esa ro'yxatdan o'tkazish vaqtida tanlangan klassni yaratadi."
+    explain: "`useFactory` `inject` ro'yxatidagi provider'larni argument sifatida oladi va qaysi obyektni qaytarishni kod bilan hal qiladi, masalan, muhitga qarab S3 yoki lokal disk. `useClass` esa ro'yxatdan o'tkazish vaqtida tanlangan klassni yaratadi."
 task:
   title: "Yoqilg'i servisini infratuzilmadan ajratish (NestJS)"
   prompt: |

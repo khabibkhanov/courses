@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Servis `{\"device_id\": 9007199254740993}` JSON'ini qabul qiladi. Node.js'da `JSON.parse` shu qiymatni nima deb o'qiydi, Go'da `int64` maydoniga `json.Unmarshal` nima beradi?"
     options:
-      - "Ikkalasida ham 9007199254740993"
-      - "Node.js 9007199254740992 (Number float64), Go 9007199254740993 (int64 maydon aniq saqlaydi)"
-      - "Node.js xato beradi, Go 9007199254740992 qaytaradi"
-      - "Ikkalasida ham 9007199254740992"
+      - "Node.js ham, Go ham: 9007199254740993"
+      - "Node.js ...992, Go esa ...993 qiymat beradi"
+      - "Node.js xato beradi, Go esa ...992 beradi"
+      - "Node.js ham, Go ham: 9007199254740992"
     answer: 1
     explain: "Node.js'da JSON raqami Number (float64) bo'ladi va 2^53 dan katta butun sonlar aniq ifodalanmaydi: lokal o'lchovda 9007199254740992 chiqdi. Go'da maydon turi int64 bo'lsa, dekoder raqamni to'g'ridan-to'g'ri int64 sifatida o'qiydi. Lekin `map[string]any` ga o'qilsa, Go ham float64 beradi."
   - q: "Quyidagilardan qaysi biri Go'ni Node.js o'rniga tanlash uchun eng kuchli dalil?"
     options:
-      - "Jamoa Go'ni yoqtiradi"
-      - "Servis I/O kutishdan emas, CPU ishidan (parse, kodlash, hisoblash) iborat va bir jarayonda barcha yadrolarni ishlatishi kerak"
-      - "Servisda 50 ta route bor"
-      - "Servis HTTP orqali JSON qaytaradi"
+      - "Jamoa Go sintaksisini yoqtiradi va yangi tilni sinab ko'rmoqchi"
+      - "Ish CPU'ga bog'liq va bir jarayonda barcha yadrolar kerak"
+      - "Servisda 50 ta route bor va ularni tartibli saqlash kerak"
+      - "Servis HTTP orqali ko'p JSON qaytaradi va bazani kutadi"
     answer: 1
     explain: "Go goroutine'lari runtime tomonidan barcha mavjud yadrolarga taqsimlanadi, Node.js'da esa JavaScript kodi bitta thread'da ishlaydi (parallellik uchun worker_threads yoki bir nechta jarayon kerak). Route soni va JSON qaytarish ikkala stackda ham muammo emas; 'yoqtiradi' esa texnik dalil emas."
   - q: "Kichik jamoa Nest.js'da ishlaydigan CRUD admin panel backend'ini Go'ga ko'chirishni o'ylayapti. Sabab: 'Go tezroq'. Servis yuki past, bottleneck Postgres so'rovlari. Eng mantiqiy qaror?"
     options:
-      - "Ko'chirish: Go har doim tezroq"
-      - "Avval profil qilib bottleneck'ni aniqlash; so'rovlar sekin bo'lsa, tilni almashtirish uni tuzatmaydi"
-      - "Faqat controller'larni Go'da qayta yozish"
-      - "Node.js'ni worker_threads'ga o'tkazish"
+      - "Ko'chirish: kompilyatsiya qilinadigan til so'rovlarni ham tezlatadi"
+      - "Avval profil qilish: tilni almashtirish sekin so'rovni tuzatmaydi"
+      - "Controller'larni Go'da yozish: bazani kutish vaqti shunda qisqaradi"
+      - "`worker_threads` qo'shish: Postgres so'rovlari parallel tezlashadi"
     answer: 1
     explain: "Bottleneck ma'lumotlar bazasida bo'lsa, til almashtirish kutish vaqtini kamaytirmaydi, lekin ko'chirish xarajati (qayta yozish, yangi ekosistema, jamoa o'rganishi) aniq. Qaror o'lchovga tayanishi kerak: diagnostika asboblari (pprof, trace) va SQL tahlili."
   - q: "Go servisi konteynerda xotira limitiga yaqin ishlaydi va vaqti-vaqti bilan OOM bilan o'ladi. gc-guide bo'yicha qaysi sozlama GC'ga umumiy xotira bo'yicha yumshoq yuqori chegara beradi?"
@@ -46,18 +46,18 @@ quiz:
     explain: "GOMEMLIMIT (Go 1.19 dan) runtime'ga yumshoq xotira limiti beradi: limitga yaqinlashganda GC tez-tez ishlaydi. GOGC heap o'sish nisbatini boshqaradi, GOMAXPROCS yadrolar sonini. GOGC=off limitsiz o'sishga olib kelishi mumkin. Limit kafolat emas: jonli ma'lumotning o'zi limitdan katta bo'lsa, OOM baribir bo'ladi."
   - q: "Node.js'da `await` bilan chaqirilgan funksiya xato bersa, `throw` yuqoriga ko'tariladi. Go'da shu xatti-harakat nimaga mos keladi va yetishmasligi mumkin bo'lgan narsa nima?"
     options:
-      - "Go'da ham throw bor, faqat nomi panic"
-      - "Funksiya error qaytaradi va chaqiruvchi uni tekshiradi; tekshirishni unutish kompilyator xatosi emas, shuning uchun vet/linter va sinov kerak"
-      - "Go xatoni avtomatik tarqatadi"
-      - "Go'da xato yo'q, faqat nil qiymat"
+      - "Go'dagi `panic`: u `throw` kabi kutilgan xatolar uchun ishlatiladi"
+      - "`error` qaytariladi, lekin uni tekshirishni unutish mumkin"
+      - "Go `error` ni o'zi yuqoriga tarqatadi, faqat log yozilmay qoladi"
+      - "`nil` qaytariladi, chunki Go'da xato qiymati tushunchasi yo'q"
     answer: 1
     explain: "Go'da xato oddiy qiymat va uni tarqatish aniq yoziladi (`if err != nil`). Natijani e'tiborsiz qoldirish kompilyatsiyaga to'sqinlik qilmaydi (95-dars), shuning uchun errcheck kabi linterlar ishlatiladi. panic kutilgan xatolar uchun emas, dastur xatolari uchun."
   - q: "Dars 'muallifning tajribaviy bahosi' deb belgilagan fikrlar o'quvchi uchun nimani anglatadi?"
     options:
-      - "Ular rasmiy hujjatlardan olingan va isbotlangan"
-      - "Ular lokal o'lchangan raqamlar"
-      - "Ular muallifning amaliy fikri: o'z jamoangiz sharoitida tekshirib ko'rish kerak, qaror manbasi sifatida emas"
-      - "Ular Node.js tarafdorlarining fikri"
+      - "Ular rasmiy hujjatlardan olingan va isbotlangan faktlar"
+      - "Ular lokal mashinada o'lchab tasdiqlangan raqamlar"
+      - "Ular muallif fikri: o'z sharoitingizda tekshirish kerak"
+      - "Ular Node.js hamjamiyati fikri, Go uchun amal qilmaydi"
     answer: 2
     explain: "Tilni tanlash ko'p jihatdan kontekstga bog'liq: jamoa, mavjud kod, talablar. Dars faktlarni (o'lchov, hujjat) va baholarni ajratib beradi, shunda o'quvchi qaysi biriga qanchalik tayanishini biladi."
 task:

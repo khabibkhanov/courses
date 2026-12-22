@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "Ousterhout murakkablikni qanday ta'riflaydi?"
     options:
-      - "Kodning qatorlar soni"
-      - "Tizimni tushunish va o'zgartirishni qiyinlashtiradigan har qanday struktura xususiyati"
-      - "Algoritmning vaqt murakkabligi (Big-O)"
-      - "Bog'liqliklar (dependency) soni"
+      - "Kod bazasidagi jami qatorlar soni: kod qancha ko'p bo'lsa, tizim shuncha murakkab"
+      - "Tizimni tushunish va o'zgartirishni qiyinlashtiradigan struktura xususiyati"
+      - "Algoritmning vaqt murakkabligi (Big-O): sekin algoritm tizimni murakkab qiladi"
+      - "Modullar orasidagi bog'liqliklar (dependency) soni: har bir import murakkablikdir"
     answer: 1
     explain: "Ousterhout uchun murakkablik - bu algoritmik emas, balki tuzilmaviy tushuncha: tizimni tushunish va o'zgartirishni qiyinlashtiradigan hamma narsa. Qatorlar soni yoki dependency soni faqat uning ba'zi belgilari bo'lishi mumkin."
   - q: "Martinning kitobidagi \"o'qish va yozish nisbati\" g'oyasidan qaysi amaliy xulosa kelib chiqadi?"
     options:
-      - "Kodni o'qishni osonlashtirish yozishni ham tezlashtiradi, chunki yozish vaqtining katta qismi mavjud kodni o'qishga ketadi"
-      - "Kodni tezroq yozish uchun qisqa nomlar ishlatish kerak"
-      - "Kod sharhlarini ko'paytirish kerak"
-      - "Kod review'ni bekor qilish kerak"
+      - "O'qishni osonlashtirish yozishni ham tezlashtiradi, chunki yozayotganda ham kod o'qiladi"
+      - "Kodni tezroq yozish uchun qisqa nomlar ishlatish kerak, chunki yozishga kam vaqt ketadi"
+      - "Kod sharhlarini ko'paytirish kerak, chunki o'quvchi koddan ko'ra sharhni tezroq o'qiydi"
+      - "Kod review'ni bekor qilish kerak, chunki u yozishga qoladigan vaqtni o'qishga sarflatadi"
     answer: 0
     explain: "Martin yangi kod yozayotganda ham dasturchi vaqtining asosiy qismini eski kodni o'qishga sarflashini ta'kidlaydi. Shuning uchun o'qilishi oson kod yozish tezligini ham oshiradi."
   - q: "Quyidagilardan qaysi biri toza kodning eng yaxshi amaliy o'lchovi?"
     options:
-      - "Linter hech qanday ogohlantirish bermasligi"
-      - "Barcha funksiyalar 5 qatordan kam bo'lishi"
-      - "Kodni ko'rmagan malakali dasturchi o'zgarishni qancha tez va xatosiz kirita olishi"
-      - "Test coverage 100% bo'lishi"
+      - "Linter hech qanday ogohlantirish bermasligi, ya'ni kod barcha uslub qoidalariga mosligi"
+      - "Barcha funksiyalarning 5 qatordan qisqa bo'lishi, ya'ni har biri bir qarashda o'qilishi"
+      - "Yangi malakali dasturchi o'zgarishni qanchalik tez va xatosiz kirita olishi"
+      - "Test coverage 100% bo'lishi, ya'ni har bir qator kamida bitta testda bajarilgan bo'lishi"
     answer: 2
     explain: "Linter, funksiya uzunligi va coverage - bu vositalar yoki proksi o'lchovlar. Asl maqsad - o'zgartirish narxini pasaytirish. Uni eng yaxshi ko'rsatadigan narsa yangi odamning kodni tushunib, xavfsiz o'zgartira olishidir."
   - q: "Michael Feathers toza kodni qanday bir g'oya bilan ifodalaydi?"
     options:
-      - "Kod tez ishlashi kerak"
-      - "Kod hech qachon o'zgarmasligi kerak"
-      - "Kod iloji boricha qisqa bo'lishi kerak"
+      - "Kod avvalo tez ishlashi kerak: unumdorlik tozalikning asosiy belgisidir"
+      - "Kod bir marta yozilgach, keyin o'zgartirishga ehtiyoj qoldirmasligi kerak"
+      - "Kod iloji boricha qisqa bo'lishi kerak: ortiqcha qator ortiqcha yukdir"
       - "Kodni unga g'amxo'rlik qiladigan odam yozgani ko'rinib turadi"
     answer: 3
     explain: "Feathers ta'rifining markazida g'amxo'rlik turadi: unda yaxshilash uchun aniq bir narsa qolmagan, muallif har bir detalni o'ylab chiqqan."
   - q: "Nima uchun \"ishlayapti-ku\" toza kod uchun yetarli mezon emas?"
     options:
-      - "Chunki ishlayotgan kod har doim sekin bo'ladi"
-      - "Chunki dasturning qiymati faqat bugungi xatti-harakatda emas, balki uni ertaga arzon o'zgartirish imkoniyatida ham"
-      - "Chunki kompilyator xato bermasligi kafolat emas"
-      - "Chunki foydalanuvchilar kodni o'qiydi"
+      - "Chunki birinchi urinishda ishlab ketgan kod odatda sekin bo'ladi va uni keyin optimallashtirish kerak"
+      - "Chunki qiymat faqat bugungi xatti-harakatda emas, ertaga arzon o'zgartira olishda ham"
+      - "Chunki ishlayotgan dastur kompilyator tekshiruvidan o'tmagan bo'ladi va unda tip xatolari albatta qoladi"
+      - "Chunki foydalanuvchilar ham kodni o'qiydi va uning chiroyli yozilganiga qarab mahsulotni baholaydi"
     answer: 1
     explain: "Dastur ikki xil qiymatga ega: bugungi xatti-harakat va kelajakdagi o'zgaruvchanlik. Ishlayotgan, lekin o'zgartirib bo'lmaydigan kod ikkinchi qiymatni yo'qotgan."
 task:

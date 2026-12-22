@@ -1,0 +1,21 @@
+- term: penetration testing
+  aliases: [pentest]
+  uz: "Ruxsat berilgan doirada real hujumlarni taqlid qilib, xavfsizlik funksiyalarini aylanib o'tish yo'llarini va zaifliklar birikmasi qayergacha olib borishini aniqlaydigan sinov (NIST SP 800-115)."
+  course: offensive
+  lesson: 1
+- term: vulnerability assessment
+  uz: "Tizimdagi himoya choralarining yetarliligini tizimli tekshirish va kamchiliklarni keng qamrab topish. Natijasi prioritetlangan zaifliklar ro'yxati, ekspluatatsiya odatda talab qilinmaydi."
+  course: offensive
+  lesson: 1
+- term: red team
+  uz: "Potensial raqib imkoniyatlarini tashkilotga qarshi taqlid qilishga ruxsat berilgan guruh. Aniq maqsad sari ishlaydi va himoyachilarning aniqlash va javob qobiliyatini ham sinaydi."
+  course: offensive
+  lesson: 1
+- term: bug bounty
+  uz: "Tashkilot e'lon qilgan ochiq dastur: doira, qoidalar va mukofot oldindan belgilanadi, tadqiqotchilar faqat shu doirada zaiflik qidiradi va dastur orqali xabar beradi."
+  course: offensive
+  lesson: 1
+- term: backport
+  uz: "Xavfsizlik tuzatishini yangi upstream versiyaga o'tmasdan eski versiyaning paketiga qo'shish. Banner eski versiyani ko'rsatgani uchun versiyaga tayanadigan skaner false positive beradi."
+  course: offensive
+  lesson: 1

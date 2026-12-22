@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "`Service::poll_ready` nima uchun mavjud?"
     options:
-      - "So'rovni parse qilib, tayyor ekanini tekshirish uchun"
-      - "Handler birinchi marta chaqirilishidan oldin sozlash uchun"
-      - "Xizmat yangi so'rovni qabul qila oladimi yoki band (capacity to'lgan)mi, shuni bildirish va shu orqali backpressure berish uchun: `call` faqat `Ready(Ok(()))` dan keyin chaqiriladi"
-      - "Javob tayyor bo'lganini aniqlash uchun"
+      - "So'rovni `call` dan oldin parse qilib, formati to'g'ri ekanini tekshirish uchun"
+      - "Handler birinchi chaqiruvidan oldin ulanishlarni bir marta tayyorlab olish uchun"
+      - "Xizmat band bo'lsa buni bildirib, `call` dan oldin backpressure berish uchun"
+      - "`call` qaytargan future'ning javobi tayyor bo'lganini chaqiruvchiga bildirish uchun"
     answer: 2
     explain: "`poll_ready` so'rov yuborishdan oldin ishlatiladi. `Pending` xizmat to'lib qolganini bildiradi va chaqiruvchi to'xtab turadi (backpressure). Javob tayyor bo'lishi `call` qaytargan future orqali aniqlanadi."
   - q: "`Router::new().route(\"/x\", get(h)).layer(mw_a).layer(mw_b)` va `ServiceBuilder::new().layer(mw_a).layer(mw_b)` (ikkalasi ham shu router'ga `.layer(...)` sifatida berilgan). So'rov qaysi tartibda o'tadi?"
@@ -30,36 +30,36 @@ quiz:
     explain: "`Router::layer` har chaqirilganda oldingi hamma narsani o'rab oladi, shuning uchun oxirgi qo'shilgan eng tashqarida va so'rovni birinchi ko'radi. `ServiceBuilder` esa yuqoridan pastga o'qiladi: birinchi qo'shilgan eng tashqarida. Shu sababli axum hujjati bir nechta middleware uchun `ServiceBuilder` ni tavsiya qiladi."
   - q: "`/health` ham, noma'lum yo'llar ham `401` qaytaryapti, chunki auth middleware butun router'ga `.layer(...)` bilan berilgan. Eng to'g'ri tuzatish qaysi?"
     options:
-      - "Auth middleware ichida yo'l nomini `if path == \"/health\"` bilan tekshirish"
-      - "Himoyalangan marshrutlarni alohida `Router`ga ajratib `route_layer` ishlatish va `merge` qilish: `route_layer` faqat mos kelgan marshrutlarga tegadi, fallback 404 bo'lib qoladi"
-      - "Auth middleware'ni olib tashlab, har handler ichida tekshirish"
-      - "`/health` ni `Router::fallback` ichiga ko'chirish"
+      - "Middleware ichida `if path == \"/health\"` bilan ochiq yo'llarni o'tkazish"
+      - "Himoyalangan `Router`ni ajratib, `route_layer` berish va ochiq qismga `merge` qilish"
+      - "Auth middleware'ni olib tashlab, tekshiruvni har bir himoyalangan handler ichida yozish"
+      - "`/health` handler'ini `Router::fallback` ichiga ko'chirib, `layer` dan chetlab o'tish"
     answer: 1
-    explain: "`layer` fallback'ni ham o'raydi, shuning uchun `/yoq` 404 o'rniga 401 oladi. `route_layer` faqat marshrut mos kelganda ishlaydi. Yo'l nomlarini middleware ichida qo'lda sanash nozik va yangi marshrutda unutiladi."
+    explain: "`layer` fallback'ni ham o'raydi, shuning uchun `/yoq` 404 o'rniga 401 oladi. `route_layer` faqat marshrut mos kelganda ishlaydi, fallback 404 bo'lib qoladi. Yo'l nomlarini middleware ichida qo'lda sanash nozik va yangi marshrutda unutiladi."
   - q: "Brauzer mijozi `/slow` ga so'rov yubordi va `408` oldi, lekin brauzer buni CORS xatosi deb ko'rsatdi. Eng ehtimoliy sabab nima?"
     options:
-      - "408 status kodi CORS qoidalariga zid"
-      - "`CorsLayer` `TimeoutLayer`dan ichkarida turgan: timeout ichki future'ni to'xtatib, o'zi javob yasaydi va u CORS header'larisiz ketadi"
-      - "CORS faqat `GET` so'rovlarda ishlaydi"
-      - "tower-http `TimeoutLayer` header'larni umuman yozmaydi"
+      - "408 status kodi CORS'ning ruxsat etilgan javoblariga kirmaydi, brauzer uni doim bloklaydi"
+      - "`CorsLayer` `TimeoutLayer`dan ichkarida, shuning uchun 408 javobda CORS header'lari yo'q"
+      - "`CorsLayer` `TimeoutLayer`dan tashqarida turgani uchun u timeout javobidagi header'larni o'chirgan"
+      - "tower-http `TimeoutLayer` javobdan barcha header'larni, shu jumladan tashqi layer'nikini ham tozalaydi"
     answer: 1
-    explain: "Javob qaysi layer'lar orqali o'tib chiqsa, faqat shularning header'lari qo'shiladi. Timeout ichki xizmatni (shu jumladan ichkaridagi `CorsLayer`ni) to'xtatganda, 408 javob CORS header'larini olmaydi. CORS (va request id) tashqarida turishi kerak, shunda xato javoblari ham header oladi."
+    explain: "Javob qaysi layer'lar orqali o'tib chiqsa, faqat shularning header'lari qo'shiladi. Timeout ichki xizmatni (shu jumladan ichkaridagi `CorsLayer`ni) to'xtatib, o'zi javob yasaganda, 408 javob CORS header'larini olmaydi. CORS (va request id) tashqarida turishi kerak, shunda xato javoblari ham header oladi."
   - q: "`from_fn` middleware'ida `next.run(req).await` chaqirilmasdan `StatusCode::UNAUTHORIZED.into_response()` qaytarildi. Nima bo'ladi?"
     options:
-      - "Handler baribir ishlaydi, javob esa 401 bilan almashtiriladi"
-      - "Runtime panic, chunki `next` ishlatilmadi"
-      - "So'rov ichki layer'lar va handler'ga yetmaydi: middleware o'zi javob beradi (short-circuit)"
-      - "Kompilyatsiya xatosi: `next` majburiy ishlatilishi kerak"
+      - "Handler baribir ishlaydi, javobi esa 401 bilan almashtiriladi"
+      - "Runtime'da panic bo'ladi, chunki `from_fn` `next` ishlatilmaganini sezib qoladi"
+      - "So'rov handler'ga yetmaydi: middleware javobni o'zi beradi (short-circuit)"
+      - "Kompilyatsiya xatosi: `from_fn` da `next.run` chaqirish majburiy"
     answer: 2
     explain: "Middleware ichki xizmatni faqat `next.run(req)` bilan chaqiradi. Chaqirmasa, zanjir shu yerda uziladi: avtorizatsiya, rate limit va validatsiya shunday ishlaydi. `next.run(...)` dan keyingi kod esa javob yo'lida ishlaydi (vaqtni o'lchash, header qo'shish)."
   - q: "Nega tower'da `Layer` alohida trait, `Service` emas?"
     options:
-      - "Layer tezroq ishlaydi"
-      - "`Layer` har qanday xizmatni o'rab, yangi xizmat yasaydigan qayta ishlatiladigan 'fabrika': bir xil timeout yoki log bir necha xizmatga qo'llanadi va ServiceBuilder ularni tiplar darajasida yig'adi"
-      - "`Service` faqat bitta so'rov uchun, `Layer` esa ko'plari uchun"
-      - "Layer faqat axum'da mavjud, tower'da yo'q"
+      - "`Service` `async`, `Layer` esa uni sinxron qilib, tezroq ishlatish uchun"
+      - "`Layer` istalgan xizmatni o'rab yangisini yasaydigan, qayta ishlatiladigan 'fabrika'"
+      - "`Service` faqat bitta so'rovga xizmat qiladi, `Layer` esa har yangi so'rov uchun nusxa yaratadi"
+      - "`Layer` axum router'iga xos trait, tower'dagi `Service` esa undan mustaqil ravishda ishlaydi"
     answer: 1
-    explain: "`Layer<S>` `S` xizmatidan yangi xizmat yasaydi (`layer(&self, inner: S)`). Middleware (`Log<S>`) tipi alohida, uni yasovchi sozlama esa `LogLayer`. Shu ajratish tufayli bitta layer turli xizmatlarga qo'llanadi va stack tipi kompilyatsiya vaqtida hosil bo'ladi."
+    explain: "`Layer<S>` `S` xizmatidan yangi xizmat yasaydi (`layer(&self, inner: S)`). Middleware (`Log<S>`) tipi alohida, uni yasovchi sozlama esa `LogLayer`. Shu ajratish tufayli bitta layer (timeout yoki log) turli xizmatlarga qo'llanadi va ServiceBuilder stack tipini kompilyatsiya vaqtida hosil qiladi."
 task:
   title: "Auth faqat himoyalangan marshrutga, vaqt o'lchash hammaga"
   prompt: |

@@ -4,10 +4,10 @@
     {
       "q": "Pul miqdorini saqlash uchun qaysi tur to'g'ri?",
       "options": [
-        "DOUBLE PRECISION, chunki u aniq",
-        "Minor units da BIGINT (masalan, 10.99 USD = 1099) yoki NUMERIC, valyuta kodi bilan",
-        "TEXT, formatlash oson bo'lishi uchun",
-        "REAL, xotira tejash uchun"
+        "`DOUBLE PRECISION`, chunki 15 xonali aniqligi o'nlik kasrlarni xatosiz saqlaydi",
+        "Minor units da `BIGINT` (10.99 USD = 1099) yoki `NUMERIC`, valyuta kodi bilan birga",
+        "`TEXT`, chunki yig'indi hisoblanganda matn avtomatik ravishda aniq songa aylanadi",
+        "`REAL`, chunki 4 baytli float xotirani tejaydi va pul uchun aniqligi yetarli"
       ],
       "answer": 1,
       "why": "Float ikkilik tizimda o'nlik kasrlarni aniq ifodalamaydi va xatolar yig'iladi. Butun son yoki aniq o'nlik tur kerak."
@@ -15,10 +15,10 @@
     {
       "q": "Double-entry ledger da qaysi invariant doim bajarilishi kerak?",
       "options": [
-        "Har bir hisob balansi musbat",
-        "Har bir journal entry ichidagi postinglar yig'indisi (har bir valyuta bo'yicha) nolga teng",
-        "Har bir posting bir xil summada",
-        "Har kuni kamida bitta yozuv bo'lishi"
+        "Har bir hisob balansi doim manfiy bo'lmasligi shart",
+        "Journal entry postinglari yig'indisi har valyutada nolga teng",
+        "Journal entry ichidagi postinglar summasi bir xil bo'lishi",
+        "Har journal entry aniq ikkita musbat postingdan iborat bo'lishi"
       ],
       "answer": 1,
       "why": "Pul faqat hisoblar orasida ko'chadi. Shu sababli butun tizim bo'yicha balanslar yig'indisi ham doim nol."
@@ -26,10 +26,10 @@
     {
       "q": "Ledger da xato posting topildi (summa noto'g'ri yozilgan). To'g'ri tuzatish usuli qaysi?",
       "options": [
-        "Postingni UPDATE qilish",
-        "Postingni DELETE qilib qayta yozish",
+        "Xato postingni `UPDATE` bilan tuzatib, o'zgarishni logga yozish",
+        "Xato postingni `DELETE` qilib, to'g'ri summani o'sha entry ga qayta yozish",
         "Teskari (reversal) journal entry va to'g'ri yangi entry qo'shish",
-        "Faqat accounts.balance ni qo'lda o'zgartirish"
+        "`accounts.balance` ni qo'lda to'g'rilab, postinglarga tegmaslik"
       ],
       "answer": 2,
       "why": "Postinglar immutable; tuzatish ham yozuv sifatida qoladi va audit izi saqlanadi."
@@ -59,10 +59,10 @@
     {
       "q": "Brandur Leach modelida recovery_point nima uchun kerak?",
       "options": [
-        "Kalitni shifrlash uchun",
-        "Qayta so'rov kelganda yoki completer ishlaganda oxirgi tugallangan atomic phase dan davom etish uchun",
-        "Javobni cache qilish uchun",
-        "Rate limiting uchun"
+        "Idempotency kalitini shifrlash va bazada ochiq holda qoldirmaslik uchun",
+        "Qayta urinishda oxirgi tugallangan atomic phase dan davom etish uchun",
+        "Tayyor javobni cache'da saqlab, keyingi so'rovda provayderni kutmaslik uchun",
+        "Har kalit bo'yicha so'rovlarni sanab, qayta urinishga rate limit qo'yish uchun"
       ],
       "answer": 1,
       "why": "Tashqi o'zgarishlar orasidagi lokal ishlar tranzaksiya bilan commit qilinadi va checkpoint yoziladi. Qayta urinish allaqachon bajarilgan tashqi qadamlarni takrorlamaydi."
@@ -70,10 +70,10 @@
     {
       "q": "Provayder webhook'i bir xil event ni 2 marta va tartibsiz yuboradi. Handler qanday bo'lishi kerak?",
       "options": [
-        "Hodisalarni created vaqti bo'yicha tartiblab qayta ishlash",
-        "Imzoni tekshirish, event ID ni processed_events ga ON CONFLICT DO NOTHING bilan yozish, yangi bo'lsa navbatga qo'yish va tez 2xx qaytarish",
-        "Har bir event ni sinxron to'liq qayta ishlab, keyin javob berish",
-        "Ikkinchi nusxada 500 qaytarish"
+        "Hodisalarni `created` vaqti bo'yicha tartiblab, har nusxani qayta ishlash",
+        "Imzoni tekshirish, event ID bilan dedup, navbatga qo'yib tez 2xx qaytarish",
+        "Har event ni sinxron to'liq qayta ishlab, hamma qadam tugagach javob berish",
+        "Ikkinchi nusxaga 500 qaytarib, takrorlarni shu bilan to'xtatish"
       ],
       "answer": 1,
       "why": "Dublikatlar event ID bilan, tartibsizlik esa holat mashinasi va obyektni qayta o'qish bilan hal qilinadi."
@@ -81,10 +81,10 @@
     {
       "q": "Hamma to'lovlar bitta revenue hisobiga tushadi va har bir yozuv uning balance qatorini UPDATE qiladi. Yuklama oshganda qanday muammo chiqadi?",
       "options": [
-        "Disk tez to'ladi",
-        "Hot account: bitta qator qulfi uchun raqobat, tranzaksiyalar navbatga tushadi",
-        "Balans manfiy bo'ladi",
-        "Indeks ishlamay qoladi"
+        "Disk tez to'ladi: har UPDATE qator tarixini saqlab boradi",
+        "Hot account: bitta qator qulfi uchun tranzaksiyalar navbatda turadi",
+        "Balans manfiy bo'ladi: parallel UPDATE lar bir-birini ustidan yozadi",
+        "Indeks ishlamay qoladi va planner sekin seq scan ga o'tib ketadi"
       ],
       "answer": 1,
       "why": "Yechim: hisobni sub-hisoblarga bo'lish yoki bunday hisob balansini postinglardan asinxron hisoblash."
@@ -92,10 +92,10 @@
     {
       "q": "Oylik hisob-faktura yaratuvchi job xato tufayli ikki marta ishga tushdi. Qaysi mexanizm ikki marta hisob-faktura chiqishini oldini oladi?",
       "options": [
-        "Job ni faqat bitta serverda ishga tushirish",
-        "journal_entries.idempotency_key UNIQUE, kalit invoice:{tenant}:{yyyy-mm}",
-        "Hisob-fakturalarni oy oxirida qo'lda tekshirish",
-        "Redis TTL"
+        "Job ni bitta serverda ishga tushirish, shunda u ikkinchi marta yurmaydi",
+        "`journal_entries.idempotency_key` UNIQUE, kalit `invoice:{tenant}:{yyyy-mm}`",
+        "Har ishga tushishda yangi UUID kalit yaratib, `idempotency_key` ga yozish",
+        "Redis da 1 soat TTL li lock, job tugagach hech qanday iz saqlamaslik"
       ],
       "answer": 1,
       "why": "Deterministik idempotency kaliti va UNIQUE constraint job necha marta ishlamasin natija bitta bo'lishini kafolatlaydi."
@@ -103,10 +103,10 @@
     {
       "q": "Real vaqt mexanizmlari (idempotency, webhook) bo'lsa ham nega kunlik reconciliation kerak?",
       "options": [
-        "Kerak emas, ular yetarli",
-        "Webhook yo'qolishi, bug, qo'lda o'zgarish kabi farqlar faqat tashqi hisobot va bank ko'chirmasi bilan solishtirganda topiladi",
-        "Faqat soliq uchun",
-        "Faqat valyuta kurslari uchun"
+        "Kerak emas: idempotency va webhook ledger ni provayder bilan doim mos tutadi",
+        "Yo'qolgan webhook va bug tashqi hisobot bilan solishtirganda topiladi",
+        "Faqat soliq hisoboti uchun: texnik farqlarni webhook retry o'zi to'liq yopadi",
+        "Kurs o'zgarganda eski postinglar summasini yangi kurs bo'yicha qayta yozish uchun"
       ],
       "answer": 1,
       "why": "Reconciliation oxirgi himoya chizig'i: ichki ledger va tashqi haqiqat (provayder, bank) muntazam solishtiriladi."

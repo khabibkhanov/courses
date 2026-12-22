@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Stage ichida 3 ta worker bitta chiqish kanaliga yozadi. Chiqish kanalini kim va qachon yopishi kerak?"
     options:
-      - "Har worker o'zi tugaganda"
-      - "Birinchi tugagan worker"
-      - "Iste'molchi, hamma qiymatni o'qib bo'lgach"
-      - "Alohida goroutine: u WaitGroup orqali hamma worker tugashini kutib, keyin yopadi"
+      - "Har bir worker o'z ishini tugatgan zahoti chiqish kanalini yopadi"
+      - "Ishini birinchi bo'lib tugatgan worker qolganlari uchun ham yopadi"
+      - "Iste'molchi `range` bilan hamma qiymatni o'qib bo'lgach yopadi"
+      - "WaitGroup bilan barcha worker'ni kutgan alohida goroutine yopadi"
     answer: 3
     explain: "Bir nechta yuboruvchi bo'lsa ularning biri yopishi qolganlarida 'send on closed channel' panic'ini keltiradi. Hamma worker tugashini kutib yopuvchi yagona goroutine xavfsiz. Dars misolidagi stage aynan shunday yozilgan."
   - q: "Pipeline iste'molchisi dastlabki 3 natijani olib `break` qildi, kontekst yoki done kanali yo'q. Yuqoridagi bosqichlar bilan nima bo'ladi?"
     options:
-      - "Ular goroutine'lari bilan birga GC qilinadi"
-      - "Ular keyingi yuborishda abadiy bloklanadi: butun pipeline'da goroutine leak"
-      - "Ular panic qiladi"
-      - "Ular o'zlari ishni to'xtatib normal tugaydi"
+      - "Kanalga boshqa murojaat yo'qligi uchun goroutine'lari bilan birga GC qilinadi"
+      - "Keyingi yuborishda abadiy bloklanib qoladi: butun pipeline bo'ylab goroutine leak"
+      - "Iste'molchisiz kanalga keyingi yuborishda `send on closed channel` panic beradi"
+      - "Runtime o'quvchi yo'qligini sezib, ularni to'xtatadi va ular normal tugaydi"
     answer: 1
     explain: "Iste'molchi ketdi, kanalni hech kim o'qimaydi, yuboruvchilar `out <-` da qotadi. Goroutine'lar GC qilinmaydi. Dars topshirig'ida 20 chaqiruvdan keyin 40 ta goroutine qolgani ko'rsatilgan."
   - q: "Fan-out qilingan stage (3 worker) 1,2,3,4,5 ni qayta ishlab natija kanaliga yozadi. Natija tartibi haqida nima deyish to'g'ri?"
     options:
-      - "Kirish tartibi saqlanadi, chunki kanal FIFO"
-      - "Tartib worker soniga bog'liq: 3 worker bo'lsa 1,2,3 birinchi chiqadi"
-      - "Tartib nodeterministik: workerlar turli tezlikda ishlaydi, natijalar tayyor bo'lish tartibida chiqadi"
-      - "Tartib doim teskari"
+      - "Kirish tartibi saqlanadi, chunki kanallar FIFO tartibida ishlaydi"
+      - "Tartib worker soniga bog'liq: 3 ta bo'lsa 1,2,3 birinchi chiqadi"
+      - "Tartib nodeterministik: natija tayyor bo'lish tartibida chiqadi"
+      - "Tartib teskari bo'ladi: oxirgi ishga tushgan worker oldin yozadi"
     answer: 2
     explain: "Kanal o'zi FIFO, lekin bir nechta worker parallel ishlab, tayyor bo'lgan natijani yozadi. Tartib kerak bo'lsa elementlarga indeks qo'shib natijalarni qayta tartiblash yoki ketma-ket bosqich ishlatish kerak."
   - q: "Nega `send` yordamchisi oddiy `out <- v` o'rniga `select { case out <- v: ... case <-ctx.Done(): ... }` ishlatadi?"
     options:
-      - "Tezroq ishlashi uchun"
-      - "Kanal sig'imini oshirish uchun"
-      - "Iste'molchi ketgan bo'lsa, yuborish bloklanib qolmasdan kontekst bekor qilinganda goroutine chiqib ketishi uchun"
-      - "Chunki oddiy yuborish panic qiladi"
+      - "Buferlanmagan kanalga yuborish `select` ichida ancha tezroq bajarilishi uchun"
+      - "Kanal to'lib qolganda uning sig'imi avtomatik ravishda oshirilishi uchun"
+      - "Iste'molchi ketsa, ctx bekor bo'lganda goroutine bloklanmay chiqib ketishi uchun"
+      - "Oddiy yuborish o'quvchi yo'q paytda panic qilishining oldini olish uchun"
     answer: 2
     explain: "Oddiy `out <- v` qabul qiluvchi ketsa abadiy bloklanadi. select kontekst bekor qilinishini ham kutadi, shuning uchun goroutine tugay oladi. Bu leak'ning oldini olishning markaziy usuli."
   - q: "Blog maqolasi 'chiqish kanallarini buferli qilish' usulini ko'rsatadi. Bu usul qachon yetarli bo'lmaydi?"
     options:
-      - "Yuboriladigan qiymatlar soni oldindan noma'lum yoki iste'molchi qancha o'qishini bilmasak"
-      - "Kanal tipi struct bo'lsa"
-      - "Pipeline ikki bosqichdan ko'p bo'lsa"
-      - "Ish CPU'ga bog'liq bo'lsa"
+      - "Qiymatlar soni yoki iste'molchi qancha o'qishi oldindan noma'lum bo'lsa"
+      - "Kanal elementi kichik son emas, katta struct turida e'lon qilingan bo'lsa"
+      - "Pipeline ikkitadan ko'p bosqichdan iborat bo'lib, ular zanjirlangan bo'lsa"
+      - "Bosqichlardagi ish I/O'ga emas, asosan CPU'ga bog'liq bo'lib qolgan bo'lsa"
     answer: 0
     explain: "Bufer yuboruvchilarning bloklanmasligini faqat qiymatlar soni oldindan ma'lum bo'lsa kafolatlaydi. Soni noma'lum bo'lsa, bufer to'lgach yuborish yana bloklanadi. Shuning uchun aniq bekor qilish signali (done yoki ctx) kerak."
   - q: "Stage goroutine'i kontekst bekor qilinganda `return` qiladi va `defer close(out)` bajariladi. Quyi bosqichdagi `for v := range out` ga bu qanday ta'sir qiladi?"
     options:
-      - "Quyi bosqich abadiy kutadi"
-      - "Quyi bosqichning range tsikli yopilgan kanalni ko'rib tugaydi va u ham o'z chiqishini yopadi: bekor qilish zanjir bo'ylab tarqaladi"
-      - "Quyi bosqich panic qiladi"
-      - "Quyi bosqich nol qiymatlarni cheksiz o'qiydi"
+      - "Yopilish signal bermaydi: quyi bosqich keyingi qiymatni abadiy kutib qoladi"
+      - "Quyi bosqichdagi range tsikli tugaydi va u ham o'z chiqish kanalini yopadi"
+      - "Quyi bosqich yopilgan kanaldan o'qigani uchun panic bilan to'xtab qoladi"
+      - "Quyi bosqich yopiq kanaldan nol qiymatlarni to'xtovsiz o'qiyveradi"
     answer: 1
     explain: "range yopilgan va bo'shagan kanalda tugaydi. Har bosqich o'z chiqishini defer bilan yopgani uchun yopilish zanjir bo'ylab tarqaladi va hamma goroutine tugaydi. Yopiq kanal va range semantikasi 42-darsda."
 task:

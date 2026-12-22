@@ -16,9 +16,9 @@
       "q": "Serializability va linearizability farqi qaysi javobda to'g'ri?",
       "options": [
         "Ular sinonim: ikkalasi ham tranzaksiyalarning real vaqt tartibini talab qiladi",
-        "Serializability tranzaksiyalar haqida va real vaqtni talab qilmaydi; linearizability bitta obyekt haqida va real vaqtni hisobga oladi",
-        "Linearizability tranzaksiyalar uchun, serializability esa replikalar o'rtasidagi izchillik uchun",
-        "Serializability har doim linearizability'dan kuchliroq, chunki tranzaksiyalarni qamrab oladi"
+        "Serializability: tranzaksiyalar, real vaqtsiz; linearizability: obyekt, real vaqt bilan",
+        "Linearizability tranzaksiyalar uchun, serializability esa replikalar izchilligi uchun",
+        "Serializability doim linearizability'dan kuchli, chunki tranzaksiyalarni qamrab oladi"
       ],
       "answer": 1,
       "why": "Ikkalasini birlashtirgan kafolat strict serializability deyiladi (masalan Spanner'ning external consistency'si)."
@@ -37,10 +37,10 @@
     {
       "q": "Leaderless baza n=3, w=2, r=2 sozlangan, LWW bilan. Bu linearizability kafolatlaydimi?",
       "options": [
-        "Ha, chunki w + r > n bo'lgani uchun o'qish doim eng yangi yozuvni ko'radi",
-        "Yo'q: concurrent yozuvlar, LWW va sloppy quorum linearizability'ni buzishi mumkin",
-        "Ha, lekin faqat r = n bo'lsa va barcha replikalar tirik bo'lsa",
-        "Faqat hamma replika bitta regionda bo'lsagina kafolat beriladi"
+        "Ha: w + r > n bo'lgani uchun har bir o'qish eng yangi yozuvni ko'radi",
+        "Yo'q: concurrent yozuvlar, LWW va sloppy quorum uni buzishi mumkin",
+        "Ha, lekin r = n qilinib, barcha replikalar tirik bo'lgan holatdagina",
+        "Ha, lekin barcha replikalar bitta regionda joylashgan taqdirdagina"
       ],
       "answer": 1,
       "why": "Quorum shartining o'zi recency kafolatini to'liq bermaydi; Dynamo uslubidagi tizimlar odatda linearizable emas."
@@ -70,10 +70,10 @@
     {
       "q": "Tarix: A: write(x=1) [0,3] muvaffaqiyatli. B: read x [5,6] -> 0 (B boshqa jarayon). Qaysi xulosa to'g'ri?",
       "options": [
-        "Linearizable ham, sequentially consistent ham: yozuv va o'qish concurrent",
-        "Linearizable ham emas, sequentially consistent ham emas: o'qish eskirgan",
-        "Linearizable emas, lekin sequentially consistent: B o'qishini yozuvdan oldinga surish mumkin",
-        "Sequentially consistent emas, lekin linearizable: yozuv tugagan"
+        "Ikkalasi ham bajariladi: yozuv va o'qish o'zaro concurrent hisoblanadi",
+        "Ikkalasi ham bajarilmaydi: eskirgan o'qish ikkala modelda ham taqiqlangan",
+        "Linearizable emas, sequentially consistent: o'qishni yozuvdan oldin qo'ysa bo'ladi",
+        "Linearizable, lekin sequentially consistent emas: yozuv allaqachon tugagan"
       ],
       "answer": 2,
       "why": "Yozuv o'qish boshlanishidan oldin tugagan, shuning uchun linearizable emas. Sequential esa faqat jarayon ichidagi tartibni talab qiladi, B va A boshqa jarayonlar."
@@ -92,10 +92,10 @@
     {
       "q": "Cassandra'da RF=3, yozuv va o'qish QUORUM. Ikkala klient bitta qatorda `IF NOT EXISTS` bilan ro'yxatdan o'tmoqchi (username uniqueness). Nima to'g'ri?",
       "options": [
-        "Oddiy QUORUM yetarli, w + r > n",
-        "LWT (Paxos, SERIAL) kerak, oddiy QUORUM linearizable emas",
-        "Faqat ALL yozish uniqueness beradi",
-        "Uniqueness mumkin emas, faqat CRDT"
+        "Oddiy QUORUM yetarli: w + r > n bo'lgani uchun ikkinchisi rad etiladi",
+        "LWT (Paxos, SERIAL) kerak: oddiy QUORUM linearizable emas",
+        "Yozuvni ALL darajasida qilish kifoya: shunda username takrorlanmaydi",
+        "Cassandra'da uniqueness imkonsiz, faqat CRDT bilan yaqinlashtirish mumkin"
       ],
       "answer": 1,
       "why": "QUORUM LWW va qisman yozuvlar tufayli linearizable emas. Cassandra linearizable CAS ni lightweight transactions orqali beradi."
@@ -103,10 +103,10 @@
     {
       "q": "Fleet tizimida \"bir mashinaga bir vaqtda faqat bitta faol haydovchi\" qoidasi uchun qaysi yondashuv to'g'ri?",
       "options": [
-        "Async replikadan tekshirib, primary'ga yozish",
-        "Redis cache'da tekshirish",
-        "Linearizable compare-and-set: primary'da unique constraint yoki shartli UPDATE",
-        "Eventual consistency va kechasi tozalash skripti"
+        "Async replikadan bandlikni tekshirib, keyin primary'ga yozish",
+        "Redis cache'da bandlik bayrog'ini tekshirib, keyin bazaga yozish",
+        "Linearizable CAS: primary'da unique constraint yoki shartli UPDATE",
+        "Eventual consistency va takrorlarni kechasi tozalaydigan skript"
       ],
       "answer": 2,
       "why": "Uniqueness - linearizable operatsiya. Tekshiruv va yozuv bitta atomik qadamda, bitta haqiqat manbasida bo'lishi kerak."

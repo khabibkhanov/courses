@@ -1,0 +1,80 @@
+- term: SNI
+  aliases: [Server Name Indication]
+  uz: "ClientHello ichidagi server_name kengaytmasi: klient qaysi host nomiga ulanayotganini TLS boshida ochiq yozadi. Bitta IP'da ko'p sertifikatni ajratish va marshrutlash shu maydonga tayanadi."
+  course: networking
+  lesson: 88
+- term: ALPN
+  aliases: [Application-Layer Protocol Negotiation]
+  uz: "Klient o'z ilova protokollari ro'yxatini (h2, http/1.1) yuboradi, server bittasini tanlaydi. Mos keladigani yo'q bo'lsa server no_application_protocol alert'i bilan uzadi."
+  course: networking
+  lesson: 88
+- term: ECH
+  aliases: [Encrypted Client Hello]
+  uz: "Ichki ClientHello (SNI bilan) HPKE orqali shifrlanadigan kengaytma; tashqi hello'da faqat umumiy public_name ko'rinadi. RFC 9849 (2026) bilan standartlashgan; konfiguratsiya DNS'dagi HTTPS yozuvi orqali tarqatiladi."
+  course: networking
+  lesson: 88
+- term: public_name
+  aliases: []
+  uz: "ECHConfig ichidagi umumiy host nomi: tashqi ClientHello'da SNI sifatida ko'rinadi va ECH rad etilganda server shu nom uchun sertifikat ko'rsatadi."
+  course: networking
+  lesson: 88
+- term: PSK
+  aliases: [pre-shared key]
+  uz: "Oldingi sessiyadan olingan sir (TLS 1.3'da resumption_master_secret'dan hosil bo'ladi), keyingi ulanishda to'liq sertifikat tekshiruvisiz qo'l siqishni qayta tiklash uchun ishlatiladi."
+  course: networking
+  lesson: 89
+- term: session ticket
+  aliases: [NewSessionTicket]
+  uz: "Server qo'l siqishdan keyin yuboradigan shifrlangan ticket: klient uni saqlab, keyingi ulanishda pre_shared_key sifatida qaytaradi. Server sessiya holatini o'zida saqlamaydi."
+  course: networking
+  lesson: 89
+- term: 0-RTT
+  aliases: [early data]
+  uz: "TLS 1.3'da klient birinchi parvozdayoq (ClientHello bilan) ilova ma'lumotini yuboradigan rejim. Forward secrecy yo'q va replay mumkin, shuning uchun faqat idempotent so'rovlar uchun xavfsiz."
+  course: networking
+  lesson: 89
+- term: anti-replay
+  aliases: []
+  uz: "0-RTT so'rovning o'g'irlanib qayta yuborilishini cheklaydigan server mexanizmlari: bir martalik ticket, ClientHello yozuvi va yangilik oynasi. Hech biri butun klasterda mutlaq kafolat bermaydi."
+  course: networking
+  lesson: 89
+- term: binder
+  aliases: [PSK binder]
+  uz: "pre_shared_key kengaytmasidagi HMAC qiymati: ClientHello'ning o'zi PSK egasi tomonidan tuzilganini isbotlaydi. Shu sababli pre_shared_key ClientHello'dagi oxirgi kengaytma bo'lishi shart."
+  course: networking
+  lesson: 89
+- term: mTLS
+  aliases: [mutual TLS]
+  uz: "Server klientdan ham sertifikat so'raydigan TLS. Autentifikatsiyani ta'minlaydi, lekin ruxsat (authorization) berish alohida qaror: sertifikat egasi nima qila olishini ilova hal qiladi."
+  course: networking
+  lesson: 90
+- term: ACME
+  aliases: [RFC 8555]
+  uz: "Sertifikat berish va yangilashni avtomatlashtiruvchi protokol: account, order, authorization, challenge va finalize bosqichlaridan iborat. Egalikni http-01 yoki dns-01 challenge bilan isbotlaydi."
+  course: networking
+  lesson: 90
+- term: key authorization
+  aliases: []
+  uz: "ACME challenge'dagi token va akkaunt kaliti JWK thumbprint'ining birikmasi (token + '.' + thumbprint). Faqat shu akkaunt egasi to'g'ri javobni yasay oladi."
+  course: networking
+  lesson: 90
+- term: http-01
+  aliases: []
+  uz: "ACME challenge turi: CA domen ostidagi /.well-known/acme-challenge/<token> manzilidan oddiy HTTP orqali key authorization'ni o'qiydi. Wildcard sertifikat uchun yaramaydi."
+  course: networking
+  lesson: 90
+- term: dns-01
+  aliases: []
+  uz: "ACME challenge turi: _acme-challenge TXT yozuviga key authorization'ning SHA-256 hash'i base64url shaklida qo'yiladi. Wildcard sertifikat uchun ishlatiladi, lekin DNS API'ga kirish kerak."
+  course: networking
+  lesson: 90
+- term: s_client
+  aliases: [openssl s_client]
+  uz: "OpenSSL'ning TLS klient asbobi: qo'l siqishni bajarib, zanjir, verify xatosi, protokol va shifr haqida ma'lumot chiqaradi. TLS xatolarini diagnostika qilishning asosiy quroli."
+  course: networking
+  lesson: 91
+- term: verify error
+  aliases: [verify return code]
+  uz: "s_client chiqishidagi sertifikat tekshiruv natijasi raqami va matni (masalan 10 - muddati o'tgan, 20 - issuer topilmadi). s_client xatoda uzmaydi, shuning uchun bu qatorni o'zingiz o'qishingiz kerak."
+  course: networking
+  lesson: 91

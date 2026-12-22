@@ -12,10 +12,10 @@ sources:
 quiz:
   - q: "func find(id int) error { var e *NotFound; if id < 0 { e = &NotFound{id} }; return e }. find(5) != nil natijasi nima va nima uchun?"
     options:
-      - "false: e nil bo'lgani uchun error ham nil"
-      - "Kompilyatsiya xatosi: *NotFound ni error qilib bo'lmaydi"
-      - "true: interface'ning dinamik tipi *NotFound, qiymati nil; interface nil emas"
-      - "Panic: nil pointer error ga aylanmaydi"
+      - "false: e nil pointer bo'lgani uchun qaytgan error interface ham nil bo'ladi"
+      - "Kompilyatsiya xatosi: *NotFound error bo'la olmaydi"
+      - "true: interface'da *NotFound tipi bor, qiymati nil bo'lsa ham"
+      - "Panic: nil pointer'ni error'ga aylantirib bo'lmaydi"
     answer: 2
     explain: "Interface faqat dinamik tip ham, qiymat ham yo'q bo'lganda nil. Bu yerda dinamik tip *NotFound, qiymat esa nil pointer. Natija: error != nil true. To'g'ri yozuv: return nil yoki if id < 0 { return &NotFound{id} }; return nil."
   - q: "Quyidagi amallardan qaysi biri nil qiymat ustida panic BERMAYDI?"
@@ -28,10 +28,10 @@ quiz:
     explain: "Nil slice'ga append ishlaydi: yangi massiv ajratiladi. Nil map'ga yozish, nil kanalni yopish va nil funksiyani chaqirish run-time panic beradi."
   - q: "type Sensor struct{ ID int }. var p *Sensor; p.Label() chaqiriladi. Label qiymat receiver (func (s Sensor) Label()) bilan e'lon qilingan. Natija?"
     options:
-      - "Label ichida s nil bo'ladi va chaqiruv ishlaydi"
-      - "Kompilyatsiya xatosi"
-      - "Bo'sh Sensor{} bilan ishlaydi"
-      - "Nil pointer dereference panic: qiymat receiver uchun p dereference qilinadi"
+      - "Label ichida s nil bo'ladi va chaqiruv muammosiz ishlaydi"
+      - "Kompilyatsiya xatosi: p orqali chaqirib bo'lmaydi"
+      - "Go p o'rniga bo'sh Sensor{} olib, Label'ni u bilan bajaradi"
+      - "Nil pointer dereference panic: p dereference qilinadi"
     answer: 3
     explain: "Qiymat receiver chaqirilganda Go *p ni nusxalashi kerak, p esa nil: panic. Pointer receiver bo'lsa (func (s *Sensor) Label()), nil pointer metodga o'tadi va metod ichida s == nil ni tekshirish mumkin."
   - q: "type Report struct{ Alerts []string `json:\"alerts\"` }. Report{} json.Marshal qilinganda alerts maydoni qanday chiqadi?"
@@ -44,18 +44,18 @@ quiz:
     explain: "Nil slice JSON'da null bo'ladi, bo'sh nil bo'lmagan slice ([]string{}) esa []. Frontend alerts.map(...) ni kutayotgan bo'lsa, null uni sindiradi. Biz o'lchaganimizda nil uchun {\"alerts\":null}, bo'sh slice uchun {\"alerts\":[]} chiqdi."
   - q: "select ichida kanal o'zgaruvchisini ba'zan nil ga o'rnatish nima uchun foydali?"
     options:
-      - "Kanal yopiladi va GC uni bo'shatadi"
-      - "Nil kanalni yuborish/qabul qilish hech qachon tayyor bo'lmaydi, shu case select'dan 'o'chiriladi'"
-      - "Nil kanal darhol nol qiymat beradi"
-      - "Select panic bermasligi uchun"
+      - "nil berish kanalni yopadi va GC uning buferini darhol bo'shatib yuboradi"
+      - "Nil kanalli case hech qachon tayyor bo'lmaydi, ya'ni 'o'chiriladi'"
+      - "Nil kanal darhol nol qiymat beradi, shuning uchun select kutib qolmaydi"
+      - "Aks holda select kanalni tekshirganda panic berishi mumkin"
     answer: 1
     explain: "Spetsifikatsiya: nil kanal hech qachon aloqa uchun tayyor emas, undan qabul qilish abadiy bloklanadi. Shu sababli select ichidagi unga tegishli case hech qachon tanlanmaydi. Bu tugagan manbani o'chirishning idiomatik usuli (42-dars)."
   - q: "Reestr xatosi typed nil edi, fmt.Println(err) esa 'xato: <nil>' chop etdi, panic bo'lmadi. Nima uchun?"
     options:
-      - "err haqiqatan nil edi"
-      - "fmt nil receiver sabab Error() metodida bo'lgan panic'ni ushlaydi va '<nil>' chop etadi; err esa baribir nil emas"
-      - "Println xatolarni hech qachon chaqirmaydi"
-      - "Error() metodi nil pointer bilan ishlaydi"
+      - "err haqiqatan nil interface edi, Error() chaqirilmadi"
+      - "fmt Error() dagi nil receiver panic'ini ushlab '<nil>' chiqaradi"
+      - "Println error qiymatlarida Error() metodini umuman chaqirmaydi"
+      - "Go nil receiver'li metodni chaqirmay, natijaga '<nil>' qo'yadi"
     answer: 1
     explain: "fmt hujjati: Error/String/GoString nil receiver tufayli panic qilsa, natija '<nil>' bo'ladi. Bu typed nil xatoni yashiradi: chop etilgan matn nil ko'rinadi, lekin err != nil rost. Shuning uchun nil bo'lgan natijani bevosita return nil qiling."
 task:

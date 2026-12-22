@@ -16,34 +16,34 @@ sources:
 quiz:
   - q: "`GPSTracker` `Base`ni embed qiladi va `Label()`ni qayta yozadi. `Base.Describe()` ichida `b.Label()` chaqiriladi. `GPSTracker{Base: Base{ID: \"T-101\"}}` uchun `g.Describe()` nima qaytaradi (`Base.Label()` 'qurilma ID', `GPSTracker.Label()` 'GPS ID')?"
     options:
-      - "`[GPS T-101]`, chunki eng tashqi tipning metodi chaqiriladi"
-      - "`[qurilma T-101]`, chunki `Describe`ning receiver'i `Base`, tashqi tip haqida u bilmaydi"
-      - "Kompilyatsiya xatosi: `Label` ikki marta e'lon qilingan"
-      - "`[GPS T-101]` faqat receiver pointer bo'lsa"
+      - "`[GPS T-101]`: Go eng tashqi tipning `Label()` metodini dinamik tanlab chaqiradi"
+      - "`[qurilma T-101]`: `Describe` receiver'i `Base`, tashqi tipni bilmaydi"
+      - "Kompilyatsiya xatosi: `Label()` ham `Base`, ham `GPSTracker` da e'lon qilingan"
+      - "`[GPS T-101]`, lekin faqat receiver pointer bo'lsa"
     answer: 1
     explain: "Embedding delegatsiya, meros emas. Promote qilingan `Describe` ichida receiver embed qilingan `Base` qiymatining o'zi, shuning uchun `b.Label()` `Base.Label`ni chaqiradi. Virtual dispatch yo'q. `GPSTracker.Label` faqat `g.Label()` shaklida (eng sayoz depth) ko'rinadi. Pointer receiver bu qoidani o'zgartirmaydi."
   - q: "`type C struct{ A; B }`, ikkala `A` va `B`da `Name()` metodi bor. Nima to'g'ri?"
     options:
-      - "`C` e'lon qilinishining o'zida kompilyatsiya xatosi chiqadi"
-      - "`c.Name()` `A`ning metodini chaqiradi, chunki u birinchi e'lon qilingan"
-      - "Ikkala metod ham chaqiriladi va natijalar birlashtiriladi"
-      - "E'lon to'g'ri; `c.Name()` ambiguous selector xatosi beradi, `c.A.Name()` va `c.B.Name()` ishlaydi"
+      - "Ikkala metod bir nomli bo'lgani uchun `C` e'lonining o'zida kompilyatsiya xatosi"
+      - "`c.Name()` `A` ning metodini chaqiradi, chunki `A` struct'da birinchi embed qilingan"
+      - "`c.Name()` ikkala metodni ketma-ket chaqirib beradi"
+      - "`c.Name()` ambiguous selector, `c.A.Name()` va `c.B.Name()` esa ishlaydi"
     answer: 3
     explain: "Spetsifikatsiya: selector eng sayoz depth'dagi yagona mos nomni belgilaydi; yagona bo'lmasa selector noto'g'ri. Xato faqat shu selector ishlatilganda chiqadi (`ambiguous selector c.Name`), tip e'loni esa to'g'ri. Birinchi e'lon qilinganlik qoidasi yo'q."
   - q: "`type Registry struct{ sync.Mutex; devices map[string]string }` kutubxona API'si sifatida chiqarilsa, asosiy muammo nima?"
     options:
-      - "`Lock` va `Unlock` Registry'ning ochiq metodlari bo'lib qoladi: tashqi kod ularni chaqirishi va ichki qulf protokolini buzishi mumkin"
-      - "Mutex nusxalanadi va har bir metod chaqiruvida yangi qulf yaratiladi"
-      - "Embed qilingan `sync.Mutex` zero value'da ishlamaydi"
-      - "Kompilyator `Lock` nomi bilan konflikt haqida xato beradi"
+      - "`Lock`/`Unlock` ochiq metod bo'ladi: tashqi kod ichki qulfni buzishi mumkin"
+      - "Embed qilingan mutex har bir metod chaqiruvida nusxalanib, yangi qulf yaratiladi"
+      - "Embed qilingan `sync.Mutex` zero value holatida ishlamaydi, init kerak"
+      - "Kompilyator promote qilingan `Lock` nomi to'qnashgani haqida xato beradi"
     answer: 0
     explain: "Embedding promote qilingan metodlarni tashqi tip API'siga qo'shadi. 100 Go Mistakes #10: embedding yashirilishi kerak bo'lgan xatti-harakatni (masalan, qulflash) oshkor qilmasligi kerak. Yechim: `mu sync.Mutex` nomli eksport qilinmagan maydon. Qolgan variantlar noto'g'ri: mutex zero value'da ishlaydi va nusxalash muammosi embedding'dan emas."
   - q: "`type loggingStore struct{ Store }` (Store - interface). `var ls loggingStore; ls.Save(\"T-1\")` nima qiladi, `Save` loggingStore'da qayta yozilmagan?"
     options:
-      - "Kompilyatsiya xatosi, chunki `Store` qiymati berilmagan"
-      - "`nil` qaytaradi, chunki zero interface 'hech narsa qilmaydi'"
-      - "Nil interface'dagi metod chaqirilgani uchun run-time panic (nil pointer dereference)"
-      - "Default implementatsiya avtomatik yaratiladi"
+      - "Kompilyatsiya xatosi: embed qilingan `Store` ga qiymat berilmagan"
+      - "`nil` qaytaradi, chunki zero interface'dagi metod hech narsa qilmaydi"
+      - "Nil interface'da metod chaqirilgani uchun run-time panic"
+      - "Bo'sh default implementatsiya avtomatik yaratiladi"
     answer: 2
     explain: "Embed qilingan interface maydonining zero value'i nil. Spetsifikatsiya: nil interface qiymatida metodni chaqirish run-time panic beradi. Shuning uchun dekorator konstruktori ichki Store'ni majburiy qabul qilishi va nil bo'lsa darhol xato berishi kerak."
   - q: "`type Base struct{}; func (*Base) Reset() {}; type Dev struct{ Base }`. Qaysi ifoda `Reset` metodiga ega method set'ni beradi?"
@@ -56,10 +56,10 @@ quiz:
     explain: "Spetsifikatsiya: S da embed qilingan T bo'lsa, S va *S method set'lariga T receiver'li metodlar, *S ga esa qo'shimcha ravishda *T receiver'li metodlar kiradi. `Reset` pointer receiver'li, demak faqat `*Dev` method set'ida. `d.Reset()` yozuvi `d` addressable bo'lganda ishlaydi, lekin `Dev` qiymati interface'ni qanoatlantirmaydi."
   - q: "`type Trip struct{ time.Time; DeviceID string }` qiymati `json.Marshal`ga berildi. Natija qanday va nima uchun?"
     options:
-      - "`{\"Time\":\"...\",\"device_id\":\"T-1\"}`: embed qilingan tip nomi kalit bo'ladi"
-      - "Faqat vaqt satri (`\"2026-11-03T08:00:00Z\"`): `Time`ning `MarshalJSON` metodi `Trip`ga promote bo'ladi va butun qiymatni kodlaydi"
-      - "`{\"device_id\":\"T-1\"}`: embed qilingan maydonlar JSON'da ko'rinmaydi"
-      - "Kompilyatsiya xatosi, chunki `time.Time` embed qilinmaydi"
+      - "`{\"Time\":\"...\",\"device_id\":\"T-1\"}`: embed qilingan tip nomi alohida kalit bo'ladi"
+      - "Faqat vaqt satri: `Time` ning `MarshalJSON` metodi `Trip` ga promote bo'ladi"
+      - "`{\"device_id\":\"T-1\"}`: embed qilingan maydonning eksport qilinmagan ichi yozilmaydi"
+      - "Kompilyatsiya xatosi: `time.Time` da unexported maydonlar bor, uni embed qilib bo'lmaydi"
     answer: 1
     explain: "`time.Time` `MarshalJSON` metodiga ega, embedding uni `Trip` method set'iga promote qiladi, shuning uchun `Trip` `json.Marshaler`ni implement qiladi va faqat vaqt kodlanadi, `device_id` yo'qoladi. Bu darsdagi misolda Go 1.24.7 da tekshirilgan. Yechim: maydonni nom bilan e'lon qilish (`At time.Time`)."
 task:

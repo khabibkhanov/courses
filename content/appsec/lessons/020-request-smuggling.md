@@ -18,42 +18,42 @@ sources:
 quiz:
   - q: "Frontend proxy so'rov chegarasini Content-Length bo'yicha, backend esa Transfer-Encoding: chunked bo'yicha aniqlaydi. So'rovda ikkala header ham bor. WSTG bu holatni qanday ataydi?"
     options:
-      - "TE.CL"
-      - "CL.CL"
-      - "CL.TE: frontend CL ni, backend TE ni qo'llaydi"
-      - "Response splitting"
+      - "TE.CL: frontend TE, backend CL"
+      - "CL.CL: ikkala tomon ham CL"
+      - "CL.TE: frontend CL, backend TE"
+      - "Response splitting hujumi"
     answer: 2
     explain: "WSTG: CL.TE'da frontend Content-Length'ni, backend esa Transfer-Encoding'ni hisobga oladi. Backend chunked body'ni erta tugatadi va qolgan baytlar keyingi so'rov deb o'qiladi. TE.CL teskarisi."
   - q: "Frontend proxy `/admin` yo'llarini bloklaydi. Smuggling orqali ichki so'rov backend'ga yetib bordi. Nima uchun frontend ACL ishlamadi?"
     options:
-      - "Proxy faqat POST so'rovlarni tekshiradi"
-      - "Proxy ichki so'rovni bitta tashqi so'rovning body'si deb ko'rdi va uni alohida so'rov sifatida tekshirmadi"
-      - "Backend ACL ni o'chirib qo'ygan"
-      - "ACL faqat HTTPS'da ishlaydi"
+      - "Proxy ACL'ni POST'ga qo'llaydi, ichki so'rov esa GET edi"
+      - "Proxy ichki so'rovni body deb ko'rdi va uni alohida tekshirmadi"
+      - "Backend smuggling paytida proxy'ning ACL'ini o'chirib yubordi"
+      - "ACL HTTPS'da ishlaydi, ichki so'rov esa HTTP bilan ketdi"
     answer: 1
     explain: "Parser nomuvofiqligi: proxy uchun smuggled bayt body, backend uchun alohida so'rov. Proxy tekshiruvi faqat u ko'rgan so'rovga tegishli, shuning uchun backend'ga yetgan ikkinchi so'rov tekshiruvdan o'tmaydi."
   - q: "Quyidagilardan qaysi biri smuggling'ga qarshi eng ishonchli tuzatish?"
     options:
-      - "Proxy va backend ikkalasida ham noaniq xabarni (CL va TE birga, farqli takroriy CL, nom va ikki nuqta orasida bo'shliq) 400 bilan rad etish va ulanishni yopish; komponentlarni yangilab turish"
-      - "Content-Length header'ini loglash"
-      - "Faqat WAF qoidasi qo'shish"
-      - "Backend'da keep-alive'ni yoqish"
+      - "Noaniq xabarni ikkala tomonda 400 bilan rad etib, ulanishni yopish"
+      - "Har so'rovdagi `Content-Length` qiymatini logga yozib, kuzatib borish"
+      - "Ma'lum smuggling payload'larini ushlaydigan WAF qoidasini qo'shib qo'yish"
+      - "Backend'da keep-alive'ni yoqib, proxy bilan ulanishni qayta ishlatish"
     answer: 0
     explain: "Asosiy tuzatish: noaniq xabarni rad etish va chegarani ikkala tomon bir xil talqin qilishiga erishish. WAF qoidasi bitta payload shaklini ushlaydi, parser farqini yo'q qilmaydi; keep-alive esa aksincha, ulanishni qayta ishlatib oqibatni og'irlashtiradi."
   - q: "Mijoz proxy'ga HTTP/2 da so'rov yubordi va unda `transfer-encoding: chunked` header'i bor. Proxy backend'ga HTTP/1.1 bilan uzatadi. Nima to'g'ri?"
     options:
-      - "Proxy header'ni o'zgartirmay uzatadi, chunki backend HTTP/1.1 ni tushunadi"
-      - "Header'ni kichik harfga o'tkazib uzatadi"
-      - "HTTP/2 da bu header muammo emas, chunki ikkala protokol bir xil"
-      - "Proxy uni uzatmasligi (olib tashlashi yoki so'rovni rad etishi) kerak: HTTP/2 bu header'ni taqiqlaydi, uzatilsa backend uni haqiqiy chegara deb o'qiydi"
+      - "Uni o'zgartirmay uzatadi: backend HTTP/1.1 da buni tushunadi"
+      - "Nomini kichik harfga o'tkazib uzatadi, shunda xavf yo'qoladi"
+      - "Uzataveradi: ikki protokol xabar chegarasini bir xil belgilaydi"
+      - "Uni uzatmasligi kerak: HTTP/2 bu header'ni taqiqlaydi"
     answer: 3
     explain: "HTTP/2 (RFC 9113) Transfer-Encoding'ni taqiqlaydi. Downgrade paytida tashqaridan kelgan qiymatni o'tkazib yuborish backend'ga proxy ko'rmagan chegara belgisini beradi; xavf aynan tarjima mantig'i RFC kutganidan chetga chiqqanda paydo bo'ladi."
   - q: "Smuggling'dan keyin backend ulanishda ketma-ket 3 so'rov ko'rdi, proxy esa 2 ta yubordi deb hisoblaydi. Proxy javoblarni navbat bo'yicha mijozlarga juftlaydi. Nima bo'ladi?"
     options:
-      - "Hammasi to'g'ri: har kim o'z javobini oladi"
-      - "Ikkinchi mijoz birinchi navbatdagi emas, smuggled so'rovning javobini oladi: javoblar siljiydi (desinxronizatsiya)"
-      - "Proxy ortiqcha javobni darhol yopadi va hech kim zarar ko'rmaydi"
-      - "Faqat hujumchi o'z javobini ololmaydi"
+      - "Hammasi joyida: backend har javobni tegishli mijoz ID'si bilan qaytaradi"
+      - "Javoblar siljiydi: keyingi mijoz smuggled so'rov javobini oladi"
+      - "Proxy ortiqcha javobni sezib tashlab yuboradi va hech kim zarar ko'rmaydi"
+      - "Hujumchi o'z javobini ololmaydi, boshqa mijozlarga esa ta'sir bo'lmaydi"
     answer: 1
     explain: "Javoblar so'rovlar tartibida qaytadi. Proxy bilmagan ortiqcha so'rov navbatni bir pozitsiyaga siljitadi, shu sababli keyingi foydalanuvchi boshqa so'rovning javobini oladi. Ulanish qayta ishlatilgani uchun zarar hujumchidan boshqalarga o'tadi."
   - q: "`Transfer-Encoding : chunked` (ikki nuqtadan oldin bo'shliq) header'i keldi. RFC 9112 bo'yicha server nima qilishi kerak?"

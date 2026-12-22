@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Quyidagilardan qaysi biri Go xotira modeli ma'nosidagi data race?"
     options:
-      - "Ikki goroutine bitta o'zgaruvchini faqat o'qiydi"
-      - "Bitta goroutine o'zgaruvchiga yozadi, ikkinchisi sinxronlashsiz o'qiydi"
-      - "Ikki goroutine bitta hisoblagichga atomic.AddInt64 bilan qo'shadi"
-      - "Ikki goroutine bitta map'ga bitta mutex ostida yozadi"
+      - "Ikki goroutine bitta o'zgaruvchini sinxronlashsiz, faqat o'qiydi"
+      - "Bir goroutine yozadi, boshqasi sinxronlashsiz o'sha joyni o'qiydi"
+      - "Ikki goroutine bitta hisoblagichga `atomic.AddInt64` bilan qo'shadi"
+      - "Ikki goroutine bitta map'ga bitta umumiy mutex ostida yozadi"
     answer: 1
     explain: "Data race: bir xil joyga yozish boshqa o'qish yoki yozish bilan bir vaqtda sodir bo'lishi (sinxronlashsiz). Faqat o'qish race emas, atomic amallar ham istisno, mutex esa tartibni ta'minlaydi."
   - q: "Racy hisoblagich dasturi `-race`siz ishga tushirilganda har gal 1000 chiqardi. Bundan nima xulosa qilish to'g'ri?"
     options:
-      - "Kod xavfsiz, chunki natija to'g'ri"
-      - "Kod xavfsiz, chunki hisoblagich int, int esa atomic"
-      - "Race bor, natija shunchaki tasodifan to'g'ri chiqdi; -race bilan tekshirish shart"
-      - "Race yo'q, ammo -race noto'g'ri ogohlantiradi"
+      - "Kod xavfsiz: natija har gal to'g'ri chiqqani race yo'qligini isbotlaydi"
+      - "Kod xavfsiz: hisoblagich `int`, mashina so'ziga teng keladigan yozuv esa atomic"
+      - "Race bor, natija tasodifan to'g'ri chiqqan; `-race` bilan tekshirish kerak"
+      - "Race yo'q: `-race` bunday hisoblagichda noto'g'ri ogohlantirish beradi"
     answer: 2
     explain: "Xotira modeli race'li dastur uchun natijani kafolatlamaydi. To'g'ri chiqish tasodif: jadval, yadrolar soni, kompilyator versiyasi o'zgarsa boshqacha bo'lishi mumkin. Dars misolida aynan shu holat ko'rsatilgan."
   - q: "`var done bool` ni boshqa goroutine `true` qiladi, asosiy goroutine esa `for !done {}` bilan kutadi. Xotira modeli bu haqda nima deydi?"
@@ -47,17 +47,17 @@ quiz:
   - q: "Race detector haqida qaysi gap to'g'ri?"
     options:
       - "U kodni statik tahlil qilib, barcha mumkin bo'lgan race'larni topadi"
-      - "U faqat go test bilan ishlaydi, go run bilan emas"
-      - "U faqat bajarilgan kod yo'llaridagi race'larni topadi, shuning uchun testlar qamrovi muhim"
-      - "U race topsa dasturni to'xtatmaydi va chiqish kodi 0 bo'ladi"
+      - "U faqat `go test` bilan ishlaydi, `go run` va `go build` uni qo'llamaydi"
+      - "U faqat bajarilgan kod yo'llarida yuz bergan race'larni topadi"
+      - "U race topsa ham faqat ogohlantiradi va chiqish kodi 0 bo'lib qoladi"
     answer: 2
     explain: "Hujjat: detektor faqat run-time'da sodir bo'lgan race'larni topadi, bajarilmagan yo'llarni ko'rmaydi. -race go run, go test, go build va go install da ishlaydi; race topilsa default chiqish kodi 66 (GORACE exitcode bilan o'zgaradi)."
   - q: "Jamoa performance uchun production binary'ni ham -race bilan qurishni taklif qildi. Hujjat ma'lumotiga ko'ra bu qaror haqida nima deyish to'g'ri?"
     options:
-      - "Yaxshi fikr: -race hech qanday qo'shimcha xarajat qo'shmaydi"
-      - "Odatdagi dasturda xotira 5-10 baravar, bajarilish vaqti 2-20 baravar oshishi mumkin; production uchun odatda mos emas"
-      - "Faqat CPU 2 baravar oshadi, xotiraga ta'sir yo'q"
-      - "Faqat Windows'da sekin"
+      - "Yaxshi fikr: `-race` production'da deyarli hech qanday xarajat qo'shmaydi"
+      - "Mos emas: xotira 5-10 baravar, vaqt 2-20 baravar oshishi mumkin"
+      - "Qabul qilsa bo'ladi: faqat CPU 2 baravar oshadi, xotira o'zgarmaydi"
+      - "Faqat Windows'da mos emas: Linux'da xarajat sezilmas darajada kichik"
     answer: 1
     explain: "Race detector hujjati odatdagi dastur uchun xotira 5-10x va vaqt 2-20x oshishini yozadi. Shuning uchun u testlarda, CI'da va ba'zan sinov muhitida yoqiladi, production'da kamdan-kam."
 task:

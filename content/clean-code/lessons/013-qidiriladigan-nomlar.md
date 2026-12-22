@@ -12,18 +12,18 @@ sources:
 quiz:
   - q: "Code review muhokamasida kimdir \"`genymdhms` maydonini qayerda to'ldiramiz?\" deb so'radi. Martin bu misol orqali nimani ko'rsatadi?"
     options:
-      - "Nom juda uzun"
-      - "Nomni ovoz chiqarib aytib bo'lmaydi, shuning uchun jamoa u haqida tabiiy gaplasha olmaydi; `generationTimestamp` muhokama qilinadi"
-      - "Maydon nomida sana formati bo'lishi kerak"
-      - "Maydon `Date` tipida bo'lishi kerak"
+      - "Nom juda uzun bo'lgani uchun uni kodda yozish vaqt oladi va xato qilish ehtimoli oshadi"
+      - "Nomni talaffuz qilib bo'lmaydi, shuning uchun u haqida tabiiy gaplashish qiyin"
+      - "Maydon nomida sana formati yozilmagani uchun jamoa uni qanday to'ldirishni bilmaydi"
+      - "Maydon `Date` tipida emas, string bo'lgani uchun jamoa uni muhokama qila olmaydi"
     answer: 1
     explain: "Martin `genymdhms` (generation year, month, day, hour, minute, second) misolini keltiradi. Talaffuz qilib bo'lmaydigan nom muhokamani qiyinlashtiradi va yangi odamlarga tushuntirishni talab qiladi."
   - q: "Kodda `if (retries > 5)` qatori bor. Martinning qidiriladigan nomlar haqidagi argumenti nima?"
     options:
-      - "5 raqami juda kichik"
-      - "Raqamni `const` bilan e'lon qilish tezroq ishlaydi"
-      - "Raqam doimo konfiguratsiya faylida bo'lishi kerak"
-      - "Kodda `5` ni qidirish yuzlab mos kelmaydigan natija beradi, `MAX_PAYMENT_RETRIES` esa aynan shu qoidani topadi"
+      - "5 raqami to'lov urinishlari soni uchun juda kichik, shuning uchun uni ancha kattaroq qiymatga almashtirish kerak"
+      - "Raqamni `const` bilan e'lon qilsak, engine uni optimallashtirib, kod tezroq ishlaydi"
+      - "Har qanday raqam konfiguratsiya faylida turishi kerak, chunki kodda literal bo'lmasligi shart"
+      - "`5` ni qidirish yuzlab keraksiz natija beradi, `MAX_PAYMENT_RETRIES` esa aynan shu qoidani topadi"
     answer: 3
     explain: "Bitta harfli nomlar va raqamlar matnda deyarli qidirib bo'lmaydi. Nomlangan konstanta qoidaning barcha ishlatilgan joylarini bitta qidiruvda ko'rsatadi."
   - q: "Qaysi raqamni konstantaga chiqarish deyarli foyda bermaydi?"
@@ -36,26 +36,26 @@ quiz:
     explain: "`length - 1` idiomatik ifoda: ma'nosi kontekstdan to'liq ko'rinadi va hech qanday biznes qoidasini ifodalamaydi. Qolgan raqamlar biznes yoki texnik qarorlar, ular nomga loyiq."
   - q: "Ikki xil joyda `30` raqami bor: biri to'lov muddatini (kun), biri GPS nuqtalari orasidagi intervalni (soniya) bildiradi. Ikkalasini bitta `THIRTY = 30` konstantasiga chiqarish to'g'rimi?"
     options:
-      - "Ha, takror yo'qoladi"
-      - "Ha, agar konstanta `constants.ts` faylida bo'lsa"
-      - "Yo'q: bu ikki xil tushuncha, tasodifan bir xil qiymat. Bitta konstanta ularni bog'lab qo'yadi va biri o'zgarganda ikkinchisi ham o'zgaradi"
-      - "Yo'q, chunki raqamlarni konstantaga chiqarib bo'lmaydi"
+      - "Ha: takrorlangan qiymat bitta joyga yig'iladi va DRY tamoyili shu bilan bajariladi"
+      - "Ha, agar konstanta umumiy `constants.ts` faylida e'lon qilinib, ikkala joyda import qilinsa"
+      - "Yo'q: bular ikki xil tushuncha, biri o'zgarganda ikkinchisi ham beixtiyor o'zgarib ketadi"
+      - "Yo'q: raqamlar umuman konstantaga chiqarilmaydi, ular har doim joyida literal qoladi"
     answer: 2
     explain: "Konstanta qiymatni emas, ma'noni nomlaydi. `PAYMENT_DUE_DAYS` va `GPS_REPORT_INTERVAL_SECONDS` alohida bo'lishi kerak. `THIRTY` esa hech narsani nomlamaydi, u magic number'ni boshqa ko'rinishda saqlaydi."
   - q: "`if (order.status === \"paid\")` - bu string magic literal'mi va TypeScript'da uni qanday hal qilish oqilona?"
     options:
-      - "Union tip (`type OrderStatus = \"pending\" | \"paid\" | \"cancelled\"`) yetarli: kompilyator xato yozilgan string'ni ushlaydi va IDE barcha ishlatilgan joylarni topadi"
-      - "Har bir string'ni alohida `const PAID = \"paid\"` qilish shart"
-      - "Faqat `enum` ishlatish kerak, union tiplar yomon"
-      - "String'lar hech qachon magic bo'lmaydi"
+      - "`type OrderStatus = \"pending\" | \"paid\" | \"cancelled\"` union tipi yetarli"
+      - "Har bir status uchun `const PAID = \"paid\"` kabi alohida konstanta e'lon qilish shart"
+      - "Union tip xato yozuvni ushlamaydi, shuning uchun bu yerda faqat `enum` ishlatish kerak"
+      - "String literal hech qachon magic bo'lmaydi, chunki qiymatning o'zi ma'nosini aytib turadi"
     answer: 0
     explain: "String literal union tip bilan cheklansa, u endi \"magic\" emas: qiymatlar to'plami bitta joyda e'lon qilingan va xato yozuv kompilyatsiya xatosi bo'ladi. Qo'shimcha konstanta ko'pincha ortiqcha qatlam."
   - q: "Nima uchun `Replace Magic Literal` refaktoringida konstanta nomi `NINE_POINT_EIGHT_ONE` emas, `STANDARD_GRAVITY` bo'ladi?"
     options:
-      - "Chunki konstanta nomlari qisqa bo'lishi kerak"
-      - "Chunki maqsad qiymatni takrorlash emas, uning ma'nosini nomlash; qiymat o'zgarishi mumkin, ma'no esa qoladi"
-      - "Chunki raqamlarni so'z bilan yozish taqiqlangan"
-      - "Chunki `UPPER_CASE` faqat so'zlar uchun"
+      - "Chunki konstanta nomi iloji boricha qisqa bo'lishi kerak, so'zli nom esa raqamlisidan qisqaroq"
+      - "Chunki maqsad qiymatni takrorlash emas, ma'nosini nomlashdir: qiymat o'zgarsa ham ma'no qoladi"
+      - "Chunki TypeScript identifikatorlarida raqamlarni so'z bilan yozish sintaksis bo'yicha taqiqlangan"
+      - "Chunki `UPPER_CASE` uslubi faqat ilmiy atamalar uchun ajratilgan, sonlar uchun ishlatilmaydi"
     answer: 1
     explain: "Fowler katalogidagi misolda `9.81` `STANDARD_GRAVITY` ga aylanadi. Qiymatni takrorlovchi nom hech qanday ma'lumot bermaydi va qiymat aniqlashtirilsa yolg'onga aylanadi."
 task:

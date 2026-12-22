@@ -16,52 +16,52 @@ sources:
 quiz:
   - q: "Hujumchi sahifasi sizning 'Mashinani o'chirish' sahifangizni shaffof iframe'ga joylab, ustiga 'Sovg'a oling' tugmasini qo'ydi. Foydalanuvchi tugmani bosganda nima bo'ladi va eng to'g'ridan-to'g'ri server tomoni himoyasi nima?"
     options:
-      - "Bosish iframe ichidagi tugmaga tushadi; himoya: sahifani javobda `frame-ancestors 'none'` (yoki `'self'`) bilan frame qilib bo'lmaydigan qilish"
-      - "Bosish hujumchi sahifasiga tushadi; himoya kerak emas"
-      - "Bosish HTTPS tufayli bloklanadi"
-      - "Himoya: cookie'ga `Secure` qo'yish"
+      - "Bosish iframe'dagi tugmaga tushadi; himoya: `frame-ancestors 'none'`"
+      - "Bosish hujumchi sahifasida qoladi; iframe shaffof bo'lsa, himoya kerak emas"
+      - "Brauzer shaffof iframe'da bosishni o'zi bloklaydi; himoya: HTTPS va HSTS"
+      - "Bosish iframe'dagi tugmaga tushadi; himoya: cookie'ga `Secure` qo'yish"
     answer: 0
-    explain: "Clickjacking'da foydalanuvchi haqiqiy sahifa elementini bosadi, faqat u ko'rinmaydi. Brauzer sahifani frame'ga olishni taqiqlashi uchun javobda frame-ancestors (yoki eski X-Frame-Options) bo'lishi kerak. Secure atributi va HTTPS bu hujumni to'xtatmaydi."
+    explain: "Clickjacking'da foydalanuvchi haqiqiy sahifa elementini bosadi, faqat u ko'rinmaydi. Brauzer sahifani frame'ga olishni taqiqlashi uchun javobda frame-ancestors 'none' yoki 'self' (yoki eski X-Frame-Options) bo'lishi kerak. Secure atributi va HTTPS bu hujumni to'xtatmaydi."
   - q: "Policy: `Content-Security-Policy: default-src 'none'`. Boshqa direktiva yo'q. Hujumchi bu sahifani o'z saytiga iframe qilib joylay oladimi?"
     options:
-      - "Yo'q: default-src 'none' hamma narsani yopadi"
-      - "Ha: frame-ancestors default-src'ga qaytmaydi, uni alohida yozish kerak"
-      - "Faqat HTTP sahifalar uchun"
-      - "Faqat sandbox atributi bo'lsa"
+      - "Yo'q: `default-src 'none'` sahifaga tegishli hamma narsani yopadi"
+      - "Ha: `frame-ancestors` qoidasi `default-src` ga qaytmaydi"
+      - "Yo'q: `default-src` `frame-src` orqali embedding'ni taqiqlaydi"
+      - "Ha, lekin faqat HTTP'da: HTTPS sahifani joylab bo'lmaydi"
     answer: 1
-    explain: "frame-ancestors boshqa fetch direktivalaridan farqli o'laroq default-src'ga o'tmaydi. Embedding'ni cheklash uchun uni aniq yozish kerak."
+    explain: "frame-ancestors boshqa fetch direktivalaridan farqli o'laroq default-src'ga qaytmaydi. Embedding'ni cheklash uchun uni alohida, aniq yozish kerak."
   - q: "Dasturchi `<meta http-equiv=\"Content-Security-Policy\" content=\"frame-ancestors 'none'\">` ni HTML'ga qo'shdi. Natija?"
     options:
-      - "Sahifani frame qilish taqiqlanadi"
-      - "Faqat bitta brauzerda ishlaydi"
-      - "frame-ancestors meta orqali berilganda e'tiborsiz qoladi: u HTTP javob sarlavhasida bo'lishi kerak"
-      - "Faqat X-Frame-Options bilan birga ishlaydi"
+      - "Sahifani frame'ga olish hamma zamonaviy brauzerda taqiqlanadi"
+      - "Taqiq sahifa to'liq yuklanib, meta teg o'qilgach kuchga kiradi"
+      - "Meta orqali berilgan `frame-ancestors` butunlay e'tiborsiz qoladi"
+      - "Meta teg `X-Frame-Options` sarlavhasi bilan birga bo'lsa ishlaydi"
     answer: 2
-    explain: "Spetsifikatsiyaga ko'ra frame-ancestors meta element ichidagi policy'da e'tiborsiz qoldiriladi; OWASP cheat sheet ham X-Frame-Options va frame-ancestors faqat sarlavha sifatida ishlashini yozadi."
+    explain: "Spetsifikatsiyaga ko'ra frame-ancestors meta element ichidagi policy'da e'tiborsiz qoldiriladi: u HTTP javob sarlavhasida bo'lishi kerak. OWASP cheat sheet ham X-Frame-Options va frame-ancestors faqat sarlavha sifatida ishlashini yozadi."
   - q: "Javobda ham `X-Frame-Options: DENY`, ham `Content-Security-Policy: frame-ancestors 'self' https://portal.alfa.example` bor. Zamonaviy brauzerda portal.alfa.example sahifani frame qila oladimi?"
     options:
-      - "Yo'q: DENY ustun"
-      - "Brauzer ikkalasini ham e'tiborsiz qoldiradi"
-      - "Faqat bitta sarlavha yuborish mumkin"
-      - "Ha: enforce rejimidagi frame-ancestors bo'lsa X-Frame-Options e'tiborsiz qoldirilishi shart (spetsifikatsiya), shuning uchun CSP qoidasi ishlaydi"
+      - "Yo'q: ikki sarlavha ziddiyatida qat'iyroq `DENY` ustun keladi"
+      - "Yo'q: brauzer ziddiyatda ikkalasini ham tashlab, frame'ni bloklaydi"
+      - "Ha: `X-Frame-Options` CSP'dan keyin o'qilsa, ro'yxatlar birlashadi"
+      - "Ha: `frame-ancestors` bo'lsa, `X-Frame-Options` e'tiborsiz qoladi"
     answer: 3
-    explain: "CSP3 shuni talab qiladi, lekin cheat sheet eski brauzerlar (masalan Chrome 40, Firefox 35) buni bajarmagani va X-Frame-Options'ga amal qilganini eslatadi. Ikki sarlavha mos kelishi uchun ikkalasini bir xil niyat bilan yozing yoki eski brauzerlar uchun ehtiyot chorasini ko'ring."
+    explain: "CSP3 spetsifikatsiyasi enforce rejimidagi frame-ancestors bo'lsa X-Frame-Options'ni e'tiborsiz qoldirishni talab qiladi, lekin cheat sheet eski brauzerlar (masalan Chrome 40, Firefox 35) buni bajarmagani va X-Frame-Options'ga amal qilganini eslatadi. Ikki sarlavhani bir xil niyat bilan yozing yoki eski brauzerlar uchun ehtiyot chorasini ko'ring."
   - q: "Hujumchi foydalanuvchini 'ikki marta bosing' deb yangi oyna ochishga undadi; ikkinchi bosish ostidagi asosiy oynadagi 'Ruxsat berish' tugmasiga tushdi. `frame-ancestors 'none'` bu hujumga qarshi yetarlimi?"
     options:
-      - "Ha, frame-ancestors hamma UI hujumlarini yopadi"
-      - "Yo'q: nishon sahifa frame'da emas, top-level oynada, shuning uchun framing cheklovlari yordam bermaydi; xavfli amal uchun serverda tasdiq (transaction authorization) kerak"
-      - "Ha, faqat X-Frame-Options ham qo'shilsa"
-      - "Yo'q, lekin SameSite=Strict yetarli"
+      - "Ha: `frame-ancestors` foydalanuvchini aldaydigan hamma UI hujumlarini yopadi"
+      - "Yo'q: nishon frame'da emas, xavfli amalga serverda tasdiq kerak"
+      - "Ha: unga `X-Frame-Options: DENY` qo'shilsa, ikkinchi bosish ham bloklanadi"
+      - "Yo'q: lekin `SameSite=Strict` cookie uni to'liq to'xtatadi"
     answer: 1
-    explain: "OWASP cheat sheet DoubleClickjacking'ni alohida bo'lim sifatida tavsiflaydi: nishon top-level oyna bo'lgani uchun frame cheklovlari ishlamaydi. Yuqori xavfli amallar uchun foydalanuvchi tafsilotni ko'rib tasdiqlashi va serverda majburlanishi kerak."
+    explain: "OWASP cheat sheet DoubleClickjacking'ni alohida bo'lim sifatida tavsiflaydi: nishon sahifa top-level oyna bo'lgani uchun frame cheklovlari ishlamaydi. Yuqori xavfli amallar uchun foydalanuvchi tafsilotni ko'rib tasdiqlashi (transaction authorization) va bu serverda majburlanishi kerak."
   - q: "Sessiya cookie `SameSite=Lax`. Bu clickjacking'ga qarshi nimani beradi va nimani bermaydi?"
     options:
-      - "Cross-site iframe so'rovlarida cookie yuborilmaydi, shuning uchun autentifikatsiyaga tayanadigan hujum ishlamaydi; lekin sibling subdomen same-site bo'lib qolishi mumkin va autentifikatsiyasiz hujumlar baribir ishlaydi"
-      - "Clickjacking'ni to'liq yo'q qiladi"
-      - "Hech narsa bermaydi"
-      - "Faqat HTTP sahifalarni himoya qiladi"
+      - "Cross-site iframe'ga cookie bormaydi, lekin same-site hujumi ochiq qoladi"
+      - "Clickjacking'ni to'liq yo'q qiladi: iframe ichida cookie hech qachon bormaydi"
+      - "Hech narsa bermaydi: iframe ichidagi so'rovlar cookie'ni baribir yuboradi"
+      - "HTTP sahifalarni himoya qiladi, HTTPS iframe'ga esa ta'sir qilmaydi"
     answer: 0
-    explain: "Cheat sheet SameSite'ni chuqur himoya qatlami deb ataydi: Strict/Lax cross-site iframe so'rovlaridan cookie'ni ushlab turadi, lekin same-site (sibling subdomen) holatini yopmaydi va autentifikatsiya talab qilmaydigan hujumga ta'sir qilmaydi. Asosiy himoya frame-ancestors."
+    explain: "Cheat sheet SameSite'ni chuqur himoya qatlami deb ataydi: Strict/Lax cross-site iframe so'rovlaridan cookie'ni ushlab turadi, shuning uchun autentifikatsiyaga tayanadigan hujum ishlamaydi. Lekin sibling subdomen same-site bo'lib qoladi va autentifikatsiya talab qilmaydigan hujumga ta'sir qilmaydi. Asosiy himoya frame-ancestors."
 task:
   title: "frame-ancestors sarlavhasini xavfsiz qurish"
   prompt: |

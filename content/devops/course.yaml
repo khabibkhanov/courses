@@ -1,0 +1,204 @@
+slug: devops
+title: DevOps
+subtitle: Konteyner image'dan Kubernetes, CI/CD, GitOps, Terraform va SRE'gacha - 120 darslik kurs
+description: >-
+  Backend dasturchi uchun DevOps kursi: konteynerlar ichidan (namespace, cgroup, OCI image, layer va registry), Dockerfile va
+  build cache, Docker Compose, GitHub Actions bilan CI/CD va supply chain xavfsizligi, Kubernetes arxitekturasi va workload'lar
+  (Deployment, probe'lar, graceful shutdown, resurslar, scheduler, StatefulSet), Kubernetes tarmog'i va storage, autoscaling,
+  Kustomize, Helm va GitOps, Terraform bilan infrastructure as code, observability (Prometheus, PromQL, loglar, OpenTelemetry
+  tracing), SRE (SLO, error budget, burn rate alerting, incident va postmortem) va DevSecOps. Har darsda brauzerning o'zida
+  laboratoriya: image build cache, CI pipeline, Kubernetes klasteri, Terraform plan va Prometheus so'rovlarining deterministik
+  modellarida mexanizmni o'z ko'zingiz bilan ko'rasiz, haqiqiy Docker, Kubernetes, Helm va Terraform chiqishlari bilan
+  solishtirasiz. Asosiy manbalar: Kubernetes va Docker hujjatlari, OCI spetsifikatsiyalari, GitHub Actions, Terraform,
+  Prometheus va OpenTelemetry hujjatlari, Google "Site Reliability Engineering" va "The Site Reliability Workbook".
+audience: "Node.js (yoki boshqa til) bilan backend yozgan, docker run va git push qilgan, CI'da qizil build ko'rgan va kubectl ishlatgan, lekin image qanday yig'ilishi, pipeline qanday ishlashi, Kubernetes pod'ni qanday joylashtirishi va production'ni qanday kuzatish kerakligini tizimli o'rganmagan dasturchilar uchun. Linux kursidagi namespace, cgroup va jarayon darslaridan keyingi qadam."
+order: 11
+color: "#0E7490"
+category: arxitektura
+level: orta
+format: clean-code
+passScore: 1
+library:
+  - { title: "The DevOps Handbook, 2nd Edition", by: "Gene Kim, Jez Humble, Patrick Debois, John Willis, Nicole Forsgren", href: "https://itrevolution.com/product/the-devops-handbook-second-edition/" }
+  - { title: "Accelerate", by: "Nicole Forsgren, Jez Humble, Gene Kim", href: "https://itrevolution.com/product/accelerate/" }
+  - { title: "Site Reliability Engineering", by: "Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Richard Murphy", href: "https://sre.google/sre-book/table-of-contents/" }
+  - { title: "The Site Reliability Workbook", by: "Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, Stephen Thorne", href: "https://sre.google/workbook/table-of-contents/" }
+  - { title: "Kubernetes documentation", by: "The Kubernetes Authors", href: "https://kubernetes.io/docs/" }
+  - { title: "Infrastructure as Code, 2nd Edition", by: "Kief Morris", href: "https://www.oreilly.com/library/view/infrastructure-as-code/9781098114664/" }
+modules:
+  - n: 1
+    title: "Asoslar"
+    goal: "DevOps tushunchasi, o'lchovlar, 12-factor, Git oqimi, versiyalash, muhitlar va YAML"
+    lessons:
+      - { n: 1, slug: devops-nima, title: "Kurs, laboratoriya va DevOps nima: CALMS va DORA metrikalari", sources: [devops-handbook, accelerate, dora-metrics, dora-research] }
+      - { n: 2, slug: twelve-factor, title: "The Twelve-Factor App: Node.js servisni deploy'ga tayyorlash", sources: [twelve-factor, cd-book] }
+      - { n: 3, slug: git-oqimi, title: "Git ish oqimi: trunk-based development, PR va merge strategiyalari", sources: [trunk-based, git-book, gh-merge-methods, accelerate] }
+      - { n: 4, slug: versiyalash, title: "Versiyalash va release: SemVer, Conventional Commits va changelog", sources: [semver, node-semver, conventional-commits, keep-a-changelog] }
+      - { n: 5, slug: muhitlar, title: "Muhitlar: dev, staging, production va dev/prod parity", sources: [twelve-factor, cd-book, devops-handbook] }
+      - { n: 6, slug: yaml, title: "YAML va konfiguratsiya fayllari: tuzilma, tuzoqlar va sxema bilan tekshirish", sources: [yaml-spec, yaml-bool-11, json-schema, k8s-json-schema] }
+  - n: 2
+    title: "Konteynerlar ichidan"
+    goal: "Konteyner kernel darajasida, OCI image formati, runtime, registry, Docker arxitekturasi, tarmoq va storage"
+    lessons:
+      - { n: 7, slug: konteyner-nima, title: "Konteyner nima: namespace, cgroup va root filesystem", sources: [man-namespaces, man-cgroups, k-cgroup-v2, man-pivot-root, oci-runtime-spec] }
+      - { n: 8, slug: oci, title: "OCI standartlari: image, runtime va distribution spetsifikatsiyalari", sources: [oci-image-spec, oci-runtime-spec, oci-distribution, oci-descriptor] }
+      - { n: 9, slug: image-ichida, title: "Image ichida: manifest, config, layer va sha256 digest", sources: [oci-manifest, oci-config, oci-layer, oci-descriptor] }
+      - { n: 10, slug: overlayfs, title: "Layer'lar va overlayfs: copy-up va whiteout", sources: [k-overlayfs, oci-layer, docker-storage-drivers] }
+      - { n: 11, slug: runtime, title: "Container runtime'lar: containerd, runc, shim va CRI", sources: [containerd, runc, oci-runtime-spec, k8s-cri] }
+      - { n: 12, slug: registry, title: "Registry: push va pull protokoli, tag, digest va multi-arch index", sources: [oci-distribution, oci-index, docker-registry-api] }
+      - { n: 13, slug: docker-arxitekturasi, title: "Docker arxitekturasi: CLI, dockerd, containerd va BuildKit", sources: [docker-overview, docker-engine, buildkit, containerd] }
+      - { n: 14, slug: hayot-sikli, title: "Konteyner hayot sikli: create, start, stop, signal va restart policy", sources: [docker-run, docker-stop, docker-restart, tini] }
+      - { n: 15, slug: konteyner-tarmogi, title: "Konteyner tarmog'i: bridge, veth, NAT, port publish va DNS", sources: [docker-network, docker-bridge, docker-packet-filtering, man-namespaces] }
+      - { n: 16, slug: storage, title: "Volume va storage: bind mount, named volume va tmpfs", sources: [docker-storage, docker-volumes, docker-bind-mounts, docker-tmpfs] }
+  - n: 3
+    title: "Dockerfile va image build"
+    goal: "Dockerfile, build cache, multi-stage, BuildKit, base image, Node.js image, hajm, multi-platform va sifat"
+    lessons:
+      - { n: 17, slug: dockerfile, title: "Dockerfile asoslari: instruksiyalar, build context va .dockerignore", sources: [dockerfile-ref, docker-build-context] }
+      - { n: 18, slug: build-cache, title: "Build cache: cache key, invalidatsiya va instruksiyalar tartibi", sources: [docker-build-cache, docker-cache-invalidation, docker-cache-optimize] }
+      - { n: 19, slug: multi-stage, title: "Multi-stage build: Node.js uchun kichik image", sources: [docker-multistage, dockerfile-ref, node-docker-best] }
+      - { n: 20, slug: buildkit, title: "BuildKit: parallel stage'lar, cache mount va secret mount", sources: [buildkit, buildkit-repo, docker-build-secrets, docker-cache-optimize] }
+      - { n: 21, slug: base-image, title: "Base image tanlash: alpine (musl), debian-slim va distroless", sources: [distroless, musl-glibc, node-docker-image, docker-best-practices] }
+      - { n: 22, slug: node-image, title: "Node.js image: npm ci, NODE_ENV, non-root user va PID 1", sources: [node-docker-best, npm-ci, tini, dockerfile-ref] }
+      - { n: 23, slug: image-hajmi, title: "Image hajmi va reproducible build", sources: [docker-best-practices, source-date-epoch, docker-reproducible] }
+      - { n: 24, slug: multi-platform, title: "Multi-platform build: buildx, amd64 va arm64", sources: [docker-multiplatform, docker-buildx, oci-index] }
+      - { n: 25, slug: image-sifati, title: "Image sifati: hadolint, vulnerability scanning va SBOM", sources: [hadolint, trivy, cyclonedx, spdx, docker-sbom] }
+  - n: 4
+    title: "Docker Compose va lokal muhit"
+    goal: "Compose fayli, start tartibi va healthcheck, dev muhit, Node.js + PostgreSQL + Redis steki, konteyner debug"
+    lessons:
+      - { n: 26, slug: compose, title: "Compose: service, network va volume", sources: [compose-spec, compose-services, compose-networking] }
+      - { n: 27, slug: depends-on, title: "depends_on, healthcheck va start tartibi", sources: [compose-startup-order, compose-services] }
+      - { n: 28, slug: compose-dev, title: "Compose bilan dev muhit: override fayllar, profiles va watch", sources: [compose-merge, compose-profiles, compose-watch] }
+      - { n: 29, slug: compose-stek, title: "Node.js, PostgreSQL va Redis steki konteynerda", sources: [compose-spec, postgres-image, twelve-factor] }
+      - { n: 30, slug: konteyner-debug, title: "Konteyner debug: logs, exec, inspect, stats va events", sources: [docker-cli, docker-run] }
+  - n: 5
+    title: "CI/CD"
+    goal: "Continuous integration va delivery: GitHub Actions, cache, testlar, sifat darvozalari, secret'lar, supply chain, deploy strategiyalari va migratsiyalar"
+    lessons:
+      - { n: 31, slug: ci-cd, title: "CI va CD nima: pipeline, stage, job va artifact", sources: [fowler-ci, cd-book, accelerate] }
+      - { n: 32, slug: github-actions, title: "GitHub Actions: workflow, event, job, step va runner", sources: [gha, gha-syntax, gha-events, gha-runners] }
+      - { n: 33, slug: workflow-tuzilishi, title: "Workflow tuzilishi: needs, matrix, concurrency va if", sources: [gha-syntax, gha-expressions, gha-contexts] }
+      - { n: 34, slug: ci-cache, title: "Cache va artifact: cache key, restore-keys va Docker layer cache", sources: [gha-cache, gha-artifacts, docker-gha-cache] }
+      - { n: 35, slug: ci-testlar, title: "Testlar CI'da: unit, integration (service containers), e2e va flaky testlar", sources: [test-pyramid, gha-services, testcontainers, flaky-google] }
+      - { n: 36, slug: sifat-darvozalari, title: "Sifat darvozalari: lint, typecheck, coverage, required checks va branch protection", sources: [gh-protected-branches, gh-rulesets, fowler-ci] }
+      - { n: 37, slug: ci-secrets, title: "CI'dagi secret'lar va OIDC: bulutga kalitsiz kirish", sources: [gha-secrets, gha-oidc, gha-secure-use] }
+      - { n: 38, slug: supply-chain, title: "Supply chain xavfsizligi: action pinning, Dependabot, lockfile va SLSA provenance", sources: [gha-secure-use, dependabot, slsa, sigstore, npm-ci] }
+      - { n: 39, slug: image-pipeline, title: "Image build va push pipeline: tag strategiyasi va promotion", sources: [docker-gha, docker-gha-cache, oci-distribution] }
+      - { n: 40, slug: deploy-strategiyalari, title: "Deployment strategiyalari: recreate, rolling, blue-green va canary", sources: [blue-green, canary, k8s-deployment, cd-book] }
+      - { n: 41, slug: migratsiyalar, title: "Deploy paytida database migratsiyalar: expand va contract", sources: [parallel-change, evolutionary-db, cd-book] }
+      - { n: 42, slug: tez-pipeline, title: "Tez pipeline: path filter, monorepo, remote cache va self-hosted runner", sources: [gha-syntax, turborepo-cache, gha-self-hosted] }
+  - n: 6
+    title: "Kubernetes arxitekturasi"
+    goal: "Desired state, control plane va node komponentlari, API obyektlari, etcd, controller pattern, Pod va hayot sikli"
+    lessons:
+      - { n: 43, slug: orkestrator, title: "Nega orkestrator: desired state va reconciliation loop", sources: [borg-omega-k8s, borg, k8s-overview, k8s-controller] }
+      - { n: 44, slug: k8s-arxitekturasi, title: "Kubernetes arxitekturasi: control plane va node komponentlari", sources: [k8s-components, k8s-overview, k3s] }
+      - { n: 45, slug: api-obyektlari, title: "API obyektlari: apiVersion, kind, metadata, spec va status; label va selector", sources: [k8s-objects, k8s-labels, k8s-annotations, k8s-api-conventions] }
+      - { n: 46, slug: kubectl-api, title: "kubectl va API: REST, verb'lar, watch va server-side apply", sources: [k8s-api-concepts, k8s-ssa, k8s-kubectl] }
+      - { n: 47, slug: etcd, title: "etcd va optimistic concurrency: resourceVersion va conflict", sources: [etcd, raft, k8s-api-concepts, k8s-api-conventions] }
+      - { n: 48, slug: controller, title: "Controller pattern: informer, workqueue va level-triggered mantiq", sources: [k8s-controller, sample-controller, k8s-gc] }
+      - { n: 49, slug: pod, title: "Pod: pause konteyner, umumiy namespace'lar, init va sidecar konteynerlar", sources: [k8s-pods, k8s-init-containers, k8s-sidecar] }
+      - { n: 50, slug: pod-hayot-sikli, title: "Pod hayot sikli: phase, conditions, restartPolicy va CrashLoopBackOff", sources: [k8s-pod-lifecycle, k8s-pods] }
+      - { n: 51, slug: namespace-kubeconfig, title: "Namespace, kubeconfig va context", sources: [k8s-namespaces, k8s-kubeconfig] }
+  - n: 7
+    title: "Workload'lar"
+    goal: "Deployment va rolling update, probe'lar, graceful shutdown, resurslar, scheduler, PDB, StatefulSet, Job, ConfigMap va Secret"
+    lessons:
+      - { n: 52, slug: deployment, title: "ReplicaSet va Deployment: replicas, selector va ownerReferences", sources: [k8s-replicaset, k8s-deployment, k8s-gc] }
+      - { n: 53, slug: rolling-update, title: "Rolling update: maxSurge, maxUnavailable, rollout history va rollback", sources: [k8s-deployment] }
+      - { n: 54, slug: probelar, title: "Probe'lar: liveness, readiness va startup", sources: [k8s-probes, k8s-probes-task, k8s-pod-lifecycle] }
+      - { n: 55, slug: graceful-shutdown, title: "Graceful shutdown: SIGTERM, preStop va terminationGracePeriodSeconds", sources: [k8s-pod-lifecycle, k8s-hooks, k8s-endpointslices] }
+      - { n: 56, slug: resurslar, title: "Resources: requests, limits, QoS klasslari, OOMKilled va CPU throttling", sources: [k8s-resources, k8s-qos, k-cgroup-v2, k8s-node-pressure] }
+      - { n: 57, slug: scheduler, title: "Scheduler: filtering va scoring, nodeSelector, affinity, taint va toleration", sources: [k8s-scheduler, k8s-scheduler-config, k8s-assign-pod, k8s-taints] }
+      - { n: 58, slug: pdb, title: "Topology spread, PodDisruptionBudget va eviction", sources: [k8s-topology-spread, k8s-disruptions, k8s-pdb-task, k8s-preemption] }
+      - { n: 59, slug: statefulset, title: "StatefulSet: barqaror identifikator, tartibli rollout va PVC shablonlari", sources: [k8s-statefulset, k8s-pv] }
+      - { n: 60, slug: job-cronjob, title: "DaemonSet, Job va CronJob", sources: [k8s-daemonset, k8s-job, k8s-cronjob] }
+      - { n: 61, slug: configmap-secret, title: "ConfigMap va Secret: env va volume, yangilanish va immutable", sources: [k8s-configmap, k8s-secret, twelve-factor] }
+  - n: 8
+    title: "Kubernetes tarmog'i va storage"
+    goal: "Pod tarmog'i, Service va kube-proxy, DNS, Ingress va Gateway API, NetworkPolicy, PV/PVC, CSI va service mesh"
+    lessons:
+      - { n: 62, slug: k8s-tarmoq, title: "Kubernetes tarmoq modeli: pod IP va CNI", sources: [k8s-networking, cni-spec, k8s-services-networking] }
+      - { n: 63, slug: service, title: "Service: ClusterIP, kube-proxy va EndpointSlice", sources: [k8s-service, k8s-virtual-ips, k8s-endpointslices] }
+      - { n: 64, slug: service-turlari, title: "Service turlari: NodePort, LoadBalancer, headless va ExternalName", sources: [k8s-service, k8s-dns] }
+      - { n: 65, slug: klaster-dns, title: "Klaster DNS: CoreDNS, search domain'lar va ndots", sources: [k8s-dns, coredns, man-resolv-conf] }
+      - { n: 66, slug: ingress-gateway, title: "Ingress va Gateway API", sources: [k8s-ingress, gateway-api] }
+      - { n: 67, slug: networkpolicy, title: "NetworkPolicy: default deny va ruxsatlar", sources: [k8s-netpol] }
+      - { n: 68, slug: pv-pvc, title: "PersistentVolume, PersistentVolumeClaim va StorageClass", sources: [k8s-pv, k8s-storageclass] }
+      - { n: 69, slug: csi, title: "CSI, access mode'lar va volume binding", sources: [k8s-csi, k8s-pv, k8s-storageclass] }
+      - { n: 70, slug: service-mesh, title: "Service mesh: sidecar, ambient va mTLS", sources: [istio-ambient, istio-security, linkerd] }
+  - n: 9
+    title: "Masshtablash va klaster operatsiyalari"
+    goal: "HPA, VPA, node autoscaling, KEDA, yuqori mavjudlik va klasterni yangilash"
+    lessons:
+      - { n: 71, slug: hpa, title: "HorizontalPodAutoscaler: formula, metrikalar va stabilizatsiya", sources: [k8s-hpa, k8s-autoscaling] }
+      - { n: 72, slug: vpa, title: "VerticalPodAutoscaler va right-sizing", sources: [vpa, k8s-autoscaling, k8s-resources] }
+      - { n: 73, slug: node-autoscaling, title: "Cluster Autoscaler va Karpenter: node qo'shish va bin packing", sources: [cluster-autoscaler, karpenter, k8s-node-autoscaling] }
+      - { n: 74, slug: keda, title: "KEDA: navbat uzunligi bo'yicha event-driven scaling", sources: [keda, k8s-hpa] }
+      - { n: 75, slug: yuqori-mavjudlik, title: "Yuqori mavjudlik: ko'p zona, control plane HA va failure domain'lar", sources: [k8s-ha-topology, k8s-multi-zone, k8s-topology-spread] }
+      - { n: 76, slug: klaster-upgrade, title: "Klasterni yangilash: version skew, cordon va drain", sources: [k8s-version-skew, k8s-drain, kubeadm-upgrade, k8s-releases] }
+  - n: 10
+    title: "Paketlash va GitOps"
+    goal: "Kustomize, Helm, GitOps (Argo CD, Flux), muhitlar bo'ylab promotion, progressive delivery va feature flag'lar"
+    lessons:
+      - { n: 77, slug: kustomize, title: "Manifestlarni boshqarish: Kustomize base, overlay va patch", sources: [kustomize, k8s-kustomize-task] }
+      - { n: 78, slug: helm, title: "Helm: chart, template, values va release", sources: [helm, helm-templates, go-template, sprig] }
+      - { n: 79, slug: helm-chuqurroq, title: "Helm chuqurroq: dependency, hook, lint, diff va keng tarqalgan xatolar", sources: [helm-hooks, helm-best-practices, helm-diff] }
+      - { n: 80, slug: gitops, title: "GitOps: Argo CD va Flux, pull modeli, drift va sync", sources: [opengitops, argocd, flux] }
+      - { n: 81, slug: promotion, title: "Muhitlar bo'ylab promotion: dev, staging va production", sources: [argocd, flux, cd-book] }
+      - { n: 82, slug: progressive-delivery, title: "Progressive delivery: Argo Rollouts, analysis va avtomatik rollback", sources: [argo-rollouts, flagger, canary] }
+      - { n: 83, slug: feature-flaglar, title: "Feature flag'lar: deploy va release'ni ajratish", sources: [feature-toggles, openfeature] }
+  - n: 11
+    title: "Infrastructure as Code"
+    goal: "Terraform: resurs, state, graf va plan, modullar, meta-argumentlar; configuration management, bulut asoslari va IaC sifati"
+    lessons:
+      - { n: 84, slug: iac-nima, title: "IaC nima: deklarativ va imperativ, idempotency", sources: [iac-book, tf-intro, immutable-server] }
+      - { n: 85, slug: terraform, title: "Terraform asoslari: provider, resource, data source, plan va apply", sources: [tf-intro, tf-resources, tf-providers, tf-plan, tf-apply] }
+      - { n: 86, slug: tf-state, title: "Terraform state: backend, locking va drift", sources: [tf-state, tf-state-locking, tf-backend] }
+      - { n: 87, slug: tf-graf, title: "Resurs grafi va plan: create, update, replace va destroy", sources: [tf-graph, tf-plan, tf-meta] }
+      - { n: 88, slug: tf-modullar, title: "Modullar, variables, outputs va muhitlar", sources: [tf-modules, tf-variables, tf-backend] }
+      - { n: 89, slug: tf-chuqurroq, title: "Terraform chuqurroq: count, for_each, lifecycle, import va moved", sources: [tf-meta, tf-import, tf-refactoring] }
+      - { n: 90, slug: config-management, title: "Configuration management: Ansible, cloud-init va immutable infrastructure", sources: [ansible, cloud-init, immutable-server, iac-book] }
+      - { n: 91, slug: bulut, title: "Bulut asoslari: VPC, subnet, IAM va managed Kubernetes", sources: [aws-vpc, aws-iam, aws-eks, gke] }
+      - { n: 92, slug: iac-sifati, title: "IaC sifati: tflint, policy as code va plan review", sources: [tflint, checkov, opa, conftest] }
+  - n: 12
+    title: "Observability"
+    goal: "Metrikalar, Prometheus va PromQL, histogram, cardinality, RED va USE, dashboard, loglar, tracing, OpenTelemetry va profiling"
+    lessons:
+      - { n: 93, slug: observability, title: "Observability nima: metrics, logs, traces va profiles", sources: [o11y-book, otel-signals, sre-monitoring] }
+      - { n: 94, slug: metrika-turlari, title: "Metrika turlari: counter, gauge, histogram va summary", sources: [prom-metric-types, prom-naming, prom-client, prom-exposition] }
+      - { n: 95, slug: prometheus, title: "Prometheus: scrape, pull modeli, service discovery va TSDB", sources: [prom-overview, prom-data-model, prom-config, prom-storage] }
+      - { n: 96, slug: promql, title: "PromQL asoslari: selector, rate, increase va aggregatsiya", sources: [promql-basics, promql-functions, promql-operators] }
+      - { n: 97, slug: histogram, title: "Histogram va percentile: histogram_quantile va uning xatoligi", sources: [prom-histograms, promql-functions, prom-native-histograms] }
+      - { n: 98, slug: cardinality, title: "Cardinality: label portlashi va narxi", sources: [prom-naming, prom-instrumentation, prom-data-model] }
+      - { n: 99, slug: red-use, title: "RED, USE va golden signals; Node.js metrikalari", sources: [red-method, use-method, sre-monitoring, node-perf-hooks, prom-client] }
+      - { n: 100, slug: grafana, title: "Grafana: dashboard dizayni", sources: [grafana-dashboards, grafana-docs] }
+      - { n: 101, slug: loglar, title: "Strukturali loglar: JSON, darajalar va korrelyatsiya ID", sources: [pino, twelve-factor, otel-semconv] }
+      - { n: 102, slug: log-pipeline, title: "Log pipeline: yig'ish, Fluent Bit va Vector, Loki va Elasticsearch", sources: [fluent-bit, vector, loki, logql, elasticsearch] }
+      - { n: 103, slug: tracing, title: "Distributed tracing: trace, span va context propagation", sources: [dapper, w3c-trace-context, otel-traces, otel-context] }
+      - { n: 104, slug: opentelemetry, title: "OpenTelemetry: SDK, Collector, OTLP va sampling", sources: [otel-collector, otlp, otel-sampling, otel-js, otel-semconv] }
+      - { n: 105, slug: profiling, title: "Continuous profiling va eBPF asosidagi observability", sources: [otel-profiles, pyroscope, ebpf, flamegraphs] }
+  - n: 13
+    title: "SRE va incident'lar"
+    goal: "SLI/SLO, error budget va burn rate, alerting, on-call va incident response, postmortem, capacity, chaos, backup va xarajat"
+    lessons:
+      - { n: 106, slug: slo, title: "SLI, SLO va SLA", sources: [sre-slo, sre-implementing-slos] }
+      - { n: 107, slug: error-budget, title: "Error budget va burn rate alerting", sources: [sre-alerting-slos, sre-implementing-slos] }
+      - { n: 108, slug: alerting, title: "Alerting: Alertmanager, routing, grouping va alert fatigue", sources: [alertmanager, alertmanager-config, prom-alerting-rules, prom-alerting-practices, sre-monitoring] }
+      - { n: 109, slug: incident-response, title: "On-call va incident response", sources: [sre-oncall, sre-incidents, sre-incident-response, pagerduty-response] }
+      - { n: 110, slug: postmortem, title: "Postmortem: blameless tahlil va contributing factor'lar", sources: [sre-postmortem, sre-workbook] }
+      - { n: 111, slug: capacity, title: "Capacity planning va load testing", sources: [sre-managing-load, k6, little-law] }
+      - { n: 112, slug: chaos, title: "Chaos engineering", sources: [chaos-principles, chaos-mesh] }
+      - { n: 113, slug: backup-dr, title: "Backup va disaster recovery: RPO, RTO va tiklashni sinash", sources: [velero, pg-backup, cnpg] }
+      - { n: 114, slug: finops, title: "Xarajat (FinOps): requests narxi va right-sizing", sources: [finops, opencost, k8s-resources] }
+  - n: 14
+    title: "DevSecOps va yakun"
+    goal: "Secret management, RBAC va Pod Security, runtime xavfsizligi, admission policy, platform engineering va yakuniy loyiha"
+    lessons:
+      - { n: 115, slug: secret-management, title: "Secret management: Vault, External Secrets, SOPS", sources: [vault, external-secrets, sops, sealed-secrets, k8s-secrets-good] }
+      - { n: 116, slug: rbac, title: "Kubernetes xavfsizligi: RBAC, ServiceAccount va Pod Security Standards", sources: [k8s-rbac, k8s-service-accounts, k8s-pss, k8s-psa] }
+      - { n: 117, slug: runtime-xavfsizlik, title: "Konteyner runtime xavfsizligi: securityContext, capabilities, seccomp va read-only rootfs", sources: [k8s-security-context, k8s-seccomp, man-capabilities, k8s-pss] }
+      - { n: 118, slug: admission, title: "Admission control va policy: Kyverno, OPA Gatekeeper va image imzosini tekshirish", sources: [k8s-admission, k8s-vap, kyverno, gatekeeper, sigstore] }
+      - { n: 119, slug: platform-engineering, title: "Platform engineering: internal developer platform va golden path", sources: [cncf-platforms, backstage, team-topologies, golden-paths] }
+      - { n: 120, slug: yakuniy-loyiha, title: "Yakuniy loyiha: telemetriya servisi uchun to'liq yetkazib berish zanjiri", sources: [twelve-factor, k8s-deployment, gha, argocd, sre-alerting-slos] }

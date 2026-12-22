@@ -4,10 +4,10 @@
     {
       "q": "CPython `python3 app.py` ni qanday bajaradi?",
       "options": [
-        "Manba kodni to'g'ridan-to'g'ri mashina kodiga kompilyatsiya qilib, `a.out` ga o'xshash fayl yaratadi",
-        "Har qatorni matn sifatida qayta-qayta tahlil qilib bajaradi, hech qanday oraliq ko'rinish yo'q",
-        "Manbani bytecode'ga kompilyatsiya qiladi, keyin C da yozilgan virtual mashina bytecode buyruqlarini birma-bir bajaradi",
-        "Kodni brauzerdagi JavaScript dvigateliga uzatadi"
+        "Manbani to'g'ridan-to'g'ri mashina kodiga kompilyatsiya qiladi",
+        "Har qatorni matn holida qayta tahlil qilib, oraliq ko'rinishsiz bajaradi",
+        "Bytecode'ga kompilyatsiya qilib, uni virtual mashinada bajaradi",
+        "Manbani JavaScript'ga aylantirib, o'rnatilgan JS dvigateliga uzatadi"
       ],
       "answer": 2,
       "why": "CPython oraliq yo'lni tanlaydi: manba bytecode'ga aylanadi (modullar uchun `.pyc` da keshlanadi) va stack mashina uni bajaradi."
@@ -15,10 +15,10 @@
     {
       "q": "Dasturchi `dis.dis(f)` natijasidagi buyruq nomlariga tayanib kod yozdi. Python 3.12 dan 3.14 ga o'tgach u buzildi. Nima uchun?",
       "options": [
-        "3.14 da `dis` moduli olib tashlangan",
-        "Bytecode CPython'ning ichki tafsiloti: buyruqlar versiyalar orasida qo'shiladi, birlashtiriladi va o'zgaradi",
-        "Bytecode faqat Windows'da bir xil bo'ladi",
-        "Funksiya nomi o'zgargani uchun bytecode o'zgaradi"
+        "3.14 da `dis` moduli standart kutubxonadan butunlay olib tashlangan",
+        "Bytecode CPython'ning ichki tafsiloti va versiyalar orasida o'zgaradi",
+        "Bytecode faqat Windows'da versiyalar orasida bir xil bo'lib qoladi",
+        "3.14 da Python bytecode'siz, to'g'ridan-to'g'ri mashina kodida ishlaydi"
       ],
       "answer": 1,
       "why": "`dis` hujjati bytecode versiyalar orasida o'zgarishi mumkinligini aniq aytadi; masalan 3.12 dagi ikki `LOAD_FAST` 3.13 da `LOAD_FAST_LOAD_FAST` ga birlashgan."
@@ -48,10 +48,10 @@
     {
       "q": "`print(\"Yosh: \" + 25)` qatori bajarilganda nima bo'ladi?",
       "options": [
-        "`Yosh: 25` chiqadi, chunki Python sonni avtomatik satrga aylantiradi",
-        "Satr manzili 25 baytga suriladi, xuddi C dagidek",
-        "`TypeError`: Python str va int ni yashirin aylantirmasdan birlashtirmaydi",
-        "Dastur ishga tushishidan oldin kompilyator xato beradi"
+        "`Yosh: 25` chiqadi: Python sonni avtomatik satrga aylantiradi",
+        "Satr 25 belgiga suriladi, xuddi C dagi pointer arifmetikasidek",
+        "`TypeError`: Python str va int ni yashirin birlashtirmaydi",
+        "Dastur ishga tushmasdan oldin kompilyator tip xatosini beradi"
       ],
       "answer": 2,
       "why": "Python dinamik, lekin kuchli tiplangan: yashirin aylantirish yo'q, xato esa faqat qator bajarilganda chiqadi. To'g'risi: `\"Yosh: \" + str(25)` yoki f-string."
@@ -59,10 +59,10 @@
     {
       "q": "`2 ** 64` Python'da nima beradi va C dagi `unsigned long long` bilan farqi qanday?",
       "options": [
-        "Python'da ham 0, chunki 64 bitga sig'maydi",
-        "Python'da 18446744073709551616; C da 2⁶⁴ unsigned long long ga sig'maydi (maksimum 2⁶⁴ - 1)",
-        "Python'da `OverflowError`",
-        "Python'da 1.8446744073709552e+19 float"
+        "Python'da ham 0 chiqadi, chunki natija 64 bitdan oshib o'raladi",
+        "Aniq 18446744073709551616; C da bu qiymat 64 bitga sig'maydi",
+        "Python'da `OverflowError`; C da qiymat jimgina 0 bo'ladi",
+        "Python'da float 1.8446744073709552e+19; C da aniq butun son chiqadi"
       ],
       "answer": 1,
       "why": "Python `int` cheksiz aniqlikka ega va katta sonni bo'laklar massivida saqlaydi. C da 64-bitli unsigned tip modul 2⁶⁴ bo'yicha ishlaydi, 2⁶⁴ esa 0 ga aylanadi."
@@ -70,10 +70,10 @@
     {
       "q": "Python'da `0.1 + 0.2 == 0.3` nima uchun `False`?",
       "options": [
-        "Python float'lari 32-bitli, shuning uchun aniqlik past",
-        "Python `==` float'lar uchun manzillarni solishtiradi",
-        "Bu Python'dagi bug, 3.14 da tuzatilgan",
-        "Python `float` odatda C `double` (IEEE 754): 0.1 va 0.2 ikkilikda aniq saqlanmaydi, yig'indi 0.30000000000000004"
+        "Python float'lari 32-bitli, shuning uchun C `double` ga qaraganda aniqlik past",
+        "Python `==` float'larda qiymatni emas, obyektlarning manzilini solishtiradi",
+        "Bu CPython'ning `+` amalidagi bug bo'lib, u 3.14 versiyasida tuzatilgan",
+        "IEEE 754 da 0.1 va 0.2 ikkilikda aniq saqlanmaydi, yaxlitlash xatosi qoladi"
       ],
       "answer": 3,
       "why": "Butun sonlardan farqli, `float` uchun Python apparat formatidan foydalanadi. Solishtirish uchun `math.isclose` yoki butun sonli birliklar."
@@ -92,10 +92,10 @@
     {
       "q": "n = 100 000 ta qismdan `s = s + part` sikli bilan satr yig'ildi va dastur sekin ishladi. Asosiy sabab va tuzatish?",
       "options": [
-        "Satrlar immutable: har `+` butun satrni yangi joyga nusxalaydi, jami O(n²); qismlarni ro'yxatga yig'ib `\"\".join(parts)` qilish kerak",
-        "`+` operatori faqat bitta belgini qo'shadi; `s.append(part)` ishlatish kerak",
-        "`len(s)` har safar O(n) hisoblanadi; uzunlikni alohida saqlash kerak",
-        "Python satrlari NUL bilan tugaydi, shuning uchun har safar oxiri qidiriladi"
+        "Har `+` butun satrni qayta nusxalaydi (O(n²)); `\"\".join(parts)` kerak",
+        "`+` har safar qismni belgima-belgi qo'shib boradi; `s.append(part)` kerak",
+        "`len(s)` har qadamda O(n) sanaladi; uzunlikni alohida saqlash kerak",
+        "Satr NUL gacha qayta o'qiladi; oxirgi pozitsiyani eslab qolish kerak"
       ],
       "answer": 0,
       "why": "O'zgarmas ketma-ketliklarni takroran birlashtirish kvadratik narx beradi (1 + 2 + ... + n nusxa). `join` umumiy uzunlikni bir marta hisoblab, bir marta nusxalaydi. `len` esa O(1)."
@@ -103,10 +103,10 @@
     {
       "q": "Oddiy arifmetik siklda CPython C dan o'nlab barobar sekinroq. Qaysi o'zgarish Python dasturini ko'pincha eng ko'p tezlashtiradi?",
       "options": [
-        "Barcha o'zgaruvchilarni global qilish",
-        "Indentatsiyani 4 dan 2 bo'shliqqa kamaytirish",
-        "Algoritmni yaxshilash va Python siklini C da yozilgan o'rnatilgan funksiya yoki tuzilma bilan almashtirish (`sum`, `set`, `join`)",
-        "`print` ni f-string bilan almashtirish"
+        "Barcha lokal o'zgaruvchilarni global qilib, qidirish vaqtini qisqartirish",
+        "Indentatsiyani 4 dan 2 bo'shliqqa tushirib, interpreter ishini kamaytirish",
+        "Algoritmni yaxshilash va siklni C dagi built-in'larga o'tkazish",
+        "Sikl ichidagi `print` chaqiruvlarida formatlashni f-string bilan almashtirish"
       ],
       "answer": 2,
       "why": "Interpreter narxi har bytecode buyrug'ida to'lanadi. O'rnatilgan funksiyalar siklni C ichida bajaradi, yaxshiroq algoritm esa ish hajmini kamaytiradi - ikkalasi ham tildagi farqdan katta ta'sir beradi."

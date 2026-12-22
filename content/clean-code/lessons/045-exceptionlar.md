@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Martinning \"chaqiruvchi ehtiyojiga qarab exception klasslarini aniqlang\" tavsiyasi nimani anglatadi?"
     options:
-      - "Har bir xato manbai uchun alohida klass yarating"
-      - "Xatolarni qayerdan kelganiga (manbasiga) emas, ularni qanday ushlash va qayta ishlash kerakligiga qarab tasniflang"
-      - "Faqat bitta `Error` klassini ishlating"
-      - "Har bir funksiya o'z xato klassiga ega bo'lsin"
+      - "Har bir xato manbai (kutubxona, modul, servis) uchun alohida klass yaratish"
+      - "Xatolarni manbasiga emas, qanday ushlab qayta ishlanishiga qarab tasniflash"
+      - "Chaqiruvchiga qulay bo'lishi uchun bitta `Error` klassidan boshqasini yaratmaslik"
+      - "Har bir funksiyaga o'z xato klassini berish, shunda manba darhol ko'rinadi"
     answer: 1
     explain: "Martin uchinchi tomon kutubxonasining ko'plab exception'larini bitta o'ralgan klassga yig'ish misolini keltiradi, chunki chaqiruvchi ularning hammasiga bir xil munosabatda bo'ladi. Klasslar chaqiruvchi qanday qaror qabul qilishini aks ettirishi kerak."
   - q: "`throw new Error(\"To'lov amalga oshmadi\", { cause: err })` da `cause` haqida qaysi gap to'g'ri?"
     options:
-      - "U faqat Error tipida bo'lishi mumkin"
-      - "U avtomatik ravishda message'ga qo'shiladi"
-      - "U har qanday tipda bo'lishi mumkin, shuning uchun uni o'qiganda `Error` deb faraz qilmaslik kerak"
-      - "U faqat Node.js'da ishlaydi"
+      - "U albatta `Error` tipidagi qiymat bo'lishi shart, aks holda konstruktor xato tashlaydi"
+      - "U avtomatik ravishda `message` matniga qo'shiladi, alohida o'qish shart emas"
+      - "U har qanday tipda bo'lishi mumkin, o'qishda uni `Error` deb faraz qilmaslik kerak"
+      - "U Node.js kengaytmasi: brauzerlar `cause` opsiyasini butunlay e'tiborsiz qoldiradi"
     answer: 2
     explain: "MDN cause har qanday tipda bo'lishi mumkinligini aytadi, xuddi catch'dagi o'zgaruvchi kabi. Uni o'qiyotgan kod (masalan, logger) `instanceof Error` bilan tekshirishi kerak. Bu xususiyat zamonaviy brauzerlar va Node'da keng qo'llab-quvvatlanadi."
   - q: "TypeScript `strict` rejimida `catch (e)` dagi `e` qaysi tipda?"
     options:
-      - "`unknown` (useUnknownInCatchVariables tufayli), shuning uchun ishlatishdan oldin toraytirish kerak"
-      - "`Error`"
-      - "`any`"
-      - "`never`"
+      - "`unknown`: ishlatishdan oldin toraytiriladi"
+      - "`Error`: throw qilingan qiymat shu tipda"
+      - "`any`: istalgan maydonga murojaat mumkin"
+      - "`never`: exception tip tizimiga kirmaydi"
     answer: 0
     explain: "JS'da istalgan qiymatni throw qilish mumkin: satr, son, obyekt. Shuning uchun `strict` oilasidagi `useUnknownInCatchVariables` catch o'zgaruvchisini `unknown` qiladi. `e.message` ga murojaat qilishdan oldin `e instanceof Error` tekshiruvi kerak."
   - q: "Qaysi xato xabari eng foydali?"
     options:
-      - "\"Xato yuz berdi\""
-      - "\"Error: undefined\""
-      - "\"ECONNRESET\""
-      - "\"Yoqilg'i tranzaksiyasini saqlab bo'lmadi: transport 01A123BC, karta ...4821, 45 litr\" va cause'da asl DB xatosi"
+      - "\"Xato yuz berdi, iltimos birozdan keyin qaytadan urinib ko'ring\""
+      - "\"Error: undefined is not a function (at fuel.service.js:142:17)\""
+      - "\"Error: read ECONNRESET at TCP.onStreamRead (stream_base_commons)\""
+      - "\"Tranzaksiya saqlanmadi: 01A123BC, 45 litr\", cause: DB xatosi"
     answer: 3
     explain: "Martin exception'larda kontekst berishni tavsiya qiladi: qaysi operatsiya va nima uchun muvaffaqiyatsiz bo'lgani. Asl texnik xato cause'da saqlanadi, shuning uchun hech narsa yo'qolmaydi. Sezgir ma'lumotni (to'liq karta raqami) xabarga qo'ymang."
   - q: "Quyidagi kodning asosiy muammosi nima? `try { await repo.save(x) } catch (e) { throw new Error(\"Saqlashda xato\") }`"
     options:
-      - "async ichida try ishlatib bo'lmaydi"
-      - "Asl xato (stack, sabab) yo'qoladi; `{ cause: e }` qo'shilishi kerak edi"
-      - "Error o'rniga string throw qilish kerak edi"
-      - "Hech qanday muammo yo'q"
+      - "async funksiyada `try` `await` qilingan xatoni ushlamaydi, `.catch()` kerak"
+      - "Asl xato (stack va sabab) yo'qoladi: unga `{ cause: e }` qo'shilishi kerak edi"
+      - "`new Error` o'rniga string throw qilish kerak edi: u stack'ni saqlab qoladi"
+      - "Jiddiy muammo yo'q: xato tushunarli xabar bilan qayta tashlanishi yetarli"
     answer: 1
     explain: "Xatoni o'rash to'g'ri, lekin asl xatoni tashlab yuborish debugging'ni imkonsiz qiladi: DB constraint xatosimi yoki tarmoq uzilishimi - endi noma'lum. `cause` aynan shu uchun qo'shilgan."
   - q: "Custom xato klassida `code` (masalan, `\"VEHICLE_NOT_FOUND\"`) maydoni nima uchun foydali?"
     options:
-      - "Xato tezroq tashlanadi"
-      - "message'ni yozish shart bo'lmaydi"
-      - "Kod xato xabari matniga emas, barqaror, mashina o'qiydigan identifikatorga tayanib qaror qabul qiladi; xabar matni esa erkin o'zgarishi va tarjima qilinishi mumkin"
-      - "TypeScript buni talab qiladi"
+      - "Exception tezroq tashlanadi, chunki engine stack trace yig'maydi"
+      - "`message` yozish shart bo'lmaydi, chunki kodning o'zi odamga yetarli"
+      - "Qarorlar o'zgaruvchan xabar matniga emas, barqaror kodga tayanadi"
+      - "TypeScript `catch`da klasslarni farqlashi uchun `code` talab qilinadi"
     answer: 2
     explain: "MDN ham xuddi shu sababni keltiradi: odam uchun yozilgan xabar o'zgaradi va uni parse qiladigan kod buziladi. Barqaror `code` API javobida, loglarda va `switch` da ishonchli ishlatiladi."
 task:

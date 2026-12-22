@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Dasturda faqat `import _ \"net/http/pprof\"` bor va ommaviy server `http.ListenAndServe(\":8080\", nil)` bilan ishga tushgan. Nima bo'ladi?"
     options:
-      - "Hech narsa: pprof faqat `-tags pprof` bilan yoqiladi"
-      - "pprof faqat localhost'dan so'rovlarni qabul qiladi"
-      - "Kompilyator xato beradi"
-      - "pprof endpoint'lari DefaultServeMux'ga ro'yxatdan o'tadi va ommaviy portda hamma uchun ochiq bo'ladi (/debug/pprof/)"
+      - "Hech narsa: pprof endpoint'lari `-tags pprof` bilan build qilinsa yoqiladi"
+      - "Endpoint'lar ochiladi, lekin default holatda localhost'dan so'rov qabul qiladi"
+      - "Blank import handler qo'shmaydi: `pprof.Index` ni qo'lda ulash kerak"
+      - "pprof DefaultServeMux'ga qo'shilib, ommaviy portda hammaga ochiq bo'ladi"
     answer: 3
     explain: "Paket init'da o'zini DefaultServeMux'ga qo'shadi; nil handler bilan ishga tushgan server DefaultServeMux'dan foydalanadi. Biz buni tekshirdik: starter'dagi ommaviy handler /debug/pprof/ ga 200 qaytardi. Yechim: pprof'ni alohida ichki portda, aniq mux bilan xizmat qiling va ommaviy serverda DefaultServeMux ishlatmang."
   - q: "`/debug/pprof/goroutine?debug=1` chiqishida `50 @ 0x47562e ... main.leakyWorker` qatori bor. Bu nimani bildiradi?"
     options:
-      - "leakyWorker 50 marta chaqirilgan va tugagan"
-      - "50 ta goroutine aynan bir xil stack'da turibdi (bu yerda leakyWorker ichida): sizish yoki bloklanish belgisi"
-      - "Heap'da 50 ta obyekt bor"
-      - "50 ta mutex kutilmoqda"
+      - "`leakyWorker` shu paytgacha 50 marta chaqirilib, ishini tugatgan"
+      - "50 ta goroutine bir xil stack'da turibdi: sizish belgisi bo'lishi mumkin"
+      - "`leakyWorker` ichida heap'da hali bo'shatilmagan 50 ta obyekt bor"
+      - "`leakyWorker` CPU profilida 50 ta namunada band holda ko'ringan"
     answer: 1
     explain: "debug=1 bir xil stack'dagi goroutine'larni guruhlab, oldiga sonini yozadi. Ko'p goroutine bitta joyda to'planib turgan bo'lsa (bizning misolda kanaldan o'qishda), bu odatda goroutine leak. Vaqt o'tishi bilan bu son o'sib borsa, sizish tasdiqlanadi."
   - q: "Process'da nil pointer panic chiqdi, lekin boshqa goroutine'lar ham bog'liq bo'lishi mumkin. Standart holatda stack trace'da faqat panic qilgan goroutine ko'rindi. Qanday qilib hammasini ko'rish mumkin?"
     options:
-      - "Qayta kompilyatsiya qilish kerak"
-      - "Faqat debugger bilan mumkin"
-      - "`GOTRACEBACK=all` muhit o'zgaruvchisi bilan ishga tushirish: boshqa goroutine'lar ham ko'rsatiladi"
-      - "recover() ichida runtime.Stack chaqirish yagona yo'l"
+      - "`-gcflags=all=-N` bilan qayta build qilib, ishga tushirish"
+      - "`GODEBUG=gctrace=1` bilan ishga tushirib, stderr'ni kuzatish"
+      - "`GOTRACEBACK=all` muhit o'zgaruvchisi bilan dasturni ishga tushirish"
+      - "`main` dagi `recover()` da `debug.PrintStack()` chaqirish"
     answer: 2
     explain: "Tekshirdik: standart holatda faqat goroutine 1 chiqdi, GOTRACEBACK=all bilan esa chan receive'da kutayotgan goroutine 5 ham ko'rindi. Bu sozlama runtime'ning ishga tushishida o'qiladi, qayta kompilyatsiya kerak emas. Konteynerda uni env orqali beriladi."
   - q: "`debug.SetCrashOutput(f, debug.CrashOptions{})` nimani beradi?"
     options:
-      - "Fatal xato va ushlanmagan panic'ning chiqishini stderr bilan birga faylga ham yozadi (Go 1.23 dan); konteyner log'i yo'qolgan holatda foydali"
-      - "Panic'ni ushlab, dasturni davom ettiradi"
-      - "Core dump yaratadi"
-      - "Crash'ni metrikaga yozadi"
+      - "Panic va fatal xato chiqishini stderr bilan birga faylga ham yozadi"
+      - "Panic'ni ushlab, stack'ni faylga yozadi va dasturni davom ettiradi"
+      - "Crash paytida butun xotira tasvirini (core dump) faylga yozadi"
+      - "stderr'ni butunlay faylga yo'naltiradi, konsolga hech narsa chiqmaydi"
     answer: 0
     explain: "Tekshirdik: stderr va crash.log ikkalasida ham panic va stack trace bor, chiqish kodi 2. SetCrashOutput Go 1.23 dan mavjud. Dastur baribir to'xtaydi: u panic'ni ushlamaydi, faqat chiqishni qo'shimcha joyga yo'naltiradi."
   - q: "Flight recorder va oddiy `runtime/trace` (trace.Start) o'rtasidagi asosiy farq?"
     options:
-      - "Flight recorder CPU profilini oladi"
-      - "Flight recorder faqat metrikalar uchun"
-      - "Hech qanday farq yo'q"
-      - "Oddiy trace butun davr uchun yoziladi; flight recorder esa trace'ni xotirada aylanma bufer sifatida saqlab, hodisa bo'lgach faqat oxirgi bir necha soniyani faylga yozishga imkon beradi"
+      - "Flight recorder CPU namunalarini yozadi, `trace.Start` esa goroutine hodisalarini"
+      - "Flight recorder metrikalarni to'playdi, `trace.Start` esa span'larni yozadi"
+      - "Flight recorder trace'ni diskka uzluksiz yozadi, `trace.Start` esa xotiraga"
+      - "Flight recorder oxirgi soniyalarni xotirada tutib, kerak payt faylga yozadi"
     answer: 3
     explain: "Muammo kamdan-kam va oldindan noma'lum bo'lsa, doimiy trace yozish qimmat. Flight recorder oxirgi MinAge oynasini xotirada ushlaydi; anomaliya aniqlanganda (masalan, sekin so'rov) snapshot olinadi. Bu Go 1.25 xususiyati; bu darsdagi kodi bu sessiyada kompilyatsiya qilinmagan."
   - q: "Heap profilida `main.remember` 67 MB `inuse_space` ko'rsatdi, aslida 64 MiB ajratilgan. Nima uchun bunday farq chiqishi mumkin?"
     options:
-      - "Profil buzilgan"
-      - "Heap profil namuna olish (sampling) orqali yig'iladi, shuning uchun qiymatlar taxminiy baho"
-      - "GC xotirani ikki barobar hisoblaydi"
-      - "pprof birliklarni noto'g'ri o'qiydi"
+      - "Profil fayli yozilayotganda GC ishlab, sonlarni buzgan"
+      - "Heap profili sampling bilan yig'iladi: qiymatlar taxminiy"
+      - "`inuse_space` GC nusxalarini ham qo'shib, hajmni oshiradi"
+      - "pprof MiB'ni KB deb o'qib, birliklarni noto'g'ri beradi"
     answer: 1
     explain: "Heap profili ajratishlarni namuna olish bilan kuzatadi (runtime.MemProfileRate), shuning uchun summa baho. Misolda baho 64 MiB atrofida chiqdi. Aniq hajm kerak bo'lsa runtime/metrics ning heap hisoblagichlariga qarang (88-dars)."
 task:

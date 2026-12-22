@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Ataylab zaif ilovani Docker'da ishga tushirdingiz va `ports: [\"3000:3000\"]` yozdingiz. Bu ilovaga kim kira oladi?"
     options:
-      - "Faqat sizning mashinangizdagi brauzer"
-      - "Mashinaning tarmoq interfeyslari orqali yetib boradigan har kim (xuddi shu Wi-Fi tarmog'idagi qurilmalar ham)"
-      - "Hech kim: Docker tarmog'i yopiq"
-      - "Faqat Docker konteynerlari"
+      - "Shu mashinadagi brauzer: port `localhost` ga bog'lab ochiladi"
+      - "Mashina tarmoq interfeyslari orqali yetib boradigan har kim"
+      - "Hech kim: konteyner tarmog'i tashqaridan yopiq turadi"
+      - "Faqat shu Docker tarmog'iga ulangan boshqa konteynerlar"
     answer: 1
     explain: "Host manzili ko'rsatilmasa, Docker port'ni standart bo'yicha barcha interfeyslarda ochadi. Zaif ilovani loopback'ga bog'lash uchun `127.0.0.1:3000:3000` yoziladi (Docker hujjati: `-p 8080:80` Docker host'ning istalgan manzilidagi 8080 port'ini konteyner port'iga bog'laydi)."
   - q: "Laboratoriyada real mijoz bazasining nusxasi bilan ishlash nima uchun yomon g'oya?"
     options:
-      - "Baza hajmi katta bo'ladi"
-      - "Sinovlar sekin ishlaydi"
-      - "Docker real ma'lumotni qo'llab-quvvatlamaydi"
-      - "Zaif yoki sinov muhitidan ma'lumot sizishi shaxsga doir ma'lumot muammosiga aylanadi va hisobotlarga tushib qoladi"
+      - "Real baza hajmi katta bo'lib, laboratoriya konteynerlariga sig'may qoladi"
+      - "Real yozuvlar ko'pligidan sinovlar sekinlashib, natija kechikadi"
+      - "Docker volume'lari real ma'lumot formatini qo'llab-quvvatlamaydi"
+      - "Undan sizgan ma'lumot haqiqiy shaxsiy ma'lumot muammosi bo'ladi"
     answer: 3
     explain: "Laboratoriya ataylab zaif yoki sinovga ochiq. Real shaxsga doir ma'lumot u yerda sizishi mumkin (9-dars); sintetik, takrorlanadigan ma'lumot bu xavfni yo'q qiladi."
   - q: "Docker konteyneri laboratoriya uchun qanday izolyatsiya beradi?"
     options:
-      - "Foydali, lekin to'liq emas: standart capability va mount'lar nuqsonli izolyatsiyaga olib kelishi mumkin; privileged yoki host katalogini ulash uni yanada zaiflashtiradi"
-      - "Standart sozlamalarda ham hostdan to'liq izolyatsiya"
-      - "Hech qanday izolyatsiya bermaydi"
-      - "Virtual mashinadan kuchliroq"
+      - "Foydali, lekin to'liq emas: privileged va host mount uni zaiflashtiradi"
+      - "Standart sozlamalarning o'zida hostdan to'liq va ishonchli izolyatsiya beradi"
+      - "Izolyatsiya bermaydi: konteyner hostdagi oddiy jarayondan farq qilmaydi"
+      - "Virtual mashinadan kuchliroq, chunki alohida yadro talab qilmaydi"
     answer: 0
     explain: "Docker hujjati standart capability va mount'lar to'liq bo'lmagan izolyatsiya berishi mumkinligini va bind mount orqali host fayl tizimini o'zgartirish mumkinligini yozadi. Konteyner foydali qatlam, lekin mutlaq chegara emas."
   - q: "Kursdagi `ts run` bloki nimani qila olmaydi?"
     options:
-      - "`console.log` bilan natija chiqarish"
-      - "WebCrypto (`crypto.subtle`) dan foydalanish"
-      - "Real serverga tarmoq so'rovi yuborish yoki Node `fs`/`child_process` ishlatish"
-      - "Top-level `await` ishlatish"
+      - "`console.log` yordamida hisoblash natijasini ekranga chiqarish"
+      - "WebCrypto (`crypto.subtle`) orqali hash va imzo hisoblash"
+      - "Real serverga so'rov yuborish yoki Node `fs` ni ishlatish"
+      - "Top-level `await` bilan `Promise` natijasini kutish"
     answer: 2
     explain: "Brauzer Worker'ida tarmoq va Node API'lar yo'q, shuning uchun run bloklari xavfsiz sandbox: hujum faqat darsning o'z kodiga qarshi bo'ladi. WebCrypto, top-level await va console.log ishlaydi."
   - q: "Juice Shop'ni mahalliy ishga tushirgach, uni internetdagi boshqa saytga sinash uchun ishlatish mumkinmi?"
     options:
-      - "Ha, ruxsat shart emas"
-      - "Ha, agar sayt kichik bo'lsa"
-      - "Ha, agar VPN ishlatilsa"
-      - "Yo'q: Juice Shop faqat o'zining nishoni. Boshqa tizimni sinash uchun alohida yozma ruxsat va doira kerak (9-dars)"
+      - "Ha: Juice Shop mahalliy ishlagani uchun boshqa ruxsat talab qilinmaydi"
+      - "Ha: sayt kichik bo'lib, so'rovlar soni kam bo'lsa, zarar yetmaydi"
+      - "Ha: VPN orqali ulansangiz, manzilingiz oshkor bo'lmaydi"
+      - "Yo'q: boshqa tizim uchun alohida yozma ruxsat va doira kerak"
     answer: 3
     explain: "Laboratoriya ruxsati faqat laboratoriyaga tegishli. Boshqa tizim uchun ruxsat va doira kerak; VPN yoki sayt hajmi buni o'zgartirmaydi."
   - q: "Node.js `--permission` bayrog'i laboratoriya skriptlari uchun qanday qatlam hisoblanadi?"
     options:
-      - "Zararli kodga qarshi mutlaq sandbox"
-      - "Ishonchli kodni tasodifiy xatolardan (masalan, noto'g'ri fayllarga yozishdan) saqlaydigan qo'shimcha cheklov; zararli kodni to'xtatadigan chegara emas"
-      - "Faqat tarmoqni yopadi"
-      - "Production uchun majburiy"
+      - "Zararli kodni to'liq qamab qo'yadigan, chetlab o'tib bo'lmaydigan sandbox"
+      - "Tasodifiy xatolardan saqlovchi cheklov, zararli kodga chegara emas"
+      - "Tarmoq ulanishlarini yopadigan, fayl tizimiga ta'sir qilmaydigan sozlama"
+      - "Production'da ishga tushirish uchun majburiy bo'lgan autentifikatsiya qatlami"
     answer: 1
     explain: "Node.js hujjati permission modelini 'seat belt' yondashuvi deb ataydi: u ishonchli kodni tasodifan ruxsatsiz resurslarni o'zgartirishdan saqlaydi, lekin zararli kod uni chetlab o'tishi mumkin. Shuning uchun u izolyatsiyaning o'rnini bosmaydi."
 task:

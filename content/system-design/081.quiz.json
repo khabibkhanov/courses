@@ -26,10 +26,10 @@
     {
       "q": "Video transcoding ishlari navbatdan olinadi va idempotent. Qaysi compute sotib olish modeli eng mos?",
       "options": [
-        "3 yillik commitment",
-        "Bitta katta dedicated server",
-        "Faqat on-demand",
-        "Spot: 90 foizgacha arzon, 2 daqiqalik ogohlantirish bilan to'xtatilsa ish boshqa workerda qayta boshlanadi"
+        "3 yillik commitment: eng katta chegirma beradi va ish to'xtatilmaydi",
+        "Bitta katta dedicated server: navbat ishlari ketma-ket va uzilishsiz bajariladi",
+        "On-demand: transcoding uzilsa, ishni qayta boshlab bo'lmaydi",
+        "Spot: 90% gacha arzon, to'xtatilsa ish boshqa workerda qayta boshlanadi"
       ],
       "answer": 3,
       "why": "To'xtatilishga chidamli, qayta boshlanadigan ishlar spot uchun ideal. Holat navbat va object storage da bo'lishi kerak."
@@ -37,10 +37,10 @@
     {
       "q": "Ingest, Kafka va baza 24/7 deyarli bir xil yuklamada ishlaydi va yaqin yillarda o'sishi aniq. Ularning bazaviy qismi uchun eng arzon model?",
       "options": [
-        "Spot",
-        "Commitment (Savings Plans yoki rezervatsiya) - 72 foizgacha tejash",
-        "Serverless",
-        "Faqat on-demand"
+        "Spot: eng arzon, uzilishlar stateful servislarga ta'sir qilmaydi",
+        "Commitment (Savings Plans yoki rezervatsiya), 72% gacha tejash",
+        "Serverless: doimiy 24/7 yuklamada so'rov boshiga to'lov eng arzon",
+        "On-demand: o'sib borayotgan yuklama uchun chegirmasi eng katta"
       ],
       "answer": 1,
       "why": "Doimiy bazaviy yuklama commitment uchun ideal. O'zgaruvchan qism on-demand autoscaling bilan qoplanadi."
@@ -48,10 +48,10 @@
     {
       "q": "Servislar private subnetda va S3 ga yuzlab TB ni NAT gateway orqali yuboradi. Qaysi o'zgarish NAT qayta ishlash to'lovini yo'qotadi?",
       "options": [
-        "Instance hajmini oshirish",
-        "S3 uchun gateway VPC endpoint orqali trafik yuborish",
-        "Ko'proq NAT gateway qo'shish",
-        "S3 bucketni boshqa regionga ko'chirish"
+        "NAT ortidagi instance larni tezroq tarmoqli turga almashtirish",
+        "S3 trafigini bepul gateway VPC endpoint orqali yuboradigan qilish",
+        "Har bir zonaga bittadan qo'shimcha NAT gateway qo'yish",
+        "S3 bucket ni servislardan uzoqroq boshqa regionga ko'chirish"
       ],
       "answer": 1,
       "why": "NAT gateway har GB uchun qayta ishlash to'lovi oladi. Gateway VPC endpoint uchun data processing va soatlik to'lov yo'q."
@@ -70,10 +70,10 @@
     {
       "q": "S3 Standard 0.023, Glacier Deep Archive 0.00099 dollar/GB-oy. 500 TB, kamdan-kam o'qiladigan video arxivni Deep Archive ga o'tkazish nimani beradi va qanday narx bilan?",
       "options": [
-        "Saqlash ~23 baravar arzon, lekin tiklash soatlab va pullik, minimal 180 kunlik saqlash",
-        "Farq yo'q",
-        "Arxiv tezroq o'qiladi",
-        "Faqat kichik obyektlar uchun foydali"
+        "~23 baravar arzon, lekin tiklash soatlab va pullik, minimal muddat 180 kun",
+        "Narx ham, tiklash vaqti ham deyarli o'zgarmaydi, faqat API farq qiladi",
+        "~23 baravar arzon va arxiv Standard dan ham tezroq hamda bepul o'qiladi",
+        "Arzonlashish faqat kichik obyektlarda bo'ladi, video uchun narx bir xil"
       ],
       "answer": 0,
       "why": "0.023 / 0.00099 ≈ 23. Trade-off - tiklash vaqti (RTO) va minimal muddat."
@@ -81,10 +81,10 @@
     {
       "q": "Darsdagi misolda video har birlikka telemetriyadan ~27 baravar qimmat va narxi saqlash muddatiga proporsional. Qaysi biznes xulosasi to'g'ri?",
       "options": [
-        "Video ni bepul berish kerak",
-        "Telemetriya narxini oshirish",
-        "Video tier larini (masalan 7, 14, 30 kun) alohida narxlash va hodisasiz videoni qisqa saqlash yoki edge da qoldirish",
-        "Hech narsa, umumiy narx muhim"
+        "Video ni hammaga bepul berib, xarajatni telemetriya tarifiga qo'shish",
+        "Telemetriya narxini oshirish, chunki mijozlarning hammasi uni ishlatadi",
+        "Video saqlash muddati bo'yicha alohida tarif va qisqaroq saqlash",
+        "Hech narsa qilmaslik, chunki faqat umumiy bulut xarajati muhim"
       ],
       "answer": 2,
       "why": "Unit cost arxitekturadan narx siyosatiga to'g'ridan-to'g'ri yo'l: eng qimmat haydovchi alohida narxlanadi va dizayn bilan kamaytiriladi."
@@ -92,10 +92,10 @@
     {
       "q": "Tizim 3 zonada, bitta zona yo'qolganda ham to'liq yuklamani ko'tarishi kerak. Normal holatda har zona taxminan qancha band bo'lishi mumkin va bu narxga qanday ta'sir qiladi?",
       "options": [
-        "100% - zaxira kerak emas",
-        "90%",
-        "33%",
-        "~66% gacha - infratuzilmaning taxminan uchdan biri zaxira sifatida bo'sh turadi"
+        "~100% gacha, chunki boshqa zonalar zaxira vazifasini o'zi bajaradi",
+        "~90% gacha, qolgan 10% bitta zona yo'qolishini qoplashga yetadi",
+        "~33% gacha, chunki har zona qolgan ikkitasining yukini to'liq oladi",
+        "~66% gacha, ya'ni sig'imning uchdan bir qismi zaxirada turadi"
       ],
       "answer": 3,
       "why": "Qolgan 2 zona 100% ni ko'tarishi uchun har biri normalda 2/3 dan ko'p yuklanmasligi kerak. Ishonchlilik pul turadi."
@@ -103,10 +103,10 @@
     {
       "q": "Absolyut bulut xarajati chorakda 30% oshdi, mashinalar soni 40% oshdi. Qaysi xulosa to'g'ri?",
       "options": [
-        "Unit cost (dollar/mashina) kamaygan - bu sog'lom o'sish; trend shu metrika bo'yicha kuzatiladi",
-        "Xarajat nazoratdan chiqdi",
-        "Darhol commitment olish kerak",
-        "Ma'lumot yetarli emas, xarajatni kamaytirish kerak"
+        "Unit cost (dollar/mashina) kamaygan, bu sog'lom o'sish",
+        "Xarajat nazoratdan chiqqan, chunki bir chorakda 30% oshgan",
+        "Darhol 3 yillik commitment olib, o'sishni to'xtatish kerak",
+        "Unit cost oshgan, chunki absolyut xarajat ko'paygan"
       ],
       "answer": 0,
       "why": "1.3 / 1.4 ≈ 0.93, ya'ni unit cost ~7% kamaygan. Absolyut o'sish biznes o'sishi bilan normal, signal - unit cost o'sishi."

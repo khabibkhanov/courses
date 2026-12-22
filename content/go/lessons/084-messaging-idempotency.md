@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Broker xabarni iste'molchiga berdi, iste'molchi uni qayta ishladi, lekin ack yuborishdan oldin yiqildi. At-least-once broker nima qiladi va oqibati nima?"
     options:
-      - "Xabarni yo'qotadi, chunki ack kelmadi"
-      - "Ack kelmadi deb hisoblab xabarni qayta yetkazadi; handler idempotent bo'lmasa ta'sir ikki marta bo'ladi (lokal modelda balans 100 o'rniga 200)"
-      - "Xabarni darhol o'chiradi va ikkinchi marta yubormaydi"
-      - "Iste'molchini avtomatik tiklaydi va ta'sirni bekor qiladi"
+      - "Ack kelmagan xabarni yo'qolgan deb hisoblab, uni navbatdan o'chirib tashlaydi"
+      - "Xabarni qayta yetkazadi: idempotent bo'lmasa, ta'sir ikki marta bo'ladi"
+      - "Xabar bir marta berilgani uchun uni bajarilgan deb belgilab, qayta yubormaydi"
+      - "Iste'molchi tiklanishini kutib, oldingi ta'sirni bekor qiladi va qayta yuboradi"
     answer: 1
     explain: "At-least-once: xabar kamida bir marta yetkaziladi, ack kelmasa qayta yuboriladi. Lokal modelda oddiy iste'molchi balansi 200 bo'ldi (100 ikki marta qo'llandi), xabar ID'si bo'yicha idempotent iste'molchi esa 100 saqladi."
   - q: "Quyidagilardan qaysi biri xabar iste'molchisini idempotent qiladi?"
     options:
-      - "Handler'ni tezroq ishlaydigan qilish"
-      - "Ack'ni qayta ishlashdan oldin yuborish"
-      - "Xabarning noyob ID'sini saqlab, allaqachon qo'llangan bo'lsa ta'sirni takrorlamaslik; ID tekshiruvi va ta'sir bitta tranzaksiyada bo'lishi kerak"
-      - "Xabarlarni faqat bitta goroutine'da qayta ishlash"
+      - "Handler'ni tezlashtirib, ack yuborilguncha yiqilish ehtimolini butunlay nolga tushirib qo'yish"
+      - "Ack'ni qayta ishlashdan oldin yuborib, xabar qayta kelishining oldini olish"
+      - "Xabarning noyob ID'sini ta'sir bilan bitta tranzaksiyada saqlab, takrorni o'tkazish"
+      - "Barcha xabarlarni bitta goroutine'da kelgan tartibida birma-bir qayta ishlash"
     answer: 2
     explain: "Idempotentlik: bir xil xabar ikki marta kelsa ham natija bir marta qo'llangandek. Tekshiruv (processed[ID]) va ta'sir (balans) bitta atomik bosqichda bo'lmasa, orada yiqilish yoki parallel qayta yetkazish yana ikki marta qo'llaydi."
   - q: "Buyurtma bazaga yozildi, keyin `broker.Publish(event)` chaqirilishidan oldin servis yiqildi. Bu qaysi muammo va transactional outbox uni qanday hal qiladi?"
     options:
-      - "Bu muammo emas, broker o'zi xabarni tiklaydi"
-      - "Dual write: baza va broker ikki alohida tizim, ularga atomik yozib bo'lmaydi. Outbox hodisani buyurtma bilan BIR tranzaksiyada bazaga yozadi; alohida relay uni brokerga yuboradi"
-      - "Outbox faqat brokerning tezligini oshiradi"
-      - "Outbox bazani almashtirib, faqat brokerga yozadi"
+      - "Muammo emas: broker yuborilmagan hodisani bazadan o'zi tiklab oladi, outbox ortiqcha"
+      - "Dual write; outbox hodisani buyurtma bilan bitta tranzaksiyada yozadi, relay yuboradi"
+      - "Sekin broker muammosi; outbox hodisalarni xotirada yig'ib, batch qilib tezroq yuboradi"
+      - "Dual write; outbox avval brokerga yozadi, iste'molchi esa buyurtmani bazaga saqlaydi"
     answer: 1
     explain: "Baza va brokerga ketma-ket yozish dual write: biri o'tib, ikkinchisi o'tmasligi mumkin. Outbox hodisani buyurtma bilan bir tranzaksiyada saqlaydi, shuning uchun ikkalasi birga bor yoki birga yo'q; relay keyin yuboradi."
   - q: "Outbox relay xabarni brokerga yubordi, lekin `Sent` belgisini qo'yishdan oldin yiqildi. Qayta ishga tushgach nima bo'ladi (lokal model)?"
     options:
-      - "Xabar yo'qoladi"
-      - "Relay xabarni yana yuboradi: brokerda 2 nusxa; shuning uchun iste'molchi idempotent bo'lishi shart (modelda ta'sir 250 bir marta qo'llandi)"
-      - "Broker ikkinchi nusxani avtomatik rad etadi"
-      - "Buyurtma bekor qilinadi"
+      - "Xabar yo'qoladi: relay uni yuborilgan deb biladi"
+      - "Relay yana yuboradi: brokerda 2 nusxa bo'ladi"
+      - "Broker ikkinchi nusxani o'zi aniqlab, rad etadi"
+      - "Relay buyurtmani bekor qilib, outbox'ni tozalaydi"
     answer: 1
     explain: "Outbox yetkazishni at-least-once qiladi: yo'qotish yo'q, lekin takror mumkin. Lokal modelda brokerda 2 nusxa bo'ldi, idempotent iste'molchi ta'sirni (250) bir marta qo'lladi. Outbox + idempotent iste'molchi birgalikda 'effectively once' beradi."
   - q: "Mijoz to'lov so'rovini tarmoq xatosidan keyin 20 marta qayta yubordi. Idempotency key'siz server nima qiladi va key bilan nima o'zgaradi (topshiriq)?"
     options:
-      - "Key'siz 20 marta yechadi (5100 ni ko'rdik); key bilan birinchi natija saqlanadi va takrorlarga o'sha kvitansiya qaytariladi, yechish bir marta"
-      - "Key'siz ham bir marta yechadi, chunki Mutex bor"
-      - "Key bilan server har bir so'rovni rad etadi"
-      - "Key faqat log uchun"
+      - "Key'siz har urinishda yechadi; key bilan bir marta yechib, o'sha javobni beradi"
+      - "Key'siz ham bir marta yechadi: Mutex takroriy so'rovlarni o'zi ajratib tashlaydi"
+      - "Key'siz bir marta yechadi; key bilan har takroriy so'rovga 409 xatosi qaytaradi"
+      - "Key'siz har urinishda yechadi; key bilan ham shunday, faqat log'da bog'lanadi"
     answer: 0
     explain: "Topshiriq starter'ida 20 ta qayta urinish 20 ta kvitansiya va ortiqcha yechish berdi (5100). Yechimda key bo'yicha natija saqlandi: 1 ta kvitansiya, jami 350. Mutex faqat ma'lumot poygasini oldini oladi, mantiqiy takrorni emas."
   - q: "Iste'molchi sikli `for { msg := receive(); handle(msg) }` ko'rinishida. Graceful shutdown uchun 100 Go Mistakes #62 dan nimani qo'llaymiz?"
     options:
-      - "Goroutine'ni `go` bilan ishga tushirib, unutib yuborish"
-      - "`os.Exit` ni chaqirish"
-      - "Sikl `context` ni kuzatadi (ctx.Done()), `errgroup.Wait()` goroutine'larni kutadi: ketayotgan xabar tugagach to'xtaymiz, yarim qoldirmaymiz"
-      - "Sikl ichida `time.Sleep` qo'yish"
+      - "`handle(msg)` ni `go` bilan ishga tushirib, sikl darhol chiqib ketadi"
+      - "Signal kelishi bilan `os.Exit` chaqirib, siklni darhol to'xtatadi"
+      - "Sikl `ctx.Done()` ni kuzatadi, `errgroup.Wait()` tugashini kutadi"
+      - "Sikl oxiriga `time.Sleep` qo'yib, xabar tugashiga vaqt qoldiradi"
     answer: 2
     explain: "#62: goroutine qachon to'xtashini bilmay ishga tushirmang. Sikl ctx.Done() ni tekshiradi, errgroup.Wait() hamma ishchi tugashini kutadi. Shunda deploy paytida xabar yarim ishlanib qolmaydi va ack yuboriladi."
 task:

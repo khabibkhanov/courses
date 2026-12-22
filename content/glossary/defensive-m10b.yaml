@@ -1,0 +1,55 @@
+- term: memory dump
+  aliases: [xotira nusxasi, xotira dumpi]
+  uz: "Ishlayotgan tizim RAM'ining faylga olingan nusxasi: process, ulanish va faqat xotirada turgan kodni ko'rsatadi. Parol va shaxsiy ma'lumot saqlaydi."
+  course: defensive
+  lesson: 100
+- term: psscan
+  aliases: [windows.psscan]
+  uz: "Xotirani process tuzilmalari uchun skanerlaydigan Volatility plagini; operatsion tizim ro'yxatiga tayanmaydi, shuning uchun pslist bilan solishtiriladi."
+  course: defensive
+  lesson: 100
+- term: smear
+  uz: "Ishlab turgan tizimdan xotira olishda sahifalarning turli lahzaga tegishli bo'lib qolishi; yolg'on yashirin yoki yo'qolgan natija beradi."
+  course: defensive
+  lesson: 100
+- term: process injection
+  uz: "Kodni boshqa tirik process manzil fazosida bajarish (ATT&CK T1055); disk va process ro'yxatida odatiy dastur ko'rinadi."
+  course: defensive
+  lesson: 100
+- term: Export Objects
+  uz: "Wireshark'ning tanlangan protokol oqimlaridan yig'ilgan obyektlarni fayl qilib saqlaydigan funksiyasi."
+  course: defensive
+  lesson: 101
+- term: files.log
+  uz: "Zeek'ning tarmoqda ko'rilgan fayllar jurnali: fuid, uid, hajm hisoblagichlari, turi va yoqilgan bo'lsa hash."
+  course: defensive
+  lesson: 101
+- term: missing_bytes
+  uz: "files.log maydoni: fayl tahlili paytida butunlay o'tib ketgan baytlar soni; noldan katta bo'lsa hash asl faylniki emas."
+  course: defensive
+  lesson: 101
+- term: super timeline
+  uz: "Turli manbalardagi vaqtli voqealar (fayl tizimi, artefakt, log, tarmoq) bitta vaqt o'qiga yig'ilgan ro'yxat."
+  course: defensive
+  lesson: 102
+- term: Plaso
+  aliases: [log2timeline]
+  uz: "Manbalardan voqealarni ajratib super timeline tuzadigan ochiq kodli dvigatel; log2timeline.py yig'adi, psort.py saralaydi va filtrlaydi."
+  course: defensive
+  lesson: 102
+- term: Timesketch
+  uz: "Forensik timeline'ni jamoa bo'lib tahlil qilish uchun ochiq kodli vosita."
+  course: defensive
+  lesson: 102
+- term: inference
+  uz: "Faktlardan chiqarilgan talqin; hisobotda asosi, ishonch darajasi va muqobil izohi bilan yoziladi."
+  course: defensive
+  lesson: 103
+- term: takrorlanuvchanlik
+  uz: "Boshqa tahlilchi xuddi shu dalil va usul bilan xuddi shu natijani olishi."
+  course: defensive
+  lesson: 103
+- term: SWGDE
+  uz: "Scientific Working Group on Digital Evidence: raqamli dalil bo'yicha qo'llanma va talablar chiqaradigan ishchi guruh; hisobot talablari shulardan biri."
+  course: defensive
+  lesson: 103

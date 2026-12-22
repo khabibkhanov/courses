@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Profiling aggregate funksiyasida `malloc`/`free` 32% ekanini ko'rsatdi. Qaysi tartibda ishlash to'g'ri?"
     options:
-      - "Avval `lto = \"fat\"`, `codegen-units = 1` va jemalloc'ni yoqish, keyin kodga qarash"
-      - "Avval `-C target-cpu=native`, chunki u hamma kodni tezlashtiradi"
-      - "Avval kodda allocation manbalarini (collect, to_string, clone) kamaytirish va har o'zgarishdan keyin o'lchash; build sozlamalari oxirida"
-      - "Hamma o'zgarishni bir vaqtda qilish, so'ng umumiy natijani solishtirish"
+      - "Avval `lto = \"fat\"`, `codegen-units = 1` va jemalloc yoqib, keyin kodni ko'rish"
+      - "Avval `-C target-cpu=native`, chunki u `malloc` chaqiruvlarini ham tezlashtirib yuboradi"
+      - "Avval allocation manbalarini kamaytirib o'lchash, build esa oxirida"
+      - "Kod va build o'zgarishlarining hammasini birdan qilib, so'ng umumiy natijani solishtirish"
     answer: 2
     explain: "perf-book eng katta yutuqlar odatda algoritm va ma'lumot tuzilmasi o'zgarishidan kelishini aytadi; bizning o'lchovda ham allocation'ni olib tashlash ikki barobar berdi, LTO esa shovqin ichida qoldi. Bir vaqtda ko'p o'zgartirsangiz, qaysi biri yordam berganini bilmaysiz."
   - q: "`normalize` Cow qaytaradi, 1000 ta identifikatorning 100 tasi kichik harfda. Cow versiyasi nechta allocation qiladi (String qaytaradigan versiya 1000 ta qilgan)?"
     options:
-      - "100 ta: faqat o'zgartirish kerak bo'lganlari nusxalanadi, qolganlari kirish slice'iga qarz sifatida qaytadi"
-      - "1000 ta: Cow ham har doim String yaratadi"
-      - "0 ta: Cow hech qachon allocation qilmaydi"
-      - "1100 ta: Cow qo'shimcha tekshiruv uchun nusxa oladi"
+      - "100 ta: faqat o'zgartirilgan qatorlar uchun yangi `String`"
+      - "1000 ta: `Cow::Borrowed` ham ichkarida matndan `String` nusxa oladi"
+      - "0 ta: `Cow` kirishdan qarz olib, o'zgarishni joyida qiladi"
+      - "1100 ta: avval tekshirish uchun hammasi, keyin yana 100 tasi nusxalanadi"
     answer: 0
     explain: "`Cow::Borrowed(&str)` allocation qilmaydi; `Cow::Owned` faqat `to_ascii_uppercase` chaqirilganda (100 marta) yaratiladi. Natijani o'zimiz o'lchadik: String 1000, Cow 100 allocation."
   - q: "`Vec::new()` ga 1000 ta `u64` push qilinadi. Sig'im 0, 4, 8, 16, ... ketma-ketligi bilan o'sadi. Nechta heap allocation (shu jumladan reallocation) bo'ladi va `with_capacity(1000)` bilan-chi?"
@@ -38,26 +38,26 @@ quiz:
     explain: "4, 8, 16, 32, 64, 128, 256, 512, 1024 sig'imlari: 9 ta allocation/reallocation (bizda ham 9 chiqdi). `with_capacity(1000)` bitta allocation oladi va push'lar uni to'ldiradi."
   - q: "Telemetriya servisida har HTTP so'rovdagi `device_id` (tashqaridan keladi) kalit sifatida HashMap'ga tushadi. Profiling SipHash'ni issiq deb ko'rsatdi. `FxHashMap`ga o'tish haqida qaysi fikr to'g'ri?"
     options:
-      - "Doim o'tish kerak: Fx tezroq va xavfsizligi bir xil"
-      - "Kalitlarni tashqaridan boshqarish mumkin bo'lgani uchun HashDoS xavfi bor: default SipHash shuning uchun tanlangan; Fx'ni faqat ichki, ishonchli kalitlar (masalan, o'zimiz yaratgan integer id) uchun ishlating"
-      - "O'tib bo'lmaydi, FxHashMap faqat integer kalitlarni qabul qiladi"
-      - "FxHashMap thread-safe, shuning uchun Mutex kerak emas"
+      - "O'tish kerak: Fx tezroq va HashDoS'ga chidamliligi SipHash bilan bir xil"
+      - "Tashqi kalitlarda HashDoS xavfi bor: Fx faqat ishonchli kalitlar uchun"
+      - "O'tib bo'lmaydi: `FxHashMap` kalit sifatida faqat integer tiplarni qabul qiladi"
+      - "O'tish foydali: `FxHashMap` thread-safe, shuning uchun `Mutex` ham kerak bo'lmaydi"
     answer: 1
-    explain: "perf-book alternativ hasher'larni HashDoS tashvish bo'lmagan holat uchun tavsiya qiladi. Hujumchi bir xil hash beradigan kalitlarni tanlasa, Fx'li jadval sekinlashadi. FxHashMap `std` HashMap'ning drop-in o'rnini bosuvchi tur, har qanday Hash kalit bilan ishlaydi va thread-safety bermaydi."
+    explain: "perf-book alternativ hasher'larni HashDoS tashvish bo'lmagan holat uchun tavsiya qiladi. `device_id` tashqaridan kelgani uchun hujumchi bir xil hash beradigan kalitlarni tanlasa, Fx'li jadval sekinlashadi: default SipHash shuning uchun tanlangan. FxHashMap `std` HashMap'ning drop-in o'rnini bosuvchi tur, har qanday Hash kalit bilan ishlaydi va thread-safety bermaydi."
   - q: "Bizning aggregate dasturida `lto = \"fat\"` + `codegen-units = 1` binary hajmini 544 760 dan 456 832 baytga tushirdi, lekin takroriy o'lchovlarda v1 uchun 455-553 ms (LTO) va 510-558 ms (default) chiqdi. To'g'ri xulosa?"
     options:
-      - "LTO 20% tezlatdi, chunki eng yaxshi natija 455 ms"
-      - "LTO sekinlashtirdi, chunki bitta o'lchovda 553 ms chiqdi"
-      - "Hech narsa o'zgarmadi, shuning uchun LTO'ni o'chirish kerak"
-      - "Tezlikdagi farq shovqin darajasida: isbotlanmadi. Hajm kamayishi esa haqiqiy. Ish yuki asosan std va libc'da bo'lgani uchun LTO kam yordam beradi va qaror o'lchovga asoslanadi"
+      - "LTO 20% tezlatdi: eng yaxshi natija 455 ms default'ning 558 ms idan ancha past"
+      - "LTO sekinlashtirdi: bitta o'lchovda 553 ms chiqdi, bu default'ning 510 ms idan yuqori"
+      - "LTO mutlaqo ta'sir qilmadi: tezlik ham, hajm ham o'zgarmadi, shuning uchun o'chirilsin"
+      - "Tezlikdagi foyda isbotlanmadi (shovqin darajasida), hajm kamayishi esa haqiqiy"
     answer: 3
-    explain: "Diapazonlar kesishadi (virtual mashinada ±10% tebranish kuzatildi). Bunday natijada faqat 'foyda isbotlanmadi' deyish to'g'ri. Hajm esa deterministik o'lchov, u aniq kamaydi. Kompilyatsiya vaqti esa 0.7 s dan 4.0 s ga o'sdi: bu narx ham hisobga olinadi."
+    explain: "Diapazonlar kesishadi (virtual mashinada ±10% tebranish kuzatildi). Bunday natijada tezlik bo'yicha faqat 'foyda isbotlanmadi' deyish to'g'ri. Ish yuki asosan std va libc'da bo'lgani uchun LTO kam yordam beradi. Hajm esa deterministik o'lchov, u aniq kamaydi. Kompilyatsiya vaqti esa 0.7 s dan 4.0 s ga o'sdi: bu narx ham hisobga olinadi."
   - q: "CI'da `RUSTFLAGS=\"-C target-cpu=native\" cargo build --release` bilan build qilingan binary eski CPU'li production serverda ishga tushmay qoldi. Eng ehtimoliy sabab?"
     options:
-      - "Kompilyator CI mashinasi CPU'sidagi yangi instruction'larni (masalan, AVX) ishlatgan, eski CPU ularni bajara olmaydi"
-      - "native rejim debug info qo'shadi va binary juda katta bo'lib ketadi"
-      - "native faqat Windows'da ishlaydi"
-      - "LTO yoqilmagani uchun"
+      - "CI CPU'sidagi yangi instruction'lar (masalan, AVX) eski CPU'da yo'q"
+      - "`native` rejimi debug info qo'shib, binary'ni haddan katta qiladi"
+      - "`native` binary CI mashinasining seriya raqamiga bog'lanib, boshqada ochilmaydi"
+      - "LTO yoqilmagani uchun `native` kod dinamik kutubxonalarni serverdan topa olmaydi"
     answer: 0
     explain: "perf-book `target-cpu=native` binary'ning boshqa (eski) protsessorlarda mosligi muhim bo'lmagan holatlar uchun ekanini aytadi. Build mashinasi va production bir xil CPU oilasida bo'lmasa, 'illegal instruction' bilan to'xtash mumkin; aniq target-cpu yoki default'dan foydalaning."
 task:

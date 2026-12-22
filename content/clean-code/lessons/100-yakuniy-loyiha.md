@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Legacy modulni tozalashni nimadan boshlash kerak?"
     options:
-      - "Modulni noldan qayta yozishdan"
-      - "Eng xunuk funksiyani darhol bo'lishdan"
-      - "Mavjud xatti-harakatni characterization testlar bilan qayd etishdan, hatto u xatoga o'xshasa ham"
-      - "Barcha nomlarni o'zgartirishdan"
+      - "Modulni yaxshi arxitektura asosida noldan qayta yozishdan"
+      - "Eng xunuk va eng uzun funksiyani darhol bo'laklarga ajratishdan"
+      - "Mavjud xatti-harakatni characterization testlar bilan qayd etishdan"
+      - "Tushunarsiz o'zgaruvchi va funksiya nomlarini hamma joyda almashtirishdan"
     answer: 2
     explain: "Feathers uchun legacy kod - testsiz kod. Xavfsiz o'zgartirish uchun avval kod hozir nima qilishini testda qayd etish kerak. Xato ko'rinadigan xatti-harakat ham qayd etiladi va keyin alohida, ataylab o'zgartiriladi."
   - q: "Characterization test paytida ma'lum bo'ldiki, servis yoqilg'i to'kilishini noto'g'ri birlikda (foiz o'rniga litr) hisoblaydi. Nima qilasiz?"
     options:
-      - "Testda joriy (noto'g'ri) xatti-harakatni qayd etaman, refaktoringni tugataman, keyin xatoni alohida commit'da, alohida test bilan tuzataman"
-      - "Darhol refaktoring ichida tuzataman"
-      - "Testni o'chirib qo'yaman"
-      - "Xatoni e'tiborsiz qoldiraman"
+      - "Joriy xatti-harakatni testda qayd etib, xatoni keyin alohida tuzataman"
+      - "Xatoni darhol refaktoring ichida, o'sha commit'ning o'zida tuzataman"
+      - "Testni to'g'ri birlikka yozib, u yiqilgan holicha refaktoring qilaveraman"
+      - "Xatoni eski xatti-harakat deb hisoblab, tuzatmasdan shundayligicha qoldiraman"
     answer: 0
     explain: "Refaktoring xatti-harakatni o'zgartirmaydi. Xato tuzatish esa xatti-harakat o'zgarishi. Ularni aralashtirish review'ni qiyinlashtiradi va regressiya sababini topishni imkonsiz qiladi. Tidy First'dagi asosiy g'oya: struktura va xatti-harakat alohida."
   - q: "Servis ichida `new Date()` va `axios.post(...)` to'g'ridan-to'g'ri chaqiriladi, shuning uchun uni testlab bo'lmaydi. Feathers terminologiyasida birinchi qadam nima?"
     options:
-      - "Butun servisni mock qilish"
-      - "Seam yaratish: vaqt va HTTP klientni constructor parametri (DI) orqali kiritish, shunda testda ularni almashtirish mumkin"
-      - "Testlarni production'da ishga tushirish"
-      - "jest.useFakeTimers bilan hamma narsani hal qilish"
+      - "Butun servisni mock qilib, uni chaqiradigan kodni test qilish"
+      - "Seam yaratish: vaqt va HTTP klientni constructor orqali kiritish"
+      - "Test muhitida haqiqiy HTTP so'rov va joriy vaqt bilan testlash"
+      - "`jest.useFakeTimers` qo'yib, vaqt va HTTP'ni birdan hal qilish"
     answer: 1
     explain: "Seam - kodni tahrirlamasdan xatti-harakatni o'zgartirish mumkin bo'lgan joy. NestJS'da eng tabiiy seam - constructor injection (56-dars). Fake timer'lar vaqtni hal qiladi, lekin HTTP bog'liqligini emas."
   - q: "Refaktoring rejasidagi qaysi ketma-ketlik eng xavfsiz?"
     options:
-      - "Arxitekturani o'zgartirish, keyin testlar, keyin nomlar"
-      - "Nomlar, arxitektura va xato tuzatishlarini bitta katta PR'da"
-      - "Avval dependency-cruiser qoidalari, keyin testlar"
-      - "Testlar va seam'lar, keyin kichik tidying'lar (nomlar, guard clause), keyin funksiyalarni ajratish, keyin modul chegaralari, oxirida xatti-harakat o'zgarishlari"
+      - "Avval arxitekturani o'zgartirish, keyin testlar yozish, oxirida nomlarni tuzatish"
+      - "Nomlar, arxitektura va xato tuzatishlarini bitta katta PR'da birga qilib yuborish"
+      - "Avval dependency-cruiser qoidalari va modul chegaralari, testlar esa keyin"
+      - "Testlar va seam'lar, tidying, funksiya va modul ajratish, so'ng xatti-harakat"
     answer: 3
     explain: "Har bir qadam oldingisiga tayanadi: testlarsiz refaktoring xavfli, kichik tidying'lar katta qadamlarni ko'rinadigan qiladi, va xatti-harakat o'zgarishlari faqat struktura tozalangandan keyin alohida keladi."
   - q: "Nima uchun yakuniy loyihada modulni noldan qayta yozish (rewrite) tavsiya qilinmaydi?"
     options:
-      - "Qayta yozish har doim qimmatroq"
-      - "Qayta yozish taqiqlangan"
-      - "Legacy kodda hujjatlanmagan biznes qoidalari va chegaraviy holatlar yashiringan: qayta yozish ularni jimgina yo'qotadi, bosqichli refaktoring esa har qadamda xatti-harakatni saqlaydi"
-      - "NestJS'da qayta yozib bo'lmaydi"
+      - "Qayta yozish loyiha hajmidan qat'i nazar doim refaktoringdan ko'proq vaqt oladi"
+      - "Clean Code va Fowler har qanday legacy modulni qayta yozishni qat'iyan taqiqlaydi"
+      - "Qayta yozish kodga yashiringan biznes qoidalarini jimgina yo'qotishi mumkin"
+      - "NestJS'da eski modulni o'chirmasdan yangisini yonida yozishning iloji yo'q"
     answer: 2
     explain: "Eski kod ko'pincha yillar davomida to'plangan tuzatishlarni o'z ichiga oladi. Qayta yozish ularni qayta kashf qilishni talab qiladi. Bosqichli yondashuv har qadamda ishlaydigan tizimni saqlaydi va istalgan payt to'xtash imkonini beradi (80-dars, strangler fig)."
   - q: "Tozalash tugadi. Yangi talab keldi: \"to'kilish ogohlantirishini Telegram'dan tashqari SMS orqali ham yuborish\". Tozalash muvaffaqiyatli bo'lganini qanday bilasiz?"
     options:
-      - "Kod qatorlari soni kamaygan bo'lsa"
-      - "Yangi talab bitta yangi adapter va bitta konfiguratsiya o'zgarishi bilan, biznes qoidasiga tegmasdan amalga oshsa, va testlar buni HTTP'siz tasdiqlasa"
-      - "Cognitive complexity 0 bo'lsa"
-      - "Barcha funksiyalar 5 qatordan qisqa bo'lsa"
+      - "Kod qatorlari soni tozalashdan oldingi holatga nisbatan sezilarli kamaygan bo'lsa"
+      - "SMS biznes qoidasiga tegmasdan, yangi adapter va config bilan qo'shilsa"
+      - "Barcha funksiyalarning cognitive complexity ko'rsatkichi nolga tushgan bo'lsa"
+      - "Barcha funksiyalar 5 qatordan qisqa bo'lib, har bir klass bitta metodli bo'lsa"
     answer: 1
     explain: "1-darsdagi o'lchov: o'zgartirish narxi. Yangi talab qanchalik lokal va xavfsiz kiritilsa, tozalash shunchalik muvaffaqiyatli. Qator soni va metrikalar faqat proksi."
 task:

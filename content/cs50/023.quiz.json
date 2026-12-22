@@ -41,9 +41,9 @@
       "q": "`char *p = \"olma\"; p[0] = 'O';` haqida qaysi gap to'g'ri?",
       "options": [
         "Kompilyatsiya xatosi, chunki C da literal tipi const char[5]",
-        "To'g'ri kod: p massivga ko'rsatadi",
-        "Undefined behavior: Linux da odatda segfault, boshqa muhitda jim o'tishi mumkin",
-        "Har doim 'Olma' chiqadi"
+        "To'g'ri kod: p literal nusxasi turgan massivga ko'rsatadi",
+        "Undefined behavior: segfault yoki jim o'tishi mumkin",
+        "Chiqishda har qanday muhitda 'Olma' ko'rinishi kafolatlanadi"
       ],
       "answer": 2,
       "why": "C da literal tipi char[N], shuning uchun kompilyator to'xtatmaydi, lekin literalni o'zgartirish UB. Uni const char * bilan e'lon qilish xatoni kompilyatsiyaga ko'chiradi."
@@ -63,10 +63,10 @@
     {
       "q": "`get_string` bilan olingan `s` ning haqiqiy nusxasi uchun qancha xotira va nima kerak?",
       "options": [
-        "sizeof(s) bayt va char *t = s;",
-        "strlen(s) bayt va strcpy",
-        "strlen(s) + 1 bayt yangi xotira va NUL ham ko'chiriladigan sikl yoki strcpy",
-        "Hech narsa: string t = s; nusxa oladi"
+        "sizeof(s) bayt yangi xotira va char *t = s; qatori",
+        "strlen(s) bayt yangi xotira va strcpy bilan ko'chirish",
+        "strlen(s) + 1 bayt xotira va NUL bilan birga ko'chirish",
+        "Qo'shimcha xotira kerak emas: string t = s; nusxa oladi"
       ],
       "answer": 2,
       "why": "t = s faqat manzilni nusxalaydi. Deep copy uchun harflar va NUL ga joy (strlen + 1) va ko'chirish kerak; sizeof(s) - pointer o'lchami."

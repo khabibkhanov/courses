@@ -4,10 +4,10 @@
     {
       "q": "Konteyner va VM ning asosiy texnik farqi nima?",
       "options": [
-        "Konteynerda o'z yadrosi bor",
-        "Konteyner faqat Windows da ishlaydi",
-        "Konteyner - namespaces va cgroups bilan cheklangan oddiy process, host yadrosini bo'lishadi; VM esa hypervisor ustida alohida yadro bilan ishlaydi",
-        "VM tezroq ishga tushadi"
+        "Konteynerda o'z yadrosi bor, VM esa host yadrosini boshqa VM lar bilan bo'lishadi",
+        "Konteyner hypervisor talab qiladi, VM esa host ustida oddiy process bo'ladi",
+        "Konteyner host yadrosini bo'lishadigan process, VM da esa alohida yadro",
+        "VM namespaces va cgroups bilan, konteyner esa virtual apparat bilan ajratiladi"
       ],
       "answer": 2,
       "why": "Umumiy yadro konteynerni tez va zich qiladi, lekin xavfsizlik izolyatsiyasini VM dan kuchsiz qiladi."
@@ -15,10 +15,10 @@
     {
       "q": "Kubernetes controllerlari level-triggered reconciliation bilan ishlaydi. Bu nima beradi?",
       "options": [
-        "Hodisa yo'qolsa yoki controller restart bo'lsa ham, keyingi siklda joriy holat desired state ga qarab tuzatiladi",
-        "Har bir hodisa aniq bir marta qayta ishlanadi",
-        "Holat har doim darhol izchil bo'ladi",
-        "etcd kerak bo'lmaydi"
+        "Hodisa yo'qolsa ham, keyingi siklda holat desired state ga keltiriladi",
+        "Har bir hodisa yo'qolmasdan va aniq bir marta qayta ishlanishi kafolatlanadi",
+        "Klaster holati har bir o'zgarishdan so'ng darhol va qat'iy izchil bo'ladi",
+        "Controller holatni o'zida saqlaydi, shu sababli etcd kerak bo'lmay qoladi"
       ],
       "answer": 0,
       "why": "Controller nima o'zgardi emas, hozir holat qanday degan savolga qaraydi. Shuning uchun model hodisa yo'qolishiga chidamli, lekin hamma narsa eventual."
@@ -37,10 +37,10 @@
     {
       "q": "Konteyner xotira limitidan oshdi. Nima bo'ladi?",
       "options": [
-        "Konteyner sekinlashadi (throttling)",
-        "Yadro OOM mexanizmi process ni o'ldiradi (OOMKilled), PID 1 bo'lsa konteyner restart bo'ladi",
-        "Kubernetes avtomatik limitni oshiradi",
-        "Pod boshqa node ga ko'chiriladi, xotira saqlanadi"
+        "Konteyner CPU dagi kabi throttling qilinib, limit ichiga sekinlashtiriladi",
+        "Yadro process ni o'ldiradi (OOMKilled), PID 1 bo'lsa konteyner restart bo'ladi",
+        "Kubernetes xotira limitini avtomatik oshirib, konteynerni ishlashda davom ettiradi",
+        "Pod xotirasi saqlangan holda bo'sh xotirasi ko'p boshqa node ga ko'chiriladi"
       ],
       "answer": 1,
       "why": "CPU ni throttle qilish mumkin, xotirani esa yo'q. Shuning uchun xotira limiti doim to'g'ri o'lchanishi kerak."
@@ -48,10 +48,10 @@
     {
       "q": "Liveness probe bazaga ping qiladi. Baza 40 soniya sekinlashdi. Eng ehtimolli natija?",
       "options": [
-        "Faqat bitta pod restart bo'ladi",
-        "Barcha podlar bir vaqtda restart bo'ladi, keyin hammasi bir vaqtda bazaga ulanishga urinadi - kichik muammo to'liq uzilishga aylanadi",
-        "Hech narsa, liveness faqat startup da ishlaydi",
-        "Podlar trafikdan chiqariladi, lekin restart bo'lmaydi"
+        "Faqat eng sekin javob olgan bitta pod restart bo'lib, qolganlari ishlayveradi",
+        "Barcha podlar birga restart bo'lib, bazaga birga ulanadi va uzilish kattalashadi",
+        "Hech narsa bo'lmaydi, chunki liveness probe faqat pod startup paytida ishlaydi",
+        "Podlar vaqtincha trafikdan chiqariladi, lekin birortasi ham restart bo'lmaydi"
       ],
       "answer": 1,
       "why": "Liveness faqat process ning o'z holatini tekshirishi kerak. Tashqi bog'liqlik barcha podlarni bir vaqtda o'ldiradi - cascading failure."
@@ -59,10 +59,10 @@
     {
       "q": "Har deploy da bir necha soniya 502 xatolar chiqmoqda. Ilova SIGTERM da darhol yopiladi. Asosiy sabab?",
       "options": [
-        "Image juda katta",
-        "maxSurge juda katta",
-        "Readiness probe juda tez-tez ishlaydi",
-        "SIGTERM yuborish va podni EndpointSlice/kube-proxy qoidalaridan chiqarish parallel va asinxron; yangilanish tugaguncha so'rovlar o'layotgan podga keladi"
+        "Image juda katta: eski pod o'chguncha yangisining image i yuklanib ulgurmaydi",
+        "maxSurge juda katta qo'yilgan: ortiqcha yangi podlar 502 qaytarib turadi",
+        "Readiness probe juda tez-tez ishlab, tayyor podlarni trafikdan chiqarib turadi",
+        "Endpoint'dan chiqarish SIGTERM bilan parallel, so'rov hali keladi"
       ],
       "answer": 3,
       "why": "Yechim: preStop da qisqa kutish, SIGTERM da yangi ulanishlarni qabul qilmasdan joriylarini tugatish."
@@ -70,10 +70,10 @@
     {
       "q": "Deployment da 8 replika, standart maxUnavailable 25%. Rolling update paytida eng kamida nechta pod ishlab turadi va bu nimaga ta'sir qiladi?",
       "options": [
-        "6 - qolgan 75% sig'im butun yuklamani ko'taradi; servis odatda 85% yuklamada bo'lsa deploy paytida ortiqcha yuklanadi",
-        "8 - hech qanday ta'sir yo'q",
-        "4 - yarmi",
-        "2 - faqat surge podlar"
+        "6 ta: ular butun yukni ko'taradi, odatda 85% band servis esa ortiqcha yuklanadi",
+        "8 ta: eski pod yangisi tayyor bo'lmaguncha hech qachon o'chirilmaydi",
+        "4 ta: eski va yangi ReplicaSet har doim podlarni teng yarmidan bo'lishadi",
+        "2 ta: 25% deganda faqat surge sifatida qo'shilgan yangi podlar tushuniladi"
       ],
       "answer": 0,
       "why": "25% x 8 = 2 pod mavjud bo'lmasligi mumkin. Zaxira yo'q bo'lsa maxUnavailable ni 0 ga, maxSurge ni yuqoriroq qo'yish kerak."
@@ -81,10 +81,10 @@
     {
       "q": "gRPC klient Service orqali 10 ta podga ulanadi, lekin yuklamaning deyarli hammasi 1-2 ta podga tushmoqda. Sabab?",
       "options": [
-        "Readiness probe xato",
-        "Pod lar turli zonada",
-        "Service ning virtual IP yo'naltirishi L4 (ulanish darajasida); HTTP/2 bitta uzoq ulanish orqali barcha so'rovlarni bitta podga yuboradi",
-        "kube-scheduler xato ishlagan"
+        "Readiness probe xato sozlangani uchun 8 ta pod endpoint lar ro'yxatidan chiqarilgan",
+        "Pod lar turli zonada, Service esa standart holatda eng yaqin zonani tanlaydi",
+        "Service L4 da ulanishni taqsimlaydi, HTTP/2 so'rovlari bitta ulanishda qoladi",
+        "kube-scheduler podlarni node larga notekis joylagani uchun so'rovlar ham notekis"
       ],
       "answer": 2,
       "why": "L7 balanslash (service mesh) yoki klient tomonida balanslash kerak."
@@ -92,10 +92,10 @@
     {
       "q": "Node drain qilinmoqda. PodDisruptionBudget minAvailable: 2 bilan 3 replikali servis. PDB nimadan himoya qiladi va nimadan himoya qilmaydi?",
       "options": [
-        "Barcha uzilishlardan himoya qiladi",
-        "Faqat deploy paytida ishlaydi",
-        "Faqat node buzilishidan himoya qiladi",
-        "Ixtiyoriy uzilishlarda (drain) bir vaqtda 1 tadan ortiq podni chiqarishga yo'l qo'ymaydi, lekin node yoki zona buzilishi kabi majburiy uzilishlardan himoya qilmaydi"
+        "Barcha uzilishlardan, jumladan node va zona buzilishidan ham himoya qiladi",
+        "Faqat Deployment rolling update i paytida ishlaydi, node drain ga ta'sir qilmaydi",
+        "Node buzilishidan himoya qiladi, lekin ixtiyoriy drain ni cheklay olmaydi",
+        "Drain da bir vaqtda ko'pi bilan 1 pod chiqadi, node buzilishidan himoya yo'q"
       ],
       "answer": 3,
       "why": "Majburiy uzilishlarga qarshi replikalarni turli node va zonalarga taqsimlash (anti-affinity, topology spread) kerak."
@@ -103,10 +103,10 @@
     {
       "q": "40 pod, har biri requests.cpu = 1, haqiqiy o'rtacha foydalanish 0.2 CPU. Requests ni 0.3 ga tushirish nimaga ta'sir qiladi?",
       "options": [
-        "Scheduler requests bo'yicha joylaydi, shuning uchun kerakli node soni bir necha baravar kamayadi - narx tushadi, lekin juda past qo'yilsa noisy neighbor xavfi oshadi",
-        "Hech narsaga, scheduler haqiqiy foydalanishga qaraydi",
-        "Podlar ko'proq CPU oladi",
-        "QoS Guaranteed ga o'zgaradi"
+        "Kerakli node soni bir necha baravar kamayadi, noisy neighbor xavfi oshishi mumkin",
+        "Node soni o'zgarmaydi, chunki scheduler haqiqiy CPU foydalanishiga qarab joylaydi",
+        "Har bir pod ko'proq CPU oladi, chunki kichik requests node da ustuvorlik beradi",
+        "Podlarning QoS klassi Guaranteed ga o'zgarib, evict bo'lish xavfi kamayadi"
       ],
       "answer": 0,
       "why": "Bin packing requests asosida. 40 x 1 = 40 vCPU va 40 x 0.3 = 12 vCPU orasidagi farq node soniga bevosita o'tadi."

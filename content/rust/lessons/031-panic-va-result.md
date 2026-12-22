@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Servis datchikdan kelgan matnni `raw.parse::<f64>()` bilan o'qiydi. Datchik vaqti-vaqti bilan buzuq satr yuboradi. Eng to'g'ri yondashuv qaysi?"
     options:
-      - "`.unwrap()` yozish: buzuq satr dastur xatosi, servis to'xtashi kerak"
-      - "Natijani `Result` sifatida qaytarish yoki shu joyda `match` bilan qayta ishlash va buzuq satrni o'tkazib yuborish"
-      - "`panic = \"abort\"` yoqish, shunda xato tezroq topiladi"
-      - "`catch_unwind` ichiga o'rash va panic'ni ushlash"
+      - "`.unwrap()` yozish: buzuq satr dastur xatosi, shuning uchun servis to'xtagani ma'qul"
+      - "`Result`ni qaytarish yoki `match` bilan ishlab, buzuq satrni logga yozib, o'tkazib yuborish"
+      - "`panic = \"abort\"` yoqish: xato tez bilinadi va jarayon toza holatdan qayta ko'tariladi"
+      - "`parse`ni `catch_unwind` ichiga o'rash: buzuq satrdagi panic ushlanib, sikl davom etadi"
     answer: 1
     explain: "Buzuq kiruvchi ma'lumot kutilgan holat, dastur xatosi emas. Bunday holat Result bilan ifodalanadi. unwrap butun servisni (yoki thread'ni) bitta yomon satr uchun to'xtatadi. catch_unwind umumiy try/catch sifatida tavsiya etilmaydi, panic = abort esa panic'ni ushlashni umuman imkonsiz qiladi."
   - q: "Quyidagi kod nima qiladi?\n\n```rust\nlet v = vec![1.5, 2.5];\nlet i = 2;\nprintln!(\"{}\", v[i]);\n```"
     options:
-      - "Kompilyatsiya xatosi: compiler indeks chegaradan chiqishini aniqlaydi"
-      - "`0.0` chiqaradi, chunki Vec yo'q elementga default qiymat beradi"
-      - "Run vaqtida panic: `index out of bounds: the len is 2 but the index is 2`, exit kodi 101"
-      - "`None` qaytaradi va dastur davom etadi"
+      - "Kompilyatsiya xatosi: compiler `i` qiymatini kuzatib, chegaradan chiqishni rad etadi"
+      - "`0.0` chiqaradi: `Vec` mavjud bo'lmagan indeks uchun tipning default qiymatini beradi"
+      - "Run vaqtida `index out of bounds` paniki bilan to'xtaydi (exit kodi 101 bo'ladi)"
+      - "`None` chiqaradi: `v[i]` `Option` qaytaradi va dastur odatdagidek davom etadi"
     answer: 2
     explain: "Indeks `i` run vaqtida ma'lum, shuning uchun compiler uni tekshira olmaydi. `v[i]` chegarani tekshiradi va panic qiladi. Xavfsiz variant: `v.get(i)`, u Option qaytaradi. Rust xotiraga chegaradan tashqari tegmaydi (C'dan farqi shu)."
   - q: "`let n: i32 = \"42\".parse();` nima uchun kompilyatsiya bo'lmaydi?"
     options:
-      - "`parse` `Result<i32, ParseIntError>` qaytaradi, `i32` emas: E0308 mismatched types"
-      - "`parse` faqat `f64` uchun ishlaydi"
-      - "`\"42\"` literal'i `&str`, `parse` esa `String` talab qiladi"
-      - "O'zgaruvchi `mut` emas"
+      - "`parse` `Result` qaytaradi, `i32` emas: E0308 mismatched types"
+      - "`parse` natijasi doim `f64` bo'ladi, uni `i32`ga `as` bilan o'girish kerak"
+      - "`\"42\"` literal'i `&str` tipida, `parse` metodi esa faqat `String`da mavjud"
+      - "`n` `mut` emas, `parse` esa o'zgaruvchiga keyin yozadi"
     answer: 0
     explain: "parse muvaffaqiyatsiz bo'lishi mumkin, shuning uchun u Result qaytaradi. Qiymatga yetish uchun Result'ni match, `?`, unwrap_or yoki shunga o'xshash usul bilan ochish kerak. Compiler xatosi ham aynan shuni aytadi: expected `i32`, found `Result<_, _>`."
   - q: "Panic bo'lganda `Drop` ishga tushadimi? Dastur default sozlamada (`panic = \"unwind\"`) ishlayapti."
     options:
-      - "Yo'q, panic jarayonni darhol o'ldiradi"
-      - "Faqat `main` ichidagi qiymatlar uchun"
-      - "Faqat `Box` ichidagi qiymatlar uchun"
-      - "Ha, stack bo'ylab orqaga qaytilganda (unwinding) har bir tirik qiymatning destruktori chaqiriladi"
+      - "Yo'q: panic jarayonni darhol o'ldiradi, xotira va fayllarni esa OS tozalaydi"
+      - "Faqat `main` frame'idagi qiymatlar uchun: ichki frame'lar tashlab ketiladi"
+      - "Faqat heap egalari (`Box`, `Vec`) uchun: stack qiymatlari drop qilinmaydi"
+      - "Ha: unwinding paytida har bir tirik qiymatning destruktori ham chaqiriladi"
     answer: 3
     explain: "Default holatda panic unwinding qiladi: stack frame'lar birin-ketin yechiladi va tirik qiymatlar drop qilinadi (fayl yopiladi, lock bo'shatiladi). `panic = \"abort\"` bo'lsa unwinding yo'q, jarayon darhol to'xtaydi va Drop ishlamaydi."
   - q: "Kutubxona funksiyasi `fn set_limit(liters: f64)` argument sifatida manfiy son qabul qilmaydi (bu uning hujjatlangan shartnomasi). Chaqiruvchi dasturchi manfiy son berdi. Nima qilish mantiqan to'g'ri?"
     options:
-      - "Jimgina 0 ga almashtirish"
-      - "Panic qilish va hujjatda `# Panics` bo'limida yozish: bu chaqiruvchining bug'i"
-      - "Hech narsa qilmaslik, keyingi hisob-kitoblar o'zi xato bo'ladi"
-      - "Har doim `process::exit(1)` chaqirish"
+      - "Jimgina 0 ga almashtirish: servis to'xtamasligi shartnomadan muhimroq"
+      - "Panic qilish va buni `# Panics` bo'limida yozish: bu chaqiruvchining bug'i"
+      - "Hech narsa qilmaslik: hujjatda yozilgani uchun noto'g'ri natija chaqiruvchining ishi"
+      - "`process::exit(1)` chaqirish: kutubxona buzilgan jarayonni o'zi yopadi"
     answer: 1
     explain: "Shartnoma buzilishi chaqiruvchi kodidagi xato (bug). Bunday holat uchun panic mos, chunki davom etish noto'g'ri holatga olib keladi. Shartnoma hujjatda `# Panics` bilan yozilishi kerak (C-FAILURE). Agar qiymat tashqaridan keladigan bo'lsa (foydalanuvchi kiritgan), Result qaytarish to'g'ri."
   - q: "Quyidagi ifoda haqida qaysi gap to'g'ri?\n\n```rust\nlet x: Result<u32, String> = Err(\"yo'q\".to_string());\nlet y = x.unwrap_or(7);\n```"

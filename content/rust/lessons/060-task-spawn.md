@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Quyidagi kod nima uchun kompilyatsiya bo'lmaydi (E0373)? `let nom = String::from(\"AB\"); tokio::spawn(async { println!(\"{nom}\"); });`"
     options:
-      - "`println!` async blok ichida ishlatib bo'lmaydi"
-      - "Async blok `nom`ni qarz oladi, spawn qilingan task esa funksiyadan uzoq yashashi mumkin: `'static` talab qiladi, shuning uchun `async move` kerak"
-      - "String Send emas"
-      - "spawn faqat `JoinHandle`ni await qilsa ishlaydi"
+      - "`println!` makrosini `async` blok ichida ishlatib bo'lmaydi"
+      - "Async blok `nom`ni qarz oladi, spawn esa `'static` talab qiladi"
+      - "String Send emas, shuning uchun uni task ichiga olib bo'lmaydi"
+      - "`spawn` natijasidagi `JoinHandle` `.await` qilinmagani uchun"
     answer: 1
     explain: "`tokio::spawn` future'dan `Send + 'static` talab qiladi. Task detach qilinishi va chaqirgan funksiyadan uzoq yashashi mumkin, shuning uchun u lokal o'zgaruvchiga reference ushlay olmaydi. Compiler yechimni ham aytadi: `async move`. String o'zi Send, xato shu sababdan emas."
   - q: "Spawn qilingan task ichida `Rc<i32>` yaratilib, so'ng `sleep(...).await` chaqirildi va undan keyin Rc ishlatildi. Nima bo'ladi?"
     options:
-      - "Kompilyatsiya bo'ladi: Rc task ichida yaratilgani uchun uni boshqa thread'ga o'tkazish shart emas"
-      - "Runtime'da panic: Rc'ni thread'lar o'rtasida o'tkazib bo'lmaydi"
-      - "Kompilyatsiya xatosi: Rc await orqali saqlanadi, future Send emas, multi-thread runtime task'ni boshqa worker'ga ko'chirishi mumkin"
-      - "Kompilyatsiya bo'ladi, faqat reference counter noto'g'ri sanaydi"
+      - "Kompilyatsiya bo'ladi: Rc task ichida yaratilgani uchun thread almashmaydi"
+      - "Runtime panic: task boshqa worker'ga ko'chganda Rc buni aniqlab to'xtatadi"
+      - "Kompilyatsiya xatosi: Rc await orqali yashaydi, shuning uchun future Send emas"
+      - "Kompilyatsiya bo'ladi, faqat Rc sanagichi ba'zan noto'g'ri qiymat beradi"
     answer: 2
-    explain: "State machine await nuqtasidan o'tib yashaydigan qiymatlarni o'zida saqlaydi. Rc saqlansa, future Send bo'lmaydi, chunki task keyingi poll'da boshqa thread'da davom etishi mumkin va Rc'ning non-atomic sanagichi data race beradi. Compiler buni runtime'ga qoldirmaydi: tipni tekshiradi. Yechim: Rc'ni await'dan oldin yopiladigan blokka olish yoki Arc ishlatish."
+    explain: "State machine await nuqtasidan o'tib yashaydigan qiymatlarni o'zida saqlaydi. Rc saqlansa, future Send bo'lmaydi, chunki multi-thread runtime task'ni keyingi poll'da boshqa worker'ga ko'chirishi mumkin va Rc'ning non-atomic sanagichi data race beradi. Compiler buni runtime'ga qoldirmaydi: tipni tekshiradi. Yechim: Rc'ni await'dan oldin yopiladigan blokka olish yoki Arc ishlatish."
   - q: "`let handle = tokio::spawn(async { ...uzoq ish... }); drop(handle);` dan keyin task nima qiladi?"
     options:
-      - "Darhol bekor qilinadi, chunki unga hech kim egalik qilmaydi"
-      - "Panic qiladi"
-      - "Runtime uni to'xtatib turadi, handle qaytarilgunga qadar"
-      - "Ishlashda davom etadi: JoinHandle'ni drop qilish task'ni detach qiladi, natija esa yo'qoladi"
+      - "Darhol bekor qilinadi, chunki handle drop bo'lishi `abort()` bilan teng"
+      - "Panic qiladi, chunki natijasini qabul qiladigan hech kim qolmaydi"
+      - "To'xtab turadi: handle'siz task'ni runtime boshqa poll qilmaydi"
+      - "Ishlayveradi: task detach bo'ladi, faqat natijasi yo'qolib ketadi"
     answer: 3
     explain: "JoinHandle drop qilinsa task detach bo'ladi: u mustaqil yashaydi, faqat natijasini olishning iloji qolmaydi. Bekor qilish uchun alohida `abort()` chaqirish kerak (yoki JoinSet drop qilinsa, ichidagi hamma task abort bo'ladi). Detach qilingan task xatosi ham jim yo'qoladi, shuning uchun uni log qilish kerak."
   - q: "Spawn qilingan task panic qildi. Uni kutayotgan `handle.await` nima qaytaradi va main task'ga nima bo'ladi?"
     options:
-      - "`Err(JoinError)`, `is_panic() == true`; main task ishlashda davom etadi"
-      - "Panic main task'ga ham tarqaladi va dastur to'xtaydi"
-      - "`Ok(())` qaytaradi, panic yutiladi"
-      - "Runtime butunlay to'xtaydi"
+      - "`Err(JoinError)` qaytadi, main task esa o'z ishini davom ettiraveradi"
+      - "Panic `handle.await` orqali main'ga o'zi ko'chib, dasturni to'xtatadi"
+      - "`Ok(())` qaytadi, chunki task ichidagi panic jimgina yutib yuboriladi"
+      - "`handle.await` abadiy kutadi, chunki runtime butunlay to'xtab qoladi"
     answer: 0
     explain: "Tokio har task'ning panic'ini ushlaydi va uni `JoinError` ko'rinishida handle'ga uzatadi: `is_panic()` bilan ajratiladi. Boshqa task'lar va runtime ishlaydi. Shu sababli panic'ni e'tiborsiz qoldirib bo'lmaydi: handle'ni kutmasangiz, panic faqat stderr'da ko'rinadi."
   - q: "Uchta task spawn qilindi, ular 120, 40 va 80 ms kutadi. Vec<JoinHandle> ni ketma-ket await qilsak va JoinSet.join_next() bilan kutsak, natijalar tartibi qanday?"
     options:
-      - "Ikkalasi ham spawn tartibida"
-      - "Vec spawn tartibida (120, 40, 80), join_next tugash tartibida (40, 80, 120)"
-      - "Ikkalasi ham tugash tartibida (40, 80, 120)"
-      - "Vec tugash tartibida, join_next spawn tartibida"
+      - "Ikkalasi ham spawn tartibida beradi: 120, 40, 80"
+      - "Vec spawn tartibida, `join_next` tugash tartibida"
+      - "Ikkalasi ham tugash tartibida beradi: 40, 80, 120"
+      - "Vec tugash tartibida, `join_next` spawn tartibida"
     answer: 1
-    explain: "Handle'larni Vec'dan ketma-ket await qilsangiz birinchisini (120 ms) kutib turasiz, qolganlar ichkarida allaqachon tugagan bo'lsa ham. JoinSet::join_next birinchi tugagan task natijasini beradi. Natijalar tartibi muhim bo'lmasa yoki xatolarga tezroq javob kerak bo'lsa, JoinSet qulay."
+    explain: "Handle'larni Vec'dan ketma-ket await qilsangiz, natijalar spawn tartibida (120, 40, 80) keladi: birinchisini kutib turasiz, qolganlar allaqachon tugagan bo'lsa ham. JoinSet::join_next birinchi tugagan task natijasini beradi (40, 80, 120). Xatolarga tezroq javob kerak bo'lsa, JoinSet qulay."
   - q: "Ikkita async funksiya bitta lokal `Vec<f64>`ni slice sifatida qarz olib, bir vaqtda ishlashi kerak. Eng oddiy mos yo'l qaysi?"
     options:
-      - "`tokio::join!(f(&data[..2]), f(&data[2..]))`: future'lar shu task ichida poll qilinadi, qarz olish ruxsat etiladi"
-      - "`tokio::spawn` va `async move` bilan Vec'ni birinchi task'ga ko'chirish"
-      - "`Box::leak` bilan `'static` qilish"
-      - "Hech qanday yo'li yo'q: async funksiya reference qabul qila olmaydi"
+      - "`tokio::join!`: future'lar shu task'da, qarz olish mumkin"
+      - "Har biriga `tokio::spawn`, `async move` bilan Vec ko'chiriladi"
+      - "`Box::leak` bilan `'static` qilib, ikkalasini `spawn` qilish"
+      - "Yo'li yo'q: async funksiya reference argument qabul qilolmaydi"
     answer: 0
     explain: "`join!` future'larni spawn qilmaydi, ularni bitta task ichida bir vaqtda poll qiladi. Shuning uchun `'static` va `Send` talab qilinmaydi va lokal ma'lumot qarz olinadi. Bu parallelizm emas (ular bitta thread'da navbatma-navbat poll qilinadi), lekin kutish vaqtlari ustma-ust tushadi. CPU bo'yicha parallellik kerak bo'lsa, spawn va Arc ishlatiladi."
 task:

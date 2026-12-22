@@ -4,10 +4,10 @@
     {
       "q": "Kamera GOP ni 10 soniya qilib sozlangan. Dispetcher jonli ko'rishni bosganda nima kuzatiladi?",
       "options": [
-        "Video darhol boshlanadi, GOP faqat sifatga ta'sir qiladi",
-        "Pleyer keyingi I-frame ni kutadi, shuning uchun ko'rish 10 soniyagacha kech boshlanishi mumkin",
-        "Video umuman ochilmaydi",
-        "Faqat audio keladi"
+        "Video darhol boshlanadi, chunki GOP uzunligi faqat tasvir sifatiga ta'sir qiladi",
+        "Keyingi I-frame kutiladi, ko'rish 10 soniyagacha kech boshlanishi mumkin",
+        "Video umuman ochilmaydi, chunki pleyer 2 soniyadan uzun GOP ni dekodlay olmaydi",
+        "Audio darhol keladi, video esa P-frame lardan asta-sekin tiklanib, xira boshlanadi"
       ],
       "answer": 1,
       "why": "Dekodlash faqat I-frame dan boshlanadi. Uzun GOP kirish kechikishini va HLS segment uzunligini oshiradi."
@@ -15,10 +15,10 @@
     {
       "q": "LTE modemli mashinadagi kameraga markaziy server RTSP bilan ulanmoqchi. Asosiy muammo nima?",
       "options": [
-        "RTSP H.264 ni qo'llab-quvvatlamaydi",
-        "Mashina operator NAT i ortida, tashqi IP yo'q yoki o'zgaradi, shuning uchun server unga ulana olmaydi; push modeli yoki xususiy APN kerak",
-        "RTSP faqat UDP da ishlaydi",
-        "RTSP faqat 554-portda ishlaydi va u har doim bloklangan"
+        "RTSP mobil tarmoqda H.264 oqimini tashiy olmaydi, shuning uchun kodekni almashtirish kerak",
+        "Operator NAT i ortidagi kameraga server ulana olmaydi; push yoki xususiy APN kerak",
+        "RTSP media faqat UDP da yuradi, LTE esa UDP paketlarini o'tkazmaydi, shuning uchun HTTP tunnel kerak",
+        "RTSP 554-portga bog'langan va operatorlar uni yopadi, portni almashtirib bo'lmaydi"
       ],
       "answer": 1,
       "why": "RTSP da server kameraga ulanadi (pull). Mobil tarmoqdagi qurilma o'zi serverga ulanishi kerak."
@@ -26,10 +26,10 @@
     {
       "q": "HLS da 6 soniyalik segment va pleyer playlist oxiridan 3 segment orqadan boshlaydi. Kechikishning eng katta qismi qayerdan keladi?",
       "options": [
-        "DNS resolve dan",
-        "Pleyer buferi: taxminan 3 x 6 = 18 s, ustiga segmentni to'liq yozish uchun 6 s",
-        "TLS handshake dan",
-        "Brauzer dekoderidan"
+        "DNS resolve dan: har segment oldidan domen qaytadan aniqlanadi",
+        "Pleyer buferidan: taxminan 3 x 6 = 18 s, ustiga segment yozish 6 s",
+        "TLS handshake dan: har bir segment uchun yangi ulanish kelishiladi",
+        "Brauzer dekoderidan: segment to'liq dekodlanguncha ekran kutadi"
       ],
       "answer": 1,
       "why": "RFC 8216 6.3.3 bo'yicha pleyer oxirgi 3 target duration ichidan boshlamaydi: 3 x 6 = 18 s bufer, ustiga segmentni to'liq yozish 6 s va yetkazish. Jami 25-31 s."
@@ -37,10 +37,10 @@
     {
       "q": "Kamera allaqachon H.264 720p oqim beradi va uni brauzerga HLS sifatida ko'rsatish kerak. Eng arzon yo'l qaysi?",
       "options": [
-        "H.264 ni H.265 ga transcode qilish",
-        "Transmuxing: kodekni o'zgartirmay RTP dan fMP4/TS segmentlarga qayta o'rash",
-        "Har bir kadrni JPEG qilib yuborish",
-        "To'liq ABR ladder ga transcode qilish"
+        "H.264 ni H.265 ga transcode qilish: trafik ham, CPU ham tejaladi",
+        "Transmuxing: kodekni o'zgartirmay RTP dan fMP4/TS ga qayta o'rash",
+        "Har bir kadrni JPEG qilib yuborish: brauzer uni dekodersiz ko'rsatadi",
+        "To'liq ABR ladder ga transcode qilish: HLS bitta sifatli oqimni qabul qilmaydi"
       ],
       "answer": 1,
       "why": "Transmux bitlarni nusxalaydi va deyarli CPU talab qilmaydi. Transcoding esa dekod va qayta encode, ancha qimmat."
@@ -70,10 +70,10 @@
     {
       "q": "Bitta jonli oqimni 50 000 kishi bir vaqtda ko'radi va 5 s kechikish qabul qilinadi. Nega WebRTC o'rniga LL-HLS tanlanadi?",
       "options": [
-        "WebRTC 5 s dan katta kechikish beradi",
-        "LL-HLS HTTP segmentlari CDN orqali cache qilinadi, WebRTC esa har bir tomoshabin uchun holatli ulanish va SFU resursi talab qiladi",
-        "LL-HLS UDP da ishlaydi",
-        "WebRTC brauzerlarda ishlamaydi"
+        "WebRTC kechikishi 5 s dan katta bo'ladi, LL-HLS esa undan tezroq yetkazadi",
+        "LL-HLS CDN da cache qilinadi, WebRTC esa har tomoshabinga holatli ulanish talab qiladi",
+        "LL-HLS UDP ustida ishlagani uchun yo'qolgan paketlarni kutib o'tirmaydi",
+        "WebRTC brauzerlarda plaginsiz ishlamaydi, LL-HLS ni esa barcha brauzer pleyersiz o'qiydi"
       ],
       "answer": 1,
       "why": "HTTP asosidagi yetkazish stateless va CDN bilan arzon masshtablanadi."
@@ -81,10 +81,10 @@
     {
       "q": "RTSP SETUP da RTP ni TCP interleaved rejimida tanlashning asosiy kamchiligi nima?",
       "options": [
-        "Firewall va NAT dan o'tmaydi",
-        "Paket yo'qolganda TCP qayta yuborishi tufayli kechikish sakraydi (head-of-line blocking)",
-        "Video siqilmaydi",
-        "SDP ishlatib bo'lmaydi"
+        "Interleaved TCP firewall va NAT dan UDP ga qaraganda yomonroq o'tadi",
+        "Paket yo'qolsa, TCP qayta yuborishi kechikishni sakratadi (head-of-line blocking)",
+        "TCP ichida H.264 siqilgan holda yurmaydi, shuning uchun trafik keskin oshadi",
+        "Interleaved rejimda SDP ishlamaydi, kodek parametrlarini qo'lda berish kerak"
       ],
       "answer": 1,
       "why": "Interleaved TCP NAT dan oson o'tadi, lekin yo'qolgan paket butun oqimni ushlab turadi. UDP da esa kadr yo'qolishi mumkin, lekin kechikish barqaror."
@@ -103,10 +103,10 @@
     {
       "q": "Dispetcher jonli ko'rish tabini ochiq qoldirib uyiga ketdi. Qanday dizayn qarori bu holatda trafik isrofini oldini oladi?",
       "options": [
-        "Mobil tarifni cheksiz qilish",
-        "Jonli sessiyaga maksimal muddat va mijoz heartbeat'i; heartbeat kelmasa server MDVR ga to'xtatish buyrug'ini yuboradi",
-        "Bitrate ni oshirish",
-        "Videoni HLS o'rniga RTSP da berish"
+        "Mobil tarifni cheksiz qilish: ochiq qolgan tab ortiqcha xarajat bermaydi",
+        "Sessiya muddati va heartbeat: u to'xtasa, oqim o'chiriladi",
+        "Bitrate ni oshirish: video tez uzatib bo'linib, MDVR o'zi to'xtaydi",
+        "HLS o'rniga RTSP berish: fondagi tab sessiyani o'zi darhol yopadi"
       ],
       "answer": 1,
       "why": "Har bir daqiqa jonli video mobil trafik va server resursi. Sessiya muddati va heartbeat bilan avtomatik to'xtatish kerak."

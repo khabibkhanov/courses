@@ -26,10 +26,10 @@
     {
       "q": "clang xabari: bad.c:5:29: error: expected ';' after expression. Bu nima degani?",
       "options": [
-        "bad.c faylining 5-qator, 29-ustunida ; yetishmaydi",
+        "bad.c da 5-qator, 29-ustunda ; yetishmayapti",
         "Faylda 5 ta xato va 29 ta ogohlantirish bor",
-        "29-qator, 5-ustunda xato",
-        "Linker 5-funksiyani topa olmadi"
+        "29-qator, 5-ustunda ; belgisi ortiqcha turibdi",
+        "Linker 5-qatordagi funksiyani topa olmayapti"
       ],
       "answer": 0,
       "why": "Diagnostika formati fayl:qator:ustun: turi: matn. Pastdagi ^ belgisi aynan shu joyni, fix-it qatori esa taklif qilingan ; ni ko'rsatadi."
@@ -37,10 +37,10 @@
     {
       "q": "#include <cs50.h> bor, lekin -lcs50 berilmagan va kutubxona boshqa yo'l bilan ulanmagan. Qanday xato chiqadi?",
       "options": [
-        "use of undeclared identifier 'string'",
-        "expected ';' after expression",
-        "undefined reference to `get_string' (linker xatosi)",
-        "Xato bo'lmaydi, header yetarli"
+        "use of undeclared identifier 'string' (compiler)",
+        "expected ';' after expression (sintaksis xatosi)",
+        "undefined reference to 'get_string' (linker)",
+        "Xato chiqmaydi, chunki header faylning o'zi yetarli"
       ],
       "answer": 2,
       "why": "Header faqat e'lon beradi, shuning uchun compiler bosqichi o'tadi. Funksiyaning machine code i kutubxonada, u ulanmasa linker undefined reference beradi."
@@ -60,10 +60,10 @@
     {
       "q": "int age = 21; printf(\"%s\\n\", age); kodi -Werror siz kompilyatsiya qilindi. To'g'ri da'vo qaysi?",
       "options": [
-        "Kompilyatsiya xato bilan to'xtaydi va binary yaratilmaydi",
-        "Dastur 21 chiqaradi, chunki printf tipni o'zi aniqlaydi",
-        "Dastur \"21\" ni matn sifatida chiqaradi",
-        "clang warning beradi, binary yaratiladi, lekin natija undefined behavior"
+        "Kompilyatsiya xato bilan to'xtaydi va binary umuman yaratilmaydi",
+        "Dastur 21 chiqaradi, chunki printf tipni ish vaqtida o'zi aniqlaydi",
+        "Dastur \"21\" chiqaradi, chunki %s har qanday qiymatni matnga aylantiradi",
+        "clang warning beradi, binary yaratiladi, natija esa undefined behavior"
       ],
       "answer": 3,
       "why": "Specifier va argument tipi mos kelmasa, C standarti bo'yicha undefined behavior. clang buni -Wformat warning i bilan ko'rsatadi, lekin -Werror bo'lmasa binary baribir yaratiladi."
@@ -71,10 +71,10 @@
     {
       "q": "Joriy papkada hello nomli tayyor dastur bor. Terminalda faqat hello deb yozdingiz. Nima bo'ladi?",
       "options": [
-        "Dastur ishga tushadi",
-        "command not found, chunki terminal joriy papkani standart holatda qidirmaydi",
-        "make avtomatik chaqiriladi",
-        "hello.c ochiladi"
+        "Dastur ishga tushadi, chunki terminal avval joriy papkani qidiradi",
+        "command not found, chunki joriy papka standart holatda qidirilmaydi",
+        "Terminal avval make ni chaqirib, keyin yangi hello ni ishga tushiradi",
+        "Terminal hello.c faylini topib, uni matn muharririda ochib beradi"
       ],
       "answer": 1,
       "why": "Buyruq nomi PATH dagi papkalarda qidiriladi, joriy papka standart holatda unda yo'q. ./hello joriy papkadagi faylni aniq ko'rsatadi."
@@ -82,10 +82,10 @@
     {
       "q": "Papkada notes.txt va eski.txt bor. mv eski.txt notes.txt buyrug'i standart sozlamalarda nima qiladi?",
       "options": [
-        "Ogohlantirmasdan notes.txt ni eski.txt mazmuni bilan almashtiradi",
-        "Xato beradi, chunki notes.txt mavjud",
-        "Ikkala faylni birlashtiradi",
-        "notes.txt ni korzinaga tashlaydi"
+        "notes.txt ni so'ramasdan eski.txt bilan almashtiradi",
+        "Xato berib to'xtaydi, chunki notes.txt allaqachon mavjud",
+        "eski.txt mazmunini notes.txt fayli oxiriga qo'shib qo'yadi",
+        "notes.txt ni korzinaga tashlab, eski.txt ni nomini o'zgartiradi"
       ],
       "answer": 0,
       "why": "GNU mv standart holatda mavjud manzil faylini so'ramasdan almashtiradi. So'rash uchun -i, ustidan yozmaslik uchun -n kerak; terminalda korzina yo'q."
@@ -93,10 +93,10 @@
     {
       "q": "Nega hello.c ni boshqa protsessorli mashinada qayta kompilyatsiya qilish kerak, x86-64 uchun yig'ilgan hello faylini esa shunchaki ko'chirib bo'lmaydi?",
       "options": [
-        "Chunki source code faqat bitta mashinada ishlaydi",
-        "Chunki binary fayl ichida source code saqlanadi",
-        "Chunki header fayllar har mashinada boshqacha nomlanadi",
-        "Chunki machine code muayyan protsessor ko'rsatmalaridan iborat, source code esa ko'chma"
+        "Chunki source code faqat o'zi yozilgan mashinada kompilyatsiya bo'ladi",
+        "Chunki binary ichida source code saqlanadi va u boshqa mashinada o'qilmaydi",
+        "Chunki header fayllar nomi har xil protsessorda boshqacha bo'lib, binary buziladi",
+        "Chunki machine code muayyan protsessorga xos, source code esa ko'chma bo'ladi"
       ],
       "answer": 3,
       "why": "Compiler source code ni aniq bir protsessor turi uchun ko'rsatmalarga aylantiradi. Ko'chma - source code, binary emas."

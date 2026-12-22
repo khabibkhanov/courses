@@ -4,10 +4,10 @@
     {
       "q": "ACID'dagi atomicity'ning eng aniq ma'nosi qaysi?",
       "options": [
-        "Boshqa tranzaksiyalar oraliq holatni ko'ra olmaydi",
-        "Xato bo'lganda tranzaksiyaning barcha yozishlari bekor qilinadi, shuning uchun uni xavfsiz qayta urinish mumkin",
-        "Har bir buyruq bitta CPU instruksiyasida bajariladi",
-        "Commit qilingan ma'lumot diskda saqlanadi"
+        "Boshqa tranzaksiyalar uning tugallanmagan oraliq holatini ko'ra olmaydi",
+        "Xatoda barcha yozuvlar bekor bo'ladi, qayta urinish xavfsiz",
+        "Tranzaksiyaning har bir buyrug'i bitta CPU instruksiyasida bajariladi",
+        "Commit qilingan ma'lumot server qulasa ham diskda saqlanib qoladi"
       ],
       "answer": 1,
       "why": "Kleppmann uni 'abortability' deb ataydi; oraliq holatni ko'rmaslik - bu isolation, diskda saqlash - durability."
@@ -15,10 +15,10 @@
     {
       "q": "Nega ACID'dagi 'C' asosan ilovaning xususiyati deyiladi?",
       "options": [
-        "Chunki invariantlarni ilova belgilaydi va ularni saqlaydigan tranzaksiyalarni ilova yozadi; baza faqat e'lon qilingan constraint'larni tekshiradi",
-        "Chunki bazalar constraint'larni umuman qo'llamaydi",
-        "Chunki consistency faqat replikatsiyaga tegishli",
-        "Chunki C - CAP teoremasidagi consistency"
+        "Invariantlarni ilova belgilaydi, baza faqat e'lon qilingan constraint ni tekshiradi",
+        "Bazalar constraint'larni tekshirmaydi, shuning uchun barcha qoidalar ilova kodida",
+        "Consistency faqat replikalarga tegishli, replikani esa ilova o'zi tanlab o'qiydi",
+        "C bu CAP teoremasidagi consistency bo'lib, uni klient kutubxonasi ta'minlaydi"
       ],
       "answer": 0,
       "why": "Foreign key, unique, CHECK baza tomonidan tekshiriladi, lekin 'tarif limiti' kabi qoidalar ilova va izolyatsiyaga bog'liq."
@@ -26,10 +26,10 @@
     {
       "q": "PostgreSQL tranzaksiyasi ichida INSERT unique constraint xatosini berdi. Keyin ilova xuddi shu tranzaksiyada UPDATE yubordi. Nima bo'ladi?",
       "options": [
-        "UPDATE bajariladi, INSERT shunchaki o'tkazib yuboriladi",
-        "Butun tranzaksiya avtomatik commit qilinadi",
-        "INSERT avtomatik qayta uriniladi",
-        "UPDATE 'current transaction is aborted' xatosini oladi; ROLLBACK yoki ROLLBACK TO SAVEPOINT kerak"
+        "UPDATE bajariladi, xato bergan INSERT esa shunchaki tashlab ketiladi",
+        "Baza xatoni ko'rib, tranzaksiyaning shu paytgacha qilganini commit qiladi",
+        "Baza avval INSERT ni o'zi qayta urinadi, keyin UPDATE ni bajaradi",
+        "UPDATE 'transaction is aborted' xatosini oladi: ROLLBACK kerak"
       ],
       "answer": 3,
       "why": "PostgreSQL'da xatodan keyin tranzaksiya aborted holatda; davom etish uchun savepoint'ga qaytish yoki rollback kerak."
@@ -48,10 +48,10 @@
     {
       "q": "Klient COMMIT yubordi va tarmoq uzildi, javob kelmadi. To'g'ri yondashuv qaysi?",
       "options": [
-        "Commit bo'lmagan deb hisoblab, tranzaksiyani darhol qayta yuborish",
-        "Natija noma'lum; idempotency kaliti yoki unique constraint orqali qayta urinish dublikat yaratmasligini ta'minlash va holatni tekshirish",
-        "Commit bo'lgan deb hisoblash",
-        "Bazani qayta ishga tushirish"
+        "Commit bo'lmagan deb hisoblab, butun tranzaksiyani darhol qayta yuborish",
+        "Natija noma'lum: urinishni idempotency kaliti bilan himoyalab, holatni tekshirish",
+        "Commit bo'lgan deb hisoblab, foydalanuvchiga muvaffaqiyat xabarini ko'rsatish",
+        "Yarim qolgan tranzaksiyani tozalash uchun baza serverini qayta ishga tushirish"
       ],
       "answer": 1,
       "why": "Commit serverda bajarilgan bo'lishi mumkin; idempotency bo'lmasa, qayta urinish ikki marta yozadi."
@@ -59,10 +59,10 @@
     {
       "q": "PostgreSQL'da synchronous_commit = off bilan server qulab tushdi. Eng yomon holatda nima bo'ladi?",
       "options": [
-        "Baza buziladi va backup'dan tiklash kerak",
-        "Hech narsa yo'qolmaydi",
-        "Faqat indekslar buziladi",
-        "Oxirgi bir necha yuz millisekunddagi 'commit qilingan' tranzaksiyalar yo'qolishi mumkin, lekin baza izchil qoladi"
+        "Baza fayllari buziladi va uni oxirgi backup dan tiklash kerak bo'ladi",
+        "Hech narsa yo'qolmaydi: WAL commit paytida diskka yozib bo'lingan",
+        "Indekslar buzilib qoladi va ularni REINDEX bilan qayta qurish kerak",
+        "Oxirgi commitlar yo'qolishi mumkin, lekin baza izchil qoladi"
       ],
       "answer": 3,
       "why": "WAL tartibi saqlanadi, faqat flush kechikadi (wal_writer_delay ning uch baravarigacha); fsync = off dan farqli, buzilish yo'q."
@@ -70,10 +70,10 @@
     {
       "q": "Tranzaksiya ichida reys yopiladi va shu yerda Kafka'ga 'trip_closed' hodisasi yuboriladi. Keyin COMMIT serialization xatosi bilan muvaffaqiyatsiz bo'ldi. Muammo?",
       "options": [
-        "Hodisa ketdi, lekin reys yopilmadi; qayta urinishda hodisa yana ketadi. Transactional outbox kerak",
-        "Muammo yo'q, Kafka xabari ham rollback bo'ladi",
-        "Kafka xabari faqat commit'dan keyin yuboriladi",
-        "PostgreSQL Kafka xabarini avtomatik bekor qiladi"
+        "Hodisa ketdi, reys esa yopilmadi: transactional outbox kerak",
+        "Muammo yo'q: Kafka xabari ham tranzaksiya bilan rollback bo'ladi",
+        "Kafka producer xabarni commit tugaguncha ushlab turadi, hodisa ketmaydi",
+        "PostgreSQL rollback paytida yuborilgan Kafka xabarini o'zi bekor qiladi"
       ],
       "answer": 0,
       "why": "Tashqi yon ta'sirlar baza rollback'i bilan bekor bo'lmaydi; outbox hodisani tranzaksiyaning bir qismi sifatida yozadi."
@@ -81,10 +81,10 @@
     {
       "q": "Serialization failure (SQLSTATE 40001) olinganda PostgreSQL hujjatlari nimani tavsiya qiladi?",
       "options": [
-        "Faqat oxirgi UPDATE ni qayta yuborish",
-        "Izolyatsiyani Read Uncommitted ga tushirish",
-        "Tranzaksiyani bekor qilib, uni boshidan, o'qishlari bilan birga qayta bajarish",
-        "Xatoni e'tiborsiz qoldirish"
+        "Xato bergan oxirgi UPDATE buyrug'ining o'zini qayta yuborish",
+        "Izolyatsiyani Read Uncommitted ga tushirib, davom ettirish",
+        "Tranzaksiyani boshidan, o'qishlari bilan birga qayta bajarish",
+        "Xatoni e'tiborsiz qoldirib, tranzaksiyani commit qilish"
       ],
       "answer": 2,
       "why": "Qarorlar yangi ma'lumotga asoslanishi uchun o'qishlar ham qayta bajarilishi kerak; faqat yozuvchi tranzaksiyalar bu xatoni oladi."
@@ -92,10 +92,10 @@
     {
       "q": "DynamoDB'da bitta TransactWriteItems bilan 5 000 ta itemni atomik yangilash rejalashtirilgan. Nima bo'ladi?",
       "options": [
-        "Muammosiz ishlaydi",
-        "Faqat global tables'da ishlaydi",
-        "DynamoDB tranzaksiyalarni umuman qo'llamaydi",
-        "Mumkin emas: tranzaksiya 100 tagacha unique item va 4 MB gacha ma'lumotni qamraydi"
+        "Muammosiz bajariladi: DynamoDB itemlarni o'zi partiyalarga bo'ladi",
+        "Faqat global tables da barcha regionlar bo'ylab atomik bajariladi",
+        "DynamoDB tranzaksiyalarni qo'llamaydi, so'rov umuman tanilmaydi",
+        "Mumkin emas: limit 100 ta unique item va 4 MB ma'lumot"
       ],
       "answer": 3,
       "why": "AWS hujjatlaridagi chegaralar dizaynni belgilaydi: katta o'zgarishlarni idempotent partiyalarga bo'lish kerak."
@@ -103,10 +103,10 @@
     {
       "q": "Redis'da MULTI ... EXEC ichidagi ikkinchi buyruq bajarilish paytida WRONGTYPE xatosini berdi. Qolgan buyruqlar bilan nima bo'ladi?",
       "options": [
-        "Hammasi rollback qilinadi",
-        "Qolgan buyruqlar baribir bajariladi; Redis rollback qilmaydi",
-        "EXEC bloklanadi",
-        "Faqat oldingi buyruqlar bekor qilinadi"
+        "Tranzaksiyadagi barcha buyruqlar, shu jumladan birinchisi, rollback bo'ladi",
+        "Qolganlari baribir bajariladi: Redis rollback qilmaydi",
+        "EXEC to'xtab qoladi va klient DISCARD yuborguncha bloklanib turadi",
+        "Birinchi buyruq bekor qilinadi, xatodan keyingilari esa bajarilmaydi"
       ],
       "answer": 1,
       "why": "Redis hujjatlariga ko'ra, EXEC'dan keyingi xatolar tranzaksiyani to'xtatmaydi; klient har bir javobni tekshirishi kerak."

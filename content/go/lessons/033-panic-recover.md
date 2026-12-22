@@ -20,52 +20,52 @@ sources:
 quiz:
   - q: "Quyidagi kodda `logRecover` ichida `recover()` chaqiriladi. `defer func() { logRecover() }()` bilan panic nima bo'ladi?"
     options:
-      - "Panic ushlanadi, chunki recover deferred funksiya ichida chaqirilgan"
-      - "Kompilyatsiya xatosi: recover faqat anonim funksiyada ishlaydi"
-      - "Panic ushlanadi, lekin recover() qiymati nil bo'ladi"
-      - "recover() nil qaytaradi va panic davom etadi: recover deferred funksiyaning o'zi tomonidan to'g'ridan-to'g'ri chaqirilishi shart"
+      - "Panic ushlanadi, chunki recover deferred chaqiruv stekining ichida ishlaydi"
+      - "Kompilyatsiya xatosi: recover'ni faqat anonim funksiyaning o'zida yozish mumkin"
+      - "Panic ushlanadi va to'xtaydi, lekin recover() qaytargan qiymat nil bo'ladi"
+      - "recover() nil beradi, panic davom etadi: u to'g'ridan-to'g'ri chaqirilmagan"
     answer: 3
     explain: "Spetsifikatsiya: recover'ning qaytargan qiymati goroutine panic qilmayotgan bo'lsa yoki recover to'g'ridan-to'g'ri deferred funksiya tomonidan chaqirilmagan bo'lsa nil. Bu yerda deferred funksiya anonim funksiya, recover esa u chaqirgan logRecover ichida, shuning uchun hisobga olinmaydi. `defer logRecover()` esa ishlaydi."
   - q: "`main` boshida `defer func() { recover() }()` yozilgan. Boshqa goroutine'da nil map'ga yozilib panic bo'ldi. Nima bo'ladi?"
     options:
-      - "main'dagi recover panic'ni ushlaydi, dastur davom etadi"
-      - "Butun dastur to'xtaydi: recover faqat o'z goroutine'idagi panic'ni ushlay oladi"
-      - "Faqat o'sha goroutine to'xtaydi, qolganlari ishlayveradi"
-      - "Panic main'ga uzatiladi va main yangi panic bilan to'xtaydi"
+      - "main'dagi recover panic'ni ushlaydi va butun dastur ishlashda davom etadi"
+      - "Butun dastur to'xtaydi: recover faqat o'z goroutine'idagi panic'ni ushlaydi"
+      - "Faqat panic bo'lgan goroutine to'xtaydi, qolgan goroutine'lar ishlayveradi"
+      - "Panic main goroutine'ga uzatiladi va main o'sha yerda yangi panic beradi"
     answer: 1
     explain: "Spetsifikatsiya panic jarayonini goroutine bo'yicha tasvirlaydi: deferred funksiyalar o'sha goroutine'ning chaqiruv stekida ishlaydi va stek tugagach dastur to'xtaydi. Boshqa goroutine'dagi defer'ni ko'ra olmaydi. Shuning uchun har goroutine o'z ichida recover qilishi kerak."
   - q: "HTTP handler ichida ushlanmagan panic bo'ldi (alohida recover middleware yo'q). `net/http` server'ning hujjatlashtirilgan xatti-harakati qanday?"
     options:
-      - "Server panic'ni recover qiladi, stack trace'ni error log'ga yozadi va ulanishni yopadi yoki HTTP/2 da RST_STREAM yuboradi; jarayon yiqilmaydi"
-      - "Butun jarayon to'xtaydi, chunki handler boshqa goroutine'da"
-      - "Server panic'ni jimgina yutadi va mijozga 500 qaytaradi"
-      - "Server qayta ishga tushadi"
+      - "Panic'ni recover qiladi, stack'ni log'ga yozadi va ulanish yoki stream'ni uzadi"
+      - "Butun jarayon to'xtaydi, chunki handler main'dan boshqa alohida goroutine'da ishlaydi"
+      - "Panic'ni recover qilib, hech narsa log qilmasdan mijozga 500 javob qaytaradi"
+      - "Panic'ni log qilib, butun server jarayonini avtomatik ravishda qayta ishga tushiradi"
     answer: 0
     explain: "Handler hujjati: server panic'ning ta'siri faqat shu so'rovga tegishli deb hisoblaydi, uni recover qiladi, stack trace'ni yozadi va ulanishni yopadi yoki RST_STREAM yuboradi. Mijoz 500 ni emas, uzilgan ulanishni ko'rishi mumkin. Shu sabab ko'p jamoalar o'z recover middleware'ida log, metrika va aniq 500 javob beradi."
   - q: "go.mod'da `go 1.24`, GODEBUG o'zgartirilmagan. `defer func() { r := recover(); fmt.Println(r == nil) }(); panic(nil)` nima chiqaradi? (1-darsga qarang)"
     options:
-      - "true, chunki panic(nil) qiymati nil"
-      - "Kompilyatsiya xatosi: panic(nil) taqiqlangan"
-      - "Hech narsa, recover panic(nil) ni ushlamaydi"
-      - "false: recover *runtime.PanicNilError qaytaradi"
+      - "true, chunki panic(nil) qiymati recover'da ham nil"
+      - "Kompilyatsiya xatosi: `panic(nil)` yozish taqiqlangan"
+      - "Hech narsa: recover panic(nil) ni umuman ushlamaydi"
+      - "false: recover *runtime.PanicNilError qiymatini beradi"
     answer: 3
     explain: "Go 1.21 dan default panicnil=0: panic(nil) run-time panic'ga aylanadi va recover() *runtime.PanicNilError qaytaradi. Spetsifikatsiyaning 'panicking goroutine'da recover nil bo'lmaydi' kafolati shunga tayanadi. Faqat eski go.mod (go 1.20) yoki panicnil=1 bilan recover() nil qaytaradi."
   - q: "Parser paketi ichida chuqur rekursiyada xato topilsa panic ishlatadi. Tashqi API'ni qanday loyihalash to'g'ri?"
     options:
-      - "Panic tashqariga chiqsin, chaqiruvchi recover qilsin"
-      - "Ochiq funksiya ichida recover qilib, faqat paketning o'z yopiq panic tipini error'ga aylantirish; boshqa panic'larni qayta uloqtirish"
-      - "Har qanday panic'ni error'ga aylantirib yutib yuborish"
-      - "Panic o'rniga os.Exit chaqirish"
+      - "Panic paketdan tashqariga chiqsin: uni ushlash har bir chaqiruvchining o'z ishi bo'lsin"
+      - "Ochiq funksiyada o'z panic tipini error'ga aylantirib, qolganini qayta uloqtirish"
+      - "Ochiq funksiyada istalgan panic'ni error'ga aylantirib, jimgina yutib yuborish"
+      - "panic o'rniga os.Exit chaqirib, xato xabarini chiqargach dasturni to'xtatish"
     answer: 1
     explain: "Go blogi json paketining shu naqshini ko'rsatadi va konvensiyani aytadi: ichkarida panic ishlatilsa ham, tashqi API aniq error qaytaradi. Faqat o'zingizning tipingizni ushlab, begona panic'ni (nil map, indeks xatosi kabi dastur xatolarini) qayta uloqtirmasangiz, haqiqiy bug'lar yashirinadi."
   - q: "Quyidagilardan qaysi birini recover ushlay OLMAYDI?"
     options:
       - "Indeks chegarasidan tashqari chiqish"
-      - "nil map'ga yozish"
-      - "`all goroutines are asleep - deadlock!` fatal error"
-      - "Nolga butun sonli bo'lish"
+      - "nil map'ga qiymat yozishga urinish"
+      - "`all goroutines are asleep - deadlock!`"
+      - "Butun sonni nolga bo'lishga urinish"
     answer: 2
-    explain: "Birinchi, ikkinchi va to'rtinchisi run-time panic: runtime.Error sifatida recover bilan ushlanadi (darsdagi misolda hammasi tekshirilgan). Deadlock esa panic emas, fatal error: dastur recover'ni chaqirmay to'xtaydi (darsda Go 1.24.7 da tekshirilgan, `recover:` qatori chop etilmagan)."
+    explain: "Indeks chegarasidan chiqish, nil map'ga yozish va nolga bo'lish run-time panic: runtime.Error sifatida recover bilan ushlanadi (darsdagi misolda hammasi tekshirilgan). Deadlock esa panic emas, fatal error: dastur recover'ni chaqirmay to'xtaydi (darsda Go 1.24.7 da tekshirilgan, `recover:` qatori chop etilmagan)."
 task:
   title: "Goroutine ichida to'g'ri recover"
   prompt: |

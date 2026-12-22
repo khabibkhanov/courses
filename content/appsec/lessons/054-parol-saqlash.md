@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Bazadagi `password_hash` ustuni `sha256(parol)` ni saqlaydi. Baza sizib chiqdi. Hujumchi nima qila oladi?"
     options:
-      - "Hech narsa: SHA-256 qaytarib bo'lmaydigan funksiya"
-      - "Eng ko'p uchraydigan parollar ro'yxatini hash qilib, sizgan qiymatlar bilan solishtiradi; bir xil parolli foydalanuvchilar bir xil hash ko'rsatadi"
-      - "Hash'dan parolni matematik teskari hisoblaydi"
-      - "Faqat adminning parolini topa oladi"
+      - "Hech narsa: SHA-256 bir tomonlama funksiya, hash'dan parolni tiklab bo'lmaydi"
+      - "Ko'p uchraydigan parollarni hash qilib, sizgan qiymatlar bilan solishtiradi"
+      - "SHA-256 amallarini teskari bajarib, har bir hash'dan parolni matematik yo'l bilan hisoblaydi"
+      - "Faqat admin parolini topadi: lug'at hujumi birinchi yozuvgagina qo'llanadi"
     answer: 1
     explain: "Hash qaytarilmaydi, lekin tez va tuzsiz hash tez-tez uchraydigan parollar uchun oldindan hisoblangan jadval bilan oson solishtiriladi. Teskari hisoblash kerak emas: nomzodni hash qilib tekshirish yetarli."
   - q: "Nima uchun parol hash'i uchun 'sekin' funksiya tanlanadi, umumiy maqsadli tez hash esa emas?"
     options:
-      - "Sekin funksiya xavfsizroq algoritm bo'lgani uchun"
-      - "Sekinlik foydalanuvchi uchun qo'shimcha to'siq bo'lgani uchun"
-      - "Hujumchi sizgan hash'ni oflayn taxmin qilganda har bir nomzod qimmatga tushadi; legitim tekshiruv esa bir marta bajariladi"
-      - "Sekin funksiya tuz talab qilmagani uchun"
+      - "Sekin funksiyaning algoritmi kriptografik jihatdan tez hash'lardan mustahkamroqligi uchun"
+      - "Sekinlik har bir onlayn kirish urinishini kechiktirib, rate limit o'rnini bosgani uchun"
+      - "Hujumchining har bir oflayn taxmini qimmatga tushadi, legitim tekshiruv esa bir marta bo'ladi"
+      - "Sekin funksiya tuz talab qilmaydi: hisoblash narxi tayyor jadvallarni foydasiz qiladi"
     answer: 2
     explain: "Asimmetriya: server har kirishda bitta hash hisoblaydi, hujumchi esa milliardlab nomzodni. Ish omili bu nisbatni sizning foydangizga o'zgartiradi. Sekin funksiya algoritm sifatida 'xavfsizroq' emas, tuzga ehtiyojni ham bekor qilmaydi."
   - q: "Argon2id va PBKDF2 o'rtasidagi muhim farq nima va u hujumchiga qanday ta'sir qiladi?"
     options:
-      - "Argon2id xotira ham talab qiladi, shuning uchun GPU/ASIC'da parallel taxmin qilish arzonlashmaydi; PBKDF2 faqat hisoblash vaqtiga tayanadi"
-      - "Argon2id tuz ishlatadi, PBKDF2 ishlatmaydi"
-      - "PBKDF2 qaytariladigan funksiya"
-      - "Argon2id faqat 8 belgigacha parolni qabul qiladi"
+      - "Argon2id xotira ham talab qiladi, shuning uchun GPU/ASIC'da parallel taxmin arzonlashmaydi"
+      - "Argon2id har parolga tuz qo'shadi, PBKDF2 esa tuzsiz, shu bois unga rainbow table ishlaydi"
+      - "PBKDF2 qaytariladigan funksiya: kalitni bilgan hujumchi hash'dan parolni tiklaydi"
+      - "Argon2id parolni 8 belgida qirqadi, shuning uchun uzun parollarda PBKDF2 ancha chidamliroq"
     answer: 0
     explain: "Memory-hard funksiya har hisoblash uchun ma'lum xotira talab qiladi, shu sababli ko'plab parallel yadro bor qurilmada ham xotira tor joyga aylanadi. PBKDF2 ham tuz ishlatadi va qaytarilmaydi; xotira talabi esa yo'q."
   - q: "Quyidagi qaysi holat bcrypt bilan bog'liq xavf?\n\n```ts\nconst h = await bcrypt.hash(userPassword, 12);\n```"
     options:
-      - "Cost 12 juda past"
-      - "bcrypt tuz ishlatmaydi"
-      - "bcrypt 72 bayt dan uzun kirishni qirqadi; 72-baytdan keyin farq qiladigan parollar bir xil hash beradi, bu uzun parollar uchun kutilmagan xatti-harakat"
-      - "bcrypt faqat raqamli parollar bilan ishlaydi"
+      - "Cost 12 juda past: bcrypt uchun minimal qiymat 20, aks holda GPU hash'ni darhol sindiradi"
+      - "bcrypt tuz ishlatmaydi: bir xil parolli foydalanuvchilarda bir xil hash qiymati chiqadi"
+      - "bcrypt 72 baytdan uzun kirishni qirqadi: keyingi farqlar e'tiborsiz qoladi"
+      - "bcrypt faqat raqamlarni hash qiladi: harf va belgilar hisoblashdan oldin tashlab yuboriladi"
     answer: 2
     explain: "Cheat sheet bcrypt uchun 72 bayt chegarasini eslatadi. Uzun parol yoki pre-hash qilinmagan kirish ma'lum qismi e'tiborsiz qolishiga olib keladi; chegarani biladigan tekshiruv yoki Argon2id bunday xatti-harakatdan qochadi. Cost 12 yetarli (minimum 10)."
   - q: "Jamoa mavjud foydalanuvchilarning hash'larini Argon2id'ga o'tkazmoqchi, lekin parollar ma'lum emas. Qaysi yondashuv to'g'ri?"
     options:
-      - "Hamma foydalanuvchiga parolni majburiy tiklashni yuborish"
-      - "Eski hash'ni Argon2id kirishi qilib o'rash yoki foydalanuvchi keyingi muvaffaqiyatli kirishida parolni yangi algoritm bilan qayta hash qilish; ikkalasi ham mumkin"
-      - "Eski hash'ni to'g'ridan-to'g'ri Argon2id bilan almashtirish, chunki hash'lar mos"
-      - "Migratsiya mumkin emas"
+      - "Hamma foydalanuvchiga parolni tiklashni yuborish: hash'ni parolsiz o'tkazishning yagona yo'li shu"
+      - "Eski hash'ni Argon2id bilan o'rash yoki keyingi kirishda parolni qayta hash qilish"
+      - "Eski hash ustunini yangi algoritm nomi bilan belgilash, chunki ikkala hash formati o'zaro mos"
+      - "Migratsiya mumkin emas: hash qaytarilmaydi, demak eski akkauntlar eski algoritmda qoladi"
     answer: 1
     explain: "Kirishda parol ochiq holda qisqa vaqt mavjud: shu paytda tekshirib, yangi algoritm bilan qayta hash qilinadi. Faol bo'lmagan akkauntlar uchun eski hash'ni yangi funksiya bilan o'rash mumkin, lekin bunday qatlamlash hash'ni sindirishni osonlashtirishi mumkin va keyingi kirishda to'g'ridan-to'g'ri hash bilan almashtirilishi kerak. Majburiy tiklash mumkin, lekin yagona yo'l emas. Hash'larni 'mos' almashtirish mumkin emas."
   - q: "OWASP'ga ko'ra pepper (server tomonidagi umumiy maxfiy qiymat) haqida qaysi gap to'g'ri?"
     options:
-      - "Pepper tuz o'rnini bosadi"
-      - "Pepper bilan parol siyosatini yumshatish mumkin"
-      - "Pepper yagona himoya sifatida yetarli"
-      - "Pepper qo'shimcha himoya qatlami (defense in depth), lekin o'zi asosiy hash funksiyasi o'rnini bosmaydi"
+      - "Pepper tuz o'rnini bosadi: u maxfiy bo'lgani uchun har bir parolga alohida tuz kerak emas"
+      - "Pepper bo'lsa parol siyosatini yumshatsa bo'ladi: qisqa parol ham sindirilmaydi"
+      - "Pepper yagona himoya sifatida yetarli: u sizmasa, sekin hash funksiyasi ortiqcha xarajat"
+      - "Pepper qo'shimcha himoya qatlami bo'lib, asosiy parol hash funksiyasi o'rnini bosmaydi"
     answer: 3
     explain: "Cheat sheet pepper'ni qo'shimcha qatlam sifatida tavsiya etadi, lekin yolg'iz o'zi qo'shimcha xavfsizlik xususiyati bermasligini ham yozadi. Uni saqlash (secrets management) va almashtirish murakkabligi oshadi; tuz va ish omili baribir kerak."
 task:

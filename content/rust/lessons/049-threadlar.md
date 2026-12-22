@@ -14,44 +14,44 @@ sources:
 quiz:
   - q: "Quyidagi kod nima uchun kompilyatsiya bo'lmaydi? `let speeds = vec![60.0, 72.5]; let h = thread::spawn(|| println!(\"{:?}\", speeds)); h.join().unwrap();`"
     options:
-      - "println! thread ichida ishlatib bo'lmaydi"
-      - "closure `speeds`ni qarz oladi, spawn esa closure 'static bo'lishini talab qiladi: yangi thread asosiy funksiyadan uzoqroq yashashi mumkin (E0373)"
-      - "Vec<f64> thread'lar orasida hech qachon uzatilmaydi"
-      - "join() faqat thread qiymat qaytarganda chaqiriladi"
+      - "println! stdout'ni ishlatgani uchun uni thread ichida chaqirib bo'lmaydi"
+      - "closure `speeds`ni faqat qarz oladi, spawn esa 'static talab qiladi (E0373)"
+      - "Vec<f64> Send emas, chunki f64 qiymatlarni thread'lar orasida uzatib bo'lmaydi"
+      - "join() faqat qiymat qaytaradigan thread'ning handle'ida chaqirilishi mumkin"
     answer: 1
     explain: "Compiler E0373 beradi: closure `speeds`ga reference ushlaydi, lekin spawn'ning `F: 'static` sharti reference'larni qabul qilmaydi. Yechim: `move` bilan egalikni thread'ga berish yoki thread::scope ishlatish. println! va Vec<f64> bilan muammo yo'q, join esa qiymat qaytarmaydigan thread uchun ham chaqiriladi."
   - q: "Thread ichida panic bo'ldi va siz `handle.join()` chaqirdingiz. Nima bo'ladi?"
     options:
-      - "Asosiy thread ham darhol panic qiladi"
-      - "Dastur jimgina tugaydi"
-      - "join() Err(payload) qaytaradi, asosiy thread davom etishi mumkin"
-      - "join() abadiy kutadi"
+      - "Asosiy thread ham darhol panic qiladi: panic join orqali o'zi ko'chadi"
+      - "Butun dastur jimgina tugaydi va join() umuman qaytmaydi"
+      - "join() Err(payload) qaytaradi, asosiy thread esa davom eta oladi"
+      - "join() abadiy kutadi, chunki panic bo'lgan thread natija bermaydi"
     answer: 2
     explain: "Panic faqat o'sha thread'ni to'xtatadi (stack unwind qilinadi). join() Err ichida panic'ga berilgan qiymatni (Box<dyn Any + Send>) qaytaradi. Agar natijada unwrap() chaqirsangiz, panic asosiy thread'ga ko'chadi, lekin buni siz tanlaysiz."
   - q: "`thread::spawn(move || { ... })` chaqirildi, handle saqlanmadi (`let _ = ...` ham yo'q) va main funksiyasi tugadi. Spawn qilingan thread hali ishlayotgan edi. Nima bo'ladi?"
     options:
-      - "Dastur thread tugaguncha kutadi"
-      - "Compiler unused JoinHandle uchun xato beradi"
-      - "Thread'ni operatsion tizim saqlab qoladi va dastur fon rejimida ishlayveradi"
-      - "Thread detached bo'lib qoladi va main tugashi bilan butun dastur to'xtaydi, thread yarmida uziladi"
+      - "Dastur main tugagach ham spawn qilingan thread tugashini kutib turadi"
+      - "Compiler ishlatilmay qolgan JoinHandle uchun kompilyatsiya xatosi beradi"
+      - "Thread'ni operatsion tizim saqlab qoladi va u fon rejimida ishlayveradi"
+      - "Thread detached bo'ladi, main tugagach dastur bilan birga uzilib qoladi"
     answer: 3
     explain: "std hujjati: main thread tugasa, boshqa thread'lar ishlayotgan bo'lsa ham butun dastur to'xtaydi. Handle tashlab yuborilsa thread detached bo'ladi, uni kutish uchun yo'l qolmaydi. Compiler bu uchun xato bermaydi, JoinHandle #[must_use] emas."
   - q: "Nima uchun thread::scope ichida `s.spawn(|| ...)` stack'dagi `readings` vektoriga reference'ni `move`siz ushlay oladi?"
     options:
-      - "scope ichidagi thread'lar scope'dan chiqishdan oldin avtomatik join qilinadi, shuning uchun reference'lar yetarlicha uzoq yashashi kafolatlanadi"
-      - "scope thread'lar uchun borrow checker'ni o'chiradi"
-      - "scoped thread'lar OS thread emas, shuning uchun xavfsiz"
-      - "Scope vektorni yashirincha clone qiladi"
+      - "scope chiqishdan oldin thread'larni join qiladi, reference'lar yashaydi"
+      - "scope ichidagi thread'lar uchun borrow checker tekshiruvi o'chirib qo'yiladi"
+      - "Scoped thread'lar OS thread emas, shuning uchun ular reference bilan xavfsiz"
+      - "scope vektorni yashirincha clone qilib, har bir thread'ga nusxa beradi"
     answer: 0
     explain: "thread::scope qaytishidan oldin barcha scoped thread'larni kutadi. Shu sababli closure'ga 'static emas, scope'ning o'z lifetime'i yetarli. Borrow checker o'chirilmaydi: ikki thread bitta vektorni o'zgartirmoqchi bo'lsa E0499 beradi. Scoped thread'lar oddiy OS thread'lar va clone qilinmaydi."
   - q: "Ikki thread'ga `println!` qildingiz. Siz bir marta ishga tushirganda 'A' qatorlari birinchi, keyingi safar aralash chiqdi. Bu nimani anglatadi?"
     options:
-      - "Rust'da bug bor"
-      - "println! thread-safe emas va ma'lumotni buzadi"
-      - "Faqat debug rejimda shunday bo'ladi"
-      - "Thread'larning bajarilish tartibini OS scheduler belgilaydi, Rust bu tartibni kafolatlamaydi; tartib kerak bo'lsa join yoki sinxronizatsiya ishlatiladi"
+      - "Rust standart kutubxonasida bug bor: tartib har safar bir xil bo'lishi shart"
+      - "println! thread-safe emas va ikki thread bir qator ichidagi baytlarni buzadi"
+      - "Bu faqat debug rejimga xos: release build'da thread tartibi qat'iy bo'ladi"
+      - "Tartibni OS scheduler belgilaydi, Rust uni umuman kafolatlamaydi"
     answer: 3
-    explain: "Thread'lar mustaqil rejalashtiriladi, chiqish tartibi har ishga tushirishda farq qilishi mumkin. println! stdout'ni lock qiladi, shuning uchun bitta chaqiruv qatorlari bir-biriga aralashib ketmaydi (lekin qatorlar tartibi baribir kafolatlanmagan). Bu bug emas, concurrency'ning tabiati."
+    explain: "Thread'lar mustaqil rejalashtiriladi, chiqish tartibi har ishga tushirishda farq qilishi mumkin. println! stdout'ni lock qiladi, shuning uchun bitta chaqiruv qatorlari bir-biriga aralashib ketmaydi (lekin qatorlar tartibi baribir kafolatlanmagan). Bu bug emas, concurrency'ning tabiati. Tartib kerak bo'lsa, join yoki sinxronizatsiya ishlatiladi."
   - q: "Quyidagilardan qaysi biri spawn qilingan thread'dan natija olishning to'g'ri usuli?"
     options:
       - "Thread ichida global o'zgaruvchiga yozish va main'da `sleep` bilan kutish"

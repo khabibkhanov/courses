@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Bu dars manbalaridan (OCC news release va consent order) kelib chiqib, qaysi gap tasdiqlangan?"
     options:
-      - "Hodisa SSRF orqali, IAM rolining ortiqcha huquqi tufayli sodir bo'lgan"
-      - "Hodisada ma'lum miqdordagi mijoz ma'lumoti sizgan"
-      - "OCC risk baholash jarayonlari cloud'ga o'tishdan oldin samarali o'rnatilmagani va kamchiliklar o'z vaqtida tuzatilmagani uchun 80 million dollar jarima qo'ygan"
-      - "Jarima hodisani yashirgani uchun qo'yilgan"
+      - "Hodisa SSRF orqali, IAM rolining ortiqcha huquqi tufayli sodir bo'lgani"
+      - "Hodisada aniq sondagi, 100 milliondan ortiq mijoz ma'lumoti sizib chiqqani"
+      - "80 million dollar jarima risk baholash va o'z vaqtida tuzatishdagi kamchilik uchun"
+      - "Jarima bankning hodisani mijozlar va regulyatordan yashirgani uchun qo'yilgan"
     answer: 2
-    explain: "Release aynan shu sababni yozadi. SSRF, IAM roli va mijozlar soni OCC manbalarida yo'q, shuning uchun ularni bu manbalarga nisbat berib bo'lmaydi. Hodisani yashirish haqida ham gap yo'q: OCC mijozlarni xabardor qilish va tuzatish harakatlarini ijobiy hisobga olgan."
+    explain: "OCC release aynan shu sababni yozadi: cloud'ga o'tishdan oldin samarali risk baholash jarayonlari o'rnatilmagan va kamchiliklar o'z vaqtida tuzatilmagan. SSRF, IAM roli va mijozlar soni OCC manbalarida yo'q, shuning uchun ularni bu manbalarga nisbat berib bo'lmaydi. Hodisani yashirish haqida ham gap yo'q: OCC mijozlarni xabardor qilish va tuzatish harakatlarini ijobiy hisobga olgan."
   - q: "Cloud muhitida SSRF nima uchun alohida xavfli?"
     options:
-      - "SSRF faqat cloud'da ishlaydi"
-      - "Server mashinasining ichki metadata xizmatiga (masalan 169.254.169.254) murojaat qila oladi va u yerdan mashinaga biriktirilgan rolning vaqtinchalik credential'larini olish mumkin"
-      - "Cloud'da HTTP ishlamaydi"
-      - "SSRF foydalanuvchi brauzerini boshqaradi"
+      - "SSRF cloud'gagina xos: o'z serverlaringizda bunday zaiflik bo'lmaydi"
+      - "Server metadata xizmatidan unga biriktirilgan rolning vaqtinchalik kalitini olish mumkin"
+      - "Cloud'da ichki tarmoqda TLS yo'q, shuning uchun barcha trafik o'qib olinadi"
+      - "Foydalanuvchi brauzerini boshqarib, uning bulut konsoli session'ini olish mumkin"
     answer: 1
     explain: "SSRF Cheat Sheet cloud'da SSRF ko'pincha metadata xizmatlaridan credential va token olish uchun ishlatilishini yozadi. Serverning o'zi hujumchi nomidan so'rov yuboradi va ichki manzilga yetadi. Brauzer bu zanjirda emas."
   - q: "Ilova URL'ning hostname satrini '169.254' bilan boshlanishiga tekshiradi. Hujumchi `http://2852039166/` yubordi. Nima bo'ladi?"
     options:
-      - "Tekshiruv uni to'xtatadi"
-      - "Faqat IPv6 manzillar muammo"
-      - "URL noto'g'ri, so'rov bajarilmaydi"
-      - "Hostname normalizatsiyadan keyin `169.254.169.254` bo'ladi; satr tekshiruvi normalizatsiyadan oldin bajarilsa, o'tib ketadi. Tekshirish ajratilgan (parse va resolve qilingan) IP ustida bo'lishi kerak"
+      - "Tekshiruv to'xtatadi: URL parser hostni son ko'rinishida o'zgarishsiz qoldiradi"
+      - "Xavf yo'q: bu IPv4 manzil emas, bunday so'rov umuman yuborilmaydi"
+      - "So'rov bajarilmaydi: nuqtasiz hostli URL standartga ko'ra noto'g'ri sanaladi"
+      - "Manzil `169.254.169.254` ga aylanib, satr tekshiruvidan o'tib ketadi"
     answer: 3
-    explain: "WHATWG URL parser o'nlik shakldagi IPv4 hostni nuqtali shaklga o'tkazadi. Normalizatsiyadan oldingi matn bo'yicha tekshiruv aylanib o'tiladi. Bundan tashqari domen nomi ichki IP'ga resolve bo'lishi mumkin, shuning uchun resolve qilingan IP tekshiriladi."
+    explain: "WHATWG URL parser o'nlik shakldagi IPv4 hostni nuqtali shaklga o'tkazadi, shuning uchun normalizatsiyadan oldingi matn bo'yicha tekshiruv aylanib o'tiladi. Bundan tashqari domen nomi ichki IP'ga resolve bo'lishi mumkin, shuning uchun parse va resolve qilingan IP tekshiriladi."
   - q: "Servis roliga faqat o'z prefiksidagi obyektlarni o'qish huquqi berilgan. SSRF orqali uning credential'lari o'g'irlandi. Least privilege bu holatda nimani beradi?"
     options:
-      - "Zarar rolning huquqi bilan cheklanadi: hujumchi faqat o'sha prefiksni o'qiy oladi, boshqa tenant ma'lumotiga yetmaydi"
-      - "Hech narsa: credential o'g'irlangan bo'lsa, hammasi ochiq"
-      - "Credential'lar avtomatik bekor bo'ladi"
-      - "SSRF endi ishlamaydi"
+      - "Zarar rol huquqi bilan cheklanadi: hujumchi faqat o'sha prefiksni o'qiy oladi"
+      - "Hech narsa bermaydi: credential o'g'irlangach, butun bulut akkaunti ochilib qoladi"
+      - "O'g'irlangan credential'lar boshqa IP'dan ishlatilgan zahoti bekor bo'ladi"
+      - "SSRF'ning o'zini to'xtatadi: server metadata xizmatiga endi so'rov yubora olmaydi"
     answer: 0
     explain: "Least privilege SSRF'ni to'xtatmaydi, lekin uning oqibatini (blast radius) kamaytiradi. Bu defense in depth: har qatlam alohida, boshqasi yiqilganda ham zararni cheklaydi."
   - q: "Deny-list: ilova `169.254.169.254` va `localhost` hostname'larini bloklaydi. Nima uchun bu yetarli emas?"
     options:
-      - "Yetarli"
-      - "Faqat HTTPS'da ishlamaydi"
-      - "Boshqa shakllar (o'nlik/oltilik IP, ichki IP'ga resolve bo'ladigan domen, redirect) ro'yxatdan chetlab o'tadi; SSRF Cheat Sheet deny-list'ni so'nggi chora deb ataydi va allowlist'ni afzal ko'radi"
-      - "Deny-list tezlikni sekinlashtiradi, xolos"
+      - "Yetarli: metadata xizmatiga faqat shu ikki nom orqali murojaat qilish mumkin"
+      - "Faqat HTTPS so'rovlarida ishlamaydi, HTTP so'rovlarida esa to'liq himoyalaydi"
+      - "Boshqa IP shakllari, ichki IP'li domen va redirect uni aylanib o'tadi"
+      - "Muammo faqat tezlikda: har so'rovda ro'yxatni tekshirish serverni sekinlatadi"
     answer: 2
-    explain: "Cheat sheet 'deny-lists are bypass-prone, prefer allow-lists' deydi. Ro'yxat ham ishlaydigan bo'lsa, resolve qilingan IP ustida ishlashi, redirect'ni o'chirishi va tarmoq darajasida ham to'sishi kerak."
+    explain: "Boshqa shakllar (o'nlik yoki o'n oltilik IP, ichki IP'ga resolve bo'ladigan domen, redirect) ro'yxatni chetlab o'tadi. Cheat sheet 'deny-lists are bypass-prone, prefer allow-lists' deydi va allowlist'ni afzal ko'radi. Deny-list ishlatilsa ham, u resolve qilingan IP ustida ishlashi, redirect o'chirilishi va tarmoq darajasida ham to'silishi kerak."
   - q: "Case study yozayotganda faqat birlamchi manbada tasdiqlanmagan texnik tafsilotni (masalan, aniq hujum zanjirini) darsga kiritish kerakmi?"
     options:
-      - "Yo'q: manbada yo'q narsani shu manbaga nisbat bermang; umumiy mexanizmni alohida o'quv modeli sifatida ko'rsating va nima tasdiqlanganini ajrating"
-      - "Ha: hamma biladi, shuning uchun yozish mumkin"
-      - "Ha, agar ehtimol bo'lsa"
-      - "Faqat sarlavhada yozish mumkin"
+      - "Yo'q: tasdiqlanmaganini shu manbaga nisbat bermay, alohida model deb ko'rsating"
+      - "Ha: hujum zanjiri hammaga ma'lum bo'lsa, uni manbasiz yozsa bo'ladi"
+      - "Ha, agar ehtimoli yuqori bo'lsa: uni hodisa fakti qatorida yozish mumkin"
+      - "Ha, lekin faqat sarlavha va xulosada: asosiy matnda isbot talab qilinadi"
     answer: 0
     explain: "Kurs qoidasi: haqiqiy hodisa haqida faqat birlamchi manbada tasdiqlangan narsa yoziladi. Mexanizm sifatida SSRF va rol zanjiri mustaqil o'quv modelida ko'rsatiladi, hodisaning tafsiloti sifatida emas."
 task:

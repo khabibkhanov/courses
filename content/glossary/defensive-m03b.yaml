@@ -1,0 +1,63 @@
+- term: tumbling
+  aliases: [tumbling oyna]
+  uz: "Teng uzunlikdagi, ustma-ust tushmaydigan ketma-ket vaqt oynalari. Har hodisa bitta oynaga tushadi, shuning uchun chegaraga bo'lingan to'plam ko'rinmay qolishi mumkin."
+  course: defensive
+  lesson: 27
+- term: sliding oyna
+  aliases: [sliding oynada, sliding window]
+  uz: "Belgilangan qadam bilan surilib boradigan, bir-biriga ustma-ust tushadigan oyna. Tumbling'dan aniqroq, lekin bitta hodisa bir nechta oynada saqlanadi."
+  course: defensive
+  lesson: 27
+- term: session oyna
+  aliases: [session window, sessiya oynasi]
+  uz: "Hodisalar orasidagi jimlik belgilangan gap'ga yetganda yopiladigan, uzunligi o'zgaruvchan oyna."
+  course: defensive
+  lesson: 27
+- term: watermark
+  uz: "Oqimda shu vaqtgacha bo'lgan hodisalar kelib bo'ldi deb hisoblash belgisi. Watermark oyna oxiridan o'tgach oyna hisoblanadi, undan keyin kelgan hodisa kechikkan sanaladi."
+  course: defensive
+  lesson: 27
+- term: korrelyatsiya
+  aliases: [event correlation]
+  uz: "Ikki yoki undan ortiq log yozuvi orasidagi bog'lanishni umumiy kalit, vaqt va shart bo'yicha topish."
+  course: defensive
+  lesson: 28
+- term: community_id
+  uz: "Manba va manzil IP, port va protokoldan hisoblanadigan, vositaga bog'liq bo'lmagan flow identifikatori. ECS'da network.community_id maydonida saqlanadi."
+  course: defensive
+  lesson: 28
+- term: median absolute deviation
+  aliases: [MAD]
+  uz: "Qiymatlarning medianadan uzoqliklari medianasi. Tarqalishning chetga chiqqan qiymatlarga chidamli o'lchovi."
+  course: defensive
+  lesson: 29
+- term: masking
+  uz: "Bir nechta chetga chiqqan qiymat test statistikasini buzib, bir-birini (yoki o'zini) yashirib qo'yishi."
+  course: defensive
+  lesson: 29
+- term: first seen
+  uz: "Obyekt yoki obyektlar juftligi tarixda birinchi marta uchraganini bildiradigan signal. Yangilik zararlilik isboti emas."
+  course: defensive
+  lesson: 29
+- term: peer group
+  aliases: [tengdoshlar guruhi]
+  uz: "O'xshash vazifadagi foydalanuvchi yoki hostlar guruhi; bitta obyekt xatti-harakati shu guruh bilan solishtiriladi."
+  course: defensive
+  lesson: 29
+- term: heartbeat
+  uz: "Agent hodisa bo'lmasa ham muntazam yuboradigan tiriklik signali. Sokin paytni yig'ish uzilishidan ajratadi."
+  course: defensive
+  lesson: 30
+- term: ingest lag
+  uz: "Hodisa vaqti bilan uning markaziy omborga yetib kelgan vaqti orasidagi kechikish."
+  course: defensive
+  lesson: 30
+- term: related.ip
+  uz: "ECS maydoni: hodisadagi barcha IP manzillar yig'iladigan massiv. Manzil qaysi tomonda turganidan qat'i nazar bitta so'rov bilan topiladi."
+  course: defensive
+  lesson: 28
+- term: ko'r davr
+  aliases: [ko'r davrni]
+  uz: "Manba jim qolgani yoki log yo'qolgani sababli aniqlash qoidalari ko'ra olmagan vaqt oralig'i. Hujjatlashtiriladi va imkon bo'lsa qayta tekshiriladi."
+  course: defensive
+  lesson: 30

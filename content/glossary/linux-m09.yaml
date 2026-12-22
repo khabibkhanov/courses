@@ -1,0 +1,235 @@
+- term: blocking I/O
+  aliases: [blocking I/O'da, blocking I/O'ning, blocking read]
+  uz: "I/O chaqiruvi (masalan read) ma'lumot kelguncha thread'ni uxlatadigan rejim. Oddiy va CPU sarflamaydi, lekin bitta thread bir vaqtda faqat bitta fd'ni kuta oladi."
+  course: linux
+  lesson: 76
+- term: non-blocking I/O
+  aliases: [non-blocking rejim, non-blocking socket, O_NONBLOCK]
+  uz: "Fd'ga O_NONBLOCK flag'i qo'yilganda I/O chaqiruvi kutmaydi: operatsiya darhol bajarilmasa -1 va EAGAIN bilan qaytadi. Regular file va block device'larda bu flag ta'sir qilmaydi."
+  course: linux
+  lesson: 76
+- term: EAGAIN
+  aliases: [EWOULDBLOCK]
+  uz: "Non-blocking fd'da operatsiya hozir bajarilmasligini bildiruvchi xato kodi: keyinroq qayta urinish kerak. Linux'da EWOULDBLOCK bilan bir xil son."
+  course: linux
+  lesson: 76
+- term: multiplexing
+  aliases: [I/O multiplexing, multiplexing'ning]
+  uz: "Bitta chaqiruvda ko'p fd'ni berib, ulardan birortasi tayyor bo'lguncha kutish usuli (select, poll, epoll). Qaytganda qaysi fd'larda bloklanmasdan o'qish yoki yozish mumkinligi ma'lum bo'ladi."
+  course: linux
+  lesson: 76
+- term: head-of-line blocking
+  aliases: [head-of-line]
+  uz: "Navbatdagi birinchi elementning kutishi uning ortidagi tayyor elementlarni ham to'xtatib turishi. Bitta thread blocking read'da sekin mijozni kutsa, boshqa mijozlar tayyor bo'lsa ham xizmat olmaydi."
+  course: linux
+  lesson: 76
+- term: event loop
+  aliases: [event loop'ni, event loop'ning, event loop'i]
+  uz: "Bitta thread'da hodisalarni kutib (epoll orqali) ularning callback'larini ketma-ket chaqiradigan sikl. Node.js'da libuv loop'i; sinxron og'ir ish butun siklni to'xtatadi."
+  course: linux
+  lesson: 76
+- term: threadpool
+  aliases: [thread pool, threadpool'da, threadpool'ni]
+  uz: "libuv'ning umumiy worker thread'lari to'plami (default 4): fayl operatsiyalari, getaddrinfo va Node'ning crypto ishlari shu yerda bloklovchi chaqiruv sifatida bajariladi. Hajmi UV_THREADPOOL_SIZE bilan belgilanadi."
+  course: linux
+  lesson: 76
+- term: epoll
+  aliases: [epoll'ni, epoll'ning, epoll'da, epoll instance, epoll instance'i]
+  uz: "Linux'da ko'p fd'ni kuzatish mexanizmi: kernel ichidagi instance kuzatuv ro'yxatini va tayyor ro'yxatni saqlaydi, epoll_wait faqat tayyor bo'lganlarni qaytaradi. Narxi kuzatilayotgan fd soniga emas, hodisalar soniga bog'liq."
+  course: linux
+  lesson: 77
+- term: level-triggered
+  aliases: [LT, level triggered]
+  uz: "epoll'ning default rejimi: fd tayyor ekan, epoll_wait uni har chaqiruvda qaytaraveradi. Handler to'liq o'qimasa ham keyingi chaqiruv yana eslatadi."
+  course: linux
+  lesson: 77
+- term: edge-triggered
+  aliases: [ET, edge triggered, EPOLLET]
+  uz: "EPOLLET rejimi: hodisa fd holati o'zgarganda (yangi ma'lumot kelganda) bir marta beriladi. Buferda qolgan baytlar yangi hodisa emas, shuning uchun fd'ni EAGAIN kelguncha o'qish shart."
+  course: linux
+  lesson: 77
+- term: EPOLLONESHOT
+  aliases: []
+  uz: "Hodisa berilgandan keyin fd'ni o'chirib qo'yadigan epoll flag'i; qayta yoqish uchun EPOLL_CTL_MOD kerak. Bir socket'ni bir vaqtda bitta thread qayta ishlashini kafolatlaydi."
+  course: linux
+  lesson: 77
+- term: eventfd
+  aliases: [eventfd'ga, eventfd'ni, eventfd'dan]
+  uz: "64 bitli sanagichli fd: write unga son qo'shadi, read yig'indini qaytarib nolga tushiradi (EFD_SEMAPHORE bilan 1 qaytarib 1 ga kamaytiradi). Thread'lar va loop orasida uyg'otish uchun ishlatiladi."
+  course: linux
+  lesson: 77
+- term: timerfd
+  aliases: [timerfd'ni, timerfd'da]
+  uz: "Taymerni fd sifatida beruvchi mexanizm: read oxirgi o'qishdan beri nechta muddat tugaganini qaytaradi. O'tkazib yuborilgan tick'lar alohida hodisa bo'lmay sanagichga qo'shiladi."
+  course: linux
+  lesson: 77
+- term: io_uring
+  aliases: [io_uring'ni, io_uring'ning, io_uring'da, io_uring'dan]
+  uz: "Linux'ning asinxron I/O interfeysi: user space va kernel umumiy xotirada ikki halqa (SQ va CQ) orqali so'rov topshiradi va natija oladi, ko'p operatsiya bitta io_uring_enter bilan topshiriladi."
+  course: linux
+  lesson: 78
+- term: submission queue
+  aliases: [SQ halqa, SQ halqasi, SQE, SQ]
+  uz: "io_uring'da ilova so'rovlarni (SQE, 64 bayt) yozadigan halqa. Ilova tail'ni suradi, kernel head'dan o'qiydi."
+  course: linux
+  lesson: 78
+- term: completion queue
+  aliases: [CQ halqa, CQ halqasi, CQE, CQ]
+  uz: "io_uring'da kernel tugagan operatsiyalar natijasini (CQE, 16 bayt: user_data va res) yozadigan halqa. Natijalar topshirish tartibida emas, tugash tartibida keladi."
+  course: linux
+  lesson: 78
+- term: queue depth
+  aliases: [navbat chuqurligi, iodepth]
+  uz: "Qurilmaga bir vaqtda topshirilgan, hali tugamagan so'rovlar soni. Chuqurlik oshgani sari IOPS qurilma parallelligigacha o'sadi, undan keyin faqat kechikish oshadi."
+  course: linux
+  lesson: 78
+- term: SQPOLL
+  aliases: [IORING_SETUP_SQPOLL]
+  uz: "io_uring rejimi: kernel thread (iou-sqp) SQ halqani o'zi o'qiydi, shuning uchun ilova io_uring_enter chaqirmaydi. Thread idle bo'lganda uxlaydi va IORING_SQ_NEED_WAKEUP qo'yadi."
+  course: linux
+  lesson: 78
+- term: blk-mq
+  aliases: [blk-mq'ning, blk-mq'da, multi-queue block layer]
+  uz: "Linux'ning ko'p navbatli blok qatlami: har CPU uchun software staging queue va qurilmaga ulangan hardware dispatch queue, so'rovlar tag bilan yuradi. Bitta umumiy lock to'siqini yo'qotish uchun yaratilgan."
+  course: linux
+  lesson: 79
+- term: software staging queue
+  aliases: [software queue, software queue'ga, software queue'siga]
+  uz: "blk-mq'da CPU yoki NUMA tuguniga bog'langan, o'z lock'i bor navbat (blk_mq_ctx). So'rovlar shu yerda birlashtiriladi va scheduler tomonidan tartiblanadi."
+  course: linux
+  lesson: 79
+- term: hardware dispatch queue
+  aliases: [hardware queue, hardware queue'ga, hardware queue'ning, hardware queue'lar]
+  uz: "blk-mq'da drayver qurilmaning submission navbatiga moslab qo'ygan oxirgi qadam (blk_mq_hw_ctx). Soni qurilma va drayverga bog'liq va yadrolar sonidan oshmaydi."
+  course: linux
+  lesson: 79
+- term: elevator
+  aliases: [elevator'ning, LOOK, C-SCAN]
+  uz: "So'rovlarni bosh harakatini kamaytiradigan tartibda xizmat qilish g'oyasi (lift kabi bir yo'nalishda supurish). Aylanuvchi diskda foydali, flash qurilmada seek jazosi bo'lmagani uchun yutuq kichik."
+  course: linux
+  lesson: 79
+- term: mq-deadline
+  aliases: [mq-deadline'ning, mq-deadline'ga, mq-deadline'da]
+  uz: "blk-mq scheduler'i: yo'nalish bo'yicha sektor tartibidagi batch'lar, FIFO deadline (read_expire, write_expire) va o'qishga ustunlik; writes_starved yozuvni ochlikdan saqlaydi."
+  course: linux
+  lesson: 79
+- term: kyber
+  aliases: [kyber'ning]
+  uz: "Faqat ikki maqsadli kechikish (read_lat_nsec, write_lat_nsec) bilan boshqariladigan blk-mq scheduler'i: shu kechikishlarga yetish uchun so'rovlarni cheklaydi."
+  course: linux
+  lesson: 79
+- term: nr_requests
+  aliases: [nr_requests'ni]
+  uz: "/sys/block/DEV/queue/nr_requests: blok qatlamida bitta tag to'plami uchun ajratish mumkin bo'lgan request soni. Qurilma bo'yicha umumiy son hardware queue soniga va scheduler'ga bog'liq."
+  course: linux
+  lesson: 79
+- term: O_DIRECT
+  aliases: [O_DIRECT'ni, O_DIRECT'da, O_DIRECT'ning, direct I/O]
+  uz: "open(2) flagi: fayl I/O'si sahifa keshini chetlab, foydalanuvchi buferlari bilan to'g'ridan-to'g'ri bajariladi. Offset, uzunlik va bufer adresiga alignment talab qilinishi mumkin; mos kelmasa EINVAL."
+  course: linux
+  lesson: 80
+- term: STATX_DIOALIGN
+  aliases: [dio_mem_align, dio_offset_align]
+  uz: "statx(2) flagi (Linux 6.1 dan): fayl uchun O_DIRECT qo'llab-quvvatlanishini va talab qilinadigan bufer adresi hamda offset alignment'ini so'raydi."
+  course: linux
+  lesson: 80
+- term: posix_fadvise
+  aliases: [posix_fadvise'ni, posix_fadvise bilan]
+  uz: "Faylga kirish naqshi haqida kernelga maslahat beradi. Linux'da NORMAL readahead oynasini default qiladi, SEQUENTIAL uni ikki baravar qiladi, RANDOM readahead'ni o'chiradi, DONTNEED esa keshdagi sahifalarni bo'shatishga undaydi."
+  course: linux
+  lesson: 80
+- term: sendfile
+  aliases: [sendfile'ni, sendfile'ning, sendfile bilan]
+  uz: "Syscall: ikki fd orasida ma'lumotni kernel ichida ko'chiradi (odatda fayldan socket'ga), user space orqali o'tmasdan. So'ralganidan kam bayt yuborishi mumkin."
+  course: linux
+  lesson: 80
+- term: splice
+  aliases: [splice'ni, splice'ning, SPLICE_F_MOVE]
+  uz: "Syscall: ikki fd orasida (kamida biri pipe) ma'lumotni kernel va user space o'rtasida nusxalamasdan ko'chiradi. Fayldan socket'ga ko'chirish uchun oraliq pipe kerak."
+  course: linux
+  lesson: 80
+- term: zero-copy
+  aliases: [nol-nusxa, zero-copy'ning]
+  uz: "Ma'lumotni user space buferiga ko'chirmasdan uzatish usullari (sendfile, splice, copy_file_range). Kernel ichidagi nusxalar to'liq yo'qolmaydi, tejash user/kernel chegarasidan o'tishda va syscall soni."
+  course: linux
+  lesson: 80
+- term: copy_file_range
+  aliases: [copy_file_range'ni, copy_file_range'ning]
+  uz: "Syscall: ikki fayl orasida kernel ichida nusxa olish. Node.js'ning fs.copyFile uni ishlatadi (izda bitta chaqiruv). Fayl tizimlari orasida faqat bir tur bo'lsa va fayl tizimi qo'llasa ishlaydi."
+  course: linux
+  lesson: 80
+- term: iostat
+  aliases: [iostat'ning, iostat'dagi, iostat'ni, iostat bilan]
+  uz: "Blok qurilmalar statistikasini /proc/diskstats'ning ikki surati farqidan hisoblab ko'rsatadigan vosita (r/s, await, aqu-sz, %util). Birinchi hisoboti yuklanishdan beri o'rtacha, -y uni tashlaydi."
+  course: linux
+  lesson: 81
+- term: await
+  aliases: [r_await, w_await]
+  uz: "iostat'da so'rovning blok qatlamiga kirganidan tugaganigacha o'rtacha vaqti (ms). Navbatda va scheduler'da kutish ham kiradi, shuning uchun navbat uzaysa qurilma o'zgarmasa ham o'sadi."
+  course: linux
+  lesson: 81
+- term: aqu-sz
+  aliases: [aqu-sz'ni, aqu_sz]
+  uz: "iostat'da o'rtacha navbat uzunligi: time_in_queue farqining oraliqqa nisbati. Little qonuniga ko'ra r/s x r_await + w/s x w_await ga teng."
+  course: linux
+  lesson: 81
+- term: "%util"
+  aliases: [util, "%util'ni"]
+  uz: "iostat'da qurilmada kamida bitta so'rov bo'lgan vaqt ulushi (io_ticks / oraliq). Parallel qurilmalarda (SSD, NVMe, RAID) to'yinishni emas, faqat bandlikni ko'rsatadi."
+  course: linux
+  lesson: 81
+- term: iowait
+  aliases: [wa, iowait'ni]
+  uz: "vmstat va top'dagi wa: CPU bo'sh bo'lib, kimdir I/O tugashini kutayotgan vaqt ulushi. Disk to'yinganini emas, bloklangan jarayonlar borligini ko'rsatadi; asinxron I/O'da nol bo'lishi mumkin."
+  course: linux
+  lesson: 81
+- term: /proc/diskstats
+  aliases: [diskstats, diskstats'ning, diskstats'dagi]
+  uz: "Har blok qurilma uchun 17 ta kumulyativ hisoblagich (o'qish, yozish, sektor, millisekund, io_ticks, time_in_queue va boshqalar). iostat va sar shu hisoblagichlarning ikki surati farqidan hisoblaydi."
+  course: linux
+  lesson: 81
+- term: Little qonuni
+  aliases: [Little's law, Little qonunini]
+  uz: "Tizimdagi o'rtacha so'rovlar soni = tezlik x o'rtacha kutish vaqti. iostat'da aqu-sz = r/s x r_await + w/s x w_await; to'yinishda IOPS tekis, kutish va navbat o'sadi."
+  course: linux
+  lesson: 81
+- term: major va minor
+  aliases: [major raqam, minor raqam, major/minor]
+  uz: "Qurilma faylining identifikatori: tur (character yoki block) bilan major drayverni, minor shu drayverdagi aniq qurilmani bildiradi. Fayl nomi va katalogi bunga ta'sir qilmaydi."
+  course: linux
+  lesson: 82
+- term: mknod
+  aliases: [mknod(2)]
+  uz: "Qurilma fayli (c yoki b, major va minor bilan) yoki FIFO yaratadigan buyruq va tizim chaqiruvi. Tugun yaratilishi drayver mavjudligini kafolatlamaydi: drayversiz major ochilganda ENXIO chiqadi."
+  course: linux
+  lesson: 82
+- term: ENXIO
+  aliases: [No such device or address]
+  uz: "Qurilma fayli ochilganda mos drayver (qurilma) yo'qligini bildiruvchi xato. Masalan, /proc/devices da yo'q major uchun mknod bilan yaratilgan tugunni ochish."
+  course: linux
+  lesson: 82
+- term: devtmpfs
+  aliases: [devtmpfs'da, devtmpfs'ning]
+  uz: "Kernelning o'z fayl tizimi, /dev da ulanadi: qurilma ro'yxatdan o'tganda tugunni o'zi yaratadi va o'chirilganda olib tashlaydi. Nom va ruxsatlarning murakkab siyosati udev'ga qoladi."
+  course: linux
+  lesson: 82
+- term: uevent
+  aliases: [uevent'lar, uevent'ni, uevent'lari, uevent'dan]
+  uz: "Kernelning qurilma holati o'zgarganda yuboradigan hodisasi (ACTION add, remove, change; SUBSYSTEM, MAJOR, MINOR, DEVNAME, global SEQNUM). Netlink orqali keladi, sysfs'dagi uevent fayliga change yozilsa sintetik hodisa chiqadi."
+  course: linux
+  lesson: 82
+- term: udev
+  aliases: [udev'ning, udev'siz, udev'ga, udev'dan, udev'da]
+  uz: "Foydalanuvchi maydonidagi dastur: kernel uevent'larini tinglaydi, .rules qoidalarini qo'llaydi (nom, symlink, ruxsat, tag, muhit o'zgaruvchisi). Mavjudlikni kernel hal qiladi, siyosatni udev."
+  course: linux
+  lesson: 82
+- term: modules.dep
+  aliases: [depmod]
+  uz: "depmod yaratadigan modul bog'liqliklari jadvali: modprobe shunga qarab avval bog'liqliklarni, keyin modulning o'zini yuklaydi. Modulsiz yig'ilgan kernelda bunday fayl yo'q."
+  course: linux
+  lesson: 82
+- term: module signing
+  aliases: [modul imzosi, sig_enforce]
+  uz: "Kernel modul imzosini yuklashda tekshirishi. Permissive rejimda imzosiz modul yuklanadi va kernel taint (E, 8192) oladi; sig_enforce=1 yoki CONFIG_MODULE_SIG_FORCE bilan faqat to'g'ri imzolangan modul o'tadi."
+  course: linux
+  lesson: 82

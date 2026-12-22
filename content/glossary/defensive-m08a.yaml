@@ -1,0 +1,64 @@
+- term: threat intelligence
+  aliases: [tahdid razvedkasi]
+  uz: "Yig'ilgan, tahlil qilingan va kontekst berilgan tahdid ma'lumoti; aniq iste'molchining aniq qaroriga yordam beradi."
+  course: defensive
+  lesson: 73
+- term: Priority Intelligence Requirement
+  aliases: [PIR]
+  uz: "Qaror egasi qaysi qarori uchun nimani bilishi kerakligini bir gapda ifodalagan talab; yig'ish va tahlil shundan boshlanadi."
+  course: defensive
+  lesson: 73
+- term: intelligence cycle
+  uz: "Talab, yig'ish, qayta ishlash, tahlil, tarqatish va qaytar aloqa bosqichlaridan iborat takrorlanuvchi jarayon."
+  course: defensive
+  lesson: 73
+- term: indicator of compromise
+  aliases: [IOC, IoC]
+  uz: "Hujumchi faoliyati bilan bog'liq kuzatiladigan artefakt (hash, IP, domen, URL, registry kaliti kabi); uni bloklash, aniqlash yoki tergovda ishlatish mumkin."
+  course: defensive
+  lesson: 74
+- term: Pyramid of Pain
+  uz: "Indikator turlarini hujumchiga o'zgartirish qanchalik og'riqli ekaniga qarab hash'dan TTP'gacha tartiblagan David Bianco modeli."
+  course: defensive
+  lesson: 74
+- term: defanging
+  uz: "Zararli havola yoki manzilni tasodifan ochilmasligi uchun hxxp va [.] ko'rinishida yozish; qidiruvdan oldin asl shakli tiklanadi."
+  course: defensive
+  lesson: 74
+- term: STIX
+  uz: "Tahdid ma'lumotini JSON obyektlari va ular orasidagi bog'lanishlar bilan ifodalaydigan OASIS standarti."
+  course: defensive
+  lesson: 75
+- term: TAXII
+  uz: "Tahdid ma'lumotini HTTPS orqali collection'lardan olish va yuborish uchun OASIS protokoli."
+  course: defensive
+  lesson: 75
+- term: STIX Patterning
+  uz: "STIX indicator'ida qidiriladigan qiymat va ketma-ketlikni yozish tili: solishtirishlar, AND, OR, FOLLOWEDBY va WITHIN."
+  course: defensive
+  lesson: 75
+- term: Admiralty Code
+  uz: "Manba ishonchliligini harf, ma'lumot ishonarliligini raqam bilan alohida baholaydigan tizim (masalan B2)."
+  course: defensive
+  lesson: 76
+- term: Traffic Light Protocol
+  aliases: [TLP]
+  uz: "Olingan ma'lumotni kimga tarqatish mumkinligini RED, AMBER, GREEN va CLEAR yorliqlari bilan belgilaydigan FIRST standarti."
+  course: defensive
+  lesson: 76
+- term: aylanma tasdiq
+  uz: "Bitta manbadan chiqqan xabar ko'p joyda takrorlanib, mustaqil tasdiqdek ko'rinishi."
+  course: defensive
+  lesson: 76
+- term: Diamond Model
+  uz: "Intruziya hodisasini adversary, capability, infrastructure va victim belgilari orasidagi bog'lanish sifatida yozadigan model."
+  course: defensive
+  lesson: 77
+- term: pivoting
+  uz: "Ma'lum bir belgidan unga bog'liq boshqa belgilarni topishga o'tish; har qadam dalil bilan tekshiriladigan gipoteza."
+  course: defensive
+  lesson: 77
+- term: activity group
+  uz: "O'xshash belgi va xulqqa ega hodisalarning ishonch darajasi bilan birlashtirilgan to'plami; aktor shaxsini isbotlamaydi."
+  course: defensive
+  lesson: 77

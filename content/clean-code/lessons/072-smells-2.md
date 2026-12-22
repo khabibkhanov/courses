@@ -18,42 +18,42 @@ quiz:
     explain: "Divergent Change - bitta modul turli, o'zaro bog'liq bo'lmagan sabablarga ko'ra o'zgaradi. Shotgun Surgery buning teskarisi: bitta o'zgarish ko'p modulga tarqaladi."
   - q: "\"Mijoz telefon raqami formati o'zgardi\" degan talab uchun 9 ta faylga tegish kerak bo'ldi. Kitob birinchi navbatda qaysi refaktoringlarni tavsiya qiladi?"
     options:
-      - "Extract Class va Extract Superclass"
-      - "Encapsulate Variable"
-      - "Move Function va Move Field bilan o'zgaradigan narsalarni bitta modulga yig'ish"
-      - "Replace Loop with Pipeline"
+      - "Extract Class va Extract Superclass: katta klassni ierarxiyaga ajratish"
+      - "Encapsulate Variable: telefon maydonini getter va setter ortiga yashirish"
+      - "Move Function va Move Field: birga o'zgaradiganni yig'ish"
+      - "Replace Loop with Pipeline: takrorlangan sikllarni pipeline'ga o'tkazish"
     answer: 2
     explain: "Shotgun Surgery uchun asosiy vosita - birga o'zgaradigan narsalarni bitta joyga ko'chirish: Move Function va Move Field. Kerak bo'lsa Combine Functions into Class yoki Inline Function/Inline Class bilan avval yig'ib, keyin qayta bo'lish."
   - q: "Global Data uchun kitobning birinchi tavsiyasi qaysi?"
     options:
-      - "Global o'zgaruvchini darhol o'chirib, hamma joyga parametr sifatida uzatish"
-      - "Encapsulate Variable: ma'lumotni funksiya orqali o'rab, kim o'qishi va o'zgartirishini ko'rish va nazorat qilish"
-      - "Uni singleton klassga aylantirish"
-      - "Readonly qilish uchun Object.freeze ishlatish"
+      - "Uni darhol o'chirib, qiymatini barcha joyga parametr sifatida uzatib chiqish"
+      - "Encapsulate Variable: kirishlarni funksiya orqali ko'rib, nazorat qilish"
+      - "Uni singleton klassga aylantirib, bitta nusxadan foydalanish"
+      - "Uni `Object.freeze` bilan muzlatib, o'zgarmas deb hisoblash"
     answer: 1
     explain: "Encapsulate Variable - birinchi himoya: barcha kirishlar bitta funksiya orqali o'tadi, keyin ko'rinish doirasini qisqartirish mumkin. Singleton global ma'lumotning yana bir shakli, muammoni hal qilmaydi."
   - q: "Quyidagilardan qaysi biri Mutable Data smell'ini kamaytirish uchun tavsiya qilinadi?"
     options:
-      - "Replace Derived Variable with Query: hisoblanishi mumkin bo'lgan qiymatni saqlamasdan hisoblash"
-      - "Pull Up Field"
-      - "Introduce Parameter Object"
-      - "Hide Delegate"
+      - "Replace Derived Variable with Query: qiymatni saqlamay hisoblash"
+      - "Pull Up Field: takrorlangan maydonni subklasslardan superklassga ko'chirish"
+      - "Introduce Parameter Object: birga yuradigan parametrlarni bitta obyektga yig'ish"
+      - "Hide Delegate: delegat obyektni server metodi ortiga yashirish"
     answer: 0
     explain: "Hisoblanadigan qiymatni alohida o'zgaruvchida saqlash ikki manbani sinxron ushlash zaruratini keltirib chiqaradi. Replace Derived Variable with Query bu o'zgaruvchan holatni olib tashlaydi. Kitob bundan tashqari Encapsulate Variable, Split Variable, Separate Query from Modifier, Remove Setting Method va Change Reference to Value'ni ham tavsiya qiladi."
   - q: "Divergent Change'ni tuzatish uchun kitob tavsiya qiladigan Split Phase qaysi holatda eng mos keladi?"
     options:
-      - "Funksiya juda ko'p parametr olsa"
-      - "Klassda vaqtinchalik maydonlar bo'lsa"
-      - "Ikki subklass bir xil metodga ega bo'lsa"
-      - "Kod tabiiy ketma-ketlikka ega bo'lsa: masalan, avval tashqi ma'lumotni o'qish, keyin uni qayta ishlash"
+      - "Funksiya juda ko'p parametr olib, ularning bir qismi doim birga yursa"
+      - "Klassda faqat ba'zi holatlarda to'ldiriladigan vaqtinchalik maydonlar bo'lsa"
+      - "Ikki subklassda tanasi deyarli bir xil bo'lgan metod takrorlansa"
+      - "Kod tabiiy bosqichli bo'lsa: avval o'qish, keyin qayta ishlash"
     answer: 3
     explain: "Split Phase ishni ikki bosqichga bo'ladi va ular orasida aniq ma'lumot strukturasi bo'ladi. Shunda \"ma'lumot qayerdan keladi\" va \"u bilan nima qilamiz\" turli sabablarga ko'ra mustaqil o'zgara oladi."
   - q: "Klassning maydonlari `gpsLat`, `gpsLng`, `gpsAccuracy`, `fuelLevel`, `fuelSensorId`, `fuelCalibratedAt` ko'rinishida. Large Class nuqtai nazaridan bu nimani ko'rsatadi?"
     options:
-      - "Maydon nomlari juda uzun"
-      - "Klassni Extract Class bilan bo'lish mumkin: umumiy prefiksli maydonlar alohida komponentga ishora qiladi"
-      - "Klassni Inline Class bilan yo'qotish kerak"
-      - "Hech narsa, bu oddiy DTO"
+      - "Maydon nomlari juda uzun: prefikslarni olib tashlab, nomlarni qisqartirish kifoya"
+      - "Umumiy prefiksli maydonlar alohida klassga chiqariladigan guruhni ko'rsatadi"
+      - "Klass o'zini oqlamayapti: uni Inline Class bilan chaqiruvchi klassga qo'shib yuborish kerak"
+      - "Hech narsa: maydonlar ro'yxati oddiy DTO uchun tabiiy va Large Class bunga taalluqli emas"
     answer: 1
     explain: "Kitob Large Class haqida aytadi: umumiy prefiks yoki suffiksga ega maydonlar ko'pincha alohida komponentga chiqarilishi mumkin bo'lgan guruhni ko'rsatadi. Bu yerda GPS va yoqilg'i sensori - ikki tabiiy klass."
 task:

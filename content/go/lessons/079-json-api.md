@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "`dec := json.NewDecoder(r.Body); dec.Decode(&in)` ga `{\"vehicle\":\"a\"} {\"vehicle\":\"b\"}` tanasi keldi. Decode nima qiladi va xavfsiz API uchun nima qo'shish kerak?"
     options:
-      - "Ikkala obyektni ham o'qiydi va oxirgisini qoldiradi"
-      - "Xato qaytaradi, chunki tana bitta JSON qiymat emas"
-      - "Faqat birinchi qiymatni o'qiydi, ikkinchisi e'tiborsiz qoladi; Decode'dan keyin `dec.Token()` io.EOF qaytarishini tekshirish kerak"
-      - "Birinchi qiymatni o'qiydi va ikkinchisini keyingi so'rovga qoldiradi"
+      - "Ikkala obyektni ketma-ket o'qiydi va `in` da oxirgi obyekt qiymatini qoldiradi"
+      - "Darhol xato qaytaradi, chunki tana bitta JSON qiymatdan iborat bo'lishi shart"
+      - "Birinchisini o'qiydi; keyin `dec.Token()` `io.EOF` berishini tekshirish kerak"
+      - "Birinchisini o'qiydi; ikkinchisini rad etish uchun `DisallowUnknownFields` yoqish kerak"
     answer: 2
     explain: "Decoder oqimdan bitta qiymatni o'qiydi, qolgan baytlarga tegmaydi. Lokal sinovda shu holat uchun 'trailing-data' xatosi aynan shu tekshiruv bilan qaytarildi. Go 1.27 json/v2 da UnmarshalRead butun oqimni EOF gacha o'qib, ortiqcha baytlarni o'zi rad etadi."
   - q: "`type Reading struct { Fuel float64 `json:\"fuel\"` }` va tana `{}`. Kod `in.Fuel == 0` ni 'datchik 0 litr ko'rsatdi' deb talqin qiladi. Muammo?"
     options:
-      - "Muammo yo'q: yo'q maydon xato beradi"
-      - "Fuel `*float64` bo'lsa, `nil` (maydon kelmagan) va `0` (0 litr) ajratiladi; qiymat tipida bu ikkisi bir xil ko'rinadi"
-      - "Faqat `omitempty` teg'i bu muammoni hal qiladi"
-      - "Faqat `json.Number` ishlatilsa hal bo'ladi"
+      - "Muammo yo'q: maydon tanada kelmasa, `Unmarshal` o'zi xato qaytaradi"
+      - "Kelmagan maydon ham 0 bo'ladi; `*float64` ikkalasini ajratib beradi"
+      - "Kelmagan maydon ham 0 bo'ladi; `omitempty` teg'i ikkalasini ajratib beradi"
+      - "Kelmagan maydon ham 0 bo'ladi; `UseNumber` yoqilsa, ikkalasi o'zi ajraladi"
     answer: 1
     explain: "JSON'da yo'q maydon va 0 qiymat boshqa narsa, Go qiymat tipida esa ikkalasi zero value. Ajratish kerak bo'lsa pointer ishlatiladi (misoldagi Reading.Fuel). omitempty/omitzero faqat yozishga (marshaling) ta'sir qiladi."
   - q: "Go 1.24 da `Out{A time.Time `json:\"a,omitempty\"`; B time.Time `json:\"b,omitzero\"`; C []string `json:\"c\"`}` ning zero value'si marshal qilindi. Lokal natija?"
@@ -40,10 +40,10 @@ quiz:
     explain: "omitempty struct qiymatini (time.Time) hech qachon 'bo'sh' deb hisoblamaydi, shuning uchun 'a' yoziladi. omitzero (Go 1.24) IsZero() true bo'lgan qiymatni tashlaydi, 'b' yo'q. Nil slice v1 da null bo'ladi (v2 da default [] ), 'c' teg'ida omitempty yo'q."
   - q: "Servis `strings.HasPrefix(err.Error(), \"json: unknown field\")` bilan noma'lum maydonni aniqlaydi. Go 1.27 release notes bunga nisbatan nima deydi?"
     options:
-      - "encoding/json endi v2 implementatsiyasiga tayanadi; xatti-harakat saqlanadi, lekin xato xabarlarining aniq matni farq qilishi mumkin: matn bo'yicha tekshirish mo'rt"
-      - "Xato xabarlari hech qachon o'zgarmaydi, chunki Go 1 compatibility ularni kafolatlaydi"
-      - "encoding/json olib tashlandi"
-      - "Noma'lum maydonlar endi doim rad etiladi"
+      - "Xato matni v2 asosida farq qilishi mumkin, shuning uchun matnga tayanish mo'rt"
+      - "Xato matnlari o'zgarmaydi, chunki Go 1 compatibility ularni harfma-harf kafolatlaydi"
+      - "`encoding/json` olib tashlandi, shuning uchun bu kod `json/v2` ga o'tmasa buzilaydi"
+      - "Noma'lum maydonlar endi default rad etiladi, shuning uchun bu tekshiruv ortiqcha"
     answer: 0
     explain: "Go 1.27 notes: encoding/json v2 asosida ishlaydi, xatti-harakat saqlanadi, lekin xato matni farq qilishi mumkin. Xato matni Go 1 compatibility kafolati doirasida emas, shuning uchun mantiqni undan qurmang. Typed xatolarga (SyntaxError, UnmarshalTypeError, MaxBytesError) tayaning, qolganini umumiy 400 deb qaytaring."
   - q: "Tana 2000 baytli, `http.MaxBytesReader(w, r.Body, 1<<10)` o'rnatilgan. Decode xatosi qaysi tipda va qaysi HTTP status mos?"
@@ -56,10 +56,10 @@ quiz:
     explain: "MaxBytesReader limitdan oshganda *http.MaxBytesError qaytaradi va (iloji bo'lsa) ulanishni yopishni so'raydi. Decoder bu xatoni o'rab qaytaradi, shuning uchun errors.As kerak. 413 Content Too Large mos status."
   - q: "Eski mijozlar ishlayotgan API'ning javobiga yangi maydon `eta` qo'shmoqchisiz. Qaysi yondashuv eng xavfsiz?"
     options:
-      - "Mavjud `distance` maydoni ma'nosini o'zgartirib, birligini kilometrdan metrga o'tkazish"
-      - "Maydon nomini `distance`dan `dist` ga o'zgartirish"
-      - "Yangi maydonni qo'shish (additive o'zgarish): eski mijozlar noma'lum maydonlarni e'tiborsiz qoldirishi kerak. Mavjud maydonni olib tashlash yoki ma'nosini o'zgartirish uchun yangi versiya (/v2) kerak"
-      - "Barcha mijozlar bir kunda yangilanishini kutib, eski maydonni o'chirish"
+      - "Mavjud `distance` maydonini saqlab, birligini kilometrdan metrga o'tkazib, hujjatga yozish"
+      - "`distance` nomini `dist` ga o'zgartirib, `eta` ni ham shu bilan birga qisqa nom qilib qo'shish"
+      - "Maydonni shunchaki qo'shish: mijozlar noma'lum maydonni e'tiborsiz qoldirishi kerak"
+      - "Barcha mijozlar bir kunda yangilanishini kelishib, shu kuni eski maydonlarni almashtirish"
     answer: 2
     explain: "Qo'shish orqaga mos o'zgarish. Nomni o'zgartirish, birlikni almashtirish yoki maydonni o'chirish eski mijozlarni buzadi va yangi versiyani talab qiladi. Server noma'lum kirish maydonlarini rad etishi mumkin, lekin mijozlar javobdagi noma'lum maydonlarni e'tiborsiz qoldirishi qoidasi API shartnomasining bir qismi bo'lishi kerak."
 task:

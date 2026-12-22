@@ -4,10 +4,10 @@
     {
       "q": "`open(\"report.txt\", \"w\", encoding=\"utf-8\")` mavjud va 5 KB ma'lumotli faylga qo'llandi. Nima bo'ladi?",
       "options": [
-        "Yangi ma'lumot fayl oxiriga qo'shiladi",
-        "FileExistsError ko'tariladi",
-        "Fayl ochilishi bilan tozalanadi, keyin yoziladi",
-        "Fayl faqat o'qish uchun ochiladi"
+        "Yangi ma'lumot mavjud 5 KB ning oxiriga qo'shiladi",
+        "FileExistsError ko'tariladi, eski ma'lumot saqlanadi",
+        "Fayl ochilishida tozalanadi, keyin yoziladi",
+        "Yozish fayl boshidan boshlanib, qolgan qismi turadi"
       ],
       "answer": 2,
       "why": "\"w\" faylni ochishda kesib tashlaydi. Qo'shish uchun \"a\", faqat yangi fayl uchun \"x\" (u holda FileExistsError) ishlatiladi."
@@ -21,10 +21,10 @@
     {
       "q": "UTF-8 da yozilgan kirill matnli fayl Python 3.14 da encoding berilmasdan ochildi. Qaysi gap to'g'ri?",
       "options": [
-        "Python 3 har doim UTF-8 ishlatadi, muammo yo'q",
-        "Natija platformaga bog'liq: locale encoding UTF-8 bo'lmasa, mojibake yoki UnicodeDecodeError bo'lishi mumkin",
-        "Fayl avtomatik binary rejimda ochiladi",
-        "Python encoding'ni fayl ichidan aniqlaydi"
+        "Python 3.14 har doim UTF-8 ishlatadi, shuning uchun muammo chiqmaydi",
+        "Locale encoding UTF-8 bo'lmasa, mojibake yoki xato chiqishi mumkin",
+        "ASCII bo'lmagan bayt uchrasa, fayl binary rejimga o'tadi",
+        "Python fayldagi baytlardan encoding'ni ishonchli aniqlaydi"
       ],
       "answer": 1,
       "why": "3.14 gacha standart encoding locale.getencoding() dan olinadi. Faqat 3.15 da (PEP 686) UTF-8 mode sukut bo'yicha yoqildi."
@@ -43,21 +43,21 @@
     {
       "q": "Nega `csv` moduli bilan ishlatiladigan fayl `newline=\"\"` bilan ochilishi kerak?",
       "options": [
-        "Aks holda fayl binary rejimda ochiladi",
-        "Bu faqat Windows uchun shart, Linux da farqi yo'q",
-        "csv moduli bo'sh qatorlarni o'chirish uchun",
-        "Qo'shtirnoq ichidagi qator uzilishlari to'g'ri o'qilishi va yozishda ortiqcha \\r qo'shilmasligi uchun; csv qator oxirlarini o'zi boshqaradi"
+        "Aks holda fayl binary rejimda ochilib, csv satr o'rniga bytes oladi",
+        "Bu Windows'da yozish uchun xolos, o'qishda hech qanday farqi yo'q",
+        "Shunda csv moduli fayldagi bo'sh qatorlarni o'zi o'chirib yuboradi",
+        "csv qator oxirini o'zi boshqaradi, aks holda u buzilishi mumkin"
       ],
       "answer": 3,
-      "why": "csv hujjati izohiga ko'ra newline='' bo'lmasa ichki qator uzilishlari noto'g'ri talqin qilinadi va \\r\\n platformalarda ortiqcha \\r yoziladi."
+      "why": "csv hujjati izohiga ko'ra newline='' bo'lmasa qo'shtirnoq ichidagi qator uzilishlari noto'g'ri talqin qilinadi va \\r\\n ishlatadigan platformalarda yozishda ortiqcha \\r qo'shiladi."
     },
     {
       "q": "Foydalanuvchi PIN kodi aynan 4 raqam bo'lishini tekshirish kerak. Qaysi chaqiruv to'g'ri?",
       "options": [
-        "re.match(r\"[0-9]{4}\", pin)",
-        "re.search(r\"[0-9]{4}\", pin)",
+        "bool(re.match(r\"[0-9]{4}\", pin))",
+        "bool(re.search(r\"[0-9]{4}\", pin))",
         "re.fullmatch(r\"[0-9]{4}\", pin)",
-        "re.findall(r\"[0-9]\", pin)"
+        "re.findall(r\"[0-9]{4}\", pin) != []"
       ],
       "answer": 2,
       "why": "match faqat boshini, search istalgan qismini tekshiradi: \"12345\" yoki \"1234abc\" ham o'tib ketadi. fullmatch butun satrni talab qiladi."
@@ -71,10 +71,10 @@
     {
       "q": "Naqshda `\\d{9}` ishlatilgan. Foydalanuvchi arab-hind raqamlarida 9 ta raqam kiritdi. Nima bo'ladi?",
       "options": [
-        "Moslik bo'lmaydi, \\d faqat 0-9",
-        "re.error ko'tariladi",
-        "Faqat re.ASCII bo'lganda moslik bor",
-        "Moslik bo'ladi, chunki str naqshlarda \\d istalgan Unicode o'nlik raqamiga mos keladi"
+        "Moslik bo'lmaydi, chunki `\\d` str naqshda ham faqat 0-9 ni oladi",
+        "re.error ko'tariladi: `\\d` ASCII bo'lmagan raqamni o'qiy olmaydi va to'xtaydi",
+        "Moslik re.ASCII flag'i berilganda bo'ladi, sukut bo'yicha yo'q",
+        "Moslik bo'ladi: str naqshda `\\d` Unicode raqamlarini ham qabul qiladi"
       ],
       "answer": 3,
       "why": "re hujjatiga ko'ra Unicode naqshlarda \\d Nd toifasidagi barcha raqamlarni qabul qiladi. Faqat lotin raqamlari uchun [0-9] yoki re.ASCII."
@@ -82,10 +82,10 @@
     {
       "q": "Email tekshiruvi uchun eng to'g'ri yondashuv qaysi?",
       "options": [
-        "Qo'pol regex filtri (bo'shliq, @, domendagi nuqta) va manzilga tasdiqlash xati yuborish",
-        "RFC 5322 ni to'liq qamraydigan regex topish",
-        "Faqat @ belgisi borligini tekshirish va boshqa hech narsa qilmaslik",
-        "Domen ro'yxatini regex ichiga qattiq yozish"
+        "Qo'pol regex filtri va manzilga tasdiqlash xati yuborish",
+        "RFC 5322 ni to'liq qamraydigan regex bilan tekshirish",
+        "@ belgisi borligini tekshirib, manzilni tasdiqlangan deyish",
+        "Ruxsat etilgan domenlar ro'yxatini regex ichiga yozish"
       ],
       "answer": 0,
       "why": "Mukammal email regex yo'q: hatto HTML standarti RFC 5322 ni ataylab soddalashtiradi. Manzil ishlashini faqat tasdiqlash xati ko'rsatadi."

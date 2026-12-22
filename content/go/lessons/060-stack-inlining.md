@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`go build -gcflags=-m=2` quyidagini chiqardi: `can inline clamp with cost 14` va `cannot inline summarize: function too complex: cost 161 exceeds budget 80`. Bundan nima kelib chiqadi?"
     options:
-      - "`summarize` ni inline qilish uchun GOGC ni oshirish kerak"
-      - "`clamp` chaqiruvlari chaqiruvchiga ko'chiriladi (chaqiruv narxi yo'qoladi), `summarize` esa har doim oddiy chaqiruv bo'lib qoladi, chunki narxi 80 byudjetdan katta"
-      - "`summarize` ni `//go:inline` bilan majburlash mumkin"
-      - "Narx 80 dan kichik bo'lgan funksiyalar doim inline qilinadi, istisnosiz"
+      - "`summarize` ni inline qilish uchun GOGC ni oshirib, inline byudjetini kengaytirish kerak"
+      - "`clamp` inline qilishga nomzod, `summarize` esa narxi byudjetdan katta bo'lib, oddiy chaqiriladi"
+      - "`summarize` ni `//go:inline` direktivasi bilan majburan inline qilish mumkin"
+      - "Narxi 80 dan kichik har qanday funksiya har bir chaqiruv joyida istisnosiz inline qilinadi"
     answer: 1
     explain: "Go 1.24.7 inl.go: asosiy byudjet 80. `go:inline` direktivasi yo'q (faqat `go:noinline` bor). Narxi byudjetdan kichik funksiya inline'ga nomzod, lekin qaror boshqa shartlarga ham bog'liq (masalan, 'big function' ichida chegara 20 gacha tushadi), shuning uchun 'istisnosiz' noto'g'ri."
   - q: "Servisda `depth(n *Node)` rekursiyasi sikl hosil qiluvchi kiritishda cheksiz chaqiriladi. Natija?"
     options:
-      - "`recover()` panic'ni ushlaydi va servis ishlashda davom etadi"
-      - "Faqat shu goroutine to'xtaydi, boshqalari ishlayveradi"
-      - "Stack 1 GB gacha o'sadi, so'ng dastur bir necha soniya muzlab, keyin tiklanadi"
-      - "Stack limitdan oshganda runtime `fatal error: stack overflow` bilan butun jarayonni to'xtatadi: bu panic emas, recover ushlamaydi"
+      - "Handler'dagi `recover()` stack overflow panic'ini ushlaydi va servis ishlashda davom etadi"
+      - "Faqat rekursiyaga tushgan goroutine to'xtatiladi, qolgan goroutine'lar esa ishlayveradi"
+      - "Stack 1 GB gacha o'sgach o'sishdan to'xtaydi va goroutine shu joyda abadiy bloklanib qoladi"
+      - "Runtime `fatal error: stack overflow` bilan butun jarayonni to'xtatadi, recover uni ushlamaydi"
     answer: 3
     explain: "stack.go: newsize limitdan oshsa 'goroutine stack exceeds ... limit' chop etiladi va `throw(\"stack overflow\")` chaqiriladi. throw qaytarib bo'lmaydigan xato, butun jarayon tugaydi (darsdagi tajribada chiqish kodi 2). Limit `debug.SetMaxStack` bilan o'zgartiriladi, standart 1 GB (64-bit)."
   - q: "10000 ta goroutine `<-stop` da bloklangan. Go 1.24.7 da ularning stack xotirasi qancha qo'shiladi?"
     options:
-      - "20000 KiB atrofida: har goroutine boshlang'ich 2048 baytli stack oladi (darsdagi o'lchov)"
-      - "80000 KiB: har goroutine 8 KiB oladi"
-      - "Hech narsa: bloklangan goroutine'lar stack'siz saqlanadi"
-      - "10000 KiB: har biriga 1 KiB"
+      - "Taxminan 20000 KiB: har goroutine boshlang'ich 2048 baytli stack oladi"
+      - "Taxminan 80000 KiB: har goroutine OS thread kabi kamida 8 KiB oladi"
+      - "Deyarli nol: bloklangan goroutine'larning stack'i heap'ga ko'chiriladi"
+      - "Taxminan 10000 KiB: har goroutine boshlang'ich 1 KiB stack oladi"
     answer: 0
     explain: "O'lchov: +20000 KiB, ya'ni goroutine boshiga aniq 2048 bayt; `/gc/stack/starting-size:bytes` ham 2048. HACKING.md: user stack kichik (masalan 2K) boshlanadi. Bloklangan goroutine'ning stack'i saqlanadi, chunki uning chaqiruv zanjiri qayta tiklanishi kerak."
   - q: "`buf := make([]float64, n)` (n parametr) Go 1.24.7 da funksiya ichida faqat ishlatiladi. `-gcflags=-m=2` nima deydi va nima uchun?"
     options:
-      - "Stack'da qoladi, chunki buf funksiyadan chiqmaydi"
-      - "Heap'ga qochmaydi, chunki n kichik"
-      - "`escapes to heap`: o'lchami (non-constant size) kompilyatsiya vaqtida noma'lum, shuning uchun backing store heap'dan ajratiladi"
-      - "Xato beradi: o'zgaruvchan o'lchamli make taqiqlangan"
+      - "Stack'da qoladi, chunki `buf` funksiyadan tashqariga chiqmaydi va uni hech kim saqlamaydi"
+      - "Stack'da qoladi, chunki compiler `n` kichik bo'lishini chaqiruv joylaridan biladi"
+      - "`escapes to heap`, chunki uning o'lchami kompilyatsiya vaqtida noma'lum (non-constant size)"
+      - "Kompilyatsiya xatosi: uzunligi o'zgaruvchi bo'lgan `make` funksiya ichida taqiqlangan"
     answer: 2
     explain: "Darsdagi chiqish: `make([]float64, n) escapes to heap ... (non-constant size)`. Shu sababli n=32 da ham AllocsPerRun 1 chiqdi. Doimiy o'lchamli massivga o'tish (`var small [64]float64; small[:n]`) ajratishni yo'qotdi. Go 1.25 va 1.26 da compiler ko'proq holatlarda stack'ni ishlatadi, shuning uchun yangi versiyada natija boshqacha bo'lishi mumkin."
   - q: "Go 1.25 release notes compiler'ning slice backing store'ni stack'ga ko'proq joylashtirishi haqida qanday ogohlantiradi?"
     options:
-      - "Hech qanday ogohlantirish yo'q, optimizatsiya xavfsiz"
-      - "Noto'g'ri `unsafe.Pointer` ishlatilgan kodda xatolar kuchayishi mumkin; muammoni `bisect -compile=variablemake` bilan topish va `-gcflags=all=-d=variablemakehash=n` bilan o'chirish mumkin"
-      - "Barcha slice'lar endi stack'da, heap ajratishlar yo'q"
-      - "Faqat 32-bit platformalarda ishlaydi"
+      - "Ogohlantirish yo'q: optimizatsiya har qanday kodda, jumladan `unsafe` bilan ham xavfsiz"
+      - "Noto'g'ri `unsafe.Pointer` ishlatilgan kodda xatolar kuchayishi mumkin, `bisect` bilan topiladi"
+      - "Barcha slice'lar endi stack'da qoladi, shuning uchun heap'ga tayangan kod buzilishi mumkin"
+      - "Optimizatsiya 32-bit platformalarda stack overflow berishi mumkin, u yerda o'chirish kerak"
     answer: 1
     explain: "go125 notes (Faster slices): o'zgarish noto'g'ri unsafe.Pointer ishlatish ta'sirini kuchaytirishi mumkin; bisect va variablemakehash=n bayrog'i keltirilgan. go126 notes ham xuddi shu bayroqlarni eslatadi. Bu bayroqlarni biz lokal sinay olmadik (Go 1.24.7 da ularning ta'siri yo'q), shuning uchun manba da'vosi sifatida qabul qiling."
   - q: "Goroutine chuqur rekursiyadan keyin tinch holatga o'tdi va tirik qoldi (stack 16 MiB gacha o'sgan edi). GC bilan nima bo'lishi kutiladi?"
     options:
-      - "Stack hech qachon kichraymaydi"
-      - "Stack darhol 2 KiB gacha tushadi"
-      - "Stack faqat goroutine tugaganda bo'shatiladi, GC bilan bog'liq emas"
-      - "GC paytida goroutine stack'ining chorak qismidan kamini ishlatayotgan bo'lsa, stack yarmiga kichraytiriladi (takroriy sikllarda yana)"
+      - "Stack o'lchami o'zgarmaydi, chunki o'sgan stack goroutine tirikligida hech qachon kichraymaydi"
+      - "Birinchi GC'ning o'zidayoq stack 16 MiB dan boshlang'ich 2 KiB gacha tushiriladi"
+      - "GC stack'ga tegmaydi, u rekursiyadan qaytishi bilanoq goroutine'ning o'zida qisqaradi"
+      - "Ishlatilayotgan qism chorakdan kam bo'lsa, GC stack'ni yarmiga kichraytiradi"
     answer: 3
     explain: "stack.go shrinkstack: yangi o'lcham eski o'lchamning yarmi, va u faqat ishlatilayotgan qism joriy hajmning to'rtdan biridan kam bo'lsa bajariladi; minimaldan kichik bo'lmaydi. Darsdagi tajribada GC dan keyin stack xotirasi 17056 KiB dan 4672 KiB gacha tushdi (bu son boshqa bo'shagan stack'larni ham o'z ichiga olishi mumkin, shuning uchun u faqat yo'nalishni ko'rsatadi)."
 task:

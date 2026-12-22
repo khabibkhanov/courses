@@ -22,42 +22,42 @@ quiz:
     explain: "thiserror `Display`ni faqat har bir variantda `#[error(...)]` bo'lsa generatsiya qiladi. Bitta variantda yo'q bo'lsa derive aniq xato beradi. Agar `Display`ni qo'lda yozmoqchi bo'lsangiz, hech bir variantga `#[error]` yozmaysiz va `impl Display`ni o'zingiz berasiz."
   - q: "`#[error(\"{0}\")] Io(#[from] std::io::Error)` va `#[error(transparent)] Io(#[from] std::io::Error)` orasidagi asosiy farq nima?"
     options:
-      - "Farq yo'q, ikkalasi bir xil kod beradi"
-      - "`transparent` `From` implementatsiyasini o'chiradi"
-      - "`{0}` faqat tuple variantlarda ishlaydi, `transparent` esa struct variantlarda"
-      - "`transparent` Display va source()ni to'liq ichki xatoga uzatadi: tashqi xato zanjirga qo'shimcha qatlam qo'shmaydi"
+      - "Farq yo'q: ikkalasi ham `Display` va `source()` uchun aynan bir xil kod yaratadi"
+      - "`transparent` `#[from]` yaratadigan `From` implementatsiyasini o'chirib qo'yadi"
+      - "`{0}` faqat tuple variantda, `transparent` esa faqat nomli maydonli variantda ishlaydi"
+      - "`transparent` `Display` va `source()`ni to'g'ridan-to'g'ri ichki xatoga uzatadi"
     answer: 3
     explain: "`transparent` tashqi variantni ko'rinmas qiladi: Display ham, source() ham ichki xatonikidek. `#[error(\"{0}\")]` esa Display'ni ichkidan oladi, lekin `#[from]` tufayli source() ichki xatoni qaytaradi, ya'ni zanjirda bir xil matn ikki marta chiqadi."
   - q: "`fn run() -> anyhow::Result<()> { load_config()?; Ok(()) }` da `load_config` `Result<Config, ConfigError>` qaytaradi (`ConfigError` thiserror bilan yozilgan). Nima uchun `?` ishlaydi?"
     options:
-      - "`ConfigError: std::error::Error + Send + Sync + 'static`, va anyhow ixtiyoriy shunday xatodan `From` orqali `anyhow::Error` yasaydi"
-      - "`anyhow` har qanday tipni, hatto Error bo'lmaganini ham qabul qiladi"
-      - "`?` thiserror makrosi bilan o'zaro bog'langan"
-      - "Ishlamaydi: ConfigError `anyhow::Error`ga `From` yozmaguncha"
+      - "`ConfigError` `Error + Send + Sync + 'static`, anyhow bundayidan `From` beradi"
+      - "`anyhow::Error` istalgan tipdan, hatto `Error` bo'lmaganidan ham `From` orqali yasaladi"
+      - "`thiserror` derive'i `ConfigError` uchun `anyhow::Error`ga maxsus `From` yozib qo'yadi"
+      - "Ishlamaydi: avval `impl From<ConfigError> for anyhow::Error` blokini qo'lda yozish kerak"
     answer: 0
     explain: "anyhow `impl<E: std::error::Error + Send + Sync + 'static> From<E> for anyhow::Error` beradi. Shuning uchun C-GOOD-ERR (Error + Send + Sync) talabi muhim: shu shartlarni bajarmagan tip `anyhow::Result` ichida `?` bilan ishlamaydi."
   - q: "`anyhow::Result<u32>` qaytaradigan `load()` ni kutubxona funksiyasi `fn start() -> Result<(), StartupError>` ichida `load()?` deb chaqirsak nima bo'ladi?"
     options:
-      - "Kompilyatsiya bo'ladi: `anyhow::Error` har qanday xatoga aylanadi"
-      - "Kompilyatsiya bo'ladi, lekin `StartupError` run vaqtida `None` bo'ladi"
-      - "E0277: `StartupError: From<anyhow::Error>` yo'q; anyhow'dan aniq tipga qaytib bo'lmaydi"
-      - "E0308: `anyhow::Result` bilan `Result` tiplari mos emas"
+      - "Kompilyatsiya bo'ladi: `anyhow::Error` istalgan xato tipiga o'zi aylanadi"
+      - "Kompilyatsiya bo'ladi: xato `source()` sifatida `StartupError` ichiga o'raladi"
+      - "E0277: `StartupError: From<anyhow::Error>` yo'q, `?` uni avtomatik o'gira olmaydi"
+      - "E0308: `anyhow::Result` alohida enum, uni oddiy `Result` ichida ochib bo'lmaydi"
     answer: 2
     explain: "anyhow xato tipini yo'qotadi (type erasure): ichidagi aniq tip faqat `downcast_ref` bilan topiladi. `anyhow::Error` o'zi `std::error::Error`ni implementatsiya qilmaydi, shuning uchun uni kutubxonaning aniq xato tipiga avtomatik aylantirish yo'q. Shu sababli anyhow ilovaning yuqori qatlamida, kutubxona API'sida emas."
   - q: "`with_context(|| format!(\"...\"))` va `context(\"...\")` orasida qaysi holatda birinchisi afzal?"
     options:
-      - "Kontekst matni statik literal bo'lsa"
-      - "Kontekst matni format! bilan hisoblanadigan (allocation qiladigan) bo'lsa: closure faqat xato bo'lganda chaqiriladi"
-      - "Hech qachon: ikkalasi bir xil"
-      - "Faqat `Option` ustida"
+      - "Matn statik literal bo'lsa: closure literal'ni binary'ga joylab, tezroq ishlaydi"
+      - "Matn `format!` bilan qurilsa: closure faqat xatoda chaqiriladi"
+      - "Hech qachon: compiler ikkalasida ham matnni faqat `Err` bo'lganda quradigan qiladi"
+      - "Faqat `Option` ustida: `Result` uchun `with_context` metodi yo'q"
     answer: 1
     explain: "`context(x)` argumentni har doim, hatto muvaffaqiyatda ham tayyorlaydi. `with_context(|| ...)` closure'ni faqat `Err` bo'lganda chaqiradi, shuning uchun `format!` kabi qimmat matn muvaffaqiyatli yo'lda hisoblanmaydi. Statik literal uchun `context` yetarli."
   - q: "Servisingizdagi `ConfigError::Parse` ni `anyhow::Error` ichidan tekshirish kerak (qatorga qarab qaror qilish uchun). Nima qilasiz?"
     options:
-      - "`err.to_string()` ni `contains(\"qatorda\")` bilan tekshiraman"
-      - "`match err { ConfigError::Parse { .. } => ... }`"
-      - "`err.downcast_ref::<ConfigError>()` va qaytgan `Option<&ConfigError>` ustida `match`"
-      - "`err as ConfigError`"
+      - "`err.to_string().contains(\"qatorda\")` bilan xabar matnini tekshiraman"
+      - "`match err { ConfigError::Parse { .. } => .. }` deb to'g'ridan yozaman"
+      - "`err.downcast_ref::<ConfigError>()` natijasi ustida `match` ishlataman"
+      - "`err as ConfigError` bilan asl tipga o'girib, keyin variantni ajrataman"
     answer: 2
     explain: "anyhow xatolarni run vaqtida tur bo'yicha tekshirishga `downcast_ref` (va `downcast_mut`, `downcast`) bilan imkon beradi. Matn qidirish mo'rt, to'g'ridan-to'g'ri `match` va `as` esa tip yo'qolgani uchun ishlamaydi. Ko'p downcast kerak bo'lsa, bu belgi: shu joyda aniq xato tipi kerak, anyhow emas."
 task:

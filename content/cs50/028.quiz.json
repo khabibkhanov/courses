@@ -10,10 +10,10 @@
     {
       "q": "C dagi `while` sikli mashina darajasida asosan nimaga aylanadi?",
       "options": [
-        "Protsessorning maxsus `while` buyrug'iga",
-        "Har aylanish uchun alohida funksiya chaqiruviga",
-        "Solishtirish va shartli sakrash buyruqlariga (masalan `cmp` va `jg`/`jmp`)",
-        "Faqat stack'ka push va pop buyruqlariga"
+        "Protsessorning shu sikl uchun maxsus `while` buyrug'iga",
+        "Har bir aylanish uchun alohida funksiya chaqiruviga",
+        "Solishtirish va shartli sakrash (`cmp`, `jg`) buyruqlariga",
+        "Har aylanishda stack'ka push va pop buyruqlari ketma-ketligiga"
       ],
       "answer": 2,
       "why": "Protsessorda sikl tushunchasi yo'q: shart solishtirilib flag'lar o'rnatiladi va shartli sakrash program counter'ni orqaga yoki oldinga o'zgartiradi."
@@ -49,10 +49,10 @@
     {
       "q": "Benchmark'da `long long s = sum_loop(n);` dan keyin `s` hech qayerda ishlatilmaydi va kod `-O2` bilan kompilyatsiya qilinadi. Eng ehtimolli natija qanday?",
       "options": [
-        "O'lchangan vaqt -O0 dagidan biroz kam bo'ladi",
-        "Kompilyator xato beradi",
-        "Dastur UBSan xabari bilan to'xtaydi",
-        "Hisob dead code elimination bilan olib tashlanadi va deyarli nol vaqt o'lchanadi"
+        "Vaqt -O0 dagidan biroz kam chiqadi, chunki sikl to'liq bajariladi",
+        "Kompilyator `s` ishlatilmagani uchun kompilyatsiya xatosini beradi",
+        "Dastur natija ishlatilmagani haqida UBSan xabari bilan to'xtaydi",
+        "Hisob dead code sifatida olib tashlanib, deyarli nol vaqt chiqadi"
       ],
       "answer": 3,
       "why": "Natijasi kuzatilmaydigan hisobni as-if qoidasi bo'yicha olib tashlash mumkin. Benchmark'da natija doim ishlatilishi kerak."
@@ -60,10 +60,10 @@
     {
       "q": "`int bigger(int x) { return x + 1 > x; }` `-O2` da `movl $1, %eax` ga, `unsigned` versiyasi esa `x != UINT_MAX` tekshiruviga aylandi. Farqning sababi nima?",
       "options": [
-        "Protsessor signed qo'shishni boshqacha bajaradi va hech qachon aylanmaydi",
-        "Signed overflow UB, shuning uchun kompilyator u bo'lmaydi deb faraz qiladi; unsigned overflow esa modul 2^32 bo'yicha aniqlangan",
-        "Unsigned sonlar uchun optimizatsiya o'chirilgan",
-        "-O2 da int 64 bitga kengayadi"
+        "Protsessor signed qo'shishda aylantirmaydi, unsigned qo'shishda aylantiradi",
+        "Signed overflow UB, unsigned esa modul 2^32 bo'yicha aniq belgilangan qoida",
+        "Unsigned sonlar uchun `-O2` optimizatsiyasining bu qismi o'chirilgan",
+        "`-O2` da int 64 bitga kengayadi, unsigned int esa 32 bitligicha qoladi"
       ],
       "answer": 1,
       "why": "-O0 da ikkalasida bir xil `addl` ishlatiladi. Farq C qoidalarida: UB yo'q degan farazga faqat signed holatda huquq bor."
@@ -71,10 +71,10 @@
     {
       "q": "`-O0` dagi rekursiv `factorial` har chaqiruvda `pushq %rbp`, `movq %rsp, %rbp`, `subq $16, %rsp` qiladi. `subq` nima uchun kerak?",
       "options": [
-        "Lokal o'zgaruvchilar (n nusxasi, spill qilingan qiymat) uchun stack'da joy ajratish",
-        "n dan 16 ni ayirish",
-        "Qaytish manzilini o'chirish",
-        "Heap'dan 16 bayt so'rash"
+        "Stack'da lokal qiymatlar (masalan, n nusxasi) uchun joy ajratish",
+        "n dan 16 ni ayirib, keyingi chaqiruv argumentini tayyorlash",
+        "Oldingi chaqiruvning qaytish manzilini stack'dan o'chirish",
+        "Heap'dan lokal o'zgaruvchilar uchun 16 bayt joy so'rash"
       ],
       "answer": 0,
       "why": "Stack pastga o'sadi, shuning uchun rsp dan ayirish frame ichida lokal kataklarga joy ochadi; oxirida `addq $16, %rsp` uni qaytaradi."
@@ -88,10 +88,10 @@
     {
       "q": "Brauzerdagi `c run` blokida 20 million aylanishli sikl vaqtini o'lchadingiz va lokal `-O2` dan ancha sekin chiqdi. Eng to'g'ri izoh qaysi?",
       "options": [
-        "WebAssembly har doim mashina kodidan 1000 baravar sekin",
-        "Brauzer muhiti ham -O2 ishlatadi, lekin clock() noto'g'ri",
-        "Brauzer muhiti -O0 va sanitizer'lar bilan kompilyatsiya qiladi, -O2 esa siklni butunlay formulaga almashtirishi mumkin",
-        "Brauzerda long long 32-bitli"
+        "WebAssembly istalgan siklda mashina kodidan roppa-rosa 1000 baravar sekin",
+        "Brauzer muhiti ham -O2 ishlatadi, lekin clock() vaqtni ancha oshirib ko'rsatadi",
+        "Brauzerda -O0 va sanitizer'lar yoqilgan, -O2 esa siklni formulaga aylantirishi mumkin",
+        "Brauzerda long long 32-bitli, shuning uchun har qo'shish ikki marta bajariladi"
       ],
       "answer": 2,
       "why": "Brauzerda optimizatsiya o'chirilgan va xotira/UB tekshiruvlari qo'shilgan; lokal -O2 esa sum_loop ni yopiq formulaga aylantiradi."

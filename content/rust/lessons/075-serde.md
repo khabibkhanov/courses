@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Struct'da `device_id: u32` maydoni bor, `rename_all` atributi yo'q. Qurilma `{\"deviceId\": 7, \"lat\": 1.0}` yuboradi. `serde_json::from_str` nima qaytaradi?"
     options:
-      - "Ok: serde `deviceId` ni `device_id` ga o'zi moslaydi"
-      - "Ok, lekin `device_id` 0 bo'ladi (u32 default qiymati)"
-      - "Err: `missing field `device_id``, chunki `deviceId` kaliti noma'lum maydon sifatida e'tiborsiz qoldiriladi"
-      - "Err: `unknown field `deviceId``, chunki derive default holatda noma'lum maydonlarni rad etadi"
+      - "Ok: serde `camelCase` kalit `deviceId` ni `device_id` maydoniga o'zi moslab oladi"
+      - "Ok, lekin `device_id` 0 bo'lib qoladi, chunki yo'q maydonga `u32` default qiymati beriladi"
+      - "Err: `missing field`, chunki `deviceId` noma'lum kalit sifatida jimgina e'tiborsiz qoldiriladi"
+      - "Err: `unknown field`, chunki derive default holatda noma'lum kalitlarni darhol rad etadi"
     answer: 2
-    explain: "Default holatda serde noma'lum kalitlarni jimgina tashlab yuboradi (rad etish uchun `deny_unknown_fields` kerak). Kerakli `device_id` esa topilmaydi, shuning uchun `missing field` xatosi chiqadi. Nom moslash faqat `rename` yoki `rename_all` bilan aniq yoziladi."
+    explain: "Default holatda serde noma'lum kalitlarni jimgina tashlab yuboradi (rad etish uchun `deny_unknown_fields` kerak). Kerakli `device_id` esa topilmaydi, shuning uchun ``missing field `device_id` `` xatosi chiqadi. Nom moslash faqat `rename` yoki `rename_all` bilan aniq yoziladi."
   - q: "`fuel_level: Option<f32>` maydoni JSON'da umuman yo'q. Maydonda hech qanday serde atributi berilmagan. Natija qanday?"
     options:
-      - "`missing field` xatosi: Option uchun ham `#[serde(default)]` majburiy"
-      - "`fuel_level` `None` bo'ladi: derive `Option<T>` maydonlari yo'qligini xato deb hisoblamaydi"
-      - "`fuel_level` `Some(0.0)` bo'ladi"
-      - "Faqat `deny_unknown_fields` yoqilgan bo'lsa `None` bo'ladi"
+      - "`missing field` xatosi: `#[serde(default)]` majburiy"
+      - "`None` bo'ladi: derive yo'q `Option<T>` maydonini xato demaydi"
+      - "`Some(0.0)` bo'ladi: yo'q maydonga `f32` default qiymati qo'yiladi"
+      - "Xato chiqadi: `None` faqat `deny_unknown_fields` bilan olinadi"
     answer: 1
     explain: "Derive makrosi `Option<T>` maydonlarini alohida qayta ishlaydi: kalit yo'q bo'lsa `None`. Boshqa tiplar uchun (masalan `Vec<String>`) yo'q maydonni qabul qilish uchun `#[serde(default)]` kerak."
   - q: "Quyidagi JSON uchun qaysi enum ko'rinishi mos? `{\"type\":\"alarm\",\"code\":\"E42\"}`"
@@ -38,28 +38,28 @@ quiz:
     explain: "Tag maydoni boshqa maydonlar bilan bir xil darajada turgan shakl internally tagged deyiladi. Externally tagged variant nomini tashqi kalit qiladi, adjacently tagged tag va ma'lumotni ikki alohida kalitga ajratadi (`{\"t\":..., \"c\":...}`), untagged esa tag'ni umuman yozmaydi."
   - q: "`#[serde(untagged)]` enum'ga mos kelmaydigan JSON berildi. Xato xabari qanday bo'ladi va nega?"
     options:
-      - "`data did not match any variant of untagged enum Payload`: serde variantlarni ketma-ket sinaydi va har birining aniq xatosini yo'qotadi"
-      - "Kompilyatsiya xatosi: untagged enum faqat bitta variantdan iborat bo'lishi mumkin"
-      - "Panic: untagged enum noma'lum shaklda `unreachable!` chaqiradi"
-      - "Aniq variant va maydon ko'rsatilgan batafsil xato, chunki serde eng yaqin variantni topadi"
+      - "Umumiy `did not match any variant` xabari: har variantning aniq xatosi yo'qoladi"
+      - "Kompilyatsiya xatosi: serde variantlar JSON'ga mos kelishini build paytida tekshiradi"
+      - "Panic: untagged enum noma'lum shaklni uchratsa `unreachable!` ishlaydi"
+      - "Aniq variant va maydon ko'rsatiladi, chunki serde eng yaqin mos variantni tanlaydi"
     answer: 0
-    explain: "Untagged'da serde ma'lumotni buferga oladi va variantlarni tartib bilan sinaydi; hammasi muvaffaqiyatsiz bo'lsa, umumiy xabar chiqadi. Shu sabab xato diagnostikasi yomonlashadi va sekinroq ishlaydi. Imkon bo'lsa tag'li ko'rinish afzal."
+    explain: "Untagged'da serde ma'lumotni buferga oladi va variantlarni tartib bilan sinaydi; hammasi muvaffaqiyatsiz bo'lsa, umumiy xabar chiqadi: `data did not match any variant of untagged enum Payload`. Shu sabab xato diagnostikasi yomonlashadi va sekinroq ishlaydi. Imkon bo'lsa tag'li ko'rinish afzal."
   - q: "`struct Latitude(f64)` ga `#[serde(try_from = \"f64\")]` qo'yildi va `TryFrom<f64>` -90..=90 ni tekshiradi. `{\"lat\": 141.3}` kelsa nima bo'ladi?"
     options:
-      - "`Latitude(141.3)` yaratiladi, tekshiruv faqat `TryFrom::try_from`ni qo'lda chaqirganda ishlaydi"
-      - "Dastur panic qiladi"
-      - "Deserializatsiya xato bilan tugaydi, xabarda `TryFrom` xato matni bor; noto'g'ri `Latitude` hech qachon yaratilmaydi"
-      - "serde qiymatni avtomatik 90.0 ga qirqadi"
+      - "`Latitude(141.3)` yaratiladi: tekshiruv `try_from` qo'lda chaqirilgandagina ishlaydi"
+      - "Dastur panic qiladi, chunki serde `TryFrom` qaytargan `Err` ni ichkarida `unwrap` qiladi"
+      - "Deserializatsiya `TryFrom` xato matni bilan `Err` beradi, noto'g'ri `Latitude` yaratilmaydi"
+      - "serde `Err` ni ko'rib, qiymatni oraliq chegarasiga, ya'ni `Latitude(90.0)` ga qirqadi"
     answer: 2
     explain: "`try_from` atributi serde'ga avval `f64` ni o'qishni, keyin `TryFrom` chaqirishni aytadi. `Err` esa deserializatsiya xatosiga aylanadi va joyi (qator, ustun) bilan qaytadi. Bu 'parse, don't validate' yondashuvi: tip o'zi to'g'ri qiymatni kafolatlaydi."
   - q: "`fn parse<T: DeserializeOwned>(raw: &str) -> T` funksiyasini `struct Note<'a> { text: &'a str }` bilan chaqirish nega kompilyatsiya bo'lmaydi?"
     options:
-      - "`&str` maydonli struct'ga `Deserialize` derive qilib bo'lmaydi"
-      - "`DeserializeOwned` har qanday kirish lifetime'i uchun `Deserialize<'de>` ni talab qiladi, `Note<'a>` esa faqat aniq bir lifetime uchun; u kirish matnidan qarz oladi"
-      - "serde_json faqat `String` maydonlarni qo'llaydi"
-      - "`parse` funksiyasi `async` bo'lishi kerak"
+      - "`&str` maydonli struct'ga `Deserialize` derive qilib bo'lmaydi, chunki serde qarz olmaydi"
+      - "`DeserializeOwned` qarz olmaslikni talab qiladi, `Note<'a>` esa kirishdan qarz oladi"
+      - "serde_json matn maydonlari uchun faqat `String` ni qo'llaydi, `&str` uchun impl yo'q"
+      - "`Note<'a>` dagi `'a` funksiyada `'static` bo'lishi shart, literal berilsa kompilyatsiya bo'ladi"
     answer: 1
-    explain: "`Note<'a>` `Deserialize<'a>` ni amalga oshiradi va kirish matnidan qarz oladi. `DeserializeOwned` esa `for<'de> Deserialize<'de>` ga teng: ma'lumot kirish bufferiga bog'liq bo'lmasligi shart. Yechim: `String`/`Cow` maydonlar yoki chaqiruvchi bufferni tirik ushlab turadigan `Deserialize<'a>` bound."
+    explain: "`Note<'a>` faqat aniq bir lifetime uchun `Deserialize<'a>` ni amalga oshiradi va kirish matnidan qarz oladi. `DeserializeOwned` esa `for<'de> Deserialize<'de>` ga teng: ma'lumot kirish bufferiga bog'liq bo'lmasligi shart. Yechim: `String`/`Cow` maydonlar yoki chaqiruvchi bufferni tirik ushlab turadigan `Deserialize<'a>` bound."
 task:
   title: "Tekis JSON xabarini enum'ga o'qing"
   prompt: |

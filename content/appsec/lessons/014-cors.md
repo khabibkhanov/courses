@@ -18,18 +18,18 @@ sources:
 quiz:
   - q: "API `Access-Control-Allow-Origin: *` qaytaradi va ma'lumot cookie bilan himoyalangan. Tashqi sahifadan `fetch(url, {credentials: 'include'})` chaqirildi. Natija?"
     options:
-      - "Brauzer javobni skriptga beradi, chunki * hammaga ruxsat"
-      - "Brauzer javobni skriptga bermaydi: credentials bilan wildcard qabul qilinmaydi"
-      - "Server 403 qaytaradi"
-      - "Cookie yuboriladi, lekin javob bo'sh keladi"
+      - "Brauzer javobni skriptga beradi, chunki `*` har qanday origin'ga ruxsat"
+      - "Brauzer javobni skriptga bermaydi: `*` credentials bilan yaroqsiz"
+      - "Server 403 qaytaradi, chunki `*` bilan cookie yuborib bo'lmaydi"
+      - "Brauzer cookie'ni yuboradi, server esa bo'sh javob qaytaradi"
     answer: 1
     explain: "Fetch Standard credentials bilan so'rov uchun `*` ni yaroqsiz deb hisoblaydi: aniq origin va `Access-Control-Allow-Credentials: true` kerak. Shuning uchun wildcard cookie ishlatadigan ma'lumotni ochmaydi. Xavfli sozlama aynan shu cheklovni aylanib o'tish: kelgan Origin'ni aks ettirish."
   - q: "Quyidagi middleware nima uchun xavfli?\n\n```ts\nres.setHeader(\"Access-Control-Allow-Origin\", req.headers.origin);\nres.setHeader(\"Access-Control-Allow-Credentials\", \"true\");\n```"
     options:
-      - "Origin header'i har doim bo'sh bo'ladi"
-      - "Hech narsa xavfli emas: brauzer cheklaydi"
-      - "Har qanday sayt foydalanuvchi cookie'si bilan javobni o'qiy oladi"
-      - "Faqat GET so'rovlarga ta'sir qiladi"
+      - "`Origin` header'i so'rovda bo'sh keladi va CORS ishlamay qoladi"
+      - "Xavfli emas: brauzer credentials'li javobni baribir o'zi to'sadi"
+      - "Istalgan sayt foydalanuvchining cookie'si bilan javobni o'qiy oladi"
+      - "Xavf GET so'rovlarida, POST'ga bu header'lar ta'sir qilmaydi"
     answer: 2
     explain: "Origin aks ettirilsa, har qanday hujumchi sahifasi ruxsat oladi, credentials esa foydalanuvchi cookie'sini qo'shadi. Natija: boshqa saytdan autentifikatsiya qilingan javobni o'qish. Cheklov brauzerda emas, server siyosatida bo'lishi kerak."
   - q: "Qaysi so'rov preflight (OPTIONS) talab qiladi?"
@@ -42,26 +42,26 @@ quiz:
     explain: "CORS-safelisted Content-Type qiymatlari: application/x-www-form-urlencoded, multipart/form-data, text/plain. `application/json` bu ro'yxatda yo'q, shuning uchun preflight yuboriladi. Qolgan uchtasi oddiy (simple) so'rov."
   - q: "CORS siyosatiga ko'ra tashqi sahifadan `POST` form (simple so'rov) yuborildi, server CORS ruxsat bermagan. Nima bo'ladi?"
     options:
-      - "So'rov serverga yetib boradi va bajariladi; brauzer faqat javobni skriptga bermaydi"
-      - "Brauzer so'rovni yubormaydi"
-      - "Server avtomatik rad etadi"
-      - "Preflight yuboriladi va rad etiladi"
+      - "So'rov serverda bajariladi, brauzer faqat javobni skriptga bermaydi"
+      - "Brauzer CORS ruxsati yo'qligini bilib, so'rovni yubormaydi"
+      - "Server CORS qoidasiga ko'ra so'rovni avtomatik rad etadi"
+      - "Avval preflight ketadi, u rad etilgach `POST` yuborilmaydi"
     answer: 0
     explain: "Simple so'rovda preflight yo'q: so'rov yuboriladi, CORS faqat javobni o'qishni boshqaradi. Shuning uchun CORS CSRF himoyasi emas. Yon ta'sirli POST ni CSRF token yoki SameSite/Fetch Metadata bilan himoya qilish kerak."
   - q: "Server `Access-Control-Allow-Origin` ni so'rovdagi Origin'ga qarab o'zgartiradi (ruxsat ro'yxatidan). Nega `Vary: Origin` kerak?"
     options:
-      - "Brauzer uni talab qiladi, aks holda xato beradi"
-      - "Preflight natijasini saqlash uchun"
-      - "Cookie yuborilishi uchun"
-      - "Oraliq cache bir origin uchun saqlangan javobni boshqa origin'ga bermasligi uchun"
+      - "Brauzer `Vary` bo'lmagan CORS javobini xato deb rad etadi"
+      - "Preflight natijasi brauzerda uzoqroq saqlanishi uchun"
+      - "Cross-origin so'rovga cookie qo'shilishiga ruxsat uchun"
+      - "Cache bir origin javobini boshqasiga bermasligi uchun"
     answer: 3
     explain: "Javob Origin'ga bog'liq bo'lsa, CDN yoki brauzer cache'i bir origin uchun saqlangan javobni boshqasiga berishi mumkin (noto'g'ri ACAO bilan). Vary: Origin cache kalitiga Origin'ni qo'shadi (21-dars). Brauzer uni talab qilmaydi, lekin cache xatosi real."
   - q: "Ruxsat ro'yxatiga `null` origin'ni qo'shish nega xavfli?"
     options:
-      - "Sandbox iframe va ba'zi boshqa begona kontekstlar `Origin: null` yuboradi, ya'ni hujumchi shu qiymatni ishlab chiqara oladi"
-      - "`null` qiymati brauzerlarda mavjud emas"
-      - "Server `null` ni o'qiy olmaydi"
-      - "Faqat HTTP'da muammo"
+      - "Sandbox iframe `Origin: null` yuboradi, hujumchi uni yarata oladi"
+      - "`null` brauzerlar yubormaydigan qiymat, ro'yxatda u ortiqcha joy egallaydi"
+      - "Server `null` ni satr sifatida o'qiy olmay, tekshiruvda xato beradi"
+      - "Muammo HTTP'da: HTTPS'dagi kontekstlar `null` yubora olmaydi"
     answer: 0
     explain: "Opaque origin'li kontekstlar (sandbox iframe va h.k.) `null` yuboradi; hujumchi shunday kontekst yaratib `null` ruxsatidan foydalanadi. Boshqa variantlar mexanizmga mos kelmaydi."
 task:

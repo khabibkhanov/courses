@@ -27,10 +27,10 @@
     {
       "q": "CSS faylda avval `.warn { color: orange; }`, keyin `.error { color: red; }` yozilgan. HTML: `<p class=\"error warn\">`. Matn qanday rangda?",
       "options": [
-        "To'q sariq, chunki HTML da `warn` oxirgi",
-        "Qizil, chunki specificity teng va CSS faylda `.error` keyin yozilgan",
-        "Qizil, chunki HTML da `error` birinchi",
-        "Brauzerga bog'liq"
+        "To'q sariq, chunki HTML dagi `class` atributida `warn` oxirgi turibdi",
+        "Qizil: specificity teng, CSS faylda esa `.error` keyin yozilgan",
+        "Qizil, chunki HTML dagi `class` atributida `error` birinchi turibdi",
+        "Brauzerga bog'liq, chunki ikki selektorning specificity qiymati teng"
       ],
       "answer": 1,
       "why": "Ikkala selektor (0,1,0). Teng bo'lganda CSS dagi yozilish tartibi hal qiladi; `class` atributidagi tartib ahamiyatsiz."
@@ -66,10 +66,10 @@
     {
       "q": "`.row { display: flex; flex-direction: column; justify-content: center; }`. Elementlar qaysi yo'nalishda markazlashadi?",
       "options": [
-        "Gorizontal",
-        "Vertikal, chunki `column` da asosiy o'q vertikal va `justify-content` asosiy o'q bo'ylab ishlaydi",
-        "Ikkala yo'nalishda",
-        "Hech qaysi: `justify-content` faqat `row` da ishlaydi"
+        "Gorizontal, chunki `justify-content` istalgan yo'nalishda gorizontal ishlaydi",
+        "Vertikal, chunki `column` yo'nalishida asosiy o'q vertikal bo'ladi",
+        "Ikkala yo'nalishda, chunki `center` ikkala o'qqa ham qo'llanadi",
+        "Hech qaysi yo'nalishda: `justify-content` faqat `row` da ishlaydi"
       ],
       "answer": 1,
       "why": "`justify-content` doim asosiy o'q bo'ylab ishlaydi; `flex-direction: column` asosiy o'qni vertikal qiladi."
@@ -83,10 +83,10 @@
     {
       "q": "Oq fonda `#777777` matnning kontrasti 4.48:1. WCAG 2.2 AA bo'yicha bu rang qaysi matn uchun yaroqli?",
       "options": [
-        "Faqat katta matn uchun (18pt yoki 14pt qalin): talab 3:1",
-        "Har qanday matn uchun, chunki 4.48 yaxlitlansa 4.5",
-        "Hech qanday matn uchun",
-        "Faqat havolalar uchun"
+        "Faqat katta matn (18pt yoki 14pt qalin) uchun: 3:1",
+        "Har qanday matn uchun: 4.48 yaxlitlansa 4.5 bo'ladi",
+        "Hech qanday matn uchun: 4.5 dan past rang o'tmaydi",
+        "Faqat havolalar uchun: ularga 3:1 kontrast yetadi"
       ],
       "answer": 0,
       "why": "Oddiy matnga kamida 4.5:1 kerak, yaxlitlash qilinmaydi. 4.48 >= 3, shuning uchun faqat katta matn uchun yetarli."

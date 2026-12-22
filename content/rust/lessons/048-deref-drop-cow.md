@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "`fn shout(text: &str)` va `let owned = String::from(\"ab\");` bor. `shout(&owned)` nega ishlaydi?"
     options:
-      - "Compiler String'ni avtomatik klonlaydi"
-      - "&String va &str bir xil tip"
-      - "Deref coercion: String: Deref<Target = str>, shuning uchun &String funksiya argumentida &str ga avtomatik aylanadi, nusxa olinmaydi"
-      - "shout generic bo'lgani uchun"
+      - "Compiler String'ni yashirincha klonlab, klondan &str yasaydi"
+      - "&String va &str bir xil tipning ikki xil yozilishi, xolos"
+      - "Deref coercion: &String nusxasiz, avtomatik &str ga aylanadi"
+      - "shout aslida generic bo'lib, istalgan reference tipini qabul qiladi"
     answer: 2
     explain: "Compiler &T ni &U ga o'zgartiradi, agar T: Deref<Target = U> bo'lsa. String uchun Target = str. Bu faqat reference'lar uchun ishlaydi va nusxa yo'q: &String va &str bir xil heap baytlarga ishora qiladi. Zanjir ham ishlaydi: &Box<String> -> &String -> &str."
   - q: "Quyidagi kod qanday tartibda chop etadi? `let _a = Probe(\"a\"); let _b = Probe(\"b\");` (Probe Drop'da nomini chop etadi) blok oxirida."
     options:
-      - "a, keyin b (e'lon tartibi)"
-      - "Tartib aniqlanmagan"
-      - "Faqat oxirgisi (b) drop qilinadi"
-      - "b, keyin a: lokal o'zgaruvchilar e'lon qilinganiga teskari tartibda drop qilinadi"
+      - "a, keyin b: drop e'lon qilingan tartibda, navbat kabi ketadi"
+      - "Tartib aniqlanmagan: compiler uni har build'da o'zicha tanlaydi"
+      - "Faqat b drop qilinadi: a undan oldin e'lon qilingani uchun qoladi"
+      - "b, keyin a: lokal o'zgaruvchilar e'longa teskari tartibda drop bo'ladi"
     answer: 3
     explain: "Reference: drop scope'idagi o'zgaruvchilar e'lon tartibiga teskari tartibda drop qilinadi (stack kabi). Struct maydonlari esa e'lon tartibida, Vec elementlari ham ketma-ket (birinchisidan boshlab). Bu RAII'da bog'liqliklar to'g'ri tartibda yopilishini ta'minlaydi."
   - q: "`let _ = make_guard();` va `let _guard = make_guard();` ning farqi nima?"
     options:
-      - "Farqi yo'q"
-      - "`let _ = ...` qiymatni darhol drop qiladi (hech narsaga bog'lanmaydi); `let _guard = ...` qiymatni blok oxirigacha ushlab turadi"
-      - "Birinchisi kompilyatsiya bo'lmaydi"
-      - "Ikkinchisi darhol drop qiladi"
+      - "Farqi yo'q: ikkalasi ham qiymatni blok oxirigacha ushlab turadi"
+      - "`_` qiymatni darhol drop qiladi, `_guard` blok oxirigacha saqlaydi"
+      - "Birinchisi kompilyatsiya bo'lmaydi: `_` ga guard tipini bog'lab bo'lmaydi"
+      - "Ikkinchisi darhol drop qiladi, chunki `_guard` nomi ishlatilmagan"
     answer: 1
     explain: "`_` pattern'i hech narsaga bog'lanmaydi, shuning uchun ifoda natijasi (vaqtinchalik qiymat) statement oxirida drop bo'ladi. `_guard` oddiy o'zgaruvchi (faqat 'ishlatilmagan' ogohlantirishini o'chiradi), shuning uchun blok oxirigacha yashaydi. Lock guard va log guard'lar bilan bu muhim xato manbai."
   - q: "`g.drop();` (g: Guard, Guard: Drop) nega E0040 beradi va qanday to'g'ri chaqiriladi?"
     options:
-      - "Drop::drop ni qo'lda chaqirish taqiqlangan, chunki qiymat keyin yana avtomatik drop bo'lib, ikki marta ishlab ketardi; erta drop uchun `drop(g)` (std::mem::drop) ishlatiladi: u qiymatni ko'chirib oladi"
-      - "drop private metod"
-      - "g mut bo'lishi kerak"
-      - "Guard Clone bo'lishi kerak"
+      - "Qo'lda chaqiruv ikki marta drop'ga olib kelardi; `drop(g)` chaqiriladi"
+      - "drop private metod; uni faqat o'z moduli ichidan chaqirish mumkin"
+      - "drop `&mut self` oladi, shuning uchun `g` ni `let mut` qilish kifoya"
+      - "Guard Clone emas; avval clone qilib, `g.clone().drop()` chaqiriladi"
     answer: 0
-    explain: "Drop::drop(&mut self) faqat compiler tomonidan chaqiriladi. std::mem::drop(x) esa oddiy funksiya: argumentni qiymat sifatida oladi (egalik ko'chadi) va uni scope oxirida drop qiladi, ya'ni darhol. Egalik ko'chgani uchun ikkinchi drop bo'lmaydi."
+    explain: "Drop::drop(&mut self) faqat compiler tomonidan chaqiriladi: qo'lda chaqirilsa, qiymat keyin yana avtomatik drop bo'lib, tozalash ikki marta ishlab ketardi. Erta drop uchun std::mem::drop(x) ishlatiladi: bu oddiy funksiya, argumentni qiymat sifatida oladi (egalik ko'chadi) va uni scope oxirida drop qiladi, ya'ni darhol. Egalik ko'chgani uchun ikkinchi drop bo'lmaydi."
   - q: "`fn normalize(raw: &str) -> Cow<'_, str>` qaysi holatda Cow::Borrowed qaytarishi mantiqli?"
     options:
-      - "Har doim"
-      - "Faqat bo'sh matn uchun"
-      - "Hech qachon: Cow faqat String saqlaydi"
-      - "Matn allaqachon me'yorda bo'lsa (o'zgartirish kerak emas): nusxa va allocation yo'q. O'zgartirish kerak bo'lsa Cow::Owned yangi String bilan"
+      - "Har doim: Borrowed qaytarish mumkin, chunki natija `raw` dan olinadi"
+      - "Faqat bo'sh matnda, chunki boshqa matnni qarzga olib bo'lmaydi"
+      - "Hech qachon: Cow faqat egalik qilingan String'ni saqlay oladi"
+      - "Matn allaqachon me'yorda bo'lsa: nusxa va allocation kerak emas"
     answer: 3
-    explain: "Cow (clone-on-write) ikkala holatni bitta tipda ifodalaydi: Borrowed(&str) yoki Owned(String). Funksiya ko'p hollarda kirishni o'zgartirmasa, Borrowed qaytarib allocation'dan qochadi, faqat zarur bo'lganda String yaratadi."
+    explain: "Cow (clone-on-write) ikkala holatni bitta tipda ifodalaydi: Borrowed(&str) yoki Owned(String). Funksiya kirishni o'zgartirmasa, Borrowed qaytarib allocation'dan qochadi; o'zgartirish kerak bo'lsagina yangi String yaratib, Cow::Owned qaytaradi."
   - q: "Nega `struct Plate(String)` uchun `impl Deref<Target = String>` qilish tavsiya etilmaydi?"
     options:
-      - "Deref faqat Vec uchun"
-      - "Rust API Guidelines (C-DEREF): Deref faqat smart pointer'lar uchun. Newtype'ga Deref bersangiz, uning barcha String metodlari ochilib ketadi (inheritance kabi), API kafolatlari (masalan, faqat to'g'ri raqamlar) yo'qoladi va metod qidirish chalkashadi"
-      - "Kompilyatsiya bo'lmaydi"
-      - "Sekin"
+      - "Deref faqat Vec va Box kabi heap'dagi kolleksiyalar uchun ruxsat etilgan"
+      - "Deref faqat smart pointer uchun: newtype'da String metodlari ochiladi"
+      - "Kompilyatsiya bo'lmaydi: newtype ichidagi tipni Target qilib bo'lmaydi"
+      - "Sekinlashadi: har bir metod chaqiruvida String runtime'da qayta klonlanadi"
     answer: 1
-    explain: "Deref metod chaqiruvi bilan o'zaro ta'sirlashadi (auto-deref): Plate o'zining va String'ning barcha metodlariga ega bo'lib ko'rinadi. Bu newtype'ning maqsadini (tipni cheklash) buzadi. Kerakli metodlarni qo'lda yozing yoki AsRef<str> amalga oshiring."
+    explain: "Rust API Guidelines (C-DEREF): Deref faqat smart pointer'lar uchun. Deref metod chaqiruvi bilan o'zaro ta'sirlashadi (auto-deref): Plate o'zining va String'ning barcha metodlariga ega bo'lib ko'rinadi. Bu newtype'ning maqsadini (tipni cheklash) buzadi. Kerakli metodlarni qo'lda yozing yoki AsRef<str> amalga oshiring."
 task:
   title: "Drop log'i va Cow bilan normallashtirish"
   prompt: |

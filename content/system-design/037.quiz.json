@@ -26,10 +26,10 @@
     {
       "q": "FLP teoremasi aynan nimani isbotlaydi?",
       "options": [
-        "Paxos va Raft noto'g'ri algoritmlar va ularni ishlatib bo'lmaydi",
-        "Taqsimlangan tizimda consensus hech qachon erishilmaydi",
-        "Xabarlar yo'qolsa, safety'ni saqlab bo'lmaydi",
-        "Asynchronous tizimda bitta crash bilan deterministik algoritm har ijroda yakunlanmasligi mumkin"
+        "Paxos va Raft xato: ular asinxron tarmoqda safety'ni ham buzishi mumkin",
+        "Asinxron tizimda bitta crash bo'lsa ham consensus'ga hech qachon erishib bo'lmaydi",
+        "Xabarlar yo'qolishi mumkin bo'lgan tarmoqda safety'ni saqlab bo'lmaydi",
+        "Asinxron tizimda bitta crash bilan deterministik algoritm tugamasligi mumkin"
       ],
       "answer": 3,
       "why": "FLP termination kafolatini taqiqlaydi, safety'ni emas. Amalda partial synchrony, timeout va randomizatsiya bilan aylanib o'tiladi."
@@ -48,10 +48,10 @@
     {
       "q": "Klaster 6 tugundan iborat. Nechta tugun qulashiga chidaydi (yozish davom etadi) va 5 tugunli klasterga nisbatan nima o'zgardi?",
       "options": [
-        "3 ta, chunki 6 ning yarmi qulashi mumkin",
-        "2 ta, 5 tugunli klaster bilan bir xil, lekin kvorum 4 ta",
-        "2 ta, kvorum 3 ta bo'lgani uchun",
-        "1 ta, juft sonli klasterlar kam nosozlikka chidaydi"
+        "3 ta: tugunlarning yarmi qulasa ham, qolgan 3 tasi kvorum bo'lib yozadi",
+        "2 ta: 5 tugunli klaster kabi, lekin kvorum 4 ga oshadi",
+        "3 ta: 6 tugun 5 tugunli klasterdan bitta ko'p nosozlikka chidaydi",
+        "1 ta: juft sonli klaster toq songa qaraganda kamroq nosozlikka chidaydi"
       ],
       "answer": 1,
       "why": "Kvorum floor(6/2) + 1 = 4, N - f >= 4 uchun f = 2. 5 tugun ham f = 2 ga chidaydi (kvorum 3), demak oltinchi tugun ishonchlilikni oshirmaydi, faqat kvorumni kattalashtiradi."
@@ -81,10 +81,10 @@
     {
       "q": "etcd tugunlari ikki data-markazga 2 + 1 joylashtirilgan. 2 tugunli data-markaz butunlay o'chdi. Natija?",
       "options": [
-        "Qolgan tugun lider bo'lib ishlashda davom etadi",
-        "Klaster avtomatik ravishda 1 tugunli bo'lib qayta sozlanadi",
-        "Klaster yozishni to'xtatadi: 1 tugun 3 dan iborat klasterda kvorum hosil qila olmaydi",
-        "Klaster eventual consistency rejimiga o'tadi"
+        "Qolgan tugun lider saylab, yozishni davom ettiradi, chunki u tirik",
+        "Klaster a'zolikni o'zi qisqartirib, 1 tugunli klaster sifatida ishlaydi",
+        "Yozish to'xtaydi: 1 tugun 3 tugunli klasterda kvorum hosil qila olmaydi",
+        "Klaster eventual consistency'ga o'tib, yozuvlarni keyin birlashtiradi"
       ],
       "answer": 2,
       "why": "Kvorum 2. Uchinchi mustaqil joy bo'lmasa, katta joyning qulashi butun klasterni to'xtatadi."
@@ -92,10 +92,10 @@
     {
       "q": "Replicated state machine'da buyruq `x = now()` bo'lib, har bir replika uni logdan o'qib bajarganda o'z soatini ishlatadi. Muammo nima?",
       "options": [
-        "Consensus log tartibini tanlay olmaydi",
-        "Total order broadcast ishlamaydi",
-        "Hech narsa, tartib bir xil bo'lsa holat ham bir xil",
-        "Replikalar turli holatga keladi: buyruq deterministik emas"
+        "Consensus `now()` bor buyruqlar tartibini kelisha olmaydi",
+        "Total order broadcast buyruqni replikalarga bir vaqtda yetkazolmaydi",
+        "Muammo yo'q: log tartibi bir xil bo'lsa, holat ham bir xil",
+        "Replikalar turli holatga keladi: `now()` li buyruq deterministik emas"
       ],
       "answer": 3,
       "why": "State machine replication deterministik buyruqlarni talab qiladi. Vaqt kabi qiymatni lider tanlab, buyruq ichida yuborishi kerak."
@@ -103,13 +103,13 @@
     {
       "q": "Nega 10 000 nuqta/s GPS telemetriyasini har bir nuqta uchun consensus orqali o'tkazish yomon g'oya?",
       "options": [
-        "FLP tufayli har bir nuqta yo'qoladi",
-        "Har nuqta majority round-trip va fsync talab qiladi, ma'lumot esa idempotent va tartibli: qaror kerak emas",
-        "Consensus faqat 3 tugunli klasterda ishlay oladi",
-        "Consensus sonli qiymatlarni, masalan koordinatalarni, saqlay olmaydi"
+        "FLP sabab yuqori oqimda nuqtalarning bir qismi commit bo'lmaydi",
+        "Har nuqta majority round-trip va fsync talab qiladi, bunga hojat yo'q",
+        "Consensus logi bir vaqtda bitta yozuv oladi, batching esa safety'ni buzadi",
+        "Consensus kichik metadata qiymatlarini saqlaydi, koordinata turini qo'llamaydi"
       ],
       "answer": 1,
-      "why": "Consensus qaror kerak bo'lgan kichik metadata uchun. Yuqori throughput, konfliktsiz ma'lumotga uning narxi oqlanmaydi."
+      "why": "Consensus qaror kerak bo'lgan kichik metadata uchun. GPS nuqtalari idempotent va (device_id, seq) bo'yicha tartiblanadi, ular bo'yicha qaror kerak emas, shuning uchun yuqori throughput'da consensus narxi oqlanmaydi."
     }
   ]
 }

@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "GoF kitobida meros va kompozitsiyani solishtirganda meros qanday qayta foydalanish deb ataladi?"
     options:
-      - "Black-box reuse: ota klass ichki tuzilishi yashirin"
-      - "Runtime reuse"
-      - "Functional reuse"
-      - "White-box reuse: voris ota klassning ichki tafsilotlarini ko'radi va ularga bog'liq"
+      - "Black-box reuse: ota klass tafsiloti yashirin"
+      - "Runtime reuse: xatti-harakat ishga tushganda ulanadi"
+      - "Delegation reuse: ish ichki obyektga topshiriladi"
+      - "White-box reuse: voris ota klassning ichini ko'radi"
     answer: 3
     explain: "GoF merosni white-box reuse deb ataydi, chunki ota klassning ichki qismi voris uchun ochiq. Kompozitsiya esa black-box reuse: obyektlar faqat interfeys orqali muloqot qiladi."
   - q: "Fragile base class muammosi nimani anglatadi?"
     options:
-      - "Ota klassdagi o'zgarish, hatto ommaviy interfeys o'zgarmasa ham, voris klasslarni buzishi mumkin, chunki ular ota klassning ichki xatti-harakatiga tayanadi"
-      - "Ota klassni yaratib bo'lmaydi"
-      - "Ota klass juda ko'p xotira ishlatadi"
-      - "Voris klass ota klass konstruktorini chaqirmaydi"
+      - "Ota klass ichidagi o'zgarish voris klasslarni buzishi mumkin"
+      - "Abstrakt ota klassdan to'g'ridan-to'g'ri nusxa yaratib bo'lmasligi muammosi"
+      - "Ota klass maydonlari har bir voris obyektida nusxalanib, xotirani ko'p egallashi"
+      - "Voris klass konstruktorida `super()` chaqirilmay, ota holati bo'sh qolib ketishi"
     answer: 0
     explain: "Klassik misol: ota klassning `addAll()` metodi ichida `add()`ni chaqirishi. Voris `add()`ni hisoblagich bilan override qilgan. Ota klass muallifi `addAll()`ni optimallashtirib `add()`siz yozsa, voris hisoblagichi jim noto'g'ri bo'lib qoladi."
   - q: "`ElectricVehicle extends Vehicle`, `Truck extends Vehicle` bor. Endi elektr yuk mashinasi kerak. Meros bilan qanday muammo paydo bo'ladi?"
     options:
-      - "Hech qanday muammo yo'q"
-      - "TypeScript ko'p merosni qo'llab-quvvatlaydi, shuning uchun ikkalasidan meros olish mumkin"
-      - "Ierarxiya ikki mustaqil o'q (dvigatel turi va kuzov turi) ni bitta daraxtga majburlaydi: kombinatsiyalar portlaydi yoki kod takrorlanadi"
-      - "Faqat performance muammosi"
+      - "Muammo bo'lmaydi: `ElectricTruck extends Truck` qilinsa, elektr mantiq o'zi meros bo'lib o'tadi"
+      - "Muammo yo'q: TypeScript ko'p merosni qo'llaydi, ikkala klassdan birdaniga `extends` qilinadi"
+      - "Ikki mustaqil o'q bitta daraxtga majburlanadi: takror yoki klasslar portlashi"
+      - "Faqat performance muammosi: chuqur prototip zanjiri metod chaqiruvlarini sezilarli sekinlashtiradi"
     answer: 2
     explain: "Meros bitta o'q bo'yicha klassifikatsiya. Ikki mustaqil o'zgarish o'qi bo'lsa, ularni kompozitsiya bilan ajratish kerak: `Vehicle { powertrain: Powertrain; body: Body }`. Bu GoF'dagi Bridge va Strategy g'oyasi."
   - q: "TypeScript'da mixin (`function Timestamped<T extends Constructor>(Base: T)`) haqida qaysi baho to'g'ri?"
     options:
-      - "Bu kompozitsiyaning eng yaxshi shakli"
-      - "Bu baribir meros: natija klass ierarxiyasi, ota klass bilan nomlar to'qnashuvi va white-box bog'lanish saqlanadi"
-      - "Mixin'lar TypeScript'da ishlamaydi"
-      - "Mixin LSP'ni avtomatik ta'minlaydi"
+      - "Bu kompozitsiyaning eng toza shakli, chunki `Base` parametr sifatida tashqaridan beriladi"
+      - "Bu baribir meros: klass ierarxiyasi va white-box bog'lanish saqlanadi"
+      - "Bu delegatsiya: har bir mixin alohida obyekt yaratib, chaqiruvlarni unga yo'naltirib beradi"
+      - "Bu xavfsiz ko'p meros: mixin'lar o'rtasida nomlar to'qnashuvi bo'lishi mumkin emas"
     answer: 1
     explain: "Mixin - klass ierarxiyasini dinamik qurish usuli. U ko'p merosning ba'zi muammolarini hal qiladi, lekin ichki holat va metodlar bitta obyektda aralashadi. Ba'zan foydali, lekin u kompozitsiya emas."
   - q: "Qaysi holatda meros o'rinli bo'lishi mumkin?"
     options:
-      - "Framework talab qilsa (masalan, `extends Error`, `extends PaymentGateway` abstrakt token) yoki haqiqiy xatti-harakat subtipi bo'lib, ota klass kengaytirish uchun loyihalangan va hujjatlangan bo'lsa"
-      - "Kodni qayta ishlatish kerak bo'lgan har qanday holatda"
-      - "Hech qachon"
-      - "Faqat klassda 3 tadan ko'p metod bo'lsa"
+      - "Framework talab qilsa yoki kengaytirishga mo'ljallangan klassning haqiqiy subtipi bo'lsa"
+      - "Ikki klassda bir xil yordamchi kod paydo bo'lib, uni nusxalamasdan qayta ishlatish kerak bo'lsa"
+      - "Hech qachon: zamonaviy TypeScript kodida `extends` o'rniga har safar delegatsiya yoziladi"
+      - "Ota klassda uchtadan ko'p metod bo'lib, ularni delegatsiya qilib yozish zerikarli bo'lsa"
     answer: 0
     explain: "GoF \"afzal ko'ring\" deydi, \"taqiqlang\" demaydi. Custom xatolar uchun `Error`dan meros JS'da standart. Abstrakt bazaviy klass kengaytirish uchun ataylab loyihalangan bo'lsa (Template Method), meros ham to'g'ri bo'lishi mumkin. Faqat kod qayta ishlatish uchun meros - asosiy xato."
   - q: "Delegatsiya bilan kompozitsiyaning merosga nisbatan asosiy narxi nima?"
     options:
-      - "Kompozitsiya runtime'da ishlamaydi"
-      - "Kompozitsiya testlashni qiyinlashtiradi"
-      - "Kompozitsiya LSP'ni buzadi"
-      - "Ko'proq obyekt va ko'proq bilvosita chaqiriqlar: xatti-harakat bitta klassda emas, bir nechta obyekt o'rtasida taqsimlangan, shuning uchun tizimni statik o'qib tushunish qiyinroq bo'lishi mumkin"
+      - "Xatti-harakatni runtime'da almashtirib bo'lmaydi, chunki ichki obyektlar qotib qoladi"
+      - "Testlash qiyinlashadi, chunki ichki obyektlarni test double bilan almashtirib bo'lmaydi"
+      - "LSP tez-tez buziladi, chunki delegat bazaviy tip shartnomasini bajara olmay qoladi"
+      - "Obyekt va bilvosita chaqiriqlar ko'payib, tizimni o'qish qiyinlashadi"
     answer: 3
     explain: "GoF ham bu narxni tan oladi: kompozitsiyaga asoslangan dizayn ko'proq obyektlarga ega va uning xatti-harakati ular orasidagi munosabatlarga bog'liq. Bu haqiqiy trade-off."
 task:

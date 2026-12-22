@@ -4,10 +4,10 @@
     {
       "q": "API GET /trips/:id faqat foydalanuvchi login qilganini tekshiradi. Hujumchi id ni o'zgartirib boshqa tashkilot reyslarini ko'radi. Bu qanday zaiflik?",
       "options": [
-        "CSRF",
-        "SQL injection",
-        "IDOR - broken access control: obyektning foydalanuvchiga tegishliligi tekshirilmagan",
-        "Session fixation"
+        "CSRF: begona sayt foydalanuvchi nomidan so'rov yuboradi",
+        "SQL injection: id qiymati SQL kodining bir qismiga aylanadi",
+        "IDOR: obyekt foydalanuvchiga tegishliligi tekshirilmagan",
+        "Session fixation: hujumchi session ID ni oldindan berib qo'yadi"
       ],
       "answer": 2,
       "why": "Autentifikatsiya o'tgan, lekin obyekt darajasidagi avtorizatsiya yo'q. OWASP A01 ga ko'ra ruxsat yozuv egaligini server tomonda tekshirishi kerak."
@@ -27,9 +27,9 @@
       "q": "Zanzibar da tuple_to_userset rewrite qoidasi nima qiladi?",
       "options": [
         "Shu obyektning boshqa munosabatidan userset hosil qiladi (owner -> editor)",
-        "Foydalanuvchini guruhdan o'chiradi",
-        "Tuple'larni diskka yozadi",
-        "Boshqa obyektga (masalan parent papka) bog'langan tuple orqali o'tib, o'sha obyektning munosabatini oladi"
+        "Foydalanuvchini eski guruhdan o'chirib, uni yangi obyekt guruhiga ko'chiradi",
+        "Obyektning tuple'larini userset ga yig'ib, tezkor tekshiruv uchun diskka yozadi",
+        "Bog'langan obyektga (masalan parent) o'tib, uning munosabatini oladi"
       ],
       "answer": 3,
       "why": "Masalan, hujjatning viewer lari ichiga parent papkaning viewer lari kiradi. Shu obyekt ichidagi hosil qilish (owner -> editor) esa computed_userset ga tegishli."
@@ -37,10 +37,10 @@
     {
       "q": "Alisa Bobni hujjat ACL idan olib tashladi, keyin hujjatga maxfiy matn qo'shdi. Eskirgan replica bo'yicha check Bobga ruxsat berdi. Bu nima deb ataladi va Zanzibar uni qanday yechadi?",
       "options": [
-        "Split brain - quorum bilan",
-        "New enemy muammosi - kontent bilan saqlangan zookie dan eskirmagan snapshot ustida check qilish bilan",
-        "Lost update - optimistik lock bilan",
-        "Thundering herd - cache bilan"
+        "Split brain: replicalar orasida quorum o'rnatish bilan yechiladi",
+        "New enemy muammosi: zookie dan eski bo'lmagan snapshot da check qilinadi",
+        "Lost update: ACL yozuvlariga optimistik lock qo'yish bilan yechiladi",
+        "Thundering herd: check natijalarini uzoqroq cache qilish bilan yechiladi"
       ],
       "answer": 1,
       "why": "Zookie kontent versiyasidagi vaqt belgisini saqlaydi va check kamida shu vaqtdagi ACL holatini ko'rishini kafolatlaydi, global linearizability narxisiz."
@@ -59,10 +59,10 @@
     {
       "q": "Avtorizatsiya servisi 2 soniya javob bermayapti. Qaysi xatti-harakat to'g'ri?",
       "options": [
-        "Fail-open: ruxsat berish, foydalanuvchilar ishlashi davom etsin",
-        "So'rovni cheksiz kutish",
-        "Tasodifiy qaror qaytarish",
-        "Fail-closed: rad etish, va servisning SLO si unga bog'liq servislardan yuqori bo'lishi kerak"
+        "Fail-open: ruxsat berib, foydalanuvchilar ishlashini uzluksiz davom ettirish",
+        "So'rovni timeout qo'ymasdan, servis javob berguncha kutib turish",
+        "Oxirgi statistikaga qarab, ruxsat yoki radni tasodifiy tanlash",
+        "Fail-closed: rad etish; servis SLO si mijozlarnikidan yuqori bo'lsin"
       ],
       "answer": 3,
       "why": "Fail-open uzilishni xavfsizlik hodisasiga aylantiradi. Mavjudlik muammosi timeout, hedging, replika va qisqa cache bilan hal qilinadi."
@@ -71,9 +71,9 @@
       "q": "Video yozuvni faqat MFA bilan kirgan va soat 06:00-22:00 oralig'ida ko'rish mumkin. Bu qoidani qaysi model eng tabiiy ifodalaydi?",
       "options": [
         "ABAC (yoki ReBAC dagi condition/caveat)",
-        "Sof RBAC",
-        "ACL ro'yxati",
-        "Faqat UI da tugmani yashirish"
+        "Sof RBAC: har soat uchun alohida rol",
+        "ACL: har video uchun foydalanuvchi ro'yxati",
+        "Faqat UI da ko'rish tugmasini yashirish"
       ],
       "answer": 0,
       "why": "Vaqt va MFA - kontekst atributlari. RBAC va oddiy ACL ularni ifodalay olmaydi."
@@ -81,10 +81,10 @@
     {
       "q": "Zanzibar cho'qqi yuklamasida Check ~4.2 mln/s, Write ~25 ming/s. Bundan qaysi dizayn xulosasi chiqadi?",
       "options": [
-        "Yozishni optimallashtirish asosiy vazifa",
-        "Cache kerak emas",
-        "Yuklama o'qishga juda og'ir - replikatsiya, cache, snapshot o'qish va hot spot himoyasi asosiy",
-        "Har bir check linearizable bo'lishi kerak"
+        "Asosiy vazifa yozishni optimallashtirish, chunki yozuv o'qishdan ancha qimmat",
+        "Cache kerak emas, chunki har bir check baribir leader dan o'qilishi shart",
+        "Yuklama o'qishga og'ir: cache, snapshot o'qish va hot spot himoyasi asosiy",
+        "Har bir check linearizable bo'lib, barcha regionlardan alohida tasdiq olishi kerak"
       ],
       "answer": 2,
       "why": "O'qish yozishdan yuz baravardan ko'p. Shuning uchun lokal replikadan snapshot o'qish va cache arxitekturaning markazida."
@@ -92,10 +92,10 @@
     {
       "q": "JWT ichiga foydalanuvchi ko'ra oladigan 300 ta mashina ID sini yozish taklif qilindi. Asosiy muammo?",
       "options": [
-        "JWT da massiv saqlab bo'lmaydi",
-        "Faqat RBAC da ishlaydi",
-        "Imzo buziladi",
-        "Token kattalashadi va ruxsat o'zgarishi token umri tugaguncha kuchga kirmaydi"
+        "JWT payload da massiv saqlab bo'lmaydi, faqat oddiy string claim ruxsat etilgan",
+        "Bunday claim faqat RBAC modelida ishlaydi, ReBAC tizimida uni tekshirib bo'lmaydi",
+        "Payload ma'lum hajmdan oshsa, JWT imzosi buziladi va tekshiruvdan o'tmaydi",
+        "Token kattalashadi, ruxsat o'zgarishi esa token muddati tugaguncha kechikadi"
       ],
       "answer": 3,
       "why": "Tokenga faqat barqaror va qo'pol ma'lumot (tenant_id, asosiy rol) qo'yiladi. Nozik ruxsatlar so'rov vaqtida tekshiriladi."
@@ -103,10 +103,10 @@
     {
       "q": "PostgreSQL da jadvalga RLS yoqildi, lekin ilova jadval egasi rolida ulanadi va FORCE ROW LEVEL SECURITY yo'q. Nima bo'ladi?",
       "options": [
-        "Jadval egasi RLS ni chetlab o'tadi - policylar ilovaga qo'llanmaydi",
-        "Default-deny: hech qanday qator ko'rinmaydi",
-        "PostgreSQL xato beradi",
-        "Faqat INSERT cheklanadi"
+        "Jadval egasi RLS ni chetlab o'tadi",
+        "Default-deny ishlab, qator ko'rinmaydi",
+        "PostgreSQL ulanishda xato qaytaradi",
+        "Faqat INSERT amallari cheklanib qoladi"
       ],
       "answer": 0,
       "why": "PostgreSQL hujjatiga ko'ra jadval egasi, superuser va BYPASSRLS rollar RLS ni chetlab o'tadi. Ilova alohida, egasi bo'lmagan rol bilan ulanishi kerak."

@@ -15,10 +15,10 @@
     {
       "q": "HPA maqsadi 60%, hozirgi o'rtacha 64%. Nima bo'ladi?",
       "options": [
-        "Hech narsa: nisbat 64/60 ≈ 1.07, standart 10% tolerance ichida",
-        "1 ta pod qo'shiladi",
-        "Pod soni ikki baravar oshadi",
-        "Scale-down boshlanadi"
+        "Hech narsa: 64/60 ≈ 1.07, ya'ni 10% tolerance ichida",
+        "1 ta pod qo'shiladi, chunki maqsaddan oshildi",
+        "Pod soni ikki baravar oshiriladi (burst rejimi)",
+        "Scale-down boshlanadi, chunki farq 10% dan kichik"
       ],
       "answer": 0,
       "why": "Tolerance tebranishni kamaytiradi: nisbat 1.0 ga 10% dan yaqin bo'lsa scaling qilinmaydi."
@@ -26,10 +26,10 @@
     {
       "q": "Barcha node lar haqiqiy CPU bo'yicha 95% band, lekin barcha podlar joylashgan (Pending yo'q). Cluster Autoscaler nima qiladi?",
       "options": [
-        "Darhol yangi node qo'shadi",
-        "HPA ni o'chiradi",
-        "Eng band podlarni o'ldiradi",
-        "Hech narsa: u pending podlar va requests ga qaraydi, haqiqiy foydalanishga emas"
+        "Darhol yangi node qo'shadi, chunki CPU 95% band",
+        "HPA ni vaqtincha to'xtatib, podlarni qayta joylaydi",
+        "Eng band podlarni evict qilib, node'ni bo'shatadi",
+        "Hech narsa: u Pending podlarga qaraydi"
       ],
       "answer": 3,
       "why": "CA ning vazifasi pending podlarga joy topish. Haqiqiy yuklama bo'yicha reaksiya HPA ning ishi."
@@ -48,10 +48,10 @@
     {
       "q": "Yuklama 5 daqiqada 2 baravar o'sadi, maqsad bandlik 60%, autoscaling reaksiyasi (node qo'shish bilan) 5 daqiqa. Eng yomon holatda nima bo'ladi?",
       "options": [
-        "Bandlik 66% ga chiqadi - xavfsiz",
-        "Bandlik ~120% ga yetadi - autoscaler ulgurmay tizim to'yinadi",
-        "Autoscaler oldindan biladi",
-        "Bandlik 30% ga tushadi"
+        "Bandlik 66% ga chiqadi, ya'ni xavfsiz chegarada qoladi",
+        "Bandlik ~120% ga yetib, autoscaler ulgurmay tizim to'yinadi",
+        "Autoscaler o'sishni oldindan bashorat qilib, bandlik 60% qoladi",
+        "Bandlik 30% ga tushadi, chunki yuk ikki baravar ko'p podga bo'linadi"
       ],
       "answer": 1,
       "why": "60% x 2 = 120%. Yechim: pastroq maqsad bandlik, overprovisioning (reaksiyani ~1 daqiqaga tushirish) yoki jadval asosida oldindan kengaytirish."
@@ -59,10 +59,10 @@
     {
       "q": "Kafka topic 24 partitionli. Consumer HPA si 40 podgacha kengaydi. Natija?",
       "options": [
-        "Throughput 40/24 baravar oshadi",
-        "Consumer group buziladi",
-        "Kafka avtomatik partition qo'shadi",
-        "Faqat 24 ta consumer partition oladi, 16 tasi bo'sh turadi"
+        "Throughput 40/24 baravar oshib, har podga kamroq xabar tushadi",
+        "Consumer group buziladi va partitionlar umuman taqsimlanmaydi",
+        "Kafka yangi consumerlarni ko'rib, partitionlarni 40 taga oshiradi",
+        "24 ta consumer partition oladi, qolgan 16 tasi bo'sh turadi"
       ],
       "answer": 3,
       "why": "Consumer group da faol consumerlar soni partitionlar soni bilan cheklangan. Partition soni - capacity planning qarori."
@@ -70,10 +70,10 @@
     {
       "q": "API servis asosan PostgreSQL ni kutadi; to'yinganda CPU 20%, lekin p99 latency 3 s. HPA CPU 60% maqsad bilan. Muammo?",
       "options": [
-        "CPU bu servis uchun yomon signal - HPA hech narsa qilmaydi; in-flight so'rovlar yoki latency kabi metrika kerak (va bazaning o'zi bottleneck bo'lishi mumkin)",
-        "HPA juda tez scale qiladi",
-        "CPU limit juda past",
-        "Readiness probe xato"
+        "CPU bu yerda yomon signal: in-flight yoki latency metrikasi kerak",
+        "HPA juda tez scale qilib, yangi podlar isimasdan latency ni oshiradi",
+        "CPU limit juda past: throttling tufayli CPU 20% dan oshmay qoladi",
+        "Readiness probe xato: trafik ayrim podlarga tushib, CPU past chiqadi"
       ],
       "answer": 0,
       "why": "I/O-bog'liq servis CPU ishlatmasdan to'yinadi. Shuningdek, ko'proq pod bazaga ko'proq ulanish degani - downstream ni ham tekshirish kerak."
@@ -81,10 +81,10 @@
     {
       "q": "API 10 dan 40 podga kengaydi, har pod 20 ulanishli DB pool ochadi, PostgreSQL max_connections = 500. Nima bo'ladi?",
       "options": [
-        "Hech narsa, PostgreSQL o'zi kengayadi",
-        "Faqat latency biroz oshadi",
-        "Ulanishlar 200 dan 800 ga - limitdan oshadi, yangi podlar bazaga ulana olmaydi; PgBouncer va pool hajmini qayta ko'rish kerak",
-        "HPA buni avtomatik hisobga oladi"
+        "Hech narsa: PostgreSQL ulanish talabiga qarab limitini o'zi oshiradi",
+        "Ortiqcha ulanishlar navbatda kutadi, natijada faqat latency biroz oshadi",
+        "800 ulanish 500 limitidan oshadi, yangi podlar bazaga ulana olmaydi",
+        "HPA max_connections ni hisobga olib, 25 poddan ortiq kengaytirmaydi"
       ],
       "answer": 2,
       "why": "Autoscaling butun zanjirni yuklaydi. 40 x 20 = 800 > 500."
@@ -92,10 +92,10 @@
     {
       "q": "Google SRE kitobidagi N+2 talabi nimani anglatadi?",
       "options": [
-        "Har servisda 2 ta pod",
-        "2 ta regionda ishlash",
-        "Yuklama 2 baravar o'sishiga tayyor bo'lish",
-        "Talabni qondirish uchun N birlik + 2 zaxira: bittasi rejali xizmatda, bittasi kutilmagan buzilishda bo'lsa ham talab qondiriladi"
+        "Har bir servisda kamida N ta asosiy va 2 ta canary pod bo'lishi kerak",
+        "Servis N regionda ishlab, yana 2 ta sovuq zaxira regionga ega bo'lishi kerak",
+        "Tizim yuklama hozirgidan yana 2 baravar o'sishiga tayyor turishi kerak",
+        "N dan tashqari 2 zaxira birlik: biri rejali xizmat, biri kutilmagan buzilish uchun"
       ],
       "answer": 3,
       "why": "N+2 bir vaqtda bitta rejali va bitta rejasiz yo'qotishga chidash imkonini beradi."
@@ -103,10 +103,10 @@
     {
       "q": "Lokal data-markazda yangi server xarid qilib o'rnatish 10 hafta oladi. Capacity prognozi gorizonti qanday bo'lishi kerak?",
       "options": [
-        "Kamida lead time dan uzun (10 haftadan ko'p), odatda bir necha chorak",
-        "1 hafta - autoscaling qolganini qiladi",
-        "Prognoz kerak emas",
-        "Faqat cho'qqi kuni"
+        "10 haftadan uzun, odatda bir necha chorak",
+        "1 hafta, qolganini autoscaling qoplab beradi",
+        "Prognoz shart emas, kerak paytda xarid qilinadi",
+        "Faqat yillik cho'qqi kunining o'zi yetarli"
       ],
       "answer": 0,
       "why": "SRE kitobi prognoz yangi resurs olish vaqtidan uzoqroq muddatga qarashi kerakligini aytadi. Autoscaler faqat mavjud hovuzdan resurs oladi."

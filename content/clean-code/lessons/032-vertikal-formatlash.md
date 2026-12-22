@@ -12,42 +12,42 @@ sources:
 quiz:
   - q: "Martinning \"gazeta metaforasi\" fayl tuzilishi haqida nima deydi?"
     options:
-      - "Fayl ustunlarga bo'linishi kerak"
-      - "Yuqorida eng muhim, yuqori darajadagi tushunchalar, pastga tushgan sari detallar"
-      - "Har bir funksiya sarlavha kommentiga ega bo'lishi kerak"
-      - "Fayl alifbo tartibida tuzilishi kerak"
+      - "Fayl gazeta kabi parallel ustunlarga, ya'ni yonma-yon bo'limlarga ajratilishi kerak"
+      - "Yuqorida yuqori darajadagi tushunchalar, pastga tushgan sari detallar joylashadi"
+      - "Har bir funksiya gazeta maqolasi kabi o'z sarlavha kommentiga ega bo'lishi kerak"
+      - "Funksiyalar gazetadagi e'lonlar kabi alifbo tartibida joylashtirilishi kerak"
     answer: 1
     explain: "Gazeta maqolasida sarlavha va birinchi abzats butun hikoyani beradi, detallar pastda. Fayl ham shunday: nomi va yuqori qismi o'quvchiga modul nima haqida ekanini aytsin, past darajadagi yordamchilar pastda bo'lsin."
   - q: "Quyidagi holatlardan qaysi biri vertikal masofa qoidasini buzadi?"
     options:
-      - "O'zgaruvchi ishlatilishidan bir qator oldin e'lon qilingan"
-      - "Bir-birini chaqiradigan ikki funksiya yonma-yon turibdi"
-      - "Funksiya boshida e'lon qilingan `retryCount` o'zgaruvchisi faqat 80 qator pastda, funksiya oxirida ishlatiladi"
-      - "Import'lar fayl boshida"
+      - "O'zgaruvchi u ishlatiladigan qatordan atigi bir qator oldin e'lon qilingan"
+      - "Biri ikkinchisini chaqiradigan ikki funksiya faylda yonma-yon joylashtirilgan"
+      - "`retryCount` funksiya boshida e'lon qilinib, 80 qator pastda ishlatiladi"
+      - "Import'larning barchasi ularni ishlatadigan koddan uzoqda, faylning boshida"
     answer: 2
     explain: "Bir-biriga bog'liq tushunchalar vertikal yaqin bo'lishi kerak. 80 qator uzoqdagi e'lon o'quvchini yuqoriga-pastga sakrashga majbur qiladi. Yechim: o'zgaruvchini ishlatilish joyiga yaqinlashtirish yoki funksiyani bo'lish."
   - q: "Bo'sh qatorlarning asosiy vazifasi nima?"
     options:
-      - "Faylni uzunroq ko'rsatish"
-      - "Prettier talab qilgani uchun"
-      - "Kodni tezroq ishga tushirish"
-      - "Alohida fikrlarni ajratib ko'rsatish: bo'sh qator yangi mantiqiy qadam boshlanganini bildiradi"
+      - "Faylni uzunroq ko'rsatib, har bir ekranga kamroq kod sig'ishini ta'minlab berish"
+      - "Prettier talabini bajarish: u har bir ifodadan keyin bo'sh qator kutadi"
+      - "Interpretatorga blok chegaralarini ko'rsatib, kodni tezroq ishga tushirish"
+      - "Fikrlarni ajratish: bo'sh qator yangi mantiqiy qadamni bildiradi"
     answer: 3
     explain: "Martin bo'sh qatorlarni matndagi abzatslarga o'xshatadi: ular fikrlar orasidagi chegarani ko'rsatadi. Aksincha, bir-biriga yaqin qatorlar zich turishi kerak. McConnell ham formatlashning asosiy maqsadini kodning mantiqiy tuzilishini ko'rsatish deb biladi."
   - q: "TypeScript modulida funksiyalar tartibi bo'yicha qaysi tavsiya to'g'ri?"
     options:
-      - "Eksport qilinadigan asosiy funksiya yuqorida, u chaqiradigan private yordamchilar pastda, chaqirilish tartibida. Function declaration hoisting bunga imkon beradi"
-      - "Barcha funksiyalar alifbo tartibida"
-      - "Yordamchilar har doim yuqorida bo'lishi kerak, aks holda kod ishlamaydi"
-      - "Tartibning ahamiyati yo'q"
+      - "Eksport qilinadigan funksiya yuqorida, u chaqiradigan yordamchilar pastda joylashsin"
+      - "Barcha funksiyalar alifbo tartibida tursin: kerakli nomni topish shunda osonlashadi"
+      - "Yordamchilar yuqorida tursin, aks holda `function` deklaratsiyasi chaqirilganda xato beradi"
+      - "Tartibning o'quvchi uchun ahamiyati yo'q, chunki IDE istalgan funksiyaga sakray oladi"
     answer: 0
     explain: "Martin chaqiruvchini chaqiriladigandan yuqoriga qo'yishni tavsiya qiladi. JS/TS'da `function` deklaratsiyalari hoisting qilinadi, shuning uchun bu ishlaydi. Lekin `const helper = () => {}` ko'rinishidagi arrow funksiyalar modul yuklanganda darhol chaqirilsa TDZ xatosi beradi, faqat chaqiruv keyinroq bo'lsa ishlaydi."
   - q: "600 qatorli `vehicle.service.ts` faylida `// ===== GPS =====`, `// ===== FUEL =====`, `// ===== REPORTS =====` bo'limlari bor. Eng yaxshi qadam qaysi?"
     options:
-      - "Bo'lim belgilarini kattaroq qilish"
-      - "Faylni bo'limlarga mos alohida service'larga bo'lish va ularning har biri bitta tushunchaga ega bo'lishi"
-      - "Funksiyalarni alifbo bo'yicha saralash"
-      - "Hamma narsani bitta katta funksiyaga birlashtirish"
+      - "Bo'lim belgilarini yanada kattaroq va ko'zga tashlanadigan qilib, navigatsiyani osonlashtirish"
+      - "Faylni bo'limlarga mos, har biri bitta tushunchali alohida service'larga bo'lish"
+      - "Har bir bo'lim ichidagi funksiyalarni alifbo tartibida saralab, qidirishni tezlashtirish"
+      - "Takrorlanishni yo'qotish uchun uchala bo'limni bitta umumiy katta funksiyaga birlashtirish"
     answer: 1
     explain: "Pozitsiya belgilari bu yerda fayl bir nechta mustaqil tushunchani saqlayotganini ko'rsatadi. Har biri o'z fayli va klassiga ega bo'lsa, fayl nomi tushunchani aytadi va belgilar keraksiz bo'ladi (52-dars, 58-dars)."
 task:

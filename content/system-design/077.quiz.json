@@ -21,10 +21,10 @@
     {
       "q": "Deploy va release ni ajratishning asosiy foydasi nima?",
       "options": [
-        "Deploy tezroq bo'ladi",
-        "Kod kichik qismlarda tez-tez yetkaziladi, funksiyani ochish va yopish esa kod o'zgarishisiz, flag orqali boshqariladi",
-        "Testlar kerak bo'lmaydi",
-        "Rollback hech qachon kerak bo'lmaydi"
+        "Deploy tezroq bo'ladi, chunki flag ortidagi kod build qilinmay yetkaziladi",
+        "Kod tez-tez yetkaziladi, funksiya esa deploy siz, flag bilan ochib-yopiladi",
+        "Testlar kerak bo'lmaydi, chunki yashirin kod foydalanuvchiga ta'sir qilmaydi",
+        "Rollback kerak bo'lmaydi, chunki flag har qanday deploy xatosini yopadi"
       ],
       "answer": 1,
       "why": "Release toggle tugallanmagan kodni yashirin yetkazadi va release ni biznes qaroriga aylantiradi."
@@ -32,10 +32,10 @@
     {
       "q": "Ustun nomini o'zgartirish kerak. Rolling deploy va tez rollback imkoniyatini saqlab qolish uchun qaysi tartib to'g'ri?",
       "options": [
-        "Bitta migratsiyada RENAME COLUMN va yangi kodni deploy qilish",
-        "Yangi ustun qo'shish, ikkalasiga yozish, backfill, yangisidan o'qish, eskisiga yozishni to'xtatish, oxirida eski ustunni o'chirish",
-        "Eski ustunni o'chirib, yangisini qo'shish",
-        "Avval kodni deploy, keyin migratsiya"
+        "Bitta migratsiyada RENAME COLUMN bajarib, shu zahotiyoq yangi kodni production ga deploy qilish",
+        "Yangi ustun, ikkalasiga yozish, backfill, yangisidan o'qish, oxirida eskisini o'chirish",
+        "Avval eski ustunni o'chirib, keyin yangi nomli ustunni qo'shib, backfill qilish",
+        "Avval yangi nomni o'qiydigan kodni deploy qilib, keyin migratsiyani ishga tushirish"
       ],
       "answer": 1,
       "why": "Expand/contract: har bosqichda eski va yangi kod bazaga mos ishlaydi, qaytarilmaydigan qadam oxirida alohida."
@@ -43,10 +43,10 @@
     {
       "q": "Kafka xabar formati o'zgaradi. Producer va consumer'larni qaysi tartibda chiqarish kerak?",
       "options": [
-        "Avval producer yangi formatda yozadi, keyin consumer'lar yangilanadi",
-        "Avval consumer'lar ikkala formatni o'qiydigan bo'ladi, keyin producer yangi formatga o'tadi",
-        "Hammasi bir vaqtda",
-        "Tartib muhim emas"
+        "Avval producer yangi formatda yozadi, consumer'lar esa keyin yangilanadi",
+        "Avval consumer'lar ikkala formatni o'qiydi, keyin producer yangisiga o'tadi",
+        "Producer va consumer'lar bitta deploy da bir vaqtda yangi formatga o'tadi",
+        "Tartib muhim emas, chunki Kafka eski formatga o'zi konvertatsiya qiladi"
       ],
       "answer": 1,
       "why": "Aks holda eski consumer yangi formatni o'qiy olmaydi, va producer rollback qilinsa ham topic da yangi formatdagi xabarlar qoladi."
@@ -54,10 +54,10 @@
     {
       "q": "Blue-green ni yagona tekshiruv usuli sifatida ishlatishning Workbook ko'rsatgan asosiy kamchiligi qaysi?",
       "options": [
-        "Rollback sekin",
-        "Bu aslida 'oldin va keyin' taqqoslash, vaqtga bog'liq trafik o'zgarishlari natijani chalkashtiradi, va taxminan 2x resurs kerak",
-        "Ikki versiya hech qachon birga ishlamaydi",
-        "Baza bilan ishlamaydi"
+        "Rollback juda sekin, chunki eski muhitni qaytadan noldan yig'ish kerak bo'ladi",
+        "'Oldin va keyin' taqqoslash trafik o'zgarishi bilan chalkashadi, resurs ~2x",
+        "Ikki versiya hech qachon birga ishlamagani uchun moslikni tekshirib bo'lmaydi",
+        "Umumiy baza ishlatib bo'lmaydi, chunki har rang uchun alohida baza shart"
       ],
       "answer": 1,
       "why": "Canary bir vaqtning o'zida canary va control ni solishtiradi; blue-green to'liq o'tish esa oldingi davr bilan solishtiradi."
@@ -65,10 +65,10 @@
     {
       "q": "CrowdStrike 2024 va Cloudflare 2025 uzilishlarining umumiy saboqi qaysi?",
       "options": [
-        "Faqat kod deploy lariga canary kerak",
-        "Konfiguratsiya va ma'lumot fayllari ham kod kabi bosqichma-bosqich yetkazilishi va qat'iy tekshirilishi kerak",
-        "Kernel drayverlari ishlatilmasligi kerak",
-        "ClickHouse ishonchsiz"
+        "Canary kod deploy lariga kerak, konfiguratsiya fayllari esa darhol global tarqatilsin",
+        "Konfiguratsiya va ma'lumot fayllari ham kod kabi bosqichma-bosqich chiqarilsin",
+        "Kernel drayverlarini muhim production tizimlarida umuman ishlatmaslik kerak",
+        "ClickHouse kabi analitik bazalarni muhim konfiguratsiya manbai qilmaslik kerak"
       ],
       "answer": 1,
       "why": "Ikkala holatda ham muammoli kontent yoki konfiguratsiya fayli tez global tarqalgan; tuzatishlar staged rollout, validatsiya va kill switch'larni o'z ichiga oladi."
@@ -82,10 +82,10 @@
     {
       "q": "Yangi yoqilg'i anomaliya algoritmini foydalanuvchi ta'sirisiz real trafikda sinash uchun qaysi strategiya mos?",
       "options": [
-        "Blue-green",
-        "Shadow: yangi algoritm parallel ishlaydi, natijalari faqat loglanadi va eski bilan solishtiriladi",
-        "Recreate",
-        "100% rolling"
+        "Blue-green: trafikni yangi algoritmli muhitga bir yo'la o'tkazish",
+        "Shadow: yangisi parallel ishlaydi, natijasi loglanib, eskisi bilan solishtiriladi",
+        "Recreate: eski versiyani to'xtatib, o'rniga yangi algoritmni ishga tushirish",
+        "Rolling: instance'larni birin-ketin 100% gacha yangi algoritmga almashtirish"
       ],
       "answer": 1,
       "why": "Shadow foydalanuvchiga hech narsa qaytarmaydi; yon ta'sirlar (SMS) o'chirilgan holda natijalarni solishtirish mumkin."
@@ -93,10 +93,10 @@
     {
       "q": "Feature flag servisi 10 daqiqaga ishlamay qoldi. To'g'ri dizayn qanday xatti-harakat beradi?",
       "options": [
-        "Ilova ishga tushmaydi",
-        "SDK oxirgi ma'lum qiymatlarni lokal cache dan ishlatadi yoki xavfsiz default ga o'tadi",
-        "Barcha flag'lar yoqiladi",
-        "Har so'rovda flag servisiga retry qilinadi"
+        "Ilova flag servisi qaytguncha ishga tushmaydi va so'rov qabul qilmaydi",
+        "SDK oxirgi ma'lum qiymatni cache dan oladi yoki xavfsiz default ga o'tadi",
+        "Barcha flag'lar yoqiladi, shunda foydalanuvchi hech bir funksiyani yo'qotmaydi",
+        "Har so'rovda flag servisiga javob kelguncha sinxron retry qilib turiladi"
       ],
       "answer": 1,
       "why": "Flag tizimi SPOF bo'lmasligi kerak: static stability va xavfsiz default."

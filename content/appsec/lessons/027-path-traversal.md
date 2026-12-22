@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`path.join(\"/srv/clips/alfa\", name)` va `name = \"../beta/a.mp4\"`. Natija nima va nega xavfli?"
     options:
-      - "`/srv/clips/alfa/../beta/a.mp4` normallashib `/srv/clips/beta/a.mp4` bo'ladi: join `..` ni qo'llaydi, papkadan chiqishni tekshirmaydi"
-      - "Xato tashlanadi"
-      - "`/srv/clips/alfa/beta/a.mp4`"
-      - "`/srv/clips/alfa` o'zgarishsiz qoladi"
+      - "`/srv/clips/beta/a.mp4`: `join` `..` ni qo'llab, chiqishni tekshirmaydi"
+      - "Xato tashlanadi: `join` ildizdan chiqadigan `..` ni rad etadi"
+      - "`/srv/clips/alfa/beta/a.mp4`: `join` `..` ni tushirib qoldiradi"
+      - "`/srv/clips/alfa`: `join` `..` bor qismni butunlay e'tiborsiz qoldiradi"
     answer: 0
     explain: "`path.join` yo'llarni birlashtirib normallashtiradi, ya'ni `..` ni hisobga oladi. U natija ildizdan chiqib ketganini tekshirmaydi. Tekshiruv alohida qadam: natijani ildiz bilan solishtirish."
   - q: "Himoya sifatida `name.replace(\"../\", \"\")` qo'yildi. Qaysi kiritish uni chetlab o'tadi?"
     options:
-      - "`../`"
-      - "`..%2f`"
-      - "`....//`: bitta `../` o'chirilgach qolgan belgilar yana `../` hosil qiladi"
-      - "Hech qaysi"
+      - "`../`: `replace` birinchi uchrashuvni o'tkazib yuboradi"
+      - "`..%2f`: `path.join` `%2f` ni `/` deb o'qib oladi"
+      - "`....//`: bitta `../` o'chgach, yana `../` qoladi"
+      - "Hech qaysi: almashtirish `..` ning hamma shaklini yopadi"
     answer: 2
     explain: "Bir martalik almashtirish (`....//` dan o'rtadagi `../` ni o'chirsa `../` qoladi) o'zi yangi hujum shaklini hosil qiladi. Qora ro'yxat mexanizmni yopmaydi: natijaviy yo'lni ildizga nisbatan tekshirish kerak."
   - q: "Ildiz `/srv/clips/alfa`, tekshiruv `resolved.startsWith(root)`. Qaysi yo'l tekshiruvdan o'tib ketadi?"
     options:
-      - "`/etc/passwd`"
-      - "`/srv/clips/beta/a.mp4`"
-      - "`/srv/clips`"
-      - "`/srv/clips/alfa-evil/a.mp4` (qo'shni papka, ildiz nomi bilan boshlanadi)"
+      - "`/etc/nginx/sites/app.conf`"
+      - "`/srv/clips/beta/alfa/a.mp4`"
+      - "`/srv/video/clips/alfa/a.mp4`"
+      - "`/srv/clips/alfa-evil/a`"
     answer: 3
     explain: "`startsWith(root)` qo'shni `alfa-evil` papkasini ham o'tkazadi, chunki satr prefiksi mos. To'g'ri tekshiruv `root + sep` bilan solishtirish yoki natijani ildizga nisbiy yo'l sifatida hisoblab `..` bilan boshlanmasligini tekshirish."
   - q: "Yo'l tekshiruvi `path.resolve` bilan to'g'ri bajarilgan, lekin papka ichida hujumchi tomonidan yuklangan symlink bor (`clips/alfa/link -> /etc`). Tekshiruv nima uchun yetmaydi?"
     options:
-      - "Symlink yo'q: Node ularni o'qimaydi"
-      - "`resolve` faqat satrni normallashtiradi va fayl tizimiga qaramaydi; yo'l ildiz ichida ko'rinadi, lekin symlink orqali tashqariga olib chiqadi. Kerak: `fs.realpath` bilan haqiqiy yo'lni tekshirish yoki symlink'larni yaratishga yo'l qo'ymaslik"
-      - "`resolve` symlink'larni ochadi"
-      - "Faqat Windows'da muammo"
+      - "Node symlink'ni ochmaydi, shuning uchun fayl o'qilmay qoladi"
+      - "`resolve` satrni normallashtiradi, symlink'ni ko'rmaydi"
+      - "`resolve` symlink'ni ochadi, xato `startsWith` solishtirishida"
+      - "Symlink muammosi Windows'da chiqadi, Linux'da `resolve` yetadi"
     answer: 1
     explain: "`path.resolve` sof satr operatsiyasi. Symlink fayl tizimida mavjud bo'lgani uchun faqat `realpath` (yoki symlink yaratishni taqiqlash) uni hisobga oladi. Ammo tekshiruv va ochish orasida vaqt oralig'i (TOCTOU, 72-dars) ham bor."
   - q: "Foydalanuvchi yuklagan ZIP arxiv ochilmoqda va yozish yo'li `path.join(dest, entry.name)` bilan yasaladi. Entry nomi `../../app/config.js`. Bu qaysi zaiflik?"
     options:
-      - "Zip slip: arxiv ichidagi yo'l ildizdan chiqib, ixtiyoriy joyga yozishga olib keladi; ochishdan oldin natijaviy yo'l ildiz ichida ekani tekshirilishi kerak"
-      - "SQL injection"
-      - "XSS"
-      - "Hech qanday zaiflik: arxiv ishonchli"
+      - "Zip slip: arxivdagi yo'l ildizdan chiqib, tashqariga yozdiradi"
+      - "SQL injection: entry nomi so'rov matniga qo'shilib, bazada bajariladi"
+      - "Stored XSS: entry nomi keyin sahifada HTML sifatida ko'rsatilib qoladi"
+      - "Zaiflik emas: `path.join` natijani `dest` papkasi ichida ushlab qoladi"
     answer: 0
     explain: "Arxiv yozuv nomlari ham tashqi kirish. `join` uni normallashtiradi va ildizdan chiqarib yuboradi. Har yozuv uchun resolve + ildiz tekshiruvi (va symlink yozuvlarini rad etish) kerak."
   - q: "Quyidagilardan qaysi biri ildiz papkadan chiqishni eng ishonchli to'sadi?"
     options:
-      - "Kiritishni lowercase qilish"
-      - "Kengaytmani (.mp4) tekshirish"
-      - "Foydalanuvchi kiritgan yo'lni ishlatmaslik: ID bo'yicha bazadan fayl yo'lini olish, diskdagi nomni server o'zi tanlaydi"
-      - "Uzunlikni 255 belgi bilan cheklash"
+      - "Kiritilgan yo'lni to'liq lowercase qilish: registr farqi orqali chetlab o'tish yopiladi"
+      - "Fayl kengaytmasini (.mp4) tekshirish: boshqa turdagi fayllar ochilmaydi"
+      - "Foydalanuvchi yo'lini ishlatmaslik: fayl yo'lini ID bo'yicha bazadan olish"
+      - "Yo'l uzunligini 255 belgi bilan cheklash: uzun `../` zanjiri sig'maydi"
     answer: 2
     explain: "Yo'l foydalanuvchi qo'lida bo'lmasa, traversal mexanizmi ham yo'q. Shundan keyin ildizga nisbatan tekshiruv ikkinchi qatlam. Kengaytma, lowercase va uzunlik yo'lning ildizdan chiqishiga ta'sir qilmaydi."
 task:

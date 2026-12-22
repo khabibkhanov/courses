@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`///` va `//!` izohlari orasidagi farq nima?"
     options:
-      - "`///` kod ichida izoh, `//!` hujjat izohi"
-      - "`//!` faqat testlar uchun"
-      - "`///` o'zidan keyingi elementni (funksiya, struct) hujjatlaydi, `//!` o'z ichida turgan elementni (crate yoki modul) hujjatlaydi"
-      - "Farq yo'q"
+      - "`///` oddiy kod izohi, `//!` esa rustdoc chiqaradigan hujjat izohidir"
+      - "`///` public elementlarni, `//!` esa private elementlarni hujjatlaydi"
+      - "`///` keyingi elementni, `//!` o'zini o'rab turganini hujjatlaydi"
+      - "`///` ichidagi kodlar doctest bo'ladi, `//!` ichidagilar esa faqat matn hisoblanadi"
     answer: 2
     explain: "`///` outer doc comment: keyingi element haqida. `//!` inner doc comment: qamrab turgan element (odatda `lib.rs` boshida crate, yoki modul fayli boshida modul) haqida. Ikkalasi ham Markdown va ikkalasidagi kod bloklari doctest bo'ladi."
   - q: "Doc comment ichidagi quyidagi kod blokida `# ` bilan boshlanuvchi qator nimani anglatadi?\n\n```text\n/// let reading = parse_reading(\"17, 42.5\")?;\n/// # Ok::<(), ParseError>(())\n```"
     options:
-      - "Qator izoh, kompilyatsiya qilinmaydi"
-      - "Qator hujjatda ko'rinmaydi, lekin doctest kompilyatsiyasida ishtirok etadi (bu yerda `?` ishlashi uchun natija tipini beradi)"
-      - "Qator xato deb belgilanadi"
-      - "Qator faqat hujjatda ko'rinadi, kompilyatsiya qilinmaydi"
+      - "Qator Markdown sarlavhasi: HTML'da bo'lim nomi bo'ladi, testga kirmaydi"
+      - "Qator hujjatda yashirin, lekin doctest'da kompilyatsiya qilinadi"
+      - "Qator o'chirilgan hisoblanadi: hujjatda ham, doctest'da ham qatnashmaydi"
+      - "Qator hujjatda ko'rinadi, lekin doctest kompilyatsiyasida tashlab ketiladi"
     answer: 1
     explain: "rustdoc `# ` bilan boshlangan qatorlarni chiqarilgan HTML'dan yashiradi, lekin test uchun saqlaydi. Bu `?`ni ishlatish uchun odatiy: doctest `fn main()` ichiga o'raladi va u `()` qaytaradi, shuning uchun oxirgi `Ok::<(), E>(())` yashirin qatori kerak."
   - q: "`#[test] fn parses() { assert_eq!(parse(\"x\"), Ok(1)); }` yiqilganda `cargo test` chiqishida nima ko'rinadi?"
     options:
-      - "Faqat `FAILED` so'zi"
-      - "Kompilyatsiya xatosi"
-      - "Faqat exit kodi"
+      - "Faqat test nomi va `FAILED`: qiymatlar `--nocapture` berilgandagina chiqadi"
+      - "`rustc` uslubidagi E0308 diagnostikasi: ikkala qiymatning tipi va qatori"
+      - "Faqat umumiy hisob (`0 passed; 1 failed`) va jarayonning exit kodi"
       - "Test nomi, panic joyi (fayl:qator) va `left`/`right` qiymatlari"
     answer: 3
     explain: "`assert_eq!` yiqilganda panic qiladi va ikkala qiymatni `left:` va `right:` bilan chiqaradi. Test harness har bir testning stdout'ini ushlab, faqat yiqilgan testlar uchun `---- nom stdout ----` bo'limida ko'rsatadi."
   - q: "Integration test `tests/pipeline.rs` ichida `check_range` (private funksiya) ni chaqirib bo'ladimi?"
     options:
-      - "Ha: testlar crate ichida"
-      - "Yo'q: har bir `tests/*.rs` alohida crate sifatida kompilyatsiya qilinadi va faqat kutubxonaning public API'sini ko'radi"
-      - "Faqat `pub(crate)` bo'lsa"
-      - "Ha, agar `#[cfg(test)]` yozilsa"
+      - "Ha: `tests/` papkasi ham crate ichida, shuning uchun private'lar ko'rinadi"
+      - "Yo'q: u alohida crate bo'lib, faqat public API'ni ko'radi"
+      - "Faqat `check_range` `pub(crate)` bo'lsa: testlar o'sha crate tarkibiga kiradi"
+      - "Ha, agar test fayli boshiga `#[cfg(test)]` atributi yozib qo'yilsa"
     answer: 1
     explain: "Integration testlar kutubxonaga boshqa foydalanuvchi kabi tashqaridan murojaat qiladi. Private ichki funksiyani sinash uchun unit test (`src/` ichidagi `#[cfg(test)] mod tests`) ishlatiladi, chunki bola modul ota modulning private elementlarini ko'radi (35-dars)."
   - q: "`#[should_panic(expected = \"sig'im musbat\")]` testi qachon o'tadi?"
     options:
-      - "Funksiya panic qilsa (istalgan xabar bilan)"
-      - "Funksiya `Err` qaytarsa"
+      - "Funksiya istalgan xabar bilan panic qilsa: `expected` faqat izoh"
+      - "Funksiya `Err` qaytarsa va xato matnida `sig'im musbat` bo'lsa"
       - "Funksiya panic qilsa va panic xabarida `sig'im musbat` matni bo'lsa"
-      - "Funksiya panic qilmasa"
+      - "Funksiya panic qilmasa va `sig'im musbat` matnini chop etsa"
     answer: 2
     explain: "`should_panic` panic kutadi, `expected` esa xabarda shu qism bo'lishini talab qiladi: noto'g'ri sababdan panic bo'lgan test o'tib ketmasligi uchun. `expected`siz har qanday panic testni o'tkazadi, bu esa tasodifiy xatolarni (masalan, indeks chegarasi) yashirishi mumkin."
   - q: "`cargo test` ning uchta guruhi qaysilar va doctest'lar qaysi crate turida ishlaydi?"
     options:
-      - "Unit, integration va doc testlar; doctest'lar library crate'ning hujjatlari uchun ishlaydi"
-      - "Unit, integration va bench; doctest'lar har qanday crate uchun"
-      - "Faqat unit va integration; doctest alohida `cargo doc --test` bilan"
-      - "Unit, doc va property testlar; doctest binary crate uchun ishlaydi"
+      - "Unit, integration va doc testlar; doctest'lar library crate'da ishlaydi"
+      - "Unit, integration va bench; doctest'lar binary va library'da ishlaydi"
+      - "Unit va integration; doctest'lar faqat `cargo doc --test` buyrug'ida ishlaydi"
+      - "Unit, doc va property testlar; doctest'lar faqat binary crate'da ishlaydi"
     answer: 0
     explain: "`cargo test` unit testlarni (`src/`), integration testlarni (`tests/`) va doctest'larni ishga tushiradi. Cargo hujjati: doc testlar library target'ning hujjat izohlaridan olinadi. Binary crate'ning hujjat kodi sinalmaydi, shuning uchun sinalishi kerak mantiq alohida library crate'ga chiqariladi."
 task:

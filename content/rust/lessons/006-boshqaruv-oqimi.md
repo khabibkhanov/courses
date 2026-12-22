@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "let retries = 3; if retries { ... } nima uchun kompilyatsiya bo'lmaydi?"
     options:
-      - "if sharti faqat bool bo'lishi kerak; Rust sonni 'truthy/falsy' deb qabul qilmaydi (E0308)"
-      - "retries o'zgaruvchisi mut emas"
-      - "if ichida println! ishlatib bo'lmaydi"
-      - "Shart qavs ichida yozilishi shart"
+      - "if sharti bool bo'lishi shart, son esa bool emas (E0308)"
+      - "retries o'zgaruvchisi mut emas, shartda esa mut talab qilinadi"
+      - "Son shart bo'lsa, if bilan birga else bloki ham yozilishi shart"
+      - "Shart qavs ichida, ya'ni `if (retries)` shaklida yozilishi shart"
     answer: 0
     explain: "Rust shartda faqat bool qabul qiladi: nol yoki bo'sh satr 'yolg'on' hisoblanmaydi. Yozuv `if retries > 0` bo'lishi kerak. Qavs shart emas (rustc ortiqcha qavsni ogohlantiradi), mut esa shartga ta'sir qilmaydi."
   - q: "let found = for p in points { if p > 15 { break p; } }; qaysi sababdan xato (E0571)?"
     options:
-      - "break faqat if ichida yozilmaydi"
-      - "for sikli qiymat qaytara olmaydi: break bilan qiymat faqat loop va labeled block'da mumkin"
-      - "p o'zgaruvchisi sikldan tashqarida mavjud emas"
-      - "for sikli faqat massiv bilan ishlaydi"
+      - "break for ichidagi if blokida yozilmaydi, u to'g'ridan-to'g'ri sikl tanasida bo'ladi"
+      - "for sikli qiymat qaytarmaydi: `break p` faqat loop va labeled block'da mumkin"
+      - "p o'zgaruvchisi sikldan tashqarida yashamaydi, shuning uchun uni break bilan bermaydi"
+      - "for sikli faqat massiv bilan ishlaydi, points esa boshqa tipdagi kolleksiya"
     answer: 1
     explain: "for va while sikllari tugash vaqtini oldindan bilmaydi (iterator tugashi yoki shart yolg'on bo'lishi mumkin), shuning uchun ularning qiymati doim (). Faqat loop (u break siz tugamaydi) va labeled block break bilan qiymat qaytara oladi."
   - q: "for i in 0..5 va for i in 0..=5 sikllari nechtadan marta aylanadi?"
     options:
-      - "Ikkalasi ham 5 marta"
-      - "Birinchisi 6, ikkinchisi 5 marta"
-      - "Ikkalasi ham 6 marta"
-      - "Birinchisi 5 marta (0..4), ikkinchisi 6 marta (0..5)"
+      - "Ikkalasi ham 5 marta: `=` belgisi sikl qadamini o'zgartirmaydi"
+      - "Birinchisi 6 marta (0..5), ikkinchisi esa 5 marta (0..4) aylanadi"
+      - "Ikkalasi ham 6 marta: Rust'da diapazon o'ng chegarani ham oladi"
+      - "Birinchisi 5 marta (0..4 gacha), ikkinchisi 6 marta (0..5 gacha) aylanadi"
     answer: 3
     explain: "a..b chap chegarani kiritadi, o'ngini kiritmaydi. a..=b ikkala chegarani ham kiritadi. Shuning uchun 0..5 qiymatlari 0,1,2,3,4 (5 ta), 0..=5 esa 0..5 (6 ta)."
   - q: "Ichma-ich sikllarda break 'rows; nima qiladi?"
     options:
-      - "Faqat ichki siklni to'xtatadi, xuddi oddiy break kabi"
-      - "'rows label'li tashqi siklni butunlay to'xtatadi va undan keyingi koddan davom etadi"
-      - "Dasturni to'xtatadi"
+      - "Ichki siklnigina to'xtatadi, label e'tiborsiz"
+      - "'rows label'li tashqi siklni to'xtatadi"
+      - "Butun dasturni process::exit kabi to'xtatadi"
       - "Tashqi siklning keyingi iteratsiyasiga o'tadi"
     answer: 1
     explain: "Oddiy break eng ichki siklni to'xtatadi. Label bilan break 'rows aynan o'sha label'li siklni (bu yerda tashqi) tugatadi. Keyingi iteratsiyaga o'tish uchun continue 'rows kerak. Dasturni to'xtatish uchun process::exit yoki panic."
   - q: "while i <= readings.len() { println!(\"{}\", readings[i]); i += 1; } (readings uzunligi 3) nima bo'ladi?"
     options:
-      - "Uch qiymat chop etiladi va sikl jimgina tugaydi"
-      - "Kompilyatsiya xatosi: indeks diapazondan chiqishi mumkin"
-      - "Uch qiymat chop etiladi, keyin 'index out of bounds' panic: i = 3 massivdan tashqarida"
-      - "Dastur cheksiz aylanadi"
+      - "Uch qiymat chop etiladi va i = 3 da chegara tekshiruvi siklni jimgina yopadi"
+      - "Kompilyatsiya xatosi: kompilyator indeks diapazondan chiqishini oldindan ko'radi"
+      - "Uch qiymat chop etiladi, so'ng i = 3 bo'lganda 'index out of bounds' panic bo'ladi"
+      - "Dastur cheksiz aylanadi: massivdan tashqaridagi o'qishlar davom etaveradi"
     answer: 2
     explain: "Bu klassik off-by-one: <= o'rniga < kerak edi. Kompilyator bu yerda indeks qiymatini oldindan bila olmaydi, shuning uchun runtime'da bounds check panic beradi (xotira o'qilmaydi: bu C'dagi buffer overflow'dan farqi). Eng ishonchli yechim: indeksning o'zisiz for r in readings."
   - q: "Quyidagilardan qaysi birida let chains (if let ... && ...) ishlaydi?"
     options:
-      - "Faqat Rust 2015 edition'da"
-      - "Hamma edition'larda, Rust 1.88 dan"
-      - "Faqat nightly kompilyatorda"
-      - "Faqat 2024 edition'da (Rust 1.88 dan): edition-gated imkoniyat"
+      - "Faqat 2015 edition'da, keyingilarida olib tashlangan"
+      - "Rust 1.88 dan boshlab barcha edition'larda birdek"
+      - "Faqat nightly kompilyatorda, feature flag yoqilganda"
+      - "Faqat 2024 edition'da, Rust 1.88 versiyasidan boshlab"
     answer: 3
     explain: "Let chains Rust 1.88.0 da barqarorlashgan, lekin faqat 2024 edition'da (if let rescoping edition o'zgarishi bilan bog'liq). Eski edition'da bu sintaksis xato beradi. Nightly kerak emas."
 task:

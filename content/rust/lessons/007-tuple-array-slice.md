@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "let a = [1, 2, 3]; let b = [1, 2]; println!(\"{}\", a == b); nima bo'ladi?"
     options:
-      - "false chop etiladi: uzunliklar farq qiladi"
-      - "true chop etiladi: umumiy elementlar teng"
-      - "Kompilyatsiya xatosi (E0277): [i32; 3] va [i32; 2] turli tiplar va ularni solishtirib bo'lmaydi"
-      - "Runtime panic: uzunliklar mos emas"
+      - "false chop etiladi: uzunliklar farq qilgani uchun massivlar teng emas"
+      - "true chop etiladi: == faqat ikkalasida bor umumiy elementlarni solishtiradi"
+      - "Kompilyatsiya xatosi: [i32; 3] va [i32; 2] boshqa-boshqa tiplar"
+      - "Runtime panic: == bajarilayotganda uzunliklar mos emasligi aniqlanadi"
     answer: 2
     explain: "Massiv uzunligi tipning bir qismi, shuning uchun [i32; 3] va [i32; 2] boshqa-boshqa tiplar. == ularni solishtirish uchun PartialEq amalga oshirilmagan (E0277). Slice (&[i32]) bo'lsa uzunlik tipda yo'q va ularni solishtirish mumkin (natija false)."
   - q: "let readings = [41.5, 40.9, 39.8]; println!(\"{}\", readings[3]); qachon xato beradi?"
     options:
-      - "Kompilyatsiya vaqtida: kompilyator indeks doimiy ekanini ko'rib, 'this operation will panic at runtime' deb to'xtatadi"
-      - "Faqat runtime'da panic beradi"
-      - "Xato bermaydi: massivdan tashqaridagi xotira o'qiladi"
-      - "Faqat release profilida xato beradi"
+      - "Kompilyatsiyada: indeks doimiy, chegaradan chiqishi oldindan ko'rinadi"
+      - "Runtime'da: massiv chegarasi faqat dastur ishlayotganda tekshiriladi"
+      - "Xato bermaydi: massivdan tashqaridagi xotira C'dagi kabi o'qiladi"
+      - "Faqat dev profilida: release'da chegara tekshiruvlari o'chiriladi"
     answer: 0
     explain: "Indeks literal (3) va massiv uzunligi ma'lum, shuning uchun deny darajasidagi unconditional_panic lint kompilyatsiyani to'xtatadi. Agar indeks runtime qiymati bo'lsa, tekshiruv runtime'da ishlaydi va panic beradi. C'dagidek tashqi xotira o'qilmaydi, chunki bounds check har ikkala profilda ham ishlaydi."
   - q: "let city = String::from(\"Ўзбекистон\"); let part = &city[0..1]; nima sodir bo'ladi?"
     options:
-      - "part = \"Ў\" (birinchi belgi)"
-      - "part bo'sh satr bo'ladi"
-      - "Kompilyatsiya xatosi: String ni indekslab bo'lmaydi"
-      - "Runtime panic: 1-bayt 'Ў' belgisining ichida, char chegarasi emas"
+      - "part = \"Ў\" bo'ladi: diapazon baytlarni emas, belgilarni sanaydi"
+      - "part bo'sh satr bo'ladi: to'liq sig'magan belgi tashlab yuboriladi"
+      - "Kompilyatsiya xatosi: String ni diapazon bilan slice qilib bo'lmaydi"
+      - "Runtime panic: 0..1 'Ў' belgisining o'rtasidan kesadi"
     answer: 3
     explain: "&str va String diapazonlari bayt indekslari bilan beriladi, matn esa UTF-8. 'Ў' 2 bayt egallaydi, shuning uchun 0..1 belgining o'rtasini kesadi va panic bo'ladi ('is not a char boundary'). Diapazon bilan slice qilish ruxsat etilgan (kompilyatsiya bo'ladi), faqat chegara to'g'ri bo'lishi shart."
   - q: "fn mean(readings: &[f64]) -> f64 funksiyasiga qaysi argumentlarni berish mumkin?"
     options:
-      - "Faqat [f64; 5] massivni qiymat sifatida (mean([1.0; 5]))"
-      - "&[f64; 5] massivga reference (&arr), shuningdek massivning bo'lagi (&arr[1..4])"
-      - "Faqat &[f64] tipidagi qiymatni, massivga reference berib bo'lmaydi"
-      - "Faqat Vec<f64> ni"
+      - "Faqat massivning o'zini qiymat sifatida, masalan `mean([1.0; 5])`"
+      - "Massiv reference'i (`&arr`) ham, uning bo'lagi (`&arr[1..4]`) ham"
+      - "Faqat tipi aynan `&[f64]` bo'lgan bo'lak, `&arr` esa mos kelmaydi"
+      - "Faqat `Vec<f64>` reference'i, massiv va uning bo'laklari mos kelmaydi"
     answer: 1
     explain: "&[f64; 5] avtomatik &[f64] ga aylanadi (unsized coercion), bo'lak (&arr[1..4]) ham &[f64]. Shuning uchun uzunligi turlicha massivlar va bo'laklar uchun bitta funksiya yetadi. [f64; 5] qiymatini to'g'ridan-to'g'ri berish tip mos kelmaydi (E0308); Vec ham &v bilan beriladi (15-dars)."
   - q: "64-bitli platformada size_of::<&[f64; 5]>() va size_of::<&[f64]>() mos ravishda nechta bayt?"
     options:
-      - "8 va 8"
-      - "40 va 40"
-      - "16 va 16"
-      - "8 va 16: birinchisi faqat manzil (uzunlik tipda), ikkinchisi manzil va uzunlik"
+      - "8 va 8: ikkalasi ham massiv boshiga qaragan oddiy manzil"
+      - "40 va 40: ikkalasi ham beshta f64 elementning hajmini beradi"
+      - "16 va 16: ikkala reference ham manzil va uzunlikni saqlaydi"
+      - "8 va 16: birinchisi faqat manzil, ikkinchisi manzil va uzunlik"
     answer: 3
     explain: "&[f64; 5] uchun uzunlik (5) tipning o'zida, shu sabab oddiy ko'rsatkich (8 bayt). &[f64] da uzunlik runtime'da saqlanishi kerak: ko'rsatkich va uzunlik (8 + 8 = 16 bayt), 'fat pointer'. &str ham shunday: 16 bayt."
   - q: "Tuple (f64, f64, &str) uchun point.3 yozilsa nima bo'ladi?"
     options:
-      - "None qaytadi"
-      - "Runtime panic"
-      - "Kompilyatsiya xatosi E0609: bunday maydon yo'q, mavjudlari 0, 1, 2"
-      - "0 qaytadi, chunki tuple'da default qiymat bor"
+      - "None qaytadi: tuple maydoniga murojaat Option beradi"
+      - "Runtime panic bo'ladi: indeks chegaradan chiqib ketgan"
+      - "Kompilyatsiya xatosi E0609: tuple'da bunday maydon yo'q"
+      - "0 qaytadi: yo'q maydon uchun tipning default qiymati olinadi"
     answer: 2
     explain: "Tuple'ning uzunligi va har bir pozitsiyaning tipi kompilyatsiya vaqtida ma'lum, shuning uchun mavjud bo'lmagan pozitsiyaga murojaat kompilyatsiya xatosi. Bu massivdan farqi: massiv indeksi runtime qiymati bo'lishi mumkin, tuple pozitsiyasi esa faqat literal."
 task:

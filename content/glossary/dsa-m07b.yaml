@@ -1,0 +1,76 @@
+# DSA kursi, 7-modul (ikkinchi yarmi) atamalari, darslar: 73-78.
+- term: grid DP
+  aliases: [katakli DP]
+  uz: "Holati katak koordinatasi (i, j) bo'lgan DP: har bir katakning qiymati unga kirish mumkin bo'lgan qo'shnilardan (masalan, yuqori va chap) hisoblanadi. Minimal yo'l narxi, yo'llar soni va eng katta kvadrat shu turga kiradi."
+  course: dsa
+  lesson: 73
+- term: interval DP
+  aliases: [oraliq DP, range DP]
+  uz: "Holati oraliq [i, j] bo'lgan DP: oraliqni bo'luvchi nuqta k tanlanadi va javob [i, k] va [k, j] qisqaroq oraliqlardan yig'iladi. Oraliq uzunligi o'sish tartibida to'ldiriladi, odatda O(n^3)."
+  course: dsa
+  lesson: 74
+- term: matritsalar ko'paytmasi tartibi
+  aliases: [matrix chain multiplication, matrix-chain multiplication]
+  uz: "Matritsa ko'paytmasi assotsiativ bo'lgani uchun natija qavsga bog'liq emas, lekin skalyar ko'paytirishlar soni bog'liq. Interval DP eng arzon qavs qo'yishni O(n^3) da topadi."
+  course: dsa
+  lesson: 74
+- term: Knuth optimizatsiyasi
+  aliases: [Knuth's optimization, Knuth-Yao speedup]
+  uz: "Interval DP'da optimal bo'linish nuqtasi opt(i, j-1) <= opt(i, j) <= opt(i+1, j) shartini qanoatlantirsa, k ni faqat shu oraliqdan qidirib vaqtni O(n^3) dan O(n^2) ga tushirish usuli."
+  course: dsa
+  lesson: 74
+- term: tree DP
+  aliases: [daraxt DP, daraxtda DP]
+  uz: "Daraxtda DP: har bir tugun uchun uning qism daraxti bo'yicha javob (ko'pincha tugun haqidagi qaror bilan birga) bolalar javoblaridan yig'iladi. Bolalar ota oldidan ishlanadi (post-order), vaqt odatda O(n)."
+  course: dsa
+  lesson: 75
+- term: mustaqil to'plam
+  aliases: [independent set, maksimal mustaqil to'plam]
+  uz: "Grafda hech qaysi ikkitasi qo'shni bo'lmagan tugunlar to'plami. Daraxtda eng og'ir mustaqil to'plam har tugun uchun ikki holat (olingan va olinmagan) bilan O(n) da topiladi."
+  course: dsa
+  lesson: 75
+- term: rerooting
+  aliases: [ildizni almashtirish]
+  uz: "Daraxt DP'sida har bir tugun ildiz bo'lganda javobni topish usuli: avval pastdan yuqoriga qism daraxt qiymatlari, keyin yuqoridan pastga ota javobidan bola javobi hisoblanadi. Jami O(n)."
+  course: dsa
+  lesson: 75
+- term: bitmask DP
+  aliases: [subset DP]
+  uz: "Holati elementlar to'plami (mask) bo'lgan DP: i-bit i-element ishlatilganini bildiradi. Holatlar 2^n ta, shuning uchun n odatda 20 atrofida cheklanadi."
+  course: dsa
+  lesson: 76
+- term: Held-Karp algoritmi
+  aliases: [Held-Karp]
+  uz: "Sayohatchi sotuvchi masalasini dp[mask][last] holati bilan O(2^n * n^2) vaqtda yechuvchi DP: mask - ko'rilgan shaharlar to'plami, last - hozirgi shahar."
+  course: dsa
+  lesson: 76
+- term: sayohatchi sotuvchi masalasi
+  aliases: [TSP, traveling salesman problem, travelling salesman problem]
+  uz: "Hamma shaharni bir martadan aylanib boshlang'ich shaharga qaytadigan eng qisqa yo'lni topish masalasi. Barcha tartiblarni sinash (n-1)! amal oladi, Held-Karp esa O(2^n * n^2)."
+  course: dsa
+  lesson: 76
+- term: markazdan kengayish
+  aliases: [expand around center]
+  uz: "Palindromni markazdan chetga qarab kengaytirib topish usuli: 2n - 1 ta markaz (belgilar va ular orasi), vaqt O(n^2), qo'shimcha xotira O(1)."
+  course: dsa
+  lesson: 77
+- term: rolling array
+  aliases: [rolling DP, qatorlarni almashtirish]
+  uz: "DP jadvalining faqat oxirgi bir yoki ikki qatorini saqlash usuli: o'tish faqat oldingi qatorga tayansa, xotira O(nm) dan O(m) ga tushadi, vaqt o'zgarmaydi."
+  course: dsa
+  lesson: 78
+- term: Hirschberg usuli
+  aliases: [Hirschberg algoritmi, Hirschberg]
+  uz: "LCS kabi masalalarda javobning o'zini O(min(n, m)) xotirada tiklash usuli: bitta satrni o'rtasidan bo'lib, optimal bo'linish nuqtasini ikki qatorli hisob bilan topadi va ikkala yarmini rekursiv hal qiladi. Vaqt ikki baravargacha ko'payadi."
+  course: dsa
+  lesson: 78
+- term: javobni tiklash
+  aliases: [yechimni tiklash, reconstruction]
+  uz: "DP qiymatidan javobning o'zini (tanlangan buyumlar, umumiy ketma-ketlik, yo'l) topish: to'liq jadvalda orqaga yurib har bir qarorni qayta tekshirish yoki qarorlarni alohida saqlash."
+  course: dsa
+  lesson: 78
+- term: divide and conquer optimizatsiyasi
+  aliases: [divide-and-conquer DP, D&C optimizatsiyasi]
+  uz: "dp[i][j] = min(dp[i-1][k-1] + C(k, j)) ko'rinishidagi o'tishda optimal k monoton bo'lsa, k ni bo'lib-bo'lib qidirib O(mn^2) ni O(mn log n) ga tushirish usuli."
+  course: dsa
+  lesson: 78

@@ -4,10 +4,10 @@
     {
       "q": "Yangi modul uchun baza tanlashda birinchi qadam qaysi?",
       "options": [
-        "Eng tez benchmark natijasiga ega bazani tanlash",
-        "Asosiy kirish yo'llari jadvalini tuzish: so'rov, kalit, turi, chastota, latency va yangilik talabi",
-        "Jamoaning eng ko'p yulduzli GitHub loyihasini tanlash",
-        "Darhol prototip yozish"
+        "Ochiq benchmark'larda eng yuqori natija ko'rsatgan bazani tanlab olish",
+        "Kirish yo'llari jadvalini tuzish: so'rov, kalit, chastota, latency talabi",
+        "GitHub'da eng ko'p yulduz to'plagan bazani jamoa bilan kelishib tanlash",
+        "Tanish bazada darhol prototip yozib, so'rovlarni keyinroq aniqlab olish"
       ],
       "answer": 1,
       "why": "Model va engine so'rov shaklidan kelib chiqadi; kirish yo'llari qarorning yarmini beradi."
@@ -15,10 +15,10 @@
     {
       "q": "Video hodisalar moduli: kuniga 40 000 hodisa (har biri 2 KB metadata va 1.9 MB klip). Eng oqilona saqlash?",
       "options": [
-        "Klip va metadatani PostgreSQL bytea ustunida",
-        "Hammasini Cassandra'ga",
-        "Hammasini Redis'da",
-        "Metadata - mavjud PostgreSQL, klip - object storage, bazada faqat havola"
+        "Klipni ham, metadatani ham PostgreSQL'ning bytea ustunlariga yozish",
+        "Klipni ham, metadatani ham Cassandra klasteriga TTL bilan yozish",
+        "Klipni ham, metadatani ham Redis'ga AOF persistence bilan yozish",
+        "Metadata mavjud PostgreSQL'da, klip object storage'da, bazada havola"
       ],
       "answer": 3,
       "why": "Metadata yiliga taxminan 29 GB - PostgreSQL uchun kichik; klip yiliga taxminan 27 TB - object storage vazifasi."
@@ -26,10 +26,10 @@
     {
       "q": "Notion PostgreSQL'ni shard qilishining blogda keltirilgan asosiy sababi?",
       "options": [
-        "VACUUM muntazam to'xtab qolgani va TXID wraparound xavfi",
-        "PostgreSQL JOIN'larni qo'llamagani",
-        "Litsenziya narxi",
-        "Full-text qidiruv yo'qligi"
+        "VACUUM'ning muntazam to'xtab qolgani va TXID wraparound xavfi",
+        "PostgreSQL katta jadvallarda JOIN'larni qo'llay olmay qolgani",
+        "Katta hajmda PostgreSQL litsenziyasi juda qimmatlashib ketgani",
+        "PostgreSQL'da full-text qidiruv imkoniyati umuman yo'qligi"
       ],
       "answer": 0,
       "why": "20-darsdagi MVCC mexanikasining amaliy oqibati: vacuum yetib ololmasa, bloat va wraparound yozishni to'xtatish xavfini tug'diradi."
@@ -37,21 +37,21 @@
     {
       "q": "Figma CockroachDB, TiDB, Spanner va Vitess'ni ko'rib chiqib, nega PostgreSQL'ni o'zi shard qilishni tanladi?",
       "options": [
-        "Ular PostgreSQL'dan sekinroq ekani isbotlangan",
-        "Ular SQL'ni qo'llamaydi",
-        "O'sish sur'ati va vaqt zaxirasini hisobga olib migratsiya juda xavfli deb topilgan, RDS PostgreSQL bo'yicha ichki tajriba ham muhim bo'lgan",
-        "Litsenziya taqiqlagan"
+        "Ular o'z benchmark'larida PostgreSQL'dan bir necha baravar sekin chiqqan",
+        "Ularning birortasi ham SQL so'rovlari va tranzaksiyalarni qo'llamagan",
+        "Migratsiya juda xavfli topilgan, RDS PostgreSQL tajribasi ham bor edi",
+        "Ularning litsenziyalari Figma hajmidagi tijoriy foydalanishni taqiqlagan"
       ],
       "answer": 2,
-      "why": "Migratsiya xavfi va jamoa tajribasi baza tanlashda texnik xususiyatlar bilan teng og'irlikdagi omillar."
+      "why": "Figma o'sish sur'ati va vaqt zaxirasini hisobga olib migratsiyani juda xavfli deb topgan. Migratsiya xavfi va jamoa tajribasi baza tanlashda texnik xususiyatlar bilan teng og'irlikdagi omillar."
     },
     {
       "q": "Ilova mashina holatini PostgreSQL'ga yozadi va keyin xuddi shu kod Elasticsearch'ga ham yozadi (dual write). Asosiy xavf?",
       "options": [
-        "Elasticsearch sekinlashadi",
-        "PostgreSQL bloklanadi",
-        "Bitta yozish muvaffaqiyatsiz bo'lsa yoki parallel yozishlar turli tartibda yetib borsa, ikki tizim doimiy nomuvofiq qoladi",
-        "Xavf yo'q, ikkala yozish ham tez"
+        "Ikkinchi yozish javob vaqtini oshiradi va Elasticsearch indekslashda sekinlashadi",
+        "Elasticsearch javob berguncha PostgreSQL'dagi butun jadval qulflanib, boshqalarni bloklaydi",
+        "Qisman xato yoki turli tartibdagi yozuvlar ikki tizimni doimiy nomuvofiq qoldiradi",
+        "Jiddiy xavf yo'q: xatoda retry qilinsa, ikki tizim o'zi bir xil holatga keladi"
       ],
       "answer": 2,
       "why": "Ikki tizim orasida atomik yozish yo'q; CDC yoki transactional outbox bilan bitta haqiqat manbaidan hosila qurish kerak."
@@ -59,10 +59,10 @@
     {
       "q": "Haydovchi reytingi (top-100, 'men nechanchiman') soniyasiga 300 so'rov. Asosiy ballar PostgreSQL'da. Qaysi yondashuv to'g'ri?",
       "options": [
-        "Har so'rovda PostgreSQL'da butun jadvalni ORDER BY bilan saralash va ballarni faqat Redis'da saqlash",
-        "Ballar haqiqat manbai sifatida PostgreSQL'da, reyting esa hosila (masalan, Redis sorted set) sifatida va undan qayta qurish mumkin",
-        "Reytingni faqat Redis'da saqlash, PostgreSQL'dan voz kechish",
-        "Har bir reyting uchun alohida MongoDB kolleksiyasi"
+        "Har so'rovda PostgreSQL'da butun jadvalni ORDER BY bilan saralab, o'rinni hisoblash",
+        "Ballar PostgreSQL'da qoladi, reyting esa qayta quriladigan hosila (Redis sorted set)",
+        "Ball va reytingni faqat Redis sorted set'da saqlab, PostgreSQL'dagi nusxadan voz kechish",
+        "Ballarni MongoDB'ga ko'chirib, har bir reyting turi uchun alohida kolleksiya ochish"
       ],
       "answer": 1,
       "why": "Haqiqat manbai bitta bo'lishi kerak; hosila tez o'qish uchun va buzilsa manbadan qayta quriladi."
@@ -70,21 +70,21 @@
     {
       "q": "PostgreSQL'da analitik hisobotlar OLTP p99 latency'sini oshirmoqda. Odatda birinchi navbatda nima qilinadi?",
       "options": [
-        "Darhol ClickHouse klasteri va CDC",
-        "OLTP bazani MongoDB'ga ko'chirish",
-        "Hisobotlarni o'chirish",
-        "Hisobotlarni read replica'ga ko'chirish va/yoki oldindan agregat jadvallar, materialized view; hajm va ad-hoc talab o'sganda ustunli OLAP baza"
+        "Darhol alohida ClickHouse klasteri qurib, barcha jadvallarni CDC bilan ko'chirish",
+        "OLTP bazani MongoDB'ga ko'chirib, hisobotlarni aggregation pipeline'da qurish",
+        "Hisobotlarni to'xtatib, foydalanuvchilarga kuniga bir marta CSV eksport berish",
+        "Hisobotlarni read replica'ga yoki oldindan agregat (materialized view)ga o'tkazish"
       ],
       "answer": 3,
-      "why": "Avval mavjud stek ichidagi arzon yechimlar; maxsus baza o'lchangan aniq to'siq bo'lganda."
+      "why": "Avval mavjud stek ichidagi arzon yechimlar: read replica, agregat jadvallar, materialized view. Hajm va ad-hoc talab o'sganda ustunli OLAP baza kabi maxsus yechim o'lchangan aniq to'siq uchun olinadi."
     },
     {
       "q": "DynamoDB yoki Cassandra kabi query-first bazani tanlash qachon xavfli?",
       "options": [
-        "Kirish yo'llari hali noaniq va tez o'zgarib turganda - yangi so'rov qo'shish yangi jadval yoki indeks va ma'lumot ko'chirishni talab qiladi",
-        "Yozish hajmi katta bo'lganda",
-        "Ma'lumot kalit bo'yicha o'qilganda",
-        "Ko'p region kerak bo'lganda"
+        "Kirish yo'llari noaniq va tez o'zgarsa: yangi so'rov ma'lumot ko'chirishni talab qiladi",
+        "Yozish hajmi juda katta bo'lsa: query-first bazalar barcha yozishlarni bitta tugunda bajaradi",
+        "Ma'lumot asosan kalit bo'yicha o'qilsa: bunday o'qish har safar barcha tugunlarni aylanib chiqadi",
+        "Bir nechta region kerak bo'lsa: bunday bazalarda regionlararo replikatsiya imkoni yo'q"
       ],
       "answer": 0,
       "why": "Relational model kirish yo'llarini oldindan to'liq bilmasdan ham yangi so'rovlar qo'shishga imkon beradi; query-first modelda bu qimmat."
@@ -92,21 +92,21 @@
     {
       "q": "Qaror hujjatida (ADR) 'qayta ko'rib chiqish sharti' nima uchun kerak?",
       "options": [
-        "Rasmiyatchilik uchun",
-        "Investorlar uchun",
-        "Qaror qaysi aniq raqamli sharoitda (masalan, yozish 30 ming/s dan oshsa) eskirishini oldindan belgilaydi, shunda u dogmaga aylanmaydi va har hafta qayta muhokama ham qilinmaydi",
-        "Faqat interview uchun"
+        "Audit rasmiyatchiligi uchun: har bir ADR hujjatida bu bo'lim bo'lishi shart qilib qo'yilgan",
+        "Jamoa qarorni har sprintda qaytadan muhokama qilib, yangi bazalarni sinab ko'rib turishi uchun",
+        "Qaror qaysi aniq raqamli sharoitda (masalan, yozish 30 ming/s) eskirishini belgilaydi",
+        "Qaror yakuniyligini tasdiqlab, keyinchalik uni o'zgartirishga yo'l qo'ymaslik uchun"
       ],
       "answer": 2,
-      "why": "Trade-off ma'lum shartlarda to'g'ri; shart o'zgarsa, qaror qayta ko'rilishi kerakligi ko'rinadi."
+      "why": "Trade-off ma'lum shartlarda to'g'ri; shart o'zgarsa, qaror qayta ko'rilishi kerakligi ko'rinadi. Shunda qaror dogmaga aylanmaydi va har hafta qayta muhokama ham qilinmaydi."
     },
     {
       "q": "Discord xabarlarni Cassandra'dan ScyllaDB'ga ko'chirdi; Meta MySQL'da InnoDB'ni RocksDB'ga (MyRocks) almashtirdi. Ikkalasidagi umumiy migratsiya strategiyasi?",
       "options": [
-        "Relational modeldan NoSQL'ga o'tish",
-        "Ma'lumot modeli va API saqlanib, faqat storage engine almashtirilgan - migratsiya xavfi kamaygan",
-        "Barcha ma'lumotni object storage'ga ko'chirish",
-        "Sharding'dan voz kechish"
+        "Relational modeldan NoSQL'ga o'tib, ilova kodini yangi so'rov modeliga to'liq moslash",
+        "Ma'lumot modeli va API saqlangan, faqat storage engine almashgan: xavf kamaygan",
+        "Eski va yangi ma'lumotlarning barchasini object storage'ga ko'chirib chiqish",
+        "Sharding'dan voz kechib, ma'lumotni bitta kuchli serverga qayta birlashtirish"
       ],
       "answer": 1,
       "why": "Model va engine alohida qarorlar (12-dars); modelni saqlab engine'ni almashtirish ilova kodini deyarli o'zgartirmaydi."

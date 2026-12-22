@@ -18,10 +18,10 @@ sources:
 quiz:
   - q: "Server'da faqat `WriteTimeout: 30 * time.Second` o'rnatilgan, `ReadHeaderTimeout` va `ReadTimeout` nol. Klient so'rov sarlavhasini bir bayt/10 soniya tezlikda yubormoqda. Nima bo'ladi?"
     options:
-      - "Server 30 soniyadan keyin ulanishni uzadi, chunki WriteTimeout butun so'rov muddatini cheklaydi"
-      - "Server sarlavha o'qilayotgan ulanishni cheksiz ushlaydi: WriteTimeout sarlavha o'qish tugagandan keyin boshlanadi"
-      - "Go sarlavhani 10 soniyadan sekin kelsa avtomatik rad etadi"
-      - "Server darhol 408 qaytaradi"
+      - "Server 30 soniyadan keyin ulanishni uzadi, chunki WriteTimeout butun so'rovni cheklaydi"
+      - "Ulanish cheksiz ushlanadi: WriteTimeout faqat sarlavha o'qilgandan keyingi bosqichni cheklaydi"
+      - "Go sarlavha baytlari orasida 10 soniyalik pauzani ko'rib, ulanishni avtomatik rad etadi"
+      - "Server WriteTimeout tugagach klientga 408 javobini yozadi va shundan keyin uni yopadi"
     answer: 1
     explain: "Hujjatga ko'ra WriteTimeout yangi so'rov sarlavhasi o'qilgach qayta o'rnatiladi, ya'ni sarlavha o'qish bosqichini cheklamaydi. Slowloris turidagi hujumdan ReadHeaderTimeout himoya qiladi. Default hamma timeout nol, ya'ni cheksiz."
   - q: "`mux.HandleFunc(\"GET /files/{path...}\", a)` va `mux.HandleFunc(\"GET /files/index.html\", b)` ro'yxatdan o'tgan. `GET /files/index.html` qaysi handler'ga boradi?"
@@ -34,42 +34,42 @@ quiz:
     explain: "Go 1.22 ServeMux'da ro'yxatdan o'tish tartibi emas, aniqlik hal qiladi: b ning mos yo'llar to'plami a ning to'plamining qismi. Panic faqat ikkala pattern ham bir-birini qoplamaydigan holda, lekin umumiy yo'llarga mos kelganda chiqadi (masalan GET /a/{x} va GET /{y}/b)."
   - q: "`GET /vehicles/{id}` pattern'iga `DELETE /vehicles/42` so'rovi keldi. Boshqa pattern yo'q. Natija?"
     options:
-      - "404 page not found"
-      - "200, chunki method pattern'da e'tiborga olinmaydi"
-      - "405 Method Not Allowed va Allow: GET, HEAD sarlavhasi"
-      - "Panic"
+      - "404 Not Found, chunki `DELETE` uchun mos keladigan pattern umuman yo'q"
+      - "200 OK, chunki ServeMux pattern'dagi methodni faqat tavsiya deb qaraydi"
+      - "405 Method Not Allowed va `Allow: GET, HEAD` sarlavhasi qaytadi"
+      - "501 Not Implemented, chunki `DELETE` uchun handler hali ro'yxatga olinmagan"
     answer: 2
     explain: "Lokal sinovda aynan shu chiqdi: 405 va Allow=\"GET, HEAD\". Yo'l mos keladigan, lekin method mos kelmaydigan pattern bo'lsa, ServeMux 404 emas, 405 qaytaradi."
   - q: "Quyidagi main to'g'rimi? `go srv.ListenAndServe(); <-ctx.Done(); srv.Shutdown(shutdownCtx)` va undan keyin main tugaydi."
     options:
-      - "Ha, Shutdown sinxron ishlaydi va barcha so'rovlar tugaguncha kutadi, shuning uchun muammo yo'q"
-      - "Yo'q: ListenAndServe xatosi e'tiborsiz qoldiriladi, lekin Shutdown'ga tegishli muammo yo'q"
-      - "Yo'q, Shutdown goroutine'da chaqirilishi shart"
-      - "Muammoli: Shutdown natijasi tekshirilmaydi va ListenAndServe xatosi (masalan port band) jim yo'qoladi; ErrServerClosed'ni normal deb hisoblab, boshqa xatolarni qaytarish kerak"
+      - "Ha, `Shutdown` sinxron bo'lib, barcha so'rovlarni kutadi, shuning uchun boshqa tekshiruv kerak emas"
+      - "Yo'q, `ListenAndServe` main goroutine'da turishi shart, aks holda `Shutdown` uni to'xtata olmaydi"
+      - "Yo'q, `Shutdown` alohida goroutine'da chaqirilmasa, `ListenAndServe` bilan deadlock bo'ladi"
+      - "Muammoli: `Shutdown` va `ListenAndServe` xatolari tekshirilmay, jim yo'qoladi"
     answer: 3
     explain: "Shutdown sinxron, lekin xatosini tekshirmasangiz muddati o'tib ketganini bilmaysiz (ctx xatosi), qolgan ulanishlar uchun srv.Close kerak bo'ladi. ListenAndServe xatosini jim yutish esa port band bo'lganda servis ishlamay turgani sezilmasligiga olib keladi. ErrServerClosed Shutdown'dan keyingi kutilgan natija."
   - q: "SSE (server-sent events) endpoint'i bir necha daqiqa ochiq turadi, server esa `WriteTimeout: 30 * time.Second` bilan ishga tushgan. Eng to'g'ri yechim?"
     options:
-      - "WriteTimeout'ni 1 soatga oshirish: hamma endpoint uchun"
-      - "Shu handler ichida `http.NewResponseController(w).SetWriteDeadline(...)` bilan har yozishdan oldin deadline'ni uzaytirish yoki olib tashlash"
-      - "WriteTimeout'ni butunlay o'chirish va boshqa hech narsa qilmaslash"
-      - "http.TimeoutHandler ishlatish: u streaming'ni qo'llab-quvvatlaydi"
+      - "Global `WriteTimeout` ni 1 soatga oshirib, shu muddatni hamma endpoint uchun qo'llash"
+      - "Handler'da `http.NewResponseController(w)` bilan write deadline'ni uzaytirib borish"
+      - "Global `WriteTimeout` ni butunlay o'chirib, boshqa endpoint'larga hech narsa qo'shmaslik"
+      - "Handler'ni `http.TimeoutHandler` bilan o'rab, unga streaming uchun uzun muddat berish"
     answer: 1
     explain: "ResponseController (Go 1.20) per-request deadline beradi. TimeoutHandler Flusher'ni qo'llab-quvvatlamaydi, shuning uchun streaming uchun mos emas. Global WriteTimeout'ni kattalashtirish esa oddiy endpoint'larni himoyasiz qoldiradi."
   - q: "Shutdown(ctx) chaqirildi, ctx 5 soniyadan keyin tugadi, bitta so'rov hali ishlayapti. Shutdown nima qaytaradi va keyin nima qilish kerak?"
     options:
-      - "nil qaytaradi, so'rov o'zi tugaydi"
-      - "ctx xatosini (context.DeadlineExceeded) qaytaradi; keyin srv.Close() bilan qolgan ulanishlarni majburan yopish kerak"
-      - "ErrServerClosed qaytaradi va server allaqachon to'liq to'xtagan"
-      - "Panic qiladi"
+      - "nil qaytaradi, qolgan so'rov esa fonda o'zi tugaydi, qo'shimcha amal kerak emas"
+      - "`context.DeadlineExceeded` qaytaradi; keyin `srv.Close()` bilan majburan yopiladi"
+      - "`http.ErrServerClosed` qaytaradi, ya'ni faol ulanishlar ham allaqachon yopilgan"
+      - "nil qaytaradi, lekin faol so'rovning context'i bekor bo'lib, u darhol to'xtaydi"
     answer: 1
     explain: "Hujjat: agar tugashdan oldin ctx muddati o'tsa, Shutdown ctx xatosini qaytaradi. Faol ulanishlar o'z-o'zidan yopilmaydi, shuning uchun muddat o'tgach Close chaqiriladi. Lokal sinovda 3-holat aynan shu: errors.Is(err, context.DeadlineExceeded) true."
   - q: "Handler ichida `if err != nil { http.Error(w, \"xato\", 400) }` yozilgan, ortidan return yo'q va kod ishlashda davom etadi. Natija?"
     options:
-      - "Javob 400 bo'ladi va keyingi kod ham ishlaydi; keyingi Write sarlavhani qayta yubormaydi, lekin tana xato matniga qo'shilib ketadi"
-      - "Go return'ni o'zi qo'shadi"
-      - "Server panic qiladi"
-      - "Keyingi kod ishlamaydi, chunki http.Error handler'ni to'xtatadi"
+      - "Javob 400 bo'lib qoladi, keyingi kod ham ishlab, tanaga qo'shib yozadi"
+      - "Go `http.Error` dan keyin handler'ga `return` ni o'zi qo'shadi va kod shu yerda to'xtaydi"
+      - "Server ikkinchi yozuvda panic qiladi va klient 400 o'rniga uzilgan ulanish oladi"
+      - "Keyingi kod ishlamaydi, chunki `http.Error` javobni yopib, handler'ni to'xtatib qo'yadi"
     answer: 0
     explain: "http.Error handler'dan chiqmaydi, u faqat javobni yozadi. Return unutilsa, mantiq davom etadi (masalan, yana yozadi yoki ma'lumotni saqlaydi) va 'superfluous WriteHeader' ogohlantirishi chiqishi mumkin. 100 Go Mistakes #80 aynan shu xato haqida."
 task:

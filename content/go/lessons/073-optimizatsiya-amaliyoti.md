@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "CPU profilda `fmt.Sprintf` kumulativ 66% chiqdi (u har nuqtada map kaliti yasaydi). Eng to'g'ri keyingi qadam qaysi?"
     options:
-      - "Butun funksiyani unsafe bilan qayta yozish"
-      - "Darhol PGO yoqish"
-      - "Gipoteza qo'yish ('kalit yasash qimmat'), shu bitta narsani o'zgartirish va o'sha benchmark'ni qayta ishga tushirib solishtirish"
-      - "Hisobotni goroutine'lar bilan parallellashtirish"
+      - "Sprintf o'rniga butun funksiyani `unsafe` bilan nol-nusxali qilib qayta yozish"
+      - "Kodga tegmasdan darhol PGO yoqib, `fmt.Sprintf` ulushi kamayishini kutish"
+      - "Gipoteza qo'yib, bitta narsani o'zgartirish va o'sha benchmark bilan solishtirish"
+      - "Hisobotni bir nechta goroutine'ga bo'lib, `fmt.Sprintf` vaqtini parallellashtirish"
     answer: 2
     explain: "Profil issiq joyni ko'rsatadi, lekin yechim isbot emas. Tsikl: gipoteza, bitta o'zgartirish, qayta o'lchash. unsafe va parallellik xavf va murakkablik qo'shadi, ular profil boshqa narsani ko'rsatsa kerak bo'ladi."
   - q: "V1 va V2 medianlari 428 va 410 mikrosekund, 10 ta o'lchovning min..max oraliqlari kesishadi, B/op esa 110280 dan 81464 gacha tushdi. Qaysi xulosa to'g'ri?"
     options:
-      - "Vaqt bo'yicha yaxshilanish isbotlanmadi (shovqin), lekin B/op kamayishi deterministik va haqiqiy; o'zgartirishni xotira tejash sifatida saqlash mumkin, tezlashish sifatida e'lon qilmaslik kerak"
-      - "V2 4.3% tezroq, bu isbotlangan"
-      - "V2 sekinroq"
-      - "B/op ga ishonib bo'lmaydi, chunki u o'zgaruvchan"
+      - "Vaqt yutug'i isbotlanmadi, B/op kamayishi esa haqiqiy: tezlashdi demaslik kerak"
+      - "V2 taxminan 4% tezroq ekani isbotlandi, chunki uning medianasi V1 nikidan past"
+      - "Oraliqlar kesishgani uchun vaqt farqi ham, B/op farqi ham shovqin deb olinadi"
+      - "B/op kamaygani uchun tezlashish ham isbotlangan, chunki kam xotira doim tezroq"
     answer: 0
     explain: "ns/op shovqinli, B/op esa o'lchovlar orasida deyarli bir xil (110280-110282). Shuning uchun xotira bo'yicha farq haqiqiy, vaqt bo'yicha esa oraliqlar kesishgani uchun isbotlanmagan."
   - q: "Nega bir vaqtda uchta o'zgartirishni (kalit turi, oldindan ajratish, saralash usuli) kiritib, bitta o'lchov o'tkazish yomon?"
     options:
-      - "Go bunga ruxsat bermaydi"
-      - "Foyda yoki zararni qaysi o'zgartirish keltirganini ajrata olmaysiz; bittasi yordam berib, boshqasi zarar qilsa, ular bir-birini yashiradi"
-      - "Benchmark faqat bitta funksiyani o'lchaydi"
-      - "pprof uch o'zgartirishni qo'llab-quvvatlamaydi"
+      - "Go benchmark framework bir o'lchovda bittadan ortiq kod o'zgarishiga ruxsat bermaydi"
+      - "Qaysi o'zgartirish foyda yoki zarar berganini ajratib bo'lmaydi"
+      - "Benchmark faqat bitta funksiyani o'lchaydi, qolgan ikki o'zgarish natijaga kirmaydi"
+      - "pprof uchta o'zgarishli binar profilini eski profil bilan solishtira olmaydi"
     answer: 1
     explain: "Bu o'lchovda kalit turini o'zgartirish 6.9 baravar tezlashtirdi, keyingi qadam esa vaqtda ko'rinmadi. Agar ikkalasi birgalikda kiritilsa, ikkinchisining foydasiz ekani ko'rinmas edi."
   - q: "Mikrobenchmark 7 baravar tezlashish ko'rsatdi, lekin production'da p99 latency o'zgarmadi. Qaysi sabab eng ehtimoliy?"
     options:
-      - "Go versiyasi eski"
-      - "Production'da benchmark ishlamaydi"
-      - "GC o'chirilgan"
-      - "Production latency'da bu funksiya ulushi kichik (vaqt DB, tarmoq yoki boshqa joyda ketadi) yoki benchmark yuklamasi haqiqiy kirishni aks ettirmaydi; production profili bilan tasdiqlash kerak edi"
+      - "Go versiyasi eski bo'lsa, mikrobenchmark natijasi production'ga hech qachon o'tmaydi"
+      - "Production build'da benchmark ishlamaydi, shuning uchun tezlashgan kod ham qo'llanmaydi"
+      - "Production'da GC yoqiq, mikrobenchmark esa GC'siz ishlaydi va shu farq hammasini yeydi"
+      - "Funksiyaning latency'dagi ulushi juda kichik yoki benchmark kirishi realga o'xshamaydi"
     answer: 3
     explain: "Amdahl qonuni: funksiya umumiy vaqtning kichik qismi bo'lsa, uni cheksiz tezlashtirish ham umumiy natijani o'zgartirmaydi. Profil production'dan (net/http/pprof, 64-dars) yoki real kirish bilan olinishi shart."
   - q: "Optimallashtirishni qachon to'xtatish kerak?"
     options:
-      - "Benchmark nolga yetganda"
-      - "Kod murakkablashganda emas, tezlashganda"
-      - "Maqsad (masalan, p99 byudjeti yoki CPU xarajati) bajarilganda yoki keyingi o'zgartirish o'lchanadigan foyda bermay qolganda"
-      - "Bir kunlik ish tugaganda"
+      - "Benchmark'dagi ns/op va allocs/op qiymatlari nolga yetib borgan paytda"
+      - "Kod murakkablashsa ham, biror tezlashish topilayotgan ekan, davom etaverish kerak"
+      - "Maqsad bajarilganda yoki o'zgarish o'lchanadigan foyda bermaganda"
+      - "Profildagi eng yuqori funksiya ro'yxatdan butunlay yo'qolib ketgan paytda"
     answer: 2
     explain: "Maqsad oldindan raqam bilan belgilanadi. Keyingi o'zgartirish shovqin ichida qolsa (V1 dan V2 ga kabi), davom etish murakkablikni oshiradi, foydani emas."
   - q: "PGO (69-dars) bu tsiklda qayerga qo'yiladi?"
     options:
-      - "Birinchi qadamga: avval PGO, keyin boshqasi"
-      - "Kod darajasidagi o'zgartirishlardan keyin, kompilyator darajasidagi qo'shimcha qadam sifatida; profil yangilangan kodning real yuklamasidan olinadi va A/B o'lchanadi"
-      - "PGO benchmark o'rnini bosadi"
-      - "PGO faqat test uchun"
+      - "Eng birinchi qadamga: avval PGO yoqiladi, kod o'zgartirishlari esa undan keyin"
+      - "Kod o'zgarishlaridan keyin, yangi real profil bilan va A/B o'lchov orqali"
+      - "Benchmark o'rniga: PGO yoqilgach, alohida o'lchov va solishtirish shart bo'lmaydi"
+      - "Faqat test build'iga: PGO production binariga qo'llanmaydi, u o'lchov vositasi"
     answer: 1
     explain: "PGO'ning foydasi kafolatlanmagan va profilga bog'liq (69-dars). Kod o'zgargach eski profil mos kelmay qolishi mumkin; shuning uchun u tsiklning oxirida, yangi profil bilan va o'lchov bilan qo'llanadi."
 task:

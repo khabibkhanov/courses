@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Nima uchun Martin Hungarian notation (`strName`, `iCount`) zamonaviy tillarda kerak emas deb hisoblaydi?"
     options:
-      - "Chunki prefikslar juda uzun"
-      - "Chunki zamonaviy tillar va IDE tipni o'zi ko'rsatadi va tekshiradi, nomdagi tip esa tip o'zgarganda eskirib, yolg'onga aylanadi"
-      - "Chunki Microsoft uni taqiqlagan"
-      - "Chunki u faqat C++ da ishlaydi"
+      - "Chunki prefikslar nomni uzaytiradi va bir qatorga sig'adigan kod hajmini kamaytiradi"
+      - "Chunki tipni til va IDE o'zi ko'rsatadi, nomdagi prefiks esa tip o'zgarganda eskirib, yolg'onga aylanadi"
+      - "Chunki Microsoft .NET qo'llanmasida taqiqlagani uchun u boshqa tillardan ham chiqarilgan"
+      - "Chunki u faqat C va C++ sintaksisiga mos, boshqa tillarda prefiksli nom kompilyatsiya bo'lmaydi"
     answer: 1
     explain: "Hungarian notation kompilyator tiplarni tekshirmagan davrda foydali edi. Endi tip tizimi bu ishni qiladi, nomdagi kod esa takror ma'lumot: tip o'zgarganda kimdir nomni yangilashni unutadi."
   - q: "`interface IVehicleRepository` va `class VehicleRepository implements IVehicleRepository`. Martin bu holatda qanday yechimni afzal ko'radi?"
     options:
-      - "Interfeysga `I` prefiksini qoldirish"
-      - "Ikkalasini ham bir xil nomlash"
-      - "Interfeysni toza qoldirish (`VehicleRepository`) va kerak bo'lsa implementatsiyani kodlash (`PostgresVehicleRepository` yoki `VehicleRepositoryImpl`)"
-      - "Interfeysdan voz kechish"
+      - "`I` prefiksini qoldirish, chunki foydalanuvchi interfeys bilan ishlayotganini nomdan bilishi shart"
+      - "Interfeys va klassga aynan bir xil nom berib, ularni faqat fayl joylashuvi orqali ajratish"
+      - "Interfeys nomini toza qoldirib, implementatsiyani kodlash: `PostgresVehicleRepository`"
+      - "Interfeysdan butunlay voz kechish, chunki Martin bitta implementatsiyali interfeysni taqiqlaydi"
     answer: 2
     explain: "Martin interfeys foydalanuvchilariga u interfeys ekanini bilish shart emasligini aytadi. Agar biri kodlanishi kerak bo'lsa, implementatsiyani kodlash afzal. Eng yaxshisi - implementatsiyani nima bilan farq qilishi bo'yicha nomlash (`Postgres...`)."
   - q: "Qaysi \"kodlash\" TypeScript'da hali ham foydali?"
@@ -38,18 +38,18 @@ quiz:
     explain: "O'lchov birligi tip tizimida ko'rinmaydi: `number` millisekundmi yoki soniyami, kompilyator bilmaydi. Shuning uchun birlik nomda foydali. Qolganlari tip tizimi allaqachon beradigan ma'lumotni takrorlaydi."
   - q: "TypeScript klassida `private _speed: number` bor. Hozirgi TypeScript/JavaScript'da `_` prefiksi haqida qaysi gap to'g'ri?"
     options:
-      - "`private` kalit so'zi yoki `#speed` maydoni private'likni til darajasida ifodalaydi, shuning uchun `_` ko'pincha takror; istisno - getter bilan bir xil nomli maydon"
-      - "`_` prefiksi maydonni runtime'da yashiradi"
-      - "`_` prefiksisiz TypeScript private maydonga ruxsat bermaydi"
-      - "`_` prefiksi performance'ni oshiradi"
+      - "`private` yoki `#speed` private'likni til o'zi ifodalaydi, `_` ko'pincha takror"
+      - "`_` prefiksi maydonni runtime'da tashqaridan yashiradi va unga murojaat qilib bo'lmay qoladi"
+      - "`_` prefiksisiz TypeScript kompilyatori maydonni `private` deb e'lon qilishga ruxsat bermaydi"
+      - "`_` prefiksi JavaScript engine'ga maydon ichki ekanini bildiradi va unga murojaatni tezlashtiradi"
     answer: 0
     explain: "`_` faqat konvensiya, u hech narsani yashirmaydi. `private` kompilyatsiya vaqtida, `#field` esa runtime'da ham himoya qiladi. `get speed()` va maydon bir xil nomga ega bo'la olmagani uchun `_speed` yoki `#speed` ishlatish oqilona istisno."
   - q: "Jamoangiz NestJS loyihasida barcha interfeyslar `I` bilan boshlanadi (`IUserService`, `IConfig`) va bu 300 ta faylda. Siz yangi modul yozyapsiz. Eng oqilona harakat qaysi?"
     options:
-      - "Yangi modulda `I` ni ishlatmaslik, chunki Martin shunday deydi"
-      - "Butun loyihadagi `I` prefikslarini bitta PR bilan olib tashlash"
-      - "Hozircha mavjud konvensiyaga amal qilish va konvensiyani o'zgartirishni jamoa bilan alohida muhokama qilish"
-      - "Linter'ni o'chirish"
+      - "Yangi modulda `I` prefiksini ishlatmaslik, chunki Martin tavsiyasi loyiha odatidan ustun turadi"
+      - "Butun loyihadagi `I` prefikslarini yangi modul bilan birga bitta PR'da olib tashlab yuborish"
+      - "Hozircha mavjud konvensiyaga amal qilib, uni o'zgartirishni jamoada alohida muhokama qilish"
+      - "Linter'dagi nomlash qoidasini o'chirib, har bir dasturchiga o'z uslubini tanlashga ruxsat berish"
     answer: 2
     explain: "Bitta loyihada ikki konvensiya bo'lishi har ikkalasidan yomonroq (12-dars). Konvensiyani o'zgartirish jamoa qarori bo'lishi kerak va bosqichma-bosqich, alohida PR'larda amalga oshiriladi."
 task:

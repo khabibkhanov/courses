@@ -12,26 +12,26 @@ sources:
 quiz:
   - q: "Fowler bo'yicha code smell nima?"
     options:
-      - "Linter topadigan har qanday ogohlantirish"
-      - "Tezda ko'zga tashlanadigan, odatda chuqurroq muammoga mos keladigan sirtqi belgi"
-      - "Har doim darhol tuzatilishi kerak bo'lgan xato"
-      - "Performance muammosi"
+      - "Linter yoki statik analizator chiqaradigan har qanday ogohlantirish"
+      - "Chuqurroq muammoga ko'pincha mos keladigan sirtqi, ko'zga tashlanadigan belgi"
+      - "Ko'rilgan zahoti albatta tuzatilishi shart bo'lgan yashirin mantiqiy xato"
+      - "Profiling paytida aniqlanadigan performance yoki xotira bilan bog'liq muammo"
     answer: 1
     explain: "Smell - belgi, tashxis emas. Fowler ta'kidlaydiki, smell'ni ko'rish oson, lekin u har doim muammo degani emas: uzun funksiyaning ba'zilari mutlaqo normal. Shuning uchun smell chuqurroq qarash uchun signal."
   - q: "Fowler va Beck Long Function smell'ida asosiy mezon nima deb aytadi?"
     options:
-      - "Funksiya 20 qatordan oshmasligi"
-      - "Funksiyada bitta return bo'lishi"
-      - "Funksiya nima qilishi va qanday qilishi o'rtasidagi semantik masofa"
-      - "Funksiyadagi o'zgaruvchilar soni"
+      - "Funksiya tanasi 20 qatordan oshmasligi kerak"
+      - "Funksiyada bitta `return` nuqtasi bo'lishi kerak"
+      - "Nima qilishi va qanday qilishi orasidagi semantik masofa"
+      - "Funksiyadagi lokal o'zgaruvchilarning umumiy soni"
     answer: 2
     explain: "Kitobda kalit qatorlar soni emas, \"nima\" va \"qanday\" orasidagi masofa ekanligi aytiladi. Agar kod blokini tushunish uchun komment kerak bo'lsa, u blokni niyatni aytuvchi nom bilan funksiyaga chiqarish signali."
   - q: "Ikki funksiyada o'xshash, lekin bir xil bo'lmagan kod bor: qadamlar tartibi farq qiladi. Takrorni olib tashlash uchun birinchi qadam qaysi?"
     options:
-      - "Slide Statements bilan o'xshash qismlarni yonma-yon qo'yish, keyin Extract Function"
-      - "Ikkalasini bitta funksiyaga birlashtirib, boolean flag qo'shish"
-      - "Pull Up Method"
-      - "Hech narsa qilmaslik, chunki kod bir xil emas"
+      - "Slide Statements bilan o'xshash qismlarni yonma-yon qo'yish"
+      - "Ikkalasini birlashtirib, tartibni boolean flag bilan tanlash"
+      - "Pull Up Method bilan ikkalasini superklassga ko'chirish"
+      - "Hech narsa qilmaslik: har xil kodni birlashtirib bo'lmaydi"
     answer: 0
     explain: "Kitob o'xshash, lekin bir xil bo'lmagan kod uchun avval Slide Statements bilan o'xshash qatorlarni birga to'plashni, keyin ularni chiqarishni tavsiya qiladi. Flag qo'shish yangi smell (flag argument) yaratadi. Pull Up Method faqat umumiy superklass bo'lganda."
   - q: "`createInvoice(customerId, customerName, customerTin, customerAddress, items, currency)` signaturasida mijoz maydonlari doim birga keladi va chaqiruvchida `customer` obyekti allaqachon bor. Qaysi refaktoring eng to'g'ri?"
@@ -44,18 +44,18 @@ quiz:
     explain: "Chaqiruvchida butun obyekt bor va undan maydonlar ajratib uzatilyapti. Preserve Whole Object - aynan shu holat uchun. Agar obyekt bo'lmaganida, Introduce Parameter Object mos kelardi."
   - q: "Funksiyaga yaxshi nom topa olmayapsiz. Kitob bo'yicha bu nimani bildirishi mumkin?"
     options:
-      - "Nom uzunroq bo'lishi kerak"
-      - "Dizaynda chuqurroq muammo bor: funksiya bir nechta ishni qilayotgan yoki noaniq chegaraga ega bo'lishi mumkin"
-      - "Funksiyaga komment yozish kerak"
-      - "Hech narsa, nomlash shunchaki qiyin"
+      - "Nom qisqa bo'lyapti: barcha qilinadigan ishni nomda sanash kerak"
+      - "Chuqurroq dizayn muammosi: funksiya chegarasi noaniq bo'lishi mumkin"
+      - "Nom o'rniga batafsil komment yozish kerak, shunda umumiy nom ham yetarli bo'ladi"
+      - "Hech narsa: nomlash doim qiyin va tuzilish haqida xabar bermaydi"
     answer: 1
     explain: "Mualliflar yaxshi nom topishdagi qiyinchilik ko'pincha chuqurroq dizayn muammosining belgisi ekanini aytadi va nom ustida ishlash ko'pincha kodni soddalashtirganini qayd etadi."
   - q: "Qaysi holatda Duplicated Code smell'ini olib tashlash zararli bo'lishi mumkin?"
     options:
-      - "Ikki nusxa bir xil biznes qoidasini ifodalaydi"
-      - "Takror bitta faylda"
-      - "Ikki kod tasodifan bir xil ko'rinadi, lekin turli sabablarga ko'ra va turli vaqtda o'zgaradi"
-      - "Takror testlarda"
+      - "Ikki nusxa bitta biznes qoidasi bo'lib, birga o'zgarishi kerak bo'lsa"
+      - "Nusxalar bitta faylda turib, funksiyaga chiqarish oson bo'lsa"
+      - "Kod tasodifan o'xshash, lekin turli sabab va vaqtda o'zgarganda"
+      - "Takror testlarda bo'lib, bir xil fixture kodi ko'p joyda uchrasa"
     answer: 2
     explain: "Tasodifiy o'xshashlik bilim takrori emas. Ularni birlashtirish keyinchalik flag va shartlar bilan to'la noto'g'ri abstraksiyaga olib keladi (8-dars, Sandi Metz)."
 task:

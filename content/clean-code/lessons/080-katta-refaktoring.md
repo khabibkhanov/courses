@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Jamoa eski PHP monolitni yangi NestJS servisi bilan almashtirmoqchi. Qaysi yondashuv Fowler maqolasidagi Strangler Fig g'oyasiga mos?"
     options:
-      - "Yangi tizimni 12 oy yonida qurib, bir kunda to'liq o'tish"
-      - "Monolitni avval to'liq refaktoring qilib, keyin ko'chirish"
-      - "Yangi tizimni eski tizim atrofida bosqichma-bosqich qurish: avval kichik qismlar, ko'pincha yangi funksiyalar, va har bir qism tayyor bo'lganda trafikni unga yo'naltirish"
-      - "Ikkala tizimni doim parallel ishlatish"
+      - "Yangi tizimni 12 oy davomida yonida qurib, tayyor bo'lgach bir kunda to'liq o'tish"
+      - "Avval monolitni PHP'da to'liq refaktoring qilib, keyin uni bir yo'la NestJS'ga ko'chirish"
+      - "Yangi tizimni eski atrofida bosqichma-bosqich qurib, trafikni qismlab unga yo'naltirish"
+      - "Ikkala tizimni doimiy parallel ishlatib, har bir so'rovni ikkalasida ham bajarib turish"
     answer: 2
-    explain: "Strangler Fig - asta-sekin almashtirish: kichik qismlardan boshlash, biznesga erta qiymat berish va eski tizim haqida o'rganish. Birinchi variant Fowler ogohlantiradigan \"to'liq qayta yozish\". To'rtinchi variantda transitional architecture hech qachon olib tashlanmaydi."
+    explain: "Strangler Fig - asta-sekin almashtirish: kichik qismlardan, ko'pincha yangi funksiyalardan boshlash, biznesga erta qiymat berish va eski tizim haqida o'rganish. Bir kunda o'tish Fowler ogohlantiradigan \"to'liq qayta yozish\". Doimiy parallel ishlatishda transitional architecture hech qachon olib tashlanmaydi."
   - q: "Branch by Abstraction'da birinchi qadam nima?"
     options:
-      - "Mijoz kodining bir qismi va almashtiriladigan supplier orasida abstraksiya qatlami yaratish va o'sha mijozlarni unga ulash"
-      - "Yangi supplier'ni yozish"
-      - "Feature branch ochish"
-      - "Eski supplier'ni o'chirish"
+      - "Mijoz va supplier orasida abstraksiya qatlami yaratish"
+      - "Eski supplier yoniga yangi supplier'ni to'liq yozib chiqish"
+      - "Alohida feature branch ochib, almashtirishni o'sha yerda boshlash"
+      - "Eski supplier'ni o'chirib, kompilyatsiya xatolari bo'yicha yurish"
     answer: 0
     explain: "Avval abstraksiya, keyin barcha mijozlarni unga ko'chirish, keyin yangi implementatsiya va o'tish, oxirida eskisini (va ehtimol abstraksiyaning o'zini) o'chirish. Bu jarayonda tizim doim yig'iladi va ishlaydi."
   - q: "Parallel Change'ning uchta bosqichi qaysi tartibda?"
@@ -38,26 +38,26 @@ quiz:
     explain: "Expand - yangi versiyani eskisi bilan yonma-yon qo'shish. Migrate - mijozlarni yangisiga o'tkazish. Contract - eskisini olib tashlash."
   - q: "`users.full_name` ustunini `first_name` va `last_name` ga bo'lish kerak. Ilova bir nechta instansiyada rolling deploy bilan ishlaydi. Qaysi reja xavfsiz?"
     options:
-      - "Bitta migratsiyada `full_name` ni o'chirib, yangi ustunlarni qo'shish va kodni bir vaqtda deploy qilish"
-      - "Yangi ustunlarni qo'shish, kodni ikkala joyga yozadigan qilish, eski qatorlarni backfill qilish, o'qishni yangi ustunlarga o'tkazish, keyin alohida release'da `full_name` ni o'chirish"
-      - "Ustunni `name` ga qayta nomlash"
-      - "`full_name` ni saqlab, frontend'da bo'lish"
+      - "Bitta migratsiyada `full_name` ni o'chirib, yangi ustunlarni qo'shish va kodni shu deploy'da almashtirish"
+      - "Ustun qo'shish, ikkalasiga yozish, backfill, o'qishni ko'chirish, keyingi release'da `full_name` ni o'chirish"
+      - "`full_name` ni `first_name` ga qayta nomlab, bo'sh `last_name` ustunini qo'shish va keyin kodni deploy qilish"
+      - "Yangi ustunlarga ko'chirib, shu migratsiyada `full_name` ni o'chirish va so'ng instansiyalarni yangilash"
     answer: 1
-    explain: "Bu expand/contract. Rolling deploy paytida eski va yangi kod bir vaqtda ishlaydi, shuning uchun sxema ikkalasini ham qo'llab-quvvatlashi kerak. Birinchi variant deploy paytida eski instansiyalarni buzadi."
+    explain: "Bu expand/contract. Rolling deploy paytida eski va yangi kod bir vaqtda ishlaydi, shuning uchun sxema ikkalasini ham qo'llab-quvvatlashi kerak. `full_name` ni bitta migratsiyada o'chirish deploy paytida eski instansiyalarni buzadi."
   - q: "Fowler Parallel Change maqolasida qaysi xavfni alohida ta'kidlaydi?"
     options:
-      - "Expand bosqichi juda tez bo'lishi"
-      - "Migratsiya hech qachon kerak emasligi"
-      - "Contract bosqichi o'tkazib yuborilsa, kod bazasi avvalgidan ham yomon holatda qoladi: endi ikki versiya bor"
-      - "Feature flag ishlatib bo'lmasligi"
+      - "Expand bosqichi juda tez o'tib ketib, klientlar yangi interfeysni sezmay qolishi"
+      - "Interfeys o'zgarishida ma'lumot migratsiyasi umuman kerak emas deb hisoblash"
+      - "Contract bosqichi qolib ketsa, ikki versiyali kod avvalgidan ham yomonlashib qoladi"
+      - "Parallel change davomida feature flag ishlatib bo'lmasligi va release to'xtashi"
     answer: 2
     explain: "Parallel change intizom talab qiladi. Migratsiya oxiriga yetkazilmasa, eski va yangi interfeys abadiy yonma-yon yashaydi. Deprecation belgilari, hujjat va TODO'lar qaysi versiya almashtirilayotganini ko'rsatishga yordam beradi."
   - q: "Branch by Abstraction va feature branch'ning asosiy farqi nimada?"
     options:
-      - "Branch by Abstraction'da o'zgarish asosiy branch (trunk) ichida, abstraksiya ortida bosqichma-bosqich qilinadi va tizim istalgan payt release qilinishi mumkin; feature branch'da o'zgarish alohida branch'da to'planadi va oxirida katta merge bo'ladi"
-      - "Branch by Abstraction faqat git'da ishlaydi"
-      - "Feature branch'da testlar bo'lmaydi"
-      - "Farq yo'q, bu bir xil narsa"
+      - "O'zgarish trunk ichida abstraksiya ortida qilinadi, alohida branch'da to'planmaydi"
+      - "Branch by Abstraction git'da har bir abstraksiya uchun alohida uzoq branch ochadi"
+      - "Feature branch'da test yozib bo'lmaydi, Branch by Abstraction'da esa test majburiy"
+      - "Farqi faqat nomda: ikkalasida ham o'zgarish alohida branch'da to'planib, merge qilinadi"
     answer: 0
     explain: "Nomni Paul Hammant trunk-based development'ni targ'ib qilish kontekstida bergan. G'oya: \"branch\" version control'da emas, kod ichida, abstraksiya ortida. Shu tufayli continuous delivery uzilmaydi."
 task:

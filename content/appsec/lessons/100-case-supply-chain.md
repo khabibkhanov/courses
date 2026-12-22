@@ -16,52 +16,52 @@ sources:
 quiz:
   - q: "Freund xabariga ko'ra xz backdoor'ining bir qismi 'faqat tarball'larda' bo'lgan. Bu dasturchi uchun qanday amaliy xulosa beradi?"
     options:
-      - "Release artefakti (tarball) va uning manba repozitoriysi bir-biridan farq qilishi mumkin; artefaktni manba bilan solishtirish yoki manbadan o'zi build qilish kerak"
-      - "Git repozitoriysini tekshirish yetarli: tarball doim git bilan bir xil"
-      - "Tarball'dan foydalanish taqiqlangan"
-      - "Faqat Debian paketlariga tegishli"
+      - "Tarball manbadan farq qilishi mumkin: ularni solishtirish yoki manbadan build qilish kerak"
+      - "Git repozitoriysini tekshirish kifoya: release tarball doim git bilan bir xil"
+      - "Tarball ishlatmaslik shart: generatsiya qilingan har qanday fayl zararli belgisi"
+      - "Bu faqat Debian paketlariga tegishli: boshqa tizimlarda tarball xavf tug'dirmaydi"
     answer: 0
-    explain: "Xabarga ko'ra build-to-host.m4 dagi qator tarball'larda bor, git manbada yo'q (GitHub 'source code' havolalari repozitoriydan generatsiya qilingani uchun ularda yo'q). Artefakt va manba orasidagi farq hujumchi ishlatadigan bo'shliq. Hamma tarball'ni taqiqlash esa amaliy emas: generatsiya qilingan fayllar farq qilishi normal, ularni ko'rib chiqish kerak."
+    explain: "Xabarga ko'ra build-to-host.m4 dagi qator tarball'larda bor, git manbada yo'q. Release artefakti va manba orasidagi farq hujumchi ishlatadigan bo'shliq, shuning uchun artefaktni manba bilan solishtirish yoki manbadan o'zi build qilish kerak. Hamma tarball'ni taqiqlash esa amaliy emas: generatsiya qilingan fayllar farq qilishi normal, ularni ko'rib chiqish kerak."
   - q: "SLSA Build L2 nimani yaxshilaydi?"
     options:
-      - "Manba kodidagi mantiqiy xatolarni topadi"
-      - "Hech narsani, u faqat hujjat"
-      - "Dependency'lardagi zaifliklarni avtomatik tuzatadi"
-      - "Hosting build platformasi tomonidan imzolangan provenance: build'dan keyin artefakt yoki provenance'ni o'zgartirishga qarshi"
+      - "Manba kodidagi mantiqiy xato va zaifliklarni build paytida aniqlab beradi"
+      - "Texnik jihatdan hech narsani: L2 faqat jarayon haqidagi hujjat talabi xolos"
+      - "Dependency'lardagi ma'lum zaifliklarni build paytida avtomatik tuzatadi"
+      - "Platforma imzolagan provenance: build'dan keyingi o'zgartirishga qarshi"
     answer: 3
     explain: "SLSA v1.2 Build track L2 ni imzolangan provenance, hosting platformadan, 'tampering after the build' ga qarshi deb ta'riflaydi. U manbaning o'zi zararli ekanini aniqlamaydi: provenance 'qanday build qilingan' ni aytadi, 'manba yaxshimi' ni emas."
   - q: "xz holatida manbaning o'zida (repozitoriyda) zararli fayllar bor edi. SLSA provenance bunday hodisani avtomatik to'xtata oladimi?"
     options:
-      - "Ha, L3 hamma hujumni to'xtatadi"
-      - "Yo'q, bu darsning xulosasiga ko'ra provenance build'ning kelib chiqishini tasdiqlaydi, manbaning mazmuni zararli bo'lsa uni baholamaydi; manba review va maintainer ishonchi alohida nazorat"
-      - "Ha, agar imzo bo'lsa"
-      - "Provenance faqat Windows uchun"
+      - "Ha: L3 build platformasi manba ichidagi zararli kodni ham aniqlab, rad etadi"
+      - "Yo'q: u build kelib chiqishini aytadi, manba mazmunini baholamaydi"
+      - "Ha, agar provenance imzolangan bo'lsa: imzo manba xavfsizligini tasdiqlaydi"
+      - "Ha, L2 yetarli: hosted platforma zararli fayllarni build'ga umuman kiritmaydi"
     answer: 1
-    explain: "Bu muallif xulosasi (SLSA matnidagi to'g'ridan-to'g'ri gap emas): provenance build jarayonini tekshiruvchi qiladi, kodning niyatini emas. Zararli manba bilan toza build ham zararli artefakt beradi."
+    explain: "Bu muallif xulosasi (SLSA matnidagi to'g'ridan-to'g'ri gap emas): provenance build jarayonini tekshiriluvchi qiladi, kodning niyatini emas. Zararli manba bilan toza build ham zararli artefakt beradi; manba review va maintainer ishonchi alohida nazorat."
   - q: "CISA alertiga ko'ra npm hujumi qanday ko'paygan?"
     options:
-      - "Foydalanuvchi o'zi har paketni qo'lda yuklab"
-      - "npm serveri o'chirilgan"
-      - "Zararli kod muhitdagi kredensiallarni qidirgan va kompromet qilingan dasturchi sifatida npm'ga autentifikatsiya qilib, boshqa paketlarga kod kiritib, kompromet qilingan versiyalarni nashr etgan"
-      - "Hujumchi har paketga qo'lda kirgan"
+      - "Foydalanuvchilar zararli paketlarni bittadan qo'lda yuklab o'rnatgani orqali"
+      - "npm registry serveri buzib kirilib, barcha paketlar bir yo'la almashtirilgan"
+      - "O'g'irlangan kredensial bilan boshqa paketlarga kod kiritib, ularni o'zi nashr etgan"
+      - "Hujumchi har bir paket repozitoriysiga qo'lda kirib, kodni birma-bir o'zgartirgan"
     answer: 2
-    explain: "Alert mexanizmni shunday tasvirlaydi: kredensial yig'ish (GitHub PAT va cloud API kalitlari), tashqariga chiqarish va o'z-o'zidan ko'payish. Natijada hujum o'z dasturchi akkauntlari orqali tarqaladi, shuning uchun MFA va kredensiallarni almashtirish tavsiyada."
+    explain: "Alert mexanizmni shunday tasvirlaydi: zararli kod muhitdagi kredensiallarni (GitHub PAT va cloud API kalitlari) qidirib tashqariga chiqargan, kompromet qilingan dasturchi sifatida npm'ga autentifikatsiya qilib, boshqa paketlarga kod kiritib nashr etgan. Natijada hujum dasturchilarning o'z akkauntlari orqali o'zi ko'payib tarqaladi, shuning uchun MFA va kredensiallarni almashtirish tavsiyada."
   - q: "CISA tavsiyalaridan qaysi biri to'g'ri?"
     options:
-      - "Hech narsa qilmang, npm o'zi hal qiladi"
-      - "Lockfile'larni tekshirib ta'sirlangan paketlarni (shu jumladan tranzitiv) toping, 2025-yil 16-sentabrdan oldingi xavfsiz versiyalarga pin qiling, dasturchi kredensiallarini almashtiring va phishing-resistant MFA majburiy qiling"
-      - "Faqat paketlarni o'chiring"
-      - "Faqat parollarni o'zgartiring"
+      - "Hech narsa qilmaslik: npm zararli versiyalarni o'zi o'chiradi va muammo butunlay yopiladi"
+      - "Tekshirish, xavfsiz versiyaga pin, kredensial rotatsiyasi va kuchli MFA"
+      - "Ta'sirlangan paketni o'chirib, kalitlarni almashtirmay davom etish"
+      - "Faqat npm parolini almashtirib, lockfile va cache'ni tekshirmasdan qoldirish"
     answer: 1
-    explain: "Alertdagi tavsiyalar to'plami: dependency review, lockfile va cache tekshiruvi, pin, kredensial rotatsiyasi, phishing-resistant MFA, tarmoq monitoringi, GitHub sozlamalarini mustahkamlash. Bittasi yetarli emas."
+    explain: "Alertdagi tavsiyalar to'plami: lockfile va cache'ni tekshirib ta'sirlangan (shu jumladan tranzitiv) paketlarni topish, 2025-yil 16-sentabrdan oldingi xavfsiz versiyalarga pin qilish, dasturchi kredensiallarini almashtirish, phishing-resistant MFA, tarmoq monitoringi va GitHub sozlamalarini mustahkamlash. Bittasi yetarli emas."
   - q: "Tarball tekshiruvi 'tarball'da git'da yo'q fayl bor' deb signal berdi. To'g'ri munosabat qaysi?"
     options:
-      - "Doim zararli: build to'xtatiladi va qaytarilmaydi"
-      - "Tekshiruvni o'chirish kerak"
-      - "Signal e'tiborsiz qoldiriladi"
-      - "Har signal tekshiriladi: autotools kabi generatsiya qilingan fayllar (configure) normal farq beradi, shuning uchun allowlist bilan ajratiladi, qolgan farqlar qo'lda ko'riladi"
+      - "Signalni doim zararli deb bilib, build'ni to'xtatish va paketni butunlay rad etish"
+      - "Tekshiruvni o'chirish: tarball va git farqi bo'lgani uchun u foyda bermaydi"
+      - "Signalni e'tiborsiz qoldirish: generatsiya qilingan fayllar doim farq beradi"
+      - "Allowlist bilan normal (generatsiya qilingan) farqlarni ajratib, qolganini qo'lda ko'rish"
     answer: 3
-    explain: "Generatsiya qilingan fayllar tarball'larda ko'pincha bo'ladi, shuning uchun tekshiruv allowlist va insoniy review bilan ishlaydi. Hamma farqni rad etish yoki e'tiborsiz qoldirish ikkalasi ham xato."
+    explain: "Generatsiya qilingan fayllar (masalan autotools'ning configure fayli) tarball'larda ko'pincha bo'ladi, shuning uchun tekshiruv allowlist va insoniy review bilan ishlaydi. Hamma farqni rad etish yoki e'tiborsiz qoldirish ikkalasi ham xato."
 task:
   title: "Release tarball'ni git daraxti bilan solishtirish"
   prompt: |

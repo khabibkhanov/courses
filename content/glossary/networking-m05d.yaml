@@ -1,0 +1,30 @@
+- term: Nagle algoritmi
+  aliases: [Nagle algorithm, Nagle]
+  uz: "Yuboruvchi tomonda kichik segmentlarni birlashtirish qoidasi (RFC 896): oldin yuborilgan ma'lumot tasdiqlanmagan bo'lsa, yangi kichik ma'lumot yuborilmaydi, ACK kelguncha yoki to'liq segment yig'ilguncha buferda to'planadi. TCP_NODELAY bilan o'chiriladi."
+  course: networking
+  lesson: 46
+- term: delayed ACK
+  aliases: [kechiktirilgan ACK]
+  uz: "Qabul qiluvchi tomonda ACK'ni qisqa vaqtga kechiktirish: bitta kichik segmentga taymer tugaguncha kutiladi, ikkinchi segment kelsa ACK darhol yuboriladi. RFC 1122 kechikish 0.5 soniyadan kam bo'lishini talab qiladi."
+  course: networking
+  lesson: 46
+- term: TCP_NODELAY
+  aliases: [setNoDelay]
+  uz: "Socket sozlamasi: Nagle algoritmini o'chiradi, kichik segmentlar tasdiqni kutmay darhol yuboriladi. Node.js'da socket.setNoDelay(true). Delayed ACK'ni o'chirmaydi."
+  course: networking
+  lesson: 46
+- term: keepalive
+  aliases: [TCP keepalive, keep-alive probe]
+  uz: "Jim ulanishda kernel yuboradigan ma'lumotsiz probe segmentlar (SND.NXT-1 sequence bilan): peer javob bersa ulanish tirik, javob bo'lmasa bir necha probe'dan keyin ulanish yopiladi. Oraliq qurilmalarning (NAT, firewall) idle timeout'ini ham yangilab turadi."
+  course: networking
+  lesson: 47
+- term: head-of-line blocking
+  aliases: [HoL, HoL blocking]
+  uz: "Navbat boshidagi element orqasidagilarni to'xtatishi. TCP'da yo'qolgan segmentdan keyingi to'liq kelgan ma'lumot ham teshik to'lguncha ilovaga berilmaydi; HTTP/1.1'da sekin birinchi javob keyingilarni kutdiradi."
+  course: networking
+  lesson: 48
+- term: byte stream
+  aliases: [byte-stream, byte oqimi]
+  uz: "TCP ilovaga beradigan xizmat: tartibli, ishonchli baytlar oqimi. Ilovaning write chegaralari saqlanmaydi, shuning uchun xabar chegarasini ilova protokoli o'zi belgilashi kerak."
+  course: networking
+  lesson: 48

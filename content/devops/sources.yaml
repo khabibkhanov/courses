@@ -1,0 +1,1947 @@
+# DevOps kursida ishlatiladigan manbalar ro'yxati.
+# Darslar `sources` maydonida shu kalitlarga (id) murojaat qiladi. Bo'lim aniqligi dars faylida `note` orqali beriladi.
+
+accelerate:
+  title: "Accelerate: The Science of Lean Software and DevOps"
+  author: "Nicole Forsgren, Jez Humble, Gene Kim"
+  year: 2018
+  kind: book
+  url: https://itrevolution.com/product/accelerate/
+devops-handbook:
+  title: "The DevOps Handbook, 2nd Edition"
+  author: "Gene Kim, Jez Humble, Patrick Debois, John Willis, Nicole Forsgren"
+  year: 2021
+  kind: book
+  url: https://itrevolution.com/product/the-devops-handbook-second-edition/
+dora-metrics:
+  title: "DORA's software delivery performance metrics"
+  author: "DORA (Google Cloud)"
+  year: 2025
+  kind: web
+  url: https://dora.dev/guides/dora-metrics/
+dora-research:
+  title: "DORA Research Program"
+  author: "DORA (Google Cloud)"
+  year: 2025
+  kind: web
+  url: https://dora.dev/research/
+twelve-factor:
+  title: "The Twelve-Factor App"
+  author: "Adam Wiggins"
+  year: 2011
+  kind: web
+  url: https://12factor.net/
+git-book:
+  title: "Pro Git, 2nd Edition"
+  author: "Scott Chacon, Ben Straub"
+  year: 2014
+  kind: book
+  url: https://git-scm.com/book/en/v2
+trunk-based:
+  title: "Trunk Based Development"
+  author: "Paul Hammant"
+  year: 2017
+  kind: web
+  url: https://trunkbaseddevelopment.com/
+gh-merge-methods:
+  title: "About merge methods on GitHub"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github
+semver:
+  title: "Semantic Versioning 2.0.0"
+  author: "Tom Preston-Werner"
+  year: 2013
+  kind: spec
+  url: https://semver.org/
+node-semver:
+  title: "node-semver: The semantic versioner for npm"
+  author: "npm, Inc."
+  year: 2025
+  kind: docs
+  url: https://github.com/npm/node-semver
+conventional-commits:
+  title: "Conventional Commits 1.0.0"
+  author: "Conventional Commits contributors"
+  year: 2019
+  kind: spec
+  url: https://www.conventionalcommits.org/en/v1.0.0/
+keep-a-changelog:
+  title: "Keep a Changelog 1.1.0"
+  author: "Olivier Lacan"
+  year: 2023
+  kind: web
+  url: https://keepachangelog.com/en/1.1.0/
+cd-book:
+  title: "Continuous Delivery"
+  author: "Jez Humble, David Farley"
+  year: 2010
+  kind: book
+  url: https://continuousdelivery.com/
+yaml-spec:
+  title: "YAML Ain't Markup Language (YAML) Version 1.2.2"
+  author: "Oren Ben-Kiki, Clark Evans, Ingy döt Net va boshq."
+  year: 2021
+  kind: spec
+  url: https://yaml.org/spec/1.2.2/
+yaml-bool-11:
+  title: "Boolean Language-Independent Type for YAML Version 1.1"
+  author: "Oren Ben-Kiki, Clark Evans, Brian Ingerson"
+  year: 2005
+  kind: spec
+  url: https://yaml.org/type/bool.html
+json-schema:
+  title: "JSON Schema"
+  author: "JSON Schema contributors"
+  year: 2022
+  kind: spec
+  url: https://json-schema.org/specification
+k8s-json-schema:
+  title: "kubeconform"
+  author: "Yann Hamon"
+  year: 2025
+  kind: docs
+  url: https://github.com/yannh/kubeconform
+man-namespaces:
+  title: "Linux man-pages: namespaces(7)"
+  author: "Michael Kerrisk va boshqalar"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/namespaces.7.html
+man-cgroups:
+  title: "Linux man-pages: cgroups(7)"
+  author: "Michael Kerrisk va boshqalar"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/cgroups.7.html
+k-cgroup-v2:
+  title: "Control Group v2"
+  author: "The Linux kernel development community"
+  year: 2025
+  kind: docs
+  url: https://docs.kernel.org/admin-guide/cgroup-v2.html
+man-pivot-root:
+  title: "Linux man-pages: pivot_root(2)"
+  author: "Michael Kerrisk va boshqalar"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man2/pivot_root.2.html
+k-overlayfs:
+  title: "Overlay Filesystem"
+  author: "The Linux kernel development community"
+  year: 2025
+  kind: docs
+  url: https://docs.kernel.org/filesystems/overlayfs.html
+oci-image-spec:
+  title: "OCI Image Format Specification"
+  author: "Open Container Initiative"
+  year: 2025
+  kind: spec
+  url: https://github.com/opencontainers/image-spec/blob/main/spec.md
+oci-manifest:
+  title: "OCI Image Manifest Specification"
+  author: "Open Container Initiative"
+  year: 2025
+  kind: spec
+  url: https://github.com/opencontainers/image-spec/blob/main/manifest.md
+oci-config:
+  title: "OCI Image Configuration"
+  author: "Open Container Initiative"
+  year: 2025
+  kind: spec
+  url: https://github.com/opencontainers/image-spec/blob/main/config.md
+oci-layer:
+  title: "OCI Image Layer Filesystem Changeset"
+  author: "Open Container Initiative"
+  year: 2025
+  kind: spec
+  url: https://github.com/opencontainers/image-spec/blob/main/layer.md
+oci-index:
+  title: "OCI Image Index Specification"
+  author: "Open Container Initiative"
+  year: 2025
+  kind: spec
+  url: https://github.com/opencontainers/image-spec/blob/main/image-index.md
+oci-descriptor:
+  title: "OCI Content Descriptors"
+  author: "Open Container Initiative"
+  year: 2025
+  kind: spec
+  url: https://github.com/opencontainers/image-spec/blob/main/descriptor.md
+oci-runtime-spec:
+  title: "OCI Runtime Specification"
+  author: "Open Container Initiative"
+  year: 2025
+  kind: spec
+  url: https://github.com/opencontainers/runtime-spec/blob/main/spec.md
+oci-distribution:
+  title: "OCI Distribution Specification"
+  author: "Open Container Initiative"
+  year: 2025
+  kind: spec
+  url: https://github.com/opencontainers/distribution-spec/blob/main/spec.md
+containerd:
+  title: "containerd documentation"
+  author: "The containerd Authors"
+  year: 2025
+  kind: docs
+  url: https://containerd.io/docs/
+runc:
+  title: "runc"
+  author: "Open Container Initiative"
+  year: 2025
+  kind: docs
+  url: https://github.com/opencontainers/runc
+k8s-cri:
+  title: "Container Runtime Interface (CRI)"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/architecture/cri/
+docker-overview:
+  title: "What is Docker?"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/get-started/docker-overview/
+docker-engine:
+  title: "Docker Engine"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/engine/
+docker-run:
+  title: "docker container run"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/reference/cli/docker/container/run/
+docker-restart:
+  title: "Start containers automatically"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/engine/containers/start-containers-automatically/
+docker-stop:
+  title: "docker container stop"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/reference/cli/docker/container/stop/
+docker-network:
+  title: "Networking overview"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/engine/network/
+docker-bridge:
+  title: "Bridge network driver"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/engine/network/drivers/bridge/
+docker-packet-filtering:
+  title: "Packet filtering and firewalls"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/engine/network/packet-filtering-firewalls/
+docker-storage:
+  title: "Storage"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/engine/storage/
+docker-volumes:
+  title: "Volumes"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/engine/storage/volumes/
+docker-bind-mounts:
+  title: "Bind mounts"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/engine/storage/bind-mounts/
+docker-tmpfs:
+  title: "tmpfs mounts"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/engine/storage/tmpfs/
+docker-storage-drivers:
+  title: "Storage drivers"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/engine/storage/drivers/
+docker-registry-api:
+  title: "Registry HTTP API (distribution)"
+  author: "CNCF Distribution"
+  year: 2025
+  kind: docs
+  url: https://distribution.github.io/distribution/spec/api/
+tini:
+  title: "tini: A tiny but valid init for containers"
+  author: "Thomas Orozco"
+  year: 2025
+  kind: docs
+  url: https://github.com/krallin/tini
+dockerfile-ref:
+  title: "Dockerfile reference"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/reference/dockerfile/
+docker-build-context:
+  title: "Build context"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/concepts/context/
+docker-build-cache:
+  title: "Docker build cache"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/cache/
+docker-cache-invalidation:
+  title: "Build cache invalidation"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/cache/invalidation/
+docker-cache-optimize:
+  title: "Optimize cache usage in builds"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/cache/optimize/
+docker-multistage:
+  title: "Multi-stage builds"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/building/multi-stage/
+buildkit:
+  title: "BuildKit"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/buildkit/
+buildkit-repo:
+  title: "moby/buildkit"
+  author: "Moby project"
+  year: 2025
+  kind: docs
+  url: https://github.com/moby/buildkit
+docker-build-secrets:
+  title: "Build secrets"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/building/secrets/
+docker-best-practices:
+  title: "Building best practices"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/building/best-practices/
+docker-multiplatform:
+  title: "Multi-platform builds"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/building/multi-platform/
+docker-buildx:
+  title: "docker buildx build"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/reference/cli/docker/buildx/build/
+source-date-epoch:
+  title: "SOURCE_DATE_EPOCH"
+  author: "Reproducible Builds"
+  year: 2025
+  kind: spec
+  url: https://reproducible-builds.org/docs/source-date-epoch/
+docker-reproducible:
+  title: "Reproducible builds with GitHub Actions"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/ci/github-actions/reproducible-builds/
+distroless:
+  title: "Distroless container images"
+  author: "Google"
+  year: 2025
+  kind: docs
+  url: https://github.com/GoogleContainerTools/distroless
+musl-glibc:
+  title: "Functional differences from glibc"
+  author: "musl libc"
+  year: 2025
+  kind: docs
+  url: https://wiki.musl-libc.org/functional-differences-from-glibc.html
+node-docker-best:
+  title: "Docker and Node.js Best Practices"
+  author: "Node.js Docker Team"
+  year: 2025
+  kind: docs
+  url: https://github.com/nodejs/docker-node/blob/main/docs/BestPractices.md
+node-docker-image:
+  title: "node - Docker Official Image"
+  author: "Node.js Docker Team"
+  year: 2025
+  kind: docs
+  url: https://github.com/nodejs/docker-node
+npm-ci:
+  title: "npm ci"
+  author: "npm, Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.npmjs.com/cli/v11/commands/npm-ci
+hadolint:
+  title: "Hadolint: Haskell Dockerfile Linter"
+  author: "Lukas Martinelli va boshq."
+  year: 2025
+  kind: docs
+  url: https://github.com/hadolint/hadolint
+trivy:
+  title: "Trivy"
+  author: "Aqua Security"
+  year: 2025
+  kind: docs
+  url: https://trivy.dev/latest/docs/
+cyclonedx:
+  title: "CycloneDX Specification"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: spec
+  url: https://cyclonedx.org/specification/overview/
+spdx:
+  title: "SPDX Specification"
+  author: "The Linux Foundation"
+  year: 2025
+  kind: spec
+  url: https://spdx.dev/use/specifications/
+docker-sbom:
+  title: "SBOM attestations"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/metadata/attestations/sbom/
+compose-spec:
+  title: "Compose file reference"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/reference/compose-file/
+compose-services:
+  title: "Define services in Docker Compose"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/reference/compose-file/services/
+compose-startup-order:
+  title: "Control startup and shutdown order in Compose"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/compose/how-tos/startup-order/
+compose-merge:
+  title: "Merge Compose files"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/
+compose-profiles:
+  title: "Using profiles with Compose"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/compose/how-tos/profiles/
+compose-watch:
+  title: "Use Compose Watch"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/compose/how-tos/file-watch/
+compose-networking:
+  title: "Networking in Compose"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/compose/how-tos/networking/
+docker-cli:
+  title: "Docker CLI reference"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/reference/cli/docker/
+postgres-image:
+  title: "postgres Docker Official Image"
+  author: "PostgreSQL Docker Community"
+  year: 2025
+  kind: docs
+  url: https://github.com/docker-library/docs/blob/master/postgres/README.md
+fowler-ci:
+  title: "Continuous Integration"
+  author: "Martin Fowler"
+  year: 2024
+  kind: article
+  url: https://martinfowler.com/articles/continuousIntegration.html
+gha:
+  title: "GitHub Actions documentation"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/actions
+gha-syntax:
+  title: "Workflow syntax for GitHub Actions"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+gha-events:
+  title: "Events that trigger workflows"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+gha-expressions:
+  title: "Evaluate expressions in workflows and actions"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/actions/reference/workflows-and-actions/expressions
+gha-contexts:
+  title: "Contexts reference"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/actions/reference/workflows-and-actions/contexts
+gha-cache:
+  title: "Dependency caching reference"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
+gha-artifacts:
+  title: "Store and share data with workflow artifacts"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/actions/tutorials/store-and-share-data
+gha-services:
+  title: "Communicating with Docker service containers"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/actions/tutorials/use-containerized-services/use-docker-service-containers
+gha-secrets:
+  title: "Using secrets in GitHub Actions"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+gha-oidc:
+  title: "OpenID Connect"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/actions/concepts/security/openid-connect
+gha-secure-use:
+  title: "Secure use reference"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/actions/reference/security/secure-use
+gha-runners:
+  title: "GitHub-hosted runners"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/actions/concepts/runners/github-hosted-runners
+gha-self-hosted:
+  title: "Self-hosted runners"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/actions/concepts/runners/self-hosted-runners
+gh-protected-branches:
+  title: "About protected branches"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+gh-rulesets:
+  title: "About rulesets"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets
+dependabot:
+  title: "Dependabot"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/code-security/dependabot
+slsa:
+  title: "SLSA specification v1.1"
+  author: "OpenSSF"
+  year: 2025
+  kind: spec
+  url: https://slsa.dev/spec/v1.1/
+sigstore:
+  title: "Sigstore documentation"
+  author: "Sigstore"
+  year: 2025
+  kind: docs
+  url: https://docs.sigstore.dev/
+docker-gha-cache:
+  title: "Cache management with GitHub Actions"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/ci/github-actions/cache/
+docker-gha:
+  title: "Docker Build GitHub Actions"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/ci/github-actions/
+test-pyramid:
+  title: "The Practical Test Pyramid"
+  author: "Ham Vocke"
+  year: 2018
+  kind: article
+  url: https://martinfowler.com/articles/practical-test-pyramid.html
+flaky-google:
+  title: "Flaky Tests at Google and How We Mitigate Them"
+  author: "John Micco (Google Testing Blog)"
+  year: 2016
+  kind: article
+  url: https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html
+testcontainers:
+  title: "Testcontainers"
+  author: "AtomicJar / Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://testcontainers.com/
+blue-green:
+  title: "BlueGreenDeployment"
+  author: "Martin Fowler"
+  year: 2010
+  kind: article
+  url: https://martinfowler.com/bliki/BlueGreenDeployment.html
+canary:
+  title: "CanaryRelease"
+  author: "Danilo Sato"
+  year: 2014
+  kind: article
+  url: https://martinfowler.com/bliki/CanaryRelease.html
+parallel-change:
+  title: "ParallelChange"
+  author: "Danilo Sato"
+  year: 2014
+  kind: article
+  url: https://martinfowler.com/bliki/ParallelChange.html
+evolutionary-db:
+  title: "Evolutionary Database Design"
+  author: "Pramod Sadalage, Martin Fowler"
+  year: 2016
+  kind: article
+  url: https://martinfowler.com/articles/evodb.html
+turborepo-cache:
+  title: "Remote Caching"
+  author: "Vercel (Turborepo)"
+  year: 2025
+  kind: docs
+  url: https://turborepo.com/docs/core-concepts/remote-caching
+k8s-overview:
+  title: "Overview"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/overview/
+k8s-components:
+  title: "Kubernetes Components"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/overview/components/
+k8s-objects:
+  title: "Objects In Kubernetes"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+k8s-labels:
+  title: "Labels and Selectors"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
+k8s-annotations:
+  title: "Annotations"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
+k8s-api-concepts:
+  title: "Kubernetes API Concepts"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/reference/using-api/api-concepts/
+k8s-ssa:
+  title: "Server-Side Apply"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/reference/using-api/server-side-apply/
+k8s-kubectl:
+  title: "Command line tool (kubectl)"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/reference/kubectl/
+k8s-api-conventions:
+  title: "API Conventions"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md
+k8s-controller:
+  title: "Controllers"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/architecture/controller/
+k8s-gc:
+  title: "Garbage Collection"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/architecture/garbage-collection/
+sample-controller:
+  title: "client-go under the hood"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://github.com/kubernetes/sample-controller/blob/master/docs/controller-client-go.md
+etcd:
+  title: "etcd documentation"
+  author: "etcd Authors"
+  year: 2025
+  kind: docs
+  url: https://etcd.io/docs/
+raft:
+  title: "In Search of an Understandable Consensus Algorithm"
+  author: "Diego Ongaro, John Ousterhout"
+  year: 2014
+  kind: paper
+  url: https://raft.github.io/raft.pdf
+borg-omega-k8s:
+  title: "Borg, Omega, and Kubernetes"
+  author: "Brendan Burns, Brian Grant, David Oppenheimer, Eric Brewer, John Wilkes"
+  year: 2016
+  kind: paper
+  url: https://queue.acm.org/detail.cfm?id=2898444
+borg:
+  title: "Large-scale cluster management at Google with Borg"
+  author: "Abhishek Verma va boshq."
+  year: 2015
+  kind: paper
+  url: https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/
+k8s-pods:
+  title: "Pods"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/pods/
+k8s-pod-lifecycle:
+  title: "Pod Lifecycle"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+k8s-init-containers:
+  title: "Init Containers"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+k8s-sidecar:
+  title: "Sidecar Containers"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+k8s-namespaces:
+  title: "Namespaces"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+k8s-kubeconfig:
+  title: "Organizing Cluster Access Using kubeconfig Files"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/
+k8s-deployment:
+  title: "Deployments"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+k8s-replicaset:
+  title: "ReplicaSet"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/
+k8s-probes:
+  title: "Liveness, Readiness, and Startup Probes"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+k8s-probes-task:
+  title: "Configure Liveness, Readiness and Startup Probes"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+k8s-hooks:
+  title: "Container Lifecycle Hooks"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/
+k8s-resources:
+  title: "Resource Management for Pods and Containers"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+k8s-qos:
+  title: "Pod Quality of Service Classes"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/
+k8s-scheduler:
+  title: "Kubernetes Scheduler"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+k8s-scheduler-config:
+  title: "Scheduler Configuration"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/reference/scheduling/config/
+k8s-assign-pod:
+  title: "Assigning Pods to Nodes"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+k8s-taints:
+  title: "Taints and Tolerations"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+k8s-topology-spread:
+  title: "Pod Topology Spread Constraints"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/
+k8s-disruptions:
+  title: "Disruptions"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/pods/disruptions/
+k8s-pdb-task:
+  title: "Specifying a Disruption Budget for your Application"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/tasks/run-application/configure-pdb/
+k8s-node-pressure:
+  title: "Node-pressure Eviction"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
+k8s-preemption:
+  title: "Pod Priority and Preemption"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/
+k8s-statefulset:
+  title: "StatefulSets"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
+k8s-daemonset:
+  title: "DaemonSet"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+k8s-job:
+  title: "Jobs"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/controllers/job/
+k8s-cronjob:
+  title: "CronJob"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/
+k8s-configmap:
+  title: "ConfigMaps"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/configuration/configmap/
+k8s-secret:
+  title: "Secrets"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/configuration/secret/
+k8s-networking:
+  title: "Cluster Networking"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+k8s-services-networking:
+  title: "Services, Load Balancing, and Networking"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/services-networking/
+cni-spec:
+  title: "Container Network Interface (CNI) Specification"
+  author: "CNI Authors"
+  year: 2025
+  kind: spec
+  url: https://github.com/containernetworking/cni/blob/main/SPEC.md
+k8s-service:
+  title: "Service"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/services-networking/service/
+k8s-virtual-ips:
+  title: "Virtual IPs and Service Proxies"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/reference/networking/virtual-ips/
+k8s-endpointslices:
+  title: "EndpointSlices"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/
+k8s-dns:
+  title: "DNS for Services and Pods"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/
+coredns:
+  title: "CoreDNS Manual"
+  author: "CoreDNS Authors"
+  year: 2025
+  kind: docs
+  url: https://coredns.io/manual/toc/
+man-resolv-conf:
+  title: "Linux man-pages: resolv.conf(5)"
+  author: "Michael Kerrisk va boshqalar"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/resolv.conf.5.html
+k8s-ingress:
+  title: "Ingress"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+gateway-api:
+  title: "Gateway API"
+  author: "Kubernetes SIG Network"
+  year: 2025
+  kind: docs
+  url: https://gateway-api.sigs.k8s.io/
+k8s-netpol:
+  title: "Network Policies"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+k8s-pv:
+  title: "Persistent Volumes"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+k8s-storageclass:
+  title: "Storage Classes"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+k8s-csi:
+  title: "Kubernetes CSI Developer Documentation"
+  author: "Kubernetes CSI Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes-csi.github.io/docs/
+istio-ambient:
+  title: "Ambient mode overview"
+  author: "Istio Authors"
+  year: 2025
+  kind: docs
+  url: https://istio.io/latest/docs/ambient/overview/
+istio-security:
+  title: "Istio security concepts"
+  author: "Istio Authors"
+  year: 2025
+  kind: docs
+  url: https://istio.io/latest/docs/concepts/security/
+linkerd:
+  title: "Linkerd documentation"
+  author: "Linkerd Authors"
+  year: 2025
+  kind: docs
+  url: https://linkerd.io/2/overview/
+k8s-hpa:
+  title: "Horizontal Pod Autoscaling"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
+k8s-autoscaling:
+  title: "Autoscaling Workloads"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/workloads/autoscaling/
+vpa:
+  title: "Vertical Pod Autoscaler"
+  author: "Kubernetes SIG Autoscaling"
+  year: 2025
+  kind: docs
+  url: https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler
+cluster-autoscaler:
+  title: "Cluster Autoscaler"
+  author: "Kubernetes SIG Autoscaling"
+  year: 2025
+  kind: docs
+  url: https://github.com/kubernetes/autoscaler/tree/master/cluster-autoscaler
+k8s-node-autoscaling:
+  title: "Node Autoscaling"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/
+karpenter:
+  title: "Karpenter documentation"
+  author: "Karpenter Authors"
+  year: 2025
+  kind: docs
+  url: https://karpenter.sh/docs/
+keda:
+  title: "KEDA documentation"
+  author: "KEDA Authors"
+  year: 2025
+  kind: docs
+  url: https://keda.sh/docs/
+k8s-ha-topology:
+  title: "Options for Highly Available Topology"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/ha-topology/
+k8s-multi-zone:
+  title: "Running in multiple zones"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/setup/best-practices/multiple-zones/
+k8s-version-skew:
+  title: "Version Skew Policy"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/releases/version-skew-policy/
+k8s-drain:
+  title: "Safely Drain a Node"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/
+k8s-releases:
+  title: "Kubernetes Releases"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/releases/
+kubeadm-upgrade:
+  title: "Upgrading kubeadm clusters"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/
+k3s:
+  title: "K3s documentation"
+  author: "K3s Project Authors"
+  year: 2025
+  kind: docs
+  url: https://docs.k3s.io/
+kustomize:
+  title: "Kustomize reference"
+  author: "Kubernetes SIG CLI"
+  year: 2025
+  kind: docs
+  url: https://kubectl.docs.kubernetes.io/references/kustomize/
+k8s-kustomize-task:
+  title: "Declarative Management of Kubernetes Objects Using Kustomize"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+helm:
+  title: "Helm documentation"
+  author: "Helm Authors"
+  year: 2025
+  kind: docs
+  url: https://helm.sh/docs/
+helm-templates:
+  title: "The Chart Template Developer's Guide"
+  author: "Helm Authors"
+  year: 2025
+  kind: docs
+  url: https://helm.sh/docs/chart_template_guide/
+helm-hooks:
+  title: "Chart Hooks"
+  author: "Helm Authors"
+  year: 2025
+  kind: docs
+  url: https://helm.sh/docs/topics/charts_hooks/
+helm-best-practices:
+  title: "The Chart Best Practices Guide"
+  author: "Helm Authors"
+  year: 2025
+  kind: docs
+  url: https://helm.sh/docs/chart_best_practices/
+helm-diff:
+  title: "helm-diff"
+  author: "Stefan Prodan va boshq. (databus23)"
+  year: 2025
+  kind: docs
+  url: https://github.com/databus23/helm-diff
+go-template:
+  title: "Package text/template"
+  author: "The Go Authors"
+  year: 2025
+  kind: docs
+  url: https://pkg.go.dev/text/template
+sprig:
+  title: "Sprig Function Documentation"
+  author: "Masterminds"
+  year: 2025
+  kind: docs
+  url: https://masterminds.github.io/sprig/
+opengitops:
+  title: "OpenGitOps Principles"
+  author: "CNCF OpenGitOps Working Group"
+  year: 2021
+  kind: spec
+  url: https://opengitops.dev/
+argocd:
+  title: "Argo CD documentation"
+  author: "Argo Project Authors"
+  year: 2025
+  kind: docs
+  url: https://argo-cd.readthedocs.io/en/stable/
+flux:
+  title: "Flux documentation"
+  author: "The Flux Authors"
+  year: 2025
+  kind: docs
+  url: https://fluxcd.io/flux/
+argo-rollouts:
+  title: "Argo Rollouts documentation"
+  author: "Argo Project Authors"
+  year: 2025
+  kind: docs
+  url: https://argoproj.github.io/argo-rollouts/
+flagger:
+  title: "Flagger documentation"
+  author: "The Flux Authors"
+  year: 2025
+  kind: docs
+  url: https://docs.flagger.app/
+feature-toggles:
+  title: "Feature Toggles (aka Feature Flags)"
+  author: "Pete Hodgson"
+  year: 2017
+  kind: article
+  url: https://martinfowler.com/articles/feature-toggles.html
+openfeature:
+  title: "OpenFeature specification"
+  author: "OpenFeature Authors"
+  year: 2025
+  kind: spec
+  url: https://openfeature.dev/specification/
+iac-book:
+  title: "Infrastructure as Code, 2nd Edition"
+  author: "Kief Morris"
+  year: 2020
+  kind: book
+  url: https://www.oreilly.com/library/view/infrastructure-as-code/9781098114664/
+tf-intro:
+  title: "What is Terraform?"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/terraform/intro
+tf-language:
+  title: "Terraform language documentation"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/terraform/language
+tf-resources:
+  title: "Resources"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/terraform/language/resources
+tf-providers:
+  title: "Providers"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/terraform/language/providers
+tf-state:
+  title: "State"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/terraform/language/state
+tf-state-locking:
+  title: "State locking"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/terraform/language/state/locking
+tf-backend:
+  title: "Backend block configuration overview"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/terraform/language/backend
+tf-plan:
+  title: "terraform plan command"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/terraform/cli/commands/plan
+tf-apply:
+  title: "terraform apply command"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/terraform/cli/commands/apply
+tf-graph:
+  title: "Resource Graph"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/terraform/internals/graph
+tf-modules:
+  title: "Modules"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/terraform/language/modules
+tf-variables:
+  title: "Input variables"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/terraform/language/values/variables
+tf-meta:
+  title: "Meta-arguments (count, for_each, lifecycle)"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/terraform/language/meta-arguments
+tf-import:
+  title: "Import existing resources"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/terraform/language/import
+tf-refactoring:
+  title: "Refactor modules (moved)"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/terraform/language/modules/develop/refactoring
+opentofu:
+  title: "OpenTofu documentation"
+  author: "The OpenTofu Authors"
+  year: 2025
+  kind: docs
+  url: https://opentofu.org/docs/
+ansible:
+  title: "Ansible documentation"
+  author: "Red Hat"
+  year: 2025
+  kind: docs
+  url: https://docs.ansible.com/
+cloud-init:
+  title: "cloud-init documentation"
+  author: "Canonical"
+  year: 2025
+  kind: docs
+  url: https://cloudinit.readthedocs.io/en/latest/
+immutable-server:
+  title: "ImmutableServer"
+  author: "Kief Morris"
+  year: 2013
+  kind: article
+  url: https://martinfowler.com/bliki/ImmutableServer.html
+aws-vpc:
+  title: "What is Amazon VPC?"
+  author: "Amazon Web Services"
+  year: 2025
+  kind: docs
+  url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+aws-iam:
+  title: "What is IAM?"
+  author: "Amazon Web Services"
+  year: 2025
+  kind: docs
+  url: https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html
+aws-eks:
+  title: "What is Amazon EKS?"
+  author: "Amazon Web Services"
+  year: 2025
+  kind: docs
+  url: https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html
+gke:
+  title: "GKE overview"
+  author: "Google Cloud"
+  year: 2025
+  kind: docs
+  url: https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview
+tflint:
+  title: "TFLint"
+  author: "TFLint Authors"
+  year: 2025
+  kind: docs
+  url: https://github.com/terraform-linters/tflint
+checkov:
+  title: "Checkov"
+  author: "Prisma Cloud (Bridgecrew)"
+  year: 2025
+  kind: docs
+  url: https://www.checkov.io/
+opa:
+  title: "Open Policy Agent documentation"
+  author: "OPA Authors"
+  year: 2025
+  kind: docs
+  url: https://www.openpolicyagent.org/docs/latest/
+conftest:
+  title: "Conftest"
+  author: "Open Policy Agent"
+  year: 2025
+  kind: docs
+  url: https://www.conftest.dev/
+o11y-book:
+  title: "Observability Engineering"
+  author: "Charity Majors, Liz Fong-Jones, George Miranda"
+  year: 2022
+  kind: book
+  url: https://www.oreilly.com/library/view/observability-engineering/9781492076438/
+otel-signals:
+  title: "Signals"
+  author: "OpenTelemetry Authors"
+  year: 2025
+  kind: docs
+  url: https://opentelemetry.io/docs/concepts/signals/
+prom-overview:
+  title: "Prometheus overview"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/introduction/overview/
+prom-data-model:
+  title: "Data model"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/concepts/data_model/
+prom-metric-types:
+  title: "Metric types"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/concepts/metric_types/
+prom-histograms:
+  title: "Histograms and summaries"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/practices/histograms/
+prom-naming:
+  title: "Metric and label naming"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/practices/naming/
+prom-instrumentation:
+  title: "Instrumentation"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/practices/instrumentation/
+prom-exposition:
+  title: "Exposition formats"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/instrumenting/exposition_formats/
+prom-config:
+  title: "Prometheus configuration"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+prom-storage:
+  title: "Storage"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/prometheus/latest/storage/
+promql-basics:
+  title: "Querying Prometheus"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/prometheus/latest/querying/basics/
+promql-functions:
+  title: "PromQL functions"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/prometheus/latest/querying/functions/
+promql-operators:
+  title: "PromQL operators"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/prometheus/latest/querying/operators/
+prom-native-histograms:
+  title: "Native histograms"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/specs/native_histograms/
+prom-alerting-rules:
+  title: "Alerting rules"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+prom-recording-rules:
+  title: "Defining recording rules"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/
+prom-alerting-practices:
+  title: "Alerting"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/practices/alerting/
+alertmanager:
+  title: "Alertmanager"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/alerting/latest/alertmanager/
+alertmanager-config:
+  title: "Alertmanager configuration"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/alerting/latest/configuration/
+prom-client:
+  title: "prom-client"
+  author: "Simon Nyberg va boshq."
+  year: 2025
+  kind: docs
+  url: https://github.com/siimon/prom-client
+node-perf-hooks:
+  title: "Performance measurement APIs (perf_hooks)"
+  author: "OpenJS Foundation"
+  year: 2025
+  kind: docs
+  url: https://nodejs.org/api/perf_hooks.html
+red-method:
+  title: "The RED Method: How to Instrument Your Services"
+  author: "Tom Wilkie (Grafana Labs)"
+  year: 2018
+  kind: article
+  url: https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/
+use-method:
+  title: "The USE Method"
+  author: "Brendan Gregg"
+  year: 2012
+  kind: article
+  url: https://www.brendangregg.com/usemethod.html
+grafana-dashboards:
+  title: "Grafana dashboard best practices"
+  author: "Grafana Labs"
+  year: 2025
+  kind: docs
+  url: https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/best-practices/
+grafana-docs:
+  title: "Grafana documentation"
+  author: "Grafana Labs"
+  year: 2025
+  kind: docs
+  url: https://grafana.com/docs/grafana/latest/
+pino:
+  title: "Pino documentation"
+  author: "Matteo Collina va boshq."
+  year: 2025
+  kind: docs
+  url: https://getpino.io/
+loki:
+  title: "Grafana Loki documentation"
+  author: "Grafana Labs"
+  year: 2025
+  kind: docs
+  url: https://grafana.com/docs/loki/latest/
+logql:
+  title: "LogQL: Log query language"
+  author: "Grafana Labs"
+  year: 2025
+  kind: docs
+  url: https://grafana.com/docs/loki/latest/query/
+fluent-bit:
+  title: "Fluent Bit documentation"
+  author: "Fluent Bit Authors"
+  year: 2025
+  kind: docs
+  url: https://docs.fluentbit.io/manual
+vector:
+  title: "Vector documentation"
+  author: "Datadog"
+  year: 2025
+  kind: docs
+  url: https://vector.dev/docs/
+elasticsearch:
+  title: "Elasticsearch documentation"
+  author: "Elastic"
+  year: 2025
+  kind: docs
+  url: https://www.elastic.co/docs/solutions/search
+w3c-trace-context:
+  title: "Trace Context"
+  author: "W3C"
+  year: 2021
+  kind: spec
+  url: https://www.w3.org/TR/trace-context/
+dapper:
+  title: "Dapper, a Large-Scale Distributed Systems Tracing Infrastructure"
+  author: "Benjamin H. Sigelman va boshq."
+  year: 2010
+  kind: paper
+  url: https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/
+otel-traces:
+  title: "Traces"
+  author: "OpenTelemetry Authors"
+  year: 2025
+  kind: docs
+  url: https://opentelemetry.io/docs/concepts/signals/traces/
+otel-context:
+  title: "Context propagation"
+  author: "OpenTelemetry Authors"
+  year: 2025
+  kind: docs
+  url: https://opentelemetry.io/docs/concepts/context-propagation/
+otel-sampling:
+  title: "Sampling"
+  author: "OpenTelemetry Authors"
+  year: 2025
+  kind: docs
+  url: https://opentelemetry.io/docs/concepts/sampling/
+otel-collector:
+  title: "OpenTelemetry Collector"
+  author: "OpenTelemetry Authors"
+  year: 2025
+  kind: docs
+  url: https://opentelemetry.io/docs/collector/
+otlp:
+  title: "OTLP Specification"
+  author: "OpenTelemetry Authors"
+  year: 2025
+  kind: spec
+  url: https://opentelemetry.io/docs/specs/otlp/
+otel-js:
+  title: "OpenTelemetry JavaScript"
+  author: "OpenTelemetry Authors"
+  year: 2025
+  kind: docs
+  url: https://opentelemetry.io/docs/languages/js/
+otel-semconv:
+  title: "OpenTelemetry Semantic Conventions"
+  author: "OpenTelemetry Authors"
+  year: 2025
+  kind: spec
+  url: https://opentelemetry.io/docs/specs/semconv/
+otel-profiles:
+  title: "Profiles"
+  author: "OpenTelemetry Authors"
+  year: 2025
+  kind: docs
+  url: https://opentelemetry.io/docs/concepts/signals/profiles/
+pyroscope:
+  title: "Grafana Pyroscope documentation"
+  author: "Grafana Labs"
+  year: 2025
+  kind: docs
+  url: https://grafana.com/docs/pyroscope/latest/
+ebpf:
+  title: "What is eBPF?"
+  author: "eBPF Foundation"
+  year: 2025
+  kind: web
+  url: https://ebpf.io/what-is-ebpf/
+flamegraphs:
+  title: "Flame Graphs"
+  author: "Brendan Gregg"
+  year: 2025
+  kind: web
+  url: https://www.brendangregg.com/flamegraphs.html
+sre-book:
+  title: "Site Reliability Engineering"
+  author: "Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Richard Murphy (eds.)"
+  year: 2016
+  kind: book
+  url: https://sre.google/sre-book/table-of-contents/
+sre-workbook:
+  title: "The Site Reliability Workbook"
+  author: "Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, Stephen Thorne (eds.)"
+  year: 2018
+  kind: book
+  url: https://sre.google/workbook/table-of-contents/
+sre-slo:
+  title: "Service Level Objectives (SRE book, 4-bob)"
+  author: "Chris Jones, John Wilkes, Niall Murphy, Cody Smith"
+  year: 2016
+  kind: book
+  url: https://sre.google/sre-book/service-level-objectives/
+sre-monitoring:
+  title: "Monitoring Distributed Systems (SRE book, 6-bob)"
+  author: "Rob Ewaschuk"
+  year: 2016
+  kind: book
+  url: https://sre.google/sre-book/monitoring-distributed-systems/
+sre-implementing-slos:
+  title: "Implementing SLOs (SRE Workbook, 2-bob)"
+  author: "Steven Thurgood, David Ferguson, Alex Hidalgo, Betsy Beyer"
+  year: 2018
+  kind: book
+  url: https://sre.google/workbook/implementing-slos/
+sre-alerting-slos:
+  title: "Alerting on SLOs (SRE Workbook, 5-bob)"
+  author: "Steven Thurgood"
+  year: 2018
+  kind: book
+  url: https://sre.google/workbook/alerting-on-slos/
+sre-oncall:
+  title: "Being On-Call (SRE book, 11-bob)"
+  author: "Andrea Spadaccini"
+  year: 2016
+  kind: book
+  url: https://sre.google/sre-book/being-on-call/
+sre-incidents:
+  title: "Managing Incidents (SRE book, 14-bob)"
+  author: "Andrew Stribblehill"
+  year: 2016
+  kind: book
+  url: https://sre.google/sre-book/managing-incidents/
+sre-incident-response:
+  title: "Incident Response (SRE Workbook, 9-bob)"
+  author: "Jennifer Mace va boshq."
+  year: 2018
+  kind: book
+  url: https://sre.google/workbook/incident-response/
+sre-postmortem:
+  title: "Postmortem Culture: Learning from Failure (SRE book, 15-bob)"
+  author: "John Lunney, Sue Lueder"
+  year: 2016
+  kind: book
+  url: https://sre.google/sre-book/postmortem-culture/
+sre-managing-load:
+  title: "Managing Load (SRE Workbook, 11-bob)"
+  author: "Cooper Bethea va boshq."
+  year: 2018
+  kind: book
+  url: https://sre.google/workbook/managing-load/
+pagerduty-response:
+  title: "PagerDuty Incident Response Documentation"
+  author: "PagerDuty"
+  year: 2025
+  kind: docs
+  url: https://docs.pagerduty.com/ops-guides/incident-response-guide
+k6:
+  title: "Grafana k6 documentation"
+  author: "Grafana Labs"
+  year: 2025
+  kind: docs
+  url: https://grafana.com/docs/k6/latest/
+little-law:
+  title: "A Proof for the Queuing Formula: L = λW"
+  author: "John D. C. Little"
+  year: 1961
+  kind: paper
+  url: https://doi.org/10.1287/opre.9.3.383
+chaos-principles:
+  title: "Principles of Chaos Engineering"
+  author: "Principles of Chaos authors"
+  year: 2019
+  kind: web
+  url: https://principlesofchaos.org/
+chaos-mesh:
+  title: "Chaos Mesh documentation"
+  author: "Chaos Mesh Authors"
+  year: 2025
+  kind: docs
+  url: https://chaos-mesh.org/docs/
+velero:
+  title: "Velero documentation"
+  author: "Velero Authors"
+  year: 2025
+  kind: docs
+  url: https://velero.io/docs/
+pg-backup:
+  title: "PostgreSQL Documentation: Backup and Restore"
+  author: "The PostgreSQL Global Development Group"
+  year: 2025
+  kind: docs
+  url: https://www.postgresql.org/docs/current/backup.html
+cnpg:
+  title: "CloudNativePG documentation"
+  author: "CloudNativePG Contributors"
+  year: 2025
+  kind: docs
+  url: https://cloudnative-pg.io/documentation/current/
+finops:
+  title: "What is FinOps?"
+  author: "FinOps Foundation"
+  year: 2025
+  kind: web
+  url: https://www.finops.org/introduction/what-is-finops/
+opencost:
+  title: "OpenCost documentation"
+  author: "OpenCost Authors"
+  year: 2025
+  kind: docs
+  url: https://www.opencost.io/docs/
+vault:
+  title: "Vault documentation"
+  author: "HashiCorp"
+  year: 2025
+  kind: docs
+  url: https://developer.hashicorp.com/vault/docs
+external-secrets:
+  title: "External Secrets Operator"
+  author: "External Secrets Authors"
+  year: 2025
+  kind: docs
+  url: https://external-secrets.io/latest/
+sops:
+  title: "SOPS documentation"
+  author: "SOPS Authors (CNCF)"
+  year: 2025
+  kind: docs
+  url: https://getsops.io/docs/
+sealed-secrets:
+  title: "Sealed Secrets"
+  author: "Bitnami"
+  year: 2025
+  kind: docs
+  url: https://github.com/bitnami-labs/sealed-secrets
+k8s-secrets-good:
+  title: "Good practices for Kubernetes Secrets"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/security/secrets-good-practices/
+k8s-rbac:
+  title: "Using RBAC Authorization"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+k8s-service-accounts:
+  title: "Service Accounts"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/security/service-accounts/
+k8s-pss:
+  title: "Pod Security Standards"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+k8s-psa:
+  title: "Pod Security Admission"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+k8s-security-context:
+  title: "Configure a Security Context for a Pod or Container"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+k8s-seccomp:
+  title: "Restrict a Container's Syscalls with seccomp"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/tutorials/security/seccomp/
+k8s-admission:
+  title: "Admission Control in Kubernetes"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+k8s-vap:
+  title: "Validating Admission Policy"
+  author: "The Kubernetes Authors"
+  year: 2025
+  kind: docs
+  url: https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/
+kyverno:
+  title: "Kyverno documentation"
+  author: "Kyverno Authors"
+  year: 2025
+  kind: docs
+  url: https://kyverno.io/docs/
+gatekeeper:
+  title: "OPA Gatekeeper"
+  author: "Open Policy Agent"
+  year: 2025
+  kind: docs
+  url: https://open-policy-agent.github.io/gatekeeper/website/docs/
+man-capabilities:
+  title: "Linux man-pages: capabilities(7)"
+  author: "Michael Kerrisk va boshqalar"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/capabilities.7.html
+cncf-platforms:
+  title: "CNCF Platforms White Paper"
+  author: "CNCF TAG App Delivery"
+  year: 2023
+  kind: paper
+  url: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+backstage:
+  title: "What is Backstage?"
+  author: "Backstage Authors"
+  year: 2025
+  kind: docs
+  url: https://backstage.io/docs/overview/what-is-backstage
+team-topologies:
+  title: "Team Topologies"
+  author: "Matthew Skelton, Manuel Pais"
+  year: 2019
+  kind: book
+  url: https://teamtopologies.com/book
+golden-paths:
+  title: "How We Use Golden Paths to Solve Fragmentation in Our Software Ecosystem"
+  author: "Gary Niemen (Spotify Engineering)"
+  year: 2020
+  kind: article
+  url: https://engineering.atspotify.com/2020/08/how-we-use-golden-paths-to-solve-fragmentation-in-our-software-ecosystem
+buildkit-repro:
+  title: "Build reproducibility"
+  author: "Moby BuildKit authors"
+  year: 2025
+  kind: docs
+  url: https://github.com/moby/buildkit/blob/master/docs/build-repro.md
+gha-environments:
+  title: "Managing environments for deployment"
+  author: "GitHub"
+  year: 2025
+  kind: docs
+  url: https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments
+docker-cache-backends:
+  title: "Cache storage backends"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/cache/backends/
+docker-cache-gc:
+  title: "Build garbage collection"
+  author: "Docker Inc."
+  year: 2025
+  kind: docs
+  url: https://docs.docker.com/build/cache/garbage-collection/
+ingress-nginx-retirement:
+  title: "Ingress NGINX Retirement: What You Need to Know"
+  author: "Kubernetes SIG Network"
+  year: 2025
+  kind: article
+  url: https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/
+kep-3866:
+  title: "KEP-3866: nftables kube-proxy backend"
+  author: "Kubernetes SIG Network"
+  year: 2024
+  kind: spec
+  url: https://github.com/kubernetes/enhancements/tree/master/keps/sig-network/3866-nftables-proxy
+kep-3668:
+  title: "KEP-3668: Reserve NodePort ranges for dynamic and static allocation"
+  author: "Kubernetes SIG Network"
+  year: 2023
+  kind: spec
+  url: https://github.com/kubernetes/enhancements/tree/master/keps/sig-network/3668-reserved-service-nodeport-range
+gateway-api-httproute-types:
+  title: "Gateway API: HTTPRoute types (httproute_types.go)"
+  author: "Kubernetes SIG Network"
+  year: 2025
+  kind: docs
+  url: https://github.com/kubernetes-sigs/gateway-api/blob/main/apis/v1/httproute_types.go

@@ -1,0 +1,116 @@
+# DSA kursi, 8-modul atamalari, darslar: 79-86.
+- term: greedy
+  aliases: [greedy algorithm, ochko'z algoritm]
+  uz: "Har qadamda shu paytdagi eng yaxshi ko'rinadigan tanlovni qilib, uni keyin o'zgartirmaydigan algoritm. Faqat tanlovning to'g'riligi isbotlangan masalalarda optimal natija beradi."
+  course: dsa
+  lesson: 79
+- term: exchange argument
+  aliases: [almashtirish argumenti]
+  uz: "Greedy to'g'riligini isbotlash usuli: ixtiyoriy optimal yechimda greedy tanlovni almashtirib, yechim yomonlashmasligini ko'rsatamiz, shuning uchun greedy tanlovli optimal yechim ham mavjud."
+  course: dsa
+  lesson: 79
+- term: greedy-choice property
+  aliases: [greedy tanlov xossasi]
+  uz: "Masalada kamida bitta optimal yechim greedy birinchi tanlovni o'z ichiga olishi. Bu xossa bo'lmasa greedy xato natija berishi mumkin."
+  course: dsa
+  lesson: 79
+- term: interval scheduling
+  aliases: [intervallarni rejalashtirish]
+  uz: "Kesishmaydigan intervallarning eng ko'p to'plamini tanlash masalasi. Intervallarni tugash vaqti bo'yicha saralab, mos keladiganini ketma-ket olish greedy yechimi to'g'ri ekani isbotlangan."
+  course: dsa
+  lesson: 80
+- term: Huffman coding
+  aliases: [Huffman kodi, Huffman kodlash]
+  uz: "Belgilar chastotasiga qarab o'zgaruvchan uzunlikdagi prefiks kodlarni quradigan greedy usul: har safar eng kichik chastotali ikki daraxt birlashtiriladi. Tez-tez uchraydigan belgi qisqa kod oladi."
+  course: dsa
+  lesson: 81
+- term: prefiks kod
+  aliases: [prefix code, prefix-free code]
+  uz: "Hech bir kod boshqasining boshlanishi bo'lmagan kodlar to'plami. Shu sababli bit oqimini ajratgichsiz bir ma'noda qayta o'qish mumkin."
+  course: dsa
+  lesson: 81
+- term: gcd
+  aliases: [eng katta umumiy bo'luvchi, greatest common divisor, EKUB]
+  uz: "Ikki sonni ham bo'ladigan eng katta natural son. Evklid algoritmi uni gcd(a, b) = gcd(b, a mod b) qoidasi bilan O(log min(a, b)) qadamda topadi."
+  course: dsa
+  lesson: 82
+- term: lcm
+  aliases: [eng kichik umumiy karrali, least common multiple, EKUK]
+  uz: "Ikkala songa bo'linadigan eng kichik natural son. lcm(a, b) = a / gcd(a, b) * b formulasi bilan hisoblanadi; avval bo'lish oraliq ko'paytma oshib ketishini kamaytiradi."
+  course: dsa
+  lesson: 82
+- term: Evklid algoritmi
+  aliases: [Euclidean algorithm, Euclid algorithm]
+  uz: "gcd ni qoldiqli bo'lish bilan topish: ikkala son ketma-ket (b, a mod b) ga almashtiriladi, qoldiq nol bo'lganda javob topiladi. Qadamlar soni kichik sonning logarifmiga mutanosib."
+  course: dsa
+  lesson: 82
+- term: modular arifmetika
+  aliases: [modular arithmetic, modul bo'yicha arifmetika]
+  uz: "Sonlar ustida amallarni qoldiq (mod m) bo'yicha bajarish. Qo'shish va ko'paytirishni har qadamda modulga olish mumkin, bo'lish esa teskari element orqali bajariladi."
+  course: dsa
+  lesson: 82
+- term: teskari element
+  aliases: [modular inverse, modul bo'yicha teskari son]
+  uz: "a * x = 1 (mod m) tenglamasini qanoatlantiruvchi x. U faqat gcd(a, m) = 1 bo'lganda mavjud; m tub bo'lsa a^(m-2) mod m (Fermat) beradi."
+  course: dsa
+  lesson: 82
+- term: binary exponentiation
+  aliases: [tez darajaga ko'tarish, fast exponentiation, exponentiation by squaring]
+  uz: "a^n ni daraja ko'rsatkichining ikkilik yozuvi bo'yicha kvadratga ko'tarib va kerak joyda ko'paytirib, O(log n) ko'paytirishda hisoblash usuli."
+  course: dsa
+  lesson: 82
+- term: tub son
+  aliases: [prime number, prime]
+  uz: "1 dan katta va faqat 1 hamda o'ziga bo'linadigan natural son. Songa tub ekanini tekshirish uchun sqrt(n) gacha bo'luvchilarni sinash yetarli."
+  course: dsa
+  lesson: 83
+- term: Eratosfen elagi
+  aliases: [sieve of Eratosthenes, sieve]
+  uz: "n gacha barcha tub sonlarni topish usuli: har tub sondan boshlab uning karralari chiziladi (p * p dan). Vaqti O(n log log n), xotirasi O(n)."
+  course: dsa
+  lesson: 83
+- term: spf
+  aliases: [smallest prime factor, eng kichik tub bo'luvchi]
+  uz: "Har bir son uchun uning eng kichik tub bo'luvchisini saqlaydigan massiv. Uni elak bilan qurib, istalgan sonni O(log n) da tub ko'paytuvchilarga ajratish mumkin."
+  course: dsa
+  lesson: 83
+- term: binomial koeffitsient
+  aliases: [binomial coefficient, nCr]
+  uz: "C(n, k): n elementdan k tasini tartibsiz tanlash usullari soni, n! / (k! * (n - k)!). Pascal formulasi C(n, k) = C(n - 1, k - 1) + C(n - 1, k) ga bo'ysunadi."
+  course: dsa
+  lesson: 84
+- term: Pascal uchburchagi
+  aliases: [Pascal's triangle]
+  uz: "Binomial koeffitsientlar jadvali, har bir son yuqoridagi ikki sonning yig'indisi. Faqat qo'shishdan iborat va ixtiyoriy modulda ishlaydi, lekin O(n * k) vaqt oladi."
+  course: dsa
+  lesson: 84
+- term: Catalan sonlari
+  aliases: [Catalan numbers]
+  uz: "1, 1, 2, 5, 14, ... ketma-ketligi, C(2n, n) / (n + 1) ga teng. To'g'ri qavs ketma-ketliklari, ikkilik qidiruv daraxtlari kabi ko'p tuzilmalarni sanaydi."
+  course: dsa
+  lesson: 84
+- term: Fisher-Yates
+  aliases: [Fisher-Yates shuffle, Knuth shuffle]
+  uz: "Massivni tekis aralashtirish: i = n - 1 dan 1 gacha tsiklda a[i] ni a[0..i] dan tasodifiy tanlangan element bilan almashtiramiz. Barcha n! tartib teng ehtimolli, vaqti O(n)."
+  course: dsa
+  lesson: 85
+- term: reservoir sampling
+  aliases: [rezervuar tanlash]
+  uz: "Uzunligi oldindan noma'lum oqimdan bir martalik o'tishda k ta elementni tekis tanlash: i-element ehtimol k / i bilan zaxiraga kiradi va tasodifiy eskisini siqib chiqaradi."
+  course: dsa
+  lesson: 85
+- term: seed
+  aliases: [urug', boshlang'ich qiymat]
+  uz: "Psevdotasodifiy generatorning boshlang'ich qiymati. Bir xil seed bir xil ketma-ketlik beradi, shuning uchun testlar va tajribalar takrorlanadi."
+  course: dsa
+  lesson: 85
+- term: MAX_SAFE_INTEGER
+  aliases: [Number.MAX_SAFE_INTEGER, xavfsiz butun son]
+  uz: "JavaScript'da butun sonlar aniq saqlanadigan eng katta qiymat, 2^53 - 1 = 9007199254740991. Undan katta butun sonlar yaxlitlanishi mumkin; tekshirish uchun Number.isSafeInteger."
+  course: dsa
+  lesson: 86
+- term: IEEE 754
+  aliases: [double, binary64, float64]
+  uz: "Suzuvchi nuqtali sonlar standarti. JavaScript'dagi Number 64 bitli double: 1 ishora, 11 daraja va 52 mantissa biti. Kasrlar ikkilik tizimda aniq saqlanmagani uchun 0.1 + 0.2 !== 0.3."
+  course: dsa
+  lesson: 86

@@ -4,10 +4,10 @@
     {
       "q": "Fakt jadvali: 1 mlrd qator, 100 ustun, har biri 8 bayt. So'rov 3 ta ustunni ishlatadi. Siqishsiz ustunli storage qator bo'yicha storage'ga nisbatan taxminan qancha kam o'qiydi?",
       "options": [
-        "3 baravar",
+        "Taxminan 3 baravar (800 GB o'rniga 267 GB)",
         "Taxminan 33 baravar (800 GB o'rniga 24 GB)",
-        "100 baravar",
-        "Farqi yo'q"
+        "Taxminan 100 baravar (800 GB o'rniga 8 GB)",
+        "Farqi yo'q (ikkalasida ham 800 GB o'qiladi)"
       ],
       "answer": 1,
       "why": "Qator bo'yicha 1 mlrd x 800 B = 800 GB; ustunli 3 x 1 mlrd x 8 B = 24 GB. Siqish bu farqni yana bir necha baravar oshiradi."
@@ -15,21 +15,21 @@
     {
       "q": "Ustunli bazada saralash kaliti (ORDER BY) nega shunchalik muhim?",
       "options": [
-        "Faqat natijani chiroyli chiqarish uchun",
-        "Saralash kaliti unique bo'lishi shart",
-        "U faqat JOIN tezligiga ta'sir qiladi",
-        "U siqishni (RLE, delta) va qaysi granula/bloklar o'tkazib yuborilishini belgilaydi"
+        "U natijani tartibli chiqarish uchun xolos, saqlash va skanga ta'siri yo'q",
+        "Saralash kaliti unique bo'lib, takror qatorlar yozilishining oldini oladi",
+        "U JOIN tezligini belgilaydi, filtr va siqishga esa deyarli ta'sir qilmaydi",
+        "U siqishni (RLE, delta) va qaysi granulalar o'tkazib yuborilishini belgilaydi"
       ],
       "answer": 3,
       "why": "Saralangan ustunlarda takrorlar ketma-ket keladi va siyrak indeks filtrlarga mos granulalarni aniq topadi."
     },
     {
-      "q": "ClickHouse MergeTree'ga ingest servisi har bir GPS nuqtani alohida INSERT bilan yozmoqda (10 000 insert/s). Kutiladigan muammo?",
+      "q": "ClickHouse MergeTree'ga ingest servisi har bir GPS nuqtani alohida INSERT bilan yozmoqda (10 000 insert/s, `async_insert` o'chirilgan). Kutiladigan muammo?",
       "options": [
-        "Har bir insert alohida part yaratadi, fon merge'lar ulgurmaydi, partlar soni portlaydi",
-        "Hech qanday muammo yo'q",
-        "ClickHouse insert'larni rad etadi, faqat COPY ishlaydi",
-        "Ma'lumot qator bo'yicha saqlanib qoladi"
+        "Har insert alohida part ochadi, merge ulgurmay partlar portlaydi",
+        "Muammo yo'q: MergeTree LSM ga o'xshagani uchun har qanday insert oqimini yutadi",
+        "ClickHouse bittalik insert'larni rad etadi va faqat COPY ishlaydi",
+        "Kichik insert'lar qator formatida qolib, ustunli siqish ishlamaydi"
       ],
       "answer": 0,
       "why": "Ustunli LSM uslubidagi storage partiyalab yozishni talab qiladi; navbatdan soniyalar yoki o'n minglab qatorlar bo'yicha batch qiling."
@@ -37,10 +37,10 @@
     {
       "q": "Vectorized execution tuple-at-a-time (Volcano) modeliga nisbatan nimani yaxshilaydi?",
       "options": [
-        "Diskdan kam o'qiydi",
-        "Tranzaksiyalarni tezlashtiradi",
-        "Har bir qiymatga to'g'ri keladigan interpretatsiya overhead'ini 1 000 atrofidagi qiymatli vektor (X100'da standart 1024) bo'yicha taqsimlaydi va qattiq sikllar SIMD/pipelining'ga imkon beradi",
-        "Indekslarni keraksiz qiladi"
+        "Diskdan o'qiladigan baytlarni qisqartiradi: vektor faqat kerakli qatorlarni oladi",
+        "Tranzaksiyalarni tezlashtiradi: bir vektordagi qatorlar birga commit qilinadi",
+        "Interpretatsiya overhead ini ~1 000 qiymatli vektorga bo'ladi va SIMD ga yo'l ochadi",
+        "Indekslarni keraksiz qiladi: vektorli skan har qanday nuqtali qidiruvdan tez"
       ],
       "answer": 2,
       "why": "MonetDB/X100 tajribasida (TPC-H Q1) vektor o'lchami 1 bo'lsa overhead qaytadi, 8K dan katta bo'lsa oraliq natijalar CPU cache'dan chiqadi; optimal 1 000 atrofida, 128-8K oralig'i yaxshi ishlagan."
@@ -70,10 +70,10 @@
     {
       "q": "Star schema'da fakt jadvali va o'lchov jadvali farqi qaysi?",
       "options": [
-        "Fakt - har bir hodisa uchun qator (ko'p qator, o'lchovlar va raqamlar), o'lchov - kim/nima/qayerda/qachon tavsiflari (kichikroq, keng)",
-        "Fakt - kichik va tavsifiy, o'lchov - katta va raqamli",
-        "Ular bir xil, faqat nomi boshqa",
-        "O'lchov jadvallari faqat sana uchun"
+        "Fakt - har bir hodisaga qator va raqamlar; o'lchov - kim/nima/qayerda/qachon tavsifi",
+        "Fakt - kichik va tavsiflovchi jadval; o'lchov - katta va raqamlar bilan to'la",
+        "Fakt - reys atributlari (mashina, haydovchi); o'lchov - har bir reysning o'z qatori",
+        "Fakt - xom ma'lumot jadvali; o'lchov - undan oldindan hisoblangan agregat jadvali"
       ],
       "answer": 0,
       "why": "Masalan, fact_trips har bir reys; dim_vehicle, dim_driver, dim_date esa uning atributlarini tavsiflaydi."
@@ -81,10 +81,10 @@
     {
       "q": "ClickHouse hujjatlariga ko'ra, ko'p mijozli jadvalda customer_id bo'yicha qanday ishlash tavsiya qilinadi?",
       "options": [
-        "Har bir mijoz uchun alohida partition",
-        "Har bir mijoz uchun alohida jadval",
-        "customer_id ni ORDER BY kalitining boshiga qo'yish, partitionni esa (kerak bo'lsa) oylik vaqt bo'yicha qilish",
-        "customer_id ni umuman saqlamaslik"
+        "Har bir mijoz uchun alohida partition ochish, shunda so'rov bittasini o'qiydi",
+        "Har bir mijoz uchun alohida jadval ochib, so'rovni faqat o'sha jadvalga yuborish",
+        "customer_id ni ORDER BY boshiga qo'yish, partition esa (kerak bo'lsa) oylik vaqt",
+        "customer_id ni ORDER BY oxiriga qo'yib, mijoz filtriga alohida ikkilamchi indeks ochish"
       ],
       "answer": 2,
       "why": "Mijoz bo'yicha partition partlar sonini portlatadi; saralash kalitining boshidagi mijoz ID'si siyrak indeks orqali kerakli granulalarni tez topadi."
@@ -92,10 +92,10 @@
     {
       "q": "Late materialization nimani anglatadi?",
       "options": [
-        "Natijani diskka kechroq yozish",
-        "Avval filtr ustunlarida mos pozitsiyalarni topish, boshqa ustunlarni faqat shu pozitsiyalar uchun o'qish va to'liq qatorni iloji boricha kech yig'ish",
-        "Materialized view'ni kechasi yangilash",
-        "Indekslarni so'rovdan keyin qurish"
+        "So'rov natijasini diskka darhol emas, fon jarayonida kechroq yozish",
+        "Avval filtr ustunida pozitsiyalarni topib, to'liq qatorni kech yig'ish",
+        "Materialized view ni yozuv paytida emas, kechasi jadval bo'yicha yangilash",
+        "Indekslarni oldindan emas, birinchi so'rov kelganda talabga qarab qurish"
       ],
       "answer": 1,
       "why": "Filtrdan o'tmagan qatorlarning boshqa ustunlari o'qilmaydi va ochilmaydi - IO va CPU tejaladi."
@@ -103,10 +103,10 @@
     {
       "q": "1 500 mashinali park, hisobotlar faqat kunlik va oldindan ma'lum. Eng oqilona yechim?",
       "options": [
-        "Darhol ClickHouse klasteri va CDC pipeline",
-        "BigQuery'ga har kecha eksport",
-        "Hisobotlarni har safar xom nuqtalardan primary'da hisoblash",
-        "PostgreSQL'da vaqt bo'yicha partitionlar, BRIN va kechasi to'ldiriladigan agregat jadvallar (yoki materialized view)"
+        "Hisobotlar primary ni band qilmasligi uchun ClickHouse klasteri va CDC pipeline",
+        "Ma'lumotni har kecha BigQuery ga eksport qilib, hisobotlarni o'sha yerda hisoblash",
+        "Har safar hisobotni xom nuqtalardan to'g'ridan-to'g'ri primary bazada hisoblab chiqish",
+        "PostgreSQL da vaqt partitionlari, BRIN va kechasi to'ldiriladigan agregat jadvallar"
       ],
       "answer": 3,
       "why": "Hajm kichik va so'rovlar ma'lum - oldindan agregatlar yetarli; qo'shimcha OLAP tizimi operatsion narx keltiradi."

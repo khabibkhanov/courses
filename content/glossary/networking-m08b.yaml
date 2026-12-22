@@ -1,0 +1,105 @@
+- term: RRset
+  aliases: [resource record set]
+  uz: "Nomi, class'i va turi bir xil bo'lgan yozuvlar to'plami (masalan bitta nomning barcha A yozuvlari). Keshlash, javob berish va DNSSEC imzolash butun to'plam bilan ishlaydi, RRset ichidagi yozuvlarning TTL'i bir xil bo'lishi kerak."
+  course: networking
+  lesson: 67
+- term: CNAME
+  aliases: [canonical name]
+  uz: "Nomni boshqa (kanonik) nomga alias qiladigan yozuv. CNAME bor nomda boshqa tur yozuvlar bo'lmasligi kerak, shuning uchun zona apex'ida (SOA va NS bor joyda) ishlatib bo'lmaydi."
+  course: networking
+  lesson: 67
+- term: SOA
+  aliases: [Start of Authority]
+  uz: "Zonaning meta-ma'lumot yozuvi: birlamchi server, mas'ul pochtasi, serial va refresh, retry, expire, minimum vaqtlari. Minimum maydoni hozir negative javoblarni keshlash muddatini cheklaydi."
+  course: networking
+  lesson: 67
+- term: MX
+  aliases: [MX yozuvi, mail exchanger]
+  uz: "Domen uchun pochta qabul qiluvchi server nomini va preference qiymatini beradigan yozuv. Kichik preference afzal, exchange nomi alias emas, manzil yozuvli nom bo'lishi kerak."
+  course: networking
+  lesson: 67
+- term: SRV
+  aliases: [SRV yozuvi]
+  uz: "Xizmat uchun host va port beradigan yozuv; owner nomi _xizmat._protokol.nom ko'rinishida. Priority tartibni, weight esa bir priority ichidagi tanlash ehtimolini belgilaydi."
+  course: networking
+  lesson: 67
+- term: CAA
+  aliases: [CAA yozuvi]
+  uz: "Qaysi sertifikat markazlari domen uchun sertifikat bera olishini cheklaydigan yozuv (issue, issuewild, iodef). CA tekshirilayotgan nomdan yuqoriga qarab birinchi CAA RRset'ini qo'llaydi."
+  course: networking
+  lesson: 67
+- term: HTTPS yozuvi
+  aliases: [HTTPS RR, SVCB, HTTPS/SVCB]
+  uz: "RFC 9460 yozuvi: veb xizmat uchun alias (AliasMode, priority 0) yoki ulanish parametrlarini (alpn, port, ipv4hint, ipv6hint) beradi. Klient A/AAAA so'ramasdan oldin HTTP/3 kabi imkoniyatni bilib oladi."
+  course: networking
+  lesson: 67
+- term: character-string
+  aliases: [character string]
+  uz: "Bir baytlik uzunlik va undan keyingi shuncha bayt ma'lumot. TXT yozuvi bunday string'lar ketma-ketligi, har biri 255 baytgacha; uzun qiymat bo'laklarga bo'linadi."
+  course: networking
+  lesson: 67
+- term: TTL
+  aliases: [time to live]
+  uz: "DNS yozuvining keshda saqlanishi mumkin bo'lgan muddati sekundlarda. Kesh javobda qolgan TTL'ni beradi, shuning uchun u har qatlamda kamayib boradi."
+  course: networking
+  lesson: 68
+- term: negative caching
+  aliases: [negative cache, negative javob keshi]
+  uz: "'Nom yoki tur mavjud emas' degan javobni ham keshlash. Muddati SOA yozuvining TTL'i va minimum maydonining kichigiga teng (RFC 2308)."
+  course: networking
+  lesson: 68
+- term: NODATA
+  aliases: [NODATA javobi]
+  uz: "NOERROR rcode va bo'sh javob bo'limi: nom mavjud, lekin so'ralgan turda yozuv yo'q. Alohida rcode yo'q, javobdan aniqlanadi va <nom, tur> bo'yicha keshlanadi."
+  course: networking
+  lesson: 68
+- term: serve-stale
+  aliases: [stale data, serving stale data]
+  uz: "Autoritativ serverga yetib bo'lmaganda resolver muddati o'tgan yozuvni qisqa TTL bilan berishi (RFC 8767). Faqat yangilash muvaffaqiyatsiz bo'lgandan keyin ishlatiladi."
+  course: networking
+  lesson: 68
+- term: DNSSEC
+  aliases: [DNS Security Extensions]
+  uz: "DNS javoblarini raqamli imzo bilan himoyalaydigan kengaytma: javobning haqiqiyligi va butunligini isbotlaydi. Shifrlamaydi va so'rovni yashirmaydi."
+  course: networking
+  lesson: 69
+- term: RRSIG
+  aliases: [RRSIG yozuvi]
+  uz: "RRset uchun raqamli imzo yozuvi: imzolangan tur, algoritm, muddat (inception va expiration), kalit tag'i va imzo baytlari. Muddatdan tashqarida ishlatib bo'lmaydi."
+  course: networking
+  lesson: 69
+- term: DNSKEY
+  aliases: [DNSKEY yozuvi]
+  uz: "Zonaning ochiq kaliti yozuvi: flags, protocol, algorithm va kalit baytlari. flags 256 ZSK, 257 KSK (SEP biti yoqilgan) ekanini bildiradi."
+  course: networking
+  lesson: 69
+- term: DS yozuvi
+  aliases: [DS, Delegation Signer]
+  uz: "Ota zonada turadigan va bola zonaning KSK'sidan olingan hash'ni (key tag, algoritm, digest) saqlaydigan yozuv. Ishonch zanjirini ota zonadan bola zonaga ulaydi."
+  course: networking
+  lesson: 69
+- term: trust anchor
+  aliases: [ishonch langari]
+  uz: "Validatsiya qiluvchi resolver'ga oldindan berilgan ishonchli kalit (odatda ildiz zonaning KSK'si). Ishonch zanjiri shundan boshlanadi."
+  course: networking
+  lesson: 69
+- term: KSK
+  aliases: [Key Signing Key]
+  uz: "Faqat DNSKEY RRset'ni imzolaydigan va ota zonadagi DS bilan bog'lanadigan kalit. Almashtirilsa, ota zonadagi DS ham yangilanishi kerak."
+  course: networking
+  lesson: 69
+- term: ZSK
+  aliases: [Zone Signing Key]
+  uz: "Zonaning oddiy RRset'larini imzolaydigan kalit. U ota zonaga bog'lanmagani uchun KSK'ga qaraganda ancha oson va tez-tez almashtiriladi."
+  course: networking
+  lesson: 69
+- term: NSEC
+  aliases: [NSEC yozuvi]
+  uz: "Zonadagi ketma-ket ikki nomni va owner nomdagi yozuv turlari bitmap'ini beruvchi yozuv. Imzolangan holda nom yoki tur mavjud emasligini isbotlaydi; nomlarni sanashga yo'l ochadi."
+  course: networking
+  lesson: 69
+- term: bogus
+  aliases: [bogus javob]
+  uz: "Validatsiya qiluvchi resolver uchun holat: zanjir kutilgan edi, lekin imzo yo'q, muddati o'tgan yoki DS mos kelmaydi. Resolver mijozga SERVFAIL qaytaradi."
+  course: networking
+  lesson: 69

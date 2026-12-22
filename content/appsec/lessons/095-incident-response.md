@@ -16,20 +16,20 @@ sources:
 quiz:
   - q: "Ertalab monitoring bitta mijoz akkauntidan nostandart hududdan kirishni ko'rsatdi. Birinchi harakat qaysi?"
     options:
-      - "Darhol butun serverni o'chirib, hamma loglarni o'chirish"
-      - "Mijozga hech narsa demasdan, faqat parolni o'zgartirish"
-      - "Voqeani qayd etish, ta'sir doirasini baholash va dalillarni (loglar, session ma'lumoti) saqlab qo'yib, so'ng cheklash choralarini ko'rish"
-      - "Avval post-incident review yozish"
+      - "Butun serverni darhol o'chirib, zararlangan loglarni ham butunlay tozalab tashlash"
+      - "Mijozga ham, jamoaga ham aytmasdan, akkaunt parolini jimgina o'zgartirish"
+      - "Voqeani qayd etib, ko'lamni baholash va dalillarni saqlab, so'ng cheklash"
+      - "Avval to'liq post-incident review yozib, choralarni shundan keyin ko'rish"
     answer: 2
-    explain: "Cheklash kerak, lekin dalillar yo'qolmasligi shart: loglar va holat tahlil uchun kerak. Hamma narsani o'chirish dalilni ham yo'q qiladi. Mijoz bilan aloqa ham reja qismi. Review esa hodisadan keyin."
+    explain: "Cheklash kerak, lekin dalillar (loglar, session ma'lumoti) yo'qolmasligi shart: ular tahlil uchun kerak. Avval voqea qayd etiladi va ta'sir doirasi baholanadi. Hamma narsani o'chirish dalilni ham yo'q qiladi. Mijoz bilan aloqa ham reja qismi. Review esa hodisadan keyin."
   - q: "Log qatori: `login failed for aziz@alfa.example password=Qwerty123`. Asosiy muammo nima?"
     options:
-      - "Parol (hatto xato parol ham) logga yozilmoqda; xato parol ko'pincha foydalanuvchining boshqa joydagi haqiqiy paroli yoki unga yaqin"
-      - "Qator juda qisqa"
-      - "Log inglizcha emas"
-      - "Muammo yo'q: login xatosi, demak parol yaroqsiz"
+      - "Xato parol ham logga yozilgan: u ko'pincha haqiqiy parolga juda yaqin bo'ladi"
+      - "Qator juda qisqa: hodisani tahlil qilish uchun vaqt va IP yetishmaydi"
+      - "Log inglizcha yozilgan: jamoa uni tekshirishda noto'g'ri tushunishi mumkin"
+      - "Muammo yo'q: login muvaffaqiyatsiz, demak bu parol hech qayerda yaroqsiz"
     answer: 0
-    explain: "Logging Cheat Sheet parollarni logga yozmaslikni aytadi. Foydalanuvchi ko'pincha xato terilgan haqiqiy parolini kiritadi, shuning uchun bunday qator CWE-532 (logga maxfiy ma'lumot yozish) hisoblanadi."
+    explain: "Logging Cheat Sheet parollarni logga yozmaslikni aytadi. Foydalanuvchi ko'pincha xato terilgan haqiqiy parolini yoki boshqa joydagi parolini kiritadi, shuning uchun bunday qator CWE-532 (logga maxfiy ma'lumot yozish) hisoblanadi."
   - q: "Quyidagilardan qaysi biri incident paytida eng kam foyda beradigan log yozuvi?"
     options:
       - "Vaqt, foydalanuvchi, tenant, IP va so'rov identifikatori bilan `login_failed`"
@@ -40,28 +40,28 @@ quiz:
     explain: "Kim, qachon, qayerdan va nima bo'lganini aytmaydigan yozuv tahlilga yaramaydi. Boshqa uch variant aynan tahlilchi so'raydigan savollarga javob beradi."
   - q: "Credential stuffing aniqlash qoidasi: 'bir IP'dan 60 soniyada 5 ta xato kirish'. Uning kamchiligi qaysi?"
     options:
-      - "Hech qanday kamchiligi yo'q"
-      - "Taqsimlangan hujum (har IP'dan 1-2 urinish) ushlanmaydi; shuning uchun akkaunt bo'yicha va umumiy tezlik bo'yicha qoidalar ham kerak"
-      - "Qoida faqat muvaffaqiyatli kirishda ishlaydi"
-      - "Qoida mavjudlikka zarar qiladi"
+      - "Kamchiligi yo'q: 5 ta urinish chegarasi har qanday stuffing'ni to'xtatadi"
+      - "Ko'p IP'ga taqsimlangan, har manzildan 1-2 urinishli hujumni mutlaqo ushlay olmaydi"
+      - "Qoida faqat muvaffaqiyatli kirishlarni sanaydi, xato urinishlarni ko'rmaydi"
+      - "Har qanday IP'ni birinchi xatodayoq bloklab, xizmat mavjudligini yo'qotadi"
     answer: 1
-    explain: "Bitta IP asosidagi chegara oddiy, lekin hujumchi urinishlarni ko'p manzilga taqsimlasa o'tib ketadi. Bu qoldiq risk: qo'shimcha qoidalar va rate limiting (75-dars) kerak."
+    explain: "Bitta IP asosidagi chegara oddiy, lekin hujumchi urinishlarni ko'p manzilga taqsimlasa o'tib ketadi. Shuning uchun akkaunt bo'yicha va umumiy tezlik bo'yicha qoidalar ham, rate limiting (75-dars) ham kerak."
   - q: "Hodisa yopildi. Post-incident review qanday o'tkazilganda eng foydali?"
     options:
-      - "Aybdor topilib, jazolanadi"
-      - "Faqat mijozga xat yuboriladi"
-      - "Review o'tkazilmaydi: hodisa tugadi"
-      - "Hodisa vaqt chizig'i, aniqlash qancha vaqtda bo'lgani, nima ishlagani va nima ishlamagani muhokama qilinadi; tuzatish vazifalari egasi va muddati bilan yoziladi; ayb emas, tizim sabablari qidiriladi"
+      - "Aybdor xodimni aniqlab, jazo chorasini belgilash va buni hammaga e'lon qilish"
+      - "Mijozlarga uzr xati yuborish bilan cheklanib, ichki muhokama o'tkazmaslik"
+      - "Review o'tkazmaslik: hodisa yopilgan, qayta muhokama vaqtni behuda oladi"
+      - "Vaqt chizig'i va tizim sabablarini ayblovsiz tahlil qilib, egasi bor vazifa ochish"
     answer: 3
-    explain: "Review maqsadi takrorlanmasligini ta'minlash. Ayblash odamlarni voqeani yashirishga undaydi. Vazifasi egasi va muddati yo'q xulosa amalda bajarilmaydi."
+    explain: "Review maqsadi takrorlanmasligini ta'minlash: hodisa vaqt chizig'i, aniqlash qancha vaqtda bo'lgani, nima ishlagani va ishlamagani muhokama qilinadi. Ayblash odamlarni voqeani yashirishga undaydi, shuning uchun tizim sabablari qidiriladi. Egasi va muddati yo'q vazifa amalda bajarilmaydi."
   - q: "Hodisa paytida kompromet qilingan foydalanuvchi akkaunti uchun nima to'g'ri cheklash choralari to'plami?"
     options:
-      - "Parolni o'zgartirish va barcha faol session va refresh token'larni bekor qilish, API kalitlarini ko'rib chiqish"
-      - "Faqat parolni o'zgartirish: eski session'lar baribir amal qiladi"
-      - "Akkauntni o'chirib tashlash, hech narsa saqlamaslik"
-      - "Hech narsa qilmaslik, hujumchi o'zi to'xtaydi"
+      - "Parolni almashtirib, barcha faol session va refresh token'larni bekor qilish"
+      - "Parolni almashtirish bilan cheklanish: eski session'lar o'zi bekor bo'ladi"
+      - "Akkauntni barcha yozuv va loglari bilan birga darhol butunlay o'chirish"
+      - "Kuzatib turish: access token muddati tugagach hujumchi o'zi chiqib ketadi"
     answer: 0
-    explain: "Parol almashishi mavjud session'larni bekor qilmaydi (agar ilova shunday qurilmagan bo'lsa); hujumchi kirib turishda davom etadi. Akkauntni o'chirish dalilni yo'qotadi."
+    explain: "Parol almashishi mavjud session va refresh token'larni bekor qilmaydi (agar ilova shunday qurilmagan bo'lsa); hujumchi kirib turishda davom etadi. API kalitlarini ham ko'rib chiqish kerak. Akkauntni o'chirish dalilni yo'qotadi."
 task:
   title: "Credential stuffing'ni aniqlash: oyna va muvaffaqiyat sharti"
   prompt: |

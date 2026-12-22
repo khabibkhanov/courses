@@ -26,13 +26,13 @@
     {
       "q": "`SELECT DISTINCT author, genre FROM books` so'rovi 8 qator qaytardi, `SELECT DISTINCT author FROM books` esa 7 qator. Nega?",
       "options": [
-        "DISTINCT faqat birinchi ustunga qo'llanadi, ikkinchisi tasodifan qo'shilgan",
-        "DISTINCT butun natija qatoriga (juftlikka) qo'llanadi: Nodira Saidova ikki janrda yozgan",
-        "SQLite DISTINCT ni ikkita ustun bilan qo'llamaydi",
-        "Ikkinchi so'rovda LIMIT yashirin ishlaydi"
+        "DISTINCT birinchi ustunga qo'llanadi, ikkinchisi qatorni tasodifan ko'paytiradi",
+        "DISTINCT butun juftlikka qo'llanadi: bitta muallif ikki janrda yozgan",
+        "SQLite DISTINCT ni ikkita ustunga qo'llamaydi va barcha qatorni qaytaradi",
+        "Ikkinchi so'rovda yashirin LIMIT ishlab, bitta muallifni kesib tashlaydi"
       ],
       "answer": 1,
-      "why": "DISTINCT qatorning hamma ustunlariga qaraydi. (Nodira Saidova, roman) va (Nodira Saidova, nazm) har xil juftliklar, muallif esa 7 ta."
+      "why": "DISTINCT qatorning hamma ustunlariga qaraydi. (Nodira Saidova, roman) va (Nodira Saidova, nazm) har xil juftliklar, shuning uchun 8 qator; takrorlanmas muallif esa 7 ta."
     },
     {
       "q": "Sahifada 20 ta mahsulot ko'rsatiladi. 7-sahifa uchun qaysi qism to'g'ri?",
@@ -48,10 +48,10 @@
     {
       "q": "SQLite'da `'SQL asoslari'` nomli kitob bor. `WHERE title LIKE 'sql%'` va `WHERE title = 'sql asoslari'` nima qaytaradi?",
       "options": [
-        "LIKE kitobni topadi, `=` topmaydi: LIKE ASCII harflarda katta-kichik harfni farqlamaydi, `=` farqlaydi",
-        "Ikkalasi ham topadi",
-        "Ikkalasi ham topmaydi",
-        "LIKE topmaydi, `=` topadi"
+        "LIKE topadi (ASCII registrini farqlamaydi), `=` topmaydi",
+        "Ikkalasi ham topadi: SQLite matnda registrni e'tiborsiz qoldiradi",
+        "Ikkalasi ham topmaydi: SQLite matnda katta-kichik harfni farqlaydi",
+        "LIKE topmaydi, `=` topadi: LIKE registrga sezgir, `=` esa emas"
       ],
       "answer": 0,
       "why": "SQLite'da LIKE ASCII uchun katta-kichik harfni farqlamaydi, `=` esa satrlarni aynan solishtiradi. PostgreSQL'da LIKE ham farqlaydi."
@@ -81,24 +81,24 @@
     {
       "q": "Bir xil `SELECT title FROM books ORDER BY rating LIMIT 3` so'rovi SQLite va PostgreSQL'da turli natija berdi. Eng ehtimolli sabab?",
       "options": [
-        "SQLite NULL'ni eng kichik, PostgreSQL eng katta deb saralaydi, shuning uchun bahosiz kitoblar birida boshida, birida oxirida",
-        "PostgreSQL LIMIT ni ORDER BY dan oldin bajaradi",
-        "SQLite REAL ustunlarni satr sifatida saralaydi",
-        "PostgreSQL'da ORDER BY sukut bo'yicha DESC"
+        "NULL tartibi farqli: SQLite'da boshida, PostgreSQL'da oxirida",
+        "PostgreSQL LIMIT ni avval bajarib, 3 ta qatorni keyin saralaydi",
+        "SQLite REAL ustun qiymatlarini sonmas, satr sifatida saralaydi",
+        "PostgreSQL'da ORDER BY yo'nalishi sukut bo'yicha DESC bo'ladi"
       ],
       "answer": 0,
-      "why": "SQLite hujjati bo'yicha NULL ASC da boshida, PostgreSQL'da esa oxirida. Natijani bir xil qilish uchun NULLS FIRST yoki NULLS LAST yoziladi."
+      "why": "Sukut bo'yicha ASC da SQLite NULL'ni eng kichik deb boshiga, PostgreSQL eng katta deb oxiriga qo'yadi, shuning uchun bahosiz kitoblar o'rni farq qiladi. Natijani bir xil qilish uchun NULLS FIRST yoki NULLS LAST yoziladi."
     },
     {
       "q": "`DELETE FROM books WHERE year < 2010` ni bajarishdan oldin eng to'g'ri qadam qaysi?",
       "options": [
-        "Shartni olib tashlab, avval DELETE FROM books ni sinab ko'rish",
-        "Xuddi shu WHERE bilan SELECT COUNT(*) bajarib, sonni tekshirish, keyin DELETE va changes() bilan solishtirish",
-        "DELETE ... LIMIT 1 yozish: SQLite bu sintaksisni har doim qo'llaydi",
-        "Avval UPDATE bilan year ni NULL qilish"
+        "Shartsiz DELETE FROM books ni avval sinab, qaysi qatorlar ketishini ko'rish",
+        "Shu WHERE bilan SELECT COUNT(*) qilib, nechta qator ketishini ko'rish",
+        "DELETE ... LIMIT 1 bilan sinash: SQLite bu sintaksisni har doim qo'llaydi",
+        "Avval UPDATE bilan o'sha qatorlarning year ustunini NULL qilib qo'yish"
       ],
       "answer": 1,
-      "why": "Bir xil WHERE bilan SELECT qaysi qatorlarga tegilishini oldindan ko'rsatadi. DELETE ... LIMIT SQLite'da faqat maxsus kompilyatsiya opsiyasi bilan bor."
+      "why": "Bir xil WHERE bilan SELECT qaysi qatorlarga tegilishini oldindan ko'rsatadi; DELETE dan keyin sonni changes() bilan solishtirish mumkin. DELETE ... LIMIT SQLite'da faqat maxsus kompilyatsiya opsiyasi bilan bor."
     },
     {
       "q": "`rating` ustunida 4 ta NULL bor, qolgan 12 ta baho yig'indisi 51.9. `SELECT AVG(COALESCE(rating, 0)) FROM books` (16 qator) nimaga teng?",

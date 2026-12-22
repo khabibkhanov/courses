@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Generik funksiya: `function groupBy<T, K>(items: T[], key: (item: T) => K): Map<K, T[]>`. Qachon `T`, `K` o'rniga uzunroq nomlar (`Item`, `GroupKey`) foydali?"
     options:
-      - "Hech qachon, generik parametr har doim bitta harf bo'ladi"
-      - "Faqat parametrlar soni beshdan ko'p bo'lsa"
-      - "Parametrlar ko'p bo'lsa yoki tip murakkab va uzun bo'lsa, ular orasidagi rollar bir harfdan ko'rinmasa"
-      - "Faqat klass generiklari uchun"
+      - "Hech qachon: TypeScript konvensiyasi generik parametr bitta harfdan iborat bo'lishini majbur qiladi"
+      - "Funksiya `export` qilingan bo'lsa, chunki kompilyator xato xabarlarida faqat uzun nomlarni ko'rsata oladi"
+      - "Parametrlar ko'p yoki tiplar murakkab bo'lib, ularning rollari bitta harfdan ko'rinmay qolgan bo'lsa"
+      - "Faqat generik klass yoki interfeysda, funksiyalarda esa parametr nomi har doim bitta harf bo'lib qoladi"
     answer: 2
     explain: "TypeScript Handbook'ning o'zi `Type`, `Key`, `Input` kabi nomlarni ham, `T`, `U` ni ham ishlatadi va tip parametr nomlari ixtiyoriy ekanini aytadi. Qisqa, bitta parametrli generikda `T` yetarli. Uch-to'rt parametr va murakkab shartli tiplarda ma'noli nomlar o'qishni yengillashtiradi."
   - q: "Vanderkam *Effective TypeScript*da tiplarni nomlash haqida qanday maslahat beradi?"
     options:
-      - "Tip nomlarini problem domain tilidan oling va bir tushuncha uchun turli nomlardan qoching; tip nomi qiymat ma'nosini bildirsin, shaklini emas"
-      - "Tiplarni har doim `T` prefiksi bilan boshlang"
-      - "Tip nomlari iloji boricha qisqa bo'lsin"
-      - "Tip nomi u e'lon qilingan faylga mos bo'lsin"
+      - "Domen tilidan oling, bir tushunchaga turli nom bermang va shaklni emas, ma'noni nomlang"
+      - "Har bir tipni `T` prefiksi bilan boshlang, shunda u qiymatdan bir qarashda ajralib turadi"
+      - "Tip nomlari iloji boricha qisqa bo'lsin, chunki to'liq ma'noni maydonlarning o'zi aytib beradi"
+      - "Tip nomida uning tuzilishini yozing, masalan `StringNumberObject`, domen so'zlaridan qoching"
     answer: 0
     explain: "Vanderkam tiplarni domen tilida nomlashni va ma'nosi aniq bo'lmagan umumiy nomlardan (`data`, `info`, `thing`) qochishni maslahat beradi. Bu 10- va 17-darslardagi g'oyalarning tip darajasidagi qo'llanishi."
   - q: "`enum Status { Active, Inactive }` va `type Status = \"active\" | \"inactive\"`. Nomlash nuqtai nazaridan union tipning amaliy afzalligi qaysi?"
     options:
-      - "Union tip tezroq ishlaydi"
-      - "Union tip runtime'da obyekt yaratadi"
-      - "Enum'ni TypeScript endi qo'llab-quvvatlamaydi"
-      - "Union qiymatlari loglarda, JSON'da va DB'da o'qiladigan string bo'lib qoladi, raqamli enum esa `0` va `1` kabi ma'nosiz qiymat beradi"
+      - "Union tip kompilyatsiyadan keyin runtime'da sezilarli tezroq tekshiriladi va kam xotira egallaydi"
+      - "Union tip runtime'da obyekt yaratadi, shu sababli uning nomlarini loglarda ham ko'rish mumkin"
+      - "TypeScript'ning yangi versiyalarida `enum` eskirgan deb e'lon qilingan va qo'llab-quvvatlanmaydi"
+      - "Union qiymati log, JSON va DB'da o'qiladigan string bo'lib qoladi, raqamli enum esa `0`, `1` beradi"
     answer: 3
     explain: "Raqamli enum qiymatlari serializatsiyada ma'nosiz raqamlarga aylanadi. String enum bu muammoni hal qiladi, union tip esa qo'shimcha runtime obyektisiz bir xil natija beradi. Bu ma'noni nom orqali saqlash masalasi."
   - q: "typescript-eslint `naming-convention` qoidasini sozlayapsiz. Hujjatlar qaysi ogohlantirishni beradi?"
     options:
-      - "Qoida faqat JavaScript uchun"
-      - "Qoida juda qattiq bo'lishi mumkin: kuchli ehtiyoj bo'lmasa, uni faqat jiddiy buzilishlarni ushlash uchun ishlating yoki o'chiring; `types` opsiyasi tip ma'lumotini talab qiladi"
-      - "Qoida avtomatik ravishda barcha nomlarni tuzatadi"
-      - "Qoida faqat fayl nomlarini tekshiradi"
+      - "Qoida faqat JavaScript fayllari uchun mo'ljallangan va TypeScript tiplarining nomlarini tekshirmaydi"
+      - "Qoida juda qattiq bo'lib qolishi mumkin, `types` opsiyasi esa qo'shimcha tip ma'lumotini talab qiladi"
+      - "Qoida `--fix` bilan barcha noto'g'ri nomlarni loyiha bo'ylab avtomatik va xavfsiz qayta nomlaydi"
+      - "Qoida faqat fayl va papka nomlarini tekshiradi, koddagi identifikatorlar uchun boshqa plugin kerak"
     answer: 1
     explain: "Hujjatlar qoidaning qattiqligidan ogohlantiradi va `types` (masalan, boolean prefikslar) tip ma'lumotini talab qilishini, bu esa lint vaqtini oshirishini aytadi."
   - q: "Loyihada `VehicleCard.tsx`, `vehicle-card.tsx` va `vehicleCard.tsx` fayllari aralash. Qaysi xavf eng real?"
     options:
-      - "TypeScript fayllarni kompilyatsiya qilmaydi"
-      - "Performance pasayadi"
-      - "Registrga sezgir bo'lmagan fayl tizimlarida (standart macOS, Windows) import ishlaydi, lekin Linux CI'da yoki Docker'da `Cannot find module` xatosi chiqadi; bundan tashqari, fayl qidirish qiyinlashadi"
-      - "Hech qanday xavf yo'q"
+      - "TypeScript bunday nomli fayllarni kompilyatsiya qilmaydi, chunki `.tsx` nomlari faqat kebab-case bo'lishi shart"
+      - "Bundler har xil uslubdagi fayllarni alohida chunk'larga ajratib, ilovaning yuklanish tezligini pasaytiradi"
+      - "Registrga sezgir bo'lmagan macOS yoki Windows'da ishlagan import Linux CI'da `Cannot find module` berishi mumkin"
+      - "Real xavf yo'q: zamonaviy fayl tizimlari ham, Git ham registr farqini hamma joyda bir xil qabul qiladi"
     answer: 2
     explain: "Bu real va keng tarqalgan xato. `forceConsistentCasingInFileNames` sozlamasi uning bir qismini ushlaydi, lekin yagona konvensiya muammoning ildizini hal qiladi."
 task:

@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "Kod: `let mut m: HashMap<f64, &str> = HashMap::new(); m.insert(41.31, \"Toshkent\");` Natija?"
     options:
-      - "Kompilyatsiya bo'ladi, f64 hash qilinadi"
-      - "Kompilyatsiya bo'lmaydi: f64 Eq va Hash'ni implement qilmaydi (NaN != NaN), shuning uchun insert metodi mavjud emas"
-      - "Kompilyatsiya bo'ladi, lekin run-time'da panic"
-      - "Faqat 41.31 emas, butun sonli f64 qiymatlar ishlaydi"
+      - "Kompilyatsiya bo'ladi: `f64` bitlari bo'yicha hash qilinadi va kalit topiladi"
+      - "Kompilyatsiya xatosi: `f64` `Eq` va `Hash` emas, shu sabab `insert` mavjud emas"
+      - "Kompilyatsiya bo'ladi, lekin `insert` kalit NaN emasligini tekshirib panic qiladi"
+      - "Kompilyatsiya xatosi faqat kasr qismi bor literal uchun: `41.0` kalit sifatida o'tadi"
     answer: 1
     explain: "Kalit Eq va Hash talab qiladi. Ikkalasi ham f64 uchun yo'q, chunki NaN o'ziga teng emas: tenglik refleksiv bo'lmasa, hash jadvali qiymatni qayta topa olmasdi. Compiler E0599 beradi va f64: Eq, f64: Hash bajarilmaganini aytadi. Yechim: butun songa o'tkazish (masalan, mikrogradus) yoki tartiblangan wrapper."
   - q: "`*counts.entry(plate).or_insert(0) += 1;` ni `if counts.contains_key(..) { get_mut } else { insert }` dan afzal qiladigan asosiy sabab nima?"
     options:
-      - "Entry kalitni klonlamaydi"
-      - "contains_key faqat BTreeMap'da bor"
-      - "Entry har doim thread-safe"
-      - "Entry hash'ni bir marta hisoblaydi va jadvaldan bir marta qidiradi, hamda qidiruvdan keyingi joy bilan to'g'ridan-to'g'ri ishlaydi; qo'lda variant ikki-uch marta qidiradi"
+      - "`entry` kalitni klonlamaydi va egaligini ham olmaydi, shu sabab arzonroq"
+      - "`contains_key` va `get_mut` `HashMap`da eskirgan, `entry` ularning o'rnini bosgan"
+      - "`entry` jadvalni yozuv davomida lock qiladi va sanashni thread-safe qiladi"
+      - "`entry` kalitni bir marta hash qilib qidiradi, qo'lda yozilgan variant esa ikki marta"
     answer: 3
     explain: "Qo'lda variantda contains_key, keyin get_mut yoki insert: har biri hash hisoblaydi va jadvalni qidiradi. entry bir marta qidirib Occupied yoki Vacant holatini qaytaradi, or_insert esa shu joyga yozadi. Klonlash yoki thread-safety bilan bog'liq emas."
   - q: "HashMap<String, u32> da `map.get(\"AB-101\")` ishlaydi, vaholanki kalit tipi String, argument &str. Nega?"
     options:
-      - "get Borrow<Q> orqali ishlaydi: String: Borrow<str> va str uchun Hash/Eq String bilan bir xil natija beradi, shuning uchun yangi String yaratilmaydi"
-      - "Compiler &str ni avtomatik String'ga aylantiradi (yangi String yaratib)"
-      - "Bu kod kompilyatsiya bo'lmaydi"
-      - "HashMap kalitlarni doim &str sifatida saqlaydi"
+      - "`String: Borrow<str>` bor va ikkalasining hash'i bir xil: yangi `String` kerak emas"
+      - "Compiler `&str`ni yashirincha yangi `String`ga aylantirib, keyin qidiradi"
+      - "`&String` va `&str` aslida bitta tip, shuning uchun konversiya umuman bo'lmaydi"
+      - "`HashMap` `String` kalitni ichida `&str` ko'rinishida saqlab, shunday solishtiradi"
     answer: 0
     explain: "get<Q>(&self, k: &Q) where K: Borrow<Q>, Q: Hash + Eq. String: Borrow<str> va str hash'i String hash'i bilan bir xil bo'lishi shart. Shuning uchun qidirish uchun allocation kerak emas. Konversiyalar va Borrow haqida 27-darsda."
   - q: "Dasturingiz HashMap'dan iteratsiya qilib, natijani tartibli JSON sifatida chop etadi va testda matn bilan solishtiradi. Test ba'zan o'tadi, ba'zan yiqiladi. Sabab va yechim?"
     options:
-      - "Compiler xatosi, kompilyatsiya optimizatsiyasini o'chirish kerak"
-      - "HashMap thread'lar orasida bo'lishilgani uchun"
-      - "HashMap iteratsiya tartibi aniqlanmagan va har instance uchun tasodifiy seed (RandomState) tufayli o'zgaradi; tartib kerak bo'lsa BTreeMap yoki kalitlarni saralash"
-      - "Test Rust versiyasiga bog'liq: faqat 1.100 da tartib o'zgaradi"
+      - "Release optimizatsiyasi JSON maydonlarini qayta tartiblaydi; uni o'chirish kerak"
+      - "Testlar parallel ishlab, bitta `HashMap`ni buzadi; `--test-threads=1` kerak"
+      - "`HashMap` tartibi tasodifiy; `BTreeMap` ishlatish yoki kalitlarni saralash kerak"
+      - "Tartib `capacity`ga bog'liq; `with_capacity` berilsa, kiritish tartibi saqlanadi"
     answer: 2
     explain: "HashMap har instance'ga tasodifiy seed beradi (HashDoS'dan himoya) va hujjat tartibni aniqlanmagan deb hisoblaydi. Deterministik chiqish kerak bo'lsa BTreeMap, yoki kalitlarni yig'ib sort qilish."
   - q: "Vaqt bo'yicha tartiblangan o'lchovlardan '08:00 dan 09:00 gacha' oraliqni olish kerak. Qaysi kolleksiya tabiiy yechim?"
@@ -54,10 +54,10 @@ quiz:
     explain: "BTreeMap kalitlarni tartibda saqlaydi, range() esa oraliqni O(log n) qidiruv va undan keyin elementlar bo'yicha yurish bilan beradi. HashMap'da oraliq so'rov yo'q: butun jadvalni aylanish va filtrlash kerak."
   - q: "`let v = map.get(&id); map.insert(new_id, 1); println!(\"{:?}\", v);` nega kompilyatsiya bo'lmaydi?"
     options:
-      - "v - jadval ichiga reference; insert jadvalni qayta joylashtirishi (rehash) mumkin, shuning uchun &mut kerak va v hali ishlatilgan holda borrow checker E0502 beradi"
-      - "get faqat BTreeMap'da mavjud"
-      - "insert har doim panic qiladi"
-      - "println! Option'ni chop eta olmaydi"
+      - "`v` map ichiga borrow; `insert` `&mut` so'raydi: E0502"
+      - "`get` qiymatni map'dan move qilib oladi, keyingi `insert`da E0382"
+      - "`insert` avval `v`ni o'chiradi, shuning uchun compiler E0499 beradi"
+      - "`println!` `Option<&V>`ni chop eta olmaydi, avval `unwrap` shart"
     answer: 0
     explain: "get Option<&V> qaytaradi, u map'ni immutable qarzga oladi. insert &mut self talab qiladi va o'sishda ichki massivni ko'chirishi mumkin; reference osilib qolmasligi uchun compiler E0502 beradi. Qiymatni clone/copy qiling yoki reference tugagandan keyin yozing."
 task:

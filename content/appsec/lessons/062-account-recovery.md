@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "'Parolni unutdim' formasi mavjud email uchun 'Havola yuborildi', mavjud bo'lmagan email uchun 'Bunday email topilmadi' deydi. Nima uchun bu xavfsizlik muammosi?"
     options:
-      - "Foydalanuvchi uchun noqulay, lekin xavfsizlikka aloqasi yo'q"
-      - "Email jo'natish sekinlashadi"
-      - "Javob farqi orqali hujumchi qaysi email'lar ro'yxatdan o'tganini aniqlaydi (enumeration) va keyingi hujumlarni (stuffing, phishing) shu ro'yxatga yo'naltiradi"
-      - "Faqat spam xavfi"
+      - "Foydalanuvchiga noqulay, lekin xavfsizlikka aloqasi yo'q: email sir ma'lumot emas"
+      - "Mavjud email'ga xat jo'natish javobni sekinlashtirib, serverni DoS'ga ochadi"
+      - "Hujumchi qaysi email ro'yxatdan o'tganini javob farqidan aniqlab oladi (enumeration)"
+      - "Yagona xavf spam: hujumchi birovning pochtasiga ko'p tiklash xatini yuboradi"
     answer: 2
     explain: "Cheat sheet mavjud va mavjud bo'lmagan akkaunt uchun bir xil xabar va bir xil javob vaqtini talab qiladi. Misol xabar: 'Agar bu email bazada bo'lsa, tiklash havolasi yuboriladi'."
   - q: "Reset token bazada ochiq matnda saqlanadi. Hujumchi bazadan faqat o'qish huquqi oldi (masalan, SQL injection orqali). Nima bo'ladi?"
     options:
-      - "Hujumchi hozir amal qilayotgan hamma token bilan istalgan foydalanuvchining parolini almashtira oladi; hash saqlansa bu yo'l yopiladi"
-      - "Hech narsa: token faqat bir marta ishlaydi"
-      - "Faqat o'z akkauntini tiklay oladi"
-      - "Token'lar avtomatik eskiradi"
+      - "Amaldagi token'lar bilan istalgan akkaunt parolini almashtiradi"
+      - "Hech narsa: token bir martalik, hujumchi uni o'qisa ham ishlata olmaydi"
+      - "Faqat o'z akkauntini tiklaydi: begona token uning email'iga bog'lanmagan"
+      - "Hech narsa: o'qish huquqi bilan parol ustunini o'zgartirib bo'lmaydi"
     answer: 0
     explain: "Token parol kabi sirdir: kim bilsa, akkauntni egallaydi. Shuning uchun token'ning o'zi emas, uning hash'i saqlanadi (token yuqori entropiyali bo'lgani uchun tez hash, masalan SHA-256, yetarli; sekin parol hash'i shart emas). Bir martalik bo'lish hujumchining birinchi ishlatishini to'xtatmaydi."
   - q: "Reset token sifatida `sha1(email + Date.now())` ishlatilgan. Hujumchi nimani bilishi bilan token'ni hisoblay oladi?"
     options:
-      - "Hech narsani: SHA-1 qaytarilmaydi"
-      - "Faqat parolni"
-      - "Faqat server kalitini"
-      - "Qurbonning email'ini (ma'lum) va taxminiy so'rov vaqtini: kiritilgan qiymatlar bashorat qilinadi, hash esa ularni yashirmaydi"
+      - "Hech narsani: SHA-1 qaytarilmaydi, shuning uchun token'ni tashqaridan hisoblab bo'lmaydi"
+      - "Qurbonning joriy parolini: u hash kirishining yashirin qismi bo'lib xizmat qiladi"
+      - "Serverning maxfiy kalitini: `sha1` uni har bir token'ga avtomatik tuz sifatida qo'shadi"
+      - "Qurbon email'i va taxminiy so'rov vaqtini: ikkalasi bashorat qilinadi"
     answer: 3
     explain: "Hash bashorat qilinadigan kirishni tasodifiy qilmaydi. Hujumchi email va vaqt oralig'ini sinab chiqadi. Token CSPRNG'dan olingan tasodifiy bayt bo'lishi kerak (49-dars)."
   - q: "Parol muvaffaqiyatli tiklangandan keyin foydalanuvchining eski sessiyalari nima bo'lishi kerak?"
     options:
-      - "Davom etadi: foydalanuvchi o'zi tiklagan"
-      - "Bekor qilinadi (yoki foydalanuvchiga tanlov beriladi): hisob buzilgan bo'lsa, hujumchining sessiyasi ham shu orqali tugaydi"
-      - "Faqat joriy sessiya bekor qilinadi"
-      - "Faqat bir kun o'tgach bekor qilinadi"
+      - "Davom etadi: tiklashni foydalanuvchining o'zi bajargani uchun eski sessiyalar ham ishonchli"
+      - "Bekor qilinadi (yoki tanlov beriladi): hujumchining ochiq qolgan sessiyasi ham tugashi kerak"
+      - "Faqat tiklash bajarilgan qurilmadagi joriy sessiya bekor qilinadi, qolganlari qoladi"
+      - "Bir kun o'tgach bekor qilinadi, shunda foydalanuvchi ishini saqlab olishga ulguradi"
     answer: 1
     explain: "Parol ko'pincha hisob xavf ostida bo'lganda tiklanadi: hujumchining ochiq sessiyasi parol almashishi bilan tugamasa, tiklash foydasiz. Cheat sheet sessiyalarni bekor qilish yoki foydalanuvchidan so'rashni tavsiya etadi, 58-darsdagi foydalanuvchi bo'yicha indeks shuni ta'minlaydi."
   - q: "Parolni tiklaganidan so'ng tizim foydalanuvchini avtomatik kirgizadi. Cheat sheet bu haqda nima deydi?"
     options:
-      - "Tavsiya etiladi: qulaylik uchun"
-      - "Majburiy"
-      - "Avtomatik kirgizmaslik tavsiya etiladi: foydalanuvchi odatiy kirish mexanizmi orqali kirsin, bu autentifikatsiya va sessiya kodining murakkabligi va xato ehtimolini kamaytiradi"
-      - "Faqat MFA yoqilgan bo'lsa"
+      - "Tavsiya etiladi: foydalanuvchi parolni hozirgina kiritgani uchun qayta kirish ortiqcha"
+      - "Majburiy: aks holda tiklash token'i ishlatilmagan bo'lib qoladi va qayta ishlashi mumkin"
+      - "Avtomatik kirgizmaslik tavsiya etiladi: foydalanuvchi odatiy kirish mexanizmi orqali kirsin"
+      - "Faqat MFA yoqilgan akkauntda avtomatik kirgizish mumkin, chunki faktor bog'langan"
     answer: 2
     explain: "Tiklash oqimi alohida 'yashirin kirish' yo'lini yaratadi, uni qo'llab-quvvatlash va tekshirish qo'shimcha xato manbai. Odatiy kirish yo'li MFA, throttling va sessiya yaratishning hammasini allaqachon amalga oshiradi."
   - q: "Reset havolasi `https://${req.headers.host}/reset?token=...` ko'rinishida quriladi. Hujumchi `Host: evil.test` bilan qurbon uchun tiklash so'rovini yuboradi. Natija?"
     options:
-      - "Qurbonga haqiqiy emailda hujumchi domenidagi havola keladi; qurbon bossa, token hujumchi serveriga tushadi"
-      - "Server so'rovni rad etadi"
-      - "Hech narsa bo'lmaydi: email provayderi domenni tekshiradi"
-      - "Faqat sahifa sekin ochiladi"
+      - "Qurbonga haqiqiy xatda hujumchi domeniga havola keladi, bossa token sizadi"
+      - "Server so'rovni rad etadi: `Host` qiymatini brauzer ham, server ham o'zgartirishga qo'ymaydi"
+      - "Hech narsa: email provayderi havola domenini yuboruvchi bilan solishtirib, xatni bloklaydi"
+      - "Hujumchi emailni o'ziga oladi: `Host` sarlavhasi xatning qabul qiluvchisini ham belgilaydi"
     answer: 0
     explain: "Host sarlavhasi mijoz nazoratida. Cheat sheet reset URL'ini qattiq yozilgan manzildan yoki ishonchli domenlar ro'yxati bilan tekshirilgan qiymatdan qurishni aytadi. Havola bosilsa token hujumchi domeniga uzatiladi."
 task:

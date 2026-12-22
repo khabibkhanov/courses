@@ -1,0 +1,80 @@
+- term: build context
+  uz: "`docker build` ning oxirgi argumenti ko'rsatgan fayllar to'plami: client uni builder'ga yuboradi va `COPY`/`ADD` faqat shu ichidagi fayllarni ko'ra oladi. Dockerfile'ning joyi emas."
+  course: devops
+  lesson: 17
+- term: .dockerignore
+  uz: "Build context ildizidagi fayl: unda ko'rsatilgan yo'llar context'ga kirmaydi. Maxfiy fayllar (`.env`, `.git`) image'ga tushmasligini va cache kaliti keraksiz fayl o'zgarishidan buzilmasligini ta'minlaydi."
+  course: devops
+  lesson: 17
+- term: nomlangan context
+  aliases: [named context]
+  uz: "`--build-context nom=yo'l` bilan beriladigan ikkinchi context: `COPY --from=nom` yoki `RUN --mount=type=bind,from=nom` bilan o'qiladi va asosiy context'ga (uning cache kalitiga) kirmaydi."
+  course: devops
+  lesson: 17
+- term: PID 1
+  uz: "Konteyner ichidagi birinchi jarayon: signallarni (`SIGTERM`) oladi va yetim jarayonlarni yig'adi. Shell-form `CMD` da PID 1 shell bo'lishi mumkin va u signalni ilovaga o'tkazmasligi sababli `docker stop` 10 soniya kutib `SIGKILL` (exit 137) beradi."
+  course: devops
+  lesson: 17
+- term: build cache
+  uz: "BuildKit'ning har qadam natijasini cache kaliti bo'yicha saqlaydigan keshi: kalit topilsa qadam bajarilmaydi, layer qayta ishlatiladi. Lokal storage'da yashaydi yoki tashqi backend'ga eksport qilinadi."
+  course: devops
+  lesson: 18
+- term: cache hit
+  uz: "Qadamning cache kaliti build cache'da topilgan holat: qadam bajarilmaydi, build chiqishida `CACHED` ko'rinadi."
+  course: devops
+  lesson: 18
+- term: cache miss
+  uz: "Qadamning cache kaliti topilmagan holat: qadam bajariladi va undan keyingi hamma qadamlar ham (kalit zanjir) miss oladi."
+  course: devops
+  lesson: 18
+- term: invalidatsiya
+  aliases: [cache invalidation]
+  uz: "Cache yozuvining yaroqsiz bo'lib qolishi: instruksiya, manba fayl, ARG yoki ota qadam o'zgarganda kalit boshqacha chiqadi va qadam qayta ishlaydi."
+  course: devops
+  lesson: 18
+- term: multi-stage build
+  aliases: [multi-stage]
+  uz: "Dockerfile'da bir nechta `FROM`: har stage o'z fayl tizimiga ega, yakuniy image oxirgi stage'dan hosil bo'ladi va boshqa stage'lardan faqat `COPY --from` ko'chirgan fayllar kiradi."
+  course: devops
+  lesson: 19
+- term: cache mount
+  uz: "`RUN --mount=type=cache` bilan ulanadigan builder lokal storage'idagi doimiy katalog: paket menejeri keshini builds orasida saqlaydi, layer'ga va `--cache-to` eksportiga tushmaydi."
+  course: devops
+  lesson: 20
+- term: secret mount
+  uz: "`RUN --mount=type=secret` bilan sirni faqat shu `RUN` davomida fayl yoki muhit o'zgaruvchisi sifatida beradi: sir layer'ga, `docker history` ga va cache kalitiga kirmaydi."
+  course: devops
+  lesson: 20
+- term: SSH mount
+  uz: "`RUN --mount=type=ssh` SSH agent soketini build konteyneriga uzatadi: private git repozitoriydan bog'liqlik yuklashda kalitni image'ga qo'ymaydi."
+  course: devops
+  lesson: 20
+- term: base image
+  aliases: [base image'ning, base image'lar]
+  uz: "Dockerfile'dagi `FROM` ko'rsatgan image: libc, shell, paket menejeri, standart foydalanuvchi va paketlar to'plamini belgilaydi. Tanlash hajmdan tashqari mosligi, debug imkoniyati va hujum yuzasiga ham bog'liq."
+  course: devops
+  lesson: 21
+- term: musl
+  aliases: [musl libc]
+  uz: "Alpine ishlatadigan yengil C kutubxonasi (libc). Glibc uchun yig'ilgan binarlar musl'da ishlamaydi va aksincha."
+  course: devops
+  lesson: 21
+- term: glibc
+  aliases: [GNU C Library]
+  uz: "Debian va distroless ishlatadigan standart GNU C kutubxonasi. Native addon'lar va tayyor binarlar ko'pincha shu libc uchun yig'iladi."
+  course: devops
+  lesson: 21
+- term: distroless
+  uz: "Google'ning shell, paket menejeri va boshqa Linux dasturlarisiz image'lari: faqat ilova va uning runtime'i bor. Hujum yuzasi kam, lekin `docker exec` ishlamaydi, debug uchun `:debug` tag'i kerak."
+  course: devops
+  lesson: 21
+- term: native addon
+  aliases: [native addon'lar]
+  uz: "`.node` kengaytmali kompilyatsiya qilingan Node.js moduli (`bcrypt`, `sharp`): libc'ga bog'langan, shuning uchun build va runtime bir libc oilasida bo'lishi kerak."
+  course: devops
+  lesson: 21
+- term: dinamik yuklovchi
+  aliases: [dynamic loader]
+  uz: "ELF binarni ishga tushiradigan tizim komponenti (glibc'da `ld-linux`, musl'da `ld-musl`). U bo'lmasa shell fayl mavjud bo'lsa ham `not found` (exit 127) beradi."
+  course: devops
+  lesson: 21

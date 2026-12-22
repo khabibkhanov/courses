@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Platformada `dispatcher` roli `vehicle:read` huquqiga ega. Alfa kompaniyasi dispetcheri beta kompaniyasining mashinasini ochishga uringanda kod faqat rolni tekshiradi va ruxsat beradi. Muammo nimada?"
     options:
-      - "Rol noto'g'ri nomlangan, `dispatcher` o'rniga `admin` ishlatish kerak"
-      - "RBAC umuman ishlamaydi, uni ABAC bilan almashtirish shart"
-      - "Qaror faqat subyekt atributiga (rol) tayanadi, obyekt atributi (tenant) va munosabat hisobga olinmagan"
-      - "Rol tokenda saqlangani uchun xavfli, sessiyaga o'tkazish yetarli"
+      - "Rol nomi noto'g'ri: `dispatcher` o'rniga kompaniyasiz `admin` ishlatish kerak"
+      - "RBAC bu yerda ishlay olmaydi: uni butunlay olib tashlab, faqat ABAC'ga o'tish shart"
+      - "Qaror faqat rolga tayanadi: obyektning tenant'i va u bilan munosabat hisobga olinmagan"
+      - "Rol token ichida saqlanayotgani xavfli: uni server sessiyasiga ko'chirish yetarli"
     answer: 2
     explain: "Rol huquq turini beradi, lekin qaysi obyektga ekanini aytmaydi. Tenant chegarasi obyektning atributi, uni qarorga qo'shish kerak. Rolni 'admin'ga o'zgartirish muammoni kuchaytiradi; RBAC'ni butunlay tashlash ham shart emas, u qarorning bir qismi bo'lib qoladi; tokenda yoki sessiyada saqlash tekshiruv mantig'idagi bo'shliqni yopmaydi."
   - q: "Cheat sheet'ga ko'ra 'deny by default' nimani anglatadi?"
     options:
-      - "Hech qaysi foydalanuvchiga hech narsa ruxsat berilmaydi"
-      - "Hech bir qoida mos kelmasa ham ilova qaror chiqarishi va bu qaror rad etish bo'lishi kerak"
-      - "Xato bo'lganda 500 qaytariladi"
-      - "Faqat admin rolidagilarga ruxsat beriladi"
+      - "Hech bir foydalanuvchiga, aniq qoidasi borlarga ham, hech narsa berilmaydi"
+      - "Hech bir qoida mos kelmasa ham ilova qaror chiqaradi va u rad etish bo'ladi"
+      - "Qoida tekshiruvida xato yuz bersa, ilova mijozga 500 kodli umumiy xato qaytaradi"
+      - "Admin roliga ega bo'lmagan barcha foydalanuvchilarning so'rovlari standart holda rad etiladi"
     answer: 1
-    explain: "Ilova betaraf qola olmaydi: har so'rovga ruxsat yoki rad javobi kerak, va qoida topilmasa javob rad bo'ladi. Birinchi variant haddan tashqari keng, uchinchisi boshqa mavzu (xato kodi), to'rtinchisi esa bitta rolni istisno qilib qo'yadi."
+    explain: "Ilova betaraf qola olmaydi: har so'rovga ruxsat yoki rad javobi kerak, va qoida topilmasa javob rad bo'ladi. Aniq qoidasi borlarni ham rad etish haddan tashqari keng talqin, 500 xato kodi boshqa mavzu, faqat adminni istisno qilish esa bu tamoyil emas."
   - q: "Rollar soni o'sib, har mijoz uchun `dispatcher-alfa`, `dispatcher-beta` kabi yangi rollar ochila boshladi. Bu holat va uning yechimi qaysi?"
     options:
-      - "Role explosion; tenant va mashina kabi atribut/munosabatlarni qarorga kiritish (ABAC/ReBAC)"
-      - "Privilege creep; rollarni vaqti-vaqti bilan tekshirib turish"
-      - "Horizontal escalation; sessiyani yangilash"
-      - "Race condition; tranzaksiya ishlatish"
+      - "Role explosion; qarorga atribut va munosabatlarni kiritish (ABAC/ReBAC)"
+      - "Privilege creep; rollarni vaqti-vaqti bilan qayta ko'rib chiqish"
+      - "Horizontal escalation; har so'rovda sessiyani yangilash"
+      - "Race condition; rol berishni tranzaksiyaga o'rash"
     answer: 0
     explain: "Cheat sheet role explosion'ni 'juda ko'p rol aniqlanishi' deb tasvirlaydi va multi-tenant holatda RBAC noqulay ekanini yozadi. Privilege creep boshqa hodisa: foydalanuvchi huquqi loyihadagidan oshib ketishi. Qolgan ikkitasi bu vaziyatga aloqasiz."
   - q: "Haydovchi faqat o'ziga biriktirilgan mashinani ko'ra olishi kerak. Bu qoidani eng tabiiy ifodalaydigan model qaysi?"
     options:
-      - "RBAC: har mashina uchun alohida rol yaratish"
-      - "ReBAC: foydalanuvchi va obyekt orasidagi munosabat (biriktirilgan) asosida"
-      - "Hech qaysi model: bu qoidani faqat frontendda yashirish kerak"
-      - "ABAC faqat vaqt atributi bilan"
+      - "RBAC: har bir mashina uchun alohida rol yaratib, uni haydovchiga biriktirish"
+      - "ReBAC: foydalanuvchi va obyekt orasidagi 'biriktirilgan' munosabati asosida"
+      - "Hech qaysi model: begona mashinalarni frontendda ro'yxatdan yashirish kifoya"
+      - "ABAC: faqat smena vaqti atributiga qarab mashinalarga ruxsat berish"
     answer: 1
     explain: "'Foydalanuvchi bu obyektga biriktirilgan' munosabatdir, ReBAC aynan shuni ifodalaydi (cheat sheet misoli: postni yaratgan odam uni tahrirlaydi). Mashina uchun alohida rol rol sonini portlatadi. Frontendda yashirish xavfsizlik nazorati emas, vaqt atributi esa masalaga aloqasiz."
   - q: "Quyidagi qaror funksiyasida qanday xato bor?\n\n```ts\nfunction can(u: User, action: string): boolean {\n  if (u.roles.includes('admin')) return true;\n  if (action === 'export') return u.roles.includes('analyst');\n  return true;\n}\n```"
     options:
-      - "Admin tekshiruvi eng boshda turgani xato"
-      - "`analyst` roli noto'g'ri yozilgan"
-      - "Funksiya sinxron bo'lgani uchun xavfli"
-      - "Oxirgi `return true` noma'lum action'larni ham ruxsat etadi, ya'ni fail-open"
+      - "`admin` tekshiruvi eng boshda turgani xato: u har doim action shartlaridan keyin kelishi shart"
+      - "`analyst` roli `export` shartida `includes` bilan tekshirilgani uchun begonalar ham o'tadi"
+      - "Funksiya sinxron: parallel so'rovlar `u.roles`ni tekshiruv paytida almashtirib qo'yadi"
+      - "Oxirgi `return true` noma'lum action'larni ham hammaga ruxsat etib yuboradi (fail-open)"
     answer: 3
     explain: "Qoidalar mos kelmasa funksiya ruxsat beradi: yangi qo'shilgan action avtomatik hamma uchun ochiq bo'ladi. To'g'ri standart rad etish. Admin tekshiruvi tartibi o'z-o'zidan xato emas, sinxronlik esa xavfsizlikka aloqasiz."
   - q: "ABAC'ning RBAC'dan afzalligi haqida qaysi gap cheat sheet bilan mos?"
     options:
-      - "ABAC doim tezroq ishlaydi va sozlash osonroq"
-      - "ABAC rolni inkor etadi, rol atribut bo'la olmaydi"
-      - "ABAC faqat tashqi provayder bilan ishlaydi"
-      - "ABAC qarorga ko'p turdagi atribut (rol, vaqt, qurilma, obyekt xususiyati) kiritishga imkon beradi, rol esa atributlardan biri bo'lib qoladi"
+      - "ABAC doim RBAC'dan tezroq ishlaydi va boshlang'ich sozlashi ham ancha osonroq kechadi"
+      - "ABAC rol tushunchasini inkor etadi: rol qarorda atribut sifatida qatnasha olmaydi"
+      - "ABAC faqat tashqi identity provayderi yuborgan atributlar bilan ishlay oladi"
+      - "ABAC qarorga ko'p turdagi atribut kiritadi, rol ularning biri"
     answer: 3
     explain: "Cheat sheet ABAC'da rol ham atribut bo'lishi mumkinligini va qarorga vaqt, qurilma, joylashuv kabi dinamik atributlar kirishini yozadi. Boshlang'ich sozlash RBAC'da odatda osonroq ekani ham aytiladi, shuning uchun 'doim osonroq' noto'g'ri."
 task:

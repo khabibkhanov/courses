@@ -22,42 +22,42 @@ quiz:
     explain: "Funksiya qaytgandan keyin ham r ga havola yashaydi, shuning uchun kompilyator r ni heap'ga ko'chiradi (moved to heap: r). Go'da lokal o'zgaruvchi manzilini qaytarish xato emas: xotirani escape analysis xavfsiz boshqaradi."
   - q: "Kod ichida p := &x yozdingiz. Bu x ning albatta heap'da bo'lishini bildiradimi?"
     options:
-      - "Yo'q: kompilyator pointer funksiyadan tashqariga chiqmasligini isbotlay olsa, x stack'da qoladi"
-      - "Ha: & operatori doim heap'ga ko'chiradi"
-      - "Ha, agar x struct bo'lsa"
-      - "Faqat x 64 baytdan katta bo'lsa"
+      - "Yo'q: pointer tashqariga chiqmasligi isbotlansa, x stack'da qoladi"
+      - "Ha: & operatori o'zgaruvchini doim heap'ga ko'chiradi"
+      - "Ha, agar x struct bo'lsa, chunki struct'lar heap'da turadi"
+      - "Bu x hajmiga bog'liq: 64 baytdan katta bo'lsa heap'da"
     answer: 0
     explain: "Manzil olish heap uchun nomzod qiladi, lekin hal qiluvchi narsa escape analysis natijasi. Bizning sum funksiyamizdagi new(float64) pointer faqat funksiya ichida ishlatilgani uchun 'does not escape' chiqdi va heap'ga bormadi."
   - q: "testing.AllocsPerRun(1000, f) uchun f() ichida var buf [16 << 20]byte e'lon qilinsa, natija nimani ko'rsatdi?"
     options:
-      - "0: massiv hajmi stack'ga sig'adi"
-      - "Panic: stack to'lib ketadi"
-      - "Kompilyatsiya xatosi"
-      - "1: juda katta lokal o'zgaruvchi heap'ga ko'chdi"
+      - "0: lokal massiv istalgan hajmda stack'ga sig'adi"
+      - "Panic: stack to'lib, dastur qulaydi"
+      - "Kompilyatsiya xatosi: massiv juda katta"
+      - "1: juda katta lokal massiv heap'ga ko'chdi"
     answer: 3
     explain: "Biz o'lchaganimizda [64 KiB]byte lokal massiv uchun 0, [16 MiB]byte uchun 1 allokatsiya chiqdi. Kompilyator juda katta o'zgaruvchilarni stack'da saqlamaydi. Aniq chegara kompilyator tafsiloti va versiyaga qarab o'zgarishi mumkin; muhimi, o'z kodingizda -m va AllocsPerRun bilan tekshirish."
   - q: "fmt.Println(r.Value) chaqiruvida -m 'r.Value escapes to heap' deydi. Bu nimani bildiradi?"
     options:
-      - "r o'zgaruvchisining o'zi heap'ga ko'chdi"
-      - "float64 qiymati ...any argumentiga o'raladi (boxing) va o'sha o'ralgan nusxa heap'ga ketishi mumkin; r ning o'zi shu sababli heap'ga ko'chmaydi"
-      - "Println xotirani sizdiradi"
-      - "Kod xato"
+      - "r o'zgaruvchisining o'zi heap'ga ko'chdi, chunki Println uning maydoniga havola saqlaydi"
+      - "float64 qiymati ...any ga o'raladi va shu nusxa heap'ga ketishi mumkin, r emas"
+      - "Println argumentni o'zida saqlab qoladi, ya'ni har chaqiruvda xotira sizib boradi"
+      - "Kod xato: maydonni Println'ga bevosita berib bo'lmaydi"
     answer: 1
     explain: "Println ...any qabul qiladi, shuning uchun argument interface'ga o'raladi (17-dars). -m shu o'ralgan qiymat uchun 'escapes to heap' yozadi. Bu r ni heap'ga ko'chirish bilan bir xil emas: 'moved to heap: r' alohida xabar."
   - q: "Funksiya make([]byte, n) bilan n ni run-time'da oladi. Go 1.24.7 da o'lchov nima ko'rsatdi?"
     options:
-      - "Doim 0 allokatsiya, chunki slice stack'da"
-      - "Hajm kichik bo'lsa 0, katta bo'lsa 1"
-      - "Faqat n > 1 MiB bo'lganda 1"
-      - "n ning qiymatidan qat'i nazar 1 allokatsiya (n = 64 uchun ham)"
+      - "Doim 0 allokatsiya: slice header ham, uning massivi ham stack'da qoladi"
+      - "Hajm kichik bo'lsa (n = 64) 0, katta bo'lsa (n = 1 MiB) 1 allokatsiya"
+      - "n > 1 MiB bo'lganda 1, undan kichik qiymatlarda esa 0"
+      - "n qiymatidan qat'i nazar 1 allokatsiya (n = 64 uchun ham)"
     answer: 3
     explain: "Kompilyator n ni kompilyatsiya vaqtida bilmaydi, shuning uchun bu versiyada u heap'ga ketdi: n=64 va n=1 MiB ikkalasida ham 1 allokatsiya. Konstanta hajmli make([]byte, 64) esa 0 allokatsiya berdi. Boshqa versiyalarda bu xatti-harakat o'zgarishi mumkin, shuning uchun o'z toolchain'ingizda o'lchang."
   - q: "Hottest(rs) funksiyasi eng katta o'qishni *Reading sifatida qaytaradi va har chaqiruvda 1 allokatsiya beradi. Eng sodda tuzatish qaysi?"
     options:
-      - "Qiymatni (Reading, ok) sifatida qaytarish: kichik struct nusxasi stack'da/registrlarda ketadi"
-      - "GOGC ni oshirish"
-      - "sync.Pool qo'shish"
-      - "Funksiyani goroutine'da ishga tushirish"
+      - "Qiymatni (Reading, ok) qaytarish, shunda escape bo'lmaydi"
+      - "GOGC qiymatini oshirish, shunda har chaqiruvdagi allokatsiya yo'qoladi"
+      - "sync.Pool qo'shib, qaytariladigan *Reading ni o'sha zahoti Put qilish"
+      - "Funksiyani alohida goroutine'da ishga tushirib, natijani kanaldan olish"
     answer: 0
     explain: "Allokatsiya manbasi pointer qaytarilishidir, GC sozlamasi uni yo'qotmaydi. Kichik struct'ni qiymat sifatida qaytarsangiz, escape bo'lmaydi. Biz o'lchaganimizda starter 1, qiymat qaytaradigan yechim 0 allokatsiya berdi."
 task:

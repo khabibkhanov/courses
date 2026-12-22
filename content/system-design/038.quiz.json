@@ -15,10 +15,10 @@
     {
       "q": "3 acceptor, kvorum 2. P1 Accept(1, X) ni faqat A1 ga yetkazdi. Keyin P2 Prepare(2) ni A2 va A3 ga yubordi, ikkalasi bo'sh Promise berdi. P2 nima qiladi va X tanlanganmi?",
       "options": [
-        "X ni taklif qiladi, chunki A1 qabul qilgan",
-        "Y ni taklif qiladi, lekin X allaqachon tanlangan",
-        "Prepare ni A1 ga ham yuborguncha kutadi",
-        "Y ni taklif qiladi, X tanlanmagan (faqat A1 qabul qilgan)"
+        "X ni taklif qiladi: A1 qabul qilgani uchun u tanlangan",
+        "Y ni taklif qiladi, garchi X allaqachon tanlangan bo'lsa ham",
+        "A1 javob berguncha kutadi, chunki X tanlangan bo'lishi mumkin",
+        "Y ni taklif qiladi: X majority olmagan, demak tanlanmagan"
       ],
       "answer": 3,
       "why": "P2 majority'dan hech qanday accepted qiymat topmadi, shuning uchun o'z qiymatini tanlaydi. X bitta acceptor'da, ya'ni majority'da emas, tanlanmagan."
@@ -26,10 +26,10 @@
     {
       "q": "Paxos acceptor `promised_n` ni faqat xotirada saqlaydi va qulab qayta tursa nolga tushadi. Nima bo'ladi?",
       "options": [
-        "Acceptor va'dasini buzib, eski taklifni qabul qilishi va ikki xil qiymat tanlanishiga olib kelishi mumkin",
-        "Faqat performance pasayadi, chunki acceptor holatni qayta tiklashi kerak bo'ladi",
-        "Klaster avtomatik ravishda Byzantine rejimga o'tadi va yolg'on ovozlarni filtrlaydi",
-        "Hech narsa o'zgarmaydi, chunki boshqa acceptor'lar va'dani eslab qoladi"
+        "Va'dasini buzib, eski taklifni qabul qiladi va ikki qiymat tanlanishi mumkin",
+        "Faqat performance pasayadi: va'da keyingi Prepare'dan tiklab olinadi",
+        "Faqat liveness yomonlashadi: proposer'lar kattaroq raqam bilan qayta urinishi kerak bo'ladi",
+        "Hech narsa o'zgarmaydi: boshqa acceptor'lar uning va'dasini eslab qoladi"
       ],
       "answer": 0,
       "why": "Crash-recovery modelida va'da va qabul qilingan qiymat diskda saqlanishi shart; aks holda kvorum kesishishi kafolati ishlamaydi."
@@ -37,10 +37,10 @@
     {
       "q": "Yuqoridagi stsenariyda P2 Prepare(2) ni A1 va A2 ga yubordi. A1 Promise(2, accepted 1:X) javobini berdi, A2 bo'sh. P2 nimani taklif qiladi?",
       "options": [
-        "Y, chunki A2 bo'sh",
-        "Ikkalasini ham: Accept(2, X) va Accept(2, Y)",
-        "X, chunki Promise'dagi eng katta accepted_n qiymatiga majbur",
-        "Hech narsani, javoblar mos kelmadi"
+        "Y, chunki A2 bo'sh va bitta X javobi majority emas",
+        "Avval X, rad etilsa Y ni yangi raqam bilan taklif qiladi",
+        "X, chunki eng katta accepted_n dagi qiymatga majbur",
+        "Hech narsani: Promise javoblari bir xil bo'lguncha kutadi"
       ],
       "answer": 2,
       "why": "Kamida bitta Promise'da accepted qiymat bo'lsa, proposer o'z qiymatini emas, eng katta accepted_n dagi qiymatni olishi shart. X allaqachon tanlangan bo'lishi mumkin."
@@ -48,10 +48,10 @@
     {
       "q": "Ikki proposer navbatma-navbat kattaroq raqam bilan Prepare yuborib, bir-birining Accept'ini rad ettirmoqda. Bu nima va qanday yechiladi?",
       "options": [
-        "Liveness muammosi (duelli proposer'lar): bitta lider, timeout yoki tasodifiy kechikish bilan yechiladi",
-        "Network partition: klasterni kattalashtirish va tugunlar sonini oshirish kerak",
-        "Disk buzilishi: checksum va holatni tiklash mexanizmi qo'shish kerak",
-        "Safety buzilishi: Byzantine chidamli protokolga o'tish kerak"
+        "Duelli proposer'lar (liveness): bitta lider yoki tasodifiy kechikish",
+        "Network partition belgisi: acceptor'lar sonini oshirib, kvorumni kattalashtirish kerak",
+        "Disk buzilishi belgisi: checksum qo'shib, acceptor holatini qayta tiklash kerak",
+        "Safety buzilishi: Byzantine nosozlikka chidamli protokolga o'tish kerak"
       ],
       "answer": 0,
       "why": "Hech narsa tanlanmaydi, lekin noto'g'ri qiymat ham tanlanmaydi. Ajratilgan proposer (lider) progressni ta'minlaydi."
@@ -59,10 +59,10 @@
     {
       "q": "Multi-Paxos'da yangi lider 1-fazada 7-slotda accepted (4, Z) ni, 8-slotda hech narsa topdi. U nima qiladi?",
       "options": [
-        "7-slotni o'zining yangi buyrug'i bilan almashtiradi",
-        "Ikkala slotni ham bo'sh qoldiradi",
-        "7-slotni Z bilan qayta accept qiladi, 8-slotni no-op bilan to'ldiradi",
-        "Barcha slotlarni boshidan qayta tanlaydi"
+        "7-slotga o'z buyrug'ini yozadi, 8-slotga keyingisini",
+        "Ikkalasini no-op bilan to'ldiradi: Z commit bo'lmagan",
+        "7-slotda Z ni qayta accept qiladi, 8-slotga no-op yozadi",
+        "7-slotda Z ni qoldiradi, 8-slotni bo'sh tashlab ketadi"
       ],
       "answer": 2,
       "why": "Accepted qiymat tanlangan bo'lishi mumkin, shuning uchun uni saqlash shart; bo'shliq no-op bilan to'ldirilib, log ketma-ket qo'llanadi."
@@ -92,10 +92,10 @@
     {
       "q": "'Paxos Made Live' maqolasida diskdagi holatini yo'qotgan replika uchun qanday yondashuv tasvirlangan?",
       "options": [
-        "U darhol oddiy acceptor sifatida ovoz bera boshlaydi",
-        "U klasterdan butunlay chiqariladi",
+        "U darhol oddiy acceptor bo'lib ovoz beradi: va'da boshqalarda",
+        "U klasterdan butunlay chiqariladi va qayta qo'shilmaydi",
         "U to'liq tiklanguncha ovoz bermaydigan a'zo sifatida qatnashadi",
-        "U oxirgi snapshot bilan qaytib ovoz beradi"
+        "U oxirgi snapshot'ni yuklab, shu zahoti ovoz bera boshlaydi"
       ],
       "answer": 2,
       "why": "Disk yo'qolsa, replika avvalgi va'dalarini ham yo'qotadi; u ovoz bersa safety buziladi. Shuning uchun tiklanishgacha ovoz bermaydi."
@@ -103,10 +103,10 @@
     {
       "q": "Raft Paxos'ning qaysi muammosini hal qilish uchun yaratilgan?",
       "options": [
-        "Multi-Paxos'ning to'liq spetsifikatsiya yo'qligi va tushunish qiyinligi",
-        "Paxos safety'ni kafolatlay olmasligi",
-        "Paxos'ning FLP tufayli mutlaqo ishlamasligi",
-        "Paxos faqat 2 tugun bilan ishlashi"
+        "Multi-Paxos to'liq tavsiflanmagan va tushunish qiyin",
+        "Paxos partition paytida safety'ni kafolatlay olmasligi",
+        "Raft FLP cheklovini chetlab, termination'ni kafolatlashi",
+        "Paxos kvorumi Raft'nikidan ko'proq tugun talab qilishi"
       ],
       "answer": 0,
       "why": "Raft safety'da Paxos'ga ekvivalent, lekin masalani bo'laklarga ajratib, lider, log va a'zolikni to'liq tavsiflaydi."

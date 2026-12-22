@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Mijoz `GET /api/trips/8841` ga `8842` ni yozib, boshqa tenant'ning reysini oldi. Foydalanuvchi tizimga kirgan, token to'g'ri. Qaysi kategoriya?"
     options:
-      - "API2:2023 Broken Authentication, chunki token tekshirilmagan"
-      - "API1:2023 Broken Object Level Authorization, chunki obyekt identifikatori bo'yicha egalik tekshirilmagan"
-      - "API5:2023 Broken Function Level Authorization, chunki endpoint admin funksiyasi"
-      - "API8:2023 Security Misconfiguration, chunki identifikator ketma-ket"
+      - "API2:2023 Broken Authentication, chunki token egasi tekshirilmagan"
+      - "API1:2023 BOLA, chunki obyektga egalik qilish huquqi tekshirilmagan"
+      - "API5:2023 Broken Function Level Authorization, chunki reys endpoint'i adminniki"
+      - "API8:2023 Security Misconfiguration, chunki identifikatorlar ketma-ket son"
     answer: 1
     explain: "Foydalanuvchi autentifikatsiyadan o'tgan, muammo aynan shu obyektga ruxsati borligini tekshirmaslikda. Identifikatorning ketma-ketligi faqat topishni osonlashtiradi, sabab emas. Funksiya darajasi esa 'bu rol shu amalni bajara oladimi' savoliga tegishli."
   - q: "API3:2023 nima uchun alohida 'Excessive Data Exposure' va 'Mass Assignment' kategoriyalari o'rniga kiritilgan?"
     options:
-      - "Ikkala xato ham bitta kod qatorida uchraydi"
-      - "Mass Assignment endi xavfli hisoblanmaydi"
-      - "Ikkalasining ildizi bir: obyekt xossalari darajasida avtorizatsiya yo'q yoki noto'g'ri"
-      - "Excessive Data Exposure faqat GraphQL'ga tegishli"
+      - "Ikkala xato ham amalda bitta kod qatorida, ya'ni serializatsiya paytida uchraydi"
+      - "Mass Assignment zamonaviy framework'larda hal bo'lgani uchun alohida o'rin olmaydi"
+      - "Ildizi bitta: obyekt xossasi darajasida avtorizatsiya yo'q yoki u noto'g'ri sozlangan"
+      - "Excessive Data Exposure faqat GraphQL'ga xos bo'lib, boshqa API'larda uchramaydi"
     answer: 2
     explain: "OWASP bu kategoriya 2019 yildagi ikki kategoriyani birlashtirib, asosiy sababga, ya'ni xossa darajasidagi avtorizatsiya yo'qligiga qaratilganini yozadi. Biri javobda ortiqcha maydon qaytishi, ikkinchisi so'rovdan ortiqcha maydon qabul qilinishi, lekin sabab bitta."
   - q: "Jamoa eski `/api/v1/vehicles` ni 'ishlatilmaydi' deb hujjatdan olib tashladi, lekin server hali javob beradi. Bu qaysi xavf va nega xavfli?"
     options:
-      - "API9:2023 Improper Inventory Management; eski versiya yangi versiyadagi tuzatishlarsiz va nazoratsiz qolishi mumkin"
-      - "API4:2023; eski versiya ko'proq xotira ishlatadi"
-      - "API10:2023; eski versiya uchinchi tomon API'ni chaqiradi"
-      - "Xavf emas: hujjatda yo'q endpoint'ni hujumchi topa olmaydi"
+      - "API9:2023 Improper Inventory Management; u nazoratsiz qoladi"
+      - "API4:2023; eski versiya optimallashtirilmagani uchun ko'p resurs sarflaydi"
+      - "API10:2023; eski versiya yangi versiya uchun uchinchi tomon API'ga aylanadi"
+      - "Xavf emas: hujjatda yo'q endpoint manzilini hujumchi topa olmaydi"
     answer: 0
     explain: "Inventarizatsiyada yo'q, lekin tarmoqda ochiq endpoint nazoratsiz qoladi: yangi versiyaga qo'yilgan tekshiruvlar unga qo'llanmagan bo'lishi mumkin. 'Hujjatda yo'q, demak topilmaydi' degan taxmin xavfsizlik nazorati emas."
   - q: "Quyidagilardan qaysi biri API4:2023 Unrestricted Resource Consumption uchun OWASP tavsiya qilgan nazoratga kiradi?"
     options:
-      - "Barcha javoblarni Base64 bilan kodlash"
-      - "Kiruvchi parametr va payload'lar uchun maksimal o'lchamni (satr uzunligi, massiv elementlari soni, fayl hajmi) belgilash"
-      - "Barcha endpoint'larni faqat POST qilish"
-      - "Xatolarni mijozga batafsil qaytarish"
+      - "Barcha javoblarni mijozga yuborishdan oldin Base64 bilan kodlash"
+      - "Satr, massiv va fayl kabi kiruvchi ma'lumotlarga maksimal o'lcham qo'yish"
+      - "Barcha o'qish va yozish endpoint'larini faqat POST metodiga o'tkazish"
+      - "Xato yuz berganda mijozga sababi va stack trace'ni batafsil qaytarish"
     answer: 1
     explain: "OWASP ro'yxatida kiruvchi ma'lumot o'lchamiga chegara, so'rovlar chastotasi, qaytariladigan yozuvlar sonini boshqaruvchi parametrni server tomonda tekshirish va uchinchi tomon xizmatlari uchun xarajat limiti bor. Boshqa variantlar resurs sarfiga ta'sir qilmaydi."
   - q: "Servisingiz uchinchi tomon geokodlash API'sidan kelgan javobni tekshirmasdan SQL so'roviga qo'shadi, chunki 'bu ishonchli provayder'. Qaysi kategoriya va to'g'ri munosabat nima?"
     options:
-      - "API7:2023 SSRF; provayderga so'rov yuborishni taqiqlash"
-      - "API8:2023; provayderni boshqa hostga ko'chirish"
-      - "API6:2023; provayderga so'rovlarni kamaytirish"
-      - "API10:2023 Unsafe Consumption of APIs; provayder javobi ham kirish ma'lumoti, uni tekshirish va parametrlash kerak"
+      - "API7:2023 SSRF; provayderga chiquvchi so'rov yuborishni butunlay taqiqlash"
+      - "API8:2023; provayder integratsiyasini alohida va qattiq sozlangan hostga ko'chirish"
+      - "API6:2023; provayderga so'rovlar chastotasini cheklab, javobiga ishonaverish"
+      - "API10:2023; provayder javobini ham tekshirish va SQL'ni parametrlash"
     answer: 3
     explain: "API10 aynan integratsiya qilingan API'larga ishonib, ularning ma'lumotini tekshirmaslik haqida. Provayder buzilsa yoki xato qaytarsa, zararli ma'lumot sizning SQL'ingizga kiradi. SSRF esa server hujumchi tanlagan URL'ga so'rov yuborishi haqida."
   - q: "OWASP API Security Top 10 va OWASP Top 10:2025 ni birga ishlatishning to'g'ri usuli qaysi?"
     options:
-      - "Faqat API ro'yxatini ishlatish, chunki veb ro'yxati eskirgan"
-      - "Ikkalasini bir xil deb qarash, farq yo'q"
-      - "Veb ro'yxati ilova umumiy xavflari uchun, API ro'yxati esa API'ga xos tuzoqlar (obyekt va xossa darajasi, biznes oqimlar, inventarizatsiya) uchun qo'shimcha linza"
-      - "API ro'yxatini faqat public API'larga qo'llash"
+      - "Faqat API ro'yxatini ishlatish: u veb ro'yxatidagi barcha xavflarni to'liq o'z ichiga oladi"
+      - "Ikkalasini bir xil deb qarash: ular bir xil o'nta xavfni boshqa nomlar bilan sanaydi"
+      - "Veb ro'yxati ilovaning umumiy xavflari uchun, API ro'yxati esa API'ga xos qo'shimcha linza"
+      - "API ro'yxatini faqat public API'ga qo'llash: ichki API'larga veb ro'yxati yetarli"
     answer: 2
     explain: "Ikki ro'yxat bir-birini to'ldiradi: masalan API1 va API5 veb ro'yxatdagi A01:2025 Broken Access Control bilan kesishadi, lekin API ro'yxati ularni obyekt va funksiya darajasida ajratib beradi. Ichki API'lar ham xuddi shu xavflarga ega."
 task:

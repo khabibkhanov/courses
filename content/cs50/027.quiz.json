@@ -4,10 +4,10 @@
     {
       "q": "Dastur `results.txt` dagi eski natijalarni o'qib, yangilarini oxiriga qo'shmoqchi. Dasturchi faylni `fopen(\"results.txt\", \"w\")` bilan ochdi. Nima bo'ladi?",
       "options": [
-        "Fayl tarkibi fopen paytidayoq o'chiriladi; oxiriga qo'shish uchun \"a\" (o'qish ham kerak bo'lsa \"a+\") kerak edi",
-        "Yozuvlar avtomatik ravishda fayl oxiriga tushadi",
-        "fopen NULL qaytaradi, chunki fayl allaqachon bor",
-        "Faqat birinchi qator ustiga yoziladi, qolgani saqlanadi"
+        "Tarkib fopen paytidayoq o'chiriladi, \"a\" rejimi kerak edi",
+        "Yangi yozuvlar avtomatik ravishda eski natijalar oxiriga tushadi",
+        "fopen NULL qaytaradi, chunki bunday nomli fayl allaqachon mavjud",
+        "Faqat birinchi qator ustidan yoziladi, qolgan qatorlar saqlanadi"
       ],
       "answer": 0,
       "why": "\"w\" mavjud faylni uzunligi 0 ga qisqartiradi. \"a\" har bir yozuvni fayl oxiriga yo'naltiradi, tarkibni o'chirmaydi."
@@ -21,10 +21,10 @@
     {
       "q": "`fread(buf, 4, 100, f)` 60 qaytardi. Bu nimani anglatadi?",
       "options": [
-        "60 bayt o'qildi",
-        "60 ta 4 baytli element (240 bayt) to'liq o'qildi; fayl oxiri yoki xato bo'lgan, sababni feof/ferror aytadi",
-        "Fayl 60-baytda buzilgan",
-        "Xato kodi 60"
+        "Atigi 60 bayt, ya'ni 15 ta element o'qilgan",
+        "60 ta element (240 bayt) to'liq o'qilgan",
+        "Fayl 60-baytda buzilgan va o'qish to'xtagan",
+        "60 raqamli xato kodi yuz bergan va hech narsa yo'q"
       ],
       "answer": 1,
       "why": "fread to'liq o'qilgan elementlar sonini qaytaradi. count dan kichik bo'lsa, fayl oxiri yoki xato: feof va ferror bilan farqlanadi."
@@ -49,10 +49,10 @@
     {
       "q": "Sarlavha uchun `struct { uint16_t type; uint32_t size; uint16_t r1, r2; uint32_t offset; }` e'lon qilinib, bitta `fread(&h, sizeof h, 1, f)` bilan o'qildi. `h.size` nega noto'g'ri chiqadi?",
       "options": [
-        "uint32_t BMP da big-endian",
-        "Alignment tufayli type dan keyin 2 bayt padding qo'shiladi: sizeof 16 bo'ladi va size fayldagi 2-baytdan emas, 4-baytdan o'qiladi",
-        "fread struct'larni o'qiy olmaydi",
-        "size maydoni signed bo'lishi kerak"
+        "BMP da uint32_t big-endian yoziladi, kompyuter esa little-endian",
+        "type dan keyin 2 bayt padding qo'shiladi va maydonlar surilib ketadi",
+        "fread struct'ni o'qiy olmaydi, u faqat bayt massivi uchun mo'ljallangan",
+        "size maydoni signed bo'lishi kerak edi, uint32_t uni buzib o'qiydi"
       ],
       "answer": 1,
       "why": "uint32_t 4 ga karrali siljishda turadi, shuning uchun kompilyator padding qo'yadi. #pragma pack(1) yoki maydonma-maydon o'qish kerak."
@@ -71,10 +71,10 @@
     {
       "q": "`char c; while ((c = fgetc(f)) != EOF) ...` sikli binary faylda 0xFF baytga yetganda to'xtab qoldi. Sabab?",
       "options": [
-        "c char bo'lgani uchun 0xFF -1 ga aylanadi va EOF dan farqlanmaydi; c int bo'lishi kerak",
-        "fgetc binary fayllarni o'qiy olmaydi",
-        "0xFF - fayl oxiri markeri",
-        "Fayl \"r\" da ochilgan, \"rb\" kerak edi - asosiy sabab shu"
+        "c `char` bo'lgani uchun 0xFF -1 ga aylanib, EOF dek ko'rinadi",
+        "fgetc binary faylni o'qiy olmaydi, u matn fayllari uchun qilingan",
+        "0xFF bayti har qanday faylda oxirni bildiruvchi markerdir",
+        "Fayl \"r\" da ochilgan, Linux da 0xFF uchun \"rb\" shart edi"
       ],
       "answer": 0,
       "why": "fgetc bayt qiymatini 0-255 oralig'ida int sifatida yoki EOF (-1) ni qaytaradi. Signed char ga saqlansa, 255 ham -1 bo'lib qoladi."
@@ -93,9 +93,9 @@
     {
       "q": "1 000 000 ta 16 baytli yozuv binary faylda ketma-ket saqlangan. 750 000-yozuvni (0 dan sanaganda) o'qish uchun eng yaxshi yo'l qaysi?",
       "options": [
-        "fgets bilan 750 000 qatorni o'tkazib yuborish",
+        "fgets bilan boshidan 750 000 ta qatorni o'tkazib yuborib o'qish",
         "fseek(f, 750000L * 16, SEEK_SET), keyin fread(&rec, 16, 1, f)",
-        "Butun faylni o'qib, oxiridan sanash",
+        "Butun faylni xotiraga o'qib, kerakli yozuvni oxiridan sanash",
         "fseek(f, 750000, SEEK_SET), keyin fread(&rec, 16, 1, f)"
       ],
       "answer": 1,

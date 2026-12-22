@@ -4,10 +4,10 @@
     {
       "q": "PostgreSQL'da UPDATE jismonan nima qiladi?",
       "options": [
-        "Qatorni joyida o'zgartiradi va eski qiymatni undo log'ga yozadi",
-        "Eski versiyada xmax ni o'rnatadi va xmin = joriy XID bilan yangi versiya yaratadi (DELETE + INSERT)",
-        "Qatorni o'chirib, keyin vacuum yangi qatorni yaratadi",
-        "Faqat WAL'ga yozadi, heap o'zgarmaydi"
+        "Qatorni joyida o'zgartirib, eski qiymatni undo log'ga ko'chirib qo'yadi",
+        "Eski versiyaga xmax qo'yib, heap'da yangi versiya yaratadi",
+        "Eski qatorni darhol o'chirib, yangisini keyin vacuum orqali heap'ga yozadi",
+        "O'zgarishni faqat WAL'ga yozadi, heap esa checkpoint'gacha o'zgarmaydi"
       ],
       "answer": 1,
       "why": "PostgreSQL MVCC versiyalarni heap'da saqlaydi; undo log yondashuvi InnoDB'ga xos."
@@ -15,10 +15,10 @@
     {
       "q": "Snapshot 100:105:100,103. Qator versiyasi xmin = 103 (commit qilingan), xmax = 0. Bu snapshot uchun ko'rinadimi?",
       "options": [
-        "Ha, chunki 103 commit qilingan",
-        "Ha, chunki 103 < 105",
-        "Faqat Read Committed'da ko'rinadi",
-        "Yo'q, chunki 103 snapshot olingan paytda faol edi (xip_list'da)"
+        "Ha: 103 commit qilingan, commit holati esa snapshot'dan ustun turadi",
+        "Ha: 103 snapshot'dagi xmax = 105 dan kichik, demak u tugagan",
+        "Read Committed'da ha: u eski snapshot'ni commit bo'yicha yangilaydi",
+        "Yo'q: 103 snapshot olingan paytda faol edi (xip_list'da)"
       ],
       "answer": 3,
       "why": "xip_list'dagi tranzaksiyalar snapshot uchun tugamagan hisoblanadi, keyinroq commit bo'lgan bo'lsa ham."
@@ -26,10 +26,10 @@
     {
       "q": "Read Committed va Repeatable Read ning PostgreSQL'dagi asosiy mexanik farqi?",
       "options": [
-        "Read Committed har bir buyruq uchun yangi snapshot oladi, Repeatable Read esa birinchi buyruqdagi snapshot'ni tranzaksiya oxirigacha ishlatadi",
-        "Repeatable Read qatorlarni o'qishda qulflaydi",
-        "Read Committed dirty read'ga ruxsat beradi",
-        "Repeatable Read 2PL ishlatadi"
+        "Read Committed har buyruqda, Repeatable Read tranzaksiyada bitta snapshot oladi",
+        "Repeatable Read o'qilgan qatorlarga shared lock qo'yadi, Read Committed esa qo'ymaydi",
+        "Read Committed commit bo'lmagan versiyalarni o'qiydi, Repeatable Read esa o'qimaydi",
+        "Repeatable Read 2PL bilan ishlaydi, Read Committed esa MVCC snapshot'lari bilan ishlaydi"
       ],
       "answer": 0,
       "why": "Qolgan farqlar (read skew yo'qligi, lost update'da 40001) shu snapshot qoidasidan kelib chiqadi."
@@ -37,10 +37,10 @@
     {
       "q": "Jadvaldagi o'lik versiyalar vacuum'dan keyin ham tozalanmayapti, n_dead_tup o'smoqda. Eng ehtimolli sabab?",
       "options": [
-        "Jadvalda indeks ko'p",
-        "fillfactor 100",
-        "Biror uzoq tranzaksiya, idle in transaction sessiya, prepared transaction yoki replication slot xmin horizon'ni ushlab turibdi",
-        "WAL segmentlari 16 MB"
+        "Jadvalda indekslar ko'p, vacuum ularning barchasini tozalab ulgurmayapti",
+        "`fillfactor` 100: sahifalarda joy yo'qligi uchun vacuum versiya o'chira olmaydi",
+        "Uzoq tranzaksiya, prepared transaction yoki replication slot xmin horizon'ni ushlab turibdi",
+        "WAL segmentlari 16 MB bo'lib, ular to'lmaguncha vacuum natijasi qo'llanmaydi"
       ],
       "answer": 2,
       "why": "Vacuum faqat hech bir faol snapshot ko'ra olmaydigan versiyalarni o'chiradi; eng eski snapshot chegarani belgilaydi."
@@ -59,10 +59,10 @@
     {
       "q": "PostgreSQL'da wraparound'gacha 3 mln dan kam tranzaksiya qolganda nima bo'ladi?",
       "options": [
-        "Faqat ogohlantirish yoziladi",
-        "Ma'lumot darhol yo'qoladi",
-        "Baza yangi XID berishdan bosh tortadi - faqat read-only tranzaksiyalar ishlaydi",
-        "Autovacuum o'chiriladi"
+        "Server log'ga ogohlantirish yozib, odatdagidek ishlayveradi",
+        "Eng eski qatorlar ko'rinmay qoladi va ma'lumot darhol yo'qoladi",
+        "Yangi XID berilmaydi: faqat read-only tranzaksiyalar ishlaydi",
+        "Autovacuum o'chirilib, qo'lda VACUUM FULL talab qilinadi"
       ],
       "answer": 2,
       "why": "Bu yozishning to'liq to'xtashi; hujjatga ko'ra undan oldin 40 mln qolganda ogohlantirishlar boshlanadi."
@@ -70,10 +70,10 @@
     {
       "q": "Uber 2016 postidagi PostgreSQL write amplification argumenti nimaga asoslangan?",
       "options": [
-        "Indekslar jismoniy manzilga (ctid) ishora qilgani uchun HOT bo'lmagan har bir update barcha indekslarga yangi yozuv qo'shadi",
-        "PostgreSQL WAL'ni siqmaydi",
-        "PostgreSQL B-tree o'rniga LSM ishlatadi",
-        "PostgreSQL har bir SELECT'da diskka yozadi"
+        "HOT bo'lmagan har update barcha indekslarga yangi ctid yozuvini qo'shadi",
+        "PostgreSQL WAL'ni siqmaydi, shu sabab har update butun jadvalni yozadi",
+        "PostgreSQL LSM ishlatadi va compaction har qatorni ko'p marta yozadi",
+        "PostgreSQL har SELECT'da o'qilgan sahifalarni diskka qayta yozadi"
       ],
       "answer": 0,
       "why": "InnoDB'da secondary indekslar primary key'ga ishora qiladi va faqat o'zgargan ustunlar indekslari yangilanadi."
@@ -81,10 +81,10 @@
     {
       "q": "PostgreSQL SSI'dagi SIReadLock haqida qaysi gap to'g'ri?",
       "options": [
-        "U yozuvchilarni bloklaydi, xuddi 2PL dagi shared lock kabi",
-        "U hech qanday bloklashga olib kelmaydi; faqat read-write bog'liqliklarni aniqlash uchun qayd etadi",
-        "U faqat seq scan'da olinadi",
-        "U deadlock'larning asosiy sababi"
+        "U yozuvchilarni 2PL'dagi shared lock kabi commit'gacha bloklaydi",
+        "U bloklamaydi: faqat read-write bog'liqliklarni aniqlash uchun qayd etadi",
+        "U faqat seq scan'da olinadi, index scan o'qishlari qayd etilmaydi",
+        "U deadlock'larning asosiy sababi: yozuvchi va o'quvchi sikl hosil qiladi"
       ],
       "answer": 1,
       "why": "SSI optimistik: konflikt qayd etiladi va xavfli tuzilmada tranzaksiya 40001 bilan bekor qilinadi, kutish yo'q."
@@ -92,10 +92,10 @@
     {
       "q": "2PL va SSI ning eng muhim amaliy farqi qaysi?",
       "options": [
-        "2PL write skew'ni oldini olmaydi",
-        "SSI faqat bitta thread'da ishlaydi",
-        "2PL qayta urinishni talab qiladi, SSI talab qilmaydi",
-        "2PL'da o'quvchi va yozuvchi bir-birini kutadi (pessimistik), SSI'da kutmaydi, lekin konfliktda tranzaksiya bekor qilinib, qayta urinish kerak (optimistik)"
+        "2PL write skew'ni to'xtata olmaydi, SSI esa uni qulflar bilan bloklab to'xtatadi",
+        "SSI tranzaksiyalarni bitta thread'da ketma-ket bajaradi, 2PL esa parallel bajaradi",
+        "2PL deadlock'siz ishlagani uchun retry talab qilmaydi, SSI'da ham retry kerak emas",
+        "2PL'da o'quvchi va yozuvchi kutishadi; SSI kutmaydi, konfliktda abort va retry"
       ],
       "answer": 3,
       "why": "2PL latency dumini va deadlock'larni oshiradi; SSI yuqori konfliktda ko'p abort beradi."
@@ -103,10 +103,10 @@
     {
       "q": "20 000 qatorli vehicles jadvali har 10 soniyada har bir qator uchun yangilanadi, last_seen_at indekslangan. Eng samarali birinchi o'zgarish?",
       "options": [
-        "Jadvalni har kuni VACUUM FULL qilish",
-        "last_seen_at indeksini olib tashlab (yoki tez o'zgaradigan holatni alohida ingichka jadvalga chiqarib) va fillfactor'ni pasaytirib, HOT update'larga imkon berish",
-        "Izolyatsiyani Serializable'ga oshirish",
-        "autovacuum'ni o'chirish"
+        "Jadvalni har kecha `VACUUM FULL` qilib, o'lik versiyalardan butunlay tozalash",
+        "`last_seen_at` indeksini olib tashlab, `fillfactor`'ni pasaytirib HOT'ga yo'l ochish",
+        "Izolyatsiyani Serializable'ga oshirib, yangilanishlar ortiqcha versiya yaratmasligiga erishish",
+        "autovacuum'ni o'chirib, uning yangilanishlar bilan raqobatlashishini to'xtatish"
       ],
       "answer": 1,
       "why": "Indekslangan ustun o'zgarsa HOT ishlamaydi; HOT bilan yangi versiya shu sahifaga tushadi va indekslarga yozuv qo'shilmaydi."

@@ -24,42 +24,42 @@ quiz:
     explain: "SIGKILL ni dastur ushlay olmaydi, yo'naltira olmaydi va e'tiborsiz qoldira olmaydi: operatsion tizim jarayonni darhol tugatadi. Orkestratorlar odatda avval SIGTERM yuboradi, belgilangan muddatdan keyin SIGKILL. Shuning uchun shutdown muddati orkestrator muddatidan qisqa bo'lishi kerak."
   - q: "`signal.NotifyContext` qaytargan `stop` funksiyasini signal olingach darhol chaqirish nimani beradi?"
     options:
-      - "Signal ushlashni to'xtatadi va standart xatti-harakatni tiklashi mumkin: keyingi Ctrl+C jarayonni darhol tugatadi, to'xtash qotib qolsa ham"
-      - "Context'ni qayta ishga tushiradi"
-      - "Hamma goroutine'larni darhol to'xtatadi"
-      - "Hech narsa, faqat resurslarni bo'shatadi"
+      - "Standart xatti-harakat tiklanib, keyingi Ctrl+C darhol tugatadi"
+      - "Context qayta faollashadi va keyingi signal uni bekor qiladi"
+      - "Context'ga bog'langan goroutine'lar majburan to'xtatiladi"
+      - "Keyingi signallar bloklanib, shutdown oxiriga yetadi"
     answer: 0
     explain: "Hujjatga ko'ra stop signal xatti-harakatini ro'yxatdan chiqaradi va (signal.Reset kabi) standart xatti-harakatni tiklashi mumkin; SIGINT uchun standart xatti-harakat chiqish. Shu sababli to'xtash jarayonida qotib qolsa, ikkinchi Ctrl+C jarayonni uzishga imkon beradi."
   - q: "`signal.Notify(sig, syscall.SIGTERM)` bilan `sig := make(chan os.Signal)` (bufersiz) yaratildi. Muammo nima?"
     options:
-      - "Muammo yo'q, kanal bufersiz ham ishlaydi"
-      - "Bufersiz kanal goroutine sizishiga olib keladi"
-      - "Notify faqat chan struct{} qabul qiladi"
-      - "Signal kelgan paytda qabul qiluvchi tayyor bo'lmasa, signal yo'qolishi mumkin; kamida 1 buferli kanal kerak (go vet buni ogohlantiradi)"
+      - "Muammo yo'q: runtime signalni qabul qiluvchi tayyor bo'lguncha saqlaydi"
+      - "Notify bufersiz kanalda bloklanib, butun signal yetkazishni to'xtatadi"
+      - "Notify kanalga yozganda panic beradi, chunki u buferli kanal talab qiladi"
+      - "Qabul qiluvchi tayyor bo'lmasa signal yo'qoladi; kamida 1 bufer kerak"
     answer: 3
     explain: "Notify signalni bloklamasdan yuboradi: kanal band bo'lsa, signal tashlab yuboriladi. Shuning uchun kanal buferli bo'lishi kerak (odatda 1). go vet bufersiz kanalni Notify'da ishlatishni ogohlantiradi. NotifyContext bu detalni yashiradi."
   - q: "Server `srv.Shutdown(ctx)` chaqirdi va `ListenAndServe` darhol `http.ErrServerClosed` bilan qaytdi. `main` shu xato bilan chiqib ketsa nima bo'ladi?"
     options:
-      - "Hech narsa, Shutdown o'zi hamma so'rovni kutadi"
-      - "Process chiqadi va hali bajarilayotgan so'rovlar uziladi; main Shutdown qaytguncha kutishi shart"
-      - "Go runtime main'ni Shutdown tugaguncha ushlab turadi"
-      - "Server qayta ishga tushadi"
+      - "Muammo yo'q: Shutdown faol so'rovlarni o'z goroutine'ida saqlab qoladi"
+      - "Process chiqib, faol so'rovlar uziladi; Shutdown kutilmadi"
+      - "Go runtime Shutdown tugaguncha main funksiyasini o'zi ushlab turadi"
+      - "ErrServerClosed tufayli server avtomatik ravishda qayta ishga tushadi"
     answer: 1
     explain: "Hujjat aynan shuni ogohlantiradi: ListenAndServe Shutdown boshlanishi bilan qaytadi, dastur esa Shutdown tugaguncha kutishi kerak. Aks holda main tugab, process so'rovlarni uzadi. Shuning uchun Shutdown natijasi kutiladigan oqimda chaqiriladi va main uning qaytishini kutadi."
   - q: "Servisda WebSocket yoki boshqa hijack qilingan ulanishlar bor. `Shutdown` ular bilan nima qiladi?"
     options:
-      - "Ularni yopadi va kutadi"
-      - "Ularni avtomatik qayta ulaydi"
-      - "Ularni yopmaydi ham, kutmaydi ham; ularga alohida xabar yuborish kerak (masalan RegisterOnShutdown bilan)"
-      - "Faqat HTTP/2 ulanishlarini yopadi"
+      - "Ularni close frame yuborib yopadi va yopilguncha kutib turadi"
+      - "Ularni darhol TCP darajasida uzib tashlab, keyin qaytadi"
+      - "Yopmaydi ham, kutmaydi ham: o'zingiz xabar berasiz"
+      - "ctx muddati tugaguncha kutib, so'ng majburan yopib yuboradi"
     answer: 2
     explain: "Hujjat: Shutdown hijack qilingan ulanishlarni (WebSocket kabi) yopishga ham, kutishga ham urinmaydi. Chaqiruvchi ularni alohida xabardor qilib, yopilishini kutishi kerak; RegisterOnShutdown shu uchun funksiya ro'yxatdan o'tkazadi."
   - q: "`LoadConfig` birinchi xatoda darhol qaytadi (fail-fast). `errors.Join` bilan hamma xatoni yig'ib qaytarishning afzalligi nima?"
     options:
-      - "Operator bitta ishga tushirishda barcha noto'g'ri sozlamani ko'radi va ularni bir yurishda tuzatadi"
-      - "Dastur tezroq ishga tushadi"
-      - "errors.Join xatolarni yashiradi"
-      - "Joylashuv ahamiyatsiz, bu faqat uslub"
+      - "Operator hamma noto'g'ri sozlamani bitta ishga tushirishda ko'radi"
+      - "Dastur tez ishga tushadi, chunki tekshiruvlar parallel bajariladi"
+      - "Xato sozlamalar default bilan almashtirilib, dastur ishga tushadi"
+      - "Har xato alohida log darajasiga ajratilib, mayda xatolar yashiriladi"
     answer: 0
     explain: "Konfiguratsiya xatosi deploy paytida topiladi; har xato uchun alohida qayta ishga tushirish (va kutish) vaqt yo'qotadi. errors.Join (Go 1.20) bir nechta xatoni bitta qiymatga yig'adi, matni har xatoni yangi qatordan ko'rsatadi (misolda ikkita satr chiqdi)."
 task:

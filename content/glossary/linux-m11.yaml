@@ -1,0 +1,165 @@
+- term: namespace
+  aliases: [namespace'lar]
+  uz: "Yadro resursining (PID'lar, mount'lar, hostname, tarmoq va h.k.) jarayonlar guruhi uchun alohida ko'rinishi. Jarayon ko'rgan resurslar uning namespace'lariga bog'liq."
+  course: linux
+  lesson: 92
+- term: setns
+  aliases: [setns()]
+  uz: "Chaqiruvchi jarayonni fayl deskriptori orqali berilgan mavjud namespace'ga qo'shadigan system call."
+  course: linux
+  lesson: 92
+- term: nsproxy
+  aliases: []
+  uz: "Yadroda jarayonning (task_struct) namespace'larga ko'rsatkichlarini jamlagan struktura."
+  course: linux
+  lesson: 92
+- term: PID namespace
+  aliases: [PID namespace'lar]
+  uz: "Jarayon identifikatorlari uchun alohida nomlar maydoni: ichkarida birinchi jarayon PID 1 oladi va tashqi dunyo PID'larini ko'rmaydi."
+  course: linux
+  lesson: 93
+- term: pivot_root
+  aliases: [pivot_root()]
+  uz: "Joriy mount namespace'ning ildiz fayl tizimini yangisiga almashtiradigan system call; eski ildiz boshqa joyga o'tkaziladi va keyin unmount qilinadi."
+  course: linux
+  lesson: 93
+- term: user namespace
+  aliases: [user namespace'lar]
+  uz: "UID va GID'lar uchun alohida nomlar maydoni: ichkarida root bo'lgan jarayon tashqarida oddiy foydalanuvchi bo'lib qolishi mumkin."
+  course: linux
+  lesson: 94
+- term: uid_map
+  aliases: [gid_map]
+  uz: "/proc/PID/uid_map fayli: user namespace ichidagi UID oralig'ini tashqi UID oralig'iga moslaydi (ichki boshi, tashqi boshi, uzunlik)."
+  course: linux
+  lesson: 94
+- term: cgroup
+  aliases: [cgroup'lar, control group]
+  uz: "Jarayonlarni daraxtsimon guruhlarga birlashtirib, ularning resurslaridan foydalanishini cheklaydigan va hisoblaydigan yadro mexanizmi."
+  course: linux
+  lesson: 95
+- term: controller
+  aliases: [controller'lar]
+  uz: "cgroup daraxtida bitta turdagi resursni (xotira, CPU, pids va h.k.) boshqaradigan yadro moduli."
+  course: linux
+  lesson: 95
+- term: memory.high
+  aliases: []
+  uz: "cgroup v2 faylidagi yumshoq xotira chegarasi: oshganda jarayonlar sekinlashtiriladi va xotira qaytarib olinadi, lekin OOM chaqirilmaydi."
+  course: linux
+  lesson: 96
+- term: memory.max
+  aliases: []
+  uz: "cgroup xotira uchun qattiq chegara: qaytarib olish yetmasa, cgroup ichida OOM killer ishga tushadi."
+  course: linux
+  lesson: 96
+- term: working set
+  aliases: []
+  uz: "Jarayon yaqin vaqtda faol ishlatayotgan xotira sahifalari to'plami; undan pastga tushirilgan cheklov doimiy sekinlashuv beradi."
+  course: linux
+  lesson: 96
+- term: lowerdir
+  aliases: []
+  uz: "overlayfs'dagi faqat o'qiladigan quyi qatlam(lar) katalogi."
+  course: linux
+  lesson: 97
+- term: upperdir
+  aliases: []
+  uz: "overlayfs'dagi yozish mumkin bo'lgan yuqori qatlam katalogi: barcha o'zgarishlar shu yerga tushadi."
+  course: linux
+  lesson: 97
+- term: workdir
+  aliases: []
+  uz: "overlayfs ishlashi uchun kerak bo'lgan, upperdir bilan bir fayl tizimidagi bo'sh ishchi katalog."
+  course: linux
+  lesson: 97
+- term: OCI
+  aliases: [Open Container Initiative]
+  uz: "Konteyner image va runtime formatlarini standartlashtiradigan tashkilot va uning spetsifikatsiyalari (image-spec, runtime-spec)."
+  course: linux
+  lesson: 98
+- term: runc
+  aliases: []
+  uz: "OCI runtime-spec'ning namunaviy amalga oshirilishi: bundle'dagi config.json asosida namespace, cgroup va ildiz fayl tizimini sozlab konteynerni ishga tushiradi."
+  course: linux
+  lesson: 98
+- term: bundle
+  aliases: [bundle'lar]
+  uz: "runc uchun katalog: ichida config.json va rootfs bor, konteynerni ishga tushirish uchun yetarli."
+  course: linux
+  lesson: 98
+- term: manifest
+  aliases: [manifest'lar]
+  uz: "OCI image'ning qatlamlari (digest va o'lcham bilan) va config'ini sanab o'tadigan JSON hujjat."
+  course: linux
+  lesson: 98
+- term: DiffID
+  aliases: []
+  uz: "Siqilmagan qatlam tar arxivining sha256 xeshi; image config'ida saqlanadi."
+  course: linux
+  lesson: 98
+- term: ChainID
+  aliases: []
+  uz: "Qatlamlar ketma-ketligi uchun xesh: oldingi ChainID va joriy DiffID'dan hisoblanadi, shuning uchun bir xil poydevordagi qatlamlar bo'lishiladi."
+  course: linux
+  lesson: 98
+- term: requests
+  aliases: [request]
+  uz: "Kubernetes'da konteyner uchun kafolatlangan resurs miqdori: scheduler pod'ni joylashtirishda va CPU shares hisoblashda shundan foydalanadi."
+  course: linux
+  lesson: 99
+- term: limits
+  aliases: [limit]
+  uz: "Kubernetes'da konteyner ishlatishi mumkin bo'lgan eng yuqori resurs miqdori: CPU uchun cgroup quota (throttling), xotira uchun memory.max."
+  course: linux
+  lesson: 99
+- term: QoS
+  aliases: [QoS class, Guaranteed, Burstable, BestEffort]
+  uz: "Pod sifat sinfi (Guaranteed, Burstable, BestEffort): requests va limits nisbatiga qarab belgilanadi va xotira yetishmaganda kim birinchi o'ldirilishini aniqlaydi."
+  course: linux
+  lesson: 99
+- term: hypervisor
+  aliases: []
+  uz: "Virtual mashinalarni yaratib, ularga protsessor, xotira va qurilmalarni ajratadigan dastur yoki yadro qismi."
+  course: linux
+  lesson: 100
+- term: VM exit
+  aliases: [VM exit'lar]
+  uz: "Guest kodi ishlashi to'xtab, boshqaruv hypervisor'ga o'tishi; masalan cpuid kabi buyruqlar yoki qurilmaga murojaat sabab bo'ladi."
+  course: linux
+  lesson: 100
+- term: KVM_RUN
+  aliases: []
+  uz: "KVM ioctl'i: vCPU'ni guest rejimida ishga tushiradi va VM exit sodir bo'lganda foydalanuvchi dasturiga qaytadi."
+  course: linux
+  lesson: 100
+- term: EPT
+  aliases: [Extended Page Tables]
+  uz: "Intel'ning ikki darajali sahifa tarjimasi: guest virtual -> guest physical -> host physical, apparat tomonidan bajariladi."
+  course: linux
+  lesson: 100
+- term: virtio
+  aliases: []
+  uz: "Guest va hypervisor o'rtasidagi paravirtual qurilmalar standarti: navbatlar (virtqueue) orqali exit'lar sonini kamaytiradi."
+  course: linux
+  lesson: 100
+- term: microVM
+  aliases: [microVM'lar]
+  uz: "Minimal qurilmalar to'plami va tez yuklanishi bilan yengil virtual mashina (masalan Firecracker)."
+  course: linux
+  lesson: 100
+- term: Firecracker
+  aliases: []
+  uz: "KVM asosidagi microVM monitori: kam qurilma va kichik hujum yuzasi bilan multi-tenant xizmatlar uchun mo'ljallangan."
+  course: linux
+  lesson: 100
+- term: gVisor
+  aliases: []
+  uz: "Konteyner uchun foydalanuvchi maydonidagi yadro (Sentry): ilova syscall'larini host yadrosiga bevosita yubormasdan o'zi qayta ishlaydi."
+  course: linux
+  lesson: 100
+- term: Sentry
+  aliases: []
+  uz: "gVisor'ning foydalanuvchi maydonida yozilgan yadrosi, ilova syscall'larini ushlab qayta ishlaydi."
+  course: linux
+  lesson: 100

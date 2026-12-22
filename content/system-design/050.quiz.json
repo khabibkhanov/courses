@@ -4,10 +4,10 @@
     {
       "q": "Projection worker event store'dan `WHERE global_pos > last_pos` bilan o'qiydi. Tranzaksiya A bigserial'dan 100 ni oldi, B 101 ni oldi, B avval commit qildi va worker 101 gacha o'qib last_pos = 101 ni saqladi. Keyin A commit qildi. Nima bo'ladi?",
       "options": [
-        "Worker 100 ni keyingi so'rovda o'qiydi, chunki 100 < 101 ham hisobga olinadi",
-        "100-hodisa worker uchun o'tkazib yuboriladi, chunki pozitsiya allaqachon 101 dan o'tgan",
-        "Baza A tranzaksiyasini rad etadi, chunki 101 allaqachon commit bo'lgan",
-        "Worker 101 ni qayta o'qiydi va 100 bilan birga qayta ishlaydi"
+        "100 keyingi so'rovda o'qiladi, chunki kech commit qilingan qator ham qaytadi",
+        "100-hodisa o'tkazib yuboriladi: pozitsiya allaqachon 101 da",
+        "Baza A'ning commit'ini rad etadi, chunki kattaroq raqam allaqachon yozilgan",
+        "Worker 101 ni qayta o'qib, uni 100 bilan birga tartibda ishlaydi"
       ],
       "answer": 1,
       "why": "bigserial qiymati INSERT paytida beriladi, commit tartibida emas. `global_pos > last_pos` o'qishi commit'i kech qolgan kichik pozitsiyani ko'rmaydi. Yechim: faqat stream ichidagi tartibga tayanish, tugamagan tranzaksiyalargacha o'qish yoki yozuvlarni ketma-ketlashtirish."
@@ -15,10 +15,10 @@
     {
       "q": "VehicleUpdated hodisasida faqat vehicleId bor, 8 ta servis har hodisada vehicle-service'ga GET so'rov yuboradi. vehicle-service o'chsa nima bo'ladi va qaysi pattern buni yechadi?",
       "options": [
-        "Hech narsa bo'lmaydi, hodisa navbatda saqlanadi va consumer'lar kutadi",
-        "Consumer'lar ma'lumot ololmaydi; event-carried state transfer (hodisada to'liq holat) bu bog'liqlikni yo'qotadi",
-        "Event sourcing'ga o'tish kerak, shunda hodisalar to'liq holatni saqlaydi",
-        "Consumer'lar sonini ko'paytirish kerak, shunda so'rovlar taqsimlanadi"
+        "Hech narsa bo'lmaydi: hodisalar navbatda qoladi, consumer'lar ularsiz ishlay oladi",
+        "Consumer'lar ma'lumot ololmaydi; event-carried state transfer buni yechadi",
+        "Consumer'lar to'xtaydi; event notification buni yechadi: hodisada faqat ID",
+        "Consumer'lar to'xtaydi; competing consumers buni yechadi: yuk taqsimlanadi"
       ],
       "answer": 1,
       "why": "Event notification'da consumer manbaga qaytma so'rov yuboradi. State transfer'da ma'lumot hodisaning ichida, consumer lokal nusxadan foydalanadi."
@@ -26,10 +26,10 @@
     {
       "q": "Event sourcing'da ikki jarayon bir aggregate'ning 57-versiyasini o'qib, ikkalasi 58-versiyani yozmoqchi. UNIQUE (stream_id, version) bor. Nima bo'ladi?",
       "options": [
-        "Biri muvaffaqiyatli, ikkinchisi constraint xatosini oladi va stream'ni qayta o'qib qayta urinadi",
-        "Ikkala hodisa ham yoziladi va versiyalar bir-biriga qo'shiladi",
-        "Ikkalasi ham rad etiladi va jarayonlar qaytadan boshlashi kerak",
-        "Baza deadlock aniqlaydi va ikkala tranzaksiyani to'xtatadi"
+        "Biri yoziladi, ikkinchisi xato olib, stream'ni qayta o'qiydi",
+        "Ikkala hodisa ham yoziladi va baza ularni kelish tartibida saqlaydi",
+        "Ikkalasi ham rad etiladi, chunki constraint butun stream'ni bloklaydi",
+        "Keyingisi birinchisining 58-versiyasini ustidan yozadi: lost update"
       ],
       "answer": 0,
       "why": "Bu kutilgan versiya bilan optimistic concurrency. Lost update qulfsiz oldini olinadi."
@@ -48,10 +48,10 @@
     {
       "q": "Projection bug tuzatilgach, butun hodisalar log'i qayta o'ynaldi va mijozlarga 50 000 ta eski SMS ketdi. To'g'ri dizayn qanday bo'lishi kerak edi?",
       "options": [
-        "Replay qilmaslik va projection'ni qo'lda tuzatish",
-        "SMS provayderini o'zgartirish va limitni oshirish",
-        "Tashqi effektlarni replay paytida o'chiriladigan gateway yoki faqat yangi hodisalarga javob beradigan handler orqali bajarish",
-        "Hodisalarni o'chirib, log'ni qisqartirish va qayta o'ynash"
+        "Replay'dan butunlay voz kechib, buzilgan projection'ni qo'lda SQL bilan tuzatish",
+        "SMS provayderidagi limitni pasaytirib, replay'ni sekinroq tezlikda o'tkazish",
+        "Replay paytida tashqi effektlarni gateway orqali o'chirib qo'yish",
+        "Replay'dan oldin eski hodisalarni log'dan o'chirib, faqat yangisini qoldirish"
       ],
       "answer": 2,
       "why": "Fowler tavsiyasi: tashqi tizimlarni replay paytida o'chiriladigan gateway'lar ortiga yashirish."
@@ -59,21 +59,21 @@
     {
       "q": "FuelCard aggregate'ida 5 yilda 9 125 hodisa to'plandi, bitta hodisani qo'llash 5 mikrosekund, command uchun kechikish byudjeti 100 ms. Qaysi qaror to'g'ri?",
       "options": [
-        "Har 10 hodisada snapshot olish, aks holda command sekin bo'ladi",
-        "Event sourcing'dan voz kechib, CRUD'ga o'tish kerak, chunki 9 125 hodisa ko'p",
-        "Snapshot'ni haqiqat manbasi qilib, eski hodisalarni arxivga o'tkazish",
-        "Snapshot hozircha shart emas: 9 125 x 5 µs = ~46 ms byudjetga sig'adi, o'lchab boring"
+        "Har 10 hodisada snapshot olish, aks holda command byudjetdan chiqib ketadi",
+        "CRUD'ga o'tish: 9 125 hodisali stream event sourcing uchun juda uzun",
+        "Snapshot'ni haqiqat manbasi qilib, eski hodisalarni o'chirib borish",
+        "Snapshot hozircha shart emas: ~46 ms byudjetga sig'adi"
       ],
       "answer": 3,
-      "why": "Snapshot - optimizatsiya, avval o'lchang. 46 ms byudjet ichida. Snapshot haqiqat manbasi emas, cache, shuning uchun uni arxivlashning o'rniga hodisalarni saqlash kerak."
+      "why": "Snapshot - optimizatsiya, avval o'lchang: 9 125 x 5 µs = ~46 ms, bu 100 ms byudjet ichida. Snapshot haqiqat manbasi emas, cache, shuning uchun hodisalar saqlanib qolishi kerak."
     },
     {
       "q": "Nima uchun Kafka odatda event sourcing uchun event store sifatida yetarli emas?",
       "options": [
-        "Millionlab aggregate stream'ini alohida o'qish va kutilgan versiya bilan shartli yozish yo'q",
-        "Kafka hodisalarni umuman saqlay olmaydi, faqat uzatadi",
-        "Kafka JSON formatini qo'llab-quvvatlamaydi",
-        "Kafka hodisalarni faqat 7 kun saqlaydi va sozlab bo'lmaydi"
+        "Aggregate bo'yicha o'qish va versiyali shartli yozish yo'q",
+        "Kafka hodisalarni saqlamaydi, o'qilishi bilan o'chiradi",
+        "Kafka partition ichida ham yozuvlar tartibini saqlamaydi",
+        "Kafka retention'i eng ko'pi 7 kun, uni uzaytirib bo'lmaydi"
       ],
       "answer": 0,
       "why": "Event store aggregate bo'yicha o'qish va optimistic concurrency talab qiladi. Kafka bu yerda tarqatish qatlami, hodisalar unga outbox/CDC orqali nashr qilinadi."
@@ -81,10 +81,10 @@
     {
       "q": "Foydalanuvchi o'z shaxsiy ma'lumotini o'chirishni talab qildi, tizim esa event sourcing (append-only). Qaysi yondashuv to'g'ri?",
       "options": [
-        "Hodisalarni joyida tahrirlab, shaxsiy maydonlarni o'chirish",
-        "Talabni rad etish, chunki append-only ombor o'chirishga yo'l qo'ymaydi",
-        "Butun stream'ni o'chirish va audit'dan voz kechish",
-        "Crypto-shredding yoki shaxsiy ma'lumotni tashqarida saqlab, hodisada faqat ID ishlatish"
+        "Hodisalarni joyida tahrirlab, ulardagi shaxsiy maydonlarni o'chirish",
+        "Talabni rad etish: append-only omborda ma'lumot o'chirilmaydi",
+        "Foydalanuvchiga tegishli har bir stream'ni butunlay o'chirib tashlash",
+        "Crypto-shredding yoki PII'ni tashqarida saqlab, hodisada faqat ID tutish"
       ],
       "answer": 3,
       "why": "Har bir shaxs uchun alohida kalit bilan shifrlab, kalitni o'chirish yoki PII ni tashqarida saqlash o'zgarmaslikni buzmasdan o'chirish imkonini beradi."
@@ -92,10 +92,10 @@
     {
       "q": "Avtopark platformasining GPS nuqtalarini (kuniga yuz millionlab) event sourcing aggregate stream'lari sifatida saqlash taklif qilindi. Eng yaxshi baho?",
       "options": [
-        "To'g'ri, chunki har bir GPS nuqtasi bitta hodisa",
-        "To'g'ri, agar snapshot har 10 nuqtada olinsa",
-        "Odatda noto'g'ri: biznes qoidasi va concurrency yo'q, hajm katta; time-series ombori mosroq",
-        "Faqat PostgreSQL ishlatilsa to'g'ri bo'ladi"
+        "To'g'ri: har GPS nuqtasi o'zgarmas hodisa, demak stream juda mos",
+        "To'g'ri, agar har 10 nuqtada snapshot olib, stream o'qishi qisqartirilsa",
+        "Odatda noto'g'ri: biznes qoidasi yo'q, time-series ombori ancha mos",
+        "Noto'g'ri: event store vaqt belgili qiymatlarni saqlay olmaydi"
       ],
       "answer": 2,
       "why": "Event sourcing aggregate, biznes qoidalari va audit qiymati bor domenlar uchun. Telemetriya - time-series muammosi."
@@ -103,10 +103,10 @@
     {
       "q": "Haydovchi ma'lumotini o'chirishni talab qildi. PII hodisalarda uning DEK kaliti bilan shifrlangan edi va DEK o'chirildi. Shunga qaramay dispetcher ekranida uning ismi hali ko'rinadi. Eng ehtimoliy sabab?",
       "options": [
-        "Ism projection'da yoki Kafka'dagi integratsiya hodisasida ochiq matn sifatida nusxalangan",
-        "DEK o'chirilsa ham shifrlangan matn avtomatik ochilib qoladi",
-        "Append-only bo'lgani uchun event store shifrlashni umuman qo'llamaydi",
-        "Kalit uzunligi yetarli emas edi va shifr buzib ochilgan"
+        "Ism projection yoki integratsiya hodisasiga ochiq nusxalangan",
+        "DEK o'chirilgach, shifrlangan maydonlar o'zi ochiq matnga qaytgan",
+        "Append-only event store maydonlarni shifrlashni qo'llab-quvvatlamaydi",
+        "Kalit qisqa bo'lgan va dispetcher ekrani shifrni buzib o'qiyapti"
       ],
       "answer": 0,
       "why": "Crypto-shredding faqat event store'dagi shifrlangan maydonlarni o'qib bo'lmas qiladi. Hosila nusxalar (projection, qidiruv indeksi, integratsiya hodisalari) alohida tozalanishi yoki PII ni umuman o'z ichiga olmasligi kerak."

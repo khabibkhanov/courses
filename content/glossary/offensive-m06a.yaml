@@ -1,0 +1,60 @@
+- term: password spraying
+  aliases: [Password spraying, spraying]
+  uz: "Ko'p akkauntga bitta yoki juda oz sonli keng tarqalgan parolni sinash. Har akkauntda xato kam bo'lgani uchun lockout'ni chetda qoldiradi; manba va akkauntlar soni bo'yicha aniqlanadi (T1110.003)."
+  course: offensive
+  lesson: 47
+- term: credential stuffing
+  aliases: [Credential stuffing, stuffing]
+  uz: "Boshqa xizmatdan sizgan login va parol juftliklarini yangi xizmatda avtomatik sinash. Parol takrorlanishiga tayanadi; asosiy himoya MFA (T1110.004)."
+  course: offensive
+  lesson: 47
+- term: offline cracking
+  aliases: [offline hujum, offline taxmin]
+  uz: "Qo'lga tushgan parol hosilasi ustida nishon tizimiga so'rov yubormasdan taxmin tekshirish. Lockout va log ishlamaydi; himoya uzun parol, tuz va sekin hash."
+  course: offensive
+  lesson: 47
+- term: NT hash
+  aliases: [NT hash]
+  uz: "Parolning UTF-16LE ko'rinishidan olingan MD4 qiymati (NTOWFv1). Tuzsiz va iteratsiyasiz; Windows domenlarida saqlanadi."
+  course: offensive
+  lesson: 48
+- term: pepper
+  aliases: [Pepper]
+  uz: "Parol hash'lashda qo'shiladigan, bazadan alohida saqlanadigan umumiy sir. Faqat baza sizsa taxminni tekshirishga to'sqinlik qiladi."
+  course: offensive
+  lesson: 48
+- term: work factor
+  aliases: [Work factor]
+  uz: "Parol hash'ining bitta hisoblash narxini belgilaydigan parametr: iteratsiya soni, bcrypt cost yoki Argon2 vaqt va xotira sozlamasi."
+  course: offensive
+  lesson: 48
+- term: NIST SP 800-63B
+  aliases: [SP 800-63B]
+  uz: "NIST'ning autentifikatsiya va authenticator boshqaruvi bo'yicha qo'llanmasi (hozirgi nashri 800-63B-4). Parol uzunligi, blocklist va rate limit talablarini beradi."
+  course: offensive
+  lesson: 49
+- term: parol blocklist
+  aliases: [blocklist]
+  uz: "Keng tarqalgan, kutiladigan yoki sizgan parollar ro'yxati. Yangi parol to'liq holda shu ro'yxat bilan solishtiriladi."
+  course: offensive
+  lesson: 49
+- term: fine-grained password policy
+  aliases: [fine-grained policy]
+  uz: "Active Directory'da domen ichidagi alohida foydalanuvchi yoki global guruhlarga boshqa parol va lockout talablarini berish mexanizmi."
+  course: offensive
+  lesson: 49
+- term: parol auditi
+  aliases: [Parol auditi]
+  uz: "Ruxsat bilan olingan hash nusxasi ustida lug'at va qoidalar orqali taxmin qilinadigan parollarni aniqlash va natijani parolsiz xulosalash."
+  course: offensive
+  lesson: 50
+- term: mutatsiya qoidasi
+  aliases: [Mutatsiya qoidalari, mutatsiya qoidalari]
+  uz: "Lug'at so'zidan odamlar ishlatadigan variantlarni hosil qilish qoidasi: bosh harf, yil, raqam, belgi. Parol auditida nomzodlar to'plamini belgilaydi."
+  course: offensive
+  lesson: 50
+- term: hash eksporti
+  aliases: [Hash eksporti]
+  uz: "Tizim yoki ilova bazasidan olingan parol hosilalari nusxasi. Parolga teng darajada sezgir: ruxsat, saqlash va yo'q qilish tartibi kerak."
+  course: offensive
+  lesson: 50

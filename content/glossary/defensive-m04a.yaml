@@ -1,0 +1,63 @@
+- term: detection strategy
+  uz: "ATT&CK'da texnikani aniqlashning umumiy yondashuvi; uning ostida platformaga xos analytic'lar turadi."
+  course: defensive
+  lesson: 5
+- term: data component
+  uz: "ATT&CK'da analytic tayanadigan telemetriya turi, masalan foydalanuvchi autentifikatsiyasi."
+  course: defensive
+  lesson: 5
+- term: D3FEND
+  uz: "MITRE'ning himoya choralari bilim bazasi; ATT&CK texnikalariga bog'lanishlari avtomatik chiqarilgan va tavsiya hisoblanmaydi."
+  course: defensive
+  lesson: 5
+- term: ADS
+  aliases: [Alerting and Detection Strategy]
+  uz: "Palantir taklif qilgan hujjat shabloni: har alert uchun maqsad, ko'r nuqtalar, sinov, ustuvorlik va javob tartibi yoziladi."
+  course: defensive
+  lesson: 31
+- term: Sigma
+  uz: "Log hodisalari uchun aniqlash qoidalarini YAML'da, muayyan SIEM'ga bog'lanmagan holda yozish formati."
+  course: defensive
+  lesson: 32
+- term: logsource
+  uz: "Sigma qoidasi qaysi log turiga (product, category, service) tegishli ekanini bildiradigan bo'lim."
+  course: defensive
+  lesson: 32
+- term: value modifier
+  aliases: [modifier]
+  uz: "Sigma'da maydon nomiga quvur belgisi bilan qo'shilib, qiymat qanday solishtirilishini o'zgartiradigan ko'rsatma, masalan contains yoki endswith."
+  course: defensive
+  lesson: 32
+- term: Sigma correlation
+  uz: "Bir nechta hodisani soni, turli qiymatlari yoki tartibi bo'yicha bog'laydigan Sigma qoida turi."
+  course: defensive
+  lesson: 33
+- term: value_count
+  uz: "Guruh ichida oyna davomida maydonning turli qiymatlari sonini sanaydigan correlation turi."
+  course: defensive
+  lesson: 33
+- term: temporal_ordered
+  uz: "Ko'rsatilgan qoidalar oynada aynan ro'yxatdagi tartibda mos kelishini talab qiladigan correlation turi."
+  course: defensive
+  lesson: 33
+- term: base-rate fallacy
+  aliases: [base rate fallacy]
+  uz: "Hodisaning kam uchrashini hisobga olmay, detection rate'ni alert to'g'ri bo'lish ehtimoli deb o'ylash xatosi."
+  course: defensive
+  lesson: 34
+- term: confusion matrix
+  uz: "TP, FP, FN va TN sonlarini haqiqiy holat va detector javobi bo'yicha joylashtiradigan jadval."
+  course: defensive
+  lesson: 34
+- term: precision
+  uz: "Berilgan alertlarning qancha qismi haqiqiy ekanini bildiruvchi nisbat: TP / (TP + FP)."
+  course: defensive
+  lesson: 34
+- term: detection-as-code
+  uz: "Aniqlash qoidalarini kod kabi versiya nazorati, review, avtomatik test va pipeline orqali yuritish usuli."
+  course: defensive
+  lesson: 35
+- term: regressiya namunasi
+  uz: "Bir marta muammo bergan holatdan olingan va keyingi o'zgarishlarda qayta tekshiriladigan test hodisalari."
+  course: defensive
+  lesson: 35

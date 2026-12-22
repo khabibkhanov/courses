@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Ousterhout va Martin munozarasida ikkalasi ham qaysi fikrga qo'shilgan?"
     options:
-      - "Funksiyalar 4 qatordan oshmasligi kerak"
-      - "Kommentlar har doim zararli"
-      - "Haddan tashqari dekompozitsiya mumkin va Clean Code'ning birinchi nashri uni tanib olish bo'yicha kam yo'l-yo'riq beradi"
-      - "TDD yagona to'g'ri usul"
+      - "Funksiyalar 4 qatordan oshmasligi va imkon qadar maydalanishi kerak"
+      - "Kommentlar odatda zararli, chunki ular kod bilan birga yangilanmaydi"
+      - "Haddan tashqari dekompozitsiya mumkin, birinchi nashr uni tanishga kam o'rgatadi"
+      - "TDD dizaynni yaxshilaydigan yagona to'g'ri usul va uni hamma qo'llashi kerak"
     answer: 2
     explain: "Munozarada ikkalasi ham modulli dizayn qimmatli ekaniga, over-decomposition mumkinligiga va birinchi nashr bu borada kam yo'l-yo'riq berishiga qo'shilgan. Kelishmovchilik qanchalik maydalash kerakligi va \"One Thing\" qoidasi qanchalik ishlashi atrofida qolgan."
   - q: "qntm o'z esse'sida Clean Code'dagi `SetupTeardownIncluder` misolini nima uchun tanqid qiladi?"
     options:
-      - "U juda uzun"
-      - "U TypeScript'da yozilmagan"
-      - "U test qilinmagan"
-      - "Kichik private metodlar parametrlar va qaytish qiymatlari o'rniga o'zgaruvchan maydonlar orqali muloqot qiladi, ya'ni Martin o'zi qoralagan yashirin yon ta'sirlarga tayanadi"
+      - "Klass juda uzun va uni yana bir necha mayda klasslarga bo'lish kerak edi"
+      - "Misol Java'da yozilgan va uning g'oyalari TypeScript'ga ko'chmaydi"
+      - "Misol testlarsiz berilgan, shuning uchun refaktoring to'g'riligi noma'lum"
+      - "Mayda metodlar o'zgaruvchan maydonlar, ya'ni yashirin yon ta'sir bilan bog'langan"
     answer: 3
     explain: "qntm'ning asosiy argumenti: kitob yon ta'sirlarni yolg'on deb ataydi, lekin o'z misoli metodlar orasida holatni maydonlar orqali uzatadi va chaqiruvchining obyektini o'zgartiradi. Ya'ni muammo kichik funksiyalarning o'zida emas, ular qanday bog'langanida."
   - q: "Casey Muratori'ning maqolasidagi o'lchovlardan qaysi xulosa eng to'g'ri?"
     options:
-      - "Polimorfizm o'rniga switch va keyin jadvalga asoslangan yondashuv uning test misolida bir necha baravardan o'n baravardan ortiq tezlik bergan; bu issiq sikllarda abstraksiya narxi real ekanini ko'rsatadi, lekin har bir kod uchun bir xil xulosa emas"
-      - "Clean code har qanday dasturni 15 baravar sekinlashtiradi"
-      - "Polimorfizm hech qanday narxga ega emas"
-      - "Faqat C++ da abstraksiya qimmat"
+      - "Issiq siklda abstraksiya narxi real, lekin bu har qanday kodga ko'chmaydi"
+      - "Clean code qoidalari har qanday dasturni taxminan 15 baravar sekinlashtiradi"
+      - "Zamonaviy kompilyatorlarda polimorfizmning o'lchanadigan narxi umuman yo'q"
+      - "Abstraksiya narxi C++ga xos: boshqa tillarda polimorfizm doim tekin bo'ladi"
     answer: 0
     explain: "Muratori shakl maydonlarini hisoblashda switch bilan taxminan 1.5 baravar, jadval bilan taxminan 10 baravar (burchaklar bilan 15 baravar) tezlanish o'lchagan. Bu CPU'ga bog'liq issiq sikl uchun haqiqiy natija. Uni tarmoq va baza kutayotgan Node.js API'ga to'g'ridan-to'g'ri ko'chirish noto'g'ri."
   - q: "Ousterhout munozarada TDD ga qanday asosiy e'tiroz bildiradi?"
     options:
-      - "Unit testlar keraksiz"
-      - "TDD juda taktik: kichik qadamlar dizayn haqida o'ylashni rag'batlantirmaydi; u o'rniga \"bundling\" ni (avval dizayn, keyin kattaroq kod bo'lagi, keyin testlar) taklif qiladi"
-      - "TDD faqat Java uchun"
-      - "Testlarni QA jamoasi yozishi kerak"
+      - "Unit testlar o'zi keraksiz: ular dizaynni qotirib, o'zgartirishni qiyinlashtiradi"
+      - "TDD juda taktik: kichik qadamlar dizayn haqida o'ylashni rag'batlantirmaydi"
+      - "TDD statik tipli tillar uchun yaratilgan va boshqa tillarda samara bermaydi"
+      - "Testlarni dasturchi emas, alohida QA jamoasi kod tayyor bo'lgach yozishi kerak"
     answer: 1
     explain: "Ousterhout unit testlarning kuchli tarafdori ekanini aytadi, lekin TDD'ni taktik dasturlashning ekstremal shakli deb biladi (5-dars). Martin TDD intizomli amaliyotchilar uchun dizaynni to'xtatmasligini aytadi. Bu kelishmovchilik ochiq qolgan."
   - q: "Abramov maqolasidagi asosiy ijtimoiy xulosa qaysi?"
     options:
-      - "Kod review'ni bekor qilish kerak"
-      - "Faqat senior dasturchi refaktoring qilishi kerak"
-      - "Hamkasbning kodini u bilan gaplashmasdan qayta yozish, texnik jihatdan yaxshiroq bo'lsa ham, ishonchni va hamkorlikni buzadi"
-      - "Menejerlar kodga aralashmasligi kerak"
+      - "Code review foydasiz: u jamoadagi nizolarni ko'paytiradi va bekor qilinishi kerak"
+      - "Refaktoringni faqat senior dasturchi qilsin, u to'g'ri abstraksiyani tanlay oladi"
+      - "Hamkasb kodini u bilan gaplashmasdan qayta yozish ishonch va hamkorlikni buzadi"
+      - "Menejerlar kod sifatiga aralashmasligi va refaktoringga vaqt cheklamasligi kerak"
     answer: 2
     explain: "Abramov ikki xulosa chiqaradi: texnik (abstraksiya keyingi o'zgarishlarni qiyinlashtirgan bo'lardi) va ijtimoiy (gaplashmasdan qayta yozish). U \"clean code is not a goal\" degan fikr bilan yakunlaydi."
   - q: "Ushbu to'rt tanqiddan keyin Clean Code'ga nisbatan eng oqilona pozitsiya qaysi?"
     options:
-      - "Kitobni butunlay tashlash, uning barcha maslahatlari zararli"
-      - "Kitobni so'zma-so'z qo'llash, tanqidchilar shunchaki tushunmagan"
-      - "Kitobni faqat performance-kritik kodda qo'llash"
-      - "Nomlash, yon ta'sirlar, abstraksiya darajalari kabi mustahkam g'oyalarni olish, funksiya uzunligi va kommentlar kabi munozarali qoidalarni maqsad (o'zgartirish narxini pasaytirish) bilan tekshirish"
+      - "Kitobni butunlay tashlash, chunki undagi maslahatlarning barchasi zararli"
+      - "Kitobni so'zma-so'z qo'llash, chunki tanqidchilar uni shunchaki tushunmagan"
+      - "Kitobni faqat performance-kritik kodda qo'llab, boshqa joyda e'tiborga olmaslik"
+      - "Mustahkam g'oyalarni olib, bahsli qoidalarni o'zgartirish narxi bilan tekshirish"
     answer: 3
     explain: "Hatto qntm ham kitobda vaqt sinovidan o'tgan maslahatlar borligini tan oladi. Muammo qoidalarni dogmaga aylantirishda. Har bir qoida 1-darsdagi asosiy savol bilan tekshirilishi kerak: bu kodni o'zgartirishni osonlashtiradimi?"
 task:

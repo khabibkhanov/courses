@@ -18,48 +18,48 @@ quiz:
     options:
       - "`https://app.avtopark.example/callback`"
       - "`https://app.avtopark.example.evil.test/cb`"
-      - "`http://localhost`"
-      - "Hech qaysi: prefiks tekshiruvi xavfsiz"
+      - "`http://localhost:8080/callback`"
+      - "Hech qaysi: prefiks boshqa domenga yo'l qo'ymaydi"
     answer: 1
     explain: "Prefiks tekshiruvi boshqa domenga ham mos keladi (`.evil.test` qo'shimchasi). RFC 9700 kayd etilgan URI'larga aniq qator solishtirishni talab qiladi (localhost portidan tashqari). Birinchi qiymat qonuniy URI."
   - q: "PKCE authorization code'ni ushlab olgan hujumchiga nima uchun foyda bermaydi?"
     options:
-      - "Code shifrlangan bo'ladi"
-      - "Code bir daqiqada tugaydi"
-      - "Hujumchi client_secret bilan almashtiradi"
-      - "Token so'rovida klient boshlang'ich `code_verifier`ni ko'rsatishi shart; hujumchi faqat code ni biladi, verifier klientda qoladi va challenge'dan uni tiklab bo'lmaydi"
+      - "Code klient kaliti bilan shifrlangan, hujumchi uni ocholmaydi va ishlata olmaydi"
+      - "Code bir daqiqada eskiradi, hujumchi uni token'ga almashtirishga ulgura olmaydi"
+      - "Token endpoint `client_secret` talab qiladi, public klientda u har so'rovda yangi"
+      - "Token so'rovida `code_verifier` shart, uni faqat boshlagan klient biladi"
     answer: 3
     explain: "Authorization so'rovida faqat verifier'ning hash'i (S256 challenge) yuboriladi. Code ushlangan bo'lsa ham, token endpoint verifier'ni talab qiladi va uni hujumchi bilmaydi. Muddat va client_secret public klientlar uchun yechim emas."
   - q: "SPA uchun Implicit grant (`response_type=token`) ishlatilmoqda. Tavsiya?"
     options:
-      - "Authorization code grant + PKCE'ga o'tish: RFC 9700 klientlar implicit grantdan foydalanmasligi kerakligini aytadi (SHOULD NOT)"
-      - "Qoldirish: SPA uchun yagona variant"
-      - "Faqat HTTPS qo'shish"
-      - "Password grant'ga o'tish"
+      - "Authorization code grant + PKCE'ga o'tish: RFC 9700 implicit'ni tavsiya etmaydi"
+      - "Implicit'ni qoldirish: SPA `client_secret` saqlay olmaydi, shu sabab boshqa yo'l yo'q"
+      - "Implicit'ga qat'iy HTTPS va HSTS qo'shish: shunda URL fragmentidagi token himoyalanadi"
+      - "Password grant'ga o'tish: token URL'ga tushmaydi va redirect umuman kerak bo'lmaydi"
     answer: 0
     explain: "Implicit grant access token'ni authorization javobida (URL fragmentida) qaytaradi: brauzer tarixi va sahifadagi skriptlar uchun ochiq. Cheat sheet hamma klient turi, shu jumladan SPA uchun, code grant + PKCE ni talab qiladi."
   - q: "Mijoz ilovasi foydalanuvchi login va parolini to'g'ridan-to'g'ri qabul qilib, authorization server'ning token endpoint'iga yuboradi (password grant). Asosiy muammo?"
     options:
-      - "Sekin ishlaydi"
-      - "Token ishlamaydi"
-      - "Klient foydalanuvchi parolini ko'radi va saqlashi mumkin; MFA/passkey kabi ikkinchi faktor ishlatish ham qiyinlashadi"
-      - "Faqat SPA'larga tegishli"
+      - "Sekin ishlaydi: har kirishda klient parolni ikki marta uzatib, hash'ni kutishi kerak"
+      - "Token ishlamaydi: password grant bergan access token'ni resurs serveri qabul qilmaydi"
+      - "Klient parolni ko'radi va saqlay oladi, MFA/passkey qo'shish ham qiyinlashadi"
+      - "Muammo faqat SPA'da: backend klient parolni olsa, bu authorization server bilan bir xil ishonch"
     answer: 2
     explain: "OAuth'ning asosiy g'oyasi klientga parol bermaslik. Password grant buni buzadi: klient credential'ni ko'radi, hujum yuzasi kengayadi. Cheat sheet bu grantni ishlatmaslikni aytadi."
   - q: "PKCE downgrade hujumi: hujumchi authorization so'rovidan `code_challenge` ni olib tashlaydi, keyin ushlangan code'ni token endpoint'ga `code_verifier`siz yuboradi. Server qanday himoyalanadi?"
     options:
-      - "Server challenge yo'q bo'lsa ham code'ni qabul qiladi"
-      - "Server hamma code'ni 10 soniyaga cheklaydi"
-      - "Server PKCE'ni butunlay o'chiradi"
-      - "Server public klient uchun challenge'siz authorization so'rovini rad etadi va challenge bo'lgan holda verifier'ni majburiy talab qiladi; verifier faqat challenge bo'lsa qabul qilinadi"
+      - "Server challenge kelmagan so'rovda ham code beradi va verifier'ni tekshirmay qabul qiladi"
+      - "Server barcha code muddatini 10 soniyaga qisqartiradi, hujumchi ulgurmay qoladi"
+      - "Server challenge'siz so'rov kelsa, shu klient uchun PKCE'ni o'chirib, `state`ga tayanadi"
+      - "Server challenge'siz so'rovni rad etadi va challenge bo'lsa, verifier'ni majburiy qiladi"
     answer: 3
     explain: "Himoya ikki tomonlama: PKCE talab qilinadigan klientlar uchun challenge'siz so'rov rad etiladi, challenge bo'lsa token so'rovida verifier majburiy. Cheat sheet ham verifier faqat authorization so'rovida challenge bo'lsa qabul qilinishini aytadi."
   - q: "Confidential klient (backend) uchun PKCE kerakmi?"
     options:
-      - "Yo'q, client_secret hamma narsani hal qiladi"
-      - "Ha: public klientlar uchun majburiy, confidential klientlar uchun ham tavsiya etiladi (qo'shimcha himoya va CSRF/code injection'ga qarshi)"
-      - "Yo'q, PKCE faqat mobil ilovalarga mo'ljallangan"
-      - "Faqat test muhitida"
+      - "Yo'q: `client_secret` code'ni ushlash va code injection xavfini to'liq hal qiladi"
+      - "Ha: public klientlarga majburiy, confidential klientlarga ham tavsiya etiladi"
+      - "Yo'q: PKCE faqat `client_secret` saqlay olmaydigan mobil ilovalarga mo'ljallangan"
+      - "Faqat test muhitida: productionda `client_secret` PKCE o'rnini bosadi"
     answer: 1
     explain: "RFC 9700: public klientlar PKCE ishlatishi shart, confidential klientlar uchun ham tavsiya etiladi. PKCE faqat native ilovalar uchun yaratilgan edi, lekin keyin umumiy himoyaga aylangan. Hozirgi tavsiya: hamma klient turi uchun code + PKCE."
 task:

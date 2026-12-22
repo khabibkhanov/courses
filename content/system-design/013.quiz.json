@@ -4,10 +4,10 @@
     {
       "q": "Append-only log'da crash'dan keyin qayta tiklash nega in-place yangilashga qaraganda soddaroq?",
       "options": [
-        "Chunki log hech qachon diskka yozilmaydi",
-        "Chunki faqat oxirgi yozuv chala qolishi mumkin va uni CRC bilan aniqlab kesish yetarli; mavjud ma'lumot ustidan yozilmaydi",
-        "Chunki append-only log fsync talab qilmaydi",
-        "Chunki log har doim RAM'da saqlanadi"
+        "Log asosan OS xotirasida turadi, shuning uchun crash unga deyarli ta'sir qilmaydi",
+        "Faqat oxirgi yozuv chala qolishi mumkin, uni CRC bilan aniqlab kesish kifoya qiladi",
+        "Append-only yozish atomik bo'lgani uchun fsync ham, tekshiruv ham talab qilinmaydi",
+        "Log har bir yozuvni ikki nusxada saqlaydi, buzilgani ikkinchisidan tiklanadi"
       ],
       "answer": 1,
       "why": "In-place yangilashda yarim yozilgan sahifa eski va yangi ma'lumot aralashmasi bo'lib qolishi mumkin; append-only'da eski qism o'zgarmaydi."
@@ -26,10 +26,10 @@
     {
       "q": "Qaysi yuklama Bitcask uslubidagi in-memory hash index uchun eng mos?",
       "options": [
-        "Nisbatan kam kalit (masalan, 100 ming qurilma), har birining qiymati tez-tez yangilanadi va faqat kalit bo'yicha o'qiladi",
-        "Milliardlab kalit va vaqt oralig'i bo'yicha so'rovlar",
-        "Kalitning prefiksi bo'yicha qidirish",
-        "Analitik agregatsiyalar (SUM, GROUP BY)"
+        "Kam kalit (~100 ming), qiymati tez-tez yangilanadi, o'qish kalit bo'yicha",
+        "Milliardlab noyob kalit bo'lib, so'rovlar asosan vaqt oralig'i bo'yicha keladi",
+        "Kalitlari o'zgarmas, o'qishlar esa asosan kalit prefiksi bo'yicha qidiruv",
+        "Butun ma'lumot ustidan SUM va GROUP BY bajaradigan og'ir analitik so'rovlar"
       ],
       "answer": 0,
       "why": "Barcha kalitlar RAM'ga sig'adi, yozish - append, o'qish - bitta disk o'qishi. Range va prefiks so'rovlari hash bilan ishlamaydi."
@@ -37,10 +37,10 @@
     {
       "q": "Append-only logda kalit o'chirilganda nima yoziladi va u nega kerak?",
       "options": [
-        "Hech narsa, kalit faqat RAM'dan o'chiriladi",
-        "Eski yozuv joyida nol bilan to'ldiriladi",
-        "Tombstone yozuvi qo'shiladi; merge paytida kalitning eski qiymatlarini tashlash uchun belgi bo'ladi",
-        "Butun segment qayta yoziladi"
+        "Hech narsa yozilmaydi: kalit RAM dagi indeksdan o'chiriladi, shu yetarli",
+        "Eski yozuv joyi fayl ichida nol bilan to'ldirilib, qiymat tiklanmas qilinadi",
+        "Tombstone yozuvi qo'shiladi: merge eski qiymatlarni shu belgiga qarab tashlaydi",
+        "Kalit turgan butun segment usiz qayta yozilib, eski segment darhol almashtiriladi"
       ],
       "answer": 2,
       "why": "Log o'zgarmas, shuning uchun o'chirish ham yozuv sifatida qo'shiladi. Tombstone bo'lmasa, crash'dan keyin keydir eski segmentdan kalitni qayta tiklaydi."
@@ -59,10 +59,10 @@
     {
       "q": "Ingest servisi 4 000 yozuv/s qabul qiladi, bitta fsync 1 ms davom etadi va bitta yozuvchi ketma-ket ishlaydi. Har yozuvdan keyin fsync qilinsa nima bo'ladi?",
       "options": [
-        "Muammo yo'q, SSD sekundiga gigabaytlar yozadi",
-        "Throughput taxminan 1 000 yozuv/s bilan chegaralanadi; group commit kerak",
-        "Throughput 4 000 dan oshadi, chunki fsync parallel",
-        "fsync faqat o'qishga ta'sir qiladi"
+        "Muammo yo'q: SSD sekundiga gigabaytlab yozadi, yozuvlar esa bunga nisbatan kichik",
+        "Throughput taxminan 1 000 yozuv/s bilan chegaralanib qoladi, group commit kerak bo'ladi",
+        "Throughput 4 000 dan oshadi, chunki SSD ketma-ket fsync larni parallel bajaradi",
+        "Yozishga ta'sir qilmaydi: fsync diskdan keyingi o'qishlarni sekinlashtiradi, xolos"
       ],
       "answer": 1,
       "why": "1 ms fsync bilan ketma-ket 1 soniyada ~1 000 fsync. Muammo bayt hajmida emas, fsync sonida; group commit bir fsync bilan ko'p yozuvni qamraydi."
@@ -81,10 +81,10 @@
     {
       "q": "Kafka offset indeksi (.index) nega siyrak (har ~4096 baytda bitta yozuv) bo'lishi mumkin?",
       "options": [
-        "Chunki Kafka faqat oxirgi xabarni o'qiydi",
-        "Chunki offsetlar xesh qilinadi",
-        "Chunki indeks to'liq RAM'da saqlanadi",
-        "Chunki segmentdagi yozuvlar offset bo'yicha tartiblangan: eng yaqin pastki indeks yozuvidan qisqa skan bilan kerakli joy topiladi"
+        "Consumer lar asosan oxirgi xabarlarni o'qiydi, shuning uchun eski offset lar qidirilmaydi",
+        "Offset lar xesh qilinadi, shu bois har bir xabarga alohida indeks yozuvi kerak emas",
+        "Indeks to'liq RAM da saqlanadi va diskdagi segmentga umuman murojaat qilinmaydi",
+        "Yozuvlar offset bo'yicha tartibli: eng yaqin indeks yozuvidan qisqa skan yetadi"
       ],
       "answer": 3,
       "why": "Tartiblangan ma'lumotda har bir kalitni indekslash shart emas. Bu SSTable siyrak indeksining aynan o'zi (14-dars)."
@@ -92,10 +92,10 @@
     {
       "q": "Compaction/merge jarayoni haqidagi qaysi gap to'g'ri?",
       "options": [
-        "Merge vaqtida barcha o'qish va yozishlar to'xtatiladi",
-        "Merge yangi faylga yozadi; eski immutable segmentlar merge tugaguncha o'qish uchun ishlayveradi, keyin o'chiriladi",
-        "Merge faqat aktiv segment ustida bajariladi",
-        "Merge write amplification'ni kamaytiradi"
+        "Merge davom etayotganda barcha o'qish va yozishlar vaqtincha to'xtatib turiladi",
+        "Merge yangi faylga yozadi, eski segmentlar u tugaguncha o'qishga xizmat qiladi",
+        "Merge faqat hozir yozilayotgan aktiv segmentni joyida tozalab, ixchamlashtiradi",
+        "Merge eski qiymatlarni tashlagani uchun write amplification ni kamaytiradi"
       ],
       "answer": 1,
       "why": "Immutable segmentlar tufayli compaction qulfsiz ishlaydi. Lekin u ma'lumotni qayta yozgani uchun write amplification'ni oshiradi."
@@ -103,10 +103,10 @@
     {
       "q": "PostgreSQL commit paytida nega o'zgargan barcha ma'lumot sahifalarini emas, faqat WAL'ni flush qiladi?",
       "options": [
-        "Chunki ma'lumot sahifalari hech qachon diskka yozilmaydi",
-        "Chunki WAL siqilgan",
-        "Chunki WAL ketma-ket yoziladi va uni sinxronlash tarqoq sahifalarni flush qilishdan ancha arzon; crash'da sahifalar WAL'dan qayta tiklanadi",
-        "Chunki sahifalar har doim RAM'da qoladi va crash'da yo'qolmaydi"
+        "Ma'lumot sahifalari diskka yozilmaydi: baza holati doim WAL dan qayta quriladi",
+        "WAL siqilgan bo'lgani uchun uni flush qilish sahifalarnikidan kamroq bayt yozadi",
+        "Ketma-ket WAL ni sinxronlash arzon, sahifalar esa crash dan keyin undan qayta tiklanadi",
+        "Sahifalar shared buffers da qoladi va elektr o'chsa ham u yerdan yo'qolmaydi"
       ],
       "answer": 2,
       "why": "Write-ahead qoidasi: o'zgarish avval logga tushadi, sahifalar keyinroq (checkpoint) yoziladi, crash'dan keyin REDO bilan tiklanadi."

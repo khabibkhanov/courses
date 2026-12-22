@@ -22,50 +22,50 @@ sources:
 quiz:
   - q: "Capstone'da servis to'rtta nuqsonni tuzatgandan keyin barcha probe'lar o'tdi. Keyingi eng to'g'ri qadam qaysi?"
     options:
-      - "Ishni tugatilgan deb e'lon qilish"
-      - "Probe'larni o'chirish, chunki ular o'tdi"
-      - "Faqat kodni qayta formatlash"
-      - "Probe'larni CI'ga qo'shish, qoldiq riskni yozish va tuzatilmagan sohalarni (qamrovdan tashqarisini) hisobotda ko'rsatish"
+      - "Ishni tugatilgan deb e'lon qilib, hisobotsiz yangi loyihaga o'tish"
+      - "Probe'larni o'chirish: ular o'tdi, endi CI vaqtini behuda oladi"
+      - "Kodni qayta formatlab, probe natijasi bilan auditni yopib qo'yish"
+      - "Probe'larni CI'ga, qoldiq risk va qamrov tashqarisini hisobotga kiritish"
     answer: 3
-    explain: "Probe'lar o'tishi faqat tekshirilgan xatti-harakatlar haqida gapiradi. Ularni CI'ga qo'yish regressiyani ushlaydi, qoldiq risk va qamrovdan tashqarisi esa hisobotning halol qismi (101-dars)."
+    explain: "Probe'lar o'tishi faqat tekshirilgan xatti-harakatlar haqida gapiradi. Ularni CI'ga qo'yish regressiyani ushlaydi, qoldiq risk va qamrovdan tashqarisi (tuzatilmagan sohalar) esa hisobotning halol qismi (101-dars)."
   - q: "`ORDER BY` ustuniga foydalanuvchi qiymati to'g'ridan-to'g'ri qo'shilgan. Parametrlangan so'rov (placeholder) nega bu yerda yetarli emas?"
     options:
-      - "Placeholder qiymatni himoya qiladi, ammo identifikatorni (ustun nomi, tartib yo'nalishi) emas; identifikatorlar allowlist orqali tanlanadi"
-      - "Placeholder faqat raqamlar uchun ishlaydi"
-      - "Placeholder sekin"
-      - "Yetarli, muammo yo'q"
+      - "Placeholder qiymatni himoya qiladi, ustun nomi kabi identifikatorni emas"
+      - "Placeholder faqat raqamli qiymatlarni qabul qiladi, ustun nomi esa matn bo'ladi"
+      - "Placeholder so'rovni sekinlashtiradi, `ORDER BY` da ishlatilmaydi"
+      - "Yetarli: placeholder ustun nomini ham avtomatik ravishda identifikator qilib qo'yadi"
     answer: 0
     explain: "SQL placeholder'lari qiymatlar uchun mo'ljallangan. Ustun nomi, jadval yoki yo'nalish so'rov tuzilishining bir qismi, ularni ruxsat etilgan ro'yxatdan kodning o'zi tanlashi kerak (23 va 24-darslar)."
   - q: "Hisobotdagi topilma: 'path traversal, fayl nomi tekshirilmaydi'. Eng ishonchli tuzatish qaysi?"
     options:
-      - "Nomdagi `..` ni bo'sh satr bilan almashtirish"
-      - "Faqat kichik harflarga o'tkazish"
-      - "Foydalanuvchi qiymatini yo'l qurishda umuman ishlatmaslik yoki faqat qat'iy allowlist (regex yoki ma'lum ro'yxat) orqali o'tkazish"
-      - "Xatoni foydalanuvchiga ko'rsatish"
+      - "Nomdagi har bir `..` ketma-ketligini bo'sh satrga bir martagina almashtirish"
+      - "Nomni kichik harflarga o'tkazib, asosiy papka yo'liga qo'shish"
+      - "Kirishni yo'l qurishda ishlatmaslik yoki qat'iy allowlist'dan o'tkazish"
+      - "Xato matnida to'liq yo'lni ko'rsatib, uni foydalanuvchiga tuzattirish"
     answer: 2
     explain: "`..` ni olib tashlash usullari (masalan `....//` kabi qayta qurilishlar) o'tib ketadi. Allowlist esa ruxsat etilganni belgilaydi va qolganini rad etadi: fail-safe default."
   - q: "Log yozuvida parol maydoni ochiq turibdi. Qaysi yondashuv to'g'ri?"
     options:
-      - "Logni faqat adminlarga ko'rsatish"
-      - "Logga yozishdan oldin maxfiy maydonlarni (password, token, authorization) redaksiya qilish; logda ular hech qachon bo'lmasligi kerak"
-      - "Logni o'chirish"
-      - "Parolni base64 ga o'tkazib yozish"
+      - "Logni faqat adminlarga ochib, parol maydonini o'zgarishsiz qoldirish"
+      - "Logga yozishdan oldin password, token kabi maxfiy maydonlarni redaksiya qilish"
+      - "Barcha loglashni o'chirish: shunda hech qanday maxfiy ma'lumot chiqmaydi"
+      - "Parolni base64'ga o'tkazib yozish: matn ko'zga o'qilmaydigan bo'ladi"
     answer: 1
     explain: "Log ko'pincha ko'p odam va tizimga yetadi (agregator, backup). Maxfiy qiymat logga umuman tushmasligi kerak; base64 shifrlash emas."
   - q: "SSDF va SAMM bilan ishlashda to'g'ri munosabat qaysi?"
     options:
-      - "Ular sertifikat: olsangiz, ilova xavfsiz"
-      - "Faqat katta kompaniyalar uchun"
-      - "Kod yozishning o'rnini bosadi"
-      - "Ular mavjud amaliyotlaringiz xaritasi va yaxshilash yo'nalishi: qaysi sohalarda yetuk, qaysilarida bo'shliq borligini ko'rsatadi"
+      - "Ular sertifikat: ularning talablarini bajargan ilova xavfsiz deb tan olinadi"
+      - "Ular katta kompaniyalar uchun mo'ljallangan: kichik jamoaga hech narsa bermaydi"
+      - "Ular kod review va sinov o'rnini bosadigan tayyor nazoratlar to'plami"
+      - "Ular amaliyot xaritasi: bo'shliq va yaxshilash yo'nalishini ko'rsatadi"
     answer: 3
     explain: "Bular jarayon va yetuklik doiralari. Ular nima qilish kerakligini yo'naltiradi, lekin xavfsizlikni kafolatlamaydi; haqiqiy dalil baribir tekshiruvlar va ishlaydigan nazoratlar."
   - q: "Capstone tugadi. Jamoa keyingi chorakda nimaga e'tibor qaratsa eng samarali?"
     options:
-      - "Yangi nuqsonlarni qidirmaslik"
-      - "Faqat eng yangi asbobni sotib olish"
-      - "Topilmalar toifasi bo'yicha takrorlanishni tahlil qilish va ildiz sababni (jarayon, kutubxona, shablon) tuzatish: nuqson sinfini yo'qotish"
-      - "Hamma kodni qayta yozish"
+      - "Yangi nuqson qidirishni to'xtatib, mavjud probe'lar natijasiga tayanib qolish"
+      - "Eng yangi skanerlash asbobini sotib olib, jarayonni o'zgarishsiz saqlab qolish"
+      - "Takrorlanadigan nuqson toifalarini topib, ularning ildiz sababini butunlay tuzatish"
+      - "Butun kodni noldan qayta yozib, eski nuqsonlardan bir yo'la qutulish"
     answer: 2
     explain: "Bitta nuqsonni tuzatish bir marta ishlaydi. Sinfni yo'qotish (xavfsiz default'li yordamchi funksiya, yaxshi shablon, CI qoidasi) takrorlanishni to'xtatadi."
 task:

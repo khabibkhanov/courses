@@ -1,0 +1,185 @@
+- term: buddy allocator
+  aliases: [buddy]
+  uz: "Kernel'ning sahifa darajasidagi allocator'i: fizik xotirani 2^order sahifalik bloklarga bo'ladi. Blok bo'shaganda bo'sh juft ('buddy') bilan birlashib kattalashadi."
+  course: linux
+  lesson: 44
+- term: slab allocator
+  aliases: [slab, slab cache, slab'lar]
+  uz: "Kernel'da bir xil o'lchamli kichik obyektlar (dentry, inode, task_struct) uchun sahifalarni oldindan bo'lib qo'yadigan qatlam. Ajratish va bo'shatish tez, isrof kam."
+  course: linux
+  lesson: 44
+- term: tashqi fragmentatsiya
+  aliases: [external fragmentation]
+  uz: "Bo'sh xotira jami yetarli bo'lsa ham, u mayda bo'laklarga bo'lingani uchun katta uzluksiz blok so'rovi bajarilmaydigan holat."
+  course: linux
+  lesson: 44
+- term: compaction
+  aliases: [kcompactd]
+  uz: "Kernel harakatchan sahifalarni bir joyga ko'chirib, bo'sh joyni katta uzluksiz blokka birlashtirish jarayoni. Tashqi fragmentatsiyaga qarshi ishlaydi."
+  course: linux
+  lesson: 44
+- term: dentry
+  aliases: [dentry cache, dentry'lar]
+  uz: "Kernel'dagi katalog yozuvi obyekti: fayl nomini inode bilan bog'laydi. Yo'l qidiruvini tezlashtirish uchun keshlanadi va slab'da saqlanadi."
+  course: linux
+  lesson: 44
+- term: page cache
+  aliases: [page cache'ga, page cache'dan, page cache'da, sahifa keshi]
+  uz: "Kernel'ning fayl ma'lumotlarini xotirada saqlaydigan keshi. Oddiy read, write va mmap shu orqali o'tadi, xotira kerak bo'lganda toza sahifalari qaytariladi."
+  course: linux
+  lesson: 45
+- term: dirty page
+  aliases: [dirty page'lar, dirty sahifa, dirty sahifalar, dirty]
+  uz: "Page cache'da o'zgartirilgan, lekin hali diskka yozilmagan sahifa. Diskka yozilgach u yana toza bo'ladi."
+  course: linux
+  lesson: 45
+- term: writeback
+  aliases: [flusher thread, flusher thread'lar]
+  uz: "Dirty sahifalarni diskka yozish jarayoni. Kernel'ning flusher thread'lari uni vaqt va dirty hajmi chegaralari bo'yicha fonda bajaradi."
+  course: linux
+  lesson: 45
+- term: readahead
+  aliases: [oldindan o'qish]
+  uz: "Ketma-ket o'qish payqalganda kernel keyingi sahifalarni so'ralmasdan oldin page cache'ga o'qib qo'yadigan optimizatsiya."
+  course: linux
+  lesson: 45
+- term: fsync
+  aliases: [fdatasync]
+  uz: "Fayl ma'lumotini (va metama'lumotini) diskka yozib, tugamaguncha bloklanadigan system call. Ma'lumot yo'qolmasligi kafolati faqat shundan keyin bor."
+  course: linux
+  lesson: 45
+- term: LRU
+  aliases: [least recently used, LRU ro'yxat, LRU ro'yxatlar]
+  uz: "Eng uzoq vaqt ishlatilmagan sahifani chiqarish siyosati. Linux uni active va inactive ro'yxatlar bilan yaqinlashtiradi."
+  course: linux
+  lesson: 46
+- term: accessed bit
+  aliases: [referenced bit]
+  uz: "Sahifa jadvali yozuvidagi bit: protsessor sahifaga murojaat qilganda uni o'zi o'rnatadi. OS uni o'qib tozalaydi va sahifa yaqinda ishlatilganini bilib oladi."
+  course: linux
+  lesson: 46
+- term: thrashing
+  aliases: [thrashing'dan]
+  uz: "Ishchi to'plam RAM'dan katta bo'lib, sahifalar chiqarilib darhol qayta o'qilishi: tizim reclaim va I/O bilan band bo'ladi, foydali ish sekinlashadi."
+  course: linux
+  lesson: 46
+- term: refault
+  aliases: [refault'lar, workingset refault]
+  uz: "Yaqinda chiqarilgan sahifaning yana kerak bo'lib qolishi. Ko'p refault ishchi to'plam xotiraga sig'masligidan darak beradi."
+  course: linux
+  lesson: 46
+- term: direct reclaim
+  aliases: [direct reclaim'ga]
+  uz: "Xotira deyarli tugaganda sahifa so'ragan jarayonning o'zi xotira bo'shatishi. Jarayon to'xtab turadi, shuning uchun latency oshadi."
+  course: linux
+  lesson: 46
+- term: kswapd
+  aliases: [kswapd0]
+  uz: "Kernel'ning fon thread'i: bo'sh xotira past watermark'dan tushganda uyg'onib, sahifalarni reclaim qiladi."
+  course: linux
+  lesson: 46
+- term: MGLRU
+  aliases: [multi-gen LRU, Multi-Gen LRU]
+  uz: "Multi-Gen LRU: sahifalarni ikki ro'yxat o'rniga bir necha avlodga bo'ladigan reclaim implementatsiyasi. Kernel 6.1 dan mavjud, har kernel'da yoqilmagan bo'lishi mumkin."
+  course: linux
+  lesson: 46
+- term: Belady anomaliyasi
+  aliases: [Belady anomaly]
+  uz: "FIFO kabi algoritmlarda ramkalar soni oshganda page fault soni ham oshishi mumkin bo'lgan holat."
+  course: linux
+  lesson: 46
+- term: swap
+  aliases: [swap'ga, swap'dan, swap'da, swap maydoni]
+  uz: "Diskdagi bo'lim yoki fayl: RAM'dan chiqarilgan anonim sahifalar shu yerga yoziladi va murojaat bo'lganda qaytib o'qiladi."
+  course: linux
+  lesson: 47
+- term: swappiness
+  aliases: [vm.swappiness]
+  uz: "Reclaim paytida anonim va fayl sahifalari orasidagi muvozanatni boshqaradigan sozlama (0 dan 200 gacha, default 60). 0 swap'ni to'liq o'chirmaydi."
+  course: linux
+  lesson: 47
+- term: zram
+  aliases: [zram'ga]
+  uz: "RAM'da siqilgan ma'lumot saqlaydigan blok qurilma. Ko'pincha swap sifatida ishlatiladi: sahifalar diskka emas, siqilgan holda xotiraning o'zida turadi."
+  course: linux
+  lesson: 47
+- term: zswap
+  aliases: [zswap'ga]
+  uz: "Swap-out qilinayotgan sahifalarni siqib RAM'dagi pool'da saqlaydigan kesh. Pool to'lganda sahifalar haqiqiy swap qurilmasiga yoziladi."
+  course: linux
+  lesson: 47
+- term: swap cache
+  aliases: [SwapCached]
+  uz: "Swap'dan o'qilgan, lekin hali swap'da nusxasi saqlanayotgan sahifalar keshi. Bir sahifani bir necha jarayon so'rasa disk bir marta o'qiladi."
+  course: linux
+  lesson: 47
+- term: overcommit
+  aliases: [overcommit_memory, vm.overcommit_memory]
+  uz: "Kernel'ning haqiqiy RAM va swap'dan ko'proq xotirani va'da qilishi. Rejim 0 (heuristic), 1 (always), 2 (never) so'rovlar qachon rad etilishini belgilaydi."
+  course: linux
+  lesson: 48
+- term: OOM killer
+  aliases: [OOM killer'ni, OOM killer'ga, OOM-killer]
+  uz: "Xotira tugab reclaim yordam bermaganda kernel ishga tushiradigan mexanizm: eng yuqori badness ballli jarayonni tanlab, SIGKILL yuboradi."
+  course: linux
+  lesson: 48
+- term: oom_score_adj
+  aliases: [oom_score]
+  uz: "Jarayonning OOM ballini surish uchun -1000 dan +1000 gacha qiymat. -1000 jarayonni nomzoddan chiqaradi, +1000 uni deyarli albatta birinchi qurbon qiladi."
+  course: linux
+  lesson: 48
+- term: CommitLimit
+  aliases: []
+  uz: "/proc/meminfo dagi maydon: overcommit_memory=2 rejimida umumiy commit hajmining chegarasi, swap + RAM * overcommit_ratio / 100."
+  course: linux
+  lesson: 48
+- term: Committed_AS
+  aliases: []
+  uz: "/proc/meminfo dagi maydon: tizim hozirgacha jami va'da qilgan (commit qilgan) virtual xotira hajmi. Haqiqiy foydalanishdan ancha katta bo'lishi mumkin."
+  course: linux
+  lesson: 48
+- term: RSS
+  aliases: [VmRSS, resident set size, RSS'i, RSS'ni]
+  uz: "Jarayonning hozir RAM'da turgan sahifalari hajmi: RssAnon + RssFile + RssShmem. Umumiy sahifalar har jarayonda to'liq sanaladi."
+  course: linux
+  lesson: 49
+- term: PSS
+  aliases: [proportional set size, PSS'i, PSS'ni]
+  uz: "Proportional set size: har umumiy sahifa uni ishlatayotgan jarayonlar soniga bo'linib sanaladi. Hamma jarayonlar PSS'ining yig'indisi haqiqiy bandlikka teng."
+  course: linux
+  lesson: 49
+- term: USS
+  aliases: [unique set size]
+  uz: "Faqat shu jarayonga tegishli sahifalar hajmi (Private_Clean + Private_Dirty): jarayon tugasa aniq shuncha xotira qaytadi."
+  course: linux
+  lesson: 49
+- term: MemAvailable
+  aliases: []
+  uz: "/proc/meminfo dagi baho: swap'siz yangi ilovalar uchun qancha xotira bor. MemFree, SReclaimable, file LRU hajmi va watermark'lardan hisoblanadi."
+  course: linux
+  lesson: 49
+- term: smaps_rollup
+  aliases: [smaps]
+  uz: "/proc/<pid>/smaps_rollup: jarayonning hamma mapping'lari bo'yicha jamlangan Rss, Pss, Private va Shared hisobi. smaps'ning arzonroq jamlangan varianti."
+  course: linux
+  lesson: 49
+- term: V8 heap
+  aliases: [V8 heap'i, V8 heap'ida, V8 heap'idan, heap_size_limit]
+  uz: "V8 (Node.js JavaScript dvigateli) JavaScript obyektlari uchun boshqaradigan xotira. Young va old generation'ga bo'lingan; Buffer va native xotira unga kirmaydi."
+  course: linux
+  lesson: 50
+- term: max-old-space-size
+  aliases: [--max-old-space-size]
+  uz: "Node.js bayrog'i: V8 old generation'ning eng katta hajmi (MB). Chegaraga yetganda V8 'JavaScript heap out of memory' bilan abort qiladi (exit 134)."
+  course: linux
+  lesson: 50
+- term: heapUsed
+  aliases: [heapTotal]
+  uz: "process.memoryUsage() maydoni: V8 heap'idagi hozirgi ishlatilgan hajm. Buffer va native xotirani ko'rsatmaydi, ular external va arrayBuffers da."
+  course: linux
+  lesson: 50
+- term: OOMKilled
+  aliases: [Exit Code 137]
+  uz: "Kubernetes'dagi holat: konteyner xotira limitiga yetib, kernel OOM killer uni SIGKILL bilan o'ldirgan. Exit code 137 (128 + 9)."
+  course: linux
+  lesson: 50

@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "Darsdagi tajriba: 100 ta 1 MiB lik obyekt, GC avtomatik o'chirilgan, `runtime.GC()` bir marta chaqirildi. Finalizer'li variantda heap +100 MiB qoldi, cleanup'li variantda +0 MiB. Sabab?"
     options:
-      - "Finalizer'lar GC'ni sekinlashtiradi, shuning uchun heap hisobi kechikadi"
-      - "Cleanup'li obyektlar heap'da emas, stack'da"
-      - "Finalizer obyektni qayta tiriltiradi (unga ko'rsatkich beriladi), shuning uchun xotira keyingi GC siklida qaytadi; cleanup obyektning o'zini olmaydi, xotira darhol qaytadi"
-      - "runtime.GC() faqat cleanup'larni hisobga oladi"
+      - "Finalizer'lar GC ishini sekinlashtiradi, shuning uchun heap statistikasi kechikib yangilanadi"
+      - "Cleanup biriktirilgan obyektlar stack'da ajratiladi, shuning uchun ular heap'da sanalmaydi"
+      - "Finalizer obyektni qayta tiriltiradi va xotira keyingi siklda qaytadi, cleanup esa tiriltirmaydi"
+      - "`runtime.GC()` cleanup'larni o'zi kutib bajaradi, finalizer'larni esa umuman ishga tushirmaydi"
     answer: 2
     explain: "Blog: finalizer chaqirilishi uchun GC obyektni tirik qoldiradi (resurrection), shuning uchun kamida ikki to'liq GC sikli kerak. Cleanup argument sifatida boshqa qiymat oladi, obyektning o'zi esa darhol qaytariladi. Tajribada ikkinchi runtime.GC() dan keyin finalizer variantida ham heap +0 MiB bo'ldi."
   - q: "Quyidagilardan qaysi biri cleanup hech qachon ishlamasligiga olib keladi?\n`f := &File{}; runtime.AddCleanup(f, func(fd int) { syscall.Close(f.fd) }, f.fd)`"
     options:
-      - "Cleanup funksiyasi `f` ni ushlaydi (closure ichida `f.fd`), shuning uchun `f` cleanup orqali erishiladigan bo'ladi va hech qachon yig'ilmaydi"
-      - "`f.fd` int bo'lgani uchun"
-      - "AddCleanup'ga uchinchi argument berish taqiqlangan"
-      - "Hech biri: cleanup har doim ishlaydi"
+      - "Cleanup funksiyasi `f` ni ushlaydi (`f.fd`), shuning uchun `f` yig'ilmaydi"
+      - "`f.fd` int turida, AddCleanup esa argument sifatida faqat ko'rsatkich qabul qiladi"
+      - "AddCleanup'ga uchinchi argument berilsa, runtime cleanup'ni ro'yxatga umuman olmaydi"
+      - "Hech biri: `f` tashlangach, GC cleanup'ni keyingi siklda albatta ishga tushiradi"
     answer: 0
     explain: "gc-guide va blog: cleanup biriktirilgan obyekt cleanup funksiyasidan (ushlangan o'zgaruvchi) ham, uning argumentidan ham erishib bo'lmaydigan bo'lishi shart. Darsdagi tajribada shunday variant 0 marta ishladi, to'g'ri variant (argument faqat `f.fd` qiymati) 1 marta ishladi."
   - q: "`runtime.AddCleanup(c, func(p *Conn) { ... }, c)` Go 1.24.7 da nima beradi?"
@@ -40,26 +40,26 @@ quiz:
     explain: "pkg runtime: arg ptr ga teng bo'lsa AddCleanup panic qiladi (oddiy xatolardan himoya). Darsdagi tajribada aynan shu xabar chiqdi. Bu faqat eng sodda holat: ptr arg ichidan boshqa yo'l bilan erishilsa, panic bo'lmaydi, cleanup jimgina ishlamaydi."
   - q: "Funksiya `fd := h.fd` o'qigandan keyin `h` ni ishlatmaydi, so'ng fd bilan uzoq ish qiladi. `h` ga cleanup (fd ni yopadigan) biriktirilgan. Nima xavfi bor va yechim?"
     options:
-      - "Xavf yo'q: cleanup faqat funksiya qaytgandan keyin ishlaydi"
-      - "`h` oxirgi marta ishlatilgan joydan keyin unreachable bo'lishi mumkin, cleanup fd ishlatilayotganda yopadi. `runtime.KeepAlive(h)` ni fd ishlatilishi tugaydigan nuqtaga qo'yish kerak"
-      - "Yechim: GOGC=off"
-      - "Yechim: cleanup'ni o'chirish, uning o'rniga finalizer"
+      - "Xavf yo'q: `h` funksiya parametri bo'lgani uchun cleanup faqat funksiya qaytgach ishlaydi"
+      - "Cleanup fd'ni ish paytida yopishi mumkin, ish oxiriga esa `runtime.KeepAlive(h)` qo'yiladi"
+      - "Cleanup fd'ni ish paytida yopishi mumkin, yechim esa butun dasturda `GOGC=off` qo'yishdir"
+      - "Cleanup fd'ni ish paytida yopishi mumkin, finalizer'ga o'tish bu xavfni butunlay yo'qotadi"
     answer: 1
     explain: "pkg runtime: funksiya argumenti yoki receiver'i uni oxirgi marta eslatgan joyda unreachable bo'lishi mumkin. Darsdagi tajribada KeepAlive'siz variantda fd 'ishlatish paytida' yopilgan chiqdi (true), KeepAlive bilan false. Finalizer ham xuddi shu xavfga ega."
   - q: "`type TinyFile struct{ fd int }` obyektiga cleanup biriktirildi, obyekt tashlandi, 5 marta GC ishladi, cleanup ishlamadi. Nega bu normal bo'lishi mumkin?"
     options:
-      - "Cleanup'lar faqat dastur tugaganda ishlaydi"
-      - "tiny allocator kichik (16 bayt atrofida va undan kam) pointer'siz obyektlarni bitta slotga birlashtiradi; agar blokdagi boshqa obyekt tirik bo'lsa, blok yig'ilmaydi va cleanup ishlamaydi"
-      - "Cleanup faqat 64 baytdan katta obyektlar uchun ishlaydi"
-      - "int maydonlari uchun cleanup taqiqlangan"
+      - "Cleanup'lar GC sikllarida emas, faqat dastur tugashi oldidan navbat bilan bajariladi"
+      - "tiny allocator uni boshqa tirik obyekt bilan bitta slotga birlashtirgan bo'lishi mumkin"
+      - "Cleanup faqat 64 baytdan katta obyektlar uchun ishlaydi, `TinyFile` esa ancha kichik"
+      - "Ichida ko'rsatkich yo'q obyektlarni GC umuman skanerlamaydi va shuning uchun yig'maydi ham"
     answer: 1
     explain: "pkg runtime: xotirani tejash uchun runtime kichik, pointer'siz obyektlarni bitta ajratish slotiga birlashtirishi mumkin va bunday obyektning cleanup'i hech ishlamasligi mumkin. Tajribada `File` (64 baytlik bufer bilan) cleanup'i ishladi, 8 baytlik `TinyFile` ishlamadi."
   - q: "Paket tashqariga `*Conn` beradi, ichida cleanup bor. Nega faqat cleanup'ga tayanib `Close` ni yozmaslik kerak?"
     options:
-      - "Cleanup kodi qimmat"
-      - "Cleanup faqat Linux'da ishlaydi"
-      - "GC qachon ishlashi servis egasi nazoratida emas (GOGC, limit), cleanup umuman ishlamasligi ham mumkin; file descriptor kabi tizim limitlari esa GC'ni bilmaydi. Resursni deterministik Close bilan bo'shatish, cleanup'ni dasturchi xatosi uchun zaxira qilish kerak"
-      - "Cleanup'dan keyin obyekt ishlay olmaydi"
+      - "Cleanup kodi GC to'xtashi ichida bajariladi va `Close` o'rniga ishlatilsa, pauzani cho'zadi"
+      - "Cleanup faqat ayrim platformalarda ishlaydi, boshqa OS'larda esa fd ochiq qolib ketadi"
+      - "Cleanup qachon ishlashi, hatto umuman ishlashi ham kafolatlanmaydi; fd limitini GC bilmaydi"
+      - "Cleanup ishlagach `*Conn` yaroqsiz bo'ladi va uni ishlatgan mijoz kodida panic chiqadi"
     answer: 2
     explain: "gc-guide: non-memory resurslar (fd) tizim limitlariga bog'liq, GC chastotasini esa paket muallifi boshqarmaydi; shu sababli deterministik bo'shatish API'si (Close) kerak, cleanup/finalizer esa os.File kabi zaxira. pkg runtime: cleanup dastur tugashidan oldin chaqirilishi ham kafolatlanmaydi."
 task:

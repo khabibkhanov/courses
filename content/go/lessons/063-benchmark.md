@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Eski uslubdagi `for i := 0; i < b.N; i++ { SpeedKmh(625) }` benchmark'i 0.3 ns/op ko'rsatdi (bitta CPU tsikliga ham yetmaydi). Eng ehtimolli sabab nima?"
     options:
-      - "CPU bu funksiyani juda tez bajaradi, natija to'g'ri"
-      - "Compiler funksiyani inline qildi, natija ishlatilmagani uchun hisoblashni va tsikl tanasini olib tashladi"
-      - "b.N juda katta tanlangan, shuning uchun o'rtacha kamaygan"
-      - "-benchmem bayrog'i berilmagan"
+      - "CPU bu kichik funksiyani pipeline hisobiga juda tez bajaradi, natija to'g'ri"
+      - "Funksiya inline bo'lib, natijasi ishlatilmagani uchun hisob o'chirilgan"
+      - "b.N juda katta tanlangan, shuning uchun bitta amalga tushgan o'rtacha vaqt kamayib ketgan"
+      - "-benchmem bayrog'i berilmagani uchun vaqt allocation'larsiz hisoblangan"
     answer: 1
     explain: "0.3 ns/op real hisoblash bo'lishi mumkin emas. Pure funksiya inline bo'lgach, uning natijasi hech qayerda ishlatilmasa, compiler uni dead code deb o'chiradi va benchmark bo'sh tsiklni o'lchaydi. b.N tanlovi o'rtacha qiymatga bunday ta'sir qilmaydi, -benchmem esa faqat B/op va allocs/op ustunlarini qo'shadi."
   - q: "Go 1.24 dagi `for b.Loop()` eski `for range b.N` ga nisbatan qaysi ikki afzallikni beradi?"
     options:
-      - "Har doim tezroq ishlaydi va CPU profilini avtomatik yozadi"
-      - "-count ni e'tiborsiz qoldiradi va faqat bir marta o'lchaydi"
-      - "b.N ni o'zingiz tanlaysiz va ResetTimer chaqirish shart emas"
-      - "Benchmark funksiyasi har -count uchun aniq bir marta ishlaydi (setup bir marta bajariladi), chaqiruv argumentlari va natijalari tirik saqlanadi"
+      - "Tsikl tanasini avtomatik parallel bajaradi va CPU profilini o'zi yozib boradi"
+      - "`-count` ni e'tiborsiz qoldiradi, shuning uchun benchmark aniq bir marta o'lchanadi"
+      - "Iteratsiyalar sonini o'zingiz berasiz va `ResetTimer` chaqirish kerak bo'lmaydi"
+      - "Funksiya har -count uchun bir marta ishlaydi, argument va natijalar tirik qoladi"
     answer: 3
     explain: "Go 1.24 release notes aynan shu ikki afzallikni sanaydi: funksiya har -count uchun bir marta bajariladi va parametrlar hamda natijalar tirik qoladi, shu sabab compiler tsikl tanasini butunlay o'chira olmaydi. B.Loop tezlikni oshirmaydi va profil yozmaydi, -count esa avvalgidek ishlaydi."
   - q: "Ikki variant uchun 10 ta o'lchov oldingiz: A 163-343 ns/op, B 121-481 ns/op. Oraliqlar katta kesishadi. Qaysi qaror to'g'ri?"
     options:
-      - "Ko'proq namuna yig'ish (-count), benchstat bilan statistik solishtirish va deterministik ko'rsatkichlarga (allocs/op) tayanish"
-      - "Medianasi kichik variantni tanlash, chunki median har doim ishonchli"
-      - "Eng kichik qiymatni (121 ns) olib, B ni tezroq deb e'lon qilish"
-      - "Benchmark'ni bir marta qo'shimcha ishga tushirib, oxirgi natijani olish"
+      - "Ko'proq namuna yig'ib (-count), benchstat bilan solishtirish va allocs/op ga qarash"
+      - "Medianasi kichik variantni tanlash, chunki median shovqindan to'liq himoyalaydi"
+      - "Eng kichik qiymatni (121 ns) asos qilib B ni tezroq deb e'lon qilish, chunki u shovqinsiz"
+      - "Benchmark'ni yana bir marta ishga tushirib, oxirgi natijani yakuniy deb qabul qilish"
     answer: 0
     explain: "Oraliqlar kesishganda vaqt bo'yicha farq statistik jihatdan ishonchsiz. Eng kichik qiymat shovqinning eng 'yaxshi' lahzasi, xolos. allocs/op esa deterministik, shuning uchun u o'zgargan bo'lsa, bu real farq. Yakuniy xulosa benchstat kabi vosita bilan chiqariladi."
   - q: "Go 1.26 release notes B.Loop haqida nimani o'zgartirdi?"
     options:
-      - "B.Loop endi parallel benchmark'larni qo'llab-quvvatlaydi"
-      - "B.Loop natijalarni faylga yozadi"
-      - "Tsikl tanasida inlining'ga to'sqinlik qilmaydi, parametrlar, natijalar va o'zlashtirilgan o'zgaruvchilar esa tirik saqlanadi"
-      - "B.Loop o'chirildi va faqat b.N qoldi"
+      - "B.Loop endi `b.RunParallel` o'rnini bosadi va tsiklni bir nechta goroutine'da yuritadi"
+      - "B.Loop har iteratsiya natijasini yozib boradi va ularni benchstat uchun faylga saqlaydi"
+      - "B.Loop tsikl tanasida inlining'ga endi to'sqinlik qilmaydi, qiymatlar tirik qoladi"
+      - "B.Loop eskirgan deb e'lon qilindi va yangi benchmark'larda `b.N` tsikli tavsiya etiladi"
     answer: 2
     explain: "Go 1.24 da B.Loop tsikl tanasidagi chaqiruvlarni inline qilishga to'sqinlik qilardi, bu kutilmagan allocation'larga va sekinroq benchmark'ga olib kelishi mumkin edi. Go 1.26 buni tuzatdi, endi barcha benchmark'larni B.N uslubidan B.Loop ga o'tkazish mumkin."
   - q: "`go test -bench=. -benchtime=100x` buyrug'i nima qiladi?"
     options:
-      - "Har benchmark'ni 100 soniya ishlatadi"
-      - "Har benchmark'ni 100 marta qaytadan ishga tushiradi va o'rtachasini oladi"
-      - "Har benchmark uchun b.N ni aynan 100 ga o'rnatadi (vaqt bo'yicha moslash o'chadi)"
-      - "Benchmark'ni 100 ta goroutine'da parallel yuritadi"
+      - "Har bir benchmark'ni kamida 100 soniya davomida ishlatib, keyin o'rtacha vaqtni chiqaradi"
+      - "Har bir benchmark funksiyasini 100 marta qaytadan ishga tushirib, 100 ta natija qatori beradi"
+      - "Har benchmark uchun b.N ni aynan 100 qilib, vaqt bo'yicha moslashni o'chiradi"
+      - "Har bir benchmark'ni 100 ta goroutine'da parallel yuritib, umumiy o'tkazuvchanlikni o'lchaydi"
     answer: 2
     explain: "`Nx` shakli iteratsiyalar sonini qat'iy belgilaydi. Standart `1s` shakli esa vaqt bo'yicha ishlaydi: framework b.N ni toki umumiy vaqt shu qiymatga yetguncha oshiradi. Qayta ishga tushirishni -count belgilaydi."
   - q: "Eski uslubda natijani himoya qilishning to'g'ri usuli qaysi?"

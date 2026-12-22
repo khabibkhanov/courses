@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "`{\"id\":9007199254740993}` ni `map[string]any` ga `json.Unmarshal` bilan o'qidingiz va `m[\"id\"]` ni chop etdingiz. Nima chiqadi?"
     options:
-      - "9007199254740993, tip int64"
-      - "\"9007199254740993\", tip string"
-      - "9.007199254740992e+15, tip float64: oxirgi raqam yo'qoladi"
-      - "9007199254740993, tip json.Number"
+      - "`9007199254740993`, tipi `int64`: kasrsiz son butun turda o'qiladi"
+      - "`9007199254740993`, tipi `string`: katta son matn bo'lib saqlanadi"
+      - "`9.007199254740992e+15`, tipi `float64`: oxirgi raqam yo'qoladi"
+      - "`9007199254740993`, tipi `json.Number`: any uchun default shu"
     answer: 2
     explain: "any ga o'qilganda JSON raqami float64 bo'ladi, 2^53 dan katta butun sonlar aniq ifodalanmaydi. Tipli struct maydoni (int64) yoki Decoder.UseNumber aniqlikni saqlaydi. json.Number faqat UseNumber yoqilgan bo'lsa chiqadi."
   - q: "Diskdagi 2 GB hajmli JSON massivni elementma-element qayta ishlash kerak. Qaysi yondashuv xotirani cheklaydi?"
     options:
-      - "json.NewDecoder(r), `[` tokenini o'qish, `dec.More()` shartida har elementni `dec.Decode(&p)` bilan o'qish"
-      - "os.ReadFile, keyin json.Unmarshal butun massivga"
-      - "io.ReadAll, keyin json.Valid, keyin Unmarshal"
-      - "Decoder'ga UseNumber o'rnatish"
+      - "`json.NewDecoder` bilan `[` ni o'qib, `dec.More()` tsiklida elementma-element `Decode`"
+      - "`os.ReadFile` bilan o'qib, butun massivni bitta `[]json.RawMessage` ga `Unmarshal`"
+      - "`io.ReadAll` bilan o'qib, `json.Valid` bilan tekshirgach, bo'laklab `Unmarshal` qilish"
+      - "Decoder'da `UseNumber` yoqib, butun massivni bitta `Decode` chaqiruvida `[]any` ga o'qish"
     answer: 0
     explain: "Decoder oqimdan o'qiydi va bir vaqtda bitta element xotirada turadi. ReadFile, ReadAll va Unmarshal butun hujjatni xotiraga oladi (o'lchov: 10 ming elementda 2.4 MB ga qarshi 162 KB). UseNumber xotira hajmiga ta'sir qilmaydi."
   - q: "`type Envelope struct { Type string; Payload json.RawMessage }` ning vazifasi nima?"
     options:
-      - "Payload maydonini JSON'ga chiqarishda yashiradi"
-      - "Payload'dagi barcha raqamlarni json.Number qiladi"
-      - "Payload'ni avtomatik map[string]any ga aylantiradi"
-      - "Payload baytlari dekodlanmay saqlanadi; Type bo'yicha qaror qilib, keyin kerakli tipga alohida Unmarshal qilinadi"
+      - "Payload maydonini JSON'ga chiqarishda yashirib, faqat Go kodiga ko'rinadigan qilish"
+      - "Payload ichidagi barcha raqamlarni `json.Number` sifatida aniq saqlab qolish"
+      - "Payload'ni darhol `map[string]any` ga aylantirib, keyingi tekshiruvni osonlashtirish"
+      - "Payload'ni xom baytda saqlab, `Type` ga qarab keyin kerakli tipga o'qish"
     answer: 3
     explain: "RawMessage JSON bo'lagini xom bayt ko'rinishida ushlab turadi. Shu bilan tur (type) maydoniga qarab keyingi dekodlash tanlanadi va payload ikki marta o'tilmaydi. Yashirish uchun `json:\"-\"`, raqamlar uchun UseNumber ishlatiladi."
   - q: "Shu mashinada (Go 1.24.7, amd64) bitta kichik hujjat uchun DecodeStruct 280 B/6 alloc, DecodeMap 728 B/26 alloc berdi. Eng to'g'ri xulosa?"
     options:
-      - "map har doim 3 baravar sekin, shuning uchun hech qachon ishlatilmaydi"
-      - "Bu hujjat va sharoitda map yo'li ko'proq alloc qildi va sekinroq bo'ldi; boshqa shakldagi hujjat yoki ish yuklamasi uchun qayta o'lchash kerak, ammo tip noma'lum bo'lgandagina map mantiqli"
-      - "Alloc soni ns/op ga ta'sir qilmaydi"
-      - "Struct tezroq, chunki reflection ishlatmaydi"
+      - "map har qanday hujjatda 3 baravar sekin, shuning uchun uni hech qachon ishlatmaslik kerak"
+      - "Bu sharoitda map ko'proq alloc qildi; boshqa hujjat yoki yuklamada qayta o'lchash kerak"
+      - "Alloc soni ns/op ga ta'sir qilmaydi, shuning uchun bu o'lchovdan xulosa chiqarib bo'lmaydi"
+      - "Struct tezroq, chunki `encoding/json` struct'ga o'qishda reflection umuman ishlatmaydi"
     answer: 1
     explain: "Struct ham reflection ishlatadi (encoding/json har ikkala holatda). Farq map'ning har kalit va qiymat uchun alohida alloc qilishidan. Raqam bitta o'lchovdan chiqqan, shuning uchun mutlaq qoida emas; asosiy sabab: tipni oldindan bilsangiz struct ham aniq, ham arzon."
   - q: "10 ming elementli massivni `Unmarshal` va `Decoder` (Token/More/Decode) bilan o'qidik. Vaqt deyarli bir xil (medianlar 13.5 va 12.5 ms), xotira 2.4 MB va 162 KB. To'g'ri xulosa?"
     options:
-      - "Decoder tezroq, shuning uchun har joyda ishlating"
-      - "Unmarshal kam alloc qiladi"
-      - "Oqimli o'qishning foydasi bu yuklamada vaqtda emas, cho'qqi xotirada; vaqt bo'yicha farq o'lchov shovqini ichida"
-      - "Decoder faqat fayllar uchun ishlaydi"
+      - "Decoder tezroq, shuning uchun har qanday hajmdagi JSON uchun doim uni ishlatish kerak"
+      - "`Unmarshal` ancha kam alloc qiladi, shuning uchun xotira tejashda uni tanlash kerak"
+      - "Bu yuklamada oqimli o'qish vaqtni emas, cho'qqi xotira sarfini sezilarli tejaydi"
+      - "Decoder xotirani faqat fayldan o'qiganda tejaydi, HTTP tanasida esa foydasi bo'lmaydi"
     answer: 2
     explain: "Alloc soni ikkala holatda 10 mingdan oshadi, ya'ni asosiy ish element dekodlashda. Decoder esa butun massiv va uning []Point'ini bir vaqtda ushlamaydi. Median farqi shovqin oralig'idan katta emas edi, shuning uchun 'tezroq' demaymiz."
   - q: "`type Event struct { At time.Time `json:\"at,omitempty\"` }` ning nol qiymati JSON'ga chiqarilganda `at` maydoni qanday bo'ladi (Go 1.24)?"
     options:
-      - "Maydon umuman chiqmaydi, `omitzero` kerak emas"
-      - "At maydoni null bo'ladi"
-      - "Marshal xato qaytaradi"
-      - "Maydon `\"0001-01-01T00:00:00Z\"` bo'lib chiqadi: omitempty struct uchun ishlamaydi, `omitzero` teglanishi kerak"
+      - "Maydon umuman chiqmaydi, chunki `omitempty` nol `time.Time` ni bo'sh deb hisoblaydi"
+      - "`\"at\":null` bo'lib chiqadi, chunki nol vaqt JSON'da null qiymatga aylantiriladi"
+      - "`Marshal` xato qaytaradi, chunki nol vaqtni RFC 3339 formatida yozib bo'lmaydi"
+      - "`\"0001-01-01T00:00:00Z\"` bo'lib chiqadi: struct uchun `omitempty` emas, `omitzero`"
     answer: 3
     explain: "omitempty struct qiymatlarini hech qachon bo'sh deb hisoblamaydi, time.Time esa struct. Go 1.24 dagi `omitzero` nol qiymatni (yoki IsZero() metodi true qaytarishini) tekshiradi. Shu mashinada ikkala variantni ishga tushirib ko'rdik."
 task:

@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Servis A servis B ni HTTP orqali chaqiradi, lekin Jaeger'da ikki alohida trace ko'rinyapti. Eng ehtimoliy sabab?"
     options:
-      - "Sampling ikkala servisda 100% qo'yilgan"
-      - "Trace id juda uzun"
-      - "B servisi boshqa tilda yozilgan"
-      - "A chiquvchi so'rovga traceparent sarlavhasini qo'shmayapti (yoki B uni o'qimayapti): propagation uzilgan"
+      - "Sampling 100% bo'lgani uchun har servis o'z trace'ini ochadi"
+      - "A va B bitta trace_id'da turli span_id yaratgani uchun bo'linadi"
+      - "B boshqa tilda yozilgani uchun A ning formatini tushunmaydi"
+      - "`traceparent` yuborilmayapti yoki o'qilmayapti: zanjir uzilgan"
     answer: 3
     explain: "Trace shu sarlavha orqali ulanadi: A inject qiladi, B extract qiladi. Birining yo'qligi trace'ni ikkiga bo'ladi. Til muhim emas: W3C Trace Context standart. Odatiy sabab: so'rov context'siz yaratilgan (http.NewRequest o'rniga NewRequestWithContext kerak) yoki client instrumentatsiyalanmagan."
   - q: "`ctx, span := tracer.Start(ctx, \"store.Save\")` yozildi, lekin `span.End()` chaqirilmadi. Nima bo'ladi?"
     options:
-      - "Hech narsa, span GC tomonidan avtomatik tugatiladi"
-      - "Span ham, uning davomiyligi ham tugamagan hisoblanadi: odatda exporter'ga yuborilmaydi va trace'da yo'qoladi"
-      - "Dastur panic bilan to'xtaydi"
-      - "Span avtomatik ravishda funksiya qaytganda tugatiladi"
+      - "Span'ni GC yig'ayotganda tugatib, exporter'ga o'zi yuboradi"
+      - "Span tugamagan qoladi va odatda exporter'ga yuborilmay qoladi"
+      - "Ota span tugaganda bola span'lar ham avtomatik yuboriladi"
+      - "Funksiya qaytganda `ctx` bekor bo'lib, span o'zi tugatiladi"
     answer: 1
     explain: "End span'ni tugatilgan deb belgilaydi va uni yuborishga tayyorlaydi. Tugatilmagan span yuborilmaydi, shuning uchun uning qismi trace'da tushib qoladi. Odatiy naqsh: Start dan keyingi qatorda `defer span.End()`."
   - q: "Mini-misolda mijoz `traceparent` yubormadi. A servisi nima qildi?"
     options:
-      - "So'rovni rad etdi"
-      - "Hech qanday span ochmadi"
-      - "Yangi trace_id yaratib, trace'ni o'zi boshladi; B ga uzatilgan sarlavhada shu trace_id bor"
-      - "Faqat span_id yaratdi, trace_id bo'sh qoldi"
+      - "So'rovni 400 bilan rad etdi, chunki sarlavha majburiy"
+      - "Span ochmadi, chunki trace'ni mijoz boshlashi shart"
+      - "Yangi trace_id yaratib, uni B ga sarlavhada uzatdi"
+      - "Faqat span_id yaratib, B ga trace_id'siz uzatdi"
     answer: 2
     explain: "Chiqishda A va B yozuvlari bir xil trace_id, lekin turli span_id bilan chiqdi. Kiruvchi sarlavha bo'lmasa, birinchi servis (root) yangi trace yaratadi. Sarlavha bo'lsa (ikkinchi so'rov) shu trace_id davom ettiriladi."
   - q: "`sdktrace.ParentBased(sdktrace.TraceIDRatioBased(0.1))` sampler nimani anglatadi?"
     options:
-      - "Root span'larning 10% i ehtimol bilan tanlanadi; ota-span qaror qilgan bo'lsa, bola shu qarorga ergashadi"
-      - "Har so'rovning 10% i xatoga olib keladi"
-      - "Hamma span'lar 10 baravar sekinroq yoziladi"
-      - "Faqat xatolar sampling qilinadi"
+      - "Root'larning ~10% i tanlanadi, bola span'lar ota qaroriga ergashadi"
+      - "Har bir span, ota qaroridan qat'i nazar, 10% ehtimol oladi"
+      - "Root'lar hammasi yoziladi, bolalarning ~10% i tanlab olinadi"
+      - "Xatoli trace'lar hammasi, qolganlarining ~10% i saqlanadi"
     answer: 0
     explain: "ParentBased: ota span bor bo'lsa uning qarori (sampled/yo'q) bola tomonidan qabul qilinadi, shu tufayli trace bo'laklari butun qoladi. TraceIDRatioBased esa root uchun trace id bo'yicha deterministik nisbat tanlaydi. Bu 'head sampling': qaror trace boshida qabul qilinadi, shuning uchun xato trace'ni keyin qaytarib bo'lmaydi."
   - q: "Log yozuvlariga trace_id qo'shishdan asosiy maqsad nima?"
     options:
-      - "Log hajmini kamaytirish"
-      - "slog'ni tezlashtirish"
-      - "Loglarni shifrlash"
-      - "Trace'dagi yomon span'dan shu so'rovga tegishli log qatorlariga (va aksincha) o'tish imkonini berish"
+      - "Takroriy maydonlarni trace'ga ko'chirib, log hajmini kamaytirish"
+      - "slog yozuvlarini trace_id bo'yicha guruhlab, yozishni tezlashtirish"
+      - "Loglardagi maxfiy ma'lumotni trace_id orqali yashirib qo'yish"
+      - "Trace span'idan shu so'rovning log qatorlariga o'ta olish"
     answer: 3
     explain: "Trace so'rov qayerda va qancha vaqt sarflaganini, log esa nima bo'lganini ko'rsatadi. Umumiy trace_id ikkalasini bog'laydi. Buning uchun log context bilan chaqirilishi (InfoContext) va handler context'dan id o'qishi kerak (87-dars)."
   - q: "Span atributiga `device.id` (cheksiz qiymatli) yozish metrika label'iga yozishdan qanday farq qiladi?"
     options:
-      - "Farqi yo'q: ikkalasi ham kardinallik portlashi beradi"
-      - "Trace'larda bunday atributlar normal va foydali, chunki har span alohida saqlanadi; metrikalarda esa har qiymat yangi seriya"
-      - "Span atributlari faqat son qabul qiladi"
-      - "Trace tizimlari atributlarni umuman saqlamaydi"
+      - "Farqi yo'q: ikkalasida ham har yangi qiymat yangi time series ochadi"
+      - "Trace'da bu normal va foydali, metrikada esa har qiymat yangi seriya"
+      - "Span atributida xavfliroq: har qiymat uchun alohida trace indeks ochiladi"
+      - "Trace tizimi bunday atributni tashlaydi, metrika esa uni jamlab saqlaydi"
     answer: 1
     explain: "Metrika agregat bo'lib, har label kombinatsiyasi seriya (88-dars). Trace esa alohida so'rovlarni saqlaydi, shuning uchun yuqori kardinalli atribut (device id, order id) qidiruv uchun aynan kerak. Chegara: maxfiy ma'lumotni atributga yozmang va span hajmini cheklang."
 task:

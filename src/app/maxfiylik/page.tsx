@@ -15,7 +15,8 @@ const SECTIONS = [
   {
     title: "Brauzeringizda saqlanadiganlar",
     body: [
-      "Progress (o'tilgan darslar, test natijalari), mashqlarga yozgan kodingiz, tanlangan mavzu (Tizim, Yorug', Qorong'i) va anonim qurilma identifikatori (tasodifiy UUID) brauzerning localStorage'ida turadi. Bular serverga progress sifatida yuborilmaydi va brauzer ma'lumotlarini tozalasangiz o'chadi.",
+      "Progress (o'tilgan darslar, test natijalari, topshiriq javoblari, mashqlarga yozgan kodingiz) faqat \"Progressni saqlash\" yoqilgan bo'lsa yoziladi. O'chirsangiz, saqlangan progress brauzerdan o'chiriladi.",
+      "Saqlash yoqilgan bo'lsa progress, shuningdek tanlangan mavzu (Tizim, Yorug', Qorong'i) va anonim qurilma identifikatori (tasodifiy UUID) brauzerning localStorage'ida turadi. Bular serverga progress sifatida yuborilmaydi va brauzer ma'lumotlarini tozalasangiz o'chadi.",
       "Qurilma identifikatori faqat bitta qurilma bitta darsga bitta baho berishi uchun kerak.",
     ],
   },
@@ -29,7 +30,7 @@ const SECTIONS = [
   {
     title: "Kod qayerda bajariladi",
     body: [
-      "Darslardagi kodni ishga tushirganingizda u serverimizga yuborilmaydi: Python, SQL, JavaScript, TypeScript va C brauzerning o'zida bajariladi. Python, SQL va C ishga tushirish komponentlari jsDelivr CDN'dan yuklanadi, shuning uchun bu so'rovlar CDN'ga ko'rinadi.",
+      "Darslardagi kodni ishga tushirganingizda u serverimizga yuborilmaydi: Python, SQL, PostgreSQL, JavaScript, TypeScript va C brauzerning o'zida bajariladi. Python, SQL, PostgreSQL va C ishga tushirish komponentlari jsDelivr CDN'dan yuklanadi, shuning uchun bu so'rovlar CDN'ga ko'rinadi.",
       "Go istisno: Go kodini ishga tushirsangiz, u saytimiz orqali rasmiy Go Playground'ga (go.dev) yuboriladi va u yerda bajariladi. Kod saqlanmaydi, lekin go.dev uni ko'radi. Soatiga so'rovlar soni cheklangan.",
     ],
   },
@@ -49,7 +50,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHeader title="Maxfiylik">
-        {SITE.name} qanday ma&apos;lumotlarni qayerda saqlashi. Oxirgi yangilanish: 2026-11-03.
+        {SITE.name} qanday ma&apos;lumotlarni qayerda saqlashi. Oxirgi yangilanish: 2026-12-15.
       </PageHeader>
       <div className="mx-auto max-w-3xl px-4 pt-2 pb-24">
         <div className="mt-10 space-y-10">

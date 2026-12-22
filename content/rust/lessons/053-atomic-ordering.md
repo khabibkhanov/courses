@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Nega `let v = c.load(Ordering::SeqCst); c.store(v + 1, Ordering::SeqCst);` hisoblagichni xavfsiz oshirmaydi?"
     options:
-      - "SeqCst yetarli kuchli emas"
-      - "load va store alohida atomic amallar; ular orasida boshqa thread qiymatni o'zgartirishi mumkin va yangilanish yo'qoladi. fetch_add bitta bo'linmas amal"
-      - "AtomicUsize + 1 qo'llab-quvvatlamaydi"
-      - "Rust bunday kodni kompilyatsiya qilmaydi"
+      - "SeqCst ham yetarli emas, buning uchun undan kuchliroq ordering kerak"
+      - "load va store orasiga boshqa thread kirsa, yangilanish yo'qoladi"
+      - "AtomicUsize'dan o'qilgan qiymatga `+ 1` qo'shish qo'llab-quvvatlanmaydi"
+      - "Rust bitta atomic'ga ketma-ket load va store yozishni kompilyatsiya qilmaydi"
     answer: 1
-    explain: "Har bir atomic amal alohida bo'linmas, lekin ketma-ket ikki amal birgalikda bo'linmas emas. Ikki thread bir xil qiymatni o'qib, ikkalasi ham v+1 yozishi mumkin va bir oshirish yo'qoladi. Bu data race emas (UB yo'q), balki mantiqiy race condition. Ordering kuchi buni tuzatmaydi: fetch_add yoki compare_exchange kerak."
+    explain: "Har bir atomic amal alohida bo'linmas, lekin ketma-ket ikki amal birgalikda bo'linmas emas. Ikki thread bir xil qiymatni o'qib, ikkalasi ham v+1 yozishi mumkin va bir oshirish yo'qoladi. Bu data race emas (UB yo'q), balki mantiqiy race condition. Ordering kuchi buni tuzatmaydi: bitta bo'linmas fetch_add yoki compare_exchange kerak."
   - q: "Quyidagi umumiy ID generatori uchun qaysi ordering yetarli? `static NEXT: AtomicU64 = ...; fn id() -> u64 { NEXT.fetch_add(1, ???) }` Boshqa ma'lumot ID bilan birga ulashilmaydi."
     options:
-      - "Relaxed: faqat atomiklik va bu o'zgaruvchining modifikatsiya tartibi kerak, boshqa xotira bilan tartiblash shart emas"
-      - "Release"
-      - "Consume"
-      - "Faqat SeqCst ishlaydi"
+      - "Relaxed: bu yerda atomiklikning o'zi yetarli"
+      - "Release: ID'lar takrorlanmasligi uchun shart"
+      - "Consume: ID qiymatga bog'liqlikni saqlab beradi"
+      - "SeqCst: undan zaifida ID takrorlanishi mumkin"
     answer: 0
-    explain: "Relaxed har bir fetch_add bo'linmasligini va hamma thread'lar bir xil modifikatsiya tartibini ko'rishini kafolatlaydi, noyob ID'lar uchun shu yetadi. Release faqat store uchun mazmunli (RMW'da AcqRel). Consume Rust'da mavjud emas. SeqCst ishlaydi, lekin ortiqcha."
+    explain: "Relaxed har bir fetch_add bo'linmasligini va hamma thread'lar shu o'zgaruvchining bir xil modifikatsiya tartibini ko'rishini kafolatlaydi, noyob ID'lar uchun shu yetadi: boshqa xotirani tartiblash shart emas. Release noyoblik uchun hech narsa qo'shmaydi (u boshqa ma'lumotni e'lon qilish uchun). Consume Rust'da mavjud emas. SeqCst ishlaydi, lekin ortiqcha."
   - q: "Producer `DATA.store(42, Relaxed); READY.store(true, Release);` bajaradi. Consumer `while !READY.load(Acquire) {}; DATA.load(Relaxed)`. Consumer nima ko'radi va nega?"
     options:
-      - "0 yoki 42: Relaxed tartiblamaydi"
-      - "Har doim 42: Acquire-load Release-store'ni ko'rgach, Release'dan oldingi yozuvlar (DATA) ko'rinadi (happens-before)"
-      - "Kompilyatsiya xatosi: ikki xil ordering aralashtirib bo'lmaydi"
-      - "42 faqat READY SeqCst bo'lsa"
+      - "0 yoki 42: DATA amallari Relaxed bo'lgani uchun tartib kafolatlanmaydi"
+      - "42: Release'dan oldingi yozuvlar Acquire'dan so'ng ko'rinadi (happens-before)"
+      - "Kompilyatsiya xatosi: ikki xil ordering'ni aralashtirib bo'lmaydi"
+      - "42 faqat READY SeqCst bo'lsa, Release/Acquire bilan 0 ham chiqishi mumkin"
     answer: 1
     explain: "Release/Acquire juftligi happens-before hosil qiladi: Acquire load true'ni ko'rsa, store'dan oldingi barcha yozuvlar ko'rinadi, shu jumladan Relaxed DATA. Ordering'lar aralashtirilishi mumkin va kerak. SeqCst shart emas."
   - q: "`counter.load(Ordering::Release)` yozsangiz nima bo'ladi?"
     options:
-      - "Eng kuchli ordering, ishlaydi"
-      - "Release load uchun Acquire'ga tushiriladi"
-      - "Rust 1.100 da deny-by-default lint (invalid_atomic_ordering) kompilyatsiyani to'xtatadi; qiymat o'zgaruvchan bo'lsa runtime'da panic ham mumkin"
-      - "Hech narsa, e'tiborsiz qoldiriladi"
+      - "Bu eng kuchli ordering hisoblanadi, shuning uchun load xatosiz ishlayveradi"
+      - "Compiler load uchun Release'ni jimgina Acquire'ga almashtirib qo'yadi"
+      - "`invalid_atomic_ordering` lint kompilyatsiyani xato bilan to'xtatadi"
+      - "Hech narsa bo'lmaydi: load uchun ordering argumenti e'tiborsiz qoladi"
     answer: 2
-    explain: "Load uchun faqat Relaxed, Acquire, SeqCst; store uchun Relaxed, Release, SeqCst; RMW uchun hammasi. Noto'g'ri variant hujjatda panic bilan belgilangan va literal bo'lsa invalid_atomic_ordering lint xato beradi: 'atomic loads cannot have Release or AcqRel ordering'."
+    explain: "Load uchun faqat Relaxed, Acquire, SeqCst; store uchun Relaxed, Release, SeqCst; RMW uchun hammasi. Noto'g'ri variant hujjatda panic bilan belgilangan va literal bo'lsa deny-by-default invalid_atomic_ordering lint xato beradi: 'atomic loads cannot have Release or AcqRel ordering'. Ordering o'zgaruvchi orqali berilsa, runtime'da panic bo'lishi mumkin."
   - q: "Qaysi holatda `compare_exchange` tsikli (yoki try_update) `fetch_add` o'rniga zarur?"
     options:
-      - "Qiymatni 1 ga oshirish kerak bo'lganda"
-      - "Hisoblagich AtomicUsize bo'lganda"
-      - "Yangi qiymat eski qiymatga murakkab shartga bog'liq (masalan, chegarani oshirmaslik) va fetch_* bunday hisobni bitta amalda bajara olmaydi"
-      - "Hech qachon, fetch_add har doim yetarli"
+      - "Qiymatni 1 ga oshirish kerak bo'lib, uni ko'p thread bir vaqtda bajarganda"
+      - "Hisoblagich AtomicUsize bo'lganda, chunki unda `fetch_add` mavjud emas"
+      - "Yangi qiymat eskisiga qarab, chegara kabi shart bilan hisoblanganda kerak bo'ladi"
+      - "Bunday holat yo'q: `fetch_add` har qanday yangilanishni ifodalay oladi"
     answer: 2
     explain: "compare_exchange 'agar hozir X bo'lsa Y qilib qo'y' amalini bo'linmas bajaradi: o'qigan qiymat bo'yicha ixtiyoriy hisob qilib, faqat o'zgarmagan bo'lsa yozasiz, o'zgargan bo'lsa qayta urinasiz. Chegarali hisoblagich, bir martalik da'vo va holat mashinalari shunday quriladi. Oddiy oshirish uchun fetch_add soddaroq va tezroq."
   - q: "Servisda har so'rovda ikkita maydon (so'rovlar soni va oxirgi xato matni) birgalikda yangilanishi kerak. Qaysi yondashuv to'g'ri?"
     options:
-      - "Ikkita atomic: soni uchun AtomicU64, matn uchun AtomicPtr, ikkalasi Relaxed"
-      - "Ikkita atomic, ikkalasi ham SeqCst, shunda ular birga yangilanadi"
-      - "Atomic'lar bu yerda ishlamaydi, Mutex ham ishlamaydi"
-      - "Mutex<Stats>: bir nechta maydonning izchilligi (invariant) bitta lock ostida saqlanadi, alohida atomic'lar esa birgalikda bo'linmas yangilanmaydi"
+      - "AtomicU64 va AtomicPtr, ikkalasi Relaxed: bitta funksiyada yozilsa yetadi"
+      - "Ikkita atomic, ikkalasi SeqCst: shunda ikkala maydon birga yangilanadi"
+      - "Atomic ham, Mutex ham yaramaydi: matnni thread'lar orasida ulashib bo'lmaydi"
+      - "Mutex<Stats>: ikkala maydon bitta lock ostida birga, izchil yangilanadi"
     answer: 3
     explain: "Har bir atomic o'zi bo'linmas, lekin ikki atomic birgalikda emas: reader soni yangilangan, matn eski holatni ko'rishi mumkin, SeqCst ham buni o'zgartirmaydi. Bir nechta maydon bog'liq bo'lsa Mutex (yoki RwLock) bilan himoyalang. Atomic'lar yakka qiymatlar (hisoblagich, bayroq) uchun."
 task:

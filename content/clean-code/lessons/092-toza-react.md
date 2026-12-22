@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Komponentda `const [filtered, setFiltered] = useState([])` va `useEffect(() => setFiltered(trips.filter(...)), [trips, query])` bor. Asosiy muammo nima?"
     options:
-      - "useEffect dependency massivi noto'g'ri"
-      - "Derived qiymat state'da saqlanmoqda: u ortiqcha render beradi va bir lahza eskirgan qiymat ko'rsatadi, render paytida hisoblash yetarli"
-      - "filter metodi sekin, useMemo kerak"
-      - "useState'ga boshlang'ich qiymat noto'g'ri berilgan"
+      - "`useEffect` dependency massivi noto'g'ri: `filtered` ham unga qo'shilishi kerak"
+      - "Derived qiymat state'da turibdi: uni render paytida hisoblashning o'zi yetarli"
+      - "`filter` har renderda sekin ishlaydi, shuning uchun uni `useCallback`ga olish kerak"
+      - "`useState([])` noto'g'ri: boshlang'ich qiymatga `trips` berilsa, muammo yo'qoladi"
     answer: 1
     explain: "react.dev bo'yicha props yoki state'dan hisoblab bo'ladigan narsa state emas. Effekt bilan sinxronlash avval eski qiymat bilan render, keyin yana bir render beradi. useMemo faqat hisoblash haqiqatan sekin bo'lsa kerak."
   - q: "`isSending` va `isSent` degan ikkita boolean state bor. React hujjati nimani tavsiya qiladi?"
     options:
-      - "Ularni bitta obyektga birlashtirish: { isSending, isSent }"
-      - "useReducer'ga o'tkazish"
-      - "Ikkalasini ham saqlab, useEffect bilan bir-biriga moslash"
-      - "Faqat to'g'ri qiymatlarni qabul qiladigan bitta status: 'typing' | 'sending' | 'sent'"
+      - "Ikkalasini bitta `{ isSending, isSent }` obyektli state'ga birlashtirish"
+      - "Ikkala boolean'ni `useReducer`ga ko'chirib, alohida maydonlar qilib saqlash"
+      - "Ikkalasini saqlab, `useEffect` yordamida bir-biriga moslab turish"
+      - "Faqat to'g'ri qiymatlarni qabul qiladigan bitta `status` state ishlatish"
     answer: 3
     explain: "Ikki boolean bir vaqtda true bo'lishi mumkin, bu imkonsiz holat. Bitta status o'zgaruvchisi qarama-qarshilikni yo'qotadi. Obyektga birlashtirish qarama-qarshilikni saqlab qoladi."
   - q: "Foydalanuvchi profil sahifasida boshqa mashinaga o'tganda (vehicleId o'zgarganda) formadagi barcha local state tozalanishi kerak. Eng toza yo'l?"
@@ -38,26 +38,26 @@ quiz:
     explain: "key o'zgarganda React komponentni yangi instance sifatida yaratadi va uning hamda bolalarining state'ini tozalaydi. Effekt bilan reset avval eski state bilan render qiladi va yangi state qo'shilganda unutilishi oson."
   - q: "Savatga mahsulot qo'shilganda bildirishnoma ko'rsatish kerak. Kod `useEffect(() => { if (product.isInCart) showToast(); }, [product])` ko'rinishida. Nima noto'g'ri?"
     options:
-      - "Hech narsa, bu standart yondashuv"
-      - "showToast asinxron bo'lishi kerak"
-      - "Bu foydalanuvchi harakatiga javob, u event handler'da bo'lishi kerak: effekt sahifa qayta yuklanganda ham bildirishnoma chiqaradi"
-      - "Dependency massivida product.isInCart bo'lishi kerak"
+      - "Hech narsa: prop o'zgarishiga effekt bilan javob berish standart yondashuv"
+      - "`showToast` asinxron emas: effekt ichida uni `await` bilan chaqirish kerak"
+      - "Bu foydalanuvchi harakatiga javob, shuning uchun u event handler'da bo'lishi kerak"
+      - "Dependency massivida `product` o'rniga `product.isInCart` turishi kerak, xolos"
     answer: 2
     explain: "react.dev'ning savoli: kod nega ishlayapti? Foydalanuvchi bosgani uchun bo'lsa - event handler. Komponent ko'rsatilgani uchun bo'lsa - effekt. Effektdagi versiya savatda mahsulot bor sahifani har ochishda toast ko'rsatadi."
   - q: "Effekt ichida `fetchTrips(query).then(setTrips)` qilinadi. Foydalanuvchi tez yozganda eski javob yangisini bosib ketadi. To'g'ri tuzatish?"
     options:
-      - "Debounce qo'shish, bu muammoni butunlay hal qiladi"
-      - "Cleanup funksiyasida ignore flag'ini o'rnatish va eski javobni e'tiborsiz qoldirish (yoki AbortController)"
-      - "fetch'ni useMemo ichiga olish"
-      - "setTrips'ni setTimeout bilan kechiktirish"
+      - "Debounce qo'shish: so'rovlar siyraklashgach, javoblar tartibi ham kafolatlanadi"
+      - "Cleanup'da ignore flag o'rnatib (yoki `AbortController` bilan) eskisini tashlash"
+      - "`fetchTrips`ni `useMemo` ichiga olib, bir xil `query` uchun so'rov natijasini keshlash"
+      - "`setTrips`ni `setTimeout` bilan kechiktirib, yangi javob ulgurishini kutish"
     answer: 1
     explain: "Javoblar har qanday tartibda kelishi mumkin. Cleanup'da ignore = true qilish faqat oxirgi so'rov natijasini qabul qiladi. Debounce ehtimolni kamaytiradi, lekin race condition'ni yo'qotmaydi."
   - q: "Thinking in React bo'yicha qaysi narsa state EMAS?"
     options:
-      - "Qidiruv maydonidagi matn"
-      - "\"Faqat faol mashinalar\" checkbox'i"
-      - "Ochiq modal oynaning id'si"
-      - "Mashinalar ro'yxati va filtr matnidan hisoblangan ko'rinadigan mashinalar soni"
+      - "Qidiruv maydoniga foydalanuvchi yozgan filtr matni"
+      - "\"Faqat faol mashinalar\" checkbox'ining belgisi"
+      - "Hozir ochiq turgan modal oynaning tanlangan `id`si"
+      - "Filtrdan o'tib ko'rinadigan mashinalar soni"
     answer: 3
     explain: "Uchta savol: vaqt bilan o'zgarmaydimi, props orqali keladimi, mavjud state/props'dan hisoblash mumkinmi. Ko'rinadigan mashinalar soni hisoblanadi, demak u state emas. Qolgan uchtasi foydalanuvchi harakati bilan o'zgaradi va hisoblanmaydi."
 task:

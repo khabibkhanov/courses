@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Loyihada `UserService.fetchById`, `VehicleService.getById`, `TripService.retrieveById` metodlari bor va hammasi bir xil ish qiladi. Martin buni qanday baholaydi?"
     options:
-      - "Normal, chunki har bir servis alohida jamoa tomonidan yozilgan"
-      - "Bitta tushuncha uchun uch xil so'z: o'quvchi ular orasida farq bormi, deb tekshirishi kerak; bitta so'zni tanlab, hamma joyda ishlatish kerak"
-      - "Faqat `get` noto'g'ri, qolganlari yaxshi"
-      - "Bu faqat estetik masala"
+      - "Normal holat: har bir servis mustaqil modul bo'lgani uchun o'z so'z boyligiga ega bo'lishi mumkin"
+      - "Bitta tushunchaga uch xil so'z: o'quvchi ularda farq bormi, deb tekshirishga majbur"
+      - "Faqat `getById` to'g'ri, chunki `get` TypeScript tili standartida majburiy qilib belgilangan"
+      - "Bu faqat estetik masala: parametr va natija tiplari bir xil bo'lsa, o'quvchi farqni qidirmaydi"
     answer: 1
     explain: "Martin \"Pick One Word per Concept\" qoidasida aynan fetch, retrieve, get misolini keltiradi. Har xil so'z farq borligi haqida signal beradi va o'quvchi bu signalni tekshirishga majbur."
   - q: "Loyihada `add` metodlari ikki qiymatni qo'shib yangi qiymat qaytaradi. Endi kolleksiyaga element qo'shuvchi metod kerak. Martinning \"Don't Pun\" qoidasiga ko'ra nima qilish kerak?"
     options:
-      - "Uni ham `add` deb atash, chunki izchillik muhim"
-      - "Uni `addNew` deb atash"
-      - "Boshqa so'z tanlash, masalan `insert` yoki `append`, chunki semantika boshqa: bitta so'zni ikki ma'noda ishlatish o'yin so'z (pun)"
-      - "Eski `add` metodlarini o'chirish"
+      - "Uni ham `add` deb atash, chunki izchillik bo'yicha qo'shishga oid metodlarning hammasi bir xil nomlanadi"
+      - "Uni `addNew` deb atash, shunda mavjud `add` so'zi saqlanadi va yangi element qo'shilishi ham bildiriladi"
+      - "`insert` yoki `append` kabi boshqa so'z tanlash: semantika boshqa, bitta so'zni ikki ma'noda ishlatish pun"
+      - "Mavjud `add` metodlarini o'chirib, qo'shish amalini har bir chaqiruv joyiga qo'lda yozib chiqish"
     answer: 2
     explain: "Martin aynan shu misolni keltiradi: izchillik deb bitta so'zni boshqa semantika uchun ishlatish xato. Bir so'z - bir tushuncha qoidasining ikkinchi tomoni: bir tushuncha - bir so'z va bir so'z - bir tushuncha."
   - q: "Ousterhout izchil nomlash uchun qaysi talablarni qo'yadi?"
     options:
-      - "Har doim bir xil nomni bir xil maqsadda ishlatish, shu nomni boshqa maqsadda ishlatmaslik va maqsad yetarlicha tor bo'lishi, ya'ni shu nomli barcha o'zgaruvchilar bir xil xatti-harakatga ega bo'lishi"
-      - "Faqat qisqa nomlar ishlatish"
-      - "Har bir modulda o'z nomlash uslubi"
-      - "Faqat linter qoidalari"
+      - "Bir maqsadga bir nom, u nomni boshqa maqsadga ishlatmaslik va maqsadni yetarlicha tor qilish"
+      - "Qisqa nomlarni tanlash, takrorlanadigan qisqartmalar ro'yxatini tuzib, hamma joyda shularni qo'llash"
+      - "Har bir modulga o'z nomlash uslubini berish va uni modul ichida qat'iy saqlab, tashqariga chiqarmaslik"
+      - "Nomlashni to'liq linter qoidalariga topshirish, chunki izchillikni inson emas, vosita ta'minlashi kerak"
     answer: 0
     explain: "Ousterhout izchillikni uch qismga ajratadi. Uchinchisi nozik: agar `block` nomi ham fizik, ham mantiqiy blokka ishlatilsa, maqsad juda keng va nom izchil bo'lsa ham noaniq."
   - q: "Yangi xodim kodda `findX` va `getX` metodlarini ko'radi. Jamoada `find*` null qaytarishi mumkin, `get*` esa topmasa exception otadi degan konvensiya bor, lekin u hech qayerda yozilmagan. Asosiy xavf nima?"
     options:
-      - "Konvensiya juda murakkab"
-      - "`find` va `get` so'zlari inglizcha emas"
-      - "Hech qanday xavf yo'q"
-      - "Yozilmagan konvensiya faqat eski xodimlarda yashaydi: yangi xodim uni bilmaydi, buzadi va konvensiya asta-sekin yo'qoladi"
+      - "Konvensiya juda murakkab: ikki prefiksning farqini tushunish yangi xodimdan ko'p vaqt talab qiladi"
+      - "`find` va `get` inglizchada sinonim, shuning uchun bunday konvensiyani yozib qo'yish ham uni qutqarmaydi"
+      - "Xavf yo'q: tajribali dasturchi mavjud kodni o'qib, bu farqni o'zi tez va xatosiz ilg'ab oladi"
+      - "Yozilmagan konvensiya eski xodimlardagina yashaydi: yangisi uni buzadi va u yo'qoladi"
     answer: 3
     explain: "McConnell konvensiyalarni yozib qo'yish va hujjatlashtirishni tavsiya qiladi. Yozilmagan konvensiya mavjud kodni o'qishda yordam beradi, lekin yangi kodda saqlanmaydi."
   - q: "Mavjud loyiha `snake_case` fayl nomlaridan foydalanadi, siz esa `kebab-case` ni afzal ko'rasiz. Yangi modul yozyapsiz. Ousterhout'ning izchillik haqidagi maslahatiga ko'ra nima qilish kerak?"
     options:
-      - "Yangi modulda o'z afzal ko'rgan uslubingizni ishlatish"
-      - "Mavjud konvensiyaga amal qilish: \"yaxshiroq g'oya\" ikki konvensiya aralashuvidan kelib chiqadigan zararni kamdan-kam qoplaydi"
-      - "Butun loyihani darhol kebab-case'ga o'tkazish"
-      - "Fayl nomlarini aralash qoldirish"
+      - "Yangi modulda `kebab-case` ishlatish, chunki yaxshiroq uslub yangi koddan boshlab tarqalishi kerak"
+      - "Mavjud konvensiyaga amal qilish: ikki uslub aralashuvi zararini afzallik kam qoplaydi"
+      - "Butun loyihani shu PR'ning o'zida `kebab-case` ga o'tkazib, keyin yangi modulni qo'shish"
+      - "Har bir fayl uchun muallif o'ziga qulay uslubni tanlashiga ruxsat berib, aralash qoldirish"
     answer: 1
     explain: "Ousterhout mavjud konvensiyalarni o'zgartirmaslikni maslahat beradi: yangi yondashuv shunchalik yaxshi bo'lishi kerakki, nomuvofiqlik narxini qoplasin. Bu kamdan-kam holat."
 task:

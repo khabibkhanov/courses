@@ -3,7 +3,7 @@
   "questions": [
     {
       "q": "Algoritm n = 10^6 kirishda n^2 qadam bajaradi, kompyuter sekundiga 10^9 amal bajaradi. Taxminan qancha vaqt ketadi?",
-      "options": ["1 ms", "1 soniya", "Taxminan 17 daqiqa", "Taxminan 12 kun"],
+      "options": ["Taxminan 1 millisekund", "Taxminan 1 soniya", "Taxminan 17 daqiqa", "Taxminan 12 kun"],
       "answer": 2,
       "why": "(10^6)^2 = 10^12 qadam, 10^12 / 10^9 = 1000 soniya, bu taxminan 16.7 daqiqa."
     },
@@ -21,20 +21,20 @@
     {
       "q": "Talaba: \"Big O - bu eng yomon holat, Omega - eng yaxshi holat\". Qaysi izoh to'g'ri?",
       "options": [
-        "To'g'ri, bu ta'rifning o'zi",
-        "Faqat saralash algoritmlari uchun to'g'ri",
-        "Noto'g'ri: Theta eng yomon holatni bildiradi",
-        "Noto'g'ri: holat qaysi kirish ekanini tanlaydi, O va Omega esa shu holat funksiyasining yuqori va quyi chegarasi; masalan, eng yaxshi holat ham O bilan yozilishi mumkin"
+        "To'g'ri: O va Omega ta'rifan eng yomon va eng yaxshi holat belgilaridir",
+        "Faqat saralash algoritmlari uchun to'g'ri, qolganlarida belgilar almashadi",
+        "Noto'g'ri: eng yomon holatni O emas, aynan Theta belgisining o'zi bildiradi",
+        "Noto'g'ri: holat va chegara mustaqil, biri ikkinchisini belgilamaydi"
       ],
       "answer": 3,
-      "why": "Holat (best, worst, average) bitta funksiya beradi, O, Omega, Theta esa istalgan funksiya haqidagi bayon. Ular mustaqil tushunchalar."
+      "why": "Holat (best, worst, average) bitta funksiya beradi, O, Omega, Theta esa istalgan funksiya haqidagi bayon. Ular mustaqil tushunchalar: masalan, eng yaxshi holat ham O bilan yozilishi mumkin."
     },
     {
       "q": "Funksiya birinchi takror topilishi bilan to'xtaydi: eng yaxshi holatda 1 ta, eng yomon holatda n(n-1)/2 ta solishtirish. Qaysi bayon NOTO'G'RI?",
       "options": [
-        "Algoritm (barcha kirishlar uchun) Theta(n^2)",
+        "Algoritm Theta(n^2)",
         "Eng yomon holat Theta(n^2)",
-        "Algoritm O(n^2)",
+        "Algoritm O(n^2) dir",
         "Eng yaxshi holat Theta(1)"
       ],
       "answer": 0,
@@ -61,10 +61,10 @@
     {
       "q": "Nima uchun log2 n va log10 n ni bitta sinf Theta(log n) deb yozamiz, 2^n va 3^n ni esa yo'q?",
       "options": [
-        "log2 n = log10 n / log10 2, farq konstanta ko'paytuvchi; 3^n / 2^n = 1.5^n esa cheksiz o'sadi",
-        "Logarifmlar doim kichik, shuning uchun farqi ahamiyatsiz",
-        "Kelishuv bo'yicha: matematik sababi yo'q",
-        "2^n va 3^n ham bitta sinf, faqat yozuv har xil"
+        "Logarifmlar konstanta ko'paytuvchiga farq qiladi, 3^n / 2^n esa cheksiz o'sadi",
+        "Logarifmlar juda sekin o'sadi, shuning uchun ular orasidagi farq ahamiyatsiz",
+        "Bu shunchaki yozuv kelishuvi bo'lib, uning ortida matematik sabab yo'q",
+        "Aslida 2^n va 3^n ham bitta sinf: asoslari faqat konstantaga farq qiladi"
       ],
       "answer": 0,
       "why": "Asos almashtirish formulasi logarifmlarni konstantaga ko'paytiradi, c uni yutadi. Darajalar nisbati esa n ga bog'liq va hech qanday c ostida qolmaydi."
@@ -74,8 +74,8 @@
       "options": [
         "1000 baravar katta n",
         "Taxminan 31.6 baravar katta n",
-        "Atigi taxminan 10 ta element ko'proq",
-        "Ikki baravar katta n"
+        "n atigi 10 taga ko'proq",
+        "Taxminan ikki baravar katta n"
       ],
       "answer": 2,
       "why": "2^(n + k) = 1000 x 2^n bo'lishi uchun 2^k = 1000, ya'ni k = log2 1000, taxminan 10. 31.6 = sqrt(1000) javobi n^2 algoritmga tegishli."
@@ -85,8 +85,8 @@
       "options": [
         "A: Theta(n^2) vaqt, Theta(n) xotira; B: Theta(n) vaqt, Theta(1) xotira",
         "A: Theta(n^2) vaqt, Theta(1) xotira; B: o'rtacha Theta(n) vaqt, Theta(n) xotira",
-        "Ikkalasi ham Theta(n) vaqt, farq faqat xotirada",
-        "B tezroq va xotirani ham kamroq ishlatadi"
+        "A va B: ikkalasi ham Theta(n) vaqt; A: Theta(1) xotira, B: Theta(n) xotira",
+        "A: Theta(n^2) vaqt, Theta(n^2) xotira; B: o'rtacha Theta(n) vaqt, Theta(1) xotira"
       ],
       "answer": 1,
       "why": "Juftlar usuli faqat bir nechta indeks saqlaydi. Set usuli n tagacha elementni saqlaydi: xotira evaziga vaqt yutiladi (time-space trade-off)."

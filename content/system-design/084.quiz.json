@@ -4,10 +4,10 @@
     {
       "q": "Foydalanuvchi autentifikatsiyadan va rol tekshiruvidan o'tdi, lekin URL dagi tenant parametrini o'zgartirib boshqa mijoz ma'lumotini ko'rdi. Qaysi qatlam yetishmayapti?",
       "options": [
-        "Autentifikatsiya",
-        "TLS shifrlash",
-        "Tenant izolyatsiyasi: tenant ID tasdiqlangan tokendan olinishi va har bir resursda majburiy qo'llanishi",
-        "Rate limiting"
+        "Autentifikatsiya: foydalanuvchi shaxsi yetarlicha tekshirilmagan",
+        "TLS shifrlash: URL dagi parametrlar yo'lda o'zgartirib yuborilgan",
+        "Tenant izolyatsiyasi: tokendagi tenant ID majburiy qo'llanmagan",
+        "Rate limiting: foydalanuvchi tenant parametrini ko'p marta sinab ko'rgan"
       ],
       "answer": 2,
       "why": "AWS qo'llanmasi ta'kidlaganidek, authN va authZ dan o'tgan foydalanuvchi ham izolyatsiya bo'lmasa boshqa tenantga kira oladi. Tenant ID klientdan olinmaydi."
@@ -15,10 +15,10 @@
     {
       "q": "Ilova PgBouncer transaction pooling orqali ulanadi va har so'rov boshida session darajasida SET app.tenant_id = 'acme' bajaradi. Qanday xavf bor?",
       "options": [
-        "Keyingi tranzaksiya boshqa klientning server ulanishida bajarilib, eski tenant qiymatini ko'rishi mumkin - tenantlararo sizish",
-        "Hech qanday, SET har doim ishlaydi",
-        "PgBouncer so'rovni sekinlashtiradi",
-        "RLS o'chib qoladi"
+        "Keyingi tranzaksiya boshqa klientning eski tenant qiymatini ko'rishi mumkin",
+        "Xavf yo'q, chunki session SET faqat shu klientning o'ziga bog'lanib qoladi",
+        "PgBouncer SET buyrug'ini har so'rovda qayta bajarib, so'rovni sekinlashtiradi",
+        "Session SET pooling rejimida jadvaldagi RLS ni butunlay o'chirib qo'yadi"
       ],
       "answer": 0,
       "why": "Transaction pooling da server ulanishi tranzaksiyalar orasida almashadi va session SET qo'llab-quvvatlanmaydi. Tranzaksiya ichida SET LOCAL yoki set_config(..., true) ishlatiladi."
@@ -26,10 +26,10 @@
     {
       "q": "Jadvalga RLS policy qo'yildi, lekin testda ilova barcha tenantlarning qatorlarini ko'rmoqda. Eng ehtimolli sabab?",
       "options": [
-        "Policy da WITH CHECK yo'q",
-        "current_setting NULL qaytarmoqda",
-        "Indeks yo'q",
-        "Ilova jadval egasi rolida ulangan va FORCE ROW LEVEL SECURITY o'rnatilmagan"
+        "Policy da WITH CHECK yozilmagani uchun SELECT hamma qatorni qaytaradi",
+        "`current_setting` NULL qaytargani uchun policy barcha qatorlarni o'tkazadi",
+        "tenant_id ustunida indeks yo'qligi sababli policy so'rovga qo'llanmaydi",
+        "Ilova jadval egasi rolida ulangan, FORCE ROW LEVEL SECURITY esa o'rnatilmagan"
       ],
       "answer": 3,
       "why": "Jadval egasi FORCE bo'lmasa RLS ni chetlab o'tadi. NULL qiymat esa aksincha hech qanday qatorni ko'rsatmaydi."
@@ -37,10 +37,10 @@
     {
       "q": "200 tenant, har biriga silo oyiga 250 dollar. 150 tasi kichik va resursning 5 foizini ham ishlatmaydi. Silo uchun oylik narx va asosiy xulosa?",
       "options": [
-        "5 000 dollar - silo arzon",
-        "50 000 dollar - ko'p resurs bo'sh turadi, kichik tenantlar uchun pool ancha arzon",
-        "12 500 dollar - farqi yo'q",
-        "250 dollar - bitta silo yetarli"
+        "5 000 dollar, shuning uchun silo arzon va uni hammaga berish mumkin",
+        "50 000 dollar, kichik tenantlar uchun pool ancha arzon",
+        "12 500 dollar, pool bilan narxda deyarli farq bo'lmaydi",
+        "250 dollar, chunki barcha tenantlarga bitta silo yetarli"
       ],
       "answer": 1,
       "why": "200 x 250 = 50 000 dollar. Pool yuklamaga proporsional masshtablanadi, shuning uchun SaaS odatda pool bilan boshlab, silo ni yuqori tier ga beradi."
@@ -48,10 +48,10 @@
     {
       "q": "8 ta worker, har mijozga 2 tasi. Oddiy sharding bilan shuffle sharding da bitta zaharli mijoz ta'sir qiladigan ulush qanday farq qiladi?",
       "options": [
-        "Ikkalasida ham 25%",
-        "Oddiyda 25% (4 shard), shuffle da taxminan 1/28 - har mijozga noyob juftlik",
-        "Oddiyda 12.5%, shuffle da 50%",
-        "Shuffle sharding faqat DNS uchun ishlaydi"
+        "Ikkalasida ham 25%, chunki worker va mijozlar soni bir xil",
+        "Oddiyda 25% (4 shard dan biri), shuffle da taxminan 1/28 ulush",
+        "Oddiyda 12.5%, shuffle da esa 50% gacha oshib ketadi",
+        "Oddiyda 25%, shuffle esa faqat DNS da ishlagani uchun ham 25%"
       ],
       "answer": 1,
       "why": "C(8,2) = 28 noyob kombinatsiya. Boshqa mijozning ikkala workeri ham aynan o'sha juftlik bo'lish ehtimoli juda past."
@@ -70,10 +70,10 @@
     {
       "q": "Hisobot servisi Redis kalitini report:2026-10 deb saqlaydi. Pool modelida nima bo'lishi mumkin?",
       "options": [
-        "Birinchi hisoblagan tenantning hisoboti boshqa tenantga cache dan qaytariladi",
-        "Hech narsa, Redis tenantni o'zi ajratadi",
-        "Kalit juda qisqa, Redis rad etadi",
-        "Faqat TTL muammosi bo'ladi"
+        "Tenant boshqaning hisobotini cache dan oladi",
+        "Hech narsa, Redis ulanishga qarab tenantni ajratadi",
+        "Kalit juda qisqa bo'lgani uchun Redis uni rad etadi",
+        "Faqat TTL noto'g'ri bo'lsa, hisobot eskirib qoladi"
       ],
       "answer": 0,
       "why": "Izolyatsiya har bir resurs turida kerak: cache kaliti tenant prefiksi bilan (t:acme:report:2026-10)."
@@ -81,10 +81,10 @@
     {
       "q": "5 000 mashinali tenant firmware xatosi tufayli 10 s o'rniga har 1 s da nuqta yuboradi. Qaysi chora boshqa tenantlarni eng to'g'ridan-to'g'ri himoya qiladi?",
       "options": [
-        "Barcha tenantlar uchun umumiy limitni oshirish",
-        "Bazaga ko'proq indeks qo'shish",
-        "Per-tenant ingest limiti va ortiqcha yuklamani alohida overflow navbatga yo'naltirish",
-        "Tenantni darhol o'chirish"
+        "Barcha tenantlar uchun umumiy ingest limitini yetarlicha oshirish",
+        "Telemetriya jadvaliga yozishni tezlatish uchun ko'proq indeks qo'shish",
+        "Per-tenant ingest limiti va ortiqcha yuk uchun overflow navbat",
+        "Tenantni ogohlantirishsiz darhol o'chirib, barcha trekerlarini uzib qo'yish"
       ],
       "answer": 2,
       "why": "Noisy neighbor ni cheklash uchun resurs iste'moli tenant bo'yicha chegaralanadi va ortiqcha ish boshqalarning yo'liga tushmaydigan joyga ajratiladi."
@@ -92,10 +92,10 @@
     {
       "q": "Tenantni pool dan silo ga ko'chirishni osonlashtiradigan oldindan qilingan qaror qaysi?",
       "options": [
-        "SERIAL (avtoinkrement) ID lar",
+        "SERIAL (avtoinkrement) ID ishlatish",
         "Tenant ma'lumotini cache da saqlash",
-        "Barcha ma'lumotni bitta JSON ustunda saqlash",
-        "Har bir jadvalda tenant_id va global unikal ID (masalan UUIDv7)"
+        "Hamma ma'lumotni bitta JSON ustunga yozish",
+        "tenant_id va global unikal ID"
       ],
       "answer": 3,
       "why": "tenant_id tenantning barcha ma'lumotini ajratib olishni, global unikal ID esa boshqa bazaga qo'shishda to'qnashuv bo'lmasligini ta'minlaydi."
@@ -103,10 +103,10 @@
     {
       "q": "Cell-based arxitekturada cell router haqida qaysi tavsiya to'g'ri?",
       "options": [
-        "Router iloji boricha sodda, biznes mantiqsiz bo'lishi va bitta cell yetib bo'lmasa ham boshqalarga yo'naltirishni davom ettirishi kerak",
-        "Router da biznes mantiqni markazlashtirish kerak",
-        "Har cell o'z routeriga ega bo'lishi shart emas, routerning o'zi baza bo'lishi kerak",
-        "Router faqat bitta instance bo'lishi kerak"
+        "Router sodda va biznes mantiqsiz, bitta cell yiqilsa ham boshqalarga yo'naltiraversin",
+        "Router da biznes mantiqni markazlashtirib, cell larni imkon qadar yupqa va sodda qilish",
+        "Router cell lar ma'lumotini o'zida saqlab, umumiy baza vazifasini ham bajarsin",
+        "Router bitta instance bo'lsin, shunda yo'naltirish holati izchil bo'lib qoladi"
       ],
       "answer": 0,
       "why": "Router barcha cell lar uchun umumiy komponent, shuning uchun uning murakkabligi butun tizimning blast radiusini oshiradi. AWS qo'llanmasi uni eng ingichka qatlam deb ataydi."

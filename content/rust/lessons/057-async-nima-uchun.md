@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Avtopark platformasi 20 000 ta GPS qurilmasidan doimiy TCP ulanish ushlab turadi. Qurilma o'rtacha 30 soniyada bir marta bir necha bayt yuboradi, qolgan vaqt ulanish jim. Qaysi model bu yukka eng mos?"
     options:
-      - "Har ulanishga alohida OS thread: oddiy kod, qo'shimcha xarajat yo'q"
-      - "Async task'lar: ulanishlarning deyarli hammasi kutish holatida, kutayotgan task thread band qilmaydi"
-      - "Rayon bilan data parallelism: ulanishlar CPU yadrolariga teng bo'linadi"
-      - "Bitta thread va blocking read: ketma-ket navbat bilan hamma ulanish o'qiladi"
+      - "Har ulanishga alohida OS thread: kod sodda, qo'shimcha xarajat deyarli yo'q"
+      - "Async task'lar: kutayotgan ulanish alohida thread'ni band qilmaydi"
+      - "Rayon'da data parallelism: ulanishlar CPU yadrolari orasida teng bo'linadi"
+      - "Bitta thread va blocking read: ulanishlar navbatma-navbat o'qib chiqiladi"
     answer: 1
     explain: "Yuk I/O kutishidan iborat: ulanishlarning deyarli hammasi ko'p vaqt hech narsa qilmaydi. Async task kutish paytida thread'ni bo'shatadi, shuning uchun bir necha thread minglab ulanishga xizmat qiladi. 20 000 thread esa har biri o'z stack'ini ushlaydi va OS scheduler'ni yuklaydi. Rayon (56-dars) CPU yukini bo'lish uchun, kutish uchun emas. Bitta thread'da blocking read navbatdagi qurilmani kutayotganda qolganlarni to'xtatib qo'yadi."
   - q: |
@@ -35,42 +35,42 @@ quiz:
       }
       ```
     options:
-      - "to'lov 7, keyin main tugadi"
-      - "main tugadi, keyin to'lov 7"
-      - "Faqat main tugadi: future yaratildi, lekin hech qachon poll qilinmadi, shuning uchun funksiya tanasi bajarilmadi"
-      - "Kompilyatsiya xatosi: future'ni .await qilmaslik taqiqlangan"
+      - "to'lov 7, keyin main tugadi: chaqiruv tanani shu joyda bajaradi"
+      - "main tugadi, keyin to'lov 7: future main oxirida bajariladi"
+      - "Faqat main tugadi: future yaratildi, ammo hech poll qilinmadi"
+      - "Kompilyatsiya xatosi: future'ni `.await` qilmaslik taqiqlangan"
     answer: 2
     explain: "Rust future'lari inert: async fn chaqiruvi tanani bajarmaydi, faqat future qiymatini yaratadi. Poll bo'lmagani uchun println! hech qachon ishlamaydi. Bu xato emas: `f` o'zgaruvchiga bog'langan, shuning uchun hatto unused_must_use ogohlantirishi ham chiqmaydi. Agar `tolov_qil(7);` o'zgaruvchisiz yozilsa, ogohlantirish chiqadi. JavaScript'dagi Promise esa darhol ishga tushadi, farq shu."
   - q: "`fn hisobla() -> u32 { let x = o_qi().await; x + 1 }` nega kompilyatsiya bo'lmaydi?"
     options:
-      - "`.await` faqat `async fn` yoki `async` blok ichida ishlaydi (E0728), oddiy funksiya future'ni kuta olmaydi"
-      - "`o_qi()` Send emas, shuning uchun uni await qilib bo'lmaydi"
-      - "`hisobla` tokio runtime ichida chaqirilmagan"
-      - "`.await` dan keyin `x + 1` ifodasi `Poll` qaytarishi kerak"
+      - "`.await` faqat `async` fn yoki blok ichida ishlaydi (E0728)"
+      - "`o_qi()` qaytargan future Send emas, uni await qilib bo'lmaydi"
+      - "`hisobla` funksiyasi tokio runtime ichidan turib chaqirilmagan"
+      - "`.await` dan keyingi `x + 1` ifodasi `Poll` qaytarishi kerak"
     answer: 0
     explain: "`.await` future'ni poll qilib, tayyor bo'lmasa boshqaruvni qaytaradigan kod yozadi. Bunday to'xtab-davom etish faqat compiler async funksiyani state machine'ga aylantirgan joyda mumkin. Oddiy funksiyaning to'xtab turish imkoni yo'q, shuning uchun compiler E0728 beradi. Send yoki runtime bilan bu xatoning aloqasi yo'q."
   - q: "Rust future'i va JavaScript Promise'i orasidagi eng muhim farq qaysi?"
     options:
-      - "Promise bir thread'da ishlaydi, future har doim ko'p thread'da"
-      - "Future xato qaytara olmaydi, Promise reject qila oladi"
-      - "Promise'ga await qilib bo'lmaydi, future'ga bo'ladi"
-      - "Promise yaratilgan zahoti ishga tushadi, future esa poll qilinguncha hech narsa qilmaydi va tashlab yuborilsa to'xtaydi"
+      - "Promise bitta thread'da ishlaydi, future esa doim ko'p thread'da bajariladi"
+      - "Future xato qaytara olmaydi, Promise esa reject orqali xato bera oladi"
+      - "Promise'ni await qilib bo'lmaydi, Rust future'ini esa await qilsa bo'ladi"
+      - "Promise darhol ishga tushadi, future esa poll qilinguncha hech narsa qilmaydi"
     answer: 3
     explain: "Rust'da future inert: executor poll qilguncha ish boshlanmaydi, drop qilinsa ish to'xtaydi. Promise esa eager: konstruktor chaqirilganda ish boshlanadi va natijasi kutilmasa ham davom etadi. Future ham xato qaytara oladi (Output sifatida Result), thread soni esa future'ning emas, runtime'ning xususiyati."
   - q: "Tokio multi-thread runtime'da 10 000 ta task har biri `tokio::time::sleep(100 ms).await` qiladi va hammasi bir vaqtda spawn qilingan. Dastur taxminan qancha vaqtda tugaydi?"
     options:
-      - "10 000 x 100 ms = 1000 soniya: sleep thread'ni band qiladi"
-      - "Taxminan 100 ms va biroz ortiqcha: kutayotgan task thread'ni bo'shatadi, timer hammasini parallel kuzatadi"
-      - "Yadro soniga bo'linadi: 4 yadroda 250 soniya"
-      - "Kompilyatsiya bo'lmaydi: bir vaqtda 10 000 task ruxsat etilmaydi"
+      - "Taxminan 1000 soniya: har bir sleep worker thread'ni band qiladi"
+      - "100 ms'dan sal ko'p: kutishlar bir-biriga ustma-ust tushadi"
+      - "Taxminan 250 soniya: 4 yadroda sleep'lar to'rttadan navbat bilan o'tadi"
+      - "Kompilyatsiya bo'lmaydi: 10 000 ta task'ni birga spawn qilib bo'lmaydi"
     answer: 1
     explain: "tokio::time::sleep thread'ni uxlatmaydi: u future qaytaradi, task Pending holatida runtime timer'iga ro'yxatdan o'tadi va worker thread boshqa task'ga o'tadi. Shuning uchun kutishlar bir-biriga ustma-ust tushadi. Bu darsdagi o'lchovda 10 000 task 111 ms'da tugadi, 10 000 OS thread esa 1.04 s'da (release, 4 yadro)."
   - q: "Quyidagilardan qaysi birida async tanlash asosli EMAS?"
     options:
-      - "20 ta fayl bo'yicha CPU'ni to'liq band qiladigan SHA-256 hisoblash, kutish yo'q"
-      - "Minglab WebSocket ulanishlari"
-      - "Ko'p mijozli chat server"
-      - "Ko'p tashqi HTTP API'larga parallel so'rov yuboradigan gateway"
+      - "20 ta faylning SHA-256 hisobi: CPU to'liq band, kutish deyarli yo'q"
+      - "Minglab WebSocket ulanishini uzoq vaqt davomida ochiq ushlab turish"
+      - "Ko'p mijozli chat server: ulanishlar ko'pincha yangi xabar kutadi"
+      - "Ko'p tashqi HTTP API'ga parallel so'rov yuboradigan API gateway"
     answer: 0
     explain: "Async kutish vaqtini bo'sh yo'qotmaslik uchun. CPU-bound ishda kutish yo'q: task hech qachon thread'ni bo'shatmaydi, async faqat state machine murakkabligini qo'shadi. Bunday ish uchun thread'lar yoki rayon (56-dars) mos. Qolgan uch holat ko'p kutish bilan band."
 task:

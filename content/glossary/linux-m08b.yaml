@@ -1,0 +1,165 @@
+- term: copy-on-write
+  aliases: [COW, copy-on-write'ga, copy-on-write'ning]
+  uz: "O'zgargan ma'lumotni eskisining ustiga emas, yangi joyga yozish usuli. Eski versiya o'zgarmay qoladi, shuning uchun nusxa va snapshot hajmga bog'liq bo'lmagan narxda olinadi."
+  course: linux
+  lesson: 70
+- term: reflink
+  aliases: [reflink'lar, reflink'ni]
+  uz: "Ikki faylning bir xil extent'larga ko'rsatishi: nusxa ma'lumotni emas, faqat ko'rsatkichlarni nusxalaydi. Birortasiga yozilganda yozayotgan fayl uchun yangi joy ajratiladi (cp --reflink, FICLONE)."
+  course: linux
+  lesson: 70
+- term: snapshot
+  aliases: [snapshot'lar, snapshot'ni, snapshot'i, snapshot'dan]
+  uz: "Fayl tizimi yoki subvolume'ning bir lahzadagi o'zgarmas surati. COW fayl tizimida u eski daraxt ildizini saqlab qolishdan iborat va yaratilganda joy sarflamaydi."
+  course: linux
+  lesson: 70
+- term: subvolume
+  aliases: [subvolume'lar, subvolume'ning, subvolume'da]
+  uz: "btrfs ichidagi mustaqil fayl daraxti: o'z inode raqamlari va ildizi bor, lekin umumiy fayl tizimida joylashadi. Snapshot ham subvolume bo'lib chiqadi."
+  course: linux
+  lesson: 70
+- term: extent
+  aliases: [extent'lar, extent'ni, extent'ning]
+  uz: "Faylning diskdagi ketma-ket bloklar oralig'i, bitta (boshlang'ich blok, uzunlik) yozuvi bilan tasvirlanadi. ext4 va btrfs fayl bloklarini shu birlikda hisoblaydi."
+  course: linux
+  lesson: 70
+- term: scrub
+  aliases: [scrub'ni]
+  uz: "Fayl tizimidagi hamma bloklarni o'qib, checksum'larini tekshirish jarayoni (btrfs scrub, zpool scrub). Redundantlik bo'lsa buzilgan blok yaxshi nusxadan tuzatiladi."
+  course: linux
+  lesson: 70
+- term: tmpfs
+  aliases: [tmpfs'ga, tmpfs'da, tmpfs'ning, tmpfs'ni]
+  uz: "Ma'lumotini page cache'da (RAM yoki swap'da) saqlaydigan fayl tizimi: diskdagi nusxasi yo'q, unmount yoki qayta yuklashda yo'qoladi. Sahifalari Shmem hisobiga va cgroup xotira limitiga kiradi."
+  course: linux
+  lesson: 71
+- term: procfs
+  aliases: [procfs'da, procfs'ning, procfs'ni]
+  uz: "`/proc` ga mount qilinadigan pseudo fayl tizimi: jarayonlar va kernel holatini fayl ko'rinishida beradi. Fayl matni saqlanmaydi, har read chaqirilganda kernel uni hosil qiladi."
+  course: linux
+  lesson: 71
+- term: sysfs
+  aliases: [sysfs'da, sysfs'ning, sysfs'ni]
+  uz: "`/sys` ga mount qilinadigan pseudo fayl tizimi: kernel obyektlari (qurilma, drayver, shina) katalog sifatida, ularning atributlari esa bitta qiymatli fayl sifatida ko'rinadi."
+  course: linux
+  lesson: 71
+- term: overlayfs
+  aliases: [overlayfs'da, overlayfs'ning, overlayfs'ni, overlay]
+  uz: "Bir nechta katalogni (o'qiladigan lowerdir va yoziladigan upperdir) bitta ko'rinishga birlashtiradigan fayl tizimi. Konteyner image qatlamlari shu asosda quriladi."
+  course: linux
+  lesson: 71
+- term: copy-up
+  aliases: [copy_up, copy-up'ni]
+  uz: "overlayfs'da lowerdir'dagi faylni yozish uchun ochilganda uni to'liq upperdir'ga nusxalash. Nusxadan keyin yozuvlar upper'dagi faylga tushadi, lower o'zgarmaydi."
+  course: linux
+  lesson: 71
+- term: whiteout
+  aliases: [whiteout'ni, whiteout'lar]
+  uz: "overlayfs'da lowerdir'dagi fayl o'chirilganini bildiruvchi upperdir yozuvi (0/0 raqamli character device). Birlashgan ko'rinishda shu nomli lower fayl ko'rinmaydi, lekin pastki qatlamda qoladi."
+  course: linux
+  lesson: 71
+- term: mount point
+  aliases: [mount nuqtasi, mount nuqtasiga, mount nuqtasida, mount nuqtasining]
+  uz: "Daraxtdagi mavjud katalog, unga boshqa fayl tizimi ulangan. Yo'l shu katalogga yetganda ulangan fayl tizimining ildiziga davom etadi, katalogning eski mazmuni esa yashirinadi."
+  course: linux
+  lesson: 72
+- term: bind mount
+  aliases: [bind mount'lar, bind mount'ni, bind mount'da, bind mount'ning]
+  uz: "Mavjud katalog daraxtini boshqa yo'lda ikkinchi ko'rinish sifatida ulash (mount --bind). Yangi fayl tizimi yoki nusxa yaratilmaydi: ikkala yo'l bir xil inode'larga olib boradi."
+  course: linux
+  lesson: 72
+- term: mount namespace
+  aliases: [mount namespace'ga, mount namespace'da, mount namespace'lar]
+  uz: "Jarayonlar guruhining mount daraxti nusxasi. Namespace ichidagi mount va unmount boshqalarga ta'sir qilmaydi, agar propagation shunday belgilanmagan bo'lsa."
+  course: linux
+  lesson: 72
+- term: mount propagation
+  aliases: [propagation, propagation'ni, propagation'ga, propagation'da]
+  uz: "Bir mount'da yuz bergan yangi mount yoki unmount hodisasi boshqa namespace'dagi nusxalarga o'tish qoidasi. Turlari: shared, slave, private, unbindable."
+  course: linux
+  lesson: 72
+- term: peer group
+  aliases: [peer group'ga, peer group'da, peer group'ning, peer'lar]
+  uz: "Bir-biriga hodisa uzatadigan shared mount'lar guruhi. Bir a'zodagi mount yoki unmount guruhning hamma a'zosida takrorlanadi. mountinfo'da shared:N bilan ko'rsatiladi."
+  course: linux
+  lesson: 72
+- term: advisory qulf
+  aliases: [advisory qulflar, advisory qulfni, advisory, advisory locking]
+  uz: "Faqat qulf so'raydigan jarayonlar orasida ishlaydigan qulf: kernel konfliktni hal qiladi, lekin qulf so'ramay yozgan jarayonni to'xtatmaydi. Linux'da ikkala qulf oilasi ham shunday."
+  course: linux
+  lesson: 73
+- term: flock
+  aliases: [flock'ni, flock'ga, flock'da, flock(2)]
+  uz: "Butun faylga shared yoki exclusive qulf qo'yadigan system call va shu nomli buyruq. Qulfning egasi open file description, shuning uchun fork va dup bilan nusxalangan fd'lar uni ulashadi."
+  course: linux
+  lesson: 73
+- term: POSIX qulf
+  aliases: [POSIX qulfi, POSIX qulfni, POSIX record lock, POSIX qulflar]
+  uz: "fcntl(F_SETLK) bilan qo'yiladigan byte-oraliq qulf, egasi jarayon. Shu jarayon o'sha faylning istalgan fd'sini yopsa, uning hamma qulflari yo'qoladi."
+  course: linux
+  lesson: 73
+- term: OFD qulf
+  aliases: [OFD qulfi, OFD qulflar, OFD lock, F_OFD_SETLK]
+  uz: "Open file description egaligidagi byte-oraliq qulf (Linux 3.15 dan). POSIX qulfning oraliqlarini va flock'ning fd'larga bog'liqligini birlashtiradi: boshqa fd yopilsa yo'qolmaydi."
+  course: linux
+  lesson: 73
+- term: stale lock
+  aliases: [stale lock'lar, stale lock'ka]
+  uz: "Jarayon crash bo'lgandan keyin ham diskda qolgan lock-fayl. Fayl asosidagi qulfda bo'shatishni jarayon o'zi qilishi kerak, kernel qulfi esa jarayon o'lganda avtomatik bo'shaydi."
+  course: linux
+  lesson: 73
+- term: inotify
+  aliases: [inotify'ga, inotify'ning, inotify instance]
+  uz: "Linux kernel'ining fayl tizimi voqealarini kuzatish interfeysi: inotify_init1, inotify_add_watch va read() bilan struct inotify_event oqimi olinadi. Watch inode'ga bog'lanadi va katalog bo'yicha rekursiv emas."
+  course: linux
+  lesson: 74
+- term: fanotify
+  aliases: [fanotify'ga, fanotify'ning]
+  uz: "Mount yoki fayl tizimi darajasida kuzatadigan, voqea metadata'sida fd va pid beradigan va permission voqealar bilan ochishga ruxsat berish yoki rad etishga imkon beradigan interfeys. Imtiyozli rejim talab qiladi."
+  course: linux
+  lesson: 74
+- term: watch descriptor
+  aliases: [watch descriptor'ni, watch descriptor'lar]
+  uz: "inotify_add_watch() qaytaradigan va voqeada qaysi watch'ga tegishliligini ko'rsatadigan butun son. Bitta inotify instance ichida watch'larni ajratadi."
+  course: linux
+  lesson: 74
+- term: IN_Q_OVERFLOW
+  aliases: [Q_OVERFLOW, inotify overflow]
+  uz: "inotify navbati max_queued_events chegarasidan to'lganda keladigan maxsus voqea (wd = -1). Voqealar yo'qolganini bildiradi: to'g'ri javob kuzatilayotgan daraxtni qayta skanerlash."
+  course: linux
+  lesson: 74
+- term: event coalescing
+  aliases: [coalescing, voqealar birlashishi]
+  uz: "Navbatning oxiridagi voqea bilan to'liq bir xil (wd, mask, cookie, name) yangi voqeaning navbatga qo'shilmasdan birlashib ketishi. Natijada voqea sonidan yozuvlar sonini aniqlab bo'lmaydi."
+  course: linux
+  lesson: 74
+- term: rename cookie
+  aliases: [MOVED_FROM/MOVED_TO cookie]
+  uz: "inotify'da rename natijasidagi MOVED_FROM va MOVED_TO voqealarini bog'laydigan umumiy son. Juftsiz voqea fayl kuzatilayotgan katalogdan chiqqanini yoki kirganini bildiradi."
+  course: linux
+  lesson: 74
+- term: ENOSPC
+  aliases: [No space left on device, ENOSPC'ni]
+  uz: "'Joy qolmadi' xatosi. Fayl tizimida bloklar ham, inode'lar ham cheklangan resurs, ENOSPC ikkalasi tugaganda chiqadi; shuning uchun df va df -i ni birga tekshirish kerak. inotify'da esa watch chegarasi tugaganini ham bildiradi."
+  course: linux
+  lesson: 75
+- term: inode tugashi
+  aliases: [inode tugagan, inode exhaustion, df -i]
+  uz: "Fayl tizimining bo'sh inode'lari tugagan holat: bloklar bo'sh bo'lsa ham yangi fayl yaratib bo'lmaydi, mavjud faylga yozish esa ishlayveradi. Odatda juda ko'p mayda fayl sababli yuz beradi."
+  course: linux
+  lesson: 75
+- term: o'chirilgan lekin ochiq fayl
+  aliases: [deleted-open fayl, o'chirilgan ochiq fayl, deleted but open]
+  uz: "Nomi katalogdan olib tashlangan (link soni 0), lekin biror jarayon hali ochiq ushlab turgan fayl. Inode va bloklar oxirgi fd yopilguncha band qoladi: df ularni sanaydi, du esa ko'rmaydi."
+  course: linux
+  lesson: 75
+- term: lsof
+  aliases: [lsof +L1, lsof'ni]
+  uz: "Ochiq fayllarni jarayonlar bo'yicha ko'rsatuvchi buyruq. `lsof +L1` link soni 1 dan kam (o'chirilgan) ochiq fayllarni tanlaydi va disk joyini kim ushlab turganini topishga yordam beradi."
+  course: linux
+  lesson: 75
+- term: zaxira bloklar
+  aliases: [reserved blocks, Reserved block count, zaxira bloklari]
+  uz: "ext4'da faqat superuser uchun saqlab qo'yilgan bloklar ulushi (tune2fs -l da Reserved block count). Oddiy foydalanuvchi uchun fayl tizimi root uchun to'lishidan oldinroq to'ladi."
+  course: linux
+  lesson: 75

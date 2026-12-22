@@ -1,0 +1,110 @@
+- term: Infrastructure as Code
+  aliases: [IaC]
+  uz: "Infratuzilmani (server, tarmoq, baza) qo'lda emas, versiyalanadigan kod va konfiguratsiya fayllari orqali tasvirlash va boshqarish yondashuvi."
+  course: devops
+  lesson: 84
+- term: idempotency
+  aliases: [idempotent, idempotentlik]
+  uz: "Amalni bir marta yoki ko'p marta bajarish bir xil natija beradi: f(f(x)) = f(x). Deklarativ IaC vositalari shunday ishlaydi, qayta ishga tushirish dublikat yaratmaydi."
+  course: devops
+  lesson: 84
+- term: drift
+  aliases: [konfiguratsiya drift'i]
+  uz: "Real infratuzilma holati kod yoki state'dagi tasvirdan qo'lda yoki boshqa vosita orqali o'zgarishi natijasida chetga chiqishi."
+  course: devops
+  lesson: 84
+- term: Terraform provider
+  aliases: [provider plugin]
+  uz: "Terraform'ning ma'lum platforma (AWS, Kubernetes va boshqalar) API'si bilan gaplashadigan plagini: resurs turlari va data source'larni beradi va ularni yaratadi, o'qiydi, o'zgartiradi, o'chiradi."
+  course: devops
+  lesson: 85
+- term: data source
+  aliases: [data blok]
+  uz: "Terraform'da mavjud ma'lumotni faqat o'qish uchun blok (`data \"tur\" \"nom\"`): resurs yaratmaydi, balki allaqachon bor obyektning atributlarini konfiguratsiyaga beradi."
+  course: devops
+  lesson: 85
+- term: terraform init
+  aliases: [init]
+  uz: "Ishchi papkani tayyorlaydigan buyruq: backend'ni sozlaydi, provider va modullarni yuklaydi, `.terraform.lock.hcl` ni yozadi. Boshqa buyruqlardan oldin bir marta ishga tushiriladi."
+  course: devops
+  lesson: 85
+- term: cidrsubnet
+  aliases: []
+  uz: "Terraform funksiyasi: berilgan CIDR blokdan raqam bo'yicha kichikroq subnet blokini hisoblaydi, masalan `cidrsubnet(\"10.0.0.0/16\", 8, 2)` natijasi `10.0.2.0/24`."
+  course: devops
+  lesson: 85
+- term: Terraform state
+  aliases: [terraform.tfstate]
+  uz: "Terraform konfiguratsiyadagi resurs manzillarini real obyekt ID'lariga va oxirgi ma'lum atributlariga bog'laydigan JSON fayl. Plan shu holat bilan konfiguratsiyani solishtiradi."
+  course: devops
+  lesson: 86
+- term: Terraform backend
+  aliases: [state backend]
+  uz: "State qayerda saqlanishi va operatsiyalar qanday bajarilishini belgilovchi Terraform konfiguratsiyasi: mahalliy fayl yoki masofaviy saqlash (S3 va boshqalar), qulf va birgalikda ishlash bilan."
+  course: devops
+  lesson: 86
+- term: state lock
+  aliases: [state locking, qulf]
+  uz: "State'ni o'zgartiradigan operatsiya paytida backend'da olinadigan qulf: ikki kishi bir vaqtda `apply` qilib state'ni buzmasligi uchun."
+  course: devops
+  lesson: 86
+- term: lineage
+  aliases: []
+  uz: "State faylining noyob identifikatori, u state yaratilganda bir marta yoziladi. `state push` boshqa lineage'dagi faylni rad etadi, shu bilan ikki xil state'ni aralashtirib yuborishdan saqlaydi."
+  course: devops
+  lesson: 86
+- term: force-unlock
+  aliases: [terraform force-unlock]
+  uz: "Qolib ketgan state qulfini qo'lda ochadigan buyruq. Faqat qulfni ushlagan jarayon haqiqatan o'lganiga ishonch hosil qilgandan keyin ishlatiladi."
+  course: devops
+  lesson: 86
+- term: refresh
+  aliases: [refresh-only]
+  uz: "Plan boshida Terraform provider'dan har resursning real holatini o'qib, state'ni yangilashi. `-refresh=false` uni o'chiradi, `-refresh-only` esa faqat shuni bajaradi."
+  course: devops
+  lesson: 86
+- term: resurs grafi
+  aliases: [resource graph, dependency graph]
+  uz: "Resurslar va ular orasidagi bog'liqliklarning yo'naltirilgan asiklik grafi. Terraform uni yurib, qaysi amalni qachon va qanchasini parallel bajarishni hal qiladi."
+  course: devops
+  lesson: 87
+- term: known after apply
+  aliases: ["(known after apply)", noma'lum qiymat]
+  uz: "Plan paytida hali hisoblab bo'lmaydigan atribut (masalan, yangi resursning ID'si). U bog'liq ifodalarga tarqaladi, `count` va `for_each` uchun esa ruxsat etilmaydi."
+  course: devops
+  lesson: 87
+- term: deposed object
+  aliases: [deposed]
+  uz: "`create_before_destroy` bilan almashtirishda yangi obyekt yaratilgach, state'da vaqtincha qolgan eski obyekt. Yangi tayyor bo'lgandan keyin o'chiriladi."
+  course: devops
+  lesson: 87
+- term: kritik yo'l
+  aliases: [critical path]
+  uz: "Grafdagi eng uzun bog'liq zanjir: apply'ning eng kam vaqtini belgilaydi, parallelism'ni oshirish uni qisqartirmaydi."
+  course: devops
+  lesson: 87
+- term: parallelism
+  aliases: ["-parallelism"]
+  uz: "Terraform bir vaqtda bajaradigan amallarning eng ko'p soni (`-parallelism=N`, default 10). Graf kengligi bilan birga apply vaqtini belgilaydi."
+  course: devops
+  lesson: 87
+- term: Terraform module
+  aliases: [child module]
+  uz: "Terraform'da `module` bloki bilan chaqiriladigan, qayta ishlatiladigan `.tf` fayllar papkasi. Kirishni variable orqali oladi, tashqariga faqat output orqali chiqaradi."
+  course: devops
+  lesson: 88
+- term: validation
+  aliases: [variable validation]
+  uz: "Input variable ichidagi `validation` bloki: `condition` yolg'on bo'lsa, Terraform plan'ni `error_message` bilan to'xtatadi, apply'dan oldin."
+  course: devops
+  lesson: 88
+- term: tfvars
+  aliases: [terraform.tfvars, "*.auto.tfvars"]
+  uz: "O'zgaruvchi qiymatlarini beruvchi fayllar (`terraform.tfvars`, `*.auto.tfvars`, `-var-file`). Muhit farqi shunday ifodalanadi; sirlar uchun emas."
+  course: devops
+  lesson: 88
+- term: workspace
+  aliases: [terraform workspace, CLI workspace]
+  uz: "Bir backend ichida bir nechta state'ni nomlab ajratish (`terraform workspace new`). Kod va credential'lar bir xil qoladi, shuning uchun prod izolyatsiyasi uchun yetarli emas."
+  course: devops
+  lesson: 88

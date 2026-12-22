@@ -1,0 +1,76 @@
+- term: NetworkPolicy
+  uz: "Pod'lar orasidagi kiruvchi va chiquvchi L3/L4 trafikni cheklaydigan Kubernetes obyekti. U faqat ruxsat beradi, uni ijro etish CNI plugin yoki controller'ning ishi."
+  course: devops
+  lesson: 67
+- term: default deny
+  aliases: [default-deny]
+  uz: "Namespace'dagi hamma pod'ni tanlaydigan va hech nimaga ruxsat bermaydigan NetworkPolicy. Undan keyin faqat alohida siyosatlar ochgan trafik o'tadi."
+  course: devops
+  lesson: 67
+- term: namespaceSelector
+  uz: "NetworkPolicy'ning from/to elementida label'lari mos namespace'larni tanlaydigan maydon. Bitta elementda podSelector bilan birga kelsa ikkalasi ham mos bo'lishi kerak (AND)."
+  course: devops
+  lesson: 67
+- term: PersistentVolume
+  aliases: [PV]
+  uz: "Haqiqiy storage'ning klaster miqyosidagi Kubernetes tavsifi: hajm, access mode'lar, reclaim policy va volume manbai. Administrator yoki provisioner yaratadi."
+  course: devops
+  lesson: 68
+- term: PersistentVolumeClaim
+  aliases: [PVC]
+  uz: "Namespace ichidagi storage so'rovi: kerakli hajm, access mode va sinf. Controller unga mos PersistentVolume'ni bog'laydi, pod esa claim nomi bilan ishlatadi."
+  course: devops
+  lesson: 68
+- term: StorageClass
+  uz: "Volume'ni qanday yaratishni tavsiflovchi klaster obyekti: provisioner, parametrlar, reclaimPolicy va volumeBindingMode."
+  course: devops
+  lesson: 68
+- term: dynamic provisioning
+  aliases: [dinamik provisioning]
+  uz: "PVC yaratilganda provisioner unga mos PV va storage'ni o'zi yaratishi. Administrator oldindan PV tayyorlashi shart emas."
+  course: devops
+  lesson: 68
+- term: reclaim policy
+  aliases: [reclaimPolicy]
+  uz: "PVC o'chirilganda PV nima bo'lishini belgilaydi: Delete PV va storage'ni o'chiradi, Retain ma'lumotni saqlab PV'ni Released holatiga qo'yadi."
+  course: devops
+  lesson: 68
+- term: WaitForFirstConsumer
+  uz: "StorageClass'ning volumeBindingMode qiymati: binding va provisioning claim'ni ishlatadigan birinchi pod joylashguncha kechiktiriladi, shunda volume pod uchun mos node yoki zonada yaratiladi."
+  course: devops
+  lesson: 68
+- term: CSI
+  aliases: [Container Storage Interface]
+  uz: "Storage vendor va orkestrator orasidagi standart gRPC interfeysi. Driver Kubernetes'dan tashqarida yoziladi, sidecar'lar uni API bilan bog'laydi."
+  course: devops
+  lesson: 69
+- term: access mode
+  aliases: [access mode'lar]
+  uz: "PV va PVC'ning volume qanday ulanishi mumkinligini bildiruvchi maydoni: RWO bitta node, RWOP bitta pod, ROX va RWX ko'p node. Yozishdan himoya qilmaydi (RWOP bundan mustasno)."
+  course: devops
+  lesson: 69
+- term: Multi-Attach error
+  uz: "RWO volume boshqa node'dagi pod tomonidan hali ishlatilayotgan paytda yangi pod boshqa node'ga tushganda chiqadigan FailedAttachVolume xatosi. Rolling update'dagi RWO PVC'ning klassik muammosi."
+  course: devops
+  lesson: 69
+- term: service mesh
+  uz: "Servislar orasidagi trafikni ilova kodidan tashqarida proxy'lar qatlami bilan boshqarish: mTLS, identifikatsiya, authorization, telemetriya va retry. Control plane va data plane'dan iborat."
+  course: devops
+  lesson: 70
+- term: ztunnel
+  uz: "Istio ambient rejimida har node'dagi L4 proxy: mTLS, autentifikatsiya, L4 authorization va telemetriyani bajaradi, HTTP'ni to'xtatmaydi."
+  course: devops
+  lesson: 70
+- term: waypoint proxy
+  aliases: [waypoint]
+  uz: "Istio ambient'da L7 imkoniyatlar (HTTP routing, L7 authorization) uchun qo'shiladigan, application pod'lardan tashqarida ishlaydigan Envoy deployment'i."
+  course: devops
+  lesson: 70
+- term: HBONE
+  uz: "Istio ambient'dagi tunnel protokoli: HTTP/2 ustida HTTP CONNECT va mTLS. Bitta shifrlangan ulanishda ko'p ilova ulanishini multiplekslaydi, odatda TCP 15008 portda."
+  course: devops
+  lesson: 70
+- term: PeerAuthentication
+  uz: "Istio obyekti: workload'lar qabul qiladigan mTLS rejimini belgilaydi (PERMISSIVE, STRICT, DISABLE). Eng tor mos siyosat amal qiladi."
+  course: devops
+  lesson: 70

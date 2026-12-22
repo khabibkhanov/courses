@@ -4,10 +4,10 @@
     {
       "q": "SSTable ichidagi kalitlar saralangan bo'lgani uchun qaysi imkoniyat paydo bo'ladi?",
       "options": [
-        "Har bir kalitni RAM'dagi hash map'da saqlash shart emas: har bir blokning birinchi kaliti (siyrak indeks) yetarli",
-        "Fayllarni hech qachon birlashtirish shart emas",
-        "Yozish random IO bilan bajariladi",
-        "Bloom filter keraksiz bo'ladi"
+        "Har bir kalitni RAM da saqlash shart emas: har blokning birinchi kaliti (siyrak indeks) yetadi",
+        "Fayllarni hech qachon birlashtirish shart emas, chunki har bir fayl allaqachon tartibli",
+        "Yozish diskning random joylariga qilinadi va har bir kalit o'z o'rniga darhol qo'yiladi",
+        "Bloom filter keraksiz bo'ladi, chunki saralash kalitning fayllarda yo'qligini ham aytadi"
       ],
       "answer": 0,
       "why": "Saralangan faylda kalit ikki indeks yozuvi orasidagi blokda ekani aniq; blokni o'qib ichida qidirish mumkin."
@@ -15,10 +15,10 @@
     {
       "q": "LSM'da yo'q kalitni qidirish nega eng qimmat holat?",
       "options": [
-        "Chunki yo'q kalit WAL'ga yoziladi",
-        "Chunki memtable, L0 ning barcha fayllari va har bir darajadan bittadan fayl tekshirilishi kerak",
-        "Chunki compaction to'xtatiladi",
-        "Chunki faqat oxirgi darajani tekshirish kerak"
+        "Yo'q kalit avval WAL ga yozilib, keyin log boshidan oxirigacha qidiriladi",
+        "Memtable, barcha L0 fayllari va har darajadan bitta fayl tekshiriladi",
+        "Qidiruv davomida compaction to'xtab turadi va o'qish uni kutib qoladi",
+        "Faqat oxirgi, eng katta daraja tekshiriladi, u esa butunlay diskda yotadi"
       ],
       "answer": 1,
       "why": "Mavjud kalit birinchi topilgan joyda to'xtaydi, yo'q kalit esa hamma joyni ko'radi. Bloom filter aynan shu holatni arzonlashtiradi."
@@ -48,10 +48,10 @@
     {
       "q": "Append-only telemetriya (update yo'q, 90 kunlik TTL) uchun Cassandra'da qaysi compaction strategiyasi eng mos?",
       "options": [
-        "Leveled - chunki o'qish amplification'i past",
-        "Size-tiered - chunki u standart",
-        "Compaction'ni o'chirib qo'yish",
-        "Time-window - eski oynalar qayta yozilmaydi va TTL tugaganda butun SSTable tashlanadi"
+        "Leveled: o'qish amplification i past, TTL li ma'lumot uchun eng mos",
+        "Size-tiered: standart strategiya, TTL li qatorlarni o'zi eng tez tozalaydi",
+        "Compaction ni o'chirish: append-only fayllar umuman birlashtirilmasin",
+        "Time-window: eski oyna qayta yozilmaydi, TTL da butun SSTable tashlanadi"
       ],
       "answer": 3,
       "why": "Takrorlanmaydigan append-only ma'lumotni leveled bilan qayta-qayta yozish foydasiz; TWCS TTL'li time-series uchun mo'ljallangan."
@@ -59,10 +59,10 @@
     {
       "q": "Leveled compaction'da write amplification nega yuqori?",
       "options": [
-        "Chunki L darajadagi fayl L+1 dagi taxminan 10 ta qoplanuvchi fayl bilan birlashtirilib, har darajada ma'lumot ko'p marta qayta yoziladi",
-        "Chunki leveled compaction WAL'ni ikki marta yozadi",
-        "Chunki Bloom filterlar har compaction'da qayta quriladi",
-        "Chunki L0 fayllari hech qachon compaction qilinmaydi"
+        "L dagi fayl L+1 dagi ~10 ta qoplanuvchi fayl bilan birlashadi, ma'lumot qayta-qayta yoziladi",
+        "Leveled compaction har bir darajada ma'lumotni yana WAL ga ikki nusxada yozib chiqadi",
+        "Har compaction da Bloom filter lar qayta qurilib, ma'lumotdan ham ko'p joy yozadi",
+        "L0 fayllari compaction qilinmaydi va har bir yangi yozuvda ular qaytadan yoziladi"
       ],
       "answer": 0,
       "why": "Darajalar orasidagi 10x nisbat har bir o'tishda taxminan 10 baravar qayta yozishni anglatadi; RocksDB tuning qo'llanmasi misolida jami 1 + 2 + 10 + 10 + 10 = 33."
@@ -70,10 +70,10 @@
     {
       "q": "Cassandra'da gc_grace_seconds 10 kundan 1 soatga tushirildi, lekin repair haftada bir marta ishlaydi. Qanday xavf paydo bo'ladi?",
       "options": [
-        "Disk tezroq to'ladi",
-        "O'chirish paytida ishlamagan replika qaytganda, boshqa replikalarda tombstone allaqachon tozalangan bo'lsa, o'chirilgan ma'lumot qayta tiriladi",
-        "Yozishlar bloklanadi",
-        "Bloom filterlar buziladi"
+        "Tombstone lar tez tozalanmay, disk odatdagidan ancha tezroq to'lib boradi",
+        "Qaytgan replika o'chirilgan ma'lumotni tiriltirib yuborishi mumkin",
+        "Tozalanmagan tombstone lar sababli yozishlar repair tugaguncha bloklanadi",
+        "Bloom filter lar buzilib, o'chirilgan kalitlarni mavjud emas deya olmaydi"
       ],
       "answer": 1,
       "why": "Grace period replikalar tombstone'ni olishi uchun vaqt; repair siklidan qisqa bo'lsa, zombi ma'lumot paydo bo'ladi."
@@ -92,10 +92,10 @@
     {
       "q": "LSM'da ko'p sonli DELETE'dan keyin disk hajmi darhol kamaymadi, hatto biroz oshdi. Sababi?",
       "options": [
-        "Bu bug",
-        "WAL o'chirilmaydi",
-        "O'chirish tombstone yozuvi qo'shadi; eski qiymat va tombstone faqat keyingi compaction'da olib tashlanadi",
-        "Memtable diskka qayta yoziladi"
+        "Bu bazadagi bug: DELETE yozuvning diskdagi joyini shu zahoti bo'shatishi shart",
+        "O'chirilgan qiymatlar WAL da qoladi, WAL esa hech qachon tozalanmaydi",
+        "DELETE tombstone qo'shadi, joy faqat keyingi compaction da qaytadi",
+        "Har bir DELETE da memtable diskka qaytadan yozilib, yangi nusxa hosil qiladi"
       ],
       "answer": 2,
       "why": "Append-only tuzilmada o'chirish ham yozuv; joy faqat compaction'da qaytadi."

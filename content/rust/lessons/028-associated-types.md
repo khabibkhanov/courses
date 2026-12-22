@@ -14,34 +14,34 @@ sources:
 quiz:
   - q: "`trait Parser { type Output; fn parse(&self, s: &str) -> Option<Self::Output>; }` bilan `trait Parser<T> { fn parse(&self, s: &str) -> Option<T>; }` orasidagi asosiy farq qaysi?"
     options:
-      - "Farq yo'q, sintaksis ikki xil yozuv"
-      - "Associated type bilan har bir tip uchun faqat bitta implementatsiya (bitta Output) bo'ladi; generic parametr bilan bitta tip uchun bir nechta `impl Parser<T>` yozish mumkin"
-      - "Generic parametr bilan implementatsiya yozib bo'lmaydi"
-      - "Associated type faqat Iterator uchun ishlaydi"
+      - "Farq yo'q: ikki xil sintaksis, compiler ularni bir xil kodga aylantiradi"
+      - "Associated type bilan tipga bitta `Output`, generic bilan bir nechta `impl` mumkin"
+      - "Generic trait'ni konkret tipga implement qilib bo'lmaydi, unga faqat bound yoziladi"
+      - "Associated type'ni faqat std trait'lari, masalan `Iterator`, e'lon qila olishi mumkin"
     answer: 1
     explain: "Associated type implementatsiyaga bog'langan: `impl Parser for X` bitta Output belgilaydi. Generic parametrda `impl Parser<u32> for X` va `impl Parser<f64> for X` ikkalasi mavjud bo'lishi mumkin, shuning uchun chaqiruvchi tipni ko'rsatishi kerak."
   - q: "`impl Parser for FlexParser { type Output = u32; .. }` va `impl Parser for FlexParser { type Output = f64; .. }` ikkalasi yozilsa nima bo'ladi?"
     options:
-      - "Ikkalasi ham ishlaydi, compiler kontekstdan tanlaydi"
-      - "Faqat ogohlantirish chiqadi"
-      - "Birinchi implementatsiya ikkinchisini o'chirib tashlaydi"
-      - "E0119: conflicting implementations; bitta tip bitta trait'ni faqat bir marta implement qiladi (Output bitta)"
+      - "Ikkalasi ham ishlaydi: compiler `Output`ni chaqiruv kontekstidan tanlaydi"
+      - "Ogohlantirish chiqadi va `u32` ishlatiladi: birinchi `impl` ustun turadi"
+      - "Keyingi `impl` oldingisini bekor qiladi, shuning uchun `Output` `f64` bo'ladi"
+      - "E0119 xatosi: bitta tip `Parser` trait'ini faqat bir marta implement qiladi"
     answer: 3
     explain: "Associated type'li trait'da implementatsiya tip bo'yicha yagona, shuning uchun ikkinchi `impl` E0119 xatosi. Bu cheklov foyda ham beradi: `X::Output` har doim aniq."
   - q: "`let x = c.convert();` (`Celsius` uchun `Convert<f64>` va `Convert<String>` ikkalasi mavjud) nima uchun xato beradi?"
     options:
-      - "Chunki `convert` private"
-      - "Chunki `x` mutable emas"
-      - "Chunki generic trait'da qaysi implementatsiya (`Convert<f64>` yoki `Convert<String>`) kerakligini compiler bilmaydi: E0283, tip annotatsiyasi yoki fully qualified sintaksis kerak"
-      - "Chunki bitta tip ikki trait'ni implement qila olmaydi"
+      - "Chunki `convert` trait metodi private, uni chaqirish uchun `pub fn` yozish kerak"
+      - "Chunki `x` `mut` emas, `convert` esa natijani o'zgaruvchiga keyinroq yozadi"
+      - "Chunki compiler `Convert<f64>` va `Convert<String>`dan birini tanlay olmaydi"
+      - "Chunki bitta tip `Convert`ni ikki marta implement qila olmaydi: bu E0119"
     answer: 2
     explain: "Bitta tip `Convert<T>`ni bir nechta `T` uchun implement qilgan. `let x: f64 = ...` yoki `<Celsius as Convert<String>>::convert(&c)` tanlovni aniqlaydi."
   - q: "`fn parse_all<P: Parser>(p: &P, lines: &[&str]) -> Vec<P::Output>` da `P::Output` nimani bildiradi?"
     options:
-      - "`P` tipi implement qilgan `Parser` trait'idagi `Output` associated type'ining aniq qiymati"
-      - "`P` nomli struct'ning `Output` maydoni"
-      - "`Parser`ning default tipi"
-      - "Har doim `String`"
+      - "`P`ning `Parser` implementatsiyasida berilgan aniq `Output` tipini bildiradi"
+      - "`P` nomli struct ichida `Output` deb e'lon qilingan maydonning tipini"
+      - "`Parser` trait'ida yozilgan, barcha `P`lar uchun umumiy default tipni"
+      - "Funksiyani chaqiruvchi turbofish bilan erkin tanlaydigan ikkinchi generic parametrni"
     answer: 0
     explain: "`P::Output` (to'liq shakli `<P as Parser>::Output`) berilgan `P` uchun trait implementatsiyasida e'lon qilingan tipni bildiradi. `SpeedParser` uchun `u32`, `PointParser` uchun `(f64, f64)`."
   - q: "`trait Sensor { const UNIT: &'static str; }` va `fn show<S: Sensor>(s: &S) -> &'static str`. Funksiya ichida unit'ni qanday olasiz?"
@@ -54,10 +54,10 @@ quiz:
     explain: "Associated const tipga bog'langan, qiymatga emas: `S::UNIT` yoki `<S as Sensor>::UNIT`. `s.UNIT` kabi nuqta bilan kirib bo'lmaydi. `Sensor::UNIT` esa qaysi tip ekani noma'lum bo'lgani uchun noaniq."
   - q: "`Add<Rhs = Self>` trait'ida `Rhs` generic parametr, `Output` esa associated type. Nima uchun shunday ajratilgan?"
     options:
-      - "Tasodifiy: ikkalasi ham generic parametr bo'la olardi"
-      - "`Output` faqat `Self` bo'lishi shart"
-      - "`Distance + Distance` va `Distance + f64` ikki xil implementatsiya bo'lishi kerak (Rhs bo'yicha tanlanadi), natija tipi esa tanlangan implementatsiya bilan bir qiymatli aniqlanadi (Output)"
-      - "Associated type'lar faqat operatorlar uchun yaratilgan"
+      - "Tasodifiy tarixiy qaror: `Output` generic bo'lganda ham xulq aynan shunday bo'lardi"
+      - "`Output` doim `Self` bo'ladi, associated type esa shu cheklovni yozib qo'yish usuli"
+      - "`Rhs` bo'yicha bir nechta `impl` kerak, natija tipi esa har `impl`da bitta, yagona"
+      - "Operator trait'larida compiler qaytish tipini faqat associated type orqali ko'ra oladi"
     answer: 2
     explain: "Kiruvchi tip (Rhs) bo'yicha bir nechta implementatsiya kerak bo'lgani uchun u generic. Natija tipi esa implementatsiya tanlangach yagona, shuning uchun associated type. Qoida: 'kirish' tanlov beradi, 'chiqish' implementatsiyadan kelib chiqadi."
 task:

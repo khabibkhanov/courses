@@ -1,0 +1,100 @@
+- term: port
+  aliases: [port raqami, portlar, port'lar]
+  uz: "TCP va UDP header'dagi 16 bitli son (0-65535): host ichida paket qaysi ilovaga tegishli ekanini aniqlaydi. Header'da manba va manzil port bor."
+  course: networking
+  lesson: 36
+- term: socket
+  aliases: [socket'lar, socket'ga, socket'ni]
+  uz: "Ilovaning tarmoq oxirgi nuqtasi: kernel ichidagi obyekt, ilova unga fayl deskriptori orqali murojaat qiladi. TCP serverda tinglovchi (listening) va har ulanish uchun alohida ulangan (connected) socket bor."
+  course: networking
+  lesson: 36
+- term: 5-tuple
+  aliases: [5-tuple'lar, five-tuple, 5-tuple'ga]
+  uz: "Ulanishni yagona aniqlaydigan beshlik: protokol, manba IP, manba port, manzil IP, manzil port. Ikki ulanish bir vaqtda bir xil 5-tuple'ga ega bo'la olmaydi."
+  course: networking
+  lesson: 36
+- term: ephemeral port
+  aliases: [ephemeral port'lar, ephemeral port'ni, vaqtincha port]
+  uz: "Mijoz tomon chiquvchi ulanish uchun kernel tanlaydigan vaqtinchalik manba port. Linux'da standart oraliq net.ipv4.ip_local_port_range: 32768-60999."
+  course: networking
+  lesson: 36
+- term: listening socket
+  aliases: [listening socket'lar, tinglovchi socket, listener, listener'lar]
+  uz: "bind va listen bilan yaratilgan socket: faqat yangi ulanish so'rovlarini (SYN) kutadi va ma'lumot tashimaydi. Har qabul qilingan ulanish uchun accept yangi ulangan socket qaytaradi."
+  course: networking
+  lesson: 36
+- term: well-known port
+  aliases: [well-known, system port, system port'lar]
+  uz: "0-1023 oralig'idagi portlar (RFC 6335 System Ports): standart xizmatlar uchun (22 SSH, 80 HTTP, 443 HTTPS). Linux'da ularga bind qilish uchun root yoki CAP_NET_BIND_SERVICE kerak."
+  course: networking
+  lesson: 36
+- term: UDP
+  aliases: [UDP'da, UDP'ning, UDP'ga, UDP'ni]
+  uz: "User Datagram Protocol (RFC 768): IP ustiga port va ixtiyoriy checksum qo'shadigan 8 baytlik header. Ulanish, qayta yuborish, tartib kafolati va tiqilish nazorati yo'q, xabar chegaralari saqlanadi."
+  course: networking
+  lesson: 37
+- term: datagram
+  aliases: [datagram'lar, datagram'ni, datagram'ga, datagram'ning]
+  uz: "UDP'da bitta mustaqil xabar: bir send bir datagram, bir recv aynan bitta datagram. Tarmoq uni yo'qotishi, ikki marta yetkazishi yoki tartibini o'zgartirishi mumkin."
+  course: networking
+  lesson: 37
+- term: UDP checksum
+  aliases: [UDP checksum'i]
+  uz: "UDP header va payload'ni pseudo-header bilan birga qamraydigan 16 bitli Internet checksum. IPv4'da 0 qiymat 'hisoblanmagan' degani, IPv6'da checksum majburiy; hisoblangan qiymat 0 chiqsa 0xffff yuboriladi."
+  course: networking
+  lesson: 37
+- term: pseudo-header
+  aliases: [pseudo-header'ni, pseudo-header'da]
+  uz: "Checksum hisoblashda ishtirok etadigan, lekin yuborilmaydigan maydonlar: manba IP, manzil IP, protokol raqami va transport uzunligi. Noto'g'ri manzilga yetkazilgan segmentni aniqlashga yordam beradi."
+  course: networking
+  lesson: 37
+- term: ARQ
+  aliases: [Automatic Repeat reQuest]
+  uz: "Automatic Repeat reQuest: ishonchli uzatishning umumiy sxemasi, sequence raqam, ACK, timeout va qayta yuborishdan iborat. Stop-and-wait, Go-Back-N va Selective Repeat uning variantlari."
+  course: networking
+  lesson: 38
+- term: stop-and-wait
+  aliases: [stop-and-wait'da]
+  uz: "Yuboruvchi bitta paket yuborib ACK kutadigan eng oddiy ARQ sxemasi. Bir RTT'da bitta paket, shuning uchun tez va uzoq link'larda link bandligi juda past."
+  course: networking
+  lesson: 38
+- term: go-back-N
+  aliases: [Go-Back-N, GBN]
+  uz: "Oynali ARQ: kumulyativ ACK, qabul qiluvchi tartibdan tashqari paketni tashlaydi, taymer tugasa yuboruvchi eng eski tasdiqlanmagan paketdan boshlab butun oynani qayta yuboradi."
+  course: networking
+  lesson: 38
+- term: selective repeat
+  aliases: [Selective Repeat]
+  uz: "Oynali ARQ: qabul qiluvchi tartibdan tashqari paketlarni buferlaydi va har biriga alohida ACK beradi, yuboruvchi faqat yo'qolgan paketni qayta yuboradi. Raqamlar oraliqi oynadan kamida ikki baravar katta bo'lishi kerak."
+  course: networking
+  lesson: 38
+- term: pipelining
+  aliases: [pipelining'ni]
+  uz: "ACK kutmasdan bir nechta paketni ketma-ket yuborib turish: link va yo'l bir vaqtda band bo'ladi. Oynali ARQ sxemalari va TCP'ning asosi."
+  course: networking
+  lesson: 38
+- term: sequence number
+  aliases: [sequence raqam, sequence raqami, sequence raqamlar, sequence raqamlarni]
+  uz: "TCP header'idagi 32 bitli maydon: segmentdagi birinchi baytning raqami. TCP baytlarni sanaydi; SYN va FIN har biri bitta raqam egallaydi."
+  course: networking
+  lesson: 39
+- term: acknowledgment number
+  aliases: [ACK raqami, ACK raqam]
+  uz: "TCP header'idagi 32 bitli maydon (ACK flag yoqilganda ma'noli): yuboruvchi kutayotgan keyingi bayt raqami, ya'ni shu raqamgacha hamma bayt kelgan (kumulyativ ACK)."
+  course: networking
+  lesson: 39
+- term: data offset
+  aliases: [Data Offset]
+  uz: "TCP header'idagi 4 bitli maydon: header uzunligi 32 bitli so'zlarda (5 dan 15 gacha). Header 20 dan 60 baytgacha, options uchun eng ko'pi 40 bayt."
+  course: networking
+  lesson: 39
+- term: urgent pointer
+  aliases: [URG flag]
+  uz: "TCP header'idagi 16 bitli maydon, URG flag yoqilganda ma'noli: shoshilinch ma'lumotdan keyingi baytga ofset. Yangi ilovalarga ishlatish tavsiya etilmaydi."
+  course: networking
+  lesson: 39
+- term: PSH flag
+  aliases: [PSH, push flag]
+  uz: "TCP flag: yuboruvchi buferini bo'shatganini bildiradi. U yozuv (xabar) chegarasi emas va segment chegaralaridan mustaqil."
+  course: networking
+  lesson: 39

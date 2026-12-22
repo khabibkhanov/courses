@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Bitta goroutine `atomic.AddInt64(&n, 1)` chaqiradi, boshqasi sinxronlashsiz `fmt.Println(n)` bilan o'qiydi. Xotira modeli ma'nosida bu nima?"
     options:
-      - "Xavfsiz: n int64, o'qish hamisha atomic"
-      - "Xavfsiz, chunki yozuvchi atomic ishlatgan"
-      - "Data race: race bo'lmasligi uchun barcha kirishlar atomic bo'lishi kerak"
-      - "Faqat 32-bit platformada race"
+      - "Xavfsiz: `int64` qiymatni oddiy o'qish o'z-o'zidan atomic bo'ladi"
+      - "Xavfsiz: yozuvchi tomon atomic ishlatgani o'quvchiga ham yetarli"
+      - "Data race: u bilan bir vaqtdagi oddiy o'qish ham atomic bo'lishi kerak"
+      - "Faqat 32-bit platformada race, 64-bit platformada esa xavfsiz"
     answer: 2
     explain: "Ta'rifga ko'ra atomic istisno faqat barcha ishtirokchi kirishlar atomic bo'lsagina ishlaydi. Bitta oddiy o'qish yetarli: u atomic yozuv bilan bir vaqtda sodir bo'ladi va race hisoblanadi."
   - q: "GPS nuqtasining `lat` va `lon` qiymatlari ikkita alohida atomic o'zgaruvchida (masalan, float bitlari sifatida `atomic.Uint64` larda) saqlanadi. Yozuvchi ularni ketma-ket yangilaydi. O'quvchi nimani ko'rishi mumkin?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Har bir atomic amal alohida. Ikki o'zgaruvchi orasidagi izchillikni atomic bermaydi. Yechim: juftlikni bitta o'zgarmas struct'ga solib, atomic.Pointer bilan almashtirish, yoki mutex."
   - q: "CAS tsiklida `CompareAndSwap(old, next)` false qaytardi. To'g'ri keyingi qadam qaysi?"
     options:
-      - "Xato deb qaytish"
-      - "Tsiklni to'xtatib, Store(next) bilan majburan yozish"
-      - "time.Sleep qilib o'sha CompareAndSwap'ni takrorlash"
-      - "Joriy qiymatni qayta Load qilib, next ni yangidan hisoblab, qayta urinish"
+      - "Boshqa goroutine aralashganini xato deb bilib, funksiyadan qaytish"
+      - "Tsiklni to'xtatib, `Store(next)` bilan yangi qiymatni majburan yozish"
+      - "Biroz `time.Sleep` qilib, o'sha `old` va `next` bilan CAS'ni takrorlash"
+      - "Qiymatni qayta Load qilib, `next` ni yangidan hisoblab, qayta urinish"
     answer: 3
     explain: "false boshqa goroutine qiymatni o'zgartirganini bildiradi. Eski old bilan hisoblangan next yaroqsiz: yangi qiymatni o'qib, qayta hisoblash kerak. Store bilan majburlash boshqa yozuvchining yangilanishini yo'qotadi."
   - q: "Go atomic'lari qanday xotira tartibini beradi?"
     options:
-      - "Relaxed, acquire va release rejimlarini tanlash mumkin"
-      - "Faqat ketma-ket izchil (sequentially consistent) tartib: boshqa rejim yo'q"
-      - "Faqat acquire/release"
-      - "Tartib platformaga qarab o'zgaradi va hujjatlashtirilmagan"
+      - "Relaxed, acquire va release rejimlaridan birini tanlash mumkin"
+      - "Faqat sequentially consistent tartib, zaifroq rejimlar yo'q"
+      - "Faqat acquire/release tartibi, to'liq global tartib kafolatlanmaydi"
+      - "Tartib protsessor arxitekturasiga bog'liq va hujjatlashtirilmagan"
     answer: 1
     explain: "Hujjat va xotira modeli: barcha atomic amallar ketma-ket izchil tartibda bajarilgandek. Bu C++ seq_cst va Java volatile bilan bir xil semantika. Zaifroq rejimlar yo'q, shuning uchun model sodda."
   - q: "Servisda konfiguratsiyani almashtiruvchi `Reload` metodi `old := p.Load(); next := ...; p.Store(next)` yozadi va uni ikki goroutine bir vaqtda chaqirishi mumkin. Muammo nima va to'g'ri yechim qaysi?"
     options:
-      - "Muammo yo'q: Load va Store alohida atomic, shuning uchun ketma-ketlik ham atomic"
-      - "Muammo: Store faqat bitta goroutine'dan ruxsat etiladi"
-      - "Yangilanish yo'qolishi mumkin (lost update); CAS tsikli yoki mutex bilan yangilash kerak"
-      - "Muammo: atomic.Pointer faqat o'zgarmas tiplarni saqlaydi"
+      - "Muammo yo'q: Load va Store atomic, demak ular orasidagi ketma-ketlik ham atomic"
+      - "Store'ni bir necha goroutine chaqira olmaydi: unga bitta yozuvchi goroutine kerak"
+      - "Lost update bo'lishi mumkin: CAS tsikli yoki mutex bilan yangilash kerak"
+      - "atomic.Pointer almashtirishga yaramaydi: u faqat o'zgarmas tiplarni saqlaydi"
     answer: 2
     explain: "Ikki Reload ham bir xil old ni o'qib, har biri o'z next ini yozadi: biri ikkinchisining ishini bosib ketadi. Load-hisobla-Store ketma-ketligi atomic emas. CAS tsikli eskirgan old ni aniqlaydi va qayta urinadi."
   - q: "Quyidagi holatlardan qaysi birida atomic emas, mutex tanlash to'g'riroq?"
     options:
-      - "Alohida o'sib boruvchi so'rovlar hisoblagichi"
-      - "Servis to'xtatilayotganini bildiruvchi bayroq"
-      - "Konfiguratsiyaning to'liq snapshot'ini almashtirish"
-      - "Bir nechta maydonning o'zaro izchilligi shart bo'lgan struct'ni o'qish va yangilash"
+      - "Bir-biridan mustaqil, faqat o'sib boruvchi so'rovlar hisoblagichi"
+      - "Servis to'xtatilayotganini goroutine'larga bildiruvchi bool bayroq"
+      - "Konfiguratsiyaning to'liq tayyor snapshot'ini yangisiga almashtirish"
+      - "Maydonlari o'zaro izchil qolishi shart bo'lgan struct'ni yangilash"
     answer: 3
     explain: "Hisoblagich va bayroq atomic'ning ideal ishlatilishi, snapshot almashtirish atomic.Pointer bilan mumkin. Bir necha maydonning invarianti birga o'zgarishi kerak bo'lsa va snapshot usuli noqulay bo'lsa, mutex sodda va ishonchli."
 task:

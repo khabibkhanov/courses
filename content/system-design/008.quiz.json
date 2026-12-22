@@ -4,10 +4,10 @@
     {
       "q": "TLS 1.3 ning TLS 1.2 ga nisbatan latency jihatidan asosiy yutug'i nima?",
       "options": [
-        "Simmetrik shifrlash (AES) algoritmi TLS 1.2 ga nisbatan sezilarli tezroq ishlaydi",
-        "To'liq handshake 2 RTT dan 1 RTT ga qisqardi: klient birinchi xabarda key share yuboradi",
-        "Sertifikat endi kerak emas, server autentifikatsiyasi olib tashlangan",
-        "TCP handshake ni TLS ichiga qo'shib, uni butunlay olib tashlaydi"
+        "Simmetrik shifrlash (AES) TLS 1.2 ga nisbatan ancha tezroq bajariladigan bo'ldi",
+        "To'liq handshake 2 RTT dan 1 RTT ga qisqardi: key share darhol yuboriladi",
+        "Sertifikat tekshiruvi olib tashlandi, shuning uchun server javobini kutish shart emas",
+        "TCP handshake TLS ichiga qo'shildi va alohida aylanishga ehtiyoj butunlay qolmadi"
       ],
       "answer": 1,
       "why": "ClientHello bilan kalit almashish ma'lumoti birga yuboriladi, server javobidan keyin shifrlangan ma'lumot boshlanadi."
@@ -15,10 +15,10 @@
     {
       "q": "Hujumchi bir yil davomida server trafigini shifrlangan holda yozib oldi. Keyin serverning sertifikat maxfiy kaliti o'g'irlandi. TLS 1.3 ECDHE bilan o'rnatilgan ulanishlar uchun nima deyish mumkin?",
       "options": [
-        "Yozilgan trafik ochiladi, chunki sertifikat kaliti sessiya shifrlash kalitini beradi",
-        "Yozilgan trafik ochiladi, agar hujumchi ClientHello va ServerHello ni ham yozgan bo'lsa",
-        "Faqat handshake xabarlari ochiladi, ilova ma'lumoti himoyalangan holda qoladi",
-        "Ochilmaydi: kalitlar ephemeral ECDHE dan chiqqan va o'chirilgan, sertifikat kaliti faqat imzo uchun"
+        "Yozilgan trafik ochiladi, chunki sertifikat kaliti sessiya shifrlash kalitini tiklab beradi",
+        "Yozilgan trafik ochiladi, agar hujumchi ClientHello va ServerHello ni ham yozib olgan bo'lsa",
+        "Faqat handshake xabarlari ochiladi, ilova ma'lumoti esa himoyalangan holda qolaveradi",
+        "Ochilmaydi: kalitlar o'chirilgan ephemeral ECDHE dan chiqqan, sertifikat kaliti imzo uchun xolos"
       ],
       "answer": 3,
       "why": "TLS 1.3 da sertifikat kaliti faqat CertificateVerify imzosi uchun. Sessiya kalitlari har ulanishda yangi ECDHE dan chiqadi (forward secrecy). Hujumchi faqat kelajakda serverni taqlid qila oladi."
@@ -59,10 +59,10 @@
     {
       "q": "CDN 0-RTT ni yoqqan. Hujumchi early data li birinchi uchishni nusxalab boshqa edge serveriga yubordi; ikkala server ham bir xil ticket kalitiga ega. Eng ishonchli himoya qaysi?",
       "options": [
-        "Ilova qatlamida idempotency key: takror so'rov qaysi serverga kelsa ham bir marta bajariladi",
-        "Faqat TLS 1.3 ning forward secrecy si",
-        "Sertifikat muddatini qisqartirish",
-        "ECDSA ga o'tish"
+        "Ilovada idempotency key: takror so'rov qaysi serverga kelsa ham u faqat bir marta bajariladi",
+        "TLS 1.3 ning forward secrecy si: nusxalangan early data ni boshqa edge ocha olmaydi",
+        "Sertifikat muddatini qisqartirish: nusxalangan birinchi uchish tezroq yaroqsiz bo'ladi",
+        "ECDSA sertifikatiga o'tish: har bir imzo yangi bo'lgani uchun takror uchish rad etiladi"
       ],
       "answer": 0,
       "why": "TLS anti-replay mexanizmlari serverlar orasida izchil saqlash bo'lmasa to'liq ishlamaydi. Idempotency key replay ni ilova qatlamida zararsizlantiradi."
@@ -70,10 +70,10 @@
     {
       "q": "Brauzer saytga muammosiz ulanadi, lekin Java va curl bilan yozilgan mijozlar sertifikat xatosi beryapti. Eng ehtimoliy sabab?",
       "options": [
-        "TLS 1.3 Java da qo'llanmaydi",
-        "Server sertifikatning SAN ro'yxatida wildcard bor",
-        "Server faqat leaf sertifikatni yuboryapti, intermediate CA sertifikati zanjirda yo'q",
-        "Mijozlar OCSP stapling ni talab qilyapti"
+        "Java va curl TLS 1.3 ni qo'llamaydi, brauzer esa yangi versiya bilan ulana oladi",
+        "Server sertifikatining SAN ro'yxatida wildcard bor, uni faqat brauzerlar tushunadi",
+        "Server faqat leaf sertifikatni yuboryapti, intermediate CA zanjirda yo'q",
+        "Mijozlar OCSP stapling ni majburiy talab qiladi, brauzer esa usiz ham ulanadi"
       ],
       "answer": 2,
       "why": "Ba'zi brauzerlar yetishmayotgan intermediate ni o'zi topib oladi, boshqa klientlar esa zanjirni to'liq kutadi. Server leaf va intermediate larni yuborishi kerak, root ni emas."
@@ -103,10 +103,10 @@
     {
       "q": "Jamoa API da WAF, path bo'yicha routing va HTTP darajasidagi metrikalar xohlaydi. Load balancer esa TLS passthrough (L4) rejimida. Nima to'g'ri?",
       "options": [
-        "Passthrough da ham LB HTTP so'rovni ko'radi, chunki TLS 1.3 da sertifikat ochiq uzatiladi",
-        "Faqat TLS 1.2 ga qaytish kerak, chunki TLS 1.3 L7 funksiyalarni bloklaydi",
-        "LB da TLS ni tugatish (L7) kerak: passthrough da LB shifrlangan baytlarni ko'radi, HTTP ni o'qiy olmaydi",
-        "Backend lar HTTP/3 ga o'tsa, L4 LB ham so'rovlarni ko'ra oladi va yo'naltiradi"
+        "Passthrough da ham LB HTTP so'rovni ko'radi, chunki TLS 1.3 sertifikatni ochiq uzatadi",
+        "TLS 1.2 ga qaytish kerak, chunki TLS 1.3 shifrlashi L7 funksiyalarini bloklab qo'yadi",
+        "TLS ni LB da tugatish (L7) kerak: passthrough da u HTTP ni o'qiy olmaydi",
+        "Backend lar HTTP/3 ga o'tsa, L4 LB ham so'rovlarni ko'rib, path bo'yicha yo'naltiradi"
       ],
       "answer": 2,
       "why": "Passthrough shifrlangan trafikni ochmasdan o'tkazadi. L7 funksiyalar uchun TLS LB da tugashi kerak, ichkarida esa re-encryption yoki ishonchli tarmoqda ochiq HTTP."

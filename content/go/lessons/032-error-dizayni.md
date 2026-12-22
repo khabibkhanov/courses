@@ -16,18 +16,18 @@ sources:
 quiz:
   - q: "Ikki xato holati bor: (1) hisobda mablag' yetarli emas, buni deyarli har bir chaqiruvchi tekshiradi; (2) to'lov rad etildi, kerakli ma'lumot rad etish kodi. Qaysi dizayn mos?"
     options:
-      - "Ikkalasi uchun ham faqat xato matni, chaqiruvchi matnni tekshiradi"
-      - "Ikkalasi uchun ham sentinel qiymat, kodni esa matnga qo'shib yoziladi"
-      - "(1) uchun sentinel qiymat (`ErrInsufficientFunds`), (2) uchun `Code` maydonli xato tipi"
-      - "Ikkalasi uchun ham panic, chaqiruvchi recover qiladi"
+      - "Ikkalasi uchun faqat xato matni: chaqiruvchi matnni tekshirib ajratadi"
+      - "Ikkalasi uchun sentinel qiymat: rad etish kodi xato matniga qo'shiladi"
+      - "(1) uchun sentinel qiymat (`ErrInsufficientFunds`), (2) uchun `Code` maydonli tip"
+      - "Ikkalasi uchun panic: chaqiruvchi recover qilib sababini aniqlab oladi"
     answer: 2
     explain: "100 Go Mistakes qoidasi: kutilgan xatolar qiymat (sentinel) sifatida, kutilmagan va qo'shimcha ma'lumot talab qiladigan xatolar tip sifatida loyihalanadi. Matnni tekshirish buziladigan usul, kodni matnga qo'shish esa chaqiruvchini uni qayta tahlil qilishga majbur qiladi. Panic oddiy xato holati uchun emas (33-dars)."
   - q: "Servis qatlami `store` xatosini `logger.Printf` bilan yozib, keyin `fmt.Errorf(\"service: %w\", err)` qaytaradi; handler esa uni yana log qiladi. Nima noto'g'ri va nima qilish kerak?"
     options:
-      - "Xato ikki marta qayta ishlanadi (log ham xatoni qayta ishlash). O'rab qaytaring, log'ni faqat chegarada (handler) yozing"
-      - "Hech narsa noto'g'ri emas, ko'p log yaxshi"
-      - "Xatoni log qilib, `nil` qaytarish kerak, shunda chaqiruvchi bilmaydi"
-      - "Log'ni service'da qoldirib, handler'da `panic(err)` chaqirish kerak"
+      - "Xato ikki marta qayta ishlanyapti: o'rab qaytaring, log'ni handler'da yozing"
+      - "Hech narsa noto'g'ri emas: har qatlamdagi log debug qilishni osonlashtiradi"
+      - "Service xatoni log qilib `nil` qaytarsin, shunda handler uni takror log qilib yurmaydi"
+      - "Log'ni service'da qoldirib, handler'da o'rniga `panic(err)` chaqirish kerak"
     answer: 0
     explain: "100 Go Mistakes #52: xatoni log qilish uni qayta ishlash degani, shuning uchun log qilish yoki qaytarish tanlanadi, ikkalasi emas. Ikki marta log debug'ni qiyinlashtiradi (bir xato ikki qatorda). Xatoni yutib nil qaytarish chaqiruvchini yolg'on muvaffaqiyat bilan aldaydi."
   - q: "Code Review Comments qoidasiga mos xato qatori qaysi?"
@@ -40,26 +40,26 @@ quiz:
     explain: "Xato qatori bosh harf bilan boshlanmasligi (ism yoki qisqartma bo'lmasa) va tinish belgisi bilan tugamasligi kerak, chunki u odatda boshqa kontekstdan keyin chop etiladi: `log.Printf(\"Reading %s: %v\", filename, err)`. Qolgan variantlarda bosh harf, nuqta yoki ortiqcha ERROR prefiksi bor."
   - q: "Beshta kutubxona turli tipdagi vaqtinchalik xatolarni qaytaradi, qayta urinish kodi esa hamma joyda bir xil bo'lishi kerak. Qaysi yondashuv eng kam bog'lanish beradi?"
     options:
-      - "Har bir kutubxonaning xato tipini import qilib, ketma-ket `errors.As` chaqirish"
-      - "`interface{ Retryable() bool }` kabi xulq-atvor interface'ini e'lon qilib, `errors.As` bilan shu interface'ni qidirish"
-      - "Xato matnida `timeout` so'zini qidirish"
-      - "Hamma vaqtinchalik xatolar uchun yagona global sentinel o'zgaruvchi"
+      - "Har bir kutubxonaning xato tipini import qilib, ularni ketma-ket `errors.As` bilan tekshirish"
+      - "`interface{ Retryable() bool }` e'lon qilib, `errors.As` bilan aynan shu xulqni qidirish"
+      - "Xato matnida `timeout` so'zi bor-yo'qligini `strings.Contains` bilan qidirish"
+      - "Barcha vaqtinchalik xatolar uchun bitta global sentinel e'lon qilib, `errors.Is` chaqirish"
     answer: 1
-    explain: "As ikkinchi argument sifatida interface tipiga ko'rsatkichni qabul qiladi, shuning uchun chaqiruvchi faqat xulqni biladi va yangi tip qo'shilganda kodi o'zgarmaydi (blogdagi `net.Error` ham shu g'oyaga asoslangan). Birinchi variant kutubxonalarga bog'laydi, matn qidirish mo'rt, yagona sentinel esa har bir kutubxona xatosini o'rash va tarjima qilishni talab qiladi."
+    explain: "As ikkinchi argument sifatida interface tipiga ko'rsatkichni qabul qiladi, shuning uchun chaqiruvchi faqat xulqni biladi va yangi tip qo'shilganda kodi o'zgarmaydi (blogdagi `net.Error` ham shu g'oyaga asoslangan). Har bir kutubxona tipini import qilish kutubxonalarga bog'laydi, matn qidirish mo'rt, yagona sentinel esa har bir kutubxona xatosini o'rash va tarjima qilishni talab qiladi."
   - q: "Nega blog `return fmt.Errorf(\"%w\", ErrPermission)` ni `return ErrPermission` dan afzal ko'radi?"
     options:
-      - "Chunki `%w` xatoni tezroq qaytaradi"
-      - "Chunki sentinel'ni to'g'ridan-to'g'ri qaytarish kompilyatsiya xatosi"
-      - "Chunki chaqiruvchilar `==` ga tayanib qolmaydi va `errors.Is` ishlatishga majbur bo'ladi; keyinroq kontekst qo'shish API'ni buzmaydi"
-      - "Chunki `Is` faqat o'ralgan xatolarda ishlaydi"
+      - "Chunki `%w` yangi qiymat yaratmaydi va xatoni tezroq qaytaradi"
+      - "Chunki sentinel'ni bevosita qaytarish kompilyatsiya xatosi beradi"
+      - "Chunki chaqiruvchilar `==` ga emas, `errors.Is` ga tayanadi"
+      - "Chunki `errors.Is` faqat o'ralgan xatolardagina mos kelishni topadi"
     answer: 2
     explain: "Sentinel'ni to'g'ridan-to'g'ri qaytarsangiz, kimdir `err == pkg.ErrPermission` yozadi va keyin kontekst qo'shish uni buzadi. O'ralgan qiymat qaytarilsa, hamma `errors.Is` ishlatadi. Tezlik haqida da'vo yo'q, `==` kompilyatsiya bo'ladi, `Is` esa o'ralmagan xatoda ham ishlaydi."
   - q: "`func Lookup(key string) string` kalit yo'q bo'lsa `\"\"` qaytaradi. Bu dizaynning asosiy muammosi nima?"
     options:
-      - "Chaqiruvchi `\"\"` ni xato belgisi sifatida tekshirishni unutishi mumkin va bo'sh qiymat bilan yo'q kalitni ajrata olmaydi. `(value, ok)` yoki `error` qaytarish kerak"
-      - "Go string qaytarishga ruxsat bermaydi"
-      - "Funksiya nomi `Get` bo'lishi shart"
-      - "Muammo yo'q, standart kutubxona hamma joyda shunday qiladi"
+      - "Chaqiruvchi `\"\"` ni tekshirishni unutadi, bo'sh qiymatni ham ajratolmaydi"
+      - "Go funksiyasi xato holatida string turidagi qiymat qaytarishiga ruxsat bermaydi"
+      - "Qiymat qaytaradigan bunday funksiyaning nomi `Get` bilan boshlanishi shart"
+      - "Muammo yo'q: standart kutubxona ham yo'q qiymatni doim shunday bildiradi"
     answer: 0
     explain: "Code Review Comments 'in-band errors' deb ataydi: xatoni oddiy qiymat ichida yuborish. Ko'p qiymat qaytarish buni oldini oladi va `Parse(Lookup(key))` kabi noto'g'ri ishlatish kompilyatsiya xatosiga aylanadi. Hujjat strings paketidagi ba'zi funksiyalar in-band qiymat qaytarishini tan oladi, lekin umumiy qoida xatoni alohida qiymat bilan qaytarishdir."
 task:

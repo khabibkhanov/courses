@@ -1,0 +1,156 @@
+# DSA kursi, 6-modul (2-yarmi) atamalari, darslar: 59-65.
+- term: Bellman-Ford
+  aliases: [Bellman-Ford algoritmi]
+  uz: "Bitta manbadan eng qisqa yo'llar algoritmi: hamma qirralarni n - 1 marta relax qiladi. Manfiy vaznlarni ko'taradi va manfiy siklni aniqlaydi, vaqti O(V * E)."
+  course: dsa
+  lesson: 59
+- term: manfiy sikl
+  aliases: [negative cycle, manfiy vaznli sikl]
+  uz: "Umumiy vazni manfiy bo'lgan yo'naltirilgan sikl. Uni har aylanganda yo'l qisqaradi, shuning uchun unga yetib boriladigan tugunlar uchun eng qisqa yo'l mavjud emas (-Infinity)."
+  course: dsa
+  lesson: 59
+- term: SPFA
+  aliases: [Shortest Path Faster Algorithm]
+  uz: "Bellman-Ford'ning navbat bilan tezlashtirilgan varianti: faqat masofasi o'zgargan tugunning chiquvchi qirralari relax qilinadi. Amalda tez, lekin eng yomon holati O(V * E)."
+  course: dsa
+  lesson: 59
+- term: Floyd-Warshall
+  aliases: [Floyd-Warshall algoritmi, Warshall]
+  uz: "Barcha tugun juftliklari orasidagi eng qisqa masofalarni O(n^3) vaqt va O(n^2) xotirada topuvchi DP: oraliq tugunlar to'plami k bo'yicha bittadan kengaytiriladi."
+  course: dsa
+  lesson: 60
+- term: tranzitiv yopilish
+  aliases: [transitive closure]
+  uz: "Har tugun juftligi (u, v) uchun u dan v ga yo'l bor-yo'qligini ko'rsatuvchi mantiqiy matritsa. Warshall varianti Floyd-Warshall'ning vaznsiz, mantiqiy ko'rinishi."
+  course: dsa
+  lesson: 60
+- term: eksentrisitet
+  aliases: [eccentricity]
+  uz: "Tugundan boshqa tugunlarning eng uzog'igacha bo'lgan eng qisqa masofa. Eksentrisiteti eng kichik tugun grafning markazi hisoblanadi."
+  course: dsa
+  lesson: 60
+- term: 0-1 BFS
+  aliases: [zero-one BFS]
+  uz: "Qirra vazni faqat 0 yoki 1 bo'lgan graflarda O(V + E) da eng qisqa yo'l: 0 vazndagi qirra bo'yicha tugun deque boshiga, 1 vazndagi qirra bo'yicha oxiriga qo'shiladi."
+  course: dsa
+  lesson: 61
+- term: A*
+  aliases: [A star, A-star]
+  uz: "Maqsad tugun ma'lum bo'lganda eng qisqa yo'l qidiruvi: tugun f = g + h bo'yicha tanlanadi (g - o'tilgan masofa, h - maqsadgacha qolgan masofa bahosi). h = 0 bo'lsa Dijkstra'ga teng."
+  course: dsa
+  lesson: 61
+- term: evristika
+  aliases: [heuristic, evristik baho]
+  uz: "A* da tugundan maqsadgacha qolgan masofaning bahosi h(v). Qidiruvni maqsad tomonga yo'naltiradi; sifati algoritm tezligini va natija optimalligini belgilaydi."
+  course: dsa
+  lesson: 61
+- term: admissible evristika
+  aliases: [admissible heuristic, admissible]
+  uz: "Maqsadgacha haqiqiy masofadan hech qachon katta bo'lmagan baho. A* admissible evristika bilan optimal yo'l topishni kafolatlaydi."
+  course: dsa
+  lesson: 61
+- term: consistent evristika
+  aliases: [consistent heuristic, monoton evristika]
+  uz: "Har qirra (u, v, w) uchun h(u) <= w + h(v) shartini bajaruvchi evristika. Unda har tugun bir marta kengaytiriladi va qayta ochish kerak bo'lmaydi."
+  course: dsa
+  lesson: 61
+- term: spanning tree
+  aliases: [spanning daraxt, qamrab oluvchi daraxt]
+  uz: "Bog'langan grafning hamma tugunini qamrab oluvchi va sikli yo'q qism graf: V tugunli grafda aynan V - 1 ta qirrasi bor."
+  course: dsa
+  lesson: 62
+- term: minimal spanning tree
+  aliases: [MST, minimum spanning tree, minimal spanning daraxt]
+  uz: "Qirralari vazni yig'indisi eng kam bo'lgan spanning tree. Kruskal va Prim algoritmlari bilan topiladi; vaznlar takrorlansa bir nechta MST bo'lishi mumkin, jami vazni esa bir xil."
+  course: dsa
+  lesson: 62
+- term: Kruskal algoritmi
+  aliases: [Kruskal]
+  uz: "MST algoritmi: qirralarni vazn bo'yicha saralab, Union-Find yordamida sikl hosil qilmaydiganlarini qo'shadi. Vaqti O(E log E)."
+  course: dsa
+  lesson: 62
+- term: Prim algoritmi
+  aliases: [Prim]
+  uz: "MST algoritmi: bitta tugundan boshlab daraxtni har qadamda daraxtdan tashqariga chiqadigan eng arzon qirra bilan kengaytiradi. Heap bilan O(E log V), massiv bilan O(V^2)."
+  course: dsa
+  lesson: 62
+- term: cut xossasi
+  aliases: [cut property, kesim xossasi]
+  uz: "Tugunlarni ikki qismga bo'lganda ikki qismni bog'laydigan eng yengil qirra (vaznlar har xil bo'lsa) MST ga kiradi. Kruskal va Prim to'g'riligi shunga tayanadi."
+  course: dsa
+  lesson: 62
+- term: bipartite graf
+  aliases: [bipartite, ikki qismli graf]
+  uz: "Tugunlarini ikki guruhga shunday bo'lish mumkin bo'lgan graf, har qirra turli guruhlarni bog'laydi. Faqat va faqat toq uzunlikdagi sikl bo'lmaganda bipartite bo'ladi."
+  course: dsa
+  lesson: 63
+- term: 2-ranglash
+  aliases: [ikki ranglash, two-coloring, ranglash]
+  uz: "Tugunlarga ikki rangdan birini shunday berishki, qo'shni tugunlar turli rangda bo'lsin. BFS/DFS bilan O(V + E) da topiladi yoki toq sikl aniqlanadi."
+  course: dsa
+  lesson: 63
+- term: matching
+  aliases: [juftlashtirish, maksimal juftlashtirish]
+  uz: "Graf qirralarining shunday to'plami, hech ikkisi umumiy tugunga ega emas. Bipartite grafda maksimal matching Kuhn algoritmi yoki maksimal oqim bilan topiladi."
+  course: dsa
+  lesson: 63
+- term: augmenting path
+  aliases: [kengaytiruvchi yo'l]
+  uz: "Matching'da bo'sh tugundan bo'sh tugungacha, juftlangan va juftlanmagan qirralarni almashtirib boradigan yo'l; oqimda esa s dan t gacha qoldiq sig'imi musbat yo'l. Bo'ylab siljitish natijani 1 ga oshiradi."
+  course: dsa
+  lesson: 63
+- term: ko'prik
+  aliases: [bridge, ko'prik qirra]
+  uz: "Olib tashlanganda grafning bog'langan komponentlari soni oshadigan qirra. DFS daraxt qirrasi (u, v) uchun low[v] > tin[u] bo'lganda ko'prik."
+  course: dsa
+  lesson: 64
+- term: artikulyatsiya nuqtasi
+  aliases: [articulation point, cut vertex]
+  uz: "Olib tashlanganda grafning bog'langan komponentlari soni oshadigan tugun. Root bo'lmagan u uchun biror bolada low[v] >= tin[u] bo'lsa, root uchun kamida ikki bola bo'lsa shunday."
+  course: dsa
+  lesson: 64
+- term: low-link
+  aliases: [low, low qiymati, low link]
+  uz: "DFS'da tugun sub-daraxtidan ko'pi bilan bitta orqaga qirra bilan yetib boriladigan eng kichik kirish vaqti (tin). Ko'priklar, artikulyatsiya nuqtalari va SCC topishda ishlatiladi."
+  course: dsa
+  lesson: 64
+- term: kuchli bog'langan komponent
+  aliases: [SCC, strongly connected component]
+  uz: "Yo'naltirilgan grafda har ikki tugun bir-biriga yo'l bilan yetib boradigan eng katta tugunlar to'plami. Tarjan algoritmi yoki Kosaraju bilan O(V + E) da topiladi."
+  course: dsa
+  lesson: 64
+- term: Tarjan algoritmi
+  aliases: [Tarjan]
+  uz: "Bitta DFS, tin, low va stek bilan kuchli bog'langan komponentlarni topuvchi algoritm: low[u] == tin[u] bo'lsa u komponent ildizi va stekdan u gacha olinganlar bitta komponent."
+  course: dsa
+  lesson: 64
+- term: kondensatsiya
+  aliases: [condensation graph, kondensatsiya grafi]
+  uz: "Yo'naltirilgan grafda har kuchli bog'langan komponent bitta tugunga siqilgan graf. U har doim DAG bo'ladi."
+  course: dsa
+  lesson: 64
+- term: maksimal oqim
+  aliases: [max flow, maximum flow, maksimal oqim masalasi]
+  uz: "Sig'imli yo'naltirilgan tarmoqda manbadan oqimgacha yuborish mumkin bo'lgan eng katta oqim; sig'im va saqlanish shartlariga bo'ysunadi."
+  course: dsa
+  lesson: 65
+- term: residual graf
+  aliases: [residual network, qoldiq graf, residual tarmoq]
+  uz: "Hozirgi oqimga nisbatan har qirra uchun oldinga qoldiq (sig'im - oqim) va teskari qoldiq (oqim) saqlovchi graf. Kengaytiruvchi yo'l shu grafda qidiriladi."
+  course: dsa
+  lesson: 65
+- term: Ford-Fulkerson
+  aliases: [Ford-Fulkerson usuli]
+  uz: "Maksimal oqim usuli: residual grafda kengaytiruvchi yo'l topilguncha uning bottleneck miqdoricha oqimni oshirish. Butun sig'imlarda vaqti O(E * F)."
+  course: dsa
+  lesson: 65
+- term: Edmonds-Karp
+  aliases: [Edmonds-Karp algoritmi]
+  uz: "Ford-Fulkerson'ning kengaytiruvchi yo'lni BFS bilan (eng kam qirrali) tanlaydigan varianti. Vaqti O(V * E^2) va sig'imlarga bog'liq emas."
+  course: dsa
+  lesson: 65
+- term: minimal kesim
+  aliases: [min cut, minimum cut, minimal s-t kesim]
+  uz: "Manbani oqimdan ajratuvchi tugunlar bo'linishi bo'yicha chiquvchi qirralar sig'imi yig'indisi eng kam bo'lgan kesim. Max-flow min-cut teoremasi: u maksimal oqim qiymatiga teng."
+  course: dsa
+  lesson: 65

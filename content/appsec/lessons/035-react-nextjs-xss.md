@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "React komponentida `<p>{comment.text}</p>` yozilgan, `comment.text` = `<img src=x onerror=alert(1)>`. Nima bo'ladi?"
     options:
-      - "Rasm yaratiladi va onerror ishlaydi"
-      - "React xato tashlaydi"
-      - "React JSX ichidagi matn ifodasini kodlaydi: qiymat matn sifatida ko'rinadi, tag yaratilmaydi"
-      - "Faqat server-render qilinganda xavfsiz"
+      - "`img` elementi yaratiladi, rasm yuklanmagach `onerror` ishga tushadi"
+      - "React matn ichida HTML borligini sezib, render paytida xato tashlaydi"
+      - "Qiymat matn sifatida ko'rinadi: JSX uni kodlab chiqaradi"
+      - "Faqat server-renderda xavfsiz: klientda qiymat HTML sifatida o'qiladi"
     answer: 2
-    explain: "JSX ifodasi matn tuguni sifatida qo'yiladi (server-renderda esa escape qilinadi), shuning uchun markup tahlil qilinmaydi. Xavf React'ning shu himoyasidan chetga chiqiladigan joylarda: dangerouslySetInnerHTML, ref orqali innerHTML, URL atributlari va boshqalar."
+    explain: "JSX ifodasi matn tuguni sifatida qo'yiladi (server-renderda esa escape qilinadi), shuning uchun markup tahlil qilinmaydi va tag yaratilmaydi. Xavf React'ning shu himoyasidan chetga chiqiladigan joylarda: dangerouslySetInnerHTML, ref orqali innerHTML, URL atributlari va boshqalar."
   - q: "Quyidagi komponent API'dan kelgan obyektni to'g'ridan-to'g'ri yoyadi. Hujumchi profilga `{\"dangerouslySetInnerHTML\": {\"__html\": \"<img src=x onerror=alert(1)>\"}}` yozdi. Nima uchun xavfli?\n\n```tsx\nfunction Badge({ attrs }: { attrs: Record<string, unknown> }) {\n  return <div {...attrs}>belgi</div>;\n}\n```"
     options:
-      - "Yoyilgan props orasida dangerouslySetInnerHTML bo'lishi mumkin, u bolalar o'rniga xom HTML qo'yadi"
-      - "Props yoyish React'da taqiqlangan"
-      - "Faqat `onClick` kabi funksiya xavfli, obyekt emas"
-      - "Hech narsa: React hamma props'ni kodlaydi"
+      - "Yoyilgan props ichida `dangerouslySetInnerHTML` xom HTML qo'yishi mumkin"
+      - "JSX'da props yoyish taqiqlangan, shuning uchun React bu yerda xato tashlaydi"
+      - "Xavf faqat `onClick` kabi funksiya props'da, JSON'dan kelgan obyekt zararsiz"
+      - "Xavf yo'q: React yoyilgan props qiymatlarini, `__html` ni ham kodlaydi"
     answer: 0
     explain: "Props nomlari ham ma'lumot bo'lsa, hujumchi xavfli prop'ni o'zi tanlaydi. React props qiymatlarini atribut sifatida kodlaydi, lekin dangerouslySetInnerHTML maxsus prop: u kodlashni ataylab o'chiradi. Tuzatish: faqat ruxsat etilgan prop nomlarini ro'yxatdan olish."
   - q: "Markdown'dan HTML'ga o'tkazgich foydalanuvchi izohida xom HTML teglarini o'tkazib yuboradi. Natija `dangerouslySetInnerHTML` ga beriladi. Qaysi tuzatish to'g'ri yo'nalish?"
     options:
-      - "`<script>` so'zini regex bilan o'chirish"
-      - "Faqat izohni bazaga yozishda escape qilish"
-      - "Xavfsiz, chunki Markdown HTML emas"
-      - "Chiqishdan oldin ishonchli sanitizer (cheklangan allowlist) bilan tozalash yoki o'tkazgichda xom HTML'ni o'chirish"
+      - "`<script>` so'zini regex bilan o'chirib, qolgan HTML'ni o'zgarishsiz chiqarish"
+      - "Izohni bazaga yozishda bir marta escape qilib, chiqishda tekshirmaslik"
+      - "Tuzatish kerak emas: Markdown HTML emas, natijasi ishonchli hisoblanadi"
+      - "Sanitizer (allowlist) bilan tozalash yoki o'tkazgichda xom HTML'ni o'chirish"
     answer: 3
     explain: "Markdown ko'p implementatsiyada xom HTML'ni o'tkazib yuboradi, shuning uchun natija ishonchsiz HTML. Regex-filtr ishonchsiz (33-dars), bazaga yozishdagi escape esa boshqa kontekstlarni buzadi. Allowlist asosidagi sanitizer (36-dars) yoki xom HTML o'chirilgan renderer to'g'ri yo'nalish."
   - q: "Next.js sahifasida `<a href={user.website}>` yozilgan. OWASP Cheat Sheet React 19 `src` va `href` dagi `javascript:` URL'larni bloklashini aytadi, lekin bu ilovaga xos URL validatsiyasini almashtirmasligini ham qo'shadi. Bu nimani anglatadi?"
     options:
-      - "React 19 dan keyin URL tekshiruvi kerak emas"
-      - "Blok framework versiyasiga va aniq atribut hamda sxemaga bog'liq; qaysi sxema va manzillar ruxsat etilishini ilovaning o'zi allowlist bilan belgilaydi"
-      - "Blok faqat server-renderda ishlaydi"
-      - "`javascript:` xavfli emas, shuning uchun hech narsa kerak emas"
+      - "React 19 dan keyin `href` uchun alohida URL tekshiruvini yozish kerak bo'lmaydi"
+      - "Framework bloki cheklangan: ruxsat etilgan manzillarni ilovaning o'zi belgilaydi"
+      - "Blok faqat server-renderda ishlaydi, klientdagi `href` uchun esa regex kerak bo'ladi"
+      - "`javascript:` URL aslida xavfli emas, blok faqat eski brauzerlar uchun qo'shilgan"
     answer: 1
-    explain: "Framework bloki umumiy tarmoq: u ma'lum atribut va bitta xavfli sxemani ushlaydi. Qaysi sxemalar (masalan faqat http, https, mailto) va qaysi manzillar sizning mahsulotingizga mos ekanini framework bilmaydi, shuning uchun allowlist asosidagi tekshiruv (34-dars) saqlanadi. Bu blok React 19 dan keladi, undan oldingi versiyalarga tayanmang."
+    explain: "Framework bloki umumiy tarmoq: u ma'lum atribut va bitta xavfli sxemani ushlaydi va framework versiyasiga bog'liq. Qaysi sxemalar (masalan faqat http, https, mailto) va qaysi manzillar mahsulotingizga mos ekanini framework bilmaydi, shuning uchun allowlist asosidagi tekshiruv (34-dars) saqlanadi. Bu blok React 19 dan keladi, undan oldingi versiyalarga tayanmang."
   - q: "Server Component foydalanuvchi obyektini (parol hash maydoni bilan) to'liq Client Component'ga props sifatida uzatdi. Bu XSS'ga qanday aloqador?"
     options:
-      - "Aloqasi yo'q: props kodlanadi"
-      - "Faqat parol hash maxfiylik muammosi, XSS bilan bog'liq emas"
-      - "Klientga uzatilgan hamma narsa sahifaga serializatsiya qilinadi va brauzerda ishlayotgan har qanday skript (XSS bilan ham) o'qiy oladi"
-      - "Server Component'lar klientga hech narsa yubormaydi"
+      - "Aloqasi yo'q: React props'ni kodlaydi, shuning uchun brauzerga xavf yetmaydi"
+      - "Bu faqat serverdagi log muammosi: hash brauzerga bormaydi, XSS uni ko'rmaydi"
+      - "Uzatilgan hamma narsa brauzerga yetib boradi va XSS skripti uni o'qiy oladi"
+      - "Server Component klientga faqat tayyor HTML yuboradi, props serverda qoladi"
     answer: 2
-    explain: "Client Component'ga uzatilgan props brauzerga yetib boradi (sahifa ma'lumotlari ichida). Ortiqcha maydon maxfiylik oqishi, XSS bo'lsa esa hujumchiga tayyor ma'lumot. Qoida: klientga faqat kerakli maydonlarni uzating (nextjs-data-security qo'llanmasi shu yo'nalishda)."
+    explain: "Client Component'ga uzatilgan props serializatsiya qilinib, sahifa ma'lumotlari ichida brauzerga yetib boradi. Ortiqcha maydon maxfiylik oqishi, XSS bo'lsa esa hujumchiga tayyor ma'lumot. Qoida: klientga faqat kerakli maydonlarni uzating (nextjs-data-security qo'llanmasi shu yo'nalishda)."
   - q: "`useEffect` ichida `ref.current.innerHTML = comment.html` yozilgan. Nega bu kod review'da `dangerouslySetInnerHTML` bilan bir xil darajada ko'rilishi kerak?"
     options:
-      - "Ular bir xil sink: xom HTML'ni DOM'ga yozadi, React kodlashi aylanib o'tiladi"
-      - "ref ishlatish React'da taqiqlangan"
-      - "innerHTML faqat server tomonida xavfli"
-      - "useEffect HTML'ni avtomatik tozalaydi"
+      - "Ikkalasi bir xil sink: xom HTML'ni DOM'ga yozib, React kodlashini chetlab o'tadi"
+      - "`ref` orqali DOM'ga murojaat qilish React'da taqiqlangan va build xatosi beradi"
+      - "`innerHTML` faqat server tomonida xavfli, shuning uchun review'da alohida qayd etiladi"
+      - "`useEffect` ichidagi HTML avtomatik tozalanadi, lekin renderni sekinlashtiradi"
     answer: 0
     explain: "ref orqali innerHTML React'ning virtual DOM va kodlash qatlamini chetlab o'tadi, natijada xuddi dangerouslySetInnerHTML kabi ishonchsiz HTML sink bo'ladi. Qidiruv uchun ikkalasini ham grep qilish va review'da belgilash kerak."
 task:

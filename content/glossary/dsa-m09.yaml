@@ -1,0 +1,76 @@
+# DSA kursi, 9-modul atamalari (satr algoritmlari), darslar: 87-91.
+- term: border
+  aliases: [border'i, border'lar]
+  uz: "Satrning xos (butun satrdan qisqa) prefiksi bo'lib, shu satrning suffixi ham bo'lgan qismi. Masalan, aaba ning border'i a: u ham boshida, ham oxirida turadi."
+  course: dsa
+  lesson: 87
+- term: prefix function
+  aliases: [prefiks-funksiya, prefix-funksiya]
+  uz: "pi[i] - s[0..i] qismining eng uzun border'i uzunligi. Naqsh uchun bir marta O(m) da hisoblanadi va KMP qidiruvida moslik buzilganda qaysi holatga qaytishni aytadi."
+  course: dsa
+  lesson: 87
+- term: KMP
+  aliases: [Knuth-Morris-Pratt]
+  uz: "Naqshni prefiks-funksiya bilan oldindan qayta ishlab, matnda ko'rsatkichni orqaga qaytarmasdan O(n + m) da qidiradigan algoritm (Knuth, Morris, Pratt)."
+  course: dsa
+  lesson: 87
+- term: satr davri
+  aliases: [eng kichik davr, period]
+  uz: "s[i] = s[i + p] barcha i uchun o'rinli bo'ladigan eng kichik p. Prefiks-funksiyadan p = n - pi[n - 1] bilan topiladi; butun takror bo'lishi uchun p n ni bo'lishi ham kerak."
+  course: dsa
+  lesson: 87
+- term: rolling hash
+  aliases: [polinomial xesh]
+  uz: "Oyna siljiganda xeshni O(1) da yangilaydigan xesh: eski belgining hissasi ayiriladi, qolgani bazaga ko'paytirilib, yangi belgi qo'shiladi. Hamma amal modul bo'yicha bajariladi."
+  course: dsa
+  lesson: 88
+- term: Rabin-Karp
+  aliases: [Rabin-Karp algoritmi]
+  uz: "Naqsh va matn oynalarini rolling hash qiymatlari bilan solishtiradigan qidiruv. Xesh teng bo'lganda satrlarni tekshirish kerak; kutilgan vaqt O(n + m), eng yomon holat O(n * m)."
+  course: dsa
+  lesson: 88
+- term: yolg'on moslik
+  aliases: [false positive]
+  uz: "Xeshlar teng, lekin satrlar teng emas bo'lgan holat (to'qnashuv natijasi). Rabin-Karp'da uni belgima-belgi tekshiruv aniqlaydi va natijaga o'tkazmaydi."
+  course: dsa
+  lesson: 88
+- term: Z-function
+  aliases: [Z-massiv, Z-array]
+  uz: "z[i] - s va s[i..] suffix'ining umumiy prefiksi uzunligi. Z-quti yordamida butun massiv O(n) da hisoblanadi."
+  course: dsa
+  lesson: 89
+- term: Z-quti
+  aliases: [Z-box]
+  uz: "Z-function hisoblashda hozirgacha topilgan eng o'ngga yetgan moslik oralig'i [l, r): undagi s[l..r) satr boshining nusxasi. Quti ichida z[i] ni z[i - l] dan r - i bilan cheklab olamiz."
+  course: dsa
+  lesson: 89
+- term: palindrom
+  aliases: [palindrome, palindromik]
+  uz: "Oldidan ham, orqasidan ham bir xil o'qiladigan satr. Uning markazi bor: toq uzunlikda belgi, juft uzunlikda ikki belgi orasi."
+  course: dsa
+  lesson: 90
+- term: Manacher algoritmi
+  aliases: [Manacher]
+  uz: "Har bir markaz uchun eng katta palindrom radiusini O(n) da topadigan algoritm: eng o'ngdagi palindrom ichida radius ko'zgu markazdan olinadi va r - i bilan cheklanadi."
+  course: dsa
+  lesson: 90
+- term: suffix array
+  aliases: [suffix massivi]
+  uz: "Satrning barcha suffix'larining boshlanish indekslari, suffix'lar leksikografik tartibda turgandagi tartibda. Naqshning hamma uchrashlari unda bitta uzluksiz bo'lak bo'ladi."
+  course: dsa
+  lesson: 91
+- term: prefix doubling
+  aliases: [prefiks ikkilantirish]
+  uz: "Suffix array'ni qurish usuli: 2L belgilik prefikslar tartibi L belgilik prefikslarning rank juftligidan olinadi. L har davrda ikki baravar oshadi, davrlar soni ceil(log2 n)."
+  course: dsa
+  lesson: 91
+- term: LCP massivi
+  aliases: [LCP array, LCP]
+  uz: "Suffix array'da qo'shni suffix'larning umumiy prefiksi uzunliklari massivi. Kasai usulida O(n) da hisoblanadi; turli substring'lar soni va eng uzun takrorni topishda ishlatiladi."
+  course: dsa
+  lesson: 91
+- term: Kasai algoritmi
+  aliases: [Kasai]
+  uz: "LCP massivini suffix'larni boshlanish tartibida ko'rib O(n) da topish usuli: i uchun umumiy prefiks h bo'lsa, i + 1 uchun kamida h - 1 bo'ladi."
+  course: dsa
+  lesson: 91

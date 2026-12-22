@@ -22,10 +22,10 @@ quiz:
     explain: "Go'da interface qiymatni ishlatadigan paketda e'lon qilinadi: iste'molchi o'ziga kerak bo'lgan eng kichik shartnomani yozadi, realizatsiya esa uni bilmasdan bajaraveradi. Realizatsiya tomonida e'lon qilish iste'molchini realizatsiya paketiga bog'laydi va interface'ni keraksiz katta qiladi. Alohida interfaces paketi esa utility paket anti-patterniga o'xshaydi."
   - q: "service paketi store'ni, store paketi esa Reading tipi uchun service'ni import qildi. Kompilyator `import cycle not allowed` deydi. Eng to'g'ri tuzatish qaysi?"
     options:
-      - "Reading va umumiy xatolarni domain paketiga ko'chirish; service va store ikkalasi domain'ni import qiladi"
-      - "store'ni service paketining ichiga ko'chirib, bitta paket qilish"
-      - "Import'ni `_` bilan yozib aylanishni yashirish"
-      - "Aylanma import'ni GODEBUG bilan ruxsat etish"
+      - "`Reading` va umumiy xatolarni domain paketiga chiqarish"
+      - "`store` kodini `service` ichiga ko'chirib, bitta paket qilish"
+      - "`service` importini `_` bilan yozib, aylanishni uzish"
+      - "`Reading` tipini ikkala paketda alohida e'lon qilib qo'yish"
     answer: 0
     explain: "Aylanishning odatiy sababi: ikki paket bir-birining tiplariga muhtoj. Umumiy tiplar uchinchi, hech narsaga bog'liq bo'lmagan paketga (domen) chiqarilsa, bog'liqlik yo'nalishi bir tomonga qaytadi. Paketlarni birlashtirish aniq chegarani yo'qotadi. Blank import va GODEBUG aylanma import'ni ruxsat etmaydi."
   - q: "main funksiyasi `defer db.Close()` yozgan, so'ng xato bo'lsa `log.Fatal(err)` chaqiradi. Nima bo'ladi?"
@@ -38,18 +38,18 @@ quiz:
     explain: "os.Exit jarayonni darhol tugatadi va deferred funksiyalar bajarilmaydi; log.Fatal ham os.Exit(1) bilan tugaydi. Shu sababli resurslar ochadigan kodni run() error qaytaradigan funksiyaga chiqarib, main'da faqat natijaga qarab chiqamiz."
   - q: "FuelService.Record ichida time.Now() to'g'ridan-to'g'ri chaqirilgan. Sinov nega qiyinlashadi?"
     options:
-      - "time.Now() faqat main paketida ishlaydi"
-      - "Sinov har safar yangi goroutine ochishga majbur bo'ladi"
-      - "time.Now() qiymati hech qachon kutilgan formatda bo'lmaydi"
-      - "Natija har ishga tushirishda boshqacha bo'ladi, aniq qiymatni tekshirib bo'lmaydi va vaqtga bog'liq qoidalarni (kelajakdagi sana) sinash qiyin"
+      - "`time.Now()` qiymati `go test` paytida nol vaqt bo'lib qaytadi"
+      - "Sinovlar parallel ishlasa, `time.Now()` data race keltirib chiqaradi"
+      - "`time.Now()` monotonic qiymat beradi, undan sana olib bo'lmaydi"
+      - "Natija har safar boshqa bo'lib, vaqt qoidasini sinash qiyinlashadi"
     answer: 3
     explain: "Yashirin bog'liqlik (global soat) sinovni nondeterministik qiladi. Soatni konstruktorga func() time.Time sifatida berish bog'liqlikni ochiq qiladi: sinovda qotirilgan vaqt beriladi, production'da time.Now."
   - q: "HTTP handler FuelService (struct) o'rniga ikki metodli FuelAPI interface'ini qabul qiladi. Bunda asosiy foyda nima?"
     options:
-      - "Interface chaqiruvi struct chaqiruvidan tezroq ishlaydi"
-      - "Handler faqat o'ziga kerak metodlarga bog'lanadi va sinovda kichik fake bilan almashtiriladi"
-      - "Go interface'siz struct'ni argument sifatida qabul qila olmaydi"
-      - "Interface qiymatlar heap'ga chiqmasligini kafolatlaydi"
+      - "Interface orqali chaqiruv struct metodini to'g'ridan-to'g'ri chaqirishdan tezroq"
+      - "Handler kerakli metodlarga bog'lanadi, testda kichik fake qo'yiladi"
+      - "Go struct'ni argument qilganda metodlarini yo'qotadi, interface saqlab qoladi"
+      - "Interface qiymatlar heap'ga chiqmaydi va shu bilan GC yuki kamayadi"
     answer: 1
     explain: "Kichik interface bog'liqlikni kamaytiradi va fake yozishni osonlashtiradi. Tezlik haqidagi da'vo noto'g'ri: dinamik chaqiruv odatda ko'proq xarajatli. Go struct'ni argument qilib qabul qila oladi, escape analysis esa interface bilan bog'liq emas."
   - q: "Qaysi konstruktor imzosi dependency injection qoidasiga mos keladi?"
@@ -62,10 +62,10 @@ quiz:
     explain: "Bog'liqliklar parametr sifatida tashqaridan beriladi: xotira, logger va soat. Global o'zgaruvchi yoki konstruktor ichida resurs ochish bog'liqlikni yashiradi va almashtirishni qiyinlashtiradi. Konfiguratsiya map'i esa tip xavfsizligini yo'qotadi."
   - q: "Quyidagilardan qaysi biri qatlamlarga bo'lishning ortiqcha ceremoniyaga aylanganini ko'rsatadi?"
     options:
-      - "Har bir struct uchun, birgina realizatsiyasi bor interface va uning mock'i yozilgan; mantiq esa bitta funksiyada"
-      - "Servis uchun cmd va internal kataloglari yaratilgan"
-      - "Handler xatoni errors.Is bilan HTTP statusga aylantiradi"
-      - "Soat konstruktorga parametr sifatida berilgan"
+      - "Har struct uchun bitta realizatsiyali interface va uning mock'i yozilgan"
+      - "Loyihada `cmd` va `internal` kataloglari alohida yaratib qo'yilgan"
+      - "Handler xatoni `errors.Is` bilan tekshirib, HTTP statusga aylantiradi"
+      - "Soat servis konstruktoriga `func() time.Time` parametri bo'lib beriladi"
     answer: 0
     explain: "Interface sinov yoki ikkinchi realizatsiya kerak bo'lganda paydo bo'ladi. Har struct uchun oldindan interface yozish ortiqcha murakkablik (100 Go Mistakes'dagi interface pollution xatosi). Qolgan uch amaliyot esa bog'liqliklarni ochiq va sinaladigan qiladi."
 task:

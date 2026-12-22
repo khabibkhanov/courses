@@ -22,10 +22,10 @@ quiz:
       std::mem::swap(a, b);
       ```
     options:
-      - "`swap` faqat massivlar uchun"
-      - "E0499: indeks bilan olingan `&mut` butun Vec'dan borrow; compiler 0 va 1 indekslar kesishmasligini bilmaydi. `v.swap(0, 1)`, `split_at_mut` yoki `get_disjoint_mut` ishlating"
-      - "E0382: `a` ko'chirilgan"
-      - "`v` `mut` emas"
+      - "`swap` faqat massiv elementlariga ishlaydi, Vec uchun `v.reverse()` yoki vaqtinchalik o'zgaruvchi kerak"
+      - "E0499: ikkala `&mut` butun Vec'dan borrow; `v.swap(0, 1)` yoki `split_at_mut` ishlating"
+      - "E0382: `v[0]` qiymati `a`ga ko'chirilgan; `let a = v[0].clone();` deb yozib, keyin `swap` qilish kerak"
+      - "E0502: `v` avval shared qarz olingan; `a` va `b`ni `&v[0]` va `&v[1]` qilib o'zgartirish kerak"
     answer: 1
     explain: "Compiler indekslarni kuzatmaydi: `v[i]` Vec'ni (IndexMut orqali) mutable qarz oladi. Xavfsiz yo'llar standart kutubxonada tayyor: `v.swap(i, j)`, `v.split_at_mut(k)` (ikki alohida slice), `v.get_disjoint_mut([i, j])` (Rust 1.86 dan; indekslar mos kelsa xato qaytaradi)."
   - q: |
@@ -37,42 +37,42 @@ quiz:
       }
       ```
     options:
-      - "`self.nomlar` private"
-      - "Vec qaytarib bo'lmaydi"
-      - "Metod `mut` bo'lishi kerak"
-      - "`&mut self` orqali maydonni ko'chirib bo'lmaydi: struct yarim bo'sh qolardi. `std::mem::take(&mut self.nomlar)` maydonni bo'sh Default bilan almashtirib, eskisini beradi"
+      - "`self.nomlar` private maydon, uni metoddan qaytarish uchun `pub` qilish kerak"
+      - "Vec'ni funksiyadan qiymat sifatida qaytarib bo'lmaydi, faqat slice qaytariladi"
+      - "Metod `mut self` bo'lmagani uchun maydon o'qilmaydi, `&mut self` faqat yozadi"
+      - "`&mut self` orqali maydonni ko'chirib bo'lmaydi: `std::mem::take` kerak"
     answer: 3
     explain: "Reference orqali egalikni olib bo'lmaydi (E0507): ega boshqa joyda, va u yo'q bo'lgan maydonni drop qilardi. `mem::take` maydonga Default qiymat (bo'sh Vec) qo'yib, eski qiymatni egalik bilan qaytaradi; `mem::replace(&mut x, yangi)` esa istalgan yangisini qo'yadi."
   - q: "`for x in self.tarix() { self.qosh(*x); }` (tarix `&self -> &Vec<f64>`, qosh `&mut self`) nega E0502 beradi, `for x in &self.tarix { self.jami += x; }` esa ishlaydi?"
     options:
-      - "Ikkala kod ham ishlaydi"
-      - "Ikkala kod ham xato"
-      - "Metod chaqiruvi butun `*self`ni qarz oladi (compiler metod ichini ko'rmaydi), maydonga to'g'ridan-to'g'ri murojaat esa faqat `self.tarix` va `self.jami`ni alohida qarz oladi: bir-biriga tegmaydi"
-      - "`for` ichida maydon o'zgartirish taqiqlangan"
+      - "`self.jami` `Copy` tipli bo'lgani uchun ikkinchi siklda borrow qoidalari qo'llanmaydi"
+      - "`*x` elementni Vec'dan ko'chiradi, `self.jami += x` esa hech narsani ko'chirmaydi"
+      - "Metod butun `self`ni qarz oladi, maydonga murojaat esa har maydonni alohida oladi"
+      - "`for` metod qaytargan reference ustida doim `&mut` borrow oladi, maydonda esa shared"
     answer: 2
     explain: "Funksiya ichida compiler struct maydonlarini alohida borrow sifatida ko'radi (disjoint fields). Lekin getter metod `&self` butun struct'ni qarz oladi. Yechim: maydonlarga to'g'ridan-to'g'ri murojaat, yoki mantiqni maydonlar bo'yicha bo'lingan funksiya/alohida struct'larga ajratish."
   - q: "`let mut s = Xabar { matn: Some(String::from(\"a\")) }; let olingan = s.matn.take();` dan keyin `s.matn` nima?"
     options:
-      - "`Some(\"a\")`: take nusxa oladi"
-      - "Kompilyatsiya xatosi, chunki `matn` ko'chirilgan"
-      - "`None`: `Option::take` ichidagi qiymatni olib, o'rniga `None` qoldiradi; `olingan` esa `Some(\"a\")`"
-      - "Run-time panic"
+      - "`Some(\"a\")`: `take` ichidagi `String`ni klonlab beradi"
+      - "Unga murojaat xato: `matn` ko'chirilgan (E0382)"
+      - "`None`: `take` qiymatni olib, `None` qoldiradi"
+      - "`Some(\"\")`: ichida bo'sh `String` qoldiriladi"
     answer: 2
     explain: "`Option::take(&mut self)` `mem::replace(self, None)` ning qisqa shakli: qiymatni egalik bilan qaytaradi va joyiga `None` qo'yadi. `&mut` orqali qiymatni 'olish'ning eng keng tarqalgan usuli."
   - q: "Vec elementiga reference o'rniga uning indeksini saqlashning asosiy kamchiligi nima?"
     options:
-      - "Indeks reference'dan sekin"
-      - "Indeks `Copy` emas"
-      - "Indeks borrow checker tomonidan tekshirilmaydi: Vec o'zgarganda (remove, sort) indeks boshqa elementga ishora qiladi yoki chegaradan chiqadi, buni dasturchi kuzatadi"
-      - "Indeks bilan elementni o'zgartirib bo'lmaydi"
+      - "Indeks bilan element olish reference'ga qaraganda har doim ancha sekin ishlaydi"
+      - "Indeks `Copy` emas, shuning uchun uni bir necha joyda saqlab qo'yib bo'lmaydi"
+      - "Vec o'zgarganda indeks eskirishi mumkin, borrow checker esa buni tekshirmaydi"
+      - "Indeks orqali elementni faqat o'qish mumkin, uni o'zgartirib bo'lmaydi"
     answer: 2
     explain: "Indeks (`usize`) hech narsadan qarz olmaydi, shuning uchun borrow checker xalaqit bermaydi, lekin 'eskirgan indeks' xatosini ham tutmaydi: `remove(0)` dan keyin eski indeks boshqa elementni ko'rsatadi. Barqaror identifikator kerak bo'lsa, `id` maydoni yoki maxsus 'slot' kolleksiyalari ishlatiladi."
   - q: "`let mut v = vec![1, 2, 3, 4]; let (chap, ong) = v.split_at_mut(2); chap[0] = ong[0];` ishlaydimi?"
     options:
-      - "Ha: `split_at_mut` kesishmaydigan ikki slice qaytaradi, ularning bir vaqtda mavjud bo'lishi xavfsiz"
-      - "Yo'q: ikki `&mut` bir vaqtda mumkin emas"
-      - "Yo'q: `chap[0]` read-only"
-      - "Faqat `unsafe` bilan"
+      - "Ha: ikki slice kesishmaydi, shuning uchun xavfsiz"
+      - "Yo'q: `v` dan bir vaqtda ikkita `&mut` olib bo'lmaydi"
+      - "Yo'q: `ong` band ekan, `chap[0]` faqat o'qish uchun"
+      - "Faqat chaqiruv va tayinlash `unsafe` blokda bo'lsa"
     answer: 0
     explain: "`split_at_mut` bitta `&mut [T]` ni ikki kesishmaydigan qismga bo'ladi: ichkarida unsafe kod bor, lekin tashqi API xavfsiz va tekshirilgan. Shu sababli 'ikki mutable reference bir vaqtda' qoidasi buzilmaydi: ular boshqa-boshqa xotira bo'laklari."
 task:

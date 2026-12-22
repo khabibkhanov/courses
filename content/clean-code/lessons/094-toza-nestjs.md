@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Global ValidationPipe `whitelist: true` bilan sozlangan. Klient DTO'da yo'q `isAdmin: true` maydonini yubordi. Nima bo'ladi?"
     options:
-      - "So'rov 400 xato bilan rad etiladi"
-      - "Maydon validatsiya qilingan obyektdan olib tashlanadi va handler uni ko'rmaydi"
-      - "Maydon o'zgarishsiz handler'ga yetib boradi"
-      - "Nest server xatosi (500) qaytaradi"
+      - "So'rov 400 xato bilan rad etiladi va handler umuman chaqirilmaydi"
+      - "`isAdmin` olib tashlanadi va handler uni ko'rmaydi"
+      - "`isAdmin` o'zgarishsiz handler'ga, undan service'ga yetib boradi"
+      - "Nest DTO'da yo'q maydon uchun 500 server xatosini qaytaradi"
     answer: 1
     explain: "whitelist dekoratorsiz xususiyatlarni olib tashlaydi. Rad etish uchun qo'shimcha forbidNonWhitelisted: true kerak. Whitelist'siz esa isAdmin service'ga yetib borib, mass assignment zaifligini keltirib chiqarishi mumkin."
   - q: "Nima uchun NestJS hujjati DTO'ni interface emas, klass sifatida yozishni tavsiya qiladi?"
     options:
-      - "Klasslar tezroq ishlaydi"
-      - "Interface'lar meros olishni qo'llab-quvvatlamaydi"
-      - "Swagger faqat klasslarni tushunadi, boshqa sabab yo'q"
-      - "Interface'lar transpilyatsiyada o'chadi, pipe'lar esa runtime'da metatip'ga muhtoj"
+      - "Klass instansiyalari oddiy obyektlardan tezroq serializatsiya qilinadi"
+      - "Interface'lar merosni qo'llamagani uchun DTO'larni kengaytirib bo'lmaydi"
+      - "Swagger klasslarni o'qiy oladi, validatsiya uchun esa farqi yo'q"
+      - "Interface runtime'da o'chadi, pipe'larga esa metatip kerak"
     answer: 3
     explain: "TypeScript interface va generic'lar uchun runtime metadata chiqarmaydi. ValidationPipe validatsiya uchun klassni runtime'da ko'rishi kerak. Shu sababli `import type` bilan DTO import qilish ham validatsiyani buzadi."
   - q: "Controller metodi ichida Prisma so'rovi, chegirma hisoblash, SMS yuborish va javobni formatlash bor. Birinchi refaktoring qadami qaysi?"
     options:
-      - "Biznes mantiqni (chegirma, SMS qarori) service metodiga ko'chirish, controller'da faqat HTTP tarjimasini qoldirish"
-      - "Har bir qadam uchun alohida Nest moduli ochish"
-      - "Controller'ni ikki controller'ga bo'lish"
-      - "Prisma'ni olib tashlab, raw SQL'ga o'tish"
+      - "Biznes mantiqni service'ga ko'chirib, controller'da HTTP qismini qoldirish"
+      - "Har bir qadam uchun alohida Nest moduli ochib, ularni controller'ga import qilish"
+      - "Controller'ni o'qish va yozish amallariga qarab ikkita controller'ga ajratib chiqish"
+      - "Prisma so'rovini raw SQL'ga almashtirib, controller'ni ORM'dan ajratish"
     answer: 0
     explain: "Controller'ning vazifasi HTTP'ni domen chaqiruviga tarjima qilish. Biznes qoidasi service'da bo'lsa, uni queue consumer yoki CLI'dan ham chaqirish va HTTP'siz test qilish mumkin. Ko'p modul ochish yoki controller'ni bo'lish mantiqni ajratmaydi."
   - q: "Jamoa har bir yangi modulni @Global() qilishni taklif qildi, chunki importlarni yozish zerikarli. Nest hujjati nima deydi?"
     options:
-      - "Bu tavsiya etilgan amaliyot"
-      - "@Global faqat test muhitida ishlaydi"
-      - "Hammasini global qilish yaxshi dizayn qarori emas: aniq imports modul API'sini nazoratli ochadi va keraksiz coupling'dan saqlaydi"
-      - "@Global modullar har safar yangi instance yaratadi"
+      - "Bu tavsiya etiladi: global modul import'larni kamaytirib, coupling'ni yo'qotadi"
+      - "`@Global()` faqat `Test.createTestingModule` ichida ishlaydi, ilovada ta'sirsiz"
+      - "Hammasini global qilish yaxshi dizayn qarori emas: `imports` aniq yozilgani ma'qul"
+      - "`@Global()` modul har bir importda yangi instansiya yaratib, xotirani oshiradi"
     answer: 2
     explain: "Hujjat ikki marta ogohlantiradi: hammasini global qilish tavsiya etilmaydi. Global modullar odatda bir marta, root yoki core modulda, config yoki DB ulanishi kabi umumiy infratuzilma uchun ro'yxatdan o'tadi."
   - q: "Service `throw new NotFoundException()` qiladi va shu service Kafka consumer'dan ham chaqiriladi. Bu qanday muammo?"
     options:
-      - "Hech qanday muammo yo'q"
-      - "Domen qatlami HTTP tushunchasiga bog'lanib qoldi: consumer uchun 404 ma'nosiz, xatoni domen xatosi qilib, HTTP'ga exception filter'da tarjima qilish toza"
-      - "NotFoundException faqat controller'da ishlaydi va service'da kompilyatsiya bo'lmaydi"
-      - "Kafka consumer exception'larni qo'llab-quvvatlamaydi"
+      - "Muammo yo'q: Nest `HttpException`ni har qanday transportda o'zi to'g'ri tarjima qiladi"
+      - "Domen qatlami HTTP'ga bog'lanib qoldi: Kafka consumer uchun 404 javobi ma'nosiz"
+      - "`NotFoundException` controller'dan tashqarida kompilyatsiya xatosi beradi"
+      - "Kafka consumer exception otishni qo'llamaydi, shuning uchun service `null` qaytarsin"
     answer: 1
     explain: "HttpException service'da ishlaydi, lekin u biznes qoidasini transport protokoliga bog'laydi. Domen xatosi (VehicleNotFoundError) va exception filter yoki controller'dagi tarjima bu bog'liqlikni bitta joyga yig'adi (46-dars)."
   - q: "`@Res() res: Response` bilan `res.status(201).json(dto)` yozilgan handler'ning kamchiligi nima?"
     options:
-      - "Kod Express'ga bog'lanadi, interceptor'lar va @HttpCode() ishlamaydi, testda response obyektini mock qilish kerak"
-      - "Bu Fastify'da tezroq ishlaydi"
-      - "Hech qanday kamchiligi yo'q"
-      - "201 status kodini qaytarib bo'lmaydi"
+      - "Kod Express'ga bog'lanadi, interceptor'lar va `@HttpCode()` ishlamay qoladi"
+      - "Javob Nest serializatsiyasidan ikki marta o'tib, sezilarli sekinlashadi"
+      - "Kamchiligi yo'q: bu Nest hujjati tavsiya qiladigan standart javob berish usuli"
+      - "`res.status()` bilan 201 kodini qaytarib bo'lmaydi, u 200 ga almashadi"
     answer: 0
     explain: "Hujjatga ko'ra @Res() library-specific rejimga o'tkazadi: platformaga bog'liqlik, qiyinroq test va interceptor hamda @HttpCode/@Header bilan moslik yo'qoladi. Faqat cookie yoki header kerak bo'lsa, @Res({ passthrough: true }) bor."
 task:

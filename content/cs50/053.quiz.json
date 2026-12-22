@@ -15,10 +15,10 @@
     {
       "q": "Serverdan JSON'da 64-bitli ID 9007199254740993 keldi va JavaScript uni oddiy son (number) sifatida o'qidi. Nima bo'ladi?",
       "options": [
-        "Hech narsa: number 64-bitli butun sonlarni aniq saqlaydi",
-        "Qiymat jimgina 9007199254740992 ga yaxlitlanadi, chunki number - double va 2^53 dan keyin qo'shni qiymatlar orasidagi masofa 2",
-        "TypeError chiqadi, chunki son juda katta",
-        "Qiymat avtomatik BigInt ga aylanadi"
+        "Hech narsa: number 64-bitli butun sonlarni ham aniq saqlaydi",
+        "Qiymat jimgina 9007199254740992 ga yaxlitlanib qoladi",
+        "TypeError chiqadi, chunki son number chegarasidan juda katta",
+        "Qiymat avtomatik BigInt'ga aylanadi va aniqligicha saqlanadi"
       ],
       "answer": 1,
       "why": "number - IEEE 754 double, 53 bit aniqlik. Number.MAX_SAFE_INTEGER = 2^53 - 1; undan kattalarida toq sonlar ifodalanmaydi va eng yaqin juft qiymatga yaxlitlanadi, xato chiqmaydi. Bunday ID'larni satr yoki BigInt sifatida saqlash kerak."
@@ -26,10 +26,10 @@
     {
       "q": "Python'da `if items:` bilan ro'yxat bo'sh emasligini tekshirishga o'rgangan dasturchi JavaScript'da `if (items) { ... }` yozdi, items = []. Natija?",
       "options": [
-        "Blok bajarilmaydi, chunki bo'sh massiv falsy",
-        "TypeError, chunki massivni boolean'ga aylantirib bo'lmaydi",
-        "Blok faqat strict mode'da bajariladi",
-        "Blok bajariladi, chunki har qanday obyekt, jumladan bo'sh massiv, truthy"
+        "Blok bajarilmaydi, chunki bo'sh massiv Python'dagidek falsy",
+        "TypeError chiqadi, chunki massivni boolean'ga aylantirib bo'lmaydi",
+        "Blok faqat strict mode'da bajariladi, oddiy rejimda o'tkazib yuboriladi",
+        "Blok bajariladi, chunki bo'sh massiv ham obyekt, ya'ni truthy"
       ],
       "answer": 3,
       "why": "JavaScript'da falsy qiymatlar ro'yxati qisqa: false, 0, -0, 0n, \"\", null, undefined, NaN. [] va {} obyekt bo'lgani uchun truthy. To'g'ri tekshiruv: items.length > 0."
@@ -48,10 +48,10 @@
     {
       "q": "`[10, 9, 1, 100].sort()` natijasi qanday va nima uchun?",
       "options": [
-        "[1, 9, 10, 100], chunki sort sonlarni o'sish tartibida saralaydi",
-        "[100, 10, 9, 1], chunki sukut bo'yicha kamayish tartibi",
-        "[1, 10, 100, 9], chunki argumentsiz sort elementlarni satr sifatida leksikografik solishtiradi",
-        "TypeError, chunki solishtirish funksiyasi majburiy"
+        "[1, 9, 10, 100]: sort sonlarni o'zi tanib, o'sish bo'yicha saralaydi",
+        "[100, 10, 9, 1]: argumentsiz sort sukut bo'yicha kamayish tartibida",
+        "[1, 10, 100, 9]: argumentsiz sort ularni satr sifatida solishtiradi",
+        "TypeError: sonlarni saralashda solishtirish funksiyasi majburiy bo'ladi"
       ],
       "answer": 2,
       "why": "Solishtirish funksiyasi berilmasa, elementlar satrga aylantirilib solishtiriladi: \"100\" < \"9\", chunki birinchi belgilar \"1\" < \"9\". Sonlar uchun sort((a, b) => a - b)."
@@ -81,10 +81,10 @@
     {
       "q": "const a = { tags: [\"x\"] };\nconst b = { ...a };\nb.tags.push(\"y\");\nconsole.log(a.tags.length);\n\nNatija va sababi?",
       "options": [
-        "2: spread shallow copy qiladi, a.tags va b.tags bitta massivning ikki nomi",
+        "2: spread shallow copy, `tags` massivi umumiy",
         "1: spread ichma-ich massivni ham to'liq nusxalaydi",
-        "1: push har safar yangi massiv yaratadi",
-        "TypeError: obyektni spread qilib bo'lmaydi"
+        "1: push har safar `b.tags` uchun yangi massiv yaratadi",
+        "TypeError: ichida massiv bor obyekt spread qilinmaydi"
       ],
       "answer": 0,
       "why": "Spread faqat birinchi darajadagi qiymatlarni nusxalaydi; tags qiymati - massivga havola va u umumiy qoladi. Mustaqil nusxa uchun structuredClone(a)."
@@ -92,10 +92,10 @@
     {
       "q": "Reyslar massivi bo'sh bo'lishi mumkin. `trips.reduce((s, t) => s + t.km)` bo'sh massivda chaqirilsa nima bo'ladi?",
       "options": [
-        "0 qaytadi",
-        "NaN qaytadi",
-        "TypeError: boshlang'ich qiymat berilmagan va massivda element yo'q",
-        "undefined qaytadi"
+        "0 qaytadi, chunki yig'indi sukut bo'yicha noldan boshlanadi",
+        "NaN qaytadi, chunki undefined.km qiymatlari qo'shib chiqiladi",
+        "TypeError: massiv bo'sh va boshlang'ich qiymat ham berilmagan",
+        "undefined qaytadi, chunki callback biror marta ham chaqirilmaydi"
       ],
       "answer": 2,
       "why": "Boshlang'ich qiymat berilmasa, reduce birinchi elementni akkumulator qiladi; bo'sh massivda olinadigan element yo'q va TypeError chiqadi. Doim reduce(..., 0) yozing."

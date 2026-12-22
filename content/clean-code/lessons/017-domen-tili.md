@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Biznes tahlilchi \"reys\" (trip) deydi, kodda esa `Route`, DB'da `journeys` jadvali, frontend'da `Ride` komponenti bor. Evans nuqtai nazaridan asosiy xavf nima?"
     options:
-      - "Nomlar juda qisqa"
-      - "Har bir suhbat va o'zgarish tarjima talab qiladi va tarjima paytida ma'no yo'qoladi yoki o'zgaradi; jamoa bitta tushuncha haqida gapirayotganiga ishonch yo'q"
-      - "Frontend va backend bir xil nomlarni ishlata olmaydi"
-      - "Bu faqat hujjat muammosi"
+      - "Nomlar juda qisqa bo'lgani uchun yangi dasturchi ularning ma'nosini kontekstdan topa olmaydi"
+      - "Har bir suhbat va o'zgarishda tarjima kerak bo'lib, ma'no yo'qoladi yoki o'zgaradi"
+      - "Frontend va backend turli nom ishlatgani uchun API javoblarini texnik jihatdan bog'lab bo'lmaydi"
+      - "Bu faqat hujjat muammosi: bitta lug'at sahifasi yozilsa, koddagi nomlar farqli qolaversa bo'ladi"
     answer: 1
     explain: "Evans tarjima qatlamlarini asosiy xavf deb biladi: har bir tarjima noaniqlik qo'shadi va model biznes tushunchasidan uzoqlashadi. Umumiy til bu tarjimalarni yo'q qiladi."
   - q: "Martin \"solution domain\" va \"problem domain\" nomlarini farqlaydi. Qaysi juftlik to'g'ri taqsimlangan?"
     options:
-      - "`RetryQueue`, `LruCache` - solution domain; `Waybill`, `Refuel` - problem domain"
-      - "`Waybill` - solution domain; `LruCache` - problem domain"
-      - "Ikkalasi ham bir xil narsa"
-      - "Barcha nomlar problem domain'dan bo'lishi kerak"
+      - "`RetryQueue`, `LruCache` solution domain, `Waybill`, `Refuel` problem domain"
+      - "`Waybill`, `Refuel` solution domain, `LruCache`, `RetryQueue` esa problem domain"
+      - "To'rttasi ham solution domain, chunki kodda yozilgan har qanday nom yechimga tegishli"
+      - "To'rttasi ham problem domain, chunki dasturdagi har bir klass biznes muammosiga xizmat qiladi"
     answer: 0
     explain: "Martin dasturchilar tushunadigan texnik atamalarni (pattern, algoritm, tuzilma) solution domain nomlari, biznes tushunchalarini esa problem domain nomlari deb ataydi. Texnik qatlamda birinchisi, biznes mantiqida ikkinchisi tabiiy."
   - q: "Fowler bayoniga ko'ra Evans ubiquitous language'ni qanday ko'radi?"
     options:
-      - "Loyiha boshida bir marta yoziladigan lug'at"
-      - "Faqat dasturchilar uchun texnik standart"
-      - "Domen modeliga asoslangan, aniq va jamoaning domen haqidagi tushunchasi chuqurlashgani sari o'zgarib boradigan til"
-      - "Faqat hujjatlar uchun til, kod esa alohida"
+      - "Loyiha boshida tahlilchilar bilan bir marta kelishib yoziladigan va keyin o'zgartirilmaydigan lug'at"
+      - "Faqat dasturchilar uchun klass va metodlarni nomlashni tartibga soladigan texnik standart"
+      - "Domen modeliga asoslangan va jamoa tushunchasi chuqurlashgani sari o'zgarib boradigan til"
+      - "Domen ekspertlari bilan suhbat va hujjatlar tili bo'lib, koddagi nomlardan alohida yuritiladi"
     answer: 2
     explain: "Til domen modelidan olinadi va u bilan birga o'zgaradi. Domen ekspertlari noto'g'ri atamalarga e'tiroz bildiradi, dasturchilar esa noaniqlik va ziddiyatlarni qidiradi."
   - q: "O'zbekistondagi lizing kompaniyasi uchun tizim yozyapsiz. Biznesda \"garov\", \"kafil\", \"muddati o'tgan to'lov\" atamalari ishlatiladi. Qaysi yondashuv eng oqilona?"
     options:
-      - "Barcha identifikatorlarni o'zbekcha transliteratsiyada yozish"
-      - "Har bir so'zni Google Translate orqali tarjima qilib, so'roqsiz ishlatish"
-      - "Domenni hech qayerda hujjatlamaslik"
-      - "Inglizcha identifikatorlar ishlatish (`collateral`, `guarantor`, `overduePayment`), lekin jamoa lug'atida har birini mahalliy atama bilan bog'lash; tarjimasi aniq bo'lmagan yoki mahalliy huquqiy tushunchalarda ataylab o'zbekcha so'z qoldirishni muhokama qilish"
+      - "Barcha identifikatorlarni, shu jumladan aniq inglizcha ekvivalenti borlarini ham, o'zbekcha transliteratsiyada yozish"
+      - "Har bir atamani mashina tarjimasiga berib, chiqqan inglizcha so'zni ekspertlardan so'ramasdan identifikator qilib olish"
+      - "Atamalarni hech qayerda hujjatlamasdan, har bir dasturchiga o'z tarjimasini tanlash erkinligini berish"
+      - "Inglizcha nomlarni mahalliy atamalarga bog'lovchi lug'at tutish; aniq tarjimasi yo'g'ini muhokama qilish"
     answer: 3
     explain: "Inglizcha identifikatorlar stack, kutubxonalar va kelajakdagi xodimlar bilan mos keladi. Lekin tarjima ma'noni o'zgartirmasligi uchun lug'at kerak. Aniq ekvivalenti yo'q mahalliy tushunchalar uchun asl so'z ba'zan aniqroq."
   - q: "Bir kompaniyada ikki bo'lim \"mijoz\" so'zini ishlatadi: savdo bo'limi uchun bu shartnoma tuzgan kompaniya, texnik yordam uchun esa ilovaga kiradigan haydovchi. Kodda bitta `Customer` tipi bor. Eng to'g'ri yo'l qaysi?"
     options:
-      - "Bitta `Customer` tipiga barcha maydonlarni qo'shish"
-      - "Ikki tushunchani ajratish: har bir kontekstda o'z nomi va modeli (`Account` va `DriverUser`, yoki alohida modullarda alohida `Customer` tiplari)"
-      - "So'zni butunlay taqiqlash"
-      - "Bo'limlardan birini so'zni ishlatmaslikka majburlash"
+      - "Bitta `Customer` tipiga ikkala bo'limning barcha maydonlarini ixtiyoriy qilib qo'shish"
+      - "Ikki tushunchani ajratish: har bir kontekstga o'z nomi va o'z modelini berish"
+      - "Kodda va suhbatda \"mijoz\" so'zini butunlay taqiqlab, hamma joyda `User` deb yozish"
+      - "Bo'limlardan biridan boshqa so'z ishlatishni talab qilib, bitta `Customer` modelini qoldirish"
     answer: 1
     explain: "Bir so'z ikki tushunchani bildirsa, bitta model ikkalasini yomon ifodalaydi. DDD'da bu bounded context g'oyasiga olib keladi (84-dars): har bir kontekstda til aniq va izchil."
   - q: "Domen ekspertlari \"to'xtash\" deganda 5 daqiqadan uzoq dvigatel o'chirilgan holatni tushunadi, kodda esa `stop` tezlik 0 bo'lgan har qanday nuqta. Nima qilish kerak?"
     options:
-      - "Kodni domen ta'rifiga moslash yoki agar ikkala tushuncha kerak bo'lsa, ularni turli nomlar bilan ajratish (`Stop` va `StationaryPoint`)"
-      - "Ekspertlarni kod ta'rifiga ko'nikishga majburlash"
-      - "Hech narsa, chunki kod ishlaydi"
-      - "Faqat kommentga yozish"
+      - "Kodni domen ta'rifiga moslash yoki ikki tushunchani turli nomlar bilan ajratish"
+      - "Domen ekspertlaridan koddagi ta'rifga ko'nikib, \"to'xtash\"ni shunday tushunishni so'rash"
+      - "Hech narsa qilmaslik: kod testlardan o'tayotgan ekan, ta'riflar farqi amaliy ahamiyatsiz"
+      - "`stop` ta'rifi ustiga komment yozib, nomni va mantiqni o'zgarishsiz qoldirish"
     answer: 0
     explain: "Bir so'zning ikki ma'nosi - umumiy tilning buzilishi. Evans bunday nomuvofiqlikni model va tilni aniqlashtirish imkoniyati deb ko'radi."
 task:

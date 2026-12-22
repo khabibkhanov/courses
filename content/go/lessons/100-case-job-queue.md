@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Nega claim bitta `UPDATE jobs SET ... WHERE id = (SELECT id ... FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING ...` bilan qilinadi, `SELECT` va keyin alohida `UPDATE` bilan emas?"
     options:
-      - "Ikki so'rov Go'da qo'llab-quvvatlanmaydi"
-      - "Bitta so'rov tezroq tarmoqdan o'tadi, boshqa farqi yo'q"
-      - "RETURNING faqat UPDATE bilan ishlaydi"
-      - "SELECT va UPDATE orasida boshqa worker xuddi shu jobni tanlab olishi mumkin; bitta so'rov tanlash, qulflash va band qilishni atomik qiladi, SKIP LOCKED esa qulflangan qatorlarni o'tkazib yuboradi"
+      - "`database/sql` bitta tranzaksiyada ketma-ket ikki so'rovga yo'l qo'ymaydi"
+      - "Bitta so'rov tarmoqdan bir marta o'tadi: farq shu tejalgan vaqtda"
+      - "`SKIP LOCKED` sintaksisi yolg'iz `SELECT` da ishlamaydi, `UPDATE` talab qiladi"
+      - "Ikki qadam orasida boshqa worker ham xuddi shu jobni tanlab olishi mumkin"
     answer: 3
     explain: "Ikki bosqichli claim poyga beradi (bu darsdagi topshiriqning muammosi). SKIP LOCKED qulflangan qatorlarni kutmasdan o'tkazib yuboradi, shuning uchun ko'p worker bir-birini kutdirmaydi. PostgreSQL hujjati SKIP LOCKED queue-ga o'xshash jadvallarda iste'molchilar o'rtasidagi qulf kurashidan qochish uchun ishlatilishini aytadi."
   - q: "Worker jobni claim qildi va lease muddati (30 s) davomida qulab tushdi. Keyin nima bo'ladi?"
     options:
-      - "Job abadiy 'running' holatida qoladi"
-      - "Job avtomatik 'done' bo'ladi"
-      - "Lease tugagach job boshqa worker tomonidan qayta claim qilinadi (attempts oshadi); shuning uchun handler idempotent bo'lishi kerak"
-      - "Job o'chiriladi"
+      - "Job `running` holatida abadiy qoladi, uni odam qo'lda qaytaradi"
+      - "Lease tugagach job `done` bo'ladi, chunki worker uni olgan edi"
+      - "Lease tugagach job boshqa worker tomonidan qayta claim qilinadi"
+      - "Lease tugagach job navbatdan o'chiriladi, takror bajarilmasin deb"
     answer: 2
     explain: "Lease (visibility timeout) qulagan worker'ning jobini qaytarib beradi. Bu at-least-once kafolati: job bir martadan ko'p bajarilishi mumkin (qulagan worker oldin yarim ish qilgan bo'lishi mumkin), shuning uchun handler takroriy chaqiruvga chidamli (idempotent) yozilishi kerak (84-dars)."
   - q: "A worker lease tugagandan keyin ham ishlashda davom etdi; ayni paytda B worker jobni qayta claim qildi (attempts=2). A kech `Complete(job{attempts: 1})` chaqirdi. Nima bo'ladi?"
     options:
-      - "A ning Complete'i B ning natijasini bosib ketadi"
-      - "Complete `WHERE id = $1 AND status = 'running' AND attempts = $2` sharti tufayli 0 qatorni o'zgartiradi va xato qaytaradi: eski urinish fencing token bilan rad etiladi"
-      - "Ikkala Complete ham o'tadi"
-      - "Baza deadlock beradi"
+      - "A ning kech `Complete` chaqiruvi o'tib, B ning holatini bosib yozadi"
+      - "`attempts` sharti mos kelmaydi: 0 qator o'zgarib, xato qaytadi"
+      - "Ikkala `Complete` ham muvaffaqiyatli o'tadi, chunki job `id` si bir xil"
+      - "Qator B tomonidan qulflangani uchun baza A ga deadlock xatosini beradi"
     answer: 1
     explain: "attempts har claim'da oshadi va fencing token vazifasini bajaradi: faqat jobning joriy egasi uni tugatishi mumkin. Namunada `A kech tugatmoqchi: job 1: lease boshqaga o'tgan` chiqishi shuni ko'rsatadi. Fencing handler'ning yon ta'sirlarini (tashqi API chaqiruvi) bekor qilmaydi, faqat holatni himoyalaydi."
   - q: "`process` funksiyasida natijani yozish uchun `context.WithoutCancel(ctx)` ishlatilgan. Nega?"
     options:
-      - "Shutdown paytida asosiy kontekst bekor qilinadi; bajarilgan jobning natijasi (Complete/Fail) baribir yozilishi kerak, aks holda job lease tugaguncha 'running' bo'lib qoladi va qayta bajariladi"
-      - "WithoutCancel kontekstni tezlashtiradi"
-      - "Handler kontekstni ishlatmasligi uchun"
-      - "Shutdown tez tugashi uchun"
+      - "Shutdown paytida ham bajarilgan job natijasi yozilishi uchun"
+      - "Yozish context tekshiruvisiz, ya'ni tezroq bajarilishi uchun"
+      - "Handler context qiymatlarini natija yozishda ko'rmasligi uchun"
+      - "Shutdown bazani kutmay, imkon qadar tez tugashi uchun"
     answer: 0
     explain: "WithoutCancel ota kontekstning qiymatlarini saqlaydi, lekin bekor qilinishini ota-ona bilan bog'lamaydi (Go 1.21). Natijani yozish uchun alohida timeout qo'yiladi. Aks holda to'xtatish paytida bajarilgan ish natijasi yo'qoladi va job ikkinchi marta bajariladi."
   - q: "`max_attempts = 4`, job har safar xato qaytaradi. 4-urinishdan keyin nima bo'ladi va nima uchun bu muhim?"
     options:
-      - "Job 'queued' holatiga qaytib, cheksiz qayta uriniladi"
-      - "Job 'dead' holatiga o'tadi: zaharli job navbatni to'ldirib, boshqalarning resursini yeb qo'ymaydi va odam ko'rib chiqishi uchun saqlanadi"
-      - "Job jimgina o'chiriladi"
-      - "Worker to'xtaydi"
+      - "Job `queued` holatiga qaytib, muvaffaqiyatgacha qayta uriniladi"
+      - "Job `dead` holatiga o'tadi: zaharli job navbat resursini yemaydi"
+      - "Job jadvaldan o'chiriladi: navbatda o'lik yozuv qolib ketmaydi"
+      - "Worker to'xtaydi: xatoli job boshqalarga zarar yetkazib qo'ymaydi"
     answer: 1
     explain: "Cheksiz qayta urinish doimiy xatoli jobni abadiy aylantiradi. 'dead' holat tahlil qilish va qo'lda qayta ishga tushirish imkonini beradi. Namunadagi `#5 poison dead urinish=4` shuni ko'rsatadi."
   - q: "Postgres asosidagi navbatning Redis/Kafka'ga nisbatan eng kuchli afzalligi qaysi?"
     options:
-      - "Throughput har doim yuqoriroq"
-      - "Job biznes ma'lumoti bilan bitta tranzaksiyada yoziladi: buyurtma saqlandi, demak job ham bor; ikkalasi birga commit yoki birga rollback"
-      - "Jadvalni VACUUM qilish shart emas"
-      - "Polling kerak emas"
+      - "Throughput Kafka'dan yuqori, chunki job'lar indeks orqali olinadi"
+      - "Job biznes ma'lumoti bilan bitta tranzaksiya ichida yozilishi mumkin"
+      - "Job'lar ko'p yangilansa ham jadvalni VACUUM qilish shart bo'lmaydi"
+      - "Worker'larga polling kerak emas: Postgres job'ni o'zi bajaradi"
     answer: 1
     explain: "Tranzaksion enqueue (outbox g'oyasi) tashqi brokerda alohida kafolatlash qiyin: buyurtma saqlanib, xabar yuborilmay qolishi yoki aksi mumkin. Throughput odatda tashqi brokerda yuqori; Postgres'da UPDATE'lar ko'p bo'lgani uchun jadval texnik xizmatga muhtoj, va worker'lar polling qiladi."
 task:

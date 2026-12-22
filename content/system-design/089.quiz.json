@@ -15,10 +15,10 @@
     {
       "q": "Mashina zavod chegarasi yonida to'xtab turibdi va GPS nuqtalari ichkari-tashqariga sakramoqda. Soxta 'kirdi-chiqdi' hodisalarini kamaytirishning eng to'g'ri usuli qaysi?",
       "options": [
-        "GPS yuborish chastotasini oshirish",
-        "Debounce (N nuqta yoki T soniya tasdiq) va chiqish uchun kengaytirilgan bufer poligon (gisterezis)",
-        "Poligonni kichraytirish",
-        "Hodisalarni faqat soatiga bir marta chiqarish"
+        "GPS yuborish chastotasini oshirib, holatni tez-tez tekshirish",
+        "Debounce va chiqish uchun kengroq bufer poligon (gisterezis)",
+        "Poligonni kichraytirib, chegarani mashinadan uzoqroqqa surish",
+        "Hodisalarni yig'ib, ularni faqat soatiga bir marta chiqarish"
       ],
       "answer": 1,
       "why": "Tasdiq va gisterezis chegaradagi tebranishni yo'qotadi. Evaziga hodisa kechikishi biroz oshadi."
@@ -26,10 +26,10 @@
     {
       "q": "Uber geofence servisi 2016 da qaysi yondashuvni tanlagan?",
       "options": [
-        "Har bir so'rovni PostGIS ga yuborish",
-        "Ikki darajali ierarxiya: avval shahar geozonasi, keyin shahar ichidagilar, ikkalasida chiziqli skan va ray casting",
-        "Faqat S2 covering va hash lookup",
-        "GPU da brute force"
+        "Har bir so'rovni PostGIS ga yuborib, R-tree bilan tekshirish",
+        "Ikki darajali: avval shahar, keyin ichidagilar, chiziqli skan bilan",
+        "Geozonalarni faqat S2 covering qilib, hash lookup bilan topish",
+        "Barcha geozonalarni GPU da parallel brute force usulida birga tekshirish"
       ],
       "answer": 1,
       "why": "Ierarxiya qidiruv maydonini o'n minglardan yuzlargacha qisqartirdi va oddiy chiziqli skan yetarli bo'ldi: 170k QPS, p99 50 ms dan kam."
@@ -48,10 +48,10 @@
     {
       "q": "H3 polygonToCells standart (markaz bo'yicha) rejimida geozonani qoplab, indeks qurildi. Qanday muammo chiqishi mumkin?",
       "options": [
-        "Indeks juda katta bo'ladi",
-        "Markazi poligondan tashqarida, lekin qisman ichkarida bo'lgan chegara hujayralari tushib qoladi, poligon chetidagi nuqtalar nomzod bo'lmay qoladi",
-        "Pentagonlar tufayli barcha so'rovlar xato beradi",
-        "Hech qanday muammo yo'q"
+        "Markaz rejimi ortiqcha hujayra berib, indeks juda katta bo'lib ketadi",
+        "Chetdagi hujayralar tushib qoladi va u yerdagi nuqtalar nomzod bo'lmaydi",
+        "Qoplamaga tushgan pentagonlar tufayli barcha so'rovlar xato qaytaradi",
+        "Muammo yo'q, chunki markaz rejimi poligonni to'liq qoplashni kafolatlaydi"
       ],
       "answer": 1,
       "why": "Indeks uchun chegarani to'liq qoplash kerak: overlapping rejim yoki poligonni bufer qilib qoplash."
@@ -59,10 +59,10 @@
     {
       "q": "Mashina 30 s oraliqda nuqta yuboradi va 60 km/soat tezlikda 50 x 50 m li AYoQSh yonidan o'tdi. Nima uchun point-in-polygon buni ko'rmasligi mumkin va yechim nima?",
       "options": [
-        "GPS xatosi tufayli; yechim yo'q",
-        "30 s da mashina taxminan 500 m yuradi, ikki nuqta ham geozonadan tashqarida bo'lishi mumkin; ketma-ket nuqtalar segmentini poligon bilan kesishishini tekshirish kerak",
-        "Ray casting kichik poligonda ishlamaydi",
-        "AYoQSh geozonasini doira bilan almashtirish yetarli"
+        "GPS xatosi sabab bo'ladi va bunday kichik geozonani kuzatib bo'lmaydi",
+        "Ikkala nuqta ham tashqarida qolishi mumkin; segment kesishuvini tekshirish",
+        "Ray casting kichik poligonda ishlamaydi; uni winding number ga almashtirish",
+        "Poligon shakli sabab bo'ladi; AYoQSh ni xuddi shu o'lchamli doira qilish"
       ],
       "answer": 1,
       "why": "60 km/soat = 16.7 m/s, 30 s da taxminan 500 m. Segment-poligon kesishuvi o'tib ketishni aniqlaydi."
@@ -81,10 +81,10 @@
     {
       "q": "'Mijozda 2 soatdan ortiq turdi' (dwell) hodisasini faqat yangi GPS nuqta kelganda tekshirish nega yetarli emas?",
       "options": [
-        "Dwell hodisasi umuman kerak emas",
-        "Dvigatel o'chganda treker kamdan-kam yoki umuman yubormaydi, shuning uchun hodisa kechikadi yoki chiqmaydi; taymer kerak",
-        "Nuqtalar juda ko'p keladi",
-        "Dwell ni faqat ClickHouse hisoblay oladi"
+        "Yetarli, chunki to'xtab turgan mashina ham har 10 s da nuqta yuborib turadi",
+        "Dvigatel o'chsa, treker kam yuboradi yoki jim qoladi: taymer kerak",
+        "Nuqtalar juda ko'p kelgani uchun har birida dwell ni tekshirib ulgurib bo'lmaydi",
+        "Dwell ni faqat ClickHouse dagi tungi batch hisobot to'g'ri hisoblay oladi"
       ],
       "answer": 1,
       "why": "Holat mashinasi Inside holatiga o'tganda taymer ro'yxatga olinishi kerak, aks holda hodisa yangi nuqtaga bog'lanib qoladi."
@@ -92,10 +92,10 @@
     {
       "q": "Treker 2 soat aloqasiz bo'lib, 480 ta eski nuqtani bir paketda yubordi. To'g'ri xatti-harakat qaysi?",
       "options": [
-        "Nuqtalarni processing time bo'yicha qayta ishlash va hamma ogohlantirishlarni yuborish",
-        "Nuqtalarni event time bo'yicha saralab, hodisalar jurnalini to'ldirish, lekin eskirgan real vaqt ogohlantirishlarini yubormaslik yoki belgilash",
-        "Paketni butunlay tashlash",
-        "Faqat oxirgi nuqtani ishlatish"
+        "Nuqtalarni processing time bo'yicha ishlab, barcha ogohlantirishni yuborish",
+        "Event time bo'yicha saralab jurnalni to'ldirish, eski alertni yubormaslik",
+        "Kechikkan paketni butunlay tashlab, faqat yangi nuqtalarni qabul qilish",
+        "Faqat paketdagi oxirgi nuqtani ishlatib, qolgan 479 tasini tashlab yuborish"
       ],
       "answer": 1,
       "why": "Tarixiy hisobot aniq bo'lishi kerak, lekin 2 soat oldingi kirish uchun hozir 'tezkor' ogohlantirish yuborish dispetcherni chalg'itadi."
@@ -103,10 +103,10 @@
     {
       "q": "20 000 mashinaning oxirgi joylashuvi bo'yicha 'eng yaqin 5 ta mashina' so'rovi kerak, lekin daryo va bir tomonlama ko'chalar tufayli yo'l masofasi muhim. Qaysi yondashuv to'g'ri?",
       "options": [
-        "Faqat haversine bo'yicha 5 ta eng yaqinni qaytarish",
-        "Hujayra/radius bo'yicha ko'proq nomzod (masalan, 15) olib, ular uchun marshrutlash servisidan ETA olish va ETA bo'yicha saralash",
-        "Barcha 20 000 mashina uchun ETA hisoblash",
-        "Faqat bir xil H3 hujayradagi mashinalarni qaytarish"
+        "Haversine masofasi bo'yicha eng yaqin 5 ta mashinani darhol qaytarish",
+        "Ko'proq nomzod olib, ularning ETA sini hisoblab, ETA bo'yicha saralash",
+        "Barcha 20 000 mashina uchun ETA hisoblab, eng kichik 5 tasini tanlash",
+        "Faqat mijoz bilan bir xil H3 hujayradagi 5 ta mashinani qaytarish"
       ],
       "answer": 1,
       "why": "Arzon geometrik filtr nomzodlarni qisqartiradi, qimmat ETA esa faqat ular uchun hisoblanadi."

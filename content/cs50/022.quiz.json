@@ -23,9 +23,9 @@
       "q": "Funksiya ichida `int *p;` e'lon qilinib, darhol `*p = 5;` yozildi. Nima bo'ladi?",
       "options": [
         "p avtomatik NULL bo'lgani uchun dastur doim aniq xato bilan to'xtaydi",
-        "Noma'lum manzilga yoziladi: segfault, boshqa o'zgaruvchining jim buzilishi yoki NULL murojaati - undefined behavior",
-        "Kompilyator p uchun avtomatik int ajratadi va 5 ni yozadi",
-        "Kompilyatsiya xatosi: p initsializatsiya qilinmagan"
+        "Noma'lum manzilga yoziladi, ya'ni bu yerda undefined behavior bo'ladi",
+        "Kompilyator p uchun avtomatik int ajratib, 5 ni o'sha joyga yozadi",
+        "Kompilyatsiya xatosi chiqadi, chunki p initsializatsiya qilinmagan"
       ],
       "answer": 1,
       "why": "Lokal pointer tozalanmaydi, unda tasodifiy qiymat (wild pointer). clang faqat -Wuninitialized ogohlantirishini beradi, dastur esa kompilyatsiya bo'ladi."
@@ -38,7 +38,7 @@
     },
     {
       "q": "`int *p = NULL;` dan keyin quyidagilardan qaysi biri xavfsiz?",
-      "options": ["printf(\"%d\", *p);", "*p = 0;", "if (p != NULL) { printf(\"%d\", *p); }", "printf(\"%d\", p[0]);"],
+      "options": ["printf(\"%d\", *p);", "*p = 0; printf(\"%d\", *p);", "if (p != NULL) *p = 0;", "printf(\"%d\", p[0]);"],
       "answer": 2,
       "why": "NULL ni dereference qilish (*p, p[0]) undefined behavior. Tekshiruv dereference dan oldin turgan variantdagina murojaat bajarilmaydi."
     },
@@ -51,10 +51,10 @@
     {
       "q": "Nima uchun `int *` va `char *` alohida tiplar, agar ikkalasi ham shunchaki manzil bo'lsa?",
       "options": [
-        "int * katta xotirani ko'rsata oladi, char * esa faqat birinchi 256 baytni",
-        "Tip *p da nechta bayt o'qilishini va ularni qanday talqin qilishni belgilaydi",
-        "char * uchun NULL bo'lmaydi",
-        "Farq faqat nomda, kompilyator ularni bir xil ishlatadi"
+        "int * katta xotirani ko'rsata oladi, char * esa atigi 256 baytni",
+        "Tip *p da necha bayt o'qilishini va ularning talqinini belgilaydi",
+        "char * ga NULL berib bo'lmaydi, chunki 0 ham haqiqiy belgi hisoblanadi",
+        "Farq faqat nomda: kompilyator ikkala pointerni bir xil ishlatadi"
       ],
       "answer": 1,
       "why": "Manzil faqat boshlanish joyini beradi. int * uchun *p 4 baytni butun son sifatida, char * uchun 1 baytni o'qiydi."

@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "`make([]byte, 33)` (pointer-free, heap'ga qochadi) 20000 marta ajratilganda `runtime.MemStats.TotalAlloc` bir obyektga necha bayt qo'shdi (Go 1.24.7, darsdagi tajriba)?"
     options:
-      - "33 bayt: allocator so'ralgan hajmni aynan beradi"
-      - "64 bayt: hajm doim ikkining darajasigacha yaxlitlanadi"
-      - "48 bayt: so'rov eng yaqin kattaroq size class'ga yaxlitlanadi"
-      - "40 bayt: sakkizlikka karrali eng yaqin son"
+      - "33 bayt: aynan so'ralgan hajm beriladi"
+      - "64 bayt: ikkining darajasiga yaxlitlanadi"
+      - "48 bayt: eng yaqin katta size class olinadi"
+      - "40 bayt: sakkizga karrali songa yaxlitlanadi"
     answer: 2
     explain: "O'lchovda 17 -> 24, 33 -> 48, 100 -> 112, 1025 -> 1152 chiqdi. malloc.go izohi: kichik hajmlar (32 KB gacha) 70 ga yaqin size class'dan biriga yaxlitlanadi, har class'ning o'z bo'sh obyektlar to'plami bor. Hajmlar ikkining darajasiga yoki sakkizning karrasiga emas, class jadvaliga yaxlitlanadi."
   - q: "Nega 32769 baytlik ajratish 40960 bayt hisoblandi, 32768 baytlik esa aynan 32768?"
     options:
-      - "32768 - eng katta kichik size class; undan kattalari 'katta obyekt' bo'lib, mheap'dan butun sahifalar (8 KiB) bilan ajratiladi: 5 sahifa = 40960"
-      - "Bu o'lchov xatosi"
-      - "GC 32768 dan kattasini ikki baravar ajratadi"
-      - "40960 - doimiy minimal katta obyekt hajmi"
+      - "32768 eng katta kichik class; kattasi 8 KiB li butun sahifalarda olinadi"
+      - "Bu o'lchov xatosi: `TotalAlloc` katta hajmlarda taxminiy qiymatni ko'rsatadi"
+      - "GC 32768 baytdan katta obyektlar uchun ortiqcha 25% zaxira joy qo'shib ajratadi"
+      - "40960 bayt katta obyektning qat'iy hajmi: undan kattasiga ham shuncha beriladi"
     answer: 0
     explain: "malloc.go: katta obyektlar mcache va mcentral'ni aylanib o'tib, to'g'ridan-to'g'ri mheap'dan ajratiladi; mheap 8192 baytlik sahifa granulyarligida ishlaydi. 32769 baytga 5 sahifa (5 x 8192 = 40960) kerak."
   - q: "Kichik obyekt ajratishning tezkor yo'li nima uchun ko'p hollarda lock olmaydi?"
     options:
-      - "Chunki Go bitta thread'da ishlaydi"
-      - "Chunki ajratish har doim atomic instruksiya bilan bajariladi"
-      - "Chunki ajratish stack'da bo'ladi"
-      - "Chunki har P'ning o'z mcache'si bor: unda har size class uchun bo'sh joyli mspan turadi va bo'sh slot bitmap'dan topiladi"
+      - "Chunki bir P'dagi goroutine'lar uchun xotira bitta umumiy thread'da ajratiladi"
+      - "Chunki ajratish umumiy heap'dan bitta atomic qo'shish instruksiyasi bilan bo'ladi"
+      - "Chunki kichik obyektlar har doim goroutine stack'ida ajratiladi, heap'da emas"
+      - "Chunki har P'ning o'z mcache'si bor va bo'sh slot shu yerdagi span'dan olinadi"
     answer: 3
     explain: "malloc.go izohi: avval shu P'ning mcache'idagi mspan'ning free bitmap'i skanerlanadi va bu 'butunlay lock olmasdan' bajariladi. Span tugasa mcentral'dan yangisi olinadi (u yerda lock bor, lekin butun span olinishi lock narxini ulushlarga bo'ladi)."
   - q: "Servis 1000 ta 24 baytlik `Reading` uchun alohida `&Reading{}` ajratadi. Ularni bitta `[]Reading` slab'iga ko'chirib, ko'rsatkichlarni slab elementlariga qaratdik: `AllocsPerRun` 1001 dan 2 ga tushdi. Bunda qanday xavf bor?"
     options:
-      - "Xavf yo'q, slab har doim yaxshi"
-      - "Slab elementlariga bitta ko'rsatkich qolsa ham, butun slab tirik qoladi (GC uni bo'laklab bo'shatmaydi)"
-      - "Slab ichidagi ko'rsatkichlar GC tomonidan e'tiborsiz qoldiriladi"
-      - "Struct hajmi 8 baytga yaxlitlanadi, shuning uchun ma'lumot yo'qoladi"
+      - "Xavf yo'q: GC slab ichidagi keraksiz bo'lib qolgan elementlarni alohida bo'shatadi"
+      - "Bitta elementga ko'rsatkich qolsa ham, butun slab xotirada tirik qoladi"
+      - "GC slab ichidagi elementlarning pointer maydonlarini skanerlamay o'tib ketadi"
+      - "Slab'da struct'lar 8 baytga siqiladi va 24 baytlik ma'lumotning bir qismi yo'qoladi"
     answer: 1
     explain: "Ko'rsatkich obyektning istalgan qismiga ishora qilsa ham, butun ajratilgan obyektni tirik ushlab turadi. Slab bitta katta obyekt, shuning uchun ayrim elementlar kerak bo'lmay qolsa ham xotira qaytmaydi. Slab faqat elementlar hayoti birga tugasa mos."
   - q: "gc-guide'ga ko'ra 'pointer-free values are segregated from other values'. Amaliy ma'no nima?"
     options:
-      - "Pointer yo'q struct'lar stack'da bo'lishi shart"
-      - "Pointer saqlamaydigan ma'lumot tuzilmalari GC uchun arzonroq: ularni skanerlash shart emas va GC bosimi kamayadi; shuning uchun ba'zan pointer o'rniga indeks ishlatish foydali"
-      - "Pointer-free obyektlar hech qachon GC tomonidan tozalanmaydi"
-      - "Pointer-free obyektlar faqat tiny allocator'dan ajratiladi"
+      - "Pointer'siz struct'lar kompilyator tomonidan doim stack'ga joylashtiriladi"
+      - "Pointer'siz ma'lumot skanerlanmaydi, shuning uchun GC'ga arzonroq tushadi"
+      - "Pointer'siz obyektlar GC doirasidan tashqarida va hech qachon tozalanmaydi"
+      - "Pointer'siz obyektlar hajmidan qat'i nazar tiny allocator'dan ajratiladi"
     answer: 1
     explain: "gc-guide: pointer'siz qiymatlar boshqalardan ajratib saqlanadi, indeksga asoslangan tuzilmalar ba'zan tezroq ishlaydi, lekin buni faqat GC marking va scanning ko'p vaqt olayotgani aniq bo'lsa qiling. Pointer-free obyektlar baribir GC tomonidan tozalanadi va faqat kichiklari (16 bayt atrofida va kam) tiny blokka birlashadi."
   - q: "Konteynerda `top` Go servisining RSS'i 900 MB, `runtime/metrics` dagi `/memory/classes/heap/objects:bytes` esa 300 MB ko'rsatmoqda. Bu zid emasmi?"
     options:
-      - "Zid: metrika xato"
-      - "Zid emas: heap'da obyektlardan tashqari bo'sh (hali OS'ga qaytarilmagan), metadata, stack va boshqa runtime xotirasi ham bor; hamma ajratilgan xotira `/memory/classes/total:bytes` da, qaytarilgani `heap/released` da"
-      - "Zid emas, chunki RSS har doim heap'dan 3 baravar katta"
-      - "Zid emas, chunki heap metrikasi virtual xotirani sanaydi"
+      - "Zid: ikkala son bir xil xotirani o'lchaydi, demak metrika xato hisoblayapti"
+      - "Zid emas: RSS'da obyektlardan tashqari bo'sh heap, stack va metadata ham bor"
+      - "Zid emas: Linux'da RSS doim heap obyektlaridan aynan uch baravar katta bo'ladi"
+      - "Zid emas: heap metrikasi RSS'dan farqli ravishda virtual manzil maydonini sanaydi"
     answer: 1
     explain: "pkg runtime/metrics: /memory/classes/total - runtime read-write xaritalagan barcha xotira; heap/free OS'ga qaytarilishi mumkin, lekin hali qaytarilmagan xotira; heap/released qaytarilgan; alohida stack, mcache/mspan metadata sinflari bor. 'Uch baravar' kabi doimiy nisbat yo'q."
 task:

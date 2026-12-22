@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Table-driven testda har bir qator uchun `t.Run(tt.name, ...)` chaqirilmadi, o'rniga bitta `for` siklida `t.Fatalf` ishlatildi. Uchinchi qator xato berdi. Nima bo'ladi?"
     options:
-      - "Test to'xtaydi va keyingi qatorlar umuman tekshirilmaydi; qaysi qator xato bergani faqat xabardan bilinadi"
-      - "Qolgan qatorlar ham tekshiriladi, chunki t.Fatalf faqat joriy qatorni to'xtatadi"
-      - "Go avtomatik subtest yaratadi va hamma qatorlarni alohida bajaradi"
-      - "Kompilyatsiya xatosi: t.Fatalf siklda ishlatilmaydi"
+      - "Test to'xtaydi va keyingi qatorlar umuman tekshirilmay qoladi"
+      - "Qolgan qatorlar tekshiriladi: Fatalf faqat joriy qatorni uzadi"
+      - "Go har qatorni avtomatik subtest qilib, alohida-alohida bajaradi"
+      - "Kompilyatsiya xatosi: Fatalf ni `for` sikli ichida chaqirib bo'lmaydi"
     answer: 0
     explain: "t.Fatalf butun test funksiyasini to'xtatadi (runtime.Goexit orqali). Subtest bo'lmasa, sikl uchinchi qatorda uziladi va oxirgi qatorlar tekshirilmay qoladi. t.Run har qatorni mustaqil test qiladi: biri yiqilsa ham qolganlari ishlaydi, -run bilan esa bitta qatorni alohida chaqirish mumkin."
   - q: "Go 1.22 va undan yangi go.mod versiyasi bilan quyidagi kod nima qiladi: `for _, tt := range tests { t.Run(tt.name, func(t *testing.T) { t.Parallel(); check(tt) }) }`?"
     options:
-      - "Hamma parallel subtestlar oxirgi tt qiymatini ko'radi, shuning uchun `tt := tt` yozish shart"
-      - "Panic beradi: t.Parallel range sikli ichida chaqirilmaydi"
-      - "Subtestlar ketma-ket bajariladi, t.Parallel e'tiborsiz qoladi"
-      - "Har bir subtest o'z tt nusxasini ko'radi, chunki sikl o'zgaruvchisi har iteratsiyada yangidan yaratiladi"
+      - "Hamma subtest oxirgi `tt` ni ko'radi, shuning uchun `tt := tt` yozish shart"
+      - "Panic beradi: `range` sikli ichidagi subtestda t.Parallel chaqirib bo'lmaydi"
+      - "Subtestlar ketma-ket bajariladi, t.Parallel sikl ichida e'tiborsiz qoladi"
+      - "Har bir subtest o'z `tt` sini ko'radi: o'zgaruvchi har iteratsiyada yangi"
     answer: 3
     explain: "Go 1.22 dan boshlab for siklining o'zgaruvchilari har iteratsiyada alohida. Eski versiyada (go.mod'da go 1.21 va undan past) parallel subtest closure'i bitta o'zgaruvchini ko'rardi va `tt := tt` nusxasi kerak bo'lardi. Bu sozlama go.mod'dagi go qatoriga bog'liq, toolchain versiyasiga emas."
   - q: "Test ichida `t.Setenv(\"FUEL_ALERT_FILE\", path)` chaqirilgan va shu test `t.Parallel()` ham chaqirsa, nima bo'ladi?"
     options:
-      - "Environment o'zgaruvchisi faqat shu goroutine uchun o'rnatiladi"
-      - "Test panic bilan yiqiladi: t.Setenv ishlatadigan test parallel bo'la olmaydi"
-      - "Sozlama ishlaydi, lekin test oxirida tiklanmaydi"
-      - "go vet kompilyatsiyadan oldin xato beradi"
+      - "O'zgaruvchi faqat shu testning goroutine'i uchun alohida o'rnatiladi"
+      - "Test panic bo'ladi: t.Setenv parallel testda ishlatilmaydi"
+      - "O'zgaruvchi o'rnatiladi, lekin test tugagach eski qiymat tiklanmaydi"
+      - "go vet bu juftlikni topadi va test kompilyatsiya qilinmasdan to'xtaydi"
     answer: 1
     explain: "Process environment umumiy, shuning uchun t.Setenv parallel testlar bilan mos kelmaydi va testing paketi buni panic bilan bildiradi. Bu cheklov t.Chdir uchun ham amal qiladi. Sozlama tiklanishi esa to'g'ri ishlaydi (Cleanup orqali), muammo faqat parallellikda."
   - q: "Yordamchi funksiya `func mustLoad(t *testing.T, name string)` ichida t.Fatalf chaqiriladi, lekin xato xabaridagi fayl:qator yordamchining o'zini ko'rsatyapti. Nima yetishmayapti?"
     options:
-      - "Yordamchi funksiya `t.Parallel()` chaqirishi kerak"
-      - "Yordamchi `*testing.T` o'rniga `testing.TB` olishi kerak"
-      - "Yordamchining birinchi qatorida `t.Helper()` chaqirilishi kerak"
-      - "Xabarda `t.Logf` ishlatish kerak, t.Fatalf emas"
+      - "Yordamchi funksiya boshida `t.Parallel()` chaqirilishi kerak"
+      - "Yordamchi `*testing.T` o'rniga `testing.TB` qabul qilishi kerak"
+      - "Yordamchining birinchi qatorida `t.Helper()` chaqiruvi yetishmayapti"
+      - "`t.Fatalf` o'rniga `t.Logf` va `t.FailNow()` ishlatilishi kerak"
     answer: 2
     explain: "t.Helper() funksiyani yordamchi deb belgilaydi va xato joyi chaqiruvchi qatori sifatida ko'rsatiladi. testing.TB ham to'g'ri, lekin qatorni to'g'rilamaydi: u test va benchmark uchun umumiy imzo berish uchun kerak."
   - q: "Bir testda ketma-ket uchta `t.Cleanup` va `defer` ro'yxatdan o'tkazilgan: Cleanup(A), Cleanup(B), Cleanup(C). Ular qaysi tartibda ishlaydi?"
     options:
-      - "C, B, A: oxirgi qo'shilgani birinchi ishlaydi (defer kabi), va barchasi test hamda uning subtestlari tugagandan keyin"
-      - "Tartib kafolatlanmagan, parallel ishlaydi"
-      - "A, B, C: ro'yxatdan o'tgan tartibda"
-      - "Faqat oxirgisi (C) ishlaydi"
+      - "C, B, A: LIFO tartibida, test va uning barcha subtestlari tugagach"
+      - "Tartib kafolatlanmagan: ular alohida goroutine'larda ishlaydi"
+      - "A, B, C: ro'yxatga olingan tartibda, test funksiyasi qaytishi bilan"
+      - "Faqat C ishlaydi: har yangi Cleanup oldingisining o'rnini egallaydi"
     answer: 0
     explain: "Cleanup funksiyalari LIFO tartibida chaqiriladi, defer'ga o'xshab. Farqi: Cleanup test va uning barcha subtestlari (parallel bo'lganlari ham) tugagandan keyin ishlaydi, defer esa faqat o'z funksiyasi qaytganda. Shuning uchun parallel subtestlar ishlatadigan resursni defer bilan yopish xato."
   - q: "`go test -count=1 -race -shuffle=on ./...` buyrug'idagi `-count=1` nima uchun yozilgan?"
     options:
-      - "Testlarni faqat bir marta chaqirish uchun; boshqa hech narsa o'zgarmaydi"
-      - "Race detector'ni bitta goroutine bilan cheklash uchun"
-      - "Parallellikni 1 ga tushirish uchun"
-      - "Test natijalari keshini (test cache) chetlab o'tib, testni haqiqatan qayta ishga tushirish uchun"
+      - "Har test funksiyasini bir marta chaqirish uchun; bu default'dan farqsiz"
+      - "Race detector'ni bir vaqtda bitta goroutine'ni kuzatishga cheklash uchun"
+      - "Testlar va paketlar parallelligini 1 ga tushirib, ketma-ket ishlatish uchun"
+      - "Test keshini chetlab o'tib, testlarni haqiqatan qayta ishga tushirish uchun"
     answer: 3
     explain: "Go o'zgarmagan paket va bir xil bayroqlar uchun muvaffaqiyatli test natijasini keshlaydi. -count=1 keshni o'chiradi (hujjatda keshni chetlab o'tishning idiomatik yo'li sifatida tavsiflangan). Parallellikni -parallel yoki GOMAXPROCS boshqaradi, -count emas."
 task:

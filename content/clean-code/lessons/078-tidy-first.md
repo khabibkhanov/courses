@@ -10,50 +10,50 @@ sources:
 quiz:
   - q: "Beck bo'yicha tidying va Fowler refaktoringi o'rtasidagi munosabat qanday?"
     options:
-      - "Tidying refaktoringga qarama-qarshi"
-      - "Tidying - xatti-harakatni o'zgartiradigan kichik o'zgarish"
-      - "Tidying faqat formatlash (bo'sh joy, qator uzunligi)"
-      - "Tidying - refaktoringning eng mayda, bir necha daqiqalik ko'rinishi: struktura o'zgaradi, xatti-harakat emas"
+      - "Tidying refaktoringga qarama-qarshi: u katta rejalashtirishni talab qilmaydigan qayta yozish"
+      - "Tidying xatti-harakatni biroz o'zgartiradigan, bir necha daqiqalik kichik tuzatish"
+      - "Tidying refaktoringga kirmaydi: u faqat bo'sh joy va qator uzunligini formatlash"
+      - "Tidying eng mayda refaktoring: struktura o'zgaradi, xatti-harakat emas"
     answer: 3
     explain: "Beck tidying'ni refaktoringning \"kichkina, yoqimli\" bo'laklari sifatida tasvirlaydi: guard clause, dead code o'chirish, explaining variable. Ular xatti-harakatni o'zgartirmaydi va odatda daqiqalar oladi."
   - q: "Beck nega struktura va xatti-harakat o'zgarishlarini alohida PR'larda saqlashni tavsiya qiladi?"
     options:
-      - "Chunki ular turli xavf va turli review turini talab qiladi: struktura o'zgarishlari odatda qaytariladigan, xatti-harakat o'zgarishlari esa ko'pincha emas"
-      - "Chunki git aralash commit'larni qabul qilmaydi"
-      - "Chunki CI tezroq ishlaydi"
-      - "Chunki struktura o'zgarishlari hech qachon review qilinmaydi"
+      - "Chunki xavf va review turi har xil: struktura o'zgarishini qaytarish odatda ancha arzon"
+      - "Chunki git bitta commit'da fayl ko'chirish va mantiq o'zgarishini birga saqlay olmaydi"
+      - "Chunki CI struktura o'zgarishlarida testlarni o'tkazib yuboradi va pipeline tezlashadi"
+      - "Chunki struktura o'zgarishlari xavfsiz bo'lgani uchun ularni review qilish umuman shart emas"
     answer: 0
     explain: "Beck nazariyasida asosiy farq qaytariluvchanlik: noto'g'ri tidying'ni qaytarish arzon, noto'g'ri xatti-harakat (masalan, noto'g'ri hisoblangan to'lov) esa oqibat qoldiradi. Aralash PR'da reviewer ikkalasini ajrata olmaydi."
   - q: "Qaysi holatda Beck mantiqi bo'yicha tidying'ni \"never\" (hech qachon) deb qoldirish eng asosli?"
     options:
-      - "Kod juda xunuk bo'lsa"
-      - "Kod hech qachon o'zgarmasa: uning xatti-harakatini o'zgartirish kerak bo'lmaydi"
-      - "Jamoada vaqt yo'q bo'lsa"
-      - "Testlar yo'q bo'lsa"
+      - "Kod juda xunuk bo'lib, uni tartiblash feature'ning o'zidan ham ko'p vaqt olsa"
+      - "Kod kelajakda hech qachon o'zgartirilmaydigan bo'lib qolgan bo'lsa"
+      - "Jamoada hozir vaqt yo'q bo'lib, muddati juda yaqin feature kutib turgan bo'lsa"
+      - "Kodda test yo'q bo'lib, har bir o'zgarishni qo'lda tekshirishga to'g'ri kelsa"
     answer: 1
     explain: "Tidying'ning qiymati keyingi o'zgarishni arzonlashtirishda. Agar kod o'zgarmasa, bu qiymat nolga teng. Vaqt yetishmasligi \"later\" uchun sabab bo'lishi mumkin, \"never\" uchun emas."
   - q: "Beck Constantine's Equivalence orqali nimani aytadi?"
     options:
-      - "Dasturiy ta'minot narxi qatorlar soniga teng"
-      - "Testlar soni sifatni belgilaydi"
-      - "Dasturiy ta'minot narxi asosan o'zgartirish narxi, u esa katta, kaskadli o'zgarishlar narxi bilan, ular esa coupling bilan belgilanadi"
-      - "Har bir modul bitta ishni qilishi kerak"
+      - "Dasturiy ta'minot narxi asosan yozilgan kod qatorlari soniga bog'liq"
+      - "Dasturiy ta'minot sifati va narxi asosan testlar soni bilan belgilanadi"
+      - "Dastur narxi asosan o'zgartirish narxi, u esa coupling bilan belgilanadi"
+      - "Dastur narxi asosan modullarning har biri bitta ish qilishi bilan belgilanadi"
     answer: 2
     explain: "Beck Larry Constantine'ga tayanib zanjirni quradi: dastur narxi ~ o'zgartirish narxi ~ katta o'zgarishlar narxi ~ coupling. Shuning uchun coupling'ni kamaytirish asosiy iqtisodiy dastak."
   - q: "Siz feature ustida ishlayotib, yo'l-yo'lakay 6 ta tidying qildingiz va ular xatti-harakat o'zgarishi bilan bitta diff'da aralashib ketdi. Beck \"Getting Untangled\" bobida qanday variantlarni ko'radi?"
     options:
-      - "Faqat bitta: hammasini bitta PR qilib yuborish"
-      - "Aralash holda yuborish, ularni alohida PR'larga ajratish yoki ishni tashlab, avval tidying, keyin feature tartibida qayta qilish"
-      - "Tidying'larni o'chirib yuborish va hech qachon qilmaslik"
-      - "PR'ni review'siz merge qilish"
+      - "Faqat bitta yo'l bor: hammasini bitta PR qilib, izoh bilan yuborish"
+      - "Aralash yuborish, alohida PR'larga ajratish yoki boshidan tidying-first qilish"
+      - "Tidying'larni butunlay o'chirib, faqat feature'ni yuborish va ularga qaytmaslik"
+      - "Testlar o'tsa, aralash diff'ni review'siz merge qilish va keyin tuzatish"
     answer: 1
     explain: "Beck uchta yo'lni ko'rib chiqadi va ularning har birining narxini muhokama qiladi. Uchinchisi (qayta qilish) ko'pincha kutilganidan arzon, chunki ikkinchi marta qilganda nima qilish kerakligini allaqachon bilasiz."
   - q: "Beck coupling'ni qanday ta'riflaydi?"
     options:
-      - "Ikki element ma'lum bir o'zgarishga nisbatan coupled, agar ulardan birini o'zgartirish ikkinchisini ham o'zgartirishni talab qilsa"
-      - "Bir modul boshqasini import qilsa, ular coupled"
-      - "Ikki klass bir xil faylda bo'lsa"
-      - "Ikki funksiya bir xil parametr olsa"
+      - "Muayyan o'zgarishda birini tahrirlash ikkinchisini ham tahrirlashni talab qilsa"
+      - "Bir modul boshqasini `import` qilsa, ular har qanday o'zgarishga nisbatan coupled"
+      - "Ikki klass bir faylda yoki bir papkada turib, har doim birga deploy qilinsa"
+      - "Ikki funksiya bir xil turdagi parametrlarni olib, bir xil natija tipini qaytarsa"
     answer: 0
     explain: "Beck coupling'ni o'zgarishga nisbatan ta'riflaydi: import statik belgi, lekin asosiy savol \"bu o'zgarish qaysi elementlarga tarqaladi\". Bir-birini import qilmaydigan, lekin bir xil format kelishuviga tayanadigan ikki servis ham coupled."
 task:

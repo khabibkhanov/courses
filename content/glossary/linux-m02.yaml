@@ -1,0 +1,220 @@
+- term: FHS
+  aliases: [Filesystem Hierarchy Standard]
+  uz: "Filesystem Hierarchy Standard: Linux kataloglarining vazifasini belgilovchi standart (/etc konfiguratsiya, /usr dasturlar, /var o'zgaruvchan ma'lumot va hokazo). Katalogni shareable/unshareable va static/variable o'qlari bo'yicha tasniflaydi."
+  course: linux
+  lesson: 8
+- term: usr-merge
+  aliases: [usr-merge'dan, usr merge]
+  uz: "/bin, /sbin va /lib katalogini /usr/bin, /usr/sbin va /usr/lib ga symlink qilib birlashtirish. Zamonaviy distributivlarda dasturlar faqat /usr ostida turadi, eski yo'llar esa ishlashda davom etadi."
+  course: linux
+  lesson: 8
+- term: device fayl
+  aliases: [device file, device fayllar, device faylga]
+  uz: "/dev ichidagi maxsus fayl: diskda ma'lumot emas, kernel drayveriga yo'l (major va minor son juftligi) saqlaydi. Character (c) va block (b) turlari bor."
+  course: linux
+  lesson: 8
+- term: path walk
+  aliases: [path walk'ni, yo'l qidiruvi]
+  uz: "Kernel yo'lni komponent-komponent yurib inode'ga aylantirishi. Har katalogda nomni qidirish uchun x (search) ruxsati kerak, symlink uchraganda qidiruv nishondan davom etadi."
+  course: linux
+  lesson: 8
+- term: file descriptor
+  aliases: [file descriptor'lar, file descriptor'ni, file descriptor'i, fd]
+  uz: "Jarayon ochgan fayl, pipe, socket yoki terminalni belgilovchi kichik butun son (jarayon jadvalidagi indeks). Kernel har fd ortida open file description'ni saqlaydi."
+  course: linux
+  lesson: 9
+- term: open file description
+  aliases: [open file description'ga, open file description'ni, OFD]
+  uz: "Kernel'dagi obyekt: ochilgan faylning joriy offseti, ochish flag'lari va inode'ga havolasi. dup2 va fork bir nechta fd'ni bitta description'ga ulaydi, shuning uchun ular offsetni bo'lishadi."
+  course: linux
+  lesson: 9
+- term: dup2
+  aliases: [dup2'ni, dup2 chaqiruvi]
+  uz: "File descriptor'ni berilgan raqamga nusxalaydigan system call: yangi raqam eski bilan bir open file description'ga ishora qiladi. Shell redirect'lari (> va 2>&1) shu chaqiruv bilan amalga oshadi."
+  course: linux
+  lesson: 9
+- term: stdin
+  aliases: [stdout, stderr, standart oqimlar]
+  uz: "Jarayonning kelishuv bo'yicha ochiq uchta fd'si: 0 - kirish (stdin), 1 - natija (stdout), 2 - xato va diagnostika (stderr). Dastur ularning nimaga ulanganini bilmaydi."
+  course: linux
+  lesson: 9
+- term: O_APPEND
+  aliases: [O_APPEND'ni, O_APPEND bilan]
+  uz: "open flag'i: har write oldidan offset fayl oxiriga qo'yiladi va bu bitta atomik qadam. Shell'dagi >> shuni ishlatadi; ko'p jarayon bitta logga yozganda yozuvlar aralashmasligini ta'minlaydi."
+  course: linux
+  lesson: 9
+- term: pipe
+  aliases: [pipe'lar, pipe'ga, pipe'ni, pipe'ning, pipe'dan, pipeline, pipeline'ni, pipeline'ning]
+  uz: "Kernel xotirasidagi bir yo'nalishli bufer va unga ulangan o'qish hamda yozish file descriptor'lari. Shell'dagi a | b zanjirida bir jarayonning stdout'ini keyingisining stdin'iga ulaydi."
+  course: linux
+  lesson: 10
+- term: SIGPIPE
+  aliases: [SIGPIPE'ni, SIGPIPE oladi]
+  uz: "O'quvchisi qolmagan pipe yoki socket'ga yozilganda yozuvchiga yuboriladigan signal (13). Default harakati jarayonni tugatish, shell'da chiqish kodi 141."
+  course: linux
+  lesson: 10
+- term: backpressure
+  aliases: [orqaga bosim]
+  uz: "Sekin o'quvchi tez yozuvchini sekinlashtirishi: pipe buferi to'lgach write bloklanadi, shu sababli xotira cheksiz o'smaydi va ma'lumot yo'qolmaydi."
+  course: linux
+  lesson: 10
+- term: filtr
+  aliases: [filtrlar, filtrni]
+  uz: "Matnni stdin'dan o'qib, o'zgartirib stdout'ga yozadigan kichik dastur (grep, sort, cut, uniq). Pipe orqali filtrlar bir-biriga ulanadi."
+  course: linux
+  lesson: 10
+- term: xargs
+  aliases: [xargs'ni, xargs'ga]
+  uz: "Stdin'dagi matnni boshqa buyruqning argumentlariga aylantiradigan dastur. Bo'shliqli nomlar uchun -0, parallellik uchun -P, argument uzunligi chegarasi ARG_MAX."
+  course: linux
+  lesson: 10
+- term: pattern space
+  aliases: [pattern space'ga, pattern space'ni, pattern space'dagi]
+  uz: "sed'ning ishchi buferi: har sikl boshida kirishdan bitta qator shu yerga olinadi, buyruqlar uni o'zgartiradi, sikl oxirida (-n bo'lmasa) chop etiladi."
+  course: linux
+  lesson: 11
+- term: sed
+  aliases: [sed'ning, sed'ni, sed'da, sed'dan, stream editor]
+  uz: "Stream editor: matn oqimini qator-ma-qator o'qib, buyruqlar (almashtirish, o'chirish, tanlash) qo'llaydigan dastur. -i bilan faylni joyida o'zgartiradi."
+  course: linux
+  lesson: 11
+- term: awk
+  aliases: [awk'ning, awk'ni, awk'da, awk'dan, awk'ga, mawk, gawk]
+  uz: "Qatorni maydonlarga bo'lib, shart { amal } qoidalarini bajaradigan dastur: hisoblash, guruhlash va hisobot uchun mos. Ubuntu'da standart awk - mawk, gawk esa kengaytmalari ko'p alohida realizatsiya."
+  course: linux
+  lesson: 11
+- term: strnum
+  aliases: [strnum qoidasi]
+  uz: "awk'da kirishdan kelgan, son ko'rinishidagi maydon: u son kabi solishtiriladi. Son ko'rinishida bo'lmasa solishtirish satr kabi bo'ladi."
+  course: linux
+  lesson: 11
+- term: BRE
+  aliases: [ERE, basic regular expression, extended regular expression]
+  uz: "Ikki POSIX regex dialekti: BRE'da +, ?, |, () oddiy belgilar (maxsus qilish uchun \\ kerak), ERE'da ular maxsus. sed default'da BRE, -E bilan ERE ishlatadi."
+  course: linux
+  lesson: 11
+- term: word splitting
+  aliases: [word splitting'ga, word splitting'ni, word splitting'dan, field splitting]
+  uz: "Bash'ning qo'shtirnoqsiz kengaytma natijasini IFS belgilari bo'yicha so'zlarga bo'lish bosqichi. Qo'shtirnoq uni o'chiradi; bo'sh qiymat nol so'z beradi."
+  course: linux
+  lesson: 12
+- term: IFS
+  aliases: [IFS'ni, IFS'dagi, IFS'ga, IFS'dan, internal field separator]
+  uz: "Internal field separator: word splitting qaysi belgilar bo'yicha bo'lishini belgilovchi o'zgaruvchi. Standart qiymat probel, tab va yangi qator; bo'shliq belgilari birlashadi, boshqalari har biri chegara."
+  course: linux
+  lesson: 12
+- term: brace expansion
+  aliases: [brace]
+  uz: "{a,b} va {1..3} ni bir necha so'zga ochish. Kengaytma tartibida eng birinchi bajariladi, shu sababli {1..$n} da $n hali almashtirilmagan bo'ladi."
+  course: linux
+  lesson: 12
+- term: globbing
+  aliases: [pathname expansion, glob, glob'ga, glob'ni, glob'dan]
+  uz: "*, ? va [..] naqshlarini mos fayl nomlariga kengaytirish (pathname expansion). Moslik bo'lmasa so'z o'zgarishsiz qoladi; nuqta bilan boshlanuvchi nomlar * ga mos kelmaydi."
+  course: linux
+  lesson: 12
+- term: quote removal
+  aliases: [quote removal'ga]
+  uz: "Kengaytmalar tugagach bash literal tirnoqlarni va qochirish belgilarini olib tashlaydigan oxirgi bosqich: tirnoqlar argv ga tushmaydi."
+  course: linux
+  lesson: 12
+- term: parametr kengaytmasi
+  aliases: [parametr kengaytmasini, parametr kengaytmasidan, parametr kengaytmalari]
+  uz: "$v, ${v:-def}, ${f##*/} kabi shakllar bilan o'zgaruvchi qiymatini o'rniga qo'yish. Natija qo'shtirnoqsiz bo'lsa keyin word splitting va globbing'dan o'tadi."
+  course: linux
+  lesson: 12
+- term: chiqish kodi
+  aliases: [chiqish kodini, chiqish kodi bilan, chiqish kodlari]
+  uz: "Jarayon tugaganda ota jarayonga qaytariladigan 0-255 soni, shell'da $? da turadi. 0 muvaffaqiyat; 126 ishga tushmadi, 127 topilmadi, 128 + n signal n bilan o'ldirilgan."
+  course: linux
+  lesson: 13
+- term: errexit
+  aliases: [errexit'ni, errexit'dan, set -e]
+  uz: "set -e rejimi: oddiy buyruq noldan farqli holat bersa skript to'xtaydi. if sharti, && va || ning chap qismi, ! va quvur a'zolarida bostiriladi."
+  course: linux
+  lesson: 13
+- term: pipefail
+  aliases: [pipefail'ni, pipefail'siz, set -o pipefail]
+  uz: "set -o pipefail: quvur holati oxirgi buyruqniki emas, eng o'ngdagi noldan farqli a'zoniki. dash'da yo'q; erta chiqadigan o'quvchida SIGPIPE tufayli 141 berishi mumkin."
+  course: linux
+  lesson: 13
+- term: trap
+  aliases: [trap'ni, trap'da, trap'ga]
+  uz: "Shell signal yoki hodisa (EXIT, ERR) bo'lganda bajariladigan buyruqni o'rnatadigan builtin. trap '...' EXIT har qanday chiqishda tozalashni kafolatlaydi (SIGKILL bundan mustasno)."
+  course: linux
+  lesson: 13
+- term: subshell
+  aliases: [subshell'da, subshell'ni, subshell'dan, subshell'ga]
+  uz: "Shell'ning bola nusxasi: (...), $(...) va quvur a'zolari shunda bajariladi. Undagi o'zgaruvchi o'zgarishlari ota shell'ga qaytmaydi, exit esa faqat subshell'ni tugatadi."
+  course: linux
+  lesson: 13
+- term: envp
+  aliases: [envp'ni, envp'ga, environ, environment]
+  uz: "Jarayonga uzatiladigan \"name=value\" qatorlari massivi (execve ning uchinchi argumenti). fork uning nusxasini beradi; bola o'zgartirsa ota shell'ga ta'sir qilmaydi."
+  course: linux
+  lesson: 14
+- term: PATH
+  aliases: [PATH'da, PATH'ga, PATH'ni, PATH'dagi, PATH'dan]
+  uz: "Nomida / bo'lmagan buyruqni qidirish kataloglari ro'yxati (: bilan ajratilgan), chapdan o'ngga. Bo'sh yozuv joriy katalogni bildiradi (xavfli)."
+  course: linux
+  lesson: 14
+- term: login shell
+  aliases: [login shell'da, login shell'ni, login shell'ning]
+  uz: "bash -l yoki argv[0] - bilan boshlanib ishga tushgan shell. /etc/profile va ~/.bash_profile, ~/.bash_login, ~/.profile dan birinchi mavjudini o'qiydi."
+  course: linux
+  lesson: 14
+- term: BASH_ENV
+  aliases: [BASH_ENV'ni]
+  uz: "Non-interactive bash (skript yoki bash -c) ishga tushganda o'qiydigan fayl nomi. Bo'lmasa non-interactive bash hech qanday start faylni o'qimaydi."
+  course: linux
+  lesson: 14
+- term: env -i
+  aliases: [env -i'dan]
+  uz: "Hamma o'zgaruvchini tashlab, faqat berilgan NAME=value bilan buyruq ishga tushiradi. Cron va CI muhitini sinash uchun foydali."
+  course: linux
+  lesson: 14
+- term: tmux
+  aliases: [tmux'da, tmux'ni, tmux'ning]
+  uz: "Terminal multiplekser: server jarayoni terminalsiz o'z session'ida yashaydi, pane'lar o'z pseudo-terminalida; client uzilsa ish davom etadi."
+  course: linux
+  lesson: 15
+- term: disown
+  aliases: [disown'ni]
+  uz: "Bash builtin: job'ni shell jadvalidan chiqaradi, shell chiqqanda unga SIGHUP yuborilmaydi (disown -h jadvalda qoldiradi)."
+  course: linux
+  lesson: 15
+- term: foreground process group
+  aliases: [foreground group, foreground group'ga, foreground group'ning]
+  uz: "Terminal hozir boshqarayotgan process group. Ctrl-C, Ctrl-Z va Ctrl-\\ signallari faqat unga yuboriladi; fon job'lar boshqa group'da."
+  course: linux
+  lesson: 15
+- term: dpkg
+  aliases: [dpkg'ni, dpkg'ga, dpkg'ning]
+  uz: "Debian paket menejerining pastki qatlami: bitta .deb ni ochadi, fayllarni joyiga qo'yadi va o'rnatilgan paketlar bazasini yuritadi. Dependency'ni o'zi yuklab olmaydi."
+  course: linux
+  lesson: 16
+- term: apt
+  aliases: [apt'ning, apt'ni, apt'dan]
+  uz: "dpkg ustidagi yuqori qatlam: repository ro'yxatlaridan paketlarni topadi, dependency'larni hal qiladi, yuklaydi va dpkg'ni to'g'ri tartibda chaqiradi."
+  course: linux
+  lesson: 16
+- term: virtual paket
+  aliases: [virtual paketni, virtual paketlar]
+  uz: "Haqiqiy fayli yo'q nom: bir nechta paket Provides bilan e'lon qiladi (masalan awk, debconf-2.0). Faqat versiyasiz dependency'ni qanoatlantiradi."
+  course: linux
+  lesson: 16
+- term: epoch
+  aliases: [epoch'ni, epoch'ga]
+  uz: "Versiya satridagi 1: kabi boshlang'ich raqam. Versiya sxemasi o'zgarganda tartibni tiklaydi va solishtirishda hamma narsadan ustun turadi."
+  course: linux
+  lesson: 16
+- term: candidate versiya
+  aliases: [candidate versiyani]
+  uz: "apt install o'rnatadigan versiya: eng yuqori priority'li, teng bo'lsa eng yuqori versiyali. apt-cache policy da Candidate qatorida ko'rinadi."
+  course: linux
+  lesson: 16
+- term: pin
+  aliases: [pin'lash, pin'ni]
+  uz: "apt'da paket yoki repository priority'sini qo'lda o'zgartirish (/etc/apt/preferences). Candidate tanlashga ta'sir qiladi."
+  course: linux
+  lesson: 16

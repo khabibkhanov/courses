@@ -31,27 +31,27 @@ quiz:
     explain: "Faqat bitta kirish reference'i bor: 2-qoida uni chiqishga beradi. Birinchi va to'rtinchida ikkita kirish lifetime'i bor, qaysi biri chiqish ekani noaniq (E0106). Ikkinchisida kirish yo'q, chiqish reference'i hech narsadan olinmaydi (E0106)."
   - q: "`struct Qator { matn: &str }` nega kompilyatsiya bo'lmaydi va qanday tuzatiladi?"
     options:
-      - "E0106: struct maydonidagi reference uchun lifetime parametri kerak: `struct Qator<'a> { matn: &'a str }`"
-      - "E0382: matn ko'chirilgan"
-      - "Struct'da reference bo'lishi mumkin emas, faqat `String`"
-      - "`&str` Copy emas"
+      - "E0106: maydondagi reference'ga lifetime kerak: `Qator<'a>`, `&'a str`"
+      - "E0382: matn struct'ga ko'chirilib ketadi, `matn: &mut str` yozish kerak"
+      - "Struct maydonida reference bo'lishi mumkin emas, uni `String` qilish shart"
+      - "`&str` Copy bo'lmagani uchun maydon bo'lolmaydi, `Box<str>` yozish kerak"
     answer: 0
     explain: "Struct maydonlarida elision yo'q: compiler struct qiymati qancha yashashi mumkinligini bilishi uchun lifetime parametri e'lon qilinadi. `Qator<'a>` 'bu Qator `'a` yashaydigan matnga bog'langan' degani, shuning uchun Qator manbadan uzoq yashay olmaydi."
   - q: |
       `impl<'a> Qator<'a> { fn nom(&self) -> &str { ... self.matn ... } }` metodidan qaytarilgan reference'ni `Qator` o'zi drop bo'lgandan keyin ishlatish mumkinmi?
     options:
-      - "Mumkin: u `'a` ga bog'langan"
-      - "Mumkin emas: elision qoidasi 3 chiqish lifetime'ini `&self` ga bog'laydi, shuning uchun natija Qator'dan uzoq yashamaydi; `-> &'a str` yozilsa mumkin"
-      - "Mumkin emas, har qanday holatda"
-      - "Run-time'da panic"
+      - "Mumkin: natija elision bo'yicha manbaning `'a` lifetime'iga bog'lanadi"
+      - "Mumkin emas: elision qoidasi natijani `&self` lifetime'iga bog'lab qo'yadi"
+      - "Mumkin emas: imzoda `-> &'a str` yozilsa ham natija Qator bilan o'ladi"
+      - "Kompilyatsiya bo'ladi, lekin Qator drop bo'lgach run-time'da panic"
     answer: 1
     explain: "`-> &str` metodda `&self` lifetime'ini oladi: natija Qator yashaguncha yaroqli. Agar ma'lumot aslida manbadan (`'a`) kelsa, `-> &'a str` yozish natijani Qator'dan mustaqil, ancha moslashuvchan qiladi. Aks holda E0515 yoki E0597 chiqadi."
   - q: "`impl Qator<'_> { ... }` yozuvidagi `'_` nimani anglatadi?"
     options:
-      - "Lifetime hech qachon tugamaydi"
-      - "`'static`"
-      - "Compiler nomsiz lifetime parametrini o'zi chiqaradi; metodlarda `'a` nomi kerak bo'lmasa, `impl<'a> Qator<'a>` o'rniga qisqartma"
-      - "Lifetime'ni bekor qiladi"
+      - "Struct ichidagi reference hech qachon tugamaydi deb e'lon qiladi"
+      - "`'static` ning qisqartmasi: struct faqat literal'ga qaraydi"
+      - "Nomsiz lifetime: kompilyator uni o'zi chiqaradi, nom shart emas"
+      - "Bu struct uchun lifetime tekshiruvini butunlay o'chirib qo'yadi"
     answer: 2
     explain: "`'_` - 'compiler chiqarsin' placeholder'i (anonim lifetime). Reference'ga ko'ra path'larda (`Qator<'_>`) uni yozish tavsiya etiladi, chunki `Qator` deb lifetime'ni yashirib yozish o'quvchiga ko'rinmaydi. Nomli `'a` natijani aniq bog'lash kerak bo'lganda ishlatiladi."
   - q: |
@@ -64,10 +64,10 @@ quiz:
       println!("{} {}", q.matn, yangi);
       ```
     options:
-      - "E0382: `q` ko'chirilgan"
-      - "E0597: `manba` yetarlicha uzoq yashamaydi"
-      - "E0499: ikkita mutable borrow"
-      - "E0505: `q` manbadan qarz olgan, `let yangi = manba;` esa egalikni ko'chirmoqchi, shu paytda `q.matn` hali ishlatilmoqda"
+      - "E0382: `q` yaratilganda `manba` unga ko'chirilgan va yaroqsiz"
+      - "E0597: `manba` `q` dan oldin drop bo'lib, yetarli yashamaydi"
+      - "E0499: `q.matn` va `yangi` ikkita mutable borrow hosil qiladi"
+      - "E0505: `q` hali ishlatiladi, qarz olingan `manba` ko'chirilmaydi"
     answer: 3
     explain: "Reference saqlaydigan struct manba ustida borrow ushlab turadi, xuddi `let r = &manba;` kabi. Qator yashaguncha (oxirgi ishlatilguncha) manbani ko'chirib, o'zgartirib yoki drop qilib bo'lmaydi. E0505: `cannot move out of `manba` because it is borrowed`."
 task:

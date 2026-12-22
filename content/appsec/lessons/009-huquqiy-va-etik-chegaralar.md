@@ -30,50 +30,50 @@ sources:
 quiz:
 - q: Siz o'zingiz ishlaydigan kompaniya platformasining test muhitida zaiflik topdingiz va ishlab chiqarish (production) muhitida ham borligini tekshirmoqchisiz. Ruxsatingiz faqat test muhitiga berilgan. Nima to'g'ri?
   options:
-  - Production'da faqat o'qish so'rovlari bilan tekshirish zararsiz
-  - Tekshirish mumkin, chunki kompaniya sizniki
-  - Production'ga tegmasdan, topilmani xavfsizlik jamoasiga yozma xabar qilish va production tekshiruviga ruxsat so'rash
-  - Do'stingiz bilan birga tekshirish
+  - "Production'da faqat o'qiydigan so'rovlar bilan tekshirish, bu zararsiz"
+  - "Kompaniya sizniki bo'lgani uchun production'da ham ehtiyotlab tekshirish"
+  - "Production'ga tegmay, yozma xabar berib, tekshiruvga ruxsat so'rash"
+  - "Hamkasbni guvoh qilib olib, production'da birgalikda tekshirib ko'rish"
   answer: 2
   explain: 'Ruxsat doirasi chegara: test muhitiga berilgan ruxsat production''ga tarqalmaydi. To''g''ri yo''l topilmani xabar qilish va keyingi qadam uchun ruxsat so''rash.'
 - q: Siz bug bounty dasturi bo'lmagan kompaniyaning ilovasida zaiflik topdingiz va unga xat yozmoqchisiz. Xat qanday bo'lsa to'g'ri?
   options:
-  - Qayta ishlab chiqish uchun yetarli tafsilot va ta'sir bor, shaxsga doir ma'lumot olib tashlangan, to'lov talab qilinmaydi
-  - Tafsilotlar faqat to'lov kelishilgandan keyin ochiladi
-  - Avval ijtimoiy tarmoqda e'lon qilinadi, keyin kompaniyaga yoziladi
-  - Dalil sifatida haqiqiy mijoz yozuvlari ilova qilinadi
+  - "Yetarli tafsilot va ta'sir, shaxsiy ma'lumotsiz, to'lov talabisiz"
+  - "Umumiy ogohlantirish yoziladi, tafsilotlar esa to'lov kelishilgach ochiladi"
+  - "Avval ijtimoiy tarmoqda e'lon, keyin kompaniyaga xat yuboriladi"
+  - "Dalil sifatida haqiqiy mijoz yozuvlari xatga ilova qilinadi"
   answer: 0
   explain: 'Cheat sheet to''lovni tafsilot oshkor qilishdan oldin talab qilishni tavsiya etmaydi: bu tovlamachilik (extortion) ko''rinishida bo''lishi mumkin. Hisobotda shaxsga doir ma''lumot bo''lmasin, real yozuvni ilova qilish esa 278-2 dagi nusxa ko''chirish oqibatiga olib kelishi mumkin. Avval e''lon qilish 24-moddaga zid.'
 - q: Siz topgan zaiflikni kompaniya tuzatdi. Siz texnik tafsilot bilan maqola yozmoqchisiz, lekin kompaniya e'longa ruxsat bermagan. O'RQ-764 24-moddasi nuqtai nazaridan nima to'g'ri?
   options:
-  - Tuzatish tugagani uchun ruxsat shart emas
-  - Kelishilgan muddat tugasa, ruxsatsiz ham e'lon qilish mumkin
-  - Faqat ijtimoiy tarmoqda qisqa e'lon qilish mumkin
-  - Axborot himoya choralari ko'rilgandan keyin va kiberxavfsizlik subyektining ruxsati bilan oshkor qilinishi mumkin; ruxsat bo'lmasa, avval ruxsat so'rash kerak
+  - "Zaiflik tuzatilgach himoya choralari ko'rilgan hisoblanadi, ruxsat shart emas"
+  - "Kelishilgan muddat o'tsa, ruxsatsiz ham e'lon qilish mumkin"
+  - "Ijtimoiy tarmoqdagi qisqa e'lon uchun ruxsat talab qilinmaydi"
+  - "Himoya choralari ko'rilgan va subyekt ruxsat bergandagina oshkor qilinadi"
   answer: 3
   explain: '24-modda ikki shartni qo''yadi: himoya choralari ko''rilgan bo''lsin va subyektning ruxsati bo''lsin. Faqat tuzatish yetarli emas. ''Muddat tugadi - e''lon qilaman'' yondashuvi ruxsat bo''lmasa matnga zid kelishi mumkin (muallifning o''qishi). Kanal (ijtimoiy tarmoq yoki maqola) ruxsat o''rnini bosmaydi.'
 - q: Shartnoma bo'yicha sizga faqat staging muhitini sinash ruxsat etilgan. SQL injection topdingiz va 'ta'sirni isbotlash uchun' production bazasidan 500 qator mijoz yozuvini ko'chirib oldingiz. Jinoyat kodeksining 278-2-moddasi nuqtai nazaridan nima to'g'ri?
   options:
-  - Ruxsat bor, chunki shartnoma imzolangan
-  - Production ruxsat doirasida emas va nusxa ko'chirish 278-2 matnidagi oqibatlardan biri; to'g'ri yo'l - ko'chirmasdan to'xtash va topilmani xabar qilish
-  - Faqat o'chirish yoki o'zgartirish jinoyat, o'qish va nusxalash emas
-  - Zaiflik topilgani uchun javobgarlik bo'lmaydi
+  - "Shartnoma imzolangan, shuning uchun production'dagi isbot ham ruxsat doirasida"
+  - "Doiradan tashqarida nusxa ko'chirildi; to'xtab, xabar berish kerak edi"
+  - "Jinoyat o'chirish va o'zgartirishda, o'qish bilan nusxalash kirmaydi"
+  - "Zaiflik chindan topilgani uchun javobgarlik paydo bo'lmaydi"
   answer: 1
   explain: '278-2: ruxsatsiz foydalanish, agar u axborotdan nusxa ko''chirilishi yoki uning qo''lga kiritilishiga (yo''q qilish, to''sish, modifikatsiyalash bilan bir qatorda) sabab bo''lsa. Production doiradan tashqarida, ya''ni ruxsatsiz, nusxalash esa o''zi oqibat. Ta''sirni isbotlash uchun real yozuvni ko''chirish shart emas: so''rov natijasining shakli yoki sanog''i yetadi.'
 - q: Siz o'quv skaneriga doira tekshiruvini `target.includes("lab.fleet.test")` bilan yozdingiz. Qaysi manzil noto'g'ri ravishda doira ichida deb hisoblanadi?
   options:
-  - https://lab.fleet.test/api
-  - https://api.fleet.test/
-  - https://example.org/
-  - https://lab.fleet.test.evil.example/api
+  - "https://lab.fleet.test/api/v1/vehicles/status"
+  - "https://api.fleet.test/lab/v1/vehicles/all"
+  - "https://example.org/docs/lab/fleet-test/api"
+  - "https://lab.fleet.test.evil.example/api"
   answer: 3
   explain: '`includes` matn ichidan qidiradi, shuning uchun `lab.fleet.test.evil.example` kabi boshqa domen ham mos keladi. To''g''ri tekshiruv URL''ni tahlil qilib, hostname''ni aniq solishtiradi.'
 - q: Sizning kompaniyangiz muhim axborot infratuzilmasi (MAI) obyekti bo'lgan bank. Rahbariyat tashqi firmaga tizim xavfsizligini baholatmoqchi va shartnomani tezda imzolamoqchi. 31-modda bo'yicha nima qilish kerak?
   options:
-  - Shartnoma yetarli, boshqa ruxsat kerak emas
-  - Faqat hosting provayderdan ruxsat olish yetadi
-  - 'Baholash vakolatli organ ruxsati bilan, ixtisoslashtirilgan tashkilotlar jalb etilgan holda o''tadi: shartnomadan oldin shu yo''lni aniqlash kerak'
-  - Baholashni yashirincha o'tkazib, natijani keyin xabar qilish
+  - "Shartnomani imzolash kifoya, boshqa ruxsat talab qilinmaydi"
+  - "Hosting provayderdan yozma ruxsat olib, baholashni boshlash"
+  - "Vakolatli organ ruxsati va ixtisoslashtirilgan tashkilot bilan o'tkazish"
+  - "Baholashni yashirincha o'tkazib, natijani keyin organga bildirish"
   answer: 2
   explain: 31-modda MAI obyektlarining kiberxavfsizligini baholashni vakolatli organning ruxsati bilan, ixtisoslashtirilgan tashkilotlar jalb etilgan holda o'tkazishni belgilaydi. Shartnomaning o'zi bu ruxsat o'rnini bosmaydi; hosting egasining ruxsati alohida masala, yashirincha baholash esa ruxsatsiz harakat.
 task:

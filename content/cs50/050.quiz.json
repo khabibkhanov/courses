@@ -10,17 +10,22 @@
     {
       "q": "Mijoz `DELETE /users/7` yubordi, javob kelmasdan ulanish uzildi va mijoz so'rovni qayta yubordi. Ikkinchi javob 404 bo'ldi. Bu DELETE ning idempotentligiga zid emasmi?",
       "options": [
-        "Zid, idempotent metod har safar bir xil status kod qaytarishi kerak",
-        "Zid, shuning uchun DELETE ni hech qachon qayta yuborib bo'lmaydi",
-        "Zid emas, chunki DELETE safe metod",
-        "Zid emas: idempotentlik serverdagi holat haqida, ikkala holda ham 7-foydalanuvchi yo'q"
+        "Zid: idempotent metod har safar bir xil status kod qaytarishi shart",
+        "Zid: shu sababli DELETE so'rovini umuman qayta yuborib bo'lmaydi",
+        "Zid emas, chunki DELETE safe metod va serverni o'zgartirmaydi",
+        "Zid emas: gap javob kodida emas, serverdagi holatda"
       ],
       "answer": 3,
       "why": "RFC 9110 bo'yicha idempotentlik so'rovning serverga ta'siri haqida. Bir yoki ikki marta o'chirishdan keyin holat bir xil; javob kodi farq qilishi mumkin."
     },
     {
       "q": "Qaysi metodlar RFC 9110 bo'yicha safe hisoblanadi?",
-      "options": ["GET, HEAD, OPTIONS, TRACE", "GET, PUT, DELETE", "GET, POST", "Faqat GET"],
+      "options": [
+        "GET, HEAD, OPTIONS, TRACE",
+        "GET, HEAD, PUT, DELETE, TRACE",
+        "GET, HEAD, POST, OPTIONS",
+        "GET, HEAD, PUT, DELETE"
+      ],
       "answer": 0,
       "why": "RFC 9110 9.2.1: GET, HEAD, OPTIONS va TRACE safe. PUT va DELETE idempotent, lekin safe emas, chunki holatni o'zgartiradi."
     },
@@ -39,10 +44,10 @@
     {
       "q": "Sayt `eski.example.uz` domenidan `yangi.example.uz` ga butunlay ko'chdi va qidiruv tizimlari ham yangi manzilni eslab qolishi kerak. Qaysi javob to'g'ri?",
       "options": [
-        "301 Moved Permanently va Location: https://yangi.example.uz/...",
-        "302 Found va Location: https://yangi.example.uz/...",
-        "200 OK va body'da yangi manzil",
-        "404 Not Found"
+        "301 Moved Permanently va Location: yangi manzil",
+        "302 Found va Location sarlavhasida yangi manzil",
+        "200 OK va javob body'sida yangi manzilga havola",
+        "404 Not Found va body'da yangi manzil ko'rsatilgan"
       ],
       "answer": 0,
       "why": "Doimiy ko'chish uchun 301: brauzerlar va qidiruv tizimlari uni eslab qoladi. 302 vaqtinchalik, 200 esa yo'naltirmaydi."
@@ -62,10 +67,10 @@
     {
       "q": "Nima uchun HTTP/3 TCP o'rniga UDP ustidagi QUIC ni ishlatadi?",
       "options": [
-        "UDP paketlari yo'qolmaydi",
-        "TCP shifrlashni qo'llamaydi",
-        "UDP sarlavhasi kattaroq va ishonchliroq",
-        "TCP da bitta yo'qolgan paket shu ulanishdagi barcha oqimlarni kutdiradi, QUIC esa oqimlarni mustaqil tartiblaydi"
+        "UDP paketlari tarmoqda yo'qolmaydi, shuning uchun qayta yuborish kerak bo'lmaydi",
+        "TCP ustida TLS shifrlashini ishlatib bo'lmaydi, QUIC esa uni qo'llab-quvvatlaydi",
+        "UDP sarlavhasi kattaroq bo'lib, ishonchlilik uchun ko'proq ma'lumot tashiydi",
+        "TCP da bitta yo'qotish barcha oqimlarni to'xtatadi, QUIC da esa yo'q"
       ],
       "answer": 3,
       "why": "TCP baytlarni qat'iy tartibda beradi, shuning uchun HTTP/2 da bitta yo'qotish hamma oqimni to'xtatadi. QUIC ishonchlilikni o'zi va har bir oqim uchun alohida ta'minlaydi."
@@ -73,10 +78,10 @@
     {
       "q": "Onlayn do'konda \"Buyurtma berish\" tugmasi `POST /orders` yuboradi. Tarmoq sekin, foydalanuvchi tugmani uch marta bosdi. Qanday xavf bor?",
       "options": [
-        "Hech qanday xavf yo'q, POST idempotent",
-        "Uchta alohida buyurtma yaratilishi mumkin, chunki POST idempotent emas",
-        "Server ikkinchi va uchinchi so'rovga avtomatik 304 qaytaradi",
-        "Brauzer POST ni bir martadan ortiq yubora olmaydi"
+        "Xavf yo'q: POST idempotent, takror so'rovlar bitta buyurtma beradi",
+        "Uchta alohida buyurtma yaratilishi mumkin: POST idempotent emas",
+        "Server ikkinchi va uchinchi so'rovga avtomatik 304 qaytarib yuboradi",
+        "Brauzer bitta formadan POST ni bir martadan ortiq yubormaydi"
       ],
       "answer": 1,
       "why": "POST har safar yangi qayta ishlashni so'raydi va idempotent emas. Takrorlanishdan himoyani ilova o'zi qilishi kerak (masalan, noyob so'rov identifikatori bilan)."

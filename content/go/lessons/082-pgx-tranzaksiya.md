@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Tranzaksiya yordamchisida `fn` xato qaytardi, so'ng `tx.Rollback()` ham xato berdi. Qaysi xatoni qaytarish to'g'ri?"
     options:
-      - "Faqat rollback xatosi, chunki u keyin bo'lgan"
-      - "Hech qaysini: xatolarni yutib yuborish kerak"
-      - "Ikkalasini ham saqlash: `errors.Join(err, rbErr)`; shunda asl sabab `errors.Is` bilan topiladi"
-      - "Faqat commit xatosi"
+      - "Rollback xatosini: u keyin yuz bergani uchun asl xato o'rnini bosadi"
+      - "Hech qaysini: rollback ham yiqilsa, log yozib, nil qaytarish kerak"
+      - "Ikkalasini ham `errors.Join(err, rbErr)` bilan, asl sabab saqlanadi"
+      - "`tx.Commit()` chaqirib, faqat undan qaytgan yakuniy xatoni uzatish"
     answer: 2
     explain: "Asl xato (masalan 'omborda yetarli emas') chaqiruvchiga kerak, rollback xatosi esa qo'shimcha ma'lumot. errors.Join ikkalasini saqlaydi; lokal sinovda errors.Is(err, errStock) true bo'ldi."
   - q: "pgxpool da `MaxConns` ni ko'rsatmadingiz. Hujjatga ko'ra default nima?"
     options:
       - "max(4, runtime.NumCPU())"
-      - "Cheksiz"
-      - "1"
-      - "100"
+      - "Cheklanmagan (0 qiymati)"
+      - "min(100, 4 * runtime.NumCPU())"
+      - "100 (Postgres default'i)"
     answer: 0
     explain: "pgx v5 pgxpool.Config hujjati: MaxConns default max(4, runtime.NumCPU()); MaxConnLifetime 1 soat, MaxConnIdleTime 30 daqiqa. Pool kattaligini Postgres'ning max_connections ga va jami instance soniga qarab belgilang."
   - q: "`tx.Commit()` xato qaytardi (`serialization failure`). Keyin `defer` ichidagi `tx.Rollback()` chaqirildi. Nima bo'ladi va yordamchida nima qilish kerak?"
     options:
-      - "Rollback ikkinchi commit'ni urinib ko'radi va muvaffaqiyatli bo'ladi"
-      - "Rollback panic beradi"
-      - "Rollback hech narsa qilmaydi va nil qaytaradi, shuning uchun hech narsa qilish shart emas"
-      - "Rollback `sql.ErrTxDone` qaytaradi (Commit xato bersa ham tranzaksiya tugagan hisoblanadi); uni `errors.Is` bilan o'tkazib yuborish, asl xatoga ortiqcha qo'shmaslik kerak"
+      - "Rollback commit'ni yana urinib ko'radi; yordamchi uning natijasini asosiy deb qaytaradi"
+      - "Rollback panic beradi; yordamchida uni `recover` bilan ushlab, commit xatosini qaytarish kerak"
+      - "Rollback hech narsa qilmay nil qaytaradi; yordamchida buning uchun alohida kod shart emas"
+      - "Rollback `sql.ErrTxDone` qaytaradi; uni `errors.Is` bilan ajratib, asl xatoga qo'shmaslik kerak"
     answer: 3
     explain: "Darsdagi dasturda commit xatosidan keyin Rollback driverga yetmadi va ErrTxDone berdi. Filtrlamasangiz errors.Join log va xabarga ortiqcha 'transaction has already been committed or rolled back' qatorini qo'shadi, asl sabab esa saqlanadi."
   - q: "Serializable izolyatsiyada tranzaksiya `40001` (serialization_failure) bilan tugadi. To'g'ri javob qaysi?"
     options:
-      - "Faqat oxirgi `UPDATE` ni qayta yuborish"
-      - "Butun tranzaksiyani (BEGIN dan boshlab, o'qishlar ham) cheklangan urinish va kichik kutish bilan qayta bajarish; tashqi ta'sirni (email, HTTP) tranzaksiya ichida qilmaslik"
-      - "Cheksiz qayta urinish"
-      - "Izolyatsiyani ReadUncommitted ga tushirib, xatoni yo'qotish"
+      - "Xato bergan `UPDATE` ni o'sha tranzaksiyada kutib qayta yuborish"
+      - "Butun tranzaksiyani BEGIN dan boshlab cheklangan urinish bilan qayta bajarish"
+      - "Oldin o'qilgan qiymatlarni saqlab, yozishlarni yangi tranzaksiyada takrorlash"
+      - "Izolyatsiyani ReadUncommitted ga tushirib, konflikt tekshiruvini o'chirish"
     answer: 1
     explain: "Konflikt serializable'da normal holat: tranzaksiya o'qigan ma'lumot eskirgan bo'lishi mumkin, shuning uchun hamma o'qish va yozish qayta bajariladi. Cheksiz urinish bazani yuklaydi; tashqi ta'sir qayta urinishda ikki marta bajariladi. Darsdagi dasturda 2 ta 40001 dan keyin uchinchi urinish o'tdi, 5 tadan keyin esa 3 urinishda 40001 saqlangan xato qaytdi."
   - q: "Dars migratsiya dasturida buzuq 4-migratsiya (`alter table vehicles xato`) bajarilmadi. Nima kafolatlandi va nega?"
     options:
-      - "4-versiya yozildi, keyingi ishga tushirish uni o'tkazib yuboradi"
-      - "Migratsiya SQL'i va `schema_migrations` yozuvi bitta tranzaksiyada; rollback bo'ldi, 4-versiya yozilmadi va keyingi ishga tushirishda yana uriniladi"
-      - "Barcha oldingi migratsiyalar ham bekor qilindi"
-      - "Hech narsa kafolatlanmagan: tranzaksiya migratsiyada ishlamaydi"
+      - "4-versiya `schema_migrations` ga yozildi, keyingi ishga tushirish uni o'tkazadi"
+      - "SQL va versiya yozuvi bitta tranzaksiyada bo'lgani uchun 4-versiya yozilmadi"
+      - "Barcha migratsiyalar bitta tranzaksiyada, shuning uchun 1-3 ham bekor bo'ldi"
+      - "Versiya yozuvi alohida tranzaksiyada saqlandi, jadval o'zgarishi bekor bo'ldi"
     answer: 1
     explain: "Dasturda har migratsiya o'z tranzaksiyasida: xato bo'lsa rollback va versiya yozuvi yo'q, 1-3 saqlanadi. Muhim: bu mexanizm ma'lumotlar bazasi DDL'ni tranzaksiyaga qo'shishiga bog'liq; bu dars hujjatdan emas, mashhur Postgres xususiyatiga tayanadi (tekshirilmagan), ba'zi buyruqlar tranzaksiyada ishlamaydi."
   - q: "`LISTEN vehicle_events` ni nega `pool.Query` bilan emas, `pool.Acquire` bilan olingan bitta ulanishda bajarish va o'sha ulanishda `WaitForNotification` chaqirish kerak?"
     options:
-      - "Chunki LISTEN faqat tranzaksiya ichida ishlaydi"
-      - "Chunki pgxpool LISTEN'ni taqiqlaydi"
-      - "Chunki obuna sessiyaga (ulanishga) bog'liq: havza har chaqiruvga boshqa ulanish bersa, bildirishnomalar kelmaydigan ulanishga ketadi; bitta ulanishni band qilib turish kerak"
-      - "Chunki bildirishnomalar faqat COPY bilan keladi"
+      - "Chunki LISTEN tranzaksiya talab qiladi, pool.Query esa tranzaksiya ocha olmaydi"
+      - "Chunki pgxpool `LISTEN` buyrug'ini pool.Query orqali yuborishni xato bilan rad etadi"
+      - "Chunki obuna sessiyaga bog'liq: xabarlar faqat LISTEN bajargan ulanishga keladi"
+      - "Chunki bildirishnomalar COPY protokoli bilan keladi va u alohida ulanish talab qiladi"
     answer: 2
     explain: "LISTEN holati ulanishda saqlanadi (Postgres sessiya semantikasi); pgx hujjati Conn.WaitForNotification ni beradi. Shuning uchun uzoq yashovchi obunachiga havzadan alohida ulanish ajratiladi va u havzaning chegarasidan bitta ulanishni oladi. Bu bayonning Postgres tomoni bu darsda hujjat bilan tekshirilmadi."
 task:

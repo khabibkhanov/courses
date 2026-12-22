@@ -1,0 +1,105 @@
+- term: orkestrator
+  uz: "Konteynerlarni ko'p mashinalar bo'ylab joylashtiradigan, tirik tutadigan va yangilaydigan tizim. Kubernetes shunday orkestrator."
+  course: devops
+  lesson: 43
+- term: desired state
+  aliases: [kerakli holat]
+  uz: "Foydalanuvchi e'lon qilgan maqsad holat (masalan, 3 ta replika). Orkestrator haqiqiy holatni shunga yaqinlashtirib turadi."
+  course: devops
+  lesson: 43
+- term: reconciliation loop
+  aliases: [reconcile loop]
+  uz: "Controller'ning doimiy sikli: haqiqiy holatni kerakli holat bilan solishtiradi va farqni yo'qotish uchun harakat qiladi."
+  course: devops
+  lesson: 43
+- term: level-triggered
+  uz: "Controller voqeaga emas, hozirgi holat farqiga qarab ishlaydi. Voqea o'tkazib yuborilsa ham keyingi sikl farqni baribir topadi."
+  course: devops
+  lesson: 43
+- term: control plane
+  uz: "Klaster'ni boshqaradigan komponentlar: kube-apiserver, etcd, scheduler va controller-manager."
+  course: devops
+  lesson: 44
+- term: kube-apiserver
+  uz: "Kubernetes'ning yagona kirish eshigi. Barcha so'rovlarni tekshiradi va holatni saqlash qatlamiga yozadi; boshqa komponentlar faqat u orqali gaplashadi."
+  course: devops
+  lesson: 44
+- term: kubelet
+  uz: "Har node'dagi agent. Unga tayinlangan pod'larni runtime orqali ishga tushiradi va node holatini API'ga xabar qiladi."
+  course: devops
+  lesson: 44
+- term: kube-proxy
+  uz: "Node'dagi komponent, Service virtual IP manzillarini pod'larga yo'naltiruvchi tarmoq qoidalarini o'rnatadi."
+  course: devops
+  lesson: 44
+- term: k3s
+  uz: "Yengil Kubernetes distributivi. Control plane bitta jarayonda ishlaydi va standart holatda etcd o'rniga SQLite ishlatadi."
+  course: devops
+  lesson: 44
+- term: kine
+  uz: "etcd API'sini SQL bazalar (SQLite, PostgreSQL, MySQL) ustiga taqlid qiluvchi qatlam. k3s'da kube-apiserver shu orqali saqlaydi."
+  course: devops
+  lesson: 44
+- term: label
+  uz: "Obyektga biriktirilgan kalit-qiymat juftligi. Selector'lar obyektlarni shu orqali tanlaydi."
+  course: devops
+  lesson: 45
+- term: selector
+  uz: "Label'lar bo'yicha obyektlar to'plamini tanlash qoidasi. Tenglik va to'plam (in, notin) ko'rinishlari bor."
+  course: devops
+  lesson: 45
+- term: annotation
+  uz: "Obyektga biriktirilgan, tanlash uchun ishlatilmaydigan kalit-qiymat metama'lumot. Hajmi cheklangan (jami 256 KiB)."
+  course: devops
+  lesson: 45
+- term: ownerReferences
+  uz: "Obyekt kimga tegishli ekanini ko'rsatuvchi metadata maydoni (masalan, pod'ning egasi ReplicaSet). Garbage collector shu bo'yicha ishlaydi."
+  course: devops
+  lesson: 45
+- term: observedGeneration
+  uz: "Controller oxirgi marta ko'rib chiqqan spec versiyasi. metadata.generation bilan tenglashsa, status joriy spec'ga mos."
+  course: devops
+  lesson: 45
+- term: resourceVersion
+  uz: "Obyektning ichki versiya belgisi (saqlash qatlami revision'idan olinadi). Watch'ni davom ettirish va optimistik bloklash uchun ishlatiladi."
+  course: devops
+  lesson: 46
+- term: watch
+  uz: "API'ga ochiq turadigan so'rov: obyektlar o'zgarganda server voqealarni (ADDED, MODIFIED, DELETED) oqim bilan yuboradi."
+  course: devops
+  lesson: 46
+- term: server-side apply
+  aliases: [SSA]
+  uz: "Apply birlashtirishini server bajaradigan usul. Har maydon egasini (field manager) kuzatadi va to'qnashuvda conflict qaytaradi."
+  course: devops
+  lesson: 46
+- term: field manager
+  uz: "Server-side apply'da maydonlarni kim o'rnatganini bildiruvchi nom (masalan, kubectl yoki CI). managedFields'da saqlanadi."
+  course: devops
+  lesson: 46
+- term: etcd
+  uz: "Raft konsensusiga asoslangan tarqatilgan kalit-qiymat ombori. Kubernetes klaster holatining yagona haqiqat manbai."
+  course: devops
+  lesson: 47
+- term: Raft
+  uz: "Tarqatilgan konsensus algoritmi: leader saylanadi va yozuv a'zolarning ko'pchiligi tasdiqlagandan keyingina qabul qilinadi."
+  course: devops
+  lesson: 47
+- term: kvorum
+  aliases: [quorum]
+  uz: "Qaror uchun kerak bo'lgan a'zolarning ko'pchiligi (n/2 dan ko'p). 3 a'zoli klaster 1 ta, 5 a'zoli klaster 2 ta yo'qotishga chidaydi."
+  course: devops
+  lesson: 47
+- term: compaction
+  uz: "etcd'da eski revision'larni o'chirib joy bo'shatish. API server uni muntazam (har 5 daqiqada) so'raydi."
+  course: devops
+  lesson: 47
+- term: optimistic concurrency
+  aliases: [optimistik bloklash]
+  uz: "Qulfsiz parallel yangilash usuli: yozuv faqat obyekt o'qilgandan beri o'zgarmagan bo'lsa o'tadi, aks holda 409 Conflict."
+  course: devops
+  lesson: 47
+- term: lost update
+  uz: "Ikki yozuvchi bir obyektni o'qib, birin-ketin yozganda birinchisining o'zgarishi jim yo'qolishi."
+  course: devops
+  lesson: 47

@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Kirish endpoint'i har IP'dan daqiqada 5 urinish qabul qiladi. Hujumchi 2000 ta turli IP'ga ega botnet'dan, har akkauntga bittadan sizgan parolni sinaydi. IP limiti nima qiladi?"
     options:
-      - "Hujumni to'liq to'xtatadi"
-      - "Hujumchini 5 urinishdan keyin ham qo'yib yuboradi, chunki har IP limitga yetmaydi"
-      - "Hujumni faqat akkaunt bo'yicha limit bilan birga to'xtatadi"
-      - "Faqat parolni uzaytiradi"
+      - "Hujumni to'liq to'xtatadi: botnet'dagi barcha IP'lar bitta umumiy limitni bo'lishadi"
+      - "Amalda hech narsa qilmaydi: har bir IP limitga yetmaydi, limit ishga tushmaydi"
+      - "Hujumni akkaunt bo'yicha limit qo'shilgandagina to'xtatadi: ikkalasi birga har urinishni sanaydi"
+      - "Hujumchini sekinlashtiradi: har bir IP'ni 5 ta akkauntdan keyin butun botnet bilan birga bloklaydi"
     answer: 1
     explain: "Credential stuffing taqsimlangan: har IP'dan juda kam urinish bo'ladi, shuning uchun IP limiti hech qachon ishga tushmaydi. Akkaunt bo'yicha limit ham yordam bermaydi, chunki har akkauntga atigi bitta urinish keladi. Bunday hujumga qarshi buzilgan parolni aniqlash va MFA kerak."
   - q: "Parol siyosati: 'kamida 8 belgi, bosh harf, raqam va belgi, har 90 kunda almashtirish'. NIST SP 800-63-4 bu haqda nima deydi?"
     options:
-      - "Barcha qoidalar to'g'ri"
-      - "Murakkablik qoidalari va davriy almashtirish talab qilinmasligi kerak (SHALL NOT); buzilish dalili bo'lsa almashtirish majburiy"
-      - "Faqat 90 kunlik almashtirish noto'g'ri"
-      - "Faqat bosh harf talabi noto'g'ri"
+      - "Barcha qoidalar to'g'ri: murakkablik va davriy almashtirish birgalikda tavsiya etilgan"
+      - "Murakkablik qoidalari va davriy parol almashtirish talab qilinmasligi kerak (SHALL NOT)"
+      - "Faqat 90 kunlik almashtirish noto'g'ri, belgi turlari bo'yicha qoidalar esa majburiy"
+      - "Faqat bosh harf talabi noto'g'ri, raqam, belgi va davriy almashtirish esa o'rinli"
     answer: 1
     explain: "Standart boshqa murakkablik qoidalarini (belgi turlari aralashmasi) ham, subscriber'ni davriy almashtirishga majburlashni ham taqiqlaydi. Parol buzilgani ma'lum bo'lsa esa almashtirishni majburlash shart. Qo'shimcha: yagona faktor parol uchun minimal uzunlik 15."
   - q: "Akkaunt 5 noto'g'ri urinishdan keyin 24 soatga bloklanadi. Bu qaysi yangi risk yaratadi?"
     options:
-      - "Hujumchi boshqa odamning akkauntini ataylab bloklab, uni ishdan chiqarishi mumkin (mavjudlikka zarar)"
-      - "Parol xeshi sizib chiqadi"
-      - "Sessiya fixation"
-      - "Hech qanday risk yo'q"
+      - "Hujumchi birovning akkauntini ataylab bloklab, mavjudligiga zarar yetkazadi"
+      - "Blok paytida server parol hash'ini zaxira jadvalga ko'chiradi va u sizib chiqishi mumkin"
+      - "Sessiya fixation: blok tugagach, hujumchi avval bergan sessiya identifikatori faollashadi"
+      - "Yangi risk yo'q: 24 soatlik blok faqat noto'g'ri parol kiritayotgan hujumchiga ta'sir qiladi"
     answer: 0
     explain: "Qattiq lockout hujumchiga qurbonning akkauntini mavjud bo'lmagan holatga tushirish imkonini beradi: faqat noto'g'ri parolni yuborish yetarli. Oshib boruvchi kechikish (throttling), qo'shimcha tekshiruv va tegishli kanal orqali ochish bu riskni kamaytiradi."
   - q: "Kirish formasi mavjud bo'lmagan email uchun darhol 'Email yoki parol noto'g'ri' qaytaradi, mavjud email uchun parol hash'ini hisoblagandan keyin shu xabarni qaytaradi (javob 300 ms sekinroq). Matn bir xil. Nima qolgan?"
     options:
-      - "Hech narsa: matn bir xil"
-      - "Parol siyosati"
-      - "Vaqt farqi orqali akkaunt mavjudligi aniqlanadi (timing enumeration)"
-      - "CSRF"
+      - "Hech narsa: xabar matni bir xil, hujumchi ikki holatni ajrata olmaydi"
+      - "Parol siyosati zaif: 300 ms hisoblash parolning qisqaligini hujumchiga oshkor qiladi"
+      - "Vaqt farqi orqali akkaunt mavjudligi aniqlanishi mumkin (timing enumeration)"
+      - "CSRF xavfi: sekin javob paytida boshqa sayt so'rovni takrorlashga ulguradi"
     answer: 2
     explain: "Cheat sheet javob matni va HTTP javobi bir xil bo'lishini aytadi; vaqt kanali ham shu javobning bir qismi. Hash hisoblashni mavjud bo'lmagan akkaunt uchun ham bajarish (soxta hash bilan) yoki bir xil minimal kechikish bu kanalni yopadi."
   - q: "Ro'yxatdan o'tishda parol blocklist bilan tekshiriladi. Nima uchun NIST blocklist'ni birinchi navbatda onlayn hujumga qarshi chora deb ataydi va uni haddan tashqari katta qilishni foydasiz deydi?"
     options:
-      - "Blocklist oflayn hujumdan himoya qiladi"
-      - "Kattaroq ro'yxat tezroq ishlaydi"
-      - "Onlayn hujum rate limit bilan cheklanadi, shuning uchun hujumchi sinab ulgurishi mumkin bo'lgan parollarni (eng ko'p uchraydiganlarini) yopish yetarli"
-      - "Blocklist faqat uzun parollarga tegishli"
+      - "Blocklist oflayn hujumdan himoya qiladi: ro'yxatdagi parolning hash'ini sindirib bo'lmaydi"
+      - "Katta ro'yxat tekshiruvni sekinlashtirib, serverni ortiqcha so'rovlarga zaif qilib qo'yadi"
+      - "Onlayn hujum rate limit bilan cheklangan, eng ko'p uchraydigan parollarni yopish yetadi"
+      - "Blocklist faqat 15 belgidan uzun parollarga tegishli, qisqalarini murakkablik qoidasi yopadi"
     answer: 2
     explain: "Throttling urinishlar sonini cheklaydi, shuning uchun hujumchi faqat eng ehtimolli nomzodlarni sinay oladi: shularni blocklist'ga kiritish kifoya. Oflayn hujumdan hash funksiyasi (54-dars) himoya qiladi."
   - q: "Sizgan parollar bazasida 'qwerty123456' bor. Akkaunt egasi shu parol bilan kirdi. Eng yaxshi javob?"
     options:
-      - "Kirishni ruxsat etib, hech narsa qilmaslik"
-      - "Akkauntni doimiy o'chirish"
-      - "Parolni jim qayta hash qilish"
-      - "Parol to'g'ri bo'lsa ham to'liq sessiya bermasdan, qo'shimcha faktor yoki parolni almashtirishni talab qilish"
+      - "Kirishga ruxsat berib, hech narsa qilmaslik: kiritilgan parol to'g'ri, demak bu akkaunt egasi"
+      - "Akkauntni darhol butunlay o'chirish: sizgan parolli akkauntni endi xavfsiz holga qaytarib bo'lmaydi"
+      - "Parolni foydalanuvchiga bildirmasdan yangi tuz va kattaroq ish omili bilan qayta hash qilish"
+      - "To'liq sessiya bermay, qo'shimcha faktor yoki parolni almashtirishni talab qilish"
     answer: 3
     explain: "Parol to'g'ri, lekin ommaviy ma'lum: shu parol bilan kirayotgan odam egasi ham, hujumchi ham bo'lishi mumkin. Qo'shimcha faktor yoki majburiy almashtirish ikkalasini ajratadi. Hech narsa qilmaslik stuffing'ga eshik ochadi, o'chirish esa egaga zarar."
 task:

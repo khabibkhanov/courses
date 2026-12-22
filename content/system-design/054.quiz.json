@@ -26,10 +26,10 @@
     {
       "q": "Time-series baza 20 daqiqa o'chiq. Consumer har bir xabarni 3 marta urinib DLQ ga yuboradi. Natija va to'g'ri yondashuv?",
       "options": [
-        "Hammasi to'g'ri, DLQ shu uchun",
-        "Xabarlarni tashlab yuborish kerak",
-        "Urinishlar sonini 100 ga oshirish kerak",
-        "DLQ yuz minglab sog'lom xabar bilan to'ladi; bog'liqlik xatosida consumer'ni pauza qilish kerak"
+        "Muammo yo'q: DLQ xabarlarni saqlab turadi, keyin redrive qilinadi",
+        "Xabarlarni tashlab yuborish kerak: eski telemetriya endi qadrsiz",
+        "Urinishlarni 100 ga oshirish kerak: shunda DLQ deyarli bo'sh qoladi",
+        "DLQ sog'lom xabarlarga to'ladi; consumer'ni pauza qilish kerak"
       ],
       "answer": 3,
       "why": "Bog'liqlik uzilishi xabarning aybi emas. Pauza qilib, Kafka retention'ni bufer sifatida ishlatish to'g'ri."
@@ -37,10 +37,10 @@
     {
       "q": "Kafka consumer xabar 17 da doimiy xato oladi va uni joyida cheksiz qayta uradi. Nima bo'ladi?",
       "options": [
-        "Faqat xabar 17 kechikadi",
-        "Kafka xabarni avtomatik DLQ ga ko'chiradi",
-        "Offset siljimaydi va partitiondagi keyingi barcha xabarlar to'xtab qoladi (head-of-line blocking)",
-        "Rebalance xabarni boshqa consumer'ga beradi va muammo hal bo'ladi"
+        "Faqat xabar 17 kechikadi, keyingilari ishlanaveradi",
+        "Kafka bir necha urinishdan so'ng uni DLQ'ga o'tkazadi",
+        "Partitiondagi keyingi xabarlar ham to'xtab qoladi",
+        "Rebalance uni boshqa consumer'ga berib, muammoni hal qiladi"
       ],
       "answer": 2,
       "why": "Consumer group'da offset ketma-ket. Retry topiclar yoki DLQ bilan xabarni chetga olib, offset'ni commit qilish kerak."
@@ -59,32 +59,32 @@
     {
       "q": "1 000 ta consumer bir vaqtda xato olib, jitter'siz exponential backoff bilan qayta urinadi. Muammo nima?",
       "options": [
-        "Ularning hammasi bir xil paytlarda qayta uradi (thundering herd) - jitter yuklamani vaqt bo'yicha yoyadi",
-        "Hech qanday muammo yo'q",
-        "Backoff juda sekin",
-        "Consumer'lar DLQ ga yozolmaydi"
+        "Ular bir paytda qayta urib qoladi (thundering herd)",
+        "Muammo yo'q: exponential o'sish yukni o'zi yoyadi",
+        "Kechikish juda tez o'sib, qayta ishlash to'xtaydi",
+        "Retry'lar tugab, xabarlar DLQ'ga yozilmay qoladi"
       ],
       "answer": 0,
-      "why": "Bir vaqtda muvaffaqiyatsiz bo'lgan mijozlar bir xil kechikish bilan yana to'qnashadi. Full jitter amaliy tanlov."
+      "why": "Bir vaqtda muvaffaqiyatsiz bo'lgan mijozlar bir xil kechikish bilan yana to'qnashadi. Jitter yuklamani vaqt bo'yicha yoyadi, full jitter amaliy tanlov."
     },
     {
       "q": "Consumer'lar lag oshganda avtomatik 10 baravar ko'paydi, lekin lag kamaymadi va baza yiqildi. Ehtimoliy sabab?",
       "options": [
-        "Consumer'lar yetarli emas edi",
-        "Jitter yo'q edi",
-        "Kafka partitionlari ko'p edi",
-        "Cheklovchi bo'g'in consumer emas, baza edi; consumer'larni ko'paytirish bazaga yuklamani oshirdi - concurrency chegarasi kerak"
+        "Consumer'lar hali ham kam: 10 baravar o'sish yetarli bo'lmagan",
+        "Retry'larda jitter yo'qligi: bazani faqat shu yiqitgan",
+        "Partitionlar juda ko'p: ortiqcha partition lag'ni oshirgan",
+        "Cheklovchi bo'g'in baza edi, consumer'lar uni yanada bosdi"
       ],
       "answer": 3,
-      "why": "Pastki tizim cheklovchi bo'lsa, masshtablash uni bosib qo'yadi. Backpressure va concurrency limit kerak."
+      "why": "Pastki tizim cheklovchi bo'lsa, consumer'larni ko'paytirish uni bosib qo'yadi. Backpressure va concurrency limit kerak."
     },
     {
       "q": "SMS provayderi 400 'invalid phone number' qaytardi. To'g'ri harakat?",
       "options": [
-        "Exponential backoff bilan 10 marta qayta urinish",
-        "Xabarni navbat boshiga qaytarish",
-        "Doimiy xato: retry qilmasdan DLQ yoki rad etish va mijoz sozlamasini belgilash",
-        "Consumer'ni qayta ishga tushirish"
+        "Exponential backoff va jitter bilan 10 martagacha qayta urinib ko'rish",
+        "Xabarni navbat boshiga qaytarib, darhol yana yuborib ko'rish",
+        "Retry qilmaslik: DLQ yoki rad etish va sozlamani belgilash",
+        "Consumer'ni qayta ishga tushirib, provayderga qayta ulanish"
       ],
       "answer": 2,
       "why": "Doimiy xatoni retry qilish resurs isrofi. Faqat vaqtinchalik xatolar (timeout, 503, 429) retry qilinadi."
@@ -92,10 +92,10 @@
     {
       "q": "Kafka retry topic zinapoyasi ishlatilmoqda. 'Safar boshlandi' (17) retry topicga ketdi, 'safar tugadi' (18) esa muvaffaqiyatli qayta ishlandi. Bu nimani anglatadi?",
       "options": [
-        "Hech narsa, tartib saqlanadi",
-        "Kalit bo'yicha tartib buziladi; consumer versiya bo'yicha tartibsizlikka chidamli bo'lishi yoki kalit bloklanishi kerak",
-        "Xabar 18 ham avtomatik retry topicga ketadi",
-        "Kafka xabar 17 ni qayta asosiy topicga qo'yadi"
+        "Hech narsa: retry topic kalit bo'yicha tartibni baribir saqlab qoladi",
+        "Kalit tartibi buziladi: consumer bunga chidamli bo'lishi kerak",
+        "18 ham avtomatik retry topic'ga ko'chib, 17 ning ortidan ishlanadi",
+        "Kafka 17 ni asosiy topic'dagi eski offset'iga qayta qo'yib beradi"
       ],
       "answer": 1,
       "why": "Retry topiclar partitionni to'smaydi, lekin evaziga kalit ichidagi tartib kafolatini yo'qotadi."
@@ -103,10 +103,10 @@
     {
       "q": "DLQ'da 500 000 xabar bor. Bug tuzatildi. Eng to'g'ri redrive usuli?",
       "options": [
-        "Cheklangan tezlikda, jonli trafikdan ajratilgan holda (masalan, birinchi retry topicga) qaytarish, consumer idempotent bo'lishi",
-        "Hammasini birdan asosiy topicga qaytarish",
-        "DLQ'ni o'chirish",
-        "Har birini qo'lda tekshirish"
+        "Cheklangan tezlikda qaytarish, consumer idempotent bo'lishi",
+        "Hammasini birdan asosiy topic'ga qaytarib, tezroq tugatish",
+        "DLQ'ni tozalash: bug tuzatilgach, eski xabarlar kerak emas",
+        "500 000 xabarning har birini qo'lda tekshirib, bittalab yuborish"
       ],
       "answer": 0,
       "why": "Cheksiz redrive yangi backlog yaratadi va jonli trafikni bosadi. Ba'zi xabarlar allaqachon qayta ishlangan bo'lishi mumkin, shuning uchun idempotency shart."

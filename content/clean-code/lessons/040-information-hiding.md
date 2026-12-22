@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "Parnasning KWIC maqolasida birinchi (an'anaviy) modullashtirish qanday mezon bo'yicha qilingan?"
     options:
-      - "Har bir modul bitta dizayn qarorini yashiradi"
-      - "Har bir modul alohida dasturchiga berilgan"
-      - "Modullar ma'lumotlar bazasi jadvallariga mos keladi"
-      - "Har bir modul ishlov berishning bitta asosiy bosqichiga mos keladi (kirish, siljitish, alifbo tartibi, chiqish)"
+      - "Har bir modul o'zgarishi mumkin bo'lgan bitta dizayn qarorini boshqalardan yashiradi"
+      - "Har bir modul alohida dasturchiga berilishi uchun hajmi teng qismlarga ajratilgan"
+      - "Har bir modul xotiradagi ma'lumotlar jadvallarining biriga mos qilib tuzilgan"
+      - "Har bir modul ishlov berishning bitta bosqichiga mos: kirish, siljitish, saralash, chiqish"
     answer: 3
-    explain: "Birinchi variant flowchart bo'yicha qilingan: har bir modul jarayonning bir qadami. Ma'lumot formati (xotirada satrlar qanday saqlanishi) esa barcha modullarga ma'lum edi, shuning uchun uning o'zgarishi hamma modulga tegardi."
+    explain: "An'anaviy modullashtirish flowchart bo'yicha qilingan: har bir modul jarayonning bir qadami. Ma'lumot formati (xotirada satrlar qanday saqlanishi) esa barcha modullarga ma'lum edi, shuning uchun uning o'zgarishi hamma modulga tegardi."
   - q: "Parnas tahlilida qaysi o'zgarish birinchi modullashtirishda deyarli barcha modullarga ta'sir qiladi, ikkinchisida esa bitta modulga?"
     options:
-      - "Chiqish formatini o'zgartirish"
-      - "Dasturlash tilini almashtirish"
+      - "Hisobot chiqish formatini o'zgartirish, masalan natijani boshqa ko'rinishda chop etish"
+      - "Dasturlash tilini almashtirish, masalan butun tizimni assembler'dan yuqori tilga o'tkazish"
       - "Satrlarni xotirada saqlash usulini (masalan, belgilarni so'zlarga zich joylashni) o'zgartirish"
-      - "Foydalanuvchi interfeysini qo'shish"
+      - "Foydalanuvchi interfeysini qo'shish, masalan natijalarni interaktiv ekranda ko'rsatish"
     answer: 2
-    explain: "Birinchi variantda barcha modullar xotiradagi umumiy ma'lumot formatiga bevosita murojaat qilgan. Ikkinchisida bu format line storage moduli ortida yashiringan, shuning uchun o'zgarish faqat shu modulga tegadi."
+    explain: "An'anaviy (flowchart bo'yicha) modullashtirishda barcha modullar xotiradagi umumiy ma'lumot formatiga bevosita murojaat qilgan. Information hiding asosidagi modullashtirishda bu format line storage moduli ortida yashiringan, shuning uchun o'zgarish faqat shu modulga tegadi."
   - q: "Ousterhout \"temporal decomposition\" deb nimani ataydi va nega uni red flag hisoblaydi?"
     options:
-      - "Kodni sanalar bo'yicha papkalarga bo'lish, chunki bu git tarixini buzadi"
-      - "Asinxron kodni sinxron qilish, chunki bu sekin"
-      - "Klasslarni yaratilish vaqti bo'yicha tartiblash"
-      - "Tizimni operatsiyalar bajariladigan vaqt tartibi bo'yicha bo'lish, chunki bir xil bilim (masalan, fayl formati) bir nechta bosqich moduliga tarqalib ketadi"
+      - "Kodni yozilgan sanasi bo'yicha papkalarga bo'lish: bu git tarixini o'qishni qiyinlashtiradi"
+      - "Asinxron amallarni ketma-ket `await` qilish: bu umumiy bajarilish vaqtini cho'zib yuboradi"
+      - "Klasslarni yaratilish tartibida e'lon qilish: bu ular orasida yashirin bog'liqlik tug'diradi"
+      - "Vaqt tartibi bo'yicha modullarga bo'lish: bir xil bilim bir necha bosqichga tarqaladi"
     answer: 3
     explain: "Masalan, \"faylni o'qish\", \"o'zgartirish\", \"yozish\" modullari - har ikkala o'qish va yozish modullari fayl formatini bilishi kerak. Bu information leakage. Bu Parnasning birinchi KWIC modullashtirishidagi xatoga o'xshaydi: ish bosqichlari bo'yicha bo'lish."
   - q: "Quyidagilardan qaysi biri information leakage'ning eng aniq belgisi?"
     options:
-      - "Modulda private maydonlar ko'p"
-      - "Bir dizayn qarori o'zgarganda bir nechta modulni birga o'zgartirish kerak bo'ladi"
-      - "Modulning interfeysi kichik"
-      - "Modulning testlari ko'p"
+      - "Modulda private maydonlar ko'p bo'lib, tashqaridan ularni o'qib bo'lmaydi"
+      - "Bitta dizayn qarori o'zgarsa, bir nechta modulni birga o'zgartirish kerak bo'ladi"
+      - "Modulning interfeysi juda kichik, implementatsiyasi esa katta va ancha murakkab qilingan"
+      - "Modulning testlari ko'p bo'lib, har bir public metod alohida tekshirilgan"
     answer: 1
     explain: "Leakage - bitta bilim bir nechta modulda aks etishi. Uning amaliy belgisi: bitta qaror (format, protokol, algoritm) o'zgarganda bir nechta joyni sinxron o'zgartirish. Bu interfeys orqali ham, interfeysdan tashqari (masalan, ikki modul bir xil fayl formatini bilishi) ham bo'lishi mumkin."
   - q: "Klassdagi barcha maydonlar `private` va har biriga getter/setter bor. Bu information hiding'mi?"
     options:
-      - "Yo'q, chunki tashqi kod hamon ichki tasvirni (qanday maydonlar, qanday birliklar) biladi va unga bog'langan; yashirilgan qaror yo'q"
-      - "Ha, chunki maydonlar private"
-      - "Ha, agar getterlar readonly bo'lsa"
-      - "Faqat Java'da"
+      - "Yo'q: ichki tasvir hamon ochiq, qaror yashirilmagan"
+      - "Ha: maydonlar `private`, tashqi kod ularga bevosita tega olmaydi"
+      - "Ha, agar setter'lar olib tashlanib, faqat readonly getter qolsa"
+      - "Java'da ha, TypeScript'da yo'q: `private` runtime'da mavjud emas"
     answer: 0
     explain: "Inkapsulyatsiya mexanizmi (private) information hiding'ning kafolati emas. Agar interfeys ichki tasvirni bir-biriga aks ettirsa, tasvir o'zgarganda interfeys ham o'zgaradi. Yashirish - bu qarorni yashirish, kirish modifikatorlari emas."
   - q: "Parnas ikkinchi modullashtirish haqida performance bo'yicha nima deydi?"
     options:
-      - "U har doim tezroq"
-      - "Performance muhim emas"
-      - "Agar modullar oddiy protsedura chaqiruvlari bilan amalga oshirilsa, ko'p chaqiruvlar tufayli samarasiz bo'lishi mumkin, va bu muammoni amalga oshirish usuli bilan hal qilish kerak"
-      - "U faqat assembler'da ishlaydi"
+      - "U flowchart bo'yicha bo'lingan variantdan har doim tezroq ishlaydi"
+      - "Modullashtirishda performance'ning ahamiyati yo'q, o'qilish muhimroq"
+      - "Oddiy protsedura chaqiruvlari bilan qilinsa, u samarasiz bo'lishi mumkin"
+      - "U faqat assembler'da samarali, yuqori darajadagi tillarda qo'llab bo'lmaydi"
     answer: 2
     explain: "Parnas bu narxni ochiq tan oladi va dizayn modullarini runtime'dagi chaqiruv tuzilmasidan ajratish mumkinligini aytadi. Bugun inlining qiluvchi kompilyatorlar va JIT bu narxning ko'p qismini olib tashlaydi, lekin o'lchash kerak bo'lgan holatlar qoladi."
 task:

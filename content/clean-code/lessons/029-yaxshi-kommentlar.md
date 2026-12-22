@@ -14,42 +14,42 @@ sources:
 quiz:
   - q: "Qaysi komment \"niyatni tushuntirish\" turiga kiradi?"
     options:
-      - "`// foydalanuvchini saqlaymiz` - `userRepo.save(user)` ustida"
-      - "`// Provayder bir xil idempotency key bilan qayta so'rovni yangi to'lov deb hisoblamaydi, shuning uchun retry xavfsiz`"
-      - "`// 2024-03-12: Aziz qo'shdi`"
-      - "`// } // end if`"
+      - "`// foydalanuvchini bazaga saqlab qo'yamiz` degan izoh, `userRepo.save(user)` qatori ustida"
+      - "`// Provayder bir xil idempotency key'li qayta so'rovni yangi to'lov demaydi: retry xavfsiz`"
+      - "`// 2024-03-12: Aziz to'lov so'roviga retry va idempotency key yuborishni qo'shib chiqdi`"
+      - "`// } // end if (payment.status === 'pending') shartining yopilgan joyi shu yerda`"
     answer: 1
     explain: "Niyat kommenti nima uchun aynan shunday yozilganini aytadi, bu misolda nega retry xavfsiz. Birinchisi kodni takrorlaydi, uchinchisi git'ning ishini qiladi, to'rtinchisi yopuvchi qavs belgisi - ular yomon kommentlar (30-dars)."
   - q: "Ousterhout implementatsiya ichidagi kommentlar asosan nima haqida bo'lishi kerak deydi?"
     options:
-      - "Har bir qator nima qilishi haqida"
-      - "Kodning qanday ishlashi haqida batafsil"
-      - "Kod nima qilayotgani va nega shunday qilayotgani haqida, ya'ni koddan tez ko'rinmaydigan darajada"
-      - "Faqat muallif ismi haqida"
+      - "Har bir qator nima ish bajarayotgani haqida, qatorma-qator batafsil izoh berish"
+      - "Kod qanday ishlashi haqida: har bir sikl va shartning mexanikasini tushuntirish"
+      - "Kod nima qilayotgani va nega shundayligi haqida, \"qanday\"ni esa kod ko'rsatadi"
+      - "Kodni kim va qachon yozgani haqida, savol tug'ilsa kimga murojaat qilishni bilish"
     answer: 2
     explain: "Ousterhout implementatsiya kommentlarini asosan \"nima\" va \"nega\" uchun tavsiya qiladi: kod bo'lagi umuman qanday maqsadga xizmat qiladi va nega shunday yondashuv tanlangan. \"Qanday\"ni kodning o'zi ko'rsatadi."
   - q: "Jamoada 400 ta TODO bor, ularning ko'pchiligi 2 yildan eski. Eng to'g'ri qadam qaysi?"
     options:
-      - "Hammasini o'chirib, unutish"
-      - "TODO yozishni butunlay taqiqlash"
-      - "Har bir TODO'ga yangisini qo'shib turish"
-      - "TODO'ni tracker'dagi tiket raqamiga bog'lash qoidasini kiritish, eskilarini ko'rib chiqib tiketga aylantirish yoki o'chirish"
+      - "Hammasini bitta commit'da o'chirish: 2 yil bajarilmagan ishning endi qiymati yo'q"
+      - "TODO yozishni lint qoidasi bilan taqiqlash: shunda texnik qarz yangidan to'planmaydi"
+      - "Har bir eski TODO yoniga yangi sana qo'yib, uning hali ham dolzarbligini tasdiqlash"
+      - "TODO'ni tiketga bog'lash; eskilarini tiketga aylantirish yoki o'chirish"
     answer: 3
     explain: "TODO o'z-o'zidan yomon emas, lekin egasi va muddati bo'lmagan TODO hech qachon bajarilmaydi. Tiketga bog'lash ularni ko'rinadigan va boshqariladigan qiladi. Hammasini o'chirish ba'zi foydali ma'lumotni yo'qotadi, taqiq esa ularni yashirin bilimga aylantiradi."
   - q: "Quyidagi komment qaysi turga kiradi va o'rinlimi?\n\n```ts\n// DIQQAT: bu test real SMS provayderiga so'rov yuboradi va pul sarflaydi.\n// Faqat RUN_PAID_TESTS=1 bilan ishga tushiring.\n```"
     options:
       - "Oqibatlar haqida ogohlantirish, o'rinli"
-      - "Shovqin komment, o'chirish kerak"
-      - "Huquqiy komment, o'rinli"
-      - "O'chirilgan kod, o'chirish kerak"
+      - "Shovqin komment: kod aytganini takrorlaydi"
+      - "Huquqiy komment: foydalanish shartlari, o'rinli"
+      - "O'chirilgan kod qoldig'i, uni o'chirish kerak"
     answer: 0
     explain: "Bu - oqibatdan ogohlantirish. Koddan testning pul sarflashi ko'rinmaydi, va bu ma'lumot boshqa dasturchini xatodan saqlaydi. Yanada yaxshisi - buni kod bilan ham ta'minlash (masalan, `describe.skipIf`), lekin komment baribir sababni tushuntiradi."
   - q: "Regex ustidagi qaysi komment eng foydali?"
     options:
-      - "`// regex`"
-      - "`// Uzbekiston davlat raqami: 01 A 123 BC yoki 01 123 ABC formatlari; probellar ixtiyoriy`"
-      - "`// bu regex murakkab, tegmang`"
-      - "`// TODO: regexni tushunish`"
+      - "`// quyidagi regex kiruvchi satrni shablon bo'yicha tekshirib, natijani qaytaradi`"
+      - "`// Uzbekiston davlat raqami: 01 A 123 BC yoki 01 123 ABC; probellar ixtiyoriy`"
+      - "`// bu regex juda murakkab va nozik, ishlab turibdi, iltimos unga umuman tegmang`"
+      - "`// TODO: bu regex nimani qabul qilishini keyinroq o'tirib tushunib chiqish kerak`"
     answer: 1
     explain: "Aniqlashtiruvchi (clarification) komment murakkab ifoda qanday ma'lumotga mos kelishini misol bilan aytadi. Martin va McConnell ikkalasi ham bunday hollarda kommentni o'rinli deb biladi. Yanada yaxshisi - regexni nomlangan konstantaga chiqarish va testlar bilan qo'llab-quvvatlash."
 task:

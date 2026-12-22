@@ -10,50 +10,50 @@ sources:
 quiz:
   - q: "Ousterhout nima uchun exception'larni murakkablikning muhim manbai deb hisoblaydi?"
     options:
-      - "Ular sekin ishlaydi"
-      - "Ular faqat Java'da bor"
-      - "Ularni qayta ishlash kodi yozish qiyin va kam test qilinadi; har bir tashlangan exception interfeysning bir qismiga aylanadi va chaqiruvchilarga yuk yuklaydi"
-      - "Ular xotirani ko'p sarflaydi"
+      - "Ular sekin ishlaydi: har bir `throw` stack yig'ib, tizimni sezilarli sekinlatadi"
+      - "Ular Java'ga xos mexanizm bo'lib, boshqa tillarga ko'chirilganda ko'pincha buziladi"
+      - "Ishlov kodi qiyin, kam test qilinadi va interfeysni og'irlashtiradi"
+      - "Ular xotirani ko'p sarflaydi: ushlanmagan exception obyektlari heap'da qolib ketadi"
     answer: 2
     explain: "Exception chaqiruvchilarni uni ushlashga va nimadir qilishga majbur qiladi. Bunday kod kam ishlaydi va kam test qilinadi, shuning uchun unda bug'lar ko'p. Exception tashlash oson, uni to'g'ri qayta ishlash esa qiyin."
   - q: "Tcl'dagi `unset` buyrug'i misolidan Ousterhout qanday xulosa chiqaradi?"
     options:
-      - "Mavjud bo'lmagan o'zgaruvchini o'chirishda xato tashlash to'g'ri edi"
-      - "Tcl'ni ishlatmaslik kerak"
-      - "`unset` semantikasini \"o'zgaruvchi endi mavjud emasligini ta'minla\" deb belgilaganda, o'zgaruvchi oldindan yo'q bo'lsa xato tashlash shart emas edi; xato aniqlov orqali yo'q bo'ladi"
-      - "Har bir buyruq exception tashlashi kerak"
+      - "Yo'q o'zgaruvchini o'chirishda xato tashlash to'g'ri: u dasturchi bug'ini ko'rsatadi"
+      - "Tcl'ning xato modeli yaroqsiz: exception mexanizmi bor boshqa tilni tanlash kerak"
+      - "`unset`ni \"o'zgaruvchi yo'q bo'lsin\" deb belgilasa, xato holatning o'zi yo'qoladi"
+      - "Har bir buyruq exception tashlasin, chaqiruvchi esa uni `catch` bilan o'rab qo'ysin"
     answer: 2
     explain: "Ousterhout o'zi yozgan `unset` mavjud bo'lmagan o'zgaruvchida xato tashlardi va foydalanuvchilar uni har doim catch bilan o'rashga majbur bo'lgan. Semantikani o'zgartirish xatoni butunlay yo'q qiladi."
   - q: "Exception masking nima?"
     options:
-      - "Xatoni yutib yuborib, hech narsa qilmaslik"
-      - "Xatoni pastki darajada aniqlab, o'sha joyda qayta ishlash, shunda yuqori qatlamlar undan bexabar qoladi (masalan, TCP yo'qolgan paketlarni qayta yuboradi)"
-      - "Xato xabarini o'zgartirish"
-      - "Xatoni boshqa tilga tarjima qilish"
+      - "Xatoni yutib yuborib, hech narsa qilmasdan ishni davom ettirish"
+      - "Xatoni pastki darajada hal qilib, yuqori qatlamlardan yashirish"
+      - "Ichki xato xabarini foydalanuvchiga tushunarli matnga almashtirish"
+      - "Pastki qatlam xatosini yuqori qatlam exception klassiga tarjima qilish"
     answer: 1
     explain: "Masking xatoni yutish emas: muammo haqiqatan hal qilinadi, faqat pastki qatlamda. TCP'da paket yo'qolishi ilovaga ko'rinmaydi, chunki protokolning o'zi qayta yuboradi. Bu modulni chuqurroq qiladi."
   - q: "Exception aggregation qaysi holatda eng mos?"
     options:
-      - "Ko'plab turli joylarda tashlanadigan, lekin bir xil qayta ishlanadigan xatolar uchun ko'p handler o'rniga yuqoridagi bitta handler"
-      - "Har bir xato uchun alohida catch yozish kerak bo'lganda"
-      - "Xatolarni massivga yig'ib, oxirida qaytarish"
-      - "Faqat validatsiya xatolari uchun"
+      - "Ko'p joyda tashlanib, bir xil ishlanadigan xatolar uchun"
+      - "Har bir xato turli usulda, o'z joyida qayta ishlanishi kerak bo'lganda"
+      - "Sikldagi xatolarni massivga yig'ib, oxirida birga qaytarish kerak bo'lganda"
+      - "Xato pastki qatlamda qayta urinish bilan to'liq hal qilinadigan bo'lsa"
     answer: 0
     explain: "Ousterhout misolida veb-server'da parametr topilmasa har bir handler o'zi xato yozishi o'rniga, xato yuqoriga ko'tariladi va bitta joyda standart xato javobiga aylanadi. NestJS exception filter bu g'oyaning aniq namunasi (46-dars)."
   - q: "Ousterhout qachon \"just crash\" (shunchaki to'xtash) ni maqbul deb hisoblaydi?"
     options:
-      - "Har qanday xatoda"
-      - "Faqat test muhitida"
-      - "Hech qachon"
-      - "Xato juda kam uchraydigan, qayta ishlash qiyin va qayta ishlashdan foyda kam bo'lgan holatlarda (masalan, xotira tugashi yoki ichki ma'lumotlar buzilishi)"
+      - "Qayta ishlash kodi takrorlanib, handler yozish zerikarli bo'lganda"
+      - "Test muhitida, chunki production'da process to'xtamasligi shart"
+      - "Qabul qilmaydi: modul har qanday xatodan keyin ham ishlashi shart"
+      - "Xato juda kam, ishlash qiyin va bundan foyda kam bo'lganda"
     answer: 3
     explain: "Ousterhout xotira ajratish muvaffaqiyatsizligini misol qiladi: uni qayta ishlash deyarli imkonsiz, shuning uchun xato haqida xabar berib to'xtash oqilona. Lekin u ham bu yondashuv ilovaga bog'liq ekanini ta'kidlaydi: ba'zi tizimlar uchun aynan shu xatolarni boshqarish asosiy vazifa."
   - q: "Quyidagi qaysi o'zgarish \"xatoni semantika orqali yo'q qilish\"ga misol?"
     options:
-      - "`cancelBooking(id)` bron allaqachon bekor qilingan bo'lsa ham xatosiz qaytadi, chunki uning vazifasi \"bron bekor qilingan holatda bo'lsin\""
-      - "`cancelBooking(id)` bron topilmasa 404 qaytaradi"
-      - "`cancelBooking(id)` xatoni log'ga yozadi va yutadi"
-      - "`cancelBooking(id)` har doim throw qiladi"
+      - "`cancelBooking(id)` bron allaqachon bekor bo'lsa ham xatosiz qaytadi"
+      - "`cancelBooking(id)` bron topilmasa, mijozga aniq 404 javobini qaytaradi"
+      - "`cancelBooking(id)` istalgan xatoni log'ga yozib, uni jimgina yutadi"
+      - "`cancelBooking(id)` takroriy chaqiruvda `AlreadyCancelled` xatosini tashlaydi"
     answer: 0
     explain: "Bu idempotent semantika: natija holati bir xil bo'lgani uchun takroriy chaqiruv xato emas. Bu `unset` misolining aynan o'zi va tarmoqdagi retry'lar bilan ham yaxshi ishlaydi."
 task:

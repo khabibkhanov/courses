@@ -18,42 +18,42 @@ sources:
 quiz:
   - q: "Oddiy foydalanuvchi `GET /api/users` ni ishlata oladi. U so'rov metodini `DELETE` ga o'zgartirib `/api/users/17` ni yuboradi va foydalanuvchi o'chadi. Bu qaysi zaiflik?"
     options:
-      - "Broken Object Level Authorization: ID almashtirilgan"
-      - "Broken Function Level Authorization: foydalanuvchi o'z rolida ruxsatsiz funksiyani chaqirdi"
-      - "Mass assignment: tanada ortiqcha maydon"
-      - "CSRF: so'rov boshqa saytdan yuborilgan"
+      - "Broken Object Level Authorization: hujumchi begona obyekt ID'sini almashtirib yuborgan"
+      - "Broken Function Level Authorization: rolga ruxsatsiz funksiya chaqirildi"
+      - "Mass assignment: server so'rovdagi ortiqcha maydonlarni obyektga bog'lab yuborgan"
+      - "CSRF: `DELETE` so'rovi boshqa saytdan foydalanuvchi cookie'si bilan yuborilgan"
     answer: 1
     explain: "Muammo ID'da emas, funksiyada: o'chirish amali o'qish amalidan alohida funksiya va uning uchun rol tekshiruvi yo'q. A01 sahifasi POST, PUT va DELETE uchun nazorat yo'q API'larni alohida ko'rsatadi. ID almashtirish BOLA bo'lardi, CSRF va mass assignment boshqa mexanizm."
   - q: "Admin sahifa `/admin/...` prefiksi bilan boshlansa, middleware `req.url.startsWith('/admin')` bo'lsa admin rolini talab qiladi. Router esa yo'lni kichik harfga o'tkazib moslaydi. Hujumchi nima qiladi?"
     options:
-      - "`/Admin/users` yuboradi: middleware prefiksga mos kelmaydi, router esa admin handler'ni topadi"
-      - "Hech narsa qila olmaydi, prefiks tekshiruvi yetarli"
-      - "Faqat HTTPS'dan HTTP'ga o'tadi"
-      - "Faqat cookie'ni o'chiradi"
+      - "`/Admin/users` yuboradi: guard o'tkazib yuboradi, router handler'ni topadi"
+      - "Hech narsa qila olmaydi: admin handler faqat kichik harfli yo'lda ro'yxatga olingan"
+      - "HTTPS o'rniga HTTP orqali so'rov yuboradi: middleware bunday so'rovga ishlamaydi"
+      - "`/admin` cookie'sini o'chirib yuboradi: cookie bo'lmasa, guard rolni so'ramaydi"
     answer: 0
     explain: "Guard xom satrga qaraydi, router esa normalizatsiya qilingan yo'lni ishlatadi, ikki komponent bir yo'lni turlicha tushunadi. Tuzatish: siyosatni xom satrga emas, router topgan route'ga bog'lash."
   - q: "A01:2025 sahifasining 3-stsenariysi nimani ko'rsatadi?"
     options:
-      - "Parol bazada ochiq saqlanishi"
-      - "Admin sahifasi havolasi frontenddagi JavaScript bilan yashirilgan, lekin server tekshirmaydi, shuning uchun `curl` bilan to'g'ridan-to'g'ri ochiladi"
-      - "SQL parametri tekshirilmaydi"
-      - "CORS sozlamasi hamma originga ochiq"
+      - "Parollar bazada ochiq saqlanadi va admin sahifasi orqali hammasini yuklab olish mumkin"
+      - "Admin sahifa faqat JavaScript bilan yashirilgan, `curl` bilan ochiladi"
+      - "Admin qidiruvidagi SQL parametri tekshirilmaydi va `curl` orqali inject qilinadi"
+      - "CORS barcha originlarga ochiq, shuning uchun begona sayt admin javobini o'qiydi"
     answer: 1
     explain: "Stsenariy aynan shu: butun access control frontendda bo'lsa, hujumchi brauzerni chetlab, buyruq qatoridan so'rov yuboradi. Qolgan variantlar boshqa kategoriyalar yoki A01'ning boshqa bandlari."
   - q: "Yangi controller qo'shilganda dasturchi guard dekoratorini yozishni unutdi. Qaysi dizayn bu xatoni eng yaxshi to'sadi?"
     options:
-      - "Kod review'da diqqat bilan qarash"
-      - "Har controller'ga alohida guard yozish"
-      - "Admin route'lariga murakkab nom qo'yish"
-      - "Hamma controller'lar uchun global guard, u siyosat bo'lmagan route'ni rad etadi (deny by default); ochiq route esa aniq belgilanadi"
+      - "Har bir pull request'da code review paytida dekorator borligini diqqat bilan qarash"
+      - "Har bir controller'ga o'z alohida guard'ini yozib, uni ro'yxatga qo'lda qo'shish"
+      - "Admin route'lariga taxmin qilib bo'lmaydigan uzun va tasodifiy nomlar berish"
+      - "Global guard: siyosati yozilmagan route rad etiladi, ochiq route'lar aniq belgilanadi"
     answer: 3
     explain: "Cheat sheet tekshiruv global, ilova bo'yicha sozlanishini va deny-by-default'ni talab qiladi. Inson diqqati yoki nomlarni murakkablashtirish nazorat emas; har controller'ga alohida yozish aynan unutish xavfini saqlaydi."
   - q: "API5 sahifasiga ko'ra funksiya darajasidagi authorization xatolari nega ko'p uchraydi?"
     options:
-      - "Kriptografiya noto'g'ri ishlatilgani uchun"
-      - "Ma'lumotlar bazasi noto'g'ri indeksalangani uchun"
-      - "Murakkab siyosat, rol/guruh ierarxiyasi va admin hamda oddiy funksiyalar orasidagi noaniq chegara tufayli"
-      - "HTTP metodlari kam bo'lgani uchun"
+      - "Kriptografiya noto'g'ri ishlatilgani sababli rol ma'lumotini token'da soxtalashtirish oson"
+      - "Ma'lumotlar bazasi noto'g'ri indekslangani sababli rol tekshiruvi so'rovdan tushib qoladi"
+      - "Murakkab siyosat, rol ierarxiyasi va admin bilan oddiy funksiyalar chegarasi noaniqligi"
+      - "HTTP metodlari soni kam bo'lgani sababli turli funksiyalar bitta huquqni bo'lishadi"
     answer: 2
     explain: "Sahifa aynan shu sababni keltiradi: murakkab access control siyosatlari, ierarxiyalar, guruhlar va rollar hamda administrativ va oddiy funksiyalar orasidagi noaniq ajratish. Boshqa variantlar sahifada sabab sifatida berilmagan."
 task:

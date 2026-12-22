@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "`FuzzDecode` testi mavjud, `testdata/fuzz/FuzzDecode/` ichida yiqilgan kirish saqlangan. Dasturchi `go test ./...` (hech qanday -fuzz bayrog'isiz) ishga tushirdi. Nima bo'ladi?"
     options:
-      - "Fuzz testlar umuman ishga tushmaydi, faqat -fuzz bilan"
-      - "Seed corpus (f.Add) va testdata/fuzz ichidagi fayllar oddiy unit test kabi bir marta ishga tushiriladi"
-      - "Fuzz test yangi kirishlarni cheksiz qidiradi"
-      - "Faqat f.Add qiymatlari ishlaydi, testdata fayllari e'tiborsiz"
+      - "Fuzz test o'tkazib yuboriladi: fayllar `-fuzz` bayrog'i bilan o'qiladi"
+      - "f.Add va testdata/fuzz kirishlari oddiy unit test kabi bir martadan ishlaydi"
+      - "Saqlangan kirishdan boshlab yangi kirishlar xato chiqquncha qidiriladi"
+      - "f.Add qiymatlari ishlaydi, testdata/fuzz fayllari esa cache deb o'tkaziladi"
     answer: 1
     explain: "Bayroqsiz `go test` fuzz funksiyasini seed corpus bo'yicha (f.Add va testdata/fuzz/<Nom>/ fayllari) deterministik ishga tushiradi. Shu sababli topilgan buzuq kirish git'ga qo'shilsa, u regressiya testiga aylanadi va CI'da avtomatik tekshiriladi."
   - q: "Fuzz funksiyasi `func(t *testing.T, data []byte)` ichida `f.Log(\"...\")` chaqirdingiz. Nima bo'ladi?"
     options:
-      - "Log fuzz ishlayotgan paytda chiqmaydi, lekin xatosiz ishlaydi"
-      - "Hujjatga ko'ra faqat f.Fatal taqiqlangan, f.Log ruxsat etilgan"
-      - "Ruxsat etilmagan: fuzz funksiyasi ichida *F metodlarini (Log, Error, Skip) emas, mos *T metodlarini chaqirish kerak"
-      - "Log har bir kirish uchun faylga yoziladi"
+      - "Yozuv fuzz paytida ko'rinmaydi, ammo xatosiz buferlanadi"
+      - "Ruxsat etiladi: hujjat faqat `f.Fatal` ni taqiqlaydi, xolos"
+      - "Taqiqlangan: `f.Log` o'rniga `t.Log` ishlatish kerak"
+      - "Har bir kirish uchun yozuv testdata/fuzz fayliga qo'shiladi"
     answer: 2
     explain: "testing.F.Fuzz hujjati aniq aytadi: ff ichida *F metodlari (masalan Log, Error, Skip) chaqirilmaydi, faqat Failed va Name ruxsat. Ichkarida t (*testing.T) parametri bilan ishlang."
   - q: "Quyidagilardan qaysi biri fuzz argumenti sifatida to'g'ridan-to'g'ri ishlatilishi MUMKIN EMAS?"
@@ -38,26 +38,26 @@ quiz:
     explain: "Ruxsat etilgan tiplar: []byte, string, bool, byte, rune, float32/64, int va uint oilalari. map, struct, slice of struct kabi tiplar to'g'ridan-to'g'ri berilmaydi: baytlardan o'zingiz tuzasiz (masalan, ma'lumotni parse qilib)."
   - q: "Binar kodek uchun eng kuchli, kam harakatli xossa qaysi?"
     options:
-      - "Kodning qamrovi 100% bo'ladi"
-      - "Encode natijasi doim 1 bayt uzunlikda bo'ladi"
-      - "Decode faqat o'zi yaratgan kirishlar bilan ishlaydi"
-      - "Decode har qanday kirishda panic bermaydi va Decode(Encode(p)) asl paketni qaytaradi"
+      - "Test paytida kodek paketining qator qamrovi 100 foizga yetishi"
+      - "Encode natijasi har qanday paket uchun bir xil uzunlikda chiqishi"
+      - "Decode o'zi yaratmagan har qanday kirishda albatta xato qaytarishi"
+      - "Decode panic bermaydi va Decode(Encode(p)) asl paketni qaytaradi"
     answer: 3
     explain: "Fuzzing 'oracle' (kutilgan javob) talab qilmaydi: xossa kirishdan mustaqil bo'lishi kerak. 'Panic bermaslik' va 'round-trip' aynan shunday. Encode natijasining uzunligi payloadga bog'liq, va Decode faqat o'zi yaratgan kirishlar bilan emas, begona (buzuq) kirishlar bilan ham ishlashi shart: fuzzing aynan shuni sinaydi."
   - q: "Package'da ikkita fuzz test bor: FuzzDecode va FuzzEncode. `go test -fuzz Fuzz` nima qiladi?"
     options:
-      - "Ikkalasini ketma-ket fuzz qiladi"
-      - "Xato bilan to'xtaydi: -fuzz bitta fuzz testga mos kelishi kerak"
-      - "Faqat birinchisini (alifbo bo'yicha) fuzz qiladi"
-      - "Ikkalasini parallel fuzz qiladi"
+      - "Mos kelgan ikkala testni fayldagi tartibida ketma-ket fuzz qiladi"
+      - "Xato bilan to'xtaydi: `-fuzz` bitta fuzz testga mos kelishi shart"
+      - "Alifbo bo'yicha birinchi testni fuzz qilib, qolganini tashlaydi"
+      - "Ikkalasini parallel fuzz qilib, worker'larni teng bo'lib beradi"
     answer: 1
     explain: "Tekshirdik: `testing: will not fuzz, -fuzz matches more than one fuzz test`. Regex'ni aniqlashtiring (`-fuzz '^FuzzDecode$'`). Shu sababli CI'da har fuzz testni alohida chaqirasiz."
   - q: "Property testda `rng := rand.New(rand.NewPCG(1, 2))` qat'iy seed bilan yaratilgan. Bu qaror nega mantiqli?"
     options:
-      - "Qat'iy seed testni tezlashtiradi"
-      - "Seed qat'iy bo'lsa test hamma kirishlarni qamrab oladi"
-      - "Seed qat'iy bo'lsa test yiqilganda aynan shu kirish ketma-ketligini takrorlash mumkin; yiqilish flaky bo'lmaydi"
-      - "Qat'iy seed race detector uchun shart"
+      - "Qat'iy seed generatorni keshlab, testni ancha tezlashtiradi"
+      - "Qat'iy seed bilan test mumkin bo'lgan barcha kirishni qamraydi"
+      - "Yiqilgan taqdirda aynan shu kirishlarni qayta takrorlash mumkin"
+      - "Race detector goroutine'larni takrorlashga qat'iy seed talab qiladi"
     answer: 2
     explain: "Tasodifiy testning asosiy xavfi: yiqilganda uni qayta ko'ra olmaslik. Qat'iy seed va xabarda iteratsiya raqami yiqilishni takrorlanadigan qiladi. Ammo qamrov chegaralangan; yangi kirishlarni kashf etish uchun fuzz engine (coverage-guided) kerak."
 task:

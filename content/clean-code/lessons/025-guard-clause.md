@@ -16,42 +16,42 @@ sources:
 quiz:
   - q: "Guard clause'ning asosiy g'oyasi nima?"
     options:
-      - "Har bir funksiya faqat bitta return'ga ega bo'lishi"
-      - "Barcha xatolarni try/catch ichiga olish"
-      - "G'ayrioddiy yoki chegaraviy holatlarni funksiya boshida tekshirib darhol chiqish, shunda asosiy yo'l ichma-ichliksiz qoladi"
-      - "Shartlarni switch bilan almashtirish"
+      - "Har bir funksiyada bitta `return` qoldirib, natijani o'zgaruvchiga yig'ib, oxirida qaytarish"
+      - "Barcha xatolik holatlarini bitta umumiy `try/catch` ichiga olib, funksiya oxirida birgalikda qayta ishlash"
+      - "G'ayrioddiy holatlarni boshida tekshirib darhol chiqish, shunda asosiy yo'l ichma-ichliksiz qoladi"
+      - "Ichma-ich shartlarni `switch` bilan almashtirib, har bir holatga alohida tarmoq ochish"
     answer: 2
     explain: "Guard clause istisno holatni ajratib, uni darhol tugatadi. O'quvchi qolgan kodni o'qiganda bu holatni boshda saqlashi shart emas. Bitta return qoidasi aksincha ichma-ichlikni oshiradi."
   - q: "Ikki funksiyaning cyclomatic complexity'si bir xil (5), lekin biri 4 ta ketma-ket guard clause, ikkinchisi 4 darajali ichma-ich if. Sonar cognitive complexity ularni qanday baholaydi?"
     options:
-      - "Ichma-ich variantga yuqoriroq ball beradi, chunki u ichma-ichlik uchun qo'shimcha ball qo'shadi"
-      - "Ikkalasiga bir xil ball beradi"
-      - "Guard clause variantiga yuqoriroq ball beradi, chunki return'lar ko'p"
-      - "Cognitive complexity faqat sikllarni hisoblaydi"
+      - "Ichma-ich variantga yuqoriroq ball beradi: har bir daraja uchun qo'shimcha ball"
+      - "Ikkalasiga bir xil ball beradi, chunki ulardagi tarmoqlar va mustaqil yo'llar soni aynan bir xil"
+      - "Guard variantiga yuqoriroq ball beradi, chunki undagi har bir erta `return` qo'shimcha ball oladi"
+      - "Ikkalasiga nol ball beradi: Cognitive complexity faqat sikl va rekursiyani sanaydi"
     answer: 0
     explain: "Cognitive complexity'ning cyclomatic'dan asosiy farqi aynan shu: ichma-ich strukturalar har bir daraja uchun qo'shimcha ball oladi. Ketma-ket if'lar har biri faqat bittadan ball oladi. Bu inson o'qish qiyinligiga yaqinroq."
   - q: "\"Har bir funksiyada faqat bitta kirish va bitta chiqish\" qoidasi qayerdan kelgan va nega u bugun kam ahamiyatga ega?"
     options:
-      - "U TypeScript qo'llanmasidan kelgan va faqat JS'ga tegishli"
-      - "U strukturali dasturlash davridan, goto va qo'lda resurs boshqaruvi bo'lgan tillardan qolgan; zamonaviy tillarda finally, using va GC uning asosiy sababini yo'qotgan"
-      - "U performance uchun kiritilgan, chunki ko'p return sekin"
-      - "U hech qachon mavjud bo'lmagan"
+      - "U TypeScript qo'llanmasidan kelgan va faqat tiplarni toraytirish qulayligi bilan bog'liq, boshqa tillarga aloqasi yo'q"
+      - "Strukturali dasturlash va qo'lda resurs boshqarish davridan qolgan; `finally`, `using` va GC sababini yo'qotgan"
+      - "U ko'p `return` kodni sekinlashtirgan davrdan qolgan; zamonaviy kompilyatorlar bu xarajatni yo'q qilgan"
+      - "U kod review vositalaridan kelgan; IDE bir nechta `return` ni ajratib ko'rsatgani uchun kerak bo'lmay qolgan"
     answer: 1
     explain: "Bitta chiqish qoidasi resurslarni bir joyda bo'shatish kerak bo'lgan muhitlarda mantiqli edi. Zamonaviy tillarda try/finally, deterministik tozalash va GC bu muammoni boshqacha hal qiladi. Fowler ham bu qoidani foydali deb hisoblamasligini yozadi."
   - q: "Quyidagi qaysi holatda guard clause'ga aylantirish eng kam foydali?"
     options:
-      - "Funksiya boshidagi null tekshiruvi butun tanani if ichiga o'raydi"
-      - "Ruxsat yo'qligi tekshiruvi asosiy mantiqni 3 daraja ichkariga suradi"
-      - "Uchta shart ichma-ich joylashgan va har biri xato bilan tugaydi"
-      - "if/else'ning ikkala tarmog'i teng huquqli normal holatlar va hajmi kichik (masalan, ikki xil tarif)"
+      - "Funksiya boshidagi `null` tekshiruvi funksiyaning butun tanasini `if` ichiga o'rab turgan bo'lsa"
+      - "Ruxsat yo'qligi tekshiruvi asosiy mantiqni uch daraja ichkariga surib qo'ygan bo'lsa"
+      - "Uchta shart ichma-ich joylashgan va ularning har birining rad tarmog'i xato bilan tugasa"
+      - "`if/else` tarmoqlari kichik va teng huquqli normal holatlar (ikki xil tarif) bo'lsa"
     answer: 3
     explain: "Fowler ta'kidlaydiki, guard clause bir tarmoq g'ayrioddiy bo'lganda mos. Ikkala tarmoq teng huquqli bo'lsa, if/else bu tenglikni ko'rsatadi va uni guard'ga aylantirish ma'noni yo'qotadi."
   - q: "McCabe'ning cyclomatic complexity metrikasi aslida nimani o'lchaydi?"
     options:
-      - "Funksiyadagi qatorlar sonini"
-      - "Kodni o'qish uchun ketadigan vaqtni"
-      - "Dasturning boshqaruv oqimi grafidagi chiziqli mustaqil yo'llar sonini, bu esa to'liq yo'l qamrovi uchun kerakli testlar soniga yaqin"
-      - "O'zgaruvchilar sonini"
+      - "Funksiyadagi bajariladigan qatorlar sonini va shu orqali uning umumiy hajmini"
+      - "Inson kodni o'qib tushunishi uchun ketadigan taxminiy vaqt va aqliy kuchni"
+      - "Boshqaruv oqimi grafidagi chiziqli mustaqil yo'llarning umumiy sonini o'lchaydi"
+      - "Funksiyadagi o'zgaruvchilar va ular orasidagi ma'lumot bog'lanishlari sonini"
     answer: 2
     explain: "McCabe metrikasi graf nazariyasiga asoslangan va testlash nuqtai nazaridan foydali: nechta mustaqil yo'lni tekshirish kerak. U o'qilishni bevosita o'lchash uchun yaratilmagan, shuning uchun Sonar keyinroq cognitive complexity'ni taklif qilgan."
 task:

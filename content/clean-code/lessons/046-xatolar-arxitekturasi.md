@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "NestJS'ning built-in global exception layer'i `HttpException` bo'lmagan (masalan, oddiy `Error`) xatoni qanday qayta ishlaydi?"
     options:
-      - "Xato xabarini va stack'ni mijozga qaytaradi"
-      - "Process'ni to'xtatadi"
+      - "Xato xabari va stack trace'ni response body'da mijozga to'liq qaytaradi"
+      - "Xatoni ushlamaydi: Node.js process to'xtaydi va qayta ishga tushirilishi kerak"
       - "`{ \"statusCode\": 500, \"message\": \"Internal server error\" }` javobini qaytaradi"
-      - "404 qaytaradi"
+      - "Xatoni route topilmaganidek talqin qilib, mijozga 404 javobini qaytaradi"
     answer: 2
     explain: "Hujjatga ko'ra, tanilmagan xatolar uchun standart filter umumiy 500 javobini beradi. Bu xavfsiz standart, lekin domen xatolari (masalan, \"mablag' yetarli emas\") ham 500 bo'lib ketadi, agar ularni o'zingiz tarjima qilmasangiz."
   - q: "Operational va programmer xatolari farqiga ko'ra, qaysi biri programmer xatosi?"
     options:
-      - "To'lov provayderi 503 qaytardi"
-      - "DB bilan ulanish uzildi"
-      - "Foydalanuvchi noto'g'ri formatdagi telefon yubordi"
-      - "`undefined` ning maydoniga murojaat qilindi (TypeError)"
+      - "To'lov provayderi vaqtincha ishlamay qolib, 503 javobini qaytardi"
+      - "Tarmoq nosozligi tufayli ma'lumotlar bazasi bilan ulanish uzildi"
+      - "Foydalanuvchi forma orqali noto'g'ri formatdagi telefon yubordi"
+      - "Kod `undefined` qiymatning maydoniga murojaat qildi (TypeError)"
     answer: 3
     explain: "Operational xatolar to'g'ri yozilgan dasturda ham tashqi sharoit tufayli yuz beradi va ularni oldindan rejalashtirib qayta ishlash mumkin. TypeError - kodning o'zidagi bug: uni \"qayta ishlash\" mumkin emas, faqat tuzatish kerak."
   - q: "RFC 9457 bo'yicha `type` a'zosi berilmasa, uning qiymati nima deb hisoblanadi?"
     options:
-      - "`about:blank`, ya'ni muammo HTTP status kodidan boshqa ma'noga ega emas"
-      - "Bo'sh satr"
-      - "Endpoint URL'i"
-      - "null"
+      - "`about:blank`: status koddan ortiq ma'no yo'q"
+      - "Bo'sh satr: muammoning turi umuman aniqlanmagan sanaladi"
+      - "So'rov yuborilgan endpoint'ning to'liq URL manzili"
+      - "`null`: mijoz bu a'zoni e'tiborsiz qoldirishi kerak"
     answer: 0
     explain: "`about:blank` standart qiymat. Bunda `title` HTTP status iborasiga mos bo'lishi kerak. Domen xatolari uchun o'z `type` URI'laringizni bering, shunda mijoz ularni barqaror identifikator sifatida ishlatadi."
   - q: "Nima uchun domen xatolarini (masalan, `InsufficientBalanceError`) `HttpException`dan meros oldirmaslik tavsiya etiladi?"
     options:
-      - "Chunki HttpException sekin"
-      - "Chunki domen qatlami HTTP transportiga bog'lanib qoladi; xuddi shu servis navbat consumer'i yoki cron'da ishlatilganda HTTP status ma'nosiz bo'ladi"
-      - "Chunki NestJS buni taqiqlaydi"
-      - "Chunki HttpException'ni test qilib bo'lmaydi"
+      - "Chunki `HttpException` stack yig'adi va domen amallarini sezilarli sekinlashtiradi"
+      - "Domen qatlami HTTP'ga bog'lanadi: cron yoki consumer'da status ma'nosiz"
+      - "Chunki NestJS filter'lari meros olingan exception klasslarini ushlay olmaydi"
+      - "Chunki `HttpException`dan meros olgan xatoni unit testda tekshirib bo'lmaydi"
     answer: 1
     explain: "Bu dependency yo'nalishi masalasi (81-dars). Domen xatosi \"nima bo'ldi\" deydi, uni HTTP 402 yoki 409 ga aylantirish esa transport qatlamining (filter) vazifasi."
   - q: "RFC 9457 xavfsizlik bo'yicha nima tavsiya qiladi?"
     options:
-      - "Stack trace'ni har doim `detail`da berish"
-      - "Faqat XML formatini ishlatish"
-      - "Problem details ichki tafsilotlarni (masalan, stack trace) ochmasligi kerak, chunki ular server, ma'lumotlar yoki foydalanuvchilar haqida sezgir ma'lumot oshkor qilishi mumkin"
-      - "`status` a'zosini HTTP status'dan farqli qilish"
+      - "Stack trace'ni `detail`da to'liq berish, shunda mijoz xatoni o'zi tuzata oladi"
+      - "Faqat XML formatidan foydalanish, chunki JSON javob ichki turlarni oshkor qiladi"
+      - "Stack trace kabi sezgir ichki tafsilotlarni javobda ochmaslik"
+      - "`status` a'zosiga haqiqiy HTTP status'dan boshqa qiymat berib, uni yashirish"
     answer: 2
     explain: "Spetsifikatsiya ichki tafsilotlarni oshkor qilish xavfini ochiq aytadi. Stack va cause loglarga ketadi, mijozga esa `type`, `title`, `detail` va xavfsiz extension'lar."
   - q: "Exception filter'ni global ro'yxatdan o'tkazishning qaysi usuli unga dependency injection (masalan, Logger) beradi?"
     options:
-      - "`app.useGlobalFilters(new MyFilter())`"
-      - "Modul `providers`ida `{ provide: APP_FILTER, useClass: MyFilter }`"
-      - "Har bir controller'ga `@UseFilters(new MyFilter())`"
-      - "`process.on('uncaughtException')`"
+      - "`main.ts`da `app.useGlobalFilters(new MyFilter())` chaqirib ro'yxatdan o'tkazish"
+      - "Modul `providers`ida `{ provide: APP_FILTER, useClass: MyFilter }` yozish"
+      - "Har bir controller ustiga `@UseFilters(new MyFilter())` dekoratorini qo'yish"
+      - "`process.on('uncaughtException')` ichida `MyFilter` obyektini yaratib chaqirish"
     answer: 1
     explain: "Hujjatga ko'ra, `useGlobalFilters` modul kontekstidan tashqarida ro'yxatdan o'tkazadi va DI bermaydi. `APP_FILTER` provider'i esa filter'ni modul ichida yaratadi, shuning uchun uning konstruktoriga servislar kiritiladi."
 task:

@@ -18,10 +18,10 @@ sources:
 quiz:
   - q: "Ilovangiz parol tiklash havolasini `https://${req.headers.host}/reset?token=...` ko'rinishida yig'adi. Hujumchi o'z qurilmasidan `Host: evil.example` yuborib, qurbon emailiga tiklash so'rovini boshlaydi. Nima bo'ladi?"
     options:
-      - "Hech narsa: brauzer Host'ni o'zgartirishga ruxsat bermaydi"
-      - "Qurbonga token'i bor, lekin hujumchi domeniga olib boruvchi havola boradi"
-      - "Server 400 qaytaradi, chunki Host noto'g'ri"
-      - "Havola to'g'ri domenga boradi, chunki token imzolangan"
+      - "Hech narsa: brauzer `Host` header'ini o'zgartirishga ruxsat bermaydi"
+      - "Qurbonga hujumchi domeniga olib boruvchi, token'li havola boradi"
+      - "Server `Host` begonaligini o'zi sezib, so'rovni 400 bilan qaytaradi"
+      - "Havola asl domenga boradi, chunki imzolangan token domenni himoya qiladi"
     answer: 1
     explain: "Hujumchi brauzer emas, o'z mijoz dasturidan so'rov yuboradi va Host'ni xohlagancha yozadi. Ilova uni tekshirmasa, havola hujumchi domeniga ketadi. Token imzolangani domenni himoya qilmaydi. Yechim: bazaviy URL'ni konfiguratsiyadan olish."
   - q: "Yagona yuklama balanserdan keyin turgan Fastify ilovasi `X-Forwarded-For: 1.2.3.4, 203.0.113.7` oldi. Balanser mijozning haqiqiy manzilini ro'yxat oxiriga qo'shadi. Mijoz IP'si qaysi?"
@@ -31,37 +31,37 @@ quiz:
       - "203.0.113.7, chunki ishonchli proxy qo'shgan qiymat oxirida"
       - "Aniqlab bo'lmaydi, shuning uchun har doim ulanish manzilini oling"
     answer: 2
-    explain: "Mijoz o'zi X-Forwarded-For yuborishi mumkin, shuning uchun chapdagi qiymatlar hujumchi nazoratida. Ishonchli proxy qo'shgan yozuv o'ngdan sanaladi. To'g'ri javobdagi mantiq: ishonchli hop sonini bilish. Oxirgi variant faqat proxy bo'lmagan holatda to'g'ri."
+    explain: "Mijoz o'zi X-Forwarded-For yuborishi mumkin, shuning uchun chapdagi qiymatlar hujumchi nazoratida. Ishonchli proxy qo'shgan yozuv o'ngdan sanaladi, buning uchun ishonchli hop sonini bilish kerak. Ulanish manzilini olish yondashuvi esa proxy bo'lmagan holatdagina to'g'ri."
   - q: "Ikki header: `Accept-Language: uz` va `Accept-Language: ru` bir so'rovda keldi. RFC 9110 bo'yicha umumiy qoida nima va u qaysi javob header'iga tatbiq etilmaydi?"
     options:
-      - "Oxirgisi ustun, qolganlari tashlanadi; istisno yo'q"
-      - "Birinchisi ustun, qolganlari tashlanadi; istisno Host"
-      - "So'rov noto'g'ri, har doim 400"
-      - "Ro'yxat sintaksisli maydonda qabul qiluvchi ularni tartibni saqlab vergul bilan bitta qatorga birlashtirishi mumkin; istisno Set-Cookie"
+      - "Oxirgi qator ustun keladi, oldingilari tashlab yuboriladi; istisno bo'lmaydi"
+      - "Birinchi qator ustun keladi, keyingilari tashlab yuboriladi; istisno `Host`"
+      - "Takrorlangan maydon so'rovni yaroqsiz qiladi, server 400 qaytaradi; istisno yo'q"
+      - "Ro'yxat maydonida qatorlar vergul bilan birlashishi mumkin; istisno Set-Cookie"
     answer: 3
     explain: "RFC 9110 5.3: qabul qiluvchi bir nomli maydon qatorlarini tartibni saqlab vergul bilan birlashtirishi mumkin (MAY), lekin bu ro'yxat sintaksisli maydonlar uchun; Set-Cookie ro'yxat sintaksisidan foydalanmaydi, shuning uchun uni birlashtirib bo'lmaydi va alohida qaraladi. Komponentlar bu qoidani turlicha qo'llasa (kimdir birinchisini, kimdir oxirgisini oladi), parser farqi hosil bo'ladi."
   - q: "Quyidagi kodda hujumchi `name` orqali javobga qo'shimcha header kiritishga urinadi. Qaysi gap to'g'ri?\n\n```ts\nres.setHeader(\"X-Vehicle\", req.query.name as string);\n```\nHujumchi `name=a%0d%0aSet-Cookie:%20x=1` yuboradi."
     options:
-      - "Zamonaviy Node.js `setHeader` qiymatdagi CR va LF'ni rad etadi, lekin xom socket yoki qo'lda yig'ilgan javobda bu himoya yo'q"
-      - "Node header nomining uzunligini tekshiradi, shuning uchun hujum har doim xato bilan to'xtaydi"
-      - "TypeScript `as string` tufayli qiymat turini tekshiradi va CR/LF'ni olib tashlaydi"
-      - "Header qiymati har qanday kontekstda xavfsiz, chunki u javob body'sida emas"
+      - "`setHeader` CR/LF'ni rad etadi, lekin qo'lda yig'ilgan javobda himoya yo'q"
+      - "Node header nomi uzunligini tekshirgani uchun bunday qiymat xato bilan to'xtaydi"
+      - "TypeScript'dagi `as string` qiymatdan CR va LF'ni olib tashlaydi"
+      - "Header qiymati body'da emasligi uchun u yerdagi CR va LF xavfsizdir"
     answer: 0
     explain: "Header injection CR/LF orqali javobga qo'shimcha maydon yoki xabar kiritadi. Zamonaviy Node.js `setHeader` bunday belgilarni rad etadi, lekin xom socket, qo'lda yig'ilgan javob yoki boshqa tilda yozilgan proxy bo'lsa, nazorat sizning zimmangizda. TypeScript turlari ish vaqtida mavjud emas, header qiymati esa javob tuzilishining bir qismi."
   - q: "Qaysi tuzatish X-Forwarded-For spoofing'iga qarshi yetarli va nima qoldiradi?"
     options:
-      - "Birinchi qiymatni olish; qoldiq yo'q"
-      - "Ishonchli hop sonini sozlash va ro'yxatni o'ngdan sanash; ilova proxy'ni chetlab o'tib to'g'ridan-to'g'ri ochiq bo'lsa, ulanish manzili proxy emas va qoida buziladi"
-      - "X-Forwarded-For'ni lowercase qilish; qoldiq yo'q"
-      - "Ro'yxatning o'rtasini olish; qoldiq yo'q"
+      - "Ro'yxatdagi birinchi qiymatni olish: u mijozniki, qoldiq xavf qolmaydi"
+      - "Hop sonini sozlab, o'ngdan sanash; proxy chetlab o'tilsa, buziladi"
+      - "Header qiymatini lowercase qilib tekshirish: shunda qoldiq xavf qolmaydi"
+      - "Ro'yxatning o'rtasidagi qiymatni olish: hujumchi unga yetib borolmaydi"
     answer: 1
     explain: "O'ngdan sanash faqat ulanayotgan tomon haqiqatan ishonchli proxy bo'lganda ishlaydi. Agar ilova ichki balanserni chetlab ham ochiq bo'lsa, hujumchi butun ro'yxatni o'zi yozadi. Shuning uchun tarmoq darajasida faqat proxy'dan ulanishga ruxsat berish ham kerak."
   - q: "Frontend proxy `Content-Type: application/json` ni ko'rib, so'rovni oddiy deb o'tkazdi, lekin ilova body'ni `Content-Type` e'tiborsiz parse qildi. Bu xavfni qaysi umumiy sinf nomlaydi?"
     options:
-      - "Parser differential: ikki komponent bir xabarni turlicha talqin qiladi"
-      - "Brute force: ko'p urinish"
-      - "Replay: eski so'rovni qayta yuborish"
-      - "Downgrade: protokol versiyasini pasaytirish"
+      - "Parser differential: ikki komponent xabarni turlicha o'qiydi"
+      - "Brute force: parser ko'p urinish bilan aylanib o'tiladi"
+      - "Replay: proxy bir marta o'tkazgan so'rov ilovaga qayta yuboriladi"
+      - "Downgrade: protokol versiyasi pastrog'iga tushiriladi"
     answer: 0
     explain: "Parser differential bir xabar ikki komponentda turli ma'no olishidir. Himoya bitta komponentda ishlab, ikkinchisi boshqacha o'qisa, tekshiruv aylanib o'tiladi. Qolgan atamalar boshqa hujum turlari."
 task:

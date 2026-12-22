@@ -1,0 +1,105 @@
+- term: "KEV"
+  aliases: []
+  uz: "CISA katalogi: amalda ekspluatatsiya qilingani ishonchli dalil bilan tasdiqlangan zaifliklar ro'yxati. Ustuvorlikda birinchi qaraladigan signal."
+  course: defensive
+  lesson: 104
+- term: "EPSS"
+  aliases: ["Exploit Prediction Scoring System"]
+  uz: "Zaiflikning keyingi 30 kunda ekspluatatsiya qilinish ehtimolini 0 dan 1 gacha baholaydigan FIRST modeli."
+  course: defensive
+  lesson: 104
+- term: "SSVC"
+  aliases: []
+  uz: "Ball o'rniga qaror daraxti bilan zaiflikka nisbatan harakatni tanlash usuli; CISA variantida natija Track, Track*, Attend yoki Act."
+  course: defensive
+  lesson: 104
+- term: "RPO"
+  aliases: ["Recovery Point Objective"]
+  uz: "Qancha muddatlik ma'lumot yo'qotilishiga chidash mumkinligi: tiklash nuqtasi hodisadan qancha oldinda bo'lishi mumkin."
+  course: defensive
+  lesson: 105
+- term: "MTD"
+  aliases: ["maximum tolerable downtime"]
+  uz: "Biznes xizmat to'xtashiga chidaydigan eng uzun umumiy muddat; RTO shundan kichik bo'lishi kerak."
+  course: defensive
+  lesson: 105
+- term: "golden image"
+  aliases: []
+  uz: "Tasdiqlangan, toza va sozlangan tizim obrazi; qayta o'rnatishda shundan boshlanadi."
+  course: defensive
+  lesson: 105
+- term: "purple team"
+  aliases: []
+  uz: "Hujum texnikasini nazorat ostida taqlid qiluvchi va himoyachi jamoalar birga ishlab, aniqlash bo'shliqlarini topib yopadigan mashq shakli."
+  course: defensive
+  lesson: 106
+- term: "adversary emulation"
+  aliases: []
+  uz: "Ma'lum hujumchining texnikalarini tahdid razvedkasiga tayanib, ruxsat va chegaralar doirasida takrorlab himoyani sinash."
+  course: defensive
+  lesson: 106
+- term: "Rules of Engagement"
+  aliases: ["RoE"]
+  uz: "Sinovdan oldin yozib kelishiladigan qoidalar: nima sinaladi, qachon, kimga xabar beriladi va qachon to'xtatiladi."
+  course: defensive
+  lesson: 106
+- term: "SOC-CMM"
+  aliases: []
+  uz: "SOC yetukligini business, people, process, technology va services domenlari bo'yicha baholaydigan model."
+  course: defensive
+  lesson: 107
+- term: "FTE"
+  aliases: ["full-time equivalent"]
+  uz: "To'liq stavkaga keltirilgan xodim birligi; smena qoplamasini odam soniga aylantirishda ishlatiladi."
+  course: defensive
+  lesson: 107
+- term: "capability level"
+  aliases: []
+  uz: "SOC-CMM da texnologiya va xizmatning funksional to'liqligini ko'rsatadigan alohida daraja (0 dan 3 gacha)."
+  course: defensive
+  lesson: 107
+- term: "ISMS"
+  aliases: ["axborot xavfsizligi boshqaruv tizimi"]
+  uz: "Axborot xavfsizligi xavflarini boshqarish uchun siyosat, jarayon va nazoratlar tizimi; ISO/IEC 27001 unga talab qo'yadi."
+  course: defensive
+  lesson: 108
+- term: "PCI DSS"
+  aliases: []
+  uz: "Karta ma'lumotini saqlaydigan, ishlaydigan yoki uzatadigan muhit uchun xavfsizlik talablari standarti."
+  course: defensive
+  lesson: 108
+- term: "SOC 2"
+  aliases: []
+  uz: "Xizmat ko'rsatuvchi tashkilot nazoratlarini xavfsizlik va boshqa mezonlar bo'yicha auditor tekshirib beradigan hisobot; Security Operations Center emas."
+  course: defensive
+  lesson: 108
+- term: "prompt injection"
+  aliases: []
+  uz: "Kirish matni LLM xatti-harakatini tizim egasi ko'zlamagan tomonga o'zgartirishi."
+  course: defensive
+  lesson: 109
+- term: "indirect prompt injection"
+  aliases: ["bilvosita prompt injection"]
+  uz: "Ko'rsatma model o'qiydigan tashqi kontentda (log, xat, sahifa) yashirilgan prompt injection turi."
+  course: defensive
+  lesson: 109
+- term: "MITRE ATLAS"
+  aliases: ["ATLAS"]
+  uz: "AI tizimlariga qarshi hujum taktika va texnikalarining ochiq bilim bazasi."
+  course: defensive
+  lesson: 109
+- term: "NICE Framework"
+  aliases: []
+  uz: "Kiberxavfsizlik ish rollari va ularning vazifa, bilim, ko'nikmalarini umumiy tilda ta'riflaydigan NIST ramkasi."
+  course: defensive
+  lesson: 110
+- term: "portfolio"
+  aliases: []
+  uz: "Bajargan ishingizni ko'rsatadigan, ichida real shaxsiy ma'lumot bo'lmagan namunalar to'plami."
+  course: defensive
+  lesson: 110
+- term: "Security Onion"
+  aliases: []
+  uz: "Tarmoq va host ko'rinishi, IDS, log va case boshqaruvini birlashtirgan bepul va ochiq platforma."
+  course: defensive
+  lesson: 110

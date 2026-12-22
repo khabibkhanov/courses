@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Ousterhoutning \"chuqur\" funksiya tushunchasi nimani bildiradi?"
     options:
-      - "Ichma-ich ko'p darajali if bloklari bor funksiya"
-      - "Rekursiv chaqiriladigan funksiya"
-      - "Sodda interfeys orqasida ko'p funksionallikni yashiradigan funksiya"
-      - "50 qatordan uzun har qanday funksiya"
+      - "Ichma-ich ko'p darajali `if` bloklari bor funksiya"
+      - "Ko'p marta rekursiv ravishda chaqiriladigan funksiya"
+      - "Sodda interfeys ortida ko'p ishni yashiradigan funksiya"
+      - "50 qatordan uzun va ko'p qadamni bajaradigan har qanday funksiya"
     answer: 2
     explain: "Chuqurlik uzunlik bilan emas, interfeys narxi va yashirilgan foyda nisbati bilan o'lchanadi. Uzun funksiya ham sayoz bo'lishi mumkin, agar uning parametrlari va shartlari ichidagi ish kabi murakkab bo'lsa. Ichma-ichlik va rekursiya bu tushunchaga aloqasiz."
   - q: "Munozarada Ousterhout PrimeGenerator kodidagi qaysi muammoni eng jiddiy deb ko'rsatdi?"
     options:
-      - "Metodlar bir-biriga chalkashgan (entangled) va predikatga o'xshash nomli metod yashirin holatni o'zgartiradi"
-      - "Kod Java'da yozilgani"
-      - "Metodlar private emas, public bo'lgani"
-      - "Kodda unit testlar yo'qligi"
+      - "Metodlar o'zaro chalkashgan (entangled), predikatsimon nomli metod esa yashirin holatni o'zgartiradi"
+      - "Kod Java'da yozilgani uchun algoritm ortiqcha klass va metod e'lonlariga o'ralib qolgan"
+      - "Yordamchi metodlar `private` bo'lgani uchun ularni tashqaridan alohida ishlatib bo'lmaydi"
+      - "Unit testlar yo'qligi sababli metodlarning to'g'riligini alohida tekshirib bo'lmaydi"
     answer: 0
     explain: "Ousterhout metodlar bir-birisiz tushunilmasligini va nomi so'roqqa o'xshagan metod umumiy static holatni o'zgartirishini ta'kidladi. Martin ham bu yashirin side effect'ni tashvishli deb tan oldi. Til va testlar munozaraning markazida bo'lmagan."
   - q: "Martin \"bitta ish\" qoidasini qanday operatsion mezon bilan ifodalaydi?"
     options:
-      - "Funksiya 4 qatordan oshmasa, u bitta ish qiladi"
+      - "Funksiya 4 qatordan oshmasa va unda bitta daraja ichma-ichlik bo'lsa, u bitta ish qiladi"
       - "Undan ma'noli nomli kichikroq funksiyani ajratib olish mumkin bo'lsa, u bir nechta ish qilyapti"
-      - "Funksiyada bitta return bo'lsa, u bitta ish qiladi"
-      - "Funksiya faqat bitta parametr olsa, u bitta ish qiladi"
+      - "Funksiyada bitta `return` va bitta sikl bo'lsa, qolgan qatorlardan qat'i nazar, u bitta ish qiladi"
+      - "Funksiya bitta parametr olib, bitta tipdagi qiymat qaytarsa, u ta'rifga ko'ra bitta ish qiladi"
     answer: 1
     explain: "Martinning mezoni: agar funksiyadan uning amalini shunchaki takrorlamaydigan nomli funksiya ajratib bo'lsa, u bir nechta ish qilyapti. Ousterhout aynan shu mezonni chegarasiz deb tanqid qildi: deyarli har qanday kodga u qo'llanadi."
   - q: "Jamoada \"funksiya 20 qatordan oshmasin\" degan lint qoidasi kiritilmoqchi. Darsdagi xulosalarga ko'ra eng to'g'ri munosabat qaysi?"
     options:
-      - "Qo'llab-quvvatlash: Martin aynan shu raqamni qat'iy qoida sifatida bergan"
-      - "Rad etish: uzun funksiyalar har doim yaxshiroq"
-      - "Raqamni 5 ga tushirish kerak"
-      - "Uzunlikni signal sifatida ishlatish, lekin asosiy mezon interfeys sodda va tushunish uchun boshqa funksiyani o'qish shart emasligi"
+      - "Qoidani qo'llab-quvvatlash: Martin aynan 20 qatorni buzib bo'lmaydigan chegara sifatida bergan"
+      - "Qoidani rad etish: Ousterhout bo'yicha uzun funksiya har doim qisqasidan chuqurroq va yaxshiroq"
+      - "Chegarani 5 qatorga tushirish: ikkala muallif ham funksiya qancha mayda bo'lsa, shuncha yaxshi deb kelishgan"
+      - "Uzunlikni faqat signal deb olish; asosiysi interfeys sodda va funksiya o'zi mustaqil tushunarli bo'lishi"
     answer: 3
     explain: "Uzunlik code review uchun foydali signal, lekin maqsad emas. Ikkala muallif ham haddan tashqari bo'lish mumkinligiga kelishdi. Martin o'zi tavsiyalarini qat'iy qonun emas, mulohaza uchun deb atagan."
   - q: "Martin \"ko'proq bo'lish tomonga xato qilgan ma'qul\" degan pozitsiyasini qanday asoslaydi?"
     options:
-      - "Ajratilgan funksiyalar tezroq ishlaydi"
-      - "Ajratilgan funksiya foydasiz chiqsa, uni har doim qayta inline qilish mumkin"
-      - "Kompilyator kichik funksiyalarni yaxshiroq optimallashtiradi"
-      - "Testlar faqat kichik funksiyalar uchun yoziladi"
+      - "Ajratilgan kichik funksiyalarni engine optimallashtirishi osonroq bo'lib, kod tezlashadi"
+      - "Ajratilgan funksiya foydasiz bo'lib chiqsa, uni istalgan payt qaytadan inline qilish mumkin"
+      - "Katta funksiyani keyinroq bo'lish deyarli imkonsiz, shuning uchun buni darhol qilish kerak"
+      - "Unit testni faqat kichik funksiyaga yozsa bo'ladi, demak bo'linmagan kod testsiz qoladi"
     answer: 1
     explain: "Martinning dalili: extract arzon va qaytariladigan amal. Ousterhout bunga javoban amalda kam odam qaytadan inline qilishini va sayoz funksiyalar o'z narxiga ega ekanini aytadi. Performance va testlar bu yerda asosiy dalil emas."
   - q: "PrimeGenerator epizodida Martinning qayta yozilgan versiyasida Ousterhout qaysi muammoni topdi?"
     options:
-      - "Kod kompilyatsiya bo'lmadi"
-      - "Kodda kommentlar haddan ko'p edi"
+      - "Versiyada bir metod o'chib ketib, kod kompilyatsiya bo'lmay qoldi"
+      - "Versiyada kommentlar haddan ko'payib, koddan ham uzun bo'lib ketdi"
       - "Bitta siklni ikkiga bo'lish natijasida sezilarli sekinlashuv paydo bo'ldi"
-      - "Kod noto'g'ri tub sonlarni qaytardi"
+      - "Sikllarni ajratishda xato ketib, kod noto'g'ri tub sonlarni qaytardi"
     answer: 2
     explain: "Ousterhout Martin versiyasining interfeyslarini tozaroq deb baholadi, lekin siklni bo'lish bir necha barobar sekinlashuvga olib kelganini ko'rsatdi. Martin xatoni tan olib, sikllarni qayta birlashtirdi."
 task:

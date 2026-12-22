@@ -27,24 +27,34 @@
     },
     {
       "q": "Kodda `lo = 0, hi = n - 1` va `while (lo < hi)` yozilgan, qolgani yopiq oraliq uslubida (`lo = mid + 1`, `hi = mid - 1`). {10, 20, 30, 40, 50} da 50 ni qidirsak nima bo'ladi?",
-      "options": ["4 qaytadi", "Cheksiz sikl", "a[5] o'qiladi, chegaradan chiqish", "-1 qaytadi: oraliqda bitta element qolganda sikl to'xtaydi"],
+      "options": [
+        "4 qaytadi, ya'ni 50 ning indeksi to'g'ri topiladi",
+        "Cheksiz sikl, chunki lo va hi hech yaqinlashmaydi",
+        "a[5] o'qiladi va massiv chegarasidan chiqiladi",
+        "-1 qaytadi, ya'ni 50 bor, lekin topilmaydi"
+      ],
       "answer": 3,
       "why": "lo = hi = 4 bo'lganda oraliqda 50 bor, lekin lo < hi yolg'on. Yopiq oraliqda shart lo <= hi bo'lishi kerak."
     },
     {
       "q": "Yarim ochiq oraliq [lo, hi) uslubida `a[mid] < x` tarmog'iga `lo = mid` yozildi. lo = 2, hi = 3 va a[2] < x bo'lsa nima bo'ladi?",
       "options": [
-        "mid = 2, lo yana 2 bo'ladi, oraliq kichraymaydi va sikl cheksiz aylanadi",
-        "Sikl keyingi qadamda to'g'ri tugaydi",
-        "mid = 3 bo'ladi va a[3] o'qiladi",
-        "Kompilyator xato beradi"
+        "lo yana 2 bo'lib qoladi va sikl cheksiz aylanadi",
+        "Keyingi qadamda lo = hi bo'lib, sikl to'g'ri tugaydi",
+        "mid = 3 bo'lib, oraliqdan tashqaridagi a[3] o'qiladi",
+        "Kompilyator bu siklni ko'rib, xato beradi"
       ],
       "answer": 0,
       "why": "mid = 2 + (3 - 2) / 2 = 2. lo = mid = 2 hech narsani o'zgartirmaydi, hi - lo kamaymaydi. To'g'risi lo = mid + 1."
     },
     {
       "q": "`size_t n = 0; size_t hi = n - 1;` dan keyin `hi` nimaga teng?",
-      "options": ["-1", "0", "SIZE_MAX, ya'ni size_t ning eng katta qiymati", "Undefined behavior, natija har xil"],
+      "options": [
+        "-1, chunki ayirish odatdagidek bajariladi",
+        "0, chunki size_t noldan pastga tusha olmaydi",
+        "SIZE_MAX, ya'ni size_t ning eng katta qiymati",
+        "Aniqlanmagan qiymat, chunki bu undefined behavior"
+      ],
       "answer": 2,
       "why": "Unsigned arifmetika modul 2^N: 0 - 1 eng katta qiymatga aylanadi. Bu UB emas, lekin `lo <= hi` true bo'lib, bo'sh massivda sikl boshlanadi."
     },
@@ -57,10 +67,10 @@
     {
       "q": "n = 10^6 elementli saralanmagan massivda 1000 ta topiladigan qiymat qidiriladi. Saralash n log2 n ≈ 2 x 10^7 taqqoslash turadi. Qaysi yo'l arzonroq?",
       "options": [
-        "Saralab binary search: ≈ 2 x 10^7 + 1000 x 20, linear esa ≈ 1000 x 500 000 = 5 x 10^8",
-        "Linear search: saralash har doim qimmat",
-        "Farqi yo'q, ikkalasi ham n ga proporsional",
-        "Binary search saralamasdan ham ishlaydi, saralash shart emas"
+        "Saralab binary search: ≈ 2 x 10^7 va yana 1000 x 20 taqqoslash",
+        "Linear search: saralash narxini hech qanday qidiruv soni qoplamaydi",
+        "Farqi yo'q: ikkala yo'lning umumiy narxi ham n ga proporsional",
+        "Saralamasdan binary search: u tartibsiz massivda ham to'g'ri ishlaydi"
       ],
       "answer": 0,
       "why": "Tenglik nuqtasi k ≈ 2 x 10^7 / 500 000 ≈ 40 ta qidiruv. 1000 ta qidiruvda saralash taxminan 25 baravar arzon."
@@ -68,10 +78,10 @@
     {
       "q": "Saralangan massivda 7 soni 500 000 marta takrorlanadi. Uning nechta ekanini qanday topish to'g'ri?",
       "options": [
-        "C dagi bsearch bilan topib, uning indeksidan chapga va o'ngga yurish",
-        "Binary search bitta 7 ni topadi, javob 1",
-        "Linear search bilan butun massivni sanash - boshqa yo'l yo'q",
-        "upper_bound(7) - lower_bound(7): ikkita binary search, har biri log2 n atrofida qadam"
+        "bsearch topgan 7 dan faqat o'ngga qarab yurib, takrorlarni sanash",
+        "Bitta binary search 7 ni topsa, takrorlar soni ham 1 deb olinadi",
+        "Linear search bilan butun massivni sanash, chunki boshqa yo'l yo'q",
+        "upper_bound(7) - lower_bound(7), ya'ni ikkita binary search"
       ],
       "answer": 3,
       "why": "lower_bound birinchi 7 ni, upper_bound 7 dan katta birinchi elementni beradi; farqi - soni. Topgach yurish 500 000 qadamgacha cho'ziladi, bsearch esa takrorlardan istalganini qaytaradi."

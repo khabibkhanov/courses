@@ -12,34 +12,34 @@ sources:
 quiz:
   - q: "`log.Info(\"saqlandi\", \"device\", \"T-104\", \"rows\")` (oxirgi kalit qiymatsiz) chaqirilsa, runtime va go vet nima qiladi?"
     options:
-      - "Panic beradi"
-      - "Oxirgi kalit tashlab yuboriladi"
-      - "Log yozuvida `!BADKEY` kaliti paydo bo'ladi, go vet esa `missing a final value` deb ogohlantiradi"
-      - "Kompilyatsiya xatosi"
+      - "Runtime'da panic beradi, go vet esa hech qanday ogohlantirish chiqarmaydi"
+      - "Yolg'iz kalit jimgina tashlanadi, go vet esa bunday chaqiruvni tekshirmaydi"
+      - "Log'da `!BADKEY` chiqadi, go vet esa `missing a final value` deydi"
+      - "Kompilyatsiya xatosi chiqadi, chunki slog argumentlari juft bo'lishi tekshiriladi"
     answer: 2
     explain: "Tekshirdik: juftlik to'liq bo'lmasa, yolg'iz element `!BADKEY` kaliti bilan yoziladi, ya'ni log buzuq chiqadi, lekin dastur ishlayveradi. Xatoni go vet topadi (call to slog.Logger.Info missing a final value), shuning uchun vet'ni CI'da majburiy qiling. Tip xavfsizligi kerak bo'lsa slog.String/slog.Int Attr'laridan foydalaning."
   - q: "Handler `Level: &level` bilan yaratilgan, bu yerda `var level slog.LevelVar`. Production'da qayta ishga tushirmasdan darajani Debug'ga o'zgartirish uchun nima qilinadi?"
     options:
-      - "`level.Set(slog.LevelDebug)`: LevelVar goroutine'lar uchun xavfsiz, handler har yozuvda joriy darajani o'qiydi"
-      - "Handler'ni qayta yaratib, slog.SetDefault bilan almashtirish kerak, boshqa yo'l yo'q"
-      - "Environment o'zgaruvchisini o'zgartirish yetarli, Go uni o'zi qayta o'qiydi"
-      - "`slog.Level` ning o'zini global o'zgaruvchi sifatida yozish kerak"
+      - "`level.Set(slog.LevelDebug)`: handler joriy darajani o'qiydi"
+      - "Yangi handler yaratib, `slog.SetDefault` bilan almashtirish"
+      - "`LOG_LEVEL` env'ni o'zgartirish: slog uni o'zi qayta o'qiydi"
+      - "`level = slog.LevelDebug` deb o'zgaruvchiga bevosita yozish"
     answer: 0
     explain: "HandlerOptions.Level har yozuvda tekshiriladi; LevelVar esa dinamik o'zgartirish uchun mo'ljallangan va bir nechta goroutine'dan xavfsiz. Odatda darajani admin endpoint yoki signal orqali o'zgartirishadi. Nol qiymatdagi LevelVar Info darajasiga teng."
   - q: "`type Token string` uchun `func (Token) LogValue() slog.Value { return slog.StringValue(\"[YASHIRIN]\") }` yozildi. Bu nimaga xizmat qiladi?"
     options:
-      - "Token log'ga umuman yozilmaydi va kalit ham yo'qoladi"
-      - "Token qiymatini shifrlaydi"
-      - "Faqat JSONHandler'da ishlaydi, TextHandler'da ishlamaydi"
-      - "Token tipi log'ga atribut sifatida berilganda handler uning qiymatini LogValue natijasiga almashtiradi, shuning uchun maxfiy qiymat chiqmaydi"
+      - "Atributni log yozuvidan butunlay olib tashlaydi: kalit ham, qiymat ham chiqmaydi"
+      - "Token qiymatini shifrlab yozadi, shunda uni keyinroq kalit bilan tiklash mumkin"
+      - "JSONHandler'da qiymatni yashiradi, TextHandler esa LogValue'ni chaqirmaydi"
+      - "Handler Token atributining qiymatini LogValue natijasiga almashtiradi"
     answer: 3
     explain: "slog.LogValuer interface'ini implement qilgan qiymatlar handler tomonidan resolve qilinadi. Kalit saqlanadi, qiymat esa almashtiriladi (chiqishda `\"token\":\"[YASHIRIN]\"`). Bu har qanday handler'da ishlaydi. Usul yagona himoya emas: qiymat boshqa tipga o'tkazib yuborilsa (masalan string(tok)), yashirish ishlamaydi."
   - q: "Custom handler `Handle(ctx, r)` ichida `ctx.Value(...)` dan request_id olmoqchi. Qaysi chaqiruv bu context'ni handler'ga yetkazadi?"
     options:
-      - "`log.Info(\"...\")`: u avtomatik joriy goroutine'ning context'ini oladi"
-      - "`log.InfoContext(ctx, \"...\")`: faqat Context variantlari ctx'ni uzatadi, oddiy Info context.Background() beradi"
-      - "Ikkalasi ham bir xil"
-      - "`slog.SetDefault(ctx)` bilan"
+      - "`log.Info(\"...\")`: u joriy goroutine context'ini o'zi aniqlab oladi"
+      - "`log.InfoContext(ctx, \"...\")`: ctx handler'ga yetadi"
+      - "`log.With(\"ctx\", ctx).Info(\"...\")`: ctx `Handle` ga o'tadi"
+      - "`slog.SetDefault(log)` dan keyin `slog.Info(\"...\")` chaqiruvi"
     answer: 1
     explain: "Oddiy Info/Warn/Error context'ni uzatmaydi (handler context.Background() ko'radi). Context'dagi qiymatlarni logga qo'shish uchun InfoContext, ErrorContext va h.k. ishlatilishi shart. Kompilyator buni tekshirmaydi, shuning uchun jamoa qoidasi yoki linter kerak."
   - q: "`db := log.WithGroup(\"db\"); db.Info(\"so'rov\", \"table\", \"points\", \"rows\", 128)` JSON chiqishida qanday ko'rinadi?"
@@ -52,10 +52,10 @@ quiz:
     explain: "WithGroup shundan keyin qo'shiladigan atributlarni guruh ichiga joylaydi. JSONHandler guruhni ichma-ich obyekt qilib yozadi (misolimizda `\"db\":{\"table\":\"points\",\"rows\":128}`), TextHandler esa `db.table=points` ko'rinishida nuqta bilan. Guruhdan oldin log.With bilan qo'shilgan atributlar guruhdan tashqarida qoladi."
   - q: "Test bir funksiyaning log chiqarishini tekshirishi kerak. Eng sodda ishonchli usul?"
     options:
-      - "Funksiyaga *slog.Logger berish; testda `slog.NewJSONHandler(&buf, nil)` bilan buferga yozdirib, JSON'ni dekod qilish"
-      - "slog'ni test paytida butunlay o'chirish va log yozuvlarini tekshirmaslik"
-      - "Funksiya ichida `os.Stdout`ni almashtirib, chiqishni o'qish"
-      - "log yozuvlari uchun fake time.Now yozish"
+      - "`*slog.Logger` ni parametr qilib, testda buferga JSON yozdirish"
+      - "slog'ni test paytida `DiscardHandler` bilan o'chirib, chaqiruvga ishonish"
+      - "`os.Stdout` o'zgaruvchisini test ichida almashtirib, matnni satr bo'yicha solishtirish"
+      - "`time.Now` ni fake qilib, log matnini belgima-belgi etalon bilan solishtirish"
     answer: 0
     explain: "Logger'ni parametr sifatida berish testni oson qiladi: buferga yozilgan JSON'ni dekod qilib maydonlarni tekshirasiz (matn formatiga bog'lanmaysiz). Log tekshirilmasa, slog.New(slog.DiscardHandler) (Go 1.24 dan) ishlatiladi. Global slog.Default() ni testda almashtirish parallel testlarni buzishi mumkin."
 task:

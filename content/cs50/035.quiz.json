@@ -16,10 +16,10 @@
     {
       "q": "Qaysi vaziyatda adjacency matrix adjacency list'dan ma'qulroq?",
       "options": [
-        "Vertex'lar soni kam yoki graf zich va 'a va b qo'shnimi?' tekshiruvi tez-tez so'raladi",
-        "Graf siyrak va vertex'lar million bilan sanaladi",
-        "Faqat BFS va DFS ishlatiladi",
-        "Graf yo'nalmagan bo'lsa"
+        "Graf zich va qirra bor-yo'qligi tez-tez tekshirilsa",
+        "Graf siyrak va vertex'lar soni millionlab sanalsa",
+        "Algoritm har vertex'ning qo'shnilarini aylanib chiqsa",
+        "Graf yo'nalmagan bo'lib, har qirra ikki marta yozilsa"
       ],
       "answer": 0,
       "why": "Matritsa qirra mavjudligini O(1) da beradi va zich grafda xotira jihatidan ham qimmat emas. Siyrak katta grafda V^2 xotira o'zini oqlamaydi."
@@ -27,10 +27,10 @@
     {
       "q": "BFS vaznsiz grafda a dan b gacha eng qisqa yo'lni nega topadi?",
       "options": [
-        "Chunki u har doim eng kam qo'shnisi bor vertex'ni tanlaydi",
-        "Chunki rekursiya eng qisqa yo'lni birinchi sinaydi",
-        "Chunki queue FIFO: masofa d dagi hamma vertex'lar masofa d + 1 dagilardan oldin ko'riladi",
-        "Chunki u vertex'larni raqami bo'yicha tartiblaydi"
+        "Chunki u har qadamda qo'shnisi eng kam bo'lgan vertex'ni birinchi tanlaydi",
+        "Chunki rekursiv chaqiruvlar eng qisqa yo'lni tabiiy ravishda birinchi sinaydi",
+        "Chunki queue FIFO: d masofadagi vertex'lar d + 1 dagilardan oldin ko'riladi",
+        "Chunki u vertex'larni raqami bo'yicha tartiblab, kichigidan boshlab ko'radi"
       ],
       "answer": 2,
       "why": "FIFO tartib vertex'larni masofa o'sishi bilan chiqaradi, shuning uchun vertex birinchi marta topilganda unga eng kam qadam bilan kelingan bo'ladi."
@@ -66,10 +66,10 @@
     {
       "q": "Yo'llar xaritasida A dan B gacha bitta qirra (vazn 10) va A -> C -> D -> B (vaznlar 2, 2, 2) bor. BFS va Dijkstra qaysi yo'lni beradi?",
       "options": [
-        "Ikkalasi ham to'g'ridan-to'g'ri qirrani (10)",
-        "Ikkalasi ham A -> C -> D -> B ni (6)",
-        "BFS A -> C -> D -> B ni, Dijkstra to'g'ridan-to'g'ri qirrani",
-        "BFS to'g'ridan-to'g'ri qirrani (1 qadam), Dijkstra A -> C -> D -> B ni (narx 6)"
+        "Ikkalasi ham to'g'ridan-to'g'ri qirrani beradi, chunki u bitta qadam",
+        "Ikkalasi ham A -> C -> D -> B ni beradi, chunki uning narxi 6",
+        "BFS A -> C -> D -> B ni, Dijkstra esa to'g'ridan-to'g'ri qirrani",
+        "BFS bitta qirrani (1 qadam), Dijkstra esa aylanma yo'lni (6)"
       ],
       "answer": 3,
       "why": "BFS qadamlar soniga qaraydi (1 < 3), Dijkstra yig'indi vaznga (6 < 10)."
@@ -77,10 +77,10 @@
     {
       "q": "Dijkstra algoritmi BFS dagi queue o'rniga nimani ishlatadi va nima uchun?",
       "options": [
-        "Stack, chunki chuqurga ketish kerak",
-        "Priority queue (heap), chunki har safar hozircha eng kichik masofali vertex'ni tez olish kerak",
-        "Massiv, chunki vertex'lar tartiblangan",
-        "Hash table, chunki masofalar kalit"
+        "Stack, chunki eng qisqa yo'l uchun avval eng chuqurga borish kerak",
+        "Priority queue: eng kichik masofali vertex'ni tez olish uchun",
+        "Saralangan massiv, chunki qirra vaznlari oldindan tartiblangan bo'ladi",
+        "Hash table, chunki masofani kalit qilib eng kichigi O(1) da topiladi"
       ],
       "answer": 1,
       "why": "Algoritm yopilmagan vertex'lar ichidan eng kichik d ni tanlaydi. Binary heap buni O(log V) da beradi, jami O((V + E) log V)."
@@ -88,10 +88,10 @@
     {
       "q": "10 ta vertex'li, 3 ta bog'langan komponentdan iborat graf berilgan. Bitta dfs(0) chaqiruvi va komponentlarni sanash uchun odatiy sikl haqida qaysi gap to'g'ri?",
       "options": [
-        "dfs(0) hamma vertex'ni ko'radi, sikl kerak emas",
-        "Komponentlarni sanash uchun matritsa shart",
-        "Sikl har ko'rilmagan vertex'dan yangi DFS boshlaydi; boshlanishlar soni 3 bo'ladi",
-        "DFS bog'lanmagan grafda ishlamaydi"
+        "dfs(0) rekursiya orqali hamma vertex'ni ko'radi, shuning uchun sikl ortiqcha",
+        "Komponentlarni sanash uchun adjacency matrix shart, DFS buni aniqlay olmaydi",
+        "Sikl har ko'rilmagan vertex'dan yangi DFS boshlaydi: jami 3 ta boshlanish",
+        "DFS bog'lanmagan grafda ishlamaydi, avval unga qirra qo'shish kerak"
       ],
       "answer": 2,
       "why": "dfs(0) faqat 0 ning komponentini ko'radi. Har ko'rilmagan vertex yangi komponentni bildiradi, shuning uchun boshlanishlar soni komponentlar soniga teng (3)."

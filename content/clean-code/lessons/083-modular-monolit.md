@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Fowler'ning \"Microservice Premium\" maqolasidagi asosiy maslahat qaysi?"
     options:
-      - "Har bir yangi loyihani mikroservislar bilan boshlash kerak"
-      - "Monolitlar har doim yomon, ularni imkon qadar tez bo'lish kerak"
-      - "Mikroservislar faqat Kubernetes bilan ishlaydi"
-      - "Tizim monolit sifatida boshqarib bo'lmaydigan darajada murakkab bo'lmasa, mikroservislarni o'ylamang; ko'p tizimlar bitta monolit sifatida qurilishi kerak"
+      - "Har bir yangi loyihani mikroservislardan boshlang, keyin ajratish qimmatga tushadi"
+      - "Monolit vaqt o'tib albatta yomonlashadi, shuning uchun uni imkon qadar tez bo'ling"
+      - "Mikroservislar faqat Kubernetes tayyor bo'lgan jamoalarda o'zini oqlaydi"
+      - "Monolit boshqarib bo'lmas darajada murakkablashmaguncha, mikroservisni o'ylamang"
     answer: 3
     explain: "Fowler mikroservislar o'z murakkabligini (deploy avtomatlashtirish, monitoring, nosozliklar, eventual consistency) olib kelishini va bu loyiha narxi hamda xatariga qo'shimcha 'premium' qo'shishini aytadi."
   - q: "NestJS'da `FuelModule` o'z `FuelPricingService`ini `exports`ga qo'shmagan. `BillingModule` `FuelModule`ni import qilib, shu servisni inject qilmoqchi. Nima bo'ladi?"
     options:
-      - "Ishlaydi, chunki import qilingan modulning barcha provider'lari ko'rinadi"
-      - "Nest dependency'ni resolve qila olmaydi va xato beradi, chunki eksport qilinmagan provider modul ichida inkapsulyatsiyalangan"
-      - "Servisning yangi nusxasi yaratiladi"
-      - "Faqat `@Global()` bo'lsa xato beradi"
+      - "Ishlaydi, chunki import qilingan modulning barcha provider'lari ko'rinib qoladi"
+      - "Nest dependency'ni resolve qila olmaydi: eksport qilinmagan provider yopiq qoladi"
+      - "Ishlaydi, lekin `BillingModule` uchun servisning alohida yangi nusxasi yaratiladi"
+      - "Faqat `FuelModule` `@Global()` bilan belgilangan bo'lsagina Nest xato beradi"
     answer: 1
     explain: "Hujjatga ko'ra provider'lar default bo'yicha inkapsulyatsiyalangan: modul faqat o'z provider'larini yoki import qilingan modul ochiq eksport qilganlarini inject qila oladi. Eksportlar modulning public API'si."
   - q: "Jamoa \"import qilish zerikarli\" deb barcha domen modullarini `@Global()` qildi. Bunning eng katta zarari nima?"
     options:
-      - "Ilova sekinlashadi"
-      - "Testlar ishlamay qoladi"
-      - "Modullar orasidagi bog'liqliklar `imports` ro'yxatida ko'rinmay qoladi, har qanday modul har qanday servisni olishi mumkin va chegaralar amalda yo'qoladi"
-      - "NestJS global modullarni qo'llab-quvvatlamaydi"
+      - "Har bir global modul har so'rovda qayta yaratilib, ilova sezilarli sekinlashadi"
+      - "Testlarda global modullarni almashtirib bo'lmaydi va unit testlar ishlamay qoladi"
+      - "Bog'liqliklar `imports`da ko'rinmay qoladi va modul chegaralari amalda yo'qoladi"
+      - "NestJS bir nechta global modulni qo'llamaydi va ilova start paytida xato beradi"
     answer: 2
     explain: "NestJS hujjati hammasini global qilish yaxshi dizayn qarori emasligini aytadi. `imports` ro'yxati - modul grafigining hujjati. Global modullar uni yashiradi."
   - q: "`OrdersModule` buyurtma yaratganda `InventoryModule`dagi `stock_items` jadvaliga to'g'ridan-to'g'ri SQL yozadi. Modulli monolit nuqtai nazaridan bu nima?"
     options:
-      - "Chegaraning buzilishi: boshqa modulning ma'lumotiga uning public API'si orqali emas, yashirin yo'l bilan murojaat qilinmoqda"
-      - "Normal, chunki ikkalasi bitta bazada"
-      - "Faqat performance muammosi"
-      - "Bu yaxshi, chunki tranzaksiya bitta"
+      - "Chegara buzilishi: boshqa modul ma'lumotiga API'ni chetlab kirilyapti"
+      - "Normal holat, chunki ikkala modul ham bitta bazada va bitta process ichida ishlaydi"
+      - "Faqat performance muammosi: to'g'ridan-to'g'ri SQL indekslardan yomon foydalanadi"
+      - "Yaxshi yechim, chunki kod importi yo'q va ikkala o'zgarish bitta tranzaksiyada"
     answer: 0
     explain: "Kod importi bo'lmasa ham, umumiy jadval orqali coupling bor. Inventory o'z jadvalini o'zgartirsa, Orders jimgina buziladi. Ma'lumotga egalik ham chegaraning bir qismi."
   - q: "Martin \"Clean Architecture\"da servislar haqida qaysi fikrni bildiradi?"
     options:
-      - "Servislar har doim yaxshi arxitekturani kafolatlaydi"
-      - "Servislarga bo'lish o'z-o'zidan arxitektura chegarasini bermaydi: servislar ham ichkarida ma'lumot yoki xatti-harakat orqali qattiq bog'langan bo'lishi mumkin"
-      - "Servislar faqat katta kompaniyalar uchun"
-      - "Monolitda arxitektura bo'lishi mumkin emas"
+      - "Servislarga bo'lish har doim yaxshi arxitektura va toza chegaralarni kafolatlaydi"
+      - "Servislarga bo'lishning o'zi arxitektura chegarasini yaratib bermaydi"
+      - "Servislar arxitekturasi faqat katta kompaniya va ko'p jamoalar uchun mo'ljallangan"
+      - "Bitta process ichida ishlaydigan monolitda arxitektura chegarasi bo'lishi mumkin emas"
     answer: 1
     explain: "Martin uchun arxitektura chegarasi - bog'liqlik yo'nalishi va ajratilganlik, deploy birligi emas. Bitta process ichida ham, tarmoq ortida ham chegaralar to'g'ri yoki noto'g'ri qurilishi mumkin."
   - q: "Qaysi holatda modulni alohida servisga ajratish uchun eng kuchli asos bor?"
     options:
-      - "Modul kodida 3000 qator bor"
-      - "Jamoa yangi texnologiyani sinab ko'rmoqchi"
-      - "Modul chegarasi bir necha oy davomida barqaror, uning yuklamasi va deploy ritmi qolgan qismdan keskin farq qiladi va uni alohida jamoa boshqaradi"
-      - "Arxitektura diagrammasi chiroyliroq ko'rinadi"
+      - "Modul kodi 3000 qatordan oshib, uni bitta dasturchi o'qib chiqishi qiyinlashgan"
+      - "Jamoa shu modulda yangi til va boshqa ma'lumotlar bazasini sinab ko'rmoqchi"
+      - "Chegarasi barqaror, yuklamasi va deploy ritmi keskin farqli, jamoasi alohida"
+      - "Arxitektura diagrammasida modul boshqalardan mustaqil quti bo'lib ko'rinadi"
     answer: 2
     explain: "Ajratish uchun asos: barqaror chegara va real operatsion sabab (mustaqil masshtab, deploy, jamoa). Qator soni yoki texnologik qiziqish 'premium'ni oqlamaydi."
 task:

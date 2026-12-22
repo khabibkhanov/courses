@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`impl std::error::Error for SensorOffline {}` yozildi, lekin struct'da faqat `#[derive(Debug)]` bor. Natija?"
     options:
-      - "Kompilyatsiya bo'ladi: Error'ning barcha metodlari default'ga ega"
-      - "E0277: `SensorOffline` `Display`ni implementatsiya qilmagan, chunki `Error: Debug + Display`"
-      - "Kompilyatsiya bo'ladi, lekin `source()` panic qiladi"
-      - "E0046: `description` metodi implementatsiya qilinmagan"
+      - "Kompilyatsiya bo'ladi: `Error`ning metodlari default, boshqa talab yo'q"
+      - "E0277: `Display` yo'q, `Error` trait'i esa `Debug + Display`ni talab qiladi"
+      - "Kompilyatsiya bo'ladi, lekin `source()` `Display` topolmay run vaqtida panic beradi"
+      - "E0046: `description` va `source` metodlarini qo'lda implementatsiya qilish shart"
     answer: 1
     explain: "Error trait'i Debug va Display supertrait'larini talab qiladi. Debug derive orqali bor, Display esa qo'lda yoziladi. Error'ning metodlari (source va boshqalar) default'ga ega, shuning uchun bo'sh `impl Error for T {}` yetarli, lekin faqat ikkala supertrait bo'lsa."
   - q: "Quyidagilardan qaysi biri `Display` xabari uchun std hujjatidagi uslubga mos?"
     options:
-      - "`\"Konfiguratsiya O'QILMADI!\"`"
-      - "`\"Error: Konfiguratsiya o'qilmadi.\"`"
-      - "`\"KONFIGURATSIYA_O'QILMADI\"`"
+      - "`\"Konfiguratsiya O'QILMADI: fleet.conf!\"`"
+      - "`\"Error: Konfiguratsiya o'qilmadi (fleet.conf).\"`"
+      - "`\"KONFIGURATSIYA_O'QILMADI: FLEET.CONF\"`"
       - "`\"konfiguratsiya o'qilmadi: fleet.conf\"`"
     answer: 3
     explain: "Xato xabarlari odatda qisqa, kichik harfli va oxirida tinish belgisiz yoziladi. Sabab: xabar ko'pincha boshqa xabarga ulanadi (`kontekst: sabab`), `Error:` prefiksini esa chiqaruvchi (main, logger) o'zi qo'shadi."
   - q: "`ConfigError::Parse` ichida `source: ParseIntError` bor va `Display` xabarida `{source}` ham chiqarilyapti, `source()` esa `Some(source)` qaytaryapti. Zanjir chiqaradigan `report` funksiyasi bilan nima bo'ladi?"
     options:
-      - "Hech narsa: bu tavsiya etilgan uslub"
-      - "Kompilyatsiya xatosi: ikki marta ishlatib bo'lmaydi"
-      - "Sabab matni ikki marta chiqadi: bir marta tashqi xabar ichida, bir marta zanjirda"
-      - "Zanjir bo'sh bo'ladi"
+      - "Hech narsa: matn bir marta chiqadi, chunki zanjir takroriy xabarni o'tkazib yuboradi"
+      - "Kompilyatsiya xatosi: `source` `Display`da ishlatilgach, `source()`ga berib bo'lmaydi"
+      - "Sabab matni ikki marta chiqadi: tashqi xato xabarida va yana zanjirda"
+      - "Zanjir bo'sh qoladi: `Display`da ishlatilgan sabab `source()`dan qaytmaydi"
     answer: 2
     explain: "std hujjati: o'ralgan xato yo tashqi xatoning `source()`i orqali qaytariladi, yo `Display`da chiqariladi, ikkalasida emas. Aks holda zanjirni bosib chiqaradigan kod (report, logger) bir xil matnni takrorlaydi."
   - q: "Funksiya `Result<u32, ConfigError>` qaytaradi, ichida `text.parse::<u32>()` bor va xato maydon raqamini (line) ham saqlashi kerak. `?` bilan to'g'ridan-to'g'ri ishlatish nega yetarli emas?"
     options:
-      - "`From::from(e)` faqat xatoning o'zini oladi, qator raqami kabi qo'shimcha kontekstni bilmaydi, shuning uchun `map_err(|source| ConfigError::Parse { line, source })` kerak"
-      - "`From<ParseIntError>` faqat bitta bo'lishi mumkin, shuning uchun `?` ishlamaydi"
-      - "`?` xatoni `Box<dyn Error>`ga aylantiradi va `ConfigError` kerak emas"
-      - "`parse` Result emas, Option qaytaradi"
+      - "`?` faqat `From::from(e)` chaqiradi: u qaysi qatorligini bilmaydi"
+      - "`?` `From<ParseIntError>`ni ishlata olmaydi: bu implementatsiyani std band qilgan"
+      - "`?` xatoni avval `Box<dyn Error>`ga o'raydi, undan `ConfigError`ga qaytish yo'li yo'q"
+      - "`parse` `Option` qaytaradi, shuning uchun `?` xato sababini umuman saqlay olmaydi"
     answer: 0
     explain: "`?` konversiyani `From<E>` orqali qiladi: u faqat manba xatoni ko'radi. Qo'shimcha ma'lumot (qator, fayl yo'li, mashina raqami) kerak bo'lsa, `map_err` bilan variant qo'lda quriladi. `From` kontekstsiz, bir ma'noli o'tishlar uchun mos."
   - q: "`let boxed: Box<dyn Error> = Box::new(ConfigError::Missing(\"k\"));` berilgan. Ichidagi aniq tipga qanday yetish mumkin?"
     options:
-      - "`boxed as ConfigError`"
-      - "`match *boxed { ConfigError::Missing(k) => ... }` to'g'ridan-to'g'ri"
-      - "`boxed.downcast_ref::<ConfigError>()`: `Option<&ConfigError>` qaytaradi"
-      - "Mumkin emas, trait object tipni yo'qotadi"
+      - "`*boxed as ConfigError`: `as` trait object'ni asl tipiga qaytaradi"
+      - "`match *boxed { ConfigError::Missing(k) => .. }`: pattern tipni o'zi aniqlaydi"
+      - "`boxed.downcast_ref::<ConfigError>()`: `Option` qaytaradi"
+      - "Mumkin emas: `Box<dyn Error>`ga o'ralganda asl tip haqidagi ma'lumot butunlay yo'qoladi"
     answer: 2
     explain: "`dyn Error + 'static` uchun `downcast_ref`, `downcast_mut` va `Box::downcast` bor. Ular run vaqtida tipni tekshiradi. `as` bunday konversiyani qila olmaydi, `match` esa trait object tipiga pattern qo'llay olmaydi."
   - q: "Kutubxona `pub fn parse(line: &str) -> Result<Reading, ()>` e'lon qildi. API Guidelines nima deydi?"
     options:
-      - "Bu yaxshi: xato haqida ma'lumot yo'q bo'lsa `()` eng yengil"
-      - "`()` ishlatmang: u `Error` va `Display`ni implementatsiya qilmaydi, `?` bilan `From` orqali ishlamaydi; ma'lumotsiz bo'lsa ham unit struct yozing"
-      - "`()` o'rniga `bool` ishlating"
-      - "`()` o'rniga `Box<str>` ishlating"
+      - "Bu ma'qul: xato haqida aytadigan ma'lumot bo'lmasa, `()` eng yengil va yetarli tanlov"
+      - "`()` xato tipi bo'lmasin: u `Error` emas; ma'lumotsiz bo'lsa ham unit struct yozing"
+      - "`()` o'rniga `bool` qaytaring: `false` xatoni aniqroq va arzonroq bildiradi"
+      - "`()` o'rniga `Box<str>` qaytaring: matnli xato `std::error::Error`ni bajaradi"
     answer: 1
     explain: "C-GOOD-ERR: `()` Error ham Display ham emas, foydalanuvchi o'z xabarini yozishga majbur, `unwrap` qilsa Debug ma'nosiz, `From<()>` ma'noli emas. Ma'lumotsiz xato ham `struct ParseError;` ko'rinishida bo'lsin va Error/Display implementatsiyasi bilan kelsin."
 task:

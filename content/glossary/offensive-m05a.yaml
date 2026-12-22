@@ -1,0 +1,68 @@
+- term: Web Security Testing Guide
+  aliases: [WSTG]
+  uz: "OWASP'ning web ilovani sinash qo'llanmasi: toifalarga bo'lingan va ID berilgan testlar (masalan `WSTG-ATHZ-04`)."
+  course: offensive
+  lesson: 37
+- term: gray-box
+  uz: "Testerga qisman ma'lumot (test akkauntlari, hujjat) berilgan sinov tartibi."
+  course: offensive
+  lesson: 37
+- term: intercepting proxy
+  aliases: [Intercepting proxy]
+  uz: "Test klienti va server orasida turib, HTTP so'rov va javoblarni yozadigan, ushlab o'zgartiradigan va qayta yuboradigan vosita."
+  course: offensive
+  lesson: 38
+- term: passiv skan
+  aliases: [Passiv skan]
+  uz: "O'tayotgan trafikni qo'shimcha so'rov yubormasdan tahlil qilish."
+  course: offensive
+  lesson: 38
+- term: faol skan
+  aliases: [Faol skan]
+  uz: "Vosita o'zi yangi sinov so'rovlari yasab yuboradigan tekshiruv; ruxsat va scope cheklovi talab qiladi."
+  course: offensive
+  lesson: 38
+- term: shadow endpoint
+  uz: "Ishlab turgan, lekin API hujjati va inventarida ko'rsatilmagan yo'l."
+  course: offensive
+  lesson: 39
+- term: rollar matritsasi
+  aliases: [Rollar matritsasi]
+  uz: "Har rol uchun qaysi amal va obyektga ruxsat kutilishini yozgan jadval; avtorizatsiya testining etaloni."
+  course: offensive
+  lesson: 39
+- term: holat xaritasi
+  aliases: [Holat xaritasi]
+  uz: "Obyektning holatlari va ularni o'zgartiradigan so'rovlar sxemasi; taqiqlangan o'tishlar shundan chiqariladi."
+  course: offensive
+  lesson: 39
+- term: akkaunt enumeratsiyasi
+  aliases: [Akkaunt enumeratsiyasi]
+  uz: "Javob matni, statusi yoki vaqti farqidan akkaunt mavjudligini aniqlash imkoni (WSTG-IDNT-04)."
+  course: offensive
+  lesson: 40
+- term: lockout testi
+  aliases: [lockout sinovi, Lockout sinovi]
+  uz: "Test akkauntida cheklangan sondagi noto'g'ri urinishlar bilan bloklash yoki kechikish mexanizmini tekshirish."
+  course: offensive
+  lesson: 40
+- term: muqobil kanal
+  aliases: [muqobil kanallar]
+  uz: "Asosiy login'dan tashqari kirish yo'li (mobil, eski API, tiklash); himoyasi kuchsizroq bo'lishi mumkin."
+  course: offensive
+  lesson: 40
+- term: Session Fixation
+  aliases: [session fixation, fixation]
+  uz: "Login'dan oldin ma'lum bo'lgan session identifikatori login'dan keyin ham saqlanib qoladigan zaiflik."
+  course: offensive
+  lesson: 41
+- term: reference token
+  aliases: [Reference token]
+  uz: "Ma'nosi serverdagi yozuvda saqlanadigan tasodifiy token; yozuvni o'chirib bekor qilinadi."
+  course: offensive
+  lesson: 41
+- term: self-contained token
+  aliases: [Self-contained token]
+  uz: "Claim'lari ichida va imzolangan token (masalan JWT); bekor qilish uchun qo'shimcha mexanizm kerak."
+  course: offensive
+  lesson: 41

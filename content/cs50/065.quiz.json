@@ -11,9 +11,9 @@
       "q": "Bigram model \"men choy ichasan\" degan grammatik xato gap hosil qildi. Buning asosiy sababi nima?",
       "options": [
         "Model faqat bitta oldingi so'zni ko'radi va \"men\" ni hisobga olmaydi",
-        "Seed noto'g'ri tanlangan",
-        "Korpusda \"men choy ichasan\" gapi bor edi",
-        "Softmax temperature juda past"
+        "Seed noto'g'ri tanlangan, boshqa seed grammatikani kafolatlagan bo'lardi",
+        "Korpusda aynan shu xato gap bor edi va model uni to'liq yodlab olgan",
+        "Softmax temperature juda past bo'lib, eng kam ehtimolli so'z tanlangan"
       ],
       "answer": 0,
       "why": "Bigram uchun kontekst - faqat \"choy\"; \"choy\" dan keyin \"ichasan\" haqiqatan uchragan, shuning uchun u ehtimolli davom."
@@ -27,10 +27,10 @@
     {
       "q": "Tadqiqotlarga ko'ra bir xil mazmundagi o'zbek matni ingliz tiliga mo'ljallangan tokenizerda ko'proq token oladi. Bu foydalanuvchi uchun nimani anglatadi?",
       "options": [
-        "Model o'zbek tilini umuman tushunmaydi",
-        "Faqat UTF-8 baytlari soni oshadi, tokenlar soni bir xil qoladi",
-        "Javob sifati albatta yaxshiroq bo'ladi",
-        "Token bo'yicha narx yuqoriroq, ishlash sekinroq va kontekst oynasiga kamroq mazmun sig'adi"
+        "Model o'zbekcha matnni tokenlarga ajrata olmagani uchun uni tushunmaydi",
+        "UTF-8 baytlari ko'payadi, lekin hisoblanadigan tokenlar soni o'zgarmaydi",
+        "Har so'z ko'proq bo'lakka bo'lingani uchun javob sifati aniq yaxshilanadi",
+        "Token narxi oshadi, ishlash sekinlashadi, oynaga kamroq mazmun sig'adi"
       ],
       "answer": 3,
       "why": "Narx, tezlik va kontekst chegarasi tokenlarda o'lchanadi; ko'proq token - qimmatroq, sekinroq va oynaga kamroq matn."
@@ -67,10 +67,10 @@
     {
       "q": "Pretraining'dan keyin model savolga javob o'rniga savolni davom ettirmoqda. Qaysi bosqich buni asosan tuzatadi?",
       "options": [
-        "Fine-tuning (namuna javoblarda) va RLHF",
-        "Tokenizer lug'atini kattalashtirish",
-        "Temperature'ni oshirish",
-        "Kontekst oynasini uzaytirish"
+        "Namuna javoblarda fine-tuning va RLHF",
+        "Tokenizer lug'atini ancha kattalashtirish",
+        "Temperature qiymatini sezilarli oshirish",
+        "Model kontekst oynasini yanada uzaytirish"
       ],
       "answer": 0,
       "why": "Pretraining faqat keyingi tokenni bashorat qilishni o'rgatadi; ko'rsatmaga amal qilish va foydali javob berish fine-tuning va RLHF da o'rganiladi."

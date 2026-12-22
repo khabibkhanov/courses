@@ -1,0 +1,85 @@
+- term: file descriptor
+  aliases: [file descriptor'lar, descriptor, descriptor'lar]
+  uz: "Jarayon ochgan fayl, socket yoki boshqa resursni belgilaydigan kichik butun son (masalan 3). Unix tizimlarida tarmoq ulanishi ham descriptor orqali o'qiladi va yoziladi, shuning uchun ochiq descriptor'lar limiti ulanishlar sonini ham cheklaydi."
+  course: networking
+  lesson: 56
+- term: connected socket
+  aliases: [connected socket'lar]
+  uz: "accept() qaytargan va bitta mijoz bilan o'rnatilgan ulanishni ifodalovchi socket. Ma'lumot shu socket orqali o'qiladi va yoziladi, lokal porti listening socket bilan bir xil bo'ladi."
+  course: networking
+  lesson: 56
+- term: non-blocking
+  aliases: [non-blocking socket, non-blocking rejim]
+  uz: "Chaqiruvlar kutmaydigan socket rejimi: tayyor bo'lmasa darhol xato qaytaradi (accept va recv uchun EAGAIN, connect uchun EINPROGRESS) va ilova boshqa ish bilan davom etadi."
+  course: networking
+  lesson: 56
+- term: backlog
+  aliases: [backlog'ni, backlog'ga]
+  uz: "listen() ga beriladigan parametr: accept() ni kutayotgan, handshake'i tugagan ulanishlar navbatining uzunligi. Linux uni net.core.somaxconn bilan jim cheklaydi."
+  course: networking
+  lesson: 57
+- term: SYN queue
+  aliases: [SYN queue'ning, SYN queue'da]
+  uz: "Server SYN-ACK yuborgan, lekin mijozning oxirgi ACK'i hali kelmagan (SYN_RECV) yarim ochiq ulanishlar navbati. Uzunligini net.ipv4.tcp_max_syn_backlog cheklaydi."
+  course: networking
+  lesson: 57
+- term: accept queue
+  aliases: [accept queue'ning, accept queue'da, accept queue'dagi]
+  uz: "Handshake'i tugagan, lekin ilova hali accept() qilmagan ulanishlar navbati. To'lganda Linux yangi SYN'larni jim tashlaydi va mijoz SYN'ni qayta yuboradi."
+  course: networking
+  lesson: 57
+- term: I/O multiplexing
+  aliases: [multiplexing]
+  uz: "Bitta thread bir chaqiruvda ko'p descriptor'ni kuzatishi va faqat tayyor bo'lganlarini ishlashi (select, poll, epoll). Minglab ulanishni thread-per-connection'siz boshqarish imkonini beradi."
+  course: networking
+  lesson: 58
+- term: epoll
+  aliases: [epoll'ning, epoll'da, epoll'ga]
+  uz: "Linux'ning I/O multiplexing mexanizmi: kernel kuzatilgan descriptor'lar ro'yxatini (interest list) saqlaydi va epoll_wait faqat tayyorlarini qaytaradi, shuning uchun narx ulanishlar soniga emas, tayyor hodisalar soniga bog'liq."
+  course: networking
+  lesson: 58
+- term: interest list
+  aliases: [ready list]
+  uz: "epoll instance ichidagi ikki ro'yxat: interest list kuzatilayotgan descriptor'lar (epoll_ctl bilan o'zgartiriladi), ready list ularning hozir tayyor qismi."
+  course: networking
+  lesson: 58
+- term: level-triggered
+  aliases: []
+  uz: "epoll'ning standart rejimi: descriptor tayyor holatda turguncha (masalan buferda o'qilmagan ma'lumot bor) har epoll_wait uni qaytaradi. poll bilan bir xil semantika."
+  course: networking
+  lesson: 58
+- term: edge-triggered
+  aliases: []
+  uz: "epoll'ning EPOLLET rejimi: hodisa faqat holat o'zgarganda (yangi ma'lumot kelganda) beriladi. Socket non-blocking bo'lishi va hodisadan keyin EAGAIN gacha o'qilishi shart, aks holda ulanish osilib qoladi."
+  course: networking
+  lesson: 58
+- term: event loop
+  aliases: [event loop'ning, event loop'da, event loop'ga]
+  uz: "Bitta thread'da takrorlanuvchi sikl: tayyor hodisalarni kut (epoll_wait), ularning handler'larini ketma-ket bajar, yana kut. Bitta sekin handler hamma ulanishni to'xtatadi."
+  course: networking
+  lesson: 58
+- term: thundering herd
+  aliases: []
+  uz: "Bitta hodisa (masalan yangi ulanish) ko'p jarayon yoki thread'ni bir vaqtda uyg'otishi, lekin faqat bittasi ish topishi. epoll'da EPOLLEXCLUSIVE buni kamaytiradi."
+  course: networking
+  lesson: 58
+- term: busy loop
+  aliases: [band kutish]
+  uz: "Hodisani kutish o'rniga holatni tinmay tekshiradigan sikl (masalan hamma non-blocking socket'ni aylanib chiqish): CPU'ni 100% band qiladi, tayyor hodisa bo'lmasa ham."
+  course: networking
+  lesson: 58
+- term: libuv
+  aliases: [libuv'ning, libuv'da]
+  uz: "Node.js ostidagi C kutubxona: event loop, non-blocking tarmoq I/O (Linux'da epoll) va fayl hamda DNS ishlari uchun thread pool'ni beradi."
+  course: networking
+  lesson: 59
+- term: thread pool
+  aliases: [thread pool'ning, thread pool'da, thread pool'ni]
+  uz: "libuv'dagi kichik, umumiy thread to'plami: fayl tizimi operatsiyalari, getaddrinfo (dns.lookup) va foydalanuvchi ishlarini bajaradi. Tarmoq socket'lari uchun ishlatilmaydi."
+  course: networking
+  lesson: 59
+- term: backpressure
+  aliases: []
+  uz: "Sekin iste'molchi tezlikni yuboruvchiga yetkazishi: Node'da write() false qaytaradi va 'drain' kutiladi; TCP'da qabul oynasi kichrayadi. Bo'lmasa ma'lumot buferlarda to'planib, xotira o'sadi."
+  course: networking
+  lesson: 59

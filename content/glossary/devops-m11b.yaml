@@ -1,0 +1,109 @@
+- term: prevent_destroy
+  uz: "Terraform resursidagi lifecycle argumenti: plan shu resursni o'chirishni talab qilsa, plan xato bilan to'xtaydi. Faqat literal qiymat qabul qiladi va resurs bloki konfiguratsiyadan olib tashlansa ta'sir qilmaydi."
+  course: devops
+  lesson: 89
+- term: create_before_destroy
+  uz: "Terraform lifecycle argumenti: resurs almashtirilganda avval yangisi yaratiladi, keyin eskisi o'chiriladi (downtime'siz almashtirish). Noyob nom talab qiladigan resurslarda nom to'qnashuvi chiqishi mumkin."
+  course: devops
+  lesson: 89
+- term: ignore_changes
+  uz: "Terraform lifecycle argumenti: ko'rsatilgan atributlardagi farq (tashqi o'zgarish ham, koddagi ham) planga kirmaydi. Boshqa tizim ataylab boshqaradigan atributlar (masalan avtoskeyler teglari) uchun ishlatiladi."
+  course: devops
+  lesson: 89
+- term: replace_triggered_by
+  uz: "Terraform lifecycle argumenti: ko'rsatilgan resurs yoki atribut o'zgarsa, shu resurs ham almashtiriladi."
+  course: devops
+  lesson: 89
+- term: configuration management
+  uz: "Ishlayotgan serverlarni tavsiflangan holatga (paketlar, fayllar, servislar) keltiradigan va shu holatni saqlaydigan yondashuv. Misol: Ansible, Puppet, Chef."
+  course: devops
+  lesson: 90
+- term: playbook
+  uz: "Ansible'dagi YAML fayl: qaysi hostlarda qaysi tasklar ketma-ket bajarilishini tasvirlaydi."
+  course: devops
+  lesson: 90
+- term: Ansible inventory
+  uz: "Ansible'da boshqariladigan hostlar va ularning guruhlari ro'yxati."
+  course: devops
+  lesson: 90
+- term: Ansible handler
+  uz: "Ansible'da faqat biror task changed bo'lib notify qilganda, play oxirida bir marta ishlaydigan task (odatda servisni restart qilish)."
+  course: devops
+  lesson: 90
+- term: cloud-init
+  uz: "Bulut instance'ining birinchi boot'ida metadata va user-data'ni o'qib uni sozlaydigan standart vosita (hostname, kalitlar, paketlar, fayllar, buyruqlar). Modullarining ko'pi instance uchun bir marta ishlaydi."
+  course: devops
+  lesson: 90
+- term: user-data
+  uz: "Instance yaratilganda unga beriladigan va cloud-init o'qiydigan ma'lumot, odatda #cloud-config YAML yoki skript."
+  course: devops
+  lesson: 90
+- term: snowflake server
+  uz: "Vaqt o'tishi bilan qo'lda o'zgartirilib, boshqalardan farq qiladigan va aynan qayta tiklab bo'lmaydigan server."
+  course: devops
+  lesson: 90
+- term: immutable infrastructure
+  uz: "Ishlayotgan serverga o'zgartirish kiritilmaydigan, o'zgarish kerak bo'lsa yangi image'dan yangi server ko'tarilib eskisi almashtiriladigan yondashuv."
+  course: devops
+  lesson: 90
+- term: VPC
+  uz: "Virtual Private Cloud: bulutdagi CIDR diapazoni bilan belgilangan izolyatsiyalangan virtual tarmoq, ichida subnet'lar, route'lar va security group'lar bor."
+  course: devops
+  lesson: 91
+- term: subnet
+  uz: "VPC diapazonining bir availability zone ichidagi bo'lagi. Public yoki private bo'lishi uning route table'iga bog'liq."
+  course: devops
+  lesson: 91
+- term: CIDR
+  uz: "IP diapazonini prefiks uzunligi bilan yozish usuli (masalan 10.0.0.0/16): tarmoq manzili va nechta bit tarmoqqa tegishli ekanini beradi."
+  course: devops
+  lesson: 91
+- term: availability zone
+  aliases: [AZ]
+  uz: "Bulut regionidagi alohida nosozlik chegarasi (bir yoki bir nechta datacenter). Subnet aynan bitta AZ ichida yashaydi."
+  course: devops
+  lesson: 91
+- term: security group
+  uz: "Instance (tarmoq interfeysi) darajasidagi stateful firewall: faqat allow qoidalari, javob trafigi avtomatik o'tadi."
+  course: devops
+  lesson: 91
+- term: NACL
+  uz: "Network ACL: subnet darajasidagi stateless firewall, raqam tartibida allow va deny qoidalari; javob trafigi uchun alohida qoida kerak."
+  course: devops
+  lesson: 91
+- term: internet gateway
+  uz: "VPC'ni internetga ulaydigan komponent. Route table'ida unga yo'li bor subnet public hisoblanadi."
+  course: devops
+  lesson: 91
+- term: NAT gateway
+  uz: "Private subnet'dagi instance'larga tashqariga chiqish imkonini beradi, lekin tashqaridan ulanishga yo'l qo'ymaydi."
+  course: devops
+  lesson: 91
+- term: IAM
+  uz: "Identity and Access Management: AWS'da kim (foydalanuvchi, rol, servis) nima qila olishini policy'lar bilan belgilaydigan tizim. Aniq Deny har doim Allow'dan ustun."
+  course: devops
+  lesson: 91
+- term: tflint
+  uz: "Terraform kodining statik linteri: provider qoidalari (plugin), ishlatilmagan deklaratsiyalar va eskirgan sintaksisni topadi."
+  course: devops
+  lesson: 92
+- term: policy as code
+  uz: "Siyosatni (masalan baza o'chirilmasin, 22-port ochiq bo'lmasin) kod sifatida yozib, CI'da avtomatik tekshirish."
+  course: devops
+  lesson: 92
+- term: OPA
+  uz: "Open Policy Agent: JSON kirishni Rego tilidagi qoidalar bilan baholab qaror qaytaradigan umumiy maqsadli siyosat dvigateli."
+  course: devops
+  lesson: 92
+- term: Rego
+  uz: "OPA'ning deklarativ siyosat tili."
+  course: devops
+  lesson: 92
+- term: Conftest
+  uz: "OPA asosida konfiguratsiya fayllarini (masalan terraform show -json natijasini) Rego siyosatlari bilan tekshiradigan buyruq. deny qoidasi testni yiqitadi, warn ogohlantiradi."
+  course: devops
+  lesson: 92
+- term: Checkov
+  uz: "Terraform va boshqa IaC fayllarini tayyor qoidalar kutubxonasi (CKV_*) bilan skanerlaydigan statik xavfsizlik vositasi."
+  course: devops
+  lesson: 92

@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "`fn saqla<T: 'static>(x: T)` imzosida `T: 'static` nimani bildiradi?"
     options:
-      - "T tipidagi qiymat dastur oxirigacha yashaydi"
-      - "T faqat `&'static` reference bo'lishi mumkin"
-      - "T tipi ichida qisqa umrli reference'lar yo'q: u hech narsadan qarz olmaydi yoki faqat 'static dan qarz oladi. `String`, `i32`, `Vec<u8>` mos keladi"
-      - "T heap'da joylashadi"
+      - "T tipidagi har bir qiymat dastur oxirigacha drop qilinmay yashashi kerak"
+      - "T o'rniga faqat `&'static` reference tiplarini qo'yish mumkin bo'ladi"
+      - "T ichida 'static dan qisqa umrli reference bo'lmaydi"
+      - "T qiymati heap'da emas, binary'ning statik xotirasida joylashadi"
     answer: 2
     explain: "`T: 'static` tip haqidagi cheklov, qiymatning haqiqiy yashash muddati haqida emas: `String`ni funksiyaga uzatib, funksiya tugagach drop qilish mumkin. Bu bound faqat qiymat ichida qisqa umrli reference bo'lmasligini kafolatlaydi, shuning uchun uni istalgancha uzoq ushlab turish xavfsiz. `&s` (lokal String'ga reference) mos kelmaydi."
   - q: |
@@ -29,18 +29,18 @@ quiz:
       h.join().unwrap();
       ```
     options:
-      - "Thread'da println! taqiqlangan"
-      - "Closure `nom`ni reference orqali ushlaydi, `thread::spawn` esa `'static` talab qiladi (thread chaqiruvchidan uzoq yashashi mumkin); `move ||` bilan egalikni closure'ga o'tkazish kerak"
-      - "`join` yetishmayapti"
-      - "`String` thread'lar o'rtasida uzatilmaydi"
+      - "Thread ichida println! tashqi o'zgaruvchini o'qiy olmaydi, matnni kanal orqali yuborish kerak"
+      - "`nom` reference bilan ushlanadi, `spawn` esa `'static` talab qiladi: `move ||` kerak"
+      - "`join()` kech chaqirilgan: uni closure ichiga ko'chirsak, `nom` reference'i yaroqli bo'ladi"
+      - "`String` thread'lar orasida uzatilmaydi, shuning uchun uni `Rc<String>` ichiga o'rash kerak"
     answer: 1
     explain: "Compiler thread qachon tugashini bilolmaydi: u `nom` drop bo'lgandan keyin ham ishlashi mumkin. Shuning uchun `spawn` closure `'static` bo'lishini talab qiladi. `move` closure'ga `nom`ni ko'chiradi, endi closure hech narsadan qarz olmaydi. (Scoped thread'lar bilan reference ham mumkin: 49-dars.)"
   - q: "`let x: &'static str = \"salom\";` da `'static` reference qayerga qaraydi?"
     options:
-      - "Heap'dagi bufer'ga, dastur tugaganda bo'shatiladigan"
-      - "Stack'dagi lokal qiymatga"
-      - "Dastur binary'sida saqlanadigan literal baytlarga: ular butun dastur davomida mavjud"
-      - "Hech qayerga, bu faqat tip belgisi"
+      - "Heap'dagi buferga, u dastur tugashidan oldin bo'shatiladi"
+      - "Stack'dagi lokal qiymatga, uning muddati `'static` gacha uzaytiriladi"
+      - "Binary ichida dastur davomida mavjud bo'ladigan baytlarga"
+      - "Hech qayerga qaramaydi: `'static` satr o'zgaruvchining ichiga yoziladi"
     answer: 2
     explain: "String literal baytlari dastur binary'sining o'zida yashaydi va dastur ishlayotguncha o'chmaydi: reference'ning lifetime'i `'static`. `Box::leak` va `static` elementlar ham `'static` reference'lar beradi."
   - q: |
@@ -55,26 +55,26 @@ quiz:
       }
       ```
     options:
-      - "Compiler `'a` ni `'static` deb oladi"
-      - "`&'static str` va `&'world str` tiplari bir xil"
-      - "`&'a T` `'a` bo'yicha covariant: `&'static str` qisqaroq `&'world str` o'rniga ishlatilishi mumkin ('static <: 'world), `'a` esa ikkalasining kesishmasi bo'ladi"
-      - "Kod aslida kompilyatsiya bo'lmaydi"
+      - "Kompilyator `'a` ni `'static` deb oladi va `world` muddatini uzaytiradi"
+      - "`&'static str` va `&'world str` bitta tip, lifetime tipga kirmaydi"
+      - "Covariance: `hello` qisqaroq lifetime'li reference o'rniga o'ta oladi, bu xavfsiz"
+      - "`debug` tanasi bo'sh bo'lgani uchun lifetime'lar umuman tekshirilmaydi"
     answer: 2
     explain: "Subtyping: uzoq lifetime qisqa lifetime o'rniga ishlatiladi ('long <: 'short). `&'a T` covariant, shuning uchun `hello` 'downgrade' bo'ladi va `debug` ikkala argumentni bitta qisqa `'a` bilan qabul qiladi."
   - q: "`fn qosh<'a>(royxat: &mut Vec<&'a str>, s: &'a str)` ga `Vec<&'static str>` uzatib, `s` sifatida lokal `String`ga reference berilsa nima bo'ladi?"
     options:
-      - "Kompilyatsiya bo'ladi: Vec ichiga qisqa reference qo'yish xavfsiz"
-      - "E0597: `&mut T` T bo'yicha invariant, shuning uchun `Vec<&'static str>` ni `Vec<&'qisqa str>` deb bo'lmaydi; aks holda Vec'ga qisqa reference kirib, keyin osilib qolardi"
-      - "E0499"
-      - "Run-time panic"
+      - "Kompilyatsiya bo'ladi: covariance tufayli Vec'ga qisqa reference qo'yish xavfsiz"
+      - "E0597: `&mut T` invariant, `'a` `'static` bo'lishi kerak, lokal `String` yetmaydi"
+      - "E0499: `royxat` va `s` bir vaqtda ikkita mutable borrow sifatida to'qnashadi"
+      - "Kompilyatsiya bo'ladi, lekin `String` drop bo'lgach Vec o'qilganda run-time panic"
     answer: 1
     explain: "`&mut T` T da invariant: `&mut Vec<&'static str>` ni `&mut Vec<&'qisqa str>` ga 'downgrade' qilib bo'lmaydi, aks holda funksiya Vec ichiga qisqa umrli reference yozardi va Vec tashqarida undan foydalanilsa use-after-free bo'lardi. Xabar `type annotation requires that ... is borrowed for 'static`."
   - q: "`fn f<'a, 'b>(a: &'a str, b: &'b str) -> &'a str` ichida `b`ni qaytarish uchun imzoga nima qo'shish kerak?"
     options:
-      - "`'b: 'a` bound'i ('b kamida 'a kabi uzoq yashaydi): `fn f<'a, 'b: 'a>(...)`"
-      - "`'a: 'b`"
-      - "`'static`"
-      - "Hech narsa, bu mumkin emas va hech qachon mumkin bo'lmaydi"
+      - "`'b: 'a` bound'i: 'b kamida 'a kabi uzoq yashaydi"
+      - "`'a: 'b` bound'i: 'a kamida 'b kabi uzoq yashaydi"
+      - "`b: &'static str`, bound bilan yechib bo'lmaydi"
+      - "Hech qanday bound yordam bermaydi: `b` qaytarilmaydi"
     answer: 0
     explain: "Outlives bound `'b: 'a` 'b kamida 'a qadar yashaydi' deb o'qiladi. Shunda `b`ni `'a` o'rniga ishlatish xavfsiz (`'b <: 'a`). Teskari `'a: 'b` xato yo'nalish. `'static` kerak emas."
 task:

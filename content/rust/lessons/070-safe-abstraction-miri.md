@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Tester `cargo +nightly miri test` ni ishga tushirdi va barcha testlar o'tdi. Bundan nima kelib chiqadi?"
     options:
-      - "Kod sound: UB umuman yo'q"
-      - "Faqat shu testlar bajargan yo'llar va shu bitta ijro (allocation manzillari, thread tartibi) davomida UB topilmadi; kod unsound bo'lishi mumkin"
-      - "Kod barcha platformalarda, jumladan 32 bitli tizimlarda, to'g'ri ishlaydi"
-      - "Aliasing qoidalari ham mutlaq tasdiqlangan"
+      - "Kod to'liq sound: testlar o'tgani unda umuman UB qolmaganini isbotlaydi"
+      - "Faqat shu testlar yo'lida va shu ijroda UB topilmadi; kod baribir unsound bo'lishi mumkin"
+      - "Kod barcha platformalarda to'g'ri: Miri testlarni har bir target uchun birdan bajaradi"
+      - "Aliasing qoidalari buzilmagani mutlaq tasdiqlandi, chunki Miri rasmiy modelni tekshiradi"
     answer: 1
     explain: "Miri README'si aytadi: Miri UB topsa kod aniq unsound, topmasa shunchaki ko'proq kirish yoki boshqa nodeterminizm tanlovlarini sinash kerak bo'lishi mumkin. U testlar bajargan yo'llarni va bitta ijroni tekshiradi (-Zmiri-many-seeds ko'proq ijro sinaydi). Aliasing modellari tajribaviy, platforma farqlari esa tekshirilmaydi."
   - q: "`InlineVec::pop` da `self.len -= 1` nega `assume_init_read` dan OLDIN qilinadi?"
     options:
-      - "Faqat kodni qisqaroq qilish uchun"
-      - "assume_init_read len bo'yicha indekslaydi, shuning uchun avval kamaytirish shart"
-      - "Element prefiksdan chiqarilishi kerak: shunda `read` dan keyin ham invariant (buf[..len] initsializatsiya qilingan va egasi InlineVec) saqlanadi va element ikki marta drop qilinmaydi"
-      - "Kompilyator buni talab qiladi, boshqa tartibda xato beradi"
+      - "Kodni qisqaroq qilish uchun xolos: ikki qatorning tartibi natijaga ta'sir qilmaydi"
+      - "`assume_init_read` indeksni `self.len` dan o'zi hisoblaydi, shuning uchun avval kamaytiriladi"
+      - "Element invariant qamrovidan (buf[..len]) oldin chiqariladi va ikki marta drop bo'lmaydi"
+      - "Borrow checker shuni talab qiladi: teskari tartibda kompilyatsiya xatosi chiqadi"
     answer: 2
-    explain: "read qiymatni nusxalab egalikni chaqiruvchiga o'tkazadi. Agar len kamaymasa, buf[len-1] hali 'initsializatsiya qilingan va InlineVec'ga tegishli' deb hisoblanadi va Drop uni yana drop qiladi (double drop). Yuqoridagi Xato C (double drop) shu: Miri 'use-after-free' deb xabar beradi. Tartib kompilyator talabi emas, invariantni qo'lda saqlash."
+    explain: "read qiymatni nusxalab egalikni chaqiruvchiga o'tkazadi. Element avval prefiksdan (buf[..len], initsializatsiya qilingan va InlineVec'ga tegishli) chiqarilishi kerak. Agar len kamaymasa, Drop uni yana drop qiladi (double drop). Yuqoridagi Xato C (double drop) shu: Miri 'use-after-free' deb xabar beradi. Tartib kompilyator talabi emas, invariantni qo'lda saqlash."
   - q: "`InlineVec` dan `Drop` implementatsiyasi olib tashlansa va u `String`lar bilan ishlatilsa nima bo'ladi?"
     options:
-      - "UB: dastur qulaydi"
-      - "Kompilyatsiya xatosi: MaybeUninit uchun Drop majburiy"
-      - "UB yo'q, lekin heap'dagi String buferlari bo'shatilmaydi (leak); Miri chiqishda 'memory leaked' xatosini beradi"
-      - "Hech narsa: MaybeUninit ichidagi qiymatlar avtomatik drop qilinadi"
+      - "UB: drop qilinmagan String'lar keyin dangling bo'lib qoladi va dastur qulaydi"
+      - "Kompilyatsiya xatosi: MaybeUninit saqlaydigan tip uchun Drop yozish majburiy"
+      - "UB yo'q, lekin String buferlari bo'shatilmaydi (leak), Miri esa buni xato deydi"
+      - "Hech narsa: MaybeUninit ichidagi qiymatlar InlineVec bilan birga avtomatik drop bo'ladi"
     answer: 2
     explain: "MaybeUninit<T> ichidagi qiymatni avtomatik drop qilmaydi (aynan shu uning vazifasi). Drop yozilmasa elementlar yo'q qilinmaydi: xotira sizadi. Leak Rust'da safe (mem::forget safe), shuning uchun UB emas; lekin Miri uni xato sifatida ko'rsatadi, chunki deyarli har doim xato."
   - q: "Quyidagi kod Stacked Borrows (default) da UB, Tree Borrows'da esa Miri uni qabul qiladi:\n\n```rust\nlet raw = &raw mut fuel;\nlet unique = &mut fuel;\n*unique += 1;\nunsafe { *raw += 1 };\n```\nBundan qanday amaliy xulosa chiqariladi?"
     options:
-      - "Tree Borrows to'g'ri model, Stacked Borrows xato qiladi, shuning uchun kod to'g'ri"
-      - "UB faqat Stacked Borrows'da bor, haqiqiy compiler uni optimizatsiya qilmaydi"
-      - "Miri bu yerda xato topmadi, demak kod har doim xavfsiz"
-      - "Ikkala model ham tajribaviy va rasmiy aliasing qoidasi hali belgilanmagan; kodni ikkala modelda ham o'tadigan qilib yozing (raw pointer'ni `&mut` yaratilgandan keyin ishlatmang)"
+      - "Tree Borrows to'g'ri, Stacked Borrows esa eskirgan: kodni shunday qoldirsa bo'ladi"
+      - "UB faqat Stacked Borrows modelida bor, haqiqiy compiler esa bunday kodni hech qachon buzmaydi"
+      - "Modellardan bittasi qabul qilgani yetarli: Miri bir rejimda xato topmasa, kod aliasing bo'yicha xavfsiz"
+      - "Aliasing qoidasi hali rasman belgilanmagan: kod ikkala modeldan ham o'tadigan qilib yozilsin"
     answer: 3
-    explain: "Reference'ning aliasing bo'limi qoidalarning aniq shakli hali belgilanmaganini aytadi; Miri README'si Tree Borrows'ni Stacked Borrows'dan ham tajribaviyroq va kelajakda qat'iyroq bo'lishi mumkin deydi. Xavfsiz yo'l: raw pointer'ni unique reference yaratilgandan keyin ishlatmaslik yoki reference'ni raw pointer'dan hosil qilish."
+    explain: "Reference'ning aliasing bo'limi qoidalarning aniq shakli hali belgilanmaganini aytadi; ikkala model ham tajribaviy, Miri README'si Tree Borrows'ni Stacked Borrows'dan ham tajribaviyroq va kelajakda qat'iyroq bo'lishi mumkin deydi. Xavfsiz yo'l: raw pointer'ni `&mut` yaratilgandan keyin ishlatmaslik yoki reference'ni raw pointer'dan hosil qilish."
   - q: "`InlineVec` ning `len` maydoni nega private?"
     options:
-      - "Odat bo'yicha: Rust'da maydonlar default private"
-      - "Agar safe kod `len` ni o'zgartira olsa, `len = N` dan katta yoki initsializatsiya qilinmagan elementlarni qamrab oladigan qiymat qo'yib, Deref orqali UB hosil qilardi: invariant faqat modul ichida saqlanadi"
-      - "Private maydonlar tezroq ishlaydi"
-      - "Chunki `Deref` private maydonlarni talab qiladi"
+      - "Odat bo'yicha: maydonni `pub` qilish Deref implementatsiyasi bilan birga kompilyatsiya xatosi beradi"
+      - "Aks holda safe kod `len` ni o'zgartirib, invariantni buzadi va UB hosil qiladi"
+      - "Private maydonni kompilyator inline qila oladi, shuning uchun `len` ga kirish ancha tezroq bo'ladi"
+      - "`Deref` trait'i o'zi o'qiydigan maydonlarning private bo'lishini talab qiladi, `len` ham shunday"
     answer: 1
-    explain: "Unsafe kod to'g'riligi invariantga tayanadi (buf[..len] initsializatsiya qilingan). Maydon public bo'lsa, mijoz safe kodda invariantni buzadi va Deref ichidagi unsafe UB beradi: API unsound. Private maydon + faqat invariantni saqlaydigan metodlar - modul chegarasi ishonch chegarasi."
+    explain: "Unsafe kod to'g'riligi invariantga tayanadi (buf[..len] initsializatsiya qilingan). Maydon public bo'lsa, mijoz safe kodda len'ni N dan katta yoki initsializatsiya qilinmagan elementlarni qamraydigan qilib qo'yadi va Deref ichidagi unsafe UB beradi: API unsound. Private maydon + faqat invariantni saqlaydigan metodlar - modul chegarasi ishonch chegarasi."
   - q: "Quyidagilardan qaysi biri `clone()` panic qilganda `InlineVec::clone` ning xavfsiz bo'lishini ta'minlaydi?"
     options:
-      - "Har elementni `push` bilan qo'shish: `len` faqat element yozilgandan keyin oshadi, shuning uchun panic paytida copy.buf[..len] har doim to'liq initsializatsiya qilingan"
-      - "Avval `copy.len = self.len` qo'yib, keyin elementlarni `write` bilan yozish"
-      - "Panic'ni `catch_unwind` bilan yutib yuborish"
-      - "`mem::forget(copy)` chaqirish"
+      - "Har elementni `push` qilish: `len` faqat element yozilgach oshadi"
+      - "`copy.len = self.len` qo'yib, so'ng elementlarni `write` qilish"
+      - "Siklni `catch_unwind` ga o'rab, panic'ni yutib, `copy` ni qaytarib yuborish"
+      - "Funksiya boshida `mem::forget(copy)` chaqirib, `copy` drop bo'lishini to'xtatish"
     answer: 0
-    explain: "Nomicon'ning minimal exception safety qoidasi: panic paytida holat xavfsiz (memory safety'ni buzmaydigan) bo'lishi kerak. len'ni oldindan oshirish (birinchi variant) panic'da initsializatsiya qilinmagan elementlarni drop qilishga olib keladi (Vec::push_all misolidagi xato). push esa har qadamda invariantni saqlaydi. forget leak keltiradi, catch_unwind esa muammoni yechmaydi."
+    explain: "Nomicon'ning minimal exception safety qoidasi: panic paytida holat xavfsiz (memory safety'ni buzmaydigan) bo'lishi kerak. len'ni oldindan oshirib keyin yozish panic'da initsializatsiya qilinmagan elementlarni drop qilishga olib keladi (Vec::push_all misolidagi xato). push esa har qadamda copy.buf[..len] ni to'liq initsializatsiya qilingan holda saqlaydi. forget leak keltiradi, catch_unwind esa muammoni yechmaydi."
 task:
   title: "Stack: pop va Drop'ni invariant bo'yicha yozing"
   prompt: |

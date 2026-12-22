@@ -4,10 +4,10 @@
     {
       "q": "`typedef struct { char tag; int votes; char round; } loose;` ning o'lchami brauzer muhitida (wasm32) qancha va nima uchun?",
       "options": [
-        "6 bayt: 1 + 4 + 1",
-        "8 bayt: maydonlar 4 ga yaxlitlanadi, oxirida padding yo'q",
-        "12 bayt: votes 4-baytdan boshlanishi uchun 3 bayt, oxirida o'lcham 4 ga karrali bo'lishi uchun yana 3 bayt padding",
-        "16 bayt: struct doim 8 ga karrali"
+        "6 bayt: 1 + 4 + 1, chunki maydonlar zich joylanadi",
+        "9 bayt: votes oldida 3 bayt padding, oxirida esa yo'q",
+        "12 bayt: votes oldida va struct oxirida 3 baytdan padding",
+        "16 bayt: har qanday struct o'lchami 8 ga karrali bo'ladi"
       ],
       "answer": 2,
       "why": "tag 0, padding 1-3, votes 4-7, round 8, jami 9; eng katta alignment 4 bo'lgani uchun 12 ga yaxlitlanadi."
@@ -15,10 +15,10 @@
     {
       "q": "`typedef struct { string name; int votes; } candidate;` uchun `sizeof(candidate)` brauzerda va x86-64 da qanday?",
       "options": [
-        "8 va 16: wasm32 da manzil 4 bayt, x86-64 da 8 bayt va struct 8 ga yaxlitlanadi",
-        "8 va 12",
-        "12 va 12: int va manzil hamma joyda bir xil",
-        "16 va 16"
+        "8 va 16: manzil 4 yoki 8 bayt, x86-64 da esa padding bor",
+        "8 va 12: manzil o'sadi, lekin hech qanday padding qo'shilmaydi",
+        "12 va 12: int va manzil o'lchami ikkala platformada bir xil",
+        "16 va 16: struct o'lchami hamma joyda 16 ga yaxlitlanadi"
       ],
       "answer": 0,
       "why": "wasm32: 4 + 4 = 8. x86-64: 8 + 4 = 12, lekin eng katta alignment 8, shuning uchun 16."
@@ -37,10 +37,10 @@
     {
       "q": "`typedef struct { int ranks[4]; } ballot;` bor. `void f(ballot b) { b.ranks[0] = 99; }` chaqirilgandan keyin asl `b1.ranks[0]` ga nima bo'ladi?",
       "options": [
-        "99 bo'ladi: massiv har doim manzil sifatida uzatiladi",
-        "O'zgarmaydi: massiv struct ichida bo'lgani uchun struct bilan birga nusxalandi",
-        "0 bo'ladi",
-        "Dastur xotira xatosi bilan to'xtaydi"
+        "99 bo'ladi, chunki massiv doim manzil sifatida uzatiladi",
+        "O'zgarmaydi, chunki massiv struct bilan birga nusxalandi",
+        "0 bo'ladi, chunki funksiyadan qaytgach nusxa tozalanadi",
+        "Dastur xotira xatosi bilan to'xtaydi, chunki nusxa yo'qoladi"
       ],
       "answer": 1,
       "why": "Array decay faqat yalang'och massivga taalluqli. Struct ichidagi massiv struct nusxasining bir qismi sifatida 16 bayt bo'lib ko'chiriladi."
@@ -48,10 +48,10 @@
     {
       "q": "Nega ikki struct'ni `memcmp(&a, &b, sizeof a) == 0` bilan solishtirish ishonchsiz?",
       "options": [
-        "memcmp faqat satrlar bilan ishlaydi",
-        "memcmp struct'ni manzil bo'yicha emas, nom bo'yicha solishtiradi",
-        "Padding baytlari aniqlanmagan qiymatga ega bo'lishi mumkin, maydonlar teng bo'lsa ham baytlar farq qiladi",
-        "sizeof a struct uchun noto'g'ri qiymat beradi"
+        "memcmp satrlar uchun mo'ljallangan va birinchi NUL baytda to'xtaydi",
+        "memcmp struct maydonlarini nomlari bo'yicha, aralash tartibda solishtiradi",
+        "Padding baytlari har xil bo'lishi mumkin, barcha maydonlar teng bo'lsa ham",
+        "sizeof a padding ni hisoblamaydi, shuning uchun oxirgi maydon qolib ketadi"
       ],
       "answer": 2,
       "why": "C standarti (6.2.6.1) struct'ga yozilganda padding baytlari unspecified qiymat olishini aytadi. Maydonma-maydon solishtirish kerak."
@@ -92,10 +92,10 @@
     {
       "q": "`candidate` (wasm32 da 8 bayt) massivi teskari tartibda berilgan, n = 1000. Insertion sort eng yomon holatda nechta bayt ko'chiradi (taxminan)?",
       "options": [
-        "8 000 bayt: har elementni bir marta",
-        "1 000 000 bayt",
-        "500 bayt",
-        "4 MB: 1000 · 999 / 2 = 499 500 siljitish, har biri 8 bayt"
+        "8 000 bayt: har element bir marta",
+        "1 MB: har element o'rtacha 1 000 bayt",
+        "500 bayt: har juftlik atigi 1 bit",
+        "4 MB: 499 500 marta 8 baytdan ko'chadi"
       ],
       "answer": 3,
       "why": "499 500 · 8 = 3 996 000 bayt, taxminan 4 MB. x86-64 da struct 16 bayt, ya'ni ikki baravar ko'p."
@@ -103,10 +103,10 @@
     {
       "q": "`void sort(candidate field[], int n)` ichida `sizeof(field) / sizeof(field[0])` yozildi (wasm32, `sizeof(candidate)` = 8). Natija?",
       "options": [
-        "n ga teng, ya'ni elementlar soni",
-        "8: bitta element o'lchami",
-        "0: `field` manzilga aylangan (4 bayt), 4 / 8 butun bo'linmada 0",
-        "Kompilyatsiya xatosi"
+        "n ga teng, chunki sizeof chaqiruvchidagi massivni ko'radi",
+        "8, chunki sizeof(field) bitta element o'lchamini beradi",
+        "0, chunki `field` manzilga aylangan va 4 / 8 = 0 bo'ladi",
+        "Kompilyatsiya xatosi, chunki parametrga sizeof qo'llanmaydi"
       ],
       "answer": 2,
       "why": "Parametr massiv manzilga aylanadi, sizeof 4 bayt beradi. Butun bo'lish 4 / 8 = 0. Uzunlikni alohida parametr bilan uzating."

@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Crate `1.4.2` versiyada. Quyidagi o'zgarishlardan qaysi biri major (2.0.0) talab qiladi?"
     options:
-      - "Yangi public funksiya qo'shish"
-      - "Mavjud public struct'ga (barcha maydonlari `pub`) yangi `pub` maydon qo'shish"
-      - "Yangi Cargo feature qo'shish"
-      - "Private funksiya ichini o'zgartirish"
+      - "Yangi public funksiya qo'shish, chunki public API yuzasi kengayadi"
+      - "Barcha maydoni `pub` bo'lgan public struct'ga yana bitta `pub` maydon qo'shish"
+      - "Yangi ixtiyoriy Cargo feature qo'shish, chunki build variantlari o'zgaradi"
+      - "Private funksiyaning ichki algoritmini, natijasi bir xil holda, qayta yozish"
     answer: 1
     explain: "Barcha maydonlari ochiq struct'ni boshqa crate'lar struct literal bilan yaratadi. Yangi maydon qo'shilsa, ular `missing field` (E0063) xatosi oladi. Yangi public item va yangi feature minor, private ichki o'zgarish esa patch. Struct'da kamida bitta private maydon bo'lsa, maydon qo'shish minor bo'lardi."
   - q: "`Cargo.toml`da `serde_like = \"0.3.5\"` yozilgan. Cargo qaysi diapazonni qabul qiladi?"
@@ -30,34 +30,34 @@ quiz:
     explain: "Cargo uchun versiya talabi default'da caret: chap tomondagi birinchi nolga teng bo'lmagan komponent o'zgarmasligi kerak. 0.3.5 uchun bu `>=0.3.5, <0.4.0`. Shu sababli 0.x crate'larda minor o'zgarish (0.3 -> 0.4) breaking hisoblanadi. `0.0.3` esa faqat `>=0.0.3, <0.0.4`."
   - q: "Kutubxona `#[non_exhaustive] pub enum SensorKind { Gps, Fuel }` e'lon qildi. Boshqa crate'da `match kind { SensorKind::Gps => .., SensorKind::Fuel => .. }` yozilsa?"
     options:
-      - "E0004: wildcard `_` kerak, chunki enum non-exhaustive va kelajakda variant qo'shilishi mumkin"
-      - "Kompilyatsiya bo'ladi"
-      - "Ogohlantirish chiqadi"
-      - "E0639"
+      - "E0004: enum non-exhaustive, shuning uchun `match`ga albatta `_` shoxini qo'shish kerak"
+      - "Kompilyatsiya bo'ladi: ikkala mavjud variant yozilgani uchun `match` to'liq hisoblanadi"
+      - "Faqat `non_exhaustive_omitted_patterns` ogohlantirishi chiqadi, build davom etadi"
+      - "E0639: non-exhaustive enum'ni boshqa crate'da `match` qilish butunlay taqiqlangan"
     answer: 0
     explain: "`#[non_exhaustive]` boshqa crate'lardan `match` da `_` shoxini majbur qiladi. Shunda kutubxona keyingi minor versiyada variant qo'shsa, bu downstream kodni buzmaydi. E0639 esa non-exhaustive struct'ni boshqa crate'da struct literal bilan yaratishga urinishda chiqadi."
   - q: "Sealed trait'ning maqsadi nima?"
     options:
-      - "Trait'ni faqat bitta tipga implementatsiya qilish"
-      - "Trait metodlarini private qilish"
-      - "Trait'ni downstream crate'lar implementatsiya qila olmasligini ta'minlash, shunda kutubxona trait'ga metod qo'shsa breaking change bo'lmaydi"
-      - "Trait object yaratishni taqiqlash"
+      - "Trait'ni faqat bitta tipga implement qilishga ruxsat berish (singleton)"
+      - "Trait metodlarini yashirib, downstream crate'lar ularni chaqira olmasligini ta'minlash"
+      - "Downstream crate'lar trait'ni implement qila olmasin: metod qo'shish buzuvchi bo'lmaydi"
+      - "Trait'dan `dyn` object yasashni taqiqlab, faqat static dispatch qoldirish"
     answer: 2
     explain: "Trait'ga non-defaulted metod qo'shish major o'zgarish, chunki downstream implementatsiyalar buziladi. Agar trait sealed bo'lsa (supertrait'i private modulda), boshqa crate unga impl yoza olmaydi, shuning uchun kutubxona trait'ni erkin kengaytira oladi. Chaqirish (metodlardan foydalanish) hamon ochiq."
   - q: "`pub fn get_lat(&self) -> f64` va `pub fn lat(&self) -> f64` dan qaysi biri API Guidelines (C-GETTER)ga mos, va `to_`/`as_`/`into_` prefikslari qanday farqlanadi?"
     options:
-      - "`get_lat`; `as_` qimmat konversiya, `to_` bepul"
-      - "`lat`; `as_` bepul (borrowed -> borrowed), `to_` qimmat, `into_` iste'mol qiluvchi (owned -> owned)"
-      - "`lat`; `as_` va `to_` bir xil"
-      - "`get_lat`; `into_` hamma joyda ishlatiladi"
+      - "`get_lat`; `as_` qimmat konversiya, `to_` bepul, `into_` borrowed qiymat uchun"
+      - "`lat`; `as_` bepul borrow, `to_` qimmat konversiya, `into_` esa egalikni oladi"
+      - "`lat`; `as_` va `to_` sinonim (ikkalasi bepul), `into_` esa faqat `From` uchun"
+      - "`get_lat`; `to_` egalikni iste'mol qiladi, `into_` esa borrowed -> borrowed o'tadi"
     answer: 1
     explain: "Getter nomida `get_` yozilmaydi (alohida holatlar bundan mustasno). C-CONV: `as_` bepul va borrowed -> borrowed (`str::as_bytes`), `to_` qimmat yoki egalik yaratadigan (`to_lowercase`), `into_` qiymatni iste'mol qiladi (`String::into_bytes`)."
   - q: "Crate nashr qilindi (`cargo publish`), keyin ichida jiddiy bug topildi. Nima qilish kerak?"
     options:
-      - "Versiyani o'chirib, shu raqam bilan qayta nashr etish"
-      - "`cargo yank` kodni crates.io'dan o'chiradi, shuning uchun parol yuklangan bo'lsa yank yetarli"
-      - "Hech narsa: nashr o'zgarmas, yank mavjud emas"
-      - "Yangi (tuzatilgan) versiya chiqarish va eskisini `cargo yank` qilish: yangi loyihalar uni tanlamaydi, mavjud `Cargo.lock`lar buzilmaydi"
+      - "Versiyani o'chirib, tuzatilgan kodni aynan shu raqam bilan qayta nashr etish"
+      - "`cargo yank` qilish kifoya: u kodni crates.io'dan butunlay o'chirib tashlaydi"
+      - "Hech narsa: nashr o'zgarmas va eski versiyani tanlovdan olib tashlash imkoni yo'q"
+      - "Tuzatilgan yangi versiya chiqarish va eski buzuq versiyani `cargo yank` qilish"
     answer: 3
     explain: "Nashr doimiy: versiyani qayta yozib yoki o'chirib bo'lmaydi. `cargo yank` yangi `Cargo.lock`lar uchun versiyani yashiradi, mavjudlari ishlashda davom etadi. Yank kodni o'chirmaydi: tasodifan yuklangan sirni (token, parol) darhol almashtirish kerak."
 task:

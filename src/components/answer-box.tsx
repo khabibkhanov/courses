@@ -24,7 +24,7 @@ export function AnswerBox({ course, n, title }: { course: string; n: number; tit
     <section id="javob" className="mt-16 scroll-mt-20 border-t border-rule pt-10">
       <h2 className="mb-2 text-2xl font-semibold tracking-tight">Topshiriq javobi</h2>
       <p className="mb-4 max-w-[70ch] text-muted">
-        Javobingiz shu brauzerda saqlanadi. Yozib bo&apos;lgach, uni topshiriqdagi mezonlar bilan solishtiring.
+        Progressni saqlash yoqilgan bo&apos;lsa, javobingiz shu brauzerda saqlanadi. Yozib bo&apos;lgach, uni topshiriqdagi mezonlar bilan solishtiring.
       </p>
       <textarea
         value={value}

@@ -18,58 +18,58 @@ sources:
 quiz:
   - q: "Profilda `main.report` uchun flat 0.01s, cum 1.09s ko'rsatilgan, `runtime.memmove` uchun flat 0.75s. Bu nimani anglatadi?"
     options:
-      - "report ichidagi tsiklning o'zi sekin, uni qayta yozish kerak"
-      - "memmove xato ishlayapti va uni Go'ning o'zi tuzatishi kerak"
-      - "report va memmove bir xil funksiya, ustunlar faqat formatda farq qiladi"
-      - "report deyarli o'zi hisoblamaydi, vaqt u chaqirgan funksiyalarda ketadi; memmove esa bevosita ko'p CPU yeydi, sabab uni chaqirayotganlarda (peek/list bilan) qidiriladi"
+      - "`report` ichidagi tsiklning o'z kodi sekin, shuning uchun aynan uni qayta yozish kerak"
+      - "`memmove` runtime'dagi xato tufayli sekin ishlayapti, uni kodingizdan tuzatib bo'lmaydi"
+      - "`report` va `memmove` aslida bitta inline kod, flat va cum faqat ko'rsatish formati"
+      - "`report` vaqtni chaqiruvlarga uzatadi, `memmove` esa o'zi CPU yeydi"
     answer: 3
     explain: "flat - funksiyaning o'z kodida, cum - u chaqirgan funksiyalar bilan birga sarflangan vaqt. Katta cum va kichik flat funksiya vaqtni boshqalarga 'uzatadi'. Haqiqiy sabab flat yuqori turgan joyda emas, uni chaqirgan zanjirda: bu yerda `out += ...` har safar satrni qayta nusxalaydi."
   - q: "Handler 200 ms davomida PostgreSQL javobini kutdi, CPU'ni deyarli ishlatmadi. CPU profil bu kutishni qanday ko'rsatadi?"
     options:
-      - "Kutish qismi ham namunalarga kiradi, chunki goroutine tirik"
-      - "Ko'rsatmaydi: CPU profil faqat CPU faol sarflangan vaqtni namuna qiladi, kutish uchun trace yoki block/mutex profil kerak"
-      - "Faqat network poller stack'larida ko'rinadi"
-      - "Faqat -seconds 30 dan katta qiymat berilganda ko'rinadi"
+      - "Kutish ham namunalarga kiradi, chunki CPU profil barcha tirik goroutine'larni sanaydi"
+      - "Ko'rsatmaydi: u faqat CPU faol sarflangan vaqtni namuna qiladi, kutishni trace ko'rsatadi"
+      - "Kutish `runtime.netpoll` funksiyasining flat vaqti sifatida 200 ms bo'lib ko'rinadi"
+      - "Kutish faqat profil 30 soniyadan uzun olinganda handler stack'ida ko'rina boshlaydi"
     answer: 1
     explain: "Diagnostika hujjati CPU profilni 'dastur CPU tsikllarini faol sarflayotgan vaqt, uyqu yoki I/O kutishdan farqli o'laroq' deb ta'riflaydi. Kutishni ko'rish uchun execution trace (66-dars) yoki block/mutex profillari (65-dars) kerak."
   - q: "Servis `import _ \"net/http/pprof\"` qiladi va tashqi portda `http.ListenAndServe(\":8080\", nil)` ishga tushiradi. Nima bo'ladi?"
     options:
-      - "pprof faqat localhost'dan javob beradi"
-      - "Hech narsa, chunki `nil` handler pprof yo'llarini o'z ichiga olmaydi"
-      - "/debug/pprof/ yo'llari DefaultServeMux'da ro'yxatdan o'tadi va tashqi portda ochiq bo'ladi"
-      - "Servis kompilyatsiya bo'lmaydi: bo'sh import faqat testlarda ruxsat etilgan"
+      - "pprof yo'llari ro'yxatdan o'tadi, lekin paket faqat localhost so'rovlariga javob beradi"
+      - "Hech narsa ochilmaydi, chunki `nil` handler pprof yo'llarini o'z ichiga olmaydi"
+      - "/debug/pprof/ yo'llari DefaultServeMux orqali tashqi portda hammaga ochiq qoladi"
+      - "Servis kompilyatsiya bo'lmaydi, chunki bo'sh import faqat test fayllarida ruxsat etilgan"
     answer: 2
     explain: "Paket faqat yon ta'siri uchun import qilinadi: u o'z handler'larini DefaultServeMux'ga qo'shadi. nil handler bilan ListenAndServe aynan DefaultServeMux'dan foydalanadi, demak profil endpoint'i hammaga ochiladi. Yechim: alohida mux va faqat ichki interfeysdagi port."
   - q: "30 soniyalik CPU profilni ochdingiz: `Duration: 30s, Total samples = 90ms`. Eng to'g'ri harakat qaysi?"
     options:
-      - "Eng ko'p flat'li funksiyani darhol optimallashtirish"
-      - "Bu profil xulosa uchun yetarli emas: dastur deyarli bo'sh turgan. Yuklama ostida yoki yuklama testi bilan qayta olish kerak"
-      - "Profilni 10 marta bir-biriga ulash, shunda namunalar ko'payadi"
-      - "-nodecount ni oshirish"
+      - "Eng katta flat vaqtli funksiyani darhol optimallashtirishga kirishish"
+      - "Yetarli emas, dastur deyarli bo'sh turgan: profilni yuklama ostida qayta olish"
+      - "Shu profilni 10 marta birlashtirib, namunalar sonini o'n baravar ko'paytirish"
+      - "`-nodecount` qiymatini oshirib, yashirin qolgan funksiyalardan xulosa chiqarish"
     answer: 1
     explain: "CPU profil standart 100 Hz chastotada namuna oladi, ya'ni 30 soniyada bitta to'liq band yadro 3000 ga yaqin namuna beradi. 90 ms bu atigi bir necha namuna: dastur o'sha vaqtda deyarli ish qilmagan. Bunday profildagi tartib shovqin. Dastur ish bilan band paytda olingan profil kerak."
   - q: "`go tool pprof -base eski.pprof yangi.pprof` nima beradi?"
     options:
-      - "Yangi profil ostiga eski profilning stack'larini qo'shadi"
-      - "Ikki profilni bitta fayl qilib birlashtiradi"
-      - "Profillarni solishtirmaydi, faqat ikkinchisini ochadi"
-      - "Yangi profildan eski profilni ayiradi: manfiy qiymatlar yo'qolgan sarf, musbatlar yangi sarf"
+      - "Eski profilning stack'larini yangi profil ustiga qo'shib, umumiy sarfni ko'rsatadi"
+      - "Ikkala profilni birlashtirib, keyingi PGO build uchun bitta yangi faylga yozadi"
+      - "Eski profilni asosiy deb ochadi, yangisidan esa faqat funksiya nomlarini oladi"
+      - "Yangi profildan eskisini ayiradi: manfiy qiymat kamaygan, musbat qiymat oshgan sarf"
     answer: 3
     explain: "-base ko'rsatilgan profilni ayirish uchun asos qiladi. Lokal tajribada memmove -750ms ko'rsatdi, ya'ni o'zgarishdan keyin shuncha CPU vaqti kamaygan. Birlashtirish uchun profillar bir nechta fayl sifatida beriladi va -proto bilan saqlanadi (PGO, 69-dars)."
   - q: "Handler'lar `pprof.Do(ctx, pprof.Labels(\"endpoint\", ep), fn)` ichida ishlaydi. Bu qanday foyda beradi?"
     options:
-      - "CPU namunalari endpoint yorlig'i bilan belgilanadi va `-tagfocus` yoki `-tags` bilan endpoint bo'yicha ajratib ko'riladi"
-      - "Handler tezroq ishlaydi, chunki scheduler unga ustuvorlik beradi"
-      - "Goroutine'lar ro'yxati avtomatik log'ga yoziladi"
-      - "Profil endpoint'ga tegishli bo'lmagan namunalarni o'chirib tashlaydi"
+      - "CPU namunalari endpoint yorlig'ini oladi va `-tagfocus` bilan ajratiladi"
+      - "Yorliqli handler'larga scheduler yuqori ustuvorlik beradi va ular tezroq tugaydi"
+      - "Har bir so'rov uchun goroutine'lar ro'yxati endpoint nomi bilan log'ga yozib boriladi"
+      - "Profil faqat yorliqli namunalarni saqlab, qolgan barcha stack'larni o'chirib tashlaydi"
     answer: 0
     explain: "Label'lar profil namunalariga biriktiriladi. Lokal tajribada `-tags` ikki endpoint orasida CPU taqsimotini (85% va 15%) ko'rsatdi, `-tagfocus=endpoint=/health` esa faqat shu endpoint stack'larini qoldirdi. Scheduler'ga ta'sir qilmaydi."
   - q: "Profil `runtime.mallocgc`, `runtime.gcBgMarkWorker` va `runtime.memmove` ni yuqorida ko'rsatmoqda. Birinchi gumon qayerga tushadi?"
     options:
-      - "Compiler xatosi"
-      - "Tarmoq kutubxonasi"
-      - "Allocation va nusxalash: kodda ko'p vaqtinchalik obyekt yoki katta ma'lumotni qayta nusxalash bor"
-      - "Scheduler sozlamasi"
+      - "Compiler xatosi: generatsiya qilingan kod runtime funksiyalarini ortiqcha chaqiryapti"
+      - "Tarmoq kutubxonasi: vaqt socket o'qish va yozishdagi I/O kutishga ketyapti"
+      - "Allocation va nusxalash: vaqtinchalik obyektlar yoki katta ma'lumot ko'chirish ko'p"
+      - "Scheduler sozlamasi: GOMAXPROCS kichik bo'lgani uchun goroutine'lar navbatda"
     answer: 2
     explain: "mallocgc va GC worker allocation intensivligini, memmove ko'p nusxalashni ko'rsatadi. Kod darajasidagi sababni peek/list bilan chaqiruvchi funksiyalarda topasiz, so'ng heap/allocs profili (65-dars) bilan tasdiqlaysiz. Boshqa variantlar bunday stack'dan kelib chiqmaydi."
 task:

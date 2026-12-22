@@ -15,10 +15,10 @@
     {
       "q": "Ring da har bir tugun bitta token oladi. Tugun B o'ldi. Uning yuklamasi qayerga ketadi?",
       "options": [
-        "To'liq soat strelkasi bo'yicha keyingi bitta tugunga, u taxminan ikki baravar yuklanadi",
-        "Barcha tugunlarga teng taqsimlanadi",
-        "Yo'qoladi",
-        "Eng kam yuklangan tugunga"
+        "Keyingi bitta tugunga o'tadi, u taxminan 2 baravar yuklanadi",
+        "Barcha qolgan tugunlarga avtomatik ravishda teng taqsimlanadi",
+        "B tiklanguncha uning kalitlariga so'rovlar shunchaki yo'qoladi",
+        "Koordinator uni eng kam yuklangan tugunni topib, o'shanga beradi"
       ],
       "answer": 0,
       "why": "Vnode siz o'lgan tugunning butun yoyi bitta qo'shniga o'tadi. Vnode lar bu yuklamani ko'p tugunlarga tarqatadi."
@@ -26,10 +26,10 @@
     {
       "q": "Tugun boshiga vnode sonini 1 dan 100 ga oshirish asosan nima beradi?",
       "options": [
-        "Qidiruvni O(1) qiladi",
-        "Hot key muammosini hal qiladi",
-        "Replication factor ni oshiradi",
-        "Tugunlar orasidagi yuklama notekisligini keskin kamaytiradi (nisbiy chetlanish taxminan 1/sqrt(V) ga proporsional)"
+        "Kalit qidiruvini ring bo'ylab binary search o'rniga O(1) qiladi",
+        "Hot key yuklamasini shu kalitning 100 ta vnode'iga bo'lib beradi",
+        "Har bir kalitning replication factor'ini vnode soniga ko'paytiradi",
+        "Tugunlar orasidagi yuklama notekisligini keskin ravishda kamaytiradi"
       ],
       "answer": 3,
       "why": "Ko'p kichik yoylar yig'indisi o'rtachaga yaqinlashadi. Lekin bitta issiq kalit baribir bitta tugunda qoladi."
@@ -37,21 +37,21 @@
     {
       "q": "Cassandra hujjatiga ko'ra tugun boshiga juda ko'p token ishlatishning kamchiligi qaysi?",
       "options": [
-        "Yozish sekinlashadi",
-        "Ma'lumot siqilmaydi",
-        "Har bir token yangi qo'shni qo'shadi, ikki tugun bir vaqtda o'lganda ko'proq diapazon barcha replikalarini yo'qotishi mumkin va repair sekinlashadi",
-        "Token lar xotiraga sig'maydi"
+        "Yozish sekinlashadi: har yozuv tugunning barcha token'lariga boradi",
+        "Ma'lumot mayda diapazonlarga bo'lingani uchun uni siqib bo'lmaydi",
+        "Qo'shnilar ko'payib, ikki tugun o'lsa diapazon yo'qotish xavfi oshadi",
+        "Token jadvali xotiraga sig'may, har so'rovda diskdan o'qiladi"
       ],
       "answer": 2,
-      "why": "Ko'p token - ko'p qo'shni juftliklar. Bu mavjudlik ehtimolini pasaytiradi va butun klaster bo'yicha jarayonlarni sekinlashtiradi."
+      "why": "Har bir token yangi qo'shni qo'shadi. Ko'p qo'shni juftliklar bo'lsa, ikki tugun bir vaqtda o'lganda biror diapazon barcha replikalarini yo'qotish ehtimoli oshadi va butun klaster bo'yicha jarayonlar (masalan, repair) sekinlashadi."
     },
     {
       "q": "Rendezvous (HRW) hashing ning asosiy kamchiligi qaysi?",
       "options": [
-        "Tugun o'lganda hamma kalit ko'chadi",
-        "Har bir qidiruv barcha N tugun uchun hash hisoblaydi, ya'ni O(N)",
-        "Ring va vnode talab qiladi",
-        "Faqat ketma-ket raqamlangan bucket lar bilan ishlaydi"
+        "Tugun o'lganda deyarli barcha kalitlar boshqa tugunlarga ko'chadi",
+        "Har bir qidiruvda barcha N ta tugun uchun hash hisoblanadi, ya'ni O(N)",
+        "Ishlashi uchun alohida ring va ko'p sonli vnode saqlash talab qiladi",
+        "U faqat ketma-ket raqamlangan bucket lar bilan ishlay oladi"
       ],
       "answer": 1,
       "why": "HRW har bir tugun bilan score hisoblab eng kattasini oladi. O'nlab tugunda muammo emas, minglab tugunda sezilarli."
@@ -70,10 +70,10 @@
     {
       "q": "Video cache da consistent hashing ishlatiladi, lekin mashhur bitta video bitta serverni to'ldiryapti. Qaysi yondashuv to'g'ridan-to'g'ri yordam beradi?",
       "options": [
-        "Vnode sonini oshirish",
-        "mod N ga o'tish",
-        "Replication factor ni kamaytirish",
-        "Consistent hashing with bounded loads: server sig'imi o'rtacha x (1 + epsilon) dan oshsa, so'rov ring bo'yicha keyingi serverga"
+        "Vnode sonini oshirish: mashhur video ko'p serverga bo'linib ketadi",
+        "`hash mod N` ga o'tish: kalitlar serverlarga bir tekis taqsimlanadi",
+        "Replication factor'ni kamaytirish: serverda kamroq nusxa saqlanadi",
+        "Bounded loads: server limitdan oshsa, so'rov ringdagi keyingisiga o'tadi"
       ],
       "answer": 3,
       "why": "Bounded loads yuklamani cheklaydi, kalit taqsimotini emas. Vimeo HAProxy da shu algoritm bilan cache o'tkazuvchanligini deyarli 8 baravar kamaytirgan."
@@ -81,32 +81,32 @@
     {
       "q": "Cache klasteri: 50 000 o'qish/s, hit 99%, baza 2 000/s ko'taradi. Ring + vnode bilan 11-tugun qo'shilib, taxminan 9% kalit ko'chdi. Baza nimani ko'radi?",
       "options": [
-        "Hech qanday o'zgarish",
-        "Taxminan 45 000/s",
-        "Taxminan 500/s dan taxminan 5 000/s gacha, sig'imdan oshadi, shuning uchun yangi tugunni bosqichma-bosqich qo'shish yoki isitish kerak",
-        "Taxminan 1 000/s"
+        "Deyarli o'zgarish yo'q: ring tufayli ko'chgan kalitlar ham hit beradi",
+        "Taxminan 45 000/s: yangi tugun qo'shilganda deyarli butun cache sovib qoladi",
+        "Taxminan 500/s dan 5 000/s ga chiqadi, ya'ni sig'imdan ancha oshib ketadi",
+        "Taxminan 1 000/s: yuklama 2 baravar oshadi, baza buni bemalol ko'taradi"
       ],
       "answer": 2,
-      "why": "Hit ratio taxminan 90% ga tushadi: 50 000 x 0.1 = 5 000/s. Consistent hashing ko'chishni kamaytiradi, lekin nolga emas."
+      "why": "Hit ratio taxminan 90% ga tushadi: 50 000 x 0.1 = 5 000/s. Consistent hashing ko'chishni kamaytiradi, lekin nolga emas, shuning uchun yangi tugunni bosqichma-bosqich qo'shish yoki oldindan isitish kerak."
     },
     {
       "q": "Dynamo nega oxir-oqibat tasodifiy tokenlar o'rniga hash maydonini Q ta teng partition ga bo'lib, tugunlarga Q/S tadan berish strategiyasini tanlagan?",
       "options": [
-        "U tezroq hash hisoblaydi",
-        "Eng yaxshi yuklama taqsimoti, ancha kichik a'zolik metama'lumoti, partition lar butunligicha ko'chadi va arxivlash oddiy",
-        "U consistent hashing ni talab qilmaydi",
-        "U replikatsiyani o'chiradi"
+        "Fixed partition hash'ni tasodifiy token'larga qaraganda ancha tez hisoblaydi",
+        "Yuklama tekisroq, a'zolik metama'lumoti kichik, partition'lar butunicha ko'chadi",
+        "Teng partition'lar consistent hashing va ring'dan butunlay voz kechish imkonini beradi",
+        "Teng partition'larda replikatsiya kerak bo'lmaydi, har biri bitta tugunda saqlanadi"
       ],
       "answer": 1,
-      "why": "Tasodifiy tokenlar bilan bootstrapping yuqori mavsumda deyarli bir kun olgan. Fixed partition lar bu muammolarni hal qilgan."
+      "why": "Tasodifiy tokenlar bilan bootstrapping yuqori mavsumda deyarli bir kun olgan. Q/S strategiyasida yuklama taqsimoti eng yaxshi, a'zolik metama'lumoti ancha kichik, partition butunicha ko'chadi va arxivlash oddiy."
     },
     {
       "q": "Ikki API server ring ning turli versiyasini ko'rmoqda (biri yangi tugunni biladi, ikkinchisi yo'q). Qanday xavf?",
       "options": [
-        "Bir kalit ikki turli tugunga yozilishi va o'qilishi mumkin, eskirgan yoki yo'qolgan ma'lumot paydo bo'ladi",
-        "Hech qanday, consistent hashing buni avtomatik hal qiladi",
-        "Faqat latency oshadi",
-        "Ring o'zini qayta quradi"
+        "Bir kalit ikki tugunda yozilib o'qilishi mumkin: eskirgan ma'lumot",
+        "Xavf yo'q: consistent hashing turli ring versiyalarini moslaydi",
+        "Faqat latency oshadi: har so'rov ikkala tugundan ham o'qiladi",
+        "Ring o'zini qayta quradi va ikkala server darhol kelishib oladi"
       ],
       "answer": 0,
       "why": "Kalit -> tugun moslashuvi ring ga bog'liq. A'zolik ro'yxati barcha mijozlarga izchil tarqatilishi kerak."

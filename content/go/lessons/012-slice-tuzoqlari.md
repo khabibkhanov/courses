@@ -22,18 +22,18 @@ quiz:
     explain: "h ning cap'i 4, len'i 2. append yangi massiv ajratmaydi va buf ning 2-indeksiga 9 yozadi. buf boshqa slice sifatida o'sha massivni ko'radi, shuning uchun [1 2 9 4]."
   - q: "Ishlab chiqarish kodida o'chirish qo'lda yozilgan: s = append(s[:i], s[i+1:]...). s elementlari *Trip pointer'lari. slices.Delete(s, i, i+1) bilan nima farq qiladi?"
     options:
-      - "slices.Delete dum (yangi len dan eski len gacha) elementlarini zero value'ga o'rnatadi, qo'lda yozilganda esa o'sha joyda eski pointer qoladi va GC uni tozalay olmaydi"
-      - "Ikkalasi ham to'liq bir xil: massiv va dum o'zgarishsiz qoladi"
-      - "slices.Delete yangi massiv ajratadi, qo'lda yozilgan variant ajratmaydi"
-      - "Qo'lda yozilgan variant elementlarni tartibini buzadi, slices.Delete esa saqlaydi"
+      - "slices.Delete bo'shagan dumni nollaydi, qo'lda yozilganda eski pointer qoladi"
+      - "Farqi yo'q: ikkalasi ham elementlarni siljitadi va massiv dumini o'zgartirmay qoldiradi"
+      - "slices.Delete natija uchun yangi massiv ajratadi, qo'lda yozilgani esa joyida ishlaydi"
+      - "Qo'lda yozilgani elementlar tartibini buzadi, slices.Delete esa ularning tartibini saqlaydi"
     answer: 0
     explain: "pkg.go.dev hujjati: Delete s[len(s)-(j-i):len(s)] elementlarini nollaydi. Qo'lda siljitishda oxirgi element ikki joyda qoladi (yangi len'dan tashqarida ham), va u hanuz ob'ektni ushlab turadi. Tartib ikkalasida saqlanadi, ikkalasi ham joyida ishlaydi."
   - q: "Servis 64 MiB li kadr buferini o'qib, undan 16 baytlik sarlavhani header := buf[:16] qilib global keshga yozadi. Buferga boshqa havola yo'q. Xotira nima uchun qaytmaydi va qanday tuzatiladi?"
     options:
-      - "header ning cap'i 16 ga teng, GC buferning qolganini bo'shatadi"
-      - "buf = nil qilish yetarli, chunki header mustaqil"
-      - "header 64 MiB massivga ishora qiladi; GC massivni butunligicha ushlab turadi. Kerakli baytlarni nusxalash (slices.Clone) kerak"
-      - "Faqat header[:16:16] yozish buferni bo'shatadi"
+      - "header'ning len'i 16, GC qolganini o'zi bo'shatadi; sabab boshqa joyda"
+      - "buf = nil qilinmagan; uni nil qilish yetarli, chunki header mustaqil nusxa"
+      - "header butun 64 MiB massivni tirik ushlaydi; kerakli baytlarni nusxalash kerak"
+      - "header'ning cap'i katta; buf[:16:16] deb yozish qolgan xotirani bo'shatadi"
     answer: 2
     explain: "GC ob'ektni butunligicha kuzatadi: slice ichidagi pointer massiv ichiga ishora qilsa, butun massiv tirik. Full slice expression cap'ni kesadi, lekin pointer o'sha massivga qarab turadi. Faqat nusxa (yoki buferdan butunlay voz kechish) xotirani qaytaradi."
   - q: "s := make([]int, 6) berilgan. t := s[1:3:3] uchun len(t) va cap(t) nechta?"
@@ -59,7 +59,7 @@ quiz:
       - "return w.vals[0:len(w.vals)]"
       - "return w.vals[:cap(w.vals)]"
     answer: 1
-    explain: "Full slice expression append'ning ustidan yozishini to'sadi, lekin chaqiruvchi hanuz ichki massivning elementlariga yoza oladi. Faqat nusxa (slices.Clone yoki make+copy) massivni ajratadi. Uchinchi va to'rtinchi variantlar ichki massivni bevosita ochib beradi (to'rtinchisi hatto ishlatilmagan sig'imni ham)."
+    explain: "Full slice expression append'ning ustidan yozishini to'sadi, lekin chaqiruvchi hanuz ichki massivning elementlariga yoza oladi. Faqat nusxa (slices.Clone yoki make+copy) massivni ajratadi. `w.vals[0:len(w.vals)]` va `w.vals[:cap(w.vals)]` esa ichki massivni bevosita ochib beradi (`w.vals[:cap(w.vals)]` hatto ishlatilmagan sig'imni ham)."
 task:
   title: "Qayta ishlatiladigan bufer: ID'larni nusxalash va append'dan himoya"
   prompt: |

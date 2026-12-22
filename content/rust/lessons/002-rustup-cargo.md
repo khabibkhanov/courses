@@ -46,18 +46,18 @@ quiz:
     explain: "Cargo.lock yechilgan aniq versiyalarni saqlaydi va Cargo.toml dagi oraliqlar bo'yicha qayta yechishni to'xtatadi. Cargo Book ikkilanib qolsangiz uni repozitoriyga qo'shishni tavsiya qiladi. target/ yig'ilgan artefaktlar, uni commit qilinmaydi (cargo new yaratgan .gitignore'da /target bor)."
   - q: "Quyidagi paket tuzilmasida `cargo run` qaysi faylni ishga tushiradi? Fayllar: src/lib.rs, src/main.rs, src/bin/import.rs"
     options:
-      - "src/lib.rs: kutubxona asosiy target"
-      - "src/bin/import.rs, chunki bin/ papkasi ustuvor"
-      - "Xato bermaydi, lekin hech narsa ishga tushmaydi"
-      - "src/main.rs. src/bin/import.rs ni `cargo run --bin import` bilan ishga tushirasiz"
+      - "src/lib.rs, chunki kutubxona paketning asosiy target'i hisoblanadi"
+      - "src/bin/import.rs, chunki bin/ papkasidagi binary'lar ustuvor turadi"
+      - "src/main.rs, chunki paket nomidagi default binary doim ustun turadi"
+      - "Xato beradi: ikkita binary bor, `--bin` yoki `default-run` ko'rsatilishi kerak"
     answer: 3
-    explain: "Paketda bitta library (src/lib.rs) va bir nechta binary bo'lishi mumkin. src/main.rs paket nomidagi default binary. src/bin/ ichidagi har bir fayl alohida binary, `--bin` bilan tanlanadi (agar `src/main.rs` bo'lmasa va binary'lar bir nechta bo'lsa, `cargo run` xato beradi: `--bin` yoki `default-run` kaliti kerak)."
+    explain: "Bu paketda ikkita binary bor: src/main.rs (paket nomida) va src/bin/import.rs (`import`). src/lib.rs kutubxona, uni ishga tushirib bo'lmaydi. `default-run` kaliti bo'lmasa, `cargo run` qaysi birini tanlashni bilmaydi va 'could not determine which binary to run' xatosini beradi. `cargo run --bin import` kabi aniq ko'rsating yoki Cargo.toml'ga `default-run` yozing."
   - q: "Servisni release profilida qurish nima uchun production uchun shart, dev profilida emas?"
     options:
-      - "Dev profilida kompilyator kodni umuman optimizatsiya qilmaydi (opt-level = 0) va debug-assertions/overflow-checks yoqilgan: binary katta va sekin"
-      - "Dev profili standart kutubxonani bog'lamaydi"
-      - "Release profilida xotira xavfsizligi tekshiruvlari o'chiriladi, shuning uchun u xavfliroq, lekin tezroq"
-      - "Dev profilida faqat bitta thread ishlaydi"
+      - "Dev profilida optimizatsiya yo'q (opt-level = 0): binary sekin"
+      - "Dev profilida standart kutubxona bog'lanmaydi, binary serverda ishlamaydi"
+      - "Release profilida xotira xavfsizligi tekshiruvlari o'chadi va kod tezlashadi"
+      - "Dev profilida qurilgan dastur faqat bitta thread'da ishlay oladi"
     answer: 0
     explain: "Default dev: opt-level 0, debug-assertions va overflow-checks yoqilgan, debug ma'lumotlari to'liq. Release: opt-level 3, ular o'chirilgan. Xotira xavfsizligi (borrow checker) kompilyatsiya vaqtida tekshiriladi va profilga bog'liq emas. Thread'lar soniga profil ta'sir qilmaydi."
 task:
@@ -296,7 +296,7 @@ fleet/
 └── benches/            benchmark'lar
 ```
 
-`src/main.rs` bor bo'lsa `cargo run` shuni ishga tushiradi, `src/bin/import.rs` ni esa `cargo run --bin import` bilan. Real servisda `lib.rs` ichida mantiq, `main.rs` ichida esa faqat ishga tushirish kodi bo'ladi: bunday bo'lganda mantiqni testlash va qayta ishlatish osonroq. Keyingi bo'limdagi misol aynan shunday.
+Binary bitta bo'lsa, `cargo run` shuni ishga tushiradi. `src/main.rs` yonida `src/bin/import.rs` ham bo'lsa, tanlashni o'zingiz aytasiz: `cargo run --bin import` yoki Cargo.toml'dagi `default-run`; aks holda cargo xato beradi. Real servisda `lib.rs` ichida mantiq, `main.rs` ichida esa faqat ishga tushirish kodi bo'ladi: bunday bo'lganda mantiqni testlash va qayta ishlatish osonroq. Keyingi bo'limdagi misol aynan shunday.
 
 ### dev va release profillari
 

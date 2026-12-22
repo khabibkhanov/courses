@@ -1,0 +1,90 @@
+- term: zone
+  aliases: [zona]
+  uz: "DNS nomlar daraxtining bitta server to'plami javob beradigan bog'langan qismi. Zona o'z nomlari ma'lumotini, apex'dagi SOA va NS yozuvlarini va quyi zonalarga delegation yozuvlarini saqlaydi."
+  course: networking
+  lesson: 64
+- term: zone cut
+  aliases: [zona kesimi]
+  uz: "Ota zona bilan bola zona o'rtasidagi chegara: ota zonada bola nomi uchun NS yozuvlari turgan joy. Kesimdan pastdagi nomlar uchun ota zona serveri authoritative emas."
+  course: networking
+  lesson: 64
+- term: delegation
+  aliases: [delegation'lar]
+  uz: "Ota zonada bola zona nomi uchun NS yozuvlarini qo'yish: shu nom ostidagi hamma narsa boshqa server to'plamiga topshiriladi. Bola zonaning apex'ida ham xuddi shu NS'lar turadi."
+  course: networking
+  lesson: 64
+- term: glue record
+  aliases: [glue]
+  uz: "Delegation qilingan zonaning ichidagi NS nomining manzil yozuvi (A yoki AAAA), ota zona uni referral bilan birga beradi. Glue bo'lmasa, resolver NS manzilini topish uchun shu zonaning o'ziga murojaat qilishga majbur bo'lardi."
+  course: networking
+  lesson: 64
+- term: authoritative server
+  aliases: [authoritative]
+  uz: "Zonaning ma'lumotini o'zida saqlaydigan va uning uchun javob beradigan DNS serveri. Javobda AA bayrog'ini qo'yadi; o'z zonasidan tashqari nomlar uchun faqat referral beradi yoki rad etadi."
+  course: networking
+  lesson: 64
+- term: root zone
+  aliases: [root]
+  uz: "DNS daraxtining eng yuqori zonasi, nomi bo'sh label. U faqat yuqori daraja domenlar (TLD) uchun NS va glue yozuvlarini saqlaydi."
+  course: networking
+  lesson: 64
+- term: TLD
+  aliases: [top-level domain, TLD'lar]
+  uz: "Root zonadan bir daraja pastdagi domen: com, org, uz kabi. Har TLD'ning o'z zonasi va authoritative serverlari bor, ular o'z ostidagi zonalarga delegation beradi."
+  course: networking
+  lesson: 64
+- term: FQDN
+  aliases: [fully qualified domain name]
+  uz: "Root'gacha to'liq yozilgan domen nomi, oxirida nuqta bilan: app.eu.example.com. Oxirgi nuqta nom nisbiy emas, to'liq ekanini bildiradi."
+  course: networking
+  lesson: 64
+- term: root hints
+  aliases: []
+  uz: "Rekursiv resolver ichiga yoki konfiguratsiyasiga yozilgan root serverlar nomlari va manzillari ro'yxati. U DNS ma'lumoti emas, resolve boshlanadigan nuqta."
+  course: networking
+  lesson: 64
+- term: NXDOMAIN
+  aliases: [name error]
+  uz: "RCODE 3: so'ralgan nom mavjud emas. Faqat authoritative serverdan ma'noli; javobda authority bo'limida zonaning SOA yozuvi keladi."
+  course: networking
+  lesson: 64
+- term: resource record
+  aliases: [RR, resource record'lar]
+  uz: "DNS ma'lumotining birligi: nom, tur, class, TTL va turga bog'liq ma'lumot (RDATA). Xabarda har yozuv RDLENGTH bilan uzunligini bildiradi."
+  course: networking
+  lesson: 65
+- term: name compression
+  aliases: [siqish ko'rsatkichi]
+  uz: "DNS xabarida takrorlanuvchi nom oxirini xabarning oldingi joyiga 14 bitli ko'rsatkich (11 bilan boshlanadigan 2 bayt) bilan almashtirish. Xabar hajmini kamaytiradi, parser esa aylanma ko'rsatkichlardan himoyalanishi kerak."
+  course: networking
+  lesson: 65
+- term: EDNS(0)
+  aliases: [EDNS, OPT]
+  uz: "DNS'ning kengaytma mexanizmi: additional bo'limiga OPT yozuvi qo'shiladi. U yuboruvchining UDP o'lchamini, DO bayrog'ini va qo'shimcha variantlarni (masalan COOKIE) tashiydi."
+  course: networking
+  lesson: 65
+- term: stub resolver
+  aliases: [stub]
+  uz: "Ilova yoki operatsion tizimdagi kichik resolver qismi: o'zi resolve qilmaydi, sozlangan rekursiv resolverga RD=1 bilan so'rov yuboradi va tayyor javob kutadi."
+  course: networking
+  lesson: 66
+- term: recursive resolver
+  aliases: [rekursiv resolver]
+  uz: "Stub nomidan resolve'ni oxirigacha bajaradigan server: root'dan boshlab authoritative serverlargacha iterativ yuradi, natijani keshlaydi va javobga RA bayrog'ini qo'yadi."
+  course: networking
+  lesson: 66
+- term: referral
+  aliases: [referral'lar]
+  uz: "Authoritative server o'zi javob bera olmaganda beradigan yo'naltirish: authority bo'limida quyi zonaning NS yozuvlari, additional'da glue manzillari, AA bayrog'i yo'q."
+  course: networking
+  lesson: 66
+- term: forwarder
+  aliases: []
+  uz: "O'zi iterativ yurmasdan, so'rovni yuqoridagi resolverga uzatadigan DNS serveri. Ko'pincha stub va to'liq resolver orasida turadi."
+  course: networking
+  lesson: 66
+- term: QNAME minimisation
+  aliases: [QNAME minimization]
+  uz: "Resolver yuqori serverlarga so'ralgan nomning faqat keyingi qadam uchun zarur label'larini yuboradigan usul (RFC 9156): root'ga to'liq nom o'rniga faqat TLD ko'rsatiladi."
+  course: networking
+  lesson: 66

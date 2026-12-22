@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "Go 1.26 release notes `ReverseProxy.Director` ni eskirgan deb e'lon qildi. Sababi nima?"
     options:
-      - "Director sekin ishlaydi"
-      - "Director faqat HTTP/1 da ishlaydi"
-      - "Zararli mijoz Director qo'shgan sarlavhalarni hop-by-hop deb belgilab olib tashlata oladi, va bu muammoni Director API doirasida hal qilib bo'lmaydi; Go 1.20 da Rewrite qo'shilgan"
-      - "Director goroutine leak keltirib chiqaradi"
+      - "Director har so'rovda butun request'ni nusxalab, proksini sezilarli sekinlatadi"
+      - "Director HTTP/1 so'rovlariga mo'ljallangan va HTTP/2 upstream bilan ishlamaydi"
+      - "Mijoz Director qo'shgan sarlavhani hop-by-hop qilib o'chirtira oladi"
+      - "Director alohida goroutine'da ishlagani uchun sarlavhalarda data race chiqaradi"
     answer: 2
     explain: "Release notes aynan shuni yozadi: hop-by-hop sarlavhalar Director qaytgandan keyin olib tashlanadi va mijoz `Connection` sarlavhasi orqali Director qo'shgan sarlavhani nomlab, uni yo'qotishi mumkin. Rewrite'da hop-by-hop sarlavhalar Rewrite chaqirilishidan oldin olib tashlanadi, shuning uchun uning o'zgarishlari saqlanadi."
   - q: "Gateway `/telemetry` prefiksini `http.StripPrefix` bilan olib tashlab, so'rovni `ReverseProxy` ga beradi, `Rewrite` ichida `r.SetURL(target)` (target yo'li bo'sh). Mijoz `/telemetry/v1/points` ga so'rov yubordi. Upstream qaysi yo'lni ko'radi?"
@@ -30,34 +30,34 @@ quiz:
     explain: "StripPrefix prefiksni yo'ldan olib tashlaydi (`/v1/points`), SetURL esa target yo'lini (bo'sh) kiruvchi yo'l oldiga qo'shadi. Natija `/v1/points`. Target yo'li `/base` bo'lsa, upstream `/base/v1/points` ko'rardi."
   - q: "Upstream 300 ms ichida javob sarlavhasini yubormadi. `Transport.ResponseHeaderTimeout` 300 ms edi. Gateway nima qaytarishi to'g'ri?"
     options:
-      - "502 Bad Gateway, chunki upstream ulanishi uzildi"
-      - "200 OK bo'sh tana bilan"
-      - "429 Too Many Requests"
-      - "504 Gateway Timeout, chunki xato timeout turiga kiradi (net.Error.Timeout() true yoki DeadlineExceeded)"
+      - "502 Bad Gateway: upstream ulanishni rad etgan hisoblanadi"
+      - "503 Service Unavailable: gateway yuklamadan band bo'lgan"
+      - "408 Request Timeout: mijoz so'rovni vaqtida yubormagan"
+      - "504 Gateway Timeout: upstream javobi belgilangan vaqtda kelmadi"
     answer: 3
     explain: "Timeout upstream javob bermagani bilan bog'liq, shuning uchun 504. Ulanish rad etilgan (port yopiq) holat esa 502. Namunadagi ErrorHandler `errors.Is(err, context.DeadlineExceeded)` yoki `net.Error.Timeout()` bilan ajratadi."
   - q: "`http.Transport` da `MaxIdleConnsPerHost` nol qoldirildi. Gateway bir upstream'ga bir vaqtda 50 so'rov yuboradi. Qanday oqibat kutiladi?"
     options:
-      - "Default qiymat DefaultMaxIdleConnsPerHost = 2: so'rovlar tugagach faqat 2 ta ulanish idle saqlanadi, qolganlari yopiladi va keyingi to'lqinda qayta ochiladi (yangi TCP/TLS qo'l siqish)"
-      - "Cheksiz ulanish saqlanadi"
-      - "50 ta ulanish doim ochiq turadi"
-      - "Ulanishlar umuman qayta ishlatilmaydi"
+      - "Default 2 ta idle ulanish qoladi, qolgani yopilib, qayta ochiladi"
+      - "Nol cheklovsiz degani: 50 ta ulanishning hammasi idle saqlanadi"
+      - "Nol bo'lsa bir upstream'ga 2 ta ulanish ochiladi, qolgan 48 tasi kutadi"
+      - "Nol keep-alive'ni o'chiradi: ulanish umuman qayta ishlatilmaydi"
     answer: 0
     explain: "Hujjatga ko'ra nol qiymat DefaultMaxIdleConnsPerHost (2) ni beradi. Gateway kabi bitta upstream'ga ko'p parallel so'rov yuboradigan kod uchun bu ulanishlarni muntazam yopish va qayta ochishga olib keladi. Qiymatni parallellikka qarab oshirish kerak."
   - q: "Auth middleware API kalitni tekshirib, mijoz identifikatorini kontekstga qo'yadi. Nima uchun Rewrite ichida avval `r.Out.Header.Del(\"X-Client-ID\")`, keyin qiymatni qo'yadi?"
     options:
-      - "Del bo'lmasa sarlavha ikki marta yuboriladi"
-      - "Mijoz o'zi `X-Client-ID: admin` yuborishi mumkin; gateway ishonchsiz tashqi qiymatni o'chirib, faqat o'zi aniqlagan identifikatorni qo'yishi kerak"
-      - "Header.Set avvalgi qiymatni o'chirmaydi"
-      - "Go sarlavhalarni avtomatik nusxalamaydi"
+      - "Del'siz `Set` eskisiga qo'shib, sarlavhani ikki marta yuboradi"
+      - "Mijozning soxta `X-Client-ID` qiymati upstream'ga o'tmasligi uchun"
+      - "`Set` mavjud sarlavha ustiga yozmaydi, shuning uchun avval o'chiriladi"
+      - "`r.Out` sarlavhalari bo'sh bo'ladi, `Del` esa map'ni tayyorlab beradi"
     answer: 1
     explain: "Ishonch chegarasi gateway'da: upstream `X-Client-ID` ga ishonadi, shuning uchun uni faqat gateway qo'ya olishi kerak. Set avvalgi qiymatni almashtiradi, lekin Del niyatni aniq ko'rsatadi va identifikator bo'lmagan holatda (`id == \"\"`) soxta qiymat o'tib ketmaydi. Namunada mijoz `admin` yuborgani `client-17` ga almashgan."
   - q: "Token bucket limiter: tezlik 1 token/soniya, burst 3. Bir klient ketma-ket 3 so'rov yubordi (hammasi o'tdi), 4-si rad etildi. 2 soniya o'tgach yana yubordi. Natija?"
     options:
-      - "Yana rad etiladi, chunki bucket to'ldirilmaydi"
-      - "Barcha tokenlar qaytadi, 3 ta so'rov o'tadi"
-      - "Faqat 1 ta so'rov o'tadi, chunki oxirgi rad etish vaqtidan sanaladi"
-      - "2 token qaytadi (2 soniya x 1 token), ya'ni ikkita so'rov o'tadi, uchinchisi rad etiladi"
+      - "Yana rad etiladi: bo'shagan bucket oyna tugamaguncha to'lmaydi"
+      - "Bucket to'liq tiklanadi va ketma-ket uchta so'rov bemalol o'tadi"
+      - "Bittasi o'tadi: vaqt oxirgi rad etilgan so'rovdan boshlab sanaladi"
+      - "2 token to'ladi: ikkitasi o'tib, uchinchisi rad etiladi"
     answer: 3
     explain: "Bucket vaqt o'tishi bilan `rate` tezlikda to'ladi, `burst` bilan chegaralanadi. 2 soniyada 2 token qo'shiladi. Namunada 'soxta soat' 2 soniya ilgarilab, keyingi so'rov o'tdi. Bucket'larning har klient uchun saqlanishi esa xotirani o'stiradi: eskirgan yozuvlarni tozalash kerak."
 task:

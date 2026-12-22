@@ -4,6 +4,18 @@
 // cheksiz sikl esa vaqt tugaganda worker'ni to'xtatish bilan uziladi.
 
 import type { RunLang } from "@/lib/playground";
+import { splitSql } from "@/lib/sql-split";
+import { pgBundles } from "@/lib/pg-extensions";
+
+// Laboratoriya tillari: o'quvchi kodidan oldin shu kutubxona turadi.
+// Kutubxona matni katta, shuning uchun faqat shu tildagi blok ishga tushganda yuklanadi (playground chunk'iga kirmaydi).
+const LAB_PRELUDE: Partial<Record<RunLang, () => Promise<string>>> = {
+  net: () => import("@/lib/netlab/prelude.generated").then((m) => m.NET_PRELUDE),
+  os: () => import("@/lib/oslab/prelude.generated").then((m) => m.OS_PRELUDE),
+  ops: () => import("@/lib/opslab/prelude.generated").then((m) => m.OPS_PRELUDE),
+  pt: () => import("@/lib/ptlab/prelude.generated").then((m) => m.PT_PRELUDE),
+  soc: () => import("@/lib/soclab/prelude.generated").then((m) => m.SOC_PRELUDE),
+};
 
 export type { RunLang };
 export type Output =
@@ -16,12 +28,20 @@ export type Output =
 // "full" tarqatma: npm paketida qo'shimcha paketlar (micropip, sqlite3, numpy...) wheel fayllari yo'q.
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/";
 const SQLJS = "https://cdn.jsdelivr.net/npm/sql.js@1.15.2/dist/";
+// PGlite: WASM'ga kompilyatsiya qilingan haqiqiy PostgreSQL (19.0). Contrib extension'lar alohida tar.gz bo'lib yuklanadi.
+const PGLITE = "https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.6.3/dist/";
 
 export const LANG_LABEL: Record<RunLang, string> = {
   python: "Python",
   sql: "SQL (SQLite)",
+  pg: "PostgreSQL 19",
   js: "JavaScript",
   ts: "TypeScript",
+  net: "TypeScript + net",
+  os: "TypeScript + os",
+  ops: "TypeScript + ops",
+  pt: "TypeScript + pt",
+  soc: "TypeScript + soc",
   c: "C",
   html: "HTML",
   go: "Go",
@@ -30,6 +50,12 @@ export const LANG_LABEL: Record<RunLang, string> = {
 /** Til haqida qisqa eslatma (sarlavhada). */
 export const LANG_NOTE: Partial<Record<RunLang, string>> = {
   c: "32-bit muhit: pointer va long 4 bayt (odatiy 64-bit kompyuterda 8 bayt)",
+  pg: "Brauzerdagi haqiqiy PostgreSQL 19 (PGlite): har ishga tushirishda yangi, bo'sh baza; bitta sessiya",
+  net: "Brauzerdagi tarmoq laboratoriyasi: `net` kutubxonasi (paketlarni o'qish va deterministik tarmoq simulyatori)",
+  os: "Brauzerdagi OS laboratoriyasi: `os` kutubxonasi (kernel, scheduler, xotira va fayl tizimining deterministik modellari)",
+  ops: "Brauzerdagi DevOps laboratoriyasi: `ops` kutubxonasi (image, CI, Kubernetes, Terraform va monitoring'ning deterministik modellari)",
+  pt: "Brauzerdagi pentest laboratoriyasi: `pt` kutubxonasi (o'ylab topilgan Avtopark MChJ tarmog'ining modeli; haqiqiy tarmoqqa chiqmaydi)",
+  soc: "Brauzerdagi SOC laboratoriyasi: `soc` kutubxonasi (Avtopark MChJ'ning sintetik loglari, qidiruv va aniqlash modellari; haqiqiy tizimga ulanmaydi)",
   go: "Kod rasmiy Go Playground'ga (go.dev, Google) yuboriladi va u yerda ishlaydi",
   rust: "Kod rasmiy Rust Playground'ga (play.rust-lang.org) yuboriladi va u yerda ishlaydi (stable, edition 2024, debug)",
 };
@@ -37,15 +63,21 @@ export const LANG_NOTE: Partial<Record<RunLang, string>> = {
 export const LOADING_LABEL: Record<RunLang, string> = {
   python: "Python runtime",
   sql: "SQLite",
+  pg: "PostgreSQL (PGlite, ~10 MB)",
   js: "JavaScript",
   ts: "TypeScript",
+  net: "Tarmoq laboratoriyasi",
+  os: "OS laboratoriyasi",
+  ops: "DevOps laboratoriyasi",
+  pt: "Pentest laboratoriyasi",
+  soc: "SOC laboratoriyasi",
   c: "C kompilyatori (clang, ~23 MB)",
   html: "Sahifa",
   go: "Go Playground",
   rust: "Rust Playground",
 };
 // C: vaqt kompilyatsiyani ham o'z ichiga oladi. HTML iframe'da ishlaydi, chegarasi playground.tsx da.
-const LIMIT_MS: Record<Exclude<RunLang, "html">, number> = { python: 15000, sql: 5000, js: 5000, ts: 5000, c: 10000, go: 20000, rust: 30000 };
+const LIMIT_MS: Record<Exclude<RunLang, "html">, number> = { python: 15000, sql: 5000, pg: 20000, js: 5000, ts: 5000, net: 5000, os: 5000, ops: 5000, pt: 5000, soc: 5000, c: 10000, go: 20000, rust: 30000 };
 
 // console.log formati (worker va HTML ko'prigi uchun bitta): primitivlar String() bilan (NaN, undefined, 10n),
 // obyektlar JSON ko'rinishida (BigInt ichida bo'lsa ham).
@@ -70,7 +102,11 @@ const check = (name, fn) => pending.push((async () => {
 // Kutilayotgan setTimeout'lar: kod tugagach ham ular bajarilib bo'lguncha natija yopilmaydi (vaqt chegarasi baribir bor).
 const live = new Set();
 let idle = () => {};
-const report = (err) => postMessage({ type: "out", out: { kind: "err", text: String((err && err.stack) || err) } });
+// net, os, ops, pt va soc bloklarida o'quvchi kodidan oldin kutubxona turadi: stack'dagi satr raqamlari o'quvchi kodiga qaytariladi
+// (new Function sarlavhasi va async o'ram 3 satr qo'shadi).
+let lineOffset = 0;
+const fixLines = (t) => lineOffset ? t.replace(/<anonymous>:(\\d+):(\\d+)/g, (m, l, c) => { const n = +l - 3 - lineOffset; return n > 0 ? "satr " + n + ":" + c : "laboratoriya kutubxonasi"; }) : t;
+const report = (err) => postMessage({ type: "out", out: { kind: "err", text: fixLines(String((err && err.stack) || err)) } });
 const nativeSet = setTimeout.bind(self), nativeClear = clearTimeout.bind(self);
 self.setTimeout = (fn, ms, ...args) => {
   const id = nativeSet(() => {
@@ -84,6 +120,7 @@ self.setTimeout = (fn, ms, ...args) => {
 self.clearTimeout = (id) => { live.delete(id); nativeClear(id); if (!live.size) idle(); };
 self.addEventListener("unhandledrejection", (e) => report("Ushlanmagan xato (Promise): " + ((e.reason && e.reason.message) || e.reason)));
 self.onmessage = async (e) => {
+  lineOffset = e.data.lineOffset || 0;
   try {
     const exports = {};
     const require = (m) => { throw new Error("import/require bu yerda ishlamaydi: " + m); };
@@ -97,7 +134,7 @@ self.onmessage = async (e) => {
       await Promise.all(pending);
     } while (live.size);
   } catch (err) {
-    postMessage({ type: "out", out: { kind: "err", text: err && err.stack ? String(err.stack).split("\\n    at new Function")[0] : String(err) } });
+    postMessage({ type: "out", out: { kind: "err", text: err && err.stack ? fixLines(String(err.stack).split("\\n    at new Function")[0]) : String(err) } });
   }
   postMessage({ type: "done" });
 };`;
@@ -167,19 +204,119 @@ self.onmessage = async (e) => {
   postMessage({ type: "done" });
 };`;
 
-type Kind = "js" | "python" | "sql" | "c";
+
+// Har buyruq alohida yuboriladi (psql kabi), xatodan keyin ham keyingisi bajariladi.
+const PG_WORKER = `
+import { PGlite } from "${PGLITE}index.js";
+const splitSql = ${splitSql.toString()};
+const pgBundles = ${pgBundles.toString()};
+// Natijalar psql'dagidek matn ko'rinishida qoladi (t/f, NULL, sana): tipga aylantirilmaydi.
+const raw = new Proxy({}, { get: () => (v) => v });
+const loaded = new Map();
+const extension = (name) => {
+  // Yuklash xato bersa keshdan olib tashlanadi: tarmoq tiklangach keyingi ishga tushirish qayta urinadi.
+  if (!loaded.has(name))
+    loaded.set(name, import("${PGLITE}contrib/" + name + ".js").then((m) => m[name], (err) => { loaded.delete(name); throw err; }));
+  return loaded.get(name);
+};
+// Keyingi ishga tushirish uchun tayyor turgan bo'sh baza (extension'larsiz): yangi baza yaratish 1-2 soniya oladi.
+let spare = null;
+const fresh = async (names) => {
+  if (!names.length && spare) {
+    // Kutishdan oldin olinadi: aks holda bir vaqtdagi ikkinchi ishga tushirish ham shu bazani oladi.
+    const pending = spare;
+    spare = null;
+    const db = await pending;
+    if (db) return db;
+  }
+  const extensions = {};
+  for (const n of names) extensions[n] = await extension(n);
+  return PGlite.create({ extensions });
+};
+const warm = () => { if (!spare) spare = PGlite.create().catch(() => null); };
+spare = PGlite.create();
+spare.then(() => postMessage({ type: "ready" }), (err) => postMessage({ type: "fail", message: String(err && err.message || err) }));
+const cell = (v) => (v === null ? "NULL" : typeof v === "object" ? JSON.stringify(v) : String(v));
+const send = (out) => postMessage({ type: "out", out });
+const errorText = (err) => "ERROR: " + String(err.message || err) + (err.detail ? "\\nDETAIL: " + err.detail : "") + (err.hint ? "\\nHINT: " + err.hint : "");
+self.onmessage = async (e) => {
+  const { code, tests } = e.data;
+  const all = code + "\\n" + (tests || "");
+  const names = pgBundles(all);
+  let db;
+  try {
+    db = await fresh(names);
+    let shown = false;
+    const onNotice = (m) => { shown = true; send({ kind: "info", text: (m.severity || "NOTICE") + ": " + m.message }); };
+    for (const stmt of splitSql(code)) {
+      try {
+        for (const r of await db.exec(stmt, { parsers: raw, onNotice, rowMode: "array" })) {
+          if (!r.fields.length) continue;
+          shown = true;
+          const cols = r.fields.map((f) => f.name);
+          // EXPLAIN natijasi jadval emas, matn sifatida o'qiladi.
+          if (cols.length === 1 && cols[0] === "QUERY PLAN") send({ kind: "out", text: r.rows.map((row) => cell(row[0])).join("\\n") });
+          else send({ kind: "table", columns: cols, rows: r.rows.map((row) => row.map((v) => (v === null ? null : cell(v)))) });
+        }
+      } catch (err) {
+        shown = true;
+        send({ kind: "err", text: errorText(err) });
+      }
+    }
+    if (!shown) send({ kind: "info", text: "Buyruqlar bajarildi, natija qaytarmadi." });
+    if (tests) {
+      // O'quvchi kodi tranzaksiyani ochiq qoldirgan bo'lsa ham testlar ishlashi uchun.
+      if (db.isInTransaction()) await db.exec("ROLLBACK").catch(() => {});
+      for (const stmt of splitSql(tests)) {
+        try {
+          for (const r of await db.exec(stmt, { parsers: raw, rowMode: "array" })) {
+            const cols = r.fields.map((f) => f.name);
+            const [t, ok] = [cols.indexOf("test"), cols.indexOf("ok")];
+            if (t >= 0 && ok >= 0) for (const row of r.rows) send({ kind: "test", name: cell(row[t]), ok: row[ok] === "t" });
+          }
+        } catch (err) {
+          send({ kind: "test", name: "Test so'rovi", ok: false, error: String(err.message || err) });
+        }
+      }
+    }
+  } catch (err) {
+    send({ kind: "err", text: String(err && err.message || err) });
+  } finally {
+    if (db) db.close().catch(() => {});
+    warm();
+  }
+  postMessage({ type: "done" });
+};`;
+
+type Kind = "js" | "python" | "sql" | "pg" | "c";
 type PlaygroundResponse = { Errors?: string; Events?: { Message: string; Kind: "stdout" | "stderr" }[] | null; VetErrors?: string; error?: string };
 // C worker'i alohida fayl (public/c/worker.js): runtime.c va cs50.h ni o'sha papkadan oladi.
 const SOURCES: Record<Kind, { src?: string; url?: string; module: boolean }> = {
   js: { src: JS_WORKER, module: false },
   python: { src: PY_WORKER, module: true },
   sql: { src: SQL_WORKER, module: false },
+  pg: { src: PG_WORKER, module: true },
   c: { url: "/c/worker.js", module: true },
 };
 
-// Python, SQL va C runtime'i og'ir: bitta worker qayta ishlatiladi. JS har safar yangi worker'da.
+// Python, SQL, PostgreSQL va C runtime'i og'ir: bitta worker qayta ishlatiladi. JS har safar yangi worker'da.
 type Runtime = { worker: Worker; ready: Promise<void>; loaded: boolean };
 const cached = new Map<string, Runtime>();
+const queues = new Map<Kind, Promise<void>>();
+
+/** Shu turdagi worker navbatini oladi: oldingi ish tugagach qaytadi, qaytgan funksiya navbatni bo'shatadi. */
+async function turn(kind: Kind): Promise<() => void> {
+  const previous = queues.get(kind) ?? Promise.resolve();
+  let release!: () => void;
+  const mine = new Promise<void>((resolve) => (release = resolve));
+  const tail = previous.then(() => mine);
+  queues.set(kind, tail);
+  await previous;
+  return () => {
+    release();
+    if (queues.get(kind) === tail) queues.delete(kind);
+  };
+}
 
 function spawn(kind: Kind): Runtime {
   const { src, url: file, module } = SOURCES[kind];
@@ -342,19 +479,68 @@ export function run(
 ): RunHandle {
   const { tests, stdin, argv, files } = extra;
   if (lang === "go" || lang === "rust") return runRemote(lang, code, onOutput, onLoading);
-  const kind = lang === "ts" ? "js" : lang;
+  const lab = LAB_PRELUDE[lang];
+  const kind = lang === "ts" || lang === "net" || lang === "os" || lang === "ops" || lang === "pt" || lang === "soc" ? "js" : lang;
   let stop = () => {};
+  // Navbatda turgan yoki runtime yuklanayotgan blok to'xtatilsa, kod umuman yuborilmaydi.
+  let cancelled = false;
+  let cancel = () => {};
+  const cancelSignal = new Promise<null>((resolve) => (cancel = () => resolve(null)));
   const done = (async () => {
+    // To'xtatish tugmasi kutubxona yuklanayotganda ham ishlaydi.
+    stop = () => {
+      cancelled = true;
+      cancel();
+    };
     let source = code;
+    let lineOffset = 0;
     if (kind === "js") {
       try {
         // JS/TS'da testlar kod bilan bitta scope'da: o'quvchining funksiyalari testlarga ko'rinadi.
-        source = await transpile(tests ? `${code}\n;\n${tests}` : code, lang === "ts");
+        source = await transpile(tests ? `${code}\n;\n${tests}` : code, lang !== "js");
+        // Laboratoriya kutubxonasi o'quvchi kodidan oldin, o'sha scope'da (sintaksis xatosi satr raqamlari o'quvchi kodiga mos qoladi).
+        if (lab) {
+          const prelude = await lab().catch((e: Error) => {
+            throw new Error(`laboratoriya kutubxonasi yuklanmadi (${e.message})`);
+          });
+          if (cancelled) {
+            onOutput({ kind: "err", text: "Foydalanuvchi to'xtatdi." });
+            return;
+          }
+          source = `${prelude};\n${source}`;
+          // `${prelude};\n` o'quvchi kodidan oldin qo'shadigan satrlar soni.
+          lineOffset = prelude.split("\n").length;
+        }
       } catch (err) {
-        onOutput({ kind: "err", text: `Sintaksis xatosi: ${(err as Error).message}` });
+        const msg = (err as Error).message;
+        onOutput({ kind: "err", text: msg.startsWith("laboratoriya") ? msg : `Sintaksis xatosi: ${msg}` });
         return;
       }
     }
+    // Qayta ishlatiladigan worker bir vaqtda bitta ishni bajaradi: javoblarda ishga tushirish belgisi yo'q,
+    // shuning uchun keyingi blok oldingisi tugashini kutadi (aks holda chiqishlar aralashib ketadi).
+    let release = () => {};
+    if (kind !== "js") {
+      const mine = turn(kind);
+      const got = await Promise.race([mine, cancelSignal]);
+      if (!got) {
+        // Navbat baribir kelganda darhol bo'shatiladi, aks holda keyingi bloklar kutib qoladi.
+        void mine.then((r) => r());
+        onOutput({ kind: "err", text: "Foydalanuvchi to'xtatdi." });
+        return;
+      }
+      release = got;
+    }
+    try {
+      if (cancelled) return;
+      await execute(source, lineOffset);
+    } finally {
+      release();
+    }
+  })();
+  return { done, stop: () => stop() };
+
+  async function execute(source: string, lineOffset = 0) {
     const { worker, ready, loaded } = acquire(kind);
     const firstLoad = !loaded;
     if (firstLoad) onLoading(true);
@@ -366,6 +552,10 @@ export function run(
       return;
     } finally {
       if (firstLoad) onLoading(false);
+    }
+    if (cancelled) {
+      onOutput({ kind: "err", text: "Foydalanuvchi to'xtatdi." });
+      return;
     }
 
     await new Promise<void>((resolve) => {
@@ -388,8 +578,7 @@ export function run(
           resolve();
         }
       };
-      worker.postMessage({ code: source, tests: kind === "python" ? tests : undefined, stdin, argv, files });
+      worker.postMessage({ code: source, lineOffset, tests: kind === "python" || kind === "pg" ? tests : undefined, stdin, argv, files });
     });
-  })();
-  return { done, stop: () => stop() };
+  }
 }

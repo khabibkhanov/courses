@@ -1,0 +1,121 @@
+# DSA kursi, 4-modul atamalari, darslar: 32-38.
+- term: call stack
+  aliases: []
+  uz: "Funksiya chaqiruvlari ustma-ust joylashadigan LIFO tuzilma: har chaqiruv o'z argumentlari, lokal o'zgaruvchilari va qaytish manzili bilan yangi frame oladi, tugaganda frame olib tashlanadi."
+  course: dsa
+  lesson: 32
+- term: stack frame
+  aliases: []
+  uz: "Bitta funksiya chaqiruvi uchun call stack'da ajratiladigan joy: argumentlar, lokal o'zgaruvchilar va qaytish manzili. Rekursiyaning xotira narxi bir vaqtdagi frame'lar soniga teng."
+  course: dsa
+  lesson: 32
+- term: stack overflow
+  aliases: []
+  uz: "Call stack uchun ajratilgan joy to'lib ketishi. JavaScript'da RangeError bilan bildiriladi; sabab odatda juda chuqur yoki to'xtamaydigan rekursiya."
+  course: dsa
+  lesson: 32
+- term: tail call
+  aliases: [tail position, proper tail call, tail recursion]
+  uz: "Chaqiruvdan keyin chaqiruvchi hech narsa qilmaydigan chaqiruv (natija to'g'ridan-to'g'ri qaytariladi). ES2015 strict mode'da frame almashtirishni talab qiladi, lekin V8 buni amalga oshirmaydi."
+  course: dsa
+  lesson: 32
+- term: trampoline
+  aliases: []
+  uz: "Rekursiv funksiya o'zini chaqirmay, keyingi qadamni funksiya sifatida qaytaradigan, tashqi sikl esa qadamlarni birin-ketin bajaradigan usul: stack o'smaydi."
+  course: dsa
+  lesson: 32
+- term: explicit stack
+  aliases: []
+  uz: "Rekursiyani almashtirish uchun dasturchi o'zi yuritadigan stack (massiv). Call stack o'rniga heap'da turadi, shuning uchun chuqurlik limitiga bog'liq emas."
+  course: dsa
+  lesson: 32
+- term: divide and conquer
+  aliases: [bo'lib hal qilish]
+  uz: "Masalani kichikroq o'xshash qismlarga bo'lib, har birini rekursiv yechish va javoblarni birlashtirish usuli: bo'lish, hal qilish, birlashtirish. Merge sort, inversiyalar va eng yaqin juftlik shunday."
+  course: dsa
+  lesson: 23
+- term: eng yaqin juftlik
+  aliases: [closest pair]
+  uz: "Tekislikdagi n ta nuqtadan orasidagi masofa eng kichik ikkitasini topish. Divide and conquer bilan O(n log n): x bo'yicha bo'lamiz, chiziq atrofidagi strip'da har nuqtani y tartibidagi ko'pi bilan 7 ta qo'shni bilan solishtiramiz."
+  course: dsa
+  lesson: 33
+- term: backtracking
+  aliases: []
+  uz: "Qaror daraxtini chuqurlik bo'yicha yurib chiqish: tanlov qilinadi, rekursiv davom etiladi, keyin tanlov bekor qilinadi. Yaroqsiz shoxlar erta kesiladi."
+  course: dsa
+  lesson: 34
+- term: qaror daraxti
+  aliases: [decision tree]
+  uz: "Ketma-ket qarorlar daraxti: ildiz boshlang'ich holat, har tugun qismiy yechim, barglar to'liq yechimlar. Backtracking uni DFS bilan yuradi, xotirada tayyor saqlamaydi."
+  course: dsa
+  lesson: 34
+- term: permutatsiya
+  aliases: [permutation]
+  uz: "n ta elementni biror tartibda joylashtirish: jami n! ta. Backtracking'da har pozitsiyaga hali ishlatilmagan elementlardan biri qo'yiladi."
+  course: dsa
+  lesson: 34
+- term: subset
+  aliases: [qism to'plam]
+  uz: "To'plamdan ba'zi elementlarni (hech biri yoki hammasi ham mumkin) tanlab hosil qilingan to'plam. n elementli to'plamning 2^n ta subset'i bor."
+  course: dsa
+  lesson: 34
+- term: kombinatsiya
+  aliases: [combination]
+  uz: "n elementdan tartibsiz k ta tanlash: jami C(n, k) ta. Backtracking'da start indeksi bilan elementlar faqat o'sish tartibida qo'shiladi, shuning uchun har to'plam bir marta chiqadi."
+  course: dsa
+  lesson: 35
+- term: pruning
+  aliases: []
+  uz: "Backtracking'da qismiy yechim hech qachon yaroqli yechimga aylanmasligi aniq bo'lsa, shoxni darhol tashlash. Xavfsiz bo'lishi shart: haqiqiy yechimni yo'qotmasligi kerak."
+  course: dsa
+  lesson: 35
+- term: meet in the middle
+  aliases: []
+  uz: "Masalani ikki yarmiga bo'lib, har yarmining yechimlarini alohida sanash va keyin birlashtirish: 2^n o'rniga 2^(n/2) tartibidagi ish. Subset sum kabi masalalarda ishlatiladi."
+  course: dsa
+  lesson: 35
+- term: N-Queens
+  aliases: [N farzin]
+  uz: "n x n taxtaga n ta farzinni bir-birini urmaydigan qilib joylashtirish masalasi. Qatorma-qator backtracking, ustun va ikkita diagonal uchun O(1) tekshiruv bilan yechiladi."
+  course: dsa
+  lesson: 36
+- term: MRV
+  aliases: [minimum remaining values]
+  uz: "Cheklovli qidiruvda eng kam nomzodi qolgan o'zgaruvchini (katakni) birinchi to'ldirish heuristikasi. Tupikni erta topadi, javoblar to'plamini o'zgartirmaydi."
+  course: dsa
+  lesson: 36
+- term: bit maska
+  aliases: [bitmask, bit mask]
+  uz: "To'plam yoki bayroqlar majmuasini butun sonning bitlari bilan ifodalash: bit i o'rnatilgan bo'lsa i-element to'plamda. To'plam amallari |, &, & ~ bilan bajariladi."
+  course: dsa
+  lesson: 37
+- term: ikkining to'ldiruvchisi
+  aliases: [two's complement]
+  uz: "Imzoli butun sonlarni saqlash usuli: -x = ~x + 1. Eng yuqori bit belgi bitidir; qo'shish va ayirish musbat va manfiy sonlarda bir xil sxema bilan ishlaydi."
+  course: dsa
+  lesson: 37
+- term: popcount
+  aliases: [Hamming weight]
+  uz: "Sonning ikkilik yozuvidagi o'rnatilgan (1) bitlar soni. x & (x - 1) ni takrorlash (Kernighan usuli) har qadamda bitta bitni o'chiradi."
+  course: dsa
+  lesson: 37
+- term: XOR
+  aliases: []
+  uz: "Bitlar har xil bo'lsa 1 beradigan bit amali (^). a ^ a = 0 va a ^ 0 = a bo'lgani uchun juft marta uchragan qiymatlar yo'qoladi."
+  course: dsa
+  lesson: 37
+- term: BigInt
+  aliases: []
+  uz: "JavaScript'ning ixtiyoriy uzunlikdagi butun son turi (123n). Number bilan aralashtirib bo'lmaydi, >>> operatorini qo'llab-quvvatlamaydi; 32 bitdan katta bit amallari uchun ishlatiladi."
+  course: dsa
+  lesson: 37
+- term: submask
+  aliases: []
+  uz: "Berilgan mask'ning faqat o'sha mask'dagi bitlardan tuzilgan qismi. for (sub = mask; sub > 0; sub = (sub - 1) & mask) hamma submask'ni kamayish tartibida sanaydi; hamma mask va ularning submask'lari jami 3^n."
+  course: dsa
+  lesson: 38
+- term: Gray kodi
+  aliases: [Gray code]
+  uz: "Ketma-ket ikki qiymati faqat bitta bit bilan farq qiladigan ketma-ketlik: g(i) = i ^ (i >> 1). Subset'larni sanab chiqishda har qadamda bitta element qo'shiladi yoki olinadi."
+  course: dsa
+  lesson: 38

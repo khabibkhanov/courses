@@ -22,50 +22,50 @@ sources:
 quiz:
   - q: "NestJS hujjatidagi `RolesGuard` namunasida `const roles = ...; if (!roles) return true;` yozilgan. Bu qator xavfsizlik nuqtai nazaridan nimani anglatadi va nimani o'zgartirasiz?"
     options:
-      - "Xavfsiz: rol belgilanmagan route hammaga ochiq bo'lishi kerak. O'zgartirish shart emas"
-      - "Fail-open: metadata yozilmagan route ochiq qoladi. Production'da siyosati yo'q route rad etilishi, ochiq route esa aniq belgilanishi kerak (masalan @Public)"
-      - "Guard ishlamaydi, interceptor kerak"
-      - "Faqat GraphQL'da muammo bo'ladi"
+      - "Xavfsiz: rol belgilanmagan route ochiq bo'lishi kutiladi, shuning uchun o'zgartirish shart emas"
+      - "Fail-open: metadata'siz route ochiq qoladi; uni rad etib, ochiqlarni `@Public` bilan belgilash"
+      - "Guard erta qaytgani sababli ishlamaydi: tekshiruvni response'dan keyin interceptor'ga ko'chirish kerak"
+      - "Muammo faqat GraphQL'da: REST controller'larda `roles` metadata'si avtomatik ravishda to'ldiriladi"
     answer: 1
     explain: "Hujjat namunasi ta'limiy: guard qanday ishlashini ko'rsatadi. Yangi controller'da dekoratorni unutish route'ni ochiq qoldiradi. Cheat sheet deny-by-default'ni talab qiladi: standart rad, ochiqlik aniq belgilanadi."
   - q: "Next.js sahifasi `if (!session?.user?.isAdmin) redirect('/login')` bilan himoyalangan va ichida `'use server'` action bor. Hujumchi sahifani ochmasdan action'ga POST yuboradi. Hujjatga ko'ra nima kerak?"
     options:
-      - "Hech narsa: sahifa tekshiruvi action'ni ham qoplaydi"
-      - "Faqat Proxy'da tekshirish"
-      - "Action'ni boshqa fayldan import qilish"
-      - "Har bir server action ichida authentication va authorization qayta tekshiriladi, chunki action alohida kirish nuqtasi"
+      - "Hech narsa: sahifadagi `redirect` ichidagi barcha action'larni ham qoplaydi"
+      - "Faqat Proxy'da `/login` yo'naltirishini qo'shish: u barcha action'larni yopadi"
+      - "Action'ni alohida faylga chiqarish: shunda uni tashqaridan POST qilib bo'lmaydi"
+      - "Har bir action ichida authentication va authorization qayta tekshirilishi kerak"
     answer: 3
     explain: "Hujjat: sahifa darajasidagi tekshiruv ichidagi Server Action'larga tarqalmaydi, action to'g'ridan-to'g'ri POST bilan chaqirilishi mumkin va o'zi chaqiruvchini tekshirishi kerak."
   - q: "Jamoa Next.js Proxy (avvalgi middleware) ichida har route uchun DB'dan to'liq ruxsatlarni tekshiradi, boshqa joyda tekshiruv yo'q. Hujjat nimani tavsiya qiladi?"
     options:
-      - "Proxy'da faqat cookie'dagi sessiyaga asoslangan optimistic tekshiruvlar; asosiy xavfsizlik tekshiruvlari ma'lumot manbaiga iloji boricha yaqin (DAL) bajariladi"
-      - "Hammasini Proxy'da qoldirish, chunki u har route'da ishlaydi"
-      - "Proxy'ni butunlay o'chirish"
-      - "Tekshiruvni faqat layout'da qilish"
+      - "Proxy'da faqat optimistic cookie tekshiruvi, asosiylari ma'lumot manbaiga yaqin (DAL)"
+      - "Hamma DB tekshiruvini Proxy'da qoldirish, chunki u har route'da va action'dan oldin ishlaydi"
+      - "Proxy'ni butunlay o'chirish, chunki unda cookie'dan sessiyani o'qish ham mumkin emas"
+      - "Tekshiruvni root layout'ga ko'chirish, chunki u barcha ichki sahifa va action'larni o'raydi"
     answer: 0
     explain: "Hujjat Proxy faqat cookie'dan sessiyani o'qishi (prefetch'langan route'lar ham Proxy'dan o'tadi) va u yagona himoya chizig'i bo'lmasligi kerakligini aytadi; ko'pchilik tekshiruvlar ma'lumot manbaiga yaqin bo'lishi kerak."
   - q: "Layout ichida `if (!user) return null` yozilgan va tekshiruv shu yerda. Nega bu yetarli emas?"
     options:
-      - "Layout server tomonda ishlamaydi"
-      - "Layout navigatsiyada qayta render bo'lmaydi va u ichki segment va server action'larning ishlashini to'xtatmaydi"
-      - "`null` qaytarish xato beradi"
-      - "Layout faqat statik sahifalarda bor"
+      - "Layout faqat brauzerda ishlaydi, shuning uchun undagi `user` tekshiruvini o'chirib qo'yish mumkin"
+      - "Layout har navigatsiyada qayta render bo'lmaydi va ichki segment hamda action'larni to'smaydi"
+      - "`return null` render xatosini beradi va xato sahifasi himoyalangan ma'lumotni ko'rsatib yuboradi"
+      - "Layout faqat statik sahifalarda qo'llanadi, dinamik route'lar esa uni chetlab, render bo'ladi"
     answer: 1
     explain: "Hujjat: partial rendering sababli layout har navigatsiyada qayta tekshirilmaydi; layout qolgan route segmentlarni va parallel slot'larni to'xtatmaydi, ular RSC payload'da ham bo'lishi mumkin. Tekshiruv ma'lumot manbaiga yoki shartli renderlanadigan komponentga yaqin bo'lishi kerak."
   - q: "NestJS'da `app.useGlobalGuards(new PolicyGuard())` yozildi, guard esa `Reflector` kerak. Nima muammo bo'ladi?"
     options:
-      - "Hech narsa, hammasi ishlaydi"
-      - "Guard faqat controller darajasida ishlaydi"
-      - "Modul tashqarisida ro'yxatdan o'tgan global guard dependency injection ishlata olmaydi; `APP_GUARD` provider bilan ro'yxatdan o'tkazish kerak"
-      - "Guard ikki marta ishlaydi"
+      - "Muammo bo'lmaydi: NestJS `Reflector`ni har qanday `new` chaqiruviga o'zi inject qiladi"
+      - "Guard faqat controller darajasida ishlaydi: `Reflector` metod metadata'sini o'qiy olmaydi"
+      - "DI ishlamaydi: guard'ni modul ichida `APP_GUARD` provider bilan ro'yxatdan o'tkazish kerak"
+      - "Guard har so'rovda ikki marta ishlaydi: `Reflector` uni ikkinchi marta ro'yxatga qo'shadi"
     answer: 2
     explain: "Hujjat: `useGlobalGuards()` modul kontekstidan tashqarida ro'yxatdan o'tgani uchun dependency inject qila olmaydi; `APP_GUARD` bilan modul ichida ro'yxatdan o'tgan guard esa modul qayerda bo'lishidan qat'i nazar global bo'ladi."
   - q: "Server Component ma'lumotni `SELECT *` bilan oladi va butun obyektni Client Component'ga props sifatida beradi. Hujjat bu yerda nima tavsiya qiladi?"
     options:
-      - "Hech narsa: props xavfsiz"
-      - "Mijozga faqat kerakli maydonlarni, Data Access Layer'dagi DTO orqali berish (taint API qo'shimcha qatlam)"
-      - "Client Component'da maydonlarni yashirish"
-      - "Ma'lumotni cookie'ga yozish"
+      - "Hech narsa: Server Component props'i brauzerga bormay, serverda qoladi"
+      - "Mijozga faqat kerakli maydonlarni Data Access Layer'dagi DTO orqali berish kerak"
+      - "Client Component'da ortiqcha maydonlarni render qilmaslik yoki CSS bilan yashirish"
+      - "Butun obyektni `httpOnly` cookie'ga yozib, Client Component'da undan o'qish"
     answer: 1
     explain: "Hujjat Client Component propsiga butun obyektni berishni xato namuna sifatida ko'rsatadi; DAL xavfsiz, minimal DTO qaytarishi kerak. Taint API qo'shimcha qatlam, DAL'dagi filtrlash o'rnini bosmaydi."
 task:

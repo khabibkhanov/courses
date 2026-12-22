@@ -12,52 +12,52 @@ sources:
 quiz:
   - q: "Funksiya ichida `new Date()`, `await prisma.trip.findMany()` va 30 qatorli hisob-kitob bor. Uni unit test qilish qiyin. Bu nimaning belgisi?"
     options:
-      - "Test freymvorki zaif"
-      - "Prisma'ni mock qilish kerak"
-      - "Qaror qabul qiluvchi logika va I/O (vaqt, DB) bitta joyda aralashgan. Logikani qiymat qabul qilib, qiymat qaytaradigan funksiyaga ajratish kerak"
-      - "Funksiya juda qisqa"
+      - "Test freymvorki zaif: vaqt va bazani o'zi almashtira oladigan kuchliroq vosita kerak"
+      - "Prisma noto'g'ri sozlangan: uni mock qilsangiz, dizaynga tegishning hojati qolmaydi"
+      - "Qaror logikasi va I/O aralashgan: logikani sof funksiyaga ajratish kerak"
+      - "Funksiya juda qisqa: vaqt va so'rov kodi ko'paytirilsa, testlash osonlashadi"
     answer: 2
     explain: "Test qilish qiyinligi ko'pincha dizayn signali. Hisob-kitob vaqt va DB'ga bog'liq emas, u faqat ma'lumotga bog'liq. Uni sof funksiyaga ajratsangiz, mock kerak bo'lmaydi va I/O qismi yupqa qobiqqa aylanadi."
   - q: "'Functional core, imperative shell' arxitekturasida qaysi qism ko'p unit test oladi va qaysi qism integratsion test oladi?"
     options:
-      - "Core ko'p unit test oladi (tez, double'siz), shell esa kam sonli integratsion test oladi (tarmoqlanish kam)"
-      - "Ikkalasi ham faqat unit test"
-      - "Shell ko'p unit test oladi, core esa integratsion"
-      - "Hech biri test talab qilmaydi"
+      - "Core ko'p unit test, shell kam integratsion test oladi"
+      - "Core ham, shell ham faqat mock'li unit testlar oladi"
+      - "Shell ko'p unit test, core esa kam integratsion test oladi"
+      - "Core test talab qilmaydi, shell to'liq e2e bilan qoplanadi"
     answer: 0
     explain: "Core'da qarorlar va tarmoqlanish yashaydi, uni qiymatlar bilan arzon tekshirish mumkin. Shell'da esa tarmoqlanish deyarli yo'q, u faqat I/O'ni ulaydi. Uni real dependency'lar bilan bir nechta integratsion test yetarli tekshiradi."
   - q: "Bernhardt chegaralar haqida gapirganda nimani taklif qiladi?"
     options:
-      - "Komponentlar orasida interfeys emas, ulkan obyektlar uzatish"
-      - "Komponentlar va quyi tizimlar orasidagi chegara sifatida oddiy qiymatlardan foydalanish"
-      - "Har bir klassni mock qilish"
-      - "Faqat e2e testlar yozish"
+      - "Chegarada ichki holati va I/O'si bor katta obyektlarni uzatish"
+      - "Komponentlar orasida chegara qilib oddiy qiymatlar olish"
+      - "Har bir chegarada interfeys ochib, qo'shni komponentni mock qilish"
+      - "Chegaralarni faqat butun tizim bo'ylab e2e testlar bilan himoyalash"
     answer: 1
     explain: "Bernhardt chiqishining asosiy g'oyasi: oddiy qiymatlar faqat ma'lumot saqlash uchun emas, balki komponentlar orasidagi chegara uchun ham. Qiymat bilan gaplashadigan komponentni double'siz test qilish oson."
   - q: "NestJS'da `Clock` interfeysini DI orqali berish uchun qaysi yondashuv to'g'ri?"
     options:
-      - "`constructor(private clock: Clock)` - interfeys token sifatida ishlaydi"
-      - "Global `Date.now`ni monkey-patch qilish"
-      - "`@Injectable()` dekoratorini interfeysga qo'yish"
-      - "`Symbol` yoki abstract class token yaratish va `@Inject(CLOCK)` bilan olish, chunki TypeScript interfeyslari runtime'da yo'q"
+      - "`constructor(private clock: Clock)` kifoya: Nest interfeysni token qiladi"
+      - "Global `Date.now`ni monkey-patch qilib, `Clock`ni chetlab o'tish"
+      - "Interfeys ustiga `@Injectable()` qo'yib, uni modulning `providers` ro'yxatiga qo'shish"
+      - "`Symbol` yoki abstract class token yaratib, uni `@Inject(CLOCK)` orqali olish"
     answer: 3
     explain: "NestJS hujjati ta'kidlaydi: interfeyslar faqat kompilyatsiya vaqtida mavjud, shuning uchun token bo'la olmaydi. String, Symbol yoki abstract class ishlatiladi. Testda esa `overrideProvider(CLOCK).useValue(fixedClock)` bilan almashtiriladi."
   - q: "Qachon DI orqali double berish 'functional core'ga ajratishdan yaxshiroq?"
     options:
-      - "Hech qachon"
-      - "Qaror jarayonning o'rtasida I/O natijasiga bog'liq bo'lsa va ish oqimini (masalan, qayta urinish, tranzaksiya) tekshirish kerak bo'lsa"
-      - "Har doim, chunki NestJS DI'ga asoslangan"
-      - "Faqat frontend kodida"
+      - "Hech qachon: har qanday I/O'li mantiqni sof funksiyaga to'liq ajratib olish mumkin"
+      - "Qaror I/O natijasiga bog'liq bo'lib, ish oqimini (masalan, qayta urinishni) tekshirish kerak bo'lsa"
+      - "NestJS loyihasida har doim, chunki framework DI'ga qurilgan va sof funksiyani qo'llamaydi"
+      - "Hisob-kitobda tarmoqlanish ko'p bo'lib, chegaraviy holatlarni mock bilan sanash kerak bo'lsa"
     answer: 1
     explain: "Ba'zan logika I/O bilan chuqur bog'langan: 'to'lov provayderi timeout bersa, 3 marta qayta urin, keyin bekor qil'. Bu oqimning o'zi tekshiriladigan xatti-harakat. Bunday hollarda shell'dagi orkestratsiyani port va double bilan tekshirish o'rinli."
   - q: "Quyidagi qaysi o'zgarish kodni testlanadigan qiladi, lekin dizaynni yomonlashtiradi?"
     options:
-      - "Vaqtni argument sifatida qabul qilish"
-      - "Hisob-kitobni sof funksiyaga ajratish"
-      - "Faqat test uchun private metodni public qilish yoki production kodga `if (process.env.NODE_ENV === 'test')` qo'shish"
-      - "Repository interfeysini ajratish"
+      - "Vaqtni `new Date()` o'rniga argument qilib olish"
+      - "Hisob-kitobni alohida sof funksiyaga ajratish"
+      - "Private metodni faqat test uchun public qilish"
+      - "Repository uchun alohida interfeys port ajratish"
     answer: 2
-    explain: "Meszaros test logikasini production kodidan tashqarida saqlashni tavsiya qiladi. Faqat test uchun ochilgan metod yoki test-flag inkapsulyatsiyani buzadi. Vocke ham private metodni test qilish istagini dizayn muammosi belgisi deb biladi."
+    explain: "Meszaros test logikasini production kodidan tashqarida saqlashni tavsiya qiladi. Faqat test uchun ochilgan metod yoki `if (process.env.NODE_ENV === 'test')` kabi test-flag inkapsulyatsiyani buzadi. Vocke ham private metodni test qilish istagini dizayn muammosi belgisi deb biladi."
 task:
   title: "Servisni core va shell'ga ajratish"
   prompt: |

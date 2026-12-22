@@ -26,50 +26,50 @@ sources:
 quiz:
   - q: "package.json'da \"geo-utils\": \"^1.2.0\" yozilgan, lockfile esa yo'q. CI'da yangi `npm install` qaysi versiyani oladi?"
     options:
-      - "Doim 1.2.0, chunki oraliqning pastki chegarasi"
-      - "Major versiyasi 1 bo'lgan eng yangi versiyani, shu jumladan bugun e'lon qilinganini"
-      - "Faqat 1.2.x versiyalaridan eng yangisini"
-      - "Registry'dagi eng yangi versiyani, major'dan qat'i nazar"
+      - "Doim 1.2.0 ni, chunki `^` oraliqning pastki chegarasini qotirib qo'yadi"
+      - "Major versiyasi 1 bo'lgan eng yangisini, hatto bugun e'lon qilinganini ham"
+      - "1.2.x ichidagi eng yangisini, chunki `^` faqat patch'ni oshiradi"
+      - "Registry'dagi eng so'nggi versiyani, major raqami qanday bo'lsa ham"
     answer: 1
     explain: "Caret oralig'i major raqamni qotiradi va undan yuqori minor/patch'larni ruxsat etadi. Lockfile bo'lmasa, har o'rnatishda mos keladigan eng yangi versiya olinadi, shuning uchun kecha tekshirilgan kod bugun boshqasi bilan almashgan bo'lishi mumkin."
   - q: "Lockfile'da paket uchun `integrity` maydoni bor. U aynan qaysi holatda himoya beradi?"
     options:
-      - "Paket muallifi yomon niyatli bo'lsa va yangi versiyani o'zi e'lon qilsa"
-      - "Paket kodida zaiflik bo'lsa"
-      - "Bir xil versiya uchun keyin boshqa tarball kelsa (mirror, kesh yoki registry'da almashtirish)"
-      - "Paket nomi typosquatting bo'lsa"
+      - "Paket muallifi yomon niyatli bo'lib, zararli yangi versiyani o'zi e'lon qilgan bo'lsa"
+      - "Paket kodida hali hech kim bilmaydigan yoki hozircha tuzatilmagan zaiflik bo'lsa"
+      - "Shu versiya uchun keyinchalik registry yoki mirror boshqa tarball bersa"
+      - "Paket nomi mashhur paketnikiga o'xshatilgan bo'lsa (typosquatting)"
     answer: 2
     explain: "Integrity hash tarball tarkibini aniq versiyaga bog'laydi: tarkib o'zgarsa, hash mos kelmaydi. Muallif o'zi yangi versiya e'lon qilsa, lockfile'ni yangilagan odam yangi hash'ni qabul qiladi, hash buni tuzatmaydi. Zaiflik va nom o'xshashligi integrity'ga aloqasiz."
   - q: "Jamoa `npm install` o'rniga CI'da `npm ci` ishlatishga o'tdi. Bu nimani o'zgartiradi?"
     options:
-      - "Bog'liqliklar lockfile'dagi versiyalar bo'yicha o'rnatiladi va lockfile bilan package.json mos kelmasa, o'rnatish xato bilan to'xtaydi"
-      - "Install skriptlari avtomatik o'chadi"
-      - "Paketlar imzo bilan tekshiriladi"
-      - "Faqat production bog'liqliklari o'rnatiladi"
+      - "Lockfile'dagi versiyalar o'rnatiladi, nomuvofiqlikda jarayon to'xtaydi"
+      - "Install skriptlari avtomatik o'chiriladi va paket kodi CI'da umuman ishlamaydi"
+      - "Har bir paketning imzosi va provenance'i o'rnatishda tekshiriladi"
+      - "Faqat production bog'liqliklari o'rnatiladi, dev paketlar esa butunlay tashlanadi"
     answer: 0
     explain: "`npm ci` lockfile'ni haqiqat manbai deb oladi, uni jimgina yangilamaydi. Skriptlarni o'chirish `--ignore-scripts` ishi, imzo/provenance tekshiruvi esa alohida mexanizm (84-dars); production-only o'rnatish boshqa flag."
   - q: "Bog'liqlik `postinstall` skriptini o'z ichiga oladi. Nima uchun bu faqat paketni import qilishdan xavfliroq?"
     options:
-      - "Skript faqat production'da ishlaydi"
-      - "Skript o'rnatish vaqtida, ya'ni dasturchi noutbugi yoki CI runner'da ishlaydi va u yerdagi muhit o'zgaruvchilari hamda token'larga ega"
-      - "Skript har doim root huquqi bilan ishlaydi"
-      - "Skript lockfile'ni o'zgartiradi"
+      - "U production serverda ishlaydi va foydalanuvchi so'rovlarini ko'radi"
+      - "U o'rnatishdayoq, dasturchi yoki CI token'lari bor muhitda ishlaydi"
+      - "U har doim root huquqi bilan ishlaydi va butun operatsion tizimni egallaydi"
+      - "U lockfile'ni o'zgartiradi va integrity tekshiruvini butunlay o'chiradi"
     answer: 1
-    explain: "Install skripti kod import qilinmasa ham ishlaydi va jarayon egasining huquqlari bilan: dasturchi yoki CI'ning token'lari, SSH kalitlari shu yerda. Root huquqi har doim emas, production'ga cheklanmagan."
+    explain: "Install skripti kod import qilinmasa ham o'rnatish vaqtida ishlaydi va jarayon egasining huquqlari bilan: dasturchi noutbugi yoki CI runner'ning muhit o'zgaruvchilari, token'lari, SSH kalitlari shu yerda. Root huquqi har doim emas, production'ga cheklanmagan."
   - q: "Nom o'xshashligini aniqlovchi funksiya Levenshtein masofasi 1 bo'lgan nomlarni belgilaydi. `lodahs` ni `lodash` ga o'xshash deb topadimi?"
     options:
-      - "Ha, chunki harflar bir xil"
-      - "Ha, chunki uzunligi teng"
-      - "Yo'q, chunki bu paket mavjud"
-      - "Yo'q, ikki harf o'rni almashgan: Levenshtein bo'yicha masofa 2, shuning uchun filtr o'tkazib yuboradi"
+      - "Ha, chunki harflar to'plami bir xil, Levenshtein tartibni hisobga olmaydi"
+      - "Ha, chunki uzunligi teng va faqat o'rin almashgan: bu bitta amal sanaladi"
+      - "Yo'q, chunki filtr registry'da mavjud nomlarni tekshirmay o'tkazib yuboradi"
+      - "Yo'q: ikki harfning o'rni almashgan, Levenshtein masofasi esa 2 ga teng bo'ladi"
     answer: 3
     explain: "Transpozitsiya oddiy Levenshtein'da ikki amal (o'chirish+qo'shish yoki ikki almashtirish). Shuning uchun bunday tekshiruv yagona himoya bo'lolmaydi: u ruxsat ro'yxati va review bilan birga ishlaydi."
   - q: "Lockfile'da paket bor, integrity mos, lekin yangi versiyaga o'tkazuvchi PR lockfile'ning 4000 qatorini o'zgartirgan. Review'da nimaga e'tibor berish kerak?"
     options:
-      - "Faqat package.json o'zgarishiga: lockfile avtomatik yaratiladi"
-      - "Lockfile'ni review qilish kerak emas, CI testlari yetarli"
-      - "Faqat yuqori darajadagi bog'liqliklarning versiyasiga"
-      - "Yangi qo'shilgan tranzitiv paketlar, o'zgargan resolved manzillar va install skripti bor paketlarga"
+      - "Faqat package.json o'zgarishiga: lockfile avtomatik yaratilgani uchun u butunlay xavfsiz"
+      - "CI testlari natijasiga: ular o'tsa, lockfile'ni ko'rib chiqish shart emas"
+      - "To'g'ridan-to'g'ri bog'liqliklar versiyasiga: tranzitivlar xavf tug'dirmaydi"
+      - "Yangi tranzitiv paketlar, o'zgargan `resolved` manzillar va install skriptlari"
     answer: 3
     explain: "Hujum yangi tranzitiv paket yoki o'zgargan manba orqali kiradi va package.json'da ko'rinmaydi. Testlar yomon niyatli kodni ushlamaydi, chunki u odatda testlardan tashqarida ishlaydi."
 task:

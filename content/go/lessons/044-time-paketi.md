@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Servis `start := time.Now()` oladi, so'ng NTP wall clock'ni 2 soniya orqaga suradi, 100 ms'lik ish tugagach `time.Since(start)` chaqiriladi. Natija qanday?"
     options:
-      - "Manfiy: wall clock orqaga ketdi"
-      - "Taxminan 2 soniya"
-      - "Taxminan 100 ms: Since monotonic o'qishdan foydalanadi"
-      - "Panic: vaqt orqaga ketdi"
+      - "Manfiy qiymat: wall clock 100 ms ichida orqaga surilgan"
+      - "Taxminan 2 soniya: siljish o'lchovga qo'shilib ketadi"
+      - "Taxminan 100 ms: Since monotonic o'qishga tayanadi"
+      - "Panic: Since manfiy vaqt farqini hisoblay olmay to'xtaydi"
     answer: 2
     explain: "Paket hujjati: Now qaytargan Time monotonic o'qishni saqlaydi, Since/Sub/Before kabi o'lchash amallari uni ishlatadi, shuning uchun wall clock o'zgarsa ham natija taxminan 100 ms. Wall o'qish faqat vaqt aytish uchun."
   - q: "`t := time.Now(); u := t.Round(0)`. `t == u` va `t.Equal(u)` nima qaytaradi?"
     options:
-      - "Ikkalasi true: bir lahza"
-      - "`t == u` false (monotonic o'qish farqi), `t.Equal(u)` true"
-      - "`t == u` true, `t.Equal(u)` false"
-      - "Ikkalasi false"
+      - "`==` true, `Equal` true: bir lahza"
+      - "`==` false, `Equal` esa true"
+      - "`==` true, `Equal` false: `Equal` qat'iy"
+      - "`==` false, `Equal` false: `u` boshqa"
     answer: 1
     explain: "Round(0) monotonic o'qishni olib tashlaydi. `==` Location va monotonic o'qishni ham solishtiradi, shuning uchun false. Equal faqat lahzani solishtiradi (u monotonic o'qish bo'lmasa wall o'qishga o'tadi). Darsdagi misolda aynan shu chiqdi."
   - q: "`go 1.24` yozilgan modulda `t := time.NewTimer(10ms)`, timer tugaguncha kutildi, kanaldan hech kim o'qimadi. `t.Stop()` nima qaytaradi va undan keyin `<-t.C`?"
     options:
-      - "`true`; `t.C` dan qabul bloklanadi (eskirgan qiymat kelmaydi)"
-      - "`false`; `t.C` dan eskirgan qiymat keladi"
-      - "`false`; `t.C` yopiladi"
-      - "`true`; `t.C` dan darhol vaqt qiymati keladi"
+      - "`true`; keyingi `<-t.C` bloklanadi"
+      - "`false`; `<-t.C` eski qiymatni beradi"
+      - "`false`; `<-t.C` yopiq kanaldan o'qiydi"
+      - "`true`; `<-t.C` darhol vaqt beradi"
     answer: 0
     explain: "Go 1.23 hujjati: dastur t.C dan hali o'qimagan bo'lsa, Stop true qaytarishi kafolatlangan va undan keyin t.C dan qabul bloklanadi. Eski rejimda (asynctimerchan=1) false va eskirgan qiymat chiqadi. Stop kanalni hech qachon yopmaydi."
   - q: "Kod `go 1.22` yozilgan `go.mod` bilan Go 1.24 toolchain'da quriladi. Timer kanali haqida nima to'g'ri?"
     options:
-      - "Yangi semantika: toolchain versiyasi belgilaydi"
-      - "Dastur ishga tushmaydi: go.mod versiyasi toolchain'dan eski"
-      - "Timer kanali ikki elementli buferli bo'ladi"
-      - "Eski semantika qoladi (asinxron, sig'im 1), chunki yangi xatti-harakat faqat `go 1.23.0`+ moduldagi asosiy dasturda yoqiladi"
+      - "Yangi semantika ishlaydi: uni go.mod emas, toolchain versiyasi belgilaydi"
+      - "Build rad etiladi: go.mod'dagi versiya toolchain versiyasidan eski bo'lmaydi"
+      - "Timer kanali sig'imi 2 ga chiqadi: ikki semantika orasidagi moslik rejimi"
+      - "Eski semantika qoladi: yangisi `go 1.23.0` va undan yangi modulda yoqiladi"
     answer: 3
     explain: "Go 1.23 release notes: yangi timer xatti-harakatlari faqat asosiy dastur go.mod ichida go 1.23.0 yoki yangi satr bo'lgan modulda yoqiladi, eski dasturlarda eski xatti-harakat qoladi. asynctimerchan=1 yangi modulda ham eskisiga qaytaradi."
   - q: "`f := time.AfterFunc(d, work); ...; if !f.Stop() { ... }`. `Stop` `false` qaytardi. Nima aniq?"
     options:
-      - "`work` hech qachon ishga tushmaydi"
-      - "`work` allaqachon alohida goroutine'da boshlangan, lekin tugagani kafolatlanmagan"
-      - "`work` tugagan, natijalarni xavfsiz o'qish mumkin"
-      - "Timer yaroqsiz, uni qayta ishlatib bo'lmaydi"
+      - "`work` hech qachon ishga tushmaydi, chunki Stop uni bekor qilib bo'lgan"
+      - "`work` o'z goroutine'ida boshlangan, lekin tugagani aniq emas"
+      - "`work` tugab bo'lgan, shuning uchun natijasini o'qish xavfsiz"
+      - "Timer yaroqsiz holga o'tgan, `Reset` bilan ham qayta ishlamaydi"
     answer: 1
     explain: "Hujjat: AfterFunc timer'ida Stop false qaytarsa, timer ishlab bo'lgan va f o'z goroutine'ida boshlangan; Stop f tugashini kutmaydi. Tugashni bilish uchun f bilan aniq sinxronlash kerak. Qayta ishlatish mumkin: Reset ishlaydi."
   - q: "`n := 10_000_000_000` (int) o'zgaruvchi, `d := time.Duration(n) * time.Second`. `d` nima?"
     options:
-      - "317 yillik Duration"
+      - "Taxminan 317 yilga teng Duration"
       - "Kompilyatsiya xatosi: overflow"
-      - "`int64` nanosekundda o'ralib ketgan manfiy qiymat"
-      - "`time.Duration(math.MaxInt64)` (to'yinadi)"
+      - "`int64` da o'ralib ketgan manfiy qiymat"
+      - "`math.MaxInt64` da to'yingan Duration"
     answer: 2
     explain: "Duration int64 nanosekund (taxminan 290 yil). Ko'paytirish oddiy int64 arifmetikasi, o'zgaruvchi bilan overflow jim sodir bo'ladi (darsda -2346317h... chiqdi). Kompilyatsiya xatosini faqat konstanta ifoda beradi. To'yinish Sub, Round, Truncate uchun, ko'paytirish uchun emas."
 task:

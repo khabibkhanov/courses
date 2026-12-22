@@ -1,0 +1,140 @@
+- term: heavyweight lock
+  aliases: ["heavyweight lock'lar", "regular lock", "regular (heavyweight) lock"]
+  uz: "Lock manager boshqaradigan oddiy qulf: jadval, qator (tuple), transaction id, advisory va boshqa obyektlar uchun, rejimlar konflikt matritsasi bilan. Tranzaksiya oxirigacha ushlanadi, kutish va deadlock aniqlash bor, holati pg_locks'da ko'rinadi."
+  course: postgres
+  lesson: 65
+- term: fast-path lock
+  aliases: ["fast path", "fast-path"]
+  uz: "Zaif jadval qulflari (ACCESS SHARE, ROW SHARE, ROW EXCLUSIVE) uchun tezkor yo'l: qulf backend'ning o'z kichik massivida saqlanadi va umumiy lock jadvaliga tushmaydi. Kuchli qulf so'ralganda mos fast-path qulflar asosiy jadvalga ko'chiriladi."
+  course: postgres
+  lesson: 65
+- term: lock manager
+  aliases: ["lock manager'lar"]
+  uz: "Oddiy (heavyweight) qulflarni beradigan, kutish navbatini yuritadigan va deadlock'ni aniqlaydigan bo'lim. U LOCK, PROCLOCK va LOCALLOCK tuzilmalari bilan ishlaydi, to'qnashuvchi so'rovlarni kelish tartibida beradi."
+  course: postgres
+  lesson: 65
+- term: ACCESS EXCLUSIVE
+  aliases: []
+  uz: "Jadval qulfining eng kuchli rejimi: boshqa hamma rejim bilan, jumladan oddiy SELECT'ning ACCESS SHARE'i bilan ham to'qnashadi. Ko'p ALTER TABLE shakllari, DROP TABLE, TRUNCATE va VACUUM FULL shuni so'raydi."
+  course: postgres
+  lesson: 65
+- term: tuple heavyweight lock
+  aliases: ["tuple lock", "tuple lock'lar"]
+  uz: "Qatorni qulflashda qisqa muddatga olinadigan oddiy qulf (locktype = tuple): bir qatorni kutayotgan jarayonlarni navbatga qo'yadi. Haqiqiy qator qulfi esa tuple sarlavhasidagi xmax va infomask'da saqlanadi."
+  course: postgres
+  lesson: 66
+- term: FOR NO KEY UPDATE
+  aliases: []
+  uz: "Qator qulfining rejimi: FOR UPDATE'dan yengil, kalit bo'lmagan ustunlarni yangilaydigan UPDATE oladi. U boshqa tranzaksiyaning FOR KEY SHARE qulfi (tashqi kalit tekshiruvi) bilan to'qnashmaydi, shuning uchun child jadvalga yozishni to'smaydi."
+  course: postgres
+  lesson: 66
+- term: NOWAIT
+  aliases: []
+  uz: "SELECT ... FOR UPDATE va shunga o'xshash qulflash clause'ining varianti: qator darhol qulflanmasa kutmaydi, 55P03 xatosi (could not obtain lock on row) beradi. Jadvaldagi ROW SHARE qulfi baribir odatdagidek kutiladi."
+  course: postgres
+  lesson: 66
+- term: deadlock
+  aliases: ["deadlock'lar", "deadlock'ni"]
+  uz: "Ikki yoki undan ko'p tranzaksiya bir-birining qulfini kutib, hech biri oldinga siljiy olmaydigan holat. PostgreSQL uni deadlock_timeout o'tgach aniqlaydi va bitta tranzaksiyani 40P01 xatosi bilan bekor qiladi."
+  course: postgres
+  lesson: 67
+- term: deadlock_timeout
+  aliases: []
+  uz: "Qulf kutayotgan jarayon deadlock tekshiruvini ishga tushirishdan oldin kutadigan vaqt (default 1 soniya). Tekshiruv qimmat bo'lgani uchun u har kutishda emas, shu taymer tugagandagina boshlanadi. Uni superuser yoki tegishli SET privilegiyasi bor rol o'zgartira oladi."
+  course: postgres
+  lesson: 67
+- term: waits-for graph
+  aliases: ["waits-for graph'da"]
+  uz: "Deadlock aniqlashda ishlatiladigan yo'naltirilgan graf: A dan B ga yoy bor, agar A qulf kutayotgan bo'lsa va B to'qnashuvchi qulfni ushlab (yoki navbatda oldinda) turgan bo'lsa. Deadlock bo'lishi uchun va faqat shunda graf sikl hosil qiladi."
+  course: postgres
+  lesson: 67
+- term: soft edge
+  aliases: ["soft edge'lar"]
+  uz: "Waits-for graph'dagi yoy: A navbatda B ning orqasida turibdi va so'rovlari to'qnashadi, lekin B qulfni hali olmagan. Navbat tartibini o'zgartirish bilan soft edge sikli hech kimni bekor qilmasdan hal bo'lishi mumkin."
+  course: postgres
+  lesson: 67
+- term: hard edge
+  aliases: ["hard edge'lar"]
+  uz: "Waits-for graph'dagi yoy: B A so'ragan qulf bilan to'qnashadigan qulfni allaqachon ushlab turibdi. Faqat hard edge'lardan iborat sikl navbatni qayta tartiblash bilan hal bo'lmaydi, tranzaksiyalardan birini bekor qilish shart."
+  course: postgres
+  lesson: 67
+- term: advisory lock
+  aliases: ["advisory lock'lar"]
+  uz: "Ma'nosini ilova belgilaydigan qulf: PostgreSQL bigint yoki ikkita integer kalitni saqlaydi va kutishni boshqaradi, lekin nimani himoya qilishini bilmaydi. Session-level yoki transaction-level bo'ladi va umumiy lock jadvalidan joy oladi."
+  course: postgres
+  lesson: 68
+- term: session-level lock
+  aliases: ["session-level lock'lar", "session-level"]
+  uz: "Sessiya tugaguncha (yoki aniq unlock'gacha) ushlanadigan advisory lock: tranzaksiya commit yoki rollback bo'lsa ham qoladi, bir kalitni qayta olish stack bo'ladi va har biriga alohida unlock kerak. Pooler bilan xavfli."
+  course: postgres
+  lesson: 68
+- term: LWLock
+  aliases: ["lightweight lock", "LWLock'lar"]
+  uz: "Umumiy xotiradagi tuzilmalarni (buffer mapping, WAL, ProcArray) himoyalaydigan yengil qulf: shared va exclusive rejim, atomik hisoblagich asosida. Deadlock detector uni ko'rmaydi, kutish wait event sifatida chiqadi."
+  course: postgres
+  lesson: 69
+- term: spinlock
+  aliases: ["spinlock'lar"]
+  uz: "Eng past darajali qulf: atomik test-and-set bilan band bo'lguncha CPU'da aylanadi. Faqat bir necha instruksiyalik bo'lakni himoyalaydi, ichida system call yoki boshqa qulf olinmaydi. Uzoq kutilsa xato beradi."
+  course: postgres
+  lesson: 69
+- term: wait event
+  aliases: ["wait event'lar", "wait event'lari"]
+  uz: "Backend hozir nimani kutayotganini ko'rsatuvchi belgi: pg_stat_activity'da wait_event_type va wait_event ustunlari (Lock, LWLock, IO, Client va boshqa turlar). Faol, lekin hech narsa kutmayotgan backend'da NULL bo'ladi."
+  course: postgres
+  lesson: 69
+- term: lock queue
+  aliases: []
+  uz: "Bir obyekt uchun to'qnashuvchi qulf so'rovlarining kelish tartibidagi navbati. Kutayotgan ACCESS EXCLUSIVE ortida keyin kelgan oddiy SELECT'lar ham turadi, shuning uchun uzoq tranzaksiya va DDL butun jadvalni to'xtatishi mumkin."
+  course: postgres
+  lesson: 70
+- term: lock_timeout
+  aliases: []
+  uz: "Qulf olish uchun maksimal kutish vaqti (default 0, ya'ni o'chiq). Oshsa so'rov 55P03 xatosi bilan bekor qilinadi. Migratsiya sessiyasida qisqa qiymat qo'yilib, xatoda qayta urinish qilinadi."
+  course: postgres
+  lesson: 70
+- term: NOT VALID
+  aliases: []
+  uz: "Cheklov (CHECK, tashqi kalit) qo'shishning varianti: mavjud qatorlar skanlanmaydi, cheklov faqat yangi va o'zgargan qatorlarga qo'llanadi. Keyin VALIDATE CONSTRAINT eski qatorlarni SHARE UPDATE EXCLUSIVE ostida tekshiradi."
+  course: postgres
+  lesson: 70
+- term: table rewrite
+  aliases: ["table rewrite'lar"]
+  uz: "Buyruq butun jadval va indekslarini yangi faylga qayta yozishi: ACCESS EXCLUSIVE ostida va ko'p joy bilan. Volatile default, identity ustun va ko'p ustun tipi o'zgarishlari shunday; relfilenode o'zgarishidan bilinadi."
+  course: postgres
+  lesson: 70
+- term: SKIP LOCKED
+  aliases: []
+  uz: "Locking clause'ning varianti: boshqa tranzaksiya qulflagan qatorlarni kutmay o'tkazib yuboradi. Ko'rinish nomuvofiq bo'ladi, shuning uchun umumiy ishlarga yaramaydi, lekin queue jadvalidan bir nechta ishchi job olishi uchun mos."
+  course: postgres
+  lesson: 71
+- term: job queue
+  aliases: ["job queue'lar"]
+  uz: "Bajarilishi kerak bo'lgan ishlar ro'yxati va ularni oladigan ishchilar. Postgres'da jadval va holat ustuni bilan quriladi, ishchilar FOR UPDATE SKIP LOCKED bilan bir-birini to'smasdan job oladi."
+  course: postgres
+  lesson: 71
+- term: visibility timeout
+  aliases: []
+  uz: "Claim qilingan job muddati o'tgach qayta olinishi mumkin degan qoida: claim vaqti saqlanadi va davriy vazifa muddati o'tgan running job'larni pending'ga qaytaradi. Qulagan ishchi job'ni abadiy ushlab qolmasligi uchun kerak."
+  course: postgres
+  lesson: 71
+- term: dead letter
+  aliases: ["dead letter jadvali"]
+  uz: "Urinishlar chegarasidan oshgan job'lar o'tkaziladigan alohida holat yoki jadval. Zaharli job queue'ni to'ldirmaydi va uni odam ko'rib chiqishi mumkin."
+  course: postgres
+  lesson: 71
+- term: optimistic concurrency
+  aliases: ["optimistic concurrency control"]
+  uz: "Qulfsiz yondashuv: qatorni o'qiganda versiyasi eslab qolinadi, yozganda WHERE version = eski sharti qo'yiladi. 0 qator o'zgarsa, konflikt bo'lgan va ilova qayta o'qib hal qiladi."
+  course: postgres
+  lesson: 72
+- term: pessimistic locking
+  aliases: ["pessimistic lock"]
+  uz: "Konfliktni oldindan to'sish: SELECT ... FOR UPDATE qatorni o'qish bilan qulflaydi va boshqa yozuvchilar tranzaksiya oxirigacha kutadi. Konflikt tez-tez bo'lganda qulay, lekin qulf qisqa bo'lishi kerak."
+  course: postgres
+  lesson: 72
+- term: compare-and-set
+  aliases: ["CAS"]
+  uz: "Yozuv faqat qiymat kutilgan holatda bo'lsagina o'tadi: UPDATE ... WHERE id = $1 AND version = $2. Rows affected 0 bo'lsa kutilgan holat o'zgargan va yozuv bajarilmagan."
+  course: postgres
+  lesson: 72

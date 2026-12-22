@@ -1,0 +1,185 @@
+- term: race condition
+  aliases: [race condition'lar, race condition'ni, race'ni, race]
+  uz: "Dastur natijasi oqimlar yoki so'rovlar bajarilish tartibiga bog'liq bo'lgan xato. Tartib har safar boshqacha bo'lgani uchun natija ham o'zgaradi."
+  course: linux
+  lesson: 51
+- term: data race
+  aliases: [data race'lar, data race'ni]
+  uz: "Ikki oqim bitta xotira joyiga sinxronizatsiyasiz murojaat qiladi va kamida bittasi yozadi. C11 va C++11 da bu undefined behavior."
+  course: linux
+  lesson: 51
+- term: critical section
+  aliases: [critical section'lar, critical section'ni, critical section'ga]
+  uz: "Umumiy ma'lumotga tegadigan va bir vaqtda faqat bitta oqim bajarishi kerak bo'lgan kod qismi."
+  course: linux
+  lesson: 51
+- term: mutual exclusion
+  aliases: [o'zaro istisno]
+  uz: "Critical section'ga bir vaqtda faqat bitta oqim kirishi kafolati. Odatda mutex yoki atomik amal bilan ta'minlanadi."
+  course: linux
+  lesson: 51
+- term: lost update
+  aliases: [yo'qolgan yangilanish, lost update'lar]
+  uz: "Ikki oqim bir xil eski qiymatni o'qib, natijani yozganda bitta yangilanish ikkinchisining ustiga yozilib yo'qolishi."
+  course: linux
+  lesson: 51
+- term: check-then-act
+  aliases: [check-then-act xatosi]
+  uz: "Shartni tekshirib, keyin harakat qilish: tekshiruv natijasi harakat paytigacha eskirishi mumkin. Tekshiruv va harakat bitta critical section ichida bo'lishi kerak."
+  course: linux
+  lesson: 51
+- term: compare-and-swap
+  aliases: [CAS, compare-and-swap'ni, CAS tsikli]
+  uz: "Atomik amal: agar xotiradagi qiymat kutilgan eskisiga teng bo'lsa, uni yangisiga almashtiradi va muvaffaqiyatni qaytaradi. x86'da lock cmpxchg. Lock-free algoritmlarning asosi."
+  course: linux
+  lesson: 52
+- term: cache line
+  aliases: [cache line'lar, cache line'ni, cache line'da, cache line'ga]
+  uz: "Protsessor keshi va xotira o'rtasida ko'chadigan eng kichik blok, x86'da 64 bayt. Yadrolar orasida koherentlik ham shu birlikda saqlanadi."
+  course: linux
+  lesson: 52
+- term: cache coherence
+  aliases: [cache coherence protokoli, koherentlik]
+  uz: "Bir necha yadro keshlaridagi bitta xotira bloki nusxalarini bir-biriga mos tutadigan protokol. Yozuvchi yadro line'ning yagona egasi bo'ladi va boshqa nusxalar yaroqsiz qilinadi."
+  course: linux
+  lesson: 52
+- term: MESI
+  aliases: [MESI protokoli]
+  uz: "Cache coherence protokoli: har cache line har yadroda Modified, Exclusive, Shared yoki Invalid holatlaridan birida bo'ladi."
+  course: linux
+  lesson: 52
+- term: store buffer
+  aliases: [store buffer'ga, store buffer'ni, store buffer'da, store buffer'i]
+  uz: "Har yadroda yozuvlar umumiy keshga chiqquncha kutadigan FIFO navbat. Shu sababli store'dan keyingi load boshqa yadroning yozuvini ko'rmay o'tib ketishi mumkin."
+  course: linux
+  lesson: 52
+- term: false sharing
+  aliases: [false sharing'ni, false sharing'dan]
+  uz: "Mantiqan mustaqil o'zgaruvchilar bitta cache line'da bo'lgani uchun yadrolar bir-birining line'ini doim yaroqsiz qilib turishi. Davosi: tekislash va padding."
+  course: linux
+  lesson: 52
+- term: memory order
+  aliases: [memory order'lar, memory order'ni, memory ordering, xotira tartibi]
+  uz: "Atomik amalning boshqa xotira murojaatlariga nisbatan tartib kafolati: relaxed, acquire, release yoki seq_cst. Kompilyator va protsessor shu doirada qayta tartiblay oladi."
+  course: linux
+  lesson: 52
+- term: happens-before
+  aliases: [happens-before munosabati]
+  uz: "Ikki amal orasidagi tartib munosabati: birinchi amalning natijalari ikkinchisiga ko'rinishi kafolatlangan. Release store va unga mos acquire load shu munosabatni o'rnatadi."
+  course: linux
+  lesson: 52
+- term: futex
+  aliases: [futex'lar, futex'ni, futex'ga, futex so'zi]
+  uz: "Fast user-space mutex: 32 bitli oddiy so'z va ikki system call amali (FUTEX_WAIT va FUTEX_WAKE). Lock holati user space'da, kernel faqat kutuvchilarni uxlatadi va uyg'otadi."
+  course: linux
+  lesson: 53
+- term: mutex
+  aliases: [mutex'lar, mutex'ni, mutex'ga, mutex'da, mutex'dan, mutex'ning]
+  uz: "Bir vaqtda faqat bitta oqim ushlay oladigan lock, uni ushlagan oqim o'zi bo'shatadi. Band bo'lsa, kutuvchi oqim uxlaydi."
+  course: linux
+  lesson: 53
+- term: spinlock
+  aliases: [spinlock'lar, spinlock'ni, spinlock'ning, spinlock'da]
+  uz: "Lock band bo'lsa kutuvchi oqim uxlamay, CPU'ni yoqib so'zni aylanib tekshiradi. Qisqa critical section va kernel'dagi uxlab bo'lmaydigan joylar uchun."
+  course: linux
+  lesson: 53
+- term: lock holder preemption
+  aliases: [lock holder preemption'dan]
+  uz: "Lock egasi taymer uzilishida CPU'dan olinadi. Lock band qoladi, spinlock kutuvchilari esa o'z vaqt bo'lagini bo'sh aylanib sarflaydi."
+  course: linux
+  lesson: 53
+- term: optimistic spinning
+  aliases: [optimistic spin]
+  uz: "Kernel mutex'ining oraliq yo'li: lock egasi hozir boshqa yadroda ishlayotgan bo'lsa, kutuvchi uxlamasdan qisqa aylanadi, chunki ega tez bo'shatadi."
+  course: linux
+  lesson: 53
+- term: semaphore
+  aliases: [semaphore'lar, semaphore'ni, semaphore'ga, semaphore'da, semaphore'ning, semaphore'dan]
+  uz: "Noldan kichik bo'lmaydigan hisoblagich: sem_wait uni kamaytiradi yoki nol bo'lsa kutadi, sem_post oshiradi va kutuvchini uyg'otadi. Egasi yo'q, hisoblagich 'eslab qoladi'."
+  course: linux
+  lesson: 54
+- term: condition variable
+  aliases: [condition variable'lar, condition variable'ni, condvar, condvar'ni, condvar'da, condvar'ga]
+  uz: "Oqimlar biror shart bajarilishini kutadigan navbat. Shart umumiy o'zgaruvchida saqlanadi va mutex bilan himoyalanadi; wait mutex'ni bo'shatib atomik uxlaydi."
+  course: linux
+  lesson: 54
+- term: spurious wakeup
+  aliases: [spurious wakeup'ga, spurious wakeup'ni, spurious wakeup'dan]
+  uz: "Condition variable kutishidan hech kim signal yubormasdan uyg'onish. POSIX buni ruxsat etadi, shuning uchun wait doim while sikli ichida shartni qayta tekshirishi kerak."
+  course: linux
+  lesson: 54
+- term: lost wakeup
+  aliases: [yo'qolgan uyg'otish, yo'qolgan signal]
+  uz: "Signal kutuvchi yo'q paytda yuboriladi va yo'qoladi; keyin kelgan oqim predicate tekshirmay wait qilib, abadiy uxlaydi."
+  course: linux
+  lesson: 54
+- term: thundering herd
+  aliases: [thundering herd'ga]
+  uz: "Bitta hodisada ko'p kutuvchining bir vaqtda uyg'otilishi, ulardan faqat bittasi ish topishi va qolganlari qayta uxlashi. CPU va scheduler'ni bekorga band qiladi."
+  course: linux
+  lesson: 54
+- term: deadlock
+  aliases: [deadlock'lar, deadlock'ni, deadlock'ga, deadlock'da, deadlock'dan, deadlock'ning]
+  uz: "Bir nechta oqim yoki tranzaktsiya bir-birining ushlab turgan resursini kutadi va hech biri davom eta olmaydi. To'rt shart (o'zaro istisno, hold and wait, preemption yo'qligi, circular wait) birga bo'lishi kerak."
+  course: linux
+  lesson: 55
+- term: circular wait
+  aliases: [halqa bo'yicha kutish]
+  uz: "Deadlock sharti: oqimlar halqa hosil qiladi, T0 T1 ni kutadi, T1 T2 ni, oxirgisi T0 ni. Barcha lock'lar uchun global tartib shu shartni buzadi."
+  course: linux
+  lesson: 55
+- term: hold and wait
+  aliases: [hold-and-wait]
+  uz: "Deadlock sharti: oqim bitta resursni ushlab turib boshqasini kutadi. trylock bilan orqaga qaytish yoki hamma lock'ni bir vaqtda olish shu shartni buzadi."
+  course: linux
+  lesson: 55
+- term: wait-for graf
+  aliases: [wait-for graf'da, wait-for graf'dagi, wait-for graf'ni, wait-for grafni]
+  uz: "Tugunlari oqimlar bo'lgan graf: Ti -> Tj qirrasi 'Ti ni Tj ushlab turgan resursni kutmoqda'. Har oqim bitta narsani kutganda, grafdagi sikl deadlock bor degani."
+  course: linux
+  lesson: 55
+- term: livelock
+  aliases: [livelock'ga, livelock'ni]
+  uz: "Oqimlar bloklanmaydi, ishlaydi, lekin bir-birining harakatiga javob berib oldinga siljimaydi. CPU yonadi, ish bajarilmaydi."
+  course: linux
+  lesson: 55
+- term: lockdep
+  aliases: [lockdep'ni, lockdep'ga, lockdep'dan]
+  uz: "Linux kernel'dagi runtime validator: lock-class'lar orasidagi olish tartibi grafini yig'ib, inversiya sikli topilsa deadlock hali yuz bermagan bo'lsa ham xabar beradi."
+  course: linux
+  lesson: 55
+- term: reader-writer lock
+  aliases: [rwlock, reader-writer lock'ni, reader-writer lock'ning, rwlock'ni, rwlock'ning, rwlock'ga, rwlock'dan]
+  uz: "Lock'ning turi: istalgancha o'quvchi yoki bitta yozuvchi ichkarida bo'la oladi. O'qish ko'p bo'lganda parallellik beradi, lekin siyosat (kimni afzal ko'rish) va ichki hisoblagich narxi bor."
+  course: linux
+  lesson: 56
+- term: writer starvation
+  aliases: [writer starvation'ga]
+  uz: "Reader-writer lock'da uzluksiz kelayotgan o'quvchilar tufayli yozuvchi lock'ni ola olmay kutaveradigan holat. glibc'ning default siyosati o'quvchini afzal ko'radi, shuning uchun bu o'lchovda writer 1002 ms kutdi."
+  course: linux
+  lesson: 56
+- term: RCU
+  aliases: [read-copy-update]
+  uz: "Read-copy-update: o'quvchi lock olmay pointer orqali o'qiydi, yozuvchi nusxa tayyorlab pointer'ni atomik almashtiradi va eski nusxani grace period'dan keyin bo'shatadi. O'qish ko'p, yozish kam bo'lganda juda arzon."
+  course: linux
+  lesson: 56
+- term: grace period
+  aliases: [grace period'dan, grace period'ni, grace period'gacha, grace period'lar, grace period'ga]
+  uz: "RCU'da pointer almashtirilgandan keyin, shu paytda mavjud bo'lgan hamma read-side critical section'lar tugaguncha o'tadigan muddat. Shundan keyingina eski nusxani bo'shatish xavfsiz."
+  course: linux
+  lesson: 56
+- term: read-side critical section
+  aliases: [read-side critical section'lar, read-side critical section'ni, read-side critical section'lari, read-side critical section'lar tugashini]
+  uz: "RCU'da rcu_read_lock() va rcu_read_unlock() oralig'i. Bu orada o'qilgan struktura bo'shatilmaydi, lekin ichida bloklanish mumkin emas."
+  course: linux
+  lesson: 56
+- term: priority inheritance
+  aliases: [priority inheritance'siz, priority inheritance'ning, priority inheritance'ni, inheritance]
+  uz: "Lock egasi kutayotgan yuqori priority'li thread'ning priority'sini unlock'gacha vaqtincha oladi, zanjir bo'ylab tarqaladi. Unbounded priority inversion'ni davolaydi: kutish egasining ishi bilan chegaralanadi."
+  course: linux
+  lesson: 56
+- term: rt-mutex
+  aliases: [rt-mutex'ga, rt-mutex'ni, rt-mutex'ning, PI-futex]
+  uz: "Linux kernel'dagi priority inheritance'li mutex. PTHREAD_PRIO_INHERIT mutex'i raqobat bo'lganda FUTEX_LOCK_PI orqali shu mexanizmga o'tadi."
+  course: linux
+  lesson: 56

@@ -10,26 +10,26 @@ sources:
 quiz:
   - q: "`InvoiceService.lateFee(contract)` metodi `contract.dueDate`, `contract.monthlyRent`, `contract.penaltyRate`, `contract.graceDays` ni o'qiydi va o'z klassining hech qanday maydonini ishlatmaydi. Qaysi smell va qaysi refaktoring?"
     options:
-      - "Feature Envy, Move Function bilan hisobni `Contract` ga ko'chirish"
-      - "Data Clumps, Introduce Parameter Object"
-      - "Middle Man, Remove Middle Man"
-      - "Long Function, Extract Function"
+      - "Feature Envy: Move Function bilan hisobni `Contract`ga ko'chirish"
+      - "Data Clumps: Introduce Parameter Object bilan to'rt maydonni obyekt qilish"
+      - "Middle Man: Remove Middle Man bilan servisni zanjirdan olib tashlash"
+      - "Long Function: Extract Function bilan hisobni bo'laklash"
     answer: 0
     explain: "Metod boshqa obyektning ma'lumotiga o'zinikidan ko'proq qiziqadi - bu Feature Envy. Kitob tavsiyasi: funksiyani ma'lumot yoniga ko'chiring (Move Function). Agar faqat bir qismi \"hasadgo'y\" bo'lsa, avval Extract Function."
   - q: "Kitob Data Clumps uchun qanday sinovni taklif qiladi?"
     options:
-      - "Agar guruh uchtadan ko'p maydondan iborat bo'lsa, bu clump"
-      - "Agar maydonlar bir xil tipga ega bo'lsa"
-      - "Qiymatlardan birini o'chirib ko'ring: qolganlari alohida ma'no saqlamasa, bu yetishmayotgan obyekt"
-      - "Agar maydonlar bir xil prefiksga ega bo'lsa"
+      - "Guruh uchtadan ko'p qiymatdan iborat bo'lib, kamida uch joyda uchrasa, bu clump"
+      - "Guruhdagi barcha qiymatlar bir xil primitiv tipga ega bo'lsa, bu yetishmayotgan obyekt"
+      - "Bitta qiymatni o'chirib ko'ring: qolganlari ma'nosini yo'qotsa, bu yetishmayotgan obyekt"
+      - "Guruhdagi nomlar umumiy prefiks yoki suffiksga ega bo'lsa, bu yetishmayotgan obyekt"
     answer: 2
     explain: "Mualliflarning sinovi: bitta qiymatni o'chirsangiz, qolganlari mantiqiy bo'lib qoladimi? `lat` siz `lng` ma'nosiz - demak ular bitta `Coordinates` obyekti. Prefiks Large Class uchun foydali belgi, lekin clump sinovi emas."
   - q: "Nega 2-nashrda \"Switch Statements\" smell'i \"Repeated Switches\" ga almashtirilgan?"
     options:
-      - "Chunki switch JavaScript'da yomon ishlaydi"
-      - "Chunki polimorfizm endi keng tarqalgan va bitta switch o'z-o'zidan ogohlantirish belgisi emas, muammo bir xil shartning takrorlanishida"
-      - "Chunki switch o'rniga har doim if/else ishlatish kerak"
-      - "Chunki Fowler polimorfizmni endi tavsiya qilmaydi"
+      - "Chunki zamonaviy JavaScript'da `switch` polimorf chaqiruvdan sekin ishlaydi"
+      - "Chunki muammo bitta `switch`da emas, bir xil shartning takrorlanishida"
+      - "Chunki har qanday `switch`ni `if/else` zanjiriga aylantirish tavsiya qilinadi"
+      - "Chunki Fowler endi polimorfizmdan voz kechib, shartli mantiqni yoqlaydi"
     answer: 1
     explain: "1-nashr yozilgan paytda polimorfizm kam qadrlangan edi va mualliflar har qanday switch'ga e'tiborni tortmoqchi edi. Endi muammo faqat bir xil switch/if zanjiri bir nechta joyda takrorlanganda: yangi holat qo'shish uchun hamma nusxani topish kerak bo'ladi."
   - q: "Quyidagi kodda qaysi smell va qaysi refaktoring? `let total = 0; for (const t of trips) { if (t.status === 'done') total += t.distanceKm; }`"
@@ -42,18 +42,18 @@ quiz:
     explain: "Kitob Loops'ni smell sifatida 2-nashrga qo'shgan: first-class funksiyalar keng tarqalgan bugungi tillarda `filter` va `reduce` qaysi elementlar qayta ishlanishi va ular bilan nima qilinishini aniqroq ko'rsatadi. Lekin bu smell, qoida emas (Qachon qo'llamaslik bo'limiga qarang)."
   - q: "`status: string` maydoni bo'yicha `if (status === 'active')`, `if (status === 'blocked')` kabi tekshiruvlar kodning 7 joyida bor. Kitob Primitive Obsession uchun qaysi yo'lni ko'rsatadi?"
     options:
-      - "Status'ni raqamga aylantirish"
+      - "Status'ni string o'rniga raqamli konstantaga aylantirib, tekshiruvlarni shu raqamlar bilan yozish"
       - "Replace Type Code with Subclasses, keyin Replace Conditional with Polymorphism"
-      - "Har bir joyga komment qo'shish"
-      - "Inline Function"
+      - "Har bir tekshiruv yoniga status qiymatlari va ularning ma'nosini tushuntiradigan komment qo'shib chiqish"
+      - "Inline Function bilan status'ga oid yordamchi funksiyalarni chaqirilgan joylarga qaytarib yozish"
     answer: 1
     explain: "Shartli xatti-harakatni boshqaradigan type code uchun kitob shu ikki qadamni tavsiya qiladi. TypeScript'da subklasslar o'rniga discriminated union va lookup jadval ham ko'pincha yetarli (26-dars)."
   - q: "Data Class smell'ining asosiy istisnosi qaysi?"
     options:
-      - "DTO'lar hech qachon smell emas"
-      - "Ikkitadan kam maydonli klasslar"
-      - "Alohida funksiya qaytaradigan natija yozuvi, masalan Split Phase'ning o'zgarmas oraliq strukturasi"
-      - "Prisma modellari"
+      - "Tarmoqdan kelib, keyin ham o'zgartirib boriladigan DTO'lar"
+      - "Ikkitadan kam maydonli, xatti-harakatsiz klasslar"
+      - "Split Phase natijasi kabi o'zgarmas natija yozuvlari"
+      - "Prisma modellari, chunki ularga metod qo'shib bo'lmaydi"
     answer: 2
     explain: "Kitob aniq aytadi: Split Phase natijasida paydo bo'ladigan o'zgarmas natija yozuvlari Data Class qoidasining asosiy istisnosi. Ularning maydonlarini inkapsulyatsiya qilish shart emas."
 task:

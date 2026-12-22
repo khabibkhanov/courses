@@ -12,42 +12,42 @@ sources:
 quiz:
   - q: "`app/layout.tsx` faylining tepasiga 'use client' qo'yildi, chunki navbar'dagi qidiruv maydoniga useState kerak edi. Bu qarorning asosiy narxi nima?"
     options:
-      - "Layout endi umuman render bo'lmaydi"
-      - "Layout import qilgan barcha modullar client bundle'ga tushadi va server'da ma'lumot yuklash imkoniyati yo'qoladi"
-      - "SEO butunlay ishlamay qoladi"
-      - "Hech qanday narx yo'q, Next.js buni avtomatik optimallashtiradi"
+      - "Layout server'da ham, client'da ham render bo'lmay, sahifa bo'sh qoladi"
+      - "Layout import'lari client bundle'ga tushadi va server'da yuklash yo'qoladi"
+      - "Sahifalar server'da HTML bermay qoladi va SEO butunlay ishlamaydi"
+      - "Narxi yo'q: Next.js `useState` ishlatmagan qismlarni server'da qoldiradi"
     answer: 1
     explain: "Hujjatga ko'ra 'use client' bilan belgilangan faylning barcha importlari va u to'g'ridan-to'g'ri render qiladigan komponentlar client bundle'ga kiradi. To'g'ri yo'l - faqat Search komponentini client qilish va layout'ni server'da qoldirish."
   - q: "Client komponent (Modal) ichida server'da ma'lumot yuklaydigan Cart komponentini ko'rsatish kerak. Qanday qilinadi?"
     options:
-      - "Modal faylida Cart'ni import qilish"
-      - "Cart'ni ham client komponentga aylantirib, useEffect bilan fetch qilish"
-      - "Server komponent Page ichida <Modal><Cart /></Modal> yozish: Cart server'da render bo'lib, children sifatida uzatiladi"
-      - "Cart'ni iframe ichiga joylash"
+      - "`Modal` faylida `Cart`ni import qilib, uni to'g'ridan-to'g'ri render qilish"
+      - "`Cart`ni ham client komponent qilib, ma'lumotni `useEffect` bilan yuklab olish"
+      - "Server'dagi `Page`da `<Modal><Cart /></Modal>` yozib, `Cart`ni children qilish"
+      - "`Cart`ni alohida route qilib, `Modal` ichida `iframe` orqali ko'rsatish"
     answer: 2
     explain: "Server komponentlarni client komponentga props (odatda children) orqali uzatish mumkin. Ular client modul grafiga kirmaydi, server'da oldindan render bo'ladi. Modal ichida import qilish esa Cart'ni client grafiga tortadi."
   - q: "Server Action `deleteVehicle(id)` faqat admin sahifasida ishlatiladi va sahifa o'zi admin'ni tekshiradi. Action ichida qayta tekshirish kerakmi?"
     options:
-      - "Ha: Server Action to'g'ridan-to'g'ri POST so'rov bilan chaqirilishi mumkin, sahifa darajasidagi tekshiruv unga tarqalmaydi"
-      - "Yo'q, sahifa tekshiruvi yetarli"
-      - "Yo'q, chunki action ID'lari shifrlangan va topib bo'lmaydi"
-      - "Faqat production'da kerak"
+      - "Ha: action'ni sahifani chetlab, to'g'ridan-to'g'ri POST bilan chaqirsa bo'ladi"
+      - "Yo'q: sahifadagi admin tekshiruvi unda ishlatilgan action'larga ham tarqaladi"
+      - "Yo'q: action ID'lari shifrlangan, shu sabab begona odam ularni hech qanday topa olmaydi"
+      - "Faqat development'da: production build action'larni avtomatik himoyalab qo'yadi"
     answer: 0
     explain: "Next.js Data Security qo'llanmasi ochiq aytadi: sahifadagi autentifikatsiya undagi Server Action'larga tarqalmaydi, har bir action ichida qayta tekshiring. Shifrlangan ID'lar qo'shimcha himoya, lekin authorization o'rnini bosmaydi."
   - q: "`lib/db.ts` faylida DATABASE_URL o'qiladi. Uni tasodifan client komponentga import qilishdan qanday himoyalanish mumkin?"
     options:
-      - "Fayl nomini db.server.ts qilish"
-      - "O'zgaruvchini NEXT_PUBLIC_DATABASE_URL deb nomlash"
-      - "Faylga 'use server' qo'yish"
-      - "Faylning boshida import 'server-only' yozish: client modul uni import qilsa, build xato beradi"
+      - "Fayl nomini `db.server.ts` qilish: Next.js bunday nomni build'da bloklaydi"
+      - "O'zgaruvchini `NEXT_PUBLIC_DATABASE_URL` deb nomlab, ochiqligini aniq belgilab qo'yish"
+      - "Fayl boshiga `'use server'` qo'yib, uni client'dan import qilishni taqiqlash"
+      - "Boshiga `import 'server-only'` yozish: noto'g'ri import build'ni to'xtatadi"
     answer: 3
     explain: "server-only importi modulni faqat server'da ishlatishni majburlaydi va noto'g'ri importda build vaqtida aniq xato beradi. NEXT_PUBLIC_ prefiksi aksincha qiymatni client bundle'ga qo'shadi. 'use server' fayldagi funksiyalarni client'dan chaqiriladigan Server Function'larga aylantiradi, bu himoya emas."
   - q: "Server komponent Prisma'dan to'liq `User` yozuvini (passwordHash bilan) olib, uni client komponentga prop sifatida uzatadi. UI faqat ism va avatar ko'rsatadi. Muammo nima?"
     options:
-      - "Prop'lar serializatsiya bo'lmaydi"
-      - "Client komponentga uzatilgan prop'lar RSC payload orqali brauzerga yetib boradi, demak passwordHash ham ochiladi. DAL faqat kerakli maydonli DTO qaytarishi kerak"
-      - "Muammo yo'q, chunki UI passwordHash'ni ko'rsatmaydi"
-      - "Faqat performance muammosi"
+      - "Prisma obyektlari serializatsiya bo'lmaydi va prop uzatishda xato chiqadi"
+      - "Prop'lar brauzerga yuboriladi, demak `passwordHash` ham tarmoq javobida ochilib qoladi"
+      - "Muammo yo'q, chunki UI `passwordHash`ni hech qayerda ko'rsatmaydi"
+      - "Faqat performance muammosi: ortiqcha maydonlar RSC payload'ni kattalashtiradi"
     answer: 1
     explain: "Server'dan client'ga uzatilgan har bir prop serializatsiya qilinib brauzerga yuboriladi. Ko'rsatilmasa ham, u tarmoq javobida bor. Data Security qo'llanmasi DAL'dan minimal DTO qaytarishni tavsiya qiladi."
 task:

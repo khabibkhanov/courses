@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Pipeline'ning parse bosqichida 3 ta worker goroutine bitta `out` kanaliga yozadi. `out` ni kim yopishi kerak?"
     options:
-      - "Har worker o'zi tugagach `close(out)` chaqiradi"
-      - "Hamma workerlar tugaganini kutadigan alohida goroutine (WaitGroup.Wait dan keyin) bir marta yopadi"
-      - "Qabul qiluvchi (keyingi bosqich), chunki u kanalni o'qiydi"
-      - "Hech kim: kanalni yopish shart emas, garbage collector tozalaydi"
+      - "Har bir worker ishi tugagach o'zi `close(out)` chaqiradi"
+      - "`WaitGroup.Wait` dan keyin alohida goroutine bir marta yopadi"
+      - "Qabul qiluvchi bosqich kerakli natijalarni olgach yopadi"
+      - "Hech kim: `range` GC yordamida tugashni o'zi aniqlaydi"
     answer: 1
     explain: "Kanalni yuboruvchi tomon yopadi va aynan bir marta. Bir nechta yuboruvchi bo'lsa, ularni sanab, hammasi tugagach yopadigan koordinator kerak. Har worker yopsa, ikkinchi `close` panic beradi. Qabul qiluvchi yopsa, yuboruvchi yopiq kanalga yozib panic qiladi. Yopilmagan kanal esa `range` qiladigan qabul qiluvchini abadiy bloklaydi."
   - q: "`errgroup.WithContext` qaytargan kontekst qachon bekor qilinadi?"
     options:
-      - "Faqat Wait chaqirilmaguncha"
-      - "Faqat tashqi (ota) kontekst bekor qilinganda"
-      - "Har bir Go funksiyasi tugagach"
-      - "Go ga berilgan funksiyalardan biri birinchi marta nil bo'lmagan xato qaytarganda yoki Wait birinchi marta qaytganda"
+      - "`Wait` chaqirilgan zahoti, funksiyalar ishlab tursa ham"
+      - "Faqat ota context bekor bo'lganda, funksiya xatosi ta'sir qilmaydi"
+      - "`Go` funksiyalaridan biri xatosiz bo'lsa ham tugashi bilan"
+      - "Birinchi nil bo'lmagan xatoda yoki `Wait` birinchi marta qaytganda"
     answer: 3
     explain: "Shu mexanizm 'bittasi yiqilsa, qolganlar to'xtasin' xatti-harakatini beradi. Ota kontekst bekor qilinsa, hosila kontekst ham bekor bo'ladi, lekin bu yagona sabab emas. Oddiy muvaffaqiyatli tugash kontekstni bekor qilmaydi (Wait qaytguncha)."
   - q: "Supervisor xato bo'lgan komponentni kutishsiz va cheksiz qayta ishga tushiradi (`for { run() }`). Komponent har safar 1 ms ichida yiqiladi. Bu nimaga olib keladi?"
     options:
-      - "CPU va log'ni to'ldiradigan crash loop: yiqilish sababi bartaraf bo'lmaguncha tizim resurslarini yeb qo'yadi va bog'liq xizmatlarni ham bo'g'adi"
-      - "Hech qanday muammo: supervisor shunday ishlashi kerak"
-      - "Goroutine'lar o'z-o'zidan to'xtaydi"
-      - "Dastur tezroq tiklanadi va bu eng yaxshi strategiya"
+      - "CPU va log'ni to'ldirib, resurslarni yeydigan crash loop paydo bo'ladi"
+      - "Muammo yo'q: darhol qayta ishga tushirish supervisor'ning vazifasi"
+      - "Runtime tez yiqilayotgan goroutine'ni aniqlab, o'zi to'xtatadi"
+      - "Komponent tez tiklanadi, chunki har urinishda xato ehtimoli kamayadi"
     answer: 0
     explain: "Qayta ishga tushirish backoff (kutish vaqti oshib borishi), maksimal urinish soni yoki circuit holatisiz xavfli. Doimiy xato (noto'g'ri sozlama) qayta ishga tushirish bilan tuzalmaydi; supervisor oxirida taslim bo'lib xatoni yuqoriga berishi kerak."
   - q: "Quyidagi kod nima chiqaradi?\n\n```go\nq := make(chan int, 4)\naccepted := 0\nfor i := 0; i < 10; i++ {\n    select {\n    case q <- i:\n        accepted++\n    default:\n    }\n}\nfmt.Println(accepted, len(q))\n```"
@@ -46,18 +46,18 @@ quiz:
     explain: "Buferi 4 bo'lgan kanalga hech kim o'qimasa, to'rtta yuborish muvaffaqiyatli, qolgan oltitasi `default` shoxiga tushadi va tashlanadi. accepted 4, len(q) 4. `default` bo'lmaganida to'rtinchidan keyingi yuborish bloklanib, deadlock bo'lardi. Bu load shedding'ning eng sodda ko'rinishi."
   - q: "Goroutine ichida panic bo'ldi, chaqiruvchi funksiyada `defer func() { recover() }()` bor. Panic ushlanadimi?"
     options:
-      - "Yo'q: recover faqat o'z goroutine'idagi deferred funksiyada panic'ni ushlaydi; boshqa goroutine'dagi panic butun jarayonni yiqitadi"
-      - "Ha, recover butun jarayondagi har qanday panic'ni ushlaydi"
-      - "Ha, lekin faqat main goroutine'da"
-      - "Yo'q, lekin jarayon yiqilmaydi, faqat goroutine to'xtaydi"
+      - "Yo'q: recover faqat o'z goroutine'idagi panic'ni ushlay oladi"
+      - "Ha: recover jarayondagi istalgan goroutine panic'ini ushlaydi"
+      - "Ha: chaqiruvchi shu goroutine'ni ishga tushirgani uchun ushlaydi"
+      - "Yo'q, lekin panic faqat o'sha goroutine'ni to'xtatib qo'yadi"
     answer: 0
     explain: "Panic goroutine'ning o'z stack'i bo'ylab ko'tariladi; boshqa goroutine'ning defer'lari unga ta'sir qilmaydi. Ushlanmagan panic butun dasturni to'xtatadi. Shuning uchun uzoq yashovchi goroutine chegarasida (runRecover kabi) o'z recover'i bo'lishi kerak."
   - q: "GPS nuqtalari oqimi to'lib ketdi. Qaysi qaror to'g'ri?"
     options:
-      - "Navbatni cheksiz qilish, xotira yetguncha"
-      - "To'lov tranzaksiyalari navbatida ham xuddi shunday eski xabarlarni jimgina tashlash"
-      - "Hamma so'rovlarni qabul qilib, hech narsa qaytarmaslik"
-      - "Telemetriya uchun yangi nuqta kelganda eskisini tashlash yoki 503 qaytarish mumkin; to'lovlar uchun esa tashlash mumkin emas, backpressure va aniq xato kerak"
+      - "Navbatni cheksiz qilib, xotira yetguncha barcha xabarlarni yig'ish"
+      - "To'lov navbatida ham telemetriya kabi eski xabarlarni jimgina tashlash"
+      - "Hamma so'rovga darhol 200 qaytarib, sig'maganini hisobsiz tashlash"
+      - "Telemetriyada eskisini tashlash mumkin, to'lovda backpressure kerak"
     answer: 3
     explain: "Degradatsiya biznes ma'nosiga bog'liq: telemetriyada keyingi nuqta eskisini almashtiradi, to'lovda yo'qolgan xabar pul yo'qotishdir. Cheksiz navbat muammoni yashiradi va OOM bilan tugaydi. Jimgina tashlash esa hisoblagichsiz ko'rinmaydigan ma'lumot yo'qotishdir."
 task:

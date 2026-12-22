@@ -16,10 +16,10 @@
     {
       "q": "Ikki marta `get_string` bilan \"olma\" kiritildi va `s == t` tekshirildi. Natija va sababi?",
       "options": [
-        "Yolg'on: string - manzil, == ikki xil massivning manzillarini solishtiradi",
-        "Rost: harflar bir xil",
-        "Kompilyatsiya xatosi: satrlarni == bilan solishtirib bo'lmaydi",
-        "Rost, chunki kompilyator bir xil satrlarni birlashtiradi"
+        "Yolg'on: == satr mazmunini emas, ikkita alohida manzilni solishtiradi",
+        "Rost: == ikkala satrning harflarini birma-bir solishtirib chiqadi",
+        "Kompilyatsiya xatosi: C da satrlarni == bilan solishtirib bo'lmaydi",
+        "Rost: kompilyator bir xil kiritilgan satrlarni bitta joyga yig'adi"
       ],
       "answer": 0,
       "why": "get_string har chaqiruvda yangi massiv ajratadi; == mazmunni emas, manzillarni solishtiradi. Mazmun uchun strcmp(s, t) == 0."
@@ -50,10 +50,10 @@
     {
       "q": "`char city[8]; strcpy(city, \"Samarqand\");` ni oddiy (sanitizer'siz) kompilyatsiya qilib ishga tushirganda \"Samarqand\" chiqdi. Qaysi xulosa to'g'ri?",
       "options": [
-        "Kod to'g'ri: strcpy buferni o'zi kengaytirdi",
-        "Kod xato: 10 bayt 8 baytli massivga yozildi; bu UB, jim o'tishi ham mumkin edi",
-        "Kod to'g'ri, chunki NUL hisobga kirmaydi",
-        "Xato faqat 32-bitli platformada bo'ladi"
+        "Kod to'g'ri: strcpy manbaga qarab city buferini o'zi kengaytiradi",
+        "Kod xato: 10 bayt 8 baytli massivga yozilgan, bu UB va jim o'tishi mumkin",
+        "Kod to'g'ri: NUL belgisi hisobga kirmaydi va satr massivga to'liq sig'adi",
+        "Kod faqat 32-bitli platformada xato, 64-bitlida padding doim yetarli"
       ],
       "answer": 1,
       "why": "strcpy dest o'lchamini bilmaydi va 9 + 1 = 10 bayt yozadi. To'g'ri natija ko'rinishi UB yo'qligini isbotlamaydi; brauzer muhiti buni stack-buffer-overflow deb to'xtatadi."
@@ -61,13 +61,13 @@
     {
       "q": "Nega `toupper(s[i])` o'rniga `toupper((unsigned char) s[i])` yoziladi?",
       "options": [
-        "toupper faqat unsigned char qaytaradi",
-        "Aks holda kompilyatsiya xatosi bo'ladi",
-        "Signed char da UTF-8 baytlari manfiy bo'ladi, ctype.h funksiyalari uchun bu undefined behavior",
-        "unsigned char tezroq ishlaydi"
+        "Chunki toupper natijani doim unsigned char tipida qaytaradi",
+        "Chunki cast bo'lmasa kompilyator tip mosmasligi xatosini beradi",
+        "Chunki signed `char` dagi manfiy qiymat ctype.h da undefined behavior",
+        "Chunki unsigned char bilan toupper ancha tezroq ishlaydi"
       ],
       "answer": 2,
-      "why": "Argument unsigned char diapazonida yoki EOF bo'lishi kerak. x86-64 va wasm32 da char signed, 0xD0 kabi bayt -48 bo'lib qoladi."
+      "why": "Argument unsigned char diapazonida yoki EOF bo'lishi kerak. x86-64 va wasm32 da char signed, UTF-8 ning 0xD0 kabi bayti -48 bo'lib qoladi."
     },
     {
       "q": "`string words[3] = {\"olma\", \"nok\", \"uzum\"};` va `char grid[3][5] = {\"olma\", \"nok\", \"uzum\"};` uchun brauzer muhitida (wasm32) `sizeof` qiymatlari?",
@@ -78,10 +78,10 @@
     {
       "q": "`char *p = \"olma\"; p[0] = 'O';` va `char a[] = \"olma\"; a[0] = 'O';` haqida qaysi biri to'g'ri?",
       "options": [
-        "Ikkalasi ham to'g'ri",
-        "Ikkalasi ham kompilyatsiya xatosi",
-        "Birinchisi to'g'ri, ikkinchisi UB",
-        "Birinchisi literalni o'zgartiradi (UB), ikkinchisi nusxani o'zgartiradi (to'g'ri)"
+        "Ikkalasi ham to'g'ri, chunki ikkala holatda satr xotiraga nusxalanadi",
+        "Ikkalasi ham kompilyatsiya xatosi, chunki string literal const tipida",
+        "Birinchisi to'g'ri, ikkinchisi UB, chunki massiv elementi o'zgarmaydi",
+        "Birinchisi literalni o'zgartiradi (UB), ikkinchisi nusxani (to'g'ri)"
       ],
       "answer": 3,
       "why": "p literalning o'ziga qaraydi va literalni o'zgartirish UB. char a[] = \"...\" literaldan o'zgartiriladigan nusxa oladi."

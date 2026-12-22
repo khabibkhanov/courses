@@ -12,50 +12,50 @@ sources:
 quiz:
   - q: "`sql.DB` nima?"
     options:
-      - "Bitta ma'lumotlar bazasi ulanishi; goroutine'lar uni navbat bilan ishlatadi"
-      - "Ulanishlar havzasi (pool) uchun xavfsiz bir vaqtda ishlatiladigan tutqich; odatda jarayon bo'yicha bitta yaratiladi va umr bo'yi qayta ishlatiladi"
-      - "Har so'rovda yangi ulanish ochadigan yordamchi"
-      - "Faqat tranzaksiyalar uchun mo'ljallangan obyekt"
+      - "Bitta ma'lumotlar bazasi ulanishi; goroutine'lar uni mutex orqali navbat bilan ishlatadi"
+      - "Bir vaqtda ishlatishga xavfsiz ulanishlar havzasi (pool) uchun tutqich"
+      - "Har so'rovda yangi ulanish ochib, so'rov tugashi bilan uni yopadigan yordamchi obyekt"
+      - "Bitta tranzaksiya holatini saqlaydigan va Commit'dan keyin yaroqsiz bo'ladigan obyekt"
     answer: 1
     explain: "sql.DB ko'p goroutine'dan bir vaqtda ishlatilishi uchun yozilgan va ichida ulanishlar havzasini boshqaradi. Har so'rovda sql.Open/Close qilish havzani yo'qqa chiqaradi. Lokal sinovda ikki so'rov ikki real ulanish ochdi va qayta ishlatdi."
   - q: "`MaxOpenConns=2` bilan ikki `Rows` yopilmay qoldi. Uchinchi `QueryContext(ctx100ms, ...)` nima beradi?"
     options:
-      - "Yangi (uchinchi) ulanish ochib, so'rovni bajaradi"
-      - "Darhol `sql.ErrConnDone` xatosini qaytaradi"
-      - "Bo'sh ulanish kutadi va 100 ms dan keyin `context deadline exceeded` bilan tugaydi; Stats da WaitCount oshadi"
-      - "Eng eski Rows'ni majburan yopadi"
+      - "Limitdan tashqari uchinchi ulanish ochadi va so'rovni darhol bajaradi"
+      - "Kutmasdan darhol `sql.ErrConnDone` xatosini qaytaradi"
+      - "Bo'sh ulanishni kutadi va `context deadline exceeded` bilan tugaydi"
+      - "Eng eski `Rows` ni majburan yopadi va uning ulanishini uchinchi so'rovga beradi"
     answer: 2
     explain: "Havza to'lganda chaqiruv bo'sh ulanishni kutadi, context tugasa kutish bekor bo'ladi. Lokal chiqish: 'context deadline exceeded', open=2 inUse=2, waitCount=1. Sabab: Rows.Close chaqirilmagan."
   - q: "`for rows.Next() { ... }` tugagach nega `rows.Err()` tekshiriladi?"
     options:
-      - "Chunki Next() false qaytarishi ikki sababdan bo'lishi mumkin: qatorlar tugadi yoki o'qishda xato bo'ldi; farqni faqat Err() ko'rsatadi"
-      - "Chunki Err() ulanishni havzaga qaytaradi"
-      - "Chunki Err() Close() o'rniga ishlaydi"
-      - "Tekshirish shart emas: Next() xatoda panic qiladi"
+      - "Next() false bo'lishi qatorlar tugaganini ham, o'qish xatosini ham bildirishi mumkin"
+      - "Err() chaqirilgandagina ulanish havzaga qaytadi, aks holda u band qoladi"
+      - "Err() aslida Close() vazifasini bajaradi va natija to'plamini yopadi"
+      - "Tekshirish ortiqcha: o'qishda xato bo'lsa, Next() o'zi panic qiladi"
     answer: 0
     explain: "Next false qaytargach, iteratsiya normal tugaganmi yoki yarim yo'lda uzilganmi, Rows.Err() ga qarab bilinadi. Tekshirilmasa, qisman natija to'liq deb qabul qilinadi. Rows.Close esa alohida: ulanishni havzaga qaytarish uchun kerak (defer bilan)."
   - q: "`db.QueryRowContext(ctx, q).Scan(&id)` qator topmadi va `sql.ErrNoRows` qaytdi. Bu xatoni qanday ishlash to'g'ri?"
     options:
-      - "Har doim 500 Internal Server Error"
-      - "`errors.Is(err, sql.ErrNoRows)` bilan ajratib, 'topilmadi' (masalan 404) yoki bo'sh natija deb qayta ishlash; boshqa xatolar tizim xatosi"
-      - "Xatoni e'tiborsiz qoldirish"
-      - "So'rovni cheksiz qayta urinish"
+      - "500 qaytarish: Scan'dan kelgan istalgan xato tizim nosozligi hisoblanadi"
+      - "`errors.Is` bilan ajratib, 'topilmadi' (404) yoki bo'sh natija deb ishlash"
+      - "Xatoni e'tiborsiz qoldirish: `id` nol qolgani yozuv yo'qligini bildiradi"
+      - "So'rovni kutib qayta yuborish: qator keyingi urinishda paydo bo'ladi"
     answer: 1
     explain: "ErrNoRows normal biznes holat (yozuv yo'q), infratuzilma xatosi emas. Uni errors.Is bilan tekshirib, domen xatosiga o'tkazing; chunki boshqa xatolarni (ulanish, timeout) 'topilmadi' deb yashirmaslik kerak."
   - q: "`stmt, _ := db.PrepareContext(ctx, q)` bir marta yaratildi va 50 goroutine uni bir vaqtda `stmt.ExecContext` bilan ishlatyapti. Hujjatga ko'ra nima to'g'ri?"
     options:
-      - "Stmt bitta goroutine uchun; ko'p goroutine ishlatsa data race bo'ladi"
-      - "Stmt har chaqiruvda yangi ulanish ochadi va doim qayta prepare qiladi"
-      - "Stmt faqat tranzaksiya ichida ishlaydi"
-      - "Stmt bir vaqtda ishlatishga xavfsiz; havzadagi boshqa ulanishda kerak bo'lsa o'zini avtomatik qayta prepare qiladi; jarayon yashar ekan ushlab turiladi va `Close` bilan yopiladi"
+      - "Stmt bitta goroutine uchun; 50 goroutine uni bir vaqtda ishlatsa data race bo'ladi"
+      - "Stmt har chaqiruvda yangi ulanish ochib, SQL matnini o'sha yerda qayta prepare qiladi"
+      - "Stmt o'zi prepare qilingan bitta ulanishga bog'lanadi va chaqiruvlar unda navbat kutadi"
+      - "Bir vaqtda ishlatishga xavfsiz, kerak bo'lsa boshqa ulanishda qayta prepare qiladi"
     answer: 3
     explain: "database/sql hujjati: Stmt ko'p goroutine uchun xavfsiz va DB'da prepare qilingan bo'lsa yangi ulanishda o'zi qayta prepare qiladi (darsdagi dasturda band ulanish bilan ikkinchi ulanishda prepare soni 1 dan 2 ga o'sdi). Tx yoki Conn'da prepare qilingan Stmt esa bitta ulanishga bog'liq."
   - q: "Bazada `plate` ustuni NULL bo'lishi mumkin. `var plate string; row.Scan(&plate)` NULL qatorda nima beradi va nima bilan tuzatiladi?"
     options:
-      - "Bo'sh satr beradi, tuzatish shart emas"
-      - "Panic beradi"
-      - "`converting NULL to string is unsupported` xatosi; `sql.Null[string]` (Valid maydoni bilan) yoki `*string` ishlatiladi"
-      - "NULL qatorni jimgina o'tkazib yuboradi"
+      - "Scan bo'sh satr yozib, xatosiz qaytadi, shuning uchun tuzatish talab qilinmaydi"
+      - "Scan panic beradi; uni `recover` bilan ushlab, qiymatni bo'sh deb olish kerak"
+      - "Scan xato qaytaradi; `sql.Null[string]` yoki `*string` ishlatiladi"
+      - "Scan NULL qatorni jimgina o'tkazadi; keyingi qatorni o'qish uchun `Next` kerak"
     answer: 2
     explain: "Darsdagi dasturda Scan NULL'ni oddiy string'ga o'qishda xato qaytardi, `sql.Null[string]` bilan esa xatosiz `Valid=false` chiqdi. Xatoni e'tiborsiz qoldirmang: bo'sh satr va NULL boshqa narsalar."
 task:

@@ -1,0 +1,45 @@
+- term: privileged konteyner
+  aliases: [privileged konteyner, privileged konteynerga]
+  uz: "securityContext.privileged yoqilgan konteyner: barcha capability'lar va host qurilmalari ochiladi, himoya mexanizmlarining ko'pi o'chadi. Pod Security Standards baseline darajasida taqiqlaydi."
+  course: offensive
+  lesson: 69
+- term: runtime soketi
+  aliases: [runtime soketi]
+  uz: "Container runtime'ni boshqaradigan Unix soket (masalan docker.sock). Konteynerga ulansa, u yangi konteyner yaratish orqali node'ni boshqara oladi."
+  course: offensive
+  lesson: 69
+- term: Escape to Host
+  aliases: [Escape to Host]
+  uz: "MITRE ATT&CK T1611: konteyner yoki virtual muhitdan host tizimga chiqish. Auditda privileged, host mount va boshqaruv soketi kabi shartlari tekshiriladi."
+  course: offensive
+  lesson: 69
+- term: nodes/proxy
+  aliases: [nodes/proxy]
+  uz: "Node obyektining kubelet API'ga yo'l ochadigan subresource'i. Hatto get verb'i ham faqat o'qish emas va audit log'ni chetlaydi."
+  course: offensive
+  lesson: 70
+- term: system:masters
+  aliases: [system:masters]
+  uz: "Kubernetes'ning RBAC tekshiruvidan to'liq o'tadigan guruhi. A'zolikni binding o'chirib bekor qilib bo'lmaydi."
+  course: offensive
+  lesson: 70
+- term: TokenRequest
+  aliases: [TokenRequest]
+  uz: "ServiceAccount uchun qisqa muddatli, pod'ga bog'langan token beradigan API. v1.22 dan pod'larga token shu yo'l bilan beriladi."
+  course: offensive
+  lesson: 70
+- term: management event
+  aliases: [management event, management event'lar]
+  uz: "Resurslarni boshqarish amallari yozuvi (IAM, trail va h.k.). Event history oxirgi 90 kunlikni ko'rsatadi."
+  course: offensive
+  lesson: 71
+- term: audit policy
+  aliases: [audit policy, Audit policy]
+  uz: "Kubernetes API server qaysi hodisalarni qaysi darajada (None, Metadata, Request, RequestResponse) yozishini belgilaydigan qoidalar. Birinchi mos qoida ishlaydi."
+  course: offensive
+  lesson: 71
+- term: log file integrity validation
+  aliases: [log file integrity validation]
+  uz: "CloudTrail'ning digest fayllar (SHA-256, RSA imzo) orqali log fayllari o'zgartirilgan yoki o'chirilganini aniqlash imkoniyati."
+  course: offensive
+  lesson: 71

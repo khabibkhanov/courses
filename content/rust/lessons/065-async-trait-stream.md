@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Trait'da `async fn o_qi(&self) -> f64;` yozish qaysi Rust versiyasidan barqaror?"
     options:
-      - "Rust 1.39 (2019): async/await bilan birga"
-      - "Rust 1.75 (2023-12-28): async fn va return-position impl Trait in traits"
-      - "Rust 1.85 (2025): async closure'lar bilan birga"
-      - "Hali barqaror emas, `async-trait` crate'i shart"
+      - "Rust 1.39 (2019): async/await bilan bir vaqtda kelgan"
+      - "Rust 1.75 (2023): async fn va `impl Trait` in traits bilan"
+      - "Rust 1.85 (2025): async closure'lar bilan bir qatorda"
+      - "Hali barqaror emas, `async-trait` crate'i shart bo'ladi"
     answer: 1
     explain: "async/await 1.39 da barqarorlashgan, lekin trait'larda async fn faqat 1.75 dan. 1.85 async closure'lar va AsyncFn trait'lari versiyasi. `async-trait` crate'i eski yechim: u metodni Pin<Box<dyn Future>> qaytaradigan qilib qayta yozadi va hali ham dyn kerak bo'lganda ishlatiladi, lekin oddiy generic holatda endi shart emas."
   - q: "Generic `fn fonda<D: Datchik + Send + 'static>(d: D) { tokio::spawn(async move { d.o_qi().await; }); }` da `Datchik::o_qi` `async fn` bilan e'lon qilingan. Nega `future cannot be sent between threads safely` chiqadi?"
     options:
-      - "`D: Send` yetarli emas: compiler `o_qi()` qaytaradigan future'ning Send ekanini bilmaydi, chunki trait uning tipini yashiradi va implementatsiyalar turlicha bo'lishi mumkin"
-      - "async fn trait'da hech qachon Send bo'lmaydi"
-      - "`tokio::spawn` trait method'larni qo'llab-quvvatlamaydi"
-      - "`'static` bound noto'g'ri yozilgan"
+      - "`D: Send` yetmaydi: `o_qi()` future'ining Send ekani noma'lum"
+      - "Trait ichidagi async fn qaytargan future hech qachon Send bo'lmaydi"
+      - "`tokio::spawn` ichida trait metodlarini chaqirishni qo'llab-quvvatlamaydi"
+      - "`'static` bound ortiqcha: u future'ni Send bo'lishdan mahrum qiladi"
     answer: 0
     explain: "Trait ichidagi `async fn` shartnomada `impl Future` qaytaradi, lekin uning Send ekanligi aytilmaydi. Aniq implementatsiyada (Yoqilgi) future Send bo'lishi mumkin, lekin generic `D` uchun compiler buni bilmaydi. Yechim: trait'da `fn o_qi(&self) -> impl Future<Output = f64> + Send;` deb Send'ni talab qilish: implementatsiya yana `async fn` yozaveradi."
   - q: "`Vec<Box<dyn Datchik>>` yozilsa, `Datchik` trait'ida `async fn` bo'lsa nima bo'ladi?"
     options:
-      - "Kompilyatsiya bo'ladi, faqat sekinroq ishlaydi"
-      - "E0038: trait dyn-compatible emas, chunki async method har implementatsiyada turli tipdagi future qaytaradi va vtable uchun o'lcham noma'lum"
-      - "Faqat `&dyn Datchik` ruxsat etiladi, Box esa taqiqlangan"
-      - "Compiler avtomatik Pin<Box<dyn Future>> qo'shadi"
+      - "Kompilyatsiya bo'ladi, faqat har chaqiruv dynamic dispatch tufayli sekinroq"
+      - "E0038: trait dyn-compatible emas, chunki unda async method bor"
+      - "Faqat `&dyn Datchik` ruxsat etiladi, `Box<dyn Datchik>` esa taqiqlanadi"
+      - "Compiler har async metodni o'zi `Pin<Box<dyn Future>>` ga aylantiradi"
     answer: 1
     explain: "dyn Trait uchun vtable kerak, har method'ning qaytish tipi aniq o'lchamli bo'lishi shart. Async fn har implementatsiyada o'z anonim future tipini qaytaradi, shuning uchun trait dyn-compatible emas (E0038, `because method is async`). Yechim: method'ni qo'lda `Pin<Box<dyn Future<Output = T> + Send + '_>>` qaytaradigan qilish yoki enum/generic ishlatish."
   - q: "`async fn ishla<F, Fut>(f: F) where F: Fn(&str) -> Fut, Fut: Future<Output = usize>` ga `|s| async move { s.len() }` berilsa, nega lifetime xatosi chiqadi va nima tuzatadi?"
     options:
-      - "`Fn` o'rniga `FnOnce` yozish kerak"
-      - "Future `Send` emas"
-      - "`s` ning referencesi qaytarilgan future ichida yashaydi, lekin `Fut` tipi shu reference lifetime'iga bog'lanishni ifodalay olmaydi; `F: AsyncFn(&str) -> usize` (async closure, Rust 1.85) buni ifodalaydi"
-      - "closure ichida async blok yozib bo'lmaydi"
+      - "`Fn` bir marta chaqirishga yetmaydi, uning o'rniga `FnOnce` yozish kerak"
+      - "Qaytgan future Send emas, `Fut: Send` bound qo'shilsa xato yo'qoladi"
+      - "`Fut` argument lifetime'iga bog'lana olmaydi, `AsyncFn` bound kerak"
+      - "Closure ichida `async` blok yozilmaydi, oddiy `async fn` shart"
     answer: 2
     explain: "Oddiy `Fn(&str) -> Fut` da Fut bitta tip, u argumentning har chaqiruvdagi turli lifetime'iga bog'lana olmaydi. AsyncFn* trait'lari (1.85 dan) future'ning argument va closure holatidan qarz olishini ifodalaydi, shuning uchun `async |s| ...` bunday holatni hal qiladi. FnOnce yoki Send bu xatoni tuzatmaydi."
   - q: "`tokio_stream::StreamExt::next()` ni `Timeout<...>` kabi adapter qaytargan stream'da chaqirganda E0277 (`PhantomPinned cannot be unpinned`) chiqdi. Eng to'g'ri yechim?"
     options:
-      - "Stream'ni `clone()` qilish"
-      - "`next()` o'rniga `poll_next` ni qo'lda chaqirish"
-      - "Stream'ni `std::pin::pin!(stream)` yoki `Box::pin(stream)` bilan pin qilish"
-      - "Stream'ni `Arc<Mutex<_>>` ichiga olish"
+      - "Stream'ni `clone()` qilib, `next()` ni nusxa ustida chaqirish"
+      - "`next()` o'rniga `poll_next` ni `&mut` bilan qo'lda chaqirish"
+      - "Stream'ni `std::pin::pin!` yoki `Box::pin` yordamida pin qilish"
+      - "Stream'ni `Arc<Mutex<_>>` ichiga olib, lock orqali o'qish"
     answer: 2
     explain: "`StreamExt::next` `Self: Unpin` talab qiladi, chunki u `&mut self` orqali stream'ni qayta-qayta poll qiladi. `timeout` adapter'i ichida !Unpin `Sleep` bor, shuning uchun u Unpin emas. `pin!` (yoki Box::pin) uni Unpin ko'rinishga keltiradi (64-dars)."
   - q: "Standart kutubxonada (Rust 1.100) `Stream` yoki `AsyncIterator` trait'i qanday holatda?"
     options:
-      - "Barqaror: `std::stream::Stream`"
-      - "Barqaror: `std::async_iter::AsyncIterator`, `for await` sintaksisi bilan"
-      - "Yo'q: tokio'ning ichki tipi"
-      - "`core::async_iter` modulida bor, lekin hali unstable (nightly kerak); amalda `futures::Stream` va `tokio_stream::Stream` ishlatiladi"
+      - "Barqaror: `std::stream::Stream` nomi bilan prelude'da turadi"
+      - "Barqaror: `AsyncIterator` va `for await` sintaksisi ishlaydi"
+      - "Std'da umuman yo'q: `Stream` faqat tokio'ning ichki tipi"
+      - "`core::async_iter` da bor, lekin hali unstable (nightly)"
     answer: 3
     explain: "Std'da `async_iter` moduli bor, lekin u unstable (feature async_iterator). Barqaror dunyoda Stream trait'i `futures-core` crate'ida, `futures` va `tokio-stream` uni qayta eksport qiladi. `for await` sintaksisi ham yo'q: `while let Some(x) = stream.next().await` yoziladi."
 task:

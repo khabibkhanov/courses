@@ -18,52 +18,52 @@ sources:
 quiz:
   - q: "Quyidagi kodda SSTI bormi?\n\n```ts\nconst html = engine.compile(\"Salom, \" + user.name + \"!\")(ctx);\n```"
     options:
-      - "Yo'q: `ctx` alohida uzatilgan"
-      - "Yo'q: engine auto-escape qiladi"
-      - "Faqat `name` uzun bo'lsa"
-      - "Ha: `user.name` template manbasiga qo'shilmoqda, shuning uchun engine uni template kodi sifatida tahlil qiladi"
+      - "Yo'q: `ctx` alohida uzatilgan, shuning uchun qiymatlar kodga aylanmaydi"
+      - "Yo'q: engine auto-escape qiladi va `user.name` dagi belgilar zararsizlanadi"
+      - "Faqat `name` juda uzun bo'lsa: kompilyator uni alohida blok deb o'qiydi"
+      - "Ha: `user.name` template manbasiga qo'shilib, kod sifatida tahlil qilinadi"
     answer: 3
     explain: "Xavfli joy - `compile` ga beriladigan matnning o'zi. Foydalanuvchi qiymati manba matnining qismi bo'lsa, engine uning ichidagi `{{ ... }}` kabi sintaksisni baholaydi. `ctx` alohida uzatilgani yoki auto-escape bu holatni o'zgartirmaydi."
   - q: "Auto-escape yoqilgan. Nima uchun u SSTI'dan himoya qilmaydi?"
     options:
-      - "Auto-escape faqat JSON uchun ishlaydi"
-      - "Escape template parse qilingandan keyin chop etiladigan qiymatlarga qo'llanadi; template kodi allaqachon parse qilingan va baholangan"
-      - "Auto-escape SSTI'dan himoya qiladi"
-      - "Auto-escape faqat atributlarda ishlaydi"
+      - "Auto-escape JSON chiqishiga qo'llanadi, template qiymatlariga emas"
+      - "Escape chiqarilayotgan qiymatlarga qo'llanadi, parse bo'lgan template kodiga emas"
+      - "Auto-escape SSTI'dan himoya qiladi, chunki `{{` belgilarini oldindan zararsizlantiradi"
+      - "Auto-escape atribut ichidagi qiymatlarga ishlaydi, teg orasidagiga emas"
     answer: 1
     explain: "Escape qiymat chiqarilayotganda ishlaydi (XSS uchun). SSTI'da hujumchi qiymatni emas, template manbasini boshqaradi, shuning uchun u escape'dan oldingi bosqichda kodni ishlatadi. Cheat sheet buni shunday ta'riflaydi."
   - q: "Foydalanuvchi hisobot shabloni nomini yuboradi: `?tpl=monthly`. Kod `engine.render(req.query.tpl, data)`. Nima qilish kerak?"
     options:
-      - "Nomning oxiriga `.html` qo'shish"
-      - "Nomni serverdagi qat'iy ro'yxatga (map) solishtirib, ro'yxatdagi template'ni tanlash; ro'yxatda bo'lmasa rad etish"
-      - "Nomdagi `/` belgilarini olib tashlash"
-      - "Hech narsa: nom faqat matn"
+      - "Nom oxiriga `.html` qo'shish: engine boshqa turdagi fayllarni yuklay olmaydi"
+      - "Nomni serverdagi qat'iy ro'yxatdan (map) qidirish, yo'q bo'lsa rad etish"
+      - "Nomdagi `/` belgilarini olib tashlash: shunda boshqa papkaga o'tib bo'lmaydi"
+      - "Hech narsa: `tpl` oddiy matn, engine uni fayl yo'li deb talqin qilmaydi"
     answer: 1
     explain: "Kiritish template tanlasa, engine fayllarni yoki include'larni kutilmagan joydan yuklashi mumkin. To'g'ri yechim: nomni ruxsat etilgan ro'yxatga bog'lash. Kengaytma qo'shish yoki belgilarni olib tashlash allow-list o'rnini bosmaydi."
   - q: "Template'ga `render(tpl, { user, config, db, secrets })` kabi katta kontekst beriladi. Nima uchun bu muammo?"
     options:
-      - "Sekin ishlaydi"
-      - "Kontekst obyekti ham ma'lumot sifatida yoziladi"
-      - "SSTI bo'lsa, injection'ga kontekstdagi hamma narsa ochiq bo'ladi; kontekst faqat template'ga kerak qiymatlardan iborat bo'lishi kerak"
-      - "Muammo yo'q: template matni qattiq yozilgan bo'lsa"
+      - "Render sezilarli sekinlashadi: har bir obyekt nusxalanadi"
+      - "Kontekst obyektlari chiqadigan HTML'ga o'zi yozilib qoladi"
+      - "SSTI bo'lsa, kontekstdagi hamma narsa hujumchiga ochiq bo'ladi"
+      - "Muammo yo'q: template matni kodda qattiq yozilgan bo'lsa bas"
     answer: 2
-    explain: "Minimal kontekst zarar radiusini cheklaydi: injection bo'lsa ham undan ko'rinadigan narsalar kam. Cheat sheet buni alohida tavsiya qiladi, lekin sandboxsiz engine'da kod bajarilishini o'zi to'xtatmasligini ham aytadi."
+    explain: "Minimal kontekst zarar radiusini cheklaydi: kontekst faqat template'ga kerak qiymatlardan iborat bo'lsa, injection bo'lganda ham undan ko'rinadigan narsalar kam. Cheat sheet buni alohida tavsiya qiladi, lekin sandboxsiz engine'da kod bajarilishini o'zi to'xtatmasligini ham aytadi."
   - q: "Mijozlar o'z xat shablonlarini tahrirlaydigan funksiya (email builder) bor. Qaysi yondashuv to'g'ri?"
     options:
-      - "Imtiyozli funksiya sifatida qarash: tahrirlash huquqini cheklash, auditga yozish, engine sandbox/cheklangan rejimida render qilish, jarayonni vaqt va xotira cheklovi bilan izolyatsiya qilish"
-      - "Template matnidagi `{{` belgilarini qora ro'yxatga solish"
-      - "Hamma foydalanuvchiga ruxsat berish, auto-escape yoqilgan bo'lsa yetarli"
-      - "Hech narsa qilmaslik"
+      - "Imtiyozli funksiya deb qarash: huquqni cheklash, audit, sandbox va izolyatsiya qilish"
+      - "Template matnidagi `{{` kabi xavfli sintaksisni qora ro'yxatga solib, qolganini o'tkazish"
+      - "Hamma foydalanuvchiga ruxsat berish: auto-escape yoqilgan bo'lsa, bu yetarli himoya"
+      - "Alohida chora ko'rmaslik: xat shabloni oddiy matn, u serverda kod sifatida bajarilmaydi"
     answer: 0
     explain: "Foydalanuvchi template yozishi kod yozishdir. Cheat sheet qora ro'yxatni (sintaksis engine va kontekstga qarab farq qiladi) rad etadi, sandbox, huquq cheklovi, audit va izolyatsiyani tavsiya qiladi. Sandbox CPU/xotirani ham cheklamaydi."
   - q: "Engine tanlashda cheat sheet qaysi tamoyilni aytadi?"
     options:
-      - "Eng kuchli engine'ni tanlang"
-      - "Faqat kompilyatsiya qilinadigan engine"
-      - "Imkon qadar kam kuchga ega (masalan, mantiqsiz, Mustache kabi) engine tanlang; ro'yxatdan o'tkazilgan helper'lar baribir ilova kodi sifatida ishlaydi"
-      - "Engine tanlash xavfsizlikka ta'sir qilmaydi"
+      - "Imkoniyati eng boy engine'ni tanlang: unda xavfsizlik vositalari ham ko'proq bo'ladi"
+      - "Shablonni oldindan kompilyatsiya qiladigan engine tanlang: u injection'ga yopiq bo'ladi"
+      - "Imkon qadar kam kuchga ega (masalan, mantiqsiz Mustache kabi) engine tanlang"
+      - "Engine tanlash xavfsizlikka ta'sir qilmaydi: hammasi kontekstni escape qilishga bog'liq"
     answer: 2
-    explain: "Ifoda quvvati kamroq bo'lsa, injection imkoniyati ham kamroq. Lekin siz ro'yxatdan o'tkazgan helper va lambda funksiyalar to'liq ilova kodi sifatida bajariladi, ularning o'zi ham xavfsiz bo'lishi kerak."
+    explain: "Ifoda quvvati kamroq (masalan, Mustache kabi mantiqsiz) engine'da injection imkoniyati ham kamroq. Lekin siz ro'yxatdan o'tkazgan helper va lambda funksiyalar to'liq ilova kodi sifatida bajariladi, ularning o'zi ham xavfsiz bo'lishi kerak."
 task:
   title: "Xat shabloni: manba o'rniga ma'lumot"
   prompt: |

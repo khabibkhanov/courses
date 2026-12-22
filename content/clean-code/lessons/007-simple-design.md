@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Fowler bayon qilganidek, Beck'ning to'rt qoidasi qaysi tartibda va nima uchun shu tartibda?"
     options:
-      - "Testlardan o'tadi, niyatni ochadi, takror yo'q, elementlar eng kam - ustuvorlik tartibida: ziddiyat bo'lsa, oldingi qoida ustun"
-      - "Takror yo'q, testlardan o'tadi, elementlar eng kam, niyatni ochadi - muhimlik tartibida"
-      - "Tartib ahamiyatsiz, to'rttasi teng"
-      - "Elementlar eng kam, takror yo'q, niyatni ochadi, testlardan o'tadi - qo'llash ketma-ketligida"
+      - "Testlardan o'tadi, niyatni ochadi, takror yo'q, elementlar eng kam: ustuvorlik tartibida"
+      - "Takror yo'q, testlardan o'tadi, elementlar eng kam, niyatni ochadi: muhimlik tartibida"
+      - "Niyatni ochadi, takror yo'q, elementlar eng kam, testlardan o'tadi: tartib ahamiyatsiz, hammasi teng"
+      - "Elementlar eng kam, takror yo'q, niyatni ochadi, testlardan o'tadi: qo'llash ketma-ketligida"
     answer: 0
     explain: "Fowler qoidalar ustuvorlik tartibida ekanini aytadi: masalan, testlardan o'tish niyatni ochishdan muhimroq. Lekin u 2- va 3-qoida orasidagi tartib unchalik muhim emasligini qo'shimcha qiladi, chunki ular bir-birini to'ldiradi."
   - q: "To'rtinchi qoida (\"fewest elements\") qaysi holatga qarshi qaratilgan?"
     options:
-      - "Funksiyalarning uzunligiga"
-      - "Kommentlar soniga"
-      - "Birinchi uchta qoidaga xizmat qilmaydigan elementlarga: kelajak uchun qo'shilgan klasslar, keraksiz interfeyslar, spekulyativ abstraksiyalar"
-      - "Fayllar soniga"
+      - "Haddan tashqari uzun funksiyalarga: har bir funksiya imkon qadar kam qatordan iborat bo'lsin"
+      - "Kodni tushuntiruvchi ortiqcha kommentlarga: har bir faylda izohlar soni eng kam bo'lsin"
+      - "Uchta qoidaga xizmat qilmaydigan elementlarga: keraksiz klass va spekulyativ abstraksiyalarga"
+      - "Loyihadagi fayllar ko'payishiga: bog'liq klasslar imkon qadar bitta faylga jamlansin"
     answer: 2
     explain: "To'rtinchi qoida eng past ustuvorlikka ega: element testlar, niyat yoki takrorni yo'qotish uchun kerak bo'lsa, u qoladi. Kerak bo'lmasa, o'chiriladi. Fowler buni ko'pincha spekulyativ umumiylikka qarshi qoida deb ko'radi (9-dars)."
   - q: "Ikki xil biznes qoidasi tasodifan bir xil kod bilan ifodalangan (masalan, haydovchi bonusi va mijoz keshbeki hozircha ikkalasi ham 5%). \"No duplication\" qoidasi bo'yicha nima qilish kerak?"
     options:
-      - "Darhol bitta funksiyaga birlashtirish, chunki kod bir xil"
-      - "Har doim nusxa ko'chirish, chunki takror zararsiz"
-      - "Ikkalasini bitta konstantaga birlashtirish va kommentda ikki ma'noni yozish"
-      - "Ehtimol birlashtirmaslik: bu bilim takrori emas, tasodifiy o'xshashlik, va \"reveals intention\" qoidasi ikki xil nomni talab qiladi"
+      - "Darhol bitta funksiyaga birlashtirish, chunki kod hozir aynan bir xil va takror ikki joyda yangilanadi"
+      - "Har bir joyga nusxa ko'chirishni odat qilish, chunki kod takrori amalda zarar keltirmaydi"
+      - "Ikkalasini bitta umumiy konstantaga bog'lab, uning ikki xil ma'nosini kommentda yozib qo'yish"
+      - "Birlashtirmaslik: bu bilim takrori emas, tasodifiy o'xshashlik va niyat har xil"
     answer: 3
     explain: "Takror qoidasi bir xil bilim haqida, bir xil matn haqida emas (8-darsda DRY). Ikki mustaqil biznes qoidasini birlashtirish ularning niyatini yashiradi va biri o'zgarganda muammo beradi. Bu 2- va 3-qoida qanday bir-birini to'g'rilashiga misol."
   - q: "Clean Code'ning 12-bobi bu qoidalar nima berishini qaysi g'oya bilan tasvirlaydi?"
     options:
-      - "Ular faqat test coverage'ni oshiradi"
-      - "Qoidalarga amal qilinganda yaxshi dizayn asta-sekin \"paydo bo'ladi\" (emergence), oldindan katta loyihalashsiz"
-      - "Ular faqat Java uchun"
-      - "Ular arxitektura diagrammalarini almashtiradi"
+      - "Qoidalar test coverage'ni oshiradi, dizayn sifati esa alohida arxitektura bosqichida hal qilinadi"
+      - "Ularga amal qilinsa, yaxshi dizayn asta-sekin \"paydo bo'ladi\" (emergence), oldindan katta loyihalashsiz"
+      - "Qoidalar Java'ning obyektga yo'naltirilgan imkoniyatlariga tayanadi va boshqa tillarga ko'chmaydi"
+      - "Qoidalar arxitektura diagrammalarining o'rnini bosadi, chunki testlar tizim tuzilishini chizib beradi"
     answer: 1
     explain: "Bob nomi \"Emergence\" - yaxshi dizayn oddiy qoidalarni doimiy qo'llash natijasida paydo bo'ladi degan g'oya. Bu XP falsafasining qismi va u muhokamali: Ousterhout kabi mualliflar oldindan dizayn haqida o'ylashni ko'proq qadrlaydi."
   - q: "Nima uchun \"Passes the tests\" eng birinchi qoida?"
     options:
-      - "Chunki test yozish eng oson ish"
-      - "Chunki testlar kod hajmini kamaytiradi"
-      - "Chunki to'g'ri ishlamaydigan dizayn qanchalik chiroyli bo'lmasin foydasiz, va testlar qolgan uchta qoida bo'yicha refaktoringni xavfsiz qiladi"
-      - "Chunki Beck TDD muallifi"
+      - "Chunki test yozish to'rt qoida ichida eng oson ish, shuning uchun jamoa ishni eng sodda qadamdan boshlashi kerak"
+      - "Chunki testlar ishlab chiqarish kodini qisqartiradi va qolgan uchta qoidani o'zi bajarib qo'yadi"
+      - "Chunki ishlamaydigan dizayn foydasiz, testlar esa qolgan uch qoida bo'yicha refaktoringni ham xavfsiz qiladi"
+      - "Chunki Beck TDD muallifi bo'lgani uchun o'z usulini birinchi qo'ygan, tartibning mazmunan ahamiyati yo'q"
     answer: 2
     explain: "Birinchi qoida ikki vazifani bajaradi: dastur to'g'ri ishlashini ta'minlaydi va qolgan qoidalar uchun xavfsizlik to'ri beradi. Testlarsiz takrorni yo'qotish yoki nomlarni o'zgartirish xavfli."
   - q: "Quyidagilardan qaysi biri \"reveals intention\" qoidasining buzilishi?"
     options:
-      - "Funksiya `applyLateFee(rental)` deb nomlangan va kechikish jarimasini qo'llaydi"
-      - "`if (r.s === 3 && r.d > 0)` sharti ijara qaytarilgan va kechikkan holatni tekshiradi"
-      - "Konstanta `MAX_RENT_DAYS = 30` deb nomlangan"
-      - "Tip `RentalStatus = \"active\" | \"returned\"` deb e'lon qilingan"
+      - "`applyLateFee(rental)` deb nomlangan funksiya ijaraga kechikish jarimasini qo'llaydi"
+      - "`if (r.s === 3 && r.d > 0)` sharti qaytarilgan va kechikkan ijara holatini tekshiradi"
+      - "Maksimal ijara muddati `MAX_RENT_DAYS = 30` degan nomli konstantada saqlanadi"
+      - "Ijara holati `type RentalStatus = \"active\" | \"returned\"` ko'rinishida e'lon qilingan"
     answer: 1
     explain: "Shart to'g'ri ishlashi mumkin, lekin uning ma'nosi (qaytarilgan va kechikkan) koddan o'qilmaydi. `isReturnedLate(rental)` kabi nom yoki tushuntiruvchi o'zgaruvchi niyatni ochadi."
 task:

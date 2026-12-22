@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "Workspace'da `cargo build -p ingest` xato beradi (`ingest` `geo_lite::checked` ni ishlatadi, u `strict` feature ortida), lekin `cargo build` (hamma a'zo) muvaffaqiyatli o'tadi. Sabab nima?"
     options:
-      - "Cargo xatoni yashiradi"
-      - "Feature unification: `collector` `ingest/strict`ni yoqadi va butun workspace uchun feature birlashadi, `-p ingest` esa faqat `ingest` features'ini hisoblaydi"
-      - "`-p` bayrog'i release rejimini yoqadi"
-      - "`Cargo.lock` eskirgan"
+      - "`-p` bayrog'i boshqa a'zolar xatosini yashiradi, umumiy build esa ogohlantirish beradi"
+      - "Feature unification: boshqa a'zo yoqqan feature umumiy build'da birlashadi"
+      - "`-p` release profile'ni tanlaydi, release'da esa `strict` kabi feature'lar o'chiriladi"
+      - "`Cargo.lock` `-p` build'da qayta hisoblanib, `geo_lite`ning eski versiyasi olinadi"
     answer: 1
     explain: "Features additive: bir build ichida bir crate'ning feature'lari uni so'ragan barcha a'zolardan birlashtiriladi. Bitta a'zo ishlashi boshqasi yoqqan feature'ga tayanib qolishi mumkin. Har bir crate o'zi kerakli feature'ni Cargo.toml'da e'lon qilsin va `cargo build -p` yoki CI'da a'zolarni alohida tekshiring."
   - q: "Quyidagi kod `cargo run` (dev) da panic, `cargo run --release` da jimgina `4` beradi: `let total: u8 = black_box(200) + black_box(60);`. Nima uchun?"
     options:
-      - "Release'da compiler kodni noto'g'ri optimizatsiya qiladi (compiler bug)"
-      - "Release'da `u8` kengayib `u16` bo'ladi"
-      - "Release'da `black_box` natijani 0 qiladi"
-      - "Dev profile'da `overflow-checks = true`, release'da `false`: release'da arifmetika 256 ga o'raladi (wrapping)"
+      - "Release optimizatori kodni noto'g'ri qisqartiradi: bu `black_box` bilan bog'liq compiler bug"
+      - "Release'da `u8` amali `u16`da bajariladi va natija chiqarishda oxirgi raqamga qisqaradi"
+      - "Release'da `black_box` o'chiriladi va compiler yig'indini `u8::MAX`dan ayirib beradi"
+      - "Dev profile'da `overflow-checks` yoqiq, release'da o'chiq: qiymat 256 modulida o'raladi"
     answer: 3
     explain: "Cargo default'lari: dev'da overflow-checks va debug-assertions yoqilgan, release'da o'chirilgan. 260 mod 256 = 4. Bu hujjatlangan xatti-harakat (4-dars), xato emas. Hisob ikkala rejimda bir xil bo'lsin desangiz `checked_add`/`wrapping_add` yoki profile'da `overflow-checks = true` ishlating."
   - q: "`[workspace.dependencies] thiserror = \"2.0.21\"` root'da yozilgan. A'zo crate'da bu qaysi yozuv bilan ishlatiladi?"
@@ -38,10 +38,10 @@ quiz:
     explain: "`[workspace.dependencies]` faqat versiyani markazlashtiradi, a'zo esa uni `nom.workspace = true` (yoki `{ workspace = true, features = [...] }`) bilan tanlab oladi. Avtomatik emas: shu sababli a'zo qaysi dependency'ni ishlatishini o'zi ko'rsatadi."
   - q: "`[features] strict = [\"validate\", \"dep:thiserror\"]` da `dep:thiserror` nima qiladi?"
     options:
-      - "`thiserror` optional dependency'sini yoqadi va uning uchun alohida implicit `thiserror` feature'i yaratmaydi"
-      - "`thiserror`ni dev-dependency qiladi"
-      - "`thiserror`ni global o'rnatadi"
-      - "`thiserror` feature'ini o'chiradi"
+      - "Optional `thiserror` dependency'sini yoqadi va shu nomli implicit feature yaratmaydi"
+      - "`thiserror`ni `[dev-dependencies]`ga o'tkazib, faqat testlar va example'larda ulaydi"
+      - "`thiserror` feature'ini yoqqan foydalanuvchida `strict` ham avtomatik yoqiladi"
+      - "`thiserror`ni `strict` yoqilganda dependency daraxtidan chiqarib tashlaydi"
     answer: 0
     explain: "`dep:` sintaksisi optional dependency'ni aniq yoqadi. Shu yozuv ishlatilsa, Cargo optional dependency nomi bilan avtomatik feature yaratmaydi: feature nomlari faqat o'zingiz e'lon qilgan narsalar bo'ladi va ichki dependency tafsiloti public feature'ga aylanib qolmaydi."
   - q: "`[profile.profiling] inherits = \"release\"` / `debug = true` profile'ini qanday ishga tushirasiz va u qayerga yoziladi?"
@@ -54,10 +54,10 @@ quiz:
     explain: "Maxsus profile `--profile nom` bilan tanlanadi va natija `target/<nom>/` papkasiga tushadi (dev uchun istisno: `target/debug`). `inherits` qaysi profile'dan boshlanishini belgilaydi, bu yerda release optimizatsiyalari saqlanib, faqat debug ma'lumot qo'shiladi (profiling uchun qulay)."
   - q: "Servis binary'si uchun `Cargo.lock` haqida qaysi gap to'g'ri?"
     options:
-      - "Commit qilinmaydi, chunki Cargo uni har safar qayta yaratadi"
-      - "Faqat library'lar commit qiladi"
-      - "Commit qilinadi: u deterministik build va CI'da bir xil versiyalarni beradi; `cargo build --locked` uni o'zgartirishga ruxsat bermaydi"
-      - "Qo'lda tahrirlanadi"
+      - "Commit qilinmaydi: Cargo uni har build'da eng yangi versiyalar bilan qayta yaratadi"
+      - "Faqat library crate'lar commit qiladi: binary versiyalari deploy paytida tanlanadi"
+      - "Commit qilinadi: shunda CI va serverdagi deploy bir xil versiyalar bilan build bo'ladi"
+      - "Commit qilinadi, lekin versiyalar `Cargo.toml` o'rniga shu faylda qo'lda tahrirlanadi"
     answer: 2
     explain: "Cargo hujjati: shubha bo'lsa `Cargo.lock`ni VCS'ga qo'shing. U build'ni qayta takrorlanadigan qiladi (git bisect, CI barqarorligi). `--locked` lockfile yangilanishi kerak bo'lsa xato beradi. Fayl Cargo tomonidan yoziladi, qo'lda tahrirlanmaydi."
 task:

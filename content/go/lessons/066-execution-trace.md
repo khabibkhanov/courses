@@ -18,50 +18,50 @@ sources:
 quiz:
   - q: "Latency yuqori, CPU esa past. 40 ta goroutine bitta kanalda bloklanib turibdi. Qaysi vosita bu manzarani eng aniq ko'rsatadi?"
     options:
-      - "Execution trace: u goroutine'larning qachon ishlayotgani va qachon ishlamayotganini vaqt chizig'ida ko'rsatadi, bloklangan stack'lar bilan"
-      - "CPU profil: u bloklangan goroutine'larni ham namuna qiladi"
-      - "Heap profil: kutish xotira bilan bog'liq"
-      - "Faqat runtime/metrics"
+      - "Execution trace: bloklangan goroutine'larni stack'i bilan vaqt chizig'ida ko'rsatadi"
+      - "CPU profil: u bloklangan goroutine'larni ham ishlayotganlari bilan bir xil namuna qiladi"
+      - "Heap profil: kutish vaqti kanallarda turib qolgan xotira hajmidan aniq ko'rinib turadi"
+      - "`runtime/metrics`: u har bir bloklangan goroutine'ning stack'i va kutish vaqtini beradi"
     answer: 0
     explain: "CPU profil faqat bajarilayotgan kodni namuna qiladi, kanalda kutish unda ko'rinmaydi. Blog yozganidek, bunday konkurent bottleneck trace'da 'ijro yo'qligi' sifatida yaqqol ko'rinadi, bloklangan goroutine stack'lari esa sababni ko'rsatadi."
   - q: "Go 1.21 va 1.22 execution trace'ni qanday o'zgartirdi?"
     options:
-      - "Trace endi faqat testlarda ishlaydi"
-      - "go tool trace brauzer o'rniga terminalga o'tdi"
-      - "Trace formati o'chirildi va faqat pprof qoldi"
-      - "Go 1.21 da overhead 10-20% dan ko'pgina ilovalarda 1-2% gacha tushdi (traceback optimallashtirilgani uchun); Go 1.22 trace'ni bo'laklash orqali masshtablanadigan qildi"
+      - "Trace endi faqat `go test` ichida yoqiladi, ishlayotgan servisda esa o'chirildi"
+      - "`go tool trace` brauzer interfeysidan voz kechib, to'liq terminal rejimiga o'tdi"
+      - "Eski trace formati o'chirildi va uning o'rniga pprof formatidagi profil qoldi"
+      - "1.21 da overhead 1-2% atrofiga tushdi, 1.22 da esa trace bo'laklarga ajratildi"
     answer: 3
     explain: "Blog (2024) aynan shuni yozadi: overhead pasayishi tracebacklarni tezlashtirish hisobiga bo'ldi, Go 1.22 esa trace'ni muntazam bo'laklarga ajratadigan yangi implementatsiyani berdi. Boshqa variantlar xato: format qoldi, go tool trace brauzer UI'ni saqlab qoldi."
   - q: "Servis kam uchraydigan 300 ms li so'rovlardan aziyat chekadi. Hodisa bo'lib o'tgandan keyin trace boshlash befoyda. Nima yordam beradi?"
     options:
-      - "trace.Start ni doim yoqib, butun trace'ni diskka yozish"
-      - "FlightRecorder: oxirgi bir necha soniyalik trace xotirada halqa buferida saqlanadi va muammo aniqlangan lahzada WriteTo bilan snapshot olinadi"
-      - "Har so'rovdan keyin runtime.GC() chaqirish"
-      - "GOMAXPROCS ni 1 ga tushirish"
+      - "`trace.Start` ni doim yoqiq qoldirib, ishlash davomidagi butun trace'ni diskka yozib borish"
+      - "FlightRecorder: oxirgi soniyalarni halqa buferida saqlab, muammo paytida snapshot olish"
+      - "Sekin so'rov aniqlangach `runtime.GC()` chaqirib, o'tgan hodisalarni trace'ga chiqarish"
+      - "`GOMAXPROCS` ni 1 ga tushirib, sekin so'rovni tartibli trace bilan qayta chiqarish"
     answer: 1
     explain: "Flight recorder aynan shu muammo uchun yaratilgan: u trace'ni doimiy yig'adi, lekin faqat oxirgi oynani buferda ushlaydi va dastur 'muammo bo'ldi' deb bilgan paytda snapshot oladi. Butun trace'ni yozish hajm va xarajat jihatidan amaliy emas."
   - q: "`trace.Start(&buf)` dan keyin ish bajarildi va `buf.Bytes()` darhol o'qildi (Stop chaqirilmadi). Natija?"
     options:
-      - "To'liq trace, chunki Start yozishni sinxron bajaradi"
-      - "Kompilyatsiya xatosi"
-      - "Trace to'liq emas va hali to'xtamagan: Stop faqat barcha yozuvlar tugagandan keyin qaytadi, shuning uchun o'qishdan oldin chaqirish shart"
-      - "Panic bo'ladi"
+      - "To'liq trace olinadi, chunki `Start` har bir hodisani buferga sinxron yozib boradi"
+      - "Kompilyatsiya xatosi, chunki `Stop` chaqirilmagan `trace.Start` ga ruxsat yo'q"
+      - "Trace to'liq bo'lmasligi mumkin: `Stop` yozuvlar tugashini kutadi"
+      - "Panic bo'ladi, chunki trace yoqiq paytda uning buferini o'qish taqiqlangan"
     answer: 2
     explain: "Paket hujjati: Stop barcha yozuvlar tugaguncha qaytmaydi. Stop'siz trace yoqilgan holda qoladi (lokal tajribada IsEnabled true qaytardi) va buferdagi ma'lumot to'liq bo'lishi kafolatlanmaydi."
   - q: "`go tool trace -pprof=sync trace.out` nimani beradi?"
     options:
-      - "Sinxronizatsiya primitivlarida bloklanishning pprof formatidagi profili (kim qayerda kutdi)"
-      - "Faqat tarmoq chaqiruvlari bo'yicha profil"
-      - "Trace'ni boshqa serverga sinxronlaydi"
-      - "CPU profil"
+      - "Sinxronizatsiya primitivlarida bloklanishning pprof formatidagi profilini"
+      - "Faqat tarmoqda bloklanish vaqtini jamlagan pprof formatidagi profilni"
+      - "Trace faylini pprof serveriga sinxronlab, u yerda ochiladigan havolani"
+      - "Sinxron kodda sarflangan CPU vaqtining pprof formatidagi profilini"
     answer: 0
     explain: "go tool trace -h qo'llab-quvvatlanadigan turlarni sanaydi: net (tarmoq bloklanishi), sync (sinxronizatsiya bloklanishi), syscall (syscall bloklanishi) va sched (scheduler kechikishi). Natijani go tool pprof bilan o'qiysiz."
   - q: "FlightRecorderConfig'dagi MinAge va MaxBytes o'zaro qanday bog'liq?"
     options:
-      - "MinAge har doim MaxBytes'dan ustun"
-      - "Ikkalasi ham qat'iy kafolat beradi"
-      - "MaxBytes faqat disk uchun, MinAge xotira uchun"
-      - "MaxBytes ustun (hint sifatida), MinAge esa oynaning pastki yosh chegarasi; MaxBytes belgilangan yoshni bekor qiladi"
+      - "MinAge ustun: shu yoshdagi ma'lumot uchun MaxBytes chegarasi har doim oshiriladi"
+      - "Ikkalasi ham qat'iy kafolat: bufer aniq shu yosh va hajm chegarasida turadi"
+      - "MaxBytes faqat diskdagi snapshot uchun, MinAge esa xotiradagi bufer uchun"
+      - "MaxBytes ustun (hint): u MinAge belgilagan yosh chegarasini bekor qiladi"
     answer: 3
     explain: "Paket hujjatiga ko'ra MinAge hodisaning oynadagi minimal yoshi chegarasi, ammo MaxBytes bilan bekor qilinadi. MaxBytes ham aniq kafolat emas: yozilgan hajm va xotira sarfi uchun maslahat sifatida qaraladi."
 task:

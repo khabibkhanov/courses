@@ -28,7 +28,7 @@ const words = (s: string) => prose(s).split(/\s+/).filter(Boolean).length;
 const headings = (body: string) => [...prose(body).matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
 
 /** Format bo'yicha sifat qoidalari: har kurs o'z dars standartiga ega (docs/<kurs>/). */
-const RULES: Record<Course["format"], (l: Lesson, raw: string) => string[]> = {
+const RULES: Record<Course["format"], (l: Lesson, raw: string, course: Course) => string[]> = {
   "lessons-md": (l) => {
     const e: string[] = [];
     for (const s of ["Ko'p uchraydigan xatolar", "Xulosa", "Amaliy topshiriq", "Manbalar"])
@@ -46,7 +46,7 @@ const RULES: Record<Course["format"], (l: Lesson, raw: string) => string[]> = {
     }
     return e;
   },
-  "clean-code": (l, raw) => {
+  "clean-code": (l, raw, course) => {
     const e: string[] = [];
     const { data } = matter(raw);
     if (data.n !== l.n) e.push(`frontmatter n=${data.n} mos emas`);
@@ -55,7 +55,10 @@ const RULES: Record<Course["format"], (l: Lesson, raw: string) => string[]> = {
     for (const s of ["Muammo", "Asosiy g'oya", "Chuqurroq", "Misol", "Qachon qo'llamaslik kerak", "Xulosa"])
       if (!hs.some((h) => h.startsWith(s))) e.push(`"## ${s}" bo'limi yo'q`);
     if (words(l.body) < 1100) e.push(`qisqa: ${words(l.body)} so'z`);
-    if (!/```(ts|tsx|js|typescript|go|rust)[ \t\n]/.test(l.body)) e.push("ts/tsx/go/rust kod bloki yo'q");
+    // pg/sql bloklari PostgreSQL kursida, net (laboratoriya) bloklari tarmoqlar kursida asosiy kod hisoblanadi.
+    const extra = course.slug === "postgres" ? "|pg|sql" : course.slug === "networking" ? "|net" : course.slug === "linux" ? "|os" : course.slug === "devops" ? "|ops" : course.slug === "offensive" ? "|pt" : course.slug === "defensive" ? "|soc" : "";
+    const code = new RegExp("```(ts|tsx|js|typescript|go|rust" + extra + ")[ \\t\\n]");
+    if (!code.test(l.body)) e.push(`ts/tsx/go/rust${extra.replaceAll("|", "/")} kod bloki yo'q`);
     return e;
   },
 };
@@ -126,7 +129,7 @@ for (const course of courses) {
     if (!lesson) continue;
     const files = rawFiles(course, n);
     const raw = files.map((f) => fs.readFileSync(f, "utf8")).join("\n");
-    const e = RULES[course.format](lesson, fs.readFileSync(files[0], "utf8"));
+    const e = RULES[course.format](lesson, fs.readFileSync(files[0], "utf8"), course);
     if (course.format === "lessons-md" && matter(fs.readFileSync(files[0], "utf8")).data.title !== lesson.title)
       e.push("frontmatter title syllabus bilan mos emas");
     if (FORBIDDEN_DASHES.test(raw)) e.push("em/en-dash bor, faqat \"-\" ruxsat");

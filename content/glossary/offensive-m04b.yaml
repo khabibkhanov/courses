@@ -1,0 +1,80 @@
+- term: security misconfiguration
+  aliases: [Security misconfiguration]
+  uz: "Mahsulot kodida nuqson bo'lmasa ham, o'rnatish yoki ishlatishdagi qaror tufayli paydo bo'lgan zaiflik: parolsiz xizmat, default sir, ochiq panel."
+  course: offensive
+  lesson: 33
+- term: security baseline
+  aliases: [baseline'dan chetlanish]
+  uz: "Har bir xizmat turi uchun kutilgan xavfsiz sozlamalarning yozma, versiyalangan ro'yxati. Audit real holatni shu ro'yxat bilan solishtiradi."
+  course: offensive
+  lesson: 33
+- term: konfiguratsiya drifti
+  aliases: [drift nazorati]
+  uz: "Tizim sozlamalarining vaqt o'tishi bilan kelishilgan baseline'dan uzoqlashishi: qo'lda o'zgarish, eski shablon, unutilgan test xizmati."
+  course: offensive
+  lesson: 33
+- term: CIS Benchmarks
+  aliases: [CIS Benchmark]
+  uz: "Center for Internet Security nashr qiladigan, ekspertlar kelishuviga asoslangan xavfsiz konfiguratsiya tavsiyalari to'plami."
+  course: offensive
+  lesson: 33
+- term: katalog ro'yxati
+  aliases: [directory listing]
+  uz: "Veb-server index fayl yo'q katalog uchun undagi fayllar ro'yxatini qaytarishi. nginx'da autoindex direktivasi boshqaradi, default o'chiq."
+  course: offensive
+  lesson: 33
+- term: patch boshqaruvi
+  aliases: [Patch boshqaruvi]
+  uz: "Patch va yangilanishlarni aniqlash, prioritetlash, olish, o'rnatish va tekshirish jarayoni. NIST SP 800-40r4 uni profilaktik texnik xizmat deb qaraydi."
+  course: offensive
+  lesson: 34
+- term: kompensatsion nazorat
+  aliases: [Kompensatsion nazorat, kompensatsion nazoratni]
+  uz: "Zaiflikni yo'qotmasdan unga yetib borishni yoki ta'sirini kamaytiradigan chora: firewall, WAF qoidasi, funksiyani o'chirish. Egasi va muddati yoziladi."
+  course: offensive
+  lesson: 34
+- term: Ubuntu Security Notice
+  aliases: [USN]
+  uz: "Ubuntu rasmiy paketidagi xavfsizlik muammosi tuzatilganda chiqadigan e'lon."
+  course: offensive
+  lesson: 34
+- term: maintenance group
+  aliases: [Maintenance group, maintenance guruhi]
+  uz: "Texnik xizmat ehtiyoji bir xil aktivlar guruhi; har biriga o'z patch jadvali va sinov tartibi beriladi."
+  course: offensive
+  lesson: 34
+- term: ta'sirsiz tasdiqlash
+  aliases: [Ta'sirsiz tasdiqlash, ta'sirsiz tekshiruv]
+  uz: "Zaiflikni ishlatmasdan uning mavjudligi yoki yo'qligini ko'rsatadigan faktlarni yig'ish: paket versiyasi, sozlama qiymati, vendor tekshiruv usuli."
+  course: offensive
+  lesson: 35
+- term: proof of concept
+  aliases: [Proof of concept, PoC]
+  uz: "Zaiflik ta'siri amalda mumkinligini ko'rsatadigan cheklangan namoyish; real tizimda faqat alohida yozma ruxsat va chegaralar bilan."
+  course: offensive
+  lesson: 35
+- term: ekspluatatsiya sharti
+  aliases: [Ekspluatatsiya sharti]
+  uz: "Zaiflikdan foydalanish uchun versiyadan tashqari kerak bo'lgan holat: yoqilgan modul, ma'lum sozlama, mahalliy hisob."
+  course: offensive
+  lesson: 35
+- term: hujum yo'li
+  aliases: [Hujum yo'li, attack path]
+  uz: "Hujumchi bir holatdan ikkinchisiga o'tadigan topilma va ulanishlar zanjiri. Tahlilda zanjirni eng arzon uzadigan bo'g'in qidiriladi."
+  course: offensive
+  lesson: 36
+- term: aktiv qiymati
+  aliases: [Aktiv qiymati]
+  uz: "Tizim va undagi ma'lumotning tashkilot uchun ahamiyati; biznes egasi belgilaydi va prioritetga kiradi."
+  course: offensive
+  lesson: 36
+- term: SSVC
+  aliases: [Stakeholder-Specific Vulnerability Categorization]
+  uz: "Zaiflik bo'yicha ball emas, qaror beradigan daraxt. CISA variantida natija: Track, Track*, Attend yoki Act."
+  course: offensive
+  lesson: 36
+- term: OWASP Risk Rating
+  aliases: [OWASP Risk Rating Methodology]
+  uz: "Riskni ehtimollik va ta'sir omillarining 0-9 baholaridan matritsa orqali chiqaradigan OWASP usuli."
+  course: offensive
+  lesson: 36

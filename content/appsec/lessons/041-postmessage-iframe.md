@@ -24,52 +24,52 @@ sources:
 quiz:
   - q: "Sahifa iframe'ga maxfiy ma'lumot yuboradi: `frame.contentWindow.postMessage(token, '*')`. Nima uchun bu xavfli?"
     options:
-      - "'*' xabarni sekinlashtiradi"
-      - "Iframe navigatsiya qilib boshqa origin'ga o'tgan bo'lsa (redirect yoki almashtirish), xabar ham o'sha origin'ga yetadi"
-      - "Brauzer '*' ni taqiqlaydi"
-      - "Faqat HTTP sahifalarda xavfli"
+      - "`'*'` bilan brauzer xabarni sahifadagi hamma iframe'larga birdan tarqatadi"
+      - "Iframe boshqa origin'ga o'tgan bo'lsa, token o'shanga yetadi"
+      - "Brauzer maxfiy satrni `'*'` bilan yuborishni rad etib, xato tashlaydi"
+      - "Ota sahifadagi boshqa skriptlar `'*'` xabarini tarmoqdan ushlab oladi"
     answer: 1
     explain: "targetOrigin xabar qaysi origin'dagi oynaga yetishi mumkinligini cheklaydi. '*' qabul qiluvchi origin'i o'zgarsa ham xabarni yuboraveradi. Cheat sheet kutilgan origin'ni aniq ko'rsatishni (va '*' ni ishlatmaslikni) tavsiya qiladi."
   - q: "Qabul qiluvchi: `if (e.origin.indexOf('.alfa.example') !== -1) handle(e.data)`. Qaysi origin bu tekshiruvdan o'tadi?"
     options:
       - "`https://portal.alfa.example.evil.com` ham"
-      - "Faqat `https://portal.alfa.example`"
-      - "Hech qaysi"
-      - "Faqat `http://alfa.example`"
+      - "Faqat `https://portal.alfa.example` domenining o'zi"
+      - "Hech qaysi begona origin bundan o'tolmaydi"
+      - "`https://alfa-example.evil.com` ham"
     answer: 0
     explain: "indexOf/includes matn qismini qidiradi, domen chegarasini emas: `portal.alfa.example.evil.com` ham shu qismni o'z ichiga oladi. OWASP cheat sheet aynan shunday namunani xavfli deb ko'rsatadi. To'g'risi: origin'ni kutilgan to'liq qiymatlar to'plami bilan aniq tenglik bo'yicha solishtirish."
   - q: "Handler: `panel.innerHTML = e.data.html` (origin to'g'ri tekshirilgan). Qo'shimcha nima kerak?"
     options:
-      - "Hech narsa: origin tekshirilgan"
-      - "Faqat HTTPS ishlatish"
-      - "Ma'lumotni kod emas, matn sifatida ishlatish (`textContent`) va tuzilmasini tekshirish: jo'natuvchi sahifada XSS bo'lsa, hujumchi istalgan xabar yuboradi"
-      - "Faqat xabarni JSON.stringify qilish"
+      - "Hech narsa: origin tekshirilgani uchun `html` mazmuni ishonchli hisoblanadi"
+      - "HTTPS'ni majburlash: shifrlangan kanalda kelgan `html` xavfsiz bo'ladi"
+      - "Uni matn sifatida ishlatish (`textContent`) va tuzilmasini tekshirish"
+      - "Xabarni `JSON.stringify` qilib, keyin natijani `innerHTML` ga yozib qo'yish"
     answer: 2
     explain: "Cheat sheet: jo'natuvchi sahifadagi bitta XSS hujumchiga istalgan formatdagi xabarni yuborish imkonini beradi, shuning uchun data ham tekshiriladi va faqat ma'lumot sifatida ishlatiladi; innerHTML o'rniga textContent. Origin tekshiruvi jo'natuvchi kimligini tasdiqlaydi, xabar mazmunini emas."
   - q: "`<iframe sandbox=\"allow-scripts\" ...>` ichidan kelgan xabarda `e.origin` qanday bo'ladi va qabul qiluvchi qanday tekshirishi kerak?"
     options:
-      - "Iframe src'idagi origin; origin tekshirish yetarli"
-      - "Bo'sh satr"
-      - "Sandbox'li iframe xabar yubora olmaydi"
-      - "`\"null\"` (noyob/opaque origin); `e.source === frame.contentWindow` bilan manbani tekshirish kerak, 'null' ni allowlist'ga qo'shish esa har qanday sandbox'li hujjatni qabul qiladi"
+      - "Iframe `src` idagi origin keladi, shuning uchun uni solishtirish yetarli"
+      - "Bo'sh satr keladi, shuning uchun allowlist'ga `\"\"` qiymatini qo'shish kerak"
+      - "Ota sahifaning origin'i keladi, shuning uchun `location.origin` bilan solishtiriladi"
+      - "`\"null\"` keladi; manbani `e.source === frame.contentWindow` bilan tekshirish"
     answer: 3
-    explain: "allow-same-origin bo'lmasa sandbox'li hujjat opaque origin'ga ega va uning origin'i \"null\" deb ko'rinadi (MDN CSP sandbox sahifasi, Micro-Frontend cheat sheet). Bu qiymat barcha sandbox'li hujjatlar uchun bir xil, shu sababli unga ishonib bo'lmaydi; e.source ni o'zingiz yaratgan iframe'ning contentWindow'iga solishtiring."
+    explain: "allow-same-origin bo'lmasa sandbox'li hujjat opaque origin'ga ega va uning origin'i \"null\" deb ko'rinadi (MDN CSP sandbox sahifasi, Micro-Frontend cheat sheet). Bu qiymat barcha sandbox'li hujjatlar uchun bir xil, shuning uchun 'null' ni allowlist'ga qo'shish har qanday sandbox'li hujjatni qabul qiladi; e.source ni o'zingiz yaratgan iframe'ning contentWindow'iga solishtiring."
   - q: "Ishonchsiz kontent uchun iframe'ga `sandbox=\"allow-scripts allow-same-origin\"` berildi va iframe sizning origin'ingizdan yuklanadi. Nima uchun bu sandbox deyarli ma'nosiz?"
     options:
-      - "Ikkala flag birga ishlamaydi"
-      - "Iframe skripti o'z origin'idagi hujjat sifatida sahifa elementlariga va DOM'ga kirib, sandbox atributini olib tashlashi mumkin: ikkala ruxsat birgalikda cheklovni bekor qiladi"
-      - "allow-scripts faqat HTML uchun"
-      - "Brauzer bunday atributni e'tiborsiz qoldiradi"
+      - "Ikki flag bir-birini istisno qiladi, shuning uchun brauzer skriptni ishga tushirmaydi"
+      - "Iframe skripti ota sahifaga kirib, `sandbox` atributini olib tashlay oladi"
+      - "`allow-scripts` faqat inline HTML'ga ishlaydi, `src` dan yuklangan hujjatga emas"
+      - "Brauzer bu kombinatsiyani ko'rsa, `sandbox` atributini butunlay e'tiborsiz qoldiradi"
     answer: 1
-    explain: "Same-origin hujjat skripti ota sahifaga to'liq kira oladi, shu jumladan iframe elementining sandbox atributini o'zgartira oladi. OWASP Micro-Frontend cheat sheet shu kombinatsiyani sizning origin'ingizdagi kontent uchun bermaslikni yozadi. Ishonchsiz kontent alohida origin'da ham bo'lishi kerak."
+    explain: "Same-origin hujjat skripti ota sahifaga to'liq kira oladi, shu jumladan iframe elementining sandbox atributini o'zgartira oladi: ikkala ruxsat birgalikda cheklovni bekor qiladi. OWASP Micro-Frontend cheat sheet shu kombinatsiyani sizning origin'ingizdagi kontent uchun bermaslikni yozadi. Ishonchsiz kontent alohida origin'da ham bo'lishi kerak."
   - q: "Qabul qiluvchi `e.data` ni `eval(e.data.code)` qiladi, lekin origin allowlist'ga tekshiradi. Bu nima?"
     options:
-      - "Origin'ga ishonish zaiflikni yo'q qilmaydi: bu eval sink, jo'natuvchi buzilsa yoki tekshiruv xato bo'lsa to'g'ridan-to'g'ri kod bajariladi; xabar faqat ma'lumot (buyruq nomi allowlist'dan) bo'lishi kerak"
-      - "Xavfsiz dizayn"
-      - "Faqat bitta brauzerda ishlaydi"
-      - "Faqat sandbox bo'lsa xavfli"
+      - "Bu eval sink: origin tekshiruvi kod bajarilishi xavfini yo'qotmaydi"
+      - "Bu xavfsiz dizayn: allowlist'dagi origin'dan kelgan kodga ishonsa bo'ladi"
+      - "Xavf yo'q: brauzer `message` handler ichida `eval` ni ishlatmaydi"
+      - "Faqat jo'natuvchi sandbox'li iframe bo'lgandagina xavfli dizayn"
     answer: 0
-    explain: "Cheat sheet: xabarni hech qachon kod sifatida baholamang (eval) yoki DOM'ga (innerHTML) qo'ymang. Protokol tuzilmasi aniq bo'lsin: ruxsat etilgan `type` qiymatlari va har biri uchun tekshiriladigan maydonlar."
+    explain: "Jo'natuvchi buzilsa yoki tekshiruv xato bo'lsa, kod to'g'ridan-to'g'ri bajariladi. Cheat sheet: xabarni hech qachon kod sifatida baholamang (eval) yoki DOM'ga (innerHTML) qo'ymang. Protokol tuzilmasi aniq bo'lsin: ruxsat etilgan `type` qiymatlari va har biri uchun tekshiriladigan maydonlar."
 task:
   title: "Xabarni qabul qilish: origin, tuzilma va ma'lumot"
   prompt: |

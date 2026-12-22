@@ -3,7 +3,7 @@
   "questions": [
     {
       "q": "clang -c main.c -o main.o buyrug'i qaysi bosqichdan keyin to'xtaydi?",
-      "options": ["Preprocessing", "Compiling (assembly)", "Assembling (object fayl)", "Linking"],
+      "options": ["Preprocessing", "Compiling", "Assembling", "Linking"],
       "answer": 2,
       "why": "-c preprocessing, kompilyatsiya va assembly ni bajaradi va object fayl yozadi; linking bajarilmaydi. -E preprocessing dan, -S assembly dan keyin to'xtaydi."
     },
@@ -22,10 +22,10 @@
     {
       "q": "nm main.o chiqishida `U square` qatori bor. Bu nimani bildiradi?",
       "options": [
-        "square main.o da aniqlangan va undan foydalanilmagan",
-        "square main.o da ishlatilgan, lekin aniqlanmagan; uni linker boshqa fayl yoki kutubxonadan topishi kerak",
-        "square xato bilan kompilyatsiya qilingan",
-        "square faqat o'qiladigan ma'lumot"
+        "square shu main.o da aniqlangan, lekin hech qayerda chaqirilmagan",
+        "square ishlatilgan, lekin main.o da aniqlanmagan: linker topishi kerak",
+        "square funksiyasi main.o ga kompilyatsiya xatosi bilan yozilgan",
+        "square belgisi main.o dagi faqat o'qiladigan ma'lumotlar qismida saqlangan"
       ],
       "answer": 1,
       "why": "U - undefined belgi: chaqiruv bor, kod yo'q. T esa shu faylning kod qismida aniqlangan belgini bildiradi."
@@ -33,10 +33,10 @@
     {
       "q": "main.c:(.text+0xa): undefined reference to `square' xatosini tuzatish uchun eng to'g'ri qadam qaysi?",
       "options": [
-        "main.c ga int square(int n); prototype ini qo'shish",
-        "#include <math.h> qo'shish",
-        "Linking buyrug'iga square aniqlangan object faylni (square.o) yoki uning kutubxonasini qo'shish",
-        "-O2 bilan kompilyatsiya qilish"
+        "main.c ga `int square(int n);` prototype ini yozib qo'shib qo'yish",
+        "main.c boshiga `#include <math.h>` qatorini qo'shib, qayta yig'ish",
+        "Linking buyrug'iga `square.o` yoki square bor kutubxonani qo'shish",
+        "main.c ni `-O2` optimizatsiya flagi bilan qayta kompilyatsiya qilish"
       ],
       "answer": 2,
       "why": "Xato ld dan keladi: belgi ishlatilgan, lekin hech qaysi kirish faylida aniqlanmagan. Prototype faqat kompilyatorga kerak, kodni linker ga beradigan narsa object fayl yoki kutubxona."
@@ -50,10 +50,10 @@
     {
       "q": "glibc 2.39 li Linux da sqrt(x) ishlatilgan dastur clang root.c -o root bilan undefined reference to `sqrt' beradi. Sababi?",
       "options": [
-        "math.h include qilinmagan",
-        "sqrt ning kodi alohida libm kutubxonasida va -lm berilmagan",
-        "sqrt faqat double emas, float qabul qiladi",
-        "Preprocessor sqrt macro sini ochmagan"
+        "math.h include qilinmagani uchun linker sqrt e'lonini topmagan",
+        "sqrt kodi alohida libm kutubxonasida, lekin -lm flagi berilmagan",
+        "sqrt double emas, float qabul qiladi va mos versiya topilmagan",
+        "Preprocessor math.h dagi sqrt macro sini ochmasdan qoldirib ketgan"
       ],
       "answer": 1,
       "why": "math.h faqat prototype beradi. glibc da matematik funksiyalar libm da va linking uchun -lm kerak."
@@ -72,10 +72,10 @@
     {
       "q": "square funksiyasi -O0 da 7 ta, -O2 da 3 ta instruksiyaga kompilyatsiya bo'ldi. -O2 da asosan nima yo'qoldi?",
       "options": [
-        "Ko'paytirish instruksiyasi",
-        "ret instruksiyasi",
-        "Stack frame ochish/yopish va parametrni stack ga yozib qayta o'qish",
-        "Funksiya nomi belgilar jadvalidan"
+        "n ni o'ziga ko'paytiradigan imul instruksiyasining o'zi",
+        "Funksiyadan chaqiruvchiga qaytaradigan ret instruksiyasi",
+        "Stack frame ochish/yopish va n ni stack orqali yozib o'qish",
+        "Funksiya nomining belgilar jadvalidagi yozuvi"
       ],
       "answer": 2,
       "why": "-O0 da push/mov/pop bilan frame ochiladi va n stack ga yozilib qayta o'qiladi. -O2 da argument to'g'ridan-to'g'ri %edi registridan ishlatiladi: mov, imul, ret."
@@ -83,13 +83,13 @@
     {
       "q": "Saytdagi brauzer muharririda printf(\"%zu\", sizeof(long)) 4 chiqaradi, lokal x86-64 Linux da 8. Sababi nima?",
       "options": [
-        "Brauzer muharriri C emas, JavaScript ishlatadi",
-        "Muharrir clang bilan wasm32 nishoniga kompilyatsiya qiladi va bu nishonda long va pointer 4 bayt",
-        "Brauzerda optimizatsiya long ni qisqartiradi",
-        "C standarti long ni doim 4 bayt deb belgilaydi"
+        "Brauzer muharriri C ni emas, JavaScript ishlatib, o'sha tipga moslaydi",
+        "Muharrir wasm32 nishoniga kompilyatsiya qiladi, unda long 4 bayt bo'ladi",
+        "Brauzerdagi optimizatsiya xotirani tejash uchun long tipini 4 baytga qisqartiradi",
+        "C standarti long ni 4 bayt deb belgilaydi, x86-64 Linux esa undan chetga chiqadi"
       ],
       "answer": 1,
-      "why": "Tip hajmi nishon (ABI) xususiyati. wasm32-wasip1 da __SIZEOF_LONG__ va __SIZEOF_POINTER__ 4, x86-64 Linux da 8."
+      "why": "Tip hajmi nishon (ABI) xususiyati. Muharrir clang bilan wasm32 ga kompilyatsiya qiladi: wasm32-wasip1 da __SIZEOF_LONG__ va __SIZEOF_POINTER__ 4, x86-64 Linux da 8."
     }
   ]
 }

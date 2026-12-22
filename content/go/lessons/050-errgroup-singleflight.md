@@ -14,10 +14,10 @@ sources:
 quiz:
   - q: "`errgroup.WithContext` qaytargan kontekst qachon bekor qilinadi?"
     options:
-      - "Faqat `Wait` qaytganda"
-      - "Faqat har bir goroutine tugaganda"
-      - "Go ga berilgan funksiya birinchi marta nil bo'lmagan xato qaytarganda yoki `Wait` birinchi marta qaytganda"
-      - "Faqat parent kontekst bekor bo'lganda"
+      - "Faqat `Wait` qaytganda: goroutine xatosi kontekstga ta'sir qilmaydi"
+      - "Har bir goroutine tugaganda, u xato qaytargan-qaytarmaganidan qat'i nazar"
+      - "`Go` funksiyasi birinchi xato qaytarganda yoki `Wait` qaytganda"
+      - "Faqat parent kontekst bekor bo'lganda: errgroup uni o'zi bekor qilmaydi"
     answer: 2
     explain: "Paket hujjati ikkala holatni ko'rsatadi: birinchi xato kontekstni bekor qiladi, shuningdek Wait qaytgach ham u bekor bo'ladi. Shuning uchun Wait dan keyin bu kontekstni boshqa ishda ishlatmang."
   - q: "`g.SetLimit(3)` o'rnatilgan, 10 ta `g.Go(f)` ketma-ket chaqiriladi. To'rtinchi `Go` chaqiruvida nima bo'ladi?"
@@ -30,26 +30,26 @@ quiz:
     explain: "Go limit to'lganda chaqiruvchini bloklaydi. Bloklamasdan sinash kerak bo'lsa TryGo ishlatiladi: u false qaytaradi. Dars misolidagi mini-Group ham shu tarzda semafor kanali bilan yozilgan."
   - q: "Singleflight bilan 10 ta bir vaqtdagi so'rov bir kalit uchun `Do` ni chaqirdi. Birinchisi 2 soniya ishlaydi va xato bilan tugadi. Qolgan 9 tasi nimani oladi?"
     options:
-      - "Har biri o'z funksiyasini qayta ishga tushiradi"
-      - "Hech narsa, ular abadiy kutadi"
-      - "Faqat nil natija"
-      - "Birinchisining aynan o'sha natijasi va xatosi, shared=true bilan"
+      - "Har biri o'z funksiyasini navbat bilan qaytadan ishga tushiradi"
+      - "Xato ulashilmaydi: ular natija kelishini abadiy kutib qoladi"
+      - "`nil` qiymat va `nil` xato: xatoni faqat birinchi chaqiruvchi oladi"
+      - "Birinchisining aynan o'sha natijasi va xatosi, `shared=true` bilan"
     answer: 3
     explain: "Takroriy chaqiruvchilar asl chaqiruv tugashini kutadi va bir xil (qiymat, xato) ni oladi. Xato ham ulashiladi. Shuning uchun asl chaqiruvning muvaffaqiyatsizligi kutib turgan hammaga ta'sir qiladi."
   - q: "Singleflight ichida birinchi chaqiruvchi o'z `ctx` sini funksiyaga berdi va keyin mijoz ulanishni uzdi (ctx bekor). Boshqa kutayotgan chaqiruvchilarga nima bo'lishi mumkin?"
     options:
-      - "Hech narsa: ular alohida ctx bilan ishlaydi"
-      - "Ular ham bekor qilingan ctx dan kelgan xatoni oladi, chunki funksiya bitta"
-      - "Singleflight avtomatik yangi ctx yaratadi"
-      - "Panic bo'ladi"
+      - "Hech narsa: har biri `Do` ga bergan o'z `ctx` si bilan ishlayveradi"
+      - "Ular ham bekor qilingan `ctx` dan kelgan xatoni oladi: chaqiruv bitta"
+      - "Singleflight keyingi kutuvchining `ctx` si bilan funksiyani davom ettiradi"
+      - "Qolgan kutuvchilar `Do` ichida panic oladi, chunki egasi ketib qolgan"
     answer: 1
     explain: "Funksiya faqat bir marta, birinchi chaqiruvchining ctx si bilan ishlaydi. U bekor bo'lsa natija xato bo'ladi va hamma kutuvchiga tarqaladi. Yechim: ulashiladigan ishda mustaqil ctx (masalan, vaqt chegarasi bilan) ishlatish. Bu muallif xulosasi, hujjatdagi qoida emas."
   - q: "Nega weighted semaphore oddiy `chan struct{}` dan afzal bo'lishi mumkin?"
     options:
-      - "U tezroq ishlaydi"
-      - "U goroutine leak'ni oldini oladi"
-      - "Har vazifa turli og'irlikdagi resurs (masalan, 1 yoki 4 birlik) talab qila oladi va Acquire ctx bilan bekor qilinadi"
-      - "U data race'ni yo'q qiladi"
+      - "U buferli kanaldan ancha tezroq ishlaydi, chunki lock umuman ishlatmaydi"
+      - "U goroutine leak'ni avtomatik aniqlab, qotib qolgan vazifalarni to'xtatadi"
+      - "Vazifalar turli og'irlikda joy oladi va `Acquire` kutishi ctx bilan uziladi"
+      - "U cheklangan vazifalar orasidagi data race'ni mutex'siz bartaraf qiladi"
     answer: 2
     explain: "Semaphore NewWeighted(n) umumiy sig'imni n birlik qilib, har Acquire(ctx, k) k birlik oladi. Oddiy kanal faqat teng og'irlikdagi slotlarni beradi. Acquire ctx ni qabul qilgani uchun kutish bekor qilinadi."
   - q: "`errgroup` ning `Wait` metodi bir nechta goroutine xato qaytarganda nimani qaytaradi?"

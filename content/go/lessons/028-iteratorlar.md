@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "`for v := range seq { if v > 10 { break } }` da `seq` iterator funksiyasi uchun `break` nimani anglatadi?"
     options:
-      - "Iterator ichidagi `yield(v)` chaqiruvi `false` qaytaradi va iterator boshqa `yield` chaqirmasdan tugashi kerak"
-      - "Iterator funksiyasi panic bilan to'xtatiladi"
-      - "`yield` `true` qaytaradi, `break` esa faqat tashqi sikl uchun"
-      - "Iterator o'zi davom etadi, `break` faqat qiymatlarni e'tiborsiz qoldiradi"
+      - "`yield(v)` `false` qaytaradi va iterator boshqa `yield` chaqirmay tugashi shart"
+      - "Iterator funksiyasi `yield` ichida panic bilan to'xtatiladi"
+      - "`yield(v)` `true` qaytaraveradi, `break` esa iteratorga emas, faqat tashqi siklga tegishli"
+      - "Iterator davom etadi, keyingi qiymatlar esa jimgina tashlab yuboriladi"
     answer: 0
     explain: "Spetsifikatsiya: sikl tanasi to'xtasa (masalan, `break`), `yield` `false` qaytaradi va uni boshqa chaqirmaslik kerak. Iterator `false`ni ko'rib return qilishi shart."
   - q: "`Lines(text)` iteratori ichida `defer fmt.Println(\"yopildi\")` bor, iste'molchi birinchi qiymatdan keyin `break` qildi. `yopildi` qachon chiqadi?"
     options:
-      - "Hech qachon: `break` iterator funksiyasini abort qiladi"
-      - "Faqat sikl to'liq tugasa"
-      - "Dastur tugaganda"
-      - "Darhol `break`dan keyin: `yield` `false` qaytaradi, iterator funksiyasi return qiladi va uning `defer`i ishlaydi"
+      - "Hech qachon: `break` iterator funksiyasini abort qilib, uning `defer` ini ham bekor qiladi"
+      - "Faqat sikl `break`siz, to'liq oxirigacha aylanib tugasa"
+      - "Dastur tugaganda, chunki iterator to'xtatib qo'yiladi"
+      - "`break`dan keyin darhol: iterator `return` qiladi va `defer` ishlaydi"
     answer: 3
     explain: "`break` iteratorni abort qilmaydi, `yield` `false` qaytaradi, iterator return qiladi va oddiy funksiya kabi `defer`lar ishlaydi. Darsdagi misolda `[Lines yopildi]` `break` holatida ham chiqadi. Shu sabab resurs tozalash iterator ichida `defer` bilan yoziladi."
   - q: "Iterator `yield(1)` `false` qaytargandan keyin ham `yield(2)`ni chaqirdi. Nima bo'ladi (Go 1.24.7)?"
     options:
-      - "`yield(2)` jimgina e'tiborsiz qoldiriladi"
-      - "Iste'molchi sikli `2` ni oladi"
-      - "Run-time panic: `range function continued iteration after function for loop body returned false`"
-      - "Kompilyatsiya xatosi"
+      - "`yield(2)` jimgina `false` qaytaradi va chaqiruv hech qanday ta'sirsiz o'tib ketadi"
+      - "Iste'molchi sikli `break` ni bekor qilib, `2` ni ham oladi"
+      - "Run-time panic: runtime `false` dan keyingi `yield` ni aniqlaydi"
+      - "Kompilyatsiya xatosi: ortiqcha `yield` aniqlanadi"
     answer: 2
-    explain: "Spetsifikatsiya yield `false` qaytargandan keyin uni chaqirmaslikni talab qiladi, ish vaqti esa buni tekshiradi va panic beradi. Kompilyator iterator tanasini tahlil qilmaydi."
+    explain: "Spetsifikatsiya yield `false` qaytargandan keyin uni chaqirmaslikni talab qiladi, ish vaqti esa buni tekshiradi va panic beradi: `range function continued iteration after function for loop body returned false`. Kompilyator iterator tanasini tahlil qilmaydi."
   - q: "`next, stop := iter.Pull(seq)` bilan faqat ikkita qiymat o'qib to'xtadingiz. Nima qilish kerak?"
     options:
-      - "Hech narsa: iterator garbage collector bilan o'zi to'xtaydi"
-      - "`stop()` ni chaqirish kerak (odatda `defer stop()`): u iterator funksiyasiga tugash imkonini beradi"
-      - "`next()` ni `false` qaytarguncha chaqirish kerak"
-      - "Pull iterator'ni ikkinchi goroutine'da yopish kerak"
+      - "Hech narsa: iteratorni garbage collector o'zi to'xtatib yig'ib oladi"
+      - "`stop()` ni chaqirish (odatda `defer stop()`), iterator tugay olishi uchun"
+      - "`next()` ni `false` qaytarguncha chaqirib, hammasini o'qib chiqish shart"
+      - "Iteratorni yopish uchun alohida goroutine ishga tushirish kerak"
     answer: 1
     explain: "Hujjat: `stop` iteratorni tugatish uchun, agar `next` hali ketma-ketlik tugaganini bildirmagan bo'lsa chaqirilishi shart; odatda `defer stop()`. `next` yoki `stop`ni bir vaqtda bir necha goroutine'dan chaqirish xato."
   - q: "`maps.Keys(m)` va `slices.Sorted(maps.Keys(m))` haqida qaysi gap to'g'ri?"
     options:
-      - "`maps.Keys` `iter.Seq[K]` qaytaradi, tartib kafolatlanmagan; `slices.Sorted` iterator'ni yig'ib saralangan slice qaytaradi"
-      - "`maps.Keys` saralangan `[]K` qaytaradi"
-      - "`maps.Keys` har doim qo'shilish tartibida qaytaradi"
-      - "`slices.Sorted` faqat `[]string` bilan ishlaydi"
+      - "`maps.Keys` tartibsiz iterator, `slices.Sorted` esa saralangan slice beradi"
+      - "`maps.Keys` saralangan `[]K` qaytaradi, `slices.Sorted` esa uni faqat nusxalab beradi"
+      - "`maps.Keys` kalitlarni qo'shilgan tartibda beradi, `slices.Sorted` shu tartibni saqlaydi"
+      - "`slices.Sorted` faqat `string` kalitlar bilan ishlaydi, boshqa tiplar uchun xato beradi"
     answer: 0
     explain: "Hujjat: `maps.Keys` kalitlar iteratorini qaytaradi, tartib aniqlanmagan va chaqiruvdan chaqiruvga farq qilishi mumkin. Deterministik tartib uchun `slices.Sorted(maps.Keys(m))` (kalit tipi `cmp.Ordered` bo'lishi shart)."
   - q: "Hujjatga ko'ra 'single-use iterator' nima va nega hujjat izohida belgilanishi kerak?"
     options:
-      - "Faqat bitta qiymat qaytaradigan iterator"
-      - "Faqat bitta goroutine'dan chaqiriladigan iterator"
-      - "Faqat `iter.Pull` bilan ishlatiladigan iterator"
-      - "Ketma-ketlikni faqat bir marta aylanib chiqa oladigan iterator (masalan, oqimdan o'qish): to'xtatilgandan keyin qayta chaqirish oqimni davom ettirishi, tugagandan keyin esa hech narsa bermasligi mumkin"
+      - "Faqat bitta qiymat qaytaradigan iterator: chaqiruvchi siklga umid qilmasligi kerak"
+      - "Faqat bitta goroutine'dan chaqiriladigan iterator: parallel chaqiruv panic beradi"
+      - "Faqat `iter.Pull` bilan ishlaydigan iterator: uni `for range` ga berib bo'lmaydi"
+      - "Ketma-ketlikni faqat bir marta aylana oladigan (masalan, oqim o'quvchi) iterator"
     answer: 3
     explain: "`iter` hujjati: ko'p iterator qayta chaqirilganda ketma-ketlikni yana boshdan o'tadi, single-use iterator esa oqimga o'xshash ma'lumotni qaytaradi (qayta o'ralmaydi). Chaqiruvchi shuni bilishi uchun bu hujjat izohida aytilishi kerak."
 task:

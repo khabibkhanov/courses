@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Auditorga 'faqat tashqi tomondan, hujjat va kodsiz' kirish berildi (black box). ASVS 5.0.0 'Assessment and Certification' bo'limiga ko'ra bu yondashuv haqida nima deyish to'g'ri?"
     options:
-      - "Eng samarali usul"
-      - "Faqat L3 uchun ishlatiladi"
-      - "Qo'shimcha ma'lumotsiz sinash samarasiz: manba, tahdidlar va yetishmagan nazoratlarni ko'rish imkoni yo'qoladi; hujjat yoki kodga asoslangan gibrid tekshiruv tavsiya etiladi"
-      - "ASVS testlashni umuman nazarda tutmaydi"
+      - "Eng samarali yondashuv: auditor haqiqiy hujumchi kabi ishlab, hammasini ko'radi"
+      - "Faqat L3 uchun: quyi darajada hujjat va kod berilishi shart emas"
+      - "Ma'lumotsiz sinash samarasiz: hujjat va kodli gibrid tekshiruv afzal"
+      - "ASVS testlashni nazarda tutmaydi: u faqat hujjatlarni ko'rib chiqishni so'raydi"
     answer: 2
-    explain: "ASVS matni qo'shimcha axborotsiz sinashni samarasiz deb ataydi va dasturchilar hamda hujjatlarga to'liq kirish bilan gibrid tekshiruvni afzal ko'radi. L2 va L3 talablarini tekshirish uchun manba, konfiguratsiya va odamlar bilan suhbat kerak bo'ladi."
+    explain: "ASVS matni qo'shimcha axborotsiz sinashni samarasiz deb ataydi: manba, tahdidlar va yetishmagan nazoratlarni ko'rish imkoni yo'qoladi. U dasturchilar va hujjatlarga to'liq kirish bilan gibrid tekshiruvni afzal ko'radi. L2 va L3 talablarini tekshirish uchun manba, konfiguratsiya va odamlar bilan suhbat kerak bo'ladi."
   - q: "Audit hisobotida faqat topilgan nuqsonlar ro'yxati bor. ASVS bo'yicha hisobotga yana nima kirishi kerak?"
     options:
-      - "Qamrov, tekshirilgan talablar xulosasi, istisnolar va ularni hal qilish bo'yicha yo'riqnoma; qo'llanilmaydigan talablar belgilangan holda"
-      - "Hech narsa: ro'yxat yetarli"
-      - "Faqat auditor ismi"
-      - "Faqat CVSS ballar"
+      - "Qamrov, tekshirilgan talablar, istisnolar va ularni tuzatish yo'riqnomasi"
+      - "Hech narsa: topilgan nuqsonlar ro'yxati hisobot uchun to'liq yetarli"
+      - "Auditorning ismi, malakasi va sertifikatlari haqidagi ma'lumot"
+      - "Har bir nuqsonning CVSS balli, boshqa bo'limlar talab etilmaydi"
     answer: 0
-    explain: "ASVS an'anaviy pentest hisobotlarini 'faqat istisnolarni ko'rsatadi' deb ta'riflaydi va ASVS hisoboti qamrov, tekshirilgan talablar, istisnolar va tuzatish yo'riqnomasini o'z ichiga olishi kerakligini yozadi. Shu orqali o'quvchi nima tekshirilmaganini ham biladi."
+    explain: "ASVS an'anaviy pentest hisobotlarini 'faqat istisnolarni ko'rsatadi' deb ta'riflaydi va ASVS hisoboti qamrov, tekshirilgan talablar xulosasi, istisnolar va tuzatish yo'riqnomasini o'z ichiga olishi, qo'llanilmaydigan talablar belgilanishi kerakligini yozadi. Shu orqali o'quvchi nima tekshirilmaganini ham biladi."
   - q: "Probe majmuasi 7 tadan 7 tasi o'tdi. Xulosa qaysi biri to'g'ri?"
     options:
-      - "Platforma xavfsiz"
-      - "Audit tugadi, hisobotni yozmasa ham bo'ladi"
-      - "Probe'lar noto'g'ri yozilgan"
-      - "Faqat shu 7 ta xatti-harakat kutilganidek ishlaydi; qamrovdan tashqarisi, biznes mantiq va yangi turdagi nuqsonlar haqida bu natija hech narsa demaydi"
+      - "Platforma xavfsiz: barcha probe o'tgani nuqson qolmaganini isbotlaydi"
+      - "Audit tugadi: hamma probe o'tgan bo'lsa, hisobot yozish shart emas"
+      - "Probe'lar xato yozilgan: to'g'ri probe'lardan kamida bittasi yiqiladi"
+      - "Faqat shu 7 ta xatti-harakat kutilgandek ishlashi isbotlandi"
     answer: 3
-    explain: "Avtomat probe'lar aniq belgilangan xatti-harakatni tekshiradi. ASVS matnidagi gap: avtomatlashtirilgan test degani tayyor asbobni ishga tushirish emas, ilovaga xos tekshiruvlar yozish; lekin ular ham qamrov bilan cheklangan."
+    explain: "Avtomat probe'lar aniq belgilangan xatti-harakatni tekshiradi; qamrovdan tashqarisi, biznes mantiq va yangi turdagi nuqsonlar haqida natija hech narsa demaydi. ASVS matnidagi gap: avtomatlashtirilgan test degani tayyor asbobni ishga tushirish emas, ilovaga xos tekshiruvlar yozish; lekin ular ham qamrov bilan cheklangan."
   - q: "Topilmalar: A (ta'siri yuqori, ekspluatatsiyasi oson, tuzatish 1 soat), B (ta'siri yuqori, ekspluatatsiyasi qiyin, tuzatish 3 hafta), C (ta'siri past, oson, 10 daqiqa). Ustuvorlash tartibi qaysi?"
     options:
-      - "C, B, A"
-      - "A birinchi: yuqori ta'sir, oson ekspluatatsiya va arzon tuzatish; keyin C (arzon) va B (qimmat) qaror bilan"
-      - "B birinchi: eng og'ir ko'rinadi"
-      - "Alifbo tartibida"
+      - "C, keyin B, oxirida A: eng tez yopiladigan topilmadan boshlab boriladi"
+      - "A, keyin C va B: avval yuqori ta'sirli, oson va arzonini yopish"
+      - "B, keyin A va C: eng ko'p mehnat talab qiladigani eng muhimi sanaladi"
+      - "A, keyin B va C: alifbo tartibi xavf darajasini bildiradi"
     answer: 1
     explain: "OWASP riski ekspluatatsiya osonligi, nazorat yetishmasligi va ta'sirdan tuziladi; amalda tuzatish narxi ham hisobga olinadi. A uchala mezonda ustun. B alohida reja va vaqtincha kompensatsiya nazorati talab qilishi mumkin."
   - q: "Mass assignment topilmasi tuzatildi: `PATCH /me` endi `role` ni e'tiborsiz qoldiradi. Qayta tekshiruvda (retest) nimani tekshirish kerak?"
     options:
-      - "Faqat `role` yuborilgan so'rovni"
-      - "Hech narsa: dasturchi tuzatdi"
-      - "Asl hujum kirishini (`role: admin`), shuningdek ruxsat etilgan maydonlar hanuz o'zgarishini va `tenant`, `id` kabi boshqa himoyalangan maydonlarni"
-      - "Faqat kodni o'qish"
+      - "`role` yuborilgan so'rovnigina: boshqa maydonlar topilmaga kirmagan"
+      - "Hech narsani: dasturchi tuzatdim desa, topilmani yopish mumkin"
+      - "Asl hujum, ruxsat etilgan va boshqa himoyalangan maydonlarni"
+      - "Tuzatish kodini o'qishning o'zi kifoya: so'rov yuborish shart emas"
     answer: 2
-    explain: "Retest asl hujumni takrorlaydi, regressiyani (ruxsat etilgan amal ishlashda qolishi) va yondosh holatlarni (boshqa himoyalangan maydonlar) tekshiradi. Aks holda bir maydonni yopib, boshqasi ochiq qoladi."
+    explain: "Retest asl hujum kirishini (`role: admin`) takrorlaydi, regressiyani (ruxsat etilgan maydonlar hanuz o'zgarishi) va yondosh holatlarni (`tenant`, `id` kabi boshqa himoyalangan maydonlar) tekshiradi. Aks holda bir maydonni yopib, boshqasi ochiq qoladi."
   - q: "Audit natijasi bo'yicha 'platformamiz ASVS L2 sertifikatiga ega' deb marketingda yozish mumkinmi?"
     options:
-      - "Ha, agar auditor aytsa"
-      - "Ha, OWASP sertifikat beradi"
-      - "Faqat L1 uchun"
-      - "Ehtiyot bo'ling: ASVS matniga ko'ra OWASP hech kimni sertifikatlamaydi va ASVS muvofiqligini da'vo qiluvchi uchinchi tomon belgilari OWASP tomonidan rasman tasdiqlanmagan; aniq qamrov va daraja bilan 'ASVS bo'yicha tekshirildi' deb yozish to'g'riroq"
+      - "Ha: auditor og'zaki tasdiqlasa, sertifikat haqida bemalol yozish mumkin"
+      - "Ha: audit hisoboti OWASP'ga yuborilgach, u rasmiy sertifikat beradi"
+      - "Faqat L1 uchun mumkin: L2 va L3 sertifikatini faqat OWASP beradi"
+      - "Yo'q: OWASP sertifikat bermaydi; tekshiruv qamrovi va darajasini aniq yozing"
     answer: 3
-    explain: "Bu ASVS 'Assessment and Certification' bo'limidagi aniq pozitsiya. Marketing da'volari qamrov va metodika bilan bog'liq bo'lishi kerak."
+    explain: "ASVS 'Assessment and Certification' bo'limiga ko'ra OWASP hech kimni sertifikatlamaydi va ASVS muvofiqligini da'vo qiluvchi uchinchi tomon belgilari OWASP tomonidan rasman tasdiqlanmagan. Aniq qamrov va daraja bilan 'ASVS bo'yicha tekshirildi' deb yozish to'g'riroq; marketing da'volari qamrov va metodika bilan bog'liq bo'lishi kerak."
 task:
   title: "Topilmalarni ustuvorlash: ta'sir, osonlik va tuzatish narxi"
   prompt: |

@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Procedural makrosni qayerda e'lon qilish kerak va uni qayerda ishlatish mumkin?"
     options:
-      - "Istalgan crate'da, istalgan modulda, o'sha crate ichida ham ishlatiladi"
-      - "Faqat `#[cfg(proc_macro)]` bilan belgilangan modulda"
-      - "Faqat `build.rs` ichida"
-      - "Faqat `[lib] proc-macro = true` bo'lgan crate ildizida `pub fn` sifatida; uni boshqa crate import qilib ishlatadi, e'lon qilingan crate'ning o'zida ishlatib bo'lmaydi"
+      - "Istalgan library crate'ning istalgan modulida; uni o'sha crate ichida ham, tashqarida ham ishlatsa bo'ladi"
+      - "`#[cfg(proc_macro)]` bilan belgilangan alohida modulda; uni faqat shu crate ichida ishlatish mumkin"
+      - "`build.rs` faylida, chunki u kompilyatsiyadan oldin ishlaydi; asosiy crate undan `use` qilib oladi"
+      - "`proc-macro = true` crate ildizida; uni faqat uni import qilgan boshqa crate ishlatadi"
     answer: 3
-    explain: "Reference: procedural makroslar proc-macro turidagi crate ildizida e'lon qilinadi, o'sha crate'dan ishlatib bo'lmaydi va faqat boshqa crate import qilganda ishlaydi. Shuning uchun loyiha odatda ikki-uch crate'ga bo'linadi: makroslar, runtime kutubxona va ilova."
+    explain: "Reference: procedural makroslar proc-macro turidagi crate (`[lib] proc-macro = true`) ildizida `pub fn` sifatida e'lon qilinadi, o'sha crate'dan ishlatib bo'lmaydi va faqat boshqa crate import qilganda ishlaydi. Shuning uchun loyiha odatda ikki-uch crate'ga bo'linadi: makroslar, runtime kutubxona va ilova."
   - q: "`#[derive(Describe)]` bilan belgilangan struct uchun makros funksiyasi `impl ...` ni qaytardi. Natijada struct o'zi bilan nima bo'ladi?"
     options:
       - "Struct o'zgarishsiz qoladi, makros qaytargan itemlar uning ketidan qo'shiladi"
-      - "Struct o'chiriladi va faqat `impl` qoladi"
-      - "Struct nomi o'zgaradi"
-      - "Makros struct ta'rifini ham qaytarishi shart, aks holda xato"
+      - "Struct ta'rifi qaytgan kod bilan almashtiriladi va faqat `impl` bloki qoladi"
+      - "Struct nomi o'zgartirilib, asl nom qaytgan `impl` blokiga beriladi"
+      - "Struct ikki marta e'lon qilinib qoladi, shuning uchun makros uni qaytarmasligi xato"
     answer: 0
     explain: "Reference: derive makrosining chiqishi (bo'sh bo'lishi mumkin bo'lgan itemlar to'plami) kirish itemining ketidan, o'sha modul yoki blokka qo'shiladi. Attribute makroslar esa aksincha: item chiqish bilan almashtiriladi, shuning uchun ular itemni qaytarishi shart."
   - q: "Makros hosil qilgan kodda `::fleet_core::Field` va `::std::println!` kabi absolyut yo'llar yozilgan. Nega `Field` yoki `println!` deb yozilmagan?"
     options:
-      - "Bu faqat uslub masalasi, farqi yo'q"
-      - "Compile vaqtini kamaytirish uchun"
-      - "Procedural makroslar unhygienic: ular chiqargan kod chaqiruv joyiga to'g'ridan-to'g'ri yozilgandek ishlaydi, shuning uchun oddiy nom foydalanuvchining o'z `Field`i yoki boshqa `println!`iga to'qnashishi mumkin"
-      - "Absolyut yo'l bo'lmasa, `quote!` ishlamaydi"
+      - "Bu faqat uslub masalasi: qisqa nom yozilsa ham kod har doim aynan bir xil narsaga bog'lanadi"
+      - "Absolyut yo'l name resolution bosqichini chetlab o'tadi va shu tufayli compile vaqti ancha kamayadi"
+      - "Makros unhygienic: nom foydalanuvchining o'z `Field` yoki `println!`iga bog'lanib qolishi mumkin"
+      - "`quote!` ichida qisqa nomlar ruxsat etilmaydi, har bir identifikator to'liq yo'l bilan yoziladi"
     answer: 2
     explain: "Reference: procedural makroslar hygiene'ga ega emas, ular tashqi itemlardan ta'sirlanadi va tashqi importlarga ta'sir qiladi. Shuning uchun makros mualliflariga kutubxona itemlariga absolyut yo'l (`::std::option::Option`) ishlatish va yordamchi nomlarni noyob qilish tavsiya etiladi."
   - q: "Makros noto'g'ri kirish topdi. Foydalanuvchi uchun eng yaxshi xabar berish usuli qaysi?"
     options:
-      - "`panic!`: kompilyator uni xatoga aylantiradi va foydalanuvchiga hamma narsa tushunarli bo'ladi"
-      - "`std::process::exit(1)` chaqirish"
-      - "Bo'sh `TokenStream` qaytarish: kompilyator o'zi xato topadi"
-      - "`syn::Error::new_spanned(token, \"...\")` yoki `Error::new(span, \"...\")` yaratib, `into_compile_error()` bilan qaytarish: xato foydalanuvchi kodidagi aynan o'sha tokenni ko'rsatadi"
+      - "`panic!` chaqirish: kompilyator uni xatoga aylantirib, aynan noto'g'ri tokenni ko'rsatadi"
+      - "`std::process::exit(1)`: kompilyator makros to'xtaganini kirish tokeniga bog'lab xabar beradi"
+      - "Bo'sh `TokenStream` qaytarish: kompilyator yetishmagan kodni o'zi topib, aniq tushuntiradi"
+      - "`syn::Error::new_spanned` yaratib, `into_compile_error()` bilan kerakli tokenni ko'rsatish"
     answer: 3
-    explain: "Reference ikki usulni beradi: panic yoki compile_error. Panic ham xatoga aylanadi (`proc macro panicked`), lekin xabar `help` qatorida chiqadi va butun chaqiruvni belgilaydi. `compile_error!` esa tanlangan span'ga bog'lanadi, shuning uchun kerakli tokenni aniq ko'rsatadi. Bo'sh `TokenStream` esa keyingi, tushunarsiz xatolarga olib keladi."
+    explain: "Reference ikki usulni beradi: panic yoki compile_error. Panic ham xatoga aylanadi (`proc macro panicked`), lekin xabar `help` qatorida chiqadi va butun chaqiruvni belgilaydi. `syn::Error` hosil qiladigan `compile_error!` esa tanlangan span'ga bog'lanadi, shuning uchun foydalanuvchi kodidagi kerakli tokenni aniq ko'rsatadi. Bo'sh `TokenStream` esa keyingi, tushunarsiz xatolarga olib keladi."
   - q: "`#[derive(Describe)] struct V { #[describe(skip)] cache: u8 }` da kompilyator `cannot find attribute 'describe' in this scope` dedi. Sabab nima?"
     options:
-      - "`skip` so'zi Rust'da zahiraga olingan"
-      - "Derive makrosi `#[proc_macro_derive(Describe, attributes(describe))]` shaklida `describe` helper atributini e'lon qilmagan"
-      - "Atribut maydonlarda ishlatilmaydi"
-      - "`syn` kutubxonasi `full` feature bilan ulanmagan"
+      - "`skip` Rust'da zahiraga olingan so'z, shuning uchun `describe(skip)` atributi o'qilmay qoladi"
+      - "Derive makrosi `attributes(describe)` bilan helper atributni e'lon qilmagan"
+      - "Derive helper atributlarini struct ustiga yozsa bo'ladi, lekin maydon ustida ishlatib bo'lmaydi"
+      - "`syn` kutubxonasi `full` feature bilan ulanmagan, usiz maydon atributlari parse qilinmay qoladi"
     answer: 1
     explain: "Helper atribut `attributes(...)` ro'yxatida e'lon qilinishi shart: shundan keyin u derive qo'llangan item va maydonlari doirasida ko'rinadi. U inert: o'zi hech narsa qilmaydi, makros uni o'zi o'qiydi (hatto kengaytirilgan kodda ham maydon ustida qoladi)."
   - q: "Procedural makros crate'ini loyihaga qo'shish xavfsizlik nuqtai nazaridan nimani anglatadi?"
     options:
-      - "Makros kompilyatsiya vaqtida kompilyator bilan bir xil huquqlarda ixtiyoriy kodni bajaradi (fayllar, tarmoq, muhit o'zgaruvchilari), xuddi build.rs kabi; shuning uchun bunday dependency'larga ishonch kerak"
-      - "Hech narsa: makros faqat matn almashtiradi"
-      - "Makros faqat sandbox ichida ishlaydi, fayllarga kira olmaydi"
-      - "Makros faqat runtime'da ishlaydi"
+      - "Makros kompilyatsiya vaqtida kompilyator huquqlari bilan ixtiyoriy kod bajara oladi"
+      - "Jiddiy xavf yo'q: makros faqat tokenlarni almashtiradi va boshqa hech qanday kod bajarmaydi"
+      - "Makros kompilyator sandbox'ida ishlaydi, shuning uchun fayl tizimi va tarmoqqa kira olmaydi"
+      - "Xavf faqat runtime'da: makros kodi dastur ishga tushgandagina bajariladi, build paytida emas"
     answer: 0
-    explain: "Reference: procedural makroslar kompilyatorning resurslariga ega (stdin/stdout, fayl tizimi) va build script'lar bilan bir xil xavfsizlik masalalariga ega. Bu dependency audit (cargo-deny, cargo-vet) va ishonchli manbalardan foydalanish uchun sabab."
+    explain: "Reference: procedural makroslar kompilyatorning resurslariga ega (stdin/stdout, fayl tizimi, tarmoq, muhit o'zgaruvchilari) va build script'lar bilan bir xil xavfsizlik masalalariga ega. Bu dependency audit (cargo-deny, cargo-vet) va ishonchli manbalardan foydalanish uchun sabab."
 task:
   title: "FieldCount derive makrosini yozing"
   prompt: |

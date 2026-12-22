@@ -1,0 +1,100 @@
+- term: load balancer
+  aliases: [load balancer'lar, load balancing]
+  uz: "Klientlar ko'radigan bitta manzil (VIP) ortida turib, ulanish yoki so'rovlarni bir nechta backend orasida taqsimlaydigan va backend'larning sog'lig'ini tekshiradigan tugun."
+  course: networking
+  lesson: 92
+- term: VIP
+  aliases: [virtual IP]
+  uz: "Virtual IP: load balancer klientlarga ko'rsatadigan, bitta backend'ga emas butun pool'ga tegishli manzil. DSR rejimida backend'lar uni o'zida ham ushlab turadi."
+  course: networking
+  lesson: 92
+- term: health check
+  aliases: [health check'lar, health check'dan]
+  uz: "Load balancer yoki proxy backend'ning ishlayotganini muntazam tekshirishi (TCP ulanish yoki HTTP so'rov). Muvaffaqiyatsiz backend pool'dan chiqariladi, tiklanganda qaytariladi."
+  course: networking
+  lesson: 92
+- term: full NAT
+  aliases: []
+  uz: "Load balancer manzil IP'sini ham (DNAT), manba IP'sini ham (SNAT) almashtiradigan rejim. Javob albatta load balancer orqali qaytadi, lekin backend klientning haqiqiy IP'sini ko'rmaydi."
+  course: networking
+  lesson: 92
+- term: DSR
+  aliases: [direct server return]
+  uz: "Direct server return: load balancer paketning faqat MAC manzilini almashtirib backend'ga uzatadi, backend esa javobni VIP manzilidan klientga to'g'ridan-to'g'ri yuboradi. Javob trafigi load balancer'dan o'tmaydi."
+  course: networking
+  lesson: 92
+- term: consistent hashing
+  aliases: [hash ring]
+  uz: "Kalitlar va backend'lar bitta aylanaga hash bilan joylashtiriladigan usul: backend qo'shilsa yoki olinsa, kalitlarning faqat 1/N atrofidagi qismi ko'chadi (oddiy hash % N da deyarli hammasi)."
+  course: networking
+  lesson: 92
+- term: Maglev
+  aliases: [Maglev jadvali]
+  uz: "Google'ning dasturiy load balancer'i va u ishlatadigan lookup jadvali: har backend o'z permutatsiyasi bo'yicha navbat bilan uyalarni egallaydi, natijada uyalar ulushi deyarli teng va lookup bitta massiv indeksi."
+  course: networking
+  lesson: 92
+- term: connection tracking
+  aliases: [ulanishlar jadvali]
+  uz: "Har ulanishning 5-tuple'ini va u uchun tanlangan backend (yoki NAT moslik)ni eslab qoladigan jadval. Backend jadvali o'zgarganda ham mavjud ulanishlar o'z backend'ida qoladi."
+  course: networking
+  lesson: 92
+- term: reverse proxy
+  aliases: [reverse proxy'lar]
+  uz: "Klient uchun server, upstream uchun klient bo'lib ishlaydigan proxy: klient bilan va upstream bilan alohida ulanish ochadi. TLS tugatish, timeout, retry va keshlashni o'z zimmasiga oladi."
+  course: networking
+  lesson: 93
+- term: upstream
+  aliases: [upstream'lar, upstream'ga]
+  uz: "Proxy so'rovni yo'naltiradigan orqadagi server (ilova nusxasi). Proxy bilan upstream orasidagi ulanishning o'z timeout va keepalive sozlamalari bor."
+  course: networking
+  lesson: 93
+- term: X-Forwarded-For
+  aliases: [XFF]
+  uz: "Har proxy ulanayotgan tomonning manzilini oxiriga qo'shadigan nostandart HTTP header. Eng chap qiymatni klientning o'zi yozishi mumkin, shuning uchun faqat o'z proxy'laringiz qo'shgan o'ng qismga ishonish kerak."
+  course: networking
+  lesson: 93
+- term: PROXY protocol
+  aliases: [PROXY protocol'i]
+  uz: "HAProxy'ning ulanish boshida klient manzilini baytlar bilan yetkazadigan protokoli (v1 matn, v2 binary). TLS'ni tugatmaydigan L4 balancer va HTTP bo'lmagan protokollarda ishlaydi, qabul qiluvchi uni faqat ishonchli manbadan kutishi kerak."
+  course: networking
+  lesson: 93
+- term: retry budget
+  aliases: []
+  uz: "Retry'lar umumiy so'rovlarning belgilangan ulushidan (masalan 10%) oshmasligi qoidasi. Ichma-ich proxy'larda urinishlar ko'payib ketishining (retry storm) oldini oladi."
+  course: networking
+  lesson: 93
+- term: retry storm
+  aliases: []
+  uz: "Ilova sekinlashganda har tier retry qilishi tufayli urinishlar ko'paytirilib (3 tier x 3 urinish = 27), yuk keskin oshishi va tiklanishga yo'l qo'ymasligi."
+  course: networking
+  lesson: 93
+- term: CDN
+  aliases: [CDN'lar, CDN'ning]
+  uz: "Content delivery network: dunyo bo'ylab tarqalgan edge serverlar tarmog'i. Javoblarni foydalanuvchiga yaqin joyda keshlaydi va faqat keshda yo'q yoki eskirgan narsani origin'dan so'raydi."
+  course: networking
+  lesson: 94
+- term: edge
+  aliases: [edge'lar, edge'ga, edge'ning, PoP]
+  uz: "CDN'ning foydalanuvchiga yaqin joylashgan serveri (PoP): klient ulanadigan va javobni keshdan beradigan reverse proxy."
+  course: networking
+  lesson: 94
+- term: origin
+  aliases: [origin'ga, origin'dan, origin'ning]
+  uz: "Kontentning asl manbasi: CDN keshi javob bera olmaganda edge so'rov yuboradigan ilova serveri yoki saqlash."
+  course: networking
+  lesson: 94
+- term: origin shield
+  aliases: [tiered cache]
+  uz: "Edge'lar va origin orasidagi qo'shimcha kesh qatlami: ko'p edge'ning MISS so'rovlari bir joyda birlashadi va origin faqat shieldga yetgan so'rovlarni ko'radi."
+  course: networking
+  lesson: 94
+- term: hit ratio
+  aliases: [cache hit ratio]
+  uz: "Keshdan berilgan so'rovlarning umumiy so'rovlardagi ulushi. Kesh hajmi va kesh kaliti (query parametrlari, Vary) unga eng kuchli ta'sir qiladi."
+  course: networking
+  lesson: 94
+- term: request coalescing
+  aliases: [request collapsing]
+  uz: "Bir obyekt uchun bir vaqtdagi ko'p MISS so'rovidan faqat bittasini origin'ga yuborib, qolganlarini natijani kutdirish usuli. Kesh muddati tugagan lahzadagi ommaviy yukni (thundering herd) kamaytiradi."
+  course: networking
+  lesson: 94

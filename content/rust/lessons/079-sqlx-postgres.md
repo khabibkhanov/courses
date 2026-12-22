@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "`PgPoolOptions::new().max_connections(5)` bilan yaratilgan pool'da 5 ta ulanish band, oltinchi `pool.acquire()` (yoki `fetch_one(&pool)`) chaqirildi. Nima bo'ladi?"
     options:
-      - "So'rov `acquire_timeout` gacha (default 30 soniya) bo'sh ulanishni kutadi; bo'lmasa `Error::PoolTimedOut`"
-      - "Dastur panic qiladi"
-      - "Darhol oltinchi ulanish ochiladi: `max_connections` faqat tavsiya"
-      - "So'rov jimgina bekor qilinadi va `Ok(None)` qaytadi"
+      - "`acquire_timeout` gacha kutadi, keyin `PoolTimedOut` qaytadi"
+      - "Pool to'lgani uchun `acquire()` panic qiladi va task to'xtaydi"
+      - "Oltinchi ulanish darhol ochiladi: limit faqat tavsiya"
+      - "Kutmasdan `Ok(None)` qaytadi, so'rov esa o'tkazib yuboriladi"
     answer: 0
     explain: "Pool ulanishlar sonini qat'iy cheklaydi. Band bo'lsa, chaqiruvchi task kutadi (async, thread bloklanmaydi) va muddat o'tsa `PoolTimedOut` oladi. Shu sababli handler ichida ulanishni uzoq ushlab turish butun servisni to'xtatishi mumkin."
   - q: "sqlx 0.9 da `let sql = format!(\"SELECT ... WHERE plate = '{plate}'\"); sqlx::query(&sql)` nega kompilyatsiya bo'lmaydi?"
     options:
-      - "`query` faqat `String` oladi, `&String` emas"
-      - "`query` argumenti `SqlSafeStr` bo'lishi kerak: u faqat `&'static str` va `AssertSqlSafe(...)` uchun amalga oshirilgan, dinamik satr esa SQL injection xavfi sifatida rad etiladi"
-      - "`format!` makrosi async funksiyada ishlamaydi"
-      - "`plate` o'zgaruvchisi `'static` emas"
+      - "`query` faqat egalik qilinadigan `String` oladi, `&String` yaramaydi"
+      - "`SqlSafeStr` talab qilinadi: dinamik satr SQL injection xavfi uchun rad etiladi"
+      - "`format!` `async` funksiyada `Send` bo'lmagan qiymat yaratadi, shuning uchun rad etiladi"
+      - "`plate` `'static` emas, `let plate: &'static str` deyilsa `&sql` ham qabul qilinadi"
     answer: 1
-    explain: "0.9 da barcha `query*` funksiyalari `impl SqlSafeStr` oladi. Dinamik satr uchun maxsus `AssertSqlSafe` o'rovi yoziladi: bu 'men tekshirdim' degan ochiq iqror va code review'da ko'rinadi. To'g'ri yo'l: o'zgarmas SQL va `.bind(plate)`."
+    explain: "0.9 da barcha `query*` funksiyalari `impl SqlSafeStr` oladi: u `&'static str` va `AssertSqlSafe(...)` uchun amalga oshirilgan. Dinamik satr uchun `AssertSqlSafe` o'rovi yoziladi: bu 'men tekshirdim' degan ochiq iqror va code review'da ko'rinadi. To'g'ri yo'l: o'zgarmas SQL va `.bind(plate)`."
   - q: "`sqlx::query!(\"SELECT count(*) AS n FROM readings\")` natijasida `rec.n` qanday tip va nega? Qanday qilib `i64` olish mumkin?"
     options:
-      - "`i64`: count har doim son qaytaradi"
-      - "`Option<i64>`: PostgreSQL ifoda ustunlarining NULL bo'lmasligini kafolatlamaydi; `AS \"n!\"` yozilsa makros `i64` beradi"
-      - "`i32`: PostgreSQL `count` ni int4 qaytaradi"
-      - "`String`: makros ifodalarni matnga o'giradi"
+      - "`i64`: `count` har doim son qaytargani uchun makros NULL emasligini o'zi biladi"
+      - "`Option<i64>`: ifodada NULL yo'qligi noma'lum, `i64` uchun `AS \"n!\"`"
+      - "`i32`: PostgreSQL `count` ni int4 qaytaradi, `i64` uchun SQL'da `::bigint` yoziladi"
+      - "`String`: makros ifoda ustunlari tipini bilmaydi, `.parse::<i64>()` bilan o'giriladi"
     answer: 1
-    explain: "Makros nullability'ni ustun manbaidan (jadval ustunining NOT NULL belgisi) aniqlaydi. Ifodalar uchun bunday ma'lumot yo'q va konservativ `Option` tanlanadi. Siz bilgan holda `\"n!\"` (NULL emas) yoki `\"n?\"` (NULL bo'lishi mumkin) bilan override qilasiz."
+    explain: "Makros nullability'ni ustun manbaidan (jadval ustunining NOT NULL belgisi) aniqlaydi. PostgreSQL ifoda ustunlari uchun bunday ma'lumot bermaydi va konservativ `Option` tanlanadi. Siz bilgan holda `\"n!\"` (NULL emas) yoki `\"n?\"` (NULL bo'lishi mumkin) bilan override qilasiz."
   - q: "Jamoada ba'zi dasturchilarda lokal PostgreSQL yo'q, CI esa `cargo build` ni bazasiz ishga tushiradi. `query!` makrosi bilan qanday ishlash kerak?"
     options:
-      - "`query!` ni ishlatmaslik: u faqat baza bilan ishlaydi"
-      - "Har safar bazaga ulanish kerak, boshqa yo'li yo'q"
-      - "Makroslarni `#[cfg(test)]` ichiga olish"
-      - "`cargo sqlx prepare` bilan so'rovlar metama'lumotini `.sqlx` papkasiga yozib, versiyalar nazoratiga qo'shish; `DATABASE_URL` bo'lmasa makros shu fayllardan foydalanadi, CI'da `prepare --check` eskirganini topadi"
+      - "`query!` dan voz kechish: u kompilyatsiyada tirik bazasiz umuman ishlamaydi"
+      - "CI'da `SQLX_OFFLINE=true` kifoya: makros tiplarni o'zi taxmin qiladi"
+      - "Makroslarni `#[cfg(test)]` ichiga olish, shunda `cargo build` ularni umuman kengaytirmaydi"
+      - "`cargo sqlx prepare` bilan `.sqlx` metama'lumotini yaratib, uni repozitoriyga qo'shish"
     answer: 3
-    explain: "Offline rejimda makro bazaga ulanmaydi: tayyor tavsiflarni `.sqlx` dan o'qiydi. `DATABASE_URL` mavjud bo'lsa, u `.sqlx` dan ustun turadi, uni majburan o'chirish uchun `SQLX_OFFLINE=true`. `prepare --check` fayllar sxema yoki so'rovlardan orqada qolganini aniqlaydi."
+    explain: "Offline rejimda makro bazaga ulanmaydi: tayyor tavsiflarni `.sqlx` dan o'qiydi. `DATABASE_URL` mavjud bo'lsa, u `.sqlx` dan ustun turadi, uni majburan o'chirish uchun `SQLX_OFFLINE=true`. CI'da `cargo sqlx prepare --check` fayllar sxema yoki so'rovlardan orqada qolganini aniqlaydi."
   - q: "`#[derive(FromRow)] struct Device { id: i32, ... }` va jadvalda `id BIGINT`. `query_as::<_, Device>` bilan o'qilganda nima bo'ladi?"
     options:
-      - "Kompilyatsiya xatosi: derive jadval ustunlarini bilmaydi, lekin tipni tekshiradi"
-      - "Qiymat avtomatik `i32` ga qirqiladi"
-      - "Runtime xatosi: `mismatched types; Rust type i32 (as SQL type INT4) is not compatible with SQL type INT8`. `query_as!` makrosi esa buni kompilyatsiyada ushlardi"
-      - "Dastur sukut bilan 0 qaytaradi"
+      - "Kompilyatsiya xatosi: `FromRow` derive jadval sxemasini o'qib, `i32` va `BIGINT` ni solishtiradi"
+      - "Qiymat `as i32` kabi jimgina qirqilib, katta `id` lar noto'g'ri songa aylanadi"
+      - "Runtime'da `mismatched types` xatosi: Rust'dagi `i32` (INT4) bazadagi `INT8` bilan mos emas"
+      - "`id` maydoni dekod bo'lmagani uchun `i32` default qiymati, ya'ni 0 bilan to'ldiriladi"
     answer: 2
-    explain: "`query_as::<_, T>` (makrossiz) tipni faqat qatorni dekodlash paytida tekshiradi, shuning uchun nomuvofiqlik runtime'da `Err` bo'lib chiqadi. Makrolar sxemani kompilyatsiya vaqtida bazadan so'raydi va nomuvofiqlikni kompilyatsiya xatosi qiladi."
+    explain: "`query_as::<_, T>` (makrossiz) tipni faqat qatorni dekodlash paytida tekshiradi, shuning uchun nomuvofiqlik runtime'da `Err` bo'lib chiqadi. `query_as!` makrosi esa sxemani kompilyatsiya vaqtida bazadan so'raydi va nomuvofiqlikni kompilyatsiya xatosi qiladi."
   - q: "Servisning 8 ta nusxasi ishlaydi, har birida `max_connections(20)`. PostgreSQL'da `max_connections = 100` (default). Qanday muammo kutiladi?"
     options:
-      - "Hech qanday: pool ulanishlarni kerak bo'lgandagina ochadi, shuning uchun yuklamasiz yetadi"
-      - "Hamma nusxa yuklanganda 8 * 20 = 160 ta ulanish talab qilinadi, server esa 100 tani qabul qiladi: yangi ulanishlar `too many clients` xatosi bilan rad etiladi. Pool hajmi jami server limitidan oshmasligi kerak"
-      - "sqlx avtomatik hamma nusxalar orasida ulanishlarni bo'lishadi"
-      - "Faqat `min_connections` muhim, `max_connections` ahamiyatsiz"
+      - "Muammo yo'q: pool ulanishni kerak bo'lganda ochib, so'rov tugashi bilan darhol yopadi, 100 ta yetadi"
+      - "160 ta ulanish kerak bo'lishi mumkin, server limiti 100: ortiqchasi `too many clients` oladi"
+      - "sqlx barcha nusxalar o'rtasida limitni avtomatik bo'lishadi va har biriga 12 tadan ulanish beradi"
+      - "Server limiti har bir mijoz jarayoni uchun alohida hisoblanadi, shuning uchun 20 < 100 bo'lsa yetadi"
     answer: 1
-    explain: "Pool faqat o'z jarayoni ichida cheklaydi. Nusxalar soni va pool hajmi ko'paytirilsa, serverning `max_connections` limiti oshib ketishi mumkin. Hajm jami limitdan (va boshqa mijozlar uchun zaxiradan) kichik tanlanadi yoki PgBouncer kabi pooler ishlatiladi."
+    explain: "Pool faqat o'z jarayoni ichida cheklaydi. Nusxalar yuklanganda 8 * 20 = 160 ta ulanish talab qilinadi va serverning `max_connections` limiti oshib ketadi. Pool hajmi jami limitdan (va boshqa mijozlar uchun zaxiradan) kichik tanlanadi yoki PgBouncer kabi pooler ishlatiladi."
 task:
   title: "SQL injection'ni bind parametr bilan yoping"
   prompt: |

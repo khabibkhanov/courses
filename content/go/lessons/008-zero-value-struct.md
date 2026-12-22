@@ -14,18 +14,18 @@ sources:
 quiz:
   - q: "var v Vehicle (Meta map[string]string maydoni bor) uchun qaysi gap to'g'ri?"
     options:
-      - "v.Meta[\"x\"] ham o'qishda, ham yozishda panic beradi"
-      - "v.Meta[\"x\"] = \"y\" ishlaydi: map yozishda avtomatik yaratiladi"
-      - "v.Meta[\"x\"] o'qish nol qiymat qaytaradi, v.Meta[\"x\"] = \"y\" esa panic beradi"
-      - "Kompilyatsiya xatosi: map initsializatsiya qilinmagan"
+      - "O'qish ham, yozish ham panic beradi, chunki map nil holatda"
+      - "Yozish ishlaydi: nil map birinchi yozishda avtomatik yaratiladi"
+      - "O'qish nol qiymat qaytaradi, v.Meta[\"x\"] = \"y\" yozish esa panic beradi"
+      - "Kompilyatsiya xatosi: map maydoni initsializatsiya qilinmagan"
     answer: 2
     explain: "Map'ning zero value'si nil. nil map'dan o'qish, len va range xavfsiz (nol qiymat), yozish esa run-time panic: assignment to entry in nil map. Shu sababli map'li struct zero value'ni foydali qilish uchun yozishdan oldin lazy init kerak."
   - q: "var tags []string; tags = append(tags, \"a\") qanday ishlaydi?"
     options:
-      - "Ishlaydi: append nil slice bilan ham to'g'ri ishlaydi va yangi massiv ajratadi"
-      - "Panic: nil slice'ga append qilib bo'lmaydi"
-      - "Kompilyatsiya xatosi: avval make kerak"
-      - "Ishlaydi, lekin faqat sig'im 0 dan katta bo'lganda"
+      - "Ishlaydi: append nil slice uchun yangi massiv ajratadi"
+      - "Panic beradi: nil slice ortida massiv yo'q, append yozolmaydi"
+      - "Kompilyatsiya xatosi: append'dan oldin make bilan yaratish kerak"
+      - "Ishlaydi, lekin slice sig'imi oldindan 0 dan katta bo'lsagina"
     answer: 0
     explain: "Nil slice - uzunligi va sig'imi 0 bo'lgan to'g'ri slice qiymati. Sig'im yetmasa append yangi massiv ajratadi. Shuning uchun slice maydonlarni konstruktorda to'ldirish shart emas."
   - q: "days := [...]string{2: \"chor\", 4: \"juma\"} bo'lsa, len(days) nechta?"
@@ -54,10 +54,10 @@ quiz:
     explain: "Nil slice JSON'da null, bo'sh (nil bo'lmagan) slice [] bo'ladi. Code Review Comments'da bu JSON istisnosi alohida eslatilgan: odatda nil slice afzal, lekin JSON'da farq muhim bo'lsa bo'sh slice yarating. Biz buni sandbox'da sinadik."
   - q: "type Bad struct{ ID string; Tags []string }. Bad{} == Bad{} nima qiladi?"
     options:
-      - "Kompilyatsiya xatosi: slice maydonli struct taqqoslanmaydi"
-      - "true: ikkala zero value teng"
-      - "Run-time panic"
-      - "false: slice'lar hech qachon teng emas"
+      - "Kompilyatsiya xatosi: slice'li struct taqqoslanmaydi"
+      - "true, chunki ikkala struct ham bir xil zero value holatida turibdi"
+      - "Run-time panic, chunki == slice maydonlarini solishtira olmaydi"
+      - "false, chunki ikkala slice maydoni hech qachon teng deb olinmaydi"
     answer: 0
     explain: "Struct faqat barcha maydonlari taqqoslanadigan bo'lsa taqqoslanadi. Slice, map va function taqqoslanmaydi, shuning uchun bunday struct == ni kompilyatsiya qilmaydi va map kaliti ham bo'la olmaydi."
 task:

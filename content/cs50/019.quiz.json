@@ -15,10 +15,10 @@
     {
       "q": "Merge sort'da base case `if (hi - lo == 0) return;` deb yozildi (`[lo, hi)` oraliq). Nima bo'ladi?",
       "options": [
-        "Hech narsa: bo'sh oraliq yagona base case",
-        "Natija saralangan, lekin stable emas",
-        "1 elementli oraliqda mid = lo bo'ladi va funksiya o'zini xuddi shu oraliq bilan cheksiz chaqiradi, stack to'ladi",
-        "Faqat birinchi element saralanmay qoladi"
+        "Muammo yo'q: bo'sh oraliqning o'zi base case sifatida yetarli",
+        "Massiv saralanadi, lekin teng elementlar tartibi buzilib qoladi",
+        "1 elementli oraliq o'zini cheksiz chaqiradi va stack to'ladi",
+        "Rekursiya tugaydi, lekin birinchi element saralanmay qoladi"
       ],
       "answer": 2,
       "why": "hi - lo = 1 da mid = lo, ikkinchi chaqiruv sort_range(mid, hi) yana o'sha 1 elementli oraliq. Kirish kamaymaydi - 18-darsdagi cheksiz rekursiya. To'g'risi: hi - lo < 2."
@@ -48,10 +48,10 @@
     {
       "q": "Merge sort saralangan massivga berildi. Uning ish vaqti haqida qaysi gap to'g'ri?",
       "options": [
-        "Insertion sort kabi Θ(n) da tugaydi",
-        "Θ(n²) ga oshadi",
-        "Baribir Θ(n log n): bo'lish va ko'chirishlar kirishga bog'liq emas, faqat taqqoslashlar taxminan ikki baravar kamayadi",
-        "Rekursiya ishlatilmaydi, chunki massiv allaqachon saralangan"
+        "Insertion sort kabi Θ(n) da tugaydi, chunki surish kerak bo'lmaydi",
+        "Θ(n²) ga sekinlashadi, chunki saralangan kirish eng yomon holat bo'ladi",
+        "Baribir Θ(n log n): bo'lish va ko'chirishlar kirishga bog'liq emas",
+        "Θ(1) bo'ladi, chunki massiv saralanganini o'zi aniqlab, to'xtaydi"
       ],
       "answer": 2,
       "why": "Klassik merge sort har doim log₂ n sathda bo'ladi va har sathda n ta ko'chirish qiladi. Saralangan kirishda har merge min(na, nb) taqqoslash qiladi, lekin o'sish tartibi o'zgarmaydi."
@@ -59,10 +59,10 @@
     {
       "q": "Merge funksiyasida `if (a[i] <= a[j])` o'rniga `if (a[i] < a[j])` yozildi. Natija qanday o'zgaradi?",
       "options": [
-        "Massiv endi saralanmaydi",
-        "Massiv saralanadi, lekin teng elementlar o'ng qatordan birinchi olinadi va algoritm stable bo'lmay qoladi",
-        "Algoritm tezroq ishlaydi va stable bo'lib qoladi",
-        "Teng elementlar natijadan tushib qoladi"
+        "Massiv endi saralanmaydi, chunki teng elementlarda merge adashadi",
+        "Massiv saralanadi, lekin algoritm endi stable bo'lmay qoladi",
+        "Algoritm tezlashadi va stable xossasi ham to'liq saqlanib qoladi",
+        "Teng elementlarning bittasi natijaga yozilmay, tushib qoladi"
       ],
       "answer": 1,
       "why": "Tartib baribir to'g'ri, lekin teng kalitlarda o'ngdagi (massivda keyinroq turgan) element oldinga o'tadi - boshlang'ich nisbiy tartib buziladi."
@@ -70,10 +70,10 @@
     {
       "q": "Merge sort'ning qo'shimcha xotira narxi qanday va asosan nimadan iborat?",
       "options": [
-        "O(1): hamma narsa o'z joyida",
-        "O(log n): faqat rekursiya stack'i",
-        "O(n): yordamchi massiv tmp, unga O(log n) chuqurlikdagi stack qo'shiladi",
-        "O(n log n): har sathda yangi massiv ajratiladi"
+        "O(1): merge elementlarni massivning o'z joyida birlashtiradi",
+        "O(log n): qo'shimcha xotira faqat rekursiya stack'idan iborat",
+        "O(n): asosan yordamchi massiv tmp va unga qo'shimcha kichik stack",
+        "O(n log n): har bir sathda ajratilgan massivlar oxirigacha turadi"
       ],
       "answer": 2,
       "why": "tmp butun massiv o'lchamida bir marta ajratiladi - O(n). Rekursiya chuqurligi log₂ n atrofida, bu n ga nisbatan kichik. 17-darsdagi algoritmlar esa O(1) xotira oladi."
@@ -81,10 +81,10 @@
     {
       "q": "Qaror daraxti dalilida n ta element uchun daraxtda kamida nechta barg bo'lishi shart va nega?",
       "options": [
-        "n ta, har element uchun bitta",
-        "n! ta, chunki har bir tartib boshqa javob talab qiladi va ikki kirish bitta bargga tushsa, biri noto'g'ri saralanadi",
-        "2ⁿ ta, chunki har taqqoslash ikki javob beradi",
-        "n log n ta, merge sort'dagi taqqoslashlar soni"
+        "n ta, chunki har bir element kamida bitta bargda ko'rinishi kerak",
+        "n! ta, chunki har bir tartib alohida bargga tushishi shart",
+        "2ⁿ ta, chunki n ta elementning har biri ikki xil javob beradi",
+        "n log n ta, chunki merge sort shuncha taqqoslash bajaradi"
       ],
       "answer": 1,
       "why": "n! xil kirish tartibi bor. Balandligi h bo'lgan ikkilik daraxtda ko'pi bilan 2ʰ barg, demak 2ʰ ≥ n!, h ≥ log₂(n!) = Ω(n log n)."
@@ -103,13 +103,13 @@
     {
       "q": "CPython'ning `list.sort()` haqida qaysi gap to'g'ri?",
       "options": [
-        "U quicksort, shuning uchun stable emas",
-        "U sof klassik merge sort: har doim o'rtadan bo'ladi",
-        "U Timsort asosidagi adaptiv, stable merge sort: tayyor run'larni topadi, kichik bo'laklarni insertion sort bilan saralaydi; 3.11 dan run'larni birlashtirish tartibi Powersort bilan tanlanadi",
-        "U Θ(n²) algoritm, lekin C da yozilgani uchun tez"
+        "U quicksort, shuning uchun teng elementlar tartibini saqlamaydi",
+        "U klassik merge sort: massivni har doim o'rtasidan ikkiga bo'ladi",
+        "U Timsort asosidagi adaptiv va stable merge sort algoritmi hisoblanadi",
+        "U Θ(n²) insertion sort, lekin C da yozilgani uchun tez ishlaydi"
       ],
       "answer": 2,
-      "why": "Objects/listsort.txt uni adaptive, stable, natural mergesort deb ta'riflaydi. Python hujjati sort() stable bo'lishini kafolatlaydi."
+      "why": "Objects/listsort.txt uni adaptive, stable, natural mergesort deb ta'riflaydi: tayyor run'larni topadi, kichik bo'laklarni insertion sort bilan saralaydi, 3.11 dan run'larni birlashtirish tartibi Powersort bilan tanlanadi. Python hujjati sort() stable bo'lishini kafolatlaydi."
     }
   ]
 }

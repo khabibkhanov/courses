@@ -1,0 +1,140 @@
+- term: kernel
+  aliases: [yadro]
+  uz: "Operatsion tizimning markaziy qismi: kernel mode da ishlaydi, protsessor, xotira va qurilmalarni boshqaradi va dasturlarga system call orqali xizmat ko'rsatadi."
+  course: linux
+  lesson: 1
+- term: user space
+  aliases: [user-space]
+  uz: "Oddiy dasturlar ishlaydigan, kernel xotirasi va qurilmalariga bevosita kira olmaydigan muhit. Kernel xizmatlariga faqat system call orqali murojaat qilinadi."
+  course: linux
+  lesson: 1
+- term: system call
+  aliases: [syscall, system call'lar]
+  uz: "Dastur kernel'dan xizmat so'rashning yagona nazorat qilinadigan yo'li: fayl ochish, jarayon yaratish, xotira olish kabi amallar shu orqali bajariladi."
+  course: linux
+  lesson: 1
+- term: kernel mode
+  aliases: [kernel rejimi]
+  uz: "Protsessorning imtiyozli rejimi: kod barcha instruksiyalar va butun xotiraga kira oladi. Faqat kernel kodi shu rejimda ishlaydi."
+  course: linux
+  lesson: 1
+- term: user mode
+  aliases: [user rejimi]
+  uz: "Protsessorning cheklangan rejimi: imtiyozli instruksiyalar va kernel xotirasi taqiqlangan. Oddiy dasturlar shu rejimda ishlaydi."
+  course: linux
+  lesson: 1
+- term: monolit kernel
+  aliases: [monolithic kernel, monolit kernel'da]
+  uz: "Fayl tizimi, tarmoq va drayverlar bitta kernel manzil maydonida, bitta imtiyoz darajasida ishlaydigan arxitektura. Linux shunday qurilgan."
+  course: linux
+  lesson: 1
+- term: kernel thread
+  aliases: [kernel thread'lar]
+  uz: "Faqat kernel ichida ishlaydigan, user space xotirasi yo'q oqim. Kernel o'z fon vazifalarini (masalan, xotirani tozalash) shular bilan bajaradi."
+  course: linux
+  lesson: 1
+- term: distributiv
+  aliases: [distributivlar, distribution]
+  uz: "Linux kernel'i, kutubxonalar, dasturlar va paket menejerini bir butun qilib yig'ib tarqatadigan to'plam, masalan Ubuntu yoki Debian."
+  course: linux
+  lesson: 2
+- term: merge window
+  aliases: [merge window'da]
+  uz: "Yangi kernel versiyasi chiqqandan keyin ochiladigan qisqa davr: yangi kod shu paytda asosiy daraxtga qabul qilinadi, so'ng faqat tuzatishlar olinadi."
+  course: linux
+  lesson: 2
+- term: userland
+  aliases: [userland'da]
+  uz: "Kernel'dan tashqari hamma narsa: libc, shell, buyruqlar va xizmatlar. Distributivlar asosan shu qismi bilan bir-biridan farq qiladi."
+  course: linux
+  lesson: 2
+- term: LTS
+  aliases: [long-term support]
+  uz: "Uzoq muddat qo'llab-quvvatlanadigan versiya: xavfsizlik va xatolik tuzatishlari odatdagidan ancha uzoq vaqt chiqarib boriladi."
+  course: linux
+  lesson: 2
+- term: interrupt
+  aliases: [interrupt'lar, interrupt'ni]
+  uz: "Qurilma yoki taymerdan keladigan signal: protsessor joriy ishni to'xtatib, kernel'ning ishlov beruvchisiga o'tadi."
+  course: linux
+  lesson: 3
+- term: exception
+  aliases: [exception'lar]
+  uz: "Instruksiya bajarilayotganda protsessorning o'zi hosil qiladigan hodisa, masalan nolga bo'lish yoki ruxsatsiz xotiraga murojaat. Kernel unga ishlov beradi."
+  course: linux
+  lesson: 3
+- term: IDT
+  aliases: [Interrupt Descriptor Table]
+  uz: "Interrupt Descriptor Table: har bir interrupt va exception raqami uchun kernel ishlov beruvchisining manzilini saqlaydigan jadval."
+  course: linux
+  lesson: 3
+- term: error code
+  aliases: [error code'ni]
+  uz: "Ba'zi exception'larda protsessor stekka qo'yadigan qo'shimcha son: hodisaning sababini aniqlashga yordam beradi."
+  course: linux
+  lesson: 3
+- term: libc wrapper
+  aliases: [wrapper]
+  uz: "libc ichidagi kichik funksiya: argumentlarni registrlarga joylaydi, syscall instruksiyasini bajaradi va xatoni errno ga aylantiradi."
+  course: linux
+  lesson: 4
+- term: ENOSYS
+  aliases: [ENOSYS xatosi]
+  uz: "Kernel berilgan system call raqamini bilmaganda qaytaradigan xato kodi."
+  course: linux
+  lesson: 4
+- term: bootloader
+  aliases: [bootloader'ni, bootloader'dan]
+  uz: "Yoqilgandan keyin kernel'ni xotiraga yuklaydigan va unga buyruq qatorini beradigan dastur."
+  course: linux
+  lesson: 5
+- term: initramfs
+  aliases: [initramfs'ni]
+  uz: "Kernel bilan birga xotiraga yuklanadigan vaqtinchalik ildiz fayl tizimi: haqiqiy ildizni ulashdan oldin kerakli drayver va skriptlarni beradi."
+  course: linux
+  lesson: 5
+- term: UEFI
+  aliases: [UEFI'da]
+  uz: "Zamonaviy firmware standarti: qurilmani tekshiradi va EFI System Partition'dan bootloader'ni topib ishga tushiradi."
+  course: linux
+  lesson: 5
+- term: EFI System Partition
+  aliases: [ESP]
+  uz: "UEFI bootloader fayllari saqlanadigan maxsus FAT bo'lim."
+  course: linux
+  lesson: 5
+- term: kernel command line
+  aliases: [kernel buyruq qatori, buyruq qatori]
+  uz: "Bootloader kernel'ga beradigan parametrlar qatori. U /proc/cmdline da ko'rinadi va init=, console= kabi sozlamalarni o'z ichiga oladi."
+  course: linux
+  lesson: 5
+- term: TTY
+  aliases: [tty'lar, terminal qurilmasi]
+  uz: "Terminal qurilmasi abstraksiyasi: dastur uchun belgilar kirishi va chiqishi hamda kernel'dagi line discipline shu orqali ishlaydi."
+  course: linux
+  lesson: 6
+- term: PTY
+  aliases: [pseudo-terminal, pty'lar]
+  uz: "Dasturiy terminal: master va slave tomondan iborat juftlik. Terminal emulyator va ssh shu orqali shell'ga haqiqiy terminal ko'rinishini beradi."
+  course: linux
+  lesson: 6
+- term: line discipline
+  aliases: [line discipline'ni]
+  uz: "Terminal va dastur o'rtasidagi kernel qatlami: belgilarni qatorga yig'adi, echo qiladi, Backspace va Ctrl-C kabi tugmalarni qayta ishlaydi."
+  course: linux
+  lesson: 6
+- term: man page
+  aliases: [man sahifa, man page'lar]
+  uz: "man buyrug'i ko'rsatadigan qo'llanma sahifasi. Bo'limlarga (1 buyruqlar, 2 system call, 5 fayl formatlari va hokazo) bo'lingan."
+  course: linux
+  lesson: 7
+- term: sysctl
+  aliases: [sysctl'ni]
+  uz: "Ishlayotgan kernel parametrlarini /proc/sys orqali o'qish va o'zgartirish vositasi."
+  course: linux
+  lesson: 7
+- term: pseudo-filesystem
+  aliases: [pseudo fayl tizimi, virtual fayl tizimi]
+  uz: "Diskda emas, kernel xotirasida mavjud fayl tizimi: fayllarni o'qiganda kernel ma'lumotni shu zahoti hosil qiladi."
+  course: linux
+  lesson: 7

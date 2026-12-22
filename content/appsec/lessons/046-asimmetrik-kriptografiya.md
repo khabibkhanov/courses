@@ -18,52 +18,52 @@ sources:
 quiz:
   - q: "Yangilanish fayli va uning SHA-256 hash'i bir xil joyda (bir serverda) joylashgan. Qurilma hash'ni tekshirib faylni qabul qiladi. Serverga yozish huquqini olgan hujumchi nima qiladi?"
     options:
-      - "Hech narsa: hash o'zgartirilgan faylni aniqlaydi"
-      - "Faqat faylni o'zgartira oladi, hash'ni emas"
-      - "Faylni o'zgartiradi va hash'ni qayta hisoblab almashtiradi, qurilma buni sezmaydi"
-      - "Hash'ni tiklab asl faylni topadi"
+      - "Hech narsa: qurilma o'zgartirilgan faylni hash bo'yicha aniqlaydi"
+      - "Faylni almashtiradi, lekin hash'ni qayta hisoblash uchun kalit topa olmaydi"
+      - "Faylni o'zgartirib, hash'ni ham qayta hisoblaydi: qurilma sezmaydi"
+      - "Faylni o'zgartira olmaydi: yonidagi hash uni yozishdan himoya qiladi"
     answer: 2
     explain: "Hash kalitsiz hisoblanadi, shuning uchun hujumchi uni o'zi hisoblaydi. Yaxlitlik uchun imzo kerak: tekshiruvchida faqat ochiq kalit bo'ladi va hujumchi imzo yarata olmaydi."
   - q: "Ikki tomon ephemeral ECDH bilan umumiy kalit kelishdi, lekin ochiq kalitlar autentifikatsiya qilinmadi. Ularning kanalini boshqaradigan hujumchi nima qila oladi?"
     options:
-      - "Hech narsa: ECDH MITM'dan himoyalaydi"
-      - "Ikkala tomonga o'z ochiq kalitini taqdim etib, ikki alohida umumiy kalit yaratadi va trafikni o'qiy oladi"
-      - "Faqat trafikni to'xtata oladi"
-      - "Maxfiy kalitlarni ochiq kalitdan tiklaydi"
+      - "Hech narsa: ECDH'ning o'zi MITM'dan himoya qiladi"
+      - "Har tomonga o'z kalitini berib, trafikni o'qiy oladi"
+      - "Faqat ulanishni uza oladi, kalitlar ephemeral"
+      - "Maxfiy kalitlarni ochiq kalitlardan tiklaydi"
     answer: 1
-    explain: "ECDH ikki tomonga umumiy sirni beradi, kim bilan ekanini emas. Autentifikatsiya (imzo yoki sertifikat) bo'lmasa, hujumchi har tomon bilan alohida kalit kelishadi."
+    explain: "ECDH ikki tomonga umumiy sirni beradi, kim bilan ekanini emas. Autentifikatsiya (imzo yoki sertifikat) bo'lmasa, hujumchi har tomon bilan alohida umumiy kalit kelishadi va trafikni o'qiydi."
   - q: "Forward secrecy nima beradi?"
     options:
-      - "Server kalitini abadiy yashiradi"
-      - "Hujumchi imzoni soxtalashtira olmaydi"
-      - "Sessiyalar tezroq ochiladi"
-      - "Uzoq muddatli maxfiy kalit keyinroq oshkor bo'lsa ham, o'tgan sessiyalar yozib olingan bo'lsa ham ular ochilmaydi, chunki sessiya kaliti vaqtinchalik kalitlardan kelgan"
+      - "Serverning uzoq muddatli maxfiy kaliti hech qachon oshkor bo'lmasligini ta'minlaydi"
+      - "Kalit oshkor bo'lsa, hujumchi kelajakda server nomidan imzo qo'ya olmasligini"
+      - "Keyingi sessiyalarda eski sessiya kalitini qayta ishlatib, ulanishni tezlatishni"
+      - "Uzoq muddatli kalit keyin oshkor bo'lsa ham, o'tgan sessiyalar ochilmasligini"
     answer: 3
-    explain: "Ephemeral kalitlar sessiyadan keyin yo'q qilinadi. ASVS Appendix C jadvalida ECDH forward secrecy beradi, RSA PKCS#1 v1.5 kalit transporti esa yo'q (disallowed)."
+    explain: "Sessiya kaliti vaqtinchalik (ephemeral) kalitlardan keladi va ular sessiyadan keyin yo'q qilinadi, shuning uchun yozib olingan trafik ham ochilmaydi. ASVS Appendix C jadvalida ECDH forward secrecy beradi, RSA PKCS#1 v1.5 kalit transporti esa yo'q (disallowed)."
   - q: "ASVS Appendix C imzo jadvaliga ko'ra qaysi to'plam to'g'ri?"
     options:
-      - "EdDSA, ECDSA (P-256 va yuqori) va RSA-PSS approved; RSA PKCS#1 v1.5 imzo va DSA disallowed"
-      - "Hammasi approved"
-      - "Faqat RSA PKCS#1 v1.5 approved"
-      - "DSA approved, EdDSA disallowed"
+      - "EdDSA, ECDSA, RSA-PSS approved; PKCS#1 v1.5 va DSA disallowed"
+      - "Kalit yetarli uzun bo'lsa, hamma imzo sxemalari approved"
+      - "Faqat RSA PKCS#1 v1.5 approved; elliptik imzolar disallowed"
+      - "DSA va PKCS#1 v1.5 approved; EdDSA, RSA-PSS disallowed"
     answer: 0
     explain: "Jadvalda EdDSA, XEdDSA, ECDSA (P-256/384/521) va RSA-PSS approved; RSA-SSA-PKCS#1 v1.5 va har qanday DSA disallowed."
   - q: "Konfiguratsiya mashina qurilmasi uchun imzolangan, lekin imzo faqat payload ustidan hisoblangan. Hujumchi qonuniy konfiguratsiyani va imzoni ushlab, boshqa qurilmaga yuboradi. Nima uchun qabul qilinadi?"
     options:
-      - "Imzo boshqa qurilma kalitiga bog'lanadi"
-      - "Imzo kontekst (qurilma, versiya)ni qamramaydi: bir xil payload va imzo boshqa kontekstda ham to'g'ri tekshiriladi"
-      - "ECDSA replay'ni avtomatik to'sadi"
-      - "Qurilmalar bir xil hash ishlatadi"
+      - "ECDSA imzosi har qurilmaning ochiq kalitiga avtomatik moslashib tekshiriladi"
+      - "Imzo kontekstni, ya'ni qurilma va versiyani umuman qamrab olmaydi"
+      - "Nonce takrorlangani uchun ikkinchi qurilma imzoni yangi deb biladi"
+      - "Qurilmalar bir xil hash ishlatgani uchun imzo mos tushadi"
     answer: 1
-    explain: "Imzo faqat imzolangan baytlarni himoya qiladi. Kontekst va versiya imzolanadigan xabarga kirmasa, xabar boshqa joyda ishlatilishi (replay, cross-context) mumkin."
+    explain: "Imzo faqat imzolangan baytlarni himoya qiladi: bir xil payload va imzo boshqa qurilmada ham to'g'ri tekshiriladi. Kontekst va versiya imzolanadigan xabarga kirmasa, xabar boshqa joyda ishlatilishi (replay, cross-context) mumkin."
   - q: "Yangi tizim 2026 yilda RSA-2048 kalit almashishidan ECDH P-256'ga o'tmoqda. Post-quantum nuqtai nazaridan bu o'tish nimani hal qiladi?"
     options:
-      - "Kvant kompyuteriga qarshi to'liq himoya beradi"
-      - "Faqat imzoni himoya qiladi"
-      - "Hech narsani: RSA ham, ECC ham kvant tahdidiga ochiq; post-quantum himoya ML-KEM kabi mexanizmlar bilan alohida o'tishni talab qiladi (52-dars)"
-      - "Faqat RSA-4096 himoya qiladi"
+      - "Kvant tahdidini yopadi: ECC kaliti qisqa, Shor algoritmi unga ishlamaydi"
+      - "Faqat kalit almashishni kvantdan himoyalaydi, imzolar zaif qoladi"
+      - "Hech narsani: ECC ham kvantga ochiq, ML-KEM'ga alohida o'tish kerak bo'ladi"
+      - "Hech narsani: buning uchun RSA'da qolib, kalitni 4096 bit qilish kerak"
     answer: 2
-    explain: "Cryptographic Storage cheat sheet RSA va ECC (shu jumladan Curve25519) post-quantum xavfsiz emasligini yozadi. P-256 ga o'tish klassik samaradorlik va forward secrecy beradi, kvant tahdidini hal qilmaydi."
+    explain: "Cryptographic Storage cheat sheet RSA va ECC (shu jumladan Curve25519) post-quantum xavfsiz emasligini yozadi. P-256 ga o'tish klassik samaradorlik va forward secrecy beradi, kvant tahdidini hal qilmaydi: post-quantum himoya alohida o'tishni talab qiladi (52-dars)."
 task:
   title: "Imzolangan konfiguratsiya: kontekst va versiya"
   prompt: |

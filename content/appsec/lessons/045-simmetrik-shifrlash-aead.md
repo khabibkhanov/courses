@@ -20,52 +20,52 @@ sources:
 quiz:
   - q: "Telemetriya maydoni AES-256-CBC bilan shifrlanadi, kalit to'g'ri saqlanadi, IV tasodifiy. Yaxlitlik tekshiruvi yo'q. Bazaga yozish huquqiga ega hujumchi nima qila oladi?"
     options:
-      - "Shifrmatnni o'zgartiradi va ilova buni sezmay, o'zgargan ochiq matnni qabul qiladi (maxfiylik bor, yaxlitlik yo'q)"
-      - "Hech narsa: kalitsiz shifrmatnni o'qib bo'lmaydi, shuning uchun o'zgartirib ham bo'lmaydi"
-      - "Kalitni shifrmatndan tiklaydi"
-      - "Faqat IV'ni ko'radi, boshqa narsani emas"
+      - "Shifrmatnni o'zgartiradi, ilova buni sezmay qabul qiladi"
+      - "Hech narsa: kalitsiz shifrmatnni o'zgartirib bo'lmaydi"
+      - "Saqlangan IV va shifrmatndan AES kalitini hisoblab topadi"
+      - "Faqat yozuvni buzadi: CBC uni albatta ochmay rad etadi"
     answer: 0
-    explain: "Shifrlash maxfiylik beradi, yaxlitlik emas. Autentifikatsiyasiz rejimda shifrmatn o'zgarishi aniqlanmaydi (ASVS 11.3.3 va A04 'authenticated encryption' talabi). Kalitni tiklash bu hujum uchun shart emas."
+    explain: "Shifrlash maxfiylik beradi, yaxlitlik emas. Autentifikatsiyasiz rejimda shifrmatn o'zgarishi aniqlanmaydi va o'zgargan ochiq matn qabul qilinadi (ASVS 11.3.3 va A04 'authenticated encryption' talabi). Kalitni tiklash bu hujum uchun shart emas."
   - q: "AES-GCM bilan ikki xabar bir kalit va bir xil nonce bilan shifrlandi. Hujumchi birinchi xabarning ochiq matnini biladi. Natija nima?"
     options:
-      - "Hech narsa, GCM nonce takrorini kechiradi"
-      - "Faqat tegni buzadi, ochiq matnga ta'sir qilmaydi"
-      - "Ikkinchi xabar ochiq matnini (birinchi xabar uzunligi doirasida) ochadi, chunki ikki shifrmatn XOR'i ikki ochiq matn XOR'iga teng"
-      - "Kalitni to'liq tiklaydi"
+      - "Hech narsa: GCM autentifikatsiya tegi nonce takrorining zararini yopadi"
+      - "Faqat teg buziladi, ikkala xabarning ochiq matni esa maxfiy qolaveradi"
+      - "Ikkinchi ochiq matn ochiladi (birinchi xabar uzunligi doirasida)"
+      - "AES kaliti to'liq tiklanadi va shu kalitdagi hamma xabar ochiladi"
     answer: 2
-    explain: "GCM ichida hisoblagich rejimi bor: nonce takrorlansa kalit oqimi takrorlanadi. Ma'lum ochiq matn orqali ikkinchisi ochiladi. ASVS 11.3.4 nonce'ni bir kalit va ma'lumot elementi juftligi uchun takrorlamaslikni talab qiladi."
+    explain: "GCM ichida hisoblagich rejimi bor: nonce takrorlansa kalit oqimi takrorlanadi va ikki shifrmatn XOR'i ikki ochiq matn XOR'iga teng bo'ladi, shuning uchun ma'lum ochiq matn orqali ikkinchisi ochiladi. ASVS 11.3.4 nonce'ni bir kalit va ma'lumot elementi juftligi uchun takrorlamaslikni talab qiladi."
   - q: "`associated data` (AAD) AEAD'da nima qiladi?"
     options:
-      - "Ma'lumotni qo'shimcha shifrlaydi"
-      - "Kalitni uzaytiradi"
-      - "Nonce'ni almashtiradi"
-      - "Shifrlanmaydi, lekin teg hisobiga kiradi: noto'g'ri kontekstda ochishga urinish tegni buzadi"
+      - "AAD asosiy shifrlashdan keyin ma'lumotni ikkinchi marta shifrlab chiqadi"
+      - "AAD kalitga qo'shilib, uning samarali uzunligini 256 bitdan oshiradi"
+      - "AAD nonce o'rnini bosadi, shuning uchun uni takrorlamaslik kifoya"
+      - "Shifrlanmaydi, lekin teg hisobiga kiradi: o'zgarsa, ochilmaydi"
     answer: 3
-    explain: "AAD ochiq qoladi, lekin autentifikatsiya qilinadi. Tenant, mashina va maydon nomini AAD'ga qo'ysangiz, bir qatordagi shifrmatnni boshqa qatorga ko'chirish ochishda xatoga olib keladi."
+    explain: "AAD ochiq qoladi, lekin autentifikatsiya qilinadi: noto'g'ri kontekstda ochishga urinish teg tekshiruvida xato beradi. Tenant, mashina va maydon nomini AAD'ga qo'ysangiz, bir qatordagi shifrmatnni boshqa qatorga ko'chirish ochishda xatoga olib keladi."
   - q: "ASVS 5.0.0 Appendix C AES rejimlari jadvaliga ko'ra qaysi variant to'g'ri?"
     options:
-      - "ECB approved, GCM disallowed"
-      - "GCM approved; CBC legacy (MAC bilan); ECB va CTR disallowed"
-      - "Hamma rejim approved"
-      - "CBC approved, GCM legacy"
+      - "ECB approved, chunki blokli; GCM esa disallowed"
+      - "GCM approved; CBC legacy; ECB, CTR disallowed"
+      - "256 bitli kalitda hamma rejim approved bo'ladi"
+      - "CBC approved; GCM legacy; ECB faqat MAC bilan"
     answer: 1
-    explain: "Jadvalda GCM va CCM approved, CBC legacy, CCM-8, ECB, CFB, OFB va CTR disallowed. CTR autentifikatsiyasizligi uchun alohida MAC bo'lmasa yaramaydi, AEAD ichidagi hisoblagich rejimi esa ichki mexanizm."
+    explain: "Jadvalda GCM va CCM approved, CBC legacy (MAC bilan), CCM-8, ECB, CFB, OFB va CTR disallowed. CTR autentifikatsiyasizligi uchun alohida MAC bo'lmasa yaramaydi, AEAD ichidagi hisoblagich rejimi esa ichki mexanizm."
   - q: "Servis har kuni millionlab yozuvni AES-GCM bilan, har yozuv uchun yangi tasodifiy 96 bitli nonce bilan, bitta kalit ostida shifrlaydi. Qaysi xulosa to'g'ri?"
     options:
-      - "Bir kalit ostidagi operatsiyalar soni cheklanishi kerak (Key Management cheat sheet 2^32 ni tavsiya etadi), shuning uchun kalit rotatsiyasi rejalashtiriladi"
-      - "Tasodifiy nonce hech qachon to'qnashmaydi, cheklov yo'q"
-      - "Nonce 8 bit bo'lsa ham yetarli"
-      - "Nonce faqat birinchi yozuvda kerak"
+      - "Bir kalit ostidagi operatsiyalar cheklanib, rotatsiya rejalashtiriladi"
+      - "Tasodifiy nonce hech qachon to'qnashmaydi, shuning uchun cheklov yo'q"
+      - "Nonce'ni 32 bitga qisqartirish mumkin: har kuni u qaytadan boshlanadi"
+      - "Bitta nonce'ni servis ishga tushganda yaratib, hamma yozuvda ishlatsa bo'ladi"
     answer: 0
-    explain: "96 bitli tasodifiy nonce uchun tug'ilgan kun to'qnashuvi ehtimoli operatsiyalar soni oshgan sari ortadi. Cheat sheet bir kalit uchun 2^32 chegarasini beradi; chora - rotatsiya yoki hisoblagichga asoslangan nonce."
+    explain: "96 bitli tasodifiy nonce uchun tug'ilgan kun to'qnashuvi ehtimoli operatsiyalar soni oshgan sari ortadi. Key Management cheat sheet bir kalit uchun 2^32 chegarasini beradi; chora: rotatsiya yoki hisoblagichga asoslangan nonce."
   - q: "Parolni to'g'ridan-to'g'ri AES kaliti sifatida ishlatish (`key = padTo32(password)`) nega xato?"
     options:
-      - "AES parol uzunligini qabul qilmaydi"
-      - "Parol faqat HMAC uchun yaroqli"
-      - "Parol past entropiyali: parol asosidagi kalit hosil qiluvchi KDF (sekin, salt'li) kerak, aks holda kalit sanab ochiladi"
-      - "Parol kalit bo'la olmaydi, hech qachon"
+      - "AES 32 baytlik kalitni faqat apparat modulidan olinsa qabul qiladi"
+      - "Nol baytlar bilan to'ldirish kalitni qisqartiradi va AES uni rad etadi"
+      - "Parolda entropiya kam: sekin, salt'li KDF bilan kalit oling"
+      - "Parol faqat HMAC kaliti bo'la oladi, shifrlashga esa umuman yaramaydi"
     answer: 2
-    explain: "A04 'parollar KDF'siz kalit sifatida ishlatilyaptimi' deb tekshirishni aytadi. Parolda entropiya kam; ASVS 11.4.4 parol asosida kalit chiqarishda kalit cho'zish parametrli tasdiqlangan KDF'ni talab qiladi."
+    explain: "A04 parollar KDF'siz kalit sifatida ishlatilyaptimi deb tekshirishni aytadi. Parolda entropiya kam, aks holda kalit sanab ochiladi; ASVS 11.4.4 parol asosida kalit chiqarishda kalit cho'zish parametrli tasdiqlangan KDF'ni talab qiladi."
 task:
   title: "Maydon shifrlash: tasodifiy nonce va kontekstga bog'lash"
   prompt: |

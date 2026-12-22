@@ -26,10 +26,10 @@ quiz:
     explain: "Origin scheme, host va port uchligi; host turlicha bo'lgani uchun origin boshqa. Site esa scheme va ro'yxatdan o'tgan domenga (fleet.example) qaraydi, shuning uchun ikkalasi same-site. Same-site shartiga subdomen farqi ta'sir qilmaydi."
   - q: "Tashqi domendagi sahifa sizning ilovangizga `<img src=\"https://app.fleet.example/api/vehicles/1/photo\">` yozdi. Same-origin policy nimani to'xtatadi?"
     options:
-      - "So'rovning yuborilishini, shuning uchun server hech narsa ko'rmaydi"
-      - "Rasm yuklanishini, chunki cross-origin embed taqiqlangan"
-      - "Hech narsani: rasm ko'rsatiladi, lekin sahifa skripti rasm baytlarini o'qiy olmaydi"
-      - "Cookie yuborilishini har doim"
+      - "So'rov yuborilishini: server bu murojaatni umuman ko'rmaydi"
+      - "Rasm chiqishini: cross-origin resursni joylash taqiqlangan"
+      - "Hech narsani: rasm chiqadi, lekin skript baytlarini o'qiy olmaydi"
+      - "Cookie ketishini: begona sahifadan so'rovga cookie qo'shilmaydi"
     answer: 2
     explain: "SOP asosan cross-origin o'qishni cheklaydi. So'rov yuboriladi va resurs joylanadi (img, script, css), lekin skript javob mazmunini ko'ra olmaydi. Shuning uchun yon ta'sirli GET va POST'lar alohida himoya talab qiladi (CSRF, 38-dars). Cookie yuborilishi cookie atributlariga bog'liq (13-dars)."
   - q: "`isTrusted(origin) = origin.endsWith(\"fleet.example\")`. Quyidagilardan qaysi biri fleet.example bilan hech bog'liq bo'lmagan, hujumchi ro'yxatdan o'tkazishi mumkin bo'lgan domendan keladi, lekin tekshiruvdan o'tadi?"
@@ -42,26 +42,26 @@ quiz:
     explain: "`evil-fleet.example` satri `fleet.example` bilan tugaydi, garchi bu boshqa ro'yxatdan o'tgan domen bo'lsa-da (hujumchi uni ro'yxatdan o'tkazadi). Qolgan uchtasi nomga qarab ishonchli ko'rinadi, lekin `http://` varianti sxemani tekshirmagani uchun alohida xato. To'g'ri tuzatish: URL tahlil qilib, hostni nuqta bilan solishtirish."
   - q: "Ilova `origin.includes(\"fleet.example\")` bilan CORS ruxsatini beradi. Hujumchi domeni `fleet.example.evil.test` bu tekshiruvdan o'tadimi va nega?"
     options:
-      - "Yo'q, chunki TLD boshqa"
-      - "Yo'q, chunki brauzer Origin'ni to'g'ri yuboradi"
-      - "Ha, lekin faqat hujumchi sertifikat olsa"
-      - "Ha, chunki `includes` satr ichida istalgan joyda qidiradi, hostning tuzilishini hisobga olmaydi"
+      - "Yo'q: domen `.test` bilan tugagani uchun TLD tekshiruvi uni rad etadi"
+      - "Yo'q: brauzer `Origin` ni soxtalashtirishga yo'l qo'ymaydi"
+      - "Ha, lekin hujumchi o'z domeniga TLS sertifikat olgan bo'lsa"
+      - "Ha: `includes` satr ichidan qidiradi, host tuzilishini bilmaydi"
     answer: 3
     explain: "Brauzer Origin'ni to'g'ri yuboradi, lekin ilova uni satr sifatida solishtiradi. `fleet.example.evil.test` ichida kerakli bo'lak bor, shuning uchun o'tadi. Sertifikat bu mantiqqa aloqasiz (u ikkinchi qatlam). Himoya: aniq origin ro'yxati yoki tahlil qilingan host bo'yicha solishtirish."
   - q: "`new URL(\"https://fleet.example:443/x\").origin` va `new URL(\"https://fleet.example/y\").origin` qiymatlari haqida qaysi gap to'g'ri?"
     options:
-      - "Teng: standart port origin satridan tushiriladi"
-      - "Teng emas: port yozilgan"
-      - "Ikkalasi ham `null`"
-      - "Birinchisi xato tashlaydi"
+      - "Teng: standart port origin'dan tushiriladi"
+      - "Teng emas: birinchisida `:443` porti saqlanib qoladi"
+      - "Ikkalasi ham `null`: yo'l qismi bor URL'da shunday"
+      - "Birinchisi xato beradi: `:443` yozish taqiqlangan"
     answer: 0
     explain: "URL tahlili sxemaning standart portini (https uchun 443) tushirib yuboradi, shuning uchun ikkala origin ham `https://fleet.example`. Shu sababli origin'ni satr sifatida emas, tahlil qilingan shaklda solishtirish xavfsizroq."
   - q: "Sahifa `sandbox` atributli iframe ichida (allow-same-origin yo'q) ochilgan. Uning origin'i haqida nima to'g'ri?"
     options:
-      - "Ota-sahifa origin'i bilan bir xil"
-      - "Opaque origin: Origin sarlavhasi `null` bo'lib ketadi va hech bir origin bilan same-origin emas"
-      - "iframe manzilidagi origin saqlanadi"
-      - "Origin yo'q, shuning uchun SOP qo'llanmaydi"
+      - "Ota sahifaning origin'ini meros oladi, shuning uchun u bilan same-origin"
+      - "Opaque origin: `Origin: null` ketadi, hech kimga same-origin emas"
+      - "iframe `src` manzilidagi origin saqlanib, sandbox skriptlarni cheklaydi"
+      - "Origin'i bo'lmagani uchun SOP unga umuman qo'llanmaydi, hamma narsa ochiq"
     answer: 1
     explain: "Sandbox bilan origin opaque bo'ladi: so'rovlarda Origin sifatida `null` ko'rinishi mumkin. `null` ni ishonchli ro'yxatga qo'shish xavfli, chunki bir nechta begona kontekst shu qiymatni beradi. SOP bu holatda ham qo'llanadi, hatto qat'iyroq."
 task:

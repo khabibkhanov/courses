@@ -15,10 +15,10 @@
     {
       "q": "Trie tuguni `bool is_word; struct trie *children[26];`. x86-64 da `sizeof` qancha va nega?",
       "options": [
-        "105: 1 + 26 · 4",
-        "209: 1 + 26 · 8",
-        "216: 1 bayt bool, 7 bayt padding (pointer 8 ga tekislanadi), 26 · 8 = 208",
-        "108: 4 + 26 · 4"
+        "105: 1 bayt bool va 26 ta 4 baytli ko'rsatkich, padding'siz",
+        "209: 1 bayt bool va 26 · 8 bayt ko'rsatkich, hech qanday padding'siz",
+        "216: bool (1), padding (7) va 26 · 8 = 208 bayt ko'rsatkich",
+        "108: bool (1), padding (3) va 26 · 4 = 104 bayt ko'rsatkich"
       ],
       "answer": 2,
       "why": "x86-64 da pointer 8 bayt va 8 ga tekislanadi, shuning uchun bool'dan keyin 7 bayt padding. wasm32 da esa 1 + 3 + 104 = 108."
@@ -26,10 +26,10 @@
     {
       "q": "Trie'da \"kod\" va \"kompyuter\" bor. `lookup(\"ko\")` nima qaytaradi va nima uchun?",
       "options": [
-        "false: \"ko\" yo'li bor, lekin shu tugunda is_word false",
-        "true: yo'l mavjud",
-        "true: \"ko\" ikkala so'zning prefiksi",
-        "Xato: bunday so'z yo'q, NULL ga murojaat"
+        "false: \"ko\" yo'li bor, lekin unda is_word false",
+        "true: yo'l oxirigacha mavjud, demak so'z bor",
+        "true: \"ko\" trie'dagi ikkala so'zning ham prefiksi",
+        "Xato: bunday so'z yo'q, NULL ko'rsatkich o'qiladi"
       ],
       "answer": 0,
       "why": "Qidiruv yo'lni oxirigacha bosib o'tadi, lekin so'z faqat is_word true bo'lgan tugunda tugaydi. Belgisiz har prefiks so'z deb topilardi."
@@ -37,10 +37,10 @@
     {
       "q": "Trie'da \"kod\" va \"kompyuter\" bor. \"kod\" o'chirilganda nechta tugun bo'shatiladi?",
       "options": [
-        "3: k, o, d",
-        "1: faqat \"d\"; \"ko\" yo'li kompyuter uchun kerak",
-        "0: faqat is_word false qilinadi",
-        "8"
+        "3 ta: \"k\", \"o\" va \"d\"",
+        "1 ta: \"d\" tuguni, xolos",
+        "0: is_word false qilinadi",
+        "8 ta: ildizdan boshqasi"
       ],
       "answer": 1,
       "why": "\"k\" va \"o\" kompyuter yo'lida ham bor, bolasiz va so'z tugatmaydigan yagona tugun \"d\". Tugun foydasiz bo'lsa (is_word false va bola yo'q) pastdan yuqoriga uziladi."
@@ -48,10 +48,10 @@
     {
       "q": "Avtoto'ldirishda prefiks bo'yicha so'zlar alifbo tartibida chiqadi. Nima uchun saralash kerak emas?",
       "options": [
-        "Trie so'zlarni qo'shilgan tartibda saqlaydi",
-        "Qism daraxtni pre-order aylanishda bolalar 'a' dan 'z' gacha ko'riladi, shuning uchun harflar tartibida chiqadi",
-        "Har tugunda so'zlar saralangan massivda turadi",
-        "Hash funksiya alifbo tartibini saqlaydi"
+        "Trie so'zlarni qo'shilgan tartibda bog'lab, shu ketma-ketlikda qaytaradi",
+        "Pre-order aylanishda bolalar 'a' dan 'z' gacha tartib bilan ko'riladi",
+        "Har tugunda so'zlar saralangan massivda saqlanib, tayyor holda o'qiladi",
+        "Trie'dagi hash funksiya kalitlarning alifbo tartibini saqlab qoladi"
       ],
       "answer": 1,
       "why": "children[0..25] tartibida chuqurlashish leksikografik tartibni beradi. Prefiks so'z (masalan \"ko\") undan uzunroq so'zlardan oldin chiqadi."
@@ -60,9 +60,9 @@
       "q": "26 bolali trie'da 500 000 tugun bor (wasm32, tugun 108 bayt). Taxminan qancha xotira ketadi?",
       "options": [
         "≈ 54 MB: 500 000 · 108 bayt",
-        "≈ 0,5 MB",
-        "≈ 13 MB: 500 000 · 26",
-        "≈ 108 bayt: faqat ildiz"
+        "≈ 0,5 MB: 500 000 · 1 bayt",
+        "≈ 13 MB: 500 000 · 26 bayt",
+        "≈ 2,8 KB: 26 · 108 bayt"
       ],
       "answer": 0,
       "why": "500 000 · 108 = 54 000 000 bayt ≈ 54 MB. x86-64 da tugun 216 bayt, ya'ni ≈ 108 MB."
@@ -70,10 +70,10 @@
     {
       "q": "Siqilgan trie (radix tree) oddiy trie'dan nimasi bilan farq qiladi?",
       "options": [
-        "Faqat katta harflarni saqlaydi",
-        "Hash funksiyadan foydalanadi",
-        "Har tugunda 26 emas, 52 slot bor",
-        "Yagona bolali va so'z tugatmaydigan tugunlar otasi bilan birlashadi, qirra harflar ketma-ketligi (matn bo'lagi) bilan belgilanadi"
+        "Oddiy trie har qanday harfni saqlaydi, radix tree esa faqat lotin harflarini",
+        "Bolalar massivi o'rniga har tugunda butun so'z bo'yicha hash funksiya hisoblanadi",
+        "Har tugunda 26 emas, 52 ta slot bo'lib, katta va kichik harflar alohida turadi",
+        "Yagona bolali oraliq tugunlar birlashib, qirraga harflar bo'lagi yozib qo'yiladi"
       ],
       "answer": 3,
       "why": "Shu tufayli darsdagi 30 so'zlik to'plamda 127 tugun 42 taga tushdi; qidiruv hali ham O(k)."
@@ -92,10 +92,10 @@
     {
       "q": "Qaysi vazifa uchun trie hash table'dan aniq afzal?",
       "options": [
-        "Sessiya ID bo'yicha foydalanuvchini topish",
-        "Foydalanuvchi \"ko\" yozganda lug'atdan birinchi 5 ta mos so'zni alifbo tartibida ko'rsatish",
-        "Bir marta yuklanadigan raqamli ID'lar to'plamida \"bormi?\" tekshirish",
-        "Satrlarni baytlari bo'yicha ixtiyoriy kalit sifatida saqlash"
+        "Sessiya ID bo'yicha foydalanuvchi ma'lumotini iloji boricha tez topish",
+        "\"ko\" deb yozilganda 5 ta mos so'zni alifbo tartibida ko'rsatish",
+        "Bir marta yuklangan raqamli ID'lar to'plamida \"bormi?\" deb tekshirish",
+        "Ixtiyoriy baytli satr kalitlarni aniq moslik bo'yicha saqlash va topish"
       ],
       "answer": 1,
       "why": "Prefiks qidiruv va alifbo tartibi trie'da tabiiy; hash table'da hamma bucket'ni ko'rib saralash kerak bo'ladi."
@@ -103,10 +103,10 @@
     {
       "q": "Trie 'a'-'z' uchun yozilgan: `i = *p - 'a'` va `i < 0 || i >= 26` tekshiruvi bor. \"ro'yxat\" qo'shilganda `add` nima qiladi va nima qilish kerak?",
       "options": [
-        "Apostrofni o'tkazib yuboradi",
-        "false qaytaradi: ' belgisi uchun slot yo'q; alifboni kengaytirish (27-bola) yoki baytlar bo'yicha trie kerak",
-        "Dastur massiv chegarasidan chiqib ishlayveradi",
-        "Apostrofni 'a' deb hisoblaydi"
+        "Apostrofni o'tkazib yuborib, \"royxat\" ni qo'shadi; tekshiruv shart emas",
+        "false qaytaradi; 27-slot qo'shish yoki baytli trie kerak",
+        "Massiv chegarasidan chiqib yozadi; i >= 26 shartini olib tashlash kerak",
+        "Apostrofni 'a' deb qo'shadi; i = *p - 'A' formulasiga o'tish kerak"
       ],
       "answer": 1,
       "why": "' ning kodi 39, 'a' = 97: 39 - 97 < 0, tekshiruv uni rad etadi. Alifbo kengaytirilsa har tugun kattalashadi; radix tree yoki baytli trie xotirani tejaydi."

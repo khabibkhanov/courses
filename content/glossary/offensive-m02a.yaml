@@ -1,0 +1,70 @@
+- term: passiv razvedka
+  aliases: [passive reconnaissance]
+  uz: "Nishon tizimiga paket yubormasdan, faqat arxiv, ro'yxat, CT log va boshqa ochiq manbalardan ma'lumot yig'ish. Ruxsat va ma'lumot bilan ishlash qoidalari unga ham tegishli."
+  course: offensive
+  lesson: 9
+- term: aktiv razvedka
+  aliases: [active reconnaissance]
+  uz: "Nishon infratuzilmasiga so'rov yuborib uni xaritalash (skan, enumeratsiya, bruteforce). Loglarda iz qoldiradi va yozma ruxsat talab qiladi."
+  course: offensive
+  lesson: 9
+- term: yarim-passiv
+  aliases: [Semi-passive]
+  uz: "PTES tasnifi: nishonga odatiy internet trafikiga o'xshash so'rovlar yuboriladi, port skan, bruteforce va yashirin resurs qidirish bo'lmaydi."
+  course: offensive
+  lesson: 9
+- term: zona transferi
+  aliases: [AXFR]
+  uz: "DNS zonasining to'liq nusxasini bir serverdan boshqasiga olish mexanizmi (RFC 5936). Cheklanmagan bo'lsa, istalgan so'rovchi barcha nomlarni oladi."
+  course: offensive
+  lesson: 10
+- term: dangling CNAME
+  aliases: [Dangling CNAME]
+  uz: "Mavjud bo'lmagan yoki bo'shab qolgan nomga ishora qiluvchi CNAME yozuvi. Provayder egalikni tekshirmasa, subdomain takeover xavfi tug'iladi."
+  course: offensive
+  lesson: 10
+- term: subdomain takeover
+  uz: "Egasiz qolgan DNS yozuvi ishora qilgan tashqi resursni begona shaxs o'z nomiga olib, tashkilot subdomenida kontent chiqarishi."
+  course: offensive
+  lesson: 10
+- term: Certificate Transparency
+  aliases: [CT log, CT loglari]
+  uz: "Ommaviy CA bergan sertifikatlar yoziladigan append-only ochiq loglar tizimi (RFC 6962, RFC 9162). Noto'g'ri berilgan sertifikatni aniqlashga, razvedkada esa nomlarni topishga xizmat qiladi."
+  course: offensive
+  lesson: 11
+- term: precertificate
+  uz: "CA yakuniy sertifikatdan oldin CT loglariga yuboradigan, maxsus kengaytmasi tufayli brauzer qabul qilmaydigan nusxa."
+  course: offensive
+  lesson: 11
+- term: Signed Certificate Timestamp
+  aliases: [SCT]
+  uz: "CT logi sertifikatni o'ziga kiritishi haqida beradigan imzolangan kvitansiya."
+  course: offensive
+  lesson: 11
+- term: Regional Internet Registry
+  aliases: [RIR]
+  uz: "IANA'dan IP va ASN bloklarini olib, o'z hududida taqsimlaydigan tashkilot: AFRINIC, APNIC, ARIN, LACNIC, RIPE NCC."
+  course: offensive
+  lesson: 12
+- term: RDAP
+  uz: "Domen va IP ro'yxat ma'lumotlarini HTTP orqali tuzilgan JSON ko'rinishida beruvchi protokol (RFC 9082, 9083); gTLD'larda WHOIS o'rnini bosgan."
+  course: offensive
+  lesson: 12
+- term: xususiy ASN
+  aliases: [Xususiy ASN]
+  uz: "Ichki foydalanishga ajratilgan AS raqamlari: 64512-65534 va 4200000000-4294967294 (RFC 6996)."
+  course: offensive
+  lesson: 12
+- term: DMARC
+  uz: "Xatdagi From domeni SPF yoki DKIM bilan mos kelishini talab qiluvchi va mos kelmagan xatlar uchun siyosat (none, quarantine, reject) e'lon qiluvchi mexanizm (RFC 9989)."
+  course: offensive
+  lesson: 13
+- term: softfail
+  uz: "SPF natijasi (`~all`): yuboruvchi host ruxsatsiz deb hisoblanadi, lekin domen egasi qat'iy rad etishni talab qilmaydi (RFC 7208)."
+  course: offensive
+  lesson: 13
+- term: email formati
+  aliases: [Email formati]
+  uz: "Tashkilotda xodim manzillari tuziladigan qolip (masalan ism harfi va familiya). Ochiq namunalardan taxmin qilinadi va login ro'yxati hamda phishing xavfini oshiradi."
+  course: offensive
+  lesson: 13

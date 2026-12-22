@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Quyidagi kodda `wg.Add(1)` goroutine ichida chaqirilgan. Asosiy xavf nima? `go func() { wg.Add(1); defer wg.Done(); work() }()` va keyin `wg.Wait()`."
     options:
-      - "Kompilyator xato beradi"
-      - "Wait hisoblagich hali nol bo'lgan paytda qaytib ketishi mumkin, ya'ni goroutine'larni kutmasdan"
-      - "Done manfiy hisoblagich panic'ini beradi"
-      - "Hech qanday xavf yo'q, Add istalgan joyda chaqirilishi mumkin"
+      - "Kompilyator `wg.Add` goroutine ichida turgani uchun xato beradi"
+      - "Wait hisoblagich nol ekan, kutmasdan qaytib ketishi mumkin"
+      - "Add kechiksa, Done hisoblagichni manfiy qilib doim panic beradi"
+      - "Xavf yo'q: Wait hali ishga tushmagan goroutine'larni ham kutadi"
     answer: 1
     explain: "Hujjat: hisoblagich nol bo'lganda musbat delta bilan Add chaqiruvi Wait dan oldin sodir bo'lishi kerak. Goroutine ichidagi Add hali bajarilmagan bo'lsa, Wait hisoblagichni nol ko'rib darhol qaytadi. Dars misolida natija 0, 1 yoki 2 bo'lib o'zgardi."
   - q: "`WaitGroup.Go(f)` haqida qaysi gap to'g'ri?"
     options:
-      - "Go 1.21 dan beri bor; f xatoni qaytarsa Wait uni qaytaradi"
-      - "Go 1.25 dan; u panic'ni avtomatik ushlaydi"
-      - "Go 1.24 dan; u goroutine'larni avtomatik cheklaydi"
-      - "Go 1.25 dan; u f ni yangi goroutine'da ishga tushiradi va vazifani hisoblagichga qo'shadi; f panic qilmasligi kerak"
+      - "Go 1.21 dan beri bor; f qaytargan birinchi xatoni Wait qaytaradi"
+      - "Go 1.25 da qo'shilgan; u f ichidagi panic'ni o'zi recover qiladi"
+      - "Go 1.24 da qo'shilgan; bir vaqtdagi goroutine'lar sonini o'zi cheklaydi"
+      - "Go 1.25 da qo'shilgan; hisoblagichni o'zi yuritadi, f panic qilmasin"
     answer: 3
     explain: "Go 1.25 release notes WaitGroup.Go ni yangi metod deb yozadi. Hujjat: Go f ni yangi goroutine'da chaqiradi va vazifani qo'shadi, f panic qilmasligi kerak. Xato qaytarish yoki parallellik limiti yo'q: buning uchun errgroup (50-dars)."
   - q: "Nima uchun `sync.Cond.Wait` ni `if` emas, `for !condition() { c.Wait() }` tsiklida chaqirish kerak?"
     options:
-      - "Wait qaytganda shart hali bajarilmagan bo'lishi mumkin, chunki c.L Wait ichida qulflanmagan edi va boshqa goroutine holatni o'zgartirgan bo'lishi mumkin"
-      - "Kompilyator tsiklsiz Wait'ni rad etadi"
-      - "Wait faqat tsikl ichida Broadcast'ni kuta oladi"
-      - "if bilan Wait qulfni qaytarmaydi"
+      - "Wait qaytganda shart hali bajarilmagan yoki qayta buzilgan bo'lishi mumkin"
+      - "Kompilyator `for` tsiklisiz yozilgan `c.Wait()` chaqiruvini rad etadi"
+      - "Wait faqat tsikl ichida chaqirilsagina Broadcast signalini qabul qila oladi"
+      - "`if` bilan yozilsa, Wait qaytishidan oldin qulfni qayta olmay qoladi"
     answer: 0
     explain: "Hujjat: Wait ishlayotgan paytda c.L qulflanmagan, shuning uchun qaytganda shart to'g'ri deb faraz qilib bo'lmaydi; shartni tsiklda qayta tekshiring. Qulf Wait qaytishidan oldin qayta olinadi, shuning uchun if bilan ham qulf qaytadi."
   - q: "`get := sync.OnceValues(loadConfig)` ning birinchi chaqiruvi xato qaytardi. Ikkinchi `get()` chaqiruvi nima qiladi?"
     options:
-      - "loadConfig ni qayta ishga tushiradi"
-      - "Panic qiladi"
-      - "Birinchi natijani, ya'ni o'sha xatoni qaytaradi; loadConfig qayta chaqirilmaydi"
-      - "Faqat zero value qaytaradi va xatoni yutadi"
+      - "loadConfig ni qayta ishga tushiradi, chunki birinchisi xato bergan"
+      - "Birinchi chaqiruvdagi xatoni panic sifatida qayta uloqtiradi"
+      - "loadConfig ni chaqirmasdan o'sha birinchi natija va xatoni qaytaradi"
+      - "Zero value va `nil` xato qaytaradi: xato faqat bir marta beriladi"
     answer: 2
     explain: "OnceValues funksiyani bir marta chaqiradi va ikkala natijani (qiymat va xato) eslab qoladi. Dars misolida uch chaqiruvda ham bir xil xato chiqdi, loadConfig 1 marta chaqirildi. Xato bo'lganda qayta urinish kerak bo'lsa, o'z mutex mantiqingiz kerak."
   - q: "sync.Pool haqida qaysi xulosa hujjatga mos?"
     options:
-      - "Pool'ga Put qilingan obyekt albatta saqlanadi va keyingi Get uni qaytaradi"
-      - "Pool'dagi har qanday obyekt istalgan paytda ogohlantirishsiz olib tashlanishi mumkin, shuning uchun u faqat vaqtinchalik obyektlar keshi"
-      - "Pool qiymatlarni GC dan himoyalaydi"
-      - "Pool qisqa umrli obyektning ichki free list'i uchun eng yaxshi tanlov"
+      - "Put qilingan obyekt albatta saqlanadi va keyingi Get aynan uni qaytaradi"
+      - "Pool'dagi obyekt istalgan paytda ogohlantirishsiz olib tashlanishi mumkin"
+      - "Pool ichiga Put qilingan qiymatlarni GC tozalab yuborishidan himoyalaydi"
+      - "Pool qisqa umrli obyektning ichki free list'i uchun eng mos tanlovdir"
     answer: 1
     explain: "Hujjat: Pool dagi obyekt istalgan paytda avtomatik olib tashlanishi mumkin. Pool yuklama ostida o'sadigan va tinchlanganda qisqaradigan umumiy bufer to'plami uchun mos (fmt misoli); qisqa umrli obyektning ichidagi free list uchun mos emas."
   - q: "Go 1.25 da `go vet` ga qaysi yangi tekshiruv qo'shildi va u nimani ushlaydi?"
     options:
-      - "copylocks: WaitGroup'ni nusxalashni"
-      - "lostcancel: bekor qilinmagan kontekstni"
-      - "waitgroup: sync.WaitGroup.Add ning noto'g'ri joyda chaqirilishini"
-      - "loopclosure: tsikl o'zgaruvchisini closure'da ushlashni"
+      - "copylocks: `sync.WaitGroup` qiymat bo'yicha nusxalanishini"
+      - "lostcancel: kontekstning cancel funksiyasi tashlab yuborilishini"
+      - "waitgroup: `WaitGroup.Add` ning noto'g'ri joyda chaqirilishini"
+      - "loopclosure: tsikl o'zgaruvchisi closure'da ushlanishini"
     answer: 2
     explain: "Go 1.25 release notes: go vet ga waitgroup analyzer qo'shildi, u sync.WaitGroup.Add ning o'rinsiz chaqiruvlarini bildiradi. Biz sandbox'dagi Go 1.24.7 bilan bu tekshiruvni sinay olmadik: dars misolidagi goroutine ichidagi Add 1.24 vet'dan jim o'tdi."
 task:

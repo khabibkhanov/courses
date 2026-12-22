@@ -4,10 +4,10 @@
     {
       "q": "Dastur `conn = sqlite3.connect(\"app.db\")`, `conn.execute(\"INSERT INTO logs VALUES (?)\", (\"start\",))`, `conn.close()` ni bajardi (sukut bo'yicha sozlamalar). Bazani qayta ochsangiz, yozuv bormi?",
       "options": [
-        "Ha, execute har bir buyruqni darhol saqlaydi",
-        "Yo'q: modul INSERT oldidan tranzaksiya ochdi, commit chaqirilmadi, close esa commit qilmaydi",
-        "Ha, close() avtomatik commit qiladi",
-        "Yo'q, chunki INSERT uchun avval cursor() yaratish shart"
+        "Ha: legacy rejimda execute har bir buyruqni darhol diskka saqlaydi",
+        "Yo'q: commit chaqirilmadi, close() esa o'zi commit qilmaydi",
+        "Ha: close() ulanishni yopishdan oldin ochiq tranzaksiyani saqlaydi",
+        "Yo'q: INSERT bajarilishi uchun avval cursor() obyektini yaratish shart"
       ],
       "answer": 1,
       "why": "Legacy rejimda sqlite3 INSERT/UPDATE/DELETE oldidan BEGIN qo'yadi, lekin yopmaydi. commit() siz close() o'zgarishlarni yo'qotadi."
@@ -15,10 +15,10 @@
     {
       "q": "`with conn:` bloki xatosiz tugadi. Shundan keyin qaysi gap to'g'ri?",
       "options": [
-        "Tranzaksiya commit qilindi va ulanish yopildi",
-        "Tranzaksiya commit qilinmadi, faqat ulanish yopildi",
-        "Tranzaksiya commit qilindi, ulanish esa ochiq qoldi va undan foydalanish mumkin",
-        "Hech narsa bo'lmaydi: with conn faqat xato bo'lganda ishlaydi"
+        "Tranzaksiya commit qilindi va ulanish avtomatik yopildi",
+        "Tranzaksiya commit qilinmadi, ulanishning o'zi yopildi xolos",
+        "Tranzaksiya commit qilindi, ulanish esa ochiq holda qoldi",
+        "Hech narsa bo'lmadi: `with conn` xato chiqsa ishlaydi"
       ],
       "answer": 2,
       "why": "Connection context manager faqat commit yoki rollback qiladi; hujjatga ko'ra u ulanishni yopmaydi. Yopish uchun close() yoki contextlib.closing kerak."
@@ -26,10 +26,10 @@
     {
       "q": "`conn.execute(\"SELECT * FROM users WHERE id = ?\", (42))` ishlamaydi. Sababi nima?",
       "options": [
-        "SELECT da placeholder ishlatib bo'lmaydi",
-        "id ustuni matn bo'lishi kerak",
-        "? o'rniga :id yozish shart",
-        "(42) - tuple emas, oddiy son; bitta elementli tuple (42,) bo'lishi kerak"
+        "sqlite3 da SELECT so'rovida placeholder ishlatib bo'lmaydi",
+        "id ustuni son, shuning uchun parametr matn qilib berilishi kerak",
+        "Positional ? ishlamaydi, o'rniga named uslubdagi :id yozish shart",
+        "(42) bu tuple emas, oddiy son; bitta element uchun (42,) kerak"
       ],
       "answer": 3,
       "why": "Qavs tuple yaratmaydi, vergul yaratadi. Parametrlar ketma-ketlik bo'lishi kerak: (42,) yoki [42]."
@@ -37,10 +37,10 @@
     {
       "q": "Python 3.14 da `conn.execute(\"SELECT * FROM t WHERE a = :a\", (5,))` chaqirildi. Nima bo'ladi?",
       "options": [
-        "ProgrammingError: named placeholder'larga lug'at kerak, tuple berildi",
-        "So'rov ishlaydi, 5 qiymati :a ga bog'lanadi",
-        "Faqat DeprecationWarning chiqadi",
-        "IntegrityError"
+        "ProgrammingError: named placeholder'ga lug'at kerak",
+        "So'rov ishlaydi va 5 qiymati :a o'rniga bog'lanadi",
+        "DeprecationWarning chiqadi, so'rov baribir bajariladi",
+        "IntegrityError: :a ga qiymat bog'lanmay, NULL qoladi"
       ],
       "answer": 0,
       "why": "3.14 dan boshlab named uslubda ketma-ketlik berilsa ProgrammingError chiqadi. To'g'risi: {\"a\": 5}."
@@ -59,10 +59,10 @@
     {
       "q": "Sahifa 100 ta buyurtmani chiqaradi va har biri uchun sikl ichida `SELECT name FROM customers WHERE id = ?` bajaradi. Server bazaga bitta so'rovning borib-kelishi 1 ms. Faqat kutishga qancha vaqt ketadi va eng yaxshi tuzatish qaysi?",
       "options": [
-        "1 ms; tuzatish kerak emas",
-        "101 ms; orders va customers ni JOIN bilan bitta so'rovda olish",
-        "100 ms; customers jadvaliga indeks qo'shish",
-        "2 ms; fetchall o'rniga fetchone ishlatish"
+        "1 ms: sikl so'rovlari bitta paketda ketadi, tuzatish kerak emas",
+        "101 ms; orders va customers ni bitta JOIN so'rovida olish",
+        "100 ms; customers.id ga indeks qo'shib, so'rovlar sonini kamaytirish",
+        "2 ms; sikl ichida fetchall o'rniga fetchone bilan bitta qator o'qish"
       ],
       "answer": 1,
       "why": "N+1: 1 + 100 = 101 so'rov, har biri 1 ms. Indeks har bir so'rovni tezlashtiradi, lekin so'rovlar sonini kamaytirmaydi; JOIN ularni 1 taga tushiradi."
@@ -70,32 +70,32 @@
     {
       "q": "Kod: `f\"SELECT id FROM users WHERE username = '{u}' AND password = '{p}'\"`. Hujumchi p = `' OR '1'='1` kiritdi. Nima bo'ladi?",
       "options": [
-        "Sintaksis xatosi, so'rov bajarilmaydi",
-        "Shart `... AND password = '' OR '1'='1'` ga aylanadi va har bir qator uchun rost bo'ladi: barcha foydalanuvchilar qaytadi",
-        "Hech kim topilmaydi, chunki bunday parol yo'q",
-        "Faqat parolsiz foydalanuvchilar qaytadi"
+        "Sintaksis xatosi chiqadi, chunki qo'shtirnoqlar soni toq bo'lib qoladi",
+        "Shart har qatorga rost bo'lib, hamma foydalanuvchi qaytadi",
+        "Hech kim topilmaydi, chunki bazada aynan bunday parol saqlanmagan",
+        "Parol maydoni bo'sh yoki NULL bo'lgan foydalanuvchilargina qaytadi"
       ],
       "answer": 1,
-      "why": "Birinchi qo'shtirnoq satrni yopadi va OR SQL kodi sifatida tahlil qilinadi. AND OR dan oldin bajarilgani uchun '1'='1' butun shartni rost qiladi."
+      "why": "So'rov `... AND password = '' OR '1'='1'` ga aylanadi: birinchi qo'shtirnoq satrni yopadi va OR SQL kodi sifatida tahlil qilinadi. AND OR dan oldin bajarilgani uchun '1'='1' butun shartni rost qiladi."
     },
     {
       "q": "Import kodi `except Exception: pass` bilan barcha xatolarni yutadi. Nima uchun bu yomon?",
       "options": [
-        "OperationalError (masalan, jadval nomi xato) kabi dastur xatolari ham yashirinadi va import jim hech narsa yozmasligi mumkin",
-        "Exception sinfi sqlite3 xatolarini ushlamaydi",
-        "pass dan keyin Python tranzaksiyani avtomatik commit qiladi",
-        "Bu sintaksis xatosi"
+        "Jadval nomi xatosi kabi dastur xatolari ham jimgina yashirinib ketadi",
+        "`except Exception` sqlite3 xatolarini ushlamaydi va import to'xtab qoladi",
+        "`pass` dan keyin Python ochiq tranzaksiyani avtomatik commit qiladi",
+        "Xato turiga o'zgaruvchi bermasdan `pass` yozish sintaksis xatosi"
       ],
       "answer": 0,
-      "why": "IntegrityError - kutilgan ma'lumot xatosi, uni ushlash to'g'ri. OperationalError va ProgrammingError esa koddagi xato; ularni yutish muammoni yashiradi."
+      "why": "IntegrityError - kutilgan ma'lumot xatosi, uni ushlash to'g'ri. OperationalError (masalan, jadval nomi xato) va ProgrammingError esa koddagi xato; ularni yutish muammoni yashiradi va import jim hech narsa yozmasligi mumkin."
     },
     {
       "q": "`ids` ro'yxatidagi id'lar bo'yicha kitoblarni olish kerak. Qaysi kod xavfsiz va to'g'ri?",
       "options": [
-        "conn.execute(\"SELECT * FROM books WHERE id IN (?)\", (ids,))",
-        "conn.execute(f\"SELECT * FROM books WHERE id IN ({ids})\")",
-        "conn.execute(f\"SELECT * FROM books WHERE id IN ({', '.join('?' * len(ids))})\", ids)",
-        "conn.execute(\"SELECT * FROM books WHERE id IN :ids\", {\"ids\": ids})"
+        "conn.execute(\"SELECT * FROM books WHERE id IN (?)\", (\",\".join(map(str, ids)),))",
+        "conn.execute(\"SELECT * FROM books WHERE id IN ('\" + \"','\".join(map(str, ids)) + \"')\")",
+        "conn.execute(f\"SELECT * FROM books WHERE id IN ({','.join('?' * len(ids))})\", ids)",
+        "conn.executemany(\"SELECT * FROM books WHERE id IN (?)\", [(i,) for i in ids]).fetchall()"
       ],
       "answer": 2,
       "why": "Bitta ? bitta qiymatni bog'laydi. To'g'ri yo'l - kerakli sondagi ? ni yasash (SQL ga faqat ? belgilari qo'shiladi) va qiymatlarni parametr sifatida berish."
@@ -103,10 +103,10 @@
     {
       "q": "Nega parametrlangan so'rov (`WHERE username = ?`) SQL injection ni to'liq yopadi?",
       "options": [
-        "sqlite3 moduli qiymatdagi barcha qo'shtirnoqlarni o'chirib tashlaydi",
-        "Placeholder faqat raqamli qiymatlarni qabul qiladi",
-        "SQL matni qiymatlardan oldin tahlil qilinadi; qiymat keyin bog'lanadi va hech qachon kod sifatida o'qilmaydi",
-        "Baza foydalanuvchi matnini shifrlab saqlaydi"
+        "sqlite3 moduli qiymat ichidagi barcha qo'shtirnoqlarni o'chirib tashlaydi",
+        "Placeholder raqamli qiymatlarni qabul qiladi, matnni esa rad etadi",
+        "SQL oldin tahlil qilinadi, qiymat keyin ma'lumot sifatida bog'lanadi",
+        "Baza foydalanuvchi matnini shifrlab, keyin so'rov ichiga qo'yadi"
       ],
       "answer": 2,
       "why": "Prepared statement: avval so'rov tuzilmasi aniqlanadi, keyin qiymat faqat ma'lumot sifatida bog'lanadi. Tozalash kerak emas, chunki kod va ma'lumot aralashmaydi."

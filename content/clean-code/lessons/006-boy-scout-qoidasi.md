@@ -14,26 +14,26 @@ sources:
 quiz:
   - q: "Siz bug'ni tuzatish uchun faylga kirdingiz va yonidagi funksiyada noaniq nom va o'lik kodni ko'rdingiz. Tidy First nuqtai nazaridan eng to'g'ri yo'l qaysi?"
     options:
-      - "Hammasini bitta commit'da tuzatish, chunki fayl baribir o'zgarmoqda"
-      - "Hech narsaga tegmaslik, chunki vazifa faqat bug"
-      - "Butun faylni qayta yozish"
-      - "Kichik tidying'ni (nom, o'lik kod) bug fix'dan alohida commit yoki PR qilish: avval struktura, keyin xatti-harakat"
+      - "Hammasini bug fix bilan bitta commit'da tuzatish, chunki fayl baribir o'zgarmoqda va review bir marta o'tadi"
+      - "Vazifa faqat bug bo'lgani uchun nom va o'lik kodga tegmaslik, ularni keyingi katta refaktoringga qoldirish"
+      - "Bug'ni alohida tuzatib o'tirmasdan butun faylni qaytadan yozish, shunda nom va o'lik kod ham birga hal bo'ladi"
+      - "Kichik tidying'ni (nom, o'lik kod) bug fix'dan alohida commit yoki PR qilish: avval struktura, keyin fix"
     answer: 3
     explain: "Beck struktura o'zgarishlari va xatti-harakat o'zgarishlarini aralashtirmaslikni tavsiya qiladi. Alohida commit review'ni osonlashtiradi: tidying'ni \"xatti-harakat o'zgarmadi\" deb tez tekshirish mumkin, bug fix esa kichik va aniq bo'ladi."
   - q: "Boy Scout qoidasining asosiy g'oyasi nima?"
     options:
-      - "Kodni har safar u tegilganda sal tozaroq qoldirish, shunda kod bazasi vaqt o'tishi bilan yomonlashish o'rniga yaxshilanadi"
-      - "Har sprintda bitta hafta refaktoringga ajratish"
-      - "Yangi kodni faqat senior dasturchi yozishi"
-      - "Kod review'da barcha kamchiliklarni topish"
+      - "Kodga har tegilganda uni sal tozaroq qoldirish, shunda baza vaqt o'tib yaxshilanib boradi"
+      - "Har sprintda bir haftani faqat refaktoringga ajratib, qolgan vaqtda kodni tozalamaslik"
+      - "Yangi kodni faqat senior dasturchilarga yozdirib, kod bazasining tozaligini saqlab turish"
+      - "Kod review'da barcha kamchiliklarni topib, hammasi tuzatilmaguncha PR'ni qabul qilmaslik"
     answer: 0
     explain: "Martin qoidasi kichik va doimiy yaxshilanish haqida: o'zgaruvchi nomini yaxshilash, katta funksiyani bo'lish, kichik takrorni yo'qotish. Kod har safar tegilganda yaxshilansa, u chirimaydi."
   - q: "Beck'ning Tidy First kitobida tidying qachon qilinishi mumkinligi bo'yicha qaysi variantlar ko'riladi?"
     options:
-      - "Faqat release'dan keyin"
-      - "Faqat loyiha boshida"
-      - "Oldin (first), keyin (after), keyinroq (later) yoki umuman yo'q (never) - har biri o'z holatida oqilona"
-      - "Faqat code review paytida"
+      - "Faqat release'dan keyin, chunki undan oldin struktura o'zgartirish chiqarilayotgan mahsulotni xavf ostiga qo'yadi"
+      - "Faqat loyiha boshida, chunki kod hali kichik bo'lganda strukturani o'zgartirish deyarli tekin tushadi"
+      - "Oldin (first), keyin (after), keyinroq (later) yoki umuman yo'q (never): har biri o'z holatida oqilona"
+      - "Faqat code review paytida, chunki qaysi joyni tozalash kerakligini reviewer muallifdan yaxshiroq ko'radi"
     answer: 2
     explain: "Beck tidying vaqtini iqtisodiy qaror sifatida ko'radi. Agar u keyingi o'zgarishni osonlashtirsa - oldin. Agar o'zgarishdan keyin tushuncha paydo bo'lsa - keyin. Agar kod hech qachon o'zgarmasa - hech qachon."
   - q: "Quyidagi o'zgarishlardan qaysi biri tidying emas, balki xatti-harakat o'zgarishi?"
@@ -46,10 +46,10 @@ quiz:
     explain: "`>` ni `>=` ga almashtirish nol summa uchun xatti-harakatni o'zgartiradi. Qolgan uchtasi kodning tuzilmasini o'zgartiradi, lekin natijani emas. Aynan shu farq tufayli ularni alohida commit'da saqlash muhim: kichik xatti-harakat o'zgarishi tidying orasida yashirinib qolmasligi kerak."
   - q: "Jamoadagi dasturchi \"Boy Scout\" nomi ostida har bir PR'ga 40 ta faylda formatlash va nomlash o'zgarishlarini qo'shmoqda. Nima muammo?"
     options:
-      - "Muammo yo'q, ko'proq tozalash yaxshiroq"
-      - "Faqat formatlash Prettier'ga topshirilmagani"
-      - "Faqat PR nomi noto'g'ri"
-      - "Asosiy o'zgarish shovqin ichida yo'qoladi, review sifati tushadi, merge konfliktlar ko'payadi va tozalash vazifa bilan bog'liq bo'lmagan joylarga tarqaladi"
+      - "Muammo yo'q: har bir PR'da qancha ko'p fayl tozalansa, kod bazasi shuncha tez yaxshilanadi"
+      - "Muammo faqat formatlashda: uni Prettier'ga topshirsa, qolgan nom o'zgarishlari PR'da qolaveradi"
+      - "Muammo faqat PR sarlavhasida: unda tozalash ishlari aytilsa, reviewer hammasini bemalol ko'radi"
+      - "Asosiy o'zgarish shovqinda yo'qoladi, review sifati tushadi va merge konfliktlar ancha ko'payadi"
     answer: 3
     explain: "Boy Scout qoidasi \"lager joyini\" - siz ishlayotgan joyni tozalash haqida, butun o'rmonni emas. Katta, aralash PR'lar review'ni buzadi. Tidying kichik, vazifaga yaqin va alohida bo'lishi kerak."
 task:

@@ -14,52 +14,52 @@ sources:
 quiz:
   - q: "Jamoa izohlardagi xavfli teglarni `html.replace(/<script.*?>.*?<\\/script>/gi, '')` bilan o'chirishga qaror qildi. Eng aniq tanqid qaysi?"
     options:
-      - "Regex sekin ishlaydi"
-      - "Kod bajaradigan shakllar `<script>` bilan cheklanmaydi (voqea atributlari, URL sxemalari) va HTML parser regex ko'rmaydigan shakllarni ham tahlil qiladi"
-      - "`/gi` bayroqlari noto'g'ri"
-      - "Regex faqat server tomonida ishlamaydi"
+      - "Asosiy muammo tezlik: uzun izohlarda bu regex juda sekin ishlaydi"
+      - "`<script>` siz ham kod bajariladi, regex buni ko'rmaydi"
+      - "`/gi` bayroqlari noto'g'ri: faqat kichik harfli teg topiladi"
+      - "Regex serverda ishlamaydi: tozalash faqat brauzerda bo'ladi"
     answer: 1
-    explain: "Muammo regex tezligida emas: HTML noldan qoidaga ega parser tomonidan tahlil qilinadi va xatolarni kechiradi. Regex bu xatti-harakatni to'liq modellay olmaydi, shuning uchun sanitizer ham brauzer bilan bir xil parser asosida ishlashi kerak."
+    explain: "Muammo regex tezligida emas: kod voqea atributlari va URL sxemalari orqali ham bajariladi, HTML esa o'z qoidalariga ega va xatolarni kechiradigan parser bilan tahlil qilinadi. Regex bu xatti-harakatni to'liq modellay olmaydi, shuning uchun sanitizer ham brauzer bilan bir xil parser asosida ishlashi kerak."
   - q: "Mutation XSS (mXSS) nima?"
     options:
-      - "Sanitizer toza deb topgan satr keyingi serializatsiya va qayta tahlilda boshqa tuzilishga o'tib, kod bajaradigan holga keladi"
-      - "Payload bazada vaqt o'tishi bilan o'zgaradi"
-      - "Foydalanuvchi bir nechta payload yuboradi"
-      - "Skript DOM'ni o'zgartiradi"
+      - "Toza deb topilgan satr qayta tahlilda boshqa tuzilishga o'tib, xavfli bo'ladi"
+      - "Bazada saqlangan payload vaqt o'tishi bilan kodlash xatosi tufayli o'zgarib qoladi"
+      - "Hujumchi payload'ni bir necha so'rovga bo'lib yuboradi va ular sahifada birlashadi"
+      - "Sahifadagi skript `MutationObserver` orqali DOM'ni doimiy ravishda qayta yozadi"
     answer: 0
     explain: "HTML parser va serializer bir-birining aniq teskarisi emas. Sanitizer ko'rgan tuzilma bilan satrni keyin qayta tahlil qilgan brauzer ko'radigan tuzilma farq qilsa, 'toza' satr xavfli bo'lib chiqadi. Himoya: ishonchli kutubxona, minimal allowlist, iloji bo'lsa satrga qayta aylantirmasdan DOM tugunlarini qo'yish."
   - q: "`require-trusted-types-for 'script'` yoqilgan sahifada `el.innerHTML = userString` yozildi. Nima bo'ladi?"
     options:
-      - "Satr avtomatik tozalanadi"
-      - "Hech narsa: qoida faqat eval uchun"
-      - "Sahifa to'liq o'chadi"
-      - "Brauzer yozishni rad etadi (TypeError), chunki sink TrustedHTML talab qiladi"
+      - "Brauzer satrni ichki sanitizer bilan tozalab, keyin `innerHTML` ga yozadi"
+      - "Yozish bajariladi: bu direktiva `eval` kabi skript sink'lariga qo'llanadi"
+      - "CSP buzilgani uchun brauzer butun sahifani yuklashni to'xtatib qo'yadi"
+      - "Brauzer yozishni TypeError bilan rad etadi: TrustedHTML talab qilinadi"
     answer: 3
     explain: "Yoqilgan holatda DOM XSS sink'lari satr o'rniga Trusted Types qiymatini talab qiladi; oddiy satr TypeError bilan rad etiladi. Tozalashni brauzer qilmaydi: u siz yozgan policy ichida bajarilishi kerak."
   - q: "Policy: `trustedTypes.createPolicy('x', { createHTML: (s) => s })`. U qanday baholanadi?"
     options:
-      - "Xavfsiz: policy bor, demak himoya ishlaydi"
-      - "Brauzer bunday policy yaratilishiga yo'l qo'ymaydi"
-      - "Himoyani rasmiylashtiradi, lekin amalda hech narsa tekshirmaydi: istalgan satr TrustedHTML'ga aylanadi"
-      - "Faqat `eval` uchun foydali"
+      - "Xavfsiz: policy mavjud bo'lsa, brauzer satrni o'zi tekshirib chiqadi"
+      - "Brauzer satrni o'zgartirmaydigan bunday policy yaratilishini rad etadi"
+      - "Rasmiyatchilik: hech narsa tekshirmaydi, istalgan satr o'tib ketadi"
+      - "Foydali: u `eval` ni yopadi, `innerHTML` ga esa umuman aloqasi yo'q"
     answer: 2
-    explain: "Trusted Types xavfsiz kodni kafolatlamaydi, xavfli sink'larga kirish nuqtalarini kamaytiradi va auditni policy kodiga siqadi. Policy hech narsa tekshirmasa, bu qatlam formal bo'lib qoladi."
+    explain: "Policy hech narsa tekshirmasa, istalgan satr TrustedHTML'ga aylanadi va bu qatlam formal bo'lib qoladi. Trusted Types xavfsiz kodni kafolatlamaydi: u xavfli sink'larga kirish nuqtalarini kamaytiradi va auditni policy kodiga siqadi."
   - q: "Haydovchi ismi sahifada oddiy matn sifatida ko'rsatiladi. Qaysi yondashuv to'g'ri?"
     options:
-      - "DOMPurify bilan tozalab innerHTML ga yozish"
-      - "Matn sifatida chiqarish (textContent yoki framework kodlashi): sanitization kerak emas"
-      - "Trusted Types policy yaratish"
-      - "Ismni regex bilan tozalash"
+      - "Ismni DOMPurify bilan tozalab, keyin `innerHTML` orqali sahifaga yozish"
+      - "Matn sifatida chiqarish (`textContent` yoki framework kodlashi)"
+      - "Trusted Types policy yaratib, ismni TrustedHTML sifatida `innerHTML` ga berish"
+      - "Ismdagi `<` va `>` belgilarini regex bilan o'chirib, `innerHTML` ga yozish"
     answer: 1
     explain: "Foydalanuvchi HTML kiritishi kerak bo'lmagan joyda kodlash eng sodda va ishonchli. Sanitization va Trusted Types HTML kiritish shart bo'lgan, murakkabroq holatlar uchun."
   - q: "Sanitizer sozlamasi: barcha teglarni, shu jumladan `style`, `iframe`, `form` ni ruxsat etib, faqat `script` ni taqiqlaydi. Bu nega yomon dizayn?"
     options:
-      - "Qora ro'yxat: ruxsat etilgan teglar soni katta va xavfli shakllar (iframe, form, kelajakdagi yangi elementlar) o'tadi; allowlist minimal bo'lishi kerak"
-      - "Sanitizer kamida bitta tegni taqiqlashi shart emas"
-      - "Sanitizer faqat `script` ni taniydi"
-      - "Hech qanday muammo yo'q"
+      - "Bu qora ro'yxat: xavfli elementlar o'tadi, minimal allowlist kerak"
+      - "Yomon emas: `script` yopilsa, qolgan teglar kod bajara olmaydi"
+      - "Muammo tezlikda: ko'p teg ruxsat etilsa, sanitizer sekinlashadi"
+      - "Sanitizer faqat `script` ni taniydi, qolgan teglarni ko'rmaydi"
     answer: 0
-    explain: "Allowlist yondashuv: faqat kerakli teglar va atributlar ruxsat etiladi, qolgani olib tashlanadi. Qora ro'yxat noma'lum va yangi shakllarni o'tkazib yuboradi."
+    explain: "Allowlist yondashuv: faqat kerakli teglar va atributlar ruxsat etiladi, qolgani olib tashlanadi. Qora ro'yxat `iframe`, `form` kabi xavfli shakllarni hamda noma'lum va yangi elementlarni o'tkazib yuboradi."
 task:
   title: "TrustedHtml: escape qilib, faqat aniq teglarni qaytarish"
   prompt: |

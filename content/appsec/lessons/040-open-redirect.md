@@ -25,43 +25,43 @@ quiz:
   - q: "Tekshiruv: `next.startsWith('https://app.example')`. Qaysi qiymat uni aylanib o'tadi?"
     options:
       - "`https://app.example/kabinet`"
-      - "`/kabinet`"
-      - "`https://app.example.evil.com/` yoki `https://app.example@evil.example/`"
-      - "`https://APP.example/`"
+      - "`/kabinet?tab=profil`"
+      - "`https://app.example.evil.com/`"
+      - "`https://APP.example/kabinet`"
     answer: 2
     explain: "Prefiks mos kelishi domen chegarasini isbotlamaydi: `app.example.evil.com` shu matn bilan boshlanadi, `app.example@evil.example` da esa `app.example` userinfo qismi, haqiqiy host `evil.example`. Cheat sheet xom prefiks/suffiks solishtirishdan ogohlantiradi va parsed komponentlarni solishtirishni tavsiya qiladi."
   - q: "Eng ishonchli dizayn qaysi: tashqi sahifaga yo'naltirish kerak bo'lgan ilovada?"
     options:
-      - "`next` ni regex bilan tekshirish"
-      - "URL'ni kodlab yuborish"
-      - "Hamma yo'naltirishdan keyin 200 kodini qaytarish"
-      - "Foydalanuvchidan URL emas, qisqa ID olish va uni serverda ruxsat etilgan manzilga xaritalash"
+      - "`next` qiymatini domen nomini tekshiradigan regex bilan filtrlash"
+      - "Manzilni Base64 bilan kodlab uzatish va serverda dekodlab ishlatish"
+      - "302 o'rniga 200 qaytarib, o'tishni sahifadagi skript bilan bajarish"
+      - "URL emas, qisqa ID olib, uni serverda manzilga xaritalab berish"
     answer: 3
     explain: "Cheat sheet foydalanuvchidan URL o'rniga ID/token olib, serverda to'liq manzilga xaritalashni eng yuqori himoya deb ataydi. Ehtiyot chorasi: ID ketma-ket bo'lsa, hammasini sanab chiqish mumkin (enumeration)."
   - q: "Open redirect 'faqat phishing' degan fikr nega to'liq emas?"
     options:
-      - "U OAuth `redirect_uri` kabi oqimlarda kod/token'ni begona manzilga olib ketishi va boshqa filtrlarni (masalan SSRF allowlist) aylanib o'tishga yordam berishi mumkin"
-      - "Open redirect umuman xavfli emas"
-      - "Faqat HTTP sahifalarda uchraydi"
-      - "U faqat mobil ilovalarga tegishli"
+      - "U OAuth oqimida kod yoki token'ni begona manzilga olib ketishi mumkin"
+      - "To'liq: ishonchli domendagi redirect boshqa zaifliklar bilan zanjirlanmaydi"
+      - "U HTTPS o'rniga HTTP ishlatilgan sahifalardagina token o'g'irlay oladi"
+      - "U mobil ilovalarda xavfli, brauzerda esa manzil satri uni fosh qiladi"
     answer: 0
-    explain: "Ishonchli domen redirect'i boshqa zaifliklar bilan zanjirlanadi: OAuth oqimlarida (60-dars) yo'naltirish manzili tekshiruvini aylanib o'tish, allowlist'li filtrlarni yengish. Cheat sheet forward'lar kirish nazoratini aylanib o'tishi mumkinligini ham yozadi."
+    explain: "Ishonchli domen redirect'i boshqa zaifliklar bilan zanjirlanadi: OAuth oqimlarida (60-dars) yo'naltirish manzili tekshiruvini aylanib o'tish, SSRF kabi allowlist'li filtrlarni yengish. Cheat sheet forward'lar kirish nazoratini aylanib o'tishi mumkinligini ham yozadi."
   - q: "Kod `isSafe(next)` ni tekshiradi, lekin keyin `res.redirect(next.trim().replace(/\\\\/g, '/'))` qiladi. Nima uchun bu xavfli?"
     options:
-      - "Tekshirilgan qiymat bilan yo'naltirilgan qiymat farq qiladi: tekshiruvdan keyingi o'zgartirish natijani boshqa manzilga aylantirishi mumkin"
-      - "trim() sekin ishlaydi"
-      - "replace() xato tashlaydi"
-      - "Xavfsiz, chunki tekshiruv bor"
+      - "Tekshirilgan va yuborilgan qiymat farq qilib, boshqa manzilga olib borishi mumkin"
+      - "`trim` va `replace` satrni har so'rovda qayta yaratib, serverni sezilarli sekinlashtiradi"
+      - "`replace` teskari slash topilmaganda xato tashlaydi va so'rov 500 bilan tugaydi"
+      - "Xavfli emas: `isSafe` allaqachon o'tgan, keyingi o'zgartirishlar faqat tozalaydi"
     answer: 0
     explain: "Cheat sheet: tekshirilgan URL bilan yo'naltiring, undan keyin qayta o'zgartirmang. Qiymatni tekshiruvdan keyin o'zgartirsangiz, tekshirilgan narsa va brauzerga yuboriladigan narsa farq qilishi mumkin (TOCTOU, 72-dars)."
   - q: "Sizning platformada hisobotni tashqi hamkor portaliga yo'naltirish kerak va manzillar ro'yxati kichik. Eng yaxshi kombinatsiya?"
     options:
-      - "Har qanday https URL'ni qabul qilish"
-      - "Parsed origin'ni allowlist bilan solishtirish (sxema, host, port) va foydalanuvchiga 'saytdan chiqyapsiz' oralig'ini ko'rsatish"
-      - "Faqat host nomida 'example' so'zi borligini tekshirish"
-      - "Hamma tashqi yo'naltirishni jim bajarish"
+      - "Har qanday `https` URL'ni qabul qilish: TLS hamkor saytining ishonchliligini kafolatlaydi"
+      - "Parsed origin'ni allowlist bilan solishtirish va chiqish sahifasini ko'rsatish"
+      - "Host nomida hamkor nomi (masalan `partner`) uchrashini `includes` bilan tekshirish"
+      - "Har qanday tashqi manzilga darhol yo'naltirish va uni logdan ko'rib chiqish"
     answer: 1
-    explain: "Cheat sheet tashqi manzillar kerak bo'lsa parsed komponentlarni aniq allowlist bilan solishtirishni va foydalanuvchini tashqariga chiqayotgani haqida ogohlantiruvchi sahifa orqali o'tkazishni tavsiya qiladi."
+    explain: "Cheat sheet tashqi manzillar kerak bo'lsa parsed komponentlarni (sxema, host, port) aniq allowlist bilan solishtirishni va foydalanuvchini tashqariga chiqayotgani haqida ogohlantiruvchi sahifa orqali o'tkazishni tavsiya qiladi."
 task:
   title: "Parser asosidagi safeRedirect"
   prompt: |

@@ -4,10 +4,10 @@
     {
       "q": "Loyihada 8 ta talab bor, har biri o'rtacha 1,5 kun oladi. 7-kuni muddat to'satdan tugadi. Vertikal bo'laklar bilan va gorizontal (avval barcha jadval, keyin barcha route, keyin barcha shablon) qurishda nechta funksiya to'liq ishlaydi?",
       "options": [
-        "Ikkalasida ham 4 ta: ish hajmi bir xil",
-        "Vertikalda 4 ta, gorizontalda hech biri yoki deyarli hech biri",
-        "Vertikalda 0 ta, gorizontalda 4 ta: qatlamlar tayyor",
-        "Vertikalda 8 ta, chunki bo'laklar tezroq yoziladi"
+        "Ikkalasida ham 4 tadan, chunki bajarilgan ish hajmi bir xil",
+        "Vertikalda 4 ta, gorizontalda esa deyarli hech biri yo'q",
+        "Vertikalda 0 ta, gorizontalda 4 ta, chunki qatlamlar tayyor",
+        "Vertikalda 8 ta, chunki bo'laklar ancha tezroq yozib bo'linadi"
       ],
       "answer": 1,
       "why": "Vertikalda har 1,5 kunda bitta funksiya to'liq tugaydi: 7 kunda 4 ta. Gorizontalda barcha qatlamlar faqat 12-kuni birlashadi, shuning uchun 7-kuni birorta funksiya boshidan oxirigacha ishlamaydi."
@@ -15,10 +15,10 @@
     {
       "q": "Kodda `DEBUG = bool(os.environ.get(\"APP_DEBUG\"))` yozilgan. Serverda administrator `APP_DEBUG=0` o'rnatdi. Nima bo'ladi?",
       "options": [
-        "DEBUG False bo'ladi, chunki 0 - yolg'on",
-        "Python xato beradi: satrni bool ga aylantirib bo'lmaydi",
-        "DEBUG True bo'ladi: \"0\" bo'sh bo'lmagan satr, bool() uni rost deb hisoblaydi",
-        "DEBUG None bo'ladi"
+        "DEBUG False bo'ladi, chunki 0 yolg'on qiymat sanaladi",
+        "Python xato beradi: satr bool turiga aylanmaydi",
+        "DEBUG True bo'ladi: \"0\" bo'sh satr emas",
+        "DEBUG None bo'ladi, chunki 0 qiymati o'qilmay qoladi"
       ],
       "answer": 2,
       "why": "Muhit o'zgaruvchilari doim satr. bool(\"0\") va bool(\"false\") ham True. Satrni aniq qiymatlar to'plami bilan solishtirish kerak."
@@ -26,10 +26,10 @@
     {
       "q": "Dasturchi SECRET_KEY'ni app.py ga yozib, ochiq repo'ga push qildi, keyingi commit'da uni o'chirdi. Endi to'g'ri chora qaysi?",
       "options": [
-        "Kalitni almashtirish (yangi tasodifiy kalit) va uni muhit o'zgaruvchisiga o'tkazish: eski kalit git tarixida qoldi",
-        "Hech narsa: kalit o'chirildi",
-        "Repo'ni private qilish yetarli",
-        "Kalitni base64 bilan kodlab qayta yozish"
+        "Kalitni almashtirib, yangisini muhit o'zgaruvchisiga o'tkazish",
+        "Hech narsa qilmaslik: kalit koddan allaqachon o'chirilgan",
+        "Repo'ni private qilish: shunda eski kalit xavfsiz bo'ladi",
+        "Eski kalitni base64 bilan kodlab, kodga qayta yozib qo'yish"
       ],
       "answer": 0,
       "why": "Git tarixi eski commit'larni saqlaydi, kalitni allaqachon kimdir olgan bo'lishi mumkin. Kalitni bilgan odam istalgan session'ni soxtalashtiradi, shuning uchun uni almashtirish kerak."
@@ -37,10 +37,10 @@
     {
       "q": "Nima uchun `.venv` papkasi git'ga qo'shilmaydi, `requirements.txt` esa qo'shiladi?",
       "options": [
-        "`.venv` juda kichik, saqlashga arzimaydi",
-        "`.venv` maxfiy kalitlarni saqlaydi",
-        "git virtual muhitdagi fayllarni o'qiy olmaydi",
-        "Virtual muhit bir martalik va ko'chirilmaydi (interpretator yo'llari, OS'ga bog'liq fayllar); uni requirements.txt dan har kompyuterda qayta yaratish kerak"
+        "`.venv` hajmi juda kichik va uni repo'da saqlashga arzimaydi",
+        "`.venv` ichida ilovaning maxfiy kalitlari va parollari saqlanadi",
+        "git virtual muhitdagi binar va symlink fayllarni o'qiy olmaydi",
+        "Muhit ko'chirilmaydi, u `requirements.txt` dan qayta tiklanadi"
       ],
       "answer": 3,
       "why": "Python hujjati virtual muhitni ko'chirilmaydigan narsa deb hisoblaydi. requirements.txt aniq versiyalar ro'yxati sifatida istalgan joyda bir xil muhitni qayta yaratishga imkon beradi."
@@ -59,10 +59,10 @@
     {
       "q": "Flask ilova productionda (DEBUG va TESTING o'chiq) route ichida ZeroDivisionError bo'ldi, `@app.errorhandler(500)` yozilgan. Foydalanuvchi va dasturchi nimani ko'radi?",
       "options": [
-        "Foydalanuvchi traceback'ni ko'radi, log'da hech narsa yo'q",
-        "Ilova to'xtaydi va keyingi so'rovlarga javob bermaydi",
-        "Foydalanuvchi o'z 500 sahifangizni ko'radi, traceback esa app.logger orqali ERROR sifatida log'ga yoziladi",
-        "Exception test kabi yuqoriga uzatiladi va foydalanuvchi bo'sh sahifa oladi"
+        "Foydalanuvchi brauzerda to'liq traceback ko'radi, log'ga hech narsa yozilmaydi",
+        "Ilova jarayoni to'xtaydi va keyingi so'rovlarning birortasiga ham javob bermaydi",
+        "Foydalanuvchi sizning 500 sahifangizni ko'radi, traceback esa log fayliga yoziladi",
+        "Exception testdagidek yuqoriga uzatiladi va foydalanuvchiga bo'sh sahifa boradi"
       ],
       "answer": 2,
       "why": "Productionda Flask tutilmagan exception'ni 500 javobga aylantiradi va 'Exception on ...' xabarini traceback bilan log'ga yozadi. Exception'ni yuqoriga uzatish faqat TESTING yoki DEBUG yoqilganda."
@@ -81,10 +81,10 @@
     {
       "q": "Ilova PaaS'da ishlaydi, baza - konteyner diskidagi SQLite fayli. Har deploydan keyin barcha yozuvlar yo'qoladi. Eng ehtimolli sabab va yechim?",
       "options": [
-        "SQLite bir vaqtda faqat bitta yozuvchiga ruxsat beradi; yechim - WAL rejimi",
-        "Platformaning fayl tizimi vaqtinchalik: konteyner qayta yaratilganda fayl o'chadi; yechim - doimiy disk yoki boshqariladigan PostgreSQL",
-        "schema.sql da COMMIT yo'q; yechim - har so'rovdan keyin commit",
-        "SECRET_KEY o'zgargani uchun baza shifrlanib qoldi"
+        "SQLite bitta yozuvchiga ruxsat beradi, ortiqcha yozuvlar o'chadi; WAL rejimi",
+        "Konteyner fayl tizimi vaqtinchalik; yechim: doimiy disk yoki alohida PostgreSQL",
+        "`schema.sql` da `COMMIT` yo'q, shuning uchun har so'rovdan keyin commit kerak",
+        "Har deployda `SECRET_KEY` o'zgarib, baza o'qilmay qoladi; kalitni saqlash"
       ],
       "answer": 1,
       "why": "Ko'p PaaS'larda konteyner diski ephemeral: qayta ishga tushganda o'zgarishlar yo'qoladi. Bitta yozuvchi cheklovi ma'lumot yo'qolishiga emas, navbatga olib keladi."
@@ -92,10 +92,10 @@
     {
       "q": "Yakuniy loyiha kuniga 10 000 so'rov oladi, ulardan 20% yozish, har yozish 2 ms. Bitta serverda SQLite bilan qolish to'g'rimi?",
       "options": [
-        "Yo'q: SQLite kuniga 1000 dan ortiq yozishni ko'tarmaydi",
-        "Yo'q: istalgan web ilova uchun PostgreSQL majburiy",
-        "Faqat barcha so'rovlar o'qish bo'lsa",
-        "Ha: 2000 yozish/kun ≈ 0,02 yozish/s, bitta yozuvchi esa ~500 yozish/s ko'tara oladi; o'tish sharti - bir nechta server yoki ko'p parallel yozish"
+        "Yo'q: SQLite bir kunda 1000 tadan ortiq yozishni ko'tara olmaydi",
+        "Yo'q: kuniga 10 000 so'rovli web ilova uchun PostgreSQL majburiy",
+        "Yo'q: SQLite so'rovlarning hammasi o'qish bo'lgandagina yaraydi",
+        "Ha: sekundiga taxminan 0,02 yozish SQLite imkoniyatidan ancha past"
       ],
       "answer": 3,
       "why": "2 000 / 86 400 ≈ 0,02 yozish/s, nazariy maksimum 1 / 0,002 = 500 yozish/s. Zaxira juda katta. PostgreSQL bir nechta server, ko'p parallel yozish yoki vaqtinchalik disk holatida kerak bo'ladi."
@@ -103,10 +103,10 @@
     {
       "q": "Loyihangiz faqat HTML, CSS va JavaScript'dan iborat: brauzerda ishlaydigan o'yin, server kodi va baza yo'q. Qaysi deploy varianti eng mos?",
       "options": [
-        "Statik hosting: tayyor fayllar CDN orqali beriladi, server ishga tushirish kerak emas",
-        "VPS: Gunicorn va nginx o'rnatish kerak",
-        "PaaS'da Flask ilova sifatida, chunki HTML Flask'siz ishlamaydi",
-        "Faqat lokal: JavaScript loyihalarini deploy qilib bo'lmaydi"
+        "Statik hosting: tayyor fayllar CDN orqali tarqatiladi",
+        "VPS: unga Gunicorn va nginx o'rnatib, alohida sozlash kerak",
+        "PaaS'da Flask ilova, chunki HTML fayllar Flask'siz ochilmaydi",
+        "Lokal qoldirish: JavaScript o'yinini deploy qilib bo'lmaydi"
       ],
       "answer": 0,
       "why": "Server tomonda bajariladigan kod bo'lmasa, statik hosting eng sodda va arzon yo'l. Flask ilova esa aksincha statik hostingda ishlamaydi."

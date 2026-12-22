@@ -1,0 +1,41 @@
+- term: Docker Compose
+  aliases: [Compose]
+  uz: "Bir nechta konteynerdan iborat ilovani bitta YAML fayl (compose.yaml) bilan tasvirlaydigan va `docker compose up` bilan bir buyruqda ishga tushiradigan asbob. Servislar, tarmoq va volume'lar bitta project sifatida boshqariladi."
+  course: devops
+  lesson: 26
+- term: depends_on
+  uz: "Compose'da servislarning ishga tushish tartibini belgilovchi kalit. Faqat `service_started` bo'lsa tayyorlikni kutmaydi; `service_healthy` esa healthcheck muvaffaqiyatli bo'lguncha kutadi."
+  course: devops
+  lesson: 27
+- term: service_healthy
+  uz: "`depends_on` sharti: bog'liq servis healthcheck bo'yicha healthy bo'lgandan keyingina keyingi servis ishga tushadi. Bazaga ulanish poygasini oldini oladi."
+  course: devops
+  lesson: 27
+- term: start_period
+  uz: "Healthcheck sozlamasi: konteyner ishga tushgandan keyingi imtiyoz davri. Shu davrda muvaffaqiyatsiz urinishlar retries hisobiga qo'shilmaydi, lekin birinchi muvaffaqiyat konteynerni darhol healthy qiladi."
+  course: devops
+  lesson: 27
+- term: override fayl
+  aliases: [compose.override.yaml]
+  uz: "Asosiy compose.yaml ustiga avtomatik qo'shiladigan `compose.override.yaml`. Skalyar qiymatlar almashtiriladi, mapping'lar birlashtiriladi, ro'yxatlar (masalan ports) kengayadi."
+  course: devops
+  lesson: 28
+- term: Compose Watch
+  aliases: [develop.watch]
+  uz: "`docker compose watch` va `develop.watch` bo'limi: manba fayl o'zgarganda konteynerga sync qiladi, sync va restart qiladi yoki image'ni qayta build qiladi (rebuild)."
+  course: devops
+  lesson: 28
+- term: interpolatsiya
+  aliases: [interpolation]
+  uz: "Compose faylidagi `${NOM}`, `${NOM:-qiymat}`, `${NOM:?xabar}` ifodalarini `.env` yoki muhit o'zgaruvchilaridan to'ldirish. `:?` bo'lmasa up xatoga to'xtaydi."
+  course: devops
+  lesson: 29
+- term: exit kod
+  aliases: [exit code]
+  uz: "Jarayon tugaganda qaytaradigan son. 0 muvaffaqiyat; 128+n signal n tufayli to'xtashni bildiradi (137 = SIGKILL, 143 = SIGTERM); 126 bajarib bo'lmadi, 127 buyruq topilmadi."
+  course: devops
+  lesson: 30
+- term: docker events
+  uz: "Docker daemon voqealari oqimini chiqaruvchi buyruq (`create`, `start`, `oom`, `die` va boshqalar). Konteyner nega va qachon yiqilganini vaqt bo'yicha tiklash uchun ishlatiladi."
+  course: devops
+  lesson: 30

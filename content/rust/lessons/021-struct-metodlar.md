@@ -22,18 +22,18 @@ quiz:
     explain: "Mutability maydonga emas, butun binding'ga tegishli. Tuzatish: `let mut trip`. Struct ta'rifida `mut distance_km: f64` yozish sintaksis xatosi, Rust'da bunday narsa yo'q."
   - q: "`let b = Trip { distance_km: 48.2, ..a };` dan keyin `a` haqida qaysi gap to'g'ri (Trip'da `String` maydoni bor)?"
     options:
-      - "`a` to'liq ishlatilishi mumkin, struct update sintaksisi doim nusxa oladi"
-      - "`a` butunlay yaroqsiz bo'ladi, chunki `..a` butun struct'ni ko'chiradi"
-      - "`a.driver` ko'chirilgani uchun `a` butun holda ishlatib bo'lmaydi, lekin Copy tipli maydonlarni (masalan `a.vehicle_id`) o'qish mumkin"
-      - "Faqat `a.driver` ko'chiriladi va `a`ni `{a:?}` bilan chop etish mumkin"
+      - "`a` to'liq ishlatilaveradi: update sintaksisi qolgan maydonlarning nusxasini oladi"
+      - "`a` butunlay yaroqsiz: `..a` butun struct'ni ko'chiradi va maydonlari o'qilmaydi"
+      - "`a` butun holda ishlatilmaydi, lekin ko'chmagan Copy maydonlarini o'qish mumkin"
+      - "Faqat `a.driver` ko'chadi, shunda ham `a`ni `{a:?}` bilan chop etish mumkin"
     answer: 2
     explain: "`..a` faqat `b`da ko'rsatilmagan maydonlarni oladi. String maydon move bo'ladi (partial move), Copy maydonlar nusxalanadi. `a` butun holda (masalan `{a:?}` yoki `a` o'zi bilan) ishlatilmaydi, ammo ko'chirilmagan maydonlarga murojaat ruxsat etiladi."
   - q: "`fn into_report(self) -> String` metodi bor. `let r = tank.into_report();` dan keyin `tank.level_l` o'qilsa nima bo'ladi?"
     options:
-      - "E0382: `self` bilan metod qiymatga egalik oladi, `tank` ko'chirilgan"
-      - "Ishlaydi: `self` faqat nomni bildiradi, qiymat joyida qoladi"
-      - "E0596: `tank` mutable emas"
-      - "Ishlaydi, chunki `f64` maydonlari Copy"
+      - "E0382: `self` olgan metod `tank`ni ko'chirib olgan"
+      - "Ishlaydi: `self` faqat nom, qiymat joyida qoladi"
+      - "E0596: metoddan keyin o'qish uchun `tank` mut emas"
+      - "Ishlaydi: `level_l` `f64`, ya'ni Copy bo'lgani uchun"
     answer: 0
     explain: "Receiver `self` (qiymat bo'yicha) bo'lsa, chaqiruv `tank`ni metodga ko'chiradi. Compiler xatosi `takes ownership of the receiver self` deb aniq aytadi. Maydonlar Copy bo'lishi `tank` ko'chirilgan faktini o'zgartirmaydi."
   - q: "Qaysi metod imzosi `FuelTank` ichidagi darajani o'zgartirishga ruxsat beradi, lekin chaqiruvdan keyin tank'dan foydalanishda davom etish mumkin?"
@@ -46,10 +46,10 @@ quiz:
     explain: "`&mut self` vaqtinchalik mutable borrow beradi: o'zgartirish mumkin, chaqiruv tugagach tank egasida qoladi. `&self` bilan `self.level_l += x` kompilyatsiya bo'lmaydi, `self` va `mut self` esa qiymatni ko'chirib oladi."
   - q: "`Trip::new(1).driver(\"Ali\")` zanjirida `driver` imzosi `fn driver(mut self, name: &str) -> Self`. Bu yerda `mut self` nimani anglatadi?"
     options:
-      - "Metod `&mut self` kabi ishlaydi va chaqiruvchi qiymatni saqlab qoladi"
-      - "Metod `Trip` qiymatini egalik bilan oladi va uni metod ichida o'zgartirish mumkin; keyin o'zgargan qiymat qaytariladi"
-      - "Maydonlar avtomatik Copy bo'ladi"
-      - "Bu sintaksis noto'g'ri, `self` yonida `mut` yozib bo'lmaydi"
+      - "Metod `&mut self` kabi ishlaydi va chaqiruvchi o'zining qiymatini saqlab qoladi"
+      - "Metod `Trip`ni egalik bilan oladi va ichkarida o'zgartirib qaytara oladi"
+      - "Metod `Trip` nusxasini oladi, chunki `mut` barcha maydonlarni Copy qilib beradi"
+      - "Metod `Trip`ni qarz oladi, `mut` esa faqat `Self` qaytarilishini bildiradi"
     answer: 1
     explain: "`mut self` - qiymat bo'yicha olingan `self` parametrini mutable binding qiladi, xuddi `fn f(mut x: i32)` kabi. Qiymat ko'chadi, o'zgartiriladi va `Self` sifatida qaytariladi: builder zanjirining asosi."
   - q: "`Trip::label(&a)` va `a.label()` (bu yerda `fn label(&self) -> String`) orasida farq bormi?"

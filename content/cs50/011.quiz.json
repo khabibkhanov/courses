@@ -10,10 +10,10 @@
     {
       "q": "Nega C da massiv indeksi 0 dan boshlanadi?",
       "options": [
-        "Indeks - massiv boshidan elementlar sonida o'lchangan siljish; birinchi element boshidan 0 element uzoqda",
-        "Kompilyator 1-elementni ichki maqsadlar uchun saqlaydi",
-        "Bu faqat an'ana, xotiradagi joylashuvga aloqasi yo'q",
-        "0-element massiv uzunligini saqlaydi"
+        "Indeks massiv boshidan elementlarda o'lchangan siljishdir",
+        "Kompilyator 1-indeksdagi elementni ichki maqsadlarga saqlab qo'yadi",
+        "Bu tarixiy an'ana xolos, xotiradagi joylashuvga aloqasi yo'q",
+        "Indeks 0 dagi yashirin katakda massivning uzunligi saqlanadi"
       ],
       "answer": 0,
       "why": "Formula base + i x sizeof(element): i = 0 da massiv boshi. 1 dan boshlansa, har murojaatda qo'shimcha ayirish kerak bo'lardi."
@@ -50,10 +50,10 @@
     {
       "q": "`int grid[3][4]` da `grid[0][4]` yozildi. Oddiy kompilyatsiyada bu ko'pincha qaysi elementning joyiga tushadi va nega?",
       "options": [
-        "`grid[0][0]`: indeks aylanib boshiga qaytadi",
-        "Hech qayerga: kompilyator bunday indeksni har doim rad etadi",
-        "`grid[4][0]`: indekslar almashadi",
-        "`grid[1][0]`: row-major tartibda 0-qator oxiridan keyin darhol 1-qator boshlanadi"
+        "`grid[0][0]` ga: indeks 4 qator ichida aylanib, qator boshiga qaytadi",
+        "Hech qayerga: kompilyator qator chegarasidan chiqqan indeksni rad etadi",
+        "`grid[2][0]` ga: column-major tartibda har ustundan keyin sakrab o'tiladi",
+        "`grid[1][0]` ga: row-major da 0-qatordan keyin darhol 1-qator boshlanadi"
       ],
       "answer": 3,
       "why": "Siljish (0 x 4 + 4) x 4 = 16 bayt - bu `grid[1][0]` ning siljishi. Shuning uchun bunday xato ko'pincha jim qoladi, garchi standart bo'yicha u chegaradan chiqish bo'lsa ham."
@@ -62,9 +62,9 @@
       "q": "Global `int limits[3]` ustida `for (int i = 0; i <= 3; i++)` sikli ishlaydi. Brauzer muhiti qanday xato beradi?",
       "options": [
         "stack-buffer-overflow",
-        "global-buffer-overflow, massivdan keyingi 4 baytni o'qishda",
-        "heap-buffer-overflow",
-        "Hech qanday: global massivlar tekshirilmaydi"
+        "global-buffer-overflow",
+        "heap-buffer-overflow xatosi",
+        "Xato yo'q: global massiv tekshirilmaydi"
       ],
       "answer": 1,
       "why": "Massiv funksiyadan tashqarida e'lon qilingan, shuning uchun global. i = 3 da 3 x 4 = 12-bayt - massiv (0-11) tugagan joy."
@@ -72,10 +72,10 @@
     {
       "q": "Haroratlar orasida eng kattasini topish funksiyasida `int max = 0;` bilan boshlash qachon xato natija beradi?",
       "options": [
-        "Massivda 0 bo'lsa",
-        "Massiv juda katta bo'lsa",
-        "Barcha haroratlar manfiy bo'lsa: javob 0 chiqadi, u massivda yo'q",
-        "Hech qachon, 0 xavfsiz boshlang'ich qiymat"
+        "Massivdagi haroratlar orasida aynan 0 qiymati ham bor bo'lganda",
+        "Massiv juda katta bo'lib, max ko'p marta yangilanishi kerak bo'lganda",
+        "Barcha haroratlar manfiy bo'lib, javob massivda yo'q 0 chiqqanda",
+        "Hech qachon, chunki 0 har qanday massiv uchun xavfsiz boshlanish"
       ],
       "answer": 2,
       "why": "Agar hamma qiymat 0 dan kichik bo'lsa, hech biri max ni yangilamaydi. Boshlang'ich qiymatni massivning o'zidan (`values[0]`) olish kerak."

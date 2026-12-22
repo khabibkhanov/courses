@@ -15,10 +15,10 @@
     {
       "q": "Node.js frontend JSON da id: 9007199254740993 ni oldi. Qanday natija bo'ladi?",
       "options": [
-        "To'g'ri o'qiladi",
-        "JSON.parse xato beradi",
-        "Qiymat jimgina 9007199254740992 ga yaxlitlanadi, chunki 2^53 dan katta butun son double da aniq ifodalanmaydi",
-        "Avtomatik BigInt ga aylanadi"
+        "9007199254740993 aynan o'qiladi, chunki JSON raqamida hajm cheklovi yo'q",
+        "JSON.parse xato tashlaydi, chunki son MAX_SAFE_INTEGER dan katta",
+        "Qiymat jimgina 9007199254740992 ga yaxlitlanadi (2^53 dan katta)",
+        "JSON.parse katta sonni aniqlab, uni avtomatik ravishda BigInt qiladi"
       ],
       "answer": 2,
       "why": "JavaScript raqamlari IEEE 754 double; MAX_SAFE_INTEGER = 2^53 - 1. 64 bitli ID larni satr sifatida yuborish kerak."
@@ -32,10 +32,10 @@
     {
       "q": "Protobuf da harorat maydoni int32 bilan e'lon qilingan va ko'pincha -5 kabi qiymatlar oladi. Muammo nima?",
       "options": [
-        "Manfiy son yozib bo'lmaydi",
-        "int32 manfiy sonni two's complement varint sifatida yozadi va u 10 bayt oladi; sint32 (ZigZag) 1 bayt oladi",
-        "int32 faqat 4 bayt oladi, muammo yo'q",
-        "Manfiy son JSON ga o'tkazilmaydi"
+        "int32 manfiy sonni saqlay olmaydi, -5 qiymati musbat songa aylanib qoladi",
+        "Manfiy int32 10 baytli varint bo'ladi; sint32 (ZigZag) 1 bayt oladi",
+        "int32 qiymatidan qat'i nazar doim 4 bayt oladi, shuning uchun muammo yo'q",
+        "int32 dagi manfiy son JSON ga o'tkazilganda o'z ishorasini yo'qotib qo'yadi"
       ],
       "answer": 1,
       "why": "ZigZag manfiy n ni 2|n|-1 ga aylantiradi: -5 -> 9, bitta bayt."
@@ -43,10 +43,10 @@
     {
       "q": "Protobuf xabaridan 'old_fuel' (field 7) o'chirildi. Keyinroq boshqa dasturchi yangi 'driver_score' maydoniga 7 raqamini berdi. Nima bo'ladi?",
       "options": [
-        "Hech narsa, raqamlar faqat kod uchun",
-        "Eski ma'lumotdagi old_fuel qiymatlari driver_score sifatida noto'g'ri talqin qilinadi; o'chirilgan raqamlarni reserved qilish kerak edi",
-        "Kompilyator har doim xato beradi",
-        "Faqat JSON mapping buziladi"
+        "Hech narsa bo'lmaydi: field raqamlari faqat generatsiya qilingan kod uchun kerak",
+        "Eski old_fuel qiymatlari driver_score deb o'qiladi: 7 reserved bo'lishi kerak edi",
+        "Kompilyator oldingi versiyalarda band bo'lgan raqamni ko'rib, har doim xato beradi",
+        "Binar format to'g'ri o'qiladi, faqat maydon nomiga tayanadigan JSON mapping buziladi"
       ],
       "answer": 1,
       "why": "Simda faqat raqam bor. Raqamni qayta ishlatish eski yozuvlarni yangi ma'noda o'qishga olib keladi."
@@ -54,10 +54,10 @@
     {
       "q": "Avro da reader sxemasiga 'confidence' maydoni default siz qo'shildi. Eski (bu maydonsiz yozilgan) ma'lumotni o'qishda nima bo'ladi?",
       "options": [
-        "Maydon null bo'ladi",
-        "Maydon 0 bo'ladi",
-        "Schema resolution xato beradi, chunki reader da bor, writer da yo'q maydonning default i yo'q",
-        "Maydon e'tiborsiz qoldiriladi"
+        "Maydon null bo'ladi, chunki Avro da har bir yangi maydon nullable sanaladi",
+        "Maydon 0 bo'ladi, chunki default yo'q joyda tipning nol qiymati olinadi",
+        "Schema resolution xato beradi: writer da yo'q maydonga default shart edi",
+        "Maydon e'tiborsiz qoldiriladi va yozuv qolgan maydonlar bilan o'qiladi"
       ],
       "answer": 2,
       "why": "Avro spetsifikatsiyasi: reader dagi maydon writer da yo'q bo'lsa default ishlatiladi; default bo'lmasa xato."
@@ -65,10 +65,10 @@
     {
       "q": "Nega Avro ma'lumotni writer sxemasisiz o'qib bo'lmaydi, Protobuf ni esa qisman o'qish mumkin?",
       "options": [
-        "Avro shifrlangan",
-        "Avro binar kodlashda tag ham, maydon nomi ham, tip ma'lumoti ham yo'q - faqat qiymatlar ketma-ketligi; Protobuf da har bir qiymat oldida tag va wire type bor",
-        "Protobuf matnli format",
-        "Avro siqilgan"
+        "Avro fayllari standart holatda shifrlanadi va kaliti writer sxemasida saqlanadi",
+        "Avro da tag ham, nom ham, tip ham yo'q; Protobuf da tag va wire type bor",
+        "Protobuf matnli format bo'lib, maydon nomlari har bir xabar ichida yozib boriladi",
+        "Avro xabarlari siqilgan bo'lib, writer sxemasi ochish lug'ati vazifasini bajaradi"
       ],
       "answer": 1,
       "why": "Shuning uchun Avro eng ixcham, lekin writer sxemasini (fayl boshida, fingerprint yoki registry orqali) doim saqlash kerak."
@@ -87,10 +87,10 @@
     {
       "q": "Confluent schema registry bilan har bir Avro xabariga qancha overhead qo'shiladi?",
       "options": [
-        "Butun sxema JSON ko'rinishida",
+        "To'liq writer sxemasi JSON ko'rinishida har xabarga qo'shiladi",
         "5 bayt: 1 bayt magic byte va 4 bayt schema ID",
-        "8 bayt CRC-64 fingerprint",
-        "Hech qanday"
+        "10 bayt: 2 bayt marker va 8 bayt CRC-64 fingerprint",
+        "0 bayt: schema ID topic konfiguratsiyasida saqlanadi"
       ],
       "answer": 1,
       "why": "Consumer schema ID bo'yicha writer sxemasini registry dan olib cache laydi. 8 baytlik fingerprint Avro single-object encoding ga tegishli."
@@ -98,10 +98,10 @@
     {
       "q": "proto3 da implicit (optional siz) 'engine_temp' maydoni. Treker datchigi yo'q va maydonni yubormadi. Consumer nima ko'radi?",
       "options": [
-        "null",
-        "0 - va uni 'harorat 0 daraja' dan ajratib bo'lmaydi",
-        "Xato",
-        "Oxirgi ma'lum qiymat"
+        "null: proto3 yuborilmagan maydonni bo'sh qiymat deb ko'rsatadi",
+        "0: uni haqiqiy 'harorat 0 daraja' dan ajratib bo'lmaydi",
+        "Parsing xatosi: e'lon qilingan maydon xabarda topilmagan",
+        "Oxirgi ma'lum qiymat: oldingi xabardagi harorat qoladi"
       ],
       "answer": 1,
       "why": "Implicit maydon standart qiymatda simga yozilmaydi va yo'q bo'lsa standart qiymat qaytariladi. Farq kerak bo'lsa optional (explicit presence) ishlatiladi."

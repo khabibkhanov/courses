@@ -1,0 +1,95 @@
+- term: netfilter
+  aliases: []
+  uz: "Linux kernel'ning paket yo'lidagi hook'lar to'plami (prerouting, input, forward, output, postrouting). Firewall, NAT va conntrack shu nuqtalarga ulangan funksiyalar sifatida ishlaydi."
+  course: networking
+  lesson: 95
+- term: nftables
+  aliases: [nft]
+  uz: "Netfilter hook'lariga qoida ulaydigan zamonaviy kernel quyi tizimi va `nft` buyrug'i. Qoidalar jadval (table), chain va rule ierarxiyasida yoziladi va eski iptables o'rnini bosadi."
+  course: networking
+  lesson: 95
+- term: hook
+  aliases: [hook'lar, hook'i, hook'ga]
+  uz: "Kernel paket yo'lidagi qayd etilgan nuqta: paket shu joyga yetganda ulangan funksiyalar (qoidalar zanjirlari) chaqiriladi. Netfilter'da beshta hook bor."
+  course: networking
+  lesson: 95
+- term: base chain
+  aliases: [base chain'lar, base chain'ning]
+  uz: "nftables'da netfilter hook'iga ulangan chain. U type, hook, priority va policy bilan e'lon qilinadi; boshqa chain'lar esa faqat jump yoki goto bilan chaqiriladi."
+  course: networking
+  lesson: 95
+- term: conntrack
+  aliases: [conntrack'ning, conntrack'da, conntrack'dan]
+  uz: "Kernel'ning ulanishlarni kuzatish quyi tizimi: har flow uchun original va reply tuple saqlaydi, paketga ct state beradi. NAT va stateful firewall shu yozuvlarga tayanadi."
+  course: networking
+  lesson: 95
+- term: ct state
+  aliases: []
+  uz: "Paketning conntrack bo'yicha holati: new, established, related, invalid yoki untracked. nft qoidalari shu holat bo'yicha ruxsat yoki taqiq beradi."
+  course: networking
+  lesson: 95
+- term: tuple
+  aliases: [tuple'lar, tuple'i, original tuple, reply tuple]
+  uz: "Flow'ni aniqlovchi beshlik: protokol, manba IP va port, manzil IP va port. Conntrack yozuvida original tuple (so'rov yo'nalishi) va reply tuple (javob qanday ko'rinishi kutiladi) saqlanadi."
+  course: networking
+  lesson: 95
+- term: DNAT
+  aliases: [destination NAT]
+  uz: "Paketning manzil IP va portini almashtirish, odatda prerouting'da. Port publish va Kubernetes Service shu mexanizm bilan paketni backend'ga yo'naltiradi."
+  course: networking
+  lesson: 95
+- term: masquerade
+  aliases: [masquerade'siz, masquerade'dan]
+  uz: "Chiqayotgan paketning manba manzilini chiqish interfeysining joriy manziliga avtomatik almashtiradigan SNAT turi. Private manzilli container yoki pod tashqi tarmoqqa shu bilan chiqadi."
+  course: networking
+  lesson: 95
+- term: network namespace
+  aliases: [network namespace'i, network namespace'ning, network namespace'lar, namespace, namespace'i, namespace'ga, namespace'da, namespace'lar]
+  uz: "Kernel'ning tarmoq resurslarini jarayonlar guruhi uchun alohida qiladigan mexanizmi: alohida interfeyslar, routing jadvali, firewall qoidalari va port raqamlari. Container shu bilan izolyatsiya qilinadi."
+  course: networking
+  lesson: 96
+- term: veth
+  aliases: [veth juftligi]
+  uz: "Virtual Ethernet juftligi: bir uchiga yozilgan frame ikkinchi uchidan chiqadi. Uning uchlari turli namespace'larda turishi mumkin, shu tufayli container host bilan bog'lanadi."
+  course: networking
+  lesson: 96
+- term: bridge
+  aliases: [bridge'ga, bridge'ning, bridge'dagi, bridge'da]
+  uz: "Linux'dagi virtual switch: port'lariga ulangan interfeyslar orasida frame'larni MAC jadvali bo'yicha uzatadi. Container'larning host-tomon veth uchlari odatda bitta bridge'ga ulanadi."
+  course: networking
+  lesson: 96
+- term: br_netfilter
+  aliases: [bridge-nf-call-iptables]
+  uz: "Bridge'dan o'tayotgan IP paketlarni netfilter hook'lariga ham ko'rsatadigan kernel moduli. net.bridge.bridge-nf-call-iptables=1 bo'lsa, bridge trafigi host firewall'iga va conntrack'ka tushadi."
+  course: networking
+  lesson: 96
+- term: CNI
+  aliases: [Container Network Interface, CNI plugin]
+  uz: "Container runtime va tarmoq plugin'lari orasidagi shartnoma: runtime plugin'ni CNI_COMMAND (ADD, DEL va boshqalar) bilan chaqiradi, konfiguratsiya stdin'da, natija stdout'da JSON bo'ladi. Plugin pod'ning interfeysini yaratadi."
+  course: networking
+  lesson: 97
+- term: ClusterIP
+  aliases: []
+  uz: "Kubernetes Service'ning virtual IP'si. U hech bir interfeysda yo'q: faqat node'dagi netfilter qoidasi shu manzilga kelgan paketni backend pod'ga DNAT qiladi."
+  course: networking
+  lesson: 97
+- term: kube-proxy
+  aliases: []
+  uz: "Har node'da ishlaydigan jarayon: Service va EndpointSlice o'zgarishlarini kuzatib, node'ning paket filtrini (iptables, ipvs yoki nftables rejimida) dasturlaydi. Paketlarni o'zi uzatmaydi."
+  course: networking
+  lesson: 97
+- term: EndpointSlice
+  aliases: [EndpointSlice'lar, EndpointSlice'larni]
+  uz: "Kubernetes obyekti: Service'ni hozir qaysi pod manzillari va portlari qo'llab-quvvatlashini saqlaydi. Service proxy qoidalarni shu ro'yxatdan quradi."
+  course: networking
+  lesson: 97
+- term: eBPF
+  aliases: [BPF]
+  uz: "Kernel'ga yuklanadigan kichik dasturlar: kernel ularni yuklashdan oldin tekshiradi, dasturlar map'lar va helper funksiyalardan foydalanadi. Tarmoqda interfeysga (XDP, tc) biriktirilib paketni qayta ishlaydi."
+  course: networking
+  lesson: 97
+- term: hairpin
+  aliases: [hairpin'da]
+  uz: "Pod o'zining Service'iga ulanib, DNAT uni o'ziga qaytarish holati: manba va manzil bir xil pod bo'ladi. Bunday oqim uchun node'da masquerade kerak."
+  course: networking
+  lesson: 97

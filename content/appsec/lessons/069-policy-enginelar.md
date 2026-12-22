@@ -26,26 +26,26 @@ sources:
 quiz:
   - q: "Servis har so'rovda PDP'ga HTTP chaqiruv yuboradi. PDP vaqtincha javob bermay qoldi (timeout). Cheat sheet tavsiyasiga ko'ra PEP nima qilishi kerak?"
     options:
-      - "Himoyalangan operatsiyani rad etishi: PDP xato va timeout'lari rad etishga sozlanadi"
-      - "Foydalanuvchi tajribasini saqlash uchun ruxsat berishi"
-      - "Oxirgi muvaffaqiyatli qarorni abadiy keshdan ishlatishi"
-      - "Faqat log yozib, so'rovni o'tkazib yuborishi"
+      - "Himoyalangan operatsiyani rad etishi kerak (fail-closed)"
+      - "Xizmat uzilmasligi uchun operatsiyaga ruxsat berishi"
+      - "Oxirgi muvaffaqiyatli qarorni keshdan cheksiz ishlatishi"
+      - "Log yozib, so'rovni keyin tekshirish uchun o'tkazishi"
     answer: 0
     explain: "Cheat sheet PDP xato va timeout'larini himoyalangan operatsiyani rad etishga sozlashni, xatoda ruxsat berish esa nazoratni chetlab o'tish ekanini aytadi. Cheksiz kesh revocation'ni buzadi; log yozib o'tkazish fail-open."
   - q: "Jamoa 'authorization endi OPA'da, servislar uni chaqiradi, shuning uchun servislarda tekshiruv kerak emas' dedi. Bu fikr nimada xato?"
     options:
-      - "OPA faqat Kubernetes uchun ishlaydi"
-      - "Qarorni PDP hisoblaydi, lekin uni majburlash (PEP) har servisning mas'uliyati bo'lib qoladi; qaror olinmasa yoki yaroqsiz bo'lsa rad etilishi kerak"
-      - "Siyosat kod sifatida yozilmaydi"
-      - "OPA har qaror uchun yangi tenant yaratadi"
+      - "OPA faqat Kubernetes admission uchun ishlaydi, oddiy servislar so'roviga qaror bera olmaydi"
+      - "Qarorni PDP hisoblaydi, majburlash (PEP) esa har servisning vazifasi bo'lib qoladi"
+      - "OPA'da siyosat kod sifatida yozilmaydi, shuning uchun qoidalar servisda takrorlanishi shart"
+      - "OPA so'rovlarni o'zi to'sadi, servis faqat rad javobi kelgan holatni log qilishi kifoya"
     answer: 1
     explain: "Cheat sheet: baholashni majburlashdan ajratish PEP'ning natijani majburlash mas'uliyatini boshqa joyga o'tkazmaydi. Servis qarorni resurs ochilishidan oldin qo'llashi shart."
   - q: "Revocation misoli: foydalanuvchi tenant a'zoligidan chiqarildi, lekin policy qarori mahalliy PDP'dagi eski ma'lumotga tayanib ruxsat berdi. Qaysi dizayn qarori bu xavfni ko'paytirgan?"
     options:
-      - "Siyosat Rego tilida yozilgani"
-      - "Qarorlar JSON'da qaytgani"
-      - "Atributlarni PDP'ga replikatsiya qilingan, yangilanish kechikishi chegaralanmagan va o'lchanmagan holatda saqlash"
-      - "PDP bir nechta servisga xizmat qilgani"
+      - "Siyosatning Rego tilida yozilgani: deklarativ til a'zolik o'zgarishini ifodalay olmaydi"
+      - "Qarorlarning JSON'da qaytgani: PEP eski javob formatini yangisidan ajrata olmaydi"
+      - "Atributlarni yangilanish kechikishi chegaralanmagan holda PDP'ga replikatsiya qilish"
+      - "Bitta PDP bir nechta servisga xizmat qilgani: servislar qarorlari o'zaro aralashadi"
     answer: 2
     explain: "Cheat sheet replikatsiya qilingan ma'lumot revocation kechikishini yaratishini va lokal mavjudlik yangilikni kafolatlamasligini aytadi. Favqulodda cheklov uchun kechikish chegarasi o'lchanishi va bajarilmasa operatsiya rad etilishi kerak."
   - q: "Ro'yxat endpoint'ida 10 000 ta safar bor, foydalanuvchi ulardan 40 tasini ko'rishi mumkin. Qaysi usul cheat sheet'dagi variantlardan emas?"
@@ -58,18 +58,18 @@ quiz:
     explain: "Birinchi uchtasi cheat sheet'dagi usullar. Frontendda filtrlash ma'lumotni mijozga yuboradi, ya'ni ruxsatsiz oshkor qilish: mijoz tomoni nazorat emas."
   - q: "PEP batch so'rovida 3 ta tekshiruv yubordi, PDP faqat 2 tasiga javob qaytardi. Uchinchisi uchun nima qilinadi?"
     options:
-      - "Birinchi ikkitasining natijasi uchinchisiga ham tatbiq qilinadi"
-      - "Ruxsat beriladi, chunki rad javobi kelmadi"
-      - "Rad etiladi: javobi yo'q, yaroqsiz yoki xato element rad etiladi, bir elementning ruxsati butun batchga o'tkazilmaydi"
-      - "So'rov takrorlanadi va birinchi javob olinguncha ruxsat beriladi"
+      - "Birinchi ikki javob ruxsat bo'lsa, ularning natijasi uchinchi tekshiruvga ham o'tkaziladi"
+      - "Ruxsat beriladi: PDP rad javobini qaytarmadi, demak taqiqlovchi siyosat topilmagan"
+      - "Rad etiladi: javobsiz element ruxsat olmaydi, boshqalarniki unga o'tmaydi"
+      - "So'rov takrorlanadi va javob kelguncha uchinchi operatsiyaga vaqtincha ruxsat beriladi"
     answer: 2
     explain: "Cheat sheet batch javoblarni so'rovlar bilan moslashtirishni, javobi yo'q, yaroqsiz yoki xatoli elementni rad etishni va bitta element ruxsatini butun batchga tatbiq qilmaslikni aytadi."
   - q: "ASVS 5.0.0 8.1.2 talabi authorization hujjatida nimani talab qiladi?"
     options:
-      - "Maydon darajasidagi (o'qish va yozish) cheklov qoidalarini consumer ruxsatlari va resurs atributlari bo'yicha"
-      - "Faqat parol siyosatini"
-      - "Faqat tarmoq diagrammasini"
-      - "Faqat rol ro'yxatini"
+      - "Maydon darajasidagi o'qish va yozish qoidalari"
+      - "Parol siyosati, MFA turlari va sessiya muddati qoidalari"
+      - "Tarmoq diagrammasi va PEP bilan PDP joylashgan zonalar"
+      - "Rollar ro'yxati va har bir rolga biriktirilgan xodimlar"
     answer: 0
     explain: "ASVS 8.1.2: authorization hujjati maydon darajasidagi (o'qish va yozish) cheklash qoidalarini consumer ruxsatlari va resurs atributlari asosida belgilashi kerak; bu qoidalar obyektning holatiga ham bog'liq bo'lishi mumkin."
 task:

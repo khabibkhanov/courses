@@ -16,50 +16,50 @@ sources:
 quiz:
   - q: "Nygard ADR'ida \"Consequences\" bo'limiga nima yoziladi?"
     options:
-      - "Faqat qarorning ijobiy natijalari"
-      - "Qarorni amalga oshirish rejasi"
-      - "Qaror qo'llangandan keyingi holat: ijobiy, salbiy va neytral oqibatlarning hammasi"
-      - "Qarorni kim qabul qilgani"
+      - "Qarorning ijobiy natijalari: nega aynan shu yechim yaxshi ekanini isbotlash uchun"
+      - "Qarorni amalga oshirish rejasi: vazifalar, muddatlar va mas'ul kishilar ro'yxati"
+      - "Qarordan keyingi holat: ijobiy, salbiy va neytral oqibatlarning hammasi"
+      - "Qarorni kim va qaysi yig'ilishda qabul qilgani, kim qarshi ovoz bergani"
     answer: 2
     explain: "Nygard Consequences bo'limida qarordan keyin yuzaga keladigan kontekstni, faqat ijobiy emas, barcha oqibatlarni yozishni so'raydi. Salbiy oqibatlarni yozish kelajakdagi o'quvchiga trade-off'ni ko'rsatadi."
   - q: "Qabul qilingan ADR keyinroq bekor qilinsa nima qilish kerak?"
     options:
-      - "Eski ADR'ni o'chirish"
-      - "Eski ADR'ni tahrirlab, yangi qarorni yozish"
-      - "Hech narsa qilmaslik"
-      - "Eski ADR'ni saqlash va uni \"superseded\" deb belgilab, yangi ADR'ga havola berish"
+      - "Eski ADR'ni o'chirish: bekor qilingan qaror jamoani chalg'itib yurmasin"
+      - "Eski ADR matnini tahrirlab, uning o'rniga yangi qarorni yozib qo'yish"
+      - "Hech narsa qilmaslik: yangi qaror git tarixida baribir ko'rinib turadi"
+      - "Uni saqlab, \"superseded\" deb belgilash va yangi ADR'ga havola berish"
     answer: 3
     explain: "Nygard eski ADR'ni saqlashni va superseded deb belgilashni aytadi: jamoa bir vaqtlar nima qaror qilgani va nega - bu baribir qimmatli ma'lumot. ADR raqamlari qayta ishlatilmaydi."
   - q: "Conventional Commits bo'yicha qaysi commit SemVer MAJOR versiyani anglatadi?"
     options:
       - "`feat(billing): add PDF export`"
-      - "`feat(api)!: remove v1 vehicle endpoints`"
-      - "`fix: correct fuel rounding`"
-      - "`chore: update deps`"
+      - "`feat(api)!: drop v1 endpoints`"
+      - "`fix(fuel): correct fuel rounding`"
+      - "`chore(deps): update all packages`"
     answer: 1
     explain: "`!` belgisi yoki `BREAKING CHANGE:` footer'i breaking change'ni bildiradi va u MAJOR'ga mos keladi. `feat` - MINOR, `fix` - PATCH. `chore` kabi boshqa turlar spetsifikatsiyada majburiy emas va o'zi SemVer'ga ta'sir qilmaydi."
   - q: "Quyidagi commit xabarlaridan qaysi biri eng foydali?"
     options:
-      - "`fix(fuel): ignore DUT readings during refueling window\\n\\nDatchik quyish paytida 2-3 daqiqa noto'g'ri qiymat beradi va bu soxta to'kish ogohlantirishlarini keltirib chiqargan. Closes FLEET-388`"
-      - "`fixed bug`"
-      - "`update fuel.service.ts`"
-      - "`WIP`"
+      - "`fix(fuel): ignore readings during refueling window\\n\\nDatchik quyishda noto'g'ri qiymat berib, soxta to'kish signali chiqardi. Closes FLEET-388`"
+      - "`fixed bug in fuel module\\n\\nNow everything works as expected, I checked it carefully on my laptop, so please merge and deploy it today`"
+      - "`update fuel.service.ts\\n\\nChanged some conditions in fuel.service.ts and updated the tests in fuel.service.spec.ts to match the new conditions`"
+      - "`WIP fuel changes\\n\\nStill testing this, will clean up the commit and write a proper description some time before the next release`"
     answer: 0
     explain: "Yaxshi commit xabari nima o'zgarganini qisqa sarlavhada va nega o'zgarganini body'da aytadi. Fayl nomi diff'dan ko'rinadi, \"fixed bug\" esa hech narsa demaydi. Footer'dagi tiket havolasi kontekstni bog'laydi."
   - q: "Qaysi ma'lumot README'ga emas, ADR'ga tegishli?"
     options:
-      - "Loyihani lokal ishga tushirish buyruqlari"
-      - "Kerakli muhit o'zgaruvchilari ro'yxati"
-      - "Nega PostgreSQL o'rniga TimescaleDB tanlangani va qanday alternativalar ko'rib chiqilgani"
-      - "Testlarni ishga tushirish buyrug'i"
+      - "Loyihani lokal ishga tushirish buyruqlari va Docker orqali bazani ko'tarish tartibi"
+      - "Kerakli muhit o'zgaruvchilari ro'yxati va ularning har biri uchun namunaviy qiymatlar"
+      - "Nega PostgreSQL emas, TimescaleDB tanlangani va qanday alternativalar ko'rib chiqilgani"
+      - "Testlarni ishga tushirish buyruqlari va coverage hisobotini lokal ochish tartibi"
     answer: 2
     explain: "README - \"qanday\" haqida: ishga tushirish, sozlash, test. ADR - \"nega\" haqida: arxitektura qarorining konteksti, alternativalari va oqibatlari. README'da ADR'larga havola bo'lishi mumkin."
   - q: "Pragmatic Programmer'ning DRY tamoyili hujjatlarga qanday qo'llanadi?"
     options:
-      - "Hujjat yozmaslik kerak"
-      - "Har bir bilim bitta, ishonchli joyda bo'lishi kerak: masalan, API tavsifi koddan generatsiya qilinadi, README'da qo'lda takrorlanmaydi"
-      - "README va kodda bir xil ma'lumot bo'lishi kerak"
-      - "Barcha hujjat bitta faylda bo'lishi kerak"
+      - "Hujjat yozmaslik kerak: har qanday hujjat koddagi bilimning ortiqcha takrori bo'ladi"
+      - "Har bir bilim bitta joyda tursin: masalan, API tavsifi koddan yaratilsin"
+      - "README va kod kommentlarida bir xil ma'lumot takrorlansin, shunda u hech yo'qolmaydi"
+      - "Barcha hujjatlar bitta katta faylda jamlansin, shunda qidirish ancha oson bo'ladi"
     answer: 1
     explain: "DRY kod takrori emas, bilim takrori haqida. Agar API endpoint'lari ham OpenAPI'da, ham README'da qo'lda yozilgan bo'lsa, ulardan biri albatta eskiradi. Bilimni bir joyda saqlab, qolgan ko'rinishlarni undan hosil qilish kerak."
 task:

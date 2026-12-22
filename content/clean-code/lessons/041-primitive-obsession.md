@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "Fowlerning fikricha, value object nima uchun immutable bo'lishi kerak?"
     options:
-      - "Chunki ikki joyda bir xil obyektga havola bo'lsa, biridagi o'zgarish ikkinchisini jimgina o'zgartiradi (aliasing bug)"
-      - "Chunki immutable obyektlar tezroq ishlaydi"
-      - "Chunki JavaScript buni talab qiladi"
-      - "Chunki aks holda JSON'ga aylantirib bo'lmaydi"
+      - "Ikki havoladan biridagi o'zgarish ikkinchisiga ham jimgina ta'sir qilib qoladi (aliasing)"
+      - "Immutable obyektlar tezroq ishlaydi, chunki engine ularni xotirada ko'chirib yurmaydi"
+      - "JavaScript `equals` metodi bor obyektlarning muzlatilgan (frozen) bo'lishini talab qiladi"
+      - "Aks holda obyektni JSON'ga aylantirib, API orqali to'g'ri uzatib bo'lmay qoladi"
     answer: 0
     explain: "Fowler sana misolini keltiradi: bir sanani ikki joyda ishlatib, birini o'zgartirsangiz ikkinchisi ham o'zgaradi. Value object'lar qiymat bo'yicha solishtiriladi va o'zgartirish o'rniga almashtiriladi, shuning uchun bu xato yo'qoladi."
   - q: "TypeScript'da `type VehicleId = string; type DriverId = string;` deb yozdik. `assign(driverId, vehicleId)` o'rniga `assign(vehicleId, driverId)` yozilsa nima bo'ladi?"
     options:
-      - "Kompilyator xato beradi"
-      - "Runtime'da TypeError chiqadi"
-      - "Hech narsa: type alias yangi tur yaratmaydi, ikkalasi ham `string`, xato jimgina o'tadi"
-      - "ESLint avtomatik tuzatadi"
+      - "Kompilyator xato beradi: `DriverId` va `VehicleId` ikkita alohida tip sanaladi"
+      - "Runtime'da TypeError chiqadi: argumentlar tipi chaqiruvda tekshiriladi"
+      - "Hech narsa: alias yangi tur emas, ikkalasi `string`, xato o'tib ketadi"
+      - "ESLint argumentlar tartibini alias nomiga qarab avtomatik tuzatib qo'yadi"
     answer: 2
     explain: "TypeScript structural typing ishlatadi va alias faqat nom beradi. Ikki xil ID'ni farqlash uchun brand kerak: `string & { readonly __brand: \"VehicleId\" }`."
   - q: "Branded type'ning asosiy cheklovi qaysi?"
     options:
-      - "U runtime'da qo'shimcha xotira sarflaydi"
-      - "U faqat number bilan ishlaydi"
-      - "U JSON'ga aylantirib bo'lmaydi"
-      - "U faqat kompilyatsiya vaqtida mavjud; qiymatni brand'ga aylantiradigan joy (smart constructor) tekshiruvni to'g'ri qilmasa yoki `as` bilan chetlab o'tilsa, kafolat yo'qoladi"
+      - "U runtime'da har bir qiymat uchun qo'shimcha o'ram obyekt va xotira sarflaydi"
+      - "U `number` asosida ishlaydi, `string` qiymatlarni esa brand bilan umuman belgilab bo'lmaydi"
+      - "U bilan belgilangan qiymatni `JSON.stringify` qilganda xato chiqadi, avval ochish kerak"
+      - "U kompilyatsiyada bor xolos: `as` bilan yoki yomon tekshiruv bilan kafolat yo'qoladi"
     answer: 3
     explain: "Brand runtime'da yo'q, u tip darajasidagi belgi. Uning qiymati to'liq yaratish joyidagi tekshiruvga bog'liq. Shuning uchun `as PlateNumber` ni faqat bitta funksiyada ishlatish va boshqa joylarda taqiqlash kerak."
   - q: "Qaysi holatda klass ko'rinishidagi value object branded primitivdan yaxshiroq?"
     options:
-      - "Qiymat bir nechta maydondan iborat va ular ustida xatti-harakat bor (masalan, Money: summa + valyuta, qo'shish, taqsimlash)"
-      - "Qiymat bitta string va faqat formati tekshiriladi"
-      - "Qiymat API javobida JSON sifatida yuboriladi"
-      - "Qiymat React state'da saqlanadi"
+      - "Qiymat bir nechta maydonli va xulqqa ega (masalan, Money)"
+      - "Qiymat bitta string bo'lib, uning formati tekshirilsa yetarli"
+      - "Qiymat API javobida oddiy JSON satri sifatida tez-tez yuboriladi"
+      - "Qiymat React state'da saqlanib, `===` bilan bevosita solishtiriladi"
     answer: 0
     explain: "Money kabi kompozit qiymatlar uchun xatti-harakat (valyutalarni aralashtirmaslik, yaxlitlash) markaziy. Bitta maydonli, faqat formati muhim bo'lgan qiymatlar uchun brand arzonroq va JSON/React bilan muammosiz ishlaydi."
   - q: "`class Money { constructor(readonly amount: number, readonly currency: string) {} }` bilan `[a, b].includes(new Money(100, \"UZS\"))` nima qaytaradi (a 100 UZS bo'lsa)?"
     options:
-      - "true, chunki maydonlar teng"
-      - "false, chunki `includes` referens bo'yicha solishtiradi va custom `equals` metodini bilmaydi"
-      - "TypeError"
-      - "TypeScript kompilyatsiya qilmaydi"
+      - "true, chunki ikkala obyektning maydonlari bir xil"
+      - "false: `includes` referensni solishtiradi, `equals`ni emas"
+      - "TypeError, chunki `Money` klassida `equals` metodi yo'q"
+      - "Kompilyatsiya xatosi: `includes` obyektlarni qabul qilmaydi"
     answer: 1
     explain: "Fowler aynan shu JS muammosini eslatadi: built-in'lar custom `equals`ni tanimaydi. Value object'larni solishtirish uchun `equals` metodini ochiq chaqirish yoki qiymatni primitivga (masalan, tiyinlardagi butun son) keltirish kerak."
   - q: "Pulni `number` (so'mda, kasr bilan) saqlashning asosiy xavfi nima?"
     options:
-      - "number juda kichik"
-      - "Binar suzuvchi nuqta kasrlarni aniq ifodalamaydi, valyuta va yaxlitlash qoidasi tipda yo'q, shuning uchun xatolar jimgina to'planadi"
-      - "number'ni bazaga yozib bo'lmaydi"
-      - "Xavf yo'q"
+      - "`number` diapazoni kichik: milliardlab so'mlik summalarda u darhol to'lib ketadi"
+      - "Kasrlar aniq saqlanmaydi, valyuta va yaxlitlash tipda yo'q: xatolar jim to'planadi"
+      - "`number` qiymatini bazaning `DECIMAL` ustuniga yozib bo'lmaydi, string'ga o'girish shart"
+      - "Jiddiy xavf yo'q: JavaScript `number` kasrli o'nlik qiymatlarni aniq saqlaydi"
     answer: 1
     explain: "`0.1 + 0.2 !== 0.3` muammosi va valyutaning yo'qligi - Primitive Obsession'ning klassik ko'rinishi. Odatiy yechim: eng kichik birlikda butun son (yoki bigint) va valyuta bilan Money value object."
 task:

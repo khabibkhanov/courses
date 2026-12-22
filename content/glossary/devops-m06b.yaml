@@ -1,0 +1,99 @@
+- term: informer
+  uz: "client-go komponenti: API server'dan list va watch orqali obyektlarni oladi, mahalliy keshda saqlaydi va o'zgarishlarni controller'ga event sifatida beradi."
+  course: devops
+  lesson: 48
+- term: Reflector
+  uz: "Informer ichidagi qism: API server'ga list va watch so'rovi yuborib, kelgan o'zgarishlarni DeltaFIFO navbatiga yozadi."
+  course: devops
+  lesson: 48
+- term: DeltaFIFO
+  uz: "Reflector yozgan o'zgarishlar navbati. Informer undan o'zgarishlarni olib mahalliy keshni yangilaydi va event handler'larni chaqiradi."
+  course: devops
+  lesson: 48
+- term: workqueue
+  aliases: [ish navbati]
+  uz: "Controller'ning navbati: faqat `namespace/name` kalitlarini saqlaydi, bir kalit navbatda ikki marta turmaydi va bir vaqtda faqat bitta worker uni ishlaydi."
+  course: devops
+  lesson: 48
+- term: edge-triggered
+  uz: "Faqat o'zgarish lahzasiga (event) javob beradigan model. Event yo'qolsa, tizim farqni sezmaydi; Kubernetes controller'lari buning o'rniga level-triggered ishlaydi."
+  course: devops
+  lesson: 48
+- term: expectations
+  aliases: [Expectations]
+  uz: "ReplicaSet controller'ning hisobi: u yaratgan yoki o'chirgan pod'lar haqida event hali kelmagan bo'lsa, ortiqcha pod yaratmaslik uchun kutadi."
+  course: devops
+  lesson: 48
+- term: garbage collector
+  aliases: [Garbage collector]
+  uz: "ownerReferences bo'yicha egasi yo'qolgan obyektlarni o'chiradigan controller. Background, foreground va orphan rejimlarida ishlaydi."
+  course: devops
+  lesson: 48
+- term: finalizer
+  aliases: [finalizers]
+  uz: "Obyekt metadata'sidagi yozuv: u bo'sh bo'lmaguncha obyekt o'chirilmaydi, faqat `deletionTimestamp` qo'yiladi. Tozalash tugagach controller yozuvni olib tashlaydi."
+  course: devops
+  lesson: 48
+- term: orphan
+  uz: "O'chirish rejimi: egasi o'chiriladi, qaram obyektlar (masalan pod'lar) qoladi va ownerReferences'dan ajraladi."
+  course: devops
+  lesson: 48
+- term: adoption
+  uz: "Controller'ning selector'ga mos, lekin egasi yo'q obyektni o'ziga olishi: u obyektga ownerReference yozadi."
+  course: devops
+  lesson: 48
+- term: pod
+  aliases: [Pod]
+  uz: "Kubernetes'dagi eng kichik joylashtiriladigan birlik: bitta tarmoq namespace'ini va hajmlarni bo'lishadigan bir yoki bir nechta konteyner."
+  course: devops
+  lesson: 49
+- term: pause konteyner
+  aliases: [pause sandbox]
+  uz: "Pod'ning tarmoq va IPC namespace'larini ushlab turadigan va hech nima qilmaydigan kichik konteyner. Boshqa konteynerlar shu namespace'larga qo'shiladi."
+  course: devops
+  lesson: 49
+- term: init konteyner
+  aliases: [init konteynerlar, init container]
+  uz: "Asosiy konteynerlardan oldin ketma-ket ishlab tugashi kerak bo'lgan konteyner. Biri xato bersa, pod ishga tushmaydi."
+  course: devops
+  lesson: 49
+- term: sidecar
+  aliases: [sidecar konteyner]
+  uz: "`restartPolicy: Always` bilan e'lon qilingan init konteyner: boshlanishi tartibi bor, lekin pod ishlab turguncha ishlab turadi va app konteynerlardan keyin to'xtatiladi."
+  course: devops
+  lesson: 49
+- term: shareProcessNamespace
+  uz: "Pod maydoni: yoqilsa, pod'dagi barcha konteynerlar bitta PID namespace'ni bo'lishadi va bir-birining jarayonlarini ko'radi."
+  course: devops
+  lesson: 49
+- term: pod phase
+  aliases: [phase]
+  uz: "Pod holatining qo'pol xulosasi: Pending, Running, Succeeded, Failed yoki Unknown. `kubectl get pods`dagi STATUS ustuni phase emas."
+  course: devops
+  lesson: 50
+- term: pod conditions
+  aliases: [Pod conditions, conditions]
+  uz: "Pod'ning bosqichlarini ko'rsatadigan belgilar: PodScheduled, Initialized, ContainersReady, Ready. Har biri True, False yoki Unknown."
+  course: devops
+  lesson: 50
+- term: restartPolicy
+  uz: "Pod maydoni: Always, OnFailure yoki Never. Konteyner tugaganda kubelet uni qayta ishga tushiradimi yoki yo'qmi shu belgilaydi."
+  course: devops
+  lesson: 50
+- term: CrashLoopBackOff
+  uz: "Konteyner qayta-qayta qulaganda kubelet qayta ishga tushirishni kechiktiradigan holat: kutish 10 soniyadan boshlab ikki baravar oshadi va 300 soniyada to'xtaydi."
+  course: devops
+  lesson: 50
+- term: namespace
+  aliases: [namespace'lar]
+  uz: "Klaster ichidagi nom doirasi: bir xil turdagi obyektlar nomi har bir namespace'da alohida bo'lishi mumkin. Bu xavfsizlik chegarasi emas."
+  course: devops
+  lesson: 51
+- term: kubeconfig
+  uz: "kubectl uchun sozlama fayli: clusters, users va contexts ro'yxati hamda `current-context`. `KUBECONFIG` o'zgaruvchisi bir nechta faylni birlashtiradi."
+  course: devops
+  lesson: 51
+- term: kubeconfig context
+  uz: "kubeconfig yozuvi: cluster, user va (ixtiyoriy) namespace uchligiga nom beradi. `kubectl --context` yoki `current-context` tanlaydi."
+  course: devops
+  lesson: 51

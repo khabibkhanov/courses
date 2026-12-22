@@ -4,10 +4,10 @@
     {
       "q": "Chaos eksperimentining to'g'ri birinchi qadami qaysi?",
       "options": [
-        "Tasodifiy serverni o'chirish",
-        "Tizimning normal xatti-harakatini ko'rsatadigan o'lchanadigan steady state ni aniqlash",
-        "Barcha alert'larni o'chirish",
-        "Production ga to'liq trafik bilan buzilish kiritish"
+        "Tasodifiy serverni o'chirib, tizim qanday reaksiya berishini kuzatish",
+        "Tizimning normal holatini ko'rsatadigan o'lchanadigan steady state ni aniqlash",
+        "Eksperiment shovqin bermasligi uchun barcha alert'larni vaqtincha o'chirish",
+        "Production ga to'liq trafik bilan birdan katta buzilish kiritib ko'rish"
       ],
       "answer": 1,
       "why": "Principles of Chaos Engineering: avval steady state, keyin gipoteza, keyin real buzilish va farqni qidirish."
@@ -15,10 +15,10 @@
     {
       "q": "Netflix Chaos Monkey nima uchun ish soatlarida ishlaydi?",
       "options": [
-        "Tunda trafik yo'q",
-        "Muhandislar kuzatib turgan paytda nosozlikdan o'rganish va avtomatik tiklanishni qurish uchun",
-        "AWS tunda instance o'chirishga ruxsat bermaydi",
-        "Bu tasodif"
+        "Tunda trafik yo'q, shuning uchun eksperimentdan ma'lumot yig'ib bo'lmaydi",
+        "Muhandislar kuzatib turganda nosozlikdan o'rganish va tiklanishni qurish uchun",
+        "AWS tungi soatlarda instance'larni tashqi vosita bilan o'chirishga ruxsat bermaydi",
+        "Ish soatlarida zararni maksimal qilib, tizimning chegarasini tezroq topish uchun"
       ],
       "answer": 1,
       "why": "Maqsad - zararni maksimal qilish emas, nazorat ostida o'rganish va zaifliklarni tuzatish."
@@ -37,10 +37,10 @@
     {
       "q": "Incident paytida Incident Commander ning asosiy vazifasi nima?",
       "options": [
-        "O'zi eng chuqur debugging qilish",
-        "Umumiy holatni ushlab turish, rollarni tayinlash, jonli incident hujjatini yuritish",
-        "Faqat mijozlar bilan gaplashish",
-        "Postmortem yozish"
+        "O'zi eng chuqur debugging qilib, tuzatishni production ga shaxsan chiqarish",
+        "Umumiy holatni ushlab turish, rollarni tayinlash, incident hujjatini yuritish",
+        "Mijozlar va rahbariyatga status yangilanishlarini shaxsan yozib turish",
+        "Incident davomida sabab tahlilini yig'ib, postmortem hujjatini yozib borish"
       ],
       "answer": 1,
       "why": "IC katta rasmni ko'radi va muvofiqlashtiradi; tizimni o'zgartirish ops lead da, tashqi aloqa communications lead da."
@@ -48,10 +48,10 @@
     {
       "q": "Deploy dan 15 daqiqa o'tib xatolar keskin oshdi, sabab hali noma'lum. Workbook tavsiyasiga ko'ra birinchi harakat qaysi?",
       "options": [
-        "Asl sababni topguncha hech narsa qilmaslik",
-        "Umumiy yumshatish: deploy ni rollback qilish, keyin sabab tahlili",
-        "Barcha serverlarni restart qilish",
-        "Postmortem yozishni boshlash"
+        "Asl sababni topguncha tizimga tegmaslik, chunki o'zgarish izlarni yo'qotadi",
+        "Umumiy yumshatish: deploy ni rollback qilish, sabab tahlili esa keyin",
+        "Barcha serverlarni restart qilish, chunki bu xato holatni har doim tozalaydi",
+        "Postmortem yozishni boshlash, toki sabab xotiradan o'chmasidan qayd etilsin"
       ],
       "answer": 1,
       "why": "Avval foydalanuvchi ta'sirini to'xtatish. Rollback sabab tushunilmasdan ham qo'llanadigan umumiy yumshatish."
@@ -59,10 +59,10 @@
     {
       "q": "Postmortem da qaysi formula blameless yondashuvga mos?",
       "options": [
-        "Muhandis noto'g'ri serverda buyruq bajardi",
-        "Primary va replika host'lari bir xil ko'rinardi va xavfli buyruq tasdiq so'ramadi",
-        "Jamoa ehtiyotkor emas edi",
-        "Kimdir testni o'tkazib yubordi"
+        "Muhandis e'tiborsizlik qilib noto'g'ri serverda xavfli buyruqni bajardi",
+        "Primary va replika host'lari bir xil ko'rinardi, buyruq tasdiq so'ramadi",
+        "Jamoa production bilan ishlashda yetarlicha ehtiyotkor va mas'uliyatli emas edi",
+        "Kimdir shoshilib, chiqarishdan oldin majburiy testni o'tkazib yubordi"
       ],
       "answer": 1,
       "why": "Blameless postmortem shaxsni emas, qarorni shakllantirgan tizim va jarayonni tasvirlaydi va tuzatadi."
@@ -70,10 +70,10 @@
     {
       "q": "Qaysi action item eng sifatli?",
       "options": [
-        "Monitoringni yaxshilash",
-        "Ehtiyotkorroq bo'lish",
-        "Ingest parser maksimal paket o'lchamini 64 KB bilan cheklaydi va undan kattasini rad etadi; integratsiya testi bilan, egasi: ingest jamoasi, muddat: 2 hafta",
-        "Ko'proq test yozish"
+        "Ingest servisining monitoringini yaxshilash va alert'larni ko'paytirish kerak",
+        "Jamoa production dagi o'zgarishlarda bundan keyin ehtiyotkorroq bo'lishi shart",
+        "Parser 64 KB dan katta paketni rad etadi; test, egasi: ingest, 2 hafta",
+        "Ingest parser uchun imkon qadar ko'proq test yozib, qamrovni oshirish kerak"
       ],
       "answer": 2,
       "why": "Yaxshi action item aniq, tekshiriladigan, egali va muddatli. Qolganlari hech qachon yopilmaydi."
@@ -92,10 +92,10 @@
     {
       "q": "Gateway pod'lari OOM bilan crash loop da. Muhandis pod sonini ikki baravar oshirdi, lekin yordam bermadi. Nima uchun?",
       "options": [
-        "Kubernetes yangi pod'larni ishga tushirmadi",
-        "Har bir yangi pod ham o'sha zaharli paketlarni olib crash bo'ladi; muammo capacity emas, shuning uchun rollback yoki muammoli trafikni bloklash kerak",
-        "Pod soni yetarlicha oshirilmadi",
-        "OOM faqat bitta pod da edi"
+        "Kubernetes OOM holatida yangi pod'larni ishga tushirmaydi, ular Pending qoladi",
+        "Yangi pod'lar ham o'sha zaharli paketlardan yiqiladi, muammo capacity emas",
+        "Pod soni yetarlicha oshirilmadi: ikki emas, o'n baravar oshirish kerak edi",
+        "OOM faqat bitta pod da bo'lgan, qolganlari esa shunchaki restart qilingan"
       ],
       "answer": 1,
       "why": "SRE kitobi: o'lim spiralida resurs qo'shish yordam bermasligi mumkin. Bu holatda yumshatish - versiyani qaytarish yoki yomon trafikni to'xtatish."
@@ -103,10 +103,10 @@
     {
       "q": "Netflix Chaos Kong mashqlari 2015 yil sentyabrdagi us-east-1 DynamoDB muammosida qanday foyda berdi?",
       "options": [
-        "Hech qanday foyda bermadi",
-        "Muntazam region evakuatsiyasi mashqlari tufayli tizim trafikni boshqa regionga o'tkazishga tayyor edi va Netflix faqat qisqa availability tebranishini ko'rdi",
-        "Netflix DynamoDB dan voz kechdi",
-        "Chaos Kong DynamoDB ni tuzatdi"
+        "Foyda bermadi, chunki mashqlar butun region ishlamay qoladigan holatlarga tegishli emas edi",
+        "Region evakuatsiyasi mashq qilingani uchun trafikni boshqa regionga o'tkazishga tayyor edi",
+        "Netflix mashqlardan so'ng DynamoDB dan voz kechgani uchun muammo ta'sir qilmadi",
+        "Chaos Kong DynamoDB dagi nosozlikni avtomatik aniqlab, o'zi tuzatib qo'ydi"
       ],
       "answer": 1,
       "why": "Netflix TechBlog ga ko'ra Chaos Kong mashqlari tufayli tizim region ishdan chiqqanda trafikni o'tkazishga tayyor edi, shuning uchun jiddiy ta'sirdan qochildi."

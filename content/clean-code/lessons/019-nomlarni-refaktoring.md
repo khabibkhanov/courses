@@ -14,50 +14,50 @@ sources:
 quiz:
   - q: "IDE'da F2 bilan `fuelLevel` xususiyatini `fuelLevelLiters` ga o'zgartirdingiz, TypeScript xato bermadi. Qaysi joy yangilanmagan bo'lishi ehtimoli eng yuqori?"
     options:
-      - "Shu faylning ichidagi boshqa funksiyalar"
-      - "Boshqa fayllardagi import qilingan tiplar"
-      - "Bu xususiyatni tipli obyekt orqali ishlatgan React komponentlari"
-      - "API javobidagi JSON kaliti, DB ustuni, log maydoni yoki `obj[\"fuelLevel\"]` kabi string orqali murojaatlar"
+      - "Shu fayl ichidagi `fuelLevel` ni nuqta orqali o'qiydigan boshqa funksiyalar"
+      - "Boshqa fayllardagi shu tipni import qilib, xususiyatni ishlatadigan kod"
+      - "Bu xususiyatni tipli props orqali oladigan React komponentlari"
+      - "API javobidagi JSON kaliti, DB ustuni yoki `obj[\"fuelLevel\"]` kabi string murojaatlar"
     answer: 3
     explain: "TypeScript language server tip tizimi ko'radigan murojaatlarni yangilaydi. String kalitlar, serializatsiya, DB sxemasi, tashqi mijozlar va loglar tip tizimidan tashqarida. Ular alohida tekshirilishi kerak."
   - q: "Fowler Change Function Declaration uchun \"migratsiya mexanikasi\"ni qachon tavsiya qiladi?"
     options:
-      - "Har doim, chunki u yagona xavfsiz usul"
-      - "Faqat funksiya private bo'lsa"
-      - "Chaqiruvchilar ko'p yoki ularning hammasini bir vaqtda o'zgartirib bo'lmasa, ayniqsa interfeys nashr qilingan (tashqi foydalanuvchilarga ochiq) bo'lsa"
-      - "Faqat funksiya argumentlari o'zgarganda"
+      - "Har qanday nom o'zgarishida, chunki chaqiruvchilarni bir qadamda o'zgartirish hech qachon xavfsiz bo'lmaydi"
+      - "Faqat funksiya `private` bo'lsa, chunki ommaviy funksiyani eskisini saqlamasdan darhol almashtirish kerak"
+      - "Chaqiruvchilarni bir vaqtda o'zgartirib bo'lmasa, masalan interfeys tashqariga nashr qilingan bo'lsa"
+      - "Faqat parametrlar ro'yxati o'zgarganda, chunki nomni IDE barcha tashqi mijozlarda ham o'zi yangilab beradi"
     answer: 2
     explain: "Oddiy mexanika barcha chaqiruvchilarni bir qadamda o'zgartirish mumkin bo'lganda ishlaydi. Aks holda yangi funksiya yaratiladi, eskisi unga delegatsiya qiladi va chaqiruvchilar bosqichma-bosqich ko'chiriladi."
   - q: "Parallel change naqshining bosqichlari to'g'ri tartibda qaysi?"
     options:
-      - "Expand (yangisini eskisi bilan yonma-yon qo'shish), migrate (mijozlarni ko'chirish), contract (eskisini olib tashlash)"
-      - "Contract, expand, migrate"
-      - "Migrate, expand, contract"
-      - "Deprecate, delete, deploy"
+      - "Expand (yangisini yonma-yon qo'shish), migrate (ko'chirish), contract (eskisini o'chirish)"
+      - "Contract (eskisini o'chirish), expand (yangisini qo'shish), migrate (mijozlarni ko'chirish)"
+      - "Migrate (mijozlarni ko'chirish), expand (yangisini qo'shish), contract (eskisini o'chirish)"
+      - "Deprecate (eskisini belgilash), delete (eskisini o'chirish), deploy (yangisini chiqarish)"
     answer: 0
     explain: "Avval yangi versiya eskisi bilan birga ishlaydi, keyin barcha mijozlar unga o'tadi, faqat shundan keyin eski versiya olib tashlanadi. Har bir bosqichda tizim release qilinishi mumkin."
   - q: "Parallel change bo'yicha maqola qaysi xavfdan ogohlantiradi?"
     options:
-      - "Expand bosqichi juda tez"
-      - "Contract bosqichini tugatmaslik: ikki versiya abadiy qoladi va holat boshlang'ichidan ham chalkashroq bo'ladi"
-      - "Migrate bosqichi kerak emas"
-      - "Feature flag ishlatish taqiqlangan"
+      - "Expand bosqichi shoshib qilinsa, yangi versiya eski mijozlarni darhol buzadi"
+      - "Contract bosqichi tugatilmasa, ikki versiya abadiy qolib, holat avvalgidan ham chalkashadi"
+      - "Migrate bosqichi ortiqcha: mijozlar contract'dan keyin yangi versiyani o'zlari topadi"
+      - "Parallel change paytida feature flag ishlatilsa, ikki versiya bir-biriga xalaqit beradi"
     answer: 1
     explain: "Maqola migratsiya davomida ikki versiyani saqlash narxini va contract bosqichini qasddan tugatish zaruratini ta'kidlaydi. Aks holda kod ikki nomli \"o'tish holati\"da qotib qoladi."
   - q: "PostgreSQL'da `vehicles.fuel` ustunini `fuel_level_liters` ga o'zgartirish kerak. Ilova bir nechta instance'da ishlaydi, deploy rolling. Eng xavfsiz yo'l qaysi?"
     options:
-      - "Bitta migratsiyada `ALTER TABLE ... RENAME COLUMN` va shu deploy'da kodni yangilash"
-      - "Ustunni o'chirib, yangisini yaratish"
-      - "Faqat kodda Prisma `@map(\"fuel\")` bilan maydonni `fuelLevelLiters` deb atash; DB nomini o'zgartirish haqiqatan zarur bo'lsa, yangi ustun qo'shish, ikkalasiga yozish, ma'lumotni ko'chirish, o'qishni yangisiga o'tkazish va keyin eskisini o'chirish"
-      - "DB nomini hech qachon o'zgartirmaslik va kodda ham `fuel` qoldirish"
+      - "Bitta migratsiyada `ALTER TABLE ... RENAME COLUMN` qilib, yangi kodni shu deploy'ning o'zida chiqarish"
+      - "Migratsiyada eski ustunni o'chirib, yangi nomli bo'sh ustun yaratish va ilova uni qaytadan to'ldirishini kutish"
+      - "Prisma `@map(\"fuel\")` bilan kodda nomlash; DB nomi ham shart bo'lsa, bosqichli parallel change"
+      - "Ustunni `RENAME` qilib, eski instance'lardagi xatolarni deploy tugaguncha retry bilan yopib turish"
     answer: 2
     explain: "Rolling deploy paytida eski va yangi kod bir vaqtda ishlaydi, shuning uchun bir qadamli RENAME eski instance'larni buzadi. Ko'pincha kod nomini `@map` bilan o'zgartirish yetarli. DB nomi ham o'zgarishi kerak bo'lsa, bu parallel change."
   - q: "Nima uchun nomni o'zgartirishni xatti-harakat o'zgarishidan alohida commit (yoki PR) qilish tavsiya etiladi?"
     options:
-      - "Git buni talab qiladi"
-      - "Rename diff'i ko'p faylga tegadi, lekin mexanik; uni mantiq o'zgarishi bilan aralashtirsangiz, reviewer haqiqiy o'zgarishni shovqin ichida ko'rmaydi va xato yashirinadi"
-      - "Alohida commit tezroq deploy bo'ladi"
-      - "CI faqat bitta turdagi o'zgarishni tekshiradi"
+      - "Git bitta commit ichida fayl mazmuni va nomlar bir vaqtda o'zgarishiga texnik jihatdan ruxsat bermaydi"
+      - "Mexanik rename diff'i mantiq o'zgarishini ko'mib yuboradi va reviewer xatoni ko'rmay qoladi"
+      - "Kichik commit'lar serverda tezroq build bo'ladi, shuning uchun alohida rename deploy vaqtini qisqartiradi"
+      - "CI bitta ishga tushishda faqat bitta turdagi o'zgarishni, rename yoki mantiqni, to'g'ri tekshira oladi"
     answer: 1
     explain: "Fowler refaktoring va xatti-harakat o'zgarishini alohida qadamlar sifatida ko'radi. Struktura va xatti-harakatni ajratish g'oyasini 78-darsda (Tidy First) batafsil ko'ramiz."
 task:

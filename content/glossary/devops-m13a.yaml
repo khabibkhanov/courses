@@ -1,0 +1,88 @@
+- term: SLI
+  aliases: [service level indicator]
+  uz: "Xizmat sifatining o'lchovi: yaxshi hodisalar soni bo'lingan to'g'ri (valid) hodisalar soniga. Masalan, 300 ms dan tez va 5xx bo'lmagan so'rovlar ulushi."
+  course: devops
+  lesson: 106
+- term: SLO
+  aliases: [service level objective]
+  uz: "SLI uchun ichki maqsad va vaqt oynasi, masalan 30 kunda 99.9% so'rov muvaffaqiyatli. Buzilsa jamoa ish ustuvorligini o'zgartiradi, jarima yo'q."
+  course: devops
+  lesson: 106
+- term: SLA
+  aliases: [service level agreement]
+  uz: "Mijoz bilan shartnoma: maqsad va buzilganda oqibat (kompensatsiya, kredit). Ichki SLO odatda SLA'dan qattiqroq qo'yiladi."
+  course: devops
+  lesson: 106
+- term: error budget
+  aliases: [xato budjeti]
+  uz: "SLO ruxsat bergan nosozlik hajmi: 1 - SLO. 99.9% va 30 kun uchun 43 daqiqa atrofida yoki so'rovlarning 0.1% i. Sarflangan ulush release tezligi haqidagi qarorga asos bo'ladi."
+  course: devops
+  lesson: 107
+- term: burn rate
+  uz: "Budjet qancha tez yonayotgani: xato ulushi / (1 - SLO). 1 bo'lsa budjet oyna oxirida tugaydi, 14.4 bo'lsa 30 kunlik budjetning 2% i bir soatda ketadi."
+  course: devops
+  lesson: 107
+- term: multiwindow multi-burn-rate
+  aliases: [multiwindow, multi-burn-rate alerting]
+  uz: "SRE Workbook tavsiya qilgan alert usuli: bir nechta burn rate chegarasi (14.4, 6, 1), har biri uzun va qisqa oyna bilan. Tez yonishni page bilan, sekin yonishni ticket bilan ushlaydi."
+  course: devops
+  lesson: 107
+- term: Alertmanager
+  uz: "Prometheus alert'larini qabul qilib, guruhlaydi, takrorlarini bostiradi (inhibition, silence) va route daraxti bo'yicha receiver'larga bildirishnoma yuboradi."
+  course: devops
+  lesson: 108
+- term: alert fatigue
+  uz: "Ko'p yoki foydasiz alert'lar tufayli navbatchining ularga e'tiborsiz qolishi. Page'larni simptom va harakat talab qiladigan holatlar bilan cheklash bilan kamaytiriladi."
+  course: devops
+  lesson: 108
+- term: inhibition
+  aliases: [inhibit rule]
+  uz: "Alertmanager qoidasi: manba alert yonib turganda, bir xil label'lardagi (equal) kam muhim target alert'larning bildirishnomasi bostiriladi. Masalan klaster ishlamasa, undagi servis alert'lari yuborilmaydi."
+  course: devops
+  lesson: 108
+- term: silence
+  uz: "Alertmanager'da alert'larni vaqtinchalik bildirishnomasiz qoldiradigan label matcher'lar to'plami. Reja bo'yicha ishlar paytida ishlatiladi, muddati tugagach o'zi o'chadi."
+  course: devops
+  lesson: 108
+- term: keep_firing_for
+  uz: "Prometheus alert qoidasi sozlamasi: shart yolg'on bo'lgandan keyin ham alert shu muddat davomida firing holatida qoladi. Titrab turgan (flapping) alert'larni barqarorlashtiradi."
+  course: devops
+  lesson: 108
+- term: on-call
+  aliases: [navbatchilik]
+  uz: "Servisni uyg'otuvchi alert'larga javob berishga mas'ul navbatchilik. Jadval, escalation policy, javob vaqti va runbook'dan iborat."
+  course: devops
+  lesson: 109
+- term: escalation policy
+  uz: "Page javobsiz qolsa kimga o'tishi: primary, so'ng secondary, so'ng menejer, har qadam o'z kutish vaqti bilan."
+  course: devops
+  lesson: 109
+- term: Incident Commander
+  aliases: [IC, incident command]
+  uz: "Incident paytida umumiy rasmni ushlaydigan va ishni taqsimlaydigan rol. Tizimni o'zi o'zgartirmaydi, buni Operations qiladi."
+  course: devops
+  lesson: 109
+- term: runbook
+  uz: "Aniq alert yoki nosozlik uchun 'birinchi nima qilish kerak' hujjati: tekshiriladigan dashboard, ehtimoliy sabablar, xavfsiz harakatlar (rollback, scale)."
+  course: devops
+  lesson: 109
+- term: postmortem
+  aliases: [post-incident review]
+  uz: "Incident tugagach yoziladigan yozma tahlil: ta'sir, vaqt chizig'i, contributing factor'lar va action item'lar. Maqsadi takrorlanishni kamaytirish."
+  course: devops
+  lesson: 110
+- term: blameless postmortem
+  aliases: [blameless]
+  uz: "Sabablarni yakka odam yoki jamoani ayblamasdan, tizim va jarayon bo'shliqlaridan qidiradigan postmortem. Odamlar xatoni yashirmasligi uchun kerak."
+  course: devops
+  lesson: 110
+- term: contributing factor
+  aliases: [contributing factors]
+  uz: "Incident'ga hissa qo'shgan shartlardan biri (trigger, latent kamchilik, aniqlash, mitigation, jarayon). Yagona 'root cause' o'rniga ularning to'plami yoziladi."
+  course: devops
+  lesson: 110
+- term: action item
+  aliases: [action items]
+  uz: "Postmortem'dan chiqqan aniq, tekshiriladigan ish: bitta o'zgarish, bitta egasi, muddat va tracker raqami bilan."
+  course: devops
+  lesson: 110

@@ -1,0 +1,65 @@
+- term: vulnerability management
+  aliases: [zaiflikni boshqarish]
+  uz: "Zaiflik haqida bilish, javobni rejalash, tuzatish, tekshirish va kuzatishdan iborat uzluksiz sikl (NIST SP 800-40r4)."
+  course: offensive
+  lesson: 28
+- term: nomzod topilma
+  uz: "Skaner ko'rsatgan, lekin hali dalil bilan tasdiqlanmagan qator. Tekshiruvdan keyin tasdiqlanadi, rad etiladi yoki noaniq deb qoladi."
+  course: offensive
+  lesson: 28
+- term: aktiv inventari
+  aliases: [aktivlar inventari]
+  uz: "Baholanadigan tizimlar, ularning egasi va muhimligi yozilgan ro'yxat. Unda yo'q aktiv hisobotda na zaif, na toza bo'lib chiqadi."
+  course: offensive
+  lesson: 1
+- term: CVE Numbering Authority
+  aliases: [CNA]
+  uz: "CVE identifikatorini berish va CVE yozuvini e'lon qilishga ruxsat berilgan tashkilot."
+  course: offensive
+  lesson: 29
+- term: Common Platform Enumeration
+  aliases: [CPE]
+  uz: "Mahsulot sinfi va versiyasini mashina o'qiydigan yagona nom bilan yozish sxemasi (CPE 2.3, NISTIR 7695)."
+  course: offensive
+  lesson: 29
+- term: CVSS-B
+  aliases: [CVSS-BT, CVSS-BE, CVSS-BTE]
+  uz: "CVSS 4.0 nomenklaturasi: ball qaysi metrika guruhlari (Base, Threat, Environmental) bilan hisoblanganini nomda ko'rsatadi."
+  course: offensive
+  lesson: 30
+- term: MacroVector
+  uz: "CVSS 4.0 da jiddiyligi o'xshash vektorlar guruhi; ball guruh qiymatidan interpolatsiya bilan hisoblanadi."
+  course: offensive
+  lesson: 30
+- term: Attack Requirements
+  uz: "CVSS 4.0 AT metrikasi: ekspluatatsiya uchun tizimning joylashuvi yoki holatidan kelib chiqadigan tashqi shart."
+  course: offensive
+  lesson: 30
+- term: EPSS
+  aliases: [Exploit Prediction Scoring System]
+  uz: "CVE keyingi 30 kunda ekspluatatsiya qilinishi ehtimolini 0-1 oralig'ida va persentil bilan beradigan FIRST modeli. Jiddiylik yoki xavf bahosi emas."
+  course: offensive
+  lesson: 31
+- term: Known Exploited Vulnerabilities
+  aliases: [KEV katalogi]
+  uz: "CISA yuritadigan, faol ekspluatatsiyasi ishonchli dalil bilan tasdiqlangan va tuzatish chorasi bor CVE'lar katalogi."
+  course: offensive
+  lesson: 31
+- term: BOD 26-04
+  uz: "CISA'ning 2026-06-10 dagi direktivasi: federal agentliklar uchun tuzatish muddatini ochiqlik, KEV, avtomatlashtirish va texnik ta'sirga bog'laydi."
+  course: offensive
+  lesson: 31
+- term: autentifikatsiyali skan
+  aliases: [autentifikatsiyali skanda, authenticated scan]
+  uz: "Skaner ruxsat berilgan hisob bilan tizimga kirib paket va sozlamalarni o'qiydigan zaiflik skani. Aniqroq, lekin hisobni himoyalash shart."
+  course: offensive
+  lesson: 32
+- term: false negative
+  uz: "Zaiflik bor, lekin vosita uni ko'rsatmagan holat. Sababi ko'rinmaslik, eski baza yoki muvaffaqiyatsiz autentifikatsiya bo'lishi mumkin."
+  course: offensive
+  lesson: 32
+- term: skan pozitsiyasi
+  aliases: [skan pozitsiyasidan]
+  uz: "Skan yuritilgan tarmoq nuqtasi (internet, ofis, server segmenti). Natija shu nuqtadan ko'rinadigan yuzani bildiradi va hisobotga yoziladi."
+  course: offensive
+  lesson: 32

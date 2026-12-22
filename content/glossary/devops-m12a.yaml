@@ -1,0 +1,122 @@
+- term: observability
+  uz: "Tizimning ichki holatini uning tashqi signallaridan (metrika, log, trace) savol berib tushunish qobiliyati. Faqat oldindan tayyorlangan dashboard'larga emas, yangi savollarga ham javob topishni nazarda tutadi."
+  course: devops
+  lesson: 93
+- term: telemetry
+  aliases: [telemetriya]
+  uz: "Ishlayotgan tizimdan uzluksiz chiqariladigan va tashqariga jo'natiladigan ma'lumot: metrikalar, log'lar va trace'lar."
+  course: devops
+  lesson: 93
+- term: counter
+  uz: "Faqat oshadigan (yoki qayta ishga tushganda nolga tushadigan) metrika turi: so'rovlar, xatolar, baytlar soni. Qiymatining o'zi emas, o'sish tezligi (rate) kerak bo'ladi."
+  course: devops
+  lesson: 94
+- term: gauge
+  uz: "Ham oshishi, ham kamayishi mumkin bo'lgan metrika turi: xotira, navbat uzunligi, ochiq ulanishlar. Hozirgi holatni ko'rsatadi; scrape oralig'idagi spike'lar ko'rinmay qolishi mumkin."
+  course: devops
+  lesson: 94
+- term: histogram
+  uz: "Kuzatuvlarni oldindan belgilangan kumulyativ bucket'larga yig'adigan metrika turi (_bucket, _sum, _count). Percentile so'rov vaqtida bucket'lardan baholanadi va bir nechta pod bo'yicha qo'shiladi."
+  course: devops
+  lesson: 94
+- term: summary
+  uz: "Kvantillarni ilovaning o'zida hisoblaydigan metrika turi. Ularni bir nechta pod bo'yicha to'g'ri qo'shib bo'lmaydi, shuning uchun aggregatsiya kerak bo'lsa histogram afzal."
+  course: devops
+  lesson: 94
+- term: histogram bucket
+  uz: "Histogram'ning bir oralig'i: le (yuqori chegara) va unga teng yoki kichik kuzatuvlar soni (kumulyativ). Bucket tanlovi percentile bahosining aniqligini belgilaydi."
+  course: devops
+  lesson: 94
+- term: exposition format
+  uz: "Ilova /metrics endpoint'ida beradigan va Prometheus o'qiydigan matn formati: HELP va TYPE qatorlari, label'lar va qiymatlar."
+  course: devops
+  lesson: 94
+- term: scrape
+  aliases: [scrape qilish]
+  uz: "Prometheus'ning bir target'ga HTTP GET yuborib, uning /metrics javobini o'qishi va namunalarni saqlashi. Har scrape_interval da takrorlanadi va up qatorini beradi."
+  course: devops
+  lesson: 95
+- term: pull model
+  aliases: [Prometheus pull modeli]
+  uz: "Metrikani server o'zi ilovadan olib turadigan model (push'ning teskarisi). Foydasi: up bepul, markaziy nazorat, endpoint'ni qo'lda tekshirish mumkin."
+  course: devops
+  lesson: 95
+- term: service discovery
+  aliases: [SD]
+  uz: "Prometheus'ning target'larni qo'lda yozilgan ro'yxatsiz, Kubernetes API, fayl yoki DNS kabi manbalardan avtomatik topishi."
+  course: devops
+  lesson: 95
+- term: relabeling
+  aliases: [relabel_configs]
+  uz: "Target'ning label'larini scrape'dan oldin o'zgartirish yoki target'ni tashlash qoidalari (keep, drop, replace). metric_relabel_configs esa namunalarga scrape'dan keyin qo'llanadi."
+  course: devops
+  lesson: 95
+- term: TSDB
+  uz: "Prometheus'ning lokal vaqt qatorlari bazasi: xotiradagi head, WAL va diskdagi ikki soatlik bloklar. Klasterlanmaydi va replikatsiya qilinmaydi."
+  course: devops
+  lesson: 95
+- term: WAL
+  aliases: [write-ahead log]
+  uz: "Namunalar xotiradagi head'ga tushishidan oldin yoziladigan jurnal. Prometheus restart bo'lganda head shu jurnaldan tiklanadi."
+  course: devops
+  lesson: 95
+- term: Prometheus retention
+  uz: "Prometheus'ning eski bloklarni saqlash muddati (default 15 kun) yoki hajmi. Disk hajmi retention, namuna/soniya va bayt/namunaga bog'liq."
+  course: devops
+  lesson: 95
+- term: Pushgateway
+  uz: "Qisqa umrli batch job'lar o'z natijasini push qiladigan oraliq servis, Prometheus uni scrape qiladi. Uzoq ishlaydigan servislar uchun mos emas: up va staleness yo'qoladi."
+  course: devops
+  lesson: 95
+- term: PromQL
+  uz: "Prometheus'ning so'rov tili. Ifoda bitta vaqt nuqtasida baholanadi va instant vector, range vector yoki skalyar qaytaradi."
+  course: devops
+  lesson: 96
+- term: instant vector
+  uz: "Har qator uchun bitta qiymatdan iborat PromQL natijasi: berilgan vaqt nuqtasidagi 'hozirgi' qiymatlar."
+  course: devops
+  lesson: 96
+- term: range vector
+  uz: "Har qator uchun oyna ichidagi namunalar ro'yxati (masalan [5m]). Oyna chap-ochiq. rate va increase kabi funksiyalar uni instant vector'ga aylantiradi."
+  course: devops
+  lesson: 96
+- term: irate
+  uz: "Oynadagi faqat oxirgi ikki namuna orasidagi tezlikni oladigan PromQL funksiyasi. Tez o'zgaruvchan grafiklar uchun; alert'da rate afzal."
+  course: devops
+  lesson: 96
+- term: extrapolation
+  aliases: [cho'zish]
+  uz: "rate va increase'ning natijani oyna chetlariga cho'zishi: birinchi va oxirgi namuna oynaning chetiga to'liq tushmaydi, shuning uchun o'rtacha tezlikda davom ettiriladi (1.1 x interval chegarasi, counter noldan pastga tushmaydi)."
+  course: devops
+  lesson: 96
+- term: counter reset
+  aliases: [reset]
+  uz: "Counter qiymatining kamayishi (jarayon qayta boshlanishi). rate va increase buni sezadi va oldingi qiymatni qo'shadi; resets() ularning sonini beradi."
+  course: devops
+  lesson: 96
+- term: lookback delta
+  uz: "Instant selector qator uchun qiymatni qidiradigan vaqt oralig'i (default 5 daqiqa, --query.lookback-delta). Shu oraliqda namuna bo'lmasa, qator natijadan tushadi."
+  course: devops
+  lesson: 96
+- term: staleness
+  aliases: [staleness marker]
+  uz: "Prometheus qator yo'qolganda (target o'ldi, qator /metrics'dan tushdi) yozadigan maxsus marker. Instant so'rovda qator darhol yo'qoladi, 5 daqiqalik lookback kutilmaydi."
+  course: devops
+  lesson: 96
+- term: vector matching
+  uz: "Ikki instant vector orasidagi operatorda qatorlarni label to'plami bo'yicha juftlash. on, ignoring, group_left va group_right bilan boshqariladi."
+  course: devops
+  lesson: 96
+- term: histogram_quantile
+  uz: "Histogram bucket'laridan percentile'ni baholaydigan PromQL funksiyasi: rank bo'yicha bucket topadi va uning ichida chiziqli interpolyatsiya qiladi. Odatda sum by (le) (rate(..._bucket[5m])) ustida."
+  course: devops
+  lesson: 97
+- term: percentile
+  aliases: [persentil, p99]
+  uz: "Kuzatuvlarning berilgan foizi shu qiymatdan kichik yoki teng bo'ladigan qiymat. p99: 99 foiz so'rov shundan tez. SLO'lar o'rtacha emas, percentile bilan yoziladi."
+  course: devops
+  lesson: 97
+- term: native histogram
+  uz: "Eksponensial sxemali bucket'larni bitta namunada olib yuradigan yangi histogram turi (schema, zero bucket). Prometheus 3.8 dan stable, lekin scrape alohida yoqiladi (scrape_native_histograms)."
+  course: devops
+  lesson: 97
