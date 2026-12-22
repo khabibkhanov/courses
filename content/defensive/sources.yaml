@@ -1,0 +1,1749 @@
+# Defensive security (SOC) kursida ishlatiladigan manbalar ro'yxati.
+# Darslar `sources` maydonida shu kalitlarga (id) murojaat qiladi. Bo'lim aniqligi dars faylida `note` orqali beriladi.
+
+nist-gloss-soc:
+  title: "Glossary: security operations center"
+  author: "NIST CSRC"
+  year: 2026
+  kind: web
+  url: https://csrc.nist.gov/glossary/term/security_operations_center
+nist-nice:
+  title: "NICE Framework"
+  author: "NIST"
+  year: 2026
+  kind: web
+  url: https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center
+mitre-11-strategies:
+  title: "11 Strategies of a World-Class Cybersecurity Operations Center"
+  author: "Kathryn Knerler, Ingrid Parker, Carson Zimmerman (MITRE)"
+  year: 2022
+  kind: book
+  url: https://www.mitre.org/news-insights/publication/11-strategies-world-class-cybersecurity-operations-center
+nist-csf2:
+  title: "The NIST Cybersecurity Framework (CSF) 2.0"
+  author: "NIST"
+  year: 2024
+  kind: spec
+  url: https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final
+lex-cyber:
+  title: "O'RQ-764-son 15.04.2022. Kiberxavfsizlik to'g'risida (O'zbekiston Respublikasining Qonuni)"
+  author: "O'zbekiston Respublikasi"
+  year: 2022
+  kind: spec
+  url: https://lex.uz/docs/-5960604
+lex-pdp:
+  title: "O'RQ-547-son 02.07.2019. Shaxsga doir ma'lumotlar to'g'risida (O'zbekiston Respublikasining Qonuni)"
+  author: "O'zbekiston Respublikasi"
+  year: 2019
+  kind: spec
+  url: https://lex.uz/uz/docs/-4396419
+lex-criminal-code:
+  title: "O'zbekiston Respublikasining Jinoyat kodeksi"
+  author: "O'zbekiston Respublikasi"
+  year: 1994
+  kind: spec
+  url: https://lex.uz/docs/-111453
+lex-admin-code:
+  title: "O'zbekiston Respublikasining Ma'muriy javobgarlik to'g'risidagi kodeksi"
+  author: "O'zbekiston Respublikasi"
+  year: 1994
+  kind: spec
+  url: https://lex.uz/docs/-97664
+cis-controls:
+  title: "CIS Critical Security Controls"
+  author: "Center for Internet Security"
+  year: 2026
+  kind: web
+  url: https://www.cisecurity.org/controls
+nist-800-53:
+  title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls"
+  author: "NIST"
+  year: 2020
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+attack:
+  title: "MITRE ATT&CK"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/
+attack-groups:
+  title: "ATT&CK Groups"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/groups/
+attack-detection-strategies:
+  title: "ATT&CK Detection Strategies"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/detectionstrategies/
+d3fend:
+  title: "MITRE D3FEND"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://d3fend.mitre.org/
+attack-updates:
+  title: "ATT&CK Updates"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/resources/updates/
+sre-oncall:
+  title: "Being On-Call (SRE book, 11-bob)"
+  author: "Andrea Spadaccini"
+  year: 2016
+  kind: book
+  url: https://sre.google/sre-book/being-on-call/
+pagerduty-response:
+  title: "PagerDuty Incident Response Documentation"
+  author: "PagerDuty"
+  year: 2025
+  kind: docs
+  url: https://docs.pagerduty.com/ops-guides/incident-response-guide
+nist-61r3:
+  title: "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management"
+  author: "NIST"
+  year: 2025
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+nist-800-55:
+  title: "NIST SP 800-55 Vol. 1, Measurement Guide for Information Security"
+  author: "NIST"
+  year: 2024
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/55/v1/final
+little-law:
+  title: "A Proof for the Queuing Formula: L = λW"
+  author: "John D. C. Little"
+  year: 1961
+  kind: paper
+  url: https://doi.org/10.1287/opre.9.3.383
+cia-psychology:
+  title: "Psychology of Intelligence Analysis"
+  author: "Richards J. Heuer, Jr. (CIA)"
+  year: 1999
+  kind: book
+  url: https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/
+cia-tradecraft:
+  title: "A Tradecraft Primer: Structured Analytic Techniques for Improving Intelligence Analysis"
+  author: "CIA"
+  year: 2009
+  kind: book
+  url: https://www.cia.gov/resources/csi/static/Tradecraft-Primer-apr09.pdf
+nist-800-92:
+  title: "NIST SP 800-92, Guide to Computer Security Log Management"
+  author: "NIST (Karen Kent, Murugiah Souppaya)"
+  year: 2006
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/92/final
+cs-logging:
+  title: "Logging Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+cs-logging-vocab:
+  title: "Logging Vocabulary Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html
+t10-a09:
+  title: "A09:2025 Security Logging and Alerting Failures - OWASP Top 10:2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/
+rfc-5905:
+  title: "RFC 5905: Network Time Protocol Version 4"
+  author: "D. Mills, J. Martin, J. Burbank, W. Kasch"
+  year: 2010
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc5905
+rfc-3339:
+  title: "RFC 3339: Date and Time on the Internet: Timestamps"
+  author: "G. Klyne, C. Newman"
+  year: 2002
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc3339
+chrony:
+  title: "chrony documentation"
+  author: "chrony project"
+  year: 2025
+  kind: docs
+  url: https://chrony-project.org/documentation.html
+rfc-3164:
+  title: "RFC 3164: The BSD syslog Protocol"
+  author: "C. Lonvick"
+  year: 2001
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc3164
+rfc-5424:
+  title: "RFC 5424: The Syslog Protocol"
+  author: "R. Gerhards"
+  year: 2009
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc5424
+rfc-5425:
+  title: "RFC 5425: Transport Layer Security (TLS) Transport Mapping for Syslog"
+  author: "F. Miao, Y. Ma, J. Salowey"
+  year: 2009
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc5425
+rfc-6587:
+  title: "RFC 6587: Transmission of Syslog Messages over TCP"
+  author: "R. Gerhards, C. Lonvick"
+  year: 2012
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc6587
+man-journalctl:
+  title: "Linux man-pages: journalctl(1)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+man-systemd-journald:
+  title: "Linux man-pages: systemd-journald(8)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/systemd-journald.8.html
+man-sshd:
+  title: "sshd(8)"
+  author: "OpenBSD"
+  year: 2026
+  kind: docs
+  url: https://man.openbsd.org/sshd.8
+openssh-src:
+  title: "OpenSSH portable: auth.c"
+  author: "OpenSSH"
+  year: 2026
+  kind: docs
+  url: https://github.com/openssh/openssh-portable/blob/master/auth.c
+man-auditd:
+  title: "auditd(8)"
+  author: "Linux audit project"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/auditd.8.html
+man-auditctl:
+  title: "auditctl(8)"
+  author: "Linux audit project"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/auditctl.8.html
+man-audit-rules:
+  title: "audit.rules(7)"
+  author: "Linux audit project"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/audit.rules.7.html
+man-ausearch:
+  title: "ausearch(8)"
+  author: "Linux audit project"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man8/ausearch.8.html
+ms-audit-policy:
+  title: "Advanced security audit policy settings"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/advanced-security-audit-policy-settings
+ms-event-4624:
+  title: "4624(S): An account was successfully logged on"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624
+ms-event-4625:
+  title: "4625(F): An account failed to log on"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625
+ms-event-4688:
+  title: "4688(S): A new process has been created"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4688
+ms-appendix-l:
+  title: "Appendix L: Events to Monitor"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor
+sysmon:
+  title: "Sysmon"
+  author: "Microsoft Sysinternals"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+ms-sysmon-native:
+  title: "Sysmon functionality (built-in Sysmon, Windows 11 va Windows Server 2025)"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/overview
+nginx-log:
+  title: "ngx_http_log_module"
+  author: "nginx"
+  year: 2026
+  kind: docs
+  url: https://nginx.org/en/docs/http/ngx_http_log_module.html
+cwe-117:
+  title: "CWE-117: Improper Output Neutralization for Logs"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: spec
+  url: https://cwe.mitre.org/data/definitions/117.html
+rfc-9110:
+  title: "RFC 9110: HTTP Semantics"
+  author: "R. Fielding, M. Nottingham, J. Reschke"
+  year: 2022
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9110
+rfc-7011:
+  title: "RFC 7011: Specification of the IP Flow Information Export (IPFIX) Protocol"
+  author: "B. Claise, B. Trammell, P. Aitken"
+  year: 2013
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc7011
+zeek-logs:
+  title: "Zeek Logs"
+  author: "Zeek Project"
+  year: 2026
+  kind: docs
+  url: https://docs.zeek.org/en/master/reference/logs/index.html
+rfc-7012:
+  title: "RFC 7012: Information Model for IP Flow Information Export (IPFIX)"
+  author: "B. Claise, B. Trammell"
+  year: 2013
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc7012
+rfc-3954:
+  title: "RFC 3954: Cisco Systems NetFlow Services Export Version 9"
+  author: "B. Claise"
+  year: 2004
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc3954
+aws-cloudtrail:
+  title: "What Is AWS CloudTrail?"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+aws-cloudtrail-events:
+  title: "CloudTrail record contents"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html
+aws-cloudtrail-userid:
+  title: "CloudTrail userIdentity element"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-user-identity.html
+k8s-audit:
+  title: "Auditing"
+  author: "The Kubernetes Authors"
+  year: 2026
+  kind: docs
+  url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+entra-signin:
+  title: "Sign-in logs in Microsoft Entra ID"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins
+fluent-bit-buffer:
+  title: "Buffering (Fluent Bit manual)"
+  author: "Fluent Bit (CNCF)"
+  year: 2026
+  kind: docs
+  url: https://docs.fluentbit.io/manual/data-pipeline/buffering
+vector-docs:
+  title: "Vector: Buffering model"
+  author: "Datadog"
+  year: 2026
+  kind: docs
+  url: https://vector.dev/docs/architecture/buffering-model/
+syslog-ng-docs:
+  title: "syslog-ng documentation"
+  author: "syslog-ng"
+  year: 2026
+  kind: docs
+  url: https://syslog-ng.github.io/
+aws-cloudtrail-integrity:
+  title: "Validating CloudTrail log file integrity"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html
+aws-s3-object-lock:
+  title: "Locking objects with Object Lock"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+pci-dss:
+  title: "PCI DSS v4.0.1 (Document Library)"
+  author: "PCI Security Standards Council"
+  year: 2024
+  kind: spec
+  url: https://www.pcisecuritystandards.org/document_library/
+cisa-log-priority:
+  title: "Best Practices for Event Logging and Threat Detection"
+  author: "ASD ACSC, CISA va hamkorlar"
+  year: 2024
+  kind: docs
+  url: https://www.cisa.gov/resources-tools/resources/best-practices-event-logging-and-threat-detection
+elastic-siem:
+  title: "Elastic Security overview"
+  author: "Elastic"
+  year: 2026
+  kind: docs
+  url: https://www.elastic.co/docs/solutions/security
+ocsf:
+  title: "Open Cybersecurity Schema Framework (OCSF) Schema"
+  author: "OCSF"
+  year: 2026
+  kind: spec
+  url: https://schema.ocsf.io/
+elastic-grok:
+  title: "Grok processor"
+  author: "Elastic"
+  year: 2026
+  kind: docs
+  url: https://www.elastic.co/docs/reference/ingest-processor/grok-processor
+cs-regex-dos:
+  title: "Regular expression Denial of Service - ReDoS"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS
+ecs:
+  title: "Elastic Common Schema (ECS) Reference"
+  author: "Elastic"
+  year: 2026
+  kind: docs
+  url: https://www.elastic.co/docs/reference/ecs
+otel-semconv:
+  title: "OpenTelemetry Semantic Conventions"
+  author: "OpenTelemetry Authors"
+  year: 2025
+  kind: spec
+  url: https://opentelemetry.io/docs/specs/semconv/
+maxmind-accuracy:
+  title: "Geolocation Accuracy"
+  author: "MaxMind"
+  year: 2026
+  kind: docs
+  url: https://support.maxmind.com/knowledge-base/articles/maxmind-geolocation-accuracy
+elastic-enrich:
+  title: "Enrich your data"
+  author: "Elastic"
+  year: 2026
+  kind: docs
+  url: https://www.elastic.co/docs/manage-data/ingest/transform-enrich/data-enrichment
+kql-ref:
+  title: "Kusto Query Language (KQL) overview"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/kusto/query/
+spl-ref:
+  title: "Splunk Search Reference"
+  author: "Splunk"
+  year: 2026
+  kind: docs
+  url: https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference
+esql-ref:
+  title: "ES|QL reference"
+  author: "Elastic"
+  year: 2026
+  kind: docs
+  url: https://www.elastic.co/docs/reference/query-languages/esql
+sigma-correlation:
+  title: "Sigma Correlation Rules Specification"
+  author: "SigmaHQ"
+  year: 2026
+  kind: spec
+  url: https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-correlation-rules-specification.md
+flink-windows:
+  title: "Windows (Apache Flink documentation)"
+  author: "Apache Software Foundation"
+  year: 2026
+  kind: docs
+  url: https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/
+nist-ehandbook-outlier:
+  title: "NIST/SEMATECH e-Handbook: Detection of Outliers"
+  author: "NIST"
+  year: 2012
+  kind: book
+  url: https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm
+nist-ehandbook-mad:
+  title: "NIST/SEMATECH e-Handbook: Measures of Scale"
+  author: "NIST"
+  year: 2012
+  kind: book
+  url: https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm
+attack-t1078:
+  title: "MITRE ATT&CK T1078: Valid Accounts"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1078/
+cisa-siem:
+  title: "Guidance for SIEM and SOAR Implementation"
+  author: "ASD ACSC, CISA va hamkorlar"
+  year: 2025
+  kind: docs
+  url: https://www.cisa.gov/resources-tools/resources/guidance-siem-and-soar-implementation
+sre-monitoring:
+  title: "Monitoring Distributed Systems (SRE book, 6-bob)"
+  author: "Rob Ewaschuk"
+  year: 2016
+  kind: book
+  url: https://sre.google/sre-book/monitoring-distributed-systems/
+sigma-spec:
+  title: "Sigma Specification"
+  author: "SigmaHQ"
+  year: 2026
+  kind: spec
+  url: https://github.com/SigmaHQ/sigma-specification
+palantir-ads:
+  title: "Alerting and Detection Strategy Framework"
+  author: "Palantir"
+  year: 2017
+  kind: docs
+  url: https://github.com/palantir/alerting-detection-strategy-framework
+sigma-rules:
+  title: "Sigma rules repository"
+  author: "SigmaHQ"
+  year: 2026
+  kind: docs
+  url: https://github.com/SigmaHQ/sigma
+sigma-modifiers:
+  title: "Sigma Modifiers"
+  author: "SigmaHQ"
+  year: 2026
+  kind: spec
+  url: https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-appendix-modifiers.md
+axelsson-base-rate:
+  title: "The Base-Rate Fallacy and the Difficulty of Intrusion Detection"
+  author: "Stefan Axelsson"
+  year: 2000
+  kind: paper
+  url: https://dl.acm.org/doi/10.1145/357830.357849
+nist-gloss-fp:
+  title: "Glossary: false positive"
+  author: "NIST CSRC"
+  year: 2026
+  kind: web
+  url: https://csrc.nist.gov/glossary/term/false_positive
+sigma-cli:
+  title: "sigma-cli"
+  author: "SigmaHQ"
+  year: 2026
+  kind: docs
+  url: https://github.com/SigmaHQ/sigma-cli
+splunk-contentctl:
+  title: "contentctl"
+  author: "Splunk Threat Research Team"
+  year: 2026
+  kind: docs
+  url: https://github.com/splunk/contentctl
+sigma-filters:
+  title: "Sigma Filters Specification"
+  author: "SigmaHQ"
+  year: 2026
+  kind: spec
+  url: https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-filters-specification.md
+alertmanager:
+  title: "Alertmanager"
+  author: "Prometheus Authors"
+  year: 2025
+  kind: docs
+  url: https://prometheus.io/docs/alerting/latest/alertmanager/
+elastic-suppression:
+  title: "Suppress detection alerts"
+  author: "Elastic"
+  year: 2026
+  kind: docs
+  url: https://www.elastic.co/docs/solutions/security/detect-and-alert/alert-suppression
+splunk-rba:
+  title: "Risk-based alerting (Splunk Enterprise Security)"
+  author: "Splunk"
+  year: 2026
+  kind: docs
+  url: https://splunk.github.io/rba/
+attack-navigator:
+  title: "ATT&CK Navigator"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: docs
+  url: https://github.com/mitre-attack/attack-navigator
+dettect:
+  title: "DeTT&CT: Detect Tactics, Techniques & Combat Threats"
+  author: "Rabobank CDC"
+  year: 2026
+  kind: docs
+  url: https://github.com/rabobank-cdc/DeTTECT
+mitre-engage:
+  title: "MITRE Engage"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://engage.mitre.org/
+nist-gloss-honeypot:
+  title: "Glossary: honeypot"
+  author: "NIST CSRC"
+  year: 2026
+  kind: web
+  url: https://csrc.nist.gov/glossary/term/honeypot
+canarytokens:
+  title: "Canarytokens Documentation"
+  author: "Thinkst Applied Research"
+  year: 2026
+  kind: docs
+  url: https://docs.canarytokens.org/guide/
+yara-docs:
+  title: "YARA documentation: Writing YARA rules"
+  author: "VirusTotal"
+  year: 2026
+  kind: docs
+  url: https://yara.readthedocs.io/en/stable/writingrules.html
+yara-x:
+  title: "YARA-X documentation"
+  author: "VirusTotal"
+  year: 2026
+  kind: docs
+  url: https://virustotal.github.io/yara-x/
+nist-800-207:
+  title: "NIST SP 800-207, Zero Trust Architecture"
+  author: "NIST"
+  year: 2020
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/207/final
+nist-800-41:
+  title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy"
+  author: "NIST"
+  year: 2009
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+cisa-ztmm:
+  title: "Zero Trust Maturity Model Version 2.0"
+  author: "CISA"
+  year: 2023
+  kind: docs
+  url: https://www.cisa.gov/zero-trust-maturity-model
+pcap-format:
+  title: "pcap-savefile(5): libpcap savefile format"
+  author: "The Tcpdump Group"
+  year: 2025
+  kind: docs
+  url: https://www.tcpdump.org/manpages/pcap-savefile.5.html
+wireshark-guide:
+  title: "Wireshark User's Guide"
+  author: "The Wireshark Foundation"
+  year: 2025
+  kind: docs
+  url: https://www.wireshark.org/docs/wsug_html_chunked/
+pcap-filter:
+  title: "pcap-filter(7): packet filter syntax"
+  author: "The Tcpdump Group"
+  year: 2025
+  kind: docs
+  url: https://www.tcpdump.org/manpages/pcap-filter.7.html
+rfc-9293:
+  title: "RFC 9293: Transmission Control Protocol (TCP)"
+  author: "W. Eddy"
+  year: 2022
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9293
+suricata-rules:
+  title: "Suricata Rules"
+  author: "OISF"
+  year: 2026
+  kind: docs
+  url: https://docs.suricata.io/en/latest/rules/index.html
+suricata-docs:
+  title: "Suricata User Guide"
+  author: "OISF"
+  year: 2026
+  kind: docs
+  url: https://docs.suricata.io/en/latest/
+nist-800-94:
+  title: "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS)"
+  author: "NIST"
+  year: 2007
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/94/final
+zeek-conn:
+  title: "conn.log (Zeek documentation)"
+  author: "Zeek Project"
+  year: 2026
+  kind: docs
+  url: https://docs.zeek.org/en/master/reference/logs/conn.html
+zeek-docs:
+  title: "Zeek documentation"
+  author: "Zeek Project"
+  year: 2026
+  kind: docs
+  url: https://docs.zeek.org/en/master/
+attack-t1071-004:
+  title: "MITRE ATT&CK T1071.004: DNS"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1071/004/
+attack-t1568-002:
+  title: "MITRE ATT&CK T1568.002: Domain Generation Algorithms"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1568/002/
+isc-rpz:
+  title: "Response Policy Zones (RPZ)"
+  author: "ISC"
+  year: 2026
+  kind: docs
+  url: https://www.isc.org/rpz/
+rfc-1035:
+  title: "RFC 1035: Domain Names - Implementation and Specification"
+  author: "P. Mockapetris"
+  year: 1987
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc1035
+cisa-pdns:
+  title: "Selecting a Protective DNS Service (Version 1.3)"
+  author: "NSA, CISA"
+  year: 2025
+  kind: docs
+  url: https://media.defense.gov/2025/Mar/24/2003675043/-1/-1/0/CSI-SELECTING-A-PROTECTIVE-DNS-SERVICE-V1.3.PDF
+ja4:
+  title: "JA4+ Network Fingerprinting"
+  author: "FoxIO"
+  year: 2026
+  kind: docs
+  url: https://github.com/FoxIO-LLC/ja4
+rfc-9846:
+  title: "RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3"
+  author: "IETF"
+  year: 2026
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9846
+rfc-9849:
+  title: "RFC 9849: TLS Encrypted Client Hello"
+  author: "E. Rescorla, K. Oku, N. Sullivan, C. A. Wood"
+  year: 2026
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9849
+zeek-ssl:
+  title: "ssl.log (Zeek documentation)"
+  author: "Zeek Project"
+  year: 2026
+  kind: docs
+  url: https://docs.zeek.org/en/master/reference/logs/ssl.html
+attack-t1071:
+  title: "MITRE ATT&CK T1071: Application Layer Protocol"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1071/
+attack-ta0011:
+  title: "TA0011 Command and Control"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/tactics/TA0011/
+rita:
+  title: "RITA (Real Intelligence Threat Analytics)"
+  author: "Active Countermeasures"
+  year: 2026
+  kind: docs
+  url: https://github.com/activecm/rita
+attack-ta0010:
+  title: "TA0010 Exfiltration"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/tactics/TA0010/
+attack-t1048:
+  title: "MITRE ATT&CK T1048: Exfiltration Over Alternative Protocol"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1048/
+attack-t1567:
+  title: "MITRE ATT&CK T1567: Exfiltration Over Web Service"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1567/
+nist-gloss-dlp:
+  title: "Glossary: data loss prevention"
+  author: "NIST CSRC"
+  year: 2026
+  kind: web
+  url: https://csrc.nist.gov/glossary/term/data_loss_prevention
+attack-ta0008:
+  title: "TA0008 Lateral Movement"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/tactics/TA0008/
+attack-t1021:
+  title: "T1021 Remote Services"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1021/
+ms-event-4648:
+  title: "4648(S) A logon was attempted using explicit credentials"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4648
+cisa-ddos:
+  title: "Understanding and Responding to Distributed Denial-of-Service Attacks"
+  author: "CISA, FBI, MS-ISAC"
+  year: 2024
+  kind: docs
+  url: https://www.cisa.gov/resources-tools/resources/understanding-and-responding-distributed-denial-service-attacks
+rfc-4987:
+  title: "RFC 4987: TCP SYN Flooding Attacks and Common Mitigations"
+  author: "W. Eddy"
+  year: 2007
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc4987
+owasp-crs:
+  title: "OWASP CRS Documentation"
+  author: "OWASP CRS"
+  year: 2026
+  kind: docs
+  url: https://coreruleset.org/docs/
+modsecurity-rules:
+  title: "ModSecurity Reference Manual (v3.x)"
+  author: "OWASP ModSecurity"
+  year: 2026
+  kind: docs
+  url: https://github.com/owasp-modsecurity/ModSecurity/wiki/Reference-Manual-(v3.x)
+nist-gloss-edr:
+  title: "Glossary: endpoint detection and response"
+  author: "NIST CSRC"
+  year: 2026
+  kind: web
+  url: https://csrc.nist.gov/glossary/term/endpoint_detection_and_response
+mitre-attack-evals:
+  title: "ATT&CK Evaluations"
+  author: "MITRE"
+  year: 2026
+  kind: web
+  url: https://evals.mitre.org/
+attack-t1059:
+  title: "MITRE ATT&CK T1059: Command and Scripting Interpreter"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1059/
+man-proc:
+  title: "Linux man-pages: proc(5)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/proc.5.html
+attack-ta0003:
+  title: "TA0003 Persistence"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/tactics/TA0003/
+attack-t1053:
+  title: "T1053 Scheduled Task/Job"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1053/
+attack-t1543-002:
+  title: "MITRE ATT&CK T1543.002: Systemd Service"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1543/002/
+attack-t1098-004:
+  title: "MITRE ATT&CK T1098.004: SSH Authorized Keys"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1098/004/
+man-systemd-unit:
+  title: "Linux man-pages: systemd.unit(5)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/systemd.unit.5.html
+attack-t1547-001:
+  title: "MITRE ATT&CK T1547.001: Registry Run Keys / Startup Folder"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1547/001/
+autoruns:
+  title: "Autoruns for Windows"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns
+ms-event-4697:
+  title: "4697(S) A service was installed in the system"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4697
+ms-event-4698:
+  title: "4698(S) A scheduled task was created"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4698
+attack-t1218:
+  title: "MITRE ATT&CK T1218: System Binary Proxy Execution"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1218/
+attack-t1059-001:
+  title: "MITRE ATT&CK T1059.001: PowerShell"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1059/001/
+ms-ps-logging:
+  title: "about_Logging_Windows (PowerShell)"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows
+attack-t1027:
+  title: "MITRE ATT&CK T1027: Obfuscated Files or Information"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1027/
+man-inotify:
+  title: "Linux man-pages: inotify(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/inotify.7.html
+aide-docs:
+  title: "AIDE - Advanced Intrusion Detection Environment"
+  author: "AIDE jamoasi"
+  year: 2026
+  kind: docs
+  url: https://aide.github.io/
+nist-fips-180-4:
+  title: "FIPS 180-4, Secure Hash Standard"
+  author: "NIST"
+  year: 2015
+  kind: spec
+  url: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+nist-800-167:
+  title: "NIST SP 800-167, Guide to Application Whitelisting"
+  author: "NIST"
+  year: 2015
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/167/final
+ms-appcontrol:
+  title: "App Control for Business"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+ms-asr:
+  title: "Attack surface reduction rules overview"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference
+cis-benchmarks:
+  title: "CIS Benchmarks"
+  author: "Center for Internet Security"
+  year: 2026
+  kind: web
+  url: https://www.cisecurity.org/cis-benchmarks
+nist-800-123:
+  title: "NIST SP 800-123, Guide to General Server Security"
+  author: "NIST"
+  year: 2008
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/123/final
+man-systemd-exec:
+  title: "Linux man-pages: systemd.exec(5)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/systemd.exec.5.html
+man-systemd-analyze:
+  title: "Linux man-pages: systemd-analyze(1)"
+  author: "systemd loyihasi"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/systemd-analyze.1.html
+elf-spec:
+  title: "Tool Interface Standard (TIS) Executable and Linking Format (ELF) Specification, Version 1.2"
+  author: "TIS Committee"
+  year: 1995
+  kind: spec
+  url: https://refspecs.linuxfoundation.org/elf/elf.pdf
+ms-pe-format:
+  title: "PE Format"
+  author: "Microsoft"
+  year: 2026
+  kind: spec
+  url: https://learn.microsoft.com/en-us/windows/win32/debug/pe-format
+nist-800-83:
+  title: "NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling"
+  author: "NIST"
+  year: 2013
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+cisa-stopransomware:
+  title: "#StopRansomware Guide"
+  author: "CISA, MS-ISAC, NSA, FBI"
+  year: 2023
+  kind: docs
+  url: https://www.cisa.gov/stopransomware/ransomware-guide
+attack-t1486:
+  title: "MITRE ATT&CK T1486: Data Encrypted for Impact"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1486/
+attack-t1490:
+  title: "MITRE ATT&CK T1490: Inhibit System Recovery"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1490/
+nist-ir-8374:
+  title: "NIST IR 8374, Ransomware Risk Management: A Cybersecurity Framework Profile"
+  author: "NIST"
+  year: 2022
+  kind: spec
+  url: https://csrc.nist.gov/pubs/ir/8374/final
+attack-t1110:
+  title: "T1110 Brute Force"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1110/
+attack-t1110-003:
+  title: "T1110.003 Brute Force: Password Spraying"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1110/003/
+cs-credential-stuffing:
+  title: "Credential Stuffing Prevention Cheat Sheet"
+  author: "OWASP Foundation"
+  year: 2026
+  kind: web
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html
+ms-event-4771:
+  title: "4771(F): Kerberos pre-authentication failed"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+ms-event-4768:
+  title: "4768(S, F): A Kerberos authentication ticket (TGT) was requested"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768
+ms-event-4769:
+  title: "4769(S, F): A Kerberos service ticket was requested"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769
+ms-event-4662:
+  title: "4662(S, F): An operation was performed on an object"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4662
+ms-event-5136:
+  title: "5136(S) A directory service object was modified"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5136
+attack-t1558-003:
+  title: "T1558.003 Steal or Forge Kerberos Tickets: Kerberoasting"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1558/003/
+ms-kb-rc4-2026:
+  title: "How to manage Kerberos KDC usage of RC4 for service account ticket issuance changes related to CVE-2026-20833"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://support.microsoft.com/en-us/topic/how-to-manage-kerberos-kdc-usage-of-rc4-for-service-account-ticket-issuance-changes-related-to-cve-2026-20833-1ebcda33-720a-4da8-93c1-b0496e1910dc
+ms-privileged-access:
+  title: "Enterprise access model"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+ms-event-4672:
+  title: "4672(S) Special privileges assigned to new logon"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672
+ms-protected-users:
+  title: "Protected Users security group"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+attack-t1621:
+  title: "T1621 Multi-Factor Authentication Request Generation"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1621/
+attack-t1539:
+  title: "MITRE ATT&CK T1539: Steal Web Session Cookie"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1539/
+attack-t1550-004:
+  title: "MITRE ATT&CK T1550.004: Web Session Cookie"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1550/004/
+cisa-phishing-resistant-mfa:
+  title: "Implementing Phishing-Resistant MFA (fact sheet)"
+  author: "CISA"
+  year: 2022
+  kind: web
+  url: https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf
+entra-risk:
+  title: "What are risk detections? (Microsoft Entra ID Protection)"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks
+rfc-7208:
+  title: "RFC 7208: Sender Policy Framework (SPF)"
+  author: "S. Kitterman"
+  year: 2014
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc7208
+rfc-6376:
+  title: "RFC 6376: DomainKeys Identified Mail (DKIM) Signatures"
+  author: "D. Crocker, T. Hansen, M. Kucherawy"
+  year: 2011
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc6376
+rfc-9989:
+  title: "RFC 9989: Domain-Based Message Authentication, Reporting, and Conformance (DMARC)"
+  author: "IETF"
+  year: 2026
+  kind: spec
+  url: https://www.rfc-editor.org/rfc/rfc9989
+rfc-8617:
+  title: "RFC 8617: The Authenticated Received Chain (ARC) Protocol"
+  author: "K. Andersen va boshqalar"
+  year: 2019
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc8617
+attack-t1566:
+  title: "MITRE ATT&CK T1566: Phishing"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1566/
+rfc-5322:
+  title: "RFC 5322: Internet Message Format"
+  author: "P. Resnick"
+  year: 2008
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc5322
+rfc-8601:
+  title: "RFC 8601: Message Header Field for Indicating Message Authentication Status"
+  author: "M. Kucherawy"
+  year: 2019
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc8601
+cisa-phishing-guide:
+  title: "Phishing Guidance: Stopping the Attack Cycle at Phase One"
+  author: "CISA, NSA, FBI, MS-ISAC"
+  year: 2023
+  kind: docs
+  url: https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one
+fbi-ic3:
+  title: "IC3 Annual Reports"
+  author: "FBI Internet Crime Complaint Center"
+  year: 2026
+  kind: web
+  url: https://www.ic3.gov/AnnualReport/Reports
+attack-t1114-003:
+  title: "MITRE ATT&CK T1114.003: Email Forwarding Rule"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1114/003/
+attack-t1564-008:
+  title: "MITRE ATT&CK T1564.008: Email Hiding Rules"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1564/008/
+attack-t1078-004:
+  title: "T1078.004 Valid Accounts: Cloud Accounts"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1078/004/
+aws-guardduty:
+  title: "GuardDuty finding types"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-active.html
+attack-t1098:
+  title: "MITRE ATT&CK T1098: Account Manipulation"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1098/
+aws-config:
+  title: "What Is AWS Config?"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html
+aws-s3-bpa:
+  title: "Blocking public access to your Amazon S3 storage"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+aws-security-hub:
+  title: "Introduction to AWS Security Hub CSPM"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
+falco-docs:
+  title: "The Falco Project documentation"
+  author: "Falco (CNCF)"
+  year: 2026
+  kind: docs
+  url: https://falco.org/docs/
+attack-containers:
+  title: "ATT&CK Matrix: Containers"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/matrices/enterprise/containers/
+k8s-pss:
+  title: "Pod Security Standards"
+  author: "The Kubernetes Authors"
+  year: 2026
+  kind: docs
+  url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+attack-t1528:
+  title: "MITRE ATT&CK T1528: Steal Application Access Token"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1528/
+rfc-6749:
+  title: "RFC 6749: The OAuth 2.0 Authorization Framework"
+  author: "IETF"
+  year: 2012
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc6749
+ms-oauth-consent:
+  title: "App consent grant investigation"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-app-consent
+cisa-scuba:
+  title: "Secure Cloud Business Applications (SCuBA) Project"
+  author: "CISA"
+  year: 2026
+  kind: web
+  url: https://www.cisa.gov/resources-tools/services/secure-cloud-business-applications-scuba
+nist-800-150:
+  title: "NIST SP 800-150, Guide to Cyber Threat Information Sharing"
+  author: "NIST"
+  year: 2016
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/150/final
+pyramid-of-pain:
+  title: "The Pyramid of Pain"
+  author: "David J. Bianco"
+  year: 2013
+  kind: web
+  url: https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html
+rfc-9424:
+  title: "RFC 9424: Indicators of Compromise (IoCs) and Their Role in Attack Defence"
+  author: "K. Paine, O. Whitehouse, J. Sellwood, A. Shaw"
+  year: 2023
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc9424
+stix-21:
+  title: "STIX Version 2.1"
+  author: "OASIS"
+  year: 2021
+  kind: spec
+  url: https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html
+taxii-21:
+  title: "TAXII Version 2.1"
+  author: "OASIS"
+  year: 2021
+  kind: spec
+  url: https://docs.oasis-open.org/cti/taxii/v2.1/os/taxii-v2.1-os.html
+tlp-2:
+  title: "Traffic Light Protocol (TLP) Version 2.0"
+  author: "FIRST"
+  year: 2022
+  kind: spec
+  url: https://www.first.org/tlp/
+admiralty-code:
+  title: "MISP taxonomies (jumladan admiralty-scale)"
+  author: "MISP Project"
+  year: 2026
+  kind: web
+  url: https://www.misp-project.org/taxonomies.html
+diamond-model:
+  title: "The Diamond Model of Intrusion Analysis"
+  author: "Sergio Caltagirone, Andrew Pendergast, Christopher Betz"
+  year: 2013
+  kind: paper
+  url: https://www.activeresponse.org/wp-content/uploads/2013/07/diamond.pdf
+kill-chain:
+  title: "Intelligence-Driven Computer Network Defense Informed by Analysis of Adversary Campaigns and Intrusion Kill Chains"
+  author: "Eric M. Hutchins, Michael J. Cloppert, Rohan M. Amin (Lockheed Martin)"
+  year: 2011
+  kind: paper
+  url: https://www.lockheedmartin.com/content/dam/lockheed-martin/rms/documents/cyber/LM-White-Paper-Intel-Driven-Defense.pdf
+peak-framework:
+  title: "The PEAK Threat Hunting Framework"
+  author: "David Bianco va hammualliflar (Splunk)"
+  year: 2023
+  kind: docs
+  url: https://www.splunk.com/en_us/blog/security/peak-threat-hunting-framework.html
+sqrrl-hunting:
+  title: "A Framework for Cyber Threat Hunting"
+  author: "Sqrrl"
+  year: 2018
+  kind: paper
+  url: https://www.threathunting.net/sqrrl-archive
+mitre-ttp-hunting:
+  title: "TTP-Based Hunting"
+  author: "MITRE"
+  year: 2019
+  kind: paper
+  url: https://www.mitre.org/news-insights/publication/ttp-based-hunting
+attack-t1036:
+  title: "MITRE ATT&CK T1036: Masquerading"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1036/
+sans-ir-handbook:
+  title: "Incident Handler's Handbook"
+  author: "Patrick Kral (SANS)"
+  year: 2012
+  kind: paper
+  url: https://www.sans.org/white-papers/33901
+nist-800-84:
+  title: "NIST SP 800-84, Guide to Test, Training, and Exercise Programs"
+  author: "NIST"
+  year: 2006
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/84/final
+cisa-ctep:
+  title: "CISA Tabletop Exercise Packages"
+  author: "CISA"
+  year: 2026
+  kind: web
+  url: https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages
+cisa-ncisss:
+  title: "CISA National Cyber Incident Scoring System (NCISS)"
+  author: "CISA"
+  year: 2026
+  kind: docs
+  url: https://www.cisa.gov/topics/cyber-threats-and-response/incident-response/cisa-national-cyber-incident-scoring-system-nciss
+pagerduty-severity:
+  title: "Severity Levels (PagerDuty Incident Response)"
+  author: "PagerDuty"
+  year: 2026
+  kind: docs
+  url: https://docs.pagerduty.com/ops-guides/incident-response-guide/severity-levels
+cisa-playbooks:
+  title: "Federal Government Cybersecurity Incident and Vulnerability Response Playbooks"
+  author: "CISA"
+  year: 2021
+  kind: docs
+  url: https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks
+ms-ir-containment:
+  title: "Incident response playbooks overview"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/security/zero-trust/security-operations-incident-response-playbooks
+nist-800-184:
+  title: "NIST SP 800-184, Guide for Cybersecurity Event Recovery"
+  author: "NIST"
+  year: 2016
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/184/final
+ms-ir-token:
+  title: "Token theft playbook"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-token-theft
+entra-revoke:
+  title: "Revoke user access in an emergency in Microsoft Entra ID"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access
+cisa-webshell:
+  title: "Detect and Prevent Web Shell Malware"
+  author: "NSA, ASD"
+  year: 2020
+  kind: docs
+  url: https://media.defense.gov/2020/Jun/09/2002313081/-1/-1/0/CSI-DETECT-AND-PREVENT-WEB-SHELL-MALWARE-20200422.PDF
+attack-t1505-003:
+  title: "MITRE ATT&CK T1505.003: Web Shell"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1505/003/
+nist-800-86:
+  title: "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response"
+  author: "NIST"
+  year: 2006
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/86/final
+aws-ir-guide:
+  title: "AWS Security Incident Response User Guide"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/security-ir/latest/userguide/security-incident-response-guide.html
+aws-revoke-sessions:
+  title: "Revoke IAM role temporary security credentials"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html
+aws-compromised-key:
+  title: "Resolve issues with unauthorized activity in AWS accounts"
+  author: "Amazon Web Services"
+  year: 2026
+  kind: docs
+  url: https://repost.aws/knowledge-center/potential-account-compromise
+nist-gloss-soar:
+  title: "Glossary: security orchestration, automation, and response"
+  author: "NIST CSRC"
+  year: 2026
+  kind: web
+  url: https://csrc.nist.gov/glossary/term/security_orchestration_automation_and_response
+cacao-20:
+  title: "CACAO Security Playbooks Version 2.0"
+  author: "OASIS"
+  year: 2023
+  kind: spec
+  url: https://docs.oasis-open.org/cacao/security-playbooks/v2.0/security-playbooks-v2.0.html
+openc2:
+  title: "Open Command and Control (OpenC2) Language Specification Version 1.0"
+  author: "OASIS"
+  year: 2019
+  kind: spec
+  url: https://docs.oasis-open.org/openc2/oc2ls/v1.0/oc2ls-v1.0.html
+sre-postmortem:
+  title: "Postmortem Culture: Learning from Failure (SRE book, 15-bob)"
+  author: "John Lunney, Sue Lueder"
+  year: 2016
+  kind: book
+  url: https://sre.google/sre-book/postmortem-culture/
+pagerduty-postmortem:
+  title: "PagerDuty Postmortem Documentation"
+  author: "PagerDuty"
+  year: 2026
+  kind: docs
+  url: https://docs.pagerduty.com/ops-guides/postmortem-best-practices
+rfc-3227:
+  title: "RFC 3227: Guidelines for Evidence Collection and Archiving"
+  author: "D. Brezinski, T. Killalea"
+  year: 2002
+  kind: spec
+  url: https://datatracker.ietf.org/doc/html/rfc3227
+swgde:
+  title: "SWGDE Best Practices for Computer Forensic Acquisitions"
+  author: "SWGDE"
+  year: 2023
+  kind: docs
+  url: https://www.swgde.org/documents/published-complete-listing/
+iso-27037:
+  title: "ISO/IEC 27037:2012 Guidelines for identification, collection, acquisition and preservation of digital evidence"
+  author: "ISO/IEC"
+  year: 2012
+  kind: spec
+  url: https://www.iso.org/standard/44381.html
+nist-cftt:
+  title: "Computer Forensics Tool Testing Program (CFTT)"
+  author: "NIST"
+  year: 2026
+  kind: web
+  url: https://www.nist.gov/itl/csd/secure-systems-and-applications/computer-forensics-tool-testing-program-cftt
+man-inode:
+  title: "Linux man-pages: inode(7)"
+  author: "Michael Kerrisk va boshqalar (man-pages project)"
+  year: 2025
+  kind: docs
+  url: https://man7.org/linux/man-pages/man7/inode.7.html
+ms-file-times:
+  title: "File Times"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows/win32/sysinfo/file-times
+attack-t1070-006:
+  title: "MITRE ATT&CK T1070.006: Timestomp"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1070/006/
+k-ext4:
+  title: "Linux kernel documentation: ext4 Data Structures and Algorithms"
+  author: "The Linux kernel development community"
+  year: 2026
+  kind: docs
+  url: https://docs.kernel.org/filesystems/ext4/index.html
+man-utmp:
+  title: "utmp(5)"
+  author: "Linux man-pages project"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man5/utmp.5.html
+man-bash-history:
+  title: "bash(1)"
+  author: "GNU Project"
+  year: 2026
+  kind: docs
+  url: https://man7.org/linux/man-pages/man1/bash.1.html
+dpkg-log:
+  title: "dpkg(1) - package manager for Debian"
+  author: "Debian"
+  year: 2026
+  kind: docs
+  url: https://manpages.debian.org/stable/dpkg/dpkg.1.en.html
+ms-prefetch:
+  title: "Prefetch (Windows Driver/Win32 documentation)"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows-hardware/test/wpt/prefetch
+ms-mft:
+  title: "Master File Table (Local File Systems)"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows/win32/fileio/master-file-table
+ms-registry-hives:
+  title: "Registry Hives"
+  author: "Microsoft"
+  year: 2026
+  kind: docs
+  url: https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives
+libyal-prefetch:
+  title: "Windows Prefetch File (PF) format"
+  author: "Joachim Metz (libyal)"
+  year: 2026
+  kind: docs
+  url: https://github.com/libyal/libscca/blob/main/documentation/Windows%20Prefetch%20File%20(PF)%20format.asciidoc
+ms-srum:
+  title: "System Resource Usage Monitor (SRUM) format documentation"
+  author: "Joachim Metz (libyal)"
+  year: 2026
+  kind: docs
+  url: https://github.com/libyal/esedb-kb/blob/main/documentation/System%20Resource%20Usage%20Monitor%20(SRUM).asciidoc
+volatility3:
+  title: "Volatility 3 documentation"
+  author: "Volatility Foundation"
+  year: 2026
+  kind: docs
+  url: https://volatility3.readthedocs.io/en/latest/
+attack-t1055:
+  title: "MITRE ATT&CK T1055: Process Injection"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://attack.mitre.org/techniques/T1055/
+zeek-files:
+  title: "files.log (Zeek documentation)"
+  author: "Zeek Project"
+  year: 2026
+  kind: docs
+  url: https://docs.zeek.org/en/master/reference/logs/files.html
+plaso:
+  title: "Plaso (log2timeline) documentation"
+  author: "Plaso Project"
+  year: 2026
+  kind: docs
+  url: https://plaso.readthedocs.io/en/latest/
+timesketch:
+  title: "Timesketch documentation"
+  author: "Google"
+  year: 2026
+  kind: docs
+  url: https://timesketch.org/
+swgde-reports:
+  title: "SWGDE Requirements for Report Writing in Digital and Multimedia Forensics"
+  author: "SWGDE"
+  year: 2018
+  kind: docs
+  url: https://www.swgde.org/documents/published-complete-listing/
+cisa-bod-26-04:
+  title: "BOD 26-04: Prioritizing Security Updates Based on Risk"
+  author: "CISA"
+  year: 2026
+  kind: spec
+  url: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk
+kev:
+  title: "Known Exploited Vulnerabilities Catalog"
+  author: "CISA"
+  year: 2026
+  kind: web
+  url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+ssvc:
+  title: "Stakeholder-Specific Vulnerability Categorization (SSVC)"
+  author: "CISA"
+  year: 2026
+  kind: web
+  url: https://www.cisa.gov/resources-tools/resources/stakeholder-specific-vulnerability-categorization-ssvc
+nist-800-40r4:
+  title: "NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning"
+  author: "NIST"
+  year: 2022
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+epss:
+  title: "Exploit Prediction Scoring System (EPSS)"
+  author: "FIRST"
+  year: 2026
+  kind: web
+  url: https://www.first.org/epss/
+nist-800-34:
+  title: "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems"
+  author: "NIST"
+  year: 2010
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+nccoe-backup:
+  title: "Protecting Data from Ransomware and Other Data Loss Events"
+  author: "NIST NCCoE"
+  year: 2020
+  kind: docs
+  url: https://www.nccoe.nist.gov/publication/protecting-data-ransomware-and-other-data-loss-events
+ctid-emulation:
+  title: "Adversary Emulation Library"
+  author: "MITRE Center for Threat-Informed Defense"
+  year: 2026
+  kind: web
+  url: https://github.com/center-for-threat-informed-defense/adversary_emulation_library
+nist-800-115:
+  title: "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment"
+  author: "NIST (Scarfone, Souppaya, Cody, Orebaugh)"
+  year: 2008
+  kind: spec
+  url: https://csrc.nist.gov/pubs/sp/800/115/final
+soc-cmm:
+  title: "SOC-CMM: Capability Maturity Model for SOC"
+  author: "Rob van Os"
+  year: 2026
+  kind: web
+  url: https://www.soc-cmm.com/
+iso-27001:
+  title: "ISO/IEC 27001:2022 - Information security management systems"
+  author: "ISO/IEC"
+  year: 2022
+  kind: spec
+  url: https://www.iso.org/standard/82875.html
+aicpa-soc:
+  title: "System and Organization Controls: SOC Suite of Services"
+  author: "AICPA"
+  year: 2026
+  kind: web
+  url: https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services
+iso-27035:
+  title: "ISO/IEC 27035-1:2023 Information security incident management - Part 1"
+  author: "ISO/IEC"
+  year: 2023
+  kind: spec
+  url: https://www.iso.org/standard/78973.html
+llm01:
+  title: "LLM01:2025 Prompt Injection - OWASP Top 10 for LLM Applications 2025"
+  author: "OWASP Foundation"
+  year: 2025
+  kind: web
+  url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+nist-ai-rmf:
+  title: "AI Risk Management Framework"
+  author: "NIST"
+  year: 2023
+  kind: spec
+  url: https://www.nist.gov/itl/ai-risk-management-framework
+atlas:
+  title: "MITRE ATLAS"
+  author: "The MITRE Corporation"
+  year: 2026
+  kind: web
+  url: https://atlas.mitre.org/
+nist-ai-100-2:
+  title: "NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology"
+  author: "NIST"
+  year: 2025
+  kind: spec
+  url: https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+security-onion:
+  title: "Security Onion Documentation"
+  author: "Security Onion Solutions"
+  year: 2026
+  kind: docs
+  url: https://docs.securityonion.net/
+wazuh:
+  title: "Wazuh documentation"
+  author: "Wazuh"
+  year: 2026
+  kind: docs
+  url: https://documentation.wazuh.com/current/index.html
+comptia-cysa:
+  title: "CompTIA Cybersecurity Analyst (CySA+)"
+  author: "CompTIA"
+  year: 2026
+  kind: web
+  url: https://www.comptia.org/en-us/certifications/cybersecurity-analyst/

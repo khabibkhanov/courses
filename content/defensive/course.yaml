@@ -1,0 +1,189 @@
+slug: defensive
+title: Defensive security (SOC)
+subtitle: Himoya va hodisalarga javob - log va SIEM'dan detection engineering, threat hunting, incident response va forensika'gacha - 115 darslik kurs
+description: >-
+  Backend dasturchi, DevOps muhandis va boshlovchi SOC analitik uchun himoya kursi: SOC jarayonlari va metrikalari, O'zbekiston
+  qonunchiligi, NIST CSF 2.0, log manbalari (syslog, auditd, Windows Event Log, Sysmon, CloudTrail), SIEM va qidiruv tili,
+  Sigma bilan detection engineering, false positive va base rate matematikasi, tarmoq tahlili (flow, DNS, TLS, IDS), endpoint va
+  persistence, identity, phishing, cloud va Kubernetes, threat intelligence va hunting, NIST SP 800-61r3 asosida incident
+  response, raqamli forensika, tiklash va SOC dasturini boshqarish. Har darsda brauzerning o'zida laboratoriya: o'ylab topilgan
+  "Avtopark MChJ" loglari ichidan hodisani topasiz, qoida yozasiz va uni haqiqiy javobga solishtirib o'lchaysiz. Barcha ma'lumot
+  sintetik, ishlaydigan zararli dastur va aniqlanishdan qochish retseptlari yo'q.
+audience: "Linux, Kompyuter tarmoqlari va AppSec kurslarini o'tgan (yoki shu bilimga ega) backend dasturchi, DevOps muhandis yoki SOC'ga endi kelgan analitik uchun; Offensive kursi foydali, lekin shart emas. Maqsad: kerakli telemetriyani yig'ish, ishonchli qoida yozish, alertni dalil bilan tekshirish, hodisani to'xtatib tiklash va natijani o'lchash."
+order: 13
+color: "#4338CA"
+category: xavfsizlik
+level: ilgor
+format: clean-code
+passScore: 1
+library:
+  - { title: "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management", by: "NIST", href: "https://csrc.nist.gov/pubs/sp/800/61/r3/final" }
+  - { title: "11 Strategies of a World-Class Cybersecurity Operations Center", by: "Kathryn Knerler, Ingrid Parker, Carson Zimmerman (MITRE)", href: "https://www.mitre.org/news-insights/publication/11-strategies-world-class-cybersecurity-operations-center" }
+  - { title: "MITRE ATT&CK", by: "The MITRE Corporation", href: "https://attack.mitre.org/" }
+  - { title: "MITRE D3FEND", by: "The MITRE Corporation", href: "https://d3fend.mitre.org/" }
+  - { title: "Sigma Specification", by: "SigmaHQ", href: "https://github.com/SigmaHQ/sigma-specification" }
+  - { title: "Psychology of Intelligence Analysis", by: "Richards J. Heuer, Jr.", href: "https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/" }
+modules:
+  - n: 1
+    title: "SOC asoslari va kasb"
+    goal: "SOC nima, qonun va maxfiylik chegaralari, xavfsizlik freymvorklari, himoyalanadigan aktivlar, ATT&CK va D3FEND, jarayonlar, metrikalar va analitik fikrlash"
+    lessons:
+      - { n: 1, slug: soc-nima, title: "Kurs, laboratoriya va SOC nima: blue team rollari va ish kuni", sources: [nist-gloss-soc, nist-nice, mitre-11-strategies, nist-csf2] }
+      - { n: 2, slug: huquq-va-maxfiylik, title: "Huquq va maxfiylik: monitoring, shaxsga doir ma'lumot va hodisa haqida xabar berish", sources: [lex-cyber, lex-pdp, lex-criminal-code, lex-admin-code] }
+      - { n: 3, slug: csf-va-nazoratlar, title: "NIST CSF 2.0 va CIS Controls: himoyani qayerdan boshlash", sources: [nist-csf2, cis-controls, nist-800-53] }
+      - { n: 4, slug: aktivlar-va-tahdid, title: "Aktivlar inventari, crown jewels va himoyachi uchun tahdid modeli", sources: [cis-controls, nist-csf2, attack, attack-groups] }
+      - { n: 5, slug: attack-va-d3fend, title: "ATT&CK va D3FEND himoyachi ko'zi bilan: detection strategy, analytic va qarshi choralar", sources: [attack, attack-detection-strategies, d3fend, attack-updates] }
+      - { n: 6, slug: soc-jarayonlari, title: "SOC jarayonlari: navbat, darajalar, eskalatsiya, smena va runbook", sources: [mitre-11-strategies, sre-oncall, pagerduty-response, nist-61r3] }
+      - { n: 7, slug: soc-metrikalari, title: "SOC metrikalari: MTTD, MTTR, navbat va alert yuklamasi", sources: [nist-800-55, little-law, mitre-11-strategies] }
+      - { n: 8, slug: analitik-fikrlash, title: "Analitik fikrlash: gipoteza, dalil va kognitiv xatolar", sources: [cia-psychology, cia-tradecraft, nist-61r3] }
+  - n: 2
+    title: "Log va telemetriya"
+    goal: "Loglarning manbalari, formatlari, vaqti, yetkazilishi, butunligi va narxi: SOC ko'radigan hamma narsaning asosi"
+    lessons:
+      - { n: 9, slug: log-nima, title: "Log nima va nimani yozish kerak: hodisa, maydon, daraja va sirlar", sources: [nist-800-92, cs-logging, cs-logging-vocab, t10-a09] }
+      - { n: 10, slug: vaqt-va-soat, title: "Vaqt: NTP, UTC, vaqt mintaqasi va soat og'ishi", sources: [rfc-5905, rfc-3339, chrony, nist-800-92] }
+      - { n: 11, slug: syslog, title: "Syslog: RFC 3164, RFC 5424 va xavfsiz yetkazish", sources: [rfc-3164, rfc-5424, rfc-5425, rfc-6587] }
+      - { n: 12, slug: linux-loglari, title: "Linux loglari: journald, auth.log, sudo va SSH yozuvlari", sources: [man-journalctl, man-systemd-journald, man-sshd, openssh-src] }
+      - { n: 13, slug: linux-auditd, title: "Linux audit: auditd qoidalari, syscall va execve yozuvlari", sources: [man-auditd, man-auditctl, man-audit-rules, man-ausearch] }
+      - { n: 14, slug: windows-event-log, title: "Windows Event Log: kanallar, Event ID va audit policy", sources: [ms-audit-policy, ms-event-4624, ms-event-4625, ms-event-4688, ms-appendix-l] }
+      - { n: 15, slug: sysmon-va-process, title: "Sysmon va process telemetriyasi", sources: [sysmon, ms-sysmon-native, ms-event-4688] }
+      - { n: 16, slug: ilova-loglari, title: "Web server va ilova loglari: access log, strukturali JSON va log injection", sources: [nginx-log, cs-logging, cwe-117, rfc-9110] }
+      - { n: 17, slug: tarmoq-telemetriyasi, title: "Tarmoq telemetriyasi: flow, DNS, proxy va firewall loglari", sources: [rfc-7011, zeek-logs, rfc-7012, rfc-3954] }
+      - { n: 18, slug: cloud-va-identity-loglari, title: "Cloud va identity loglari: CloudTrail, IdP va Kubernetes audit", sources: [aws-cloudtrail, aws-cloudtrail-events, aws-cloudtrail-userid, k8s-audit, entra-signin] }
+      - { n: 19, slug: log-pipeline, title: "Log yig'ish pipeline'i: agent, bufer, backpressure va yo'qotish", sources: [fluent-bit-buffer, vector-docs, syslog-ng-docs, nist-800-92] }
+      - { n: 20, slug: log-butunligi, title: "Log butunligi va saqlash: retention, hash zanjiri va o'zgarmas saqlash", sources: [nist-800-92, aws-cloudtrail-integrity, aws-s3-object-lock, pci-dss] }
+      - { n: 21, slug: log-prioritetlash, title: "Log manbalarini tanlash: narx, qiymat va qamrov", sources: [cisa-log-priority, nist-800-92, attack-detection-strategies] }
+  - n: 3
+    title: "SIEM va log tahlili"
+    goal: "Loglarni parse qilish, normallashtirish, boyitish, qidirish, oynalar bilan hisoblash, korrelyatsiya va baseline"
+    lessons:
+      - { n: 22, slug: siem-arxitekturasi, title: "SIEM arxitekturasi: yig'ishdan alertgacha bo'lgan yo'l", sources: [nist-800-92, mitre-11-strategies, elastic-siem, ocsf] }
+      - { n: 23, slug: parsing, title: "Parsing: regex, kalit-qiymat, JSON va buzilgan qatorlar", sources: [elastic-grok, cs-regex-dos, nist-800-92] }
+      - { n: 24, slug: normalizatsiya, title: "Normalizatsiya: ECS, OCSF va yagona maydon nomlari", sources: [ecs, ocsf, otel-semconv] }
+      - { n: 25, slug: enrichment, title: "Enrichment: aktiv, identity, geo va tahdid ma'lumoti bilan boyitish", sources: [ecs, maxmind-accuracy, elastic-enrich] }
+      - { n: 26, slug: qidiruv-tili, title: "Qidiruv tili: filter, stats, sort va timechart", sources: [kql-ref, spl-ref, esql-ref] }
+      - { n: 27, slug: oynalar, title: "Vaqt oynalari: tumbling, sliding va session oynalar", sources: [sigma-correlation, flink-windows, kql-ref] }
+      - { n: 28, slug: korrelyatsiya, title: "Korrelyatsiya: turli manbalardagi hodisalarni bitta hikoyaga bog'lash", sources: [sigma-correlation, ecs, mitre-11-strategies] }
+      - { n: 29, slug: baseline-va-anomaliya, title: "Baseline va anomaliya: mediana, MAD, percentil va mavsumiylik", sources: [nist-ehandbook-outlier, nist-ehandbook-mad, attack-t1078] }
+      - { n: 30, slug: siem-sogligi, title: "SIEM sog'lig'i: jim qolgan manba, kechikish va dashboard", sources: [cisa-siem, nist-800-92, sre-monitoring] }
+  - n: 4
+    title: "Detection engineering"
+    goal: "Qoidalarni muhandislik mahsuloti sifatida yozish, sinash, sozlash, o'lchash va yangilash"
+    lessons:
+      - { n: 31, slug: detection-hayot-sikli, title: "Detection hayot sikli: talabdan qoidani o'chirishgacha", sources: [sigma-spec, mitre-11-strategies, attack-detection-strategies, palantir-ads] }
+      - { n: 32, slug: sigma-qoidasi, title: "Sigma qoidasi: logsource, detection va condition", sources: [sigma-spec, sigma-rules, sigma-modifiers] }
+      - { n: 33, slug: sigma-korrelyatsiya, title: "Sigma correlation: event_count, value_count va temporal", sources: [sigma-correlation, sigma-spec] }
+      - { n: 34, slug: base-rate, title: "Base rate: precision, recall va nega 99% aniqlik yetmaydi", sources: [axelsson-base-rate, nist-gloss-fp] }
+      - { n: 35, slug: qoida-testi, title: "Detection-as-code: qoida testi, CI va versiyalash", sources: [sigma-rules, sigma-cli, splunk-contentctl] }
+      - { n: 36, slug: tuning, title: "Tuning: false positive'ni kamaytirish va istisno xavfi", sources: [sigma-spec, sigma-filters, mitre-11-strategies] }
+      - { n: 37, slug: threshold-va-guruhlash, title: "Threshold, suppression va alertlarni guruhlash", sources: [alertmanager, elastic-suppression, sigma-correlation] }
+      - { n: 38, slug: risk-asosida-alert, title: "Risk asosida alerting: kichik signallarni yig'ish", sources: [splunk-rba, mitre-11-strategies, attack] }
+      - { n: 39, slug: attack-qamrovi, title: "ATT&CK qamrovi: xarita, chuqurlik va halol o'lchov", sources: [attack, attack-navigator, attack-detection-strategies, dettect] }
+      - { n: 40, slug: deception, title: "Deception: honeytoken, canary akkaunt va tuzoq xizmatlar", sources: [mitre-engage, nist-gloss-honeypot, canarytokens] }
+      - { n: 41, slug: yara, title: "YARA: fayl tarkibi bo'yicha qoida yozish", sources: [yara-docs, yara-x] }
+  - n: 5
+    title: "Tarmoq himoyasi va monitoringi"
+    goal: "Segmentatsiya, paket va flow tahlili, IDS, DNS, TLS metadata, beaconing, exfiltration va DDoS"
+    lessons:
+      - { n: 42, slug: segmentatsiya, title: "Segmentatsiya va zero trust: tarmoqni himoya qilinadigan shaklga keltirish", sources: [nist-800-207, nist-800-41, cisa-ztmm] }
+      - { n: 43, slug: paket-tahlili, title: "Paket tahlili: pcap'dan savolga javob", sources: [pcap-format, wireshark-guide, pcap-filter, rfc-9293] }
+      - { n: 44, slug: ids-va-ips, title: "IDS va IPS: Suricata qoidalari, joylashtirish va cheklovlar", sources: [suricata-rules, suricata-docs, nist-800-94] }
+      - { n: 45, slug: zeek, title: "Zeek uslubidagi tahlil: conn, dns, http va ssl loglari", sources: [zeek-logs, zeek-conn, zeek-docs] }
+      - { n: 46, slug: dns-himoyasi, title: "DNS himoyasi: tunnel, DGA, sinkhole va RPZ", sources: [attack-t1071-004, attack-t1568-002, isc-rpz, rfc-1035, cisa-pdns] }
+      - { n: 47, slug: tls-metadata, title: "Shifrlangan trafik: SNI, sertifikat, JA3/JA4 va ECH chegarasi", sources: [ja4, rfc-9846, rfc-9849, zeek-ssl] }
+      - { n: 48, slug: beaconing, title: "Beaconing'ni aniqlash: interval, jitter va davriylik", sources: [attack-t1071, attack-ta0011, rita] }
+      - { n: 49, slug: exfiltration, title: "Exfiltration'ni aniqlash: hajm, yo'nalish va DLP", sources: [attack-ta0010, attack-t1048, attack-t1567, nist-gloss-dlp] }
+      - { n: 50, slug: lateral-movement, title: "Lateral movement'ni tarmoq va loglardan ko'rish", sources: [attack-ta0008, attack-t1021, ms-event-4624, ms-event-4648] }
+      - { n: 51, slug: ddos-va-waf, title: "DDoS va WAF: aniqlash, cheklash va tiklanish", sources: [cisa-ddos, rfc-4987, owasp-crs, modsecurity-rules] }
+  - n: 6
+    title: "Endpoint himoyasi"
+    goal: "EDR, process daraxti, persistence, buyruq satri tahlili, FIM, allowlisting, hardening, fayl triage va ransomware"
+    lessons:
+      - { n: 52, slug: edr-nima, title: "EDR nima: telemetriya, aniqlash, javob va cheklovlar", sources: [nist-gloss-edr, sysmon, mitre-attack-evals, cis-controls] }
+      - { n: 53, slug: process-daraxti, title: "Process daraxti: kim kimni ishga tushirdi", sources: [attack-t1059, sysmon, ms-event-4688, man-proc] }
+      - { n: 54, slug: linux-persistence, title: "Linux'da persistence joylarini tekshirish: cron, systemd, SSH kalitlari va shell profillari", sources: [attack-ta0003, attack-t1053, attack-t1543-002, attack-t1098-004, man-systemd-unit] }
+      - { n: 55, slug: windows-persistence, title: "Windows'da persistence joylarini tekshirish: servislar, vazifalar, Run kalitlari va WMI", sources: [attack-ta0003, attack-t1547-001, autoruns, ms-event-4697, ms-event-4698] }
+      - { n: 56, slug: buyruq-satri, title: "Buyruq satri tahlili: living off the land va noodatiy argumentlar", sources: [attack-t1218, attack-t1059-001, ms-ps-logging, attack-t1027] }
+      - { n: 57, slug: fayl-butunligi, title: "Fayl butunligi: hash, FIM va raqamli imzo", sources: [nist-800-53, man-inotify, aide-docs, nist-fips-180-4] }
+      - { n: 58, slug: allowlisting, title: "Application allowlisting va attack surface reduction", sources: [nist-800-167, ms-appcontrol, ms-asr] }
+      - { n: 59, slug: hardening, title: "Hardening: CIS Benchmarks, sysctl, systemd sandboxing va baseline drift", sources: [cis-benchmarks, nist-800-123, man-systemd-exec, man-systemd-analyze] }
+      - { n: 60, slug: fayl-triage, title: "Shubhali fayl triage'i: hash, turi, strings, entropiya va ELF/PE sarlavhasi", sources: [elf-spec, ms-pe-format, nist-800-83, yara-docs] }
+      - { n: 61, slug: ransomware, title: "Ransomware: tayyorgarlik, erta signallar va to'xtatish", sources: [cisa-stopransomware, attack-t1486, attack-t1490, nist-ir-8374] }
+  - n: 7
+    title: "Identity, email va cloud himoyasi"
+    goal: "Login hujumlari, AD hodisalari, imtiyozli akkauntlar, sessiya o'g'irlash, email autentifikatsiyasi, phishing, cloud va Kubernetes aniqlash"
+    lessons:
+      - { n: 62, slug: login-hujumlari, title: "Login hujumlarini aniqlash: brute force, spraying va credential stuffing", sources: [attack-t1110, attack-t1110-003, cs-credential-stuffing, ms-event-4625, ms-event-4771] }
+      - { n: 63, slug: ad-hodisalari, title: "Active Directory hodisalari: Kerberos, guruh va obyekt o'zgarishlari", sources: [ms-event-4768, ms-event-4769, ms-event-4662, ms-event-5136, attack-t1558-003, ms-kb-rc4-2026] }
+      - { n: 64, slug: imtiyozli-kirish, title: "Imtiyozli kirish monitoringi: admin akkauntlar, PAM va break-glass", sources: [ms-privileged-access, ms-event-4672, ms-protected-users, cis-controls] }
+      - { n: 65, slug: sessiya-ogirlash, title: "MFA va sessiya o'g'irlash: push fatigue, impossible travel va token replay", sources: [attack-t1621, attack-t1539, attack-t1550-004, cisa-phishing-resistant-mfa, entra-risk] }
+      - { n: 66, slug: email-autentifikatsiya, title: "Email autentifikatsiyasi: SPF, DKIM, DMARC va ARC", sources: [rfc-7208, rfc-6376, rfc-9989, rfc-8617] }
+      - { n: 67, slug: phishing-triage, title: "Phishing triage: header, havola va biriktirma tahlili", sources: [attack-t1566, rfc-5322, rfc-8601, cisa-phishing-guide] }
+      - { n: 68, slug: bec, title: "Business email compromise: pochta qoidalari va to'lov firibgarligi", sources: [fbi-ic3, attack-t1114-003, attack-t1564-008, cisa-phishing-guide] }
+      - { n: 69, slug: cloudtrail-aniqlash, title: "Cloud hujumlarini aniqlash: CloudTrail bilan identity va API tahlili", sources: [aws-cloudtrail-events, attack-t1078-004, aws-guardduty, attack-t1098] }
+      - { n: 70, slug: cspm, title: "Cloud konfiguratsiya nazorati: CSPM, drift va avtomatik tuzatish", sources: [aws-config, cis-benchmarks, aws-s3-bpa, aws-security-hub] }
+      - { n: 71, slug: k8s-aniqlash, title: "Kubernetes va konteyner aniqlash: audit log va runtime signallari", sources: [k8s-audit, falco-docs, attack-containers, k8s-pss] }
+      - { n: 72, slug: saas-va-oauth, title: "SaaS va OAuth ilovalari: ruxsatlar, consent va token nazorati", sources: [attack-t1528, rfc-6749, ms-oauth-consent, cisa-scuba] }
+  - n: 8
+    title: "Threat intelligence va hunting"
+    goal: "Tahdid ma'lumotini baholash, almashish va undan foydalanish, gipotezaga asoslangan ov va natijani qoidaga aylantirish"
+    lessons:
+      - { n: 73, slug: ti-asoslari, title: "Threat intelligence asoslari: strategik, operatsion va taktik daraja, hayot sikli", sources: [nist-800-150, cia-tradecraft, attack-groups] }
+      - { n: 74, slug: ioc, title: "IOC: turlari, hayot muddati va Pyramid of Pain", sources: [pyramid-of-pain, rfc-9424, nist-800-150] }
+      - { n: 75, slug: stix-taxii, title: "STIX 2.1 va TAXII 2.1: tahdid ma'lumotini almashish formati", sources: [stix-21, taxii-21] }
+      - { n: 76, slug: ti-sifati, title: "TI sifati: manba ishonchi, Admiralty Code va TLP 2.0", sources: [tlp-2, admiralty-code, nist-800-150] }
+      - { n: 77, slug: diamond-model, title: "Diamond Model va hodisalarni guruhlash: attribution xavfi", sources: [diamond-model, kill-chain, attack-groups] }
+      - { n: 78, slug: hunting-metodologiyasi, title: "Threat hunting metodologiyasi: gipoteza, doira va natija", sources: [peak-framework, sqrrl-hunting, mitre-ttp-hunting] }
+      - { n: 79, slug: stack-counting, title: "Hunting amaliyoti: stack counting va noyob qiymatlar", sources: [peak-framework, mitre-ttp-hunting, attack-t1036] }
+      - { n: 80, slug: hunting-ssenariylari, title: "Hunting amaliyoti: noodatiy login, yangi juftlik va yashirin kanal", sources: [attack-t1021, attack-t1078, attack-t1071-004, mitre-ttp-hunting] }
+      - { n: 81, slug: ovdan-qoidaga, title: "Ovdan qoidaga: natijani detection, log talabi va hisobotga aylantirish", sources: [peak-framework, palantir-ads, sigma-spec] }
+  - n: 9
+    title: "Incident response"
+    goal: "Hodisaga tayyorgarlik, triage, scoping, containment, eradication, recovery, kommunikatsiya, playbook'lar, avtomatlashtirish va saboqlar"
+    lessons:
+      - { n: 82, slug: ir-hayot-sikli, title: "Incident response hayot sikli: NIST SP 800-61 r3 va CSF 2.0", sources: [nist-61r3, nist-csf2, sans-ir-handbook] }
+      - { n: 83, slug: ir-tayyorgarlik, title: "Tayyorgarlik: IR reja, rollar, kontaktlar va tabletop mashqi", sources: [nist-61r3, nist-800-84, cisa-ctep, pagerduty-response] }
+      - { n: 84, slug: alert-triage, title: "Alert triage: birinchi o'n besh daqiqa", sources: [nist-61r3, mitre-11-strategies, ecs] }
+      - { n: 85, slug: severity-va-scoping, title: "Severity va scoping: ta'sir, ustuvorlik va hodisa chegarasi", sources: [cisa-ncisss, nist-61r3, pagerduty-severity] }
+      - { n: 86, slug: containment, title: "Containment: ajratish qarori, narxi va vaqti", sources: [nist-61r3, cisa-playbooks, ms-ir-containment] }
+      - { n: 87, slug: eradication-recovery, title: "Eradication va recovery: ildiz sabab, qayta tiklash va kuzatuv", sources: [nist-61r3, nist-800-184, cisa-playbooks] }
+      - { n: 88, slug: ir-kommunikatsiya, title: "Hodisa kommunikatsiyasi: rahbariyat, mijozlar, regulyator va jamoa", sources: [nist-61r3, pagerduty-response, lex-cyber, lex-pdp] }
+      - { n: 89, slug: playbook-akkaunt, title: "Playbook: akkaunt kompromati", sources: [cisa-playbooks, ms-ir-token, entra-revoke, attack-t1078] }
+      - { n: 90, slug: playbook-ransomware, title: "Playbook: ransomware hodisasi", sources: [cisa-stopransomware, nist-ir-8374, nist-800-184] }
+      - { n: 91, slug: playbook-web-server, title: "Playbook: web server kompromati", sources: [cisa-webshell, attack-t1505-003, nist-800-86] }
+      - { n: 92, slug: playbook-cloud-kalit, title: "Playbook: sizgan cloud kaliti", sources: [aws-ir-guide, aws-revoke-sessions, aws-cloudtrail-userid, aws-compromised-key] }
+      - { n: 93, slug: soar, title: "SOAR va avtomatlashtirish: idempotentlik, tasdiq va blast radius", sources: [nist-gloss-soar, cacao-20, openc2] }
+      - { n: 94, slug: incident-saboqlari, title: "Hodisadan keyin: blameless tahlil, sabablar va choralar", sources: [sre-postmortem, nist-61r3, pagerduty-postmortem] }
+  - n: 10
+    title: "Digital forensics asoslari"
+    goal: "Dalilni yig'ish, saqlash va tahlil qilish: disk, fayl tizimi, Linux va Windows artefaktlari, xotira, tarmoq va timeline"
+    lessons:
+      - { n: 95, slug: dalil-va-tartib, title: "Raqamli dalil: volatility tartibi va chain of custody", sources: [rfc-3227, nist-800-86, swgde, iso-27037] }
+      - { n: 96, slug: disk-image, title: "Disk image va triage to'plami: nusxalash, write blocker va hash", sources: [nist-800-86, nist-cftt, nist-fips-180-4, swgde] }
+      - { n: 97, slug: vaqt-belgilari, title: "Fayl vaqt belgilari: MACB, timestomping va ziddiyatlar", sources: [man-inode, ms-file-times, attack-t1070-006, k-ext4] }
+      - { n: 98, slug: linux-artefaktlari, title: "Linux artefaktlari: login tarixi, shell tarixi, paketlar va journal", sources: [man-utmp, man-bash-history, dpkg-log, man-journalctl] }
+      - { n: 99, slug: windows-artefaktlari, title: "Windows artefaktlari: registry, Prefetch, Amcache va $MFT", sources: [ms-prefetch, ms-mft, ms-registry-hives, libyal-prefetch, ms-srum] }
+      - { n: 100, slug: xotira-tahlili, title: "Xotira tahlili: process, ulanish va yashirin modul belgilari", sources: [volatility3, nist-800-86, attack-t1055] }
+      - { n: 101, slug: tarmoq-forensikasi, title: "Tarmoq forensikasi: sessiyani tiklash va fayl ajratish", sources: [nist-800-86, rfc-9293, zeek-files, wireshark-guide] }
+      - { n: 102, slug: super-timeline, title: "Super timeline: manbalarni birlashtirish va pivot", sources: [plaso, timesketch, nist-800-86, rfc-3339] }
+      - { n: 103, slug: forensik-hisobot, title: "Forensik hisobot: fakt, xulosa va ishonch darajasi", sources: [nist-800-86, swgde-reports, cia-tradecraft] }
+  - n: 11
+    title: "SOC dasturini boshqarish"
+    goal: "Zaiflik boshqaruvi, backup, purple team, yetuklik, compliance, sun'iy intellekt va karyera"
+    lessons:
+      - { n: 104, slug: zaiflik-boshqaruvi, title: "Zaiflik boshqaruvi SOC bilan: KEV, SSVC va kompensatsion aniqlash", sources: [cisa-bod-26-04, kev, ssvc, nist-800-40r4, epss] }
+      - { n: 105, slug: backup-va-tiklash, title: "Backup va tiklash: RPO, RTO, o'zgarmas nusxa va restore testi", sources: [cisa-stopransomware, nist-800-34, nist-800-184, nccoe-backup] }
+      - { n: 106, slug: purple-team, title: "Purple team va detection validatsiyasi", sources: [ctid-emulation, attack-detection-strategies, nist-800-115] }
+      - { n: 107, slug: soc-yetukligi, title: "SOC yetukligi: SOC-CMM, kadrlar, charchoq va budjet", sources: [soc-cmm, mitre-11-strategies, nist-nice] }
+      - { n: 108, slug: compliance, title: "Compliance va SOC: ISO/IEC 27001, PCI DSS va SOC 2 talablari", sources: [iso-27001, pci-dss, aicpa-soc, iso-27035] }
+      - { n: 109, slug: ai-soc, title: "SOC'da sun'iy intellekt: yordam, xato va prompt injection", sources: [llm01, nist-ai-rmf, atlas, nist-ai-100-2] }
+      - { n: 110, slug: karyera, title: "Karyera: rollar, portfolio, sertifikatlar va o'z laboratoriyangiz", sources: [nist-nice, security-onion, wazuh, comptia-cysa] }
+  - n: 12
+    title: "Capstone"
+    goal: "Avtopark MChJ'da bitta hodisa boshidan oxirigacha: manbalar, triage, tergov, containment va yakuniy hisobot"
+    lessons:
+      - { n: 111, slug: capstone-tayyorgarlik, title: "Capstone: log manbalari, qamrov va qoidalarni tayyorlash", sources: [cisa-log-priority, sigma-spec, attack-detection-strategies] }
+      - { n: 112, slug: capstone-triage, title: "Capstone: alertlar navbati, triage va scoping", sources: [nist-61r3, cisa-ncisss, ecs] }
+      - { n: 113, slug: capstone-tergov, title: "Capstone: tergov, timeline va ildiz sabab", sources: [nist-800-86, attack, plaso] }
+      - { n: 114, slug: capstone-javob, title: "Capstone: containment, eradication va tiklash qarorlari", sources: [cisa-playbooks, nist-800-184, nist-61r3] }
+      - { n: 115, slug: capstone-hisobot, title: "Capstone: yakuniy hisobot, saboqlar va yangi qoidalar", sources: [nist-61r3, sre-postmortem, palantir-ads] }
